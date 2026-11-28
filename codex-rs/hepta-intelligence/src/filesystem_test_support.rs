@@ -45,8 +45,10 @@ try {
         [System.IO.FileAccess]::Read, $share)
     try {
         if ($source.Length -ne 0) {
+            # PowerShell converts $null to an empty .NET string. Keep the map anonymous.
+            $mapName = [System.Management.Automation.Language.NullString]::Value
             $mapping = [System.IO.MemoryMappedFiles.MemoryMappedFile]::CreateFromFile(
-                $source, $null, 0, [System.IO.MemoryMappedFiles.MemoryMappedFileAccess]::Read,
+                $source, $mapName, 0, [System.IO.MemoryMappedFiles.MemoryMappedFileAccess]::Read,
                 [System.IO.HandleInheritability]::None, $true)
             try {
                 $view = $mapping.CreateViewStream(
