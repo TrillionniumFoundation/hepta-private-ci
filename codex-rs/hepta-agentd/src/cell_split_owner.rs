@@ -19,8 +19,6 @@ use std::io::SeekFrom;
 use std::io::Write;
 
 use codex_hepta_intelligence_eval::VerifiedSelfEvolutionSelectionV1;
-use codex_hepta_learning_artifacts::RevalidatingCandidate;
-use codex_hepta_learning_artifacts::VerifiedCurrentRegistryViewV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
@@ -152,37 +150,6 @@ impl CellSplitPlanV1 {
             || receipt.authority.grants_any()
         {
             return Err(CellSplitErrorV1::Unapproved);
-        }
-        Ok(())
-    }
-
-    /// Verify the actual native artifact payload against the separately
-    /// admitted immutable registry and an authority-verified CURRENT view.
-    /// This read-only helper cannot publish a CAS object or approve a split.
-    /// The product port MUST still execute the create-only CAS publication,
-    /// retain the original signed publication receipt and recheck CURRENT
-    /// eligibility at the final-use boundary. The effect's observer/receipt
-    /// and idempotent operation key are owned by the production adapter.
-    pub fn verify_current_child_artifact(
-        &self,
-        candidate: &mut RevalidatingCandidate,
-        current: VerifiedCurrentRegistryViewV1,
-    ) -> Result<(), CellSplitErrorV1> {
-        self.validate()?;
-        let manifest = &candidate.spec().manifest;
-        if current.receipt().binding != self.artifact_storage_binding_digest
-            || manifest.artifact_id != self.child_artifact_id
-            || manifest.predecessor_id.as_ref() != Some(&self.predecessor_artifact_id)
-            || manifest.generation != self.child_generation
-            || manifest.content_digest != self.child_artifact_digest
-        {
-            return Err(CellSplitErrorV1::Conflict);
-        }
-        let actual = candidate
-            .with_current(current, Digest32::of_bytes)
-            .map_err(|_| CellSplitErrorV1::Conflict)?;
-        if actual != self.child_artifact_digest {
-            return Err(CellSplitErrorV1::Conflict);
         }
         Ok(())
     }

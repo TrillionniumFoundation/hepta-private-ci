@@ -12,15 +12,14 @@ and successor generations, the two immutable artifact IDs and their content
 digests, migration, independently selected evaluation, and an exact Final-use
 binding. The artifact IDs are NOT Cell IDs or candidate IDs. The independently
 signed Artifact Owner's `storage_binding` is also frozen separately from the
-Split's logical scope digest; a CURRENT view from another storage namespace is
-rejected before any payload is consumed. The distinct
-`selected_candidate_id` is bound to the plan and its operation keys; a new
-child Cell ID must never be inferred to be the evaluator's candidate ID.
-`verify_current_child_artifact` consumes the real learning-artifacts
-`RevalidatingCandidate` and an owner-issued `VerifiedCurrentRegistryViewV1`;
-it checks the separately pinned child artifact ID, parent artifact lineage,
-generation and actual loaded content digest against an authenticated current
-registry. The function grants neither CAS write nor promotion authority.
+Split's logical scope digest. A separately reviewed Artifact Owner adapter
+must check the pinned storage binding, child artifact ID, predecessor artifact
+lineage, generation, and actual content digest against an authenticated
+CURRENT view before accepting artifact readback. This executor does not
+consume an artifact payload directly, and its plan grants neither CAS write
+nor promotion authority. The distinct `selected_candidate_id` is bound to the
+plan and its operation keys; a new child Cell ID must never be inferred to be
+the evaluator's candidate ID.
 The plan also freezes the exact Objective digest, no-change baseline ID/digest,
 held-out dataset digest, and minimum future-window duration. It refuses a
 selection receipt from another objective/baseline/dataset or with an inadequate
