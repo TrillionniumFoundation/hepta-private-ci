@@ -104,7 +104,7 @@ impl SqliteConfig {
         &self,
         path: &Path,
     ) -> Result<ExistingSqliteRecoveryGuard, SqliteRecoveryError> {
-        if path.parent() != Some(self.home()) {
+        if !parent_matches_home(path, self.home()) {
             #[cfg(unix)]
             report_bind_failure("config_parent");
             return Err(SqliteRecoveryError::Indeterminate);
@@ -132,6 +132,21 @@ impl SqliteConfig {
     ) -> Result<SqlitePool, SqliteRecoveryError> {
         guard.revalidate_for(self)?;
         Err(SqliteRecoveryError::Unavailable)
+    }
+}
+
+fn parent_matches_home(path: &Path, home: &Path) -> bool {
+    #[cfg(windows)]
+    {
+        use codex_utils_path::normalize_for_native_workdir;
+
+        // AbsolutePathBuf stores ordinary drive/UNC spellings, while retained
+        // Windows paths can carry the equivalent OS canonical namespace prefix.
+        path.parent().map(normalize_for_native_workdir) == Some(normalize_for_native_workdir(home))
+    }
+    #[cfg(not(windows))]
+    {
+        path.parent() == Some(home)
     }
 }
 
@@ -238,7 +253,7 @@ impl ExistingSqliteRecoveryGuard {
     }
 
     fn revalidate_for(&self, config: &SqliteConfig) -> Result<(), SqliteRecoveryError> {
-        if self.inner.database_path.parent() != Some(config.home()) {
+        if !parent_matches_home(&self.inner.database_path, config.home()) {
             return Err(SqliteRecoveryError::Indeterminate);
         }
         self.revalidate()
