@@ -160,3 +160,6 @@ fn invalid(message: &str) -> AcceptanceError {
     AcceptanceError::Invalid(message.to_owned())
 }
 
+#[cfg(test)]
+#[path = "sshsig_tests.rs"]
+mod tests;
