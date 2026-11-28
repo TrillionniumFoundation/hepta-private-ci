@@ -139,6 +139,25 @@ impl SparseJournal {
         )
     }
 
+    /// Recover a first segment only when its latest complete frame is the
+    /// independently expected checkpoint. Reject mismatches before repairing
+    /// an incomplete suffix.
+    pub(crate) fn open_exact_anchored(
+        file: File,
+        config: SparseConfig,
+        scope: JournalScope,
+        max_records: usize,
+        anchor: JournalAnchor,
+    ) -> Result<Self, JournalError> {
+        Self::open_with_policy(
+            file,
+            config,
+            scope,
+            max_records,
+            RecoveryPolicy::RequireExact(anchor),
+        )
+    }
+
     /// Recover an ordered chain of host-authorized files through the exact
     /// independent acknowledgement. Each predecessor must be complete and free
     /// of trailing bytes. Only the final segment can be repaired, after the
