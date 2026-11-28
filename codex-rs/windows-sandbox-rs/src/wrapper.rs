@@ -17,6 +17,7 @@ use codex_protocol::config_types::WindowsSandboxLevel;
 use codex_protocol::models::PermissionProfile;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use windows_sys::Win32::Foundation::STATUS_DLL_INIT_FAILED;
+use windows_sys::Win32::System::SystemInformation::GetSystemWindowsDirectoryW;
 
 pub const CODEX_WINDOWS_SANDBOX_ARG1: &str = "--run-as-windows-sandbox";
 
@@ -176,9 +177,18 @@ struct WindowsSandboxWrapperRequest {
     command: Vec<String>,
 }
 
-async fn run_windows_sandbox_wrapper_request(request: WindowsSandboxWrapperRequest) -> Result<i32> {
+async fn run_windows_sandbox_wrapper_request(
+    mut request: WindowsSandboxWrapperRequest,
+) -> Result<i32> {
     if request.command.is_empty() {
         bail!("missing sandboxed command in windows sandbox wrapper request");
+    }
+    let filesystem_helper = matches!(
+        crate::process::ConsoleMode::for_piped_command(&request.command),
+        crate::process::ConsoleMode::Detached
+    );
+    if filesystem_helper {
+        set_filesystem_helper_system_root(&mut request.env_map)?;
     }
     let spawned =
         crate::spawn_windows_sandbox_session_for_level(crate::WindowsSandboxSessionRequest {
@@ -206,9 +216,40 @@ async fn run_windows_sandbox_wrapper_request(request: WindowsSandboxWrapperReque
 
     let exit_code = crate::forward_sandbox_session_stdio(spawned).await;
     if exit_code == STATUS_DLL_INIT_FAILED {
-        eprintln!("Windows sandbox child failed to initialize (STATUS_DLL_INIT_FAILED)");
+        eprintln!(
+            "Windows sandbox child failed to initialize (STATUS_DLL_INIT_FAILED; filesystem helper: {filesystem_helper}; private desktop: {})",
+            request.windows_sandbox_private_desktop
+        );
     }
     Ok(exit_code)
+}
+
+/// Use the OS-owned loader directory instead of inheriting a potentially
+/// absent or ambiguous value from the filesystem helper's filtered environment.
+fn set_filesystem_helper_system_root(env: &mut HashMap<String, String>) -> Result<()> {
+    let mut buffer = vec![0u16; 32_768];
+    // SAFETY: the buffer has the declared writable length and remains alive
+    // for the call. The function writes at most that many UTF-16 code units.
+    let length = unsafe {
+        GetSystemWindowsDirectoryW(
+            buffer.as_mut_ptr(),
+            u32::try_from(buffer.len()).expect("fixed Windows path buffer length fits in u32"),
+        )
+    };
+    if length == 0 {
+        return Err(std::io::Error::last_os_error()).context("read Windows system directory");
+    }
+    let length = usize::try_from(length).context("Windows system directory length")?;
+    if length >= buffer.len() {
+        bail!("Windows system directory exceeds the supported path length");
+    }
+    let root = String::from_utf16(&buffer[..length]).context("decode Windows system directory")?;
+    if !Path::new(&root).is_absolute() {
+        bail!("Windows system directory is not absolute");
+    }
+    env.retain(|key, _| !key.eq_ignore_ascii_case("SystemRoot"));
+    env.insert("SystemRoot".to_owned(), root);
+    Ok(())
 }
 
 fn parse_windows_sandbox_wrapper_args(args: Vec<String>) -> Result<WindowsSandboxWrapperRequest> {
