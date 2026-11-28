@@ -1,0 +1,57 @@
+name: Windows delete access observations
+
+on:
+  pull_request:
+    paths:
+      - "tools/windows/delete_access_probe.ps1"
+      - ".github/workflows/windows-delete-access-probe.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-delete-access-probe-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  observe:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact diagnostic candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Observe native Windows tokens in fresh owned fixture trees
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $output = Join-Path $env:RUNNER_TEMP 'windows-delete-access-observations'
+          $before = git rev-parse HEAD
+          $script = 'tools/windows/delete_access_probe.ps1'
+          $sourceHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $script).Hash
+          & $script -OutputDirectory $output
+          if ($LASTEXITCODE -ne 0) { throw 'The native observation process failed.' }
+          if ((git status --porcelain --untracked-files=no) -or ((git rev-parse HEAD) -ne $before)) {
+              throw 'The diagnostic changed tracked source or HEAD.'
+          }
+          if ((Get-FileHash -Algorithm SHA256 -LiteralPath $script).Hash -ne $sourceHash) {
+              throw 'The observation author changed.'
+          }
+          $sourceFiles = @{}
+          foreach ($path in @($script, 'codex-rs/windows-sandbox-rs/src/token.rs', 'codex-rs/windows-sandbox-rs/src/acl.rs', 'codex-rs/windows-sandbox-rs/src/token_tests.rs', 'codex-rs/windows-sandbox-rs/src/unified_exec/tests.rs')) {
+              $sourceFiles[$path] = (Get-FileHash -Algorithm SHA256 -LiteralPath $path).Hash
+          }
+          @{ head = $before; source_sha256 = $sourceHash; source_files = $sourceFiles; purpose = 'diagnostic only'; powershell = $PSVersionTable.PSVersion.ToString() } |
+              ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $output 'source.json') -Encoding UTF8
+
+      - name: Retain full observations and fixture bytes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-delete-access-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/windows-delete-access-observations
+          if-no-files-found: error
+          retention-days: 14
