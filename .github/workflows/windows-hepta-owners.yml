@@ -7,6 +7,7 @@ on:
       - "codex-rs/hepta-prompt-registry/**"
       - "codex-rs/hepta-shadow-qualification/**"
       - "codex-rs/hepta-intelligence/**"
+      - "codex-rs/hepta-contracts/**"
       - "codex-rs/state/**"
       - "codex-rs/Cargo.toml"
       - "codex-rs/Cargo.lock"
@@ -25,7 +26,7 @@ concurrency:
 
 jobs:
   owners:
-    name: Complete Windows agentd, registry, shadow, state, and intelligence owners
+    name: Complete Windows agentd, registry, shadow, state, intelligence, and contracts owners
     runs-on: windows-latest
     timeout-minutes: 60
     env:
@@ -134,7 +135,7 @@ jobs:
           (output / "nextest.toml").write_text(configured)
           PY
 
-      - name: List every original test in all five owners
+      - name: List every original test in all six owners
         shell: bash
         working-directory: codex-rs
         run: |
@@ -144,6 +145,7 @@ jobs:
             --config-file "$RUNNER_TEMP/windows-hepta-owners/nextest.toml" \
             -p codex-hepta-agentd -p codex-hepta-prompt-registry \
             -p codex-hepta-shadow-qualification -p codex-state -p codex-hepta-intelligence \
+            -p codex-hepta-contracts \
             > "$RUNNER_TEMP/windows-hepta-owners/test-list.json"
 
       - name: Run complete original owners with the unchanged CI test policy
@@ -156,6 +158,7 @@ jobs:
             --config-file "$RUNNER_TEMP/windows-hepta-owners/nextest.toml" \
             -p codex-hepta-agentd -p codex-hepta-prompt-registry \
             -p codex-hepta-shadow-qualification -p codex-state -p codex-hepta-intelligence \
+            -p codex-hepta-contracts \
             2>&1 | tee "$RUNNER_TEMP/windows-hepta-owners/tests.log"
 
       - name: Retain actual results and verify complete source preservation
@@ -204,6 +207,7 @@ jobs:
               "codex-hepta-agentd", "codex-hepta-prompt-registry",
               "codex-hepta-shadow-qualification", "codex-state",
               "codex-hepta-intelligence",
+              "codex-hepta-contracts",
           }:
               raise RuntimeError("the complete owner inventory differs")
           cases = list(ET.parse(junit).getroot().iter("testcase"))
