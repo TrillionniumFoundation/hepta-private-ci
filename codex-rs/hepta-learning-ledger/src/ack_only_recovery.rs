@@ -19,7 +19,8 @@ use std::fmt;
 
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
-use ed25519_dalek::{Signature, VerifyingKey};
+use ed25519_dalek::Signature;
+use ed25519_dalek::VerifyingKey;
 
 use crate::DurableLedger;
 use crate::DurableLedgerError;

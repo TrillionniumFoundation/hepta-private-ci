@@ -31,11 +31,23 @@ mod trust_distribution;
 mod witness;
 
 #[cfg(feature = "qualification-ack-only-recovery")]
-pub use ack_only_recovery::{
-    AckOnlyCurrentRevocationCutV1, AckOnlyRecoveryError, AckOnlyRecoveryGrantV1,
-    AckOnlyRecoveryProofV1, AckOnlyRootDelegationV1, AckOnlyRootPinV1, AckOnlySourceEscrowV1,
-    AckOnlyTestReceiptV1, reconcile_one_existing_ack_qualification,
-};
+pub use ack_only_recovery::AckOnlyCurrentRevocationCutV1;
+#[cfg(feature = "qualification-ack-only-recovery")]
+pub use ack_only_recovery::AckOnlyRecoveryError;
+#[cfg(feature = "qualification-ack-only-recovery")]
+pub use ack_only_recovery::AckOnlyRecoveryGrantV1;
+#[cfg(feature = "qualification-ack-only-recovery")]
+pub use ack_only_recovery::AckOnlyRecoveryProofV1;
+#[cfg(feature = "qualification-ack-only-recovery")]
+pub use ack_only_recovery::AckOnlyRootDelegationV1;
+#[cfg(feature = "qualification-ack-only-recovery")]
+pub use ack_only_recovery::AckOnlyRootPinV1;
+#[cfg(feature = "qualification-ack-only-recovery")]
+pub use ack_only_recovery::AckOnlySourceEscrowV1;
+#[cfg(feature = "qualification-ack-only-recovery")]
+pub use ack_only_recovery::AckOnlyTestReceiptV1;
+#[cfg(feature = "qualification-ack-only-recovery")]
+pub use ack_only_recovery::reconcile_one_existing_ack_qualification;
 pub use causal_v2::AuthenticatedOutcomeV1;
 pub use causal_v2::AuthenticatedPrincipalV1;
 pub use causal_v2::CandidateSetCompletenessReceiptV1;
