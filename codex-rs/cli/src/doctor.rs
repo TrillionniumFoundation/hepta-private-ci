@@ -3969,33 +3969,42 @@ mod tests {
 
     #[tokio::test]
     async fn mcp_http_probe_falls_back_to_get_when_head_times_out() {
-        let listener = TcpListener::bind("127.0.0.1:0").expect("bind test listener");
-        let addr = listener.local_addr().expect("listener address");
-        let server = std::thread::spawn(move || {
-            let (mut head_stream, _) = listener.accept().expect("accept HEAD probe request");
-            let head = std::thread::spawn(move || {
-                let mut request = [0; 1024];
-                let _ = head_stream.read(&mut request);
-                std::thread::sleep(Duration::from_millis(50));
-            });
+        use tokio::io::AsyncBufReadExt;
+        use tokio::io::AsyncWriteExt;
+        use tokio::io::BufReader;
+        use tokio::net::TcpListener;
 
-            let (mut get_stream, _) = listener.accept().expect("accept GET probe request");
-            let mut request = [0; 1024];
-            let _ = get_stream.read(&mut request);
-            get_stream
+        let listener = TcpListener::bind("127.0.0.1:0")
+            .await
+            .expect("bind test listener");
+        let addr = listener.local_addr().expect("listener address");
+        let server = async {
+            let (head_stream, _) = listener.accept().await.expect("accept HEAD probe request");
+            let mut head = BufReader::new(head_stream);
+            let mut request = String::new();
+            head.read_line(&mut request).await.expect("read HEAD request");
+            assert!(request.starts_with("HEAD /mcp "), "{request:?}");
+
+            // Keep HEAD unanswered until the fallback has actually reached the server.
+            let (get_stream, _) = listener.accept().await.expect("accept GET probe request");
+            let mut get = BufReader::new(get_stream);
+            request.clear();
+            get.read_line(&mut request).await.expect("read GET request");
+            assert!(request.starts_with("GET /mcp "), "{request:?}");
+            get.get_mut()
                 .write_all(
                     b"HTTP/1.1 405 Method Not Allowed\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
                 )
+                .await
                 .expect("write response");
-            head.join().expect("HEAD holder should finish");
-        });
+        };
 
-        let status = mcp_http_probe_url_with_timeout(
-            &format!("http://{addr}/mcp"),
-            Duration::from_millis(10),
-        )
-        .await;
-        server.join().expect("probe server thread should finish");
+        let url = format!("http://{addr}/mcp");
+        let (server_result, status) = tokio::join!(
+            tokio::time::timeout(Duration::from_secs(8), server),
+            mcp_http_probe_url_with_timeout(&url, Duration::from_secs(1)),
+        );
+        server_result.expect("both probe requests should reach the server");
 
         assert_eq!(status, Ok("HTTP 405".to_string()));
     }
