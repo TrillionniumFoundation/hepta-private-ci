@@ -1,0 +1,297 @@
+{
+  "schema": "hepta.incremental-router-entry-qualification.v1",
+  "status": "ENGINEERING_ENTRY_VALIDATED",
+  "scientific_qualification": false,
+  "published_remote_base": "c076d74a013a9be0b969fd42c3932fdcee74e3f0",
+  "existing_original_package_unchanged": [
+    {
+      "path": "qualification/router-online-20261128/README.md",
+      "sha256_matches": true
+    },
+    {
+      "path": "qualification/router-online-20261128/RESULTS.json",
+      "sha256_matches": true
+    },
+    {
+      "path": "qualification/router-online-20261128/benchmark.py",
+      "sha256_matches": true
+    },
+    {
+      "path": "qualification/router-online-20261128/raw-evidence.tar.gz",
+      "sha256_matches": true
+    },
+    {
+      "path": "scripts/cell_experiments/online_v4/circuit_router_online.py",
+      "sha256_matches": true
+    },
+    {
+      "path": "scripts/cell_experiments/online_v4/test_circuit_router_online.py",
+      "sha256_matches": true
+    }
+  ],
+  "entry": "scripts/cell_experiments/online_v4/circuit_bundle.py::fit_bundle",
+  "opt_in": {
+    "router_update": "append",
+    "previous_state_path": "absolute regular retained ROUTER_STATE.json path",
+    "expected_state_digest": "caller independently retained digest; never accepted from a state self-digest"
+  },
+  "default_behavior": "batch; no persistent state unless explicit append",
+  "tests": {
+    "executed": 13,
+    "passed": 13,
+    "skipped": 0,
+    "exit_code": 0,
+    "outer_wall_seconds": 13.541243649000535,
+    "log": "tests-attempt1.log",
+    "limitations": "original CPU tensor integration was not run; these integration providers are explicitly scripted"
+  },
+  "cold_process_probe": {
+    "archive": {
+      "path": "qualification/paired-consumer-circuit-20261123/CONSUMER_CIRCUIT_ORIGINALS.zip",
+      "sha256": "08640f268030dbb74b97cc63f1631e510848c99b8522231314b1f2a9b5c83099"
+    },
+    "children": {
+      "append-1": {
+        "bundle_digest": "54e69032b621119c316dd99410c1d91143d3dde7e1ccf5578980e0930e3dd49a",
+        "cumulative_training_rows": 1,
+        "fit_call_cpu_seconds": 0.015124503999999872,
+        "fit_call_scope": "includes pinned state open/read/JSON decode, validation, model loads, new graph searches, solve and bundle/state serialization; excludes interpreter imports and post-fit prediction probes",
+        "fit_call_wall_seconds": 0.0240858670003945,
+        "fit_model_loads": 2,
+        "fit_provider_calls": 4,
+        "fresh_neural_forwards": 0,
+        "outer_wall_seconds": 0.2742718759982381,
+        "pid": 15,
+        "ppid": 6,
+        "prediction_provider_calls": 4,
+        "provider": "scripted",
+        "request_digest": "4c9b08ca7017bd7c993aa2336071cfbb5bb59bb75ea4af34d23f4dbeadbb9606",
+        "router_digest": "6a82f67016ccf15079f0c66516184be1d54a22ea1e788351f3e2284d5e997e97",
+        "router_update": "append",
+        "schema": "hepta.router-entry-probe-child.v1",
+        "scientific_qualification": false
+      },
+      "append-2": {
+        "bundle_digest": "fec00b538bd5c5deaa39427ea583bf5137c070c8cc74d378100300dcb4e1b793",
+        "cumulative_training_rows": 2,
+        "fit_call_cpu_seconds": 0.017211147000000038,
+        "fit_call_scope": "includes pinned state open/read/JSON decode, validation, model loads, new graph searches, solve and bundle/state serialization; excludes interpreter imports and post-fit prediction probes",
+        "fit_call_wall_seconds": 0.02415766100602923,
+        "fit_model_loads": 2,
+        "fit_provider_calls": 4,
+        "fresh_neural_forwards": 0,
+        "outer_wall_seconds": 0.30361813100171275,
+        "pid": 24,
+        "ppid": 6,
+        "prediction_provider_calls": 4,
+        "provider": "scripted",
+        "request_digest": "5d4ad5fe8d6cbf081a1cf812d8f680c68495c2a661bfd118c82c3c2582c4c2c8",
+        "router_digest": "507d55aff076deffc23d9b61476045082e07a92a52410341a1141e67eb3a22ad",
+        "router_update": "append",
+        "schema": "hepta.router-entry-probe-child.v1",
+        "scientific_qualification": false
+      },
+      "batch-prefix-1": {
+        "bundle_digest": "7aa2c024f624962a67dce7b062062d0cef0ae0198c29ee3c1ae5d76e205590ca",
+        "cumulative_training_rows": 1,
+        "fit_call_cpu_seconds": 0.21198248500000005,
+        "fit_call_scope": "includes pinned state open/read/JSON decode, validation, model loads, new graph searches, solve and bundle/state serialization; excludes interpreter imports and post-fit prediction probes",
+        "fit_call_wall_seconds": 0.025342676002765074,
+        "fit_model_loads": 2,
+        "fit_provider_calls": 4,
+        "fresh_neural_forwards": 0,
+        "outer_wall_seconds": 0.2281356199964648,
+        "pid": 33,
+        "ppid": 6,
+        "prediction_provider_calls": 4,
+        "provider": "scripted",
+        "request_digest": "404ad2fa48499ba71fa3139e028f91200191bd8f09ca7c14c2046511888a8251",
+        "router_digest": "3ea278b7f060bf49bf2caf697cca89a0e2a6f10e04770da5f3d2198e93684324",
+        "router_update": "batch",
+        "schema": "hepta.router-entry-probe-child.v1",
+        "scientific_qualification": false
+      },
+      "batch-prefix-2": {
+        "bundle_digest": "da9b036205432b1454743e6348c54c2168f683bd5945a393f55f64058b18d877",
+        "cumulative_training_rows": 2,
+        "fit_call_cpu_seconds": 0.15337026999999992,
+        "fit_call_scope": "includes pinned state open/read/JSON decode, validation, model loads, new graph searches, solve and bundle/state serialization; excludes interpreter imports and post-fit prediction probes",
+        "fit_call_wall_seconds": 0.03162909400271019,
+        "fit_model_loads": 2,
+        "fit_provider_calls": 8,
+        "fresh_neural_forwards": 0,
+        "outer_wall_seconds": 0.2301101060002111,
+        "pid": 42,
+        "ppid": 6,
+        "prediction_provider_calls": 4,
+        "provider": "scripted",
+        "request_digest": "40746904ce47f79655b609feda4edaa5abe22910da90b421c7cc74ef63d56694",
+        "router_digest": "c02290d77451a5faed155d619277d0399595f6aeff1bead2135dd8722291c889",
+        "router_update": "batch",
+        "schema": "hepta.router-entry-probe-child.v1",
+        "scientific_qualification": false
+      }
+    },
+    "fit_provider_calls": {
+      "append": 8,
+      "batch": 12
+    },
+    "fresh_neural_forwards": 0,
+    "max_coefficient_difference_from_augmented_lstsq": 2.220446049250313e-16,
+    "max_coefficient_difference_from_batch": 6.938893903907228e-17,
+    "models_after": {
+      "base/config.json": "2bcb0f034381b5c5c8635317142922fa5ff42958d0fc8adccc0de780538b90f8",
+      "base/generation_config.json": "d60710849214b0c875f07246e0ecf1a89fdf290eb11d5f1154d94626627961b2",
+      "base/model.safetensors": "530f1bf8196d45b2bddffbed6a1341e9534bc7495fffd6a7b88345fd4357e3cc",
+      "base/special_tokens_map.json": "0a1d20590bdd36c974506605dba2e4cea2c3d0392a999252137efdbbd456b2d9",
+      "base/tokenizer.json": "444e62795cbfe95c0f2aeabd57d4bed9d14fd30973f63eba9184d5d25c58fda5",
+      "base/tokenizer_config.json": "73cc8f2ae51e3314d11f491834270b338cc897145681bcd9bc12b07e2a3a8c91",
+      "reader/README.md": "61ad63ba208f3733ddb42585b1f87db8a25c8b604a772c1679f927997a6a28ee",
+      "reader/TRAINING.json": "88f1db03f29f242a025b97a7248ffd8a84cd5e1819131b6db7caba132547fedc",
+      "reader/adapter_config.json": "e703ec4d7d6d2c3eb016b4fd9ba293785b8f419614690f09163b08b9a77bcb0f",
+      "reader/adapter_model.safetensors": "be35e5100911d2d3872db5d725dd451a5d53a38f0cbb426c3c60aa191e9eaa5d",
+      "source/README.md": "61ad63ba208f3733ddb42585b1f87db8a25c8b604a772c1679f927997a6a28ee",
+      "source/TRAINING.json": "b913bf72ce86d745f00ad183a2a09c18e853d385042d679d99a87ee35a722a96",
+      "source/adapter_config.json": "e703ec4d7d6d2c3eb016b4fd9ba293785b8f419614690f09163b08b9a77bcb0f",
+      "source/adapter_model.safetensors": "5ab21d570de5621cc82e6d1de7834e63613e07b0dd4e496106def6d27dcc7e8b"
+    },
+    "models_before": {
+      "base/config.json": "2bcb0f034381b5c5c8635317142922fa5ff42958d0fc8adccc0de780538b90f8",
+      "base/generation_config.json": "d60710849214b0c875f07246e0ecf1a89fdf290eb11d5f1154d94626627961b2",
+      "base/model.safetensors": "530f1bf8196d45b2bddffbed6a1341e9534bc7495fffd6a7b88345fd4357e3cc",
+      "base/special_tokens_map.json": "0a1d20590bdd36c974506605dba2e4cea2c3d0392a999252137efdbbd456b2d9",
+      "base/tokenizer.json": "444e62795cbfe95c0f2aeabd57d4bed9d14fd30973f63eba9184d5d25c58fda5",
+      "base/tokenizer_config.json": "73cc8f2ae51e3314d11f491834270b338cc897145681bcd9bc12b07e2a3a8c91",
+      "reader/README.md": "61ad63ba208f3733ddb42585b1f87db8a25c8b604a772c1679f927997a6a28ee",
+      "reader/TRAINING.json": "88f1db03f29f242a025b97a7248ffd8a84cd5e1819131b6db7caba132547fedc",
+      "reader/adapter_config.json": "e703ec4d7d6d2c3eb016b4fd9ba293785b8f419614690f09163b08b9a77bcb0f",
+      "reader/adapter_model.safetensors": "be35e5100911d2d3872db5d725dd451a5d53a38f0cbb426c3c60aa191e9eaa5d",
+      "source/README.md": "61ad63ba208f3733ddb42585b1f87db8a25c8b604a772c1679f927997a6a28ee",
+      "source/TRAINING.json": "b913bf72ce86d745f00ad183a2a09c18e853d385042d679d99a87ee35a722a96",
+      "source/adapter_config.json": "e703ec4d7d6d2c3eb016b4fd9ba293785b8f419614690f09163b08b9a77bcb0f",
+      "source/adapter_model.safetensors": "5ab21d570de5621cc82e6d1de7834e63613e07b0dd4e496106def6d27dcc7e8b"
+    },
+    "neural_training_speedup_claimed": false,
+    "predictor_routes": {
+      "append-2": [
+        "connected",
+        "disconnected"
+      ],
+      "batch-prefix-2": [
+        "connected",
+        "disconnected"
+      ]
+    },
+    "provider": "scripted",
+    "record_digests": [
+      "9de88cef007547a7a8e6d6e28a68d14bfc33cd28e2b7126b6cf05226e671cb76",
+      "45a94e81277dda3b792664bdc89e9ecd29b801e1b7dc64b3cabb63dcc4775da5"
+    ],
+    "restored_prior_rows_regenerated": 0,
+    "schema": "hepta.router-entry-probe.v1",
+    "scientific_qualification": false,
+    "scope": "existing fit_bundle entry, separate-process caller-pinned restore, normal BUNDLE and original Predictor; curated engineering exercise only",
+    "source_execution_binding": "08e1a822ed985587fbaa17dabf1b84ac43b4e62bfa51d167d1e56f99bf2b8d43",
+    "status": "COMPLETE",
+    "timing_interpretation": "raw engineering timings only; scripted measurements are not neural-model training or RLS-versus-cached-batch speed evidence",
+    "whole_probe_wall_seconds": 1.0596542420025798
+  },
+  "cost_sums": {
+    "append": {
+      "fit_call_wall_seconds": 0.04824352800642373,
+      "outer_process_wall_seconds": 0.5778900069999509,
+      "fit_provider_calls": 8
+    },
+    "batch": {
+      "fit_call_wall_seconds": 0.056971770005475264,
+      "outer_process_wall_seconds": 0.4582457259966759,
+      "fit_provider_calls": 12
+    }
+  },
+  "actual_local_cells_validation": {
+    "status": "NOT_EXECUTED",
+    "fresh_neural_forwards": 0,
+    "reason": "local tensor dependencies absent; no successful remote runtime probe obtained",
+    "reproduction_provider": "entry_probe.py defaults to local_cells, which delegates to the original coding_sft loader and generation; no scripted substitution unless explicitly selected"
+  },
+  "remaining_boundaries": [
+    "No protected original-owner intake, adoption or production FinalUse changed.",
+    "Caller must retain the pin independently and supply authentic authorized A.",
+    "Existing installed tensor/runtime package closure is not strengthened by hashing repository source and model artifacts.",
+    "O_NOFOLLOW protects the final state-path component, not custody of every parent directory or hard link.",
+    "No demonstrated learned-Circuit superiority or foundation-model scaling.",
+    "Near-tied graph score rankings can be sensitive to floating-point differences; tested coefficient agreement is numerical, not a universal bitwise route guarantee.",
+    "Avoided historical callbacks are a caching benefit, not evidence that RLS beats solving cached sufficient statistics."
+  ],
+  "final_formatting": {
+    "commands": [
+      {
+        "argv": [
+          "/workspace/scratch/5bdf905e9cad/learning-tools/bin/just",
+          "fmt"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 0.1903570229987963,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "uv",
+          "run",
+          "--offline",
+          "--frozen",
+          "--project",
+          "scripts",
+          "ruff",
+          "format",
+          "qualification/router-online-entry-20261128/entry_probe.py"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 0.026331327004299965,
+        "log_sha256": "413a709001976657cb743636fd34e48fc41d8d302d665460d3f874b3313da127"
+      }
+    ],
+    "files": {
+      "scripts/cell_experiments/online_v4/circuit_bundle.py": {
+        "before_sha256": "e065ddb0fec27bf15da5b09e8416a9ae9a5a714edc92e1a763d11dff85371082",
+        "after_sha256": "3e656e4cbbb0be65f1e27f6414018322dd0b0d65203ec2db77ebc53772ef3408",
+        "ast_equal": true
+      },
+      "scripts/cell_experiments/online_v4/circuit_bundle_online.py": {
+        "before_sha256": "2df228b6e8cab16b59ba69e8ef2182fcdf35fa9c3a7f79bbe0ad9a2d8ec73c67",
+        "after_sha256": "e199c66c154cc6f88890bd520957c97842c6844b6cc0e9e7aff667fa12ee6f34",
+        "ast_equal": true
+      },
+      "scripts/cell_experiments/online_v4/test_circuit_bundle_online.py": {
+        "before_sha256": "046004967052f60ac86922fecb95e9c0045f58eeb23aa08a4f2c550d23e44b3f",
+        "after_sha256": "949f6c2921cbcd0268a9c8d8428ae82e7a14d50948fa7a9c4203cfe3374d3cff",
+        "ast_equal": true
+      },
+      "qualification/router-online-entry-20261128/entry_probe.py": {
+        "before_sha256": "bd05019cba59654eb0d240ec9b1a8a3421b5101298aeb8e447153adffed4ed4a",
+        "after_sha256": "c4848d423b38368ced90e8c097a4833d0cfbc531de23335e0b5565f6ac77a778",
+        "ast_equal": true
+      }
+    },
+    "formatter_sources": {
+      "justfile": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "scripts/format.py": "8d93d7a6261bbe5f2b9fceea228154f0be29f721015d05b4f538c30076dd80b3",
+      "scripts/just-shell.py": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "scripts/pyproject.toml": "0b6799e50e7d0e58834615ccd885e23a78acd7b89f43f37b315cdb355cd05fc0",
+      "scripts/uv.lock": "6b8e7a82d1a4f4c5d59ce57cf8be472ea031c6fb0a905506258d434132b3c99c"
+    },
+    "semantic_tests_run_after_formatting": false
+  },
+  "raw_archive": {
+    "path": "qualification/router-online-entry-20261128/raw-evidence.tar.gz",
+    "bytes": 441272,
+    "sha256": "a4c5c19defd2ecdae99a7518aeba8ca0c23d89607f6548e9982fb466cae493c3",
+    "regular_members": 264,
+    "all_bytes_verified_against_index": true
+  },
+  "measurement_semantics": {
+    "scripted_fit_model_loads": "counts substituted loader calls; verifies original model bytes but does not parse Torch tensors or construct neural models",
+    "fit_cpu_seconds": "time.process_time sums process threads; not single-thread CPU; may exceed wall seconds",
+    "outer_cost_conclusion": "append outer wall sum was higher than repeated-batch outer wall sum in this scripted exercise"
+  }
+}
