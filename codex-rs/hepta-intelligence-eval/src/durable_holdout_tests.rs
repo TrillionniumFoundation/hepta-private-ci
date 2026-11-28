@@ -143,6 +143,24 @@ fn durable_reopen_prevents_holdout_reuse() {
 }
 
 #[test]
+#[cfg(unix)]
+fn owner_drop_releases_lock_with_an_inherited_description() {
+    let directory = Directory::new();
+    let store = directory.create();
+    let duplicate = store.file.try_clone().unwrap();
+    let anchor = store.anchor();
+    assert_eq!(
+        DurableFinalHoldoutJournalV1::recover(directory.file(), digest("binding"), anchor).err(),
+        Some(DurableHoldoutError::Busy)
+    );
+    drop(store);
+    assert!(
+        DurableFinalHoldoutJournalV1::recover(directory.file(), digest("binding"), anchor).is_ok()
+    );
+    drop(duplicate);
+}
+
+#[test]
 fn consumption_survives_a_distinct_process() {
     let directory = Directory::new();
     let mut store = directory.create();

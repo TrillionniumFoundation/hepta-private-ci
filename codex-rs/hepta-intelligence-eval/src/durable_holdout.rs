@@ -22,6 +22,7 @@ use crate::FinalHoldoutJournalV1;
 use crate::HoldoutUseDispositionV1;
 use crate::closure::decode_holdout_plan;
 use crate::closure::encode_holdout_plan;
+use crate::holdout_file_lock::HoldoutFileLock;
 use codex_hepta_types::Digest32;
 
 const MAGIC: &[u8; 8] = b"HEPTHO01";
@@ -85,7 +86,7 @@ impl From<io::Error> for DurableHoldoutError {
 }
 
 pub struct DurableFinalHoldoutJournalV1 {
-    file: File,
+    file: HoldoutFileLock,
     journal: FinalHoldoutJournalV1,
     binding: Digest32,
     length: u64,
@@ -93,8 +94,8 @@ pub struct DurableFinalHoldoutJournalV1 {
 }
 impl DurableFinalHoldoutJournalV1 {
     /// Explicit initialization only; never use creation as a recovery fallback.
-    pub fn create(mut file: File, binding: Digest32) -> Result<Self, DurableHoldoutError> {
-        acquire(&file, binding)?;
+    pub fn create(file: File, binding: Digest32) -> Result<Self, DurableHoldoutError> {
+        let mut file = acquire(file, binding)?;
         if file.metadata()?.len() != 0 {
             return Err(DurableHoldoutError::AlreadyInitialized);
         }
@@ -118,11 +119,11 @@ impl DurableFinalHoldoutJournalV1 {
     /// Replay without trimming, recreating or inferring an anchor from this file.
     /// The minimum anchor must survive independently of backups of this store.
     pub fn recover(
-        mut file: File,
+        file: File,
         binding: Digest32,
         minimum: HoldoutAnchorV1,
     ) -> Result<Self, DurableHoldoutError> {
-        acquire(&file, binding)?;
+        let mut file = acquire(file, binding)?;
         if (minimum.sequence == 0) != minimum.head.is_zero()
             || minimum.sequence > MAX_RECORDS as u64
         {
@@ -134,7 +135,7 @@ impl DurableFinalHoldoutJournalV1 {
         }
         file.seek(SeekFrom::Start(0))?;
         let mut bytes = Vec::new();
-        (&mut file).take(MAX_BYTES + 1).read_to_end(&mut bytes)?;
+        (&mut *file).take(MAX_BYTES + 1).read_to_end(&mut bytes)?;
         if bytes.len() as u64 != length {
             return Err(DurableHoldoutError::Corrupt);
         }
@@ -321,14 +322,14 @@ impl DurableFinalHoldoutJournalV1 {
     }
 }
 
-fn acquire(file: &File, binding: Digest32) -> Result<(), DurableHoldoutError> {
+fn acquire(file: File, binding: Digest32) -> Result<HoldoutFileLock, DurableHoldoutError> {
     if binding.is_zero() {
         return Err(DurableHoldoutError::Binding);
     }
     if !file.metadata()?.is_file() {
         return Err(DurableHoldoutError::NotRegular);
     }
-    file.try_lock().map_err(|error| match error {
+    HoldoutFileLock::acquire(file).map_err(|error| match error {
         TryLockError::WouldBlock => DurableHoldoutError::Busy,
         TryLockError::Error(error) => DurableHoldoutError::Io(error.kind()),
     })
