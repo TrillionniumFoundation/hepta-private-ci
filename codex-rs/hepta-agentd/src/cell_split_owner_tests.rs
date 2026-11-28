@@ -8,6 +8,8 @@ use tempfile::NamedTempFile;
 
 use super::*;
 
+const ERROR_LOCK_VIOLATION: i32 = 33;
+
 fn id(raw: &str) -> StableId {
     StableId::new(raw).expect("valid fixture stable id")
 }
@@ -652,11 +654,26 @@ fn live_owner_rejects_same_length_header_tampering_before_any_external_effect() 
     let file = NamedTempFile::new().expect("temp ledger");
     let p = plan();
     let mut owner = CellSplitExecutionOwnerV1::bootstrap(reopen(&file), p).expect("bootstrap");
+    let original_progress = owner.progress();
     let original_length = reopen(&file).metadata().expect("metadata").len();
 
     let mut tamper = reopen(&file);
     tamper.seek(SeekFrom::Start(12)).expect("seek header");
-    tamper.write_all(&[0xf5]).expect("change scope bytes");
+    let write = tamper.write_all(&[0xf5]);
+    // Windows enforces the live file lock before the verifier sees any change.
+    if cfg!(windows) {
+        assert_eq!(
+            write
+                .expect_err("Windows must deny the second handle's write")
+                .raw_os_error(),
+            Some(ERROR_LOCK_VIOLATION)
+        );
+        drop(tamper);
+        assert_eq!(owner.verify_live_ledger(), Ok(()));
+        assert_eq!(owner.progress(), original_progress);
+        return;
+    }
+    write.expect("change scope bytes");
     tamper.sync_all().expect("sync same-length corruption");
     drop(tamper);
     assert_eq!(
@@ -678,6 +695,7 @@ fn live_owner_rejects_same_length_accepted_frame_tampering_before_resume() {
     let mut actors = MockOwners::default();
     assert_eq!(owner.drive(&mut actors), Err(CellSplitErrorV1::Unapproved));
     assert_eq!(actors.attempts.len(), 3);
+    let original_progress = owner.progress();
 
     let frame_boundary = HEADER_SIZE as u64 + 4 + FRAME_FIXED_SIZE as u64 - 1;
     let original_length = reopen(&file).metadata().expect("metadata").len();
@@ -685,9 +703,21 @@ fn live_owner_rejects_same_length_accepted_frame_tampering_before_resume() {
     tamper
         .seek(SeekFrom::Start(frame_boundary))
         .expect("seek frame");
-    tamper
-        .write_all(&[0x5a])
-        .expect("corrupt same-size frame checksum");
+    let write = tamper.write_all(&[0x5a]);
+    if cfg!(windows) {
+        assert_eq!(
+            write
+                .expect_err("Windows must deny the second handle's write")
+                .raw_os_error(),
+            Some(ERROR_LOCK_VIOLATION)
+        );
+        drop(tamper);
+        assert_eq!(owner.verify_live_ledger(), Ok(()));
+        assert_eq!(owner.progress(), original_progress);
+        assert_eq!(actors.attempts.len(), 3);
+        return;
+    }
+    write.expect("corrupt same-size frame checksum");
     tamper.sync_all().expect("sync frame corruption");
     drop(tamper);
     assert_eq!(
