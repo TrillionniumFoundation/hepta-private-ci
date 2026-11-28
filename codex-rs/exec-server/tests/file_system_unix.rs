@@ -1202,7 +1202,10 @@ async fn file_system_bounded_authorized_read_rejects_symlink_and_parent_escape(
         assert_unsupported_remote_bounded_read(&error);
     } else if matches!(implementation, FileSystemImplementation::Remote) {
         assert_eq!(error.kind(), std::io::ErrorKind::InvalidInput);
-        assert_eq!(error.to_string(), "remote authorized file read was rejected");
+        assert_eq!(
+            error.to_string(),
+            "remote authorized file read was rejected"
+        );
     } else {
         assert_sandbox_denied(&error);
     }
@@ -1225,7 +1228,10 @@ async fn file_system_bounded_authorized_read_rejects_symlink_and_parent_escape(
         assert_unsupported_remote_bounded_read(&error);
     } else if matches!(implementation, FileSystemImplementation::Remote) {
         assert_eq!(error.kind(), std::io::ErrorKind::InvalidInput);
-        assert_eq!(error.to_string(), "remote authorized file read was rejected");
+        assert_eq!(
+            error.to_string(),
+            "remote authorized file read was rejected"
+        );
     } else {
         assert_normalized_path_rejected(&error);
     }
