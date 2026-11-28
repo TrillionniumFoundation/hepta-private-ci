@@ -159,7 +159,17 @@ fn windows_recovery_rejects_root_replacement_and_new_sidecars() -> anyhow::Resul
         .config
         .bind_existing_recovery_database(&fixture.home.join("source.sqlite3"))?;
     let old = fixture._temp.path().join("retained");
+    let blocked = std::fs::rename(&fixture.home, &old)
+        .expect_err("an open child prevents renaming its Windows parent directory");
+    assert_eq!(blocked.kind(), std::io::ErrorKind::PermissionDenied);
+    guard.verify_inspection_unchanged()?;
+    // Keep the same retained file handle alive while moving its directory.
+    // Windows permits moving the share-delete child itself, but not its parent
+    // while that child remains inside it. Restore the original final layout.
+    let parked_source = fixture._temp.path().join("retained-source.sqlite3");
+    std::fs::rename(fixture.home.join("source.sqlite3"), &parked_source)?;
     std::fs::rename(&fixture.home, &old)?;
+    std::fs::rename(&parked_source, old.join("source.sqlite3"))?;
     let replacement = PrivateDirectory::open_or_create(&fixture.home)?;
     replacement.create_new("source.sqlite3")?.sync_all()?;
     assert_eq!(

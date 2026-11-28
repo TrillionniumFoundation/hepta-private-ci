@@ -6,6 +6,7 @@ on:
       - "codex-rs/hepta-agentd/**"
       - "codex-rs/hepta-prompt-registry/**"
       - "codex-rs/hepta-shadow-qualification/**"
+      - "codex-rs/state/**"
       - "codex-rs/Cargo.toml"
       - "codex-rs/Cargo.lock"
       - "codex-rs/.config/nextest.toml"
@@ -23,7 +24,7 @@ concurrency:
 
 jobs:
   owners:
-    name: Complete Windows agentd, registry, and shadow owners
+    name: Complete Windows agentd, registry, shadow, and state owners
     runs-on: windows-latest
     timeout-minutes: 60
     env:
@@ -132,7 +133,7 @@ jobs:
           (output / "nextest.toml").write_text(configured)
           PY
 
-      - name: List every original test in all three owners
+      - name: List every original test in all four owners
         shell: bash
         working-directory: codex-rs
         run: |
@@ -141,7 +142,7 @@ jobs:
             --cargo-profile "$CODEX_CI_PROFILE" --profile default --message-format json \
             --config-file "$RUNNER_TEMP/windows-hepta-owners/nextest.toml" \
             -p codex-hepta-agentd -p codex-hepta-prompt-registry \
-            -p codex-hepta-shadow-qualification \
+            -p codex-hepta-shadow-qualification -p codex-state \
             > "$RUNNER_TEMP/windows-hepta-owners/test-list.json"
 
       - name: Run complete original owners with the unchanged CI test policy
@@ -153,7 +154,7 @@ jobs:
             --cargo-profile "$CODEX_CI_PROFILE" --profile default \
             --config-file "$RUNNER_TEMP/windows-hepta-owners/nextest.toml" \
             -p codex-hepta-agentd -p codex-hepta-prompt-registry \
-            -p codex-hepta-shadow-qualification \
+            -p codex-hepta-shadow-qualification -p codex-state \
             2>&1 | tee "$RUNNER_TEMP/windows-hepta-owners/tests.log"
 
       - name: Retain actual results and verify complete source preservation
@@ -200,7 +201,7 @@ jobs:
                       expected.append((binary, name))
           if owners != {
               "codex-hepta-agentd", "codex-hepta-prompt-registry",
-              "codex-hepta-shadow-qualification",
+              "codex-hepta-shadow-qualification", "codex-state",
           }:
               raise RuntimeError("the complete owner inventory differs")
           cases = list(ET.parse(junit).getroot().iter("testcase"))
