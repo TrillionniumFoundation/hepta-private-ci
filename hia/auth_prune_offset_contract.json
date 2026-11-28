@@ -1,0 +1,129 @@
+{
+  "schema": "codex.hia.auth-prune-offset-contract.v1",
+  "reference_commit": "756f7a31ad4373809a00da65a91ba1ca4571f6cb",
+  "scope": "Login token refresh (5 minutes), refresh fallback (8 days), and extension-resource pruning (7 days) use the actual native duration/date calculations. Original clocks, DateTime comparisons, auth parsing, filesystem operations, and test bodies remain.",
+  "compiler_sha256": "76fe758bc49499046169a5b4798c31d57366344c23530b35bc489e4008639273",
+  "production_native_modules": 42,
+  "qualified_components_reused": {
+    "duration_units": {
+      "source_sha256": "1dab3ce8a1440d109e60d9f58c5a4c3d2e9905678eccf42f9baa272727ca1c6d",
+      "core_sha256": "24a0209fdab96d36b69501ebf88405a2dbee716aa4985fb297d495130acab0de",
+      "object_sha256": "91d6edb528ef762f7bfda49d9e7c73ca5116ca8701ae0bd458b5736efeb59a85"
+    },
+    "datetime_arithmetic": {
+      "source_sha256": "b1d1a41087136d1c67fcf8174b08d7eb957483a9b96880ecf0a849dd0bb2a0b0",
+      "core_sha256": "89074c838c959bcdb6532b642b7781fd6b41a642db5ef7b2706b57a47b3b92e4",
+      "object_sha256": "f2db029b8a6439acf4cc2833c2d0ff261d264c68726538b0e4fa049ee4aadf13"
+    }
+  },
+  "complete_original_rust_files": 65,
+  "source_inventory_sha256": "f5a0d54ae6a6b23a277fb58910a8953ab485b58684f568bb7aa37cbfdd0c9def",
+  "calculation_fragments": [
+    {
+      "kind": "original",
+      "name": "token",
+      "bytes": 154,
+      "sha256": "0f32cfd9700c2b8697dd1ab9906f4bc7b48589823e6687617f5080e4aa2e5467"
+    },
+    {
+      "kind": "original",
+      "name": "fallback",
+      "bytes": 83,
+      "sha256": "6dfad9f041a20988f7d20496823e02a0f70d17e02f5b1b5451b339902e51f7ef"
+    },
+    {
+      "kind": "original",
+      "name": "prune",
+      "bytes": 168,
+      "sha256": "dd9c50aa88f03a68877acff2e558effcef4e3ec3a65f98414a821724f0dfda4a"
+    },
+    {
+      "kind": "current",
+      "name": "token",
+      "bytes": 995,
+      "sha256": "04d2154f93b806bcc78d211d7d4380e95e8e26308ee08f076a6ea73dc6c24dc6"
+    },
+    {
+      "kind": "current",
+      "name": "fallback",
+      "bytes": 804,
+      "sha256": "6a7396acfa11aa36b959f35ea9d368d45e0f648f3b60db60ebd1a3dbaac28986"
+    },
+    {
+      "kind": "current",
+      "name": "prune",
+      "bytes": 685,
+      "sha256": "7d00e1b6466ea80f7579603e635fa98258cde9ef1bcdb175a8a8e8836960825c"
+    }
+  ],
+  "generated_source_sha256": "705a84442cbf8d72547d7c171e93033b050ab2a20db0b17460eca87dfc23375c",
+  "transport": {
+    "bytes": 3689,
+    "sha256": "6157b45fe16874aba7ba3c195561b5f75699ee874ea45fcb3185ec06c335a945"
+  },
+  "input_cases": 166417,
+  "input_sha256": "311f154d267b3667aee88a5baf1a13fa9ef53b3ed12cb10e4885b09bf2dfa55b",
+  "observations": {
+    "input_cases": 166417,
+    "comparisons": 1497753,
+    "typed_cases": [
+      466359,
+      466359,
+      466359
+    ],
+    "statuses": [
+      [
+        0,
+        466314,
+        45,
+        0
+      ],
+      [
+        0,
+        466272,
+        0,
+        87
+      ],
+      [
+        0,
+        466323,
+        0,
+        36
+      ]
+    ],
+    "decisions": [
+      [
+        155436,
+        310878
+      ],
+      [
+        310850,
+        155422
+      ],
+      [
+        155443,
+        310880
+      ]
+    ],
+    "clock_reads_per_implementation": [
+      466359,
+      466359,
+      0
+    ],
+    "outside_typed_domain": 10964,
+    "unavailable_boundary_or_neighbor": [
+      47,
+      89,
+      38
+    ]
+  },
+  "trace_raw_bytes": 155766312,
+  "trace_raw_sha256": "219f5bf321bf7124f00c406f237ff06933a41f4fdfae68bee46660755867e9ea",
+  "coverage": "Retain all 166327 original calendar operands, add 90 clock inputs at the three real offset-overflow boundaries, and observe all three actual caller comparisons at the exact original cutoff and each immediate nanosecond neighbor. Invalid DateTime operands and unavailable peer preparation remain explicit in the complete trace.",
+  "claims": {
+    "formal_current_tree_qualified": false,
+    "whole_production_crates_qualified": false,
+    "chrono_removed": false,
+    "legacy_retirement": false
+  }
+}
