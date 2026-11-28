@@ -16,6 +16,7 @@ use anyhow::bail;
 use codex_protocol::config_types::WindowsSandboxLevel;
 use codex_protocol::models::PermissionProfile;
 use codex_utils_absolute_path::AbsolutePathBuf;
+use windows_sys::Win32::Foundation::STATUS_DLL_INIT_FAILED;
 
 pub const CODEX_WINDOWS_SANDBOX_ARG1: &str = "--run-as-windows-sandbox";
 
@@ -203,7 +204,11 @@ async fn run_windows_sandbox_wrapper_request(request: WindowsSandboxWrapperReque
         })
         .await?;
 
-    Ok(crate::forward_sandbox_session_stdio(spawned).await)
+    let exit_code = crate::forward_sandbox_session_stdio(spawned).await;
+    if exit_code == STATUS_DLL_INIT_FAILED {
+        eprintln!("Windows sandbox child failed to initialize (STATUS_DLL_INIT_FAILED)");
+    }
+    Ok(exit_code)
 }
 
 fn parse_windows_sandbox_wrapper_args(args: Vec<String>) -> Result<WindowsSandboxWrapperRequest> {
