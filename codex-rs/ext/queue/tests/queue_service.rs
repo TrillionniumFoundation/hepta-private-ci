@@ -2965,6 +2965,10 @@ async fn registered_queue_waits_for_terminal_cleanup_without_admitting_other_cal
         })
         .await;
         assert!(queued_turn.error.is_none(), "queued turn did not succeed");
+        // TurnComplete precedes queue reconciliation during terminal cleanup.
+        if let Some(completion) = test.codex.pending_admission_fence_completion() {
+            completion.await;
+        }
         anyhow::Ok(())
     })
     .await??;
