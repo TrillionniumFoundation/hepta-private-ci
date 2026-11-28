@@ -187,11 +187,15 @@ async fn processor_exit_resets_noise_harness_stream() -> Result<()> {
             result: serde_json::Value::Null,
         }))
         .await?;
-    assert!(matches!(
-        timeout(Duration::from_secs(1), connection.incoming_rx.recv()).await?,
-        Some(JsonRpcConnectionEvent::Disconnected { reason: Some(reason) })
-            if reason == "Noise relay stream reset"
-    ));
+    let event = timeout(Duration::from_secs(1), connection.incoming_rx.recv()).await?;
+    assert!(
+        matches!(
+            &event,
+            Some(JsonRpcConnectionEvent::Disconnected { reason: Some(reason) })
+                if reason == "Noise relay stream reset"
+        ),
+        "expected a virtual stream reset, got {event:?}"
+    );
     for task in connection.task_handles {
         task.abort();
         let _ = task.await;
