@@ -86,6 +86,7 @@ const ROLE_MODEL: &str = "gpt-5.4";
 const ROLE_REASONING_EFFORT: ReasoningEffort = ReasoningEffort::High;
 const SUBAGENT_START_CONTEXT: &str = "subagent start context reaches child";
 const SUBAGENT_STOP_CONTINUATION: &str = "continue only the child";
+const SUBAGENT_ASYNC_PERSISTENCE_TIMEOUT: Duration = Duration::from_secs(20);
 const INTERNAL_SUBAGENT_PROMPT: &str = "internal subagent: review";
 const FULL_HISTORY_MULTI_AGENT_MODE_HINT: &str = "Delegate independent work to another agent.";
 const FULL_HISTORY_SUBAGENT_DEVELOPER_INSTRUCTIONS: &str =
@@ -328,7 +329,8 @@ async fn wait_for_hook_log(
     filename: &str,
     expected_len: usize,
 ) -> Result<Vec<serde_json::Value>> {
-    let deadline = Instant::now() + Duration::from_secs(2);
+    // An observed model request does not fence follow-up hooks or persistence.
+    let deadline = Instant::now() + SUBAGENT_ASYNC_PERSISTENCE_TIMEOUT;
     loop {
         let inputs = read_hook_log(home, filename)?;
         if inputs.len() >= expected_len {
@@ -497,7 +499,7 @@ async fn setup_turn_one_with_custom_spawned_child(
             .codex
             .rollout_path()
             .ok_or_else(|| anyhow::anyhow!("expected parent rollout path"))?;
-        let deadline = Instant::now() + Duration::from_secs(6);
+        let deadline = Instant::now() + SUBAGENT_ASYNC_PERSISTENCE_TIMEOUT;
         loop {
             let has_notification = tokio::fs::read_to_string(&rollout_path)
                 .await
