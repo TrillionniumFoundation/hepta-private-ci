@@ -9,11 +9,69 @@ use crate::AcceptanceError;
 // Windows SDK file flags. Keep the final path component as a reparse point so
 // its own handle attributes can reject it instead of inspecting its target.
 const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
+const FILE_FLAG_BACKUP_SEMANTICS: u32 = 0x0200_0000;
 const FILE_ATTRIBUTE_DIRECTORY: u64 = 0x0010;
 const FILE_ATTRIBUTE_REPARSE_POINT: u64 = 0x0400;
 
 pub(super) fn configure_open(options: &mut OpenOptions) {
     options.custom_flags(FILE_FLAG_OPEN_REPARSE_POINT);
+}
+
+#[derive(Debug, Eq, PartialEq)]
+struct DirectoryIdentity {
+    file_index: u64,
+    volume_serial_number: u64,
+}
+
+impl DirectoryIdentity {
+    fn capture(file: &File) -> Result<Self, AcceptanceError> {
+        let information = winapi_util::file::information(file)?;
+        let attributes = information.file_attributes();
+        if attributes & FILE_ATTRIBUTE_DIRECTORY == 0
+            || attributes & FILE_ATTRIBUTE_REPARSE_POINT != 0
+        {
+            return Err(invalid(
+                "sidecar parent must be a directory without reparse points",
+            ));
+        }
+        Ok(Self {
+            file_index: information.file_index(),
+            volume_serial_number: information.volume_serial_number(),
+        })
+    }
+}
+
+pub(super) struct DirectoryHandle {
+    file: File,
+    identity: DirectoryIdentity,
+}
+
+impl DirectoryHandle {
+    pub(super) fn open(path: &Path) -> Result<Self, AcceptanceError> {
+        // CreateFile requires backup semantics for directories, and
+        // FlushFileBuffers requires a handle opened with write access.
+        let file = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
+            .open(path)?;
+        let identity = DirectoryIdentity::capture(&file)?;
+        Ok(Self { file, identity })
+    }
+
+    pub(super) fn sync_unchanged(&self, path: &Path) -> Result<(), AcceptanceError> {
+        let current = Self::open(path)?;
+        if current.identity != self.identity
+            || DirectoryIdentity::capture(&self.file)? != self.identity
+        {
+            return Err(invalid("sidecar parent changed before directory sync"));
+        }
+        self.file.sync_all()?;
+        if Self::open(path)?.identity != self.identity {
+            return Err(invalid("sidecar parent changed during directory sync"));
+        }
+        Ok(())
+    }
 }
 
 #[derive(Debug, Eq, PartialEq)]

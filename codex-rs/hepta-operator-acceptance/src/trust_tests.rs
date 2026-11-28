@@ -2,7 +2,6 @@ use std::fs::OpenOptions;
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
-use std::process::Command;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
@@ -127,9 +126,11 @@ impl TrustFixture {
             .canonicalize()
             .expect("canonical trust root");
         let key = root.join("operator-key");
-        let generated = Command::new("/usr/bin/ssh-keygen")
+        // OpenSSH gets relative names; the policy keeps the canonical custody root.
+        let generated = crate::test_support::ssh_keygen()
+            .current_dir(&root)
             .args(["-q", "-t", "ed25519", "-N", "", "-f"])
-            .arg(&key)
+            .arg(key.strip_prefix(&root).expect("key inside fixture root"))
             .status()
             .expect("start ssh-keygen");
         assert!(generated.success(), "generate test-only Ed25519 key");
@@ -144,9 +145,14 @@ impl TrustFixture {
             format!("operator@example {0} {1}\n", fields[0], fields[1]).as_bytes(),
         );
 
-        let fingerprint_output = Command::new("/usr/bin/ssh-keygen")
+        let fingerprint_output = crate::test_support::ssh_keygen()
+            .current_dir(&root)
             .args(["-E", "sha256", "-lf"])
-            .arg(key.with_extension("pub"))
+            .arg(
+                key.with_extension("pub")
+                    .strip_prefix(&root)
+                    .expect("public key inside fixture root"),
+            )
             .output()
             .expect("fingerprint generated public key");
         assert!(fingerprint_output.status.success());
@@ -209,11 +215,20 @@ impl TrustFixture {
     fn sign(&self, statement: &[u8], namespace: &str, name: &str) -> PathBuf {
         let statement_path = self.root.join(name);
         write_private(&statement_path, statement);
-        let signed = Command::new("/usr/bin/ssh-keygen")
+        let signed = crate::test_support::ssh_keygen()
+            .current_dir(&self.root)
             .args(["-Y", "sign", "-f"])
-            .arg(&self.key)
+            .arg(
+                self.key
+                    .strip_prefix(&self.root)
+                    .expect("key inside fixture root"),
+            )
             .args(["-n", namespace])
-            .arg(&statement_path)
+            .arg(
+                statement_path
+                    .strip_prefix(&self.root)
+                    .expect("statement inside fixture root"),
+            )
             .status()
             .expect("start SSHSIG signer for test fixture");
         assert!(signed.success(), "create test-only SSHSIG");
