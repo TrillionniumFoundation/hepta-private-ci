@@ -2,16 +2,24 @@ use super::*;
 
 impl StateRuntime {
     pub async fn get_backfill_state(&self) -> anyhow::Result<crate::BackfillState> {
-        self.ensure_backfill_state_row().await?;
-        let row = sqlx::query(
-            r#"
+        let read_state = || {
+            sqlx::query(
+                r#"
 SELECT status, last_watermark, last_success_at
 FROM backfill_state
 WHERE id = 1
-            "#,
-        )
-        .fetch_one(self.pool.as_ref())
-        .await?;
+                "#,
+            )
+        };
+        // The singleton is normally present. Do not take a second connection
+        // or try to acquire a writer merely to report an existing status.
+        let row = match read_state().fetch_optional(self.pool.as_ref()).await? {
+            Some(row) => row,
+            None => {
+                self.ensure_backfill_state_row().await?;
+                read_state().fetch_one(self.pool.as_ref()).await?
+            }
+        };
         crate::BackfillState::try_from_row(&row)
     }
 
