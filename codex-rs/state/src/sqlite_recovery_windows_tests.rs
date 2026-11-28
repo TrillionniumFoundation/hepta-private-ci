@@ -334,3 +334,59 @@ async fn windows_materialized_database_replays_only_its_copied_wal() -> anyhow::
     source.close().await;
     Ok(())
 }
+
+#[tokio::test]
+async fn windows_canonical_recovery_alias_retains_identity_and_rejects_other_roots()
+-> anyhow::Result<()> {
+    let fixture = Fixture::new()?;
+    let other = Fixture::new()?;
+    fixture.write("source.sqlite3", b"retained source")?;
+    fixture.directory.sync_all()?;
+    let source_path = fixture.home.join("source.sqlite3");
+    let canonical_path = source_path.canonicalize()?;
+    assert_ne!(canonical_path, source_path);
+    let before = (
+        snapshot_private_file(fixture.directory.as_file())?,
+        snapshot_private_file(&fixture.directory.open_read("source.sqlite3")?)?,
+        std::fs::read(&source_path)?,
+    );
+    let guard = fixture
+        .config
+        .bind_existing_recovery_database(&canonical_path)?;
+    guard.verify_inspection_unchanged()?;
+    assert!(matches!(
+        fixture
+            .config
+            .open_identity_bound_durable_evidence_pool(guard.clone())
+            .await,
+        Err(SqliteRecoveryError::Unavailable)
+    ));
+    assert!(matches!(
+        other
+            .config
+            .bind_existing_recovery_database(&canonical_path),
+        Err(SqliteRecoveryError::Indeterminate)
+    ));
+    assert!(matches!(
+        other.config.open_immutable_recovery_pool(&guard).await,
+        Err(SqliteRecoveryError::Indeterminate)
+    ));
+    let outside = other.home.join("candidate.sqlite3");
+    assert!(matches!(
+        fixture
+            .config
+            .materialize_identity_bound_recovery_copy(&guard, &outside),
+        Err(SqliteRecoveryError::Indeterminate)
+    ));
+    assert!(!outside.exists());
+    guard.verify_inspection_unchanged()?;
+    assert_eq!(
+        (
+            snapshot_private_file(fixture.directory.as_file())?,
+            snapshot_private_file(&fixture.directory.open_read("source.sqlite3")?)?,
+            std::fs::read(&source_path)?,
+        ),
+        before
+    );
+    Ok(())
+}
