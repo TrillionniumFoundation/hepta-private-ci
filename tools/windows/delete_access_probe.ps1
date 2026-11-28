@@ -121,6 +121,18 @@ public static class DeleteAccessObservation {
             InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, PropagationFlags.None, AccessControlType.Allow));
         Directory.SetAccessControl(path, security);
     }
+    static void SetProtectedParent(string path, string logon, bool deleteChild) {
+        // A paired causal observation on a new fixture only: normalize inherited
+        // grants so the sole difference is FILE_DELETE_CHILD on ordinary ACEs.
+        var security = new DirectorySecurity();
+        security.SetAccessRuleProtection(true, false);
+        uint mask = deleteChild ? 0x001f01ffu : 0x001f01bfu;
+        foreach (string sid in new[] { logon, "S-1-1-0" }) {
+            security.AddAccessRule(new FileSystemAccessRule(new SecurityIdentifier(sid), (FileSystemRights)mask,
+                InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, PropagationFlags.None, AccessControlType.Allow));
+        }
+        Directory.SetAccessControl(path, security);
+    }
     static Dictionary<string, object> Check(string path, IntPtr token, uint mask) {
         IntPtr owner, group, acl, sacl, descriptor;
         uint error = GetNamedSecurityInfo(path, 1, 7, out owner, out group, out acl, out sacl, out descriptor);
@@ -186,13 +198,15 @@ public static class DeleteAccessObservation {
                 allocated.Add(sid);
                 caps[index] = new SidAndAttributes { Sid = sid, Attributes = 0 };
             }
-            string[] modes = { "unrestricted-baseline", "original-flags-13", "without-lua-flags-9", "full-restriction-flags-5", "full-restriction-flags-1" };
-            uint[] flags = { 0, 13, 9, 5, 1 };
+            string[] modes = { "unrestricted-baseline", "original-flags-13", "without-lua-flags-9", "full-restriction-flags-5", "full-restriction-flags-1",
+                "original-flags-13-protected-parent-full", "original-flags-13-protected-parent-without-delete-child" };
+            uint[] flags = { 0, 13, 9, 5, 1, 13, 13 };
             for (int mode = 0; mode < modes.Length; mode++) {
                 string root = Path.Combine(output, modes[mode]);
                 Directory.CreateDirectory(root);
                 Grant(root, logon, 0x1f01ff);
                 Grant(root, "S-1-1-0", 0x1f01ff);
+                if (mode >= 5) SetProtectedParent(root, logon, mode == 5);
                 string[] paths = { Path.Combine(root, "workspace"), Path.Combine(root, "temp"), Path.Combine(root, "outside") };
                 for (int index = 0; index < paths.Length; index++) {
                     Directory.CreateDirectory(paths[index]);
@@ -261,7 +275,7 @@ public static class DeleteAccessObservation {
             return new Dictionary<string, object> { { "scope", "Windows API diagnostics only; no production or full test qualification" },
                 { "os", Environment.OSVersion.VersionString }, { "process_bits", IntPtr.Size * 8 },
                 { "flags_source", "codex-rs/windows-sandbox-rs/src/token.rs" },
-                { "source_behavior", "Original capability-only restricting SID set, equivalent default-DACL grants, traverse privilege and write ACE mask; restricted modes vary only the CreateRestrictedToken flags" },
+                { "source_behavior", "The original five modes preserve the capability-only restricting SID set, equivalent default-DACL grants, traverse privilege and write ACE mask, varying only CreateRestrictedToken flags. The final pair keeps original flags 13 and differs only in ordinary parent ACE FILE_DELETE_CHILD under a protected fixture DACL." },
                 { "observations", observations } };
         } finally {
             foreach (IntPtr sid in allocated) LocalFree(sid);
@@ -273,4 +287,4 @@ public static class DeleteAccessObservation {
 
 $result = [DeleteAccessObservation]::Run($OutputDirectory)
 $result | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath (Join-Path $OutputDirectory 'observations.json') -Encoding UTF8
-Write-Output 'Recorded all five modes; these observations are not a production pass.'
+Write-Output 'Recorded all seven modes; these observations are not a production pass.'
