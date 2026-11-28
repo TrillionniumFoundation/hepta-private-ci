@@ -390,3 +390,101 @@ async fn windows_canonical_recovery_alias_retains_identity_and_rejects_other_roo
     );
     Ok(())
 }
+
+#[test]
+fn windows_materialization_accepts_both_root_spellings_and_preserves_bound_sources()
+-> anyhow::Result<()> {
+    for canonical_source in [false, true] {
+        for canonical_target in [false, true] {
+            let fixture = Fixture::new()?;
+            let other = Fixture::new()?;
+            let names = [
+                "source.sqlite3",
+                "source.sqlite3-wal",
+                "source.sqlite3-shm",
+                "source.sqlite3-journal",
+            ];
+            for name in names {
+                fixture.write(name, name.as_bytes())?;
+            }
+            fixture.directory.sync_all()?;
+            let canonical_home = fixture.home.canonicalize()?;
+            assert_ne!(canonical_home, fixture.home);
+            let source_home = if canonical_source {
+                &canonical_home
+            } else {
+                &fixture.home
+            };
+            let target_home = if canonical_target {
+                &canonical_home
+            } else {
+                &fixture.home
+            };
+            let guard = fixture
+                .config
+                .bind_existing_recovery_database(&source_home.join(names[0]))?;
+            let before_root = snapshot_private_file(fixture.directory.as_file())?;
+            let before_other = snapshot_private_file(other.directory.as_file())?;
+            let before_sources = names
+                .iter()
+                .map(|name| {
+                    Ok((
+                        snapshot_private_file(&fixture.directory.open_read(name)?)?,
+                        std::fs::read(fixture.home.join(name))?,
+                    ))
+                })
+                .collect::<std::io::Result<Vec<_>>>()?;
+            let candidate = target_home.join("candidate.sqlite3");
+            let outside = other.home.join("candidate.sqlite3");
+            assert_eq!(
+                fixture
+                    .config
+                    .materialize_identity_bound_recovery_copy(&guard, &outside),
+                Err(SqliteRecoveryError::Indeterminate)
+            );
+            assert_eq!(
+                other
+                    .config
+                    .materialize_identity_bound_recovery_copy(&guard, &candidate),
+                Err(SqliteRecoveryError::Indeterminate)
+            );
+            assert_eq!(
+                fixture
+                    .config
+                    .materialize_identity_bound_recovery_copy(&guard, &target_home.join(names[0]),),
+                Err(SqliteRecoveryError::Indeterminate)
+            );
+            assert!(!candidate.exists());
+            assert!(!outside.exists());
+            assert_eq!(
+                snapshot_private_file(fixture.directory.as_file())?,
+                before_root
+            );
+            assert_eq!(
+                snapshot_private_file(other.directory.as_file())?,
+                before_other
+            );
+            guard.verify_inspection_unchanged()?;
+            fixture
+                .config
+                .materialize_identity_bound_recovery_copy(&guard, &candidate)?;
+            for suffix in ["", "-wal", "-journal"] {
+                assert_eq!(
+                    std::fs::read(target_home.join(format!("candidate.sqlite3{suffix}")))?,
+                    format!("source.sqlite3{suffix}").as_bytes()
+                );
+            }
+            assert!(!target_home.join("candidate.sqlite3-shm").exists());
+            for (name, expected) in names.iter().zip(before_sources) {
+                assert_eq!(
+                    (
+                        snapshot_private_file(&fixture.directory.open_read(name)?)?,
+                        std::fs::read(fixture.home.join(name))?,
+                    ),
+                    expected
+                );
+            }
+        }
+    }
+    Ok(())
+}
