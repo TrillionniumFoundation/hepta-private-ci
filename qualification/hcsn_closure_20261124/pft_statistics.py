@@ -48,7 +48,12 @@ def digest(value):
 
 
 def valid_digest(value):
-    return isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value) is not None
+    # Zero is an absent identity at the native consumer, never a usable pin.
+    return (
+        isinstance(value, str)
+        and value != "0" * 64
+        and re.fullmatch("[0-9a-f]{64}", value) is not None
+    )
 
 
 def checked_contract(value):

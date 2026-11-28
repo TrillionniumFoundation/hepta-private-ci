@@ -122,6 +122,55 @@ def launch(root, contract, packets, expected, mode="append"):
 
 
 class LedgerTests(unittest.TestCase):
+    def test_zero_contract_pins_rejected_before_database_creation(self):
+        contract, _, _, _ = fixture()
+        with tempfile.TemporaryDirectory() as tmp:
+            for field in DIGEST_FIELDS:
+                path = Path(tmp) / (field + ".db")
+                changed = dict(contract, **{field: "0" * 64})
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    StatisticsLedger(path, changed)
+                self.assertFalse(path.exists())
+
+    def test_zero_contribution_pins_rejected_before_admission(self):
+        contract, packets, _, _ = fixture()
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = StatisticsLedger(Path(tmp) / "ledger.db", contract)
+            ledger.append(packets[0], ledger.state()["head"])
+            state = ledger.state()
+            for field in ("source_sha256", "sample_ids"):
+                changed = copy.deepcopy(packets[1])
+                if field == "sample_ids":
+                    changed["body"][field][0] = "0" * 64
+                    changed["body"][field].sort()
+                else:
+                    changed["body"][field] = "0" * 64
+                changed["payload_sha256"] = digest(changed["body"])
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    ledger.append(changed, state["head"])
+                self.assertEqual(ledger.state(), state)
+            self.assertEqual(
+                ledger.append(packets[1], state["head"])["status"], "accepted"
+            )
+
+    def test_nonzero_pins_with_leading_zeroes_remain_valid(self):
+        contract, _, _, _ = fixture()
+        contract.update({field: "0" * 63 + "1" for field in DIGEST_FIELDS})
+        packet = make_packet(
+            contract,
+            "one",
+            "0" * 63 + "2",
+            ["0" * 63 + "3"],
+            np.zeros((1, 5)),
+            np.zeros((1, 2)),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = StatisticsLedger(Path(tmp) / "ledger.db", contract)
+            ledger.append(packet, ledger.state()["head"])
+            candidate = ledger.snapshot()["candidate"]
+            self.assertEqual(candidate["contract"], contract)
+            np.testing.assert_array_equal(candidate["weight"], np.zeros((5, 2)))
+
     def test_finite_inputs_cannot_export_overflowed_candidates(self):
         base, _, _, _ = fixture()
         with tempfile.TemporaryDirectory() as tmp:

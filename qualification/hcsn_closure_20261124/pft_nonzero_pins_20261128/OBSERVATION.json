@@ -1,0 +1,120 @@
+{
+  "base_hepta_commit": "b19f3f94e5985e0cabdd3f9a4b2bd6c95952dff5",
+  "base_source": {
+    "qualification/hcsn_closure_20261124/pft_statistics.py": {
+      "sha256": "dc6d7f965cfc526424f154b31e3a65ffa0454cdbeb2ae6cb6970c7fcad5b9ec5",
+      "git_blob": "1a78a1ef80576d67a0fe375d19b22b6029950ed8"
+    },
+    "qualification/hcsn_closure_20261124/pft_statistics_tests.py": {
+      "sha256": "4e473cc30c43a365988bfdb18b455eaf53a902839d0dd36c2fede66c578fa71a",
+      "git_blob": "d16e09af52fe3c82816b0ae61594af8e7516e4fa"
+    }
+  },
+  "raw_observations": {
+    "baseline.stdout.log": "",
+    "baseline.stderr.log": "test_actual_low_rank_statistics_preserve_float_bytes (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_actual_low_rank_statistics_preserve_float_bytes) ... ok\ntest_coercible_types_and_shapes_rejected_before_admission (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_coercible_types_and_shapes_rejected_before_admission) ... ok\ntest_concurrent_duplicate_and_competing_head (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_concurrent_duplicate_and_competing_head) ... ok\ntest_crash_before_and_after_commit (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_crash_before_and_after_commit) ... ok\ntest_finite_inputs_cannot_export_overflowed_candidates (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_finite_inputs_cannot_export_overflowed_candidates) ... ok\ntest_impossible_sample_rank_rejected_before_admission (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_impossible_sample_rank_rejected_before_admission) ... ok\ntest_nonzero_pins_with_leading_zeroes_remain_valid (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_nonzero_pins_with_leading_zeroes_remain_valid) ... ok\ntest_order_restart_and_independent_augmented_least_squares (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_order_restart_and_independent_augmented_least_squares) ... ok\ntest_rejections_leave_state_unchanged (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_rejections_leave_state_unchanged) ... ok\ntest_zero_contract_pins_rejected_before_database_creation (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_zero_contract_pins_rejected_before_database_creation) ... \n  test_zero_contract_pins_rejected_before_database_creation (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_zero_contract_pins_rejected_before_database_creation) (field='parent_model_sha256') ... FAIL\ntest_zero_contract_pins_rejected_before_database_creation (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_zero_contract_pins_rejected_before_database_creation) ... FAIL\ntest_zero_contribution_pins_rejected_before_admission (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_zero_contribution_pins_rejected_before_admission) ... \n  test_zero_contribution_pins_rejected_before_admission (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_zero_contribution_pins_rejected_before_admission) (field='source_sha256') ... FAIL\ntest_zero_contribution_pins_rejected_before_admission (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_zero_contribution_pins_rejected_before_admission) ... FAIL\n\n======================================================================\nFAIL: test_zero_contract_pins_rejected_before_database_creation (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_zero_contract_pins_rejected_before_database_creation) (field='parent_model_sha256')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/dev/shm/hepta-pft-zero-pin-481716a03823/qualification/hcsn_closure_20261124/pft_statistics_tests.py\", line 131, in test_zero_contract_pins_rejected_before_database_creation\n    with self.subTest(field=field), self.assertRaises(ValueError):\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_zero_contract_pins_rejected_before_database_creation (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_zero_contract_pins_rejected_before_database_creation)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/dev/shm/hepta-pft-zero-pin-481716a03823/qualification/hcsn_closure_20261124/pft_statistics_tests.py\", line 133, in test_zero_contract_pins_rejected_before_database_creation\n    self.assertFalse(path.exists())\nAssertionError: True is not false\n\n======================================================================\nFAIL: test_zero_contribution_pins_rejected_before_admission (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_zero_contribution_pins_rejected_before_admission) (field='source_sha256')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/dev/shm/hepta-pft-zero-pin-481716a03823/qualification/hcsn_closure_20261124/pft_statistics_tests.py\", line 149, in test_zero_contribution_pins_rejected_before_admission\n    with self.subTest(field=field), self.assertRaises(ValueError):\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_zero_contribution_pins_rejected_before_admission (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_zero_contribution_pins_rejected_before_admission)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/dev/shm/hepta-pft-zero-pin-481716a03823/qualification/hcsn_closure_20261124/pft_statistics_tests.py\", line 151, in test_zero_contribution_pins_rejected_before_admission\n    self.assertEqual(ledger.state(), state)\nAssertionError: {'head': '75016ee90c19fb45f9954cc064fe8ef3d873c7e6f[311 chars]')]}} != {'head': '9efbaa7ed6259a5874b5c7108a09582bb630426f1[230 chars]')]}}\nDiff is 809 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 11 tests in 0.725s\n\nFAILED (failures=4)\n",
+    "baseline.receipt.json": "{\n  \"command\": [\n    \"python\",\n    \"-B\",\n    \"-m\",\n    \"unittest\",\n    \"qualification.hcsn_closure_20261124.pft_statistics_tests\",\n    \"-v\"\n  ],\n  \"cwd\": \"/dev/shm/hepta-pft-zero-pin-481716a03823\",\n  \"returncode\": 1,\n  \"wall_seconds\": 0.8834915309998905,\n  \"finished_utc\": \"2026-11-28T23:25:43.078613+00:00\",\n  \"stdout_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n  \"stderr_sha256\": \"19357f5a92f2913a372676865568b20ec307776e6ce04f51f97e8db64e6f6808\"\n}\n",
+    "fixed.stdout.log": "",
+    "fixed.stderr.log": "test_actual_low_rank_statistics_preserve_float_bytes (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_actual_low_rank_statistics_preserve_float_bytes) ... ok\ntest_coercible_types_and_shapes_rejected_before_admission (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_coercible_types_and_shapes_rejected_before_admission) ... ok\ntest_concurrent_duplicate_and_competing_head (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_concurrent_duplicate_and_competing_head) ... ok\ntest_crash_before_and_after_commit (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_crash_before_and_after_commit) ... ok\ntest_finite_inputs_cannot_export_overflowed_candidates (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_finite_inputs_cannot_export_overflowed_candidates) ... ok\ntest_impossible_sample_rank_rejected_before_admission (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_impossible_sample_rank_rejected_before_admission) ... ok\ntest_nonzero_pins_with_leading_zeroes_remain_valid (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_nonzero_pins_with_leading_zeroes_remain_valid) ... ok\ntest_order_restart_and_independent_augmented_least_squares (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_order_restart_and_independent_augmented_least_squares) ... ok\ntest_rejections_leave_state_unchanged (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_rejections_leave_state_unchanged) ... ok\ntest_zero_contract_pins_rejected_before_database_creation (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_zero_contract_pins_rejected_before_database_creation) ... ok\ntest_zero_contribution_pins_rejected_before_admission (qualification.hcsn_closure_20261124.pft_statistics_tests.LedgerTests.test_zero_contribution_pins_rejected_before_admission) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.756s\n\nOK\n",
+    "fixed.receipt.json": "{\n  \"command\": [\n    \"python\",\n    \"-B\",\n    \"-m\",\n    \"unittest\",\n    \"qualification.hcsn_closure_20261124.pft_statistics_tests\",\n    \"-v\"\n  ],\n  \"cwd\": \"/dev/shm/hepta-pft-zero-pin-481716a03823\",\n  \"returncode\": 0,\n  \"wall_seconds\": 0.9067789040054777,\n  \"finished_utc\": \"2026-11-28T23:25:52.053352+00:00\",\n  \"stdout_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n  \"stderr_sha256\": \"821e892e6fa415fb91dd17cc15d9fcbbdf222aacdd7f06c19ace5601c0ac07aa\",\n  \"sources\": {\n    \"qualification/__init__.py\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n    \"qualification/hcsn_closure_20261124/__init__.py\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n    \"qualification/hcsn_closure_20261124/pft_linear.py\": \"4bc6333216f3be78de051c146053b301fcf845c5b45d2692065d7e8e426f0121\",\n    \"qualification/hcsn_closure_20261124/pft_statistics_codec.py\": \"3743277d867ae3897570125ac98750c26885007ba445b533fed6a4be52bb0da4\",\n    \"qualification/hcsn_closure_20261124/pft_statistics_tests.py\": \"845465f143c9e47bd215552c3be7d2dc2e199bae52767fca08f7a557082371f6\",\n    \"qualification/hcsn_closure_20261124/pft_statistics.py\": \"ce884c0100d9f42c0fa731ea6240c7b619d390974906b087d2f67e045fb2392d\"\n  }\n}\n"
+  },
+  "original_producer_zero_pin_reproduction": [
+    {
+      "candidate_retains_zero_pin": true,
+      "candidate_sha256": "e406baefca07901d801fa748494e508c04fe24f6746883e3754e6149c740bcbd",
+      "field": "parent_model_sha256",
+      "native_observation": "static source check only, not an executed native test",
+      "native_source_requires_nonzero": true,
+      "producer_checked_contract_accepts": true,
+      "producer_snapshot_emitted": true
+    },
+    {
+      "candidate_retains_zero_pin": true,
+      "candidate_sha256": "76d6aa90fabfa8ca750dfb01a271b8cf940d2095aea2e62e0ccb32fb09ec62de",
+      "field": "feature_program_sha256",
+      "native_observation": "static source check only, not an executed native test",
+      "native_source_requires_nonzero": true,
+      "producer_checked_contract_accepts": true,
+      "producer_snapshot_emitted": true
+    },
+    {
+      "candidate_retains_zero_pin": true,
+      "candidate_sha256": "e49a475d40d9db8496b5ce5b9dc7e1fbf9b387a86402064fa1a9dfef3eef88d1",
+      "field": "normalization_sha256",
+      "native_observation": "static source check only, not an executed native test",
+      "native_source_requires_nonzero": true,
+      "producer_checked_contract_accepts": true,
+      "producer_snapshot_emitted": true
+    },
+    {
+      "candidate_retains_zero_pin": true,
+      "candidate_sha256": "a850c1a425bd5c686c9380f13c1ad5ebf4c9db4d64107305d4272c2c63b7a638",
+      "field": "objective_sha256",
+      "native_observation": "static source check only, not an executed native test",
+      "native_source_requires_nonzero": true,
+      "producer_checked_contract_accepts": true,
+      "producer_snapshot_emitted": true
+    },
+    {
+      "candidate_retains_zero_pin": true,
+      "candidate_sha256": "c45250d12be311cfcc49e36789038ca57707b09f9c90a11dc7dd01cc921c93bb",
+      "field": "time_semantics_sha256",
+      "native_observation": "static source check only, not an executed native test",
+      "native_source_requires_nonzero": true,
+      "producer_checked_contract_accepts": true,
+      "producer_snapshot_emitted": true
+    }
+  ],
+  "native_executed": false,
+  "whole_repository_tested": false,
+  "production_qualified": false,
+  "all_authority_claims_remain_false": true,
+  "formatting": {
+    "commands": [
+      {
+        "label": "ruff-original-tool",
+        "command": [
+          "/workspace/scratch/5bdf905e9cad/learning-tools/bin/ruff",
+          "format",
+          "--config",
+          "scripts/pyproject.toml",
+          "qualification/hcsn_closure_20261124/pft_statistics.py",
+          "qualification/hcsn_closure_20261124/pft_statistics_tests.py"
+        ],
+        "cwd": "/dev/shm/hepta-pft-zero-pin-481716a03823",
+        "returncode": 0,
+        "wall_seconds": 0.15110791599727236,
+        "stdout": "2 files left unchanged\n",
+        "stderr": "",
+        "finished_utc": "2026-11-28T23:30:03.850721+00:00"
+      },
+      {
+        "label": "just-fmt-original",
+        "command": [
+          "/workspace/scratch/5bdf905e9cad/learning-tools/bin/just",
+          "fmt"
+        ],
+        "cwd": "/dev/shm/hepta-pft-zero-pin-481716a03823",
+        "returncode": 0,
+        "wall_seconds": 0.11518497400538763,
+        "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+        "stderr": "",
+        "finished_utc": "2026-11-28T23:30:03.965928+00:00"
+      }
+    ],
+    "source": {
+      "qualification/hcsn_closure_20261124/pft_statistics.py": {
+        "before_sha256": "ce884c0100d9f42c0fa731ea6240c7b619d390974906b087d2f67e045fb2392d",
+        "after_sha256": "ce884c0100d9f42c0fa731ea6240c7b619d390974906b087d2f67e045fb2392d",
+        "ast_unchanged": true
+      },
+      "qualification/hcsn_closure_20261124/pft_statistics_tests.py": {
+        "before_sha256": "845465f143c9e47bd215552c3be7d2dc2e199bae52767fca08f7a557082371f6",
+        "after_sha256": "845465f143c9e47bd215552c3be7d2dc2e199bae52767fca08f7a557082371f6",
+        "ast_unchanged": true
+      }
+    },
+    "tests_rerun_after_formatting": false,
+    "original_just_scope_note": "Original b19 formatter excludes qualification from language selection; actual owning Ruff tool run explicitly before just fmt, no formatter substitution."
+  }
+}
