@@ -44,15 +44,17 @@ try {
         $env:CODEX_LOCKED_FIXTURE_PATH, [System.IO.FileMode]::Open,
         [System.IO.FileAccess]::Read, $share)
     try {
-        if ($source.Length -ne 0) {
+        $length = $source.Length
+        if ($length -ne 0) {
             # PowerShell converts $null to an empty .NET string. Keep the map anonymous.
             $mapName = [System.Management.Automation.Language.NullString]::Value
             $mapping = [System.IO.MemoryMappedFiles.MemoryMappedFile]::CreateFromFile(
                 $source, $mapName, 0, [System.IO.MemoryMappedFiles.MemoryMappedFileAccess]::Read,
                 [System.IO.HandleInheritability]::None, $true)
             try {
+                # A zero view length exposes page padding beyond the actual file.
                 $view = $mapping.CreateViewStream(
-                    0, 0, [System.IO.MemoryMappedFiles.MemoryMappedFileAccess]::Read)
+                    0, $length, [System.IO.MemoryMappedFiles.MemoryMappedFileAccess]::Read)
                 try {
                     $stdout = [Console]::OpenStandardOutput()
                     $view.CopyTo($stdout)
