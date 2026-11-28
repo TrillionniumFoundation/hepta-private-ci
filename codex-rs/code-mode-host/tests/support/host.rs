@@ -9,6 +9,13 @@ use tokio::process::Child;
 use tokio::process::Command;
 use tokio::time::timeout;
 
+// A freshly linked host can take longer to launch on macOS's shared runners.
+// Once published, each transport test still has its own request deadline.
+#[cfg(target_os = "macos")]
+const HOST_START_TIMEOUT: Duration = Duration::from_secs(30);
+#[cfg(not(target_os = "macos"))]
+const HOST_START_TIMEOUT: Duration = Duration::from_secs(10);
+
 pub(crate) struct HostHarness {
     pub(crate) _child: Child,
     pub(crate) endpoint: String,
@@ -21,7 +28,7 @@ impl HostHarness {
             .args(["--listen", listen_url])
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
+            .stderr(Stdio::inherit())
             .kill_on_drop(/*kill_on_drop*/ true)
             .spawn()
             .context("failed to start code-mode host")?;
@@ -30,7 +37,7 @@ impl HostHarness {
             .take()
             .context("code-mode host stdout was not captured")?;
         let endpoint = timeout(
-            Duration::from_secs(/*secs*/ 10),
+            HOST_START_TIMEOUT,
             BufReader::new(stdout).lines().next_line(),
         )
         .await
