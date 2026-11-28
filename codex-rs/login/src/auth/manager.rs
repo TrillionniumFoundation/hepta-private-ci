@@ -2930,6 +2930,26 @@ impl AuthManager {
         if let Some(tokens) = auth_dot_json.tokens.as_ref()
             && let Ok(Some(expires_at)) = parse_jwt_expiration(&tokens.access_token)
         {
+            #[cfg(feature = "hia-native")]
+            {
+                let now = Utc::now();
+                let deadline = crate::hia_datetime_offset::offset(
+                    now.timestamp(),
+                    now.timestamp_subsec_nanos(),
+                    /*duration_unit*/ 4,
+                    CHATGPT_ACCESS_TOKEN_REFRESH_WINDOW_MINUTES,
+                    /*arithmetic_operation*/ 0,
+                )
+                .and_then(|(seconds, nanos)| {
+                    chrono::DateTime::<Utc>::from_timestamp(seconds, nanos)
+                })
+                .unwrap_or_else(|| {
+                    let message = "`DateTime + TimeDelta` overflowed";
+                    panic!("{message}");
+                });
+                return expires_at <= deadline;
+            }
+            #[cfg(not(feature = "hia-native"))]
             return expires_at
                 <= Utc::now()
                     + chrono::Duration::minutes(CHATGPT_ACCESS_TOKEN_REFRESH_WINDOW_MINUTES);
@@ -2938,7 +2958,27 @@ impl AuthManager {
             Some(last_refresh) => last_refresh,
             None => return false,
         };
-        last_refresh < Utc::now() - chrono::Duration::days(TOKEN_REFRESH_INTERVAL)
+        #[cfg(feature = "hia-native")]
+        {
+            let now = Utc::now();
+            let cutoff = crate::hia_datetime_offset::offset(
+                now.timestamp(),
+                now.timestamp_subsec_nanos(),
+                /*duration_unit*/ 2,
+                TOKEN_REFRESH_INTERVAL,
+                /*arithmetic_operation*/ 1,
+            )
+            .and_then(|(seconds, nanos)| chrono::DateTime::<Utc>::from_timestamp(seconds, nanos))
+            .unwrap_or_else(|| {
+                let message = "`DateTime - TimeDelta` overflowed";
+                panic!("{message}");
+            });
+            last_refresh < cutoff
+        }
+        #[cfg(not(feature = "hia-native"))]
+        {
+            last_refresh < Utc::now() - chrono::Duration::days(TOKEN_REFRESH_INTERVAL)
+        }
     }
 
     async fn refresh_external_auth(

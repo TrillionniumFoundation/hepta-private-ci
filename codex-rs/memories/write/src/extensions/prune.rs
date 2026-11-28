@@ -1,5 +1,6 @@
 use crate::memory_extensions_root;
 use chrono::DateTime;
+#[cfg(not(feature = "hia-native"))]
 use chrono::Duration;
 use chrono::NaiveDateTime;
 use chrono::Utc;
@@ -11,6 +12,20 @@ pub async fn prune_old_extension_resources(memory_root: &Path) {
 }
 
 async fn prune_old_extension_resources_with_now(memory_root: &Path, now: DateTime<Utc>) {
+    #[cfg(feature = "hia-native")]
+    let cutoff = crate::hia_datetime_offset::offset(
+        now.timestamp(),
+        now.timestamp_subsec_nanos(),
+        /*duration_unit*/ 2,
+        crate::extension_resources::RETENTION_DAYS,
+        /*arithmetic_operation*/ 1,
+    )
+    .and_then(|(seconds, nanos)| DateTime::<Utc>::from_timestamp(seconds, nanos))
+    .unwrap_or_else(|| {
+        let message = "`DateTime - TimeDelta` overflowed";
+        panic!("{message}");
+    });
+    #[cfg(not(feature = "hia-native"))]
     let cutoff = now - Duration::days(crate::extension_resources::RETENTION_DAYS);
     let extensions_root = memory_extensions_root(memory_root);
     let mut extensions = match tokio::fs::read_dir(&extensions_root).await {

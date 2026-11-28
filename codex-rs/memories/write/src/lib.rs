@@ -4,6 +4,10 @@
 //! helpers, Phase 1 and Phase 2 prompt rendering, extension pruning, and
 //! workspace diffing.
 
+#[cfg(feature = "hia-native")]
+#[path = "../../../../hia/datetime_offset.rs"]
+mod hia_datetime_offset;
+
 mod control;
 mod extensions;
 mod guard;

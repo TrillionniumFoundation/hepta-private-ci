@@ -1,3 +1,7 @@
+#[cfg(feature = "hia-native")]
+#[path = "../../../hia/datetime_offset.rs"]
+mod hia_datetime_offset;
+
 pub mod auth;
 pub mod auth_env_telemetry;
 pub mod test_support;
