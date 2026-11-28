@@ -7,6 +7,8 @@
 
 use std::collections::BTreeMap;
 use std::fs;
+use std::io;
+use std::io::Read;
 use std::path::Path;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -602,8 +604,9 @@ fn read_protected_file(path: &Path, max_bytes: u64, label: &str) -> Result<Vec<u
             "{label} must be canonical and symlink-free"
         )));
     }
-    let metadata = fs::symlink_metadata(path)?;
-    if metadata.file_type().is_symlink() || !metadata.is_file() {
+    let mut file = open_protected_file(path)?;
+    let metadata = file.metadata()?;
+    if !metadata.is_file() {
         return Err(AgentdError::Invalid(format!(
             "{label} must be a regular non-symlink file"
         )));
@@ -622,7 +625,83 @@ fn read_protected_file(path: &Path, max_bytes: u64, label: &str) -> Result<Vec<u
             )));
         }
     }
-    Ok(fs::read(path)?)
+    let mut bytes = Vec::new();
+    // The byte limit applies to the actual read, not only the first stat.
+    (&mut file)
+        .take(max_bytes.saturating_add(1))
+        .read_to_end(&mut bytes)?;
+    let observed_size = u64::try_from(bytes.len()).unwrap_or(u64::MAX);
+    let final_metadata = file.metadata()?;
+    let named_metadata = fs::symlink_metadata(path)?;
+    let unchanged = observed_size == metadata.len()
+        && final_metadata.len() == observed_size
+        && final_metadata.modified()? == metadata.modified()?
+        && named_metadata.is_file();
+    #[cfg(unix)]
+    let unchanged = {
+        use std::os::unix::fs::MetadataExt;
+
+        unchanged
+            && named_metadata.dev() == metadata.dev()
+            && named_metadata.ino() == metadata.ino()
+            && final_metadata.mode() == metadata.mode()
+            && final_metadata.ctime() == metadata.ctime()
+            && final_metadata.ctime_nsec() == metadata.ctime_nsec()
+    };
+    #[cfg(windows)]
+    let unchanged = {
+        let named = open_protected_file(path)?;
+        let named = winapi_util::file::information(&named)?;
+        let opened = winapi_util::file::information(&file)?;
+        unchanged
+            && named.volume_serial_number() == opened.volume_serial_number()
+            && named.file_index() == opened.file_index()
+    };
+    if !unchanged {
+        return Err(AgentdError::Invalid(format!(
+            "{label} changed during its bounded read"
+        )));
+    }
+    Ok(bytes)
+}
+
+#[cfg(unix)]
+fn open_protected_file(path: &Path) -> io::Result<fs::File> {
+    use rustix::fs::Mode;
+    use rustix::fs::OFlags;
+
+    let descriptor = rustix::fs::open(
+        path,
+        OFlags::RDONLY | OFlags::NOFOLLOW | OFlags::NONBLOCK | OFlags::CLOEXEC,
+        Mode::empty(),
+    )
+    .map_err(io::Error::from)?;
+    Ok(fs::File::from(descriptor))
+}
+
+#[cfg(windows)]
+fn open_protected_file(path: &Path) -> io::Result<fs::File> {
+    use std::os::windows::fs::OpenOptionsExt;
+
+    const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
+    const FILE_ATTRIBUTE_REPARSE_POINT: u64 = 0x0400;
+    let file = fs::OpenOptions::new()
+        .read(true)
+        .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT)
+        .open(path)?;
+    if winapi_util::file::information(&file)?.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0
+    {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "protected file cannot be a reparse point",
+        ));
+    }
+    Ok(file)
+}
+
+#[cfg(not(any(unix, windows)))]
+fn open_protected_file(path: &Path) -> io::Result<fs::File> {
+    fs::File::open(path)
 }
 
 fn validate_host_identifier(label: &str, value: &str) -> Result<(), AgentdError> {
@@ -914,6 +993,24 @@ mod tests {
             output.push(char::from(HEX[usize::from(byte & 0x0f)]));
         }
         output
+    }
+
+    #[test]
+    fn protected_file_observes_only_bounded_private_regular_bytes() -> anyhow::Result<()> {
+        let directory = tempfile::tempdir()?;
+        let root = directory.path().canonicalize()?;
+        let file = root.join("config.json");
+        fs::write(&file, b"data")?;
+        fs::set_permissions(&file, fs::Permissions::from_mode(0o600))?;
+        assert_eq!(super::read_protected_file(&file, 4, "config")?, b"data");
+        assert!(super::read_protected_file(&file, 3, "config").is_err());
+        assert!(super::read_protected_file(&root, 4, "config").is_err());
+        let link = root.join("link.json");
+        std::os::unix::fs::symlink(&file, &link)?;
+        assert!(super::read_protected_file(&link, 4, "config").is_err());
+        fs::set_permissions(&file, fs::Permissions::from_mode(0o640))?;
+        assert!(super::read_protected_file(&file, 4, "config").is_err());
+        Ok(())
     }
 
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
