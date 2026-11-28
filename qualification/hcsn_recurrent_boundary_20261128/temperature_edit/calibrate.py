@@ -6,8 +6,6 @@ from pathlib import Path
 import time
 
 import numpy as np
-from scipy.optimize import brentq
-from scipy.special import logsumexp
 
 DATA_SHA = "18423277257e2e487521d83a8c116bc7cf5599411f4ff769e569bd849beae6ad"
 ARMS = ("stationary", "irreversible", "returning", "lif", "sdpa")
@@ -57,12 +55,19 @@ def fit(z, y):
         return lo
     if derivative(hi) <= 0:
         return hi
-    return brentq(derivative, lo, hi, xtol=1e-11)
+    # A bounded monotone bisection has absolute error below 1e-11 after 42 steps.
+    for _ in range(42):
+        middle = (lo + hi) / 2
+        if derivative(middle) < 0:
+            lo = middle
+        else:
+            hi = middle
+    return (lo + hi) / 2
 
 
 def nll(z, y, beta):
     scaled = beta * z
-    return logsumexp(scaled, axis=1) - scaled[np.arange(len(y)), y]
+    return np.log(np.exp(scaled).sum(axis=1)) - scaled[np.arange(len(y)), y]
 
 
 def score(z, y, actors, beta=None):
