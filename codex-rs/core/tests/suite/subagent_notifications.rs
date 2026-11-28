@@ -495,12 +495,14 @@ async fn setup_turn_one_with_custom_spawned_child(
     test.submit_turn(TURN_1_PROMPT).await?;
     if child_response_delay.is_none() && wait_for_parent_notification {
         let _ = wait_for_requests(&child_request_log).await?;
+        test.codex.ensure_rollout_materialized().await;
         let rollout_path = test
             .codex
             .rollout_path()
             .ok_or_else(|| anyhow::anyhow!("expected parent rollout path"))?;
         let deadline = Instant::now() + SUBAGENT_ASYNC_PERSISTENCE_TIMEOUT;
         loop {
+            test.codex.flush_rollout().await?;
             let has_notification = tokio::fs::read_to_string(&rollout_path)
                 .await
                 .is_ok_and(|rollout| rollout.contains("<subagent_notification>"));
