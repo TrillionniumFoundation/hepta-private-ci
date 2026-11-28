@@ -269,9 +269,11 @@ impl TrustFixture {
         let temporary = private_tempdir("G5 trust fixture");
         let root = temporary.path().canonicalize().expect("canonical root");
         let key = root.join("operator-key");
+        // OpenSSH gets relative names; the policy keeps the canonical custody root.
         let status = crate::test_support::ssh_keygen()
+            .current_dir(&root)
             .args(["-q", "-t", "ed25519", "-N", "", "-f"])
-            .arg(&key)
+            .arg(key.strip_prefix(&root).expect("key inside fixture root"))
             .status()
             .expect("start test key generation");
         assert!(status.success());
@@ -285,8 +287,13 @@ impl TrustFixture {
         )
         .expect("write allowed signers");
         let fingerprint_output = crate::test_support::ssh_keygen()
+            .current_dir(&root)
             .args(["-E", "sha256", "-lf"])
-            .arg(key.with_extension("pub"))
+            .arg(
+                key.with_extension("pub")
+                    .strip_prefix(&root)
+                    .expect("public key inside fixture root"),
+            )
             .output()
             .expect("compute fingerprint");
         assert!(fingerprint_output.status.success());
@@ -369,10 +376,19 @@ impl TrustFixture {
 
     fn sign(&self, challenge: &Path) -> PathBuf {
         let status = crate::test_support::ssh_keygen()
+            .current_dir(&self.root)
             .args(["-Y", "sign", "-f"])
-            .arg(&self.key)
+            .arg(
+                self.key
+                    .strip_prefix(&self.root)
+                    .expect("key inside fixture root"),
+            )
             .args(["-n", SSHSIG_NAMESPACE])
-            .arg(challenge)
+            .arg(
+                challenge
+                    .strip_prefix(&self.root)
+                    .expect("challenge inside fixture root"),
+            )
             .status()
             .expect("start SSHSIG signer");
         assert!(status.success());
