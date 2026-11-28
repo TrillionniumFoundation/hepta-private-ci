@@ -1,6 +1,7 @@
 use super::*;
 use crate::LaneFStageV1;
 use crate::PipelineDispositionV1;
+use crate::filesystem_test_support as fs;
 use codex_hepta_intuition::RiskClass;
 use codex_hepta_learning_ledger::AppendDisposition;
 use codex_hepta_learning_ledger::DurableLedger;
@@ -13,7 +14,6 @@ use codex_hepta_learning_ledger::LedgerWriter;
 use codex_hepta_learning_ledger::ProductionLedgerError;
 use codex_hepta_types::ProbabilityQ32;
 use pretty_assertions::assert_eq;
-use std::fs;
 use std::fs::OpenOptions;
 
 #[path = "evaluated_shadow_test_support.rs"]
