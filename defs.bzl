@@ -204,6 +204,7 @@ def codex_rust_crate(
         unit_test_features = [],
         binary_test_target_compatible_with = [],
         integration_test_timeout = None,
+        integration_test_use_workspace_launcher = False,
         test_data_extra = [],
         test_shard_counts = {},
         test_tags = [],
@@ -254,6 +255,8 @@ def codex_rust_crate(
         binary_test_target_compatible_with: Platform constraints for binary unit tests.
         integration_test_timeout: Optional Bazel timeout for integration test
             targets generated from `tests/*.rs`.
+        integration_test_use_workspace_launcher: Use the native workspace launcher
+            for unsharded integration tests that need the launcher's environment.
         test_data_extra: Extra runtime data for tests.
         test_shard_counts: Mapping from generated test target name to Bazel
             shard count. Matching tests use native Bazel sharding on the outer
@@ -549,13 +552,13 @@ def codex_rust_crate(
             test_kwargs["flaky"] = True
 
         integration_test_binary = test_name + "-bin"
+        use_workspace_launcher = test_shard_count or integration_test_use_workspace_launcher
 
         # There are four generated integration-test shapes:
         #
-        # 1. Unsharded native tests keep the plain rust_test label for minimal
-        #    churn and the usual rules_rust Cargo-like environment.
-        # 2. Sharded native tests split into a manual rust_test binary plus an
-        #    outer workspace_root_test. The outer test action receives Bazel's
+        # 1. Unsharded native tests normally remain plain rust_test targets.
+        # 2. Sharded and opted-in native tests split into a manual rust_test
+        #    binary and an outer workspace_root_test. The outer test action receives Bazel's
         #    sharding environment, resolves the real binary through the
         #    runfiles manifest, and implements stable libtest sharding itself.
         # 3. Windows cross tests always use the workspace_root_test wrapper so
@@ -567,7 +570,7 @@ def codex_rust_crate(
         #    owns cleanup. The outer workspace_root_test resolves the runner,
         #    test, and server from runfiles, sets a Cargo-like cwd, and applies
         #    the native test's shard count.
-        if test_shard_count:
+        if use_workspace_launcher:
             # This target is intentionally a binary-like helper, not the public
             # test target. The wrapper below owns cwd setup, runfile env
             # materialization, sharding, and flaky retry behavior.
@@ -593,6 +596,7 @@ def codex_rust_crate(
 
             workspace_root_test(
                 name = test_name,
+                chdir_workspace_root = bool(test_shard_count),
                 env = test_env,
                 # CARGO_BIN_EXE_* values are rlocation paths at analysis time.
                 # The launcher rewrites them to absolute paths at execution
@@ -635,7 +639,7 @@ def codex_rust_crate(
 
         if run_tests_with_wine_exec:
             wine_test_name = test_name.removesuffix("-test") + "-wine-exec-test"
-            native_test_binary = ":" + (integration_test_binary if test_shard_count else test_name)
+            native_test_binary = ":" + (integration_test_binary if use_workspace_launcher else test_name)
             wine_test_binaries = dict(wine_host_binaries)
 
             wine_exec_server = wine_test_name + "-windows-exec-server"

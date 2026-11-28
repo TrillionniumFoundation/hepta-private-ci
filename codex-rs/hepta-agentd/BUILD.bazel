@@ -15,6 +15,8 @@ codex_rust_crate(
     name = "hepta-agentd",
     crate_name = "codex_hepta_agentd",
     integration_test_timeout = "long",
+    # Real Agentd tests bind Unix sockets under the launcher's short macOS temp root.
+    integration_test_use_workspace_launcher = True,
     unit_test_dependency_replacements = _UNIT_TEST_DEPENDENCIES,
 )
 

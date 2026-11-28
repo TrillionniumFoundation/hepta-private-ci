@@ -54,8 +54,10 @@ async fn authorized_read_rpc_is_capability_gated_and_denies_outside_root() -> Re
     .await?;
 
     let temp = tempfile::tempdir()?;
-    let allowed_dir = temp.path().join("allowed");
-    let denied_dir = temp.path().join("denied");
+    // The stable-handle reader rejects symlinks even above the allowed root.
+    let temp_path = temp.path().canonicalize()?;
+    let allowed_dir = temp_path.join("allowed");
+    let denied_dir = temp_path.join("denied");
     std::fs::create_dir_all(&allowed_dir)?;
     std::fs::create_dir_all(&denied_dir)?;
     let allowed_file = allowed_dir.join("allowed.txt");
