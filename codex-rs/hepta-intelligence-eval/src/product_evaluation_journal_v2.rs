@@ -271,3 +271,7 @@ impl FileProductEvaluationJournalV2 {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "product_evaluation_journal_v2_tests.rs"]
+mod tests;
