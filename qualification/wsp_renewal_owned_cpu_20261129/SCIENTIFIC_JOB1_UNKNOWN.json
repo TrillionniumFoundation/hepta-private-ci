@@ -1,0 +1,129 @@
+{
+  "schema": "hepta-fixed-b-owned-scientific-outcome-recovery-v1",
+  "as_of_utc": "2026-11-29T20:26:21Z",
+  "status": "UNKNOWN",
+  "scope": "One frozen study job 1; source delivery authenticated, scientific execution not authenticated.",
+  "source_commit": "d5ac23486df84994db2f779a95e54da0455dc0fe",
+  "protocol": {
+    "bytes": 15914,
+    "sha256": "d423947a61910cc7b73547c30a89b0db35ff179e9448e612b6c2c92ba092496b"
+  },
+  "profile": {
+    "bytes": 2083,
+    "sha256": "c703ef82e122df4088c7628bd31422efbbeceb51277973abbdcb273d4a60a901"
+  },
+  "request": {
+    "bytes": 2341,
+    "sha256": "ebfde8fe76e09c79302139fa46f8b2b20e9b9a6d63ea654a103144cfbce9400b"
+  },
+  "outer_start_payload": {
+    "serialization": "JSON.stringify of retained exact h_pty_start arguments",
+    "bytes": 6770,
+    "sha256": "59e6eab172c0b2eb63e4dac7e1bb46c2286382788d1cccd0c58c1ae06e7bff20"
+  },
+  "source_transfer": {
+    "files": 33,
+    "content_bytes": 218393,
+    "bundle_bytes": 235665,
+    "bundle_sha256": "194058ba500d692dc1c1866881a81ed7bc5cc637ea64dc795b40cf2b33bbd25e",
+    "acknowledged_write_bytes": 235665,
+    "complete_file": true,
+    "private_scientific_inputs_in_source_bundle": false,
+    "transport_cpu_seconds": null
+  },
+  "recovery": {
+    "start_calls": 2,
+    "distinct_start_identities": 1,
+    "distinct_start_payloads": 1,
+    "first_start": "pty_outcome_unknown",
+    "same_key_reconciliation": "pty_outcome_unknown",
+    "explicit_policy_denial": false,
+    "remote_request_metadata": "FileNotFoundError",
+    "remote_started_metadata": "FileNotFoundError",
+    "remote_exit_metadata": "FileNotFoundError",
+    "owned_final_metadata": "scientific root not present at lookup",
+    "original_terminal_read": "unknown terminal identity",
+    "different_identity_started": false,
+    "executable_changed": false,
+    "private_credentials_accessed": false,
+    "other_task_payloads_read": false
+  },
+  "scientific_facts": {
+    "source_preparation_receipt": null,
+    "all_160_score_preflight": null,
+    "exact_bellman_preflight": null,
+    "parents_started": null,
+    "parents_solved": null,
+    "scientific_cpu_seconds": null,
+    "scientific_wall_seconds": null,
+    "normal_terminal_receipt": null,
+    "cleanup_certain": null,
+    "claim_zero_execution": false,
+    "job_2_eligible": false,
+    "promotion_authorized": false
+  },
+  "interpretation": [
+    "Missing remote records and output directories do not establish that the request never executed.",
+    "No scientific result is inferred from a transport timeout.",
+    "A single unchanged idempotent reconciliation is retained as recovery of the original identity, not a new scientific attempt.",
+    "No replacement job or altered request has been started.",
+    "Current runtime-source review excludes an assumed Operator allowlist difference between the two Python executable paths, but does not attest the installed binary or identify the cause."
+  ],
+  "runtime_static_review": {
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "commit": "5d4355f890ac95b3b0225758b2e68e6f4c9ba622",
+    "path": "qualification/renewal_q147_interface_20261129/OPERATOR_PTY_EXECUTABLE_STATIC_REVIEW.json",
+    "sha256": "fe59708ecb49146870c96a9003ef7cd376f595a3991134840025f02d338e1ffa"
+  },
+  "receipt_fingerprints": [
+    {
+      "key": "start_result",
+      "serialization": "JSON.stringify of exact retained tool result; no whitespace suffix",
+      "bytes": 561,
+      "sha256": "d7da7dd933ada1d7432e56d004b572fc8d3cb0f533dc4846dcdfe3c45f7a648f"
+    },
+    {
+      "key": "same_key_reconcile1",
+      "serialization": "JSON.stringify of exact retained tool result; no whitespace suffix",
+      "bytes": 561,
+      "sha256": "d7da7dd933ada1d7432e56d004b572fc8d3cb0f533dc4846dcdfe3c45f7a648f"
+    },
+    {
+      "key": "read0",
+      "serialization": "JSON.stringify of exact retained tool result; no whitespace suffix",
+      "bytes": 175,
+      "sha256": "603993f124c72ddcc5deac0b8e949d282bdd05e06f0f9795597714c71d1a6319"
+    },
+    {
+      "key": "read1",
+      "serialization": "JSON.stringify of exact retained tool result; no whitespace suffix",
+      "bytes": 204,
+      "sha256": "83eef425a94d256a8fc251bf83123ffa2a3ed020874cbb9d0ad57a9884d21036"
+    },
+    {
+      "key": "remote_request_info0",
+      "serialization": "JSON.stringify of exact retained tool result; no whitespace suffix",
+      "bytes": 237,
+      "sha256": "80eb8e979e0fd5ca4f12781703d5528f61aa1fc5b3e9977d631691dcb42c9b1e"
+    },
+    {
+      "key": "remote_started_info1",
+      "serialization": "JSON.stringify of exact retained tool result; no whitespace suffix",
+      "bytes": 237,
+      "sha256": "312b25b0cdaf7944d68dc7e75a062cdcdf4a5343d3f8ec960d452844edbe6a6d"
+    },
+    {
+      "key": "remote_exit_info0",
+      "serialization": "JSON.stringify of exact retained tool result; no whitespace suffix",
+      "bytes": 234,
+      "sha256": "0dc227788cae40b5253190c4660e8a400b9d9d0b7eb64562f1336ab551973720"
+    },
+    {
+      "key": "owned_final_info0",
+      "serialization": "JSON.stringify of exact retained tool result; no whitespace suffix",
+      "bytes": 281,
+      "sha256": "2ce0e28b34a1101d8b31f90592f8f3235e4297e96f7e9c3ee29c8403e6fdb90f"
+    }
+  ],
+  "privacy": "Original terminal identifiers, account paths, remote roots, raw control receipts and scientific inputs remain private."
+}
