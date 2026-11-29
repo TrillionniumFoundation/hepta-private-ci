@@ -23,7 +23,7 @@ jobs:
           python-version: "3.11"
       - name: Install fixed numerical dependency for synthetic data controls
         run: python -m pip install --disable-pip-version-check numpy==2.3.5
-      - name: Authenticate sources and run forty synthetic and owned-process controls
+      - name: Authenticate sources and run forty-two synthetic and owned-process controls
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"

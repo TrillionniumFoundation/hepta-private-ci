@@ -1,4 +1,5 @@
 """Small actual owned processes; no private inputs, model calls or cloud jobs."""
+import errno
 import json
 import os
 from pathlib import Path
@@ -54,6 +55,40 @@ class ProcessTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 launch_owned(directory,task,{},lambda:None)
             self.assertEqual((directory/"PROCESS_RECEIPT.json").read_bytes(),before)
+
+    def test_pidfd_failure_uses_confirmed_unreaped_pid_fallback(self):
+        with tempfile.TemporaryDirectory() as root,patch("cell_process.os.pidfd_open",
+                side_effect=OSError(errno.EMFILE,"synthetic pidfd failure")):
+            def task(work,budget,stage):
+                time.sleep(1)
+                return dict(status="SHOULD_NOT_COMPLETE")
+            receipt=launch_owned(Path(root)/"attempt",task,{},lambda:None)
+            self.assertTrue(receipt["child_reaped"])
+            self.assertFalse(receipt["scientific_result_qualified"])
+            self.assertIn("synthetic pidfd failure",receipt["wait_error"])
+            self.assertGreaterEqual(receipt["waited_child_cpu_seconds"],0)
+
+    def test_unknown_wait_identity_never_claims_completed_cpu_or_qualification(self):
+        real_fork,real_wait=os.fork,os.wait4
+        pids=[]
+        def fork():
+            pid=real_fork()
+            if pid>0:pids.append(pid)
+            return pid
+        try:
+            with tempfile.TemporaryDirectory() as root,patch("cell_process.os.fork",side_effect=fork),patch(
+                    "cell_process.os.wait4",side_effect=ChildProcessError(errno.ECHILD,"synthetic wait unknown")):
+                receipt=launch_owned(Path(root)/"attempt",lambda *a:dict(status="SYNTHETIC"),
+                    {},lambda:None)
+                self.assertEqual(receipt["state"],"UNKNOWN")
+                self.assertFalse(receipt["child_reaped"])
+                self.assertIsNone(receipt["waited_child_cpu_seconds"])
+                self.assertFalse(receipt["scientific_result_qualified"])
+        finally:
+            # The control deliberately hid the real child from the tested wait API.
+            # The test owner still reaps it; production UNKNOWN never advances parents.
+            for pid in pids:
+                real_wait(pid,0)
 
     def test_spawn_failure_is_durable_and_not_retryable(self):
         with tempfile.TemporaryDirectory() as root,patch("cell_process.os.fork",side_effect=OSError("fork denied")):

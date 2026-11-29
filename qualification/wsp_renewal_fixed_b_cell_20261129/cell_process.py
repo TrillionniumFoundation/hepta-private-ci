@@ -153,11 +153,13 @@ def launch_owned(directory, task, original_work, numeric_check):
                     signal.pidfd_send_signal(pidfd, signal.SIGKILL)
                 except ProcessLookupError:
                     pass
+                except BaseException:
+                    wait_error += "\npidfd cleanup unresolved: " + traceback.format_exc()
     finally:
         if pidfd is not None:
             os.close(pidfd)
     if status is None:
-        receipt = dict(state="UNKNOWN", attempt_started=True, child_created=True,
+        receipt = dict(state="UNKNOWN", attempt_started=True, child_created=True, pid=pid,
             child_reaped=False, wait_error=wait_error, scientific_result_qualified=False,
             waited_child_cpu_seconds=None, unresolved_upper_if_incomplete=UNRESOLVED_UPPER)
         save(directory / "PROCESS_RECEIPT.json", receipt)
