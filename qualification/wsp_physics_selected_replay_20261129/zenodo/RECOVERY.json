@@ -1,0 +1,51 @@
+{
+  "schema": "hepta-public-paper-record-recovery-v1",
+  "status": "COMPLETE_ORIGINAL_REQUEST",
+  "original_protocol": {
+    "bytes": 448,
+    "sha256": "6534b9a2ee071010252bb092414ed7dbbf414087c51894ad450a7c74488cf3d9"
+  },
+  "original_request": {
+    "bytes": 4370,
+    "sha256": "3155888ce4bceaa7b1f57f76eed94debf601096ea527b006d7932a3c98a7fa0f"
+  },
+  "original_source": {
+    "bytes": 3885,
+    "sha256": "132ef014fda457d889a3dc9ffefb57643026ae4bc1ae0b846da890156b915d2b"
+  },
+  "response": {
+    "bytes": 7231,
+    "sha256": "98b089c2c19c935dde2a3d6f6a5cf951b29a75281101f65a6760e6ba38f92767"
+  },
+  "result": {
+    "bytes": 3121,
+    "sha256": "b352afefe050c3c27afc69f551524399fb8de3331ef317a17fae0175fba410ad"
+  },
+  "terminal": {
+    "same_original_identity": true,
+    "same_original_boot": true,
+    "state": "exited",
+    "exit_code": 0,
+    "output_complete": true,
+    "capture_error": null
+  },
+  "attempts": {
+    "http_requests": 1,
+    "repeated_gets": 0,
+    "new_model_downloads": 0,
+    "model_calls": 0,
+    "optimizer_calls": 0,
+    "cloud_allocations": 0
+  },
+  "observations": {
+    "cpu_seconds": 0.0542,
+    "wall_seconds": 2.3069273569999496,
+    "max_rss_kib": 26720,
+    "cost_scope": "cumulative process CPU through pre-receipt snapshot; wall from post-import start; final receipt fsync/teardown not separately measured"
+  },
+  "prior_readback_failures_preserved": [
+    "SSH connection closed while reading original terminal",
+    "No eligible reachable configured endpoint while reading original result"
+  ],
+  "scope": "The recovered response authenticates public record metadata and archive advertised sizes/checksums, not any downloaded archive bytes. No new scientific data or weights have been downloaded."
+}

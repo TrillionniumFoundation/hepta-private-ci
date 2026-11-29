@@ -135,9 +135,9 @@
     "zero_new_patch_search": true
   },
   "blockers": [
-    "Zenodo response and transfer metadata still unknown after one confirmed readonly launch and connection failure.",
+    "Public record metadata recovered from original one-GET task, but original checkpoint identity and individual array SHA still need the known README/SHA256SUMS texts.",
     "Original checkpoint complete bytes/SHA unknown; a 3.3M-parameter estimate is not download size.",
-    "Published test-array payload 110592000 bytes per variant exceeds current 32 MiB single-file writing cap; legal complete input handling unresolved.",
+    "Official jet_sets.zip is 2820861830 bytes and edits_agents.zip is 7859276428 bytes; each complete test array payload is 110592000 bytes. Legal complete input handling under the current 32 MiB single-file cap remains unresolved.",
     "Current public source dependency environment differs from the already qualified Renewal CPU profile.",
     "No predeclared actual small-job CPU/wall/GPU budget yet; source counts do not establish measured runtime."
   ],
@@ -147,6 +147,7 @@
     "new_gradients": 0,
     "new_candidate_edits": 0,
     "new_cloud_allocations": 0,
-    "public_metadata_http_result": "UNKNOWN"
-  }
+    "public_metadata_http_result": "RECOVERED_HTTP200_ORIGINAL_TERMINAL_EXIT0"
+  },
+  "metadata_update_utc": "2026-11-29T20:58:24Z"
 }

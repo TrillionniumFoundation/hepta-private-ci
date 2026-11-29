@@ -8,7 +8,7 @@
       "base_url": "https://portal.nersc.gov/cfs/m4567/checkpoints/",
       "bytes": null,
       "sha256": null,
-      "identity_source": "Author says full SHA is in Zenodo README; response still UNKNOWN.",
+      "identity_source": "Pretrained weights explicitly excluded from the Zenodo archives; author points to the 2825-byte README for original checkpoint links and SHA. That text has not yet been retrieved.",
       "used_by": [
         "full gates",
         "subset mechanism"
@@ -24,7 +24,13 @@
       "used_by": [
         "full gates",
         "subset mechanism"
-      ]
+      ],
+      "containing_official_archive": {
+        "name": "edits_agents.zip",
+        "bytes": 7859276428,
+        "checksum": "md5:abee9e6966c867018e8f997f5c6a7856",
+        "downloaded": false
+      }
     },
     {
       "role": "Prepared test population",
@@ -54,7 +60,7 @@
         "P.npy",
         "P.ok.npy"
       ],
-      "compressed_download_bytes": null,
+      "compressed_download_bytes": 2820861830,
       "download_sha256": null,
       "declared_jet_array_shape": [
         20480,
@@ -67,7 +73,14 @@
       "used_by": [
         "full gates",
         "source for fixed classification subset"
-      ]
+      ],
+      "containing_official_archive": {
+        "name": "jet_sets.zip",
+        "bytes": 2820861830,
+        "checksum": "md5:bc21f0b1fc33a83d4e03dfdace2f8e35",
+        "downloaded": false
+      },
+      "download_size_scope": "Complete official archive includes both practice and test; not the smaller logical test-only requirements."
     },
     {
       "role": "Additional scoring perturbations",
@@ -117,12 +130,19 @@
         "P.npy -> ../test/P.npy",
         "P.ok.npy -> ../test/P.ok.npy"
       ],
-      "compressed_download_bytes": null,
+      "compressed_download_bytes": 2820861830,
       "download_sha256": null,
       "used_by": [
         "full classification gates",
         "fixed classification subset"
-      ]
+      ],
+      "containing_official_archive": {
+        "name": "jet_sets.zip",
+        "bytes": 2820861830,
+        "checksum": "md5:bc21f0b1fc33a83d4e03dfdace2f8e35",
+        "downloaded": false
+      },
+      "download_size_scope": "Complete official archive includes both practice and test; not the smaller logical test-only requirements."
     },
     {
       "role": "Optional original W-efficiency and generator velocity rows",
@@ -181,8 +201,24 @@
   ],
   "subset_input_identity": "A subset is not considered staged until exact original source identity and all selected row bytes are pinned. No imaginary small public file is assumed. No splitting of a large original file to evade a transport or file cap.",
   "transfer_status": {
-    "zenodo_api_response": "UNKNOWN after one confirmed readonly launch and lost connection",
+    "zenodo_api_response": "RECOVERED COMPLETE; original one GET HTTP200, same original terminal exit0, response 7231 bytes and full SHA preserved.",
     "nersc_directory_web_lookup": "NOT_ACCESSIBLE via web tool; this is not proof of unavailable files",
     "whole_input_route_with_current_32MiB_file_cap": "UNRESOLVED"
-  }
+  },
+  "public_metadata_files": [
+    {
+      "name": "SHA256SUMS",
+      "bytes": 82583,
+      "checksum": "md5:2a6d7b060255772ce2bca85e72cde0df",
+      "url": "https://zenodo.org/api/records/24377675/files/SHA256SUMS/content",
+      "retrieved": false
+    },
+    {
+      "name": "README.md",
+      "bytes": 2825,
+      "checksum": "md5:f5a4112c892f6dbfff8d51ace12ebe06",
+      "url": "https://zenodo.org/api/records/24377675/files/README.md/content",
+      "retrieved": false
+    }
+  ]
 }

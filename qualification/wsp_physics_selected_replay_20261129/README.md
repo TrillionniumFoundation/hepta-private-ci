@@ -6,7 +6,7 @@ This is a static preparation for arXiv 2611.27079, using the official source at 
 
 The comparison is the original small checkpoint and the author's selected `target_informed/small/run2/edit_large.npz`. The published run record gives the edit's complete size as 3,114,480 bytes and SHA-256 as `bca55e239d99e3ee0be1273ad49a15c2511215da40c5cb863980904eb9fba7fa`. Replaying that artifact does not repeat the agent's search or train an SAE.
 
-The checkpoint filename is `best_model_pretrain_s.pt`. Its full download size and SHA remain unknown until the official data-record README is recovered. Multiplying a parameter count by four does not determine the checkpoint-container size.
+The checkpoint filename is `best_model_pretrain_s.pt`. The recovered official record explicitly excludes pretrained checkpoints from its archives. Its full download size and SHA remain unknown until the record's 2,825-byte README is recovered. Multiplying a parameter count by four does not determine the checkpoint-container size.
 
 ## A. Recompute the complete original quality gates
 
@@ -50,4 +50,4 @@ Official repository: https://github.com/rbonnetguerrini/WSP-mech-interp-for-mode
 
 Pinned source paths, full UTF-8 hashes and the exact artifact record appear in `SOURCE_INDEX.json`. Full original score scopes and static count formulas are in `WORK_ACCOUNTING.json`. This directory contains source-derived requirements, not a completed download manifest or experiment.
 
-One separate public metadata request was launched with a 30-second post-import wall cap, one HTTP request, no redirects and a 1 MiB body cap. Its response and terminal receipt have not been recovered after the authorized host's connection failed. That outcome remains UNKNOWN; no second request or model download has been substituted.
+The original public metadata request was subsequently recovered from the same terminal with exit code 0. It made exactly one HTTP request and returned the complete 7,231-byte record. The original failed readbacks remain in history. The record gives `jet_sets.zip` as 2,820,861,830 bytes and `edits_agents.zip` as 7,859,276,428 bytes. Their archive checksums are MD5; individual file SHA values are in a separate 82,583-byte text that has not yet been fetched. These archives have not been downloaded. The data record declares CC BY 4.0; this does not establish the code repository's license.
