@@ -1,0 +1,17 @@
+# Owned cached-alias entry: not yet executable
+
+This source supplies the next proposed diagnosis, not another Q147 optimization attempt. It remains DRAFT until the original successful all160 preflight, complete owned job1 artifacts and current source review are bound. The current frozen study is unchanged.
+
+Reuse owned_launcher.py and scientific_entry.py at384833879104364e17a861cc7b98a9690554572c, plus the already observed2083-byte profile. The scientific driver is run_alias.execute(config,origin,protocol_sha256). Its current-request job index must be integer1; no continuation exists.
+
+The original entry stages the same six complete objects/178 original files before calling this driver in the same process. Additional config supplies score_root and baseline paths for launch/status/archive/summary/receipt/ledger. These are private execution inputs. No path or missing archive may trigger a forward reconstruction.
+
+Only unchanged published helpers are reused; dependency_references maps their original source commits, and research_dependencies pins every byte. The entry authenticates the source authenticator before imports, then validates the whole closure. The private assembler must supply those exact files at their declared relative paths. The driver, input-member manifest and alias kernel are local source pins.
+
+The original all160 receipt is verified using the existing cell_owned_prior consistency checker and the sole owner's actual original terminal readback. Its full source/math/numeric identities remain distinct from this new diagnosis. Every cached Bank array must still match both its full archive hash and original per-world score hash.
+
+Limits: complete diagnostic120 CPU/150 wall seconds, inherited2GiB/32MiB. CPU hard grace125, an original-wall deadline remains armed through entry return, and loop/read/canonicalization callbacks enforce the120/150 selection gate. The reused owner and artifact helper retain their480/540 maximum safety envelope. Qualification additionally requires the original external owned-final CPU/wall to satisfy120/150; the broader owner's success alone is insufficient. Packaging and final receipt costs are charged, never reset.
+
+All diagnostic output is flat in the owned attempt. Its ledger has no child-parent phases; it cannot fabricate a child reap or authorize another optimization. The same authenticated artifact helper packs complete records, and any source failure avoids importing an unverified packaging helper.
+
+The seven kernel controls plus two entry refusals use only manufactured arrays and finite graphs. They do not exercise the real178-file lineage or certify a checkpoint obstruction. At source publication: zero actual calls, zero candidates, zero optimizer calls and zero new worlds.

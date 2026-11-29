@@ -1,0 +1,41 @@
+name: WSP cached-alias owned entry controls
+on:
+  push:
+    branches: [research/wsp-renewal-original-alias-owned-entry-20261129]
+permissions:
+  contents: read
+jobs:
+  entry-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check numpy==2.3.5
+      - name: Authenticate draft and run nine source/collision/entry controls
+        env:
+          PYTHONDONTWRITEBYTECODE: 1
+          PYTHONPATH: qualification/wsp_renewal_alias_actual_20261129:qualification/wsp_renewal_representation_alias_20261129:qualification/wsp_renewal_optimal_support_20261129:qualification/wsp_renewal_exact_certificate_20261129
+        run: |
+          python -B - <<'PY'
+          import ast,hashlib,json,pathlib
+          root=pathlib.Path("qualification/wsp_renewal_alias_actual_20261129")
+          p=json.loads((root/"DRIVER_PROTOCOL.json").read_text())
+          assert p["status"]=="DRAFT_WAIT_FOR_ORIGINAL160_AND_REVIEW"
+          for spec in p["local_sources"].values():
+              raw=(root/spec["path"]).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==spec["sha256"]
+              if spec["path"].endswith(".py"):ast.parse(raw)
+          k=json.loads((root/"KERNEL_PROTOCOL.json").read_text())
+          for name,digest in k["dependencies"].items():
+              assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest,name
+          assert hashlib.sha256((root/"test_alias_entry.py").read_bytes()).hexdigest()==p["entry_control_sha256"]
+          print("DRAFT_SOURCE_PASS actual_models=0 actual_DPs=0 candidates=0")
+          PY
+          python -B -m unittest discover -s qualification/wsp_renewal_alias_actual_20261129 -p 'test_alias*.py' -v
+          git diff --check
+          git diff --exit-code
