@@ -1,4 +1,22 @@
+load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
 load("//:defs.bzl", "codex_rust_crate")
+
+# Core integration tests execute the Windows sandbox in their own process.
+# Keep the original helper bytes in the production lookup layout beside that
+# test executable; extra_binaries alone leaves them in another package.
+copy_file(
+    name = "windows-command-runner-test-resource",
+    src = "//codex-rs/windows-sandbox-rs:codex-command-runner",
+    out = "codex-resources/codex-command-runner.exe",
+    is_executable = True,
+)
+
+copy_file(
+    name = "windows-sandbox-setup-test-resource",
+    src = "//codex-rs/windows-sandbox-rs:codex-windows-sandbox-setup",
+    out = "codex-resources/codex-windows-sandbox-setup.exe",
+    is_executable = True,
+)
 
 codex_rust_crate(
     name = "core",
@@ -31,6 +49,8 @@ codex_rust_crate(
         "CARGO_MANIFEST_DIR": "codex-rs/core",
     },
     test_data_extra = [
+        ":windows-command-runner-test-resource",
+        ":windows-sandbox-setup-test-resource",
         "config.schema.json",
     ] + glob([
         "src/**/snapshots/**",
