@@ -1,0 +1,91 @@
+{
+ "schema": "hepta-fixed-r2-belief-absorption-verification-v1",
+ "status_at_creation": "NO_NEW_VERIFICATION_RUN",
+ "r2_source_commit": "ea24e5d88275f33cb9e593c91d267b072e5a0c41",
+ "r2_result_sha256": "33e6ab3059040d3d7ef68c6d397e22a38de52a8715775e1614ef51f989904616",
+ "r2_heads_sha256": "f5385d01cee7b22d4362c295fc9d657965873c567e12c528c7842aa1ca6fa601",
+ "original_protocol_sha256": "adca7eed0c7dc63a5d884fc44f8e8431d7dae56eb44d0566d522eb8dae405d10",
+ "source_sha256": {
+  "absorption_certificate.py": "2dce4a9958976f375d8c732aac10f9eda136cf84425828f285aee58307946a5c",
+  "verify_fixed_b.py": "e8493177ff0bc0016a6c0b72c44a11f277f238eb0bb9930352f35493a42b7415"
+ },
+ "exact_checker_sha256": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458",
+ "loader_pins": [
+  {
+   "bytes": 6448,
+   "path": "study_io.py",
+   "sha256": "eaa27770f550a2e967563c8159289fb6daebd7053a7301230145c3309c66df56"
+  },
+  {
+   "bytes": 6542,
+   "path": "vendor/data_contract.py",
+   "sha256": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+  },
+  {
+   "bytes": 3207,
+   "path": "vendor/own_context.py",
+   "sha256": "0832db7699646a8ff7cf5daff4696972884a82f0ec89c2b29f8d5f435ca5d64a"
+  },
+  {
+   "bytes": 1301,
+   "path": "vendor/public_sampling.py",
+   "sha256": "ba9a39e0581bbbbae41c4bf4b30b4acd14553c932752afb385851905b4fc2de7"
+  },
+  {
+   "bytes": 11788,
+   "path": "vendor/value_graph.py",
+   "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+  }
+ ],
+ "cases": [
+  {
+   "fit": 11,
+   "world": 25,
+   "node": 308,
+   "target": 4,
+   "head_sha256": "2186db752ff75ee2f54337f1db448cece9404588859543d71c17974491f9e4f1"
+  },
+  {
+   "fit": 23,
+   "world": 25,
+   "node": 353,
+   "target": 4,
+   "head_sha256": "4d0756292edcad1f0cabd744da362c135c033aa3dddc6490c33c687fc7bd0bed"
+  },
+  {
+   "fit": 37,
+   "world": 4,
+   "node": 470,
+   "target": 4,
+   "head_sha256": "15f809c95be7c044db15dc0f26996d480aa625308a0912e660fd79e8c73a33d7"
+  },
+  {
+   "fit": 53,
+   "world": 40,
+   "node": 391,
+   "target": 5,
+   "head_sha256": "84b8c61cedcf8213a352082c3f91e19045a3d7576ef5dc471623cb338aa7f22a"
+  },
+  {
+   "fit": 71,
+   "world": 34,
+   "node": 136,
+   "target": 4,
+   "head_sha256": "ed5f7de4017f5fa88ee6d0ea4ce82526ecc3a21edb9d06875dd358bbc97f6b25"
+  }
+ ],
+ "cpu_seconds_total": 120,
+ "blas_threads": 1,
+ "inputs": "Only original 32 GEN graphs/H slices per original parent, original R2 result JSON and original complete CANDIDATE_HEADS.npz. Authenticate their full byte digests before loading.",
+ "candidate_policy": "Exactly the five existing chosen B heads, unchanged bytes. No reverse/Q candidate, new projection, selection, fitting, normalization, scaling or retry.",
+ "verification": "Re-forward original and fixed candidate heads on all160 full graphs. Independently compute exact old values and old/new occupancy. Only the fixed selected terminal node may change on positive old occupancy; other worlds have no such change. Check new occupancy<=old at every node, same target occupancy, and exact full-DAG delta=old_target_occupancy*terminal_advantage>0. Unreachable action differences may remain.",
+ "old_checks": "Original Q rows byte-preserved; original exact represented F64 radius; actual original lowest-index argmax; original F64 mean/worst must replay sealed R2 exactly; original quality gate unchanged.",
+ "cost": "Expected successful verification:320 original head calls/DPs over144748 rows,0 hidden forwards;160 independent old DPs+320 checker DPs=480 exact DPs;320 independent occupancy+160 checker occupancy=480 passes;5 exact radius checks. Counters attempted/completed/rows are retained.",
+ "failure": "Exclusive owned output. Any failed source, action-set, identity, radius or replay check remains failure with partial work. No candidate or tolerance adjustment.",
+ "scientific_scope": "Read-only posthoc verification of fixed historical GEN candidates; not new method selection or fresh validation. Stored nonnegative weighted DAG algebra without renormalization, not external market truth.",
+ "fresh_worlds": 0,
+ "new_candidates": 0,
+ "neural_backprop_steps": 0,
+ "production_promotions": 0,
+ "numeric_scope": "Reuse the completed R2 current-runtime Python/NumPy environment; independently require exact equality of replayed F64 means/worst values to the original sealed result. Public synthetic CI uses Python3.11+NumPy2.3.5."
+}
