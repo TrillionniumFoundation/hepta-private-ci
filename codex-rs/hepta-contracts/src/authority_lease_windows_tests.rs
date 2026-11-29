@@ -95,7 +95,18 @@ fn windows_owner_lock_and_namespace_anchor_survive_root_rename()
         AuthorityLeaseRegistry::open_state_dir(&root, "security-authority".into(), initial),
         Err(AuthorityLeaseError::StateLocked)
     ));
+    // Windows rejects a parent rename while it contains the open lock file.
+    // Move that same locked file aside without releasing the registry owner.
+    let error = std::fs::rename(&root, &moved).expect_err("open child blocks parent rename");
+    assert_eq!(error.kind(), std::io::ErrorKind::PermissionDenied);
+    let retained_lock = temp.path().join("retained-authority-leases.lock");
+    std::fs::rename(root.join("authority-leases.lock"), &retained_lock)?;
     std::fs::rename(&root, &moved)?;
+    std::fs::rename(&retained_lock, moved.join("authority-leases.lock"))?;
+    assert!(matches!(
+        AuthorityLeaseRegistry::open_state_dir(&moved, "security-authority".into(), initial),
+        Err(AuthorityLeaseError::StateLocked)
+    ));
     let replacement = StateDirectory::open_or_create(&root)?;
     registry.put_lease(lease(), 0)?;
     assert!(!replacement.entry_exists("authority-leases.json")?);

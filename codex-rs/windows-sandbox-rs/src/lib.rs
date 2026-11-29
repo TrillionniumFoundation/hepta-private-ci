@@ -47,6 +47,8 @@ pub struct WindowsSandboxProvisioningSettings {
 }
 
 #[cfg(target_os = "windows")]
+mod account_lease;
+#[cfg(target_os = "windows")]
 mod acl;
 #[cfg(target_os = "windows")]
 mod allow;
@@ -78,6 +80,8 @@ mod path_normalization;
 mod process;
 #[cfg(target_os = "windows")]
 mod resolved_permissions;
+#[cfg(target_os = "windows")]
+mod setup_process;
 #[cfg(target_os = "windows")]
 mod token;
 #[cfg(target_os = "windows")]

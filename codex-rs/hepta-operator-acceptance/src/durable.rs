@@ -160,6 +160,8 @@ pub(crate) fn write_private_new(path: &Path, bytes: &[u8]) -> Result<(), Accepta
         .ok_or_else(|| invalid("sidecar artifact has no parent"))?;
     verify_secure_directory(parent, "sidecar directory")?;
     let parent_before = std::fs::symlink_metadata(parent)?;
+    #[cfg(windows)]
+    let windows_parent = windows::DirectoryHandle::open(parent)?;
     let mut options = OpenOptions::new();
     options.create_new(true).read(true).write(true);
     #[cfg(unix)]
@@ -200,6 +202,9 @@ pub(crate) fn write_private_new(path: &Path, bytes: &[u8]) -> Result<(), Accepta
     if parent_after.file_type().is_symlink() || !same_file_identity(&parent_before, &parent_after) {
         return Err(invalid("sidecar parent changed during durable write"));
     }
+    #[cfg(windows)]
+    windows_parent.sync_unchanged(parent)?;
+    #[cfg(not(windows))]
     File::open(parent)?.sync_all()?;
     Ok(())
 }
@@ -225,6 +230,8 @@ pub(crate) fn write_private_atomic_replace(
     }
     write_private_new(temporary_path, bytes)?;
     let parent_before = std::fs::symlink_metadata(parent)?;
+    #[cfg(windows)]
+    let windows_parent = windows::DirectoryHandle::open(parent)?;
     let rename_result = std::fs::rename(temporary_path, path);
     if rename_result.is_err() {
         let _ = std::fs::remove_file(temporary_path);
@@ -238,6 +245,9 @@ pub(crate) fn write_private_atomic_replace(
     if persisted != bytes {
         return Err(invalid("atomic sidecar artifact differs after persistence"));
     }
+    #[cfg(windows)]
+    windows_parent.sync_unchanged(parent)?;
+    #[cfg(not(windows))]
     File::open(parent)?.sync_all()?;
     Ok(())
 }
@@ -289,6 +299,9 @@ fn open_sidecar_lock(root: &Path, create: bool) -> Result<SidecarLock, Acceptanc
     }
     #[cfg(windows)]
     windows::verify_unchanged(&file, &path, &windows_before, "sidecar lock")?;
+    #[cfg(windows)]
+    file.try_lock()
+        .map_err(|_| invalid("another operator-acceptance process holds the sidecar lock"))?;
     #[cfg(unix)]
     {
         use std::os::fd::AsRawFd;

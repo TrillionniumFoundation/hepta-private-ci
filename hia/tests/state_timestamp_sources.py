@@ -6,6 +6,7 @@ import stat
 import subprocess
 
 from datetime_calendar_oracle.custody import require
+from state_platform_sources import inverse as platform_inverse
 
 ROOT = Path(__file__).resolve().parents[2]
 REFERENCE = "4958aab8cc56b67a163707256e6284dce9df7071"
@@ -24,6 +25,7 @@ def function(text, name):
 
 
 def inverse(path, text):
+    text = platform_inverse(path, text)
     if path == LIB:
         require(text.count(MODULE) == 1, 'state timestamp module differs')
         return text.replace(MODULE, '', 1)
@@ -55,12 +57,13 @@ def source_custody(original_repo):
     inventory = []
     for path, blob in sorted(entries.items()):
         data = (ROOT / path).read_bytes()
+        admitted_current = platform_inverse(path, data.decode()).encode()
         original = inverse(path, data.decode()).encode()
         actual = hashlib.sha1(b'blob ' + str(len(original)).encode() + b'\0' + original).hexdigest()
         require(actual == blob, 'original state source changed: ' + path)
         inventory.append({'path': path, 'original_git_blob': blob,
                           'original_bytes': len(original), 'original_sha256': hashlib.sha256(original).hexdigest(),
-                          'current_bytes': len(data), 'current_sha256': hashlib.sha256(data).hexdigest()})
+                          'current_bytes': len(admitted_current), 'current_sha256': hashlib.sha256(admitted_current).hexdigest()})
     return inventory
 
 

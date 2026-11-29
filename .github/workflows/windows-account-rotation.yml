@@ -1,0 +1,62 @@
+name: Windows account rotation diagnostic
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/windows-account-rotation.yml
+      - tools/windows/account_rotation_probe.ps1
+      - codex-rs/windows-sandbox-rs/src/setup.rs
+      - codex-rs/windows-sandbox-rs/src/identity.rs
+      - codex-rs/windows-sandbox-rs/src/bin/setup_main/win/sandbox_users.rs
+      - codex-rs/windows-sandbox-rs/src/elevated/runner_client.rs
+
+permissions:
+  contents: read
+
+jobs:
+  observe:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Observe actual shared-account password rotation
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $head = (git rev-parse HEAD).Trim()
+          if ($head -ne '${{ github.event.pull_request.head.sha }}') { throw 'checkout head differs' }
+          $paths = @(
+            'tools/windows/account_rotation_probe.ps1',
+            'codex-rs/windows-sandbox-rs/src/setup.rs',
+            'codex-rs/windows-sandbox-rs/src/identity.rs',
+            'codex-rs/windows-sandbox-rs/src/bin/setup_main/win/sandbox_users.rs',
+            'codex-rs/windows-sandbox-rs/src/elevated/runner_client.rs'
+          )
+          $before = @{}
+          foreach ($path in $paths) { $before[$path] = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash }
+          $output = Join-Path $env:RUNNER_TEMP 'windows-account-rotation-observations'
+          try {
+            & ./tools/windows/account_rotation_probe.ps1 -OutputDirectory $output
+          } finally {
+            foreach ($path in $paths) {
+              if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $before[$path]) { throw "source changed: $path" }
+            }
+            git diff --exit-code
+            if ($LASTEXITCODE -ne 0) { throw 'tracked source changed' }
+            if ((git rev-parse HEAD).Trim() -ne $head) { throw 'head changed' }
+            if (Test-Path -LiteralPath $output) {
+              @{ head = $head; source_files = $before; purpose = 'diagnostic only' } |
+                ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $output 'source.json') -Encoding UTF8
+            }
+          }
+      - name: Retain original observations and the actual compiled probe
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: windows-account-rotation-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/windows-account-rotation-observations
+          if-no-files-found: error
+          retention-days: 14
