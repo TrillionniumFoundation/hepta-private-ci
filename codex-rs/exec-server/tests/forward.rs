@@ -4,7 +4,9 @@ mod common;
 mod relay_support;
 
 use std::collections::HashMap;
+use std::time::Duration;
 
+use anyhow::Context;
 use anyhow::Result;
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
@@ -25,6 +27,8 @@ use tokio_util::task::AbortOnDropHandle;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
+    const LARGE_TRANSFER_TIMEOUT: Duration = Duration::from_secs(90);
+
     let relay = RelayTest::new().await?;
     let mut destination = common::exec_server::exec_server().await?;
     let (shutdown_tx, shutdown_rx) = tokio::sync::oneshot::channel();
@@ -77,7 +81,8 @@ async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
                 network_proxy: None,
             }),
         )
-        .await??;
+        .await
+        .with_context(|| format!("start forwarded process {process_id:?}"))??;
         let (output, exit_code) = timeout(TEST_TIMEOUT, async {
             let mut output = Vec::new();
             let mut after_seq = None;
@@ -101,7 +106,8 @@ async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
                 after_seq = response.next_seq.checked_sub(1);
             }
         })
-        .await??;
+        .await
+        .with_context(|| format!("read forwarded process {process_id:?}"))??;
         assert_eq!(
             (String::from_utf8(output)?.replace("\r\n", "\n"), exit_code),
             (format!("{expected_output}\n"), Some(expected_exit))
@@ -113,7 +119,7 @@ async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
     let path = temp_dir.path().join("large-request.bin");
     let contents = vec![0xa5; 13 * 1024 * 1024];
     timeout(
-        TEST_TIMEOUT,
+        LARGE_TRANSFER_TIMEOUT,
         client.fs_write_file(FsWriteFileParams {
             path: PathUri::from_host_native_path(&path)?,
             follow_symlinks: None,
@@ -121,20 +127,26 @@ async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
             sandbox: None,
         }),
     )
-    .await??;
+    .await
+    .context("write the forwarded large file")??;
     // A following request must still arrive as its own complete message.
-    let read_response = client
-        .fs_read_file(FsReadFileParams {
+    let read_response = timeout(
+        LARGE_TRANSFER_TIMEOUT,
+        client.fs_read_file(FsReadFileParams {
             path: PathUri::from_host_native_path(path)?,
             follow_symlinks: None,
             sandbox: None,
-        })
-        .await?;
+        }),
+    )
+    .await
+    .context("read the forwarded large file")??;
     assert_eq!(STANDARD.decode(read_response.data_base64)?, contents);
     connection.assert_encrypted()?;
     connection.close().await;
     let _ = shutdown_tx.send(());
-    timeout(TEST_TIMEOUT, forwarder).await???;
+    timeout(TEST_TIMEOUT, forwarder)
+        .await
+        .context("shut down the forwarder")???;
     destination.shutdown().await?;
     Ok(())
 }

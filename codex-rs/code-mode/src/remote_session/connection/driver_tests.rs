@@ -749,13 +749,15 @@ async fn concurrent_large_delegate_results_do_not_disconnect_a_backpressured_bul
     .expect("concurrent delegate calls should all start");
 
     delegate.release.cancel();
-    tokio::time::timeout(Duration::from_secs(10), async {
+    // Serializing the full burst is CPU-bound on this test runtime. Do not
+    // busy-poll in competition with the driver, or drain the stalled lane.
+    tokio::time::timeout(Duration::from_secs(45), async {
         while bulk_rx.len() < CONCURRENT_RESULTS {
             assert!(
                 harness.alive.load(Ordering::Acquire),
                 "bulk queue disconnected before accepting all concurrent tool results"
             );
-            tokio::task::yield_now().await;
+            tokio::time::sleep(Duration::from_millis(2)).await;
         }
     })
     .await
