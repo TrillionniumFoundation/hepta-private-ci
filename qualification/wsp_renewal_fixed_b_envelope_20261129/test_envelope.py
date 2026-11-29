@@ -26,8 +26,21 @@ class EnvelopeTests(unittest.TestCase):
         # True qstar(wait)=.625; mixing it with learned terminal score.875 selects5.
         q_oracle=max([(0,0),(.625,-1),(-.875,-4),(.875,-5)])[1]*-1
         self.assertEqual(q_oracle,5)
-        result,_=envelope(g,scores,[5,5],[q_oracle,5])
-        self.assertEqual(f(result["policies"]["candidate"]["initial_value"]),Fraction(1,8))
+        # An actual shared scalar readout with H=1 witnesses the original ball:
+        # parent WAIT=.75, edited WAIT=1; other Q coordinates stay zero.
+        parent_q, edited_q = Fraction(3,4), Fraction(1)
+        self.assertLessEqual(4*(edited_q-parent_q)**2,parent_q**2)
+        original_action=max([(0,0),(float(parent_q),-1),(-.875,-4),(.875,-5)])[1]*-1
+        edited_action=max([(0,0),(float(edited_q),-1),(-.875,-4),(.875,-5)])[1]*-1
+        self.assertEqual(original_action,5)
+        self.assertEqual(edited_action,1)
+        # WAIT is masked at state1; the same scalar head therefore chooses5 there.
+        result,_=envelope(g,scores,[original_action,5],[edited_action,5])
+        oracle,_=envelope(g,scores,[original_action,5],[q_oracle,5])
+        self.assertEqual(f(oracle["policies"]["candidate"]["initial_value"]),Fraction(1,8))
+        self.assertEqual(f(result["policies"]["candidate"]["initial_value"]),Fraction(5,8))
+        self.assertGreater(f(result["policies"]["candidate"]["initial_value"]),
+            f(oracle["policies"]["candidate"]["initial_value"]))
         self.assertEqual(f(result["policies"]["fixed_b_envelope"]["initial_value"]),Fraction(5,8))
 
     def test_statewise_optimum_can_require_incompatible_shared_hidden_actions(self):
