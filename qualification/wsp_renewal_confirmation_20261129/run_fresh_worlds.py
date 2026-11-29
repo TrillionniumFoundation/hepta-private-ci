@@ -23,12 +23,6 @@ def bound(path, digest):
     return raw
 
 
-def write(path, value):
-    with Path(path).open("x") as stream:
-        json.dump(value, stream, sort_keys=True, allow_nan=False, separators=(",", ":"))
-        stream.write("\n")
-
-
 def run(args):
     started, cpu = time.monotonic(), time.process_time()
     p = json.loads((ROOT/"FRESH_EXECUTION_PROTOCOL.json").read_text())
@@ -43,6 +37,7 @@ def run(args):
         raise ValueError("the one completed cohort receipt must be pinned before execution")
     cohort = json.loads(bound(args.cohort, args.cohort_sha))
     if (cohort["cohort_protocol_sha256"] != p["cohort_protocol_sha256"]
+            or cohort["head_archive_sha256"] != p["cohort_head_archive_sha256"]
             or cohort["arms"] != p["arms"] or cohort["fits"] != p["fits"]
             or cohort["confirmation_design_sha256"] != p["design_sha256"]):
         raise ValueError("original five-arm cohort required")
@@ -61,10 +56,21 @@ def run(args):
     import value_graph as vg
     import data_contract as dc
     from public_sampling import public_world
+    from fresh_io import write, runtime_record, sync_ancestors, sync_file
+    numeric = runtime_record(args.numeric_control, p["numeric_control"]["sha256"])
+    base_by_fit = {}
+    for fit in p["fits"]:
+        pin = original["fits"][str(fit)]["model"]
+        actual = io.checked(args.inputs, pin)
+        base = dc.read(actual["path"])
+        if sha(np.ascontiguousarray(dc.head(base),dtype="<f8").tobytes()) != cohort["parents"][str(fit)]["parent_head_sha256"]:
+            raise ValueError("original parent head identity changed")
+        base_by_fit[fit] = base
     args.output.mkdir(mode=0o700, parents=True, exist_ok=False)
+    sync_ancestors(args.output)
     identity = args.output.stat().st_dev, args.output.stat().st_ino
     work = dict(entropy_calls=0, public_schedules_attempted=0, public_schedules_completed=0,
-                graphs_started=0, graphs_completed=0, worlds_saved=0)
+                graphs_started=0, graphs_completed=0, worlds_saved=0, authenticated_parent_reads=5)
     records, entropy_written = [], False
     try:
         # The entire cohort and exclusion set are authenticated before the sole draw.
@@ -72,7 +78,7 @@ def run(args):
         entropy = os.urandom(32)
         write(args.output/"ENTROPY.json", dict(entropy_hex=entropy.hex(),
             cohort_sha256=args.cohort_sha, history_sha256=p["history_sha256"],
-            fresh_protocol_sha256=sha((ROOT/"FRESH_EXECUTION_PROTOCOL.json").read_bytes())))
+            fresh_protocol_sha256=sha((ROOT/"FRESH_EXECUTION_PROTOCOL.json").read_bytes()), numerical_capsule=numeric))
         entropy_written = True
         used, worlds = set(history), []
         for fit in p["fits"]:
@@ -101,14 +107,6 @@ def run(args):
             if time.process_time()-construction_start > design["new_worlds"]["construction_cpu_ceiling_all_parents"]:
                 raise TimeoutError("fixed complete construction CPU ceiling; no world replacement")
         ctx = io.context(original)
-        base_by_fit = {}
-        for fit in p["fits"]:
-            pin = original["fits"][str(fit)]["model"]
-            actual = io.checked(args.inputs, pin)
-            base = dc.read(actual["path"])
-            if sha(np.ascontiguousarray(dc.head(base),dtype="<f8").tobytes()) != cohort["parents"][str(fit)]["parent_head_sha256"]:
-                raise ValueError("original parent head identity changed")
-            base_by_fit[fit] = base
         for case in worlds:
             budget()
             fit, domain, index = case["fit"], case["domain"], case["index"]
@@ -121,6 +119,9 @@ def run(args):
             work["graphs_completed"] += 1
             budget()
             item = built[0]
+            sync_file(item["graph_pin"]["path"])
+            sync_file(item["features_pin"]["path"])
+            sync_ancestors(directory)
             row = dict(fit=fit, domain=domain, index=index, fingerprint=case["fingerprint"],
                 graph=io.compact_pin(item["graph_pin"]["path"], args.output),
                 features=io.compact_pin(item["features_pin"]["path"], args.output),
@@ -134,7 +135,8 @@ def run(args):
         result = dict(schema="hepta-renewal-fresh-construction-v1", status="ALL160_WORLDS_BUILT",
             cohort_sha256=args.cohort_sha, head_archive_sha256=cohort["head_archive_sha256"],
             world_manifest_sha256=world_sha, fresh_protocol_sha256=sha((ROOT/"FRESH_EXECUTION_PROTOCOL.json").read_bytes()),
-            records=records, work=work, original_work=dict(vg.WORK), arithmetic_audit=dict(ctx.arithmetic_audit),
+            records=records, work=work, numerical_capsule=numeric,
+            original_work=dict(vg.WORK), arithmetic_audit=dict(ctx.arithmetic_audit),
             construction_cpu_seconds=time.process_time()-construction_start,
             driver_cpu_seconds=time.process_time()-cpu, process_cpu_seconds=time.process_time(),
             pre_run_cpu_seconds=cpu, wall_seconds=time.monotonic()-started,
@@ -158,7 +160,7 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    for name in ("inputs", "pinned", "original-protocol", "cohort", "history-set", "output"):
+    for name in ("inputs", "pinned", "original-protocol", "cohort", "history-set", "numeric-control", "output"):
         parser.add_argument("--"+name,type=Path,required=True)
     parser.add_argument("--cohort-sha",required=True)
     run(parser.parse_args())

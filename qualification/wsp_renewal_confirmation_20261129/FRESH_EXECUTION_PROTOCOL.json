@@ -1,10 +1,11 @@
 {
  "schema": "hepta-renewal-fresh-confirmation-execution-v1",
- "status_at_creation": "NO_NEW_CONFIRMATION_ENTROPY_OR_WORLDS; COHORT_RECEIPT_PENDING",
+ "status_at_creation": "COHORT_BOUND_NO_NEW_CONFIRMATION_ENTROPY_OR_WORLDS",
  "source_sha256": {
-  "run_fresh_worlds.py": "18c280bbceee917b4ea918772c3deda721580f54c25fe05aef5b38167cf02dfd",
-  "run_fresh_evaluation.py": "bae89ea21753d9d1392e06427c8edb0d6a3d1e4023ba90cbc646e64c8d2fbb6b",
-  "fresh_statistics.py": "b62073c33267d48e59c60b35b758ae1bee8fd753d61d114ac64b8d711f8f72d8"
+  "run_fresh_worlds.py": "c5292da00553e3282b66e627f180b1437c5d4587ab85f7a49ac141df923a7d92",
+  "run_fresh_evaluation.py": "d5dabd57b11af4b878ad5698f6025587f627800d5164c465470242775e166119",
+  "fresh_statistics.py": "b62073c33267d48e59c60b35b758ae1bee8fd753d61d114ac64b8d711f8f72d8",
+  "fresh_io.py": "96520388e7712c8a8e52626e4493147f24f0f6e3f0bbc8c930728ba56151c759"
  },
  "design_sha256": "f420c22ae62083aa7df8ca08dfcfc8341ea75cf639dff6117217596ff02bd150",
  "source_contracts_sha256": "1ee04d75adeb8a87c679551d7b9e53067ab22415fe5af24a49dc0ce40937b37f",
@@ -58,6 +59,13 @@
  "new_candidate_heads": 0,
  "production_promotions": 0,
  "cost_scope": "External child rusage records full process cost; internal process_cpu_seconds includes interpreter/import CPU, driver_cpu_seconds is the measured run body. Original arithmetic audit counts completed calls, not inferred attempted partial work.",
- "cohort_sha256": null,
- "pending_receipt": "The one actual completed cohort digest must replace null before execution; both entrypoints reject every CLI digest while null. This receipt binding cannot change heads, methods, budgets or seeds."
+ "cohort_sha256": "d6058311adbf80f61187a81dac42085b79fe2350bec0554bfdcc9e956b8430b3",
+ "cohort_head_archive_sha256": "f83c4f24d044425fa55b9ddec33b8aede7029bb7c85b6ea04cd0ed3b593f89d5",
+ "numeric_control": {
+  "original_relative_path": "numerical/mxcsr.so",
+  "bytes": 15024,
+  "sha256": "1d1a3b0b1f702e2959483055e4a91ec4c52a401a2a59ceebb00a9d5afce364ec"
+ },
+ "durability": "Each exclusive JSON write flushes and fsyncs its file, then fsyncs its parent before returning. Owned directory ancestors are synced; entropy and all-world manifest complete this before any graph/H call. Original graph/array files are fsynced before their durable receipts.",
+ "numerical_scope": "Original pinned read-only MXCSR helper records current mode and requires RN/gradual underflow. Record current Python and NumPy-extension digests/dispatch, and require these plus mode to agree across construction/evaluation. This is not the original CPU7/full numeric admission."
 }

@@ -24,12 +24,6 @@ def bound(path, digest):
     return raw
 
 
-def write(path, value):
-    with Path(path).open("x") as stream:
-        json.dump(value, stream, sort_keys=True, allow_nan=False, separators=(",", ":"))
-        stream.write("\n")
-
-
 def run(args):
     started, cpu = time.monotonic(), time.process_time()
     p = json.loads((ROOT/"FRESH_EXECUTION_PROTOCOL.json").read_text())
@@ -45,6 +39,7 @@ def run(args):
             or build["fresh_protocol_sha256"] != sha((ROOT/"FRESH_EXECUTION_PROTOCOL.json").read_bytes())
             or build["status"] != "ALL160_WORLDS_BUILT" or len(build["records"]) != 160
             or cohort["cohort_protocol_sha256"] != p["cohort_protocol_sha256"]
+            or cohort["head_archive_sha256"] != p["cohort_head_archive_sha256"]
             or cohort["arms"] != p["arms"] or cohort["fits"] != p["fits"]
             or cohort["confirmation_design_sha256"] != p["design_sha256"]):
         raise ValueError("all scheduled worlds and the original cohort must be sealed first")
@@ -65,6 +60,11 @@ def run(args):
     import data_contract as dc
     import exact_dag_certificate as exact
     from fresh_statistics import summarize
+    from fresh_io import write, runtime_record, sync_ancestors, sync_file
+    numeric = runtime_record(args.numeric_control, p["numeric_control"]["sha256"])
+    for name in ("python_executable_sha256","numpy_extension_sha256","numpy_version","dispatch","mxcsr_mode_bits"):
+        if numeric[name] != build["numerical_capsule"][name]:
+            raise ValueError("construction/evaluation numerical capsule changed")
     heads_path = args.cohort.parent/cohort["head_archive_filename"]
     bound(heads_path, cohort["head_archive_sha256"])
     with np.load(heads_path,allow_pickle=False) as archive:
@@ -76,6 +76,7 @@ def run(args):
                 if key is not None and sha(np.ascontiguousarray(heads[key],dtype="<f8").tobytes()) != arm[field+"_head_sha256"]:
                     raise ValueError("actual head archive identity differs")
     args.output.mkdir(mode=0o700,parents=True,exist_ok=False)
+    sync_ancestors(args.output)
     identity = args.output.stat().st_dev,args.output.stat().st_ino
     evaluation_start = time.process_time()
     records, work = [], dict(worlds_started=0, worlds_completed=0, candidate_exact_checks_attempted=0,
@@ -139,6 +140,8 @@ def run(args):
             directory = args.output/str(item["fit"])/item["domain"]/str(item["index"])
             directory.mkdir(mode=0o700,parents=True)
             arrays = dc.save_arrays(directory/"ACTIONS_OCCUPANCIES.npz",**raw_arrays)
+            sync_file(directory/"ACTIONS_OCCUPANCIES.npz")
+            sync_ancestors(directory)
             def brief(head_sha):
                 result = summaries[head_sha]
                 return dict(head_sha256=head_sha, **{key:result[key] for key in (
@@ -169,7 +172,8 @@ def run(args):
             cohort_sha256=args.cohort_sha,build_seal_sha256=args.build_sha,
             fresh_protocol_sha256=sha((ROOT/"FRESH_EXECUTION_PROTOCOL.json").read_bytes()),
             world_results_sha256=sha(raw_manifest.read_bytes()),summary=summary,
-            work=work,original_work=dict(vg.WORK),evaluation_cpu_seconds=time.process_time()-evaluation_start,
+            work=work,numerical_capsule=numeric,original_work=dict(vg.WORK),
+            evaluation_cpu_seconds=time.process_time()-evaluation_start,
             driver_cpu_seconds=time.process_time()-cpu,process_cpu_seconds=time.process_time(),
             pre_run_cpu_seconds=cpu,wall_seconds=time.monotonic()-started,
             new_gradients=0,new_candidates=0,reselections=0,production_promotions=0)
@@ -191,7 +195,7 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    for name in ("pinned","cohort","build-seal","output"):
+    for name in ("pinned","cohort","build-seal","numeric-control","output"):
         parser.add_argument("--"+name,type=Path,required=True)
     parser.add_argument("--cohort-sha",required=True)
     parser.add_argument("--build-sha",required=True)
