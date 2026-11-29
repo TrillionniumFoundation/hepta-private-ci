@@ -34,6 +34,11 @@ mod holdout_codec;
 pub(crate) use holdout_codec::decode as decode_holdout_plan;
 pub(crate) use holdout_codec::encode as encode_holdout_plan;
 
+#[path = "holdout_use_result_codec.rs"]
+mod result_codec;
+pub(crate) use result_codec::read_holdout_use_receipt;
+pub(crate) use result_codec::write_holdout_use_receipt;
+
 const MAX_FOLDS: usize = 32;
 const MAX_METRICS: usize = 128;
 const MAX_LINEAGE_IDS: usize = 1_000_000;

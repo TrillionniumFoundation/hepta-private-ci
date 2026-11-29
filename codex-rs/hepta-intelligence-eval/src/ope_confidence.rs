@@ -36,6 +36,11 @@ use super::fixed;
 use super::round_ratio;
 use crate::push_id;
 
+#[path = "ope_confidence_result_codec.rs"]
+mod result_codec;
+pub(crate) use result_codec::read_cluster_estimate;
+pub(crate) use result_codec::write_cluster_estimate;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ClusterAssignment {
     pub decision_id: StableId,
