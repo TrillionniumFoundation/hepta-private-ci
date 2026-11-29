@@ -27,15 +27,25 @@ the stored canonical contract bytes, reads the declared head, and reads all
 `id`, `body`, `digest` rows in a single explicit SQLite read transaction.
 
 The key is the complete canonical contract plus the sorted tuple of
-`(batch_id, recorded_payload_digest, SHA256(raw_body_bytes))`. The ID and digest
-are retained exactly; the hash covers the complete raw stored body, including
-any noncanonical whitespace or numeric representation. The cache cannot use a
-recorded head alone as evidence that the raw database body is unchanged.
+`(batch_id, recorded_payload_digest, SHA256(raw_body_bytes), directory_summary)`.
+The ID and digest are retained exactly; the raw-body hash covers all stored
+bytes, including noncanonical whitespace or numeric representation. In the same
+SQLite read transaction, the sample directory is streamed in sorted batch/ID
+order. Its per-batch summary is a count and the SHA256 of the canonical JSON
+array of those sample IDs. The cache cannot use a recorded head alone as
+evidence that either the raw body or its stored sample relationships is unchanged.
+
+Cold reconstruction and every newly validated packet require its SQL batch ID
+to equal the body's declared batch ID, and its directory count/hash to equal
+the declared count and canonical sample-ID array. Missing, extra or moved
+entries are rejected. Orphan entries and invalid sample identities are rejected
+before any cached result can be returned.
 
 An identical key reuses a complete successful result. A longer key reuses an
 old prefix only when every old tuple is identical in its original canonical
-position. A lower-sorting insertion, deletion, changed digest or changed raw
-body rebuilds; an invalid contract or batch is rejected. A fresh process or
+position. A lower-sorting insertion, deletion, changed digest, changed raw
+body or changed directory summary rebuilds; an invalid contract, batch or stored
+relationship is rejected. A fresh process or
 fresh instance starts with no cache and performs the original validations.
 
 The instance `RLock` serializes snapshot readers and cache publication. SQLite
@@ -80,21 +90,35 @@ the counted graph, and the rest of the process. It is not a whole-process peak
 memory bound. Above either cache bound the full original numerical path remains
 available and no completed cache entry is retained.
 
-Every call still reads and hashes the complete raw manifest. It is not an
-O(1) snapshot algorithm. With randomly ordered batch IDs, new batches often
-insert before the last retained ID and require a complete rebuild. TCP framing,
-JSON serialization, database access, copy costs and actual solves remain in the
-applicable path.
+Every call still reads and hashes the complete raw manifest and streams the
+complete sample directory. Scanning and hashing the fixed 64-hex sample IDs is
+O(total stored samples); SQLite ORDER BY can incur additional sorting costs.
+The cache retains only each batch's count/hash summary for this relationship.
+This is not an O(1) snapshot algorithm. With randomly ordered batch IDs, new
+batches often insert before the last retained ID and require a complete rebuild.
+TCP framing, JSON serialization, database access, copy costs and actual solves
+remain in the applicable path.
 
-This cache does not authenticate contributors, authorize callers, verify
-signatures, check the external truth of sample identities, or award useful-work
-credit. It does not add a new guarantee for the existing `samples` table.
-Admission and the established sample uniqueness behavior remain unchanged.
+These checks establish the stored directory's relationship to admitted packet
+declarations. They do not authenticate contributors, authorize callers, verify
+signatures, establish the external truth of sample identities, or award
+useful-work credit. Healthy append retains its existing atomic insertion and
+sample primary-key check. If an external local writer has deleted that directory,
+a later offer may still be admitted by the existing append path; this repair
+refuses to form a snapshot candidate from the inconsistent state. It does not
+claim that every append into an externally damaged database is blocked.
+
+The peer packet reader separately compares its lookup ID with the body's batch
+ID before sending an offer. This prevents an aliased source row from first
+changing the receiver and only then reporting DeliveryUnknown because the
+receiver retained the original body ID. Healthy public RPC offers cannot perform
+the direct SQL mutations used by these local corruption controls.
 
 ## Regression controls
 
-`pft_snapshot_cache_tests.SnapshotCacheTests` adds ten explicit controls to the
-original 27, producing 37 expected tests in `pft_online_regression.py`:
+The original 27 controls, ten `pft_snapshot_cache_tests.SnapshotCacheTests`
+controls and four `pft_statistics_relations_tests.RelationTests` controls produce
+41 expected tests in `pft_online_regression.py`. The ten cache controls are:
 
 1. Canonical append and repeated reads match a cold instance exactly, with an
    independent augmented least-squares weight reference.
@@ -110,16 +134,33 @@ original 27, producing 37 expected tests in `pft_online_regression.py`:
    separate mutable outputs.
 10. A real loopback TCP reader notices a different connection's append.
 
+Four stored-relationship controls additionally check:
+
+1. SQL batch aliases are refused even when foreign keys remain valid; restoring
+   the original relation recovers the original candidate exactly.
+2. Missing, replaced, extra, moved, orphaned and invalid sample entries cannot
+   hide behind an unchanged head; duplicate declarations admitted after a local
+   directory deletion still cannot form a snapshot candidate.
+3. Reordering valid directory rows preserves cache reuse, and a strict prefix
+   append still validates only the new packet and matches a cold reconstruction.
+4. Two real loopback TCP peers reject a source batch alias before receiver admission.
+
 The original suites, fixed baseline fixture and count assertions are preserved.
-The new suite is included through `SUITES`; the benchmark is listed in `CORE`,
-and this note is included in the frozen source inventory. The workflow watches
-both new Python files and formats them alongside the existing sources.
+Both added suites are included through `SUITES`; the benchmark is listed in
+`CORE`, and this note is included in the frozen source inventory. The workflow
+watches and formats all of these Python sources.
 
 This note specifies the controls and does not itself attest that a run passed.
 Use the exact-head driver's `RESULT.json`, test logs and frozen source manifest
 to assess an execution.
 
 ## Reproducible overhead comparison
+
+The retained `snapshot_cache_20261129` observations measured statistics source
+Git blob `e209c8a2893f900ac5d37045b66c7382f571772d`, before the complete sample
+directory scan was added. Those original observations are preserved. Their
+speed ratios cannot be attributed to this revised read path; a separate
+source-bound execution would be required to claim its performance.
 
 Run `pft_snapshot_benchmark.py` with a retained packet fixture of this shape:
 

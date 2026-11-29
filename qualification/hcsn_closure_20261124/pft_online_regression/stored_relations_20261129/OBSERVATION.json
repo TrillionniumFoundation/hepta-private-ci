@@ -1,0 +1,113 @@
+{
+  "schema": "pft-stored-relations-observation-v1",
+  "published_parent": "83e730d55acb8c88a8afe87dbf91de2b1caf4912",
+  "local_source_only_final_tree": "0fc6b833bc2fcd12fe5f7b809817110cd29d5fc8",
+  "test_source_head": "b8fde62feb625c6fa63a01b4c648542ae851c186",
+  "tests": {
+    "error": null,
+    "passed": true,
+    "schema": "pft-online-regression-v1",
+    "seconds": 7.264816973998677,
+    "suites": [
+      {
+        "errors": [],
+        "expected": 11,
+        "failures": [],
+        "module": "pft_statistics_tests",
+        "passed": true,
+        "seconds": 0.7231960339995567,
+        "skipped": [],
+        "tests": 11
+      },
+      {
+        "errors": [],
+        "expected": 10,
+        "failures": [],
+        "module": "pft_snapshot_cache_tests",
+        "passed": true,
+        "seconds": 0.10729724098928273,
+        "skipped": [],
+        "tests": 10
+      },
+      {
+        "errors": [],
+        "expected": 4,
+        "failures": [],
+        "module": "pft_statistics_relations_tests",
+        "passed": true,
+        "seconds": 0.0951655410026433,
+        "skipped": [],
+        "tests": 4
+      },
+      {
+        "errors": [],
+        "expected": 5,
+        "failures": [],
+        "module": "pft_statistics_codec_tests",
+        "passed": true,
+        "seconds": 1.4922482580004726,
+        "skipped": [],
+        "tests": 5
+      },
+      {
+        "errors": [],
+        "expected": 4,
+        "failures": [],
+        "module": "pft_online_peer_tests",
+        "passed": true,
+        "seconds": 2.989029794000089,
+        "skipped": [],
+        "tests": 4
+      },
+      {
+        "errors": [],
+        "expected": 4,
+        "failures": [],
+        "module": "pft_binary_peer_tests",
+        "passed": true,
+        "seconds": 1.1727679629984777,
+        "skipped": [],
+        "tests": 4
+      },
+      {
+        "errors": [],
+        "expected": 3,
+        "failures": [],
+        "module": "pft_admission_validation_tests",
+        "passed": true,
+        "seconds": 0.3293977519933833,
+        "skipped": [],
+        "tests": 3
+      }
+    ]
+  },
+  "format": {
+    "just_fmt_passed": true,
+    "ruff_format_check_passed": true,
+    "ruff_check_passed": true,
+    "python_asts_equal": 14,
+    "python_files": 14,
+    "format_only_change": "pft_statistics_relations_tests.py",
+    "no_tests_after_format": true
+  },
+  "new_controls": [
+    "Valid-FK SQL alias refuses warm/cold snapshot; restoration recovers exact candidate.",
+    "Missing/replaced/extra/moved/orphan/invalid directory relations refuse; loss then duplicate append refuses snapshot.",
+    "Valid reordered directory keeps warm cache; canonical prefix append validates only added packet and matches cold.",
+    "Real TCP source alias refuses before target admission; target state and inventory remain unchanged."
+  ],
+  "limits": [
+    "Corruption requires a local external SQL writer; healthy public RPC alone does not reproduce it.",
+    "Existing append can still admit a duplicate after external directory deletion; this patch refuses snapshot candidate generation.",
+    "Directory equality binds stored declarations, not external identity truth, consent, signatures, PoUW, or payment authority.",
+    "Each snapshot scans and hashes all sample IDs, with possible SQLite ordering cost. Old cache performance ratios bind e209c8a2893f900ac5d37045b66c7382f571772d and cannot be attributed to this source.",
+    "No performance measurements or real-user learning qualification were run for this patch."
+  ],
+  "archive": {
+    "path": "pft-stored-relations-validation-20261129-final.tar.gz",
+    "bytes": 101705,
+    "sha256": "941a11fc0b2529265e14119806c009c5a287f69f7af9b69cd68edec6d1ff9c9e",
+    "members": 56,
+    "indexed_members_verified": 55
+  }
+}
