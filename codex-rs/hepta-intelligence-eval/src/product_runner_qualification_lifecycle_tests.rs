@@ -24,6 +24,9 @@ mod validation;
 #[path = "product_runner_qualification_lifecycle_history_tests.rs"]
 mod history;
 
+#[path = "product_runner_snips_compatibility_tests.rs"]
+mod snips_compatibility;
+
 #[test]
 fn real_file_publication_matches_whole_original_qualification_and_cold_history() -> TestResult {
     let mut case = Case::new()?;
