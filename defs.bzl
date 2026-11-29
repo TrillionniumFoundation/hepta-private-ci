@@ -201,6 +201,7 @@ def codex_rust_crate(
         integration_test_args = [],
         unit_test_args = [],
         unit_test_dependency_replacements = {},
+        unit_test_deps_extra = [],
         unit_test_features = [],
         binary_test_target_compatible_with = [],
         integration_test_timeout = None,
@@ -232,6 +233,7 @@ def codex_rust_crate(
             optional functionality to a separate crate.
         unit_test_dependency_replacements: Test-only workspace dependency variants.
             Replace the complete transitive closure when public types cross crates.
+        unit_test_deps_extra: Dependencies required only by the test-only library and harness.
         unit_test_features: Additional features for the test-only library and harness.
         crate_srcs: Optional explicit srcs; defaults to `src/**/*.rs`.
         crate_edition: Rust edition override, if not default.
@@ -363,7 +365,7 @@ def codex_rust_crate(
                 testonly = True,
                 crate_name = crate_name,
                 crate_features = crate_features + unit_test_features,
-                deps = rust_test_dependencies(unit_test_dependency_replacements) + maybe_deps + deps_extra,
+                deps = rust_test_dependencies(unit_test_dependency_replacements) + maybe_deps + deps_extra + unit_test_deps_extra,
                 compile_data = compile_data,
                 data = lib_data_extra,
                 srcs = lib_srcs,
@@ -381,7 +383,7 @@ def codex_rust_crate(
             name = unit_test_binary,
             crate = unit_test_library,
             crate_features = crate_features + unit_test_features,
-            deps = rust_test_dependencies(unit_test_dependency_replacements, normal_dev = True) + maybe_deps + deps_extra,
+            deps = rust_test_dependencies(unit_test_dependency_replacements, normal_dev = True) + maybe_deps + deps_extra + unit_test_deps_extra,
             # Unit tests also compile to standalone Windows executables, so
             # keep their stack reserve aligned with binaries and integration
             # tests under gnullvm.

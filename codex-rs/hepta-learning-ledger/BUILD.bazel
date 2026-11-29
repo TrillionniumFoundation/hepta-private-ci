@@ -5,6 +5,13 @@ load("//:defs.bzl", "codex_rust_crate")
 codex_rust_crate(
     name = "hepta-learning-ledger",
     crate_name = "codex_hepta_learning_ledger",
+    unit_test_deps_extra = select({
+        "@platforms//os:windows": [
+            "//codex-rs/utils/path-utils:path-utils",
+            "@crates//:same-file-1.0.6",
+        ],
+        "//conditions:default": ["@crates//:rustix-1.1.6"],
+    }),
     unit_test_features = ["qualification-ack-only-recovery"],
 )
 
