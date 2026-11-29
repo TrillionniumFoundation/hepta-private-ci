@@ -500,7 +500,7 @@ mod tests {
     use super::*;
 
     fn id(value: &str) -> StableId {
-        StableId::new(value).expect("id")
+        StableId::new(value).unwrap_or_else(|error| panic!("id: {error:?}"))
     }
 
     fn digest(value: &str) -> Digest32 {
@@ -508,7 +508,7 @@ mod tests {
     }
 
     fn generation(value: u64) -> Generation {
-        Generation::new(value).expect("generation")
+        Generation::new(value).unwrap_or_else(|error| panic!("generation: {error:?}"))
     }
 
     fn receipt() -> SelfEvolutionSelectionReceiptV1 {
@@ -537,11 +537,13 @@ mod tests {
 
     #[test]
     fn signing_payload_binds_predecessor_candidate_and_longitudinal_policy() {
-        let first = selection_signing_payload_v1(&receipt()).expect("payload");
+        let first = selection_signing_payload_v1(&receipt())
+            .unwrap_or_else(|error| panic!("payload: {error:?}"));
         let mut changed = receipt();
         changed.predecessor_artifact_digest = digest("other-baseline");
         changed.no_change_baseline_digest = changed.predecessor_artifact_digest;
-        let second = selection_signing_payload_v1(&changed).expect("payload");
+        let second = selection_signing_payload_v1(&changed)
+            .unwrap_or_else(|error| panic!("payload: {error:?}"));
         assert_ne!(first, second);
     }
 
@@ -639,7 +641,7 @@ mod tests {
             authority_epoch: 7,
             signers,
         })
-        .expect("trust");
+        .unwrap_or_else(|error| panic!("trust: {error:?}"));
 
         let generator = verifier
             .verify(
@@ -654,7 +656,7 @@ mod tests {
                 b"generator",
                 50,
             )
-            .expect("generator");
+            .unwrap_or_else(|error| panic!("generator: {error:?}"));
         let evaluator = verifier
             .verify(
                 LearningEvidenceRoleV1::Evaluator,
@@ -668,7 +670,7 @@ mod tests {
                 b"evaluator",
                 50,
             )
-            .expect("evaluator");
+            .unwrap_or_else(|error| panic!("evaluator: {error:?}"));
         let observer = verifier
             .verify(
                 LearningEvidenceRoleV1::Observer,
@@ -682,7 +684,7 @@ mod tests {
                 b"observer",
                 50,
             )
-            .expect("observer");
+            .unwrap_or_else(|error| panic!("observer: {error:?}"));
 
         let mut admitted_receipt = receipt();
         admitted_receipt.evaluation_trust_digest = verifier.trust_digest();
@@ -692,8 +694,8 @@ mod tests {
             evaluator,
             observer,
         };
-        let selector_payload =
-            selection_signing_payload_v1(prepared.receipt()).expect("selection payload");
+        let selector_payload = selection_signing_payload_v1(prepared.receipt())
+            .unwrap_or_else(|error| panic!("selection payload: {error:?}"));
         let selector_evidence = signed(
             &verifier,
             &keys[3],
@@ -703,12 +705,12 @@ mod tests {
         );
         let selected =
             admit_self_evolution_selection_v1(prepared, &selector_evidence, &verifier, 50)
-                .expect("independent selection");
+                .unwrap_or_else(|error| panic!("independent selection: {error:?}"));
         assert_eq!(selected.selector_id(), &id("selector"));
 
         let regression = digest("observed-regression");
-        let rollback_payload =
-            rollback_signing_payload_v1(&selected, regression).expect("rollback payload");
+        let rollback_payload = rollback_signing_payload_v1(&selected, regression)
+            .unwrap_or_else(|error| panic!("rollback payload: {error:?}"));
         let rollback_evidence = signed(
             &verifier,
             &keys[1],
@@ -723,7 +725,7 @@ mod tests {
             &verifier,
             50,
         )
-        .expect("independent rollback");
+        .unwrap_or_else(|error| panic!("independent rollback: {error:?}"));
         assert_eq!(rollback.rollback_generation(), generation(9));
         assert_eq!(rollback.evaluator_id(), &id("evaluator"));
     }
