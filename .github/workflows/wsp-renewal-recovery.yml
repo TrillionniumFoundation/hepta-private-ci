@@ -1,0 +1,37 @@
+name: WSP renewal recovery controls
+on:
+  pull_request:
+    paths:
+      - qualification/wsp_renewal_input_recovery_20261129/**
+      - .github/workflows/wsp-renewal-recovery.yml
+permissions:
+  contents: read
+jobs:
+  recovery-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Parse and run owned-directory and tamper controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          python3 -B - <<'PY'
+          import ast, hashlib, json, os, platform
+          from pathlib import Path
+          root = Path("qualification/wsp_renewal_input_recovery_20261129")
+          for path in root.glob("*.py"):
+              ast.parse(path.read_text(), filename=str(path))
+          print(json.dumps(dict(source_sha=os.environ["EXPECTED_SHA"], python=platform.python_version(), files={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.glob("*.py")}, real_archive_bindings=0, model_forwards=0), sort_keys=True))
+          PY
+          python3 -B -m unittest discover -s qualification/wsp_renewal_input_recovery_20261129 -p 'test_*.py' -v
+          git diff --check
+          git diff --exit-code
