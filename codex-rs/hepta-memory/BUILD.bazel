@@ -4,6 +4,11 @@ codex_rust_crate(
     name = "hepta-memory",
     compile_data = glob(["migrations/**"]),
     crate_name = "codex_hepta_memory",
+    # SQLite fanout tests open many independent stores within the retrieval budget.
+    unit_test_args = select({
+        "@platforms//os:macos": ["--test-threads=1"],
+        "//conditions:default": [],
+    }),
 )
 
 # Caller evidence inspected by the Hepta contracts tests.
