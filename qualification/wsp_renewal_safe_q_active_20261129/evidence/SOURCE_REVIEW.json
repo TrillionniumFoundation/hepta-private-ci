@@ -1,0 +1,54 @@
+{
+ "schema": "hepta-renewal-active-static-and-ci-review-v1",
+ "reviewed_source_commit": "231a335b0eb58c0df85537e30b7027eb024faaa8",
+ "reviewer": "Independent parallel neuron audit agent",
+ "scope": "Static mathematical, numerical-boundary, source-identity, artifact-ownership and policy-gate review; no independent actual-model rerun.",
+ "checked": [
+  "Pending dual multiplier survives blocking-row removal; reconstructed primal contains it.",
+  "Small numerical dependency requires exact stored-binary64 relation or abstention; unsupported rank never means infeasibility.",
+  "All explicit Fraction input/pivot/division/multiplication/subtraction results obey the bit cap.",
+  "Nonfinite objectives are rejected before JSON trace insertion; last_event stores checked finite values.",
+  "Each attempted rational operation is charged before it can refuse.",
+  "V2 target, path, exact matrix/RHS hashes are checked before changing only solve_dual.",
+  "Original one_parent controls serialization, represented radius, actual argmax, all-graph exact policy and quality gates.",
+  "Each owned parent records failure and continues; no original checkpoint write."
+ ],
+ "pre_execution_findings": [
+  {
+   "finding": "Missing input/normalized-pivot bit checks",
+   "status": "FIXED_BEFORE_REAL_V3_RUN",
+   "regression": "cap3 .75->3.5 yields14/3 and must refuse"
+  },
+  {
+   "finding": "Nonfinite objective could corrupt strict-JSON failure trace",
+   "status": "FIXED_BEFORE_REAL_V3_RUN",
+   "regression": "finiteA1/b1e200 refusal must leave json.dumps(allow_nan=False) valid"
+  }
+ ],
+ "final_review": "No remaining P0/P1 blocker for the fixed once-five-parent GEN ablation after final CI pass.",
+ "ci": {
+  "run_id": 46279612133,
+  "job_id": 141398571446,
+  "source_sha": "231a335b0eb58c0df85537e30b7027eb024faaa8",
+  "status": "PASS",
+  "total_tests": 52,
+  "new_core_tests": 10,
+  "new_adapter_tests": 3,
+  "new_tests_wall_seconds": 0.047,
+  "job_wall_seconds": 17,
+  "artifact_id": 15317412402,
+  "artifact_bytes": 1676,
+  "artifact_zip_sha256": "faa17e053c19649502bb068e40917abff30491389673fc949f56cf2c25bf9511"
+ },
+ "published_readback": {
+  "files": 10,
+  "byte_identical": 10
+ },
+ "not_certified": [
+  "Exact real-arithmetic QP optimum from floating residual alone",
+  "Future or market generalization",
+  "Production adoption",
+  "No-compute speedup"
+ ],
+ "actual_run_report": "V3_ACTUAL_SUMMARY.json"
+}

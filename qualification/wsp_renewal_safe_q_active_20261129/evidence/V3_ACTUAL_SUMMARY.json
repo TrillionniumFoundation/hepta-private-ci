@@ -1,0 +1,348 @@
+{
+ "schema": "hepta-renewal-q147-v3-actual-gen-summary-v1",
+ "source_commit": "231a335b0eb58c0df85537e30b7027eb024faaa8",
+ "protocol_sha256": "584960cf77357bd68b323be9c7e227345caf1e349840514c0583968f87b56030",
+ "original_result": {
+  "bytes": 54538,
+  "sha256": "d47348999931300019702e8b34a5bc6761fb7c23591298ae3086439dfdd45668"
+ },
+ "provenance": "This JSON is a new aggregate serialization; the original_result hash identifies the private original bytes, not this file.",
+ "parent_order": [
+  11,
+  23,
+  37,
+  53,
+  71
+ ],
+ "worlds_per_parent": 32,
+ "fresh_worlds": 0,
+ "neural_loss_gradients": 0,
+ "neural_backprop_steps": 0,
+ "hidden_forwards": 0,
+ "numerical_optimization_used": true,
+ "original_checkpoint_mutations": 0,
+ "production_promotions": 0,
+ "result": "Five of five fixed GEN parents pass the original exact-radius, actual target/path, all-graph Fraction safety and original quality gates.",
+ "counterfactual_scope": "V2 target, protected path, matrix and RHS bytes authenticated before each solve. Only the solver changed; no warm start, new candidate selection or retries.",
+ "parents": {
+  "11": {
+   "cpu_seconds": 1.15089972,
+   "wall_seconds": 1.2081468910000694,
+   "safe": {
+    "status": "PATH_SAFE_STRICT_TRAIN_REPAIR",
+    "mean_utility_delta": 0.0011916319495692898,
+    "worst_world_delta": 0,
+    "all_graph_nonnegative_advantage": true,
+    "path_preserved": true,
+    "target_realized": true,
+    "original_generation_gate": true,
+    "within_exact_radius": true,
+    "update_norm": 0.00038650585789297035,
+    "model_sha256": "402548afbedd2e91bd0e2ddb9cfe88a97fc317ddcaaab3214411af3ae173fa9e",
+    "actions_sha256": "f50b94fa84e720dbc180685e7160c6a8491920693483aa466f8db84a68b26ab6"
+   },
+   "unprotected": {
+    "mean_utility_delta": 0.001160381949569289,
+    "worst_world_delta": -0.0010000000000000286,
+    "all_graph_nonnegative_advantage": false,
+    "original_generation_gate": true,
+    "within_exact_radius": true,
+    "model_sha256": "a6a0d811f60f8bd5adbba6c27f16f5a557b3fe4d37c99d25eb6d2064a5ce1e24",
+    "actions_sha256": "d3b0f73e8e2d38e671aff3480243ffa02fc419c996378fd0d4234357bec2c154",
+    "model_bytes_identical_to_v2": true
+   },
+   "solver": {
+    "converged": true,
+    "global_scans": 5,
+    "pivots": 4,
+    "svds": 3,
+    "row_deletions": 0,
+    "exact_dependency_calls": 0,
+    "final": {
+     "active": 4,
+     "dual": 7.469338909278841e-8,
+     "gap": -5.293955920339377e-23,
+     "maximum_violation": 1.0842021724855044e-19,
+     "primal": 7.469338909278836e-8,
+     "scan": 5
+    }
+   },
+   "candidate_seal": {
+    "bytes": 3238,
+    "sha256": "6ca0cb6ba97e3d6f23f5a8d8c356e87ba073cf85ca585d9d9def7835dad369b4"
+   },
+   "dual_artifact": {
+    "bytes": 41848,
+    "sha256": "01419bd16bce80c5eed256b3f892558ccc5df9faecf04c8700bb968bb149ed82"
+   }
+  },
+  "23": {
+   "cpu_seconds": 1.421215894,
+   "wall_seconds": 1.5410556309998356,
+   "safe": {
+    "status": "PATH_SAFE_STRICT_TRAIN_REPAIR",
+    "mean_utility_delta": 0.001050272652491106,
+    "worst_world_delta": 0,
+    "all_graph_nonnegative_advantage": true,
+    "path_preserved": true,
+    "target_realized": true,
+    "original_generation_gate": true,
+    "within_exact_radius": true,
+    "update_norm": 0.001468285127178348,
+    "model_sha256": "e2d0d8dfce3567d2a25baa4a76c0e12fa79d6ab8ed8dc1175bd1889486f14605",
+    "actions_sha256": "3c739b906450a7b51df754c83869b69fb69e11a34bf6fdb9780ed105f7d4c204"
+   },
+   "unprotected": {
+    "mean_utility_delta": -0.004695776939981862,
+    "worst_world_delta": -0.18387358695913997,
+    "all_graph_nonnegative_advantage": false,
+    "original_generation_gate": false,
+    "within_exact_radius": true,
+    "model_sha256": "a9408137e02f5db41396b1505f222258b0df49955a292a48ac8964c500f80167",
+    "actions_sha256": "4729d412dd0f957b84a8846174157a8df066931db3ecfd777ccc80bd965152cd",
+    "model_bytes_identical_to_v2": true
+   },
+   "solver": {
+    "converged": true,
+    "global_scans": 7,
+    "pivots": 7,
+    "svds": 6,
+    "row_deletions": 1,
+    "exact_dependency_calls": 0,
+    "final": {
+     "active": 5,
+     "dual": 0.000001077930607346575,
+     "gap": -8.470329472543003e-22,
+     "maximum_violation": 5.9631119486702744e-18,
+     "primal": 0.0000010779306073465742,
+     "scan": 7
+    }
+   },
+   "candidate_seal": {
+    "bytes": 3644,
+    "sha256": "cef5c6b21505c4a2576cc90c8dd7724baa6e086bbba12daaceccb86a28dc2ccf"
+   },
+   "dual_artifact": {
+    "bytes": 43557,
+    "sha256": "766d6f7873f2475bfa08108901f7ba2a05f678196b523497aac5a6a77afae1fd"
+   }
+  },
+  "37": {
+   "cpu_seconds": 1.6189257010000002,
+   "wall_seconds": 1.7468151690000013,
+   "safe": {
+    "status": "PATH_SAFE_STRICT_TRAIN_REPAIR",
+    "mean_utility_delta": 0.000034888859113405696,
+    "worst_world_delta": 0,
+    "all_graph_nonnegative_advantage": true,
+    "path_preserved": true,
+    "target_realized": true,
+    "original_generation_gate": true,
+    "within_exact_radius": true,
+    "update_norm": 0.00017283138418021027,
+    "model_sha256": "65f3ccbf3a26ff03c556b08d18dd56cc72f042c68203947a1cce792ef6d1742a",
+    "actions_sha256": "29a0d4821d4732ecb6b75f60f10fd2a79d4fa464df6c07faab04bad3f0131719"
+   },
+   "unprotected": {
+    "mean_utility_delta": 0.000034888859113405696,
+    "worst_world_delta": 0,
+    "all_graph_nonnegative_advantage": false,
+    "original_generation_gate": true,
+    "within_exact_radius": true,
+    "model_sha256": "8c149027de7317756dda0625af5c43cab67784b4cd40f45d5dae9812e2114ebd",
+    "actions_sha256": "8ac77e26e3f1e1f9461d8deb62c33e703fa8a15bae66e0035167a0de1dd1eec9",
+    "model_bytes_identical_to_v2": true
+   },
+   "solver": {
+    "converged": true,
+    "global_scans": 4,
+    "pivots": 3,
+    "svds": 2,
+    "row_deletions": 0,
+    "exact_dependency_calls": 0,
+    "final": {
+     "active": 3,
+     "dual": 1.4935343678823855e-8,
+     "gap": 0,
+     "maximum_violation": 0,
+     "primal": 1.4935343678823855e-8,
+     "scan": 4
+    }
+   },
+   "candidate_seal": {
+    "bytes": 3066,
+    "sha256": "c06df863a62be45a2469e801627568a25ac8e8458bb60c9c9d163a9d1b5100af"
+   },
+   "dual_artifact": {
+    "bytes": 51675,
+    "sha256": "90da1baecd712dc9e697926cfba31e7546f9b128dfd9e447d5f478c71ee43b07"
+   }
+  },
+  "53": {
+   "cpu_seconds": 1.8156834019999994,
+   "wall_seconds": 1.8813254189999498,
+   "safe": {
+    "status": "PATH_SAFE_STRICT_TRAIN_REPAIR",
+    "mean_utility_delta": 0.001862919286893752,
+    "worst_world_delta": 0,
+    "all_graph_nonnegative_advantage": true,
+    "path_preserved": true,
+    "target_realized": true,
+    "original_generation_gate": true,
+    "within_exact_radius": true,
+    "update_norm": 0.0010362008836884182,
+    "model_sha256": "5fc3413f198c9c2de4750cb4b44ef1c73d9440fa7360ef24bd9b217dae6cf7cc",
+    "actions_sha256": "a496bc3aaf0af546ab5c73a6eec3b492948d137e448bf7e8026d22310061af27"
+   },
+   "unprotected": {
+    "mean_utility_delta": -0.00280877337120677,
+    "worst_world_delta": -0.1494941650592167,
+    "all_graph_nonnegative_advantage": false,
+    "original_generation_gate": false,
+    "within_exact_radius": true,
+    "model_sha256": "f0bd44620f2623cf4aac54e398fc6cb0e662feec903ad794504d99ecf6c920af",
+    "actions_sha256": "9c64b94f9d4ca3f0101b4a382e35138bfbf0248b9f6c86ae5709387a89fdfad2",
+    "model_bytes_identical_to_v2": true
+   },
+   "solver": {
+    "converged": true,
+    "global_scans": 8,
+    "pivots": 7,
+    "svds": 6,
+    "row_deletions": 0,
+    "exact_dependency_calls": 0,
+    "final": {
+     "active": 7,
+     "dual": 5.368561356783172e-7,
+     "gap": 4.235164736271502e-22,
+     "maximum_violation": 1.1841520602615119e-18,
+     "primal": 5.368561356783177e-7,
+     "scan": 8
+    }
+   },
+   "candidate_seal": {
+    "bytes": 3857,
+    "sha256": "2f9c576c1b7a1e8dc4208c2c2f1c365e01f7bd39a10dc6c24b31f2f921ae1d0e"
+   },
+   "dual_artifact": {
+    "bytes": 46560,
+    "sha256": "8582420c40fc7b95bc808c222e97085e91f4294468a9bb8f3b0f8dbbbc05e0c6"
+   }
+  },
+  "71": {
+   "cpu_seconds": 1.477356759,
+   "wall_seconds": 1.5571835870005089,
+   "safe": {
+    "status": "PATH_SAFE_STRICT_TRAIN_REPAIR",
+    "mean_utility_delta": 0.00015806893859549465,
+    "worst_world_delta": 0,
+    "all_graph_nonnegative_advantage": true,
+    "path_preserved": true,
+    "target_realized": true,
+    "original_generation_gate": true,
+    "within_exact_radius": true,
+    "update_norm": 0.000043454559205125085,
+    "model_sha256": "54b1b16bb6d40f1aa4d007a44ad0af9b69c3199215ba33216db6f3504ffd3148",
+    "actions_sha256": "d35b1f44d3775e2275fad8684c3f6b1316e0e3438bd3f6e765553e7cdd4c05bc"
+   },
+   "unprotected": {
+    "mean_utility_delta": -0.008530465255884159,
+    "worst_world_delta": -0.2780330942233489,
+    "all_graph_nonnegative_advantage": false,
+    "original_generation_gate": false,
+    "within_exact_radius": true,
+    "model_sha256": "5fcc39d6137f3264025d025e7978c19d979f85e6689acd856c2eb2e72ec4d786",
+    "actions_sha256": "46545a6b5de697a32366c0d9e64a2fd20dc26fd8133a1571b1822366261f2919",
+    "model_bytes_identical_to_v2": true
+   },
+   "solver": {
+    "converged": true,
+    "global_scans": 3,
+    "pivots": 2,
+    "svds": 1,
+    "row_deletions": 0,
+    "exact_dependency_calls": 0,
+    "final": {
+     "active": 2,
+     "dual": 9.44149357855687e-10,
+     "gap": 0,
+     "maximum_violation": 2.371692252312041e-20,
+     "primal": 9.44149357855687e-10,
+     "scan": 3
+    }
+   },
+   "candidate_seal": {
+    "bytes": 2867,
+    "sha256": "ce24cfc67953310f3dc4cefe1017b944bb640f7c547facbc28475467c4b5a230"
+   },
+   "dual_artifact": {
+    "bytes": 46376,
+    "sha256": "7e2e9f3b02398407e828513880a5ddb36bc0de9d42343db4c67b14d4b7c0a3c2"
+   }
+  }
+ },
+ "work": {
+  "active_pivots": 23,
+  "active_projection_matvec_calls": 108,
+  "active_reconstruction_scalar_products": 10143,
+  "active_row_additions": 22,
+  "active_svd_calls": 18,
+  "active_svd_input_entries": 6762,
+  "affine_constraints": 76306,
+  "bound_action_array_writes": 10,
+  "constraint_norm_rows": 76306,
+  "dual_artifact_writes": 5,
+  "duplicate_constraints": 59,
+  "exact_advantage_terms": 434244,
+  "exact_certificate_calls": 320,
+  "exact_dual_products": 1960,
+  "exact_dual_support_rows": 21,
+  "exact_graph_validation_calls": 160,
+  "exact_old_path_edges": 2056,
+  "exact_old_q_edges": 78230,
+  "exact_old_value_nodes": 72374,
+  "exact_radius_checks": 20,
+  "fixed_rival_contradictions": 141,
+  "gen_input_reader_calls": 5,
+  "global_constraint_scans": 27,
+  "global_objective_scalar_products": 412242,
+  "global_scan_rows": 408273,
+  "global_scan_scalar_products": 120032262,
+  "independent_exact_occupancy_passes": 320,
+  "independent_exact_policy_DPs": 640,
+  "local_active_sets": 789,
+  "local_projection_attempts": 974,
+  "positive_targets_below_fixed_gain_bound": 37,
+  "reachable_positive_target_checks": 1011,
+  "targets_above_fixed_gain_bound": 974,
+  "v2_matrix_rhs_bytes_hashed": 90346304,
+  "v2_matrix_rhs_identity_checks": 10,
+  "v2_target_identity_checks": 5,
+  "zero_row_constraints": 95314,
+  "active_row_deletions": 1
+ },
+ "original_work": {
+  "complete_policy_DPs": 480,
+  "hidden_forward_calls": 0,
+  "hidden_forward_rows": 0,
+  "own_graphs": 0,
+  "own_optimal_DPs": 0,
+  "readout_forward_calls": 480,
+  "readout_forward_rows": 217122,
+  "semantic_complete_rows": 0,
+  "semantic_physical_calls": 0
+ },
+ "additional_planning_exact_DP_passes": 160,
+ "max_positive_path_passes": 160,
+ "total_exact_DP_passes": 800,
+ "driver_cpu_seconds": 7.5307656199999995,
+ "driver_wall_seconds": 8.004174438000518,
+ "wrapper_cost": {
+  "user_cpu_seconds": 7.44188,
+  "system_cpu_seconds": 0.13704,
+  "wall_seconds": 8.134773122999832,
+  "maxrss_kib": 188804
+ },
+ "limits": "Original120CPU/parent;1BLAS;512global scans/2048pivots/2048SVD/147active;all five ran once.",
+ "interpretation": "The two V2 GEN misses were solver limitations for this fixed sufficient polyhedron, not an exclusion of the original parameter ball. This does not establish fresh-world quality, full-network repair, economic trading gain, exact QP optimality or matched-quality speedup over BP."
+}
