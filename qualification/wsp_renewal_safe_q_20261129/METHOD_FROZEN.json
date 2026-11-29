@@ -1,0 +1,45 @@
+{
+ "schema": "hepta-safe-q147-compilation-v1",
+ "status_at_creation": "NO_REAL_MODEL_RUN",
+ "original_protocol_sha256": "adca7eed0c7dc63a5d884fc44f8e8431d7dae56eb44d0566d522eb8dae405d10",
+ "fits": [
+  11,
+  23,
+  37,
+  53,
+  71
+ ],
+ "worlds_per_fit": 32,
+ "editable_coordinates": 147,
+ "protected_belief_coordinates": 49,
+ "source_sha256": {
+  "safe_q.py": "579f60dcc879fcbf9ca4e80ed825fd70a575677e09928413835ed98b912b6ab0"
+ },
+ "objective": "Minimum squared Q-head displacement under recorded all-graph safe-action, incumbent-path and one-target affine constraints.",
+ "supervision": "Exact stored-dyadic incumbent-policy advantages; own-law task model, not future labels.",
+ "target_selection": "Among reachable positive advantages, minimum isolated three-Q-output projection norm/||H||, then greatest maximum-path-weight*advantage, then world/state/action. Fixed-rival contradictions are counted and omitted. One target and one QP per parent.",
+ "local_projection": "Enumerate at most four active subsets for a Q winner; clip Q rivals for a terminal/STOP winner. Same-target local projection is the unprotected ablation.",
+ "path": "Deterministic maximum positive incumbent-action path, lexicographic predecessor tie; preserve every strict predecessor's incumbent winner.",
+ "margin": "1e-8 for forced comparisons with any editable Q score; other comparisons use min(1e-8,parent_positive_gap/2), or zero only when a tied lower-index winner is valid.",
+ "constraints": "All legal negative exact incumbent advantages on every GEN node are dominated by incumbent winner; no unresolved signs silently accepted.",
+ "numeric_qp": {
+  "dual_coordinate_sweeps": 64,
+  "coordinate_visits": 2000000,
+  "maximum_rows": 200000,
+  "primal_tolerance": 1e-10,
+  "duality_gap_tolerance": "1e-9*(1+primal)",
+  "cpu_seconds_per_parent": 120
+ },
+ "radius": "Original exact represented F64:4||candidate-parent||^2<=||parent_Q||^2; no enlargement and no post-hoc margin/radius tuning.",
+ "dual_scope": "Exact Fraction lower bound for recorded dyadic affine constraints only; >||parent_Q||^2/8 excludes that constraint set in the original ball.",
+ "required_postchecks": [
+  "Saved full model/head identity and actual ordered-F64 argmax",
+  "All-state exact selected advantages nonnegative",
+  "Every fixed path predecessor action and target action preserved",
+  "Exact stored-graph initial delta >= path_weight*target_advantage",
+  "Original ordered-F64 utility signs/margins alongside rational values"
+ ],
+ "claim_scope": "Task-supervised convex optimization with zero neural BP; not zero numerical optimization, global NDU optimum, fresh confirmation, or market-profit guarantee.",
+ "data_policy": "No private model/graph/cache/Library locator in public Git or CI.",
+ "implementation_stage": "Pure mathematical core and controls; real-profile driver follows before dispatch."
+}
