@@ -120,17 +120,24 @@ def propose(plan, cell_counts):
                 "tasks and retention panel."
             ),
             "compute": (
-                "Freeze numeric caps and matching tolerances. Match realized "
-                "training MACs (including attention, loss and recomputation), "
-                "verification work and accelerator service seconds per arm. "
-                "Record padded, prompt and target tokens, CPU seconds and joules. "
-                "Exclude unmatched comparisons."
+                "Before assignment, freeze numeric budgets, matching tolerances "
+                "and stop/truncation rules. Target matched budgets for training "
+                "MACs (including attention, loss and recomputation), verification "
+                "work and accelerator service seconds per arm. Record actual "
+                "resource use, padded, prompt and target tokens, CPU seconds and "
+                "joules. Retain every assigned training lineage and task in "
+                "intention-to-treat accounting. Record overruns, failures and "
+                "unsupported budget comparisons under the frozen rules; do not "
+                "delete assigned pairs based on realized cost. A preregistered "
+                "quality-cost frontier is a separate descriptive or selection "
+                "analysis, not a replacement for the randomized estimate."
             ),
             "outcome": (
                 "For each evaluation user, compute the difference in task success "
                 "between candidate and frozen parent. Average equally over users "
-                "and compare with the one-user arm. Include all assigned tasks "
-                "and predeclare timeout handling."
+                "and compare with the one-user arm. Include all assigned "
+                "training lineages and tasks; predeclare timeout, failed-run "
+                "and missing-outcome handling."
             ),
             "uncertainty": (
                 "Preregister paired uncertainty over independent training "
