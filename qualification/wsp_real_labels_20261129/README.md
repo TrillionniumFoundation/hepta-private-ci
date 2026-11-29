@@ -2,6 +2,15 @@
 
 The direct forward-response compiler did not meet its predeclared quality gate on any of three real HCSN parents. The mean held new-task NLL changed from 2.832096 to 2.828265, far short of the required 0.10 improvement. These are exploratory results on a historical cohort, not a new blind confirmation.
 
+## Follow-up evidence
+
+- [Round 2: function protection and fairer BP selection](ROUND2_REPORT.md): direct edit 0/3, BP128 2/3; explicit F32 boundary rejection.
+- [Preserved numerical rejection](ROUND3_FAILURE.md): high-sensitivity secants fail before held evaluation.
+- [Exact-JVP and shared-LDA methods](ROUND3B_REPORT.md): numerical and final-byte checks pass, quality remains 0/3.
+- [Objective-matched local compiler](ROUND4_REPORT.md): 2/3 internal gates, with different failing parents and worse retained NLL than BP128.
+
+All follow-ups preserve known historical-cohort reuse and distinguish task-derivative-free fitting from analytic-gradient/JVP compilation. The raw `new`/`old` keys retain their original names for audit continuity.
+
 ## What is actually edited
 
 The existing shared 96 by 256 head is used in both modalities:

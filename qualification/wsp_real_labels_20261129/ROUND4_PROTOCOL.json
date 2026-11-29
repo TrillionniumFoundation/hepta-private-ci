@@ -1,0 +1,71 @@
+{
+ "baseline_reuse": "Copy priorFisher.01 and priorBP128 function heads byte-exact fromV3B. Baselines have zero newupdates; earlierBP training counts remain part of cumulativecost. No BP-derived budget is used for the new compiler.",
+ "baseline_sha256": {
+  "SELECTED_HEADS.npz": "856820bd309184a4b1ba16406f70ca3a8bf5d6863078ed2be7609074d16b5d1e",
+  "SELECTION.json": "9b37be661bd16aa42351f5a3d52f199afd49dc51b61ce4ecccfe4b042915fb7a"
+ },
+ "bootstrap": {
+  "draws": 4000,
+  "seed": 229711,
+  "type": "pairedpercentile95exploratoryuncorrected",
+  "unit": "16existingactors after averaging3parents"
+ },
+ "candidate_selection": "One proposal, KEEP/.25/.5/1 only. Exact F32 dyadic radius and deterministic inward correction fromoriginalparent via previously pinnedradius_exact.py, then development retained-task feasibility/minimumtargetNLL/smallernorm/first. No held rescaling.",
+ "classification": "Explicit analytic task derivatives; no autograd library, no iterative BP optimizer, not gradient-free and not data-free.",
+ "cost_scope": "Cached-headCPU only; compiler, exact admission, dev selection, fullfit andheld separately timed. No matchedwholeprocess or quality-speedup conclusion predeclared.",
+ "created_unix_ns": 1795955284602353706,
+ "deployment_changes": 0,
+ "directions": "Same gradient-SVD16 rule as V3B; no adaptive expansion or rotation selected from held.",
+ "fresh_test": false,
+ "inputs": {
+  "137": {
+   "basis.npz": "af7f96eaf1e3de6cb997678fea34be8d05e77ac2d0f4fc6074d9daeb6c93cfd2",
+   "held.npz": "8925db7ec42bab0d38a13795201f95371146bf6c584fd805b13dd4bef4dee5f9",
+   "parent.pt": "cdf99ad47ae80967a97b861f8d539a073fdeadfb1a9768951e45f5b70f9ef8d4"
+  },
+  "311": {
+   "basis.npz": "d2e905d67b336ba3091825076d91986db9e50bc2f84b0bf491f7d3c69d05ba5b",
+   "held.npz": "4e75be227a493d057dda4231211e1b4e56cec6c69730bfd1dbbd72caaad62ea3",
+   "parent.pt": "674e1489cf3020d9013aa3ade1fbca8b99e235a21ee04de8012e862c8ed28bba"
+  },
+  "557": {
+   "basis.npz": "18ea07d54ef3788ef4ca7b393c087cba7447a84e69061a28e496a9ec0b19e772",
+   "held.npz": "85a415616090f7b6b5d0cd5556dab0d6431a85e7903aef3509c2ddac33063d0d",
+   "parent.pt": "8e31faf9f7e9a8f11474ebe1ccb3db2f87aaedf20f85e543969e128e2fb79dc8"
+  }
+ },
+ "labels": "Original parent trained on all72classes. target0-35 and retained36-71 preserve original labels.",
+ "method": "At original parent compute one exact two-sided targetCE gradient, its16rank-one SVD directions, and16exact two-sided JVPs. Categorical Fisher Fnew/Fold; solve min g.a+.5*a^T(Fnew+1.0Fold+.002I)a on ||a||<=.20||W||. No separate KL cap. Local SPD quadratic only; nonlinear logit second derivatives omitted as in GGN.",
+ "numerical": "Analytic 2D ball reference <=1e-10; exact JVP/fullgradient contraction <=.01 unchanged. Prior32probes perparent mechanism already evaluated inV3B; no redundant finite probes thisround.",
+ "quality": {
+  "both_dev_and_historical_held": true,
+  "exact_f32_radius_required": true,
+  "retained_nll_increase_max": 0.1,
+  "retained_top1_loss_max": 0.02,
+  "target_nll_reduction_min": 0.1
+ },
+ "question": "Does matching the actual BP source objective, without an extra .01 hard-KL ellipsoid, close the local compiler gap at unchanged directions, radius, selection and quality gates?",
+ "resource_counts": {
+  "max_proposal_dev_candidates_including_keep": 4,
+  "new_analytic_head_gradients": 3,
+  "new_analytic_jvps": 48,
+  "new_finite_probes": 0,
+  "new_method_count": 1,
+  "new_optimizer_updates": 0,
+  "parent_count": 3
+ },
+ "retuning_after_held": false,
+ "schema": "hepta.real-label-objective-match.round4",
+ "scope": "Exactly one new derivative-assisted arm; historical actors and all earlier held outcomes are already known. This is explanatory exploratory reuse, not fresh test or production acceptance.",
+ "sealing": "All3parents and baselinecopies source/hash-bound together before separate historicalheldprocess. FinalF32bytes rechecked onreadback.",
+ "solver": "One SPD eigendecomposition with exact spectral ball solution; radius multiplier bracket powers2 up to2^60 then56 bisections. Record residual, complementarity, eigenvalues, predicted target/oldKL/sourceobjective.",
+ "source_sha256": {
+  "core.py": "8e0ce198468b8b300c586ca7f64d466fe96d1b1c3ac2064efb2fd6626f12f0ee",
+  "objective_compiler.py": "025238432ec8d6e646dbef4a51771ed6d45f88d20ad4e196f8d421832cef0880",
+  "radius_exact.py": "521b137159d935ca259e51c822f0c0aa9e28aaace14fba83f1baaeff85bdeaaf",
+  "round3_methods.py": "33f300b79c26e4cc58436facd4b2e9924a4fe70f231781227b61e7ab9a62a424",
+  "round4.py": "c33be3fe94f5988693e2b21f2e9bba045341a180171ed4615833fe9c3228145c",
+  "run_study.py": "4515baef890f99db414de08bc4d8d9813e94599a2308bfa71f7b8199d5382d8d"
+ },
+ "train_budget_audit_sha256": "c525d9f8c36f5b661fafced7e1aefc03b6c8adc8c4588d27be44605e1240e27d"
+}
