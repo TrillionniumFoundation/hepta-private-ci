@@ -1,0 +1,61 @@
+{
+  "schema": "hepta-current-colab-readiness-20261129-v1",
+  "observed_start_utc": "2026-11-29T18:01:04.043628+00:00",
+  "observed_complete_utc": "2026-11-29T18:01:09.950574+00:00",
+  "command": "hepta-colab-account <configured-default> manage readiness",
+  "selection": "Existing configured default account; automatic rotation disabled; no identity overrides.",
+  "result": {
+    "allocation_blockers": [],
+    "authorized": true,
+    "can_create": true,
+    "job_profile_supported": true,
+    "record_count": 72,
+    "status": "ready"
+  },
+  "execution": {
+    "child_exit_code": 0,
+    "owner_exit_code": 0,
+    "timed_out": false,
+    "child_user_cpu_seconds": 1.1889509999999999,
+    "child_system_cpu_seconds": 0.079869,
+    "child_total_cpu_seconds": 1.2688199999999998,
+    "wall_seconds": 5.907294315000399,
+    "new_cloud_allocations": 0,
+    "training_steps": 0,
+    "model_forwards": 0,
+    "initial_rpc": "UNKNOWN",
+    "same_key_payload_reconciliation": true,
+    "scientific_or_resource_creation_attempts": 0,
+    "actual_readiness_invocations": 1
+  },
+  "authenticity": {
+    "private_original_receipt": {
+      "bytes": 1316,
+      "sha256": "e2b66402fc0305c6b11076cbade1890271e9813c6db3e4db8ac83a9201acde25"
+    },
+    "original_stdout": {
+      "bytes": 127,
+      "sha256": "ff8ad1e23b00198382cb2de2a56fdc54be5d5d2aa5280209a497e721bd2a9a5d"
+    },
+    "original_stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "installed_launcher_sha256": "8a61bdb786920ba296ff2d1d2f41f4ae2f4c8ebf81d0e586a919cbcadded4bc0",
+    "documentation_commit": "d3d75c30719db966b004756f610007a7c723729e",
+    "documentation_paths": [
+      "tools/cloud-compute/colab/README.md",
+      "tools/cloud-compute/colab/account_launcher.py",
+      "tools/cloud-compute/colab/manage_colab.py"
+    ],
+    "installed_full_release_not_byte_attested_to_documentation": true
+  },
+  "interpretation": [
+    "This current observation supersedes using the old AUTH_KEYRING_LOCKED job as evidence of the current authorization state.",
+    "The original old job is still a historical failed job; it was not resubmitted.",
+    "Readiness reports authorized configuration and no blocking provisioning journal records. It does not prove GPU inventory, successful allocation, input staging, or scientific workload completion.",
+    "The original Kaggle readiness outcome remains UNKNOWN; no new Kaggle or Qwen submission was made.",
+    "Subsequent necessary scientific compute should prefer Colab under a separately frozen and reviewed protocol. No empty or duration-padding job is authorized by this observation."
+  ],
+  "privacy": "No account alias/email, config contents/hash, host path, PID/boot identity, credentials, signed URL or Library identifier is published."
+}
