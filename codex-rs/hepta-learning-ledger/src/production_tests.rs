@@ -23,10 +23,18 @@ use crate::SignedLearningTrustDistributionV1;
 use crate::TrustedLearningSignerV1;
 use crate::activate_learning_trust;
 
+#[track_caller]
+fn must<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => panic!("unexpected error: {error:?}"),
+    }
+}
+
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
 fn id(value: &str) -> StableId {
-    StableId::new(value.to_owned()).unwrap()
+    must(StableId::new(value.to_owned()))
 }
 
 fn digest(value: &str) -> Digest32 {
@@ -102,12 +110,15 @@ fn trust() -> LearningEvidenceTrustV1 {
 }
 
 fn principal(name: &str) -> AuthenticatedPrincipalV1 {
-    trust()
+    match trust()
         .signers
         .into_iter()
         .find(|signer| signer.principal.principal_id == id(name))
-        .unwrap()
-        .principal
+    {
+        Some(value) => value,
+        None => panic!("called `Option::unwrap()` on a `None` value"),
+    }
+    .principal
 }
 
 fn trust_root_key() -> SigningKey {
@@ -136,8 +147,8 @@ fn activated_trust() -> ActivatedLearningTrustV1 {
         expires_at: 90,
         signature: [0; 64],
     };
-    signed.signature = root_key.sign(&signed.signing_bytes().unwrap()).to_bytes();
-    activate_learning_trust(&root, signed, None, 50).unwrap()
+    signed.signature = root_key.sign(&must(signed.signing_bytes())).to_bytes();
+    must(activate_learning_trust(&root, signed, None, 50))
 }
 
 fn seed(name: &str) -> u8 {
@@ -187,18 +198,19 @@ impl Fixture {
             "hepta-production-ledger-{}-{serial}",
             std::process::id()
         ));
-        fs::create_dir(&root).unwrap();
-        File::create(root.join("ledger")).unwrap();
-        File::create(root.join("witness")).unwrap();
+        must(fs::create_dir(&root));
+        must(File::create(root.join("ledger")));
+        must(File::create(root.join("witness")));
         Self { root }
     }
 
     fn file(&self, name: &str) -> File {
-        OpenOptions::new()
-            .read(true)
-            .write(true)
-            .open(self.root.join(name))
-            .unwrap()
+        must(
+            OpenOptions::new()
+                .read(true)
+                .write(true)
+                .open(self.root.join(name)),
+        )
     }
 
     fn directory(&self) -> File {
@@ -208,31 +220,31 @@ impl Fixture {
 
             // Windows requires a directory handle and write access for flushing.
             // Production still synchronizes this actual handle and propagates errors.
-            OpenOptions::new()
-                .read(true)
-                .write(true)
-                .custom_flags(0x0200_0000) // FILE_FLAG_BACKUP_SEMANTICS
-                .open(&self.root)
-                .unwrap()
+            must(
+                OpenOptions::new()
+                    .read(true)
+                    .write(true)
+                    .custom_flags(0x0200_0000) // FILE_FLAG_BACKUP_SEMANTICS
+                    .open(&self.root),
+            )
         }
         #[cfg(not(windows))]
-        File::open(&self.root).unwrap()
+        must(File::open(&self.root))
     }
 
     fn writer(&self) -> LedgerWriter {
-        let ledger = DurableLedger::create(self.file("ledger"), binding(), 64).unwrap();
-        let witness = LedgerWitnessStore::create(self.file("witness"), binding()).unwrap();
+        let ledger = must(DurableLedger::create(self.file("ledger"), binding(), 64));
+        let witness = must(LedgerWitnessStore::create(self.file("witness"), binding()));
         let trust = activated_trust();
         let ledger_directory = self.directory();
         let witness_directory = self.directory();
-        LedgerWriter::from_durable(
+        must(LedgerWriter::from_durable(
             ledger,
             witness,
             trust,
             &ledger_directory,
             &witness_directory,
-        )
-        .unwrap()
+        ))
     }
 }
 
@@ -325,16 +337,15 @@ fn production_writer_closes_authenticated_causal_chain_and_witnesses_each_commit
     let fixture = Fixture::new();
     let mut writer = fixture.writer();
     let request = decision();
-    let decision_payload = decision_signing_payload_v2(&request).unwrap();
+    let decision_payload = must(decision_signing_payload_v2(&request));
     let decision_evidence = sign(
         writer.verifier(),
         "generator",
         LearningEvidenceRoleV1::Generator,
         &decision_payload,
     );
-    let decision_receipt = writer
-        .append_decision(Digest32::ZERO, request, &decision_evidence, 50)
-        .unwrap();
+    let decision_receipt =
+        must(writer.append_decision(Digest32::ZERO, request, &decision_evidence, 50));
 
     let first = outcome("outcome-record-1", "outcome-1", None, 100);
     let first_evidence = sign(
@@ -343,9 +354,8 @@ fn production_writer_closes_authenticated_causal_chain_and_witnesses_each_commit
         LearningEvidenceRoleV1::Observer,
         &outcome_signing_payload_v2(&first),
     );
-    let first_receipt = writer
-        .append_outcome(decision_receipt.chain_digest, first, &first_evidence, 50)
-        .unwrap();
+    let first_receipt =
+        must(writer.append_outcome(decision_receipt.chain_digest, first, &first_evidence, 50));
 
     let corrected = outcome("outcome-record-2", "outcome-2", Some("outcome-1"), 120);
     let corrected_evidence = sign(
@@ -354,49 +364,51 @@ fn production_writer_closes_authenticated_causal_chain_and_witnesses_each_commit
         LearningEvidenceRoleV1::Observer,
         &outcome_signing_payload_v2(&corrected),
     );
-    let corrected_receipt = writer
-        .append_outcome(
-            first_receipt.chain_digest,
-            corrected,
-            &corrected_evidence,
-            50,
-        )
-        .unwrap();
+    let corrected_receipt = must(writer.append_outcome(
+        first_receipt.chain_digest,
+        corrected,
+        &corrected_evidence,
+        50,
+    ));
 
     let batch = credit_batch();
-    let batch_digest = finalize_credit_batch(batch.clone(), 50)
-        .unwrap()
-        .batch_digest;
+    let batch_digest = must(finalize_credit_batch(batch.clone(), 50)).batch_digest;
     let credit_evidence = sign(
         writer.verifier(),
         "allocator",
         LearningEvidenceRoleV1::CreditAllocator,
         &credit_batch_signing_payload_v2(&batch, batch_digest),
     );
-    let credit_receipt = writer
-        .append_credit_batch(corrected_receipt.chain_digest, batch, &credit_evidence, 50)
-        .unwrap();
+    let credit_receipt = must(writer.append_credit_batch(
+        corrected_receipt.chain_digest,
+        batch,
+        &credit_evidence,
+        50,
+    ));
 
     let plan = DatasetFreezePlanV2 {
         snapshot_id: id("dataset"),
         objective_digest: digest("objective"),
         inclusion_policy_digest: digest("inclusion-policy"),
     };
-    let freeze_payload =
-        dataset_freeze_signing_payload_v2(&writer.snapshot().unwrap(), &plan).unwrap();
+    let freeze_payload = must(dataset_freeze_signing_payload_v2(
+        &must(writer.snapshot()),
+        &plan,
+    ));
     let freeze_evidence = sign(
         writer.verifier(),
         "evaluator",
         LearningEvidenceRoleV1::Evaluator,
         &freeze_payload,
     );
-    let dataset = writer.freeze_dataset(plan, &freeze_evidence, 50).unwrap();
+    let dataset = must(writer.freeze_dataset(plan, &freeze_evidence, 50));
     assert_eq!(dataset.snapshot.source_record_digests.len(), 3);
     assert_eq!(dataset.snapshot.pending_outcomes, 0);
     assert_eq!(dataset.snapshot.censored_outcomes, 0);
-    writer
-        .revalidate_dataset_snapshot(&dataset, 50)
-        .expect("fresh dataset remains current");
+    match writer.revalidate_dataset_snapshot(&dataset, 50) {
+        Ok(value) => value,
+        Err(error) => panic!("fresh dataset remains current: {error:?}"),
+    };
 
     let stale_source = UnlearningLineageRequestV1 {
         record_id: id("unlearning-stale-record"),
@@ -441,17 +453,15 @@ fn production_writer_closes_authenticated_causal_chain_and_witnesses_each_commit
         LearningEvidenceRoleV1::UnlearningAuthority,
         &unlearning_signing_payload_v1(&unlearning),
     );
-    let receipt = writer
-        .append_unlearning(
-            credit_receipt.chain_digest,
-            unlearning,
-            &dataset,
-            &unlearning_evidence,
-            50,
-        )
-        .unwrap();
+    let receipt = must(writer.append_unlearning(
+        credit_receipt.chain_digest,
+        unlearning,
+        &dataset,
+        &unlearning_evidence,
+        50,
+    ));
 
-    let frontier = writer.witness_frontier().unwrap();
+    let frontier = must(writer.witness_frontier());
     assert_eq!(frontier.anchor.sequence, 5);
     assert_eq!(frontier.anchor.chain_digest, receipt.append.chain_digest);
     assert_eq!(receipt.dataset_digest, dataset.snapshot.dataset_digest);
@@ -469,7 +479,7 @@ fn production_writer_closes_authenticated_causal_chain_and_witnesses_each_commit
         ))
     ));
 
-    let core = LearningLedger::from_snapshot(writer.snapshot().unwrap()).unwrap();
+    let core = must(LearningLedger::from_snapshot(must(writer.snapshot())));
     let active: Vec<_> = core
         .active_records()
         .iter()
@@ -484,16 +494,14 @@ fn dataset_freeze_counts_decisions_without_any_outcome_as_pending() {
     let mut writer = fixture.writer();
 
     let first = decision();
-    let first_payload = decision_signing_payload_v2(&first).unwrap();
+    let first_payload = must(decision_signing_payload_v2(&first));
     let first_evidence = sign(
         writer.verifier(),
         "generator",
         LearningEvidenceRoleV1::Generator,
         &first_payload,
     );
-    let first_receipt = writer
-        .append_decision(Digest32::ZERO, first, &first_evidence, 50)
-        .unwrap();
+    let first_receipt = must(writer.append_decision(Digest32::ZERO, first, &first_evidence, 50));
 
     let observed = outcome(
         "outcome-record-pending-test",
@@ -507,45 +515,44 @@ fn dataset_freeze_counts_decisions_without_any_outcome_as_pending() {
         LearningEvidenceRoleV1::Observer,
         &outcome_signing_payload_v2(&observed),
     );
-    let observed_receipt = writer
-        .append_outcome(first_receipt.chain_digest, observed, &observed_evidence, 50)
-        .unwrap();
+    let observed_receipt =
+        must(writer.append_outcome(first_receipt.chain_digest, observed, &observed_evidence, 50));
 
     let mut pending = decision();
     pending.record_id = id("decision-record-without-outcome");
     pending.episode_id = id("episode-without-outcome");
     pending.completeness.set_id = id("candidate-set-without-outcome");
     pending.support_digest = digest("decision-support-without-outcome");
-    let pending_payload = decision_signing_payload_v2(&pending).unwrap();
+    let pending_payload = must(decision_signing_payload_v2(&pending));
     let pending_evidence = sign(
         writer.verifier(),
         "generator",
         LearningEvidenceRoleV1::Generator,
         &pending_payload,
     );
-    writer
-        .append_decision(
-            observed_receipt.chain_digest,
-            pending,
-            &pending_evidence,
-            50,
-        )
-        .unwrap();
+    must(writer.append_decision(
+        observed_receipt.chain_digest,
+        pending,
+        &pending_evidence,
+        50,
+    ));
 
     let plan = DatasetFreezePlanV2 {
         snapshot_id: id("dataset-with-missing-outcome"),
         objective_digest: digest("objective"),
         inclusion_policy_digest: digest("inclusion-policy"),
     };
-    let freeze_payload =
-        dataset_freeze_signing_payload_v2(&writer.snapshot().unwrap(), &plan).unwrap();
+    let freeze_payload = must(dataset_freeze_signing_payload_v2(
+        &must(writer.snapshot()),
+        &plan,
+    ));
     let freeze_evidence = sign(
         writer.verifier(),
         "evaluator",
         LearningEvidenceRoleV1::Evaluator,
         &freeze_payload,
     );
-    let dataset = writer.freeze_dataset(plan, &freeze_evidence, 50).unwrap();
+    let dataset = must(writer.freeze_dataset(plan, &freeze_evidence, 50));
 
     assert_eq!(dataset.snapshot.pending_outcomes, 1);
     assert_eq!(dataset.snapshot.censored_outcomes, 0);
@@ -557,43 +564,42 @@ fn production_writer_recovers_against_independent_witness() {
     let fixture = Fixture::new();
     let mut writer = fixture.writer();
     let request = decision();
-    let payload = decision_signing_payload_v2(&request).unwrap();
+    let payload = must(decision_signing_payload_v2(&request));
     let evidence = sign(
         writer.verifier(),
         "generator",
         LearningEvidenceRoleV1::Generator,
         &payload,
     );
-    let receipt = writer
-        .append_decision(Digest32::ZERO, request, &evidence, 50)
-        .unwrap();
-    let frontier = writer.witness_frontier().unwrap();
+    let receipt = must(writer.append_decision(Digest32::ZERO, request, &evidence, 50));
+    let frontier = must(writer.witness_frontier());
     drop(writer);
 
-    let ledger = DurableLedger::recover(
+    let ledger = must(DurableLedger::recover(
         fixture.file("ledger"),
         binding(),
         64,
         LedgerRecovery::Acknowledged(frontier.anchor),
-    )
-    .unwrap();
-    let witness = LedgerWitnessStore::recover(fixture.file("witness"), binding()).unwrap();
+    ));
+    let witness = must(LedgerWitnessStore::recover(
+        fixture.file("witness"),
+        binding(),
+    ));
     let trust = activated_trust();
     let ledger_directory = fixture.directory();
     let witness_directory = fixture.directory();
-    let recovered = LedgerWriter::from_durable(
+    let recovered = must(LedgerWriter::from_durable(
         ledger,
         witness,
         trust,
         &ledger_directory,
         &witness_directory,
-    )
-    .unwrap();
+    ));
     assert_eq!(
-        recovered.witness_frontier().unwrap().anchor.chain_digest,
+        must(recovered.witness_frontier()).anchor.chain_digest,
         receipt.chain_digest
     );
-    assert_eq!(recovered.snapshot().unwrap().records().len(), 1);
+    assert_eq!(must(recovered.snapshot()).records().len(), 1);
 }
 
 #[test]
@@ -601,17 +607,19 @@ fn lost_ack_after_ledger_sync_reconciles_exact_decision_into_witness() {
     let fixture = Fixture::new();
     let trust = activated_trust();
     let request = decision();
-    let payload = decision_signing_payload_v2(&request).unwrap();
+    let payload = must(decision_signing_payload_v2(&request));
     let evidence = sign(
         trust.verifier(),
         "generator",
         LearningEvidenceRoleV1::Generator,
         &payload,
     );
-    let verified = trust
-        .verifier()
-        .verify(LearningEvidenceRoleV1::Generator, &evidence, &payload, 50)
-        .unwrap();
+    let verified = must(trust.verifier().verify(
+        LearningEvidenceRoleV1::Generator,
+        &evidence,
+        &payload,
+        50,
+    ));
     let principal = verified.principal().clone();
     let event = LedgerEvent::AuthenticatedDecisionV2(AuthenticatedDecisionRecordV2 {
         record_id: request.record_id.clone(),
@@ -628,42 +636,44 @@ fn lost_ack_after_ledger_sync_reconciles_exact_decision_into_witness() {
         candidate_ids: request.candidate_ids.clone(),
         selected_candidate_id: request.selected_candidate_id.clone(),
         selected_propensity: request.selected_propensity,
-        candidate_completeness_digest: validate_production_completeness(&request).unwrap(),
+        candidate_completeness_digest: must(validate_production_completeness(&request)),
         support_digest: request.support_digest,
         authentication_digest: signed_evidence_digest(&evidence),
     });
 
-    let mut raw = DurableLedger::create(fixture.file("ledger"), binding(), 64).unwrap();
-    let committed = raw.append(Digest32::ZERO, event).unwrap();
+    let mut raw = must(DurableLedger::create(fixture.file("ledger"), binding(), 64));
+    let committed = must(raw.append(Digest32::ZERO, event));
     drop(raw);
-    drop(LedgerWitnessStore::create(fixture.file("witness"), binding()).unwrap());
+    drop(must(LedgerWitnessStore::create(
+        fixture.file("witness"),
+        binding(),
+    )));
 
-    let ledger = DurableLedger::recover(
+    let ledger = must(DurableLedger::recover(
         fixture.file("ledger"),
         binding(),
         64,
         LedgerRecovery::Unacknowledged,
-    )
-    .unwrap();
-    let witness = LedgerWitnessStore::recover(fixture.file("witness"), binding()).unwrap();
+    ));
+    let witness = must(LedgerWitnessStore::recover(
+        fixture.file("witness"),
+        binding(),
+    ));
     let ledger_directory = fixture.directory();
     let witness_directory = fixture.directory();
-    let mut writer = LedgerWriter::from_durable(
+    let mut writer = must(LedgerWriter::from_durable(
         ledger,
         witness,
         trust,
         &ledger_directory,
         &witness_directory,
-    )
-    .unwrap();
-    assert_eq!(writer.witness_frontier().unwrap().anchor.sequence, 0);
+    ));
+    assert_eq!(must(writer.witness_frontier()).anchor.sequence, 0);
 
-    let reconciled = writer
-        .append_decision(Digest32::ZERO, request, &evidence, 50)
-        .unwrap();
+    let reconciled = must(writer.append_decision(Digest32::ZERO, request, &evidence, 50));
     assert_eq!(reconciled.disposition, AppendDisposition::IdempotentReplay);
     assert_eq!(reconciled.chain_digest, committed.chain_digest);
-    let frontier = writer.witness_frontier().unwrap();
+    let frontier = must(writer.witness_frontier());
     assert_eq!(frontier.anchor.sequence, 1);
     assert_eq!(frontier.anchor.chain_digest, committed.chain_digest);
 }
@@ -674,29 +684,30 @@ fn corrupt_or_missing_witness_history_never_falls_back_to_reinitialization() {
     {
         let mut writer = corrupt.writer();
         let request = decision();
-        let payload = decision_signing_payload_v2(&request).unwrap();
+        let payload = must(decision_signing_payload_v2(&request));
         let evidence = sign(
             writer.verifier(),
             "generator",
             LearningEvidenceRoleV1::Generator,
             &payload,
         );
-        writer
-            .append_decision(Digest32::ZERO, request, &evidence, 50)
-            .unwrap();
+        must(writer.append_decision(Digest32::ZERO, request, &evidence, 50));
     }
-    let mut bytes = fs::read(corrupt.root.join("witness")).unwrap();
+    let mut bytes = must(fs::read(corrupt.root.join("witness")));
     assert!(bytes.len() > 72);
     bytes[80] ^= 0x40;
-    fs::write(corrupt.root.join("witness"), bytes).unwrap();
+    must(fs::write(corrupt.root.join("witness"), bytes));
     assert_eq!(
         LedgerWitnessStore::recover(corrupt.file("witness"), binding()).err(),
         Some(DurableLedgerError::Corrupt)
     );
 
     let missing = Fixture::new();
-    drop(LedgerWitnessStore::create(missing.file("witness"), binding()).unwrap());
-    missing.file("witness").set_len(0).unwrap();
+    drop(must(LedgerWitnessStore::create(
+        missing.file("witness"),
+        binding(),
+    )));
+    must(missing.file("witness").set_len(0));
     assert_eq!(
         LedgerWitnessStore::recover(missing.file("witness"), binding()).err(),
         Some(DurableLedgerError::MissingHeader)
@@ -710,26 +721,29 @@ fn crash_after_ledger_sync_before_witness_child() {
     };
     let root = PathBuf::from(root);
     let open = |name: &str| {
-        OpenOptions::new()
-            .read(true)
-            .write(true)
-            .open(root.join(name))
-            .unwrap()
+        must(
+            OpenOptions::new()
+                .read(true)
+                .write(true)
+                .open(root.join(name)),
+        )
     };
 
     let trust = activated_trust();
     let request = decision();
-    let payload = decision_signing_payload_v2(&request).unwrap();
+    let payload = must(decision_signing_payload_v2(&request));
     let evidence = sign(
         trust.verifier(),
         "generator",
         LearningEvidenceRoleV1::Generator,
         &payload,
     );
-    let verified = trust
-        .verifier()
-        .verify(LearningEvidenceRoleV1::Generator, &evidence, &payload, 50)
-        .unwrap();
+    let verified = must(trust.verifier().verify(
+        LearningEvidenceRoleV1::Generator,
+        &evidence,
+        &payload,
+        50,
+    ));
     let principal = verified.principal().clone();
     let event = LedgerEvent::AuthenticatedDecisionV2(AuthenticatedDecisionRecordV2 {
         record_id: request.record_id,
@@ -746,29 +760,30 @@ fn crash_after_ledger_sync_before_witness_child() {
         candidate_ids: request.candidate_ids,
         selected_candidate_id: request.selected_candidate_id,
         selected_propensity: request.selected_propensity,
-        candidate_completeness_digest: validate_production_completeness(&decision()).unwrap(),
+        candidate_completeness_digest: must(validate_production_completeness(&decision())),
         support_digest: request.support_digest,
         authentication_digest: signed_evidence_digest(&evidence),
     });
 
-    drop(LedgerWitnessStore::create(open("witness"), binding()).unwrap());
-    let mut ledger = DurableLedger::create(open("ledger"), binding(), 64).unwrap();
-    ledger.append(Digest32::ZERO, event).unwrap();
+    drop(must(LedgerWitnessStore::create(open("witness"), binding())));
+    let mut ledger = must(DurableLedger::create(open("ledger"), binding(), 64));
+    must(ledger.append(Digest32::ZERO, event));
     std::process::exit(31);
 }
 
 #[test]
 fn process_death_between_ledger_and_witness_reconciles_without_redispatch() {
     let fixture = Fixture::new();
-    let output = Command::new(std::env::current_exe().unwrap())
-        .args([
-            "--exact",
-            "production::tests::crash_after_ledger_sync_before_witness_child",
-            "--nocapture",
-        ])
-        .env("HEPTA_PRODUCTION_LEDGER_CRASH_FIXTURE", &fixture.root)
-        .output()
-        .unwrap();
+    let output = must(
+        Command::new(must(std::env::current_exe()))
+            .args([
+                "--exact",
+                "production::tests::crash_after_ledger_sync_before_witness_child",
+                "--nocapture",
+            ])
+            .env("HEPTA_PRODUCTION_LEDGER_CRASH_FIXTURE", &fixture.root)
+            .output(),
+    );
     assert_eq!(
         output.status.code(),
         Some(31),
@@ -776,47 +791,46 @@ fn process_death_between_ledger_and_witness_reconciles_without_redispatch() {
         String::from_utf8_lossy(&output.stderr)
     );
 
-    let ledger = DurableLedger::recover(
+    let ledger = must(DurableLedger::recover(
         fixture.file("ledger"),
         binding(),
         64,
         LedgerRecovery::Unacknowledged,
-    )
-    .unwrap();
-    let witness = LedgerWitnessStore::recover(fixture.file("witness"), binding()).unwrap();
+    ));
+    let witness = must(LedgerWitnessStore::recover(
+        fixture.file("witness"),
+        binding(),
+    ));
     let trust = activated_trust();
     let ledger_directory = fixture.directory();
     let witness_directory = fixture.directory();
-    let mut writer = LedgerWriter::from_durable(
+    let mut writer = must(LedgerWriter::from_durable(
         ledger,
         witness,
         trust,
         &ledger_directory,
         &witness_directory,
-    )
-    .unwrap();
-    assert_eq!(writer.witness_frontier().unwrap().anchor.sequence, 0);
+    ));
+    assert_eq!(must(writer.witness_frontier()).anchor.sequence, 0);
 
     let request = decision();
-    let payload = decision_signing_payload_v2(&request).unwrap();
+    let payload = must(decision_signing_payload_v2(&request));
     let evidence = sign(
         writer.verifier(),
         "generator",
         LearningEvidenceRoleV1::Generator,
         &payload,
     );
-    let receipt = writer
-        .append_decision(Digest32::ZERO, request, &evidence, 50)
-        .unwrap();
+    let receipt = must(writer.append_decision(Digest32::ZERO, request, &evidence, 50));
     assert_eq!(receipt.disposition, AppendDisposition::IdempotentReplay);
-    assert_eq!(writer.witness_frontier().unwrap().anchor.sequence, 1);
+    assert_eq!(must(writer.witness_frontier()).anchor.sequence, 1);
 }
 
 #[test]
 fn directory_durability_requires_an_actual_directory_handle() {
     let fixture = Fixture::new();
     let directory = fixture.directory();
-    sync_directory_handle(&directory).unwrap();
+    must(sync_directory_handle(&directory));
     assert_eq!(
         sync_directory_handle(&fixture.file("ledger")).err(),
         Some(DurableLedgerError::NotDirectory)
@@ -827,7 +841,7 @@ fn directory_durability_requires_an_actual_directory_handle() {
 fn production_writer_rotates_root_signed_trust_and_rejects_revocation_and_rollback() {
     let fixture = Fixture::new();
     let mut writer = fixture.writer();
-    let before = writer.witness_frontier().unwrap();
+    let before = must(writer.witness_frontier());
     let first = writer.trust_distribution_digest();
     let root_key = trust_root_key();
     let root = LearningTrustRootV1 {
@@ -839,12 +853,15 @@ fn production_writer_rotates_root_signed_trust_and_rejects_revocation_and_rollba
         revoked_at: None,
     };
     let mut revoked = trust();
-    revoked
+    match revoked
         .signers
         .iter_mut()
         .find(|row| row.principal.principal_id == id("generator"))
-        .unwrap()
-        .revoked_at = Some(40);
+    {
+        Some(value) => value,
+        None => panic!("called `Option::unwrap()` on a `None` value"),
+    }
+    .revoked_at = Some(40);
     let mut signed = SignedLearningTrustDistributionV1 {
         distribution: LearningTrustDistributionV1 {
             distribution_id: id("trust-revoked-generator"),
@@ -857,10 +874,10 @@ fn production_writer_rotates_root_signed_trust_and_rejects_revocation_and_rollba
         expires_at: 90,
         signature: [0; 64],
     };
-    signed.signature = root_key.sign(&signed.signing_bytes().unwrap()).to_bytes();
-    let second = writer.rotate_trust(&root, signed.clone(), 50).unwrap();
+    signed.signature = root_key.sign(&must(signed.signing_bytes())).to_bytes();
+    let second = must(writer.rotate_trust(&root, signed.clone(), 50));
     assert_ne!(first, second);
-    let payload = decision_signing_payload_v2(&decision()).unwrap();
+    let payload = must(decision_signing_payload_v2(&decision()));
     let evidence = sign(
         writer.verifier(),
         "generator",
@@ -878,29 +895,38 @@ fn production_writer_rotates_root_signed_trust_and_rejects_revocation_and_rollba
         Err(crate::LearningTrustDistributionError::NonMonotonicRotation)
     ));
     assert_eq!(writer.trust_distribution_digest(), second);
-    assert_eq!(writer.witness_frontier().unwrap(), before);
-    assert!(writer.records().unwrap().is_empty());
+    assert_eq!(must(writer.witness_frontier()), before);
+    assert!(must(writer.records()).is_empty());
 }
 
 #[test]
 fn product_writer_history_growth_keeps_exact_retry_and_witness_after_reopen() {
     let fixture = Fixture::new();
-    let ledger = DurableLedger::create(fixture.file("ledger"), binding(), 512).unwrap();
-    let witness = LedgerWitnessStore::create(fixture.file("witness"), binding()).unwrap();
+    let ledger = must(DurableLedger::create(
+        fixture.file("ledger"),
+        binding(),
+        512,
+    ));
+    let witness = must(LedgerWitnessStore::create(
+        fixture.file("witness"),
+        binding(),
+    ));
     let directory = fixture.directory();
-    let mut writer =
-        LedgerWriter::from_durable(ledger, witness, activated_trust(), &directory, &directory)
-            .unwrap();
+    let mut writer = must(LedgerWriter::from_durable(
+        ledger,
+        witness,
+        activated_trust(),
+        &directory,
+        &directory,
+    ));
     let first = decision();
     let evidence = sign(
         writer.verifier(),
         "generator",
         LearningEvidenceRoleV1::Generator,
-        &decision_signing_payload_v2(&first).unwrap(),
+        &must(decision_signing_payload_v2(&first)),
     );
-    let original = writer
-        .append_decision(Digest32::ZERO, first.clone(), &evidence, 50)
-        .unwrap();
+    let original = must(writer.append_decision(Digest32::ZERO, first.clone(), &evidence, 50));
     let mut predecessor = original.chain_digest;
     for index in 1..256 {
         let mut next = decision();
@@ -910,42 +936,39 @@ fn product_writer_history_growth_keeps_exact_retry_and_witness_after_reopen() {
             writer.verifier(),
             "generator",
             LearningEvidenceRoleV1::Generator,
-            &decision_signing_payload_v2(&next).unwrap(),
+            &must(decision_signing_payload_v2(&next)),
         );
-        predecessor = writer
-            .append_decision(predecessor, next, &signed, 50)
-            .unwrap()
-            .chain_digest;
+        predecessor = must(writer.append_decision(predecessor, next, &signed, 50)).chain_digest;
     }
-    let before = writer.witness_frontier().unwrap();
-    let retry = writer
-        .append_decision(Digest32::ZERO, first.clone(), &evidence, 50)
-        .unwrap();
+    let before = must(writer.witness_frontier());
+    let retry = must(writer.append_decision(Digest32::ZERO, first.clone(), &evidence, 50));
     assert_eq!(retry.disposition, AppendDisposition::IdempotentReplay);
-    assert_eq!(writer.witness_frontier().unwrap(), before);
-    writer
-        .verify_active_decision_binding(&first.record_id, &first.episode_id)
-        .unwrap();
-    let records = writer.records().unwrap();
+    assert_eq!(must(writer.witness_frontier()), before);
+    must(writer.verify_active_decision_binding(&first.record_id, &first.episode_id));
+    let records = must(writer.records());
     assert_eq!(records.len(), 256);
     drop(writer);
-    let ledger = DurableLedger::recover(
+    let ledger = must(DurableLedger::recover(
         fixture.file("ledger"),
         binding(),
         512,
         LedgerRecovery::Acknowledged(before.anchor),
-    )
-    .unwrap();
-    let witness = LedgerWitnessStore::recover(fixture.file("witness"), binding()).unwrap();
-    let mut recovered =
-        LedgerWriter::from_durable(ledger, witness, activated_trust(), &directory, &directory)
-            .unwrap();
-    assert_eq!(recovered.records().unwrap(), records);
-    let retry = recovered
-        .append_decision(Digest32::ZERO, first, &evidence, 50)
-        .unwrap();
+    ));
+    let witness = must(LedgerWitnessStore::recover(
+        fixture.file("witness"),
+        binding(),
+    ));
+    let mut recovered = must(LedgerWriter::from_durable(
+        ledger,
+        witness,
+        activated_trust(),
+        &directory,
+        &directory,
+    ));
+    assert_eq!(must(recovered.records()), records);
+    let retry = must(recovered.append_decision(Digest32::ZERO, first, &evidence, 50));
     assert_eq!(retry.chain_digest, original.chain_digest);
-    assert_eq!(recovered.witness_frontier().unwrap(), before);
+    assert_eq!(must(recovered.witness_frontier()), before);
 }
 
 #[path = "production_growth_tests.rs"]
