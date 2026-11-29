@@ -1,0 +1,47 @@
+name: WSP saved dual ray adapter controls
+on:
+  push:
+    branches: [research/wsp-renewal-dual-ray-adapter-20261129]
+    paths:
+      - 'qualification/wsp_renewal_dual_ray_actual_20261129/**'
+      - '.github/workflows/wsp-dual-ray-adapter-controls.yml'
+permissions:
+  contents: read
+jobs:
+  adapter-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Authenticate sources and run four manufactured saved-artifact controls
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          python -B - <<'PY'
+          import ast,hashlib,json,os,pathlib,subprocess,sys
+          root=pathlib.Path("qualification/wsp_renewal_dual_ray_actual_20261129")
+          p=json.loads((root/"ADAPTER_PROTOCOL.json").read_text())
+          assert p["status"]=="PURE_CONTROLS_NO_ACTUAL_EXECUTION"
+          paths=[root]
+          for name,expected in p["source_sha256"].items():
+              raw=(root/name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==expected
+              ast.parse(raw,filename=name)
+          for spec in p["reused_sources"]:
+              path=pathlib.Path(spec["path"])
+              assert hashlib.sha256(path.read_bytes()).hexdigest()==spec["sha256"]
+              paths.append(path.parent)
+          env=dict(os.environ,PYTHONPATH=os.pathsep.join(map(str,paths)))
+          subprocess.run([sys.executable,"-B","-m","unittest","discover","-s",str(root),"-p","test_ray_saved.py","-v"],check=True,env=env)
+          print("manufactured_controls_only actual_checkpoints=0 graph_DP=0 entropy=0")
+          PY
+          git diff --check
+          git diff --exit-code
