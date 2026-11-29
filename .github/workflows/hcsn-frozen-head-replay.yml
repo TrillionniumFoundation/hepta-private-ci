@@ -69,3 +69,10 @@ jobs:
             fit-time.txt
             confirm-time.txt
           if-no-files-found: error
+
+      - name: Preserve the three digest-checked replay inputs for cold verification
+        uses: actions/upload-artifact@v4
+        with:
+          name: hcsn-three-pinned-inputs
+          path: inputs/
+          retention-days: 2

@@ -1,0 +1,21 @@
+# Which functions can a head edit preserve?
+
+## A finite obstruction in the deployed cosine head
+
+The shared score is twelve times the cosine under the positive metric M=WWᵀ. Assume the original and deployed heads have full row rank. Work in parent-whitened coordinates and rotate the chosen nonzero text anchor to e₀. The parent metric becomes the identity and the candidate is an arbitrary positive definite matrix. Scalar metric multiples give identical scores for every input and every text.
+
+**Finite identification at the parent.** In dimension d, equality of one anchor’s raw cosine on the following d(d+1)/2−1 input probes forces equality of the entire deployed score function. Use eⱼ, e₀+eⱼ (1≤j<d), and e₀+eᵢ+eⱼ (1≤i<j<d). These are designed feature probes. A claim about arbitrary natural examples or protection of scalar NLL would need different evidence.
+
+Proof. The first set has parent response zero, so M₀ⱼ=0. Write M₀₀=λ>0. The second set has parent response 1/√2. Squaring the positive candidate response gives Mⱼⱼ=λ. The last set has response 1/√3 and forces Mᵢⱼ=0. Hence M=λI in the whitened chart. At d=96 the 4,655 measured scalars fix the entire score function up to that gauge. Omitting a particular pair probe permits an off-diagonal perturbation in its two coordinates while preserving all the remaining probes. Orthogonal transformations of the native output factors and scaling can change saved W without affecting scores.
+
+**The Jacobian also has full quotient rank.** Fix the tangent gauge H₀₀=0. The eⱼ probes give H₀ⱼ. For x=e₀+u with u perpendicular to e₀ and s=‖u‖², the measured cosine derivative is [s H₀ᵤ−uᵀHu/2]/(1+s)^(3/2). The second set recovers each diagonal. The third recovers each off-diagonal by polarization. The script independently reconstructs random perturbations from fourth-order finite differences and checks an exact off-diagonal counterexample. No historical actor features or training labels enter this algebra.
+
+The actual #7378 test protects averages on a finite actor cohort with tolerances. Its observed 2/3 pass rate for full-head BP is compatible with this result. The designed probes demonstrate why exact unrestricted functional retention would forbid any useful shared-head repair, even if a weight-space null space is large. A measured span of 16 embedding-derived directions and a well-chosen set of 4,655 output probes are different experiments.
+
+## The physical wire over the entire input range of the reference network
+
+In #7284 the only interlayer signal per unit is log[b(P)/b(P₀)], with P=P₀[1+.28 tanh(z)]. For fixed remaining parameters the stationary boundary is affine in P: its cancellation numerator is affine in P, and its denominator and first-hit transforms are independent of P at fixed log-distance. The constraints b>0, P/m−αb/m≥0 and c/q−αb/m≥0 are affine inequalities. Positivity at the two endpoints therefore proves the global equity stopping proposition throughout the entire reachable interval for the default contract, including any learned hidden drive. This argument covers the stationary quote at each frame; it does not solve a single forward-looking stopping game with an arbitrary future learned principal path.
+
+The independently evaluated source-pinned endpoints give b=47.64580648 and 87.23722430, with baseline 67.44151539. Minimum principal slack is 15.82211611 and minimum coupon slack 18.65766542 over the entire segment. The exact wire is log(1+g tanh(z)), g=0.29352408. Differentiating gives g(1−u²)/(1+gu), u=tanh(z). Its largest slope is 2g/(1+√(1−g²))=0.30013429; the infimum slope is zero in the saturation tails. The wire is a smooth one-to-one map of the scalar drive for finite z. Underlying population trajectories can still have different futures at the same boundary. Consequently a strong control can use the identical scalar transform while ablating the two price forces, rather than giving the control a weaker interlayer channel.
+
+The default contract in this section differs from the older nominal test in the stationary-obstacle report. Reproduce with the original pricing.py at commit 896a2432ce7170cdd6ee2c39be4b830d3f83ae61, path qualification/hcsn-reference/hepta_spiking/pricing.py; verify_principal_orbit.py checks its SHA-256 before importing.
