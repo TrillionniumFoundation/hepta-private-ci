@@ -1,0 +1,68 @@
+name: WSP fixed-B envelope algebra controls
+
+on:
+  pull_request:
+    paths:
+      - qualification/wsp_renewal_fixed_b_envelope_20261129/**
+      - .github/workflows/wsp-renewal-envelope-controls.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wsp-envelope-controls-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.11"
+      - name: Verify and run six independent exact controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          export PYTHONPATH="$GITHUB_WORKSPACE/qualification/wsp_renewal_fixed_b_envelope_20261129:$GITHUB_WORKSPACE/qualification/wsp_renewal_exact_certificate_20261129"
+          python -B - <<'PY'
+          import ast, hashlib, json
+          from pathlib import Path
+          root=Path("qualification/wsp_renewal_fixed_b_envelope_20261129")
+          p=json.loads((root/"CORE_PROTOCOL.json").read_text())
+          for name,digest in p["source_sha256"].items():
+              raw=(root/name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==digest
+              ast.parse(raw,filename=name)
+          pin=p["exact_checker"]
+          assert hashlib.sha256(Path(pin["path"]).read_bytes()).hexdigest()==pin["sha256"]
+          PY
+          python -B -m unittest discover -s qualification/wsp_renewal_fixed_b_envelope_20261129 -p 'test_*.py' -v
+          python -B - <<'PY'
+          import hashlib,json,os,platform
+          from pathlib import Path
+          raw=Path("qualification/wsp_renewal_fixed_b_envelope_20261129/CORE_PROTOCOL.json").read_bytes()
+          result=dict(status="SIX_PUBLIC_EXACT_ENVELOPE_CONTROLS_PASS",
+              source_commit=os.environ["EXPECTED_SHA"],protocol_sha256=hashlib.sha256(raw).hexdigest(),
+              python=platform.python_version(),actual_models=0,actual_graphs=0,
+              new_entropy=0,new_heads=0,fresh_confirmation_changes=0)
+          Path("ENVELOPE_CI_RECEIPT.json").write_text(json.dumps(result,sort_keys=True,indent=1)+"\n")
+          PY
+          git diff --check
+          git diff --exit-code
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wsp-envelope-controls-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ENVELOPE_CI_RECEIPT.json
+          if-no-files-found: error
+          retention-days: 14

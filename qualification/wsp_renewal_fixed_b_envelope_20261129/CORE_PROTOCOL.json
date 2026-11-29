@@ -1,0 +1,35 @@
+{
+ "schema": "hepta-fixed-b-envelope-core-protocol-v1",
+ "status": "PURE_CORE_NO_ACTUAL_MODEL_OR_GRAPH_EVALUATION",
+ "source_sha256": {
+  "envelope.py": "66a0a87ed47cb150481aec1cf1c43a00f48b415ea2645bece4e933751e37dafc",
+  "test_envelope.py": "c7c32263e46351883e729863412d456ad7dd2c8bfe000cbd95850ed37e522279"
+ },
+ "exact_checker": {
+  "path": "qualification/wsp_renewal_exact_certificate_20261129/exact_dag_certificate.py",
+  "sha256": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458"
+ },
+ "theory": {
+  "commit": "3d707c8485c5e4a3f7cb5dafb5040d708826836e",
+  "path": "qualification/wsp_renewal_global_bounds_20261129/THEORY.md",
+  "sha256": "bd79c366b359354fe66903ab3694c95d548dee771db97d43238d1d79f4d788ff"
+ },
+ "input_contract": "Complete original stored graph; actual finite F64 terminal-score columns0,4,5; original and candidate complete legal action arrays. Caller binds all to original decoder, protected B49 and represented head-radius evidence.",
+ "method": "Choose legal lowest-index actual terminal-score maximizer; exact reverse Bellman recursion over all legal continuations plus that winner. Separately recompute all-action envelope and supplied-policy values; verify all-state upper inequalities and four independent flow/payoff identities.",
+ "scope": "Exact stored nonnegative weighted DAG; the fixed-B upper bound relaxes all shared-coordinate and weight-ball constraints. It is not a reachable Q147 solution or a global optimization certificate for the real neural family.",
+ "forbidden_substitution": "Graph own-law posterior/terminal payoff cannot replace actual learned terminal score bits.",
+ "negative_results": "Do not require candidate>=parent. Preserve a worse supplied candidate and its signed exact gain.",
+ "synthetic_controls": [
+  "Q_ORACLE is not a fixed-B upper bound",
+  "Independent statewise actions may contradict shared hidden-row decisions",
+  "Nonunit exact outgoing mass remains unnormalized",
+  "Incremental edge fees paid once and negative candidate preserved",
+  "Terminal ties use the original lowest index",
+  "Legal but nonwinning frozen terminal action is refused"
+ ],
+ "actual_model_forwards": 0,
+ "actual_graph_evaluations": 0,
+ "new_heads": 0,
+ "new_entropy": 0,
+ "fresh_confirmation_changes": 0
+}
