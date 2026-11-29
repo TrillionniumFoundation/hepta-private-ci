@@ -1,0 +1,26 @@
+name: WSP binary64 numerical enclosure controls
+on:
+  push:
+    branches: [research/wsp-binary64-enclosure-20261129-4cbd]
+permissions:
+  contents: read
+jobs:
+  rational-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Authenticate pure sources and run exact-rational controls
+        working-directory: qualification/wsp_renewal_f64_enclosures_20261129
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          p=json.loads(pathlib.Path("PROTOCOL.json").read_text())
+          assert p["status"]=="PURE_MATH_NOT_APPLIED_TO_FROZEN_TRIAL"
+          for name,digest in p["sources"].items():
+              assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest,name
+          print("SOURCE_PINS_PASS actual_model_calls=0 optimizer_calls=0")
+          PY
+          python3 -m unittest discover -s . -p 'test_*.py' -v
