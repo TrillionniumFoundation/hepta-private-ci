@@ -1,0 +1,40 @@
+{
+  "schema": "hepta-fixed-b-cell-solver-core-v1",
+  "status": "DRAFT_SOLVER_CONTROLS_ONLY_NO_REAL_MODEL_RUN",
+  "source_sha256": {
+    "cell_solve.py": "cf4e824c93685974f3f0ba044e674353d569214430c9910d2c44bf06735e98f3",
+    "test_cell_solve.py": "e0a585d3ed708c6e9fd0b741a87be3262cdcad92ee5dcf00a95f4a6c539c981b"
+  },
+  "data_protocol_sha256": "b69b3fdde2f956a05ee9fa8586afff179b8830b0956a595e3a9bab1c9d6d683d",
+  "solver": {
+    "path": "qualification/wsp_renewal_safe_q_active_20261129/active_projection.py",
+    "sha256": "0cb26c08a032eb1a254c07dff464e3326b3c3174edb0de918c624bdf65c7d9de"
+  },
+  "exact_dual": {
+    "path": "qualification/wsp_renewal_safe_q_20261129/safe_q.py",
+    "sha256": "579f60dcc879fcbf9ca4e80ed825fd70a575677e09928413835ed98b912b6ab0"
+  },
+  "presolve": "Scan recorded OUTER rows in original order; for positive b, exact single-row lambda=b/||a||² gives D=b²/(2||a||²). Stop at first D>||Q0||²/8. No numerical optimizer, parameter modification or target change.",
+  "candidate_plan": "One inner solve can produce one raw candidate. Save/reread represented F64 and check the original exact ball and actual support/value. No scaling, grid or replacement policy.",
+  "outer_plan": "Only if no attainment or prior outer exclusion, at most one cold outer solve within the same original parent phase budget. Its point is not a second candidate; its nonnegative multipliers may produce an independent exact OUTER exclusion.",
+  "proof": "A multiplier from either numerical QP is evaluated only against necessary OUTER rhs before any exclusion claim. Numerical caps, strict inner infeasibility and KKT residuals alone never imply actual-cell infeasibility.",
+  "empty": "Zero displacement and empty dual, no numerical solver; actual saved-head verification still required.",
+  "uniqueness_upgrade": "Use only graphs supplying nonzero certified dual rows. A single involved graph with unique optimal supported actions allows that graph upper exclusion. Multiple such graphs allow exclusion of simultaneous all-graph upper attainment. Any involved reachable tie limits the result to the fixed chosen support cells.",
+  "persistence": "Eventual driver must supply the seal callback, so returned primal/dual vectors are fsynced before the next budget check or exact dual evaluation. Unknown interrupted solver vectors are not fabricated.",
+  "inherited_limits": {
+    "dimensions": 147,
+    "rows": 200000,
+    "scans_per_solve": 512,
+    "pivots_per_solve": 2048,
+    "svds_per_solve": 2048,
+    "active": 147,
+    "dependency_support": 16,
+    "rational_bits": 4096,
+    "feasibility_tolerance": 1e-10,
+    "gap_tolerance": 1e-9
+  },
+  "final_driver_pending": true,
+  "real_model_calls": 0,
+  "real_model_optimizations": 0,
+  "new_worlds": 0
+}
