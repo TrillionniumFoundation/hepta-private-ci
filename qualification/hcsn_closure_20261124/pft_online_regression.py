@@ -24,6 +24,7 @@ import numpy as np
 SUITES = (
     ("pft_statistics_tests", "LedgerTests", 11),
     ("pft_snapshot_cache_tests", "SnapshotCacheTests", 10),
+    ("pft_statistics_relations_tests", "RelationTests", 4),
     ("pft_statistics_codec_tests", "CodecTests", 5),
     ("pft_online_peer_tests", "PeerTests", 4),
     ("pft_binary_peer_tests", "BinaryPeerTests", 4),

@@ -7,6 +7,7 @@ The exact JSON canonical bytes are exported for readers in other languages.
 from contextlib import contextmanager
 from copy import deepcopy
 import hashlib
+from itertools import groupby
 import json
 import math
 from pathlib import Path
@@ -177,6 +178,27 @@ def validate_packet(packet, contract):
     return g, h, t
 
 
+def _sample_directory(db, batch_ids):
+    """Summarize all stored sample relationships in the caller's read snapshot."""
+    empty = (0, digest([]))
+    directory = {batch_id: empty for batch_id in batch_ids}
+    rows = db.execute("SELECT batch,id FROM samples ORDER BY batch,id")
+    for batch_id, members in groupby(rows, key=lambda row: row[0]):
+        if batch_id not in directory:
+            raise ValueError("orphan sample directory entry")
+        count, checksum = 0, hashlib.sha256(b"[")
+        for _, sample_id in members:
+            if not valid_pin(sample_id):
+                raise ValueError("invalid sample directory identity")
+            if count:
+                checksum.update(b",")
+            checksum.update(canonical(sample_id))
+            count += 1
+        checksum.update(b"]")
+        directory[batch_id] = (count, checksum.hexdigest())
+    return directory
+
+
 def _snapshot_cache_fits(value):
     """Bound the retained cache, excluding working arrays and caller-owned copies."""
     pending, seen, size = [value], set(), 0
@@ -306,12 +328,13 @@ class StatisticsLedger:
             rows = db.execute(
                 "SELECT id,body,digest FROM batches ORDER BY id"
             ).fetchall()
+            directory = _sample_directory(db, (row[0] for row in rows))
         if not rows:
             raise ValueError("no admitted statistics")
         # Both declared identities and actual row bytes come from one SQLite
         # read transaction. A caller-supplied digest never suffices for a hit.
         identities = tuple(
-            (batch_id, packet_hash, hashlib.sha256(raw).digest())
+            (batch_id, packet_hash, hashlib.sha256(raw).digest(), directory[batch_id])
             for batch_id, raw, packet_hash in rows
         )
         offset, cached = 0, self._snapshot_cache
@@ -330,11 +353,15 @@ class StatisticsLedger:
             g, h, t, count = np.zeros((d, d)), np.zeros((d, m)), np.zeros((m, m)), 0
         # A non-prefix insertion, deletion or modification rebuilds in the
         # original sorted order; partial appends never mutate the saved sums.
-        for _, raw, packet_hash in rows[offset:]:
+        for batch_id, raw, packet_hash in rows[offset:]:
             body = json.loads(raw)
             gi, hi, ti = validate_packet(
                 dict(body=body, payload_sha256=packet_hash), contract
             )
+            if body["batch_id"] != batch_id:
+                raise ValueError("stored batch identity does not match contribution")
+            if directory[batch_id] != (body["count"], digest(body["sample_ids"])):
+                raise ValueError("sample directory does not match contribution")
             try:
                 with np.errstate(over="raise", invalid="raise"):
                     g += gi

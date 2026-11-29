@@ -170,6 +170,8 @@ def _packet(ledger, batch_id):
         raise ValueError("local contribution disappeared")
     packet = dict(body=json.loads(row[0]), payload_sha256=row[1])
     validate_packet(packet, ledger.contract)
+    if packet["body"]["batch_id"] != batch_id:
+        raise ValueError("stored batch identity does not match contribution")
     return packet
 
 
