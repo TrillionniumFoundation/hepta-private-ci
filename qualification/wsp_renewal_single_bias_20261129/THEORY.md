@@ -125,10 +125,11 @@ study must charge carry extraction, those scores, all failed work, exact replay,
 candidate serialization and full deployed validation. No new full forward in
 this core means neither zero inference work nor zero optimization cost.
 
-The 11 controls cover nearest-even boundaries, both zero words, subnormals,
+The 13 controls cover nearest-even boundaries, both zero words, subnormals,
 overflow, the old-logit shortcut, maximal radius endpoints, a complete improvement,
 all-world safety with zero objective weight, simultaneous-switch false policy,
-exact KEEP bytes, forged replay/source scores and interrupted work. These are
+exact KEEP bytes, non-incumbent equal-zero distance ties, the final certificate
+size including its completed ledger, forged replay/source scores and interrupted work. These are
 synthetic finite controls, not an observed Checkpoint improvement.
 
 ## 6. What a result would and would not close

@@ -231,6 +231,11 @@ def sweep(graphs, constants, baseline_scores, q0, action, weights, work, budget=
         safe = all(value >= old for value, old in zip(values, incumbent))
         value = objective(values)
         candidate = min(max(center, cell_left), cell_right)
+        # Equal numeric zeros can tie in distance away from a nonzero incumbent.
+        negative_zero = order_key(-0.0)
+        if (candidate != center and word(from_key(candidate)) == 0 and
+                cell_left <= negative_zero <= cell_right):
+            candidate = negative_zero
         def tie(key):
             return (abs(Fraction(from_key(key))-Fraction(from_key(center))),
                     0 if key == center else 1, key)
@@ -273,10 +278,12 @@ def sweep(graphs, constants, baseline_scores, q0, action, weights, work, budget=
         numpy49_scalar_lemma_required=True, actual_neural_candidate_verified=False,
         global_q147_optimum_claimed=False, parameter_writes=0,
         work=dict(work))
+    finished_work = dict(work)
+    count(finished_work, "single_coordinate_sweeps_completed")
+    answer["work"] = finished_work
     need(len(canonical(answer).encode()) <= 65536, "bounded complete scalar certificate")
     budget()
     count(work, "single_coordinate_sweeps_completed")
-    answer["work"] = dict(work)
     return answer
 
 

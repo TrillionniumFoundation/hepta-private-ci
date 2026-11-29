@@ -2,9 +2,9 @@
   "schema": "hepta-single-bias-complete-f64-controls-v1",
   "status": "PURE_MATH_NOT_APPLIED_TO_FROZEN_TRIAL",
   "sources": {
-    "single_bias_sweep.py": "dd36e43db66e550d90a0c2516e9cb9ad046da952d3a2edf75a43650d52db6fee",
-    "test_single_bias_sweep.py": "1567b1871e8e46d0cb80cccca52161a6cd7fa7bb772de17be35e006d4e7e5641",
-    "THEORY.md": "11f99dad6cbd7898f34b9dc4d69d3d1a9457d93d0daf74705d7d2c697a422287"
+    "single_bias_sweep.py": "e769e5733dc414da3640e7439779ca0258921ada123b883ef3cf53afea39a623",
+    "test_single_bias_sweep.py": "69bb2e6b68184ecfb975c2e3dc26e530b87f2e70f7357c936c3b733641089334",
+    "THEORY.md": "0a20b5dd6a295a5ee24e10d4888707b518ffa5d5d1868ca54dc28c70e156a2e0"
   },
   "dependencies": {
     "qualification/wsp_renewal_exact_certificate_20261129/exact_dag_certificate.py": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458"
@@ -23,7 +23,7 @@
       "sha256": "75352da4b6a7bd3140d3893b969e3d17038446c9e25c15130f78c340238c95de"
     }
   ],
-  "controls": 11,
+  "controls": 13,
   "actual_checkpoint_executions": 0,
   "actual_checkpoint_candidates": 0,
   "neural_gradients": 0,
@@ -44,5 +44,6 @@
   },
   "cost": "Count reduced scalar model scores, exact radius/threshold/DP/replay work and failures. No full forward here is not zero inference or optimization cost.",
   "failure": "Budget, malformed input, overflow or size exception returns no optimum certificate; completed and attempted work remains with the caller.",
-  "frozen_trial": "No change to the submitted original Q147 study, existing parent attempts, source inputs, world samples or cloud allocations."
+  "frozen_trial": "No change to the submitted original Q147 study, existing parent attempts, source inputs, world samples or cloud allocations.",
+  "static_review_changes": "A non-incumbent +0 projection is replaced by -0 when both lie in the same cell and tie in distance, preserving the declared final ordered-word tie. The final certificate cap includes the completed-work ledger before it can be returned."
 }

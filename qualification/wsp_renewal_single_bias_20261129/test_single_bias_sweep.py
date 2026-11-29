@@ -5,7 +5,7 @@ import math
 import struct
 import unittest
 import exact_dag_certificate as dag
-from single_bias_sweep import (MAX, first_represented, first_winner, from_key,
+from single_bias_sweep import (MAX, canonical, first_represented, first_winner, from_key,
     order_key, radius_span, score, sweep, verify, word)
 
 
@@ -169,6 +169,31 @@ class BiasSweepTests(unittest.TestCase):
         self.assertEqual(word(selected(result)), word(-0.))
         self.assertEqual(result["event_groups"], 0)
         self.assertEqual(result["policy_cells"], 1)
+
+    def test_nonincumbent_equal_zero_distance_uses_the_declared_ordered_word_tie(self):
+        g = graph([0, 1], [0., 0.], {(0, 2): [(1., 1, 1.)]})
+        q = q0(); q[1][48] = .25
+        constants = [[0., 0.]]
+        scores = [[[0., -.25, .25, -.5, 0., 0.] for _ in g["states"]]]
+        result = sweep([g], constants, scores, q, 2, [1], {})
+        self.assertEqual(value(result["original_weighted_value"]), -1)
+        self.assertEqual(value(result["optimal_weighted_value"]), 0)
+        self.assertEqual(word(selected(result)), word(-0.))
+        self.assertEqual(result["selected_constant_policy_interval_f64_le_hex"][1],
+                         struct.pack("<d", 0.).hex())
+
+    def test_final_certificate_size_includes_the_completed_work_ledger(self):
+        g = graph([0], [1.], {}); constants = [[0.]]
+        result = sweep([g], constants, rows(constants), q0(), 1, [1], {})
+        before = copy.deepcopy(result)
+        before["work"].pop("single_coordinate_sweeps_completed")
+        before["work"]["audit"] = ""
+        padding = 65536-len(canonical(before).encode())
+        self.assertGreater(padding, 0)
+        work = dict(audit="x"*padding)
+        with self.assertRaisesRegex(ValueError, "bounded complete scalar certificate"):
+            sweep([g], constants, rows(constants), q0(), 1, [1], work)
+        self.assertNotIn("single_coordinate_sweeps_completed", work)
 
     def test_complete_replay_and_source_score_forgery_rejection(self):
         g = graph([0, 1], [.2, 1.], {(0, 1): [(1., 1, 0.)]})
