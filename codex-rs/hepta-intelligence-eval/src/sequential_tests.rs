@@ -2,8 +2,16 @@ use super::*;
 use codex_hepta_types::Generation;
 use codex_hepta_types::ProbabilityQ32;
 
+#[track_caller]
+fn must<T, E: std::fmt::Debug>(result: Result<T, E>, context: &str) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => panic!("{context}: {error:?}"),
+    }
+}
+
 fn id(value: &str) -> StableId {
-    StableId::new(value).expect("fixture identity")
+    must(StableId::new(value), "fixture identity")
 }
 
 fn digest(value: &str) -> Digest32 {
@@ -11,12 +19,20 @@ fn digest(value: &str) -> Digest32 {
 }
 
 fn q(numerator: i128, denominator: i128) -> FixedQ32 {
-    fixed(divide(numerator * SCALE, denominator).expect("fixture ratio"))
-        .expect("fixture fixed value")
+    must(
+        fixed(must(
+            divide(numerator * SCALE, denominator),
+            "fixture ratio",
+        )),
+        "fixture fixed value",
+    )
 }
 
 fn probability(numerator: i128, denominator: i128) -> ProbabilityQ32 {
-    ProbabilityQ32::from_raw(q(numerator, denominator).raw() as u64).expect("fixture probability")
+    must(
+        ProbabilityQ32::from_raw(q(numerator, denominator).raw() as u64),
+        "fixture probability",
+    )
 }
 
 fn plan() -> SequentialPlan {
@@ -29,7 +45,7 @@ fn plan() -> SequentialPlan {
         },
         behavior_policy: digest("behavior"),
         evaluation_policy: digest("evaluation"),
-        observation_generation: Generation::new(1).expect("generation"),
+        observation_generation: must(Generation::new(1), "generation"),
         outcome_watermark: 20,
         minimum_trajectories: 1,
         minimum_depth_ess: FixedQ32::ONE,
@@ -53,7 +69,10 @@ fn trajectory(name: &str) -> Trajectory {
             };
             let predicted_return = if depth == 0 { q(1, 4) } else { q(1, 2) };
             let complement = |p: ProbabilityQ32| {
-                ProbabilityQ32::from_raw(ProbabilityQ32::ONE.raw() - p.raw()).expect("complement")
+                must(
+                    ProbabilityQ32::from_raw(ProbabilityQ32::ONE.raw() - p.raw()),
+                    "complement",
+                )
             };
             TrajectoryStep {
                 decision_id: id(&format!("{name}-step-{depth}")),
@@ -106,7 +125,10 @@ fn trajectory(name: &str) -> Trajectory {
 
 #[test]
 fn two_step_backward_dr_matches_nine_tenths_and_reports_depth_support() {
-    let estimate = estimate_sequential(&plan(), &[trajectory("episode")]).expect("estimate");
+    let estimate = must(
+        estimate_sequential(&plan(), &[trajectory("episode")]),
+        "estimate",
+    );
     assert_eq!(estimate.doubly_robust, q(9, 10));
     assert_eq!(estimate.per_decision_importance_sampling, FixedQ32::ONE);
     assert_eq!(
@@ -151,7 +173,7 @@ fn terminal_convention_prevents_counting_terminal_value_twice() {
     step.actions[0].predicted_return = FixedQ32::ZERO;
     step.reward = Some(FixedQ32::ONE);
     step.discount = ProbabilityQ32::ONE;
-    let included = estimate_sequential(&p, &[row.clone()]).expect("included");
+    let included = must(estimate_sequential(&p, &[row.clone()]), "included");
     row.terminal_value = FixedQ32::ONE;
     assert_eq!(
         estimate_sequential(&p, &[row.clone()]),
@@ -159,7 +181,7 @@ fn terminal_convention_prevents_counting_terminal_value_twice() {
     );
     p.estimand.terminal_reward = TerminalRewardConvention::SeparateTerminalValue;
     row.steps[0].reward = Some(FixedQ32::ZERO);
-    let separate = estimate_sequential(&p, &[row]).expect("separate");
+    let separate = must(estimate_sequential(&p, &[row]), "separate");
     assert_eq!(included.doubly_robust, separate.doubly_robust);
     assert_eq!(separate.per_decision_importance_sampling, FixedQ32::ONE);
     assert_ne!(included.evidence_digest, separate.evidence_digest);
@@ -196,7 +218,7 @@ fn incomplete_or_unobserved_trajectories_are_insufficient_not_zero_reward() {
             SequentialEvidenceGap::CensoredTrajectory,
         ),
         (
-            |r| r.steps[1].observation_generation = Generation::new(2).expect("generation"),
+            |r| r.steps[1].observation_generation = must(Generation::new(2), "generation"),
             SequentialEvidenceGap::GenerationMismatch,
         ),
         (
@@ -236,9 +258,11 @@ fn zero_support_and_tiny_behavior_probability_reject_before_overflow() {
             SequentialEvidenceGap::UnsupportedAction
         ))
     );
-    row.steps[0].actions[0].behavior_probability = ProbabilityQ32::from_raw(1).expect("tiny");
-    row.steps[0].actions[1].behavior_probability =
-        ProbabilityQ32::from_raw(ProbabilityQ32::ONE.raw() - 1).expect("complement");
+    row.steps[0].actions[0].behavior_probability = must(ProbabilityQ32::from_raw(1), "tiny");
+    row.steps[0].actions[1].behavior_probability = must(
+        ProbabilityQ32::from_raw(ProbabilityQ32::ONE.raw() - 1),
+        "complement",
+    );
     assert_eq!(
         estimate_sequential(&plan(), &[row]),
         Err(SequentialError::InsufficientEvidence(
@@ -250,7 +274,7 @@ fn zero_support_and_tiny_behavior_probability_reject_before_overflow() {
 #[test]
 fn ordering_is_canonical_but_history_and_cluster_binding_are_not_erased() {
     let rows = vec![trajectory("a"), trajectory("b")];
-    let expected = estimate_sequential(&plan(), &rows).expect("estimate");
+    let expected = must(estimate_sequential(&plan(), &rows), "estimate");
     let mut reordered = rows.clone();
     reordered.reverse();
     for row in &mut reordered {
@@ -259,15 +283,13 @@ fn ordering_is_canonical_but_history_and_cluster_binding_are_not_erased() {
         }
     }
     assert_eq!(
-        estimate_sequential(&plan(), &reordered).expect("reordered"),
+        must(estimate_sequential(&plan(), &reordered), "reordered"),
         expected
     );
     assert_eq!(expected.cluster_count, 1);
     reordered[0].cluster_id = id("different-cluster");
     assert_ne!(
-        estimate_sequential(&plan(), &reordered)
-            .expect("changed label")
-            .evidence_digest,
+        must(estimate_sequential(&plan(), &reordered), "changed label").evidence_digest,
         expected.evidence_digest
     );
     assert_eq!(
@@ -357,18 +379,22 @@ fn tiny_cumulative_weights_keep_q64_ess_and_underflow_is_explicit() {
         row.steps.truncate(1);
         row.steps[0].boundary = TrajectoryBoundary::Terminal;
         let actions = &mut row.steps[0].actions;
-        actions[0].evaluation_probability = ProbabilityQ32::from_raw(1).expect("tiny");
-        actions[1].evaluation_probability =
-            ProbabilityQ32::from_raw(ProbabilityQ32::ONE.raw() - 1).expect("complement");
+        actions[0].evaluation_probability = must(ProbabilityQ32::from_raw(1), "tiny");
+        actions[1].evaluation_probability = must(
+            ProbabilityQ32::from_raw(ProbabilityQ32::ONE.raw() - 1),
+            "complement",
+        );
     }
-    let estimate = estimate_sequential(&p, &rows).expect("tiny but supported");
+    let estimate = must(estimate_sequential(&p, &rows), "tiny but supported");
     assert_eq!(estimate.depth_support[0].effective_sample_size, q(2, 1));
     p.estimand.horizon = 2;
     let mut row = trajectory("episode");
     for step in &mut row.steps {
-        step.actions[0].evaluation_probability = ProbabilityQ32::from_raw(1).expect("tiny");
-        step.actions[1].evaluation_probability =
-            ProbabilityQ32::from_raw(ProbabilityQ32::ONE.raw() - 1).expect("complement");
+        step.actions[0].evaluation_probability = must(ProbabilityQ32::from_raw(1), "tiny");
+        step.actions[1].evaluation_probability = must(
+            ProbabilityQ32::from_raw(ProbabilityQ32::ONE.raw() - 1),
+            "complement",
+        );
     }
     assert_eq!(
         estimate_sequential(&p, &[row]),
@@ -401,16 +427,24 @@ fn horizon_and_cumulative_limits_are_enforced() {
     row.steps.truncate(1);
     row.steps[0].boundary = TrajectoryBoundary::Terminal;
     // The exact ratio is above 1.25 by less than half a Q32 LSB.
-    let behavior = ProbabilityQ32::from_raw((3 * SCALE / 4 - 1) as u64).expect("behavior");
-    let evaluation = ProbabilityQ32::from_raw((15 * SCALE / 16 - 1) as u64).expect("evaluation");
+    let behavior = must(
+        ProbabilityQ32::from_raw((3 * SCALE / 4 - 1) as u64),
+        "behavior",
+    );
+    let evaluation = must(
+        ProbabilityQ32::from_raw((15 * SCALE / 16 - 1) as u64),
+        "evaluation",
+    );
     row.steps[0].actions[0].behavior_probability = behavior;
     row.steps[0].actions[0].evaluation_probability = evaluation;
-    row.steps[0].actions[1].behavior_probability =
-        ProbabilityQ32::from_raw(ProbabilityQ32::ONE.raw() - behavior.raw())
-            .expect("behavior complement");
-    row.steps[0].actions[1].evaluation_probability =
-        ProbabilityQ32::from_raw(ProbabilityQ32::ONE.raw() - evaluation.raw())
-            .expect("evaluation complement");
+    row.steps[0].actions[1].behavior_probability = must(
+        ProbabilityQ32::from_raw(ProbabilityQ32::ONE.raw() - behavior.raw()),
+        "behavior complement",
+    );
+    row.steps[0].actions[1].evaluation_probability = must(
+        ProbabilityQ32::from_raw(ProbabilityQ32::ONE.raw() - evaluation.raw()),
+        "evaluation complement",
+    );
     assert_eq!(
         estimate_sequential(&p, &[row]),
         Err(SequentialError::InsufficientEvidence(
@@ -424,7 +458,7 @@ fn support_is_checked_at_each_depth_not_only_episode_entry() {
     let mut rows = vec![trajectory("a"), trajectory("b")];
     rows[1].steps[1].actions[0].evaluation_probability = ProbabilityQ32::ZERO;
     rows[1].steps[1].actions[1].evaluation_probability = ProbabilityQ32::ONE;
-    let estimate = estimate_sequential(&plan(), &rows).expect("local floor one");
+    let estimate = must(estimate_sequential(&plan(), &rows), "local floor one");
     assert_eq!(
         estimate
             .depth_support
@@ -470,7 +504,7 @@ fn full_pilot_horizon_preserves_the_undiscounted_terminal_return() {
         })
         .collect();
     row.initial_history = digest("history-0");
-    let estimate = estimate_sequential(&p, &[row]).expect("maximum horizon");
+    let estimate = must(estimate_sequential(&p, &[row]), "maximum horizon");
     assert_eq!(
         (
             estimate.doubly_robust,

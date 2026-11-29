@@ -14,6 +14,14 @@ use crate::HoldoutUseDispositionV1;
 use crate::MetricContractV1;
 use crate::freeze_cross_fold_plan;
 
+#[track_caller]
+fn must<T, E: std::fmt::Debug>(result: Result<T, E>, context: &str) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => panic!("{context}: {error:?}"),
+    }
+}
+
 #[derive(Clone, Default)]
 struct MemoryCas {
     inner: Arc<Mutex<MemoryState>>,
@@ -27,7 +35,7 @@ struct MemoryState {
 
 impl MemoryCas {
     fn make_next_write_indeterminate(&self) {
-        self.inner.lock().expect("lock").indeterminate_next = true;
+        must(self.inner.lock(), "lock").indeterminate_next = true;
     }
 }
 
@@ -77,7 +85,7 @@ impl FinalHoldoutCasStoreV1 for MemoryCas {
 }
 
 fn id(value: &str) -> StableId {
-    StableId::new(value.to_owned()).expect("valid id")
+    must(StableId::new(value.to_owned()), "valid id")
 }
 
 fn digest(value: &str) -> Digest32 {
@@ -93,7 +101,7 @@ fn fence(owner: &str, generation: u64, lease: &str) -> HoldoutWriterFenceV1 {
 }
 
 fn plan(name: &str) -> CrossFoldPlanReceiptV1 {
-    freeze_cross_fold_plan(CrossFoldPlanV1 {
+    match freeze_cross_fold_plan(CrossFoldPlanV1 {
         plan_id: id(name),
         claim_scope: EvaluationClaimScopeV1::Qualification,
         candidate_id: id(&format!("candidate-{name}")),
@@ -134,29 +142,34 @@ fn plan(name: &str) -> CrossFoldPlanReceiptV1 {
         ],
         final_holdout_window_id: id(&format!("{name}-holdout-b")),
         final_holdout_digest: digest(&format!("{name}-holdout-bytes")),
-    })
-    .expect("plan freezes")
+    }) {
+        Ok(value) => value,
+        Err(error) => panic!("plan freezes: {error:?}"),
+    }
 }
 
 #[test]
 fn newer_generation_fences_out_the_old_writer() {
     let binding = digest("production-holdout-scope");
     let store = MemoryCas::default();
-    let mut old = FencedFinalHoldoutOwnerV1::initialize(
-        store.clone(),
-        binding,
-        fence("owner-a", 1, "lease-a"),
-    )
-    .expect("initialize");
-    let mut current =
-        FencedFinalHoldoutOwnerV1::recover(store, binding, fence("owner-b", 2, "lease-b"))
-            .expect("take over");
+    let mut old = must(
+        FencedFinalHoldoutOwnerV1::initialize(
+            store.clone(),
+            binding,
+            fence("owner-a", 1, "lease-a"),
+        ),
+        "initialize",
+    );
+    let mut current = must(
+        FencedFinalHoldoutOwnerV1::recover(store, binding, fence("owner-b", 2, "lease-b")),
+        "take over",
+    );
 
     assert_eq!(
         old.consume(&plan("stale")),
         Err(FencedHoldoutError::Conflict)
     );
-    let accepted = current.consume(&plan("current")).expect("current owner");
+    let accepted = must(current.consume(&plan("current")), "current owner");
     assert_eq!(accepted.disposition, HoldoutUseDispositionV1::Recorded);
 }
 
@@ -164,8 +177,14 @@ fn newer_generation_fences_out_the_old_writer() {
 fn stale_or_same_generation_different_fence_cannot_take_over() {
     let binding = digest("production-holdout-scope");
     let store = MemoryCas::default();
-    FencedFinalHoldoutOwnerV1::initialize(store.clone(), binding, fence("owner-a", 3, "lease-a"))
-        .expect("initialize");
+    must(
+        FencedFinalHoldoutOwnerV1::initialize(
+            store.clone(),
+            binding,
+            fence("owner-a", 3, "lease-a"),
+        ),
+        "initialize",
+    );
 
     assert!(matches!(
         FencedFinalHoldoutOwnerV1::recover(store.clone(), binding, fence("owner-b", 2, "lease-b"),),
@@ -181,12 +200,14 @@ fn stale_or_same_generation_different_fence_cannot_take_over() {
 fn indeterminate_write_poison_requires_recovery_and_preserves_history() {
     let binding = digest("production-holdout-scope");
     let store = MemoryCas::default();
-    let mut owner = FencedFinalHoldoutOwnerV1::initialize(
-        store.clone(),
-        binding,
-        fence("owner-a", 1, "lease-a"),
-    )
-    .expect("initialize");
+    let mut owner = must(
+        FencedFinalHoldoutOwnerV1::initialize(
+            store.clone(),
+            binding,
+            fence("owner-a", 1, "lease-a"),
+        ),
+        "initialize",
+    );
     let intended = plan("accepted-unknown");
     store.make_next_write_indeterminate();
 
@@ -197,11 +218,12 @@ fn indeterminate_write_poison_requires_recovery_and_preserves_history() {
     assert!(owner.is_poisoned());
     assert_eq!(owner.consume(&intended), Err(FencedHoldoutError::Poisoned));
 
-    let mut recovered =
-        FencedFinalHoldoutOwnerV1::recover(store, binding, fence("owner-b", 2, "lease-b"))
-            .expect("reconcile accepted unknown");
+    let mut recovered = must(
+        FencedFinalHoldoutOwnerV1::recover(store, binding, fence("owner-b", 2, "lease-b")),
+        "reconcile accepted unknown",
+    );
     let head = recovered.head_digest();
-    let retry = recovered.consume(&intended).expect("exact retry");
+    let retry = must(recovered.consume(&intended), "exact retry");
     assert_eq!(retry.disposition, HoldoutUseDispositionV1::IdempotentReplay);
     assert_eq!(recovered.head_digest(), head);
 }
@@ -210,18 +232,22 @@ fn indeterminate_write_poison_requires_recovery_and_preserves_history() {
 fn state_digest_changes_on_fence_takeover_without_rewriting_journal_head() {
     let binding = digest("production-holdout-scope");
     let store = MemoryCas::default();
-    let mut first = FencedFinalHoldoutOwnerV1::initialize(
-        store.clone(),
-        binding,
-        fence("owner-a", 1, "lease-a"),
-    )
-    .expect("initialize");
-    first.consume(&plan("recorded")).expect("consume");
+    let mut first = must(
+        FencedFinalHoldoutOwnerV1::initialize(
+            store.clone(),
+            binding,
+            fence("owner-a", 1, "lease-a"),
+        ),
+        "initialize",
+    );
+    must(first.consume(&plan("recorded")), "consume");
     let old_state = first.state_digest();
     let old_head = first.head_digest();
 
-    let second = FencedFinalHoldoutOwnerV1::recover(store, binding, fence("owner-b", 2, "lease-b"))
-        .expect("take over");
+    let second = must(
+        FencedFinalHoldoutOwnerV1::recover(store, binding, fence("owner-b", 2, "lease-b")),
+        "take over",
+    );
     assert_ne!(second.state_digest(), old_state);
     assert_eq!(second.head_digest(), old_head);
 }

@@ -707,10 +707,14 @@ fn signed_evaluation_binds_metrics_roles_and_host_identities() {
         },
     }];
     let mut value = bundle();
-    value.frozen_plan = freeze_cross_fold_plan_v2(plan(), roles.clone()).expect("frozen roles");
-    value.holdout_use = FinalHoldoutRegistry::new()
-        .consume(&value.frozen_plan)
-        .expect("holdout");
+    value.frozen_plan = match freeze_cross_fold_plan_v2(plan(), roles.clone()) {
+        Ok(value) => value,
+        Err(error) => panic!("frozen roles: {error:?}"),
+    };
+    value.holdout_use = match FinalHoldoutRegistry::new().consume(&value.frozen_plan) {
+        Ok(value) => value,
+        Err(error) => panic!("holdout: {error:?}"),
+    };
     let generator_key = SigningKey::from_bytes(&[11; 32]);
     let evaluator_key = SigningKey::from_bytes(&[22; 32]);
     let mut signers = Vec::new();
@@ -736,14 +740,19 @@ fn signed_evaluation_binds_metrics_roles_and_host_identities() {
             revoked_at: None,
         });
     }
-    let verifier = LearningEvidenceVerifierV1::new(LearningEvidenceTrustV1 {
+    let verifier = match LearningEvidenceVerifierV1::new(LearningEvidenceTrustV1 {
         scope_digest: digest("shared-learning-scope"),
         objective_digest: value.objective_digest,
         authority_epoch: 4,
         signers,
-    })
-    .expect("host authority trust");
-    let payload = evaluation_signing_payload_v2(&value, &roles).expect("signing payload");
+    }) {
+        Ok(value) => value,
+        Err(error) => panic!("host authority trust: {error:?}"),
+    };
+    let payload = match evaluation_signing_payload_v2(&value, &roles) {
+        Ok(value) => value,
+        Err(error) => panic!("signing payload: {error:?}"),
+    };
     let mut attestations = Vec::new();
     for (principal, key, role, payload) in [
         (
