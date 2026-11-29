@@ -14,7 +14,9 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import hashlib
+import importlib.util
 import json
+import os
 import posixpath
 import re
 import subprocess
@@ -693,6 +695,19 @@ def main() -> None:
     payload = {"tested_sha": args.tested, "base_sha": args.base, **selected}
     if args.shard_count > 1:
         payload["execution_shard"] = shard
+    action = "test" if args.run else args.action
+    runtime = None
+    binary_plan = []
+    if action == "test" and shard["packages"]:
+        spec = importlib.util.spec_from_file_location(
+            "hepta_ci_runtime_binaries",
+            Path(__file__).with_name("hepta_ci_runtime_binaries.py"),
+        )
+        runtime = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(runtime)
+        binary_plan = runtime.binary_plan(shard["packages"])
+        if binary_plan:
+            payload["test_binary_builds"] = runtime.build_commands(binary_plan)
     text = json.dumps(payload, sort_keys=True) + "\n"
     print(text, end="")
     if args.output:
@@ -701,10 +716,24 @@ def main() -> None:
     if args.github_output:
         with args.github_output.open("a", encoding="utf-8") as stream:
             stream.write(f"has_packages={str(bool(selected['packages'])).lower()}\n")
-    command = execution_command(
-        {**selected, "packages": shard["packages"]}, "test" if args.run else args.action
-    )
+    command = execution_command({**selected, "packages": shard["packages"]}, action)
     if command is not None:
+        environment = None
+        if binary_plan:
+            try:
+                artifacts = runtime.build_binaries(
+                    args.root / WORKSPACE, binary_plan, args.record_output
+                )
+            finally:
+                git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
+            payload["runtime_binary_artifacts"] = artifacts
+            text = json.dumps(payload, sort_keys=True) + "\n"
+            print(text, end="")
+            if args.output:
+                args.output.write_text(text, encoding="utf-8")
+            environment = runtime.test_environment(
+                artifacts, shard["packages"], os.environ
+            )
         if args.record_output:
             command = [
                 sys.executable,
@@ -714,7 +743,9 @@ def main() -> None:
                 "--",
                 *command,
             ]
-        result = subprocess.run(command, cwd=args.root / WORKSPACE, check=False)
+        result = subprocess.run(
+            command, cwd=args.root / WORKSPACE, env=environment, check=False
+        )
         git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
         raise SystemExit(
             result.returncode if result.returncode >= 0 else 128 - result.returncode
