@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import bp_parent
+import run_bp_generation
 
 
 class ParentBoundaryTests(unittest.TestCase):
@@ -36,6 +37,25 @@ class ParentBoundaryTests(unittest.TestCase):
                     bp_parent.main(args)
             self.assertEqual(sentinel.read_bytes(), b"earlier evidence")
             self.assertEqual(sorted(p.name for p in args.output.iterdir()), ["unchanged"])
+
+    def test_truncated_child_result_is_keep_with_unknown_prefix(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "RESULT.json"
+            path.write_bytes(b'{"admitted": true,')
+            result = run_bp_generation.read_child_result(path, 0, False)
+            self.assertEqual(result["routing"], "KEEP")
+            self.assertFalse(result["admitted"])
+            self.assertIn("UNKNOWN", result["partial_operation_counts"])
+            self.assertEqual(result["child_result_sha256"], hashlib.sha256(path.read_bytes()).hexdigest())
+
+    def test_success_claim_does_not_survive_failed_or_timed_out_process(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "RESULT.json"
+            path.write_text('{"admitted":true}')
+            for code, timeout in ((2, False), (None, True)):
+                result = run_bp_generation.read_child_result(path, code, timeout)
+                self.assertEqual(result["routing"], "KEEP")
+                self.assertFalse(result["admitted"])
 
     def test_changed_allowance_receipt_fails_before_parent_directory_or_inputs(self):
         with tempfile.TemporaryDirectory() as temporary:

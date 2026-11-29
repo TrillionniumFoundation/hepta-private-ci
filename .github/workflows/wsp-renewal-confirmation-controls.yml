@@ -50,6 +50,11 @@ jobs:
               ast.parse(data, filename=name)
           for path in root.glob("*.py"):
               ast.parse(path.read_bytes(), filename=str(path))
+          for protocol_name in ("BASELINE_EXECUTION_PROTOCOL.json", "COHORT_PROTOCOL.json"):
+              if (root / protocol_name).is_file():
+                  extra = json.loads((root / protocol_name).read_text())
+                  for name, expected in extra["source_sha256"].items():
+                      assert hashlib.sha256((root / name).read_bytes()).hexdigest() == expected
           url = ("https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/"
                  + p["original_soft_value_commit"] + "/" + p["original_soft_value_path"])
           with urllib.request.urlopen(url, timeout=30) as stream:
