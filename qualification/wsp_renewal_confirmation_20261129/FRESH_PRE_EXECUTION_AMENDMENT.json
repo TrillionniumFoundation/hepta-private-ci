@@ -2,7 +2,7 @@
  "schema": "hepta-fresh-pre-execution-amendment-v1",
  "previous_head": "7fac21486ac7ac2dbf1dfe1acc9ce45e7216770f",
  "previous_protocol_sha256": "008edf5e14adbda569383a71198f958748ce285c9bb9cab727ed928ada38f2e4",
- "new_protocol_sha256": "013a913d73490f3a19d17bfc3cfbd1dfb53593ff894245adec4750b61ca40487",
+ "new_protocol_sha256": "40c74f06c7e226cc837200a6ef766b583adf316a9db42873afa136e74ebb37e1",
  "reason": "Independent review required durable entropy/schedule receipts, parent identity checks before entropy and observed numerical provenance.",
  "method_changes": 0,
  "head_changes": 0,
@@ -16,5 +16,7 @@
  "cohort_original_bytes": 15255,
  "cohort_archive_original_bytes": 44307,
  "cohort_binding": "The sole completed cohort; prior transport attempt expired before a seal child was started. Raw failed candidates are unchanged.",
- "validation": "Public controls check file-fsync then directory-fsync before return and fail-closed behavior on fsync failure; no private data or new entropy."
+ "validation": "Public controls check file-fsync then directory-fsync before return and fail-closed behavior on fsync failure; no private data or new entropy.",
+ "intermediate_unexecuted_protocol_sha256": "013a913d73490f3a19d17bfc3cfbd1dfb53593ff894245adec4750b61ca40487",
+ "final_preflight_addition": "Sync already-authenticated cohort and NPZ before entropy; their producer previously closed files without a durability promise."
 }

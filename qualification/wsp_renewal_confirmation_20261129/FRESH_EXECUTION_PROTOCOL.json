@@ -2,7 +2,7 @@
  "schema": "hepta-renewal-fresh-confirmation-execution-v1",
  "status_at_creation": "COHORT_BOUND_NO_NEW_CONFIRMATION_ENTROPY_OR_WORLDS",
  "source_sha256": {
-  "run_fresh_worlds.py": "c5292da00553e3282b66e627f180b1437c5d4587ab85f7a49ac141df923a7d92",
+  "run_fresh_worlds.py": "8b265a42be00027d713656c5089d4cff1e7f3aab261f360ed99657294c674186",
   "run_fresh_evaluation.py": "d5dabd57b11af4b878ad5698f6025587f627800d5164c465470242775e166119",
   "fresh_statistics.py": "b62073c33267d48e59c60b35b758ae1bee8fd753d61d114ac64b8d711f8f72d8",
   "fresh_io.py": "96520388e7712c8a8e52626e4493147f24f0f6e3f0bbc8c930728ba56151c759"
@@ -66,6 +66,6 @@
   "bytes": 15024,
   "sha256": "1d1a3b0b1f702e2959483055e4a91ec4c52a401a2a59ceebb00a9d5afce364ec"
  },
- "durability": "Each exclusive JSON write flushes and fsyncs its file, then fsyncs its parent before returning. Owned directory ancestors are synced; entropy and all-world manifest complete this before any graph/H call. Original graph/array files are fsynced before their durable receipts.",
+ "durability": "Each exclusive JSON write flushes and fsyncs its file, then fsyncs its parent before returning. Owned directory ancestors are synced; entropy and all-world manifest complete this before any graph/H call. Original graph/array files are fsynced before their durable receipts. The authenticated already-completed cohort and head archive are also synced before the sole entropy draw.",
  "numerical_scope": "Original pinned read-only MXCSR helper records current mode and requires RN/gradual underflow. Record current Python and NumPy-extension digests/dispatch, and require these plus mode to agree across construction/evaluation. This is not the original CPU7/full numeric admission."
 }

@@ -66,6 +66,9 @@ def run(args):
         if sha(np.ascontiguousarray(dc.head(base),dtype="<f8").tobytes()) != cohort["parents"][str(fit)]["parent_head_sha256"]:
             raise ValueError("original parent head identity changed")
         base_by_fit[fit] = base
+    sync_file(args.cohort)
+    sync_file(archive)
+    sync_ancestors(args.cohort.parent)
     args.output.mkdir(mode=0o700, parents=True, exist_ok=False)
     sync_ancestors(args.output)
     identity = args.output.stat().st_dev, args.output.stat().st_ino
