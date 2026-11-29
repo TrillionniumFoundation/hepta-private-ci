@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.ndu.conditional_compiler_controls_protocol.v1",
+  "status": "SEALED_PROPOSAL_REQUIRES_PEER_SOURCE_REVIEW_BEFORE_EXECUTION",
+  "source_repository": "TrillionniumFoundation/hepta-private-ci",
+  "canonical_source_commit": "b3fdc981568ab9ce122d2fb569372651e0b4b314",
+  "files": [
+    {
+      "path": "conditional_compile_gate.py",
+      "git_blob": "cd766fe6e2a0ae01957665e61e9b5a30fe9d2291",
+      "role": "source",
+      "bytes": 13083,
+      "sha256": "a5004b35fd2ca35935828a9d010dabf49d1bfefa9b73efe0524c2f604be307f5"
+    },
+    {
+      "path": "test_conditional_compile_gate.py",
+      "git_blob": "da9722e71499020fca53ae244cdcde212570cd19",
+      "role": "controls",
+      "bytes": 6885,
+      "sha256": "219ea44968da1df16b745e6facf55734d85d160a339e60eba5aa8bfbcd3c96c5"
+    },
+    {
+      "path": "CONDITIONAL_COMPILATION_PROPOSAL_V1.json",
+      "git_blob": "30adc139b1f8f9f39696752767511384737bf83d",
+      "role": "proposal",
+      "bytes": 12086,
+      "sha256": "e6a3b76f3df593dc55ff99916c8c8c34f23b8099ba6e2810e97a0793bb214c5e"
+    }
+  ],
+  "superseded_unexecuted_control_draft": {
+    "git_blob": "11bd2219b297d30e6130b3e01079f234a767f815",
+    "bytes": 6213,
+    "sha256": "4e76b306fcaf44eb5fc284122630183e63e03ac33bb4f95bc0ec5f9a8a55a0e5",
+    "reason": "Replaced ordinary import with execution of exact SHA-pinned source bytes so python -I works without adding arbitrary import paths. Never executed."
+  },
+  "prospective_command": {
+    "executable": "Explicitly identified existing Python 3 interpreter on an authorized development host",
+    "argv": [
+      "-I",
+      "-B",
+      "test_conditional_compile_gate.py",
+      "-v"
+    ],
+    "cwd": "New isolated directory containing exactly the pinned compiler and controls"
+  },
+  "execution_count_limit": 1,
+  "retry_limit": 0,
+  "unittest_method_count": 10,
+  "exclusions": [
+    "No old conditional_moments.py test or previous oracle rerun",
+    "No model imports or forwards",
+    "No training",
+    "No checkpoint reads or mutations",
+    "No GitHub cargo build from a developer host",
+    "No provider submission",
+    "No package installation",
+    "No production authority or network call"
+  ],
+  "budgets": {
+    "wall_seconds": 10,
+    "cpu_seconds": 10,
+    "address_space_bytes": 134217728,
+    "source_input_bytes": 65536,
+    "analyzer_exact_arithmetic_operations_per_call": 200000,
+    "internal_fraction_bits": 16384,
+    "source_output_bytes": 1048576,
+    "claimed_model_forwards": 0,
+    "claimed_training_steps": 0,
+    "claimed_checkpoint_mutations": 0
+  },
+  "required_result": {
+    "complete_stdout_and_stderr": true,
+    "exit_status": true,
+    "actual_interpreter_identity": true,
+    "actual_source_hashes": true,
+    "wall_duration": true,
+    "launch_identity": true,
+    "unit_test_counts": true,
+    "do_not_convert_missing_logs_to_pass": true
+  },
+  "qualified_scope": "If the new controls pass, only the displayed exact finite-law compilation/refusal logic is qualified on these analytic examples.",
+  "not_qualified": [
+    "Real checkpoint tensor editability",
+    "Filtration or conditional-law identification from telemetry",
+    "Ill-conditioned numeric transfer, Q24/Q32 conversion, covariance eigenvalue floors, or finite-precision stability",
+    "Shared affine readout feasibility or retention",
+    "Global stochastic FBSDE well-posedness",
+    "External NDU efficacy or profit",
+    "GPT autonomous circuit discovery"
+  ],
+  "current_execution": {
+    "new_runs": 0,
+    "exit_status": null,
+    "result_sha256": null,
+    "status": "NOT_EXECUTED"
+  }
+}

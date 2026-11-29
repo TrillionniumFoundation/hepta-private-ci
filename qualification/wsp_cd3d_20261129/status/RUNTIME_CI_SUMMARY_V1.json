@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.wsp.runtime-ci-summary.v1",
+  "date_utc": "2026-11-29",
+  "repository": "TrillionniumFoundation/hepta-runtime",
+  "completed": [
+    {
+      "pr": 181,
+      "head": "4c24ddf2dc97c2555b5531aca79de09c414f8914",
+      "full_ci_run": 46174820381,
+      "full_ci_status": "SUCCESS",
+      "jobs": [
+        141071034753,
+        141071035007
+      ],
+      "source_ci_run": 46174791578,
+      "source_ci_status": "SUCCESS",
+      "url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/46174820381"
+    },
+    {
+      "pr": 182,
+      "head": "f95b0ab0e5bb45d90b7a9fcbfca1ff5f20c52dc8",
+      "full_ci_run": 46178888563,
+      "full_ci_status": "SUCCESS",
+      "jobs": [
+        141083741233,
+        141083741324
+      ],
+      "source_ci_run": 46178866765,
+      "source_ci_status": "SUCCESS",
+      "url": "https://github.com/TrillionniumFoundation/hepta-runtime/actions/runs/46178888563"
+    }
+  ],
+  "in_progress_snapshot": {
+    "pr": 183,
+    "head": "c1ae4b51f70224a1c75e5c01449d627b959c1dfa",
+    "tree": "ea9414687baacabd33b3ba9e8cbe43d41c3238b2",
+    "reported_by": "/root/runtime_resume",
+    "runs": [
+      {
+        "id": 46227854140,
+        "kind": "pull_request main",
+        "status": "PENDING",
+        "jobs": [
+          141236829007,
+          141236828781
+        ]
+      },
+      {
+        "id": 46227854139,
+        "kind": "pull_request hygiene",
+        "status": "SUCCESS"
+      },
+      {
+        "id": 46227854134,
+        "kind": "lifecycle both feature modes",
+        "status": "SUCCESS"
+      },
+      {
+        "id": 46227850584,
+        "kind": "push standalone AVText",
+        "status": "SUCCESS"
+      },
+      {
+        "id": 46227850593,
+        "kind": "push main",
+        "status": "PENDING",
+        "exact_job": 141236816950,
+        "merge_job": 141236818264,
+        "merge_status": "SKIPPED_BY_EXISTING_IF"
+      },
+      {
+        "id": 46227850555,
+        "kind": "push hygiene",
+        "status": "SUCCESS"
+      }
+    ],
+    "new_binary_mcp_or_crash_qualification": "NOT_STARTED_AT_SNAPSHOT",
+    "new_private_text_forwards": 0
+  },
+  "canonical_mapping": {
+    "status": "PASS_REAL_NORMAL_CLI_IN_RECONSTRUCTED_SOURCE_WORKSPACE",
+    "exit_code": 0,
+    "source_files_restored": 483,
+    "source_bytes_restored": 9594278,
+    "mapping_sources_before": 458,
+    "mapping_sources_after": 476,
+    "tool_rows": 229,
+    "qualified": 0,
+    "open": 229,
+    "old_rows_and_behavior_gates_unchanged": true,
+    "raw_reference_authenticity": "NOT_REVERIFIED",
+    "result_receipt_bytes": 17012,
+    "result_receipt_sha256": "0b2c0a3cefb9cb5183f9ee47d46fb57c1c61dcba247420cfe8f3995857d6ab25",
+    "kernel_source_sha256": "10fbc5c8dadb758cf5f9ee242fa53ff1168d20e1c8ce4cfb00e43fbd024795de",
+    "transaction_source_sha256": "ed0a79e026347899843f69169f8839c2eb3573931f4be3324e04914effc0e700"
+  },
+  "limits": [
+    "A source mapping check is not model or native MCP behavioral qualification.",
+    "The PR183 snapshot may be superseded by later CI; only the listed completed runs are asserted successful.",
+    "No repository branch was moved by preparation of this evidence snapshot."
+  ]
+}

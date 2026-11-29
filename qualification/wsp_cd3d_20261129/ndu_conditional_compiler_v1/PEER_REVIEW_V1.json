@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.ndu.conditional-compiler-peer-review.v1",
+  "date_utc": "2026-11-29",
+  "reviewer": "/root",
+  "review_basis": "Complete source and proposal read through exact Git blobs; parent review recorded in collaboration messages before the sole controls launch.",
+  "reviewed": [
+    {
+      "path": "CONDITIONAL_COMPILATION_PROPOSAL_V1.json",
+      "git_blob": "30adc139b1f8f9f39696752767511384737bf83d",
+      "bytes": 12086,
+      "sha256": "e6a3b76f3df593dc55ff99916c8c8c34f23b8099ba6e2810e97a0793bb214c5e"
+    },
+    {
+      "path": "conditional_compile_gate.py",
+      "git_blob": "cd766fe6e2a0ae01957665e61e9b5a30fe9d2291",
+      "bytes": 13083,
+      "sha256": "a5004b35fd2ca35935828a9d010dabf49d1bfefa9b73efe0524c2f604be307f5"
+    },
+    {
+      "path": "test_conditional_compile_gate.py",
+      "git_blob": "da9722e71499020fca53ae244cdcde212570cd19",
+      "bytes": 6885,
+      "sha256": "219ea44968da1df16b745e6facf55734d85d160a339e60eba5aa8bfbcd3c96c5"
+    },
+    {
+      "path": "CONTROLS_PROTOCOL_V1.json",
+      "git_blob": "441a64f1ce7ad25c13f26c241736c45ceb1f5032",
+      "bytes": 3586,
+      "sha256": "80c11bde1a54520b2f36da3fddf6e2ee0840fbc9b9a138fb93990f0833cc7203"
+    }
+  ],
+  "status": "NO_NEW_MATHEMATICAL_OR_SOURCE_BLOCKER_IN_FINITE_SCOPE",
+  "mathematical_review": [
+    "Positive-probability covariance rank equals centered driver rank.",
+    "Target-specific residual zero is separate from universal atomic or observable completeness.",
+    "Residual extension dimension equals rank([D,Uc])-rank(D); observable partition constraints remain explicit.",
+    "Nonobservable driver/target and singular-current-profile refusals are preserved.",
+    "Three-point hand calculation independently gives coefficients [1,2,7] and residual basis [1/3,-2/3,1/3].",
+    "Four current drivers requiring a fifth remain outside the pilot rather than silently widening the profile.",
+    "Shared head and actual checkpoint tensor/source-law authorization remain separate and unqualified."
+  ],
+  "authorized_execution": "One new 10-method controls invocation, 10s wall/CPU and128MiB; no rerun of old P4 tests, model, training or mutation.",
+  "static_review_not_test_result": true,
+  "later_result": {
+    "git_blob": "c4ce3f1767d95ff906fba6dbb3b5555acf396c97",
+    "status": "PASS_NEW_FINITE_CONTROLS_ONLY",
+    "methods": 10,
+    "external_wall_seconds": 0.058184526045806706,
+    "child_reaped": true,
+    "exit_code": 0
+  },
+  "remaining_nonclaims": [
+    "Real checkpoint tensor editability",
+    "Statistically identified conditional law/filtration",
+    "Shared neural head feasibility and retention",
+    "Fixed-point precision/stability qualification",
+    "Global stochastic FBSDE solution or external NDU efficacy"
+  ]
+}

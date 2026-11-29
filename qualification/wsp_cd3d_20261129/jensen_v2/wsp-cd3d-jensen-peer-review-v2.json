@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.fixed_gallery.jensen.independent-peer-review.v2",
+  "reviewer": "neuron_resume",
+  "status": "APPROVED_FINITE_SOURCE_AND_PROTOCOL",
+  "protocol_sha256": "8a8b817b1c7a5f9f78e6c95ae1db96b22d1e5649d820b645bb1abf7a5c4cfa48",
+  "source_sha256": "738c44ad00ce4f858192ccf40a90675394d2c07a11c3d99677376d2cdee4b799",
+  "controls_sha256": "b546494289ee260c5b340047c0804a78bcb57075f2364bbb8a6d020da6d3a097",
+  "supervisor_sha256": "1dc4204708f86bc1ff1b6c5791499479257a1127881165b5702b53397bd40a9f",
+  "full_original_source_bytes_read": true,
+  "source_files": [
+    {
+      "path": "/home/qq/.local/share/hepta-research/wsp-cd3d-jensen-bounds-v2.py",
+      "bytes": 15890,
+      "sha256": "738c44ad00ce4f858192ccf40a90675394d2c07a11c3d99677376d2cdee4b799",
+      "version": "66306:46189866:15890:1795928839804884951:1795928839826275150"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/wsp-cd3d-jensen-controls-v2.py",
+      "bytes": 6345,
+      "sha256": "b546494289ee260c5b340047c0804a78bcb57075f2364bbb8a6d020da6d3a097",
+      "version": "66306:46189868:6345:1795928939483794341:1795928939484610353"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/wsp-cd3d-jensen-supervisor-v2.py",
+      "bytes": 7735,
+      "sha256": "1dc4204708f86bc1ff1b6c5791499479257a1127881165b5702b53397bd40a9f",
+      "version": "66306:46189870:7735:1795928994996029514:1795928994996857565"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/wsp-cd3d-jensen-protocol-v2.json",
+      "bytes": 5974,
+      "sha256": "8a8b817b1c7a5f9f78e6c95ae1db96b22d1e5649d820b645bb1abf7a5c4cfa48",
+      "version": "66306:46189872:5974:1795929037274359018:1795929037276095198"
+    }
+  ],
+  "authorized_scope": {
+    "controls_launches": 1,
+    "control_test_methods": 10,
+    "science_launches": 1,
+    "science_requires_controls_pass_same_source_protocol_review_interpreter": true,
+    "allowed_arrays": [
+      {
+        "key": "text",
+        "shape": [
+          72,
+          96
+        ],
+        "dtype": "<f4"
+      },
+      {
+        "key": "W0",
+        "shape": [
+          96,
+          256
+        ],
+        "dtype": "<f4"
+      }
+    ],
+    "scientific_work_exact": {
+      "basis_files_read": 3,
+      "basis_bytes_read": 6959773,
+      "array_decodes": 6,
+      "gallery_matrix_products": 3,
+      "class_bounds": 216,
+      "pair_witnesses": 7668,
+      "prefix_witnesses": 15336,
+      "exact_norm_upper_calls": 23004,
+      "exponential_intervals": 23004,
+      "taylor_interval_terms": 1472256,
+      "outward_interval_squarings": 115020,
+      "gallery_bytes_written": 442368
+    },
+    "forbidden_work": {
+      "label_array_decodes": 0,
+      "held_array_decodes": 0,
+      "model_forwards": 0,
+      "gradient_steps": 0,
+      "model_fits": 0,
+      "checkpoint_mutations": 0,
+      "svd_calls": 0,
+      "external_network_calls_in_child": 0
+    },
+    "budgets": {
+      "controls": {
+        "external_wall_seconds": 15,
+        "cpu_seconds": 10,
+        "address_space_bytes": 134217728,
+        "stdout_bytes": 1048576,
+        "stderr_bytes": 1048576
+      },
+      "science": {
+        "external_wall_seconds": 70,
+        "cpu_seconds": 60,
+        "child_alarm_seconds": 60,
+        "required_child_wall_seconds_max": 60,
+        "address_space_bytes": 268435456,
+        "stdout_bytes": 1048576,
+        "stderr_bytes": 1048576
+      }
+    },
+    "retries_after_failure_or_unknown": 0,
+    "required_launch_interpreter": "/home/qq/.venvs/rocm10/bin/python",
+    "no_production_effects": true
+  },
+  "review_findings": [
+    "The exact dyadic norm ceiling and its integer witness preserve conservative direction.",
+    "Alternating Taylor odd/even bounds and term-wise floor/ceil signs are correct on x/32 in [0,1]; all five squarings use outward rounding.",
+    "Independent Fraction reference uses different range reduction64 and orders119/120; controls cover endpoints, non-dyadic x=1/3, zero/perfect-square/tiny rational norms, exact dyadics, malformed input refusal, display rounding, identical/opposite/cancelling galleries and complete finite work counts.",
+    "Every prefix denominator is a simultaneous lower bound for all unit-ball queries. Taking the maximum over all predeclared prefixes plus the pairwise baseline retains validity.",
+    "Probability Fraction is authoritative; its binary64 display is checked to round upward. NLL lower expression remains symbolic exact ln(den/Q).",
+    "The theorem concerns exactly the newly saved binary64 gallery as ideal real values; it does not assert the original encoder normalizer is exactly reproduced in real arithmetic.",
+    "The supervisor hashes every source and actual interpreter; science requires the same completed controls identity and exact source/protocol/review identity.",
+    "Exclusive output directory and claim precede Popen. Child group ownership, CPU/address-space/file-size limits, wall timeout, kill/reap and post-exit result gates bound this one authorized run.",
+    "The operator must launch the supervisor using the exact interpreter path declared in the protocol. This review does not authorize an alternate interpreter.",
+    "Source and protocol review establishes eligibility to execute the bounded experiment, not successful controls, successful scientific output, learned capability or global optimality."
+  ],
+  "limitations": [
+    "Ideal real logit layer only, saved F64 gallery and ||u||<=1",
+    "No certificate for actual FP32 rounding, arbitrary gallery edits or shared-W reachability",
+    "No label-specific accuracy, attainable optimum, external efficacy or global NDU claim",
+    "Original free-C experiment changes gallery and is outside this certificate",
+    "New raw gallery differs from the checkpoint's uncomputed exact real normalization; identity is saved bytes"
+  ],
+  "numerical_controls_observed": 0,
+  "scientific_runs_observed": 0,
+  "model_forwards_executed_by_reviewer": 0,
+  "gradient_steps_executed_by_reviewer": 0,
+  "source_review_detail": {
+    "host": "rog",
+    "path": "/home/qian-qi/.local/state/hepta-wsp-avtext-cd3d-20261128/JENSEN_V2_NEURON_INDEPENDENT_SOURCE_REVIEW.json",
+    "bytes": 20746,
+    "sha256": "7570bde9b9c369bb5f7cc5b086dc8f8c163bdf95ab851591e3eaa3edbcdf8b29"
+  }
+}

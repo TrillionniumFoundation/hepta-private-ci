@@ -1,0 +1,188 @@
+{
+  "schema": "hepta.ndu.conditional_compilation_proposal.v1",
+  "status": "SOURCE_AND_MATHEMATICAL_PROPOSAL_NOT_EXECUTED",
+  "authoring_date_utc": "2026-11-29",
+  "source_repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "b3fdc981568ab9ce122d2fb569372651e0b4b314",
+  "source_bindings": [
+    {
+      "role": "canonical_ndu_specification",
+      "git_blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+      "sha256": "199c18d5cbee45434128b0511e4f5a1de103a85e39d1ada44849f920621d9c17",
+      "bytes": 32126,
+      "requirements": [
+        "Selected filtration must support representation; otherwise an orthogonal martingale or separately qualified model is required.",
+        "Centered cross moments satisfy Z Sigma=B, not B/dt unless Sigma=dt I.",
+        "Singular covariance is unsupported in the pilot; pseudoinverse requires a new profile.",
+        "U and Z are not parameter gradients.",
+        "Local covariance regression and finite residual tests do not imply global FBSDE well-posedness or external efficacy."
+      ]
+    },
+    {
+      "role": "conditional_moment_source",
+      "path": "experiments/ndu_tree_fbsde_gates/conditional_moments.py",
+      "git_blob": "880309f6fca0965304975006b02504e695b1b8bd",
+      "sha256": "927b98f62b3d1729ec24f624b506d170939962da29f46458e6b74241a2b43f46",
+      "bytes": 3424
+    },
+    {
+      "role": "existing_seven_tests",
+      "path": "experiments/ndu_tree_fbsde_gates/test_conditional_moments.py",
+      "git_blob": "ebc2d0e1babee926d37ded9ef5058d5c807a1c25",
+      "sha256": "69788923d0d4470eb385a9013812b56e65d636d6f0dd21e592fc227908f7045a",
+      "bytes": 2610,
+      "rerun": false,
+      "already_covers": "full-rank two-Bernoulli driver covariance with nonzero product-utility martingale residual"
+    },
+    {
+      "role": "strict_rational_parser",
+      "path": "experiments/ndu_tree_fbsde_gates/stitch_audit.py",
+      "git_blob": "c9ccca486628836119cb04847956dfc2d2fd0c3b",
+      "sha256": "ffb5b9dcb2472a2b931e22a3049cbb2712f246566323bc14220e62c9bd5eaa2d",
+      "bytes": 5295
+    }
+  ],
+  "domain": {
+    "public_history": "One fixed public F_t atom at a time; probabilities are its registered conditional law.",
+    "finite_support": "n=2..32, each p_i>0, sum p_i=1 exactly; no empirical fitted distribution is silently substituted.",
+    "current_driver_dimension": "d=1..4, inherited from the existing exact conditional-moment pilot.",
+    "utility_dimension": "k=1..8, separate registered targets; target semantics cannot change to obtain a pass.",
+    "numeric_profile": "Canonical exact integer/rational inputs, at most 80 bits per numerator/denominator. Float inputs reject. Intermediate arithmetic is separately capped.",
+    "next_public_observation": "A declared partition c(i) of the conditional atoms, labels canonical and all cells positive probability. It is a modeled filtration, not proof that a production observer implements it.",
+    "predictability": "Z_t and chosen coefficients depend only on the fixed public history. Delta M_(t+1) is realized at the next observation and is not fed into the decision at t."
+  },
+  "definitions": {
+    "P": "diag(p_1,...,p_n)",
+    "D": "n by d matrix of centered driver increments: D=M-1(p^T M).",
+    "Uc": "n by k matrix of centered target next utilities: Uc=U-1(p^T U).",
+    "H0": "{v in R^n : p^T v=0}, dimension n-1.",
+    "O0": "Centered vectors constant inside every declared next-observation cell; dimension m-1 for m positive-probability cells.",
+    "Sigma": "D^T P D",
+    "B": "D^T P Uc (transpose of the row-Z convention in the canonical spec).",
+    "Z": "d by k, solves Sigma Z=B; each target's d coefficients are a column.",
+    "R": "Uc-D Z for nonsingular Sigma."
+  },
+  "theorems": [
+    {
+      "id": "T1_IDENTIFIABILITY",
+      "claim": "rank(Sigma)=rank(D). Sigma invertible only identifies coefficients within the existing driver span.",
+      "proof": "For any a, a^T Sigma a=sum_i p_i (D_i a)^2. Since every p_i is positive, this is zero iff Da=0, so the null spaces and ranks coincide."
+    },
+    {
+      "id": "T2_TARGET_COMPILABILITY",
+      "claim": "At fixed D and law, a target is exactly representable iff rank([D,Uc])=rank(D). With nonsingular Sigma this is equivalent to R=0 atom by atom.",
+      "proof": "The rank condition is exactly Uc in col(D). The normal equations give the P-orthogonal projection onto col(D); if Uc is in that span its residual vanishes, and if R vanishes the displayed coefficients give a representation."
+    },
+    {
+      "id": "T3_UNIVERSAL_ATOMIC_COMPLETENESS",
+      "claim": "Every centered function on the n atoms is representable iff rank(D)=n-1.",
+      "proof": "col(D) is contained in H0; equality holds exactly when the dimensions match. Full column rank d<n-1 is insufficient."
+    },
+    {
+      "id": "T4_MINIMUM_TARGET_EXTENSION",
+      "claim": "For k fixed targets the minimum number of unconstrained additional driver coordinates is rank([D,Uc])-rank(D). With full-rank current D it equals rank(R).",
+      "proof": "Any augmented span must contain col(D)+col(Uc), giving the dimension lower bound. A basis of the quotient, or independent columns of R, attains it. This statement by itself does not establish observability, runtime profile compatibility, a legal producer, or checkpoint paths."
+    },
+    {
+      "id": "T5_OBSERVABLE_COMPLETENESS",
+      "claim": "For declared next observations with m cells, legal centered drivers and representable next-observable targets lie in O0. All next-observable targets are representable iff rank(D)=m-1. Universal atomic completeness is possible under this filtration only if m=n.",
+      "proof": "Cell-constant functions form an m-dimensional space. The positive-probability centering constraint removes exactly one dimension. Any driver measurable with respect to that observation partition is cell-constant."
+    },
+    {
+      "id": "T6_HIDDEN_TARGET_OBSTRUCTION",
+      "claim": "If a required target differs within any observation cell, no extension using only this next observation can represent it exactly.",
+      "proof": "Every linear combination of admissible driver columns and a history-measurable intercept is cell-constant. More precisely U-E[U|next observation] is orthogonal under P to every observable function. Replacing U by its conditional projection is a target/model change, not a weight repair."
+    },
+    {
+      "id": "T7_NO_IMPROVEMENT_FROM_FIXED_Z_WHEN_RESIDUAL_NONZERO",
+      "claim": "When R is nonzero, changing only the Z coefficients at fixed D and law cannot remove it; the normal-equation solution already minimizes weighted squared error.",
+      "proof": "For any coefficient change A, ||Uc-D(Z+A)||_P^2=||R||_P^2+||DA||_P^2 because D^T P R=0."
+    },
+    {
+      "id": "T8_SHARED_HEAD_SEPARATE",
+      "claim": "Per-history representability does not imply an implementable shared head or an admissible weight edit.",
+      "proof": "A frozen affine head across histories additionally needs Phi W=Z_required, and a protected edit additionally needs Phi_keep Delta W=0. These combined constraints can be inconsistent even when each row has a valid Z. Actual feature availability, tensor dimensions and layout, precision, nonlinear output maps, and source/observer contracts must independently match."
+    }
+  ],
+  "gates": [
+    {
+      "order": 1,
+      "id": "SOURCE_LAW_AND_FILTRATION",
+      "pass": "Registered immutable objective, law, observer, public-history identity, next-observation partition, time/utility units and numeric profile are externally verified.",
+      "deny": "UNAVAILABLE_SOURCE_OR_FILTRATION_BINDING"
+    },
+    {
+      "order": 2,
+      "id": "EXACT_FINITE_PROFILE",
+      "pass": "Full positive normalized support, n/d/k bounds, canonical rationals; current drivers are next-observable and centered.",
+      "deny": "DENY_PROFILE_OR_NONADAPTED_DRIVER"
+    },
+    {
+      "order": 3,
+      "id": "TARGET_MEASURABILITY",
+      "pass": "Every required target is a function of the declared next observation.",
+      "deny": "REQUIRES_DIFFERENT_FILTRATION_OR_TARGET; no silent target projection"
+    },
+    {
+      "order": 4,
+      "id": "CURRENT_COEFFICIENT_IDENTIFIABILITY",
+      "pass": "rank(D)=d; no floating pseudoinverse used.",
+      "deny": "DENY_SINGULAR_CURRENT_PROFILE even if some target lies in col(D)"
+    },
+    {
+      "order": 5,
+      "id": "REPRESENTATION",
+      "pass": "R=0 for every atom and target, not merely Sigma Z-B=0.",
+      "deny": "REQUIRES_DECLARED_OBSERVABLE_DRIVER_EXTENSION or REQUIRES_NEW_DIMENSION_PROFILE"
+    },
+    {
+      "order": 6,
+      "id": "SHARED_HEAD_AND_RETENTION",
+      "pass": "Actual frozen features/tensors produce the required coefficients; joint affine edit/protected constraints solved and independently rechecked.",
+      "deny": "UNAVAILABLE_ACTUAL_TENSOR_BINDING or PROVED_INFEASIBLE_AFFINE_EDIT"
+    },
+    {
+      "order": 7,
+      "id": "PRECISION_AND_EXECUTION",
+      "pass": "Numeric conversion, original model execution, immutable source/artifact/route bindings, budget and exact rollback independently qualified.",
+      "deny": "UNAVAILABLE_RUNTIME_QUALIFICATION"
+    },
+    {
+      "order": 8,
+      "id": "EXTERNAL_EFFICACY",
+      "pass": "Predeclared future external objective and protected subgroups improve under a comparable resource accounting and sealed selection protocol.",
+      "deny": "NO_EFFICACY_CLAIM"
+    }
+  ],
+  "extension_contract": {
+    "admissible": "New coordinates must be next-observation-measurable centered functions, with a source-law producer defined and frozen before independent evaluation. Z remains predictable at the current public history.",
+    "source_of_basis": "Independent columns of the exact residual matrix are only a mathematical spanning certificate. If that residual was estimated from labels or requires a label lookup at inference, it is not an admitted runtime driver.",
+    "dimension": "d+rank(R)>4 is a different profile and refuses the current pilot. No bound is silently widened.",
+    "hidden_information": "A broader filtration or separate orthogonal martingale term requires a separately qualified model and admissible observations; it does not manufacture hidden state.",
+    "architecture": "The analyzer proposes no actual Belief, First-Passage/Reset, Call/Put, Continuation Q, or NDU tensor edit. Graph extension, target revision and coefficient-only edit remain different dispositions."
+  },
+  "planned_new_controls": [
+    "One target represented with rank(D)<n-1, proving targeted and universal flags differ.",
+    "Several observable targets require exactly one residual driver dimension.",
+    "A target varies inside one observation cell: refusal with a concrete indistinguishability witness.",
+    "An existing driver varies inside one observation cell: nonadapted-driver refusal.",
+    "A necessary extension exceeds the existing d<=4 profile: refusal rather than automatic expansion.",
+    "Singular current drivers: retain pilot refusal without silently selecting a pseudoinverse.",
+    "Exact numeric and schema boundary refusal; no rerun of the existing seven P4 tests."
+  ],
+  "execution": {
+    "new_model_forwards": 0,
+    "new_training_steps": 0,
+    "new_checkpoint_mutations": 0,
+    "new_scientific_runs": 0,
+    "status": "NOT_EXECUTED",
+    "reason": "Local execution environment became unavailable; this artifact is a source-bound proposal, not a numerical result.",
+    "prospective_budget": "A separate sealed small exact-rational source-control protocol and peer source review are required before first execution. No production/quality/model launch is authorized by this document."
+  },
+  "limitations": [
+    "No actual editable Belief/CallPut/Q/NDU tensor identities have been located by this work.",
+    "No finite-node theorem provides global FBSDE existence, uniqueness or NDU optimum.",
+    "No unknown provider submission is retried; existing unknown quality costs remain unknown.",
+    "Old V7 appendix and original nineteen-file manifest bytes remain unchanged."
+  ]
+}
