@@ -1,0 +1,92 @@
+{
+ "schema": "hepta-actual-old-gen-fixed-b-envelope-protocol-v1",
+ "status_at_creation": "NO_ACTUAL_ENVELOPE_EXECUTION",
+ "core_source_commit": "d6d646075a458bcb0b4ad2590ecf6e736980812e",
+ "core_protocol_sha256": "248b99b41727043655d25c7e02132b73e2c0fe0f707b088338f04bcc9dea988e",
+ "source_sha256": {
+  "run_actual_envelope.py": "3bd77d66d3ef3d1458b1552266d1e9cf076d897d148f5d8a2b92bcbf33118a42",
+  "test_actual_envelope.py": "17dd6bcbd6374fd6c1531f69e9394c7cef1431c626fd1108a69c236fca40c021"
+ },
+ "loader_source_pins": [
+  {
+   "path": "study_io.py",
+   "sha256": "eaa27770f550a2e967563c8159289fb6daebd7053a7301230145c3309c66df56"
+  },
+  {
+   "path": "vendor/data_contract.py",
+   "sha256": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+  },
+  {
+   "path": "vendor/own_context.py",
+   "sha256": "0832db7699646a8ff7cf5daff4696972884a82f0ec89c2b29f8d5f435ca5d64a"
+  },
+  {
+   "path": "vendor/public_sampling.py",
+   "sha256": "ba9a39e0581bbbbae41c4bf4b30b4acd14553c932752afb385851905b4fc2de7"
+  },
+  {
+   "path": "vendor/value_graph.py",
+   "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+  }
+ ],
+ "original_protocol_sha256": "adca7eed0c7dc63a5d884fc44f8e8431d7dae56eb44d0566d522eb8dae405d10",
+ "bank_result_sha256": "61c3fb66b334f468db1176038114487e254ba9858d764db02973facdd9fbc5d2",
+ "bank_protocol_sha256": "a3ce521715d9bfc5206b1c899fc5c0ab6c4ce143768869998a54a59eaf6093ea",
+ "bank_implementation_sha256": "614ccb66f91e3247da98ff6ea0db066e405f1d42332540a8ecb4a93c201287a8",
+ "v3_result_sha256": "d47348999931300019702e8b34a5bc6761fb7c23591298ae3086439dfdd45668",
+ "v3_protocol_sha256": "584960cf77357bd68b323be9c7e227345caf1e349840514c0583968f87b56030",
+ "fits": [
+  11,
+  23,
+  37,
+  53,
+  71
+ ],
+ "worlds_per_fit": 32,
+ "score_archives_sha256": {
+  "11": "1f5924d35801b2771b297f9d5492fe8ae31cf9c1c1a7d9f18cc64617cbc06174",
+  "23": "fee9cc290c0ef915e8a1532b67c327d09aed77830e46f43d3c8062924fefb270",
+  "37": "bd6ad5ea1384750b336457d7a3e080d41981096a86aaf757d631dc098b33dad1",
+  "53": "9ba04758750ae9022eaa2534c72233983d585591856b3c6d2724efa8cbd4fa10",
+  "71": "dfd334ec0b493326c36b71f0bd689969348552e05a0efab9bd09194158a06820"
+ },
+ "v3_action_archives_sha256": {
+  "11": "f50b94fa84e720dbc180685e7160c6a8491920693483aa466f8db84a68b26ab6",
+  "23": "3c739b906450a7b51df754c83869b69fb69e11a34bf6fdb9780ed105f7d4c204",
+  "37": "29a0d4821d4732ecb6b75f60f10fd2a79d4fa464df6c07faab04bad3f0131719",
+  "53": "a496bc3aaf0af546ab5c73a6eec3b492948d137e448bf7e8026d22310061af27",
+  "71": "d35b1f44d3775e2275fad8684c3f6b1316e0e3438bd3f6e765553e7cdd4c05bc"
+ },
+ "total_cooperative_cpu_seconds": 120,
+ "outer_cpu_soft_seconds": 125,
+ "outer_cpu_hard_seconds": 130,
+ "outer_wall_seconds": 180,
+ "address_space_bytes": 1073741824,
+ "single_thread_env": [
+  "OPENBLAS_NUM_THREADS",
+  "OMP_NUM_THREADS",
+  "MKL_NUM_THREADS",
+  "NUMEXPR_NUM_THREADS"
+ ],
+ "procedure": "Authenticate complete original Bank83 and V3 RESULT bytes. Match each score seal to original source_reconstruction, parent/hidden/graph identities and prior score archive hashes. Re-read original and V3 model solely for B49/protected-field/exact-ball checks. Replay argmax of cached original scores to original bound actions. Run unchanged exact envelope on all160 original graphs and original V3 actions.",
+ "budgeted_work": {
+  "old_models_read": 5,
+  "v3_models_read": 5,
+  "exact_radius_checks": 5,
+  "cached_old_action_argmax_passes": 160,
+  "exact_policy_DP_passes": 320,
+  "exact_optimal_DP_passes": 320,
+  "exact_occupancy_passes": 640,
+  "model_forwards": 0,
+  "hidden_forwards": 0,
+  "gradients": 0,
+  "new_heads": 0,
+  "new_worlds": 0
+ },
+ "failure_policy": "Create-only owned output. Preserve every completed world and parent failure; no retry, no dropped world, no partial whole-study aggregate. All budgets and source/action/score selections fixed before execution.",
+ "statistics": "Exact per-world dyadic bounds and exact means; presented min/max/median/p90 are deterministic summaries of these old GEN graphs, with no confidence or generalization claim. V3 signed change retained even if worse.",
+ "scope": "UB relaxes shared147-coordinate and ball constraints while keeping actual fixed terminal score ranking. Uall−UB isolates the loss from that frozen ranking in the statewise relaxation; UB−J(V3) is an upper gap, not proof of reachable improvement. Future compilation is separate.",
+ "new_entropy": 0,
+ "fresh_confirmation_changes": 0,
+ "production_promotions": 0
+}
