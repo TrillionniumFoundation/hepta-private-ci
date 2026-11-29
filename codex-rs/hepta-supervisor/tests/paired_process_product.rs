@@ -4,6 +4,7 @@ use std::io::BufRead;
 use std::io::BufReader;
 use std::io::Write;
 use std::os::unix::net::UnixListener;
+use std::os::unix::net::UnixStream;
 use std::path::Path;
 use std::path::PathBuf;
 use std::sync::Mutex;
@@ -597,9 +598,7 @@ fn run_agent_child() -> Result<()> {
             current_generation: lifecycle.generation,
             payload,
         };
-        let mut stream = reader.into_inner();
-        serde_json::to_writer(&mut stream, &response)?;
-        stream.write_all(b"\n")?;
+        write_fixture_response(reader.into_inner(), &response)?;
     }
     Ok(())
 }
@@ -668,10 +667,39 @@ fn run_matrix_child() -> Result<()> {
                 fenced: false,
             }),
         };
-        let mut stream = reader.into_inner();
-        serde_json::to_writer(&mut stream, &response)?;
-        stream.write_all(b"\n")?;
+        write_fixture_response(reader.into_inner(), &response)?;
     }
+    Ok(())
+}
+
+fn write_fixture_response(mut stream: UnixStream, response: &impl serde::Serialize) -> Result<()> {
+    let mut payload = serde_json::to_vec(response)?;
+    payload.push(b'\n');
+    // A probe may time out and close its stream while the fixture is
+    // replying. Only that connection is gone, not the listening child.
+    if let Err(error) = stream.write_all(&payload)
+        && !matches!(
+            error.kind(),
+            std::io::ErrorKind::BrokenPipe | std::io::ErrorKind::ConnectionReset
+        )
+    {
+        return Err(error.into());
+    }
+    Ok(())
+}
+
+#[test]
+fn paired_fixture_survives_a_closed_probe() -> Result<()> {
+    let response = serde_json::json!({"ready": true});
+    let (stream, client) = UnixStream::pair()?;
+    drop(client);
+    write_fixture_response(stream, &response)?;
+
+    let (stream, client) = UnixStream::pair()?;
+    write_fixture_response(stream, &response)?;
+    let mut reply = String::new();
+    BufReader::new(client).read_line(&mut reply)?;
+    assert_eq!(reply, "{\"ready\":true}\n");
     Ok(())
 }
 
