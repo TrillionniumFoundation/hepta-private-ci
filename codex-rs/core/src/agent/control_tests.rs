@@ -2194,7 +2194,8 @@ async fn spawn_agent_full_fork_legacy_compaction_rebuilds_child_instructions_onc
             Some("Parent developer instructions."),
         ),
     ] {
-        let harness = AgentControlHarness::new().await;
+        let model = start_mock_server().await;
+        let harness = AgentControlHarness::new_with_mock_model(&model).await;
         let mut parent_config = harness.config.clone();
         let _ = parent_config.features.enable(Feature::MultiAgentV2);
         parent_config.developer_instructions = parent_developer_instructions.map(str::to_string);
@@ -2329,14 +2330,16 @@ async fn spawn_agent_full_fork_legacy_compaction_rebuilds_child_instructions_onc
             .get_thread(child_thread_id)
             .await
             .expect("child thread should be registered");
-        while child_thread
-            .session
-            .reference_context_item()
-            .await
-            .is_none()
-        {
-            tokio::task::yield_now().await;
-        }
+        // The first turn sets its reference context before recording input.
+        wait_for_recorded_user_message(&child_thread, "child task").await;
+        assert!(
+            child_thread
+                .session
+                .reference_context_item()
+                .await
+                .is_some(),
+            "{case}: the child must have rebuilt its reference context"
+        );
         let history = child_thread.session.clone_history().await;
         let mut instruction_count = 0;
         let mut managed_instructions = Vec::new();

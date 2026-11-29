@@ -1,3 +1,4 @@
+use anyhow::Context;
 use anyhow::Result;
 use codex_extension_api::ExtensionMetrics;
 use codex_http_client::HttpClientFactory;
@@ -688,6 +689,9 @@ async fn sampler_grows_its_pool_for_overlapping_requests() -> Result<()> {
 async fn sampler_replaces_scored_drains_before_unfinished_classifications() -> Result<()> {
     skip_if_no_network!(Ok(()));
 
+    // This fixture fills the entire pool of real loopback WebSockets. Hosted
+    // runners can take several seconds to schedule a connection replacement.
+    let fixture_deadline = Duration::from_secs(20);
     let incomplete_response = WebSocketConnectionConfig {
         requests: vec![vec![ev_output_text_delta("low")]],
         response_headers: Vec::new(),
@@ -731,49 +735,58 @@ async fn sampler_replaces_scored_drains_before_unfinished_classifications() -> R
     let oldest_sampler = Arc::clone(&sampler);
     let oldest = tokio::spawn(async move { oldest_sampler.sample(sample_request("oldest")).await });
     tokio::time::timeout(
-        Duration::from_secs(2),
+        fixture_deadline,
         servers[1].wait_for_request(/*connection_index*/ 0, /*request_index*/ 0),
     )
-    .await?;
+    .await
+    .context("waiting for the oldest unfinished classification to start")?;
 
     let scored_sampler = Arc::clone(&sampler);
     let scored_request =
         tokio::spawn(async move { scored_sampler.sample(sample_request("scored")).await });
     tokio::time::timeout(
-        Duration::from_secs(2),
+        fixture_deadline,
         servers[0].wait_for_request(/*connection_index*/ 0, /*request_index*/ 0),
     )
-    .await?;
+    .await
+    .context("waiting for the scored classification to start")?;
 
     for index in 0..MAX_WEBSOCKET_CONNECTIONS - 2 {
         assert_eq!(
-            sampler
-                .sample(sample_request(&format!("turn-{index}")))
-                .await?,
+            tokio::time::timeout(
+                fixture_deadline,
+                sampler.sample(sample_request(&format!("turn-{index}"))),
+            )
+            .await
+            .with_context(|| format!("filling classifier pool slot {index}"))??,
             "low"
         );
     }
 
     assert_eq!(
         tokio::time::timeout(
-            Duration::from_secs(2),
+            fixture_deadline,
             sampler.sample(sample_request("replace-oldest")),
         )
-        .await??,
+        .await
+        .context("waiting for the first replacement to return its score")??,
         "low"
     );
     assert_eq!(
-        tokio::time::timeout(Duration::from_secs(2), scored_request).await???,
+        tokio::time::timeout(fixture_deadline, scored_request)
+            .await
+            .context("waiting for the original scored classification to return")???,
         "low"
     );
     assert!(!oldest.is_finished());
 
     assert_eq!(
         tokio::time::timeout(
-            Duration::from_secs(2),
+            fixture_deadline,
             sampler.sample(sample_request("replace-oldest-drain")),
         )
-        .await??,
+        .await
+        .context("waiting for the replacement of the scored drain")??,
         "high"
     );
 
