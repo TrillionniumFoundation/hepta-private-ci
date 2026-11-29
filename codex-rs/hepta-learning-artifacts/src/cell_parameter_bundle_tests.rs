@@ -2,6 +2,7 @@ use super::*;
 use crate::CellParameterBundleOwnerV1;
 
 use codex_hepta_types::Generation;
+use pretty_assertions::assert_eq;
 
 fn id(value: &str) -> StableId {
     StableId::new(value).expect("valid stable id")
@@ -318,4 +319,107 @@ fn rollback_is_a_new_generation_and_conflicts_fail_closed() {
         receipt.bundle_id
     );
     assert_eq!(first_receipt.sequence, 1);
+}
+
+#[test]
+fn rollback_request_replay_survives_lost_acknowledgement_and_later_successor() {
+    let first = genesis();
+    let second = successor(&first);
+    let mut owner = CellParameterBundleOwnerV1::new(first.identity.scope_digest).expect("owner");
+    owner.append(Digest32::ZERO, first.clone()).expect("first");
+    owner
+        .append(owner.head_digest(), second.clone())
+        .expect("second");
+    let expected_head = owner.head_digest();
+    let operation = id("operation:rollback:first");
+    let receipt = owner
+        .rollback_to_old_bundle(expected_head, &first.bundle_id, operation.clone())
+        .expect("rollback");
+    let expected_replay = CellParameterBundleReceiptV1 {
+        disposition: CellParameterBundleAppendDispositionV1::IdempotentReplay,
+        ..receipt
+    };
+    assert_eq!(
+        owner.rollback_to_old_bundle(expected_head, &first.bundle_id, operation.clone()),
+        Ok(expected_replay.clone())
+    );
+    assert_eq!(
+        owner.replay_receipt(&expected_replay),
+        Ok(expected_replay.clone())
+    );
+    owner
+        .rollback_to_old_bundle(
+            owner.head_digest(),
+            &second.bundle_id,
+            id("operation:rollback:second"),
+        )
+        .expect("later rollback");
+    let head_before = owner.head_digest();
+    let records_before = owner.records().to_vec();
+    assert_eq!(
+        owner.rollback_to_old_bundle(expected_head, &first.bundle_id, operation.clone()),
+        Ok(expected_replay)
+    );
+    assert!(matches!(
+        owner.rollback_to_old_bundle(expected_head, &second.bundle_id, operation.clone()),
+        Err(CellParameterBundleErrorV1::IdentityConflict(_))
+    ));
+    assert!(matches!(
+        owner.rollback_to_old_bundle(head_before, &first.bundle_id, operation),
+        Err(CellParameterBundleErrorV1::IdentityConflict(_))
+    ));
+    assert_eq!(
+        (owner.head_digest(), owner.records()),
+        (head_before, records_before.as_slice())
+    );
+}
+
+#[test]
+fn rollback_cannot_claim_restoration_while_replacing_components_or_state() {
+    let first = genesis();
+    let second = successor(&first);
+    let mut owner = CellParameterBundleOwnerV1::new(first.identity.scope_digest).expect("owner");
+    owner.append(Digest32::ZERO, first.clone()).expect("first");
+    owner.append(owner.head_digest(), second).expect("second");
+    let mut reference = owner.clone();
+    reference
+        .rollback_to_old_bundle(
+            owner.head_digest(),
+            &first.bundle_id,
+            id("operation:rollback"),
+        )
+        .expect("reference rollback");
+    let restored = reference.current().expect("restored bundle");
+    let mutations: [fn(&mut CellParameterBundleV1); 6] = [
+        |bundle| {
+            bundle.head = component("unqualified-head", CellComponentModeV1::Reinitialized, None)
+        },
+        |bundle| bundle.head.artifact.compatibility_digest = digest("different-compatibility"),
+        |bundle| bundle.adapter.component_id = id("different-adapter"),
+        |bundle| bundle.state_schema_digest = digest("different-state-schema"),
+        |bundle| bundle.optimizer_lineage_digest = digest("different-optimizer"),
+        |bundle| bundle.artifact_manifest.manifest_id = id("different-manifest"),
+    ];
+    for (change, mutate) in mutations.into_iter().enumerate() {
+        let mut forged = restored.clone();
+        mutate(&mut forged);
+        forged.artifact_manifest.entries = vec![
+            forged.shared_base.clone(),
+            forged.adapter.artifact.clone(),
+            forged.head.artifact.clone(),
+        ];
+        forged
+            .seal()
+            .expect("internally consistent forged rollback");
+        let mut attempt = owner.clone();
+        assert_eq!(
+            attempt.append(owner.head_digest(), forged),
+            Err(CellParameterBundleErrorV1::RollbackConflict),
+            "changed rollback field {change} must be rejected"
+        );
+        assert_eq!(
+            (attempt.head_digest(), attempt.records()),
+            (owner.head_digest(), owner.records())
+        );
+    }
 }
