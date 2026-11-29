@@ -1,0 +1,41 @@
+name: WSP single-leaf inverse event controls
+on:
+  push:
+    branches: [research/wsp-renewal-single-leaf-pure-extension-20261129]
+permissions:
+  contents: read
+jobs:
+  leaf-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check numpy==2.3.5
+      - name: Pin the unchanged bias core and run ten manufactured controls
+        env:
+          PYTHONDONTWRITEBYTECODE: 1
+          PYTHONPATH: qualification/wsp_renewal_single_leaf_20261129:qualification/wsp_renewal_single_bias_20261129:qualification/wsp_renewal_exact_certificate_20261129
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          python -B - <<'PY'
+          import ast,hashlib,json,pathlib
+          root=pathlib.Path("qualification/wsp_renewal_single_leaf_20261129")
+          p=json.loads((root/"PURE_PROTOCOL.json").read_text())
+          assert p["status"]=="MANUFACTURED_CONTROLS_ONLY"
+          for name,expected in p["sources"].items():
+              raw=(root/name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==expected,name
+              ast.parse(raw,filename=name)
+          for name,expected in p["dependencies"].items():
+              assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==expected,name
+          print("SOURCE_PASS actual_checkpoints=0 actual_worlds=0")
+          PY
+          python -B -m unittest discover -s qualification/wsp_renewal_single_leaf_20261129 -p 'test_leaf_event.py' -v
+          git diff --check
+          git diff --exit-code
