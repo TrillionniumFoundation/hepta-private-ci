@@ -1,0 +1,66 @@
+{
+  "per_original_score_cli_without_weff_or_generator": {
+    "classification_contexts": 66,
+    "classification_jet_evaluations": 1318912,
+    "summary_body_contexts": 2
+  },
+  "two_original_cli_conditions": {
+    "classification_contexts": 132,
+    "classification_jet_evaluations": 2637824,
+    "body_classifier_batches_if_batch512": 5152
+  },
+  "optional_weff_per_condition": {
+    "contexts": 6,
+    "jets_per_context": 10000,
+    "classification_jet_evaluations": 60000,
+    "batches_if512": 120
+  },
+  "generator_auc_with_empty_reference_cache_and_candidate_only": {
+    "seeds": 3,
+    "classes_per_seed": 2,
+    "jets_per_class": 2048,
+    "reference_generator_quality_invocations": 3,
+    "candidate_generator_quality_invocations": 3,
+    "generate_like_contexts": 12,
+    "generate_calls_at_batch128": 192,
+    "grid_points_per_generate": 128,
+    "method": "midpoint",
+    "auxiliary_HistGradientBoostingClassifier_fits": 12,
+    "max_iter_each": 200,
+    "neural_ODE_function_evaluations": "MUST_METER; standard midpoint would use 2*(128-1) per batch, but installed torchdiffeq exact source/wheel not yet pinned"
+  },
+  "generator_update_cli_two_conditions": {
+    "times": [
+      0.05,
+      0.2,
+      0.5
+    ],
+    "classes": [
+      9,
+      2
+    ],
+    "contexts_per_time_class": 6,
+    "contexts_total": 72,
+    "jets_per_class": 1500,
+    "generator_jet_evaluations": 108000,
+    "generator_body_batches_if256": 432
+  },
+  "subset_proposal_reusing_same_functions": {
+    "class_rows_each": 64,
+    "total": 640,
+    "per_condition_classification_contexts": 66,
+    "per_condition_classification_jet_evaluations": 42240,
+    "comment": "summary_drift default4096 becomes640 available rows; this is a subset experiment, not the complete original gate population"
+  },
+  "all_counts_status": "STATIC_SOURCE_DERIVATION_ONLY; actual attempts/completions/rows must be metered in execution",
+  "derivation": {
+    "score_loaded": "19 perturbed inputs plus clean = 20 original + 20 candidate contexts; summary_drift adds 2 contexts of at most 4096 rows.",
+    "rule_quantities": "7 reconstructed original target + 7 raw original + 2 original clean/P_removal + 8 candidate = 24 contexts.",
+    "full_jet_evaluations_per_condition": "64 * 20480 + 2 * 4096 = 1318912.",
+    "full_batches_two_conditions_at512": "2 * (64 * 40 + 2 * 8) = 5152.",
+    "subset_jet_evaluations_two_conditions": "2 * 66 * 640 = 84480; summary_drift uses all 640 available rows.",
+    "generator_update_contexts_two_conditions": "2 models * 3 fixed times * 2 classes * (original + label-swap + 4 perturbations) = 72.",
+    "generator_update_subset_jet_evaluations": "72 * 64 = 4608.",
+    "generator_auc_auxiliary_fits": "3 seeds * (original + edited) * 2 classes = 12 fits."
+  }
+}

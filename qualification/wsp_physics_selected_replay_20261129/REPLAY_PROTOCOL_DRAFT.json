@@ -1,0 +1,152 @@
+{
+  "schema": "hepta-wsp-physics-selected-replay-draft-v1",
+  "status": "DRAFT_INPUT_IDENTITIES_AND_RUNTIME_UNRESOLVED",
+  "created_utc": "2026-11-29T20:39:17Z",
+  "purpose": "Replay one already published small-model edit against its original checkpoint; separate full gate recalculation from bounded mechanism checks.",
+  "author_source": {
+    "repository": "rbonnetguerrini/WSP-mech-interp-for-model-editing-in-particle-physics",
+    "commit": "197604775ca7bc7b2474cf38025679bc38486c8d",
+    "paper": "https://arxiv.org/abs/2611.27079",
+    "data_record": "https://zenodo.org/records/24377675"
+  },
+  "conditions": [
+    {
+      "name": "ORIGINAL",
+      "edit": null
+    },
+    {
+      "name": "AUTHOR_SELECTED_SMALL_RUN2_LARGE_EDIT",
+      "edit": "edits/agents/target_informed/small/run2/edit_large.npz",
+      "bytes": 3114480,
+      "sha256": "bca55e239d99e3ee0be1273ad49a15c2511215da40c5cb863980904eb9fba7fa"
+    }
+  ],
+  "selection": "Both conditions fixed before any new model output; no selection among author runs, edit sizes, tolerances or seeds.",
+  "mode_full": {
+    "status": "NOT_ADMITTED_TO_CURRENT_SMALL_JOB",
+    "population": "Original 20480 test jets and original published perturbations.",
+    "classification_commands": [
+      "python scripts/evaluation/score_edit.py --size s --no-weff --out original.json",
+      "python scripts/evaluation/score_edit.py --size s --no-weff --generator --edit EDITS_DIR/agents/target_informed/small/run2/edit_large.npz --out selected.json"
+    ],
+    "generator_seeds": 3,
+    "result_directory": "New empty owned directory; original generator caches must be recomputed or separately authenticated, never trusted only by filename.",
+    "report_separately": [
+      "clean accuracy / per-class accuracy / NLL limits",
+      "physical limits using P_removal",
+      "physical response using original P",
+      "generator AUC change <= 0.030",
+      "author paper selection gate excluding generator",
+      "literal changed F32 entries / rank-based degrees of freedom / historical optional size budget"
+    ],
+    "generator_note": "The selected command computes the original generator reference and edited generator for each seed. This includes auxiliary HistGradientBoostingClassifier training and is not an entirely training-free evaluation.",
+    "wefficiency": "Omitted by --no-weff without changing clean/physical/generator gates; reproducing that additional paper metric requires two original HDF5 files and six extra classification contexts per condition.",
+    "can_answer": [
+      "Whether the fixed author patch reproduces the source's full original clean/physical and generator-AUC metrics on the complete published test population."
+    ],
+    "cannot_answer": [
+      "A new agent can independently rediscover the patch.",
+      "All future distributions or all other consumers retain their quality.",
+      "The patch improves Hepta checkpoints."
+    ]
+  },
+  "mode_mechanism": {
+    "status": "DRAFT_NO_RUNTIME_OR_DATA_STAGED",
+    "classification_population": {
+      "classes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "rows_per_class": 64,
+      "source_hdf5_rows": [
+        50000,
+        50064
+      ],
+      "published_test_row_selection": "For each class block of 2048 rows, take its first 64 in original class order.",
+      "total": 640
+    },
+    "classification_api": "Use original score_loaded plus rule_quantities on a separately named, authenticated subset; do not label the resulting gate pass as the original 20480-test-jet gate.",
+    "generator_population": {
+      "classes": [
+        9,
+        2
+      ],
+      "rows_per_class": 64,
+      "source_hdf5_rows": [
+        60000,
+        60064
+      ]
+    },
+    "generator_api": "Original generator_test.update logic with its fixed t=[0.05,0.2,0.5], fixed seeds and four perturbations plus label-swap reference; no sampling ODE and no auxiliary classifier fitting.",
+    "generator_contexts_two_conditions": 72,
+    "generator_jet_evaluations_two_conditions": 4608,
+    "classification_contexts_two_conditions": 132,
+    "classification_jet_evaluations_two_conditions": 84480,
+    "can_answer": [
+      "On these fixed paired original-data subsets, does the author patch reduce the specified soft-neutral response while retaining the measured clean and physical responses?",
+      "Does the frozen generator show the same fixed-time velocity-response mechanism on its separate original row interval?"
+    ],
+    "cannot_answer": [
+      "Complete original clean/per-class/NLL gate is reproduced on 20480 jets.",
+      "Generator real-versus-generated AUC gate passes.",
+      "The author experiment or 27 agent runs were replicated.",
+      "A new edit was discovered or Hepta improved.",
+      "Universal infrared safety or cross-task preservation."
+    ],
+    "no_replacement_or_downsizing": "If fixed input identities or runtime limits cannot be met, report blocked or failed; do not select a smaller/easier subset after results.",
+    "runtime_limits": null,
+    "input_manifest_sha256": null,
+    "admission": "Only after complete public input identity/size and an authorized transfer/materialization route fit the unchanged runtime contract. No file splitting or control-channel packing to evade limits."
+  },
+  "model_load": {
+    "adapter": "trained body + classifier_head + generator_head; EMA is a distinct model and excluded",
+    "externally_verify_original_checkpoint": true,
+    "reason": "core.load_adapter uses compute_checksum=False; adapter uses torch.load(weights_only=False), so externally authenticated official bytes are required before this loader.",
+    "partial_state": "Full replacement tensors for named entries; all missing entries retain pretrained values.",
+    "pre_and_post_checks": [
+      "Full checkpoint and edit bytes/SHA",
+      "Every replacement key/shape/dtype/finite check",
+      "Exact actual changed-word count",
+      "Unchanged generator parameter bytes, separately from shared-body functional effects",
+      "Restored original complete state after evaluation"
+    ]
+  },
+  "accounting": {
+    "status": "Static expected work; no actual model calls yet.",
+    "meter_required": [
+      "Attempted/completed adapter classifier forwards, body forwards and generator forwards",
+      "Rows per actual batch and ODE function evaluations",
+      "Auxiliary classifier fits/iterations and edit-size SVDs",
+      "Downloads/decompression/staging and original caches",
+      "Whole owned CPU, wall, GPU type and peak memory",
+      "Failures and any completed prefix"
+    ],
+    "zero_neural_backward_updates": true,
+    "zero_SAE_training": true,
+    "zero_agent_rediscovery": true,
+    "zero_new_patch_search": true
+  },
+  "blockers": [
+    "Zenodo response and transfer metadata still unknown after one confirmed readonly launch and connection failure.",
+    "Original checkpoint complete bytes/SHA unknown; a 3.3M-parameter estimate is not download size.",
+    "Published test-array payload 110592000 bytes per variant exceeds current 32 MiB single-file writing cap; legal complete input handling unresolved.",
+    "Current public source dependency environment differs from the already qualified Renewal CPU profile.",
+    "No predeclared actual small-job CPU/wall/GPU budget yet; source counts do not establish measured runtime."
+  ],
+  "actual_status": {
+    "new_model_downloads": 0,
+    "new_model_calls": 0,
+    "new_gradients": 0,
+    "new_candidate_edits": 0,
+    "new_cloud_allocations": 0,
+    "public_metadata_http_result": "UNKNOWN"
+  }
+}

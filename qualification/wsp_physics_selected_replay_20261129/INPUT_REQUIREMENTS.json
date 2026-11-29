@@ -1,0 +1,188 @@
+{
+  "schema": "hepta-wsp-physics-replay-input-requirements-v1",
+  "status": "SOURCE_DERIVED_REQUIREMENTS_NOT_A_DOWNLOAD_MANIFEST",
+  "objects": [
+    {
+      "role": "Original complete small checkpoint",
+      "name": "best_model_pretrain_s.pt",
+      "base_url": "https://portal.nersc.gov/cfs/m4567/checkpoints/",
+      "bytes": null,
+      "sha256": null,
+      "identity_source": "Author says full SHA is in Zenodo README; response still UNKNOWN.",
+      "used_by": [
+        "full gates",
+        "subset mechanism"
+      ]
+    },
+    {
+      "role": "Fixed author selected edit",
+      "name": "edits/agents/target_informed/small/run2/edit_large.npz",
+      "bytes": 3114480,
+      "sha256": "bca55e239d99e3ee0be1273ad49a15c2511215da40c5cb863980904eb9fba7fa",
+      "identity_source": "Pinned runs/target_informed/small/run2/run.json",
+      "binary_retrieved": false,
+      "used_by": [
+        "full gates",
+        "subset mechanism"
+      ]
+    },
+    {
+      "role": "Prepared test population",
+      "base": "jet_sets/test",
+      "required_names": [
+        "meta.json",
+        "labels.npy",
+        "clean.npy",
+        "split2.npy",
+        "split2.ok.npy",
+        "soft3e-3.npy",
+        "soft3e-3.ok.npy",
+        "soft1e-3.npy",
+        "soft1e-3.ok.npy",
+        "soft1e-4.npy",
+        "soft1e-4.ok.npy",
+        "soft7_1e-3.npy",
+        "soft7_1e-3.ok.npy",
+        "split3.npy",
+        "split3.ok.npy",
+        "split2c.npy",
+        "split2c.ok.npy",
+        "D.npy",
+        "D.ok.npy",
+        "J.npy",
+        "J.ok.npy",
+        "P.npy",
+        "P.ok.npy"
+      ],
+      "compressed_download_bytes": null,
+      "download_sha256": null,
+      "declared_jet_array_shape": [
+        20480,
+        150,
+        9
+      ],
+      "declared_jet_array_dtype": "float32",
+      "array_payload_bytes": 110592000,
+      "payload_scope": "Arithmetic from source shape; actual NPY file adds a header and no complete file size has been observed.",
+      "used_by": [
+        "full gates",
+        "source for fixed classification subset"
+      ]
+    },
+    {
+      "role": "Additional scoring perturbations",
+      "base": "jet_sets/test_ir",
+      "required_names": [
+        "meta.json",
+        "soft7_3e-3.npy",
+        "soft7_3e-3.ok.npy",
+        "soft7_1e-4.npy",
+        "soft7_1e-4.ok.npy",
+        "soft3e-4.npy",
+        "soft3e-4.ok.npy",
+        "soft7_3e-4.npy",
+        "soft7_3e-4.ok.npy",
+        "softpair_1e-3.npy",
+        "softpair_1e-3.ok.npy",
+        "soft1e-2.npy",
+        "soft1e-2.ok.npy",
+        "soft7_1e-2.npy",
+        "soft7_1e-2.ok.npy",
+        "soft2e-3.npy",
+        "soft2e-3.ok.npy",
+        "rmsoft.npy",
+        "rmsoft.ok.npy"
+      ],
+      "logical_links": [
+        "clean.npy -> ../test/clean.npy",
+        "labels.npy -> ../test/labels.npy",
+        "split2.npy -> ../test/split2.npy",
+        "split2.ok.npy -> ../test/split2.ok.npy",
+        "soft3e-3.npy -> ../test/soft3e-3.npy",
+        "soft3e-3.ok.npy -> ../test/soft3e-3.ok.npy",
+        "soft1e-3.npy -> ../test/soft1e-3.npy",
+        "soft1e-3.ok.npy -> ../test/soft1e-3.ok.npy",
+        "soft1e-4.npy -> ../test/soft1e-4.npy",
+        "soft1e-4.ok.npy -> ../test/soft1e-4.ok.npy",
+        "soft7_1e-3.npy -> ../test/soft7_1e-3.npy",
+        "soft7_1e-3.ok.npy -> ../test/soft7_1e-3.ok.npy",
+        "split3.npy -> ../test/split3.npy",
+        "split3.ok.npy -> ../test/split3.ok.npy",
+        "split2c.npy -> ../test/split2c.npy",
+        "split2c.ok.npy -> ../test/split2c.ok.npy",
+        "D.npy -> ../test/D.npy",
+        "D.ok.npy -> ../test/D.ok.npy",
+        "J.npy -> ../test/J.npy",
+        "J.ok.npy -> ../test/J.ok.npy",
+        "P.npy -> ../test/P.npy",
+        "P.ok.npy -> ../test/P.ok.npy"
+      ],
+      "compressed_download_bytes": null,
+      "download_sha256": null,
+      "used_by": [
+        "full classification gates",
+        "fixed classification subset"
+      ]
+    },
+    {
+      "role": "Optional original W-efficiency and generator velocity rows",
+      "names": [
+        "JetClass_5.h5",
+        "JetClass_32.h5"
+      ],
+      "base_url": "https://portal.nersc.gov/cfs/dasrepo/omnilearned/jetclass/val/",
+      "bytes": null,
+      "sha256": null,
+      "declared_rows": {
+        "wefficiency": [
+          60000,
+          70000
+        ],
+        "generator_update_full_default": [
+          60000,
+          61500
+        ],
+        "generator_update_subset": [
+          60000,
+          60064
+        ]
+      },
+      "used_by": [
+        "optional W efficiency",
+        "generator update mechanism"
+      ],
+      "not_needed_for_full_generator_auc": true
+    },
+    {
+      "role": "Frozen author comparison outputs",
+      "names": [
+        "runs/target_informed/small/run2/scores/edit_large.remaining_response.json",
+        "runs/target_informed/small/run2/scores/edit_large.remaining_error.json"
+      ],
+      "bytes": [
+        6293,
+        9318
+      ],
+      "sha256": [
+        "dcfb2491cab61f166b43b216f583825fe5a6d5ff9f9b1be73ec940a3d9eb34ab",
+        "a6352d2bfa3e8b9ad2ff010d0205a64b047a61a3ffff9aec0bda81db1f3a7a5b"
+      ],
+      "retrieved": true,
+      "role_limit": "Historical author outputs; not new model execution."
+    }
+  ],
+  "unnecessary_for_fixed_patch_replay": [
+    "SAE checkpoints or new SAE training",
+    "Agent transcripts or rediscovery",
+    "Medium and large checkpoints",
+    "New regression-head training",
+    "Raw JetClass-II data",
+    "Fine-tuning training set"
+  ],
+  "subset_input_identity": "A subset is not considered staged until exact original source identity and all selected row bytes are pinned. No imaginary small public file is assumed. No splitting of a large original file to evade a transport or file cap.",
+  "transfer_status": {
+    "zenodo_api_response": "UNKNOWN after one confirmed readonly launch and lost connection",
+    "nersc_directory_web_lookup": "NOT_ACCESSIBLE via web tool; this is not proof of unavailable files",
+    "whole_input_route_with_current_32MiB_file_cap": "UNRESOLVED"
+  }
+}
