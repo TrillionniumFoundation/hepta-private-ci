@@ -170,3 +170,51 @@ def summary(changes, original):
             float(np.mean(changes)) > original["mean_improvement_threshold"]
             and min(changes) >= -original["maximum_selection_world_loss"]),
         no_adoption=True)
+
+
+def pdi_breakdown(graph, old_report, old, report, candidate, work, budget):
+    groups = {}
+    total = 0.
+    for node, new in enumerate(candidate["actions"]):
+        if node % 128 == 0:
+            budget()
+        charge(work, "old_policy_pdi_rows")
+        previous, new = int(old["actions"][node]), int(new)
+        if new in TERMINAL:
+            q = float(graph["terminal"][node][new])
+        else:
+            q = 0.
+            for probability, after, fee in graph["edges"][node][new - 1]:
+                q += probability * (float(old["values"][after]) - fee)
+                charge(work, "old_policy_pdi_edges")
+        contribution = float(candidate["occupancy"][node]) * (q - float(old["values"][node]))
+        if previous == new:
+            group = "unchanged"
+        elif previous not in TERMINAL and new in TERMINAL:
+            group = "continue_to_terminal"
+        elif previous in TERMINAL and new not in TERMINAL:
+            group = "terminal_to_continue"
+        elif previous in (4, 5) and new in (4, 5):
+            group = "terminal_direction_flip"
+        elif previous in TERMINAL:
+            group = "terminal_other_change"
+        else:
+            group = "continue_to_continue"
+        row = groups.setdefault(group, dict(nodes=0, old_reached=0, candidate_reached=0,
+                                           occupied_advantage=0.))
+        row["nodes"] += 1
+        row["old_reached"] += int(old["occupancy"][node] > 0)
+        row["candidate_reached"] += int(candidate["occupancy"][node] > 0)
+        row["occupied_advantage"] += contribution
+        total += contribution
+    difference = report["utility"] - old_report["utility"]
+    tolerance = report["PDI_tolerance"] + old_report["PDI_tolerance"] + 8 * np.finfo(float).eps * (
+        1 + abs(difference) + abs(total))
+    if abs(difference - total) > tolerance:
+        raise ArithmeticError("candidate-occupancy old-policy PDI decomposition failed")
+    return dict(groups=groups, candidate_occupancy_advantage_sum=total,
+        delta_minus_sum=difference - total, propagated_original_tolerance=tolerance,
+        expense_delta=report["expected_expense"] - old_report["expected_expense"],
+        terminal_reward_delta=report["expected_terminal_reward"] - old_report["expected_terminal_reward"],
+        newly_reached_nodes=int(np.count_nonzero((old["occupancy"] == 0) & (candidate["occupancy"] > 0))),
+        fees_already_in_advantage=True)

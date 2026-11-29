@@ -115,6 +115,18 @@ class MechanismControls(unittest.TestCase):
         with self.assertRaises(ValueError):
             bm.exact_single(exact, task, [5, 5], [1, 4], 0, {}, lambda: None)
 
+    def test_old_policy_pdi_attributes_harm_to_terminal_to_continue(self):
+        task = graph()
+        variants = bm.interventions(scores(), np.array(task["posterior"]), np.asarray(task["masks"], bool))
+        old, bank = (evaluate(task, variants[name]) for name in bm.ARMS[:2])
+        work = {}
+        report = bm.pdi_breakdown(task, old[0], old[1], bank[0], bank[1], work, lambda: None)
+        self.assertAlmostEqual(report["groups"]["terminal_to_continue"]["occupied_advantage"], -1.7)
+        self.assertAlmostEqual(report["expense_delta"], 1.7)
+        self.assertEqual(report["newly_reached_nodes"], 1)
+        self.assertAlmostEqual(report["delta_minus_sum"], 0.)
+        self.assertEqual(work["old_policy_pdi_rows"], 2)
+
     def test_swap_rejects_changed_occupancy_or_nonantisymmetric_payoff(self):
         task = graph()
         variants = bm.interventions(scores(), np.array(task["posterior"]), np.asarray(task["masks"], bool))

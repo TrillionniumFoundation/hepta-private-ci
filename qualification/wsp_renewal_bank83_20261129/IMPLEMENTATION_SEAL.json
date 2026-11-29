@@ -1,0 +1,15 @@
+{
+  "schema": "hepta-renewal-bank83-implementation-seal-v1",
+  "status_at_creation": "NO_REAL_MODEL_RUN",
+  "protocol_sha256": "a3ce521715d9bfc5206b1c899fc5c0ab6c4ce143768869998a54a59eaf6093ea",
+  "source_sha256": {
+    "bank_mechanism.py": "a29ceaf497df2c25515f7c156d4ca7d7bceca544b45fb60eab5c92a35a44814e",
+    "run_bank83.py": "c0c3251e22d265ab0f4c10e5a161421f31565cfc706f0cc9d075fc91eb92e8c6"
+  },
+  "method_unchanged": true,
+  "extra_reporting": "Decompose the existing four arm outcomes by old/new terminal/continuation category using actual candidate occupancy and incumbent-policy advantages. This adds no arm, target reselection or model forward.",
+  "single_node_exact_accounting": "At most5 exact certificates. Each completed single-node witness uses3 exact reverse DPs and2 exact occupancy passes including an independent old-occupancy reconstruction; partial calls are separately marked.",
+  "arithmetic_instrumentation": "Wrap the original checked_mm return-preservingly to count attempted/completed transition, emission and other matrix calls. Preserve the original explicit-reduction result and arithmetic audit.",
+  "artifact_scope": "Original X/H are reproducible from pinned source and inputs, retained by hashes only; bank coordinates and all sealed score/action/occupancy arrays are privately persisted.",
+  "driver_scope": "Original GEN own-law decoder diagnostic, no model parameter change, neural derivative, training step, fresh world, production adoption, or external-law guarantee."
+}
