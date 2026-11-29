@@ -1,0 +1,261 @@
+{
+  "actual_case_executions_total": 12,
+  "candidate_case_executions_total": 4,
+  "component_source_reference": "EXTRACTION.json",
+  "created_utc": "2026-11-29T18:55:40.552380+00:00",
+  "deviation": "The second four-case invocation was labelled after but reused the original executable from a shared target. It is retained as actual original-artifact execution. Root authorized exactly one genuine after invocation with a new empty independent target. Source, tests, lock, timeout and retry settings were unchanged.",
+  "evidence_limits": [
+    "Only two actual EOF directions and two strict negative controls were tested; no real fault case for every admitted I/O error kind.",
+    "Handshake failure remains outside the scoped catch by source structure; no separate handshake fault case was run.",
+    "This component does not instantiate EnvironmentManager, RPC session reattachment, authentication or Windows exec-server.",
+    "No full native integration target was built or run.",
+    "No test executed after the final owning formatter; its output sources have the exact compiled input hashes."
+  ],
+  "original_case_executions_total": 8,
+  "original_four_full_integration_cases_executed_here": false,
+  "original_retry_assertions_and_limits_preserved": true,
+  "original_windows_job_cause_proven": false,
+  "production_environment_source": {
+    "bytes": 72313,
+    "git_blob": "251de95d7d9b3abd7795f85e5cb1e4b2a530bbda",
+    "sha256": "c803666498de5bfe8534fe4af0beb0b19fd356f589d445bc047197450318b18a"
+  },
+  "production_recovery_qualification": false,
+  "qualification": "PASS for the specified established-connection EOF fixture mechanism, with strict JSON/protocol controls preserved.",
+  "runs": {
+    "after": {
+      "classification": "original binary reused; candidate was not executed",
+      "failures": 2,
+      "junit": {
+        "bytes": 3126,
+        "git_blob": "9fb25bf109e8635e3c5f37d9677982c5eb451ac5",
+        "sha256": "c724424a23bcf1928a2f707cade887602161a1802a73a8d3dfeba88946b816d7"
+      },
+      "nextest_run_id": "11ae0959-fe92-4c27-93fe-58275c0f40bd",
+      "receipt": {
+        "arm": "after",
+        "available_component_executables_after_run": [
+          {
+            "bytes": 8960248,
+            "path": "/tmp/c157b0961ca8-environment-proxy-component-target/debug/deps/proxy_component-9ec784c41e14955f",
+            "sha256": "fc75673fd4ebd2c08c0d6c1762e6091e5496bb7f9d17fb341565b02e6f67ecfc"
+          }
+        ],
+        "child_cpu_seconds": 0.320681,
+        "claim": {
+          "bytes": 1083,
+          "sha256": "f062dab62a779a1395ede457a3498f0f96d5489e8324f37c7081428b5795e673"
+        },
+        "cost_interpretation": "Build and validation resource accounting only; no performance comparison. Shared container.",
+        "end_utc": "2026-11-29T18:49:15.541150+00:00",
+        "exit_code": 100,
+        "log": {
+          "bytes": 5705,
+          "path": "evidence/after-test.log",
+          "sha256": "f64e3c35a5439ad7ece1c916643fecbb5c5c817c5c96e1c6fd41454a09b51c4f"
+        },
+        "parent_cpu_seconds": 0.000506999999999997,
+        "saved_artifacts": [],
+        "start_utc": "2026-11-29T18:49:15.247937+00:00",
+        "tmp_disk_after": {
+          "free": 1791459328,
+          "total": 5225713664,
+          "used": 3434254336
+        },
+        "wall_seconds": 0.2932026850012335
+      },
+      "tests": [
+        {
+          "duration_seconds": 0.007,
+          "failure_text": "",
+          "name": "proxy_tests::malformed_json_remains_fatal",
+          "status": "PASS"
+        },
+        {
+          "duration_seconds": 0.007,
+          "failure_text": "Error: proxy listener failed during connection turnover\n\nCaused by:\n    0: WebSocket protocol error: Connection reset without closing handshake\n    1: Connection reset without closing handshake",
+          "name": "proxy_tests::upstream_eof_preserves_listener_for_next_connection",
+          "status": "FAIL"
+        },
+        {
+          "duration_seconds": 0.008,
+          "failure_text": "",
+          "name": "proxy_tests::invalid_opcode_remains_fatal",
+          "status": "PASS"
+        },
+        {
+          "duration_seconds": 0.009,
+          "failure_text": "Error: proxy listener failed during connection turnover\n\nCaused by:\n    0: WebSocket protocol error: Connection reset without closing handshake\n    1: Connection reset without closing handshake",
+          "name": "proxy_tests::downstream_eof_preserves_listener_for_next_connection",
+          "status": "FAIL"
+        }
+      ]
+    },
+    "after-isolated": {
+      "classification": "actual candidate in independent initially empty target",
+      "failures": 0,
+      "junit": {
+        "bytes": 1228,
+        "git_blob": "0ed5872e151f6da6e87244ad38bcd598a9ebf268",
+        "sha256": "5e8c63e83a67dcfd541a24745ca7945569a13eb05b6d77ba5b6555c675329e35"
+      },
+      "nextest_run_id": "a54e0059-1972-42d9-aaeb-b2b2d5ef1291",
+      "receipt": {
+        "arm": "after",
+        "available_component_executables_after_run": [
+          {
+            "bytes": 8967928,
+            "candidate_string_counts": {
+              "capability proxy connection ended": 1,
+              "capability proxy downstream read": 1,
+              "capability proxy upstream read": 1
+            },
+            "path": "/tmp/c157b0961ca8-environment-proxy-component-after-target/debug/deps/proxy_component-9ec784c41e14955f",
+            "sha256": "166d40a1034278897f6f975e57d7de65d77f279bcb1d4907b5e27ea108f061ba"
+          }
+        ],
+        "child_cpu_seconds": 37.554674999999996,
+        "claim": {
+          "bytes": 1369,
+          "sha256": "27bf6df026a2717938fdaeeb3f36d78c4c26d382ae15a79a23e70296b7b88c3d"
+        },
+        "cost_interpretation": "Build and validation resource accounting only; no performance comparison. Shared container.",
+        "end_utc": "2026-11-29T18:53:44.522269+00:00",
+        "execution_label": "after-isolated",
+        "exit_code": 0,
+        "log": {
+          "bytes": 5687,
+          "path": "evidence/after-isolated-test.log",
+          "sha256": "ec56d81dd230a2d968e85a5688aedf511c01077a892e203d6153c76c3358f9eb"
+        },
+        "parent_cpu_seconds": 0.0010760000000000006,
+        "saved_artifacts": [
+          {
+            "bytes": 1228,
+            "path": "evidence/after-isolated-junit.xml",
+            "sha256": "5e8c63e83a67dcfd541a24745ca7945569a13eb05b6d77ba5b6555c675329e35"
+          }
+        ],
+        "start_utc": "2026-11-29T18:53:24.442770+00:00",
+        "tmp_disk_after": {
+          "free": 1575682048,
+          "total": 5225713664,
+          "used": 3650031616
+        },
+        "wall_seconds": 20.079416278998906
+      },
+      "tests": [
+        {
+          "duration_seconds": 0.008,
+          "failure_text": "",
+          "name": "proxy_tests::invalid_opcode_remains_fatal",
+          "status": "PASS"
+        },
+        {
+          "duration_seconds": 0.01,
+          "failure_text": "",
+          "name": "proxy_tests::malformed_json_remains_fatal",
+          "status": "PASS"
+        },
+        {
+          "duration_seconds": 0.01,
+          "failure_text": "",
+          "name": "proxy_tests::downstream_eof_preserves_listener_for_next_connection",
+          "status": "PASS"
+        },
+        {
+          "duration_seconds": 0.01,
+          "failure_text": "",
+          "name": "proxy_tests::upstream_eof_preserves_listener_for_next_connection",
+          "status": "PASS"
+        }
+      ]
+    },
+    "before": {
+      "classification": "actual original baseline",
+      "failures": 2,
+      "junit": {
+        "bytes": 3126,
+        "git_blob": "baa1a83e1e6b372fe1bca3a8fbb9f65b09647b76",
+        "sha256": "7130cb6b9031f3f77343dd2247bfda914051aef1c27d1acba2bc7dff516dc33d"
+      },
+      "nextest_run_id": "0a65a7a8-9b49-4586-b96b-b0cdaa59d6c5",
+      "receipt": {
+        "arm": "before",
+        "available_component_executables_after_run": [
+          {
+            "bytes": 8960248,
+            "path": "/tmp/c157b0961ca8-environment-proxy-component-target/debug/deps/proxy_component-9ec784c41e14955f",
+            "sha256": "fc75673fd4ebd2c08c0d6c1762e6091e5496bb7f9d17fb341565b02e6f67ecfc"
+          }
+        ],
+        "child_cpu_seconds": 36.198815999999994,
+        "claim": {
+          "bytes": 1085,
+          "sha256": "0652bf9630945d52ae9d9011f05f07cfe83c5a15a4676017f253a7b8fb6506bc"
+        },
+        "cost_interpretation": "Build and validation resource accounting only; no performance comparison. Shared container.",
+        "end_utc": "2026-11-29T18:48:27.064232+00:00",
+        "exit_code": 100,
+        "log": {
+          "bytes": 8337,
+          "path": "evidence/before-test.log",
+          "sha256": "cff350c31faaf31e948aa4864578dd0c097d0395a7499ffd11dec77ab8eabf37"
+        },
+        "parent_cpu_seconds": 0.00040200000000000305,
+        "saved_artifacts": [],
+        "start_utc": "2026-11-29T18:48:08.260340+00:00",
+        "tmp_disk_after": {
+          "free": 1791520768,
+          "total": 5225713664,
+          "used": 3434192896
+        },
+        "wall_seconds": 18.803882932001216
+      },
+      "tests": [
+        {
+          "duration_seconds": 0.005,
+          "failure_text": "Error: proxy listener failed during connection turnover\n\nCaused by:\n    0: WebSocket protocol error: Connection reset without closing handshake\n    1: Connection reset without closing handshake",
+          "name": "proxy_tests::downstream_eof_preserves_listener_for_next_connection",
+          "status": "FAIL"
+        },
+        {
+          "duration_seconds": 0.006,
+          "failure_text": "",
+          "name": "proxy_tests::invalid_opcode_remains_fatal",
+          "status": "PASS"
+        },
+        {
+          "duration_seconds": 0.006,
+          "failure_text": "",
+          "name": "proxy_tests::malformed_json_remains_fatal",
+          "status": "PASS"
+        },
+        {
+          "duration_seconds": 0.006,
+          "failure_text": "Error: proxy listener failed during connection turnover\n\nCaused by:\n    0: WebSocket protocol error: Connection reset without closing handshake\n    1: Connection reset without closing handshake",
+          "name": "proxy_tests::upstream_eof_preserves_listener_for_next_connection",
+          "status": "FAIL"
+        }
+      ]
+    }
+  },
+  "scope_exclusions": [
+    "No source from codex-core, V8 or production exec-server was compiled into this standalone component.",
+    "Exact capabilityRoots/discoverV1 declaration was extracted; the full protocol crate was not built.",
+    "Shared Linux container; cost values account for build/validation, not speed qualification."
+  ],
+  "unchanged_original_other_test_bodies": {
+    "capability_discovery_retries_after_executor_reconnects": true,
+    "prepared_remote_environment_uses_configured_system_proxy": true,
+    "selected_capability_inspection_tracks_connection_recovery": true
+  },
+  "upstream_commit": "b81713c2c7632d8c4450e79d2937e633d22bef42",
+  "upstream_tree": "00f3e8e74daf3110f34d4431514122d49504b39f",
+  "warnings_retained": [
+    "Offline full-target metadata initially tried unavailable core-foundation; corrected to actual Linux target and exact existing getrandom patch before tests.",
+    "Original projection has four unused candidate-only imports.",
+    "Pinned nextest prints unknown profile.local.inherits and scoped-metadata dependency warnings; explicit --retries 0 was passed in all actual invocations."
+  ],
+  "windows_platform_execution": false
+}
