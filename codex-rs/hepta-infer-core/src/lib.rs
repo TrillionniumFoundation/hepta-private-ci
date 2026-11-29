@@ -10,6 +10,7 @@ pub mod cell_worker;
 pub mod durable_control;
 mod neuron_feature;
 mod shared_feature_snapshot;
+pub mod shared_feature_v2;
 
 pub use neuron_feature::NeuronFeatureContractError;
 pub use neuron_feature::NeuronFeatureObservationV1;
