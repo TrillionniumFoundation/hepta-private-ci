@@ -74,6 +74,35 @@ class ValidationTests(unittest.TestCase):
         self.assertEqual(result["status"],"REPRESENTED_RADIUS_REJECTED")
         self.assertNotIn("candidate_score_calls_attempted",work)
 
+    def test_other_optimal_tie_is_reported_separately_from_fixed_cell(self):
+        base,worlds=fixture()
+        world=worlds[0];g=world["graph"]
+        g["edges"][0][0]=[(1.,1,.625)]
+        g["qstar"][0][1]=.125;g["optimal_values"][0]=.125
+        world["old_report"],_=vg.evaluate(g,world["original_scores"])
+        upper=fixed_b_optimum(g,world["original_scores"],[1,5],{},lambda:None)
+        world["upper_initial"]=upper["initial"]
+        with tempfile.TemporaryDirectory() as temporary:
+            result=validate_candidate(base,np.zeros(147),worlds,
+                dict(mean_improvement_threshold=1e-8,maximum_selection_world_loss=.05),
+                Path(temporary),(vg,dc,exact),{},lambda:None,"synthetic")
+        self.assertTrue(result["exact_initial_upper_equal_all_graphs"])
+        self.assertTrue(result["initial_upper_attained_all_graphs"])
+        self.assertFalse(result["fixed_support_cell_realized_all_graphs"])
+        self.assertFalse(result["fixed_support_cell_qualified"])
+
+    def test_nonhead_signed_zero_change_refuses_before_forward(self):
+        base,worlds=fixture();base["network"]["frozen_encoder"]=[-0.0]
+        read=dc.read;work={}
+        def altered(path):
+            model=read(path);model["network"]["frozen_encoder"]=[0.0]
+            return model
+        with tempfile.TemporaryDirectory() as temporary,patch.object(dc,"read",side_effect=altered):
+            with self.assertRaisesRegex(ArithmeticError,"nonhead fields changed"):
+                validate_candidate(base,np.zeros(147),worlds,{},Path(temporary),
+                    (vg,dc,exact),work,lambda:None,"synthetic")
+        self.assertNotIn("candidate_score_calls_attempted",work)
+
     def test_serialized_belief_tamper_refuses_before_forward(self):
         base,worlds=fixture();point=np.zeros(147);point[48]=.25;work={}
         read=dc.read

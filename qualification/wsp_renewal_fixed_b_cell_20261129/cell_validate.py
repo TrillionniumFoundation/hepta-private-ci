@@ -33,6 +33,8 @@ def validate_candidate(base, point, worlds, original, directory, modules,
     count(work, budget, "exact_radius_checks_completed")
     answer = dict(status="REPRESENTED_RADIUS_REJECTED", radius=radius,
         represented_head=raw_pin, initial_upper_attained_all_graphs=False,
+        fixed_support_cell_realized_all_graphs=None, exact_initial_upper_equal_all_graphs=None,
+        fixed_support_cell_qualified=False,
         original_generation_quality_gate=False, production_promotions=0)
     if not radius["within_shared_ball"]:
         return answer
@@ -50,7 +52,8 @@ def validate_candidate(base, point, worlds, original, directory, modules,
     protected = copy.deepcopy(restored)
     protected["network"]["w2"] = base["network"]["w2"]
     protected["network"]["b2"] = base["network"]["b2"]
-    if protected != base:
+    if (data_contract.canonical(protected).encode()
+            != data_contract.canonical(base).encode()):
         raise ArithmeticError("actual saved nonhead fields changed")
     count(work, budget, "exact_radius_checks_attempted")
     restored_radius = data_contract.exact_radius(parent, candidate)
@@ -96,6 +99,9 @@ def validate_candidate(base, point, worlds, original, directory, modules,
         row = dict(world_index=index, graph_sha256=world["graph_sha256"],
             candidate_head_sha256=seal["head_sha256"], candidate_score_sha256=array_hash(scores),
             candidate_action_sha256=observed["action_sha256"],
+            candidate_action_report_dtype=detail["actions"].dtype.str,
+            candidate_action_int8_sha256=array_hash(np.asarray(actions, dtype=np.int8), "i1"),
+            target_action_dtype="int8",
             target_action_sha256=array_hash(np.asarray(world["desired"], dtype=np.int8), "i1"),
             support_match=support_match, exact_initial_value_equals_upper=value_match,
             f64_utility_delta=change, f64_parent_utility=world["old_report"]["utility"],
@@ -110,10 +116,15 @@ def validate_candidate(base, point, worlds, original, directory, modules,
     action_pin = save_arrays(directory / "CANDIDATE_ACTIONS.npz", **actions_archive)
     count(work, budget, "bound_action_archives_written")
     mean, worst = float(np.mean(changes)), min(changes)
-    attained = all(r["support_match"] and r["exact_initial_value_equals_upper"] for r in reports)
+    cell_realized = all(r["support_match"] for r in reports)
+    value_equal = all(r["exact_initial_value_equals_upper"] for r in reports)
+    attained = cell_realized and value_equal
     quality = mean > original["mean_improvement_threshold"] and worst >= -original["maximum_selection_world_loss"]
     answer.update(status="FIXED_B_UPPER_ATTAINED" if attained else "SAVED_HEAD_DOES_NOT_REALIZE_FIXED_CELL",
-        initial_upper_attained_all_graphs=attained, model_sha256=pin["sha256"],
+        initial_upper_attained_all_graphs=value_equal,
+        fixed_support_cell_realized_all_graphs=cell_realized,
+        exact_initial_upper_equal_all_graphs=value_equal, fixed_support_cell_qualified=attained,
+        model_sha256=pin["sha256"],
         head_sha256=seal["head_sha256"], bound_actions=action_pin,
         mean_f64_utility_delta=mean, worst_f64_world_delta=worst,
         original_generation_quality_gate=quality, world_count=len(reports),

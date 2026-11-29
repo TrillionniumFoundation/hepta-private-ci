@@ -2,8 +2,8 @@
   "schema": "hepta-fixed-b-stored-head-validation-v1",
   "status": "DRAFT_VALIDATION_CONTROLS_ONLY_NO_REAL_MODEL_RUN",
   "source_sha256": {
-    "cell_validate.py": "d85c8430ed523032d7f0ed6a745cb9b5cb7a6539534ff390f05e2b9607158dcb",
-    "test_cell_validate.py": "4d2d6264502168b89903783d8c0d8ad76c7b50778ac2691c30c99df2d55de2a2"
+    "cell_validate.py": "4c57a7f00a14bd53a860ec07e1f627fe9686fdd49c7aab7502d5bccb92beb707",
+    "test_cell_validate.py": "9945cc413c20028318d58d8c5fe6a42993c720ffd52c2c64fd723bd170fa949c"
   },
   "solver_protocol_sha256": "2133a42ab1b4d096603318f7f4bb1cc1a89fd5db01148a38a1ad87dcbf3bce2b",
   "original_helpers_commit": "def96748960a30eaf917bd43a368cfddddfd547f",
@@ -12,16 +12,17 @@
     "vendor/value_graph.py": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
   },
   "candidate": "Only the one inner numerical point added to original Q147 in F64; actual represented words are saved even if radius rejects. No scaling, secondary fit or repair.",
-  "serialization": "Original model_with_head Q-family builds the full container. Reread exact F64 words, B49 bytes, nonhead model fields and exact original ball all verified before a candidate forward.",
+  "serialization": "Original model_with_head Q-family builds the full container. Reread exact F64 words, B49 bytes, nonhead model fields and exact original ball all verified before a candidate forward. Nonhead comparison uses the original canonical JSON byte encoding, preserving signed zeros and numeric/metadata types.",
   "ordering": "Fsync candidate model/head seal before candidate validation. Each completed world record is create-only and durable; failed late work retains its prior records.",
   "evaluation": "32 full cached-head score calls plus32 original F64 DP per admitted parent candidate. Frozen terminal bytes must match original scores. No encoder/hidden calls.",
-  "certificate": "Per graph independent exact.certify(target, actual_candidate) uses2 reverseDP+1 occupancy; target exact initial value must equal rebuilt UB. Actual action equality on Boolean support and exact initial value equality are required.",
+  "certificate": "Per graph independent exact.certify(target, actual_candidate) uses2 reverseDP+1 occupancy; target exact initial value must equal rebuilt UB. Actual action equality on Boolean support and exact initial value equality are required. Exact initial upper equality and fixed-support-cell realization are separate fields; the original joint fixed-cell qualification is unchanged.",
   "nonclaims": "Support equality proves initial value, not all-state optimality or a fresh-world result. A different optimal policy is not selected after a mismatch.",
   "quality": "Original mean-improvement and maximum world-loss gates are reported unchanged, separately from mathematical upper attainment. No production promotion.",
   "costs": "Compound completed-call counters are committed together before a post-call budget refusal. Started but interrupted opaque calls keep unresolved upper cost; do not label them zero.",
   "original_numeric_mode_and_profile_required": true,
   "private_file_cap_bytes": 33554432,
-  "synthetic_controls": 5,
+  "synthetic_controls": 7,
   "real_parent_model_calls": 0,
-  "real_parent_optimizations": 0
+  "real_parent_optimizations": 0,
+  "action_hashes": "Original evaluate action SHA records its actual native np.intp dtype; a second explicit int8 SHA binds the saved action NPZ and target convention."
 }
