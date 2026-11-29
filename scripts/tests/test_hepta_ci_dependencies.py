@@ -437,5 +437,49 @@ class DocumentInputTests(unittest.TestCase):
         self.assertTrue(json.loads(result.stdout)["scope"]["native"])
 
 
+class ExecutionShardTests(unittest.TestCase):
+    def test_shards_run_every_selected_package_once(self):
+        packages = [f"package-{index:03d}" for index in range(137)]
+        selected = {"packages": packages, "full_workspace": False}
+        shards = [ci.execution_shard(selected, index, 4) for index in range(4)]
+        commands = [
+            ci.execution_command({**selected, "packages": shard["packages"]}, "test")
+            for shard in shards
+        ]
+        for command in commands:
+            self.assertEqual(command[:3], ["just", "test", "--locked"])
+        actual = [package for command in commands for package in command[4::2]]
+        self.assertEqual(sorted(actual), packages)
+        self.assertLessEqual(max(len(shard["packages"]) for shard in shards), 35)
+        self.assertEqual(len({shard["coverage_digest"] for shard in shards}), 1)
+
+    def test_full_workspace_is_run_intact_once(self):
+        selected = {"packages": ["a", "b"], "full_workspace": True}
+        commands = [
+            ci.execution_command(
+                {
+                    **selected,
+                    "packages": ci.execution_shard(selected, index, 4)["packages"],
+                },
+                "test",
+            )
+            for index in range(4)
+        ]
+        self.assertEqual(
+            commands, [["just", "test", "--locked", "--workspace"], None, None, None]
+        )
+
+    def test_out_of_range_and_unsorted_inputs_fail(self):
+        selected = {"packages": ["a", "b"], "full_workspace": False}
+        for index, count in ((-1, 4), (4, 4), (0, 0), (0, 5), (1, 1)):
+            with self.subTest(index=index, count=count):
+                with self.assertRaises(ValueError):
+                    ci.execution_shard(selected, index, count)
+        for packages in (["b", "a"], ["a", "a"]):
+            with self.subTest(packages=packages):
+                with self.assertRaises(ValueError):
+                    ci.execution_shard({**selected, "packages": packages}, 0, 4)
+
+
 if __name__ == "__main__":
     unittest.main()

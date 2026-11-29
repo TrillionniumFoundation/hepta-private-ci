@@ -317,42 +317,7 @@ jobs:
         continue-on-error: true
         shell: pwsh
         run: |
-          $filter = @{
-            LogName = 'Application'
-            ProviderName = 'Application Error'
-            ID = 1000
-            StartTime = (Get-Date).AddMinutes(-45)
-          }
-          $events = Get-WinEvent -FilterHashtable $filter -MaxEvents 100 -ErrorAction SilentlyContinue
-          $found = $false
-          foreach ($event in $events) {
-            $fields = @{}
-            $document = [xml]$event.ToXml()
-            $data = $document.SelectNodes("/*[local-name()='Event']/*[local-name()='EventData']/*[local-name()='Data']")
-            foreach ($field in $data) {
-              if ($field.HasAttribute('Name')) {
-                $fields[$field.GetAttribute('Name')] = $field.InnerText
-              }
-            }
-            $application = $fields['AppName']
-            if ($application -notmatch '^(codex(?:[-_][a-z0-9_-]+)?|exec-server)\.exe$') {
-              continue
-            }
-            $module = $fields['ModuleName']
-            if ($module -notmatch '^[a-z0-9_.-]+$') {
-              $module = 'unknown'
-            }
-            $code = $fields['ExceptionCode']
-            if ($code -notmatch '^(0x)?[0-9a-f]{8}$') {
-              $code = 'unknown'
-            }
-            $time = $event.TimeCreated.ToUniversalTime().ToString('o')
-            Write-Output "$time application=$application module=$module code=$code"
-            $found = $true
-          }
-          if (-not $found) {
-            Write-Output 'No matching Windows application fault event was recorded.'
-          }
+          ./.github/scripts/report-windows-loader-faults.ps1
 
       - name: Upload Bazel execution logs
         if: always() && !cancelled()
