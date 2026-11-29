@@ -1,0 +1,81 @@
+{
+  "schema": "hepta-alias-execution-provenance-v1",
+  "source_commit": "4de08eb3885ccf1431ec55970c7ca086aff5258b",
+  "protocol": {
+    "bytes": 12369,
+    "sha256": "c3f23e91c9d46856667d608daf14a54e012ca22b4551eddbc9c0cee99093f12a"
+  },
+  "request": {
+    "bytes": 3143,
+    "sha256": "472dd5ee7dd92f222bcba17c35d728529388f514f81e28249b2c57448b753873"
+  },
+  "source_bundle": {
+    "bytes": 137218,
+    "sha256": "c95f3d45160adaa3ac6b1b46e8f2ceb2d6bd8eb0e520f11d6c4db526ac3492c0"
+  },
+  "source_files": 15,
+  "source_bytes": 127614,
+  "source_delivery": {
+    "bytes": 580,
+    "sha256": "c5fc13b4c3c49a6f2073614e581cd74779f06b0f7e9f444089d0313a72a7f533"
+  },
+  "original_launcher_sha256": "bb48757b34676e2526251d65e0019f59746fae60cee0b6b32ac9ecb6a4e144b3",
+  "original_entry_sha256": "0a72f1670dd8a8eeb05864ff01556d85505273e54fbc1dd89ef66af269559edb",
+  "original_process_sha256": "8757bcae47d800b077085b07a9d053e4231071c062ca97b44ef2c2e3c1206d9a",
+  "original_profile_sha256": "c703ef82e122df4088c7628bd31422efbbeceb51277973abbdcb273d4a60a901",
+  "original_terminal": {
+    "exit_code": 0,
+    "output_complete": true,
+    "output_bytes": 122,
+    "output_sha256": "4c66fa2f8b5f380f807cd6f8eff3c02a4097237843508369d4b765fe14dd7c95",
+    "same_boot_as_authenticated_profile": true,
+    "reused": false
+  },
+  "no_automatic_retry": true,
+  "scientific_attempt_count": 1,
+  "baseline_protocol_sha256": "d423947a61910cc7b73547c30a89b0db35ff179e9448e612b6c2c92ba092496b",
+  "baseline_original_request_sha256": "ebfde8fe76e09c79302139fa46f8b2b20e9b9a6d63ea654a103144cfbce9400b",
+  "baseline_artifacts": {
+    "launch": {
+      "bytes": 854,
+      "sha256": "7b60e414c0954da04d2f19f4ac6800e558ade98683bd5cb3478f2e2de3945b10"
+    },
+    "status": {
+      "bytes": 1838,
+      "sha256": "dbae120cedb9d3cf42f8dfe4cf2d07f6c9be34ef5e6f25f9575fb8ef2245643d"
+    },
+    "summary": {
+      "bytes": 1181,
+      "sha256": "e251558d260e8476e5ae71dc9c74161fad82775d2d2efd7c59a2d6c350156d7f"
+    },
+    "ledger": {
+      "bytes": 3157,
+      "sha256": "4963c63867509b68421e457c1955e5b0c6ebda1d9076a75671044c628a372b9d"
+    },
+    "receipt": {
+      "bytes": 125495,
+      "sha256": "a2f01272faa5a22bb361265f97757ee5fe46ad0f0b83c8bfc566b243e9dee872"
+    },
+    "archive": {
+      "bytes": 723238,
+      "sha256": "285c15756af6ac016aeaac43b218f99316672cfacad66d3229c5be1db46ac88a"
+    }
+  },
+  "readback": {
+    "code_sha256": "ad9f7a67f0a83ef6629ee69c5d3b9b98ec2deae5e0f232c53929f80ae4ce4e3e",
+    "h_request": {
+      "bytes": 10561,
+      "sha256": "eb0c40f55b76df83e222f87183aa2dfbe168815db21d15c2eba5d40933a167a0"
+    },
+    "result": {
+      "bytes": 3993,
+      "sha256": "f656c5f7e0ca750542d91340164f876ac0960daeca5fa1bbef2437c69259e50b"
+    },
+    "terminal_exit_code": 0,
+    "model_calls": 0,
+    "DP_calls": 0,
+    "solver_calls": 0
+  },
+  "strict_qualification": "Both original source/driver/owner artifact closure and actual waited scientific <=120 CPU seconds / <=150 wall seconds passed. The generic owner envelope of480/540 was not used as the narrow qualification limit.",
+  "historical_native_parity": "The prior native graph diagnostic's 0/5 zero-tolerance float-word parity remains a failure. This alias run reads the original authenticated NumPy caches and does not revise that gate."
+}
