@@ -51,11 +51,16 @@ def valid_digest(value):
     return isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value) is not None
 
 
+def valid_pin(value):
+    # The lossless codec checks syntax; ledger admission requires a present pin.
+    return valid_digest(value) and value != "0" * 64
+
+
 def checked_contract(value):
     if (
         type(value) is not dict
         or set(value) != CONTRACT_FIELDS
-        or any(not valid_digest(value[k]) for k in DIGEST_FIELDS)
+        or any(not valid_pin(value[k]) for k in DIGEST_FIELDS)
     ):
         raise ValueError("contract fields or digest invalid")
     for key, upper in (("dimension", 1024), ("outputs", 32), ("epoch", 2**63 - 1)):
@@ -118,7 +123,7 @@ def validate_packet(packet, contract):
         }
         or packet["payload_sha256"] != digest(body)
         or body["contract_sha256"] != digest(contract)
-        or not valid_digest(body["source_sha256"])
+        or not valid_pin(body["source_sha256"])
         or not isinstance(body["batch_id"], str)
         or re.fullmatch("[A-Za-z0-9_.-]{1,128}", body["batch_id"]) is None
     ):
@@ -129,7 +134,7 @@ def validate_packet(packet, contract):
         or not 1 <= count <= 100000
         or not isinstance(ids, list)
         or len(ids) != count
-        or any(not valid_digest(v) for v in ids)
+        or any(not valid_pin(v) for v in ids)
         or ids != sorted(set(ids))
     ):
         raise ValueError("sample identities and count disagree")

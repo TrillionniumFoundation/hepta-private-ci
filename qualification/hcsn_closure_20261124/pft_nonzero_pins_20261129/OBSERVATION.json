@@ -1,0 +1,294 @@
+{
+  "schema": "pft-nonzero-representation-followup-v1",
+  "base_remote_head": "36d357eab9639089420e988c38fc385f03b68fdd",
+  "base_remote_tree": "ee45976d8d8490651bb46be775d1c052f31d371c",
+  "hosted_failure": {
+    "run": 46204036523,
+    "job": 141162474670,
+    "suites_executed": 0,
+    "reason": "explicit suite count differs: pft_statistics_tests",
+    "artifact_sha256": "b578844eb72f42f8ca37124d9b8e9e5390e092646eb4d549f6bc2c78372072ad"
+  },
+  "first_local": {
+    "error": null,
+    "passed": false,
+    "schema": "pft-online-regression-v1",
+    "seconds": 1.0159492669990868,
+    "suites": [
+      {
+        "errors": [],
+        "expected": 11,
+        "failures": [],
+        "module": "pft_statistics_tests",
+        "passed": true,
+        "seconds": 0.8300735459997668,
+        "skipped": [],
+        "tests": 11
+      },
+      {
+        "errors": [
+          [
+            "test_bits_signed_zero_extremes_and_four_layouts (qualification.hcsn_closure_20261124.pft_statistics_codec_tests.CodecTests.test_bits_signed_zero_extremes_and_four_layouts) (flags=0)",
+            "Traceback (most recent call last):\n  File \"/dev/shm/decentralized-audit-481716a03823/pft-driver-followup/capsule/qualification/hcsn_closure_20261124/pft_statistics_codec_tests.py\", line 84, in test_bits_signed_zero_extremes_and_four_layouts\n    encoded = encode_packet(packet, contract)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/dev/shm/decentralized-audit-481716a03823/pft-driver-followup/capsule/qualification/hcsn_closure_20261124/pft_statistics_codec.py\", line 87, in encode_packet\n    _require(all(type(v) is str and valid_digest(v) for v in ids), \"sample identifier\")\n  File \"/dev/shm/decentralized-audit-481716a03823/pft-driver-followup/capsule/qualification/hcsn_closure_20261124/pft_statistics_codec.py\", line 27, in _require\n    raise ValueError(message)\nValueError: sample identifier\n"
+          ]
+        ],
+        "expected": 5,
+        "failures": [],
+        "module": "pft_statistics_codec_tests",
+        "passed": false,
+        "seconds": 0.0009992999985115603,
+        "skipped": [],
+        "tests": 1
+      }
+    ]
+  },
+  "corrected_local": {
+    "error": null,
+    "passed": true,
+    "schema": "pft-online-regression-v1",
+    "seconds": 7.38733763199707,
+    "suites": [
+      {
+        "errors": [],
+        "expected": 11,
+        "failures": [],
+        "module": "pft_statistics_tests",
+        "passed": true,
+        "seconds": 0.9565934409984038,
+        "skipped": [],
+        "tests": 11
+      },
+      {
+        "errors": [],
+        "expected": 5,
+        "failures": [],
+        "module": "pft_statistics_codec_tests",
+        "passed": true,
+        "seconds": 1.7460846299945842,
+        "skipped": [],
+        "tests": 5
+      },
+      {
+        "errors": [],
+        "expected": 4,
+        "failures": [],
+        "module": "pft_online_peer_tests",
+        "passed": true,
+        "seconds": 3.030843227999867,
+        "skipped": [],
+        "tests": 4
+      },
+      {
+        "errors": [],
+        "expected": 4,
+        "failures": [],
+        "module": "pft_binary_peer_tests",
+        "passed": true,
+        "seconds": 1.082658616003755,
+        "skipped": [],
+        "tests": 4
+      },
+      {
+        "errors": [],
+        "expected": 3,
+        "failures": [],
+        "module": "pft_admission_validation_tests",
+        "passed": true,
+        "seconds": 0.3490941700001713,
+        "skipped": [],
+        "tests": 3
+      }
+    ]
+  },
+  "rehearsal_receipts": [
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "120s",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "qualification.hcsn_closure_20261124.pft_online_regression",
+        "--output",
+        "/dev/shm/decentralized-audit-481716a03823/pft-driver-followup/local-rehearsal",
+        "--expected-head",
+        "cc90533b068f6bf6cfa0375ab5dc0721af471852",
+        "--expected-python",
+        "3.12.14"
+      ],
+      "cwd": "/dev/shm/decentralized-audit-481716a03823/pft-driver-followup/capsule",
+      "returncode": 1,
+      "seconds": 1.1483974160000798,
+      "finished_utc": "2026-11-29T00:18:18.988852+00:00",
+      "stdout_sha256": "e8342e22a6c77d7926fb48facc5db0ba401f97e09c062e96b94f329f77036163",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "partial_source_capsule": true,
+      "hosted_run": false
+    },
+    {
+      "command": [
+        "timeout",
+        "--signal=TERM",
+        "--kill-after=5s",
+        "120s",
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "qualification.hcsn_closure_20261124.pft_online_regression",
+        "--output",
+        "/dev/shm/decentralized-audit-481716a03823/pft-driver-followup/local-rehearsal-v2",
+        "--expected-head",
+        "0b30efc8ac08306fb6be7bf86dab5a23ae97d722",
+        "--expected-python",
+        "3.12.14"
+      ],
+      "cwd": "/dev/shm/decentralized-audit-481716a03823/pft-driver-followup/capsule",
+      "returncode": 0,
+      "seconds": 7.605146999005228,
+      "finished_utc": "2026-11-29T00:19:11.825369+00:00",
+      "stdout_sha256": "1ec72ea5b16e6a37390a77c34bf5fbd7d55428edbc50940eaca85fe91559545a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "partial_source_capsule": true,
+      "hosted_run": false
+    }
+  ],
+  "formatting": {
+    "commands": [
+      {
+        "label": "ruff-version",
+        "command": [
+          "/workspace/scratch/5bdf905e9cad/learning-tools/bin/ruff",
+          "--version"
+        ],
+        "cwd": "/dev/shm/decentralized-audit-481716a03823/pft-driver-followup/capsule",
+        "exit": 0,
+        "seconds": 0.04517024400411174,
+        "stdout": "ruff 0.15.13\n",
+        "stderr": ""
+      },
+      {
+        "label": "ruff",
+        "command": [
+          "/workspace/scratch/5bdf905e9cad/learning-tools/bin/ruff",
+          "format",
+          "--config",
+          "scripts/pyproject.toml",
+          "qualification/hcsn_closure_20261124/pft_statistics.py",
+          "qualification/hcsn_closure_20261124/pft_statistics_tests.py",
+          "qualification/hcsn_closure_20261124/pft_online_regression.py"
+        ],
+        "cwd": "/dev/shm/decentralized-audit-481716a03823/pft-driver-followup/capsule",
+        "exit": 0,
+        "seconds": 0.02657462099887198,
+        "stdout": "3 files left unchanged\n",
+        "stderr": ""
+      },
+      {
+        "label": "just-fmt",
+        "command": [
+          "/workspace/scratch/5bdf905e9cad/learning-tools/bin/just",
+          "fmt"
+        ],
+        "cwd": "/dev/shm/decentralized-audit-481716a03823/pft-driver-followup/capsule",
+        "exit": 0,
+        "seconds": 0.1551070540008368,
+        "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+        "stderr": ""
+      }
+    ],
+    "source": {
+      "qualification/hcsn_closure_20261124/pft_statistics.py": {
+        "before_sha256": "80dd3554277b56b180995c913bc645aa6aa59c70a1dbf6ccff3ff89e57425343",
+        "after_sha256": "80dd3554277b56b180995c913bc645aa6aa59c70a1dbf6ccff3ff89e57425343",
+        "ast_equal": true
+      },
+      "qualification/hcsn_closure_20261124/pft_statistics_tests.py": {
+        "before_sha256": "d7b444d6e0ec1d52a502e34f7bcca392455591b76167b3ab89dbbea9c0eddd30",
+        "after_sha256": "d7b444d6e0ec1d52a502e34f7bcca392455591b76167b3ab89dbbea9c0eddd30",
+        "ast_equal": true
+      },
+      "qualification/hcsn_closure_20261124/pft_online_regression.py": {
+        "before_sha256": "957616a771a891302a52cd2c2c1237e16d43979b90aa0ffad7336397e65d5337",
+        "after_sha256": "957616a771a891302a52cd2c2c1237e16d43979b90aa0ffad7336397e65d5337",
+        "ast_equal": true
+      }
+    },
+    "formatter_source": {
+      "codex-rs/third_party/syntect-5.3.0-maintained-codec/testdata/Packages/Rust/syntax_test_rust.rs": {
+        "git_blob": "8dcd847fc13bdea9af16087e207e70dd87ac7c39",
+        "sha256": "12cc528a46e2681af786bd1a024b64517a616ab9191829f81aa548b18c14d9f3"
+      },
+      "codex-rs/third_party/syntect-5.3.0-maintained-codec/testdata/issue28.rs": {
+        "git_blob": "909000953b10bc96894cda812ec348bfc6e095df",
+        "sha256": "2f660b2c5a8739bbe90545cb45f218fae6a7d2a902e044274042092aee605017"
+      },
+      "codex-rs/third_party/syntect-5.3.0-maintained-codec/testdata/issue33.rs": {
+        "git_blob": "ec57c30401d6d098bd259966d4e31a388c75177a",
+        "sha256": "579e35846711308d28bd6cb02476a0b1c96ae2aede50105e6bc8dbc0a80ced8f"
+      },
+      "codex-rs/third_party/syntect-5.3.0-maintained-codec/testdata/parser.rs": {
+        "git_blob": "aab831b8b7a1ad85c1653cec1564dd78a68ca2b3",
+        "sha256": "8b21ecd498165716362abea58cc8904ba8b9b02c8983d45cb501194585a93ae6"
+      },
+      "codex-rs/third_party/syntect-5.3.0-maintained-codec/testdata/spacegray/fileicons-test/rust.rs": {
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "justfile": {
+        "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+        "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+      },
+      "qualification/memory-cell-mem8-ci-followup/pending-model-wire-cache/model_list.rs": {
+        "git_blob": "0295b921099f63f245953eafd9b377db435184a9",
+        "sha256": "1136589db852ba45ce9bee975dd10fcf7a48a24c832aca5c0b8019db5a987177"
+      },
+      "qualification/memory-cell-mem8-ci-followup/v17/memory-coverage-diagnostic-preparation/cognitive_runtime_tests.rs": {
+        "git_blob": "9e40f57c40be855653f1cc7a716740a89bf60cf5",
+        "sha256": "5ecb8bce0adb6d0151eb1ed23405489757354482f70b1b33d1232b35afc85d3c"
+      },
+      "scripts/format.py": {
+        "git_blob": "5ec5819cd6441798f406a77514736baa7294ef4a",
+        "sha256": "d42fa841b1aa809d1016508d3091e4c8aedb14bcae0e86b08a4e60f98d7ad2c5"
+      },
+      "scripts/just-shell.py": {
+        "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+        "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+      },
+      "scripts/pyproject.toml": {
+        "git_blob": "ac49a948a2d32e2bf4576ad5ede4076029dba227",
+        "sha256": "0c3ab8d5b7ea30fdd76605a1520c3c47d277ad319a670e96414df08c22cc61b2"
+      },
+      "scripts/uv.lock": {
+        "git_blob": "3fd02698ddb7a4042cad2f417db92779fafd01bf",
+        "sha256": "3f43073d767c529ab96172b69593142ba234cd35f9ed25c9f5735440f056a2a3"
+      }
+    },
+    "tests_rerun_after_formatting": false,
+    "scope": "Original formatter excludes qualification; exact pinned Ruff owns the three changed Python files."
+  },
+  "raw_archive": {
+    "bytes": 174704,
+    "sha256": "c814a5bb87ab1e7254a038bb51d7e7d7269287a8f57090628c4bb837a8ccfe68",
+    "indexed_files": 73
+  },
+  "published_source": {
+    "pft_statistics.py": {
+      "bytes": 11371,
+      "sha256": "80dd3554277b56b180995c913bc645aa6aa59c70a1dbf6ccff3ff89e57425343"
+    },
+    "pft_statistics_tests.py": {
+      "bytes": 19348,
+      "sha256": "d7b444d6e0ec1d52a502e34f7bcca392455591b76167b3ab89dbbea9c0eddd30"
+    },
+    "pft_online_regression.py": {
+      "bytes": 7841,
+      "sha256": "957616a771a891302a52cd2c2c1237e16d43979b90aa0ffad7336397e65d5337"
+    }
+  },
+  "hosted_new_head_pending": true,
+  "complete_runtime_closure": false,
+  "scientific_goal_closed": false,
+  "producer_or_training_authority_granted": false
+}
