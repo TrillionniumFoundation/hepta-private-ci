@@ -1,0 +1,194 @@
+{
+  "batch_wall_seconds": 90.0,
+  "cargo_invocations": 0,
+  "checkpoint_mutations": 0,
+  "controller_address_space_bytes": 3221225472,
+  "expected_head": "cdd5f18c9f9e9f5d0d4f54aa7380bf0e2cd4f1c7",
+  "expected_tree": "0c451fde255b8b0240388724e1331abd776a9ce8",
+  "fixture_processes": 0,
+  "git_executable": {
+    "bytes": 4640384,
+    "path": "/usr/bin/git",
+    "sha256": "08ca4d2ee4d8915e86f1faaa52603752507c57af1d16d451dec9992bc9b6d801"
+  },
+  "git_pack_file_metadata": [
+    {
+      "bytes": 155604,
+      "name": "pack-5af3a27862b88ee55eaf3a1f859086f347557a31.idx"
+    },
+    {
+      "bytes": 69623581,
+      "name": "pack-5af3a27862b88ee55eaf3a1f859086f347557a31.pack"
+    },
+    {
+      "bytes": 22128,
+      "name": "pack-5af3a27862b88ee55eaf3a1f859086f347557a31.rev"
+    }
+  ],
+  "historical_limit": "The original Git stdout/stderr/code were discarded. A new runner and pack layout are not an exact replay of that old process.",
+  "maximum_git_processes": 7,
+  "model_forwards": 0,
+  "oracle_invocations": 0,
+  "per_child_cpu_seconds": 5,
+  "per_child_reap_allowance_seconds": 1,
+  "per_child_wall_seconds": 10.0,
+  "pid": 2823,
+  "planned_commands": [
+    {
+      "address_space_bytes": 2147483648,
+      "argv": [
+        "/usr/bin/git",
+        "--version"
+      ],
+      "name": "git_version"
+    },
+    {
+      "address_space_bytes": 2147483648,
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "name": "git_head"
+    },
+    {
+      "address_space_bytes": 2147483648,
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "name": "git_tree"
+    },
+    {
+      "address_space_bytes": 2147483648,
+      "argv": [
+        "/usr/bin/git",
+        "config",
+        "--show-origin",
+        "--get-regexp",
+        "^(core\\.[pP]acked[Gg]it[Ww]indow[Ss]ize|core\\.[pP]acked[Gg]it[Ll]imit|core\\.[dD]elta[Bb]ase[Cc]ache[Ll]imit|index\\.threads)$"
+      ],
+      "name": "git_selected_config"
+    },
+    {
+      "address_space_bytes": 268435456,
+      "argv": [
+        "/usr/bin/git",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "name": "original_status_as256"
+    },
+    {
+      "address_space_bytes": 268435456,
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "core.packedGitWindowSize=16m",
+        "-c",
+        "core.packedGitLimit=64m",
+        "-c",
+        "core.deltaBaseCacheLimit=16m",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "name": "packed_windows_status_as256"
+    },
+    {
+      "address_space_bytes": 2147483648,
+      "argv": [
+        "/usr/bin/git",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "name": "default_status_as2048_control"
+    }
+  ],
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "run_key": "ndu-git-preflight-diagnostic-v1-20261129-cd3d",
+  "schema": "hepta.ndu.git-diagnostic-claim.v1",
+  "source_limit_scope": "Only this new metadata-only diagnostic uses the bounded 2GiB comparison. The old native/parity profile remains unchanged.",
+  "source_profile": {
+    "files": [
+      {
+        "bytes": 3604,
+        "path": "src/mcp/weight_conditional_compile_exact.rs",
+        "sha256": "efd0d39b51b33f6ce80cd3ea645cd271b10baaf58f4a509eb0bc4b74904461ea"
+      },
+      {
+        "bytes": 5976,
+        "path": "src/mcp/weight_conditional_compile_input.rs",
+        "sha256": "6de7034563455da1d24e3cd7d53a2fd37adf9eb9500f5f87f3b7addc6f4d5797"
+      },
+      {
+        "bytes": 6000,
+        "path": "src/mcp/weight_conditional_compile_algebra.rs",
+        "sha256": "35edb021fc941c666ad22e8a886ce77f498cbcdaa03f4be92afb7b2e05731121"
+      },
+      {
+        "bytes": 8568,
+        "path": "src/mcp/weight_conditional_compile.rs",
+        "sha256": "df009e02426f71a27c3cff88919258def3be1d7cf9c958deb54cec95f3489440"
+      },
+      {
+        "bytes": 3873,
+        "path": "src/mcp/mod.rs",
+        "sha256": "e103b88f07c446f431a2ef73c99fc1dfd8a9fce24d89e03438b94b435f47e214"
+      },
+      {
+        "bytes": 5441,
+        "path": "src/mcp/weight_conditional_compile_tests.rs",
+        "sha256": "bc73e854f18548615b3f594f6d30ebccdbfdfb4a8e4cca144db14566d37b46ff"
+      },
+      {
+        "bytes": 644,
+        "path": "examples/conditional_compile.rs",
+        "sha256": "9efeecf13d2a0ea9dd05c997f0d87aa1221fbcc7babba75214ad9067dc7d1d6a"
+      },
+      {
+        "bytes": 811427,
+        "path": "docs/rea-native/compatibility/REA_6_8_0_LEDGER.json",
+        "sha256": "302057de9bdc36a0f0fad5140b0d7990242032238f2af51ff88569f056604a06"
+      },
+      {
+        "bytes": 4443,
+        "path": "Cargo.toml",
+        "sha256": "7f2ab6f98f295d54805eeb6b5cf6fd151f074c0232517a48035afd5fc676e10d"
+      },
+      {
+        "bytes": 90300,
+        "path": "Cargo.lock",
+        "sha256": "fbf014467cade82c182646e3a19ad54a3890e8d2e3c2cf90a770133847f4c26b"
+      },
+      {
+        "bytes": 13083,
+        "path": "qualification/ndu_conditional_native_20261129/parity/conditional_compile_gate.py",
+        "sha256": "a5004b35fd2ca35935828a9d010dabf49d1bfefa9b73efe0524c2f604be307f5"
+      },
+      {
+        "bytes": 24334,
+        "path": "qualification/ndu_conditional_native_20261129/parity/run_exact_conditional_parity.py",
+        "sha256": "816d873ff30badcf5a2b5401e78bdb628ea0c539e907fc5eb76f9bc66a1a75f3"
+      },
+      {
+        "bytes": 30598,
+        "path": "qualification/ndu_conditional_native_20261129/parity/FIXTURES_V1.json",
+        "sha256": "00ab2bacba512aa9ee286408afd6d81a20cd3cc479944734267741c7234e84a9"
+      },
+      {
+        "bytes": 17559,
+        "path": "qualification/ndu_conditional_native_20261129/parity/PROTOCOL_V2.json",
+        "sha256": "7cc82dbd34c2c063f555a1d4bbca85019f02838584b89f88d1e94a97c5669dcc"
+      }
+    ],
+    "profile": {
+      "bytes": 4128,
+      "sha256": "aed66cd5761e0ebf66bd0e6518ee47f6c301281349196606115a05b2dc134891"
+    }
+  },
+  "status": "CLAIMED_BEFORE_FIRST_METADATA_COMMAND"
+}

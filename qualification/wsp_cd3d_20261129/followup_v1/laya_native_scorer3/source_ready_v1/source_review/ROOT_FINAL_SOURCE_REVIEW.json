@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.laya.scorer3.root-source-review.v1",
+  "reviewed_at_utc": "2026-11-29 07:49:02 UTC",
+  "status": "PASS_SOURCE_AND_ORIGINAL_CI_EVIDENCE_ACTUAL_SUFFIX_PENDING",
+  "source_commit": "5b426868b10048efd28f46c8ea3ba96acf462bf3",
+  "source_handoff": {
+    "git_blob": "1acdc273993898e987ce48bee78a1230b94495cd",
+    "bytes": 14712,
+    "sha256": "8d2e2321710e4e0e3fa58ef58311e9ae7a390fa3d6b51ab7326bc32594eef56f"
+  },
+  "source_review": {
+    "initial_files_full_read": 19,
+    "revision_paths_full_read": 12,
+    "reused_digest_full_read": true,
+    "all_full_sha_equal": true,
+    "compiled_source_identity": {
+      "source_bytes": 24876,
+      "source_identity": "8cadafda223dab45f37319bf240872abc207847818d5a708d9d3ae1897e35b70",
+      "order": [
+        "src/lib.rs",
+        "src/evaluator.rs",
+        "src/file_io.rs",
+        "src/profile.rs",
+        "src/main.rs",
+        "shared/digest.rs",
+        "Cargo.toml",
+        "Cargo.lock"
+      ],
+      "all_complete_source_sha_readbacks": true
+    },
+    "changes": [
+      "Official rustfmt-only changes in seven Rust source/test files.",
+      "Parent directory fsync added after create-only publication in both Python writers.",
+      "Native receipt timer renamed suffix_and_output_wall_seconds; full child process cost is an external driver duty.",
+      "CI failed stdout/stderr now printed; no numerical gate or arithmetic changed."
+    ],
+    "mathematical_review": [
+      "Rust has separate F32 base, rank-one inner product, and B projection followed by one addition and exact mask replacement.",
+      "Independent CPU reference retains three torch F.linear calls and index_add; no merged weight, F64 suffix or recovery of base output from cached logits.",
+      "All original packet source bytes and whole-section hashes are admitted before decoding.",
+      "The 1e-5 final logit and exact first-argmax gates remain predeclared, including both parent-to-old-cache comparisons.",
+      "Intermediate stage discrepancies are diagnostic, not a post-hoc new acceptance threshold."
+    ]
+  },
+  "cache_source_review": {
+    "initial_extractor_blob": "ab38d739e4a0a35011f1345ba08e1d13ac916bcb",
+    "resume_extractor_blob": "69fb08ccfd89f46e20435975ebfc9f6d9c806b65",
+    "both_full_read_and_sha_verified": true,
+    "same_eval_no_grad_forward": true,
+    "captured_pre_hook_values_detach_clone": true,
+    "parent_and_input_row_binding": true,
+    "prior_full_encoder_attempt_range": [
+      512,
+      544
+    ],
+    "exact_prior_attempt_count_known": false
+  },
+  "source_ci": {
+    "run_id": 46239393572,
+    "attempt": 1,
+    "job_id": 141272545787,
+    "all_13_build_steps_exit_zero": true,
+    "source_manifest_entries_reconciled": 21,
+    "rust_controls": 16,
+    "checker_controls": 8,
+    "build_receipt_blob": "a29662da77cf027be08fce729783ffd50f65a1ca",
+    "custody_receipt_blob": "e96fcf7de184538ad0a07c6c72235b134efb08ec",
+    "artifact_metadata_independently_matched": true,
+    "artifact_id": 15300931955,
+    "zip": {
+      "bytes": 252658,
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-source-ci-5b426868-artifact-v1/github-artifact.zip",
+      "sha256": "58d144bd9456a4adf8ee498aae1ce8cd0f5b51dfe66766a99747ddc4853a2dab"
+    },
+    "compiler": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "binary": {
+      "bytes": 573600,
+      "path": "hepta-laya-scorer3-split-research",
+      "sha256": "3a39a17b40daa17005b9458f66ce3ef3de35811e794b8da2979982af0453a8f3"
+    }
+  },
+  "original_failure_retained": {
+    "run_id": 46238736865,
+    "head": "1074587a8dc561f6dee82af114889459ec79b43d",
+    "failure": "cargo fmt --check",
+    "compile_or_controls_reached": false
+  },
+  "execution_status": {
+    "actual_packet_numeric_qualification": "NOT_EXECUTED",
+    "new_actual_suffix_forwards": 0,
+    "new_encoder_forwards": 0,
+    "new_training_steps": 0,
+    "production_checkpoint_changes": 0
+  },
+  "remaining": [
+    "Freeze actual exported packet, runtime environment and source-pinned single-key process supervisor before actual suffix execution.",
+    "Preserve backend change from historical Torch 2.15.0 to available 2.13.0+rocm10.0.0 with CPU forced.",
+    "Apply the same final logit and argmax gates once to both fixed parent and candidate; no adaptive threshold or silent replay.",
+    "Complete original Runtime CI on draft PR185, separately from this standalone source CI."
+  ],
+  "not_claimed": [
+    "Actual fixed checkpoint numerical pass",
+    "End-to-end task-quality improvement",
+    "End-to-end encoder validation",
+    "Production HIP parity",
+    "Generic model or unbounded weight-space programming"
+  ]
+}

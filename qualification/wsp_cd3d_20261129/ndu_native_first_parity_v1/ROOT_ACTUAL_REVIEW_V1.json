@@ -1,0 +1,129 @@
+{
+  "schema": "hepta.ndu.first-native-parity.root-review.v1",
+  "status": "PASS_BOUNDED_FINITE_NATIVE_PARITY_RECORDS",
+  "reviewed_at_utc": "2026-11-29 09:15:04 UTC",
+  "compiled_source": {
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "head": "cdd5f18c9f9e9f5d0d4f54aa7380bf0e2cd4f1c7",
+    "elf_bytes": 632056,
+    "elf_sha256": "5b99d933a7269975fdfd242b985b44bc3e554aafdecce6f804bc392d3bc77348",
+    "new_builds": 0
+  },
+  "actual": {
+    "recovery_head": "a73b2b606efd1ed02fe6ad52e256ab92b78887ef",
+    "run": 46245056616,
+    "job": 141290224767,
+    "attempt": 1,
+    "cases": 32,
+    "mathematical_cases": 14,
+    "parser_rejections": 18,
+    "processes": 64,
+    "exact_operations_per_language": 2247
+  },
+  "root_scope": {
+    "full_result_outer_manifest_read": true,
+    "all_32_aggregate_rows_and_64_process_pins_checked": true,
+    "full_independent_checker_source_reviewed": true,
+    "independent_report_all_32_rows_reviewed": true,
+    "full_handoff_and_hashes_checked": true,
+    "raw_355_member_content_audit_performed_by": "independent wsp agent",
+    "archive_whole_sha_and_355_crc_audit_performed_by": "independent wsp agent",
+    "root_did_not_reexecute_original_oracle_or_native": true
+  },
+  "findings": {
+    "all_predeclared_mathematical_anchors_and_absence_conditions_passed": true,
+    "all_field_type_sensitive_difference_count": 0,
+    "raw_stdout_byte_identical_pairs": 30,
+    "predeclared_reason_only_differences": [
+      {
+        "id": "f26",
+        "python": "DUPLICATE_JSON_KEY",
+        "rust": "EXACT_SCHEMA_REQUIRED"
+      },
+      {
+        "id": "f28",
+        "python": "DUPLICATE_JSON_KEY",
+        "rust": "EXACT_INTEGER_OR_RATIONAL_REQUIRED"
+      }
+    ],
+    "negative_zero_numeric_vs_string_preserved": true,
+    "above_u64_and_max_80bit_integer_accepted_81bit_rejected": true,
+    "source_and_recovery_wrapper_identities_separate": true,
+    "all_authority_false_and_tensor_unavailable_preserved": true
+  },
+  "cost": {
+    "batch_wall_seconds": 3.496261017000002,
+    "complete_outer_wall_seconds": 4.0545734200000005,
+    "child_cpu_sum_seconds": 1.364302,
+    "outer_cpu_including_waited_descendants_seconds": 1.970802,
+    "outer_cumulative_waited_maxrss_kib": 44128,
+    "nested_inclusive_costs_are_not_additive": true,
+    "new_review_solver_calls": 0,
+    "new_review_model_calls": 0,
+    "new_review_training_steps": 0,
+    "new_review_weight_changes": 0
+  },
+  "source_records": [
+    {
+      "role": "actual_result",
+      "blob": "3b824249ed6ad8a1b2d54497e7a237888ce39545",
+      "bytes": 36717,
+      "sha256": "ceafbdc558867622db4cf93cac3de0885db12c943b86f8f9fa64a517ec48b0bb"
+    },
+    {
+      "role": "outer_process",
+      "blob": "1e3cbca696f421a6840f6cd581ed7d07203793b1",
+      "bytes": 2306,
+      "sha256": "f726d992de42861899376d686b2f6641a6cea992d79d318c097b49746f6f92e2"
+    },
+    {
+      "role": "raw_manifest",
+      "blob": "8fc0000bc8fc3bf35b774543f241661ebc5fa117",
+      "bytes": 72907,
+      "sha256": "943eb8bce3f9fab11e3c718caf77b3e0cb0663cd379789b63d28aded035f4d00"
+    },
+    {
+      "role": "independent_review",
+      "blob": "cf1f3bf7fcb391c77d806df67e7420dc5c16a276",
+      "bytes": 35001,
+      "sha256": "77713fbd850f9a15682e3cc5d6c4876cfa646ed9e98968a9ab01044fcd6ae240"
+    },
+    {
+      "role": "independent_readonly_checker",
+      "blob": "367120730fed95b10d1dde9ca7d8092fe9020d95",
+      "bytes": 17592,
+      "sha256": "6ad8aaccc35e9fddb3e1af22ec88335853f863beb048de0801fd9c7b0f063cd6"
+    },
+    {
+      "role": "handoff",
+      "blob": "93244987935d81a0d773b0a707f312a893495d73",
+      "bytes": 7804,
+      "sha256": "13eb325a5252c63186e398b14ac8214147534836b39f3755875bbed410254cf8"
+    }
+  ],
+  "retained_failures": [
+    {
+      "run": 46241102783,
+      "meaning": "original outer preflight failure before fixture launches; original missing Git streams not recovered"
+    },
+    {
+      "run": 46243062463,
+      "meaning": "seven bounded metadata commands; observed threaded-lstat error under 256 MiB is fresh diagnostic evidence"
+    },
+    {
+      "run": 46244615963,
+      "meaning": "workflow validation failure, zero jobs; invalid job.env runner context and prior root/peer review omission retained"
+    }
+  ],
+  "qualification": {
+    "finite_profile_native_implementation": true,
+    "dedicated_mcp_route": false,
+    "source_law_and_observer_verified": false,
+    "shared_parameter_head_solved": false,
+    "actual_checkpoint_tensor_binding": "UNAVAILABLE",
+    "checkpoint_edit_authorized": false,
+    "stochastic_fbsde_global_qualified": false,
+    "external_model_efficacy_verified": false,
+    "standard_full_ci": "separate original run 46241102713; not inferred from this parity pass"
+  }
+}

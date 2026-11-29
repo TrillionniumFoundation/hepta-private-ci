@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.laya.scorer3-final-plan-independent-metadata-review.v1",
+  "status": "PASS_METADATA_DELTA_ONLY_NO_NEW_EXECUTION",
+  "final_plan": {
+    "blob": "88f50b49769594d0d87936b54d93def78a1d0465",
+    "bytes": 10981,
+    "sha256": "aa6e961a4df91ab6f7c691c06ae8c7d329d896994415d51f533eed588acd8edc"
+  },
+  "final_protocol": {
+    "blob": "38f2b1039e6c689e23c170936ec80174edb89b38",
+    "bytes": 31605,
+    "sha256": "289aa9605583eb00b17ab61bb3466d161b56fc7c4a5e285efd496b80d0c0ecad"
+  },
+  "previous_protocol_blob": "c5f061756a5f237568ae4c641fef2c65f370491d",
+  "exact_changed_paths": [
+    ".schema",
+    ".state",
+    ".completed_source_only_evidence.full_runtime_ci.status",
+    ".completed_source_only_evidence.full_runtime_ci.head",
+    ".completed_source_only_evidence.full_runtime_ci.workflow_url",
+    ".completed_source_only_evidence.full_runtime_ci.jobs",
+    ".completed_source_only_evidence.root_runner_review",
+    ".completed_source_only_evidence.peer_runner_review",
+    ".completed_source_only_evidence.peer_protocol_metadata_review",
+    ".completed_source_only_evidence.original_ci_receipts",
+    ".execution_state.root_and_peer_runner_review",
+    ".execution_state.final_plan",
+    ".previous_source_ready_protocol",
+    ".pre_execution_snapshot_scope",
+    ".frozen_at_utc"
+  ],
+  "unchanged_scientific_objects": [
+    "run_id",
+    "host",
+    "purpose",
+    "runtime_source",
+    "runner",
+    "worker_pins",
+    "fixed_candidate",
+    "prefix_proof_scope",
+    "graph_and_precision",
+    "environment",
+    "budget",
+    "resource_limits",
+    "acceptance",
+    "sequencing",
+    "one_shot",
+    "preparation_evidence",
+    "prior_failures",
+    "launcher"
+  ],
+  "findings": [
+    "Full final plan/protocol bytes and SHA independently verified.",
+    "Object comparison shows only completion of CI/review/freeze metadata. Candidate, data, mathematical operations, tolerance, argmax gates, source hashes, one-shot budget and process limits unchanged.",
+    "Plan binds original packet051fc70e..., native3a39a17b..., inner60e2f7a1..., outer404a513b..., reference8828e984... and checker942bfb6c... plus declared interpreter/library files.",
+    "CI terminal outcomes here are pinned-record/source metadata; root/owner separately verify actual CI primary receipts.",
+    "Actual suffixes, checker and controls were not rerun by this review. Await the single authorized original execution and audit its existing results."
+  ],
+  "execution_counts": {
+    "model_forwards": 0,
+    "suffix_calls": 0,
+    "checker_calls": 0,
+    "pure_controls": 0
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "schema": "hepta.ndu.git-preflight-diagnostic-protocol.v1",
+  "run_key": "ndu-git-preflight-diagnostic-v1-20261129-cd3d",
+  "status_at_freeze": "SOURCE_ONLY_NOT_EXECUTED",
+  "repository": "TrillionniumFoundation/hepta-runtime",
+  "diagnostic_branch": "research/wsp-ndu-git-preflight-diagnostic-20261129-v1",
+  "purpose": "Preserve new raw exit/stdout/stderr for a finite Git preflight comparison on the exact original source checkout, before deciding any wrapper repair. This is not another native parity run.",
+  "original_failure": {
+    "source_head": "cdd5f18c9f9e9f5d0d4f54aa7380bf0e2cd4f1c7",
+    "source_tree": "0c451fde255b8b0240388724e1331abd776a9ce8",
+    "pull_request": 186,
+    "workflow_run": 46241102783,
+    "job": 141277851347,
+    "run_attempt": 1,
+    "job_log": {
+      "bytes": 27658,
+      "sha256": "a73871fff60206e14d423571d455755d72a905bbe46c71e8ac8eb49588c8ef13",
+      "git_blob": "9841345d2f43103b98ad089a9a6f754c8b53eee0",
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    "failure": "scripts/qualify_ndu_conditional.py run line268 -> source_binding line124 -> command_text line114 rejected Git status because returncode !=0 OR stderr was nonempty. The old wrapper did not preserve which condition or the Git raw output.",
+    "retained_classification": {
+      "outer_preflight_failures": 1,
+      "harness_launches": 0,
+      "oracle_or_native_fixture_processes": 0
+    },
+    "root_cause": "NOT_YET_ESTABLISHED",
+    "original_native_artifact": {
+      "id": 15302336341,
+      "bytes": 328815,
+      "sha256": "8d8af26c5a97fe2399333c8915350566965ee16db1eebaa57b80ec21bdc9199c"
+    },
+    "original_evidence_artifact": {
+      "id": 15301993887,
+      "bytes": 8841,
+      "sha256": "15554118680369cb96355348d6b0219050f84b1c2cae29ad2e2ed4ba1cae40f4"
+    },
+    "existing_elf": {
+      "bytes": 632056,
+      "sha256": "5b99d933a7269975fdfd242b985b44bc3e554aafdecce6f804bc392d3bc77348",
+      "execute_in_this_diagnostic": false
+    }
+  },
+  "source": {
+    "path": "qualification/ndu_git_preflight_diagnostic_20261129/diagnose_git_preflight.py",
+    "bytes": 14491,
+    "sha256": "d8a6c20502adfeb670caa9c4d4dcbc87e96f5248112b78a7ab49fbb5f9ddf76b"
+  },
+  "checkout": {
+    "head": "cdd5f18c9f9e9f5d0d4f54aa7380bf0e2cd4f1c7",
+    "tree": "0c451fde255b8b0240388724e1331abd776a9ce8",
+    "checkout_action": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "persist_credentials": false,
+    "fetch_depth": "same action default as original run",
+    "source_profile": {
+      "path": "qualification/ndu_conditional_native_20261129/NATIVE_SOURCE_PROFILE_V1.json",
+      "bytes": 4128,
+      "sha256": "aed66cd5761e0ebf66bd0e6518ee47f6c301281349196606115a05b2dc134891"
+    },
+    "profile_verification": "All 14 listed source files hashed before and after. Exact head and tree independently checked. This is the original semantic subset, not a claim of all transitive compiler inputs."
+  },
+  "commands": [
+    {
+      "ordinal": 1,
+      "name": "git_version",
+      "args": [
+        "--version"
+      ],
+      "address_space_mib": 2048
+    },
+    {
+      "ordinal": 2,
+      "name": "git_head",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "address_space_mib": 2048,
+      "required_stdout": "cdd5f18c9f9e9f5d0d4f54aa7380bf0e2cd4f1c7"
+    },
+    {
+      "ordinal": 3,
+      "name": "git_tree",
+      "args": [
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "address_space_mib": 2048,
+      "required_stdout": "0c451fde255b8b0240388724e1331abd776a9ce8"
+    },
+    {
+      "ordinal": 4,
+      "name": "git_selected_config",
+      "args": [
+        "config",
+        "--show-origin",
+        "--get-regexp",
+        "^(core\\.[pP]acked[Gg]it[Ww]indow[Ss]ize|core\\.[pP]acked[Gg]it[Ll]imit|core\\.[dD]elta[Bb]ase[Cc]ache[Ll]imit|index\\.threads)$"
+      ],
+      "address_space_mib": 2048,
+      "interpretation": "Only these memory/thread settings; exit1 can mean no matching keys. No full config, environment, credential or secret listing."
+    },
+    {
+      "ordinal": 5,
+      "name": "original_status_as256",
+      "args": [
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "address_space_mib": 256
+    },
+    {
+      "ordinal": 6,
+      "name": "packed_windows_status_as256",
+      "args": [
+        "-c",
+        "core.packedGitWindowSize=16m",
+        "-c",
+        "core.packedGitLimit=64m",
+        "-c",
+        "core.deltaBaseCacheLimit=16m",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "address_space_mib": 256,
+      "interpretation": "Per-command memory configuration only; no Git config file change."
+    },
+    {
+      "ordinal": 7,
+      "name": "default_status_as2048_control",
+      "args": [
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "address_space_mib": 2048,
+      "interpretation": "Explicit finite metadata control, not a change to original native/parity limits."
+    }
+  ],
+  "limits": {
+    "maximum_direct_git_popen_attempts": 7,
+    "each_child_wall_seconds": 10,
+    "each_child_cpu_seconds": 5,
+    "each_child_reap_allowance_seconds": 1,
+    "each_stdout_or_stderr_max_bytes": 1048576,
+    "controller_alarm_wall_seconds": 90,
+    "controller_cpu_seconds": 10,
+    "controller_address_space_mib": 3072,
+    "github_job_timeout_minutes": 4,
+    "normal_supervision": "Before and after Popen remaining-budget checks, own child session, timeout SIGKILL process group and one-second reap. Linux parent-death SIGKILL plus parent-PID race check. Ordinary Git executable must not be set-ID or file-capability-bearing.",
+    "uncertain_termination": "Missing terminal receipts or external job/controller kill remain UNKNOWN; do not infer child reaping or retry with a new identity."
+  },
+  "outputs": {
+    "create_only": true,
+    "fsync": true,
+    "root": "runner.temp/ndu-git-preflight-v1/result",
+    "files": "CLAIM.json; seven INTENT/stdout/stderr/PROCESS groups; RESULT.json; plus staged original diagnostic source, frozen protocol and STAGING.json in the parent directory. Raw Git output is retained exactly, even on exit failures.",
+    "full_job_log": "Retrieve the original workflow job log afterward; the controller is directly exec'ed by the staging step.",
+    "git_identity": "Real executable full SHA/bytes/path; --version exact output; source head/tree; selected config; pack filenames and sizes only; no pack contents traversal."
+  },
+  "evaluation": {
+    "completion": "All seven direct commands have observed terminal receipts, original source head/tree match, and profile bytes remain equal. Nonzero Git status is measured evidence rather than an automatic diagnostic failure.",
+    "original_helper_gate": "For each command record the original predicate returncode == 0 and stderr empty, keeping raw returncode/stderr distinct.",
+    "candidate_cause": "Inspect observed 256MiB versus configured256MiB versus2048MiB raw errors without treating a different hosted runner and pack layout as the discarded original process.",
+    "future_repair": "A concrete source change and any first actual 32-fixture launch require separate review. This diagnostic does not authorize either."
+  },
+  "official_background": {
+    "url": "https://git-scm.com/docs/git-config",
+    "scope": "Read current official core.packedGitWindowSize, core.packedGitLimit and core.deltaBaseCacheLimit documentation; defaults motivate a hypothesis only, and are not a reconstructed old error."
+  },
+  "no_work": {
+    "cargo_or_rustc_invocations": 0,
+    "native_analyzer_invocations": 0,
+    "oracle_invocations": 0,
+    "fixture_launches": 0,
+    "model_forwards": 0,
+    "training_steps": 0,
+    "labels_read": 0,
+    "checkpoint_mutations": 0,
+    "production_actions": 0,
+    "package_installs": 0,
+    "new_executable_downloads": 0
+  },
+  "preservation": "PR186 source HEAD, original full CI, original wrapper failure, native ELF and both original artifacts remain unchanged. No automatic retry, no pull_request event, no standard CI alteration. Git status may refresh disposable Git index metadata; it is not a tracked-source or model mutation.",
+  "authority": {
+    "source_law_and_observer_verified": false,
+    "shared_parameter_head_solved": false,
+    "actual_checkpoint_tensor_binding": "UNAVAILABLE",
+    "checkpoint_edit_authorized": false,
+    "stochastic_fbsde_global_qualified": false,
+    "external_efficacy_claimed": false
+  }
+}

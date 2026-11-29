@@ -1,0 +1,629 @@
+{
+  "schema": "hepta.laya.scorer3.independent-original-record-audit.v1",
+  "status": "PASS_ORIGINAL_RECORD_CUSTODY_AND_FROZEN_GATE_AUDIT",
+  "passed": true,
+  "run_id": "laya-scorer3-split-fixed-5b426868-once-v1",
+  "source_commit": "5b426868b10048efd28f46c8ea3ba96acf462bf3",
+  "plan_sha256": "aa6e961a4df91ab6f7c691c06ae8c7d329d896994415d51f533eed588acd8edc",
+  "checks_passed": 190,
+  "checks": [
+    "three_original_pass_fields",
+    "no_automatic_retry",
+    "full_plan_identity",
+    "frozen_source_identity",
+    "run_identity",
+    "unchanged_budget",
+    "terminal_integrity_flags",
+    "exact_three_children_order",
+    "claim_boundaries",
+    "unique_child_processes",
+    "complete_admission_match",
+    "claim_frozen_binding",
+    "admitted_runner",
+    "admitted_protocol",
+    "admitted_python",
+    "admitted_packet",
+    "admitted_native",
+    "admitted_reference",
+    "admitted_checker",
+    "all_runtime_file_count",
+    "runtime_file:/usr/bin/python3.14",
+    "runtime_file:/home/qq/.venvs/rocm10/pyvenv.cfg",
+    "runtime_file:/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/version.py",
+    "runtime_file:/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy/version.py",
+    "runtime_file:/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/nn/functional.py",
+    "runtime_file:/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/_torch_docs.py",
+    "runtime_file:/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/_C.cpython-314-x86_64-linux-gnu.so",
+    "runtime_file:/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libtorch_cpu.so",
+    "runtime_file:/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libtorch_python.so",
+    "runtime_file:/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libtorch.so",
+    "runtime_file:/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libc10.so",
+    "runtime_file:/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libshm.so",
+    "runtime_file:/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+    "runtime_file:/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy.libs/libgfortran-83c28eba-468e71e5.so.5.0.0",
+    "runtime_file:/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy.libs/libquadmath-2284e583-a9307bba.so.0.0.0",
+    "runtime_file:/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy.libs/libscipy_openblas64_-61654e39.so",
+    "outer_terminal",
+    "outer_sources_and_result",
+    "outer_complete_wall_budget",
+    "inclusive_wait4_budget",
+    "inner_self_budget",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/OUTER_INNER_STDOUT_V1.log",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/OUTER_INNER_STDOUT_V1.log",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/OUTER_INNER_STDERR_V1.log",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/OUTER_INNER_STDERR_V1.log",
+    "original_process_full_match:native",
+    "child_terminal:native",
+    "child_frozen_limits:native",
+    "child_cpu_rss_budget:native",
+    "child_complete_wall:native",
+    "start_process_exact:native",
+    "child_plan_pins:native",
+    "charge_single_nonrefund:native",
+    "original_window:native",
+    "remaining_window_monotone:native",
+    "original_window:native",
+    "remaining_window_monotone:native",
+    "parent_death_binding:native",
+    "ordinary_exec:native",
+    "science_charge:native",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/native.stdout.log",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/native.stdout.log",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/native.stderr.log",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/native.stderr.log",
+    "original_process_full_match:reference",
+    "child_terminal:reference",
+    "child_frozen_limits:reference",
+    "child_cpu_rss_budget:reference",
+    "child_complete_wall:reference",
+    "start_process_exact:reference",
+    "child_plan_pins:reference",
+    "charge_single_nonrefund:reference",
+    "original_window:reference",
+    "remaining_window_monotone:reference",
+    "original_window:reference",
+    "remaining_window_monotone:reference",
+    "parent_death_binding:reference",
+    "ordinary_exec:reference",
+    "science_charge:reference",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/reference.stdout.log",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/reference.stdout.log",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/reference.stderr.log",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/reference.stderr.log",
+    "original_process_full_match:checker",
+    "child_terminal:checker",
+    "child_frozen_limits:checker",
+    "child_cpu_rss_budget:checker",
+    "child_complete_wall:checker",
+    "start_process_exact:checker",
+    "child_plan_pins:checker",
+    "charge_single_nonrefund:checker",
+    "original_window:checker",
+    "remaining_window_monotone:checker",
+    "original_window:checker",
+    "remaining_window_monotone:checker",
+    "parent_death_binding:checker",
+    "ordinary_exec:checker",
+    "checker_zero_neural_charge",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/checker.stdout.log",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/checker.stdout.log",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/checker.stderr.log",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/checker.stderr.log",
+    "native_stdout_complete_match",
+    "reference_counts_match",
+    "completed_scientific_counts",
+    "zero_extra_science_counts",
+    "completed_scientific_counts",
+    "zero_extra_science_counts",
+    "scalar_products_charges",
+    "reference_source_binding",
+    "actual_reference_backend",
+    "backend_difference_preserved",
+    "census_exact_21",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/ADMISSION.json",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/ADMISSION.json",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/CHARGE_checker.json",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/CHARGE_checker.json",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/CHARGE_native.json",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/CHARGE_native.json",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/CHARGE_reference.json",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/CHARGE_reference.json",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/INDEPENDENT_NUMERIC_RESULT.json",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/INDEPENDENT_NUMERIC_RESULT.json",
+    "binary_census:native",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/PROCESS_checker.json",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/PROCESS_checker.json",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/PROCESS_native.json",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/PROCESS_native.json",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/PROCESS_reference.json",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/PROCESS_reference.json",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/RUN_ONCE_CLAIM.json",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/RUN_ONCE_CLAIM.json",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/START_checker.json",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/START_checker.json",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/START_native.json",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/START_native.json",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/START_reference.json",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/START_reference.json",
+    "binary_census:reference",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/TORCH_REFERENCE_RESULT.json",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/TORCH_REFERENCE_RESULT.json",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/checker.stderr.log",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/checker.stderr.log",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/checker.stdout.log",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/checker.stdout.log",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/native.stderr.log",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/native.stderr.log",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/native.stdout.log",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/native.stdout.log",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/reference.stderr.log",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/reference.stderr.log",
+    "complete_text:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/reference.stdout.log",
+    "text_sha_size:/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/reference.stdout.log",
+    "original_fixed_gate:native_candidate_vs_reference",
+    "original_argmax_gate:native_candidate_vs_reference",
+    "original_fixed_gate:native_parent_vs_cache",
+    "original_argmax_gate:native_parent_vs_cache",
+    "original_fixed_gate:native_parent_vs_reference",
+    "original_argmax_gate:native_parent_vs_reference",
+    "original_fixed_gate:reference_parent_vs_cache",
+    "original_argmax_gate:reference_parent_vs_cache",
+    "numeric_accounting",
+    "original_checker_payload_accounting",
+    "original_checker_zero_science",
+    "no_new_intermediate_threshold",
+    "all_intermediate_diagnostics_preserved",
+    "actual_no_false_masks_boundary",
+    "all_original_argmax_vectors_equal_without_new_f32",
+    "fixed_output_layout:native",
+    "whole_record_hash:native/parent/base",
+    "whole_record_hash:native/parent/inner",
+    "whole_record_hash:native/parent/adapter",
+    "whole_record_hash:native/parent/unmasked",
+    "whole_record_hash:native/parent/logits",
+    "whole_record_hash:native/candidate/base",
+    "whole_record_hash:native/candidate/inner",
+    "whole_record_hash:native/candidate/adapter",
+    "whole_record_hash:native/candidate/unmasked",
+    "whole_record_hash:native/candidate/logits",
+    "fixed_output_layout:reference",
+    "whole_record_hash:reference/parent/base",
+    "whole_record_hash:reference/parent/inner",
+    "whole_record_hash:reference/parent/adapter",
+    "whole_record_hash:reference/parent/unmasked",
+    "whole_record_hash:reference/parent/logits",
+    "whole_record_hash:reference/candidate/base",
+    "whole_record_hash:reference/candidate/inner",
+    "whole_record_hash:reference/candidate/adapter",
+    "whole_record_hash:reference/candidate/unmasked",
+    "whole_record_hash:reference/candidate/logits"
+  ],
+  "numerical_evidence_scope": "The one pre-reviewed checker child performed the original floating-point comparisons. This audit checks original complete receipts, hashes, byte layout, record digests and reported frozen gates; it performs no second numeric checker, F32-error recomputation or forward.",
+  "original_fixed_gates": {
+    "native_candidate_vs_reference": {
+      "max_absolute_error": 0.000008344650268554688,
+      "scalars": 3584,
+      "tolerance": 0.00001,
+      "argmax_matching_rows": 512
+    },
+    "native_parent_vs_cache": {
+      "max_absolute_error": 0.00000858306884765625,
+      "scalars": 3584,
+      "tolerance": 0.00001,
+      "argmax_matching_rows": 512
+    },
+    "native_parent_vs_reference": {
+      "max_absolute_error": 0.000008106231689453125,
+      "scalars": 3584,
+      "tolerance": 0.00001,
+      "argmax_matching_rows": 512
+    },
+    "reference_parent_vs_cache": {
+      "max_absolute_error": 0.000001430511474609375,
+      "scalars": 3584,
+      "tolerance": 0.00001,
+      "argmax_matching_rows": 512
+    }
+  },
+  "original_checker_accounting": {
+    "additional_cache_scalar_error_comparisons": 7168,
+    "additional_neural_evaluations": 0,
+    "argmax_equality_pairs": 2048,
+    "argmax_rows_computed": 2560,
+    "final_logit_gate_comparisons_reuse_stage_errors": true,
+    "final_logit_gate_scalar_comparisons": 14336,
+    "output_records_compared": 10,
+    "scalars_per_record": 3584,
+    "stage_scalar_error_comparisons": 35840,
+    "total_actual_scalar_error_comparisons": 43008
+  },
+  "intermediate_diagnostic_maxima": {
+    "candidate/adapter": 4.842877388000488e-8,
+    "candidate/base": 0.000008106231689453125,
+    "candidate/inner": 0.0000457763671875,
+    "candidate/logits": 0.000008344650268554688,
+    "candidate/unmasked": 0.000008344650268554688,
+    "parent/adapter": 2.0954757928848267e-9,
+    "parent/base": 0.000008106231689453125,
+    "parent/inner": 0.0000020265579223632812,
+    "parent/logits": 0.000008106231689453125,
+    "parent/unmasked": 0.000008106231689453125
+  },
+  "byte_audit": [
+    {
+      "implementation": "native",
+      "blob": "dc4ac82946bc1b22f8e39b771534b137977d70f3",
+      "bytes": 143384,
+      "sha256": "214502a90a256b0a4978cd1b3e6e8e3afb2415286d72bbbeb6c64baadd3ce3d1",
+      "header": [
+        1,
+        512,
+        7,
+        10
+      ],
+      "records": [
+        {
+          "role": "parent/base",
+          "offset": 24,
+          "bytes": 14336,
+          "sha256": "9f5229a057430f299516640277447aa656ad17b9c245425fcf65a6226f4cef00"
+        },
+        {
+          "role": "parent/inner",
+          "offset": 14360,
+          "bytes": 14336,
+          "sha256": "97eef4512fd5cb2d7f71378d604e8551fd2588698297205d2d3cb278d8139052"
+        },
+        {
+          "role": "parent/adapter",
+          "offset": 28696,
+          "bytes": 14336,
+          "sha256": "6d7965d0f9a2559a1bf8aca2327756a39e72d3dafe1dbab10befadb00c61b8bd"
+        },
+        {
+          "role": "parent/unmasked",
+          "offset": 43032,
+          "bytes": 14336,
+          "sha256": "8b439733c1c5dca9b00e03d9d627f70f51f1d101a4eb14575469a8a9e017dcdd"
+        },
+        {
+          "role": "parent/logits",
+          "offset": 57368,
+          "bytes": 14336,
+          "sha256": "8b439733c1c5dca9b00e03d9d627f70f51f1d101a4eb14575469a8a9e017dcdd"
+        },
+        {
+          "role": "candidate/base",
+          "offset": 71704,
+          "bytes": 14336,
+          "sha256": "9f5229a057430f299516640277447aa656ad17b9c245425fcf65a6226f4cef00"
+        },
+        {
+          "role": "candidate/inner",
+          "offset": 86040,
+          "bytes": 14336,
+          "sha256": "adc31d20c80442c78d2193b63f36015de5db2b4fb17f4f418cfc53e42bae9b72"
+        },
+        {
+          "role": "candidate/adapter",
+          "offset": 100376,
+          "bytes": 14336,
+          "sha256": "331f9d42d63d978049d522cbb1ce4c06e7fa9e9999cc710b56c4839c8a5cbe13"
+        },
+        {
+          "role": "candidate/unmasked",
+          "offset": 114712,
+          "bytes": 14336,
+          "sha256": "3768eefdd1ef395c0dfbf82b537c36c78f05e044091d95417c6b843a92b8862e"
+        },
+        {
+          "role": "candidate/logits",
+          "offset": 129048,
+          "bytes": 14336,
+          "sha256": "3768eefdd1ef395c0dfbf82b537c36c78f05e044091d95417c6b843a92b8862e"
+        }
+      ],
+      "full_git_bytes_verified": true,
+      "numeric_f32_values_decoded_by_this_audit": 0
+    },
+    {
+      "implementation": "reference",
+      "blob": "5a4e7a485ed80a99aa87de85b59089f82ef87d2b",
+      "bytes": 143384,
+      "sha256": "97b0ca86535ff4d55acc0787cb689d883fc6e22b75e9dc539857748a0b28b33a",
+      "header": [
+        1,
+        512,
+        7,
+        10
+      ],
+      "records": [
+        {
+          "role": "parent/base",
+          "offset": 24,
+          "bytes": 14336,
+          "sha256": "a79c1530546ccd85cebb84c564ede7b3bb17be875d1ee4753911578be6f6fa16"
+        },
+        {
+          "role": "parent/inner",
+          "offset": 14360,
+          "bytes": 14336,
+          "sha256": "ffb5b8b38d680c90c01912689954f7c30bafff29da59b5b9351b0eb6f292715d"
+        },
+        {
+          "role": "parent/adapter",
+          "offset": 28696,
+          "bytes": 14336,
+          "sha256": "d737e160b7d51b39b43941f8c61691b95b468029b825f145ffecd5d1a73c116c"
+        },
+        {
+          "role": "parent/unmasked",
+          "offset": 43032,
+          "bytes": 14336,
+          "sha256": "02bb0249e73bcb432f67424678a0ab73bc121c86bff3046b937b55c996ece28b"
+        },
+        {
+          "role": "parent/logits",
+          "offset": 57368,
+          "bytes": 14336,
+          "sha256": "02bb0249e73bcb432f67424678a0ab73bc121c86bff3046b937b55c996ece28b"
+        },
+        {
+          "role": "candidate/base",
+          "offset": 71704,
+          "bytes": 14336,
+          "sha256": "a79c1530546ccd85cebb84c564ede7b3bb17be875d1ee4753911578be6f6fa16"
+        },
+        {
+          "role": "candidate/inner",
+          "offset": 86040,
+          "bytes": 14336,
+          "sha256": "1b1ff68dfb0d4c865cc57892c338e6f33ec4c5d1890ce76e25985c483560f94a"
+        },
+        {
+          "role": "candidate/adapter",
+          "offset": 100376,
+          "bytes": 14336,
+          "sha256": "0898975f6483649dd3ce16d3faabeb3ac38c715368b1b388d3a97a618c40fbcc"
+        },
+        {
+          "role": "candidate/unmasked",
+          "offset": 114712,
+          "bytes": 14336,
+          "sha256": "bb69b7b203dfda80a9bb94d23c7cbe70672e2dc23e1f051c30503aa5e4608d68"
+        },
+        {
+          "role": "candidate/logits",
+          "offset": 129048,
+          "bytes": 14336,
+          "sha256": "bb69b7b203dfda80a9bb94d23c7cbe70672e2dc23e1f051c30503aa5e4608d68"
+        }
+      ],
+      "full_git_bytes_verified": true,
+      "numeric_f32_values_decoded_by_this_audit": 0
+    }
+  ],
+  "actual_work": {
+    "scientific_children": 2,
+    "checker_children": 1,
+    "cohort_phases": 4,
+    "row_suffixes": 2048,
+    "linear_calls": 6144,
+    "scalar_products_upper": 22034432,
+    "encoder_forwards": 0,
+    "gradient_steps": 0,
+    "label_decodes": 0,
+    "parameter_writes": 0
+  },
+  "terminal_costs": {
+    "complete_inner_wall_seconds": 3.558206914924085,
+    "inclusive_wait4_cpu_seconds": 2.387097,
+    "inclusive_wait4_maxrss_bytes": 868851712,
+    "child_processes": [
+      {
+        "role": "native",
+        "external_wall_seconds": 0.23616824997588992,
+        "cpu_seconds": 0.140819,
+        "rss_bytes": 47239168,
+        "returncode": 0,
+        "reaped": true
+      },
+      {
+        "role": "reference",
+        "external_wall_seconds": 1.719983427785337,
+        "cpu_seconds": 1.63018,
+        "rss_bytes": 868851712,
+        "returncode": 0,
+        "reaped": true
+      },
+      {
+        "role": "checker",
+        "external_wall_seconds": 0.14098349586129189,
+        "cpu_seconds": 0.07399,
+        "rss_bytes": 65486848,
+        "returncode": 0,
+        "reaped": true
+      }
+    ],
+    "inclusive_costs_not_added_to_children_again": true
+  },
+  "boundaries": {
+    "intermediate_error_threshold": null,
+    "actual_false_mask_slots": 0,
+    "actual_all_masked_rows": 0,
+    "false_mask_and_all_masked_actual_coverage_claimed": false,
+    "all_five_original_argmax_vectors_equal": true,
+    "quality_improvement_claimed": false,
+    "new_blind_test": false,
+    "full_encoder_reimplementation": false,
+    "same_backend_as_historical_cache": false,
+    "production_eligible": false,
+    "global_ndu_optimality_verified": false
+  },
+  "work_by_this_audit": {
+    "new_model_forwards": 0,
+    "new_suffix_forwards": 0,
+    "new_numeric_checker_invocations": 0,
+    "new_control_runs": 0,
+    "new_float32_values_decoded": 0,
+    "new_label_reads": 0
+  },
+  "original_small_file_pins": [
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/INDEPENDENT_NUMERIC_RESULT.json",
+      "bytes": 42782,
+      "sha256": "22c1ce77af8a9608a36669c34b53aa096bd827ad9c0b0348a263fcd9be8528f8"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/TORCH_REFERENCE_RESULT.json",
+      "bytes": 3766,
+      "sha256": "f8a00db921fe29fd22b8e6d9a8124731dd6d3081203e8c13881c4d1e89ae3056"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/ADMISSION.json",
+      "bytes": 10704,
+      "sha256": "0a74306c223a0f568c08109f638f1509d8903e5fbcb2dd8f4dbcd81174cb34e7"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/CHARGE_checker.json",
+      "bytes": 473,
+      "sha256": "7cf453f5396a50bfd8c2515f732951d0b1af024bbc1872422cbd19c3a8ebf757"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/CHARGE_native.json",
+      "bytes": 559,
+      "sha256": "21cc644f3a4ebc0a69a4e2594001050af79c97f7252180dd48fa5925624ab58e"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/CHARGE_reference.json",
+      "bytes": 562,
+      "sha256": "08752b7e3c9e3f78ccae8eb1f88c81268173090273e64b5a457d3527d9c8c36b"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/PROCESS_checker.json",
+      "bytes": 2735,
+      "sha256": "49154bf2b46094d953edd611a7d87fa9b26ad62f19dc8ca25cf4c7758e4dfd21"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/PROCESS_native.json",
+      "bytes": 2385,
+      "sha256": "2d19cd6cfe3c78de7431b3ee758d306d1d6647d980cc89d303c3d3e78d555a9a"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/PROCESS_reference.json",
+      "bytes": 2680,
+      "sha256": "c646a11dab237835beff4f122df8cad7eace372f3f3c8ce1f17fe47ed26d748e"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/RUN_ONCE_CLAIM.json",
+      "bytes": 786,
+      "sha256": "61b7fb0dbbffe8f953fa398484c420b920c0356833621a221d071503c18f0d86"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/START_checker.json",
+      "bytes": 1798,
+      "sha256": "f7e5c624cde702c5dd017c294e22f9a36f71960839af2af31127391046a11533"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/START_native.json",
+      "bytes": 1439,
+      "sha256": "f241cf499c272c88e64269fe519effe9f546cfce12f65f80b9f1ee77c59f478e"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/START_reference.json",
+      "bytes": 1738,
+      "sha256": "56c8207db8bed3c03b259aae4f48f55a086fe465842e09b1df0a17fcd8da5111"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/checker.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/checker.stdout.log",
+      "bytes": 344,
+      "sha256": "f1b02fc6443e8ea2cbae2ba78dc943f59f35823f8937837e9d14576460199c18"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/native.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/native.stdout.log",
+      "bytes": 942,
+      "sha256": "fbb180b174bca8d30890deb772877299b1b1927d45e9eeebf66507efedee568b"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/reference.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/reference.stdout.log",
+      "bytes": 521,
+      "sha256": "7a692338e21a6d1b6f3f4826cb611f2fd2db0fe2aaf196a96c2cad908f22d26b"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/OUTER_INNER_STDOUT_V1.log",
+      "bytes": 363,
+      "sha256": "7a3f8b83f39a0df9fbd60ca364f8e29e3f376b682540ecac2c3652b06e53c647"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/OUTER_INNER_STDERR_V1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "original_core_pins": {
+    "inner": {
+      "role": "inner",
+      "blob": "c80226d9f2ddc69a4248f6d5e75345e8eacabe8f",
+      "bytes": 30291,
+      "sha256": "a0f96fb3db01ab96f216c05a4e6e608b5f280a8f3f61b6d8c1d71a017910e5e0"
+    },
+    "checker": {
+      "role": "checker",
+      "blob": "6e5396ddf3e1b5842785d9a8f6ab1e7030f7fe93",
+      "bytes": 42782,
+      "sha256": "22c1ce77af8a9608a36669c34b53aa096bd827ad9c0b0348a263fcd9be8528f8"
+    },
+    "outer": {
+      "role": "outer",
+      "blob": "dc4b32303de0bdb6c626f1ae45e7a000d578ed9a",
+      "bytes": 5805,
+      "sha256": "ab0c29da948aa4ea0245e026dd1345c50832bda1e00746ff4d10bb753beed073"
+    },
+    "reference": {
+      "role": "reference",
+      "blob": "04084a4163185963304cc81e1549228239e34070",
+      "bytes": 3766,
+      "sha256": "f8a00db921fe29fd22b8e6d9a8124731dd6d3081203e8c13881c4d1e89ae3056"
+    }
+  },
+  "auditor_source": {
+    "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+    "path": "qualification/wsp_cd3d_20261129/followup_v1/laya_native_scorer3/actual_v1/review/audit_original_records.js",
+    "blob": "336246ccd568458dc20f9f69142ecc74d9d0cb0e",
+    "bytes": 11973,
+    "sha256": "95fff13e883ab8e2b65274929cea594e4f47bac41a8c76a881afd97d8074cffc"
+  },
+  "audit_execution_note": {
+    "environment": "pure JavaScript functions isolate, previously retrieved complete original JSON/text and byte-hash audit",
+    "initial_local_review_shape_error": "TypeError in reviewer wrapper passed array of core pins to mapping-indexed auditor; corrected wrapper to role-keyed mapping. No remote process, model, numeric checker or original evidence was altered or retried.",
+    "original_producer_and_qualification_failures_preserved": true
+  },
+  "frozen_plan": {
+    "blob": "88f50b49769594d0d87936b54d93def78a1d0465",
+    "bytes": 10981,
+    "sha256": "aa6e961a4df91ab6f7c691c06ae8c7d329d896994415d51f533eed588acd8edc"
+  },
+  "output_git_custody": {
+    "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "f0a04188a05552a8036ca605decc850b9f5dcd11",
+    "prefix": "qualification/wsp_cd3d_20261129/followup_v1/laya_native_scorer3/actual_v1/",
+    "whole_binary_bytes_read": 286768,
+    "records_byte_sha256_checked": 20,
+    "record_float32_error_recomputations": 0
+  }
+}

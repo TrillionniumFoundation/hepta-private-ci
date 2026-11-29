@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.public-wsp-released-reader-data-preparation-protocol.v1",
+  "status": "FROZEN_SOURCE_AWAITING_ROOT_REVIEW_NO_EXECUTION",
+  "purpose": "Prepare exactly four complete official ARC validation/test Parquet files at one fixed public dataset revision; bind raw directory metadata, LFS identities and full file bytes before any table decoding or numerical work.",
+  "task_key": "released-reader-opus-mem-assoc2-arc-data-v1-20261129-cd3d",
+  "host": "ai395",
+  "root": "/home/qq/.local/share/hepta-research/released-reader-opus-mem-assoc2-cd3d-20261129-v1/data_preparation_v1",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "blob": "9df54acc948e41374ca10d4ac4b8184c0f57ffba",
+    "bytes": 20404,
+    "sha256": "dd1c022add7efb0e336405664d74af84d6f33e3f9aa893562f831264f1293ce1"
+  },
+  "source_inventory": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "blob": "41cac7c8f1f800950e9f493a072d66107139d271",
+    "bytes": 34443,
+    "sha256": "f53dbf3473e6f0432d6a35ca534c9955072d2b20d3355b2db1f63f545c162b60"
+  },
+  "interpreter": {
+    "path": "/usr/bin/python3.14",
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "source_of_pin": "Already audited Laya ai395 environment identity; this task independently rechecks the executable before dispatch and again in its child.",
+    "flags": [
+      "-I",
+      "-B"
+    ],
+    "imports": "Python standard library only; no NumPy/Pandas/Arrow/Torch/model imports."
+  },
+  "fixed_pair": {
+    "upstream_repository": "effl-lab/Weight-Space-Programming",
+    "head": "c3324efa7e8aeec9ff7b7303094799b67a20793b",
+    "reader": "models/opus/mem_assoc2-arc_blind_K0_r0",
+    "comparison": "bm25/text/mem_assoc2-arc_blind_K0_r0.txt",
+    "bm25_variant": "stemmed",
+    "selection_frozen_before_dataset_payloads": true
+  },
+  "dataset": {
+    "official_repository": "allenai/ai2_arc",
+    "revision": "210d026faf9955653af8916fad021475a3f00453",
+    "metadata_api": "https://huggingface.co/api/datasets/allenai/ai2_arc",
+    "revision_evidence": "Official API directly read by root agent team; reported public/non-gated revision and lastModified 2023-12-21. This is a fresh explicit pin, not a recovered author-run cache hash.",
+    "license_from_official_card": "CC-BY-SA-4.0",
+    "metadata_requests": [
+      "https://huggingface.co/api/datasets/allenai/ai2_arc/tree/210d026faf9955653af8916fad021475a3f00453/ARC-Easy",
+      "https://huggingface.co/api/datasets/allenai/ai2_arc/tree/210d026faf9955653af8916fad021475a3f00453/ARC-Challenge"
+    ],
+    "files": [
+      "ARC-Easy/validation-00000-of-00001.parquet",
+      "ARC-Easy/test-00000-of-00001.parquet",
+      "ARC-Challenge/validation-00000-of-00001.parquet",
+      "ARC-Challenge/test-00000-of-00001.parquet"
+    ],
+    "payload_url_template": "https://huggingface.co/datasets/allenai/ai2_arc/resolve/210d026faf9955653af8916fad021475a3f00453/{exact_path}",
+    "author_historical_dataset_full_sha_available": false,
+    "current_payload_lfs_sha_and_size": "Read from exact fixed-revision metadata, validate canonical 64-hex SHA256/int size, durably freeze FIXED_INPUT_PINS.json before the first of four payload GETs.",
+    "official_cache_layout": "A new HF_HOME containing exactly one datasets--allenai--ai2_arc/snapshots/<revision> directory, with only these four files. This makes the upstream glob(...snapshots/*...)[0] deterministic in a later reviewed score run."
+  },
+  "requests_and_bounds": {
+    "logical_top_level_gets_max": 6,
+    "metadata_gets": 2,
+    "full_payload_gets": 4,
+    "redirect_hops_per_get_max": 4,
+    "automatic_retries": 0,
+    "range_requests": 0,
+    "authorization_headers": 0,
+    "proxy_environment_inherited": false,
+    "acceptable_response_status": 200,
+    "content_encoding": "identity only",
+    "allowed_https_hosts": [
+      "huggingface.co",
+      "*.huggingface.co",
+      "hf.co",
+      "*.hf.co"
+    ],
+    "redirect_note": "Only the ordinary HTTPS redirect chain from the exact official fixed-revision request. Reject credentials/non-HTTPS/unknown hosts; no endpoint or account substitution. Signed query strings are excluded from reports.",
+    "per_metadata_bytes_max": 262144,
+    "per_payload_bytes_max": 2097152,
+    "total_transfer_bytes_max": 8912896,
+    "socket_timeout_seconds": 12,
+    "worker_wall_alarm_seconds": 110,
+    "worker_cpu_seconds": 10,
+    "worker_address_space_bytes": 134217728,
+    "worker_peak_rss_acceptance_kib": 131072,
+    "worker_file_size_bytes": 4194304,
+    "worker_open_fds": 64,
+    "supervisor_wall_seconds": 120,
+    "termination_reap_allowance_seconds": 3,
+    "supervisor_cpu_seconds": 15,
+    "supervisor_address_space_bytes": 268435456,
+    "supervisor_file_size_bytes": 16777216,
+    "supervisor_open_fds": 128,
+    "measured_terminal_cost_scope": "PROCESS records complete worker+setup wall, wait4 CPU/RSS, returncode/reaped, source/python pins and stdout/stderr hashes. Its own tiny receipt publication follows that sample and is explicitly marked; external PTY terminal receipt provides final completion. No bound is described as a hard real-time scheduling guarantee."
+  },
+  "lifecycle": [
+    "Create source/protocol in the new task parent with exact bytes, independently read back full SHA; no scientific imports or execution.",
+    "Root reviews this source/protocol. No dataset-preparation dispatch before that review is accepted.",
+    "Launch supervise exactly once with the fixed task idempotency key, expected source SHA and fixed output path; existing output directory is a rejection, not a resume or overwrite.",
+    "Supervisor verifies ordinary pinned Python and pinned source, creates the new directory/CONTROL_INTENT/LAUNCH_INTENT using create-only files, and makes at most one fetch child.",
+    "Child has parent-death SIGKILL with parent PID race checks before exec; child memory/CPU/fd/file bounds are set before execution. Supervisor owns its new process group and bounds kill/reap.",
+    "For each request save the complete immutable intent; save original metadata raw bytes and complete response receipts, including bytes/SHA and sanitized redirect identities.",
+    "After both directory metadata records, freeze all four LFS pins before content download. Require the exact named file once, finite integer size below the cap and lowercase full SHA.",
+    "Stream each original complete content response to a create-only .PARTIAL; preserve failures. Verify size/LFS SHA, read back/hash all bytes, then publish the cache file without overwriting and fsync.",
+    "Write RESULT and PROCESS. PASS requires all four files, whole-content hashes/readbacks, no retries, successful reaped child and accepted wall/CPU/RSS. Otherwise retain FAIL/UNKNOWN and partial artifacts.",
+    "Review resulting four-file pins before separately freezing any reader/BM25 inference protocol."
+  ],
+  "exact_nonexecution_scope": {
+    "parquet_decodes": 0,
+    "question_or_label_inspection": 0,
+    "reader_model_imports": 0,
+    "reader_model_builds": 0,
+    "reader_forward_calls": 0,
+    "bm25_solver_calls": 0,
+    "gradient_steps": 0,
+    "writer_api_calls": 0,
+    "cargo_invocations": 0
+  },
+  "earlier_observation_note": "An official dataset card open showed train examples before this preparation; the pair had already been fixed, and no validation/test payload was decoded or used for pair selection. Do not rewrite that history as absolutely no public question ever viewed.",
+  "cloud_resource_scope": "Original Kaggle submission remains UNKNOWN after submit499/GetKernel403; original Colab later reported allocation_absent while its earlier delivery UNKNOWN is preserved. No verified currently owned cloud worker is available for this new intent. This bounded metadata/content-only preparation uses the existing ai395 CPU host and never resubmits old cloud identities.",
+  "no_inference_authorization": "This protocol covers content preparation only. It does not authorize the as-yet-unfrozen reader/BM25 numerical driver, third-party dependency installation, test selection, new model generation, or a training baseline.",
+  "prior_preparation_limitations": "The web parser could read the official API/card but did not expose fixed-revision tree/raw-Parquet URLs. Those unsupported opens were not downloads, not permission bypass, and not evidence that the official files are absent."
+}

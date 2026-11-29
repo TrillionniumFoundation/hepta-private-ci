@@ -1,0 +1,503 @@
+{
+  "schema": "hepta.pocket4.current-model-readonly-refresh.v6",
+  "review_clock_observation": "2026-11-29 09:59:00 UTC",
+  "scope": "Fresh bounded read-only observations; this is not a group-atomic snapshot, a live-model forward, or recovery of the prior UNKNOWN terminal.",
+  "service_observation": {
+    "trainer": {
+      "main_pid": 3298,
+      "state": "active running"
+    },
+    "evaluator": {
+      "main_pid": 3209,
+      "state": "active running"
+    },
+    "execution": {
+      "main_pid": 0,
+      "state": "activating auto-restart",
+      "exec_main_status": 6
+    },
+    "observation_scope": "systemctl user-unit metadata from the one completed exact three-unit request; no ExecStart or environment values returned."
+  },
+  "scheduler": {
+    "file": {
+      "path": "/home/alex/.local/state/heptatrader/neuron-learning/laya-resident-reset-1791349390533/control/status.json",
+      "bytes": 16225,
+      "sha256": "b69e93595439ea957a0e308cf913a623016efbe00119a5af944ef49c0b052144"
+    },
+    "at_ms": 1795945531668,
+    "state": "HOLD_NEW_TRAINING_FORWARD_WINDOW",
+    "job_counts": {
+      "ADMITTED": 0,
+      "COMPLETED": 114,
+      "FAILED": 2,
+      "RUNNING": 0
+    },
+    "blockers": [
+      "HOST_AVAILABLE_MEMORY_BELOW_8GIB",
+      "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+    ],
+    "last_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "next_calendar_eligible_at_ms": 1795990500000,
+    "configured_calendar_is_not_a_promise_of_data_availability": true,
+    "memory": {
+      "MemAvailable": 7003443200,
+      "MemTotal": 32171085824,
+      "SwapFree": 8192,
+      "SwapTotal": 8589930496
+    },
+    "memory_minimum_bytes": 8589934592,
+    "psi": {
+      "avg10": 0.05,
+      "avg60": 0.05
+    },
+    "attribution_partial": true,
+    "attribution_causality_not_established": true,
+    "completed_jobs_are_cumulative_updates": false,
+    "optimizer_reset_each_job": true,
+    "rows_reserved": false,
+    "broker_orders_sent": 0,
+    "automatic_trading": false
+  },
+  "source_readiness": {
+    "path": "/home/alex/.local/state/heptatrader/neuron-learning/source-readiness/61995fcedc2993d7ac33d2ed86c9613068c5a3ecd0d1c377e612639cd5a0958f/status.json",
+    "bytes": 49052,
+    "sha256": "cbc04d0f0b3c033f9ef209e7cede9b257d0b17302de570460f2915e45692ee08",
+    "selected_original_fields": [
+      {
+        "key_path": [
+          "assessment_elapsed_ms"
+        ],
+        "value": 27
+      },
+      {
+        "key_path": [
+          "at_ms"
+        ],
+        "value": 1795945242894
+      },
+      {
+        "key_path": [
+          "automatic_trial_registration"
+        ],
+        "value": false
+      },
+      {
+        "key_path": [
+          "cached_result_may_grant_ready"
+        ],
+        "value": false
+      },
+      {
+        "key_path": [
+          "counts",
+          "INPUT_UNAVAILABLE"
+        ],
+        "value": 24
+      },
+      {
+        "key_path": [
+          "latest_quote_age_at_publish_ms"
+        ],
+        "value": 2176889930
+      },
+      {
+        "key_path": [
+          "latest_quote_age_ms"
+        ],
+        "value": 2176889904
+      },
+      {
+        "key_path": [
+          "latest_source_quote_ms"
+        ],
+        "value": 1793768352990
+      },
+      {
+        "key_path": [
+          "old_failed_windows_changed"
+        ],
+        "value": false
+      },
+      {
+        "key_path": [
+          "orders_sent"
+        ],
+        "value": 0
+      },
+      {
+        "key_path": [
+          "past_probe_labels_are_not_independent_efficacy_samples"
+        ],
+        "value": true
+      },
+      {
+        "key_path": [
+          "period_sha256"
+        ],
+        "value": "61995fcedc2993d7ac33d2ed86c9613068c5a3ecd0d1c377e612639cd5a0958f"
+      },
+      {
+        "key_path": [
+          "probe_results_at_ms"
+        ],
+        "value": 1795945197893
+      },
+      {
+        "key_path": [
+          "published_at_ms"
+        ],
+        "value": 1795945242920
+      },
+      {
+        "key_path": [
+          "schema"
+        ],
+        "value": "heptatrader.quote-readiness-status.v1"
+      },
+      {
+        "key_path": [
+          "source_asof_ms"
+        ],
+        "value": 1795945197893
+      },
+      {
+        "key_path": [
+          "source_assessed_at_ms"
+        ],
+        "value": 1795945197893
+      },
+      {
+        "key_path": [
+          "source_revalidation_pending"
+        ],
+        "value": true
+      },
+      {
+        "key_path": [
+          "source_verified_at_ms"
+        ],
+        "value": 1795945197893
+      },
+      {
+        "key_path": [
+          "state"
+        ],
+        "value": "HOLD_NEW_FUSION_WINDOW"
+      },
+      {
+        "key_path": [
+          "trading_authority"
+        ],
+        "value": false
+      },
+      {
+        "key_path": [
+          "unusable"
+        ],
+        "value": 24
+      },
+      {
+        "key_path": [
+          "usable"
+        ],
+        "value": 0
+      }
+    ],
+    "latest_source_quote_iso_utc": "2026-11-04T04:59:12.990Z"
+  },
+  "current_candidate": {
+    "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "created_at_ms": 1793830627075,
+    "created_at_iso_utc": "2026-11-04T22:17:07.075Z",
+    "parent_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+    "base_revision": "e4e9ddf21a7b1903b7acffd8814ad4307bf63a67",
+    "adapter_bytes": 9988,
+    "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "manifest_bytes": 219353,
+    "manifest_sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+    "status": "REQUIRES_INDEPENDENT_FUTURE_EVALUATION",
+    "trainable_parameters": 2379,
+    "changed_parameters_declared": 2251,
+    "price_raw_training_measurement": {
+      "action_target_counts": {
+        "0": 20,
+        "1": 20,
+        "None": 0
+      },
+      "candidate_brier": 0.9829791057854891,
+      "candidate_ce": 2.3504293709993362,
+      "parent_brier": 0.9836789630353451,
+      "parent_ce": 2.352705989032984,
+      "price_parent_target_counts": {
+        "0": 1,
+        "1": 31,
+        "None": 0
+      },
+      "rows": 32,
+      "training_only": true,
+      "unique_action_labels": 40
+    },
+    "price_calibration_training_measurement": {
+      "additional_independent_rows": 0,
+      "exact_prior_fallback": false,
+      "fit_objective": "MEAN_MULTICLASS_BRIER",
+      "future_value_proven": false,
+      "held_out": false,
+      "model_weight": 0.0397510467570488,
+      "models": {
+        "calibrated_child": {
+          "hits": 9,
+          "mean_brier": 0.7949825827383402,
+          "mean_nll": 1.6834371928823815
+        },
+        "raw_child": {
+          "hits": 1,
+          "mean_brier": 0.9829790930804314,
+          "mean_nll": 2.3504294451001884
+        },
+        "train_prior": {
+          "hits": 9,
+          "mean_brier": 0.7950361604207759,
+          "mean_nll": 1.6838880218104881
+        },
+        "uniform": {
+          "hits": 0,
+          "mean_brier": 0.8571428571428573,
+          "mean_nll": 1.9459101490553135
+        }
+      },
+      "rows": 32,
+      "training_only": true
+    },
+    "price_calibration_model_weight": 0.0397510467570488,
+    "price_calibrated_prior_brier_gap": 0.00005357768243563488,
+    "price_optimizer_steps": 64,
+    "price_unique_rows": 32,
+    "price_presentations": 128,
+    "action_unique_rows": 40,
+    "action_optimizer_steps": 80,
+    "action_presentations": 160,
+    "action_profile": {
+      "action_distribution_scope": {
+        "execution_success_probability": false,
+        "future_original_observation_validation_required": true,
+        "gradient_population": "DISJOINT_LABEL_BALANCED_CLOSED_PARENT_CORRECTNESS_PAIRS",
+        "natural_population_correct_probability_calibrated": false,
+        "temperature_population": "FROZEN_SELECTED_CLOSED_PARENT_ROWS"
+      },
+      "action_gradient_target": "ACT_ADAPTER_ONLY_SEPARATE_OPTIMIZER",
+      "action_head_trade_permission": false,
+      "action_optimizer_admitted": true,
+      "action_refusal_reason": null,
+      "action_temperature_training_only": 2688.9150390625,
+      "batch_balance_strategy": "DISJOINT_ONE_ACT_ONE_ESCALATE_UNWEIGHTED_CE",
+      "broker_orders_sent": 0,
+      "closed_action_source_id": "42b35ca1ba056dd6d72d8c2fcdeb4dac8ff20304c9a2c181fe3fd6691fc9bf18",
+      "labels": {
+        "ACT_correct": 20,
+        "ESCALATE_wrong": 20
+      },
+      "model_promotion": false,
+      "price_learning_not_disallowed": true,
+      "price_population_filtered_by_action_labels": false,
+      "profile_id": "dde97cdc565f3e5b976fb4c2768a7dd15ea678dd0faa8dbba1520160912f82ed",
+      "raw_pretrained_action_logit_interface_unchanged": true,
+      "schema": "heptatrader.laya-resident-action-v2-research.v1",
+      "train_cutoff_ms": 1792623155574,
+      "training_p90_abs_action_logit_margin": 2688.9150390625,
+      "training_row_ids_digest": "b2622dc57a8a6c692d00ed9c54f42e7571fd0e0962d4a7578722512cb5f4fdd0",
+      "training_rows": 40
+    },
+    "action_measured_original_execution": {
+      "action_head_forward_calls": 80,
+      "encoder_forward_calls": 20,
+      "gpu_synchronized": true,
+      "wall_seconds": 26.224687003996223
+    },
+    "original_training_wall_seconds": 100.90378057898488,
+    "original_utility": -0.24927276745438576,
+    "utility_authorization_effect": "NONE",
+    "pnl_reward_used": false,
+    "automatic_cutover": false
+  },
+  "byte_analysis": {
+    "schema": "hepta.pocket4.current-adapter-byte-comparison.v1",
+    "source": "Complete version-bound adapter bytes, immutable current candidate metadata and actual current configured parent bytes.",
+    "parent": {
+      "bytes": 9572,
+      "sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+      "header_bytes": 312
+    },
+    "candidate": {
+      "bytes": 9988,
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "header_bytes": 464,
+      "manifest_sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+      "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a"
+    },
+    "tensors": [
+      {
+        "tensor": "model.act_head.2.A",
+        "shape": [
+          1,
+          64
+        ],
+        "dtype": "F32",
+        "bytes": 256,
+        "words": 64,
+        "sha256": "cd44e16092a00abfefd88451f0ac33492eeb9b7135c6ffe549833c9726878999",
+        "present_in_configured_parent": false,
+        "parent_sha256": null,
+        "changed_words": null,
+        "changed_bytes": null,
+        "nonfinite_words": 0
+      },
+      {
+        "tensor": "model.act_head.2.B",
+        "shape": [
+          2,
+          1
+        ],
+        "dtype": "F32",
+        "bytes": 8,
+        "words": 2,
+        "sha256": "21f3e60d588f19467fdade8d513fff9ceb9403d1837c3cf919c3d3959b0dbc4f",
+        "present_in_configured_parent": false,
+        "parent_sha256": null,
+        "changed_words": null,
+        "changed_bytes": null,
+        "nonfinite_words": 0
+      },
+      {
+        "tensor": "model.scorer.1.A",
+        "shape": [
+          2,
+          768
+        ],
+        "dtype": "F32",
+        "bytes": 6144,
+        "words": 1536,
+        "sha256": "0df83a748ddb2bb16c70f77b293f2977a3c0d984c843f8a70c2bfbfc15dc8607",
+        "present_in_configured_parent": true,
+        "parent_sha256": "3304544c5067dfdc4ed533dd1cfc63ec7cd120ac79edb1a457f9260d363f6e41",
+        "changed_words": 1536,
+        "changed_bytes": 5607,
+        "nonfinite_words": 0
+      },
+      {
+        "tensor": "model.scorer.1.B",
+        "shape": [
+          4,
+          2
+        ],
+        "dtype": "F32",
+        "bytes": 32,
+        "words": 8,
+        "sha256": "8d94f739bb987cbe39966e4ffd75084245a97b2ea6ce7d06f1987bfcb3f13832",
+        "present_in_configured_parent": true,
+        "parent_sha256": "4b11e0a36481bd118c3b100eb6792f35c8893e1f28b1e12c14ca7411e2abe6e0",
+        "changed_words": 8,
+        "changed_bytes": 30,
+        "nonfinite_words": 0
+      },
+      {
+        "tensor": "model.scorer.3.A",
+        "shape": [
+          1,
+          768
+        ],
+        "dtype": "F32",
+        "bytes": 3072,
+        "words": 768,
+        "sha256": "0fd9497da3a574aad9b97d5527487f9d9a07f4339433961c24cff033657bd595",
+        "present_in_configured_parent": true,
+        "parent_sha256": "d5a373621c69d9c9b67cf52507fa77889c57041da9749289f8ac6a26dd1158ee",
+        "changed_words": 669,
+        "changed_bytes": 2241,
+        "nonfinite_words": 0
+      },
+      {
+        "tensor": "model.scorer.3.B",
+        "shape": [
+          1,
+          1
+        ],
+        "dtype": "F32",
+        "bytes": 4,
+        "words": 1,
+        "sha256": "7017ca1b53a4f2036ae5da8e9bf7a46245097e8cfac0b9db83da539aca048370",
+        "present_in_configured_parent": true,
+        "parent_sha256": "bf42cd08f7a28335523b91c682499031f3d63f4675ae164fc72894404bbe934d",
+        "changed_words": 1,
+        "changed_bytes": 4,
+        "nonfinite_words": 0
+      }
+    ],
+    "common_price_tensor_word_count": 2313,
+    "common_price_changed_words": 2214,
+    "original_price_changed_word_claims": [
+      {
+        "tensor": "model.scorer.1.A",
+        "actual_changed_words": 1536,
+        "declared_changed_words": 1536,
+        "matches": true
+      },
+      {
+        "tensor": "model.scorer.1.B",
+        "actual_changed_words": 8,
+        "declared_changed_words": 8,
+        "matches": true
+      },
+      {
+        "tensor": "model.scorer.3.A",
+        "actual_changed_words": 669,
+        "declared_changed_words": 669,
+        "matches": true
+      },
+      {
+        "tensor": "model.scorer.3.B",
+        "actual_changed_words": 1,
+        "declared_changed_words": 1,
+        "matches": true
+      }
+    ],
+    "new_act_words": 66,
+    "missing_parent_ACT_A_not_counted_as_changed": true,
+    "original_ACT_35_A_and_2_B_change_claim_not_independently_reconstructed": true,
+    "nonfinite_check": "IEEE754 exponent bits only, no numeric F32 decode",
+    "model_forwards": 0,
+    "gradient_steps": 0,
+    "weight_writes": 0
+  },
+  "interpretation": [
+    "At the observed scheduler time there was no running/admitted training job, although the trainer/evaluator services were alive.",
+    "The configured parent remains the exact 9572-byte adapter SHA52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73 used by the fixed Laya suffix qualification.",
+    "The last trained candidate is a different 9988-byte, six-tensor object. Its PRICE scorer1 and scorer3 weights changed and ACT adds two tensors. The old cached-prefix suffix qualification is not automatically a full-model qualification of this candidate.",
+    "The two ACT outputs mean ACT_correct versus ESCALATE_wrong on balanced closed parent-correctness labels. They are not Call/Put payoffs, natural-population execution probabilities, or trade permission.",
+    "All 2379 current F32 words have finite exponent bits. This rules out NaN/Inf in this adapter, not arbitrary functional weight defects.",
+    "Both raw and calibrated metrics shown here reuse training data. The calibrated child has 9/32 hits, equal to its fitted prior. The prior-to-calibrated-child Brier reduction is only a descriptive training result.",
+    "Source freshness, memory admission, forward-window feasibility and authoritative execution facts cannot be synthesized by modifying weights."
+  ],
+  "retained_observation_failures": [
+    {
+      "scope": "checkpoint identity reader V1",
+      "source_blob": "cc676fdc779d054754d037e10511dfc34a12260f",
+      "session": "dpty-83bc9c7c1e8c951ed930be32698531a44d3ea49b5ce06368ca7e16a3d2ca1102",
+      "exit_code": 1,
+      "reason": "read cap 65536 rejected the actual 219353-byte candidate metadata; later ordinary immutable version-bound reads retrieved its full original bytes",
+      "model_calls": 0,
+      "writes": 0
+    },
+    {
+      "scope": "root JSON display helpers",
+      "reason": "Typed-array string mapping corrected to Array.from for header UTF8; learning_curve was an object, so a display-only .map call was corrected. Previously verified bytes and completed reads were not altered.",
+      "model_calls": 0
+    }
+  ],
+  "prior_unknown_terminal_recovered": false,
+  "new_model_forwards": 0,
+  "new_gradient_steps": 0,
+  "new_parameter_writes": 0,
+  "service_mutations": 0,
+  "broker_orders": 0
+}

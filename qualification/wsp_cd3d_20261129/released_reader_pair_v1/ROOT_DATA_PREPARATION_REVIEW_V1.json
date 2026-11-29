@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.released-reader-data-preparation-root-source-review.v1",
+  "reviewer": "/root",
+  "review_time_utc": "2026-11-29 08:44:50 UTC",
+  "status": "APPROVED_ONE_FIXED_CONTENT_PREPARATION_NOT_INFERENCE",
+  "source": {
+    "blob": "9df54acc948e41374ca10d4ac4b8184c0f57ffba",
+    "bytes": 20404,
+    "sha256": "dd1c022add7efb0e336405664d74af84d6f33e3f9aa893562f831264f1293ce1",
+    "whole_source_read": true
+  },
+  "protocol": {
+    "blob": "2f9c497c80779f1e3ccca522908b62e367674b34",
+    "bytes": 8412,
+    "sha256": "73a343e7ef20d82217de2af4a2a6d5db35816d367d85ce458ee1f439176558e0",
+    "whole_source_read": true
+  },
+  "upstream_source_inventory": {
+    "blob": "41cac7c8f1f800950e9f493a072d66107139d271",
+    "bytes": 34443,
+    "sha256": "f53dbf3473e6f0432d6a35ca534c9955072d2b20d3355b2db1f63f545c162b60",
+    "root_whole_metadata_hash_checked": true,
+    "root_all133_sources_reviewed": false
+  },
+  "task_key": "released-reader-opus-mem-assoc2-arc-data-v1-20261129-cd3d",
+  "checks": [
+    "Exactly two official fixed-revision directory requests and four whole validation/test files; no retry or Range request.",
+    "All four exact paths and their finite integer LFS sizes/SHA256 are frozen before any payload download.",
+    "Bounded HTTPS-only redirects to official configured HF domains; no inherited proxy or authorization headers; signed query text absent from response reports.",
+    "Only Python stdlib, no Parquet/table decoding, model import, reader/BM25 call, or dependency installation.",
+    "Create-only task claim, at most one child, original source and interpreter full-byte pins checked by both supervisor and child.",
+    "Original 128MiB/10CPU-second/110-second worker and 120-second supervisor limits, bounded process-group termination/reap, ordinary executable and parent-death signal checks.",
+    "Every whole payload is size/SHA checked against LFS, re-read fully, then published without overwrite; failures retain partial bytes and explicit records."
+  ],
+  "limits": [
+    "Approval applies to these pinned sources and a single dataset-content preparation only.",
+    "A fixed current dataset revision is not proof of the authors' historical exact cache identity.",
+    "The official reader and matching BM25 numerical plan require separate concrete review before execution.",
+    "The root observed two h_file_info SSH connection-closed errors on ai395 and rog; this is not proof that the next normal owned PTY dispatch will succeed."
+  ],
+  "scientific_execution_before_review": {
+    "reader_forwards": 0,
+    "bm25_calls": 0,
+    "gradient_steps": 0,
+    "writer_api_calls": 0
+  },
+  "unknown_policy": "Reconcile the original task key; do not blind-resubmit if acknowledgement or terminal state is unknown."
+}

@@ -1,0 +1,147 @@
+name: Reuse original conditional ELF for first fixed parity
+
+on:
+  push:
+    branches: ['research/wsp-ndu-original-elf-recovery-20261129-v1']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ndu-original-elf-first-parity-recovery-v1-20261129-cd3d
+  cancel-in-progress: false
+
+jobs:
+  first-actual-parity:
+    if: >-
+      github.repository == 'TrillionniumFoundation/hepta-runtime' &&
+      github.event.created == false &&
+      github.event.before == 'e6d35549caa7642e29ff06b61596c9c1ac25370c' &&
+      github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      EXPECTED_HEAD_SHA: cdd5f18c9f9e9f5d0d4f54aa7380bf0e2cd4f1c7
+      NDU_WRAPPER_SOURCE_HEAD: ${{ github.sha }}
+    steps:
+      - name: Checkout the exact reviewed recovery source and original parent
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+
+      - name: Pin recovery source and create a separate original-source worktree
+        run: |
+          python3 -I -B - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          import signal, subprocess, time
+          if os.environ.get("GITHUB_RUN_ATTEMPT") != "1":
+              raise RuntimeError("no recovery rerun allowed")
+          if os.environ.get("GITHUB_REF") != "refs/heads/research/wsp-ndu-original-elf-recovery-20261129-v1":
+              raise RuntimeError("fixed recovery branch required")
+          repo = Path.cwd().resolve(strict=True)
+          temporary = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          root = temporary / "ndu-recovery-launch-v1"
+          root.mkdir(mode=0o700, exist_ok=False)
+          pins = [{"path":"qualification/ndu_conditional_recovery_20261129/qualify_ndu_recovery.py","bytes":32343,"sha256":"ff8fc092509b945fa174bd43db0ccd44decf3ad11715ce718ac78644ab8b5b46"},{"path":"qualification/ndu_conditional_recovery_20261129/EXACT_WRAPPER_DELTA_V1.json","bytes":29047,"sha256":"494cebba4621a9dba451f23fcb26923a7a57a2cb2578a04b3f504429f030d58c"},{"path":"qualification/ndu_conditional_recovery_20261129/PROTOCOL_V2.json","bytes":13008,"sha256":"71432cba97be081aff7d8f2dc6fec6087bbea4b1b18f0164e4c390838ffee3bd"},{"path":"qualification/ndu_conditional_recovery_20261129/original_native_artifact.zip","bytes":328815,"sha256":"8d8af26c5a97fe2399333c8915350566965ee16db1eebaa57b80ec21bdc9199c"},{"path":"qualification/ndu_conditional_recovery_20261129/original_failed_evidence_artifact.zip","bytes":8841,"sha256":"15554118680369cb96355348d6b0219050f84b1c2cae29ad2e2ed4ba1cae40f4"}]
+          for pin in pins:
+              raw = (repo / pin["path"]).read_bytes()
+              if len(raw) != pin["bytes"] or hashlib.sha256(raw).hexdigest() != pin["sha256"]:
+                  raise RuntimeError("recovery source/archive pin mismatch")
+          receipt = {
+              "schema": "hepta.ndu.recovery-source-stage.v1",
+              "wrapper_source_head": os.environ["GITHUB_SHA"],
+              "compiled_source_head": "cdd5f18c9f9e9f5d0d4f54aa7380bf0e2cd4f1c7",
+              "files": pins, "fixture_launches": 0, "cargo_invocations": 0,
+          }
+          with (root / "SOURCE_STAGE.json").open("xb") as stream:
+              stream.write((json.dumps(receipt, sort_keys=True, indent=2) + "\n").encode())
+              stream.flush()
+              os.fsync(stream.fileno())
+          argv = ["git", "worktree", "add", "--detach", str(temporary / "ndu-original-cdd"),
+                  "cdd5f18c9f9e9f5d0d4f54aa7380bf0e2cd4f1c7"]
+          began = time.monotonic()
+          child = None
+          timed_out = False
+          error = None
+          cleanup_error = None
+          with (root / "WORKTREE.stdout").open("xb") as stdout, (root / "WORKTREE.stderr").open("xb") as stderr:
+              try:
+                  child = subprocess.Popen(argv, cwd=repo, stdin=subprocess.DEVNULL,
+                                           stdout=stdout, stderr=stderr, start_new_session=True)
+                  child.communicate(timeout=30)
+              except subprocess.TimeoutExpired:
+                  timed_out = True
+              except BaseException as exc:
+                  error = {"type": type(exc).__name__, "message": str(exc)}
+              finally:
+                  if child is not None and child.poll() is None:
+                      try:
+                          os.killpg(child.pid, signal.SIGKILL)
+                      except ProcessLookupError:
+                          pass
+                      try:
+                          child.communicate(timeout=1)
+                      except BaseException as exc:
+                          cleanup_error = {"type": type(exc).__name__, "message": str(exc)}
+                  stdout.flush()
+                  stderr.flush()
+                  os.fsync(stdout.fileno())
+                  os.fsync(stderr.fileno())
+          process = {
+              "schema": "hepta.ndu.recovery-worktree-process.v1",
+              "argv": argv, "cwd": str(repo),
+              "pid": child.pid if child is not None else None,
+              "returncode": child.poll() if child is not None else None,
+              "reaped": child is not None and child.poll() is not None,
+              "timeout": timed_out, "exception": error, "cleanup_error": cleanup_error,
+              "wall_seconds": time.monotonic() - began,
+              "scope": "Source metadata setup only, outside the separate 130-second parity run; no compiler or fixture.",
+          }
+          for name in ["stdout", "stderr"]:
+              raw = (root / ("WORKTREE." + name)).read_bytes()
+              process[name] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+          with (root / "WORKTREE_PROCESS.json").open("xb") as stream:
+              stream.write((json.dumps(process, sort_keys=True, indent=2) + "\n").encode())
+              stream.flush()
+              os.fsync(stream.fileno())
+          if process["returncode"] != 0 or not process["reaped"] or timed_out or error is not None or cleanup_error is not None:
+              raise RuntimeError("original source worktree incomplete; no fixture")
+          print(json.dumps({"status": "PINNED_RECOVERY_SOURCE_AND_ORIGINAL_WORKTREE_READY",
+                            "compiled_source_head": receipt["compiled_source_head"],
+                            "wrapper_source_head": receipt["wrapper_source_head"]}, sort_keys=True))
+          PY
+
+      - name: Restore original build bytes without compilation or native execution
+        env:
+          NDU_COMPILED_SOURCE_ROOT: ${{ runner.temp }}/ndu-original-cdd
+        run: |
+          python3 -I -B qualification/ndu_conditional_recovery_20261129/qualify_ndu_recovery.py stage-reuse \
+            --output-root "$RUNNER_TEMP/ndu-native-recovery-v1" \
+            --wrapper-sha256 ff8fc092509b945fa174bd43db0ccd44decf3ad11715ce718ac78644ab8b5b46 \
+            --original-archive "$GITHUB_WORKSPACE/qualification/ndu_conditional_recovery_20261129/original_native_artifact.zip" \
+            --failed-evidence-archive "$GITHUB_WORKSPACE/qualification/ndu_conditional_recovery_20261129/original_failed_evidence_artifact.zip"
+
+      - name: Execute the first actual fixed V2 batch with the old source-bound ELF
+        env:
+          NDU_COMPILED_SOURCE_ROOT: ${{ runner.temp }}/ndu-original-cdd
+        run: |
+          python3 -I -B qualification/ndu_conditional_recovery_20261129/qualify_ndu_recovery.py run \
+            --output-root "$RUNNER_TEMP/ndu-native-recovery-v1" \
+            --wrapper-sha256 ff8fc092509b945fa174bd43db0ccd44decf3ad11715ce718ac78644ab8b5b46 \
+            --artifact-id 15302336341 \
+            --artifact-digest sha256:8d8af26c5a97fe2399333c8915350566965ee16db1eebaa57b80ec21bdc9199c
+
+      - name: Retain original byte custody and every new process result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ndu-first-parity-recovery-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/ndu-native-recovery-v1/
+            ${{ runner.temp }}/ndu-recovery-launch-v1/
+            !${{ runner.temp }}/ndu-native-recovery-v1/build/conditional_compile
+          if-no-files-found: warn
+          retention-days: 14

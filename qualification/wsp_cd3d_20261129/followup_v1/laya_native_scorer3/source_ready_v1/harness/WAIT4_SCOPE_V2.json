@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.laya.scorer3.outer-wait4-scope-source-review.v1",
+  "state": "SOURCE_REVIEW_NO_PROCESSES_RUN",
+  "sources": [
+    {
+      "url": "https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux.git/+/c17fdf62aeecbbaf2c2fd5c494e2089c02b0e75b/kernel/exit.c",
+      "commit": "c17fdf62aeecbbaf2c2fd5c494e2089c02b0e75b",
+      "locations": "wait_task_zombie; lines1193-1194 and1265-1266 call getrusage(p,RUSAGE_BOTH,...); lines1240-1241 add reaped-child CPU;1257 uses max(self maxrss, child cmaxrss).",
+      "retrieval": "Complete relevant primary source section returned by web open."
+    },
+    {
+      "url": "https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux.git/+/refs/tags/v6.1/kernel/sys.c",
+      "locations": "getrusage switch RUSAGE_BOTH: initialize from child counters/cmaxrss then fallthrough RUSAGE_SELF adding own CPU and max own RSS.",
+      "retrieval": "Primary upstream full source opened; getrusage relevant lines1788-1839 read in full; source tagged v6.1."
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/getrusage.2.html",
+      "locations": "RUSAGE_SELF includes calling process threads; RUSAGE_CHILDREN includes waited descendants; maxrss semantics.",
+      "retrieval": "Primary Linux manual."
+    }
+  ],
+  "conclusion": "Outer wait4 accounting for the inner runner must allow its already-budgeted waited scientific/checker descendants. Preserve per-process kernel CPU/AS caps, sampled parent RSS and inner RUSAGE_SELF. Interpret outer CPU as one aggregate, without adding per-child CPU again, and maxrss as a maximum rather than a process-tree RSS sum.",
+  "unchanged_process_limits": {
+    "supervisor_cpu": 30,
+    "native_cpu": 10,
+    "reference_cpu": 20,
+    "checker_cpu": 5,
+    "supervisor_rss": 268435456,
+    "native_rss": 268435456,
+    "reference_rss": 2147483648,
+    "checker_rss": 268435456
+  },
+  "derived_aggregate_bounds": {
+    "cpu_seconds": 65,
+    "maxrss_bytes": 2147483648
+  },
+  "not_new_scientific_budget": true
+}
