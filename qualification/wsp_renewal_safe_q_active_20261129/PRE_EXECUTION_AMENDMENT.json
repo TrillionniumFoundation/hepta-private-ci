@@ -1,0 +1,13 @@
+{
+ "schema": "hepta-v3-pre-execution-source-correction-v1",
+ "prior_published_protocol_sha256": "904495ae49bcbb5763f3f6760e3aa528a36c069855861f3cd716436ec6828a54",
+ "revised_protocol_sha256": "584960cf77357bd68b323be9c7e227345caf1e349840514c0583968f87b56030",
+ "real_v3_model_runs_before_revision": 0,
+ "corrections": [
+  "All explicit Fraction result stages obey the recorded bit cap; independent .75-to-3.5 cap-3 counterexample is retained.",
+  "Nonfinite primal/dual objectives are rejected before trace insertion, keeping failed-parent evidence serializable with allow_nan=False.",
+  "Rational operation accounting advances before each attempted operation, including a cap-aborted operation."
+ ],
+ "unchanged": "V2 target, every A/RHS byte and path, original model/input source pins, solver choice and numerical budgets, original exact ball and actual policy acceptance gates.",
+ "reselection": false
+}

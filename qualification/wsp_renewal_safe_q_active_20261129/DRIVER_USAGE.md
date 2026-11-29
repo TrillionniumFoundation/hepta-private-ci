@@ -2,7 +2,8 @@
 
 Creation status: no real V3 model run. The initial core mathematical CI passed at
 e110af8a01cdc47926e52107a3e54dbc5a4a674f. Independent review then corrected
-Fraction bit-cap coverage at 154fb9c13c99befd6ce398a53549ef770b5be653.
+Fraction bit-cap coverage and strict-JSON failure evidence, completed at
+ab8863b2ad88aa9304e15f11feb88cd813391545.
 The corrected source and this adapter need CI and final independent review
 before one real five-parent run.
 

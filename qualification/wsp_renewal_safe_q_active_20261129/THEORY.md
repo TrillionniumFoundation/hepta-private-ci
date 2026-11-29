@@ -90,3 +90,9 @@ entries. Independent review identified the gap; the corrected implementation
 checks every explicit Fraction result. A cap-3 control uses input .75 and 3.5,
 whose normalized ratio 14/3 exceeds the cap. No real checkpoint ran before
 this correction; the earlier successful mathematical CI is historical only.
+
+A second pre-execution check found that a nonfinite objective could enter the
+trace before abstention and break strict-JSON failure saving. Finiteness is now
+checked first, with an overflow control that confirms the failure ledger is
+serializable. Exact rational operation counters advance before each attempted
+operation, including the operation that causes a bit-cap refusal.
