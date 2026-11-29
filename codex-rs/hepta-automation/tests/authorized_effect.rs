@@ -673,7 +673,7 @@ async fn async_provider_unknown_is_quarantined_and_lookup_not_found_is_proven_ab
     let (store, owner, effect, expected) = prepared_effect_store(&fixture).await;
     let (authority, signed, _authority_dir) = final_use(expected.clone(), "async-unknown");
     let logical_id = format!("taskflow:{}:{}", effect.run_id, effect.step_id);
-    let _key = ProviderEffectKey::for_logical_effect(&effect.destination_id, &logical_id)
+    let key = ProviderEffectKey::for_logical_effect(&effect.destination_id, &logical_id)
         .expect("provider effect key");
     let adapter = RecordingProviderEffectAdapter::new(
         ProviderEffectDispatch::Unknown,
@@ -715,6 +715,16 @@ async fn async_provider_unknown_is_quarantined_and_lookup_not_found_is_proven_ab
         .await
         .expect("pending provider effect");
     assert_eq!(pending.len(), 1);
+    assert_eq!(pending[0].provider_effect_key.as_ref(), Some(&key));
+    let mut different_provider = pending[0].clone();
+    different_provider.provider_effect_key = Some(
+        ProviderEffectKey::for_logical_effect("provider/reconfigured", &logical_id)
+            .expect("distinct key"),
+    );
+    assert_eq!(
+        driver.lookup(&different_provider).await,
+        AuthorizedProviderEffectLookup::Unresolved,
+    );
     assert!(matches!(
         driver.lookup(&pending[0]).await,
         AuthorizedProviderEffectLookup::ProvenAbsent { .. }
