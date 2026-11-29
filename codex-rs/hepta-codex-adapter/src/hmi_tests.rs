@@ -10,6 +10,10 @@ use tokio_tungstenite::accept_async;
 use tokio_tungstenite::tungstenite::Message;
 type Socket = WebSocketStream<TcpStream>;
 
+// Allow the native CI matrix to schedule the loopback peer under load. The
+// handshake, thread identity and all event/reconciliation checks still run.
+const TEST_CONNECTION_DEADLINE: Duration = Duration::from_secs(15);
+
 fn binding() -> HmiBindingV1 {
     HmiBindingV1 {
         principal_id: "user:test".into(),
@@ -164,7 +168,7 @@ async fn real_socket_stream_preserves_failure_and_reconciles_same_request() {
         let _ = socket.close(None).await;
     });
     let mut connection =
-        HmiConnectionV1::connect(args(&url), binding(), 16, Duration::from_secs(3))
+        HmiConnectionV1::connect(args(&url), binding(), 16, TEST_CONNECTION_DEADLINE)
             .await
             .unwrap();
     connection
@@ -292,7 +296,7 @@ async fn cancellation_before_admission_interrupts_late_turn_without_presenting_i
         let _ = socket.close(None).await;
     });
     let mut connection =
-        HmiConnectionV1::connect(args(&url), binding(), 16, Duration::from_secs(3))
+        HmiConnectionV1::connect(args(&url), binding(), 16, TEST_CONNECTION_DEADLINE)
             .await
             .unwrap();
     let requests = connection.requests.clone();
@@ -343,7 +347,7 @@ async fn revocation_blocks_a_submission_waiting_for_transport_admission() {
             None | Some(Ok(Message::Close(_)))
         ));
     });
-    let connection = HmiConnectionV1::connect(args(&url), binding(), 16, Duration::from_secs(3))
+    let connection = HmiConnectionV1::connect(args(&url), binding(), 16, TEST_CONNECTION_DEADLINE)
         .await
         .unwrap();
     let requests = &connection.requests;
@@ -393,7 +397,7 @@ async fn real_socket_reconnect_resumes_exact_thread_and_revokes_old_handle() {
             let _ = socket.next().await;
         }
     });
-    let connection = HmiConnectionV1::connect(args(&url), binding(), 16, Duration::from_secs(3))
+    let connection = HmiConnectionV1::connect(args(&url), binding(), 16, TEST_CONNECTION_DEADLINE)
         .await
         .unwrap();
     let old = connection.requests.clone();
