@@ -296,7 +296,7 @@ fn spawn_ipc_process(req: &SpawnRequest) -> Result<IpcSpawnedProcess> {
     let effective_cwd = effective_cwd(&req.cwd, Some(log_dir.as_path()));
     let console_mode = ConsoleMode::for_piped_command(&req.command);
     let diagnose_loader =
-        !req.tty && req.use_private_desktop && matches!(console_mode, ConsoleMode::Detached);
+        !req.tty && req.use_private_desktop && matches!(console_mode, ConsoleMode::PrivateConsole);
 
     let mut conpty_owner = None;
     let mut hpc_handle: Option<HANDLE> = None;
