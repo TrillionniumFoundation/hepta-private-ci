@@ -1,0 +1,39 @@
+{
+  "schema": "hepta-fixed-b-cell-data-preflight-v1",
+  "status": "DRAFT_DATA_CONTROLS_ONLY_NO_REAL_MODEL_RUN",
+  "source_sha256": {
+    "cell_io.py": "493802fb73cedf8ee7deb367171a6747311c1bb0bb3f68bcce13b45bacb15511",
+    "cell_data.py": "df4a419ff31f0228b55a7d29c3e34cde6d9e6b2121de2bd06aba085189e73e42",
+    "test_cell_data.py": "2580d7665e9d17101a6650cfec823a7121955954d888689e8def53690c97a3cc"
+  },
+  "core_protocol_sha256": "2ed19162007127c41b2a8cbcd2b8e36d433c9e6a0f48a6b35e970b0cafabb712",
+  "original_protocol_sha256": "adca7eed0c7dc63a5d884fc44f8e8431d7dae56eb44d0566d522eb8dae405d10",
+  "source_commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+  "loader_sha256": {
+    "study_io.py": "eaa27770f550a2e967563c8159289fb6daebd7053a7301230145c3309c66df56",
+    "vendor/data_contract.py": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5",
+    "vendor/own_context.py": "0832db7699646a8ff7cf5daff4696972884a82f0ec89c2b29f8d5f435ca5d64a",
+    "vendor/public_sampling.py": "ba9a39e0581bbbbae41c4bf4b30b4acd14553c932752afb385851905b4fc2de7",
+    "vendor/value_graph.py": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+  },
+  "bank_result": {
+    "bytes": 223383,
+    "sha256": "61c3fb66b334f468db1176038114487e254ba9858d764db02973facdd9fbc5d2",
+    "authority": "Original source_reconstruction contains graph identity and original_belief six-score SHA per world"
+  },
+  "data": "Original170 inputs plus original protocol; only Bank original RESULT and five original envelope action NPZ added",
+  "no_raw_private_arrays_in_git": true,
+  "mandatory_order": "Outer driver must authenticate sources and numeric profile, then all5 preflight_parent calls must complete before any solver. This data module itself never imports or calls an optimizer.",
+  "parity": "Every current original-parent full six-score F64 byte stream must equal the original authenticated score SHA; any mismatch rejects the complete profile before optimization.",
+  "target_verification": "160 exact fixed-B Bellman DPs rebuild the complete old target policy, including lowest-index ties; no target reselection or alternative policy.",
+  "extra_metadata": "The same reverse DP records all maximizing actions; an additional Boolean positive-support pass records uniqueness on the fixed target support, without extra DP.",
+  "conditional_uniqueness": "If every state on a graph's fixed target support has one Bellman maximizer in the fixed-B family, every policy attaining that graph UB must follow that support cell. A joint multi-graph exclusion upgrades only if the relevant constraint family is necessary; uniqueness of a subset does not upgrade arbitrary other tied cells.",
+  "numeric_premises": "NumPy2.3.5, represented F64 source, RN and gradual underflow, observed runtime identity/mode and complete old-score bit parity; future driver must qualify these before any optimizer.",
+  "byte_limit": 33554432,
+  "storage": "Create-only records, flush/fsync file and parent directory. No implicit overwrite or mutable attempt recovery.",
+  "cost": "Score calls/rows, F64 parent policy DP, exact UB DP/edges, support passes and input reads counted. Pre-unit counters are attempts; named completed counters are completed work. Late budget rejection retains work already done.",
+  "inputs_transport": "Official Colab 32MiB single-file RLIMIT_FSIZE: original220MB ZIP cannot stage directly; a complete authenticated minimal170 archive must fit the cap. Download/extract/hash costs belong to the job, not zero-cost prelude.",
+  "real_model_calls": 0,
+  "optimizer_calls": 0,
+  "candidate_changes": 0
+}
