@@ -6,11 +6,13 @@ answer. No verifier, reference answer or teacher is available to prediction.
 """
 
 from contextlib import ExitStack
+from copy import deepcopy
 from dataclasses import asdict
 import hashlib
 import math
 from pathlib import Path
 import time
+import traceback
 
 from .. import adoption, chat_protocol, coding_sft, data
 from . import circuit_contract, circuit_router
@@ -236,17 +238,99 @@ def execute(task, graph, cells, budget, generate):
 
 
 def training_graph(record, graph, cells, budget, generate, verify, directory):
-    directory.mkdir(parents=True, exist_ok=False)
-    nodes = execute(record, graph, cells, budget, generate)
-    outcome = verify(record, nodes[-1]["output"]["answer"])
-    result = {
-        "nodes": nodes,
-        "success": outcome["success"],
-        "outcome": outcome,
-        "cost": {**_cost(nodes), "verifier_calls": 1},
+    """Retain each attempted call before it can fail or exceed its frozen budget."""
+    identity = {
+        "record_digest": digest(record),
+        "graph_digest": digest(asdict(graph)),
+        "budget_digest": digest(asdict(budget)),
     }
-    coding_sft.write_new(directory / "RESULT.json", result)
-    return result
+    directory.mkdir(parents=True, exist_ok=False)
+    progress = {
+        "model_calls_attempted": 0,
+        "model_outputs_returned": 0,
+        "model_outputs_retained": 0,
+        "verifier_calls_attempted": 0,
+        "verifier_results_returned": 0,
+        "verifier_results_retained": 0,
+    }
+    started = time.perf_counter()
+
+    def retained_generate(key, request):
+        slot = progress["model_calls_attempted"]
+        location = directory / f"node-{slot}"
+        location.mkdir(exist_ok=False)
+        coding_sft.write_new(location / "REQUEST.json", request)
+        coding_sft.write_new(
+            location / "INTENT.json",
+            {
+                "slot": slot,
+                "cell_id": key,
+                "model_digest": cells[key].model_digest,
+                "request_digest": digest(request),
+                "meaning": "prepared before dispatch; alone does not prove execution",
+            },
+        )
+        progress["model_calls_attempted"] += 1
+        output = generate(key, deepcopy(request))
+        progress["model_outputs_returned"] += 1
+        # Keep the raw return before execute validates the identity and budgets.
+        coding_sft.write_new(location / "OUTPUT.json", output)
+        progress["model_outputs_retained"] += 1
+        return output
+
+    try:
+        nodes = execute(record, graph, cells, budget, retained_generate)
+        answer = nodes[-1]["output"]["answer"]
+        coding_sft.write_new(
+            directory / "VERIFICATION_INTENT.json",
+            {
+                "record_digest": identity["record_digest"],
+                "answer_sha256": hashlib.sha256(answer.encode()).hexdigest(),
+                "meaning": "prepared before verification; outcome remains unknown",
+            },
+        )
+        progress["verifier_calls_attempted"] += 1
+        outcome = verify(record, answer)
+        progress["verifier_results_returned"] += 1
+        coding_sft.write_new(directory / "VERIFICATION.json", outcome)
+        progress["verifier_results_retained"] += 1
+        result = {
+            "nodes": nodes,
+            "success": outcome["success"],
+            "outcome": outcome,
+            "cost": {**_cost(nodes), "verifier_calls": 1},
+        }
+        coding_sft.write_new(directory / "RESULT.json", result)
+        return result
+    except BaseException as error:
+        failure = {
+            "schema": "hepta.local-circuit-training-failure.v1",
+            "status": "FAILED",
+            **identity,
+            "progress": progress,
+            "model_outcomes_unknown": progress["model_calls_attempted"]
+            - progress["model_outputs_returned"],
+            "verifier_outcomes_unknown": progress["verifier_calls_attempted"]
+            - progress["verifier_results_returned"],
+            "cost_complete": False,
+            "automatic_retry": False,
+            "error_type": type(error).__name__,
+            "error": str(error),
+            "traceback": traceback.format_exc(),
+            "wall_seconds": time.perf_counter() - started,
+        }
+        try:
+            coding_sft.write_new(directory / "FAILED.json", failure)
+        except BaseException as evidence_error:
+            detail = (
+                "Could not retain failure evidence: "
+                f"{type(evidence_error).__name__}: {evidence_error}"
+            )
+            error.hepta_evidence_write_error = detail
+            add_note = getattr(error, "add_note", None)
+            if callable(add_note):
+                add_note(detail)
+        raise
 
 
 def fit_bundle(
