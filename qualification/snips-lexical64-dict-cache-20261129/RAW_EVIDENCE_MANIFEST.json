@@ -1,0 +1,2621 @@
+{
+  "all_formal_cases": 84,
+  "files": [
+    {
+      "bytes": 498,
+      "git_blob": "92450a79518ff889675fc71a734591aa8e22cd8c",
+      "path": "evidence/ANALYSIS_CLAIM.json",
+      "sha256": "3623344f4e84431e4b2560b010b87e2e081e0cfbc6506990f1cc273068f85525"
+    },
+    {
+      "bytes": 765,
+      "git_blob": "e4a4d5b57e94cd9215e2b52ba51d1d5a8d692f7f",
+      "path": "evidence/ANALYSIS_RECEIPT.json",
+      "sha256": "4636738285ca003f1ed737b46964358d75da5def9b7956a731ea522a635ada20"
+    },
+    {
+      "bytes": 8973,
+      "git_blob": "5e15f1aa2e898d36d5cd11030f58589fb62fe3f7",
+      "path": "evidence/ANALYSIS_STDOUT.log",
+      "sha256": "462cbadd4b952ea2b91fbb114a17c853efbc04559fe756b7a0bebff847a1f073"
+    },
+    {
+      "bytes": 718,
+      "git_blob": "d4bfb9e40cb62ed05a9a55c56a3dbc8dea7c8928",
+      "path": "evidence/CAMPAIGN_CLAIM.json",
+      "sha256": "624725e63a787a9197aec7901ea78cf5f3b495d32e484531104b6ae17b5d814c"
+    },
+    {
+      "bytes": 1222,
+      "git_blob": "955bedcd23882c76a7eda4aec6281ec93543776b",
+      "path": "evidence/CAMPAIGN_RECEIPT.json",
+      "sha256": "39148228dc8c2e56bde3000f82dd157fa13ee2b383278f08fe555f5489eb9051"
+    },
+    {
+      "bytes": 13539,
+      "git_blob": "e8537c6cc3c831a4c8ebad79ef82b94cbada4061",
+      "path": "evidence/CAMPAIGN_STDOUT.log",
+      "sha256": "9a27bca52f36b3760c05ac2e348cff9f8cad557c5ef8f6caa1726c349bb1c784"
+    },
+    {
+      "bytes": 1397,
+      "git_blob": "d76bd62ad7fb20994ff40b93d943538fd386bb1d",
+      "path": "evidence/MEASUREMENT_COORDINATION.json",
+      "sha256": "ae40edc76f45e86b22aeca294cf300e507cfd15ade84a03baf500c42fb115a48"
+    },
+    {
+      "bytes": 777,
+      "git_blob": "e8fb12d5fa1557b583d751f288d1919a2de650d4",
+      "path": "evidence/preexecution/synthetic-claim.json",
+      "sha256": "6e786781f2aa1e2b6b75c4f610bec2f660e2c417bda9c0f11d200b9aac4b094b"
+    },
+    {
+      "bytes": 1015,
+      "git_blob": "013e590aa6c83ec2b1c007c6a0a298bbe08afb51",
+      "path": "evidence/preexecution/synthetic-six-receipt.json",
+      "sha256": "10a10d60e50b38e1255cc77129867387b4533bede9a8713219fb2d298e7b3a30"
+    },
+    {
+      "bytes": 2804,
+      "git_blob": "a9827f3eddea0b076958d21c56a9b91f98e2f058",
+      "path": "evidence/preexecution/synthetic-six.log",
+      "sha256": "8a4eddec3e6abeb1d82b76b984168a05aaf7a768cbf778b15762eafeed234fed"
+    },
+    {
+      "bytes": 72760,
+      "git_blob": "a0fa0a2676bf5ecfa7b2e9f42013a8a3a5608c14",
+      "path": "results/ANALYSIS.json",
+      "sha256": "6abbf6634a999d75fc968f3852a0ef9b2e1dd8f9e87cc83a769ab1a05adb7988"
+    },
+    {
+      "bytes": 658458,
+      "git_blob": "d04cdc79707e1f8f58c0f3d5b90679a6218aa871",
+      "path": "results/PROCESS_JOURNAL.jsonl",
+      "sha256": "b590233e7a42b7b8c5bcff31ddc8757c6c4232443646b9a2c05c0bb0a1c6fde6"
+    },
+    {
+      "bytes": 891,
+      "git_blob": "d81f08f6f26f688a919dcce5303204b3709044fa",
+      "path": "results/claims/dict-00-0-sgd-cache.json",
+      "sha256": "e678ad8957dcb10fb4e77a65f04b2d732e29dc85d83afb10030298f045c45eeb"
+    },
+    {
+      "bytes": 909,
+      "git_blob": "4f515577093f50d7b3cc14277f342b2a0d2b60b7",
+      "path": "results/claims/dict-00-1-sgd-baseline.json",
+      "sha256": "03460073200f24eb83937ffe979131ce087e90c78a686efd4934d8f6d14d3437"
+    },
+    {
+      "bytes": 921,
+      "git_blob": "486e0790f4b2a18faf525fece8f9e75f7954f405",
+      "path": "results/claims/dict-00-2-ridge-baseline.json",
+      "sha256": "8a112a830faa395542e87abaa84983f7a69a1ac4bcdf21c8b7e9a7603e6a542a"
+    },
+    {
+      "bytes": 903,
+      "git_blob": "c68ad88b9a6954d19da3549001339e3a9430e397",
+      "path": "results/claims/dict-00-3-ridge-cache.json",
+      "sha256": "c0f5a41044be1a4dcd5c2caab44f31ccb1928a7c073fb5e8535dbb6a49feca94"
+    },
+    {
+      "bytes": 909,
+      "git_blob": "af723f083cb28f3220a930b5382065bda5201dd8",
+      "path": "results/claims/dict-01-0-sgd-baseline.json",
+      "sha256": "33929ed04d30d6330860dd11b4724cdd651d0eecaf6c3aee82ffb2d00abae1cc"
+    },
+    {
+      "bytes": 903,
+      "git_blob": "6130f1b36f5487a2bbe8e6d686a3878d05597053",
+      "path": "results/claims/dict-01-1-ridge-cache.json",
+      "sha256": "57a1aab7ff691e4efe2b682bb0e0a24c0c6ae57c3ea2645ae01f674c1b208732"
+    },
+    {
+      "bytes": 891,
+      "git_blob": "4c7d9f155bbcbe4d1e66679cf44f46c978a80f43",
+      "path": "results/claims/dict-01-2-sgd-cache.json",
+      "sha256": "060028d2f64e712c07ece0904b2d85988698e7c53f97d0630298c9920819c97a"
+    },
+    {
+      "bytes": 921,
+      "git_blob": "f2c8b25e10a8ec24d2c4375ca2a7e30b2c654346",
+      "path": "results/claims/dict-01-3-ridge-baseline.json",
+      "sha256": "f96aa3ae1001d9ff9b28915391524c2d82b3f4c5e3ffd455ffa9b476d3d47480"
+    },
+    {
+      "bytes": 903,
+      "git_blob": "701031fea1e4a22928c94aec33b49f55b74bcd22",
+      "path": "results/claims/dict-02-0-ridge-cache.json",
+      "sha256": "8f9c32db721925b3acebdc7f239441211cbb2d7f084f6ac5227b0a4e8cde2c4c"
+    },
+    {
+      "bytes": 921,
+      "git_blob": "4041d93dd8985b6033003e88098fa9013549df34",
+      "path": "results/claims/dict-02-1-ridge-baseline.json",
+      "sha256": "7984cd35d889bd040ba46482bfd38639d2f729a21194d399ee7c51e1934251de"
+    },
+    {
+      "bytes": 909,
+      "git_blob": "5a1c878b921fdfedca76f8a4fb2ba8b96066c9be",
+      "path": "results/claims/dict-02-2-sgd-baseline.json",
+      "sha256": "5a2bd2bb30de71d7c4a95ee3ee985620346d91eb09e7876a58ab0695a7441310"
+    },
+    {
+      "bytes": 891,
+      "git_blob": "18b70ab36ce1213de6a9cebf79599c510afb4d55",
+      "path": "results/claims/dict-02-3-sgd-cache.json",
+      "sha256": "0a0eb26920cbb88f82ae1cff57d17f5e5adbc2faff5e75b106400bc99b41ca80"
+    },
+    {
+      "bytes": 921,
+      "git_blob": "607420301b5e3d27f9cb9ccd3e1803521acc6172",
+      "path": "results/claims/dict-03-0-ridge-baseline.json",
+      "sha256": "a48e25c16e0a916517711321599189f92932429783f9128b4adaabb1a6832167"
+    },
+    {
+      "bytes": 891,
+      "git_blob": "240efd1da1202b5cec9df67eed8f4059d8506152",
+      "path": "results/claims/dict-03-1-sgd-cache.json",
+      "sha256": "0b097140274ce89b88ab5c64e72b8e020c77e840434cecc3817509567912b84c"
+    },
+    {
+      "bytes": 903,
+      "git_blob": "5bf6e498c1de59f5ca1cd1ae7893fd2e1fa2b275",
+      "path": "results/claims/dict-03-2-ridge-cache.json",
+      "sha256": "fe69b96ac9ad63b2cc25b73ab4ad9bfc5dce2a238021dfaf09cccda980886eb5"
+    },
+    {
+      "bytes": 909,
+      "git_blob": "95fb8721989df8dcba12abbedad7c3b85ff543fa",
+      "path": "results/claims/dict-03-3-sgd-baseline.json",
+      "sha256": "53b6b067171bf5802d993b5b664b8d451d20ae27a57ec25a517c56d5fc63fb72"
+    },
+    {
+      "bytes": 891,
+      "git_blob": "c74595515d1bfbc99b399b6d6d559fabf23b36c2",
+      "path": "results/claims/dict-04-0-sgd-cache.json",
+      "sha256": "2987c8a81e95ce52b01f8c1807290cecd0b9713e2134e476f89e6a9633cad85b"
+    },
+    {
+      "bytes": 909,
+      "git_blob": "4f06cd0eb23b8aa67f0c355d35a127227c39132b",
+      "path": "results/claims/dict-04-1-sgd-baseline.json",
+      "sha256": "ac32024dd99dd17837a075d7a23087755e03769a039782cff2ab351e748e9260"
+    },
+    {
+      "bytes": 921,
+      "git_blob": "4c8403a3c417f018a5070c2e204df0745e43dbe0",
+      "path": "results/claims/dict-04-2-ridge-baseline.json",
+      "sha256": "261da44bedf1449cb4bf67304adfc78041448cb4d0d93b54ae805e4206204e4d"
+    },
+    {
+      "bytes": 903,
+      "git_blob": "d7b1c22241fd2161dba612b04a3c3f325c777ecd",
+      "path": "results/claims/dict-04-3-ridge-cache.json",
+      "sha256": "7163afb06d2b8ebf289273ce4de474c3a93fff92f2764725c6e46fa494d61aaf"
+    },
+    {
+      "bytes": 909,
+      "git_blob": "67a353962c7f6e4b44c56b09c9c578bca974bfc6",
+      "path": "results/claims/dict-05-0-sgd-baseline.json",
+      "sha256": "e46d3ac8fb7a5bf81d5ede581405d19bb2e91239e2a75488127c52b52f83206b"
+    },
+    {
+      "bytes": 903,
+      "git_blob": "53e79f252ff1129e2ea41cab2559564a436609ef",
+      "path": "results/claims/dict-05-1-ridge-cache.json",
+      "sha256": "eb1f1529e708ff72636da2af348587f917c494b13a9544a65be4a894b3739756"
+    },
+    {
+      "bytes": 891,
+      "git_blob": "631369e327995e43d7076452f526b87ab0f61b0b",
+      "path": "results/claims/dict-05-2-sgd-cache.json",
+      "sha256": "1462bba89148be5de8beb03399412728b62a6357b8c6ac6c2de6062b7c17e9e0"
+    },
+    {
+      "bytes": 921,
+      "git_blob": "11ce553eafb81214c39805dec6b7d9cbd5ead1db",
+      "path": "results/claims/dict-05-3-ridge-baseline.json",
+      "sha256": "7462c53d1d3f14bf510330d8a5adae0fa35aad6d661f567702fbf835ecb0a70f"
+    },
+    {
+      "bytes": 903,
+      "git_blob": "276cc13d95a1f2dca26fbdcefeba5868b68957ab",
+      "path": "results/claims/dict-06-0-ridge-cache.json",
+      "sha256": "73d6bfff26e0c2e9b654788f8168c2329e30f67278601e1478ef1934cec13fe1"
+    },
+    {
+      "bytes": 921,
+      "git_blob": "7baa54c4e8ad2b7ca9716fce11e7f910aea7d6e9",
+      "path": "results/claims/dict-06-1-ridge-baseline.json",
+      "sha256": "ce3586af2c34310585016e193bd408d905028f5a55711b168f88f9c7c42de5a3"
+    },
+    {
+      "bytes": 909,
+      "git_blob": "a28310974cad2bb750d1d665052470f11f7df820",
+      "path": "results/claims/dict-06-2-sgd-baseline.json",
+      "sha256": "a533a28a90127883eda0b8af14609672870b61a556d2bfc643e69f2640435c68"
+    },
+    {
+      "bytes": 891,
+      "git_blob": "fb84be32c7ab858a15f806208378b022d955bd35",
+      "path": "results/claims/dict-06-3-sgd-cache.json",
+      "sha256": "6310242e3042d9c15ef340066c8f99dd07b838846c1d5df3108a1e356e2d28c4"
+    },
+    {
+      "bytes": 921,
+      "git_blob": "393a11b8096d79463fb6785220c094e2c334b1bf",
+      "path": "results/claims/dict-07-0-ridge-baseline.json",
+      "sha256": "1a9c0958c5444794080cca65f081c09f3ed9e348ef7cacd78c6943d79b7400a4"
+    },
+    {
+      "bytes": 891,
+      "git_blob": "cdc9c270d4be3713be0f98849882c49b7144caf0",
+      "path": "results/claims/dict-07-1-sgd-cache.json",
+      "sha256": "a25eed39693b0362681e3fd54d953c6b205ad16e9187fa044f668c772c40fe62"
+    },
+    {
+      "bytes": 903,
+      "git_blob": "670503a6b856e7a8e8f7c5618500f85415e799f9",
+      "path": "results/claims/dict-07-2-ridge-cache.json",
+      "sha256": "b8c067bb4790e1150993a4322a749f3749d4f9ab30ff744214ff504d7d2b41cc"
+    },
+    {
+      "bytes": 909,
+      "git_blob": "1f3b0897194b8e7ff60b071f81fd53f9552bf477",
+      "path": "results/claims/dict-07-3-sgd-baseline.json",
+      "sha256": "9a3e1243df7adf3779234574cd3c48f73e53d605fc3bea364a3b3bc02ba6542d"
+    },
+    {
+      "bytes": 891,
+      "git_blob": "d127835c7b11d9f1c059374caf3a577eba7e6a0f",
+      "path": "results/claims/dict-08-0-sgd-cache.json",
+      "sha256": "7e98274cffb5969ad1626677f3ee499d565cb928cdc14879515d48659fc3d3f8"
+    },
+    {
+      "bytes": 909,
+      "git_blob": "6ee6bd91af7e36f1b00f084cc7f480eab35e6a1c",
+      "path": "results/claims/dict-08-1-sgd-baseline.json",
+      "sha256": "9309d8646419531fed6a5a7ccf71e73f129f1536e5e206bb8d74815a6b7c51f5"
+    },
+    {
+      "bytes": 921,
+      "git_blob": "5493b075a54fa7f7ef32c650c024352c323a21c7",
+      "path": "results/claims/dict-08-2-ridge-baseline.json",
+      "sha256": "7cbd038fcaac6351c31c3ed0d35b30467ad3a032985c2de6e634adbe67b0b134"
+    },
+    {
+      "bytes": 903,
+      "git_blob": "f84b2e514fcc8f9bcbf271f6d23d400d146db05b",
+      "path": "results/claims/dict-08-3-ridge-cache.json",
+      "sha256": "6f180f37ed778ea805c52b8be6ec8b7f8dffc183f59730b01766f6ffef87b257"
+    },
+    {
+      "bytes": 909,
+      "git_blob": "35b9dc338587037ca6afa262c269f28efede5139",
+      "path": "results/claims/dict-09-0-sgd-baseline.json",
+      "sha256": "085611ccda3b34e2fa7d91263a8257f54cbb8f1ddb719f5e54ce40a5d9b9783e"
+    },
+    {
+      "bytes": 903,
+      "git_blob": "3ebe781640f073a804e5bfcfba2ee33eaa29d96c",
+      "path": "results/claims/dict-09-1-ridge-cache.json",
+      "sha256": "116001bf2a0fd83625cbf96cf0b4a15067bf9e83e3848f7be042949f6df87a65"
+    },
+    {
+      "bytes": 891,
+      "git_blob": "beca3d0eeae5affd1550ff3e996cece38f154d96",
+      "path": "results/claims/dict-09-2-sgd-cache.json",
+      "sha256": "ed794f67b65feab94f00311716b37f2c0ad00735d94501356900c00b15b8cf8e"
+    },
+    {
+      "bytes": 921,
+      "git_blob": "066cc23cb55999ffb9c8e5f2f1a736aafdbaa238",
+      "path": "results/claims/dict-09-3-ridge-baseline.json",
+      "sha256": "2072250ce961eca28e2f62acd1a7009df9bc5d3c54f671354b6cb14118c52563"
+    },
+    {
+      "bytes": 904,
+      "git_blob": "92722c346153a67cc76c36822870542bf97264cc",
+      "path": "results/claims/dict-10-0-ridge-cache.json",
+      "sha256": "267a51377852125f898a4d9f9b5fa990b72ef50d0022d54fa43c868890e55160"
+    },
+    {
+      "bytes": 922,
+      "git_blob": "5f3272a947f089aa3405883c47da3335e2d69f89",
+      "path": "results/claims/dict-10-1-ridge-baseline.json",
+      "sha256": "1acf1e103053f3732189441883e178b621d04851cc2997e6c5c68a2a4c0e3ad5"
+    },
+    {
+      "bytes": 910,
+      "git_blob": "899d75e6c41196415c7a9db88bf7ca7fe4553d4b",
+      "path": "results/claims/dict-10-2-sgd-baseline.json",
+      "sha256": "c8fd38bccfca5e5a1333f54152a9cd944748aa378913f3d42b9a365862ebe772"
+    },
+    {
+      "bytes": 892,
+      "git_blob": "cdb57bb3ea8d647884a5a6998538539dd998b805",
+      "path": "results/claims/dict-10-3-sgd-cache.json",
+      "sha256": "b0389255182bbe04a9d923d36b7194a9d6a21dc752737c52db8e4907dad6b39b"
+    },
+    {
+      "bytes": 922,
+      "git_blob": "0dcb285e96d9deb0160bc81a019f1d5debecce6c",
+      "path": "results/claims/dict-11-0-ridge-baseline.json",
+      "sha256": "88ceda41e85ebb26afb07106e72e8d02981e4bd153b4121b676f9de0ffe53ee0"
+    },
+    {
+      "bytes": 892,
+      "git_blob": "94df165f87c1cd5a0000fb55f0d49dedfc5db568",
+      "path": "results/claims/dict-11-1-sgd-cache.json",
+      "sha256": "5b5f11ddc8c449f64c455af0b41b22f1d8ce22d6a8e4fb881dacdc1ea5c822a6"
+    },
+    {
+      "bytes": 904,
+      "git_blob": "5169470d81ab66276666169b183c72895848958c",
+      "path": "results/claims/dict-11-2-ridge-cache.json",
+      "sha256": "2a000090dd73685ce00477947c2ec798d7640c582ae25a92f43f6dd33d4ade2c"
+    },
+    {
+      "bytes": 910,
+      "git_blob": "ab86b6ea704711e58dbd71e83c39fdb4bcb02263",
+      "path": "results/claims/dict-11-3-sgd-baseline.json",
+      "sha256": "e70a9d9f70bb11cd1d643a999f85302717bef8d430d6076a4df651109c89da8d"
+    },
+    {
+      "bytes": 892,
+      "git_blob": "1294c2e5b378159e0b956eeff7b051ac70d09e7f",
+      "path": "results/claims/dict-12-0-sgd-cache.json",
+      "sha256": "d338dea0c19ec4cc2ec75474b30fce95ad4f6d5e52fe5fe20f8b64106ae59538"
+    },
+    {
+      "bytes": 910,
+      "git_blob": "b05096166ba78f649d2627a33349beed01136427",
+      "path": "results/claims/dict-12-1-sgd-baseline.json",
+      "sha256": "9785986234e4c4d14abc4600d7fe9900d5a79753a126d61e1ebab836d7f0110a"
+    },
+    {
+      "bytes": 922,
+      "git_blob": "8405edd4cc257c9e9819fce5b01c0958888046a4",
+      "path": "results/claims/dict-12-2-ridge-baseline.json",
+      "sha256": "2144833e6ca3dd5e8c6dc8c974d0cee0350dc175c17c21387642daa844158a22"
+    },
+    {
+      "bytes": 904,
+      "git_blob": "4e463ef74c69886f44e015166e12349759360ea3",
+      "path": "results/claims/dict-12-3-ridge-cache.json",
+      "sha256": "67f10c14a48357bccf7480998772b5d3976e16bbb61fbbfb51ff0bbbd21b5296"
+    },
+    {
+      "bytes": 910,
+      "git_blob": "22be6c9ec9ac956a920d2fab67d1c020bcc73cb7",
+      "path": "results/claims/dict-13-0-sgd-baseline.json",
+      "sha256": "0e227a89fc947a9af261d3ab562ff2e99283a271d0dbd584873d6a01d7c66125"
+    },
+    {
+      "bytes": 904,
+      "git_blob": "39adef1fd325d093a58e61ccc7b8eface5a58cf1",
+      "path": "results/claims/dict-13-1-ridge-cache.json",
+      "sha256": "936504837e310c598808a8a4889eab6fb067f41ae490e04fe0e757140bcb5d4c"
+    },
+    {
+      "bytes": 892,
+      "git_blob": "9939291187b9d0a375ae382c1ad639affaff3eb6",
+      "path": "results/claims/dict-13-2-sgd-cache.json",
+      "sha256": "200d82ed8f197202b4db6e359e3ef92085e491de1f3f7abb5cf4f877a44f58cb"
+    },
+    {
+      "bytes": 922,
+      "git_blob": "1e196934445b80cc916653dc2a094488f84ad5db",
+      "path": "results/claims/dict-13-3-ridge-baseline.json",
+      "sha256": "65646cdc185d319cddeae04dd4923da0df3a44ed8e02d650e9cd450f0243ec24"
+    },
+    {
+      "bytes": 904,
+      "git_blob": "32e16bd583c21722dee0db8ec7635f8adcd75a71",
+      "path": "results/claims/dict-14-0-ridge-cache.json",
+      "sha256": "fc535e35fc16c4ae96b8b36e2e2b126e55df28aeff6720a1113b42fe80a56eeb"
+    },
+    {
+      "bytes": 922,
+      "git_blob": "6f641a5059d868bb8677ec3c8e1fe9049533864a",
+      "path": "results/claims/dict-14-1-ridge-baseline.json",
+      "sha256": "ad6efc023ef01e802b5e3a5131aba1076bb008043384b0be88d3d4deeaf5b07a"
+    },
+    {
+      "bytes": 910,
+      "git_blob": "8f102dfafa020a0fd210f03ac0960c077e785bc5",
+      "path": "results/claims/dict-14-2-sgd-baseline.json",
+      "sha256": "2ebc16d176bbdf710d2749c30c4be4652a6be87543f16b8764c6b211e7756f98"
+    },
+    {
+      "bytes": 892,
+      "git_blob": "82dece6da0e522fab253c3b3c927829d23ecd3b6",
+      "path": "results/claims/dict-14-3-sgd-cache.json",
+      "sha256": "80ecdfaf412a287807fb2a101fd71c260d4d50b8eb65f56c2d0154bdf3892e2f"
+    },
+    {
+      "bytes": 922,
+      "git_blob": "2acab9750161e3415b82d0e2ce2dd6c1ce0d5905",
+      "path": "results/claims/dict-15-0-ridge-baseline.json",
+      "sha256": "93fa0a4bf70e7489f3ef81f67ccf3ec8961de6fc552c77dc88a41bfa5777ffd0"
+    },
+    {
+      "bytes": 892,
+      "git_blob": "784e0fd0a04d748b5401666d67bdd943c3579b73",
+      "path": "results/claims/dict-15-1-sgd-cache.json",
+      "sha256": "9beaa1fe9fc68e3f07731e882f1fdbc5071f4d203083daad70dca92626c53f93"
+    },
+    {
+      "bytes": 904,
+      "git_blob": "17b3d332c16047b53acb0efdda11f3aa9ad2a23c",
+      "path": "results/claims/dict-15-2-ridge-cache.json",
+      "sha256": "6abb0fa006d33822c977f31216b39de62b77f62b19bb3309117f9974a082c21c"
+    },
+    {
+      "bytes": 910,
+      "git_blob": "b4e97be03c040ff63a760ec258ed1ae147615356",
+      "path": "results/claims/dict-15-3-sgd-baseline.json",
+      "sha256": "00da02ce7084aeef29c601199cc624aafeb90c5474a3468e9b6249aee76ea22d"
+    },
+    {
+      "bytes": 892,
+      "git_blob": "dc8816fc81cefec11d43d3281fb7006d92f0bb41",
+      "path": "results/claims/dict-16-0-sgd-cache.json",
+      "sha256": "c4849a01193103c1b135233e839072c3ecb2c14010e77e950af2067a85522872"
+    },
+    {
+      "bytes": 910,
+      "git_blob": "321458280d7a7870aeb911d4941e0d7eba5af958",
+      "path": "results/claims/dict-16-1-sgd-baseline.json",
+      "sha256": "fa4b788ecac08ad483de56449ee48218cbe9c6b65f69242aff8f484d63795dce"
+    },
+    {
+      "bytes": 922,
+      "git_blob": "f6c0aebb5a924140f76ffd60e3699cd1049c3c99",
+      "path": "results/claims/dict-16-2-ridge-baseline.json",
+      "sha256": "1560ca26f4c31d2a7577adcc47af3b279d461de5f0cd1a2f936960d145fec91e"
+    },
+    {
+      "bytes": 904,
+      "git_blob": "5a43beca33889a9e1ebbaae22bf014ded2c1aad5",
+      "path": "results/claims/dict-16-3-ridge-cache.json",
+      "sha256": "891b92e7364c533726e2f80ea25e32546b4ac9f9e121f927204f748d8143b6de"
+    },
+    {
+      "bytes": 910,
+      "git_blob": "5426f35e53b576a852a9ac8d91d18e6679ace076",
+      "path": "results/claims/dict-17-0-sgd-baseline.json",
+      "sha256": "ea6e5d0a91e2b1d9cff4d40755d7cdfa5e6928ef1fbe9b941bc5e1e7a7f269cc"
+    },
+    {
+      "bytes": 904,
+      "git_blob": "6683d8cf9b4b32ee257c382ccc499d5698b32b51",
+      "path": "results/claims/dict-17-1-ridge-cache.json",
+      "sha256": "543a1f6db5acb0882e8141111f625585f336e9678bda665103c35546922d9608"
+    },
+    {
+      "bytes": 892,
+      "git_blob": "2a3dd78e988dd6078a1575705815c286deff33dc",
+      "path": "results/claims/dict-17-2-sgd-cache.json",
+      "sha256": "f1dfb9b8b19010ec71d259af3d7f240ab594ffdd27a0b0a7a91647f61ad8c239"
+    },
+    {
+      "bytes": 922,
+      "git_blob": "63c831c9dcb97af0a850ffb71eddf9b1c6e546f6",
+      "path": "results/claims/dict-17-3-ridge-baseline.json",
+      "sha256": "6d2f11f0d5a98105c0ef884ab92d6b10949a0feadf6ccd3a5427a1ad1adf57ad"
+    },
+    {
+      "bytes": 904,
+      "git_blob": "9010e3e8dd129c604a45c52755daa38adb14f79c",
+      "path": "results/claims/dict-18-0-ridge-cache.json",
+      "sha256": "9d6dda5bd183ce61c73ada12f618e0f44a288f600f16570748e1349b124e09e1"
+    },
+    {
+      "bytes": 922,
+      "git_blob": "68331d34608f1fad1ee5a003941a7c7589e0a8d6",
+      "path": "results/claims/dict-18-1-ridge-baseline.json",
+      "sha256": "ffa66e3a7f81a4b93ef2f17b55e066d51ee544a1f1fe162a516c7e68ee71f8f8"
+    },
+    {
+      "bytes": 910,
+      "git_blob": "5b4bc8817ebcd075e5a99737d19c048e50e8aaf7",
+      "path": "results/claims/dict-18-2-sgd-baseline.json",
+      "sha256": "66b062b6e61031e4fa4d32f5f93876d6658e6095ba78e014fd224acc80b9cd05"
+    },
+    {
+      "bytes": 892,
+      "git_blob": "92340a7846c5bb3ae101f67cb2722ad1996991a5",
+      "path": "results/claims/dict-18-3-sgd-cache.json",
+      "sha256": "90581e43722aeaaf90260f76809e49ffb78eb00ae5ec95137c8a737f9e79b7c7"
+    },
+    {
+      "bytes": 922,
+      "git_blob": "4b3401caa66180d476f0372282cb411626e217a6",
+      "path": "results/claims/dict-19-0-ridge-baseline.json",
+      "sha256": "1d52eeba4aa0edc34387dbbe4b21a076a18042b6132907ad5342a477ff4674ef"
+    },
+    {
+      "bytes": 892,
+      "git_blob": "d52e1023b6dcd3cf8fe62e94a909d39c2269b9c3",
+      "path": "results/claims/dict-19-1-sgd-cache.json",
+      "sha256": "8a6e4e807d9b95f8940a0f1035580afac4c0f7eebe87102adb84f1164e38ea72"
+    },
+    {
+      "bytes": 904,
+      "git_blob": "bfd441ea23254e75c807fb22a056b9110161d724",
+      "path": "results/claims/dict-19-2-ridge-cache.json",
+      "sha256": "dd3f40c65805076b158d6f6c77e55c6ef9a5647bfdcef94b765dfdba8a61f5d5"
+    },
+    {
+      "bytes": 910,
+      "git_blob": "fb84994e003798171a1335fe39edff5ac7b8b2dd",
+      "path": "results/claims/dict-19-3-sgd-baseline.json",
+      "sha256": "4730697ddd21227437a445c8368a31015751174a9155e617324d59c9e276ae17"
+    },
+    {
+      "bytes": 892,
+      "git_blob": "610d22eaad14feca3a37ddc9b7480d30f8f8cb8a",
+      "path": "results/claims/dict-20-0-sgd-cache.json",
+      "sha256": "86bb128f1e5ad8729b67eac4fc7c521fa8b9a6225a30c4ea5a1348144f2c1b0c"
+    },
+    {
+      "bytes": 910,
+      "git_blob": "aee156859d3858ce54986607cfbe5d7573852af0",
+      "path": "results/claims/dict-20-1-sgd-baseline.json",
+      "sha256": "7fccee553a02730415e04f068cde208538da579684895605631f1dfd1ce49c1d"
+    },
+    {
+      "bytes": 922,
+      "git_blob": "7a9ff55f01bab5d4ad4c8abfc50bb2627939c8dd",
+      "path": "results/claims/dict-20-2-ridge-baseline.json",
+      "sha256": "ced199baf71b27dd54d5c5ac94a720d229b22ee0054316dd2d5e3c211eac1244"
+    },
+    {
+      "bytes": 904,
+      "git_blob": "b887293cb825a3cf661b20c7a2ec15085c1d2c82",
+      "path": "results/claims/dict-20-3-ridge-cache.json",
+      "sha256": "ddd8be91c9e44500e3c364659d9453fa49017ad0e6944180a4e2dd1062030e39"
+    },
+    {
+      "bytes": 793,
+      "git_blob": "4e2b99d0a88f4317b0e1736d9320a00f5bb62b7b",
+      "path": "results/independent-review/PROVENANCE.json",
+      "sha256": "a151406d8babaf6425732b1dd94c68ce6dabfb6ae3ef152caf8bd27a7d1e1924"
+    },
+    {
+      "bytes": 2399,
+      "git_blob": "8474f22e735df4eff21f2b4538f1b592f0a76f89",
+      "path": "results/independent-review/verification.json",
+      "sha256": "b1879b147a5f7c4c57bcd7cb996626fda651a87eb5aa5ec42ed9b80343b9d5e3"
+    },
+    {
+      "bytes": 5157,
+      "git_blob": "fb07fe9cd5eb3af1d5acd467d244cec6bc053c02",
+      "path": "results/independent-review/verify.py",
+      "sha256": "cae12a75d8cdd64f95a6a049af40a7edeee0f02ff7046cb4e72b23e6d4719b0f"
+    },
+    {
+      "bytes": 6730,
+      "git_blob": "85ca1dafabc0831e87e19a7bd46fe255fa0ff5d3",
+      "path": "results/process_logs/dict-00-0-sgd-cache.log",
+      "sha256": "030f433a50cebf6b813389506a94b4a85651c20b086400056b2b7035ace8f945"
+    },
+    {
+      "bytes": 6056,
+      "git_blob": "ec9d753957d86fd942ec50e7eb8c52d47c7f94cf",
+      "path": "results/process_logs/dict-00-1-sgd-baseline.log",
+      "sha256": "2cac9cdc9b3d2eb6b33eeee7c7ef48b159003d0e6ef673022cbe86c1f712989c"
+    },
+    {
+      "bytes": 6367,
+      "git_blob": "02137d82c6ac55f20312033b73f4efa654199ed9",
+      "path": "results/process_logs/dict-00-2-ridge-baseline.log",
+      "sha256": "de783a01959f3031f012a2119ffdf3817d0464f86258fbe8eb00bde01bfa1ef4"
+    },
+    {
+      "bytes": 7041,
+      "git_blob": "dca294cb5b94e78d59495ba877d6b51a8a8f7826",
+      "path": "results/process_logs/dict-00-3-ridge-cache.log",
+      "sha256": "7d64eb63b343c68764793dc07c3b32a6c82f28f73febcf33e578205c01d23cdd"
+    },
+    {
+      "bytes": 6056,
+      "git_blob": "9e1113bc68a1b67fe6c59fdc6768bcb44985391e",
+      "path": "results/process_logs/dict-01-0-sgd-baseline.log",
+      "sha256": "778fb04bc7d899591daa82c7f75cd744e7c1dc81ebd4895ab7723a119027c076"
+    },
+    {
+      "bytes": 7041,
+      "git_blob": "29582ac71db839602e7a04d285cec884009e03e0",
+      "path": "results/process_logs/dict-01-1-ridge-cache.log",
+      "sha256": "fa4db0592e01bd6359860dd3fac45ede3eb64297c986318fe102c56cff838f11"
+    },
+    {
+      "bytes": 6730,
+      "git_blob": "2c4a32d1b2f7f89eef208303041001d123043d2c",
+      "path": "results/process_logs/dict-01-2-sgd-cache.log",
+      "sha256": "e4ad1522134a28237c548c9c2c55defea70b61fdfd6b646051c3d1876cd8618a"
+    },
+    {
+      "bytes": 6367,
+      "git_blob": "d40acb4d8c90883cf9ccb50d49b246801c55390e",
+      "path": "results/process_logs/dict-01-3-ridge-baseline.log",
+      "sha256": "b91eb67f145c2dd2f5b9ba288435aaa9d5e35a75711adf2d3f228595f02b79ab"
+    },
+    {
+      "bytes": 7041,
+      "git_blob": "a30a735890deda6681250d9836d685fa68ab8ecd",
+      "path": "results/process_logs/dict-02-0-ridge-cache.log",
+      "sha256": "a86e43f0138ec14cc907b9da57290a88665c6435e3e360273fab7daab3423c30"
+    },
+    {
+      "bytes": 6367,
+      "git_blob": "0b4f72ec73e242bcd1482d4abb95b7fc8305b5df",
+      "path": "results/process_logs/dict-02-1-ridge-baseline.log",
+      "sha256": "4763b80d979ea92b2256a8376d85a248bf230399f4419d8301081d229cf2a885"
+    },
+    {
+      "bytes": 6056,
+      "git_blob": "8dd9c0731a0c80184efad1b4ae40843f2a7e91ce",
+      "path": "results/process_logs/dict-02-2-sgd-baseline.log",
+      "sha256": "6e12b14c7ee47f941b30fbb54f6cda9f06eb99f2f824366da30fc2acfe09feba"
+    },
+    {
+      "bytes": 6730,
+      "git_blob": "a8f314d434595d8fd63545c962e759f51cd9a7b3",
+      "path": "results/process_logs/dict-02-3-sgd-cache.log",
+      "sha256": "dd3b47401f890d7e6ff0a2b647a4627bfef259ea8bd046bc740d054a1a5cef9a"
+    },
+    {
+      "bytes": 6367,
+      "git_blob": "35779f4ea42d3a65ecaba0edc1385d1938d92ced",
+      "path": "results/process_logs/dict-03-0-ridge-baseline.log",
+      "sha256": "4f5acc0d562962decc05e7bcdae474e4a1f0d685a7f432bd806d6a16009dac03"
+    },
+    {
+      "bytes": 6730,
+      "git_blob": "fde1ca729141b706abdd0b059cb536b27b15a021",
+      "path": "results/process_logs/dict-03-1-sgd-cache.log",
+      "sha256": "75cdd7dc0e1516e839578860e736f7d4add12a4524bf906a080a59ffb670bc60"
+    },
+    {
+      "bytes": 7041,
+      "git_blob": "2355abefdc6f1f7a316606efb737481eacfb451a",
+      "path": "results/process_logs/dict-03-2-ridge-cache.log",
+      "sha256": "1193410edc215337603e726e7d554a30cc85a71e7705c5f4511913d03c982869"
+    },
+    {
+      "bytes": 6056,
+      "git_blob": "125b0a8f42f4bb9608dd5fd736fb508ed363ea99",
+      "path": "results/process_logs/dict-03-3-sgd-baseline.log",
+      "sha256": "ff84554e88425a53d9386e97b4bacc9752e8f52c2ee5da9ca6583d2b25dba5e5"
+    },
+    {
+      "bytes": 6730,
+      "git_blob": "5477b744c3447ac91096190d49a0cbab40f58969",
+      "path": "results/process_logs/dict-04-0-sgd-cache.log",
+      "sha256": "302ea6388bd5a14156005ef24a30d1c2d7b0909a992a5ceefd0a166da190d327"
+    },
+    {
+      "bytes": 6056,
+      "git_blob": "84b196a0405216706109cd88ddf3d62bfc43d253",
+      "path": "results/process_logs/dict-04-1-sgd-baseline.log",
+      "sha256": "ea0706598e22bca2f3ff7c7939a16274d4ff316ed0e2204d9a2e17279b3adfd4"
+    },
+    {
+      "bytes": 6367,
+      "git_blob": "10db17933d7428b7f07fc53aa8522c324197c48d",
+      "path": "results/process_logs/dict-04-2-ridge-baseline.log",
+      "sha256": "0d8a6ed6a123edec8ead53282ed9f9b5d0e062a1233bb1823e22d124b3c55ce2"
+    },
+    {
+      "bytes": 7041,
+      "git_blob": "17dc80714b3d5f8a8803985e6fda344b59e450ef",
+      "path": "results/process_logs/dict-04-3-ridge-cache.log",
+      "sha256": "4b5b31f6b2dac8bbb8299afd5438a68deebea994b1c4b121a32f7e88d3896342"
+    },
+    {
+      "bytes": 6056,
+      "git_blob": "95492fd90bac2d23b1bfa21a94f636a5357c6afb",
+      "path": "results/process_logs/dict-05-0-sgd-baseline.log",
+      "sha256": "61519e2e54aee3538e497847cac2c4e32e4d927bf2c246d56fa568b7bfb23203"
+    },
+    {
+      "bytes": 7041,
+      "git_blob": "b5638b091cb65e6549a00c8f3a2367c8aae95b40",
+      "path": "results/process_logs/dict-05-1-ridge-cache.log",
+      "sha256": "15b70fd09cca0804aa9abb5fa4daab29200d6c255ea4170fdd7f849490179e7b"
+    },
+    {
+      "bytes": 6730,
+      "git_blob": "71c314ecdaf94ad290afb82b7513f898f6c3be3a",
+      "path": "results/process_logs/dict-05-2-sgd-cache.log",
+      "sha256": "1b0b70b09acbef2816e7df088fe5e14bf2d4e326023912ccb95b2f04759da001"
+    },
+    {
+      "bytes": 6367,
+      "git_blob": "7f829443d6122492472896c3cfe1f6214d8beffc",
+      "path": "results/process_logs/dict-05-3-ridge-baseline.log",
+      "sha256": "d5b2a109e613938da5a799847406c195f6d855655611f5e339a6da9823d0232b"
+    },
+    {
+      "bytes": 7041,
+      "git_blob": "6c2108ccdb821444742145d148c756774c74e57b",
+      "path": "results/process_logs/dict-06-0-ridge-cache.log",
+      "sha256": "4b8537a5cd579847957cd7bc609a82b9d8a0afc37a7104faea9b629413585492"
+    },
+    {
+      "bytes": 6367,
+      "git_blob": "1025cb562c9069a271b866e81507143e5bd61a3a",
+      "path": "results/process_logs/dict-06-1-ridge-baseline.log",
+      "sha256": "705ce97cd297fd45e122bd5b00558007cc449c7c4b4d68f898c52100af83ae8a"
+    },
+    {
+      "bytes": 6056,
+      "git_blob": "9f624fde1d760cdd30b8ee8602b477033fda25f1",
+      "path": "results/process_logs/dict-06-2-sgd-baseline.log",
+      "sha256": "88cc3a81390ca3ab0bb79b599229b4ec34b1bc80d696c7c9f2f6504d1e6eb6f0"
+    },
+    {
+      "bytes": 6730,
+      "git_blob": "bc05c33ee7668588bb744a98414722658315ec0c",
+      "path": "results/process_logs/dict-06-3-sgd-cache.log",
+      "sha256": "d1ae7aa2a0ecc5f40603635a7a7796ecb59738095303a11e878ec803cbed5faa"
+    },
+    {
+      "bytes": 6367,
+      "git_blob": "15a62a6ad1c88747aed6103b8ab32512ea156f86",
+      "path": "results/process_logs/dict-07-0-ridge-baseline.log",
+      "sha256": "0557a74e1caade705964f289d03242c5e82185f8d528f844b8fd9ffedbe694ab"
+    },
+    {
+      "bytes": 6730,
+      "git_blob": "ec09aec54ad3d3633a1d9633cf770c82bd0efdb8",
+      "path": "results/process_logs/dict-07-1-sgd-cache.log",
+      "sha256": "63711f11c7793b0e78ca536e396e17f08e3d7d0d13f9ece760cdae234c4f643f"
+    },
+    {
+      "bytes": 7041,
+      "git_blob": "91753960d0e64709edd6948e84740ac98f4e3886",
+      "path": "results/process_logs/dict-07-2-ridge-cache.log",
+      "sha256": "d20d0001818e588a41f699e19f5d93a5a628120ae4a8e3d124362f1cfbb01d54"
+    },
+    {
+      "bytes": 6056,
+      "git_blob": "5ff58edfd37e297880144168cdaf12e325d7be7d",
+      "path": "results/process_logs/dict-07-3-sgd-baseline.log",
+      "sha256": "85dd02b65b59dd2cd7aaf77990fc1dc066a19a2ba1852bddb6d894889d073070"
+    },
+    {
+      "bytes": 6730,
+      "git_blob": "d225d06be9b20d635f384f150f7365c31a626d8e",
+      "path": "results/process_logs/dict-08-0-sgd-cache.log",
+      "sha256": "75b95dccdc85c9def844b1db9e31fc809c110abab3b6e76364e572683215c337"
+    },
+    {
+      "bytes": 6056,
+      "git_blob": "316b11a38093b4ed03d1b5b42c62d70c3f495e01",
+      "path": "results/process_logs/dict-08-1-sgd-baseline.log",
+      "sha256": "ae7f0ac836abdc56b1a1a40ea7aed0edea3e25970f58902d6591046adb57585c"
+    },
+    {
+      "bytes": 6367,
+      "git_blob": "1847263c3acd3ced9d4191c0bebe51c0d5ff6ce9",
+      "path": "results/process_logs/dict-08-2-ridge-baseline.log",
+      "sha256": "48159fcb68df10d5117eab664bd291c55d1875b96e32f9d12c6580241dc33029"
+    },
+    {
+      "bytes": 7041,
+      "git_blob": "378eaa5f52a2cefb9a9372998b041135beadb0fe",
+      "path": "results/process_logs/dict-08-3-ridge-cache.log",
+      "sha256": "c091b83825e3f1c6cc9f3fa3b9b6ccbfd240ca8749086a88a754222148c65c02"
+    },
+    {
+      "bytes": 6056,
+      "git_blob": "1a4922e7be396f80ebdb4d68f69a8241ffd21f67",
+      "path": "results/process_logs/dict-09-0-sgd-baseline.log",
+      "sha256": "50a910b496afcb74b17cb216e7b7e0a6d0cb3530a55b56f3c462f1f15887ebc7"
+    },
+    {
+      "bytes": 7047,
+      "git_blob": "f2db108d513fc97745abb6a9716712f782a90260",
+      "path": "results/process_logs/dict-09-1-ridge-cache.log",
+      "sha256": "91588f36d5b4d6ea9f74c22fcc88d8c6ce2aee93b0fe2b58514069003c49573a"
+    },
+    {
+      "bytes": 6730,
+      "git_blob": "cba9cb769e04b297dd26e219c9b999b038524f68",
+      "path": "results/process_logs/dict-09-2-sgd-cache.log",
+      "sha256": "a41c8d4eddcac3f3fd7e93af210b7c279b024742b902a583bb3ef53b54402fd8"
+    },
+    {
+      "bytes": 6367,
+      "git_blob": "91003a2a3a052e267dabd7db4ec9292bedb3caaa",
+      "path": "results/process_logs/dict-09-3-ridge-baseline.log",
+      "sha256": "abc5ddb697a371aeca8dc2f7c1efee35dc7e0f210cff5cff1202649b26d831a5"
+    },
+    {
+      "bytes": 7042,
+      "git_blob": "c1da85ac517efa89129e3022881331e1979e978f",
+      "path": "results/process_logs/dict-10-0-ridge-cache.log",
+      "sha256": "6ea831ad5e32e0b4d5d3af6a9c5b11f9b44bce2dc9b01cacdec9985235b0295a"
+    },
+    {
+      "bytes": 6368,
+      "git_blob": "be43adb04f3d3ba93827141ad0a0a0293038f9e9",
+      "path": "results/process_logs/dict-10-1-ridge-baseline.log",
+      "sha256": "522bbd7e3df2e390a28629b26c6708532a18ef2052d99922ea70014a50768d26"
+    },
+    {
+      "bytes": 6057,
+      "git_blob": "aec5824e4a3eac69c9c50846929d2b2585f0697a",
+      "path": "results/process_logs/dict-10-2-sgd-baseline.log",
+      "sha256": "e499327422228494289bacca65fc1e1611651fd76b509a022137e8ed0483012b"
+    },
+    {
+      "bytes": 6731,
+      "git_blob": "867eed74863d53c7e768ccd3f4f3a81789e94063",
+      "path": "results/process_logs/dict-10-3-sgd-cache.log",
+      "sha256": "657628531c75f95dd6fa2c930ea5c788c9c3255d23d67e3763d5be06658211b3"
+    },
+    {
+      "bytes": 6368,
+      "git_blob": "f0e7c9f4f7a2eb60824ef7464644e6480276be25",
+      "path": "results/process_logs/dict-11-0-ridge-baseline.log",
+      "sha256": "1295a6521c72c2ae22f10d90ef18dbd9701e65893e09deb7a13ef806879f0537"
+    },
+    {
+      "bytes": 6731,
+      "git_blob": "bd9cdfb0d9fb82e42ee51dcf7c64b98c35ce7ff6",
+      "path": "results/process_logs/dict-11-1-sgd-cache.log",
+      "sha256": "d9b6f4f9da60d2f590fbc7cb9e19fafacba15684605935201cc3f752a8badd18"
+    },
+    {
+      "bytes": 7042,
+      "git_blob": "ac6a3c1f268b538103d8311589b44fd8064055fd",
+      "path": "results/process_logs/dict-11-2-ridge-cache.log",
+      "sha256": "678e6cecb327decf30e6d75b4a276897c35af39b7e407c57741c19346e8e5e30"
+    },
+    {
+      "bytes": 6057,
+      "git_blob": "bc041735c362abca47d6713861dc2c1ae145a94e",
+      "path": "results/process_logs/dict-11-3-sgd-baseline.log",
+      "sha256": "f53616109ab511a5ed9325b1b0bdeff42537316d96cdb5e94fc1ee771352a5f7"
+    },
+    {
+      "bytes": 6731,
+      "git_blob": "5916656ae0e4851e16df038d525969feb1f92b40",
+      "path": "results/process_logs/dict-12-0-sgd-cache.log",
+      "sha256": "4c772a731b2bfb5ddc20b11b121cf8d63096feec3e218b99b17334c612b63d81"
+    },
+    {
+      "bytes": 6059,
+      "git_blob": "d6b358749e6b5af59e668a59424e447df4f34b58",
+      "path": "results/process_logs/dict-12-1-sgd-baseline.log",
+      "sha256": "29d5cf392e4a779f4e0ed2302dc71b3cdd9bb5ab318c65da195b81c00b599a6d"
+    },
+    {
+      "bytes": 6368,
+      "git_blob": "cb27dd4feb9ac2bdffd52ebfc41cd8060d3192ac",
+      "path": "results/process_logs/dict-12-2-ridge-baseline.log",
+      "sha256": "0ab0f650d4a391ca5e52b093bb500cef8e586cd6af6a08cbcb66b19a7e98a9e5"
+    },
+    {
+      "bytes": 7042,
+      "git_blob": "5e5511651a85c38b07e11d1ebf1ac524418b4c45",
+      "path": "results/process_logs/dict-12-3-ridge-cache.log",
+      "sha256": "23e0ff73c1846d7c3804f79642317acad693ebbf295fa944aeab0066f8c69fa0"
+    },
+    {
+      "bytes": 6057,
+      "git_blob": "678a2829a12821c47a9f6dfd30c0bc0c81848279",
+      "path": "results/process_logs/dict-13-0-sgd-baseline.log",
+      "sha256": "ff3301a17ad3e6bd51276f727d311e2662f66e0a4b79a0030cc759dbfeac5fae"
+    },
+    {
+      "bytes": 7042,
+      "git_blob": "e76e770699d0cfc70922e7dcf264ac5d3182e118",
+      "path": "results/process_logs/dict-13-1-ridge-cache.log",
+      "sha256": "7a4937d4643c91a47e863282ed587ec04020cf5ebce775b414cbda37df480d51"
+    },
+    {
+      "bytes": 6731,
+      "git_blob": "dc0ed82c5c239923a51a51f687c1f373908fe8ba",
+      "path": "results/process_logs/dict-13-2-sgd-cache.log",
+      "sha256": "32ef5460d692911cffd8fd2ce8abbfdff4304ce25c289b7dbcc575a568c7c1f8"
+    },
+    {
+      "bytes": 6368,
+      "git_blob": "2e896e55d771b21d4b309a95f8520820e64e0b55",
+      "path": "results/process_logs/dict-13-3-ridge-baseline.log",
+      "sha256": "350246855579341f77fe5b2976f4c515d57c627ce4de936d44fdfbd9c3d8e8b8"
+    },
+    {
+      "bytes": 7042,
+      "git_blob": "2283035191f3a7c0bf4d27dd99ba9dabe8d3d93c",
+      "path": "results/process_logs/dict-14-0-ridge-cache.log",
+      "sha256": "19b05780852e688f6eae3277290c1722909255a7470783a2d37f091b70399aaf"
+    },
+    {
+      "bytes": 6368,
+      "git_blob": "4fba1514a2dd8719bee92a85c792f48fb9da24ad",
+      "path": "results/process_logs/dict-14-1-ridge-baseline.log",
+      "sha256": "1a4c197906841b8f0326474694d2fd34aae994e314cceaa3841ec61129706532"
+    },
+    {
+      "bytes": 6057,
+      "git_blob": "89d25dfbb9e8ada2154b485648ac7716be5c2435",
+      "path": "results/process_logs/dict-14-2-sgd-baseline.log",
+      "sha256": "aa8b0e10cda8a91fabb3ca465adeeb98ce2610ead60c216c4df95a3a49340251"
+    },
+    {
+      "bytes": 6731,
+      "git_blob": "d91091ae524e2858c31f4a43bcd84973dc3639c2",
+      "path": "results/process_logs/dict-14-3-sgd-cache.log",
+      "sha256": "c9bdf65dc821278fab2f85e4e7084e17543e16828c4f004c247a584cf1062087"
+    },
+    {
+      "bytes": 6368,
+      "git_blob": "8aac0dfffa2e01865a326c9ad5daae34f7a11b6c",
+      "path": "results/process_logs/dict-15-0-ridge-baseline.log",
+      "sha256": "5974ef7ef88393ddbe056fbb63aca6e091e698d9265ed053349140b36bbe736d"
+    },
+    {
+      "bytes": 6731,
+      "git_blob": "2916c817bbd256aab68519503f3aa71e3f87f7b2",
+      "path": "results/process_logs/dict-15-1-sgd-cache.log",
+      "sha256": "7211d7442abbb24fca74c601910b2b1cd763fd30ce68f85879a46b7d3f3af1a0"
+    },
+    {
+      "bytes": 7042,
+      "git_blob": "7ef6eaf10882cc2c8ec85733efa1fbc39404c556",
+      "path": "results/process_logs/dict-15-2-ridge-cache.log",
+      "sha256": "ad84d92ac1c8cefd2afc7b31b12b6ec59ebd56bd6ba504a7636bd1574112ed9f"
+    },
+    {
+      "bytes": 6057,
+      "git_blob": "d10af45ae0a657858004c127706fd08b403ee6e0",
+      "path": "results/process_logs/dict-15-3-sgd-baseline.log",
+      "sha256": "91c546e0f0a4bb1d16f4b95da0769f5e6e5144233b97537a309e5a6d67617fb7"
+    },
+    {
+      "bytes": 6731,
+      "git_blob": "951ada791bdb0539528e5d9102a03716a81ebaf9",
+      "path": "results/process_logs/dict-16-0-sgd-cache.log",
+      "sha256": "33dbfd8c424a38029d906cf3ff427f5319b722f1635aade2546b267b5a9ac9f7"
+    },
+    {
+      "bytes": 6057,
+      "git_blob": "a94ee8c41d6b3c7fa297d630298b45ad2e5f877a",
+      "path": "results/process_logs/dict-16-1-sgd-baseline.log",
+      "sha256": "ab594d275ef11cc3b2acf61d70c73b53a0718e44edd611f22526ec9e3b0f4596"
+    },
+    {
+      "bytes": 6368,
+      "git_blob": "c8ed02b08e028ff7b5212bc25f91c8a19f22fb1b",
+      "path": "results/process_logs/dict-16-2-ridge-baseline.log",
+      "sha256": "7d003363c512dd783e306e39752efe3a6f634bee86804df5c02833bc8207008b"
+    },
+    {
+      "bytes": 7042,
+      "git_blob": "2bb328f01c18fdbd45d766284e7c685ef2cb5000",
+      "path": "results/process_logs/dict-16-3-ridge-cache.log",
+      "sha256": "08e1c73ddc1482441f9cf47a231f68d5ec23cb8cde00a6b7cac81342bbde461a"
+    },
+    {
+      "bytes": 6057,
+      "git_blob": "03d1b451651f786e06ca1ba61baac32460aebbfc",
+      "path": "results/process_logs/dict-17-0-sgd-baseline.log",
+      "sha256": "ee402bfaca3d539038cf93cdcead8d7ba60c8c955e24abb99b1f1a1b24871b36"
+    },
+    {
+      "bytes": 7042,
+      "git_blob": "c1434b1f5cb4f51e907e78295138a6657e7bb90c",
+      "path": "results/process_logs/dict-17-1-ridge-cache.log",
+      "sha256": "05490db0d650da16678993edce37937d2448f430523b0b1324e303d165ddcb31"
+    },
+    {
+      "bytes": 6731,
+      "git_blob": "79a656519dedb5ff4b2950b026b25c3a46daaece",
+      "path": "results/process_logs/dict-17-2-sgd-cache.log",
+      "sha256": "ea2219700ce728ae6f157a86f3e5768da53614cb5788304a4b10ae3156010f66"
+    },
+    {
+      "bytes": 6368,
+      "git_blob": "d879b99b7f8416d64234b453ff2da978c630a195",
+      "path": "results/process_logs/dict-17-3-ridge-baseline.log",
+      "sha256": "754e50fd2093a33eaa7f12ea58a8e2e9b63db88a6e53c7395a46b6cf8c2c4f21"
+    },
+    {
+      "bytes": 7042,
+      "git_blob": "4c68a76c199eb92cc9ff727305669845d35046f9",
+      "path": "results/process_logs/dict-18-0-ridge-cache.log",
+      "sha256": "1839888b32691a12fca0332597a2e471f8d391fec185cbc3bc33ca8d9a6c1f31"
+    },
+    {
+      "bytes": 6368,
+      "git_blob": "e598da5f59b3358edeebfb2b72918bbfd719b2c3",
+      "path": "results/process_logs/dict-18-1-ridge-baseline.log",
+      "sha256": "3476675ba72f629979cc766bf1a3069d8c4fed1bb8bab8c95637c6c4330a39c5"
+    },
+    {
+      "bytes": 6057,
+      "git_blob": "6c6aaa677a6e7a8babe43b0f4d483a6b93bcde3d",
+      "path": "results/process_logs/dict-18-2-sgd-baseline.log",
+      "sha256": "52eff4c967272eff7971b75c4361761f64c6277e486b567f61bb9762b6153f17"
+    },
+    {
+      "bytes": 6731,
+      "git_blob": "2af5009278bbc96adc8dce5193c859dd3c39b1a1",
+      "path": "results/process_logs/dict-18-3-sgd-cache.log",
+      "sha256": "d12b1e2f094528a9c5c51c5f27f250f69e7e00fa08ad1aa0619a3a467ffb9a0b"
+    },
+    {
+      "bytes": 6374,
+      "git_blob": "0f2f59d382bfffe6bede27515fc49aaa47cdbc48",
+      "path": "results/process_logs/dict-19-0-ridge-baseline.log",
+      "sha256": "e2256145f47b5af9da76e18b4429daf8c94f8eac9649e84297843032b01e6b94"
+    },
+    {
+      "bytes": 6731,
+      "git_blob": "7323449819cfe15c8ae8790c595d48e52fb59124",
+      "path": "results/process_logs/dict-19-1-sgd-cache.log",
+      "sha256": "7e832b7c856a106a99b9eacae31800aa617f8b47a7a780bf4ede69bbebd3f668"
+    },
+    {
+      "bytes": 7042,
+      "git_blob": "74376e1d647fd5ba4c9d8a0c5682331e35da6604",
+      "path": "results/process_logs/dict-19-2-ridge-cache.log",
+      "sha256": "8c909af4dfe0ff549b00d9fd86b6b33f685c56239ba80b71291133eb3c9e0b65"
+    },
+    {
+      "bytes": 6057,
+      "git_blob": "95e8af1487b1aadc911cdc0723d1e09072892789",
+      "path": "results/process_logs/dict-19-3-sgd-baseline.log",
+      "sha256": "6dcee6691e11fc69f6d736046674b668347dc09255c3df8591539189fb31d538"
+    },
+    {
+      "bytes": 6731,
+      "git_blob": "64ba6038888d2977e2ba9dff5fbccf21a8462a8e",
+      "path": "results/process_logs/dict-20-0-sgd-cache.log",
+      "sha256": "e5bea9b7377992c08744231efdced9d5b74e1de1e993a48ab457a9b8cb4d8c8e"
+    },
+    {
+      "bytes": 6057,
+      "git_blob": "d7aa08567089f1e8dd45cd13507ea5c76f7f37cc",
+      "path": "results/process_logs/dict-20-1-sgd-baseline.log",
+      "sha256": "b9646f7aca7c2a3053a5e5963d109a4937648ab5f1ceb21c82f799163dc39bc1"
+    },
+    {
+      "bytes": 6368,
+      "git_blob": "1f58629a9f8daa04965f4965dca902d1b33937dc",
+      "path": "results/process_logs/dict-20-2-ridge-baseline.log",
+      "sha256": "ab9be4dd4b43762ded21f6691e0c661064c9a04fc0075a66661d3d6d96f7f0ff"
+    },
+    {
+      "bytes": 7042,
+      "git_blob": "e5b10a8ff29509b1606ebabee34ae9a4e49b4635",
+      "path": "results/process_logs/dict-20-3-ridge-cache.log",
+      "sha256": "9afa8e8e4ead93ea2cb58e5e885ba0f857a3eabea92e1621f03b8b7dfb87839d"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-00-0-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6296,
+      "git_blob": "ddd9aca911f3dea9514613945a5d3a99c7006752",
+      "path": "results/trials/dict-00-0-sgd-cache/observation.json",
+      "sha256": "e87fc9d689d9c228e0f8e4d63c508149f3d8173985c69a79bbff906b6f9838fa"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-00-0-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-00-1-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5650,
+      "git_blob": "ebe0bc751103e10c08c44ed853b25c11ccc8b9e1",
+      "path": "results/trials/dict-00-1-sgd-baseline/observation.json",
+      "sha256": "abbedf26583067869270cad01b46e62c4a65f2ad815930fad2cb2e8e7f796771"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-00-1-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-00-2-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5940,
+      "git_blob": "2457ea4c993d58a8826b8a2f9245b8df086bb5cc",
+      "path": "results/trials/dict-00-2-ridge-baseline/observation.json",
+      "sha256": "d1fa3ca6d9787aaa8030db0f1c000330e4bc90d446ad2cfdba6269aa3c436786"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-00-2-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-00-3-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6586,
+      "git_blob": "893f2f65e30fd26b1c01216c58d02da442ce606e",
+      "path": "results/trials/dict-00-3-ridge-cache/observation.json",
+      "sha256": "7e99b0bdd05bc98f0b0bdedad28139aea59ac229367b92ed76e00fea059cc393"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-00-3-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-01-0-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5650,
+      "git_blob": "c4174cde8905bd0d837b56a43ec32be82617438f",
+      "path": "results/trials/dict-01-0-sgd-baseline/observation.json",
+      "sha256": "d61568e901e3a0bac0c5911adae87c789cab3c7f7b9a964780b6709199aa35fb"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-01-0-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-01-1-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6586,
+      "git_blob": "ca23c6bed7852bf20795a35ab0888b958e5d2712",
+      "path": "results/trials/dict-01-1-ridge-cache/observation.json",
+      "sha256": "42f3e90e78359718777aa5fbc4c44a07ce431184af51dd00e356802dbf0b679e"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-01-1-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-01-2-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6296,
+      "git_blob": "63ee335b92c67563531b76eb27850a66a810054f",
+      "path": "results/trials/dict-01-2-sgd-cache/observation.json",
+      "sha256": "00c69eac39a6f47cb04f557b2aa65cff9540c53530b0a2e010f0c543b2c754ae"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-01-2-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-01-3-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5940,
+      "git_blob": "ac0c90332078f7830a8df38082441d974f374b9f",
+      "path": "results/trials/dict-01-3-ridge-baseline/observation.json",
+      "sha256": "df01cfb9ba6be8d521aa13ad68d0fd0e55a95e442a70a4ec15df080d105b7393"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-01-3-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-02-0-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6586,
+      "git_blob": "9c1dd8173a1e7f0b1fc455b6d9ce823ec6d5e431",
+      "path": "results/trials/dict-02-0-ridge-cache/observation.json",
+      "sha256": "4b943fe6202aac9fb84ee3436a881229b7a86c312c2ccf72fdcfee711f6d4ed1"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-02-0-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-02-1-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5940,
+      "git_blob": "0acfdef10ded140c6e0218a043227ca7fbec088d",
+      "path": "results/trials/dict-02-1-ridge-baseline/observation.json",
+      "sha256": "e73cda98d748dec3a3eb4b9e191aab370a1def1cb14dc4736cd015664a395148"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-02-1-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-02-2-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5650,
+      "git_blob": "f8aa28076e011f69b73a3db127aeb2091b447c82",
+      "path": "results/trials/dict-02-2-sgd-baseline/observation.json",
+      "sha256": "aa4df701df28c4de754149cec09e013ca29962fe234c089391eb3250b38b6399"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-02-2-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-02-3-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6296,
+      "git_blob": "1292a7a4097fc2e7891e99299b3aa98a69e0f9b0",
+      "path": "results/trials/dict-02-3-sgd-cache/observation.json",
+      "sha256": "be14b5145bc4e8cf5b19c1f04c6f7dc893875aa7e5bf0ab788cb2f857fc02e39"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-02-3-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-03-0-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5940,
+      "git_blob": "6cffe54203aef621591fed8ea6f43b1aa22eb3ba",
+      "path": "results/trials/dict-03-0-ridge-baseline/observation.json",
+      "sha256": "8460a6f59dcbc8a6280caadb52e10ac98ef8d9aa6d2160ead1dc1d5686b45d89"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-03-0-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-03-1-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6296,
+      "git_blob": "77e706c3b92122dfee619af1f9f3a041efaf9236",
+      "path": "results/trials/dict-03-1-sgd-cache/observation.json",
+      "sha256": "d218abe3e2de3d57903ad75366af6a657b9c56ac604975dac5c9723224d25ff8"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-03-1-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-03-2-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6586,
+      "git_blob": "e7a543dd11be5ad945ea2875b580adc1a45c1802",
+      "path": "results/trials/dict-03-2-ridge-cache/observation.json",
+      "sha256": "0949a50f83eaae66f449d0e6ae69635308e007dd49c11b1f8642d56ada234cf9"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-03-2-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-03-3-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5650,
+      "git_blob": "b22ae4c201fc7f134e52874b43c43a45b4ec14ec",
+      "path": "results/trials/dict-03-3-sgd-baseline/observation.json",
+      "sha256": "3d2396b1cc032eba9a8cb59c7846446889043a72ad586fd4fce638052fabe669"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-03-3-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-04-0-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6296,
+      "git_blob": "e7a9f068b22d4fb68d7bad636f34a208ef057850",
+      "path": "results/trials/dict-04-0-sgd-cache/observation.json",
+      "sha256": "dcc0fbdb9e16161b919d717dc20fc38200e1e437d8adeb58ce938d0d269f3b30"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-04-0-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-04-1-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5650,
+      "git_blob": "47e9b251752d490d9a7b283b4c31258f23ead08e",
+      "path": "results/trials/dict-04-1-sgd-baseline/observation.json",
+      "sha256": "640df62f53c6363ff5aaf278037111d7ed17fc5bb5431889c799cb938c337a22"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-04-1-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-04-2-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5940,
+      "git_blob": "dfd0c1dea0b9a50b3a1abb1a75550f00af2ae173",
+      "path": "results/trials/dict-04-2-ridge-baseline/observation.json",
+      "sha256": "05cb614f7eb5d2bec27f8adeacf7d7e0cea0bb225f21549074e61142f4f09dc0"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-04-2-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-04-3-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6586,
+      "git_blob": "ac3e6420d98a00e763150899715f23b3ad2f700d",
+      "path": "results/trials/dict-04-3-ridge-cache/observation.json",
+      "sha256": "b9e6072b50afe971a9dde5df8d5276ff7f042d65c79a2fa7a523f03f1742f0f8"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-04-3-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-05-0-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5650,
+      "git_blob": "8393f1c4a59551a1096d9d6341382ba5ec81e38b",
+      "path": "results/trials/dict-05-0-sgd-baseline/observation.json",
+      "sha256": "f51058cea4e841be4b8290196438a5048f3b6770dd84c84f94488caebdfa71df"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-05-0-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-05-1-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6586,
+      "git_blob": "842a3ff26e76b78a7feece3dfe8824c332faf4dd",
+      "path": "results/trials/dict-05-1-ridge-cache/observation.json",
+      "sha256": "6ed53bc35846c4e9990c8db28973b274742a6ab860880025ca88b6317f91fd60"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-05-1-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-05-2-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6296,
+      "git_blob": "cb052dbebf37072f2dc36ddda09ec7ee623dc9b6",
+      "path": "results/trials/dict-05-2-sgd-cache/observation.json",
+      "sha256": "71e6a8c4fdd62c3d88dceb7b21082d3b66b52049b979302c2c8129d2a2443753"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-05-2-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-05-3-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5940,
+      "git_blob": "0d94c5d89c03c436970d2f93719cf2aa770cefce",
+      "path": "results/trials/dict-05-3-ridge-baseline/observation.json",
+      "sha256": "cea7e7f653c9b387bcfdeeece43a870b0f473d674f45bf67e3282ffce79119dd"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-05-3-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-06-0-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6586,
+      "git_blob": "f46d16a866b25f7d9041d9aa06f6063ed3427ad3",
+      "path": "results/trials/dict-06-0-ridge-cache/observation.json",
+      "sha256": "ea256058a14ab743527d391081a16b75ba5dd495d2a0a3b0c2832d62092249d3"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-06-0-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-06-1-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5940,
+      "git_blob": "fe86fd4b8b9ade312f8151a8e1da265195f09b70",
+      "path": "results/trials/dict-06-1-ridge-baseline/observation.json",
+      "sha256": "f993d7cbc56a88f0d2ed93d9cfb33dc2b24561706faef87e72f92c059d5ae92e"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-06-1-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-06-2-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5650,
+      "git_blob": "475b913c3b5ec48bcf8983f7f886bec2d296e8df",
+      "path": "results/trials/dict-06-2-sgd-baseline/observation.json",
+      "sha256": "c38fdbfce3b51b89c2ea5233795f67d9bb989a98c6f70625e0516da2fa76b198"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-06-2-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-06-3-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6296,
+      "git_blob": "e239abb1a9fc603a669dd6fcc2b8a1db1d29c40c",
+      "path": "results/trials/dict-06-3-sgd-cache/observation.json",
+      "sha256": "2af3a2be6efe4ed64dbafb90f9a89c98ed32a5c6bd976d6ba8cdf52356516ea6"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-06-3-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-07-0-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5940,
+      "git_blob": "2d0c23fb54b8e58009fa7df9bf38cf4d1ab57510",
+      "path": "results/trials/dict-07-0-ridge-baseline/observation.json",
+      "sha256": "f7c0310e7685b257acfd488a103038a0993657af204d6ea4496170eb5d29b38a"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-07-0-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-07-1-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6296,
+      "git_blob": "5399e5df7a200e8a3651ca2eafbe65fc0ed3b8ae",
+      "path": "results/trials/dict-07-1-sgd-cache/observation.json",
+      "sha256": "71483b102aee6201839fe29857ba8864185d7c38554271144b1a99b42350c77f"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-07-1-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-07-2-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6586,
+      "git_blob": "4358fe8699820e084207589b317369414e312386",
+      "path": "results/trials/dict-07-2-ridge-cache/observation.json",
+      "sha256": "2268163f700450b46b2d66f7da7d8edae95db2b1b37788d26f1828fe4c771dec"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-07-2-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-07-3-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5650,
+      "git_blob": "9ed7c40aab70ef997b0ab9af12d50550e9b0fc8b",
+      "path": "results/trials/dict-07-3-sgd-baseline/observation.json",
+      "sha256": "6735f634a1475402e37663ba9231a3c07814cc599c0f85a068dfc6aa5e8ca6ae"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-07-3-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-08-0-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6296,
+      "git_blob": "012a191f290983a342bfd7a816d24c624bc188b2",
+      "path": "results/trials/dict-08-0-sgd-cache/observation.json",
+      "sha256": "53bffda3e44f0db82f96f31784a0d280cd48651ea58ad7211878b9599ce7b70b"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-08-0-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-08-1-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5650,
+      "git_blob": "99b15c0f6a8729f1626c98357720e28fcbd38cea",
+      "path": "results/trials/dict-08-1-sgd-baseline/observation.json",
+      "sha256": "a655bd803547ed65d94f48261087faaa0d6df9f9ccf424491b3762717c532524"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-08-1-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-08-2-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5940,
+      "git_blob": "3db288993e227299fe7dad0a5806877c3bfebf50",
+      "path": "results/trials/dict-08-2-ridge-baseline/observation.json",
+      "sha256": "4198218752e9e1e16137bdb08c8b66fe4a07658dc97de54aae8aa45ea8c28a2c"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-08-2-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-08-3-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6586,
+      "git_blob": "e609179b572f7ed27d6843bfa7f4cc80723cc9b5",
+      "path": "results/trials/dict-08-3-ridge-cache/observation.json",
+      "sha256": "df849848d05a8915916bc7620a6d92302e6de69afd6299183b5b24b4b2df52a3"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-08-3-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-09-0-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5650,
+      "git_blob": "8479c13a93e3cc243cc19b441e92c3ce905cb7bd",
+      "path": "results/trials/dict-09-0-sgd-baseline/observation.json",
+      "sha256": "c51ac0964d1a0589fca3ac13814870a023065ab8e3186d913590623c2a9e5bf4"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-09-0-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-09-1-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6592,
+      "git_blob": "5f23a085328a954981126287e0f8fc37c96a7530",
+      "path": "results/trials/dict-09-1-ridge-cache/observation.json",
+      "sha256": "8df9df5744a8c2e9052ab1acfebb14bcea203d63982e9b4bc483714d4e6f9d4b"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-09-1-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-09-2-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6296,
+      "git_blob": "84b0944bfee43d197c33ec977221684c659b45a8",
+      "path": "results/trials/dict-09-2-sgd-cache/observation.json",
+      "sha256": "760e89bd3c1759aeb18a3e4c316d1a211e48291a82818c9e998c41b2830baeaf"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-09-2-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-09-3-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5940,
+      "git_blob": "da4f5bda2d5fb171aa29774197c0f546117d05bb",
+      "path": "results/trials/dict-09-3-ridge-baseline/observation.json",
+      "sha256": "69b50af07a74b4ef79ad30f91830f462e3b0cd9228771140eb563df96f129664"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-09-3-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-10-0-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6587,
+      "git_blob": "2f09bd2059bc23e1ac906d89d4d6d84fe247fd2f",
+      "path": "results/trials/dict-10-0-ridge-cache/observation.json",
+      "sha256": "88d1768efd919451286c7815fed0694c194b0fbb47be9e1aaeb2fcf2f7922276"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-10-0-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-10-1-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5941,
+      "git_blob": "ac31cd3eb50007420a675a4ed7f81603e91c67a1",
+      "path": "results/trials/dict-10-1-ridge-baseline/observation.json",
+      "sha256": "9b88a37acc945656ca56a83c31eaffe2b3466a38f4a92f114af4803ff5798c5b"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-10-1-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-10-2-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5651,
+      "git_blob": "9530802ea5cc4531ddfbfd4ade75a4792d8c3761",
+      "path": "results/trials/dict-10-2-sgd-baseline/observation.json",
+      "sha256": "66c1bbd7e913286f906acf0968acad9ee48e751dc5b0e385be3743057e550b54"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-10-2-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-10-3-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6297,
+      "git_blob": "8ab65b77e79699645fe2e65c8fba002dea68b571",
+      "path": "results/trials/dict-10-3-sgd-cache/observation.json",
+      "sha256": "b40b4d67647f61572e2cb6d6dd91a329417f623cda99e405f2c76226adc42405"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-10-3-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-11-0-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5941,
+      "git_blob": "69e10a70e5de0ea08f73394d10d146ff72482555",
+      "path": "results/trials/dict-11-0-ridge-baseline/observation.json",
+      "sha256": "775e2278b3cdae897bc74020b66cec4cc06f9041f811a6353999af405dcc589e"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-11-0-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-11-1-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6297,
+      "git_blob": "56942740fbdd0e41441cad5e3434abf91c721bb3",
+      "path": "results/trials/dict-11-1-sgd-cache/observation.json",
+      "sha256": "a2e06eb1730be612e3c5f9f7efc0286d50fdcc0f37984858b3ba2753d1e1c6dc"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-11-1-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-11-2-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6587,
+      "git_blob": "46c36ebfa10de6728b4046e29b96a4fd3ff597e5",
+      "path": "results/trials/dict-11-2-ridge-cache/observation.json",
+      "sha256": "b13aa1ef8c98b6521081d5b6fb24a392f4193b3737740f3da73fa4121fed6208"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-11-2-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-11-3-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5651,
+      "git_blob": "f2b6dbdca4f1bfda6a2527fc6faea8f69f382924",
+      "path": "results/trials/dict-11-3-sgd-baseline/observation.json",
+      "sha256": "cae44816b12e5bfc3807f3e8f5ad1061f427e0e865faaa35c32a92e114870f87"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-11-3-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-12-0-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6297,
+      "git_blob": "b969fb3ca93b6139ee7a150897523179d6b2c8bd",
+      "path": "results/trials/dict-12-0-sgd-cache/observation.json",
+      "sha256": "91bf8d4c6200a0a8892cf633828b7c3e64a1a2e015719baa8693ca4bfe869cb8"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-12-0-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-12-1-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5653,
+      "git_blob": "79827389aa9ea515f8130c7298e9a5cfcdf8e9e9",
+      "path": "results/trials/dict-12-1-sgd-baseline/observation.json",
+      "sha256": "ac3f92800d89d6f43af06c4790820f2a3b294d6f1ceca55e00117c7da625ebcf"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-12-1-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-12-2-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5941,
+      "git_blob": "ce23b0609ee664326901c90a3ae0605c8387dd86",
+      "path": "results/trials/dict-12-2-ridge-baseline/observation.json",
+      "sha256": "51d6e52514b23dd2d4311c6e4766cd28004b075dbba2074187d8548edc6feeb2"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-12-2-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-12-3-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6587,
+      "git_blob": "40d2bf81b88e7647226decb1521f38534e585a93",
+      "path": "results/trials/dict-12-3-ridge-cache/observation.json",
+      "sha256": "84c682dfa0bdd56a1117f96dd446467d8b9cc8f621f6336efa2176c27f31a304"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-12-3-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-13-0-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5651,
+      "git_blob": "1127e05948dbc4684d5619f9c01317f20d9e0fb1",
+      "path": "results/trials/dict-13-0-sgd-baseline/observation.json",
+      "sha256": "58fee440d762ff1d0a8120a92ed5080f3e05183141225e57be32500d61a253b7"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-13-0-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-13-1-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6587,
+      "git_blob": "91c02157a8e0112b4e7fd2bc28c88d7ce17c2c4e",
+      "path": "results/trials/dict-13-1-ridge-cache/observation.json",
+      "sha256": "7678eefca1555c498a3f42e60c0481e8faeb73fc9351df6a5653d6d72693d41d"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-13-1-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-13-2-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6297,
+      "git_blob": "0adb49d58cdf042cb989c108f58b1e3accb7ac3b",
+      "path": "results/trials/dict-13-2-sgd-cache/observation.json",
+      "sha256": "5e0475204b31b1a3074c9bb0514ce29802f58b28887c0a9f08d003a147f325fd"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-13-2-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-13-3-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5941,
+      "git_blob": "e4946d9a3ebfb323661eaf83cc311c079905a401",
+      "path": "results/trials/dict-13-3-ridge-baseline/observation.json",
+      "sha256": "5d02ec0942121de24a33481af68ca35bf4087586202b7726829125877149d1ae"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-13-3-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-14-0-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6587,
+      "git_blob": "d18420a561c402198c73fdb4b08696af92ba0af7",
+      "path": "results/trials/dict-14-0-ridge-cache/observation.json",
+      "sha256": "2c39f684aba49ac49333f49beb3f834f27e9edc229049e2dcaddc23becb92733"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-14-0-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-14-1-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5941,
+      "git_blob": "9ff789fb238cb0e564b631db63cdbf905e0ad608",
+      "path": "results/trials/dict-14-1-ridge-baseline/observation.json",
+      "sha256": "de606741f9e17782734d0b74891cf56133564782e98ba69546b5769f24e066c9"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-14-1-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-14-2-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5651,
+      "git_blob": "1afaf94fbd5fb421f332a10935ea716abc4923a9",
+      "path": "results/trials/dict-14-2-sgd-baseline/observation.json",
+      "sha256": "1b4680d26349ce0e2757e3b3f84edd7909a52038081406ffa011d0ffa41b374b"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-14-2-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-14-3-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6297,
+      "git_blob": "e4e098b99c9245ff336015ce46ccccd6cb08fccb",
+      "path": "results/trials/dict-14-3-sgd-cache/observation.json",
+      "sha256": "5fd51c27c7acdb850a56bbeea464930e02c23ffbd27478e7f133109600f88b6b"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-14-3-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-15-0-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5941,
+      "git_blob": "037e0b5870efa7b98972a6b2d654434812fa0bbf",
+      "path": "results/trials/dict-15-0-ridge-baseline/observation.json",
+      "sha256": "73335155bf6758e826fccd0ba90426f339aec01fa1e4174841eb3d9b03d07dff"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-15-0-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-15-1-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6297,
+      "git_blob": "240549a46855e43dba0aeaef629c708e15c0ac80",
+      "path": "results/trials/dict-15-1-sgd-cache/observation.json",
+      "sha256": "6179e25f9a400ac244a4f38a1add07fda80e3e9a23dd9d6be63ed7a4b30bcbd4"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-15-1-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-15-2-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6587,
+      "git_blob": "e5c28b1d48ce9dc9bf95003e6662373be230fc5b",
+      "path": "results/trials/dict-15-2-ridge-cache/observation.json",
+      "sha256": "c658a985cf668988dff748dc274b1594d618134136a64e95ca551e94483c8210"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-15-2-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-15-3-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5651,
+      "git_blob": "da20292a688659eee8a802a8dd9d0342fc85de4e",
+      "path": "results/trials/dict-15-3-sgd-baseline/observation.json",
+      "sha256": "586b65b02cb67c46927ae8c01a8140da18704c454861a9d716bb88519f222d02"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-15-3-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-16-0-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6297,
+      "git_blob": "636715fbc6244312f30b90687ea5223b3d422531",
+      "path": "results/trials/dict-16-0-sgd-cache/observation.json",
+      "sha256": "3af52a0b7f694151386605fadbbef995190b0c2def50fae7b344ee032acea2e0"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-16-0-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-16-1-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5651,
+      "git_blob": "eb26bb132dbe505f17878daa3e41f0e1d5ce4f53",
+      "path": "results/trials/dict-16-1-sgd-baseline/observation.json",
+      "sha256": "664c44bc73414d8bfd0d8957b533b1720f300515c2c2ebec6d595ecca7de1583"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-16-1-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-16-2-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5941,
+      "git_blob": "7385fcdb856ee28e20591c792a9db9c3ca64e4de",
+      "path": "results/trials/dict-16-2-ridge-baseline/observation.json",
+      "sha256": "b85de50c1f2f7318dcddb6c362676a83a46fe16f72900d7011875692d60fac21"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-16-2-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-16-3-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6587,
+      "git_blob": "e58e5e520cd789459975e0655bc88d5d75aaf23c",
+      "path": "results/trials/dict-16-3-ridge-cache/observation.json",
+      "sha256": "628f5c820a81847e42d4181ab55e3d6ac42866f427228b78a493305f4d659a87"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-16-3-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-17-0-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5651,
+      "git_blob": "5768ea985fb05c2f55850ad664a97b201c4e7de0",
+      "path": "results/trials/dict-17-0-sgd-baseline/observation.json",
+      "sha256": "1d5d0a2b07eaef3612c9eb01fc9a52bdded855929a7086c8c36584e0b1207019"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-17-0-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-17-1-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6587,
+      "git_blob": "db1414e31970e3df79f0ea8fefbe121bdbbf7ca4",
+      "path": "results/trials/dict-17-1-ridge-cache/observation.json",
+      "sha256": "6556ae4dcecc18bbf35b9fb9a70258b1e89882d77b370c2bc3b2f89feffaac00"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-17-1-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-17-2-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6297,
+      "git_blob": "b938600d61f8a372080438c6f7d71bcae96a5050",
+      "path": "results/trials/dict-17-2-sgd-cache/observation.json",
+      "sha256": "64a9c99611c0c970a1a2992117a9e905ecb72649ffd2a2361ba34893426511f6"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-17-2-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-17-3-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5941,
+      "git_blob": "87a5dc8d75792003c9f39cd0efbaadde8af301bf",
+      "path": "results/trials/dict-17-3-ridge-baseline/observation.json",
+      "sha256": "f8d1ccd1067e50e5f4649eb08ef8bce453f2ea801114074117d38fccd893c5b4"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-17-3-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-18-0-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6587,
+      "git_blob": "6d12af8f917966b56bf7878a23b37057c15f9061",
+      "path": "results/trials/dict-18-0-ridge-cache/observation.json",
+      "sha256": "e556db6c0f88076937a21ff8961cb1400ffea280cce02b109315911c7d5eb7fc"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-18-0-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-18-1-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5941,
+      "git_blob": "3d07ba56ece767664f31ca7324bccb8e141ed122",
+      "path": "results/trials/dict-18-1-ridge-baseline/observation.json",
+      "sha256": "6097c9a3f6fa16ccb3a61155498c535bd3adb0bf6ea65ae0b5d91766112449fe"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-18-1-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-18-2-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5651,
+      "git_blob": "280c6d3115b46c80a0f9d54b3c5fcd0007b46cf1",
+      "path": "results/trials/dict-18-2-sgd-baseline/observation.json",
+      "sha256": "c82872b9442612ab35424a8aa6d16b6e65b4742858f760c4f4accfc42f9a6a35"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-18-2-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-18-3-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6297,
+      "git_blob": "6b73afd214b4ef6c4196488bd40e7a880e7bf468",
+      "path": "results/trials/dict-18-3-sgd-cache/observation.json",
+      "sha256": "278f34bc7e77cc7413fcfe5bef1b14d8b136968aed1c4a3a0cb8e8c8028c7a3d"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-18-3-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-19-0-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5947,
+      "git_blob": "dff5c50fbcafe7cc3f1baf5ee8a5ab1016381d91",
+      "path": "results/trials/dict-19-0-ridge-baseline/observation.json",
+      "sha256": "7f0c4c91124862d4296f2443f99364800e78bed5c50c03e1522abc1e15d69290"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-19-0-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-19-1-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6297,
+      "git_blob": "c910a1fb70932dd60e3c98630be3c2245fee7307",
+      "path": "results/trials/dict-19-1-sgd-cache/observation.json",
+      "sha256": "8164175cad76a62b6e27ef8c3a7b22efb68fe04cce5dfd9b79096cb6204ca21b"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-19-1-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-19-2-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6587,
+      "git_blob": "5404fde9b57dc37e2b00701657626811b38115a1",
+      "path": "results/trials/dict-19-2-ridge-cache/observation.json",
+      "sha256": "45c5470a7d0c6db33734c31c42f1bf9c9222a5f596c3d3165b2106dcfa459c5e"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-19-2-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-19-3-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5651,
+      "git_blob": "d3c06ae7f53cb61b55b5264c7f5b68e5948002aa",
+      "path": "results/trials/dict-19-3-sgd-baseline/observation.json",
+      "sha256": "3d5e6473b5c2660011c7e82fbb36fa2297ce9cde9b51009a884128e76f38ea50"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-19-3-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-20-0-sgd-cache/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 6297,
+      "git_blob": "83ed75a40ece468322031e2f9b8117e7f8045ca1",
+      "path": "results/trials/dict-20-0-sgd-cache/observation.json",
+      "sha256": "f2e8a8c45b26b1ae67943a0fbb3d32b5e636daf5949b743088d01c8d6ce6d539"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-20-0-sgd-cache/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "8d210152d69f80e784c6734da3f1276b7f692e5e",
+      "path": "results/trials/dict-20-1-sgd-baseline/holdout_scores.npy",
+      "sha256": "4c2b3b793021630f637d67b91d5791a75c69a38515e8e7a9b263d84912abd6ae"
+    },
+    {
+      "bytes": 5651,
+      "git_blob": "f35778708bece8f6304adee59898d8732e5e2021",
+      "path": "results/trials/dict-20-1-sgd-baseline/observation.json",
+      "sha256": "d072b071e17c501206b31ae02a6d8589346bde9791cc63bb05544b907602b915"
+    },
+    {
+      "bytes": 3852,
+      "git_blob": "d92ae7be416a4e81b126ba9b599187979e34e98f",
+      "path": "results/trials/dict-20-1-sgd-baseline/state.npz",
+      "sha256": "fd19c8e5564ddc626c086427e973ada0b8fcfc1ca5853029bb8cb1129fb26a61"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-20-2-ridge-baseline/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 5941,
+      "git_blob": "2ec3a54172f142a088260ad7fbf4467a9fd78e46",
+      "path": "results/trials/dict-20-2-ridge-baseline/observation.json",
+      "sha256": "8590c6d206578d46ad24ad9f5654e4890bf8517a93ba24b36e73c996d8db2259"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-20-2-ridge-baseline/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    },
+    {
+      "bytes": 38488,
+      "git_blob": "b56f4d3f3717866790b7149350d9729e55ca1fb9",
+      "path": "results/trials/dict-20-3-ridge-cache/holdout_scores.npy",
+      "sha256": "4a489bb8970ae3b60dc6025908bb8ce3f155345f49c4898c359e92f6689c08dc"
+    },
+    {
+      "bytes": 6587,
+      "git_blob": "28ed73cac37497237408b73fa48fa82ead2e2086",
+      "path": "results/trials/dict-20-3-ridge-cache/observation.json",
+      "sha256": "79726079101e88442a1bc711c806e61b72ba9c30f2fcc72c5d23810aaf25f61c"
+    },
+    {
+      "bytes": 40686,
+      "git_blob": "7b694b7207d903c9ea1cdf0e7195adfa8795b447",
+      "path": "results/trials/dict-20-3-ridge-cache/state.npz",
+      "sha256": "51fc17d30f7688785077203647927e8495d9ed1beb724b7368982dd06705c6ac"
+    }
+  ],
+  "harness_sha256": "5c90b2930e61e321cf3d6a9207d4a0eeb0ac4d8d98c0f119a2c6538a8abc6597",
+  "raw_bytes": 7015113,
+  "raw_files": 435,
+  "saved_baseline_candidate_pairs": 42,
+  "schema": "snips.lexical64.dict-cache.raw-evidence.v1",
+  "source_frozen_commit": "d60debac8b728d7f940eada6c3ef509e79092531"
+}
