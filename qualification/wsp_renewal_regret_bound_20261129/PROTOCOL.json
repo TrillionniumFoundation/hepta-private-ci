@@ -1,0 +1,35 @@
+{
+  "schema": "hepta-quantitative-witness-pure-controls-v1",
+  "status": "PURE_COMPONENT_NO_ACTUAL_DIAGNOSTIC",
+  "original_trial_source": "d5ac23486df84994db2f779a95e54da0455dc0fe",
+  "original_trial_protocol_sha256": "d423947a61910cc7b73547c30a89b0db35ff179e9448e612b6c2c92ba092496b",
+  "parent_component_source": "5687ac324c9e1773fb1a957b1f3564aedbeadb18",
+  "sources": {
+    "regret_bound.py": "7e39b7b3446df0093ece537b2a948442d9a16c8ff6594e91b0d7c6a3869d16de",
+    "test_regret_bound.py": "68d4728be11e10fc224c07e94e58ab4e3980fe2f98d70e398d5b7a6d41deb523",
+    "THEORY.md": "f66fd5f0f6e963e7bb3834fe9220d10e89cf871d75ac7962e5b5508e4b0f7257"
+  },
+  "dependencies": {
+    "qualification/wsp_renewal_optimal_support_20261129/optimal_support.py": "9df440dfaadea1e09887fc61259355fca397a34692849dac5f915733ec33ff93",
+    "qualification/wsp_renewal_fixed_b_cell_20261129/policy_cell.py": "ff008d33b9395110abc0178096f11bd77cd723b15e1889db7a7cce2e85ba02fe",
+    "qualification/wsp_renewal_exact_certificate_20261129/exact_dag_certificate.py": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458",
+    "qualification/wsp_renewal_safe_q_20261129/safe_q.py": "579f60dcc879fcbf9ca4e80ed825fd70a575677e09928413835ed98b912b6ab0",
+    "qualification/wsp_renewal_necessary_dual_20261129/necessary_dual.py": "606c481f7f2d248f462987b8821ac5a8c4e5ecb5986112bcf44308c7223fc98a",
+    "qualification/wsp_renewal_necessary_dual_20261129/minimum_hit.py": "b2a8e0fe8502c1b1d0cfd1b257f8af7135e8f5a6e1fb589139b5137bd1d59c14"
+  },
+  "controls": 8,
+  "limits": {
+    "worlds": 32,
+    "nodes": 20000,
+    "original_nonzero_multipliers": 4096,
+    "computed_fraction_bits": 8192,
+    "complete_certificate_bytes": 1048576
+  },
+  "method": "Exact single-forbidden-decision Bellman losses; original multipliers with zero weighted-loss rows deleted; unchanged exact outer dual. No multiplier rescaling or optimizer.",
+  "authority": "Supplied-input conditional mathematics. No private artifact, source owner or numerical host authority is granted.",
+  "actual_models": 0,
+  "actual_worlds": 0,
+  "actual_candidates": 0,
+  "numerical_optimizers": 0,
+  "production_promotions": 0
+}
