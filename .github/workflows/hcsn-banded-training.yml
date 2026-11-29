@@ -33,7 +33,7 @@ jobs:
           for name in __init__.py network.py pricing.py; do
             gh api -H 'Accept: application/vnd.github.raw+json' "repos/${GITHUB_REPOSITORY}/contents/qualification/hcsn-reference/hepta_spiking/$name?ref=896a2432ce7170cdd6ee2c39be4b830d3f83ae61" > "hepta_spiking/$name"
           done
-          for name in torch_fv.py test_torch_fv.py torch_banded.py test_torch_banded.py batched_action.c; do
+          for name in torch_fv.py test_torch_fv.py torch_banded.py test_torch_banded.py batched_action.c BANDED_PROTOCOL.md; do
             gh api -H 'Accept: application/vnd.github.raw+json' "repos/${GITHUB_REPOSITORY}/contents/qualification/hcsn_time_consistency_20261129/$name?ref=${GITHUB_SHA}" > "work/$name"
           done
       - name: Install CPU packages
