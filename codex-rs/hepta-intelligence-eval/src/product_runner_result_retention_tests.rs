@@ -16,6 +16,9 @@ use support::*;
 #[path = "product_runner_result_retention_validation_tests.rs"]
 mod validation;
 
+#[path = "product_runner_qualification_lifecycle_tests.rs"]
+mod qualification_lifecycle;
+
 #[test]
 fn fresh_result_matches_original_and_historical_reads_change_no_files() -> TestResult {
     let mut case = Case::new()?;
