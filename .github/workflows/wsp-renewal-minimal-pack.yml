@@ -1,0 +1,40 @@
+name: WSP complete input packing controls
+on:
+  pull_request:
+    paths:
+      - qualification/wsp_renewal_minimal_pack_20261129/**
+      - .github/workflows/wsp-renewal-minimal-pack.yml
+permissions:
+  contents: read
+jobs:
+  packing-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Authenticate source and run bounded filesystem controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          python3 -B - <<'PY'
+          import ast, hashlib, json, os, platform
+          from pathlib import Path
+          root = Path("qualification/wsp_renewal_minimal_pack_20261129")
+          proto = json.loads((root/"EXECUTION_CONTRACT.json").read_bytes())
+          for file,key in (("pack_inputs.py","source_sha256"),("test_pack_inputs.py","test_sha256"),("PACK_SPEC.json","pack_spec_sha256")):
+              assert hashlib.sha256((root/file).read_bytes()).hexdigest() == proto[key]
+          for path in root.glob("*.py"):
+              ast.parse(path.read_text(), filename=str(path))
+          print(json.dumps(dict(source_sha=os.environ["EXPECTED_SHA"], python=platform.python_version(), actual_input_packs=0, model_forwards=0), sort_keys=True))
+          PY
+          python3 -B -m unittest discover -s qualification/wsp_renewal_minimal_pack_20261129 -p 'test_*.py' -v
+          git diff --check
+          git diff --exit-code
