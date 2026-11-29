@@ -1,4 +1,4 @@
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::{HashMap, HashSet};
 use std::io::{self, Read, Write};
 use std::rc::Rc;
@@ -60,11 +60,19 @@ impl EventLoopWaker for Waker {
 struct Delegate {
     frame_ready: Arc<AtomicBool>,
     allowed_origins: HashSet<String>,
+    load_revision: Rc<Cell<u64>>,
 }
 
 impl WebViewDelegate for Delegate {
     fn notify_new_frame_ready(&self, _webview: WebView) {
         self.frame_ready.store(true, Ordering::Release);
+    }
+
+    fn notify_load_status_changed(&self, _webview: WebView, status: LoadStatus) {
+        if status == LoadStatus::Started {
+            self.load_revision
+                .set(self.load_revision.get().saturating_add(1));
+        }
     }
 
     fn request_navigation(&self, _webview: WebView, request: NavigationRequest) {
@@ -86,6 +94,45 @@ impl WebViewDelegate for Delegate {
 struct StoredOperation {
     payload_digest: String,
     terminal: Option<(String, String)>,
+    pending_navigation: Option<PendingNavigation>,
+}
+
+#[derive(Clone)]
+struct PendingNavigation {
+    page_generation: u64,
+    load_revision: u64,
+    target: Url,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum NavigationObservation {
+    Waiting,
+    MatchingDocument,
+    Superseded,
+    DifferentDocument,
+}
+
+impl PendingNavigation {
+    fn observe(
+        &self,
+        current_generation: u64,
+        load_revision: u64,
+        current_document: Option<&Url>,
+        complete: bool,
+    ) -> NavigationObservation {
+        if current_generation > self.page_generation || load_revision > self.load_revision {
+            NavigationObservation::Superseded
+        } else if current_generation < self.page_generation
+            || load_revision < self.load_revision
+            || !complete
+        {
+            NavigationObservation::Waiting
+        } else if current_document == Some(&self.target) {
+            NavigationObservation::MatchingDocument
+        } else {
+            NavigationObservation::DifferentDocument
+        }
+    }
 }
 
 struct Browser {
@@ -95,6 +142,8 @@ struct Browser {
     frame_ready: Arc<AtomicBool>,
     allowed_origins: HashSet<String>,
     page_generation: u64,
+    load_revision: Rc<Cell<u64>>,
+    requested_load_revision: u64,
     operations: HashMap<String, StoredOperation>,
 }
 
@@ -112,9 +161,11 @@ impl Browser {
             .build();
         servo.setup_logging();
         let frame_ready = Arc::new(AtomicBool::new(false));
+        let load_revision = Rc::new(Cell::new(0));
         let delegate = Rc::new(Delegate {
             frame_ready: frame_ready.clone(),
             allowed_origins: allowed_origins.clone(),
+            load_revision: load_revision.clone(),
         });
         let webview = WebViewBuilder::new(&servo, context.clone())
             .url(Url::parse("about:blank").expect("literal about:blank is valid"))
@@ -127,9 +178,18 @@ impl Browser {
             frame_ready,
             allowed_origins,
             page_generation: 0,
+            load_revision,
+            requested_load_revision: 0,
             operations: HashMap::new(),
         };
-        browser.pump();
+        let deadline = Instant::now() + Duration::from_secs(5);
+        while !browser.current_load_is_complete() {
+            browser.pump();
+            if Instant::now() >= deadline && !browser.current_load_is_complete() {
+                return Err("initial WebView document did not finish loading".to_string());
+            }
+            thread::sleep(Duration::from_millis(2));
+        }
         Ok(browser)
     }
 
@@ -147,9 +207,14 @@ impl Browser {
             .ok_or_else(|| "WebView has no current URL".to_string())
     }
 
+    fn current_load_is_complete(&self) -> bool {
+        self.load_revision.get() >= self.requested_load_revision
+            && self.webview.load_status() == LoadStatus::Complete
+    }
+
     fn observe(&mut self) -> Result<Value, String> {
         self.pump();
-        if self.page_generation == 0 {
+        if self.page_generation == 0 || !self.current_load_is_complete() {
             return Err("no authorized web document has been loaded".to_string());
         }
         let url = self.current_url()?;
@@ -182,69 +247,89 @@ impl Browser {
             .get("kind")
             .and_then(Value::as_str)
             .ok_or_else(|| "typedAction.kind must be a string".to_string())?;
-        let receipt = match kind {
+        let (receipt, pending_navigation) = match kind {
             "navigate" => self.navigate(action)?,
-            "click" => self.fixed_script(fixed_click(action)?, "click")?,
-            "type" => self.fixed_script(fixed_type(action)?, "type")?,
-            "focus" => self.fixed_script(fixed_focus(action)?, "focus")?,
-            "scroll" => self.fixed_script(fixed_scroll(action)?, "scroll")?,
-            "wait" => self.wait(action)?,
-            "credential" | "upload" | "download" => failed(kind, "capability_not_connected"),
+            "click" => (self.fixed_script(fixed_click(action)?, "click")?, None),
+            "type" => (self.fixed_script(fixed_type(action)?, "type")?, None),
+            "focus" => (self.fixed_script(fixed_focus(action)?, "focus")?, None),
+            "scroll" => (self.fixed_script(fixed_scroll(action)?, "scroll")?, None),
+            "wait" => (self.wait(action)?, None),
+            "credential" | "upload" | "download" => {
+                (failed(kind, "capability_not_connected"), None)
+            }
             _ => return Err("typedAction.kind is not registered by worker".to_string()),
         };
-        let terminal = receipt
-            .get("terminalObserved")
-            .and_then(Value::as_bool)
-            .unwrap_or(false)
-            .then(|| {
-                (
-                    receipt
-                        .get("status")
-                        .and_then(Value::as_str)
-                        .unwrap_or("failed")
-                        .to_string(),
-                    receipt
-                        .get("outcomeDigest")
-                        .and_then(Value::as_str)
-                        .unwrap_or("")
-                        .to_string(),
-                )
-            });
         self.operations.insert(
             operation_id.to_string(),
             StoredOperation {
                 payload_digest: frame.payload_digest.clone(),
-                terminal,
+                terminal: terminal_outcome(&receipt),
+                pending_navigation,
             },
         );
         Ok(receipt)
     }
 
-    fn navigate(&mut self, action: &Map<String, Value>) -> Result<Value, String> {
+    fn navigate(
+        &mut self,
+        action: &Map<String, Value>,
+    ) -> Result<(Value, Option<PendingNavigation>), String> {
         let target = action
             .get("url")
             .and_then(Value::as_str)
             .ok_or_else(|| "navigate.url must be a string".to_string())?;
         let url = Url::parse(target).map_err(|error| format!("navigate URL invalid: {error}"))?;
-        let target_origin = origin(&url).ok_or_else(|| "navigate URL must use HTTP(S)".to_string())?;
+        let target_origin =
+            origin(&url).ok_or_else(|| "navigate URL must use HTTP(S)".to_string())?;
         if !self.allowed_origins.contains(&target_origin) {
-            return Ok(failed("navigate", "origin_not_allowed"));
+            return Ok((failed("navigate", "origin_not_allowed"), None));
         }
+        self.pump();
+        if !self.current_load_is_complete() {
+            return Ok((failed("navigate", "navigation_in_progress"), None));
+        }
+        let load_revision = self
+            .load_revision
+            .get()
+            .checked_add(1)
+            .ok_or_else(|| "load revision exhausted".to_string())?;
         self.page_generation = self
             .page_generation
             .checked_add(1)
             .ok_or_else(|| "page generation exhausted".to_string())?;
+        let navigation = PendingNavigation {
+            page_generation: self.page_generation,
+            load_revision,
+            target: url.clone(),
+        };
+        self.requested_load_revision = load_revision;
         self.webview.load(url);
         self.pump();
-        if self.webview.load_status() == LoadStatus::Complete {
-            Ok(succeeded("navigate", &self.outcome_digest("navigate")))
-        } else {
-            Ok(json!({"terminalObserved": false}))
+        let receipt = self.observe_navigation(&navigation);
+        let pending = terminal_outcome(&receipt).is_none().then_some(navigation);
+        Ok((receipt, pending))
+    }
+
+    fn observe_navigation(&self, navigation: &PendingNavigation) -> Value {
+        let observed = self.current_url().ok();
+        match navigation.observe(
+            self.page_generation,
+            self.load_revision.get(),
+            observed.as_ref(),
+            self.webview.load_status() == LoadStatus::Complete,
+        ) {
+            NavigationObservation::Waiting => json!({"terminalObserved": false}),
+            NavigationObservation::MatchingDocument => {
+                succeeded("navigate", &self.outcome_digest("navigate"))
+            }
+            NavigationObservation::Superseded => failed("navigate", "navigation_superseded"),
+            NavigationObservation::DifferentDocument => failed("navigate", "target_not_observed"),
         }
     }
 
     fn fixed_script(&mut self, script: String, action: &str) -> Result<Value, String> {
-        if self.page_generation == 0 {
+        self.pump();
+        if self.page_generation == 0 || !self.current_load_is_complete() {
             return Ok(failed(action, "no_loaded_document"));
         }
         if self.evaluate_bool(script, Duration::from_secs(5))? {
@@ -266,7 +351,7 @@ impl Browser {
         let deadline = Instant::now() + Duration::from_millis(timeout_ms);
         loop {
             self.pump();
-            if self.webview.load_status() == LoadStatus::Complete {
+            if self.current_load_is_complete() {
                 return Ok(succeeded("wait", &self.outcome_digest("wait")));
             }
             if Instant::now() >= deadline {
@@ -309,33 +394,20 @@ impl Browser {
         if prior.payload_digest != frame.payload_digest {
             return Err("reconciliation payload drifted from dispatch".to_string());
         }
-        if let Some((status, outcome_digest)) = prior.terminal {
-            return Ok(json!({
-                "terminalObserved": true,
-                "status": status,
-                "outcomeDigest": outcome_digest,
-            }));
-        }
+        let Some(navigation) = prior.pending_navigation.as_ref() else {
+            return Ok(stored_receipt(&prior));
+        };
         self.pump();
-        let kind = frame
-            .payload
-            .get("typedAction")
-            .and_then(Value::as_object)
-            .and_then(|value| value.get("kind"))
-            .and_then(Value::as_str)
-            .unwrap_or("unknown");
-        if kind == "navigate" && self.webview.load_status() == LoadStatus::Complete {
-            let outcome = self.outcome_digest("navigate");
-            if let Some(stored) = self.operations.get_mut(operation_id) {
-                stored.terminal = Some(("succeeded".to_string(), outcome.clone()));
-            }
-            return Ok(json!({
-                "terminalObserved": true,
-                "status": "succeeded",
-                "outcomeDigest": outcome,
-            }));
+        let receipt = self.observe_navigation(navigation);
+        if let Some(terminal) = terminal_outcome(&receipt) {
+            let stored = self
+                .operations
+                .get_mut(operation_id)
+                .ok_or_else(|| "operation disappeared during reconciliation".to_string())?;
+            stored.terminal = Some(terminal);
+            stored.pending_navigation = None;
         }
-        Ok(json!({"terminalObserved": false}))
+        Ok(receipt)
     }
 
     fn outcome_digest(&self, action: &str) -> String {
@@ -585,6 +657,15 @@ fn origin(url: &Url) -> Option<String> {
     matches!(url.scheme(), "http" | "https").then(|| url.origin().ascii_serialization())
 }
 
+fn terminal_outcome(receipt: &Value) -> Option<(String, String)> {
+    if receipt.get("terminalObserved").and_then(Value::as_bool) != Some(true) {
+        return None;
+    }
+    let status = receipt.get("status")?.as_str()?;
+    let digest = receipt.get("outcomeDigest")?.as_str()?;
+    Some((status.to_owned(), digest.to_owned()))
+}
+
 fn stored_receipt(value: &StoredOperation) -> Value {
     match &value.terminal {
         Some((status, outcome)) => json!({
@@ -729,4 +810,50 @@ fn is_digest(value: &str) -> bool {
         && value
             .bytes()
             .all(|byte| byte.is_ascii_hexdigit() && !byte.is_ascii_uppercase())
+}
+
+#[cfg(test)]
+mod navigation_tests {
+    use super::NavigationObservation;
+    use super::PendingNavigation;
+    use url::Url;
+
+    #[test]
+    fn completion_requires_the_exact_generation_and_document() {
+        let target = Url::parse("https://example.test/requested").expect("test target URL");
+        let other = Url::parse("https://example.test/other").expect("other test URL");
+        let navigation = PendingNavigation {
+            page_generation: 3,
+            load_revision: 8,
+            target: target.clone(),
+        };
+        assert_eq!(
+            navigation.observe(3, 8, Some(&target), false),
+            NavigationObservation::Waiting
+        );
+        assert_eq!(
+            navigation.observe(2, 8, Some(&target), true),
+            NavigationObservation::Waiting
+        );
+        assert_eq!(
+            navigation.observe(3, 7, Some(&target), true),
+            NavigationObservation::Waiting
+        );
+        assert_eq!(
+            navigation.observe(3, 8, Some(&target), true),
+            NavigationObservation::MatchingDocument
+        );
+        assert_eq!(
+            navigation.observe(3, 8, Some(&other), true),
+            NavigationObservation::DifferentDocument
+        );
+        assert_eq!(
+            navigation.observe(4, 8, Some(&target), true),
+            NavigationObservation::Superseded
+        );
+        assert_eq!(
+            navigation.observe(3, 9, Some(&target), true),
+            NavigationObservation::Superseded
+        );
+    }
 }

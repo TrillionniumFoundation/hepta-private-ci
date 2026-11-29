@@ -568,27 +568,28 @@ impl LearningArtifactOwnerHost {
             "{}-{}.bin",
             manifest.artifact_id, manifest.bytes_digest
         ));
-        match write_candidate_payload_beneath(
+        let (digest, length) = match write_candidate_payload_beneath(
             &self.root,
             &relative,
             staged_registry,
             &manifest.artifact_id,
             bytes,
         ) {
-            Ok(digest) => {
-                transaction.record_payload_durable(digest, bytes.len() as u64)?;
-            }
+            Ok(digest) => (digest, bytes.len() as u64),
             Err(crate::ArtifactStorageError::AlreadyExists) => {
+                let file = File::open(self.root.join(&relative))?;
                 let loaded = read_candidate_payload(
-                    File::open(self.root.join(&relative))?,
+                    file.try_clone()?,
                     staged_registry,
                     &manifest.artifact_id,
                 )?;
-                transaction
-                    .record_payload_durable(Digest32::of_bytes(&loaded), loaded.len() as u64)?;
+                sync_recovered_owner_file(&file)?;
+                (Digest32::of_bytes(&loaded), loaded.len() as u64)
             }
             Err(error) => return Err(error.into()),
-        }
+        };
+        sync_owner_directory(&self.root.join("payloads"))?;
+        transaction.record_payload_durable(digest, length)?;
         self.persist_checkpoint(transaction)?;
         Ok(relative)
     }
@@ -618,15 +619,17 @@ impl LearningArtifactOwnerHost {
             match write_registry_snapshot_beneath(&self.root, &relative, registry, binding) {
                 Ok(receipt) => receipt,
                 Err(crate::ArtifactStorageError::AlreadyExists) => {
-                    let reopened =
-                        read_registry_snapshot(File::open(self.root.join(&relative))?, expected)?;
+                    let file = File::open(self.root.join(&relative))?;
+                    let reopened = read_registry_snapshot(file.try_clone()?, expected)?;
                     if reopened.snapshot().head_digest != expected.head_digest {
                         return Err(ArtifactOwnerHostError::CheckpointMismatch);
                     }
+                    sync_recovered_owner_file(&file)?;
                     expected
                 }
                 Err(error) => return Err(error.into()),
             };
+        sync_owner_directory(&self.root.join("registries"))?;
         transaction.record_registry_durable(registry, receipt, withdrawal_registry, now)?;
         self.persist_checkpoint(transaction)?;
         Ok(receipt)
@@ -704,18 +707,18 @@ impl LearningArtifactOwnerHost {
         ) {
             Ok(receipt) => receipt,
             Err(crate::ArtifactStorageError::AlreadyExists) => {
-                let reopened = read_registry_head_witness(
-                    File::open(self.root.join(&relative))?,
-                    expected_receipt,
-                    &requirement,
-                )?;
+                let file = File::open(self.root.join(&relative))?;
+                let reopened =
+                    read_registry_head_witness(file.try_clone()?, expected_receipt, &requirement)?;
                 if reopened != signed.witness {
                     return Err(ArtifactOwnerHostError::CurrentHeadConflict);
                 }
+                sync_recovered_owner_file(&file)?;
                 expected_receipt
             }
             Err(error) => return Err(error.into()),
         };
+        sync_owner_directory(&self.root.join("witnesses"))?;
         self.persist_signed_head_record(signed)?;
         let discovered = self
             .discover_current_head(now)?
@@ -1260,6 +1263,27 @@ fn ensure_real_directory(root: &Path, name: &str) -> Result<(), ArtifactOwnerHos
         }
         Err(error) => return Err(error.into()),
     }
+    sync_owner_directory(root)
+}
+
+/// On Unix, a file sync does not make creation of its directory entry durable.
+/// Keep the existing publication behavior on platforms without this primitive.
+fn sync_owner_directory(path: &Path) -> Result<(), ArtifactOwnerHostError> {
+    #[cfg(unix)]
+    File::open(path)
+        .and_then(|directory| directory.sync_all())
+        .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
+    #[cfg(not(unix))]
+    let _ = path;
+    Ok(())
+}
+
+fn sync_recovered_owner_file(file: &File) -> Result<(), ArtifactOwnerHostError> {
+    #[cfg(unix)]
+    file.sync_all()
+        .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
+    #[cfg(not(unix))]
+    let _ = file;
     Ok(())
 }
 
@@ -1273,20 +1297,25 @@ fn write_create_only_or_exact(path: &Path, bytes: &[u8]) -> Result<(), ArtifactO
             file.write_all(bytes)
                 .and_then(|()| file.sync_all())
                 .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
-            Ok(())
         }
         Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
-            if read_small_record(path, MAX_SMALL_RECORD_BYTES)? == bytes {
-                Ok(())
-            } else {
-                Err(ArtifactOwnerHostError::IdentityConflict)
+            let (file, existing) = open_small_record(path, MAX_SMALL_RECORD_BYTES)?;
+            if existing != bytes {
+                return Err(ArtifactOwnerHostError::IdentityConflict);
             }
+            sync_recovered_owner_file(&file)?;
         }
-        Err(error) => Err(error.into()),
+        Err(error) => return Err(error.into()),
     }
+    let parent = path.parent().ok_or(ArtifactOwnerHostError::PathBoundary)?;
+    sync_owner_directory(parent)
 }
 
 fn read_small_record(path: &Path, limit: usize) -> Result<Vec<u8>, ArtifactOwnerHostError> {
+    open_small_record(path, limit).map(|(_, bytes)| bytes)
+}
+
+fn open_small_record(path: &Path, limit: usize) -> Result<(File, Vec<u8>), ArtifactOwnerHostError> {
     let metadata = fs::symlink_metadata(path)?;
     if metadata.file_type().is_symlink() || !metadata.is_file() || metadata.len() > limit as u64 {
         return Err(ArtifactOwnerHostError::Capacity);
@@ -1303,7 +1332,7 @@ fn read_small_record(path: &Path, limit: usize) -> Result<Vec<u8>, ArtifactOwner
     if bytes.len() > limit {
         return Err(ArtifactOwnerHostError::Capacity);
     }
-    Ok(bytes)
+    Ok((file, bytes))
 }
 
 fn parse_digest(value: &str) -> Result<Digest32, ArtifactOwnerHostError> {
