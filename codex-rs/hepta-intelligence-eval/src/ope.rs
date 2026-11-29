@@ -25,6 +25,8 @@ pub use confidence::ClusterConfidencePlan;
 pub use confidence::ClusterOpeEstimate;
 pub use confidence::OpeInterval;
 pub use confidence::estimate_cluster_intervals;
+pub(crate) use confidence::read_cluster_estimate;
+pub(crate) use confidence::write_cluster_estimate;
 
 const SCALE: i128 = 1_i128 << 32;
 const MAX_ROWS: usize = 1_000_000;

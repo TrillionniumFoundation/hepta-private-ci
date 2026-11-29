@@ -32,6 +32,11 @@ use crate::push_id;
 const MAX_EVALUATION_ROWS: usize = 16_384;
 const MAX_ACTION_CELLS: usize = 262_144;
 
+#[path = "temporal_evaluation_result_codec.rs"]
+mod result_codec;
+pub(crate) use result_codec::read_temporal_receipt;
+pub(crate) use result_codec::write_temporal_receipt;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct TemporalEvaluationPlan {
     pub plan_digest: Digest32,
