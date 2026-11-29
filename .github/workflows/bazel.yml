@@ -102,6 +102,11 @@ jobs:
             --test_verbose_timeout_warnings
             --build_metadata=COMMIT_SHA=${GITHUB_SHA}
           )
+          # Emit a failed test's backtrace immediately, including when the full
+          # original gate later reaches its unchanged job deadline.
+          if [[ "${{ matrix.target }}" == "x86_64-apple-darwin" ]]; then
+            bazel_test_args+=(--test_env=RUST_BACKTRACE=1 --test_env=RUST_LIB_BACKTRACE=1 --test_output=errors)
+          fi
           ./.github/scripts/run-bazel-ci.sh \
             "${bazel_wrapper_args[@]}" \
             -- \
