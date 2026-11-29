@@ -5,6 +5,7 @@ use std::sync::atomic::Ordering;
 use std::time::Duration;
 use std::time::SystemTime;
 
+use anyhow::Context;
 use anyhow::Result;
 use codex_core::config::Config;
 use codex_core::config::ConfigBuilder;
@@ -810,7 +811,8 @@ async fn sample_configured_conversation_history(
             /*request_index*/ 0,
         ),
     )
-    .await?;
+    .await
+    .context("Guardian mock did not observe the classification request")?;
     Ok((request.body_json(), test, registry))
 }
 
@@ -834,7 +836,8 @@ impl GuardianFailureFixture {
                 tokio::task::yield_now().await;
             }
         })
-        .await?;
+        .await
+        .context("Guardian fixture did not receive the initial risk score")?;
 
         Ok(Self {
             test,

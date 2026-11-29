@@ -711,6 +711,59 @@ async fn terminal_bound_lease_transition_rejects_foreign_compact_row() {
 }
 
 #[tokio::test]
+async fn explicit_expiry_fences_bound_executor() -> Result<(), Box<dyn std::error::Error>> {
+    // Use the normal live-lease fixture for successful compact writer setup,
+    // then drive the deadline boundary through the existing private clock seam.
+    // The extension owner separately calls real-clock expiry on an expired
+    // bound lease; no clock override becomes part of its public API.
+    let (_temp, store, lease, executor, current_fence, checkpoint) = open_bound_executor(
+        /*owner_number*/ 207,
+        /*expiry_offset_seconds*/ 3_600,
+    )
+    .await;
+    assert!(executor.is_bound());
+    let current = snapshot(current_fence);
+    executor
+        .append_intent("op:before-explicit-expiry", &checkpoint, &current)
+        .await?;
+    let before = executor.snapshot().await?;
+    assert_eq!(before.entries.len(), 1);
+    let expires_at = lease
+        .binding()
+        .ok_or("missing explicit lease binding")?
+        .lease_expires_at_unix_seconds;
+
+    assert!(matches!(
+        lease.expire_lease_at_unix_seconds(expires_at - 1).await,
+        Err(crate::LocalLeaseOutboxError::StaleFence(message))
+            if message.contains("has not expired")
+    ));
+    let terminal = lease.expire_lease_at_unix_seconds(expires_at).await?;
+    assert_eq!(terminal.state, crate::LocalLeaseState::RolledBack);
+    let replay = lease.expire_lease_at_unix_seconds(expires_at).await?;
+    assert_eq!(replay, terminal);
+
+    assert!(matches!(
+        executor
+            .append_intent("op:after-explicit-expiry", &checkpoint, &current)
+            .await,
+        Err(crate::LocalCompactExecutorError::Lease(
+            crate::LocalLeaseOutboxError::StaleFence(_)
+        ))
+    ));
+    assert!(matches!(
+        lease
+            .admit("occurrence:after-explicit-expiry", "topic", "payload")
+            .await,
+        Err(crate::LocalLeaseOutboxError::StaleFence(_))
+    ));
+    let after = executor.snapshot().await?;
+    assert_eq!(after, before);
+    store.pool.close().await;
+    Ok(())
+}
+
+#[tokio::test]
 async fn bound_compact_mutation_rejects_lease_expiry_after_open() {
     let (_temp, store, lease, executor, current_fence, checkpoint) =
         open_bound_executor(203, 3).await;
