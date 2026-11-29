@@ -23,6 +23,9 @@ use crate::OpePlan;
 use crate::TemporalFoldPlan;
 use crate::revalidate_product_qualification_v1;
 
+#[path = "product_runner_readback_tests.rs"]
+mod readback_tests;
+
 fn id(value: &str) -> StableId {
     match StableId::new(value) {
         Ok(value) => value,

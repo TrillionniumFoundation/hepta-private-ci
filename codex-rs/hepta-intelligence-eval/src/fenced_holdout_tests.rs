@@ -225,3 +225,6 @@ fn state_digest_changes_on_fence_takeover_without_rewriting_journal_head() {
     assert_ne!(second.state_digest(), old_state);
     assert_eq!(second.head_digest(), old_head);
 }
+
+#[path = "fenced_holdout_readback_tests.rs"]
+mod readback_tests;
