@@ -28,8 +28,9 @@ NATIVE_DEADLINE = '''            #[cfg(feature = "hia-native")]
             .context("external sleep duration is outside the supported range")?
             .map(|(seconds, nanos)| {
                 DateTime::from_timestamp(seconds, nanos)
-                    .expect("native external sleep deadline is a valid UTC timestamp")
+                    .context("native external sleep deadline is not a valid UTC timestamp")
             })
+            .transpose()?
             .context("external sleep deadline is outside the supported range")?;
 '''
 NATIVE_RESPONSE = '''    #[cfg(feature = "hia-native")]
@@ -37,8 +38,9 @@ NATIVE_RESPONSE = '''    #[cfg(feature = "hia-native")]
         hia_external_clock::response(response.current_time_at)
             .map(|(seconds, nanos)| {
                 DateTime::from_timestamp(seconds, nanos)
-                    .expect("native current-time response is a valid UTC timestamp")
+                    .context("native current-time response is not a valid UTC timestamp")
             })
+            .transpose()?
             .ok_or_else(|| anyhow!("current-time response is outside the supported range"))
     }
 '''

@@ -132,10 +132,10 @@ pub(crate) fn deadline(
         );
         return Ok(None);
     }
-    Ok(Some((
-        arithmetic[3] as i64,
-        u32::try_from(arithmetic[4]).expect("native deadline fraction fits u32"),
-    )))
+    // Validate the entire wire word before narrowing; a malformed native
+    // result must never be treated as an ordinary date overflow.
+    assert_eq!(arithmetic[4] >> u32::BITS, 0, "native deadline fraction fits u32");
+    Ok(Some((arithmetic[3] as i64, arithmetic[4] as u32)))
 }
 
 /// Admit the original seconds-only client response through the native unit ABI.
