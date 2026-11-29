@@ -6,6 +6,9 @@ from pathlib import Path
 import resource
 import runpy
 import sys
+import time
+
+START = time.monotonic()
 
 def read(path, expected, cap=32 << 20):
     path = Path(path)
@@ -19,7 +22,18 @@ def read(path, expected, cap=32 << 20):
 
 def main():
     resource.setrlimit(resource.RLIMIT_CPU, (180, 185))
-    request_path, request_sha = sys.argv[1:3]
+    request_path, request_sha, owner_protocol_sha = sys.argv[1:4]
+    owner_protocol = json.loads(read(Path(__file__).parent/"OWNER_PROTOCOL.json", owner_protocol_sha, 65536))
+    archive_path = Path(__file__).parent/"native_artifacts.py"
+    read(archive_path, owner_protocol["local_sources"]["native_artifacts.py"])
+    archive_spec = importlib.util.spec_from_file_location("_native_archive", archive_path)
+    archive_module = importlib.util.module_from_spec(archive_spec)
+    archive_spec.loader.exec_module(archive_module)
+    def budget():
+        own = resource.getrusage(resource.RUSAGE_SELF)
+        children = resource.getrusage(resource.RUSAGE_CHILDREN)
+        if own.ru_utime+own.ru_stime+children.ru_utime+children.ru_stime > 180 or time.monotonic()-START > 240:
+            raise TimeoutError("complete native child budget")
     request = json.loads(read(request_path, request_sha, 65536))
     profile = json.loads(read(request["profile"]["path"], request["profile"]["sha256"]))
     helper = request["numeric_helper"]
@@ -51,7 +65,17 @@ def main():
         os.close(fd)
     sys.argv = [program["path"], "--config", str(config_path),
                 "--protocol-sha256", request["protocol_sha256"]]
-    runpy.run_path(program["path"], run_name="__main__")
+    program_exit = 0
+    try:
+        runpy.run_path(program["path"], run_name="__main__")
+    except SystemExit as exc:
+        program_exit = exc.code
+    result = json.loads(archive_module.read(Path(request["owned_root"])/"attempt/RESULT.json"))
+    budget()
+    archive_module.package(request["owned_root"], result, request["protocol_sha256"], budget)
+    budget()
+    if program_exit:
+        raise SystemExit(program_exit)
 
 if __name__ == "__main__":
     main()

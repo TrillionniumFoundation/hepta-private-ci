@@ -1,4 +1,8 @@
 import unittest
+import json
+from pathlib import Path
+import tempfile
+import native_artifacts as artifacts
 from owned_native import qualify
 
 class ContractControls(unittest.TestCase):
@@ -23,6 +27,22 @@ class ContractControls(unittest.TestCase):
     def test_partial_result_does_not_qualify(self):
         result = self.result(); result["native_child_launch_attempts"] = 4
         self.assertEqual(qualify(self.process(), result), (False, False))
+    def test_complete_archive_and_mutated_receipt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); (root/"attempt").mkdir()
+            result = self.result()
+            result.update(actual_python_work={}, records=[dict(fit=x, status="MISMATCH",
+                process=dict(child_reaped=True, cleanup_certain=True)) for x in (11,23,37,53,71)])
+            (root/"attempt/RESULT.json").write_text(json.dumps(result))
+            summary = artifacts.package(root, result, "a"*64, lambda: None)
+            self.assertTrue(artifacts.verify(root, summary, lambda: None)["all_members_verified"])
+            self.assertFalse(summary["numeric_all_pass"])
+            with (root/"attempt/JOB_RECEIPT.json").open("ab") as stream:stream.write(b" ")
+            with self.assertRaises(ValueError):artifacts.verify(root, summary, lambda: None)
+    def test_unknown_native_writer_blocks_packaging(self):
+        with tempfile.TemporaryDirectory() as directory:
+            result = self.result(); result["records"] = []
+            with self.assertRaises(ValueError):artifacts.package(directory, result, "a"*64, lambda: None)
     def test_five_successful_matches(self):
         result = self.result(); result["all_pass"] = True
         self.assertEqual(qualify(self.process(), result), (True, True))

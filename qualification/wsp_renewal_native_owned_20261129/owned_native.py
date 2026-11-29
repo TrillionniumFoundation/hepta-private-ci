@@ -8,6 +8,9 @@ import os
 from pathlib import Path
 import resource
 import sys
+import time
+
+START = time.monotonic()
 
 CAP = 32 << 20
 
@@ -79,29 +82,60 @@ def main():
         supervised_envelope="Unmodified qualified 480/540 owner, with a 240-wall call and child CPU lowered to 180/185",
         native_semantic_identity=protocol["semantic_identity"])
     process = module.supervise([str(executable), "-B", request["entry"]["path"],
-        args.request, args.request_sha256], request["owned_root"], provenance,
+        args.request, args.request_sha256, args.owner_protocol_sha256], request["owned_root"], provenance,
         environment=dict(os.environ), run_wall=240, cleanup_wall=30)
-    result, result_pin, error = None, None, None
+    result, result_pin, error, summary_pin, archive_check = None, None, None, None, None
+    def whole_budget():
+        own = resource.getrusage(resource.RUSAGE_SELF)
+        child = process.get("scientific_cpu_seconds")
+        total = None if child is None else own.ru_utime+own.ru_stime+child
+        wall = time.monotonic()-START
+        if total is None or total > 180 or wall > 240:
+            raise TimeoutError("complete owner and scientific budget")
+        return {"cpu_seconds": total, "wall_seconds": wall,
+            "scope": "Cumulative owner CPU plus complete scientific waited CPU; wall begins after owner stdlib imports."}
     try:
         raw = read(Path(request["owned_root"]) / "attempt/RESULT.json")
         result = json.loads(raw)
         result_pin = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+        archive_path = root/"native_artifacts.py"
+        read(archive_path, protocol["local_sources"]["native_artifacts.py"])
+        archive_spec = importlib.util.spec_from_file_location("_native_archive_owner", archive_path)
+        archive = importlib.util.module_from_spec(archive_spec)
+        archive_spec.loader.exec_module(archive)
+        summary_raw = read(Path(request["owned_root"])/"SUMMARY.json")
+        summary = json.loads(summary_raw)
+        summary_pin = {"bytes": len(summary_raw), "sha256": hashlib.sha256(summary_raw).hexdigest()}
+        if summary["native_protocol_sha256"] != request["protocol_sha256"] or summary["artifacts"]["RESULT.json"] != result_pin:
+            raise ValueError("delivery/native result identity")
+        archive_check = archive.verify(request["owned_root"], summary, whole_budget)
         if result["protocol_sha256"] != request["protocol_sha256"] or result["semantic_identity"] != protocol["semantic_identity"]:
             raise ValueError("scientific result identity")
     except Exception as exc:
         error = type(exc).__name__ + ": " + str(exc)
         result = None
     diagnostic, parity = qualify(process, result)
+    whole_cost = None
+    try:
+        whole_cost = whole_budget()
+    except Exception as exc:
+        error = error or type(exc).__name__ + ": " + str(exc)
+        diagnostic = parity = False
+    if archive_check is None or error is not None:
+        diagnostic = parity = False
     usage = resource.getrusage(resource.RUSAGE_SELF)
     final = dict(schema="hepta-native-parity-owned-final-v1",
         request_sha256=args.request_sha256, owner_protocol_sha256=args.owner_protocol_sha256,
         native_protocol_sha256=request["protocol_sha256"], native_elf_sha256=request["native"]["sha256"],
         original_process_result=process, result=result_pin, result_read_error=error,
+        summary=summary_pin, archive_crosscheck=archive_check, whole_cost=whole_cost,
         native_owner_qualified=diagnostic, numeric_parity_qualified=parity,
         actual_owner_cpu_cumulative=usage.ru_utime + usage.ru_stime,
         no_automatic_retry=True, no_original_study_changes=True,
         fresh_quality_claim=False, production_promotions=0)
     module.write(Path(request["owned_root"]) / "NATIVE_OWNER_FINAL.json", final)
+    if diagnostic:
+        whole_budget()
     print(json.dumps({"native_owner_qualified": diagnostic,
         "numeric_parity_qualified": parity, "result": result_pin}, sort_keys=True))
     return 0 if diagnostic else 1

@@ -5,13 +5,14 @@
   "native_source_commit": "26a32764365ba1d1f6022f037cef507bdf5c4ce4",
   "native_protocol_sha256": "af7c269181f6fd90abca0fbb9a16ae3007affd46cbb4d15633dcbb8df7188dd2",
   "local_sources": {
-    "owned_native.py": "5165f21f7148c02096be8d9a2aac5b85497b54d3aff302864f657544e1427165",
-    "native_entry.py": "ea7c6b84401c7f1a39a786e91a764c347cbb52026586d545bd18231249dd5114",
-    "test_owned_native.py": "16c9ef1fb8c3affc4638c2e7bdc998e1083cb1587286eac782b4f4b5290827d5"
+    "owned_native.py": "193a71b68bda81a712d9fc97a2f3e83aa053aa39aa41611bb71033580e32414d",
+    "native_entry.py": "a8bf24bbe0a130936a781bdd61d90d301820909626f69fe39b68b47785db65b0",
+    "test_owned_native.py": "e86ebbff3ec94d51ba82eb772b14f7001928160978db7bf861936c0e46c18277",
+    "native_artifacts.py": "2f798b0e4a5c42def0639140eb69b14610a59ab6ffca0ce20154f8080c4f8527"
   },
   "pins": {
     "process": "8757bcae47d800b077085b07a9d053e4231071c062ca97b44ef2c2e3c1206d9a",
-    "entry": "ea7c6b84401c7f1a39a786e91a764c347cbb52026586d545bd18231249dd5114",
+    "entry": "a8bf24bbe0a130936a781bdd61d90d301820909626f69fe39b68b47785db65b0",
     "program": "c923aaf0fae52a748daea1d7f55193546740447fd9c3445c371ef09e120ef448",
     "profile": "c703ef82e122df4088c7628bd31422efbbeceb51277973abbdcb273d4a60a901",
     "numeric_helper": "96520388e7712c8a8e52626e4493147f24f0f6e3f0bbc8c930728ba56151c759",
@@ -41,5 +42,23 @@
     "original_control_profile": true
   },
   "interpretation": "Owner qualification means complete bounded diagnostic, including a known numerical mismatch; numerical parity additionally requires all_pass. No model edit or quality gain is claimed.",
-  "scientific_actual_executions": 0
+  "scientific_actual_executions": 0,
+  "evidence": {
+    "complete_private_zip": true,
+    "archive_member_limit": 128,
+    "uncompressed_total_cap": 67108864,
+    "inner_outer_byte_equality": [
+      "RESULT.json",
+      "JOB_RECEIPT.json",
+      "ATTEMPT_LEDGER.json"
+    ],
+    "summary_outside_zip": true,
+    "inside_scientific_budget": true,
+    "independent_owner_roundtrip": true,
+    "whole_owner_plus_science_gate": {
+      "cpu": 180,
+      "wall": 240
+    },
+    "cost_scope": "Owner CPU plus complete scientific wait4 usage; owner monotonic wall begins after its stdlib imports. Original unknown control-plane costs remain unknown."
+  }
 }
