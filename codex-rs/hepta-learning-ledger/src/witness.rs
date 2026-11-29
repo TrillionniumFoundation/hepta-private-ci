@@ -135,6 +135,11 @@ impl LedgerWitnessStore {
         }
     }
 
+    #[cfg(all(test, feature = "qualification-ack-only-recovery"))]
+    pub(crate) fn bytes_for_test(&mut self) -> std::io::Result<Vec<u8>> {
+        self.file.bytes_for_test()
+    }
+
     /// Advance exactly one acknowledged ledger record, or replay the exact same
     /// frontier idempotently. Sync completes before the in-memory frontier moves.
     pub fn advance(

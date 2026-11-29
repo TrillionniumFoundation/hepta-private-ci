@@ -264,7 +264,7 @@ impl Fixture {
 #[test]
 fn synthetically_root_delegated_ack_only_repairs_one_preexisting_record_without_ledger_append() {
     let mut f = Fixture::new();
-    let before = fs::read(f.dir.join("ledger")).unwrap();
+    let before = f.ledger.bytes_for_test().unwrap();
     assert_eq!(f.witness.frontier().unwrap().anchor.sequence, 0);
     let receipt = f.try_repair(NOW).unwrap();
     assert_eq!(receipt.previous_witness.sequence, 0);
@@ -273,20 +273,20 @@ fn synthetically_root_delegated_ack_only_repairs_one_preexisting_record_without_
     assert!(receipt.ledger_record_count_unchanged);
     assert!(receipt.qualification_only_no_product_authority);
     assert_eq!(f.ledger.records().unwrap().len(), 1);
-    assert_eq!(before, fs::read(f.dir.join("ledger")).unwrap());
+    assert_eq!(before, f.ledger.bytes_for_test().unwrap());
     assert_eq!(f.witness.frontier().unwrap().anchor.sequence, 1);
 }
 #[test]
 fn exact_duplicate_recovery_grant_can_never_append_a_second_record() {
     let mut f = Fixture::new();
     let first = f.try_repair(NOW).unwrap();
-    let after = fs::read(f.dir.join("witness")).unwrap();
+    let after = f.witness.bytes_for_test().unwrap();
     assert_eq!(
         f.try_repair(NOW),
         Err(AckOnlyRecoveryError::AlreadyAcknowledged)
     );
     assert_eq!(f.ledger.records().unwrap().len(), 1);
-    assert_eq!(after, fs::read(f.dir.join("witness")).unwrap());
+    assert_eq!(after, f.witness.bytes_for_test().unwrap());
     assert_eq!(first.acknowledged_witness.sequence, 1);
 }
 #[test]
