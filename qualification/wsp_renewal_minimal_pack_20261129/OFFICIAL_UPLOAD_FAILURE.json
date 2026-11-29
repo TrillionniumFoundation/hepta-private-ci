@@ -1,0 +1,79 @@
+{
+  "schema": "hepta-renewal-official-input-upload-failure-v1",
+  "date_utc": "2026-11-29",
+  "logical_upload_batches": 1,
+  "ordered_files": 7,
+  "observed_official_helper_invocations": 1,
+  "source_objects_evidence_commit": "811b2d0482742ec3bd8400e4f46df3117d6a8498",
+  "source_objects_sha256": "04f7ec0e4143ebabedbbb0df3c21961cd7e5c6683657e40f26940ba51b92a312",
+  "status": "OFFICIAL_HELPER_EXITED_AUTH_CONTEXT_UNAVAILABLE",
+  "helper_exit_code": 1,
+  "official_helpers": [
+    {
+      "name": "library_upload.py",
+      "parts": 1,
+      "bytes": 45230,
+      "sha256": "adf1fbea02b596640ce79f99d9bc586f7a87e633db96e5cbaf7087d403843473"
+    },
+    {
+      "name": "library_hosted_apps.py",
+      "parts": 1,
+      "bytes": 15081,
+      "sha256": "147358d64f2d2c3da4cb48189b2f4090de2a424ed3694e27952803383d2e17e6"
+    },
+    {
+      "name": "library_file_transfer.py",
+      "parts": 1,
+      "bytes": 22262,
+      "sha256": "beea79b7ae838ff9b9a190121c17d912fd31a1ef44463d8ee64546f5ee273e1c"
+    }
+  ],
+  "original_argument_caller_json": {
+    "bytes": 110201,
+    "sha256": "03040cb2ec38987f8643e50573bb4d3c68e805034c735e897fe6246c4fa007d3",
+    "scope": "Exact stored original tool argument serialization; not a claimed transport-wire digest."
+  },
+  "reconciliation": {
+    "original_start_outcome": "UNKNOWN_PRESERVED",
+    "same_key_original_payload_recovery_used": true,
+    "observed_same_terminal_identity": true,
+    "observed_same_host_boot": true,
+    "recovery_returned_reused": false,
+    "new_logical_batch_created": false,
+    "create_only_owned_root_guard": true
+  },
+  "staged_files": 7,
+  "staged_bytes": 50256405,
+  "owner_receipt": {
+    "bytes": 968,
+    "sha256": "2d37f27d48a05c57c6dd2c2cfd7e26893ac5cb120134c60ee1531e12cde5f93c"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "bytes": 85,
+    "sha256": "7b8422a0a3dd0d5a7afd3c2fe49224ee3d25dd30ed2b93286ec4059304dfc528",
+    "redacted_meaning": "The official helper could not read the required current Codex authentication context on the remote execution host."
+  },
+  "confirmed_saved_library_items": 0,
+  "verified_library_file_ids": 0,
+  "server_mutation_receipts_available": false,
+  "missing_receipt_not_treated_as_proof_of_no_remote_effect": true,
+  "cpu_parent_user": 0.045625,
+  "cpu_parent_system": 0.024481,
+  "cpu_waited_children_user": 0.05432,
+  "cpu_waited_children_system": 0.004099,
+  "cpu_cumulative_before_receipt": 0.128525,
+  "post_import_work_phase_wall_seconds": 0.2706500020030944,
+  "automatic_helper_retry": false,
+  "credentials_read_or_copied_by_agent": false,
+  "helper_source_modified": false,
+  "separate_prepare_or_finalize_calls": false,
+  "scientific_forwards": 0,
+  "gradient_steps": 0,
+  "solver_calls": 0,
+  "cloud_allocations": 0,
+  "next_step": "Use only a documented authorized host-upload environment with the current Codex context or an official remote-host transfer route. Preserve existing bytes; do not repack, move credentials or retry the failed helper in the same unsupported context."
+}
