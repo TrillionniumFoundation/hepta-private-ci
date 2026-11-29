@@ -14,4 +14,6 @@ Limits: complete diagnostic120 CPU/150 wall seconds, inherited2GiB/32MiB. CPU ha
 
 All diagnostic output is flat in the owned attempt. Its ledger has no child-parent phases; it cannot fabricate a child reap or authorize another optimization. The same authenticated artifact helper packs complete records, and any source failure avoids importing an unverified packaging helper.
 
-The seven kernel controls plus two entry refusals use only manufactured arrays and finite graphs. They do not exercise the real178-file lineage or certify a checkpoint obstruction. At source publication: zero actual calls, zero candidates, zero optimizer calls and zero new worlds.
+The seven kernel controls, two entry refusals and two complete manufactured wiring controls use only manufactured arrays and finite graphs. They do not exercise the real178-file lineage or certify a checkpoint obstruction. At source publication: zero actual calls, zero candidates, zero optimizer calls and zero new worlds.
+
+The manufactured success/bad-prior controls reuse the original owned-prior fixture and real prior consistency, cached-score, census and artifact helpers. Numerical/profile observations, source assembly and gen_items are explicit fixture boundaries; these controls do not establish the original178-file or real-host lineage. The bad-prior control must fail before any gen_items or cached-score read.

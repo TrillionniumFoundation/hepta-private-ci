@@ -16,13 +16,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install --disable-pip-version-check numpy==2.3.5
-      - name: Authenticate draft and run nine source/collision/entry controls
+      - name: Authenticate draft and run eleven manufactured entry controls
         env:
           PYTHONDONTWRITEBYTECODE: 1
           PYTHONPATH: qualification/wsp_renewal_alias_actual_20261129:qualification/wsp_renewal_representation_alias_20261129:qualification/wsp_renewal_optimal_support_20261129:qualification/wsp_renewal_exact_certificate_20261129
         run: |
           python -B - <<'PY'
-          import ast,hashlib,json,pathlib
+          import ast,hashlib,json,os,pathlib,urllib.request
           root=pathlib.Path("qualification/wsp_renewal_alias_actual_20261129")
           p=json.loads((root/"DRIVER_PROTOCOL.json").read_text())
           assert p["status"]=="DRAFT_WAIT_FOR_ORIGINAL160_AND_REVIEW"
@@ -34,8 +34,18 @@ jobs:
           for name,digest in k["dependencies"].items():
               assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest,name
           assert hashlib.sha256((root/"test_alias_entry.py").read_bytes()).hexdigest()==p["entry_control_sha256"]
+          assert hashlib.sha256((root/"test_alias_chain.py").read_bytes()).hexdigest()==p["chain_control_sha256"]
+          controls=pathlib.Path(os.environ["RUNNER_TEMP"])/"alias-control-source"
+          controls.mkdir(exist_ok=False)
+          for spec in p["control_dependencies"]:
+              url="https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/"+spec["commit"]+"/"+spec["path"]
+              with urllib.request.urlopen(url,timeout=30) as response:raw=response.read(65537)
+              assert len(raw)<=65536 and hashlib.sha256(raw).hexdigest()==spec["sha256"],spec["name"]
+              ast.parse(raw,filename=spec["name"])
+              (controls/spec["name"]).write_bytes(raw)
           print("DRAFT_SOURCE_PASS actual_models=0 actual_DPs=0 candidates=0")
           PY
+          export PYTHONPATH="${RUNNER_TEMP}/alias-control-source:${PYTHONPATH}"
           python -B -m unittest discover -s qualification/wsp_renewal_alias_actual_20261129 -p 'test_alias*.py' -v
           git diff --check
           git diff --exit-code
