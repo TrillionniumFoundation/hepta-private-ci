@@ -1,0 +1,100 @@
+{
+ "schema": "hepta-renewal-fresh-confirmation-public-evidence-v1",
+ "status": "COMPLETE_ONCE_NEGATIVE_CONFIRMATION",
+ "source_commit": "ed5fda632b18c1e3fef61660a5b68ac344395ab1",
+ "protocol_sha256": "40c74f06c7e226cc837200a6ef766b583adf316a9db42873afa136e74ebb37e1",
+ "qualification_ci": {
+  "run": 46285188177,
+  "job": 141416106158,
+  "controls": 16,
+  "passed": true
+ },
+ "cohort": {
+  "bytes": 15255,
+  "sha256": "d6058311adbf80f61187a81dac42085b79fe2350bec0554bfdcc9e956b8430b3",
+  "head_archive_bytes": 44307,
+  "head_archive_sha256": "f83c4f24d044425fa55b9ddec33b8aede7029bb7c85b6ea04cd0ed3b593f89d5"
+ },
+ "history": {
+  "bytes": 275774,
+  "sha256": "e320cc6f23bd25d83b6c64365869d180067f207a53655bec8dac60dec8d646d6",
+  "schedule_fingerprints": 4116,
+  "old_metadata_replay_source_sha256": "175e360802aec899d669426815d7fa2abe5e98ff71948baaf806854bc786a417",
+  "old_metadata_replay_cpu_seconds": 0.047007761,
+  "old_metadata_process_cpu_seconds": 0.089688126,
+  "new_entropy": 0,
+  "transport": "Nine originally pinned public sources supplied through an explicit offline exact-URL byte adapter; original helper arithmetic and authoritative output hashes unchanged."
+ },
+ "construction": {
+  "artifacts": {
+   "BUILD_SEAL.json": {
+    "bytes": 94956,
+    "sha256": "1a426b1653ed456823dbdee9cd33969bf154393ecabc8650d5a354fb6fd2a232"
+   },
+   "ENTROPY.json": {
+    "bytes": 1355,
+    "sha256": "685125f9aab628e2bf5ffc81c573db40b9aeebcb25ee19f90151d1a84ea1adfb"
+   },
+   "WORLDS_FROZEN.json": {
+    "bytes": 186945,
+    "sha256": "30c0731aa16e3153927bc5d1386bc589be8039b39e62285f1388244e165594ad"
+   }
+  },
+  "child_user_cpu_seconds": 13.000665,
+  "child_system_cpu_seconds": 0.140087,
+  "child_wall_seconds": 14.796127487999911,
+  "child_maxrss_kib": 63156,
+  "owner_cpu_seconds": 0.028455549,
+  "return_code": 0
+ },
+ "evaluation": {
+  "artifacts": {
+   "RESULT.json": {
+    "bytes": 30661,
+    "sha256": "b59aacd317d75d33da0fa35a38a40412671d881a848b5805b81f6079efb38b92"
+   },
+   "WORLD_RESULTS.json": {
+    "bytes": 3023837,
+    "sha256": "19188170f826726b0cb8ffc77ba84f4dacbd91b08570e797f0124345b1f25c8b"
+   }
+  },
+  "child_user_cpu_seconds": 5.349799,
+  "child_system_cpu_seconds": 0.305593,
+  "child_wall_seconds": 9.538268550000794,
+  "child_maxrss_kib": 72560,
+  "owner_cpu_seconds": 0.018915839,
+  "return_code": 0
+ },
+ "delivery_failures_retained": [
+  {
+   "stage": "cohort source delivery",
+   "status": "EXTERNAL_WALL_TIMEOUT",
+   "phase": "receive_source",
+   "seal_children_started": 0,
+   "model_calls": 0,
+   "entropy": 0,
+   "recovery": "Same exact frozen source authenticated against the failed entry; one actual seal child subsequently completed."
+  },
+  {
+   "stage": "historical metadata preparation",
+   "status": "MISSING_REQUIRED_ARCHIVE_MEMBER",
+   "original_history_helper_executions": 0,
+   "models": 0,
+   "entropy": 0,
+   "recovery": "Two original public manifests obtained through authorized GitHub reads and authenticated; original metadata helper then executed once."
+  },
+  {
+   "stage": "evaluation start acknowledgement",
+   "status": "UNKNOWN_THEN_ABSENT_TERMINAL_IDENTITY",
+   "recovery": "Only the original unchanged idempotency key was reconciled. Same deterministic terminal identity was created once, then evaluation completed once; no world regeneration."
+  }
+ ],
+ "original_raw_data_private": true,
+ "public_original_result_has_only_aggregate_metrics_and_hashes": true,
+ "no_new_training": true,
+ "no_new_candidate_heads": true,
+ "no_reselection": true,
+ "no_production_promotion": true,
+ "inferential_scope": "Five fixed checkpoints; 160 new schedules under frozen parent OwnTableLaw and predeclared IID/OOD domains. Approximate bootstrap intervals; no real-market or general training-seed claim.",
+ "conclusion": "No predeclared direct-vs-routed-baseline contrast has a strictly positive lower bound. GEN policy certificates did not transfer: routed Q edits harm one IID world and the active edit additionally harms one OOD world. Fixed B has zero sampled utility change. Raw BP means are positive in aggregate but have material adverse tails and remain diagnostic after predeclared KEEP routing."
+}
