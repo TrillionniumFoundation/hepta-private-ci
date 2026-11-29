@@ -1,0 +1,526 @@
+{
+  "schema": "hepta.wsp.packaging-correction.v3",
+  "manifest_revision": 4,
+  "written_at_utc": "2026-11-29T11:13:24Z",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "repository_visibility_verified": "public",
+  "previous_published_head": "717bc646f4225d82b0251fd09a9052f5948e1452",
+  "previous_prepared_correction_commit": "e49df546f01acf26657e90614926d829d363cd02",
+  "previous_manifest": {
+    "path": "qualification/wsp_cd3d_20261129/followup_v1/PACKAGING_CORRECTION_V3.json",
+    "blob": "cc80238f09d088fa471fff305886c101323d8501",
+    "bytes": 18642,
+    "sha256": "5060db659150ed190c666df7525ef87f2ffc63d0364b45aefb705f200185308d",
+    "unchanged": true
+  },
+  "status": "PREPARED_LOSSLESS_REPRESENTATION_FIX_NOT_YET_PUBLISHED",
+  "reason": {
+    "run_id": 46252335557,
+    "job_id": 141313646767,
+    "attempt": 1,
+    "head": "717bc646f4225d82b0251fd09a9052f5948e1452",
+    "step": "Materialize deterministic ordered-parent merge",
+    "observed": "git merge succeeded; git diff --cached --check rejected one original tests.stdout.txt trailing empty line.",
+    "exact_original_diagnostic": "qualification/wsp_cd3d_20261129/followup_v1/laya_native_scorer3/source_ready_v1/source_ci_success/tests.stdout.txt:26: new blank line at EOF.",
+    "process_exit_code": 2,
+    "scientific_tests_in_this_failed_job": "not reached",
+    "original_stdout_is_a_previously_successful_test_run": true,
+    "not_a_merge_conflict": true,
+    "correction": "Replace only the current raw text representation with one canonical base64 line; preserve every original byte, including leading/trailing empty lines. Preserve the entire decoded original failed job log in seven bounded base64 parts."
+  },
+  "groups": [
+    {
+      "name": "pip_debug_original",
+      "original": {
+        "path": "qualification/wsp_cd3d_20261129/released_reader_pair_v1/dependency_history_v1/attempt_v1/PIP_TRACE.log",
+        "git_blob": "e8ee6607790640cfde4512248ecc59dcc5e35182",
+        "bytes": 2421574,
+        "sha256": "bb3bd45439e95500d435192e38f25362d911cd9b3c9ec0f3eb25d6c71b91891b",
+        "commit": "717bc646f4225d82b0251fd09a9052f5948e1452",
+        "preserved_in_commit_history": true
+      },
+      "parts": [
+        {
+          "path": "qualification/wsp_cd3d_20261129/released_reader_pair_v1/dependency_history_v1/attempt_v1/PIP_TRACE.parts/part-0001.log",
+          "bytes": 383987,
+          "sha256": "6a2dc9014f5aef33b11b7df48f6937b52163906a4da1fc0ea72dbbc0c4582548",
+          "encoding": "identity-utf8",
+          "decoded_offset": 0,
+          "decoded_bytes": 383987,
+          "decoded_sha256": "6a2dc9014f5aef33b11b7df48f6937b52163906a4da1fc0ea72dbbc0c4582548",
+          "git_blob": "239cbd0598745299a84225a44b2c04399f84718f"
+        },
+        {
+          "path": "qualification/wsp_cd3d_20261129/released_reader_pair_v1/dependency_history_v1/attempt_v1/PIP_TRACE.parts/part-0002.log",
+          "bytes": 383996,
+          "sha256": "b9ded273fd7d76b9ae5a9c23aef3b61efe2022047dfb6c97a52500367fbe323c",
+          "encoding": "identity-utf8",
+          "decoded_offset": 383987,
+          "decoded_bytes": 383996,
+          "decoded_sha256": "b9ded273fd7d76b9ae5a9c23aef3b61efe2022047dfb6c97a52500367fbe323c",
+          "git_blob": "f9c36f4b673c4736159e00bd5eb18d4ffffb0e19"
+        },
+        {
+          "path": "qualification/wsp_cd3d_20261129/released_reader_pair_v1/dependency_history_v1/attempt_v1/PIP_TRACE.parts/part-0003.log",
+          "bytes": 383764,
+          "sha256": "44eb407436597d02290443916677c41026b60ae106595414f49f877535d45fc6",
+          "encoding": "identity-utf8",
+          "decoded_offset": 767983,
+          "decoded_bytes": 383764,
+          "decoded_sha256": "44eb407436597d02290443916677c41026b60ae106595414f49f877535d45fc6",
+          "git_blob": "45c4e68422cd68048f490ce5836ba6bb75b1a72d"
+        },
+        {
+          "path": "qualification/wsp_cd3d_20261129/released_reader_pair_v1/dependency_history_v1/attempt_v1/PIP_TRACE.parts/part-0004.log",
+          "bytes": 383789,
+          "sha256": "463d6fe9c0a00d3c3d1e77dc9945934c67c9599aa323f7bbb1725d79e5e4ad3a",
+          "encoding": "identity-utf8",
+          "decoded_offset": 1151747,
+          "decoded_bytes": 383789,
+          "decoded_sha256": "463d6fe9c0a00d3c3d1e77dc9945934c67c9599aa323f7bbb1725d79e5e4ad3a",
+          "git_blob": "af9fbf125f90e9aa0b0330ef38765594f303a28f"
+        },
+        {
+          "path": "qualification/wsp_cd3d_20261129/released_reader_pair_v1/dependency_history_v1/attempt_v1/PIP_TRACE.parts/part-0005.log",
+          "bytes": 383762,
+          "sha256": "eea5fdd4c9fdbcbc83e566e264637b43378d4549cfa6d5f2099e75117fe6d152",
+          "encoding": "identity-utf8",
+          "decoded_offset": 1535536,
+          "decoded_bytes": 383762,
+          "decoded_sha256": "eea5fdd4c9fdbcbc83e566e264637b43378d4549cfa6d5f2099e75117fe6d152",
+          "git_blob": "5452fe4b325ea71ca1aff8c9fda98bae6039034a"
+        },
+        {
+          "path": "qualification/wsp_cd3d_20261129/released_reader_pair_v1/dependency_history_v1/attempt_v1/PIP_TRACE.parts/part-0006.log",
+          "bytes": 383666,
+          "sha256": "af848dfddfb59af338421d7945d84bb851ea3dcebbbe5144a2da5120cd88c625",
+          "encoding": "identity-utf8",
+          "decoded_offset": 1919298,
+          "decoded_bytes": 383666,
+          "decoded_sha256": "af848dfddfb59af338421d7945d84bb851ea3dcebbbe5144a2da5120cd88c625",
+          "git_blob": "64166aa4813d13d2a9a0d3e2d1f955407f6675dd"
+        },
+        {
+          "path": "qualification/wsp_cd3d_20261129/released_reader_pair_v1/dependency_history_v1/attempt_v1/PIP_TRACE.parts/part-0007.log",
+          "bytes": 118610,
+          "sha256": "5778e49d42b6ee3875750cfddc202adac9e224aa1a57bfad7c1642fdeb2468c1",
+          "encoding": "identity-utf8",
+          "decoded_offset": 2302964,
+          "decoded_bytes": 118610,
+          "decoded_sha256": "5778e49d42b6ee3875750cfddc202adac9e224aa1a57bfad7c1642fdeb2468c1",
+          "git_blob": "930acbe166a0146867b49634301a399735f01471"
+        }
+      ],
+      "whole_reconstructed_bytes": 2421574,
+      "whole_reconstructed_sha256": "bb3bd45439e95500d435192e38f25362d911cd9b3c9ec0f3eb25d6c71b91891b"
+    },
+    {
+      "name": "original_blob_size_ci_log",
+      "original": {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "run_id": 46252335557,
+        "job_id": 141313166014,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46252335557/job/141313166014",
+        "bytes": 2051205,
+        "sha256": "39ab098ae3c487f450d732139fe5a561042df2cddbc9547cdb744b7dc3c518b2"
+      },
+      "parts": [
+        {
+          "path": "qualification/wsp_cd3d_20261129/followup_v1/m5_packaging_correction_v3/original_blob_size_ci.log.parts/part-0001.b64",
+          "bytes": 400001,
+          "sha256": "14a3eb689f39901849973d8a5fdec80730ae0de41930cd62252395dbe2ec0a63",
+          "encoding": "base64",
+          "decoded_offset": 0,
+          "decoded_bytes": 300000,
+          "decoded_sha256": "0a6ccfc40aae4663ac96a03d37d01afed72acdf9ba29dc11feec447e711f8727",
+          "git_blob": "a55b75d99957853485f7cd70edd885b2c91dbf3b"
+        },
+        {
+          "path": "qualification/wsp_cd3d_20261129/followup_v1/m5_packaging_correction_v3/original_blob_size_ci.log.parts/part-0002.b64",
+          "bytes": 400001,
+          "sha256": "3d9770e781a055d77ca754c7c89bd109bafe08891f1db14187ee73abb50835d1",
+          "encoding": "base64",
+          "decoded_offset": 300000,
+          "decoded_bytes": 300000,
+          "decoded_sha256": "33861262cbef4b192fa1316063b9e9a033e9f8f377a676bc5f2b3ad5d0e7f9f6",
+          "git_blob": "436a2fddcb4dfae9a52d48b7b0c54402e04d8042"
+        },
+        {
+          "path": "qualification/wsp_cd3d_20261129/followup_v1/m5_packaging_correction_v3/original_blob_size_ci.log.parts/part-0003.b64",
+          "bytes": 400001,
+          "sha256": "6ac1c3588825aab2934a5bba38f20fdf8cfbfa5dd0ed254a255102e69e183b04",
+          "encoding": "base64",
+          "decoded_offset": 600000,
+          "decoded_bytes": 300000,
+          "decoded_sha256": "81a7ecb395b3d66ec453b0e77cbd6abaf4f946934847401aa566f5e3c659414a",
+          "git_blob": "87e11a42224a2540f9712d105108200848240072"
+        },
+        {
+          "path": "qualification/wsp_cd3d_20261129/followup_v1/m5_packaging_correction_v3/original_blob_size_ci.log.parts/part-0004.b64",
+          "bytes": 400001,
+          "sha256": "38cb55e4d0962c2ad873e1434e5640779c10e738b88f3a76e7472817de6a9d45",
+          "encoding": "base64",
+          "decoded_offset": 900000,
+          "decoded_bytes": 300000,
+          "decoded_sha256": "fafadf3ef0e79febd091c42c821d09eaf12b8a812d6de645e6e5c4ead55cc8ec",
+          "git_blob": "609463092d30fdb8659842e6e562da5868fab1a1"
+        },
+        {
+          "path": "qualification/wsp_cd3d_20261129/followup_v1/m5_packaging_correction_v3/original_blob_size_ci.log.parts/part-0005.b64",
+          "bytes": 400001,
+          "sha256": "5b108397bd3c6bb343bd21cf1243cfdc4256eb6c38b32e98c4211ab90e357c46",
+          "encoding": "base64",
+          "decoded_offset": 1200000,
+          "decoded_bytes": 300000,
+          "decoded_sha256": "ecf6a696f63dd2521f1c3fd5400acedb419c72f16a53a65310a043cb131dd250",
+          "git_blob": "0d6a214ba87431f6b9983192072f00add340edba"
+        },
+        {
+          "path": "qualification/wsp_cd3d_20261129/followup_v1/m5_packaging_correction_v3/original_blob_size_ci.log.parts/part-0006.b64",
+          "bytes": 400001,
+          "sha256": "2c772a214b259eb174cd15ca5c5ac8a32a9428de86dfc894a66207dc093ff6d4",
+          "encoding": "base64",
+          "decoded_offset": 1500000,
+          "decoded_bytes": 300000,
+          "decoded_sha256": "edc7b71409f019413ed4889d61b469a9af33fb87e694c9007b9f6e4530405859",
+          "git_blob": "5217bff7a6d37fb482f3f589e874ea9d375c89a1"
+        },
+        {
+          "path": "qualification/wsp_cd3d_20261129/followup_v1/m5_packaging_correction_v3/original_blob_size_ci.log.parts/part-0007.b64",
+          "bytes": 334941,
+          "sha256": "3447203b761df9050bb70d08ba88599486b76466fe1f9699161db05a7d71547f",
+          "encoding": "base64",
+          "decoded_offset": 1800000,
+          "decoded_bytes": 251205,
+          "decoded_sha256": "cd4882498a233d7f1493490c5eeafeb32d45dbefb4559c3cb3c5237a6fa9f1f5",
+          "git_blob": "604f5b1575ab6ae91502f59b8ceac0b55d761134"
+        }
+      ],
+      "whole_reconstructed_bytes": 2051205,
+      "whole_reconstructed_sha256": "39ab098ae3c487f450d732139fe5a561042df2cddbc9547cdb744b7dc3c518b2"
+    },
+    {
+      "name": "original_codespell_ci_log",
+      "original": {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "run_id": 46252335557,
+        "job_id": 141313165913,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46252335557/job/141313165913",
+        "bytes": 75671,
+        "sha256": "28332355a5c6e9ebcc685ac6bdd6516dd3784029cbb869803f8caedb331c8ba0"
+      },
+      "parts": [
+        {
+          "path": "qualification/wsp_cd3d_20261129/followup_v1/m5_packaging_correction_v3/original_codespell_ci.log.b64",
+          "bytes": 100897,
+          "sha256": "4eceb038b8ed05136d5b5bdf26811e13cd1665aba888ed74669df38525a47437",
+          "encoding": "base64",
+          "decoded_offset": 0,
+          "decoded_bytes": 75671,
+          "decoded_sha256": "28332355a5c6e9ebcc685ac6bdd6516dd3784029cbb869803f8caedb331c8ba0",
+          "git_blob": "0351f72d087bc1a3d260e2c5061b02f1a5c740de"
+        }
+      ],
+      "whole_reconstructed_bytes": 75671,
+      "whole_reconstructed_sha256": "28332355a5c6e9ebcc685ac6bdd6516dd3784029cbb869803f8caedb331c8ba0"
+    },
+    {
+      "name": "original_source_study_edit.py",
+      "original": {
+        "path": "qualification/wsp_cd3d_20261129/followup_v1/ggn_native_head_layout_v1/producer_source/study_edit.py",
+        "git_blob": "9ed4a6004b0ea6ddc249c43e4cecffb6ff5c96d9",
+        "bytes": 16817,
+        "sha256": "8e2f796f9f23a739d2e2da1bac6b52d0424e77707ec0e33eb6f6af4f65ca1f5a",
+        "text_store": "root_ggn_lineage_study_edit_text",
+        "commit": "717bc646f4225d82b0251fd09a9052f5948e1452",
+        "preserved_in_commit_history": true
+      },
+      "parts": [
+        {
+          "path": "qualification/wsp_cd3d_20261129/followup_v1/ggn_native_head_layout_v1/producer_source/study_edit.py.b64",
+          "bytes": 22425,
+          "sha256": "14910c02201ee50ac0aef5780be0b5fa6564138f35ec1a6abe13ede45f0dfcf2",
+          "encoding": "base64",
+          "decoded_offset": 0,
+          "decoded_bytes": 16817,
+          "decoded_sha256": "8e2f796f9f23a739d2e2da1bac6b52d0424e77707ec0e33eb6f6af4f65ca1f5a",
+          "git_blob": "369ef641e501e6ad6c1f0315c7d71ed2e7dd7445"
+        }
+      ],
+      "whole_reconstructed_bytes": 16817,
+      "whole_reconstructed_sha256": "8e2f796f9f23a739d2e2da1bac6b52d0424e77707ec0e33eb6f6af4f65ca1f5a"
+    },
+    {
+      "name": "original_source_BYTE_PREPARATION_RUNNER_V1.py",
+      "original": {
+        "path": "qualification/wsp_cd3d_20261129/followup_v1/laya_native_scorer3/source_ready_v1/byte_preparation/BYTE_PREPARATION_RUNNER_V1.py",
+        "git_blob": "7200a59d990ddef5e1cdc8d7f44d8cbae9321b3a",
+        "bytes": 6776,
+        "sha256": "73e37ddb2011f8ffd97e079daa0cfd092b8b2e318bb88a96ac762d38b79d72bf",
+        "commit": "717bc646f4225d82b0251fd09a9052f5948e1452",
+        "preserved_in_commit_history": true
+      },
+      "parts": [
+        {
+          "path": "qualification/wsp_cd3d_20261129/followup_v1/laya_native_scorer3/source_ready_v1/byte_preparation/BYTE_PREPARATION_RUNNER_V1.py.b64",
+          "bytes": 9037,
+          "sha256": "eb7bca0a5e71f429ca15e5d42d478bfc50ad1111d1329d14e8e96a0112450b82",
+          "encoding": "base64",
+          "decoded_offset": 0,
+          "decoded_bytes": 6776,
+          "decoded_sha256": "73e37ddb2011f8ffd97e079daa0cfd092b8b2e318bb88a96ac762d38b79d72bf",
+          "git_blob": "f9e2bcfd6bec0cdc41fb68fbb320d07f4ab9f406"
+        }
+      ],
+      "whole_reconstructed_bytes": 6776,
+      "whole_reconstructed_sha256": "73e37ddb2011f8ffd97e079daa0cfd092b8b2e318bb88a96ac762d38b79d72bf"
+    },
+    {
+      "name": "original_source_BYTE_PREPARATION_RUNNER_V2.py",
+      "original": {
+        "path": "qualification/wsp_cd3d_20261129/followup_v1/laya_native_scorer3/source_ready_v1/byte_preparation/BYTE_PREPARATION_RUNNER_V2.py",
+        "git_blob": "feca978e6ea56f5b4442c606411d3420047d4ef9",
+        "bytes": 6776,
+        "sha256": "004e3b0cdc09bd897a1e1481ed21b6ff79fce726c4ba8f8905c0f4a74cda9948",
+        "commit": "717bc646f4225d82b0251fd09a9052f5948e1452",
+        "preserved_in_commit_history": true
+      },
+      "parts": [
+        {
+          "path": "qualification/wsp_cd3d_20261129/followup_v1/laya_native_scorer3/source_ready_v1/byte_preparation/BYTE_PREPARATION_RUNNER_V2.py.b64",
+          "bytes": 9037,
+          "sha256": "44bf5e15aab52eb3025a5b84f8c741b17be746263b55949572dfc932e80b7f5c",
+          "encoding": "base64",
+          "decoded_offset": 0,
+          "decoded_bytes": 6776,
+          "decoded_sha256": "004e3b0cdc09bd897a1e1481ed21b6ff79fce726c4ba8f8905c0f4a74cda9948",
+          "git_blob": "414504be10a2715d6a4758af81b04e30ab5faaf3"
+        }
+      ],
+      "whole_reconstructed_bytes": 6776,
+      "whole_reconstructed_sha256": "004e3b0cdc09bd897a1e1481ed21b6ff79fce726c4ba8f8905c0f4a74cda9948"
+    },
+    {
+      "name": "laya_original_tests_stdout",
+      "original": {
+        "path": "qualification/wsp_cd3d_20261129/followup_v1/laya_native_scorer3/source_ready_v1/source_ci_success/tests.stdout.txt",
+        "git_blob": "50d5dcff831c262eb8789bba6fc3384cb51a3814",
+        "commit": "717bc646f4225d82b0251fd09a9052f5948e1452",
+        "preserved_in_commit_history": true,
+        "bytes": 1526,
+        "sha256": "65549a8b15ca325a5bd131cb7b4e62f5e734395844ddb0d320b247596b142745"
+      },
+      "parts": [
+        {
+          "path": "qualification/wsp_cd3d_20261129/followup_v1/laya_native_scorer3/source_ready_v1/source_ci_success/tests.stdout.txt.b64",
+          "bytes": 2037,
+          "sha256": "c2d782db9a30a51c7a71f0a77765133af240140468f8a99504021df39ff53f4f",
+          "encoding": "base64",
+          "decoded_offset": 0,
+          "decoded_bytes": 1526,
+          "decoded_sha256": "65549a8b15ca325a5bd131cb7b4e62f5e734395844ddb0d320b247596b142745",
+          "git_blob": "7cc94fc3a7b15232c648d7a484aab18d696e6b7a"
+        }
+      ],
+      "whole_reconstructed_bytes": 1526,
+      "whole_reconstructed_sha256": "65549a8b15ca325a5bd131cb7b4e62f5e734395844ddb0d320b247596b142745"
+    },
+    {
+      "name": "original_learning_merge_failure_log",
+      "original": {
+        "kind": "complete decoded GitHub job log",
+        "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+        "run_id": 46252335557,
+        "job_id": 141313646767,
+        "attempt": 1,
+        "head": "717bc646f4225d82b0251fd09a9052f5948e1452",
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46252335557/job/141313646767",
+        "bytes": 1946293,
+        "sha256": "22c6351b9d65deb0d873b9e107e88da346d669a90b26683b1c19eac6d811d15e"
+      },
+      "parts": [
+        {
+          "path": "qualification/wsp_cd3d_20261129/followup_v1/m5_packaging_correction_v4/learning_merge_failure_log.parts/part-0001.b64",
+          "bytes": 400001,
+          "sha256": "84370c8c3a1c1abe678de8eb69161ff96daf5d86a0515bd5104640945ef5663a",
+          "encoding": "base64",
+          "decoded_offset": 0,
+          "decoded_bytes": 300000,
+          "decoded_sha256": "c7064fa0dcd579ea5da12570cc62486651a442bc40cf283a41a1c209fd04e5a9",
+          "git_blob": "08326572bc77e451770b5e6a90ea8c00a992b1b9"
+        },
+        {
+          "path": "qualification/wsp_cd3d_20261129/followup_v1/m5_packaging_correction_v4/learning_merge_failure_log.parts/part-0002.b64",
+          "bytes": 400001,
+          "sha256": "3742705690733f82beef34dcb90c5e7363af6cc8556cd14779de40c2c65067db",
+          "encoding": "base64",
+          "decoded_offset": 300000,
+          "decoded_bytes": 300000,
+          "decoded_sha256": "5a402745b0b76f597c044519228fea6d4c813acf2d1c7670a4a33daaa89f79d8",
+          "git_blob": "d9cc5260d771878ef66040934e1b488a2b1fe0da"
+        },
+        {
+          "path": "qualification/wsp_cd3d_20261129/followup_v1/m5_packaging_correction_v4/learning_merge_failure_log.parts/part-0003.b64",
+          "bytes": 400001,
+          "sha256": "ef53a289633031c0b5fa9ca624f3301c4edb9d6d6a9f7acce50e5fcd2687d632",
+          "encoding": "base64",
+          "decoded_offset": 600000,
+          "decoded_bytes": 300000,
+          "decoded_sha256": "016f271a07966ca7bbd34a886d636dd427d1ccc02ac389b89d3a5e70cafc0116",
+          "git_blob": "f9b0906c56fc75e25e1718a7358c91e6aa05e8bf"
+        },
+        {
+          "path": "qualification/wsp_cd3d_20261129/followup_v1/m5_packaging_correction_v4/learning_merge_failure_log.parts/part-0004.b64",
+          "bytes": 400001,
+          "sha256": "dc796257e18bcd6372e28cac2292a7aa5a50cdcfd4df1a1e5090090f6b8e0dd7",
+          "encoding": "base64",
+          "decoded_offset": 900000,
+          "decoded_bytes": 300000,
+          "decoded_sha256": "22455b939994116d71d22a40a714293f089b44ae8cc1431d4145320912978027",
+          "git_blob": "dd08ba84d64586de3ada23508466b379f65c0204"
+        },
+        {
+          "path": "qualification/wsp_cd3d_20261129/followup_v1/m5_packaging_correction_v4/learning_merge_failure_log.parts/part-0005.b64",
+          "bytes": 400001,
+          "sha256": "01f7d4ac8128b31a08fbbd521a5430357ff94eb41d72f8cb147ea4336d0cdcb4",
+          "encoding": "base64",
+          "decoded_offset": 1200000,
+          "decoded_bytes": 300000,
+          "decoded_sha256": "a893c485fef9df4a142def0e7ccbd0117004deb4b866c8315004c51f02cca012",
+          "git_blob": "3712d209cc5b384f258a8e4b36b26fa8ef2939f1"
+        },
+        {
+          "path": "qualification/wsp_cd3d_20261129/followup_v1/m5_packaging_correction_v4/learning_merge_failure_log.parts/part-0006.b64",
+          "bytes": 400001,
+          "sha256": "5558b8f3b9bee059dff77915624c342d6b18ea96937fb732cd94796208018fc3",
+          "encoding": "base64",
+          "decoded_offset": 1500000,
+          "decoded_bytes": 300000,
+          "decoded_sha256": "6b418aeca6986e8063e4064017e604c023c74c670764c11042fbaa6f48789149",
+          "git_blob": "c3cb9a0cd44a3e17a86431ef111dd704b728e258"
+        },
+        {
+          "path": "qualification/wsp_cd3d_20261129/followup_v1/m5_packaging_correction_v4/learning_merge_failure_log.parts/part-0007.b64",
+          "bytes": 195061,
+          "sha256": "285cd5badb4401ee6f72f8dab14d283dd49151cfd87001fcc14563029c6912f6",
+          "encoding": "base64",
+          "decoded_offset": 1800000,
+          "decoded_bytes": 146293,
+          "decoded_sha256": "8a15fdd0ccc56bbb7e002c4bf80b0e69d9e3de6ccba8339d56c8ce0279f6480a",
+          "git_blob": "32c1d9e72042c31f18421feed8182a0c96a8286c"
+        }
+      ],
+      "whole_reconstructed_bytes": 1946293,
+      "whole_reconstructed_sha256": "22c6351b9d65deb0d873b9e107e88da346d669a90b26683b1c19eac6d811d15e"
+    }
+  ],
+  "new_reconstruction_checks": [
+    {
+      "name": "laya_original_tests_stdout",
+      "bytes": 1526,
+      "sha256": "65549a8b15ca325a5bd131cb7b4e62f5e734395844ddb0d320b247596b142745",
+      "whole_equal_original": true
+    },
+    {
+      "name": "original_learning_merge_failure_log",
+      "bytes": 1946293,
+      "sha256": "22c6351b9d65deb0d873b9e107e88da346d669a90b26683b1c19eac6d811d15e",
+      "whole_equal_original": true
+    }
+  ],
+  "prior_six_reconstruction_checks": [
+    {
+      "name": "pip_debug_original",
+      "parts": 7,
+      "bytes": 2421574,
+      "sha256": "bb3bd45439e95500d435192e38f25362d911cd9b3c9ec0f3eb25d6c71b91891b",
+      "pass": true
+    },
+    {
+      "name": "original_blob_size_ci_log",
+      "parts": 7,
+      "bytes": 2051205,
+      "sha256": "39ab098ae3c487f450d732139fe5a561042df2cddbc9547cdb744b7dc3c518b2",
+      "pass": true
+    },
+    {
+      "name": "original_codespell_ci_log",
+      "parts": 1,
+      "bytes": 75671,
+      "sha256": "28332355a5c6e9ebcc685ac6bdd6516dd3784029cbb869803f8caedb331c8ba0",
+      "pass": true
+    },
+    {
+      "name": "original_source_study_edit.py",
+      "parts": 1,
+      "bytes": 16817,
+      "sha256": "8e2f796f9f23a739d2e2da1bac6b52d0424e77707ec0e33eb6f6af4f65ca1f5a",
+      "pass": true
+    },
+    {
+      "name": "original_source_BYTE_PREPARATION_RUNNER_V1.py",
+      "parts": 1,
+      "bytes": 6776,
+      "sha256": "73e37ddb2011f8ffd97e079daa0cfd092b8b2e318bb88a96ac762d38b79d72bf",
+      "pass": true
+    },
+    {
+      "name": "original_source_BYTE_PREPARATION_RUNNER_V2.py",
+      "parts": 1,
+      "bytes": 6776,
+      "sha256": "004e3b0cdc09bd897a1e1481ed21b6ff79fce726c4ba8f8905c0f4a74cda9948",
+      "pass": true
+    }
+  ],
+  "decoder": {
+    "path": "qualification/wsp_cd3d_20261129/followup_v1/m5_packaging_correction_v3/reconstruct_original.py",
+    "blob": "f83dc2403d6576eece210eb9d6b6c684d09cc8a2",
+    "bytes": 2631,
+    "sha256": "1c87505a40bd9c49ba7327fd34ab9b4558f9778b16b91cbf62e0b3b3cc9212af",
+    "schema_compatibility": "The groups format is unchanged from v3; manifest_revision distinguishes this additional evidence without changing the decoder schema.",
+    "execution": "Source was reviewed, but the Python CLI has not been executed. Independent code-mode base64 reconstruction passed full original sizes and SHA256."
+  },
+  "source_lookup": "All previous original streams remain in commit717bc646f4225d82b0251fd09a9052f5948e1452 and their exact Git blob IDs; no history rewrite.",
+  "byte_validation": {
+    "new_parts": 8,
+    "new_part_full_git_readbacks": 8,
+    "new_whole_stream_reconstructions": 2,
+    "new_part_maximum_bytes": 400001,
+    "unchanged_gate_bytes": 512000
+  },
+  "rules_unchanged": [
+    ".github/workflows",
+    "git diff --cached --check",
+    "blob size limit",
+    "codespell configuration",
+    "validation scripts",
+    "allowlists",
+    ".gitattributes"
+  ],
+  "scientific_effect": {
+    "new_model_calls": 0,
+    "new_gradients": 0,
+    "new_parameter_changes": 0,
+    "new_control_runs": 0,
+    "new_scientific_output": 0,
+    "statement": "This revision only changes lossless publication representations. It does not rerun original tests or alter model results."
+  },
+  "original_ci_as_of": {
+    "blocking_run": 46252335557,
+    "status": "in_progress",
+    "conclusion": "success",
+    "distinct_root_failures": [
+      "blob size",
+      "codespell",
+      "original output trailing blank line"
+    ],
+    "required_aggregate_failures_are_consequences": true,
+    "learning_artifacts_run": 46252335521,
+    "all_four_jobs_success": true,
+    "architecture_run": 46252335533,
+    "completed_merge_job": 141313165516,
+    "completed_merge_conclusion": "success",
+    "source_job": 141313165301,
+    "runtime188_is_separate": true
+  }
+}
