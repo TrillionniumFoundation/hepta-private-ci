@@ -174,8 +174,8 @@ jobs:
             sudo apt-get update
             sudo apt-get install -y libcap-dev
           fi
-          test -z "{CODEX_SKIP_BWRAP_BUILD+x}"
-          test -z "{CODEX_BWRAP_SOURCE_DIR+x}"
+          test -z "${CODEX_SKIP_BWRAP_BUILD+x}"
+          test -z "${CODEX_BWRAP_SOURCE_DIR+x}"
           env -u CODEX_HIA_NATIVE_LIB_DIR cargo build --locked -p codex-bwrap --bin bwrap \
             2>&1 | tee "$RUNNER_TEMP/external-clock-owners/bwrap-build.log"
           bwrap="$CARGO_TARGET_DIR/debug/bwrap"
@@ -196,7 +196,7 @@ jobs:
         working-directory: codex/codex-rs
         run: |
           set -euo pipefail
-          : "{CODEX_BWRAP_SHA256:?missing exact bwrap digest}"
+          : "${CODEX_BWRAP_SHA256:?missing exact bwrap digest}"
           sha256sum -c "$RUNNER_TEMP/external-clock-owners/bwrap.sha256"
           env -u CODEX_HIA_NATIVE_LIB_DIR cargo build --locked \
             -p codex-app-server -p codex-code-mode-host -p codex-rmcp-client -p codex-cli \
@@ -224,12 +224,12 @@ jobs:
         working-directory: codex/codex-rs
         run: |
           set -euo pipefail
-          : "{CODEX_BWRAP_SHA256:?missing exact bwrap digest}"
+          : "${CODEX_BWRAP_SHA256:?missing exact bwrap digest}"
           sha256sum -c "$RUNNER_TEMP/external-clock-owners/bwrap.sha256"
           cargo build --locked \
             -p codex-app-server -p codex-code-mode-host -p codex-rmcp-client -p codex-cli \
             --bin codex-app-server --bin codex-code-mode-host --bin test_stdio_server --bin codex \
-          --features codex-app-server/hia-native \
+            --features codex-app-server/hia-native \
             2>&1 | tee "$RUNNER_TEMP/external-clock-owners/native-fixtures-build.log"
           for name in codex-code-mode-host test_stdio_server codex; do
             test -f "$CARGO_TARGET_DIR/debug/$name"
