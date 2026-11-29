@@ -74,7 +74,7 @@ pub fn verify_artifact_admission_v3(
     }
     let revalidated =
         validate_artifact_manifest_v2(admission.validated_manifest.manifest.clone(), now)?;
-    if revalidated.manifest_digest != admission.validated_manifest.manifest_digest {
+    if revalidated != admission.validated_manifest {
         return Err(ArtifactAdmissionError::ManifestDigestMismatch);
     }
     if admission.withdrawal_scope_digest.is_zero() {
@@ -103,7 +103,9 @@ pub fn validate_artifact_publication_v3(
     if admission.withdrawal_scope_digest != scope_digest {
         return Err(ArtifactAdmissionError::WithdrawalScopeChanged);
     }
-    verify_artifact_admission_v3(admission, registry.head_digest(), now)
+    verify_artifact_admission_v3(admission, registry.head_digest(), now)?;
+    registry.check_dataset_eligibility(&admission.validated_manifest)?;
+    Ok(())
 }
 
 fn digest_admission(
