@@ -1,0 +1,59 @@
+{
+  "methods": {
+    "ridge": {
+      "case_id": "primary-00-4-ridge-c1",
+      "feature_matrix_sha256": "d0dbef99fed69931ea5e4b642e9f82b356478c3766a6fa6944ff3070a8254dc2",
+      "harness_manifest_sha256": "b13d9b6146ce4e89b662ccce55d5011d155bd3c9312c1bc45f59c1c995b14098",
+      "heldout_score_sha256": "1f3c69f6f6c2109fcc979d4a4cab292b41dfe39e52354bee0ce202d31dbc91d4",
+      "selection_sha256": "a40e683ec02911c06cc5e9b8a745df26a7fe2f3d07fb3bd7b50b619a4e5a4080",
+      "weight_sha256": "a18ff9d15fc8959991b51e7a3d7ffc2fdec4a35837ce469193e16f5686f8e42c"
+    },
+    "sgd": {
+      "case_id": "primary-00-2-sgd-c1",
+      "feature_matrix_sha256": "d0dbef99fed69931ea5e4b642e9f82b356478c3766a6fa6944ff3070a8254dc2",
+      "harness_manifest_sha256": "b13d9b6146ce4e89b662ccce55d5011d155bd3c9312c1bc45f59c1c995b14098",
+      "heldout_score_sha256": "869f93b112872958d13b41e51eb13f6a35a90aa26b63a3a092b7c0041b251c40",
+      "selection_sha256": "a40e683ec02911c06cc5e9b8a745df26a7fe2f3d07fb3bd7b50b619a4e5a4080",
+      "weight_sha256": "78a52b04d14de885e07acc0d11c950b59e5eac1645beb64e0730113e6bbe673b"
+    }
+  },
+  "reference_commit": "6feb91546c97db12ebc3408a53ee0051ed73bb07",
+  "reference_pr": 7415,
+  "references": [
+    {
+      "bytes": 2562,
+      "case_id": "primary-00-4-ridge-c1",
+      "feature_shape": [
+        14262,
+        64
+      ],
+      "method": "ridge",
+      "path": "BASELINE_RIDGE_OBSERVATION.json",
+      "role_counts": {
+        "dev": 2713,
+        "fit": 10864,
+        "holdout": 685
+      },
+      "sha256": "1410ee91141ea4f5856c2df5262d13ef5bb8e8effb0c8346b297e2c548ba3c42",
+      "target_matrix_sha256": "3796ce71fa3e1bea73266a720877e4333f6cade45d86a8628af8804cbc0c09a0"
+    },
+    {
+      "bytes": 2274,
+      "case_id": "primary-00-2-sgd-c1",
+      "feature_shape": [
+        14262,
+        64
+      ],
+      "method": "sgd",
+      "path": "BASELINE_SGD_OBSERVATION.json",
+      "role_counts": {
+        "dev": 2713,
+        "fit": 10864,
+        "holdout": 685
+      },
+      "sha256": "9e85f1e30ba7c93767372deac276163c0522c9e78585250051d6a6f740ed6caf",
+      "target_matrix_sha256": "3796ce71fa3e1bea73266a720877e4333f6cade45d86a8628af8804cbc0c09a0"
+    }
+  ],
+  "schema": "snips.lexical64.hash-cache.identities.v1"
+}

@@ -1,0 +1,148 @@
+{
+  "baseline": {
+    "data_manifest_sha256": "d1076719aadc7e21e589d6592ec5d760774ffa79a2c946c351f0274f6e32ace9",
+    "derived_rows_sha256": "28e76c1753a5d3a5965c15487c27afb95c58b7c1708f1a181a4a8d338344379a",
+    "directory": "../snips-lexical64-20261129",
+    "harness_sha256": "b13d9b6146ce4e89b662ccce55d5011d155bd3c9312c1bc45f59c1c995b14098",
+    "pr": 7415,
+    "protocol_sha256": "49f78527c7d8b9ff4496d43e0461f4e75e18ada7760a979bf884d51d8a111475",
+    "result_commit": "6feb91546c97db12ebc3408a53ee0051ed73bb07",
+    "selection_sha256": "a40e683ec02911c06cc5e9b8a745df26a7fe2f3d07fb3bd7b50b619a4e5a4080",
+    "source_commit": "a5f11ad7d1d68ba8f864a7e3a05d0ed2298b1ab0"
+  },
+  "cache": {
+    "capacity": 4096,
+    "dict_container_ceiling": 262144,
+    "float_order": "original individual float64 token updates and both normalization steps, unchanged",
+    "implementation_id": "dict4096-full-clear-design-v1",
+    "key": "one-byte word/char3/char4 domain plus full token UTF8; seed bound to fresh per-call state",
+    "long_token": "original SHA mapping without caching",
+    "lookup": "bound built-in dict.get in the original word/char loops; None is the only miss sentinel",
+    "max_retained_object_bytes": 1048576,
+    "max_token_utf8_bytes": 64,
+    "memory_scope": "dictionary plus actual key/value objects (shared values conservatively counted per entry), prefix, bound getter and fixed 8xuint64 array; no transient/report/allocator/RSS claim",
+    "replacement": "at an eligible miss while already full, account the full generation, clear the SAME dict, then insert; never 4097 entries",
+    "statistics": "generation scans and derived insertions; no per-lookup request/hit/miss counters; bypass increments only on long-token branch",
+    "values": "integer bucket bits 0..5 plus negative sign bit 6; zero is a valid hit"
+  },
+  "cells": 1,
+  "cpython_source": {
+    "commit": "2abcf904b8dac8c999d2b3aac76681abb333798a",
+    "files": [
+      {
+        "git_blob": "7337e290e89c1027d286d493500c8016c726037b",
+        "path": "Objects/dictobject.c"
+      },
+      {
+        "git_blob": "6253e0841ad3492eabdddf710b37e069a6a4e0fa",
+        "path": "Include/internal/pycore_dict.h"
+      }
+    ],
+    "tag": "v3.12.14",
+    "tag_object": "4b65faa0b452113bf130086fb1519be6d9cd9b06"
+  },
+  "declared_utc": "2026-11-29 17:28:21 UTC",
+  "encoders": [
+    "baseline",
+    "cache"
+  ],
+  "execution_gate": "Publish exact source/protocol/schedule and run explicit-path synthetic checks first; root must review their actual results before authorizing the 84 formal workers",
+  "expected": {
+    "ridge": {
+      "case_id": "primary-00-4-ridge-c1",
+      "feature_matrix_sha256": "d0dbef99fed69931ea5e4b642e9f82b356478c3766a6fa6944ff3070a8254dc2",
+      "harness_manifest_sha256": "b13d9b6146ce4e89b662ccce55d5011d155bd3c9312c1bc45f59c1c995b14098",
+      "heldout_score_sha256": "1f3c69f6f6c2109fcc979d4a4cab292b41dfe39e52354bee0ce202d31dbc91d4",
+      "selection_sha256": "a40e683ec02911c06cc5e9b8a745df26a7fe2f3d07fb3bd7b50b619a4e5a4080",
+      "weight_sha256": "a18ff9d15fc8959991b51e7a3d7ffc2fdec4a35837ce469193e16f5686f8e42c"
+    },
+    "sgd": {
+      "case_id": "primary-00-2-sgd-c1",
+      "feature_matrix_sha256": "d0dbef99fed69931ea5e4b642e9f82b356478c3766a6fa6944ff3070a8254dc2",
+      "harness_manifest_sha256": "b13d9b6146ce4e89b662ccce55d5011d155bd3c9312c1bc45f59c1c995b14098",
+      "heldout_score_sha256": "869f93b112872958d13b41e51eb13f6a35a90aa26b63a3a092b7c0041b251c40",
+      "selection_sha256": "a40e683ec02911c06cc5e9b8a745df26a7fe2f3d07fb3bd7b50b619a4e5a4080",
+      "weight_sha256": "78a52b04d14de885e07acc0d11c950b59e5eac1645beb64e0730113e6bbe673b"
+    }
+  },
+  "fixed_head": {
+    "l2": 0.01,
+    "seed": 20261129,
+    "sgd_epochs": 20,
+    "sgd_learning_rate": 0.1
+  },
+  "history": {
+    "first_cache_child_cpu_ratios": {
+      "ridge": 1.1572842835801898,
+      "sgd": 1.1238438272490727
+    },
+    "first_cache_global_qualification": false,
+    "first_cache_pr": 7425,
+    "first_cache_result_commit": "4d90fbe67664717a3463fd45ed96ff1ebeb9b4fa",
+    "first_study_pr": 7415,
+    "first_study_result_commit": "6feb91546c97db12ebc3408a53ee0051ed73bb07"
+  },
+  "measurement": {
+    "child_cpu": "sequential RUSAGE_CHILDREN user+system delta",
+    "claim": "parent source check plus exclusive claim, file and directory fsync before spawn; measured separately",
+    "environment": "shared container; formal window requires a new root authorization after frozen text and synthetic review and after Chain native tasks naturally finish; no killing jobs",
+    "excluded": "one-time public source acquisition already archived in PR7415; analysis; parent post-exit log/journal writing; report construction",
+    "included": "cold interpreter/import/startup; exact old/new source, selection, effective hash-seed/software verification; input load/hash/derive; fresh dict construction and full/final generation memory scans/accounting; encode; unchanged fit/evaluate/persist/fsync/readback; final observation/stdout",
+    "os_cache": "ordinary OS cache, no forced flush and no persistent feature/cache reuse",
+    "parent_cpu": "process_time around spawn/communicate; reported separately and added for supplemental total",
+    "parent_wall": "immediately before subprocess.run through child exit/communicate; later parent log and journal writes excluded",
+    "unknown": "claim or output without complete journal means UNKNOWN; abort, preserve, no replay or new key"
+  },
+  "methods": [
+    "ridge",
+    "sgd"
+  ],
+  "python_hash_seed": "20261129",
+  "qualification": {
+    "bootstrap_interval": [
+      0.025,
+      0.975
+    ],
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261130,
+    "bootstrap_upper_strictly_less_than": 1,
+    "geometric_ratio_max": 0.9,
+    "global_rule": "ridge and SGD must each pass BOTH child CPU and parent wall thresholds using all 21 paired blocks; all correctness gates also required",
+    "no_additional_trials": true,
+    "no_outlier_removal": true,
+    "no_parameter_retuning": true,
+    "primary_metrics": [
+      "child_cpu_ns",
+      "parent_wall_ns"
+    ],
+    "require_all_84_completed": true,
+    "require_all_frozen_identities": true,
+    "require_cache_retained_cap": true,
+    "require_environment_lock": true,
+    "require_numerical_gates": true,
+    "supplemental_metrics": [
+      "total_cpu_ns",
+      "parent_cpu_ns"
+    ]
+  },
+  "schedule": {
+    "blocks": 21,
+    "case_prefix": "dict",
+    "cases_per_block": 4,
+    "design": "seeded label permutation followed by four Williams sequences, repeated five times plus first sequence",
+    "formal_cold_children": 84,
+    "pairwise_order_counts": "10 or 11 for each ordered pair",
+    "position_counts": "5 or 6 per combination",
+    "seed": 20261129
+  },
+  "schema": "snips.lexical64.dict-cache.protocol.v1",
+  "scope": "second engineering candidate on an already observed holdout; no new generalization claim; all earlier negative outcomes retained",
+  "threads": {
+    "BLIS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}
