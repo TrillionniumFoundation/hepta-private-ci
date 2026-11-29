@@ -32,3 +32,26 @@ No private path, Library identifier, signed URL or raw model data is in this PR.
 Actual packaging is NOT_RUN at source publication. The six filesystem controls
 use synthetic bytes only. No Rust files change; repository-wide `just fmt` is
 unavailable in the disconnected local executor.
+
+## Actual complete ZIP and complete-object alternative
+
+ACTUAL_PACKAGE.json records the completed 178-member package: 50,208,457 bytes,
+which exceeds the current 33,554,432-byte file limit. All original member bytes
+and every roundtrip hash passed. The complete oversize archive is retained.
+The recorded 0.917875565 CPU / 1.256984094 wall seconds are measured after initial
+stdlib imports; interpreter startup and those initial imports were not separately
+measured. They are not represented as zero cost or as a full-process measurement.
+
+The separately frozen derive_objects.py now reads only that exact ZIP and exact
+manifest. It emits five complete original hidden-cache files unchanged and one
+ZIP containing all other 173 complete members. The coverage map must contain all
+178 source members once, without omission or fragmentation. Each of six objects
+gets its own whole-byte hash and file-limit check. The source ZIP is authenticated
+before any member is emitted. The six derivation controls use synthetic bytes.
+Actual derivation, official upload and any cloud allocation are still NOT_RUN.
+
+This changes only transport containers. It does not cut original files into
+chunks or encode them into a control channel. The ordinary multi-file provider
+transfer route and the scientific profile must independently admit all complete
+objects. A file-size receipt alone grants no download credentials or job rights.
+The experiment still authenticates all original 178 members independently.

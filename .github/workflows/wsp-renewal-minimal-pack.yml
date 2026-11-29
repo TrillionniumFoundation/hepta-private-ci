@@ -31,6 +31,9 @@ jobs:
           proto = json.loads((root/"EXECUTION_CONTRACT.json").read_bytes())
           for file,key in (("pack_inputs.py","source_sha256"),("test_pack_inputs.py","test_sha256"),("PACK_SPEC.json","pack_spec_sha256")):
               assert hashlib.sha256((root/file).read_bytes()).hexdigest() == proto[key]
+          derived = json.loads((root/"DERIVE_CONTRACT.json").read_bytes())
+          for file,key in (("derive_objects.py","source_sha256"),("test_derive_objects.py","test_sha256"),("pack_inputs.py","source_pack_sha256")):
+              assert hashlib.sha256((root/file).read_bytes()).hexdigest() == derived[key]
           for path in root.glob("*.py"):
               ast.parse(path.read_text(), filename=str(path))
           print(json.dumps(dict(source_sha=os.environ["EXPECTED_SHA"], python=platform.python_version(), actual_input_packs=0, model_forwards=0), sort_keys=True))
