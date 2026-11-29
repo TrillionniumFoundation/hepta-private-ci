@@ -97,6 +97,9 @@ The two processes are not yet joined by an accepted production owner/multiplexer
 
 The example has an eight-command input channel, at most one submission task and
 a 32-item nonblocking output queue. Output queue exhaustion fences the session.
+The writer checks the original connection's output scope before publishing each
+queued presentation event, so a revoked epoch cannot start a new write. Bytes
+already handed to stdout cannot be recalled.
 The writer has one-second write/flush deadlines and its completion is monitored
 by the control loop. Tokio runtime shutdown has a one-second bound because its
 underlying OS stdio worker cannot be forcibly aborted; process supervision is
