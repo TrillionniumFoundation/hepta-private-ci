@@ -21,10 +21,13 @@ jobs:
     name: Validate canonical branch and contract metadata
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      VERIFICATION_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - name: Check out repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
+          ref: ${{ env.VERIFICATION_SHA }}
           fetch-depth: 0
           persist-credentials: false
       - name: Validate branch policy
@@ -56,7 +59,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$VERIFICATION_SHA"
           git diff --check
           git diff --quiet
           git diff --cached --quiet
@@ -67,5 +70,5 @@ jobs:
           # Includes module, algorithm, readiness, CNS and HNMF checks.
           # Historical source evidence is revalidated only by qualification.
           python3 scripts/hepta-docs.py verify --profile "$VERIFICATION_PROFILE"
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$VERIFICATION_SHA"
           test -z "$(git status --porcelain --untracked-files=no)"
