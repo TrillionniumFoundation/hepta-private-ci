@@ -100,8 +100,13 @@ jobs:
           assert len(members)==len({row["path"] for row in members})==178
           assert sum(row["bytes"] for row in members)==50696681
           assert all(row["bytes"]<=32<<20 for row in members)
-          driver=json.loads((root/"DRIVER_PROTOCOL.json").read_text())
-          assert driver["status"]=="DRAFT_DRIVER_CONTROLS_ONLY_NOT_EXECUTABLE"
+          driver_raw=(root/"DRIVER_PROTOCOL.json").read_bytes()
+          driver=json.loads(driver_raw)
+          assert driver["schema"]=="hepta-fixed-b-cell-whole-job-v1"
+          if driver["status"]=="FROZEN_FOR_ONE_STUDY":
+              assert hashlib.sha256(driver_raw).hexdigest()=="d423947a61910cc7b73547c30a89b0db35ff179e9448e612b6c2c92ba092496b"
+          else:
+              assert driver["status"]=="DRAFT_DRIVER_CONTROLS_ONLY_NOT_EXECUTABLE"
           for spec in driver["local_sources"].values():
               raw=(root/spec["path"]).read_bytes()
               assert hashlib.sha256(raw).hexdigest()==spec["sha256"]
