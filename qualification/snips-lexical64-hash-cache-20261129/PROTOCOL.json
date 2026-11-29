@@ -1,0 +1,119 @@
+{
+  "baseline": {
+    "data_manifest_sha256": "d1076719aadc7e21e589d6592ec5d760774ffa79a2c946c351f0274f6e32ace9",
+    "derived_rows_sha256": "28e76c1753a5d3a5965c15487c27afb95c58b7c1708f1a181a4a8d338344379a",
+    "directory": "../snips-lexical64-20261129",
+    "harness_sha256": "b13d9b6146ce4e89b662ccce55d5011d155bd3c9312c1bc45f59c1c995b14098",
+    "pr": 7415,
+    "protocol_sha256": "49f78527c7d8b9ff4496d43e0461f4e75e18ada7760a979bf884d51d8a111475",
+    "result_commit": "6feb91546c97db12ebc3408a53ee0051ed73bb07",
+    "selection_sha256": "a40e683ec02911c06cc5e9b8a745df26a7fe2f3d07fb3bd7b50b619a4e5a4080",
+    "source_commit": "a5f11ad7d1d68ba8f864a7e3a05d0ed2298b1ab0"
+  },
+  "cache": {
+    "counters": "8 fixed unsigned 64-bit array entries: requests,hits,misses,bypasses,evictions,occupied,current_key_bytes,peak_key_bytes",
+    "float_order": "identical token iteration and individual float64 +/-1 operations and channel/final normalization",
+    "hit": "full byte-key equality only",
+    "index": "zlib.crc32(domain_byte + token_utf8) & 8191",
+    "key": "one-byte word/char3/char4 domain plus full token UTF8; seed namespace is immutable instance prefix",
+    "long_token": "bypass cache and compute original SHA256",
+    "max_retained_object_bytes": 1048576,
+    "max_token_utf8_bytes": 64,
+    "memory_scope": "instance plus retained list, value bytearray, counter array, prefix bytes, None singleton and retained key bytes; excludes shared class/module objects, transient lookup/report objects, feature matrices and process RSS",
+    "namespace": "fresh cache per features() call; no global, persistent or cross-call cache",
+    "replacement": "direct-mapped replacement on a different full key; recompute original SHA256",
+    "slots": 8192,
+    "values": "8192-byte bytearray; bucket in bits 0..5, negative sign in bit 6"
+  },
+  "cells": 1,
+  "declared_utc": "2026-11-29 16:18:48 UTC",
+  "encoders": [
+    "baseline",
+    "cache"
+  ],
+  "expected": {
+    "ridge": {
+      "case_id": "primary-00-4-ridge-c1",
+      "feature_matrix_sha256": "d0dbef99fed69931ea5e4b642e9f82b356478c3766a6fa6944ff3070a8254dc2",
+      "harness_manifest_sha256": "b13d9b6146ce4e89b662ccce55d5011d155bd3c9312c1bc45f59c1c995b14098",
+      "heldout_score_sha256": "1f3c69f6f6c2109fcc979d4a4cab292b41dfe39e52354bee0ce202d31dbc91d4",
+      "selection_sha256": "a40e683ec02911c06cc5e9b8a745df26a7fe2f3d07fb3bd7b50b619a4e5a4080",
+      "weight_sha256": "a18ff9d15fc8959991b51e7a3d7ffc2fdec4a35837ce469193e16f5686f8e42c"
+    },
+    "sgd": {
+      "case_id": "primary-00-2-sgd-c1",
+      "feature_matrix_sha256": "d0dbef99fed69931ea5e4b642e9f82b356478c3766a6fa6944ff3070a8254dc2",
+      "harness_manifest_sha256": "b13d9b6146ce4e89b662ccce55d5011d155bd3c9312c1bc45f59c1c995b14098",
+      "heldout_score_sha256": "869f93b112872958d13b41e51eb13f6a35a90aa26b63a3a092b7c0041b251c40",
+      "selection_sha256": "a40e683ec02911c06cc5e9b8a745df26a7fe2f3d07fb3bd7b50b619a4e5a4080",
+      "weight_sha256": "78a52b04d14de885e07acc0d11c950b59e5eac1645beb64e0730113e6bbe673b"
+    }
+  },
+  "fixed_head": {
+    "l2": 0.01,
+    "seed": 20261129,
+    "sgd_epochs": 20,
+    "sgd_learning_rate": 0.1
+  },
+  "measurement": {
+    "child_cpu": "sequential RUSAGE_CHILDREN user+system delta",
+    "claim": "exclusive claim plus file and directory fsync before spawn; its cost separately recorded",
+    "environment": "shared container; heavy native tasks must finish naturally before coordinated timing window; not an exclusive machine",
+    "excluded": "one-time public source acquisition already archived in PR7415; analysis; parent post-exit log/journal writing; report construction",
+    "included": "cold interpreter/import/startup; source/selection/software verification; raw input load/hash/derive; cache creation/population/accounting; encode; same fit/evaluate/persist/fsync/readback; final observation and stdout",
+    "os_cache": "ordinary OS cache, no forced flush and no persistent feature/cache reuse",
+    "parent_cpu": "process_time around spawn/communicate; reported separately and added for supplemental total",
+    "parent_wall": "immediately before subprocess.run through child exit/communicate; later parent log and journal writes excluded",
+    "unknown": "claim or output without complete journal means UNKNOWN; abort, preserve, no replay or new key"
+  },
+  "methods": [
+    "ridge",
+    "sgd"
+  ],
+  "qualification": {
+    "bootstrap_interval": [
+      0.025,
+      0.975
+    ],
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261130,
+    "bootstrap_upper_strictly_less_than": 1,
+    "geometric_ratio_max": 0.9,
+    "global_rule": "ridge and SGD must each pass BOTH child CPU and parent wall thresholds using all 21 paired blocks; all correctness gates also required",
+    "no_additional_trials": true,
+    "no_outlier_removal": true,
+    "no_parameter_retuning": true,
+    "primary_metrics": [
+      "child_cpu_ns",
+      "parent_wall_ns"
+    ],
+    "require_all_84_completed": true,
+    "require_all_frozen_identities": true,
+    "require_cache_retained_cap": true,
+    "require_environment_lock": true,
+    "require_numerical_gates": true,
+    "supplemental_metrics": [
+      "total_cpu_ns",
+      "parent_cpu_ns"
+    ]
+  },
+  "schedule": {
+    "blocks": 21,
+    "cases_per_block": 4,
+    "design": "seeded label permutation followed by four Williams sequences, repeated five times plus first sequence",
+    "formal_cold_children": 84,
+    "pairwise_order_counts": "10 or 11 for each ordered pair",
+    "position_counts": "5 or 6 per combination",
+    "seed": 20261129
+  },
+  "schema": "snips.lexical64.hash-cache.protocol.v1",
+  "scope": "prospective engineering cost study on already observed holdout; frozen lexical features and heads; no new generalization claim",
+  "threads": {
+    "BLIS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}
