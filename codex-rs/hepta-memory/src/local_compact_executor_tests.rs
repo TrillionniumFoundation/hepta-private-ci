@@ -717,8 +717,7 @@ async fn explicit_expiry_fences_bound_executor() -> Result<(), Box<dyn std::erro
     // The extension owner separately calls real-clock expiry on an expired
     // bound lease; no clock override becomes part of its public API.
     let (_temp, store, lease, executor, current_fence, checkpoint) = open_bound_executor(
-        /*owner_number*/ 207,
-        /*expiry_offset_seconds*/ 3_600,
+        /*owner_number*/ 207, /*expiry_offset_seconds*/ 3_600,
     )
     .await;
     assert!(executor.is_bound());
