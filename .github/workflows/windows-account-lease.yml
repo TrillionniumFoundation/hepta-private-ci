@@ -21,18 +21,24 @@ concurrency:
 
 jobs:
   owners:
-    name: Complete original Windows sandbox owner and account lifecycle controls
+    name: Complete original Windows sandbox owner (${{ matrix.source }})
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [candidate, baseline]
     runs-on: windows-latest
     timeout-minutes: 60
     env:
       CARGO_INCREMENTAL: "0"
       CODEX_CI_PROFILE: ci-test
       CODEX_CI_TARGET: x86_64-pc-windows-msvc
+      ACCOUNT_LEASE_SOURCE: ${{ matrix.source }}
+      ACCOUNT_LEASE_REVISION: ${{ matrix.source == 'baseline' && '1ef17c2a4bb0718592a5ce24a049d776792d1e7c' || github.event.pull_request.head.sha || github.sha }}
     steps:
       - name: Checkout exact candidate
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ env.ACCOUNT_LEASE_REVISION }}
           persist-credentials: false
 
       - uses: ./.github/actions/setup-ci
@@ -92,6 +98,7 @@ jobs:
               "index": identity(git("ls-files", "--stage", "-z")),
               "files": files,
           }
+          assert snapshot["head"] == os.environ["ACCOUNT_LEASE_REVISION"]
           destination = output / ("source-" + sys.argv[1] + ".json")
           destination.write_text(json.dumps(snapshot, indent=2) + "\n")
           if sys.argv[1] == "after":
@@ -131,6 +138,7 @@ jobs:
           PY
 
       - name: List every original Windows sandbox test and the new lifecycle controls
+        id: inventory
         shell: bash
         working-directory: codex-rs
         run: |
@@ -154,6 +162,7 @@ jobs:
             2>&1 | tee "$RUNNER_TEMP/windows-sandbox-account-lifecycle/tests.log"
 
       - name: Run strict original correctness lints for the whole owner
+        if: ${{ always() && steps.inventory.outcome == 'success' }}
         shell: bash
         working-directory: codex-rs
         run: |
@@ -163,6 +172,7 @@ jobs:
             2>&1 | tee "$RUNNER_TEMP/windows-sandbox-account-lifecycle/clippy.log"
 
       - name: Run the original scoped fix and require unchanged source below
+        if: ${{ always() && steps.inventory.outcome == 'success' }}
         shell: bash
         working-directory: codex-rs
         run: |
@@ -224,13 +234,16 @@ jobs:
               raise RuntimeError("listed tests and actual executions differ")
           if any(case.find(tag) is not None for case in cases for tag in ("failure", "error")):
               raise RuntimeError("an original Windows owner test failed or did not execute")
-          race = json.loads((output / "actual-account-race.json").read_text())
-          assert race["schema"] == "codex.windows.account-lease-actual-race.v1"
-          assert race["home"] != race["other_home"]
-          assert race["spawn_windows_errors"] == [1326, 0] and race["refreshes"] == 1
-          assert race["contender_exit_code"] == 0 and race["contender_observation"] == "blocked,rotated"
-          assert all(race[name] is True for name in (
-              "retry_succeeded", "latest_password_logon_succeeded", "owned_account_deleted", "lease_released"))
+          if os.environ["ACCOUNT_LEASE_SOURCE"] == "candidate":
+              race = json.loads((output / "actual-account-race.json").read_text())
+              assert race["schema"] == "codex.windows.account-lease-actual-race.v1"
+              assert race["home"] != race["other_home"]
+              assert race["spawn_windows_errors"] == [1326, 0] and race["refreshes"] == 1
+              assert race["contender_exit_code"] == 0 and race["contender_observation"] == "blocked,rotated"
+              assert all(race[name] is True for name in (
+                  "retry_succeeded", "latest_password_logon_succeeded", "owned_account_deleted", "lease_released"))
+          else:
+              assert not (output / "actual-account-race.json").exists()
           summary = {"passed": True, "tests": len(actual), "cases": sorted(actual),
                      "original_ignored": sorted(original_ignored), "xml_skipped": sorted(skipped)}
           (output / "complete-owner-results.json").write_text(json.dumps(summary, indent=2) + "\n")
@@ -240,7 +253,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: windows-sandbox-account-lifecycle-${{ github.event.pull_request.head.sha || github.sha }}
+          name: windows-sandbox-account-lifecycle-${{ matrix.source }}-${{ env.ACCOUNT_LEASE_REVISION }}
           path: ${{ runner.temp }}/windows-sandbox-account-lifecycle
           if-no-files-found: error
           retention-days: 14
