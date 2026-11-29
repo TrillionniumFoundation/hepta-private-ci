@@ -1,0 +1,111 @@
+{
+ "schema": "hepta-renewal-confirmation-source-contracts-v1",
+ "original_commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+ "original_root": "tools/hcsn/wsp_20261122_next",
+ "required_sources": [
+  {
+   "path": "check_soft_math.py",
+   "bytes": 5721,
+   "sha256": "2704bc1d8c99353007c507b044f2e88210e4849c04632ca4277e8b64cf05b248"
+  },
+  {
+   "path": "semantic/checked_replay.py",
+   "bytes": 2614,
+   "sha256": "d0922ab0c458d9d382e1f9c851c52731c4a71256870000862dbebf5d38366b24"
+  },
+  {
+   "path": "semantic/joint_deploy.py",
+   "bytes": 4445,
+   "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+  },
+  {
+   "path": "semantic/joint_task.py",
+   "bytes": 12845,
+   "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+  },
+  {
+   "path": "semantic/legacy_task.py",
+   "bytes": 12163,
+   "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+  },
+  {
+   "path": "semantic/planning.py",
+   "bytes": 12785,
+   "sha256": "2fbd9b00861d3ff932c81b975b60e39dc9d4e9138e160a99222e6fdc6eb0a687"
+  },
+  {
+   "path": "semantic/run_head_edit.py",
+   "bytes": 18348,
+   "sha256": "fe0681ef732b660db0b195bda21cf9ab40b0d6cd8b7fe0c69ade7b9e67198b6f"
+  },
+  {
+   "path": "soft_value.py",
+   "bytes": 10767,
+   "sha256": "ebd4926948de26f515b7bda54f59b00db17282df5cea5efa68f58b1a10e465ca"
+  },
+  {
+   "path": "study_io.py",
+   "bytes": 6448,
+   "sha256": "eaa27770f550a2e967563c8159289fb6daebd7053a7301230145c3309c66df56"
+  },
+  {
+   "path": "vendor/data_contract.py",
+   "bytes": 6542,
+   "sha256": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+  },
+  {
+   "path": "vendor/own_context.py",
+   "bytes": 3207,
+   "sha256": "0832db7699646a8ff7cf5daff4696972884a82f0ec89c2b29f8d5f435ca5d64a"
+  },
+  {
+   "path": "vendor/public_sampling.py",
+   "bytes": 1301,
+   "sha256": "ba9a39e0581bbbbae41c4bf4b30b4acd14553c932752afb385851905b4fc2de7"
+  },
+  {
+   "path": "vendor/value_graph.py",
+   "bytes": 11788,
+   "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+  }
+ ],
+ "original_protocol": {
+  "sha256": "adca7eed0c7dc63a5d884fc44f8e8431d7dae56eb44d0566d522eb8dae405d10",
+  "reuse": "Original170 authenticated model/GENgraph/H inputs; no old confirmation outcome is a new test."
+ },
+ "existing_used_schedule_manifests": [
+  {
+   "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+   "path": "tools/hcsn/wsp_20261122_next/evidence/run/selection_attempt001/output/WORLDS_FROZEN.json",
+   "bytes": 85568,
+   "sha256": "69db5eb41af3e40c55f1ab0070cf524e392b5c0fb2af381d2280e5a69fa82826",
+   "schedules": 80
+  },
+  {
+   "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+   "path": "tools/hcsn/wsp_20261122_next/evidence/run/confirmation_attempt001/output/WORLDS_FROZEN.json",
+   "bytes": 86307,
+   "sha256": "8e38691a31435e7a569d69f6dd0dd5cf44ca6711372fd0516db93277b5d37ca2",
+   "schedules": 80
+  }
+ ],
+ "earlier_distill": {
+  "commit": "1c5125c5462a45a1b91170ebad82f348e282df92",
+  "root": "tools/hcsn/wsp_oracle_distill_20261122",
+  "experiment_sha256": "f91fa5844b22da4c9ef06ed27cbc5db3459a99dad2bfaeb3e00496469efe94c1",
+  "entropy_json_sha256": "aebb792c383af67ca8e82dfd6d4877e3ed0988d61566bd935f0d0ea914444870",
+  "model_seal_json_sha256": "56e743462c11750033dae9c1b09a4d4f4816d7689489f1b22d07c944aea4f3ab",
+  "original_record_pins_sha256": "8f7e429d6cd0fb321a936f6e48cdd4bed95de082dbe99284cdacb27217d27ce5",
+  "original_worlds_bytes": 172338,
+  "original_worlds_sha256": "5e05f88611f84f331714896acea63edced4e099696d60d4c75e11da8658742a4",
+  "schedules": 160,
+  "purpose": "Metadata-only recreation/readback to exclude prior schedules; never reused as fresh confirmation."
+ },
+ "observations_at_freeze": {
+  "original_known_hashes": 3796,
+  "verified_union_with_two_original_manifests": 3956,
+  "earlier_distill_full_world_byte_recreation_verified": false,
+  "new_worlds_generated": 0,
+  "new_bp_fits": 0
+ }
+}

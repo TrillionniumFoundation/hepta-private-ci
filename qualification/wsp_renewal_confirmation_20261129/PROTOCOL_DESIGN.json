@@ -1,0 +1,202 @@
+{
+ "schema": "hepta-renewal-fresh-confirmation-design-v1",
+ "status": "DESIGN_FROZEN_NO_NEW_BP_OR_WORLD_EXECUTION",
+ "date": "2026-11-29",
+ "namespace": "hepta-renewal-wsp-confirmation-20261129/v1",
+ "fits": [
+  11,
+  23,
+  37,
+  53,
+  71
+ ],
+ "input_protocol_sha256": "adca7eed0c7dc63a5d884fc44f8e8431d7dae56eb44d0566d522eb8dae405d10",
+ "purpose": "Test fixed candidate procedures on new schedules and compare one task-value gradient baseline under a predeclared CPU allowance. No fresh outcome may choose a head, solver or stopping rule.",
+ "arms": [
+  {
+   "id": "KEEP",
+   "role": "parent control",
+   "preconfirmation_rule": "Original parent"
+  },
+  {
+   "id": "R2_B_FIXED",
+   "role": "secondary fixed Belief mechanism",
+   "preconfirmation_rule": "Use the existing R2 B head only after its fixed exact absorption/radius verification; all five currently pass. Otherwise KEEP; no replacement B candidate."
+  },
+  {
+   "id": "Q147_STRICT_V2",
+   "role": "coprimary direct procedure",
+   "preconfirmation_rule": "Use only PATH_SAFE_STRICT_TRAIN_REPAIR from fixed c8c0f56 source. Fits11/37/71 qualify; fits23/53 are KEEP. Retain and separately score failed raw candidates diagnostically."
+  },
+  {
+   "id": "Q147_ACTIVE_SET",
+   "role": "coprimary prospective direct procedure included before its result",
+   "preconfirmation_rule": "One frozen V3 solver attempt per parent on V2's exact target/constraints/radius/gates. Strict certificate and original GEN gate required. Solver/code failure, unresolved rank or missing qualified artifact gives KEEP. Include the arm regardless of success; no second solver version is chosen after viewing its GEN results."
+  },
+  {
+   "id": "BP_Q147",
+   "role": "single prespecified gradient baseline",
+   "preconfirmation_rule": "The masked old soft-value PGD procedure below. Its one completed candidate must satisfy the original represented radius and GEN mean/tail gate and the total CPU allowance. Otherwise KEEP. It does not acquire an all-state safety claim."
+  }
+ ],
+ "fixed_current_sources": {
+  "r2_heads_npz_sha256": "f5385d01cee7b22d4362c295fc9d657965873c567e12c528c7842aa1ca6fa601",
+  "r2_result_sha256": "33e6ab3059040d3d7ef68c6d397e22a38de52a8715775e1614ef51f989904616",
+  "r2_B_exact_verification_sha256": "6c775b4172f7082c06cba69f70d827ffda381e39d8632d97f2fdf44edc42fc80",
+  "q147_v2_result_sha256": "58f52a43881b5fa3970dfb8e4ff7d8ef144d7dcfbcedc98af942062984ee247f",
+  "current_candidate_rows": [
+   {
+    "fit": 11,
+    "q_v2_model_sha256": "6abc33c85eb68e64e3f6909e0a5b3c54c8937acdf9a3437972dffb9172c11aa2",
+    "q_v2_head_sha256": "96acf2e3f50d4bb82ab6b881df21c8f85bafe5b41e9f6d05de47eeae201c13b7",
+    "b_head_sha256": "2186db752ff75ee2f54337f1db448cece9404588859543d71c17974491f9e4f1",
+    "q_v2_parent_phase_cpu_seconds": 1.6527329
+   },
+   {
+    "fit": 23,
+    "q_v2_model_sha256": "e60f4ec01359aa5fcd20733418a4886e53d464c156fb6c2462f3eb86649cf0c2",
+    "q_v2_head_sha256": "2fd15a8429c16b95dbd4cc9bd4be2822ce29e1d7e67b8762f322fcc4fcff7c86",
+    "b_head_sha256": "4d0756292edcad1f0cabd744da362c135c033aa3dddc6490c33c687fc7bd0bed",
+    "q_v2_parent_phase_cpu_seconds": 2.145855471
+   },
+   {
+    "fit": 37,
+    "q_v2_model_sha256": "567c273b899b2e2b80dfc503876c61c34a379d83014e6de1d4569bb847da4d8c",
+    "q_v2_head_sha256": "68117c29d5d18e6896b0489e7b580999f13323ed2bf97519b5b292c260ab71ca",
+    "b_head_sha256": "15f809c95be7c044db15dc0f26996d480aa625308a0912e660fd79e8c73a33d7",
+    "q_v2_parent_phase_cpu_seconds": 1.3479430289999996
+   },
+   {
+    "fit": 53,
+    "q_v2_model_sha256": "80107eebc60951444b97cd76cf710b1f70e7a583e7821f62cece2d5e9328a34c",
+    "q_v2_head_sha256": "6fb35f1b72051d9156c2215758f369af33b363e7fc597528b8188b3f94f7ce7b",
+    "b_head_sha256": "84b8c61cedcf8213a352082c3f91e19045a3d7576ef5dc471623cb338aa7f22a",
+    "q_v2_parent_phase_cpu_seconds": 2.0751895460000007
+   },
+   {
+    "fit": 71,
+    "q_v2_model_sha256": "ec6376f5a332669c5db6a0663bb3736272e46ee2ea9e24b009e245295c9e3a98",
+    "q_v2_head_sha256": "be65a5b89649baa3b7a06587294bd641b0af2bdd2cf13bfe53ac912f9b546f0b",
+    "b_head_sha256": "ed5f7de4017f5fa88ee6d0ea4ce82526ecc3a21edb9d06875dd358bbc97f6b25",
+    "q_v2_parent_phase_cpu_seconds": 2.0792979419999993
+   }
+  ]
+ },
+ "baseline": {
+  "source_commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+  "source_path": "tools/hcsn/wsp_20261122_next/soft_value.py",
+  "source_sha256": "ebd4926948de26f515b7bda54f59b00db17282df5cea5efa68f58b1a10e465ca",
+  "objective": "Equal-world complete soft-policy expected task utility J_tau minus .001*||delta_Q||^2/(2*R^2), using original GEN H/graphs and real own-law terminal payoff/edge fees.",
+  "temperature": 0.1,
+  "penalty": 0.001,
+  "max_updates": 128,
+  "coordinates": "Q147 only; B49 and all other parent fields byte-preserved.",
+  "radius": "Original R=.5||parent_Q147||; exact4||represented delta_head||^2<=||parent_Q147||^2 after each proposed F64 update and before final seal.",
+  "update": "Mask the full analytic gradient to the first3rows before computing its norm. Use normalized projected ascent with step .25*R/sqrt(1+t/16), t=0..127, and original project() inward reserve1e-12.",
+  "candidate_selection": "Best completed GEN soft objective, with original >1e-12 improvement rule and earliest tie; KEEP is initial incumbent. No repeated hard-policy/dev selection. Stop on zero masked gradient or the fixed training CPU slice. Count and discard a call completing after that slice; retain earlier complete incumbents.",
+  "budget_rule": "For each fit let C_v2 be its recorded entire V2 parent phase (planning plus both local/QP validations), and C_active the entire one V3 parent attempt including failure; use0 only if no real V3 attempt occurred. BP total parent-phase allowance B=min(120,ceil(4*max(C_v2,C_active))/4) CPU seconds. Freeze these numbers in the cohort preparation receipt before the first BP call.",
+  "budget_scope": "Start the parent timer before input authentication/loading and Forest construction. At most75% of B is available for iterative objective/gradient work; the rest is reserved for final source-bound serialization, original GEN gate and exact-radius checks. If whole parent phase exceeds B, admission is KEEP and the raw attempted result/cost remains. No minimum number of updates or artificial time padding.",
+  "hard_process_limit": "Use oneBLAS thread and oneCPU affinity. Enforce per-parent cooperative B and an owned-process hard RLIMIT_CPU ceil(B)+1 seconds; hard termination is a failed attempt, never a new budget. Whole process startup/import and evidence-finalization CPU are additionally reported.",
+  "comparison_scope": "A matched admitted ceiling is not equal actual CPU or equal update count. The active solver may spend a different amount than V2 or BP; report all measured costs. B49 is secondary, not advertised as a coordinate-matched comparison to BP-Q147.",
+  "gradient_classification": "Full task-value derivative through soft policy and the head, implemented analytically; counts as gradient/BP-assisted training even without an autograd package. The #6984 score-distillation PGD is a different objective and is not this baseline."
+ },
+ "seal_order": [
+  "Finish the one frozen V3 GEN attempt for all five parents or record its explicit no-artifact failure.",
+  "Authenticate every fixed parent, R2 B, strict V2 and V3 raw artifact; fix all preconfirmation KEEP rules and CPU allowances.",
+  "Run the sole BP-Q147 procedure on original GEN only, once per parent, then freeze its represented head and gate/KEEP status.",
+  "Write and read back a COHORT_SEALED.json containing every actual parent/head/model/source/protocol hash, routing rule, costs, failures and complete attempted-candidate inventory.",
+  "Only after that seal, draw one os.urandom(32) entropy value; derive and persist all independent schedule seeds and all public schedule fingerprints before constructing any new graph/hidden state or scoring any candidate."
+ ],
+ "new_worlds": {
+  "count_per_fit_per_domain": 16,
+  "total_worlds": 160,
+  "domains": {
+   "iid": {
+    "delays": [
+     1,
+     2
+    ],
+    "drives": [
+     -1,
+     0,
+     1
+    ],
+    "durations": [
+     0.25,
+     0.5
+    ],
+    "failure_probability": 0.08,
+    "latency_price": 0.025,
+    "prices": [
+     0.03,
+     0.12
+    ],
+    "reliabilities": [
+     0.65,
+     0.85
+    ],
+    "repair_price": 0.03
+   },
+   "ood": {
+    "delays": [
+     1,
+     2
+    ],
+    "drives": [
+     -1,
+     0,
+     1
+    ],
+    "durations": [
+     0.25,
+     0.75,
+     1.5
+    ],
+    "failure_probability": 0.16,
+    "latency_price": 0.04,
+    "prices": [
+     0.01,
+     0.18
+    ],
+    "reliabilities": [
+     0.55,
+     0.95
+    ],
+    "repair_price": 0.05
+   },
+   "prior_distances": [
+    0.125,
+    0.375,
+    0.75
+   ]
+  },
+  "seed_rule": "int.from_bytes(SHA256(entropy32 + canonical([namespace,COHORT_SEAL_SHA256,fit,domain])).digest(),'big') with NumPy PCG64. One draw sequence perfit/domain; no candidate-dependent rejection.",
+  "sampler_source": "def96748960a30eaf917bd43a368cfddddfd547f/tools/hcsn/wsp_20261122_next/vendor/public_sampling.py",
+  "sampler_sha256": "ba9a39e0581bbbbae41c4bf4b30b4acd14553c932752afb385851905b4fc2de7",
+  "historical_exclusions": "Original3796 schedule fingerprints plus the original80selection and80confirmation manifests (verified union3956), plus the earlier160score-distillation schedules (must reconstruct/read and verify their original artifact hash before admission). Include all schedules known to this study. This does not claim exhaustive knowledge of every external repository.",
+  "collision_policy": "Any duplicate within the new batch or collision with the authenticated history aborts the entire attempt. No replacement schedule, redraw, retry with a new entropy or silent dropped world.",
+  "graph_builder": "Original value_graph.build with parent OwnTableLaw, original semantic_inputs, strict_hidden and strict_scores; source hashes authenticated. State cap20000, no learned readout feedback into X/H. Build once perparent/world and reuse verified X/H for all arms.",
+  "truth_scope": "Prospective schedules under each parent's stored own-law model and the fixed public IID/OOD domains. No real market outcome or hidden future label is supplied.",
+  "construction_cpu_ceiling_all_parents": 240,
+  "evaluation_cpu_ceiling_all_parents": 180,
+  "memory_limit_bytes": 2147483648,
+  "failure_policy": "Any missing/failed world remains a failed confirmation stage. Do not aggregate only successful worlds or resample until results improve."
+ },
+ "evaluation": {
+  "inference": "Same original hard-policy decoder and complete-task F64 DP for every arm. Use bound raw candidate heads once; routed KEEP results may reuse parent outputs by byte identity. All failed raw candidates are reported separately and cannot improve a deployed-arm summary.",
+  "quality_reports": "Per fit/domain: parent and candidate utility, paireddelta, worstworlddelta, losses>0.05, action/occupancy/fee changes, and original mean>1e-8/tail<=0.05 outcome gate. Confirmation gates do not reselect candidates.",
+  "exact_checks": "Independent exact stored-DAG PDI for every distinct raw candidate comparison; retain original F64 results and discrepancies. Do not infer all-state or new-world safety from a GEN certificate.",
+  "statistics": "Two coprimary direct-vs-BP contrasts (strictV2,activeSet) in each domain, four contrasts total. Predeclare10000 paired within-fit stratified bootstrap resamples, fixed five checkpoints; report a98.75% one-sided lower bound per contrast (Bonferroni target.05) as an approximate sampling interval, plus all per-parent means. B-vs-KEEP is secondary/descriptive.",
+  "bootstrap_seed": "SHA256(canonical([namespace,COHORT_SEAL_SHA256,'paired-bootstrap-v1'])) interpreted as a PCG64 seed; no seed search.",
+  "claims": "A bound spanning0 is unresolved, not equal quality/noninferiority. A tiny positive sample mean or original1e-8 gate alone is not a statistical improvement claim. Five fixedparents do not support a general training-seed population claim.",
+  "power_limit": "160worlds is a bounded first falsification/confirmation screen for material policy harms. It is not guaranteed to resolve the observed microgains. No automatic sample-size expansion after seeing results."
+ },
+ "cost_ledger": "Record original cached evidence reuse separately from new graph/own-optimal-DP/semantic-matrix/hidden/readout work, all label/task-value and derivative calls, every rejected/capped proposal, all solver planning, serialization, exact checks, bootstrap and CPU/wall/RSS. Preserve prior R2,V1,V2,bank andverification costs and V3 failures; never count unknown historical training costs as0.",
+ "execution_blockers": [
+  "V3 active-set implementation/math CI and single GEN attempt not completed at design freeze; its arm is nevertheless mandatory.",
+  "BP-Q147 adapter and CPU-stop/final-gate behavior require source freeze and bounded independent derivative/ownership tests before private execution.",
+  "Prior score-distillation WORLD fingerprint reconstruction and exact saved172338-byte SHA verification not yet executed.",
+  "Full source/array/cohort manifest must be sealed before entropy; no new BP or world has run under this design."
+ ],
+ "production_promotions": 0
+}
