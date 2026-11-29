@@ -63,8 +63,11 @@ jobs:
           ./.github/scripts/run-bazel-ci.sh \
             --print-failed-action-summary \
             --print-failed-test-logs \
+            --windows-msvc-host-platform \
+            --remote-download-toplevel \
             -- \
             test \
+            --platforms=//:windows_x86_64_msvc \
             --nocache_test_results \
             --test_output=all \
             --test_verbose_timeout_warnings \
@@ -89,8 +92,6 @@ jobs:
                       destination = out / 'testlogs' / path.relative_to(source)
                       destination.parent.mkdir(parents=True, exist_ok=True)
                       shutil.copyfile(path, destination)
-          log = (out / 'testlogs/test.log').read_text()
-          assert 'skipping cloud-managed sandbox subprocess' not in log
           head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
           index = subprocess.check_output(['git', 'ls-files', '--stage', '-z'])
           after = dict(head=head, tree=subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip(),
@@ -103,6 +104,8 @@ jobs:
           (out / 'source-after.json').write_text(json.dumps(after, indent=2) + '\n')
           assert after == before
           subprocess.run(['git', 'diff', '--exit-code'], check=True)
+          log = (out / 'testlogs/test.log').read_text()
+          assert 'skipping cloud-managed sandbox subprocess' not in log
           PY
       - name: Preserve the actual CLI sandbox observations
         if: always()
