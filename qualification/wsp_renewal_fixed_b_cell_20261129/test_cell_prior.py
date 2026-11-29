@@ -40,6 +40,12 @@ class PriorTests(unittest.TestCase):
             bad=copy.deepcopy(job);bad["cloud_receipt"][field]=value
             with self.assertRaises(ValueError):check(bad,raw,expected,previous)
 
+    def test_manifest_identity_is_lowercase_sha256_not_only_length(self):
+        job,raw,expected,previous=fixture()
+        for value in ("g"*64,"A"*64,["a"]*64):
+            bad=copy.deepcopy(job);bad["cloud_receipt"]["artifact_manifest_sha256"]=value
+            with self.assertRaises(ValueError):check(bad,raw,expected,previous)
+
     def test_matching_caller_receipts_cannot_replace_actual_collected_zip_member(self):
         job,raw,expected,previous=fixture()
         previous=dict(previous,receipt_bytes=b'{"synthetic":"different"}')

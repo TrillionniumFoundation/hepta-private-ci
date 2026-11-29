@@ -25,7 +25,9 @@ def bind_prior(status_bytes, status_sha256, archive_bytes, expected_launch, prev
         raise ValueError("original formal job identity changed")
     manifest_size = receipt["artifact_manifest_size"]
     if (type(manifest_size) is not int or not 0 < manifest_size <= 65536
-            or len(receipt["artifact_manifest_sha256"]) != 64):
+            or not isinstance(receipt["artifact_manifest_sha256"], str)
+            or len(receipt["artifact_manifest_sha256"]) != 64
+            or any(c not in "0123456789abcdef" for c in receipt["artifact_manifest_sha256"])):
         raise ValueError("formal adapter's retained manifest binding absent")
     entry = job["artifacts"]["RESULTS.zip"]
     archive_sha = hashlib.sha256(archive_bytes).hexdigest()

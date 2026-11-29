@@ -2,6 +2,7 @@
 import ctypes
 import hashlib
 import importlib
+import importlib.util
 import json
 import math
 import os
@@ -50,12 +51,24 @@ def authenticate(root, pinned, protocol):
 
 
 def import_verified(locations):
+    """Reject foreign preloads and resolve the WHOLE closure before any import."""
     directories = sorted({str(path.parent) for path, _ in locations.values()})
     sys.path[:0] = directories
+    research = {name: item for name, item in locations.items() if not name.startswith("_")}
+    for name, (path, expected) in research.items():
+        if not name.isidentifier():
+            raise ValueError("flat authenticated module identity required")
+        loaded = sys.modules.get(name)
+        if loaded is not None:
+            if (name != __name__ or loaded is not sys.modules[__name__]
+                    or Path(loaded.__file__).resolve() != path):
+                raise ValueError("preloaded module/source identity differs: " + name)
+        spec = importlib.util.find_spec(name)
+        if (spec is None or spec.origin is None or Path(spec.origin).resolve() != path
+                or digest(path.read_bytes()) != expected):
+            raise ValueError("pre-import module/source identity differs: " + name)
     modules = {}
-    for name, (path, expected) in locations.items():
-        if name.startswith("_"):
-            continue
+    for name, (path, expected) in research.items():
         module = importlib.import_module(name)
         if Path(module.__file__).resolve() != path or digest(path.read_bytes()) != expected:
             raise ValueError("imported module/source identity differs: " + name)
@@ -102,7 +115,9 @@ def process_cpu():
 
 
 def verify_origin(origin):
-    if (type(origin.get("pid")) is not int or origin["pid"] != os.getpid()
+    if (type(origin.get("monotonic")) not in (int, float)
+            or type(origin.get("cpu_before_download")) not in (int, float)
+            or type(origin.get("pid")) is not int or origin["pid"] != os.getpid()
             or not math.isfinite(origin["monotonic"]) or origin["monotonic"] > time.monotonic()
             or origin["monotonic"] < 0 or not math.isfinite(origin["cpu_before_download"])
             or not 0 <= origin["cpu_before_download"] <= process_cpu()):

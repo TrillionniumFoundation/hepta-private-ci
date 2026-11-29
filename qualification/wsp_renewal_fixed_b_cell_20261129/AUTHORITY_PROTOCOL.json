@@ -2,10 +2,10 @@
   "schema": "hepta-fixed-b-cell-source-and-prior-authority-v1",
   "status": "DRAFT_AUTHORITY_CONTROLS_ONLY_NO_REAL_MODEL_RUN",
   "source_sha256": {
-    "cell_authority.py": "1284d509caf0129e90759bb75ba68da49d90a5413964e7e89ca6ee6efbc06b49",
-    "test_cell_authority.py": "99bcf8d05f49f207b6773feaa1baf41f01d24f9fe3ba8631537499dd3a105b63",
-    "cell_prior.py": "dc4dfdf6c559e63546818e160f0369f5ec4cb315907f83fa6a248e69c11aab0c",
-    "test_cell_prior.py": "570092142ad19dae9a760b5417cfc283524f434b877ac41f033e3af8f9b494de"
+    "cell_authority.py": "27509b58b06d02440f47805c901ba9efb49e7e4c48ce64534124c50a20f3d5d4",
+    "test_cell_authority.py": "e4ccb86dcab96dc743de334ae7a1f8345cbbf3b02d105db868d509118fb7ab24",
+    "cell_prior.py": "fc63aadeddd2264e37afd5f2dc8a68659862b35efef45b98b6ef693d26f4b969",
+    "test_cell_prior.py": "2630c802a1deb9ca344bd0c37bdc55874ce2a0fa8a08f59ec617d3a49b9f9953"
   },
   "execution_protocol_sha256": "9d3041a1706b7b0944fb20d793b1efd7a195248d8fce337de563c57b84873dba",
   "numerical_capsule": {
@@ -31,10 +31,20 @@
   "authenticity_limit": "Matching local JSON hashes is not provider authentication or distributed deduplication. Job2 requires the executor's independently recovered original official terminal evidence before these local consistency predicates.",
   "retained_observation": "A retained authenticated completed receipt remains labeled retained with its refresh error; it is never reported as a fresh service observation.",
   "transport": "Final objects may be one complete178-member ZIP if it fits, otherwise only officially supported whole original NPZ objects plus a complete remainder ZIP. No original file is cut into chunks. Each object stays <=32MiB; 64MiB collect is an OUTPUT cap, not an invented INPUT cap.",
-  "source_closure": "All local/original/research dependency files are hashed before numerical imports; each imported module's __file__ and bytes are then rechecked. Inputs are immutable owned research files, not a hostile same-UID filesystem.",
+  "source_closure": "Authenticate all local/original/research files, reject any preloaded research module except the already authenticated authority helper itself, and resolve EVERY flat research module to its pinned file BEFORE the first research import. Post-import file and hash checks remain. The official bootstrap is a fresh curated scientific process, not a hostile Python interpreter or same-UID filesystem sandbox.",
   "global_cpu": "Use cumulative scientific-process self plus actually waited child CPU, including interpreter/startup before the transfer-origin snapshot. Same-process monotonic origin precedes the first download; official launcher wall time is also retained externally.",
   "observed_profile": "NumPy2.3.5, one affinity CPU, four thread environment controls=1, ordinary SIGCHLD/pidfd/fork, current binary/dispatch/MXCSR capsule. Complete160 old score-byte equality remains mandatory after this observation.",
-  "synthetic_controls": 8,
+  "synthetic_controls": 11,
   "actual_cloud_jobs": 0,
-  "actual_parent_calls": 0
+  "actual_parent_calls": 0,
+  "pre_execution_amendment": {
+    "previous_commit": "640a8184a799ce8e4713eb260560d7d79af47321",
+    "changes": [
+      "Resolve the whole closure before executing any research module",
+      "Reject bool/non-number origin fields",
+      "Require lowercase hexadecimal provider manifest SHA256"
+    ],
+    "actual_cloud_jobs": 0,
+    "actual_parent_calls": 0
+  }
 }

@@ -8,7 +8,7 @@ import tempfile
 from types import SimpleNamespace
 from unittest.mock import patch
 import unittest
-from cell_authority import authenticate, import_verified, inside, same_runtime, verify_input_objects
+from cell_authority import authenticate, import_verified, inside, same_runtime, verify_input_objects, verify_origin
 
 
 class AuthorityTests(unittest.TestCase):
@@ -30,6 +30,28 @@ class AuthorityTests(unittest.TestCase):
             with patch.dict(sys.modules,{"cell_shadow_control":SimpleNamespace(__file__=str(root/"other.py"))}):
                 with self.assertRaisesRegex(ValueError,"module/source identity"):
                     import_verified({"cell_shadow_control":(p.resolve(),expected)})
+
+    def test_entire_closure_is_resolved_before_first_research_import(self):
+        with tempfile.TemporaryDirectory() as root:
+            root=Path(root);good=root/"cell_good_fixture.py";bad=root/"cell_bad_fixture.py"
+            good.write_text("VALUE=1\n");bad.write_text("VALUE=2\n")
+            locations={p.stem:(p.resolve(),hashlib.sha256(p.read_bytes()).hexdigest()) for p in (good,bad)}
+            def spec(name):
+                return SimpleNamespace(origin=str(good if name==good.stem else root/"wrong.py"))
+            with (patch("cell_authority.importlib.util.find_spec",side_effect=spec),
+                  patch("cell_authority.importlib.import_module") as execute):
+                with self.assertRaisesRegex(ValueError,"pre-import"):
+                    import_verified(locations)
+                execute.assert_not_called()
+
+    def test_origin_rejects_bool_and_non_number_before_comparison(self):
+        import time
+        valid=dict(pid=os.getpid(),monotonic=time.monotonic(),cpu_before_download=0.)
+        verify_origin(valid)
+        for field in ("monotonic","cpu_before_download"):
+            for value in (True,"0",float("nan"),float("inf")):
+                with self.assertRaises(ValueError):
+                    verify_origin(dict(valid,**{field:value}))
 
     def test_relative_paths_cannot_escape_authenticated_root(self):
         with tempfile.TemporaryDirectory() as root:
