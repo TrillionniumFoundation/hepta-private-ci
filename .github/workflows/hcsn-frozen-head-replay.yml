@@ -1,0 +1,64 @@
+name: HCSN frozen head replay
+on:
+  push:
+    branches:
+      - 'research/hcsn-functional-metric-20261129'
+    paths:
+      - '.github/workflows/hcsn-frozen-head-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - name: Retrieve pinned scripts and inputs
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p inputs study parent
+          get_file() {
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/${GITHUB_REPOSITORY}/contents/$1?ref=$2" > "$3"
+          }
+          for file in core.py round2.py run_study.py ROUND2_PROTOCOL.json INPUT_SOURCES.json; do
+            get_file "qualification/wsp_real_labels_20261129/$file" 0aaf0136d4f126474a3b3bdf5f3320ebdb909179 "parent/$file"
+          done
+          get_file qualification/hcsn_functional_metric_20261129/metric_edit.py "${GITHUB_SHA}" study/metric_edit.py
+          python - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          for record in json.loads(pathlib.Path('parent/INPUT_SOURCES.json').read_text()).values():
+              ref, path = record['url'].split('/blob/')[1].split('/', 1)
+              data = subprocess.check_output(['gh', 'api', '-H', 'Accept: application/vnd.github.raw+json',
+                                              f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/{path}?ref={ref}"])
+              if hashlib.sha256(data).hexdigest() != record['sha256']:
+                  raise ValueError('input identity')
+              (pathlib.Path('inputs') / record['file']).write_bytes(data)
+          PY
+      - name: Numerical, fit and sealed replay
+        shell: bash
+        run: |
+          set -eu
+          python -m venv venv
+          venv/bin/pip -q install 'numpy==2.2.6' 'scipy==1.15.3'
+          venv/bin/python study/metric_edit.py numerical --upstream parent
+          /usr/bin/time -o fit-time.txt -f '%e %U %S %M' venv/bin/python study/metric_edit.py fit --upstream parent --inputs inputs --output results
+          sha256sum results/heads.npz results/seal.json
+          /usr/bin/time -o confirm-time.txt -f '%e %U %S %M' venv/bin/python study/metric_edit.py confirm --upstream parent --inputs inputs --output results
+          sha256sum results/held.json
+          cat fit-time.txt confirm-time.txt
+          cat results/held.json
+      - name: Preserve selected F32 heads, choices, outcomes and clocks
+        uses: actions/upload-artifact@v4
+        with:
+          name: hcsn-frozen-head-evidence
+          path: |
+            results/
+            fit-time.txt
+            confirm-time.txt
+          if-no-files-found: error
