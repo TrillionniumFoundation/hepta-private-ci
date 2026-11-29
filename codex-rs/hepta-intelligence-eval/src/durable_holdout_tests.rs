@@ -15,6 +15,14 @@ use std::process::Command;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 
+#[track_caller]
+fn must<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => panic!("unexpected error: {error:?}"),
+    }
+}
+
 static NEXT: AtomicU64 = AtomicU64::new(0);
 struct Directory(PathBuf);
 impl Directory {
@@ -24,27 +32,27 @@ impl Directory {
             std::process::id(),
             NEXT.fetch_add(1, Ordering::Relaxed)
         ));
-        fs::create_dir(&path).unwrap();
+        must(fs::create_dir(&path));
         Self(path)
     }
     fn path(&self) -> PathBuf {
         self.0.join("holdout")
     }
     fn file(&self) -> File {
-        OpenOptions::new()
-            .read(true)
-            .write(true)
-            .open(self.path())
-            .unwrap()
+        must(OpenOptions::new().read(true).write(true).open(self.path()))
     }
     fn create(&self) -> DurableFinalHoldoutJournalV1 {
-        let file = OpenOptions::new()
-            .create_new(true)
-            .read(true)
-            .write(true)
-            .open(self.path())
-            .unwrap();
-        DurableFinalHoldoutJournalV1::create(file, digest("binding")).unwrap()
+        let file = must(
+            OpenOptions::new()
+                .create_new(true)
+                .read(true)
+                .write(true)
+                .open(self.path()),
+        );
+        must(DurableFinalHoldoutJournalV1::create(
+            file,
+            digest("binding"),
+        ))
     }
 }
 impl Drop for Directory {
@@ -55,22 +63,22 @@ impl Drop for Directory {
 // Inspect the original lock-owning handle: Windows locks also exclude other
 // handles in this process. Restore its cursor before the next journal operation.
 fn locked_bytes(mut file: &File) -> Vec<u8> {
-    let position = file.stream_position().unwrap();
-    file.seek(SeekFrom::Start(0)).unwrap();
+    let position = must(file.stream_position());
+    must(file.seek(SeekFrom::Start(0)));
     let mut bytes = Vec::new();
-    file.read_to_end(&mut bytes).unwrap();
-    file.seek(SeekFrom::Start(position)).unwrap();
+    must(file.read_to_end(&mut bytes));
+    must(file.seek(SeekFrom::Start(position)));
     bytes
 }
 
 fn id(value: &str) -> StableId {
-    StableId::new(value).unwrap()
+    must(StableId::new(value))
 }
 fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 fn plan(name: &str) -> CrossFoldPlanReceiptV1 {
-    freeze_cross_fold_plan(CrossFoldPlanV1 {
+    match freeze_cross_fold_plan(CrossFoldPlanV1 {
         plan_id: id(name),
         claim_scope: EvaluationClaimScopeV1::Qualification,
         candidate_id: id("candidate"),
@@ -100,8 +108,10 @@ fn plan(name: &str) -> CrossFoldPlanReceiptV1 {
             .collect(),
         final_holdout_window_id: id("held-window-1"),
         final_holdout_digest: digest("holdout"),
-    })
-    .unwrap()
+    }) {
+        Ok(value) => value,
+        Err(error) => panic!("unexpected error: {error:?}"),
+    }
 }
 
 #[test]
@@ -109,35 +119,27 @@ fn durable_reopen_prevents_holdout_reuse() {
     // The same test is also launched in a distinct process by the test below.
     let owned;
     let (path, anchor) = if let Some(path) = std::env::var_os("HEPTA_HOLDOUT_REOPEN_PATH") {
-        let head = std::env::var("HEPTA_HOLDOUT_REOPEN_HEAD")
-            .unwrap()
-            .parse()
-            .unwrap();
+        let head = must(must(std::env::var("HEPTA_HOLDOUT_REOPEN_HEAD")).parse());
         (PathBuf::from(path), HoldoutAnchorV1 { sequence: 1, head })
     } else {
         owned = Directory::new();
         let mut store = owned.create();
-        store
-            .consume_single_host_trusted(store.anchor(), &plan("plan-1"))
-            .unwrap();
+        must(store.consume_single_host_trusted(store.anchor(), &plan("plan-1")));
         (owned.path(), store.anchor())
     };
-    let file = OpenOptions::new()
-        .read(true)
-        .write(true)
-        .open(path)
-        .unwrap();
-    let mut store = DurableFinalHoldoutJournalV1::recover(file, digest("binding"), anchor).unwrap();
+    let file = must(OpenOptions::new().read(true).write(true).open(path));
+    let mut store = must(DurableFinalHoldoutJournalV1::recover(
+        file,
+        digest("binding"),
+        anchor,
+    ));
     assert_eq!(store.anchor(), anchor);
     assert_eq!(
         store.consume_single_host_trusted(anchor, &plan("plan-2")),
         Err(DurableHoldoutError::Semantic)
     );
     assert_eq!(
-        store
-            .consume_single_host_trusted(anchor, &plan("plan-1"))
-            .unwrap()
-            .disposition,
+        must(store.consume_single_host_trusted(anchor, &plan("plan-1"))).disposition,
         HoldoutUseDispositionV1::IdempotentReplay
     );
 }
@@ -147,7 +149,7 @@ fn durable_reopen_prevents_holdout_reuse() {
 fn owner_drop_releases_lock_with_an_inherited_description() {
     let directory = Directory::new();
     let store = directory.create();
-    let duplicate = store.file.try_clone().unwrap();
+    let duplicate = must(store.file.try_clone());
     let anchor = store.anchor();
     assert_eq!(
         DurableFinalHoldoutJournalV1::recover(directory.file(), digest("binding"), anchor).err(),
@@ -164,21 +166,20 @@ fn owner_drop_releases_lock_with_an_inherited_description() {
 fn consumption_survives_a_distinct_process() {
     let directory = Directory::new();
     let mut store = directory.create();
-    store
-        .consume_single_host_trusted(store.anchor(), &plan("plan-1"))
-        .unwrap();
+    must(store.consume_single_host_trusted(store.anchor(), &plan("plan-1")));
     let anchor = store.anchor();
     drop(store);
-    let output = Command::new(std::env::current_exe().unwrap())
-        .args([
-            "--exact",
-            "durable_holdout::tests::durable_reopen_prevents_holdout_reuse",
-            "--nocapture",
-        ])
-        .env("HEPTA_HOLDOUT_REOPEN_PATH", directory.path())
-        .env("HEPTA_HOLDOUT_REOPEN_HEAD", anchor.head.to_string())
-        .output()
-        .unwrap();
+    let output = must(
+        Command::new(must(std::env::current_exe()))
+            .args([
+                "--exact",
+                "durable_holdout::tests::durable_reopen_prevents_holdout_reuse",
+                "--nocapture",
+            ])
+            .env("HEPTA_HOLDOUT_REOPEN_PATH", directory.path())
+            .env("HEPTA_HOLDOUT_REOPEN_HEAD", anchor.head.to_string())
+            .output(),
+    );
     assert!(
         output.status.success(),
         "{}\n{}",
@@ -193,24 +194,22 @@ fn independent_anchor_rejects_old_backup_and_partial_tail() {
     let directory = Directory::new();
     let mut store = directory.create();
     let old = locked_bytes(&store.file);
-    store
-        .consume_single_host_trusted(store.anchor(), &plan("plan-1"))
-        .unwrap();
+    must(store.consume_single_host_trusted(store.anchor(), &plan("plan-1")));
     let anchor = store.anchor();
     drop(store);
-    let current = fs::read(directory.path()).unwrap();
-    fs::write(directory.path(), &old).unwrap();
+    let current = must(fs::read(directory.path()));
+    must(fs::write(directory.path(), &old));
     assert!(matches!(
         DurableFinalHoldoutJournalV1::recover(directory.file(), digest("binding"), anchor),
         Err(DurableHoldoutError::MissingAcknowledgedHistory)
     ));
-    fs::write(directory.path(), &current[..current.len() - 1]).unwrap();
+    must(fs::write(directory.path(), &current[..current.len() - 1]));
     assert!(matches!(
         DurableFinalHoldoutJournalV1::recover(directory.file(), digest("binding"), anchor),
         Err(DurableHoldoutError::Corrupt)
     ));
     assert_eq!(
-        fs::read(directory.path()).unwrap(),
+        must(fs::read(directory.path())),
         current[..current.len() - 1]
     );
 }
@@ -253,19 +252,15 @@ fn lock_binding_cas_and_invalid_plan_do_not_mutate_storage() {
 fn idempotent_retry_does_not_append_and_byte_corruption_rejects() {
     let directory = Directory::new();
     let mut store = directory.create();
-    store
-        .consume_single_host_trusted(store.anchor(), &plan("plan-1"))
-        .unwrap();
+    must(store.consume_single_host_trusted(store.anchor(), &plan("plan-1")));
     let anchor = store.anchor();
     let before = locked_bytes(&store.file);
-    store
-        .consume_single_host_trusted(anchor, &plan("plan-1"))
-        .unwrap();
+    must(store.consume_single_host_trusted(anchor, &plan("plan-1")));
     assert_eq!(locked_bytes(&store.file), before);
     drop(store);
     let mut bad = before;
     bad[HEADER + 8] ^= 1;
-    fs::write(directory.path(), bad).unwrap();
+    must(fs::write(directory.path(), bad));
     assert!(matches!(
         DurableFinalHoldoutJournalV1::recover(directory.file(), digest("binding"), anchor),
         Err(DurableHoldoutError::Corrupt)
@@ -346,24 +341,26 @@ fn fenced_anchor_cas_rejects_stale_replicas_without_mutation() {
     let initial = locked_bytes(&primary.file);
     let start = primary.anchor();
     drop(primary);
-    fs::write(replica_directory.path(), &initial).unwrap();
+    must(fs::write(replica_directory.path(), &initial));
 
     let mut authority = TestAnchorAuthority {
         binding: digest("binding"),
         anchor: start,
     };
-    let mut primary =
-        DurableFinalHoldoutJournalV1::recover(primary_directory.file(), digest("binding"), start)
-            .unwrap();
-    primary
-        .consume_fenced(&mut authority, start, &plan("plan-1"))
-        .unwrap();
+    let mut primary = must(DurableFinalHoldoutJournalV1::recover(
+        primary_directory.file(),
+        digest("binding"),
+        start,
+    ));
+    must(primary.consume_fenced(&mut authority, start, &plan("plan-1")));
     let committed = primary.anchor();
     assert_eq!(authority.anchor, committed);
 
-    let mut stale =
-        DurableFinalHoldoutJournalV1::recover(replica_directory.file(), digest("binding"), start)
-            .unwrap();
+    let mut stale = must(DurableFinalHoldoutJournalV1::recover(
+        replica_directory.file(),
+        digest("binding"),
+        start,
+    ));
     let before = locked_bytes(&stale.file);
     for index in 0..128 {
         assert_eq!(
@@ -405,7 +402,7 @@ fn fenced_capacity_rejects_before_external_reservation() {
     let directory = Directory::new();
     let mut store = directory.create();
     let start = store.anchor();
-    store.file.set_len(MAX_BYTES).unwrap();
+    must(store.file.set_len(MAX_BYTES));
     store.length = MAX_BYTES;
     let mut authority = TestAnchorAuthority {
         binding: digest("binding"),
@@ -433,12 +430,11 @@ fn fenced_reservation_with_failed_local_write_is_fail_closed() {
         binding: digest("binding"),
         anchor: start,
     };
-    let mut read_only = DurableFinalHoldoutJournalV1::recover(
-        File::open(directory.path()).unwrap(),
+    let mut read_only = must(DurableFinalHoldoutJournalV1::recover(
+        must(File::open(directory.path())),
         digest("binding"),
         start,
-    )
-    .unwrap();
+    ));
     assert_eq!(
         read_only.consume_fenced(&mut authority, start, &plan("plan-1")),
         Err(DurableHoldoutError::Indeterminate)
@@ -462,12 +458,11 @@ fn ambiguous_write_fences_the_handle() {
     let store = directory.create();
     let anchor = store.anchor();
     drop(store);
-    let mut store = DurableFinalHoldoutJournalV1::recover(
-        File::open(directory.path()).unwrap(),
+    let mut store = must(DurableFinalHoldoutJournalV1::recover(
+        must(File::open(directory.path())),
         digest("binding"),
         anchor,
-    )
-    .unwrap();
+    ));
     assert_eq!(
         store.consume_single_host_trusted(anchor, &plan("plan-1")),
         Err(DurableHoldoutError::Indeterminate)

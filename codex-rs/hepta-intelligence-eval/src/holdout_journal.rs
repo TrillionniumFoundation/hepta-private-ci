@@ -272,8 +272,16 @@ mod tests {
     use crate::MetricContractV1;
     use crate::freeze_cross_fold_plan;
 
+    #[track_caller]
+    fn must<T, E: std::fmt::Debug>(result: Result<T, E>, context: &str) -> T {
+        match result {
+            Ok(value) => value,
+            Err(error) => panic!("{context}: {error:?}"),
+        }
+    }
+
     fn id(value: &str) -> StableId {
-        StableId::new(value.to_owned()).expect("valid test id")
+        must(StableId::new(value.to_owned()), "valid test id")
     }
 
     fn digest(value: &str) -> Digest32 {
@@ -281,7 +289,7 @@ mod tests {
     }
 
     fn frozen_plan(name: &str) -> CrossFoldPlanReceiptV1 {
-        freeze_cross_fold_plan(CrossFoldPlanV1 {
+        match freeze_cross_fold_plan(CrossFoldPlanV1 {
             plan_id: id(name),
             claim_scope: EvaluationClaimScopeV1::Qualification,
             candidate_id: id("candidate"),
@@ -322,19 +330,24 @@ mod tests {
             ],
             final_holdout_window_id: id(name),
             final_holdout_digest: digest(name),
-        })
-        .expect("plan freezes")
+        }) {
+            Ok(value) => value,
+            Err(error) => panic!("plan freezes: {error:?}"),
+        }
     }
 
     #[test]
     fn eval_05_holdout_journal_reopens_exactly() {
         let plan = frozen_plan("journal-plan");
         let mut journal = FinalHoldoutJournalV1::new();
-        let first = journal
-            .consume(Digest32::ZERO, &plan)
-            .expect("first consume succeeds");
-        let reopened =
-            FinalHoldoutJournalV1::from_snapshot(journal.snapshot()).expect("snapshot reopens");
+        let first = must(
+            journal.consume(Digest32::ZERO, &plan),
+            "first consume succeeds",
+        );
+        let reopened = must(
+            FinalHoldoutJournalV1::from_snapshot(journal.snapshot()),
+            "snapshot reopens",
+        );
         assert_eq!(reopened.head_digest(), first.head_digest);
         assert_eq!(reopened.records().len(), 1);
     }
@@ -343,16 +356,18 @@ mod tests {
     fn eval_05_holdout_journal_rejects_stale_head_and_keeps_retry_idempotent() {
         let plan = frozen_plan("journal-plan");
         let mut journal = FinalHoldoutJournalV1::new();
-        let first = journal
-            .consume(Digest32::ZERO, &plan)
-            .expect("first consume succeeds");
+        let first = must(
+            journal.consume(Digest32::ZERO, &plan),
+            "first consume succeeds",
+        );
         assert_eq!(
             journal.consume(Digest32::ZERO, &plan),
             Err(FinalHoldoutJournalError::HeadMismatch)
         );
-        let retry = journal
-            .consume(first.head_digest, &plan)
-            .expect("exact retry succeeds");
+        let retry = must(
+            journal.consume(first.head_digest, &plan),
+            "exact retry succeeds",
+        );
         assert_eq!(retry.disposition, HoldoutUseDispositionV1::IdempotentReplay);
         assert_eq!(journal.records().len(), 1);
     }
@@ -360,10 +375,14 @@ mod tests {
     fn capacity_failure_does_not_consume_holdout_or_break_full_journal_retry() {
         let first_plan = frozen_plan("first-plan");
         let next_plan = frozen_plan("next-plan");
-        let mut journal = FinalHoldoutJournalV1::with_record_limit(1).expect("valid capacity");
-        journal
-            .consume(Digest32::ZERO, &first_plan)
-            .expect("first admission");
+        let mut journal = must(
+            FinalHoldoutJournalV1::with_record_limit(1),
+            "valid capacity",
+        );
+        must(
+            journal.consume(Digest32::ZERO, &first_plan),
+            "first admission",
+        );
         let before = journal.snapshot();
         let registry_before = journal.registry.digest();
         assert_eq!(
@@ -373,21 +392,25 @@ mod tests {
         assert_eq!(journal.snapshot(), before);
         // Registry state must not contain the failed admission, including its digest.
         assert_eq!(journal.registry.digest(), registry_before);
-        let replay = journal
-            .consume(journal.head_digest(), &first_plan)
-            .expect("retry at capacity");
+        let replay = must(
+            journal.consume(journal.head_digest(), &first_plan),
+            "retry at capacity",
+        );
         assert_eq!(
             replay.disposition,
             HoldoutUseDispositionV1::IdempotentReplay
         );
         assert_eq!(journal.snapshot(), before);
-        let mut reopened = FinalHoldoutJournalV1::from_snapshot_with_record_limit(before, 2)
-            .expect("host raises capacity");
+        let mut reopened = must(
+            FinalHoldoutJournalV1::from_snapshot_with_record_limit(before, 2),
+            "host raises capacity",
+        );
         assert_eq!(
-            reopened
-                .consume(reopened.head_digest(), &next_plan)
-                .expect("second admission")
-                .disposition,
+            must(
+                reopened.consume(reopened.head_digest(), &next_plan),
+                "second admission"
+            )
+            .disposition,
             HoldoutUseDispositionV1::Recorded
         );
     }
