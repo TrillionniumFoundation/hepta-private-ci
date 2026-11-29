@@ -462,6 +462,15 @@ impl AgentdAutomationEffectHost {
             &pending.step_id,
         )
         .map_err(|error| AgentdError::Invalid(format!("derive provider effect key: {error:?}")))?;
+        if pending
+            .provider_effect_key
+            .as_ref()
+            .is_some_and(|durable| durable != &key)
+        {
+            return Err(AgentdError::GenerationFenced(
+                "pending effect provider identity differs from the configured provider".to_string(),
+            ));
+        }
         Ok(ProviderEffectIntent::new(
             key,
             pending.payload_digest.clone(),
@@ -476,19 +485,28 @@ struct HttpAuthorizedEffectDriver {
 }
 
 impl AuthorizedEffectDriver for HttpAuthorizedEffectDriver {
+    fn provider_effect_key(
+        &self,
+        intent: &AuthorizedEffectIntent,
+    ) -> Result<Option<ProviderEffectKey>, AuthorizedEffectDriverError> {
+        if intent.destination_id != self.destination_id {
+            return Err(AuthorizedEffectDriverError::BeforeProviderContact);
+        }
+        ProviderEffectKey::for_operation(&self.provider_scope, &intent.run_id, &intent.step_id)
+            .map(Some)
+            .map_err(|_| AuthorizedEffectDriverError::BeforeProviderContact)
+    }
+
     fn dispatch(
         &mut self,
         request: &AuthorizedEffectRequest<'_>,
     ) -> Result<AuthorizedEffectProviderReceipt, AuthorizedEffectDriverError> {
-        if request.intent.destination_id != self.destination_id {
-            return Err(AuthorizedEffectDriverError::BeforeProviderContact);
-        }
-        let key = ProviderEffectKey::for_operation(
-            &self.provider_scope,
-            &request.intent.run_id,
-            &request.intent.step_id,
-        )
-        .map_err(|_| AuthorizedEffectDriverError::BeforeProviderContact)?;
+        let expected = self.provider_effect_key(request.intent)?;
+        let key = request
+            .provider_effect_key
+            .filter(|key| Some(*key) == expected.as_ref())
+            .cloned()
+            .ok_or(AuthorizedEffectDriverError::BeforeProviderContact)?;
         let provider_intent = ProviderEffectIntent::new(key, request.intent.payload_digest.clone());
         let adapter = self.adapter.clone();
         let wire_payload = request.wire_payload.to_vec();
@@ -1193,6 +1211,30 @@ mod tests {
             receipt.observation,
             Some(TaskFlowStepObservation::Succeeded)
         );
+
+        let pending = fixture
+            .store
+            .authorized_taskflow_effect_attempt(&intent.run_id, &intent.step_id, intent.attempt)
+            .await?
+            .context("durable provider attempt")?;
+        assert_eq!(pending.provider_effect_key.as_ref(), Some(&provider_key));
+        assert_eq!(host.provider_intent(&pending)?.key, provider_key);
+        let mut different_provider = pending.clone();
+        different_provider.provider_effect_key = Some(
+            ProviderEffectKey::for_operation(
+                "provider/reconfigured",
+                &intent.run_id,
+                &intent.step_id,
+            )
+            .map_err(|error| anyhow::anyhow!("provider key: {error:?}"))?,
+        );
+        assert!(matches!(
+            host.provider_intent(&different_provider),
+            Err(AgentdError::GenerationFenced(_))
+        ));
+        let mut legacy = pending;
+        legacy.provider_effect_key = None;
+        assert_eq!(host.provider_intent(&legacy)?.key, provider_key);
 
         // Another trusted handle may advance the existing durable owner.
         // A host-local numeric cache must not accept the old on-disk feed.

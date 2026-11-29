@@ -92,6 +92,7 @@ fn dispatch(
     payload: &[u8],
 ) -> Result<AuthorizedEffectProviderReceipt, AuthorizedEffectDriverError> {
     driver.dispatch(&AuthorizedEffectRequest {
+        provider_effect_key: None,
         operation_intent: &intent.operation_intent_v1().expect("operation"),
         intent,
         intent_digest: &intent.digest().expect("intent digest"),
@@ -102,6 +103,7 @@ fn dispatch(
 
 fn pending(intent: &AuthorizedEffectIntent) -> AuthorizedEffectPending {
     AuthorizedEffectPending {
+        provider_effect_key: None,
         run_id: intent.run_id.clone(),
         step_id: intent.step_id.clone(),
         attempt: intent.attempt,
@@ -208,6 +210,7 @@ fn payload_scope_and_binding_mismatches_never_contact_supervisor() {
     binding.payload_sha256[0] ^= 1;
     assert_eq!(
         driver.dispatch(&AuthorizedEffectRequest {
+            provider_effect_key: None,
             operation_intent: &intent.operation_intent_v1().expect("operation"),
             intent: &intent,
             intent_digest: &intent.digest().expect("digest"),
