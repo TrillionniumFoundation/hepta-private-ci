@@ -81,10 +81,12 @@ def package(root, result, protocol_sha, budget):
         raise ValueError("native child cleanup not fully accounted")
     raw = read(attempt/"RESULT.json")
     result_pin = {"bytes": len(raw), "sha256": digest(raw)}
-    ledger = [{"fit": row["fit"], "process": row["process"], "status": row["status"]}
+    ledger = [{"fit": row["fit"], "process": row["process"],
+               "status": row.get("status", "FAILED_DURING_COMPARISON"), "status_was_present": "status" in row}
               for row in result["records"]]
     ledger_pin = save(attempt/"ATTEMPT_LEDGER.json", {"records": ledger,
-        "native_launch_attempts": result["native_child_launch_attempts"], "no_retry": True})
+        "native_launch_attempts": result["native_child_launch_attempts"],
+        "original_result_error": result.get("error"), "no_retry": True})
     receipt_pin = save(attempt/"JOB_RECEIPT.json", {
         "native_protocol_sha256": protocol_sha, "original_result": result_pin,
         "attempt_ledger": ledger_pin, "complete_diagnostic": result["complete"],

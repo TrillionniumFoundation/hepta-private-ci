@@ -130,6 +130,7 @@ def main():
         original_process_result=process, result=result_pin, result_read_error=error,
         summary=summary_pin, archive_crosscheck=archive_check, whole_cost=whole_cost,
         native_owner_qualified=diagnostic, numeric_parity_qualified=parity,
+        qualification_requires="Same immutable original h owner terminal exit0 plus this receipt and complete archive; the in-file boolean alone is insufficient",
         actual_owner_cpu_cumulative=usage.ru_utime + usage.ru_stime,
         no_automatic_retry=True, no_original_study_changes=True,
         fresh_quality_claim=False, production_promotions=0)

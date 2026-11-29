@@ -1,14 +1,14 @@
 {
   "schema": "hepta-native-parity-owned-contract-v1",
-  "status": "STATIC_REVIEW_REQUIRED_BEFORE_ONE_EXECUTION",
+  "status": "FROZEN_FOR_ONE_NATIVE_DIAGNOSTIC",
   "semantic_identity": "wsp-renewal-native-five-gen-first-20261129-4cbd-v1",
   "native_source_commit": "26a32764365ba1d1f6022f037cef507bdf5c4ce4",
   "native_protocol_sha256": "af7c269181f6fd90abca0fbb9a16ae3007affd46cbb4d15633dcbb8df7188dd2",
   "local_sources": {
-    "owned_native.py": "193a71b68bda81a712d9fc97a2f3e83aa053aa39aa41611bb71033580e32414d",
+    "owned_native.py": "94b9a3058b1eafce197e8170a1aecaef084ccc9dbc26146da6a7dda39ed627ce",
     "native_entry.py": "a8bf24bbe0a130936a781bdd61d90d301820909626f69fe39b68b47785db65b0",
-    "test_owned_native.py": "e86ebbff3ec94d51ba82eb772b14f7001928160978db7bf861936c0e46c18277",
-    "native_artifacts.py": "2f798b0e4a5c42def0639140eb69b14610a59ab6ffca0ce20154f8080c4f8527"
+    "test_owned_native.py": "a12757d60d29f3bcbcd11431490820da2d229ab169e41e22c4fab45ab139dac4",
+    "native_artifacts.py": "8acef55f0322ddf01cfc5f501a15dd3f8cc64935408e30178553c0d2ab4ed6d4"
   },
   "pins": {
     "process": "8757bcae47d800b077085b07a9d053e4231071c062ca97b44ef2c2e3c1206d9a",
@@ -59,6 +59,16 @@
       "cpu": 180,
       "wall": 240
     },
-    "cost_scope": "Owner CPU plus complete scientific wait4 usage; owner monotonic wall begins after its stdlib imports. Original unknown control-plane costs remain unknown."
+    "cost_scope": "Owner CPU plus complete scientific wait4 usage; owner monotonic wall begins after its stdlib imports. Original unknown control-plane costs remain unknown.",
+    "qualification_requires": "Original same-identity h terminal exit0 and complete closed artifact readback; pre-final-ACK receipt booleans alone cannot qualify."
+  },
+  "execution_prerequisites": {
+    "final_source_controls_pass_required": true,
+    "independent_reviews": [
+      "root source/profile/archive review",
+      "runtime original CLI/budget/archive review"
+    ],
+    "original_native_math_source_unchanged": true,
+    "actual_native_executions_before_seal": 0
   }
 }

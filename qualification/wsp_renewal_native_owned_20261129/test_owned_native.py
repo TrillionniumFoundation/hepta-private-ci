@@ -39,6 +39,18 @@ class ContractControls(unittest.TestCase):
             self.assertFalse(summary["numeric_all_pass"])
             with (root/"attempt/JOB_RECEIPT.json").open("ab") as stream:stream.write(b" ")
             with self.assertRaises(ValueError):artifacts.verify(root, summary, lambda: None)
+    def test_reaped_comparison_failure_has_complete_evidence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); (root/"attempt").mkdir()
+            result = self.result()
+            result.update(complete=False, actual_python_work={}, error="original comparison exception",
+                native_child_launch_attempts=1, records=[dict(fit=11, process=dict(child_reaped=True, cleanup_certain=True))])
+            (root/"attempt/RESULT.json").write_text(json.dumps(result))
+            summary = artifacts.package(root, result, "a"*64, lambda: None)
+            ledger = json.loads((root/"attempt/ATTEMPT_LEDGER.json").read_text())
+            self.assertEqual(ledger["records"][0]["status"], "FAILED_DURING_COMPARISON")
+            self.assertEqual(ledger["original_result_error"], "original comparison exception")
+            self.assertFalse(summary["complete_diagnostic"])
     def test_unknown_native_writer_blocks_packaging(self):
         with tempfile.TemporaryDirectory() as directory:
             result = self.result(); result["records"] = []
