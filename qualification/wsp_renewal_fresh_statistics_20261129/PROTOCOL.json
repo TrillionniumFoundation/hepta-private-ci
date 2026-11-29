@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.fixed-upper.fresh-statistics.controls.v1",
+  "status": "PURE_CONTROLS_NO_ENTROPY_NO_MODEL",
+  "design_commit": "e5c34f79db569c32d617c844117a14756b0e8c11",
+  "design_sources": {
+    "qualification/wsp_renewal_upper_fresh_design_20261129/BOUND_AND_STATISTICS.md": "3c4fe4cdc20001988bb251a716f3f1929dd53e0e8bae35222980a922b56865d2",
+    "qualification/wsp_renewal_upper_fresh_design_20261129/DESIGN.md": "6211e0988be7412538b4d0d795bfe4d6436c4672b478dce4dbe3210bdbc9ec49",
+    "qualification/wsp_renewal_upper_fresh_design_20261129/DESIGN_DRAFT.json": "64fed3780f7f30e2dd70fab220858f748e9b7b7ecf9538c5499aa4a25220b1d4"
+  },
+  "sources": {
+    "exact_confirmation.py": "f7aa11607aed2eff12996c0a6356279d177b610b36ab8523c5c5c9f97529c695",
+    "test_exact_confirmation.py": "8883c763f16af9cab6a26892a5d08bf8a71fc3b67b84795db092d46f68f222ae",
+    "THEORY.md": "b9c27607b8787f7fe34a18ba1a45ed63530a614abcf3bc5fcf916135966405e5"
+  },
+  "strata": [
+    "11/IID",
+    "11/OOD",
+    "23/IID",
+    "23/OOD"
+  ],
+  "worlds_per_stratum": 512,
+  "total_worlds": 2048,
+  "per_test_alpha": {
+    "numerator": 1,
+    "denominator": 160
+  },
+  "primary_tests": 8,
+  "family_alpha": {
+    "numerator": 1,
+    "denominator": 20
+  },
+  "fixed_difference_bound": 5,
+  "maximum_integer_bits": 1048576,
+  "maximum_complete_certificate_bytes": 65536,
+  "controls": 9,
+  "actual_entropy": 0,
+  "actual_model_calls": 0,
+  "actual_worlds": 0,
+  "actual_new_candidates": 0,
+  "empirical_numpy_gate_implemented": false,
+  "source_authority": false,
+  "adoption_authority": false,
+  "static_bound_review": {
+    "fee_record_bound": {
+      "numerator": "136233888727957879",
+      "denominator": "562949953421312000",
+      "approximate": 0.24200000000000066
+    },
+    "fee_below_quarter": true,
+    "terminal_mass_bound": {
+      "numerator": "15625000001875000000093750000002500000000037500000000300000000001",
+      "denominator": "15625000000000000000000000000000000000000000000000000000000000000",
+      "approximate": 1.00000000012
+    },
+    "exact_utility_lower": {
+      "numerator": "-31250000002812500000118750000002875000000040500000000310000000001",
+      "denominator": "12500000000000000000000000000000000000000000000000000000000000000",
+      "approximate": -2.500000000225
+    },
+    "f64_error_bound": {
+      "numerator": "16875000000843750000022500000000337500000002700000000009",
+      "denominator": "351843720888320000000000000000000000000000000000000000000000000000000",
+      "approximate": 4.796163466620485e-14
+    },
+    "lower_above_minus_three": true,
+    "upper_below_two": true,
+    "error_below_1e_12": true,
+    "tail_504_rejects_1pct": false,
+    "tail_505_rejects_1pct": true,
+    "tail_512_rejects_1pct": true,
+    "tail_upper_512_display": 0.009863482462553086,
+    "test_family_alpha": {
+      "numerator": "1",
+      "denominator": "20",
+      "approximate": 0.05
+    },
+    "new_worlds": 0,
+    "model_calls": 0,
+    "scope": "Exact V8 BigInt check of source-bound scalar inequalities only; does not authenticate any new graph/host or replace symbolic proof."
+  },
+  "scope": "Only fixed arithmetic and interface qualification; complete fresh execution/resource mapping still DRAFT."
+}

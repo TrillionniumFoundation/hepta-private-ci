@@ -1,0 +1,38 @@
+name: WSP fresh exact statistical controls
+on:
+  push:
+    branches: [research/wsp-renewal-fresh-exact-statistics-20261129-71c4]
+permissions:
+  contents: read
+jobs:
+  exact-statistics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Authenticate source and exercise nine manufactured statistical controls
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONPATH: qualification/wsp_renewal_fresh_statistics_20261129
+        run: |
+          python -B - <<'PY'
+          import ast,hashlib,json,pathlib
+          root=pathlib.Path("qualification/wsp_renewal_fresh_statistics_20261129")
+          p=json.loads((root/"PROTOCOL.json").read_bytes())
+          assert p["status"]=="PURE_CONTROLS_NO_ENTROPY_NO_MODEL"
+          for name,expected in p["sources"].items():
+              raw=(root/name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==expected,name
+              if name.endswith(".py"): ast.parse(raw,filename=name)
+          for name,expected in p["design_sources"].items():
+              assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==expected,name
+          print("SOURCE_PASS actual_entropy=0 actual_worlds=0 model_calls=0")
+          PY
+          python -B -m unittest discover -s qualification/wsp_renewal_fresh_statistics_20261129 -p test_exact_confirmation.py -v
+          git diff --check
+          git diff --exit-code
