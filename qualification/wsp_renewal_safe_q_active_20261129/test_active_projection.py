@@ -1,5 +1,6 @@
 """Independent KKT witnesses, deletion, degeneracy and abstention controls."""
 import itertools
+import json
 import unittest
 from unittest.mock import patch
 import numpy as np
@@ -86,6 +87,15 @@ class ActiveProjectionTests(unittest.TestCase):
                 with self.assertRaisesRegex(solver.SolverAbstained, "rational bit cap"):
                     solver.exact_dependency(np.array([[.75, 0.]]),
                         np.array([3.5, 0.]), {}, lambda: None)
+
+    def test_nonfinite_objective_refusal_keeps_json_safe_failure_evidence(self):
+        work = {}
+        with np.errstate(over="ignore", invalid="ignore"):
+            with self.assertRaisesRegex(solver.SolverAbstained, "nonfinite objective"):
+                solver.solve_dual(np.array([[1.]]), np.array([1e200]), work, lambda: None)
+        json.dumps(work, allow_nan=False)
+        self.assertEqual(work["global_constraint_scans"], 2)
+        self.assertEqual(len(work["active_solver_trace"]), 1)
 
     def test_bad_inputs_and_bound(self):
         for a, b in [([[0]], [1]), ([[float("nan")]], [1]), ([[1]], [float("inf")])]:
