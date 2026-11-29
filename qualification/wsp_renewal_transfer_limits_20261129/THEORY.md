@@ -11,8 +11,9 @@ procedures and drawing one entropy value. Both routed Q procedures lost
 0.06304223802716452 on one IID world under fit 11. The active-set procedure
 also lost 0.12486109037482326 on an OOD world under fit 23. Its pooled mean
 changes were negative in both domains. The fixed B edits had zero sampled
-utility changes. None of the four predeclared direct-versus-routed-BP lower
-confidence bounds was positive.
+utility changes. None of the four predeclared direct-versus-routed-BP approximate
+percentile bootstrap lower bounds was positive. The nominal multiplicity
+adjustment is not an exact finite-sample familywise guarantee.
 
 These facts are in the [unaltered original result][result], SHA256
 b59aacd317d75d33da0fa35a38a40412671d881a848b5805b81f6079efb38b92.
@@ -156,28 +157,74 @@ correspondence, invariant parent policy or uniformly bounded law-uncertainty
 set satisfying these premises. This derivation is therefore a specification
 for a future verifier, not a retroactive certificate for the two failures.
 
-## 5. What the two fixed counterexamples can answer without changing the study
+## 5. The two fixed counterexamples now have an exact causal decomposition
 
-A read-only post hoc diagnosis may authenticate the existing graph, hidden,
-head, action and occupancy artifacts for exactly the two adverse worlds.
-It can then report:
+The [completed, source-bound diagnosis][harm] authenticated the existing
+graph, hidden cache, head, action and occupancy artifacts for exactly the two
+adverse worlds already identified by the unchanged confirmation. It did not
+select a replacement head or generate another world. The table reports the
+active-set head and its original parent; displayed decimals are rounded
+summaries of the complete linked records.
 
-1. The original and edited action at the first relevant policy divergence.
-2. The original winner gaps and the actual represented edit's score changes.
-3. The selected action's exact old-policy advantage in that new graph.
-4. Its contribution d_new(s) A_old(s,a) to the full performance difference.
-5. The signed terminal-reward and incremental-fee changes.
+| Quantity | Fit 11, IID world index 2 | Fit 23, OOD world index 3 |
+| --- | ---: | ---: |
+| Original to edited action | READ to WAIT | WAIT to READ |
+| State / tick | 609 / 4 | 421 / 2 |
+| Original winner score margin | 0.000369501499 | 0.000612007228 |
+| Edited winner score margin | 0.000151668961 | 0.000136741424 |
+| Old and new occupancy at the changed state | 0.452321697789 | 1 |
+| Exact old-policy advantage of the edited action | -0.139374782009 | -0.124861090375 |
+| Terminal-reward change | -0.076611888961 | -0.050332963245 |
+| Incremental-fee change | -0.013569650934 | +0.074528127130 |
+| Net utility change, exact stored-law result as float | -0.06304223802716453 | -0.12486109037482342 |
 
-The original evaluator saved complete actions and occupancies for every
-distinct head, plus per-world reports and exact certificates. It did not
-save full score matrices. Recomputing a fixed cached-H row for an actual
-margin must be separately counted as a new head-forward row. Recomputing
-old values to obtain all per-node advantages must likewise be counted.
-Neither is new training or permission to select replacement heads.
+Each graph contains exactly one changed state with positive original
+occupancy and exactly one reached negative-advantage state. For both cases,
+the exact identity
 
-Until that fixed readback is complete, one cannot attribute a particular
-case to a particular fee term, representation coordinate or hidden neuron.
-The observed losses alone establish non-transfer, not their complete cause.
+    total value change = d_new(changed_state) * A_old(changed_state, edited_action)
+
+holds, with zero rational residual. In the IID case, waiting reduces fees
+but sacrifices more terminal reward. In the OOD case, reading both reduces
+terminal reward and increases fees. Thus the small Q-ranking crossing at
+an already reached state accounts for the complete loss in each example.
+
+The edited policies newly reach 2 and 24 states, respectively. Their total
+negative-advantage contribution is exactly zero in both cases. The number
+of newly reached states is therefore not the cause of these observed
+losses. The Belief row is byte-identical and REPAIR is illegal at both
+reported states, so neither a changed Belief parameter nor an unmasked
+REPAIR score explains these action switches.
+
+For the IID case, the independently sealed V2 head also replays the same
+READ-to-WAIT switch, with edited winner margin 0.00015055765594892967.
+This is a check of the previously sealed heads, not another selection.
+The two statewise diagnoses do not establish that a particular hidden
+coordinate is defective, that Belief is globally correct, or that this is
+the mechanism of every possible transfer failure.
+
+### Additional diagnosis cost and failure accounting
+
+The original confirmation saved complete actions and occupancies, not full
+score matrices. The diagnosis therefore made exactly five additional
+cached-H single-row head calls: parent/active/V2 for the IID case, and
+parent/active for the OOD case. It performed four reverse policy passes
+with reward and fee channels, four occupancy passes, and two complete
+advantage decompositions. The reported 12 value channels are three
+outputs per reverse pass; they are not 12 separate DPs.
+
+There were zero hidden forwards, gradients, new candidates, new worlds
+or entropy draws. External child CPU was 0.243534 seconds and wall time
+0.47661625199907576 seconds. The scientific child exited 0 and persisted
+its result before an outer final-console TypeError caused wrapper exit 1.
+Both receipts remain in the [provenance record][harm-provenance], and no
+diagnosis was repeated. Its original result SHA256 is
+4eb3639371de1c67bf98059bbf7c085d3f587fdd44e8dc915b888a1649e16267.
+
+These are exact statements about the recorded finite own-law DAGs.
+They neither repair the negative confirmation nor prove external-market
+causality. The new cached-row calls are additional to the original
+confirmation's cost and do not alter its outcomes or budget.
 
 ## 6. How the fixed-B envelope helps without overstating optimality
 
@@ -206,9 +253,9 @@ bound when learned terminal scores retain another calibration.
 
 ## 7. Consequences for further work
 
-The useful next blockers are explicit: identify the two observed causal
-chains, measure the fixed-B bound on the original GEN artifacts, and
-determine how much of the remaining bound is reachable under shared Q147.
+The two observed causal chains are now identified. The remaining blockers
+are to measure the fixed-B bound on the original GEN artifacts and determine
+how much of that bound is reachable under shared Q147.
 The implemented envelope itself creates no head and supplies no promotion.
 
 A verifier that computes the complete current own-law graph and chooses
@@ -227,3 +274,6 @@ cumulative evidence and cost ledger.
 [fresh]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/935af70b4a3b8ce2fb82cc3ace2d97058d03e266/qualification/wsp_renewal_fresh_actual_results_20261129/README.md
 [checker]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/ea24e5d88275f33cb9e593c91d267b072e5a0c41/qualification/wsp_renewal_exact_certificate_20261129/exact_dag_certificate.py
 [envelope]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d6d646075a458bcb0b4ad2590ecf6e736980812e/qualification/wsp_renewal_fixed_b_envelope_20261129/envelope.py
+
+[harm]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/958e13509801dc7c699efc6974c9f3d2a0251a3d/qualification/wsp_renewal_fresh_harm_20261129/evidence/RESULT_AGGREGATE.json
+[harm-provenance]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/958e13509801dc7c699efc6974c9f3d2a0251a3d/qualification/wsp_renewal_fresh_harm_20261129/evidence/PROVENANCE.json
