@@ -526,6 +526,9 @@ async fn guardian_review_does_not_discover_executor_mcp() -> Result<()> {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn selected_executor_plugin_exposes_its_mcps_only_to_that_thread() -> Result<()> {
     assert!(std::env::var_os(EXECUTOR_HTTP_AUTH_ENV_NAME).is_none());
+    // This fixture starts several real stdio and HTTP MCP clients together.
+    let startup_timeout_secs = 30;
+    let oauth_response_timeout = Duration::from_secs(45);
     let responses_server = responses::start_mock_server().await;
     let http_listener = TcpListener::bind("127.0.0.1:0").await?;
     let http_addr = http_listener.local_addr()?;
@@ -708,7 +711,7 @@ url = "{executor_url}"
                 (MCP_SERVER_NAME): {
                     "command": stdio_server_bin()?,
                     "env_vars": [EXECUTOR_ENV_NAME],
-                    "startup_timeout_sec": 10,
+                    "startup_timeout_sec": startup_timeout_secs,
                 },
                 (HTTP_MCP_SERVER_NAME): {
                     "url": EXECUTOR_HTTP_MCP_URL,
@@ -786,12 +789,12 @@ startup_timeout_sec = 10
                 "name": PRE_REGISTERED_OAUTH_MCP_SERVER_NAME,
                 "threadId": selected_thread.clone(),
                 "clientRegistration": "dcr",
-                "timeoutSecs": 10,
+                "timeoutSecs": startup_timeout_secs,
             })),
         )
         .await?;
     let response: McpServerOauthLoginResponse =
-        timeout(DEFAULT_READ_TIMEOUT, app_server.read_response(request_id)).await??;
+        timeout(oauth_response_timeout, app_server.read_response(request_id)).await??;
     let authorization_url = Url::parse(&response.authorization_url)?;
     let parameters = authorization_url
         .query_pairs()
@@ -836,12 +839,12 @@ startup_timeout_sec = 10
                 "name": OAUTH_MCP_SERVER_NAME,
                 "threadId": selected_thread.clone(),
                 "clientRegistration": "dcr",
-                "timeoutSecs": 10,
+                "timeoutSecs": startup_timeout_secs,
             })),
         )
         .await?;
     let response: McpServerOauthLoginResponse =
-        timeout(DEFAULT_READ_TIMEOUT, app_server.read_response(request_id)).await??;
+        timeout(oauth_response_timeout, app_server.read_response(request_id)).await??;
     assert!(
         response
             .authorization_url

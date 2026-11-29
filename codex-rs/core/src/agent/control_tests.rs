@@ -3753,7 +3753,9 @@ async fn resume_agent_from_paginated_rollout_loads_model_context() {
 
 #[tokio::test]
 async fn list_agent_subtree_thread_ids_includes_anonymous_and_closed_descendants() {
-    let harness = AgentControlHarness::new().await;
+    let server = start_mock_server().await;
+    let (home, config) = test_config().await;
+    let harness = AgentControlHarness::new_with_tree_model(home, config, &server).await;
     let (parent_thread_id, _parent_thread) = harness.start_thread().await;
     let worker_path = AgentPath::root().join("worker").expect("worker path");
     let reviewer_path = AgentPath::root().join("reviewer").expect("reviewer path");
@@ -3838,11 +3840,15 @@ async fn list_agent_subtree_thread_ids_includes_anonymous_and_closed_descendants
         .await
         .expect("reviewer spawn should succeed");
 
-    let _ = harness
-        .control
-        .shutdown_live_agent(no_path_grandchild_thread_id)
-        .await
-        .expect("no-path grandchild shutdown should succeed");
+    timeout(
+        Duration::from_secs(15),
+        harness
+            .control
+            .shutdown_live_agent(no_path_grandchild_thread_id),
+    )
+    .await
+    .expect("no-path grandchild shutdown should finish")
+    .expect("no-path grandchild shutdown should succeed");
 
     let mut worker_subtree_thread_ids = harness
         .manager

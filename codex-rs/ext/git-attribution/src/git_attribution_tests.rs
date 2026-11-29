@@ -1,6 +1,8 @@
 use std::sync::Arc;
+use std::sync::Mutex;
 use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
+use std::sync::mpsc;
 use std::time::Duration;
 
 use codex_http_client::HttpClientFactory;
@@ -92,6 +94,8 @@ async fn policy_resolution_recovers_after_unauthorized() {
 async fn policy_resolution_retries_after_auth_refresh() {
     let server = MockServer::start().await;
     let request_started = Arc::new(Notify::new());
+    let (auth_refreshed, release_first_response) = mpsc::sync_channel(1);
+    let release_first_response = Mutex::new(release_first_response);
     let request_count = Arc::new(AtomicUsize::new(0));
     Mock::given(method("GET"))
         .and(path("/backend-api/wham/settings/user"))
@@ -101,11 +105,16 @@ async fn policy_resolution_retries_after_auth_refresh() {
             move |_request: &wiremock::Request| match request_count.fetch_add(1, Ordering::SeqCst) {
                 0 => {
                     request_started.notify_one();
-                    ResponseTemplate::new(200)
-                        .set_delay(Duration::from_millis(100))
-                        .set_body_json(serde_json::json!({
-                            "commit_attribution_enabled": true,
-                        }))
+                    // Wiremock handles requests on a separate thread. Keep the
+                    // old response in flight until the test changes the auth.
+                    release_first_response
+                        .lock()
+                        .expect("fixture response lock")
+                        .recv_timeout(Duration::from_secs(5))
+                        .expect("auth should refresh before the first response");
+                    ResponseTemplate::new(200).set_body_json(serde_json::json!({
+                        "commit_attribution_enabled": false,
+                    }))
                 }
                 1 => ResponseTemplate::new(401),
                 _ => ResponseTemplate::new(200).set_body_json(serde_json::json!({
@@ -120,23 +129,22 @@ async fn policy_resolution_retries_after_auth_refresh() {
     let resolve = tokio::spawn({
         let auth_manager = auth_manager.clone();
         let base_url = format!("{}/backend-api", server.uri());
-        async move {
-            resolve_attribution_policy(&auth_manager, &base_url, &http_client_factory())
-                .await
-                .ok()
-                .flatten()
-        }
+        async move { resolve_attribution_policy(&auth_manager, &base_url, &http_client_factory()).await }
     });
 
     tokio::time::timeout(Duration::from_secs(5), request_started.notified())
         .await
         .expect("first settings request should start");
     set_auth(auth_manager.as_ref(), "workspace-456").await;
+    auth_refreshed
+        .send(())
+        .expect("first settings response is still pending");
 
     assert!(
         resolve
             .await
             .expect("policy task should complete")
+            .expect("policy resolution should not time out")
             .expect("policy should resolve after refresh")
             .enabled
     );
