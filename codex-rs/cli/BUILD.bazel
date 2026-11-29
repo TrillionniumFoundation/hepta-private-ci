@@ -1,6 +1,23 @@
+load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
 load("//:defs.bzl", "MACOS_WEBRTC_RUSTC_LINK_FLAGS", "codex_rust_crate")
 load("//bazel/platforms:release_binaries.bzl", "multiplatform_binaries")
 load("//bazel/rules:e2e_benchmark.bzl", "codex_e2e_benchmark")
+
+# CLI integration tests launch the actual bin/codex executable. Supply the
+# original sandbox helpers in its existing package resource lookup layout.
+copy_file(
+    name = "windows-command-runner-test-resource",
+    src = "//codex-rs/windows-sandbox-rs:codex-command-runner",
+    out = "codex-resources/codex-command-runner.exe",
+    is_executable = True,
+)
+
+copy_file(
+    name = "windows-sandbox-setup-test-resource",
+    src = "//codex-rs/windows-sandbox-rs:codex-windows-sandbox-setup",
+    out = "codex-resources/codex-windows-sandbox-setup.exe",
+    is_executable = True,
+)
 
 codex_rust_crate(
     name = "cli",
@@ -9,7 +26,10 @@ codex_rust_crate(
         "//codex-rs/bwrap:bwrap",
     ],
     rustc_flags_extra = MACOS_WEBRTC_RUSTC_LINK_FLAGS,
-    test_data_extra = glob(["src/**/snapshots/**"]),
+    test_data_extra = [
+        ":windows-command-runner-test-resource",
+        ":windows-sandbox-setup-test-resource",
+    ] + glob(["src/**/snapshots/**"]),
 )
 
 multiplatform_binaries(
