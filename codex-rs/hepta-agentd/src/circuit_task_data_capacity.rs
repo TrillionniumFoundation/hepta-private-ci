@@ -65,3 +65,7 @@ pub(super) fn result_body_bytes(
         .len();
     Ok(4 * (decision + v1.max(v2)) + 2 + 2 * (21 * width + 1) + edges + 4096)
 }
+
+#[cfg(test)]
+#[path = "circuit_task_data_capacity_tests.rs"]
+mod tests;

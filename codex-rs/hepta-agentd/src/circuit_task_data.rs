@@ -32,6 +32,10 @@ use crate::decode_circuit_cell_ports_v2;
 
 #[path = "circuit_task_data_capacity.rs"]
 mod capacity;
+#[path = "circuit_task_data_invocation.rs"]
+mod invocation;
+#[path = "circuit_task_data_observations.rs"]
+mod observations;
 #[path = "circuit_task_data_source.rs"]
 mod source;
 pub use source::CircuitTaskDataSourceV1;
