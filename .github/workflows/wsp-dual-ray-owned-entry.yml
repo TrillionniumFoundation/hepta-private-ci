@@ -1,0 +1,51 @@
+name: WSP saved ray owned-entry controls
+on:
+  push:
+    branches: [research/wsp-renewal-dual-ray-owned-entry-20261129]
+    paths:
+      - 'qualification/wsp_renewal_dual_ray_actual_20261129/run_saved_ray.py'
+      - 'qualification/wsp_renewal_dual_ray_actual_20261129/test_owned_ray.py'
+      - 'qualification/wsp_renewal_dual_ray_actual_20261129/ray_saved.py'
+      - '.github/workflows/wsp-dual-ray-owned-entry.yml'
+permissions:
+  contents: read
+jobs:
+  owned-ray-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check numpy==2.3.5
+      - name: Authenticate closure and run three new manufactured owned-entry controls
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          python -B - <<'PY'
+          import ast,hashlib,json,os,pathlib,subprocess,sys
+          root=pathlib.Path("qualification/wsp_renewal_dual_ray_actual_20261129")
+          p=json.loads((root/"DRIVER_PROTOCOL.json").read_text())
+          assert p["status"]=="DRAFT_NOT_EXECUTABLE"
+          paths={str(root)}
+          for group,base in (("local_sources",root),("research_dependencies",root.parent)):
+              for name,spec in p[group].items():
+                  path=base/spec["path"];raw=path.read_bytes()
+                  assert hashlib.sha256(raw).hexdigest()==spec["sha256"],name
+                  if path.suffix==".py":ast.parse(raw,filename=str(path));paths.add(str(path.parent))
+          for name,expected in p["control_dependencies"].items():
+              path=pathlib.Path(name)
+              assert hashlib.sha256(path.read_bytes()).hexdigest()==expected,name
+              paths.add(str(path.parent))
+          assert hashlib.sha256((root/"test_owned_ray.py").read_bytes()).hexdigest()==p["owned_control_sha256"]
+          env=dict(os.environ,PYTHONPATH=os.pathsep.join(sorted(paths)))
+          subprocess.run([sys.executable,"-B","-m","unittest","discover","-s",str(root),"-p","test_owned_ray.py","-v"],check=True,env=env)
+          print("manufactured_owner_wiring_only actual_checkpoints=0 actual_graph_DP=0 entropy=0")
+          PY
+          git diff --check
+          git diff --exit-code
