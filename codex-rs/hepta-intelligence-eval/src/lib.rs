@@ -35,6 +35,7 @@ mod ope;
 mod product_input_codec;
 mod product_input_journal;
 mod product_qualification_use;
+mod product_result_codec_io;
 mod product_runner;
 mod self_evolution_selection;
 mod sequential;
