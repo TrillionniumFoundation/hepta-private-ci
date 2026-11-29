@@ -96,6 +96,12 @@ The upstream [transport GGN study, PR 7326](https://github.com/TrillionniumFound
 
 The population-observability audit at `1efa449caed9a502bc911d81c4d5e59c15ebc2d7`, path `qualification/hcsn_population_observability_20261127/README.md`, exhibits different positive finite populations with equal retained moments and different future first-passage outputs. For specified finite grids, extra readout count is `rank([A;W])-rank(A)`. These are explicit finite-state observability results, not a universal guarantee for continuous populations.
 
+## Exact F32 radius admission discovered after sealing
+
+The native runtime subsequently checked the selected round-2 F32 bytes against the hard radius. The three `full_radius` norm ratios are .2000000000402269, .2000000001143838, and .2000000002402999. All exceed .20, despite the F64 proposals being normalized to the boundary. Exact dyadic integer verification (`25 * squared_delta <= squared_parent`) independently confirms these failures. A strict runtime must reject them before mutation or evaluation. The original candidates and results remain unchanged; this is an additional admission failure, not a retroactive numerical tolerance or rewritten experiment. The three selected `bp_full_function` candidates have ratios approximately .10 and pass exact admission.
+
+`EXACT_ADMISSION_V2.json` binds this diagnosis to the original selected-head archive. A subsequent protocol must check and, when necessary, deterministically move the represented F32 proposal inward before sealing its final bytes. Quality verification and byte admission are separate requirements.
+
 ## Accounting and remaining work
 
 Round 2 fitting took 45.654s and held replay 1.765s on single-threaded CPU. It executed 192 full-training head probes (96 full-direction and 96 nullspace control), plus 1,152 actual BP updates. The later train-only diagnosis adds 96 probes and three explicit gradient evaluations, separately recorded. Primary direct windows were .566, .548, and .585s. Reusable feature caches omit full encoder inference; timing prefixes omit subsequent development selection. No end-to-end or cloud speedup is established.
