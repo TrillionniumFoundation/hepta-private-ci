@@ -17,6 +17,9 @@ mod fixtures;
 use fixtures::assert_capsule_eq;
 use fixtures::qualified_fixture;
 
+#[path = "product_runner_qualification_codec_mutation_tests.rs"]
+mod mutation_tests;
+
 #[path = "product_runner_qualification_codec_wire_tests.rs"]
 mod wire_tests;
 
