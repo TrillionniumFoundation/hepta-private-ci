@@ -39,6 +39,7 @@ CORE = (
     "pft_online_peer.py",
     "pft_binary_peer.py",
     "pft_online_regression.py",
+    "pft_snapshot_benchmark.py",
 )
 
 
@@ -93,6 +94,7 @@ def main():
             ".github/workflows/pft-online-regression.yml",
             prefix + "pft_online_regression/PROTOCOL.md",
             prefix + "pft_online_regression/ADMISSION_GATE.md",
+            prefix + "pft_online_regression/SNAPSHOT_CACHE.md",
             prefix + BASELINE_FIXTURE,
         ]
         if (root / "qualification/__init__.py").exists():

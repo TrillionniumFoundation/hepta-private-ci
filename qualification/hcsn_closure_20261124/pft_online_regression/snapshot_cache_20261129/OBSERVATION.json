@@ -1,0 +1,177 @@
+{
+  "schema": "pft-snapshot-cache-observation-v1",
+  "archive": {
+    "file": "execution-evidence.tar.gz",
+    "git_blob": "ef429bcc050944a9646113b7fb825029998069f6",
+    "sha256": "4dee60f0c8bbf39607d0944a51eaa0e88fb0a90d276d829b06b847f2627291d4",
+    "bytes": 466032,
+    "members": 136,
+    "indexed_member_hashes_verified": 135
+  },
+  "source": {
+    "upstream_parent": "0971d735fae7036c5d931e88f9c5b6da26cf894c",
+    "stage1_published_head": "d6a90127e12d38ed4e41083b2f33d9931431f81d",
+    "stage1_published_tree": "c0559ccc892d9bdf30d3d9d811af8a1db4f48c8c",
+    "stage1_local_tested_head": "f4da9db7e3254041da6bf976151a3d2a2968fd25",
+    "stage1_local_tested_tree_equals_published_tree": true,
+    "stage2_local_tested_preformat_head": "4a4956ace93693be115f5c38c89085892b40d9d0",
+    "stage2_final_source_tree_without_evidence": "779972b167f81f09768354322b41e064cda7c9e0",
+    "final_source_git_blobs": {
+      "qualification/hcsn_closure_20261124/pft_statistics.py": "e209c8a2893f900ac5d37045b66c7382f571772d",
+      "qualification/hcsn_closure_20261124/pft_snapshot_cache_tests.py": "034164a83b6542a3b531b0b59dbb87c9feaa9055",
+      "qualification/hcsn_closure_20261124/pft_online_regression.py": "03a38e4da39641a7b5f95effaa8f043fd1071d16",
+      ".github/workflows/pft-online-regression.yml": "80331f06482388dd1b4b5a4b45fbbc25fb586eb7",
+      "qualification/hcsn_closure_20261124/pft_snapshot_benchmark.py": "7c3e670d6b11c69fa883a3b08c26f0f921c03629",
+      "qualification/hcsn_closure_20261124/pft_online_regression/SNAPSHOT_CACHE.md": "991a4831184bdc0bef848dd9db21e3758c6d4fe3"
+    }
+  },
+  "qualification": {
+    "stage1": {
+      "tests": 37,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "passed": true,
+      "seconds": 7.384040379009093
+    },
+    "stage2_preformat": {
+      "tests": 37,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "passed": true,
+      "seconds": 7.345532002000255
+    },
+    "all_13_python_asts_unchanged_after_formatting": true,
+    "just_fmt_ruff_format_and_ruff_check_passed": true,
+    "stage1_final_composition_revalidated": true,
+    "performance_rerun_after_formatting": false
+  },
+  "profile": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "sqlite": "3.53.1",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "blas_and_omp_threads": 1
+  },
+  "input": {
+    "sha256": "bdb9575e6e4a00a97256b8d6b607bda129c8097266b1d6fa89dac9a5dd761c68",
+    "batch_ids": [
+      "shard-0",
+      "shard-1",
+      "shard-2",
+      "shard-3"
+    ],
+    "row_counts": [
+      16,
+      32,
+      48,
+      96
+    ],
+    "dimension": 41,
+    "outputs": 3,
+    "regenerated_payloads_match_all_four_historical_digests": true,
+    "held_out_members_read": false
+  },
+  "method": {
+    "trials_per_transport_and_order": 5,
+    "unchanged_reads_per_trial": 10,
+    "parent_cached_execution_order_alternated": true,
+    "instrumentation_runs_separate_and_untimed": true,
+    "all_corresponding_candidate_weight_and_direct_aggregate_fingerprints_equal": true
+  },
+  "observed": {
+    "direct": {
+      "runner_main_wall_seconds": 1.600529388000723,
+      "cases": {
+        "reverse": {
+          "cache_paths": {
+            "rebuilt": 4,
+            "strict_prefix_hit": 0,
+            "unchanged_hit": 10
+          },
+          "append_sequence_median_seconds": {
+            "parent": 0.017518594017019495,
+            "cached": 0.019300087995361537,
+            "ratio_parent_over_cached": 0.9076950333713404
+          },
+          "unchanged_read_median_seconds": {
+            "parent": 0.006619824998779222,
+            "cached": 0.0003745264984900132,
+            "ratio_parent_over_cached": 17.675184601005586
+          },
+          "cached_append_overhead_percent": 10.169160702116287
+        },
+        "supplied": {
+          "cache_paths": {
+            "rebuilt": 1,
+            "strict_prefix_hit": 3,
+            "unchanged_hit": 10
+          },
+          "append_sequence_median_seconds": {
+            "parent": 0.01730347801640164,
+            "cached": 0.009669530991232023,
+            "ratio_parent_over_cached": 1.789484726000858
+          },
+          "unchanged_read_median_seconds": {
+            "parent": 0.006811257000663318,
+            "cached": 0.0003633404994616285,
+            "ratio_parent_over_cached": 18.746209164009358
+          },
+          "cached_append_overhead_percent": -44.117991873850706
+        }
+      }
+    },
+    "tcp": {
+      "runner_main_wall_seconds": 2.3162495809956454,
+      "cases": {
+        "reverse": {
+          "cache_paths": {
+            "rebuilt": 4,
+            "strict_prefix_hit": 0,
+            "unchanged_hit": 10
+          },
+          "append_sequence_median_seconds": {
+            "parent": 0.020659529996919446,
+            "cached": 0.02216581199900247,
+            "ratio_parent_over_cached": 0.9320448083674618
+          },
+          "unchanged_read_median_seconds": {
+            "parent": 0.007279454999661539,
+            "cached": 0.0009542675034026615,
+            "ratio_parent_over_cached": 7.628316979992463
+          },
+          "cached_append_overhead_percent": 7.290979041186452
+        },
+        "supplied": {
+          "cache_paths": {
+            "rebuilt": 1,
+            "strict_prefix_hit": 3,
+            "unchanged_hit": 10
+          },
+          "append_sequence_median_seconds": {
+            "parent": 0.020454729004995897,
+            "cached": 0.012388362985802814,
+            "ratio_parent_over_cached": 1.651124448681171
+          },
+          "unchanged_read_median_seconds": {
+            "parent": 0.007442386500770226,
+            "cached": 0.0010346220005885698,
+            "ratio_parent_over_cached": 7.193338723259745
+          },
+          "cached_append_overhead_percent": -39.435213329997865
+        }
+      }
+    }
+  },
+  "scope": {
+    "narrow_timer": "snapshot() or complete loopback snapshot RPC; no admission/startup/imports",
+    "runner_main_timer": "main after output creation; imports and argument parsing excluded",
+    "cold_complete_training_speedup_claimed": false,
+    "model_quality_gain_claimed": false,
+    "live_user_transfer_claimed": false,
+    "independent_operators_claimed": false,
+    "adoption_final_use_or_consensus_credit_authorized": false
+  },
+  "negative_result": "Reverse insertion rebuilt all four snapshots and increased append snapshot time by about 10.17% direct and 7.29% TCP. Ratios below 1 mean cached is slower."
+}
