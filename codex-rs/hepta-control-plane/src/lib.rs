@@ -7,6 +7,7 @@
 
 #![forbid(unsafe_code)]
 
+mod authenticated_context;
 #[path = "embodiment/cart.rs"]
 mod cart;
 #[path = "embodiment/io.rs"]
@@ -24,6 +25,9 @@ mod planner_ndu;
 #[path = "embodiment/timing.rs"]
 mod timing;
 
+pub use authenticated_context::AuthenticatedContextRecordV1;
+pub use authenticated_context::AuthenticatedObservedContextV1;
+pub use authenticated_context::plan_authenticated_observed_context;
 pub use cart::CART_Q24_SCALE;
 pub use cart::CartCommandV1;
 pub use cart::CartControlMode;
