@@ -7,6 +7,7 @@ on:
       - qualification/wsp_renewal_exact_certificate_20261129/**
       - qualification/wsp_renewal_safe_q_20261129/**
       - qualification/wsp_renewal_bank83_20261129/**
+      - qualification/wsp_renewal_safe_q_gain_20261129/**
       - .github/workflows/wsp-renewal-math.yml
   workflow_dispatch:
 
@@ -44,7 +45,7 @@ jobs:
           python -B - <<'PY'
           import ast
           from pathlib import Path
-          for root in ("wsp_renewal_policy_cell_20261129", "wsp_renewal_exact_certificate_20261129", "wsp_renewal_safe_q_20261129", "wsp_renewal_bank83_20261129"):
+          for root in ("wsp_renewal_policy_cell_20261129", "wsp_renewal_exact_certificate_20261129", "wsp_renewal_safe_q_20261129", "wsp_renewal_bank83_20261129", "wsp_renewal_safe_q_gain_20261129"):
               for path in (Path("qualification") / root).glob("*.py"):
                   ast.parse(path.read_text(), filename=str(path))
           PY
@@ -52,18 +53,19 @@ jobs:
           python -B -m unittest discover -s qualification/wsp_renewal_exact_certificate_20261129 -p 'test_*.py' -v
           python -B -m unittest discover -s qualification/wsp_renewal_safe_q_20261129 -p 'test_*.py' -v
           python -B -m unittest discover -s qualification/wsp_renewal_bank83_20261129 -p 'test_*.py' -v
+          python -B -m unittest discover -s qualification/wsp_renewal_safe_q_gain_20261129 -p 'test_*.py' -v
           python -B - <<'PY'
           import hashlib, json, os, platform
           from pathlib import Path
           import numpy
           pins = {}
-          for root in ("wsp_renewal_policy_cell_20261129", "wsp_renewal_exact_certificate_20261129", "wsp_renewal_safe_q_20261129", "wsp_renewal_bank83_20261129"):
+          for root in ("wsp_renewal_policy_cell_20261129", "wsp_renewal_exact_certificate_20261129", "wsp_renewal_safe_q_20261129", "wsp_renewal_bank83_20261129", "wsp_renewal_safe_q_gain_20261129"):
               for path in (Path("qualification") / root).glob("*.py"):
                   pins[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
           result = dict(status="MATHEMATICAL_CONTROLS_PASS", source_sha=os.environ["EXPECTED_SHA"],
               python=platform.python_version(), numpy=numpy.__version__, source_sha256=pins,
               real_checkpoints_evaluated=0, fresh_worlds=0, production_promotions=0,
-              scope="Syntax, analytic geometry, artifact ownership, exact finite-DAG, conservative-Q and bank-decoder mechanism controls only.")
+              scope="Syntax, analytic geometry, artifact ownership, exact finite-DAG, conservative-Q, gate-derived target eligibility and bank-decoder mechanism controls only.")
           Path("CI_RECEIPT.json").write_text(json.dumps(result, sort_keys=True, indent=1) + "\n")
           PY
           git diff --check

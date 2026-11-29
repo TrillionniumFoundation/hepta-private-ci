@@ -1,0 +1,51 @@
+{
+ "schema": "hepta-safe-q147-gain-eligibility-v2",
+ "status_at_creation": "NO_REAL_MODEL_RUN",
+ "original_protocol_sha256": "adca7eed0c7dc63a5d884fc44f8e8431d7dae56eb44d0566d522eb8dae405d10",
+ "prior_executed_driver_commit": "296464611de1ae4062bbd7f9c9b0df3b78030a2d",
+ "prior_actual_result_sha256": "5d17cac92780aae119e3ab8bd556f3da02568a87adadabcea3b7ba44e6ae470b",
+ "source_sha256": {
+  "gain_selector.py": "95f71cdba32d937d8361259c1ee20f2cb849e7ddec06e0348d3b83bd0da18c5b",
+  "run_gain_safe_q.py": "e65e8d66605fd2746d01142aaa9b8a96f09f2eab501283f40782d2ccb2e6fdbe"
+ },
+ "v1_source_sha256": {
+  "safe_q.py": "579f60dcc879fcbf9ca4e80ed825fd70a575677e09928413835ed98b912b6ab0",
+  "run_safe_q.py": "7772d2b92621620e09e736bed465f6d931c29c4fab7edaece2af6dbe32450526",
+  "METHOD_FROZEN.json": "3cf0db3bc4cf7d2e4551259646e44052b8c380be25e179fd26ced8c77021ce9e",
+  "DRIVER_PROTOCOL.json": "908be3f795c3da9bce1543ffd513fb58242b23b8ad36f5175812f286772d51b1"
+ },
+ "exact_certificate_sha256": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458",
+ "fits": [
+  11,
+  23,
+  37,
+  53,
+  71
+ ],
+ "worlds_per_fit": 32,
+ "one_factor_change": "Before original local-norm ranking, admit only positive reachable targets whose exact maximum preserved-path weight times exact old-policy advantage is strictly greater than 32*Fraction.from_float(original mean_improvement_threshold).",
+ "threshold_origin": "The unchanged original mean utility gate, 1e-8 as stored F64. It is not selected from held outcomes or fitted to individual parents.",
+ "ranking": "For eligible feasible targets, original local response norm/||H||, then descending exact path gain bound, then original world/state/action indices. One selected target per parent.",
+ "no_target": "NO_TARGET; no fallback to below-bound targets, new candidates, relaxed margin or extra sweeps.",
+ "unchanged": [
+  "Original Q147 and B49 preservation",
+  "Same exact old-policy planning and maximum positive path",
+  "All-node negative-advantage protection and path/target constraints",
+  "Original local unprotected control",
+  "MARGIN=1e-8 and original half-positive-gap incumbent tie handling",
+  "64 sweeps and maximum2000000 coordinate visits per parent",
+  "MAX_ROWS=200000 and original exact represented F64 ball",
+  "One final QP iterate, no scaling grid, active-set polish or retries",
+  "Original actual serialized argmax, exact-DAG certificate and independent F64 quality gates"
+ ],
+ "resource_limits": {
+  "cpu_seconds_per_parent": 120,
+  "blas_threads": 1,
+  "additional_training_steps": 0
+ },
+ "execution_order": "All three prior frozen studies must finish before this new round. Run all five parents in order in a new create-only attempt, even if earlier parents fail.",
+ "proof_scope": "Sufficient exact mean bound on stored nonnegative weighted DAGs if all actual actions pass the old safety/path certificate. It does not imply the independent F64 gate automatically passes or exclude other successful policies.",
+ "cost": "Record all old work plus reachable positive/filtered/eligible target counts. Count160 planning DPs in addition to certificate DPs if all parents reach planning completion.",
+ "scientific_scope": "Explicit new historical GEN development round after V1; no fresh confirmation, neural BP, external finance claim or production promotion. Numerical convex optimization remains in use.",
+ "data_policy": "Inputs, models, scores, paths and arrays remain private; only code, protocol, aggregate outcomes and source hashes may be public."
+}
