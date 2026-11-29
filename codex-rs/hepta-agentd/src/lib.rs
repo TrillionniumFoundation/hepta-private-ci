@@ -358,6 +358,8 @@ mod neuron_cell_evaluation;
 pub use cell_composed_q24::CellQ24GenerationWorkerV1;
 pub use cell_composed_q24::CellQ24ModelFilesV1;
 pub use cell_composed_q24::LoadedCellQ24ModelV1;
+#[cfg(target_os = "linux")]
+pub use cell_composed_q24::features::CellQ24FeatureWorkerV1;
 pub use cell_q24_backend::CellQ24BackendFilesV1;
 pub use cell_q24_backend::load_cell_q24_backend_v1;
 pub use cell_temporal_q24::CellTemporalQ24GenerationWorkerV1;
