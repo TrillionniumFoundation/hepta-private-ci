@@ -32,20 +32,25 @@ jobs:
           $before = git rev-parse HEAD
           $script = 'tools/windows/delete_access_probe.ps1'
           $sourceHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $script).Hash
-          & $script -OutputDirectory $output
-          if ($LASTEXITCODE -ne 0) { throw 'The native observation process failed.' }
-          if ((git status --porcelain --untracked-files=no) -or ((git rev-parse HEAD) -ne $before)) {
-              throw 'The diagnostic changed tracked source or HEAD.'
+          try {
+              & $script -OutputDirectory $output
+              if ($LASTEXITCODE -ne 0) { throw 'The native observation process failed.' }
+          } finally {
+              if ((git status --porcelain --untracked-files=no) -or ((git rev-parse HEAD) -ne $before)) {
+                  throw 'The diagnostic changed tracked source or HEAD.'
+              }
+              if ((Get-FileHash -Algorithm SHA256 -LiteralPath $script).Hash -ne $sourceHash) {
+                  throw 'The observation author changed.'
+              }
+              $sourceFiles = @{}
+              foreach ($path in @($script, 'codex-rs/windows-sandbox-rs/src/token.rs', 'codex-rs/windows-sandbox-rs/src/acl.rs', 'codex-rs/windows-sandbox-rs/src/token_tests.rs', 'codex-rs/windows-sandbox-rs/src/unified_exec/tests.rs')) {
+                  $sourceFiles[$path] = (Get-FileHash -Algorithm SHA256 -LiteralPath $path).Hash
+              }
+              if (Test-Path -LiteralPath $output) {
+                  @{ head = $before; source_sha256 = $sourceHash; source_files = $sourceFiles; purpose = 'diagnostic only'; powershell = $PSVersionTable.PSVersion.ToString() } |
+                      ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $output 'source.json') -Encoding UTF8
+              }
           }
-          if ((Get-FileHash -Algorithm SHA256 -LiteralPath $script).Hash -ne $sourceHash) {
-              throw 'The observation author changed.'
-          }
-          $sourceFiles = @{}
-          foreach ($path in @($script, 'codex-rs/windows-sandbox-rs/src/token.rs', 'codex-rs/windows-sandbox-rs/src/acl.rs', 'codex-rs/windows-sandbox-rs/src/token_tests.rs', 'codex-rs/windows-sandbox-rs/src/unified_exec/tests.rs')) {
-              $sourceFiles[$path] = (Get-FileHash -Algorithm SHA256 -LiteralPath $path).Hash
-          }
-          @{ head = $before; source_sha256 = $sourceHash; source_files = $sourceFiles; purpose = 'diagnostic only'; powershell = $PSVersionTable.PSVersion.ToString() } |
-              ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $output 'source.json') -Encoding UTF8
 
       - name: Retain full observations and fixture bytes
         if: always()

@@ -19,6 +19,7 @@ using System.Security.AccessControl;
 using System.Security.Principal;
 
 public static class DeleteAccessObservation {
+    public static object Progress;
     [StructLayout(LayoutKind.Sequential)] struct SidAndAttributes {
         public IntPtr Sid;
         public uint Attributes;
@@ -49,6 +50,11 @@ public static class DeleteAccessObservation {
     [DllImport("advapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)] static extern bool ConvertStringSecurityDescriptorToSecurityDescriptor(string value, uint revision, out IntPtr descriptor, out uint size);
     [DllImport("advapi32.dll", SetLastError = true)] static extern bool GetSecurityDescriptorDacl(IntPtr descriptor, out bool present, out IntPtr acl, out bool defaulted);
     [DllImport("advapi32.dll", SetLastError = true)] static extern bool SetTokenInformation(IntPtr token, int kind, ref IntPtr value, uint size);
+    [DllImport("advapi32.dll", EntryPoint = "SetTokenInformation", SetLastError = true)] static extern bool SetTokenIntegrity(IntPtr token, int kind, ref SidAndAttributes value, uint size);
+    [DllImport("advapi32.dll")] static extern uint GetLengthSid(IntPtr sid);
+    [DllImport("advapi32.dll", SetLastError = true)] static extern bool GetSecurityDescriptorSacl(IntPtr descriptor, out bool present, out IntPtr acl, out bool defaulted);
+    [DllImport("advapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)] static extern bool ConvertSecurityDescriptorToStringSecurityDescriptor(IntPtr descriptor, uint revision, uint information, out IntPtr text, out uint length);
+    [DllImport("advapi32.dll", CharSet = CharSet.Unicode)] static extern uint SetNamedSecurityInfo(string path, uint kind, uint information, IntPtr owner, IntPtr group, IntPtr acl, IntPtr sacl);
     [DllImport("advapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)] static extern bool LookupPrivilegeValue(string system, string name, out Luid value);
     [DllImport("advapi32.dll", SetLastError = true)] static extern bool AdjustTokenPrivileges(IntPtr token, bool disableAll, ref Privileges value, uint size, IntPtr previous, IntPtr needed);
     [DllImport("advapi32.dll", CharSet = CharSet.Unicode)] static extern uint GetNamedSecurityInfo(string path, uint kind, uint information, out IntPtr owner, out IntPtr group, out IntPtr acl, out IntPtr sacl, out IntPtr descriptor);
@@ -96,6 +102,61 @@ public static class DeleteAccessObservation {
             }
             return result;
         } finally { Marshal.FreeHGlobal(buffer); }
+    }
+    static Dictionary<string, object> Integrity(IntPtr token) {
+        uint needed;
+        GetTokenInformation(token, 25, IntPtr.Zero, 0, out needed);
+        if (Marshal.GetLastWin32Error() != 122 || needed < Marshal.SizeOf(typeof(SidAndAttributes)) || needed > 65536) throw new Exception("integrity label size");
+        IntPtr buffer = Marshal.AllocHGlobal((int)needed);
+        string sid;
+        uint attributes;
+        try {
+            Require(GetTokenInformation(token, 25, buffer, needed, out needed), "read integrity label");
+            var label = (SidAndAttributes)Marshal.PtrToStructure(buffer, typeof(SidAndAttributes));
+            sid = SidText(label.Sid);
+            attributes = label.Attributes;
+        } finally { Marshal.FreeHGlobal(buffer); }
+        if (!sid.StartsWith("S-1-16-", StringComparison.Ordinal)) throw new Exception("unexpected integrity SID authority");
+        buffer = Marshal.AllocHGlobal(4);
+        try {
+            Require(GetTokenInformation(token, 27, buffer, 4, out needed), "read mandatory policy");
+            if (needed != 4) throw new Exception("mandatory policy size");
+            return new Dictionary<string, object> { { "sid", sid }, { "rid", UInt32.Parse(sid.Substring(7)) },
+                { "attributes", attributes }, { "mandatory_policy", (uint)Marshal.ReadInt32(buffer) } };
+        } finally { Marshal.FreeHGlobal(buffer); }
+    }
+    static void SetLowIntegrity(IntPtr token) {
+        IntPtr sid;
+        Require(ConvertStringSidToSid("S-1-16-4096", out sid), "allocate low integrity SID");
+        try {
+            var label = new SidAndAttributes { Sid = sid, Attributes = 0x20 };
+            Require(SetTokenIntegrity(token, 25, ref label, (uint)Marshal.SizeOf(typeof(SidAndAttributes)) + GetLengthSid(sid)), "set low integrity on isolated observed token");
+        } finally { LocalFree(sid); }
+    }
+    static string IntegrityLabel(string path) {
+        IntPtr owner, group, acl, sacl, descriptor;
+        uint error = GetNamedSecurityInfo(path, 1, 0x10, out owner, out group, out acl, out sacl, out descriptor);
+        if (error != 0) throw new Win32Exception((int)error, "read fixture integrity label");
+        try {
+            IntPtr text;
+            uint length;
+            Require(ConvertSecurityDescriptorToStringSecurityDescriptor(descriptor, 1, 0x10, out text, out length), "format fixture integrity label");
+            try { return Marshal.PtrToStringUni(text); }
+            finally { LocalFree(text); }
+        } finally { LocalFree(descriptor); }
+    }
+    static void SetLowDirectoryLabel(string path) {
+        IntPtr descriptor;
+        uint size;
+        Require(ConvertStringSecurityDescriptorToSecurityDescriptor("S:(ML;OICI;NW;;;LW)", 1, out descriptor, out size), "fixture low label descriptor");
+        try {
+            bool present, defaulted;
+            IntPtr sacl;
+            Require(GetSecurityDescriptorSacl(descriptor, out present, out sacl, out defaulted), "fixture mandatory label SACL");
+            if (!present || sacl == IntPtr.Zero) throw new Exception("fixture label missing");
+            uint error = SetNamedSecurityInfo(path, 1, 0x10, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, sacl);
+            if (error != 0) throw new Win32Exception((int)error, "label isolated fixture directory");
+        } finally { LocalFree(descriptor); }
     }
     static void OriginalDefaultDaclAndTraverse(IntPtr token, string logon) {
         string sddl = "D:(A;;GA;;;" + logon + ")(A;;GA;;;WD)";
@@ -189,6 +250,9 @@ public static class DeleteAccessObservation {
         Require(OpenProcessToken(GetCurrentProcess(), 0x1ab, out baseline), "open original base token");
         var allocated = new List<IntPtr>();
         var observations = new List<object>();
+        var progress = new Dictionary<string, object> { { "scope", "Incomplete native diagnostic; not a production pass" },
+            { "completed", false }, { "current_mode", null }, { "observations", observations } };
+        Progress = progress;
         try {
             string logon = (string)TokenSids(baseline, 2).Single(x => ((uint)x["attributes"] & 0xc0000000) == 0xc0000000)["sid"];
             SidAndAttributes[] caps = new SidAndAttributes[Caps.Length];
@@ -199,14 +263,25 @@ public static class DeleteAccessObservation {
                 caps[index] = new SidAndAttributes { Sid = sid, Attributes = 0 };
             }
             string[] modes = { "unrestricted-baseline", "original-flags-13", "without-lua-flags-9", "full-restriction-flags-5", "full-restriction-flags-1",
-                "original-flags-13-protected-parent-full", "original-flags-13-protected-parent-without-delete-child" };
-            uint[] flags = { 0, 13, 9, 5, 1, 13, 13 };
+                "original-flags-13-protected-parent-full", "original-flags-13-protected-parent-without-delete-child",
+                "low-il-original-acls", "low-il-writable-labels", "low-il-stale-outside-label" };
+            uint[] flags = { 0, 13, 9, 5, 1, 13, 13, 13, 13, 13 };
+            uint originalRestrictedIntegrity = 0;
+            string micScope = "pending original token integrity observation";
             for (int mode = 0; mode < modes.Length; mode++) {
+                progress["current_mode"] = modes[mode];
+                if (mode == 7) {
+                    if (originalRestrictedIntegrity <= 4096) {
+                        micScope = "not run: original restricted token is already low integrity or lower";
+                        break;
+                    }
+                    micScope = "new low-integrity observed tokens; labels change only in fresh fixture roots, never in the original seven modes";
+                }
                 string root = Path.Combine(output, modes[mode]);
                 Directory.CreateDirectory(root);
                 Grant(root, logon, 0x1f01ff);
                 Grant(root, "S-1-1-0", 0x1f01ff);
-                if (mode >= 5) SetProtectedParent(root, logon, mode == 5);
+                if (mode == 5 || mode == 6) SetProtectedParent(root, logon, mode == 5);
                 string[] paths = { Path.Combine(root, "workspace"), Path.Combine(root, "temp"), Path.Combine(root, "outside") };
                 for (int index = 0; index < paths.Length; index++) {
                     Directory.CreateDirectory(paths[index]);
@@ -214,12 +289,39 @@ public static class DeleteAccessObservation {
                     foreach (string name in new[] { "read.txt", "write.txt", "delete.txt" }) File.WriteAllText(Path.Combine(paths[index], name), "original");
                     Directory.CreateDirectory(Path.Combine(paths[index], "delete-dir"));
                 }
+                var labelChanges = new List<Dictionary<string, object>>();
+                if (mode >= 8) {
+                    for (int index = 0; index < paths.Length; index++) {
+                        string path = paths[index];
+                        string[] entries = { path, Path.Combine(path, "read.txt"), Path.Combine(path, "write.txt"), Path.Combine(path, "delete.txt"), Path.Combine(path, "delete-dir") };
+                        var before = entries.Select(p => new Dictionary<string, object> {
+                            { "path", p }, { "label", IntegrityLabel(p) },
+                            { "dacl", Directory.Exists(p) ? Directory.GetAccessControl(p).GetSecurityDescriptorSddlForm(AccessControlSections.Access) : File.GetAccessControl(p).GetSecurityDescriptorSddlForm(AccessControlSections.Access) } }).ToList();
+                        bool change = index < 2 || mode == 9;
+                        if (change) SetLowDirectoryLabel(path);
+                        foreach (var entry in before) {
+                            string name = (string)entry["path"];
+                            string actualDacl = Directory.Exists(name) ? Directory.GetAccessControl(name).GetSecurityDescriptorSddlForm(AccessControlSections.Access) : File.GetAccessControl(name).GetSecurityDescriptorSddlForm(AccessControlSections.Access);
+                            if (actualDacl != (string)entry["dacl"]) throw new Exception("a label observation changed an original fixture DACL");
+                            string after = IntegrityLabel(name);
+                            if (!change && after != (string)entry["label"]) throw new Exception("unselected outside fixture label changed");
+                            entry.Add("label_after", after);
+                            entry.Add("root_selected_for_low_label", change);
+                        }
+                        labelChanges.AddRange(before);
+                    }
+                }
                 IntPtr token = baseline;
                 try {
                     if (mode != 0) {
                         Require(CreateRestrictedToken(baseline, flags[mode], 0, IntPtr.Zero, 0, IntPtr.Zero, (uint)caps.Length, caps, out token), "create observed restricted token");
                         OriginalDefaultDaclAndTraverse(token, logon);
                     }
+                    var originalIntegrity = Integrity(token);
+                    if (mode == 1) originalRestrictedIntegrity = (uint)originalIntegrity["rid"];
+                    if (mode >= 7) SetLowIntegrity(token);
+                    var observedIntegrity = Integrity(token);
+                    if (mode >= 7 && (uint)observedIntegrity["rid"] != 4096) throw new Exception("observed low-integrity token differs");
                     var roots = new List<Dictionary<string, object>>();
                     foreach (string path in paths) {
                         var fileChecks = new Dictionary<string, object>();
@@ -262,6 +364,9 @@ public static class DeleteAccessObservation {
                     }
                     foreach (var item in roots) {
                         string path = (string)item["path"];
+                        item.Add("directory_integrity_label", IntegrityLabel(path));
+                        item.Add("read_file_integrity_label", IntegrityLabel(Path.Combine(path, "read.txt")));
+                        item.Add("created_file_integrity_label", File.Exists(Path.Combine(path, "created.txt")) ? IntegrityLabel(Path.Combine(path, "created.txt")) : null);
                         item.Add("retained_after", new Dictionary<string, object> {
                             { "read", File.ReadAllText(Path.Combine(path, "read.txt")) },
                             { "write", File.ReadAllText(Path.Combine(path, "write.txt")) },
@@ -269,14 +374,18 @@ public static class DeleteAccessObservation {
                             { "delete_file_exists", File.Exists(Path.Combine(path, "delete.txt")) },
                             { "delete_directory_exists", Directory.Exists(Path.Combine(path, "delete-dir")) } });
                     }
-                    observations.Add(new Dictionary<string, object> { { "mode", modes[mode] }, { "flags", flags[mode] }, { "restricted_sids", restrictedSids }, { "roots", roots } });
+                    observations.Add(new Dictionary<string, object> { { "mode", modes[mode] }, { "flags", flags[mode] }, { "restricted_sids", restrictedSids },
+                        { "original_integrity", originalIntegrity }, { "observed_integrity", observedIntegrity }, { "label_observations", labelChanges }, { "roots", roots } });
                 } finally { if (mode != 0 && token != IntPtr.Zero) CloseHandle(token); }
             }
-            return new Dictionary<string, object> { { "scope", "Windows API diagnostics only; no production or full test qualification" },
+            var result = new Dictionary<string, object> { { "scope", "Windows API diagnostics only; no production or full test qualification" }, { "completed", true },
                 { "os", Environment.OSVersion.VersionString }, { "process_bits", IntPtr.Size * 8 },
                 { "flags_source", "codex-rs/windows-sandbox-rs/src/token.rs" },
-                { "source_behavior", "The original five modes preserve the capability-only restricting SID set, equivalent default-DACL grants, traverse privilege and write ACE mask, varying only CreateRestrictedToken flags. The final pair keeps original flags 13 and differs only in ordinary parent ACE FILE_DELETE_CHILD under a protected fixture DACL." },
+                { "mic_scope", micScope },
+                { "source_behavior", "The original five flag modes and the protected parent DELETE_CHILD pair are preserved. Three additional MIC modes run only when the measured original restricted token exceeds low integrity: unchanged labels, current writable-root labels, and a stale low outside label. Every label update is confined to fresh owned fixtures and its original DACL is checked unchanged." },
                 { "observations", observations } };
+            Progress = result;
+            return result;
         } finally {
             foreach (IntPtr sid in allocated) LocalFree(sid);
             CloseHandle(baseline);
@@ -285,6 +394,12 @@ public static class DeleteAccessObservation {
 }
 '@
 
-$result = [DeleteAccessObservation]::Run($OutputDirectory)
-$result | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath (Join-Path $OutputDirectory 'observations.json') -Encoding UTF8
-Write-Output 'Recorded all seven modes; these observations are not a production pass.'
+try {
+    $result = [DeleteAccessObservation]::Run($OutputDirectory)
+} finally {
+    if ($null -ne [DeleteAccessObservation]::Progress) {
+        [DeleteAccessObservation]::Progress | ConvertTo-Json -Depth 30 |
+            Set-Content -LiteralPath (Join-Path $OutputDirectory 'observations.json') -Encoding UTF8
+    }
+}
+Write-Output 'Recorded the original seven modes and eligible isolated MIC observations; these are not a production pass.'
