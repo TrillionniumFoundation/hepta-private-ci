@@ -1,0 +1,33 @@
+name: Native parity owned adapter controls
+on:
+  push:
+    branches: [research/wsp-renewal-native-owned-20261129]
+permissions:
+  contents: read
+jobs:
+  owner-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Parse exact adapter sources and run five qualification controls
+        env:
+          PYTHONDONTWRITEBYTECODE: 1
+          PYTHONPATH: qualification/wsp_renewal_native_owned_20261129
+        run: |
+          python -B - <<'PY'
+          import ast,hashlib,json,pathlib
+          root=pathlib.Path("qualification/wsp_renewal_native_owned_20261129")
+          protocol=json.loads((root/"OWNER_PROTOCOL.json").read_text())
+          for name,digest in protocol["local_sources"].items():
+              raw=(root/name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==digest
+              ast.parse(raw)
+          print("SOURCE_PARSE_PASS models=0 native_processes=0")
+          PY
+          python -B -m unittest discover -s qualification/wsp_renewal_native_owned_20261129 -p test_owned_native.py -v
