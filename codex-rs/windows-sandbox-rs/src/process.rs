@@ -234,6 +234,12 @@ impl PipeSpawnHandles {
     pub fn job(&self) -> Arc<JobObject> {
         Arc::clone(&self.job)
     }
+
+    /// Report access-check observations for the token used for this launch.
+    #[doc(hidden)]
+    pub fn loader_access_summary(&self, launch_token: HANDLE) -> String {
+        self.desktop.loader_access_summary(launch_token)
+    }
 }
 
 /// Spawns a process with anonymous pipes and returns the relevant handles.

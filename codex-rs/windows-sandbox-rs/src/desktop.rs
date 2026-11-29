@@ -16,8 +16,10 @@ use windows_sys::Win32::Foundation::GetLastError;
 use windows_sys::Win32::Foundation::HANDLE;
 use windows_sys::Win32::Foundation::HLOCAL;
 use windows_sys::Win32::Foundation::LocalFree;
+use windows_sys::Win32::Security::AccessCheck;
 use windows_sys::Win32::Security::Authorization::EXPLICIT_ACCESS_W;
 use windows_sys::Win32::Security::Authorization::GRANT_ACCESS;
+use windows_sys::Win32::Security::Authorization::GetSecurityInfo;
 use windows_sys::Win32::Security::Authorization::SE_WINDOW_OBJECT;
 use windows_sys::Win32::Security::Authorization::SetEntriesInAclW;
 use windows_sys::Win32::Security::Authorization::SetSecurityInfo;
@@ -26,9 +28,15 @@ use windows_sys::Win32::Security::Authorization::TRUSTEE_IS_UNKNOWN;
 use windows_sys::Win32::Security::Authorization::TRUSTEE_W;
 use windows_sys::Win32::Security::CopySid;
 use windows_sys::Win32::Security::DACL_SECURITY_INFORMATION;
+use windows_sys::Win32::Security::DuplicateToken;
 use windows_sys::Win32::Security::EqualSid;
+use windows_sys::Win32::Security::GENERIC_MAPPING;
+use windows_sys::Win32::Security::GROUP_SECURITY_INFORMATION;
 use windows_sys::Win32::Security::GetLengthSid;
 use windows_sys::Win32::Security::GetTokenInformation;
+use windows_sys::Win32::Security::OWNER_SECURITY_INFORMATION;
+use windows_sys::Win32::Security::PRIVILEGE_SET;
+use windows_sys::Win32::Security::SecurityImpersonation;
 use windows_sys::Win32::Security::TOKEN_GROUPS;
 use windows_sys::Win32::Security::TokenRestrictedSids;
 use windows_sys::Win32::System::StationsAndDesktops::CloseDesktop;
@@ -49,6 +57,10 @@ use windows_sys::Win32::System::StationsAndDesktops::DESKTOP_WRITEOBJECTS;
 use windows_sys::Win32::System::StationsAndDesktops::GetProcessWindowStation;
 use windows_sys::Win32::System::StationsAndDesktops::GetUserObjectInformationW;
 use windows_sys::Win32::System::StationsAndDesktops::UOI_NAME;
+use windows_sys::Win32::System::SystemServices::MAXIMUM_ALLOWED;
+use windows_sys::Win32::UI::WindowsAndMessaging::WINSTA_ACCESSGLOBALATOMS;
+use windows_sys::Win32::UI::WindowsAndMessaging::WINSTA_ENUMDESKTOPS;
+use windows_sys::Win32::UI::WindowsAndMessaging::WINSTA_READATTRIBUTES;
 
 const DESKTOP_ALL_ACCESS: u32 = DESKTOP_READOBJECTS
     | DESKTOP_CREATEWINDOW
@@ -97,6 +109,81 @@ impl LaunchDesktop {
 
     pub fn startup_info_desktop(&self) -> *mut u16 {
         self.startup_name.as_ptr() as *mut u16
+    }
+
+    /// Diagnose a failed loader without modifying the token or either ACL.
+    pub(crate) fn loader_access_summary(&self, token: HANDLE) -> String {
+        let Some(desktop) = &self._private_desktop else {
+            return "private desktop was not requested".to_string();
+        };
+        let mut impersonation_token = 0;
+        // SAFETY: the caller retains the private launch token; this only creates
+        // a duplicate for AccessCheck and does not impersonate on this thread.
+        if unsafe { DuplicateToken(token, SecurityImpersonation, &mut impersonation_token) } == 0 {
+            return format!("launch token duplicate: win32={}", unsafe {
+                GetLastError()
+            });
+        }
+        let station = unsafe { GetProcessWindowStation() };
+        let station = window_object_access(station, impersonation_token).map(|mask| {
+            mask & (WINSTA_ENUMDESKTOPS | WINSTA_READATTRIBUTES | WINSTA_ACCESSGLOBALATOMS) as u32
+        });
+        let desktop = window_object_access(desktop.handle, impersonation_token)
+            .map(|mask| mask & (DESKTOP_READOBJECTS | DESKTOP_CREATEWINDOW | DESKTOP_WRITEOBJECTS));
+        unsafe { CloseHandle(impersonation_token) };
+        format!("launch token access masks: station={station:?}; private desktop={desktop:?}")
+    }
+}
+
+fn window_object_access(object: HANDLE, impersonation_token: HANDLE) -> Result<u32, u32> {
+    let mut descriptor = ptr::null_mut();
+    // SAFETY: the supplied handles outlive these queries. GetSecurityInfo
+    // allocates the returned descriptor; the access check borrows it.
+    unsafe {
+        let error = GetSecurityInfo(
+            object,
+            SE_WINDOW_OBJECT,
+            OWNER_SECURITY_INFORMATION | GROUP_SECURITY_INFORMATION | DACL_SECURITY_INFORMATION,
+            ptr::null_mut(),
+            ptr::null_mut(),
+            ptr::null_mut(),
+            ptr::null_mut(),
+            &mut descriptor,
+        );
+        if error != ERROR_SUCCESS {
+            return Err(error);
+        }
+        // The maximum-access query returns object-specific bits. Window-object
+        // security descriptors already map generic ACEs when their ACL is set.
+        let mapping = GENERIC_MAPPING {
+            GenericRead: 0,
+            GenericWrite: 0,
+            GenericExecute: 0,
+            GenericAll: 0,
+        };
+        let mut privileges: PRIVILEGE_SET = std::mem::zeroed();
+        let mut privilege_bytes = size_of::<PRIVILEGE_SET>() as u32;
+        let mut granted = 0;
+        let mut allowed = 0;
+        let checked = AccessCheck(
+            descriptor,
+            impersonation_token,
+            MAXIMUM_ALLOWED,
+            &mapping,
+            &mut privileges,
+            &mut privilege_bytes,
+            &mut granted,
+            &mut allowed,
+        );
+        let result = if checked == 0 {
+            Err(GetLastError())
+        } else if allowed == 0 {
+            Ok(0)
+        } else {
+            Ok(granted)
+        };
+        LocalFree(descriptor as HLOCAL);
+        result
     }
 }
 

@@ -58,6 +58,7 @@ use windows_sys::Win32::Foundation::ERROR_FILE_NOT_FOUND;
 use windows_sys::Win32::Foundation::GetLastError;
 use windows_sys::Win32::Foundation::HANDLE;
 use windows_sys::Win32::Foundation::INVALID_HANDLE_VALUE;
+use windows_sys::Win32::Foundation::STATUS_DLL_INIT_FAILED;
 use windows_sys::Win32::Storage::FileSystem::CreateFileW;
 use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_READ;
 use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_WRITE;
@@ -86,7 +87,8 @@ struct IpcSpawnedProcess {
     stdin_handle: Option<HANDLE>,
     conpty_owner: Option<codex_windows_sandbox::ConptyInstance>,
     hpc_handle: Option<HANDLE>,
-    _pipe_handles: Option<PipeSpawnHandles>,
+    pipe_handles: Option<PipeSpawnHandles>,
+    loader_diagnostic_token: Option<OwnedWinHandle>,
 }
 
 /// Small RAII wrapper for raw Win32 handles.
@@ -292,6 +294,9 @@ fn spawn_ipc_process(req: &SpawnRequest) -> Result<IpcSpawnedProcess> {
     }
 
     let effective_cwd = effective_cwd(&req.cwd, Some(log_dir.as_path()));
+    let console_mode = ConsoleMode::for_piped_command(&req.command);
+    let diagnose_loader =
+        !req.tty && req.use_private_desktop && matches!(console_mode, ConsoleMode::Detached);
 
     let mut conpty_owner = None;
     let mut hpc_handle: Option<HANDLE> = None;
@@ -340,7 +345,7 @@ fn spawn_ipc_process(req: &SpawnRequest) -> Result<IpcSpawnedProcess> {
             &req.env,
             stdin_mode,
             StderrMode::Separate,
-            ConsoleMode::for_piped_command(&req.command),
+            console_mode,
             req.use_private_desktop,
             Some(log_dir.as_path()),
         )?;
@@ -363,7 +368,8 @@ fn spawn_ipc_process(req: &SpawnRequest) -> Result<IpcSpawnedProcess> {
         stdin_handle,
         conpty_owner,
         hpc_handle,
-        _pipe_handles: pipe_handles,
+        pipe_handles,
+        loader_diagnostic_token: diagnose_loader.then_some(h_token),
     })
 }
 
@@ -694,6 +700,30 @@ pub fn main() -> Result<()> {
             && thread.join().is_err()
         {
             log_note("runner stderr reader thread panicked", log_dir);
+        }
+    }
+
+    if exit_code == STATUS_DLL_INIT_FAILED
+        && let Some(pipes) = ipc_spawn.pipe_handles.as_ref()
+        && let Some(launch_token) = ipc_spawn.loader_diagnostic_token.as_ref()
+    {
+        let summary = pipes.loader_access_summary(launch_token.raw());
+        let diagnostic = FramedMessage {
+            version: IPC_PROTOCOL_VERSION,
+            message: Message::Output {
+                payload: OutputPayload {
+                    data_b64: encode_bytes(format!("{summary}\n").as_bytes()),
+                    stream: OutputStream::Stderr,
+                },
+            },
+        };
+        if let Ok(mut guard) = pipe_write.lock()
+            && let Err(err) = write_frame(&mut *guard, &diagnostic)
+        {
+            log_note(
+                &format!("runner loader diagnostic write failed: {err}"),
+                log_dir,
+            );
         }
     }
 
