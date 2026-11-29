@@ -1,0 +1,67 @@
+{
+ "source_commit": "75f4d5efbe8ed430cfdc04986f9c1b5fa892d6ae",
+ "source_sha256": "274f09038c2d4a3e7a2a51ed747e92b3eb028e8a184f8edaa10f2c377c6601ad",
+ "protocol_sha256": "18ed80bfafaef817dcc4eec286d04d7bbe3bbae85a347bdedcbc29c11d1e6fc6",
+ "independent_review": "neuron_audit reviewed original actual APIs, source/cache/head/action bindings and exact reward/fee/PDI decomposition before this one execution; no blocking issue.",
+ "artifact_pins": {
+  "11_iid/EXACT_NODE_DECOMPOSITION.json": {
+   "bytes": 388534,
+   "sha256": "fe075fcb2a4dcaa7c76cd3d6e762dcb7055edba470bf06af12b4698098e1aa03"
+  },
+  "11_iid/RESULT.json": {
+   "bytes": 10588,
+   "sha256": "00c49d9bfd3dd0cddc8ef356aa8f93312e1d9c7d7004b2b009ae6b0f31bb4503"
+  },
+  "23_ood/EXACT_NODE_DECOMPOSITION.json": {
+   "bytes": 327321,
+   "sha256": "436f77d811d0e964a4aa539ae13ae827112fdbcfa7691abab9a8a01481bf5c70"
+  },
+  "23_ood/RESULT.json": {
+   "bytes": 11151,
+   "sha256": "85487524e08535bb867aae646d9f91a810f973a452c9b7de3307e203e669f2cc"
+  },
+  "PROTOCOL_COPY.json": {
+   "bytes": 2367,
+   "sha256": "1e72b3012e83e79537d739f4f50ce77fee63729c424654ebf62830a762b50f3d"
+  },
+  "RESULT.json": {
+   "bytes": 23886,
+   "sha256": "4eb3639371de1c67bf98059bbf7c085d3f587fdd44e8dc915b888a1649e16267"
+  }
+ },
+ "owner_file_pins": {
+  "RUNNER_RESULT.json": {
+   "bytes": 1214,
+   "sha256": "721a26099c0199329fa45acb01bc01a307858851232f4a0d66d66fc26f9cc5d3"
+  },
+  "RUNNER_FAILURE.json": {
+   "bytes": 677,
+   "sha256": "5228806d84e7fb328941bdeaa00cc34c610933f2f7e1c90d2c2cecd37f78a731"
+  },
+  "driver.stdout": {
+   "bytes": 376,
+   "sha256": "849ddc6e2887996c3c47a8777a5a098b8cffa277f4b43ba978071522ac65a9c6"
+  },
+  "driver.stderr": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ },
+ "outer_failure": {
+  "phase": "fixed_two_case_diagnostic",
+  "error": "TypeError: dict() got multiple values for keyword argument 'status'",
+  "after_child_exit_and_durable_receipt": true,
+  "no_retry": true
+ },
+ "complete_node_arrays_remain_private": true,
+ "raw_graph_states_and_six_score_vectors_remain_private": true,
+ "readback": "Original RESULT and owner evidence were read in full through bounded file tools and original RESULT SHA verified.",
+ "accounting": "Four reverse policy passes each produce reward and expense; net value is their nodewise subtraction. value_channels=12 counts three value outputs per pass, not twelve DPs. Five completed head calls/rows agree with original WORK calls recorded at entry. This cost is additional to the original confirmation.",
+ "numerical_capsule_equal_to_original_confirmation": true,
+ "claim_limits": [
+  "Two opened negative confirmation cases fixed before this diagnosis; not fresh evidence or a repaired model.",
+  "Finite DAG rewards/fees use exact rationals of stored binary64 numbers without renormalization.",
+  "Terminal scores/Belief unchanged does not prove the entire model's Belief module is correct.",
+  "The illegal REPAIR score was excluded by the actual mask."
+ ]
+}

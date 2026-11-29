@@ -1,0 +1,191 @@
+{
+ "schema": "hepta-fixed-confirmation-harm-public-aggregate-v1",
+ "source_commit": "75f4d5efbe8ed430cfdc04986f9c1b5fa892d6ae",
+ "source_sha256": "274f09038c2d4a3e7a2a51ed747e92b3eb028e8a184f8edaa10f2c377c6601ad",
+ "protocol_sha256": "18ed80bfafaef817dcc4eec286d04d7bbe3bbae85a347bdedcbc29c11d1e6fc6",
+ "original_diagnostic_result": {
+  "bytes": 23886,
+  "sha256": "4eb3639371de1c67bf98059bbf7c085d3f587fdd44e8dc915b888a1649e16267"
+ },
+ "original_confirmation_result_sha256": "b59aacd317d75d33da0fa35a38a40412671d881a848b5805b81f6079efb38b92",
+ "status": "TWO_CASES_COMPLETE",
+ "cases": [
+  {
+   "fit": 11,
+   "domain": "iid",
+   "index": 2,
+   "fingerprint": "a975b44be502c28b87ac7294105b98dabad369b0914c1080697c3084bd4f4823",
+   "graph_sha256": "622d2b86618bcadd41ba1234a98a03eba0c10c3a80ac772adf78664b83f17c56",
+   "features_sha256": "c17b6c5980ea1696d60f4eb5ae49075e482af756968111d41a987059fda7824e",
+   "bound_actions_occupancies_sha256": "755ee29393446054037f28fa9ae256668c55d01e5076fbe47f663bb54708e5e6",
+   "state_count": 622,
+   "edge_count": 692,
+   "node": 609,
+   "tick": 4,
+   "old_action": "READ",
+   "edited_action": "WAIT",
+   "repair_legal": false,
+   "old_occupied_flip_count": 1,
+   "old_initial": 0.11481006358664547,
+   "new_initial": 0.05176782555948094,
+   "exact_stored_delta_as_float": -0.06304223802716453,
+   "original_f64_delta": -0.06304223802716452,
+   "old_reward": 0.2082607463538521,
+   "new_reward": 0.13164885739302287,
+   "reward_delta": -0.07661188896082924,
+   "old_expense": 0.09345068276720665,
+   "new_expense": 0.07988103183354195,
+   "expense_delta": -0.013569650933664705,
+   "old_policy_Q_at_incumbent_action": 0.227430848995284,
+   "old_policy_Q_at_edited_action": 0.08805606698649053,
+   "old_policy_advantage_of_edited_action": -0.13937478200879347,
+   "old_and_new_occupancy_at_flip": 0.45232169778882275,
+   "score_margins": {
+    "KEEP": {
+     "head_sha256": "0036c9bc8333f74387c598dac56559490d8bd7c7756cef293713827572f0a6ee",
+     "winner": "READ",
+     "winner_margin": 0.00036950149893241746,
+     "parent_winner_minus_edited_winner": 0.00036950149893241746,
+     "saved_action_replayed": true
+    },
+    "Q147_ACTIVE_SET": {
+     "head_sha256": "1b0f95014fbcf983cce4ef1be7c6c35262ce91e89697b83de7c22c9f849397a1",
+     "winner": "WAIT",
+     "winner_margin": 0.0001516689614996236,
+     "parent_winner_minus_edited_winner": -0.0001516689614996236,
+     "saved_action_replayed": true
+    },
+    "Q147_STRICT_V2": {
+     "head_sha256": "96acf2e3f50d4bb82ab6b881df21c8f85bafe5b41e9f6d05de47eeae201c13b7",
+     "winner": "WAIT",
+     "winner_margin": 0.00015055765594892967,
+     "parent_winner_minus_edited_winner": -0.00015055765594892967,
+     "saved_action_replayed": true
+    }
+   },
+   "belief_row_byte_identity_checked": true,
+   "negative_reached_nodes": 1,
+   "newly_reached_nodes": 2,
+   "newly_reached_negative_nodes": 0,
+   "total_negative_contribution": -0.06304223802716453,
+   "total_newly_reached_negative_contribution": 0,
+   "complete_loss_explained_by_first_flip": true,
+   "exact_PDI_residual": {
+    "as_float": 0,
+    "denominator": "1",
+    "numerator": "0"
+   },
+   "complete_node_decomposition": {
+    "bytes": 388534,
+    "sha256": "fe075fcb2a4dcaa7c76cd3d6e762dcb7055edba470bf06af12b4698098e1aa03"
+   }
+  },
+  {
+   "fit": 23,
+   "domain": "ood",
+   "index": 3,
+   "fingerprint": "eca6c2984ab17067897bdfe766d45e42c0ae2dcd6f1ab63b0c0e4a3283952f52",
+   "graph_sha256": "286f88ff34f39f2ce08349b5199b1a7002fd67f1f53bdc9297bd583645ec1dd3",
+   "features_sha256": "47134e286caefdb7e99a4353f41a6589e5a5eeb33b130853379538bed3beea19",
+   "bound_actions_occupancies_sha256": "93ddda5f260f0eb06cfe20d48b071fa3093b87d577fadd0833c1de12fcbcb9b2",
+   "state_count": 516,
+   "edge_count": 590,
+   "node": 421,
+   "tick": 2,
+   "old_action": "WAIT",
+   "edited_action": "READ",
+   "repair_legal": false,
+   "old_occupied_flip_count": 1,
+   "old_initial": 0.28063647670637715,
+   "new_initial": 0.15577538633155374,
+   "exact_stored_delta_as_float": -0.12486109037482342,
+   "original_f64_delta": -0.12486109037482326,
+   "old_reward": 0.6190364767063833,
+   "new_reward": 0.5687035134614244,
+   "reward_delta": -0.05033296324495879,
+   "old_expense": 0.33840000000000614,
+   "new_expense": 0.41292812712987076,
+   "expense_delta": 0.07452812712986462,
+   "old_policy_Q_at_incumbent_action": 0.37063647670637717,
+   "old_policy_Q_at_edited_action": 0.24577538633155374,
+   "old_policy_advantage_of_edited_action": -0.12486109037482342,
+   "old_and_new_occupancy_at_flip": 1,
+   "score_margins": {
+    "KEEP": {
+     "head_sha256": "23270de60ff91315d33ef971432f8507b7ebc2e0beaf7e5ebcd74a98801088c6",
+     "winner": "WAIT",
+     "winner_margin": 0.0006120072284258038,
+     "parent_winner_minus_edited_winner": 0.0006120072284258038,
+     "saved_action_replayed": true
+    },
+    "Q147_ACTIVE_SET": {
+     "head_sha256": "9d02e3ce742f016d3fcceba08c32a15700c86a5a1cf6a7aff81f8928999e72b7",
+     "winner": "READ",
+     "winner_margin": 0.0001367414244288767,
+     "parent_winner_minus_edited_winner": -0.0001367414244288767,
+     "saved_action_replayed": true
+    }
+   },
+   "belief_row_byte_identity_checked": true,
+   "negative_reached_nodes": 1,
+   "newly_reached_nodes": 24,
+   "newly_reached_negative_nodes": 0,
+   "total_negative_contribution": -0.12486109037482342,
+   "total_newly_reached_negative_contribution": 0,
+   "complete_loss_explained_by_first_flip": true,
+   "exact_PDI_residual": {
+    "as_float": 0,
+    "denominator": "1",
+    "numerator": "0"
+   },
+   "complete_node_decomposition": {
+    "bytes": 327321,
+    "sha256": "436f77d811d0e964a4aa539ae13ae827112fdbcfa7691abab9a8a01481bf5c70"
+   }
+  }
+ ],
+ "work": {
+  "direct_payoff_checks": 4,
+  "exact_node_q_calls": 3424,
+  "graph_validations": 2,
+  "graphs": 2,
+  "occupancy_passes": 4,
+  "policy_DP_passes": 4,
+  "score_calls": 5,
+  "score_rows": 5,
+  "selected_advantage_passes": 2,
+  "value_channels": 12
+ },
+ "original_work": {
+  "complete_policy_DPs": 0,
+  "hidden_forward_calls": 0,
+  "hidden_forward_rows": 0,
+  "own_graphs": 0,
+  "own_optimal_DPs": 0,
+  "readout_forward_calls": 5,
+  "readout_forward_rows": 5,
+  "semantic_complete_rows": 0,
+  "semantic_physical_calls": 0
+ },
+ "diagnostic_cpu_seconds": 0.173972897,
+ "process_cpu_seconds": 0.217056909,
+ "external_child_cpu_seconds": 0.243534,
+ "external_child_user_cpu_seconds": 0.175345,
+ "external_child_system_cpu_seconds": 0.068189,
+ "external_child_wall_seconds": 0.47661625199907576,
+ "external_child_maxrss_kib": 54680,
+ "inner_exit_code": 0,
+ "outer_exit_code": 1,
+ "outer_failure_after_durable_result": "TypeError in final console event: duplicate status keyword. Both RUNNER_RESULT and RUNNER_FAILURE retained; no diagnostic retry.",
+ "owner_cpu_seconds_before_final_print": 0.006572506999999998,
+ "owner_cpu_seconds_at_failure": 0.007752969999999998,
+ "scope": "Post-hoc mechanism attribution on exactly two already-opened confirmation cases; no new statistical confirmation.",
+ "interpretation": "Both losses are fully explained by one old-positive-occupancy Q-ranking flip per graph. Newly reached states add no negative-advantage contribution. Belief weights and terminal scores were unchanged. This establishes these two mechanisms only, not a universal representation/transfer diagnosis.",
+ "new_candidates": 0,
+ "new_entropy": 0,
+ "new_worlds": 0,
+ "gradients": 0,
+ "hidden_forwards": 0,
+ "original_confirmation_modified": false,
+ "production_promotions": 0
+}
