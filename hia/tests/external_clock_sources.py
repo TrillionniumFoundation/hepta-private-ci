@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 
 from datetime_calendar_oracle.custody import require
+from external_clock_platform_sources import PATHS as PLATFORM_PATHS, history as platform_history, project as platform_project
 
 ROOT = Path(__file__).resolve().parents[2]
 REFERENCE = "756f7a31ad4373809a00da65a91ba1ca4571f6cb"
@@ -66,7 +67,7 @@ def inverse(path, text):
     return replace_once(text, NATIVE_RESPONSE + DEFAULT_RESPONSE, ORIGINAL_RESPONSE)
 
 
-def source_custody(original_repo):
+def source_custody(original_repo, platform_report=None):
     scopes = ['codex-rs/app-server/src', 'codex-rs/app-server/tests']
     raw = subprocess.check_output(['git', '-C', str(original_repo), 'ls-tree', '-rz', REFERENCE, '--', *scopes])
     entries = {}
@@ -85,7 +86,9 @@ def source_custody(original_repo):
         source = ROOT / path
         require(source.is_file() and not source.is_symlink() and source.stat().st_mode & 0o111 == 0,
                 'original app-server source is not a regular non-executable file: ' + path)
-        data = source.read_bytes()
+        data, platform = platform_project(path, source.read_bytes())
+        if platform is not None and platform_report is not None:
+            platform_report.append(platform)
         original = inverse(path, data.decode()).encode()
         require(hashlib.sha1(f'blob {len(original)}\0'.encode() + original).hexdigest() == blob,
                 'complete original app-server projection differs: ' + path)
@@ -159,6 +162,11 @@ def source_controls(original_repo):
                 ('new_unlisted_source', 'codex-rs/app-server/src/external_clock_unlisted.rs', b'// unlisted\n'),
                 ('protocol_scalar_changed', PROTOCOL, (root / PROTOCOL).read_bytes().replace(b'current_time_at: i64', b'current_time_at: u64', 1)),
             ]
+            for relative in sorted(PLATFORM_PATHS):
+                after = (root / relative).read_bytes()
+                before = platform_history()['files'][relative]['before_text'].encode()
+                changes.extend([('platform_byte_drift_' + Path(relative).name, relative, after + b'\n'),
+                                ('platform_historical_input_' + Path(relative).name, relative, before)])
             for name, relative, changed in changes:
                 path = root / relative
                 old = path.read_bytes() if path.exists() else None
