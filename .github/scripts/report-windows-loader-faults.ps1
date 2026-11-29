@@ -98,5 +98,18 @@ foreach ($target in $targets) {
         $name = Split-Path -Leaf $target
         $dependencies = ($imports | Sort-Object -Unique | Select-Object -First 50) -join ','
         Write-Output "application=$name static-dependencies=$dependencies"
+        if ($imports -contains 'bcrypt.dll') {
+            # Expected Win32 exports only; ignore all other symbols and raw dumpbin output.
+            $cryptoImports = @(
+                (& $dumpbin /nologo /imports:bcrypt.dll $target 2>$null) |
+                    ForEach-Object {
+                        if ($_ -match '^\s*[0-9A-Fa-f]+\s+(BCrypt[A-Za-z0-9]{1,64})\s*$') {
+                            $Matches[1]
+                        }
+                    } |
+                    Sort-Object -Unique
+            ) -join ','
+            Write-Output "application=$name bcrypt-exports=$cryptoImports"
+        }
     }
 }

@@ -455,8 +455,17 @@ pub(crate) async fn spawn_windows_sandbox_session_legacy(
             if unsafe { GetExitCodeProcess(pi.hProcess, &mut exit_code) } != 0
                 && exit_code as i32 == STATUS_DLL_INIT_FAILED
             {
+                let dedicated = command_for_wait
+                    .first()
+                    .and_then(|exe| Path::new(exe).file_name())
+                    .is_some_and(|name| name.eq_ignore_ascii_case("codex-fs-helper.exe"));
                 let summary = desktop.loader_access_summary(token_handle);
-                let _ = stderr.send(format!("restricted-token backend: {summary}\n").into_bytes());
+                let _ = stderr.send(
+                    format!(
+                        "restricted-token backend: dedicated filesystem image={dedicated}; {summary}\n"
+                    )
+                    .into_bytes(),
+                );
             }
         }
         unsafe {

@@ -1198,7 +1198,9 @@ max_recent_non_user_entries = 8
             .latest_scored_tool_call
             .load(Ordering::Acquire)
             == 0
-            || metrics.0.lock().unwrap().len() < 9
+            // Wait for all seven token, two classification, and four
+            // truncation samples before issuing a review on this metrics sink.
+            || metrics.0.lock().unwrap().len() < 13
         {
             tokio::task::yield_now().await;
         }

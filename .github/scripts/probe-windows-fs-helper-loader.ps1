@@ -14,22 +14,31 @@ if (-not $debugger -and -not (Test-Path -LiteralPath $sdkDebugger -PathType Leaf
 }
 $debuggerPath = if ($debugger) { $debugger.Source } else { $sdkDebugger }
 $image = (Resolve-Path -LiteralPath $relative).ProviderPath
-$imageName = Split-Path -Leaf $image
-$registry = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\$imageName"
-# An existing per-image debugger, flags, or filter belongs to the host.
-if (Test-Path -LiteralPath $registry) {
-    Write-Output 'Windows filesystem helper loader trace skipped: image already has execution options.'
-    return
-}
+$imageNames = @((Split-Path -Leaf $image), 'codex-fs-helper.exe')
+$registries = @(
+    $imageNames | ForEach-Object {
+        "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\$_"
+    }
+)
 
 $log = Join-Path $env:RUNNER_TEMP ("fs-helper-loader-{0}.log" -f [Guid]::NewGuid())
 $process = $null
-$createdOptions = $false
+$createdOptions = [System.Collections.Generic.List[string]]::new()
 try {
-    New-Item -Path $registry | Out-Null
-    $createdOptions = $true
-    # FLG_SHOW_LDR_SNAPS is diagnostic only; it does not change mitigations.
-    New-ItemProperty -LiteralPath $registry -Name GlobalFlag -Value '0x00000002' -PropertyType String | Out-Null
+    foreach ($registry in $registries) {
+        # An existing per-image debugger, flags or filter belongs to the host.
+        if (Test-Path -LiteralPath $registry) {
+            Write-Output 'Windows filesystem helper loader trace did not change existing image options.'
+            continue
+        }
+        New-Item -Path $registry | Out-Null
+        $createdOptions.Add($registry)
+        # FLG_SHOW_LDR_SNAPS is diagnostic only; it does not change mitigations.
+        New-ItemProperty -LiteralPath $registry -Name GlobalFlag -Value '0x00000002' -PropertyType String | Out-Null
+    }
+    if ($createdOptions.Count -eq 0) {
+        return
+    }
     $start = [System.Diagnostics.ProcessStartInfo]::new($debuggerPath)
     $start.UseShellExecute = $false
     $start.RedirectStandardOutput = $true
@@ -112,7 +121,7 @@ try {
     if ($process) {
         $process.Dispose()
     }
-    if ($createdOptions) {
+    foreach ($registry in $createdOptions) {
         Remove-Item -LiteralPath $registry -ErrorAction Stop
     }
     if (Test-Path -LiteralPath $log -PathType Leaf) {
