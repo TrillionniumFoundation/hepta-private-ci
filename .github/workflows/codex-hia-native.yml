@@ -1999,17 +1999,9 @@ jobs:
           ref: e0681c297e258796fe477e764c37828f3e494ea7
           path: dependency-combined-parent
           persist-credentials: false
-          sparse-checkout: |
-            hia/tests
-            MODULE.bazel.lock
-            codex-rs/Cargo.toml
-            codex-rs/Cargo.lock
-            codex-rs/third_party/oauth2-5.0.0
-            codex-rs/otel
-            codex-rs/external-agent-migration
-            codex-rs/hepta-fleet
-            codex-rs/utils/path-utils
-          sparse-checkout-cone-mode: false
+          # This checkout is also a local Git object donor. A sparse/promisor
+          # checkout cannot serve the complete predecessor tree with lazy fetch disabled.
+          fetch-depth: 1
       - name: Verify immutable source controls and actual OAuth2 custody
         shell: bash
         run: |
@@ -2127,6 +2119,7 @@ jobs:
             --report "$RUNNER_TEMP/hia-dependency-combined-parent-controls.json" \
             2>&1 | tee "$RUNNER_TEMP/hia-dependency-combined-parent-controls.log"
           test -z "$(git -C dependency-combined-parent status --porcelain)"
+          GIT_NO_LAZY_FETCH=1 git -C dependency-combined-parent rev-list --objects --missing=error HEAD >/dev/null
           git -C codex fetch --no-tags "$GITHUB_WORKSPACE/dependency-combined-parent" e0681c297e258796fe477e764c37828f3e494ea7
           python3 -B codex/hia/tests/test_dalek5_source_history.py \
             --repo "$GITHUB_WORKSPACE/codex" --report "$RUNNER_TEMP/hia-dependency-dalek5-controls.json" \
