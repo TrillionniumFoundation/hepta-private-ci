@@ -115,6 +115,29 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(ci.select_packages([], self.graph, self.graph)["packages"], [])
 
 
+class ModulePathTests(unittest.TestCase):
+    def test_raw_path_attribute_retains_module_input(self):
+        target = "codex-rs/fixture/src/renamed.rs"
+        self.assertEqual(
+            ci.module_source_inputs(
+                "codex-rs/fixture/src/lib.rs",
+                '#[r#path = "renamed.rs"]\nmod module;',
+                {target},
+            ),
+            ({target}, False),
+        )
+
+    def test_raw_cfg_attr_keeps_conditional_module_input_opaque(self):
+        self.assertEqual(
+            ci.module_source_inputs(
+                "codex-rs/fixture/src/lib.rs",
+                '#[r#cfg_attr(unix, r#path = "renamed.rs")]\nmod module;',
+                {"codex-rs/fixture/src/renamed.rs"},
+            ),
+            (set(), True),
+        )
+
+
 class GitGraphTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()

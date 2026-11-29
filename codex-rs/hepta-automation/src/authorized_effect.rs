@@ -202,6 +202,8 @@ impl AuthorizedEffectIntent {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct AuthorizedEffectPending {
+    /// Provider occurrence bound before dispatch, if the driver supplies one.
+    pub provider_effect_key: Option<ProviderEffectKey>,
     pub run_id: String,
     pub step_id: String,
     pub attempt: u32,
@@ -222,6 +224,7 @@ impl From<EffectDispatchAttempt> for AuthorizedEffectPending {
             attempt: value.attempt,
             intent_digest: value.intent_digest,
             payload_digest: value.payload_digest,
+            provider_effect_key: value.provider_effect_key,
             binding_digest: value.binding_digest,
             destination_id: value.destination_id,
             authority_epoch: value.authority_epoch,
@@ -275,6 +278,8 @@ pub struct AuthorizedEffectProviderReceipt {
 }
 
 pub struct AuthorizedEffectRequest<'a> {
+    /// The provider occurrence already recorded in the durable dispatch barrier.
+    pub provider_effect_key: Option<&'a ProviderEffectKey>,
     pub operation_intent: &'a OperationIntentV1,
     pub intent: &'a AuthorizedEffectIntent,
     pub intent_digest: &'a Sha256Digest,
@@ -290,6 +295,15 @@ pub struct AuthorizedEffectRequest<'a> {
 /// their own bounded I/O deadline and return `Indeterminate` after ambiguous
 /// provider contact.
 pub trait AuthorizedEffectDriver {
+    /// Return the provider occurrence key to pin before consuming final use.
+    /// Internal drivers without a provider status owner can leave it absent.
+    fn provider_effect_key(
+        &self,
+        _intent: &AuthorizedEffectIntent,
+    ) -> Result<Option<ProviderEffectKey>, AuthorizedEffectDriverError> {
+        Ok(None)
+    }
+
     fn dispatch(
         &mut self,
         request: &AuthorizedEffectRequest<'_>,
@@ -375,6 +389,13 @@ where
         else {
             return AuthorizedProviderEffectLookup::Unresolved;
         };
+        if pending
+            .provider_effect_key
+            .as_ref()
+            .is_some_and(|durable| durable != &key)
+        {
+            return AuthorizedProviderEffectLookup::Unresolved;
+        }
         let provider_intent = ProviderEffectIntent::new(key, pending.payload_digest.clone());
         match self.adapter.lookup_for_intent(&provider_intent).await {
             ProviderEffectLookup::Ack(ack) => {
@@ -712,6 +733,7 @@ impl AutomationStore {
             };
         }
 
+        let provider_effect_key = driver.provider_effect_key(intent)?;
         let token = authority
             .claim(signed_grant, expected_binding)
             .map_err(AuthorizedEffectError::FinalUse)?;
@@ -723,6 +745,7 @@ impl AutomationStore {
                 intent.attempt,
                 &intent_digest,
                 payload_digest,
+                provider_effect_key.as_ref(),
                 &binding_digest,
                 &expected_binding.destination_id,
                 signed_grant.grant.authority_epoch,
@@ -753,6 +776,7 @@ impl AutomationStore {
         };
 
         let request = AuthorizedEffectRequest {
+            provider_effect_key: durable.provider_effect_key.as_ref(),
             operation_intent: &operation_intent,
             intent,
             intent_digest: &intent_digest,
@@ -940,6 +964,7 @@ impl AutomationStore {
                 intent.attempt,
                 &intent_digest,
                 payload_digest,
+                Some(&provider_intent.key),
                 &binding_digest,
                 &expected_binding.destination_id,
                 signed_grant.grant.authority_epoch,
