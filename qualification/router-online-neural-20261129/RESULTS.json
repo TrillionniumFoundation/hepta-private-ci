@@ -1,0 +1,451 @@
+{
+  "artifacts": {
+    "AUDIT.json": {
+      "bytes": 8611,
+      "sha256": "b398febe98e99f3e5e654ba004e488d331fd27cffb7f6ccf1383bb51eec31700"
+    },
+    "audit_evidence.py": {
+      "bytes": 19538,
+      "sha256": "2212b5da4bd6e1d89854c013345e43d4d0bc1206264e3e17e472c7c0968e2195"
+    },
+    "execution-capsule.tar.gz": {
+      "bytes": 65898,
+      "sha256": "5b548b6aaafa5b821bf0682c428dc5e5664fa2cd3dad2d7833e533e8c45879c0"
+    },
+    "raw-evidence.tar.gz": {
+      "bytes": 234280,
+      "sha256": "39cbaff3ed879106b5e595953364d842b2b6f7cbdbfd78360b17af129649a082"
+    },
+    "source-and-original-models.tar.gz": {
+      "bytes": 433324,
+      "sha256": "418bed57c19a49d130d2cb63d94e70b203bd82acddcd7416a74891440ad1d860"
+    }
+  },
+  "children": {
+    "append-1": {
+      "bundle_digest": "0a86c0bd537fc3d36705f7bb10cdcbfac4810b7a3a2851c1bb16142bbcb77238",
+      "cumulative_training_rows": 1,
+      "fit_call_cpu_seconds": 3.19594689,
+      "fit_call_scope": "includes pinned state open/read/JSON decode, validation, model loads, new graph searches, solve and bundle/state serialization; excludes interpreter imports and post-fit prediction probes",
+      "fit_call_wall_seconds": 3.8904439930047374,
+      "fit_model_loads": 2,
+      "fit_provider_calls": 4,
+      "fresh_neural_forwards": 8,
+      "independent_oracle_max_abs_error": 1.6653345369377348e-16,
+      "outer_wall_seconds": 5.686699283018243,
+      "pid": 2818728,
+      "ppid": 2818720,
+      "prediction_provider_calls": 4,
+      "provider": "local_cells",
+      "quality": [
+        {
+          "answer": "1",
+          "expected": 1,
+          "graph_id": "connected",
+          "record_id": "test-1101",
+          "success": true
+        },
+        {
+          "answer": "0",
+          "expected": 1,
+          "graph_id": "connected",
+          "record_id": "test-1102",
+          "success": false
+        }
+      ],
+      "request_digest": "6128317326132bca1fdaf163672a1389dd6500414370fa21dc42dc44b572f2a4",
+      "router_digest": "d2f7508f9adc0688bcf0d29d61478076d167dbb94bc7523bf77d5e82740ee545",
+      "router_update": "append",
+      "schema": "hepta.router-entry-probe-child.v1",
+      "scientific_qualification": false
+    },
+    "append-2": {
+      "bundle_digest": "24f97e0390ee4e5a267026f015846fd2c561ca926b733a586aebfd11ad17c706",
+      "cumulative_training_rows": 2,
+      "fit_call_cpu_seconds": 2.838834188,
+      "fit_call_scope": "includes pinned state open/read/JSON decode, validation, model loads, new graph searches, solve and bundle/state serialization; excludes interpreter imports and post-fit prediction probes",
+      "fit_call_wall_seconds": 2.797774817998288,
+      "fit_model_loads": 2,
+      "fit_provider_calls": 4,
+      "fresh_neural_forwards": 8,
+      "independent_oracle_max_abs_error": 2.220446049250313e-16,
+      "outer_wall_seconds": 4.245195819996297,
+      "pid": 2818973,
+      "ppid": 2818720,
+      "prediction_provider_calls": 4,
+      "provider": "local_cells",
+      "quality": [
+        {
+          "answer": "1",
+          "expected": 1,
+          "graph_id": "connected",
+          "record_id": "test-1101",
+          "success": true
+        },
+        {
+          "answer": "0",
+          "expected": 1,
+          "graph_id": "connected",
+          "record_id": "test-1102",
+          "success": false
+        }
+      ],
+      "request_digest": "a16728bbe29693bb844c7b4d316aa39299b7d2443b085c2d5113b2a0c4ec6796",
+      "router_digest": "365606c66b311516a4925592a55370831502dc712eff65143de1cdd553b5d345",
+      "router_update": "append",
+      "schema": "hepta.router-entry-probe-child.v1",
+      "scientific_qualification": false
+    },
+    "batch-prefix-1": {
+      "bundle_digest": "ab84fd84bc74f1bc63aca17f9d58d8a3123687b4ee1d980e0d7f756c948889d3",
+      "cumulative_training_rows": 1,
+      "fit_call_cpu_seconds": 2.575483997,
+      "fit_call_scope": "includes pinned state open/read/JSON decode, validation, model loads, new graph searches, solve and bundle/state serialization; excludes interpreter imports and post-fit prediction probes",
+      "fit_call_wall_seconds": 2.524773537006695,
+      "fit_model_loads": 2,
+      "fit_provider_calls": 4,
+      "fresh_neural_forwards": 8,
+      "independent_oracle_max_abs_error": 1.1102230246251565e-16,
+      "outer_wall_seconds": 3.803967356972862,
+      "pid": 2819225,
+      "ppid": 2818720,
+      "prediction_provider_calls": 4,
+      "provider": "local_cells",
+      "quality": [
+        {
+          "answer": "1",
+          "expected": 1,
+          "graph_id": "connected",
+          "record_id": "test-1101",
+          "success": true
+        },
+        {
+          "answer": "0",
+          "expected": 1,
+          "graph_id": "connected",
+          "record_id": "test-1102",
+          "success": false
+        }
+      ],
+      "request_digest": "ad1a4d8fa2c09af4f269a6d80a98d87e304533d6458c14ec34437ea7936504bc",
+      "router_digest": "d81d2c726222ff8a64d84d95d36c72747367ac0d99003d07e55d0abd5bf0acbb",
+      "router_update": "batch",
+      "schema": "hepta.router-entry-probe-child.v1",
+      "scientific_qualification": false
+    },
+    "batch-prefix-2": {
+      "bundle_digest": "dac6f9c9f65671acf650f672cb6d972fc2c44e0de4285b9fed6706061fbdec8a",
+      "cumulative_training_rows": 2,
+      "fit_call_cpu_seconds": 2.766967787,
+      "fit_call_scope": "includes pinned state open/read/JSON decode, validation, model loads, new graph searches, solve and bundle/state serialization; excludes interpreter imports and post-fit prediction probes",
+      "fit_call_wall_seconds": 2.9439810760086402,
+      "fit_model_loads": 2,
+      "fit_provider_calls": 8,
+      "fresh_neural_forwards": 12,
+      "independent_oracle_max_abs_error": 2.220446049250313e-16,
+      "outer_wall_seconds": 4.5010789050138555,
+      "pid": 2819448,
+      "ppid": 2818720,
+      "prediction_provider_calls": 4,
+      "provider": "local_cells",
+      "quality": [
+        {
+          "answer": "1",
+          "expected": 1,
+          "graph_id": "connected",
+          "record_id": "test-1101",
+          "success": true
+        },
+        {
+          "answer": "0",
+          "expected": 1,
+          "graph_id": "connected",
+          "record_id": "test-1102",
+          "success": false
+        }
+      ],
+      "request_digest": "6e169a9f441368ef93709f994bed21730b59003f1d4d188d14982f7359ebca53",
+      "router_digest": "0689d63e2fa7f9967076b27b20bd44fc06647d2f926515e66d4efcbc4fa6c654",
+      "router_update": "batch",
+      "schema": "hepta.router-entry-probe-child.v1",
+      "scientific_qualification": false
+    }
+  },
+  "cost_scope": {
+    "common_environment_setup_seconds": 61.641592066,
+    "cpu": "time.process_time includes all process threads",
+    "cpu_preflight_load_seconds": 3.1642914160038345,
+    "fit": "state read and JSON decode, validation, actual model loading, new graph search, solve, bundle and state serialization; excludes interpreter startup/imports and post-fit prediction probes",
+    "load_average_after": [
+      38.80078125,
+      40.73291015625,
+      39.80712890625
+    ],
+    "load_average_before": [
+      39.64111328125,
+      41.0107421875,
+      39.87451171875
+    ],
+    "outer": "child interpreter startup/imports, actual fit, persisted-bundle read and original Predictor loading/generation, child serialization and exit",
+    "retained_failed_attempt_seconds": 8.637879267014796,
+    "shared_host_workload": "chain agent native parser/Rust build on ROG; shared host, no dedicated-hardware speed claim",
+    "successful_wrapper_seconds": 18.554788000008557
+  },
+  "cpu_model_load_preflight": {
+    "default_device": "cpu",
+    "inherited_visibility_environment": {
+      "CUDA_VISIBLE_DEVICES": null,
+      "HIP_VISIBLE_DEVICES": null,
+      "ROCR_VISIBLE_DEVICES": null
+    },
+    "neural_forward_calls": 0,
+    "original_model_rows": [
+      {
+        "cell": "reader",
+        "devices": [
+          "cpu"
+        ],
+        "load_wall_seconds": 3.14978376601357,
+        "loaded_parameter_sha256": "17f7b6779586aeefeb8f03c194d0611286161fa6667ae51f3e8e08364eccf648",
+        "manifest_digest": "c831e8cc1f000605d66de5af84fc34895bfee3e395f99b5a34e30bca5e701aa0",
+        "parameters": 1224
+      },
+      {
+        "cell": "source",
+        "devices": [
+          "cpu"
+        ],
+        "load_wall_seconds": 0.014507649990264326,
+        "loaded_parameter_sha256": "83764947294347fc1f3212840851cb15ef2b6eff572482ee565a7c4f2e78f80e",
+        "manifest_digest": "f070491a231528af6892bb925d6295f0ad077bbbe40c28bbf8fb915fcaec53e3",
+        "parameters": 1224
+      }
+    ],
+    "source_changed": false,
+    "status": "CPU_LOAD_VERIFIED",
+    "torch": "2.13.0+rocm10.0.0"
+  },
+  "executed_source": {
+    "base_commit": "c076d74a013a9be0b969fd42c3932fdcee74e3f0",
+    "candidate_tree": "a371f60f437c9b45d346edc567849af4cfb082fe",
+    "every_source_blob_matches_candidate_tree": true,
+    "full_stacked_head_used_for_neural_experiment": false,
+    "indexed_source_files": 170,
+    "published_head_before_followup": "feaa38e8af6df145c3d109ae5213b19ab1ed69b9",
+    "published_stack_parent": "ff91147cefe25ad0ecc292baaacc9216c950d25f",
+    "published_stack_tree": "4782a27b41be8ff5146673426d3aafac17ab0173",
+    "sealed_13_files_unchanged": true
+  },
+  "fit_neural_generation_calls": {
+    "append": 8,
+    "batch": 12
+  },
+  "formatting": {
+    "after_sha256": "2212b5da4bd6e1d89854c013345e43d4d0bc1206264e3e17e472c7c0968e2195",
+    "ast_equal": true,
+    "before_sha256": "fcd82db2137a08d6c0fc4df21727961560e1d6df21045d78099e4e70bbc41f8a",
+    "commands": [
+      {
+        "argv": [
+          "/workspace/scratch/5bdf905e9cad/learning-tools/bin/just",
+          "fmt"
+        ],
+        "exit_code": 0,
+        "log_sha256": "b6a6d5ad920f48c9b49a3ca8c2308227b7849b9e0a498dc452f3a7bd2f7fb752",
+        "wall_seconds": 0.10390487000404391
+      },
+      {
+        "argv": [
+          "uv",
+          "run",
+          "--offline",
+          "--frozen",
+          "--project",
+          "scripts",
+          "ruff",
+          "format",
+          "qualification/router-online-neural-20261129/audit_evidence.py"
+        ],
+        "exit_code": 0,
+        "log_sha256": "413a709001976657cb743636fd34e48fc41d8d302d665460d3f874b3313da127",
+        "wall_seconds": 0.062481036999088246
+      }
+    ],
+    "formatter_sources": {
+      "justfile": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "scripts/format.py": "8d93d7a6261bbe5f2b9fceea228154f0be29f721015d05b4f538c30076dd80b3",
+      "scripts/just-shell.py": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "scripts/pyproject.toml": "0b6799e50e7d0e58834615ccd885e23a78acd7b89f43f37b315cdb355cd05fc0",
+      "scripts/uv.lock": "6b8e7a82d1a4f4c5d59ce57cf8be472ea031c6fb0a905506258d434132b3c99c"
+    },
+    "new_neural_runs_after_formatting": false,
+    "schema": "hepta.neural-evidence-final-format.v1",
+    "sealed_13_files_unchanged": true,
+    "semantic_tests_run_after_formatting": false
+  },
+  "fresh_neural_generation_calls": 36,
+  "graph_task_outcomes": [
+    {
+      "answer": "1",
+      "graph_id": "connected",
+      "record_id": "test-1101",
+      "success": true,
+      "utility": 0.625
+    },
+    {
+      "answer": "0",
+      "graph_id": "disconnected",
+      "record_id": "test-1101",
+      "success": false,
+      "utility": -0.375
+    },
+    {
+      "answer": "0",
+      "graph_id": "connected",
+      "record_id": "test-1102",
+      "success": false,
+      "utility": -0.375
+    },
+    {
+      "answer": "0",
+      "graph_id": "disconnected",
+      "record_id": "test-1102",
+      "success": false,
+      "utility": -0.375
+    }
+  ],
+  "host": "rog",
+  "hosted_engineering_ci": {
+    "checked_out_merge_sha": "637cfa341e950687cc0efc4960ea440cb11d7133",
+    "conclusion_reported_by_root": "success",
+    "full_rust_blocking_ci_claimed": false,
+    "head_sha": "feaa38e8af6df145c3d109ae5213b19ab1ed69b9",
+    "job_id": 141161439201,
+    "parent_branch_sha": "ff91147cefe25ad0ecc292baaacc9216c950d25f",
+    "pr": 7310,
+    "raw_log_bytes": 122524,
+    "raw_log_result": "Ran 362 tests in 273.672s; OK",
+    "raw_log_sha256": "3d64817e8a4a8ed6c5f32e9201aba7da563b42512b422e36aed08c576b883878",
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "rerun_for_this_followup": false,
+    "run_id": 46203710176,
+    "schema": "hepta.hosted-engineering-ci-retained.v1",
+    "scope": "original hosted Python engineering discovery; independently retain checked-out merge and head identities; neural execution used the source capsule",
+    "skips_reported": 0,
+    "test_wall_seconds": 273.672,
+    "tests": 362,
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46203710176/job/141161439201"
+  },
+  "installation": {
+    "full_runtime_byte_closure_enforced_by_router": false,
+    "original_peft_version": "0.18.0",
+    "original_transformers_version": "4.57.3",
+    "private_environment": true,
+    "shared_torch_numpy_modified": false,
+    "wheel_hash_lock_sha256": "423eec701c18a45530963e5efe61065c86ec64b8b792241fc038b5fc7c47987a"
+  },
+  "learned_parameters": "18 prompt-router coefficients; existing Cell weights stayed frozen",
+  "measurement": "completed original neural Predictor.predict calls; one-token budget; no scripted logits or outputs; not a count of all internal layer operations",
+  "neural_training_speedup_claimed": false,
+  "numerical_equivalence": {
+    "bias_regularized": true,
+    "feature_dimensions_including_bias": 9,
+    "graph_outputs": 2,
+    "independent_audit_numpy_2_3_5_augmented_lstsq_max_difference": 2.220446049250313e-16,
+    "max_difference_from_batch": 6.938893903907228e-17,
+    "one_global_ridge": 0.375,
+    "remote_numpy_2_5_2_augmented_lstsq_max_difference": 2.7755575615628914e-16
+  },
+  "original_model_archive": {
+    "path": "qualification/paired-consumer-circuit-20261123/CONSUMER_CIRCUIT_ORIGINALS.zip",
+    "sha256": "08640f268030dbb74b97cc63f1631e510848c99b8522231314b1f2a9b5c83099"
+  },
+  "original_model_materials_unchanged": true,
+  "prediction_neural_generation_calls": 16,
+  "provider": "local_cells",
+  "quality": {
+    "append_successes": 1,
+    "attempts_per_arm": 2,
+    "batch_successes": 1,
+    "distinct_prediction_probe_rows": 2,
+    "distinct_train_rows": 2,
+    "independent_held_rows": 0,
+    "probe_rows_are_same_as_train_rows": true,
+    "quality_gain_from_incremental_update": 0,
+    "scientific_qualification": false
+  },
+  "remaining_boundaries": [
+    "zero independent held-out or real-user trajectory records",
+    "no new Cell-weight training and no backpropagation comparison",
+    "no observed end-to-end time advantage in this run",
+    "no additional task-quality gain from incremental update",
+    "no cached-observation direct batch-solve timing control",
+    "no complete dependency/interpreter/native-library byte closure in bundle epoch",
+    "state content pin is not complete directory/hard-link custody",
+    "before/after model path hashes are not descriptor-to-tensor immutability",
+    "no production source authority, adoption, FinalUse, useful-work reward, or foundation-model qualification"
+  ],
+  "restored_old_training_rows_regenerated": 0,
+  "retained_failure": {
+    "action": "known terminated failure retained; remove only introduced HIP/CUDA overrides; verify original CPU loader; use a fresh output directory",
+    "attempt": 1,
+    "cause": "orchestration introduced HIP_VISIBLE_DEVICES=-1; ROCm10 rejected it during model load",
+    "original_source_modified": false,
+    "unknown_job_restarted": false
+  },
+  "run_completed_utc": "2026-11-28T23:58:15.563693+00:00",
+  "run_started_utc": "2026-11-28T23:57:57.008812+00:00",
+  "runtime": {
+    "interpreter": "/home/qian-qi/work/cell-router-481716a03823/env/bin/python",
+    "modules": {
+      "numpy": {
+        "path": "/home/qian-qi/.venvs/rocm10/lib/python3.14/site-packages/numpy/__init__.py",
+        "version": "2.5.2"
+      },
+      "peft": {
+        "path": "/home/qian-qi/work/cell-router-481716a03823/env/lib/python3.14/site-packages/peft/__init__.py",
+        "version": "0.18.0"
+      },
+      "safetensors": {
+        "path": "/home/qian-qi/work/cell-router-481716a03823/env/lib/python3.14/site-packages/safetensors/__init__.py",
+        "version": "0.8.0"
+      },
+      "tokenizers": {
+        "path": "/home/qian-qi/work/cell-router-481716a03823/env/lib/python3.14/site-packages/tokenizers/__init__.py",
+        "version": "0.22.2"
+      },
+      "torch": {
+        "path": "/home/qian-qi/.venvs/rocm10/lib/python3.14/site-packages/torch/__init__.py",
+        "version": "2.13.0+rocm10.0.0"
+      },
+      "transformers": {
+        "path": "/home/qian-qi/work/cell-router-481716a03823/env/lib/python3.14/site-packages/transformers/__init__.py",
+        "version": "4.57.3"
+      }
+    },
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "same_quality_end_to_end_speedup_observed": false,
+  "schema": "hepta.actual-local-cells-router-followup.v1",
+  "scientific_qualification": false,
+  "source_execution_binding": "745c26a06df08c438ea9ef955108f137c7f38b249db2dbaa86b3289799fa40e6",
+  "status": "ENGINEERING_PATH_VERIFIED_QUALITY_AND_TIMING_LIMITS_RETAINED",
+  "totals": {
+    "append": {
+      "fit_call_cpu_seconds": 6.034781078,
+      "fit_call_wall_seconds": 6.688218811003026,
+      "fit_model_loads": 4,
+      "fit_provider_calls": 8,
+      "outer_wall_seconds": 9.93189510301454,
+      "prediction_provider_calls": 8
+    },
+    "batch": {
+      "fit_call_cpu_seconds": 5.342451784,
+      "fit_call_wall_seconds": 5.468754613015335,
+      "fit_model_loads": 4,
+      "fit_provider_calls": 12,
+      "outer_wall_seconds": 8.305046261986718,
+      "prediction_provider_calls": 8
+    }
+  }
+}
