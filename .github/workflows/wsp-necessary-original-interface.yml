@@ -1,0 +1,41 @@
+name: WSP original necessary certificate interface controls
+on:
+  push:
+    branches: [research/wsp-renewal-necessary-original-interface-20261129]
+permissions:
+  contents: read
+jobs:
+  original-interface:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check numpy==2.3.5
+      - name: Verify unchanged source and run five new artifact-interface controls
+        env:
+          PYTHONDONTWRITEBYTECODE: 1
+          PYTHONPATH: qualification/wsp_renewal_necessary_actual_20261129:qualification/wsp_renewal_necessary_dual_20261129:qualification/wsp_renewal_optimal_support_20261129:qualification/wsp_renewal_fixed_b_cell_20261129:qualification/wsp_renewal_exact_certificate_20261129:qualification/wsp_renewal_safe_q_20261129
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          python -B - <<'PY'
+          import ast,hashlib,json,pathlib
+          root=pathlib.Path("qualification/wsp_renewal_necessary_actual_20261129")
+          p=json.loads((root/"INTERFACE_PROTOCOL.json").read_text())
+          assert p["status"]=="PURE_INTERFACE_NO_ACTUAL_DIAGNOSTIC"
+          for name,expected in p["sources"].items():
+              raw=(root/name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==expected,name
+              ast.parse(raw,filename=name)
+          for name,expected in p["dependencies"].items():
+              assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==expected,name
+          print("SOURCE_PASS private_data=0 optimizer_calls=0 old_eight_controls_rerun=False")
+          PY
+          python -B -m unittest discover -s qualification/wsp_renewal_necessary_actual_20261129 -p 'test_original_adapter.py' -v
+          git diff --check
+          git diff --exit-code
