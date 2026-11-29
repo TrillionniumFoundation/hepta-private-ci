@@ -1,0 +1,252 @@
+{
+  "cross_split": {
+    "conflicting_label_overlap_groups": 0,
+    "conflicting_overlap_key_sha256": [],
+    "normalized_overlap_groups": 10,
+    "overlap_key_sha256": [
+      "1551fdc2d14e14d7e023d3e9c7c9d22d95ee7e803fae735bd4f95ba3bdc84739",
+      "17b0be25cde814cab2574d8a7ddeafa8aaa0a3075820fc7c1d5695763e2eae75",
+      "3f61f263208cc687b39bb0741903e0fe318857d2b51b5fa0dc1581a9e8a2f9aa",
+      "42bb6d70a611e3938bd1525ea6140ffa5675b54d122a9f7eab56313ed9f68094",
+      "637776fea33502b2bbe396d336b42831200861d7c2087a6e4ea5a0f0dc5730f3",
+      "6e8c61e607592a823d3eaffc2f07070c54f6eaa74ee02c9f5807e2dc246fd694",
+      "7b5caedbb5c1db3e7e4851e8879a9339f25b3327bd1b96cf2248f672c539c02f",
+      "89f401ef82f8e588727f88eecd2ea452b208d6656049f3f89c27f439f1776286",
+      "8a2604508485a8807628bccd93d1a94439ff2f7aa8497a06e77af5f2eeece676",
+      "961aa0121d9efbbe2aea0df706740c99cc83024dd1cff4968a9ffd710ae56b23"
+    ],
+    "validation_rows_with_training_overlap": 11
+  },
+  "derived": {
+    "jsonl_bytes": 6312965,
+    "jsonl_sha256": "28e76c1753a5d3a5965c15487c27afb95c58b7c1708f1a181a4a8d338344379a",
+    "role_class_counts": {
+      "dev": {
+        "AddToPlaylist": 387,
+        "BookRestaurant": 393,
+        "GetWeather": 398,
+        "PlayMusic": 395,
+        "RateBook": 381,
+        "SearchCreativeWork": 390,
+        "SearchScreeningEvent": 369
+      },
+      "fit": {
+        "AddToPlaylist": 1549,
+        "BookRestaurant": 1575,
+        "GetWeather": 1593,
+        "PlayMusic": 1584,
+        "RateBook": 1526,
+        "SearchCreativeWork": 1561,
+        "SearchScreeningEvent": 1476
+      },
+      "holdout": {
+        "AddToPlaylist": 99,
+        "BookRestaurant": 100,
+        "GetWeather": 98,
+        "PlayMusic": 97,
+        "RateBook": 95,
+        "SearchCreativeWork": 100,
+        "SearchScreeningEvent": 96
+      }
+    },
+    "role_counts": {
+      "dev": 2713,
+      "fit": 10864,
+      "holdout": 685
+    },
+    "rows": 14262
+  },
+  "development_split": "per-class lowest floor(0.2*n) SHA256(seed + ':dev:' + normalized_text), ties by source_id",
+  "files": [
+    {
+      "bytes": 833810,
+      "entity_annotated_parts_ignored": 5278,
+      "git_blob": "ef7187d56c0f043ff5fe729613e2f376c9af3abd",
+      "path": "2017-06-custom-intent-engines/AddToPlaylist/train_AddToPlaylist_full.json",
+      "row_count": 1942,
+      "sha256": "fee1b4645352e70ed8a40f1f87c3b53fc3bf75f8ebc82252a22b82c107e75b01",
+      "source_encoding": "utf-8",
+      "url": "https://github.com/sonos/nlu-benchmark/blob/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/AddToPlaylist/train_AddToPlaylist_full.json"
+    },
+    {
+      "bytes": 44160,
+      "entity_annotated_parts_ignored": 273,
+      "git_blob": "2b92bb09182bbb253ff8282afa69ac62d1167b90",
+      "path": "2017-06-custom-intent-engines/AddToPlaylist/validate_AddToPlaylist.json",
+      "row_count": 100,
+      "sha256": "14cc9ee49ae477b1452632a6e835498cf4c32da397b16967c82abb3e50403e83",
+      "source_encoding": "utf-8",
+      "url": "https://github.com/sonos/nlu-benchmark/blob/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/AddToPlaylist/validate_AddToPlaylist.json"
+    },
+    {
+      "bytes": 980018,
+      "entity_annotated_parts_ignored": 6418,
+      "git_blob": "c911b9ce8acf0ea9ecae067476d2644e2f389887",
+      "path": "2017-06-custom-intent-engines/BookRestaurant/train_BookRestaurant_full.json",
+      "row_count": 1973,
+      "sha256": "7677e82cd6e9a8191f0a4502568c786278c984900b4796d3628e46f1abf73ef4",
+      "source_encoding": "utf-8",
+      "url": "https://github.com/sonos/nlu-benchmark/blob/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/BookRestaurant/train_BookRestaurant_full.json"
+    },
+    {
+      "bytes": 49353,
+      "entity_annotated_parts_ignored": 321,
+      "git_blob": "74c37e372facdff494e0dcb900cef2c9721dde2c",
+      "path": "2017-06-custom-intent-engines/BookRestaurant/validate_BookRestaurant.json",
+      "row_count": 100,
+      "sha256": "4f7258ccc768b777b2eb8916532db9aa50dbd058ddf1ffb0dc59218963e7442a",
+      "source_encoding": "utf-8",
+      "url": "https://github.com/sonos/nlu-benchmark/blob/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/BookRestaurant/validate_BookRestaurant.json"
+    },
+    {
+      "bytes": 743646,
+      "entity_annotated_parts_ignored": 4594,
+      "git_blob": "2ffc13b91c5676a34db11978cc0d1ff5d5813aac",
+      "path": "2017-06-custom-intent-engines/GetWeather/train_GetWeather_full.json",
+      "row_count": 2000,
+      "sha256": "86f414b2ad8a993134d85d16e25e5d337beae47cef993c0af2a5f440405c60f6",
+      "source_encoding": "utf-8",
+      "url": "https://github.com/sonos/nlu-benchmark/blob/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/GetWeather/train_GetWeather_full.json"
+    },
+    {
+      "bytes": 39612,
+      "entity_annotated_parts_ignored": 242,
+      "git_blob": "0dceb1a008d7e52c0b51cd4e5d5b23136624b5ca",
+      "path": "2017-06-custom-intent-engines/GetWeather/validate_GetWeather.json",
+      "row_count": 100,
+      "sha256": "60c095e193655d6ca92be220fed3926ca25e18cd70c85664145efe25d80993af",
+      "source_encoding": "utf-8",
+      "url": "https://github.com/sonos/nlu-benchmark/blob/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/GetWeather/validate_GetWeather.json"
+    },
+    {
+      "bytes": 675343,
+      "entity_annotated_parts_ignored": 4389,
+      "git_blob": "5edfe98915eec8b920c120e6396e93c81ff39556",
+      "path": "2017-06-custom-intent-engines/PlayMusic/train_PlayMusic_full.json",
+      "row_count": 2000,
+      "sha256": "901ddbe9781d1fdb8196e789c543f80df3d29ca6e237da64947905adcc0312e4",
+      "source_encoding": "utf-8 with one pinned CESU-8 surrogate pair combined",
+      "url": "https://github.com/sonos/nlu-benchmark/blob/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/PlayMusic/train_PlayMusic_full.json"
+    },
+    {
+      "bytes": 33122,
+      "entity_annotated_parts_ignored": 206,
+      "git_blob": "d041130c5a4080a45449a357430f01241c3fb593",
+      "path": "2017-06-custom-intent-engines/PlayMusic/validate_PlayMusic.json",
+      "row_count": 100,
+      "sha256": "922212775e26259d5bffeaf79b6048d070ca017d229df00b2cc9800f71c75d20",
+      "source_encoding": "utf-8",
+      "url": "https://github.com/sonos/nlu-benchmark/blob/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/PlayMusic/validate_PlayMusic.json"
+    },
+    {
+      "bytes": 506364,
+      "entity_annotated_parts_ignored": 7349,
+      "git_blob": "8d8357fa18c1691398f7946e4c029fb6423e6dd4",
+      "path": "2017-06-custom-intent-engines/RateBook/train_RateBook_full.json",
+      "row_count": 1956,
+      "sha256": "bb43e4b74134300d5766f6b420d0357a63402987a225f6dc92c806c9c040ce04",
+      "source_encoding": "utf-8",
+      "url": "https://github.com/sonos/nlu-benchmark/blob/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/RateBook/train_RateBook_full.json"
+    },
+    {
+      "bytes": 52854,
+      "entity_annotated_parts_ignored": 367,
+      "git_blob": "1bf3c57098d1388387982cab156dfcd281745129",
+      "path": "2017-06-custom-intent-engines/RateBook/validate_RateBook.json",
+      "row_count": 100,
+      "sha256": "c1f8b4114da0bb5e8afd78a8062766e18b2eabb0e717539598db01b09d04619b",
+      "source_encoding": "utf-8",
+      "url": "https://github.com/sonos/nlu-benchmark/blob/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/RateBook/validate_RateBook.json"
+    },
+    {
+      "bytes": 292392,
+      "entity_annotated_parts_ignored": 3419,
+      "git_blob": "48564af826e0471c8baf921db3046f2f53c9c927",
+      "path": "2017-06-custom-intent-engines/SearchCreativeWork/train_SearchCreativeWork_full.json",
+      "row_count": 1954,
+      "sha256": "87b3432de48c71c205aa5238b41d9e3f2d70bdfcd0bea2427544fb9e4bd5e5bb",
+      "source_encoding": "utf-8",
+      "url": "https://github.com/sonos/nlu-benchmark/blob/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/SearchCreativeWork/train_SearchCreativeWork_full.json"
+    },
+    {
+      "bytes": 31404,
+      "entity_annotated_parts_ignored": 173,
+      "git_blob": "d9fb087d5be5590db61ae733fa261b541f01f3e6",
+      "path": "2017-06-custom-intent-engines/SearchCreativeWork/validate_SearchCreativeWork.json",
+      "row_count": 100,
+      "sha256": "8a5e830eddb185d3e4a9d27ded140a145d04766bdce0e58834676ede32d13e77",
+      "source_encoding": "utf-8",
+      "url": "https://github.com/sonos/nlu-benchmark/blob/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/SearchCreativeWork/validate_SearchCreativeWork.json"
+    },
+    {
+      "bytes": 364989,
+      "entity_annotated_parts_ignored": 4301,
+      "git_blob": "4cdf0679de1ff75d6cc5d9a88a964a0972413d1a",
+      "path": "2017-06-custom-intent-engines/SearchScreeningEvent/train_SearchScreeningEvent_full.json",
+      "row_count": 1959,
+      "sha256": "5447e9440c02e2fb08c3ae16b9f58a4d1332b4bc77fd34691402b02aa4399765",
+      "source_encoding": "utf-8",
+      "url": "https://github.com/sonos/nlu-benchmark/blob/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/SearchScreeningEvent/train_SearchScreeningEvent_full.json"
+    },
+    {
+      "bytes": 35716,
+      "entity_annotated_parts_ignored": 212,
+      "git_blob": "76d0d098b2c33282993bbd8b299d04e88df4cc92",
+      "path": "2017-06-custom-intent-engines/SearchScreeningEvent/validate_SearchScreeningEvent.json",
+      "row_count": 100,
+      "sha256": "81e1445713e03c7c3e615353c5f3fee05f369fe9834100b9b9735900a96b9498",
+      "source_encoding": "utf-8",
+      "url": "https://github.com/sonos/nlu-benchmark/blob/b86ac7f1577868c42158d0dec77db50956046696/2017-06-custom-intent-engines/SearchScreeningEvent/validate_SearchScreeningEvent.json"
+    }
+  ],
+  "holdout_dedup": "exclude empty, within-validation conflicts, and any normalized text seen in original training; retain smallest source_id",
+  "input_reconstruction": "concatenate data[].text with empty separator; ignore entity fields",
+  "normalization": "Unicode NFKC, Python str.casefold, whitespace split/join using single ASCII space",
+  "raw_total_bytes": 4682783,
+  "schema": "snips.lexical64.data-manifest.v1",
+  "seed": "snips-lexical64-v1-20261129",
+  "source_commit": "b86ac7f1577868c42158d0dec77db50956046696",
+  "source_license": "CC0-1.0",
+  "source_license_git_blob": "670154e3538863b2d9891fd5483160fbdfc89164",
+  "source_repository": "sonos/nlu-benchmark",
+  "split_integrity": {
+    "train": {
+      "class_raw_counts": {
+        "AddToPlaylist": 1942,
+        "BookRestaurant": 1973,
+        "GetWeather": 2000,
+        "PlayMusic": 2000,
+        "RateBook": 1956,
+        "SearchCreativeWork": 1954,
+        "SearchScreeningEvent": 1959
+      },
+      "conflicting_label_groups": 0,
+      "conflicting_rows": 0,
+      "duplicate_groups": 143,
+      "empty_rows": 0,
+      "excess_duplicate_rows": 207,
+      "nonempty_normalized_groups": 13577,
+      "raw_rows": 13784
+    },
+    "validation": {
+      "class_raw_counts": {
+        "AddToPlaylist": 100,
+        "BookRestaurant": 100,
+        "GetWeather": 100,
+        "PlayMusic": 100,
+        "RateBook": 100,
+        "SearchCreativeWork": 100,
+        "SearchScreeningEvent": 100
+      },
+      "conflicting_label_groups": 0,
+      "conflicting_rows": 0,
+      "duplicate_groups": 5,
+      "empty_rows": 0,
+      "excess_duplicate_rows": 5,
+      "nonempty_normalized_groups": 695,
+      "raw_rows": 700
+    }
+  },
+  "task": "derived seven-class intent classification from original per-intent slot-filling corpus",
+  "training_dedup": "exclude empty and within-training conflicting canonical text; retain smallest source_id per canonical text"
+}

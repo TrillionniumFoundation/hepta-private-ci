@@ -1,0 +1,174 @@
+{
+  "schema": "snips.lexical64.preregistration.v1",
+  "frozen_at_utc": "2026-11-29T15:17:05Z",
+  "source_commit": "b86ac7f1577868c42158d0dec77db50956046696",
+  "data_manifest_sha256": "d1076719aadc7e21e589d6592ec5d760774ffa79a2c946c351f0274f6e32ace9",
+  "derived_rows_sha256": "28e76c1753a5d3a5965c15487c27afb95c58b7c1708f1a181a4a8d338344379a",
+  "task": "derived seven-class intent task; lexical frozen feature reference",
+  "seed": 20261129,
+  "seed_domain": "snips-lexical64-v1-20261129",
+  "labels": [
+    "AddToPlaylist",
+    "BookRestaurant",
+    "GetWeather",
+    "PlayMusic",
+    "RateBook",
+    "SearchCreativeWork",
+    "SearchScreeningEvent"
+  ],
+  "features": {
+    "dimensions": 64,
+    "word_buckets": 32,
+    "character_buckets": 31,
+    "bias_dimensions": 1,
+    "words": "Python re.findall(r'\\w+', normalized_text), Unicode",
+    "characters": "character 3-grams and 4-grams of '^'+normalized_text+'$'",
+    "hash": "SHA256(seed_domain + NUL + token-domain + NUL + token) UTF-8",
+    "bucket": "first 8 digest bytes big-endian modulo channel width",
+    "sign": "digest byte 8 low bit: zero=+1, one=-1",
+    "normalization": "L2 normalize each nonzero channel, append bias 1, L2 normalize entire 64-vector",
+    "dtype": "IEEE-754 binary64",
+    "fitted_encoder": false
+  },
+  "objective": {
+    "definition": "0.5*mean_i(||W x_i-y_i||_2^2) + 0.5*lambda*||W||_F^2",
+    "lambda": 0.01,
+    "targets": "seven-way one-hot",
+    "fit_intercept": "included in 64-vector and regularized",
+    "ridge_prior": "N*lambda*I for each fixed full-data solve",
+    "clip_in_primary_comparison": false
+  },
+  "sgd": {
+    "learning_rate_grid": [
+      0.02,
+      0.1,
+      0.5
+    ],
+    "epoch_grid": [
+      1,
+      5,
+      20
+    ],
+    "batch_size": 32,
+    "schedule": "eta(epoch)=eta0/(1+0.2*epoch), epoch zero-based",
+    "shuffle": "NumPy PCG64(seed) fresh permutation per epoch",
+    "selection": "minimum development unregularized squared error; tie (<1e-12) fewer epochs then smaller eta0",
+    "final_fit": "selected parameters, all 13577 deduplicated original training rows"
+  },
+  "delta_reference": {
+    "source_commit": "d2728b75c8ecf0285f9876748ab8d622ccc2d151",
+    "source_path": "codex-rs/hepta-memory-retrieval/src/fast_memory.rs",
+    "source_git_blob": "3d11de6aa90f3b78d0afeb6f8632a640ecd6846c",
+    "learning_rate": 0.25,
+    "decay": 0.9975,
+    "passes": 1,
+    "formula": "clip(decay*W + eta*(y-W*x)*x^T/max(1,x.x), -8, 8)",
+    "execution": "formula-faithful Python reference; not native Rust or owner/policy execution"
+  },
+  "prototype": {
+    "formula": "row c = normalized sum of class-c features; missing class row=0",
+    "prediction": "raw linear scores, argmax lowest label index for ties",
+    "passes": 1
+  },
+  "cells": {
+    "counts": [
+      1,
+      2,
+      4
+    ],
+    "assignment": "label_index % cell_count, deterministic source_id order within cells",
+    "ridge_merge": "sum unregularized G_i=X_i^T X_i and B_i=X_i^T Y_i; add N*lambda I exactly once at coordinator",
+    "prototype_merge": "sum per-class sums and counts then normalize",
+    "sgd_delta_merge": "sample-count-weighted parameter average, explicitly approximate/reference",
+    "rls_scope": "central recursive update; only sufficient statistics, not inverse/weight averages, are asserted mergeable",
+    "execution": "sequential local simulation; no network or parallel throughput claim"
+  },
+  "retention": {
+    "phase_a_labels": [
+      0,
+      1,
+      2
+    ],
+    "phase_b_labels": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "a_split": "per A class SHA256(seed_domain+':phase:'+normalized_text) order: first floor(n/2) in A1, rest A2",
+    "order": [
+      "A1",
+      "B",
+      "A2"
+    ],
+    "within_phase": "source_id lexicographic",
+    "no_repeated_samples": true,
+    "rls_prior": "final N*lambda fixed across prefixes; report prefix objective with regularizer (final N*lambda)/prefix N",
+    "sgd_reference": "one pass, eta0 from frozen dev selection, constant per-batch step, decay coefficient lambda; explicitly online-reference rather than converged prefix ERM",
+    "evaluation": "all three preregistered checkpoints; held-out A/B accuracy and MSE; no adjustment after evaluation"
+  },
+  "numeric_gates": {
+    "all_finite": true,
+    "primary_abs_weight_bound": 8,
+    "condition_number_max": 100000000,
+    "ridge_relative_normal_equation_residual_max": 1e-10,
+    "rls_ridge_relative_weight_error_max": 1e-8,
+    "merged_central_max_score_error": 1e-8,
+    "merged_central_classification_equal": true,
+    "rls_covariance_positive_definite": true,
+    "clipping_primary_forbidden": true
+  },
+  "cost": {
+    "primary_repetitions": 21,
+    "primary_arms": [
+      "ridge",
+      "rls",
+      "sgd",
+      "delta_reference",
+      "prototype"
+    ],
+    "primary_cell_count": 1,
+    "multicell_repetitions": 3,
+    "multicell_counts": [
+      2,
+      4
+    ],
+    "multicell_arms": [
+      "ridge",
+      "sgd",
+      "delta_reference",
+      "prototype"
+    ],
+    "timing_order": "5-arm cyclic order with seed-fixed permutation; 21 blocks; multicell order separately seed-fixed",
+    "process": "fresh Python process per arm/case, BLAS thread count 1 before importing numpy",
+    "boundary": "parent spawn through child exit; raw read/hash/schema/dedup/split, all feature encoding, chosen-config fit, all evaluation, serialize/fsync/readback model and transport, stdout report, interpreter/import startup",
+    "search_cost": "one separately timed cold development search; report total one-time search+fit cost as well as fixed-configuration cold cost; never hide search cost",
+    "storage": "observed filesystem recorded; fsync on tmpfs is not a disk durability claim",
+    "forbidden": "no warm encoder cache, no dropping outliers, no extra trials, no early stop for significance"
+  },
+  "qualification": {
+    "scope": "only a frozen 64-dimensional lexical head on this derived public dataset",
+    "speed_claim_conditions": {
+      "ridge_holdout_accuracy_floor": 0.7,
+      "ridge_minus_sgd_accuracy_min": -0.01,
+      "ridge_sgd_holdout_mse_ratio_max": 1.01,
+      "paired_geometric_wall_ratio_max": 0.9,
+      "paired_geometric_cpu_ratio_max": 0.9,
+      "paired_bootstrap_95_percent_ratio_upper_max": 1
+    },
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261130,
+    "all_numeric_gates_required": true,
+    "otherwise": "retain all observations; no speed qualification and no retuning"
+  },
+  "limitations": [
+    "not MiniLM",
+    "not real user trajectories",
+    "not native Rust execution",
+    "not whole-model training or weight editing",
+    "not decentralized network throughput or PoUW security proof",
+    "not foundation-model emergence",
+    "no claim that delta rule is non-gradient",
+    "MiniLM and production owner/checkpoint cost remain unverified"
+  ]
+}
