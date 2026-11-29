@@ -1,0 +1,98 @@
+{
+ "amendment": {
+  "change": "Only derivative-assisted Fisher arm uses exact two-sided original-graph JVP instead of finite secants; all32 finite probes remain unchanged as diagnostics and are charged. Statistics-only LDA arm and all quality/radius/selection rules unchanged. Parent137 LDA work repeats because no all-parent seal survived the failed process.",
+  "historical_held_known": true,
+  "not_an_epsilon_or_tolerance_change": true,
+  "original_failed_protocol_sha256": "0ece8acb945db123ab57ca7f512a5e5f9e3218d531a029793b67d2fb363f4cb7",
+  "original_failed_record_sha256": "819855184ec77348df0b97a2df153b0a18344e16ae524a72be136e6cc71ebcf6",
+  "original_failure_preserved": true
+ },
+ "baseline_sha256": {
+  "SELECTED_HEADS.npz": "01c0b674c450182beb70e0167bd4fdc49924b610881f445594b3384959c64ce8",
+  "SELECTION.json": "c7d2ef777894d14739582009416490b28ec19994e0e14850625b40ee07b8a856"
+ },
+ "bootstrap": {
+  "draws": 4000,
+  "interval": "paired percentile95 exploratory uncorrected",
+  "seed": 229711,
+  "unit": "16historicalactors after averaging3parents"
+ },
+ "candidate_selection": "KEEP,.25,.5,1 times one compiled delta. Among retained-task feasible dev candidates minimize target NLL, then delta norm, then first. No held selection.",
+ "common_probes": "Exactly32 full two-sided finite training probes per method per parent (192total). LDA uses secants to compile. Fisher additionally computes16analytic JVPs per parent (48total) from cached exact graph geometry, and records finite-step error/embedding perturbation diagnostics. No finite probe is silently excluded from cost.",
+ "cost_scope": "Single-threaded NumPy CPU, no artificial long job; report compiler cost, analytic gradient counts, forward probes, byte admission, dev/held and fullfit separately. No matched end-to-end speedup claim.",
+ "created_unix_ns": 1795954849377543480,
+ "diagnostic_basis": "Round2 train-only exact task-gradient energy in full embedding-SVD16 =.00143678/.00318859/.00389914, while gradient-SVD16 captures >.9996. No further held-based hyperparameter tuning.",
+ "extra_counts": {
+  "new_analytic_head_gradients": 3,
+  "new_analytic_jvps": 48,
+  "new_finite_probes": 192,
+  "new_optimizer_steps": 0,
+  "prior_failed_and_diagnosis_head_gradients": 2,
+  "prior_failed_fit_finite_probes": 64,
+  "prior_failure_diagnosis_analytic_jvps": 16,
+  "prior_failure_diagnosis_finite_probes": 32
+ },
+ "fresh_data_available": false,
+ "inputs": {
+  "137": {
+   "basis.npz": "af7f96eaf1e3de6cb997678fea34be8d05e77ac2d0f4fc6074d9daeb6c93cfd2",
+   "held.npz": "8925db7ec42bab0d38a13795201f95371146bf6c584fd805b13dd4bef4dee5f9",
+   "parent.pt": "cdf99ad47ae80967a97b861f8d539a073fdeadfb1a9768951e45f5b70f9ef8d4"
+  },
+  "311": {
+   "basis.npz": "d2e905d67b336ba3091825076d91986db9e50bc2f84b0bf491f7d3c69d05ba5b",
+   "held.npz": "4e75be227a493d057dda4231211e1b4e56cec6c69730bfd1dbbd72caaad62ea3",
+   "parent.pt": "674e1489cf3020d9013aa3ade1fbca8b99e235a21ee04de8012e862c8ed28bba"
+  },
+  "557": {
+   "basis.npz": "18ea07d54ef3788ef4ca7b393c087cba7447a84e69061a28e496a9ec0b19e772",
+   "held.npz": "85a415616090f7b6b5d0cd5556dab0d6431a85e7903aef3509c2ddac33063d0d",
+   "parent.pt": "8e31faf9f7e9a8f11474ebe1ccb3db2f87aaedf20f85e543969e128e2fb79dc8"
+  }
+ },
+ "labels": "Original labels0-71 all previously seen by parent. Raw new keys mean target0-35; old keys mean retained36-71. No label permutation.",
+ "new_methods": {
+  "one_gradient_exact_fisher": {
+   "category": "One explicit analytic two-sided target-CE gradient plus16 analytic JVPs and output-loss curvature; NOT gradient-free.",
+   "claims": "Unique local SPD quadratic optimum before F32 rounding; neither exact nonlinear optimum nor proof of retained true-label NLL/accuracy protection.",
+   "directions": "Top16 unit rank-one directions of full gradient at parent. Old KL gradient at parent is zero.",
+   "numerical_gate": "Projected exact-JVP gradient relative error versus independent full analytic task gradient <=.01, same threshold. Record finite secant error at original epsilon .02||W|| without using it to compile.",
+   "quadratic": "Exact two-sided graph J with categorical Fisher Fn/Fo; min g.a+.5*a^T(Fn+.002I)a subject ||a||<=.20||W|| and .5*a^T Fo a<=.01.",
+   "solver": "Nested convex dual: inner radius multiplier lambda for fixed old-KL multiplier mu; outer monotone old-KL root. Each bisection56iterations, bracketing at powers2 with cap2^60. Record both multipliers, stationarity, complementarity and solve count."
+  },
+  "shared_lda_secant": {
+   "category": "No task gradients; supervised class statistics, spectral decomposition, and forward-response fitting.",
+   "compiler": "Same round2 secant MSE residual2*(onehot(y)-p) for target classes, old response penalty1, coefficient ridge.001, then normalize delta to .20parent norm.",
+   "metric": "Sw ridge=.001*trace(Sw)/96; top16 generalized Sb/Sw eigenvectors. Factor Frobenius norm matched to parent; nearest 16x256 row-orthonormal Procrustes factor. Top16 rank-one directions of target factor minus parent.",
+   "statistics": "72classes equally weighted. AV/text equal modalities. mu=.5*(AVclassmean+textrow); Sw=.5*mean_class_covAV+.25*mean_outer(AVmean-text); Sb=cov_72(mu).",
+   "supervision": "Uses true labels of both groups for class statistics; compare also to prior joint-label BP."
+  }
+ },
+ "numeric_radius_receipt_sha256": "3dbe65570b8201792197f7e03cf1a21e7226076e58a34b1b19791d53ddaf716a",
+ "numerical_validation": "Two-active-constraint 2D analytic solution, maxerror1e-10, positive dual multipliers, exact F32 inward admission.",
+ "parents": [
+  137,
+  311,
+  557
+ ],
+ "production_changes": 0,
+ "quality": {
+  "both_dev_and_historical_held": true,
+  "retained_nll_increase_max": 0.1,
+  "retained_top1_loss_max": 0.02,
+  "target_nll_reduction_min": 0.1
+ },
+ "represented_radius": "On every actual F32 candidate use exact dyadic integers to require 25*sum(delta^2)<=sum(parent^2). If over, multiply original delta scale by 1-2^-20, at most8 corrections, rounding anew from original parent each time. Fail if still outside. Record correction count, final ratio and byte SHA. Recheck final sealed selected bytes during held replay.",
+ "reuse": "Prior full_radius, BP128full_function and BP128full_joint_labels heads copied byte-exact from sealed round2. Zero new BP optimizer updates; preserve their costs and known historical results. Prior radius failures are explicitly inadmissible, not repaired.",
+ "schema": "hepta.real-label-direction-repair.round3b-exact-jvp",
+ "scope": "Historical cohort used repeatedly before this round. Pre-fixed rule evaluation is exploratory, not fresh blind data or production acceptance. Only authenticated cached features and actual 96x256 head bytes; no full encoder rerun.",
+ "sealing": "Both new methods and copied baselines for all3parents sealed before this round held arrays decoded. Prior held outcomes remain known. Separate confirmation process.",
+ "source_sha256": {
+  "core.py": "8e0ce198468b8b300c586ca7f64d466fe96d1b1c3ac2064efb2fd6626f12f0ee",
+  "radius_exact.py": "521b137159d935ca259e51c822f0c0aa9e28aaace14fba83f1baaeff85bdeaaf",
+  "round3_exact.py": "81db9c531e9c3bd65019955d780b2ca5cdab64f0aba0f9a94981432405fa278f",
+  "round3_methods.py": "33f300b79c26e4cc58436facd4b2e9924a4fe70f231781227b61e7ab9a62a424",
+  "round3b.py": "223010f950485b28fa72a4eb9dd59f79371d718323d8c8b447ff4c822c2e5fca",
+  "run_study.py": "4515baef890f99db414de08bc4d8d9813e94599a2308bfa71f7b8199d5382d8d"
+ }
+}
