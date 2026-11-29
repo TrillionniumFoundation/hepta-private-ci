@@ -22,6 +22,8 @@ const MAX_STEPS: usize = 65_536;
 mod model;
 #[path = "sequential_step.rs"]
 mod step;
+#[path = "sequential_wide.rs"]
+mod wide;
 
 pub use model::DepthSupport;
 pub use model::FiniteHorizonEstimand;
@@ -42,6 +44,7 @@ use step::insufficient;
 use step::multiply;
 use step::multiply_nonzero;
 use step::validate_step;
+use wide::WideQ32;
 
 /// Computes backward DR and per-decision IS with nearest/ties-even Q32 arithmetic.
 ///
@@ -239,22 +242,20 @@ fn estimate_trajectory<'a>(
             multiply(cumulative, i128::from(row.terminal_value.raw()))?,
         )?)
         .ok_or(SequentialError::Arithmetic)?;
-    let mut dr = i128::from(row.terminal_value.raw());
+    let mut dr = WideQ32::from_raw(row.terminal_value.raw());
     for (rho, q, v, reward, gamma) in values.into_iter().rev() {
-        let residual = reward
-            .checked_add(multiply(gamma, dr)?)
-            .and_then(|value| value.checked_sub(q))
-            .ok_or(SequentialError::Arithmetic)?;
-        dr = v
-            .checked_add(multiply(rho, residual)?)
-            .ok_or(SequentialError::Arithmetic)?;
-        fixed(dr)?;
+        // Preserve both original nearest/ties-even round sites and their order.
+        // Only the completed trajectory is constrained by its public i64 value.
+        dr.mul_q32(gamma)?;
+        dr.add_small(reward - q)?;
+        dr.mul_q32(rho)?;
+        dr.add_small(v)?;
     }
     Ok((
         TrajectoryEstimate {
             trajectory_id: row.trajectory_id.clone(),
             per_decision_importance_sampling: fixed(pdis)?,
-            doubly_robust: fixed(dr)?,
+            doubly_robust: dr.into_fixed()?,
             cumulative_weights: weights,
         },
         Digest32::of_bytes(&bytes),
