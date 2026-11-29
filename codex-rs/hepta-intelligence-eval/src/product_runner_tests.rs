@@ -805,3 +805,6 @@ mod input_codec_tests;
 
 #[path = "product_runner_retention_tests.rs"]
 mod retention_tests;
+
+#[path = "product_runner_result_codec_tests.rs"]
+mod result_codec_tests;

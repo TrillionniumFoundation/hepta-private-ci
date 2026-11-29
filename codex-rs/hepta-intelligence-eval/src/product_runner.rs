@@ -347,6 +347,9 @@ impl ProductQualificationReceiptV1 {
 #[path = "product_runner_execution.rs"]
 mod execution;
 
+#[path = "product_runner_result_codec.rs"]
+mod result_codec;
+
 #[path = "product_runner_retention.rs"]
 mod retention;
 pub use retention::ProductEvaluationInputOriginV1;
