@@ -14,7 +14,6 @@ use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::FinalUseBinding;
 use codex_hepta_contracts::FinalUseError;
 use codex_hepta_contracts::SignedFinalUseGrant;
-use codex_hepta_contracts::claim_final_use;
 use codex_hepta_neuron::NeuronBatchMetricV1;
 use codex_hepta_neuron::NeuronMetricsErrorV1;
 use codex_hepta_neuron::NeuronMetricsGroupCommitWriterV1;
@@ -22,6 +21,8 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
+
+use crate::final_use_authorizer::with_authorized_neuron_batch;
 
 const MAX_BATCH: usize = 256;
 const MAX_DIM: usize = 4096;
@@ -383,13 +384,10 @@ impl NeuronMicrobatchWorkerV1 {
         {
             return Err(NeuronMicrobatchErrorV1::InvalidPlan);
         }
-        let expected = plan.final_use_binding();
-        let token = claim_final_use(authority, signed, &expected)?;
-        authority
-            .with_verified_effect(token, &expected, || {
-                self.execute(effective_now_ms, plan, backend, resources)
-            })
-            .map_err(NeuronMicrobatchErrorV1::FinalUse)?
+        with_authorized_neuron_batch(authority, signed, plan, || {
+            self.execute(effective_now_ms, plan, backend, resources)
+        })
+        .map_err(NeuronMicrobatchErrorV1::FinalUse)?
     }
 
     fn preflight(
