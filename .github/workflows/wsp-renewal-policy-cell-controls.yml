@@ -1,0 +1,45 @@
+name: WSP fixed-B policy-cell algebra controls
+on:
+  pull_request:
+    paths:
+      - qualification/wsp_renewal_fixed_b_cell_20261129/**
+      - .github/workflows/wsp-renewal-policy-cell-controls.yml
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.11"
+      - name: Authenticate sources and run nine synthetic mathematical controls
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          export PYTHONPATH="$GITHUB_WORKSPACE/qualification/wsp_renewal_fixed_b_cell_20261129:$GITHUB_WORKSPACE/qualification/wsp_renewal_exact_certificate_20261129"
+          python -B - <<'PY'
+          import ast,hashlib,json
+          from pathlib import Path
+          root=Path("qualification/wsp_renewal_fixed_b_cell_20261129")
+          p=json.loads((root/"CORE_PROTOCOL.json").read_text())
+          assert p["status"]=="DRAFT_CORE_ONLY_NO_REAL_MODEL_RUN"
+          for name,digest in p["source_sha256"].items():
+              raw=(root/name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==digest
+              if name.endswith(".py"):
+                  ast.parse(raw,filename=name)
+          pin=p["exact_checker"]
+          assert hashlib.sha256(Path(pin["path"]).read_bytes()).hexdigest()==pin["sha256"]
+          PY
+          python -B -m unittest discover -s qualification/wsp_renewal_fixed_b_cell_20261129 -p 'test_*.py' -v
+          git diff --check
+          git diff --exit-code
