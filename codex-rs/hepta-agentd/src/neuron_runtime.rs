@@ -3,8 +3,10 @@
 //! This is the named product-host ownership boundary for neuron.runtime source
 //! composition.  It owns the long-lived runtime and the inference.control port
 //! together so callers cannot bypass the exact feature-receipt adapter by
-//! supplying drive/prediction vectors directly.  Constructing this owner does
+//! supplying drive/prediction vectors directly. Constructing this owner does
 //! not itself activate it in the daemon startup path.
+
+use std::fs::File;
 
 use codex_hepta_neuron::AnchorWitnessStore;
 use codex_hepta_neuron::InferenceControlModelPort;
@@ -43,16 +45,23 @@ where
         self.runtime.tick(&mut model, input)
     }
 
+    /// Inspect the runtime without providing another way to invoke a model.
     pub fn runtime(&self) -> &NeuronRuntime<W> {
         &self.runtime
     }
 
-    pub fn runtime_mut(&mut self) -> &mut NeuronRuntime<W> {
-        &mut self.runtime
+    /// Start a successor journal segment while preserving the owner boundary.
+    pub fn rollover(&mut self, file: File, max_records: usize) -> Result<(), NeuronRuntimeError> {
+        self.runtime.rollover(file, max_records)
     }
 
-    pub fn inference_control_mut(&mut self) -> &mut P {
-        &mut self.inference_control
+    /// Recover a successor journal segment using the owner's configured witness.
+    pub fn recover_next_segment(
+        &mut self,
+        file: File,
+        max_records: usize,
+    ) -> Result<(), NeuronRuntimeError> {
+        self.runtime.recover_next_segment(file, max_records)
     }
 }
 
