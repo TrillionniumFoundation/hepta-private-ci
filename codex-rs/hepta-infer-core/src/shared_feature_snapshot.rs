@@ -294,7 +294,7 @@ mod tests {
         changed = key.clone();
         changed.tokenizer_digest = Digest32::of_bytes(b"new-tokenizer");
         assert!(snapshot.borrow_q24(&changed).is_err());
-        changed = key.clone();
+        changed = key;
         changed.encoder_digest = Digest32::of_bytes(b"new-encoder");
         assert!(snapshot.borrow_q24(&changed).is_err());
     }
