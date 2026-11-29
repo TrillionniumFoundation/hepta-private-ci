@@ -1,0 +1,21 @@
+{
+  "host": "ai395",
+  "executable": "/home/qq/.venvs/rocm10/bin/python",
+  "args": [
+    "/home/qq/.local/share/hepta-research/hcsn-transport-ggn-481716a03823-v1/run_transport_protocol.py",
+    "--protocol",
+    "/home/qq/.local/share/hepta-research/hcsn-transport-ggn-481716a03823-v1/STUDY_PROTOCOL_V2.json",
+    "--protocol-sha256",
+    "0b70d71f124ff31e37aaf3a41d5600ef0b2fb9efc57896479ec130cb3437b665",
+    "--out",
+    "/home/qq/.local/share/hepta-research/hcsn-transport-ggn-481716a03823-v1/study-v1",
+    "--receipts",
+    "/home/qq/.local/share/hepta-research/hcsn-transport-ggn-481716a03823-v1/study-v1-controller"
+  ],
+  "cwd": "/home/qq/.local/share/hepta-research/hcsn-transport-ggn-481716a03823-v1",
+  "idempotency_key": "transport-study-v2-single-execution-481716a03823-v1",
+  "cols": 120,
+  "rows": 30,
+  "automatic_retry": false,
+  "unknown_ack_policy": "read STARTED and retained same session; never issue a new launch identity"
+}

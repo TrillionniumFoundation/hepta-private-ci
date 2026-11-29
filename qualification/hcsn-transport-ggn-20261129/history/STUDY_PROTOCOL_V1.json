@@ -1,0 +1,206 @@
+{
+  "arms": [
+    "task_bp32",
+    "task_bp64",
+    "transport_ggn64"
+  ],
+  "baseline": {
+    "task_bp32": "Unchanged original run_writer source with transparent cov_basis timing wrapper; actual 6x128 Adam updates, raw state carried across stages, optimizer reset each stage, lr=.003, gain=.25.",
+    "task_bp64": "Same data/order/anchors/original weight objective, 6x128 actual Adam updates and same fixed deployment, FP64 optimization precision control.",
+    "unused_cov_basis_omission_for_transport_not_an_optimizer_theory_claim": true,
+    "unused_original_cov_basis_cost_separately_reported": true,
+    "unused_original_cov_basis_retained_for_both_bp_arms": true
+  },
+  "budget": {
+    "automatic_retry": false,
+    "canonical_seconds": 60,
+    "evaluate_seconds": 60,
+    "external_model_calls": 0,
+    "fresh_child_seconds": 120,
+    "fresh_children": 9,
+    "fresh_total_seconds": 900,
+    "gpu_usage": false,
+    "new_held_evaluation_rounds": 1,
+    "prepare_seconds": 240,
+    "rule_or_grid_change_after_held": false
+  },
+  "canonical_control": {
+    "all_geometry_qr_svd_writeback_dev_cost_in_diagnostic_clock": true,
+    "factor": "QR(Wraw.T) supplies L, thin SVD(L.T S W0) supplies U,V; Wstar=L U V.T.",
+    "feedback_to_training": false,
+    "included_in_primary_bp_clock": false,
+    "raw_cosine_and_fixed_gain_deployment_changes_both_reported": true,
+    "separate_process": true
+  },
+  "clock_scope": "Each fresh child launch through exit includes imports, source/protocol/model/native data hashes, JSON and cached basis read, actual frozen parent construction and load, actual native train/dev/text extraction, six-stage real fit, all GGN eig/PCG/PSD/line-search or 768 real Adam updates, fixed .25 deployment, dev scores, raw/head/state serialization and hashing, actual native held extraction and all six held scores. Primary clocks exclude separately executed canonical diagnostic. Parent historical training, algorithm discovery, numerical gate, prepare/evaluate/diagnostic costs are listed separately.",
+  "cohort_scope": {
+    "all_quality_requires_dev_and_held": true,
+    "dev_hyperparameter_selection": false,
+    "fresh_Data_constructor_loads_full_raw_cohort": true,
+    "held_features_or_scores_control_fit": false,
+    "historical_held_already_seen": true,
+    "new_blind_test": false,
+    "prepare_decodes_held_arrays": false,
+    "quality_parity_not_equal_training_trajectory": true
+  },
+  "common_input_sha256": {
+    "hcsn-9de7-betaedit-study/development_seal.json": "45fdc943c0484c36313199c6ab67c2f5e2c10ce02ef63eae52605ec1daa9620e",
+    "hcsn-9de7-betaedit-study/terminal.json": "9ba147cd0db3737833907ce3e6b35c28ecdf157b4cb1513acb305e87d3233520",
+    "hcsn-9de7-betaedit.py": "c7f9e3443c9403cc0603c9bae32434323d59fcc89c4166fd7f62c547192580e1",
+    "hcsn-cremad-e0bf-20261127/data/data.npz": "18423277257e2e487521d83a8c116bc7cf5599411f4ff769e569bd849beae6ad",
+    "hcsn-cremad-e0bf-20261127/src/encoder.py": "1c5ee669c47adaca3bec2ae3def64aec117596c8628345beb300e143628824df",
+    "hcsn-cremad-e0bf-20261127/src/hcsn_temporal.py": "1c5ee332f549e3d9ffbff21bfeeef0e181d34e0606e5c27b38bcc66a48ae5eec",
+    "hcsn-cremad-e0bf-20261127/src/law4.npz": "de7378f3c170750fb16d1280bcaa376a8904a207da32d268cac82525469e2ea4",
+    "hcsn-rls-edit-1140569/matched_mu32/development_seal.json": "daf667f1a3837e2e544c19dc83278eb0c1052a4e38cab0411301536ce05af4e6",
+    "hcsn-rls-edit-1140569/rls_core.py": "e9fbbb8dd0b97d662342043b033eb288f268a0e707ea48205ee9d5c4eddfc8c8",
+    "hcsn-rls-edit-1140569/run/development_seal.json": "deea9b35799c5cdc1a9c2c787be6494f4a098d07ef60060567b18383351b5eba",
+    "hcsn-rls-edit-1140569/study_edit.py": "8e2f796f9f23a739d2e2da1bac6b52d0424e77707ec0e33eb6f6af4f65ca1f5a",
+    "hcsn-sustained-1140569/direct.py": "eee77e7f1efea51f707b2468169b255131b667b5ec056e96e4fa5155548203bc",
+    "hcsn-sustained-1140569/study.py": "69e8cf12bcfcd414175250405ac08286901457377d76c1ad28f08d33a775dbc1",
+    "hcsn-sustained-1140569/whole_edit/development_seal.json": "6ef8baad733525893762dd8fd7e79e30b133cf2bc023e409ff570627699d100c",
+    "hcsn-sustained-1140569/whole_edit/terminal.json": "0368d83ed508f9551403ae4fec926eca0801500daa444a1bd52312f9dfe3ca51"
+  },
+  "controller_sha256": "e8dc70755717650550cca81f1360b4e28760fe565511681090751010b8343041",
+  "damping_formula": {
+    "floor": "1e-8 * scale = 1e-5 * mu0",
+    "mu0": "1e-3 * scale",
+    "not_mu0_times_1e_minus_8": true,
+    "scale": "2 * trace(Q0) / (N * 256 * 96)",
+    "six_accepts_end_at_mu0_over_729_above_floor": true
+  },
+  "execution_not_yet_started": true,
+  "local_source_sha256": {
+    "NUMERICAL_PROCESS_V1.json": "88f0390f165792d35b959150481b7e2d4db07865ac41939fe2f1477a641dd4c4",
+    "NUMERICAL_PROTOCOL_V1.json": "69f5428a20c542787c3c96f57fd77eb8eb4c1179b13179680b23cf54239a44f0",
+    "NUMERICAL_RESULT_V1.json": "1bbb8efaf2a85861054a16c14c8e2f87493441b9fa4b0b6ef7b7797c61f0512a",
+    "ORIGINAL_BETA_PROTOCOL.json": "d5efe5540af8c57bb97a909f0a5012770b8775d0388a03420d8678ab57dda23c",
+    "frozen_retention_followup.py": "e9507e6cf77484e4d078273b3391a4ff4e733b15aa3c8b36be51351d279c940b",
+    "run_transport_protocol.py": "e8dc70755717650550cca81f1360b4e28760fe565511681090751010b8343041",
+    "transport_numerical_gate.py": "c03429caf2d04b0796134a82a95a0d9e4e3e498df836d9a8b427f85cdcbb542e",
+    "transport_solver.py": "5cab0ec41ce99c6dccb4f2407fad2a336bcad286b004ace02e60be8002604c56",
+    "transport_study.py": "ac36a4d020b79962de6c33550fe07c76e1aade9371a55ef0e4593c03de3aa6d5"
+  },
+  "numerical_gate": {
+    "count": 30,
+    "process": "NUMERICAL_PROCESS_V1.json",
+    "process_sha256": "88f0390f165792d35b959150481b7e2d4db07865ac41939fe2f1477a641dd4c4",
+    "required_passed": true,
+    "result": "NUMERICAL_RESULT_V1.json",
+    "sha256": "1bbb8efaf2a85861054a16c14c8e2f87493441b9fa4b0b6ef7b7797c61f0512a"
+  },
+  "order": {
+    "137": [
+      "task_bp32",
+      "task_bp64",
+      "transport_ggn64"
+    ],
+    "311": [
+      "task_bp64",
+      "transport_ggn64",
+      "task_bp32"
+    ],
+    "557": [
+      "transport_ggn64",
+      "task_bp32",
+      "task_bp64"
+    ]
+  },
+  "parity": {
+    "held_gate_changes_allowed": 0,
+    "held_metric_max_abs": 2e-06,
+    "native_feature_max_abs": 2e-05,
+    "raw_head_max_abs": 7e-05,
+    "transport_state_max_abs": 1e-08
+  },
+  "prepared_for_final_code_review_at_utc": "2026-11-29T02:09:11.719631+00:00",
+  "quality_gate": {
+    "current_nll_gain_min": 0.1,
+    "past_nll_gain_min": 0.05,
+    "protected_nll_increase_max": 0.1,
+    "protected_top1_loss_max": 0.02,
+    "requires_both_development_and_held": true
+  },
+  "runner_sha256": "ac36a4d020b79962de6c33550fe07c76e1aade9371a55ef0e4593c03de3aa6d5",
+  "runtime": {
+    "device": "cpu",
+    "executable": "/home/qq/.venvs/rocm10/bin/python",
+    "full_native_binary_dependency_closure_attested": false,
+    "interop_threads": 1,
+    "numpy": "2.5.2",
+    "python_version": "3.14.4",
+    "threads": 1,
+    "torch": "2.13.0+rocm10.0.0"
+  },
+  "schema": "hepta.transport-original-objective-study-protocol.v1",
+  "scientific_claims": {
+    "FinalUse": false,
+    "foundation_model_achieved": false,
+    "gradient_free": false,
+    "production_adoption": false,
+    "replaces_general_bp": false,
+    "single_closed_form_training": false
+  },
+  "seed_input_sha256": {
+    "137": {
+      "hcsn-9de7-betaedit-study/task_bp32-137.npz": "90ff7eabe4dac6f6e2c14e3aa9c772ed99fb73746364ef1065643896299d8032",
+      "hcsn-rls-edit-1140569/run/137/basis.npz": "af7f96eaf1e3de6cb997678fea34be8d05e77ac2d0f4fc6074d9daeb6c93cfd2",
+      "hcsn-rls-edit-1140569/run/137/held.json": "900e8b0d80f3f6fbf01093fc109d4435aae8528ad3f98b5ffcd8cae6b43bbbd2",
+      "hcsn-rls-edit-1140569/run/137/held.npz": "8925db7ec42bab0d38a13795201f95371146bf6c584fd805b13dd4bef4dee5f9",
+      "hcsn-sustained-1140569/whole_edit/full_bp-137/epoch4.pt": "cdf99ad47ae80967a97b861f8d539a073fdeadfb1a9768951e45f5b70f9ef8d4"
+    },
+    "311": {
+      "hcsn-9de7-betaedit-study/task_bp32-311.npz": "1199fe7e103e710b8b7caad9cc104280ba949c1ac6028ffb53a09b0c2e8ab540",
+      "hcsn-rls-edit-1140569/run/311/basis.npz": "d2e905d67b336ba3091825076d91986db9e50bc2f84b0bf491f7d3c69d05ba5b",
+      "hcsn-rls-edit-1140569/run/311/held.json": "a9124cc08c8e49aaa7b19f8b2f1de5f9f3c0b0920df985bd2f176bfcb1f3262c",
+      "hcsn-rls-edit-1140569/run/311/held.npz": "4e75be227a493d057dda4231211e1b4e56cec6c69730bfd1dbbd72caaad62ea3",
+      "hcsn-sustained-1140569/whole_edit/full_bp-311/epoch4.pt": "674e1489cf3020d9013aa3ade1fbca8b99e235a21ee04de8012e862c8ed28bba"
+    },
+    "557": {
+      "hcsn-9de7-betaedit-study/task_bp32-557.npz": "2e1c87c7d91e8946a50734c5f4be1c7956baf8d16f186b8de15bcf5df4ec1f8d",
+      "hcsn-rls-edit-1140569/run/557/basis.npz": "18ea07d54ef3788ef4ca7b393c087cba7447a84e69061a28e496a9ec0b19e772",
+      "hcsn-rls-edit-1140569/run/557/held.json": "27ec5540725f00f26ca72e0e366df9a40998db2b4076198cdbd2eceb98b07e1a",
+      "hcsn-rls-edit-1140569/run/557/held.npz": "85a415616090f7b6b5d0cd5556dab0d6431a85e7903aef3509c2ddac33063d0d",
+      "hcsn-sustained-1140569/whole_edit/full_bp-557/epoch4.pt": "8e31faf9f7e9a8f11474ebe1ccb3db2f87aaedf20f85e543969e128e2fb79dc8"
+    }
+  },
+  "seeds": [
+    137,
+    311,
+    557
+  ],
+  "solver_rule": {
+    "accepted_damping_divisor": 3.0,
+    "alphas": [
+      1.0,
+      0.5,
+      0.25,
+      0.125,
+      0.0625,
+      0.03125
+    ],
+    "armijo": 0.0001,
+    "deployment_gain": 0.25,
+    "epsilon": 1e-12,
+    "initial_damping_scale": 0.001,
+    "minimum_damping_scale": 1e-08,
+    "outer_iterations": 6,
+    "pcg_iterations": 8,
+    "pcg_relative_residual": 0.001,
+    "psd_relative_tolerance": 1e-10,
+    "rejected_damping_multiplier": 10.0
+  },
+  "splits": {
+    "chronological_stages": 6,
+    "development": 1147,
+    "held": 1311,
+    "held_actors": 16,
+    "parent_parameters": 731168,
+    "protected_train_clip_anchors": 128,
+    "text_prompts": 72,
+    "train": 4984,
+    "writable_head_shape": [
+      96,
+      256
+    ]
+  }
+}

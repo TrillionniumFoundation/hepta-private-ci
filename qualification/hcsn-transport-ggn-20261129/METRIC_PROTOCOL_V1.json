@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.shared-head-metric-numerical-protocol.v1",
+  "runner_sha256": "a06c53b29772bccc9a0e54fc177ee4e62892d3c50922cfae45e439f2af12d299",
+  "native_readout": {
+    "path": "/home/qq/.local/share/hepta-research/hcsn-rls-edit-1140569/rls_core.py",
+    "sha256": "e9fbbb8dd0b97d662342043b033eb288f268a0e707ea48205ee9d5c4eddfc8c8"
+  },
+  "basis": {
+    "137": {
+      "path": "/home/qq/.local/share/hepta-research/hcsn-rls-edit-1140569/run/137/basis.npz",
+      "bytes": 2319209,
+      "sha256": "af7f96eaf1e3de6cb997678fea34be8d05e77ac2d0f4fc6074d9daeb6c93cfd2"
+    },
+    "311": {
+      "path": "/home/qq/.local/share/hepta-research/hcsn-rls-edit-1140569/run/311/basis.npz",
+      "bytes": 2319870,
+      "sha256": "d2e905d67b336ba3091825076d91986db9e50bc2f84b0bf491f7d3c69d05ba5b"
+    },
+    "557": {
+      "path": "/home/qq/.local/share/hepta-research/hcsn-rls-edit-1140569/run/557/basis.npz",
+      "bytes": 2320694,
+      "sha256": "18ea07d54ef3788ef4ca7b393c087cba7447a84e69061a28e496a9ec0b19e772"
+    }
+  },
+  "normalizer_eps": 1e-12,
+  "scope": {
+    "purpose": "Numerical audit of shared normalized frozen head W using M=W W^T and QR compact factor; no learning experiment",
+    "arrays_selected": [
+      "train",
+      "dev",
+      "text",
+      "W0"
+    ],
+    "excluded": [
+      "label arrays",
+      "held evaluation",
+      "checkpoint writes",
+      "full encoder execution",
+      "training",
+      "quality or speed benefit claims"
+    ],
+    "host": "ai395",
+    "executable": "/home/qq/.venvs/rocm10/bin/python",
+    "device": "cpu",
+    "threads": 1,
+    "criteria": {
+      "real_inputs_fp64_gram_and_qr_max_abs_error_lt": 1e-10,
+      "synthetic_jacobian_min_relative_frobenius_error_lt": 1e-08,
+      "zero_norm_exact": true,
+      "epsilon_breaks_scale_symmetry": true,
+      "rank_deficient_cancellation": "Retain observed counterexample; no pass criterion for universal substitution"
+    },
+    "interpretation": "The PSD parameter domain preserves the real-number shared-cosine function class because 256>=96. It is not lower model capacity, a trained model, an unconditional floating-point replacement, or general BP replacement.",
+    "input_archive_hashing": "Complete bytes are hashed for identity; only the four named arrays are decoded. No label or held-array evaluation."
+  }
+}
