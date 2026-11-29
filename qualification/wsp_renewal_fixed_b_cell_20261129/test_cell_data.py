@@ -26,8 +26,10 @@ class DataTests(unittest.TestCase):
         self.assertEqual(value["optimal_actions"],[[1],[5]])
         self.assertTrue(value["support_unique"])
         self.assertEqual(work["fixed_b_exact_DPs_completed"],1)
-        with self.assertRaisesRegex(ValueError,"saved UB policy"):
+        with self.assertRaisesRegex(ValueError,"saved UB policy") as caught:
             fixed_b_optimum(graph(),scores,[5,5],{},lambda:None)
+        self.assertIn("expected_action",str(caught.exception))
+        self.assertIn("rebuilt_action",str(caught.exception))
 
     def test_terminal_tie_keeps_stop_in_fixed_b_family(self):
         g=graph();g["masks"][0][1]=False;g["edges"][0][0]=[]
@@ -83,9 +85,12 @@ class DataTests(unittest.TestCase):
                 SimpleNamespace(strict_scores=scores),
                 SimpleNamespace(head=lambda base:np.zeros((4,49))))
             work={}
-            with self.assertRaisesRegex(ValueError,"NUMERICAL_PROFILE_UNQUALIFIED"):
+            with self.assertRaisesRegex(ValueError,"NUMERICAL_PROFILE_UNQUALIFIED") as caught:
                 preflight_parent(11,root,dict(fits={"11":spec}),bank,root,
                     dict(target_archive_sha256={"11":pin["sha256"]}),modules,work,lambda:None)
+            self.assertIn("world_index",str(caught.exception))
+            self.assertIn("observed_sha256",str(caught.exception))
+            self.assertIn("expected_sha256",str(caught.exception))
             self.assertEqual(calls,["synthetic_score_return"])
             self.assertEqual(work["parent_score_calls_completed"],1)
             self.assertNotIn("fixed_b_exact_DP_attempts",work)

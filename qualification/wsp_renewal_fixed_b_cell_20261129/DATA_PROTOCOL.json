@@ -3,8 +3,8 @@
   "status": "DRAFT_DATA_CONTROLS_ONLY_NO_REAL_MODEL_RUN",
   "source_sha256": {
     "cell_io.py": "493802fb73cedf8ee7deb367171a6747311c1bb0bb3f68bcce13b45bacb15511",
-    "cell_data.py": "df4a419ff31f0228b55a7d29c3e34cde6d9e6b2121de2bd06aba085189e73e42",
-    "test_cell_data.py": "2580d7665e9d17101a6650cfec823a7121955954d888689e8def53690c97a3cc"
+    "cell_data.py": "895b2e1320020c8045fe7334edb33e35be1edeb3578b9897f3884e30cea30a9d",
+    "test_cell_data.py": "6d45f3236b6f5baca6bd7fb9f5cd34e18bb1147e023aaae0f46114cb8a61e39d"
   },
   "core_protocol_sha256": "2ed19162007127c41b2a8cbcd2b8e36d433c9e6a0f48a6b35e970b0cafabb712",
   "original_protocol_sha256": "adca7eed0c7dc63a5d884fc44f8e8431d7dae56eb44d0566d522eb8dae405d10",
@@ -35,5 +35,6 @@
   "inputs_transport": "Official Colab 32MiB single-file RLIMIT_FSIZE: original220MB ZIP cannot stage directly; a complete authenticated minimal170 archive must fit the cap. Download/extract/hash costs belong to the job, not zero-cost prelude.",
   "real_model_calls": 0,
   "optimizer_calls": 0,
-  "candidate_changes": 0
+  "candidate_changes": 0,
+  "failure_diagnostics": "First score mismatch retains world index and expected/observed SHA; first Bellman mismatch retains node and both actions without raw scores or another evaluation."
 }

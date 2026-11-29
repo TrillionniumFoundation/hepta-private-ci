@@ -37,7 +37,9 @@ def fixed_b_optimum(graph, scores, target, work, budget):
         optimal[node] = sorted(-a for value, a in options if value == values[node])
     count(work, budget, "fixed_b_exact_DPs_completed")
     if observed != target:
-        raise ValueError("fixed saved UB policy/tie differs from source-owned Bellman result")
+        node = next(i for i in range(n) if observed[i] != target[i])
+        raise ValueError("fixed saved UB policy/tie differs: "
+            + str(dict(node=node, expected_action=target[node], rebuilt_action=observed[node])))
     support = positive_support(checked, target, work, budget)
     return dict(initial=pair(values[initial]), optimal_actions=optimal, support=support,
         support_unique=all(len(optimal[node]) == 1 for node in support))
@@ -86,13 +88,18 @@ def preflight_parent(fit, inputs, original, bank, target_root, protocol, modules
             count(work, budget, "parent_score_rows_completed", len(h))
             score_sha = array_hash(scores)
             if score_sha != manifest[index]["scores_sha256"]["original_belief"]:
-                raise ValueError("NUMERICAL_PROFILE_UNQUALIFIED: full six-score bit parity")
+                raise ValueError("NUMERICAL_PROFILE_UNQUALIFIED: full six-score bit parity; "
+                    + str(dict(world_index=int(index), observed_sha256=score_sha,
+                        expected_sha256=manifest[index]["scores_sha256"]["original_belief"])))
             count(work, budget, "full_six_score_bit_parity_passes")
             raw_target = archive[str(index) + "/fixed_b_actions"]
             if raw_target.dtype != np.dtype("int8") or raw_target.shape != (len(h),):
                 raise ValueError("original optimal action dtype/shape")
             target = raw_target.tolist()
-            upper = fixed_b_optimum(graph, scores, target, work, budget)
+            try:
+                upper = fixed_b_optimum(graph, scores, target, work, budget)
+            except ValueError as error:
+                raise ValueError("world_index=" + str(index) + "; " + str(error)) from error
             count(work, budget, "parent_F64_DP_attempts")
             old_report, old_detail = value_graph.evaluate(graph, scores)
             count(work, budget, "parent_F64_DPs_completed")
