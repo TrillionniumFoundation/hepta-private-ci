@@ -14,7 +14,7 @@ pub(super) fn validate_step(
     plan: &SequentialPlan,
     step: &TrajectoryStep,
     bytes: &mut Vec<u8>,
-) -> Result<(i128, i128, i128, i128), SequentialError> {
+) -> Result<(i128, i128, i128, i128, u64, u64), SequentialError> {
     if !step.complete_actions {
         return insufficient(SequentialEvidenceGap::IncompleteActions);
     }
@@ -91,7 +91,14 @@ pub(super) fn validate_step(
     if rho == 0 && evaluation != 0 {
         return insufficient(SequentialEvidenceGap::NumericResolution);
     }
-    Ok((rho, q, divide(direct_sum, SCALE)?, i128::from(reward.raw())))
+    Ok((
+        rho,
+        q,
+        divide(direct_sum, SCALE)?,
+        i128::from(reward.raw()),
+        behavior as u64,
+        evaluation as u64,
+    ))
 }
 
 pub(super) fn divide(numerator: i128, denominator: i128) -> Result<i128, SequentialError> {

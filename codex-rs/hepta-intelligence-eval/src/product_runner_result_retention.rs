@@ -90,11 +90,11 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
             candidate,
             baseline,
             policy,
-            TemporalNumericProfile::SnipsQ64V2,
+            TemporalNumericProfile::StrictSupportV3,
         )
     }
 
-    /// Recover the exact pre-fix numeric job for historical access only.
+    /// Recover the original SNIPS-v1 numeric job for historical access only.
     /// Start/recompute reject this handle before release or computation.
     pub fn recover_legacy_retained_evaluation_v2_readonly<A: HoldoutAnchorAuthorityV1>(
         &self,
@@ -111,6 +111,26 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
             baseline,
             policy,
             TemporalNumericProfile::LegacySnipsV1,
+        )
+    }
+
+    /// Recover only the former SNIPS-Q64-v2 numeric job for historical access.
+    /// No automatic profile probing, new computation or current qualification.
+    pub fn recover_snips_q64_retained_evaluation_v2_readonly<A: HoldoutAnchorAuthorityV1>(
+        &self,
+        storage: ProductInputRetentionStorageV1<A>,
+        product: &ProductFrozenEvaluationPlanV1,
+        candidate: &TemporalEvaluationPlan,
+        baseline: &TemporalEvaluationPlan,
+        policy: ProductEvaluationRetentionPolicyV2,
+    ) -> Result<RetainedProductEvaluationV2<A>, ProductInputRetentionErrorV1> {
+        self.recover_result_with_profile(
+            storage,
+            product,
+            candidate,
+            baseline,
+            policy,
+            TemporalNumericProfile::SnipsQ64V2,
         )
     }
 
@@ -317,6 +337,7 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         retained: &mut RetainedProductEvaluationV2<A>,
     ) -> Result<TemporalNumericProfile, ProductInputRetentionErrorV1> {
         for profile in [
+            TemporalNumericProfile::StrictSupportV3,
             TemporalNumericProfile::SnipsQ64V2,
             TemporalNumericProfile::LegacySnipsV1,
         ] {
@@ -361,7 +382,7 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
             candidate,
             baseline,
             policy,
-            TemporalNumericProfile::SnipsQ64V2,
+            TemporalNumericProfile::StrictSupportV3,
         )
     }
 

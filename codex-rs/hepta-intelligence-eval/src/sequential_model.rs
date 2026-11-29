@@ -38,6 +38,7 @@ pub struct SequentialPlan {
     pub observation_generation: Generation,
     pub outcome_watermark: u64,
     pub minimum_trajectories: usize,
+    /// Certified on exact products of the supplied probability ratios.
     pub minimum_depth_ess: FixedQ32,
     pub maximum_step_ratio: FixedQ32,
     pub maximum_cumulative_ratio: FixedQ32,
@@ -99,6 +100,7 @@ pub struct TrajectoryEstimate {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct DepthSupport {
     pub depth: u16,
+    /// Diagnostic ESS of rounded cumulative weights, not a conservative exact-ratio bound.
     pub effective_sample_size: FixedQ32,
     pub maximum_cumulative_weight: FixedQ32,
     pub positive_weight_trajectories: usize,
