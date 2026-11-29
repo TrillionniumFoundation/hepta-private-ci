@@ -76,7 +76,10 @@ pub(crate) fn convert(input: Input) -> Option<Timestamp> {
     assert!(words[6] <= 1, "native timestamp nanosecond validity flag");
     Some(Timestamp {
         seconds: words[2] as i64,
-        nanoseconds: u32::try_from(words[3]).expect("native fraction fits u32"),
+        nanoseconds: match u32::try_from(words[3]) {
+            Ok(value) => value,
+            Err(error) => panic!("native fraction fits u32: {error:?}"),
+        },
         milliseconds: words[4] as i64,
     })
 }

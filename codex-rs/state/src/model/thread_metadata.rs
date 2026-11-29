@@ -653,12 +653,13 @@ pub(crate) fn anchor_from_item(
 pub(crate) fn datetime_to_epoch_millis(dt: DateTime<Utc>) -> i64 {
     #[cfg(feature = "hia-native")]
     {
-        crate::hia_datetime_timestamp::convert(crate::hia_datetime_timestamp::Input::Parts {
+        match crate::hia_datetime_timestamp::convert(crate::hia_datetime_timestamp::Input::Parts {
             seconds: dt.timestamp(),
             nanoseconds: dt.timestamp_subsec_nanos(),
-        })
-        .expect("existing UTC timestamp is representable")
-        .milliseconds
+        }) {
+            Some(value) => value.milliseconds,
+            None => panic!("existing UTC timestamp is representable"),
+        }
     }
     #[cfg(not(feature = "hia-native"))]
     {
@@ -683,10 +684,12 @@ pub(crate) fn epoch_millis_to_datetime(value: i64) -> Result<DateTime<Utc>> {
     let datetime = crate::hia_datetime_timestamp::convert(
         crate::hia_datetime_timestamp::Input::Milliseconds(millis),
     )
-    .map(|value| {
-        DateTime::<Utc>::from_timestamp(value.seconds, value.nanoseconds)
-            .expect("native timestamp fits the existing UTC storage type")
-    });
+    .map(
+        |value| match DateTime::<Utc>::from_timestamp(value.seconds, value.nanoseconds) {
+            Some(datetime) => datetime,
+            None => panic!("native timestamp fits the existing UTC storage type"),
+        },
+    );
     #[cfg(not(feature = "hia-native"))]
     let datetime = DateTime::<Utc>::from_timestamp_millis(millis);
     datetime.ok_or_else(|| anyhow::anyhow!("invalid unix timestamp millis: {value}"))
@@ -697,10 +700,12 @@ pub(crate) fn epoch_seconds_to_datetime(value: i64) -> Result<DateTime<Utc>> {
     let datetime = crate::hia_datetime_timestamp::convert(
         crate::hia_datetime_timestamp::Input::Seconds(value),
     )
-    .map(|value| {
-        DateTime::<Utc>::from_timestamp(value.seconds, value.nanoseconds)
-            .expect("native timestamp fits the existing UTC storage type")
-    });
+    .map(
+        |value| match DateTime::<Utc>::from_timestamp(value.seconds, value.nanoseconds) {
+            Some(datetime) => datetime,
+            None => panic!("native timestamp fits the existing UTC storage type"),
+        },
+    );
     #[cfg(not(feature = "hia-native"))]
     let datetime = DateTime::<Utc>::from_timestamp(value, 0);
     datetime.ok_or_else(|| anyhow::anyhow!("invalid unix timestamp seconds: {value}"))
