@@ -682,6 +682,29 @@ debug = "limited"
 inherits = "test"
 opt-level = 0
 
+
+# Keep encrypted Matrix store initialization inside the existing startup budget.
+# Preserve KDF rounds and development checks while optimizing the measured owners.
+[profile.test.package."matrix-sdk-store-encryption:0.19.1"]
+opt-level = 3
+debug-assertions = true
+overflow-checks = true
+
+[profile.test.package."sha2:0.11.0"]
+opt-level = 3
+debug-assertions = true
+overflow-checks = true
+
+[profile.ci-test.package."matrix-sdk-store-encryption:0.19.1"]
+opt-level = 3
+debug-assertions = true
+overflow-checks = true
+
+[profile.ci-test.package."sha2:0.11.0"]
+opt-level = 3
+debug-assertions = true
+overflow-checks = true
+
 [patch.crates-io]
 # Share Matrix's time floor while keeping the audited Rama 0.3 Rust sources.
 rama-crypto = { path = "third_party/rama-crypto-0.3.0" }
