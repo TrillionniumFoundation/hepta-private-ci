@@ -1,0 +1,288 @@
+{
+  "schema": "hepta.router-online-qualification.v1",
+  "base_remote_commit": "c076d74a013a9be0b969fd42c3932fdcee74e3f0",
+  "original_router_blob": "27c0fe6fda1815718fd60d1fc7296a006b74133c",
+  "tests": {
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "cell_experiments.online_v4.test_circuit_router_online",
+      "cell_experiments.online_v4.test_circuit_router",
+      "-v"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 13.523997434000194,
+    "log_sha256": "bf23c02b0d31d28201d025eec7183e11a2845df98b43372aa308f3e1f5e60ae3"
+  },
+  "test_count": 9,
+  "test_failures": 0,
+  "test_skips": 0,
+  "benchmark": {
+    "historical": {
+      "reader": {
+        "observations": [
+          {
+            "cost": {
+              "callback_calls": 4,
+              "self_cpu_seconds": 0.002417216,
+              "waited_child_cpu_seconds": 2.220446049250313e-16,
+              "wall_seconds": 0.00494342899764888
+            },
+            "method": "refit",
+            "round": 1,
+            "router_digest": "a8e79ba217bc80f97b2a7087d5222233b0444bd68bcc1a2394c38e1588685830"
+          },
+          {
+            "coefficient_max_absolute_difference": 5.551115123125783e-17,
+            "cost": {
+              "callback_calls": 4,
+              "self_cpu_seconds": 0.004043980000000003,
+              "waited_child_cpu_seconds": 2.220446049250313e-16,
+              "wall_seconds": 0.008556588996725623
+            },
+            "method": "incremental",
+            "round": 1,
+            "router_digest": "4572ed954a82a4ffcd00bd3eb66ff181073756dd5864e6d1cff6f38dc9c4b95a"
+          }
+        ],
+        "state_digest": "0ef4454bbd3494074a751af00e2e232a78aeaa09c8b0d64017a98da3711cd93f",
+        "totals": {
+          "incremental": {
+            "callback_calls": 4,
+            "self_cpu_seconds": 0.004043980000000003,
+            "waited_child_cpu_seconds": 2.220446049250313e-16,
+            "wall_seconds": 0.008556588996725623
+          },
+          "refit": {
+            "callback_calls": 4,
+            "self_cpu_seconds": 0.002417216,
+            "waited_child_cpu_seconds": 2.220446049250313e-16,
+            "wall_seconds": 0.00494342899764888
+          }
+        }
+      },
+      "source": {
+        "observations": [
+          {
+            "cost": {
+              "callback_calls": 4,
+              "self_cpu_seconds": 0.002758805000000031,
+              "waited_child_cpu_seconds": 2.220446049250313e-16,
+              "wall_seconds": 0.005381230999773834
+            },
+            "method": "refit",
+            "round": 1,
+            "router_digest": "5f920a24330dc0c10a8670f0b49d597e0e9997a8998f1b4e10c996f538dde0e1"
+          },
+          {
+            "coefficient_max_absolute_difference": 5.551115123125783e-17,
+            "cost": {
+              "callback_calls": 4,
+              "self_cpu_seconds": 0.004098968000000036,
+              "waited_child_cpu_seconds": 2.220446049250313e-16,
+              "wall_seconds": 0.008895489998394623
+            },
+            "method": "incremental",
+            "round": 1,
+            "router_digest": "861f8c88b4deb8ae2c36c94331151453cba75a648cb5918747800e184cf61671"
+          }
+        ],
+        "state_digest": "964c7d1d66f110f464abb1d5b7e298429a9b47af47f4e203d8943a01fd89b74f",
+        "totals": {
+          "incremental": {
+            "callback_calls": 4,
+            "self_cpu_seconds": 0.004098968000000036,
+            "waited_child_cpu_seconds": 2.220446049250313e-16,
+            "wall_seconds": 0.008895489998394623
+          },
+          "refit": {
+            "callback_calls": 4,
+            "self_cpu_seconds": 0.002758805000000031,
+            "waited_child_cpu_seconds": 2.220446049250313e-16,
+            "wall_seconds": 0.005381230999773834
+          }
+        }
+      }
+    },
+    "historical_duplicate_refused_without_calls": true,
+    "new_model_forward_calls": 0,
+    "protocol_digest": "f88402e43b25dd2dbbe7d1eaf284a89e0d0cf3f049b8614072d8278bfa5ec2dd",
+    "scope": "Scripted callbacks and new repository checks; historical generation bytes replayed exactly. Timings exclude Python import/startup and do not measure new neural inference or cross-user improvement.",
+    "scripted": {
+      "observations": [
+        {
+          "cost": {
+            "callback_calls": 4,
+            "self_cpu_seconds": 0.012756185000000031,
+            "waited_child_cpu_seconds": 0.42532,
+            "wall_seconds": 0.45123135600442765
+          },
+          "method": "refit",
+          "round": 1,
+          "router_digest": "5268fab276f15c1d538b9e493ec130b9c18971110421499e593998cb4382ec96"
+        },
+        {
+          "coefficient_max_absolute_difference": 5.551115123125783e-17,
+          "cost": {
+            "callback_calls": 4,
+            "self_cpu_seconds": 0.013789814000000011,
+            "waited_child_cpu_seconds": 0.3980939999999999,
+            "wall_seconds": 0.4303221919981297
+          },
+          "method": "incremental",
+          "round": 1,
+          "router_digest": "b6a8786450c8d5542393497810591556ffdfeced7c84742536049e6fd42df4ca"
+        },
+        {
+          "cost": {
+            "callback_calls": 4,
+            "self_cpu_seconds": 0.01608128799999997,
+            "waited_child_cpu_seconds": 0.43158900000000017,
+            "wall_seconds": 0.4623709129955387
+          },
+          "method": "incremental",
+          "round": 2,
+          "router_digest": "e071ac0c1a9e91a7505ccf9864262c579a8337f7293ae8f199f083ff87b5181b"
+        },
+        {
+          "coefficient_max_absolute_difference": 2.220446049250313e-16,
+          "cost": {
+            "callback_calls": 8,
+            "self_cpu_seconds": 0.024500670999999974,
+            "waited_child_cpu_seconds": 0.8325739999999999,
+            "wall_seconds": 0.8920716089996858
+          },
+          "method": "refit",
+          "round": 2,
+          "router_digest": "4e3f8f151857c2000e3224d0350806f00c5b38e4c90220243739810f50b1f13a"
+        },
+        {
+          "cost": {
+            "callback_calls": 12,
+            "self_cpu_seconds": 0.05090187300000004,
+            "waited_child_cpu_seconds": 1.3689399999999998,
+            "wall_seconds": 1.4827058459995897
+          },
+          "method": "refit",
+          "round": 3,
+          "router_digest": "d9968fb4cb901e96574c16e82cdfb190d08a3da8c99a4acc2060eec38480b16f"
+        },
+        {
+          "coefficient_max_absolute_difference": 3.3306690738754696e-16,
+          "cost": {
+            "callback_calls": 4,
+            "self_cpu_seconds": 0.016877829999999983,
+            "waited_child_cpu_seconds": 0.44273700000000016,
+            "wall_seconds": 0.48319860799529124
+          },
+          "method": "incremental",
+          "round": 3,
+          "router_digest": "3fd3ae3b0c149e792f7caf095235f6666048492e9aa9ecd2f288256d1f5cf476"
+        },
+        {
+          "cost": {
+            "callback_calls": 4,
+            "self_cpu_seconds": 0.01362771500000004,
+            "waited_child_cpu_seconds": 0.4134979999999998,
+            "wall_seconds": 0.4444519399985438
+          },
+          "method": "incremental",
+          "round": 4,
+          "router_digest": "6fa9e7381c3f2ae917861ac84e07e3312342eace5f1902ef003d6535fe8af698"
+        },
+        {
+          "coefficient_max_absolute_difference": 2.220446049250313e-16,
+          "cost": {
+            "callback_calls": 16,
+            "self_cpu_seconds": 0.04946455500000002,
+            "waited_child_cpu_seconds": 1.6773680000000004,
+            "wall_seconds": 1.7766216329982853
+          },
+          "method": "refit",
+          "round": 4,
+          "router_digest": "545507f76221f96a50e69f581bb38499eb6580160a52403160240bc89aba860f"
+        }
+      ],
+      "state_digest": "6d2c97d90f9b4c14acf06ef64fde210a2f526d19105901ace911e5f3f8585e01",
+      "totals": {
+        "incremental": {
+          "callback_calls": 16,
+          "self_cpu_seconds": 0.060376647000000006,
+          "waited_child_cpu_seconds": 1.685918,
+          "wall_seconds": 1.8203436529875034
+        },
+        "refit": {
+          "callback_calls": 40,
+          "self_cpu_seconds": 0.13762328400000007,
+          "waited_child_cpu_seconds": 4.304202,
+          "wall_seconds": 4.6026304440019885
+        }
+      }
+    }
+  },
+  "benchmark_outer": {
+    "command": [
+      "python",
+      "/workspace/scratch/481716a03823/cell-work/qualification/router-online-20261128/benchmark.py",
+      "/workspace/scratch/481716a03823/cell-work/evidence/benchmark-attempt1",
+      "--archive-root",
+      "/workspace/scratch/5bdf905e9cad/hepta-current"
+    ],
+    "exit_code": 0,
+    "outer_wall_seconds": 6.758537771005649,
+    "log_sha256": "4c788fb0e4e1f8ad1240523822eeb759d14324f8670d0bf28a18ff109ee870d9"
+  },
+  "format": {
+    "command": [
+      "/workspace/scratch/5bdf905e9cad/learning-tools/bin/just",
+      "fmt"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.4223776330036344,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "files": {
+      "scripts/cell_experiments/online_v4/circuit_router_online.py": {
+        "before_sha256": "deaee622aa6cd4124fe32626a6e78378e7ca2e65253deebd511742b5d1b7b914",
+        "after_sha256": "352634f4838a2ba8e7c9f7eb832c4594e37ebaa8f9d8d3f8812aa22efbe73b54",
+        "ast_equal": true
+      },
+      "scripts/cell_experiments/online_v4/test_circuit_router_online.py": {
+        "before_sha256": "8fe4dc147066ad2766c2e3634ba6d42254d9934936f6cef608a07157d0bb33c7",
+        "after_sha256": "99e5525410b649c6e6e0d679839e6df97922825c8e234828fa618b339ffdc6c8",
+        "ast_equal": true
+      }
+    }
+  },
+  "runner_format": {
+    "command": [
+      "uv",
+      "run",
+      "--offline",
+      "--frozen",
+      "--project",
+      "scripts",
+      "ruff",
+      "format",
+      "/workspace/scratch/481716a03823/cell-work/qualification/router-online-20261128/benchmark.py"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.0994278159996611,
+    "stdout": "1 file reformatted\n",
+    "stderr": "",
+    "before_sha256": "2834aa01564c359e97e26ecb9dd11e543ef3b1ebd663e523062cc30cb419d492",
+    "after_sha256": "ab72a60377c3843896cd4538729e8c4169dc606699a2f7536d8013d0061c7351",
+    "ast_equal": true,
+    "earlier_edit": "removed unused from dataclasses import asdict; no reference existed"
+  },
+  "raw_evidence": {
+    "path": "raw-evidence.tar.gz",
+    "bytes": 113523,
+    "sha256": "699a9b2a602ea2bde2d9bde1548003c00747673804b502e1d9ea3ed6956b9321"
+  },
+  "published_source_sha256": {
+    "scripts/cell_experiments/online_v4/circuit_router_online.py": "352634f4838a2ba8e7c9f7eb832c4594e37ebaa8f9d8d3f8812aa22efbe73b54",
+    "scripts/cell_experiments/online_v4/test_circuit_router_online.py": "99e5525410b649c6e6e0d679839e6df97922825c8e234828fa618b339ffdc6c8",
+    "qualification/router-online-20261128/benchmark.py": "ab72a60377c3843896cd4538729e8c4169dc606699a2f7536d8013d0061c7351"
+  }
+}

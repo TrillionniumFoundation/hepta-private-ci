@@ -38,6 +38,8 @@ def execution_binding():
         coding_sft.__file__,
         chat_protocol.__file__,
         data.__file__,
+        Path(__file__).with_name("circuit_router_online.py"),
+        Path(__file__).with_name("circuit_bundle_online.py"),
     ]
     return digest({Path(path).name: coding_sft.file_hash(path) for path in paths})
 
@@ -248,11 +250,42 @@ def training_graph(record, graph, cells, budget, generate, verify, directory):
 
 
 def fit_bundle(
-    records, models, graphs, budget, materials, out, *, parent=None, router_plan=None
+    records,
+    models,
+    graphs,
+    budget,
+    materials,
+    out,
+    *,
+    parent=None,
+    router_plan=None,
+    router_update="batch",
+    previous_state_path=None,
+    expected_state_digest=None,
 ):
     """Fit with actual local generations and retain every graph-search observation."""
     from contextlib import closing
 
+    if router_update == "append":
+        from .circuit_bundle_online import fit_bundle_append
+
+        return fit_bundle_append(
+            records,
+            models,
+            graphs,
+            budget,
+            materials,
+            out,
+            parent=parent,
+            router_plan=router_plan,
+            previous_state_path=previous_state_path,
+            expected_state_digest=expected_state_digest,
+        )
+    require(router_update == "batch", "unknown router update profile")
+    require(
+        previous_state_path is None and expected_state_digest is None,
+        "router state requires the explicit append profile",
+    )
     plan = (
         circuit_router.RouterPlan(execution_binding())
         if router_plan is None
