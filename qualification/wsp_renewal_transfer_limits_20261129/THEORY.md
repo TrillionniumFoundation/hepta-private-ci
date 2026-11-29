@@ -251,6 +251,47 @@ that achieves value 0.625 while Q_ORACLE mixing achieves only 0.125.
 Replacing continuation scores with task-optimal Q values is not an upper
 bound when learned terminal scores retain another calibration.
 
+### A decision-consistent score construction is not a minimum-norm edit
+
+There is a direct score construction for the relaxed optimal policy.
+Let m_B(s) be the actual score of the winning legal terminal action t_B(s),
+and r_B(s) be that same action's own-law payoff. Let Q_B^*(s,a) be the
+continuation return obtained by backing up U_B, including the original
+incremental fees. For any fixed positive scalar kappa, define statewise
+continuation scores
+
+    desired_score(s,a) = m_B(s) + kappa * (Q_B^*(s,a) - r_B(s)).
+
+Keep all terminal scores unchanged. Among continuations this is a positive
+affine transformation of Q_B^*. A continuation beats t_B exactly when
+its Q_B^* exceeds r_B. On equality, the original lowest-index rule chooses
+the same action as the Bellman recursion. Other terminals cannot defeat
+t_B under the fixed score ranking. Thus, in exact real arithmetic, these
+statewise scores implement U_B.
+
+This construction explains a missing unit conversion in absolute-Q score
+replacement. It does not prove that one shared Q147 matrix can represent
+the targets, that rounded F64 evaluation preserves their boundaries, or
+that this score assignment uses the smallest permitted parameter change.
+
+The existing scalar control makes the distinction concrete. With H=1,
+parent WAIT weight 0.75, terminal score m_B=0.875, terminal payoff r_B=0.125
+and optimal continuation return 0.625, kappa=1 prescribes WAIT score 1.375.
+Its weight increment 0.625 exceeds the original relative radius 0.375.
+Yet WAIT weight 1 already attains U_B=0.625 within that radius. Failure to
+fit the first score target therefore would not establish that the optimal
+policy is unreachable.
+
+A subsequent compiler should distinguish score-fitting error from policy
+feasibility. With B frozen, each desired winner gives linear Q-head
+inequalities, including the actual tie priorities. A minimum-norm solve
+can test one specified policy cell without forcing arbitrary score levels.
+Even infeasibility of that cell would not by itself rule out every optimal
+policy when several Bellman actions tie, or every policy with a smaller
+positive gain. Exact stored-head action replay and the original radius
+and task gates remain necessary. No such new fit or cell solve is performed
+by this mathematical addition.
+
 ## 7. Consequences for further work
 
 The two observed causal chains are now identified. The remaining blockers
