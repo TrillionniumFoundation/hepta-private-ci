@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.local-circuit-failure-validation.v1",
+  "published_base": "e38ad835e161b5d1c93a2e17e969277c8c8ad5fb",
+  "local_capsule_head": "e17d57acf8bbfc338e31161500a5e98b960e2fa7",
+  "command": "PYTHONPATH=scripts python -m unittest cell_experiments.online_v4.test_circuit_training_failures -v",
+  "status": "PASS",
+  "tests_run": 7,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "unittest_reported_seconds": 0.039,
+  "exec_tool_reported_seconds": 0.202348716,
+  "exec_exit_code": 0,
+  "neural_generation_calls": 0,
+  "test_scope": "Authored scripted engineering callbacks; original training_graph and append entry execute.",
+  "source_files": {
+    "scripts/cell_experiments/online_v4/circuit_bundle.py": {
+      "bytes": 20267,
+      "sha256": "2082ec6d32d79df2f186c64dc84cf6308dadcacbddb667f43dc4badaccf8b186"
+    },
+    "scripts/cell_experiments/online_v4/test_circuit_training_failures.py": {
+      "bytes": 10318,
+      "sha256": "5dc83a1e4868d08fe1b2097a2f3e12d38f53311dcb38d48bcd0b7906742a652d"
+    }
+  },
+  "recovery": "Both full source files were reconstructed from retained edit content and matched their independently printed pre-execution SHA256 exactly. The log is the verbatim text returned by the successful subsequent read, not a claimed recovery of the now-unavailable original file.",
+  "subsequent_checks": {
+    "existing_13_router_controls": "UNKNOWN: command started (exec session 5980), then execution environment disconnected before terminal evidence was obtained. Not counted as passed and not redispatched.",
+    "neural_failure_probe": "UNKNOWN: process-start tool reported exec-server transport disconnected and no dispatch or terminal receipt was obtained. No neural generation is claimed.",
+    "formatter": "NOT_RUN: execution environment became unavailable before just fmt.",
+    "desktop_readonly_environment_probe": "UNKNOWN: h shell request with idempotency key hepta-pouw-255f-circuit-inspect-v1 did not return; not retried."
+  },
+  "hosted_ci": "PENDING: original cell-experiments.yml discovers all test_*.py modules recursively.",
+  "scientific_qualification": false,
+  "production_training_authority": false
+}

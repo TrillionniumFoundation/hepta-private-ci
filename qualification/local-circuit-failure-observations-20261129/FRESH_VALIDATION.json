@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.local-circuit-failure-fresh-validation.v1",
+  "parent_commit": "e38ad835e161b5d1c93a2e17e969277c8c8ad5fb",
+  "scope": "New isolated environment; original disconnected attempts remain unknown.",
+  "final_validation": {
+    "command": "PYTHONPATH=scripts python -m unittest cell_experiments.online_v4.test_circuit_training_failures cell_experiments.online_v4.test_circuit_router cell_experiments.online_v4.test_circuit_router_online cell_experiments.online_v4.test_circuit_bundle_online -v",
+    "status": "PASS",
+    "tests_run": 21,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "reported_seconds": 13.822,
+    "exit_code": 0,
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "source_files": {
+      "scripts/cell_experiments/online_v4/circuit_bundle.py": {
+        "sha256": "672f73be0f01c0c98a8dc7d906f2b3518a77df0b7925448c2a66a4771fc776c6",
+        "bytes": 20440,
+        "semantic_ast_equal": true,
+        "allowed_import_removal": null
+      },
+      "scripts/cell_experiments/online_v4/test_circuit_training_failures.py": {
+        "sha256": "c5950836cf1065c988969681727e2df1ff9a65480a04a37f83fb07ea5e447c67",
+        "bytes": 12096,
+        "semantic_ast_equal": true,
+        "allowed_import_removal": "unused data import"
+      }
+    },
+    "sources_unchanged_after_test": true,
+    "reason": "One final combined execution on the exact formatted source resolves the source-version gap between prior 20-case and later 8-case observations.",
+    "neural_generation_calls": 0
+  },
+  "earlier_fresh_attempts": [
+    {
+      "status": "NOT_STARTED",
+      "reason": "Old circuit-env executable absent after environment replacement; shell exit 127, zero tests.",
+      "log": "FRESH_ENV_FAILURE.log"
+    },
+    {
+      "status": "PASS",
+      "tests_run": 20,
+      "reported_seconds": 13.776,
+      "source_sha256": "2082ec6d32d79df2f186c64dc84cf6308dadcacbddb667f43dc4badaccf8b186",
+      "test_sha256": "5dc83a1e4868d08fe1b2097a2f3e12d38f53311dcb38d48bcd0b7906742a652d",
+      "log": "FRESH_20_TESTS.log"
+    },
+    {
+      "status": "PASS",
+      "tests_run": 8,
+      "reported_seconds": 0.046,
+      "source_sha256": "672f73be0f01c0c98a8dc7d906f2b3518a77df0b7925448c2a66a4771fc776c6",
+      "test_sha256": "5bdf95158955a870d1e964e70255cab10745089d1ddefe33e5e03958095aaa22",
+      "log": "COMPAT_8_TESTS.log"
+    }
+  ],
+  "formatting": {
+    "command": "just fmt",
+    "exit_code": 0,
+    "ruff_version": "0.15.13",
+    "just_version": "1.51.0",
+    "first_format_elapsed_seconds": 0.162949886,
+    "final_format_elapsed_seconds": 0.059081978,
+    "first_format_preserved_full_AST": true,
+    "lint_followup": "Removed only the unused data import from the new test module.",
+    "final_ast_comparison": "Exact equality to the tested compatibility version after removing that one unused import; production bytes unchanged.",
+    "ruff_check": "PASS",
+    "git_diff_check": "PASS",
+    "before": {
+      "scripts/cell_experiments/online_v4/circuit_bundle.py": {
+        "sha256": "672f73be0f01c0c98a8dc7d906f2b3518a77df0b7925448c2a66a4771fc776c6",
+        "ast_sha256": "40b78185f27713d09636812dc6fb3e3b9fbce8ff39d7c2179bde7c72204e2df5"
+      },
+      "scripts/cell_experiments/online_v4/test_circuit_training_failures.py": {
+        "sha256": "5bdf95158955a870d1e964e70255cab10745089d1ddefe33e5e03958095aaa22",
+        "ast_sha256": "90a13f4263865373b211a1331ab8d4aaef4b0f54df39a87111b5db3698b63f96"
+      }
+    }
+  },
+  "compatibility_scope": "Python >=3.10 project metadata is retained. An exception lacking callable add_note is tested on Python3.12; no actual Python3.10 execution is claimed.",
+  "hosted_ci": "PENDING",
+  "source_epoch": "Unchanged execution-binding policy means preceding source epochs require their original sources or a new fit.",
+  "scientific_qualification": false,
+  "native_owner_authority": false
+}
