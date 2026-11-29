@@ -1,0 +1,65 @@
+{
+  "schema": "hepta-pocket4-current-readonly-status-attempt-v1",
+  "finished_utc": "2026-11-29 21:51:27 UTC",
+  "scope": "One bounded filenames-only search and one bounded metadata listing under the previously evidenced HeptaTrader neuron-learning work area. No model/checkpoint body, credential/config secrets or unrelated user directory was read.",
+  "search": {
+    "start_acknowledged": true,
+    "limits": {
+      "bytes": 1048576,
+      "entries": 2000,
+      "results": 25,
+      "seconds": 10
+    },
+    "terminal_status": "UNKNOWN",
+    "read_error": "native search helper unavailable or refused; receipt retained, do not relaunch uncertain starts",
+    "automatic_relaunch": false
+  },
+  "listing": {
+    "max_depth": 3,
+    "filename_pattern": "*status*.json",
+    "outcome": "NO_ELIGIBLE_REACHABLE_ENDPOINT",
+    "exit_code": 255,
+    "endpoint_attempts": [
+      {
+        "transport": "usb4",
+        "status": "failed",
+        "error": "timed out",
+        "elapsed_ms": 852.158,
+        "configured_interface_bound": true
+      },
+      {
+        "transport": "wifi",
+        "status": "failed",
+        "error": "timed out",
+        "elapsed_ms": 1201.614,
+        "configured_interface_bound": true
+      },
+      {
+        "transport": "tailscale",
+        "status": "failed",
+        "error": "timed out",
+        "elapsed_ms": 3002.324,
+        "configured_interface_bound": true
+      }
+    ],
+    "dial_elapsed_ms": 5056.177
+  },
+  "permissions_denial_observed": false,
+  "current_state_body_read": false,
+  "current_checkpoint_metadata_read": false,
+  "previous16341B_body_unverified": true,
+  "new_science_calls": 0,
+  "production_mutations": 0,
+  "old_unknown_status_preserved": true,
+  "cost": {
+    "remote_scientific_cpu": null,
+    "actual_remote_execution_not_established": true,
+    "controller_endpoint_probe_wall_ms": 5056.177
+  },
+  "evidence_sha256": {
+    "search_request_json": "aa8c7eed72f43649230f2b994208d7c26a25501f3ababdc123ea41a8009473e6",
+    "search_start_call_result_json": "4a8bf780add37a238ff2b950462ff5d1335a81e5ee5732528a80587b3edcfd4e",
+    "search_results_call_result_json": "c343c7417b279de780aa2fe2e876140031c6110afb917df3ab5789bd0e6be6f3",
+    "bounded_listing_call_result_json": "641b611a352821717a3373aa8894bc14f76fa85b112505d927966e3f169c300f"
+  }
+}
