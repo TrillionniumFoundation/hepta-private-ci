@@ -802,3 +802,6 @@ fn product_runner_rejects_changed_plans_before_consuming_or_releasing_holdout() 
 
 #[path = "product_input_codec_tests.rs"]
 mod input_codec_tests;
+
+#[path = "product_runner_retention_tests.rs"]
+mod retention_tests;
