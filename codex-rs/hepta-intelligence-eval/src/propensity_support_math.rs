@@ -51,3 +51,7 @@ impl U256 {
         self.0.iter().rev().cmp(other.0.iter().rev())
     }
 }
+
+#[cfg(test)]
+#[path = "propensity_support_tests.rs"]
+mod tests;
