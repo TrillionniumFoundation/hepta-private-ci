@@ -146,9 +146,12 @@ class LedgerTests(unittest.TestCase):
                 else:
                     changed["body"][field] = "0" * 64
                 changed["payload_sha256"] = digest(changed["body"])
-                with self.subTest(field=field), self.assertRaises(ValueError):
-                    ledger.append(changed, state["head"])
-                self.assertEqual(ledger.state(), state)
+                decoded = decode_packet(encode_packet(changed, contract), contract)
+                self.assertEqual(decoded, changed)
+                for representation in (changed, decoded):
+                    with self.subTest(field=field), self.assertRaises(ValueError):
+                        ledger.append(representation, state["head"])
+                    self.assertEqual(ledger.state(), state)
             self.assertEqual(
                 ledger.append(packets[1], state["head"])["status"], "accepted"
             )

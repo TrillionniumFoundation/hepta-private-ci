@@ -1,0 +1,35 @@
+{
+  "schema": "pft-nonzero-pin-followup-independent-review-v1",
+  "reviewer": "chain_audit",
+  "reviewed_utc": "2026-11-29T00:21:19.214314+00:00",
+  "base": "92a3932e7a2508bd7a6c908a64ce81e39bf4e25b",
+  "files": [
+    {
+      "path": "qualification/hcsn_closure_20261124/pft_online_regression.py",
+      "base_sha256": "ac6c37ffc5e656c4c6bcba342b95bbe26c50797f96eb8c4f47aeccb71ab9b8e4",
+      "reviewed_sha256": "957616a771a891302a52cd2c2c1237e16d43979b90aa0ffad7336397e65d5337"
+    },
+    {
+      "path": "qualification/hcsn_closure_20261124/pft_statistics.py",
+      "base_sha256": "ce884c0100d9f42c0fa731ea6240c7b619d390974906b087d2f67e045fb2392d",
+      "reviewed_sha256": "80dd3554277b56b180995c913bc645aa6aa59c70a1dbf6ccff3ff89e57425343"
+    },
+    {
+      "path": "qualification/hcsn_closure_20261124/pft_statistics_tests.py",
+      "base_sha256": "845465f143c9e47bd215552c3be7d2dc2e199bae52767fca08f7a557082371f6",
+      "reviewed_sha256": "d7b444d6e0ec1d52a502e34f7bcca392455591b76167b3ab89dbbea9c0eddd30"
+    }
+  ],
+  "conclusion": "approve narrow syntax versus semantic pin split",
+  "findings": [
+    "valid_digest again validates lossless 64 lowercase hex syntax; valid_pin adds nonzero semantic identity",
+    "checked_contract uses valid_pin for all five contract digest fields",
+    "validate_packet uses valid_pin for source_sha256 and every sample identity before ledger acceptance",
+    "codec remains able to roundtrip the original zero sample-id representation while admission still rejects it",
+    "new zero-identity test additionally exercises codec roundtrip and both pre/post-codec admission rejection without state change",
+    "11 existing LedgerTests method names preserved; original codec, peer and binary-peer fixtures untouched",
+    "driver LedgerTests expected count updated 8 to 11, retaining the exact count gate"
+  ],
+  "tests_rerun_by_reviewer": false,
+  "scope": "read-only exact diff and AST review; no code changes, no formatter changes, no claim of independently executing the parent agent run"
+}
