@@ -1950,6 +1950,49 @@ jobs:
           ref: 40990b8cdebe89f15933a89050987a17c4b6581c
           path: dependency-predecessor
           persist-credentials: false
+      - name: Check out the immutable exec-server fixture predecessor
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 316aac36f70b1b7c81405be2bc0aadf78660b388
+          path: dependency-exec-server-fixture
+          persist-credentials: false
+          sparse-checkout: |
+            codex-rs/exec-server
+          sparse-checkout-cone-mode: false
+      - name: Check out the immutable time dependency-control parent
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 5b880f04e11415016ac139dfe00a5db76a9a0316
+          path: dependency-time-parent
+          persist-credentials: false
+          sparse-checkout: |
+            hia/tests
+            MODULE.bazel.lock
+            codex-rs/Cargo.toml
+            codex-rs/Cargo.lock
+            codex-rs/third_party/oauth2-5.0.0
+            codex-rs/otel
+            codex-rs/external-agent-migration
+            codex-rs/hepta-fleet
+            codex-rs/utils/path-utils
+          sparse-checkout-cone-mode: false
+      - name: Check out the immutable platform dependency-control parent
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 7ed927c43753ed83cd5b9f2b4713967708e272b1
+          path: dependency-platform-parent
+          persist-credentials: false
+          sparse-checkout: |
+            hia/tests
+            MODULE.bazel.lock
+            codex-rs/Cargo.toml
+            codex-rs/Cargo.lock
+            codex-rs/third_party/oauth2-5.0.0
+            codex-rs/otel
+            codex-rs/external-agent-migration
+            codex-rs/hepta-fleet
+            codex-rs/utils/path-utils
+          sparse-checkout-cone-mode: false
       - name: Verify immutable source controls and actual OAuth2 custody
         shell: bash
         run: |
@@ -1966,10 +2009,20 @@ jobs:
             --repo "$GITHUB_WORKSPACE/codex" --original-root "$GITHUB_WORKSPACE/codex" \
             --report "$RUNNER_TEMP/hia-dependency-oauth2-controls.json" \
             2>&1 | tee "$RUNNER_TEMP/hia-dependency-oauth2-controls.log"
+          test "$(git -C dependency-exec-server-fixture rev-parse HEAD)" = 316aac36f70b1b7c81405be2bc0aadf78660b388
+          test "$(git -C dependency-exec-server-fixture rev-parse HEAD:codex-rs/exec-server)" = 2c20219dcf707f8e04d458fd399d6bec8ae20215
+          python3 -B codex/hia/tests/test_exec_server_fixture_source_history.py \
+            --repo "$GITHUB_WORKSPACE/dependency-exec-server-fixture" \
+            --report "$RUNNER_TEMP/hia-dependency-exec-server-fixture-controls.json" \
+            2>&1 | tee "$RUNNER_TEMP/hia-dependency-exec-server-fixture-controls.log"
+          python3 -B codex/hia/tests/test_exec_server_fixture_build_source_history.py \
+            --repo "$GITHUB_WORKSPACE/codex" \
+            --report "$RUNNER_TEMP/hia-dependency-exec-server-resource-controls.json" \
+            2>&1 | tee "$RUNNER_TEMP/hia-dependency-exec-server-resource-controls.log"
           python3 - <<'PY'
           import json, os, pathlib
           root = pathlib.Path(os.environ["RUNNER_TEMP"])
-          for name, count in [("original", 22), ("oauth2", 15)]:
+          for name, count in [("original", 22), ("oauth2", 15), ("exec-server-fixture", 12), ("exec-server-resource", 24)]:
               report = json.loads((root / f"hia-dependency-{name}-controls.json").read_bytes())
               assert report["passed"] and report["tests"] == count, report
               assert not report["errors"] and not report["failures"], report
@@ -1992,8 +2045,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B codex/hia/tests/test_external_migration_dependency_sources.py \
-            --repo "$GITHUB_WORKSPACE/codex" --original-root "$GITHUB_WORKSPACE/codex" \
+          test "$(git -C dependency-time-parent rev-parse HEAD)" = 5b880f04e11415016ac139dfe00a5db76a9a0316
+          test "$(git -C dependency-time-parent rev-parse HEAD:hia/tests/test_external_migration_dependency_sources.py)" = 7c4934753de55831bf3c32a93c4de89e92d3753e
+          python3 -B dependency-time-parent/hia/tests/test_external_migration_dependency_sources.py \
+            --repo "$GITHUB_WORKSPACE/dependency-time-parent" --original-root "$GITHUB_WORKSPACE/codex" \
             --report "$RUNNER_TEMP/hia-dependency-external-controls.json" \
             2>&1 | tee "$RUNNER_TEMP/hia-dependency-external-controls.log"
           python3 - <<'PY'
@@ -2002,6 +2057,66 @@ jobs:
           assert report["passed"] and report["tests"] == 14, report
           assert not report["errors"] and not report["failures"], report
           PY
+      - name: Check out the immutable Windows fleet predecessor
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 8dc5802777bbf076a37daea8f0e47a3f0ec663f7
+          path: dependency-fleet-original
+          persist-credentials: false
+          sparse-checkout: |
+            codex-rs/Cargo.toml
+            codex-rs/Cargo.lock
+            codex-rs/hepta-fleet
+            codex-rs/utils/path-utils
+          sparse-checkout-cone-mode: false
+      - name: Verify complete fleet and path-utils custody before native owner gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C dependency-platform-parent rev-parse HEAD)" = 7ed927c43753ed83cd5b9f2b4713967708e272b1
+          test "$(git -C dependency-platform-parent rev-parse HEAD:hia/tests/test_windows_fleet_dependency_sources.py)" = e672edb56e4e4a12cbbc46c719836321d12e80c9
+          python3 -B dependency-platform-parent/hia/tests/test_windows_fleet_dependency_sources.py \
+            --repo "$GITHUB_WORKSPACE/dependency-platform-parent" --original-root "$GITHUB_WORKSPACE/codex" \
+            --predecessor-root "$GITHUB_WORKSPACE/dependency-fleet-original" \
+            --report "$RUNNER_TEMP/hia-dependency-windows-fleet-controls.json" \
+            2>&1 | tee "$RUNNER_TEMP/hia-dependency-windows-fleet-controls.log"
+          python3 - <<'PY'
+          import json, os, pathlib
+          report = json.loads((pathlib.Path(os.environ["RUNNER_TEMP"]) / "hia-dependency-windows-fleet-controls.json").read_bytes())
+          assert report["passed"] and report["tests"] == 16, report
+          assert not report["errors"] and not report["failures"], report
+          assert not report["windows_execution_qualified"]
+          PY
+      - name: Verify both immutable OTEL parents and the actual combined dependency pair
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C dependency-time-parent rev-parse HEAD)" = 5b880f04e11415016ac139dfe00a5db76a9a0316
+          test "$(git -C dependency-time-parent rev-parse HEAD:hia/tests/test_otel_dependency_sources.py)" = 572ecba39fcb5f2eac87b80a4be79dc7eb90a6cc
+          python3 -B dependency-time-parent/hia/tests/test_otel_dependency_sources.py \
+            --repo "$GITHUB_WORKSPACE/dependency-time-parent" --original-root "$GITHUB_WORKSPACE/codex" \
+            --report "$RUNNER_TEMP/hia-dependency-otel-time-controls.json" \
+            2>&1 | tee "$RUNNER_TEMP/hia-dependency-otel-time-controls.log"
+          test "$(git -C dependency-platform-parent rev-parse HEAD)" = 7ed927c43753ed83cd5b9f2b4713967708e272b1
+          test "$(git -C dependency-platform-parent rev-parse HEAD:hia/tests/test_otel_dependency_sources.py)" = 8612437b122a8dee581c97bc7c16a40ef3da03b0
+          python3 -B dependency-platform-parent/hia/tests/test_otel_dependency_sources.py \
+            --repo "$GITHUB_WORKSPACE/dependency-platform-parent" --original-root "$GITHUB_WORKSPACE/codex" \
+            --report "$RUNNER_TEMP/hia-dependency-otel-platform-controls.json" \
+            2>&1 | tee "$RUNNER_TEMP/hia-dependency-otel-platform-controls.log"
+          python3 -B codex/hia/tests/test_combined_dependency_sources.py \
+            --repo "$GITHUB_WORKSPACE/codex" --original-root "$GITHUB_WORKSPACE/codex" \
+            --report "$RUNNER_TEMP/hia-dependency-combined-controls.json" \
+            2>&1 | tee "$RUNNER_TEMP/hia-dependency-combined-controls.log"
+          python3 - <<'PY'
+          import json, os, pathlib
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          for name, count in [("otel-time", 14), ("otel-platform", 14), ("combined", 27)]:
+              report = json.loads((root / f"hia-dependency-{name}-controls.json").read_bytes())
+              assert report["passed"] and report["tests"] == count, report
+              assert not report["errors"] and not report["failures"], report
+          PY
+          test -z "$(git -C dependency-time-parent status --porcelain)"
+          test -z "$(git -C dependency-platform-parent status --porcelain)"
       - name: Preserve dependency source control evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -2016,8 +2131,20 @@ jobs:
             ${{ runner.temp }}/hia-dependency-oauth2-controls.log
             ${{ runner.temp }}/hia-dependency-otel-controls.json
             ${{ runner.temp }}/hia-dependency-otel-controls.log
+            ${{ runner.temp }}/hia-dependency-otel-time-controls.json
+            ${{ runner.temp }}/hia-dependency-otel-time-controls.log
+            ${{ runner.temp }}/hia-dependency-otel-platform-controls.json
+            ${{ runner.temp }}/hia-dependency-otel-platform-controls.log
+            ${{ runner.temp }}/hia-dependency-combined-controls.json
+            ${{ runner.temp }}/hia-dependency-combined-controls.log
             ${{ runner.temp }}/hia-dependency-external-controls.json
             ${{ runner.temp }}/hia-dependency-external-controls.log
+            ${{ runner.temp }}/hia-dependency-windows-fleet-controls.json
+            ${{ runner.temp }}/hia-dependency-windows-fleet-controls.log
+            ${{ runner.temp }}/hia-dependency-exec-server-fixture-controls.json
+            ${{ runner.temp }}/hia-dependency-exec-server-fixture-controls.log
+            ${{ runner.temp }}/hia-dependency-exec-server-resource-controls.json
+            ${{ runner.temp }}/hia-dependency-exec-server-resource-controls.log
 
   native-required:
     name: native-components

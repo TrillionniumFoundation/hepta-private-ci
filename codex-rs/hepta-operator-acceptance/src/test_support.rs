@@ -10,3 +10,11 @@ pub(crate) fn private_tempdir(label: &str) -> TempDir {
         .unwrap_or_else(|error| panic!("secure {label}: {error}"));
     temporary
 }
+
+pub(crate) fn ssh_keygen() -> std::process::Command {
+    #[cfg(windows)]
+    let program = "ssh-keygen.exe";
+    #[cfg(not(windows))]
+    let program = "/usr/bin/ssh-keygen";
+    std::process::Command::new(program)
+}

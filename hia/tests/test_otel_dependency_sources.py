@@ -26,14 +26,27 @@ class OtelDependencySourceTests(unittest.TestCase):
 
         cls.external_fixture = None
         if admission._pair_identity(cls.current) != cls.history["current_files"]:
-            from file_update_oracle.external_migration_source_history import restore_predecessor
-            cls.external_fixture = restore_predecessor(REPO, cls.current, cls.history["current_files"])
+            from file_update_oracle import combined_source_history as combined
+            from file_update_oracle import external_migration_source_history as external
+            from file_update_oracle import windows_fleet_source_history as fleet
+            identity = admission._pair_identity(cls.current)
+            if identity == combined.COMBINED:
+                cls.external_fixture = combined.restore_predecessor(REPO, cls.current, cls.history["current_files"])
+                cls.verify_fixture = staticmethod(combined.verify_predecessor)
+            elif identity == external._history()[0]["current_files"]:
+                cls.external_fixture = external.restore_predecessor(REPO, cls.current, cls.history["current_files"])
+                cls.verify_fixture = staticmethod(external.verify_predecessor)
+            elif identity == fleet._history()[0]["current_files"]:
+                cls.external_fixture = fleet.restore_predecessor(REPO, cls.current, cls.history["current_files"])
+                cls.verify_fixture = staticmethod(fleet.verify_predecessor)
+            else:
+                raise RuntimeError("unreviewed or mixed workspace dependency source pair")
             cls.current = cls.external_fixture["restored"]
 
     @classmethod
     def tearDownClass(cls):
-        from file_update_oracle.external_migration_source_history import verify_predecessor
-        verify_predecessor(cls.external_fixture)
+        if cls.external_fixture is not None:
+            cls.verify_fixture(cls.external_fixture)
 
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="otel-source-controls-")

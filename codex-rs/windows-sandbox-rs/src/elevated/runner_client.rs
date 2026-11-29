@@ -21,6 +21,7 @@ use std::ffi::c_void;
 use std::fs::File;
 use std::os::windows::io::AsRawHandle;
 use std::os::windows::io::FromRawHandle;
+use std::os::windows::io::OwnedHandle;
 use std::path::Path;
 use std::ptr;
 use std::sync::mpsc;
@@ -33,8 +34,17 @@ use windows_sys::Win32::Foundation::DuplicateHandle;
 use windows_sys::Win32::Foundation::ERROR_LOGON_FAILURE;
 use windows_sys::Win32::Foundation::ERROR_NO_SUCH_LOGON_SESSION;
 use windows_sys::Win32::Foundation::ERROR_NOT_FOUND;
+use windows_sys::Win32::Foundation::GENERIC_READ;
+use windows_sys::Win32::Foundation::GENERIC_WRITE;
 use windows_sys::Win32::Foundation::GetLastError;
 use windows_sys::Win32::Foundation::HANDLE;
+use windows_sys::Win32::Foundation::INVALID_HANDLE_VALUE;
+use windows_sys::Win32::Security::SECURITY_ATTRIBUTES;
+use windows_sys::Win32::Storage::FileSystem::CreateFileW;
+use windows_sys::Win32::Storage::FileSystem::FILE_ATTRIBUTE_NORMAL;
+use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_READ;
+use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_WRITE;
+use windows_sys::Win32::Storage::FileSystem::OPEN_EXISTING;
 use windows_sys::Win32::System::Diagnostics::Debug::SetErrorMode;
 use windows_sys::Win32::System::IO::CancelSynchronousIo;
 use windows_sys::Win32::System::Pipes::PeekNamedPipe;
@@ -42,6 +52,7 @@ use windows_sys::Win32::System::Threading::CreateProcessWithLogonW;
 use windows_sys::Win32::System::Threading::GetCurrentProcess;
 use windows_sys::Win32::System::Threading::GetCurrentThread;
 use windows_sys::Win32::System::Threading::PROCESS_INFORMATION;
+use windows_sys::Win32::System::Threading::STARTF_USESTDHANDLES;
 use windows_sys::Win32::System::Threading::STARTUPINFOW;
 use windows_sys::Win32::System::Threading::TerminateProcess;
 use windows_sys::Win32::System::Threading::WaitForSingleObject;
@@ -138,6 +149,7 @@ pub(crate) fn retry_runner_spawn_once<T>(
     mut spawn: impl FnMut(SandboxCreds) -> Result<T>,
     refresh: impl FnOnce() -> Result<SandboxCreds>,
 ) -> Result<T> {
+    let _account_lease = crate::account_lease::AccountLease::acquire()?;
     match spawn(sandbox_creds) {
         Ok(result) => Ok(result),
         Err(err) if is_refreshable_sandbox_creds_error(&err, command) => spawn(refresh()?),
@@ -314,6 +326,30 @@ pub(crate) fn spawn_runner_transport(
     log_dir: Option<&Path>,
     spawn_request: SpawnRequest,
 ) -> Result<RunnerTransport> {
+    // The runner carries command I/O over its named pipes. Give its own standard
+    // streams valid, inheritable null handles so logon does not retain the
+    // caller's output pipes after the command has completed.
+    let security_attributes = SECURITY_ATTRIBUTES {
+        nLength: std::mem::size_of::<SECURITY_ATTRIBUTES>() as u32,
+        lpSecurityDescriptor: ptr::null_mut(),
+        bInheritHandle: 1,
+    };
+    let null_stdio = unsafe {
+        CreateFileW(
+            to_wide(r"\\.\NUL").as_ptr(),
+            GENERIC_READ | GENERIC_WRITE,
+            FILE_SHARE_READ | FILE_SHARE_WRITE,
+            &security_attributes,
+            OPEN_EXISTING,
+            FILE_ATTRIBUTE_NORMAL,
+            /*htemplatefile*/ 0,
+        )
+    };
+    if null_stdio == 0 || null_stdio == INVALID_HANDLE_VALUE {
+        return Err(std::io::Error::last_os_error()).context("open runner null stdio");
+    }
+    let null_stdio = unsafe { OwnedHandle::from_raw_handle(null_stdio as _) };
+
     let (pipe_in_name, pipe_out_name) = pipe_pair();
     let h_pipe_in =
         create_named_pipe(&pipe_in_name, PIPE_ACCESS_OUTBOUND, &sandbox_creds.username)?;
@@ -339,6 +375,10 @@ pub(crate) fn spawn_runner_transport(
     let password_w = to_wide(&sandbox_creds.password);
     let mut si: STARTUPINFOW = unsafe { std::mem::zeroed() };
     si.cb = std::mem::size_of::<STARTUPINFOW>() as u32;
+    si.dwFlags = STARTF_USESTDHANDLES;
+    si.hStdInput = null_stdio.as_raw_handle() as HANDLE;
+    si.hStdOutput = null_stdio.as_raw_handle() as HANDLE;
+    si.hStdError = null_stdio.as_raw_handle() as HANDLE;
     let mut pi: PROCESS_INFORMATION = unsafe { std::mem::zeroed() };
     let env_block: Option<Vec<u16>> = None;
 
@@ -485,6 +525,10 @@ fn wait_for_complete_frame(pipe_read: &File, timeout: Duration) -> Result<()> {
         std::thread::sleep(RUNNER_SPAWN_READY_POLL_INTERVAL);
     }
 }
+
+#[cfg(test)]
+#[path = "runner_account_lease_tests.rs"]
+mod account_lease_tests;
 
 #[cfg(test)]
 mod tests {
