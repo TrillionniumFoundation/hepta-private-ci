@@ -197,7 +197,7 @@ fn old_qualification_is_history_only_while_current_tiny_case_completes() -> Test
     );
     assert_eq!(
         current.receipt().numeric_profile()?,
-        TemporalNumericProfile::SnipsQ64V2
+        TemporalNumericProfile::StrictSupportV3
     );
     let request = RequestCase::new(&fresh, &current_runner, current.receipt())?;
     let fresh_publication = PublicationCase::new("current-publication");

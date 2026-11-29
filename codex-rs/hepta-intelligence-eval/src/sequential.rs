@@ -12,6 +12,9 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
 
 use crate::ope::scaled_ratio;
+use crate::propensity_support::Accumulator as PropensitySupport;
+use crate::propensity_support::Interval as PropensityInterval;
+use crate::propensity_support::SupportError;
 use crate::push_id;
 
 const SCALE: i128 = 1_i128 << 32;
@@ -51,6 +54,10 @@ use wide::WideQ32;
 /// V(H) is the evaluation-policy average of supplied Q(H,a), avoiding inconsistent
 /// independently supplied V values. Unsupported, censored or low-support data
 /// rejects the complete estimate; no rows are silently omitted or weights clipped.
+/// Q80 outward bounds separately certify exact probability-product caps and ESS.
+/// A crossing Q80 cap is NumericResolution; DepthSupport also includes an ESS
+/// floor unresolved at fixed precision. Original Q32 guards remain: WeightLimit
+/// can also come from the quantized-product cap. Point arithmetic is unchanged.
 pub fn estimate_sequential(
     plan: &SequentialPlan,
     trajectories: &[Trajectory],
@@ -77,7 +84,7 @@ pub fn estimate_sequential(
     }
     let mut ordered: Vec<_> = trajectories.iter().collect();
     ordered.sort_by(|a, b| a.trajectory_id.cmp(&b.trajectory_id));
-    let mut bytes = b"hepta.sequential-dr.q32.v1".to_vec();
+    let mut bytes = b"hepta.sequential-dr.q32.v2".to_vec();
     bytes.extend_from_slice(plan.plan_digest.as_array());
     bytes.extend_from_slice(plan.behavior_policy.as_array());
     bytes.extend_from_slice(plan.evaluation_policy.as_array());
@@ -108,12 +115,14 @@ pub fn estimate_sequential(
     let mut decisions = BTreeSet::new();
     let mut clusters = BTreeSet::new();
     let mut estimates = Vec::with_capacity(ordered.len());
+    let mut support = vec![PropensitySupport::new(); horizon];
     for trajectory in ordered {
         if !identities.insert(&trajectory.trajectory_id) {
             return Err(SequentialError::DuplicateIdentity);
         }
         clusters.insert(&trajectory.cluster_id);
-        let (estimate, digest) = estimate_trajectory(plan, trajectory, &mut decisions)?;
+        let (estimate, digest) =
+            estimate_trajectory(plan, trajectory, &mut decisions, &mut support)?;
         bytes.extend_from_slice(digest.as_array());
         estimates.push(estimate);
     }
@@ -138,6 +147,12 @@ pub fn estimate_sequential(
         }
         let ess = scaled_ratio(sum * sum, squares).map_err(|_| SequentialError::Arithmetic)?;
         if ess.floor < floor {
+            return insufficient(SequentialEvidenceGap::DepthSupport);
+        }
+        if !support[depth]
+            .certifies(floor)
+            .map_err(map_propensity_error)?
+        {
             return insufficient(SequentialEvidenceGap::DepthSupport);
         }
         depth_support.push(DepthSupport {
@@ -170,6 +185,7 @@ fn estimate_trajectory<'a>(
     plan: &SequentialPlan,
     row: &'a Trajectory,
     decisions: &mut BTreeSet<&'a StableId>,
+    support: &mut [PropensitySupport],
 ) -> Result<(TrajectoryEstimate, Digest32), SequentialError> {
     if row.steps.len() != usize::from(plan.estimand.horizon) || row.initial_history.is_zero() {
         return insufficient(SequentialEvidenceGap::IncompleteHistory);
@@ -195,6 +211,7 @@ fn estimate_trajectory<'a>(
     let mut expected_history = row.initial_history;
     let mut histories = BTreeSet::from([row.initial_history]);
     let mut cumulative = SCALE;
+    let mut support_weight = PropensityInterval::UNIT;
     let mut discount = SCALE;
     let mut pdis = 0_i128;
     let mut values = Vec::with_capacity(row.steps.len());
@@ -222,11 +239,23 @@ fn estimate_trajectory<'a>(
         if step.observation_generation != plan.observation_generation {
             return insufficient(SequentialEvidenceGap::GenerationMismatch);
         }
-        let (rho, q, v, reward) = validate_step(plan, step, &mut bytes)?;
+        let (rho, q, v, reward, behavior, evaluation) = validate_step(plan, step, &mut bytes)?;
         if cumulative * rho > i128::from(plan.maximum_cumulative_ratio.raw()) * SCALE {
             return insufficient(SequentialEvidenceGap::WeightLimit);
         }
         cumulative = multiply_nonzero(cumulative, rho)?;
+        if plan.estimand.horizon == 1 {
+            support[depth]
+                .add_one_step(behavior, evaluation, plan.maximum_cumulative_ratio.raw())
+                .map_err(map_propensity_error)?;
+        } else {
+            support_weight = support_weight
+                .advance(behavior, evaluation, plan.maximum_cumulative_ratio.raw())
+                .map_err(map_propensity_error)?;
+            support[depth]
+                .add_prefix(support_weight)
+                .map_err(map_propensity_error)?;
+        }
         let weighted = multiply(cumulative, reward)?;
         pdis = pdis
             .checked_add(multiply(discount, weighted)?)
@@ -260,6 +289,18 @@ fn estimate_trajectory<'a>(
         },
         Digest32::of_bytes(&bytes),
     ))
+}
+
+fn map_propensity_error(error: SupportError) -> SequentialError {
+    match error {
+        SupportError::Arithmetic => SequentialError::Arithmetic,
+        SupportError::WeightLimit => {
+            SequentialError::InsufficientEvidence(SequentialEvidenceGap::WeightLimit)
+        }
+        SupportError::NumericResolution => {
+            SequentialError::InsufficientEvidence(SequentialEvidenceGap::NumericResolution)
+        }
+    }
 }
 
 #[cfg(test)]

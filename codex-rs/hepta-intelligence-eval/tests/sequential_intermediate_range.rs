@@ -247,45 +247,29 @@ fn zero_prefix_annihilates_a_749_bit_suffix_without_losing_depth_support() {
 }
 
 #[test]
-fn zero_discount_annihilates_a_wide_suffix_with_positive_quantized_weights() {
+fn zero_discount_does_not_waive_the_true_probability_product_cap() {
     let (plan, mut row) = fixture(/*suffix_steps*/ 127, /*sign*/ 1);
     row.steps[0].actions[0].behavior_probability = must(ProbabilityQ32::from_raw(3 * SCALE / 4));
     row.steps[0].actions[1].behavior_probability = must(ProbabilityQ32::from_raw(SCALE / 4));
     row.steps[0].discount = ProbabilityQ32::ZERO;
-    // This tests the existing Q32 cumulative-weight profile. It does not assert
-    // a cap on the unrounded probability product: RN(1 * (1.5 - 4/SCALE)) = 1.
+    // Preserved V1 fixture: quantized prefixes stay raw 1, but exact products grow.
+    // V1 returned zero DR/PDIS; V2 must enforce its additional exact-ratio cap.
     for step in row.steps.iter_mut().skip(1).take(121) {
         step.actions[0].behavior_probability = must(ProbabilityQ32::from_raw(SCALE / 4));
         step.actions[1].behavior_probability = must(ProbabilityQ32::from_raw(3 * SCALE / 4));
         step.actions[0].evaluation_probability = must(ProbabilityQ32::from_raw(3 * SCALE / 8 - 1));
         step.actions[1].evaluation_probability = must(ProbabilityQ32::from_raw(5 * SCALE / 8 + 1));
     }
-    let estimate = must(estimate_sequential(&plan, &[row]));
-    let mut weights = vec![1; 122];
-    weights.extend([50, 2_500, 125_000, 6_250_000, 312_500_000, 15_625_000_000]);
     assert_eq!(
-        (
-            estimate.doubly_robust,
-            estimate.per_decision_importance_sampling
-        ),
-        (FixedQ32::ZERO, FixedQ32::ZERO)
+        estimate_sequential(&plan, &[row]),
+        Err(SequentialError::InsufficientEvidence(
+            SequentialEvidenceGap::WeightLimit
+        ))
     );
-    assert_eq!(
-        estimate.trajectories,
-        vec![TrajectoryEstimate {
-            trajectory_id: id("episode"),
-            per_decision_importance_sampling: FixedQ32::ZERO,
-            doubly_robust: FixedQ32::ZERO,
-            cumulative_weights: weights.into_iter().map(FixedQ32::from_raw).collect(),
-        }]
-    );
-    assert!(estimate.depth_support.iter().all(|depth| {
-        depth.effective_sample_size == FixedQ32::ONE && depth.positive_weight_trajectories == 1
-    }));
 }
 
 #[test]
-fn positive_prefixes_and_discounts_still_require_wide_reverse_arithmetic() {
+fn positive_quantized_prefixes_do_not_certify_the_true_probability_product_cap() {
     for sign in [-1, 1] {
         let (plan, mut row) = fixture(/*suffix_steps*/ 127, sign);
         row.steps[0].actions[0].behavior_probability =
@@ -308,31 +292,13 @@ fn positive_prefixes_and_discounts_still_require_wide_reverse_arithmetic() {
             step.actions[1].evaluation_probability =
                 must(ProbabilityQ32::from_raw(5 * SCALE / 8 + 1));
         }
-        // Original per-operation RNE values, not an unrounded IS identity.
-        // Both the cumulative cap and ESS below concern quantized weights.
-        let estimate = must(estimate_sequential(&plan, &[row]));
-        let expected_dr = FixedQ32::from_raw(sign * 1_147_377_616_163_590_771);
-        let expected_pdis = FixedQ32::from_raw(sign * 4);
+        // Preserved V1 fixture and both signs. Its V1 DR/PDIS raw values were
+        // ±1_147_377_616_163_590_771 and ±4; the V2 exact-ratio cap rejects it.
         assert_eq!(
-            (
-                estimate.doubly_robust,
-                estimate.per_decision_importance_sampling
-            ),
-            (expected_dr, expected_pdis)
+            estimate_sequential(&plan, &[row]),
+            Err(SequentialError::InsufficientEvidence(
+                SequentialEvidenceGap::WeightLimit
+            ))
         );
-        let mut weights = vec![1; 122];
-        weights.extend([50, 2_500, 125_000, 6_250_000, 312_500_000, 15_625_000_000]);
-        assert_eq!(
-            estimate.trajectories,
-            vec![TrajectoryEstimate {
-                trajectory_id: id("episode"),
-                per_decision_importance_sampling: expected_pdis,
-                doubly_robust: expected_dr,
-                cumulative_weights: weights.into_iter().map(FixedQ32::from_raw).collect(),
-            }]
-        );
-        assert!(estimate.depth_support.iter().all(|depth| {
-            depth.effective_sample_size == FixedQ32::ONE && depth.positive_weight_trajectories == 1
-        }));
     }
 }

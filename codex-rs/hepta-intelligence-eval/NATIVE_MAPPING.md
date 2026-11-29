@@ -8,7 +8,7 @@ remain separate authorities.
 
 | Evaluation operation | Native symbol | Source | Bound |
 |---|---|---|---:|
-| point IPS/SNIPS/DR and exact ESS | `estimate_ope` | `src/ope.rs` | `1,000,000` rows |
+| point IPS/SNIPS/DR and certified propensity support | `estimate_ope` | `src/ope.rs` | `1,000,000` rows |
 | conservative cluster intervals | `estimate_cluster_intervals` | `src/ope_confidence.rs` | point-estimator bound |
 | finite-horizon history-conditioned PDIS/DR | `estimate_sequential` | `src/sequential.rs` | `4,096` trajectories / `65,536` steps / horizon `128` |
 | one label-isolated temporal fold | `fit_temporal_fold` | `src/temporal_fold.rs` | `100,000` training or target rows |
@@ -22,6 +22,15 @@ outcome watermarks, weight limits, per-depth ESS, lineage separation and exact
 plan digests. They deliberately do not authenticate caller-supplied identities,
 prove causal exchangeability, select a candidate or establish future-calendar
 efficacy.
+
+Point values and reported ESS retain their rounded-Q32-weight arithmetic. A
+separate fixed Q80 outward calculation certifies ESS thresholds on exact ratios
+of the supplied encoded probabilities, and sequential cumulative-ratio caps on
+their exact products. Precision-unresolved cases fail closed; some exact boundary
+cases are conservatively rejected. This numeric check does not authenticate the
+actual assignment law or certify the point estimate's unrounded-real accuracy.
+Original Q32 admission guards remain in force, so a sequential `WeightLimit`
+can also describe a quantized-product rejection at an exact-real boundary.
 
 ## Added implementation closure
 

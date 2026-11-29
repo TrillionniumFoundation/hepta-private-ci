@@ -13,6 +13,7 @@ use codex_hepta_types::Digest32;
 pub(super) enum TemporalNumericProfile {
     LegacySnipsV1,
     SnipsQ64V2,
+    StrictSupportV3,
 }
 
 impl TemporalNumericProfile {
@@ -20,6 +21,9 @@ impl TemporalNumericProfile {
         match self {
             Self::LegacySnipsV1 => b"input-codec-v1;temporal-q32-v1;product-execution-v1",
             Self::SnipsQ64V2 => b"input-codec-v1;temporal-q32-snips-q64-v2;product-execution-v1",
+            Self::StrictSupportV3 => {
+                b"input-codec-v1;temporal-q32-snips-q64-strict-support-v3;product-execution-v1"
+            }
         }
     }
 
@@ -27,6 +31,7 @@ impl TemporalNumericProfile {
         match self {
             Self::LegacySnipsV1 => b"input-codec-v1;temporal-q32-v1;product-execution-v1;result-codec-v1;result-journal-v2",
             Self::SnipsQ64V2 => b"input-codec-v1;temporal-q32-snips-q64-v2;product-execution-v1;result-codec-v1;result-journal-v2",
+            Self::StrictSupportV3 => b"input-codec-v1;temporal-q32-snips-q64-strict-support-v3;product-execution-v1;result-codec-v1;result-journal-v2",
         }
     }
 }
@@ -36,6 +41,7 @@ impl ProductTemporalEvaluationReceiptV1 {
     /// also validate the original receipt, source and independent authority.
     pub(super) fn numeric_profile(&self) -> Result<TemporalNumericProfile, ProductEvaluationError> {
         for profile in [
+            TemporalNumericProfile::StrictSupportV3,
             TemporalNumericProfile::SnipsQ64V2,
             TemporalNumericProfile::LegacySnipsV1,
         ] {
@@ -48,7 +54,7 @@ impl ProductTemporalEvaluationReceiptV1 {
 
     pub(super) fn validate_current_numeric_profile(&self) -> Result<(), ProductEvaluationError> {
         self.validate_integrity()?;
-        if self.numeric_profile()? != TemporalNumericProfile::SnipsQ64V2 {
+        if self.numeric_profile()? != TemporalNumericProfile::StrictSupportV3 {
             return Err(ProductEvaluationError::Binding(
                 "legacy numeric profile is historical only",
             ));
@@ -60,6 +66,7 @@ impl ProductTemporalEvaluationReceiptV1 {
 impl ProductQualificationReceiptV1 {
     pub(super) fn numeric_profile(&self) -> Result<TemporalNumericProfile, ProductEvaluationError> {
         for profile in [
+            TemporalNumericProfile::StrictSupportV3,
             TemporalNumericProfile::SnipsQ64V2,
             TemporalNumericProfile::LegacySnipsV1,
         ] {
@@ -74,7 +81,7 @@ impl ProductQualificationReceiptV1 {
 
     pub(crate) fn validate_current_numeric_profile(&self) -> Result<(), ProductEvaluationError> {
         self.validate_integrity()?;
-        if self.numeric_profile()? != TemporalNumericProfile::SnipsQ64V2 {
+        if self.numeric_profile()? != TemporalNumericProfile::StrictSupportV3 {
             return Err(ProductEvaluationError::Binding(
                 "legacy numeric profile is historical only",
             ));
@@ -86,11 +93,11 @@ impl ProductQualificationReceiptV1 {
 pub(super) fn product_evaluation_seal(
     receipt: &ProductTemporalEvaluationReceiptV1,
 ) -> Result<Digest32, ProductEvaluationError> {
-    temporal_seal(receipt, TemporalNumericProfile::SnipsQ64V2)
+    temporal_seal(receipt, TemporalNumericProfile::StrictSupportV3)
 }
 
 pub(super) fn product_qualification_seal(receipt: &ProductQualificationReceiptV1) -> Digest32 {
-    qualification_seal(receipt, TemporalNumericProfile::SnipsQ64V2)
+    qualification_seal(receipt, TemporalNumericProfile::StrictSupportV3)
 }
 
 fn temporal_seal(
@@ -103,6 +110,9 @@ fn temporal_seal(
         }
         TemporalNumericProfile::SnipsQ64V2 => {
             b"hepta.intelligence-eval.product-evaluation-receipt.v2"
+        }
+        TemporalNumericProfile::StrictSupportV3 => {
+            b"hepta.intelligence-eval.product-evaluation-receipt.v3"
         }
     };
     let mut bytes = domain.to_vec();
@@ -137,6 +147,9 @@ fn qualification_seal(
         }
         TemporalNumericProfile::SnipsQ64V2 => {
             b"hepta.intelligence-eval.product-qualification-receipt.v3"
+        }
+        TemporalNumericProfile::StrictSupportV3 => {
+            b"hepta.intelligence-eval.product-qualification-receipt.v4"
         }
     };
     let mut bytes = domain.to_vec();

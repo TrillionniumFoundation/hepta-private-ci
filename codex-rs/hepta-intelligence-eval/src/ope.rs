@@ -14,6 +14,8 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::ProbabilityQ32;
 use codex_hepta_types::StableId;
 
+use crate::propensity_support::Accumulator as PropensitySupport;
+use crate::propensity_support::SupportError;
 use crate::push_id;
 
 #[path = "ope_confidence.rs"]
@@ -67,6 +69,7 @@ pub struct OpeEstimate {
     pub ips: FixedQ32,
     pub snips: FixedQ32,
     pub doubly_robust: FixedQ32,
+    /// Diagnostic ESS of rounded Q32 weights; exact-ratio support is separately certified.
     pub effective_sample_size: FixedQ32,
     pub maximum_observed_weight: FixedQ32,
     pub evidence_digest: Digest32,
@@ -108,6 +111,8 @@ impl StdError for OpeError {}
 /// outcomes and unsupported actions are rejected rather than converted to zero.
 /// SNIPS retains Q64 weight/outcome products until its final division, so
 /// normalizing tiny supported weights cannot amplify per-row reward rounding.
+/// An additional Q80 outward bound certifies the supplied probability-ratio ESS.
+/// InsufficientSupport also covers a floor unresolved at that fixed precision.
 pub fn estimate_ope(plan: &OpePlan, rows: &[OpeRow]) -> Result<OpeEstimate, OpeError> {
     if plan.plan_digest.is_zero()
         || plan.minimum_rows == 0
@@ -133,7 +138,8 @@ pub fn estimate_ope(plan: &OpePlan, rows: &[OpeRow]) -> Result<OpeEstimate, OpeE
     let mut weighted_product_sum = 0_i128;
     let mut dr_sum = 0_i128;
     let mut max_weight = 0_i128;
-    let mut digest_bytes = b"hepta.ope.point-estimate.v2".to_vec();
+    let mut support = PropensitySupport::new();
+    let mut digest_bytes = b"hepta.ope.point-estimate.v3".to_vec();
     digest_bytes.extend_from_slice(plan.plan_digest.as_array());
     digest_bytes.extend_from_slice(&plan.outcome_watermark.to_be_bytes());
     digest_bytes.extend_from_slice(
@@ -150,6 +156,18 @@ pub fn estimate_ope(plan: &OpePlan, rows: &[OpeRow]) -> Result<OpeEstimate, OpeE
         }
         prior = Some(&row.decision_id);
         let (weight, weighted_product, dr, row_digest) = estimate_row(plan, row)?;
+        let chosen = row
+            .actions
+            .iter()
+            .find(|action| action.action_id == row.chosen_action)
+            .ok_or(OpeError::UnknownChosenAction)?;
+        support
+            .add_one_step(
+                chosen.behavior_probability.raw(),
+                chosen.evaluation_probability.raw(),
+                plan.maximum_weight.raw(),
+            )
+            .map_err(map_propensity_error)?;
         weight_sum = checked_add(weight_sum, weight)?;
         weight_square_sum = checked_add(
             weight_square_sum,
@@ -174,6 +192,12 @@ pub fn estimate_ope(plan: &OpePlan, rows: &[OpeRow]) -> Result<OpeEstimate, OpeE
     )?;
     // A rounded report must not admit an exact ratio below the support floor.
     if ess.floor < i128::from(plan.minimum_ess.raw()) {
+        return Err(OpeError::InsufficientSupport);
+    }
+    if !support
+        .certifies(i128::from(plan.minimum_ess.raw()))
+        .map_err(map_propensity_error)?
+    {
         return Err(OpeError::InsufficientSupport);
     }
     let count = i128::try_from(rows.len()).map_err(|_| OpeError::Arithmetic)?;
@@ -290,6 +314,14 @@ fn estimate_row(plan: &OpePlan, row: &OpeRow) -> Result<(i128, i128, i128, Diges
 
 fn checked_add(left: i128, right: i128) -> Result<i128, OpeError> {
     left.checked_add(right).ok_or(OpeError::Arithmetic)
+}
+
+fn map_propensity_error(error: SupportError) -> OpeError {
+    match error {
+        SupportError::Arithmetic => OpeError::Arithmetic,
+        SupportError::WeightLimit => OpeError::WeightLimit,
+        SupportError::NumericResolution => OpeError::InsufficientSupport,
+    }
 }
 
 fn fixed(raw: i128) -> Result<FixedQ32, OpeError> {
