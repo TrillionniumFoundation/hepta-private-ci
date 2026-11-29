@@ -4,6 +4,10 @@
 use super::*;
 use pretty_assertions::assert_eq;
 
+use crate::product_runner::qualification_codec;
+use crate::product_runner::qualification_codec::QualificationCodecLimitsV1;
+use crate::product_runner::qualification_codec::StoredQualificationCapsuleV1;
+use crate::product_runner::qualification_codec::StoredQualificationRequestV1;
 use crate::product_runner::qualification_codec::StoredQualificationTimingV1;
 
 #[path = "product_runner_qualification_lifecycle_fixture.rs"]
@@ -13,6 +17,12 @@ use publication_support::*;
 #[path = "product_runner_qualification_lifecycle_signing.rs"]
 mod signing;
 use signing::*;
+
+#[path = "product_runner_qualification_lifecycle_validation_tests.rs"]
+mod validation;
+
+#[path = "product_runner_qualification_lifecycle_history_tests.rs"]
+mod history;
 
 #[test]
 fn real_file_publication_matches_whole_original_qualification_and_cold_history() -> TestResult {

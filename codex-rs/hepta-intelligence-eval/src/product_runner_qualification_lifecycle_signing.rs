@@ -80,6 +80,72 @@ impl RequestCase {
             now,
         }
     }
+
+    pub(super) fn owned_request(&self, qualified_at: u64) -> StoredQualificationRequestV1 {
+        StoredQualificationRequestV1 {
+            context: self.context.clone(),
+            evidence: self.evidence.clone(),
+            timing: self.timing.clone(),
+            qualified_at,
+        }
+    }
+
+    pub(super) fn changed_trust(&self) -> TestResult<LearningEvidenceVerifierV1> {
+        let signers = [
+            (
+                &self.context.generator,
+                41,
+                LearningEvidenceRoleV1::Generator,
+                "generator-controller",
+            ),
+            (
+                &self.context.evaluator,
+                42,
+                LearningEvidenceRoleV1::Evaluator,
+                "evaluator-controller",
+            ),
+        ]
+        .into_iter()
+        .map(
+            |(principal, byte, role, controller)| TrustedLearningSignerV1 {
+                principal: principal.clone(),
+                controller_id: id(controller),
+                verifying_key: SigningKey::from_bytes(&[byte; 32])
+                    .verifying_key()
+                    .to_bytes(),
+                roles: vec![role],
+                revoked_at: Some(49),
+            },
+        )
+        .collect();
+        Ok(LearningEvidenceVerifierV1::new(LearningEvidenceTrustV1 {
+            scope_digest: self.verifier.scope_digest(),
+            objective_digest: self.verifier.objective_digest(),
+            authority_epoch: self.verifier.authority_epoch(),
+            signers,
+        })?)
+    }
+}
+
+pub(super) fn longitudinal_case() -> TestResult<Case> {
+    let mut case = Case::new()?;
+    case.fixture.cross_fold.claim_scope = EvaluationClaimScopeV1::SystemLongitudinal;
+    let inputs = case
+        .fixture
+        .provider
+        .inputs
+        .as_mut()
+        .expect("original fixture inputs");
+    inputs.snapshot_ids = vec![id("snapshot-3"), id("snapshot-1"), id("snapshot-2")];
+    inputs.future_window_ids = vec![id("other-window"), id("final-window")];
+    case.frozen = freeze_product_evaluation_plan_v1(
+        case.fixture.cross_fold.clone(),
+        case.fixture.roles.clone(),
+        case.fixture.sources.clone(),
+        &case.fixture.candidate_plan,
+        &case.fixture.baseline_plan,
+    )?;
+    Ok(case)
 }
 
 // Same signing construction as the independent codec fixture, applied to this
