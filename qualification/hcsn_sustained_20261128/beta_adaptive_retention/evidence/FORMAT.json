@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.beta-publication-format.v1",
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/5bdf905e9cad/learning-tools/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "seconds": 0.15930364800442476,
+      "log_sha256": "b6a6d5ad920f48c9b49a3ca8c2308227b7849b9e0a498dc452f3a7bd2f7fb752"
+    },
+    {
+      "argv": [
+        "uv",
+        "run",
+        "--offline",
+        "--frozen",
+        "--project",
+        "scripts",
+        "ruff",
+        "format",
+        "qualification/hcsn_sustained_20261128/beta_adaptive_retention/audit_evidence.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.19316904500010423,
+      "log_sha256": "7f8deab57cf00dc93769f1cc49bdbcc8a318e67de8fe8240ba4259c778a19bc7"
+    }
+  ],
+  "formatter_sources": {
+    "justfile": {
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+    },
+    "scripts/format.py": {
+      "git_blob": "5ec5819cd6441798f406a77514736baa7294ef4a",
+      "sha256": "d42fa841b1aa809d1016508d3091e4c8aedb14bcae0e86b08a4e60f98d7ad2c5"
+    },
+    "scripts/just-shell.py": {
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+    },
+    "scripts/pyproject.toml": {
+      "git_blob": "ac49a948a2d32e2bf4576ad5ede4076029dba227",
+      "sha256": "0c3ab8d5b7ea30fdd76605a1520c3c47d277ad319a670e96414df08c22cc61b2"
+    },
+    "scripts/uv.lock": {
+      "git_blob": "3fd02698ddb7a4042cad2f417db92779fafd01bf",
+      "sha256": "3f43073d767c529ab96172b69593142ba234cd35f9ed25c9f5735440f056a2a3"
+    }
+  },
+  "formatter_base_commit": "3d4c70313ee605140d32f64e1b2db2d4f4776d58",
+  "frozen_runner_and_all_original_sources_byte_unchanged": true,
+  "qualification_outside_original_just_fmt_scope": true,
+  "new_audit_helper": {
+    "before_sha256": "02660baf28ffef82921f29e9c7d62c58aec659e0726e3428e1eb13dacfa7384d",
+    "after_sha256": "f9a658c1dafb5b6f3079c7b29d00a96e22828a9e01afce8b657c6cad125154a9",
+    "ast_equal": true
+  },
+  "semantic_tests_run_after_formatting": false
+}

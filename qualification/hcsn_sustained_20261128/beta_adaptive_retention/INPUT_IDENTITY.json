@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.original-beta-live-input-identity.v1",
+  "observed_utc": "2026-11-28T23:55:24.710242+00:00",
+  "host": "ai395",
+  "pty_session": "dpty-6811317b14b07b69bc6e9ec998a3de40fa579bc46da1578b6f2545a145f9f5d5",
+  "runtime": {
+    "python": "/home/qq/.venvs/rocm10/bin/python",
+    "version": "3.14.4",
+    "torch": "2.13.0+rocm10.0.0",
+    "numpy": "2.5.2",
+    "cuda_available": true,
+    "transformers": false,
+    "peft": false
+  },
+  "basis": {
+    "137": {
+      "path": "/home/qq/.local/share/hepta-research/hcsn-rls-edit-1140569/run/137/basis.npz",
+      "bytes": 2319209,
+      "sha256": "af7f96eaf1e3de6cb997678fea34be8d05e77ac2d0f4fc6074d9daeb6c93cfd2"
+    },
+    "311": {
+      "path": "/home/qq/.local/share/hepta-research/hcsn-rls-edit-1140569/run/311/basis.npz",
+      "bytes": 2319870,
+      "sha256": "d2e905d67b336ba3091825076d91986db9e50bc2f84b0bf491f7d3c69d05ba5b"
+    },
+    "557": {
+      "path": "/home/qq/.local/share/hepta-research/hcsn-rls-edit-1140569/run/557/basis.npz",
+      "bytes": 2320694,
+      "sha256": "18ea07d54ef3788ef4ca7b393c087cba7447a84e69061a28e496a9ec0b19e772"
+    }
+  },
+  "parent_checkpoints": {
+    "137": {
+      "path": "/home/qq/.local/share/hepta-research/hcsn-sustained-1140569/whole_edit/full_bp-137/epoch4.pt",
+      "bytes": 3286207,
+      "sha256": "cdf99ad47ae80967a97b861f8d539a073fdeadfb1a9768951e45f5b70f9ef8d4"
+    },
+    "311": {
+      "path": "/home/qq/.local/share/hepta-research/hcsn-sustained-1140569/whole_edit/full_bp-311/epoch4.pt",
+      "bytes": 3286207,
+      "sha256": "674e1489cf3020d9013aa3ade1fbca8b99e235a21ee04de8012e862c8ed28bba"
+    },
+    "557": {
+      "path": "/home/qq/.local/share/hepta-research/hcsn-sustained-1140569/whole_edit/full_bp-557/epoch4.pt",
+      "bytes": 3286207,
+      "sha256": "8e31faf9f7e9a8f11474ebe1ccb3db2f87aaedf20f85e543969e128e2fb79dc8"
+    }
+  },
+  "original_beta_seal": {
+    "path": "/home/qq/.local/share/hepta-research/hcsn-9de7-betaedit-study/development_seal.json",
+    "sha256": "45fdc943c0484c36313199c6ab67c2f5e2c10ce02ef63eae52605ec1daa9620e"
+  },
+  "original_basis_seal": {
+    "path": "/home/qq/.local/share/hepta-research/hcsn-rls-edit-1140569/run/development_seal.json",
+    "sha256": "deea9b35799c5cdc1a9c2c787be6494f4a098d07ef60060567b18383351b5eba"
+  },
+  "current_known_paths_existence_verified": true,
+  "previous_locate_process_unknown_unchanged": true,
+  "previous_locate_key": "weight-research-locate-beta-inputs-481716a03823-v2",
+  "old_registry_scanned": false,
+  "original_files_mutated": false,
+  "readout": "12 * normalize(x @ W) @ normalize(text @ W).T",
+  "native_linear_boundary": "12*W@normalize(text@W).T folds an argmax-equivalent readout, but reproducing calibrated logits/NLL additionally requires division by norm(x@W), using exactly the parent normalizer epsilon semantics."
+}

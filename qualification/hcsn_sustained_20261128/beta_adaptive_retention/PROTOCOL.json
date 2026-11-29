@@ -1,0 +1,82 @@
+{
+  "arms": [
+    "adaptive_beta",
+    "fixed_beta",
+    "rls32",
+    "task_bp32"
+  ],
+  "budget": {
+    "adaptive_dev_candidates_max": 162,
+    "external_model_calls": 0,
+    "fresh_clock_arms": 4,
+    "fresh_clock_child_timeout_s": 60,
+    "fresh_clock_children": 12,
+    "fresh_clock_seeds": 3,
+    "fresh_clock_total_limit_s": 600,
+    "gpu_usage": false,
+    "new_adaptive_rules": 1,
+    "new_held_evaluation_passes": 1,
+    "post_new_held_rule_or_grid_changes": false
+  },
+  "clock_scope": "One independent child for each arm/seed: launch through exit includes Torch import, source/seal/native input hashing, JSON and cached-basis read/validation, original parent construction/deserialization, actual full native train/dev/text feature extraction, six-stage actual fitting (768 Adam iterations for BP), all dev gain candidates/selection for adaptive Beta, head/state serialization, actual held feature extraction and all six held stage scores. Historical parent training and algorithm discovery/research costs are excluded and recorded separately. Shared host and warm OS caches; three seeds, one repetition each, exploratory timing with no confidence claim. Stage-three historical 1.398x is separate.",
+  "device": "cpu",
+  "frozen_at_utc": "2026-11-28T23:50:44.742695+00:00",
+  "gains": [
+    0.125,
+    0.25,
+    0.3125,
+    0.375,
+    0.4375,
+    0.5,
+    0.625,
+    0.75,
+    1.0
+  ],
+  "original_quality_gate": {
+    "current_nll_gain_min": 0.1,
+    "past_nll_gain_min": 0.05,
+    "protected_nll_increase_max": 0.1,
+    "protected_top1_loss_max": 0.02,
+    "requires_both_development_and_held": true
+  },
+  "prior_evidence_inspected": "Original published Beta dev/held metrics and four original misses were inspected. All four misses have current-edit held NLL improvement below 0.10. This motivates stronger stage-specific deployment within dev retention constraints, and makes the new held comparison exploratory.",
+  "python": "/home/qq/.venvs/rocm10/bin/python",
+  "rule": "For each seed and each chronological stage, among the nine parent-relative Beta deployment gains satisfying original dev protected NLL increase <=0.10, protected top1 loss <=0.02, and past-edit NLL gain >=0.05 when present, maximize current-edit dev NLL gain; tie by larger past-edit gain, then smaller gain. If none is feasible, deploy parent gain zero and record failure/no feasible update. Unscaled Beta writing state still advances exactly as the original algorithm.",
+  "runner_sha256": "e9507e6cf77484e4d078273b3391a4ff4e733b15aa3c8b36be51351d279c940b",
+  "schema": "hepta.beta-retention-gain-followup-protocol.v1",
+  "scope": "Exploratory followup on the already studied original actor cohort; not a fresh blind test, pretraining substitute, generalized all-model result, or production adoption. Original parent model, input identities, split, labels, anchors, matrix equation and quality thresholds remain fixed.",
+  "seal_sha256": {
+    "hcsn-9de7-betaedit-study/development_seal.json": "45fdc943c0484c36313199c6ab67c2f5e2c10ce02ef63eae52605ec1daa9620e",
+    "hcsn-9de7-betaedit-study/terminal.json": "9ba147cd0db3737833907ce3e6b35c28ecdf157b4cb1513acb305e87d3233520",
+    "hcsn-rls-edit-1140569/matched_mu32/development_seal.json": "daf667f1a3837e2e544c19dc83278eb0c1052a4e38cab0411301536ce05af4e6",
+    "hcsn-rls-edit-1140569/run/development_seal.json": "deea9b35799c5cdc1a9c2c787be6494f4a098d07ef60060567b18383351b5eba",
+    "hcsn-sustained-1140569/whole_edit/development_seal.json": "6ef8baad733525893762dd8fd7e79e30b133cf2bc023e409ff570627699d100c"
+  },
+  "seeds": [
+    137,
+    311,
+    557
+  ],
+  "source_sha256": {
+    "hcsn-9de7-betaedit.py": "c7f9e3443c9403cc0603c9bae32434323d59fcc89c4166fd7f62c547192580e1",
+    "hcsn-rls-edit-1140569/rls_core.py": "e9fbbb8dd0b97d662342043b033eb288f268a0e707ea48205ee9d5c4eddfc8c8",
+    "hcsn-rls-edit-1140569/study_edit.py": "8e2f796f9f23a739d2e2da1bac6b52d0424e77707ec0e33eb6f6af4f65ca1f5a",
+    "hcsn-sustained-1140569/direct.py": "eee77e7f1efea51f707b2468169b255131b667b5ec056e96e4fa5155548203bc",
+    "hcsn-sustained-1140569/study.py": "69e8cf12bcfcd414175250405ac08286901457377d76c1ad28f08d33a775dbc1"
+  },
+  "splits": {
+    "chronological_stages": 6,
+    "development": 1147,
+    "held": 1311,
+    "held_actors": 16,
+    "parent_parameters": 731168,
+    "protected_train_clip_anchors": 128,
+    "text_prompts": 72,
+    "train": 4984,
+    "writable_head_shape": [
+      96,
+      256
+    ]
+  },
+  "threads": 1
+}
