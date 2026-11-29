@@ -399,3 +399,6 @@ fn full_capacity_covers_every_finish_and_a_first_or_last_result() {
         assert_eq!(recovered.status().started_attempts, limits.max_attempts);
     }
 }
+
+#[path = "product_evaluation_journal_v2_recovery_tests.rs"]
+mod recovery;
