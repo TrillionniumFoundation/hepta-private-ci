@@ -87,6 +87,13 @@ class StagingTests(unittest.TestCase):
 
 
 class DeliveryTests(unittest.TestCase):
+    def test_interpreter_symlink_binds_actual_target_bytes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);target=root/"python-real";target.write_bytes(b"ELF fixture")
+            alias=root/"python";alias.symlink_to(target.name)
+            self.assertEqual(launcher.interpreter(alias,sha(target.read_bytes())),str(target))
+            with self.assertRaises(ValueError):launcher.interpreter(alias,"0"*64)
+
     def test_complete_four_artifact_binding(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);protocol=delivery_fixture(root)

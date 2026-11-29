@@ -38,7 +38,9 @@ def save(path, raw):
 
 
 def json_save(path, value):
-    save(path, json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()+b"\n")
+    raw=json.dumps(value,sort_keys=True,separators=(",",":"),allow_nan=False).encode()+b"\n"
+    save(path,raw)
+    return dict(path=str(path),bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
 
 
 def stage(objects, data, source_objects, transport, members, budget, work=None):
@@ -108,11 +110,11 @@ def main(request_path, request_sha):
         manifest=json.loads(bounded(driver.parent/"INPUT_MEMBERS.json",protocol["input_members_sha256"]))
         staging=stage(work/"objects",work/"data",request["source_objects"],
             protocol["transport"],manifest["files"],budget,staging)
-        json_save(work/"STAGING_RECEIPT.json",dict(origin=origin,work=staging,cpu=cpu(),
+        staging_pin=json_save(work/"STAGING_RECEIPT.json",dict(origin=origin,work=staging,cpu=cpu(),
             wall=time.monotonic()-origin["monotonic"],no_model_calls_in_staging=True))
         config=dict(request["config"],data=str(work/"data"),objects=str(work/"objects"),
             artifacts=str(work),output=str(work/"attempt"),job_index=request["job_index"],
-            profile_receipt=request["profile"]["path"])
+            profile_receipt=request["profile"]["path"],staging_receipt=staging_pin)
         budget()
         if "run_cell" in sys.modules:
             raise ValueError("fresh curated scientific process required")

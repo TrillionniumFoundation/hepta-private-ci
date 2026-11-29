@@ -28,6 +28,13 @@ def checked(spec):
     return raw
 
 
+def interpreter(path, expected_sha=None):
+    resolved=str(Path(path).resolve(strict=True))
+    if expected_sha is not None and sha(read(resolved))!=expected_sha:
+        raise ValueError("observed interpreter differs before scientific input")
+    return resolved
+
+
 def delivery(work, job_index, protocol_sha):
     work=Path(work)
     raw={"RESULTS.zip":read(work/"RESULTS.zip"),
@@ -83,8 +90,7 @@ def main(request_path, request_sha):
                 or profile.get("entry_source_sha256")!=request["entry"]["sha256"]
                 or profile.get("process_source_sha256")!=request["process"]["sha256"]):
             raise ValueError("profile/source/limits differs")
-        if sha(read(sys.executable))!=profile["numeric_capsule"]["python_executable_sha256"]:
-            raise ValueError("observed interpreter differs before scientific input")
+        interpreter(sys.executable,profile["numeric_capsule"]["python_executable_sha256"])
         driver_raw=checked(request["driver"])
         protocol=json.loads(read(Path(request["driver"]["path"]).parent/"DRIVER_PROTOCOL.json"))
         if sha(read(Path(request["driver"]["path"]).parent/"DRIVER_PROTOCOL.json"))!=request["study_protocol_sha256"]:
@@ -100,7 +106,7 @@ def main(request_path, request_sha):
         profile_sha256=profile_sha,launcher_source_sha256=request["launcher"]["sha256"],
         entry_source_sha256=request["entry"]["sha256"],job_index=request["job_index"])
     root=Path(request["owned_root"])
-    launch,result=owner.supervise([sys.executable,"-B",request["entry"]["path"],request_path,request_sha],
+    launch,result=owner.supervise([interpreter(sys.executable),"-B",request["entry"]["path"],request_path,request_sha],
         root,provenance,run_wall=540 if request["mode"]=="scientific" else 20)
     pins,error={},None
     terminal=result["terminal"]
