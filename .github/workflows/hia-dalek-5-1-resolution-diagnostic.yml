@@ -50,8 +50,8 @@ jobs:
           git diff -- Cargo.lock > "$evidence/lock.diff"
           git status --porcelain > "$evidence/status.txt"
           test "$rc" -eq 0
-          test "$(git diff --name-only)" = "Cargo.lock"
-          test -z "$(git ls-files --others --exclude-standard)"
+          test "$(git diff --name-only)" = "codex-rs/Cargo.lock"
+          test -z "$(git -C .. ls-files --others --exclude-standard)"
           cargo metadata --locked --format-version 1 > "$evidence/metadata.json"
           python3 - "$evidence" <<'PY'
           import json, pathlib, sys, tomllib
@@ -67,7 +67,7 @@ jobs:
           assert any(x['name'] == 'curve25519-dalek' and x['version'] == '5.1.0' for x in meta['packages'])
           print('5.x resolution verified; 4.x remains OPEN; no build or runtime qualification')
           PY
-          test "$(git diff --name-only)" = "Cargo.lock"
+          test "$(git diff --name-only)" = "codex-rs/Cargo.lock"
           cmp Cargo.lock "$evidence/after.lock"
       - name: Preserve original result including failed resolution
         if: always()
