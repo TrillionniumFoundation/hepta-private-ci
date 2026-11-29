@@ -1,0 +1,103 @@
+{
+ "schema": "hepta-renewal-policy-cell-audit-v1",
+ "publication_status": "NO_NEW_EXPERIMENT_RUN",
+ "date_utc": "2026-11-29",
+ "original_repository": "TrillionniumFoundation/hepta-private-ci",
+ "original_source_commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+ "original_protocol_path": "tools/hcsn/wsp_20261122_next/PROTOCOL_FROZEN.json",
+ "original_protocol_sha256": "adca7eed0c7dc63a5d884fc44f8e8431d7dae56eb44d0566d522eb8dae405d10",
+ "fit_ids": [
+  11,
+  23,
+  37,
+  53,
+  71
+ ],
+ "worlds_per_fit": 32,
+ "data_scope": "Only original 32 GEN worlds per parent, sliced by authenticated row_start/row_end and state_order_sha256; historical TRAIN diagnosis, no fresh held worlds.",
+ "head_shape": [
+  4,
+  49
+ ],
+ "network_shape": [
+  85,
+  48,
+  4
+ ],
+ "frozen_parameters": "w1,b1 and all non-head model fields; protected head rows checked bytewise per family.",
+ "action_order": [
+  "STOP",
+  "WAIT",
+  "READ",
+  "REPAIR",
+  "SUBMIT_0",
+  "SUBMIT_1"
+ ],
+ "score_function": "(0,q1,q2,q3,1-2*sigmoid(z),2*sigmoid(z)-1), ordered F64 original source, argmax lowest index.",
+ "radius": "Exact represented F64: 4*sum((candidate-anchor)^2) <= sum(anchor[:3]^2); no tolerance widening.",
+ "geometry": "Full 196-coordinate closest closed pair equality, divided by ||augmented_H||; positive incumbent occupancy only. Q/terminal scalar root only if |q|<11sqrt(3)/4 and |z|+vertical_bound<650; otherwise UNKNOWN.",
+ "geometry_numeric_scope": "64 scalar bisections and finite residual checks; no outward rounding, no IEEE lower-bound certificate. Closed boundary can be an unattained infimum under lowest-index tie priority.",
+ "positive_advantage_tolerance": 1e-12,
+ "radius_interior_fraction": 1e-10,
+ "construction_margin": "1e-8*(1+abs(maximum_competing_score))",
+ "candidate_families": [
+  "one Q row rank-one promotion",
+  "one Belief row rank-one promotion"
+ ],
+ "selection": "For each parent and family: smallest constructed norm, then largest incumbent occupancy times incumbent-policy advantage, then world/state/action indices. Exactly one or ABSTAIN; no retry/dose adjustment.",
+ "controls": [
+  "reverse the same selected row delta",
+  "ideal one-state action override and exact incumbent-policy performance-difference identity"
+ ],
+ "evaluation": "All 32 GEN worlds and all DAG nodes; candidate occupancy, full hard-policy utility, PDI, mean/worst/tail loss, action changes. No adoption threshold or model promotion.",
+ "cpu_seconds_cap": 120,
+ "failure_policy": "Create-only output; any pin, shape, numerical, radius, prescribed argmax, causal identity or budget failure seals failure and stops. No replacement attempt is silently called the original run.",
+ "numeric_environment": "Independent current NumPy ordered F64 study; no claim of reproducing original CPU7/MXCSR/binary admission.",
+ "source_sha256": {
+  "policy_geometry.py": "7b6d568967c055ec80bb8ebbb61f90d2fd8d628a76bd3f819c9055425afc4ee7",
+  "run_policy_cell_audit.py": "a90e9b3fbc0c2b412a3fcaabedae30aab1b3f0981ab305c13b5e03d50a7abafd"
+ },
+ "loader_source_pins": [
+  {
+   "bytes": 6448,
+   "path": "study_io.py",
+   "sha256": "eaa27770f550a2e967563c8159289fb6daebd7053a7301230145c3309c66df56"
+  },
+  {
+   "bytes": 6542,
+   "path": "vendor/data_contract.py",
+   "sha256": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+  },
+  {
+   "bytes": 3207,
+   "path": "vendor/own_context.py",
+   "sha256": "0832db7699646a8ff7cf5daff4696972884a82f0ec89c2b29f8d5f435ca5d64a"
+  },
+  {
+   "bytes": 1301,
+   "path": "vendor/public_sampling.py",
+   "sha256": "ba9a39e0581bbbbae41c4bf4b30b4acd14553c932752afb385851905b4fc2de7"
+  },
+  {
+   "bytes": 11788,
+   "path": "vendor/value_graph.py",
+   "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+  }
+ ],
+ "model_sha256": {
+  "11": "fd4e8104066879320811d8276eb96ff524fcb224f80aab4dd20dacb4a9d628e9",
+  "23": "2037bf93f45bf19cd27f73201e57bedc41ddea08243728eaa466d8f7e3555693",
+  "37": "1f4a3be85213f3fc221187dcb16308d033d033cccf48c86da7fec703e7bfb774",
+  "53": "b412cd6743563caaa57d66399c46afdd7394bfd4fe4c964a84e221b3c23ffd24",
+  "71": "8420c224f35255dfba2e30dbbd59947fe3e64281473877d9d47869bef995df6f"
+ },
+ "source_data_policy": "Private raw models/graphs/H are not embedded in this public draft; only already-public source identities and hashes.",
+ "forbidden_claims": [
+  "fresh-data improvement",
+  "production utility",
+  "overall joint196 infeasibility",
+  "global optimum of original neural objective",
+  "native Runtime implementation",
+  "completed numerical checks before execution"
+ ]
+}
