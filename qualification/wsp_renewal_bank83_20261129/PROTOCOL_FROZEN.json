@@ -1,0 +1,196 @@
+{
+  "schema": "hepta-renewal-bank83-mechanism-plan-v1",
+  "date_utc": "2026-11-29",
+  "publication_status": "PROTOCOL_ONLY_NO_NEW_EXPERIMENT_RUN",
+  "implementation_status": "No executable runner is added here; any future runner must be code-sealed before executing these rules.",
+  "execution_order": "Only after separately frozen policy-cell revision2 and safe-Q147 experiments. This plan does not change their code, inputs, gates or accounting.",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+    "protocol_path": "tools/hcsn/wsp_20261122_next/PROTOCOL_FROZEN.json",
+    "protocol_sha256": "adca7eed0c7dc63a5d884fc44f8e8431d7dae56eb44d0566d522eb8dae405d10",
+    "pins": [
+      {
+        "path": "semantic/checked_replay.py",
+        "bytes": 2614,
+        "sha256": "d0922ab0c458d9d382e1f9c851c52731c4a71256870000862dbebf5d38366b24"
+      },
+      {
+        "path": "semantic/joint_deploy.py",
+        "bytes": 4445,
+        "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+      },
+      {
+        "path": "semantic/joint_task.py",
+        "bytes": 12845,
+        "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+      },
+      {
+        "path": "semantic/legacy_task.py",
+        "bytes": 12163,
+        "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+      },
+      {
+        "path": "semantic/planning.py",
+        "bytes": 12785,
+        "sha256": "2fbd9b00861d3ff932c81b975b60e39dc9d4e9138e160a99222e6fdc6eb0a687"
+      },
+      {
+        "path": "semantic/run_head_edit.py",
+        "bytes": 18348,
+        "sha256": "fe0681ef732b660db0b195bda21cf9ab40b0d6cd8b7fe0c69ade7b9e67198b6f"
+      },
+      {
+        "path": "study_io.py",
+        "bytes": 6448,
+        "sha256": "eaa27770f550a2e967563c8159289fb6daebd7053a7301230145c3309c66df56"
+      },
+      {
+        "path": "vendor/data_contract.py",
+        "bytes": 6542,
+        "sha256": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+      },
+      {
+        "path": "vendor/own_context.py",
+        "bytes": 3207,
+        "sha256": "0832db7699646a8ff7cf5daff4696972884a82f0ec89c2b29f8d5f435ca5d64a"
+      },
+      {
+        "path": "vendor/public_sampling.py",
+        "bytes": 1301,
+        "sha256": "ba9a39e0581bbbbae41c4bf4b30b4acd14553c932752afb385851905b4fc2de7"
+      },
+      {
+        "path": "vendor/value_graph.py",
+        "bytes": 11788,
+        "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+      }
+    ]
+  },
+  "independent_certificate": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "ea24e5d88275f33cb9e593c91d267b072e5a0c41",
+    "path": "qualification/wsp_renewal_exact_certificate_20261129/exact_dag_certificate.py",
+    "sha256": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458",
+    "scope": "Exact stored finite nonnegative weighted DAG; no normalization of stored dyadics and no unknown-law claim."
+  },
+  "fits": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "worlds_per_fit": 32,
+  "gen_rows": {
+    "11": 12839,
+    "23": 13565,
+    "37": 16352,
+    "53": 14413,
+    "71": 15205
+  },
+  "input_contract": "Only original authenticated 170 private members. Use original GEN row slices and state-order hashes. Rebuild X from original parent tables/confusion, public schedule and node history; do not infer the bank coordinate from H, fit a model, or substitute the graph posterior into the candidate.",
+  "coordinate": {
+    "input_dimensions": 85,
+    "index_zero_based": 83,
+    "bank_index_zero_based": 7,
+    "meaning": "Own stored-law probability of X_6>0 conditional on current full observation history, with no new observations in the forecast.",
+    "derivation": "input=[public43,mass33,bank9]; bank order=horizons(min(t+1,6),min(t+2,6),6) x thresholds(-.5,0,.5)."
+  },
+  "preflight": {
+    "rebuild": "Original context and value_graph.semantic_inputs; strict_hidden(base,X) once per complete GEN graph.",
+    "require_input_shape": [
+      85
+    ],
+    "require_hidden_augmented_shape": [
+      49
+    ],
+    "require_hidden_bias": 1,
+    "require_all_finite": true,
+    "bank_probability_domain": [
+      0,
+      1
+    ],
+    "probability_domain_policy": "Reject out-of-range bank values; no clipping or renormalization.",
+    "hidden_cache_max_abs_tolerance": 2e-12,
+    "bank_graph_posterior_max_abs_tolerance": 2e-11,
+    "report_exact_equality_and_all_numeric_residuals": true,
+    "failure": "Any mismatch stops that parent before intervention quality evaluation; retain INPUT_REPLAY_MISMATCH and all incurred costs. No tolerance adaptation.",
+    "require_stop_and_both_submit_legal_at_every_node": true
+  },
+  "frozen": "All model parameters, original learned Q scores, STOP=0, legal masks, action ordering, graphs, fees and original utility function. No candidate checkpoint is written.",
+  "score_definition": "Original ordered-F64 strict_scores returns (0,q1,q2,q3,1-2*sigmoid(z),2*sigmoid(z)-1); interventions replace only the last two score columns.",
+  "arms": [
+    {
+      "id": "original_belief",
+      "terminal_scores": "Original serialized model and cached H.",
+      "purpose": "Reference policy and original occupancy/value."
+    },
+    {
+      "id": "bank83_all_nodes",
+      "terminal_scores": "(1-2*X[:,83], 2*X[:,83]-1) at every complete GEN node.",
+      "purpose": "Test current input-to-Belief mapping and resulting decisions under unchanged Q."
+    },
+    {
+      "id": "bank83_reversed_all_nodes",
+      "terminal_scores": "Swap the two bank83_all_nodes terminal score columns exactly; do not recompute via sigmoid or subtract a rounded probability from one.",
+      "purpose": "Sign/semantic negative control. Must not replace a failing primary arm."
+    },
+    {
+      "id": "bank83_one_old_occupied_node",
+      "terminal_scores": "Use the bank83 terminal pair only at one deterministically selected node in one GEN world; keep all other rows exactly original.",
+      "purpose": "Separate one local response from global changes in reachable decisions."
+    }
+  ],
+  "single_node_rule": "Before evaluating any intervention utility, derive bank83_all_nodes actions with original lowest-index legal argmax. Among nodes with original F64 occupancy>0 and changed bank action, choose largest abs(original_occupancy * old_policy_advantage_of_bank_action), then largest original_occupancy, then smallest original world_index and state_index. Advantage uses old-policy complete DP values and original edge fees, not qstar. If none exists, mark NO_CHANGED_OLD_OCCUPIED_NODE and reuse original policy. Both positive and negative effects are eligible; no positive-only selection.",
+  "sealing": "After preflight and deterministic node selection, seal source/input pins, exact parent score SHA, each intervention score SHA, unchanged Q/STOP byte checks and selected node before any intervention utility DP.",
+  "evaluation": "Full original GEN graph hard-policy DP, original F64 PDI and payoff checks, legal lowest-index argmax; report all32 world outcomes per parent. Reuse original result only where exact score bytes are unchanged and record that reuse. Do not treat a graph-optimal table as an intervention.",
+  "single_node_certificate": "For the one changed world, run the independent exact checker using actions recomputed from the sealed score arrays. Verify exact delta = exact old occupancy at the chosen node times exact old-policy advantage, plus original F64 delta/residual. This diagnostic selects its node from historical GEN; it is not fresh validation.",
+  "metrics": [
+    "Mean and each-world utility delta; worst world loss and original quality gate; full-policy regret relative to the pre-existing own-law graph optimum as a reference only.",
+    "Old- and candidate-occupancy weighted squared belief error and terminal ranking gap; all-state errors reported separately.",
+    "Actions and terminal/continuation changes on old-reached and newly reached nodes, with exact source/score/action hashes.",
+    "Global-bank minus one-node policy utility, without interpreting the difference as an additive attribution across all nodes."
+  ],
+  "quality_gate": {
+    "mean_delta_strictly_greater_than": 1e-8,
+    "maximum_world_loss_at_most": 0.05,
+    "rule": "The original GEN gate is reported without change, for every arm. No winner is promoted and no per-parent method hybrid is formed."
+  },
+  "cost": {
+    "cpu_seconds_cooperative_cap_per_parent": 120,
+    "clock_origin": "Before per-parent authentication/reconstruction; shared source preflight is charged separately.",
+    "inflight_call_caveat": "An in-flight NumPy call is not asynchronously interrupted; host deadline is independent.",
+    "blas_threads": 1,
+    "expected_hidden_forward_calls": 160,
+    "expected_hidden_forward_rows": 72374,
+    "expected_original_readout_forward_calls": 160,
+    "expected_original_readout_rows": 72374,
+    "complete_original_policy_dps": 160,
+    "global_bank_policy_dps": 160,
+    "reverse_bank_policy_dps": 160,
+    "one_node_changed_world_policy_dps_at_most": 5,
+    "exact_single_node_certificates_at_most": 5,
+    "source_reconstruction": "Charge semantic physical keys, complete X rows, checked matrix operations, transition/emission evaluations, strict_hidden/readout calls and rows; retain partial counters on failure.",
+    "intervention_score_construction": "Record changed row/column counts and actual time; no extra neural forward is claimed for score-array replacement.",
+    "neural_training_steps": 0,
+    "gradient_evaluations": 0,
+    "new_worlds": 0,
+    "production_promotions": 0
+  },
+  "artifact_policy": "Create-only owned directories; full private X/H/score/action arrays remain outside public Git and CI. Bind hashes and actual costs in aggregate public evidence only after execution. Existing evidence is never modified on failed entry.",
+  "interpretation_limits": [
+    "A passing input/posterior identity establishes that the required own-law information is present before the hidden layer, not that B49 can represent logit(p) exactly.",
+    "A current Belief error localizes an input-to-current-readout discrepancy; it does not distinguish hidden compression from the learned B row without another experiment.",
+    "Correct terminal probabilities do not guarantee whole-policy utility improvement with frozen inaccurate continuation Q.",
+    "The terminal decoder has no missing submission fee in this task; no invented abstention threshold is introduced.",
+    "This is a graph/decoder mechanism diagnostic, not a parameter edit, not a new learned ability, not a proof for unknown dynamics or real trading returns."
+  ],
+  "new_experiments_run_at_publication": 0,
+  "negative_control_invariants": [
+    "At every complete node, bank and reversed-bank choose the same continuation action, or both terminate. This follows from the identical maximum over the two swapped terminal scores with STOP and both terminals legal.",
+    "Therefore complete occupancy arrays and accumulated continuation expenses must be identical under the original ordered-F64 evaluation; require bitwise equality for these quantities, and record any failure.",
+    "The two actual stored terminal payoff columns are exact opposites apart from signed zero. Verify that they are antisymmetric, then verify U_bank-U_reverse=2*expected_terminal_reward_bank within the original F64 PDI tolerance propagated for this subtraction.",
+    "If bank exactly equals the reference posterior, the real-arithmetic difference is 2*sum_terminal d*abs(2p-1)>=0. Numerical posterior agreement alone does not establish sign agreement at p=.5; record near-half sign disagreements and their actual terminal contribution."
+  ]
+}
