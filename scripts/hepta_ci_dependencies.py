@@ -99,7 +99,7 @@ INCLUDE_LITERAL = re.compile(
 )
 
 
-MODULE_PATH = re.compile(r"#\s*\[\s*path\s*=")
+MODULE_PATH = re.compile(r"#\s*\[\s*(?:r#)?path\s*=")
 OUTLINED_MODULE = re.compile(r"\bmod\s+(?:r#)?([A-Za-z_][A-Za-z0-9_]*)\s*;")
 INLINE_MODULE = re.compile(r"\bmod\s+(?:r#)?[A-Za-z_][A-Za-z0-9_]*\s*\{")
 
@@ -116,7 +116,7 @@ def module_source_inputs(path: str, text: str, tracked: set[str]):
     """
     targets = set()
     opaque = bool(INLINE_MODULE.search(text)) and bool(MODULE_PATH.search(text))
-    opaque |= bool(re.search(r"#\s*\[\s*cfg_attr\b", text)) and bool(
+    opaque |= bool(re.search(r"#\s*\[\s*(?:r#)?cfg_attr\b", text)) and bool(
         re.search(r"\bpath\s*=", text)
     )
     directory = posixpath.dirname(path)

@@ -40,6 +40,13 @@ function line(type, recordValue) {
     checksum: createHash("sha256").update(JSON.stringify(unsigned)).digest("hex") }) + "\n";
 }
 
+test("file: restores a v1 reconciliation written with the receipt discriminator", async (t) => {
+  const { path, journal } = await fixture(t);
+  await journal.recordDispatch(record());
+  await appendFile(path, line("observation", terminal({ kind: "BrowserEffectObservationV1" })));
+  assert.deepEqual(await journal.getOperation("profile.1", 1, "operation.1"), terminal());
+});
+
 for (const kind of ["memory", "file"]) {
   test(`${kind}: duplicate dispatch cannot erase an observed terminal result`, async (t) => {
     const { journal } = await fixture(t, kind);
