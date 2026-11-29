@@ -17,6 +17,7 @@ use codex_exec_server::FsWriteFileParams;
 use codex_exec_server::ProcessId;
 use codex_exec_server::ReadParams;
 use codex_utils_path_uri::PathUri;
+use futures::FutureExt;
 use pretty_assertions::assert_eq;
 use relay_support::RelayTest;
 use relay_support::TEST_TIMEOUT;
@@ -38,7 +39,7 @@ async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
             },
         ),
     ));
-    let connection = relay.connect().await?;
+    let mut connection = relay.connect().await?;
     let client = &connection.client;
 
     for (process_id, expected_output, expected_exit) in [
@@ -115,7 +116,7 @@ async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
     let temp_dir = TempDir::new()?;
     let path = temp_dir.path().join("large-request.bin");
     let contents = vec![0xa5; 13 * 1024 * 1024];
-    timeout(
+    let write_result = timeout(
         TEST_TIMEOUT,
         client.fs_write_file(FsWriteFileParams {
             path: PathUri::from_host_native_path(&path)?,
@@ -124,8 +125,21 @@ async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
             sandbox: None,
         }),
     )
-    .await
-    .context("forwarded 13 MiB file write should finish")??;
+    .await;
+    match write_result {
+        Ok(result) => {
+            result?;
+        }
+        Err(error) => {
+            let forwarder_finished = forwarder.is_finished();
+            let relay = connection.write_timeout_diagnostics();
+            return Err(error).with_context(|| {
+                format!(
+                    "forwarded 13 MiB file write should finish; forwarder_finished={forwarder_finished}; {relay}"
+                )
+            });
+        }
+    }
     // A following request must still arrive as its own complete message.
     let read_response = client
         .fs_read_file(FsReadFileParams {
@@ -143,4 +157,48 @@ async fn forwarder_runs_commands_and_transfers_files() -> Result<()> {
         .context("forwarder should shut down after the relay closes")???;
     destination.shutdown().await?;
     Ok(())
+}
+
+impl relay_support::RelayConnection {
+    // Called only when the caller immediately returns the original timeout error.
+    // A completed task result is consumed once; running tasks are never polled.
+    fn write_timeout_diagnostics(&mut self) -> String {
+        const FRAME_SAMPLE_LIMIT: usize = 1_024;
+        const ERROR_CHAR_LIMIT: usize = 512;
+
+        let frames = match self.captured_frames.try_lock() {
+            Ok(frames) => {
+                let sampled_frames = frames.len().min(FRAME_SAMPLE_LIMIT);
+                let sampled_bytes: usize =
+                    frames.iter().take(FRAME_SAMPLE_LIMIT).map(Vec::len).sum();
+                format!(
+                    "captured_frames={}, sampled_frames={sampled_frames}, sampled_bytes={sampled_bytes}",
+                    frames.len()
+                )
+            }
+            Err(std::sync::TryLockError::WouldBlock) => "capture_lock=busy".to_string(),
+            Err(std::sync::TryLockError::Poisoned(_)) => "capture_lock=poisoned".to_string(),
+        };
+        let relay_finished = self.relay_task.is_finished();
+        let relay_outcome = if relay_finished {
+            match (&mut self.relay_task).now_or_never() {
+                Some(Ok(Ok(()))) => "ok".to_string(),
+                Some(Ok(Err(error))) => {
+                    // Display omits Tungstenite's WriteBufferFull message payload.
+                    let message: String =
+                        error.to_string().chars().take(ERROR_CHAR_LIMIT).collect();
+                    format!("error_prefix={message}")
+                }
+                Some(Err(error)) => format!(
+                    "join_error_cancelled={}, join_error_panicked={}",
+                    error.is_cancelled(),
+                    error.is_panic()
+                ),
+                None => "finished_outcome_unavailable".to_string(),
+            }
+        } else {
+            "pending".to_string()
+        };
+        format!("{frames}; relay_finished={relay_finished}; relay_outcome={relay_outcome}")
+    }
 }
