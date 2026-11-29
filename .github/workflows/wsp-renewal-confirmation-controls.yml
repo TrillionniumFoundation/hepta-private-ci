@@ -48,6 +48,8 @@ jobs:
               data = (root / name).read_bytes()
               assert hashlib.sha256(data).hexdigest() == expected
               ast.parse(data, filename=name)
+          for path in root.glob("*.py"):
+              ast.parse(path.read_bytes(), filename=str(path))
           url = ("https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/"
                  + p["original_soft_value_commit"] + "/" + p["original_soft_value_path"])
           with urllib.request.urlopen(url, timeout=30) as stream:
@@ -55,7 +57,7 @@ jobs:
           assert len(data) <= 16384 and hashlib.sha256(data).hexdigest() == p["original_soft_value_sha256"]
           Path(os.environ["ORIGINAL_SOFT_VALUE"]).write_bytes(data)
           PY
-          python -B -m unittest discover -s qualification/wsp_renewal_confirmation_20261129 -p 'test_masked_bp.py' -v
+          python -B -m unittest discover -s qualification/wsp_renewal_confirmation_20261129 -p 'test_*.py' -v
           python -B - <<'PY'
           import hashlib, json, os, platform
           from pathlib import Path

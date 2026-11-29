@@ -1,0 +1,81 @@
+{
+ "schema": "hepta-confirmation-bp-whole-parent-v1",
+ "status_at_creation": "NO_NEW_ACTUAL_BP_OR_WORLDS",
+ "design_sha256": "f420c22ae62083aa7df8ca08dfcfc8341ea75cf639dff6117217596ff02bd150",
+ "core_source_commit": "03f84abb30d6b74878cc19edc3e0d60771656ac0",
+ "source_sha256": {
+  "masked_bp.py": "4696804995df1a328b6c61d2d802808d22f7f0a2626cbd64762529c85df92e7d",
+  "bp_parent.py": "aa79e9911c1b09bcd83ed75793c6e5a28e5cd03aa2fbc71aa94b1a56233517f7",
+  "run_bp_generation.py": "63a9a91c8f84b18879dce6fc0eec1c5e746687e845d65e145f8ea7fedc758e2a"
+ },
+ "original_protocol_sha256": "adca7eed0c7dc63a5d884fc44f8e8431d7dae56eb44d0566d522eb8dae405d10",
+ "v2_actual_result_sha256": "58f52a43881b5fa3970dfb8e4ff7d8ef144d7dcfbcedc98af942062984ee247f",
+ "v3_actual_result_sha256": "d47348999931300019702e8b34a5bc6761fb7c23591298ae3086439dfdd45668",
+ "fits": [
+  11,
+  23,
+  37,
+  53,
+  71
+ ],
+ "expected_allowances_seconds": {
+  "11": 1.75,
+  "23": 2.25,
+  "37": 1.75,
+  "53": 2.25,
+  "71": 2.25
+ },
+ "loader_source_pins": [
+  {
+   "bytes": 6448,
+   "path": "study_io.py",
+   "sha256": "eaa27770f550a2e967563c8159289fb6daebd7053a7301230145c3309c66df56"
+  },
+  {
+   "bytes": 6542,
+   "path": "vendor/data_contract.py",
+   "sha256": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+  },
+  {
+   "bytes": 3207,
+   "path": "vendor/own_context.py",
+   "sha256": "0832db7699646a8ff7cf5daff4696972884a82f0ec89c2b29f8d5f435ca5d64a"
+  },
+  {
+   "bytes": 1301,
+   "path": "vendor/public_sampling.py",
+   "sha256": "ba9a39e0581bbbbae41c4bf4b30b4acd14553c932752afb385851905b4fc2de7"
+  },
+  {
+   "bytes": 11788,
+   "path": "vendor/value_graph.py",
+   "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+  },
+  {
+   "path": "soft_value.py",
+   "bytes": 10767,
+   "sha256": "ebd4926948de26f515b7bda54f59b00db17282df5cea5efa68f58b1a10e465ca"
+  }
+ ],
+ "single_thread_env": [
+  "OPENBLAS_NUM_THREADS",
+  "OMP_NUM_THREADS",
+  "MKL_NUM_THREADS",
+  "NUMEXPR_NUM_THREADS"
+ ],
+ "sources_and_cohort": "The two complete prior RESULT files are SHA-authenticated before sealing all five allowances. No outcome-dependent choice of procedure or parent is permitted.",
+ "process_scope": "One freshly owned child per parent. RLIMIT_CPU=ceil(B)+1 for the whole process, 2GiB address space, one CPU affinity, 120 wall seconds, no automatic retry. Process startup/evidence CPU is additionally reported.",
+ "phase_scope": "Timer starts before original protocol/source and parent-input loading/Forest construction. Training is capped at.75B; actual serialization/readback, exact radius and32GEN parent/candidate hard evaluations occur before the full B admission check.",
+ "gates": "Explicit radius callback raises on failure. Original mean>1e-8 and worst>=-.05 read from the authenticated original protocol, original B49/nonhead protection; no all-state guarantee assigned to gradient baseline.",
+ "failure": "Existing root/parent directories cannot be overwritten. Source/quality/radius/cap/process failure routes KEEP; available raw candidate/counters and original failure are retained. A late training evaluation is charged but cannot replace an earlier completed incumbent.",
+ "hard_termination_accounting": "If the OS kills a child before its RESULT, exact partial operation counts are UNKNOWN under129 objective calls and128 updates; owned process CPU/wall/return code remain recorded. Never report these as zero.",
+ "limits": {
+  "max_updates_per_parent": 128,
+  "max_gradient_objective_calls_per_parent": 129,
+  "max_parent_candidate_gen_readouts_per_parent": 64,
+  "hidden_forwards": 0
+ },
+ "data_policy": "Private model/graph/H, raw candidate heads and process records remain private; public code and aggregates/hashes only.",
+ "new_worlds": 0,
+ "production_promotions": 0
+}
