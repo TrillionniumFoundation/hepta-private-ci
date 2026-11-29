@@ -1,4 +1,4 @@
-"""Exact eight-test kernel for the frozen four-stratum fresh-study design.
+"""Exact eight-test kernel for the pre-freeze four-stratum fresh-study design.
 
 Pure supplied-input arithmetic only. No entropy, model, source authentication,
 empirical NumPy gate, optimization, or adoption is performed here.
@@ -11,7 +11,10 @@ import struct
 
 N = 512
 STRATA = ("11/IID", "11/OOD", "23/IID", "23/OOD")
-B = Fraction(5)
+# Least binary64 number not below the exact rational #7480 bound.
+B_F64_HEX = "0x1.c000000225c18p+1"
+B_F64 = float.fromhex(B_F64_HEX)
+B = Fraction(985162418768771, 281474976710656)
 DELTA = Fraction.from_float(1e-8)
 ALPHA = Fraction(1, 160)
 BAD_TAIL = Fraction.from_float(-0.05)
@@ -109,8 +112,8 @@ def summarize(values, threshold, work, budget):
     raw = bytearray()
     for value in values:
         tick(work, budget, "paired_words_checked")
-        if type(value) is not float or not math.isfinite(value) or not -5 <= value <= 5:
-            raise ValueError("finite binary64 difference in frozen[-5,5]")
+        if type(value) is not float or not math.isfinite(value) or not -B_F64 <= value <= B_F64:
+            raise ValueError("finite binary64 difference within the pinned range")
         raw.extend(struct.pack("<d", value))
         tick(work, budget, "exact_f64_conversions_attempted")
         represented = guarded(Fraction.from_float(value))
@@ -145,10 +148,10 @@ def evaluate_family(strata, work, budget=lambda: None):
         raise ValueError("exact fixed four-stratum family required")
     threshold = multiply(Fraction(160), power(add(B, DELTA, work, budget), N, work, budget), work, budget)
     results = {name: summarize(strata[name], threshold, work, budget) for name in STRATA}
-    result = dict(schema="hepta.fixed-upper.fresh-eight-tests.pure.v1",
+    result = dict(schema="hepta.fixed-upper.fresh-eight-tests.pure.v2",
         status="COMPLETE_CONDITIONAL_STATISTICAL_ARITHMETIC",
         strata=results, mean_null_threshold=exact_value(DELTA),
-        bound=5, per_test_alpha=dict(numerator=1, denominator=160),
+        bound=dict(numerator=B.numerator, denominator=B.denominator, f64_hex=B_F64_HEX), per_test_alpha=dict(numerator=1, denominator=160),
         primary_tests=8, family_false_rejection_bound=dict(numerator=1, denominator=20),
         all_eight_primary_tests_pass=all(v["all_two_primary_tests_pass"] for v in results.values()),
         source_and_freshness_authenticated=False, sampling_independence_authenticated=False,
