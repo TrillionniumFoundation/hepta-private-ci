@@ -1,0 +1,125 @@
+{
+ "ablations": {
+  "frozen_target": "One direct embedding-target SVD solution, same nullspace/rank16 and cap, no forward probe fitting.",
+  "random_norm": "Independent PCG64(616991+parent), nullspace Gaussian direction normalized to same capped raw secant norm; same dev scales.",
+  "unprotected": "Same directions and probes, omit only old score-response penalty.",
+  "wrong_target": "Same true-label-designed directions/probes, cyclically shift only the new-label residual within each6class block; not a new task."
+ },
+ "arms": [
+  "parent",
+  "secant",
+  "unprotected",
+  "wrong_target",
+  "frozen_target",
+  "random_norm",
+  "bp_subspace_128",
+  "bp_subspace_equal_clock",
+  "bp_full_head_128",
+  "bp_full_head_equal_clock"
+ ],
+ "basis": "Null(T), supervised parent-normalized target ridge with new/old train covariance and ridge .001*trace(sumcov)/null_dim; top16 SVD rank1 directions, unit Frobenius orthogonal.",
+ "bootstrap": {
+  "draws": 4000,
+  "seed": 229711,
+  "type": "exploratory paired percentile95, row weighted, no multiplecomparison correction",
+  "unit": "actor after averaging three parentseeds"
+ },
+ "bp": "Explicit analytic two-sided cosine gradient; new CE + old KL(parent||candidate) + .001||W-W0||^2. Adam lr.003,beta .9/.999,eps1e-8,128 full-data updates, same.20 Frobenius trust region. Subspace16 vs fullhead24576 reported separately; they optimize task loss, whereas secant solves a forward-response quadratic.",
+ "bp_snapshots": [
+  0,
+  32,
+  64,
+  128
+ ],
+ "created_unix_ns": 1795953150951892211,
+ "declared_unmeasured": [
+  "Full-network inference time",
+  "New-user transfer",
+  "Real trading PnL",
+  "Generic model circuit recovery",
+  "Colab/Kaggle accelerator performance",
+  "NDU global optimum"
+ ],
+ "dev_candidates": [
+  "KEEP",
+  0.25,
+  0.5,
+  1.0
+ ],
+ "direct_fit": "Ridge of desired new class-centered logit residual2*(onehot(original y)-softmax(parent)), retained desired0; mean squared error per group, retentionweight1, coefficientridge.001. One solve, no repeated rounds.",
+ "execution": {
+  "automatic_retry": false,
+  "blas_threads": 1,
+  "max_parent_fit_updates": 256,
+  "network_calls": 0,
+  "numpy": true,
+  "parent_count": 3,
+  "torch": false
+ },
+ "holdout_access": "All three parents/all methods/actualF32 weights and selections sealed together before held arrays decoded. An independent process recomputes full held logits from seal.",
+ "inputs": {
+  "137": {
+   "basis.npz": "af7f96eaf1e3de6cb997678fea34be8d05e77ac2d0f4fc6074d9daeb6c93cfd2",
+   "held.npz": "8925db7ec42bab0d38a13795201f95371146bf6c584fd805b13dd4bef4dee5f9",
+   "parent.pt": "cdf99ad47ae80967a97b861f8d539a073fdeadfb1a9768951e45f5b70f9ef8d4"
+  },
+  "311": {
+   "basis.npz": "d2e905d67b336ba3091825076d91986db9e50bc2f84b0bf491f7d3c69d05ba5b",
+   "held.npz": "4e75be227a493d057dda4231211e1b4e56cec6c69730bfd1dbbd72caaad62ea3",
+   "parent.pt": "674e1489cf3020d9013aa3ade1fbca8b99e235a21ee04de8012e862c8ed28bba"
+  },
+  "557": {
+   "basis.npz": "18ea07d54ef3788ef4ca7b393c087cba7447a84e69061a28e496a9ec0b19e772",
+   "held.npz": "85a415616090f7b6b5d0cd5556dab0d6431a85e7903aef3509c2ddac33063d0d",
+   "parent.pt": "8e31faf9f7e9a8f11474ebe1ccb3db2f87aaedf20f85e543969e128e2fb79dc8"
+  }
+ },
+ "labels": "Original 0..71 recognition labels. New labels0..35, retained labels36..71, without any semantic permutation.",
+ "nullspace": {
+  "SVD": "full",
+  "observed_null_dimension": 24,
+  "observed_text_rank_before_freeze": 72,
+  "rank_tolerance_relative": 1e-10,
+  "record_rounding_dictionary_error": true,
+  "score_precision": "F64 contractions of exact F32 stored weights",
+  "stored_weights": "F32"
+ },
+ "numerical": "Four independent centered finite difference directions for exact task-gradient implementation; threshold2e-7.",
+ "parents": [
+  137,
+  311,
+  557
+ ],
+ "prefix_budget": "Secant basis+fullprobe+fit+dev selection measured wall seconds. BP actual128step trace yields all8step snapshots and last allowed update below that budget. Prefix time excludes its subsequent development selection; report this difference and do not claim matched end-to-end speedup.",
+ "quality": {
+  "both_dev_and_held": true,
+  "new_nll_reduction_min": 0.1,
+  "old_nll_increase_max": 0.1,
+  "old_top1_loss_max": 0.02
+ },
+ "question": "Does full forward response fitting repair the embedding-target surrogate mismatch while preserving the actual shared text dictionary, on original unpermuted recognition labels?",
+ "resource_context": "HeptaRuntime remote calls did not return an execution ID; cloud accelerator access unavailable in this route. Cached head experiment is bounded CPU work; no idle time or arbitrary long training clock.",
+ "response": "Each direction evaluated at +/- .02*||W0||F on complete shared two-sided cosine scores, class centered. Exactly32 whole-train head forwards per parent.",
+ "schema": "hepta.real-label-nullspace-forward-secants.v1",
+ "scope": [
+  "The real 731168-scalar frozen HCSN parents and their shared 96x256 head are used. Only the existing head is edited; original encoder and 72-class semantics remain.",
+  "Historical cohort outcomes and earlier experiments were read. This is prospectively fixed exploratory reuse, not a fresh blind external confirmation.",
+  "Only authenticated cached encoder features are used in this experiment. Actual parent.pt bytes are verified, but the full encoder is not reexecuted.",
+  "No production adoption or trading execution. Any candidate missing quality retention is rejected by dev selection. Held gates are report-only and never select a different rule."
+ ],
+ "selection": "Among retention-feasible dev candidates minimize new NLL, then smaller weight norm, then first. Same held never selects.",
+ "source_reference_commit": "ce1e327e74d148d876d3ad6d2276eac7cfed2e7e",
+ "source_sha256": {
+  "core.py": "8e0ce198468b8b300c586ca7f64d466fe96d1b1c3ac2064efb2fd6626f12f0ee",
+  "run_study.py": "4515baef890f99db414de08bc4d8d9813e94599a2308bfa71f7b8199d5382d8d"
+ },
+ "splits": {
+  "development": 1147,
+  "features": 96,
+  "held": 1311,
+  "output_width": 256,
+  "text_prompts": 72,
+  "train": 4984
+ },
+ "trust_region_relative_weight_Fnorm": 0.2
+}
