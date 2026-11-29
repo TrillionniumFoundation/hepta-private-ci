@@ -1,0 +1,84 @@
+{
+  "schema": "codex.hia.state-timestamp-callers.v1",
+  "reference_commit": "4958aab8cc56b67a163707256e6284dce9df7071",
+  "compiler_revision": "0de5657a80f96b138525ac7ee9ce11712a83a10d",
+  "compiler_sha256": "76fe758bc49499046169a5b4798c31d57366344c23530b35bc489e4008639273",
+  "production_native_modules": 42,
+  "complete_original_rust_files": 47,
+  "source_inventory_sha256": "957213a705bbf5e8b259de617e11872a148ac83e376d010fd3b61a7ff4cea3c6",
+  "generated_source_sha256": "06732c0e43340aaaece10eb35080432be9fc4bb1a72141599eb2bf2f08eb78d5",
+  "original_retention_contract_sha256": "bf7982c1e8e906518755bf71cdecaeeea81b5edb9f8df9b65ab822fe8eb75eea",
+  "qualified_component_reused": {
+    "source_sha256": "3d7b246ce374fd61bd90c896dd8695f45ff51ec0ed6740344b2b9529bee6f2d4",
+    "core_sha256": "70ef87e38b7f94533b5715c66d41c4f2ba2f6a0593a77d81fa85ffa556ed1eb1",
+    "object_sha256": "b0211f8b524bc3c552252074ee11553c40ef64861ccc46894529e3de96506b96",
+    "archive_sha256": "e06f8d5e7cc5c3628783d147153c2f4410211c58dfc580fe0bd79737e4d4d5c3"
+  },
+  "transport": {
+    "bytes": 2589,
+    "sha256": "eda4dc76950b9e6b262d26c99d7bc3a6279598e742be04d6343b33a8de81c9e4"
+  },
+  "harness": {
+    "bytes": 3996,
+    "sha256": "6708a2ca25149f3d6cfc7da7a1788ce767c97f8a53fe195b1ed235df13a749f0"
+  },
+  "reference": {
+    "commit": "756f7a31ad4373809a00da65a91ba1ca4571f6cb",
+    "workspace_lock_sha256": "5d91e889e7ed013a802393356402c2211b86ebb3e25e6356cd57a82912771c19",
+    "name": "chrono",
+    "version": "0.4.43",
+    "checksum": "fac4744fb15ae8337dc853fee7fb3f4e48c0fbaa23d0afe49c447b4fab126118",
+    "operations": [
+      "DateTime::from_timestamp",
+      "DateTime::from_timestamp_secs",
+      "DateTime::from_timestamp_millis",
+      "DateTime::from_timestamp_micros",
+      "DateTime::from_timestamp_nanos",
+      "DateTime::timestamp",
+      "DateTime::timestamp_millis",
+      "DateTime::timestamp_micros",
+      "DateTime::timestamp_nanos_opt",
+      "DateTime::timestamp_subsec_millis",
+      "DateTime::timestamp_subsec_micros",
+      "DateTime::timestamp_subsec_nanos"
+    ],
+    "oracle_registry_packages": 40
+  },
+  "oracle_inputs": {
+    "Cargo.toml": {
+      "bytes": 236,
+      "sha256": "f8035997a2a4fba1008de31d290bbee390971c2b1cd267b069f41a0c4a3067cc"
+    },
+    "Cargo.lock": {
+      "bytes": 9529,
+      "sha256": "9f1ab0c00b3631f60e49dc2b216a1612bee08221de5c19fe0ab74ff44af07a2d"
+    },
+    "src/main.rs": {
+      "bytes": 446,
+      "sha256": "b4379bb891855fdf32def8943fcb208c54b36bac65d1917e044257d398ce7a9c"
+    }
+  },
+  "formal_toolchain": "Rust 1.96.1, x86_64-unknown-linux-gnu",
+  "input_cases": 369961,
+  "input_sha256": "dcacf005e284c0f165d76e2a5e46b3d36da1a3649befcf6bf8fa3093a3435d30",
+  "original_unit_corpus_cases_preserved": 366356,
+  "legacy_boundary_cases_added": 3605,
+  "observations": {
+    "input_cases": 369961,
+    "typed_valid": 177144,
+    "outside_typed_domain": 192817,
+    "seconds_valid": 220220,
+    "milliseconds_valid": 233499
+  },
+  "comparisons_per_mode": 917066,
+  "trace_raw_bytes": 67894050,
+  "trace_raw_sha256": "f30e3243864bc17c4d3a3597bbb8d5d5c45045b6a756a00b6b8c4025b66a8d7e",
+  "scope": "Three complete state timestamp functions: typed millis accessor and seconds/millis constructors. Native units own their conversion; original Chrono DateTime remains the public storage boundary.",
+  "legacy_millis_compatibility": "Preserve every original value below 1577836800000 as legacy seconds, including negative values; use the original saturating multiplication by 1000 before the millis constructor.",
+  "error_observation": "Compare the complete original anyhow display string, including the unmodified input i64, for both failed constructors.",
+  "typed_domain": "Typed accessor is called only when the actual original DateTime constructor accepts its seconds/nanoseconds, including leap fractions. No fabricated invalid DateTime is admitted.",
+  "source_projection": "Complete 47 Rust source files and tests must match the original caller commit after reversing only the three frozen functions and one module declaration. The prior retention layer keeps its original inventory, fragments, replay and contract pins; physical files are recorded separately.",
+  "whole_product_qualified": false,
+  "chrono_removed": false,
+  "legacy_retirement": false
+}

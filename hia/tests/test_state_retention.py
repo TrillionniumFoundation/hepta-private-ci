@@ -15,6 +15,7 @@ sys.dont_write_bytecode = True
 from datetime_calendar_oracle.custody import binding, compile_original, require
 from state_retention_cases import retention_cases
 from state_retention_sources import REFERENCE, generate, inventory_sha256, source_custody
+from state_timestamp_sources import physical_inventory as timestamp_physical_inventory
 from test_datetime_calendar import identity
 from test_duration_units import preserve
 
@@ -53,11 +54,20 @@ def qualify(args, report):
         archives.append(archive)
     require(set(contract['qualified_components_reused']) ==
             {'duration_units', 'datetime_arithmetic', 'datetime_units'}, "retention component set differs")
+    physical_inventory = timestamp_physical_inventory()
     inventory, originals, currents = source_custody(args.original_repo)
     require(len(inventory) == contract['complete_original_rust_files']
             and inventory_sha256(inventory) == contract['source_inventory_sha256'],
             "complete original/current state source differs")
     (args.output / 'state-source-inventory.json').write_text(json.dumps(inventory, indent=2) + '\n')
+    physical_path = args.output / 'physical-state-source-inventory.json'
+    physical_path.write_text(json.dumps(physical_inventory, indent=2) + '\n')
+    report['outer_timestamp_projection'] = {
+        'scope': 'Strictly reverse the three admitted timestamp callers before the unchanged retention inventory',
+        'controller': binding(Path(__file__).with_name('state_timestamp_sources.py')),
+        'physical_source_inventory': binding(physical_path),
+        'original_retention_pins_unchanged': True,
+    }
     generated, fragments = generate(originals, currents)
     require(fragments == contract['calculation_fragments'], "actual calculation source differs")
     generated_path = args.output / 'production_calculations.rs'
@@ -134,6 +144,7 @@ def qualify(args, report):
             and report['trace']['raw_sha256'] == contract['trace_raw_sha256'],
             "complete original/native observations differ from the frozen trace")
     require(identity() == producer and source_custody(args.original_repo)[0] == inventory
+            and timestamp_physical_inventory() == physical_inventory
             and binding(chrono) == report['linked_chrono']
             and all(binding(Path(row['path'])) == row for row in archives),
             "production source or linked implementation changed")

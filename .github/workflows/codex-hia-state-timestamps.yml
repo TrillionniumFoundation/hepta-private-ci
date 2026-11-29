@@ -1,0 +1,111 @@
+name: Codex HIA state timestamps
+
+on:
+  pull_request:
+    paths:
+      - hia/**
+      - codex-rs/state/**
+      - codex-rs/Cargo.lock
+      - .github/workflows/codex-hia-state-timestamps.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  timestamp-callers:
+    name: state-timestamp-callers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+      CARGO_BUILD_JOBS: "1"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the producing source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          path: codex
+          persist-credentials: false
+
+      - name: Check out the unchanged pinned HIA compiler
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: 0de5657a80f96b138525ac7ee9ce11712a83a10d
+          path: Hepta
+          persist-credentials: false
+
+      - name: Check out immutable original state callers
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: 4958aab8cc56b67a163707256e6284dce9df7071
+          path: original-callers
+          persist-credentials: false
+          sparse-checkout: |
+            codex-rs/state/src
+            codex-rs/state/tests
+          sparse-checkout-cone-mode: false
+
+      - name: Check out the immutable original dependency lock
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: 756f7a31ad4373809a00da65a91ba1ca4571f6cb
+          path: original-lock
+          persist-credentials: false
+          sparse-checkout: codex-rs/Cargo.lock
+          sparse-checkout-cone-mode: false
+
+      - name: Select the formal Rust compiler
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.96.1 --profile minimal --no-self-update
+          echo "RUSTUP_TOOLCHAIN=1.96.1" >> "$GITHUB_ENV"
+          echo "RUSTC=$(rustup which --toolchain 1.96.1 rustc)" >> "$GITHUB_ENV"
+          echo "TIMESTAMP_CARGO=$(rustup which --toolchain 1.96.1 cargo)" >> "$GITHUB_ENV"
+          rustc +1.96.1 -vV > "$RUNNER_TEMP/state-timestamp-toolchain.log"
+          cargo +1.96.1 --version >> "$RUNNER_TEMP/state-timestamp-toolchain.log"
+
+      - name: Rebuild the fixed point and complete production native catalog
+        run: |
+          set -euo pipefail
+          python3 -B codex/hia/build.py --hepta-root "$GITHUB_WORKSPACE/Hepta" \
+            --output "$RUNNER_TEMP/state-timestamp-native" \
+            2>&1 | tee "$RUNNER_TEMP/state-timestamp-build.log"
+
+      - name: Replay all three complete original and current timestamp functions
+        run: |
+          set -euo pipefail
+          python3 -B codex/hia/tests/test_state_timestamp.py \
+            --build "$RUNNER_TEMP/state-timestamp-native" \
+            --original-repo "$GITHUB_WORKSPACE/original-callers" \
+            --original-lock "$GITHUB_WORKSPACE/original-lock/codex-rs/Cargo.lock" \
+            --cargo "$TIMESTAMP_CARGO" --rustc "$RUSTC" \
+            --output "$RUNNER_TEMP/state-timestamp-replay" \
+            2>&1 | tee "$RUNNER_TEMP/state-timestamp-replay.log"
+
+      - name: Preserve complete native and original execution evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: hia-state-timestamps-${{ github.sha }}
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/state-timestamp-*.log
+            ${{ runner.temp }}/state-timestamp-native/**
+            ${{ runner.temp }}/state-timestamp-replay/*.json
+            ${{ runner.temp }}/state-timestamp-replay/*.gz
+            ${{ runner.temp }}/state-timestamp-replay/*.rs
+            ${{ runner.temp }}/state-timestamp-replay/*.rlib
+            ${{ runner.temp }}/state-timestamp-replay/*.stdout
+            ${{ runner.temp }}/state-timestamp-replay/*.stderr
+            ${{ runner.temp }}/state-timestamp-replay/*-symbols.txt
+            ${{ runner.temp }}/state-timestamp-replay/state-timestamp-default
+            ${{ runner.temp }}/state-timestamp-replay/state-timestamp-native
+            ${{ runner.temp }}/state-timestamp-replay/target/debug/codex-hia-state-timestamp-oracle

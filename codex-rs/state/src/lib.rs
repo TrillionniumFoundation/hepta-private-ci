@@ -14,6 +14,9 @@ mod extract;
 #[cfg(feature = "hia-native")]
 #[path = "../../../hia/datetime_retention.rs"]
 mod hia_datetime_retention;
+#[cfg(feature = "hia-native")]
+#[path = "../../../hia/datetime_timestamp.rs"]
+mod hia_datetime_timestamp;
 pub mod log_db;
 mod migrations;
 mod model;

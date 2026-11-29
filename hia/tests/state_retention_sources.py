@@ -6,6 +6,7 @@ import re
 import subprocess
 
 from datetime_calendar_oracle.custody import require
+from state_timestamp_sources import inverse as timestamp_inverse
 
 ROOT = Path(__file__).resolve().parents[2]
 REFERENCE = "756f7a31ad4373809a00da65a91ba1ca4571f6cb"
@@ -22,6 +23,7 @@ def replace_once(text, old, new=""):
 
 
 def inverse(path, text):
+    text = timestamp_inverse(path, text)
     if path == LIB:
         return replace_once(text, '#[cfg(feature = "hia-native")]\n'
                             '#[path = "../../../hia/datetime_retention.rs"]\n'
@@ -65,14 +67,19 @@ def source_custody(original_repo):
     for path, blob in sorted(entries.items()):
         data = (ROOT / path).read_bytes()
         original = inverse(path, data.decode()).encode()
+        # Keep the older qualified layer's exact inventory and pins. The
+        # timestamp projection strictly admits only its three frozen callers;
+        # the controller separately records and rechecks every physical file.
+        admitted_current = timestamp_inverse(path, data.decode()).encode()
         actual = hashlib.sha1(b'blob ' + str(len(original)).encode() + b'\0' + original).hexdigest()
         require(actual == blob, "complete original state source differs: " + path)
         original_binding = {'bytes': len(original), 'sha256': hashlib.sha256(original).hexdigest()}
-        current_binding = {'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+        current_binding = {'bytes': len(admitted_current),
+                           'sha256': hashlib.sha256(admitted_current).hexdigest()}
         inventory.append({'path': path, 'original_git_blob': blob,
                           'original': original_binding, 'current': current_binding})
         if path in (LIB, LOGS, MEMORIES):
-            originals[path], currents[path] = original.decode(), data.decode()
+            originals[path], currents[path] = original.decode(), admitted_current.decode()
     return inventory, originals, currents
 
 

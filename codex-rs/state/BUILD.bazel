@@ -4,7 +4,10 @@ codex_rust_crate(
     name = "state",
     build_script_compile_data = ["//hia:cargo_build.rs"],
     build_script_data = ["//hia:build_inputs"],
-    compile_data = ["//hia:datetime_retention.rs"] + glob([
+    compile_data = [
+        "//hia:datetime_retention.rs",
+        "//hia:datetime_timestamp.rs",
+    ] + glob([
         "goals_migrations/**",
         "logs_migrations/**",
         "memory_migrations/**",
