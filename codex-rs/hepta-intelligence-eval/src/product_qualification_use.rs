@@ -30,7 +30,7 @@ pub fn revalidate_product_qualification_v1(
     verifier: &LearningEvidenceVerifierV1,
     now: u64,
 ) -> Result<SignedEvaluationDecisionV1, ProductEvaluationError> {
-    qualification.validate_integrity()?;
+    qualification.validate_current_numeric_profile()?;
     let mut snapshot_ids = bundle.snapshot_ids.clone();
     snapshot_ids.sort_unstable();
     if qualification.candidate_id != bundle.candidate_id

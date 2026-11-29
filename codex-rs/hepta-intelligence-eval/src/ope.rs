@@ -106,6 +106,8 @@ impl StdError for OpeError {}
 /// Rewards and predictions are normalized to [0, 1]. All fixed-point division
 /// rounds to nearest, ties to even. Weights are not silently clipped. Pending
 /// outcomes and unsupported actions are rejected rather than converted to zero.
+/// SNIPS retains Q64 weight/outcome products until its final division, so
+/// normalizing tiny supported weights cannot amplify per-row reward rounding.
 pub fn estimate_ope(plan: &OpePlan, rows: &[OpeRow]) -> Result<OpeEstimate, OpeError> {
     if plan.plan_digest.is_zero()
         || plan.minimum_rows == 0
@@ -128,9 +130,10 @@ pub fn estimate_ope(plan: &OpePlan, rows: &[OpeRow]) -> Result<OpeEstimate, OpeE
     let mut weight_sum = 0_i128;
     let mut weight_square_sum = 0_i128;
     let mut weighted_outcome_sum = 0_i128;
+    let mut weighted_product_sum = 0_i128;
     let mut dr_sum = 0_i128;
     let mut max_weight = 0_i128;
-    let mut digest_bytes = b"hepta.ope.point-estimate.v1".to_vec();
+    let mut digest_bytes = b"hepta.ope.point-estimate.v2".to_vec();
     digest_bytes.extend_from_slice(plan.plan_digest.as_array());
     digest_bytes.extend_from_slice(&plan.outcome_watermark.to_be_bytes());
     digest_bytes.extend_from_slice(
@@ -146,13 +149,16 @@ pub fn estimate_ope(plan: &OpePlan, rows: &[OpeRow]) -> Result<OpeEstimate, OpeE
             return Err(OpeError::DuplicateDecision);
         }
         prior = Some(&row.decision_id);
-        let (weight, weighted_outcome, dr, row_digest) = estimate_row(plan, row)?;
+        let (weight, weighted_product, dr, row_digest) = estimate_row(plan, row)?;
         weight_sum = checked_add(weight_sum, weight)?;
         weight_square_sum = checked_add(
             weight_square_sum,
             weight.checked_mul(weight).ok_or(OpeError::Arithmetic)?,
         )?;
-        weighted_outcome_sum = checked_add(weighted_outcome_sum, weighted_outcome)?;
+        // Preserve the existing per-row IPS rounding; SNIPS rounds only once.
+        weighted_outcome_sum =
+            checked_add(weighted_outcome_sum, round_ratio(weighted_product, SCALE)?)?;
+        weighted_product_sum = checked_add(weighted_product_sum, weighted_product)?;
         dr_sum = checked_add(dr_sum, dr)?;
         max_weight = max_weight.max(weight);
         digest_bytes.extend_from_slice(row_digest.as_array());
@@ -172,12 +178,7 @@ pub fn estimate_ope(plan: &OpePlan, rows: &[OpeRow]) -> Result<OpeEstimate, OpeE
     }
     let count = i128::try_from(rows.len()).map_err(|_| OpeError::Arithmetic)?;
     let ips = fixed(round_ratio(weighted_outcome_sum, count)?)?;
-    let snips = fixed(round_ratio(
-        weighted_outcome_sum
-            .checked_mul(SCALE)
-            .ok_or(OpeError::Arithmetic)?,
-        weight_sum,
-    )?)?;
+    let snips = fixed(round_ratio(weighted_product_sum, weight_sum)?)?;
     let doubly_robust = fixed(round_ratio(dr_sum, count)?)?;
     let effective_sample_size = fixed(ess.rounded)?;
     let maximum_observed_weight = fixed(max_weight)?;
@@ -275,13 +276,16 @@ fn estimate_row(plan: &OpePlan, row: &OpeRow) -> Result<(i128, i128, i128, Diges
         return Err(OpeError::WeightLimit);
     }
     let weight = round_ratio(weighted_evaluation, behavior)?;
-    let weighted_outcome = round_ratio(weight * i128::from(outcome.raw()), SCALE)?;
+    // Q64 is required by SNIPS; the caller retains the original Q32 IPS rule.
+    let weighted_product = weight
+        .checked_mul(i128::from(outcome.raw()))
+        .ok_or(OpeError::Arithmetic)?;
     let residual = i128::from(outcome.raw()) - i128::from(chosen.predicted_outcome.raw());
     let dr = checked_add(
         round_ratio(direct_sum, SCALE)?,
         round_ratio(weight * residual, SCALE)?,
     )?;
-    Ok((weight, weighted_outcome, dr, Digest32::of_bytes(&bytes)))
+    Ok((weight, weighted_product, dr, Digest32::of_bytes(&bytes)))
 }
 
 fn checked_add(left: i128, right: i128) -> Result<i128, OpeError> {

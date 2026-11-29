@@ -48,6 +48,7 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
     ) -> Result<RetainedProductQualificationV1<B>, ProductInputRetentionErrorV1> {
         policy.codec()?;
         let source = self.qualification_source(source)?;
+        source.result.receipt().validate_current_numeric_profile()?;
         if source.result.receipt().snapshot_ids.len() > policy.snapshot_ids {
             return Err(ProductInputRetentionErrorV1::Capacity);
         }
@@ -154,6 +155,7 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         request: ProductQualificationPublicationRequestV1<'_>,
     ) -> Result<RetainedProductQualificationReceiptV1, ProductInputRetentionErrorV1> {
         let source = self.qualification_source(source)?;
+        source.result.receipt().validate_current_numeric_profile()?;
         check_binding(&source, retained)?;
         retained.ensure_current()?;
         if retained.journal.publication_bytes().is_some() {

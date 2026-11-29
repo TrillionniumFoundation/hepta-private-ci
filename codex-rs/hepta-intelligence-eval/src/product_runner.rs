@@ -275,12 +275,10 @@ impl ProductTemporalEvaluationReceiptV1 {
             support,
             confidence,
         );
-        if self.execution_digest != expected_execution
-            || self.receipt_seal != product_evaluation_seal(self)?
-        {
+        if self.execution_digest != expected_execution {
             return Err(ProductEvaluationError::Integrity("product evaluation"));
         }
-        Ok(())
+        self.numeric_profile().map(|_| ())
     }
 }
 
@@ -334,18 +332,23 @@ impl ProductQualificationReceiptV1 {
             return Err(ProductEvaluationError::Integrity("qualification receipt"));
         }
         let expected = product_qualification_evidence_digest(self);
-        if self.evidence_digest != expected || self.receipt_seal != product_qualification_seal(self)
-        {
+        if self.evidence_digest != expected {
             return Err(ProductEvaluationError::Integrity(
                 "qualification receipt seal",
             ));
         }
-        Ok(())
+        self.numeric_profile().map(|_| ())
     }
 }
 
 #[path = "product_runner_execution.rs"]
 mod execution;
+
+#[path = "product_runner_numeric_profile.rs"]
+mod numeric_profile;
+use numeric_profile::TemporalNumericProfile;
+use numeric_profile::product_evaluation_seal;
+use numeric_profile::product_qualification_seal;
 
 #[path = "product_runner_qualification_prepare.rs"]
 mod qualification_prepare;
@@ -453,7 +456,7 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         temporal: &ProductTemporalEvaluationReceiptV1,
         context: &ProductQualificationContextV1,
     ) -> Result<IndependentEvaluationBundleV1, ProductEvaluationError> {
-        temporal.validate_integrity()?;
+        temporal.validate_current_numeric_profile()?;
         let frozen = &temporal.product_plan.frozen_plan;
         Ok(IndependentEvaluationBundleV1 {
             evaluation_id: frozen.plan_id.clone(),
@@ -539,13 +542,6 @@ fn product_qualification_evidence_digest(receipt: &ProductQualificationReceiptV1
     push_ids(&mut bytes, &receipt.snapshot_ids);
     bytes.push(u8::from(receipt.authority.grants_any()));
     bytes.push(u8::from(receipt.decision.decision.authority.grants_any()));
-    Digest32::of_bytes(&bytes)
-}
-
-fn product_qualification_seal(receipt: &ProductQualificationReceiptV1) -> Digest32 {
-    let mut bytes = b"hepta.intelligence-eval.product-qualification-receipt.v2".to_vec();
-    bytes.extend_from_slice(product_qualification_evidence_digest(receipt).as_array());
-    bytes.extend_from_slice(receipt.evidence_digest.as_array());
     Digest32::of_bytes(&bytes)
 }
 
@@ -738,31 +734,6 @@ fn execution_digest(
     push_ids(&mut bytes, snapshot_ids);
     push_ids(&mut bytes, future_window_ids);
     Digest32::of_bytes(&bytes)
-}
-
-fn product_evaluation_seal(
-    receipt: &ProductTemporalEvaluationReceiptV1,
-) -> Result<Digest32, ProductEvaluationError> {
-    let mut bytes = b"hepta.intelligence-eval.product-evaluation-receipt.v1".to_vec();
-    for digest in [
-        receipt.holdout.record_digest,
-        receipt.product_plan.frozen_plan.plan_digest,
-        receipt.candidate.evidence_digest,
-        receipt.baseline.evidence_digest,
-        receipt.estimate_receipt_digest,
-        receipt.support_audit_digest,
-        receipt.confidence_receipt_digest,
-        receipt.execution_digest,
-    ] {
-        bytes.extend_from_slice(digest.as_array());
-    }
-    for metric in &receipt.metrics {
-        push_metric(&mut bytes, metric);
-    }
-    push_ids(&mut bytes, &receipt.snapshot_ids);
-    push_ids(&mut bytes, &receipt.future_window_ids);
-    bytes.push(u8::from(receipt.authority.grants_any()));
-    Ok(Digest32::of_bytes(&bytes))
 }
 
 fn product_plan_seal(

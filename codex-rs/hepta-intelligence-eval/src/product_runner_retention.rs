@@ -18,8 +18,6 @@ use crate::product_input_journal::ProductInputJournalAnchorV1;
 use crate::product_input_journal::ProductInputJournalLimitsV1;
 
 const JOB_DOMAIN: &[u8] = b"hepta.intelligence-eval.retained-input-job.v1\0";
-// Owned by this implementation. A host-supplied profile cannot replace it.
-const COMPUTE_PROFILE: &[u8] = b"input-codec-v1;temporal-q32-v1;product-execution-v1";
 
 #[path = "product_runner_retention_types.rs"]
 mod types;
@@ -90,7 +88,52 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         baseline_plan: &TemporalEvaluationPlan,
         policy: ProductInputRetentionPolicyV1,
     ) -> Result<RetainedProductEvaluationInputsV1<A>, ProductInputRetentionErrorV1> {
-        let job = self.retained_job_digest(product_plan, candidate_plan, baseline_plan, policy)?;
+        self.recover_input_with_profile(
+            storage,
+            product_plan,
+            candidate_plan,
+            baseline_plan,
+            policy,
+            TemporalNumericProfile::SnipsQ64V2,
+        )
+    }
+
+    /// Recover the exact pre-fix numeric job for historical access only.
+    /// Start/recompute reject this handle before release or computation.
+    pub fn recover_legacy_retained_inputs_readonly<A: HoldoutAnchorAuthorityV1>(
+        &self,
+        storage: ProductInputRetentionStorageV1<A>,
+        product_plan: &ProductFrozenEvaluationPlanV1,
+        candidate_plan: &TemporalEvaluationPlan,
+        baseline_plan: &TemporalEvaluationPlan,
+        policy: ProductInputRetentionPolicyV1,
+    ) -> Result<RetainedProductEvaluationInputsV1<A>, ProductInputRetentionErrorV1> {
+        self.recover_input_with_profile(
+            storage,
+            product_plan,
+            candidate_plan,
+            baseline_plan,
+            policy,
+            TemporalNumericProfile::LegacySnipsV1,
+        )
+    }
+
+    fn recover_input_with_profile<A: HoldoutAnchorAuthorityV1>(
+        &self,
+        storage: ProductInputRetentionStorageV1<A>,
+        product_plan: &ProductFrozenEvaluationPlanV1,
+        candidate_plan: &TemporalEvaluationPlan,
+        baseline_plan: &TemporalEvaluationPlan,
+        policy: ProductInputRetentionPolicyV1,
+        profile: TemporalNumericProfile,
+    ) -> Result<RetainedProductEvaluationInputsV1<A>, ProductInputRetentionErrorV1> {
+        let job = self.retained_job_digest_for_profile(
+            product_plan,
+            candidate_plan,
+            baseline_plan,
+            policy,
+            profile,
+        )?;
         let ProductInputRetentionStorageV1 {
             file,
             mut authority,
@@ -242,6 +285,23 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         baseline_plan: &TemporalEvaluationPlan,
         policy: ProductInputRetentionPolicyV1,
     ) -> Result<Digest32, ProductInputRetentionErrorV1> {
+        self.retained_job_digest_for_profile(
+            product_plan,
+            candidate_plan,
+            baseline_plan,
+            policy,
+            TemporalNumericProfile::SnipsQ64V2,
+        )
+    }
+
+    fn retained_job_digest_for_profile(
+        &self,
+        product_plan: &ProductFrozenEvaluationPlanV1,
+        candidate_plan: &TemporalEvaluationPlan,
+        baseline_plan: &TemporalEvaluationPlan,
+        policy: ProductInputRetentionPolicyV1,
+        profile: TemporalNumericProfile,
+    ) -> Result<Digest32, ProductInputRetentionErrorV1> {
         product_plan.validate_integrity()?;
         let candidate_digest = candidate_plan
             .canonical_digest()
@@ -265,7 +325,7 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         let frozen = crate::closure::encode_holdout_plan(&product_plan.frozen_plan)
             .map_err(ProductEvaluationError::from)?;
         let mut bytes = JOB_DOMAIN.to_vec();
-        bytes.extend_from_slice(COMPUTE_PROFILE);
+        bytes.extend_from_slice(profile.input_compute_profile());
         for digest in [
             self.holdout.immutable_binding(),
             Digest32::of_bytes(&frozen),
