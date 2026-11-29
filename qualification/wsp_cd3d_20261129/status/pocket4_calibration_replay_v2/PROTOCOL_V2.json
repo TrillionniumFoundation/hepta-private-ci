@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.wsp.current-candidate-calibration-replay.protocol.v2",
+  "status": "FIXED_BEFORE_REPLAY",
+  "input": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "717bc646f4225d82b0251fd09a9052f5948e1452",
+    "path": "qualification/wsp_cd3d_20261129/status/pocket4_refresh_v6/CURRENT_CANDIDATE_MANIFEST.json",
+    "git_blob": "a537d817463e4278763ca949c440fd732d69da30",
+    "bytes": 219353,
+    "sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9"
+  },
+  "study": "Replay all 32 archived ordered training rows without model execution; isolate parameter training from the same fixed-budget centered-Brier probability calibration.",
+  "arms": [
+    "raw_parent",
+    "raw_child",
+    "calibrated_parent",
+    "calibrated_child",
+    "train_prior",
+    "uniform"
+  ],
+  "rows": 32,
+  "classes": 7,
+  "receipt_sets": 3,
+  "cohort_selection": "None: all ordered rows in the original candidate.",
+  "formula": "p normalized from serialized softmax; mean=average(p); prior=(class_count+1)/(32+7); d=p-mean; nu=sum(d*(onehot-prior)); den=sum(d*d); alpha=clip(nu/den,0,min(1,min(prior/mean))); q=normalize(prior+alpha*(p-mean)).",
+  "metrics": [
+    "multiclass Brier",
+    "natural-log NLL",
+    "first-argmax correct count",
+    "paired row differences",
+    "maximum probability displacement"
+  ],
+  "original_producer_parity_tolerance": 1e-12,
+  "source_mutability": "No source modification after replay to obtain passing results; failures must be preserved and any correction separately identified.",
+  "no_actions": {
+    "new_model_forwards": 0,
+    "new_gradients": 0,
+    "new_remote_processes": 0,
+    "new_weights_or_production_writes": 0
+  },
+  "interpretation": "Training descriptive ablation only. No bootstrap/p-value/generalization assertion, no future row collection, no total compute-speedup claim. Calibrator is an existing probability postprocessor and may not be folded into the pre-softmax checkpoint.",
+  "timing": "Code-mode Date.now wall interval only (millisecond resolution); CPU/RSS unavailable and not invented. Previous training job time is independently recorded.",
+  "source_bytes": 9011,
+  "source_sha256": "3bcb205e42e90c8a533c10113c0f89b64ab9d9977221944b44efe21df7d85798",
+  "raw_scoring": "Use exact serialized raw_probs for raw_parent and raw_child. Calibration alone normalizes probabilities before fitting and output normalization, as in the archived producer.",
+  "original_failed_protocol": {
+    "git_blob": "f8fd3e23e89ff711fce0324c492f34ee40770ef0",
+    "result_blob": "a2c33c2b4862bf662eeb23a8c49dc2cff4e9135c",
+    "wall_ms": 2,
+    "gate": "original float64 replay raw_child",
+    "new_model_forwards": 0
+  },
+  "diagnosis": {
+    "git_blob": "f20e08918426cc590f70bee866347726362e3435",
+    "stored_raw_brier": 0.9829790930804312,
+    "normalized_brier": 0.9829790901313392,
+    "archived_brier": 0.9829790930804314,
+    "conclusion": "Raw-arm normalization was an incorrect replay assumption. Exact stored values reproduce the original archived score within the unchanged 1e-12 tolerance; no model or source-producer fault inferred."
+  },
+  "exact_source_replacements": [
+    {
+      "old": "score(\"raw_parent\",P),score(\"raw_child\",C),",
+      "new": "score(\"raw_parent\",parent.map(x=>x.raw_probs.slice())),score(\"raw_child\",child.map(x=>x.raw_probs.slice())),"
+    },
+    {
+      "old": "mathematical_profile:\"JavaScript IEEE754 float64 probability arithmetic. Raw receipts are normalized for serialized-softmax roundoff. Original PyTorch float32 measurement fields are retained separately and are not used as exact replay gates.\",",
+      "new": "mathematical_profile:\"JavaScript IEEE754 float64 probability arithmetic. Calibration normalizes serialized-softmax roundoff; raw scoring arms use stored raw probabilities exactly, matching the archived original diagnostic. Original PyTorch float32 measurement fields are retained separately and are not used as exact replay gates.\","
+    },
+    {
+      "old": "schema:\"hepta.wsp.current-candidate-calibration-replay.v1\"",
+      "new": "schema:\"hepta.wsp.current-candidate-calibration-replay.v2\""
+    }
+  ]
+}
