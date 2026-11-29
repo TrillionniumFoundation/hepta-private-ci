@@ -1857,6 +1857,15 @@ jobs:
           ref: 40990b8cdebe89f15933a89050987a17c4b6581c
           path: dependency-predecessor
           persist-credentials: false
+      - name: Check out the immutable exec-server fixture predecessor
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 316aac36f70b1b7c81405be2bc0aadf78660b388
+          path: dependency-exec-server-fixture
+          persist-credentials: false
+          sparse-checkout: |
+            codex-rs/exec-server
+          sparse-checkout-cone-mode: false
       - name: Verify immutable source controls and actual OAuth2 custody
         shell: bash
         run: |
@@ -1873,8 +1882,10 @@ jobs:
             --repo "$GITHUB_WORKSPACE/codex" --original-root "$GITHUB_WORKSPACE/codex" \
             --report "$RUNNER_TEMP/hia-dependency-oauth2-controls.json" \
             2>&1 | tee "$RUNNER_TEMP/hia-dependency-oauth2-controls.log"
+          test "$(git -C dependency-exec-server-fixture rev-parse HEAD)" = 316aac36f70b1b7c81405be2bc0aadf78660b388
+          test "$(git -C dependency-exec-server-fixture rev-parse HEAD:codex-rs/exec-server)" = 2c20219dcf707f8e04d458fd399d6bec8ae20215
           python3 -B codex/hia/tests/test_exec_server_fixture_source_history.py \
-            --repo "$GITHUB_WORKSPACE/codex" \
+            --repo "$GITHUB_WORKSPACE/dependency-exec-server-fixture" \
             --report "$RUNNER_TEMP/hia-dependency-exec-server-fixture-controls.json" \
             2>&1 | tee "$RUNNER_TEMP/hia-dependency-exec-server-fixture-controls.log"
           python3 -B codex/hia/tests/test_exec_server_fixture_build_source_history.py \
@@ -1947,6 +1958,8 @@ jobs:
             ${{ runner.temp }}/hia-dependency-otel-controls.log
             ${{ runner.temp }}/hia-dependency-windows-fleet-controls.json
             ${{ runner.temp }}/hia-dependency-windows-fleet-controls.log
+            ${{ runner.temp }}/hia-dependency-exec-server-fixture-controls.json
+            ${{ runner.temp }}/hia-dependency-exec-server-fixture-controls.log
             ${{ runner.temp }}/hia-dependency-exec-server-resource-controls.json
             ${{ runner.temp }}/hia-dependency-exec-server-resource-controls.log
 
