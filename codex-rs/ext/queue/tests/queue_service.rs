@@ -2443,7 +2443,16 @@ async fn externally_changed_queues_dispatch_independently_and_retry_failed_wakes
         Duration::from_secs(/*secs*/ 25),
     )
     .await;
-    assert!(queue.list(thread_id).await?.is_empty());
+    // TurnComplete describes the model turn. The queue owner acknowledges the
+    // matching item separately, so wait for the actual durable removal.
+    tokio::time::timeout(Duration::from_secs(10), async {
+        while !queue.list(thread_id).await?.is_empty() {
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
+        anyhow::Ok(())
+    })
+    .await
+    .context("resumed turn did not settle its queued item")??;
 
     let prompts = model_responses
         .requests()
