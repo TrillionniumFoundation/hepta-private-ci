@@ -210,6 +210,7 @@ fn one_refresh_and_second_real_logon_exclude_another_home_rotation() -> Result<(
     anyhow::ensure!(attempt != 0, "owned rotation attempt event");
     let _attempt = unsafe { OwnedHandle::from_raw_handle(attempt as _) };
     let result_file = other_home.path().join("rotation.txt");
+    let observation_file = other_home.path().join("rotation-observations.txt");
     let mut contender = None;
     let mut observations = Vec::new();
     let mut refreshes = 0;
@@ -228,7 +229,9 @@ fn one_refresh_and_second_real_logon_exclude_another_home_rotation() -> Result<(
                     unsafe {
                         WaitForSingleObject(raw, /*dwmilliseconds*/ 10_000)
                     },
-                    WAIT_OBJECT_0
+                    WAIT_OBJECT_0,
+                    "owned rotation stages: {:?}",
+                    std::fs::read_to_string(&observation_file)
                 );
             }
             let result = launch(credentials);
@@ -258,6 +261,7 @@ fn one_refresh_and_second_real_logon_exclude_another_home_rotation() -> Result<(
                     string_from_sid_bytes(&account.sid).map_err(anyhow::Error::msg)?,
                 )
                 .env("HIA_LEASE_RESULT", &result_file)
+                .env("HIA_LEASE_OBSERVATIONS", &observation_file)
                 .spawn()?;
             contender = Some(SetupProcess::new(child.into()));
             Ok(SandboxCreds {
@@ -309,6 +313,12 @@ fn one_refresh_and_second_real_logon_exclude_another_home_rotation() -> Result<(
 
 const ROTATOR: &str = r#"
 $ErrorActionPreference='Stop'
+$clock=[Diagnostics.Stopwatch]::StartNew()
+function Observe([string]$phase) {
+ try {[IO.File]::AppendAllText($env:HIA_LEASE_OBSERVATIONS, "$($clock.ElapsedMilliseconds) $phase`n")}
+ catch {[Console]::Error.WriteLine("owned rotation observation failed: $($_.Exception.Message)")}
+}
+Observe 'powershell-started'
 Add-Type @'
 using System;
 using System.Runtime.InteropServices;
@@ -319,16 +329,21 @@ public static class OwnedAccountRotation {
  public static extern uint NetUserSetInfo(string server,string user,uint level,ref Password password,out uint error);
 }
 '@
+Observe 'interop-compiled'
 $mutex=[Threading.Mutex]::new($false,'Global\CodexSandboxAccountCredentials')
 $event=[Threading.EventWaitHandle]::OpenExisting($env:HIA_LEASE_EVENT)
 $attempt=[Threading.EventWaitHandle]::OpenExisting($env:HIA_LEASE_ATTEMPT)
+Observe 'handles-open'
 $owned=$false
 try {
  if(-not $attempt.WaitOne(10000)){throw 'owned second-logon attempt did not arrive'}
+ Observe 'second-logon-attempt-observed'
  $owned=$mutex.WaitOne(0)
  $state=if($owned){'acquired'}else{'blocked'}
+ Observe "lease-probe-$state"
  if(-not $owned){$null=$event.Set();$owned=$mutex.WaitOne(10000)}
  if(-not $owned){throw 'owned rotation lease timed out'}
+ Observe 'lease-acquired'
  $sid=([Security.Principal.NTAccount]::new([Environment]::MachineName,$env:HIA_LEASE_ACCOUNT)).Translate([Security.Principal.SecurityIdentifier]).Value
  if($sid -ne $env:HIA_LEASE_SID){throw 'owned rotation SID changed'}
  $password=[OwnedAccountRotation+Password]::new()
@@ -336,6 +351,7 @@ try {
  [uint32]$parameter=0
  $status=[OwnedAccountRotation]::NetUserSetInfo($null,$env:HIA_LEASE_ACCOUNT,1003,[ref]$password,[ref]$parameter)
  if($status -ne 0){throw "owned rotation failed: $status/$parameter"}
+ Observe 'password-rotated'
  [IO.File]::WriteAllText($env:HIA_LEASE_RESULT,"$state,rotated")
  $null=$event.Set()
 } finally {if($owned){$mutex.ReleaseMutex()};$attempt.Dispose();$event.Dispose();$mutex.Dispose()}
