@@ -3,6 +3,9 @@
 
 use std::fs::OpenOptions;
 
+use codex_hepta_automation::CircuitEdgeV2;
+use codex_hepta_automation::CircuitNodeKindV2;
+use codex_hepta_automation::CircuitNodeV2;
 use codex_hepta_fleet::ResourceBudget;
 use codex_hepta_learning_ledger::*;
 use codex_hepta_types::AuthorityPosture;
@@ -15,6 +18,8 @@ use crate::CircuitTaskDataSourceV1;
 use crate::CircuitTaskNodeSourceV1;
 use crate::CircuitTaskRunSourceV1;
 use crate::RetainedCircuitTaskDataV1;
+use crate::circuit_cell_output_schema_v2;
+use crate::circuit_cell_route_policy_digest_v1;
 
 fn file(path: &std::path::Path) -> std::fs::File {
     OpenOptions::new()
@@ -193,3 +198,131 @@ async fn missing_readback_is_never_recreated_from_a_fresh_clock() {
     ));
     assert_eq!(calls.load(Ordering::SeqCst), 0);
 }
+
+#[tokio::test]
+async fn withdrawal_blocks_new_prepare_but_preserves_exact_input_readback() {
+    let (definition, bindings) = configuration();
+    let (root, mut driver, _request, calls) = fixture(definition, bindings.clone()).await;
+    let identity = identity(&checked(root.path().canonicalize()));
+    let (runs, nodes) = sources(&bindings);
+    driver.fence.generation = identity.spawn_generation + 1;
+    let mut data = checked(RetainedCircuitTaskDataV1::open(
+        identity.clone(),
+        file(&root.path().join("inputs")),
+        file(&root.path().join("witness")),
+        runs,
+        nodes,
+        time,
+    ));
+    let request = checked(data.bind_run_start(&identity, &record()));
+    let (admission, _) = claim_without_delivery(&mut driver, &request).await;
+    let first = checked(data.resolve(
+        &request,
+        admission.dispatch(),
+        &BTreeMap::new(),
+        CircuitTaskInputModeV1::Prepare,
+    ));
+    checked(data.withdraw_source(&record().snapshot.run_id));
+    assert!(matches!(
+        data.resolve(
+            &request,
+            admission.dispatch(),
+            &BTreeMap::new(),
+            CircuitTaskInputModeV1::Prepare
+        ),
+        Err(Error::Unavailable)
+    ));
+    let readback = checked(data.resolve(
+        &request,
+        admission.dispatch(),
+        &BTreeMap::new(),
+        CircuitTaskInputModeV1::Readback,
+    ));
+    assert_eq!(readback, first);
+    assert_eq!(calls.load(Ordering::SeqCst), 0);
+}
+
+fn predecessor_configuration() -> (
+    BoundedCircuitDefinitionV2,
+    Vec<CircuitCellBindingV1>,
+    Vec<CircuitTaskRunSourceV1>,
+    Vec<CircuitTaskNodeSourceV1>,
+) {
+    let (mut definition, mut bindings) = configuration();
+    let mut producer = bindings[0].clone();
+    producer.node_id = "produce".into();
+    producer.cell.cell_id = checked(StableId::new("source-cell"));
+    for route in &mut producer.routes {
+        if route.outcome == CircuitExitV2::Succeeded {
+            route.selected_edges = vec!["next".into()];
+        }
+    }
+    let producer_cell = producer.cell.clone();
+    bindings.push(producer);
+    definition.route_policy_digest = checked(circuit_cell_route_policy_digest_v1(&bindings));
+    let program = &mut definition.programs[0];
+    program.entry_node = "produce".into();
+    for node in &mut program.nodes {
+        node.input_schema = circuit_cell_output_schema_v2();
+        node.output_schema = circuit_cell_output_schema_v2();
+    }
+    program.nodes.push(CircuitNodeV2 {
+        node_id: "produce".into(),
+        input_schema: Sha256Digest::for_bytes(b"raw"),
+        output_schema: circuit_cell_output_schema_v2(),
+        kind: CircuitNodeKindV2::Compute { max_work: 2_000 },
+    });
+    program.edges.push(CircuitEdgeV2 {
+        edge_id: "next".into(),
+        from: "produce".into(),
+        to: "decide".into(),
+        feedback_delay_ms: None,
+    });
+    let (runs, mut nodes) = sources(&bindings);
+    nodes[0].source = CircuitTaskDataSourceV1::Predecessor {
+        cell_id: producer_cell.cell_id,
+        bundle_digest: producer_cell.bundle_digest,
+        state_schema_digest: producer_cell.state_schema_digest,
+    };
+    (definition, bindings, runs, nodes)
+}
+
+#[tokio::test]
+async fn retained_predecessor_ports_follow_original_two_cell_claims_and_readback() {
+    let (definition, bindings, runs, nodes) = predecessor_configuration();
+    let (root, mut original, _request, calls) = fixture(definition, bindings).await;
+    let identity = identity(&checked(root.path().canonicalize()));
+    original.fence.generation = identity.spawn_generation + 1;
+    let data = checked(RetainedCircuitTaskDataV1::open(
+        identity.clone(),
+        file(&root.path().join("inputs")),
+        file(&root.path().join("witness")),
+        runs,
+        nodes,
+        time,
+    ));
+    let request = checked(data.bind_run_start(&identity, &record()));
+    let mut driver = CircuitTaskDriverV1 {
+        store: original.store,
+        fence: original.fence,
+        cells: original.cells,
+        inputs: data.clone(),
+    };
+    let receipt = checked(
+        driver
+            .execute(&request, CircuitTaskModeV1::Drive, || Ok(time()))
+            .await,
+    );
+    assert_eq!(receipt.executions().len(), 2);
+    assert_eq!(calls.load(Ordering::SeqCst), 2);
+    let readback = checked(
+        driver
+            .execute(&request, CircuitTaskModeV1::Readback, || Ok(time()))
+            .await,
+    );
+    assert_eq!(readback, receipt);
+    assert_eq!(calls.load(Ordering::SeqCst), 2);
+}
+
+#[path = "circuit_task_data_invocation_tests.rs"]
+mod invocation_tests;
