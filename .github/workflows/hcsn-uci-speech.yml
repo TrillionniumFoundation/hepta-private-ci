@@ -1,0 +1,56 @@
+name: HCSN fixed-budget spoken digit comparison
+on:
+  push:
+    branches:
+      - 'research/hcsn-functional-metric-20261129'
+    paths:
+      - '.github/workflows/hcsn-uci-speech.yml'
+      - 'qualification/hcsn_spoken_arabic_20261129/study.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  speech:
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [71, 137, 263]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load source-pinned reference and research extension
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p hepta_spiking work
+          for name in __init__.py network.py pricing.py; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/${GITHUB_REPOSITORY}/contents/qualification/hcsn-reference/hepta_spiking/$name?ref=896a2432ce7170cdd6ee2c39be4b830d3f83ae61" > "hepta_spiking/$name"
+          done
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/${GITHUB_REPOSITORY}/contents/qualification/hcsn_time_consistency_20261129/torch_fv.py?ref=2715eca9c45f9f53c4e8b17c0fb07d55fbc29dff" > work/torch_fv.py
+          for name in study.py PROTOCOL.md; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/${GITHUB_REPOSITORY}/contents/qualification/hcsn_spoken_arabic_20261129/$name?ref=${GITHUB_SHA}" > "work/$name"
+          done
+      - name: Install CPU packages
+        run: |
+          python -m pip install -q numpy==2.2.6 scipy==1.15.3
+          python -m pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Fit all seven fixed endpoints and score the official test split
+        run: |
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/work" /usr/bin/time -o process-time.txt -f '%e %U %S %M' python work/study.py --seed ${{ matrix.seed }} --data-dir source-data --output speech-result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hcsn-uci-speech-${{ matrix.seed }}
+          path: |
+            speech-result/
+            process-time.txt
+          if-no-files-found: warn
