@@ -1,0 +1,120 @@
+{
+  "schema": "hepta.avtext.actual-mcp-driver-independent-review.v3",
+  "date_utc": "2026-11-29",
+  "status": "NO_NEW_SOURCE_BLOCKER_FOUND_IN_FROZEN_DRIVER",
+  "driver": {
+    "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/qualification/actual_mcp/avtext_mcp_qualification_v3.py",
+    "bytes": 53572,
+    "sha256": "b03cd496ada80f68fce3456ba491a2c9f0f2cdd8f7f3c9a423b38ad693b62a07",
+    "complete_bytes_read": true,
+    "independent_sha256_recount_matches": true
+  },
+  "transport": {
+    "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/qualification/actual_mcp/transport_reference.py",
+    "bytes": 47615,
+    "sha256": "8c2eb9a1405a2c4606a03800ada15de12bc8df70ea82a312b6b3a31e45d50391",
+    "complete_bytes_retained": true,
+    "reviewed_used_sections": [
+      "module imports and initialization",
+      "read/parse/write-once",
+      "package_check",
+      "decode_response/negotiated_protocol",
+      "Recorder",
+      "Client",
+      "lower_limits",
+      "Server",
+      "PublicationWatch",
+      "wait_for_owned_stop"
+    ],
+    "unused_reference_fixture_and_run_functions_not_invoked": true
+  },
+  "native_operation_schema": {
+    "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/canonical_ledger_v4/repo/src/mcp/rea_model_session_avtext_derived.rs",
+    "bytes": 7269,
+    "sha256": "91eed290acf9d49400bc32062afa1fc88750f859eedfd9c6498b0182d974d3ad",
+    "complete_bytes_read": true,
+    "compile_and_prepare_alias_question": "CLOSED: both are legal operation variants and dispatch to the same prepare/preflight; bad tokens fail before model::compile."
+  },
+  "v2_to_v3_delta": {
+    "header_identical": true,
+    "changed_sections": [
+      "ci_check",
+      "plan",
+      "load_plan"
+    ],
+    "all_names_match": true
+  },
+  "source_checks": [
+    {
+      "id": "CI_AND_ACTUAL_EXECUTABLE",
+      "result": "PASS_STATIC",
+      "basis": "Exactly six expected workflow name/event pairs must be completed/success at the same source commit. PR Runtime CI must execute both exact-head and prospective-merge jobs successfully. Only the original push workflow's conditional prospective-merge job may be skipped. Package source/tree/run_id/run_attempt, complete binary bytes and actual /proc/PID/exe SHA are checked."
+    },
+    {
+      "id": "FINITE_OPERATION_ACCOUNTING",
+      "result": "PASS_STATIC",
+      "basis": "Independent manual call census gives six server starts, 26 tool calls, 38 wire calls, five roundtrip wire calls, four original intents, eleven recover wire calls and three crash attempts. Four standalone preparations plus one zero-radius preparation plus four original-attempt compiles bound pure compilation by nine. Three nonreplayable phases per original intent bound completed plus partial forwards by twelve."
+    },
+    {
+      "id": "COST_AND_SCOPE",
+      "result": "PASS_STATIC",
+      "basis": "All native phases remain fixed observed TEXT72x12. Native source caps attempts at60s/phase20s; driver accepts only within its240s cooperative acceptance budget. Each server has120s CPU/2GiB address space/two Tokio workers. Cleanup is separately recorded and bounded. Actual aggregate forward count is not declared exact when charged partial work is unknown."
+    },
+    {
+      "id": "EXTERNAL_PHASE_AUTHENTICATION",
+      "result": "PASS_STATIC",
+      "basis": "The driver pins the original native plan/journal/attempt seal, full graph/reset/route/token/source functions, immutable charge, complete result path/SHA and native phase ledger before invoking the independent numerical checker. Golden checking launches no extra model work."
+    },
+    {
+      "id": "FIXED_WORD_AND_FUNCTION_INVERSE",
+      "result": "PASS_STATIC",
+      "basis": "Reads complete candidate and restored bytes; verifies manifest commitments, exact twelve-member order, every one of19008 addressed parent/after pairs, full candidate reconstruction, original byte equality and inverse lineage/function capsule."
+    },
+    {
+      "id": "NORMAL_AND_NEGATIVE_EFFECTS",
+      "result": "PASS_STATIC",
+      "basis": "The complete case compares full outputs to NumPy/historical references, then checks no phase replay, unchanged relevant artifact/journal inventories, cold recovery after deleting only the isolated source copy, radius-zero abstention, changed-token refusal, original-clock seal refusal, final-envelope corruption refusal and foreign-owner refusal. Inventories are explicitly scoped to weight artifacts and cohort journals."
+    },
+    {
+      "id": "REAL_CRASH_BOUNDARIES",
+      "result": "PASS_STATIC",
+      "basis": "inotify observes an owned artifact rename; the driver SIGSTOPs and confirms the owned process, checks either post-candidate/pre-inverse or post-inverse/pre-outcome state with uncharged restored phase, then sends real SIGKILL. A missed boundary fails and is not retried."
+    },
+    {
+      "id": "EXPIRED_CLOCK_RECOVERY_ORDER",
+      "result": "PASS_STATIC",
+      "basis": "Even if the live-clock precheck reports expiry, the driver first invokes native recovery and verifies the exact inverse. Only then does it fail the live-window qualification. It does not use an expired-window finding as a reason to skip restoration."
+    },
+    {
+      "id": "CHANGED_EXECUTABLE_CASE",
+      "result": "PASS_STATIC",
+      "basis": "Only a fixed nonloaded suffix is added to the qualified ELF. ELF header/program headers/load segment bytes remain equal while complete SHA changes. The recovery case requires exact inverse, an explicit source/executable drift refusal, no new phase charge/result, and a still-live original clock to distinguish drift from expiry."
+    },
+    {
+      "id": "NO_AUTOMATIC_RETRY",
+      "result": "PASS_STATIC",
+      "basis": "Every request is counted, raw responses/errors retained, and original run evidence create-only. Unknown or failed work is reported; no substitute original intent or new window is generated."
+    }
+  ],
+  "checker": {
+    "source_sha256": "39b333861c66a7f0eb96677a5306e6681f92322fa4d53dca984bf87b37eba05f",
+    "source_bytes": 29603,
+    "source_revision": "Independent V3",
+    "qualification": "19 new source controls plus actual pinned golden-format checks passed once, zero native phases/forwards.",
+    "qualification_result_sha256": "a4d558ae84fd8c88ebfa305999d9ed9625f435b4474d6ec8c98d57e21cb51c0a",
+    "qualification_process_sha256": "cdba4b779bf4bbbf269a532f4576a79c61afcc34408b8f3f3c8c352a6de260ae"
+  },
+  "review_cost": {
+    "new_model_forwards": 0,
+    "new_native_mcp_runs": 0,
+    "new_training_steps": 0,
+    "new_cargo_commands": 0
+  },
+  "execution_disposition": "Source review completed. Actual run still requires final concrete source binding, complete exact CI/package receipts, immutable plan and parent review of the sealed actual budget; this review is not a successful native run.",
+  "limitations": [
+    "Cooperative acceptance window is not an OS hard realtime proof.",
+    "Checksum integrity is not authentication against complete same-UID adversarial evidence rewrites.",
+    "Finite function-preserving TEXT parity is not held-out ability gain, AV qualification, live-state reachability or NDU optimality.",
+    "A missed crash boundary remains an honest failed qualification and must not be repaired by cross-intent output stitching."
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "schema": "hepta.avtext.golden-checker-handoff.v3",
+  "source_repository": "TrillionniumFoundation/hepta-private-ci",
+  "status": "PASS_NEW_CHECKER_SOURCE_AND_REAL_GOLDEN_FORMAT_ONLY",
+  "files": [
+    {
+      "path": "check_text_golden_v3.py",
+      "git_blob": "865b1f5077a565a4ff1a6faf610e494cabafa14a",
+      "bytes": 29603,
+      "sha256": "39b333861c66a7f0eb96677a5306e6681f92322fa4d53dca984bf87b37eba05f"
+    },
+    {
+      "path": "GOLDEN_CHECKER_V3_PROTOCOL.json",
+      "git_blob": "6a9f2e54131847868f3689418cecc9b99dd1ca3e",
+      "bytes": 6679,
+      "sha256": "5bd3b6eb1e4f6408a63bbc68e9d73a1556cc86c17fd6984390886ac723fca1d1"
+    },
+    {
+      "path": "RUN_ONCE_CLAIM_V3.json",
+      "git_blob": "c33bc11efe1e281e58ab5fda64c50165ad0fca5f",
+      "bytes": 1080,
+      "sha256": "80ce3c01b9b83d1c17099e60959c8ae34edd80853bc805f07618090fae05a8d0"
+    },
+    {
+      "path": "GOLDEN_CHECKER_QUALIFICATION_RESULT_V3.json",
+      "git_blob": "1c813b794fcb738e10fec232fef0687f8429ec0b",
+      "bytes": 2499,
+      "sha256": "a4d558ae84fd8c88ebfa305999d9ed9625f435b4474d6ec8c98d57e21cb51c0a"
+    },
+    {
+      "path": "GOLDEN_CHECKER_PROCESS_V3.json",
+      "git_blob": "eeba76d6214071fd8041a6bd088ea816300d307d",
+      "bytes": 2212,
+      "sha256": "cdba4b779bf4bbbf269a532f4576a79c61afcc34408b8f3f3c8c352a6de260ae"
+    },
+    {
+      "path": "QUALIFICATION_STDOUT_V3.log",
+      "git_blob": "c579010270797b0ded5c9bb6991f303b32f255ba",
+      "bytes": 135,
+      "sha256": "137a80f33a077c1367add50cf6b7b2240bfc357469397e813aaec56417a6fd33"
+    },
+    {
+      "path": "QUALIFICATION_STDERR_V3.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run_qualification_once.py",
+      "git_blob": "e41ced4258eb96063efd5ecf30ce842372be4438",
+      "bytes": 6464,
+      "sha256": "71a71a9590547689e05fa5430c8ad5e9043439fbf811fba8a5c92ac269487c1f"
+    },
+    {
+      "path": "PREPARATION_RECEIPT_V3.json",
+      "git_blob": "b0544afdfde7b065649f50cdcc1c595290573220",
+      "bytes": 886,
+      "sha256": "ca7f3f072385441d886591b15042a62f1407f87004facb263cfd6dff27dfea3b"
+    },
+    {
+      "path": "QUALIFICATION_PTY_LAUNCH_V3.json",
+      "git_blob": "37ea0262b409ab221de8cc9d1fa1d3c4be416310",
+      "bytes": 582,
+      "sha256": "b444178f44da58297d1fe54638db11dbf4b21c3fd7c0af37efdabae2f7322edf"
+    },
+    {
+      "path": "QUALIFICATION_PTY_READ_V3.json",
+      "git_blob": "9583038ffa230e209f57ea924d11ae139af16658",
+      "bytes": 7450,
+      "sha256": "0075066449a82bdfc599d26f19112701ec5c93825c05c8f6c8dfe79793d32a58"
+    },
+    {
+      "path": "PREPARATION_PTY_READ_V3.json",
+      "git_blob": "6d0e1a4236d35be40490edeaae1fa33a7e0ce07a",
+      "bytes": 3546,
+      "sha256": "65343df83b04c44965f9353bf8eb05750ab942b4ed96b5f3edc026503d66453e"
+    },
+    {
+      "path": "PREPARATION_READ_TIMEOUT_V3.json",
+      "git_blob": "509d5d9940744905660856b20cda79b0ad411992",
+      "bytes": 547,
+      "sha256": "9482b38612f790cf8a3c1d5c4dde9d593bcc0b35c33877c80606917dda89d83c"
+    }
+  ],
+  "local_operator_root": "/home/qian-qi/wsp-runtime-cd3d-20261128/text_golden_checker_v3_qualification",
+  "qualified_source": {
+    "bytes": 29603,
+    "sha256": "39b333861c66a7f0eb96677a5306e6681f92322fa4d53dca984bf87b37eba05f"
+  },
+  "native_run_status": "NOT_RUN_BY_CHECKER_OWNER",
+  "qualification": {
+    "checks": 19,
+    "invocations": 1,
+    "old_source_tests_rerun": 0,
+    "actual_native_phases": 0,
+    "new_model_forwards": 0,
+    "training_steps": 0,
+    "checkpoint_mutations": 0,
+    "external_wall_seconds": 0.10410905996104702,
+    "child_pid": 1278803,
+    "child_reaped": true,
+    "exit_code": 0,
+    "decoded_original_golden_f32_values": 76032,
+    "decoded_original_golden_i64_values": 864
+  },
+  "cli": {
+    "triple": [
+      "--baseline-npz",
+      "--candidate-npz",
+      "--parent-phase",
+      "--parent-sha256",
+      "--candidate-phase",
+      "--candidate-sha256",
+      "--restored-phase",
+      "--restored-sha256",
+      "--output"
+    ],
+    "single": [
+      "--single-phase-role",
+      "restored",
+      "--single-phase",
+      "--single-phase-sha256",
+      "--baseline-npz",
+      "--expected-journal-id",
+      "--expected-plan-sha256",
+      "--expected-attempt-sha256",
+      "--expected-evaluator-source-sha256",
+      "--output"
+    ],
+    "result_schema": "hepta.avtext.independent-text-golden-check.v3",
+    "triple_success_status": "PASS_FULL_TEXT_GOLDEN_PARITY",
+    "single_success_status": "PASS_SINGLE_ORIGINAL_TEXT_GOLDEN_PARITY",
+    "passed_key": "passed"
+  },
+  "comparison": {
+    "full_phase_pre_values": 6912,
+    "full_phase_embedding_values": 18432,
+    "pre_absolute_tolerance": 0.0002,
+    "embedding_absolute_tolerance": 0.00002,
+    "single_scalar_comparisons": 50688,
+    "triple_scalar_comparisons": 126720,
+    "triple_requires_same_intent": true,
+    "triple_requires_complete_parent_restored_function_and_byte_equality": true,
+    "single_accepts_only_original_active_parent_or_restored": true
+  },
+  "external_driver_obligations": [
+    "Actual native source commit/tree and complete running executable identity",
+    "Original immutable plan/journal/attempt and saved clock/charge identity",
+    "Complete function graph/reset/route/tokens/evaluator identity",
+    "Actual artifact bytes and phase result SHA",
+    "Bounded original nonrefundable budget and no cross-intent stitching"
+  ],
+  "boundaries": [
+    "V3 is a new implementation. Old V1/V2 source/control identities remain historical and are not claimed as new V3 execution.",
+    "The original NumPy archive bytes were recovered, not regenerated.",
+    "Numerical parity cannot authenticate native provenance by itself.",
+    "Already-observed fixed TEXT parity does not establish held-out capability, AV quality, profit or NDU optimality."
+  ]
+}
