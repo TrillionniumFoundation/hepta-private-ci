@@ -41,7 +41,7 @@ use core_test_support::responses;
 use tokio::io::AsyncBufReadExt;
 use tokio::io::AsyncWriteExt;
 use tokio::io::BufReader;
-use tokio::sync::Mutex;
+use tokio::sync::Semaphore;
 use tokio::time::timeout;
 
 mod support;
@@ -71,11 +71,14 @@ const RELEASE_WAIT: Duration = Duration::from_secs(90);
 // Each scenario starts a real fleet. Keep the two independent fixtures from
 // competing for the host's Unix socket buffers, while keeping all peers in
 // each fleet alive concurrently.
-static FLEET_FIXTURE: Mutex<()> = Mutex::const_new(());
+static FLEET_FIXTURE: Semaphore = Semaphore::const_new(1);
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 8)]
 async fn five_real_agentd_processes_roll_one_agent_without_stopping_peers() -> Result<()> {
-    let _fixture = FLEET_FIXTURE.lock().await;
+    let _fixture = FLEET_FIXTURE
+        .acquire()
+        .await
+        .context("fleet fixture closed")?;
     let mut fleet = FleetHarness::new()?;
     let mut agents = Vec::new();
     for (index, agent_id) in AGENT_IDS.iter().enumerate() {
@@ -324,7 +327,10 @@ async fn five_real_agentd_processes_roll_one_agent_without_stopping_peers() -> R
 /// it does not grant fleet-wide release or promotion authority.
 #[tokio::test(flavor = "multi_thread", worker_threads = 8)]
 async fn six_agent_fleet_lifecycle_keeps_peers_fair_and_isolated() -> Result<()> {
-    let _fixture = FLEET_FIXTURE.lock().await;
+    let _fixture = FLEET_FIXTURE
+        .acquire()
+        .await
+        .context("fleet fixture closed")?;
     let mut fleet = FleetHarness::new()?;
     let mut agents = Vec::new();
     for (index, agent_id) in SIX_AGENT_IDS.iter().enumerate() {

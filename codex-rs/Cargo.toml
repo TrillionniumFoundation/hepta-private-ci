@@ -668,6 +668,8 @@ inherits = "test"
 opt-level = 0
 
 [patch.crates-io]
+# Avoid loading bcrypt.dll inside the restricted Windows filesystem helper.
+getrandom = { path = "third_party/getrandom-0.2.17" }
 serde-saphyr = { path = "third_party/serde-saphyr-2.0.0" }
 aws-config = { path = "third_party/aws-config-1.12.0" }
 i18n-config = { path = "third_party/i18n-config-0.4.8" }
