@@ -79,6 +79,14 @@ def decode_status(status):
         child_signal=os.WTERMSIG(status) if os.WIFSIGNALED(status) else None)
 
 
+def science_costs(waited, wall, complete):
+    return dict(scientific_cost_complete=bool(complete),
+        scientific_cpu_seconds=waited if complete else None,
+        scientific_wall_seconds=wall if complete else None,
+        waited_cpu_seconds=waited,
+        cost_scope="Actual waited prefix; complete totals only after the whole owned group is reaped")
+
+
 def supervise(argv, directory, provenance, environment=None, run_wall=540, cleanup_wall=30):
     """Only a fresh curated launcher calls this. Smaller bounds are for controls.
 
@@ -238,11 +246,11 @@ def supervise(argv, directory, provenance, environment=None, run_wall=540, clean
     terminal = "SUCCEEDED" if normal else ("UNKNOWN_CLEANUP" if not cleanup_certain else
         ("TIMED_OUT" if timed_out else "FAILED"))
     result = dict(schema="hepta-fixed-b-owned-process-result-v1", terminal=terminal,
-        scientific_cpu_seconds=waited, scientific_wall_seconds=science_wall,
+        **science_costs(waited, science_wall, group_terminated),
         launch_sha256=launch_pin["sha256"], **decoded, child_reaped=reaped,
         cleanup_certain=cleanup_certain, process_group_terminated=group_terminated,
         group_confirmed=group_confirmed, pid=pid, leader_usage=leader_usage,
-        orphan_receipts=orphan_receipts, waited_cpu_seconds=waited,
+        orphan_receipts=orphan_receipts,
         outer_self_cpu_cumulative=self_usage.ru_utime + self_usage.ru_stime,
         wall_seconds_before_receipt=time.monotonic() - start, error=error, cleanup_error=cleanup_error,
         close_errors=close_errors,

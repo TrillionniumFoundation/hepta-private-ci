@@ -104,6 +104,15 @@ class OwnedProcessTests(unittest.TestCase):
         self.assertGreater(result["scientific_cpu_seconds"], 0)
         self.assertIn("close acknowledgement", result["close_errors"][0])
 
+    def test_unreaped_cost_is_prefix_not_zero_total(self):
+        partial=owner.science_costs(0.125,None,False)
+        self.assertEqual(partial["waited_cpu_seconds"],0.125)
+        self.assertIsNone(partial["scientific_cpu_seconds"])
+        self.assertFalse(partial["scientific_cost_complete"])
+        full=owner.science_costs(0.125,0.25,True)
+        self.assertEqual(full["scientific_cpu_seconds"],0.125)
+        self.assertTrue(full["scientific_cost_complete"])
+
     def test_exec_failure_still_reaps_child(self):
         with tempfile.TemporaryDirectory() as temp:
             _, result = owner.supervise(["/nonexistent-fixed-control"], Path(temp) / "attempt",

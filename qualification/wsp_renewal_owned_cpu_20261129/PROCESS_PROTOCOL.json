@@ -13,10 +13,10 @@
     "address_space_bytes": 2147483648
   },
   "source_sha256": {
-    "owned_process": "11f71010b679826cf41a4277d18a006feb07d4db7d67c543a7aaa16f6a132e6e",
-    "tests": "21744da1c2b29b7cadcf2db278e13f2cb61c6fdf33f7585f21e65e722e80bcac"
+    "owned_process": "8757bcae47d800b077085b07a9d053e4231071c062ca97b44ef2c2e3c1206d9a",
+    "tests": "d516ee5e5c1010491ffd2fd171b7a1f42d9188a15a868dd3749b8d84c0584c2d"
   },
-  "controls": 9,
+  "controls": 10,
   "actual_models": 0,
   "actual_graphs": 0,
   "actual_gradients": 0,
@@ -25,5 +25,6 @@
   "budget_scope": "480 CPU is cumulative scientific self plus waited descendants, checked by the scientific driver; per-process hard CPU limits do not independently enforce an aggregate cgroup budget. This owner enforces its run wall deadline and drains children before the outer 600-second envelope. Kernel-uninterruptible I/O or owner crash is UNKNOWN, not a proof of cleanup.",
   "candidate_scope": "No new candidate, parent, source change, world, entropy or optimization by this component.",
   "cost_gate": "SUCCEEDED additionally requires actual waited science CPU<=480 and fork-before to pidfd-terminal observation wall<=540; cold startup/teardown and orphan work are included. Outer own CPU/cleanup are separately reported.",
-  "close_acknowledgement": "Pipe, pidfd and log close/flush acknowledgement errors are retained and forbid success; disk failure may still prevent a durable record."
+  "close_acknowledgement": "Pipe, pidfd and log close/flush acknowledgement errors are retained and forbid success; disk failure may still prevent a durable record.",
+  "incomplete_cost": "Actual waited prefix is always retained. scientific_cpu_seconds and wall are null unless all owned processes were reaped; no invented zero for unknown lifetime."
 }
