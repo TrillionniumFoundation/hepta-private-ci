@@ -32,6 +32,8 @@ type RetentionResult<T> = Result<T, ProductInputRetentionErrorV1>;
 #[derive(Clone, Default)]
 struct Witness {
     anchors: Arc<Mutex<Vec<(Digest32, HoldoutAnchorV1)>>>,
+    anchor_reads: Arc<AtomicU64>,
+    anchor_cas_calls: Arc<AtomicU64>,
     reject_finish_once: Arc<AtomicBool>,
     commit_then_error_on: Arc<AtomicU64>,
 }
@@ -41,6 +43,7 @@ impl HoldoutAnchorAuthorityV1 for Witness {
         &mut self,
         binding: Digest32,
     ) -> Result<HoldoutAnchorV1, DurableHoldoutError> {
+        self.anchor_reads.fetch_add(/*val*/ 1, Ordering::SeqCst);
         let anchors = self
             .anchors
             .lock()
@@ -61,6 +64,7 @@ impl HoldoutAnchorAuthorityV1 for Witness {
         expected: HoldoutAnchorV1,
         next: HoldoutAnchorV1,
     ) -> Result<bool, DurableHoldoutError> {
+        self.anchor_cas_calls.fetch_add(/*val*/ 1, Ordering::SeqCst);
         let mut anchors = self
             .anchors
             .lock()
@@ -97,6 +101,9 @@ impl HoldoutAnchorAuthorityV1 for Witness {
 }
 
 static NEXT_DIRECTORY: AtomicU64 = AtomicU64::new(0);
+
+#[path = "product_runner_result_retention_tests.rs"]
+mod result_retention_tests;
 
 struct Files(PathBuf);
 
