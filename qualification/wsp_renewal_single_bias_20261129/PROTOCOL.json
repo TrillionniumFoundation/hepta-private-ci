@@ -1,0 +1,48 @@
+{
+  "schema": "hepta-single-bias-complete-f64-controls-v1",
+  "status": "PURE_MATH_NOT_APPLIED_TO_FROZEN_TRIAL",
+  "sources": {
+    "single_bias_sweep.py": "dd36e43db66e550d90a0c2516e9cb9ad046da952d3a2edf75a43650d52db6fee",
+    "test_single_bias_sweep.py": "1567b1871e8e46d0cb80cccca52161a6cd7fa7bb772de17be35e006d4e7e5641",
+    "THEORY.md": "11f99dad6cbd7898f34b9dc4d69d3d1a9457d93d0daf74705d7d2c697a422287"
+  },
+  "dependencies": {
+    "qualification/wsp_renewal_exact_certificate_20261129/exact_dag_certificate.py": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458"
+  },
+  "primary_numeric_sources": [
+    {
+      "repository": "numpy/numpy",
+      "ref": "v2.3.5",
+      "path": "numpy/_core/src/umath/loops_utils.h.src",
+      "sha256": "ed85d5b99f0b457cb7a316bf8c4acb884034bbbb81a89c5cedb62be80bf7c4f8"
+    },
+    {
+      "repository": "numpy/numpy",
+      "ref": "v2.3.5",
+      "path": "numpy/_core/src/umath/loops_arithm_fp.dispatch.c.src",
+      "sha256": "75352da4b6a7bd3140d3893b969e3d17038446c9e25c15130f78c340238c95de"
+    }
+  ],
+  "controls": 11,
+  "actual_checkpoint_executions": 0,
+  "actual_checkpoint_candidates": 0,
+  "neural_gradients": 0,
+  "numerical_optimizer_calls": 0,
+  "parameter_writes": 0,
+  "new_worlds": 0,
+  "conditional_scope": "Complete single original Q147 bias coordinate with other 146 coefficients unchanged; fixed H/B/masks/law, all-world incumbent non-degradation and exact weighted initial utility.",
+  "radius": "Exact original full-Q147 norm, no repeated reset around an edited center.",
+  "numeric_authority": "Source/model/carry/NumPy dispatch/RN/gradual-underflow and actual candidate parity remain external. Baseline bit parity alone is insufficient.",
+  "finite_domain": "Maximal finite represented bias interval from the exact original ball; both score endpoints must be finite in every row or the complete query is rejected.",
+  "simultaneous_events": "Every switch sharing a represented threshold is applied before reading any new objective.",
+  "limits": {
+    "worlds": 32,
+    "total_states": 20000,
+    "input_bytes": 33554432,
+    "certificate_bytes": 65536,
+    "exact_scalar_result_bits": 8192
+  },
+  "cost": "Count reduced scalar model scores, exact radius/threshold/DP/replay work and failures. No full forward here is not zero inference or optimization cost.",
+  "failure": "Budget, malformed input, overflow or size exception returns no optimum certificate; completed and attempted work remains with the caller.",
+  "frozen_trial": "No change to the submitted original Q147 study, existing parent attempts, source inputs, world samples or cloud allocations."
+}
