@@ -14,6 +14,7 @@ use crate::ipc_framed::decode_bytes;
 use crate::ipc_framed::read_frame;
 use crate::run_windows_sandbox_capture;
 use crate::run_windows_sandbox_capture_for_permission_profile_elevated;
+use anyhow::Context;
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD as BASE64;
 use codex_protocol::config_types::WindowsSandboxLevel;
@@ -24,6 +25,7 @@ use codex_utils_pty::ProcessSignal;
 use pretty_assertions::assert_eq;
 use std::collections::HashMap;
 use std::fs;
+use std::fs::File;
 use std::fs::OpenOptions;
 use std::io::Seek;
 use std::io::SeekFrom;
@@ -59,6 +61,21 @@ fn legacy_process_test_guard() -> MutexGuard<'static, ()> {
     LEGACY_PROCESS_TEST_LOCK
         .lock()
         .expect("legacy Windows sandbox process test lock poisoned")
+}
+
+// Share the account lock with core and exec-server tests across Bazel targets.
+fn lock_elevated_sandbox_test_accounts() -> anyhow::Result<File> {
+    let app_data = dirs_next::data_local_dir().context("resolve Windows local application data")?;
+    let file = OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open(app_data.join("codex-elevated-sandbox-test-accounts.lock"))
+        .context("open the elevated sandbox test accounts lock")?;
+    file.lock()
+        .context("lock the elevated sandbox test accounts")?;
+    Ok(file)
 }
 
 fn current_thread_runtime() -> tokio::runtime::Runtime {
@@ -308,6 +325,8 @@ fn legacy_non_tty_cmd_emits_output() {
 #[test]
 fn elevated_non_tty_cmd_forwards_env_output_and_exit() {
     let _guard = legacy_process_test_guard();
+    let _account_lock = lock_elevated_sandbox_test_accounts()
+        .unwrap_or_else(|error| panic!("lock elevated sandbox test accounts: {error:#}"));
     let runtime = current_thread_runtime();
     runtime.block_on(async move {
         let cwd = sandbox_cwd();
@@ -615,6 +634,8 @@ fn elevated_capture_emits_output_and_preserves_descendant_after_normal_exit() {
         return;
     };
     let _guard = legacy_process_test_guard();
+    let _account_lock = lock_elevated_sandbox_test_accounts()
+        .unwrap_or_else(|error| panic!("lock elevated sandbox test accounts: {error:#}"));
     let cwd = sandbox_cwd();
     let codex_home = sandbox_home("elevated-capture-pwsh");
     println!("capture pwsh codex_home={}", codex_home.path().display());
@@ -722,6 +743,8 @@ fn elevated_capture_cancellation_terminates_descendants_without_timeout() {
         return;
     };
     let _guard = legacy_process_test_guard();
+    let _account_lock = lock_elevated_sandbox_test_accounts()
+        .unwrap_or_else(|error| panic!("lock elevated sandbox test accounts: {error:#}"));
     let cwd = sandbox_cwd();
     let codex_home = sandbox_home("elevated-capture-cancel");
     let descendant_marker = codex_home.path().join("descendant-survived");
@@ -916,6 +939,8 @@ fn elevated_tty_job_terminates_and_preserves_descendants() {
         return;
     };
     let _guard = legacy_process_test_guard();
+    let _account_lock = lock_elevated_sandbox_test_accounts()
+        .unwrap_or_else(|error| panic!("lock elevated sandbox test accounts: {error:#}"));
     current_thread_runtime().block_on(async move {
         assert_elevated_tty_descendant_lifecycle(&pwsh, ElevatedTtyDescendantLifecycle::Terminate)
             .await;

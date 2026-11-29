@@ -25,6 +25,9 @@ use core_test_support::test_target_os;
 use serde_json::json;
 use wiremock::MockServer;
 
+#[cfg(windows)]
+use super::windows_sandbox::lock_elevated_sandbox_test_accounts;
+
 const PATCH_CALL_ID: &str = "workspace-root-patch";
 const COMMAND_CALL_ID: &str = "workspace-root-command";
 
@@ -152,6 +155,8 @@ async fn workspace_roots_allow_file_and_command_writes() -> Result<()> {
         "Wine does not emulate Windows restricted-token and ACL sandbox semantics"
     );
 
+    #[cfg(windows)]
+    let _account_lock = lock_elevated_sandbox_test_accounts()?;
     let server = start_mock_server().await;
     let test = workspace_roots_test(&server).await?;
     let cwd = PathUri::from_abs_path(&test.config.cwd);
@@ -203,6 +208,8 @@ async fn workspace_roots_allow_apply_patch_in_secondary_root() -> Result<()> {
         "Wine does not emulate Windows restricted-token and ACL sandbox semantics"
     );
 
+    #[cfg(windows)]
+    let _account_lock = lock_elevated_sandbox_test_accounts()?;
     let server = start_mock_server().await;
     let mut builder = test_codex()
         .with_config(|config| {
@@ -307,6 +314,8 @@ async fn workspace_roots_allow_patches_but_protect_metadata_directories() -> Res
         "Wine does not emulate Windows restricted-token and ACL sandbox semantics"
     );
 
+    #[cfg(windows)]
+    let _account_lock = lock_elevated_sandbox_test_accounts()?;
     let server = start_mock_server().await;
     let test = workspace_roots_test(&server).await?;
     let cwd = PathUri::from_abs_path(&test.config.cwd);
@@ -400,6 +409,8 @@ async fn workspace_roots_deny_file_and_command_writes_outside_roots() -> Result<
         "Wine does not emulate Windows restricted-token and ACL sandbox semantics"
     );
 
+    #[cfg(windows)]
+    let _account_lock = lock_elevated_sandbox_test_accounts()?;
     let server = start_mock_server().await;
     let test = workspace_roots_test(&server).await?;
     let patch_path = outside_workspace_path(&test, "outside-patch.txt")?;

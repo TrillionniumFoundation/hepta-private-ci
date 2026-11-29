@@ -37,6 +37,8 @@ use super::support::absolute_path;
 use super::support::create_file_system_context;
 #[cfg(windows)]
 use super::support::is_unsupported_restricted_token_host;
+#[cfg(windows)]
+use super::support::lock_elevated_sandbox_test_accounts;
 use super::support::read_only_sandbox;
 use super::support::workspace_write_sandbox;
 
@@ -138,6 +140,10 @@ async fn file_system_create_directory_creates_nested_directories(
     follow_symlinks: bool,
     sandboxed: bool,
 ) -> Result<()> {
+    #[cfg(windows)]
+    let _account_lock = sandboxed
+        .then(lock_elevated_sandbox_test_accounts)
+        .transpose()?;
     let context = create_file_system_context(implementation).await?;
     let file_system = context.file_system;
 
@@ -178,6 +184,10 @@ async fn file_system_write_file_writes_bytes(
     follow_symlinks: bool,
     sandboxed: bool,
 ) -> Result<()> {
+    #[cfg(windows)]
+    let _account_lock = sandboxed
+        .then(lock_elevated_sandbox_test_accounts)
+        .transpose()?;
     let context = create_file_system_context(implementation).await?;
     let file_system = context.file_system;
 
@@ -740,6 +750,10 @@ async fn file_system_remove_no_follow_removes_file_and_empty_directory(
     implementation: FileSystemImplementation,
     sandboxed: bool,
 ) -> Result<()> {
+    #[cfg(windows)]
+    let _account_lock = sandboxed
+        .then(lock_elevated_sandbox_test_accounts)
+        .transpose()?;
     let context = create_file_system_context(implementation).await?;
     let file_system = context.file_system;
     let tmp = TempDir::new()?;
