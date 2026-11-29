@@ -170,6 +170,30 @@ class FrontierTests(unittest.TestCase):
         self.assertFalse(f.snapshot()["numeric_premises_attested"])
         self.assertEqual(f.snapshot()["optimizer_calls"], 0)
 
+    def test_computed_rational_growth_is_bounded_before_serialization(self):
+        g = graph([0], [1.], {})
+        weights = [Fraction(1, (1 << 5000)-1), Fraction(1, (1 << 4999)-1)]
+        p = make([g, g], weights=weights)
+        with self.assertRaisesRegex(ValueError, "bounded exact scalar"):
+            Frontier(p)
+
+    def test_complete_snapshot_cap_and_precommit_failure_retain_one_state(self):
+        p = make([graph([0, 1], [.5, 1.], {(0, 1): [(1., 1, 0.)]})])
+        f = Frontier(p)
+        state, before = f._state, canonical(f.snapshot())
+        check = f.checked_state
+        def fail(*args):
+            raise MemoryError("synthetic failure before reference replacement")
+        f.checked_state = fail
+        with self.assertRaises(MemoryError):
+            f.expand(())
+        self.assertIs(f._state, state)
+        self.assertEqual(canonical(f.snapshot()), before)
+        f.checked_state = check
+        f.expand(())
+        self.assertLessEqual(len(canonical(f.snapshot()).encode()), f.limits["max_record_bytes"])
+        self.assertEqual(Frontier.replay(p, f.snapshot(), f.limits).snapshot(), f.snapshot())
+
     def test_byte_cap_is_cumulative_and_cannot_be_reset_by_replay(self):
         p = make([graph([0, 1], [.5, 1.], {(0, 1): [(1., 1, 0.)]})])
         base = Frontier(p)

@@ -116,19 +116,26 @@ premises; the implementation refuses that state.
 
 ## Caps, interruption and replay
 
-A child bound is computed before replacing its parent prefix. An interrupted DP
-or witness check leaves the old covering prefix intact. Partial exact work is
-charged in the caller's work dictionary. Normal caps retain every pending node.
+A child bound is computed before replacing its parent prefix. A controlled budget
+exception or checked arithmetic/size failure before commit retains the entire old
+covering state. Partial exact work is charged in the caller's work dictionary.
+Normal caps retain every pending node.
 
 Limits bind the total expansion count, pending entries, events, and snapshot
-record bytes. Record size reserves 64 KiB for fixed fields and list separators;
-the maximum 30,000 event/entry separators fit within that reserve. Replaying a
-snapshot rechecks its input/method/cap identity, redoes every expansion and exact
+record bytes. Computed Bellman values, weighted totals and witness arithmetic
+must keep numerator/denominator within 8192 bits; oversized exact arithmetic is
+rejected before serialization. Record accounting reserves 64 KiB for fixed fields
+and separators, and independently checks the complete candidate snapshot UTF-8
+bytes before commit. Replaying a snapshot rechecks its input/method/cap identity,
+redoes every expansion and exact
 cut, and requires byte-canonical agreement with the complete claimed frontier.
 Dropping a pending node, changing a proof or refreshing a cap is rejected.
 
-This is an atomic *in-memory* state transition, not a filesystem transaction.
-An owner must save the complete snapshot atomically, authenticate the retained
+Entries, events, record bytes and expansion count are prepared together and then
+committed by one state-reference replacement. The controlled exception guarantee
+does not assert recovery from arbitrary asynchronous signals, interpreter failure,
+or a killed process. It is not a filesystem transaction. An owner must save the
+complete snapshot atomically, authenticate the retained
 inputs and reconcile any uncertain job before using it. Replaying proof algebra
 costs work and grants no permission to repeat a failed numerical experiment.
 
@@ -143,6 +150,6 @@ from model utility without an explicit conversion and objective.
 
 The present component supplies U. It supplies neither an authenticated L nor
 that cost conversion, an optimal compute-allocation policy, or a live adoption
-decision. Nine exhaustive/synthetic controls verify the coverage, exact bounds,
-joint cuts, interruption and replay semantics. Actual checkpoint application
+decision. Eleven exhaustive/synthetic controls verify the coverage, exact bounds,
+joint cuts, interruption, arithmetic growth, complete bytes and replay semantics. Actual checkpoint application
 and native integration remain separate gates.

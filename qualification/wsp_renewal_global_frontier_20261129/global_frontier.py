@@ -127,11 +127,11 @@ class Problem:
             for node in reversed(order):
                 self.charge("restricted_bellman_nodes")
                 allowed = (assignments[world, node],) if (world, node) in assignments else p["allowed"][node]
-                values[node] = max(terminal[node][a] if a in TERMINAL else sum(
+                values[node] = fraction(max(terminal[node][a] if a in TERMINAL else sum(
                     (prob*(values[after]-fee) for prob, after, fee in edges[node][a-1]),
-                    Fraction(0)) for a in allowed)
+                    Fraction(0)) for a in allowed))
                 self.charge("restricted_bellman_action_values", len(allowed))
-            total += weight * values[initial]
+            total = fraction(total + weight * values[initial])
             self.charge("restricted_bellman_DPs")
         return total
 
@@ -163,23 +163,28 @@ class Problem:
             score, error = cache[world, node]
             rhs = Fraction(policy_cell.outward(score[rival]-score[winner]-
                            error[winner]-error[rival], "lower"))
-            linear += multiplier * rhs
+            linear = fraction(linear + multiplier * rhs)
             for column, word in enumerate(self.hidden[world][node]):
                 value = multiplier * policy_cell.rational(word)
                 if winner not in TERMINAL:
-                    vector[(winner-1)*49+column] += value
+                    k = (winner-1)*49+column
+                    vector[k] = fraction(vector[k]+value)
                 if rival not in TERMINAL:
-                    vector[(rival-1)*49+column] -= value
+                    k = (rival-1)*49+column
+                    vector[k] = fraction(vector[k]-value)
                 self.charge("frontier_exact_dual_words")
             normalized.append(dict(world=world, node=node, rival=rival, multiplier=pair(multiplier)))
             self.charge("frontier_exact_dual_rows")
-        lower = linear - sum((v*v for v in vector), Fraction(0))/2
+        squared = Fraction(0)
+        for v in vector:
+            squared = fraction(squared + fraction(v*v))
+        lower = fraction(linear-squared/2)
         return dict(terms=normalized, lower=lower, threshold=self.radius_squared/2,
                     excluded=lower > self.radius_squared/2)
 
 
 class Frontier:
-    """Atomic in-memory expansion/cut and replay-checked serializable snapshots."""
+    """Prechecked reference replacement and replay-checked serializable snapshots."""
 
     def __init__(self, problem, max_expansions=10000, max_frontier=10000, max_events=20000,
                  max_record_bytes=8*1024*1024):
@@ -190,11 +195,33 @@ class Frontier:
         self.problem = problem
         self.limits = dict(max_expansions=max_expansions, max_frontier=max_frontier,
                            max_events=max_events, max_record_bytes=max_record_bytes)
-        self.events, self.expanded = [], 0
-        self.entries = [self.entry(())]
-        self.initial_upper = self.entries[0]["upper"]
-        self.record_bytes = self.entries[0]["bytes"]
-        need(self.record_bytes <= max_record_bytes-65536, "root snapshot size cap")
+        entries = [self.entry(())]
+        self.initial_upper = entries[0]["upper"]
+        size = entries[0]["bytes"]
+        need(size <= max_record_bytes-65536, "root snapshot size cap")
+        self._state = self.checked_state(entries, [], size, 0)
+
+    @property
+    def entries(self):
+        return self._state[0]
+
+    @property
+    def events(self):
+        return self._state[1]
+
+    @property
+    def record_bytes(self):
+        return self._state[2]
+
+    @property
+    def expanded(self):
+        return self._state[3]
+
+    def checked_state(self, entries, events, size, expanded):
+        state = entries, events, size, expanded
+        need(len(canonical(self.state_snapshot(*state)).encode()) <=
+             self.limits["max_record_bytes"], "complete snapshot byte cap")
+        return state
 
     @staticmethod
     def wire(entry):
@@ -223,7 +250,7 @@ class Frontier:
             len(self.events) >= self.limits["max_events"] or
             len(self.entries)-1+len(actions) > self.limits["max_frontier"]):
             return False
-        # Any interrupted child DP leaves the old covering prefix in place.
+        # A controlled exception before commit retains the old covering state.
         children = [self.entry(entry["prefix"]+((world, node, a),)) for a in actions]
         need(all(c["upper"] <= entry["upper"] for c in children), "monotone exact upper")
         event = dict(op="expand", prefix=[list(t) for t in entry["prefix"]])
@@ -231,11 +258,10 @@ class Frontier:
                 +len(canonical(event).encode()))
         if size > self.limits["max_record_bytes"]-65536:
             return False
+        state = self.checked_state(self.entries[:index]+children+self.entries[index+1:],
+                                   self.events+[event], size, self.expanded+1)
         self.problem.budget()
-        self.entries[index:index+1] = children
-        self.events.append(event)
-        self.record_bytes = size
-        self.expanded += 1
+        self._state = state
         return True
 
     def exclude(self, prefix, terms):
@@ -249,10 +275,10 @@ class Frontier:
                      threshold=pair(proof["threshold"]))
         size = self.record_bytes-entry["bytes"]+len(canonical(event).encode())
         need(size <= self.limits["max_record_bytes"]-65536, "cut record cap retains pending prefix")
+        state = self.checked_state(self.entries[:index]+self.entries[index+1:],
+                                   self.events+[event], size, self.expanded)
         self.problem.budget()
-        del self.entries[index]
-        self.events.append(event)
-        self.record_bytes = size
+        self._state = state
         return proof
 
     def advance(self, steps):
@@ -270,13 +296,16 @@ class Frontier:
         return "STEP_LIMIT_ALL_PENDING_PREFIXES_RETAINED"
 
     def snapshot(self):
+        return self.state_snapshot(*self._state)
+
+    def state_snapshot(self, entries, events, size, expanded):
         return dict(schema="hepta-q147-conditional-global-frontier-v1",
             problem_sha256=self.problem.input_sha256,
             method_sha256=self.problem.method_sha256, limits=dict(self.limits),
-            expanded=self.expanded, record_bytes=self.record_bytes, events=copy.deepcopy(self.events),
-            entries=[self.wire(e) for e in self.entries],
+            expanded=expanded, record_bytes=size, events=copy.deepcopy(events),
+            entries=[self.wire(e) for e in entries],
             initial_upper=pair(self.initial_upper),
-            conditional_shared_weight_upper=pair(max(e["upper"] for e in self.entries)),
+            conditional_shared_weight_upper=pair(max(e["upper"] for e in entries)),
             source_authenticated=False, numeric_premises_attested=False,
             global_optimum_attained=False, model_forwards=0, optimizer_calls=0,
             candidates=0, production_promotions=0,
