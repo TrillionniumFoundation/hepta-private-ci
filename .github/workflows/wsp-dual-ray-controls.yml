@@ -1,0 +1,37 @@
+name: WSP exact original dual ray controls
+on:
+  pull_request:
+    paths:
+      - 'qualification/wsp_renewal_dual_ray_20261129/**'
+      - '.github/workflows/wsp-dual-ray-controls.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-ray:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.11'
+      - name: Authenticate exact source and run nine manufactured geometric controls
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          git rev-parse HEAD
+          python -B - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          root=Path("qualification/wsp_renewal_dual_ray_20261129")
+          protocol=json.loads((root/"PROTOCOL.json").read_text())
+          for name,expected in protocol["sources"].items():
+              raw=(root/name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==expected,(name,"SHA mismatch")
+          print("EXACT_RAY_SOURCE_IDENTITY_OK",flush=True)
+          PY
+          python -B -m unittest discover -s qualification/wsp_renewal_dual_ray_20261129 -p test_dual_ray.py -v
