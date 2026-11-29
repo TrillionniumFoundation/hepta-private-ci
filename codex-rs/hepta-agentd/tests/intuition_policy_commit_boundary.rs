@@ -4,20 +4,20 @@
 include!("intuition_policy_product_v3.rs");
 
 #[test]
-fn prepared_decision_rejects_every_changed_host_pin_before_writing() {
+fn prepared_decision_rejects_every_changed_host_pin_before_writing() -> Result<()> {
     let agent_id = AgentId::parse("019153a4-3088-7e03-a56a-9b1964f75dde").expect("agent");
-    let (request, profile) = request_and_profile();
-    let (scoring, assignment) = commitments(&request, &profile);
-    let (activated, verifier, keys, principals) = trust_material();
+    let (request, profile) = request_and_profile()?;
+    let (scoring, assignment) = commitments(&request, &profile)?;
+    let (activated, verifier, keys, principals) = trust_material()?;
     let directory = tempdir().expect("ledger directory");
     let ledger_path = directory.path().join("ledger");
     let witness_path = directory.path().join("witness");
     File::create(&ledger_path).expect("ledger file");
     File::create(&witness_path).expect("witness file");
     let binding = digest("binding:commit-boundary");
-    let ledger = DurableLedger::create(open_rw(&ledger_path), binding, 64).expect("ledger");
-    let witness = LedgerWitnessStore::create(open_rw(&witness_path), binding).expect("witness");
-    let parent = File::open(directory.path()).expect("parent");
+    let ledger = DurableLedger::create(open_rw(&ledger_path)?, binding, 64).expect("ledger");
+    let witness = LedgerWitnessStore::create(open_rw(&witness_path)?, binding).expect("witness");
+    let parent = open_directory_for_sync(directory.path())?;
     let writer =
         LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent).expect("writer");
     let learning = Arc::new(IntuitionPolicyLearningSink::new(writer));
@@ -48,7 +48,7 @@ fn prepared_decision_rejects_every_changed_host_pin_before_writing() {
         LearningEvidenceRoleV1::Generator,
         "evidence:commit-boundary:completeness",
         &canonical_completeness_evidence_payload_v1(&request).expect("completeness"),
-    );
+    )?;
     let profile_evidence = sign_evidence(
         &verifier,
         &principals[1],
@@ -56,7 +56,7 @@ fn prepared_decision_rejects_every_changed_host_pin_before_writing() {
         LearningEvidenceRoleV1::Evaluator,
         "evidence:commit-boundary:profile",
         &canonical_profile_qualification_payload_v1(&profile).expect("profile"),
-    );
+    )?;
     let runtime_evidence = sign_evidence(
         &verifier,
         &principals[2],
@@ -65,7 +65,7 @@ fn prepared_decision_rejects_every_changed_host_pin_before_writing() {
         "evidence:commit-boundary:runtime",
         &canonical_runtime_commitment_payload_v2(&request, &profile, &scoring, &assignment)
             .expect("runtime"),
-    );
+    )?;
     let prepared = host
         .prepare_v3(
             &agent_id,
@@ -79,7 +79,7 @@ fn prepared_decision_rejects_every_changed_host_pin_before_writing() {
                 profile_qualification: &profile_evidence,
                 runtime: &runtime_evidence,
             },
-            id("episode:commit-boundary"),
+            id("episode:commit-boundary")?,
             digest("snapshot:commit-boundary"),
             NOW,
         )
@@ -95,7 +95,7 @@ fn prepared_decision_rejects_every_changed_host_pin_before_writing() {
         LearningEvidenceRoleV1::Generator,
         "evidence:commit-boundary:decision",
         &payload,
-    );
+    )?;
     // A later-valid Decision signature must not extend the original three-party
     // qualification, whose earliest expiry is 200.
     decision_evidence.expires_at = 400;
@@ -205,7 +205,7 @@ fn prepared_decision_rejects_every_changed_host_pin_before_writing() {
         LearningEvidenceRoleV1::Evaluator,
         "evidence:commit-boundary:wrong-role",
         &payload,
-    );
+    )?;
     assert!(matches!(
         host.commit_v3(
             &agent_id,
@@ -249,4 +249,5 @@ fn prepared_decision_rejects_every_changed_host_pin_before_writing() {
     assert_eq!(replay.sequence, first.sequence);
     assert_eq!(replay.event_digest, first.event_digest);
     assert_eq!(replay.chain_digest, first.chain_digest);
+    Ok(())
 }

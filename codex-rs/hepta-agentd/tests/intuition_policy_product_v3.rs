@@ -3,6 +3,7 @@ use std::fs::OpenOptions;
 use std::path::Path;
 use std::sync::Arc;
 
+use anyhow::Result;
 use codex_hepta_agentd::AgentdIntuitionPolicyError;
 use codex_hepta_agentd::AgentdIntuitionPolicyHostV1;
 use codex_hepta_agentd::AgentdIntuitionPolicyPinsV2;
@@ -62,24 +63,28 @@ const NOW: u64 = 150;
 const GENERATION: u64 = 4;
 const SPAWN_GENERATION: u64 = 7;
 
-fn id(value: &str) -> StableId {
-    StableId::new(value).expect("stable id")
+fn id(value: &str) -> Result<StableId> {
+    Ok(StableId::new(value)?)
 }
 
 fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
-fn principal(name: &str, key: &SigningKey, scope_digest: Digest32) -> AuthenticatedPrincipalV1 {
-    AuthenticatedPrincipalV1 {
-        principal_id: id(name),
+fn principal(
+    name: &str,
+    key: &SigningKey,
+    scope_digest: Digest32,
+) -> Result<AuthenticatedPrincipalV1> {
+    Ok(AuthenticatedPrincipalV1 {
+        principal_id: id(name)?,
         credential_chain_digest: digest(&format!("credential:{name}")),
         signing_key_digest: Digest32::of_bytes(&key.verifying_key().to_bytes()),
         scope_digest,
         authority_epoch: 9,
         authenticated_at: 1,
         expires_at: 1_000,
-    }
+    })
 }
 
 fn trusted(
@@ -87,33 +92,28 @@ fn trusted(
     controller: &str,
     key: &SigningKey,
     role: LearningEvidenceRoleV1,
-) -> TrustedLearningSignerV1 {
-    TrustedLearningSignerV1 {
+) -> Result<TrustedLearningSignerV1> {
+    Ok(TrustedLearningSignerV1 {
         principal,
-        controller_id: id(controller),
+        controller_id: id(controller)?,
         verifying_key: key.verifying_key().to_bytes(),
         roles: vec![role],
         revoked_at: None,
-    }
+    })
 }
 
-fn trust_material() -> (
+type TrustFixture = (
     ActivatedLearningTrustV1,
     Arc<LearningEvidenceVerifierV1>,
     [SigningKey; 3],
     [AuthenticatedPrincipalV1; 3],
-) {
+);
+
+fn trust_material() -> Result<TrustFixture> {
     trust_material_with_observer_controller("controller:observer")
 }
 
-fn trust_material_with_observer_controller(
-    observer_controller: &str,
-) -> (
-    ActivatedLearningTrustV1,
-    Arc<LearningEvidenceVerifierV1>,
-    [SigningKey; 3],
-    [AuthenticatedPrincipalV1; 3],
-) {
+fn trust_material_with_observer_controller(observer_controller: &str) -> Result<TrustFixture> {
     let keys = [
         SigningKey::from_bytes(&[11; 32]),
         SigningKey::from_bytes(&[23; 32]),
@@ -121,9 +121,9 @@ fn trust_material_with_observer_controller(
     ];
     let scope_digest = digest("scope:intuition-product-v3");
     let principals = [
-        principal("generator", &keys[0], scope_digest),
-        principal("evaluator", &keys[1], scope_digest),
-        principal("observer", &keys[2], scope_digest),
+        principal("generator", &keys[0], scope_digest)?,
+        principal("evaluator", &keys[1], scope_digest)?,
+        principal("observer", &keys[2], scope_digest)?,
     ];
     let trust = LearningEvidenceTrustV1 {
         scope_digest,
@@ -135,24 +135,24 @@ fn trust_material_with_observer_controller(
                 "controller:generator",
                 &keys[0],
                 LearningEvidenceRoleV1::Generator,
-            ),
+            )?,
             trusted(
                 principals[1].clone(),
                 "controller:evaluator",
                 &keys[1],
                 LearningEvidenceRoleV1::Evaluator,
-            ),
+            )?,
             trusted(
                 principals[2].clone(),
                 observer_controller,
                 &keys[2],
                 LearningEvidenceRoleV1::Observer,
-            ),
+            )?,
         ],
     };
     let root_key = SigningKey::from_bytes(&[97; 32]);
     let root = LearningTrustRootV1 {
-        root_id: id("root:intuition-product-v3"),
+        root_id: id("root:intuition-product-v3")?,
         scope_digest,
         verifying_key: root_key.verifying_key().to_bytes(),
         valid_from: 1,
@@ -161,7 +161,7 @@ fn trust_material_with_observer_controller(
     };
     let mut signed = SignedLearningTrustDistributionV1 {
         distribution: LearningTrustDistributionV1 {
-            distribution_id: id("distribution:intuition-product-v3"),
+            distribution_id: id("distribution:intuition-product-v3")?,
             generation: 1,
             effective_at: 20,
             trust,
@@ -171,12 +171,10 @@ fn trust_material_with_observer_controller(
         expires_at: 900,
         signature: [0; 64],
     };
-    signed.signature = root_key
-        .sign(&signed.signing_bytes().expect("trust distribution payload"))
-        .to_bytes();
-    let activated = activate_learning_trust(&root, signed, None, 50).expect("activated trust");
+    signed.signature = root_key.sign(&signed.signing_bytes()?).to_bytes();
+    let activated = activate_learning_trust(&root, signed, None, 50)?;
     let verifier = Arc::new(activated.verifier().clone());
-    (activated, verifier, keys, principals)
+    Ok((activated, verifier, keys, principals))
 }
 
 fn sign_evidence(
@@ -186,9 +184,9 @@ fn sign_evidence(
     role: LearningEvidenceRoleV1,
     evidence_id: &str,
     payload: &[u8],
-) -> SignedLearningEvidenceV1 {
+) -> Result<SignedLearningEvidenceV1> {
     let mut evidence = SignedLearningEvidenceV1 {
-        evidence_id: id(evidence_id),
+        evidence_id: id(evidence_id)?,
         principal_id: principal.principal_id.clone(),
         role,
         trust_digest: verifier.trust_digest(),
@@ -201,15 +199,15 @@ fn sign_evidence(
         signature: [0; 64],
     };
     evidence.signature = key.sign(&evidence.signing_bytes()).to_bytes();
-    evidence
+    Ok(evidence)
 }
 
-fn request_and_profile() -> (CalibratedDecisionRequestV1, CanonicalPolicyProfileV1) {
+fn request_and_profile() -> Result<(CalibratedDecisionRequestV1, CanonicalPolicyProfileV1)> {
     let policy_digest = digest("policy:intuition-product-v3");
     let objective_digest = digest("objective:intuition-product-v3");
     let objective_class_digest = digest("objective-class:intuition-product-v3");
     let candidates = vec![CalibratedActionCandidateV1 {
-        candidate_id: id("candidate:ship"),
+        candidate_id: id("candidate:ship")?,
         legal: true,
         hard_veto: false,
         utility: FixedQ32::from_raw(17),
@@ -218,10 +216,9 @@ fn request_and_profile() -> (CalibratedDecisionRequestV1, CanonicalPolicyProfile
         assignment_probability: ProbabilityQ32::ZERO,
         support_digest: digest("support:candidate:ship"),
     }];
-    let candidate_set_digest =
-        canonical_candidate_set_digest_v1(&candidates).expect("candidate set digest");
+    let candidate_set_digest = canonical_candidate_set_digest_v1(&candidates)?;
     let request = CalibratedDecisionRequestV1 {
-        decision_id: id("decision:intuition-product-v3"),
+        decision_id: id("decision:intuition-product-v3")?,
         objective_digest,
         objective_class_digest,
         state_digest: digest("state:intuition-product-v3"),
@@ -239,8 +236,7 @@ fn request_and_profile() -> (CalibratedDecisionRequestV1, CanonicalPolicyProfile
             hard_filter_digest: digest("hard-filter:intuition-product-v3"),
             truncation_digest: digest("truncation:intuition-product-v3"),
             candidate_set_digest,
-            canonical_order_digest: canonical_candidate_order_digest_v1(&candidates)
-                .expect("candidate order digest"),
+            canonical_order_digest: canonical_candidate_order_digest_v1(&candidates)?,
             candidate_count: 1,
             omitted_count_bound: 0,
         },
@@ -269,7 +265,7 @@ fn request_and_profile() -> (CalibratedDecisionRequestV1, CanonicalPolicyProfile
         candidates,
     };
     let profile = CanonicalPolicyProfileV1 {
-        profile_id: id("profile:intuition-product-v3"),
+        profile_id: id("profile:intuition-product-v3")?,
         policy_digest,
         objective_class_digest,
         generation: GENERATION,
@@ -292,47 +288,59 @@ fn request_and_profile() -> (CalibratedDecisionRequestV1, CanonicalPolicyProfile
         calibration_artifact_digest: request.calibration.artifact_digest,
         ood_artifact_digest: request.ood.artifact_digest,
     };
-    (request, profile)
+    Ok((request, profile))
 }
 
 fn commitments(
     request: &CalibratedDecisionRequestV1,
     profile: &CanonicalPolicyProfileV1,
-) -> (ScoringCommitmentV2, AssignmentCommitmentV2) {
+) -> Result<(ScoringCommitmentV2, AssignmentCommitmentV2)> {
     let scoring = ScoringCommitmentV2 {
         model_artifact_digest: profile.scorer.model_digest,
         feature_snapshot_digest: digest("feature-snapshot:intuition-product-v3"),
         feature_schema_digest: profile.scorer.feature_schema_digest,
         scorer_contract_digest: profile.scorer.scorer_contract_digest,
-        candidate_identity_digest: canonical_candidate_identity_digest_v2(&request.candidates)
-            .expect("candidate identity digest"),
-        scored_outputs_digest: canonical_scored_outputs_digest_v2(request)
-            .expect("scored output digest"),
+        candidate_identity_digest: canonical_candidate_identity_digest_v2(&request.candidates)?,
+        scored_outputs_digest: canonical_scored_outputs_digest_v2(request)?,
         policy_digest: request.policy_digest,
-        policy_generation: PolicyGeneration::new(request.policy_generation)
-            .expect("policy generation"),
+        policy_generation: PolicyGeneration::new(request.policy_generation)?,
     };
     let assignment = AssignmentCommitmentV2::Deterministic {
-        distribution_digest: canonical_assignment_distribution_digest_v2(request)
-            .expect("assignment distribution digest"),
+        distribution_digest: canonical_assignment_distribution_digest_v2(request)?,
     };
-    (scoring, assignment)
+    Ok((scoring, assignment))
 }
 
-fn open_rw(path: &Path) -> File {
-    OpenOptions::new()
-        .read(true)
-        .write(true)
-        .open(path)
-        .expect("open durable test file")
+fn open_rw(path: &Path) -> std::io::Result<File> {
+    OpenOptions::new().read(true).write(true).open(path)
+}
+
+fn open_directory_for_sync(path: &Path) -> std::io::Result<File> {
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::OpenOptionsExt;
+
+        const FILE_FLAG_BACKUP_SEMANTICS: u32 = 0x0200_0000;
+        const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
+        // The ledger verifies and synchronizes the real parent handle on every platform.
+        OpenOptions::new()
+            .read(true)
+            .write(true)
+            .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
+            .open(path)
+    }
+    #[cfg(not(windows))]
+    {
+        File::open(path)
+    }
 }
 
 #[test]
-fn v3_product_host_commits_once_replays_idempotently_and_reopens() {
+fn v3_product_host_commits_once_replays_idempotently_and_reopens() -> Result<()> {
     let agent_id = AgentId::parse("019153a4-3088-7e03-a56a-9b1964f75dde").expect("agent id");
-    let (request, profile) = request_and_profile();
-    let (scoring, assignment) = commitments(&request, &profile);
-    let (activated, verifier, keys, principals) = trust_material();
+    let (request, profile) = request_and_profile()?;
+    let (scoring, assignment) = commitments(&request, &profile)?;
+    let (activated, verifier, keys, principals) = trust_material()?;
 
     let directory = tempdir().expect("ledger directory");
     let ledger_path = directory.path().join("ledger");
@@ -340,10 +348,10 @@ fn v3_product_host_commits_once_replays_idempotently_and_reopens() {
     File::create(&ledger_path).expect("ledger file");
     File::create(&witness_path).expect("witness file");
     let binding = digest("binding:intuition-product-v3");
-    let ledger = DurableLedger::create(open_rw(&ledger_path), binding, 64).expect("ledger");
-    let witness = LedgerWitnessStore::create(open_rw(&witness_path), binding).expect("witness");
-    let ledger_directory = File::open(directory.path()).expect("ledger parent");
-    let witness_directory = File::open(directory.path()).expect("witness parent");
+    let ledger = DurableLedger::create(open_rw(&ledger_path)?, binding, 64).expect("ledger");
+    let witness = LedgerWitnessStore::create(open_rw(&witness_path)?, binding).expect("witness");
+    let ledger_directory = open_directory_for_sync(directory.path())?;
+    let witness_directory = open_directory_for_sync(directory.path())?;
     let writer = LedgerWriter::from_durable(
         ledger,
         witness,
@@ -389,7 +397,7 @@ fn v3_product_host_commits_once_replays_idempotently_and_reopens() {
         LearningEvidenceRoleV1::Generator,
         "evidence:completeness:v3",
         &completeness_payload,
-    );
+    )?;
     let profile_evidence = sign_evidence(
         &verifier,
         &principals[1],
@@ -397,7 +405,7 @@ fn v3_product_host_commits_once_replays_idempotently_and_reopens() {
         LearningEvidenceRoleV1::Evaluator,
         "evidence:profile:v3",
         &profile_payload,
-    );
+    )?;
     let runtime_evidence = sign_evidence(
         &verifier,
         &principals[2],
@@ -405,7 +413,7 @@ fn v3_product_host_commits_once_replays_idempotently_and_reopens() {
         LearningEvidenceRoleV1::Observer,
         "evidence:runtime:v3",
         &runtime_payload,
-    );
+    )?;
 
     let qualification = || IntuitionQualificationEvidenceV2 {
         completeness: &completeness,
@@ -424,7 +432,7 @@ fn v3_product_host_commits_once_replays_idempotently_and_reopens() {
             scoring.clone(),
             assignment.clone(),
             qualification(),
-            id("episode:intuition-product-v3"),
+            id("episode:intuition-product-v3")?,
             digest("run-snapshot:intuition-product-v3"),
             NOW,
         ),
@@ -439,7 +447,7 @@ fn v3_product_host_commits_once_replays_idempotently_and_reopens() {
             scoring.clone(),
             assignment.clone(),
             qualification(),
-            id("episode:intuition-product-v3"),
+            id("episode:intuition-product-v3")?,
             digest("run-snapshot:intuition-product-v3"),
             NOW,
         ),
@@ -455,7 +463,7 @@ fn v3_product_host_commits_once_replays_idempotently_and_reopens() {
             scoring,
             assignment,
             qualification(),
-            id("episode:intuition-product-v3"),
+            id("episode:intuition-product-v3")?,
             digest("run-snapshot:intuition-product-v3"),
             NOW,
         )
@@ -485,7 +493,7 @@ fn v3_product_host_commits_once_replays_idempotently_and_reopens() {
         LearningEvidenceRoleV1::Generator,
         "evidence:durable-decision:v3",
         &decision_payload,
-    );
+    )?;
     let replay_prepared = prepared.clone();
     let first = host
         .commit_v3(
@@ -527,17 +535,17 @@ fn v3_product_host_commits_once_replays_idempotently_and_reopens() {
     drop(learning);
 
     let recovered_ledger = DurableLedger::recover(
-        open_rw(&ledger_path),
+        open_rw(&ledger_path)?,
         binding,
         64,
         LedgerRecovery::Acknowledged(anchor),
     )
     .expect("recovered ledger");
     let recovered_witness =
-        LedgerWitnessStore::recover(open_rw(&witness_path), binding).expect("recovered witness");
-    let (recovered_trust, _, _, _) = trust_material();
-    let ledger_directory = File::open(directory.path()).expect("recovered ledger parent");
-    let witness_directory = File::open(directory.path()).expect("recovered witness parent");
+        LedgerWitnessStore::recover(open_rw(&witness_path)?, binding).expect("recovered witness");
+    let (recovered_trust, _, _, _) = trust_material()?;
+    let ledger_directory = open_directory_for_sync(directory.path())?;
+    let witness_directory = open_directory_for_sync(directory.path())?;
     let reopened = LedgerWriter::from_durable(
         recovered_ledger,
         recovered_witness,
@@ -549,14 +557,16 @@ fn v3_product_host_commits_once_replays_idempotently_and_reopens() {
     let records = reopened.records().expect("reopened records");
     assert_eq!(records.len(), 1, "idempotent replay appended a duplicate");
     assert_eq!(reopened.snapshot().expect("snapshot").records().len(), 1);
+    Ok(())
 }
 
 #[test]
-fn v3_product_rejects_evaluator_observer_controller_collision_despite_distinct_keys() {
+fn v3_product_rejects_evaluator_observer_controller_collision_despite_distinct_keys() -> Result<()>
+{
     let (_, verifier, keys, principals) =
-        trust_material_with_observer_controller("controller:evaluator");
-    let (request, profile) = request_and_profile();
-    let (scoring, assignment) = commitments(&request, &profile);
+        trust_material_with_observer_controller("controller:evaluator")?;
+    let (request, profile) = request_and_profile()?;
+    let (scoring, assignment) = commitments(&request, &profile)?;
     let completeness = sign_evidence(
         &verifier,
         &principals[0],
@@ -564,7 +574,7 @@ fn v3_product_rejects_evaluator_observer_controller_collision_despite_distinct_k
         LearningEvidenceRoleV1::Generator,
         "completeness:controller-collision",
         &canonical_completeness_evidence_payload_v1(&request).expect("completeness"),
-    );
+    )?;
     let qualification = sign_evidence(
         &verifier,
         &principals[1],
@@ -572,7 +582,7 @@ fn v3_product_rejects_evaluator_observer_controller_collision_despite_distinct_k
         LearningEvidenceRoleV1::Evaluator,
         "qualification:controller-collision",
         &canonical_profile_qualification_payload_v1(&profile).expect("profile"),
-    );
+    )?;
     let runtime = sign_evidence(
         &verifier,
         &principals[2],
@@ -581,7 +591,7 @@ fn v3_product_rejects_evaluator_observer_controller_collision_despite_distinct_k
         "runtime:controller-collision",
         &canonical_runtime_commitment_payload_v2(&request, &profile, &scoring, &assignment)
             .expect("runtime"),
-    );
+    )?;
     let error = codex_hepta_intelligence::decide_authenticated_intuition_v3(
         request,
         profile,
@@ -602,4 +612,5 @@ fn v3_product_rejects_evaluator_observer_controller_collision_despite_distinct_k
             codex_hepta_learning_ledger::SignedEvidenceError::ControllerCollision
         )
     ));
+    Ok(())
 }
