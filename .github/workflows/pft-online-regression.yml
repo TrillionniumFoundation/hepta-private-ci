@@ -9,6 +9,7 @@ name: PFT online synthetic regression
       - qualification/hcsn_closure_20261124/pft_linear.py
       - qualification/hcsn_closure_20261124/pft_statistics.py
       - qualification/hcsn_closure_20261124/pft_statistics_tests.py
+      - qualification/hcsn_closure_20261124/pft_snapshot_cache_tests.py
       - qualification/hcsn_closure_20261124/pft_statistics_codec.py
       - qualification/hcsn_closure_20261124/pft_statistics_codec_tests.py
       - qualification/hcsn_closure_20261124/pft_online_peer.py
@@ -28,6 +29,7 @@ name: PFT online synthetic regression
       - qualification/hcsn_closure_20261124/pft_linear.py
       - qualification/hcsn_closure_20261124/pft_statistics.py
       - qualification/hcsn_closure_20261124/pft_statistics_tests.py
+      - qualification/hcsn_closure_20261124/pft_snapshot_cache_tests.py
       - qualification/hcsn_closure_20261124/pft_statistics_codec.py
       - qualification/hcsn_closure_20261124/pft_statistics_codec_tests.py
       - qualification/hcsn_closure_20261124/pft_online_peer.py
@@ -83,7 +85,7 @@ jobs:
             > "$PFT_EVIDENCE/INSTALL.log" 2>&1
           python -m pip check >> "$PFT_EVIDENCE/INSTALL.log" 2>&1
           python -m pip freeze > "$PFT_EVIDENCE/PIP_FREEZE.txt"
-      - name: Run only the 24 explicit synthetic controls
+      - name: Run only the 37 explicit synthetic controls
         run: |
           timeout --signal=TERM --kill-after=5s 120s \
             python -m qualification.hcsn_closure_20261124.pft_online_regression \
@@ -103,6 +105,7 @@ jobs:
           ruff format --check \
             qualification/hcsn_closure_20261124/pft_{linear,statistics,statistics_tests}.py \
             qualification/hcsn_closure_20261124/pft_statistics_codec{,_tests}.py \
+            qualification/hcsn_closure_20261124/pft_snapshot_cache_tests.py \
             qualification/hcsn_closure_20261124/pft_online_peer{,_tests}.py \
             qualification/hcsn_closure_20261124/pft_binary_peer{,_tests}.py \
             qualification/hcsn_closure_20261124/pft_admission_validation_tests.py \
