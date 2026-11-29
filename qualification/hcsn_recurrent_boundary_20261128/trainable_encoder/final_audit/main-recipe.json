@@ -1,0 +1,60 @@
+{
+  "sources": {
+    "train.py": "189783642d5fbecf7ba22e486b2363994fcadadd45aaddf2e8d65387df765d48",
+    "network.py": "8b1b7108444bddabf0b34dde45524fd689e69373a2d601209657e6e918160be8",
+    "study.py": "69e8cf12bcfcd414175250405ac08286901457377d76c1ad28f08d33a775dbc1"
+  },
+  "inputs": {
+    "src/encoder.py": "1c5ee669c47adaca3bec2ae3def64aec117596c8628345beb300e143628824df",
+    "src/hcsn_temporal.py": "1c5ee332f549e3d9ffbff21bfeeef0e181d34e0606e5c27b38bcc66a48ae5eec",
+    "src/law4.npz": "de7378f3c170750fb16d1280bcaa376a8904a207da32d268cac82525469e2ea4",
+    "data/data.npz": "18423277257e2e487521d83a8c116bc7cf5599411f4ff769e569bd849beae6ad"
+  },
+  "tables": {
+    "stationary": {
+      "file": "stationary.npz",
+      "sha256": "2aef78714f394379c8eea53abb387d34dc08341504289d89b64b15a8848cff1c",
+      "setup_seconds": 4.022614074998273,
+      "wall_range": [
+        47.45462111694498,
+        87.1256589761078
+      ]
+    },
+    "irreversible": {
+      "file": "irreversible.npz",
+      "sha256": "f9c114c2940ecb821bdcbf28c5e0eecaa78eabfc2651e3018b545652b430cf66",
+      "setup_seconds": 4.218798669000535,
+      "wall_range": [
+        48.31142313638755,
+        98.47740744613984
+      ]
+    },
+    "returning": {
+      "file": "returning.npz",
+      "sha256": "b276da1df27b4c4811910f6bc597e7326f442f3695031cccb998c19a30b08717",
+      "setup_seconds": 4.117521416999807,
+      "wall_range": [
+        48.04348061881622,
+        97.14606022574912
+      ]
+    }
+  },
+  "arms": [
+    "stationary",
+    "irreversible",
+    "returning",
+    "lif",
+    "sdpa"
+  ],
+  "seeds": [
+    137,
+    311,
+    557
+  ],
+  "rungs": [
+    120.0,
+    900.0,
+    2600.0
+  ],
+  "torch": "2.13.0+rocm10.0.0"
+}
