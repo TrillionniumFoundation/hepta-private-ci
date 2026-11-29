@@ -56,11 +56,11 @@ def exercise(root, last_preflight_failure=False, unknown_child=False):
         stack.enter_context(patch.dict(sys.modules));sys.modules.pop("cell_authority",None)
         stack.enter_context(patch.object(sys,"path",sys.path.copy()))
         stack.enter_context(patch.object(driver,"ROOT",root))
-        stack.enter_context(patch("run_cell.importlib.util.find_spec",return_value=NS(origin=str(root/"cell_authority.py"))))
-        stack.enter_context(patch("run_cell.importlib.import_module",return_value=authority))
-        stack.enter_context(patch("run_cell.resource.getrlimit",side_effect=lambda key:
+        stack.enter_context(patch.object(driver.importlib.util,"find_spec",return_value=NS(origin=str(root/"cell_authority.py"))))
+        stack.enter_context(patch.object(driver.importlib,"import_module",return_value=authority))
+        stack.enter_context(patch.object(driver.resource,"getrlimit",side_effect=lambda key:
             (32<<20,32<<20) if key==resource.RLIMIT_FSIZE else (-1,-1)))
-        stack.enter_context(patch("run_cell.resource.setrlimit"))
+        stack.enter_context(patch.object(driver.resource,"setrlimit"))
         result=driver.main(dict(output=str(root/"output"),data=str(data),objects=str(root),
             pinned=str(root),job_index=1),dict(monotonic=time.monotonic(),pid=1,cpu_before_download=0),
             hashlib.sha256(encoded).hexdigest())
