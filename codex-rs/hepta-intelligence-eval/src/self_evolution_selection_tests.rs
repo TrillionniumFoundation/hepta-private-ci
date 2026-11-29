@@ -1,19 +1,19 @@
 //! Fixture keys and virtual times are not production acceptance.
 use super::*;
 
-fn id(value: &str) -> StableId {
+pub(super) fn id(value: &str) -> StableId {
     StableId::new(value).unwrap_or_else(|error| panic!("id: {error:?}"))
 }
 
-fn digest(value: &str) -> Digest32 {
+pub(super) fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
-fn generation(value: u64) -> Generation {
+pub(super) fn generation(value: u64) -> Generation {
     Generation::new(value).unwrap_or_else(|error| panic!("generation: {error:?}"))
 }
 
-fn receipt() -> SelfEvolutionSelectionReceiptV1 {
+pub(super) fn receipt() -> SelfEvolutionSelectionReceiptV1 {
     SelfEvolutionSelectionReceiptV1 {
         selection_id: id("selection"),
         objective_digest: digest("objective"),
@@ -49,7 +49,7 @@ fn signing_payload_binds_predecessor_candidate_and_longitudinal_policy() {
     assert_ne!(first, second);
 }
 
-fn principal(
+pub(super) fn principal(
     name: &str,
     scope: Digest32,
     key: &ed25519_dalek::SigningKey,
@@ -65,7 +65,7 @@ fn principal(
     }
 }
 
-fn signed(
+pub(super) fn signed(
     verifier: &LearningEvidenceVerifierV1,
     key: &ed25519_dalek::SigningKey,
     name: &str,
