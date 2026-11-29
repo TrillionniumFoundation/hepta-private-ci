@@ -50,7 +50,7 @@ jobs:
               ast.parse(data, filename=name)
           for path in root.glob("*.py"):
               ast.parse(path.read_bytes(), filename=str(path))
-          for protocol_name in ("BASELINE_EXECUTION_PROTOCOL.json", "COHORT_PROTOCOL.json"):
+          for protocol_name in ("BASELINE_EXECUTION_PROTOCOL.json", "COHORT_PROTOCOL.json", "FRESH_EXECUTION_PROTOCOL.json"):
               if (root / protocol_name).is_file():
                   extra = json.loads((root / protocol_name).read_text())
                   for name, expected in extra["source_sha256"].items():
@@ -68,7 +68,7 @@ jobs:
           from pathlib import Path
           import numpy
           p = Path("qualification/wsp_renewal_confirmation_20261129/BASELINE_CORE_PROTOCOL.json")
-          result = dict(status="PUBLIC_BASELINE_CORE_CONTROLS_PASS", source_commit=os.environ["EXPECTED_SHA"],
+          result = dict(status="PUBLIC_CONFIRMATION_CONTROLS_PASS", source_commit=os.environ["EXPECTED_SHA"],
               protocol_sha256=hashlib.sha256(p.read_bytes()).hexdigest(), python=platform.python_version(),
               numpy=numpy.__version__, private_checkpoints=0, new_worlds=0, production_promotions=0)
           Path("CI_RECEIPT.json").write_text(json.dumps(result, sort_keys=True, indent=1) + "\n")
