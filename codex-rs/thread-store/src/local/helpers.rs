@@ -285,9 +285,7 @@ pub(super) fn set_thread_name(thread: &mut StoredThread, name: String) {
 }
 
 fn parse_rfc3339(value: Option<&str>) -> Option<codex_utils_time::Timestamp> {
-    codex_utils_time::Timestamp::parse_from_rfc3339(value?)
-        .ok()
-        .map(|dt| dt)
+    codex_utils_time::Timestamp::parse_from_rfc3339(value?).ok()
 }
 
 fn parse_legacy_sandbox_policy(value: &str) -> serde_json::Result<SandboxPolicy> {
