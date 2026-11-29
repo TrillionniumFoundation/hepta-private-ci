@@ -8,8 +8,16 @@ use crate::CreditAllocationRecordV2;
 use crate::DatasetFreezeRequestV1;
 use crate::freeze_dataset_receipt_v3;
 
+#[track_caller]
+fn must<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => panic!("unexpected error: {error:?}"),
+    }
+}
+
 fn id(value: &str) -> StableId {
-    StableId::new(value.to_owned()).unwrap()
+    must(StableId::new(value.to_owned()))
 }
 
 fn digest(value: &str) -> Digest32 {
@@ -94,29 +102,22 @@ fn batch() -> CreditAllocationBatchRecordV2 {
 
 fn snapshot() -> LedgerSnapshot {
     let mut ledger = LearningLedger::new();
-    ledger
-        .append(LedgerEvent::AuthenticatedDecisionV2(decision()))
-        .unwrap();
-    ledger
-        .append(LedgerEvent::AuthenticatedOutcomeV2(outcome()))
-        .unwrap();
-    ledger.append(LedgerEvent::CreditBatchV2(batch())).unwrap();
+    must(ledger.append(LedgerEvent::AuthenticatedDecisionV2(decision())));
+    must(ledger.append(LedgerEvent::AuthenticatedOutcomeV2(outcome())));
+    must(ledger.append(LedgerEvent::CreditBatchV2(batch())));
     ledger.snapshot()
 }
 
 #[test]
 fn registered_decision_and_outcome_adapters_round_trip_canonical_json() {
     let decision_wire = LearningDecisionV1::from(&decision());
-    let encoded = encode_learning_decision_v1(&decision_wire).unwrap();
-    assert_eq!(
-        decode_learning_decision_v1(&encoded).unwrap(),
-        decision_wire
-    );
+    let encoded = must(encode_learning_decision_v1(&decision_wire));
+    assert_eq!(must(decode_learning_decision_v1(&encoded)), decision_wire);
     assert_eq!(decision_wire.propensity_ppm, 1_000_000);
 
-    let outcome_wire = OutcomeReceiptV1::try_from(&outcome()).unwrap();
-    let encoded = encode_outcome_receipt_v1(&outcome_wire).unwrap();
-    assert_eq!(decode_outcome_receipt_v1(&encoded).unwrap(), outcome_wire);
+    let outcome_wire = must(OutcomeReceiptV1::try_from(&outcome()));
+    let encoded = must(encode_outcome_receipt_v1(&outcome_wire));
+    assert_eq!(must(decode_outcome_receipt_v1(&encoded)), outcome_wire);
 }
 
 #[test]
@@ -139,25 +140,29 @@ fn registered_protocols_reject_unknown_fields() {
 #[test]
 fn credit_and_episode_views_bind_exact_snapshot_history() {
     let snapshot = snapshot();
-    let credit = snapshot
+    let credit = match snapshot
         .records()
         .iter()
         .find_map(|record| match &record.event {
             LedgerEvent::CreditBatchV2(value) => Some(value),
             _ => None,
-        })
-        .unwrap();
-    let credit_wire = CreditAssignmentReceiptV1::from_batch(credit, &snapshot).unwrap();
-    let encoded = encode_credit_assignment_receipt_v1(&credit_wire).unwrap();
+        }) {
+        Some(value) => value,
+        None => panic!("called `Option::unwrap()` on a `None` value"),
+    };
+    let credit_wire = must(CreditAssignmentReceiptV1::from_batch(credit, &snapshot));
+    let encoded = must(encode_credit_assignment_receipt_v1(&credit_wire));
     assert_eq!(
-        decode_credit_assignment_receipt_v1(&encoded).unwrap(),
+        must(decode_credit_assignment_receipt_v1(&encoded)),
         credit_wire
     );
 
-    let episode = LearningEpisodeV1::from_snapshot(&snapshot, &id("episode")).unwrap();
+    let episode = must(LearningEpisodeV1::from_snapshot(&snapshot, &id("episode")));
     assert_eq!(episode.ordered_event_digests.len(), 3);
     assert_eq!(
-        decode_learning_episode_v1(&encode_learning_episode_v1(&episode).unwrap()).unwrap(),
+        must(decode_learning_episode_v1(&must(
+            encode_learning_episode_v1(&episode)
+        ))),
         episode
     );
 }
@@ -173,7 +178,7 @@ fn dataset_v3_has_deterministic_registered_v1_compatibility_view() {
         authenticated_at: 10,
         expires_at: 100,
     };
-    let receipt = freeze_dataset_receipt_v3(
+    let receipt = match freeze_dataset_receipt_v3(
         DatasetFreezeRequestV1 {
             snapshot_id: id("dataset"),
             producer,
@@ -189,10 +194,12 @@ fn dataset_v3_has_deterministic_registered_v1_compatibility_view() {
             censored_outcomes: 0,
         },
         50,
-    )
-    .unwrap();
-    let wire = DatasetSnapshotV1::try_from(&receipt).unwrap();
-    let encoded = encode_dataset_snapshot_v1(&wire).unwrap();
-    assert_eq!(decode_dataset_snapshot_v1(&encoded).unwrap(), wire);
+    ) {
+        Ok(value) => value,
+        Err(error) => panic!("unexpected error: {error:?}"),
+    };
+    let wire = must(DatasetSnapshotV1::try_from(&receipt));
+    let encoded = must(encode_dataset_snapshot_v1(&wire));
+    assert_eq!(must(decode_dataset_snapshot_v1(&encoded)), wire);
     assert_eq!(wire.row_count, 2);
 }

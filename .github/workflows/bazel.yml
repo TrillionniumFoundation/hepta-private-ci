@@ -23,9 +23,8 @@ jobs:
     # signal without putting PR latency back on the critical path. When
     # Code-mode unit tests run on every Bazel target. When authenticated RBE
     # is available, the Windows-cross shards exercise the source-built V8 path.
-    # The Intel runner reached the 60-minute job limit before the full suite
-    # reported results. Keep the same suite and budget extra time for that host.
-    timeout-minutes: ${{ matrix.os == 'macos-15-intel' && 90 || 60 }}
+    # Hosted macOS runs the full suite with bounded native test parallelism.
+    timeout-minutes: ${{ startsWith(matrix.os, 'macos-') && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -113,6 +112,7 @@ jobs:
               -//codex-rs/core:core-all-wine-exec-test
               -//codex-rs/app-server:app-server-all-test
               -//codex-rs/app-server:app-server-all-wine-exec-test
+              -//codex-rs/exec-server:exec-server-capability_discovery-test
             )
           fi
 
@@ -134,10 +134,12 @@ jobs:
               "--test_env=CODEX_BAZEL_MAC_TEST_TMPDIR=${mac_test_tmpdir}"
               "--sandbox_writable_path=${mac_test_tmpdir}"
             )
+            # Limit contention among native tests without reducing remote
+            # build concurrency or filtering test targets.
             if [[ "${{ matrix.os }}" == "macos-15-intel" ]]; then
-              # Limit contention among deadline-sensitive native tests; do not
-              # reduce remote build concurrency or filter any test targets.
               bazel_test_args+=(--local_test_jobs=2)
+            else
+              bazel_test_args+=(--local_test_jobs=4)
             fi
           fi
           ./.github/scripts/run-bazel-ci.sh \
@@ -166,7 +168,7 @@ jobs:
             -- \
             //codex-rs/hepta-operator-acceptance:hepta-operator-acceptance-tests
 
-      - name: Run Core and App Server integration tests with native user namespaces
+      - name: Run Core, App Server, and Exec Server integration tests with native user namespaces
         if: ${{ !cancelled() && runner.os == 'Linux' }}
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
@@ -188,7 +190,8 @@ jobs:
             //codex-rs/core:core-all-test \
             //codex-rs/core:core-all-wine-exec-test \
             //codex-rs/app-server:app-server-all-test \
-            //codex-rs/app-server:app-server-all-wine-exec-test
+            //codex-rs/app-server:app-server-all-wine-exec-test \
+            //codex-rs/exec-server:exec-server-capability_discovery-test
 
       - name: Upload Bazel execution logs
         if: always() && !cancelled()

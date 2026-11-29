@@ -2,8 +2,16 @@ use super::*;
 
 use codex_hepta_types::ProbabilityQ32;
 
+#[track_caller]
+fn must<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => panic!("unexpected error: {error:?}"),
+    }
+}
+
 fn id(value: &str) -> StableId {
-    StableId::new(value.to_owned()).unwrap()
+    must(StableId::new(value.to_owned()))
 }
 
 fn digest(value: &str) -> Digest32 {
@@ -36,19 +44,20 @@ fn decision(index: usize) -> LedgerEvent {
 fn checkpoint_is_content_addressed_and_supports_binary_lookup() {
     let mut ledger = LearningLedger::new();
     for index in 0..4096 {
-        ledger.append(decision(index)).unwrap();
+        must(ledger.append(decision(index)));
     }
     let snapshot = ledger.snapshot();
-    let checkpoint = build_ledger_index_checkpoint(&snapshot).unwrap();
-    verify_ledger_index_checkpoint(&snapshot, &checkpoint).unwrap();
+    let checkpoint = must(build_ledger_index_checkpoint(&snapshot));
+    must(verify_ledger_index_checkpoint(&snapshot, &checkpoint));
 
     assert_eq!(checkpoint.record_count, 4096);
     assert_eq!(checkpoint.active_record_count, 4096);
     assert_eq!(
-        checkpoint
-            .lookup(&id("decision-record-02048"))
-            .unwrap()
-            .sequence,
+        match checkpoint.lookup(&id("decision-record-02048")) {
+            Some(value) => value,
+            None => panic!("called `Option::unwrap()` on a `None` value"),
+        }
+        .sequence,
         2049
     );
 
@@ -63,47 +72,54 @@ fn checkpoint_is_content_addressed_and_supports_binary_lookup() {
 #[test]
 fn checkpoint_revocation_frontier_changes_without_rewriting_history() {
     let mut ledger = LearningLedger::new();
-    let source = ledger.append(decision(0)).unwrap();
-    let before = build_ledger_index_checkpoint(&ledger.snapshot()).unwrap();
-    ledger
-        .append(LedgerEvent::UnlearningLineageV1(
-            crate::UnlearningLineageEventV1 {
-                record_id: id("unlearning-record"),
-                lineage_id: id("unlearning-lineage"),
-                source_record_id: id("decision-record-00000"),
-                source_event_digest: source.event_digest,
-                dataset_snapshot_id: id("dataset"),
-                dataset_digest: digest("dataset-digest"),
-                artifact_id: id("artifact"),
-                authority_id: id("privacy-owner"),
-                reason_digest: digest("withdrawal"),
-                authentication_digest: digest("unlearning-auth"),
-            },
-        ))
-        .unwrap();
-    let after = build_ledger_index_checkpoint(&ledger.snapshot()).unwrap();
+    let source = must(ledger.append(decision(0)));
+    let before = must(build_ledger_index_checkpoint(&ledger.snapshot()));
+    match ledger.append(LedgerEvent::UnlearningLineageV1(
+        crate::UnlearningLineageEventV1 {
+            record_id: id("unlearning-record"),
+            lineage_id: id("unlearning-lineage"),
+            source_record_id: id("decision-record-00000"),
+            source_event_digest: source.event_digest,
+            dataset_snapshot_id: id("dataset"),
+            dataset_digest: digest("dataset-digest"),
+            artifact_id: id("artifact"),
+            authority_id: id("privacy-owner"),
+            reason_digest: digest("withdrawal"),
+            authentication_digest: digest("unlearning-auth"),
+        },
+    )) {
+        Ok(value) => value,
+        Err(error) => panic!("unexpected error: {error:?}"),
+    };
+    let after = must(build_ledger_index_checkpoint(&ledger.snapshot()));
 
     assert_ne!(
         before.revocation_frontier_digest,
         after.revocation_frontier_digest
     );
     assert_eq!(after.active_record_count, 1);
-    assert!(!after.lookup(&id("decision-record-00000")).unwrap().active);
+    assert!(
+        !match after.lookup(&id("decision-record-00000")) {
+            Some(value) => value,
+            None => panic!("called `Option::unwrap()` on a `None` value"),
+        }
+        .active
+    );
 }
 
 #[test]
 fn recovery_work_receipt_covers_full_single_segment_record_profile() {
     let mut ledger = LearningLedger::new();
     for index in 0..8192 {
-        ledger.append(decision(index)).unwrap();
+        must(ledger.append(decision(index)));
     }
     let snapshot = ledger.snapshot();
-    let work = crate::measure_ledger_recovery_work(&snapshot).unwrap();
+    let work = must(crate::measure_ledger_recovery_work(&snapshot));
     assert_eq!(work.record_count, 8192);
     assert_eq!(work.active_record_count, 8192);
     assert!(work.canonical_event_bytes > work.record_count);
     assert!(work.maximum_event_bytes > 0);
     assert!(!work.work_digest.is_zero());
-    let checkpoint = build_ledger_index_checkpoint(&snapshot).unwrap();
-    verify_ledger_index_checkpoint(&snapshot, &checkpoint).unwrap();
+    let checkpoint = must(build_ledger_index_checkpoint(&snapshot));
+    must(verify_ledger_index_checkpoint(&snapshot, &checkpoint));
 }

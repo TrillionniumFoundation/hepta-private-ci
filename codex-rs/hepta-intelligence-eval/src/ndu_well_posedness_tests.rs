@@ -11,8 +11,16 @@ use ed25519_dalek::SigningKey;
 
 use super::*;
 
+#[track_caller]
+fn must<T, E: std::fmt::Debug>(result: Result<T, E>, context: &str) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => panic!("{context}: {error:?}"),
+    }
+}
+
 fn id(value: &str) -> StableId {
-    StableId::new(value).expect("id")
+    must(StableId::new(value), "id")
 }
 fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
@@ -60,7 +68,7 @@ fn principal(name: &str, key: &SigningKey) -> AuthenticatedPrincipalV1 {
 fn fixture() -> (LearningEvidenceVerifierV1, SigningKey, SigningKey) {
     let producer_key = SigningKey::from_bytes(&[21; 32]);
     let evaluator_key = SigningKey::from_bytes(&[22; 32]);
-    let verifier = LearningEvidenceVerifierV1::new(LearningEvidenceTrustV1 {
+    let verifier = match LearningEvidenceVerifierV1::new(LearningEvidenceTrustV1 {
         scope_digest: digest("scope"),
         objective_digest: digest("objective-class"),
         authority_epoch: 7,
@@ -80,8 +88,10 @@ fn fixture() -> (LearningEvidenceVerifierV1, SigningKey, SigningKey) {
                 revoked_at: None,
             },
         ],
-    })
-    .expect("trust");
+    }) {
+        Ok(value) => value,
+        Err(error) => panic!("trust: {error:?}"),
+    };
     (verifier, producer_key, evaluator_key)
 }
 
@@ -138,8 +148,10 @@ fn signed_pair(
 fn complete_signed_independent_evidence_is_accepted_without_authority() {
     let evidence = evidence();
     let (verifier, producer, evaluator) = signed_pair(&evidence);
-    let certificate = decide_ndu_well_posedness_v1(evidence, &producer, &evaluator, &verifier, 50)
-        .expect("decision");
+    let certificate = must(
+        decide_ndu_well_posedness_v1(evidence, &producer, &evaluator, &verifier, 50),
+        "decision",
+    );
     assert_eq!(certificate.decision(), NduWellPosednessDecisionV1::Accepted);
     assert_eq!(certificate.candidate_producer_identity(), &id("producer"));
     assert_eq!(certificate.evaluator_identity(), &id("evaluator"));
@@ -153,9 +165,11 @@ fn missing_support_is_unavailable_and_failed_assumption_rejects() {
     missing.lipschitz.evidence_digest = Digest32::ZERO;
     let (verifier, producer, evaluator) = signed_pair(&missing);
     assert_eq!(
-        decide_ndu_well_posedness_v1(missing, &producer, &evaluator, &verifier, 50)
-            .expect("decision")
-            .decision(),
+        must(
+            decide_ndu_well_posedness_v1(missing, &producer, &evaluator, &verifier, 50),
+            "decision"
+        )
+        .decision(),
         NduWellPosednessDecisionV1::Unavailable
     );
 
@@ -163,9 +177,11 @@ fn missing_support_is_unavailable_and_failed_assumption_rejects() {
     failed.generator_monotonicity.satisfied = false;
     let (verifier, producer, evaluator) = signed_pair(&failed);
     assert_eq!(
-        decide_ndu_well_posedness_v1(failed, &producer, &evaluator, &verifier, 50)
-            .expect("decision")
-            .decision(),
+        must(
+            decide_ndu_well_posedness_v1(failed, &producer, &evaluator, &verifier, 50),
+            "decision"
+        )
+        .decision(),
         NduWellPosednessDecisionV1::Rejected
     );
 }
@@ -176,17 +192,21 @@ fn conditional_mean_threshold_and_expiry_fail_closed() {
     threshold.conditional_mean.standardized_absolute_mean_q32 = (2_i64 * (1_i64 << 32)) / 100;
     let (verifier, producer, evaluator) = signed_pair(&threshold);
     assert_eq!(
-        decide_ndu_well_posedness_v1(threshold, &producer, &evaluator, &verifier, 50)
-            .expect("decision")
-            .decision(),
+        must(
+            decide_ndu_well_posedness_v1(threshold, &producer, &evaluator, &verifier, 50),
+            "decision"
+        )
+        .decision(),
         NduWellPosednessDecisionV1::Rejected
     );
 
     let expired = evidence();
     let (verifier, producer, evaluator) = signed_pair(&expired);
     assert_eq!(
-        decide_ndu_well_posedness_v1(expired, &producer, &evaluator, &verifier, 90)
-            .expect_err("expired"),
+        match decide_ndu_well_posedness_v1(expired, &producer, &evaluator, &verifier, 90) {
+            Ok(value) => panic!("expired: {value:?}"),
+            Err(error) => error,
+        },
         NduWellPosednessError::Expired
     );
 }

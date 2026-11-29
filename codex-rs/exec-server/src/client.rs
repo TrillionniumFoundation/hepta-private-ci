@@ -2088,7 +2088,8 @@ mod tests {
                 cwd: None,
             },
             client_name: "stdio-test-client".to_string(),
-            initialize_timeout: Duration::from_secs(1),
+            // A cold PowerShell process can take longer than one second to start.
+            initialize_timeout: super::INITIALIZE_TIMEOUT,
             resume_session_id: None,
         })
         .await

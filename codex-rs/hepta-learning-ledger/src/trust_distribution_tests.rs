@@ -7,8 +7,24 @@ use crate::AuthenticatedPrincipalV1;
 use crate::LearningEvidenceRoleV1;
 use crate::TrustedLearningSignerV1;
 
+#[track_caller]
+fn must<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => panic!("unexpected error: {error:?}"),
+    }
+}
+
+#[track_caller]
+fn must_err<T: std::fmt::Debug, E>(result: Result<T, E>) -> E {
+    match result {
+        Ok(value) => panic!("unexpected success: {value:?}"),
+        Err(error) => error,
+    }
+}
+
 fn id(value: &str) -> StableId {
-    StableId::new(value.to_owned()).unwrap()
+    must(StableId::new(value.to_owned()))
 }
 
 fn digest(value: &str) -> Digest32 {
@@ -61,7 +77,7 @@ fn signed_distribution(
         expires_at: 90,
         signature: [0; 64],
     };
-    signed.signature = root_key.sign(&signed.signing_bytes().unwrap()).to_bytes();
+    signed.signature = root_key.sign(&must(signed.signing_bytes())).to_bytes();
     signed
 }
 
@@ -69,7 +85,7 @@ fn signed_distribution(
 fn trust_distribution_rotation_is_monotonic_and_content_addressed() {
     let root_key = SigningKey::from_bytes(&[99; 32]);
     let root = root(&root_key);
-    let first = activate_learning_trust(
+    let first = match activate_learning_trust(
         &root,
         signed_distribution(
             &root_key,
@@ -82,9 +98,11 @@ fn trust_distribution_rotation_is_monotonic_and_content_addressed() {
         ),
         None,
         50,
-    )
-    .unwrap();
-    let second = activate_learning_trust(
+    ) {
+        Ok(value) => value,
+        Err(error) => panic!("unexpected error: {error:?}"),
+    };
+    let second = match activate_learning_trust(
         &root,
         signed_distribution(
             &root_key,
@@ -97,8 +115,10 @@ fn trust_distribution_rotation_is_monotonic_and_content_addressed() {
         ),
         Some(&first),
         50,
-    )
-    .unwrap();
+    ) {
+        Ok(value) => value,
+        Err(error) => panic!("unexpected error: {error:?}"),
+    };
 
     assert_eq!(first.generation(), 1);
     assert_eq!(second.generation(), 2);
@@ -112,7 +132,7 @@ fn trust_distribution_rotation_is_monotonic_and_content_addressed() {
 fn trust_distribution_rejects_bad_signature_generation_skips_and_epoch_rollback() {
     let root_key = SigningKey::from_bytes(&[99; 32]);
     let root = root(&root_key);
-    let first = activate_learning_trust(
+    let first = match activate_learning_trust(
         &root,
         signed_distribution(
             &root_key,
@@ -125,8 +145,10 @@ fn trust_distribution_rejects_bad_signature_generation_skips_and_epoch_rollback(
         ),
         None,
         50,
-    )
-    .unwrap();
+    ) {
+        Ok(value) => value,
+        Err(error) => panic!("unexpected error: {error:?}"),
+    };
 
     let mut bad_signature = signed_distribution(
         &root_key,
@@ -139,12 +161,17 @@ fn trust_distribution_rejects_bad_signature_generation_skips_and_epoch_rollback(
     );
     bad_signature.signature[0] ^= 1;
     assert_eq!(
-        activate_learning_trust(&root, bad_signature, Some(&first), 50).unwrap_err(),
+        must_err(activate_learning_trust(
+            &root,
+            bad_signature,
+            Some(&first),
+            50
+        )),
         LearningTrustDistributionError::InvalidSignature
     );
 
     assert_eq!(
-        activate_learning_trust(
+        match activate_learning_trust(
             &root,
             signed_distribution(
                 &root_key,
@@ -157,12 +184,14 @@ fn trust_distribution_rejects_bad_signature_generation_skips_and_epoch_rollback(
             ),
             Some(&first),
             50,
-        )
-        .unwrap_err(),
+        ) {
+            Ok(value) => panic!("unexpected success: {value:?}"),
+            Err(error) => error,
+        },
         LearningTrustDistributionError::NonMonotonicRotation
     );
     assert_eq!(
-        activate_learning_trust(
+        match activate_learning_trust(
             &root,
             signed_distribution(
                 &root_key,
@@ -175,8 +204,10 @@ fn trust_distribution_rejects_bad_signature_generation_skips_and_epoch_rollback(
             ),
             Some(&first),
             50,
-        )
-        .unwrap_err(),
+        ) {
+            Ok(value) => panic!("unexpected success: {value:?}"),
+            Err(error) => error,
+        },
         LearningTrustDistributionError::NonMonotonicRotation
     );
 }
@@ -195,10 +226,10 @@ fn trust_distribution_rejects_retroactive_effective_time() {
         },
     );
     signed.issued_at = 15;
-    signed.signature = root_key.sign(&signed.signing_bytes().unwrap()).to_bytes();
+    signed.signature = root_key.sign(&must(signed.signing_bytes())).to_bytes();
 
     assert_eq!(
-        activate_learning_trust(&root, signed, None, 50).unwrap_err(),
+        must_err(activate_learning_trust(&root, signed, None, 50)),
         LearningTrustDistributionError::DistributionWindow
     );
 }
@@ -227,14 +258,19 @@ fn trust_distribution_rejects_root_substitution_and_revocation() {
         revoked_at: None,
     };
     assert_eq!(
-        activate_learning_trust(&other_root, signed.clone(), None, 50).unwrap_err(),
+        must_err(activate_learning_trust(
+            &other_root,
+            signed.clone(),
+            None,
+            50
+        )),
         LearningTrustDistributionError::RootMismatch
     );
 
     let mut revoked = root;
     revoked.revoked_at = Some(40);
     assert_eq!(
-        activate_learning_trust(&revoked, signed, None, 50).unwrap_err(),
+        must_err(activate_learning_trust(&revoked, signed, None, 50)),
         LearningTrustDistributionError::InvalidRoot
     );
 }

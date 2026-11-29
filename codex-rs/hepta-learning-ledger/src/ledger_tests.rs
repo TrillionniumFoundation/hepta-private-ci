@@ -416,12 +416,15 @@ fn explicit_unlearning_lineage_revokes_source_and_derived_credit() {
             120,
         ))),
     );
-    let source_event_digest = ledger
+    let source_event_digest = match ledger
         .records()
         .iter()
         .find(|record| record.event.record_id() == &id("record-auth-outcome-1"))
-        .expect("source record")
-        .event_digest;
+    {
+        Some(value) => value,
+        None => panic!("source record"),
+    }
+    .event_digest;
 
     let wrong = UnlearningLineageEventV1 {
         record_id: id("record-unlearning-wrong"),

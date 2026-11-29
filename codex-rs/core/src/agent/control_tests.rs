@@ -2194,7 +2194,8 @@ async fn spawn_agent_full_fork_legacy_compaction_rebuilds_child_instructions_onc
             Some("Parent developer instructions."),
         ),
     ] {
-        let harness = AgentControlHarness::new().await;
+        let model = start_mock_server().await;
+        let harness = AgentControlHarness::new_with_mock_model(&model).await;
         let mut parent_config = harness.config.clone();
         let _ = parent_config.features.enable(Feature::MultiAgentV2);
         parent_config.developer_instructions = parent_developer_instructions.map(str::to_string);
@@ -2329,14 +2330,16 @@ async fn spawn_agent_full_fork_legacy_compaction_rebuilds_child_instructions_onc
             .get_thread(child_thread_id)
             .await
             .expect("child thread should be registered");
-        while child_thread
-            .session
-            .reference_context_item()
-            .await
-            .is_none()
-        {
-            tokio::task::yield_now().await;
-        }
+        // The first turn sets its reference context before recording input.
+        wait_for_recorded_user_message(&child_thread, "child task").await;
+        assert!(
+            child_thread
+                .session
+                .reference_context_item()
+                .await
+                .is_some(),
+            "{case}: the child must have rebuilt its reference context"
+        );
         let history = child_thread.session.clone_history().await;
         let mut instruction_count = 0;
         let mut managed_instructions = Vec::new();
@@ -3750,7 +3753,9 @@ async fn resume_agent_from_paginated_rollout_loads_model_context() {
 
 #[tokio::test]
 async fn list_agent_subtree_thread_ids_includes_anonymous_and_closed_descendants() {
-    let harness = AgentControlHarness::new().await;
+    let server = start_mock_server().await;
+    let (home, config) = test_config().await;
+    let harness = AgentControlHarness::new_with_tree_model(home, config, &server).await;
     let (parent_thread_id, _parent_thread) = harness.start_thread().await;
     let worker_path = AgentPath::root().join("worker").expect("worker path");
     let reviewer_path = AgentPath::root().join("reviewer").expect("reviewer path");
@@ -3835,11 +3840,15 @@ async fn list_agent_subtree_thread_ids_includes_anonymous_and_closed_descendants
         .await
         .expect("reviewer spawn should succeed");
 
-    let _ = harness
-        .control
-        .shutdown_live_agent(no_path_grandchild_thread_id)
-        .await
-        .expect("no-path grandchild shutdown should succeed");
+    timeout(
+        Duration::from_secs(15),
+        harness
+            .control
+            .shutdown_live_agent(no_path_grandchild_thread_id),
+    )
+    .await
+    .expect("no-path grandchild shutdown should finish")
+    .expect("no-path grandchild shutdown should succeed");
 
     let mut worker_subtree_thread_ids = harness
         .manager

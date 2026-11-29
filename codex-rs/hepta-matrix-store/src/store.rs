@@ -464,7 +464,14 @@ impl MatrixDurableStore {
         &self,
         draft: &InboxDraft,
     ) -> Result<InboxDisposition, MatrixDurableError> {
-        let mut transaction = self.pool.begin().await.map_err(unavailable)?;
+        // Reserve the writer before reading the event identity and tombstones.
+        // A deferred transaction cannot upgrade a stale WAL snapshot when
+        // another writer is finishing a sync decision.
+        let mut transaction = self
+            .pool
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(unavailable)?;
         let disposition = self.ingest_inbox_tx(&mut transaction, draft).await?;
         transaction.commit().await.map_err(unavailable)?;
         Ok(disposition)

@@ -48,6 +48,7 @@ members = [
     "hepta-agent-protocol",
     "hepta-agentd",
     "hepta-automation",
+    "hepta-compiled-use",
     "hepta-contracts",
     "hepta-evidence",
     "hepta-authbus",
@@ -676,6 +677,8 @@ i18n-config = { path = "third_party/i18n-config-0.4.8" }
 secret-service = { path = "third_party/secret-service-6.0.0" }
 zbus-secret-service-keyring-store = { path = "third_party/zbus-secret-service-keyring-store-1.0.1" }
 age = { path = "third_party/age-0.11.5-i18n" }
+# RUSTSEC-2026-0620: keep the v4 API for legacy consumers without its AVX-512 backend.
+curve25519-dalek = { path = "third_party/curve25519-dalek-4.1.3" }
 rama-crypto = { path = "third_party/rama-crypto-0.3.0-time-backport" }
 pagable = { path = "third_party/pagable-0.4.2-postcard-std" }
 # Preserve Starlark API while resolving Matrix-compatible BLAKE3.

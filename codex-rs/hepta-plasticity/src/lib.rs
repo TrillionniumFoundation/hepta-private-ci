@@ -9,6 +9,7 @@
 #![forbid(unsafe_code)]
 
 mod cell_split;
+mod cell_split_candidate;
 pub mod coverage_v1;
 mod durable_registry;
 mod generator_v3;
@@ -42,6 +43,13 @@ pub use cell_split::build_cell_split_plan_v1;
 pub use cell_split::cell_split_generator_signing_payload_v1;
 pub use cell_split::plan_cell_split_v1;
 pub use cell_split::verify_cell_split_v1;
+pub use cell_split_candidate::CellSplitCandidateErrorV1;
+pub use cell_split_candidate::CellSplitCandidateRequestV1;
+pub use cell_split_candidate::CellSplitCandidateV1 as OfflineCellSplitCandidateV1;
+pub use cell_split_candidate::CellSplitEvidenceV1;
+pub use cell_split_candidate::CellSplitStateMappingV1;
+pub use cell_split_candidate::propose_cell_split_candidate_v1;
+pub use cell_split_candidate::verify_cell_split_candidate_v1;
 pub use durable_registry::DurableProposalAppendReceiptV1;
 pub use durable_registry::DurableProposalRegistry;
 pub use durable_registry::DurableProposalRegistryError;

@@ -155,6 +155,11 @@ impl DurableLedger {
         })
     }
 
+    #[cfg(all(test, feature = "qualification-ack-only-recovery"))]
+    pub(crate) fn bytes_for_test(&mut self) -> std::io::Result<Vec<u8>> {
+        self.file.bytes_for_test()
+    }
+
     /// Validate without changing memory, compare the exact predecessor, append
     /// and sync, then publish the core event. Equal canonical retries never append.
     /// An I/O uncertainty poisons this handle: recover and reconcile before retry.

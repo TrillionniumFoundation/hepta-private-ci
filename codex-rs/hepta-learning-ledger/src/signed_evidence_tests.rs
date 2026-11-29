@@ -3,8 +3,16 @@ use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 use pretty_assertions::assert_eq;
 
+#[track_caller]
+fn must<T, E: std::fmt::Debug>(result: Result<T, E>, context: &str) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => panic!("{context}: {error:?}"),
+    }
+}
+
 fn id(value: &str) -> StableId {
-    StableId::new(value.to_owned()).expect("valid test id")
+    must(StableId::new(value.to_owned()), "valid test id")
 }
 fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
@@ -83,7 +91,7 @@ fn sign(
 
 #[test]
 fn signed_evidence_binds_actual_bytes_and_credential_not_digest_claims() {
-    let verifier = LearningEvidenceVerifierV1::new(trust()).expect("host trust");
+    let verifier = must(LearningEvidenceVerifierV1::new(trust()), "host trust");
     let signed = sign(
         &verifier,
         "evaluator",
@@ -91,14 +99,15 @@ fn signed_evidence_binds_actual_bytes_and_credential_not_digest_claims() {
         2,
         b"observed metrics",
     );
-    let admitted = verifier
-        .verify(
+    let admitted = must(
+        verifier.verify(
             LearningEvidenceRoleV1::Evaluator,
             &signed,
             b"observed metrics",
             50,
-        )
-        .expect("authentic evidence");
+        ),
+        "authentic evidence",
+    );
     assert_eq!(admitted.principal(), &trust().signers[1].principal);
     assert_eq!(
         verifier.verify(
@@ -140,7 +149,7 @@ fn signed_evidence_binds_actual_bytes_and_credential_not_digest_claims() {
 
 #[test]
 fn trust_epoch_revocation_scope_and_expiry_fail_closed() {
-    let verifier = LearningEvidenceVerifierV1::new(trust()).expect("host trust");
+    let verifier = must(LearningEvidenceVerifierV1::new(trust()), "host trust");
     let signed = sign(
         &verifier,
         "evaluator",
@@ -153,14 +162,17 @@ fn trust_epoch_revocation_scope_and_expiry_fail_closed() {
     for signer in &mut new_trust.signers {
         signer.principal.authority_epoch = 8;
     }
-    let rotated = LearningEvidenceVerifierV1::new(new_trust).expect("rotated trust");
+    let rotated = must(LearningEvidenceVerifierV1::new(new_trust), "rotated trust");
     assert_eq!(
         rotated.verify(LearningEvidenceRoleV1::Evaluator, &signed, b"metrics", 50),
         Err(SignedEvidenceError::ContextMismatch)
     );
     let mut revoked_trust = trust();
     revoked_trust.signers[1].revoked_at = Some(40);
-    let revoked = LearningEvidenceVerifierV1::new(revoked_trust).expect("revoked trust");
+    let revoked = must(
+        LearningEvidenceVerifierV1::new(revoked_trust),
+        "revoked trust",
+    );
     let resigned = sign(
         &revoked,
         "evaluator",
@@ -172,11 +184,12 @@ fn trust_epoch_revocation_scope_and_expiry_fail_closed() {
         revoked.verify(LearningEvidenceRoleV1::Evaluator, &resigned, b"metrics", 50),
         Err(SignedEvidenceError::Revoked)
     );
-    let observer_before_revocation = revoked
-        .verify(LearningEvidenceRoleV1::Evaluator, &resigned, b"metrics", 30)
-        .expect("not yet revoked");
-    let generator_before_revocation = revoked
-        .verify(
+    let observer_before_revocation = must(
+        revoked.verify(LearningEvidenceRoleV1::Evaluator, &resigned, b"metrics", 30),
+        "not yet revoked",
+    );
+    let generator_before_revocation = must(
+        revoked.verify(
             LearningEvidenceRoleV1::Generator,
             &sign(
                 &revoked,
@@ -187,8 +200,9 @@ fn trust_epoch_revocation_scope_and_expiry_fail_closed() {
             ),
             b"plan",
             30,
-        )
-        .expect("generator");
+        ),
+        "generator",
+    );
     assert_eq!(
         verify_signed_role_separation(
             &generator_before_revocation,
@@ -230,9 +244,9 @@ fn trust_epoch_revocation_scope_and_expiry_fail_closed() {
 fn distinct_keys_do_not_make_one_controller_independent() {
     let mut shared = trust();
     shared.signers[1].controller_id = shared.signers[0].controller_id.clone();
-    let verifier = LearningEvidenceVerifierV1::new(shared).expect("host trust");
-    let generator = verifier
-        .verify(
+    let verifier = must(LearningEvidenceVerifierV1::new(shared), "host trust");
+    let generator = must(
+        verifier.verify(
             LearningEvidenceRoleV1::Generator,
             &sign(
                 &verifier,
@@ -243,10 +257,11 @@ fn distinct_keys_do_not_make_one_controller_independent() {
             ),
             b"plan",
             50,
-        )
-        .expect("generator");
-    let evaluator = verifier
-        .verify(
+        ),
+        "generator",
+    );
+    let evaluator = must(
+        verifier.verify(
             LearningEvidenceRoleV1::Evaluator,
             &sign(
                 &verifier,
@@ -257,15 +272,19 @@ fn distinct_keys_do_not_make_one_controller_independent() {
             ),
             b"metrics",
             50,
-        )
-        .expect("evaluator");
+        ),
+        "evaluator",
+    );
     assert_eq!(
         verify_signed_role_separation(&generator, &evaluator, 50),
         Err(SignedEvidenceError::ControllerCollision)
     );
-    let verifier = LearningEvidenceVerifierV1::new(trust()).expect("independent trust");
-    let generator = verifier
-        .verify(
+    let verifier = must(
+        LearningEvidenceVerifierV1::new(trust()),
+        "independent trust",
+    );
+    let generator = must(
+        verifier.verify(
             LearningEvidenceRoleV1::Generator,
             &sign(
                 &verifier,
@@ -276,10 +295,11 @@ fn distinct_keys_do_not_make_one_controller_independent() {
             ),
             b"plan",
             50,
-        )
-        .expect("generator");
-    let evaluator = verifier
-        .verify(
+        ),
+        "generator",
+    );
+    let evaluator = must(
+        verifier.verify(
             LearningEvidenceRoleV1::Evaluator,
             &sign(
                 &verifier,
@@ -290,8 +310,9 @@ fn distinct_keys_do_not_make_one_controller_independent() {
             ),
             b"metrics",
             50,
-        )
-        .expect("evaluator");
+        ),
+        "evaluator",
+    );
     assert_eq!(
         verify_signed_role_separation(&generator, &evaluator, 50),
         Ok(())
@@ -307,9 +328,9 @@ fn observer_and_evaluator_require_pairwise_independence() {
         3,
         LearningEvidenceRoleV1::Observer,
     ));
-    let verifier = LearningEvidenceVerifierV1::new(independent).expect("host trust");
-    let observer = verifier
-        .verify(
+    let verifier = must(LearningEvidenceVerifierV1::new(independent), "host trust");
+    let observer = must(
+        verifier.verify(
             LearningEvidenceRoleV1::Observer,
             &sign(
                 &verifier,
@@ -320,10 +341,11 @@ fn observer_and_evaluator_require_pairwise_independence() {
             ),
             b"frontier",
             50,
-        )
-        .expect("observer");
-    let evaluator = verifier
-        .verify(
+        ),
+        "observer",
+    );
+    let evaluator = must(
+        verifier.verify(
             LearningEvidenceRoleV1::Evaluator,
             &sign(
                 &verifier,
@@ -334,8 +356,9 @@ fn observer_and_evaluator_require_pairwise_independence() {
             ),
             b"metrics",
             50,
-        )
-        .expect("evaluator");
+        ),
+        "evaluator",
+    );
     assert_eq!(
         verify_signed_independent_roles_v1(&observer, &evaluator, 50),
         Ok(())
@@ -348,9 +371,12 @@ fn observer_and_evaluator_require_pairwise_independence() {
         3,
         LearningEvidenceRoleV1::Observer,
     ));
-    let verifier = LearningEvidenceVerifierV1::new(shared).expect("shared controller trust");
-    let observer = verifier
-        .verify(
+    let verifier = must(
+        LearningEvidenceVerifierV1::new(shared),
+        "shared controller trust",
+    );
+    let observer = must(
+        verifier.verify(
             LearningEvidenceRoleV1::Observer,
             &sign(
                 &verifier,
@@ -361,10 +387,11 @@ fn observer_and_evaluator_require_pairwise_independence() {
             ),
             b"frontier",
             50,
-        )
-        .expect("observer");
-    let evaluator = verifier
-        .verify(
+        ),
+        "observer",
+    );
+    let evaluator = must(
+        verifier.verify(
             LearningEvidenceRoleV1::Evaluator,
             &sign(
                 &verifier,
@@ -375,8 +402,9 @@ fn observer_and_evaluator_require_pairwise_independence() {
             ),
             b"metrics",
             50,
-        )
-        .expect("evaluator");
+        ),
+        "evaluator",
+    );
     assert_eq!(
         verify_signed_independent_roles_v1(&observer, &evaluator, 50),
         Err(SignedEvidenceError::ControllerCollision)

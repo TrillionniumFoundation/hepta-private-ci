@@ -3500,6 +3500,7 @@ dependencies = [
  "codex-hepta-supervisor",
  "codex-hepta-types",
  "codex-model-provider",
+ "codex-otel",
  "codex-protocol",
  "codex-state",
  "codex-uds",
@@ -3520,6 +3521,7 @@ dependencies = [
  "thiserror 2.0.21",
  "tokio",
  "tokio-util",
+ "tracing",
  "winapi-util",
  "wiremock",
 ]
@@ -3614,8 +3616,12 @@ dependencies = [
  "codex-hepta-prompt-extension",
  "codex-hepta-types",
  "codex-hepta-wire",
+ "codex-protocol",
+ "futures",
  "serde",
  "serde_json",
+ "tokio",
+ "tokio-tungstenite",
 ]
 
 [[package]]
@@ -3649,6 +3655,13 @@ name = "codex-hepta-compact-engine"
 version = "0.0.0"
 dependencies = [
  "codex-hepta-cognitive-types",
+ "codex-hepta-types",
+]
+
+[[package]]
+name = "codex-hepta-compiled-use"
+version = "0.0.0"
+dependencies = [
  "codex-hepta-types",
 ]
 
@@ -3764,6 +3777,7 @@ dependencies = [
  "codex-hepta-codex-adapter",
  "codex-hepta-contracts",
  "codex-hepta-infer-core",
+ "codex-hepta-neuron",
  "codex-hepta-types",
  "codex-utils-absolute-path",
  "codex-utils-cargo-bin",
@@ -3851,8 +3865,11 @@ dependencies = [
  "codex-hepta-intuition",
  "codex-hepta-memory-retrieval",
  "codex-hepta-types",
+ "codex-utils-path",
  "ed25519-dalek 2.2.0",
  "pretty_assertions",
+ "rustix 1.1.6",
+ "same-file",
  "serde",
  "serde_json",
 ]
@@ -6405,8 +6422,6 @@ dependencies = [
 [[package]]
 name = "curve25519-dalek"
 version = "4.1.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "97fb8b7c4503de7d6ae7b42ab72a5a59857b4c937ec27a3d4539dba95b5ab2be"
 dependencies = [
  "cfg-if",
  "cpufeatures 0.2.17",
@@ -6420,9 +6435,9 @@ dependencies = [
 
 [[package]]
 name = "curve25519-dalek"
-version = "5.0.0"
+version = "5.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b5eed333089e2e1c1ac8c6c0398e5e2497b4c9926ca6d0365ed1e099afa5bc23"
+checksum = "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
 dependencies = [
  "cfg-if",
  "cpufeatures 0.3.0",
@@ -7166,7 +7181,7 @@ version = "3.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6ebaa1a2bf1290ab3bfe5a7b771d050ebffab2711c19a81691c683a5144a25de"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "ed25519 3.0.0",
  "rand_core 0.10.1",
  "serde",
@@ -16088,7 +16103,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.3",
+ "getrandom 0.3.4",
  "once_cell",
  "rustix 1.1.6",
  "windows-sys 0.61.2",
@@ -17435,7 +17450,7 @@ dependencies = [
  "cbc",
  "chacha20poly1305 0.11.0",
  "cipher 0.5.2",
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "ed25519-dalek 3.0.0",
  "getrandom 0.4.3",
  "hkdf 0.13.0",
@@ -18534,7 +18549,7 @@ version = "3.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e7e8131a03190127fb2263afc72b322ecadae46b6ff8c6f399ff5d02f5559af6"
 dependencies = [
- "curve25519-dalek 5.0.0",
+ "curve25519-dalek 5.1.0",
  "rand_core 0.10.1",
  "serde",
  "zeroize",

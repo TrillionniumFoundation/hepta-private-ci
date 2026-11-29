@@ -265,7 +265,7 @@ impl ExecServerHarness {
         Ok(())
     }
 
-    async fn next_event_with_timeout(
+    pub(crate) async fn next_event_with_timeout(
         &mut self,
         timeout_duration: Duration,
     ) -> anyhow::Result<JSONRPCMessage> {

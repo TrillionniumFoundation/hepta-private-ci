@@ -15,6 +15,7 @@ use std::time::Duration;
 
 use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::FinalUseBinding;
+use codex_hepta_contracts::FinalUseError;
 use codex_hepta_contracts::FinalUseRevocations;
 use codex_hepta_contracts::SignedFinalUseGrant;
 use codex_hepta_contracts::VerifiedUseToken;
@@ -30,6 +31,20 @@ use tokio::time::timeout;
 
 use crate::native_app_server::TurnStartAuthorityFuture;
 use crate::native_app_server::TurnStartAuthorizer;
+use crate::neuron_microbatch::NeuronMicrobatchPlanV1;
+
+/// Use this host's existing final-use claim boundary with the batch's exact
+/// binding; no token can escape the effect fence or authorize another operation.
+pub(crate) fn with_authorized_neuron_batch<T>(
+    authority: &FinalUseAuthority,
+    signed: &SignedFinalUseGrant,
+    plan: &NeuronMicrobatchPlanV1,
+    run: impl FnOnce() -> T,
+) -> std::result::Result<T, FinalUseError> {
+    let binding = plan.final_use_binding();
+    let token = authority.claim(signed, &binding)?;
+    authority.with_verified_effect(token, &binding, run)
+}
 
 const AUTHORITY_PORT_SCHEMA_VERSION: u32 = 1;
 const AUTHORITY_PORT_OPERATION: &str = "runtime.codex.turn_start";

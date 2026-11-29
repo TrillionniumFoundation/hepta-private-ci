@@ -220,3 +220,90 @@ async fn occupied_relocation_rolls_back_all_history_rebinding() {
     assert_eq!(before, after);
     pool.close().await;
 }
+
+#[tokio::test]
+async fn circuit_v20_owner_reopens_without_rewriting_either_checksum() {
+    let (pool, _history_home) = historical_pool(false).await;
+    let mut connection = pool.acquire().await.expect("legacy connection");
+    for migration in MIGRATOR
+        .iter()
+        .filter(|migration| (6..=19).contains(&migration.version))
+    {
+        connection
+            .apply("_sqlx_migrations", migration)
+            .await
+            .expect("common legacy migration");
+    }
+    let mut circuit = MIGRATOR
+        .iter()
+        .find(|migration| migration.version == 21)
+        .expect("exact Circuit V2 migration")
+        .clone();
+    circuit.version = 20;
+    connection
+        .apply("_sqlx_migrations", &circuit)
+        .await
+        .expect("original Circuit V2 v20");
+    let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("owner ID");
+    sqlx::query(
+        "INSERT INTO circuit_v2_definitions VALUES (?, 'retained', 1, 'digest', '{}', NULL, 0)",
+    )
+    .bind(owner.as_str())
+    .execute(&mut *connection)
+    .await
+    .expect("legacy owner record");
+    drop(connection);
+
+    let root = tempfile::tempdir().expect("isolated destination root");
+    let destination = root.path().canonicalize().expect("canonical path");
+    sqlx::query("VACUUM INTO ?")
+        .bind(
+            destination
+                .join(AUTOMATION_DB_FILENAME)
+                .to_str()
+                .expect("path"),
+        )
+        .execute(&pool)
+        .await
+        .expect("durable legacy snapshot");
+    pool.close().await;
+
+    let provider = MIGRATOR
+        .iter()
+        .find(|migration| migration.version == 20)
+        .expect("canonical provider identity migration");
+    for _ in 0..2 {
+        let store = AutomationStore::open_root(destination.clone(), owner.clone())
+            .await
+            .expect("public owner reopen");
+        let adopted: Vec<(i64, Vec<u8>)> = sqlx::query_as(
+            "SELECT version, checksum FROM _sqlx_migrations WHERE version IN (20, 21) ORDER BY version",
+        )
+        .fetch_all(&store.pool)
+        .await
+        .expect("both exact migration identities");
+        assert_eq!(
+            adopted,
+            [
+                (20, provider.checksum.to_vec()),
+                (21, circuit.checksum.to_vec())
+            ]
+        );
+        let stored: String = sqlx::query_scalar(
+            "SELECT definition_json FROM circuit_v2_definitions WHERE owner_agent_id = ? AND circuit_id = 'retained'",
+        )
+        .bind(owner.as_str())
+        .fetch_one(&store.pool)
+        .await
+        .expect("original Circuit V2 row");
+        assert_eq!(stored, "{}");
+        let provider_columns: i64 = sqlx::query_scalar(
+            "SELECT count(*) FROM pragma_table_info('taskflow_effect_dispatch_attempts') WHERE name = 'provider_effect_key'",
+        )
+        .fetch_one(&store.pool)
+        .await
+        .expect("canonical provider identity column");
+        assert_eq!(provider_columns, 1);
+        store.close().await;
+    }
+}

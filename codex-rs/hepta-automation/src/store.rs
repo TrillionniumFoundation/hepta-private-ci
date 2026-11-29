@@ -1222,6 +1222,9 @@ async fn verify_store(pool: &SqlitePool, owner_agent_id: &AgentId) -> Result<(),
     verify_taskflow_store(pool, owner_agent_id)
         .await
         .map_err(map_taskflow_verify_error)?;
+    crate::circuit_v2::verify_circuit_v2_store(pool, owner_agent_id)
+        .await
+        .map_err(map_taskflow_verify_error)?;
     Ok(())
 }
 
@@ -1407,6 +1410,9 @@ async fn reconcile_legacy_migration_ids(pool: &SqlitePool) -> Result<(), Automat
         let relocated = match version {
             4 => 17,
             5 => 18,
+            // Only the exact earlier Circuit V2 checksum can occupy this slot.
+            // The canonical provider identity migration still runs at version 20.
+            20 => 21,
             _ => return Err(AutomationError::Corrupt),
         };
         if !MIGRATOR.iter().any(|migration| {

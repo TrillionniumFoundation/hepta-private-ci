@@ -10,6 +10,14 @@ use codex_hepta_learning_ledger::TrustedLearningSignerV1;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 
+#[track_caller]
+fn must<T, E: std::fmt::Debug>(result: Result<T, E>, context: &str) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => panic!("{context}: {error:?}"),
+    }
+}
+
 struct Fixture {
     bundle: IndependentEvaluationBundleV1,
     roles: Vec<MetricRoleContractV2>,
@@ -27,10 +35,11 @@ impl Fixture {
                 minimum_improvement: FixedQ32::ZERO,
             },
         }];
-        bundle.frozen_plan = freeze_cross_fold_plan_v2(plan(), roles.clone()).expect("freeze");
-        bundle.holdout_use = FinalHoldoutRegistry::new()
-            .consume(&bundle.frozen_plan)
-            .expect("holdout");
+        bundle.frozen_plan = must(freeze_cross_fold_plan_v2(plan(), roles.clone()), "freeze");
+        bundle.holdout_use = must(
+            FinalHoldoutRegistry::new().consume(&bundle.frozen_plan),
+            "holdout",
+        );
         bundle.future_window_ids = vec![id("w-1"), id("w-2")];
         let keys = [
             SigningKey::from_bytes(&[11; 32]),
@@ -64,13 +73,15 @@ impl Fixture {
         }
         bundle.generator = principals[0].clone();
         bundle.evaluator = principals[1].clone();
-        let verifier = LearningEvidenceVerifierV1::new(LearningEvidenceTrustV1 {
+        let verifier = match LearningEvidenceVerifierV1::new(LearningEvidenceTrustV1 {
             scope_digest: digest("shared-scope"),
             objective_digest: bundle.objective_digest,
             authority_epoch: 4,
             signers,
-        })
-        .expect("trusted fixture keys");
+        }) {
+            Ok(value) => value,
+            Err(error) => panic!("trusted fixture keys: {error:?}"),
+        };
         let timing = LongitudinalTimeEvidenceV1 {
             frozen_unix_micros: 10,
             windows: vec![
@@ -138,12 +149,15 @@ impl Fixture {
         evidence
     }
     fn attest(&mut self) -> SignedEvaluationEvidenceV1 {
-        let observed = future_window_signing_payload_v1(&self.bundle, &self.timing, 10)
-            .expect("observer bytes");
+        let observed = must(
+            future_window_signing_payload_v1(&self.bundle, &self.timing, 10),
+            "observer bytes",
+        );
         self.timing.observer = self.sign(2, LearningEvidenceRoleV1::Observer, &observed, 45);
-        let evaluated =
-            longitudinal_evaluation_signing_payload_v3(&self.bundle, &self.roles, &self.timing, 10)
-                .expect("evaluator bytes");
+        let evaluated = must(
+            longitudinal_evaluation_signing_payload_v3(&self.bundle, &self.roles, &self.timing, 10),
+            "evaluator bytes",
+        );
         SignedEvaluationEvidenceV1 {
             generator_plan: self.sign(
                 0,
@@ -174,9 +188,7 @@ impl Fixture {
 fn signed_observed_windows_pass_only_with_full_statistical_bundle() {
     let mut fixture = Fixture::new();
     let evidence = fixture.attest();
-    let result = fixture
-        .decide(&evidence)
-        .expect("valid virtual-clock evidence");
+    let result = must(fixture.decide(&evidence), "valid virtual-clock evidence");
     assert_eq!(
         result.decision.disposition,
         IndependentEvaluationDispositionV1::EligibleForIndependentSelection
@@ -185,9 +197,7 @@ fn signed_observed_windows_pass_only_with_full_statistical_bundle() {
     fixture.bundle.retention_receipt_digests.clear();
     let evidence = fixture.attest();
     assert_eq!(
-        fixture
-            .decide(&evidence)
-            .expect("insufficient")
+        must(fixture.decide(&evidence), "insufficient")
             .decision
             .disposition,
         IndependentEvaluationDispositionV1::InsufficientEvidence
@@ -257,7 +267,7 @@ fn evaluator_and_observer_cannot_share_identity_key_credential_or_controller() {
     let mut fixture = Fixture::new();
     fixture.principals[2] = fixture.principals[1].clone();
     fixture.keys[2] = SigningKey::from_bytes(&[22; 32]);
-    fixture.verifier = LearningEvidenceVerifierV1::new(LearningEvidenceTrustV1 {
+    fixture.verifier = match LearningEvidenceVerifierV1::new(LearningEvidenceTrustV1 {
         scope_digest: digest("shared-scope"),
         objective_digest: fixture.bundle.objective_digest,
         authority_epoch: 4,
@@ -280,8 +290,10 @@ fn evaluator_and_observer_cannot_share_identity_key_credential_or_controller() {
                 revoked_at: None,
             },
         ],
-    })
-    .expect("trusted collision fixture");
+    }) {
+        Ok(value) => value,
+        Err(error) => panic!("trusted collision fixture: {error:?}"),
+    };
     let evidence = fixture.attest();
     assert!(fixture.decide(&evidence).is_err());
 }

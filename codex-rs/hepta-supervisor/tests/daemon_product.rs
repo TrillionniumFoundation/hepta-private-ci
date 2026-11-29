@@ -1,5 +1,6 @@
 #![cfg(unix)]
 
+use std::io::ErrorKind;
 use std::io::Read;
 use std::io::Write;
 use std::os::unix::fs::PermissionsExt;
@@ -125,7 +126,7 @@ fn send_bounded_frame(path: &std::path::Path, frame: &[u8]) -> Result<serde_json
     let mut stream = std::os::unix::net::UnixStream::connect(path)?;
     stream.set_read_timeout(Some(Duration::from_secs(3)))?;
     stream.write_all(frame)?;
-    stream.shutdown(std::net::Shutdown::Write)?;
+    finish_request(&stream)?;
     let mut response = Vec::new();
     stream.read_to_end(&mut response)?;
     ensure!(
@@ -150,8 +151,17 @@ fn send_oversized_frame(path: &std::path::Path) -> Result<()> {
     let mut stream = std::os::unix::net::UnixStream::connect(path)?;
     stream.set_write_timeout(Some(Duration::from_secs(3)))?;
     stream.write_all(&vec![b'x'; 65_537])?;
-    stream.shutdown(std::net::Shutdown::Write)?;
+    finish_request(&stream)?;
     Ok(())
+}
+
+fn finish_request(stream: &std::os::unix::net::UnixStream) -> std::io::Result<()> {
+    // The daemon may already have rejected the complete frame and closed its
+    // end. Darwin can report that close during this optional half-shutdown.
+    match stream.shutdown(std::net::Shutdown::Write) {
+        Err(error) if error.kind() == ErrorKind::NotConnected => Ok(()),
+        result => result,
+    }
 }
 
 async fn wait_for_daemon(registry: &FleetRegistry) -> Result<SupervisordClient> {

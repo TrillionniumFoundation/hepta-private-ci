@@ -26,8 +26,16 @@ use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 
+#[track_caller]
+fn must<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => panic!("unexpected error: {error:?}"),
+    }
+}
+
 fn id(value: &str) -> StableId {
-    StableId::new(value.to_owned()).unwrap()
+    must(StableId::new(value.to_owned()))
 }
 
 fn digest(value: &str) -> Digest32 {
@@ -117,7 +125,7 @@ fn signed_qualification_e2e_binds_plan_holdout_roles_and_trust() {
             minimum_improvement: FixedQ32::from_raw(5),
         },
     }];
-    let frozen_plan = freeze_cross_fold_plan_v2(
+    let frozen_plan = match freeze_cross_fold_plan_v2(
         CrossFoldPlanV1 {
             plan_id: id("qualification-plan"),
             claim_scope: EvaluationClaimScopeV1::Qualification,
@@ -138,9 +146,11 @@ fn signed_qualification_e2e_binds_plan_holdout_roles_and_trust() {
             final_holdout_digest: digest("final-holdout"),
         },
         roles.clone(),
-    )
-    .unwrap();
-    let holdout_use = FinalHoldoutRegistry::new().consume(&frozen_plan).unwrap();
+    ) {
+        Ok(value) => value,
+        Err(error) => panic!("unexpected error: {error:?}"),
+    };
+    let holdout_use = must(FinalHoldoutRegistry::new().consume(&frozen_plan));
 
     let bundle = IndependentEvaluationBundleV1 {
         evaluation_id: id("evaluation"),
@@ -179,7 +189,7 @@ fn signed_qualification_e2e_binds_plan_holdout_roles_and_trust() {
         }],
     };
 
-    let verifier = LearningEvidenceVerifierV1::new(LearningEvidenceTrustV1 {
+    let verifier = match LearningEvidenceVerifierV1::new(LearningEvidenceTrustV1 {
         scope_digest,
         objective_digest,
         authority_epoch: 9,
@@ -199,10 +209,12 @@ fn signed_qualification_e2e_binds_plan_holdout_roles_and_trust() {
                 revoked_at: None,
             },
         ],
-    })
-    .unwrap();
+    }) {
+        Ok(value) => value,
+        Err(error) => panic!("unexpected error: {error:?}"),
+    };
 
-    let payload = evaluation_signing_payload_v2(&bundle, &roles).unwrap();
+    let payload = must(evaluation_signing_payload_v2(&bundle, &roles));
     let evidence = SignedEvaluationEvidenceV1 {
         generator_plan: sign(
             &verifier,
@@ -222,9 +234,13 @@ fn signed_qualification_e2e_binds_plan_holdout_roles_and_trust() {
         ),
     };
 
-    let decision =
-        decide_with_signed_evidence_v2(bundle.clone(), roles.clone(), &evidence, &verifier, 50)
-            .unwrap();
+    let decision = must(decide_with_signed_evidence_v2(
+        bundle.clone(),
+        roles.clone(),
+        &evidence,
+        &verifier,
+        50,
+    ));
     assert_eq!(
         decision.decision.disposition,
         IndependentEvaluationDispositionV1::EligibleForIndependentSelection
