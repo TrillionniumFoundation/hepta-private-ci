@@ -1,0 +1,45 @@
+name: WSP owned CPU process controls
+
+on:
+  pull_request:
+    paths:
+      - qualification/wsp_renewal_owned_cpu_20261129/**
+      - .github/workflows/wsp-renewal-owned-cpu.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wsp-owned-cpu-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  owned-process-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Authenticate and run eight bounded process controls
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          python3 -B - <<'PY'
+          import ast,hashlib,json
+          from pathlib import Path
+          root=Path("qualification/wsp_renewal_owned_cpu_20261129")
+          protocol=json.loads((root/"PROCESS_PROTOCOL.json").read_bytes())
+          for name,key in (("owned_process.py","owned_process"),("test_owned_process.py","tests")):
+              raw=(root/name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==protocol["source_sha256"][key]
+              ast.parse(raw,filename=name)
+          PY
+          python3 -B -m unittest discover -s qualification/wsp_renewal_owned_cpu_20261129 -p 'test_owned_process.py' -v
+          git diff --check
+          git diff --exit-code

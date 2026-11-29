@@ -1,0 +1,27 @@
+{
+  "schema": "hepta-fixed-b-owned-process-controls-v1",
+  "status": "SOURCE_AND_PROCESS_CONTROLS_ONLY_NO_SCIENTIFIC_EXECUTION",
+  "scope": "Single trusted Linux owner, one new process group, fixed-B scientific entry to be separately authenticated and frozen.",
+  "limits": {
+    "job_cpu_seconds": 480,
+    "job_wall_seconds": 540,
+    "outer_wall_seconds": 600,
+    "parent_cpu_seconds": 120,
+    "parent_cpu_hard_seconds": 125,
+    "parent_wall_seconds": 135,
+    "file_bytes": 33554432,
+    "address_space_bytes": 2147483648
+  },
+  "source_sha256": {
+    "owned_process": "2f496320cb8d23aee049f63d0d25e56583e43a1f840c8a953c8c01f9dd9bf031",
+    "tests": "5ae849e205df4755767e113bedba09a3f683e1ad536245d3f3a970954748f2e9"
+  },
+  "controls": 8,
+  "actual_models": 0,
+  "actual_graphs": 0,
+  "actual_gradients": 0,
+  "process_scope": "The owner is a child subreaper. It holds the unreaped leader PID until every other descendant is reaped. All authenticated descendants must retain the group. It never sends group signals after leader reap. Linux APIs and bounded cooperative filesystem operations are premises; this is not a hostile-process sandbox.",
+  "failure": "No retry. A successful leader leaving an orphan is FAILED after cleanup. Unknown cleanup never yields success or continuation.",
+  "budget_scope": "480 CPU is cumulative scientific self plus waited descendants, checked by the scientific driver; per-process hard CPU limits do not independently enforce an aggregate cgroup budget. This owner enforces its run wall deadline and drains children before the outer 600-second envelope. Kernel-uninterruptible I/O or owner crash is UNKNOWN, not a proof of cleanup.",
+  "candidate_scope": "No new candidate, parent, source change, world, entropy or optimization by this component."
+}
