@@ -851,7 +851,16 @@ fn legacy_capture_cancellation_terminates_descendants_without_timeout() {
 
     assert!(
         started_at.elapsed() < Duration::from_secs(10),
-        "cancellation should end capture before the timeout"
+        "cancellation should end capture before the timeout: elapsed={:?}, timed_out={}, exit_code={}, stdout={:?}, stderr={:?}, ready={:?}, descendant_stdout={:?}, descendant_stderr={:?}\n{}",
+        started_at.elapsed(),
+        result.timed_out,
+        result.exit_code,
+        String::from_utf8_lossy(&result.stdout),
+        String::from_utf8_lossy(&result.stderr),
+        fs::read_to_string(codex_home.path().join("descendant-started")),
+        fs::read_to_string(codex_home.path().join("descendant.stdout")),
+        fs::read_to_string(codex_home.path().join("descendant.stderr")),
+        sandbox_log(codex_home.path())
     );
     assert!(
         !result.timed_out,
