@@ -23,7 +23,7 @@ jobs:
           python-version: "3.11"
       - name: Install fixed numerical dependency for synthetic data controls
         run: python -m pip install --disable-pip-version-check numpy==2.3.5
-      - name: Authenticate sources and run fifty-nine synthetic and owned-process controls
+      - name: Authenticate sources and run sixty-two synthetic and owned-process controls
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
@@ -100,6 +100,15 @@ jobs:
           assert len(members)==len({row["path"] for row in members})==178
           assert sum(row["bytes"] for row in members)==50696681
           assert all(row["bytes"]<=32<<20 for row in members)
+          driver=json.loads((root/"DRIVER_PROTOCOL.json").read_text())
+          assert driver["status"]=="DRAFT_DRIVER_CONTROLS_ONLY_NOT_EXECUTABLE"
+          for spec in driver["local_sources"].values():
+              raw=(root/spec["path"]).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==spec["sha256"]
+              if spec["path"].endswith(".py"):ast.parse(raw,filename=spec["path"])
+          assert hashlib.sha256((root/"test_run_cell.py").read_bytes()).hexdigest()==driver["test_source_sha256"]
+          for spec in driver["research_dependencies"].values():
+              assert hashlib.sha256((root.parent/spec["path"]).read_bytes()).hexdigest()==spec["sha256"]
           helpers=Path(os.environ["CELL_HELPERS"]);helpers.mkdir()
           for name,digest in validation["original_helpers"].items():
               url="https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/"+validation["original_helpers_commit"]+"/tools/hcsn/wsp_20261122_next/"+name
