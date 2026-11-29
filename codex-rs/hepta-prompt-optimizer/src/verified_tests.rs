@@ -223,6 +223,63 @@ fn verified_enumeration_recomputes_every_binding_and_digest() {
 }
 
 #[test]
+fn rejects_changed_realization_binding() {
+    let mut value = enumerated();
+    value.candidates[0].realization.token_cost += 1;
+    assert_eq!(
+        verify_enumerated_prompt_candidates_v2(value),
+        Err(VerifiedPromptErrorV2::IdentityMismatch(
+            "candidate realization binding"
+        ))
+    );
+}
+
+#[test]
+fn rejects_noncanonical_candidate_order() {
+    let mut value = enumerated();
+    value.candidates.swap(0, 1);
+    assert_eq!(
+        verify_enumerated_prompt_candidates_v2(value),
+        Err(VerifiedPromptErrorV2::NonCanonicalOrder(
+            "candidate factor order"
+        ))
+    );
+}
+
+#[test]
+fn rejects_changed_pricing_utility() {
+    let mut value = priced();
+    value.rows[0].pricing.expected_utility_q32 = FixedQ32::from_raw(9_999);
+    value.rows[0].net_utility_q32 = FixedQ32::from_raw(9_999);
+    assert_eq!(
+        validate_priced(&value),
+        Err(VerifiedPromptErrorV2::DigestMismatch("pricing receipt"))
+    );
+}
+
+#[test]
+fn rejects_changed_portfolio_utility() {
+    let (mut value, context) = selected("portfolio:test");
+    value.receipt.expected_utility_q32 = FixedQ32::from_raw(9_999);
+    assert_eq!(
+        verify_selected_prompt_portfolio_v2(value, context),
+        Err(VerifiedPromptErrorV2::DigestMismatch("portfolio receipt"))
+    );
+}
+
+#[test]
+fn rejects_portfolio_state_drift() {
+    let (value, mut context) = selected("portfolio:test");
+    context.state_digest = digest("different-state");
+    assert_eq!(
+        verify_selected_prompt_portfolio_v2(value, context),
+        Err(VerifiedPromptErrorV2::IdentityMismatch(
+            "portfolio verification context"
+        ))
+    );
+}
+
+#[test]
 fn valid_solver_disclosure_is_admitted() {
     let (value, context) = selected("portfolio:test");
     let verified = verify_selected_prompt_portfolio_v2(value, context)
