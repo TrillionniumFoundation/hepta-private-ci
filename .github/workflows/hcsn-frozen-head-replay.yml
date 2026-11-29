@@ -18,6 +18,9 @@ jobs:
       OMP_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
     steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Retrieve pinned scripts and inputs
         shell: bash
         run: |
@@ -31,11 +34,15 @@ jobs:
           done
           get_file qualification/hcsn_functional_metric_20261129/metric_edit.py "${GITHUB_SHA}" study/metric_edit.py
           python - <<'PY'
-          import hashlib, json, os, pathlib, subprocess
+          import base64, hashlib, json, os, pathlib, urllib.request
           for record in json.loads(pathlib.Path('parent/INPUT_SOURCES.json').read_text()).values():
               ref, path = record['url'].split('/blob/')[1].split('/', 1)
-              data = subprocess.check_output(['gh', 'api', '-H', 'Accept: application/vnd.github.raw+json',
-                                              f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/{path}?ref={ref}"])
+              headers = {"Authorization": "Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"}
+              base = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}"
+              with urllib.request.urlopen(urllib.request.Request(f"{base}/contents/{path}?ref={ref}", headers=headers)) as response:
+                  sha = json.load(response)["sha"]
+              with urllib.request.urlopen(urllib.request.Request(f"{base}/git/blobs/{sha}", headers=headers)) as response:
+                  data = base64.b64decode(json.load(response)["content"])
               if hashlib.sha256(data).hexdigest() != record['sha256']:
                   raise ValueError('input identity')
               (pathlib.Path('inputs') / record['file']).write_bytes(data)
