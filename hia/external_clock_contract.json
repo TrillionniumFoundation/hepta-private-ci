@@ -1,0 +1,129 @@
+{
+  "schema": "codex.hia.external-clock-callers.v1",
+  "reference_commit": "756f7a31ad4373809a00da65a91ba1ca4571f6cb",
+  "compiler_revision": "0de5657a80f96b138525ac7ee9ce11712a83a10d",
+  "compiler_sha256": "76fe758bc49499046169a5b4798c31d57366344c23530b35bc489e4008639273",
+  "production_native_modules": 42,
+  "complete_original_rust_files": 246,
+  "source_inventory_sha256": "717a8d927734a4eee96e6623014cc483bb6a5162daae1b5ea716e93481d56310",
+  "generated_source_sha256": "c4a184f426691a93e11398fceb3cb081b85c73b4c340b7150b1ddc15701b291e",
+  "calculation_fragments": [
+    {
+      "kind": "original",
+      "name": "deadline",
+      "bytes": 327,
+      "sha256": "6922295c9125905cc536816486a8fe8e21fd3a96a4774b4f9a7f75947e5b033d"
+    },
+    {
+      "kind": "original",
+      "name": "response",
+      "bytes": 146,
+      "sha256": "bc20e49b5448284b48296dad7644b89f4980a1b605305641c736a41b9e4e73f7"
+    },
+    {
+      "kind": "current",
+      "name": "deadline",
+      "bytes": 965,
+      "sha256": "17297868344a49df8e1f23ff4596d345f4a810c8845b71e85505c0df6b647588"
+    },
+    {
+      "kind": "current",
+      "name": "response",
+      "bytes": 603,
+      "sha256": "30edd098abfdb8e6815ba12f38585fd6e20879501e5d9439cd50b374612772db"
+    }
+  ],
+  "protocol": {
+    "path": "codex-rs/app-server-protocol/src/protocol/v2/current_time.rs",
+    "bytes": 560,
+    "sha256": "650f1fad3a255d28b51ac2ff7f6ff64d626e1e683f5accda55c6a71b392f79fb"
+  },
+  "qualified_components_reused": {
+    "duration_units": {
+      "source_sha256": "1dab3ce8a1440d109e60d9f58c5a4c3d2e9905678eccf42f9baa272727ca1c6d",
+      "core_sha256": "24a0209fdab96d36b69501ebf88405a2dbee716aa4985fb297d495130acab0de",
+      "object_sha256": "91d6edb528ef762f7bfda49d9e7c73ca5116ca8701ae0bd458b5736efeb59a85",
+      "archive_sha256": "521798b946666a4837d2c3465650c884d6688af9dd4f6d1334eb26b07726131b"
+    },
+    "datetime_arithmetic": {
+      "source_sha256": "b1d1a41087136d1c67fcf8174b08d7eb957483a9b96880ecf0a849dd0bb2a0b0",
+      "core_sha256": "89074c838c959bcdb6532b642b7781fd6b41a642db5ef7b2706b57a47b3b92e4",
+      "object_sha256": "f2db029b8a6439acf4cc2833c2d0ff261d264c68726538b0e4fa049ee4aadf13",
+      "archive_sha256": "01754de0440461a54135eef30c1ffd801f55c04f80364b8e3bcef7ecc351277c"
+    },
+    "datetime_units": {
+      "source_sha256": "3d7b246ce374fd61bd90c896dd8695f45ff51ec0ed6740344b2b9529bee6f2d4",
+      "core_sha256": "70ef87e38b7f94533b5715c66d41c4f2ba2f6a0593a77d81fa85ffa556ed1eb1",
+      "object_sha256": "b0211f8b524bc3c552252074ee11553c40ef64861ccc46894529e3de96506b96",
+      "archive_sha256": "e06f8d5e7cc5c3628783d147153c2f4410211c58dfc580fe0bd79737e4d4d5c3"
+    }
+  },
+  "transport": {
+    "bytes": 5116,
+    "sha256": "0d29e50987097349e4e1a80ea983abc373d74218d4b6e2d60b1c5b6402a57f5f"
+  },
+  "harness": {
+    "bytes": 5578,
+    "sha256": "4a7d45a6573cb0275672afd0bc927a7c1e364b086002cdd7b27f933089f8a97e"
+  },
+  "reference": {
+    "commit": "756f7a31ad4373809a00da65a91ba1ca4571f6cb",
+    "workspace_lock_sha256": "5d91e889e7ed013a802393356402c2211b86ebb3e25e6356cd57a82912771c19",
+    "name": "chrono",
+    "version": "0.4.43",
+    "checksum": "fac4744fb15ae8337dc853fee7fb3f4e48c0fbaa23d0afe49c447b4fab126118",
+    "operations": [
+      "TimeDelta::from_std",
+      "DateTime::checked_add_signed",
+      "DateTime::from_timestamp",
+      "DateTime::timestamp",
+      "DateTime::timestamp_subsec_nanos",
+      "OutOfRangeError: Error and downcast identity",
+      "anyhow::Error: context, chain, Display and Debug"
+    ],
+    "oracle_registry_packages": 40
+  },
+  "oracle_inputs": {
+    "Cargo.toml": {
+      "bytes": 235,
+      "sha256": "0a14e07a8e9d2cbb838356e6c3a38f8a417b3ed59289a5b76b6ab4fbed5f0a09"
+    },
+    "Cargo.lock": {
+      "bytes": 9528,
+      "sha256": "39285a11c20220c2255607ecaef6082ec5aa9b16cf5d00244129b158e123b39a"
+    },
+    "src/main.rs": {
+      "bytes": 446,
+      "sha256": "b4379bb891855fdf32def8943fcb208c54b36bac65d1917e044257d398ce7a9c"
+    }
+  },
+  "formal_toolchain": "Rust 1.96.1, x86_64-unknown-linux-gnu",
+  "input_cases": 538671,
+  "input_sha256": "cd8ab8610409f68513bd711cad0048b5d6fe6c58229891a00461074c56cf2a53",
+  "original_deadline_corpus_cases_preserved": 537103,
+  "external_clock_boundary_cases_added": 1568,
+  "observations": {
+    "input_cases": 538671,
+    "deadlines": 491154,
+    "duration_errors": 153904,
+    "date_errors": 180783,
+    "responses": 538671,
+    "response_errors": 204,
+    "outside_typed_domain": 47517
+  },
+  "comparisons_per_mode": 1029825,
+  "trace_raw_bytes": 268181818,
+  "trace_raw_sha256": "bd57310bf0cf9695fcc842ba6afd6341f249f6dbbb75b66a297ca6742880e637",
+  "scope": "Two actual app-server external-clock calculations: standard-duration sleep deadlines and seconds-only time responses. HIA owns the duration conversion, checked UTC arithmetic and response admission.",
+  "original_control_flow_preserved": "The complete 246 original Rust sources and tests, including request serialization, deserialization, cancellation, timeout, polling and single-connection checks, match the immutable original after reversing only the two frozen calculation branches and module declaration.",
+  "error_observation": "Both concrete root-cause types, full context chains, Display, alternate Display and Debug are compared. The original private OutOfRangeError is created once as a compile-time constant; no runtime duration argument is passed to Chrono.",
+  "typed_domain": "Only actual original valid DateTime operands and canonical std::time::Duration fractions enter the deadline calculation. All other corpus frames are counted explicitly, and every seconds-only response is still tested.",
+  "representation_boundary": "Original Chrono DateTime<Utc> remains the public type and constructs the already-admitted output representation. Chrono is still linked; this component does not retire it.",
+  "observer_environment": {
+    "RUST_BACKTRACE": "0",
+    "RUST_LIB_BACKTRACE": "0"
+  },
+  "whole_product_qualified": false,
+  "chrono_removed": false,
+  "legacy_retirement": false
+}
