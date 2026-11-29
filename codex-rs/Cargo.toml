@@ -640,8 +640,15 @@ debug = "limited"
 # Matrix's full-strength passphrase KDF runs during bounded startup.
 # Keep this dependency optimized in development/test builds; unoptimized
 # crypto exceeded the unchanged five-second deadline in constrained runs.
-[profile.dev.package.matrix-sdk-store-encryption]
+[profile.dev.package."matrix-sdk-store-encryption:0.19.1"]
 opt-level = 3
+debug-assertions = true
+overflow-checks = true
+
+[profile.dev.package."sha2:0.11.1"]
+opt-level = 3
+debug-assertions = true
+overflow-checks = true
 
 [profile.dev-small]
 inherits = "dev"

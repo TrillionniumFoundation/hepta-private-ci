@@ -26,7 +26,8 @@ use matrix_sdk_crypto::CryptoStoreError;
 use thiserror::Error;
 use tokio::io;
 
-use crate::connection::{CreatePoolError, PoolError};
+use crate::connection::CreatePoolError;
+use crate::connection::PoolError;
 
 /// All the errors that can occur when opening an SQLite store.
 #[derive(Error, Debug)]
@@ -63,6 +64,10 @@ pub enum OpenStoreError {
     /// Failed to initialize the store cipher.
     #[error("Failed to initialize the store cipher: {0}")]
     InitCipher(#[from] matrix_sdk_store_encryption::Error),
+
+    /// The blocking cipher computation was cancelled or panicked.
+    #[error("Failed to execute the store cipher computation: {0}")]
+    CipherTask(#[source] tokio::task::JoinError),
 
     /// Failed to load the store cipher from the DB.
     #[error("Failed to load the store cipher from the DB: {0}")]

@@ -1,0 +1,65 @@
+{
+  "schema": "hepta-matrix-cipher-scheduling-source-port-v1",
+  "current_parent": "515c8c84236525c8799950551eec93cc93ee3ff0",
+  "historical_reference": {
+    "head": "842a49e96d7e6960267913825e01d53d96aab971",
+    "parent": "a88f75d39308e6f3eddd046277a6e434f16d2b0f",
+    "scope": "Historical native results do not qualify the current source graph.",
+    "identical_rust_preimages": {
+      "src/utils.rs": "d7ac796a8ad665a294d9efde8891f814fd4404eb",
+      "src/lib.rs": "9d5dd488c7c2222bb6b8f93ce2f0a7851348d024",
+      "src/error.rs": "ea1bd1ef31fae6a50c4a8c3a13c589cbb85abd5f"
+    },
+    "copied_before_current_formatter": {
+      "src/utils.rs": "c5ca7235099de54241234840df16153eb05cd140",
+      "src/lib.rs": "1aed5c838ff1cc425e0670836ba1e6bb6cf20529",
+      "src/error.rs": "539ad29803b9594b35b575767bb81fcc9fedc235",
+      "src/store_cipher.rs": "7b1c6ce7dcb0ad9605073cd9c34eef5bcc0c8b92",
+      "src/cipher_task.rs": "18332839a8f83781e282fc030b4aa4f99c056ef1",
+      "hepta-matrix-sdk/tests/cipher_task.rs": "e690199c8a891d5b6b8fb7afb41bdf41bc2d9006"
+    }
+  },
+  "current_formatting": {
+    "command": "just fmt",
+    "exit_code": 0,
+    "formatter_script_blob": "d4eabe70b68605933240e9129245f7f4cccbde5d",
+    "rustfmt_config_blob": "f9686f9732d3d48311c41c4fd06b40781928b8ec",
+    "rustfmt_version": "rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)",
+    "scope": "Changed files in an isolated source inventory; not full-workspace or native qualification."
+  },
+  "final_rust_source_blobs": {
+    "src/utils.rs": "ee6692e16b21150f3c9f80f5908ce08f2fcf76aa",
+    "src/lib.rs": "074100c6784f15edc5eaebf0ad76cb7b0bbbe05e",
+    "src/error.rs": "902bc09d7e56f0824f18a3bbe79de775f701e1c1",
+    "src/store_cipher.rs": "21b0ed53f3fd95336ae8dbc379d37ac9aa63d4f5",
+    "src/cipher_task.rs": "e5c26c0d83f06a67e354db65db3e969ae3c7632b",
+    "hepta-matrix-sdk/tests/cipher_task.rs": "e690199c8a891d5b6b8fb7afb41bdf41bc2d9006"
+  },
+  "preserved_current_graph": {
+    "cargo_lock_blob": "1322b6b2ad3d201ed99ecad1e1f7c5708febe80c",
+    "source_import_provenance_blob": "3e9a24b6e7cd0890cac447e9a6c739bb4f6ee9fc",
+    "matrix_sdk_sqlite": "0.19.1",
+    "matrix_sdk_store_encryption": "0.19.1",
+    "rusqlite": "=0.41.0",
+    "libsqlite3_sys": "0.39.1",
+    "sha2_optimized": "0.11.1",
+    "tokio": "1.53.3",
+    "manifest_change": "Add only the explicit Tokio rt feature; retain current dependencies and bindings."
+  },
+  "required_runtime_boundaries": {
+    "startup_deadline_seconds": 5,
+    "password_kdf_iterations": 200000,
+    "debug_assertions": true,
+    "overflow_checks": true,
+    "blocking_worker_database_handle": false,
+    "cancellation": "Queued task is aborted; a running computation may finish without a caller claiming its export.",
+    "publication": "Only the awaiting database owner writes a returned export."
+  },
+  "initial_qualification": {
+    "native_tests_executed": false,
+    "bazel_lock_generation_executed": false,
+    "input_module_lock_blob": "bb7fb6827f138ca47c750d6c88aec6f5c3bb2775",
+    "lock_requirement": "Run original just bazel-lock-update and just bazel-lock-check; retain and review the actual generated postimage, commit any required change, and require zero drift.",
+    "runtime_requirement": "Fresh Linux and both macOS restart, cancellation, owner, transport and Clippy targets on the current candidate."
+  }
+}
