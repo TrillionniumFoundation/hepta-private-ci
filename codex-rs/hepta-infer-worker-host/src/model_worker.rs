@@ -5,12 +5,12 @@ use std::error::Error as StdError;
 use std::fmt;
 use std::str::FromStr;
 
-use codex_hepta_infer_core::build_neuron_feature_receipt_v1;
 use codex_hepta_infer_core::NeuronFeatureObservationV1;
 use codex_hepta_infer_core::NeuronFeatureReceiptV1;
 use codex_hepta_infer_core::NeuronFeatureRequestV1;
 use codex_hepta_infer_core::NeuronFeatureTerminalStatusV1;
 use codex_hepta_infer_core::NeuronModelRuntimeTupleV1;
+use codex_hepta_infer_core::build_neuron_feature_receipt_v1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
@@ -28,10 +28,6 @@ pub struct ModelManifest {
     pub weights_digest: String,
     pub tokenizer_digest: String,
     pub preprocessor_digest: String,
-    /// Digest of the exact feature normalizer used before the shared Encoder
-    /// snapshot. This is separate from preprocessing and is required by the
-    /// V3 shared-feature admission contract.
-    pub normalizer_digest: String,
     pub quantization_digest: String,
     pub runtime_digest: String,
     pub device_digest: String,
@@ -165,6 +161,8 @@ pub trait ModelDriver {
 #[derive(Debug)]
 struct LoadedModel {
     manifest: ModelManifest,
+    #[cfg(test)]
+    normalizer_digest: Option<Digest32>,
     handle: DriverModelHandle,
     active_requests: usize,
 }
@@ -256,10 +254,31 @@ impl<D: ModelDriver> InferenceWorker<D> {
             manifest.model_id.clone(),
             LoadedModel {
                 manifest,
+                #[cfg(test)]
+                normalizer_digest: None,
                 handle,
                 active_requests: 0,
             },
         );
+        Ok(observation)
+    }
+
+    #[cfg(test)]
+    fn load_model_for_batch(
+        &mut self,
+        now_ms: u64,
+        manifest: ModelManifest,
+        normalizer_digest: Digest32,
+    ) -> Result<ModelLoadObservation, Error> {
+        if normalizer_digest.is_zero() {
+            return Err(Error::InvalidDigest("normalizer"));
+        }
+        let observation = self.load_model(now_ms, manifest)?;
+        let loaded = self
+            .models
+            .get_mut(&observation.model_id)
+            .ok_or(Error::ModelNotLoaded)?;
+        loaded.normalizer_digest = Some(normalizer_digest);
         Ok(observation)
     }
 
@@ -395,7 +414,6 @@ fn validate_manifest(value: &ModelManifest) -> Result<(), Error> {
         (&value.weights_digest, "weights"),
         (&value.tokenizer_digest, "tokenizer"),
         (&value.preprocessor_digest, "preprocessor"),
-        (&value.normalizer_digest, "normalizer"),
         (&value.quantization_digest, "quantization"),
         (&value.runtime_digest, "runtime"),
         (&value.device_digest, "device"),
@@ -768,24 +786,35 @@ fn validate_neuron_feature_output(
 
 // Keep experimental physical batch dispatch private until signed Final-use
 // authorization and an independently owned model artifact loader are wired.
+#[cfg(test)]
 #[path = "model_worker_batch.rs"]
 mod batch;
+#[cfg(test)]
 pub(crate) use batch::NeuronFeatureBatchDriver;
+#[cfg(test)]
 pub(crate) use batch::NeuronFeatureBatchItemObservationV2;
 
+#[cfg(test)]
 #[path = "model_worker_gated.rs"]
 mod gated_cpu;
-pub(crate) use gated_cpu::GatedHeadCandidateV2;
-pub(crate) use gated_cpu::GatedHeadCpuDriverV2;
 
 #[path = "model_worker_shared_v2.rs"]
 mod shared_v2;
-pub use shared_v2::canonical_shared_neuron_payload_digest_v2;
-pub use shared_v2::canonical_shared_neuron_payload_digest_v3;
+#[cfg(test)]
 pub(crate) use shared_v2::NeuronSharedFeatureBatchDriverV2;
 pub use shared_v2::SharedNeuronFeatureRequestV2;
 pub use shared_v2::SharedNeuronFeatureResultV2;
 pub use shared_v2::SharedNeuronFeatureResultV3;
+pub use shared_v2::canonical_shared_neuron_payload_digest_v3;
+
+/// Compatibility wrapper for the draft V2 request shape. New admissions use
+/// the V3 digest to bind the normalizer and all Cell identity fields.
+#[deprecated(note = "use canonical_shared_neuron_payload_digest_v3")]
+pub fn canonical_shared_neuron_payload_digest_v2(
+    request: &SharedNeuronFeatureRequestV2,
+) -> Result<String, Error> {
+    canonical_shared_neuron_payload_digest_v3(request)
+}
 
 #[cfg(test)]
 #[path = "model_worker_tests.rs"]

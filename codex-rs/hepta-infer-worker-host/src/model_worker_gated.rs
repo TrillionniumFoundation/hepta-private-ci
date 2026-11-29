@@ -11,7 +11,6 @@ use std::time::Instant;
 
 use codex_hepta_types::Digest32;
 
-use super::validate_manifest;
 use super::DriverModelHandle;
 use super::DriverNeuronFeatureObservation;
 use super::DriverRunObservation;
@@ -25,6 +24,7 @@ use super::NeuronFeatureRequest;
 use super::NeuronSharedFeatureBatchDriverV2;
 use super::SharedNeuronFeatureRequestV2;
 use super::WorkerRequest;
+use super::validate_manifest;
 
 const Q24: i64 = 1 << 24;
 const Q24_BOUND: i64 = 8 * Q24;
@@ -50,7 +50,6 @@ pub struct GatedHeadCandidateV2 {
 struct GatedHeadArtifactV2 {
     candidate: GatedHeadCandidateV2,
     head_digest: String,
-    parameter_count: usize,
 }
 
 /// Qualification-only CPU driver; no signed artifact load/worker CAS.
@@ -121,7 +120,6 @@ impl GatedHeadCpuDriverV2 {
             GatedHeadArtifactV2 {
                 candidate,
                 head_digest: head_digest.clone(),
-                parameter_count,
             },
         );
         self.tensor_bytes = next_bytes;
@@ -515,10 +513,10 @@ fn dense_q24(input: &[i64], weights: &[i64], bias: &[i64]) -> Result<Vec<i64>, E
 
 #[cfg(test)]
 mod tests {
-    use super::super::canonical_neuron_feature_payload_digest;
     use super::super::InferenceWorker;
     use super::super::ResourceGrant;
     use super::super::WorkerRequest;
+    use super::super::canonical_neuron_feature_payload_digest;
     use super::*;
 
     fn manifest() -> ModelManifest {
@@ -528,7 +526,6 @@ mod tests {
             weights_digest: "3".repeat(64),
             tokenizer_digest: "4".repeat(64),
             preprocessor_digest: "5".repeat(64),
-            normalizer_digest: "9".repeat(64),
             quantization_digest: "6".repeat(64),
             runtime_digest: "7".repeat(64),
             device_digest: "8".repeat(64),
@@ -629,7 +626,7 @@ mod tests {
                 "model.gated",
                 vec![
                     feature("req.a", ha, selected.weights_digest.clone()),
-                    feature("req.b", hb, selected.weights_digest.clone()),
+                    feature("req.b", hb, selected.weights_digest),
                 ],
             )
             .expect("run actual cpu head");
@@ -688,8 +685,7 @@ mod tests {
         let encoder = Digest32::of_bytes(b"frozen encoder");
         let mut candidate = head("cell.a");
         candidate.encoder_digest = encoder.to_string();
-        let mut selected = manifest_for(&[candidate.clone()]);
-        selected.normalizer_digest = Digest32::of_bytes(b"normalizer").to_string();
+        let selected = manifest_for(&[candidate.clone()]);
         let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("driver");
         let digest = driver.register_head(candidate).expect("head");
         let handle = driver.load(&selected).expect("loaded");
@@ -805,7 +801,6 @@ mod tests {
         let mut selected = manifest_for(&[first.clone(), second.clone()]);
         selected.tokenizer_digest = Digest32::of_bytes(b"tokenizer").to_string();
         selected.preprocessor_digest = Digest32::of_bytes(b"preprocessor").to_string();
-        selected.normalizer_digest = Digest32::of_bytes(b"normalizer").to_string();
         selected.quantization_digest = Digest32::of_bytes(b"quantization").to_string();
 
         let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("driver");
@@ -859,8 +854,8 @@ mod tests {
             request.authorization.lease_payload_digest = digest;
             request
         };
-        let a = mk("cell.a", "request.a", h_first.clone());
-        let b = mk("cell.b", "request.b", h_second.clone());
+        let a = mk("cell.a", "request.a", h_first);
+        let b = mk("cell.b", "request.b", h_second);
         assert!(std::sync::Arc::ptr_eq(&a.snapshot, &b.snapshot));
 
         // Both reservations are individually valid but the two Cells'
@@ -889,7 +884,7 @@ mod tests {
             InferenceWorker::new(1, "worker.bounded".into(), 3, bounded_grant, bounded_driver)
                 .expect("bounded worker");
         bounded_worker
-            .load_model(1, selected.clone())
+            .load_model_for_batch(1, selected.clone(), Digest32::of_bytes(b"normalizer"))
             .expect("bounded model load");
         assert_eq!(
             bounded_worker.run_shared_neuron_features_batch_v2(
@@ -905,9 +900,7 @@ mod tests {
         // Two equal-content but physically distinct Arc allocations cannot
         // exploit that grant to bypass memory admission before driver entry.
         let mut memory_driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("memory driver");
-        memory_driver
-            .register_head(first.clone())
-            .expect("memory head a");
+        memory_driver.register_head(first).expect("memory head a");
         memory_driver
             .register_head(second.clone())
             .expect("memory head b");
@@ -932,7 +925,7 @@ mod tests {
         )
         .expect("memory worker");
         memory_worker
-            .load_model(1, selected.clone())
+            .load_model_for_batch(1, selected.clone(), Digest32::of_bytes(b"normalizer"))
             .expect("memory model load");
         let mut duplicated = b.clone();
         let mut duplicate_snapshot = (*duplicated.snapshot).clone();
@@ -978,7 +971,9 @@ mod tests {
         };
         let mut worker =
             InferenceWorker::new(1, "worker.reference".into(), 3, grant, driver).expect("worker");
-        worker.load_model(1, selected).expect("load");
+        worker
+            .load_model_for_batch(1, selected, Digest32::of_bytes(b"normalizer"))
+            .expect("load");
         let mut aliased = b.clone();
         aliased.authorization.reservation_id = a.authorization.reservation_id.clone();
         let alias_digest = super::super::canonical_shared_neuron_payload_digest_v3(&aliased)
@@ -1118,7 +1113,7 @@ mod tests {
             GatedHeadCpuDriverV2::catalog_digest_for(&[first.clone(), second.clone()]),
             Err(Error::ModelAlreadyLoaded)
         );
-        let selected = manifest_for(&[first.clone()]);
+        let selected = manifest_for(std::slice::from_ref(&first));
         let mut driver = GatedHeadCpuDriverV2::new(selected).expect("driver");
         driver.register_head(first).expect("first");
         assert_eq!(driver.register_head(second), Err(Error::ModelAlreadyLoaded));
