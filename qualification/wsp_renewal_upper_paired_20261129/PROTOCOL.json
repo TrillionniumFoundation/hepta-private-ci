@@ -1,0 +1,68 @@
+{
+ "schema": "hepta-fixed-upper-paired-world-pure-contract-v1",
+ "status": "PURE_CONTROLS_NO_FRESH_EXECUTION",
+ "design_commit": "e5c34f79db569c32d617c844117a14756b0e8c11",
+ "design_sha256": "64fed3780f7f30e2dd70fab220858f748e9b7b7ecf9538c5499aa4a25220b1d4",
+ "source_sha256": {
+  "paired_world.py": "2b574d071a901b8032dc97261784c8d0d4d4ff5890625d1ca626853407e8944e",
+  "test_paired_world.py": "c059f3f05b1fb3a7fb0be626bdbeba6947ad08db4ebc632eac7b89fae904df31"
+ },
+ "original_commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+ "original_sources": [
+  {
+   "path": "tools/hcsn/wsp_20261122_next/vendor/value_graph.py",
+   "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+  },
+  {
+   "path": "tools/hcsn/wsp_20261122_next/vendor/data_contract.py",
+   "sha256": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+  }
+ ],
+ "exact_checker": {
+  "path": "qualification/wsp_renewal_exact_certificate_20261129/exact_dag_certificate.py",
+  "sha256": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458"
+ },
+ "cases": [
+  11,
+  23
+ ],
+ "domains": [
+  "IID",
+  "OOD"
+ ],
+ "arms": [
+  "KEEP",
+  "SEALED_DIRECT",
+  "SEALED_BP_RAW_DESCRIPTIVE"
+ ],
+ "planned_fixed_worlds_per_stratum": 512,
+ "planned_total_worlds": 2048,
+ "fixture_scope": "Six public manufactured controls; no actual checkpoints, sampler, entropy, or fresh observation.",
+ "api": "evaluate_world(graph,H,heads,head_pins,domain,vg,exact,work,budget) returns scalar report and every raw per-arm score/action/value/occupancy array.",
+ "observation": "One stored binary64 subtraction of original ordered F64 direct and KEEP utility; exact PDI is separate and never substituted for it.",
+ "per_successful_world": {
+  "cached_head_calls": 3,
+  "cached_head_rows_per_state": 3,
+  "original_F64_policy_DPs": 3,
+  "exact_graph_validations": 3,
+  "exact_policy_DPs": 4,
+  "exact_candidate_occupancies": 2
+ },
+ "incomplete_work": "Attempt/completed prefixes survive exceptions through caller-owned work; embedded checker counters do not erase the three neural calls.",
+ "outside_scope": [
+  "source/module authentication",
+  "new own-law graph and X/H construction",
+  "original head-radius/nonhead admission",
+  "frozen seed/schedule identity",
+  "numeric profile qualification",
+  "durable complete-world retention",
+  "whole-stratum aggregation and empirical gate",
+  "external owner cost"
+ ],
+ "no_new_candidate_selection": true,
+ "actual_fresh_entropy": 0,
+ "actual_fresh_worlds": 0,
+ "actual_original_model_calls": 0,
+ "primary_statistics": "Root exact_confirmation.evaluate_family, independently sealed; this module does not run it.",
+ "resource_scope": "Future formal mapping is four jobs, one predeclared512-world stratum per job. No resource allocation, runtime profile or actual driver is qualified by these controls."
+}
