@@ -1,0 +1,131 @@
+name: HIA Dalek 5.1 persistent profile and Bazel lock admission
+on:
+  push:
+    branches:
+      - codex/hia-dalek-5-1-resolution-diagnostic-20261129-57e0
+    paths:
+      - '.github/workflows/hia-dalek-persistent-profile-admission.yml'
+permissions:
+  contents: read
+jobs:
+  cargo:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [test, ci-test]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+      CARGO_BUILD_JOBS: "4"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_PROFILE_CI_TEST_DEBUG: "0"
+      MATRIX_PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: a1de20588c8107f077461ab77a461ab5718e9f90
+          persist-credentials: false
+      - name: Verify exact source and persistent profiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/dalek-admission"
+          evidence="$RUNNER_TEMP/dalek-admission"
+          git rev-parse HEAD 'HEAD^{tree}' > "$evidence/source.txt"
+          test "$(git rev-parse HEAD)" = a1de20588c8107f077461ab77a461ab5718e9f90
+          test "$(git rev-parse 'HEAD^{tree}')" = f46362c8733335fcd4c21eb8865d905985cd62e1
+          test "$(git hash-object codex-rs/Cargo.lock)" = 0aef79de410ae57d5bfc09cb5bcf862ed0fe8e69
+          test "$(git hash-object codex-rs/Cargo.toml)" = 7e000ef098144c809c83c8d679d24ab775bc84e5
+          test -z "$(git status --porcelain)"
+          python3 scripts/verify_cargo_lock.py
+          rustup toolchain install 1.96.1 --profile minimal --no-self-update
+          export RUSTUP_TOOLCHAIN=1.96.1
+          echo "RUSTUP_TOOLCHAIN=1.96.1" >> "$GITHUB_ENV"
+          cd codex-rs
+          cargo --version | tee "$evidence/cargo-version.txt"
+          cargo metadata --locked --format-version 1 > "$evidence/metadata.json"
+          python3 - "$evidence/metadata.json" <<'PY'
+          import json, sys, tomllib
+          from pathlib import Path
+          m = json.loads(Path(sys.argv[1]).read_text())
+          assert len(m["packages"]) == 1534
+          assert len(m["workspace_members"]) == 193
+          p = {x["id"]: x for x in m["packages"]}
+          assert sorted(x["version"] for x in p.values() if x["name"] == "curve25519-dalek") == ["4.1.3", "5.1.0"]
+          nodes = {x["id"]: x for x in m["resolve"]["nodes"]}
+          t = [k for k, v in p.items() if v["name"] == "tempfile" and v["version"] == "3.27.0"]
+          assert len(t) == 1
+          assert [p[x["pkg"]]["version"] for x in nodes[t[0]]["deps"] if x["name"] == "getrandom"] == ["0.4.3"]
+          manifest = tomllib.loads(Path("Cargo.toml").read_text())
+          for profile in ("test", "ci-test"):
+              for spec in ("matrix-sdk-store-encryption:0.19.1", "sha2:0.11.0"):
+                  assert manifest["profile"][profile]["package"][spec] == {"opt-level": 3, "debug-assertions": True, "overflow-checks": True}
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Run both Matrix owners under committed Cargo profiles
+        shell: bash
+        working-directory: codex-rs
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/dalek-admission"
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/dalek-owner-target"
+          set +e
+          cargo test --profile "$MATRIX_PROFILE" --locked --no-fail-fast -p codex-hepta-matrix-sdk -p codex-hepta-matrixd --all-targets 2>&1 | tee "$evidence/matrix-tests.log"
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$evidence/test-exit.txt"
+          test -z "$(git status --porcelain)"
+          exit "$rc"
+      - name: Preserve complete results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalek-persistent-cargo-${{ matrix.profile }}
+          path: ${{ runner.temp }}/dalek-admission
+          if-no-files-found: error
+  bazel-lock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: a1de20588c8107f077461ab77a461ab5718e9f90
+          persist-credentials: false
+      - name: Prepare existing Bazel CI
+        uses: ./.github/actions/prepare-bazel-ci
+        with:
+          target: x86_64-unknown-linux-gnu
+          cache-scope: dalek-security-lock
+      - name: Regenerate and validate real Bazel lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/dalek-bazel-admission"
+          mkdir "$evidence"
+          git rev-parse HEAD 'HEAD^{tree}' > "$evidence/source.txt"
+          test "$(git rev-parse HEAD)" = a1de20588c8107f077461ab77a461ab5718e9f90
+          test "$(git rev-parse 'HEAD^{tree}')" = f46362c8733335fcd4c21eb8865d905985cd62e1
+          test "$(git hash-object codex-rs/Cargo.lock)" = 0aef79de410ae57d5bfc09cb5bcf862ed0fe8e69
+          test -z "$(git status --porcelain)"
+          cp MODULE.bazel.lock "$evidence/before.lock"
+          bazel --version | tee "$evidence/bazel-version.txt"
+          bazel mod deps --lockfile_mode=update 2>&1 | tee "$evidence/update.log"
+          cp MODULE.bazel.lock "$evidence/after.lock"
+          git diff -- MODULE.bazel.lock > "$evidence/bazel-lock.diff"
+          test "$(git diff --name-only)" = MODULE.bazel.lock
+          ./scripts/check-module-bazel-lock.sh 2>&1 | tee "$evidence/check.log"
+          cmp MODULE.bazel.lock "$evidence/after.lock"
+          test "$(git diff --name-only)" = MODULE.bazel.lock
+          sha256sum "$evidence/before.lock" "$evidence/after.lock" > "$evidence/sha256.txt"
+      - name: Preserve exact lock and original failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalek-persistent-bazel-lock
+          path: ${{ runner.temp }}/dalek-bazel-admission
+          if-no-files-found: error
