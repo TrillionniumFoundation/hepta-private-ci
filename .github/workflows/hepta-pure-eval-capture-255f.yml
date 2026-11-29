@@ -1,0 +1,134 @@
+name: Hepta pure eval capture qualification
+
+on:
+  push:
+    branches: [audit/eval-isolated-capture-20261129-255f]
+
+permissions:
+  contents: read
+
+jobs:
+  original-eval-gates:
+    name: Original scoped eval gates and synthetic owner capture
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CARGO_BUILD_JOBS: 2
+      CARGO_INCREMENTAL: 0
+      CARGO_PROFILE_DEV_DEBUG: 0
+      CARGO_PROFILE_TEST_DEBUG: 0
+      CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+      - name: Install repository-pinned Rust toolchain
+        working-directory: codex-rs
+        run: rustup toolchain install 1.96.0 --profile minimal --component clippy --component rustfmt --component rust-src
+      - name: Run original scoped gates and capture actual owner bytes
+        run: |
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import time
+          from datetime import datetime, timezone
+          
+          root = Path.cwd()
+          proof = Path(os.environ["RUNNER_TEMP"]) / ("hepta-eval-isolated-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"])
+          proof.mkdir()
+          crate = root / "codex-rs/hepta-intelligence-eval"
+          def sha(data):
+              return hashlib.sha256(data).hexdigest()
+          def command_text(args):
+              return subprocess.check_output(args, cwd=root, text=True).strip()
+          def snapshot():
+              paths = subprocess.check_output(["git", "ls-files", "-z", "codex-rs/hepta-intelligence-eval"], cwd=root).split(b"\0")
+              return {os.fsdecode(p): sha((root / os.fsdecode(p)).read_bytes()) for p in paths if p}
+          def utc():
+              return datetime.now(timezone.utc).isoformat()
+          def run(name, args, extra_env=None):
+              print("Starting original gate: " + name, flush=True)
+              env = os.environ.copy()
+              if extra_env:
+                  env.update(extra_env)
+              before = utc()
+              start = time.perf_counter()
+              with (proof / (name + ".log")).open("wb") as out:
+                  process = subprocess.run(args, cwd=root, env=env, stdout=out, stderr=subprocess.STDOUT, check=False)
+              record = {"name": name, "argv": args, "started_at": before, "completed_at": utc(), "elapsed_seconds": time.perf_counter() - start, "exit_code": process.returncode, "log_sha256": sha((proof / (name + ".log")).read_bytes()), "source_pins": snapshot()}
+              (proof / (name + ".json")).write_text(json.dumps(record, indent=2) + "\n")
+              print(json.dumps({k: v for k, v in record.items() if k != "source_pins"}), flush=True)
+              return record
+          
+          initial = {"head": command_text(["git", "rev-parse", "HEAD"]), "tree": command_text(["git", "rev-parse", "HEAD^{tree}"]), "base": "4652aa8f8c51fe6cfb5ae9cc9b54db7646c2117e", "started_at": utc(), "source_pins": snapshot(), "capture_source_sha256": sha((crate / "src/product_runner_family_v3_capture_tests.rs").read_bytes())}
+          assert initial["head"] == os.environ["GITHUB_SHA"]
+          assert initial["capture_source_sha256"] == "5aa95b854090e6db5e65c127a66df830f41a928a814558758cd2edaaed75093b"
+          (proof / "initial.json").write_text(json.dumps(initial, indent=2) + "\n")
+          preformat = run("preformat", ["just", "fmt", "--base", initial["base"]])
+          if preformat["exit_code"]:
+              raise SystemExit(preformat["exit_code"])
+          tested_pins = snapshot()
+          (proof / "tested-source-pins.json").write_text(json.dumps(tested_pins, indent=2) + "\n")
+          capture = proof / "capture"
+          test = run("test", ["just", "test", "-p", "codex-hepta-intelligence-eval"], {"HEPTA_FAMILY_V3_CAPTURE_DIR": str(capture)})
+          fix = run("fix", ["just", "fix", "-p", "codex-hepta-intelligence-eval"])
+          fmt = run("fmt", ["just", "fmt", "--base", initial["base"]])
+          unchanged = all(stage["source_pins"] == tested_pins for stage in (test, fix, fmt))
+          summary = {"schema": "hepta-pure-eval-capture-qualification-v1", "head": initial["head"], "tree": initial["tree"], "production_base": initial["base"], "completed_at": utc(), "test_exit_code": test["exit_code"], "fix_exit_code": fix["exit_code"], "fmt_exit_code": fmt["exit_code"], "tested_sources_unchanged_through_final_gates": unchanged, "capture_complete_marker_present": (capture / "CAPTURE.txt").is_file(), "boundaries": ["Only original scoped codex-hepta-intelligence-eval gates executed", "Synthetic authored Case providers and authorities", "No current user consent or deployed registration claim", "No host, PFT, MCP, Chain or full workspace tests"]}
+          (proof / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+          (proof / "source-after.patch").write_bytes(subprocess.check_output(["git", "diff", "--binary"], cwd=root))
+          sources = proof / "capture-sources"
+          sources.mkdir()
+          for name in ("product_runner_family_v3_capture_tests.rs", "product_runner_qualification_lifecycle_tests.rs"):
+              (sources / name).write_bytes((crate / "src" / name).read_bytes())
+          print(json.dumps(summary), flush=True)
+          if any(stage["exit_code"] for stage in (test, fix, fmt)) or not unchanged or not summary["capture_complete_marker_present"]:
+              raise SystemExit(1)
+          PY
+      - name: Export bounded synthetic capture and exact gate metadata
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          
+          proof = Path(os.environ["RUNNER_TEMP"]) / ("hepta-eval-isolated-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"])
+          if not proof.is_dir():
+              print("HEPTA_EVAL_EXPORT_NO_PROOF_DIRECTORY")
+              raise SystemExit(0)
+          files = []
+          for path in sorted(proof.rglob("*")):
+              if path.is_file():
+                  raw = path.read_bytes()
+                  files.append({"path": path.relative_to(proof).as_posix(), "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()})
+          (proof / "manifest.json").write_text(json.dumps(files, indent=2) + "\n")
+          selected = [path for path in sorted(proof.rglob("*")) if path.is_file() and (path.suffix == ".json" or "capture" in path.relative_to(proof).parts or "capture-sources" in path.relative_to(proof).parts or path.name == "source-after.patch")]
+          total = sum(path.stat().st_size for path in selected)
+          if total > 4 * 1024 * 1024:
+              raise SystemExit("Bounded synthetic evidence export exceeds 4 MiB; complete artifact retained")
+          for path in selected:
+              raw = path.read_bytes()
+              entry = {"path": path.relative_to(proof).as_posix(), "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(), "base64": base64.b64encode(raw).decode("ascii")}
+              print("HEPTA_EVAL_FILE_V1 " + json.dumps(entry, separators=(",", ":")))
+          print("HEPTA_EVAL_EXPORT_END " + str(len(selected)))
+          PY
+      - name: Retain complete original gate logs and evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-pure-eval-capture-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-eval-isolated-${{ github.run_id }}-${{ github.run_attempt }}/
+          if-no-files-found: warn
+          retention-days: 30

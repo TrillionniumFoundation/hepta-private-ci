@@ -357,3 +357,6 @@ fn definite_publication_cas_false_never_approves_or_truncates_valid_tail() -> Te
     assert_eq!(publication_case.snapshot(&case, &evaluation)?, before);
     Ok(())
 }
+
+#[path = "product_runner_family_v3_capture_tests.rs"]
+mod family_v3_capture;
