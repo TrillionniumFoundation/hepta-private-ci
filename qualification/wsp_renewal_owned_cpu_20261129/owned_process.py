@@ -106,6 +106,7 @@ def supervise(argv, directory, provenance, environment=None, run_wall=540, clean
     status = None
     group_confirmed, cleanup_certain = False, False
     leader_usage = None
+    fork_wall, terminal_observed_wall = None, None
     try:
         become_subreaper()
         stdout = (directory / "STDOUT.log").open("xb")
@@ -117,6 +118,7 @@ def supervise(argv, directory, provenance, environment=None, run_wall=540, clean
         env["PYTHONDONTWRITEBYTECODE"] = "1"
         env.pop("PYTHONPATH", None)
         env.pop("PYTHONSTARTUP", None)
+        fork_wall = time.monotonic()
         pid = os.fork()
         if pid == 0:
             try:
@@ -148,6 +150,8 @@ def supervise(argv, directory, provenance, environment=None, run_wall=540, clean
             if time.monotonic() - start >= run_wall:
                 timed_out = True
                 break
+        if poller.poll(0):
+            terminal_observed_wall = time.monotonic()
     except BaseException:
         error = traceback.format_exc()
     finally:
@@ -182,6 +186,8 @@ def supervise(argv, directory, provenance, environment=None, run_wall=540, clean
                     # With the leader retained, a sole remaining direct child
                     # implies no live orphan subtree remains under this subreaper.
                     if children() == [pid] and poller.poll(0):
+                        if terminal_observed_wall is None:
+                            terminal_observed_wall = time.monotonic()
                         got, status, usage = os.wait4(pid, 0)
                         reaped = got == pid
                         leader_usage = dict(user_cpu=usage.ru_utime,
@@ -206,19 +212,26 @@ def supervise(argv, directory, provenance, environment=None, run_wall=540, clean
             os.close(pidfd)
         for stream in (stdout, stderr):
             if stream is not None:
-                stream.flush(); os.fsync(stream.fileno()); stream.close()
+                try:
+                    stream.flush(); os.fsync(stream.fileno()); stream.close()
+                except BaseException:
+                    error = (error or "") + traceback.format_exc()
     current = directory.stat()
     if [current.st_dev, current.st_ino] != owned:
         raise RuntimeError("owned launcher directory identity changed")
     decoded = decode_status(status) if status is not None else dict(child_exit_code=None, child_signal=None)
-    normal = reaped and cleanup_certain and decoded["child_exit_code"] == 0 and error is None and not timed_out and not orphan_receipts
-    terminal = "SUCCEEDED" if normal else ("UNKNOWN_CLEANUP" if not cleanup_certain else
-        ("TIMED_OUT" if timed_out else "FAILED"))
     self_usage = resource.getrusage(resource.RUSAGE_SELF)
     waited = sum(r["user_cpu"] + r["system_cpu"] for r in orphan_receipts)
     if leader_usage:
         waited += leader_usage["user_cpu"] + leader_usage["system_cpu"]
+    science_wall = None if terminal_observed_wall is None else terminal_observed_wall - fork_wall
+    normal = (reaped and cleanup_certain and decoded["child_exit_code"] == 0 and error is None
+        and not timed_out and not orphan_receipts and waited <= 480
+        and science_wall is not None and science_wall <= 540)
+    terminal = "SUCCEEDED" if normal else ("UNKNOWN_CLEANUP" if not cleanup_certain else
+        ("TIMED_OUT" if timed_out else "FAILED"))
     result = dict(schema="hepta-fixed-b-owned-process-result-v1", terminal=terminal,
+        scientific_cpu_seconds=waited, scientific_wall_seconds=science_wall,
         launch_sha256=launch_pin["sha256"], **decoded, child_reaped=reaped,
         cleanup_certain=cleanup_certain, process_group_terminated=cleanup_certain and reaped,
         group_confirmed=group_confirmed, pid=pid, leader_usage=leader_usage,
