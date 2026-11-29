@@ -38,6 +38,7 @@ mod product_input_journal;
 mod product_qualification_use;
 mod product_result_codec_io;
 mod product_runner;
+mod qualification_publication_journal;
 mod self_evolution_selection;
 mod sequential;
 mod signed_evaluation;
