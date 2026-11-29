@@ -109,6 +109,17 @@ class PolicyCellTests(unittest.TestCase):
         self.assertEqual((result["matrix"], result["inner_rhs"], result["outer_rhs"]), ([], [], []))
         self.assertEqual(result["support"], [0])
 
+    def test_completed_validation_cost_survives_the_following_budget_rejection(self):
+        work, calls = {}, []
+        def budget():
+            calls.append(1)
+            if len(calls) == 2:
+                raise TimeoutError("after completed validation")
+        with self.assertRaises(TimeoutError):
+            build_cell(graph([0], [.5], [[]]), hidden(1), [[0., -.5, .5]],
+                [5], qhead(), work, budget)
+        self.assertEqual(work, dict(graph_validation_attempts=1, graph_validations_completed=1))
+
     def test_overflow_and_wrong_bias_premises_refuse(self):
         g = graph([0], [.5], [[]])
         with self.assertRaisesRegex(ValueError, "hidden profile"):

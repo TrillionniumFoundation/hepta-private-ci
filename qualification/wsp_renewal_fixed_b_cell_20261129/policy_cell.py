@@ -12,8 +12,8 @@ MAX_FINITE = Fraction.from_float(float.fromhex("0x1.fffffffffffffp+1023"))
 
 
 def charge(work, budget, name, amount=1):
-    budget()
     work[name] = work.get(name, 0) + amount
+    budget()
 
 
 def rational(value):
