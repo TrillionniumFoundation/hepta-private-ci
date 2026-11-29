@@ -1,0 +1,117 @@
+{
+  "schema": "renewal-conservative-policy-compilation-source-audit-v1",
+  "date": "2026-11-29",
+  "status": "DESIGN_UNEXECUTED",
+  "new_solver_runs": 0,
+  "new_model_forwards": 0,
+  "new_training_steps": 0,
+  "new_weight_edits": 0,
+  "public_sources": [
+    {
+      "title": "Monotone and Conservative Policy Iteration Beyond the Tabular Case",
+      "venue": "AISTATS 2026",
+      "paper": "https://arxiv.org/html/2506.07134v3",
+      "paper_version_date": "2026-04-01",
+      "paper_license": "CC BY 4.0",
+      "official_page": "https://proceedings.mlr.press/v300/eshwar26a.html",
+      "repository": "https://github.com/EshwarSR/RPI",
+      "commit": "7d9c725b45c98b246fd83b16b66b6ccfc689714d",
+      "commit_date": "2026-03-25",
+      "source_blobs": {
+        "ModelBased/our_algo.py": "7d7f5bc58bb5cdf7c3d14f05bc9548caa06a6511",
+        "ModelFree/RPI_DDPG.py": "4d5b10ebff2d30d9a6dcec7197c35fb245c227c4"
+      },
+      "license_audit": {
+        "recursive_tree_entries": 5105,
+        "tree_truncated": false,
+        "license_copying_notice_files": [],
+        "repository_wide_license_verified": false
+      },
+      "important_limitations": [
+        "Theorem 3.1 requires a closed approximation class and an initially feasible Bellman underestimator.",
+        "RPI monotonicity concerns value estimates; true successive policy values may degrade above the lower bound.",
+        "CRPI Remark 3.10 bounds improvement relative to a certified underestimator, not necessarily the true old-policy value.",
+        "Model-based implementation uses Gurobi linear optimization; it is not zero optimization.",
+        "Deep version uses sampled Bellman penalties and Adam/backprop; it is not gradient-free.",
+        "Official published experiments were not rerun here."
+      ]
+    },
+    {
+      "title": "Provable Repair of Deep Neural Networks",
+      "venue": "PLDI 2021",
+      "paper": "https://arxiv.org/abs/2104.04413",
+      "repository": "https://github.com/95616ARG/PRDNN",
+      "commit": "bb2fda362ff19e91b6ba2982bd867507062372a4",
+      "code_license": "MIT",
+      "license_blob": "6e2c4d205abb896b83ce934e6e8e3fa0c49cb66b",
+      "role": "Historical point-constraint repair precedent; not new 2026 work and not executed here."
+    },
+    {
+      "title": "Architecture-Preserving Provable Repair of Deep Neural Networks",
+      "venue": "PLDI 2023",
+      "repository": "https://github.com/95616ARG/APRNN",
+      "commit": "5f676a574cf418e10e458ac36b34d9f2f6417504",
+      "code_license": "CC BY-NC-ND 4.0",
+      "license_blob": "3811ab9a1eb86022f72d9c871edb3c05907a158f",
+      "role": "Architecture-preserving precedent; no implementation copied; original solver requires Gurobi."
+    }
+  ],
+  "private_profile": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "source_commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+    "model_family": "renewal",
+    "head_dimensions": [
+      85,
+      48,
+      4
+    ],
+    "all_head_parameters": 196,
+    "proposed_editable_Q_parameters": 147,
+    "protected_Belief_parameters": 49,
+    "actions": [
+      "STOP",
+      "WAIT",
+      "READ",
+      "REPAIR",
+      "SUBMIT_0",
+      "SUBMIT_1"
+    ],
+    "target": "sign(X_deadline6)>0 including early submission",
+    "generation_worlds_per_fit": 32,
+    "fit_seeds": [
+      11,
+      23,
+      37,
+      53,
+      71
+    ],
+    "source_blobs": {
+      "vendor/value_graph.py": "ccbede2fcc13f00af69b67744b40ec9cf922a14b",
+      "semantic/joint_deploy.py": "2932f1207d7a4a70e5eaddc976f23d088daa0de6",
+      "semantic/joint_task.py": "0a9797e183420035d18cc027e4bb32f43a9c2db4"
+    }
+  },
+  "mathematical_status": "Independent finite-DAG advantage identity and sufficient affine safe-action constraints derived; not a full reproduction of RPI or a global optimum over weights.",
+  "required_coverage": "All nodes reachable from the graph initial state under any legal action, including zero old-policy occupancy.",
+  "required_tie_semantics": "Lowest legal action index at equal scores; weak protection only when safe anchor has lower index.",
+  "strict_gain_requirement": "Positive candidate occupancy on at least one strictly positive old-policy advantage, or positive certified initial value difference.",
+  "frozen_protocol_status": "Next study protocol not yet frozen. This design does not retrospectively preregister an experiment.",
+  "evaluation_status": "Existing DEV/CONF worlds are historical; no independent future adoption gate executed.",
+  "implementation_taxonomy": {
+    "neural_backprop_required": false,
+    "model_derivative_required": false,
+    "task_supervision_used": true,
+    "numerical_optimization_required": true,
+    "closed_form_for_general_constraint_set": false
+  },
+  "source_ref_ids": [
+    "turn227755415view0",
+    "turn346046215view0",
+    "turn670367143view1",
+    "turn670367143view2",
+    "turn651046002view3",
+    "turn196866978view1",
+    "turn227755415view1",
+    "turn196866978view2"
+  ]
+}
