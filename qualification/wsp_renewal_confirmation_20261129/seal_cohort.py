@@ -47,9 +47,13 @@ def seal(args):
     v3 = json.loads(read_bound(args.v3_result, protocol["v3_result_sha256"]))
     proof = json.loads(read_bound(args.b_proof, protocol["b_exact_result_sha256"]))
     read_bound(args.r2_heads, protocol["r2_heads_sha256"])
-    bp = json.loads(read_bound(args.bp_result, args.bp_result_sha))
+    if args.bp_result_sha != protocol["bp_result_sha256"]:
+        raise ValueError("a different baseline attempt cannot replace the completed one")
+    bp = json.loads(read_bound(args.bp_result, protocol["bp_result_sha256"]))
     budget_path = args.bp_result.parent / "BUDGETS_FROZEN.json"
-    budgets = json.loads(read_bound(budget_path, bp["frozen_budget_sha256"]))
+    if bp["frozen_budget_sha256"] != protocol["bp_budget_sha256"]:
+        raise ValueError("actual completed baseline budget receipt changed")
+    budgets = json.loads(read_bound(budget_path, protocol["bp_budget_sha256"]))
     if (bp["execution_protocol_sha256"] != protocol["bp_execution_protocol_sha256"]
             or budgets["execution_protocol_sha256"] != protocol["bp_execution_protocol_sha256"]
             or budgets["v2_result_sha256"] != protocol["v2_result_sha256"]
@@ -132,6 +136,9 @@ def seal(args):
                 raw = child.get("raw_candidate")
                 candidate = None
                 if raw is not None:
+                    if (raw["model_sha256"] != fixed["bp_model_sha256"]
+                            or raw["head_sha256"] != fixed["bp_head_sha256"]):
+                        raise ValueError("completed baseline raw head identity changed")
                     if raw["filename"] != "RAW_CANDIDATE.model.json.gz":
                         raise ValueError("fixed baseline candidate name changed")
                     candidate = model_head(args.bp_result.parent/key/raw["filename"],
@@ -185,6 +192,9 @@ def seal(args):
             work=work, cpu_seconds=time.process_time()-start, wall_seconds=time.monotonic()-wall,
             entropy_calls=0, fresh_worlds=0, new_candidates=0, forwards=0, gradients=0, production_promotions=0,
             admission_scope="Only fixed GEN evidence; failed raw heads retained separately. No fresh outcome used.")
+        stat = args.output.stat()
+        if (stat.st_dev, stat.st_ino) != owned:
+            raise RuntimeError("owned cohort output directory changed")
         save(args.output / "COHORT_SEAL.json", result)
         return result
     except Exception:
