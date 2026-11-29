@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.wsp.evidence-packaging-correction.v2",
+  "recorded_at_utc": "2026-11-29 07:56:23 UTC",
+  "previous_published_commit": "216cacf63627b89317b80bfeded73ee5e30e5533",
+  "scope": "Lossless packaging and explicit foreign workflow ownership. No source gate, numerical threshold, scientific result or checkpoint tensor is changed.",
+  "original_failed_jobs": [
+    {
+      "run_id": 46238243003,
+      "run_attempt": 1,
+      "job_id": 141269479531,
+      "name": "Hepta contract gate / Validate canonical branch and contract metadata",
+      "step": "Validate canonical contract and readiness documents",
+      "conclusion": "failure",
+      "cause": "Two workflow references inside the authored Runtime execution review were bare paths and therefore interpreted as local to hepta-private-ci.",
+      "original_full_log_bytes": 1936981,
+      "original_full_log_sha256": "816238383566fed2bd0ec5f41b7fd1eec5f12627e7cd8e30de5804d7ee3b7495",
+      "original_log_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46238243003/job/141269479531"
+    },
+    {
+      "run_id": 46238243003,
+      "run_attempt": 1,
+      "job_id": 141269480344,
+      "name": "learning.operator qualification / learning.operator deterministic merge",
+      "step": "Materialize deterministic ordered-parent merge",
+      "conclusion": "failure",
+      "cause": "The original padded safetensors header and two captured stdout byte streams contain trailing spaces or CRLF. The ordinary git diff --cached --check gate rejected their literal text presentation.",
+      "original_full_log_bytes": 1998526,
+      "original_full_log_sha256": "8fb993ca25dabaed3960033de0b1299bef6397ce8dc5c33fb70aecdb9e7ae000",
+      "original_log_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46238243003/job/141269480344"
+    }
+  ],
+  "lossless_original_byte_encodings": [
+    {
+      "original": {
+        "path": "qualification/wsp_cd3d_20261129/followup_v1/laya_base3/BASE_SAFETENSORS_HEADER.json",
+        "git_blob": "cbeb7aaa02843f19287564875ff67ec7dbc0d8e2",
+        "bytes": 17504,
+        "sha256": "22ab94329063133fdd2944997b906bb6076d2cfd3e43eb05d7ea92187e9c3984",
+        "content_type": "utf-8"
+      },
+      "current": {
+        "path": "qualification/wsp_cd3d_20261129/followup_v1/laya_base3/BASE_SAFETENSORS_HEADER.json.b64",
+        "git_blob": "9d10a6db959ceae26afbb69eb9e9759a86bb559c",
+        "bytes": 23648,
+        "sha256": "c4a479f30742909e5746c74a1bd02a2f3f7866b7db57cb126bbef59c322637ec",
+        "encoding": "RFC4648 base64 with LF wrapping at 76 ASCII characters"
+      },
+      "decoded_original_bytes": 17504,
+      "decoded_original_sha256": "22ab94329063133fdd2944997b906bb6076d2cfd3e43eb05d7ea92187e9c3984",
+      "complete_encoding_roundtrip_sha_verified": true,
+      "original_unencoded_blob_and_previous_commit_retained": true
+    },
+    {
+      "original": {
+        "path": "qualification/wsp_cd3d_20261129/followup_v1/library_recovery/REFERENCE_SOURCE_RECOVERY_V4_FAILED_STDOUT.log",
+        "git_blob": "aa88d61dce5992a90951b04425808cdd233ad270",
+        "bytes": 313,
+        "sha256": "3b380d0751c9a48f98a4d9f6c7f7cb7d41adc795e659ab766cd93b7768751986",
+        "content_type": "utf-8"
+      },
+      "current": {
+        "path": "qualification/wsp_cd3d_20261129/followup_v1/library_recovery/REFERENCE_SOURCE_RECOVERY_V4_FAILED_STDOUT.log.b64",
+        "git_blob": "f43c3390f4b13cfa289419e10585ce07c82fccf7",
+        "bytes": 426,
+        "sha256": "ebfca266a432196a310ee9e0ff8992c5ae865a1abef99d51ce70cdd03aad9327",
+        "encoding": "RFC4648 base64 with LF wrapping at 76 ASCII characters"
+      },
+      "decoded_original_bytes": 313,
+      "decoded_original_sha256": "3b380d0751c9a48f98a4d9f6c7f7cb7d41adc795e659ab766cd93b7768751986",
+      "complete_encoding_roundtrip_sha_verified": true,
+      "original_unencoded_blob_and_previous_commit_retained": true
+    },
+    {
+      "original": {
+        "path": "qualification/wsp_cd3d_20261129/followup_v1/library_recovery/REFERENCE_SOURCE_RECOVERY_V5_STDOUT.log",
+        "git_blob": "f180c47ca4dbeb8a9a978a158144a8d5bf7b9857",
+        "bytes": 38034,
+        "sha256": "7fc9a0d4a508042456d905d8c13407f051372b07c24ee9c0db908e7231db89a8",
+        "content_type": "utf-8"
+      },
+      "current": {
+        "path": "qualification/wsp_cd3d_20261129/followup_v1/library_recovery/REFERENCE_SOURCE_RECOVERY_V5_STDOUT.log.b64",
+        "git_blob": "9a92466dfbbbe04354e36e249ad9f1bc9467c478",
+        "bytes": 51380,
+        "sha256": "6e1e0ffa49be680c8f3fc102cd4b6df6d821c1fed8ed7836a4464dfa1aaab36c",
+        "encoding": "RFC4648 base64 with LF wrapping at 76 ASCII characters"
+      },
+      "decoded_original_bytes": 38034,
+      "decoded_original_sha256": "7fc9a0d4a508042456d905d8c13407f051372b07c24ee9c0db908e7231db89a8",
+      "complete_encoding_roundtrip_sha_verified": true,
+      "original_unencoded_blob_and_previous_commit_retained": true
+    }
+  ],
+  "authored_review_normalization": {
+    "path": "qualification/wsp_cd3d_20261129/followup_v1/runtime/ROOT_EXECUTION_REVIEW.json",
+    "original_git_blob": "d91e7916b50aeba78734f06ee48a24d4a34b4c08",
+    "original_bytes": 4551,
+    "original_sha256": "529fcd789601548b8e36bf33c496e6730609a4b439844c07c25d327558b3b46d",
+    "current_git_blob": "232a690b124c9e9e4fbbeacd43a4cda078d19dbf",
+    "current_bytes": 5335,
+    "current_sha256": "e7295b41a320e523928893a344bd5d5cbd3a35aed66ddcc797952e32e92ebd09",
+    "changed": "Replace the two bare workflow path fields with workflow_source_url fields, rooted at the already bound hepta-runtime source commit. Add an explicit representation revision record. All original run identities, conclusions, budgets and scientific scope remain unchanged.",
+    "source_url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/c1ae4b51f70224a1c75e5c01449d627b959c1dfa/.github/workflows/ci.yml"
+  },
+  "recovery": "For each encoded attachment, read ASCII bytes, remove only LF wrapping, decode strict RFC4648 base64, then require the exact original byte length and SHA256 before parsing or numerical use. Do not trim or normalize the recovered bytes.",
+  "historical_manifests": "MANIFEST_V1, V2 and V3 remain unchanged historical snapshots at their recorded commits. MANIFEST_V4 maps the current checkout, including these reversible encodings and the authored review normalization.",
+  "unchanged": {
+    "ci_workflows": true,
+    "verification_scripts": true,
+    "historical_workflow_allowlist": true,
+    "gitattributes": true,
+    "all_23_binary_scientific_payloads": true,
+    "all_model_parameters": true,
+    "all_measurement_values": true,
+    "all_other_prior_followup_payloads": true
+  },
+  "packaging_work": {
+    "model_forwards": 0,
+    "training_steps": 0,
+    "checkpoint_mutations": 0,
+    "raw_tensor_numeric_decodes": 0,
+    "scientific_retries": 0
+  },
+  "verification_status": "All changed source bytes and exact base64 restoration were checked before publication. Original CI failure evidence remains. The next ordinary commit CI result is pending."
+}
