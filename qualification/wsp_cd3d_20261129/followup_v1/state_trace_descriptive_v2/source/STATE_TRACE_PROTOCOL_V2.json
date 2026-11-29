@@ -1,0 +1,195 @@
+{
+  "schema": "hepta.historical-state-trace.descriptive-plan.v2",
+  "status": "SEALED_FOR_SINGLE_HISTORICAL_TRACE_DESCRIPTION",
+  "parent_request": "One descriptive read of six already existing state arrays; no labels, held-out data, new forwards, fitting or weight changes.",
+  "artifact": {
+    "path": "/home/qian-qi/.local/state/hepta-wsp-avtext-cd3d-20261128/workspace/research_repro/hepta_full_encoder_forward_v1/results/BASELINE_TRACE.npz",
+    "bytes": 3202905,
+    "sha256": "b5c2ac69d52cf6deb92bec6876dc0b8d3f70755f98d5ef24676a82e25a744032"
+  },
+  "producer_sha256_required": "d5a046e04c1cbbcde539250c49c1a5ab83e7d4a325cd18e0c2448c98330d7c0e",
+  "producer_binding_status": "Exact 24788 original bytes recovered; complete SHA recounted, forward_text/state construction/memory recurrence source-reviewed by root and wsp_resume.",
+  "selected_members": [
+    {
+      "name": "layer0_state.npy",
+      "dtype": "<f4",
+      "shape": [
+        72,
+        12,
+        16,
+        10
+      ],
+      "raw_payload_bytes": 552960
+    },
+    {
+      "name": "layer1_state.npy",
+      "dtype": "<f4",
+      "shape": [
+        72,
+        12,
+        16,
+        10
+      ],
+      "raw_payload_bytes": 552960
+    },
+    {
+      "name": "layer2_state.npy",
+      "dtype": "<f4",
+      "shape": [
+        72,
+        12,
+        16,
+        10
+      ],
+      "raw_payload_bytes": 552960
+    },
+    {
+      "name": "layer3_state.npy",
+      "dtype": "<f4",
+      "shape": [
+        72,
+        12,
+        16,
+        10
+      ],
+      "raw_payload_bytes": 552960
+    },
+    {
+      "name": "layer4_state.npy",
+      "dtype": "<f4",
+      "shape": [
+        72,
+        12,
+        16,
+        10
+      ],
+      "raw_payload_bytes": 552960
+    },
+    {
+      "name": "layer5_state.npy",
+      "dtype": "<f4",
+      "shape": [
+        72,
+        12,
+        16,
+        10
+      ],
+      "raw_payload_bytes": 552960
+    }
+  ],
+  "numeric_reads": {
+    "selected_array_payloads": 6,
+    "selected_f32_values": 829440,
+    "selected_raw_payload_bytes": 3317760,
+    "hidden_payloads": 0,
+    "token_payloads": 0,
+    "pre_embedding_payloads": 0,
+    "other_npz_arrays": 0,
+    "checkpoint_decodes": 0,
+    "total_sequence_group_trajectories": 6912,
+    "trajectories_per_layer": 1152,
+    "state_observations": 82944
+  },
+  "descriptive_metrics": {
+    "per_layer_flow": "min/max/mean and predeclared nearest-rank q05/q50/q95; exact-zero/exact-one counts and fractions at <=1e-6, <=1e-3, <=1e-2, >=0.5, >=0.99. All thresholds reported; no winner or threshold selection.",
+    "temporal_flow": "For each of 1152 sequence-group trajectories per layer, longest consecutive <=1e-3 and >=0.99 runs within exactly 12 observed ticks; report run-length histograms 0..12 and counts all-12/all-last-6. Also a 12-tick mean/threshold-fraction series. These are short-trace findings, never long-horizon stationary claims.",
+    "physical_state": "All four mass components, flow and active extrema/domain counts. Compute max/mean absolute mass-sum-minus-recorded-active and mass-sum-plus-recorded-flow-minus-one using high-precision sums of archived F32 values. Keep any measured violations; no correction or clipping of data.",
+    "two_prices": "Per layer and per group, price0/price1 min/max/mean/std and Pearson correlation where variances are nonzero; price-difference RMS and std. Constant channels and strong observed collinearity are descriptive finite-cohort evidence, not an economic Call/Put failure or proof of causal redundancy.",
+    "location": "Layer and group indices only; no text/token/label decoding. Fixed aggregate statistics do not fit a predictor or select an edit.",
+    "inference_scope": "Finite-population descriptions only; temporal/cross-layer state samples are not treated as IID. No p-values, confidence intervals, or selection from a significance test. High flow is first-passage mass, not a diagnosis of tanh saturation.",
+    "reset_bounds": {
+      "fixed_pairs": "all 11 adjacent tick pairs within each trajectory; all six disjoint pairs imply total twelve-tick bound6",
+      "reported": "unclamped signed excess f_t+f_(t+1)-1, sum_12(f)-6, and f_(t+1)-recorded_active_t; min/max, positive counts and max positive or null",
+      "arithmetic": "binary64 / math.fsum combinations of archived F32 values, explicitly not claiming the producer performed these new reductions in F32",
+      "source_assumptions": "In ideal real arithmetic with nonnegative mass, hit probabilities in[0,1], normalized transition rows/reset: f_(t+1)<=active_t=1-f_t. This read does not re-audit the law.kernel probability table.",
+      "parity": "Report zero-based even ticks[0,2,4,6,8,10] and odd ticks[1,3,5,7,9,11] means; do not diagnose the expected refractory/reset two-tick structure as a fault."
+    },
+    "conditional_content_gate": {
+      "frozen_before_read": true,
+      "formula": "a_s=f_s*product_(t>s)(1-f_t); r0=product_t(1-f_t)",
+      "implementation": "reverse twelve-step loop in binary64 using fixed archived F32 gate values; no value vector or model evaluated",
+      "reported": "per layer: moments of r0, first6 contribution, recent6 contribution, sum_a, min/max/sum_a+r0-1 error, per-tick mean coefficients, (sum_a)^2/sum(a^2) moments with zero-denominator null count; per group: r0/first6/recent6 means",
+      "condition": "Convex contribution interpretation requires all twelve gates in[0,1]; report the number of trajectories satisfying this and signed coefficient extrema; no clamping.",
+      "limitation": "Conditional ideal-real gate algebra only, evaluated in binary64. It does not reconstruct F32 memory contents, actual information retention, causal forgetting or optimization quality; initial memory is zero."
+    },
+    "additional_state_channels": "Fixed mark and predictive_zero_shift moments from the same already selected six state arrays; no new members or inputs."
+  },
+  "unsupported_inferences": [
+    "No content memory/value activations are selected. Even if flow gates are small or large, actual stored-content loss, information bottleneck and downstream causal accuracy effects are unmeasured.",
+    "No hidden payloads are read. Hidden state cannot be identified with memory anyway without the exact decomposition.",
+    "No task/utility/reward/financial PnL judgment; no label or held-out data.",
+    "No Bayesian posterior, Continuation Q or global NDU claim.",
+    "A twelve-tick historical text cohort does not establish long-term flow behavior or behavior on live pocket4 data.",
+    "Price channel semantic mapping to Call/Put remains unauthenticated.",
+    "Original RESULT.json already reports active+ref conservation extrema; the new contribution is finer existing-state distribution/temporal summaries, not a fresh forward or regenerated conservation experiment.",
+    "States are from the retained NumPy actual-checkpoint reproduction. Its pre/embedding parity with archived Torch outputs does not make these internal states an independently recorded live Torch/pocket4 training trace.",
+    "Conditional gate contribution weights cannot identify actual value/content-memory vectors or their correlation with useful targets; no gate summary is declared good, bad or an accuracy bottleneck.",
+    "Four survival mass atoms and sixteen groups are not a proof of observable filtration dimension, target representability or global NDU completeness."
+  ],
+  "execution_if_later_approved": {
+    "interpreter": "/usr/bin/python3.14 -I -B, Python3.14.4 executable7477160B SHA52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41; stdlib only.",
+    "process_budget": {
+      "supervisor_active_wall_seconds": 10,
+      "child_wall_seconds": 8,
+      "child_cpu_seconds": 8,
+      "address_space_bytes": 134217728,
+      "retries": 0,
+      "final_receipt_fsync_scope": "Recorded separately from active numerical work; cannot turn a late process into success."
+    },
+    "mechanics": "One create-only intent claim and immutable source/protocol/interpreter/NPZ commitments; full NPZ SHA before any selected payload decode; validate complete archive member inventory and each selected NPY dtype/shape/C-order/extent. Decode only the six selected state members, one layer at a time. Output small aggregate JSON and complete stdout/stderr/process receipt; external timeout kills and reaps.",
+    "no_execution_yet": true,
+    "execution_directory": "/home/qian-qi/wsp-runtime-cd3d-20261128/historical_state_trace_v2",
+    "approval": "Frozen source/protocol/runner are submitted for root's one review before the sole audit. No state payload has been read while selecting these summaries.",
+    "deadline_interpretation": "Cooperative supervisor/OS limits plus final budget acceptance; not hard realtime. All failures/partial outputs retained and never silently rerun."
+  },
+  "source_sha256": "386d51e1870967b9bc26b2adecdc23050341f102878bd7870bc18fe8de5ea3e0",
+  "producer": {
+    "path": "forward_check_d5a046.py",
+    "bytes": 24788,
+    "sha256": "d5a046e04c1cbbcde539250c49c1a5ab83e7d4a325cd18e0c2448c98330d7c0e",
+    "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+    "blob": "eb522614adeaf5109f17722fd69e2000fb8449a4",
+    "original_archive_member": "research_repro/hepta_full_encoder_forward_v1/forward_check.py",
+    "function": "forward_text",
+    "source_role": "Original NumPy trace producer, never imported or executed by this audit."
+  },
+  "columns": {
+    "mass0": 0,
+    "mass1": 1,
+    "mass2": 2,
+    "mass3": 3,
+    "flow": 4,
+    "active": 5,
+    "mark": 6,
+    "price0": 7,
+    "price1": 8,
+    "predictive_zero_shift": 9
+  },
+  "snapshot_timing": "Each state is a new concatenation after mass, ref, oldb = next_mass, flow, mark. Its columns are mass0..3, current ref=flow, active=sum mass, mark, two current prices, predictive zero-shift hit mass. np.stack(states,1) is retained without mutating the per-tick arrays. BASELINE_TRACE uses forward_text(parent,tokens,keep_trace=True), default replace_active=False.",
+  "content_memory_scope": "The producer initializes memory=zeros([72,16,6]) and updates memory=memory+(values[:,tick]-memory)*flow[...,None]. memory copies are collected separately as content and are not in selected state arrays. values/content/hidden are not decoded or reconstructed.",
+  "prior_conservation_reference": {
+    "result_sha256": "8eeb2ca9c3563310e68e1ec0d17e687837d7a2beeae9be013abacdc9fdac85dd",
+    "historical_f32_active_plus_ref_max_abs_by_layer": [
+      3.5762786865234375e-7,
+      3.5762786865234375e-7,
+      3.5762786865234375e-7,
+      3.5762786865234375e-7,
+      3.5762786865234375e-7,
+      4.172325134277344e-7
+    ],
+    "claim": "Historical producer RESULT values already existed; the new archive scan is not a fresh forward and uses different binary64 descriptive reductions."
+  },
+  "output_contract_clarification": {
+    "flow_fractions": "For each already fixed low/high threshold, fraction is its reported count divided by len(flow); no threshold changes.",
+    "recorded_active": "Keep the original moments and separately report negative_count and above_one_count over those same archived values."
+  },
+  "previous_unexecuted_source_revision": {
+    "status": "V1_SOURCE_ONLY_NEVER_SCIENTIFICALLY_EXECUTED",
+    "worker_blob": "908f6d9f24a5987330ea44898945a2807049da38",
+    "protocol_blob": "67b77396a215fe7bbebcb2c0bdc17c7ee0f244dc",
+    "runner_blob": "63045e50c9fcce54fba7bca9b235bb2ecc022554",
+    "reason": "Before any state read, root identified two promised aggregate output fields missing; V2 adds only those fields and separate source/claim identities.",
+    "state_arrays_decoded": 0,
+    "model_forwards": 0
+  }
+}

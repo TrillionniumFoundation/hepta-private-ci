@@ -1,0 +1,158 @@
+{
+  "schema": "hepta.avtext-derived.actual-mcp-process.v1",
+  "status": "ORIGINAL_DRIVER_EXIT_0_ALL_OWNED_SERVERS_REAPED",
+  "original_idempotency_key": "runtime-avtext-v4-actual-mcp-once-c1ae4-20261129",
+  "original_launch_request_sha256": "55416e4cfd95d9c2d3585bd198aca89d5af711b68d1b5a5f7a51532e45851145",
+  "root_final_authorization_sha256": "529fcd789601548b8e36bf33c496e6730609a4b439844c07c25d327558b3b46d",
+  "plan_sha256": "a1c36b33e661936e4d9c1827da272f57906366cd34061104159d633e176aab58",
+  "protocol_sha256": "d04946492268ce915ee5f508d167f3955205c7918666d37a5807de96afbaf7ab",
+  "driver_sha256": "b03cd496ada80f68fce3456ba491a2c9f0f2cdd8f7f3c9a423b38ad693b62a07",
+  "terminal": {
+    "archive_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/terminals/dpty-c9e8d7fe7cf5a1bb4bddb46b79047a2b91ba1548a742e659acb9f1489d89f5f4/output.log",
+    "available_end": 256,
+    "chunk_sha256": "ba4d4b64b3e45e176a7b2c0b0c737b265dd762e2769d91c4dfc9b1d724c6561b",
+    "host": "rog",
+    "next_offset": 256,
+    "offset": 0,
+    "output_complete": true,
+    "persistent_across_runtime_restart": true,
+    "session_id": "dpty-c9e8d7fe7cf5a1bb4bddb46b79047a2b91ba1548a742e659acb9f1489d89f5f4",
+    "status": {
+      "boot": "4477367b-056e-4199-8615-ee84a00d0786",
+      "bytes_seen": 256,
+      "bytes_stored": 256,
+      "capture_error": null,
+      "closed": false,
+      "created_unix_ms": 1795934817416,
+      "exit_code": 0,
+      "output_complete": true,
+      "owner_pid": 1880106,
+      "pid": 1880139,
+      "state": "exited"
+    },
+    "storage": "target_archive",
+    "text": "{\"status\": \"PASS\", \"result\": \"/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/evidence/RESULT.json\", \"sha256\": \"97136496777764d0ac118fd4422ee3d721a9f9e16c85e8b198cc0c3731b8b964\", \"failure\": null, \"cleanup_errors\": []}\r\n",
+    "text_is_lossy": false,
+    "truncated_before_offset": false,
+    "utf8_pending": false
+  },
+  "result": {
+    "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/evidence/RESULT.json",
+    "bytes": 136799,
+    "sha256": "97136496777764d0ac118fd4422ee3d721a9f9e16c85e8b198cc0c3731b8b964",
+    "blob_sha": "2a030728ad66f771beb64296ba330d2244911147"
+  },
+  "shutdowns": [
+    {
+      "receipt": {
+        "name": "a-complete-shutdown.json",
+        "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/evidence/a-complete-shutdown.json",
+        "bytes": 136,
+        "sha256": "49334eff4f86aa8faa62b199eaeceea7494714171decc79998edd1059fe4edbb",
+        "blob_sha": "10825da9f8eab5246109f0f4a657b7523dcc7b12"
+      },
+      "independent_process_group_only": true,
+      "observed_returncode": 0,
+      "owned_pid": 1880185,
+      "signals_sent": [
+        "SIGTERM"
+      ]
+    },
+    {
+      "receipt": {
+        "name": "a-cold-and-candidate-crash-shutdown.json",
+        "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/evidence/a-cold-and-candidate-crash-shutdown.json",
+        "bytes": 137,
+        "sha256": "529d0ee312c9f266cad4af30139bb8ec45d134d81f0d4ddf4a520fbb60e91e8e",
+        "blob_sha": "99488fe9143bdeb4890bdd6c72ea8880c6120097"
+      },
+      "independent_process_group_only": true,
+      "observed_returncode": -9,
+      "owned_pid": 1880384,
+      "signals_sent": [
+        "SIGKILL"
+      ]
+    },
+    {
+      "receipt": {
+        "name": "a-candidate-recover-and-inverse-crash-shutdown.json",
+        "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/evidence/a-candidate-recover-and-inverse-crash-shutdown.json",
+        "bytes": 137,
+        "sha256": "eef1d72bbe6628c8afd3da0824cf425b334532eff88af0b484ea7be495d699a1",
+        "blob_sha": "f5a86cdf1f26ab6bcc5fab5151f173003197f96f"
+      },
+      "independent_process_group_only": true,
+      "observed_returncode": -9,
+      "owned_pid": 1880660,
+      "signals_sent": [
+        "SIGKILL"
+      ]
+    },
+    {
+      "receipt": {
+        "name": "a-inverse-recover-and-executable-crash-shutdown.json",
+        "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/evidence/a-inverse-recover-and-executable-crash-shutdown.json",
+        "bytes": 137,
+        "sha256": "dc9cba82a29001c6f68c910d71f33126faa24c5c9afd0544706dcc66a3144e47",
+        "blob_sha": "8e2b9e63c6d34153e824fefde25071dd34e67713"
+      },
+      "independent_process_group_only": true,
+      "observed_returncode": -9,
+      "owned_pid": 1881105,
+      "signals_sent": [
+        "SIGKILL"
+      ]
+    },
+    {
+      "receipt": {
+        "name": "a-changed-executable-shutdown.json",
+        "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/evidence/a-changed-executable-shutdown.json",
+        "bytes": 136,
+        "sha256": "896207010de7f73c0104c4f6a0e895b90fcfdf5f7e1099220330beee25114fd3",
+        "blob_sha": "0356074156735a3b38c5df9bd6faf4150eb8c723"
+      },
+      "independent_process_group_only": true,
+      "observed_returncode": 0,
+      "owned_pid": 1881449,
+      "signals_sent": [
+        "SIGTERM"
+      ]
+    },
+    {
+      "receipt": {
+        "name": "b-other-owner-shutdown.json",
+        "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/evidence/b-other-owner-shutdown.json",
+        "bytes": 136,
+        "sha256": "132ef4cbe11e41c7e3041de19ab930bc02cdc2a4dc9ca5b4a379e59d7f5a4441",
+        "blob_sha": "2b245b5e7b71746a5105a035412e1b3720395c5d"
+      },
+      "independent_process_group_only": true,
+      "observed_returncode": 0,
+      "owned_pid": 1881641,
+      "signals_sent": [
+        "SIGTERM"
+      ]
+    }
+  ],
+  "actual_counts": {
+    "crash_attempts": 3,
+    "recover_wire_calls": 11,
+    "roundtrip_new_intents": 4,
+    "roundtrip_wire_calls": 5,
+    "rpc_wire_calls": 38,
+    "server_starts": 6,
+    "tool_calls": 26
+  },
+  "acceptance_wall_seconds": 9.779267743986566,
+  "owned_cleanup_wall_seconds": 0.004698454984463751,
+  "cleanup_errors": [],
+  "durable_complete_forward_results": 9,
+  "nonrefundable_phase_charges": 9,
+  "actual_total_forward_calls_claimed_exact": false,
+  "source_control_flow_forward_upper_bound": 12,
+  "pure_compiler_upper_bound": 9,
+  "optimizer_steps": 0,
+  "training_steps": 0,
+  "automatic_retry": false,
+  "production_deployment": false
+}

@@ -1,0 +1,118 @@
+{
+  "attempt_sha256": "949696766becf4d4b38a2bf40bd5a92531555b2fc756e2d81da63ee2b80a0c54",
+  "baseline_npz_sha256": "b5c2ac69d52cf6deb92bec6876dc0b8d3f70755f98d5ef24676a82e25a744032",
+  "candidate_npz_sha256": "a725bed0675092b43ee22ceb7d6fa0f77f9b6da33ba163424da7fc823f28e8bb",
+  "checkpoint_mutations": 0,
+  "comparisons": [
+    {
+      "absolute_tolerance": 0.0002,
+      "compared_values": 6912,
+      "maximum_absolute_difference": 1.6689300537109375e-06,
+      "name": "parent_pre_vs_numpy",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 1122
+    },
+    {
+      "absolute_tolerance": 2e-05,
+      "compared_values": 18432,
+      "maximum_absolute_difference": 1.2293457984924316e-07,
+      "name": "parent_embedding_vs_numpy",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 18426
+    },
+    {
+      "absolute_tolerance": 0.0002,
+      "compared_values": 6912,
+      "maximum_absolute_difference": 1.9073486328125e-06,
+      "name": "parent_pre_vs_historical",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 333
+    },
+    {
+      "absolute_tolerance": 2e-05,
+      "compared_values": 18432,
+      "maximum_absolute_difference": 1.564621925354004e-07,
+      "name": "parent_embedding_vs_historical",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 6190
+    },
+    {
+      "absolute_tolerance": 0.0002,
+      "compared_values": 6912,
+      "maximum_absolute_difference": 1.5497207641601562e-06,
+      "name": "candidate_pre_vs_derived_numpy",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 5882
+    },
+    {
+      "absolute_tolerance": 2e-05,
+      "compared_values": 18432,
+      "maximum_absolute_difference": 1.341104507446289e-07,
+      "name": "candidate_embedding_vs_derived_numpy",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 7929
+    },
+    {
+      "absolute_tolerance": 0.0002,
+      "compared_values": 6912,
+      "maximum_absolute_difference": 1.6689300537109375e-06,
+      "name": "restored_pre_vs_numpy",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 1122
+    },
+    {
+      "absolute_tolerance": 2e-05,
+      "compared_values": 18432,
+      "maximum_absolute_difference": 1.2293457984924316e-07,
+      "name": "restored_embedding_vs_numpy",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 18426
+    },
+    {
+      "absolute_tolerance": 0.0002,
+      "compared_values": 6912,
+      "maximum_absolute_difference": 1.9073486328125e-06,
+      "name": "restored_pre_vs_historical",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 333
+    },
+    {
+      "absolute_tolerance": 2e-05,
+      "compared_values": 18432,
+      "maximum_absolute_difference": 1.564621925354004e-07,
+      "name": "restored_embedding_vs_historical",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 6190
+    }
+  ],
+  "decoded_actual_phase_count": 3,
+  "held_out_quality_or_profit_claimed": false,
+  "journal_id": "88bd1b9b69a9f53642eb5041b571e055d936b03b6127ba479e9e6c0473ea862e",
+  "mode": "same_intent_triple",
+  "native_driver_provenance_verification_required": true,
+  "new_model_forwards": 0,
+  "passed": true,
+  "phase_sha256": {
+    "candidate": "8935175c2ec4df6a1186f86e2bee04b26199d8d653734dcdd46c92044cf679bd",
+    "parent": "86481d086b67ade5983d979022ab127b37123cfdc823e3a0aa42b8413add7166",
+    "restored": "d403671d0539b45a6ad2f5398798f80c1b6771fe06a2b2052f15cd72c71febee"
+  },
+  "plan_sha256": "1d9deb508e42c23c9243c95f8b9a749192e42510dab701e20e156430ee1a5403",
+  "restored_output_bit_identical": true,
+  "scalar_comparisons": 126720,
+  "schema": "hepta.avtext.independent-text-golden-check.v3",
+  "scope": "Complete already-observed fixed TEXT outputs; no new model execution or quality gain.",
+  "source_authenticated_by_numeric_checker": false,
+  "status": "PASS_FULL_TEXT_GOLDEN_PARITY",
+  "training_steps": 0
+}

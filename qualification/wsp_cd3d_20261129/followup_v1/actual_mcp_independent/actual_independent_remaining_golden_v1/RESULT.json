@@ -1,0 +1,358 @@
+{
+  "actual_result_sha256": "97136496777764d0ac118fd4422ee3d721a9f9e16c85e8b198cc0c3731b8b964",
+  "all_distinct_durable_phases_checked_in_union": 9,
+  "all_distinct_phase_output_scalars_in_union": 228096,
+  "automatic_retry": false,
+  "checker_sha256": "39b333861c66a7f0eb96677a5306e6681f92322fa4d53dca984bf87b37eba05f",
+  "controls_rerun": 0,
+  "distinct_reference_scalar_comparisons_in_union": 405504,
+  "global_ndu_optimality_claimed": false,
+  "new_distinct_phases_checked": 4,
+  "new_model_forwards": 0,
+  "new_optimizer_steps": 0,
+  "original_actual_counts": {
+    "crash_attempts": 3,
+    "recover_wire_calls": 11,
+    "roundtrip_new_intents": 4,
+    "roundtrip_wire_calls": 5,
+    "rpc_wire_calls": 38,
+    "server_starts": 6,
+    "tool_calls": 26
+  },
+  "original_complete_phase_results": 9,
+  "original_exact_total_forward_count_not_claimed": true,
+  "original_nonrefundable_phase_charges": 9,
+  "phase_instances_checked_this_increment": 5,
+  "prior_independent_result_sha256": "f19312134e2dd4203a31dda783237b4589098630ca494657efa97bae6a85841a",
+  "quality_gain_claimed": false,
+  "records": [
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-I",
+        "-B",
+        "/home/qian-qi/wsp-runtime-cd3d-20261128/text_golden_checker_v3_qualification/check_text_golden_v3.py",
+        "--baseline-npz",
+        "/home/qian-qi/.local/state/hepta-wsp-avtext-cd3d-20261128/workspace/research_repro/hepta_full_encoder_forward_v1/results/BASELINE_TRACE.npz",
+        "--output",
+        "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_independent_remaining_golden_v1/inverse_crash_complete-golden.json",
+        "--candidate-npz",
+        "/home/qian-qi/.local/state/hepta-wsp-avtext-cd3d-20261128/workspace/research_repro/hepta_full_encoder_forward_v1/results/predictive_zero_reparameterization_OUTPUT.npz",
+        "--parent-phase",
+        "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/aff5744869ace84dd200dabfe3ab4fa7cfa79569a9477c6ee715a61a43acb100/avtext-parent-result.json",
+        "--parent-sha256",
+        "18a99d42018bad7fccb2ea9b820e02f9fb0856680991972fe57c48f1b16d53e1",
+        "--candidate-phase",
+        "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/aff5744869ace84dd200dabfe3ab4fa7cfa79569a9477c6ee715a61a43acb100/avtext-candidate-result.json",
+        "--candidate-sha256",
+        "860a4c493b2235f7545f0098e4ac6f1063951cea9349559b23696b195f418b03",
+        "--restored-phase",
+        "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/aff5744869ace84dd200dabfe3ab4fa7cfa79569a9477c6ee715a61a43acb100/avtext-restored-result.json",
+        "--restored-sha256",
+        "51a52923b99b7f51ac87c7aa76a233b39f75e61d43fc9f393a48bf7789ec0659"
+      ],
+      "comparisons": [
+        {
+          "absolute_tolerance": 0.0002,
+          "compared_values": 6912,
+          "maximum_absolute_difference": 1.6689300537109375e-06,
+          "name": "parent_pre_vs_numpy",
+          "passed": true,
+          "values_exceeding_tolerance": 0,
+          "worst_flat_index": 1122
+        },
+        {
+          "absolute_tolerance": 2e-05,
+          "compared_values": 18432,
+          "maximum_absolute_difference": 1.2293457984924316e-07,
+          "name": "parent_embedding_vs_numpy",
+          "passed": true,
+          "values_exceeding_tolerance": 0,
+          "worst_flat_index": 18426
+        },
+        {
+          "absolute_tolerance": 0.0002,
+          "compared_values": 6912,
+          "maximum_absolute_difference": 1.9073486328125e-06,
+          "name": "parent_pre_vs_historical",
+          "passed": true,
+          "values_exceeding_tolerance": 0,
+          "worst_flat_index": 333
+        },
+        {
+          "absolute_tolerance": 2e-05,
+          "compared_values": 18432,
+          "maximum_absolute_difference": 1.564621925354004e-07,
+          "name": "parent_embedding_vs_historical",
+          "passed": true,
+          "values_exceeding_tolerance": 0,
+          "worst_flat_index": 6190
+        },
+        {
+          "absolute_tolerance": 0.0002,
+          "compared_values": 6912,
+          "maximum_absolute_difference": 1.5497207641601562e-06,
+          "name": "candidate_pre_vs_derived_numpy",
+          "passed": true,
+          "values_exceeding_tolerance": 0,
+          "worst_flat_index": 5882
+        },
+        {
+          "absolute_tolerance": 2e-05,
+          "compared_values": 18432,
+          "maximum_absolute_difference": 1.341104507446289e-07,
+          "name": "candidate_embedding_vs_derived_numpy",
+          "passed": true,
+          "values_exceeding_tolerance": 0,
+          "worst_flat_index": 7929
+        },
+        {
+          "absolute_tolerance": 0.0002,
+          "compared_values": 6912,
+          "maximum_absolute_difference": 1.6689300537109375e-06,
+          "name": "restored_pre_vs_numpy",
+          "passed": true,
+          "values_exceeding_tolerance": 0,
+          "worst_flat_index": 1122
+        },
+        {
+          "absolute_tolerance": 2e-05,
+          "compared_values": 18432,
+          "maximum_absolute_difference": 1.2293457984924316e-07,
+          "name": "restored_embedding_vs_numpy",
+          "passed": true,
+          "values_exceeding_tolerance": 0,
+          "worst_flat_index": 18426
+        },
+        {
+          "absolute_tolerance": 0.0002,
+          "compared_values": 6912,
+          "maximum_absolute_difference": 1.9073486328125e-06,
+          "name": "restored_pre_vs_historical",
+          "passed": true,
+          "values_exceeding_tolerance": 0,
+          "worst_flat_index": 333
+        },
+        {
+          "absolute_tolerance": 2e-05,
+          "compared_values": 18432,
+          "maximum_absolute_difference": 1.564621925354004e-07,
+          "name": "restored_embedding_vs_historical",
+          "passed": true,
+          "values_exceeding_tolerance": 0,
+          "worst_flat_index": 6190
+        }
+      ],
+      "controls_rerun": 0,
+      "exit_code": 0,
+      "killed": false,
+      "name": "inverse_crash_complete",
+      "new_model_forwards": 0,
+      "pid": 1935817,
+      "reaped": true,
+      "result": {
+        "bytes": 4115,
+        "name": "inverse_crash_complete-golden.json",
+        "sha256": "5e1a21861fb11246b1385674e658afdaca115aa8e1c06b6ee6b728a4a875d4db"
+      },
+      "scalar_comparisons": 126720,
+      "status": "PASS_FULL_TEXT_GOLDEN_PARITY",
+      "stderr": {
+        "bytes": 0,
+        "name": "inverse_crash_complete-stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 118,
+        "name": "inverse_crash_complete-stdout.txt",
+        "sha256": "88c8507baad9f950f5dcb051341f38999bc536a39ac1c8b1c32d52f8f1ecf3d4"
+      },
+      "wall_seconds": 0.1084677210310474
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-I",
+        "-B",
+        "/home/qian-qi/wsp-runtime-cd3d-20261128/text_golden_checker_v3_qualification/check_text_golden_v3.py",
+        "--baseline-npz",
+        "/home/qian-qi/.local/state/hepta-wsp-avtext-cd3d-20261128/workspace/research_repro/hepta_full_encoder_forward_v1/results/BASELINE_TRACE.npz",
+        "--output",
+        "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_independent_remaining_golden_v1/candidate_crash_parent-golden.json",
+        "--single-phase-role",
+        "parent",
+        "--single-phase",
+        "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/e3535dd648a303b5dc43a77499ce74122c65b5e43fd0a5b6b4c7f34e3d69487d/avtext-parent-result.json",
+        "--single-phase-sha256",
+        "8061490c8d76489beb332a190b3a7a473823bcb0d03eb8a7030c7864dfa1645f",
+        "--expected-journal-id",
+        "e3535dd648a303b5dc43a77499ce74122c65b5e43fd0a5b6b4c7f34e3d69487d",
+        "--expected-plan-sha256",
+        "f56f4ab9404591e8ffa0697fdcce7c07e5d3ef329112f18f47da072e5a752e02",
+        "--expected-attempt-sha256",
+        "c835da972aa7a703bfb17a25d20fef01bac002e4a67c8770d5d465e58a07804c",
+        "--expected-evaluator-source-sha256",
+        "10fbc5c8dadb758cf5f9ee242fa53ff1168d20e1c8ce4cfb00e43fbd024795de"
+      ],
+      "comparisons": [
+        {
+          "absolute_tolerance": 0.0002,
+          "compared_values": 6912,
+          "maximum_absolute_difference": 1.6689300537109375e-06,
+          "name": "parent_pre_vs_numpy",
+          "passed": true,
+          "values_exceeding_tolerance": 0,
+          "worst_flat_index": 1122
+        },
+        {
+          "absolute_tolerance": 2e-05,
+          "compared_values": 18432,
+          "maximum_absolute_difference": 1.2293457984924316e-07,
+          "name": "parent_embedding_vs_numpy",
+          "passed": true,
+          "values_exceeding_tolerance": 0,
+          "worst_flat_index": 18426
+        },
+        {
+          "absolute_tolerance": 0.0002,
+          "compared_values": 6912,
+          "maximum_absolute_difference": 1.9073486328125e-06,
+          "name": "parent_pre_vs_historical",
+          "passed": true,
+          "values_exceeding_tolerance": 0,
+          "worst_flat_index": 333
+        },
+        {
+          "absolute_tolerance": 2e-05,
+          "compared_values": 18432,
+          "maximum_absolute_difference": 1.564621925354004e-07,
+          "name": "parent_embedding_vs_historical",
+          "passed": true,
+          "values_exceeding_tolerance": 0,
+          "worst_flat_index": 6190
+        }
+      ],
+      "controls_rerun": 0,
+      "exit_code": 0,
+      "killed": false,
+      "name": "candidate_crash_parent",
+      "new_model_forwards": 0,
+      "pid": 1935819,
+      "reaped": true,
+      "result": {
+        "bytes": 2294,
+        "name": "candidate_crash_parent-golden.json",
+        "sha256": "5a7107059d731014a10dcde912ea180e3e63324d47dbfd759866f25ac3c77125"
+      },
+      "scalar_comparisons": 50688,
+      "status": "PASS_SINGLE_ORIGINAL_TEXT_GOLDEN_PARITY",
+      "stderr": {
+        "bytes": 0,
+        "name": "candidate_crash_parent-stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 129,
+        "name": "candidate_crash_parent-stdout.txt",
+        "sha256": "03cda2709c6c3f91b7f42aa1b933a9582c350b2835a9272d70609514fd413635"
+      },
+      "wall_seconds": 0.07182696595555171
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-I",
+        "-B",
+        "/home/qian-qi/wsp-runtime-cd3d-20261128/text_golden_checker_v3_qualification/check_text_golden_v3.py",
+        "--baseline-npz",
+        "/home/qian-qi/.local/state/hepta-wsp-avtext-cd3d-20261128/workspace/research_repro/hepta_full_encoder_forward_v1/results/BASELINE_TRACE.npz",
+        "--output",
+        "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_independent_remaining_golden_v1/changed_executable_parent-golden.json",
+        "--single-phase-role",
+        "parent",
+        "--single-phase",
+        "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/c5370704a6bbf153c568d8637d5c6c80024f66deadb9566f350bf64f82c07bc4/avtext-parent-result.json",
+        "--single-phase-sha256",
+        "5e028c4b3bb29c440e5357861c3637b572c56ec01f2ad72fe4116906d9ac09b0",
+        "--expected-journal-id",
+        "c5370704a6bbf153c568d8637d5c6c80024f66deadb9566f350bf64f82c07bc4",
+        "--expected-plan-sha256",
+        "fe4f949f684a755282d4abbe26ec98e8b1b93dc132e4435f8e05a9d3ac5a347d",
+        "--expected-attempt-sha256",
+        "cddee9553356ae2b8e80d2b7f4fc611b9cbafb33ff8dbf7a41b28ffc1e4c4943",
+        "--expected-evaluator-source-sha256",
+        "10fbc5c8dadb758cf5f9ee242fa53ff1168d20e1c8ce4cfb00e43fbd024795de"
+      ],
+      "comparisons": [
+        {
+          "absolute_tolerance": 0.0002,
+          "compared_values": 6912,
+          "maximum_absolute_difference": 1.6689300537109375e-06,
+          "name": "parent_pre_vs_numpy",
+          "passed": true,
+          "values_exceeding_tolerance": 0,
+          "worst_flat_index": 1122
+        },
+        {
+          "absolute_tolerance": 2e-05,
+          "compared_values": 18432,
+          "maximum_absolute_difference": 1.2293457984924316e-07,
+          "name": "parent_embedding_vs_numpy",
+          "passed": true,
+          "values_exceeding_tolerance": 0,
+          "worst_flat_index": 18426
+        },
+        {
+          "absolute_tolerance": 0.0002,
+          "compared_values": 6912,
+          "maximum_absolute_difference": 1.9073486328125e-06,
+          "name": "parent_pre_vs_historical",
+          "passed": true,
+          "values_exceeding_tolerance": 0,
+          "worst_flat_index": 333
+        },
+        {
+          "absolute_tolerance": 2e-05,
+          "compared_values": 18432,
+          "maximum_absolute_difference": 1.564621925354004e-07,
+          "name": "parent_embedding_vs_historical",
+          "passed": true,
+          "values_exceeding_tolerance": 0,
+          "worst_flat_index": 6190
+        }
+      ],
+      "controls_rerun": 0,
+      "exit_code": 0,
+      "killed": false,
+      "name": "changed_executable_parent",
+      "new_model_forwards": 0,
+      "pid": 1935820,
+      "reaped": true,
+      "result": {
+        "bytes": 2294,
+        "name": "changed_executable_parent-golden.json",
+        "sha256": "06be071c6cf3216b405cfed64dcc5430ff7bf0b1d31a5f39f2ba47a7ff3204ce"
+      },
+      "scalar_comparisons": 50688,
+      "status": "PASS_SINGLE_ORIGINAL_TEXT_GOLDEN_PARITY",
+      "stderr": {
+        "bytes": 0,
+        "name": "changed_executable_parent-stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 129,
+        "name": "changed_executable_parent-stdout.txt",
+        "sha256": "03cda2709c6c3f91b7f42aa1b933a9582c350b2835a9272d70609514fd413635"
+      },
+      "wall_seconds": 0.06643798103323206
+    }
+  ],
+  "repeated_restored_phase_only_to_form_same_intent_triple": 1,
+  "scalar_comparisons_with_original_and_reference": 228096,
+  "schema": "hepta.avtext.actual-independent-golden-recheck.v1",
+  "scope": "Increment covers inverse-crash same-intent triple and the two remaining parent phases. In union with prior review, all nine durable complete phases are checked; one restored phase is decoded again solely for a valid same-intent triple. No new model calls or nonexistent changed-executable restored output.",
+  "status": "PASS",
+  "total_scalar_comparisons_both_rechecks_including_required_repeat": 456192,
+  "wall_seconds": 0.31952517200261354
+}

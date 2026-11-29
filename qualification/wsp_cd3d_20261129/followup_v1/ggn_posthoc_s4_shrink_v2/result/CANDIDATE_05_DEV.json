@@ -1,0 +1,83 @@
+{
+  "alpha": 0.21875,
+  "dev": {
+    "device": "cpu",
+    "dtype": "float32",
+    "excluded_future_edit_rows": 84,
+    "groups": {
+      "current": {
+        "correct": 9,
+        "integer_top1_fraction": [
+          9,
+          83
+        ],
+        "mask_sha256_u8_in_original_row_order": "6d02b3f1d7937af1f7f53f76aa26ab12cd85654d01e73b781a9aabe45d20dfc7",
+        "n": 83,
+        "nll": 4.368072986602783,
+        "top1": 0.10843373835086823
+      },
+      "past": {
+        "correct": 29,
+        "integer_top1_fraction": [
+          29,
+          476
+        ],
+        "mask_sha256_u8_in_original_row_order": "0389ab839ab39019df4e16a11933451b25988d7137b6baa82979721d53b9a7ec",
+        "n": 476,
+        "nll": 4.000146865844727,
+        "top1": 0.06092436984181404
+      },
+      "protected": {
+        "correct": 118,
+        "integer_top1_fraction": [
+          118,
+          504
+        ],
+        "mask_sha256_u8_in_original_row_order": "a5310bf6ed16cbbd44bfe9d6738ddd57967c8ee3c404a5904cec628dc65be495",
+        "n": 504,
+        "nll": 2.8861358165740967,
+        "top1": 0.2341269850730896
+      }
+    },
+    "label_payload_sha256_i64le": "3b92c0f686c7f7b0ad2f6cce8ef830f6e01286c44c9ff064cddb84efedac68e0",
+    "logits": {
+      "bytes": 330336,
+      "name": "CANDIDATE_05_DEV_LOGITS.f32le",
+      "sha256": "7fc23db5794c6cb22a1bc48529f95664e6102543455bf42e46ae84af75c7316e"
+    },
+    "operation": "original pinned beta.projected",
+    "predicted_class_sha256_i64le": "1e190432a1aae56d706d34e1ed323ebfd5513c69725e871bc7fe21cc71e96d15",
+    "projection_seconds": 0.000791013240814209,
+    "target_payload_sha256_i64le": "04eff1b5156e88f5412dec88d976cc825ea325f2ddd22a997a179143f8e49488",
+    "total_query_rows": 1147
+  },
+  "dev_gate": {
+    "components": {
+      "current_nll_gain_minus_0p10": 0.3490160942077637,
+      "past_nll_gain_minus_0p05": 0.4438664436340332,
+      "protected_0p02_minus_top1_loss": 0.0021428656578064142,
+      "protected_0p10_minus_nll_increase": 0.04164705276489267
+    },
+    "dev_integer_loss_max_10_additional_check": true,
+    "held_uses_original_float32_top1_gate": false,
+    "original_beta_slack": 0.0021428656578064142,
+    "passed": true,
+    "protected_correct_loss": 9,
+    "protected_n": 504
+  },
+  "fraction": [
+    7,
+    32
+  ],
+  "head": {
+    "bytes": 98304,
+    "name": "CANDIDATE_05_HEAD.f32le",
+    "sha256": "1e4a2b7b16e7ef6948ef7641f05ee0d29baab784abd0885c1887e6cf439216aa"
+  },
+  "head_dtype": "<f4",
+  "head_shape": [
+    96,
+    256
+  ],
+  "index": 5
+}

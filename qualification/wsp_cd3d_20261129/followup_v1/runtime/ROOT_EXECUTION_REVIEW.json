@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.avtext-derived.root-final-execution-review.v1",
+  "status": "PASS_FOR_ONE_FROZEN_ACTUAL_MCP_RUN",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "pr": 183,
+    "commit": "c1ae4b51f70224a1c75e5c01449d627b959c1dfa",
+    "tree": "ea9414687baacabd33b3ba9e8cbe43d41c3238b2",
+    "kernel_source_sha256": "10fbc5c8dadb758cf5f9ee242fa53ff1168d20e1c8ce4cfb00e43fbd024795de",
+    "transaction_implementation_sha256": "ed0a79e026347899843f69169f8839c2eb3573931f4be3324e04914effc0e700"
+  },
+  "binary": {
+    "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/ci_package_c1ae4_pr_verified_v4/bin/hepta-runtime",
+    "bytes": 26759992,
+    "sha256": "7b028080795d3b819a9578e0e61d8e12ed31fb87554f64b0af945c976f204b66",
+    "ci_run_id": 46227854140,
+    "ci_run_attempt": 1,
+    "artifact_id": 15299230735
+  },
+  "protocol": {
+    "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/qualification/actual_mcp/PROTOCOL_FROZEN_V3.json",
+    "bytes": 14223,
+    "sha256": "d04946492268ce915ee5f508d167f3955205c7918666d37a5807de96afbaf7ab"
+  },
+  "plan": {
+    "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/plan.json",
+    "bytes": 7020,
+    "sha256": "a1c36b33e661936e4d9c1827da272f57906366cd34061104159d633e176aab58"
+  },
+  "complete_ci_independent_readback": [
+    {
+      "run_id": 46227854140,
+      "run_attempt": 1,
+      "head_sha": "c1ae4b51f70224a1c75e5c01449d627b959c1dfa",
+      "head_branch": "codex/wsp-avtext-derived-runtime-20261128-cd3d",
+      "path": ".github/workflows/ci.yml",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 46227850593,
+      "run_attempt": 1,
+      "head_sha": "c1ae4b51f70224a1c75e5c01449d627b959c1dfa",
+      "head_branch": "codex/wsp-avtext-derived-runtime-20261128-cd3d",
+      "path": ".github/workflows/ci.yml",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "all_six_original_runs_independently_confirmed_success": true,
+  "artifact": {
+    "id": 15299230735,
+    "digest": "sha256:35da3faf1c58d8d48572ff603fab22b57af18bccba3caadf4bdaffd4c1815a00",
+    "bytes": 13483927,
+    "name": "weight-source-bound-research-c1ae4b51f70224a1c75e5c01449d627b959c1dfa-1"
+  },
+  "prior_driver_and_transport_full_source_reviews_preserved": true,
+  "independent_checker_controls": 19,
+  "cross_binding_checks": "All current source/tree/root-lock/run-attempt/artifact/manifest/ELF/driver/transport/checker/parent/tokens/goldens/plan and budgets match.",
+  "execution_scope": "Already observed fixed lookup TEXT72x12 conservation fold. New feature column zero; no predictive capability, raw AV, held-out quality, production or global NDU claim.",
+  "maximums": {
+    "server_starts": 6,
+    "rpc_wire_calls": 40,
+    "tool_calls": 27,
+    "roundtrip_wire_calls": 5,
+    "roundtrip_new_intents": 4,
+    "recover_wire_calls": 12,
+    "crash_attempts": 3,
+    "complete_or_partial_text_forwards": 12,
+    "pure_compiler_invocations": 9,
+    "optimizer_steps": 0,
+    "training_steps": 0,
+    "acceptance_wall_seconds": 240,
+    "server_cpu_seconds": 120,
+    "server_address_space_bytes": 2147483648,
+    "server_tokio_worker_threads": 2
+  },
+  "original_window_contract": {
+    "one_original_window_per_intent": true,
+    "original_attempt_seconds": 60,
+    "phase_seconds": 20,
+    "maximum_phase_dispatches_per_original_intent": {
+      "parent": 1,
+      "candidate": 1,
+      "restored": 1
+    },
+    "recovery_may_extend_or_refresh_original_window": false,
+    "charged_phase_may_be_refunded_or_replayed": false,
+    "expiration_behavior": "Exact inverse remains permitted and is attempted before the driver fails live-window qualification; a new restored forward remains forbidden after expiry or when its original charge was already spent.",
+    "missed_candidate_or_inverse_crash_boundary": "FAIL with original evidence/cost retained; no replacement intent, boundary retry or new forward allowance.",
+    "changed_executable_behavior": "Exact inverse only; require source/executable refusal before any new restored phase charge and separately prove the original window was still live."
+  },
+  "authorization": "Execute the existing sealed driver once using this frozen plan. No new intent or refreshed window after a missed boundary, expired attempt, interrupted phase or failure; exact inverse remains required. No deployment.",
+  "actual_forwards_before_this_review": 0
+}

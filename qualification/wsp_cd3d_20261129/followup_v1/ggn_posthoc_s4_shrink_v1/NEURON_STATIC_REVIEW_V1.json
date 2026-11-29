@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.ggn.posthoc-s4-shrink-independent-source-review.v1",
+  "reviewer": "root/neuron_resume",
+  "review_time_utc": "2026-11-29 06:46 UTC",
+  "result": "PASS_SOURCE_REVIEW_ONLY",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "sources": [
+    {
+      "name": "ggn_shrink_worker_v1",
+      "bytes": 27360,
+      "sha256": "8be7c6504d224f57f8b19f7866ec44da3745a135f304155fb2d8430577e46b03",
+      "git_blob": "8f09fc304f663df82376dca7fb678c9146963741",
+      "complete_source_read": true,
+      "independent_utf8_sha256_recomputed": true
+    },
+    {
+      "name": "ggn_shrink_protocol_v1",
+      "bytes": 17020,
+      "sha256": "8b300578a0bd2b0ec75fa9e1a8a251abad3f98d26f2b1f73065be6bc25b0bb1c",
+      "git_blob": "dfe611df2bb625c420cf1cc5c28627eed68cdcb8",
+      "complete_source_read": true,
+      "independent_utf8_sha256_recomputed": true
+    },
+    {
+      "name": "ggn_shrink_supervisor_v1",
+      "bytes": 11925,
+      "sha256": "cd1944f01ec5d5c928f44daa2d29ccea30b5abd3f1c04ad4b7633183f19ff579",
+      "git_blob": "264d585eff2c8601a6ece897563cef30c353fa13",
+      "complete_source_read": true,
+      "independent_utf8_sha256_recomputed": true
+    }
+  ],
+  "primary_cross_checks": {
+    "original_beta": {
+      "bytes": 12474,
+      "sha256": "c7f9e3443c9403cc0603c9bae32434323d59fcc89c4166fd7f62c547192580e1",
+      "functions_read_in_full": [
+        "projected",
+        "metrics",
+        "slack"
+      ],
+      "module_imported": false
+    },
+    "executed_transport_study": {
+      "bytes": 35846,
+      "sha256": "ac36a4d020b79962de6c33550fe07c76e1aade9371a55ef0e4593c03de3aa6d5",
+      "function_read_in_full": "fit_transport",
+      "finding": "transport is advanced by fit_stage before creating each deployment head; deployment alpha/head is not fed into the next transport update"
+    }
+  },
+  "checks": [
+    {
+      "name": "fixed_candidate_order",
+      "result": "PASS",
+      "detail": "Eight predeclared descending dyadic alphas 255/1024,127/512,63/256,31/128,15/64,7/32,3/16,1/8. All eight scored once; first passing index is largest alpha within this finite grid."
+    },
+    {
+      "name": "raw_head_operation_and_parity",
+      "result": "PASS",
+      "detail": "Candidate head uses original F64 W0+alpha*(RAW_s4-W0) eager operation order then F32 cast. Existing alpha=.25 reconstructed bytes must equal original HEADS.s4 and pinned payload SHA before any new selection; .25 metrics are historical reference, not re-scored."
+    },
+    {
+      "name": "source_scoring",
+      "result": "PASS",
+      "detail": "Only AST-selected original projected/metrics/slack function definitions are compiled, without importing original top-level study or beta. Original F32 normalize, cross entropy, argmax first tie behavior, class remap, source masks and float quality slack are preserved."
+    },
+    {
+      "name": "parent_first_and_dev_gates",
+      "result": "PASS",
+      "detail": "Fresh parent DEV is first scoring call, fixed current/past/protected counts 6/25/127 with denominators83/476/504 and NLL/top1 absolute tolerance2e-6. Original four gates retained; additional protected DEV integer net correct-count loss<=10 checks the desired10/504 boundary."
+    },
+    {
+      "name": "held_order",
+      "result": "PASS",
+      "detail": "All8 DEV outputs written before choice. Selected head readback, create-only selection seal, file+directory fsync and seal readback precede HELD_ACCESS_STARTED and held payload loading. No candidate means ABSTAIN and no held payload decoding. Selected held head is reconstructed from sealed bytes; held text/W0 must byte-match basis. No reselection on failure."
+    },
+    {
+      "name": "budget_arithmetic",
+      "result": "PASS",
+      "detail": "At most9 DEV calls*1147 plus2 held calls*1311=12945 query rows; times72 columns=932040 score pairs. Accounting is debited and persisted before every head call and never refunded. No encoder forward, training array decode, fit, optimizer, gradient or quarter-head score call in worker."
+    },
+    {
+      "name": "custody",
+      "result": "PASS",
+      "detail": "Pinned input snapshots through stable O_NOFOLLOW regular descriptors; original basis link_count2 preserved, others pinned1. Only named NPZ arrays are semantically decoded, pickle disabled. Output names flat and create-only. Source/runtime/data/full file and payload pins retained."
+    },
+    {
+      "name": "one_child_supervision",
+      "result": "PASS",
+      "detail": "Unique output directory plus exclusive intent/worker-start claim prevents replay. Child-only process group; finite90s worker/100s active supervisor,60CPU,16GiBAS, sampled2GiBRSS plus child rusage final check. Kill/reap owned child on failure. No automatic retry."
+    },
+    {
+      "name": "scope_and_provenance",
+      "result": "PASS",
+      "detail": "Original GGN remains gradient-based. This finite posthoc deployment shrink is no-new-gradient but label-selected. Historical held is already seen. Original17/18 remains immutable; any composite18/18 means17historical+1new case. No global optimum/equal-quality speedup/checkpoint deployment/trading-profit/native-MCP qualification."
+    }
+  ],
+  "limitations": [
+    "Static source review does not establish a successful scientific run or a qualifying alpha.",
+    "Budget declarations are monitored/process acceptance bounds, not an OS hard-real-time scheduling guarantee.",
+    "Runtime pins cover named files, not the full transitive dynamic-link closure, as explicitly declared.",
+    "Research [96,256] head is not directly the checkpoint [256,96] tensor; future deployment needs explicit transpose/identity/qualification and is not authorized by this review.",
+    "All performance/quality claims require the actual one-shot process, charge, seal and RESULT receipts."
+  ],
+  "review_cost": {
+    "new_scientific_executions": 0,
+    "torch_imports": 0,
+    "npz_payloads_read_or_decoded": 0,
+    "new_labels_read": 0,
+    "model_forwards": 0,
+    "training_steps": 0,
+    "source_hash_recomputations": 5
+  },
+  "execution_decision": "No source blocker found for the single frozen bounded experiment. Root owns the final single-run authorization; this peer review does not itself launch it."
+}

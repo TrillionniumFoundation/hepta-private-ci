@@ -1,0 +1,89 @@
+{
+  "argv": [
+    "/usr/bin/python3.14",
+    "-I",
+    "-B",
+    "/home/qian-qi/wsp-runtime-cd3d-20261128/text_golden_checker_v3_qualification/check_text_golden_v3.py",
+    "--baseline-npz",
+    "/home/qian-qi/.local/state/hepta-wsp-avtext-cd3d-20261128/workspace/research_repro/hepta_full_encoder_forward_v1/results/BASELINE_TRACE.npz",
+    "--output",
+    "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_independent_remaining_golden_v1/candidate_crash_parent-golden.json",
+    "--single-phase-role",
+    "parent",
+    "--single-phase",
+    "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/e3535dd648a303b5dc43a77499ce74122c65b5e43fd0a5b6b4c7f34e3d69487d/avtext-parent-result.json",
+    "--single-phase-sha256",
+    "8061490c8d76489beb332a190b3a7a473823bcb0d03eb8a7030c7864dfa1645f",
+    "--expected-journal-id",
+    "e3535dd648a303b5dc43a77499ce74122c65b5e43fd0a5b6b4c7f34e3d69487d",
+    "--expected-plan-sha256",
+    "f56f4ab9404591e8ffa0697fdcce7c07e5d3ef329112f18f47da072e5a752e02",
+    "--expected-attempt-sha256",
+    "c835da972aa7a703bfb17a25d20fef01bac002e4a67c8770d5d465e58a07804c",
+    "--expected-evaluator-source-sha256",
+    "10fbc5c8dadb758cf5f9ee242fa53ff1168d20e1c8ce4cfb00e43fbd024795de"
+  ],
+  "comparisons": [
+    {
+      "absolute_tolerance": 0.0002,
+      "compared_values": 6912,
+      "maximum_absolute_difference": 1.6689300537109375e-06,
+      "name": "parent_pre_vs_numpy",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 1122
+    },
+    {
+      "absolute_tolerance": 2e-05,
+      "compared_values": 18432,
+      "maximum_absolute_difference": 1.2293457984924316e-07,
+      "name": "parent_embedding_vs_numpy",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 18426
+    },
+    {
+      "absolute_tolerance": 0.0002,
+      "compared_values": 6912,
+      "maximum_absolute_difference": 1.9073486328125e-06,
+      "name": "parent_pre_vs_historical",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 333
+    },
+    {
+      "absolute_tolerance": 2e-05,
+      "compared_values": 18432,
+      "maximum_absolute_difference": 1.564621925354004e-07,
+      "name": "parent_embedding_vs_historical",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 6190
+    }
+  ],
+  "controls_rerun": 0,
+  "exit_code": 0,
+  "killed": false,
+  "name": "candidate_crash_parent",
+  "new_model_forwards": 0,
+  "pid": 1935819,
+  "reaped": true,
+  "result": {
+    "bytes": 2294,
+    "name": "candidate_crash_parent-golden.json",
+    "sha256": "5a7107059d731014a10dcde912ea180e3e63324d47dbfd759866f25ac3c77125"
+  },
+  "scalar_comparisons": 50688,
+  "status": "PASS_SINGLE_ORIGINAL_TEXT_GOLDEN_PARITY",
+  "stderr": {
+    "bytes": 0,
+    "name": "candidate_crash_parent-stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 129,
+    "name": "candidate_crash_parent-stdout.txt",
+    "sha256": "03cda2709c6c3f91b7f42aa1b933a9582c350b2835a9272d70609514fd413635"
+  },
+  "wall_seconds": 0.07182696595555171
+}

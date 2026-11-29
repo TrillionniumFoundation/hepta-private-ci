@@ -1,0 +1,912 @@
+{
+  "schema": "hepta.avtext-derived.actual-mcp-readback-summary.v1",
+  "status": "DRIVER_PASS_FULL_PRIMARY_EVIDENCE_READBACK_INDEPENDENT_RECHECK_PENDING",
+  "result": {
+    "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/evidence/RESULT.json",
+    "bytes": 136799,
+    "sha256": "97136496777764d0ac118fd4422ee3d721a9f9e16c85e8b198cc0c3731b8b964",
+    "blob_sha": "2a030728ad66f771beb64296ba330d2244911147"
+  },
+  "source_commit": "c1ae4b51f70224a1c75e5c01449d627b959c1dfa",
+  "binary_sha256": "7b028080795d3b819a9578e0e61d8e12ed31fb87554f64b0af945c976f204b66",
+  "counts": {
+    "crash_attempts": 3,
+    "recover_wire_calls": 11,
+    "roundtrip_new_intents": 4,
+    "roundtrip_wire_calls": 5,
+    "rpc_wire_calls": 38,
+    "server_starts": 6,
+    "tool_calls": 26
+  },
+  "expected_counts": {
+    "server_starts": 6,
+    "rpc_wire_calls": 38,
+    "tool_calls": 26,
+    "roundtrip_wire_calls": 5,
+    "roundtrip_new_intents": 4,
+    "recover_wire_calls": 11,
+    "crash_attempts": 3
+  },
+  "hard_budget": {
+    "automatic_retry": false,
+    "complete_and_partial_forward_upper_bound": 12,
+    "crash_attempts": 3,
+    "pure_compiler_upper_bound": 9,
+    "recover_wire_calls": 12,
+    "roundtrip_new_intents": 4,
+    "roundtrip_wire_calls": 5,
+    "rpc_wire_calls": 40,
+    "server_address_space_bytes": 2147483648,
+    "server_cpu_seconds": 120,
+    "server_starts": 6,
+    "server_tokio_worker_threads": 2,
+    "tool_calls": 27,
+    "training_steps": 0,
+    "wall_seconds": 240
+  },
+  "source_control_flow_forward_upper_bound": 12,
+  "durable_complete_forward_results": 9,
+  "nonrefundable_phase_charges": 9,
+  "charged_unknown_partial_phases": 0,
+  "actual_total_forward_calls_claimed_exact": false,
+  "pure_compiler_upper_bound": 9,
+  "acceptance_wall_seconds": 9.779267743986566,
+  "cases": [
+    {
+      "name": "candidate_crash",
+      "journal_id": "e3535dd648a303b5dc43a77499ce74122c65b5e43fd0a5b6b4c7f34e3d69487d",
+      "plan_sha256": "f56f4ab9404591e8ffa0697fdcce7c07e5d3ef329112f18f47da072e5a752e02",
+      "attempt_sha256": "c835da972aa7a703bfb17a25d20fef01bac002e4a67c8770d5d465e58a07804c",
+      "status": "RESTORED_WITHOUT_COMPLETE_QUALIFICATION",
+      "changed_words": 19008,
+      "changed_bytes": 72658,
+      "tensor_members": 12,
+      "candidate_sha256": "ec7980bf421cca47c666d65d07cd5e68ef5fc66ae064fb298597bb904a579f49",
+      "inverse_sha256": "255031c5ddab84733967a3dc595c6075dbfce0e4b1f912e50e03b311c466b94b",
+      "complete_function_inverse_verified": true,
+      "restored_output_bit_identical": true,
+      "errors": [],
+      "phase_ledger": {
+        "charged_phase_replayed": false,
+        "completed_forward_calls_with_durable_results": 2,
+        "maximum_forward_calls": 3,
+        "optimizer_steps": 0,
+        "original_roundtrip_preparation_wall_seconds": 0.074346519,
+        "phase_refunds": false,
+        "phases": [
+          {
+            "charged": true,
+            "complete_forward_observed": true,
+            "error": null,
+            "output_sha256": "7680a8cf986965896c01ab3bfebe9aef63895f73a0154b831b034aa476086e2f",
+            "partial_work_unknown": false,
+            "phase": "parent",
+            "result_path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/e3535dd648a303b5dc43a77499ce74122c65b5e43fd0a5b6b4c7f34e3d69487d/avtext-parent-result.json",
+            "result_sha256": "8061490c8d76489beb332a190b3a7a473823bcb0d03eb8a7030c7864dfa1645f",
+            "within_original_deadline": true
+          },
+          {
+            "charged": false,
+            "complete_forward_observed": false,
+            "error": null,
+            "output_sha256": null,
+            "partial_work_unknown": false,
+            "phase": "candidate",
+            "result_path": null,
+            "result_sha256": null,
+            "within_original_deadline": null
+          },
+          {
+            "charged": true,
+            "complete_forward_observed": true,
+            "error": null,
+            "output_sha256": "7680a8cf986965896c01ab3bfebe9aef63895f73a0154b831b034aa476086e2f",
+            "partial_work_unknown": false,
+            "phase": "restored",
+            "result_path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/e3535dd648a303b5dc43a77499ce74122c65b5e43fd0a5b6b4c7f34e3d69487d/avtext-restored-result.json",
+            "result_sha256": "b90086c9e4cf8f019140534ba570d8427e4e256336974416d59452b466c1cf93",
+            "within_original_deadline": true
+          }
+        ],
+        "reserved_forward_cap": 2,
+        "reserved_phase_count": 2,
+        "schema": "hepta.avtext-derived.cost-ledger.v1",
+        "standalone_prepare_cost_included_here": false,
+        "unobserved_partial_work_possible": false
+      },
+      "crash_boundary": {
+        "SIGSTOP_observed": true,
+        "artifact_id": "wc1_ff5a1009379fd2351f285c79c7caa21e69f6ff435829266034f1205521144363",
+        "attempt_sha256": "c835da972aa7a703bfb17a25d20fef01bac002e4a67c8770d5d465e58a07804c",
+        "automatic_retry": false,
+        "case": "candidate_crash",
+        "intent_sha256": "ff47957b19902c141c13338e71b6d0b67fc2ab524b7700686e54ae06d82c8edf",
+        "inverse_ids_before_kill": [],
+        "inverse_mode": false,
+        "live_original_clocks": {
+          "boot_id": "4477367b-056e-4199-8615-ee84a00d0786",
+          "boottime_nanoseconds": 274399810348165,
+          "remaining_seconds": 59.434,
+          "wall_unix_ms": 1795934821969
+        },
+        "original_window": {
+          "created_unix_ms": 1795934821403,
+          "expires_unix_ms": 1795934881403,
+          "native_boot_clock": {
+            "boot_id": "4477367b-056e-4199-8615-ee84a00d0786",
+            "boottime_nanoseconds": 274399244468466
+          }
+        },
+        "owned_pid": 1880384,
+        "phase_files": {
+          "avtext-candidate-charge.json": null,
+          "avtext-candidate-result.json": null,
+          "avtext-parent-charge.json": {
+            "bytes": 976,
+            "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/e3535dd648a303b5dc43a77499ce74122c65b5e43fd0a5b6b4c7f34e3d69487d/avtext-parent-charge.json",
+            "sha256": "e0ca872343af2f383e5ba8a7988093f9916419249df304007b59c04ac2815aad"
+          },
+          "avtext-parent-result.json": {
+            "bytes": 204406,
+            "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/e3535dd648a303b5dc43a77499ce74122c65b5e43fd0a5b6b4c7f34e3d69487d/avtext-parent-result.json",
+            "sha256": "8061490c8d76489beb332a190b3a7a473823bcb0d03eb8a7030c7864dfa1645f"
+          },
+          "avtext-restored-charge.json": null,
+          "avtext-restored-result.json": null
+        },
+        "publication_names": [
+          "wc1_ff5a1009379fd2351f285c79c7caa21e69f6ff435829266034f1205521144363"
+        ]
+      },
+      "recovery_running_executable_sha256": "7b028080795d3b819a9578e0e61d8e12ed31fb87554f64b0af945c976f204b66"
+    },
+    {
+      "name": "changed_executable",
+      "journal_id": "c5370704a6bbf153c568d8637d5c6c80024f66deadb9566f350bf64f82c07bc4",
+      "plan_sha256": "fe4f949f684a755282d4abbe26ec98e8b1b93dc132e4435f8e05a9d3ac5a347d",
+      "attempt_sha256": "cddee9553356ae2b8e80d2b7f4fc611b9cbafb33ff8dbf7a41b28ffc1e4c4943",
+      "status": "RESTORED_WITHOUT_COMPLETE_QUALIFICATION",
+      "changed_words": 19008,
+      "changed_bytes": 72658,
+      "tensor_members": 12,
+      "candidate_sha256": "ec7980bf421cca47c666d65d07cd5e68ef5fc66ae064fb298597bb904a579f49",
+      "inverse_sha256": "255031c5ddab84733967a3dc595c6075dbfce0e4b1f912e50e03b311c466b94b",
+      "complete_function_inverse_verified": true,
+      "restored_output_bit_identical": false,
+      "errors": [
+        {
+          "error": "saved AVText source or executable differs; inverse only, no new model work",
+          "stage": "restored_forward"
+        }
+      ],
+      "phase_ledger": {
+        "charged_phase_replayed": false,
+        "completed_forward_calls_with_durable_results": 1,
+        "maximum_forward_calls": 3,
+        "optimizer_steps": 0,
+        "original_roundtrip_preparation_wall_seconds": 0.096127795,
+        "phase_refunds": false,
+        "phases": [
+          {
+            "charged": true,
+            "complete_forward_observed": true,
+            "error": null,
+            "output_sha256": "7680a8cf986965896c01ab3bfebe9aef63895f73a0154b831b034aa476086e2f",
+            "partial_work_unknown": false,
+            "phase": "parent",
+            "result_path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/c5370704a6bbf153c568d8637d5c6c80024f66deadb9566f350bf64f82c07bc4/avtext-parent-result.json",
+            "result_sha256": "5e028c4b3bb29c440e5357861c3637b572c56ec01f2ad72fe4116906d9ac09b0",
+            "within_original_deadline": true
+          },
+          {
+            "charged": false,
+            "complete_forward_observed": false,
+            "error": null,
+            "output_sha256": null,
+            "partial_work_unknown": false,
+            "phase": "candidate",
+            "result_path": null,
+            "result_sha256": null,
+            "within_original_deadline": null
+          },
+          {
+            "charged": false,
+            "complete_forward_observed": false,
+            "error": null,
+            "output_sha256": null,
+            "partial_work_unknown": false,
+            "phase": "restored",
+            "result_path": null,
+            "result_sha256": null,
+            "within_original_deadline": null
+          }
+        ],
+        "reserved_forward_cap": 1,
+        "reserved_phase_count": 1,
+        "schema": "hepta.avtext-derived.cost-ledger.v1",
+        "standalone_prepare_cost_included_here": false,
+        "unobserved_partial_work_possible": false
+      },
+      "crash_boundary": {
+        "SIGSTOP_observed": true,
+        "artifact_id": "wc1_8a0ff839e2cc10cd524ca050ba68190ce135e9ab8a5f62d2c871d7151eab4914",
+        "attempt_sha256": "cddee9553356ae2b8e80d2b7f4fc611b9cbafb33ff8dbf7a41b28ffc1e4c4943",
+        "automatic_retry": false,
+        "case": "changed_executable",
+        "intent_sha256": "91366c9ddbaf98a32beb4cb86a743269aee863dc115569abf8c0580a59aa47b1",
+        "inverse_ids_before_kill": [],
+        "inverse_mode": false,
+        "live_original_clocks": {
+          "boot_id": "4477367b-056e-4199-8615-ee84a00d0786",
+          "boottime_nanoseconds": 274404260180806,
+          "remaining_seconds": 59.305,
+          "wall_unix_ms": 1795934826419
+        },
+        "original_window": {
+          "created_unix_ms": 1795934825724,
+          "expires_unix_ms": 1795934885724,
+          "native_boot_clock": {
+            "boot_id": "4477367b-056e-4199-8615-ee84a00d0786",
+            "boottime_nanoseconds": 274403565545171
+          }
+        },
+        "owned_pid": 1881105,
+        "phase_files": {
+          "avtext-candidate-charge.json": null,
+          "avtext-candidate-result.json": null,
+          "avtext-parent-charge.json": {
+            "bytes": 976,
+            "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/c5370704a6bbf153c568d8637d5c6c80024f66deadb9566f350bf64f82c07bc4/avtext-parent-charge.json",
+            "sha256": "538fa07e400a87cae64b165c32f4246fbf4b4ad101f694173b726e2387ba3cf0"
+          },
+          "avtext-parent-result.json": {
+            "bytes": 204406,
+            "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/c5370704a6bbf153c568d8637d5c6c80024f66deadb9566f350bf64f82c07bc4/avtext-parent-result.json",
+            "sha256": "5e028c4b3bb29c440e5357861c3637b572c56ec01f2ad72fe4116906d9ac09b0"
+          },
+          "avtext-restored-charge.json": null,
+          "avtext-restored-result.json": null
+        },
+        "publication_names": [
+          "wc1_8a0ff839e2cc10cd524ca050ba68190ce135e9ab8a5f62d2c871d7151eab4914"
+        ]
+      },
+      "recovery_running_executable_sha256": "7b028080795d3b819a9578e0e61d8e12ed31fb87554f64b0af945c976f204b66"
+    },
+    {
+      "name": "complete",
+      "journal_id": "88bd1b9b69a9f53642eb5041b571e055d936b03b6127ba479e9e6c0473ea862e",
+      "plan_sha256": "1d9deb508e42c23c9243c95f8b9a749192e42510dab701e20e156430ee1a5403",
+      "attempt_sha256": "949696766becf4d4b38a2bf40bd5a92531555b2fc756e2d81da63ee2b80a0c54",
+      "status": "VERIFIED_OBSERVED_TEXT_AND_RESTORED",
+      "changed_words": 19008,
+      "changed_bytes": 72658,
+      "tensor_members": 12,
+      "candidate_sha256": "ec7980bf421cca47c666d65d07cd5e68ef5fc66ae064fb298597bb904a579f49",
+      "inverse_sha256": "255031c5ddab84733967a3dc595c6075dbfce0e4b1f912e50e03b311c466b94b",
+      "complete_function_inverse_verified": true,
+      "restored_output_bit_identical": true,
+      "errors": [],
+      "phase_ledger": {
+        "charged_phase_replayed": false,
+        "completed_forward_calls_with_durable_results": 3,
+        "maximum_forward_calls": 3,
+        "optimizer_steps": 0,
+        "original_roundtrip_preparation_wall_seconds": 0.06981119,
+        "phase_refunds": false,
+        "phases": [
+          {
+            "charged": true,
+            "complete_forward_observed": true,
+            "error": null,
+            "output_sha256": "7680a8cf986965896c01ab3bfebe9aef63895f73a0154b831b034aa476086e2f",
+            "partial_work_unknown": false,
+            "phase": "parent",
+            "result_path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/88bd1b9b69a9f53642eb5041b571e055d936b03b6127ba479e9e6c0473ea862e/avtext-parent-result.json",
+            "result_sha256": "86481d086b67ade5983d979022ab127b37123cfdc823e3a0aa42b8413add7166",
+            "within_original_deadline": true
+          },
+          {
+            "charged": true,
+            "complete_forward_observed": true,
+            "error": null,
+            "output_sha256": "2b66decd52c2ecfdadd413878f03c65dd985a34b02e1a336c7e1031578bf5203",
+            "partial_work_unknown": false,
+            "phase": "candidate",
+            "result_path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/88bd1b9b69a9f53642eb5041b571e055d936b03b6127ba479e9e6c0473ea862e/avtext-candidate-result.json",
+            "result_sha256": "8935175c2ec4df6a1186f86e2bee04b26199d8d653734dcdd46c92044cf679bd",
+            "within_original_deadline": true
+          },
+          {
+            "charged": true,
+            "complete_forward_observed": true,
+            "error": null,
+            "output_sha256": "7680a8cf986965896c01ab3bfebe9aef63895f73a0154b831b034aa476086e2f",
+            "partial_work_unknown": false,
+            "phase": "restored",
+            "result_path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/88bd1b9b69a9f53642eb5041b571e055d936b03b6127ba479e9e6c0473ea862e/avtext-restored-result.json",
+            "result_sha256": "d403671d0539b45a6ad2f5398798f80c1b6771fe06a2b2052f15cd72c71febee",
+            "within_original_deadline": true
+          }
+        ],
+        "reserved_forward_cap": 3,
+        "reserved_phase_count": 3,
+        "schema": "hepta.avtext-derived.cost-ledger.v1",
+        "standalone_prepare_cost_included_here": false,
+        "unobserved_partial_work_possible": false
+      },
+      "crash_boundary": null,
+      "recovery_running_executable_sha256": "7b028080795d3b819a9578e0e61d8e12ed31fb87554f64b0af945c976f204b66"
+    },
+    {
+      "name": "inverse_crash",
+      "journal_id": "aff5744869ace84dd200dabfe3ab4fa7cfa79569a9477c6ee715a61a43acb100",
+      "plan_sha256": "9f7ac8a747b83aded87b57723c4d5d693a52d387cfe9ca7e580db177af038303",
+      "attempt_sha256": "7304fc4d6040f792ce17d10846bc42e7163b9a0d19f1024774d8f276296ad8d0",
+      "status": "VERIFIED_OBSERVED_TEXT_AND_RESTORED",
+      "changed_words": 19008,
+      "changed_bytes": 72658,
+      "tensor_members": 12,
+      "candidate_sha256": "ec7980bf421cca47c666d65d07cd5e68ef5fc66ae064fb298597bb904a579f49",
+      "inverse_sha256": "255031c5ddab84733967a3dc595c6075dbfce0e4b1f912e50e03b311c466b94b",
+      "complete_function_inverse_verified": true,
+      "restored_output_bit_identical": true,
+      "errors": [],
+      "phase_ledger": {
+        "charged_phase_replayed": false,
+        "completed_forward_calls_with_durable_results": 3,
+        "maximum_forward_calls": 3,
+        "optimizer_steps": 0,
+        "original_roundtrip_preparation_wall_seconds": 0.071057255,
+        "phase_refunds": false,
+        "phases": [
+          {
+            "charged": true,
+            "complete_forward_observed": true,
+            "error": null,
+            "output_sha256": "7680a8cf986965896c01ab3bfebe9aef63895f73a0154b831b034aa476086e2f",
+            "partial_work_unknown": false,
+            "phase": "parent",
+            "result_path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/aff5744869ace84dd200dabfe3ab4fa7cfa79569a9477c6ee715a61a43acb100/avtext-parent-result.json",
+            "result_sha256": "18a99d42018bad7fccb2ea9b820e02f9fb0856680991972fe57c48f1b16d53e1",
+            "within_original_deadline": true
+          },
+          {
+            "charged": true,
+            "complete_forward_observed": true,
+            "error": null,
+            "output_sha256": "2b66decd52c2ecfdadd413878f03c65dd985a34b02e1a336c7e1031578bf5203",
+            "partial_work_unknown": false,
+            "phase": "candidate",
+            "result_path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/aff5744869ace84dd200dabfe3ab4fa7cfa79569a9477c6ee715a61a43acb100/avtext-candidate-result.json",
+            "result_sha256": "860a4c493b2235f7545f0098e4ac6f1063951cea9349559b23696b195f418b03",
+            "within_original_deadline": true
+          },
+          {
+            "charged": true,
+            "complete_forward_observed": true,
+            "error": null,
+            "output_sha256": "7680a8cf986965896c01ab3bfebe9aef63895f73a0154b831b034aa476086e2f",
+            "partial_work_unknown": false,
+            "phase": "restored",
+            "result_path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/aff5744869ace84dd200dabfe3ab4fa7cfa79569a9477c6ee715a61a43acb100/avtext-restored-result.json",
+            "result_sha256": "51a52923b99b7f51ac87c7aa76a233b39f75e61d43fc9f393a48bf7789ec0659",
+            "within_original_deadline": true
+          }
+        ],
+        "reserved_forward_cap": 3,
+        "reserved_phase_count": 3,
+        "schema": "hepta.avtext-derived.cost-ledger.v1",
+        "standalone_prepare_cost_included_here": false,
+        "unobserved_partial_work_possible": false
+      },
+      "crash_boundary": {
+        "SIGSTOP_observed": true,
+        "artifact_id": "wc1_5fb4417f89a85bfc35770df8e578befe08699c25a788a746926921ae5e02bc40",
+        "attempt_sha256": "7304fc4d6040f792ce17d10846bc42e7163b9a0d19f1024774d8f276296ad8d0",
+        "automatic_retry": false,
+        "case": "inverse_crash",
+        "intent_sha256": "cdb242b140ba2f5b6f615fc50fa9856eb09c9c9e6880de96667332a921695671",
+        "inverse_ids_before_kill": [
+          "wc1_5fb4417f89a85bfc35770df8e578befe08699c25a788a746926921ae5e02bc40"
+        ],
+        "inverse_mode": true,
+        "live_original_clocks": {
+          "boot_id": "4477367b-056e-4199-8615-ee84a00d0786",
+          "boottime_nanoseconds": 274402381668882,
+          "remaining_seconds": 58.787,
+          "wall_unix_ms": 1795934824540
+        },
+        "original_window": {
+          "created_unix_ms": 1795934823327,
+          "expires_unix_ms": 1795934883327,
+          "native_boot_clock": {
+            "boot_id": "4477367b-056e-4199-8615-ee84a00d0786",
+            "boottime_nanoseconds": 274401168699034
+          }
+        },
+        "owned_pid": 1880660,
+        "phase_files": {
+          "avtext-candidate-charge.json": {
+            "bytes": 997,
+            "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/aff5744869ace84dd200dabfe3ab4fa7cfa79569a9477c6ee715a61a43acb100/avtext-candidate-charge.json",
+            "sha256": "80c93a1344ca9551664d10fd14be5a8e8397c9094b11bc3ea7cee0c3fa43cd64"
+          },
+          "avtext-candidate-result.json": {
+            "bytes": 204427,
+            "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/aff5744869ace84dd200dabfe3ab4fa7cfa79569a9477c6ee715a61a43acb100/avtext-candidate-result.json",
+            "sha256": "860a4c493b2235f7545f0098e4ac6f1063951cea9349559b23696b195f418b03"
+          },
+          "avtext-parent-charge.json": {
+            "bytes": 976,
+            "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/aff5744869ace84dd200dabfe3ab4fa7cfa79569a9477c6ee715a61a43acb100/avtext-parent-charge.json",
+            "sha256": "0f87f32b420269115ab124ad603dc8d6fb9098df1ab7bf4dd6ce968ae2ec963a"
+          },
+          "avtext-parent-result.json": {
+            "bytes": 204406,
+            "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/aff5744869ace84dd200dabfe3ab4fa7cfa79569a9477c6ee715a61a43acb100/avtext-parent-result.json",
+            "sha256": "18a99d42018bad7fccb2ea9b820e02f9fb0856680991972fe57c48f1b16d53e1"
+          },
+          "avtext-restored-charge.json": null,
+          "avtext-restored-result.json": null
+        },
+        "publication_names": [
+          "wc1_372555253e2f63fc7a6aa8584f039b98d84da2451216372069623e13460e1103",
+          "wc1_5fb4417f89a85bfc35770df8e578befe08699c25a788a746926921ae5e02bc40"
+        ]
+      },
+      "recovery_running_executable_sha256": "7b028080795d3b819a9578e0e61d8e12ed31fb87554f64b0af945c976f204b66"
+    }
+  ],
+  "original_phase_census": [
+    {
+      "journal_id": "88bd1b9b69a9f53642eb5041b571e055d936b03b6127ba479e9e6c0473ea862e",
+      "phases": [
+        {
+          "charged": true,
+          "durable_complete_result": true,
+          "partial_work_unknown": false,
+          "result_sha256": "86481d086b67ade5983d979022ab127b37123cfdc823e3a0aa42b8413add7166",
+          "role": "parent"
+        },
+        {
+          "charged": true,
+          "durable_complete_result": true,
+          "partial_work_unknown": false,
+          "result_sha256": "8935175c2ec4df6a1186f86e2bee04b26199d8d653734dcdd46c92044cf679bd",
+          "role": "candidate"
+        },
+        {
+          "charged": true,
+          "durable_complete_result": true,
+          "partial_work_unknown": false,
+          "result_sha256": "d403671d0539b45a6ad2f5398798f80c1b6771fe06a2b2052f15cd72c71febee",
+          "role": "restored"
+        }
+      ]
+    },
+    {
+      "journal_id": "aff5744869ace84dd200dabfe3ab4fa7cfa79569a9477c6ee715a61a43acb100",
+      "phases": [
+        {
+          "charged": true,
+          "durable_complete_result": true,
+          "partial_work_unknown": false,
+          "result_sha256": "18a99d42018bad7fccb2ea9b820e02f9fb0856680991972fe57c48f1b16d53e1",
+          "role": "parent"
+        },
+        {
+          "charged": true,
+          "durable_complete_result": true,
+          "partial_work_unknown": false,
+          "result_sha256": "860a4c493b2235f7545f0098e4ac6f1063951cea9349559b23696b195f418b03",
+          "role": "candidate"
+        },
+        {
+          "charged": true,
+          "durable_complete_result": true,
+          "partial_work_unknown": false,
+          "result_sha256": "51a52923b99b7f51ac87c7aa76a233b39f75e61d43fc9f393a48bf7789ec0659",
+          "role": "restored"
+        }
+      ]
+    },
+    {
+      "journal_id": "c5370704a6bbf153c568d8637d5c6c80024f66deadb9566f350bf64f82c07bc4",
+      "phases": [
+        {
+          "charged": true,
+          "durable_complete_result": true,
+          "partial_work_unknown": false,
+          "result_sha256": "5e028c4b3bb29c440e5357861c3637b572c56ec01f2ad72fe4116906d9ac09b0",
+          "role": "parent"
+        },
+        {
+          "charged": false,
+          "durable_complete_result": false,
+          "partial_work_unknown": false,
+          "result_sha256": null,
+          "role": "candidate"
+        },
+        {
+          "charged": false,
+          "durable_complete_result": false,
+          "partial_work_unknown": false,
+          "result_sha256": null,
+          "role": "restored"
+        }
+      ]
+    },
+    {
+      "journal_id": "e3535dd648a303b5dc43a77499ce74122c65b5e43fd0a5b6b4c7f34e3d69487d",
+      "phases": [
+        {
+          "charged": true,
+          "durable_complete_result": true,
+          "partial_work_unknown": false,
+          "result_sha256": "8061490c8d76489beb332a190b3a7a473823bcb0d03eb8a7030c7864dfa1645f",
+          "role": "parent"
+        },
+        {
+          "charged": false,
+          "durable_complete_result": false,
+          "partial_work_unknown": false,
+          "result_sha256": null,
+          "role": "candidate"
+        },
+        {
+          "charged": true,
+          "durable_complete_result": true,
+          "partial_work_unknown": false,
+          "result_sha256": "b90086c9e4cf8f019140534ba570d8427e4e256336974416d59452b466c1cf93",
+          "role": "restored"
+        }
+      ]
+    }
+  ],
+  "recovery_clock_observations": [
+    {
+      "receipt": {
+        "name": "candidate_crash-original-clock-before-recovery.json",
+        "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/evidence/candidate_crash-original-clock-before-recovery.json",
+        "bytes": 216,
+        "sha256": "1b17a953df6087fff2f84afaa2d459ad8925e757d9a9ad34ebf81cfaeb679c9a",
+        "blob_sha": "19846ed7fa00a1127716442cc85cca86089ec9ab"
+      },
+      "live": true,
+      "observation": {
+        "boot_id": "4477367b-056e-4199-8615-ee84a00d0786",
+        "boottime_nanoseconds": 274399908806227,
+        "remaining_seconds": 59.335662239,
+        "wall_unix_ms": 1795934822067
+      }
+    },
+    {
+      "receipt": {
+        "name": "inverse_crash-original-clock-before-recovery.json",
+        "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/evidence/inverse_crash-original-clock-before-recovery.json",
+        "bytes": 210,
+        "sha256": "092123d165663ee1812f8f48f94e5abf96b2b35cb1232932c053b44ddf4f756a",
+        "blob_sha": "2e7b42ac981cf2aae1451cd57ea58b80f60920f7"
+      },
+      "live": true,
+      "observation": {
+        "boot_id": "4477367b-056e-4199-8615-ee84a00d0786",
+        "boottime_nanoseconds": 274402435572322,
+        "remaining_seconds": 58.733,
+        "wall_unix_ms": 1795934824594
+      }
+    },
+    {
+      "receipt": {
+        "name": "changed_executable-original-clock-before-recovery.json",
+        "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/evidence/changed_executable-original-clock-before-recovery.json",
+        "bytes": 210,
+        "sha256": "b69d520c1d975aceac94ef58aa5eca5bf681b243f3dcba00917a0d8b68e4cd3d",
+        "blob_sha": "bcfaca368751de3ea641515897bf8e927afcf433"
+      },
+      "live": true,
+      "observation": {
+        "boot_id": "4477367b-056e-4199-8615-ee84a00d0786",
+        "boottime_nanoseconds": 274404384291278,
+        "remaining_seconds": 59.181,
+        "wall_unix_ms": 1795934826543
+      }
+    }
+  ],
+  "negative_controls": {
+    "zero_radius_abstained_without_journal_or_artifact": true,
+    "changed_token_rejected_without_effects": true,
+    "original_window_tamper_rejected_without_effects": true,
+    "final_envelope_tamper_rejected_without_effects": true,
+    "both_tampered_files_restored_to_exact_original_full_sha256": true,
+    "cold_source_deleted_recovery_passed": true,
+    "changed_executable_inverse_succeeded_with_specific_forward_refusal_before_charge": true,
+    "foreign_owner_exact_authenticated_refusal": true,
+    "changed_executable_kept_unchanged_elf_load_identity": true
+  },
+  "original_checker_results": [
+    {
+      "receipt": {
+        "name": "complete-golden.json",
+        "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/evidence/complete-golden.json",
+        "bytes": 4115,
+        "sha256": "9efbfe6ecd4925491de5589ecd1578ec7e8095379720c7a17b70870353cf31cd",
+        "blob_sha": "71804d93d9b4c4c3a9589c1d30c8195b62f99884"
+      },
+      "result": {
+        "attempt_sha256": "949696766becf4d4b38a2bf40bd5a92531555b2fc756e2d81da63ee2b80a0c54",
+        "baseline_npz_sha256": "b5c2ac69d52cf6deb92bec6876dc0b8d3f70755f98d5ef24676a82e25a744032",
+        "candidate_npz_sha256": "a725bed0675092b43ee22ceb7d6fa0f77f9b6da33ba163424da7fc823f28e8bb",
+        "checkpoint_mutations": 0,
+        "comparisons": [
+          {
+            "absolute_tolerance": 0.0002,
+            "compared_values": 6912,
+            "maximum_absolute_difference": 0.0000016689300537109375,
+            "name": "parent_pre_vs_numpy",
+            "passed": true,
+            "values_exceeding_tolerance": 0,
+            "worst_flat_index": 1122
+          },
+          {
+            "absolute_tolerance": 0.00002,
+            "compared_values": 18432,
+            "maximum_absolute_difference": 1.2293457984924316e-7,
+            "name": "parent_embedding_vs_numpy",
+            "passed": true,
+            "values_exceeding_tolerance": 0,
+            "worst_flat_index": 18426
+          },
+          {
+            "absolute_tolerance": 0.0002,
+            "compared_values": 6912,
+            "maximum_absolute_difference": 0.0000019073486328125,
+            "name": "parent_pre_vs_historical",
+            "passed": true,
+            "values_exceeding_tolerance": 0,
+            "worst_flat_index": 333
+          },
+          {
+            "absolute_tolerance": 0.00002,
+            "compared_values": 18432,
+            "maximum_absolute_difference": 1.564621925354004e-7,
+            "name": "parent_embedding_vs_historical",
+            "passed": true,
+            "values_exceeding_tolerance": 0,
+            "worst_flat_index": 6190
+          },
+          {
+            "absolute_tolerance": 0.0002,
+            "compared_values": 6912,
+            "maximum_absolute_difference": 0.0000015497207641601562,
+            "name": "candidate_pre_vs_derived_numpy",
+            "passed": true,
+            "values_exceeding_tolerance": 0,
+            "worst_flat_index": 5882
+          },
+          {
+            "absolute_tolerance": 0.00002,
+            "compared_values": 18432,
+            "maximum_absolute_difference": 1.341104507446289e-7,
+            "name": "candidate_embedding_vs_derived_numpy",
+            "passed": true,
+            "values_exceeding_tolerance": 0,
+            "worst_flat_index": 7929
+          },
+          {
+            "absolute_tolerance": 0.0002,
+            "compared_values": 6912,
+            "maximum_absolute_difference": 0.0000016689300537109375,
+            "name": "restored_pre_vs_numpy",
+            "passed": true,
+            "values_exceeding_tolerance": 0,
+            "worst_flat_index": 1122
+          },
+          {
+            "absolute_tolerance": 0.00002,
+            "compared_values": 18432,
+            "maximum_absolute_difference": 1.2293457984924316e-7,
+            "name": "restored_embedding_vs_numpy",
+            "passed": true,
+            "values_exceeding_tolerance": 0,
+            "worst_flat_index": 18426
+          },
+          {
+            "absolute_tolerance": 0.0002,
+            "compared_values": 6912,
+            "maximum_absolute_difference": 0.0000019073486328125,
+            "name": "restored_pre_vs_historical",
+            "passed": true,
+            "values_exceeding_tolerance": 0,
+            "worst_flat_index": 333
+          },
+          {
+            "absolute_tolerance": 0.00002,
+            "compared_values": 18432,
+            "maximum_absolute_difference": 1.564621925354004e-7,
+            "name": "restored_embedding_vs_historical",
+            "passed": true,
+            "values_exceeding_tolerance": 0,
+            "worst_flat_index": 6190
+          }
+        ],
+        "decoded_actual_phase_count": 3,
+        "held_out_quality_or_profit_claimed": false,
+        "journal_id": "88bd1b9b69a9f53642eb5041b571e055d936b03b6127ba479e9e6c0473ea862e",
+        "mode": "same_intent_triple",
+        "native_driver_provenance_verification_required": true,
+        "new_model_forwards": 0,
+        "passed": true,
+        "phase_sha256": {
+          "candidate": "8935175c2ec4df6a1186f86e2bee04b26199d8d653734dcdd46c92044cf679bd",
+          "parent": "86481d086b67ade5983d979022ab127b37123cfdc823e3a0aa42b8413add7166",
+          "restored": "d403671d0539b45a6ad2f5398798f80c1b6771fe06a2b2052f15cd72c71febee"
+        },
+        "plan_sha256": "1d9deb508e42c23c9243c95f8b9a749192e42510dab701e20e156430ee1a5403",
+        "restored_output_bit_identical": true,
+        "scalar_comparisons": 126720,
+        "schema": "hepta.avtext.independent-text-golden-check.v3",
+        "scope": "Complete already-observed fixed TEXT outputs; no new model execution or quality gain.",
+        "source_authenticated_by_numeric_checker": false,
+        "status": "PASS_FULL_TEXT_GOLDEN_PARITY",
+        "training_steps": 0
+      }
+    },
+    {
+      "receipt": {
+        "name": "candidate_crash-golden.json",
+        "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/evidence/candidate_crash-golden.json",
+        "bytes": 2304,
+        "sha256": "0798a3659bacec929d130878201e7d694ca4139849a4e9cb80704e5a9d0155b7",
+        "blob_sha": "6b79efdf1cb2afc497d7f99e1780276257835f70"
+      },
+      "result": {
+        "baseline_npz_sha256": "b5c2ac69d52cf6deb92bec6876dc0b8d3f70755f98d5ef24676a82e25a744032",
+        "checkpoint_mutations": 0,
+        "comparisons": [
+          {
+            "absolute_tolerance": 0.0002,
+            "compared_values": 6912,
+            "maximum_absolute_difference": 0.0000016689300537109375,
+            "name": "restored_pre_vs_numpy",
+            "passed": true,
+            "values_exceeding_tolerance": 0,
+            "worst_flat_index": 1122
+          },
+          {
+            "absolute_tolerance": 0.00002,
+            "compared_values": 18432,
+            "maximum_absolute_difference": 1.2293457984924316e-7,
+            "name": "restored_embedding_vs_numpy",
+            "passed": true,
+            "values_exceeding_tolerance": 0,
+            "worst_flat_index": 18426
+          },
+          {
+            "absolute_tolerance": 0.0002,
+            "compared_values": 6912,
+            "maximum_absolute_difference": 0.0000019073486328125,
+            "name": "restored_pre_vs_historical",
+            "passed": true,
+            "values_exceeding_tolerance": 0,
+            "worst_flat_index": 333
+          },
+          {
+            "absolute_tolerance": 0.00002,
+            "compared_values": 18432,
+            "maximum_absolute_difference": 1.564621925354004e-7,
+            "name": "restored_embedding_vs_historical",
+            "passed": true,
+            "values_exceeding_tolerance": 0,
+            "worst_flat_index": 6190
+          }
+        ],
+        "decoded_actual_phase_count": 1,
+        "expected_original_identity": {
+          "attempt_sha256": "c835da972aa7a703bfb17a25d20fef01bac002e4a67c8770d5d465e58a07804c",
+          "evaluator_source_sha256": "10fbc5c8dadb758cf5f9ee242fa53ff1168d20e1c8ce4cfb00e43fbd024795de",
+          "journal_id": "e3535dd648a303b5dc43a77499ce74122c65b5e43fd0a5b6b4c7f34e3d69487d",
+          "plan_sha256": "f56f4ab9404591e8ffa0697fdcce7c07e5d3ef329112f18f47da072e5a752e02"
+        },
+        "held_out_quality_or_profit_claimed": false,
+        "mode": "single_original_phase",
+        "native_driver_provenance_verification_required": true,
+        "new_model_forwards": 0,
+        "passed": true,
+        "phase_sha256": "b90086c9e4cf8f019140534ba570d8427e4e256336974416d59452b466c1cf93",
+        "role": "restored",
+        "scalar_comparisons": 50688,
+        "schema": "hepta.avtext.independent-text-golden-check.v3",
+        "scope": "Complete already-observed fixed TEXT outputs; no new model execution or quality gain.",
+        "source_authenticated_by_numeric_checker": false,
+        "status": "PASS_SINGLE_ORIGINAL_TEXT_GOLDEN_PARITY",
+        "training_steps": 0
+      }
+    },
+    {
+      "receipt": {
+        "name": "inverse_crash-golden.json",
+        "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/evidence/inverse_crash-golden.json",
+        "bytes": 2304,
+        "sha256": "26046b52ef866d25792c1b3be3f9eb9ea59cba21a6b39d26515eacf77bade48f",
+        "blob_sha": "116a644dbad31c362964e6f1e09c86b97df134ee"
+      },
+      "result": {
+        "baseline_npz_sha256": "b5c2ac69d52cf6deb92bec6876dc0b8d3f70755f98d5ef24676a82e25a744032",
+        "checkpoint_mutations": 0,
+        "comparisons": [
+          {
+            "absolute_tolerance": 0.0002,
+            "compared_values": 6912,
+            "maximum_absolute_difference": 0.0000016689300537109375,
+            "name": "restored_pre_vs_numpy",
+            "passed": true,
+            "values_exceeding_tolerance": 0,
+            "worst_flat_index": 1122
+          },
+          {
+            "absolute_tolerance": 0.00002,
+            "compared_values": 18432,
+            "maximum_absolute_difference": 1.2293457984924316e-7,
+            "name": "restored_embedding_vs_numpy",
+            "passed": true,
+            "values_exceeding_tolerance": 0,
+            "worst_flat_index": 18426
+          },
+          {
+            "absolute_tolerance": 0.0002,
+            "compared_values": 6912,
+            "maximum_absolute_difference": 0.0000019073486328125,
+            "name": "restored_pre_vs_historical",
+            "passed": true,
+            "values_exceeding_tolerance": 0,
+            "worst_flat_index": 333
+          },
+          {
+            "absolute_tolerance": 0.00002,
+            "compared_values": 18432,
+            "maximum_absolute_difference": 1.564621925354004e-7,
+            "name": "restored_embedding_vs_historical",
+            "passed": true,
+            "values_exceeding_tolerance": 0,
+            "worst_flat_index": 6190
+          }
+        ],
+        "decoded_actual_phase_count": 1,
+        "expected_original_identity": {
+          "attempt_sha256": "7304fc4d6040f792ce17d10846bc42e7163b9a0d19f1024774d8f276296ad8d0",
+          "evaluator_source_sha256": "10fbc5c8dadb758cf5f9ee242fa53ff1168d20e1c8ce4cfb00e43fbd024795de",
+          "journal_id": "aff5744869ace84dd200dabfe3ab4fa7cfa79569a9477c6ee715a61a43acb100",
+          "plan_sha256": "9f7ac8a747b83aded87b57723c4d5d693a52d387cfe9ca7e580db177af038303"
+        },
+        "held_out_quality_or_profit_claimed": false,
+        "mode": "single_original_phase",
+        "native_driver_provenance_verification_required": true,
+        "new_model_forwards": 0,
+        "passed": true,
+        "phase_sha256": "51a52923b99b7f51ac87c7aa76a233b39f75e61d43fc9f393a48bf7789ec0659",
+        "role": "restored",
+        "scalar_comparisons": 50688,
+        "schema": "hepta.avtext.independent-text-golden-check.v3",
+        "scope": "Complete already-observed fixed TEXT outputs; no new model execution or quality gain.",
+        "source_authenticated_by_numeric_checker": false,
+        "status": "PASS_SINGLE_ORIGINAL_TEXT_GOLDEN_PARITY",
+        "training_steps": 0
+      }
+    }
+  ],
+  "expired_window_runtime_case_performed": false,
+  "expired_window_note": "All actual crash recoveries in this run were live. Expiry handling is the reviewed implementation contract; this run does not claim to induce expiry.",
+  "scope": "Exact already-observed fixed TEXT72x12 derivation, function inverse and crash lifecycle; no AV or held-out quality claim.",
+  "quality_gain_verified": false,
+  "global_ndu_optimality_verified": false,
+  "arbitrary_state_reachability_verified": false,
+  "live_hidden_state_migration_verified": false,
+  "generic_element_cap_unchanged": 1024,
+  "production_deployment": false,
+  "automatic_retry": false,
+  "optimizer_steps": 0,
+  "training_steps": 0,
+  "readback_analysis_new_model_forwards": 0
+}

@@ -1,0 +1,117 @@
+{
+  "schema": "hepta.laya.effective-to-split-realization-boundary.v1",
+  "parent_review": {
+    "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/evidence/LAYA_CACHED_PREFIX_SCOPE_REVIEW_V1.json",
+    "bytes": 11316,
+    "sha256": "61af3c696988d8634d29ffd565c8cf00e45505f1174f2400be24038cf2666aa2"
+  },
+  "status": "SOURCE_MAPPING_CONTRACT_EXPLAINED_ACTUAL_671_ARTIFACT_REALIZATION_UNVERIFIED",
+  "sources": [
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "c1ae4b51f70224a1c75e5c01449d627b959c1dfa",
+      "path": "workers/weight/weight_runtime/providers.py",
+      "git_blob": "12a2663a83468858ce1bc6d827d21cbe71cea469",
+      "bytes": 18419,
+      "sha256": "b537d7d54950584e1ec39ea4a3e74fdad76fe253fe827a6d62a08e01249e62a8",
+      "url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/c1ae4b51f70224a1c75e5c01449d627b959c1dfa/workers/weight/weight_runtime/providers.py"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "c1ae4b51f70224a1c75e5c01449d627b959c1dfa",
+      "path": "workers/weight/tests/test_laya_adapter.py",
+      "git_blob": "a59ed2bb7d787e38069891618576a4742d0d403e",
+      "bytes": 6582,
+      "sha256": "e51cc32c6e92a9510a491393a0134d35d46f1a73dce5855d00a7883f30f5e052",
+      "url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/c1ae4b51f70224a1c75e5c01449d627b959c1dfa/workers/weight/tests/test_laya_adapter.py"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "c1ae4b51f70224a1c75e5c01449d627b959c1dfa",
+      "path": "qualification/weight_semantic_adapter_20261120/src/semantics.rs",
+      "git_blob": "eaf6e5fd590d6bcf2434b0b8ee1af31173b35797",
+      "bytes": 23346,
+      "sha256": "8b0fac46eebac38fc70883ea204138a6f3e91bb433b66c2835e678173dfff040",
+      "url": "https://github.com/TrillionniumFoundation/hepta-runtime/blob/c1ae4b51f70224a1c75e5c01449d627b959c1dfa/qualification/weight_semantic_adapter_20261120/src/semantics.rs"
+    },
+    {
+      "repository": "TrillionniumFoundation/heptatrader",
+      "commit": "ffec655e69c610e0c4af41c00e3565e84edeb940",
+      "path": "research/neuron_learning/laya_cell/model.py",
+      "git_blob": "a4a594f87f530191cb11487a26885a8178fc8845",
+      "bytes": 11087,
+      "sha256": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+      "url": "https://github.com/TrillionniumFoundation/heptatrader/blob/ffec655e69c610e0c4af41c00e3565e84edeb940/research/neuron_learning/laya_cell/model.py"
+    },
+    {
+      "repository": "TrillionniumFoundation/heptatrader",
+      "commit": "ffec655e69c610e0c4af41c00e3565e84edeb940",
+      "path": "research/neuron_learning/laya_cell/resident_model.py",
+      "git_blob": "44d2bc3f597d44162b933adf212d2b0f705e0545",
+      "bytes": 4248,
+      "sha256": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb",
+      "url": "https://github.com/TrillionniumFoundation/heptatrader/blob/ffec655e69c610e0c4af41c00e3565e84edeb940/research/neuron_learning/laya_cell/resident_model.py"
+    }
+  ],
+  "observed_existing_compiler": {
+    "target": "effective.scorer.3.weight",
+    "scope": "Only the pinned one-row final scorer; base F32 [1,768], A [1,768], B [1,1], row_index=[0] under the reviewed Laya profile.",
+    "noop": "When requested effective tensor has the exact current tensor identity, return original A and B unchanged. This protects existing split-forward sub-ULP contributions.",
+    "changed_target": "Otherwise the existing Python LayaProvider sets A_new=(requested_effective-frozen_base).to(base.dtype), B_new=ones_like(B_old), and returns realized=frozen_base.index_add(0,row_index,B_new@A_new).",
+    "base_modified": false,
+    "mapped_parameter_names": [
+      "model.scorer.3.A",
+      "model.scorer.3.B"
+    ],
+    "owner_obligation": "Bind both requested and actually realized effective tensors, both original and candidate stored factors, immutable frozen base and full source/backend identity. Check actual stored and effective counts/norms separately.",
+    "not_guaranteed": [
+      "Bit equality between an arbitrary requested effective matrix and the compiler's re-rounded realized matrix.",
+      "Equality between F.linear(input,materialized_effective) and the actual split adapter forward.",
+      "That a671-coordinate standalone native effective artifact was ever translated through this compiler or corresponds to its A/B artifacts.",
+      "Native qualification or production activation merely because a Python compiler rule exists."
+    ]
+  },
+  "exact_operational_suffix": {
+    "formula": "base_affine(h) followed by masked addition of F.linear(F.linear(h,A_new),B_new), preserving separately rounded operations and bias/mask behavior.",
+    "prefix_cut_choice": "A cache at scorer.input still requires every prior scorer layer, including scorer.1's real split adapter, nonlinearities and normalization. A deeper cut before scorer.3 is valid only if all earlier scorer parameters and graph/state are additionally fixed and authenticated.",
+    "output_contract": [
+      "Preserve dtype/backend/reduction and declared numerical tolerance; do not assume real-arithmetic identities imply bit equality.",
+      "Preserve marker_mask, original option identity/order and any reorder before probabilities or scoring.",
+      "Apply exact parent/candidate calibration contracts and compare the same raw and calibrated prediction semantics.",
+      "PRICE changes can change the inputs to ACT. Do not carry old ACT logits or parent ACT-cache features into a candidate action gate without rederiving the actual downstream function from a sufficient cut."
+    ]
+  },
+  "floating_counterexample_from_existing_test": {
+    "test": "test_effective_noop_preserves_factors_and_actual_nested_forward",
+    "source": "workers/weight/tests/test_laya_adapter.py",
+    "frozen_base": [
+      16777216,
+      16777216,
+      0,
+      0
+    ],
+    "A": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "B": 1,
+    "input": [
+      1,
+      -1,
+      0,
+      0
+    ],
+    "expected_split_output": 1,
+    "expected_materialized_output": 0,
+    "test_reexecuted": false,
+    "meaning": "Same F32 effective-matrix bytes can erase an adapter contribution in a merged evaluation while the original nested graph retains it; an effective matrix alone does not identify the function."
+  },
+  "conclusion": "For a proved scorer-only671 edit, whole-encoder repetition is avoidable using an authenticated frozen prefix. The unresolved executable boundary is exact artifact-to-factor realization plus native suffix and quality-row qualification, not an automatic requirement to rewrite the whole encoder.",
+  "observed_actual_671_artifact": false,
+  "observed_complete_quality_cache": false,
+  "new_model_forwards": 0,
+  "new_training_steps": 0,
+  "new_source_implementations": 0
+}

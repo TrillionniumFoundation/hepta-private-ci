@@ -1,0 +1,94 @@
+{
+  "schema": "hepta.ggn.posthoc-s4-shrink-v2-root-review.v1",
+  "status": "APPROVED_ONE_BOUNDED_V2_ATTEMPT",
+  "reviewed_utc": "2026-11-29 06:55:51 UTC",
+  "reviewer": "root",
+  "sources": [
+    {
+      "role": "worker",
+      "blob": "81c34c977996916c675b0033d29157654af5db6d",
+      "bytes": 28117,
+      "sha256": "847ae7bf8cbfd00822b10912ea3307a96dee5e72fa1fab98fd3ae3ac86502b22"
+    },
+    {
+      "role": "protocol",
+      "blob": "3ef06a5b2c9642495cc46bad853a69319f7c0126",
+      "bytes": 18948,
+      "sha256": "ddb63e3c6929487c5392263f454cafbc6df3e7a08e9c69b380004c97b96e345c"
+    },
+    {
+      "role": "supervisor",
+      "blob": "e8d331ef2f9ae6dd1aba5f0ae8666255fadb533a",
+      "bytes": 11925,
+      "sha256": "a0f8bb73dcfd2ee9e62f50164c40ad88ba7e1e8e977c1fcaf2dfa6359acdac3c"
+    },
+    {
+      "role": "independent_peer",
+      "blob": "2075e671dfe8dd20b518c1918d97bc91f5161747",
+      "bytes": 7672,
+      "sha256": "f6a5292f926861858a03361e3085e68c8f5f346806eb2c45196b230d6c0de521"
+    }
+  ],
+  "source_readback": "All four full Git text bytes independently rehashed. Full V1 sources already reviewed; complete V1-to-V2 line diff examined, changed decoder and main blocks inspected in full. Publisher lines415-428 independently establish whole-NPY member digest contract.",
+  "prior_failure": {
+    "process_blob": "cbd720f5ee64a48efdc9a8a6b22e81761c70f29d",
+    "stderr_blob": "ae39c2ed040089143d1ec45675e2d08c2e33a36b",
+    "diagnostic_blob": "0f2c73f5050357470a716394fb1a09b9500186b2",
+    "full_read_and_sha_verified": true,
+    "exit_code": 1,
+    "reaped": true,
+    "head_calls": 0,
+    "selected_arrays_decoded": 5,
+    "held_arrays_decoded": 0,
+    "child_external_wall_seconds": 3.1603901949711144,
+    "child_cpu_seconds": 2.1162880000000004,
+    "cost_retained": true,
+    "root_prior_review_missed_hash_scope": true,
+    "unknown_submission_replay": false
+  },
+  "correction_scope": "Separate complete NPY member SHA from numeric data SHA. Preserve whole NPZ pins and historical NPY member pins; new numeric pins are from the already completed byte/header diagnostic. No model fitting, selection, candidate, quality gate, arithmetic or held-order change.",
+  "unchanged_protocol_fields": [
+    "candidate_fractions",
+    "selection_rule",
+    "deployment_path",
+    "historical_parent_dev",
+    "historical_quarter_dev",
+    "original_quality_gate",
+    "source_inputs",
+    "data_inputs",
+    "runtime_files",
+    "scoring_semantics",
+    "custody_and_seal",
+    "interpretation"
+  ],
+  "execution": {
+    "host": "ai395",
+    "directory": "/home/qq/.local/share/hepta-research/ggn-posthoc-s4-shrink-20261129-v2",
+    "entrypoint": "ggn_posthoc_s4_supervisor_v2.py",
+    "idempotency_key": "wsp-ggn-posthoc-s4-shrink-20261129-v2",
+    "maximum_launches": 1,
+    "automatic_retry": false,
+    "max_head_calls_including_v1": 11,
+    "max_encoder_calls": 0,
+    "max_gradient_steps": 0,
+    "max_query_rows": 12945,
+    "max_score_pairs": 932040,
+    "worker_wall_seconds": 90,
+    "supervisor_active_wall_seconds": 100
+  },
+  "interpretation": {
+    "new_scientific_result_at_review": false,
+    "historical_held_already_seen": true,
+    "original_ggn_gradient_based": true,
+    "posthoc_stage_specific_grid": true,
+    "global_optimality_claim": false,
+    "equal_quality_speedup_claim": false,
+    "production_deployment": false
+  },
+  "constraints": [
+    "All 8 DEV candidates and parent parity must precede durable selection seal; held only after readback.",
+    "Any failure remains retained; reconcile uncertain same-key outcome, do not reissue a new scientific key.",
+    "Choosing maximum passing alpha proves only least shrink on the eight frozen dyadics.",
+    "A composite 18-case result, if successful, combines 17 historical passes and one new stage; it is not 18 reruns."
+  ]
+}

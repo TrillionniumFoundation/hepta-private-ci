@@ -1,0 +1,207 @@
+{
+  "schema": "hepta.ggn.v2-independent-metric-recount.v1",
+  "method": "Pure JS arithmetic on complete original RESULT and SELECTION JSON; no logits/labels/NPZ decoding, no forwards",
+  "dev_checks": [
+    {
+      "index": 0,
+      "alpha": 0.2490234375,
+      "passed": false,
+      "protected_loss": 11,
+      "slack": -0.0018253880739211858
+    },
+    {
+      "index": 1,
+      "alpha": 0.248046875,
+      "passed": false,
+      "protected_loss": 11,
+      "slack": -0.0018253880739211858
+    },
+    {
+      "index": 2,
+      "alpha": 0.24609375,
+      "passed": false,
+      "protected_loss": 11,
+      "slack": -0.0018253880739211858
+    },
+    {
+      "index": 3,
+      "alpha": 0.2421875,
+      "passed": false,
+      "protected_loss": 11,
+      "slack": -0.0018253880739211858
+    },
+    {
+      "index": 4,
+      "alpha": 0.234375,
+      "passed": false,
+      "protected_loss": 11,
+      "slack": -0.0018253880739211858
+    },
+    {
+      "index": 5,
+      "alpha": 0.21875,
+      "passed": true,
+      "protected_loss": 9,
+      "slack": 0.0021428656578064142
+    },
+    {
+      "index": 6,
+      "alpha": 0.1875,
+      "passed": true,
+      "protected_loss": 5,
+      "slack": 0.010079373121261614
+    },
+    {
+      "index": 7,
+      "alpha": 0.125,
+      "passed": true,
+      "protected_loss": 3,
+      "slack": 0.014047626852989215
+    }
+  ],
+  "selected_index": 5,
+  "held": {
+    "components": [
+      0.35059585571289065,
+      0.4620534896850586,
+      0.06688365936279306,
+      0.014782611727714529
+    ],
+    "slack": 0.014782611727714529,
+    "passed": true,
+    "protected_loss": 3
+  },
+  "all_9_gate_records_consistent": true,
+  "reported_accounting": {
+    "calls": [
+      {
+        "debit_before_forward": true,
+        "name": "DEV_PARENT",
+        "ordinal": 1,
+        "phase": "dev",
+        "query_rows": 1147,
+        "query_text_pairs": 82584,
+        "refund_on_failure": false,
+        "text_rows": 72
+      },
+      {
+        "debit_before_forward": true,
+        "name": "CANDIDATE_00_DEV",
+        "ordinal": 2,
+        "phase": "dev",
+        "query_rows": 1147,
+        "query_text_pairs": 82584,
+        "refund_on_failure": false,
+        "text_rows": 72
+      },
+      {
+        "debit_before_forward": true,
+        "name": "CANDIDATE_01_DEV",
+        "ordinal": 3,
+        "phase": "dev",
+        "query_rows": 1147,
+        "query_text_pairs": 82584,
+        "refund_on_failure": false,
+        "text_rows": 72
+      },
+      {
+        "debit_before_forward": true,
+        "name": "CANDIDATE_02_DEV",
+        "ordinal": 4,
+        "phase": "dev",
+        "query_rows": 1147,
+        "query_text_pairs": 82584,
+        "refund_on_failure": false,
+        "text_rows": 72
+      },
+      {
+        "debit_before_forward": true,
+        "name": "CANDIDATE_03_DEV",
+        "ordinal": 5,
+        "phase": "dev",
+        "query_rows": 1147,
+        "query_text_pairs": 82584,
+        "refund_on_failure": false,
+        "text_rows": 72
+      },
+      {
+        "debit_before_forward": true,
+        "name": "CANDIDATE_04_DEV",
+        "ordinal": 6,
+        "phase": "dev",
+        "query_rows": 1147,
+        "query_text_pairs": 82584,
+        "refund_on_failure": false,
+        "text_rows": 72
+      },
+      {
+        "debit_before_forward": true,
+        "name": "CANDIDATE_05_DEV",
+        "ordinal": 7,
+        "phase": "dev",
+        "query_rows": 1147,
+        "query_text_pairs": 82584,
+        "refund_on_failure": false,
+        "text_rows": 72
+      },
+      {
+        "debit_before_forward": true,
+        "name": "CANDIDATE_06_DEV",
+        "ordinal": 8,
+        "phase": "dev",
+        "query_rows": 1147,
+        "query_text_pairs": 82584,
+        "refund_on_failure": false,
+        "text_rows": 72
+      },
+      {
+        "debit_before_forward": true,
+        "name": "CANDIDATE_07_DEV",
+        "ordinal": 9,
+        "phase": "dev",
+        "query_rows": 1147,
+        "query_text_pairs": 82584,
+        "refund_on_failure": false,
+        "text_rows": 72
+      },
+      {
+        "debit_before_forward": true,
+        "name": "HELD_PARENT",
+        "ordinal": 10,
+        "phase": "held",
+        "query_rows": 1311,
+        "query_text_pairs": 94392,
+        "refund_on_failure": false,
+        "text_rows": 72
+      },
+      {
+        "debit_before_forward": true,
+        "name": "HELD_SELECTED",
+        "ordinal": 11,
+        "phase": "held",
+        "query_rows": 1311,
+        "query_text_pairs": 94392,
+        "refund_on_failure": false,
+        "text_rows": 72
+      }
+    ],
+    "dev_head_calls": 9,
+    "gradient_calls": 0,
+    "head_calls": 11,
+    "held_head_calls": 2,
+    "new_encoder_forwards": 0,
+    "new_optimizer_steps": 0,
+    "old_quarter_head_scoring_calls": 0,
+    "query_rows": 12945,
+    "query_text_pairs": 932040,
+    "raw_ggn_refits": 0,
+    "text_rows": 792,
+    "train_arrays_decoded": 0
+  },
+  "source_record_sha256": {
+    "result": "9eb8c43b8c50f39d5c0739c420f4c574a556ab0b1bdbf712441d427270e6e973",
+    "selection": "0c671dba0a0170d94a1946b1eb6823fdc39ad867971490f64f100ee6ed52000b"
+  },
+  "new_scientific_executions": 0,
+  "original_fixed_dataset_historical": true
+}
