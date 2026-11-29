@@ -438,6 +438,38 @@ class DocumentInputTests(unittest.TestCase):
 
 
 class ExecutionShardTests(unittest.TestCase):
+    def test_scoped_test_binaries_are_deduplicated_and_not_test_owners(self):
+        packages = ["codex-app-server", "codex-core"]
+        self.assertEqual(
+            ci.test_binary_command(packages),
+            [
+                "cargo",
+                "build",
+                "--locked",
+                "-p",
+                "codex-cli",
+                "-p",
+                "codex-code-mode-host",
+                "-p",
+                "codex-rmcp-client",
+                "--bin",
+                "codex",
+                "--bin",
+                "codex-code-mode-host",
+                "--bin",
+                "test_stdio_server",
+                "--bin",
+                "test_streamable_http_server",
+            ],
+        )
+        self.assertEqual(
+            ci.execution_command(
+                {"packages": packages, "full_workspace": False}, "test"
+            ),
+            ["just", "test", "--locked", "-p", "codex-app-server", "-p", "codex-core"],
+        )
+        self.assertIsNone(ci.test_binary_command(["codex-protocol"]))
+
     def test_shards_run_every_selected_package_once(self):
         packages = [f"package-{index:03d}" for index in range(137)]
         selected = {"packages": packages, "full_workspace": False}
