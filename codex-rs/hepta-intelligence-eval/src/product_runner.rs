@@ -374,6 +374,18 @@ pub use result_retention::ProductEvaluationRetentionPolicyV2;
 pub use result_retention::RetainedProductEvaluationV2;
 pub use result_retention::RetainedProductTemporalEvaluationV2;
 
+#[path = "product_runner_qualification_publication.rs"]
+mod qualification_publication;
+pub use qualification_publication::ProductQualificationCurrentTimingV1;
+pub use qualification_publication::ProductQualificationCurrentUseV1;
+pub use qualification_publication::ProductQualificationDeliveryV1;
+pub use qualification_publication::ProductQualificationOperationV1;
+pub use qualification_publication::ProductQualificationPublicationPolicyV1;
+pub use qualification_publication::ProductQualificationPublicationRequestV1;
+pub use qualification_publication::ProductQualificationSourceV1;
+pub use qualification_publication::RetainedProductQualificationReceiptV1;
+pub use qualification_publication::RetainedProductQualificationV1;
+
 pub struct ProductEvaluationRunnerV1<S> {
     holdout: FencedFinalHoldoutOwnerV1<S>,
 }
