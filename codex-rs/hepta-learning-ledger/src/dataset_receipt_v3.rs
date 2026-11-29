@@ -264,7 +264,10 @@ mod tests {
     use codex_hepta_types::FixedQ32;
 
     fn id(value: &str) -> StableId {
-        StableId::new(value.to_owned()).expect("valid test id")
+        match StableId::new(value.to_owned()) {
+            Ok(value) => value,
+            Err(error) => panic!("valid test id: {error:?}"),
+        }
     }
 
     fn digest(value: &str) -> Digest32 {
@@ -302,15 +305,24 @@ mod tests {
 
     #[test]
     fn ledger_05_dataset_receipt_is_self_verifying() {
-        let receipt = freeze_dataset_receipt_v3(request(), 60).expect("valid receipt");
-        verify_dataset_snapshot_receipt_v3(&receipt, 60).expect("receipt verifies");
+        let receipt = match freeze_dataset_receipt_v3(request(), 60) {
+            Ok(value) => value,
+            Err(error) => panic!("valid receipt: {error:?}"),
+        };
+        match verify_dataset_snapshot_receipt_v3(&receipt, 60) {
+            Ok(value) => value,
+            Err(error) => panic!("receipt verifies: {error:?}"),
+        };
         assert_eq!(receipt.snapshot.pending_outcomes, 1);
         assert_eq!(receipt.snapshot.authority, AuthorityPosture::DENY_ALL);
     }
 
     #[test]
     fn ledger_05_dataset_receipt_rejects_semantic_field_drift() {
-        let mut receipt = freeze_dataset_receipt_v3(request(), 60).expect("valid receipt");
+        let mut receipt = match freeze_dataset_receipt_v3(request(), 60) {
+            Ok(value) => value,
+            Err(error) => panic!("valid receipt: {error:?}"),
+        };
         receipt.correction_cut_digest = digest("changed-cut");
         assert_eq!(
             verify_dataset_snapshot_receipt_v3(&receipt, 60),
