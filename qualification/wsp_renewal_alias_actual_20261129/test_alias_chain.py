@@ -61,7 +61,7 @@ def exercise(root, bad_prior=False):
     for fit in fits:
         items=[];mapping=[];arrays={}
         for index in range(32):
-            h=np.zeros((1,49),dtype="<f8");h[0,0]=index+1;h[0,-1]=1.
+            h=np.zeros((1,49),dtype="<f8");h[0,0]=(index+1)/32;h[0,-1]=1.
             graph=dict(states=[{}],masks=[[True,False,False,False,True,True]])
             gsha=hashlib.sha256(str((fit,index)).encode()).hexdigest()
             scores=np.array([[0.,0.,0.,0.,-.25,.25]],dtype="<f8")
@@ -132,7 +132,8 @@ class ChainTests(unittest.TestCase):
     def test_success_uses_real_prior_scores_census_and_archive(self):
         with tempfile.TemporaryDirectory() as root:
             result,error,events,path=exercise(Path(root))
-            self.assertIsNone(error);self.assertTrue(result["summary"]["qualified_before_summary_write"])
+            self.assertIsNone(error,json.loads((path/"attempt/JOB_RECEIPT.json").read_bytes())["error"])
+            self.assertTrue(result["summary"]["qualified_before_summary_write"])
             self.assertEqual([name for name,_ in events],["gen","scores"]*5)
             receipt=json.loads((path/"attempt/JOB_RECEIPT.json").read_bytes())
             self.assertEqual(receipt["completion"],"NORMAL_COMPLETION")

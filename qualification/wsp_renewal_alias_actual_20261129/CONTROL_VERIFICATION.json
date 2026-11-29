@@ -1,0 +1,13 @@
+{
+  "schema":"hepta-alias-control-history-v1",
+  "science_source_sha256":"e129a3e04c7e593173213342faf4a0263c33f5c7b808a1214b1c02588e570518",
+  "kernel_source_sha256":"fd393923c25f1727a23fe37a84b35713892ae67f36406c97b0be29354e80c8bb",
+  "actual_checkpoint_calls":0,
+  "kernel_pass":{"source":"cea756a87a5b01afffccb5dffc467d17cef31356","run":46305609737,"job":141480131044,"tests":7,"seconds":0.006,"log_sha256":"34a0a9c5c3755979a5c106e5d639df1c31d2dd172b6355efa6f87b6038a87e1f","status":"PASS_MANUFACTURED_ONLY"},
+  "initial_entry_pass":{"source":"02059f4f0a166f9c1728a8b33c8901b0036b06ab","run":46305902497,"job":141481045190,"tests":9,"log_sha256":"1097243ac9a4860a26109977521de6cb16cc309abc14047b0c6c58c05b7d177d","status":"PASS_MANUFACTURED_ONLY"},
+  "first_chain_failure":{"source":"e1374696bdb1db7f8f72760bb06b20660ceb3239","run":46306620969,"job":141483328507,"tests":11,"failed":1,"seconds":0.066,"decoded_log_sha256":"2bc8cd82b7c7b36429a22a46340d3a795b458e2aa8e520bc94146c8546c55b21","cause":"Manufactured H first coordinate was index+1; production kernel correctly requires abs(H)<=1. Original scientific source unchanged."},
+  "correction":"Manufactured distinct H now (index+1)/32; no production threshold or source change. Failure assertion retains underlying source receipt traceback.",
+  "corrected_control_sha256":"25fcc4c8184f06e68c0b47fb00e705d7a6ad94ea50cc056edef2446d3bc9d5cc",
+  "corrected_execution_result":"PENDING",
+  "scope":"Manufactured entry wiring; profile/source assembly/gen_items are explicit fixtures. Real prior consistency, cached NPZ read/census and artifact byte roundtrip are exercised. No original178 lineage or real model claim."
+}
