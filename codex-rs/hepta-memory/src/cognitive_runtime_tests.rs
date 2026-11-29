@@ -1,4 +1,5 @@
 use std::sync::Arc;
+use std::time::Duration;
 
 use pretty_assertions::assert_eq;
 use tempfile::TempDir;
@@ -457,8 +458,14 @@ async fn product_v2_reports_peer_truncation_before_aggregation() {
     let runtime = CognitiveRuntime::from_open_result(Ok(consumer))
         .with_federation_sources(consumer_id.clone(), owner_layouts);
     let access = FederationConsumerAccess::new(consumer_id, consumer_workspace);
+    // Fanout and coverage are the invariants here, not completion within the
+    // production latency budget under a busy native runner.
     let (batch, coverage) = runtime
-        .retrieve_product_federated(&access, &RetrievalRequest::new("anything", 150))
+        .retrieve_product_federated_with_budget(
+            &access,
+            &RetrievalRequest::new("anything", 150),
+            Duration::from_secs(20),
+        )
         .await
         .expect("bounded product retrieval");
     assert!(batch.candidates.is_empty());

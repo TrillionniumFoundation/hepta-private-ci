@@ -267,20 +267,8 @@ impl CognitiveRuntime {
                     },
                 ))
             }
-            Self::AvailableFederatedV2 {
-                consumer_agent_id,
-                owner_layouts,
-                omitted_owner_candidates,
-                ..
-            } => {
-                retrieve_federated_product(
-                    consumer_agent_id,
-                    owner_layouts.as_slice(),
-                    *omitted_owner_candidates,
-                    access,
-                    request,
-                )
-                .await
+            Self::AvailableFederatedV2 { .. } => {
+                self.retrieve_product_federated(access, request).await
             }
             Self::Absent | Self::Available(_) | Self::Unavailable(_) => Err(
                 CognitiveStoreError::AccessDenied("memory federation is unavailable".to_string()),
@@ -297,6 +285,20 @@ impl CognitiveRuntime {
         access: &FederationConsumerAccess,
         request: &RetrievalRequest,
     ) -> Result<(FederatedRetrievalBatch, FederatedCoverageV2), CognitiveStoreError> {
+        self.retrieve_product_federated_with_budget(
+            access,
+            request,
+            PRODUCT_FEDERATION_TOTAL_BUDGET,
+        )
+        .await
+    }
+
+    pub(super) async fn retrieve_product_federated_with_budget(
+        &self,
+        access: &FederationConsumerAccess,
+        request: &RetrievalRequest,
+        budget: Duration,
+    ) -> Result<(FederatedRetrievalBatch, FederatedCoverageV2), CognitiveStoreError> {
         match self {
             Self::AvailableFederatedV2 {
                 consumer_agent_id,
@@ -310,6 +312,7 @@ impl CognitiveRuntime {
                     *omitted_owner_candidates,
                     access,
                     request,
+                    budget,
                 )
                 .await
             }
@@ -478,6 +481,7 @@ async fn retrieve_federated_product(
     omitted_owner_candidates: u32,
     access: &FederationConsumerAccess,
     request: &RetrievalRequest,
+    budget: Duration,
 ) -> Result<(FederatedRetrievalBatch, FederatedCoverageV2), CognitiveStoreError> {
     if access.agent_id() != consumer_agent_id {
         return Err(CognitiveStoreError::AccessDenied(
@@ -488,7 +492,7 @@ async fn retrieve_federated_product(
     let logical_start_ms = seconds_to_ms(request.now_unix_seconds())?;
     let started_at = Instant::now();
     let global_deadline_ms = logical_start_ms
-        .checked_add(u64::try_from(PRODUCT_FEDERATION_TOTAL_BUDGET.as_millis()).unwrap_or(u64::MAX))
+        .checked_add(u64::try_from(budget.as_millis()).unwrap_or(u64::MAX))
         .ok_or_else(|| CognitiveStoreError::Invalid("federation deadline overflow".to_string()))?;
 
     let discovery = async {
@@ -526,13 +530,9 @@ async fn retrieve_federated_product(
         (readers, discovery_failures)
     };
     let (mut readers, discovery_failures) =
-        tokio::time::timeout(PRODUCT_FEDERATION_TOTAL_BUDGET, discovery)
-            .await
-            .map_err(|_| {
-                CognitiveStoreError::Unavailable(
-                    "memory federation discovery timed out".to_string(),
-                )
-            })?;
+        tokio::time::timeout(budget, discovery).await.map_err(|_| {
+            CognitiveStoreError::Unavailable("memory federation discovery timed out".to_string())
+        })?;
     readers.sort_by(|(_, left), (_, right)| {
         left.capability()
             .owner_agent_id()
