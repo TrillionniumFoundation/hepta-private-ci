@@ -234,6 +234,7 @@ test(
     assert.equal(mountedSources.some((path) => path.startsWith("/var/lib")), false);
     assert.equal(mountedSources.some((path) => path.startsWith("/var/run")), false);
     assert.equal(mountedSources.includes("/usr/lib"), true);
+    assert.equal(mountedSources.includes("/usr/share/glvnd/egl_vendor.d"), true);
     assert.equal(mountedSources.includes("/var/cache/fontconfig"), true);
     assert.equal(argv.at(-1), "/hepta-worker");
     assert.equal(launcher.posture.hostFilesystemRestricted, true);

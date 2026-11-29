@@ -79,6 +79,8 @@ export class LinuxBubblewrapLauncher {
       "--dir", "/usr/share",
       "--ro-bind-try", "/usr/share/fonts", "/usr/share/fonts",
       "--ro-bind-try", "/usr/share/fontconfig", "/usr/share/fontconfig",
+      // GLVND needs its vendor descriptors to load the headless Mesa EGL driver.
+      "--ro-bind-try", "/usr/share/glvnd/egl_vendor.d", "/usr/share/glvnd/egl_vendor.d",
       "--symlink", "usr/lib", "/lib",
       "--symlink", "usr/lib64", "/lib64",
       "--dir", "/etc",

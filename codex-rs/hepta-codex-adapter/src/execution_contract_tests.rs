@@ -119,7 +119,7 @@ fn receipt_requires_exact_payload_and_generation() {
     };
     assert_eq!(receipt.validate_against(&value.cell), Ok(()));
 
-    let mut stale = value.cell.clone();
+    let mut stale = value.cell;
     stale.final_payload.digest = digest("different-payload");
     assert_eq!(
         receipt.validate_against(&stale),

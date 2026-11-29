@@ -248,16 +248,22 @@ fn receive_datagram_bytes(socket: &Socket) -> std::io::Result<(Vec<u8>, Vec<Owne
     Ok((data, fds))
 }
 
+fn register_socket(socket: Socket) -> std::io::Result<AsyncFd<Socket>> {
+    socket.set_nonblocking(true)?;
+    // SAFETY: Socket owns its descriptor and moving it into AsyncFd keeps the
+    // same descriptor open throughout registration. The wrappers do not
+    // replace the registered socket or close it independently.
+    unsafe { AsyncFd::register(socket) }.map_err(Into::into)
+}
+
 pub(crate) struct AsyncSocket {
     inner: AsyncFd<Socket>,
 }
 
 impl AsyncSocket {
     fn new(socket: Socket) -> std::io::Result<AsyncSocket> {
-        socket.set_nonblocking(true)?;
-        let async_socket = AsyncFd::new(socket)?;
-        Ok(AsyncSocket {
-            inner: async_socket,
+        Ok(Self {
+            inner: register_socket(socket)?,
         })
     }
 
@@ -369,9 +375,8 @@ pub(crate) struct AsyncDatagramSocket {
 
 impl AsyncDatagramSocket {
     fn new(socket: Socket) -> std::io::Result<Self> {
-        socket.set_nonblocking(true)?;
         Ok(Self {
-            inner: AsyncFd::new(socket)?,
+            inner: register_socket(socket)?,
         })
     }
 
