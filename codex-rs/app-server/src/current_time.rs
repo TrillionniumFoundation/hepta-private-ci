@@ -22,6 +22,10 @@ use crate::outgoing_message::ConnectionId;
 use crate::outgoing_message::OutgoingMessageSender;
 use crate::thread_state::ThreadStateManager;
 
+#[cfg(feature = "hia-native")]
+#[path = "../../../hia/external_clock.rs"]
+mod hia_external_clock;
+
 const CURRENT_TIME_REQUEST_TIMEOUT: Duration = Duration::from_secs(10);
 const CURRENT_TIME_POLL_INTERVAL: Duration = Duration::from_secs(1);
 
@@ -62,6 +66,19 @@ impl TimeProvider for AppServerTimeProvider {
             let started_at =
                 request_current_time(outgoing.clone(), thread_state_manager.clone(), thread_id)
                     .await?;
+            #[cfg(feature = "hia-native")]
+            let wake_at = hia_external_clock::deadline(
+                started_at.timestamp(),
+                started_at.timestamp_subsec_nanos(),
+                duration,
+            )
+            .context("external sleep duration is outside the supported range")?
+            .map(|(seconds, nanos)| {
+                DateTime::from_timestamp(seconds, nanos)
+                    .expect("native external sleep deadline is a valid UTC timestamp")
+            })
+            .context("external sleep deadline is outside the supported range")?;
+            #[cfg(not(feature = "hia-native"))]
             let wake_at = started_at
                 .checked_add_signed(
                     chrono::Duration::from_std(duration)
@@ -135,8 +152,20 @@ async fn request_current_time(
     let response: CurrentTimeReadResponse =
         serde_json::from_value(result).context("invalid current-time response")?;
 
-    DateTime::from_timestamp(response.current_time_at, 0)
-        .ok_or_else(|| anyhow!("current-time response is outside the supported range"))
+    #[cfg(feature = "hia-native")]
+    {
+        hia_external_clock::response(response.current_time_at)
+            .map(|(seconds, nanos)| {
+                DateTime::from_timestamp(seconds, nanos)
+                    .expect("native current-time response is a valid UTC timestamp")
+            })
+            .ok_or_else(|| anyhow!("current-time response is outside the supported range"))
+    }
+    #[cfg(not(feature = "hia-native"))]
+    {
+        DateTime::from_timestamp(response.current_time_at, 0)
+            .ok_or_else(|| anyhow!("current-time response is outside the supported range"))
+    }
 }
 
 fn require_single_current_time_connection(connection_ids: &[ConnectionId]) -> Result<ConnectionId> {
