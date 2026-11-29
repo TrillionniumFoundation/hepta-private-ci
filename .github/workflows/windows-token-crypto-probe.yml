@@ -1,0 +1,175 @@
+name: Windows original token crypto observation
+
+on:
+  pull_request:
+    paths:
+      - "codex-rs/windows-sandbox-rs/examples/token_crypto_probe.rs"
+      - "tools/windows/token_crypto_probe.c"
+      - ".github/workflows/windows-token-crypto-probe.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-token-crypto-probe-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  observe:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      CARGO_INCREMENTAL: "0"
+      CODEX_CI_PROFILE: ci-test
+      CODEX_CI_TARGET: x86_64-pc-windows-msvc
+      PROBE_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ env.PROBE_REVISION }}
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-ci
+
+      - uses: dtolnay/rust-toolchain@3f2778ee6a28c53e512b95bbcf7b2120993da70d # 1.96.1
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - uses: ./.github/actions/setup-rusty-v8
+        with:
+          target: x86_64-pc-windows-msvc
+
+      - name: Pin complete original source before observation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/token-crypto-observation"
+          cat > "$RUNNER_TEMP/token-crypto-observation/source.py" <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          root = Path(os.environ["GITHUB_WORKSPACE"])
+          output = Path(os.environ["RUNNER_TEMP"]) / "token-crypto-observation"
+          def git(*args):
+              return subprocess.check_output(["git", "-C", str(root), *args])
+          def identity(data):
+              return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+          assert not git("status", "--porcelain", "--untracked-files=no")
+          entries = git("ls-files", "--stage", "-z")
+          files = {}
+          for entry in entries.split(b"\0"):
+              if not entry:
+                  continue
+              header, raw_name = entry.split(b"\t", 1)
+              mode, blob, stage = header.decode().split()
+              assert stage == "0"
+              name = raw_name.decode()
+              path = root / name
+              data = os.fsencode(os.readlink(path)) if path.is_symlink() else path.read_bytes()
+              files[name] = {"git_mode": mode, "git_blob": blob, **identity(data)}
+          result = {"head": git("rev-parse", "HEAD").decode().strip(),
+                    "tree": git("rev-parse", "HEAD^{tree}").decode().strip(),
+                    "index": identity(entries), "files": files}
+          assert result["head"] == os.environ["PROBE_REVISION"]
+          (output / ("source-" + sys.argv[1] + ".json")).write_text(json.dumps(result, indent=2) + "\n")
+          if sys.argv[1] == "after":
+              assert result == json.loads((output / "source-before.json").read_text())
+          print(json.dumps({"head": result["head"], "tree": result["tree"], "files": len(files)}))
+          PY
+          python "$RUNNER_TEMP/token-crypto-observation/source.py" before
+          rustc -Vv > "$RUNNER_TEMP/token-crypto-observation/rustc.txt"
+          cargo -V > "$RUNNER_TEMP/token-crypto-observation/cargo.txt"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          output = Path(os.environ["RUNNER_TEMP"]) / "token-crypto-observation"
+          assert (output / "rustc.txt").read_text().split()[:2] == ["rustc", "1.96.1"]
+          assert (output / "cargo.txt").read_text().split()[:2] == ["cargo", "1.96.1"]
+          PY
+
+      - name: Build fresh native child without crypto or CRT imports
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $output = Join-Path $env:RUNNER_TEMP 'token-crypto-observation'
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vs) { throw 'original MSVC toolchain is missing' }
+          $developer = Join-Path $vs 'Common7/Tools/VsDevCmd.bat'
+          $source = Join-Path $env:GITHUB_WORKSPACE 'tools/windows/token_crypto_probe.c'
+          $commands = @(
+            '@echo off',
+            "call `"$developer`" -arch=x64 -host_arch=x64",
+            'if errorlevel 1 exit /b %errorlevel%',
+            "cl.exe /nologo /O1 /GS- /Zl `"$source`" /Fetoken-crypto-child.exe /link /nodefaultlib /entry:probe_start /subsystem:console kernel32.lib",
+            'if errorlevel 1 exit /b %errorlevel%',
+            'dumpbin.exe /imports token-crypto-child.exe > child-imports.txt',
+            'exit /b %errorlevel%'
+          )
+          $commands | Set-Content -Encoding ascii (Join-Path $output 'build-child.cmd')
+          Push-Location $output
+          try {
+            & cmd.exe /d /c build-child.cmd 2>&1 | Tee-Object child-build.log
+            if ($LASTEXITCODE -ne 0) { throw "native child compilation failed: $LASTEXITCODE" }
+            $imports = Get-Content -Raw child-imports.txt
+            $modules = @([regex]::Matches($imports, '(?im)^\s+([a-z0-9_.-]+\.dll)\s*$') | ForEach-Object { $_.Groups[1].Value.ToLowerInvariant() })
+            if ($modules.Count -ne 1 -or $modules[0] -ne 'kernel32.dll') { throw "unexpected native child imports: $modules" }
+          } finally {
+            Pop-Location
+          }
+
+      - name: Build diagnostic against unchanged public token and spawn APIs
+        shell: bash
+        working-directory: codex-rs
+        run: |
+          set -euo pipefail
+          cargo build --locked -p codex-windows-sandbox --example token_crypto_probe \
+            --target "$CODEX_CI_TARGET" --profile "$CODEX_CI_PROFILE" \
+            2>&1 | tee "$RUNNER_TEMP/token-crypto-observation/cargo-build.log"
+
+      - name: Observe nine fresh child processes without changing external ACLs
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $output = Join-Path $env:RUNNER_TEMP 'token-crypto-observation'
+          $target = $env:CARGO_TARGET_DIR
+          if (-not $target) { $target = Join-Path $env:GITHUB_WORKSPACE 'codex-rs/target' }
+          $probe = Join-Path $target "$env:CODEX_CI_TARGET/$env:CODEX_CI_PROFILE/examples/token_crypto_probe.exe"
+          $child = Join-Path $output 'token-crypto-child.exe'
+          Copy-Item $probe (Join-Path $output 'token_crypto_probe.exe')
+          & $probe $child (Join-Path $output 'observations.json') 2>&1 | Tee-Object (Join-Path $output 'probe.log')
+          if ($LASTEXITCODE -ne 0) { throw "diagnostic did not complete: $LASTEXITCODE" }
+
+      - name: Verify unchanged source and retain executable identities
+        if: always()
+        shell: python
+        run: |
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          output = Path(os.environ["RUNNER_TEMP"]) / "token-crypto-observation"
+          subprocess.run([sys.executable, str(output / "source.py"), "after"], check=True)
+          identities = {}
+          for name in ("token-crypto-child.exe", "token_crypto_probe.exe"):
+              path = output / name
+              if path.is_file():
+                  raw = path.read_bytes()
+                  identities[name] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+          (output / "executable-identities.json").write_text(json.dumps(identities, indent=2) + "\n")
+
+      - name: Retain all diagnostic evidence without claiming qualification
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-original-token-crypto-${{ env.PROBE_REVISION }}
+          path: ${{ runner.temp }}/token-crypto-observation
+          if-no-files-found: error
+          retention-days: 14
