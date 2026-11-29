@@ -1,0 +1,60 @@
+name: Windows OpenSSH environment diagnostic
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/windows-openssh-environment.yml'
+      - 'tools/windows/openssh_environment_probe.ps1'
+      - 'codex-rs/hepta-operator-acceptance/**'
+
+permissions:
+  contents: read
+
+jobs:
+  observe:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Compare original OpenSSH under paired child environments
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $head = (git rev-parse HEAD).Trim()
+          if ($head -ne '${{ github.event.pull_request.head.sha }}') { throw 'checkout head differs' }
+          $paths = @(
+            'tools/windows/openssh_environment_probe.ps1',
+            'codex-rs/hepta-operator-acceptance/BUILD.bazel',
+            'codex-rs/hepta-operator-acceptance/src/test_support.rs',
+            'codex-rs/hepta-operator-acceptance/src/g5_trust_tests.rs',
+            'codex-rs/hepta-operator-acceptance/src/trust_tests.rs',
+            'codex-rs/hepta-operator-acceptance/src/sshsig_tests.rs'
+          )
+          $before = @{}
+          foreach ($path in $paths) { $before[$path] = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash }
+          $output = Join-Path $env:RUNNER_TEMP 'windows-openssh-environment-observations'
+          try {
+            & ./tools/windows/openssh_environment_probe.ps1 -OutputDirectory $output
+          } finally {
+            foreach ($path in $paths) {
+              if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $before[$path]) { throw "source changed: $path" }
+            }
+            git diff --exit-code
+            if ($LASTEXITCODE -ne 0) { throw 'tracked source changed' }
+            if ((git rev-parse HEAD).Trim() -ne $head) { throw 'head changed' }
+            if (Test-Path -LiteralPath $output) {
+              @{ head = $head; source_files = $before; purpose = 'diagnostic only' } |
+                ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $output 'source.json') -Encoding UTF8
+            }
+          }
+      - name: Retain complete observations and fresh fixture outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-openssh-environment-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/windows-openssh-environment-observations
+          if-no-files-found: error
+          retention-days: 14
