@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.metric-head-independent-readonly-review.v1",
+  "reviewer": "weight_edit_research",
+  "runner_sha256": "a06c53b29772bccc9a0e54fc177ee4e62892d3c50922cfae45e439f2af12d299",
+  "protocol_sha256": "3cacaeee584ea8cc91bbec8bd93ac4b152c361ab72180fc74f818f3e37f86f22",
+  "original_rls_core_sha256": "e9fbbb8dd0b97d662342043b033eb288f268a0e707ea48205ee9d5c4eddfc8c8",
+  "source_retrieved_from_frozen_archive": "beta-retention-followup/packages/original-source.zip::hcsn-rls-edit-1140569/rls_core.py",
+  "review_result": "no blocking mathematical or implementation defect identified for the stated read-only numerical scope",
+  "native_function": "12 * normalize(av @ W) @ normalize(text @ W).T",
+  "real_number_metric_identity": "M = W W^T, logits = 12 a^T M t / [max(sqrt(a^T M a), eps) max(sqrt(t^T M t), eps)]",
+  "qr_factor_correct": "For W^T = Q R with orthonormal Q columns, compact = R^T and compact compact^T = W W^T.",
+  "symmetric_parameters": 4656,
+  "function_class": "output dimension 256 >= input dimension 96; any 96x96 PSD is representable; factor compression is not learned new capability",
+  "jacobian_review": "Both audio and text denominator derivatives included; stated derivative domain excludes epsilon-active rows",
+  "runtime_scope": "Only four named arrays decoded; original imported core has no implicit dataset load, training or checkpoint write",
+  "wording_boundaries": [
+    "bitwise_equal_elements uses torch == and is exact numeric equality rather than a bytewise or cross-dtype bit identity guarantee",
+    "held_read=false refers to no held-array decoding/evaluation; full input NPZ bytes are hashed for identity",
+    "clamp_min(0) around Gram quadratic forms is not universally equivalent in ill-conditioned near-null floating-point cases; rank-deficient counterexample and unconditional_substitution=false are necessary",
+    "temporary 96-wide QR factor is not a saved replacement satisfying the original 96x256 deployment shape"
+  ],
+  "training_run_by_reviewer": false,
+  "new_experiment_by_reviewer": false,
+  "source_modified_by_reviewer": false,
+  "quality_improvement_established": false,
+  "general_bp_replacement_established": false
+}

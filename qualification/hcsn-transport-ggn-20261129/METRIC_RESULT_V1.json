@@ -1,0 +1,502 @@
+{
+  "schema": "hepta.shared-head-metric-numerical-audit.v1",
+  "completed": true,
+  "runtime": {
+    "executable": "/home/qq/.venvs/rocm10/bin/python",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "numpy": "2.5.2",
+    "torch": "2.13.0+rocm10.0.0",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "threads": 1,
+    "interop_threads": 1,
+    "device": "cpu",
+    "grad_enabled": false
+  },
+  "scope": {
+    "purpose": "Numerical audit of shared normalized frozen head W using M=W W^T and QR compact factor; no learning experiment",
+    "arrays_selected": [
+      "train",
+      "dev",
+      "text",
+      "W0"
+    ],
+    "excluded": [
+      "label arrays",
+      "held evaluation",
+      "checkpoint writes",
+      "full encoder execution",
+      "training",
+      "quality or speed benefit claims"
+    ],
+    "host": "ai395",
+    "executable": "/home/qq/.venvs/rocm10/bin/python",
+    "device": "cpu",
+    "threads": 1,
+    "criteria": {
+      "real_inputs_fp64_gram_and_qr_max_abs_error_lt": 1e-10,
+      "synthetic_jacobian_min_relative_frobenius_error_lt": 1e-08,
+      "zero_norm_exact": true,
+      "epsilon_breaks_scale_symmetry": true,
+      "rank_deficient_cancellation": "Retain observed counterexample; no pass criterion for universal substitution"
+    },
+    "interpretation": "The PSD parameter domain preserves the real-number shared-cosine function class because 256>=96. It is not lower model capacity, a trained model, an unconditional floating-point replacement, or general BP replacement.",
+    "input_archive_hashing": "Complete bytes are hashed for identity; only the four named arrays are decoded. No label or held-array evaluation."
+  },
+  "protocol_sha256": "3cacaeee584ea8cc91bbec8bd93ac4b152c361ab72180fc74f818f3e37f86f22",
+  "runner_sha256": "a06c53b29772bccc9a0e54fc177ee4e62892d3c50922cfae45e439f2af12d299",
+  "native_readout": {
+    "path": "/home/qq/.local/share/hepta-research/hcsn-rls-edit-1140569/rls_core.py",
+    "sha256": "e9fbbb8dd0b97d662342043b033eb288f268a0e707ea48205ee9d5c4eddfc8c8"
+  },
+  "basis_results": {
+    "137": {
+      "input": {
+        "path": "/home/qq/.local/share/hepta-research/hcsn-rls-edit-1140569/run/137/basis.npz",
+        "bytes": 2319209,
+        "sha256": "af7f96eaf1e3de6cb997678fea34be8d05e77ac2d0f4fc6074d9daeb6c93cfd2"
+      },
+      "original_shape": [
+        96,
+        256
+      ],
+      "metric_shape": [
+        96,
+        96
+      ],
+      "symmetric_parameters": 4656,
+      "metric_eigenvalue_min": 0.13534686987890066,
+      "metric_eigenvalue_max": 2.7067451999732253,
+      "splits": {
+        "train": {
+          "gram64_vs_direct64": {
+            "shape": [
+              4984,
+              72
+            ],
+            "max_abs_error": 2.4868995751603507e-14,
+            "rms_error": 4.6103390177489295e-15,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 24058,
+            "elements": 358848
+          },
+          "qr64_vs_direct64": {
+            "shape": [
+              4984,
+              72
+            ],
+            "max_abs_error": 2.1316282072803006e-14,
+            "rms_error": 3.2522371950127613e-15,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 42820,
+            "elements": 358848
+          },
+          "gram64_vs_original32": {
+            "shape": [
+              4984,
+              72
+            ],
+            "max_abs_error": 1.0657639252897866e-05,
+            "rms_error": 1.3883252517461718e-06,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 0,
+            "elements": 358848
+          },
+          "compact_qr32_vs_original32": {
+            "shape": [
+              4984,
+              72
+            ],
+            "max_abs_error": 1.1444091796875e-05,
+            "rms_error": 1.7205659425101148e-06,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 43354,
+            "elements": 358848
+          },
+          "native_norm_min": 7.918784299683994,
+          "native_norm_at_or_below_epsilon": 0
+        },
+        "dev": {
+          "gram64_vs_direct64": {
+            "shape": [
+              1147,
+              72
+            ],
+            "max_abs_error": 2.3092638912203256e-14,
+            "rms_error": 4.533802757758616e-15,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 5439,
+            "elements": 82584
+          },
+          "qr64_vs_direct64": {
+            "shape": [
+              1147,
+              72
+            ],
+            "max_abs_error": 1.9539925233402755e-14,
+            "rms_error": 3.1291788723925914e-15,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 9821,
+            "elements": 82584
+          },
+          "gram64_vs_original32": {
+            "shape": [
+              1147,
+              72
+            ],
+            "max_abs_error": 9.142002685536e-06,
+            "rms_error": 1.3530809915314026e-06,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 0,
+            "elements": 82584
+          },
+          "compact_qr32_vs_original32": {
+            "shape": [
+              1147,
+              72
+            ],
+            "max_abs_error": 1.049041748046875e-05,
+            "rms_error": 1.671562009287048e-06,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 9943,
+            "elements": 82584
+          },
+          "native_norm_min": 8.172363548219145,
+          "native_norm_at_or_below_epsilon": 0
+        }
+      },
+      "factor_gram_max_abs_error": 2.220446049250313e-15,
+      "text_native_norm_min": 8.25917385620407,
+      "text_native_norm_at_or_below_epsilon": 0
+    },
+    "311": {
+      "input": {
+        "path": "/home/qq/.local/share/hepta-research/hcsn-rls-edit-1140569/run/311/basis.npz",
+        "bytes": 2319870,
+        "sha256": "d2e905d67b336ba3091825076d91986db9e50bc2f84b0bf491f7d3c69d05ba5b"
+      },
+      "original_shape": [
+        96,
+        256
+      ],
+      "metric_shape": [
+        96,
+        96
+      ],
+      "symmetric_parameters": 4656,
+      "metric_eigenvalue_min": 0.13975537097002355,
+      "metric_eigenvalue_max": 2.798915883582006,
+      "splits": {
+        "train": {
+          "gram64_vs_direct64": {
+            "shape": [
+              4984,
+              72
+            ],
+            "max_abs_error": 2.1316282072803006e-14,
+            "rms_error": 4.85355643267035e-15,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 21788,
+            "elements": 358848
+          },
+          "qr64_vs_direct64": {
+            "shape": [
+              4984,
+              72
+            ],
+            "max_abs_error": 2.3092638912203256e-14,
+            "rms_error": 3.111705004557861e-15,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 42148,
+            "elements": 358848
+          },
+          "gram64_vs_original32": {
+            "shape": [
+              4984,
+              72
+            ],
+            "max_abs_error": 9.53669579573102e-06,
+            "rms_error": 1.295037647078937e-06,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 0,
+            "elements": 358848
+          },
+          "compact_qr32_vs_original32": {
+            "shape": [
+              4984,
+              72
+            ],
+            "max_abs_error": 1.239776611328125e-05,
+            "rms_error": 1.629482597815303e-06,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 44258,
+            "elements": 358848
+          },
+          "native_norm_min": 8.056530718756276,
+          "native_norm_at_or_below_epsilon": 0
+        },
+        "dev": {
+          "gram64_vs_direct64": {
+            "shape": [
+              1147,
+              72
+            ],
+            "max_abs_error": 1.9539925233402755e-14,
+            "rms_error": 4.711926190203225e-15,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 5205,
+            "elements": 82584
+          },
+          "qr64_vs_direct64": {
+            "shape": [
+              1147,
+              72
+            ],
+            "max_abs_error": 2.1316282072803006e-14,
+            "rms_error": 3.0814140100324894e-15,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 10185,
+            "elements": 82584
+          },
+          "gram64_vs_original32": {
+            "shape": [
+              1147,
+              72
+            ],
+            "max_abs_error": 9.442302918216683e-06,
+            "rms_error": 1.2948988350845157e-06,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 0,
+            "elements": 82584
+          },
+          "compact_qr32_vs_original32": {
+            "shape": [
+              1147,
+              72
+            ],
+            "max_abs_error": 1.1444091796875e-05,
+            "rms_error": 1.6339079153983399e-06,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 10076,
+            "elements": 82584
+          },
+          "native_norm_min": 8.386417264401194,
+          "native_norm_at_or_below_epsilon": 0
+        }
+      },
+      "factor_gram_max_abs_error": 2.220446049250313e-15,
+      "text_native_norm_min": 8.284655088564802,
+      "text_native_norm_at_or_below_epsilon": 0
+    },
+    "557": {
+      "input": {
+        "path": "/home/qq/.local/share/hepta-research/hcsn-rls-edit-1140569/run/557/basis.npz",
+        "bytes": 2320694,
+        "sha256": "18ea07d54ef3788ef4ca7b393c087cba7447a84e69061a28e496a9ec0b19e772"
+      },
+      "original_shape": [
+        96,
+        256
+      ],
+      "metric_shape": [
+        96,
+        96
+      ],
+      "symmetric_parameters": 4656,
+      "metric_eigenvalue_min": 0.12861058865009134,
+      "metric_eigenvalue_max": 2.810804499331619,
+      "splits": {
+        "train": {
+          "gram64_vs_direct64": {
+            "shape": [
+              4984,
+              72
+            ],
+            "max_abs_error": 2.3092638912203256e-14,
+            "rms_error": 5.496549049575457e-15,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 14873,
+            "elements": 358848
+          },
+          "qr64_vs_direct64": {
+            "shape": [
+              4984,
+              72
+            ],
+            "max_abs_error": 2.4868995751603507e-14,
+            "rms_error": 2.9082541977152296e-15,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 39756,
+            "elements": 358848
+          },
+          "gram64_vs_original32": {
+            "shape": [
+              4984,
+              72
+            ],
+            "max_abs_error": 8.890273248240987e-06,
+            "rms_error": 1.2055043795541296e-06,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 0,
+            "elements": 358848
+          },
+          "compact_qr32_vs_original32": {
+            "shape": [
+              4984,
+              72
+            ],
+            "max_abs_error": 1.1444091796875e-05,
+            "rms_error": 1.5286866869279886e-06,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 41912,
+            "elements": 358848
+          },
+          "native_norm_min": 7.911680722150944,
+          "native_norm_at_or_below_epsilon": 0
+        },
+        "dev": {
+          "gram64_vs_direct64": {
+            "shape": [
+              1147,
+              72
+            ],
+            "max_abs_error": 1.9539925233402755e-14,
+            "rms_error": 5.397489825425011e-15,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 3495,
+            "elements": 82584
+          },
+          "qr64_vs_direct64": {
+            "shape": [
+              1147,
+              72
+            ],
+            "max_abs_error": 1.9539925233402755e-14,
+            "rms_error": 2.8542244197432803e-15,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 9203,
+            "elements": 82584
+          },
+          "gram64_vs_original32": {
+            "shape": [
+              1147,
+              72
+            ],
+            "max_abs_error": 8.583515754168047e-06,
+            "rms_error": 1.1971959634860203e-06,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 0,
+            "elements": 82584
+          },
+          "compact_qr32_vs_original32": {
+            "shape": [
+              1147,
+              72
+            ],
+            "max_abs_error": 1.049041748046875e-05,
+            "rms_error": 1.5121112840810381e-06,
+            "argmax_disagreements": 0,
+            "bitwise_equal_elements": 9573,
+            "elements": 82584
+          },
+          "native_norm_min": 7.691759220347397,
+          "native_norm_at_or_below_epsilon": 0
+        }
+      },
+      "factor_gram_max_abs_error": 2.220446049250313e-15,
+      "text_native_norm_min": 8.772058246190822,
+      "text_native_norm_at_or_below_epsilon": 0
+    }
+  },
+  "boundaries": {
+    "fixture_scope": "Synthetic numerical controls only; not model quality evaluation",
+    "directional_derivative": [
+      {
+        "shape": [
+          13,
+          7
+        ],
+        "max_abs_error": 8.63572235942911e-09,
+        "rms_error": 1.6047269217682216e-09,
+        "argmax_disagreements": 0,
+        "bitwise_equal_elements": 0,
+        "elements": 91,
+        "step": 0.0001,
+        "relative_frobenius_error": 1.224736812231322e-09
+      },
+      {
+        "shape": [
+          13,
+          7
+        ],
+        "max_abs_error": 2.9816621741063365e-10,
+        "rms_error": 9.10280991080179e-11,
+        "argmax_disagreements": 0,
+        "bitwise_equal_elements": 0,
+        "elements": 91,
+        "step": 1e-05,
+        "relative_frobenius_error": 6.947316855766758e-11
+      },
+      {
+        "shape": [
+          13,
+          7
+        ],
+        "max_abs_error": 3.434268314173039e-09,
+        "rms_error": 9.472126844763655e-10,
+        "argmax_disagreements": 0,
+        "bitwise_equal_elements": 0,
+        "elements": 91,
+        "step": 1e-06,
+        "relative_frobenius_error": 7.229181662960931e-10
+      }
+    ],
+    "zero_norm": {
+      "shape": [
+        3,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "rms_error": 0.0,
+      "argmax_disagreements": 0,
+      "bitwise_equal_elements": 24,
+      "elements": 24
+    },
+    "epsilon_breaks_positive_scale_symmetry": {
+      "before": [
+        [
+          1.2000000000000002,
+          0.0
+        ]
+      ],
+      "after": [
+        [
+          2.4000000000000004,
+          0.0
+        ]
+      ],
+      "invariant": false
+    },
+    "rank_deficient_near_null": {
+      "shape": [
+        1,
+        7
+      ],
+      "max_abs_error": 0.008309436597843193,
+      "rms_error": 0.004001679202311671,
+      "argmax_disagreements": 0,
+      "bitwise_equal_elements": 0,
+      "elements": 7
+    },
+    "rank_deficient_native_output_norm": 6.708616730424185e-16
+  },
+  "training_executed": false,
+  "held_read": false,
+  "labels_used": false,
+  "full_native_encoder_executed": false,
+  "checkpoint_modified": false,
+  "adoption_authorized": false,
+  "same_quality_speedup_established": false,
+  "replaces_general_bp": false,
+  "unconditional_floating_point_substitution_qualified": false,
+  "wall_seconds_including_import_and_input_checks": 4.870320009067655
+}

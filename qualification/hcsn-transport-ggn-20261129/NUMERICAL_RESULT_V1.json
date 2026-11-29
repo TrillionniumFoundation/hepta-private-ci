@@ -1,0 +1,242 @@
+{
+  "checkpoint_modified": false,
+  "checks": [
+    {
+      "checks": {
+        "ggn_bilinear_symmetry": {
+          "limit": 1e-10,
+          "passed": true,
+          "value": 1.5317656736628328e-16
+        },
+        "ggn_positive_semidefinite": {
+          "limit": 1e-10,
+          "passed": true,
+          "value": 0.0
+        },
+        "ggn_vs_autograd_jvp_vjp": {
+          "limit": 1e-09,
+          "passed": true,
+          "value": 1.96465158464787e-16
+        },
+        "identity_weight_exact": {
+          "passed": true
+        },
+        "jvp_central_difference": {
+          "limit": 1e-07,
+          "passed": true,
+          "value": 4.632408648031595e-11
+        },
+        "jvp_vjp_adjoint": {
+          "limit": 1e-10,
+          "passed": true,
+          "value": 1.5540185921658103e-15
+        },
+        "original_loss_gradient": {
+          "limit": 1e-09,
+          "passed": true,
+          "value": 2.6427775745882766e-16
+        },
+        "original_penalty_vs_true_g_formula": {
+          "limit": 1e-10,
+          "passed": true,
+          "value": 8.744694977498696e-16
+        },
+        "original_regularizer_hvp": {
+          "limit": 1e-09,
+          "passed": true,
+          "value": 1.965680645928701e-16
+        },
+        "score_native_exact": {
+          "passed": true
+        }
+      },
+      "derivative_checks_only": true,
+      "geometry": {
+        "eigensolve_seconds": 0.003833869006484747,
+        "g_minus_identity_max_abs": 7.534459709780672e-16,
+        "initial_factorization_max_abs": 2.4424906541753444e-15,
+        "initial_weight_exact_numeric_equal": true,
+        "q0_eigen_max": 288913.07349603606,
+        "q0_eigen_min": 2362.454220343948,
+        "s_eigen_max": 25472.340584055444,
+        "s_eigen_min": 3270.382140384145,
+        "setup_eigendecompositions": 2,
+        "setup_seconds": 0.005637506954371929
+      },
+      "name": "deterministic_synthetic",
+      "optimizer_called": false,
+      "rows": 11,
+      "score_native_max_abs": 0.0,
+      "shape": [
+        5,
+        8
+      ]
+    },
+    {
+      "checks": {
+        "epsilon_active_jvp": {
+          "limit": 1e-08,
+          "passed": true,
+          "value": 1.8355243902632518e-11
+        },
+        "epsilon_exact_boundary_refused": {
+          "code": "NONDIFFERENTIABLE_NORM",
+          "passed": true
+        },
+        "psd_projection": {
+          "limit": 1e-10,
+          "passed": true,
+          "value": 0.0
+        }
+      },
+      "name": "epsilon_and_psd",
+      "projection": {
+        "eigendecompositions": 2,
+        "minimum_eigen_after": 0.0,
+        "minimum_eigen_before": -0.2,
+        "negative_eigenvalues": 1,
+        "projection_frobenius_change": 0.2,
+        "seconds": 0.00013509579002857208
+      }
+    },
+    {
+      "checks": {
+        "penalty_does_not_increase": {
+          "passed": true
+        },
+        "same_metric": {
+          "limit": 1e-09,
+          "passed": true,
+          "value": 8.736818865853342e-16
+        },
+        "same_minimum_penalty_as_transport": {
+          "limit": 1e-09,
+          "passed": true,
+          "value": 4.637958519506921e-16
+        }
+      },
+      "name": "weighted_procrustes",
+      "record": {
+        "canonical_penalty_numerator": 23531.76807289653,
+        "formula_absolute_cancellation_error": 6.912159733474255e-11,
+        "minimum_penalty_trace_formula": 23531.768072896462,
+        "original_penalty_numerator": 745217.0977524173,
+        "qr": 1,
+        "raw_metric_max_abs_change": 1.0658141036401503e-14,
+        "seconds": 0.0010817931033670902,
+        "svd": 1
+      }
+    },
+    {
+      "checks": {
+        "known_positive_linear_solution": {
+          "passed": true
+        },
+        "negative_curvature_refused": {
+          "code": "PCG_NONPOSITIVE_CURVATURE",
+          "passed": true
+        },
+        "nonfinite_rhs_refused": {
+          "code": "PCG_NONFINITE_RIGHT_HAND_SIDE",
+          "passed": true
+        },
+        "zero_rhs": {
+          "passed": true
+        }
+      },
+      "name": "pcg_fixed_linear_states"
+    },
+    {
+      "checks": {
+        "ggn_bilinear_symmetry": {
+          "limit": 1e-10,
+          "passed": true,
+          "value": 0.0
+        },
+        "ggn_positive_semidefinite": {
+          "limit": 1e-10,
+          "passed": true,
+          "value": 0.0
+        },
+        "ggn_vs_autograd_jvp_vjp": {
+          "limit": 1e-09,
+          "passed": true,
+          "value": 2.757673531569162e-14
+        },
+        "identity_weight_exact": {
+          "passed": true
+        },
+        "jvp_central_difference": {
+          "limit": 1e-07,
+          "passed": true,
+          "value": 9.253315751900466e-11
+        },
+        "jvp_vjp_adjoint": {
+          "limit": 1e-10,
+          "passed": true,
+          "value": 3.149616843451218e-15
+        },
+        "original_loss_gradient": {
+          "limit": 1e-09,
+          "passed": true,
+          "value": 1.4443195527011644e-14
+        },
+        "original_penalty_vs_true_g_formula": {
+          "limit": 1e-10,
+          "passed": true,
+          "value": 9.752778359417979e-16
+        },
+        "original_regularizer_hvp": {
+          "limit": 1e-09,
+          "passed": true,
+          "value": 2.761920737274953e-14
+        },
+        "score_native_exact": {
+          "passed": true
+        }
+      },
+      "derivative_checks_only": true,
+      "geometry": {
+        "eigensolve_seconds": 0.002325281035155058,
+        "g_minus_identity_max_abs": 8.199441126066631e-12,
+        "initial_factorization_max_abs": 2.194425197110661e-14,
+        "initial_weight_exact_numeric_equal": true,
+        "q0_eigen_max": 7417665.592913071,
+        "q0_eigen_min": 0.6165689632762533,
+        "s_eigen_max": 12298632.794326702,
+        "s_eigen_min": 1.0025261002649961,
+        "setup_eigendecompositions": 2,
+        "setup_seconds": 0.002795493695884943
+      },
+      "name": "original_train_numeric_only",
+      "optimizer_called": false,
+      "rows": 16,
+      "score_native_max_abs": 0.0,
+      "shape": [
+        96,
+        256
+      ]
+    }
+  ],
+  "development_arrays_decoded": false,
+  "gate_runner_sha256": "c03429caf2d04b0796134a82a95a0d9e4e3e498df836d9a8b427f85cdcbb542e",
+  "held_arrays_decoded": false,
+  "labels_used_for_derivative_check": true,
+  "linear_solver_fixture_called": true,
+  "maximum_resident_set_kib_linux": 838464,
+  "numerical_gate_count": 30,
+  "numpy": "2.5.2",
+  "original_train_rows_in_derivative_fixture": 16,
+  "original_train_rows_loaded": 4984,
+  "passed": true,
+  "protocol_sha256": "69f5428a20c542787c3c96f57fd77eb8eb4c1179b13179680b23cf54239a44f0",
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "schema": "hepta.transport-ggn-numerical-gates.v1",
+  "solver_sha256": "5cab0ec41ce99c6dccb4f2407fad2a336bcad286b004ace02e60be8002604c56",
+  "task_quality_scored": false,
+  "threads": 1,
+  "torch": "2.13.0+rocm10.0.0",
+  "training_executed": false,
+  "training_fit_stage_called": false,
+  "wall_seconds_including_import_and_hash": 1.826378951780498
+}
