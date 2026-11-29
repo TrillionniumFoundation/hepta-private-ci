@@ -1,0 +1,87 @@
+{
+  "schema": "hepta-fixed-b-owned-profile-actual-v1",
+  "status": "ACTUAL_ZERO_MODEL_PROFILE_SUCCEEDED",
+  "source_commit": "384833879104364e17a861cc7b98a9690554572c",
+  "process_source_commit": "351df44ec371e309fb9d9e2e8ca2439f47eb1f12",
+  "source_pins": {
+    "launcher": "bb48757b34676e2526251d65e0019f59746fae60cee0b6b32ac9ecb6a4e144b3",
+    "scientific_entry": "0a72f1670dd8a8eeb05864ff01556d85505273e54fbc1dd89ef66af269559edb",
+    "process": "8757bcae47d800b077085b07a9d053e4231071c062ca97b44ef2c2e3c1206d9a",
+    "profile_probe": "dae128f96f7a17eccafaf92439f584132035492aa51b95b473703e38c7e7e621"
+  },
+  "original_records": {
+    "SOURCE_DELIVERY.json": {
+      "bytes": 990,
+      "sha256": "ee16e24e7f16690d067f5d5d394cb0242d2e0c8dd57f7077e8c7c6a336129dbe"
+    },
+    "OWNED_LAUNCH.json": {
+      "bytes": 730,
+      "sha256": "9f0456872783e8274f5f412832b0a091dc6cccd3b9b3c1f92c8fe240bfd61d43"
+    },
+    "OWNED_FINAL.json": {
+      "bytes": 1411,
+      "sha256": "e214a4a1a92931eb0fe8e25d819fa7612a05c1c444db2b82b6da8eab987db3f1"
+    },
+    "PROFILE.json": {
+      "bytes": 2083,
+      "sha256": "c703ef82e122df4088c7628bd31422efbbeceb51277973abbdcb273d4a60a901"
+    },
+    "PROCESS_RESULT.json": {
+      "bytes": 921,
+      "sha256": "d0669c9db8964814dd99b12ecb62e8bad198e9bd714ba6feb499b086107ff3ad"
+    }
+  },
+  "source_controls": {
+    "run_id": 46303335157,
+    "job_id": 141472985702,
+    "controls": 18,
+    "status": "PASS"
+  },
+  "terminal": {
+    "h_original_terminal_exit_code": 0,
+    "owned_terminal": "SUCCEEDED",
+    "child_exit_code": 0,
+    "child_reaped": true,
+    "process_group_terminated": true,
+    "cleanup_certain": true,
+    "orphans": 0
+  },
+  "cost": {
+    "profile_child_cpu_seconds": 0.067406,
+    "profile_child_wall_seconds": 0.11736316699898452,
+    "outer_self_cpu_snapshot_seconds": 0.04326699999999999,
+    "source_delivery_cpu_prefix_seconds": 0.015648,
+    "source_delivery_wall_seconds": 0.013400552001257893,
+    "cpu_accounting": "Source delivery is included in the outer cumulative CPU snapshot, not added a second time. Profile child CPU is complete wait4 usage. Outer final JSON/fsync and interpreter teardown follow its snapshot."
+  },
+  "numeric": {
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "python_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "numpy_extension_sha256": "ed49278029e17db9fc349d4181a2ee5a064a86bbb1241141592b8653824fd102",
+    "reader_sha256": "1d1a3b0b1f702e2959483055e4a91ec4c52a401a2a59ceebb00a9d5afce364ec",
+    "round_to_nearest": true,
+    "flush_to_zero": false,
+    "denormals_are_zero": false,
+    "one_cpu": true,
+    "thread_environment_four_ones": true
+  },
+  "recovery": {
+    "initial_start": "MCP timeout; outcome UNKNOWN retained",
+    "same_identity_read": "Original terminal not found and exact source directory absent; these observations alone did not prove no earlier execution",
+    "authorized_reconcile": "One exact same-key/same-payload reconciliation, unchanged source/directory/budget; same expected terminal and observed boot identity",
+    "raw_request_sha256": "f9411a9bc05fbe21959c5e53b4cf4bec302707e198d4fdafefd5afc9d302a03a",
+    "no_new_identity": true
+  },
+  "scientific_scope": {
+    "model_forwards": 0,
+    "graphs_read": 0,
+    "gradients": 0,
+    "optimizers": 0,
+    "new_worlds": 0,
+    "cloud_allocations": 0,
+    "production_promotions": 0,
+    "claim": "This qualifies the observed owned CPU execution profile only. The fixed-B study still requires its final source/profile/transport seal and all160 score/Bellman preflight."
+  },
+  "privacy": "Original boot, process identity, paths and complete profile remain private; this aggregate exposes scalar results and hashes only."
+}
