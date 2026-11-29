@@ -26,17 +26,15 @@ use windows_sys::Win32::System::Console::STD_ERROR_HANDLE;
 use windows_sys::Win32::System::Console::STD_INPUT_HANDLE;
 use windows_sys::Win32::System::Console::STD_OUTPUT_HANDLE;
 use windows_sys::Win32::System::Pipes::CreatePipe;
-use windows_sys::Win32::System::Threading::CREATE_NEW_CONSOLE;
 use windows_sys::Win32::System::Threading::CREATE_NO_WINDOW;
 use windows_sys::Win32::System::Threading::CREATE_UNICODE_ENVIRONMENT;
 use windows_sys::Win32::System::Threading::CreateProcessAsUserW;
+use windows_sys::Win32::System::Threading::DETACHED_PROCESS;
 use windows_sys::Win32::System::Threading::EXTENDED_STARTUPINFO_PRESENT;
 use windows_sys::Win32::System::Threading::PROCESS_INFORMATION;
-use windows_sys::Win32::System::Threading::STARTF_USESHOWWINDOW;
 use windows_sys::Win32::System::Threading::STARTF_USESTDHANDLES;
 use windows_sys::Win32::System::Threading::STARTUPINFOEXW;
 use windows_sys::Win32::System::Threading::STARTUPINFOW;
-use windows_sys::Win32::UI::WindowsAndMessaging::SW_HIDE;
 
 pub struct CreatedProcess {
     pub process_info: PROCESS_INFORMATION,
@@ -49,20 +47,19 @@ pub struct CreatedProcess {
 pub enum ConsoleMode {
     Inherit,
     NoWindow,
-    PrivateConsole,
+    Detached,
 }
 
 impl ConsoleMode {
     pub fn for_piped_command(command: &[String]) -> Self {
         // Keep in sync with codex_exec_server::CODEX_FS_HELPER_ARG1 without
-        // introducing a dependency cycle. A private console lets Windows
-        // initialize the image without attaching it to the parent console.
-        // The helper continues to receive all three stdio handles as pipes.
+        // introducing a dependency cycle. Filesystem helpers have all three
+        // standard handles on pipes and do not need any Windows console.
         if command
             .get(1)
             .is_some_and(|arg| arg == "--codex-run-as-fs-helper")
         {
-            Self::PrivateConsole
+            Self::Detached
         } else {
             Self::Inherit
         }
@@ -129,7 +126,7 @@ pub unsafe fn create_process_as_user(
     let cwd_wide = to_wide(cwd);
     let env_block_len = env_block.len();
     let console_flags = match (&stdio, console_mode) {
-        (Some(_), ConsoleMode::PrivateConsole) => CREATE_NEW_CONSOLE,
+        (Some(_), ConsoleMode::Detached) => DETACHED_PROCESS,
         (Some(_), ConsoleMode::NoWindow) => CREATE_NO_WINDOW,
         (Some(_), ConsoleMode::Inherit) | (None, _) => 0,
     };
@@ -143,10 +140,6 @@ pub unsafe fn create_process_as_user(
     // if lpDesktop is not set when launching with a restricted token.
     // Point explicitly at the interactive desktop or a private desktop.
     si.StartupInfo.lpDesktop = desktop.startup_info_desktop();
-    if console_flags == CREATE_NEW_CONSOLE {
-        si.StartupInfo.dwFlags |= STARTF_USESHOWWINDOW;
-        si.StartupInfo.wShowWindow = SW_HIDE as u16;
-    }
     match stdio {
         Some((stdin_h, stdout_h, stderr_h)) => {
             si.StartupInfo.dwFlags |= STARTF_USESTDHANDLES;
@@ -390,11 +383,11 @@ mod tests {
     use super::ConsoleMode;
 
     #[test]
-    fn only_filesystem_helper_mode_uses_private_console() {
+    fn only_filesystem_helper_mode_uses_detached_creation() {
         let command = ["codex.exe", "--codex-run-as-fs-helper"].map(String::from);
         assert!(matches!(
             ConsoleMode::for_piped_command(&command),
-            ConsoleMode::PrivateConsole
+            ConsoleMode::Detached
         ));
 
         let ordinary = ["codex.exe", "exec", "--codex-run-as-fs-helper"].map(String::from);

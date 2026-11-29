@@ -185,7 +185,7 @@ async fn run_windows_sandbox_wrapper_request(
     }
     let filesystem_helper = matches!(
         crate::process::ConsoleMode::for_piped_command(&request.command),
-        crate::process::ConsoleMode::PrivateConsole
+        crate::process::ConsoleMode::Detached
     );
     if filesystem_helper {
         set_filesystem_helper_system_root(&mut request.env_map)?;

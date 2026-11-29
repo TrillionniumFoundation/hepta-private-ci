@@ -318,6 +318,7 @@ jobs:
         shell: pwsh
         run: |
           ./.github/scripts/report-windows-loader-faults.ps1
+          ./.github/scripts/probe-windows-fs-helper-loader.ps1
 
       - name: Upload Bazel execution logs
         if: always() && !cancelled()

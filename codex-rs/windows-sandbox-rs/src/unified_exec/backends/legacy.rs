@@ -427,7 +427,7 @@ pub(crate) async fn spawn_windows_sandbox_session_legacy(
         (use_private_desktop
             && matches!(
                 ConsoleMode::for_piped_command(&command),
-                ConsoleMode::PrivateConsole
+                ConsoleMode::Detached
             ))
         .then(|| sender.clone())
     });
