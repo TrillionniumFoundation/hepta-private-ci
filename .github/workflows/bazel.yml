@@ -113,6 +113,7 @@ jobs:
               -//codex-rs/core:core-all-wine-exec-test
               -//codex-rs/app-server:app-server-all-test
               -//codex-rs/app-server:app-server-all-wine-exec-test
+              -//codex-rs/exec-server:exec-server-capability_discovery-test
             )
           fi
 
@@ -166,7 +167,7 @@ jobs:
             -- \
             //codex-rs/hepta-operator-acceptance:hepta-operator-acceptance-tests
 
-      - name: Run Core and App Server integration tests with native user namespaces
+      - name: Run Core, App Server, and Exec Server integration tests with native user namespaces
         if: ${{ !cancelled() && runner.os == 'Linux' }}
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
@@ -188,7 +189,8 @@ jobs:
             //codex-rs/core:core-all-test \
             //codex-rs/core:core-all-wine-exec-test \
             //codex-rs/app-server:app-server-all-test \
-            //codex-rs/app-server:app-server-all-wine-exec-test
+            //codex-rs/app-server:app-server-all-wine-exec-test \
+            //codex-rs/exec-server:exec-server-capability_discovery-test
 
       - name: Upload Bazel execution logs
         if: always() && !cancelled()

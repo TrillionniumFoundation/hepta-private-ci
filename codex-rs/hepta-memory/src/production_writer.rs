@@ -3676,10 +3676,14 @@ mod final_use_dispatch_tests {
             &'a self,
             request: &'a ProductionDispatchRequest,
         ) -> ProductionTerminalObservationFuture<'a> {
-            self.observed
-                .lock()
-                .expect("observer fixture lock")
-                .push(request.occurrence_key.clone());
+            let Ok(mut observed) = self.observed.lock() else {
+                return Box::pin(async {
+                    ProductionTerminalObservation::Unavailable {
+                        reason: "observer fixture lock was poisoned".to_string(),
+                    }
+                });
+            };
+            observed.push(request.occurrence_key.clone());
             Box::pin(async {
                 ProductionTerminalObservation::Unavailable {
                     reason: "fixture observer unavailable".to_string(),
@@ -3745,7 +3749,7 @@ mod final_use_dispatch_tests {
         let observed = target
             .observed
             .lock()
-            .expect("observer fixture lock")
+            .map_err(|_| std::io::Error::other("observer fixture lock was poisoned"))?
             .clone();
         assert_eq!(
             observed,
