@@ -32,6 +32,7 @@ pub use fenced_holdout::HoldoutWriterFenceV1;
 pub use fenced_holdout_file::LockedFileCasErrorV1;
 pub use fenced_holdout_file::LockedFileFinalHoldoutCasStoreV1;
 mod ope;
+mod product_input_codec;
 mod product_qualification_use;
 mod product_runner;
 mod self_evolution_selection;
