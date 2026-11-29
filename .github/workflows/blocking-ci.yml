@@ -217,6 +217,16 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
+      - name: Fetch exact comparison history for lightweight verification
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 scripts/hepta_ci_history.py --full-history
+          --commit "$BASE_SHA" --commit "$HEAD_SHA"
+
       - name: Verify lightweight repository consistency
         shell: bash
         run: |
