@@ -14,13 +14,14 @@ use codex_hepta_types::StableId;
 
 use crate::AuthenticatedPrincipalV1;
 use crate::CausalV2Error;
+use crate::DatasetFreezePlanV2;
 use crate::DatasetFreezeRequestV1;
 use crate::DatasetSnapshotV2;
-use crate::LearningLedger;
 use crate::LedgerError;
-use crate::LedgerEvent;
 use crate::LedgerSnapshot;
+use crate::ProductionLedgerError;
 use crate::freeze_dataset;
+use crate::freeze_dataset_from_ledger;
 
 const MAX_DATASET_RECORDS: usize = 1_000_000;
 
@@ -102,7 +103,9 @@ pub fn verify_dataset_snapshot_receipt_v3(
     Ok(())
 }
 
-/// Rebind an issued dataset receipt to the authoritative replayed ledger.
+/// Rebind a receipt to the product owner's objective-specific dataset projection.
+/// The caller-supplied plan and producer identify the projection; all derived
+/// fields must exactly match the authoritative replayed ledger.
 pub fn verify_dataset_snapshot_receipt_against_ledger_v3(
     receipt: &DatasetSnapshotReceiptV3,
     ledger_snapshot: &LedgerSnapshot,
@@ -112,42 +115,45 @@ pub fn verify_dataset_snapshot_receipt_against_ledger_v3(
     if receipt.snapshot.ledger_head_digest != ledger_snapshot.head_digest {
         return Err(DatasetReceiptError::LedgerHeadMismatch);
     }
-    let expected =
-        derive_active_source_digests(ledger_snapshot, receipt.snapshot.eligible_frontier)?;
-    if receipt.snapshot.source_record_digests != expected {
+    let expected = freeze_dataset_from_ledger(
+        ledger_snapshot,
+        DatasetFreezePlanV2 {
+            snapshot_id: receipt.snapshot.snapshot_id.clone(),
+            objective_digest: receipt.snapshot.objective_digest,
+            inclusion_policy_digest: receipt.inclusion_policy_digest,
+        },
+        receipt.producer.clone(),
+        now,
+    )
+    .map_err(|error| match error {
+        ProductionLedgerError::Ledger(error) => DatasetReceiptError::Ledger(error),
+        ProductionLedgerError::Causal(error) => DatasetReceiptError::Causal(error),
+        ProductionLedgerError::Dataset(error) => error,
+        ProductionLedgerError::AuthenticatedDecisionRequired => {
+            DatasetReceiptError::LedgerSourceSetMismatch
+        }
+        ProductionLedgerError::OutcomeWatermarkRequired => DatasetReceiptError::InvalidFrontier,
+        ProductionLedgerError::Durable(_)
+        | ProductionLedgerError::Evidence(_)
+        | ProductionLedgerError::Binding(_)
+        | ProductionLedgerError::Role(_)
+        | ProductionLedgerError::WitnessLag
+        | ProductionLedgerError::UnsupportedBackend
+        | ProductionLedgerError::IndeterminateAfterLedgerCommit { .. }
+        | ProductionLedgerError::IndeterminateAfterTopologyChange { .. } => {
+            DatasetReceiptError::LedgerDerivedFieldsMismatch
+        }
+    })?;
+    if receipt.snapshot.eligible_frontier != expected.snapshot.eligible_frontier {
+        return Err(DatasetReceiptError::InvalidFrontier);
+    }
+    if receipt.snapshot.source_record_digests != expected.snapshot.source_record_digests {
         return Err(DatasetReceiptError::LedgerSourceSetMismatch);
     }
+    if receipt != &expected {
+        return Err(DatasetReceiptError::LedgerDerivedFieldsMismatch);
+    }
     Ok(())
-}
-
-fn derive_active_source_digests(
-    snapshot: &LedgerSnapshot,
-    eligible_frontier: u64,
-) -> Result<Vec<Digest32>, DatasetReceiptError> {
-    if eligible_frontier == 0 {
-        return Err(DatasetReceiptError::InvalidFrontier);
-    }
-    let head_sequence = snapshot
-        .records()
-        .last()
-        .map_or(0, |record| record.sequence.get());
-    if eligible_frontier > head_sequence {
-        return Err(DatasetReceiptError::InvalidFrontier);
-    }
-    let ledger = LearningLedger::from_snapshot(snapshot.clone())?;
-    let mut digests = ledger
-        .active_records()
-        .into_iter()
-        .filter(|record| record.sequence.get() <= eligible_frontier)
-        .filter(|record| !matches!(record.event, LedgerEvent::Revocation(_)))
-        .map(|record| record.event_digest)
-        .collect::<Vec<_>>();
-    digests.sort_unstable();
-    digests.dedup();
-    if digests.is_empty() || digests.len() > MAX_DATASET_RECORDS {
-        return Err(DatasetReceiptError::RecordLimit);
-    }
-    Ok(digests)
 }
 
 fn digest_receipt(receipt: &DatasetSnapshotReceiptV3) -> Result<Digest32, DatasetReceiptError> {
@@ -219,6 +225,7 @@ pub enum DatasetReceiptError {
     Arithmetic,
     LedgerHeadMismatch,
     LedgerSourceSetMismatch,
+    LedgerDerivedFieldsMismatch,
     Ledger(LedgerError),
 }
 
@@ -240,7 +247,8 @@ impl StdError for DatasetReceiptError {
             | Self::DigestMismatch
             | Self::Arithmetic
             | Self::LedgerHeadMismatch
-            | Self::LedgerSourceSetMismatch => None,
+            | Self::LedgerSourceSetMismatch
+            | Self::LedgerDerivedFieldsMismatch => None,
             Self::Ledger(error) => Some(error),
         }
     }
