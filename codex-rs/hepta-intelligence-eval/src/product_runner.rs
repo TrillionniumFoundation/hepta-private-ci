@@ -361,6 +361,13 @@ pub use retention::ProductInputRetentionStorageV1;
 pub use retention::RetainedProductEvaluationInputsV1;
 pub use retention::RetainedProductTemporalEvaluationV1;
 
+#[path = "product_runner_result_retention.rs"]
+mod result_retention;
+pub use result_retention::ProductEvaluationResultDeliveryV2;
+pub use result_retention::ProductEvaluationRetentionPolicyV2;
+pub use result_retention::RetainedProductEvaluationV2;
+pub use result_retention::RetainedProductTemporalEvaluationV2;
+
 pub struct ProductEvaluationRunnerV1<S> {
     holdout: FencedFinalHoldoutOwnerV1<S>,
 }
