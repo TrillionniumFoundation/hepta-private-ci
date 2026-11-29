@@ -81,7 +81,7 @@ def main():
         profile_sha256=request["profile"]["sha256"], entry_source_sha256=request["entry"]["sha256"],
         supervised_envelope="Unmodified qualified 480/540 owner, with a 240-wall call and child CPU lowered to 180/185",
         native_semantic_identity=protocol["semantic_identity"])
-    process = module.supervise([str(executable), "-B", request["entry"]["path"],
+    launch, process = module.supervise([str(executable), "-B", request["entry"]["path"],
         args.request, args.request_sha256, args.owner_protocol_sha256], request["owned_root"], provenance,
         environment=dict(os.environ), run_wall=240, cleanup_wall=30)
     result, result_pin, error, summary_pin, archive_check = None, None, None, None, None

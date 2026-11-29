@@ -1,7 +1,7 @@
 name: Native parity owned adapter controls
 on:
   push:
-    branches: [research/wsp-renewal-native-owned-20261129]
+    branches: [research/wsp-renewal-native-owned-20261129, research/wsp-renewal-native-owned-api-revision-20261129]
 permissions:
   contents: read
 jobs:
@@ -15,9 +15,15 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
-      - name: Parse exact adapter sources and run eight qualification and archive controls
+      - name: Install the original numeric API test dependency
+        run: python -m pip install --disable-pip-version-check numpy==2.3.5
+      - name: Parse exact sources and exercise original APIs through a real child
         env:
           PYTHONDONTWRITEBYTECODE: 1
+          OMP_NUM_THREADS: 1
+          OPENBLAS_NUM_THREADS: 1
+          MKL_NUM_THREADS: 1
+          NUMEXPR_NUM_THREADS: 1
           PYTHONPATH: qualification/wsp_renewal_native_owned_20261129
         run: |
           python -B - <<'PY'
@@ -30,4 +36,4 @@ jobs:
               ast.parse(raw)
           print("SOURCE_PARSE_PASS models=0 native_processes=0")
           PY
-          python -B -m unittest discover -s qualification/wsp_renewal_native_owned_20261129 -p test_owned_native.py -v
+          python -B -m unittest discover -s qualification/wsp_renewal_native_owned_20261129 -p 'test_owned_*.py' -v

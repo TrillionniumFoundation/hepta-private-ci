@@ -43,7 +43,7 @@ def main():
     spec.loader.exec_module(module)
     control = Path(request["data"]) / "numeric/mxcsr.so"
     read(control, request["numeric_reader_sha256"])
-    actual = module.runtime_record(control)
+    actual = module.runtime_record(control, request["numeric_reader_sha256"])
     expected = profile["numeric_capsule"]
     without_sticky = lambda x: {k: v for k, v in x.items() if k != "mxcsr_hex"}
     if without_sticky(actual) != without_sticky(expected):
