@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.wsp.evidence-format-correction.v1",
+  "status": "ONE_MARKDOWN_SUFFIX_CORRECTION_NO_SCIENTIFIC_PAYLOAD_CHANGE",
+  "published_original_commit": "3d42d1a50434d898a6fb0700f2cf619eabf0aa3f",
+  "original_prepared_commit": "f95da24921ba2a011ced2d96704c51a13ccf5677",
+  "cause": "A 5359-byte Markdown primary-paper supplement was assigned a .json path during evidence mapping. Exact byte/SHA readback passed, but that did not establish JSON syntax.",
+  "correction": {
+    "old_path": "qualification/wsp_cd3d_20261129/followup_v1/literature/PRIMARY_LATE_NOV_REFRESH_V2.json",
+    "new_path": "qualification/wsp_cd3d_20261129/followup_v1/literature/PRIMARY_LATE_NOV_REFRESH_V2.md",
+    "git_blob": "fb78c4d6d83dd47478168cb9b9219a07506527d3",
+    "bytes": 5359,
+    "sha256": "363d6a6a1ed059b605b3fc23dcf1b6980a716906061950c1ae87d5224eb058ff",
+    "content_unchanged": true
+  },
+  "history_policy": "Keep the published original commit and both old manifests as historical immutable records. Move only this new followup file to the correct extension; add this correction and a complete current manifest. The 78 files predating followup_v1 remain unchanged.",
+  "json_audit": {
+    "new_json_paths_in_v2_manifest": 150,
+    "unique_blobs": 144,
+    "full_bytes_checked": 3113674,
+    "valid_paths_after_read_reconciliation": 149,
+    "invalid_paths": [
+      "qualification/wsp_cd3d_20261129/followup_v1/literature/PRIMARY_LATE_NOV_REFRESH_V2.json"
+    ],
+    "v2_manifest_separately_parsed_valid": true,
+    "original_one_read_guard_exception": {
+      "path": "qualification/wsp_cd3d_20261129/followup_v1/laya_actual_671/LAYA_ACTUAL_671_READBACK_V1.json",
+      "classification": "FIRST_READ_OR_IDENTITY_GUARD_EXCEPTION; exact cause unavailable from retained first response",
+      "not_an_established_corrupt_file": true,
+      "followup_same_blob_full_read": {
+        "bytes": 7375,
+        "sha256": "9dc6eaaf13694fd2b4c7526b8a9871a0a5e34f50b529837cbe8648c488838a7b",
+        "json_parse": "PASS"
+      },
+      "source_or_result_modified": false
+    },
+    "audit_has_no_neural_or_label_execution": true
+  },
+  "root_other_verification": {
+    "prepared_compare_all226_paths_added_only": true,
+    "final_compare_all228_paths_added_only": true,
+    "all_prior225_manifest_items_unchanged": true,
+    "binary_git_base64_full_readback_files": 23,
+    "binary_git_base64_full_readback_bytes": 4535274,
+    "numeric_tensor_decodes": 0
+  },
+  "ci_policy": "Results for the original 3d42 head remain attributed to that head. A source-path correction is a new head with its own ordinary CI; no run is manually retried and no gate is reduced.",
+  "neural_forwards": 0,
+  "labels_read": 0,
+  "training_steps": 0,
+  "checkpoint_mutations": 0
+}
