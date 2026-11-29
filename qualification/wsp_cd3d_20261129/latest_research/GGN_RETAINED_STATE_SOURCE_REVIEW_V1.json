@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.transport-ggn-retained-state-source-review.v1",
+  "date_utc": "2026-11-29",
+  "status": "SOURCE_AND_PUBLISHED_MANIFEST_REVIEW_ONLY_NO_NUMERICAL_EXPERIMENT",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "upstream_head": "ce1e327e74d148d876d3ad6d2276eac7cfed2e7e",
+  "executed_sources": [
+    {
+      "name": "transport_solver.py",
+      "bytes": 16499,
+      "sha256": "5cab0ec41ce99c6dccb4f2407fad2a336bcad286b004ace02e60be8002604c56"
+    },
+    {
+      "name": "transport_study.py",
+      "bytes": 35846,
+      "sha256": "ac36a4d020b79962de6c33550fe07c76e1aade9371a55ef0e4593c03de3aa6d5"
+    },
+    {
+      "name": "hcsn-9de7-betaedit.py",
+      "bytes": 12474,
+      "sha256": "c7f9e3443c9403cc0603c9bae32434323d59fcc89c4166fd7f62c547192580e1"
+    }
+  ],
+  "original_source_archive": {
+    "path": "qualification/hcsn-transport-ggn-20261129/packages/raw-source.zip",
+    "bytes": 54269,
+    "sha256": "dc42e571d748328f4585aa3848ac2c81e674b33cadf8bab9ee7433f6aef9b439",
+    "git_blob": "4a5c4877dae61e0b6921c82566b9b6645d0cbabe",
+    "scope": "Original local GGN solver/study source bundle. The external beta projection source is a separate protocol-bound input."
+  },
+  "source_equations": {
+    "transport_weight": "W0 + S_inverse_half @ (sym(T) - I) @ B",
+    "deployed_weight": "(W0 + 0.25 * (W_raw - W0)).float()",
+    "actual_development_projection": "def projected(x,text,w):\n    w=w.float()\n    return 12*(F.normalize(x@w,dim=1)@F.normalize(text@w,dim=1).T)\n\n",
+    "objective_derivative": "The solver differentiates both normalized query and text projections. Its EPS is 1e-12; exact norm==EPS is rejected for derivatives."
+  },
+  "manifest_bindings": {
+    "raw_manifest": {
+      "path": "qualification/hcsn-transport-ggn-20261129/RAW_MANIFEST_V1.json",
+      "bytes": 26184,
+      "sha256": "d915b8e32754d583d1de2a6aebe811ca673d5887f36399b3a36bc4e039905135",
+      "git_blob": "e1a49e4fce6671d0def1a6db7b028f933c00abd8"
+    },
+    "weight_index": {
+      "path": "qualification/hcsn-transport-ggn-20261129/WEIGHT_INDEX_V1.json",
+      "bytes": 208463,
+      "sha256": "d69cf1516d01a6f234f3b12c4ea0fb37543f7ff209deb350808d4ba984137530",
+      "git_blob": "84f3c3e5ba936041562ecc6ff735589191dd31d0"
+    }
+  },
+  "retained_stage4": {
+    "original_members": {
+      "HEADS.npy": {
+        "dtype": "<f4",
+        "fortran_order": false,
+        "original_member": "s4.npy",
+        "original_npz": "study-v1/prepared/transport_ggn64-137/HEADS.npz",
+        "original_npz_sha256": "bb063ed661ee4f6f995252be514147db8ab64cf911dbf6d41e5e06c81921f386",
+        "payload_sha256": "134bef14d3a672ecae482bfb71f8580177c25f705ee2cd0c403e2be4c7868730",
+        "shape": [
+          96,
+          256
+        ],
+        "version": [
+          1,
+          0
+        ]
+      },
+      "RAW.npy": {
+        "dtype": "<f8",
+        "fortran_order": false,
+        "original_member": "s4.npy",
+        "original_npz": "study-v1/prepared/transport_ggn64-137/RAW.npz",
+        "original_npz_sha256": "7a88dc2d03a759be3c8eb4e59be2e3e6d47bfb5dc199a4536453c3bc0c6503db",
+        "payload_sha256": "b12e1bc749a56fc4d43bd8d741227fb20f15982e82e4c114ba08334238beaa67",
+        "shape": [
+          96,
+          256
+        ],
+        "version": [
+          1,
+          0
+        ]
+      },
+      "STATE.npy": {
+        "dtype": "<f8",
+        "fortran_order": false,
+        "original_member": "s4.npy",
+        "original_npz": "study-v1/prepared/transport_ggn64-137/STATE.npz",
+        "original_npz_sha256": "ea300363e4a326fd10f3de4112b6d51634839523f622cf713bc9decce4cf1499",
+        "payload_sha256": "de1041d25afa920bd01d6fcd7986d6bfeee0d47470033d5cf7642856cc27e033",
+        "shape": [
+          96,
+          96
+        ],
+        "version": [
+          1,
+          0
+        ]
+      }
+    },
+    "package": "weights-prepared-transport_ggn64-137-stage4.zip",
+    "package_sha256": "535d592910fc9d040b17c76ff43271b0442d7e9a1e8b464d5c1d836e4c245d07"
+  },
+  "stage4_package": {
+    "path": "qualification/hcsn-transport-ggn-20261129/packages/weights-prepared-transport_ggn64-137-stage4.zip",
+    "bytes": 334659,
+    "sha256": "535d592910fc9d040b17c76ff43271b0442d7e9a1e8b464d5c1d836e4c245d07",
+    "git_blob": "3e20633ba2741f8d777330abc041fde4501e4cb3"
+  },
+  "basis_source": {
+    "seed": 137,
+    "sha256": "af7f96eaf1e3de6cb997678fea34be8d05e77ac2d0f4fc6074d9daeb6c93cfd2",
+    "source_required_shapes": {
+      "train": [
+        4984,
+        96
+      ],
+      "dev": [
+        1147,
+        96
+      ],
+      "text": [
+        72,
+        96
+      ],
+      "W0": [
+        96,
+        256
+      ]
+    }
+  },
+  "retention_evidence_limit": "The study saves per-stage weight/transport arrays and aggregated development metrics. No per-example development score or margin artifact appears in the complete raw manifest. The 11/504 aggregate loss cannot identify individual crossing locations or establish a feasible shrinkage value.",
+  "potential_followup_boundary": "A real-valued continuous path W(t)=W0+t*Delta can support analytic exploration only after Delta and the precise path are fixed. The actual deployed path rounds weights to float32 and uses float32 matrix products/normalization. A continuous polynomial argument alone does not certify actual protected gates or simultaneous target gain.",
+  "custody_scope": "Complete source and the listed JSON manifests were independently hashed. Stage4 array identities here are claims bound to the original published manifest; no new stage4 NPZ or tensor payload was decoded for this review.",
+  "accounting": {
+    "new_weight_array_decodes": 0,
+    "new_feature_or_label_decodes": 0,
+    "new_model_forwards": 0,
+    "new_matrix_products": 0,
+    "new_training_steps": 0,
+    "new_checkpoint_mutations": 0
+  },
+  "external_projection_source_binding": {
+    "protocol_field": "common_input_sha256[hcsn-9de7-betaedit.py]",
+    "bytes": 12474,
+    "sha256": "c7f9e3443c9403cc0603c9bae32434323d59fcc89c4166fd7f62c547192580e1",
+    "source_read": "Complete remote original text independently hashed; exact projected function is reproduced above.",
+    "distinct_from_ggn_local_source_bundle": true
+  }
+}

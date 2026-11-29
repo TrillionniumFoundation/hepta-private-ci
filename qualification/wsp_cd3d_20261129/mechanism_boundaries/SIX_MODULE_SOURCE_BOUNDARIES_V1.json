@@ -1,0 +1,470 @@
+{
+  "schema": "hepta.wsp.six-module-source-boundaries.v1",
+  "authored_date_utc": "2026-11-29",
+  "status": "STATIC_SOURCE_REVIEW_ONLY_NO_NEW_MODEL_EXECUTION",
+  "scope": {
+    "exact_profile": "AVText literal lookup research encoder, width 96, six layers, 16 groups, four law atoms, 72 fixed text rows by 12 ticks",
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "commit": "c1ae4b51f70224a1c75e5c01449d627b959c1dfa",
+    "tree": "ea9414687baacabd33b3ba9e8cbe43d41c3238b2",
+    "original_parent_pt_sha256": "cdf99ad47ae80967a97b861f8d539a073fdeadfb1a9768951e45f5b70f9ef8d4",
+    "runtime_parent_safetensors": {
+      "bytes": 3262764,
+      "sha256": "255031c5ddab84733967a3dc595c6075dbfce0e4b1f912e50e03b311c466b94b"
+    },
+    "parent_tensor_words_sha256": "b59040ed5105b9c3e74c8d16a8ca1e1f1d0fd645ed15cb912ac5a25cc2205eab",
+    "complete_tensor_count": 126,
+    "complete_f32_word_count": 813139,
+    "limitation": "This is the frozen AVText research profile. It is not an inventory of all Hepta Neuron/Laya variants or of the current pocket4 HeptaTrader trainer. Absence of a dedicated module here does not rule out implicit distributed value semantics or modules in another checkpoint."
+  },
+  "source_roles": [
+    {
+      "id": "S_PROFILE",
+      "role": "complete exact-name-and-shape schema, original parent and reference commitments",
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "c1ae4b51f70224a1c75e5c01449d627b959c1dfa",
+      "path": "qualification/avtext_lookup_text_20261128/src/profile.rs",
+      "git_blob": "4e4ce6b5798b505de664104e96d15fbfd763fe23",
+      "bytes": 7393,
+      "sha256": "26a4b001247debdf5a5b7eeb11efa024a84dc62f7aa0328f920f1d3395727e63",
+      "full_source_read": true
+    },
+    {
+      "id": "S_TEMPORAL",
+      "role": "original PyTorch Law buffer registration and Phys temporal computation",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "c6976977202eb48ce06a91c23d49cd5467b10fbe",
+      "snapshot_path": "qualification/wsp_cd3d_20261129/mechanism_boundaries/source/hcsn_temporal.py",
+      "observed_host": "ai395",
+      "observed_path": "/home/qq/.local/share/hepta-research/hcsn-cremad-e0bf-20261127/src/hcsn_temporal.py",
+      "bytes": 5923,
+      "sha256": "1c5ee332f549e3d9ffbff21bfeeef0e181d34e0606e5c27b38bcc66a48ae5eec",
+      "full_source_read": true,
+      "remote_and_git_bytes_equal": true
+    },
+    {
+      "id": "S_ENCODER",
+      "role": "original PyTorch AVText constructor, shared embedding computation, pair_loss",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "d1738f5233eecaca9b15181091d7d33407fb6c80",
+      "snapshot_path": "qualification/wsp_cd3d_20261129/mechanism_boundaries/source/encoder.py",
+      "observed_host": "ai395",
+      "observed_path": "/home/qq/.local/share/hepta-research/hcsn-cremad-e0bf-20261127/src/encoder.py",
+      "bytes": 2080,
+      "sha256": "1c5ee669c47adaca3bec2ae3def64aec117596c8628345beb300e143628824df",
+      "full_source_read": true,
+      "remote_and_git_bytes_equal": true
+    },
+    {
+      "id": "S_EVALUATOR",
+      "role": "complete native fixed text graph, state update, output normalization and closed algebraic fold",
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "c1ae4b51f70224a1c75e5c01449d627b959c1dfa",
+      "path": "qualification/avtext_lookup_text_20261128/src/evaluator.rs",
+      "git_blob": "8611fbfe5be6fd920421a73e1bf101bec3cb3326",
+      "bytes": 11878,
+      "sha256": "8048f74c77c436c237642127d3553ecaa98be6e31eae46f722faadc285296bd7",
+      "full_source_read": true,
+      "remote_and_git_bytes_equal": true
+    },
+    {
+      "id": "S_REA",
+      "role": "REA model-session interface, explicit fixed profile and authority, compile/roundtrip/recover operations",
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "c1ae4b51f70224a1c75e5c01449d627b959c1dfa",
+      "path": "src/mcp/rea_model_session_avtext_derived.rs",
+      "git_blob": "aaeaf165cba0e6ceaa6cfe58725a31fc64978e2d",
+      "bytes": 7269,
+      "sha256": "91eed290acf9d49400bc32062afa1fc88750f859eedfd9c6498b0182d974d3ad",
+      "full_source_read": true,
+      "remote_and_git_bytes_equal": true
+    },
+    {
+      "id": "S_PROGRAM",
+      "role": "exact 19008-word fold scope and full function identity including graph, route, reset and tokens",
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "c1ae4b51f70224a1c75e5c01449d627b959c1dfa",
+      "path": "src/mcp/weight_artifact_avtext_derived_model.rs",
+      "git_blob": "b7963e71c2da9724203ad5d68c5fa4155dae44f9",
+      "bytes": 13797,
+      "sha256": "2b40036a68b5ecb4caa7b772519863abde2fa4d79b6817e15c636f19fd2893c9",
+      "full_source_read": true,
+      "remote_and_git_bytes_equal": true
+    },
+    {
+      "id": "S_NDU_SPEC",
+      "role": "canonical NDU conditional moment/filtration/pilot constraints",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "b3fdc981568ab9ce122d2fb569372651e0b4b314",
+      "git_blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+      "bytes": 32126,
+      "sha256": "199c18d5cbee45434128b0511e4f5a1de103a85e39d1ada44849f920621d9c17",
+      "full_source_read": true
+    },
+    {
+      "id": "S_NDU_PROPOSAL",
+      "role": "target-specific residual/completeness/observable-extension proof and compiler gates",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "30adc139b1f8f9f39696752767511384737bf83d",
+      "snapshot_path": "qualification/wsp_cd3d_20261129/ndu_conditional_compiler_v1/CONDITIONAL_COMPILATION_PROPOSAL_V1.json",
+      "bytes": 12086,
+      "sha256": "e6a3b76f3df593dc55ff99916c8c8c34f23b8099ba6e2810e97a0793bb214c5e",
+      "full_source_read": true
+    },
+    {
+      "id": "S_NDU_DELIVERY",
+      "role": "already completed single exact-control run, ten controls, source/protocol/unknown preparation preserved",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "eddf86adf0e2b78ae71916f7096ef9e82bddbde3",
+      "bytes": 4387,
+      "sha256": "f067d9e68e5eca517cd8b5a611b50378fa509238ac86f429ffe47288ceb5a54d"
+    },
+    {
+      "id": "S_NUMPY_REFERENCE",
+      "role": "distinct original full-encoder reference source commitment, not either PyTorch producer",
+      "sha256": "d5a046e04c1cbbcde539250c49c1a5ab83e7d4a325cd18e0c2448c98330d7c0e",
+      "identity_asserted_by": [
+        "S_PROFILE",
+        "original PROTOCOL_SEALED.json"
+      ],
+      "not_reconstructed": true
+    }
+  ],
+  "registration_and_inventory": {
+    "basis": "S_PROFILE expected_shapes enumerates all 126 names. S_ENCODER installs self.law=Law(law). S_TEMPORAL Law loops over every NPZ key and calls register_buffer; it declares no nn.Parameter. Remaining matching names originate from explicit nn.Parameter, nn.Embedding, nn.Linear and nn.LayerNorm modules.",
+    "formula": "10 base parameter tensors + 9 law buffers + 6*(17 per-layer parameter tensors) + 5 upper-layer wire tensors = 126",
+    "law_buffers": [
+      {
+        "name": "law.grid",
+        "shape": [
+          4
+        ],
+        "words": 4
+      },
+      {
+        "name": "law.reset",
+        "shape": [
+          4
+        ],
+        "words": 4
+      },
+      {
+        "name": "law.kernel",
+        "shape": [
+          4097,
+          4,
+          5
+        ],
+        "words": 81940
+      },
+      {
+        "name": "law.pmid",
+        "shape": [
+          4,
+          2
+        ],
+        "words": 8
+      },
+      {
+        "name": "law.pd",
+        "shape": [
+          4,
+          2
+        ],
+        "words": 8
+      },
+      {
+        "name": "law.center",
+        "shape": [
+          2
+        ],
+        "words": 2
+      },
+      {
+        "name": "law.slope",
+        "shape": [
+          2
+        ],
+        "words": 2
+      },
+      {
+        "name": "law.du",
+        "shape": [
+          2
+        ],
+        "words": 2
+      },
+      {
+        "name": "law.kappa",
+        "shape": [],
+        "words": 1
+      }
+    ],
+    "law_buffer_tensors": 9,
+    "law_buffer_words": 81971,
+    "source_declared_parameter_tensors": 117,
+    "source_declared_parameter_words": 731168,
+    "base_parameter_names": [
+      "position",
+      "type_code",
+      "word.weight",
+      "sound.weight",
+      "sound.bias",
+      "face.weight",
+      "face.bias",
+      "out.0.weight",
+      "out.0.bias",
+      "out.1.weight"
+    ],
+    "per_layer_parameter_names": [
+      "n1.{layer}.weight",
+      "n1.{layer}.bias",
+      "n2.{layer}.weight",
+      "n2.{layer}.bias",
+      "ff.{layer}.0.weight",
+      "ff.{layer}.0.bias",
+      "ff.{layer}.2.weight",
+      "ff.{layer}.2.bias",
+      "mixer.{layer}.drive.weight",
+      "mixer.{layer}.drive.bias",
+      "mixer.{layer}.recurrent.weight",
+      "mixer.{layer}.value.weight",
+      "mixer.{layer}.value.bias",
+      "mixer.{layer}.output.weight",
+      "mixer.{layer}.output.bias",
+      "mixer.{layer}.read.weight",
+      "mixer.{layer}.feedback"
+    ],
+    "extra_parameter_names": "mixer.{layer}.wire.weight for layers 1 through 5 only",
+    "qualification": "This classifies source declarations matched to the sealed schema. It is not a new live named_buffers/parameters scan, requires_grad inspection, optimizer-membership audit, checkpoint decode or proof that law buffers cannot be changed by an explicit graph/law edit.",
+    "fixed_text_unused": "sound/face parameters are not read by the fixed TEXT route. The stored law.grid/center/slope/du are not read by the literal fixed native forward; original Law.prices uses them in its separate smooth branch. Their presence in the checkpoint does not make them active editable learning defects in this path.",
+    "semantic_caution": "Two price channels are implemented. These producer files identify their ablation masks as no_E and no_L, but do not establish that the user's Call/Put terms are exactly those channels, their payoff construction, units, or ordering. That mapping remains SEMANTIC_MAPPING_UNAUTHENTICATED."
+  },
+  "matrix": [
+    {
+      "module": "State representation",
+      "status": "EXPLICIT_STATE_AND_TRAINABLE_TAPS_LOCATED",
+      "actual_tensors": "Per layer: drive, recurrent, wire where present, value, output, read, feedback; embeddings, position/type_code, norms, feed-forward layers and out.1 are separately locatable. S_EVALUATOR records four survival masses, flow, active mass, boundary mark, two prices and conditional-zero-shift predictive flow.",
+      "graph_runtime_semantics": "Source keeps temporal mass/refractory/boundary/prices plus flow-gated content memory. Fixed read features are [mark,flow,active,price0,price1]. The candidate graph replaces active with a conditional zero-boundary-shift hitting statistic after its new coefficient is set to zero.",
+      "dedicated_head_absence": "This row concerns instantiated state and readout tensors; it does not assert a dedicated task-value representation.",
+      "mathematical_boundary": "Under an exactly normalized killed-transition/reset law and conserved initial total mass, active+flow=1. Thus a constant-bias/flow-coefficient fold can eliminate the active feature without changing the ideal-real function. Finite F32 operation ordering still needs full-output parity; this identity is not a universal numerical-error bound or a quality improvement proof.",
+      "executable_candidate": "The source-bound 19008-word fold already exists for six read.weight/output.bias pairs. It changes a representation while zeroing the new predictive coefficient. Its current qualification target is numerical parity and transactional recovery, not a new predictive capability. A nonzero predictive read coefficient would be a different, unqualified program with real evaluation/selection costs.",
+      "evidence": [
+        "S_PROFILE",
+        "S_TEMPORAL",
+        "S_ENCODER",
+        "S_EVALUATOR",
+        "S_PROGRAM"
+      ]
+    },
+    {
+      "module": "First-Passage / Reset",
+      "status": "FIXED_LAW_BUFFERS_AND_EXPLICIT_RUNTIME_TRANSITION",
+      "actual_tensors": "law.kernel, law.reset and law.kappa are registered buffers. Learned drive/recurrent/wire/feedback influence boundary motion; no separately learned first-passage table or reset head is instantiated.",
+      "graph_runtime_semantics": "Transport uses previous boundary minus current mark. Current flow is the old survival mass dotted with the kernel hit column. The next survival mass receives PREVIOUS-tick refractory mass times reset. Only after this computation is refractory assigned the current flow. A new request starts from reset mass and zero refractory/boundary/prices/content memory.",
+      "dedicated_head_absence": "NO_DEDICATED_LEARNED_RESET_OR_FIRST_PASSAGE_HEAD_IN_THIS_PROFILE",
+      "mathematical_boundary": "Instantly returning this tick's flow is a different recurrence. Editing a buffer without preserving law normalization, survival/hit partition, reset semantics, numerical interpolation and scope changes the analytic model. A correct local operator alone does not establish task benefit.",
+      "executable_candidate": "An actual implementation mismatch would be a source/runtime repair, followed by independently pinned parity and causal-state validation. No such new mismatch is established by this source review. Repeatedly training a nonexistent reset head is inapplicable. The existing 19008-word fold does not alter these buffers or reset timing.",
+      "evidence": [
+        "S_PROFILE",
+        "S_TEMPORAL",
+        "S_EVALUATOR",
+        "S_PROGRAM"
+      ]
+    },
+    {
+      "module": "Call / Put dual channels",
+      "status": "TWO_PRICE_CHANNELS_PRESENT_USER_PAYOFF_MAPPING_UNAUTHENTICATED",
+      "actual_tensors": "law.pmid[4,2] and law.pd[4,2] are fixed buffers; mixer.{layer}.feedback[16,2] and the two price columns of mixer.{layer}.read.weight are learned taps. Buffer grid/center/slope/du supply the separate original smooth branch.",
+      "graph_runtime_semantics": "For the literal branch, each price is a survival-mass weighted sum of pmid+u*pd. Both prices enter read features and tanh(price)*feedback affects later boundary drive. Original no_E/no_L masks separately ablate channel 0/1. This is explicit two-channel wiring, not proof of the financial Call/Put semantics.",
+      "dedicated_head_absence": "NO_TWO_SEPARATE_LEARNED_PAYOFF_HEADS; TWO_FIXED_LAW_PRICE_CHANNELS_AND_LEARNED_TAPS_ARE_PRESENT",
+      "mathematical_boundary": "Channel swapping, changing quote units, or changing the underlying payoff law requires its own lawful transformation; names and shapes do not identify an economic mispricing defect. Learning taps does not imply the two channels are sufficient statistics for the downstream objective.",
+      "executable_candidate": "Source identifies exact feedback/read locations that a future source-bound, semantically identified intervention could target. No beneficial delta is certified here, and the closed 19008-word program changes flow/active columns and output biases rather than the price columns or feedback. Do not synthesize an unobserved dedicated Call/Put head.",
+      "evidence": [
+        "S_PROFILE",
+        "S_TEMPORAL",
+        "S_EVALUATOR",
+        "S_PROGRAM"
+      ]
+    },
+    {
+      "module": "Belief",
+      "status": "DEDICATED_BELIEF_MODULE_NOT_INSTANTIATED_IN_FROZEN_PROFILE",
+      "actual_tensors": "The complete schema declares no dedicated Belief posterior, observation-likelihood, Bayesian-update or calibrated uncertainty head. Survival mass is real internal law state; relabeling it a posterior over an unspecified hidden market state is unsupported.",
+      "graph_runtime_semantics": "The observed path updates law mass and content memory from inputs, boundary dynamics and fixed transport. S_ENCODER/S_EVALUATOR do not implement an explicit Bayesian filter with a specified hidden-state observation model.",
+      "dedicated_head_absence": "NOT_INSTANTIATED_FOR_DEDICATED_BELIEF_HEAD_ONLY; IMPLICIT_DISTRIBUTED_INFORMATION_NOT_EXCLUDED",
+      "mathematical_boundary": "A target varying within a public-observation equivalence class cannot be reconstructed by adding features measurable with respect to that same observation filtration. This is the source-bound conditional-observability obstruction in S_NDU_PROPOSAL, not a measured deficiency of this checkpoint.",
+      "executable_candidate": "There is no dedicated Belief tensor to repair in the present profile. For a future specified posterior/observer contract, first identify observable features and prove target measurability before selecting or adding a head. Such a model/graph extension is a new scoped design, not a remaining extraction blocker in this checkpoint.",
+      "evidence": [
+        "S_PROFILE",
+        "S_TEMPORAL",
+        "S_ENCODER",
+        "S_EVALUATOR",
+        "S_NDU_SPEC",
+        "S_NDU_PROPOSAL"
+      ]
+    },
+    {
+      "module": "Continuation Q",
+      "status": "DEDICATED_CONTINUATION_Q_MODULE_NOT_INSTANTIATED_IN_FROZEN_PROFILE",
+      "actual_tensors": "mixer.value is an nn.Linear producing per-token content values. Source explicitly updates mem=mem+(value-mem)*flow. out.1 is a shared 96-to-256 embedding projection followed by unit normalization. Neither source role is a declared continuation-Q head.",
+      "graph_runtime_semantics": "The original encoder's pair_loss is contrastive over normalized AV/text embeddings. No reward/discount/terminal/continuation-action contract or Bellman backup appears in the inspected complete AVText forward.",
+      "dedicated_head_absence": "NOT_INSTANTIATED_FOR_DEDICATED_Q_HEAD_ONLY; IMPLICIT_DISTRIBUTED_VALUE_SEMANTICS_NOT_EXCLUDED",
+      "mathematical_boundary": "An identifiable embedding projection is not an identified Bellman-value function. A scalar conditional regression at each history does not imply one shared finite-feature head can implement every desired value; shared Phi*W=Z and retention Phi_keep*DeltaW=0 impose additional compatibility constraints.",
+      "executable_candidate": "Readout/metric edits are genuine executable research candidates for the embedding task, including the retained GGN candidate discussed below, but are not a repair of a nonexistent Q head. A dedicated Q model would require its own target/graph/units/termination semantics and independently bound tensor mapping.",
+      "evidence": [
+        "S_PROFILE",
+        "S_TEMPORAL",
+        "S_ENCODER",
+        "S_EVALUATOR",
+        "S_NDU_PROPOSAL"
+      ]
+    },
+    {
+      "module": "NDU value control",
+      "status": "DEDICATED_NDU_CONTROL_MODULE_NOT_INSTANTIATED_IN_FROZEN_PROFILE",
+      "actual_tensors": "No source-declared NDU U/Z/controller/objective head is present in the complete 126-tensor AVText schema. The separate canonical NDU documents and conditional-moment routines do not instantiate such a head in this model.",
+      "graph_runtime_semantics": "The fixed Runtime flow-fold interface explicitly reports global_ndu_optimality_verified=false and new_prediction_capability_verified=false. Its bound program is a representation fold and recovery contract, not an NDU global optimizer.",
+      "dedicated_head_absence": "NOT_INSTANTIATED_IN_THIS_PROFILE; FUTURE_NDU_GRAPH_OR_OTHER_CHECKPOINT_NOT_ASSESSED",
+      "mathematical_boundary": "For positive branch probabilities and centered driver D, nonsingular covariance only gives a solvable projection. A specified target compiles exactly iff its residual is zero, equivalently rank([D,Uc])=rank(D). All atomic targets require rank(D)=n-1; all observable targets over m observation cells require rank(D)=m-1 with driver/target cell constancy. Required added directions have dimension rank(residual); hidden-cell variation cannot be fixed by observable additions. The canonical pilot refuses singular covariance or driver dimension beyond four. None of this proves global FBSDE existence, global optimality, real tensor representability or external efficacy.",
+      "executable_candidate": "The separately delivered exact read-only compiler gate and ten already completed finite controls can reject unsupported compilation claims. It is a Python research oracle, not an installed Rust NDU compiler or an actual checkpoint edit. A future native adapter should preserve the same frozen law/objective/observer/units and rejection semantics; no new NDU model execution or head is invented here.",
+      "evidence": [
+        "S_PROFILE",
+        "S_REA",
+        "S_NDU_SPEC",
+        "S_NDU_PROPOSAL",
+        "S_NDU_DELIVERY"
+      ]
+    }
+  ],
+  "rea_interpretation": {
+    "verified_referent": "The inspected HeptaRuntime REA model-session interface and its source-bound AVText lane.",
+    "exact_source_names": [
+      "rea_model_session_avtext_derived.rs",
+      "hepta.rea.session-avtext-derived.v1",
+      "AvtextLookupTextFlowFold19008V1"
+    ],
+    "operations": [
+      "avtext_derived_compile",
+      "avtext_derived_prepare",
+      "avtext_derived_roundtrip",
+      "avtext_derived_recover"
+    ],
+    "implemented_design": "Existing session authority binds owner/policy/source parent and fixed tensor scope. The native program derives its sole allowed fold from original words, commits the full function identity, performs bounded journaled parent/candidate/restored phases, and restores retained original state on eligible recovery.",
+    "limits": "These sources do not establish what the acronym REA expands to or identify a particular external REA paper. This report does not invent an expansion or claim the interface is that paper's algorithm. The present fixed program is not an AI agent autonomously discovering arbitrary internal circuits or planning a globally optimal weight edit. Generic edit caps are unchanged; source includes no production eligibility or autonomous retry claim.",
+    "evidence": [
+      "S_REA",
+      "S_PROGRAM"
+    ],
+    "actual_runtime_qualification_at_authorship": "Independent source reviews and checker qualification are complete; the new actual MCP/crash qualification has not been executed as part of this report and remains governed by the separate CI/source-binding/plan gate."
+  },
+  "retained_ggn_candidate_source_only": {
+    "status": "SOURCE_BOUND_FEASIBILITY_NOT_A_NEW_REPAIR_RESULT",
+    "source_repository": "TrillionniumFoundation/hepta-private-ci",
+    "source_commit": "ce1e327e74d148d876d3ad6d2276eac7cfed2e7e",
+    "source_prefix": "qualification/hcsn-transport-ggn-20261129/",
+    "provenance_level": "The following retained metadata and executed-source identities were independently read by agent neuron_resume and relayed to this review. This review has not decoded the new GGN arrays or read new labels.",
+    "executed_sources": [
+      {
+        "path": "/home/qq/.local/share/hepta-research/hcsn-transport-ggn-481716a03823-v1/transport_solver.py",
+        "bytes": 16499,
+        "sha256": "5cab0ec41ce99c6dccb4f2407fad2a336bcad286b004ace02e60be8002604c56"
+      },
+      {
+        "path": "/home/qq/.local/share/hepta-research/hcsn-transport-ggn-481716a03823-v1/transport_study.py",
+        "bytes": 35846,
+        "sha256": "ac36a4d020b79962de6c33550fe07c76e1aade9371a55ef0e4593c03de3aa6d5"
+      },
+      {
+        "path": "/home/qq/.local/share/hepta-research/hcsn-9de7-betaedit.py",
+        "bytes": 12474,
+        "sha256": "c7f9e3443c9403cc0603c9bae32434323d59fcc89c4166fd7f62c547192580e1"
+      }
+    ],
+    "exact_source_formulas": [
+      "solver weight = w0 + sinvhalf @ (sym(transport) - eye) @ b",
+      "fit_transport deploys head = (w0 + 0.25*(weight-w0)).float()",
+      "dev projected first sets w=w.float(); scores=12*(F.normalize(x@w,dim=1)@F.normalize(text@w,dim=1).T)"
+    ],
+    "source_notation_caution": "Executed raw source hashes above differ from later formatted repo source hashes. The method uses explicit JVP/VJP and GGN/PCG; it is not gradient-free.",
+    "retained_stage4_metadata": {
+      "relative_root": "study-v1/prepared/transport_ggn64-137/",
+      "heads_npz": {
+        "bytes": 543880,
+        "sha256": "bb063ed661ee4f6f995252be514147db8ab64cf911dbf6d41e5e06c81921f386"
+      },
+      "raw_npz": {
+        "bytes": 1130100,
+        "sha256": "7a88dc2d03a759be3c8eb4e59be2e3e6d47bfb5dc199a4536453c3bc0c6503db"
+      },
+      "state_npz": {
+        "bytes": 329223,
+        "sha256": "ea300363e4a326fd10f3de4112b6d51634839523f622cf713bc9decce4cf1499"
+      },
+      "fit_json": {
+        "bytes": 56746,
+        "sha256": "1175a77965ad70bb80feaf3c5a07ddfb4f5913917f08518fa0858d67b5f774d3"
+      },
+      "weight_index": {
+        "git_blob": "84f3c3e5ba936041562ecc6ff735589191dd31d0",
+        "bytes": 208463,
+        "sha256": "d69cf1516d01a6f234f3b12c4ea0fb37543f7ff209deb350808d4ba984137530"
+      },
+      "stage4_heads_member": {
+        "name": "s4.npy",
+        "dtype": "<f4",
+        "shape": [
+          96,
+          256
+        ],
+        "payload_sha256": "134bef14d3a672ecae482bfb71f8580177c25f705ee2cd0c403e2be4c7868730"
+      },
+      "stage4_raw_member": {
+        "name": "s4.npy",
+        "dtype": "<f8",
+        "shape": [
+          96,
+          256
+        ],
+        "payload_sha256": "b12e1bc749a56fc4d43bd8d741227fb20f15982e82e4c114ba08334238beaa67"
+      },
+      "stage4_state_member": {
+        "name": "s4.npy",
+        "dtype": "<f8",
+        "shape": [
+          96,
+          96
+        ],
+        "payload_sha256": "de1041d25afa920bd01d6fcd7986d6bfeee0d47470033d5cf7642856cc27e033"
+      },
+      "package": {
+        "path": "packages/weights-prepared-transport_ggn64-137-stage4.zip",
+        "git_blob": "3e20633ba2741f8d777330abc041fde4501e4cb3",
+        "bytes": 334659,
+        "sha256": "535d592910fc9d040b17c76ff43271b0442d7e9a1e8b464d5c1d836e4c245d07"
+      },
+      "disclosure": "These are existing full-read upstream manifest declarations; this report does not claim a new independent NPZ/package payload read."
+    },
+    "feasibility": [
+      "Retained W0, RAW and deployed HEADS permit a future single prescribed shrink path without retraining the encoder. Shrinking the saved deployed delta RN32(W0+beta*(HEADS-W0)) and shrinking the raw transport delta RN32(W0+alpha*(RAW-W0)) are distinct paths; original alpha is already 0.25.",
+      "For an ideal-real affine W(t)=W0+t*DeltaW, the induced shared metric M(t)=W(t)W(t)^T is quadratic. With fixed pre-features, comparing two cosine gallery scores cancels the common positive query norm. Squared equality a_k(t)^2*b_j(t)-a_j(t)^2*b_k(t)=0 has degree at most six. Valid roots still require original sign conditions, nonzero norms, normalization-epsilon branches and deterministic tie rules. A direct affine M(t) gives at most degree three but is a different path.",
+      "The deployed head is quantized to FP32 and the dev source executes FP32 matmul/normalize. A continuous real polynomial argument alone cannot certify that computation. Any actual certificate must cover rounding and eps/tie branches or certify the particular deployed candidates with accounted evaluation.",
+      "The retained aggregate -11/504 protected-dev change at seed137 stage4 does not identify individual crossings or prove existence of a shrink with both target improvement and protection. The study retains aggregate metrics and weights, not an authenticated per-example dev margin file in the inspected record. The baseline/zero edit is not evidence of a successful quality improvement.",
+      "Selecting a step from data-dependent margins is a constrained calibration/selection step with explicit data exposure and compute costs, even when it uses zero gradient steps. No new fitting, label reads, line search, forward or candidate deployment has been performed here.",
+      "The retained research head is stored as 96-by-256 for x@W, whereas profile out.1.weight is declared 256-by-96. Any later parameter edit must explicitly bind the transpose/layout and parent identity; these shapes alone are not a new validated checkpoint patch."
+    ],
+    "next_action_if_separately_scoped": "Use already retained and authenticated weights/features/evaluation contract to formulate one specific admissible shrink/certificate protocol. Only execute after that protocol's source, evaluation exposure and finite budget are bound. This report neither launches it nor substitutes repeated proxy runs."
+  },
+  "no_new_execution": {
+    "checkpoint_decodes": 0,
+    "model_forwards": 0,
+    "gradient_steps": 0,
+    "training_runs": 0,
+    "gpt_autonomous_weight_discoveries": 0,
+    "scientific_controls_rerun": 0,
+    "provider_submissions": 0,
+    "production_mutations": 0,
+    "work_performed": "Complete source reads, source SHA/byte identity checks, static shape arithmetic, mathematical reasoning and append-only evidence authoring.",
+    "historical_control_results_not_promoted": "The earlier ten exact NDU controls and nineteen checker controls remain finite control qualifications. They do not establish real tensor edits, actual native crash success, financial performance, global NDU optimality or new GPT capability."
+  }
+}

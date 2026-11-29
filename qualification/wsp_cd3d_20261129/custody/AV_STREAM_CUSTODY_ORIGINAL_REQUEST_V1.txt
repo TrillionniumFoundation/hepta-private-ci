@@ -1,0 +1,48 @@
+python3 - <<'PY'
+import os, json, hashlib, tarfile, time
+from pathlib import PurePosixPath
+base='/home/qian-qi/.local/state/hepta-wsp-avtext-cd3d-20261128'
+path=base+'/AV_JOINT_COMPLETE_OUTPUTS_V1.tar.gz'
+out=base+'/AV_JOINT_COMPLETE_STREAM_AUDIT_20261129_V1.json'
+expected_sha='6faa97d0344dee9a553214661e49ac2078bd733dd43247e53d7375d476d21672'
+expected_version='66306:28099065:10293985:1795892856500644148:1795892856500644148'
+known={'native_result':(12738,'bcf24dee075a861e42ad8dddfa1327d0f0445ca32d2e52cff88fe14f4d86c0d0'),'native_output':(7937547,'718c9824bfe8740e0258db8f51f31009ddf1cbc80888b00537d1a0f6d81c6d67')}
+if os.path.lexists(out): raise RuntimeError('CREATE_ONLY_OUTPUT_EXISTS')
+def version(s): return ':'.join(str(x) for x in (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns))
+started=time.monotonic()
+fd=os.open(path, os.O_RDONLY|os.O_NOFOLLOW)
+with os.fdopen(fd,'rb') as f:
+    before=os.fstat(f.fileno())
+    if version(before)!=expected_version or before.st_nlink!=1: raise RuntimeError('INPUT_IDENTITY_CHANGED')
+    digest=hashlib.sha256()
+    for block in iter(lambda:f.read(65536),b''): digest.update(block)
+    if digest.hexdigest()!=expected_sha: raise RuntimeError('ARCHIVE_HASH_MISMATCH')
+    f.seek(0); rows=[]; total=0; names=set()
+    with tarfile.open(fileobj=f,mode='r|gz') as archive:
+        for member in archive:
+            name=member.name
+            p=PurePosixPath(name)
+            if p.is_absolute() or '..' in p.parts or name in names: raise RuntimeError('UNSAFE_OR_DUPLICATE_MEMBER')
+            names.add(name)
+            if not (member.isfile() or member.isdir()): raise RuntimeError('NONREGULAR_MEMBER')
+            if member.size<0 or member.size>67108864: raise RuntimeError('MEMBER_BYTE_BUDGET')
+            total+=member.size
+            if total>201326592 or len(rows)>=24: raise RuntimeError('ARCHIVE_BUDGET')
+            h=hashlib.sha256(); count=0
+            if member.isfile():
+                with archive.extractfile(member) as s:
+                    for block in iter(lambda:s.read(65536),b''):
+                        count+=len(block);h.update(block)
+                if count!=member.size: raise RuntimeError('MEMBER_SHORT_READ')
+            rows.append({'name':name,'kind':'file' if member.isfile() else 'directory','bytes':count,'sha256':h.hexdigest() if member.isfile() else None})
+    after=os.fstat(f.fileno())
+    if version(after)!=expected_version: raise RuntimeError('INPUT_CHANGED_DURING_READ')
+if len(rows)!=24: raise RuntimeError(('EXPECTED_24_MEMBERS',len(rows)))
+matched={label:[r['name'] for r in rows if (r['bytes'],r['sha256'])==target] for label,target in known.items()}
+if any(len(v)!=1 for v in matched.values()): raise RuntimeError(('KNOWN_OUTPUT_NOT_UNIQUE',matched))
+result={'schema':'hepta.av.complete-archive.read-only-stream-custody.v1','status':'PASS','host':'rog','archive':{'path':path,'bytes':before.st_size,'sha256':expected_sha,'version':expected_version},'member_count':len(rows),'uncompressed_member_bytes':total,'members':rows,'known_original_outputs':matched,'model_executions':0,'training_executed':False,'weights_modified':False,'members_extracted_to_disk':0,'stream_buffer_bytes':65536,'input_stable':True,'elapsed_seconds':time.monotonic()-started,'scratch_partial_archive_last_observed_bytes':9371648,'scratch_partial_state':'UNAVAILABLE_ENVIRONMENT_NOT_READ_OR_MODIFIED','custody_scope':'Original complete archive on original ROG host; local partial-copy completion remains pending.'}
+data=(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+'\n').encode()
+outfd=os.open(out,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+with os.fdopen(outfd,'wb') as stream: stream.write(data);stream.flush();os.fsync(stream.fileno())
+print(json.dumps({'status':'PASS','path':out,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'members':len(rows),'uncompressed_bytes':total,'known_original_outputs':matched,'model_executions':0}))
+PY

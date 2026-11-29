@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.pocket4.unit-identity-request-unknown.v1",
+  "date_utc": "2026-11-29",
+  "status": "UNKNOWN_ORIGINAL_READ_ONLY_REQUEST",
+  "scope": "A single requested read of declared unit identity, followed by one read of the same returned terminal identity. This is not a live executable measurement.",
+  "unit": "heptatrader-execution.service",
+  "unit_scope": "user",
+  "requested_fields": [
+    "ExecStart executable path only",
+    "ControlGroup",
+    "FragmentPath",
+    "MainPID"
+  ],
+  "requested_budget": {
+    "subprocess_timeout_seconds": 4,
+    "child_alarm_seconds": 5,
+    "cpu_seconds": 2,
+    "address_space_bytes": 67108864
+  },
+  "requested_source": {
+    "bytes": 1355,
+    "sha256": "ea21b4ccf83f40736365d06f44b89146ba13dc2668dd7cc03effdfcce75028d2"
+  },
+  "launch_acknowledgement": {
+    "outcome": "unknown",
+    "effect_confirmed": false,
+    "original_session_identity_returned": true
+  },
+  "original_session_read": {
+    "outcome": "failed",
+    "reason": "No eligible reachable endpoint for the configured operator host.",
+    "actual_unit_output_received": false
+  },
+  "results": {
+    "exec_start_executable_path": null,
+    "control_group": null,
+    "fragment_path": null,
+    "main_pid": null,
+    "actual_live_executable_sha256": null
+  },
+  "source_review_after_launch": {
+    "issue": "The V1 ExecStart extraction regular expression contains overescaping. Even a later empty paths result would not establish that the unit has no executable.",
+    "incorrect_path_claimed": false,
+    "source_was_not_silently_rewritten": true
+  },
+  "prohibited_inferences": [
+    "Unknown acknowledgement is not proof of no process launch.",
+    "A declared executable path would not alone establish running /proc/PID/exe identity.",
+    "No response supplies a verified ExecStart or ControlGroup path."
+  ],
+  "actions": {
+    "new_key_retry": 0,
+    "service_restarts": 0,
+    "unit_edits": 0,
+    "live_sampler_launches": 0,
+    "requested_model_forwards": 0,
+    "requested_training_steps": 0,
+    "requested_checkpoint_mutations": 0
+  },
+  "private_custody": {
+    "bytes": 4454,
+    "sha256": "a737c3c504b21f8778b71ea59b1d0a459d5c97a8be8140a89101a10c86602e3a",
+    "raw_transport_addresses_and_session_identifiers_included_here": false
+  },
+  "disposition": "Keep the original record UNKNOWN. No new observation or live sampler was launched after the parent suspended this identity chain."
+}
