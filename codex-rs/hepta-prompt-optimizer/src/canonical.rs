@@ -1126,7 +1126,7 @@ fn scale_rate(rate: FixedQ32, units: u64) -> Result<FixedQ32, CanonicalPromptErr
     Ok(FixedQ32::from_raw(raw))
 }
 
-fn digest_candidates(candidates: &[PromptCandidateBindingV1]) -> Digest32 {
+pub(super) fn digest_candidates(candidates: &[PromptCandidateBindingV1]) -> Digest32 {
     let mut bytes = b"hepta.prompt-optimizer.candidates.v1".to_vec();
     push_len(&mut bytes, candidates.len());
     for candidate in candidates {
@@ -1137,7 +1137,7 @@ fn digest_candidates(candidates: &[PromptCandidateBindingV1]) -> Digest32 {
     Digest32::of_bytes(&bytes)
 }
 
-fn digest_candidate_order(candidates: &[PromptCandidateBindingV1]) -> Digest32 {
+pub(super) fn digest_candidate_order(candidates: &[PromptCandidateBindingV1]) -> Digest32 {
     let mut bytes = b"hepta.prompt-optimizer.candidate-order.v1".to_vec();
     for candidate in candidates {
         push_id(&mut bytes, &candidate.factor_id);
@@ -1147,7 +1147,7 @@ fn digest_candidate_order(candidates: &[PromptCandidateBindingV1]) -> Digest32 {
 }
 
 #[allow(clippy::too_many_arguments)]
-fn digest_candidate_receipt(
+pub(super) fn digest_candidate_receipt(
     set_id: &StableId,
     objective_digest: Digest32,
     state_digest: Digest32,
@@ -1180,7 +1180,7 @@ fn digest_candidate_receipt(
 }
 
 #[allow(clippy::too_many_arguments)]
-fn digest_pricing_receipt(
+pub(super) fn digest_pricing_receipt(
     factor_id: &StableId,
     state_digest: Digest32,
     expected_utility: FixedQ32,
@@ -1209,7 +1209,10 @@ fn digest_pricing_receipt(
     Digest32::of_bytes(&bytes)
 }
 
-fn digest_pricing_set(rows: &[PricedPromptCandidateV1], policy_digest: Digest32) -> Digest32 {
+pub(super) fn digest_pricing_set(
+    rows: &[PricedPromptCandidateV1],
+    policy_digest: Digest32,
+) -> Digest32 {
     let mut bytes = b"hepta.prompt-optimizer.pricing-set.v1".to_vec();
     bytes.extend_from_slice(policy_digest.as_array());
     push_len(&mut bytes, rows.len());
@@ -1245,7 +1248,7 @@ fn digest_interactions(
 }
 
 #[allow(clippy::too_many_arguments)]
-fn digest_portfolio_receipt(
+pub(super) fn digest_portfolio_receipt(
     portfolio_id: &StableId,
     candidate_set_digest: Digest32,
     factor_ids: &[StableId],

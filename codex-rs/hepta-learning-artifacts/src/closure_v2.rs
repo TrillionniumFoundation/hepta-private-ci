@@ -337,7 +337,15 @@ impl DatasetWithdrawalRegistry {
         now: u64,
     ) -> Result<ValidatedArtifactManifestV2, ArtifactClosureError> {
         let validated = validate_artifact_manifest_v2(manifest, now)?;
-        if validated
+        self.check_dataset_eligibility(&validated)?;
+        Ok(validated)
+    }
+
+    pub(crate) fn check_dataset_eligibility(
+        &self,
+        manifest: &ValidatedArtifactManifestV2,
+    ) -> Result<(), ArtifactClosureError> {
+        if manifest
             .manifest
             .source_dataset_digests
             .iter()
@@ -345,7 +353,7 @@ impl DatasetWithdrawalRegistry {
         {
             return Err(ArtifactClosureError::WithdrawnDataset);
         }
-        Ok(validated)
+        Ok(())
     }
 
     #[must_use]

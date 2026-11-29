@@ -514,9 +514,7 @@ where
 }
 
 fn parse_rfc3339_non_optional(value: &str) -> Option<codex_utils_time::Timestamp> {
-    codex_utils_time::Timestamp::parse_from_rfc3339(value)
-        .ok()
-        .map(|dt| dt)
+    codex_utils_time::Timestamp::parse_from_rfc3339(value).ok()
 }
 
 #[cfg(test)]

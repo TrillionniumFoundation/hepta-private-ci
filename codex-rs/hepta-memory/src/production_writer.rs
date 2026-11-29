@@ -58,6 +58,8 @@ use crate::local_lease_outbox::legacy_dispatch_operation_digest;
 use crate::operation_claims;
 use crate::operation_claims::DurableDispatchClaim;
 
+#[path = "production_reconciliation_cursor.rs"]
+mod reconciliation_cursor;
 #[path = "production_terminal_journal.rs"]
 mod terminal_journal;
 
@@ -902,38 +904,40 @@ impl ProductionDurableWriter {
     where
         T: FinalUseProductionOutboxTarget + ?Sized,
     {
+        self.reconcile_target_batch_with_cursor(
+            target,
+            limit,
+            &reconciliation_cursor::ReconciliationCursor::default(),
+        )
+        .await
+    }
+
+    async fn reconcile_target_batch_with_cursor<T>(
+        &self,
+        target: &T,
+        limit: usize,
+        cursor: &reconciliation_cursor::ReconciliationCursor,
+    ) -> Result<usize, ProductionWriterError>
+    where
+        T: FinalUseProductionOutboxTarget + ?Sized,
+    {
         self.verify_authority().await?;
         if !(1..=256).contains(&limit) {
             return Err(ProductionWriterError::Invalid(
                 "reconcile batch limit must be 1..=256".to_string(),
             ));
         }
-        let operation_ids = sqlx::query_scalar::<_, String>(
-            "SELECT o.operation_id
-             FROM cognitive_operation_ledger o
-             WHERE o.lease_id = ? AND o.destination_id = ?
-               AND (
-                   SELECT e.event_kind
-                   FROM cognitive_local_events e
-                   WHERE e.lease_id = o.lease_id
-                     AND e.occurrence_key = o.operation_id
-                   ORDER BY e.event_sequence DESC
-                   LIMIT 1
-               ) IN ('indeterminate', 'reconcile_still_indeterminate')
-             ORDER BY o.prepared_at_unix_seconds, o.operation_id
-             LIMIT ?",
-        )
-        .bind(self.lease_id())
-        .bind(target.destination_id())
-        .bind(i64::try_from(limit).map_err(|_| {
-            ProductionWriterError::Invalid("reconcile batch limit overflow".to_string())
-        })?)
-        .fetch_all(&self.store.pool)
-        .await
-        .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
-
-        let mut reconciled = 0_usize;
-        for operation_id in operation_ids {
+        let mut observed = std::collections::BTreeSet::new();
+        let mut reconciled = 0;
+        for _ in 0..limit {
+            let Some(operation_id) = cursor.reserve_next(self, target.destination_id()).await?
+            else {
+                break;
+            };
+            // A short cycle cannot amplify the observer calls in one pass.
+            if !observed.insert(operation_id.clone()) {
+                break;
+            }
             let request = self
                 .reconciliation_request(&operation_id, target.destination_id())
                 .await?;
@@ -2172,6 +2176,7 @@ impl ProductionOutboxDispatcher {
 pub struct ProductionFinalUseOutboxDispatcher {
     final_use: FinalUseAuthority,
     target: Arc<dyn FinalUseProductionOutboxTarget>,
+    reconciliation_cursor: Arc<reconciliation_cursor::ReconciliationCursor>,
 }
 
 impl fmt::Debug for ProductionFinalUseOutboxDispatcher {
@@ -2188,7 +2193,11 @@ impl ProductionFinalUseOutboxDispatcher {
         final_use: FinalUseAuthority,
         target: Arc<dyn FinalUseProductionOutboxTarget>,
     ) -> Self {
-        Self { final_use, target }
+        Self {
+            final_use,
+            target,
+            reconciliation_cursor: Arc::default(),
+        }
     }
 
     pub fn destination_id(&self) -> &str {
@@ -2221,7 +2230,11 @@ impl ProductionFinalUseOutboxDispatcher {
         limit: usize,
     ) -> Result<usize, ProductionWriterError> {
         writer
-            .reconcile_target_batch(self.target.as_ref(), limit)
+            .reconcile_target_batch_with_cursor(
+                self.target.as_ref(),
+                limit,
+                &self.reconciliation_cursor,
+            )
             .await
     }
 }
@@ -3632,6 +3645,122 @@ mod final_use_dispatch_tests {
         };
         let signature = issuer.sign(&grant.signing_bytes()?).to_bytes().to_vec();
         Ok(SignedFinalUseGrant { grant, signature })
+    }
+
+    #[derive(Debug, Default)]
+    struct UnavailableObserver {
+        observed: std::sync::Mutex<Vec<String>>,
+        dispatches: AtomicUsize,
+    }
+
+    impl ProductionOutboxTarget for UnavailableObserver {
+        fn dispatch<'a>(
+            &'a self,
+            _request: ProductionDispatchRequest,
+        ) -> ProductionDispatchFuture<'a> {
+            self.dispatches.fetch_add(1, Ordering::SeqCst);
+            Box::pin(async {
+                ProductionTargetOutcome::Indeterminate {
+                    reason: "fixture outcome pending".to_string(),
+                }
+            })
+        }
+    }
+
+    impl FinalUseProductionOutboxTarget for UnavailableObserver {
+        fn destination_id(&self) -> &str {
+            "destination:cognitive-store"
+        }
+
+        fn observe_terminal<'a>(
+            &'a self,
+            request: &'a ProductionDispatchRequest,
+        ) -> ProductionTerminalObservationFuture<'a> {
+            self.observed
+                .lock()
+                .expect("observer fixture lock")
+                .push(request.occurrence_key.clone());
+            Box::pin(async {
+                ProductionTerminalObservation::Unavailable {
+                    reason: "fixture observer unavailable".to_string(),
+                }
+            })
+        }
+    }
+
+    #[tokio::test]
+    async fn repeated_reconciliation_visits_later_indeterminate_operations() -> FixtureResult<()> {
+        let temp = TempDir::new()?;
+        let store = store(&temp).await?;
+        let owner = store.owner_agent_id().clone();
+        let writer = ProductionDurableWriter::open(
+            store,
+            production_authority(owner.clone())?,
+            &FinalUseVerifier,
+            "production:h4:reconcile-fairness",
+            1,
+        )
+        .await?;
+
+        let authority_dir = temp.path().join("final-use-authority");
+        std::fs::create_dir(&authority_dir)?;
+        std::fs::set_permissions(&authority_dir, std::fs::Permissions::from_mode(0o700))?;
+        let issuer = SigningKey::from_bytes(&[83; 32]);
+        let final_use = FinalUseAuthority::open_state_dir(
+            &authority_dir,
+            "final-use-owner".to_string(),
+            issuer.verifying_key().to_bytes(),
+            FinalUseRevocations {
+                authority_epoch: 71,
+                revision: 1,
+                revoked_grant_ids: BTreeSet::new(),
+            },
+        )?;
+        let target = Arc::new(UnavailableObserver::default());
+        let dispatcher = ProductionFinalUseOutboxDispatcher::attach(final_use, target.clone());
+        let occurrences = ["occurrence:fairness:a", "occurrence:fairness:b"];
+        let payload = r#"{"fact":"fixture"}"#;
+        for key in occurrences {
+            let queued = writer
+                .prepare_operation(
+                    bound_operation(&owner, key, target.destination_id(), payload)?,
+                    "memory.write",
+                    payload,
+                )
+                .await?;
+            let binding = writer
+                .final_use_binding(&queued, target.destination_id())
+                .await?;
+            let grant = signed_final_use(&issuer, binding.clone(), key, test_nonce(key)?)?;
+            let outcome = dispatcher
+                .dispatch(&writer, &grant, &binding, queued)
+                .await?;
+            assert_eq!(outcome.state, LocalOutcomeState::Indeterminate);
+        }
+
+        assert_eq!(dispatcher.reconcile(&writer, 1).await?, 0);
+        assert_eq!(dispatcher.clone().reconcile(&writer, 1).await?, 0);
+        assert_eq!(dispatcher.reconcile(&writer, 3).await?, 0);
+
+        let observed = target
+            .observed
+            .lock()
+            .expect("observer fixture lock")
+            .clone();
+        assert_eq!(
+            observed,
+            [
+                occurrences[0],
+                occurrences[1],
+                occurrences[0],
+                occurrences[1]
+            ]
+        );
+        assert_eq!(target.dispatches.load(Ordering::SeqCst), 2);
+        for key in occurrences {
+            assert_eq!(writer.status(key).await?, LocalOutcomeState::Indeterminate);
+        }
+        Ok(())
     }
 
     #[tokio::test]
