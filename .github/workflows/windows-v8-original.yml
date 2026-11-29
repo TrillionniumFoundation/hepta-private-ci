@@ -1,0 +1,126 @@
+name: Windows V8 original concurrency regressions
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/windows-v8-original.yml
+      - codex-rs/v8-poc/**
+      - codex-rs/code-mode-runtime/**
+      - third_party/v8/**
+      - MODULE.bazel
+
+permissions:
+  contents: read
+
+jobs:
+  original-targets:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    environment:
+      name: bazel
+      deployment: false
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Bind the complete checked out source
+        shell: bash
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          out = pathlib.Path(os.environ['RUNNER_TEMP']) / 'windows-v8-original'
+          out.mkdir(exist_ok=False)
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assert head == os.environ['EXPECTED_HEAD']
+          index = subprocess.check_output(['git', 'ls-files', '--stage', '-z'])
+          files = {}
+          for entry in index.split(b'\0'):
+              if not entry:
+                  continue
+              header, name = entry.split(b'\t', 1)
+              mode, blob, stage = header.decode().split()
+              assert stage == '0'
+              path = pathlib.Path(os.fsdecode(name))
+              data = os.readlink(path).encode() if path.is_symlink() else path.read_bytes()
+              files[str(path)] = dict(git_mode=mode, git_blob=blob, bytes=len(data),
+                                      sha256=hashlib.sha256(data).hexdigest())
+          record = dict(head=head, tree=subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip(),
+                        index_sha256=hashlib.sha256(index).hexdigest(), files=files)
+          (out / 'source-before.json').write_text(json.dumps(record, indent=2) + '\n')
+          PY
+      - name: Prepare the original Bazel environment
+        uses: ./.github/actions/prepare-bazel-ci
+        with:
+          target: x86_64-pc-windows-msvc
+          cache-scope: bazel-test
+      - name: Run both complete original V8 owners
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./.github/scripts/run-bazel-ci.sh \
+            --print-failed-action-summary \
+            --print-failed-test-logs \
+            --windows-msvc-host-platform \
+            --remote-download-toplevel \
+            -- \
+            test \
+            --platforms=//:windows_x86_64_msvc \
+            --nocache_test_results \
+            --test_output=all \
+            --test_verbose_timeout_warnings \
+            --test_env=RUST_BACKTRACE=full \
+            --test_env=RUST_LIB_BACKTRACE=full \
+            --build_metadata=COMMIT_SHA=${GITHUB_SHA} \
+            -- \
+            //codex-rs/v8-poc:all \
+            //codex-rs/code-mode-runtime:all \
+            2>&1 | tee "$RUNNER_TEMP/windows-v8-original/bazel.log"
+      - name: Retain all original target logs and verify source invariance
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, pathlib, shutil, subprocess
+          out = pathlib.Path(os.environ['RUNNER_TEMP']) / 'windows-v8-original'
+          before = json.loads((out / 'source-before.json').read_bytes())
+          for owner in ('v8-poc', 'code-mode-runtime'):
+              source = pathlib.Path('bazel-testlogs/codex-rs') / owner
+              if source.exists():
+                  for path in sorted(source.rglob('*')):
+                      if path.is_file():
+                          destination = out / 'testlogs' / owner / path.relative_to(source)
+                          destination.parent.mkdir(parents=True, exist_ok=True)
+                          shutil.copyfile(path, destination)
+          head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          index = subprocess.check_output(['git', 'ls-files', '--stage', '-z'])
+          after = dict(head=head, tree=subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip(),
+                       index_sha256=hashlib.sha256(index).hexdigest(), files={})
+          for name, row in before['files'].items():
+              path = pathlib.Path(name)
+              data = os.readlink(path).encode() if path.is_symlink() else path.read_bytes()
+              after['files'][name] = dict(git_mode=row['git_mode'], git_blob=row['git_blob'],
+                                          bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+          (out / 'source-after.json').write_text(json.dumps(after, indent=2) + '\n')
+          assert after == before
+          subprocess.run(['git', 'diff', '--exit-code'], check=True)
+          for owner in ('v8-poc', 'code-mode-runtime'):
+              logs = list((out / 'testlogs' / owner).rglob('test.log'))
+              assert logs, f'missing complete original {owner} test output'
+              for path in logs:
+                  log = path.read_text()
+                  assert '[FATAL:' not in log
+                  assert 'test result: ok.' in log
+          PY
+      - name: Preserve all original V8 owner observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: windows-v8-original-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/windows-v8-original
+          if-no-files-found: error
+          retention-days: 14
