@@ -33,7 +33,9 @@ impl Fixture {
             .expect("start original OpenSSH key generator");
         assert!(
             output.status.success(),
-            "{}",
+            "generate reference key at {key:?}: status={:?}, stdout={}, stderr={}",
+            output.status,
+            String::from_utf8_lossy(&output.stdout),
             String::from_utf8_lossy(&output.stderr)
         );
         let public = fs::read_to_string(key.with_extension("pub")).expect("read public key");
