@@ -665,6 +665,16 @@ pub fn collect_snapshot(
     let mut unavailable_owner_ids = Vec::new();
     let mut expiry = request.expires_at_micros;
     for summary in &owner_summaries {
+        if request
+            .required_owner_ids
+            .binary_search(&summary.owner_id)
+            .is_err()
+        {
+            return Err(PlannerError::DuplicateOwner(format!(
+                "unexpected owner summary outside required-owner set: {}",
+                summary.owner_id
+            )));
+        }
         require_digest(summary.configuration_digest, "owner configuration")?;
         require_digest(summary.source_frontier_digest, "owner source frontier")?;
         require_digest(summary.support_digest, "owner support")?;
@@ -1085,7 +1095,16 @@ fn validate_candidates(
         candidate.required_owner_ids.sort();
         reject_duplicate_ids(&candidate.required_owner_ids, PlannerError::DuplicateOwner)?;
         candidate.final_payload_digests.sort();
-        candidate.final_payload_digests.dedup();
+        if candidate
+            .final_payload_digests
+            .windows(2)
+            .any(|pair| pair[0] == pair[1])
+        {
+            return Err(PlannerError::DuplicateCandidate(format!(
+                "candidate {} contains a duplicate final payload digest",
+                candidate.candidate_id
+            )));
+        }
         candidate.resource_costs.sort();
         for window in candidate.resource_costs.windows(2) {
             if window[0].axis == window[1].axis {
