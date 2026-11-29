@@ -1,0 +1,100 @@
+{
+ "arms": [
+  "parent",
+  "full_raw",
+  "full_radius",
+  "null_radius",
+  "unprotected_radius",
+  "wrong_radius",
+  "frozen_full_radius",
+  "random_full_radius",
+  "bp_full_function",
+  "bp_full_function_prefix",
+  "bp_subspace_function",
+  "bp_subspace_function_prefix",
+  "bp_full_joint_labels",
+  "bp_full_joint_labels_prefix"
+ ],
+ "bootstrap": {
+  "draws": 4000,
+  "seed": 229711,
+  "type": "exploratory paired percentile95, row weighted, no multiplecomparison correction",
+  "unit": "actor after averaging three parentseeds"
+ },
+ "bp_common": "Exactly128 full-data Adam updates, lr.003,beta.9/.999,epsilon1e-8,cap.20||W0||F,lambda.001Frobeniuspenalty. Final128stepweightandlastactualprefixweight receive exactlythe same4 devscalesasdirect. NoBP stage chosen onheld.",
+ "bp_function": "NewCE+oldKL(parent||candidate), fullW andsame16fullresponsebasis, identicalscorefunction withbothnormalizationbranches.",
+ "bp_joint_labels": "NewCE+oldCE ontrueoriginaloldlabels plus.001Frobeniuspenalty. Stronger fully supervisedbaseline, explicitlydifferent objective withsameavailabletrainlabels.",
+ "confirmation": "AllselectedF32heads,rawdeltasanddevtraceofallthreeparentssealedbeforethisroundhelddecoding. Separateprocessrecomputes everyselectedhead,nomethodreselectionafterheld.",
+ "created_unix_ns": 1795953610994147660,
+ "dev_scales": [
+  "KEEP",
+  0.25,
+  0.5,
+  1.0
+ ],
+ "expected_gradient_updates": 1152,
+ "expected_primary_forward_probes": 96,
+ "extra_null_control_forward_probes": 96,
+ "factorial_controls": "full_raw retains original raw solve magnitude capped atR; full_radius normalizes that direction toR; null_radius normalizes the exactly recomputedround1directiontoR. R=.20||W0||F. Thus full/raw vs null/raw contextualround1 and currentfull/radius vs null/radius distinguishcapacityandstep.",
+ "functional_basis": "Compute G=XnewT Xnew/nnew+XoldT Xold/nold; ridge=.001trace(G)/96. Solve (G+ridgeI)C=XnewT(parentAVnorm*normalized(parenttext)[original_y]-parentAV)/nnew. Top16 orthonormalSVD rank1directions in full96x256W. NoTnull restriction.",
+ "functional_response": "32 actual full two-sided cosine forwards per parent, epsilon.02||W0||F. Same coefficient quadratic, true new2*(onehot_y-parentp),oldtarget0,oldmeanpenalty1,coeffridge.001 asround1.",
+ "initialization_counterfactuals": 0,
+ "inputs": {
+  "137": {
+   "basis.npz": "af7f96eaf1e3de6cb997678fea34be8d05e77ac2d0f4fc6074d9daeb6c93cfd2",
+   "held.npz": "8925db7ec42bab0d38a13795201f95371146bf6c584fd805b13dd4bef4dee5f9",
+   "parent.pt": "cdf99ad47ae80967a97b861f8d539a073fdeadfb1a9768951e45f5b70f9ef8d4"
+  },
+  "311": {
+   "basis.npz": "d2e905d67b336ba3091825076d91986db9e50bc2f84b0bf491f7d3c69d05ba5b",
+   "held.npz": "4e75be227a493d057dda4231211e1b4e56cec6c69730bfd1dbbd72caaad62ea3",
+   "parent.pt": "674e1489cf3020d9013aa3ade1fbca8b99e235a21ee04de8012e862c8ed28bba"
+  },
+  "557": {
+   "basis.npz": "18ea07d54ef3788ef4ca7b393c087cba7447a84e69061a28e496a9ec0b19e772",
+   "held.npz": "85a415616090f7b6b5d0cd5556dab0d6431a85e7903aef3509c2ddac33063d0d",
+   "parent.pt": "8e31faf9f7e9a8f11474ebe1ccb3db2f87aaedf20f85e543969e128e2fb79dc8"
+  }
+ },
+ "limits": [
+  "Noexistingqualitygatechange",
+  "Noencoderretraining",
+  "Noproductionwrite",
+  "NorealtradingPnL",
+  "Nofreshblindtest",
+  "NoextrapolationtoglobalNDUoptimality"
+ ],
+ "other_controls": "Samefullbasis/probes for no-old-penalty and within6classcyclic wrongresidual. Frozen-full-target usesCtop16. RandomfullGaussianPCG64(629173+parent) normalizedtoR. True-label-derivedbasis is shared withwrong-targetcontrol, so it is a residual negativecontrol ratherthanfull label erasure.",
+ "parents": [
+  137,
+  311,
+  557
+ ],
+ "prefix_comparator": "Actualfittrajectoryprefix undermeasuredfull_radiusbasis+probe+coefficient+devcost. Prefixdoesnotincludeitsowndevcost/imports/extraction,andisnotaseparateend-to-endtimedrun. Noequal-qualityspeedupclaim.",
+ "previous_observation": "Round1 held outcomes have already been read. This is exploratory method development on the same cohort; no independent unseen-data claim.",
+ "previous_round_result_sha256": "e76e251fd9cd724435f180ec795799660722269c4afe1df9bbd1110da9b6df77",
+ "quality": {
+  "both_dev_and_held": true,
+  "new_nll_reduction_min": 0.1,
+  "old_nll_increase_max": 0.1,
+  "old_top1_loss_max": 0.02
+ },
+ "reason": "Round1 leaves only1.75%-3.95%ofAV feature squared energy in text-null coordinates, while probe JVP relative errors<=6.4e-5. It also moves only.12-.17weight norm versusallowed1.86-1.88. Test functional protection instead of exactTdeltaW=0 and separate direction from step size.",
+ "resource": "Single-threadCPUNumPy;actualgradientsaretraditionaltraining. RootischeckingpreferredHeptaRuntimecloudroutes;thislocalheadcalculationisboundedanddoesnotconsumeGPUtrainingbudget.",
+ "schema": "hepta.functional-preservation-full-shared-head.v2",
+ "selection": "Among retention-feasible dev candidates minimize new NLL, then smaller weight norm, then first. Same held never selects.",
+ "source_sha256": {
+  "core.py": "8e0ce198468b8b300c586ca7f64d466fe96d1b1c3ac2064efb2fd6626f12f0ee",
+  "round2.py": "618146b29d4a118b9ba8242bc47938ae73d430a2a89dd09a468eda4437c0210c",
+  "run_study.py": "4515baef890f99db414de08bc4d8d9813e94599a2308bfa71f7b8199d5382d8d"
+ },
+ "splits": {
+  "development": 1147,
+  "features": 96,
+  "held": 1311,
+  "output_width": 256,
+  "text_prompts": 72,
+  "train": 4984
+ },
+ "task": "Original 0..71 recognition labels. New labels0..35, retained labels36..71, without any semantic permutation."
+}

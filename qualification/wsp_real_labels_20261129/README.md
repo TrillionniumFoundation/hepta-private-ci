@@ -12,6 +12,8 @@ The three authenticated `parent.pt` checkpoints are the existing 731,168-trainab
 
 The unchanged 72 recognition labels are split into new labels 0–35 and retained labels 36–71. There is no synthetic label permutation. Each parent has 4,984 training, 1,147 development, and 1,311 historical held examples, with 61, 14, and 16 actors respectively.
 
+Here and in raw keys, `new` denotes target classes 0–35, not previously unseen classes: the parent already trained on all 72 classes. `old` denotes retained classes 36–71. These are internal historical-cohort checks, not fresh production acceptance.
+
 ## Method and controls
 
 The first method imposes `T delta_W = 0`. An SVD of the actual text features gives rank 72 and a 24-dimensional nullspace at relative tolerance 1e-10. A supervised ridge fit in that nullspace proposes 16 orthonormal rank-one weight directions. Each direction receives two complete shared-head forward probes, including changes to both branches.
