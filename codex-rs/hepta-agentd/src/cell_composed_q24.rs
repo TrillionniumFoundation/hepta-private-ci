@@ -9,6 +9,7 @@
 //! inferred from this worker's measured inference wall interval.
 
 use std::fs::File;
+use std::mem::size_of;
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::Ordering;
@@ -36,6 +37,10 @@ use codex_hepta_types::Digest32;
 pub(crate) mod codec;
 use codec::Adapter;
 use codec::Matrix;
+
+#[cfg(target_os = "linux")]
+#[path = "cell_composed_q24_features.rs"]
+pub(crate) mod features;
 
 pub struct CellQ24ModelFilesV1 {
     pub base: File,
@@ -120,6 +125,36 @@ impl LoadedCellQ24ModelV1 {
     }
     pub fn output_width(&self) -> usize {
         self.heads.rows / 2
+    }
+
+    fn forward(&self, input: &[i64]) -> (Vec<i64>, u64) {
+        let mut allocation_bytes = 0;
+        let mut apply = |matrix: &Matrix, input: &[i64]| {
+            let output = matrix.apply(input);
+            allocation_bytes += (output.capacity() * size_of::<i64>()) as u64;
+            output
+        };
+        let encoded = apply(&self.encoder, input);
+        let mut hidden = apply(&self.base, &encoded);
+        let mut adapter = |value: &Option<Adapter>| {
+            if let Some(value) = value {
+                let down = apply(&value.down, &encoded);
+                apply(&value.up, &down)
+            } else {
+                // Count the actual zero-vector allocation too.
+                vec![0; self.base.rows]
+            }
+        };
+        let organ = adapter(&self.organ);
+        let cell = adapter(&self.cell);
+        codec::combine(&mut hidden, &organ, &cell);
+        let heads = apply(&self.heads, &hidden);
+        for (value, buffer) in [(&self.organ, &organ), (&self.cell, &cell)] {
+            if value.is_none() {
+                allocation_bytes += (buffer.capacity() * size_of::<i64>()) as u64;
+            }
+        }
+        (heads, allocation_bytes)
     }
 
     /// Identity of the actual executable factor graph. Q24 rounding makes it
@@ -258,18 +293,7 @@ impl CellGenerationWorkerV2 for CellQ24GenerationWorkerV1 {
         } else if initial >= request.deadline_micros {
             CellGenerationDispositionV2::DeadlineExceeded
         } else if let Ok(input) = codec::input(&request.input, self.model.encoder.cols) {
-            let encoded = self.model.encoder.apply(&input);
-            let mut hidden = self.model.base.apply(&encoded);
-            let apply = |adapter: &Option<Adapter>| {
-                adapter.as_ref().map_or_else(
-                    || vec![0; hidden.len()],
-                    |adapter| adapter.up.apply(&adapter.down.apply(&encoded)),
-                )
-            };
-            let organ = apply(&self.model.organ);
-            let cell = apply(&self.model.cell);
-            codec::combine(&mut hidden, &organ, &cell);
-            let heads = self.model.heads.apply(&hidden);
+            let (heads, _) = self.model.forward(&input);
             output.extend_from_slice(b"HQ24O001");
             output.extend_from_slice(&((heads.len() / 2) as u16).to_le_bytes());
             for value in heads {
