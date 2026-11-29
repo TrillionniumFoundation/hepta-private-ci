@@ -808,3 +808,6 @@ mod retention_tests;
 
 #[path = "product_runner_result_codec_tests.rs"]
 mod result_codec_tests;
+
+#[path = "product_runner_qualification_codec_tests.rs"]
+mod qualification_codec_tests;

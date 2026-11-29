@@ -361,6 +361,9 @@ pub use retention::ProductInputRetentionStorageV1;
 pub use retention::RetainedProductEvaluationInputsV1;
 pub use retention::RetainedProductTemporalEvaluationV1;
 
+#[path = "product_runner_qualification_codec.rs"]
+mod qualification_codec;
+
 #[path = "product_runner_result_retention.rs"]
 mod result_retention;
 pub use result_retention::ProductEvaluationResultDeliveryV2;
