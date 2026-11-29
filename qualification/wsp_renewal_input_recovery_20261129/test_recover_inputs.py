@@ -3,6 +3,7 @@ import hashlib
 import tempfile
 import unittest
 import warnings
+from unittest.mock import patch
 from pathlib import Path
 import zipfile
 from recover_inputs import bind_members, checked_zip, recover, safe_name
@@ -60,6 +61,16 @@ class RecoveryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 with checked_zip(archive, profile, {}) as z:
                     pass
+
+    def test_failure_record_error_does_not_mask_content_rejection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive, profile = self.bundle(root, [("models/a.bin", b"xyz")])
+            with checked_zip(archive, profile, {}) as z:
+                bound = bind_members(z, profile, "test")
+            with patch("recover_inputs.create_json", side_effect=OSError("record unavailable")):
+                with self.assertRaisesRegex(ValueError, "member content mismatch"):
+                    recover(archive, profile, "test", bound, root / "output")
 
     def test_noncanonical_names_reject(self):
         for name in ("", "/a", "a/../b", "a//b", "C:/a", "a\\b"):

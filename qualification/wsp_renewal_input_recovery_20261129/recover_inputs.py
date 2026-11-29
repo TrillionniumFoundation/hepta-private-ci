@@ -141,13 +141,16 @@ def recover(archive, profile, spec_sha, bound, output):
             return result
     except BaseException as failure:
         if owned is not None:
-            current = output.stat(follow_symlinks=False)
-            if (current.st_dev, current.st_ino) == owned and stat.S_ISDIR(current.st_mode):
-                create_json(output / "RECOVERY_FAILURE.json",
-                    {"status": "FAILED_OWNED_ATTEMPT_PRESERVED", "error": repr(failure),
-                     "installed": receipt, "work": work,
-                     "wall_seconds": time.monotonic() - started,
-                     "cpu_seconds": time.process_time() - cpu})
+            try:
+                current = output.stat(follow_symlinks=False)
+                if (current.st_dev, current.st_ino) == owned and stat.S_ISDIR(current.st_mode):
+                    create_json(output / "RECOVERY_FAILURE.json",
+                        {"status": "FAILED_OWNED_ATTEMPT_PRESERVED", "error": repr(failure),
+                         "installed": receipt, "work": work,
+                         "wall_seconds": time.monotonic() - started,
+                         "cpu_seconds": time.process_time() - cpu})
+            except Exception:
+                pass  # Failure-record I/O must not replace the original recovery error.
         raise
 
 def main():
