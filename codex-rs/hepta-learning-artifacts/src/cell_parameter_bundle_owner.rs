@@ -148,7 +148,6 @@ impl CellParameterBundleOwnerV1 {
             .get(&receipt.operation_id)
             .ok_or(CellParameterBundleErrorV1::ReceiptMismatch)?;
         if stored.operation_id != receipt.operation_id
-            || stored.disposition != receipt.disposition
             || stored.sequence != receipt.sequence
             || stored.bundle_id != receipt.bundle_id
             || stored.bundle_digest != receipt.bundle_digest
@@ -172,6 +171,33 @@ impl CellParameterBundleOwnerV1 {
         target_bundle_id: &StableId,
         operation_id: StableId,
     ) -> Result<CellParameterBundleReceiptV1, CellParameterBundleErrorV1> {
+        // Reconcile the original operation before checking today's head. An
+        // acknowledgement can be lost after this rollback or after later work.
+        if let Some(receipt) = self.receipts.get(&operation_id) {
+            let stored = self
+                .by_id
+                .get(&receipt.bundle_id)
+                .and_then(|index| self.records.get(*index));
+            if receipt.predecessor_head_digest != expected_head_digest
+                || !stored.is_some_and(|bundle| {
+                    bundle.bundle_id == operation_id
+                        && bundle.identity.child_id == operation_id
+                        && bundle
+                            .rollback_target
+                            .as_ref()
+                            .map(|target| &target.bundle_id)
+                            == Some(target_bundle_id)
+                })
+            {
+                return Err(CellParameterBundleErrorV1::IdentityConflict(
+                    operation_id.to_string(),
+                ));
+            }
+            return Ok(CellParameterBundleReceiptV1 {
+                disposition: CellParameterBundleAppendDispositionV1::IdempotentReplay,
+                ..receipt.clone()
+            });
+        }
         if expected_head_digest != self.head_digest {
             return Err(CellParameterBundleErrorV1::CasConflict);
         }
@@ -234,6 +260,19 @@ impl CellParameterBundleOwnerV1 {
             if stored.bundle_digest != target.bundle_digest
                 || stored.identity.generation != target.generation
                 || stored.identity.lineage_digest != target.lineage_digest
+            {
+                return Err(CellParameterBundleErrorV1::RollbackConflict);
+            }
+            let mut restored_components = [stored.adapter.clone(), stored.head.clone()];
+            for component in &mut restored_components {
+                component.mode = CellComponentModeV1::Cloned;
+                component.source_artifact_digest = Some(component.artifact.content_digest);
+            }
+            if [&bundle.adapter, &bundle.head] != restored_components.each_ref()
+                || bundle.shared_base != stored.shared_base
+                || bundle.state_schema_digest != stored.state_schema_digest
+                || bundle.optimizer_lineage_digest != stored.optimizer_lineage_digest
+                || bundle.artifact_manifest != stored.artifact_manifest
             {
                 return Err(CellParameterBundleErrorV1::RollbackConflict);
             }
