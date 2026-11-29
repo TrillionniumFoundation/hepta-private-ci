@@ -15,6 +15,7 @@ Usage: build-codex-package-archive.sh \
   [--zsh-manifest <path>] \
   [--codex-command-runner-bin <path>] \
   [--codex-windows-sandbox-setup-bin <path>] \
+  [--codex-fs-helper-bin <path>] \
   [--target-suffixed-entrypoint]
 EOF
 }
@@ -29,6 +30,7 @@ bwrap_bin_provided="false"
 code_mode_host_bin_provided="false"
 command_runner_bin_provided="false"
 sandbox_setup_bin_provided="false"
+fs_helper_bin_provided="false"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -84,6 +86,11 @@ while [[ $# -gt 0 ]]; do
         "${2:?--codex-windows-sandbox-setup-bin requires a value}"
       )
       sandbox_setup_bin_provided="true"
+      shift 2
+      ;;
+    --codex-fs-helper-bin)
+      resource_args+=(--codex-fs-helper-bin "${2:?--codex-fs-helper-bin requires a value}")
+      fs_helper_bin_provided="true"
       shift 2
       ;;
     --target-suffixed-entrypoint)
@@ -151,11 +158,15 @@ case "$target" in
   *windows*)
     command_runner_bin="${entrypoint_dir%/}/codex-command-runner.exe"
     sandbox_setup_bin="${entrypoint_dir%/}/codex-windows-sandbox-setup.exe"
+    fs_helper_bin="${entrypoint_dir%/}/codex-fs-helper.exe"
     if [[ "$command_runner_bin_provided" == "false" && -f "$command_runner_bin" ]]; then
       resource_args+=(--codex-command-runner-bin "$command_runner_bin")
     fi
     if [[ "$sandbox_setup_bin_provided" == "false" && -f "$sandbox_setup_bin" ]]; then
       resource_args+=(--codex-windows-sandbox-setup-bin "$sandbox_setup_bin")
+    fi
+    if [[ "$fs_helper_bin_provided" == "false" && -f "$fs_helper_bin" ]]; then
+      resource_args+=(--codex-fs-helper-bin "$fs_helper_bin")
     fi
     ;;
 esac

@@ -206,6 +206,7 @@ def codex_rust_crate(
         integration_test_timeout = None,
         integration_test_use_workspace_launcher = False,
         test_data_extra = [],
+        test_data_windows_extra = [],
         test_shard_counts = {},
         test_tags = [],
         test_threads = 0,
@@ -258,6 +259,7 @@ def codex_rust_crate(
         integration_test_use_workspace_launcher: Use the native workspace launcher
             for unsharded integration tests that need the launcher's environment.
         test_data_extra: Extra runtime data for tests.
+        test_data_windows_extra: Extra runtime data for tests on Windows.
         test_shard_counts: Mapping from generated test target name to Bazel
             shard count. Matching tests use native Bazel sharding on the outer
             workspace-root launcher, not rules_rust's inner sharding wrapper.
@@ -311,6 +313,10 @@ def codex_rust_crate(
     manifest_path = manifest_relpath + "/Cargo.toml"
 
     binaries = DEP_DATA.get(native.package_name())["binaries"]
+    windows_test_data = select({
+        "@platforms//os:windows": test_data_windows_extra,
+        "//conditions:default": [],
+    }) if test_data_windows_extra else []
 
     lib_srcs = crate_srcs or native.glob(["src/**/*.rs"], exclude = binaries.values(), allow_empty = True)
 
@@ -388,7 +394,7 @@ def codex_rust_crate(
                 "--remap-path-prefix=codex-rs=",
             ],
             rustc_env = rustc_env,
-            data = test_data_extra,
+            data = test_data_extra + windows_test_data,
             tags = test_tags + ["manual"],
         )
 
@@ -457,7 +463,7 @@ def codex_rust_crate(
                 "--remap-path-prefix=codex-rs=",
             ],
             rustc_env = rustc_env,
-            data = test_data_extra,
+            data = test_data_extra + windows_test_data,
             tags = test_tags + ["manual"],
         )
 
@@ -493,7 +499,7 @@ def codex_rust_crate(
         data
         for data in test_data_extra
         if data not in cargo_env_runfiles
-    ]
+    ] + windows_test_data
     non_windows_sanitized_binaries = []
     non_windows_cargo_env = {}
     non_windows_cargo_env_runfiles = {}

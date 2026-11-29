@@ -76,6 +76,7 @@ $targets = @(
     'bazel-bin/codex-rs/app-server/codex-app-server.exe',
     'bazel-bin/codex-rs/app-server/app-server-all-test-bin.exe',
     'bazel-bin/codex-rs/core/core-all-test-bin.exe',
+    'bazel-bin/codex-rs/exec-server/codex-fs-helper.exe',
     'bazel-bin/codex-rs/exec-server/exec-server-file_system_windows-test.exe'
 )
 foreach ($target in $targets) {

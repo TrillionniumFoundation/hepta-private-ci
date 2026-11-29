@@ -51,13 +51,16 @@ struct SandboxCwd {
 #[derive(Clone, Debug)]
 pub(crate) struct FileSystemSandboxRunner {
     runtime_paths: ExecServerRuntimePaths,
+    helper_exe: AbsolutePathBuf,
     helper_env: HashMap<String, String>,
 }
 
 impl FileSystemSandboxRunner {
     pub(crate) fn new(runtime_paths: ExecServerRuntimePaths) -> Self {
+        let helper_exe = filesystem_helper_exe(&runtime_paths.codex_self_exe);
         Self {
             runtime_paths,
+            helper_exe,
             helper_env: helper_env(),
         }
     }
@@ -93,7 +96,7 @@ impl FileSystemSandboxRunner {
         let helper_read_roots = if sandbox.use_legacy_landlock {
             Vec::new()
         } else {
-            helper_read_roots(&self.runtime_paths)
+            helper_read_roots(&self.helper_exe, &self.runtime_paths)
         };
         add_helper_runtime_permissions(
             &mut file_system_policy,
@@ -117,7 +120,6 @@ impl FileSystemSandboxRunner {
         workspace_roots: &[AbsolutePathBuf],
         sandbox_context: &FileSystemSandboxContext,
     ) -> Result<SandboxExecRequest, JSONRPCErrorError> {
-        let helper = &self.runtime_paths.codex_self_exe;
         let sandbox_manager = SandboxManager::for_file_system_helpers();
         let sandbox = sandbox_manager.select_initial(
             permission_profile,
@@ -131,7 +133,7 @@ impl FileSystemSandboxRunner {
             ));
         }
         let command = SandboxCommand {
-            program: helper.as_path().as_os_str().to_owned(),
+            program: self.helper_exe.as_path().as_os_str().to_owned(),
             args: vec![CODEX_FS_HELPER_ARG1.to_string()],
             cwd: cwd.uri.clone(),
             env: self.helper_env.clone(),
@@ -141,6 +143,7 @@ impl FileSystemSandboxRunner {
         sandbox_manager
             .transform_for_direct_spawn(SandboxDirectSpawnTransformRequest {
                 workspace_roots,
+                windows_wrapper_exe: Some(&self.runtime_paths.codex_self_exe),
                 windows_sandbox_proxy_settings_mode:
                     codex_sandboxing::WindowsSandboxProxySettingsMode::Preserve,
                 transform: SandboxTransformRequest {
@@ -195,8 +198,21 @@ fn native_workspace_root(root: &PathUri) -> Result<AbsolutePathBuf, JSONRPCError
     })
 }
 
-fn helper_read_roots(runtime_paths: &ExecServerRuntimePaths) -> Vec<AbsolutePathBuf> {
-    let mut roots = vec![runtime_paths.codex_self_exe.clone()];
+fn filesystem_helper_exe(codex_exe: &AbsolutePathBuf) -> AbsolutePathBuf {
+    #[cfg(target_os = "windows")]
+    if let Some(path) = codex_sandboxing::find_filesystem_helper(codex_exe.as_path())
+        && let Ok(path) = AbsolutePathBuf::from_absolute_path(&path)
+    {
+        return path;
+    }
+    codex_exe.clone()
+}
+
+fn helper_read_roots(
+    helper_exe: &AbsolutePathBuf,
+    runtime_paths: &ExecServerRuntimePaths,
+) -> Vec<AbsolutePathBuf> {
+    let mut roots = vec![helper_exe.clone()];
     if let Some(path) = &runtime_paths.codex_linux_sandbox_exe
         && !roots.contains(path)
     {
@@ -464,7 +480,7 @@ mod tests {
 
         add_helper_runtime_permissions(
             &mut policy,
-            &helper_read_roots(&runtime_paths),
+            &helper_read_roots(&runtime_paths.codex_self_exe, &runtime_paths),
             cwd.as_path(),
         );
 
@@ -697,7 +713,7 @@ mod tests {
 
         add_helper_runtime_permissions(
             &mut policy,
-            &helper_read_roots(&runtime_paths),
+            &helper_read_roots(&runtime_paths.codex_self_exe, &runtime_paths),
             cwd.as_path(),
         );
 
@@ -728,7 +744,7 @@ mod tests {
 
         add_helper_runtime_permissions(
             &mut policy,
-            &helper_read_roots(&runtime_paths),
+            &helper_read_roots(&runtime_paths.codex_self_exe, &runtime_paths),
             cwd.as_path(),
         );
 
