@@ -134,7 +134,11 @@ pub(crate) fn deadline(
     }
     // Validate the entire wire word before narrowing; a malformed native
     // result must never be treated as an ordinary date overflow.
-    assert_eq!(arithmetic[4] >> u32::BITS, 0, "native deadline fraction fits u32");
+    assert_eq!(
+        arithmetic[4] >> u32::BITS,
+        0,
+        "native deadline fraction fits u32"
+    );
     Ok(Some((arithmetic[3] as i64, arithmetic[4] as u32)))
 }
 
