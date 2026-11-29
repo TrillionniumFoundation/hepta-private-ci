@@ -103,6 +103,7 @@ def supervise(argv, directory, provenance, environment=None, run_wall=540, clean
     stdout = stderr = None
     reaped, orphan_receipts = False, []
     ready, timed_out, error, cleanup_error = None, False, None, None
+    close_errors = []
     status = None
     group_confirmed, cleanup_certain = False, False
     leader_usage = None
@@ -158,7 +159,8 @@ def supervise(argv, directory, provenance, environment=None, run_wall=540, clean
         for fd in (read_fd, write_fd):
             if fd is not None:
                 try: os.close(fd)
-                except OSError: pass
+                except OSError:
+                    close_errors.append(traceback.format_exc())
         # No group signal is issued after the leader is reaped.
         if pid is not None:
             deadline = min(start + 590, time.monotonic() + cleanup_wall)
@@ -209,13 +211,16 @@ def supervise(argv, directory, provenance, environment=None, run_wall=540, clean
         else:
             cleanup_certain = True
         if pidfd is not None:
-            os.close(pidfd)
+            try:
+                os.close(pidfd)
+            except BaseException:
+                close_errors.append(traceback.format_exc())
         for stream in (stdout, stderr):
             if stream is not None:
                 try:
                     stream.flush(); os.fsync(stream.fileno()); stream.close()
                 except BaseException:
-                    error = (error or "") + traceback.format_exc()
+                    close_errors.append(traceback.format_exc())
     current = directory.stat()
     if [current.st_dev, current.st_ino] != owned:
         raise RuntimeError("owned launcher directory identity changed")
@@ -224,20 +229,23 @@ def supervise(argv, directory, provenance, environment=None, run_wall=540, clean
     waited = sum(r["user_cpu"] + r["system_cpu"] for r in orphan_receipts)
     if leader_usage:
         waited += leader_usage["user_cpu"] + leader_usage["system_cpu"]
+    group_terminated = cleanup_certain and reaped
+    cleanup_certain = cleanup_certain and not close_errors
     science_wall = None if terminal_observed_wall is None else terminal_observed_wall - fork_wall
     normal = (reaped and cleanup_certain and decoded["child_exit_code"] == 0 and error is None
-        and not timed_out and not orphan_receipts and waited <= 480
+        and not timed_out and not orphan_receipts and not close_errors and waited <= 480
         and science_wall is not None and science_wall <= 540)
     terminal = "SUCCEEDED" if normal else ("UNKNOWN_CLEANUP" if not cleanup_certain else
         ("TIMED_OUT" if timed_out else "FAILED"))
     result = dict(schema="hepta-fixed-b-owned-process-result-v1", terminal=terminal,
         scientific_cpu_seconds=waited, scientific_wall_seconds=science_wall,
         launch_sha256=launch_pin["sha256"], **decoded, child_reaped=reaped,
-        cleanup_certain=cleanup_certain, process_group_terminated=cleanup_certain and reaped,
+        cleanup_certain=cleanup_certain, process_group_terminated=group_terminated,
         group_confirmed=group_confirmed, pid=pid, leader_usage=leader_usage,
         orphan_receipts=orphan_receipts, waited_cpu_seconds=waited,
         outer_self_cpu_cumulative=self_usage.ru_utime + self_usage.ru_stime,
         wall_seconds_before_receipt=time.monotonic() - start, error=error, cleanup_error=cleanup_error,
+        close_errors=close_errors,
         scope="Cooperative authenticated descendants retain the group; kernel/hardware hangs and hostile escapes are not certified")
     write(directory / "PROCESS_RESULT.json", result)
     return launch, result

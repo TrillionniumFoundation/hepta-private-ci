@@ -13,10 +13,10 @@
     "address_space_bytes": 2147483648
   },
   "source_sha256": {
-    "owned_process": "1d7c18fd25bd8c5fa68e5c5567475f0084959b4c476128768d22bb45158f0372",
-    "tests": "5ae849e205df4755767e113bedba09a3f683e1ad536245d3f3a970954748f2e9"
+    "owned_process": "11f71010b679826cf41a4277d18a006feb07d4db7d67c543a7aaa16f6a132e6e",
+    "tests": "21744da1c2b29b7cadcf2db278e13f2cb61c6fdf33f7585f21e65e722e80bcac"
   },
-  "controls": 8,
+  "controls": 9,
   "actual_models": 0,
   "actual_graphs": 0,
   "actual_gradients": 0,
@@ -24,5 +24,6 @@
   "failure": "No retry. A successful leader leaving an orphan is FAILED after cleanup. Unknown cleanup never yields success or continuation.",
   "budget_scope": "480 CPU is cumulative scientific self plus waited descendants, checked by the scientific driver; per-process hard CPU limits do not independently enforce an aggregate cgroup budget. This owner enforces its run wall deadline and drains children before the outer 600-second envelope. Kernel-uninterruptible I/O or owner crash is UNKNOWN, not a proof of cleanup.",
   "candidate_scope": "No new candidate, parent, source change, world, entropy or optimization by this component.",
-  "cost_gate": "SUCCEEDED additionally requires actual waited science CPU<=480 and fork-before to pidfd-terminal observation wall<=540; cold startup/teardown and orphan work are included. Outer own CPU/cleanup are separately reported."
+  "cost_gate": "SUCCEEDED additionally requires actual waited science CPU<=480 and fork-before to pidfd-terminal observation wall<=540; cold startup/teardown and orphan work are included. Outer own CPU/cleanup are separately reported.",
+  "close_acknowledgement": "Pipe, pidfd and log close/flush acknowledgement errors are retained and forbid success; disk failure may still prevent a durable record."
 }

@@ -84,6 +84,26 @@ class OwnedProcessTests(unittest.TestCase):
         self.assertTrue(result["child_reaped"] and result["cleanup_certain"])
         self.assertIn("injected first pidfd failure", result["error"])
 
+    def test_pidfd_close_ack_failure_retains_actual_cost_and_rejects_success(self):
+        actual_open, actual_close = os.pidfd_open, os.close
+        opened, injected = [], []
+        def traced_open(pid):
+            fd = actual_open(pid); opened.append(fd); return fd
+        def close_ack(fd):
+            actual_close(fd)
+            if opened and fd == opened[-1] and not injected:
+                injected.append(fd)
+                raise OSError("injected close acknowledgement failure")
+        with patch.object(owner.os, "pidfd_open", side_effect=traced_open), \
+                patch.object(owner.os, "close", side_effect=close_ack):
+            _, _, result = self.exercise("pass")
+        self.assertTrue(injected)
+        self.assertEqual(result["terminal"], "UNKNOWN_CLEANUP")
+        self.assertTrue(result["child_reaped"] and result["process_group_terminated"])
+        self.assertFalse(result["cleanup_certain"])
+        self.assertGreater(result["scientific_cpu_seconds"], 0)
+        self.assertIn("close acknowledgement", result["close_errors"][0])
+
     def test_exec_failure_still_reaps_child(self):
         with tempfile.TemporaryDirectory() as temp:
             _, result = owner.supervise(["/nonexistent-fixed-control"], Path(temp) / "attempt",
