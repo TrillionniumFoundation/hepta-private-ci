@@ -1,0 +1,134 @@
+{
+  "environment": {
+    "torch": "2.6.0+cpu",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "python": "3.12.16",
+    "dtype": "FP64 except explicit FP32 mass check",
+    "threads": 1
+  },
+  "source": {
+    "reference_network_and_pricing_git_blobs": [
+      "c665014b834c968bdfad53c93b301998ac78615f",
+      "c407196927e11ff15553b10728513c19506ff678"
+    ],
+    "test_sha256": "e635bc0db6e1ecb72b1106f0f307d91567d0b0d6a528608d5a16c4118d076829",
+    "cell_sha256": "5acfeb8f89a79f9ce5e6cf75d3144c0c6e9d77db02ff3a51726d50fdc2ee9497"
+  },
+  "frozen_transport": [
+    {
+      "drift": -0.1,
+      "substeps": 1,
+      "hit": 0.33280056743250985,
+      "drift_grad": -1.38163888244573,
+      "mass_error": 8.215650382226158e-15,
+      "scipy_hit": 0.3328005674325118,
+      "scipy_fd": -1.3816388824430812
+    },
+    {
+      "drift": -0.1,
+      "substeps": 64,
+      "hit": 0.33280056743251163,
+      "drift_grad": -1.3816388824457242,
+      "mass_error": 6.217248937900877e-15,
+      "scipy_hit": 0.3328005674325118,
+      "scipy_fd": -1.3816388824430812
+    },
+    {
+      "drift": -0.1,
+      "substeps": 1024,
+      "hit": 0.3328005674325172,
+      "drift_grad": -1.3816388824367276,
+      "mass_error": 2.3092638912203256e-14,
+      "scipy_hit": 0.3328005674325118,
+      "scipy_fd": -1.3816388824430812
+    },
+    {
+      "drift": 0.0,
+      "substeps": 1,
+      "hit": 0.20807046080569006,
+      "drift_grad": -1.0912452557821752,
+      "mass_error": 1.5543122344752192e-15,
+      "scipy_hit": 0.20807046080569014,
+      "scipy_fd": -1.0912452557747716
+    },
+    {
+      "drift": 0.0,
+      "substeps": 64,
+      "hit": 0.20807046080569097,
+      "drift_grad": -1.0912452557821806,
+      "mass_error": 8.43769498715119e-15,
+      "scipy_hit": 0.20807046080569014,
+      "scipy_fd": -1.0912452557747716
+    },
+    {
+      "drift": 0.0,
+      "substeps": 1024,
+      "hit": 0.20807046080569308,
+      "drift_grad": -1.0912452557762293,
+      "mass_error": 4.374278717023117e-14,
+      "scipy_hit": 0.20807046080569014,
+      "scipy_fd": -1.0912452557747716
+    },
+    {
+      "drift": 0.1,
+      "substeps": 1,
+      "hit": 0.11669418329464232,
+      "drift_grad": -0.7363121814751774,
+      "mass_error": 7.993605777301127e-15,
+      "scipy_hit": 0.11669418329464279,
+      "scipy_fd": -0.7363121814698188
+    },
+    {
+      "drift": 0.1,
+      "substeps": 64,
+      "hit": 0.1166941832946427,
+      "drift_grad": -0.7363121814751743,
+      "mass_error": 8.43769498715119e-15,
+      "scipy_hit": 0.11669418329464279,
+      "scipy_fd": -0.7363121814698188
+    },
+    {
+      "drift": 0.1,
+      "substeps": 1024,
+      "hit": 0.11669418329464437,
+      "drift_grad": -0.7363121814717632,
+      "mass_error": 3.241851231905457e-14,
+      "scipy_hit": 0.11669418329464279,
+      "scipy_fd": -0.7363121814698188
+    }
+  ],
+  "synthetic_adam": {
+    "original": {
+      "train_initial": 0.6642733113607855,
+      "train_final": 0.022458462588744284,
+      "held_initial": 0.6624533640895759,
+      "held_final": 0.022801407310684765,
+      "held_accuracy_initial": 0.5,
+      "held_accuracy_final": 1.0,
+      "actual_updates": 24,
+      "first_layer_weight_displacement": 1.1775343225077288,
+      "update_loop_seconds": 0.3669196529999681
+    },
+    "finite_volume": {
+      "train_initial": 0.6482864157797332,
+      "train_final": 0.02770408121622619,
+      "held_initial": 0.6468605540088816,
+      "held_final": 0.028005514252650444,
+      "held_accuracy_initial": 0.5,
+      "held_accuracy_final": 1.0,
+      "actual_updates": 24,
+      "first_layer_weight_displacement": 1.1575696626629568,
+      "update_loop_seconds": 0.5049097360000019
+    }
+  },
+  "two_layers": {
+    "mass_error_fp64": 4.218847493575595e-15,
+    "mass_error_fp32": 1.1920928955078125e-07,
+    "first_frame_autograd": 0.017470122060463205,
+    "first_frame_central_difference": 0.017470122056217896,
+    "hidden_price_gain_grad_norm": 1.262659788970219e-05,
+    "wire_cut_max_difference": 0.0,
+    "chunk_bitwise_match": true
+  }
+}

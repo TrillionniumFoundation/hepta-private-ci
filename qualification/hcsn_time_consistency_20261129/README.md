@@ -35,7 +35,7 @@ $$
 
 This is a real-arithmetic result. Floating-point underflow occurs even later in the recorded sequence. The proof assumes bounded relative drift. A finite boundary jump divided by u has unbounded relative speed as u vanishes and falls outside this proof.
 
-At zero drift and twelve atoms the measured results are:
+At zero drift and twelve atoms the fixed-horizon results are below.
 
 | Substeps | Cumulative first-hit probability | Derivative with respect to physical drift |
 | ---: | ---: | ---: |
@@ -108,8 +108,17 @@ The observable Jacobian includes physical drift, reset distance, and physical re
 
 ```sh
 python renewal_control.py --output renewal_replay.json
-cmp renewal_results.json renewal_replay.json
+python - <<'PYCOMPARE'
+import json
+import numpy as np
+a, b = (json.load(open(p)) for p in ("renewal_results.json", "renewal_replay.json"))
+for x, y in zip(a["rows"], b["rows"], strict=True):
+    assert (x["drift"], x["atoms"]) == (y["drift"], y["atoms"])
+    np.testing.assert_allclose(x["finite_volume"], y["finite_volume"], rtol=1e-11, atol=1e-12)
+PYCOMPARE
 ```
+
+Two independent processes returned byte-identical first-hit and slope-reversal JSON. In the sparse renewal run, three 96-cell rows varied in their last digits, with a maximum absolute difference of 5.58×10⁻¹⁴ across every recorded value and derivative. The remaining nine rows, the continuum values, and both finite-difference checks matched exactly. The numerical replay check above accounts for that variation.
 
 ## Two-layer research implementation
 
@@ -125,3 +134,35 @@ PYTHONPATH=/path/to/original/qualification/hcsn-reference:. \
 ```
 
 The original reference uses principal-dependent financial values as signed drift gains. Updating those gains and changing recurrent inputs at artificial substeps defines a different dynamics. Partition invariance here is a property of transport at held controls; the full network retains its native input and update cadence. The synthetic supervised exercise checks gradient flow and executable updates. Measuring equal-quality time, comparison to competitive multimodal systems, and training at model scale require a different experiment.
+
+## Banded first-order action and timing
+
+The dense PyTorch prototype evaluates a matrix exponential. The separate CPU experiment exploits the tridiagonal generator to apply its transition and a physical-drift derivative to a given starting mass. Earlier HCSN work developed [a uniformization primitive](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/6317) and [batched uniformization training](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7067). This test uses the non-midpoint grid of the PyTorch prototype, a conservative tail rule, explicit sensitivity bounds, and both dense and sparse SciPy controls.
+
+Choose ω larger than the largest exit rate, let P=I+G/ω, and take N Poisson with mean λ=ωt. Then exp(tG)=E[Pᴺ]. The implementation evaluates the expectation of P raised to min(N,K), accumulating the tail on the last retained power; mathematically this is a convex combination of Markov matrices. Each update needs adjacent nodes only. The bound for the state error in the induced row norm is 2 Pr(N>K). For a fixed ω and K, the derivative error has the bound
+
+$$
+\frac{\|\partial_\mu G\|_\infty}{\omega}
+\big[\lambda\Pr(N\ge K)+K\Pr(N>K)\big].
+$$
+
+This follows by bounding the n product-rule terms in the derivative of Pⁿ and the K terms from the replacement Pᴷ. The code computes the cutoff at the evaluation point and differentiates at fixed numerical ω and K. The exact semigroup has the same derivative for any locally admissible, fixed ω. The bounds concern the mathematical truncation; recorded discrepancies include FP64 rounding. For stiff fine grids the degree rises with ωt. The use of log Poisson weights avoids forming the tiny probability of zero jumps as the prefix of every subsequent weight.
+
+One run compiled and loaded the C loop in 0.169 s. Each reported median covers five single-thread post-warmup invocations in seeded, interleaved order. All three arms rebuild rates and compute the full output row and its physical drift derivative. The sparse comparison uses SciPy expm_multiply on the augmented state. The dense comparison uses SciPy expm_frechet to build both full matrices and applies them to the row. This last comparator intentionally performs extra work that can be reused across multiple initial states at identical drift. The table reflects one starting state/one drift/one derivative.
+
+| Atoms | Interval | Poisson terms | Banded C action | Dense Fréchet | Sparse augmented action |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 12 | 1/64 | 12 | 0.510 ms | 0.506 ms | 2.969 ms |
+| 48 | 1/4 | 69 | 0.569 ms | 0.968 ms | 4.325 ms |
+| 96 | 1/4 | 144 | 0.618 ms | 3.388 ms | 14.060 ms |
+| 192 | 1/4 | 427 | 1.100 ms | 25.772 ms | 36.475 ms |
+| 384 | 1/4 | 1,436 | 5.096 ms | 484.159 ms | 140.643 ms |
+
+Ten configurations, including the shorter interval at all five sizes, are in the raw JSON. Against the dense reference the maximum FP64 row L1 discrepancy was 5.78×10⁻¹³ in the state and 1.03×10⁻¹² in its drift derivative. Absolute run times depend on the host and compiler. This experiment measured an individual CPU action and one sensitivity; it did not time end-to-end training or backward propagation through every network parameter.
+
+A further test applies the transposed tridiagonal powers to a signed downstream cotangent. It computes derivatives with respect to initial masses and two drift parameters through a two-segment recurrence, with the second drift feeding back on first-segment absorbed mass. Four grid sizes (12, 48, 96 and 192) yielded a maximum transpose-duality residual of 2.35×10⁻¹⁷ and maximum mixed state/parameter derivative error of 9.89×10⁻¹¹ against independent directional finite differences.
+
+```sh
+python uniformization_control.py --output uniform_replay.json
+python uniform_adjoint.py --output adjoint_replay.json
+```
