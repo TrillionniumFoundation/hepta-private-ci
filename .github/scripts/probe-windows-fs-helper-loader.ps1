@@ -56,19 +56,55 @@ try {
     $null = $stderr.GetAwaiter().GetResult()
 
     if (Test-Path -LiteralPath $log -PathType Leaf) {
-        $loaderErrors = @(
-            Select-String -LiteralPath $log -Pattern 'Ldr.*(?:ERROR|failed)|DLL_PROCESS_ATTACH.*(?:false|failed)|\b(?:0xc0000142|STATUS_DLL_INIT_FAILED)\b' |
-                Select-Object -Last 80
-        )
-        $modules = @(
-            foreach ($record in $loaderErrors) {
-                foreach ($match in [regex]::Matches($record.Line, '(?i)\b[a-z0-9_.-]+\.dll\b')) {
-                    $match.Value.ToLowerInvariant()
-                }
+        $initializing = @{}
+        $events = [System.Collections.Generic.Queue[string]]::new()
+        $relevantCount = 0
+        foreach ($line in [IO.File]::ReadLines($log)) {
+            $thread = 'unidentified'
+            if ($line -match '(?i)^\s*([0-9a-f]+:[0-9a-f]+)\s+@') {
+                $thread = $Matches[1]
             }
-        )
-        $modules = ($modules | Sort-Object -Unique | Select-Object -First 30) -join ','
-        Write-Output "Windows filesystem helper loader errors=$($loaderErrors.Count) error-modules=$modules"
+            $operation = 'exit-status'
+            if ($line -match '(?i)\b(Ldr[a-z0-9_]{1,64})\s+-') {
+                $operation = $Matches[1]
+            }
+            $isInitLine = $operation -match 'CallInitRoutine|RunInitializeRoutines' -and
+                $line -match '(?i)\b(?:calling|initializing|init routine)\b'
+            $kind = if ($line -match '(?i)\b(?:0xc0000142|STATUS_DLL_INIT_FAILED)\b') {
+                'init-status'
+            } elseif ($line -match '(?i)(?:DLL_PROCESS_ATTACH|\binit(?:ialization)? routine\b).*(?:returned\s+(?:false|0)|failed|error)') {
+                'init-routine-failure'
+            } elseif ($operation -match 'CallInitRoutine|RunInitializeRoutines|InitializeProcess' -and
+                $line -match '(?i)\b(?:error|failed)\b') {
+                'loader-initialization-error'
+            }
+            if (-not $kind -and -not $isInitLine) {
+                continue
+            }
+            $modules = @(
+                [regex]::Matches($line, '(?i)\b[a-z0-9_.-]+\.dll\b') |
+                    ForEach-Object { $_.Value.ToLowerInvariant() } |
+                    Sort-Object -Unique | Select-Object -First 4
+            ) -join ','
+            if (-not $kind) {
+                if ($modules) {
+                    $initializing[$thread] = $modules
+                }
+                continue
+            }
+            $status = if ($line -match '(?i)\b0x(c[0-9a-f]{7})\b') { $Matches[1] } else { '-' }
+            $recent = $initializing[$thread]
+            $relevantCount++
+            # Do not emit log lines, paths, command lines, addresses or data.
+            $events.Enqueue("event=$kind operation=$operation status=$status error-modules=$modules preceding-init-modules=$recent")
+            if ($events.Count -gt 30) {
+                $null = $events.Dequeue()
+            }
+        }
+        Write-Output "Windows filesystem helper loader terminal events=$relevantCount"
+        foreach ($event in $events) {
+            Write-Output "Windows filesystem helper loader $event"
+        }
     } else {
         Write-Output 'Windows filesystem helper debugger did not create a loader log.'
     }
