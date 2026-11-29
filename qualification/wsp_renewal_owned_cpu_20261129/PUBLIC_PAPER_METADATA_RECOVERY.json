@@ -1,0 +1,63 @@
+{
+  "schema": "hepta-public-research-metadata-recovery-v1",
+  "record_id": 24377675,
+  "url": "https://zenodo.org/api/records/24377675",
+  "scope": "One official public metadata GET only; no model file download or scientific replacement job.",
+  "source": {
+    "bytes": 3885,
+    "sha256": "132ef014fda457d889a3dc9ffefb57643026ae4bc1ae0b846da890156b915d2b"
+  },
+  "request": {
+    "bytes": 4370,
+    "sha256": "3155888ce4bceaa7b1f57f76eed94debf601096ea527b006d7932a3c98a7fa0f"
+  },
+  "launch_confirmed": true,
+  "terminal_status": "UNKNOWN",
+  "metadata_response": null,
+  "observed_http_requests": null,
+  "max_requested_http_requests": 1,
+  "redirects_requested": false,
+  "max_body_bytes": 1048576,
+  "max_post_import_wall_seconds": 30,
+  "scientific_model_calls_requested": 0,
+  "repeat_http_request_submitted": false,
+  "subsequent_reads": [
+    {
+      "operation": "original PTY read",
+      "result": "SSH connection closed"
+    },
+    {
+      "operation": "exact owned RESULT metadata read",
+      "result": "No eligible reachable endpoint",
+      "redacted_endpoint_errors": [
+        "configured USB4 SSH challenge timeout",
+        "configured WiFi local source address unavailable",
+        "configured Tailscale SSH challenge timeout"
+      ]
+    }
+  ],
+  "cause_attribution": "This current transport failure is not a policy refusal and does not identify the cause or execution state of the earlier fixed-B scientific request.",
+  "raw_receipt_fingerprints": [
+    {
+      "label": "start_result",
+      "bytes": 539,
+      "sha256": "45d3830c657a0698675f3edffe738acb341ec4beacf6db31ba28ecb3cc0f99c3"
+    },
+    {
+      "label": "read0",
+      "bytes": 207,
+      "sha256": "4e7778e6cf3c3f05f6465dfd21abdc5a58a2f7a6382382e370218be3ba314561"
+    },
+    {
+      "label": "result_info0",
+      "bytes": 1411,
+      "sha256": "ba64e50fdd068e75452f2a650128f65233542ce3f11dc70982123fa5b19ceaf7"
+    }
+  ],
+  "cost": {
+    "cpu_seconds": null,
+    "wall_seconds": null,
+    "scope": "Launch confirmed; the program's own saved cost receipt has not been recovered."
+  },
+  "private_data_handling": "Original session, boot, PID, account directories and network endpoint addresses are omitted."
+}
