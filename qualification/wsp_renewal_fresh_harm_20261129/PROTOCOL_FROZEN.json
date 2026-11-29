@@ -1,0 +1,56 @@
+{
+ "schema": "hepta-two-fixed-confirmation-harms-posthoc-protocol-v1",
+ "status_at_creation": "ORIGINAL_CONFIRMATION_COMPLETE; NO_DIAGNOSTIC_MODEL_CALL_YET",
+ "source_sha256": "274f09038c2d4a3e7a2a51ed747e92b3eb028e8a184f8edaa10f2c377c6601ad",
+ "fresh_source_commit": "ed5fda632b18c1e3fef61660a5b68ac344395ab1",
+ "fresh_protocol_sha256": "40c74f06c7e226cc837200a6ef766b583adf316a9db42873afa136e74ebb37e1",
+ "result_sha256": "b59aacd317d75d33da0fa35a38a40412671d881a848b5805b81f6079efb38b92",
+ "world_results_sha256": "19188170f826726b0cb8ffc77ba84f4dacbd91b08570e797f0124345b1f25c8b",
+ "build_seal_sha256": "1a426b1653ed456823dbdee9cd33969bf154393ecabc8650d5a354fb6fd2a232",
+ "cohort_sha256": "d6058311adbf80f61187a81dac42085b79fe2350bec0554bfdcc9e956b8430b3",
+ "head_archive_sha256": "f83c4f24d044425fa55b9ddec33b8aede7029bb7c85b6ea04cd0ed3b593f89d5",
+ "cases": [
+  {
+   "fit": 11,
+   "domain": "iid",
+   "observed_delta": -0.06304223802716452,
+   "score_arms": [
+    "KEEP",
+    "Q147_ACTIVE_SET",
+    "Q147_STRICT_V2"
+   ]
+  },
+  {
+   "fit": 23,
+   "domain": "ood",
+   "observed_delta": -0.12486109037482326,
+   "score_arms": [
+    "KEEP",
+    "Q147_ACTIVE_SET"
+   ]
+  }
+ ],
+ "selection": "Exactly the previously reported unique active-arm negative world within each named fit/domain; read original manifest, assert uniqueness and exact stored delta. No outcome-driven extension/replacement.",
+ "maximum_head_calls": 5,
+ "maximum_head_rows": 5,
+ "cpu_seconds": 20,
+ "outer_cpu_soft_seconds": 25,
+ "outer_cpu_hard_seconds": 30,
+ "outer_wall_seconds": 90,
+ "address_space_bytes": 805306368,
+ "single_thread_env": [
+  "OPENBLAS_NUM_THREADS",
+  "OMP_NUM_THREADS",
+  "MKL_NUM_THREADS",
+  "NUMEXPR_NUM_THREADS"
+ ],
+ "exact_work": "Per case: one graph validation, old/new reverse DP each with reward/expense/net-value channels, old/new exact occupancy, one full selected-advantage/PDI pass. Non-unit stored dyadic edge probabilities preserved. All PDI/net reward/fee identities checked against original certificate.",
+ "head_scope": "Only first topological old-positive-occupancy changed-action node; one row of original cached H per named sealed head. Full six scores retained privately, actual lowest-index argmax must match saved action. No encoder/whole-world rescore.",
+ "interpretation": "Post-hoc explanation of observed losses. Does not repair/reselect weights, alter confirmation, or provide new statistical confidence.",
+ "new_candidates": 0,
+ "new_entropy": 0,
+ "new_worlds": 0,
+ "hidden_forwards": 0,
+ "gradients": 0,
+ "production_promotions": 0
+}
