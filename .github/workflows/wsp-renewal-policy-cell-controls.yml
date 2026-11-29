@@ -23,7 +23,7 @@ jobs:
           python-version: "3.11"
       - name: Install fixed numerical dependency for synthetic data controls
         run: python -m pip install --disable-pip-version-check numpy==2.3.5
-      - name: Authenticate sources and run sixty-two synthetic and owned-process controls
+      - name: Authenticate sources and run seventy synthetic and owned-process controls
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
@@ -107,6 +107,8 @@ jobs:
               assert hashlib.sha256(raw).hexdigest()==spec["sha256"]
               if spec["path"].endswith(".py"):ast.parse(raw,filename=spec["path"])
           assert hashlib.sha256((root/"test_run_cell.py").read_bytes()).hexdigest()==driver["test_source_sha256"]
+          for filename,key in (("test_cell_profile.py","profile_control_sha256"),("test_cell_owned_prior.py","owned_prior_control_sha256")):
+              assert hashlib.sha256((root/filename).read_bytes()).hexdigest()==driver[key]
           for spec in driver["research_dependencies"].values():
               assert hashlib.sha256((root.parent/spec["path"]).read_bytes()).hexdigest()==spec["sha256"]
           helpers=Path(os.environ["CELL_HELPERS"]);helpers.mkdir()

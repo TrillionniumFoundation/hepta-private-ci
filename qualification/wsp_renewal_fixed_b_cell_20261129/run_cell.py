@@ -1,4 +1,4 @@
-"""Same-process official-job entry; real execution requires the final transport seal."""
+"""Same-process owned-CPU entry; real execution requires the final profile seal."""
 import hashlib
 import importlib
 import importlib.util
@@ -37,12 +37,13 @@ def write(path, value):
 def main(config, origin, protocol_sha256):
     """Bootstrap records origin BEFORE download and calls this in the SAME process.
 
-    The unique executor authenticates the actual official launcher and retrieves
-    prior job evidence via its original status/collect identity before job2.
+    The unique executor authenticates the original owned h launch/terminal and
+    retrieves complete prior artifacts under that same identity before job2.
     """
     protocol_raw = raw_pin(ROOT/"DRIVER_PROTOCOL.json", protocol_sha256)
     protocol = json.loads(protocol_raw)
-    if protocol["status"] != "FROZEN_FOR_ONE_STUDY" or protocol["transport"] is None:
+    if (protocol["status"] != "FROZEN_FOR_ONE_STUDY" or protocol["transport"] is None
+            or protocol.get("execution_profile") is None):
         raise ValueError("driver/transport not frozen; no real execution")
     # Authenticate all local code before importing even the authority helper.
     for spec in protocol["local_sources"].values():
@@ -117,6 +118,8 @@ def main(config, origin, protocol_sha256):
         capsule, mode_check = authority.numeric_profile(modules,Path(config["data"])/"numeric/mxcsr.so",
             protocol["mxcsr_sha256"])
         capsules["before_preflight"] = capsule
+        sources["execution_profile"] = modules["cell_profile"].verify(protocol["execution_profile"],
+            Path(config["profile_receipt"]),capsule,authority.same_runtime)
         budget()
         sources["transport_objects"] = authority.verify_input_objects(
             Path(config["objects"]), protocol["transport"])
@@ -146,9 +149,15 @@ def main(config, origin, protocol_sha256):
             previous = dict(receipt_bytes=read_prior("receipt"),
                 receipt_sha256=prior["receipt"]["sha256"],ledger_bytes=read_prior("ledger"),
                 ledger_sha256=prior["ledger"]["sha256"])
-            launch = admission.checked_json(read_prior("launch"),prior["launch"]["sha256"])
-            prior_binding = modules["cell_prior"].bind_prior(read_prior("status"),
-                prior["status"]["sha256"],read_prior("archive"),launch,previous)
+            profile=protocol["execution_profile"]
+            expected=dict(request_sha256=prior["original_request_sha256"],
+                study_protocol_sha256=protocol_sha256,profile_sha256=profile["profile_sha256"],
+                launcher_source_sha256=profile["launcher_source_sha256"],
+                entry_source_sha256=protocol["local_sources"]["_entry"]["sha256"],
+                boot_id_sha256=sources["execution_profile"]["boot_id_sha256"],limits=profile["limits"])
+            prior_binding = modules["cell_owned_prior"].bind_owned(read_prior("launch"),
+                prior["launch"]["sha256"],read_prior("status"),prior["status"]["sha256"],
+                read_prior("archive"),read_prior("summary"),expected,previous)
         eligible = admission.initial_or_continued(job_index,study,previous)
         loaded = {}
         for fit in fits:
@@ -234,20 +243,33 @@ def main(config, origin, protocol_sha256):
         work=work,parents=parents,numeric_capsules=capsules,sources=sources,
         original_work_parent_process=dict(modules["value_graph"].WORK) if "value_graph" in modules else None,
         previous_launcher_binding=prior_binding,error=error,cost_before_final_packaging=costs(),
-        hidden_forwards=0,neural_gradients=0,new_worlds=0,production_promotions=0)
+        expected_hidden_forwards=0,
+        hidden_forward_observation=modules["cell_profile"].work_observation(
+            dict(modules["value_graph"].WORK),parents,ledger,completion)
+            if "cell_profile" in modules and "value_graph" in modules else
+            dict(expected_hidden_forwards=0,recorded_hidden_forward_calls=None,
+                 exact_complete_job_count_claimed=False,reason="SOURCE_CLOSURE_NOT_ESTABLISHED"),
+        neural_gradients=0,new_worlds=0,production_promotions=0)
     receipt_pin = write(output/"JOB_RECEIPT.json",receipt)
     return dict(output=str(output),output_identity=list(owned),completion=completion,receipt=receipt_pin,
         ledger=ledger_pin,study_identity=study,job_index=job_index,
-        whole_job_origin=origin,packaging_and_official_terminal_still_required=True)
+        whole_job_origin=origin,packaging_and_owned_terminal_still_required=True,
+        _verified_archive=modules.get("cell_archive"),_verified_cpu_total=authority.process_cpu)
 
 
 def execute(config, origin, protocol_sha256):
     result=main(config,origin,protocol_sha256)
-    # This module was authenticated as part of the complete source closure.
-    archive=importlib.import_module("cell_archive")
-    authority=sys.modules["cell_authority"]
-    return archive.package(result,Path(config["artifacts"]),origin,authority.process_cpu)
+    # Reuse only the actual module object from the completed authenticated closure.
+    archive=result.pop("_verified_archive")
+    cpu_total=result.pop("_verified_cpu_total")
+    if archive is None:
+        write(Path(config["artifacts"])/"SUMMARY.json",dict(
+            scientific_completion=result["completion"],source_closure_qualified=False,
+            archive_imported_after_failure=False,job_receipt=result["receipt"],
+            attempt_ledger=result["ledger"],production_promotions=0))
+        raise RuntimeError("source closure incomplete; no diagnostic research-module import")
+    return archive.package(result,Path(config["artifacts"]),origin,cpu_total)
 
 
 if __name__=="__main__":
-    raise SystemExit("Use the frozen same-process official bootstrap; no uncounted pre-staged CLI run.")
+    raise SystemExit("Use the frozen same-process owned bootstrap; no uncounted pre-staged CLI run.")

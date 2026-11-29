@@ -11,6 +11,7 @@ from types import SimpleNamespace as NS
 import unittest
 from unittest.mock import patch
 import cell_admission
+import cell_profile
 import run_cell as driver
 
 
@@ -24,7 +25,7 @@ def exercise(root, last_preflight_failure=False, unknown_child=False):
         raw=json.dumps(dict(fit_ids=[11,23,37,53,71]) if name=="ORIGINAL_PROTOCOL.json" else {}).encode()
         p.write_bytes(raw);members.append(dict(path=name,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
     manifest=json.dumps(dict(files=members)).encode();(root/"INPUT_MEMBERS.json").write_bytes(manifest)
-    protocol=dict(status="FROZEN_FOR_ONE_STUDY",transport={},local_sources={},
+    protocol=dict(status="FROZEN_FOR_ONE_STUDY",transport={},execution_profile={"synthetic":True},local_sources={},
         fits=[11,23,37,53,71],mxcsr_sha256="synthetic",
         input_members_sha256=hashlib.sha256(manifest).hexdigest())
     encoded=json.dumps(protocol).encode();(root/"DRIVER_PROTOCOL.json").write_bytes(encoded)
@@ -43,6 +44,7 @@ def exercise(root, last_preflight_failure=False, unknown_child=False):
             child_reaped=not unknown_child,cleanup_certain=not unknown_child,
             scientific_result_qualified=False)
     modules=dict(cell_admission=cell_admission,cell_io=NS(),
+        cell_profile=NS(verify=lambda *args:{},work_observation=cell_profile.work_observation),
         data_contract=NS(read=lambda path:json.loads(Path(path).read_bytes())),
         cell_data=NS(preflight_parent=preflight),study_io=NS(),exact_dag_certificate=NS(),
         value_graph=NS(WORK=dict(hidden_forward_calls=0)),cell_parent=NS(),
@@ -62,7 +64,7 @@ def exercise(root, last_preflight_failure=False, unknown_child=False):
             (32<<20,32<<20) if key==resource.RLIMIT_FSIZE else (-1,-1)))
         stack.enter_context(patch.object(driver.resource,"setrlimit"))
         result=driver.main(dict(output=str(root/"output"),data=str(data),objects=str(root),
-            pinned=str(root),job_index=1),dict(monotonic=time.monotonic(),pid=1,cpu_before_download=0),
+            pinned=str(root),profile_receipt=str(root/"synthetic-profile"),job_index=1),dict(monotonic=time.monotonic(),pid=1,cpu_before_download=0),
             hashlib.sha256(encoded).hexdigest())
     return result,events,json.loads((root/"output"/"JOB_RECEIPT.json").read_bytes())
 
@@ -81,6 +83,17 @@ class DriverTests(unittest.TestCase):
             self.assertEqual([kind for kind,_ in events],["preflight"]*5+["child"]*5)
             self.assertTrue(receipt["preflight_qualified"])
             self.assertEqual(result["completion"],"NORMAL_COMPLETION")
+
+    def test_failed_source_closure_does_not_import_archive_for_error_reporting(self):
+        with tempfile.TemporaryDirectory() as root:
+            result=dict(completion="FAILED_OR_UNKNOWN",receipt={},ledger={},
+                _verified_archive=None,_verified_cpu_total=lambda:0.)
+            with patch.object(driver,"main",return_value=result), \
+                    patch.object(driver.importlib,"import_module") as import_module:
+                with self.assertRaises(RuntimeError):
+                    driver.execute(dict(artifacts=root),{}, "0"*64)
+                import_module.assert_not_called()
+            self.assertFalse(json.loads((Path(root)/"SUMMARY.json").read_bytes())["source_closure_qualified"])
 
     def test_uncertain_first_child_stops_all_remaining_parents(self):
         with tempfile.TemporaryDirectory() as root:
