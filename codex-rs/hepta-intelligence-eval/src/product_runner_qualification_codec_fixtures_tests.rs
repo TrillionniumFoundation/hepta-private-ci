@@ -5,6 +5,9 @@ use pretty_assertions::assert_eq;
 
 pub(super) struct QualifiedFixture {
     pub(super) capsule: StoredQualificationCapsuleV1,
+    pub(super) bundle: IndependentEvaluationBundleV1,
+    pub(super) roles: Vec<MetricRoleContractV2>,
+    pub(super) verifier: LearningEvidenceVerifierV1,
 }
 
 pub(super) fn qualified_fixture(mut source: Fixture) -> QualifiedFixture {
@@ -109,6 +112,9 @@ pub(super) fn qualified_fixture(mut source: Fixture) -> QualifiedFixture {
             },
             receipt,
         },
+        bundle,
+        roles: source.roles,
+        verifier,
     }
 }
 
