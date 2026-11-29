@@ -165,11 +165,50 @@ jobs:
               (root / (mode + ".toml")).write_text(configured)
           PY
 
+      - name: Build and bind the original vendored Linux sandbox resource
+        if: matrix.gate == 'owners'
+        working-directory: codex/codex-rs
+        run: |
+          set -euo pipefail
+          if ! pkg-config --exists libcap; then
+            sudo apt-get update
+            sudo apt-get install -y libcap-dev
+          fi
+          test -z "{CODEX_SKIP_BWRAP_BUILD+x}"
+          test -z "{CODEX_BWRAP_SOURCE_DIR+x}"
+          env -u CODEX_HIA_NATIVE_LIB_DIR cargo build --locked -p codex-bwrap --bin bwrap \
+            2>&1 | tee "$RUNNER_TEMP/external-clock-owners/bwrap-build.log"
+          bwrap="$CARGO_TARGET_DIR/debug/bwrap"
+          test -f "$bwrap"
+          test ! -L "$bwrap"
+          test -x "$bwrap"
+          "$bwrap" --version | tee "$RUNNER_TEMP/external-clock-owners/bwrap-version.log"
+          sha256sum "$bwrap" > "$RUNNER_TEMP/external-clock-owners/bwrap.sha256"
+          digest=$(cut -d ' ' -f 1 "$RUNNER_TEMP/external-clock-owners/bwrap.sha256")
+          [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
+          if [[ -v CODEX_BWRAP_SHA256 ]]; then
+            test "$CODEX_BWRAP_SHA256" = "$digest"
+          fi
+          printf 'CODEX_BWRAP_SHA256=%s\n' "$digest" >> "$GITHUB_ENV"
+
       - name: Run complete original crate suites with default behavior
         if: matrix.gate == 'owners'
         working-directory: codex/codex-rs
         run: |
           set -euo pipefail
+          : "{CODEX_BWRAP_SHA256:?missing exact bwrap digest}"
+          sha256sum -c "$RUNNER_TEMP/external-clock-owners/bwrap.sha256"
+          env -u CODEX_HIA_NATIVE_LIB_DIR cargo build --locked \
+            -p codex-app-server -p codex-code-mode-host -p codex-rmcp-client -p codex-cli \
+            --bin codex-app-server --bin codex-code-mode-host --bin test_stdio_server --bin codex \
+            2>&1 | tee "$RUNNER_TEMP/external-clock-owners/default-fixtures-build.log"
+          for name in codex-code-mode-host test_stdio_server codex; do
+            test -f "$CARGO_TARGET_DIR/debug/$name"
+            test ! -L "$CARGO_TARGET_DIR/debug/$name"
+            test -x "$CARGO_TARGET_DIR/debug/$name"
+          done
+          sha256sum "$CARGO_TARGET_DIR/debug/"{bwrap,codex-code-mode-host,test_stdio_server,codex} \
+            > "$RUNNER_TEMP/external-clock-owners/default-fixtures.sha256"
           env -u CODEX_HIA_NATIVE_LIB_DIR cargo nextest list --locked \
             -p codex-app-server --profile default --message-format json \
             --config-file "$RUNNER_TEMP/external-clock-owners/default.toml" \
@@ -178,12 +217,27 @@ jobs:
             -p codex-app-server --profile default \
             --config-file "$RUNNER_TEMP/external-clock-owners/default.toml" \
             2>&1 | tee "$RUNNER_TEMP/external-clock-owners/default.log"
+          sha256sum -c "$RUNNER_TEMP/external-clock-owners/default-fixtures.sha256"
 
       - name: Run the same complete crate suites through native HIA
         if: ${{ always() && matrix.gate == 'owners' && steps.policy.outcome == 'success' && steps.source.outcome == 'success' }}
         working-directory: codex/codex-rs
         run: |
           set -euo pipefail
+          : "{CODEX_BWRAP_SHA256:?missing exact bwrap digest}"
+          sha256sum -c "$RUNNER_TEMP/external-clock-owners/bwrap.sha256"
+          cargo build --locked \
+            -p codex-app-server -p codex-code-mode-host -p codex-rmcp-client -p codex-cli \
+            --bin codex-app-server --bin codex-code-mode-host --bin test_stdio_server --bin codex \
+          --features codex-app-server/hia-native \
+            2>&1 | tee "$RUNNER_TEMP/external-clock-owners/native-fixtures-build.log"
+          for name in codex-code-mode-host test_stdio_server codex; do
+            test -f "$CARGO_TARGET_DIR/debug/$name"
+            test ! -L "$CARGO_TARGET_DIR/debug/$name"
+            test -x "$CARGO_TARGET_DIR/debug/$name"
+          done
+          sha256sum "$CARGO_TARGET_DIR/debug/"{bwrap,codex-code-mode-host,test_stdio_server,codex} \
+            > "$RUNNER_TEMP/external-clock-owners/native-fixtures.sha256"
           cargo nextest list --locked -p codex-app-server \
             --features codex-app-server/hia-native \
             --profile default --message-format json \
@@ -193,6 +247,7 @@ jobs:
             --features codex-app-server/hia-native \
             --profile default --config-file "$RUNNER_TEMP/external-clock-owners/native.toml" \
             2>&1 | tee "$RUNNER_TEMP/external-clock-owners/native.log"
+          sha256sum -c "$RUNNER_TEMP/external-clock-owners/native-fixtures.sha256"
 
       - name: Run original app-server correctness lints without a fix lint cap
         if: matrix.gate == 'owners'
