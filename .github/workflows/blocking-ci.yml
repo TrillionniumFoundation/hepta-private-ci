@@ -187,6 +187,7 @@ jobs:
               --github-env "$GITHUB_ENV"
 
       - name: Reverify source and immutable helper bytes before consumer tests
+        id: native_ready
         run: |
           set -euo pipefail
           python3 scripts/hepta_cell_test_helpers.py \
@@ -207,6 +208,30 @@ jobs:
           python3 scripts/hepta_ci_dependencies.py --base "$BASE_SHA" --tested "$TESTED_SHA"
           --output "$RUNNER_TEMP/cargo-impact.json" --run
 
+      - name: Check affected owner and reverse-consumer formatting
+        if: ${{ !cancelled() && steps.native_ready.outcome == 'success' }}
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEPTA_CI_LANE: source-head
+        run: >-
+          python3 scripts/hepta_ci_dependencies.py --base "$BASE_SHA" --tested "$TESTED_SHA"
+          --action fmt --output "$RUNNER_TEMP/cargo-impact-fmt.json"
+          --record-output "$RUNNER_TEMP/impact-fmt.json"
+
+      - name: Check affected owners and reverse consumers with Clippy independently of tests
+        if: ${{ !cancelled() && steps.native_ready.outcome == 'success' }}
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEPTA_CI_LANE: source-head
+        run: >-
+          python3 scripts/hepta_ci_dependencies.py --base "$BASE_SHA" --tested "$TESTED_SHA"
+          --action clippy --output "$RUNNER_TEMP/cargo-impact-clippy.json"
+          --record-output "$RUNNER_TEMP/impact-clippy.json"
+
       - name: Retain dependency plan and real command output
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -214,7 +239,11 @@ jobs:
           name: hepta-cargo-impact-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/cargo-impact.json
+            ${{ runner.temp }}/cargo-impact-fmt.json
+            ${{ runner.temp }}/cargo-impact-clippy.json
             ${{ runner.temp }}/impact-test.json*
+            ${{ runner.temp }}/impact-fmt.json*
+            ${{ runner.temp }}/impact-clippy.json*
             ${{ runner.temp }}/impact-helper-build.json*
             ${{ runner.temp }}/impact-test-helpers
             !${{ runner.temp }}/impact-test-helpers/bin/**
