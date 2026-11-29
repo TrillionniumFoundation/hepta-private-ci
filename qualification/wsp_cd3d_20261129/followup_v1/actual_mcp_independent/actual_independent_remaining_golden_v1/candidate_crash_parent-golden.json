@@ -1,0 +1,62 @@
+{
+  "baseline_npz_sha256": "b5c2ac69d52cf6deb92bec6876dc0b8d3f70755f98d5ef24676a82e25a744032",
+  "checkpoint_mutations": 0,
+  "comparisons": [
+    {
+      "absolute_tolerance": 0.0002,
+      "compared_values": 6912,
+      "maximum_absolute_difference": 1.6689300537109375e-06,
+      "name": "parent_pre_vs_numpy",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 1122
+    },
+    {
+      "absolute_tolerance": 2e-05,
+      "compared_values": 18432,
+      "maximum_absolute_difference": 1.2293457984924316e-07,
+      "name": "parent_embedding_vs_numpy",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 18426
+    },
+    {
+      "absolute_tolerance": 0.0002,
+      "compared_values": 6912,
+      "maximum_absolute_difference": 1.9073486328125e-06,
+      "name": "parent_pre_vs_historical",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 333
+    },
+    {
+      "absolute_tolerance": 2e-05,
+      "compared_values": 18432,
+      "maximum_absolute_difference": 1.564621925354004e-07,
+      "name": "parent_embedding_vs_historical",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 6190
+    }
+  ],
+  "decoded_actual_phase_count": 1,
+  "expected_original_identity": {
+    "attempt_sha256": "c835da972aa7a703bfb17a25d20fef01bac002e4a67c8770d5d465e58a07804c",
+    "evaluator_source_sha256": "10fbc5c8dadb758cf5f9ee242fa53ff1168d20e1c8ce4cfb00e43fbd024795de",
+    "journal_id": "e3535dd648a303b5dc43a77499ce74122c65b5e43fd0a5b6b4c7f34e3d69487d",
+    "plan_sha256": "f56f4ab9404591e8ffa0697fdcce7c07e5d3ef329112f18f47da072e5a752e02"
+  },
+  "held_out_quality_or_profit_claimed": false,
+  "mode": "single_original_phase",
+  "native_driver_provenance_verification_required": true,
+  "new_model_forwards": 0,
+  "passed": true,
+  "phase_sha256": "8061490c8d76489beb332a190b3a7a473823bcb0d03eb8a7030c7864dfa1645f",
+  "role": "parent",
+  "scalar_comparisons": 50688,
+  "schema": "hepta.avtext.independent-text-golden-check.v3",
+  "scope": "Complete already-observed fixed TEXT outputs; no new model execution or quality gain.",
+  "source_authenticated_by_numeric_checker": false,
+  "status": "PASS_SINGLE_ORIGINAL_TEXT_GOLDEN_PARITY",
+  "training_steps": 0
+}

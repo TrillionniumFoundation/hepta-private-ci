@@ -1,0 +1,147 @@
+{
+  "schema": "hepta.avtext.golden-checker-v3-qualification-protocol.v1",
+  "status": "SEALED_PEER_SOURCE_REVIEW_COMPLETE_SINGLE_RUN_AUTHORIZED",
+  "date_utc": "2026-11-29",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "git_blob": "865b1f5077a565a4ff1a6faf610e494cabafa14a",
+    "bytes": 29603,
+    "sha256": "39b333861c66a7f0eb96677a5306e6681f92322fa4d53dca984bf87b37eba05f"
+  },
+  "historical_sources": [
+    {
+      "revision": "V1",
+      "bytes": 21925,
+      "sha256": "8f4550e16a3aa4e80c0ae3ab792af2b4c7390f15e49aaa3cfbc6b9938bb8be1c",
+      "historical_controls": 20,
+      "status": "Previously qualified; not re-executed by this new protocol."
+    },
+    {
+      "revision": "V2",
+      "bytes": 30035,
+      "sha256": "79f1db52613a05e58dee46c2befbf2b7dc5d4f749530c6be70eabe203f8dad16",
+      "historical_new_controls": 10,
+      "status": "Completed local source and controls before environment loss. Full bytes unavailable at V3 authoring; not impersonated or silently reconstructed."
+    }
+  ],
+  "new_revision_reason": "Source continuity lost with the unavailable local environment. This is an independently authored V3 with the old public CLI preserved, separately reviewed and qualified.",
+  "inputs": {
+    "baseline": {
+      "path": "/home/qian-qi/.local/state/hepta-wsp-avtext-cd3d-20261128/workspace/research_repro/hepta_full_encoder_forward_v1/results/BASELINE_TRACE.npz",
+      "bytes": 3202905,
+      "sha256": "b5c2ac69d52cf6deb92bec6876dc0b8d3f70755f98d5ef24676a82e25a744032",
+      "selected_members": [
+        "tokens.npy",
+        "pre.npy",
+        "embedding.npy",
+        "reference_pre.npy",
+        "reference_embedding.npy"
+      ],
+      "other_members": "layer0..5_state.npy and layer0..5_hidden.npy are covered by the complete NPZ SHA but their payloads are not decoded."
+    },
+    "candidate": {
+      "path": "/home/qian-qi/.local/state/hepta-wsp-avtext-cd3d-20261128/workspace/research_repro/hepta_full_encoder_forward_v1/results/predictive_zero_reparameterization_OUTPUT.npz",
+      "bytes": 94342,
+      "sha256": "a725bed0675092b43ee22ceb7d6fa0f77f9b6da33ba163424da7fc823f28e8bb",
+      "selected_members": [
+        "pre.npy",
+        "embedding.npy"
+      ]
+    }
+  },
+  "prospective_command": {
+    "executable": "/usr/bin/python3.14",
+    "interpreter_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "argv": [
+      "-I",
+      "-B",
+      "check_text_golden_v3.py",
+      "--qualify-goldens",
+      "--baseline-npz",
+      "PINNED_BASELINE_PATH",
+      "--candidate-npz",
+      "PINNED_CANDIDATE_PATH",
+      "--output",
+      "NEW_CREATE_ONLY_RESULT_PATH"
+    ]
+  },
+  "budget": {
+    "invocations": 1,
+    "retries": 0,
+    "wall_seconds": 15,
+    "cpu_seconds": 10,
+    "address_space_bytes": 134217728,
+    "new_source_control_checks": 19,
+    "decoded_actual_native_phases": 0,
+    "decoded_actual_golden_f32_values": 76032,
+    "decoded_actual_golden_i64_values": 864,
+    "new_model_forwards": 0,
+    "training_steps": 0,
+    "checkpoint_mutations": 0,
+    "numpy_imports": 0,
+    "evaluator_imports": 0
+  },
+  "required_controls": [
+    "same-intent triple full scalar count",
+    "OriginalActive parent/restored single roles",
+    "candidate single forbidden",
+    "four foreign external identity pin refusals",
+    "cross-intent triple refusal",
+    "complete output truncation refusal",
+    "bool-as-int count refusal",
+    "wrong original graph refusal",
+    "nonfinite native output refusal",
+    "duplicate JSON refusal",
+    "complete F32 NPY decoding",
+    "wrong shape refusal",
+    "Fortran-order refusal",
+    "NPY suffix refusal",
+    "last-element out-of-tolerance detection"
+  ],
+  "required_receipts": [
+    "Complete checker source, input and actual interpreter identities before launch",
+    "Create-only execution claim",
+    "External wall timeout plus child reap and resource limits",
+    "Complete stdout/stderr and exit code",
+    "Complete output JSON hash; exact 19 checks and original member dimensions/counts",
+    "No native phase result accepted during source qualification"
+  ],
+  "expected_success": {
+    "schema": "hepta.avtext.independent-text-golden-check.v3",
+    "passed": true,
+    "status": "PASS_NEW_V3_CONTROLS_AND_PINNED_GOLDEN_FORMAT",
+    "control_count": 19,
+    "decoded_actual_phase_count": 0
+  },
+  "scope": "Qualifies only this checker implementation and its decoding of the real already-observed golden archive. Subsequent actual native result comparisons require the separately sealed MCP driver and phase provenance; they never launch another model forward.",
+  "provenance_boundary": "The numeric checker binds fixed mathematical function/output identities, but the actual driver must bind source commit/tree/full running executable, original attempt/plan/journal, immutable phase charge and result SHA. A numeric match is not native provenance authentication.",
+  "execution_status": "NOT_EXECUTED",
+  "peer_review": {
+    "reviewer": "/root",
+    "kind": "Complete independent static source review",
+    "source_git_blob": "865b1f5077a565a4ff1a6faf610e494cabafa14a",
+    "source_sha256": "39b333861c66a7f0eb96677a5306e6681f92322fa4d53dca984bf87b37eba05f",
+    "source_bytes": 29603,
+    "status": "NO_NEW_SOURCE_BLOCKER_FOUND",
+    "reviewed": [
+      "Complete NPZ hash/size/directory and selected payload parser",
+      "Exact phase fields, integer counts, finite complete native vectors",
+      "Same-intent triple, complete function restoration and byte equality",
+      "Single phase external pins and candidate-role refusal",
+      "All-values comparison including last-element negative control"
+    ],
+    "execution_authorized": "Exactly one qualify-goldens invocation; 19 new source controls and fixed original NPZ format only; no native phase or forward",
+    "token_namespace_check": "CONFIRMED: actual Rust profile::TOKEN_SHA equals the 6912-byte little-endian i64 token payload pin 21571f8119c7b86f61a5d737a76da4fb18c6a9fc011dcb2be477fbf85cc5668e; it is distinct from the 1728-byte u16 transport pin 58c99b4f1e59773a0275f774cb5e1c772f0acd0e65d73cef2bd037ff8ededf89."
+  },
+  "token_profile_evidence": {
+    "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/canonical_ledger_v4/repo/qualification/avtext_lookup_text_20261128/src/profile.rs",
+    "bytes": 7393,
+    "sha256": "26a4b001247debdf5a5b7eeb11efa024a84dc62f7aa0328f920f1d3395727e63",
+    "git_blob": "4e4ce6b5798b505de664104e96d15fbfd763fe23",
+    "full_actual_source_read": true
+  },
+  "superseded_unexecuted_protocol_blobs": [
+    "dea249a2b57cdd993f3302c5b242a7a53eddd961",
+    "63675c0cfcec4b543b2423481bd7fa1910e2c20b"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.wsp.current-candidate-calibration-replay.protocol.v1",
+  "status": "FIXED_BEFORE_REPLAY",
+  "input": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "717bc646f4225d82b0251fd09a9052f5948e1452",
+    "path": "qualification/wsp_cd3d_20261129/status/pocket4_refresh_v6/CURRENT_CANDIDATE_MANIFEST.json",
+    "git_blob": "a537d817463e4278763ca949c440fd732d69da30",
+    "bytes": 219353,
+    "sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9"
+  },
+  "study": "Replay all 32 archived ordered training rows without model execution; isolate parameter training from the same fixed-budget centered-Brier probability calibration.",
+  "arms": [
+    "raw_parent",
+    "raw_child",
+    "calibrated_parent",
+    "calibrated_child",
+    "train_prior",
+    "uniform"
+  ],
+  "rows": 32,
+  "classes": 7,
+  "receipt_sets": 3,
+  "cohort_selection": "None: all ordered rows in the original candidate.",
+  "formula": "p normalized from serialized softmax; mean=average(p); prior=(class_count+1)/(32+7); d=p-mean; nu=sum(d*(onehot-prior)); den=sum(d*d); alpha=clip(nu/den,0,min(1,min(prior/mean))); q=normalize(prior+alpha*(p-mean)).",
+  "metrics": [
+    "multiclass Brier",
+    "natural-log NLL",
+    "first-argmax correct count",
+    "paired row differences",
+    "maximum probability displacement"
+  ],
+  "original_producer_parity_tolerance": 1e-12,
+  "source_mutability": "No source modification after replay to obtain passing results; failures must be preserved and any correction separately identified.",
+  "no_actions": {
+    "new_model_forwards": 0,
+    "new_gradients": 0,
+    "new_remote_processes": 0,
+    "new_weights_or_production_writes": 0
+  },
+  "interpretation": "Training descriptive ablation only. No bootstrap/p-value/generalization assertion, no future row collection, no total compute-speedup claim. Calibrator is an existing probability postprocessor and may not be folded into the pre-softmax checkpoint.",
+  "timing": "Code-mode Date.now wall interval only (millisecond resolution); CPU/RSS unavailable and not invented. Previous training job time is independently recorded.",
+  "source_bytes": 8857,
+  "source_sha256": "fba74fb382bc13e964595e2184448724591a95536b01ecb77adff787e9120f72"
+}

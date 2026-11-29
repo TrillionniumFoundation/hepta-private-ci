@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.ndu.conditional-mcp-final-source-root-review.v1",
+  "status": "PASS_SOURCE_DELTA_PENDING_COMPILED_AND_STDIO_QUALIFICATION",
+  "reviewed_at_utc": "2026-11-29 09:28:39 UTC",
+  "repository": "TrillionniumFoundation/hepta-runtime",
+  "draft_pr": 187,
+  "base": "cdd5f18c9f9e9f5d0d4f54aa7380bf0e2cd4f1c7",
+  "head": "c05b5d4871dfbdd93750786a50330f0c0643318b",
+  "tree": "e4dbd7027da602ced304230dd692a2317b540be6",
+  "delivery": {
+    "blob": "dea20e27079d2ddace2fd706f394aaaa11fb9c23",
+    "bytes": 6117,
+    "sha256": "0d925e670f08d64d74a75a25d99299f11783620b08f3361ee26f716323ee5755",
+    "files_including_manifest": 20,
+    "bytes_including_manifest": 1570917
+  },
+  "root_scope": [
+    "Full final adapter, five unit controls, appended integration test, README, source profile, preparation workflow/script/result and exact delta read.",
+    "Base and final server/mod/tests whole bytes fetched and hashed. Server's three exact replacements and mod's one addition reconstruct final bytes exactly; existing server-test prefix preserved.",
+    "Both full811427-byte ledgers fetched/hashed and recursively compared; precisely seven scalar leaves differ, all source byte identities/size and source-manifest digest. Original tools/summary deeply equal.",
+    "Compare base→head is ahead2 commits,16added/4modified/0removed,20paths,untruncated. Four original core sources,Cargo manifest/lock and standard CI have no changes.",
+    "Owner separately performed full mounted readback of all20 files including original source-preparation ZIP; root did not independently re-read the full ZIP in this review."
+  ],
+  "core_transport_findings": [
+    "Input is opaque request_json UTF-8 with explicit1..65536-byte and lowercase SHA gate. No caller numeric token passes through binary64 Value.",
+    "Original evaluate_bytes_with_deadline called directly. Output exact rational strings, field absence and operation counts retained.",
+    "Nonqueued single-worker owned permit remains in blocking closure through bounded encoding after async cancellation. One cooperative5-second deadline,not a hard OS kill.",
+    "Envelope and full doubled text/structured wire serialization bounded by original runtime8MiB limit.",
+    "Malformed input DENY is tool error; valid mathematical refusals/REQUIRES_* are completed diagnostics. isError=false is explicitly not permission to edit.",
+    "Law/observer,head,checkpoint,efficacy/global authority remains false; tensor UNAVAILABLE. No checkpoint access or neural evaluation."
+  ],
+  "ledger_scalar_delta": [
+    {
+      "path": "runtime.source_files.122.sha256",
+      "before": "e103b88f07c446f431a2ef73c99fc1dfd8a9fce24d89e03438b94b435f47e214",
+      "after": "d7c28792348db356dcc209c832ab70786cde31e5781267db9f1e6e2c49bda640"
+    },
+    {
+      "path": "runtime.source_files.122.bytes",
+      "before": 3873,
+      "after": 3913
+    },
+    {
+      "path": "runtime.source_files.312.sha256",
+      "before": "1e191b7463757eb7e82fd9bdfad34862097c134653741d52ebc8a192a6f5c74d",
+      "after": "ac0e3eaba5baa40318b01659c849837e462cd69a596df10a8256a9721b36eee8"
+    },
+    {
+      "path": "runtime.source_files.312.bytes",
+      "before": 201471,
+      "after": 203231
+    },
+    {
+      "path": "runtime.source_files.313.sha256",
+      "before": "558533f8c9156f9a5a9070ff0005b89d9e6f9959ef761ac7cde9c03ddce98d79",
+      "after": "8378e78652430520e2d30e7ae37046a9c8234ce4a4703e68df04012dbb00a95e"
+    },
+    {
+      "path": "runtime.source_files.313.bytes",
+      "before": 49270,
+      "after": 53969
+    },
+    {
+      "path": "runtime.source_manifest_sha256",
+      "before": "e9cb98648de73813b3415536f880e53957d215fd144dd0037b415ec9741060d1",
+      "after": "f66615efcdc66ae071b4024a61397d58fc73aa4a6d3b741b3ceac24955d6a75f"
+    }
+  ],
+  "preparation": {
+    "run": 46246501175,
+    "job": 141294725918,
+    "status": "PASS_SOURCE_PREPARATION_ONLY",
+    "seconds": 7.661804979999999,
+    "formatter": "Rust1.95",
+    "normal_ledger_cli_success": true,
+    "original_32_case_suite_repeated": false,
+    "builds": 0,
+    "mathematical_calls": 0,
+    "mcp_calls": 0
+  },
+  "independent_peer": {
+    "blob": "ad7426c3eb6a288762e8d1ef5c5bc0835ff3596d",
+    "bytes": 6207,
+    "sha256": "8d3bb3741c119cf5440e94ce9c4f24c88b48eb997227d264cd76c54be81fd986"
+  },
+  "next": "Already-authorized separate draft PR187 and unchanged full CI. Qualify real stdio only after exact source-bound executable/finite plan admission; do not use old cdd ELF as evidence for new adapter.",
+  "qualification": {
+    "compiled_adapter": false,
+    "real_stdio_mcp": false,
+    "installed_connected_tool": false,
+    "checkpoint_edit_authorized": false,
+    "external_efficacy": false,
+    "stochastic_global_ndu": false
+  },
+  "review_execution": {
+    "cargo_commands": 0,
+    "old32_cases": 0,
+    "math_or_model_calls": 0,
+    "checkpoint_mutations": 0
+  }
+}

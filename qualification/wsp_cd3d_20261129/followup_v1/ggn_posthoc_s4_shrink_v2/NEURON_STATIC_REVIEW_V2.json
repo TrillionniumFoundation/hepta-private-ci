@@ -1,0 +1,195 @@
+{
+  "schema": "hepta.ggn.posthoc-s4-shrink-v2-independent-review.v1",
+  "reviewer": "root/neuron_resume",
+  "status": "PASS_SOURCE_REVIEW_AND_AST_PREPARATION_ONLY",
+  "reviewed_sources": [
+    {
+      "kind": "worker",
+      "bytes": 28117,
+      "sha256": "847ae7bf8cbfd00822b10912ea3307a96dee5e72fa1fab98fd3ae3ac86502b22",
+      "git_blob": "81c34c977996916c675b0033d29157654af5db6d",
+      "complete_utf8_read_and_rehash": true
+    },
+    {
+      "kind": "protocol",
+      "bytes": 18948,
+      "sha256": "ddb63e3c6929487c5392263f454cafbc6df3e7a08e9c69b380004c97b96e345c",
+      "git_blob": "3ef06a5b2c9642495cc46bad853a69319f7c0126",
+      "complete_utf8_read_and_rehash": true
+    },
+    {
+      "kind": "supervisor",
+      "bytes": 11925,
+      "sha256": "a0f8bb73dcfd2ee9e62f50164c40ad88ba7e1e8e977c1fcaf2dfa6359acdac3c",
+      "git_blob": "e8d331ef2f9ae6dd1aba5f0ae8666255fadb533a",
+      "complete_utf8_read_and_rehash": true
+    }
+  ],
+  "predecessors": {
+    "v1_worker_sha256": "8be7c6504d224f57f8b19f7866ec44da3745a135f304155fb2d8430577e46b03",
+    "v1_peer_blob": "b8d783d579ddf331961686719d0c6f053955a892",
+    "v1_review_addendum_blob": "6566f8edc19c1cdf4bd3d84549c252c9a5f5b224",
+    "v1_completed_failure_retained": true,
+    "review_omission": "V1 original index field payload_sha256 was misinterpreted as numeric-only SHA. Existing PASS review is not rewritten."
+  },
+  "failure_and_diagnostic_independently_read": [
+    {
+      "path": "/home/qq/.local/share/hepta-research/ggn-posthoc-s4-shrink-20261129-v1/result/NPY_MEMBER_IDENTITY_DIAGNOSTIC_V1.json",
+      "bytes": 2064,
+      "sha256": "05d2367500a6664dc2ae7a6166989a986c34d2847720b947f80e6011ec88fc81",
+      "complete_utf8_read": true,
+      "independent_js_sha256_verified": true
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/ggn-posthoc-s4-shrink-20261129-v1/result/PROCESS.json",
+      "bytes": 1868,
+      "sha256": "b27e2f1d949d34d00fb392df53e4509800535d427c1b34d2fa2cf9e7c883224a",
+      "complete_utf8_read": true,
+      "independent_js_sha256_verified": true
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/ggn-posthoc-s4-shrink-20261129-v1/result/STDERR.txt",
+      "bytes": 1120,
+      "sha256": "48e17294f5d2972f6019eeff44e74fe5aee2440e09b25d1cc03fd8ccbe602014",
+      "complete_utf8_read": true,
+      "independent_js_sha256_verified": true
+    }
+  ],
+  "v1_cost": {
+    "directory": "/home/qq/.local/share/hepta-research/ggn-posthoc-s4-shrink-20261129-v1",
+    "status": "FAILED_AT_NUMERIC_VS_NPY_MEMBER_HASH_LAYER",
+    "original_bytes_unchanged": true,
+    "process_sha256": "b27e2f1d949d34d00fb392df53e4509800535d427c1b34d2fa2cf9e7c883224a",
+    "stderr_sha256": "48e17294f5d2972f6019eeff44e74fe5aee2440e09b25d1cc03fd8ccbe602014",
+    "child_external_wall_seconds": 3.1603901949711144,
+    "child_cpu_seconds": 2.1162880000000004,
+    "reaped": true,
+    "decoded_selected_arrays": [
+      "basis.dev",
+      "basis.dev_y",
+      "basis.text",
+      "basis.W0",
+      "RAW.s4"
+    ],
+    "head_calls": 0,
+    "held_arrays_decoded": 0,
+    "scientific_result": null,
+    "unknown_attempt_replay": false
+  },
+  "hash_contract": {
+    "whole_npz_pins_unchanged": true,
+    "whole_npy_member_pins_preserved": true,
+    "raw_member": {
+      "bytes": 196736,
+      "sha256": "b12e1bc749a56fc4d43bd8d741227fb20f15982e82e4c114ba08334238beaa67"
+    },
+    "raw_numeric": {
+      "bytes": 196608,
+      "sha256": "c341188252143e30bfe1665fda8bbd86f5f7941b95fb4542582ff0b250c871aa"
+    },
+    "head_member": {
+      "bytes": 98432,
+      "sha256": "134bef14d3a672ecae482bfb71f8580177c25f705ee2cd0c403e2be4c7868730"
+    },
+    "head_numeric": {
+      "bytes": 98304,
+      "sha256": "14f70c0a5ea1a073304b684e18e05aec75be0e9d36af9c682897c2a436a5fb70"
+    },
+    "header_bytes": 128,
+    "source_definition": "published seal_transport_results.py SHA0d7c4a902e28fa0f83cfea9d08238c61ae44905cd3748bfe4eba3e95bf26840f hashes archive.read('s4.npy'), confirmed by original diagnostic record",
+    "new_decoder": "whole-member hash checked before NumPy decode; dtype/shape/C-order and numeric-data hash checked after decode; metadata labels both domains separately",
+    "quarter_reconstruction": "requires both direct byte equality against HEADS.s4 numerical bytes and the numerical data SHA; original F64 subtract/multiply/add then F32 cast is unchanged"
+  },
+  "exact_diff_scope": {
+    "worker_changed_functions_ast": [
+      "decode_selected",
+      "main"
+    ],
+    "worker_other_change": "schema v1 to v2",
+    "supervisor_changes": [
+      "worker/protocol identity constants",
+      "v2 source filenames",
+      "new v2 owned directory",
+      "v2 single-use idempotency key"
+    ],
+    "protocol_fields_byte_equivalent_after_json_parse": [
+      "candidate_fractions",
+      "selection_rule",
+      "deployment_path",
+      "historical_parent_dev",
+      "historical_quarter_dev",
+      "original_quality_gate",
+      "source_inputs",
+      "data_inputs",
+      "runtime_files",
+      "scoring_semantics",
+      "custody_and_seal",
+      "interpretation"
+    ],
+    "all_8_alpha_scores_before_durable_seal": true,
+    "held_load_only_after_seal_readback": true,
+    "unchanged_max_head_calls": 11,
+    "unchanged_max_query_rows": 12945,
+    "unchanged_max_pairs": 932040,
+    "unchanged_90s_worker_100s_supervisor_budget": true
+  },
+  "preparation": {
+    "host": "ai395",
+    "root": "/home/qq/.local/share/hepta-research/ggn-posthoc-s4-shrink-20261129-v2",
+    "entrypoint": "ggn_posthoc_s4_supervisor_v2.py",
+    "create_only_files": true,
+    "source_fsync_and_full_bytes_readback": true,
+    "source_only_ast_parse": true,
+    "prepare_session": "dpty-bf75c145a43ed9b9f73c24e5251460eef63efd6efd749bf8b2e860fbc08a6988",
+    "prepare_exit_code": 0,
+    "receipt": {
+      "files": [
+        {
+          "bytes": 28117,
+          "name": "ggn_posthoc_s4_shrink_v2.py",
+          "sha256": "847ae7bf8cbfd00822b10912ea3307a96dee5e72fa1fab98fd3ae3ac86502b22"
+        },
+        {
+          "bytes": 18948,
+          "name": "GGN_POSTHOC_S4_SHRINK_PROTOCOL_V2.json",
+          "sha256": "ddb63e3c6929487c5392263f454cafbc6df3e7a08e9c69b380004c97b96e345c"
+        },
+        {
+          "bytes": 11925,
+          "name": "ggn_posthoc_s4_supervisor_v2.py",
+          "sha256": "a0f8bb73dcfd2ee9e62f50164c40ad88ba7e1e8e977c1fcaf2dfa6359acdac3c"
+        }
+      ],
+      "head_calls": 0,
+      "labels_read": 0,
+      "npz_payloads_read": 0,
+      "numerical_modules_imported": 0,
+      "result_directory_created": false,
+      "schema": "hepta.ggn.v2-source-preparation.v1",
+      "source_only_ast_parse": true,
+      "v1_old_bytes_mutated": false,
+      "worker_changed_function_ast": [
+        "decode_selected",
+        "main"
+      ],
+      "worker_or_supervisor_executed": false
+    },
+    "worker_or_supervisor_executed": false,
+    "result_directory_created": false
+  },
+  "new_cost_of_this_review": {
+    "numeric_array_decodes": 0,
+    "labels_read": 0,
+    "head_calls": 0,
+    "model_forwards": 0,
+    "numerical_libraries_imported": 0,
+    "original_diagnostic_reexecutions": 0
+  },
+  "remaining_scope": [
+    "No V2 scientific outcome is asserted by source review.",
+    "Root must authorize the one revised bounded attempt before launch; this is not a replay of an UNKNOWN submission.",
+    "The failed V1 CPU/time and five selected-array decodes remain charged. Cumulative maximum head calls remains11 because V1 stopped before any debit.",
+    "Historical held remains already-seen, original GGN remains gradient-based, all original limitations remain.",
+    "No production checkpoint, transport state or old artifacts are modified."
+  ]
+}

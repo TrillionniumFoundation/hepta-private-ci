@@ -1,0 +1,210 @@
+{
+  "schema": "hepta.historical-state-trace.interpretation.v2",
+  "status": "COMPLETED_FINITE_DESCRIPTION_NO_CAUSAL_OR_QUALITY_VERDICT",
+  "result": {
+    "blob": "87c11a903c3c1a2e38447f3401dd49096cc566fd",
+    "bytes": 107564,
+    "sha256": "4e6ecc81145b26c7de284e12e9bd622c826a4a3ee40ff95c6a49d0085d0ad698"
+  },
+  "producer": {
+    "blob": "eb522614adeaf5109f17722fd69e2000fb8449a4",
+    "bytes": 24788,
+    "sha256": "d5a046e04c1cbbcde539250c49c1a5ab83e7d4a325cd18e0c2448c98330d7c0e"
+  },
+  "scope": {
+    "archive": "BASELINE_TRACE.npz",
+    "archive_sha256": "b5c2ac69d52cf6deb92bec6876dc0b8d3f70755f98d5ef24676a82e25a744032",
+    "historical_actual_checkpoint_numpy_reproduction": true,
+    "independent_live_torch_internal_trace": false,
+    "rows": 72,
+    "ticks": 12,
+    "groups": 16,
+    "layers": 6,
+    "trajectories": 6912,
+    "state_observations": 82944,
+    "new_state_reads": 1,
+    "selected_arrays_decoded": 6,
+    "new_model_forwards": 0,
+    "label_reads": 0,
+    "weight_mutations": 0
+  },
+  "layer_table": [
+    {
+      "layer_zero_based": 0,
+      "flow_mean": 0.08748866620277101,
+      "flow_min": 2.3528764714342287e-8,
+      "flow_max": 0.7578884959220886,
+      "flow_q05_q50_q95": [
+        0.00007587183790747076,
+        0.04021018370985985,
+        0.3700287640094757
+      ],
+      "fraction_flow_le_0p001": 0.1130642361111111,
+      "fraction_flow_ge_0p99": 0,
+      "low_flow_longest_run": 3,
+      "r0_mean": 0.31297115432834427,
+      "first6_contribution_mean": 0.36848755389633026,
+      "recent6_contribution_mean": 0.3185412917753255,
+      "effective_contributions_mean": 4.986268161528418,
+      "price_pearson": -0.8099189547135903,
+      "active_max": 1,
+      "active_above_one_count": 0
+    },
+    {
+      "layer_zero_based": 1,
+      "flow_mean": 0.0759781533822289,
+      "flow_min": 1.962618867423771e-8,
+      "flow_max": 0.7587123513221741,
+      "flow_q05_q50_q95": [
+        0.000036838129744865,
+        0.030248818919062614,
+        0.3537808656692505
+      ],
+      "fraction_flow_le_0p001": 0.1138599537037037,
+      "fraction_flow_ge_0p99": 0,
+      "low_flow_longest_run": 3,
+      "r0_mean": 0.37256851215704234,
+      "first6_contribution_mean": 0.3688802098520114,
+      "recent6_contribution_mean": 0.25855127799094624,
+      "effective_contributions_mean": 4.5659087083460665,
+      "price_pearson": -0.8035818249206386,
+      "active_max": 1,
+      "active_above_one_count": 0
+    },
+    {
+      "layer_zero_based": 2,
+      "flow_mean": 0.07632346012003445,
+      "flow_min": 1.0704066966127357e-8,
+      "flow_max": 0.6912531852722168,
+      "flow_q05_q50_q95": [
+        0.00006413852679543197,
+        0.032796330749988556,
+        0.34239891171455383
+      ],
+      "fraction_flow_le_0p001": 0.109375,
+      "fraction_flow_ge_0p99": 0,
+      "low_flow_longest_run": 2,
+      "r0_mean": 0.3692104720668094,
+      "first6_contribution_mean": 0.37111702563622423,
+      "recent6_contribution_mean": 0.25967250229696637,
+      "effective_contributions_mean": 4.8853312313834,
+      "price_pearson": -0.8048401844392551,
+      "active_max": 1.0000001192092896,
+      "active_above_one_count": 1
+    },
+    {
+      "layer_zero_based": 3,
+      "flow_mean": 0.06700242967712085,
+      "flow_min": 1.3539058763001321e-8,
+      "flow_max": 0.7588568925857544,
+      "flow_q05_q50_q95": [
+        0.00005278868047753349,
+        0.029321951791644096,
+        0.29037344455718994
+      ],
+      "fraction_flow_le_0p001": 0.1099537037037037,
+      "fraction_flow_ge_0p99": 0,
+      "low_flow_longest_run": 2,
+      "r0_mean": 0.4274659900283682,
+      "first6_contribution_mean": 0.3381956103733696,
+      "recent6_contribution_mean": 0.2343383995982622,
+      "effective_contributions_mean": 5.064330854241581,
+      "price_pearson": -0.8258231191827128,
+      "active_max": 1,
+      "active_above_one_count": 0
+    },
+    {
+      "layer_zero_based": 4,
+      "flow_mean": 0.07597951135169516,
+      "flow_min": 1.8680911040291903e-8,
+      "flow_max": 0.6732704043388367,
+      "flow_q05_q50_q95": [
+        0.00013852135452907532,
+        0.038228899240493774,
+        0.3299488425254822
+      ],
+      "fraction_flow_le_0p001": 0.09440104166666667,
+      "fraction_flow_ge_0p99": 0,
+      "low_flow_longest_run": 3,
+      "r0_mean": 0.37849005356432497,
+      "first6_contribution_mean": 0.35876424593063755,
+      "recent6_contribution_mean": 0.2627457005050375,
+      "effective_contributions_mean": 5.533503910384003,
+      "price_pearson": -0.7915428252575886,
+      "active_max": 1,
+      "active_above_one_count": 0
+    },
+    {
+      "layer_zero_based": 5,
+      "flow_mean": 0.06123077012568987,
+      "flow_min": 1.6735215879748466e-8,
+      "flow_max": 0.6866827011108398,
+      "flow_q05_q50_q95": [
+        0.00004598327723215334,
+        0.02532363496720791,
+        0.2945064902305603
+      ],
+      "fraction_flow_le_0p001": 0.09555844907407407,
+      "fraction_flow_ge_0p99": 0,
+      "low_flow_longest_run": 2,
+      "r0_mean": 0.47005517022620225,
+      "first6_contribution_mean": 0.3019133578146129,
+      "recent6_contribution_mean": 0.22803147195918483,
+      "effective_contributions_mean": 5.130464963474382,
+      "price_pearson": -0.817213053238211,
+      "active_max": 1,
+      "active_above_one_count": 0
+    }
+  ],
+  "facts": {
+    "flow_ge_0p99_samples": 0,
+    "exact_zero_flow_samples": 0,
+    "all_twelve_steps_flow_le_0p001_trajectories": 0,
+    "all_last_six_steps_flow_le_0p001_trajectories": 0,
+    "maximum_observed_low_flow_run": 3,
+    "trajectories_with_maximum_run_3": 4,
+    "negative_mass_components": 0,
+    "mass_components_above_one": 0,
+    "recorded_active_above_one_count": 1,
+    "active_excursion": {
+      "layer": 2,
+      "maximum": 1.0000001192092896,
+      "excess": 1.1920928955078125e-7,
+      "description": "Exactly one float32 ULP at1; magnitude is consistent with the observed finite precision conservation residual, without claiming a causal diagnosis."
+    },
+    "maximum_mass_plus_flow_absolute_residual": 3.948807716369629e-7,
+    "adjacent_pairs": 76032,
+    "adjacent_flow_bound_positive_excesses": 0,
+    "maximum_adjacent_flow_sum": 0.7948954105377197,
+    "twelve_tick_bound_positive_excesses": 0,
+    "maximum_twelve_tick_flow_sum": 2.8601924663503837,
+    "constant_price_channels_across_all_96_layer_group_pairs": 0,
+    "group_price_correlation_range": [
+      -0.9310893490415,
+      -0.612275139846965
+    ],
+    "maximum_gate_telescoping_absolute_residual": 3.885780586188048e-16,
+    "gate_effective_count_nulls": 0
+  },
+  "interpretation": [
+    "The fixed 12-tick trace does not show whole-window or last-six-window shutdown under the predeclared flow<=.001 definition, nor flow>=.99 saturation. This does not establish long-horizon health or behavior outside this cohort.",
+    "Conservation residuals remain at approximately4e-7 or smaller. The new binary64 reductions are deliberately distinguished from previously reported F32 active+ref diagnostics; they are not new model forwards or a new discovery of an already known conservation result.",
+    "The source makes current flow equal recorded ref after the update; previous ref is reset into active mass one tick later. Ideal adjacent and12-tick bounds require probability-law assumptions. The diagnostic reports observed signed excesses, and does not re-audit kernel probabilities or call ordinary reset timing a defect.",
+    "The conditional ideal gate formula has mean r0 between.313 and.470 and mean effective coefficient count between4.566 and5.534. Initial memory is zero. These are gate algebra summaries, not measured retained memory content, information capacity, causal forgetting or optimization quality.",
+    "All96 layer/group price pairs vary in both columns and are not perfectly linearly correlated in the observed summaries. This does not establish independent semantic utility or two-channel quality. Mathematical option-payoff interpretation requires its separate table-generator source; trading action and monetary PnL require additional provenance.",
+    "No new edit is selected from these statistics. Neither this audit nor fixed-text Runtime parity proves end-to-end accuracy, trader profitability, a Belief/Continuation-Q head, or global NDU optimality."
+  ],
+  "process": {
+    "blob": "046bd9ecc862af09516ede2502ec2abd504f078c",
+    "bytes": 1762,
+    "sha256": "49ea62fcb20a16e1b844ed93a33162f8f26f3d24a951cc287bbba17114eac759",
+    "child_pid": 1983186,
+    "child_reaped": true,
+    "exit_code": 0,
+    "supervisor_seconds": 0.3987744330079295,
+    "child_cpu_seconds": 0.339289,
+    "max_rss_kib": 30600,
+    "automatic_retry": false
+  },
+  "source_revision_history": "V1 was source-prepared only, never run. Before any state read, V2 added the two promised output fields (flow fractions and active domain counts); thresholds, mathematical formulas and budgets were unchanged."
+}

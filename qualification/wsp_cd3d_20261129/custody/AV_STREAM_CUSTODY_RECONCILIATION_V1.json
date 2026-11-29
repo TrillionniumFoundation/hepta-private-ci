@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.av.original-stream-custody-reconciliation.v1",
+  "date_utc": "2026-11-29",
+  "status": "PASS_RECOVERED_ORIGINAL_COMPLETE_ARCHIVE_MEMBER_CUSTODY",
+  "original_request": {
+    "idempotency_key": "neuron-nov29-av-stream-custody-v1",
+    "source": {
+      "bytes": 3945,
+      "sha256": "a64e9e7f1b24aa532d9506ff19ecaf082be35b5b1b97e521ff1e7c4219203d9c"
+    },
+    "initial_acknowledgement": "MCP_TIMEOUT",
+    "same_key_exact_command_reconciliation_acknowledgement": "MCP_TIMEOUT",
+    "original_process_exit_status": "UNKNOWN"
+  },
+  "reconciliation_method": "Read only the exact create-only output path named by the original retained command. The output now exists; full original output text was read and independently SHA256 verified. No new stream or model process was launched.",
+  "recovered_original_output": {
+    "file": "AV_JOINT_COMPLETE_STREAM_AUDIT_20261129_V1.json",
+    "bytes": 7048,
+    "sha256": "110e6ac644c138a44ac59d62b7c263eb99facebb57401c00fd2025decda2a534",
+    "version": "66306:28109153:7048:1795928424508853828:1795928424508853828",
+    "original_reported_status": "PASS"
+  },
+  "original_archive": {
+    "bytes": 10293985,
+    "path": "/home/qian-qi/.local/state/hepta-wsp-avtext-cd3d-20261128/AV_JOINT_COMPLETE_OUTPUTS_V1.tar.gz",
+    "sha256": "6faa97d0344dee9a553214661e49ac2078bd733dd43247e53d7375d476d21672",
+    "version": "66306:28099065:10293985:1795892856500644148:1795892856500644148"
+  },
+  "independent_receipt_reduction": {
+    "status": "PASS_RECEIPT_IDENTITY_MEMBERS_AND_KNOWN_OUTPUT_PINS",
+    "member_count": 24,
+    "member_bytes": 14802708,
+    "original_stream_elapsed_seconds": 0.05416111001977697,
+    "new_model_work": 0,
+    "new_archive_stream_execution": 0
+  },
+  "original_source_checks": [
+    "Open original archive with O_NOFOLLOW; require exact original version and link count one.",
+    "Hash all original archive bytes with the same descriptor and compare the predeclared complete SHA256.",
+    "Stream each regular tar member through a bounded buffer, reject unsafe/duplicate paths or unexpected members and compare exact bytes read.",
+    "Bind all 24 member SHA256 records and require the original native RESULT and OUTPUT identities exactly once.",
+    "Require the same input descriptor version after all reads and create the output exclusively."
+  ],
+  "known_preserved_science": "Existing NumPy and native AV experiments remain the previously completed runs. This reconciliation establishes archive/member byte custody; it does not rerun or extend scientific qualification.",
+  "remaining_local_copy": {
+    "last_verified_scratch_partial_bytes": 9371648,
+    "untransferred_bytes": 922337,
+    "status": "SCRATCH_UNAVAILABLE_NOT_READ_OR_MODIFIED",
+    "complete_original_remote_archive_available": true
+  },
+  "accounting": {
+    "new_archive_stream_invocations": 0,
+    "new_model_executions": 0,
+    "new_training_steps": 0,
+    "new_checkpoint_mutations": 0,
+    "new_member_payload_array_decodes": 0,
+    "new_member_extractions_to_disk": 0
+  },
+  "history": "The old prepared snapshots retain their historical UNKNOWN statement. This additive record supersedes only the unobserved output-custody question; it does not fabricate a successful shell acknowledgement or process exit receipt."
+}

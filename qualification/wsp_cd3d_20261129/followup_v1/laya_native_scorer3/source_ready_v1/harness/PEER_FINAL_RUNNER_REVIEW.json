@@ -1,0 +1,203 @@
+{
+  "schema": "hepta.laya.scorer3-independent-scientific-runner-review.v1",
+  "status": "PASS_STATIC_SOURCE_REVIEW_FINAL_PLAN_AND_CI_STILL_REQUIRED",
+  "reviewer": "/root/wsp_resume",
+  "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_sources": [
+    {
+      "role": "Inner actual one-shot driver V4",
+      "blob": "2a7552022c6d04090bbab496544b878bc37f9718",
+      "bytes": 31754,
+      "sha256": "60e2f7a124a4cd437b674e71d2d00fa49e802d4c2703a39cd77c423f6d0f4ff4",
+      "review_method": "Complete V2 source read; all12 V3 diff hunks independently applied and exact-new-byte matched; V4 reconstructed as exactly one inherited-AS-hard-limit change; complete final file fetched and SHA checked."
+    },
+    {
+      "role": "Outer terminal launcher V2",
+      "blob": "cee300c505e83378df77b6ffe1aff4f568c37f34",
+      "bytes": 17250,
+      "sha256": "404a513ba26b15d74291f9bc49244033d690b36612de81b478480a83bcb63c8b",
+      "review_method": "Complete source read and full SHA check."
+    },
+    {
+      "role": "wait4 accounting source note",
+      "blob": "33e0490b21a7148cf4c69bc738fd574cc6bc4c99",
+      "bytes": 2025,
+      "sha256": "b3554b31b9f63d88fcb0c0e198bb9f76a3d642b016b2b8b597e75f14294d7926",
+      "review_method": "Complete note read plus independent primary kernel/API source retrieval."
+    }
+  ],
+  "prior_numerical_source_review": {
+    "blob": "97c78a29715449318dde3a51939a019a92524c22",
+    "bytes": 20512,
+    "sha256": "17ef34e782247fbab58d644bfe47345c33daccc52571fc892bbe863298c120f0",
+    "runtime_repository": "TrillionniumFoundation/hepta-runtime",
+    "runtime_commit": "5b426868b10048efd28f46c8ea3ba96acf462bf3",
+    "compiled_source_identity": "8cadafda223dab45f37319bf240872abc207847818d5a708d9d3ae1897e35b70"
+  },
+  "fixed_real_inputs": {
+    "packet": {
+      "bytes": 22072137,
+      "sha256": "051fc70e6823daaedeb4ccfb041608d5d331e7a89f36441b927a7df3029bed47"
+    },
+    "native_elf": {
+      "bytes": 573600,
+      "sha256": "3a39a17b40daa17005b9458f66ce3ef3de35811e794b8da2979982af0453a8f3"
+    },
+    "reference_source": {
+      "bytes": 16246,
+      "sha256": "8828e98494b11ec9f03d93b64248c8225917cbf13cc84a702d4be827f45abd73"
+    },
+    "independent_checker_source": {
+      "bytes": 24418,
+      "sha256": "942bfb6c325fbeb22ce3a419865d7be07842edda42e8f4bd69a93c22a965a5d4"
+    },
+    "python_elf": {
+      "path": "/usr/bin/python3.14",
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "identity_scope": "These are exact pins read from the protocol/runner, not a claim that this reviewer newly decoded the actual activations or re-read the full private base checkpoint."
+  },
+  "source_ready_protocol_review": {
+    "blob": "8815068b21207299d92521781f58bed9204182ad",
+    "bytes": 24068,
+    "sha256": "ff2bce4fa781a403048b0c58f1fa49f5f6f057d318314e8a32fda5b4995220ee",
+    "complete_read": true,
+    "status": "This earlier source-ready document binds V2 and pending full CI. It is preserved as historical preparation, not the final execution authority.",
+    "required_update": "Final plan/protocol must bind the exact V4 inner and V2 outer sources above, inherited AS hard16GiB, unchanged process budgets, complete outer timing/accounting and all completed original CI receipts."
+  },
+  "findings": [
+    {
+      "id": "one_intent",
+      "result": "PASS_STATIC",
+      "detail": "The outer and inner use fixed create-only claims and run directory. Each of native/reference/checker may be reserved only once. The outer admits at most one inner Popen. A failed/unknown intent is not retried, refunded, or replaced."
+    },
+    {
+      "id": "source_and_build_chain",
+      "result": "PASS_STATIC_GATE_DESIGN",
+      "detail": "Inner admission authenticates exact complete packet/ELF/worker/checker/runner/protocol/interpreter pins, a fixed16-file environment census, prior byte-export/environment receipts and all three exact original CI run/job receipts. Source/ELF linkage is checked against the recorded original build. A final external plan hash is required; root must verify the final CI and plan bytes before launch."
+    },
+    {
+      "id": "fixed_work_census",
+      "result": "PASS_STATIC",
+      "detail": "Exactly two scientific children are permitted: native and independent Torch. Each evaluates parent+candidate once:2 phases,1024 rows,3072 linear calls,11017216 scalar products or precharged logical upper products. Combined upper budget is4 phases,2048 rows,6144 linears and22034432 products. No encoder, gradient, fit, label decode or parameter write is introduced."
+    },
+    {
+      "id": "no_refund_after_partial_failure",
+      "result": "PASS_STATIC",
+      "detail": "Each scientific role writes an immutable charge before dispatch. Failure stops progression; missing precise completed counts retain the reserved upper bound. The outer explicitly preserves partial/unknown inner work and does not infer zero work from a missing outcome."
+    },
+    {
+      "id": "resource_inheritance",
+      "result": "PASS_STATIC_AFTER_PREEXECUTION_FIX",
+      "detail": "The inner supervisor AS soft limit remains512MiB while its inherited hard limit is16GiB, allowing the already-frozen reference child AS16GiB. Native/checker use512MiB AS, reference RSS2GiB, and supervisor/native/checker RSS256MiB. Outer preflight checks existing hard AS/CPU/file/FD ceilings are sufficient before dispatch. All child CPU/FD/file limits only stay equal or decrease within inherited hard limits."
+    },
+    {
+      "id": "privilege_and_parent_death",
+      "result": "PASS_STATIC",
+      "detail": "The actual resolved native/Python ELF is reauthenticated before dispatch; set-ID bits and security.capability are refused. Capability lookup failures other than ENODATA fail closed. Both levels request parent-death SIGKILL and check the expected parent PID race around prctl. This closes live orphan work after a supervisor death; it does not prove terminal reaping without a receipt."
+    },
+    {
+      "id": "clock_and_cleanup",
+      "result": "PASS_STATIC",
+      "detail": "One original realtime/monotonic/BOOTTIME window is used without refresh. Both dispatch and late final census gates require it live. Each scientific child is externally polled for its own BOOTTIME/RSS, then checked against terminal CPU/RSS/wall. Kill/reap is limited to the owned process group and a5s grace; absence of wait4 completion stays UNKNOWN. Polling is cooperative, not a hard-real-time claim."
+    },
+    {
+      "id": "complete_inner_duration",
+      "result": "PASS_STATIC",
+      "detail": "The outer observes the inner from before Popen through wait4/reaping, including interpreter startup, inner result publication and exit. Internal timer fields explicitly stop before their own receipt publication. The outer enforces the original90s complete window and keeps its before-receipt elapsed fields separate."
+    },
+    {
+      "id": "rusage_scope",
+      "result": "PASS_STATIC_PRIMARY_SOURCE_VERIFIED",
+      "detail": "Upstream wait_task_zombie requests RUSAGE_BOTH; getrusage adds the waited-descendant counters and the selected process's own usage. Therefore outer CPU must not be added to its already-included per-child CPU. maxrss is a maximum, not a simultaneous process-tree RSS sum. The derived outer limits are65CPU seconds and2GiB maxrss; self CPU30/RSS256MiB remain separately checked."
+    },
+    {
+      "id": "output_provenance",
+      "result": "PASS_STATIC",
+      "detail": "Both complete143384-byte stage outputs are pinned to the actual invocation outcomes. The reference binds actual CPU F32 Torch2.13.0+rocm10.0.0 and2/1 threads; the original Torch2.15 cache difference is retained. Sources/packet/runtime files are reauthenticated before checker dispatch."
+    },
+    {
+      "id": "complete_numeric_gate",
+      "result": "PASS_STATIC_GATE_DESIGN",
+      "detail": "The frozen stdlib checker executes once without any new neural evaluation. Its complete43008 scalar comparisons and2048 argmax pairs are verified. Four final3584-value pairs require≤1e-5 plus identical512-row first-index argmax; intermediate errors remain diagnostics, with exact mask/finite guards. A numerical FAIL is retained, not retried with a different tolerance."
+    },
+    {
+      "id": "terminal_gate",
+      "result": "PASS_STATIC",
+      "detail": "Outer success additionally requires exact inner schema/run/plan binding, all three expected children started and reaped, the expected inner PASS status, source unchanged after exit, and remaining original window through final capture. Launcher success alone cannot establish new task efficacy or production eligibility."
+    }
+  ],
+  "preexecution_findings_preserved": [
+    {
+      "source_revision": "V2",
+      "finding": "PDEATHSIG ordinary-exec preservation required explicit set-ID/capability admission guards.",
+      "resolution": "V3 adds authenticated mode/capability checks in admission and before each dispatch.",
+      "scientific_executions": 0
+    },
+    {
+      "source_revision": "V2",
+      "finding": "Final evidence census could occur after the earlier window check; timer names overstated their endpoint.",
+      "resolution": "V3 rechecks the original window after census and names internal elapsed fields as ending before RESULT publication.",
+      "scientific_executions": 0
+    },
+    {
+      "source_revision": "V3",
+      "finding": "Parent soft/hard AS512MiB prevented the reference preexec from installing its declared16GiB hard limit. This reviewer did not identify that old line in the first incremental review; the owner caught it before any scientific execution.",
+      "resolution": "V4 changes only the parent's hard ceiling to16GiB while preserving its512MiB soft limit; outer checks and preserves the required ceiling.",
+      "scientific_executions": 0
+    },
+    {
+      "source_revision": "outer drafts",
+      "finding": "Treating wait4's aggregate descendant RSS as the supervisor's own RSS would reject the expected Torch process incorrectly.",
+      "resolution": "Final outer uses separate sampled/self supervisor checks and documented aggregate bounds, without double counting waited-descendant CPU.",
+      "scientific_executions": 0
+    }
+  ],
+  "primary_sources_independently_read": [
+    {
+      "url": "https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux.git/+/c17fdf62aeecbbaf2c2fd5c494e2089c02b0e75b/kernel/exit.c",
+      "scope": "wait_task_zombie RUSAGE_BOTH and propagation of CPU/maxrss from previously waited descendants",
+      "retrieval_ref": "turn814051347view0"
+    },
+    {
+      "url": "https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux.git/+/refs/tags/v6.1/kernel/sys.c",
+      "scope": "RUSAGE_BOTH handling initializes from child counters then includes own process usage",
+      "retrieval_ref": "turn814051347view1"
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/getrusage.2.html",
+      "scope": "Documented process/thread/waited-descendant and maximum RSS semantics",
+      "retrieval_ref": "turn814051347view2"
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/PR_SET_PDEATHSIG.2const.html",
+      "scope": "Parent-death setup race and ordinary versus privileged exec persistence",
+      "retrieval_ref": "turn474909508view0"
+    }
+  ],
+  "remaining_before_launch": [
+    "Root must read/freeze the final updated protocol and complete plan, including exact launcher/runner pins and the unchanged original90s/scientific-work limits.",
+    "All original required exact-head/full Runtime CI receipts must have actually completed successfully; this static review does not manufacture that state.",
+    "Single launch by the owner under the original key, followed by full raw stage/process/numeric evidence custody. This reviewer will not launch another model or rerun controls."
+  ],
+  "activity": {
+    "python_ast_or_import_execution": 0,
+    "cargo_invocations": 0,
+    "model_forward_count": 0,
+    "old_control_reruns": 0,
+    "actual_array_decodes": 0,
+    "weight_mutations": 0,
+    "source_hash_recounts": true,
+    "exact_source_delta_reconstruction": true,
+    "primary_source_reads": true
+  },
+  "claims": {
+    "actual_numerical_qualification_established": false,
+    "new_task_quality_improvement": false,
+    "new_blind_test": false,
+    "global_ndu_qualification": false,
+    "production_eligible": false,
+    "complete_dynamic_loader_attestation": false
+  }
+}

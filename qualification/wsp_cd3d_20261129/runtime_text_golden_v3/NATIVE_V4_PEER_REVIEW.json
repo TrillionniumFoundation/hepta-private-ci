@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.runtime.avtext-derived-independent-static-review.v4",
+  "date_utc": "2026-11-29",
+  "status": "NO_NEW_SOURCE_BLOCKER_FOUND_IN_READ_SCOPE",
+  "source_epoch": "V4 model/tests rebuilt from exact 9034 source plus explicit new changes; execution matches the retained V3 source hash. No unavailable V3 model/test bytes are impersonated.",
+  "files": [
+    {
+      "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/src/mcp/weight_artifact_avtext_derived_model.rs",
+      "bytes": 13797,
+      "sha256": "2b40036a68b5ecb4caa7b772519863abde2fa4d79b6817e15c636f19fd2893c9",
+      "full_bytes_read": true,
+      "independent_sha256_recount_matches": true
+    },
+    {
+      "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/src/mcp/weight_artifact_avtext_derived_tests.rs",
+      "bytes": 9883,
+      "sha256": "333534a86169c030d84b02219c8217e9e34a9331e0162cfe37e5217e26010063",
+      "full_bytes_read": true,
+      "independent_sha256_recount_matches": true
+    },
+    {
+      "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/src/mcp/weight_artifact_avtext_derived_execution.rs",
+      "bytes": 19222,
+      "sha256": "c50dc92d6788a5d7ab29862b226533160e57dcad5d4e44b0d992ace1c60adea9",
+      "full_bytes_read": true,
+      "independent_sha256_recount_matches": true
+    },
+    {
+      "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/src/mcp/weight_artifact_smallhcsn_clock.rs",
+      "bytes": 4031,
+      "sha256": "08c2eab323015d5b337be54608d9f774f05c3b61ab342dbdc698a47bc652b6cb",
+      "full_bytes_read": true,
+      "independent_sha256_recount_matches": true
+    },
+    {
+      "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/src/mcp/weight_artifact_avtext_derived_journal.rs",
+      "bytes": 11020,
+      "sha256": "08554644261bad19904ef2eefcdc3aca4b591c7ef3cb1f8f6fe0bd16fef5e181",
+      "full_bytes_read": true,
+      "independent_sha256_recount_matches": true
+    },
+    {
+      "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/src/mcp/weight_artifact_avtext_derived.rs",
+      "bytes": 11392,
+      "sha256": "7fa1bdb499acab4bf234ccea4203347cfa5a75875955f0bfe38f290ef0c9f5ad",
+      "full_bytes_read": true,
+      "independent_sha256_recount_matches": true
+    },
+    {
+      "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/src/mcp/weight_artifact_avtext_derived_store.rs",
+      "bytes": 10262,
+      "sha256": "11fca238ee56874a4c04b9800e5053e51fc0c488b816b06468e2f798c97bf071",
+      "full_bytes_read": true,
+      "independent_sha256_recount_matches": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "ORIGINAL_WINDOW_KERNEL_ENTRY",
+      "status": "CLOSED_IN_SOURCE",
+      "evidence": "The execution owner captures a conservative original deadline before asynchronous remaining-time sampling, charges the phase without refund, revalidates authority and original clocks, then queues the worker. After complete model/token binding and immediately before the sole evaluator::forward call, DispatchWindow checks Instant, original BOOTTIME lower bound, min(original,phase) BOOTTIME expiry and the original wall window.",
+      "limit": "Cooperative admission and post-completion checking; this does not provide a hard OS deadline or termination of a running numerical kernel."
+    },
+    {
+      "id": "CLOCK_RESTART_AND_SUSPEND",
+      "status": "CLOSED_IN_SOURCE",
+      "evidence": "The original stamp and remaining() bind the same Linux boot_id, reject backward BOOTTIME and elapsed>=60s, and intersect original wall time. CLOCK_BOOTTIME includes suspend; phase deadline is also checked by a native BOOTTIME counter.",
+      "limit": "Static review only; synthetic boundary controls and actual crash/deadline evidence still require named CI/protocol outputs."
+    },
+    {
+      "id": "NONREFUNDABLE_PHASE_CUSTODY",
+      "status": "CLOSED_IN_SOURCE",
+      "evidence": "One create-only charge per Parent/Candidate/Restored; recovery never launches Parent/Candidate. The completed phase requires the exact original charge/function and full result identity. A failed charged phase remains charged and cannot be replayed.",
+      "limit": "Recovery of an uncharged Restored phase remains conditional on the same original live window and current source/executable."
+    },
+    {
+      "id": "FINAL_RECEIPT_AND_REPLAY",
+      "status": "CLOSED_IN_SOURCE",
+      "evidence": "A single bounded final envelope contains the complete result and SHA256. Checked replay binds schema/recovery/attempt/plan/journal. Recomputed ledger/function/source/executable/budget/inverse/parity evidence must equal the retained recovery result.",
+      "limit": "Integrity checks detect accidental or inconsistent tampering; a checksum is not authentication against a same-UID adversary who rewrites all evidence."
+    },
+    {
+      "id": "FULL_FUNCTION_INVERSE",
+      "status": "CLOSED_IN_SOURCE",
+      "evidence": "Candidate and inverse use distinct manifests binding complete graph, reset, route, tokens and artifact. Inverse restores the original parent words and function capsule using the retained candidate, without requiring the deleted original source file.",
+      "limit": "No activation of production/live-state routing is qualified."
+    },
+    {
+      "id": "EXECUTABLE_DRIFT",
+      "status": "CLOSED_IN_SOURCE",
+      "evidence": "Each new forward requires the saved implementation, evaluator source and full running executable digest before charge. Inverse publication has no such new-forward gate, so changed executable permits byte restoration but refuses new model work.",
+      "limit": "The actual changed-ELF crash case remains a future protocol observation."
+    },
+    {
+      "id": "STRUCTURAL_CONTROLS",
+      "status": "REVIEWED_NOT_EXECUTED",
+      "evidence": "Tests cover exact clock boundaries including suspend/backward/wall/Instant expiry, full-envelope semantic corruption, original attempt/recovery identity, and replay ledger/function mismatch. Existing parser/scope controls remain explicit.",
+      "limit": "No test was run by this review."
+    }
+  ],
+  "review_cost": {
+    "new_model_forwards": 0,
+    "new_training_steps": 0,
+    "new_cargo_invocations": 0,
+    "new_test_runs": 0
+  },
+  "pending_gates": [
+    "Exact-source and prospective-merge complete CI success",
+    "Concrete bounded actual MCP/crash driver review and immutable source/executable pins",
+    "Independent V3 golden checker source and required finite controls",
+    "Actual phase output comparison to recovered original NumPy/historical arrays with zero extra forward",
+    "Complete raw receipts and explicit budget recount"
+  ],
+  "nonclaims": [
+    "No actual MCP/crash qualification result yet",
+    "No held-out improvement, profitable trading, global NDU optimum or added predictive capability",
+    "No continuity of the unavailable local execution environment is claimed"
+  ]
+}

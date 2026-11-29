@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/qq/.local/share/hepta-research/ggn-posthoc-s4-shrink-20261129-v1/ggn_posthoc_s4_shrink_v1.py", line 518, in <module>
+    main()
+    ~~~~^^
+  File "/home/qq/.local/share/hepta-research/ggn-posthoc-s4-shrink-20261129-v1/ggn_posthoc_s4_shrink_v1.py", line 374, in main
+    raw, raw_metadata = decode_selected(raw_snapshot, {"s4": ("<f8", [96, 256])}, np,
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                       {"s4": protocol["raw_s4_payload_sha256"]})
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qq/.local/share/hepta-research/ggn-posthoc-s4-shrink-20261129-v1/ggn_posthoc_s4_shrink_v1.py", line 162, in decode_selected
+    require(payload_sha == payload_pins[name], "payload SHA differs")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qq/.local/share/hepta-research/ggn-posthoc-s4-shrink-20261129-v1/ggn_posthoc_s4_shrink_v1.py", line 43, in require
+    raise ValueError(message)
+ValueError: payload SHA differs

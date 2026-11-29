@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.laya.native-scorer3.source-design-root-review.v1",
+  "reviewer": "/root",
+  "reviewed_utc": "2026-11-29T07:18:13Z",
+  "plan_blob": "10951cfb202f7f8d75f2a0ea886dc2a1a0566a26",
+  "plan_bytes": 18091,
+  "plan_sha256": "75e80d79b6b459422c60b0251ac3f3a1197ca8d4eac23be5ff46bf2e36df64b9",
+  "decision": "PROCEED_WITH_ISOLATED_SOURCE_AND_GITHUB_CI; SCIENTIFIC_SUFFIX_EXECUTION_REQUIRES_FINAL_SOURCE_PACKET_PROTOCOL_REVIEW",
+  "accepted": [
+    "A3-only edit has unchanged scorer3 prefix; original same-forward last_input/parent_logits paired by exact extractor and cache hashes.",
+    "Use original whole-file-proven F16 base weights/bias; no parent-logit subtraction or merged effective weight.",
+    "Separate F32 base/inner/B/index_add and exact BOOL marker mask; same per-row [1,7,768] shape.",
+    "All512 rows, fixed exact candidate, original <=1e-5 absolute output and identical argmax gates, full stage diagnostics.",
+    "Zero labels, zero encoder, zero optimizer; suffix inference is new neural computation and must be charged.",
+    "Create separate qualification crate/draft branch; c1ae4 qualified MCP and PR183 not modified."
+  ],
+  "required_before_execution": [
+    "Seal actual extracted base3 pins and complete original extractor review appendix.",
+    "Review exact F16 conversion including signed zero and subnormal; reject all nonfinite input/intermediate before masking.",
+    "Freeze first-index tie/all-mask semantics from original and independently review Torch split reference; record actual backend/version/thread settings.",
+    "Treat two phases as parent and candidate each once, not two permitted retries.",
+    "Publish source-bound GitHub-CI binary and freeze exact packet/full input identities before new numeric work.",
+    "Keep Rust sequential-F32 vs Torch BLAS numerical failure if observed; no post-hoc tolerance, batch order or arithmetic choice."
+  ],
+  "arithmetic_recount": {
+    "phases_per_implementation": 2,
+    "rows_per_phase": 512,
+    "options_per_row": 7,
+    "features": 768,
+    "scalar_products_per_option": 1537,
+    "row_suffix_calls_per_implementation": 1024,
+    "linear_calls_per_implementation": 3072,
+    "scalar_products_per_implementation": 11017216
+  },
+  "scope_limits": [
+    "No new forward or quality pass is established by source review.",
+    "No change to production pointers, parent checkpoint or existing qualified transaction.",
+    "No claim that the ideal exact-radius bound extends to split-F32 output quality."
+  ]
+}

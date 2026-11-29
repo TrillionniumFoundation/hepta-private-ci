@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.wsp.pocket4-observation-summary.v5",
+  "scope": "Sanitized summary of existing read-only status and unit observations. Raw private operational files are retained separately.",
+  "observed_utc": "2026-11-29T04:41:54.567Z",
+  "training": {
+    "state": "HOLD_NEW_TRAINING_FORWARD_WINDOW",
+    "job_counts": {
+      "ADMITTED": 0,
+      "RUNNING": 0,
+      "COMPLETED": 114,
+      "FAILED": 2
+    },
+    "candidate_status_identity_unchanged": true,
+    "new_checkpoint_payload_read": false,
+    "completed_jobs_are_cumulative_training_steps": false,
+    "optimizer_reset_per_job": true
+  },
+  "resources": {
+    "checked_at_ms": 1795927314303,
+    "mem_available_bytes": 5000368128,
+    "mem_total_bytes": 32171085824,
+    "swap_free_bytes": 208896,
+    "swap_total_bytes": 8589930496,
+    "full_psi_avg10": 0.02,
+    "full_psi_avg60": 0.23,
+    "attribution": "NOT_ESTABLISHED",
+    "partial": true,
+    "sample_elapsed_ms": 14.849,
+    "sample_age_ms": 0,
+    "sample_reused": false,
+    "process_budget": 512,
+    "cgroup_budget": 8,
+    "budget_hit": true
+  },
+  "source_readiness": {
+    "state": "HOLD_NEW_FUSION_WINDOW",
+    "usable": 0,
+    "input_unavailable": 24,
+    "observed_at_ms": 1795927302776,
+    "published_at_ms": 1795927302794,
+    "latest_quote_ms": 1793768352990,
+    "latest_quote_age_at_publish_ms": 2158949786,
+    "source_revalidation_pending": true,
+    "missing_conditions": [
+      "sufficient history",
+      "freshness",
+      "endpoint/path coverage"
+    ]
+  },
+  "units": {
+    "trainer": "active",
+    "evaluator": "active",
+    "execution": "activating/auto-restart; last observed exit status 6",
+    "actual_running_executable_digest": "NOT_CAPTURED"
+  },
+  "private_raw_file_identities": {
+    "training_status_sha256": "04f64dfb465aecc00117f7034c97e6661aa8a2d3c4a0156ccf755d61be382f5f",
+    "source_status_sha256": "8a0e272eb281e5e300543775d2c801450805fde09eba7c3b641a7cd2309fc88d",
+    "combined_private_audit_sha256": "1bc70911e6c2b1952edff63939792cef42b5d86c6dca41397f5dc14102851a03"
+  },
+  "interpretation": "No new training window was admitted at this observation. This does not establish that all services are healthy or that old evaluations demonstrate live trading efficacy. Resource attribution was incomplete and no specific process is blamed.",
+  "actions": {
+    "production_restarts": 0,
+    "unit_changes": 0,
+    "trading_actions": 0,
+    "model_deployments": 0,
+    "new_weight_payload_decodes": 0
+  }
+}

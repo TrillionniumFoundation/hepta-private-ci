@@ -1,0 +1,488 @@
+{
+  "schema": "hepta.ggn.seed137-s4-historical-comparison.v1",
+  "seed": 137,
+  "stage": 4,
+  "stage_zero_based": true,
+  "sources": {
+    "original_commit": "ce1e327e74d148d876d3ad6d2276eac7cfed2e7e",
+    "raw_manifest": {
+      "git_blob": "e1a49e4fce6671d0def1a6db7b028f933c00abd8",
+      "bytes": 26184,
+      "sha256": "d915b8e32754d583d1de2a6aebe811ca673d5887f36399b3a36bc4e039905135"
+    },
+    "prepared_fit": [
+      {
+        "path": "study-v1/prepared/transport_ggn64-137/FIT.json",
+        "bytes": 56746,
+        "sha256": "1175a77965ad70bb80feaf3c5a07ddfb4f5913917f08518fa0858d67b5f774d3"
+      },
+      {
+        "path": "study-v1/prepared/task_bp32-137/FIT.json",
+        "bytes": 6266,
+        "sha256": "77871a5429e1755a07a36b19b7c1d329dc4229e1f2a94ccc812dc453ea5d7812"
+      },
+      {
+        "path": "study-v1/prepared/task_bp64-137/FIT.json",
+        "bytes": 6802,
+        "sha256": "76c85369d14b85b77af24bf8a5a44316d8281b6aaf17d0aafd1874273ad56277"
+      }
+    ],
+    "evaluation": {
+      "git_blob": "ba76e28d5b5d462b4ad84e85bbdc2ca845512213",
+      "bytes": 72724,
+      "sha256": "5d4fa3efb566b654d6e500ce5a4d842e4e113a4da083dd65b9026bc3d148dfd8"
+    },
+    "new_result": {
+      "git_blob": "c7d720cb9f41385d560d7af82d929d3020ae04aa",
+      "bytes": 12955,
+      "sha256": "9eb8c43b8c50f39d5c0739c420f4c574a556ab0b1bdbf712441d427270e6e973"
+    },
+    "new_selection": {
+      "git_blob": "fc25f6d54a4e60adca284b284192f6e95fdc35ad",
+      "bytes": 42684,
+      "sha256": "0c671dba0a0170d94a1946b1eb6823fdc39ad867971490f64f100ee6ed52000b"
+    }
+  },
+  "rows": [
+    {
+      "method": "parent",
+      "method_name": "Original parent",
+      "alpha": null,
+      "split": "dev",
+      "group": "current",
+      "n": 83,
+      "nll": 4.817089080810547,
+      "top1": 0.07228915393352509,
+      "correct": 6,
+      "correct_count_provenance": "Direct integer field in new verified RESULT/SELECTION",
+      "record_provenance": "New parent checks; exactly matching original published metrics"
+    },
+    {
+      "method": "parent",
+      "method_name": "Original parent",
+      "alpha": null,
+      "split": "dev",
+      "group": "past",
+      "n": 476,
+      "nll": 4.49401330947876,
+      "top1": 0.052521008998155594,
+      "correct": 25,
+      "correct_count_provenance": "Direct integer field in new verified RESULT/SELECTION",
+      "record_provenance": "New parent checks; exactly matching original published metrics"
+    },
+    {
+      "method": "parent",
+      "method_name": "Original parent",
+      "alpha": null,
+      "split": "dev",
+      "group": "protected",
+      "n": 504,
+      "nll": 2.8277828693389893,
+      "top1": 0.2519841194152832,
+      "correct": 127,
+      "correct_count_provenance": "Direct integer field in new verified RESULT/SELECTION",
+      "record_provenance": "New parent checks; exactly matching original published metrics"
+    },
+    {
+      "method": "parent",
+      "method_name": "Original parent",
+      "alpha": null,
+      "split": "held",
+      "group": "current",
+      "n": 96,
+      "nll": 5.670360565185547,
+      "top1": 0.1041666641831398,
+      "correct": 10,
+      "correct_count_provenance": "Direct integer field in new verified RESULT/SELECTION",
+      "record_provenance": "New parent checks; exactly matching original published metrics"
+    },
+    {
+      "method": "parent",
+      "method_name": "Original parent",
+      "alpha": null,
+      "split": "held",
+      "group": "past",
+      "n": 544,
+      "nll": 4.633299827575684,
+      "top1": 0.0680147036910057,
+      "correct": 37,
+      "correct_count_provenance": "Direct integer field in new verified RESULT/SELECTION",
+      "record_provenance": "New parent checks; exactly matching original published metrics"
+    },
+    {
+      "method": "parent",
+      "method_name": "Original parent",
+      "alpha": null,
+      "split": "held",
+      "group": "protected",
+      "n": 575,
+      "nll": 3.376980781555176,
+      "top1": 0.1826086938381195,
+      "correct": 105,
+      "correct_count_provenance": "Direct integer field in new verified RESULT/SELECTION",
+      "record_provenance": "New parent checks; exactly matching original published metrics"
+    },
+    {
+      "method": "ggn_quarter",
+      "method_name": "Original GGN alpha=0.25",
+      "alpha": 0.25,
+      "split": "dev",
+      "group": "current",
+      "n": 83,
+      "nll": 4.306421279907227,
+      "top1": 0.1204819306731224,
+      "correct": 10,
+      "correct_count_provenance": "Unique integer inferred from published F32 mean*n; source metrics computes good.float().mean(); no new argmax",
+      "record_provenance": "Historical original prepared FIT and sealed EVALUATION only"
+    },
+    {
+      "method": "ggn_quarter",
+      "method_name": "Original GGN alpha=0.25",
+      "alpha": 0.25,
+      "split": "dev",
+      "group": "past",
+      "n": 476,
+      "nll": 3.931593418121338,
+      "top1": 0.06302521377801895,
+      "correct": 30,
+      "correct_count_provenance": "Unique integer inferred from published F32 mean*n; source metrics computes good.float().mean(); no new argmax",
+      "record_provenance": "Historical original prepared FIT and sealed EVALUATION only"
+    },
+    {
+      "method": "ggn_quarter",
+      "method_name": "Original GGN alpha=0.25",
+      "alpha": 0.25,
+      "split": "dev",
+      "group": "protected",
+      "n": 504,
+      "nll": 2.896003484725952,
+      "top1": 0.230158731341362,
+      "correct": 116,
+      "correct_count_provenance": "Unique integer inferred from published F32 mean*n; source metrics computes good.float().mean(); no new argmax",
+      "record_provenance": "Historical original prepared FIT and sealed EVALUATION only"
+    },
+    {
+      "method": "ggn_quarter",
+      "method_name": "Original GGN alpha=0.25",
+      "alpha": 0.25,
+      "split": "held",
+      "group": "current",
+      "n": 96,
+      "nll": 5.157271862030029,
+      "top1": 0.09375,
+      "correct": 9,
+      "correct_count_provenance": "Unique integer inferred from published F32 mean*n; source metrics computes good.float().mean(); no new argmax",
+      "record_provenance": "Historical original prepared FIT and sealed EVALUATION only"
+    },
+    {
+      "method": "ggn_quarter",
+      "method_name": "Original GGN alpha=0.25",
+      "alpha": 0.25,
+      "split": "held",
+      "group": "past",
+      "n": 544,
+      "nll": 4.050143241882324,
+      "top1": 0.07169117778539658,
+      "correct": 39,
+      "correct_count_provenance": "Unique integer inferred from published F32 mean*n; source metrics computes good.float().mean(); no new argmax",
+      "record_provenance": "Historical original prepared FIT and sealed EVALUATION only"
+    },
+    {
+      "method": "ggn_quarter",
+      "method_name": "Original GGN alpha=0.25",
+      "alpha": 0.25,
+      "split": "held",
+      "group": "protected",
+      "n": 575,
+      "nll": 3.416062831878662,
+      "top1": 0.1756521761417389,
+      "correct": 101,
+      "correct_count_provenance": "Unique integer inferred from published F32 mean*n; source metrics computes good.float().mean(); no new argmax",
+      "record_provenance": "Historical original prepared FIT and sealed EVALUATION only"
+    },
+    {
+      "method": "ggn_shrink_7_32",
+      "method_name": "New GGN shrink alpha=7/32",
+      "alpha": 0.21875,
+      "split": "dev",
+      "group": "current",
+      "n": 83,
+      "nll": 4.368072986602783,
+      "top1": 0.10843373835086823,
+      "correct": 9,
+      "correct_count_provenance": "Direct integer field in new verified RESULT/SELECTION",
+      "record_provenance": "Single revised V2 run,8 fixed DEV candidates,held once after seal"
+    },
+    {
+      "method": "ggn_shrink_7_32",
+      "method_name": "New GGN shrink alpha=7/32",
+      "alpha": 0.21875,
+      "split": "dev",
+      "group": "past",
+      "n": 476,
+      "nll": 4.000146865844727,
+      "top1": 0.06092436984181404,
+      "correct": 29,
+      "correct_count_provenance": "Direct integer field in new verified RESULT/SELECTION",
+      "record_provenance": "Single revised V2 run,8 fixed DEV candidates,held once after seal"
+    },
+    {
+      "method": "ggn_shrink_7_32",
+      "method_name": "New GGN shrink alpha=7/32",
+      "alpha": 0.21875,
+      "split": "dev",
+      "group": "protected",
+      "n": 504,
+      "nll": 2.8861358165740967,
+      "top1": 0.2341269850730896,
+      "correct": 118,
+      "correct_count_provenance": "Direct integer field in new verified RESULT/SELECTION",
+      "record_provenance": "Single revised V2 run,8 fixed DEV candidates,held once after seal"
+    },
+    {
+      "method": "ggn_shrink_7_32",
+      "method_name": "New GGN shrink alpha=7/32",
+      "alpha": 0.21875,
+      "split": "held",
+      "group": "current",
+      "n": 96,
+      "nll": 5.219764709472656,
+      "top1": 0.09375,
+      "correct": 9,
+      "correct_count_provenance": "Direct integer field in new verified RESULT/SELECTION",
+      "record_provenance": "Single revised V2 run,8 fixed DEV candidates,held once after seal"
+    },
+    {
+      "method": "ggn_shrink_7_32",
+      "method_name": "New GGN shrink alpha=7/32",
+      "alpha": 0.21875,
+      "split": "held",
+      "group": "past",
+      "n": 544,
+      "nll": 4.121246337890625,
+      "top1": 0.07352941483259201,
+      "correct": 40,
+      "correct_count_provenance": "Direct integer field in new verified RESULT/SELECTION",
+      "record_provenance": "Single revised V2 run,8 fixed DEV candidates,held once after seal"
+    },
+    {
+      "method": "ggn_shrink_7_32",
+      "method_name": "New GGN shrink alpha=7/32",
+      "alpha": 0.21875,
+      "split": "held",
+      "group": "protected",
+      "n": 575,
+      "nll": 3.410097122192383,
+      "top1": 0.17739130556583405,
+      "correct": 102,
+      "correct_count_provenance": "Direct integer field in new verified RESULT/SELECTION",
+      "record_provenance": "Single revised V2 run,8 fixed DEV candidates,held once after seal"
+    },
+    {
+      "method": "bp32",
+      "method_name": "Original FP32 BP32",
+      "alpha": 0.25,
+      "split": "dev",
+      "group": "current",
+      "n": 83,
+      "nll": 4.393805503845215,
+      "top1": 0.09638553857803345,
+      "correct": 8,
+      "correct_count_provenance": "Unique integer inferred from published F32 mean*n; source metrics computes good.float().mean(); no new argmax",
+      "record_provenance": "Historical original prepared FIT and sealed EVALUATION only"
+    },
+    {
+      "method": "bp32",
+      "method_name": "Original FP32 BP32",
+      "alpha": 0.25,
+      "split": "dev",
+      "group": "past",
+      "n": 476,
+      "nll": 3.9882171154022217,
+      "top1": 0.054621849209070206,
+      "correct": 26,
+      "correct_count_provenance": "Unique integer inferred from published F32 mean*n; source metrics computes good.float().mean(); no new argmax",
+      "record_provenance": "Historical original prepared FIT and sealed EVALUATION only"
+    },
+    {
+      "method": "bp32",
+      "method_name": "Original FP32 BP32",
+      "alpha": 0.25,
+      "split": "dev",
+      "group": "protected",
+      "n": 504,
+      "nll": 2.886762857437134,
+      "top1": 0.2400793582201004,
+      "correct": 121,
+      "correct_count_provenance": "Unique integer inferred from published F32 mean*n; source metrics computes good.float().mean(); no new argmax",
+      "record_provenance": "Historical original prepared FIT and sealed EVALUATION only"
+    },
+    {
+      "method": "bp32",
+      "method_name": "Original FP32 BP32",
+      "alpha": 0.25,
+      "split": "held",
+      "group": "current",
+      "n": 96,
+      "nll": 5.242583751678467,
+      "top1": 0.09375,
+      "correct": 9,
+      "correct_count_provenance": "Unique integer inferred from published F32 mean*n; source metrics computes good.float().mean(); no new argmax",
+      "record_provenance": "Historical original prepared FIT and sealed EVALUATION only"
+    },
+    {
+      "method": "bp32",
+      "method_name": "Original FP32 BP32",
+      "alpha": 0.25,
+      "split": "held",
+      "group": "past",
+      "n": 544,
+      "nll": 4.101088047027588,
+      "top1": 0.06617647409439087,
+      "correct": 36,
+      "correct_count_provenance": "Unique integer inferred from published F32 mean*n; source metrics computes good.float().mean(); no new argmax",
+      "record_provenance": "Historical original prepared FIT and sealed EVALUATION only"
+    },
+    {
+      "method": "bp32",
+      "method_name": "Original FP32 BP32",
+      "alpha": 0.25,
+      "split": "held",
+      "group": "protected",
+      "n": 575,
+      "nll": 3.415254831314087,
+      "top1": 0.1756521761417389,
+      "correct": 101,
+      "correct_count_provenance": "Unique integer inferred from published F32 mean*n; source metrics computes good.float().mean(); no new argmax",
+      "record_provenance": "Historical original prepared FIT and sealed EVALUATION only"
+    },
+    {
+      "method": "bp64",
+      "method_name": "Original FP64 BP64",
+      "alpha": 0.25,
+      "split": "dev",
+      "group": "current",
+      "n": 83,
+      "nll": 4.393805980682373,
+      "top1": 0.09638553857803345,
+      "correct": 8,
+      "correct_count_provenance": "Unique integer inferred from published F32 mean*n; source metrics computes good.float().mean(); no new argmax",
+      "record_provenance": "Historical original prepared FIT and sealed EVALUATION only"
+    },
+    {
+      "method": "bp64",
+      "method_name": "Original FP64 BP64",
+      "alpha": 0.25,
+      "split": "dev",
+      "group": "past",
+      "n": 476,
+      "nll": 3.9882171154022217,
+      "top1": 0.054621849209070206,
+      "correct": 26,
+      "correct_count_provenance": "Unique integer inferred from published F32 mean*n; source metrics computes good.float().mean(); no new argmax",
+      "record_provenance": "Historical original prepared FIT and sealed EVALUATION only"
+    },
+    {
+      "method": "bp64",
+      "method_name": "Original FP64 BP64",
+      "alpha": 0.25,
+      "split": "dev",
+      "group": "protected",
+      "n": 504,
+      "nll": 2.886762857437134,
+      "top1": 0.2400793582201004,
+      "correct": 121,
+      "correct_count_provenance": "Unique integer inferred from published F32 mean*n; source metrics computes good.float().mean(); no new argmax",
+      "record_provenance": "Historical original prepared FIT and sealed EVALUATION only"
+    },
+    {
+      "method": "bp64",
+      "method_name": "Original FP64 BP64",
+      "alpha": 0.25,
+      "split": "held",
+      "group": "current",
+      "n": 96,
+      "nll": 5.242583751678467,
+      "top1": 0.09375,
+      "correct": 9,
+      "correct_count_provenance": "Unique integer inferred from published F32 mean*n; source metrics computes good.float().mean(); no new argmax",
+      "record_provenance": "Historical original prepared FIT and sealed EVALUATION only"
+    },
+    {
+      "method": "bp64",
+      "method_name": "Original FP64 BP64",
+      "alpha": 0.25,
+      "split": "held",
+      "group": "past",
+      "n": 544,
+      "nll": 4.101088047027588,
+      "top1": 0.06617647409439087,
+      "correct": 36,
+      "correct_count_provenance": "Unique integer inferred from published F32 mean*n; source metrics computes good.float().mean(); no new argmax",
+      "record_provenance": "Historical original prepared FIT and sealed EVALUATION only"
+    },
+    {
+      "method": "bp64",
+      "method_name": "Original FP64 BP64",
+      "alpha": 0.25,
+      "split": "held",
+      "group": "protected",
+      "n": 575,
+      "nll": 3.415254831314087,
+      "top1": 0.1756521761417389,
+      "correct": 101,
+      "correct_count_provenance": "Unique integer inferred from published F32 mean*n; source metrics computes good.float().mean(); no new argmax",
+      "record_provenance": "Historical original prepared FIT and sealed EVALUATION only"
+    }
+  ],
+  "gate_outcomes": [
+    {
+      "method": "ggn_quarter",
+      "dev": false,
+      "held": true,
+      "joint": false
+    },
+    {
+      "method": "ggn_shrink_7_32",
+      "dev": true,
+      "held": true,
+      "joint": true
+    },
+    {
+      "method": "bp32",
+      "dev": true,
+      "held": true,
+      "joint": true
+    },
+    {
+      "method": "bp64",
+      "dev": true,
+      "held": true,
+      "joint": true
+    }
+  ],
+  "interpretation": {
+    "all_comparisons_same_seed_stage_parent_and_original_data": true,
+    "new_extra_dev_candidate_searches": 8,
+    "old_eighteen_case_result": "original GGN17/18 remains immutable",
+    "new_composite_case_result": "17 historical cases +1 new repaired stage = composite18/18; not18new executions",
+    "original_ggn_gradient_based": true,
+    "new_shrink_gradient_calls": 0,
+    "no_new_bp_scoring_or_training": true,
+    "historical_held_already_seen": true,
+    "equal_quality_speedup_proven": false,
+    "global_optimum_proven": false,
+    "tradeoffs": [
+      "Relative to original GGN.25, the shrink gives up some current/past NLL gain and DEV correct counts, while improving protected counts enough to pass.",
+      "Relative to BP32, new held current and protected NLL are lower, while past NLL is higher; held correct counts are equal/current, higher/past and higher/protected.",
+      "New held current top1 remains9/96 versus parent10/96. Passing this NLL-based gate is not improvement in every metric."
+    ]
+  },
+  "new_work_for_this_comparison": {
+    "model_forwards": 0,
+    "gradient_calls": 0,
+    "npz_or_tensor_payload_decodes": 0,
+    "new_labels_decoded": 0,
+    "only_existing_metric_json_arithmetic": true
+  }
+}

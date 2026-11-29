@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.library.exact-v3-materialization-failures.v1",
+  "source": {
+    "file_name": "Hepta_WSP_Actual_Checkpoint_20261128.zip",
+    "file_id": "file_000000000c6881f6b0e4ee8db818bac3",
+    "library_file_id": "libfile_fde3_f-3a139de0171c8191b325802f7c17f4e8_2a707b49f4e88191b36ca8a6f555e3a2",
+    "version": 3,
+    "bytes": 214990834,
+    "sha256": "4009eb07ca22df1a209cd19393f4bae05c15f873830ad168d67e8ab774131e26"
+  },
+  "result_receipts": [
+    {
+      "path": "/home/qian-qi/.local/state/hepta-wsp-library-source-cd3d-20261129/MATERIALIZE_RESULT_V1.json",
+      "bytes": 726,
+      "sha256": "4702eb081b842d01f67c5043077982c49129a0fe43f34d62826dd4f258dd1951",
+      "version": "66306:28491728:726:1795931827378342245:1795931827378342245",
+      "result": {
+        "arrays_decoded": 0,
+        "destination": "/home/qian-qi/.local/state/hepta-wsp-library-source-cd3d-20261129/Hepta_WSP_Actual_Checkpoint_20261128.zip",
+        "elapsed_seconds": 180.00900315097533,
+        "helper_exit_code": -15,
+        "library_file_id": "libfile_fde3_f-3a139de0171c8191b325802f7c17f4e8_2a707b49f4e88191b36ca8a6f555e3a2",
+        "model_execution": 0,
+        "source_file_id": "file_000000000c6881f6b0e4ee8db818bac3",
+        "source_version": 3,
+        "status": "FAILED",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": true,
+        "training": 0
+      }
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-wsp-library-source-cd3d-20261129/attempt2/MATERIALIZE_RESULT_V2.json",
+      "bytes": 734,
+      "sha256": "8e070649dfebbde06fff05649bdfd282c4e8f8b3ed2e41045ff512878926e88e",
+      "version": "66306:28493179:734:1795932585229405126:1795932585229405126",
+      "result": {
+        "arrays_decoded": 0,
+        "destination": "/home/qian-qi/.local/state/hepta-wsp-library-source-cd3d-20261129/attempt2/Hepta_WSP_Actual_Checkpoint_20261128.zip",
+        "elapsed_seconds": 600.0051475859946,
+        "helper_exit_code": -15,
+        "library_file_id": "libfile_fde3_f-3a139de0171c8191b325802f7c17f4e8_2a707b49f4e88191b36ca8a6f555e3a2",
+        "model_execution": 0,
+        "source_file_id": "file_000000000c6881f6b0e4ee8db818bac3",
+        "source_version": 3,
+        "status": "FAILED",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": true,
+        "training": 0
+      }
+    }
+  ],
+  "first_partial": {
+    "bytes_observed_after_reap": 195035136,
+    "full_sha256": null,
+    "source": "bounded owned-directory metadata read after confirmed timeout"
+  },
+  "second_partial": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/.local/state/hepta-wsp-library-source-cd3d-20261129/attempt2/.Hepta_WSP_Actual_Checkpoint_20261128.zip.qn1tag74",
+    "sha256": "28fe9dbb4c2b1c208c15886cb9ac56c5e1d6a4855cb8502d80d42c6fabcf9b0e",
+    "size": 119799808,
+    "version": "66306:28491779:119799808:1795932581790416856:1795932581790416856"
+  },
+  "helper": {
+    "file_transfer": {
+      "bytes": 22262,
+      "sha256": "beea79b7ae838ff9b9a190121c17d912fd31a1ef44463d8ee64546f5ee273e1c"
+    },
+    "hosted_apps": {
+      "bytes": 15081,
+      "sha256": "147358d64f2d2c3da4cb48189b2f4090de2a424ed3694e27952803383d2e17e6"
+    },
+    "contents_unmodified": true,
+    "implementation_not_inspected": true
+  },
+  "disposition": {
+    "both_statuses": "KNOWN_FAILED_TIMEOUT_REAPED",
+    "completed_archive": false,
+    "partial_archives_retained": true,
+    "partial_used_as_verified_source": false,
+    "manual_range_assembly": false,
+    "new_model_forwards": 0,
+    "array_decodes": 0,
+    "training": 0,
+    "next_attempt_budget_authorized_seconds": 1800,
+    "next_attempt_uses_fresh_prepare_and_official_helper": true
+  }
+}

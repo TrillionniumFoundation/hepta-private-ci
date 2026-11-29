@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.ggn.posthoc-s4-shrink-source-review-addendum.v1",
+  "reviewer": "root/neuron_resume",
+  "date_utc": "2026-11-29",
+  "supersedes_no_prior_bytes": true,
+  "prior_review": {
+    "git_blob": "b8d783d579ddf331961686719d0c6f053955a892",
+    "bytes": 6239,
+    "sha256": "e2cb3f6391ede0d14c166c9f8c5818623217e12e41292f2edb4196d858f14feb"
+  },
+  "finding": "NPY_MEMBER_VERSUS_NUMERIC_PAYLOAD_PIN_LAYER_MISMATCH",
+  "generator_source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "ce1e327e74d148d876d3ad6d2276eac7cfed2e7e",
+    "path": "qualification/hcsn-transport-ggn-20261129/seal_transport_results.py",
+    "git_blob": "4f4b52f2854b60d8bd9ca2b4a8a29c115e45ad52",
+    "bytes": 20248,
+    "sha256": "0d7c4a902e28fa0f83cfea9d08238c61ae44905cd3748bfe4eba3e95bf26840f",
+    "source_identity_kind": "Published readable formatted source; this review does not relabel it as the original executed raw source SHA."
+  },
+  "source_evidence": {
+    "producer": "payload=archive.read(f's{stage}.npy'); payload_sha256=sha_bytes(payload); metadata is then added via npy_header(payload).",
+    "hash_domain": "complete uncompressed original NPY member, including magic/version/header and numeric data",
+    "consumer": "new v1 decode_selected hashes array.tobytes(order='C') after NumPy decoding",
+    "consumer_hash_domain": "numeric data bytes only, excludes NPY framing",
+    "consequence": "The two hash domains cannot be compared as identical pins. The original index field name payload_sha256 did not by itself establish ndarray.tobytes semantics."
+  },
+  "failure_status": {
+    "reported_by": "root/wsp_resume",
+    "reported_external_wall_seconds": 3.16039,
+    "reported_exit_code": 1,
+    "reported_reaped": true,
+    "reported_forward_calls": 0,
+    "reported_held_reads": 0,
+    "reported_basis_dev_and_raw_decoded": true,
+    "independent_result_read_by_this_reviewer": false
+  },
+  "review_correction": "The earlier static review verified the proposed arithmetic, gate/seal ordering and budget but failed to check the generator definition of the original payload_sha256 field. Its PASS is retained as historical review output, not evidence that V1 pins were operationally correct. This append records the missed interface contract.",
+  "next_scope": "Retain the failed run. Read-only member/header/data SHA verification can distinguish framing mismatch from actual file drift; only then prepare a new explicitly versioned protocol/source with correct domains and root approval. Do not retry old V1 or relax original whole-file pins.",
+  "cost": {
+    "new_scientific_executions": 0,
+    "numeric_array_decodes": 0,
+    "labels_read": 0,
+    "model_forwards": 0,
+    "source_only_reads": true
+  }
+}

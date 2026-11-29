@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.laya.scorer3.final-runner-root-review.v1",
+  "status": "PASS_STATIC_SOURCE_REVIEW_AWAITING_ORIGINAL_FULL_CI_AND_FINAL_PLAN",
+  "reviewer": "root",
+  "sources": [
+    {
+      "role": "inner_v4",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "2a7552022c6d04090bbab496544b878bc37f9718",
+      "bytes": 31754,
+      "sha256": "60e2f7a124a4cd437b674e71d2d00fa49e802d4c2703a39cd77c423f6d0f4ff4"
+    },
+    {
+      "role": "outer_v2",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "cee300c505e83378df77b6ffe1aff4f568c37f34",
+      "bytes": 17250,
+      "sha256": "404a513ba26b15d74291f9bc49244033d690b36612de81b478480a83bcb63c8b"
+    },
+    {
+      "role": "protocol_v2",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "c5f061756a5f237568ae4c641fef2c65f370491d",
+      "bytes": 26988,
+      "sha256": "3fdc25e2e2fbd66e8ab961ea126fb5543c466af4347a66939324bbf9c5e22903"
+    },
+    {
+      "role": "existing_metadata_preflight",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "d3ec9d3822195cbd01f58c3a513ee3ccdf928226",
+      "bytes": 1783,
+      "sha256": "2811269c3d0ce4736c81b4ab2d847f26562d47f85ea4bfd8da24f127ffca9c83"
+    }
+  ],
+  "review_basis": {
+    "inner": "V2 was fully read; V3 changes were fully reconstructed and reviewed; V4 full bytes were independently read and hashed and the whole V3-to-V4 diff was recomputed. Only the supervisor hard AS ceiling changes from512MiB to16GiB; soft512MiB and each child budget are unchanged.",
+    "outer": "The complete17250-byte source was read. The source-bound plan, create-only claim, single inner launch, original90-second window, privilege/capability admission, parent-death signal race handling, fixed inherited limits, full inner exit/reap timing, result authentication and terminal failure accounting were reviewed.",
+    "protocol": "The complete26988-byte updated protocol and existing1783-byte source/host metadata receipt were read and rehashed. No extra metadata probe or scientific work was performed by this reviewer.",
+    "upstream": "Root opened and read the relevant original kernel wait_task_zombie/getrusage branches and documented waited-descendant/maxrss semantics. Outer wait4 CPU already contains the reaped inner descendants; it must not be added to per-child CPU again. Its maxrss is a maximum, not a simultaneous process-tree RSS sum."
+  },
+  "fixed_scope": {
+    "run_id": "laya-scorer3-split-fixed-5b426868-once-v1",
+    "runtime_commit": "5b426868b10048efd28f46c8ea3ba96acf462bf3",
+    "native_elf_sha256": "3a39a17b40daa17005b9458f66ce3ef3de35811e794b8da2979982af0453a8f3",
+    "packet_sha256": "051fc70e6823daaedeb4ccfb041608d5d331e7a89f36441b927a7df3029bed47",
+    "scientific_children": 2,
+    "checker_children": 1,
+    "cohort_phases": 4,
+    "row_suffixes": 2048,
+    "linear_calls": 6144,
+    "logical_scalar_products_charged_upper": 22034432,
+    "scalar_error_comparisons": 43008,
+    "argmax_equality_pairs": 2048,
+    "final_absolute_error_limit": 0.00001,
+    "encoder_forwards": 0,
+    "gradient_steps": 0,
+    "calibrator_fits": 0,
+    "label_decodes": 0,
+    "parameter_writes": 0
+  },
+  "resources": {
+    "supervisor_CPU_seconds": 30,
+    "supervisor_AS_soft_bytes": 536870912,
+    "supervisor_AS_hard_bytes": 17179869184,
+    "supervisor_RSS_bytes": 268435456,
+    "children": {
+      "native": {
+        "CPU_seconds": 10,
+        "wall_seconds": 20,
+        "AS_bytes": 536870912,
+        "RSS_bytes": 268435456
+      },
+      "reference": {
+        "CPU_seconds": 20,
+        "wall_seconds": 30,
+        "AS_bytes": 17179869184,
+        "RSS_bytes": 2147483648
+      },
+      "checker": {
+        "CPU_seconds": 5,
+        "wall_seconds": 10,
+        "AS_bytes": 536870912,
+        "RSS_bytes": 268435456
+      }
+    },
+    "outer_wait4_derived_aggregate_CPU_seconds": 65,
+    "outer_wait4_derived_maxrss_bytes": 2147483648,
+    "whole_original_wall_seconds": 90,
+    "kill_reap_grace_seconds": 5,
+    "qualification": "Polling is cooperative. The parent self/RSS checks remain separate. No partial or unknown work is refunded and missing terminal evidence is not treated as reaping."
+  },
+  "primary_sources": [
+    "https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux.git/+/c17fdf62aeecbbaf2c2fd5c494e2089c02b0e75b/kernel/exit.c",
+    "https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux.git/+/refs/tags/v6.1/kernel/sys.c",
+    "https://man7.org/linux/man-pages/man2/getrusage.2.html",
+    "https://man7.org/linux/man-pages/man2/PR_SET_PDEATHSIG.2const.html"
+  ],
+  "peer_reviews": [
+    {
+      "git_blob": "7a2d6c47608333a4ca00ac854a814e7ff4ed9e40",
+      "bytes": 12506,
+      "sha256": "42242621f44d0232030c37e370f4aea40eb4ec59b3be994af209dbbe3afdb183"
+    },
+    {
+      "git_blob": "542b57fa2bc260da54c04002788893f13f3dcd70",
+      "bytes": 3580,
+      "sha256": "1ada62ec5735bc47cc3b5d271cbae6cf66a907281e6ae580538720cc66315036"
+    }
+  ],
+  "remaining": "Original full Runtime CI46239506378 must complete successfully. The final exact plan must bind those actual receipts and these unchanged source/input identities before the owner performs the single original-key execution.",
+  "limits": {
+    "actual_numerical_qualification": false,
+    "new_task_efficacy": false,
+    "whole_parameter_ball_f32_proof": false,
+    "global_ndu_qualification": false,
+    "production_eligibility": false,
+    "complete_dynamic_loader_attestation": false
+  },
+  "reviewer_activity": {
+    "new_neural_calls": 0,
+    "new_controls": 0,
+    "source_reads": true,
+    "whole_byte_sha_recounts": true,
+    "full_source_diff_reconstruction": true
+  }
+}

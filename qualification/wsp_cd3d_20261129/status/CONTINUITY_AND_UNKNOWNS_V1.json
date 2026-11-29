@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.wsp.execution-continuity-and-unknowns.v1",
+  "date_utc": "2026-11-29",
+  "execution_continuity": {
+    "continuous_twenty_hours_established": false,
+    "interaction_gap_recorded": true,
+    "statement": "The Nov29 resumed work is separate from the Nov28 active interval. No scheduled hourly task substitutes for active research."
+  },
+  "records": [
+    {
+      "id": "original_scratch_mapping_refresh",
+      "status": "UNKNOWN",
+      "reason": "Scratch execution became inaccessible after a truncated acknowledgement. The separate exact-source reconstruction and normal canonical CLI have new receipts; they do not retroactively change this record."
+    },
+    {
+      "id": "av_stream_custody_process",
+      "status": "UNKNOWN",
+      "reason": "Original acknowledgement and one same-key reconciliation timed out; no job ID was returned. No new-key resubmission or AV model rerun was performed.",
+      "original_archive": {
+        "bytes": 10293985,
+        "sha256": "6faa97d0344dee9a553214661e49ac2078bd733dd43247e53d7375d476d21672",
+        "identity_verified": true
+      },
+      "scratch_partial": {
+        "last_verified_bytes": 9371648,
+        "remaining_bytes": 922337,
+        "availability": "UNAVAILABLE"
+      },
+      "tar_metadata_inventory": {
+        "members": 24,
+        "extracted_or_scientifically_recomputed": false
+      },
+      "original_science_status": "Previously completed PASS retained separately; archive custody completion is not inferred."
+    },
+    {
+      "id": "first_unsealed_jensen_scratch_draft",
+      "status": "NOT_EXECUTED",
+      "reason": "The scratch draft was not protocol-sealed or run. The published Jensen V2 has distinct source, pre-execution review, exclusive claims, controls and science receipts."
+    },
+    {
+      "id": "ndu_original_source_preparation",
+      "status": "UNKNOWN",
+      "reason": "The original source-write acknowledgement timed out. Exact payload and code remain in ndu_conditional_compiler_v1/SOURCE_PREPARATION_UNKNOWN_V1.json. The later new directory and sole 10-control run are independently recorded."
+    },
+    {
+      "id": "old_geometry_finite_owner_manifest",
+      "status": "PENDING_ORIGINAL_ARTIFACT_ACCESS",
+      "reason": "Original geometry result was read and passed before scratch loss; its byte custody/finite manifest cannot be reclassified from the new Jensen result. No geometry numerical rerun.",
+      "result": {
+        "bytes": 167939,
+        "sha256": "c2ac8c3ea307f83a26b1afc94ee34a7ea1c27c93992134d6bf0c06909abde350"
+      }
+    },
+    {
+      "id": "pocket4_live_execution_binary_identity",
+      "status": "NOT_CAPTURED",
+      "reason": "The prior unit observation showed MainPID zero with rapid auto-restart/exit 6. A declared path identity would not by itself identify an actually running executable."
+    }
+  ],
+  "resource_accounting": {
+    "new_jensen_model_forwards": 0,
+    "new_jensen_training_steps": 0,
+    "new_ndu_model_forwards": 0,
+    "new_ndu_training_steps": 0,
+    "beta_ggn_science_reruns": 0,
+    "production_model_mutations": 0
+  },
+  "scope": "Unknown acknowledgements remain unknown. Completed static analysis, finite arithmetic, source identity checks and synthetic controls are not promoted to model-quality, production or global-NDU claims."
+}

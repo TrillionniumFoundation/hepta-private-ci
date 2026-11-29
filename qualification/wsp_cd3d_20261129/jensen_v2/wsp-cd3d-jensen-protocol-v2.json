@@ -1,0 +1,156 @@
+{
+  "schema": "hepta.fixed_gallery.jensen_protocol.v2",
+  "study_id": "cd3d-jensen-v2",
+  "status": "SEALED_BEFORE_CONTROLS_AND_SCIENCE_REQUIRES_PEER_REVIEW",
+  "supersedes": {
+    "status": "OLD_SCRATCH_DRAFT_UNEXECUTED_AND_UNSEALED",
+    "reason": "Old local executor unavailable; this is a new independently identified version, all exact prefixes rather than approximate prefix selection."
+  },
+  "sources": {
+    "wsp-cd3d-jensen-bounds-v2.py": {
+      "bytes": 15890,
+      "sha256": "738c44ad00ce4f858192ccf40a90675394d2c07a11c3d99677376d2cdee4b799"
+    },
+    "wsp-cd3d-jensen-controls-v2.py": {
+      "bytes": 6345,
+      "sha256": "b546494289ee260c5b340047c0804a78bcb57075f2364bbb8a6d020da6d3a097"
+    },
+    "wsp-cd3d-jensen-supervisor-v2.py": {
+      "bytes": 7735,
+      "sha256": "1dc4204708f86bc1ff1b6c5791499479257a1127881165b5702b53397bd40a9f"
+    }
+  },
+  "host": "ai395",
+  "interpreter": "/home/qq/.venvs/rocm10/bin/python",
+  "interpreter_policy": "Existing Python 3.14 interpreter is identified from /proc/self/exe before controls; science requires exactly the same executable SHA, path, version and source/review/protocol identities.",
+  "resources": "One CPU thread, existing NumPy only. No GPU allocation/provider submission/package installation. Actual basis already resident on this authorized research host; transfer and accelerator setup would exceed the expected finite arithmetic work.",
+  "counts": {
+    "control_methods": 10,
+    "control_launches": 1,
+    "scientific_launches": 1,
+    "automatic_retries": 0
+  },
+  "budgets": {
+    "controls": {
+      "external_wall_seconds": 15,
+      "cpu_seconds": 10,
+      "address_space_bytes": 134217728,
+      "stdout_bytes": 1048576,
+      "stderr_bytes": 1048576
+    },
+    "science": {
+      "external_wall_seconds": 70,
+      "cpu_seconds": 60,
+      "child_alarm_seconds": 60,
+      "required_child_wall_seconds_max": 60,
+      "address_space_bytes": 268435456,
+      "stdout_bytes": 1048576,
+      "stderr_bytes": 1048576
+    }
+  },
+  "timeout_cleanup": {
+    "term_seconds": 1,
+    "kill_seconds": 3,
+    "only_owned_child_process_group": true,
+    "required_reap": true,
+    "no_science_relaunch_after_unknown": true
+  },
+  "source_inputs": [
+    {
+      "seed": 137,
+      "path": "/home/qq/.local/share/hepta-research/hcsn-rls-edit-1140569/run/137/basis.npz",
+      "bytes": 2319209,
+      "sha256": "af7f96eaf1e3de6cb997678fea34be8d05e77ac2d0f4fc6074d9daeb6c93cfd2"
+    },
+    {
+      "seed": 311,
+      "path": "/home/qq/.local/share/hepta-research/hcsn-rls-edit-1140569/run/311/basis.npz",
+      "bytes": 2319870,
+      "sha256": "d2e905d67b336ba3091825076d91986db9e50bc2f84b0bf491f7d3c69d05ba5b"
+    },
+    {
+      "seed": 557,
+      "path": "/home/qq/.local/share/hepta-research/hcsn-rls-edit-1140569/run/557/basis.npz",
+      "bytes": 2320694,
+      "sha256": "18ea07d54ef3788ef4ca7b393c087cba7447a84e69061a28e496a9ec0b19e772"
+    }
+  ],
+  "allowed_arrays": [
+    {
+      "key": "text",
+      "shape": [
+        72,
+        96
+      ],
+      "dtype": "<f4"
+    },
+    {
+      "key": "W0",
+      "shape": [
+        96,
+        256
+      ],
+      "dtype": "<f4"
+    }
+  ],
+  "gallery_definition": "Float64(text) @ Float64(W0), divided by Float64 sqrt(sum(raw_gallery**2)) per row; every norm must be >1e-12. Save every resulting little-endian F64 word. The theorem concerns exactly these saved dyadic real values; no old environment/gallery result is inherited, even if SHA matches.",
+  "theorem": "For every ||u||_2<=1 and any nonempty off-class subset S, denominator >=1+|S|exp(-12||mean_S(t_j-t_y)||)+sum_{j outside S,y}exp(-12||t_j-t_y||). Jensen then Cauchy. Each integer lower approximation is outward. Maximum of valid lower bounds is valid; exact reciprocal gives a necessary confidence upper bound.",
+  "prefix_family": "For each y, sort the other 71 classes by exact norm ceil at 2^-96 and class id. Enumerate all 71 prefixes. Retain maximum exact lower denominator plus individual-pair baseline; ties preserve prior smallest prefix.",
+  "arithmetic": {
+    "gallery_dyadic_exponent_max": 256,
+    "norm_scale_bits": 96,
+    "exponential_scale_bits": 256,
+    "range": "0<=x<=32",
+    "reduction": 32,
+    "odd_order": 63,
+    "even_order": 64,
+    "outward_squarings": 5,
+    "retained_transcendental_calls": 0,
+    "independent_control_reference": "Exact Fraction Taylor119/120 at x/64 followed by exact rational power64; tests include endpoints and x=1/3."
+  },
+  "scientific_work_exact": {
+    "basis_files_read": 3,
+    "basis_bytes_read": 6959773,
+    "array_decodes": 6,
+    "gallery_matrix_products": 3,
+    "class_bounds": 216,
+    "pair_witnesses": 7668,
+    "prefix_witnesses": 15336,
+    "exact_norm_upper_calls": 23004,
+    "exponential_intervals": 23004,
+    "taylor_interval_terms": 1472256,
+    "outward_interval_squarings": 115020,
+    "gallery_bytes_written": 442368
+  },
+  "forbidden_work": {
+    "label_array_decodes": 0,
+    "held_array_decodes": 0,
+    "model_forwards": 0,
+    "gradient_steps": 0,
+    "model_fits": 0,
+    "checkpoint_mutations": 0,
+    "svd_calls": 0,
+    "external_network_calls_in_child": 0
+  },
+  "outputs": {
+    "result_max_bytes": 1048576,
+    "gallery_files": 3,
+    "gallery_bytes_each": 147456,
+    "complete_stdout_stderr": true,
+    "process_receipt": true,
+    "exclusive_run_claim": true,
+    "record_failures_without_retry": true
+  },
+  "inference_limits": [
+    "Ideal real logit layer only, saved F64 gallery and ||u||<=1",
+    "No certificate for actual FP32 rounding, arbitrary gallery edits or shared-W reachability",
+    "No label-specific accuracy, attainable optimum, external efficacy or global NDU claim",
+    "Original free-C experiment changes gallery and is outside this certificate",
+    "New raw gallery differs from the checkpoint's uncomputed exact real normalization; identity is saved bytes"
+  ],
+  "current": {
+    "controls_executed": 0,
+    "science_executed": 0,
+    "results_observed": 0
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "schema": "hepta.wsp.fixed-avtext-price-channel-mathematical-semantics.v1",
+  "status": "SOURCE_AND_HISTORICAL_RECORD_AUDIT_COMPLETE_NO_NEW_NUMERICAL_EXECUTION",
+  "created_utc_date": "2026-11-29",
+  "scope": {
+    "profile": "The frozen 126-tensor, 813139-word, width-96, six-layer, four-atom AVText lookup profile used by the d5a046 NumPy TEXT reference and c1ae4 Runtime qualification.",
+    "restriction": "This source audit does not characterize every Hepta Neuron, Laya, or live HeptaTrader model.",
+    "amendment_to": {
+      "path": "qualification/wsp_cd3d_20261129/mechanism_boundaries/SIX_MODULE_SOURCE_BOUNDARIES_V1.json",
+      "blob": "e5605625464cfa0fd1c7115a904d14622d5c7184",
+      "bytes": 29077,
+      "sha256": "8bda86d5fc72a7b7327b2319427fdb2044d0519d2ce1bde0e4865a7d203afc7f",
+      "original_bytes_unchanged": true
+    },
+    "conclusion": "The two fixed price channels have source-supported He-Xiong equity E and credit-loss L semantics, in that order and rescaled by 1/20. They should no longer be described as entirely anonymous columns. This does not establish the ordinary European Call/Put positive-part payoff pair, trading buy/sell actions, a policy, or realized financial PnL.",
+    "no_new_forward": true,
+    "no_new_labels": true,
+    "no_checkpoint_decode": true,
+    "no_new_law_npz_payload_decode": true,
+    "no_training": true,
+    "no_weight_edit": true
+  },
+  "three_distinct_semantic_levels": [
+    {
+      "level": "Mathematical financial-structure values",
+      "status": "ESTABLISHED_BY_EXPLICIT_FORMULAS_AND_SAME_TABLE_HISTORICAL_COMPARISON",
+      "mapping": "p0 is the active-mass-weighted E/20 feature; p1 is the active-mass-weighted L/20 feature. E is stopped-diffusion continuation equity; L=d0-d is the loss relative to the same-discount no-default bond."
+    },
+    {
+      "level": "Literal ordinary European Call/Put pair",
+      "status": "NOT_ESTABLISHED_AND_NOT_THE_FORMULAS_IMPLEMENTED_BY_THE_READ_SOURCES",
+      "mapping": "No payoff (S_T-K)^+ and (K-S_T)^+ terminal pair is used in the read price constructors. Limited-liability equity and default loss may be described as option-like only with that qualification; this audit does not replace E/L by vanilla Call/Put."
+    },
+    {
+      "level": "Trading actions and monetary performance",
+      "status": "NOT_BOUND_BY_THIS_PROFILE_OR_THE_READ_SOURCE_CHAIN",
+      "mapping": "The AVText profile predicts among 72 paired CREMA-D text classes. There is no source-bound mapping from these two internal features to buy/sell, positions, transaction costs, capital constraints or realized PnL in this audited profile."
+    }
+  ],
+  "primary_source_bindings": [
+    {
+      "role": "exact_law",
+      "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "04968cc615f6a8c86e3ce501bb37bf53e34e0823",
+      "path": "qualification/hcsn_sustained_20261128/analytic_encoder/exact_law.py",
+      "blob": "4583827336c95e5e80eb5ddd2034dc0f56805d3e",
+      "bytes": 4546,
+      "sha256": "c059fa9c16726aed1377c78523b0de3c293745f328eeb9f48237ba635273f00a",
+      "full_utf8_read": true,
+      "source_executed_this_audit": false
+    },
+    {
+      "role": "torch_prices",
+      "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "04968cc615f6a8c86e3ce501bb37bf53e34e0823",
+      "path": "qualification/hcsn_sustained_20261128/differentiable_law/torch_prices.py",
+      "blob": "c983b96683eece73c4605bfb6b677fad4e806380",
+      "bytes": 4491,
+      "sha256": "eaa55bf08b52da1cc9607b4f7b8e470cb4471a7ca6e2d3a0171a707d1b32c584",
+      "full_utf8_read": true,
+      "source_executed_this_audit": false
+    },
+    {
+      "role": "model_derivation",
+      "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "04968cc615f6a8c86e3ce501bb37bf53e34e0823",
+      "path": "qualification/hcsn_sustained_20261128/resolvent/MODEL.zh.md",
+      "blob": "c61fa73b5324781dec912b266c1ed90698ddef26",
+      "bytes": 5881,
+      "sha256": "f869b6e3fa10adb44b44ddb59a1f183b1c4174924a4bb2d49ca31c80779c449f",
+      "full_utf8_read": true,
+      "source_executed_this_audit": false
+    },
+    {
+      "role": "scalar_resolvent",
+      "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "04968cc615f6a8c86e3ce501bb37bf53e34e0823",
+      "path": "qualification/hcsn_sustained_20261128/resolvent/closed_form.py",
+      "blob": "4e5be53793906877b5b3f6829a8581e9316212ab",
+      "bytes": 4035,
+      "sha256": "f5460765e8309e3c6ecda45806e39e6c4c05d6db91ed4f34cf0f311e7ac074e8",
+      "full_utf8_read": true,
+      "source_executed_this_audit": false
+    },
+    {
+      "role": "historical_table_check_source",
+      "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "04968cc615f6a8c86e3ce501bb37bf53e34e0823",
+      "path": "qualification/hcsn_sustained_20261128/analytic_encoder/check.py",
+      "blob": "72a82701a19575095e87f95fb5316322c1b89967",
+      "bytes": 3906,
+      "sha256": "e9e92f25046a9bbd75f032f3f2cfe06c861521f43dc85cad0aa0c659cf8210e4",
+      "full_utf8_read": true,
+      "source_executed_this_audit": false
+    },
+    {
+      "role": "historical_table_check_result",
+      "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "04968cc615f6a8c86e3ce501bb37bf53e34e0823",
+      "path": "qualification/hcsn_sustained_20261128/analytic_encoder/verified.json",
+      "blob": "f39526f365d6c7c8ec037dbcf70e8f0657f77a10",
+      "bytes": 1457,
+      "sha256": "c161f890882663a73995b7b0f52070cb6d6bf32c906f090d907b018d3d438ef6",
+      "full_utf8_read": true,
+      "source_executed_this_audit": false
+    }
+  ],
+  "additional_fixed_sources": [
+    {
+      "role": "original PyTorch law consumer and ablation indexing",
+      "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "blob": "c6976977202eb48ce06a91c23d49cd5467b10fbe",
+      "original_path": "/home/qq/.local/share/hepta-research/hcsn-cremad-e0bf-20261127/src/hcsn_temporal.py",
+      "bytes": 5923,
+      "sha256": "1c5ee332f549e3d9ffbff21bfeeef0e181d34e0606e5c27b38bcc66a48ae5eec",
+      "full_source_read": true
+    },
+    {
+      "role": "original AVText model constructor",
+      "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "blob": "d1738f5233eecaca9b15181091d7d33407fb6c80",
+      "original_path": "/home/qq/.local/share/hepta-research/hcsn-cremad-e0bf-20261127/src/encoder.py",
+      "bytes": 2080,
+      "sha256": "1c5ee669c47adaca3bec2ae3def64aec117596c8628345beb300e143628824df",
+      "full_source_read": true
+    },
+    {
+      "role": "NumPy reference and historical state columns",
+      "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "blob": "eb522614adeaf5109f17722fd69e2000fb8449a4",
+      "archive_member": "research_repro/hepta_full_encoder_forward_v1/forward_check.py",
+      "bytes": 24788,
+      "sha256": "d5a046e04c1cbbcde539250c49c1a5ab83e7d4a325cd18e0c2448c98330d7c0e",
+      "full_source_read": true
+    },
+    {
+      "role": "current fixed Runtime profile",
+      "repository_full_name": "TrillionniumFoundation/hepta-runtime",
+      "commit": "c1ae4b51f70224a1c75e5c01449d627b959c1dfa",
+      "path": "qualification/avtext_lookup_text_20261128/src/profile.rs",
+      "blob": "4e4ce6b5798b505de664104e96d15fbfd763fe23",
+      "bytes": 7393,
+      "sha256": "26a4b001247debdf5a5b7eeb11efa024a84dc62f7aa0328f920f1d3395727e63",
+      "full_source_read": true
+    },
+    {
+      "role": "original GGN protocol independently pins the common law/source/parent",
+      "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "ce1e327e74d148d876d3ad6d2276eac7cfed2e7e",
+      "path": "qualification/hcsn-transport-ggn-20261129/STUDY_PROTOCOL_V2.json",
+      "blob": "c038decc52f453a553a3b292304060fad437ac6e",
+      "bytes": 9945,
+      "sha256": "0b70d71f124ff31e37aaf3a41d5600ef0b2fb9efc57896479ec130cb3437b665",
+      "full_source_read": true
+    }
+  ],
+  "table_identity_and_provenance": {
+    "law_path_at_original_execution": "/home/qq/.local/share/hepta-research/hcsn-cremad-e0bf-20261127/src/law4.npz",
+    "law_sha256": "de7378f3c170750fb16d1280bcaa376a8904a207da32d268cac82525469e2ea4",
+    "archived_table": {
+      "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "04968cc615f6a8c86e3ce501bb37bf53e34e0823",
+      "path": "qualification/hcsn_sustained_20261128/crema/src/law4.npz",
+      "blob": "ca0a1370f20065af2f482539ca317f459b2b5afa",
+      "bytes": 330072,
+      "table_payload_not_fetched_in_this_audit": true
+    },
+    "original_parent_sha256": "cdf99ad47ae80967a97b861f8d539a073fdeadfb1a9768951e45f5b70f9ef8d4",
+    "original_CREMA_protocol": {
+      "path": "/home/qq/.local/share/hepta-research/hcsn-cremad-e0bf-20261127/src/PROTOCOL.md",
+      "bytes": 3529,
+      "sha256": "a1214c4b7db364cd17c7e7da966e61303bf906e2fa8fafb809a198d0b14aad6e",
+      "explicit_claim": "Reuses the verified RSICD temporal implementation and four-atom price table.",
+      "scope": "Historical author protocol, not a newly reproduced table-generation receipt."
+    },
+    "same_temporal_source_at_RSICD": {
+      "path": "/home/qq/.local/share/hepta-research/hcsn-rsicd-generation-1140569/model.py",
+      "bytes": 5923,
+      "sha256": "1c5ee332f549e3d9ffbff21bfeeef0e181d34e0606e5c27b38bcc66a48ae5eec"
+    },
+    "first_generation_provenance_status": "Original law4 first-generation command/producer execution receipt was not recovered in this bounded source audit. The explicit analytic constructor and its same-table historical comparator are recovered. They establish formula semantics and recorded parity, not a new bitwise recreation of the NPZ.",
+    "excluded_misbinding": "The separate paired_catalog/lawtable.py constructs law.npz with fields/center/dm/du/k, not this law4.npz schema. It is not used as proof of law4 provenance."
+  },
+  "exact_numeric_contract_from_analytic_constructor": {
+    "rate": 0.08,
+    "payout": 0.02,
+    "sigma": 0.23,
+    "tax": 0.27,
+    "recovery": 0.6,
+    "coupon": 6.39,
+    "principal_base": 61.68,
+    "maturity": 1,
+    "premium": 0.01,
+    "principal_rule": "P(u)=61.68*(1+0.28*u), u=tanh(drive) in [-1,1].",
+    "price_scale": "Both returned quote columns are divided by the numerical constant 20 before the fixed basis is cast to the table/grid dtype.",
+    "time_step": 0.25,
+    "state_coordinate": "x=log(V/B), four fixed positive-margin grid atoms; endogenous absorbing barrier is x=0.",
+    "current_profile_contract_parameters_trainable": false,
+    "alternate_source_warning": "AnalyticLaw has optional raw_sigma/raw_premium when learn_contract=True for another experiment. The audited 126-tensor lookup profile has nine law buffers, no such trainable contract parameters. These alternate parameters are not silently instantiated here."
+  },
+  "formula_binding": {
+    "notation": "T=maturity, q=r+premium, c=C/T, p=P/T, mu=r-payout-sigma^2/2; F=H_0(x,T), G=H_q(x,T), H_q=E_x[exp(-q*tau)1(tau<=T)] for tau=inf{t:X_t<=0}.",
+    "bond_and_loss": [
+      "A=exp(-q*T)*(p-c/q).",
+      "d(x)=c/q+A*(1-F)+(recovery*B/T-c/q)*G.",
+      "d0=c/q+A.",
+      "L(x)=d0-d(x)=A*F+(c/q-recovery*B/T)*G."
+    ],
+    "equity": [
+      "E is the killed-diffusion resolvent of continuation cash h(y)=payout*B*exp(y)-(1-tax)*C+d(y)-p, discounted at r.",
+      "The same endogenous B is obtained from value matching and smooth fit; MODEL.zh.md gives the explicit boundary and resolvent integrals.",
+      "Boundary conditions are E(0)=0 and E'(0+)=0. torch_prices returns E=0 for x<=0, and F=G=1 there.",
+      "At x<=0 the bond is recovery*B/T; L=d0-recovery*B/T. Credit loss is not implemented as a (K-S_T)^+ terminal function."
+    ],
+    "table_basis": [
+      "At fixed grid x_j, exact_law evaluates three principal drives u=-1,0,+1 using torch_prices.price.",
+      "Q_j(u)=stack(E(x_j,P(u)), L(x_j,P(u)))/20.",
+      "base_j=Q_j(0), slope_j=(Q_j(+1)-Q_j(-1))/2.",
+      "The fixed-table consumer uses law.pmid_j+u*law.pd_j.",
+      "The analytic constructor uses channel order equity then credit_loss; the original no_E mask removes index 0 and no_L removes index 1."
+    ],
+    "affine_inference": {
+      "classification": "STATIC_MATHEMATICAL_INFERENCE_FROM_SOURCE_FORMULAS_NOT_A_NEW_NUMERICAL_TEST",
+      "proof": "With x and all rates, sigma, tax, recovery, coupon and maturity fixed, F/G and their integration kernels are independent of P. A is affine in P; the displayed B numerator is affine in P and its denominator independent of P. Therefore B, L and the cash resolvent E are affine in P. Since P is affine in u, the three-point base/slope construction represents that real-arithmetic affine family. Floating-point evaluation/casting remains subject to the explicitly historical parity record.",
+      "limitation": "This proof does not turn the nonlinear recurrent network, its learned feedback, or downstream objective into an affine/global optimization problem."
+    },
+    "weighted_channel_readout": {
+      "source": "Original PyTorch Phys.forward and d5a046 forward_text.",
+      "formula": "p_k(t)=sum_j mass_j(t_after_update)*(pmid[j,k]+u_t*pd[j,k]), k=0,1.",
+      "meanings": [
+        "Active-population weighted, rescaled equity feature.",
+        "Active-population weighted, rescaled same-discount credit-loss feature."
+      ],
+      "averaging": "The mass sum is active mass, not generally 1; the readout is not divided by active mass. Refractory mass has no explicit term in this current readout.",
+      "temporal_use": "The two previous price features enter tanh(prices)*learned feedback in the next drive; current price features also enter the learned read projection.",
+      "historical_trace_columns": {
+        "7": "p0, source-supported E/20 population feature",
+        "8": "p1, source-supported L/20 population feature"
+      }
+    }
+  },
+  "units_and_boundary_limitations": {
+    "source_supported": "The source defines the relative log state, contract numbers, maturity 1, interval .25, and numerical factor 1/20. MODEL.zh.md explicitly distinguishes equity, credit loss and first-passage probability in meaning and dimension.",
+    "currency_and_market_time": "No real market currency, exchange instrument, lot size or conversion between one model time unit and actual market time is calibrated by this audited AVText source chain.",
+    "scaling": "Dividing by 20 is a fixed feature rescaling. It is not by itself proof that both channels have the same physical unit or that an activation is an executable option price.",
+    "finite_time_vs_stationary": "The E/L quotes use a locally frozen stationary contract and boundary; the population recurrence supplies moving boundary/refractory/reset dynamics separately. No dynamically optimal trading/free-boundary control follows from this local construction."
+  },
+  "historical_same_table_validation": {
+    "status": "EXISTING_RECORDED_RESULT_READ_IN_FULL_NOT_RERUN",
+    "source_blob": "72a82701a19575095e87f95fb5316322c1b89967",
+    "result_blob": "f39526f365d6c7c8ec037dbcf70e8f0657f77a10",
+    "result_sha256": "c161f890882663a73995b7b0f52070cb6d6bf32c906f090d907b018d3d438ef6",
+    "table_sha256": "de7378f3c170750fb16d1280bcaa376a8904a207da32d268cac82525469e2ea4",
+    "comparison": "table.prices(u,False) versus AnalyticLaw(table.grid,table.reset).for_input(...).prices(u,False), for torch.linspace(-1,1,129), all four atoms and both channels.",
+    "recorded_prices_max_absolute_error": 2.384185791015625e-7,
+    "recorded_kappa_absolute_error": 0,
+    "recorded_transition_knot_count": 4097,
+    "recorded_transition_knot_max_absolute_error": 6.556510925292969e-7,
+    "recorded_random_transition_interpolation_max_absolute_error": 9.834766387939453e-7,
+    "transition_domain_limit": "The original check also records outside_table_range_max_abs=0.19715356826782227. No claim of analytic transition parity outside the lookup interval is made.",
+    "new_values_evaluated_this_audit": 0,
+    "reproduction_limit": "This is a source-bound historical comparison record, not an independent rerun today, not exact byte equality, and not evidence of a new end-to-end benefit."
+  },
+  "consequence_for_weight_space_work": {
+    "now_closed": "The semantics of the two price columns as E/L, their order, their fixed analytic basis and their consumer locations are source-supported. They need not remain an unbounded anonymous-channel blocker.",
+    "unchanged_limits": [
+      "Neither mathematical correctness of E/L nor their nonconstant historic traces proves they improve the retrieval objective.",
+      "There is no newly identified faulty price-buffer value and no validated price-buffer repair from this source audit.",
+      "The current fixed-law buffers are distinct from learned drive/recurrent/wire/feedback/read/value/output tensors. Editing a buffer would alter the contract/table and requires a corresponding source-bound law admission gate.",
+      "No actual dedicated Belief, Continuation Q or NDU head is manufactured by giving E/L those names.",
+      "The standard European Call/Put pair and live HeptaTrader action/PnL semantics remain separate, unestablished mappings for this profile.",
+      "The historical state audit remains descriptive: its nonconstant, anticorrelated columns can now be named E/L features, but it still does not establish independent useful information, memory sufficiency, or causal task quality."
+    ]
+  },
+  "bounded_source_search_record": {
+    "source_only": true,
+    "original_commit": "04968cc615f6a8c86e3ce501bb37bf53e34e0823",
+    "relevant_complete_subtrees": [
+      "analytic_encoder",
+      "differentiable_law",
+      "resolvent",
+      "crema",
+      "rsicd_external",
+      "hcsn_continuous_20261127",
+      "hcsn_heldout_20261127",
+      "hcsn_research_20261127"
+    ],
+    "repository_default_branch_search": {
+      "query": "law4.npz",
+      "returned_results": 0,
+      "interpretation": "Index lookup only, not a repository absence proof."
+    },
+    "remote_pmid_search": {
+      "search_id": "d44993f20dde0a51ed871d7b2eae98205aa287f9120807157416db2490a418aa",
+      "state": "limited",
+      "reason": "read_bytes_limit",
+      "read_bytes": 16777216,
+      "files": 748,
+      "entries": 2468,
+      "results": 3,
+      "coverage_complete": false,
+      "interpretation": "Limited to selected .py source files; this bounded search does not prove no generator exists elsewhere."
+    },
+    "missing_rg_record": "/usr/bin/rg was absent on ai395 (exit 127); source metadata listings used bounded standard-library fallback. The earlier failed read route and missing executable are retained, not counted as source coverage.",
+    "all_scientific_execution_counters": {
+      "new_model_forwards": 0,
+      "new_label_reads": 0,
+      "new_array_payload_decodes": 0,
+      "new_tests": 0,
+      "new_gradients": 0,
+      "new_weight_writes": 0
+    }
+  }
+}

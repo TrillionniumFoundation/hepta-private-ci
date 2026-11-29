@@ -1,0 +1,141 @@
+{
+  "schema": "hepta.laya.scorer3.final-execution-binding-root-review.v1",
+  "reviewed_at_utc": "2026-11-29 09:19:45 UTC",
+  "status": "PASS_FINAL_FIXED_PLAN_SINGLE_ORIGINAL_EXECUTION_AUTHORIZED",
+  "authorization_scope": "The user already authorized this bounded research implementation and validation. This records completed internal review, not a new user-permission request.",
+  "run_id": "laya-scorer3-split-fixed-5b426868-once-v1",
+  "host": "ai395",
+  "plan": {
+    "blob": "88f50b49769594d0d87936b54d93def78a1d0465",
+    "bytes": 10981,
+    "sha256": "aa6e961a4df91ab6f7c691c06ae8c7d329d896994415d51f533eed588acd8edc"
+  },
+  "protocol": {
+    "blob": "38f2b1039e6c689e23c170936ec80174edb89b38",
+    "bytes": 31605,
+    "sha256": "289aa9605583eb00b17ab61bb3466d161b56fc7c4a5e285efd496b80d0c0ecad"
+  },
+  "compiled_source": "5b426868b10048efd28f46c8ea3ba96acf462bf3",
+  "source_identity": "8cadafda223dab45f37319bf240872abc207847818d5a708d9d3ae1897e35b70",
+  "verified_inputs": {
+    "inner_sha256": "60e2f7a124a4cd437b674e71d2d00fa49e802d4c2703a39cd77c423f6d0f4ff4",
+    "outer_sha256": "404a513ba26b15d74291f9bc49244033d690b36612de81b478480a83bcb63c8b",
+    "native_sha256": "3a39a17b40daa17005b9458f66ce3ef3de35811e794b8da2979982af0453a8f3",
+    "reference_sha256": "8828e98494b11ec9f03d93b64248c8225917cbf13cc84a702d4be827f45abd73",
+    "checker_sha256": "942bfb6c325fbeb22ce3a419865d7be07842edda42e8f4bd69a93c22a965a5d4",
+    "packet_sha256": "051fc70e6823daaedeb4ccfb041608d5d331e7a89f36441b927a7df3029bed47"
+  },
+  "source_reviews": {
+    "original_root_runner": "3f7f1270073fcdca324b56fb867fc8adef99ad34",
+    "original_peer_runner": "7a2d6c47608333a4ca00ac854a814e7ff4ed9e40",
+    "peer_protocol_metadata": "542b57fa2bc260da54c04002788893f13f3dcd70",
+    "peer_final_plan": "82d65c786a81f5815c015d7507ba6d7022f85167",
+    "final_root_v2_to_v3_diff": "15 changed metadata paths only; mathematical/source/input/threshold/budget/resource/sequencing objects unchanged"
+  },
+  "ci": [
+    {
+      "run": 46239393572,
+      "attempt": 1,
+      "status": "success",
+      "exact_job": 141272545787,
+      "exact": "success",
+      "prospective_job": 141272546701,
+      "prospective": "skipped by original push event predicate"
+    },
+    {
+      "run": 46239506406,
+      "attempt": 1,
+      "status": "success",
+      "exact_job": 141272885551,
+      "exact": "success",
+      "prospective_job": 141272885713,
+      "prospective": "success"
+    },
+    {
+      "run": 46239506378,
+      "attempt": 1,
+      "status": "success",
+      "exact_job": 141272885583,
+      "exact": "success",
+      "successful_exact_steps": 31,
+      "prospective_job": 141272885687,
+      "prospective": "success",
+      "successful_prospective_steps": 25
+    }
+  ],
+  "ci_verification": "Root read all six original run/job receipts; byte sizes and SHA match final plan. First four were independently decoded from existing lossless evidence carriers; last two full final immutable blobs were read. All original run heads match compiled source and attempt1. No reruns or gate changes.",
+  "execution_limits": {
+    "whole_window_seconds": 90,
+    "native": {
+      "wall_seconds": 20,
+      "cpu_seconds": 10,
+      "address_space_bytes": 536870912,
+      "rss_bytes": 268435456
+    },
+    "reference": {
+      "wall_seconds": 30,
+      "cpu_seconds": 20,
+      "address_space_bytes": 17179869184,
+      "rss_bytes": 2147483648
+    },
+    "checker": {
+      "wall_seconds": 10,
+      "cpu_seconds": 5,
+      "address_space_bytes": 536870912,
+      "rss_bytes": 268435456
+    },
+    "child_file_bytes": 2097152,
+    "child_open_files": 128,
+    "poll_seconds": 0.02,
+    "kill_reap_grace_seconds": 5
+  },
+  "charged_work": {
+    "scientific_children": 2,
+    "cohort_phases": 4,
+    "row_suffixes": 2048,
+    "linear_calls": 6144,
+    "logical_scalar_products_charged_upper": 22034432,
+    "encoder_forwards": 0,
+    "gradient_steps": 0,
+    "calibrator_fits": 0,
+    "label_decodes": 0,
+    "parameter_writes": 0,
+    "checker_children": 1
+  },
+  "acceptance": {
+    "threshold": 0.00001,
+    "four_final_pairs": [
+      "Native parent vs Torch parent",
+      "Native candidate vs Torch candidate",
+      "Native parent vs original cached parent",
+      "Torch parent vs original cached parent"
+    ],
+    "requirements": "Each full3584-logit comparison has maximum absolute error<=1e-5 and identical first-index argmax for all512rows. All10stages finite. False masks equal exact F32-10000 bits; true masks copy own unmasked bits; all-false rows choose index0.",
+    "all_stage_scalar_error_comparisons": 35840,
+    "additional_cached_parent_scalar_error_comparisons": 7168,
+    "total_scalar_error_comparisons": 43008,
+    "argmax_equality_pairs": 2048,
+    "stage_error_threshold": "None; intermediate errors are diagnostic, no added error gate.",
+    "no_extra_forward_for_check": true
+  },
+  "allowed_next_action": "After the already-in-progress create-only byte staging confirms all eight exact final files and their fixed SHA, launch the existing reviewed outer V2 once with this exact plan SHA and original run key. Retain all resulting success/failure/raw output and process records. No additional review round is needed for unchanged byte staging.",
+  "replay_rules": {
+    "automatic_retry": false,
+    "new_candidate_or_tolerance": false,
+    "original_key_only": true,
+    "unknown_launch_requires_same_intent_reconciliation": true
+  },
+  "pre_execution_state": {
+    "actual_suffix_calls": 0,
+    "checker_calls": 0,
+    "new_encoder_forwards": 0,
+    "new_parameter_writes": 0
+  },
+  "boundaries": {
+    "research_suffix_only": true,
+    "production_deployment": false,
+    "new_model_quality_claim": false,
+    "whole_model_encoder_execution": false,
+    "full_split_f32_edit_ball_proof": false
+  }
+}

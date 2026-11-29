@@ -1,0 +1,132 @@
+{
+  "schema": "hepta.wsp.primary_literature_refresh.v1",
+  "checked_date_utc": "2026-11-29",
+  "status": "PRIMARY_SOURCE_REVIEW_ONLY_NO_NEW_METHOD_REPRODUCTION",
+  "scope": "One refresh after the interaction gap; no recurring automation or hourly task.",
+  "search": {
+    "engine": "system1",
+    "recency_days": [
+      2,
+      3
+    ],
+    "queries": [
+      "\"weight-space programming\" November 2026",
+      "\"weight space\" \"programming\" \"2026\" arxiv",
+      "\"weight-space programming\" \"Nov 28\" \"2026\"",
+      "\"weight-space programming\" \"Nov 27\" \"2026\""
+    ],
+    "finding": "The targeted searches did not find an additional Nov 27-29 paper. This is a limited search result, not a claim that no new relevant work exists."
+  },
+  "version_checks": [
+    {
+      "id": "2611.34612",
+      "short_name": "FWSP",
+      "url": "https://arxiv.org/abs/2611.34612",
+      "version": "v1",
+      "submission_utc": "2026-11-25T16:01:05Z",
+      "observed_history": "Only the original v1 was shown.",
+      "source_ref": "turn391555745view0"
+    },
+    {
+      "id": "2611.25476",
+      "short_name": "WeightCode",
+      "url": "https://arxiv.org/abs/2611.25476",
+      "version": "v1",
+      "submission_utc": "2026-11-19T04:04:29Z",
+      "observed_history": "Only the original v1 was shown.",
+      "source_ref": "turn391555745view1"
+    },
+    {
+      "id": "2611.28833",
+      "short_name": "Self-WSP",
+      "url": "https://arxiv.org/abs/2611.28833",
+      "version": "v1",
+      "submission_utc": "2026-11-21T14:36:04Z",
+      "observed_history": "Only the original v1 was shown.",
+      "source_ref": "turn391555745view2"
+    },
+    {
+      "id": "2611.09382",
+      "short_name": "Exploring Weight-Space Programming",
+      "url": "https://arxiv.org/abs/2611.09382",
+      "version": "v1",
+      "submission_utc": "2026-11-06T12:22:24Z",
+      "observed_history": "Only the original v1 was shown.",
+      "source_ref": "turn391555745view3"
+    },
+    {
+      "id": "2611.25257",
+      "short_name": "Keel",
+      "url": "https://arxiv.org/abs/2611.25257",
+      "version": "v1",
+      "submission_utc": "2026-11-18T22:41:26Z",
+      "observed_history": "Only the original v1 was shown.",
+      "source_ref": "turn802714979view2"
+    },
+    {
+      "id": "2611.22055",
+      "short_name": "Weight-Space Programming Doesn't Need Transformers",
+      "url": "https://arxiv.org/abs/2611.22055",
+      "version": "v1",
+      "submission_utc": "2026-11-17T01:33:13Z",
+      "observed_history": "Only the original v1 was shown.",
+      "source_ref": "turn802714979view3"
+    },
+    {
+      "id": "2611.27089",
+      "short_name": "Writing Weights or Training Them?",
+      "url": "https://arxiv.org/abs/2611.27089",
+      "version": "v1",
+      "submission_utc": "2026-11-20T04:05:14Z",
+      "observed_history": "Only the original v1 was shown; newly examined comparison in this review, not a newly published Nov 29 paper.",
+      "source_ref": "turn539231074view1"
+    }
+  ],
+  "primary_findings": [
+    {
+      "paper": "2611.27089v1",
+      "url": "https://arxiv.org/html/2611.27089v1",
+      "source_refs": [
+        "turn539231074view0",
+        "turn695567174view2",
+        "turn802714979view0",
+        "turn802714979view1"
+      ],
+      "author_reported_summary": "On Qwen3.5-0.8B, additional closed-form editing failed to improve the published p50c patch. Worked-solution rank-1 LoRA reached 128/128 reference-frame items and 196, 198, 199/200 StepGame items across three decoding seeds. However, three adapters scored only 0-2/128 on two protected distance families; p50c averaged 120.3/128 and 118.0/128. Outputs often used an inappropriate direction template, so this does not establish that distance knowledge was erased. Training excluded matching and renamed-isomorphic benchmark items. Transfer was 82% on withheld sentence templates but 42% on withheld higher difficulty levels. Each adapter was trained once; three evaluation seeds are not three independent training runs. Editing and training used different data and compute budgets, so this is not an equal-resource superiority result.",
+      "review_inference": "For Hepta, qualification must jointly bind the intended improvement and protected task routing/retention. A large target metric alone cannot establish an NDU utility gain. This inference is not a new experiment.",
+      "new_reproduction": false
+    },
+    {
+      "paper": "2611.25257v1",
+      "url": "https://arxiv.org/html/2611.25257v1",
+      "source_refs": [
+        "turn973550769view1"
+      ],
+      "author_reported_summary": "Keel gives editors a failure census and a concrete loop-repair objective, allows bounded practice forwards, and selects candidates on questions unseen by the editor. Its claimed result is targeted repair of reasoning loops in two small Qwen3.5 VLMs, with explicit comparison to decoding interventions and directional ablation. The paper separates failure discovery, editing, and held-out selection; it does not establish unrestricted network understanding.",
+      "review_inference": "A Hepta editor should first name an observable, source-bound failure and a separate retention evaluator. Choosing a repair signal with measurable effect is more actionable than an open-ended instruction to increase aggregate accuracy.",
+      "new_reproduction": false
+    },
+    {
+      "paper": "2611.22055v1",
+      "url": "https://arxiv.org/html/2611.22055v1",
+      "source_refs": [
+        "turn724224257view0",
+        "turn973550769view3"
+      ],
+      "author_reported_summary": "When architecture design is allowed, the writers favor explicit sparse associative tables, whose entries are easier to locate and edit. The authors distinguish writing new structures from outperforming pretrained models; pretrained LLMs remain more accurate. Their paper links an official code repository.",
+      "official_code_url": "https://github.com/effl-lab/Weight-Space-Programming",
+      "code_identity_status": "Official repository and main branch were observed, but no exact latest commit SHA was established in this refresh. The web commits endpoint returned DisabledError. No source-version-change claim is made.",
+      "review_inference": "Hepta's analytic operators can support explicit coefficient and driver contracts; this does not imply that unidentified neural checkpoint tensors already expose such semantic entries.",
+      "new_reproduction": false
+    }
+  ],
+  "accounting": {
+    "new_gpt_autonomous_edit_sessions": 0,
+    "new_model_forwards": 0,
+    "new_training_steps": 0,
+    "new_checkpoint_mutations": 0,
+    "new_paper_method_reproductions": 0
+  },
+  "existing_work_boundary": "Previously completed checkpoint and operator-control evidence is unchanged; literature observations here are author-reported claims and source review.",
+  "citation_note": "A parent agent must open these primary URLs or retrieval references itself before citing them in a final user response."
+}

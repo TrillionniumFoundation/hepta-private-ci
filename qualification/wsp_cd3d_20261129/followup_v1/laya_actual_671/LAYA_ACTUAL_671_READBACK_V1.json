@@ -1,0 +1,147 @@
+{
+  "schema": "hepta.laya.actual-671-original-receipt-readback.v1",
+  "status": "ORIGINAL_NATIVE_STORAGE_A_EDIT_LOCATED_NO_NEW_RUN",
+  "read_mechanism": "One bounded filename/content search in the already-known original native task root followed by full native small-file reads; search ended at result limit and no global completeness is claimed.",
+  "source_receipts": {
+    "result": {
+      "path": "/home/qian-qi/.local/state/hepta-wsp-native-cd3d-20261128/runs/laya_adapter_v1/evidence/RESULT.json",
+      "bytes": 7852,
+      "sha256": "2d701c19f5e4f09c0d187f90893131983a8e6624eb210c654f2e48d9c9ed3363"
+    },
+    "candidate_manifest": {
+      "path": "/home/qian-qi/.local/state/hepta-wsp-native-cd3d-20261128/runs/laya_adapter_v1/state/weight-artifacts-v1/wa1_0c5f88a45e35d285ea90cd2b939fa4f7eee1211cd8a7e217f927402b187e7ca3/manifest.json",
+      "bytes": 59587,
+      "sha256": "d68c9c1e4f195a3766d28b375eba277b239ec653ebaa232638465c0b06fad216"
+    }
+  },
+  "source_runtime": {
+    "binary_bytes": 26198584,
+    "binary_sha256": "4ed713398c4ac37b7890b682c7b6eb32c5bb3e0c5e86b76543bee1eb7e580324",
+    "build_command": "cargo build --locked --all-features --release --bins --examples",
+    "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+    "cargo_lock_sha256": "1509860cac0e7f26e6a845edfec1c87ae3bd92380ecaa357457e5263e861d631",
+    "ci_run_attempt": "1",
+    "ci_run_id": "46149528261",
+    "package_manifest_sha256": "6a8de4bcd856fa186e7bceda7b2be0d96008fc8fa6e535dad7734bab19a1afba",
+    "qualification_provenance": "caller supplied CI package; workflow success must be verified by its operator",
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "source_commit": "16dbc208a21e4aca99dd576fb731a877598219dd",
+    "source_tree": "64fe6409be734a82d2ee5a28f7f17db12fc6208e"
+  },
+  "original_result_status": "PASS",
+  "original_counts": {
+    "crash_attempts": 0,
+    "recover_wire_calls": 0,
+    "roundtrip_new_intents": 0,
+    "roundtrip_wire_calls": 0,
+    "rpc_wire_calls": 8,
+    "server_starts": 2,
+    "tool_calls": 4
+  },
+  "original_model_forwards": 0,
+  "original_new_quality_evaluation": false,
+  "original_full_encoder_native_execution": false,
+  "original_wall_seconds": 0.6398449270054698,
+  "actual_edit": {
+    "tensor_name": "model.scorer.3.A",
+    "dtype": "F32",
+    "shape": [
+      1,
+      768
+    ],
+    "file_span": [
+      6496,
+      9568
+    ],
+    "source_size_bytes": 9572,
+    "parent_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "candidate_sha256": "ddc4dbbb17d14a33b468bb1282281455941f944d84b868a8bb49f22432e2246f",
+    "artifact_id": "wa1_0c5f88a45e35d285ea90cd2b939fa4f7eee1211cd8a7e217f927402b187e7ca3",
+    "artifact_path": "/home/qian-qi/.local/state/hepta-wsp-native-cd3d-20261128/runs/laya_adapter_v1/state/weight-artifacts-v1/wa1_0c5f88a45e35d285ea90cd2b939fa4f7eee1211cd8a7e217f927402b187e7ca3/model.safetensors",
+    "bytes": 9572,
+    "manifest_array_checks": {
+      "count": 671,
+      "unique_indices": 671,
+      "indices_strictly_increasing": true,
+      "indices_in_768": true,
+      "offsets_bind_exact_F32_word": true,
+      "expected_and_replacement_are_4_bytes": true,
+      "every_word_changes": true,
+      "observed_changed_bytes": 1843,
+      "manifest_changed_bytes": 1843,
+      "first_changed_index": 0,
+      "last_changed_index": 766
+    },
+    "original_compilation": {
+      "B_is_multiplicative_not_bias": true,
+      "all_other_bytes_equal": true,
+      "candidate_selection_performed": false,
+      "candidate_sha256": "ddc4dbbb17d14a33b468bb1282281455941f944d84b868a8bb49f22432e2246f",
+      "changed_bytes": 1843,
+      "changed_f32_words": 671,
+      "dtype": "F32",
+      "file_span": [
+        6496,
+        9568
+      ],
+      "float_arithmetic_or_rounding_used_for_edit": false,
+      "header_bytes_equal": true,
+      "model_forwards": 0,
+      "optimizer_steps": 0,
+      "other_three_tensor_bytes_equal": true,
+      "parent_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+      "provenance": {
+        "candidate_name": "direct_last_1.0",
+        "candidate_seal_digest": "c245fefd0562b0a63b9899427bbd2da058939ddc1b8d888871db45bb21e935f1",
+        "candidate_seal_file_sha256": "81a14ed1a800047ec57e55ba43fbee308093390abb9a4baa733a65ba33b68f38",
+        "candidate_selected_before_test": true,
+        "feature_manifest_digest": "11061fc869b7ac7c72ab5153766b75be51661d5661313be3edfaeaf6fda969bc",
+        "feature_manifest_file_sha256": "12b62bed64b33afc5138f788c7aa8685924cbdae81753346880e5cce5711c2e1",
+        "historical_quality_not_recomputed_here": true,
+        "historical_result_digest": "f2796652234f0aa919aef0b900a6ca9628e99de100a7f2670cbdb41295bc09c1",
+        "historical_result_file_sha256": "df5062792c7dfb4537c830271c8bdd178110e1c18c75ec1b2a566cd2aca390a2"
+      },
+      "schema": "hepta.laya.native-exact-adapter-artifact.v1.compile",
+      "tensor_name": "model.scorer.3.A",
+      "tensor_shape": [
+        1,
+        768
+      ]
+    }
+  },
+  "original_restore": {
+    "artifact_id": "wa1_11edad12402b41ec194607062c271b8aa0cd59fa44564283ec884d62436481ca",
+    "artifact_path": "/home/qian-qi/.local/state/hepta-wsp-native-cd3d-20261128/runs/laya_adapter_v1/state/weight-artifacts-v1/wa1_11edad12402b41ec194607062c271b8aa0cd59fa44564283ec884d62436481ca/model.safetensors",
+    "behavior_evaluated": false,
+    "byte_length": 9572,
+    "changed_bytes": 1843,
+    "exact_no_op": false,
+    "kind": "restore",
+    "manifest_path": "/home/qian-qi/.local/state/hepta-wsp-native-cd3d-20261128/runs/laya_adapter_v1/state/weight-artifacts-v1/wa1_11edad12402b41ec194607062c271b8aa0cd59fa44564283ec884d62436481ca/manifest.json",
+    "production_eligible": false,
+    "reused": false,
+    "schema": "hepta.weight.native-artifact-receipt.v1",
+    "sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "source_modified": false,
+    "source_sha256": "ddc4dbbb17d14a33b468bb1282281455941f944d84b868a8bb49f22432e2246f"
+  },
+  "interpretation": [
+    "The actual671-word native transaction edits the stored model.scorer.3.A factor directly, not an independent effective matrix.",
+    "The original candidate artifact is9572 bytes, identical in size to its parent; the original receipt states header and the other three stored tensors are byte-equal.",
+    "The preceding generic effective-to-split realization review remains applicable to hypothetical effective-matrix proposals, but no rematerialization is needed merely to restore these already-pinned candidate A bytes.",
+    "Actual function replay still needs the unchanged B value, base affine, preceding frozen prefix/source/input identities, true split suffix and calibration/option-order semantics.",
+    "The original PASS qualified exact byte patch/repeat/cold restore only: zero model forwards, no new quality evaluation and no complete native encoder execution."
+  ],
+  "pending_distinct_readonly_work": {
+    "owner": "neuron_resume",
+    "task": "Read the two known9572B original inputs once for complete tensor names/shapes, scorer.3.B scalar, parent/candidate/delta A norms and retained quality-cache/input lineage.",
+    "duplicate_cache_search_by_this_owner": false
+  },
+  "new_work": {
+    "model_forwards": 0,
+    "training_steps": 0,
+    "binary_executions": 0,
+    "artifact_edits": 0,
+    "labels_decoded": 0
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "hepta.wsp.raw-probability-scoring-diagnostic.v1",
+  "input_manifest_sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+  "source": "function diagnoseRawProbabilityScoring(m){ const rows=m.final_price_raw_forward_receipts; const out={}; for(const normalize of [false,true]){let brier=0,nll=0,hits=0;for(const x of rows){const sum=x.raw_probs.reduce((a,b)=>a+b,0),p=normalize?x.raw_probs.map(v=>v/sum):x.raw_probs;let top=0;for(let j=0;j<7;j++){brier+=(p[j]-(j===x.target_class?1:0))**2;if(p[j]>p[top])top=j;}nll-=Math.log(p[x.target_class]);hits+=top===x.target_class?1:0;}out[normalize?\"normalized\":\"stored_raw\"]={mean_brier:brier/rows.length,mean_nll:nll/rows.length,hits};}out.archived=m.price_calibration_training_measurement.models.raw_child;return out;}",
+  "result": {
+    "stored_raw": {
+      "mean_brier": 0.9829790930804312,
+      "mean_nll": 2.3504294451001884,
+      "hits": 1
+    },
+    "normalized": {
+      "mean_brier": 0.9829790901313392,
+      "mean_nll": 2.3504294523179374,
+      "hits": 1
+    },
+    "archived": {
+      "hits": 1,
+      "mean_brier": 0.9829790930804314,
+      "mean_nll": 2.3504294451001884
+    }
+  },
+  "new_model_forwards": 0,
+  "scope": "Diagnose failed original-producer raw scoring parity before any corrected replay; no accuracy acceptance."
+}

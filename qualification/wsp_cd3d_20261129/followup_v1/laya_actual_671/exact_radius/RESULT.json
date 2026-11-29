@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.laya.actual-stored-a-exact-effective-radius.v1",
+  "status": "PASS_STRICTLY_INSIDE_FIXED_IDEAL_RADIUS",
+  "parent_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+  "candidate_sha256": "ddc4dbbb17d14a33b468bb1282281455941f944d84b868a8bb49f22432e2246f",
+  "exact_scalar_B": {
+    "numerator": "8478199",
+    "denominator": "8589934592"
+  },
+  "exact_delta_A_squared_l2": {
+    "numerator": "21478450614744106392009961",
+    "denominator": "4835703278458516698824704"
+  },
+  "exact_B_delta_A_squared_l2": {
+    "numerator": "1543867986339129146586611648145954949561",
+    "denominator": "356811923176489970264571492362373784095686656"
+  },
+  "radius": {
+    "numerator": "2083",
+    "denominator": "1000000"
+  },
+  "positive_cross_product_gap": "3124928400095091011356268420230972782910119895573965511587259379093385025864132469418997979150753270602552142030931066740626520949361720557540123303921557496056682575819749982107336704",
+  "norm_enclosure": {
+    "lower_numerator": "2080105688842405",
+    "upper_numerator": "2080105688842406",
+    "denominator": "1000000000000000000",
+    "lower_inclusive": true,
+    "upper_strict": true
+  },
+  "accounting": {
+    "patch_words": 671,
+    "finite_F32_words_decoded_as_exact_dyadics": 1343,
+    "model_forwards": 0,
+    "matrix_products": 0,
+    "labels_decoded": 0,
+    "training_steps": 0,
+    "weight_writes": 0
+  },
+  "scope": "Exact real-arithmetic norm of B_fixed*(A_candidate-A_parent), bound to original patch manifest and scalar audit. No merged-weight F32 identity, split-forward rounding bound, quality-row cache identity, accuracy, payoff, or NDU certificate is inferred.",
+  "execution": {
+    "claimed_at_utc": "2026-11-29T06:28:05.821Z",
+    "source_sha256": "9ba8fdedf3e9263fb45208edf0a032edfde1849a20965eb8774ce76adb1ebad8",
+    "attempt": 1,
+    "repeat_allowed": false,
+    "finished_at_utc": "2026-11-29T06:28:05.824Z",
+    "elapsed_arithmetic_ms": 3,
+    "engine": "ECMAScript BigInt in functions.exec",
+    "source_preparation_and_review_time_included": false,
+    "performance_comparison_claim": false
+  },
+  "provenance": [
+    {
+      "name": "source",
+      "bytes": 4250,
+      "sha256": "9ba8fdedf3e9263fb45208edf0a032edfde1849a20965eb8774ce76adb1ebad8"
+    },
+    {
+      "name": "protocol",
+      "bytes": 1141,
+      "sha256": "29f5124915793dcae1a15b542f162129f6b94b22ef23b08652070bace5d1bf74"
+    },
+    {
+      "name": "peer",
+      "bytes": 3631,
+      "sha256": "83b4b7214fa96040af4e706d8929efa11a5c73c42adbb508fe19312092c4ee24"
+    },
+    {
+      "name": "manifest",
+      "bytes": 59587,
+      "sha256": "d68c9c1e4f195a3766d28b375eba277b239ec653ebaa232638465c0b06fad216"
+    },
+    {
+      "name": "scalar_audit",
+      "bytes": 10637,
+      "sha256": "f866fc1cccd95c1772705a0caea38337f8da568f45dfcb1d11fec92c8664110a"
+    }
+  ],
+  "new_physical_model_binary_reads": 0,
+  "input_scalar_binding": "B and full before/after bytes authenticated by independent retained-byte peer review; root consumed pinned manifest and scalar-audit JSON."
+}

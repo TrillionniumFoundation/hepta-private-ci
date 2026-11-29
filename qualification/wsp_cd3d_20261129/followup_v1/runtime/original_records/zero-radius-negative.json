@@ -1,0 +1,91 @@
+{
+  "after": {
+    "weight-artifacts-v1": {
+      "kind": "absent"
+    },
+    "weight-cohort-journal-v1": {
+      "kind": "absent"
+    }
+  },
+  "before": {
+    "weight-artifacts-v1": {
+      "kind": "absent"
+    },
+    "weight-cohort-journal-v1": {
+      "kind": "absent"
+    }
+  },
+  "result": {
+    "artifact_published": false,
+    "budget": {
+      "artifact_manifest_bytes": 524288,
+      "attempt_seconds": 60,
+      "compact_pair_hex_bytes": 304128,
+      "fitting_steps": 0,
+      "generic_element_cap_unchanged": 1024,
+      "maximum_changed_words": 19008,
+      "maximum_full_text_forwards": 3,
+      "model_bytes": 3400000,
+      "new_prediction_capability_claim": false,
+      "nonrefundable_phases": true,
+      "os_hard_realtime_guarantee": false,
+      "partial_replay": false,
+      "phase_deadline_is_cooperative": true,
+      "phase_forward_caps": {
+        "candidate": 1,
+        "parent": 1,
+        "restored": 1
+      },
+      "phase_result_bytes": 262144,
+      "phase_seconds": 20,
+      "recovery_new_window": false,
+      "recovery_parent_or_candidate_forwards": 0,
+      "schema": "hepta.avtext-derived.budget.v1",
+      "source_rows": 72,
+      "source_ticks": 12,
+      "tensor_members": 12
+    },
+    "candidate_artifact_id": "wc1_0ce54a9c6d562a3715e236c18d58b1aa487cf6a42bcdbf19d020c35b5ef21a28",
+    "candidate_function": {
+      "artifact_sha256": "ec7980bf421cca47c666d65d07cd5e68ef5fc66ae064fb298597bb904a579f49",
+      "evaluator_source_sha256": "10fbc5c8dadb758cf5f9ee242fa53ff1168d20e1c8ce4cfb00e43fbd024795de",
+      "graph": "conditional_zero_shift_predictive",
+      "initial_state_contract": "fixed_law_reset_step0_twelve_ticks_no_live_state_v1",
+      "input_i64_sha256": "21571f8119c7b86f61a5d737a76da4fb18c6a9fc011dcb2be477fbf85cc5668e",
+      "request_route": "explicit_fixed_text_72x12_v1",
+      "schema": "hepta.avtext.fixed-text-function.v1",
+      "tensor_words_sha256": "bc728ff4838e93d818dddd5d82cc502a6e8ec4338c63d55af18ed817f8ae8bc6"
+    },
+    "compact_manifest_bytes": 307912,
+    "compiler_forward_calls": 0,
+    "exact_norm_budget": {
+      "arithmetic": "exact_576_bit_integer_F32_differences_and_exact_F64_radius_square",
+      "elements_checked": 19008,
+      "maximum_update_l2_norm": 0.0,
+      "radius_f64_bits": "0000000000000000",
+      "squared_update_unit_exponent": -298,
+      "squared_update_units_hex": "1c1ea535a7b8de1509be2e0000000000000000000000000000000000000000000000000000000",
+      "within_budget": false
+    },
+    "gradient_steps": 0,
+    "journal_id": "2e6c03eb13c16c79362807ea90b586507c72d0cdac29245cefd737bd50dbcc2d",
+    "journal_written": false,
+    "labels_read": 0,
+    "parent_function": {
+      "artifact_sha256": "255031c5ddab84733967a3dc595c6075dbfce0e4b1f912e50e03b311c466b94b",
+      "evaluator_source_sha256": "10fbc5c8dadb758cf5f9ee242fa53ff1168d20e1c8ce4cfb00e43fbd024795de",
+      "graph": "original_active",
+      "initial_state_contract": "fixed_law_reset_step0_twelve_ticks_no_live_state_v1",
+      "input_i64_sha256": "21571f8119c7b86f61a5d737a76da4fb18c6a9fc011dcb2be477fbf85cc5668e",
+      "request_route": "explicit_fixed_text_72x12_v1",
+      "schema": "hepta.avtext.fixed-text-function.v1",
+      "tensor_words_sha256": "b59040ed5105b9c3e74c8d16a8ca1e1f1d0fd645ed15cb912ac5a25cc2205eab"
+    },
+    "plan_sha256": "c53e452e46ceaf673243762247eb7df34f5c7fc8ecd8ec896690275d0b3eae05",
+    "program": "flow=RN32(F64(flow)-F64(active)); predictive=+0; bias=RN32(F64(bias)+ordered_sum16(F64(active)))",
+    "schema": "hepta.avtext-derived.preparation.v1",
+    "scope": "Fixed qualified 126-tensor lookup parent and already observed text cohort; no task-quality or arbitrary reachability claim.",
+    "source_admission_and_preparation_wall_seconds": 0.078180313,
+    "status": "ABSTAIN_EXACT_RADIUS"
+  }
+}

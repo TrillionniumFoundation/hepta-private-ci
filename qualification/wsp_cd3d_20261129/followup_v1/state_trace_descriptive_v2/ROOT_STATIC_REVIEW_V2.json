@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.historical-state-trace.root-source-review.v2",
+  "status": "APPROVED_ONE_BOUNDED_DESCRIPTIVE_READ",
+  "reviewed_utc": "2026-11-29 07:06:23 UTC",
+  "sources": {
+    "analyzer": {
+      "blob": "8549dea0885ffa0795bed2dcbedba04c4f27aa08",
+      "bytes": 21099,
+      "sha256": "386d51e1870967b9bc26b2adecdc23050341f102878bd7870bc18fe8de5ea3e0"
+    },
+    "protocol": {
+      "blob": "b8e19cbea7f90d85a2c8951e42392363bc122034",
+      "bytes": 11678,
+      "sha256": "74e57bf1ee5e049fef9639402fc5324179b76680b37e1bdec9052ec58f729c16"
+    },
+    "runner": {
+      "blob": "937d143a9fc1a1adc8815607ccafbd4ee5e7d2ad",
+      "bytes": 11141,
+      "sha256": "15a8f0a16d29552781fc1bdefb36b4a29ba37f3d0179f80b3854505ebdcdba6c"
+    },
+    "producer": {
+      "blob": "eb522614adeaf5109f17722fd69e2000fb8449a4",
+      "bytes": 24788,
+      "sha256": "d5a046e04c1cbbcde539250c49c1a5ab83e7d4a325cd18e0c2448c98330d7c0e"
+    }
+  },
+  "review": "Original frozen worker398 lines, runner220 lines, protocol183 lines read in full; V2 complete diff checked and all source bytes rehashed. Exact original d5 forward_text function independently inspected. V2 only adds previously promised threshold fractions/active domain counts and versioned identities. No state payload was read to select summaries.",
+  "checks": [
+    "State order and post-update timing agree with exact producer.",
+    "Flattened row/tick/group strides and group selection verified.",
+    "Flow adjacent/12tick bounds remain conditional on an ideal probability law, with unclipped actual signed excess.",
+    "Memory gate contributions are fixed-flow ideal-real algebra evaluated in F64; no actual memory/content/accuracy claim.",
+    "Only six NPZ member payloads decoded, one layer at a time; all other members only inventoried.",
+    "Immutable full NPZ/producer/source/interpreter pins before data, regular same-descriptor files, create-only intent/output, owned timeout and reap.",
+    "F64 descriptive means/variances/correlation are not claimed to reproduce original F32 reduction ordering."
+  ],
+  "execution": {
+    "host": "rog",
+    "directory": "/home/qian-qi/wsp-runtime-cd3d-20261128/historical_state_trace_v2",
+    "attempt_key": "historical-state-trace-v2-cd3d-20261129",
+    "max_launches": 1,
+    "selected_arrays": 6,
+    "f32_values": 829440,
+    "raw_payload_bytes": 3317760,
+    "trajectories": 6912,
+    "child_wall_and_cpu_seconds": 8,
+    "child_address_space_bytes": 134217728,
+    "supervisor_active_seconds": 10,
+    "retries": 0,
+    "new_model_forwards": 0,
+    "labels": 0,
+    "gradients": 0,
+    "checkpoint_writes": 0
+  },
+  "scope": "Historical NumPy reproduction states for fixed already-observed72x12 TEXT. No new model quality, causal memory loss, authenticated Call/Put semantics or global NDU qualification. Preserve failed or partial outcomes; do not restart under a fresh key. V1 was source-only and remains unexecuted."
+}

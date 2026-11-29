@@ -1,0 +1,423 @@
+{
+  "schema": "hepta.ggn.posthoc-s4-shrink.v2",
+  "protocol_state": "SEALED_SOURCE_AWAITING_ROOT_EXECUTION_REVIEW",
+  "seed": 137,
+  "stage": 4,
+  "stage_indexing": "Preserve original zero-based stage=4 and s4; no conversion to a different stage numbering.",
+  "worker_filename": "ggn_posthoc_s4_shrink_v2.py",
+  "worker_sha256": "847ae7bf8cbfd00822b10912ea3307a96dee5e72fa1fab98fd3ae3ac86502b22",
+  "candidate_fractions": [
+    [
+      255,
+      1024
+    ],
+    [
+      127,
+      512
+    ],
+    [
+      63,
+      256
+    ],
+    [
+      31,
+      128
+    ],
+    [
+      15,
+      64
+    ],
+    [
+      7,
+      32
+    ],
+    [
+      3,
+      16
+    ],
+    [
+      1,
+      8
+    ]
+  ],
+  "candidate_decimals": [
+    0.2490234375,
+    0.248046875,
+    0.24609375,
+    0.2421875,
+    0.234375,
+    0.21875,
+    0.1875,
+    0.125
+  ],
+  "selection_rule": "Evaluate all eight fixed candidate heads exactly once on full DEV; select largest alpha satisfying every original quality gate and protected integer correct-count loss <=10/504. Maximum alpha is least shrink only within this finite set, not highest benefit or global optimum. If none pass, ABSTAIN and do not semantically access held.",
+  "deployment_path": "Torch float64 W0 + alpha * (RAW_s4 - W0), preserving subtract/multiply/add eager operation order, then .float(); do not scale deployed HEADS. Before new selection, reconstruct alpha=.25 and require all 98,304 float32 payload bytes equal original HEADS.s4. This is operation-specific floating computation, not an exact-real RN32 certificate.",
+  "historical_parent_dev": {
+    "current": {
+      "n": 83,
+      "nll": 4.817089080810547,
+      "top1": 0.07228915393352509
+    },
+    "past": {
+      "n": 476,
+      "nll": 4.49401330947876,
+      "top1": 0.052521008998155594
+    },
+    "protected": {
+      "n": 504,
+      "nll": 2.8277828693389893,
+      "top1": 0.2519841194152832
+    }
+  },
+  "historical_quarter_dev": {
+    "current": {
+      "n": 83,
+      "nll": 4.306421279907227,
+      "top1": 0.1204819306731224
+    },
+    "past": {
+      "n": 476,
+      "nll": 3.931593418121338,
+      "top1": 0.06302521377801895
+    },
+    "protected": {
+      "n": 504,
+      "nll": 2.896003484725952,
+      "top1": 0.230158731341362
+    }
+  },
+  "historical_quarter_counts": {
+    "current": 10,
+    "past": 30,
+    "protected": 116
+  },
+  "required_parent_dev_counts": {
+    "current": 6,
+    "past": 25,
+    "protected": 127
+  },
+  "required_dev_denominators": {
+    "current": 83,
+    "past": 476,
+    "protected": 504
+  },
+  "parent_metric_abs_tolerance": 0.000002,
+  "parent_parity_rule": "Before any candidate score, one fresh DEV parent call must match every original FIT group n/correct and each original NLL/top1 within 2e-6. Old .25 metrics/counts are a reference only, not a new scoring call.",
+  "original_quality_gate": {
+    "current_nll_gain_min": 0.1,
+    "past_nll_gain_min": 0.05,
+    "protected_nll_increase_max": 0.1,
+    "protected_top1_loss_max": 0.02,
+    "requires_both_development_and_held": true
+  },
+  "source_inputs": {
+    "beta": {
+      "path": "/home/qq/.local/share/hepta-research/hcsn-9de7-betaedit.py",
+      "bytes": 12474,
+      "sha256": "c7f9e3443c9403cc0603c9bae32434323d59fcc89c4166fd7f62c547192580e1",
+      "link_count": 1
+    },
+    "transport_solver": {
+      "path": "/home/qq/.local/share/hepta-research/hcsn-transport-ggn-481716a03823-v1/transport_solver.py",
+      "bytes": 16499,
+      "sha256": "5cab0ec41ce99c6dccb4f2407fad2a336bcad286b004ace02e60be8002604c56",
+      "link_count": 1
+    },
+    "transport_study": {
+      "path": "/home/qq/.local/share/hepta-research/hcsn-transport-ggn-481716a03823-v1/transport_study.py",
+      "bytes": 35846,
+      "sha256": "ac36a4d020b79962de6c33550fe07c76e1aade9371a55ef0e4593c03de3aa6d5",
+      "link_count": 1
+    },
+    "original_protocol": {
+      "path": "/home/qq/.local/share/hepta-research/hcsn-transport-ggn-481716a03823-v1/STUDY_PROTOCOL_V2.json",
+      "bytes": 9945,
+      "sha256": "0b70d71f124ff31e37aaf3a41d5600ef0b2fb9efc57896479ec130cb3437b665",
+      "link_count": 1
+    }
+  },
+  "data_inputs": {
+    "fit": {
+      "path": "/home/qq/.local/share/hepta-research/hcsn-transport-ggn-481716a03823-v1/study-v1/prepared/transport_ggn64-137/FIT.json",
+      "bytes": 56746,
+      "sha256": "1175a77965ad70bb80feaf3c5a07ddfb4f5913917f08518fa0858d67b5f774d3",
+      "link_count": 1
+    },
+    "basis": {
+      "path": "/home/qq/.local/share/hepta-research/hcsn-rls-edit-1140569/run/137/basis.npz",
+      "bytes": 2319209,
+      "sha256": "af7f96eaf1e3de6cb997678fea34be8d05e77ac2d0f4fc6074d9daeb6c93cfd2",
+      "link_count": 2
+    },
+    "raw": {
+      "path": "/home/qq/.local/share/hepta-research/hcsn-transport-ggn-481716a03823-v1/study-v1/prepared/transport_ggn64-137/RAW.npz",
+      "bytes": 1130100,
+      "sha256": "7a88dc2d03a759be3c8eb4e59be2e3e6d47bfb5dc199a4536453c3bc0c6503db",
+      "link_count": 1
+    },
+    "heads": {
+      "path": "/home/qq/.local/share/hepta-research/hcsn-transport-ggn-481716a03823-v1/study-v1/prepared/transport_ggn64-137/HEADS.npz",
+      "bytes": 543880,
+      "sha256": "bb063ed661ee4f6f995252be514147db8ab64cf911dbf6d41e5e06c81921f386",
+      "link_count": 1
+    },
+    "held": {
+      "path": "/home/qq/.local/share/hepta-research/hcsn-rls-edit-1140569/run/137/held.npz",
+      "bytes": 587151,
+      "sha256": "8925db7ec42bab0d38a13795201f95371146bf6c584fd805b13dd4bef4dee5f9",
+      "link_count": 1
+    }
+  },
+  "checkpoint_context_only": {
+    "sha256": "cdf99ad47ae80967a97b861f8d539a073fdeadfb1a9768951e45f5b70f9ef8d4",
+    "new_checkpoint_decode": false,
+    "trainable_parameters": 731168,
+    "research_weight_shape": [
+      96,
+      256
+    ],
+    "checkpoint_out_1_weight_shape": [
+      256,
+      96
+    ],
+    "transpose_required_for_any_future_checkpoint_deployment": true,
+    "actual_deployment_authorized": false
+  },
+  "runtime_files": [
+    {
+      "path": "/usr/bin/python3.14",
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+      "link_count": 1
+    },
+    {
+      "path": "/home/qq/.venvs/rocm10/pyvenv.cfg",
+      "bytes": 164,
+      "sha256": "d43d0c7c2e55c1ac2a1810a7de37610b8d1440c98fc90dd0808fde15aaa05d56",
+      "link_count": 1
+    },
+    {
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/version.py",
+      "bytes": 332,
+      "sha256": "fe8b454dc43bd9346a83138b48bb9b4a2b7e1a22cc2207f8b257ffd867a87f65",
+      "link_count": 1
+    },
+    {
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy/version.py",
+      "bytes": 293,
+      "sha256": "2a6201cf5d41c1ddefd7d267a6499a268770a3addb258945fa06b793621028e6",
+      "link_count": 1
+    },
+    {
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/nn/functional.py",
+      "bytes": 277195,
+      "sha256": "990a8b717645fa603b0dd2957b7b3ed68c5fb937fa205048c096ac8bb532510e",
+      "link_count": 1
+    },
+    {
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/_torch_docs.py",
+      "bytes": 439320,
+      "sha256": "38bd167709f8998348da6aaa926b3af3cf2d6e8eb525ac3026d58a256ade1b90",
+      "link_count": 1
+    },
+    {
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/_C.cpython-314-x86_64-linux-gnu.so",
+      "bytes": 15624,
+      "sha256": "6922136ad51f2bb513d8c777d6cf476efb33071f36f6bd9fae785aa9ef55b726",
+      "link_count": 1
+    },
+    {
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libtorch_cpu.so",
+      "bytes": 320564696,
+      "sha256": "629bb96792d931312a73d0e9e8c7c4804719a8a1492d6adee7f7c44a5abce2fb",
+      "link_count": 1
+    },
+    {
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libtorch_python.so",
+      "bytes": 31693816,
+      "sha256": "4d64a588d71f9a0d4ea3452471203819482ef5ad2d352651c8bd32afc22423c8",
+      "link_count": 1
+    },
+    {
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libtorch.so",
+      "bytes": 298192,
+      "sha256": "c12d69b7c2b1b7b8fbbb658c2c5ddfee9bad7fa443d0074712f76e009808f6bb",
+      "link_count": 1
+    },
+    {
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libc10.so",
+      "bytes": 1530824,
+      "sha256": "dae4c0b4f23ae0b635b8cfc23a72f7e2a98fddfe83808863431b8735db37b383",
+      "link_count": 1
+    },
+    {
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libshm.so",
+      "bytes": 267232,
+      "sha256": "494ae88e7f6c70f0b1c1dcdf7928cc277f4bb5d0d91b8d25e13dc8d9c7212bab",
+      "link_count": 1
+    },
+    {
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+      "bytes": 10624953,
+      "sha256": "27bd88fd60f4b9fcd5c938572e9b9e3df0aed9cfed4888e57d94c516b45512b7",
+      "link_count": 1
+    },
+    {
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy.libs/libgfortran-83c28eba-468e71e5.so.5.0.0",
+      "bytes": 2862249,
+      "sha256": "a6a368328d02a5d8a149746f13f6268f8cc9192df5c18777b25c3c9b5ef52160",
+      "link_count": 1
+    },
+    {
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy.libs/libquadmath-2284e583-a9307bba.so.0.0.0",
+      "bytes": 275553,
+      "sha256": "6bc3069003caec1f075be3c51ae8355332f081fa9465910c4b5724e7fe7d8ad4",
+      "link_count": 1
+    },
+    {
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy.libs/libscipy_openblas64_-61654e39.so",
+      "bytes": 25210641,
+      "sha256": "6cad8d2ad994ddc43d2ccdb0fb5d9458373ff1b87ef7ff420f2f94406eb8f082",
+      "link_count": 1
+    }
+  ],
+  "numpy_package": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy",
+  "torch_package": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch",
+  "runtime": {
+    "host": "ai395",
+    "executable": "/home/qq/.venvs/rocm10/bin/python",
+    "resolved_executable": "/usr/bin/python3.14",
+    "python": "3.14.4",
+    "numpy": "2.5.2",
+    "torch": "2.13.0+rocm10.0.0",
+    "device": "cpu",
+    "torch_threads": 1,
+    "torch_interop_threads": 1,
+    "environment_thread_caps": 1,
+    "full_transitive_dynamic_link_closure_attested": false
+  },
+  "scoring_semantics": {
+    "source": "Only AST bodies of projected, metrics, slack from SHA-pinned original beta source are compiled. Original module top-level/train/run/evaluate are not imported or called.",
+    "projection": "Original w.float(); 12*(F.normalize(x@w,dim=1) @ F.normalize(text@w,dim=1).T). F32 CPU matmul/norm/division/logits.",
+    "normalize": "Pinned installed torch.nn.functional.normalize defaults: p=2.0, dim=1, eps=1e-12; norm(...).clamp_min(eps).expand_as(input), then division. Preserve zero/low-norm behavior.",
+    "ties": "Original torch.argmax(dim=1), first maximal column per pinned installed _torch_docs.py. No tie epsilon, randomized tie-break or new class permutation.",
+    "labels": "Preserve NPZ row and text-column order. s=y//6; new=torch.where(s<=4,6*s+(y%6+1)%6,y). Masks current=s==4,past=s<4,protected=s>=6; future stage5 rows excluded from gate exactly as source.",
+    "dev_future_rows_excluded": 84,
+    "all_dev_rows_still_scored": 1147,
+    "metrics": "Original F.cross_entropy reduction=none and F32 masked mean; original F32 correct mean. Additionally report exact integer correct and fixed mask hashes, without replacing the original float quality gate.",
+    "held": "After immutable durable selection readback, load held/held_y/text/W0 once, require text and W0 payload bytes match DEV basis, evaluate parent and only frozen selected head, use same four original gates. No reselection if held fails."
+  },
+  "finite_budget": {
+    "scientific_children": 1,
+    "automatic_retry": false,
+    "worker_wall_seconds": 90,
+    "worker_cpu_seconds": 60,
+    "worker_address_space_bytes": 17179869184,
+    "worker_resident_bytes_supervised_max": 2147483648,
+    "supervisor_active_wall_seconds": 100,
+    "supervisor_cpu_seconds": 10,
+    "memory_note": "The AS ceiling accommodates the existing ROCm-enabled Torch shared-library virtual maps; no GPU work is requested. The external supervisor separately caps sampled worker RSS at 2 GiB and records actual peak. Scientific arrays/outputs are small; AS ceiling is not a claim of RAM consumption. Transient peak RSS from child rusage must also be <=2 GiB for process completion PASS, in addition to 20-ms sampled supervision.",
+    "max_head_calls": 11,
+    "max_dev_head_calls": 9,
+    "max_held_head_calls": 2,
+    "max_candidate_dev_head_calls": 8,
+    "max_parent_dev_head_calls": 1,
+    "max_held_evaluation_rounds": 1,
+    "max_query_rows": 12945,
+    "max_text_rows": 792,
+    "max_query_text_pairs": 932040,
+    "dev_query_rows": 10323,
+    "dev_score_pairs": 743256,
+    "held_query_rows": 2622,
+    "held_score_pairs": 188784,
+    "unique_dev_label_rows": 1147,
+    "unique_new_held_label_rows_if_selected": 1311,
+    "new_train_array_decodes": 0,
+    "new_encoder_forwards": 0,
+    "new_optimizer_steps": 0,
+    "new_gradient_calls": 0,
+    "original_ggn_refits": 0,
+    "new_quarter_head_score_calls": 0,
+    "artifact_total_expected_under_bytes": 8388608,
+    "per_file_bytes_limit": 16777216,
+    "early_exit_rule": "Abort on any identity/parity/budget failure. All-eight-completed but no DEV pass yields ABSTAIN and no held read. Fewer than maximum calls are never filled with extra trials. Charges persist before every call and are never refunded.",
+    "receipt_custody_clock": "The 100-second supervisor active wall budget covers scientific supervision and child reap; final durable receipt archival and tool delivery occur after the child is reaped and are reported separately from scientific work.",
+    "cumulative_max_head_calls_including_failed_v1": 11,
+    "prior_failed_attempt_reimbursed_or_hidden": false
+  },
+  "custody_and_seal": {
+    "single_use": "Supervisor CONTROL_INTENT and worker WORKER_STARTED are exclusive/create-only. Unknown acknowledgement is reconciled under the same idempotency key; never new-key replay.",
+    "input_read": "Read SHA-pinned bytes through one O_NOFOLLOW regular-file descriptor, fstat before/after, preserve known basis nlink=2. Never mutate/unlink/chmod any input. Copy selected arrays only from immutable in-memory snapshots.",
+    "before_held": "Create all eight candidate head/logit/metric artifacts. Seal candidate and complete DEV evidence with create-only write+fsync(file)+fsync(directory), re-read all selected head bytes and seal hash before held access marker.",
+    "rollback": "This is isolated research; existing RAW/HEADS/STATE/FIT/checkpoint and production are never overwritten. A failed new candidate is retained as failed evidence and is not deployed.",
+    "retention": "Persist full stdout/stderr, all head-call charges, all candidate heads and logits, parent logits, grouped metrics, protocol/source/runtime/input pins, selection and held result. Supervisor always records exit/signal/owned PID/reap/wall/CPU/RSS."
+  },
+  "interpretation": {
+    "new_method": "stage-specific post-hoc deployment alpha selection along an already fitted GGN RAW head",
+    "original_ggn_gradient_free": false,
+    "new_patch_gradient_free": true,
+    "new_patch_selection_free": false,
+    "original_joint_result": "17/18 stays the recorded original result.",
+    "new_joint_count": "If s4 passes both new DEV and held gates, a composite 18/18 means 17 historical cases plus this one newly scored case; not eighteen new executions.",
+    "held_historical_already_seen": true,
+    "new_blind_test": false,
+    "other_heads_or_stage_recurrence": "The original source updates transport independently of deployment alpha; only stage=4 deployment head is selected. No later transport optimization or the other five seed137 heads is recomputed or modified.",
+    "forbidden_claims": [
+      "global analytic optimum",
+      "guaranteed repair",
+      "equal-quality speedup",
+      "whole method gradient-free",
+      "fresh blind held",
+      "new model capability or trading-profit proof",
+      "new GPT automatically discovered a circuit"
+    ]
+  },
+  "upstream_evidence": {
+    "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "ce1e327e74d148d876d3ad6d2276eac7cfed2e7e",
+    "protocol_blob": "c038decc52f453a553a3b292304060fad437ac6e",
+    "weight_index_blob": "84f3c3e5ba936041562ecc6ff735589191dd31d0",
+    "weight_index_sha256": "d69cf1516d01a6f234f3b12c4ea0fb37543f7ff209deb350808d4ba984137530",
+    "evaluation_blob": "ba76e28d5b5d462b4ad84e85bbdc2ca845512213",
+    "evaluation_sha256": "5d4fa3efb566b654d6e500ce5a4d842e4e113a4da083dd65b9026bc3d148dfd8",
+    "held_metrics_not_newly_read_for_grid_selection": true
+  },
+  "execution_authorization": "New V2 corrects an already completed V1 input-binding bug. It is not an unknown-submission replay. The V1 failure and all costs remain. One fresh root authorization of this V2 source/protocol is required before its single permitted run.",
+  "raw_s4_member_sha256": "b12e1bc749a56fc4d43bd8d741227fb20f15982e82e4c114ba08334238beaa67",
+  "quarter_s4_member_sha256": "134bef14d3a672ecae482bfb71f8580177c25f705ee2cd0c403e2be4c7868730",
+  "raw_s4_numeric_data_sha256": "c341188252143e30bfe1665fda8bbd86f5f7941b95fb4542582ff0b250c871aa",
+  "quarter_s4_numeric_data_sha256": "14f70c0a5ea1a073304b684e18e05aec75be0e9d36af9c682897c2a436a5fb70",
+  "npy_identity_semantics": {
+    "upstream_index_field_payload_sha256": "whole .npy member, including 128-byte header, confirmed by original seal_transport_results.py and exact archived bytes",
+    "generator_blob": "4f4b52f2854b60d8bd9ca2b4a8a29c115e45ad52",
+    "generator_bytes": 20248,
+    "generator_sha256": "0d7c4a902e28fa0f83cfea9d08238c61ae44905cd3748bfe4eba3e95bf26840f",
+    "raw_member_bytes": 196736,
+    "raw_numeric_bytes": 196608,
+    "head_member_bytes": 98432,
+    "head_numeric_bytes": 98304,
+    "header_bytes": 128,
+    "guards": "Check entire immutable NPZ SHA, selected whole NPY member SHA, dtype/shape/C order, and numeric-data SHA separately. The .25 Torch bitwise comparison uses the 98304 numeric bytes."
+  },
+  "prior_known_completed_failure": {
+    "directory": "/home/qq/.local/share/hepta-research/ggn-posthoc-s4-shrink-20261129-v1",
+    "status": "FAILED_AT_NUMERIC_VS_NPY_MEMBER_HASH_LAYER",
+    "original_bytes_unchanged": true,
+    "process_sha256": "b27e2f1d949d34d00fb392df53e4509800535d427c1b34d2fa2cf9e7c883224a",
+    "stderr_sha256": "48e17294f5d2972f6019eeff44e74fe5aee2440e09b25d1cc03fd8ccbe602014",
+    "child_external_wall_seconds": 3.1603901949711144,
+    "child_cpu_seconds": 2.1162880000000004,
+    "reaped": true,
+    "decoded_selected_arrays": [
+      "basis.dev",
+      "basis.dev_y",
+      "basis.text",
+      "basis.W0",
+      "RAW.s4"
+    ],
+    "head_calls": 0,
+    "held_arrays_decoded": 0,
+    "scientific_result": null,
+    "unknown_attempt_replay": false
+  }
+}

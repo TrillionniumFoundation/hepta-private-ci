@@ -1,0 +1,5099 @@
+{
+  "schema": "hepta.wsp.evidence-pr7336-final-ci.v1",
+  "observed_at_utc": "2026-11-29 06:49:16 UTC",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "pull_request": 7336,
+  "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7336",
+  "head_sha": "cf18deb644dd27bbadb3f75439e0f7caeac21753",
+  "original_base_sha": "d4fcc903fdfa87cfc217bb5df3041206b1ee11f1",
+  "normal_ci_only": true,
+  "ci_reruns_requested": 0,
+  "model_experiments_by_this_observation": 0,
+  "workflow_count": 4,
+  "job_count": 56,
+  "job_conclusions": {
+    "success": 44,
+    "skipped": 12
+  },
+  "step_count": 552,
+  "all_workflows_success": true,
+  "runs": [
+    {
+      "id": 46230807880,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880",
+      "name": "blocking-ci",
+      "event": "pull_request",
+      "head_sha": "cf18deb644dd27bbadb3f75439e0f7caeac21753",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2026-11-29T05:49:43Z",
+      "updated_at": "2026-11-29T06:41:49Z",
+      "jobs": [
+        {
+          "id": 141245947413,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141245947413",
+          "name": "Select blocking CI scope",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:49:48Z",
+          "completed_at": "2026-11-29T05:51:35Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:49Z",
+              "completed_at": "2026-11-29T05:49:49Z"
+            },
+            {
+              "number": 2,
+              "name": "Checkout exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:49Z",
+              "completed_at": "2026-11-29T05:50:43Z"
+            },
+            {
+              "number": 3,
+              "name": "Prepare exact comparison trees",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:50:43Z",
+              "completed_at": "2026-11-29T05:51:30Z"
+            },
+            {
+              "number": 4,
+              "name": "Select dependency impact",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:30Z",
+              "completed_at": "2026-11-29T05:51:32Z"
+            },
+            {
+              "number": 5,
+              "name": "Test NEU-1 model-bakeoff evidence gates (no weights)",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:32Z",
+              "completed_at": "2026-11-29T05:51:33Z"
+            },
+            {
+              "number": 6,
+              "name": "Select v6 rollout and native dependency changes",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:33Z",
+              "completed_at": "2026-11-29T05:51:33Z"
+            },
+            {
+              "number": 7,
+              "name": "Regression-test scoped fan-in policy",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:33Z",
+              "completed_at": "2026-11-29T05:51:33Z"
+            },
+            {
+              "number": 14,
+              "name": "Post Checkout exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:33Z",
+              "completed_at": "2026-11-29T05:51:33Z"
+            },
+            {
+              "number": 15,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:33Z",
+              "completed_at": "2026-11-29T05:51:33Z"
+            }
+          ]
+        },
+        {
+          "id": 141245947591,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141245947591",
+          "name": "Codespell / Check for spelling errors",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:49:49Z",
+          "completed_at": "2026-11-29T05:53:08Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:50Z",
+              "completed_at": "2026-11-29T05:49:51Z"
+            },
+            {
+              "number": 2,
+              "name": "Build codespell-project/actions-codespell@8f01853be192eb0f849a5c7d721450e7a467c579",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:51Z",
+              "completed_at": "2026-11-29T05:50:00Z"
+            },
+            {
+              "number": 3,
+              "name": "Checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:50:00Z",
+              "completed_at": "2026-11-29T05:51:00Z"
+            },
+            {
+              "number": 4,
+              "name": "Test archived source spelling boundary",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:00Z",
+              "completed_at": "2026-11-29T05:51:01Z"
+            },
+            {
+              "number": 5,
+              "name": "Verify exact archived source bytes",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:01Z",
+              "completed_at": "2026-11-29T05:51:01Z"
+            },
+            {
+              "number": 6,
+              "name": "Annotate locations with typos",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:01Z",
+              "completed_at": "2026-11-29T05:51:01Z"
+            },
+            {
+              "number": 7,
+              "name": "Codespell",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:01Z",
+              "completed_at": "2026-11-29T05:53:05Z"
+            },
+            {
+              "number": 8,
+              "name": "Recheck excluded archived source bytes",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:05Z",
+              "completed_at": "2026-11-29T05:53:05Z"
+            },
+            {
+              "number": 9,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:05Z",
+              "completed_at": "2026-11-29T05:53:05Z"
+            },
+            {
+              "number": 18,
+              "name": "Post Checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:05Z",
+              "completed_at": "2026-11-29T05:53:06Z"
+            },
+            {
+              "number": 19,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:06Z",
+              "completed_at": "2026-11-29T05:53:06Z"
+            }
+          ]
+        },
+        {
+          "id": 141245947602,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141245947602",
+          "name": "Current TaskFlow v1 migration source-head replay",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:49:48Z",
+          "completed_at": "2026-11-29T05:56:09Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:48Z",
+              "completed_at": "2026-11-29T05:49:49Z"
+            },
+            {
+              "number": 2,
+              "name": "Checkout exact source-head commit",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:49Z",
+              "completed_at": "2026-11-29T05:53:20Z"
+            },
+            {
+              "number": 3,
+              "name": "Bind current TaskFlow source and prospective merge identities",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:20Z",
+              "completed_at": "2026-11-29T05:53:21Z"
+            },
+            {
+              "number": 4,
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:21Z",
+              "completed_at": "2026-11-29T05:53:31Z"
+            },
+            {
+              "number": 5,
+              "name": "Check rusty_v8 MODULE.bazel checksums",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:31Z",
+              "completed_at": "2026-11-29T05:53:39Z"
+            },
+            {
+              "number": 6,
+              "name": "Check MODULE.bazel.lock is up to date",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:39Z",
+              "completed_at": "2026-11-29T05:54:04Z"
+            },
+            {
+              "number": 7,
+              "name": "Run uncached complete TaskFlow automation test target",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:04Z",
+              "completed_at": "2026-11-29T05:56:00Z"
+            },
+            {
+              "number": 8,
+              "name": "Upload TaskFlow Bazel execution logs",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:00Z",
+              "completed_at": "2026-11-29T05:56:01Z"
+            },
+            {
+              "number": 9,
+              "name": "Retain current TaskFlow candidate identity",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:01Z",
+              "completed_at": "2026-11-29T05:56:02Z"
+            },
+            {
+              "number": 10,
+              "name": "Save Bazel repository cache",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:02Z",
+              "completed_at": "2026-11-29T05:56:06Z"
+            },
+            {
+              "number": 11,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:06Z",
+              "completed_at": "2026-11-29T05:56:07Z"
+            },
+            {
+              "number": 21,
+              "name": "Post Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:07Z",
+              "completed_at": "2026-11-29T05:56:07Z"
+            },
+            {
+              "number": 22,
+              "name": "Post Checkout exact source-head commit",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:07Z",
+              "completed_at": "2026-11-29T05:56:07Z"
+            },
+            {
+              "number": 23,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:07Z",
+              "completed_at": "2026-11-29T05:56:07Z"
+            }
+          ]
+        },
+        {
+          "id": 141245947607,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141245947607",
+          "name": "Current TaskFlow v1 migration prospective-merge replay",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:49:47Z",
+          "completed_at": "2026-11-29T05:56:18Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:47Z",
+              "completed_at": "2026-11-29T05:49:49Z"
+            },
+            {
+              "number": 2,
+              "name": "Checkout exact prospective-merge commit",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:49Z",
+              "completed_at": "2026-11-29T05:53:28Z"
+            },
+            {
+              "number": 3,
+              "name": "Bind current TaskFlow source and prospective merge identities",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:28Z",
+              "completed_at": "2026-11-29T05:53:29Z"
+            },
+            {
+              "number": 4,
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:29Z",
+              "completed_at": "2026-11-29T05:53:39Z"
+            },
+            {
+              "number": 5,
+              "name": "Check rusty_v8 MODULE.bazel checksums",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:39Z",
+              "completed_at": "2026-11-29T05:53:48Z"
+            },
+            {
+              "number": 6,
+              "name": "Check MODULE.bazel.lock is up to date",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:48Z",
+              "completed_at": "2026-11-29T05:54:12Z"
+            },
+            {
+              "number": 7,
+              "name": "Run uncached complete TaskFlow automation test target",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:12Z",
+              "completed_at": "2026-11-29T05:56:09Z"
+            },
+            {
+              "number": 8,
+              "name": "Upload TaskFlow Bazel execution logs",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:09Z",
+              "completed_at": "2026-11-29T05:56:11Z"
+            },
+            {
+              "number": 9,
+              "name": "Retain current TaskFlow candidate identity",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:11Z",
+              "completed_at": "2026-11-29T05:56:12Z"
+            },
+            {
+              "number": 10,
+              "name": "Save Bazel repository cache",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:12Z",
+              "completed_at": "2026-11-29T05:56:16Z"
+            },
+            {
+              "number": 11,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:16Z",
+              "completed_at": "2026-11-29T05:56:16Z"
+            },
+            {
+              "number": 21,
+              "name": "Post Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:16Z",
+              "completed_at": "2026-11-29T05:56:16Z"
+            },
+            {
+              "number": 22,
+              "name": "Post Checkout exact prospective-merge commit",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:16Z",
+              "completed_at": "2026-11-29T05:56:16Z"
+            },
+            {
+              "number": 23,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:16Z",
+              "completed_at": "2026-11-29T05:56:16Z"
+            }
+          ]
+        },
+        {
+          "id": 141245947654,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141245947654",
+          "name": "Blob size policy / Blob size policy",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:49:46Z",
+          "completed_at": "2026-11-29T05:53:41Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:47Z",
+              "completed_at": "2026-11-29T05:49:59Z"
+            },
+            {
+              "number": 2,
+              "name": "Run openai/fence@c7675fea986c29f1d655753a7a61fd6b4141be8f",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:59Z",
+              "completed_at": "2026-11-29T05:50:04Z"
+            },
+            {
+              "number": 3,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:50:04Z",
+              "completed_at": "2026-11-29T05:53:37Z"
+            },
+            {
+              "number": 4,
+              "name": "Determine comparison range",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:37Z",
+              "completed_at": "2026-11-29T05:53:37Z"
+            },
+            {
+              "number": 5,
+              "name": "Test blob size policy",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:37Z",
+              "completed_at": "2026-11-29T05:53:38Z"
+            },
+            {
+              "number": 6,
+              "name": "Check changed blob sizes",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:38Z",
+              "completed_at": "2026-11-29T05:53:38Z"
+            },
+            {
+              "number": 7,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:38Z",
+              "completed_at": "2026-11-29T05:53:39Z"
+            },
+            {
+              "number": 13,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:39Z",
+              "completed_at": "2026-11-29T05:53:39Z"
+            },
+            {
+              "number": 14,
+              "name": "Post Run openai/fence@c7675fea986c29f1d655753a7a61fd6b4141be8f",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:39Z",
+              "completed_at": "2026-11-29T05:53:40Z"
+            },
+            {
+              "number": 15,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:40Z",
+              "completed_at": "2026-11-29T05:53:40Z"
+            }
+          ]
+        },
+        {
+          "id": 141245948261,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141245948261",
+          "name": "Historical TaskFlow v1 migration ${{ matrix.lane }} replay",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-29T05:49:44Z",
+          "completed_at": "2026-11-29T05:49:44Z",
+          "steps": []
+        },
+        {
+          "id": 141245948331,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141245948331",
+          "name": "LedgerWriter Bazel ${{ matrix.lane }} replay",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-29T05:49:44Z",
+          "completed_at": "2026-11-29T05:49:44Z",
+          "steps": []
+        },
+        {
+          "id": 141246349928,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246349928",
+          "name": "cargo-deny / cargo-deny",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:38Z",
+          "completed_at": "2026-11-29T05:55:47Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:51:40Z"
+            },
+            {
+              "number": 2,
+              "name": "Build EmbarkStudios/cargo-deny-action@82eb9f621fbc699dd0918f3ea06864c14cc84246",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:51:54Z"
+            },
+            {
+              "number": 3,
+              "name": "Checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:54Z",
+              "completed_at": "2026-11-29T05:54:37Z"
+            },
+            {
+              "number": 4,
+              "name": "Enforce tracked RustSec no-suppression policy",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:37Z",
+              "completed_at": "2026-11-29T05:54:38Z"
+            },
+            {
+              "number": 5,
+              "name": "Run ./.github/actions/setup-ci-build",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:38Z",
+              "completed_at": "2026-11-29T05:54:38Z"
+            },
+            {
+              "number": 6,
+              "name": "Install Rust toolchain",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:38Z",
+              "completed_at": "2026-11-29T05:54:46Z"
+            },
+            {
+              "number": 7,
+              "name": "Run cargo-deny",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:46Z",
+              "completed_at": "2026-11-29T05:55:42Z"
+            },
+            {
+              "number": 8,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:55:42Z",
+              "completed_at": "2026-11-29T05:55:43Z"
+            },
+            {
+              "number": 16,
+              "name": "Post Checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:55:43Z",
+              "completed_at": "2026-11-29T05:55:43Z"
+            },
+            {
+              "number": 17,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:55:43Z",
+              "completed_at": "2026-11-29T05:55:43Z"
+            }
+          ]
+        },
+        {
+          "id": 141246349971,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246349971",
+          "name": "Hepta contract gate / Validate canonical branch and contract metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:38Z",
+          "completed_at": "2026-11-29T05:54:45Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:38Z",
+              "completed_at": "2026-11-29T05:51:39Z"
+            },
+            {
+              "number": 2,
+              "name": "Check out repository",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:54:31Z"
+            },
+            {
+              "number": 3,
+              "name": "Validate branch policy",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:31Z",
+              "completed_at": "2026-11-29T05:54:31Z"
+            },
+            {
+              "number": 4,
+              "name": "Verify historical workflow custody rejection controls",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:31Z",
+              "completed_at": "2026-11-29T05:54:31Z"
+            },
+            {
+              "number": 5,
+              "name": "Validate canonical contract and readiness documents",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:31Z",
+              "completed_at": "2026-11-29T05:54:43Z"
+            },
+            {
+              "number": 10,
+              "name": "Post Check out repository",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:43Z",
+              "completed_at": "2026-11-29T05:54:43Z"
+            },
+            {
+              "number": 11,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:43Z",
+              "completed_at": "2026-11-29T05:54:43Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350008,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350008",
+          "name": "rust-ci / Detect changed areas",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:38Z",
+          "completed_at": "2026-11-29T05:52:43Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:51:39Z"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:52:36Z"
+            },
+            {
+              "number": 3,
+              "name": "Fetch exact pull request comparison",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:36Z",
+              "completed_at": "2026-11-29T05:52:37Z"
+            },
+            {
+              "number": 4,
+              "name": "Test fast-feedback failure semantics",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:37Z",
+              "completed_at": "2026-11-29T05:52:39Z"
+            },
+            {
+              "number": 5,
+              "name": "Test dependency prewarm source custody",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:39Z",
+              "completed_at": "2026-11-29T05:52:39Z"
+            },
+            {
+              "number": 6,
+              "name": "Detect changed paths (no external action)",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:39Z",
+              "completed_at": "2026-11-29T05:52:40Z"
+            },
+            {
+              "number": 7,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:40Z",
+              "completed_at": "2026-11-29T05:52:40Z"
+            },
+            {
+              "number": 14,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:40Z",
+              "completed_at": "2026-11-29T05:52:40Z"
+            },
+            {
+              "number": 15,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:40Z",
+              "completed_at": "2026-11-29T05:52:40Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350053,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350053",
+          "name": "repo-checks / build-test",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:38Z",
+          "completed_at": "2026-11-29T06:25:23Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:51:41Z"
+            },
+            {
+              "number": 2,
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:41Z",
+              "completed_at": "2026-11-29T05:52:43Z"
+            },
+            {
+              "number": 3,
+              "name": "Run ./.github/actions/setup-ci",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:43Z",
+              "completed_at": "2026-11-29T05:52:49Z"
+            },
+            {
+              "number": 4,
+              "name": "Test formatter source selection with buildifier",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:49Z",
+              "completed_at": "2026-11-29T05:52:50Z"
+            },
+            {
+              "number": 5,
+              "name": "Verify codex-rs Cargo manifests inherit workspace settings",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:50Z",
+              "completed_at": "2026-11-29T05:53:01Z"
+            },
+            {
+              "number": 6,
+              "name": "Test Cargo manifest migration boundaries",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:01Z",
+              "completed_at": "2026-11-29T05:53:02Z"
+            },
+            {
+              "number": 7,
+              "name": "Verify preserved source archive custody",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:02Z",
+              "completed_at": "2026-11-29T05:53:04Z"
+            },
+            {
+              "number": 8,
+              "name": "Verify Hepta privileged caller closed set",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:04Z",
+              "completed_at": "2026-11-29T06:23:44Z"
+            },
+            {
+              "number": 9,
+              "name": "Verify codex-tui does not import codex-core directly",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:23:44Z",
+              "completed_at": "2026-11-29T06:23:44Z"
+            },
+            {
+              "number": 10,
+              "name": "Verify Bazel clippy flags match Cargo workspace lints",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:23:44Z",
+              "completed_at": "2026-11-29T06:23:45Z"
+            },
+            {
+              "number": 11,
+              "name": "Test Bazel wrapper regression suite",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:23:45Z",
+              "completed_at": "2026-11-29T06:23:48Z"
+            },
+            {
+              "number": 12,
+              "name": "Test Codex package builder",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:23:48Z",
+              "completed_at": "2026-11-29T06:23:48Z"
+            },
+            {
+              "number": 13,
+              "name": "Test standalone installer",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:23:48Z",
+              "completed_at": "2026-11-29T06:23:49Z"
+            },
+            {
+              "number": 14,
+              "name": "Test macOS notarization",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:23:49Z",
+              "completed_at": "2026-11-29T06:23:50Z"
+            },
+            {
+              "number": 15,
+              "name": "Setup pnpm",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:23:50Z",
+              "completed_at": "2026-11-29T06:23:51Z"
+            },
+            {
+              "number": 16,
+              "name": "Setup Node.js",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:23:51Z",
+              "completed_at": "2026-11-29T06:23:51Z"
+            },
+            {
+              "number": 17,
+              "name": "Install dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:23:51Z",
+              "completed_at": "2026-11-29T06:24:41Z"
+            },
+            {
+              "number": 18,
+              "name": "Ensure root README.md contains only ASCII and certain Unicode code points",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:24:41Z",
+              "completed_at": "2026-11-29T06:24:41Z"
+            },
+            {
+              "number": 19,
+              "name": "Check root README ToC",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:24:41Z",
+              "completed_at": "2026-11-29T06:24:41Z"
+            },
+            {
+              "number": 20,
+              "name": "Install uv",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:24:41Z",
+              "completed_at": "2026-11-29T06:24:50Z"
+            },
+            {
+              "number": 21,
+              "name": "Check formatting (run `just fmt` to fix)",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:24:50Z",
+              "completed_at": "2026-11-29T06:25:15Z"
+            },
+            {
+              "number": 22,
+              "name": "Prettier (run `pnpm run format:fix` to fix)",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:25:15Z",
+              "completed_at": "2026-11-29T06:25:19Z"
+            },
+            {
+              "number": 23,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:25:19Z",
+              "completed_at": "2026-11-29T06:25:19Z"
+            },
+            {
+              "number": 43,
+              "name": "Post Install uv",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:25:19Z",
+              "completed_at": "2026-11-29T06:25:20Z"
+            },
+            {
+              "number": 44,
+              "name": "Post Setup Node.js",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:25:20Z",
+              "completed_at": "2026-11-29T06:25:20Z"
+            },
+            {
+              "number": 45,
+              "name": "Post Setup pnpm",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:25:20Z",
+              "completed_at": "2026-11-29T06:25:20Z"
+            },
+            {
+              "number": 46,
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:25:20Z",
+              "completed_at": "2026-11-29T06:25:20Z"
+            },
+            {
+              "number": 47,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:25:20Z",
+              "completed_at": "2026-11-29T06:25:20Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350085,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350085",
+          "name": "sdk / python-sdk",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:38Z",
+          "completed_at": "2026-11-29T05:53:50Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:38Z",
+              "completed_at": "2026-11-29T05:51:39Z"
+            },
+            {
+              "number": 2,
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:52:32Z"
+            },
+            {
+              "number": 3,
+              "name": "Verify exact SDK source",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:32Z",
+              "completed_at": "2026-11-29T05:52:32Z"
+            },
+            {
+              "number": 4,
+              "name": "Test Python SDK",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:32Z",
+              "completed_at": "2026-11-29T05:53:48Z"
+            },
+            {
+              "number": 5,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:48Z",
+              "completed_at": "2026-11-29T05:53:48Z"
+            },
+            {
+              "number": 10,
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:48Z",
+              "completed_at": "2026-11-29T05:53:48Z"
+            },
+            {
+              "number": 11,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:48Z",
+              "completed_at": "2026-11-29T05:53:48Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350129,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350129",
+          "name": "repo-checks / Native Hepta paths on windows-latest",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:38Z",
+          "completed_at": "2026-11-29T05:55:01Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:51:40Z"
+            },
+            {
+              "number": 2,
+              "name": "Enable Windows long paths before checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:51:41Z"
+            },
+            {
+              "number": 3,
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:41Z",
+              "completed_at": "2026-11-29T05:52:58Z"
+            },
+            {
+              "number": 4,
+              "name": "Test wrappers on the native host",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:58Z",
+              "completed_at": "2026-11-29T05:53:14Z"
+            },
+            {
+              "number": 5,
+              "name": "Run ./.github/actions/setup-ci",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:14Z",
+              "completed_at": "2026-11-29T05:53:25Z"
+            },
+            {
+              "number": 6,
+              "name": "Run dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:25Z",
+              "completed_at": "2026-11-29T05:53:36Z"
+            },
+            {
+              "number": 7,
+              "name": "Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:36Z",
+              "completed_at": "2026-11-29T05:53:38Z"
+            },
+            {
+              "number": 8,
+              "name": "Test host-native state and fleet roots",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:38Z",
+              "completed_at": "2026-11-29T05:54:56Z"
+            },
+            {
+              "number": 9,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:56Z",
+              "completed_at": "2026-11-29T05:54:57Z"
+            },
+            {
+              "number": 18,
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:57Z",
+              "completed_at": "2026-11-29T05:54:59Z"
+            },
+            {
+              "number": 19,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:59Z",
+              "completed_at": "2026-11-29T05:54:59Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350162,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350162",
+          "name": "repo-checks / Native Hepta paths on ubuntu-24.04",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:38Z",
+          "completed_at": "2026-11-29T05:53:27Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:51:41Z"
+            },
+            {
+              "number": 2,
+              "name": "Enable Windows long paths before checkout",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:41Z",
+              "completed_at": "2026-11-29T05:51:41Z"
+            },
+            {
+              "number": 3,
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:41Z",
+              "completed_at": "2026-11-29T05:52:33Z"
+            },
+            {
+              "number": 4,
+              "name": "Test wrappers on the native host",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:33Z",
+              "completed_at": "2026-11-29T05:52:37Z"
+            },
+            {
+              "number": 5,
+              "name": "Run ./.github/actions/setup-ci",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:37Z",
+              "completed_at": "2026-11-29T05:52:41Z"
+            },
+            {
+              "number": 6,
+              "name": "Run dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:41Z",
+              "completed_at": "2026-11-29T05:52:49Z"
+            },
+            {
+              "number": 7,
+              "name": "Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:49Z",
+              "completed_at": "2026-11-29T05:52:50Z"
+            },
+            {
+              "number": 8,
+              "name": "Test host-native state and fleet roots",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:50Z",
+              "completed_at": "2026-11-29T05:53:24Z"
+            },
+            {
+              "number": 9,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:24Z",
+              "completed_at": "2026-11-29T05:53:25Z"
+            },
+            {
+              "number": 18,
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:25Z",
+              "completed_at": "2026-11-29T05:53:25Z"
+            },
+            {
+              "number": 19,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:25Z",
+              "completed_at": "2026-11-29T05:53:25Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350168,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350168",
+          "name": "repo-checks / Native Hepta paths on macos-15",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:38Z",
+          "completed_at": "2026-11-29T05:54:18Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:51:41Z"
+            },
+            {
+              "number": 2,
+              "name": "Enable Windows long paths before checkout",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:41Z",
+              "completed_at": "2026-11-29T05:51:41Z"
+            },
+            {
+              "number": 3,
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:41Z",
+              "completed_at": "2026-11-29T05:53:17Z"
+            },
+            {
+              "number": 4,
+              "name": "Test wrappers on the native host",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:17Z",
+              "completed_at": "2026-11-29T05:53:22Z"
+            },
+            {
+              "number": 5,
+              "name": "Run ./.github/actions/setup-ci",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:22Z",
+              "completed_at": "2026-11-29T05:53:28Z"
+            },
+            {
+              "number": 6,
+              "name": "Run dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:28Z",
+              "completed_at": "2026-11-29T05:53:36Z"
+            },
+            {
+              "number": 7,
+              "name": "Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:36Z",
+              "completed_at": "2026-11-29T05:53:37Z"
+            },
+            {
+              "number": 8,
+              "name": "Test host-native state and fleet roots",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:37Z",
+              "completed_at": "2026-11-29T05:54:14Z"
+            },
+            {
+              "number": 9,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:14Z",
+              "completed_at": "2026-11-29T05:54:16Z"
+            },
+            {
+              "number": 18,
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:16Z",
+              "completed_at": "2026-11-29T05:54:16Z"
+            },
+            {
+              "number": 19,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:16Z",
+              "completed_at": "2026-11-29T05:54:17Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350191,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350191",
+          "name": "sdk / sdks",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:38Z",
+          "completed_at": "2026-11-29T05:57:59Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:51:40Z"
+            },
+            {
+              "number": 2,
+              "name": "Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:52:33Z"
+            },
+            {
+              "number": 3,
+              "name": "Verify exact SDK source",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:33Z",
+              "completed_at": "2026-11-29T05:52:33Z"
+            },
+            {
+              "number": 4,
+              "name": "Install Linux bwrap build dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:33Z",
+              "completed_at": "2026-11-29T05:52:45Z"
+            },
+            {
+              "number": 5,
+              "name": "Setup pnpm",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:45Z",
+              "completed_at": "2026-11-29T05:52:46Z"
+            },
+            {
+              "number": 6,
+              "name": "Setup Node.js",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:46Z",
+              "completed_at": "2026-11-29T05:52:47Z"
+            },
+            {
+              "number": 7,
+              "name": "Set up Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:47Z",
+              "completed_at": "2026-11-29T05:52:57Z"
+            },
+            {
+              "number": 8,
+              "name": "Restore bazel repository cache",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:57Z",
+              "completed_at": "2026-11-29T05:52:58Z"
+            },
+            {
+              "number": 9,
+              "name": "Build codex and code-mode host with Bazel",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:58Z",
+              "completed_at": "2026-11-29T05:56:24Z"
+            },
+            {
+              "number": 10,
+              "name": "Warm up Bazel-built SDK executables",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:24Z",
+              "completed_at": "2026-11-29T05:56:24Z"
+            },
+            {
+              "number": 11,
+              "name": "Install dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:24Z",
+              "completed_at": "2026-11-29T05:56:58Z"
+            },
+            {
+              "number": 12,
+              "name": "Build SDK packages",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:58Z",
+              "completed_at": "2026-11-29T05:56:59Z"
+            },
+            {
+              "number": 13,
+              "name": "Lint SDK packages",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:59Z",
+              "completed_at": "2026-11-29T05:57:01Z"
+            },
+            {
+              "number": 14,
+              "name": "Test SDK packages",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:01Z",
+              "completed_at": "2026-11-29T05:57:50Z"
+            },
+            {
+              "number": 15,
+              "name": "Preserve MCP conformance reports",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:50Z",
+              "completed_at": "2026-11-29T05:57:51Z"
+            },
+            {
+              "number": 16,
+              "name": "Save bazel repository cache",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:51Z",
+              "completed_at": "2026-11-29T05:57:55Z"
+            },
+            {
+              "number": 17,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:55Z",
+              "completed_at": "2026-11-29T05:57:55Z"
+            },
+            {
+              "number": 31,
+              "name": "Post Set up Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:55Z",
+              "completed_at": "2026-11-29T05:57:55Z"
+            },
+            {
+              "number": 32,
+              "name": "Post Setup Node.js",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:55Z",
+              "completed_at": "2026-11-29T05:57:57Z"
+            },
+            {
+              "number": 33,
+              "name": "Post Setup pnpm",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:57Z",
+              "completed_at": "2026-11-29T05:57:57Z"
+            },
+            {
+              "number": 34,
+              "name": "Post Checkout repository",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:57Z",
+              "completed_at": "2026-11-29T05:57:57Z"
+            },
+            {
+              "number": 35,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:57Z",
+              "completed_at": "2026-11-29T05:57:57Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350276,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350276",
+          "name": "learning.operator qualification / learning.operator deterministic merge",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:39Z",
+          "completed_at": "2026-11-29T06:24:08Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:51:41Z"
+            },
+            {
+              "number": 2,
+              "name": "Checkout immutable source candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:41Z",
+              "completed_at": "2026-11-29T05:57:18Z"
+            },
+            {
+              "number": 3,
+              "name": "Install pinned qualification tools",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:18Z",
+              "completed_at": "2026-11-29T05:57:20Z"
+            },
+            {
+              "number": 4,
+              "name": "Materialize deterministic ordered-parent merge",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:20Z",
+              "completed_at": "2026-11-29T05:57:22Z"
+            },
+            {
+              "number": 5,
+              "name": "Install merged-tree Rust toolchain",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:22Z",
+              "completed_at": "2026-11-29T05:57:31Z"
+            },
+            {
+              "number": 6,
+              "name": "Compile and test deterministic merge candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:31Z",
+              "completed_at": "2026-11-29T06:24:01Z"
+            },
+            {
+              "number": 7,
+              "name": "Refresh deterministic-merge implementation map",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:24:01Z",
+              "completed_at": "2026-11-29T06:24:01Z"
+            },
+            {
+              "number": 8,
+              "name": "Emit deterministic-merge immutable receipt",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:24:01Z",
+              "completed_at": "2026-11-29T06:24:03Z"
+            },
+            {
+              "number": 9,
+              "name": "Retain deterministic-merge evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:24:03Z",
+              "completed_at": "2026-11-29T06:24:04Z"
+            },
+            {
+              "number": 18,
+              "name": "Post Checkout immutable source candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:24:04Z",
+              "completed_at": "2026-11-29T06:24:05Z"
+            },
+            {
+              "number": 19,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:24:05Z",
+              "completed_at": "2026-11-29T06:24:05Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350296,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350296",
+          "name": "learning.operator qualification / learning.operator exact source",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:39Z",
+          "completed_at": "2026-11-29T06:29:52Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:51:42Z"
+            },
+            {
+              "number": 2,
+              "name": "Checkout immutable source candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:42Z",
+              "completed_at": "2026-11-29T05:55:26Z"
+            },
+            {
+              "number": 3,
+              "name": "Install pinned qualification tools",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:55:26Z",
+              "completed_at": "2026-11-29T05:55:31Z"
+            },
+            {
+              "number": 4,
+              "name": "Install pinned Rust toolchain",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:55:31Z",
+              "completed_at": "2026-11-29T05:55:44Z"
+            },
+            {
+              "number": 5,
+              "name": "Bind exact commit and tree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:55:44Z",
+              "completed_at": "2026-11-29T05:55:44Z"
+            },
+            {
+              "number": 6,
+              "name": "Restore the original HCSN fixture with default JSON features",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:55:44Z",
+              "completed_at": "2026-11-29T05:56:43Z"
+            },
+            {
+              "number": 7,
+              "name": "Restore the same HCSN fixture with arbitrary precision enabled",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:43Z",
+              "completed_at": "2026-11-29T05:57:25Z"
+            },
+            {
+              "number": 8,
+              "name": "Retain source-bound HCSN feature regression evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:25Z",
+              "completed_at": "2026-11-29T05:57:26Z"
+            },
+            {
+              "number": 9,
+              "name": "Exact-source compile, final-use, shadow, revocation and rollback tests",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:26Z",
+              "completed_at": "2026-11-29T06:24:20Z"
+            },
+            {
+              "number": 10,
+              "name": "Independent operator coverage floor",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:24:20Z",
+              "completed_at": "2026-11-29T06:24:40Z"
+            },
+            {
+              "number": 11,
+              "name": "Kill all required safety mutants",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:24:40Z",
+              "completed_at": "2026-11-29T06:29:18Z"
+            },
+            {
+              "number": 12,
+              "name": "Measure bounded scale and enforce runaway guards",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:29:18Z",
+              "completed_at": "2026-11-29T06:29:46Z"
+            },
+            {
+              "number": 13,
+              "name": "Refresh exact-source implementation map",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:29:46Z",
+              "completed_at": "2026-11-29T06:29:46Z"
+            },
+            {
+              "number": 14,
+              "name": "Emit exact-source immutable receipt",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:29:46Z",
+              "completed_at": "2026-11-29T06:29:48Z"
+            },
+            {
+              "number": 15,
+              "name": "Retain exact-source evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:29:48Z",
+              "completed_at": "2026-11-29T06:29:49Z"
+            },
+            {
+              "number": 30,
+              "name": "Post Checkout immutable source candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:29:49Z",
+              "completed_at": "2026-11-29T06:29:50Z"
+            },
+            {
+              "number": 31,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:29:50Z",
+              "completed_at": "2026-11-29T06:29:50Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350318,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350318",
+          "name": "NDU v6 neural rollout smoke / Python, native NDU, and real rollout",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:40Z",
+          "completed_at": "2026-11-29T06:19:49Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:51:41Z"
+            },
+            {
+              "number": 2,
+              "name": "Initialize evidence custody before setup",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:41Z",
+              "completed_at": "2026-11-29T05:51:41Z"
+            },
+            {
+              "number": 3,
+              "name": "Check out the exact prospective merge or pushed source",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:41Z",
+              "completed_at": "2026-11-29T05:54:51Z"
+            },
+            {
+              "number": 4,
+              "name": "Install pinned Python",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:51Z",
+              "completed_at": "2026-11-29T05:54:57Z"
+            },
+            {
+              "number": 5,
+              "name": "Install the repository Rust toolchain",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:57Z",
+              "completed_at": "2026-11-29T05:55:06Z"
+            },
+            {
+              "number": 6,
+              "name": "Install pinned native test tools",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:55:06Z",
+              "completed_at": "2026-11-29T05:55:08Z"
+            },
+            {
+              "number": 7,
+              "name": "Prepare native Linux sandbox prerequisites",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:55:08Z",
+              "completed_at": "2026-11-29T05:55:18Z"
+            },
+            {
+              "number": 8,
+              "name": "Install pinned CPU dependencies and retain resolved environment",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:55:18Z",
+              "completed_at": "2026-11-29T05:55:47Z"
+            },
+            {
+              "number": 9,
+              "name": "Run every v6 Python test module once",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:55:47Z",
+              "completed_at": "2026-11-29T05:56:07Z"
+            },
+            {
+              "number": 10,
+              "name": "Compare finite control with an independent numerical oracle",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:07Z",
+              "completed_at": "2026-11-29T05:56:09Z"
+            },
+            {
+              "number": 11,
+              "name": "Verify the Cargo lockfile and run native owner tests",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:09Z",
+              "completed_at": "2026-11-29T05:57:30Z"
+            },
+            {
+              "number": 12,
+              "name": "Build and preserve the actual native evaluator",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:30Z",
+              "completed_at": "2026-11-29T05:57:46Z"
+            },
+            {
+              "number": 13,
+              "name": "Test bounded generation contracts and the registered worker driver",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:46Z",
+              "completed_at": "2026-11-29T06:09:50Z"
+            },
+            {
+              "number": 14,
+              "name": "Execute the real model through durable inference owner lifecycle",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:09:50Z",
+              "completed_at": "2026-11-29T06:10:27Z"
+            },
+            {
+              "number": 15,
+              "name": "Compile the opt-in calibration and plasticity-prerequisite integrations",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:10:27Z",
+              "completed_at": "2026-11-29T06:14:30Z"
+            },
+            {
+              "number": 16,
+              "name": "Execute real text and image generation with native receipts",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:14:30Z",
+              "completed_at": "2026-11-29T06:14:40Z"
+            },
+            {
+              "number": 17,
+              "name": "Require complete output and actual native evidence",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:14:40Z",
+              "completed_at": "2026-11-29T06:14:43Z"
+            },
+            {
+              "number": 18,
+              "name": "Replay this completed run's trained checkpoint through inference owners",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:14:43Z",
+              "completed_at": "2026-11-29T06:14:56Z"
+            },
+            {
+              "number": 19,
+              "name": "Fit and recover terminal cells from this completed generation run",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:14:56Z",
+              "completed_at": "2026-11-29T06:19:38Z"
+            },
+            {
+              "number": 20,
+              "name": "Evaluate this completed run through the fenced paired owner",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:19:38Z",
+              "completed_at": "2026-11-29T06:19:43Z"
+            },
+            {
+              "number": 21,
+              "name": "Preserve the tested source unchanged",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:19:43Z",
+              "completed_at": "2026-11-29T06:19:43Z"
+            },
+            {
+              "number": 22,
+              "name": "Retain workflow status even after failure",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:19:43Z",
+              "completed_at": "2026-11-29T06:19:43Z"
+            },
+            {
+              "number": 23,
+              "name": "Retain complete evidence, including partial failures",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:19:43Z",
+              "completed_at": "2026-11-29T06:19:45Z"
+            },
+            {
+              "number": 45,
+              "name": "Post Install pinned Python",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:19:45Z",
+              "completed_at": "2026-11-29T06:19:47Z"
+            },
+            {
+              "number": 46,
+              "name": "Post Check out the exact prospective merge or pushed source",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:19:47Z",
+              "completed_at": "2026-11-29T06:19:47Z"
+            },
+            {
+              "number": 47,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:19:47Z",
+              "completed_at": "2026-11-29T06:19:47Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350344,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350344",
+          "name": "Bazel / Bazel clippy on ubuntu-24.04 for x86_64-unknown-linux-gnu",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:40Z",
+          "completed_at": "2026-11-29T06:00:43Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:41Z",
+              "completed_at": "2026-11-29T05:51:42Z"
+            },
+            {
+              "number": 2,
+              "name": "Enable Windows long paths before checkout",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:42Z",
+              "completed_at": "2026-11-29T05:51:42Z"
+            },
+            {
+              "number": 3,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:42Z",
+              "completed_at": "2026-11-29T05:53:49Z"
+            },
+            {
+              "number": 4,
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:49Z",
+              "completed_at": "2026-11-29T05:54:03Z"
+            },
+            {
+              "number": 5,
+              "name": "bazel build --config=clippy lint targets",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:03Z",
+              "completed_at": "2026-11-29T06:00:22Z"
+            },
+            {
+              "number": 6,
+              "name": "Upload Bazel execution logs",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:00:22Z",
+              "completed_at": "2026-11-29T06:00:26Z"
+            },
+            {
+              "number": 7,
+              "name": "Save bazel repository cache",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:00:26Z",
+              "completed_at": "2026-11-29T06:00:37Z"
+            },
+            {
+              "number": 8,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:00:37Z",
+              "completed_at": "2026-11-29T06:00:38Z"
+            },
+            {
+              "number": 15,
+              "name": "Post Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:00:38Z",
+              "completed_at": "2026-11-29T06:00:38Z"
+            },
+            {
+              "number": 16,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:00:38Z",
+              "completed_at": "2026-11-29T06:00:38Z"
+            },
+            {
+              "number": 17,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:00:38Z",
+              "completed_at": "2026-11-29T06:00:38Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350358,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350358",
+          "name": "Bazel / Bazel clippy on macos-15 for aarch64-apple-darwin",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:38Z",
+          "completed_at": "2026-11-29T06:00:15Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:51:40Z"
+            },
+            {
+              "number": 2,
+              "name": "Enable Windows long paths before checkout",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:51:40Z"
+            },
+            {
+              "number": 3,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:53:32Z"
+            },
+            {
+              "number": 4,
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:32Z",
+              "completed_at": "2026-11-29T05:53:45Z"
+            },
+            {
+              "number": 5,
+              "name": "bazel build --config=clippy lint targets",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:45Z",
+              "completed_at": "2026-11-29T05:59:41Z"
+            },
+            {
+              "number": 6,
+              "name": "Upload Bazel execution logs",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:59:41Z",
+              "completed_at": "2026-11-29T05:59:43Z"
+            },
+            {
+              "number": 7,
+              "name": "Save bazel repository cache",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:59:43Z",
+              "completed_at": "2026-11-29T06:00:02Z"
+            },
+            {
+              "number": 8,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:00:02Z",
+              "completed_at": "2026-11-29T06:00:09Z"
+            },
+            {
+              "number": 15,
+              "name": "Post Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:00:09Z",
+              "completed_at": "2026-11-29T06:00:10Z"
+            },
+            {
+              "number": 16,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:00:10Z",
+              "completed_at": "2026-11-29T06:00:10Z"
+            },
+            {
+              "number": 17,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:00:10Z",
+              "completed_at": "2026-11-29T06:00:13Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350362,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350362",
+          "name": "Bazel / Bazel clippy on windows-latest for x86_64-pc-windows-msvc",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:38Z",
+          "completed_at": "2026-11-29T05:58:08Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:51:39Z"
+            },
+            {
+              "number": 2,
+              "name": "Enable Windows long paths before checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:51:40Z"
+            },
+            {
+              "number": 3,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:52:37Z"
+            },
+            {
+              "number": 4,
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:37Z",
+              "completed_at": "2026-11-29T05:52:58Z"
+            },
+            {
+              "number": 5,
+              "name": "bazel build --config=clippy lint targets",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:58Z",
+              "completed_at": "2026-11-29T05:57:54Z"
+            },
+            {
+              "number": 6,
+              "name": "Upload Bazel execution logs",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:54Z",
+              "completed_at": "2026-11-29T05:57:55Z"
+            },
+            {
+              "number": 7,
+              "name": "Save bazel repository cache",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:55Z",
+              "completed_at": "2026-11-29T05:58:03Z"
+            },
+            {
+              "number": 8,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:58:03Z",
+              "completed_at": "2026-11-29T05:58:05Z"
+            },
+            {
+              "number": 15,
+              "name": "Post Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:58:05Z",
+              "completed_at": "2026-11-29T05:58:05Z"
+            },
+            {
+              "number": 16,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:58:05Z",
+              "completed_at": "2026-11-29T05:58:06Z"
+            },
+            {
+              "number": 17,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:58:06Z",
+              "completed_at": "2026-11-29T05:58:07Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350365,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350365",
+          "name": "Bazel / Verify release build on ubuntu-24.04 for x86_64-unknown-linux-gnu",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:39Z",
+          "completed_at": "2026-11-29T05:58:05Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:51:40Z"
+            },
+            {
+              "number": 2,
+              "name": "Enable Windows long paths before checkout",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:51:40Z"
+            },
+            {
+              "number": 3,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:52:34Z"
+            },
+            {
+              "number": 4,
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:34Z",
+              "completed_at": "2026-11-29T05:52:46Z"
+            },
+            {
+              "number": 5,
+              "name": "bazel build verify-release-build targets",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:46Z",
+              "completed_at": "2026-11-29T05:57:21Z"
+            },
+            {
+              "number": 6,
+              "name": "Verify Bazel builds bwrap",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:21Z",
+              "completed_at": "2026-11-29T05:57:53Z"
+            },
+            {
+              "number": 7,
+              "name": "Upload Bazel execution logs",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:53Z",
+              "completed_at": "2026-11-29T05:57:55Z"
+            },
+            {
+              "number": 8,
+              "name": "Save bazel repository cache",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:55Z",
+              "completed_at": "2026-11-29T05:58:01Z"
+            },
+            {
+              "number": 9,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:58:01Z",
+              "completed_at": "2026-11-29T05:58:02Z"
+            },
+            {
+              "number": 17,
+              "name": "Post Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:58:02Z",
+              "completed_at": "2026-11-29T05:58:02Z"
+            },
+            {
+              "number": 18,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:58:02Z",
+              "completed_at": "2026-11-29T05:58:03Z"
+            },
+            {
+              "number": 19,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:58:03Z",
+              "completed_at": "2026-11-29T05:58:03Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350379,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350379",
+          "name": "Bazel / Verify release build on macos-15 for aarch64-apple-darwin",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:39Z",
+          "completed_at": "2026-11-29T05:57:27Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:51:40Z"
+            },
+            {
+              "number": 2,
+              "name": "Enable Windows long paths before checkout",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:51:40Z"
+            },
+            {
+              "number": 3,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:53:07Z"
+            },
+            {
+              "number": 4,
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:07Z",
+              "completed_at": "2026-11-29T05:53:18Z"
+            },
+            {
+              "number": 5,
+              "name": "bazel build verify-release-build targets",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:18Z",
+              "completed_at": "2026-11-29T05:57:04Z"
+            },
+            {
+              "number": 6,
+              "name": "Verify Bazel builds bwrap",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:57:04Z",
+              "completed_at": "2026-11-29T05:57:04Z"
+            },
+            {
+              "number": 7,
+              "name": "Upload Bazel execution logs",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:04Z",
+              "completed_at": "2026-11-29T05:57:05Z"
+            },
+            {
+              "number": 8,
+              "name": "Save bazel repository cache",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:05Z",
+              "completed_at": "2026-11-29T05:57:16Z"
+            },
+            {
+              "number": 9,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:16Z",
+              "completed_at": "2026-11-29T05:57:22Z"
+            },
+            {
+              "number": 17,
+              "name": "Post Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:22Z",
+              "completed_at": "2026-11-29T05:57:23Z"
+            },
+            {
+              "number": 18,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:23Z",
+              "completed_at": "2026-11-29T05:57:23Z"
+            },
+            {
+              "number": 19,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:23Z",
+              "completed_at": "2026-11-29T05:57:25Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350387,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350387",
+          "name": "Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc shard 4/4",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:39Z",
+          "completed_at": "2026-11-29T06:11:59Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:41Z",
+              "completed_at": "2026-11-29T05:51:42Z"
+            },
+            {
+              "number": 2,
+              "name": "Enable Windows long paths before checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:42Z",
+              "completed_at": "2026-11-29T05:51:44Z"
+            },
+            {
+              "number": 3,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:44Z",
+              "completed_at": "2026-11-29T05:53:08Z"
+            },
+            {
+              "number": 4,
+              "name": "Test BuildBuddy Bazel wrapper",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:53:08Z",
+              "completed_at": "2026-11-29T05:53:08Z"
+            },
+            {
+              "number": 5,
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:08Z",
+              "completed_at": "2026-11-29T05:53:29Z"
+            },
+            {
+              "number": 6,
+              "name": "Smoke test the native MSVC header parser",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:53:29Z",
+              "completed_at": "2026-11-29T05:53:29Z"
+            },
+            {
+              "number": 7,
+              "name": "bazel test shard",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:29Z",
+              "completed_at": "2026-11-29T06:11:51Z"
+            },
+            {
+              "number": 8,
+              "name": "Upload raw Windows Bazel test logs on failure",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T06:11:51Z",
+              "completed_at": "2026-11-29T06:11:51Z"
+            },
+            {
+              "number": 9,
+              "name": "Upload Bazel execution logs",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:11:51Z",
+              "completed_at": "2026-11-29T06:11:54Z"
+            },
+            {
+              "number": 10,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:11:54Z",
+              "completed_at": "2026-11-29T06:11:55Z"
+            },
+            {
+              "number": 19,
+              "name": "Post Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:11:55Z",
+              "completed_at": "2026-11-29T06:11:55Z"
+            },
+            {
+              "number": 20,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:11:55Z",
+              "completed_at": "2026-11-29T06:11:57Z"
+            },
+            {
+              "number": 21,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:11:57Z",
+              "completed_at": "2026-11-29T06:11:57Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350389,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350389",
+          "name": "Bazel / Bazel test on ubuntu-24.04 for x86_64-unknown-linux-gnu",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:39Z",
+          "completed_at": "2026-11-29T06:15:08Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:51:41Z"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:41Z",
+              "completed_at": "2026-11-29T05:52:45Z"
+            },
+            {
+              "number": 3,
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:45Z",
+              "completed_at": "2026-11-29T05:53:01Z"
+            },
+            {
+              "number": 4,
+              "name": "Check rusty_v8 MODULE.bazel checksums",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:01Z",
+              "completed_at": "2026-11-29T05:53:12Z"
+            },
+            {
+              "number": 5,
+              "name": "Check MODULE.bazel.lock is up to date",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:12Z",
+              "completed_at": "2026-11-29T05:53:34Z"
+            },
+            {
+              "number": 6,
+              "name": "Install OpenSSH for the native operator-acceptance test action",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:34Z",
+              "completed_at": "2026-11-29T05:53:42Z"
+            },
+            {
+              "number": 7,
+              "name": "bazel test //...",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:42Z",
+              "completed_at": "2026-11-29T05:58:20Z"
+            },
+            {
+              "number": 8,
+              "name": "Run operator acceptance with native OpenSSH",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:58:20Z",
+              "completed_at": "2026-11-29T05:58:54Z"
+            },
+            {
+              "number": 9,
+              "name": "Run Linux sandbox integration on the native kernel",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:58:54Z",
+              "completed_at": "2026-11-29T05:59:28Z"
+            },
+            {
+              "number": 10,
+              "name": "Run native Core and app-server integration with host namespace support",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:59:28Z",
+              "completed_at": "2026-11-29T06:14:53Z"
+            },
+            {
+              "number": 11,
+              "name": "Upload Bazel execution logs",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:14:53Z",
+              "completed_at": "2026-11-29T06:14:55Z"
+            },
+            {
+              "number": 12,
+              "name": "Save bazel repository cache",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:14:55Z",
+              "completed_at": "2026-11-29T06:15:05Z"
+            },
+            {
+              "number": 13,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:15:05Z",
+              "completed_at": "2026-11-29T06:15:05Z"
+            },
+            {
+              "number": 25,
+              "name": "Post Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:15:05Z",
+              "completed_at": "2026-11-29T06:15:06Z"
+            },
+            {
+              "number": 26,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:15:06Z",
+              "completed_at": "2026-11-29T06:15:06Z"
+            },
+            {
+              "number": 27,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:15:06Z",
+              "completed_at": "2026-11-29T06:15:06Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350398,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350398",
+          "name": "Bazel / Bazel test on ubuntu-24.04 for x86_64-unknown-linux-musl",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:39Z",
+          "completed_at": "2026-11-29T06:04:51Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:51:40Z"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:52:35Z"
+            },
+            {
+              "number": 3,
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:35Z",
+              "completed_at": "2026-11-29T05:52:45Z"
+            },
+            {
+              "number": 4,
+              "name": "Check rusty_v8 MODULE.bazel checksums",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:52:45Z",
+              "completed_at": "2026-11-29T05:52:45Z"
+            },
+            {
+              "number": 5,
+              "name": "Check MODULE.bazel.lock is up to date",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:52:45Z",
+              "completed_at": "2026-11-29T05:52:45Z"
+            },
+            {
+              "number": 6,
+              "name": "Install OpenSSH for the native operator-acceptance test action",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:45Z",
+              "completed_at": "2026-11-29T05:52:51Z"
+            },
+            {
+              "number": 7,
+              "name": "bazel test //...",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:51Z",
+              "completed_at": "2026-11-29T05:56:23Z"
+            },
+            {
+              "number": 8,
+              "name": "Run operator acceptance with native OpenSSH",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:23Z",
+              "completed_at": "2026-11-29T05:56:49Z"
+            },
+            {
+              "number": 9,
+              "name": "Run Linux sandbox integration on the native kernel",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:56:49Z",
+              "completed_at": "2026-11-29T05:57:18Z"
+            },
+            {
+              "number": 10,
+              "name": "Run native Core and app-server integration with host namespace support",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:18Z",
+              "completed_at": "2026-11-29T06:04:41Z"
+            },
+            {
+              "number": 11,
+              "name": "Upload Bazel execution logs",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:04:41Z",
+              "completed_at": "2026-11-29T06:04:42Z"
+            },
+            {
+              "number": 12,
+              "name": "Save bazel repository cache",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:04:42Z",
+              "completed_at": "2026-11-29T06:04:48Z"
+            },
+            {
+              "number": 13,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:04:48Z",
+              "completed_at": "2026-11-29T06:04:49Z"
+            },
+            {
+              "number": 25,
+              "name": "Post Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:04:49Z",
+              "completed_at": "2026-11-29T06:04:49Z"
+            },
+            {
+              "number": 26,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:04:49Z",
+              "completed_at": "2026-11-29T06:04:49Z"
+            },
+            {
+              "number": 27,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:04:49Z",
+              "completed_at": "2026-11-29T06:04:49Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350401,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350401",
+          "name": "Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc shard 3/4",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:38Z",
+          "completed_at": "2026-11-29T06:02:49Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:51:39Z"
+            },
+            {
+              "number": 2,
+              "name": "Enable Windows long paths before checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:51:40Z"
+            },
+            {
+              "number": 3,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:52:47Z"
+            },
+            {
+              "number": 4,
+              "name": "Test BuildBuddy Bazel wrapper",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:52:47Z",
+              "completed_at": "2026-11-29T05:52:47Z"
+            },
+            {
+              "number": 5,
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:47Z",
+              "completed_at": "2026-11-29T05:53:05Z"
+            },
+            {
+              "number": 6,
+              "name": "Smoke test the native MSVC header parser",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:53:05Z",
+              "completed_at": "2026-11-29T05:53:05Z"
+            },
+            {
+              "number": 7,
+              "name": "bazel test shard",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:05Z",
+              "completed_at": "2026-11-29T06:02:43Z"
+            },
+            {
+              "number": 8,
+              "name": "Upload raw Windows Bazel test logs on failure",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T06:02:43Z",
+              "completed_at": "2026-11-29T06:02:43Z"
+            },
+            {
+              "number": 9,
+              "name": "Upload Bazel execution logs",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:02:43Z",
+              "completed_at": "2026-11-29T06:02:45Z"
+            },
+            {
+              "number": 10,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:02:45Z",
+              "completed_at": "2026-11-29T06:02:45Z"
+            },
+            {
+              "number": 19,
+              "name": "Post Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:02:45Z",
+              "completed_at": "2026-11-29T06:02:46Z"
+            },
+            {
+              "number": 20,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:02:46Z",
+              "completed_at": "2026-11-29T06:02:48Z"
+            },
+            {
+              "number": 21,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:02:48Z",
+              "completed_at": "2026-11-29T06:02:48Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350405,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350405",
+          "name": "Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc shard 2/4",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:38Z",
+          "completed_at": "2026-11-29T06:12:14Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:51:40Z"
+            },
+            {
+              "number": 2,
+              "name": "Enable Windows long paths before checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:51:41Z"
+            },
+            {
+              "number": 3,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:41Z",
+              "completed_at": "2026-11-29T05:53:09Z"
+            },
+            {
+              "number": 4,
+              "name": "Test BuildBuddy Bazel wrapper",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:53:09Z",
+              "completed_at": "2026-11-29T05:53:09Z"
+            },
+            {
+              "number": 5,
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:09Z",
+              "completed_at": "2026-11-29T05:53:30Z"
+            },
+            {
+              "number": 6,
+              "name": "Smoke test the native MSVC header parser",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:53:30Z",
+              "completed_at": "2026-11-29T05:53:30Z"
+            },
+            {
+              "number": 7,
+              "name": "bazel test shard",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:30Z",
+              "completed_at": "2026-11-29T06:12:06Z"
+            },
+            {
+              "number": 8,
+              "name": "Upload raw Windows Bazel test logs on failure",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T06:12:06Z",
+              "completed_at": "2026-11-29T06:12:06Z"
+            },
+            {
+              "number": 9,
+              "name": "Upload Bazel execution logs",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:12:06Z",
+              "completed_at": "2026-11-29T06:12:09Z"
+            },
+            {
+              "number": 10,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:12:09Z",
+              "completed_at": "2026-11-29T06:12:09Z"
+            },
+            {
+              "number": 19,
+              "name": "Post Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:12:09Z",
+              "completed_at": "2026-11-29T06:12:09Z"
+            },
+            {
+              "number": 20,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:12:09Z",
+              "completed_at": "2026-11-29T06:12:12Z"
+            },
+            {
+              "number": 21,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:12:12Z",
+              "completed_at": "2026-11-29T06:12:12Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350411,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350411",
+          "name": "Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc shard 1/4",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:39Z",
+          "completed_at": "2026-11-29T06:09:20Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:51:41Z"
+            },
+            {
+              "number": 2,
+              "name": "Enable Windows long paths before checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:41Z",
+              "completed_at": "2026-11-29T05:51:42Z"
+            },
+            {
+              "number": 3,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:42Z",
+              "completed_at": "2026-11-29T05:53:18Z"
+            },
+            {
+              "number": 4,
+              "name": "Test BuildBuddy Bazel wrapper",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:18Z",
+              "completed_at": "2026-11-29T05:53:34Z"
+            },
+            {
+              "number": 5,
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:34Z",
+              "completed_at": "2026-11-29T05:53:54Z"
+            },
+            {
+              "number": 6,
+              "name": "Smoke test the native MSVC header parser",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:54Z",
+              "completed_at": "2026-11-29T05:54:45Z"
+            },
+            {
+              "number": 7,
+              "name": "bazel test shard",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:45Z",
+              "completed_at": "2026-11-29T06:09:11Z"
+            },
+            {
+              "number": 8,
+              "name": "Upload raw Windows Bazel test logs on failure",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T06:09:11Z",
+              "completed_at": "2026-11-29T06:09:11Z"
+            },
+            {
+              "number": 9,
+              "name": "Upload Bazel execution logs",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:09:11Z",
+              "completed_at": "2026-11-29T06:09:14Z"
+            },
+            {
+              "number": 10,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:09:14Z",
+              "completed_at": "2026-11-29T06:09:15Z"
+            },
+            {
+              "number": 19,
+              "name": "Post Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:09:15Z",
+              "completed_at": "2026-11-29T06:09:15Z"
+            },
+            {
+              "number": 20,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:09:15Z",
+              "completed_at": "2026-11-29T06:09:17Z"
+            },
+            {
+              "number": 21,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:09:17Z",
+              "completed_at": "2026-11-29T06:09:17Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350412,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350412",
+          "name": "Bazel / Bazel test on macos-15-intel for x86_64-apple-darwin",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:40Z",
+          "completed_at": "2026-11-29T06:08:36Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:51:43Z"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:43Z",
+              "completed_at": "2026-11-29T05:54:33Z"
+            },
+            {
+              "number": 3,
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:33Z",
+              "completed_at": "2026-11-29T05:54:47Z"
+            },
+            {
+              "number": 4,
+              "name": "Check rusty_v8 MODULE.bazel checksums",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:54:47Z",
+              "completed_at": "2026-11-29T05:54:47Z"
+            },
+            {
+              "number": 5,
+              "name": "Check MODULE.bazel.lock is up to date",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:54:47Z",
+              "completed_at": "2026-11-29T05:54:47Z"
+            },
+            {
+              "number": 6,
+              "name": "Install OpenSSH for the native operator-acceptance test action",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:54:47Z",
+              "completed_at": "2026-11-29T05:54:47Z"
+            },
+            {
+              "number": 7,
+              "name": "bazel test //...",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:47Z",
+              "completed_at": "2026-11-29T06:07:24Z"
+            },
+            {
+              "number": 8,
+              "name": "Run operator acceptance with native OpenSSH",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T06:07:24Z",
+              "completed_at": "2026-11-29T06:07:24Z"
+            },
+            {
+              "number": 9,
+              "name": "Run Linux sandbox integration on the native kernel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T06:07:24Z",
+              "completed_at": "2026-11-29T06:07:24Z"
+            },
+            {
+              "number": 10,
+              "name": "Run native Core and app-server integration with host namespace support",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T06:07:24Z",
+              "completed_at": "2026-11-29T06:07:24Z"
+            },
+            {
+              "number": 11,
+              "name": "Upload Bazel execution logs",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:07:24Z",
+              "completed_at": "2026-11-29T06:07:29Z"
+            },
+            {
+              "number": 12,
+              "name": "Save bazel repository cache",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:07:29Z",
+              "completed_at": "2026-11-29T06:08:21Z"
+            },
+            {
+              "number": 13,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:08:21Z",
+              "completed_at": "2026-11-29T06:08:30Z"
+            },
+            {
+              "number": 25,
+              "name": "Post Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:08:30Z",
+              "completed_at": "2026-11-29T06:08:31Z"
+            },
+            {
+              "number": 26,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:08:31Z",
+              "completed_at": "2026-11-29T06:08:33Z"
+            },
+            {
+              "number": 27,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:08:33Z",
+              "completed_at": "2026-11-29T06:08:34Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350422,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350422",
+          "name": "Bazel / Bazel test on macos-15 for aarch64-apple-darwin",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:39Z",
+          "completed_at": "2026-11-29T05:59:32Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:51:41Z"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:41Z",
+              "completed_at": "2026-11-29T05:54:05Z"
+            },
+            {
+              "number": 3,
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:05Z",
+              "completed_at": "2026-11-29T05:54:15Z"
+            },
+            {
+              "number": 4,
+              "name": "Check rusty_v8 MODULE.bazel checksums",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:54:15Z",
+              "completed_at": "2026-11-29T05:54:15Z"
+            },
+            {
+              "number": 5,
+              "name": "Check MODULE.bazel.lock is up to date",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:54:15Z",
+              "completed_at": "2026-11-29T05:54:15Z"
+            },
+            {
+              "number": 6,
+              "name": "Install OpenSSH for the native operator-acceptance test action",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:54:15Z",
+              "completed_at": "2026-11-29T05:54:15Z"
+            },
+            {
+              "number": 7,
+              "name": "bazel test //...",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:54:15Z",
+              "completed_at": "2026-11-29T05:59:05Z"
+            },
+            {
+              "number": 8,
+              "name": "Run operator acceptance with native OpenSSH",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:59:05Z",
+              "completed_at": "2026-11-29T05:59:05Z"
+            },
+            {
+              "number": 9,
+              "name": "Run Linux sandbox integration on the native kernel",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:59:05Z",
+              "completed_at": "2026-11-29T05:59:05Z"
+            },
+            {
+              "number": 10,
+              "name": "Run native Core and app-server integration with host namespace support",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:59:05Z",
+              "completed_at": "2026-11-29T05:59:05Z"
+            },
+            {
+              "number": 11,
+              "name": "Upload Bazel execution logs",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:59:05Z",
+              "completed_at": "2026-11-29T05:59:08Z"
+            },
+            {
+              "number": 12,
+              "name": "Save bazel repository cache",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:59:08Z",
+              "completed_at": "2026-11-29T05:59:22Z"
+            },
+            {
+              "number": 13,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:59:22Z",
+              "completed_at": "2026-11-29T05:59:26Z"
+            },
+            {
+              "number": 25,
+              "name": "Post Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:59:26Z",
+              "completed_at": "2026-11-29T05:59:26Z"
+            },
+            {
+              "number": 26,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:59:26Z",
+              "completed_at": "2026-11-29T05:59:27Z"
+            },
+            {
+              "number": 27,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:59:27Z",
+              "completed_at": "2026-11-29T05:59:30Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350452,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350452",
+          "name": "Bazel / Verify release build on windows-latest for x86_64-pc-windows-msvc",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:39Z",
+          "completed_at": "2026-11-29T06:00:32Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:51:40Z"
+            },
+            {
+              "number": 2,
+              "name": "Enable Windows long paths before checkout",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:51:41Z"
+            },
+            {
+              "number": 3,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:41Z",
+              "completed_at": "2026-11-29T05:53:06Z"
+            },
+            {
+              "number": 4,
+              "name": "Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:06Z",
+              "completed_at": "2026-11-29T05:53:25Z"
+            },
+            {
+              "number": 5,
+              "name": "bazel build verify-release-build targets",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:25Z",
+              "completed_at": "2026-11-29T06:00:09Z"
+            },
+            {
+              "number": 6,
+              "name": "Verify Bazel builds bwrap",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T06:00:09Z",
+              "completed_at": "2026-11-29T06:00:09Z"
+            },
+            {
+              "number": 7,
+              "name": "Upload Bazel execution logs",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:00:09Z",
+              "completed_at": "2026-11-29T06:00:12Z"
+            },
+            {
+              "number": 8,
+              "name": "Save bazel repository cache",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:00:12Z",
+              "completed_at": "2026-11-29T06:00:26Z"
+            },
+            {
+              "number": 9,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:00:26Z",
+              "completed_at": "2026-11-29T06:00:27Z"
+            },
+            {
+              "number": 17,
+              "name": "Post Prepare Bazel CI",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:00:27Z",
+              "completed_at": "2026-11-29T06:00:28Z"
+            },
+            {
+              "number": 18,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:00:28Z",
+              "completed_at": "2026-11-29T06:00:30Z"
+            },
+            {
+              "number": 19,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:00:30Z",
+              "completed_at": "2026-11-29T06:00:30Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350497,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350497",
+          "name": "NDU v6 neural rollout smoke / Unified profile and executed-policy regressions / Objective, continuation, and selected-policy invariants",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:51:38Z",
+          "completed_at": "2026-11-29T05:52:49Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:51:39Z"
+            },
+            {
+              "number": 2,
+              "name": "Initialize evidence directory",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:51:39Z"
+            },
+            {
+              "number": 3,
+              "name": "Check out the exact tested commit without credentials",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:39Z",
+              "completed_at": "2026-11-29T05:52:30Z"
+            },
+            {
+              "number": 4,
+              "name": "Install pinned Python",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:30Z",
+              "completed_at": "2026-11-29T05:52:37Z"
+            },
+            {
+              "number": 5,
+              "name": "Install the pinned lightweight numerical dependency",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:37Z",
+              "completed_at": "2026-11-29T05:52:40Z"
+            },
+            {
+              "number": 6,
+              "name": "Record the tested source and runtime",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:40Z",
+              "completed_at": "2026-11-29T05:52:40Z"
+            },
+            {
+              "number": 7,
+              "name": "Check profile semantics and selected-policy tails",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:40Z",
+              "completed_at": "2026-11-29T05:52:42Z"
+            },
+            {
+              "number": 8,
+              "name": "Enumerate finite stopping policies and delivered-output gradients",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:42Z",
+              "completed_at": "2026-11-29T05:52:46Z"
+            },
+            {
+              "number": 9,
+              "name": "Preserve the checked-out source",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:46Z",
+              "completed_at": "2026-11-29T05:52:46Z"
+            },
+            {
+              "number": 10,
+              "name": "Retain evidence, including partial failures",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:46Z",
+              "completed_at": "2026-11-29T05:52:47Z"
+            },
+            {
+              "number": 19,
+              "name": "Post Install pinned Python",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:47Z",
+              "completed_at": "2026-11-29T05:52:47Z"
+            },
+            {
+              "number": 20,
+              "name": "Post Check out the exact tested commit without credentials",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:47Z",
+              "completed_at": "2026-11-29T05:52:47Z"
+            },
+            {
+              "number": 21,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:47Z",
+              "completed_at": "2026-11-29T05:52:47Z"
+            }
+          ]
+        },
+        {
+          "id": 141246350637,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350637",
+          "name": "Lightweight prose and derived checks",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-29T05:51:35Z",
+          "completed_at": "2026-11-29T05:51:35Z",
+          "steps": []
+        },
+        {
+          "id": 141246350921,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246350921",
+          "name": "Hepta scoped native checks / shard ${{ matrix.shard }}",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-29T05:51:35Z",
+          "completed_at": "2026-11-29T05:51:35Z",
+          "steps": []
+        },
+        {
+          "id": 141246351317,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246351317",
+          "name": "Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc (native main)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-29T05:51:36Z",
+          "completed_at": "2026-11-29T05:51:35Z",
+          "steps": []
+        },
+        {
+          "id": 141246591845,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246591845",
+          "name": "rust-ci / CI results (required)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:52:46Z",
+          "completed_at": "2026-11-29T05:52:49Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:47Z",
+              "completed_at": "2026-11-29T05:52:47Z"
+            },
+            {
+              "number": 2,
+              "name": "Summarize",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:47Z",
+              "completed_at": "2026-11-29T05:52:47Z"
+            },
+            {
+              "number": 3,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:47Z",
+              "completed_at": "2026-11-29T05:52:47Z"
+            }
+          ]
+        },
+        {
+          "id": 141246592022,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246592022",
+          "name": "rust-ci / Argument comment lint package",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-29T05:52:43Z",
+          "completed_at": "2026-11-29T05:52:43Z",
+          "steps": []
+        },
+        {
+          "id": 141246592376,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246592376",
+          "name": "rust-ci / Rust format",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-29T05:52:43Z",
+          "completed_at": "2026-11-29T05:52:43Z",
+          "steps": []
+        },
+        {
+          "id": 141246592402,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246592402",
+          "name": "rust-ci / Rust benchmark smoke",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-29T05:52:43Z",
+          "completed_at": "2026-11-29T05:52:43Z",
+          "steps": []
+        },
+        {
+          "id": 141246592517,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246592517",
+          "name": "rust-ci / Cargo manifest preflight",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-29T05:52:43Z",
+          "completed_at": "2026-11-29T05:52:43Z",
+          "steps": []
+        },
+        {
+          "id": 141246592675,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141246592675",
+          "name": "rust-ci / cargo shear",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-29T05:52:43Z",
+          "completed_at": "2026-11-29T05:52:43Z",
+          "steps": []
+        },
+        {
+          "id": 141250960481,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141250960481",
+          "name": "Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T06:12:16Z",
+          "completed_at": "2026-11-29T06:12:18Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:12:16Z",
+              "completed_at": "2026-11-29T06:12:17Z"
+            },
+            {
+              "number": 2,
+              "name": "Confirm Windows Bazel test shards passed",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:12:17Z",
+              "completed_at": "2026-11-29T06:12:17Z"
+            },
+            {
+              "number": 3,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:12:17Z",
+              "completed_at": "2026-11-29T06:12:17Z"
+            }
+          ]
+        },
+        {
+          "id": 141255032833,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141255032833",
+          "name": "learning.operator qualification / learning.operator qualification required",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T06:29:56Z",
+          "completed_at": "2026-11-29T06:40:16Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:29:57Z",
+              "completed_at": "2026-11-29T06:29:59Z"
+            },
+            {
+              "number": 2,
+              "name": "Reject failed, cancelled or skipped qualification lanes",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:29:59Z",
+              "completed_at": "2026-11-29T06:29:59Z"
+            },
+            {
+              "number": 3,
+              "name": "Checkout immutable source candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:29:59Z",
+              "completed_at": "2026-11-29T06:40:10Z"
+            },
+            {
+              "number": 4,
+              "name": "Download both qualification receipts",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:40:10Z",
+              "completed_at": "2026-11-29T06:40:11Z"
+            },
+            {
+              "number": 5,
+              "name": "Build single readiness receipt",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:40:11Z",
+              "completed_at": "2026-11-29T06:40:12Z"
+            },
+            {
+              "number": 6,
+              "name": "Retain combined readiness receipt",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:40:12Z",
+              "completed_at": "2026-11-29T06:40:14Z"
+            },
+            {
+              "number": 7,
+              "name": "Attest combined receipt on protected-branch push",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T06:40:14Z",
+              "completed_at": "2026-11-29T06:40:14Z"
+            },
+            {
+              "number": 14,
+              "name": "Post Checkout immutable source candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:40:14Z",
+              "completed_at": "2026-11-29T06:40:14Z"
+            },
+            {
+              "number": 15,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:40:14Z",
+              "completed_at": "2026-11-29T06:40:14Z"
+            }
+          ]
+        },
+        {
+          "id": 141257499253,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807880/job/141257499253",
+          "name": "CI required",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T06:40:31Z",
+          "completed_at": "2026-11-29T06:41:48Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:40:33Z",
+              "completed_at": "2026-11-29T06:40:34Z"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:40:34Z",
+              "completed_at": "2026-11-29T06:41:45Z"
+            },
+            {
+              "number": 3,
+              "name": "Require successful applicable dependencies",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:41:45Z",
+              "completed_at": "2026-11-29T06:41:45Z"
+            },
+            {
+              "number": 6,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:41:45Z",
+              "completed_at": "2026-11-29T06:41:46Z"
+            },
+            {
+              "number": 7,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:41:46Z",
+              "completed_at": "2026-11-29T06:41:46Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46230807829,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807829",
+      "name": "v8-canary",
+      "event": "pull_request",
+      "head_sha": "cf18deb644dd27bbadb3f75439e0f7caeac21753",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2026-11-29T05:49:43Z",
+      "updated_at": "2026-11-29T05:53:12Z",
+      "jobs": [
+        {
+          "id": 141245946433,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807829/job/141245946433",
+          "name": "metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:49:46Z",
+          "completed_at": "2026-11-29T05:53:11Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:47Z",
+              "completed_at": "2026-11-29T05:49:47Z"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:47Z",
+              "completed_at": "2026-11-29T05:53:07Z"
+            },
+            {
+              "number": 3,
+              "name": "Set up Python",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:07Z",
+              "completed_at": "2026-11-29T05:53:07Z"
+            },
+            {
+              "number": 4,
+              "name": "Resolve exact v8 crate version",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:07Z",
+              "completed_at": "2026-11-29T05:53:07Z"
+            },
+            {
+              "number": 5,
+              "name": "Verify fail-closed V8 range selection regressions",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:07Z",
+              "completed_at": "2026-11-29T05:53:08Z"
+            },
+            {
+              "number": 6,
+              "name": "Detect V8 canary changes",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:08Z",
+              "completed_at": "2026-11-29T05:53:08Z"
+            },
+            {
+              "number": 7,
+              "name": "Check for a clean worktree",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:08Z",
+              "completed_at": "2026-11-29T05:53:08Z"
+            },
+            {
+              "number": 13,
+              "name": "Post Set up Python",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:08Z",
+              "completed_at": "2026-11-29T05:53:08Z"
+            },
+            {
+              "number": 14,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:08Z",
+              "completed_at": "2026-11-29T05:53:09Z"
+            },
+            {
+              "number": 15,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:09Z",
+              "completed_at": "2026-11-29T05:53:09Z"
+            }
+          ]
+        },
+        {
+          "id": 141246694960,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807829/job/141246694960",
+          "name": "Build ptrcomp-sandbox ${{ matrix.target }} from source",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-29T05:53:12Z",
+          "completed_at": "2026-11-29T05:53:11Z",
+          "steps": []
+        },
+        {
+          "id": 141246695284,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807829/job/141246695284",
+          "name": "Build ${{ matrix.variant }} ${{ matrix.target }}",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-11-29T05:53:12Z",
+          "completed_at": "2026-11-29T05:53:11Z",
+          "steps": []
+        }
+      ]
+    },
+    {
+      "id": 46230807871,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807871",
+      "name": "Learning artifacts qualification",
+      "event": "pull_request",
+      "head_sha": "cf18deb644dd27bbadb3f75439e0f7caeac21753",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2026-11-29T05:49:43Z",
+      "updated_at": "2026-11-29T06:25:13Z",
+      "jobs": [
+        {
+          "id": 141245946637,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807871/job/141245946637",
+          "name": "source-inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:49:47Z",
+          "completed_at": "2026-11-29T05:50:47Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:48Z",
+              "completed_at": "2026-11-29T05:49:48Z"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:48Z",
+              "completed_at": "2026-11-29T05:50:41Z"
+            },
+            {
+              "number": 3,
+              "name": "Retain exact audit inputs",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:50:41Z",
+              "completed_at": "2026-11-29T05:50:42Z"
+            },
+            {
+              "number": 4,
+              "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:50:42Z",
+              "completed_at": "2026-11-29T05:50:45Z"
+            },
+            {
+              "number": 8,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:50:45Z",
+              "completed_at": "2026-11-29T05:50:45Z"
+            },
+            {
+              "number": 9,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:50:45Z",
+              "completed_at": "2026-11-29T05:50:45Z"
+            }
+          ]
+        },
+        {
+          "id": 141245946833,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807871/job/141245946833",
+          "name": "learning.artifacts (source)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:49:46Z",
+          "completed_at": "2026-11-29T06:25:07Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:47Z",
+              "completed_at": "2026-11-29T05:49:48Z"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:48Z",
+              "completed_at": "2026-11-29T05:53:18Z"
+            },
+            {
+              "number": 3,
+              "name": "Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:18Z",
+              "completed_at": "2026-11-29T05:53:28Z"
+            },
+            {
+              "number": 4,
+              "name": "Verify and install the declared toolchain",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:28Z",
+              "completed_at": "2026-11-29T05:53:30Z"
+            },
+            {
+              "number": 5,
+              "name": "Execute all diagnostics and bind receipts",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:30Z",
+              "completed_at": "2026-11-29T06:25:04Z"
+            },
+            {
+              "number": 6,
+              "name": "Retain results even on diagnostic failure",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:25:04Z",
+              "completed_at": "2026-11-29T06:25:05Z"
+            },
+            {
+              "number": 12,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:25:05Z",
+              "completed_at": "2026-11-29T06:25:06Z"
+            },
+            {
+              "number": 13,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:25:06Z",
+              "completed_at": "2026-11-29T06:25:06Z"
+            }
+          ]
+        },
+        {
+          "id": 141245946836,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807871/job/141245946836",
+          "name": "learning.artifacts (merge)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:49:46Z",
+          "completed_at": "2026-11-29T06:13:17Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:46Z",
+              "completed_at": "2026-11-29T05:49:47Z"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:47Z",
+              "completed_at": "2026-11-29T05:52:16Z"
+            },
+            {
+              "number": 3,
+              "name": "Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:16Z",
+              "completed_at": "2026-11-29T05:52:25Z"
+            },
+            {
+              "number": 4,
+              "name": "Verify and install the declared toolchain",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:25Z",
+              "completed_at": "2026-11-29T05:52:26Z"
+            },
+            {
+              "number": 5,
+              "name": "Execute all diagnostics and bind receipts",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:52:26Z",
+              "completed_at": "2026-11-29T06:13:15Z"
+            },
+            {
+              "number": 6,
+              "name": "Retain results even on diagnostic failure",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:13:15Z",
+              "completed_at": "2026-11-29T06:13:16Z"
+            },
+            {
+              "number": 12,
+              "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:13:16Z",
+              "completed_at": "2026-11-29T06:13:16Z"
+            },
+            {
+              "number": 13,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:13:16Z",
+              "completed_at": "2026-11-29T06:13:16Z"
+            }
+          ]
+        },
+        {
+          "id": 141253957850,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807871/job/141253957850",
+          "name": "Learning artifacts required",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T06:25:10Z",
+          "completed_at": "2026-11-29T06:25:13Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:25:10Z",
+              "completed_at": "2026-11-29T06:25:11Z"
+            },
+            {
+              "number": 2,
+              "name": "Fail on missing, skipped, cancelled or failed qualification",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:25:11Z",
+              "completed_at": "2026-11-29T06:25:11Z"
+            },
+            {
+              "number": 3,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:25:11Z",
+              "completed_at": "2026-11-29T06:25:11Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46230807821,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807821",
+      "name": "Hepta architecture convergence",
+      "event": "pull_request",
+      "head_sha": "cf18deb644dd27bbadb3f75439e0f7caeac21753",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2026-11-29T05:49:43Z",
+      "updated_at": "2026-11-29T06:31:34Z",
+      "jobs": [
+        {
+          "id": 141245946267,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807821/job/141245946267",
+          "name": "Architecture convergence (source-head)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:49:48Z",
+          "completed_at": "2026-11-29T06:31:27Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:49Z",
+              "completed_at": "2026-11-29T05:49:50Z"
+            },
+            {
+              "number": 2,
+              "name": "Check out exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:50Z",
+              "completed_at": "2026-11-29T05:50:42Z"
+            },
+            {
+              "number": 3,
+              "name": "Fetch exact qualification history",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:50:42Z",
+              "completed_at": "2026-11-29T05:51:00Z"
+            },
+            {
+              "number": 4,
+              "name": "Verify GitHub prospective merge ref matches this exact candidate",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:00Z",
+              "completed_at": "2026-11-29T05:51:00Z"
+            },
+            {
+              "number": 5,
+              "name": "Construct the canonical prospective merge",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:00Z",
+              "completed_at": "2026-11-29T05:51:00Z"
+            },
+            {
+              "number": 6,
+              "name": "Bind tested identity",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:00Z",
+              "completed_at": "2026-11-29T05:51:00Z"
+            },
+            {
+              "number": 7,
+              "name": "Select exact-tree native execution",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:00Z",
+              "completed_at": "2026-11-29T05:51:01Z"
+            },
+            {
+              "number": 8,
+              "name": "Select affected architecture boundaries",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:01Z",
+              "completed_at": "2026-11-29T05:51:02Z"
+            },
+            {
+              "number": 9,
+              "name": "Test execution-record rejection and retained diagnostics",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:02Z",
+              "completed_at": "2026-11-29T05:51:10Z"
+            },
+            {
+              "number": 10,
+              "name": "Repository-control rejection regressions",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:10Z",
+              "completed_at": "2026-11-29T05:51:12Z"
+            },
+            {
+              "number": 11,
+              "name": "Cell Split signed observer and target-matrix rejection regressions",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:12Z",
+              "completed_at": "2026-11-29T05:51:13Z"
+            },
+            {
+              "number": 12,
+              "name": "Prepare native prerequisites",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:13Z",
+              "completed_at": "2026-11-29T05:51:31Z"
+            },
+            {
+              "number": 13,
+              "name": "Run facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:31Z",
+              "completed_at": "2026-11-29T05:51:32Z"
+            },
+            {
+              "number": 14,
+              "name": "Expose DotSlash for existing integration tests",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:32Z",
+              "completed_at": "2026-11-29T05:51:32Z"
+            },
+            {
+              "number": 15,
+              "name": "Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:32Z",
+              "completed_at": "2026-11-29T05:51:34Z"
+            },
+            {
+              "number": 16,
+              "name": "Resolve verified V8 artifacts",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:34Z",
+              "completed_at": "2026-11-29T05:51:40Z"
+            },
+            {
+              "number": 17,
+              "name": "Install exact workspace Rust toolchain",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:51:40Z"
+            },
+            {
+              "number": 18,
+              "name": "Verify Cargo lock resolution and print exact resolver drift",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:40Z",
+              "completed_at": "2026-11-29T05:51:55Z"
+            },
+            {
+              "number": 19,
+              "name": "Neuron legacy Tick production denial and mechanism parity",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:55Z",
+              "completed_at": "2026-11-29T05:53:01Z"
+            },
+            {
+              "number": 20,
+              "name": "Inference owner regressions and streaming digest",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:01Z",
+              "completed_at": "2026-11-29T05:53:17Z"
+            },
+            {
+              "number": 21,
+              "name": "Durable operation and external-effect recovery",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:53:17Z",
+              "completed_at": "2026-11-29T05:57:41Z"
+            },
+            {
+              "number": 22,
+              "name": "Cell Split reference anti-replay and rollback qualification",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:57:41Z",
+              "completed_at": "2026-11-29T05:59:31Z"
+            },
+            {
+              "number": 23,
+              "name": "Module lifecycle generations and migration rollback",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:59:31Z",
+              "completed_at": "2026-11-29T06:01:03Z"
+            },
+            {
+              "number": 24,
+              "name": "Objective and prompt policy convergence",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:01:03Z",
+              "completed_at": "2026-11-29T06:01:25Z"
+            },
+            {
+              "number": 25,
+              "name": "Converged authority and browser semantics",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:01:25Z",
+              "completed_at": "2026-11-29T06:29:51Z"
+            },
+            {
+              "number": 26,
+              "name": "Selected-artifact adoption and explicit rollback",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:29:51Z",
+              "completed_at": "2026-11-29T06:31:09Z"
+            },
+            {
+              "number": 27,
+              "name": "Compiled service lifecycle and actual process restart",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:31:09Z",
+              "completed_at": "2026-11-29T06:31:21Z"
+            },
+            {
+              "number": 28,
+              "name": "Derived-view drift",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:31:21Z",
+              "completed_at": "2026-11-29T06:31:22Z"
+            },
+            {
+              "number": 29,
+              "name": "Retain advisory candidate Git transport observation",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:31:22Z",
+              "completed_at": "2026-11-29T06:31:24Z"
+            },
+            {
+              "number": 30,
+              "name": "Verify unchanged reviewed source",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:31:24Z",
+              "completed_at": "2026-11-29T06:31:24Z"
+            },
+            {
+              "number": 31,
+              "name": "Retain exact source input on failure for reproducible diagnosis",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T06:31:24Z",
+              "completed_at": "2026-11-29T06:31:24Z"
+            },
+            {
+              "number": 32,
+              "name": "Retain command records and bounded stdout stderr",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:31:24Z",
+              "completed_at": "2026-11-29T06:31:25Z"
+            },
+            {
+              "number": 64,
+              "name": "Post Check out exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:31:25Z",
+              "completed_at": "2026-11-29T06:31:25Z"
+            },
+            {
+              "number": 65,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:31:25Z",
+              "completed_at": "2026-11-29T06:31:26Z"
+            }
+          ]
+        },
+        {
+          "id": 141245946446,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807821/job/141245946446",
+          "name": "Architecture convergence (base-merge)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T05:49:48Z",
+          "completed_at": "2026-11-29T05:51:21Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:49Z",
+              "completed_at": "2026-11-29T05:49:50Z"
+            },
+            {
+              "number": 2,
+              "name": "Check out exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:49:50Z",
+              "completed_at": "2026-11-29T05:50:43Z"
+            },
+            {
+              "number": 3,
+              "name": "Fetch exact qualification history",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:50:43Z",
+              "completed_at": "2026-11-29T05:51:02Z"
+            },
+            {
+              "number": 4,
+              "name": "Verify GitHub prospective merge ref matches this exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:02Z",
+              "completed_at": "2026-11-29T05:51:04Z"
+            },
+            {
+              "number": 5,
+              "name": "Construct the canonical prospective merge",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:04Z",
+              "completed_at": "2026-11-29T05:51:04Z"
+            },
+            {
+              "number": 6,
+              "name": "Bind tested identity",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:04Z",
+              "completed_at": "2026-11-29T05:51:04Z"
+            },
+            {
+              "number": 7,
+              "name": "Select exact-tree native execution",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:04Z",
+              "completed_at": "2026-11-29T05:51:05Z"
+            },
+            {
+              "number": 8,
+              "name": "Select affected architecture boundaries",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:05Z",
+              "completed_at": "2026-11-29T05:51:06Z"
+            },
+            {
+              "number": 9,
+              "name": "Test execution-record rejection and retained diagnostics",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:06Z",
+              "completed_at": "2026-11-29T05:51:14Z"
+            },
+            {
+              "number": 10,
+              "name": "Repository-control rejection regressions",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:14Z",
+              "completed_at": "2026-11-29T05:51:16Z"
+            },
+            {
+              "number": 11,
+              "name": "Cell Split signed observer and target-matrix rejection regressions",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:16Z",
+              "completed_at": "2026-11-29T05:51:17Z"
+            },
+            {
+              "number": 12,
+              "name": "Prepare native prerequisites",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:17Z",
+              "completed_at": "2026-11-29T05:51:17Z"
+            },
+            {
+              "number": 13,
+              "name": "Run facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:17Z",
+              "completed_at": "2026-11-29T05:51:17Z"
+            },
+            {
+              "number": 14,
+              "name": "Expose DotSlash for existing integration tests",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:17Z",
+              "completed_at": "2026-11-29T05:51:17Z"
+            },
+            {
+              "number": 15,
+              "name": "Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:17Z",
+              "completed_at": "2026-11-29T05:51:17Z"
+            },
+            {
+              "number": 16,
+              "name": "Resolve verified V8 artifacts",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:17Z",
+              "completed_at": "2026-11-29T05:51:17Z"
+            },
+            {
+              "number": 17,
+              "name": "Install exact workspace Rust toolchain",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:17Z",
+              "completed_at": "2026-11-29T05:51:17Z"
+            },
+            {
+              "number": 18,
+              "name": "Verify Cargo lock resolution and print exact resolver drift",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:17Z",
+              "completed_at": "2026-11-29T05:51:17Z"
+            },
+            {
+              "number": 19,
+              "name": "Neuron legacy Tick production denial and mechanism parity",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:17Z",
+              "completed_at": "2026-11-29T05:51:17Z"
+            },
+            {
+              "number": 20,
+              "name": "Inference owner regressions and streaming digest",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:17Z",
+              "completed_at": "2026-11-29T05:51:17Z"
+            },
+            {
+              "number": 21,
+              "name": "Durable operation and external-effect recovery",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:17Z",
+              "completed_at": "2026-11-29T05:51:17Z"
+            },
+            {
+              "number": 22,
+              "name": "Cell Split reference anti-replay and rollback qualification",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:17Z",
+              "completed_at": "2026-11-29T05:51:17Z"
+            },
+            {
+              "number": 23,
+              "name": "Module lifecycle generations and migration rollback",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:17Z",
+              "completed_at": "2026-11-29T05:51:17Z"
+            },
+            {
+              "number": 24,
+              "name": "Objective and prompt policy convergence",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:17Z",
+              "completed_at": "2026-11-29T05:51:17Z"
+            },
+            {
+              "number": 25,
+              "name": "Converged authority and browser semantics",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:17Z",
+              "completed_at": "2026-11-29T05:51:17Z"
+            },
+            {
+              "number": 26,
+              "name": "Selected-artifact adoption and explicit rollback",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:17Z",
+              "completed_at": "2026-11-29T05:51:17Z"
+            },
+            {
+              "number": 27,
+              "name": "Compiled service lifecycle and actual process restart",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:17Z",
+              "completed_at": "2026-11-29T05:51:17Z"
+            },
+            {
+              "number": 28,
+              "name": "Derived-view drift",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:17Z",
+              "completed_at": "2026-11-29T05:51:18Z"
+            },
+            {
+              "number": 29,
+              "name": "Retain advisory candidate Git transport observation",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:18Z",
+              "completed_at": "2026-11-29T05:51:18Z"
+            },
+            {
+              "number": 30,
+              "name": "Verify unchanged reviewed source",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:18Z",
+              "completed_at": "2026-11-29T05:51:18Z"
+            },
+            {
+              "number": 31,
+              "name": "Retain exact source input on failure for reproducible diagnosis",
+              "status": "completed",
+              "conclusion": "skipped",
+              "started_at": "2026-11-29T05:51:18Z",
+              "completed_at": "2026-11-29T05:51:18Z"
+            },
+            {
+              "number": 32,
+              "name": "Retain command records and bounded stdout stderr",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:18Z",
+              "completed_at": "2026-11-29T05:51:19Z"
+            },
+            {
+              "number": 64,
+              "name": "Post Check out exact candidate",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:19Z",
+              "completed_at": "2026-11-29T05:51:19Z"
+            },
+            {
+              "number": 65,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T05:51:19Z",
+              "completed_at": "2026-11-29T05:51:19Z"
+            }
+          ]
+        },
+        {
+          "id": 141255409847,
+          "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46230807821/job/141255409847",
+          "name": "Architecture required",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-11-29T06:31:30Z",
+          "completed_at": "2026-11-29T06:31:33Z",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:31:31Z",
+              "completed_at": "2026-11-29T06:31:31Z"
+            },
+            {
+              "number": 2,
+              "name": "Require both exact-candidate lanes",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:31:31Z",
+              "completed_at": "2026-11-29T06:31:31Z"
+            },
+            {
+              "number": 3,
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-11-29T06:31:31Z",
+              "completed_at": "2026-11-29T06:31:31Z"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "This is completion of the normal CI for the append-only research evidence PR. It is not a new model-quality result or a deployment approval. Existing initial pending receipts remain unchanged."
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.root.jensen.complete-byte-custody.v1",
+  "verification": "All source-version pinned binary chunks independently SHA256 checked; whole result and all 3 gallery byte strings independently hashed in root V8. No numerical arrays decoded, no exponentials recomputed, no model work.",
+  "result_bytes": 475308,
+  "result_sha256": "083885f8ec65e37650976dbf6c01157197cb000406a4ee1f3b83ea5d854f4667",
+  "verified_chunk_count": 8,
+  "verified_gallery_bytes": [
+    {
+      "seed": "137",
+      "bytes": 147456,
+      "sha256": "17dbb7b0ec1d71f586eb693ac7d7b0d8cc33c4fd746caf9b0c16d8c6630723b3"
+    },
+    {
+      "seed": "311",
+      "bytes": 147456,
+      "sha256": "c9117c2434ec33f6683916790e9eac5f58e6704f1664b9570ed918180c26aecc"
+    },
+    {
+      "seed": "557",
+      "bytes": 147456,
+      "sha256": "10a0788942edb2bf1c2f8d3262894f62046d610bff831b6ca0716b9cea845955"
+    }
+  ],
+  "parents": [
+    {
+      "seed": "137",
+      "classes": 72,
+      "matches_previous_environment_gallery": true,
+      "minimum": 0.6169286326738869,
+      "maximum": 0.9913932425453978,
+      "strictly_tighter": 72,
+      "below_half": []
+    },
+    {
+      "seed": "311",
+      "classes": 72,
+      "matches_previous_environment_gallery": true,
+      "minimum": 0.4496723169187456,
+      "maximum": 0.9828747841840478,
+      "strictly_tighter": 72,
+      "below_half": [
+        {
+          "class_index": 32,
+          "prefix_size": 13,
+          "upper": 0.4496723169187456,
+          "necessary_nll_lower_approx": 0.7992361460979831
+        }
+      ]
+    },
+    {
+      "seed": "557",
+      "classes": 72,
+      "matches_previous_environment_gallery": true,
+      "minimum": 0.6189591403943466,
+      "maximum": 0.986135715059776,
+      "strictly_tighter": 72,
+      "below_half": []
+    }
+  ],
+  "scientific_result_source_status": "PASS_FINITE_IDEAL_LOGIT_NECESSARY_BOUNDS",
+  "scientific_wall_seconds": 1.3480233419686556,
+  "root_new_model_forwards": 0,
+  "root_new_gradient_steps": 0
+}

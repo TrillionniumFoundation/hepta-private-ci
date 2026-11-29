@@ -1,0 +1,223 @@
+{
+  "schema": "hepta.ggn-native-layout-byte-custody.v1",
+  "status": "PASS_LAYOUT_AND_PARENT_IDENTITY_ONLY",
+  "source": {
+    "blob": "e7221fed6925cbafa9b200542fd383953d4b79af",
+    "bytes": 5446,
+    "sha256": "5a0771284c85d81b23f8c5e331a501c8be1856b435c3bb1f9390776a4ec92e2f"
+  },
+  "original_pt_scope": "The historical seed137 AVText/CREMA research checkpoint cdf99ad..., not a claim about a freshly read current pocket4 production model.",
+  "native_parent_read": {
+    "host": "rog",
+    "session": "dpty-e9eb350831c95d5cabdec853ef116f431b6927496a949345f1d4dd2416b3cd36",
+    "task_key": "ggn-native-parent-fixed-byte-read-v1-20261129-cd3d",
+    "status": {
+      "boot": "4477367b-056e-4199-8615-ee84a00d0786",
+      "bytes_seen": 143598,
+      "bytes_stored": 143598,
+      "capture_error": null,
+      "closed": false,
+      "created_unix_ms": 1795942066952,
+      "exit_code": 0,
+      "output_complete": true,
+      "owner_pid": 2416039,
+      "pid": 2416040,
+      "state": "exited"
+    },
+    "output_bytes": 143598,
+    "output_sha256": "9e96d32ab79b7e356de1ad6d465227a2483c565e53ca352b4aab4869bac90933",
+    "archive_carrier": "PARENT_TERMINAL_STDOUT.log.b64"
+  },
+  "basis_w0_read": {
+    "host": "ai395",
+    "session": "dpty-64219046099d04b74417476ef3c1dc3d091a80bdc02bd398423bcea136c78279",
+    "task_key": "ggn-basis-w0-fixed-byte-read-v1-20261129-cd3d",
+    "status": {
+      "boot": "b1620269-aaef-43e7-bf47-bc6eb1c1a447",
+      "bytes_seen": 132191,
+      "bytes_stored": 132191,
+      "capture_error": null,
+      "closed": false,
+      "created_unix_ms": 1795942073598,
+      "exit_code": 0,
+      "output_complete": true,
+      "owner_pid": 379429,
+      "pid": 379452,
+      "state": "exited"
+    },
+    "output_bytes": 132191,
+    "output_sha256": "0c465747372722769e3b2a7f947b562fa2a37085724562313b714a206a07ac0c",
+    "archive_carrier": "W0_TERMINAL_STDOUT.log.b64"
+  },
+  "full_archive_retrieval": {
+    "format": "Raw PTY bytes_hex chunks, independently SHA-checked and concatenated at exact immutable offsets after terminal exit0.",
+    "first_chunk_checks": true,
+    "remaining_chunk_checks": [
+      {
+        "key": "root_ggn_native_parent",
+        "offset": 16384,
+        "next": 32768,
+        "bytes": 16384,
+        "pass": true
+      },
+      {
+        "key": "root_ggn_native_parent",
+        "offset": 32768,
+        "next": 49152,
+        "bytes": 16384,
+        "pass": true
+      },
+      {
+        "key": "root_ggn_native_parent",
+        "offset": 49152,
+        "next": 65536,
+        "bytes": 16384,
+        "pass": true
+      },
+      {
+        "key": "root_ggn_native_parent",
+        "offset": 65536,
+        "next": 81920,
+        "bytes": 16384,
+        "pass": true
+      },
+      {
+        "key": "root_ggn_native_parent",
+        "offset": 81920,
+        "next": 98304,
+        "bytes": 16384,
+        "pass": true
+      },
+      {
+        "key": "root_ggn_native_parent",
+        "offset": 98304,
+        "next": 114688,
+        "bytes": 16384,
+        "pass": true
+      },
+      {
+        "key": "root_ggn_native_parent",
+        "offset": 114688,
+        "next": 131072,
+        "bytes": 16384,
+        "pass": true
+      },
+      {
+        "key": "root_ggn_native_parent",
+        "offset": 131072,
+        "next": 143598,
+        "bytes": 12526,
+        "pass": true
+      },
+      {
+        "key": "root_ggn_basis_w0",
+        "offset": 16384,
+        "next": 32768,
+        "bytes": 16384,
+        "pass": true
+      },
+      {
+        "key": "root_ggn_basis_w0",
+        "offset": 32768,
+        "next": 49152,
+        "bytes": 16384,
+        "pass": true
+      },
+      {
+        "key": "root_ggn_basis_w0",
+        "offset": 49152,
+        "next": 65536,
+        "bytes": 16384,
+        "pass": true
+      },
+      {
+        "key": "root_ggn_basis_w0",
+        "offset": 65536,
+        "first_read_failed": true,
+        "error": {
+          "content": [
+            {
+              "type": "text",
+              "text": "remote helper on ai395-lan failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 22"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        },
+        "subsequent_same_session_same_offset_reconciled": true
+      },
+      {
+        "key": "root_ggn_basis_w0",
+        "offset": 81920,
+        "first_read_failed": true,
+        "error": {
+          "content": [
+            {
+              "type": "text",
+              "text": "remote helper on ai395-lan failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 22"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        },
+        "subsequent_same_session_same_offset_reconciled": true
+      },
+      {
+        "key": "root_ggn_basis_w0",
+        "offset": 98304,
+        "next": 114688,
+        "bytes": 16384,
+        "pass": true
+      },
+      {
+        "key": "root_ggn_basis_w0",
+        "offset": 114688,
+        "next": 131072,
+        "bytes": 16384,
+        "pass": true
+      },
+      {
+        "key": "root_ggn_basis_w0",
+        "offset": 131072,
+        "next": 132191,
+        "bytes": 1119,
+        "pass": true
+      }
+    ],
+    "all_bytes_finally_recovered": true
+  },
+  "layout_result": {
+    "blob": "0e464519415a09d92d7e180b5cf4c57049d03555",
+    "bytes": 1578,
+    "sha256": "1c7eab3d56f9a38388e6745ea680ffc6adc905a41e05909a1afc094ef151cd5e"
+  },
+  "source_selected_head": {
+    "commit": "81851d6d3fc7bb64388cc73c844bfeaa63c090f7",
+    "path": "qualification/wsp_cd3d_20261129/followup_v1/ggn_posthoc_s4_shrink_v2/result/CANDIDATE_05_HEAD.f32le",
+    "blob": "1c7da72f11580f0b4ae5061b1e50be18b751a3a6",
+    "bytes": 98304,
+    "sha256": "1e4a2b7b16e7ef6948ef7641f05ee0d29baab784abd0885c1887e6cf439216aa",
+    "selection_unchanged": "Original sealed index5 gain7/32; no new candidate selection, quality scoring or label use."
+  },
+  "cost": {
+    "new_read_only_python_processes": 2,
+    "new_model_forwards": 0,
+    "new_gradient_steps": 0,
+    "new_weight_file_writes": 0,
+    "new_training": 0,
+    "parent_internal_wall_before_stdout_seconds": 0.01472762698540464,
+    "w0_internal_wall_before_stdout_seconds": 0.006818729918450117,
+    "internal_times_not_end_to_end": true
+  },
+  "remaining": [
+    "Typed full-head admission must bind complete parent/candidate identities and prove every header/outside-head byte unchanged.",
+    "The existing generic1024-word cap and old parent-only decode must remain intact.",
+    "Cached feature row provenance, original objective and selected7/32 must be bound before native suffix quality verification.",
+    "No full checkpoint candidate has been written, no production artifact changed, and rollback/effectiveness of this head in the new native lane are not yet qualified."
+  ],
+  "initial_file_info_failures_preserved": "FILE_INFO_FAILURES_V1.json"
+}

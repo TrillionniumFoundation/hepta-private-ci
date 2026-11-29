@@ -1,0 +1,89 @@
+{
+  "argv": [
+    "/usr/bin/python3.14",
+    "-I",
+    "-B",
+    "/home/qian-qi/wsp-runtime-cd3d-20261128/text_golden_checker_v3_qualification/check_text_golden_v3.py",
+    "--baseline-npz",
+    "/home/qian-qi/.local/state/hepta-wsp-avtext-cd3d-20261128/workspace/research_repro/hepta_full_encoder_forward_v1/results/BASELINE_TRACE.npz",
+    "--output",
+    "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_independent_golden_v1/inverse_crash-golden.json",
+    "--single-phase-role",
+    "restored",
+    "--single-phase",
+    "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/actual_execution_v1/state/weight-cohort-journal-v1/aff5744869ace84dd200dabfe3ab4fa7cfa79569a9477c6ee715a61a43acb100/avtext-restored-result.json",
+    "--single-phase-sha256",
+    "51a52923b99b7f51ac87c7aa76a233b39f75e61d43fc9f393a48bf7789ec0659",
+    "--expected-journal-id",
+    "aff5744869ace84dd200dabfe3ab4fa7cfa79569a9477c6ee715a61a43acb100",
+    "--expected-plan-sha256",
+    "9f7ac8a747b83aded87b57723c4d5d693a52d387cfe9ca7e580db177af038303",
+    "--expected-attempt-sha256",
+    "7304fc4d6040f792ce17d10846bc42e7163b9a0d19f1024774d8f276296ad8d0",
+    "--expected-evaluator-source-sha256",
+    "10fbc5c8dadb758cf5f9ee242fa53ff1168d20e1c8ce4cfb00e43fbd024795de"
+  ],
+  "comparisons": [
+    {
+      "absolute_tolerance": 0.0002,
+      "compared_values": 6912,
+      "maximum_absolute_difference": 1.6689300537109375e-06,
+      "name": "restored_pre_vs_numpy",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 1122
+    },
+    {
+      "absolute_tolerance": 2e-05,
+      "compared_values": 18432,
+      "maximum_absolute_difference": 1.2293457984924316e-07,
+      "name": "restored_embedding_vs_numpy",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 18426
+    },
+    {
+      "absolute_tolerance": 0.0002,
+      "compared_values": 6912,
+      "maximum_absolute_difference": 1.9073486328125e-06,
+      "name": "restored_pre_vs_historical",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 333
+    },
+    {
+      "absolute_tolerance": 2e-05,
+      "compared_values": 18432,
+      "maximum_absolute_difference": 1.564621925354004e-07,
+      "name": "restored_embedding_vs_historical",
+      "passed": true,
+      "values_exceeding_tolerance": 0,
+      "worst_flat_index": 6190
+    }
+  ],
+  "controls_rerun": 0,
+  "exit_code": 0,
+  "killed": false,
+  "name": "inverse_crash",
+  "new_model_forwards": 0,
+  "pid": 1921062,
+  "reaped": true,
+  "result": {
+    "bytes": 2304,
+    "name": "inverse_crash-golden.json",
+    "sha256": "26046b52ef866d25792c1b3be3f9eb9ea59cba21a6b39d26515eacf77bade48f"
+  },
+  "scalar_comparisons": 50688,
+  "status": "PASS_SINGLE_ORIGINAL_TEXT_GOLDEN_PARITY",
+  "stderr": {
+    "bytes": 0,
+    "name": "inverse_crash-stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 129,
+    "name": "inverse_crash-stdout.txt",
+    "sha256": "03cda2709c6c3f91b7f42aa1b933a9582c350b2835a9272d70609514fd413635"
+  },
+  "wall_seconds": 0.0666574839851819
+}

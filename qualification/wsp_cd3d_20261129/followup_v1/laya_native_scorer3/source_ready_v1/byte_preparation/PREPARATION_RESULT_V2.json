@@ -1,0 +1,240 @@
+{
+  "compiler_calls": 0,
+  "encoder_calls": 0,
+  "environment": {
+    "device": "cpu",
+    "dtype": "float32",
+    "interop_threads": 1,
+    "original_cache_torch": "2.15.0+cpu",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "python_executable": "/usr/bin/python3.14",
+    "same_backend_as_original_cache_claimed": false,
+    "threads": 2,
+    "torch": "2.13.0+rocm10.0.0",
+    "torch_config": "PyTorch built with:\n  - GCC 13.3\n  - C++ Version: 202002\n  - Intel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)\n  - OpenMP 201511 (a.k.a. OpenMP 4.5)\n  - LAPACK is enabled (usually provided by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX512\n  - Build settings: BLAS_INFO=open, BUILD_TYPE=Release, COMMIT_SHA=6596a0dea537c1c78520c73cc6678214781a9d06, CUDA_FLAGS= -DLIBCUDACXX_ENABLE_SIMPLIFIED_COMPLEX_OPERATIONS -Xfatbin -compress-all  -Wno-deprecated-gpu-targets --expt-extended-lambda -DCUB_WRAPPED_NAMESPACE=at_cuda_detail -DDISABLE_CUSPARSE_DEPRECATED -DCUDA_HAS_FP16=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -DC10_NODEPRECATED, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS=-Wno-error=maybe-uninitialized -Wno-error=uninitialized -Wno-error=restrict -I/opt/python/cp314-cp314/lib/python3.14/site-packages/_rocm_sdk_devel/lib/rocm_sysdeps/include -I/opt/python/cp314-cp314/lib/python3.14/site-packages/_rocm_sdk_devel/include/roctracer -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DHAS_ROCTRACER -DUSE_FBGEMM -DUSE_MSLK -DUSE_PYTORCH_QNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-stringop-overflow, LAPACK_INFO=open, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.13.0, USE_CUDA=OFF, USE_CUDNN=OFF, USE_CUSPARSELT=OFF, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=ON, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=ON, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF, \n",
+    "torch_file": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/__init__.py"
+  },
+  "inputs": [
+    {
+      "bytes": 10303,
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/export_packet.py",
+      "sha256": "b78dd0df6820482456b6bee113a33f8580f475bfff6d585820ceb83e808d9720"
+    },
+    {
+      "bytes": 16246,
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/independent_reference.py",
+      "sha256": "8828e98494b11ec9f03d93b64248c8225917cbf13cc84a702d4be827f45abd73"
+    },
+    {
+      "bytes": 24418,
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/check_laya_scorer3.py",
+      "sha256": "942bfb6c325fbeb22ce3a419865d7be07842edda42e8f4bd69a93c22a965a5d4"
+    },
+    {
+      "bytes": 6849,
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/PACKET_FORMAT_V1.json",
+      "sha256": "2e0ba22cb68a9488b0dbe59add8ddae9e050bc0877e9c85ed485f51552774f86"
+    },
+    {
+      "bytes": 9572,
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_laya_parent.safetensors",
+      "sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73"
+    },
+    {
+      "bytes": 9572,
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_laya_direct_last_1.0.safetensors",
+      "sha256": "ddc4dbbb17d14a33b468bb1282281455941f944d84b868a8bb49f22432e2246f"
+    },
+    {
+      "bytes": 7477160,
+      "path": "/usr/bin/python3.14",
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    {
+      "bytes": 164,
+      "path": "/home/qq/.venvs/rocm10/pyvenv.cfg",
+      "sha256": "d43d0c7c2e55c1ac2a1810a7de37610b8d1440c98fc90dd0808fde15aaa05d56"
+    },
+    {
+      "bytes": 332,
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/version.py",
+      "sha256": "fe8b454dc43bd9346a83138b48bb9b4a2b7e1a22cc2207f8b257ffd867a87f65"
+    },
+    {
+      "bytes": 293,
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy/version.py",
+      "sha256": "2a6201cf5d41c1ddefd7d267a6499a268770a3addb258945fa06b793621028e6"
+    },
+    {
+      "bytes": 277195,
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/nn/functional.py",
+      "sha256": "990a8b717645fa603b0dd2957b7b3ed68c5fb937fa205048c096ac8bb532510e"
+    },
+    {
+      "bytes": 439320,
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/_torch_docs.py",
+      "sha256": "38bd167709f8998348da6aaa926b3af3cf2d6e8eb525ac3026d58a256ade1b90"
+    },
+    {
+      "bytes": 15624,
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/_C.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "6922136ad51f2bb513d8c777d6cf476efb33071f36f6bd9fae785aa9ef55b726"
+    },
+    {
+      "bytes": 320564696,
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libtorch_cpu.so",
+      "sha256": "629bb96792d931312a73d0e9e8c7c4804719a8a1492d6adee7f7c44a5abce2fb"
+    },
+    {
+      "bytes": 31693816,
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libtorch_python.so",
+      "sha256": "4d64a588d71f9a0d4ea3452471203819482ef5ad2d352651c8bd32afc22423c8"
+    },
+    {
+      "bytes": 298192,
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libtorch.so",
+      "sha256": "c12d69b7c2b1b7b8fbbb658c2c5ddfee9bad7fa443d0074712f76e009808f6bb"
+    },
+    {
+      "bytes": 1530824,
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libc10.so",
+      "sha256": "dae4c0b4f23ae0b635b8cfc23a72f7e2a98fddfe83808863431b8735db37b383"
+    },
+    {
+      "bytes": 267232,
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libshm.so",
+      "sha256": "494ae88e7f6c70f0b1c1dcdf7928cc277f4bb5d0d91b8d25e13dc8d9c7212bab"
+    },
+    {
+      "bytes": 10624953,
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "27bd88fd60f4b9fcd5c938572e9b9e3df0aed9cfed4888e57d94c516b45512b7"
+    },
+    {
+      "bytes": 2862249,
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy.libs/libgfortran-83c28eba-468e71e5.so.5.0.0",
+      "sha256": "a6a368328d02a5d8a149746f13f6268f8cc9192df5c18777b25c3c9b5ef52160"
+    },
+    {
+      "bytes": 275553,
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy.libs/libquadmath-2284e583-a9307bba.so.0.0.0",
+      "sha256": "6bc3069003caec1f075be3c51ae8355332f081fa9465910c4b5724e7fe7d8ad4"
+    },
+    {
+      "bytes": 25210641,
+      "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy.libs/libscipy_openblas64_-61654e39.so",
+      "sha256": "6cad8d2ad994ddc43d2ccdb0fb5d9458373ff1b87ef7ff420f2f94406eb8f082"
+    }
+  ],
+  "labels_read": 0,
+  "numeric_decodes_by_export": 0,
+  "packet": {
+    "bytes": 22072137,
+    "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/FROZEN_PACKET.bin",
+    "sha256": "051fc70e6823daaedeb4ccfb041608d5d331e7a89f36441b927a7df3029bed47"
+  },
+  "processes": [
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-I",
+        "-B",
+        "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/export_packet.py",
+        "--archive",
+        "/home/qq/.local/share/hepta-research/wsp-library-source-cd3d-20261129-attempt4/Hepta_WSP_Actual_Checkpoint_20261128.zip",
+        "--archive-sha256",
+        "4009eb07ca22df1a209cd19393f4bae05c15f873830ad168d67e8ab774131e26",
+        "--custody",
+        "/home/qq/.local/share/hepta-research/laya-fixed-base-byte-recovery-cd3d-20261129-v1/base3_raw_v1/BASE3_RAW_CUSTODY_V1.json",
+        "--weight",
+        "/home/qq/.local/share/hepta-research/laya-fixed-base-byte-recovery-cd3d-20261129-v1/base3_raw_v1/scorer.3.weight.raw",
+        "--bias",
+        "/home/qq/.local/share/hepta-research/laya-fixed-base-byte-recovery-cd3d-20261129-v1/base3_raw_v1/scorer.3.bias.raw",
+        "--parent",
+        "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_laya_parent.safetensors",
+        "--candidate",
+        "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_laya_direct_last_1.0.safetensors",
+        "--expected-self-sha256",
+        "b78dd0df6820482456b6bee113a33f8580f475bfff6d585820ceb83e808d9720",
+        "--output",
+        "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/FROZEN_PACKET.bin",
+        "--receipt",
+        "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/PACKET_EXPORT_RESULT_V1.json"
+      ],
+      "cpu_system_seconds": 0.083482,
+      "cpu_user_seconds": 0.5660499999999999,
+      "external_wall_seconds": 0.9571608328260481,
+      "limit_kill_reason": null,
+      "limits": {
+        "address_space_bytes": 536870912,
+        "cpu_seconds": 15,
+        "rss_bytes": 268435456,
+        "wall_seconds": 45
+      },
+      "name": "BYTE_EXPORT",
+      "pid": 59587,
+      "reaped": true,
+      "returncode": 0,
+      "rusage_peak_rss_bytes": 52858880,
+      "sampled_peak_rss_bytes": 53633024,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/BYTE_EXPORT.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 344,
+        "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/BYTE_EXPORT.stdout.log",
+        "sha256": "61de718d6f59cf12ec6e003898ae04cd80f3534ef5357acbbc0559a89d1c735c"
+      }
+    },
+    {
+      "argv": [
+        "/home/qq/.venvs/rocm10/bin/python",
+        "-I",
+        "-B",
+        "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/independent_reference.py",
+        "preflight",
+        "--expected-self-sha256",
+        "8828e98494b11ec9f03d93b64248c8225917cbf13cc84a702d4be827f45abd73",
+        "--expected-python-sha256",
+        "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "--expected-torch-version",
+        "2.13.0+rocm10.0.0",
+        "--receipt",
+        "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/TORCH_ENVIRONMENT_PREFLIGHT_V1.json"
+      ],
+      "cpu_system_seconds": 0.454185,
+      "cpu_user_seconds": 2.622837,
+      "external_wall_seconds": 3.06089038727805,
+      "limit_kill_reason": null,
+      "limits": {
+        "address_space_bytes": 17179869184,
+        "cpu_seconds": 20,
+        "rss_bytes": 2147483648,
+        "wall_seconds": 45
+      },
+      "name": "TORCH_PREFLIGHT",
+      "pid": 59597,
+      "reaped": true,
+      "returncode": 0,
+      "rusage_peak_rss_bytes": 838766592,
+      "sampled_peak_rss_bytes": 831791104,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/TORCH_PREFLIGHT.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 489,
+        "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/TORCH_PREFLIGHT.stdout.log",
+        "sha256": "e87a0446c4db05dd5c6f4390766ed0c2a4146aaba7b3f61e5cdc9b022cc3bafd"
+      }
+    }
+  ],
+  "schema": "hepta.laya.scorer3.byte-preparation-environment.v1",
+  "status": "PASS_BYTE_PACKET_AND_ENVIRONMENT_ONLY_NO_SUFFIX_CALLS",
+  "suffix_calls": 0,
+  "wall_seconds": 4.994738806039095
+}

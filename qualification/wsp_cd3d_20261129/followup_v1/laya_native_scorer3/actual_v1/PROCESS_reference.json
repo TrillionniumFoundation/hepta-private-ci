@@ -1,0 +1,72 @@
+{
+  "argv": [
+    "/home/qq/.venvs/rocm10/bin/python",
+    "-I",
+    "-B",
+    "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/independent_reference.py",
+    "run",
+    "--expected-self-sha256",
+    "8828e98494b11ec9f03d93b64248c8225917cbf13cc84a702d4be827f45abd73",
+    "--expected-python-sha256",
+    "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "--expected-torch-version",
+    "2.13.0+rocm10.0.0",
+    "--packet",
+    "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/FROZEN_PACKET.bin",
+    "--packet-sha256",
+    "051fc70e6823daaedeb4ccfb041608d5d331e7a89f36441b927a7df3029bed47",
+    "--output",
+    "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/TORCH_OUTPUT.bin",
+    "--receipt",
+    "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/TORCH_REFERENCE_RESULT.json"
+  ],
+  "cpu_system_seconds": 0.249212,
+  "cpu_user_seconds": 1.380968,
+  "external_boottime_seconds": 1.719986857380718,
+  "external_realtime_seconds": 1.7199862003326416,
+  "external_wall_seconds": 1.719983427785337,
+  "kill_reason": null,
+  "limits": {
+    "address_space_bytes": 17179869184,
+    "cpu_seconds": 20,
+    "rss_bytes": 2147483648,
+    "wall_seconds": 30
+  },
+  "ordinary_executable": {
+    "authenticated_identity": [
+      66306,
+      82182572,
+      1,
+      7477160,
+      1787222518000000000,
+      1791031877815904042
+    ],
+    "bytes": 7477160,
+    "mode": 33261,
+    "path": "/usr/bin/python3.14",
+    "security_capability_absent": true,
+    "set_id_absent": true,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "parent_death_signal": "SIGKILL",
+  "parent_pid_checked_before_and_after_prctl": 547944,
+  "pid": 547954,
+  "plan_sha256": "aa6e961a4df91ab6f7c691c06ae8c7d329d896994415d51f533eed588acd8edc",
+  "reaped": true,
+  "returncode": 0,
+  "role": "reference",
+  "run_id": "laya-scorer3-split-fixed-5b426868-once-v1",
+  "rusage_peak_rss_bytes": 868851712,
+  "sampled_peak_rss_bytes": 867500032,
+  "stderr": {
+    "bytes": 0,
+    "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/reference.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 521,
+    "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1/reference.stdout.log",
+    "sha256": "7a692338e21a6d1b6f3f4826cb611f2fd2db0fe2aaf196a96c2cad908f22d26b"
+  },
+  "unknown_child_termination": false
+}

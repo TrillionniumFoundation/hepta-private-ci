@@ -1,0 +1,373 @@
+{
+  "schema": "hepta.pocket4.current-candidate-calibration-independent-review.v1",
+  "status": "PASS_LIMITED_TRAINING_RECORD_DIAGNOSTIC",
+  "reviewer": "neuron_resume",
+  "primary_sources": [
+    {
+      "role": "candidate",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "a537d817463e4278763ca949c440fd732d69da30",
+      "bytes": 219353,
+      "sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9"
+    },
+    {
+      "role": "source",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "f38ddc72bb3804bc4b9e144cbf1398516c7b4220",
+      "bytes": 9011,
+      "sha256": "3bcb205e42e90c8a533c10113c0f89b64ab9d9977221944b44efe21df7d85798"
+    },
+    {
+      "role": "protocol",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "100431cf4d13822957bd9763ddc521735577afb6",
+      "bytes": 4174,
+      "sha256": "515d4d946787d9df872780cdda60778b31554bfd82fd3693ad53e61406f445f5"
+    },
+    {
+      "role": "result",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "git_blob": "ce55b96664bf6941b72575aa539c23e71af4f189",
+      "bytes": 161429,
+      "sha256": "829758f7447c1bbfe7cb32f6dcb3f720b24ada7e3b08e656e5d51432396496a2"
+    }
+  ],
+  "independent_audit_source": {
+    "git_blob": "a23dba5acc8d56593c9f362d64a80d387c04694a",
+    "bytes": 10847,
+    "sha256": "810eb8a84021e46854d53c5440256cff5b28bd3e3d04a56c123f60e6b7561f7c",
+    "frozen_and_fully_read_back_before_single_invocation": true
+  },
+  "execution": {
+    "status": "PASS",
+    "begin_epoch_ms": 1795948837721,
+    "end_epoch_ms": 1795948837723,
+    "wall_milliseconds_Date_now": 2,
+    "source_invocations": 1,
+    "model_forwards": 0,
+    "remote_processes": 0
+  },
+  "audit": {
+    "schema": "hepta.pocket4.archived-calibration-independent-record-audit.v1",
+    "status": "PASS_FIXED_ORIGINAL_RECORDS",
+    "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "sources_are_frozen_original_and_published_result": true,
+    "rows": 32,
+    "classes": 7,
+    "label_counts": [
+      0,
+      5,
+      8,
+      9,
+      5,
+      4,
+      1
+    ],
+    "six_arm_rows_recomputed": 192,
+    "stored_arm_probability_entries_examined": 1344,
+    "original_initial_parent_probability_equalities": 224,
+    "fixed_archived_calibrator_applications": 64,
+    "calibrator_fits": 0,
+    "replay_source_function_invocations": 0,
+    "new_model_forwards": 0,
+    "new_independent_rows": 0,
+    "new_checkpoint_reads": 0,
+    "new_weight_mutations": 0,
+    "new_remote_processes": 0,
+    "source_label_scope": "Already archived training labels are read from JSON; this is not zero label inspection and does not read a held-out cohort.",
+    "score_check_tolerance": 1e-12,
+    "maximumRowMetricErrors": {
+      "brier": 2.220446049250313e-16,
+      "nll": 0
+    },
+    "maxRawSumError": 1.0803341865539551e-7,
+    "maxArchivedCalibratorOutputError": 1.1102230246251565e-16,
+    "calibrationSummaries": [
+      {
+        "role": "parent",
+        "archived_alpha": 0.03952107136251513,
+        "archived_upper_bound": 0.09012180778832085,
+        "minimum_intercept": 0.014396679471813766,
+        "mean_bound_branch_inactive": true,
+        "positive_covariance": true,
+        "denominator": 1.0935396478427921,
+        "new_fit": false,
+        "all_argmax_equal_to_training_majority": true
+      },
+      {
+        "role": "child",
+        "archived_alpha": 0.0397510467570488,
+        "archived_upper_bound": 0.09029649466914888,
+        "minimum_intercept": 0.014353127778658879,
+        "mean_bound_branch_inactive": true,
+        "positive_covariance": true,
+        "denominator": 1.085017551295734,
+        "new_fit": false,
+        "all_argmax_equal_to_training_majority": true
+      }
+    ],
+    "summaries": [
+      {
+        "name": "raw_parent",
+        "rows": 32,
+        "mean_brier": 0.983678971347051,
+        "mean_nll": 2.3527060284566685,
+        "hits": 1,
+        "first_argmax_counts": [
+          20,
+          0,
+          1,
+          0,
+          2,
+          8,
+          1
+        ]
+      },
+      {
+        "name": "raw_child",
+        "rows": 32,
+        "mean_brier": 0.9829790930804315,
+        "mean_nll": 2.3504294451001884,
+        "hits": 1,
+        "first_argmax_counts": [
+          20,
+          0,
+          1,
+          0,
+          2,
+          8,
+          1
+        ]
+      },
+      {
+        "name": "calibrated_parent",
+        "rows": 32,
+        "mean_brier": 0.7949827849186399,
+        "mean_nll": 1.683440277023883,
+        "hits": 9,
+        "first_argmax_counts": [
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "calibrated_child",
+        "rows": 32,
+        "mean_brier": 0.7949825827383403,
+        "mean_nll": 1.6834371928823815,
+        "hits": 9,
+        "first_argmax_counts": [
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "train_prior",
+        "rows": 32,
+        "mean_brier": 0.7950361604207761,
+        "mean_nll": 1.6838880218104877,
+        "hits": 9,
+        "first_argmax_counts": [
+          0,
+          0,
+          0,
+          32,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "uniform",
+        "rows": 32,
+        "mean_brier": 0.8571428571428575,
+        "mean_nll": 1.9459101490553148,
+        "hits": 0,
+        "first_argmax_counts": [
+          32,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "left": "raw_parent",
+        "right": "raw_child",
+        "mean_brier_reduction": 0.0006998782666194359,
+        "mean_nll_reduction": 0.0022765833564801774,
+        "hit_gain": 0,
+        "improvedBrier": 29,
+        "worseBrier": 3,
+        "tiedBrier": 0,
+        "changedArgmax": 0,
+        "maxProbabilityDifference": 0.001864016056060791
+      },
+      {
+        "left": "raw_parent",
+        "right": "calibrated_parent",
+        "mean_brier_reduction": 0.18869618642841102,
+        "mean_nll_reduction": 0.6692657514327855,
+        "hit_gain": 8,
+        "improvedBrier": 26,
+        "worseBrier": 6,
+        "tiedBrier": 0,
+        "changedArgmax": 32,
+        "maxProbabilityDifference": 0.6027263577936302
+      },
+      {
+        "left": "raw_child",
+        "right": "calibrated_child",
+        "mean_brier_reduction": 0.1879965103420912,
+        "mean_nll_reduction": 0.6669922522178069,
+        "hit_gain": 8,
+        "improvedBrier": 26,
+        "worseBrier": 6,
+        "tiedBrier": 0,
+        "changedArgmax": 32,
+        "maxProbabilityDifference": 0.6008539771859692
+      },
+      {
+        "left": "calibrated_parent",
+        "right": "calibrated_child",
+        "mean_brier_reduction": 2.0218029961327488e-7,
+        "mean_nll_reduction": 0.0000030841415015192553,
+        "hit_gain": 0,
+        "improvedBrier": 13,
+        "worseBrier": 19,
+        "tiedBrier": 0,
+        "changedArgmax": 0,
+        "maxProbabilityDifference": 0.00003101431661477194
+      },
+      {
+        "left": "train_prior",
+        "right": "calibrated_parent",
+        "mean_brier_reduction": 0.000053375502136132624,
+        "mean_nll_reduction": 0.00044774478660469796,
+        "hit_gain": 0,
+        "improvedBrier": 13,
+        "worseBrier": 19,
+        "tiedBrier": 0,
+        "changedArgmax": 0,
+        "maxProbabilityDifference": 0.014148573920843531
+      },
+      {
+        "left": "train_prior",
+        "right": "calibrated_child",
+        "mean_brier_reduction": 0.0000535776824357459,
+        "mean_nll_reduction": 0.0004508289281062172,
+        "hit_gain": 0,
+        "improvedBrier": 13,
+        "worseBrier": 19,
+        "tiedBrier": 0,
+        "changedArgmax": 0,
+        "maxProbabilityDifference": 0.014179588237458303
+      }
+    ],
+    "price_training": {
+      "applied_steps": 64,
+      "epochs": [
+        {
+          "epoch": 1,
+          "steps": 16,
+          "examples": 32,
+          "unique_rows": 32
+        },
+        {
+          "epoch": 2,
+          "steps": 16,
+          "examples": 32,
+          "unique_rows": 32
+        },
+        {
+          "epoch": 3,
+          "steps": 16,
+          "examples": 32,
+          "unique_rows": 32
+        },
+        {
+          "epoch": 4,
+          "steps": 16,
+          "examples": 32,
+          "unique_rows": 32
+        }
+      ],
+      "unique_rows": 32,
+      "total_example_exposures": 128,
+      "original_total_job_seconds": 100.90378057898488,
+      "time_scope": "Original total includes preparation, measurements and ACT; no isolated PRICE timing or speedup is inferred."
+    },
+    "diagnostic": {
+      "calibrated_argmax_constant_class": 3,
+      "calibrated_hits": 9,
+      "constant_prior_hits": 9,
+      "raw_class0_predictions": 20,
+      "observed_training_class0_targets": 0,
+      "statement": "On this saved training cohort, calibration supplies the dominant probability correction; both calibrated models make exactly the same constant majority-class decisions. Conditional probability modulation above the prior is small but nonzero, and training's additional calibrated gain is much smaller.",
+      "no_claims": [
+        "generalization",
+        "trading PnL",
+        "causal proof of a state/First-Passage/Belief defect",
+        "unrestricted direct-weight replacement",
+        "zero conditional signal",
+        "PRICE-only end-to-end speedup",
+        "statistical significance"
+      ]
+    }
+  },
+  "source_review": {
+    "complete_replay_source_read": true,
+    "complete_protocol_read": true,
+    "original_probability_receipts_not_new_model_outputs": true,
+    "raw_scoring_v2": "The raw arms use exact serialized raw_probs, while normalization is confined to the calibration fit/application. This matches the archived producer's distinction and retains the 1e-12 acceptance gate.",
+    "v1_failure_preserved": {
+      "result_blob": "a2c33c2b4862bf662eeb23a8c49dc2cff4e9135c",
+      "diagnostic_blob": "f20e08918426cc590f70bee866347726362e3435",
+      "scope": "The V2 protocol explicitly retains the V1 raw-arm normalization failure; this review does not re-execute V1 or replace its failed record."
+    },
+    "specific_replay_scope": "The saved class counts are nonconstant, both saved covariance denominators are positive, alpha is strictly inside its upper bound, and all affine intercepts are positive. Producer special cases for constant data and negative-intercept nextafter guards are inactive on these specific rows. The replay is not a general replacement implementation for every calibration profile.",
+    "mathematical_checks": "For fixed alpha, q=intercept+alpha*p with intercept=prior-alpha*mean has nonnegative entries and unit column sums up to roundoff. The independent audit applies only already-saved alpha/mean/prior; it does not fit alpha or call the root replay function."
+  },
+  "interpretation": {
+    "observed_population": "The same 32 archived PRICE training rows, used four times during 64 applied PRICE updates and reused for prior/calibrator fitting. No new independent or held-out sample is introduced.",
+    "current_status_vs_creation": "This is the candidate referenced by the latest pocket4 status; the candidate's own creation record is historical. No newly completed training job is inferred from a fresh status read.",
+    "candidate_created_at_ms": 1793830627075,
+    "candidate_generation": 3,
+    "parent_id": "76d6b1bf3d1b00505277c88a6d93159f3f17fe2511a65f21fc99647cf56b8ff6",
+    "parameter_identity": "The trained child is 94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0. It is not the separate 671-word direct-last edit candidate.",
+    "supported_conclusions": [
+      "The original raw parent/child score improvement is small but positive on these training rows: Brier reduction 0.0006998782666194359 and NLL reduction 0.0022765833564801774, with 29 rows improving in Brier and 3 worsening. All 32 raw first-argmax predictions are unchanged; both get 1/32 correct.",
+      "Equal-form, same-cohort calibration dominates the raw-score difference. Both calibrated models and the fitted training-prior baseline choose class 3 for all 32 rows and get exactly the 9 class-3 targets correct. Thus their observed classification decisions coincide with a constant majority-class predictor.",
+      "The trained child's additional gain after separately applying the archived same-budget parent/child calibrators is only 2.0218029961327488e-7 mean Brier and 3.0841415015192553e-6 mean NLL. Brier improves on 13 rows and worsens on 19; accuracy gains zero and maximum probability displacement is 3.101431661477194e-5.",
+      "Nonzero conditional probability modulation remains: calibrated parent and child improve mean Brier over the prior by 5.3375502136132624e-5 and 5.35776824357459e-5, respectively. Constant argmax on this cohort does not prove globally constant predictions or absent feature information.",
+      "Raw models select class 0 on 20/32 rows despite no class-0 target in this particular training cohort. This is a concrete descriptive mismatch between saved raw predictions and the empirical training distribution, not a verified forecast of the natural future class distribution.",
+      "The evidence supports prioritizing separation of class-prior correction, conditional discrimination and optimizer-step contribution before spending more compute on the same training criterion. It does not identify a causal defect in state, First-Passage/Reset, Belief or other internal mechanisms."
+    ],
+    "probability_vs_weight_boundary": "The affine probability map q=alpha*p+intercept is a valid fixed postprocessor in this finite profile. In general log(q) is nonlinear in the original logits, so this result does not supply an equivalent finite pre-softmax LoRA weight patch or qualify the distinct native 671-word weight edit.",
+    "cost_scope": "The original 100.90378057898488 seconds includes preparation, measurements and an additional ACT phase (80 recorded ACT updates); it is not isolated PRICE time. This record makes no end-to-end speed comparison against its millisecond JSON arithmetic.",
+    "prohibited_inferences": [
+      "Held-out improvement or calibration",
+      "Trading PnL or ACT execution-success probability",
+      "Statistical significance or causal attribution",
+      "General WSP superiority to training",
+      "No useful conditional information",
+      "Pure-weight equivalence of postprocessing",
+      "An accepted deployment or automatic cutover"
+    ]
+  }
+}

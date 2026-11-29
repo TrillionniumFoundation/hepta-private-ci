@@ -1,0 +1,121 @@
+{
+  "schema": "hepta.ggn.s4-posthoc-root-result-audit.v1",
+  "status": "PASS_REPORTED_METRICS_SELECTION_AND_COST_RECOUNT",
+  "new_numeric_model_calls": 0,
+  "new_label_array_decodes": 0,
+  "source_result_sha256": "9eb8c43b8c50f39d5c0739c420f4c574a556ab0b1bdbf712441d427270e6e973",
+  "source_selection_sha256": "0c671dba0a0170d94a1946b1eb6823fdc39ad867971490f64f100ee6ed52000b",
+  "all_eight_gate_recounts": [
+    {
+      "index": 0,
+      "alpha": 0.2490234375,
+      "passed": false,
+      "protected_correct": 116,
+      "protected_loss": 11,
+      "current_nll_gain": 0.508751392364502,
+      "past_nll_gain": 0.5602867603302002,
+      "protected_nll_increase": 0.06790661811828613
+    },
+    {
+      "index": 1,
+      "alpha": 0.248046875,
+      "passed": false,
+      "protected_correct": 116,
+      "protected_loss": 11,
+      "current_nll_gain": 0.5068345069885254,
+      "past_nll_gain": 0.558152437210083,
+      "protected_nll_increase": 0.06759238243103027
+    },
+    {
+      "index": 2,
+      "alpha": 0.24609375,
+      "passed": false,
+      "protected_correct": 116,
+      "protected_loss": 11,
+      "current_nll_gain": 0.502997875213623,
+      "past_nll_gain": 0.5538830757141113,
+      "protected_nll_increase": 0.06696534156799316
+    },
+    {
+      "index": 3,
+      "alpha": 0.2421875,
+      "passed": false,
+      "protected_correct": 116,
+      "protected_loss": 11,
+      "current_nll_gain": 0.4953188896179199,
+      "past_nll_gain": 0.5453369617462158,
+      "protected_nll_increase": 0.06571674346923828
+    },
+    {
+      "index": 4,
+      "alpha": 0.234375,
+      "passed": false,
+      "protected_correct": 116,
+      "protected_loss": 11,
+      "current_nll_gain": 0.47992706298828125,
+      "past_nll_gain": 0.5282168388366699,
+      "protected_nll_increase": 0.06323742866516113
+    },
+    {
+      "index": 5,
+      "alpha": 0.21875,
+      "passed": true,
+      "protected_correct": 118,
+      "protected_loss": 9,
+      "current_nll_gain": 0.44901609420776367,
+      "past_nll_gain": 0.4938664436340332,
+      "protected_nll_increase": 0.05835294723510742
+    },
+    {
+      "index": 6,
+      "alpha": 0.1875,
+      "passed": true,
+      "protected_correct": 122,
+      "protected_loss": 5,
+      "current_nll_gain": 0.38669919967651367,
+      "past_nll_gain": 0.4247455596923828,
+      "protected_nll_increase": 0.048879146575927734
+    },
+    {
+      "index": 7,
+      "alpha": 0.125,
+      "passed": true,
+      "protected_correct": 124,
+      "protected_loss": 3,
+      "current_nll_gain": 0.26015186309814453,
+      "past_nll_gain": 0.28494739532470703,
+      "protected_nll_increase": 0.031090736389160156
+    }
+  ],
+  "max_passing_alpha_index": 5,
+  "selected_alpha": 0.21875,
+  "relative_shrink_from_quarter": 0.125,
+  "held_recount": {
+    "passed": true,
+    "current_nll_gain": 0.4505958557128906,
+    "past_nll_gain": 0.5120534896850586,
+    "protected_nll_increase": 0.03311634063720703,
+    "current_correct_delta": -1,
+    "past_correct_delta": 3,
+    "protected_correct_delta": -3,
+    "denominators": [
+      96,
+      544,
+      575
+    ]
+  },
+  "cost": {
+    "new_head_calls": 11,
+    "query_rows": 12945,
+    "text_rows": 792,
+    "pairs": 932040,
+    "new_encoder_calls": 0,
+    "new_gradient_steps": 0,
+    "new_train_array_decodes": 0,
+    "v1_failed_child_wall_seconds": 3.1603901949711144,
+    "v2_child_wall_seconds": 2.606975113041699,
+    "sum_failed_and_successful_child_wall_seconds": 5.767365308012813,
+    "excludes_source_preparation_and_original_ggn_training": true
+  },
+  "scope": "A posthoc development-selected stage-specific head repair along an already gradient-trained GGN direction. Historical held data was already seen; a new one-case pass, not a new blind cohort or all-18 rerun; no equal-quality speedup or production admission."
+}

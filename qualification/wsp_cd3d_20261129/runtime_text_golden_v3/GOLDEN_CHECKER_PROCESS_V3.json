@@ -1,0 +1,58 @@
+{
+  "actual_interpreter": {
+    "path": "/usr/bin/python3.14",
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "actual_native_numeric_parity_qualified": false,
+  "actual_native_phases": 0,
+  "checker_result_bytes": 2499,
+  "checker_result_sha256": "a4d558ae84fd8c88ebfa305999d9ed9625f435b4474d6ec8c98d57e21cb51c0a",
+  "checkpoint_mutations": 0,
+  "child_pid": 1278803,
+  "child_reaped": true,
+  "command": [
+    "/usr/bin/python3.14",
+    "-I",
+    "-B",
+    "/home/qian-qi/wsp-runtime-cd3d-20261128/text_golden_checker_v3_qualification/check_text_golden_v3.py",
+    "--qualify-goldens",
+    "--baseline-npz",
+    "/home/qian-qi/.local/state/hepta-wsp-avtext-cd3d-20261128/workspace/research_repro/hepta_full_encoder_forward_v1/results/BASELINE_TRACE.npz",
+    "--candidate-npz",
+    "/home/qian-qi/.local/state/hepta-wsp-avtext-cd3d-20261128/workspace/research_repro/hepta_full_encoder_forward_v1/results/predictive_zero_reparameterization_OUTPUT.npz",
+    "--output",
+    "/home/qian-qi/wsp-runtime-cd3d-20261128/text_golden_checker_v3_qualification/GOLDEN_CHECKER_QUALIFICATION_RESULT_V3.json"
+  ],
+  "exit_code": 0,
+  "external_wall_seconds": 0.10410905996104702,
+  "launch_error": null,
+  "limits": {
+    "address_space_bytes": 134217728,
+    "cleanup_seconds": 5,
+    "cpu_seconds": 10,
+    "wall_seconds": 15
+  },
+  "new_control_checks": 19,
+  "new_model_forwards": 0,
+  "old_source_control_reruns": 0,
+  "passed": true,
+  "schema": "hepta.avtext.golden-v3-qualification-process.v1",
+  "source_pins": {
+    "GOLDEN_CHECKER_V3_PROTOCOL.json": [
+      6679,
+      "5bd3b6eb1e4f6408a63bbc68e9d73a1556cc86c17fd6984390886ac723fca1d1"
+    ],
+    "check_text_golden_v3.py": [
+      29603,
+      "39b333861c66a7f0eb96677a5306e6681f92322fa4d53dca984bf87b37eba05f"
+    ]
+  },
+  "status": "PASS_NEW_CHECKER_SOURCE_AND_REAL_GOLDEN_FORMAT_ONLY",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 135,
+  "stdout_sha256": "137a80f33a077c1367add50cf6b7b2240bfc357469397e813aaec56417a6fd33",
+  "timed_out": false,
+  "training_steps": 0
+}

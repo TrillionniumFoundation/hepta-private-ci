@@ -1,0 +1,149 @@
+{
+  "schema": "hepta.pocket4.current-adapter-byte-comparison.v1",
+  "source": "Complete version-bound adapter bytes, immutable current candidate metadata and actual current configured parent bytes.",
+  "parent": {
+    "bytes": 9572,
+    "sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "header_bytes": 312
+  },
+  "candidate": {
+    "bytes": 9988,
+    "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "header_bytes": 464,
+    "manifest_sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9",
+    "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a"
+  },
+  "tensors": [
+    {
+      "tensor": "model.act_head.2.A",
+      "shape": [
+        1,
+        64
+      ],
+      "dtype": "F32",
+      "bytes": 256,
+      "words": 64,
+      "sha256": "cd44e16092a00abfefd88451f0ac33492eeb9b7135c6ffe549833c9726878999",
+      "present_in_configured_parent": false,
+      "parent_sha256": null,
+      "changed_words": null,
+      "changed_bytes": null,
+      "nonfinite_words": 0
+    },
+    {
+      "tensor": "model.act_head.2.B",
+      "shape": [
+        2,
+        1
+      ],
+      "dtype": "F32",
+      "bytes": 8,
+      "words": 2,
+      "sha256": "21f3e60d588f19467fdade8d513fff9ceb9403d1837c3cf919c3d3959b0dbc4f",
+      "present_in_configured_parent": false,
+      "parent_sha256": null,
+      "changed_words": null,
+      "changed_bytes": null,
+      "nonfinite_words": 0
+    },
+    {
+      "tensor": "model.scorer.1.A",
+      "shape": [
+        2,
+        768
+      ],
+      "dtype": "F32",
+      "bytes": 6144,
+      "words": 1536,
+      "sha256": "0df83a748ddb2bb16c70f77b293f2977a3c0d984c843f8a70c2bfbfc15dc8607",
+      "present_in_configured_parent": true,
+      "parent_sha256": "3304544c5067dfdc4ed533dd1cfc63ec7cd120ac79edb1a457f9260d363f6e41",
+      "changed_words": 1536,
+      "changed_bytes": 5607,
+      "nonfinite_words": 0
+    },
+    {
+      "tensor": "model.scorer.1.B",
+      "shape": [
+        4,
+        2
+      ],
+      "dtype": "F32",
+      "bytes": 32,
+      "words": 8,
+      "sha256": "8d94f739bb987cbe39966e4ffd75084245a97b2ea6ce7d06f1987bfcb3f13832",
+      "present_in_configured_parent": true,
+      "parent_sha256": "4b11e0a36481bd118c3b100eb6792f35c8893e1f28b1e12c14ca7411e2abe6e0",
+      "changed_words": 8,
+      "changed_bytes": 30,
+      "nonfinite_words": 0
+    },
+    {
+      "tensor": "model.scorer.3.A",
+      "shape": [
+        1,
+        768
+      ],
+      "dtype": "F32",
+      "bytes": 3072,
+      "words": 768,
+      "sha256": "0fd9497da3a574aad9b97d5527487f9d9a07f4339433961c24cff033657bd595",
+      "present_in_configured_parent": true,
+      "parent_sha256": "d5a373621c69d9c9b67cf52507fa77889c57041da9749289f8ac6a26dd1158ee",
+      "changed_words": 669,
+      "changed_bytes": 2241,
+      "nonfinite_words": 0
+    },
+    {
+      "tensor": "model.scorer.3.B",
+      "shape": [
+        1,
+        1
+      ],
+      "dtype": "F32",
+      "bytes": 4,
+      "words": 1,
+      "sha256": "7017ca1b53a4f2036ae5da8e9bf7a46245097e8cfac0b9db83da539aca048370",
+      "present_in_configured_parent": true,
+      "parent_sha256": "bf42cd08f7a28335523b91c682499031f3d63f4675ae164fc72894404bbe934d",
+      "changed_words": 1,
+      "changed_bytes": 4,
+      "nonfinite_words": 0
+    }
+  ],
+  "common_price_tensor_word_count": 2313,
+  "common_price_changed_words": 2214,
+  "original_price_changed_word_claims": [
+    {
+      "tensor": "model.scorer.1.A",
+      "actual_changed_words": 1536,
+      "declared_changed_words": 1536,
+      "matches": true
+    },
+    {
+      "tensor": "model.scorer.1.B",
+      "actual_changed_words": 8,
+      "declared_changed_words": 8,
+      "matches": true
+    },
+    {
+      "tensor": "model.scorer.3.A",
+      "actual_changed_words": 669,
+      "declared_changed_words": 669,
+      "matches": true
+    },
+    {
+      "tensor": "model.scorer.3.B",
+      "actual_changed_words": 1,
+      "declared_changed_words": 1,
+      "matches": true
+    }
+  ],
+  "new_act_words": 66,
+  "missing_parent_ACT_A_not_counted_as_changed": true,
+  "original_ACT_35_A_and_2_B_change_claim_not_independently_reconstructed": true,
+  "nonfinite_check": "IEEE754 exponent bits only, no numeric F32 decode",
+  "model_forwards": 0,
+  "gradient_steps": 0,
+  "weight_writes": 0
+}

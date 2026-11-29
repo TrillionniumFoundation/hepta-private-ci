@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.root.nov29.published-held-gate-recount.v1",
+  "scope": "Recompute 162 published held gates from metrics; dev flags and scientific runs are not reexecuted.",
+  "studies": {
+    "beta": {
+      "adaptive_beta": {
+        "rows": 18,
+        "dev": 18,
+        "held": 11,
+        "joint": 11
+      },
+      "fixed_beta": {
+        "rows": 18,
+        "dev": 17,
+        "held": 14,
+        "joint": 14
+      },
+      "rls32": {
+        "rows": 18,
+        "dev": 11,
+        "held": 10,
+        "joint": 9
+      },
+      "task_bp32": {
+        "rows": 18,
+        "dev": 18,
+        "held": 18,
+        "joint": 18
+      }
+    },
+    "ggn": {
+      "canonical_task_bp32": {
+        "rows": 18,
+        "dev": 18,
+        "held": 18,
+        "joint": 18
+      },
+      "canonical_task_bp64": {
+        "rows": 18,
+        "dev": 18,
+        "held": 18,
+        "joint": 18
+      },
+      "task_bp32": {
+        "rows": 18,
+        "dev": 18,
+        "held": 18,
+        "joint": 18
+      },
+      "task_bp64": {
+        "rows": 18,
+        "dev": 18,
+        "held": 18,
+        "joint": 18
+      },
+      "transport_ggn64": {
+        "rows": 18,
+        "dev": 17,
+        "held": 18,
+        "joint": 17
+      }
+    }
+  },
+  "disagreements": [],
+  "input_bindings": {
+    "beta": {
+      "head": "ebf4904448a37853aafc5533763170983f2dca21",
+      "protocol_sha256": "d5efe5540af8c57bb97a909f0a5012770b8775d0388a03420d8678ab57dda23c",
+      "evaluation_sha256": "c2b7a712e5e20d845d29c1e6397772e37c20b1c9441c872753fa5b12a43c5f38"
+    },
+    "ggn": {
+      "head": "ce1e327e74d148d876d3ad6d2276eac7cfed2e7e",
+      "protocol_sha256": "0b70d71f124ff31e37aaf3a41d5600ef0b2fb9efc57896479ec130cb3437b665",
+      "evaluation_sha256": "5d4fa3efb566b654d6e500ce5a4d842e4e113a4da083dd65b9026bc3d148dfd8"
+    }
+  },
+  "method": "Recalculate current_nll_gain>=0.1, past_nll_gain>=0.05 when present, protected_nll_increase<=0.1, protected_top1_loss<=0.02 from every held metrics/parent object, and both_pass == recalculated_held_pass && published_dev_pass. JavaScript binary64; no tolerance widened. No development model rerun.",
+  "new_model_forwards": 0,
+  "new_training_steps": 0,
+  "science_reexecution": false
+}

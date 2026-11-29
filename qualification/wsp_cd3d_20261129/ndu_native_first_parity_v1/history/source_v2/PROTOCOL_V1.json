@@ -1,0 +1,193 @@
+{
+  "schema": "hepta.ndu.original-elf-first-parity-recovery-protocol.v1",
+  "status_at_freeze": "SOURCE_ONLY_NOT_YET_EXECUTED",
+  "recovery_branch": "research/wsp-ndu-original-elf-recovery-20261129-v1",
+  "trigger": "Only the first created push of this exact same-repository branch and run_attempt1; no PR-open, synchronize, retry, dispatch or future push activation.",
+  "purpose": "Use the existing immutable original cdd executable for the first actual frozen V2 32-case batch after repairing only the source-check wrapper. Preserve the original failed outer preflight and all diagnostic costs.",
+  "original_compile": {
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "head": "cdd5f18c9f9e9f5d0d4f54aa7380bf0e2cd4f1c7",
+    "tree": "0c451fde255b8b0240388724e1331abd776a9ce8",
+    "pull_request": 186,
+    "original_workflow_run": 46241102783,
+    "original_job": 141277851347,
+    "attempt": 1,
+    "native_artifact": {
+      "id": 15302336341,
+      "path": "qualification/ndu_conditional_recovery_20261129/original_native_artifact.zip",
+      "git_blob": "1117ee089682f1527582fac8b4b2d97946ba3c3c",
+      "bytes": 328815,
+      "sha256": "8d8af26c5a97fe2399333c8915350566965ee16db1eebaa57b80ec21bdc9199c"
+    },
+    "failed_evidence_artifact": {
+      "id": 15301993887,
+      "path": "qualification/ndu_conditional_recovery_20261129/original_failed_evidence_artifact.zip",
+      "git_blob": "5d96af8a527644baaf5059f658871287fd8cff02",
+      "bytes": 8841,
+      "sha256": "15554118680369cb96355348d6b0219050f84b1c2cae29ad2e2ed4ba1cae40f4"
+    },
+    "manifest": {
+      "bytes": 4682,
+      "sha256": "fb6daa8da2a03a26e46af6f9acb2730881e2dc68dc41c983d6238a8ffa89ff8b"
+    },
+    "native": {
+      "bytes": 632056,
+      "sha256": "5b99d933a7269975fdfd242b985b44bc3e554aafdecce6f804bc392d3bc77348"
+    },
+    "build_argv": [
+      "cargo",
+      "+1.95.0",
+      "build",
+      "--locked",
+      "--release",
+      "--no-default-features",
+      "--example",
+      "conditional_compile"
+    ],
+    "recompile_allowed_by_this_plan": false,
+    "original_failure": {
+      "outer_failures": 1,
+      "harness_launches": 0,
+      "fixture_launches": 0,
+      "old_git_stderr": "NOT_RETAINED_NOT_RECONSTRUCTED"
+    }
+  },
+  "recovery_wrapper": {
+    "path": "qualification/ndu_conditional_recovery_20261129/qualify_ndu_recovery.py",
+    "git_blob": "3bc3376214bfcde05dc34fc3c770b119cae3130b",
+    "bytes": 32343,
+    "sha256": "ff8fc092509b945fa174bd43db0ccd44decf3ad11715ce718ac78644ab8b5b46",
+    "exact_delta": {
+      "path": "qualification/ndu_conditional_recovery_20261129/EXACT_WRAPPER_DELTA_V1.json",
+      "git_blob": "53f29e980b90d20b2e38848987a139d9f792509f",
+      "bytes": 29047,
+      "sha256": "494cebba4621a9dba451f23fcb26923a7a57a2cb2578a04b3f504429f030d58c"
+    },
+    "source_head_binding": "Recorded separately from original compile head, from the fixed approved workflow source SHA. The executed wrapper bytes must match the explicit frozen SHA; it is not claimed to have compiled the original executable."
+  },
+  "checkout": {
+    "action": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "ref": "the one reviewed recovery commit",
+    "fetch_depth": 2,
+    "persist_credentials": false,
+    "parent_commit_required": "cdd5f18c9f9e9f5d0d4f54aa7380bf0e2cd4f1c7",
+    "original_source_worktree": "A detached worktree at original cdd is created outside the recovery checkout, without force, under runner.temp/ndu-original-cdd. It contains no recovery files.",
+    "byte_source_gate": "Original cdd clean Git HEAD/tree plus original 14 semantic files and original driver/workflow/profile (17 rows) must equal the unchanged original BUILD_MANIFEST source object exactly. This binds the old executable to its own source, not a new compile.",
+    "recovery_source_gate": "The new wrapper, protocol, exact delta and both original archive full SHA are checked before the wrapper. New wrapper identity is then recorded separately.",
+    "no_other_source_changes": "All Rust modules, examples, original canonical ledger and original PR186 branch/standard CI remain unchanged."
+  },
+  "specific_repair": {
+    "original_status_argv": [
+      "git",
+      "status",
+      "--porcelain",
+      "--untracked-files=all"
+    ],
+    "new_status_argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "status",
+      "--porcelain",
+      "--untracked-files=all"
+    ],
+    "head_and_tree_argv_unchanged": true,
+    "clean_stdout_still_required": true,
+    "exit0_and_empty_stderr_still_required": true,
+    "limits_unchanged": {
+      "outer_and_harness_address_space_bytes": 268435456,
+      "each_fixture_address_space_bytes": 134217728,
+      "outer_wall_seconds": 130,
+      "internal_batch_wall_seconds": 120,
+      "each_fixture_wall_seconds": 5
+    },
+    "rationale": {
+      "actual_diagnostic_run": 46243062463,
+      "diagnostic_result_sha256": "44b47cb8e94bd24790889c0a4a3773abfdfe41a1c196606f910d09e3ed6267fb",
+      "new_observed_256_error": "fatal: unable to create threaded lstat: Resource temporarily unavailable\n",
+      "both_original_and_pack_limited_256_exit": 128,
+      "bounded_2048_control_exit": 0,
+      "original_failure_cause_not_retroactively_proven": true
+    },
+    "primary_source": {
+      "url": "https://raw.githubusercontent.com/git/git/v2.56.1/preload-index.c",
+      "bytes": 4622,
+      "sha256": "93f0d464962fab744915090abb8b022447bd4ff0012733d40a87623e2621bca1",
+      "scope": "The config false path returns from preload_index before pthread_create. This disables a parallel optimization, while the caller's standard status clean-result gate remains required."
+    },
+    "no_extra_diagnostic_matrix": true
+  },
+  "reuse": {
+    "full_archive_sha_before_reading_members": true,
+    "exact_native_member_count": 10,
+    "exact_failed_archive_member_count": 9,
+    "every_member_name_size_sha_checked": true,
+    "failed_archive_equals_nine_non_native_build_members": true,
+    "native_restoration": "Create-only byte copy to owned output/build/conditional_compile, mode0700, with full original ELF SHA readback. Ordinary executable checks and single-link requirement apply.",
+    "manifest_restoration": "Original BUILD_MANIFEST.json is copied without byte edits, including its historical old path. The new actual native path and historical path are separately recorded.",
+    "prior_immutable_artifact_before_fixture": "The original GitHub artifact and the reviewed recovery-commit raw ZIP already exist before this first fixture execution. No new build or replacement of the original artifact is claimed.",
+    "no_model_or_label_arrays_in_archives": true
+  },
+  "fixed_parity": {
+    "run_key": "ndu-conditional-rust-python-parity-v2-20261129-cd3d",
+    "harness": {
+      "path": "qualification/ndu_conditional_native_20261129/parity/run_exact_conditional_parity.py",
+      "bytes": 24334,
+      "sha256": "816d873ff30badcf5a2b5401e78bdb628ea0c539e907fc5eb76f9bc66a1a75f3"
+    },
+    "fixtures": {
+      "bytes": 30598,
+      "sha256": "00ab2bacba512aa9ee286408afd6d81a20cd3cc479944734267741c7234e84a9",
+      "cases": 32,
+      "total_fixed_input_bytes": 71363,
+      "math_cases": 14,
+      "rejection_cases": 18
+    },
+    "oracle": {
+      "bytes": 13083,
+      "sha256": "a5004b35fd2ca35935828a9d010dabf49d1bfefa9b73efe0524c2f604be307f5"
+    },
+    "complete_comparison": "Keep V2 harness byte-for-byte. Each fixed input runs once in each language. Compare all legal fields/types/absence/exact operations and fixed rejection reason classes; raw reason strings retained.",
+    "maximum_fixture_process_attempts": 64,
+    "no_legacy_python_unittest_invocations": true,
+    "actual_prior_parity_launches": 0,
+    "no_retry": "Any failure or UNKNOWN stops. Reconcile the same new workflow/job/output claim. No replacement key/head/rerun may automatically repeat a begun batch."
+  },
+  "process_limits": {
+    "source_identity_commands": 3,
+    "each_git_wall_seconds": 15,
+    "each_git_cpu_seconds": 5,
+    "each_git_as_bytes": 268435456,
+    "each_git_stream_max_bytes": 1048576,
+    "metadata_git_stdout_stderr_exit_recorded_before_acceptance": true,
+    "outer_wall_seconds_including_all_run_preflight_and_validation": 130,
+    "outer_reap_allowance_seconds": 1,
+    "harness_wall_seconds": 120,
+    "each_fixture_wall_seconds": 5,
+    "normal_group_kill_and_reap": true,
+    "parent_death_signal": "SIGKILL with parent-PID race check, ordinary executable requirement. External kill without final records remains UNKNOWN, not certified reaping.",
+    "source_reuse_preparation": "Byte restoration is a separate preflight stage; it is not included in the 130-second parity wrapper timing.",
+    "source_worktree_creation": "One bounded30-second Git worktree add outside fixture budget; direct logs retained. No compiler or fixture is invoked.",
+    "workflow_timeout_minutes": 8,
+    "resource_counter_interpretation": "Legacy direct_waited_child_* fields use RUSAGE_CHILDREN deltas. This can include descendants whose usage is accumulated through waiting; it is not parent-only CPU. Do not add the same harness/fixture usage again to produce a total."
+  },
+  "outputs": {
+    "owned_root": "runner.temp/ndu-native-recovery-v1",
+    "complete": "REUSE_CLAIM/PREPARATION, all exact original build files, PREFLIGHT_CLAIM, 3 original/actual argv INTENT/stdout/stderr/PROCESS groups, unique OUTER_CLAIM, original V2 batch INPUT/stdout/stderr/PROCESS/COMPARISON/RESULT records and OUTER_PROCESS. Before-claim errors also get RECOVERY_FAILURE where the owned root remains writable.",
+    "raw_job_logs": "Retain staging/worktree/wrapper source verification and full job logs. Evidence artifact excludes only the duplicate native executable; the exact original executable remains recoverable from its immutable source ZIP and original artifact.",
+    "accounting": "Add the one historical failed outer and seven completed metadata diagnostic commands to the new first actual fixed batch, without rewriting or hiding either."
+  },
+  "authority": {
+    "checkpoint_edit_authorized": false,
+    "stochastic_fbsde_global_qualified": false,
+    "source_law_and_observer_verified": false,
+    "shared_parameter_head_solved": false,
+    "actual_checkpoint_tensor_binding": "UNAVAILABLE",
+    "external_efficacy_claimed": false,
+    "model_forwards": 0,
+    "training_steps": 0,
+    "checkpoint_mutations": 0
+  },
+  "original_full_ci": "Separate required original PR186 exact/merge CI; no weakening or rerun is requested.",
+  "review_before_activation": true
+}

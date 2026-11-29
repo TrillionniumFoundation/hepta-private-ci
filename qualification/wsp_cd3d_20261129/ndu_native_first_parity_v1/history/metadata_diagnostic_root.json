@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.ndu.git-diagnostic-root-review.v1",
+  "reviewer": "/root",
+  "status": "PASS_METADATA_FINDING_NOT_NATIVE_FIXTURE_QUALIFICATION",
+  "review_time_utc": "2026-11-29 08:44:50 UTC",
+  "handoff": {
+    "blob": "8aab99adc75c146646d23b1a71898c3d2f59d03a",
+    "bytes": 10740,
+    "sha256": "781451ea59ce3299ef233f44396853c8aa155cb49ab7ad585615ba8b478eb324"
+  },
+  "peer": {
+    "blob": "6978771113a18d73350dc8c8601578e6d4eee71e",
+    "bytes": 13824,
+    "sha256": "1968eaa32cf5574375ac21adde294cb6e93206b77e50453e815af8070bfd6e9e"
+  },
+  "root_full_read_scope": "Handoff, independent review, original diagnostic source/protocol before execution, actual CLAIM and RESULT, all seven PROCESS records and the unique stderr/head/tree/version stdout payloads. Peer independently read all 35 text members; root did not repeat that entire census.",
+  "checked": {
+    "all_selected_whole_byte_pins": true,
+    "commands": 7,
+    "all_terminal_reaped": true,
+    "seconds": 0.6037838059999991,
+    "default_as256_exit": 128,
+    "pack_settings_as256_exit": 128,
+    "default_as2048_exit": 0,
+    "as256_stderr_sha256": "589861a8b1f1eae59294389bb2fe42f025abd8f69f65b9008bad37544600ba0d",
+    "as2048_clean_stdout_and_stderr": true,
+    "old_failed_outer": 1,
+    "old_harness_launches": 0,
+    "old_fixture_launches": 0
+  },
+  "primary_source": {
+    "repository": "git/git",
+    "ref": "v2.56.1",
+    "path": "preload-index.c",
+    "bytes": 4622,
+    "sha256": "93f0d464962fab744915090abb8b022447bd4ff0012733d40a87623e2621bca1",
+    "whole_source_read": true,
+    "finding": "The function returns when core.preloadindex is false before creating preload pthreads. This is a candidate wrapper optimization change; its effect has not yet been measured."
+  },
+  "limits": [
+    "This new runner/pack layout does not recover discarded streams from the original failed process.",
+    "No mathematical fixture or native compiler case was executed in this diagnostic.",
+    "The proposed wrapper must retain the original scientific limits and separately bind the original compiled source and new wrapper. No extra diagnosis grid is requested."
+  ],
+  "root_new_execution": {
+    "git_commands": 0,
+    "fixtures": 0,
+    "model_forwards": 0,
+    "training_steps": 0,
+    "cargo_builds": 0
+  }
+}

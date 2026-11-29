@@ -1,0 +1,494 @@
+{
+  "schema": "hepta.laya.scorer3.actual-protocol-source-ready.v2",
+  "state": "SOURCE_READY_FOR_ROOT_AND_PEER_REVIEW_FULL_RUNTIME_CI_STILL_PENDING",
+  "run_id": "laya-scorer3-split-fixed-5b426868-once-v1",
+  "host": "ai395",
+  "purpose": "Qualify the native sequential-F32 final scorer layer against the original explicitly split RowLoRA graph over authenticated same-forward cached inputs for one fixed A3-only edit. This is a numerical implementation/cached-prefix qualification, not a new training, label, blind-test, profit, global NDU, or production claim.",
+  "runtime_source": {
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "commit": "5b426868b10048efd28f46c8ea3ba96acf462bf3",
+    "tree": "8ad1863529722b95ad4efdd8426f4fc58ca4e9c5",
+    "draft_pr": 185,
+    "base_commit": "c1ae4b51f70224a1c75e5c01449d627b959c1dfa",
+    "compiled_source_identity": "8cadafda223dab45f37319bf240872abc207847818d5a708d9d3ae1897e35b70"
+  },
+  "runner": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "blob": "2a7552022c6d04090bbab496544b878bc37f9718",
+    "bytes": 31754,
+    "sha256": "60e2f7a124a4cd437b674e71d2d00fa49e802d4c2703a39cd77c423f6d0f4ff4",
+    "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/run_actual_once_v4.py",
+    "executed": false,
+    "prior_unexecuted_runner_blob": "c4bc713428fba816e3fd50ac2272ad54328f0ed8",
+    "revisions": [
+      "V3 authenticates ordinary executable mode/capability state before each exec and checks original window after census.",
+      "V4 changes only parent AS to soft512MiB/hard16GiB so the already-budgeted Torch child can set16GiB without violating inherited hard limits."
+    ]
+  },
+  "worker_pins": {
+    "packet": {
+      "bytes": 22072137,
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/FROZEN_PACKET.bin",
+      "sha256": "051fc70e6823daaedeb4ccfb041608d5d331e7a89f36441b927a7df3029bed47"
+    },
+    "native": {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-source-ci-5b426868-artifact-v1/hepta-laya-scorer3-split-research",
+      "bytes": 573600,
+      "sha256": "3a39a17b40daa17005b9458f66ce3ef3de35811e794b8da2979982af0453a8f3"
+    },
+    "reference": {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/independent_reference.py",
+      "bytes": 16246,
+      "sha256": "8828e98494b11ec9f03d93b64248c8225917cbf13cc84a702d4be827f45abd73",
+      "blob": "bfc52ec86a4efa0cb08542712aca3c0012c566d1"
+    },
+    "exporter": {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/export_packet.py",
+      "bytes": 10303,
+      "sha256": "b78dd0df6820482456b6bee113a33f8580f475bfff6d585820ceb83e808d9720",
+      "blob": "112d33ed5bb3ec3bcc0fe909314bf0565481b275"
+    },
+    "checker": {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/check_laya_scorer3.py",
+      "bytes": 24418,
+      "sha256": "942bfb6c325fbeb22ce3a419865d7be07842edda42e8f4bd69a93c22a965a5d4",
+      "blob": "b13365326e3ec1acac7e97c0a024bfd88bf6ca1b"
+    },
+    "format": {
+      "blob": "9488e2db836e23cef6eaf7a1b91cf27ddb49b975",
+      "bytes": 6849,
+      "sha256": "2e0ba22cb68a9488b0dbe59add8ddae9e050bc0877e9c85ed485f51552774f86"
+    }
+  },
+  "fixed_candidate": {
+    "parent": {
+      "bytes": 9572,
+      "sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73"
+    },
+    "candidate": {
+      "bytes": 9572,
+      "sha256": "ddc4dbbb17d14a33b468bb1282281455941f944d84b868a8bb49f22432e2246f"
+    },
+    "changed_tensor": "model.scorer.3.A",
+    "shape": [
+      1,
+      768
+    ],
+    "changed_f32_words": 671,
+    "changed_bytes": 1843,
+    "all_other_adapter_file_bytes_identical": true,
+    "fixed_B3_bits": "3a815df7",
+    "fixed_B3_value": 0.000986992265097797,
+    "fixed_base_weight_sha256": "239a0f9e248bae8a226ddacfe50d466fff87c538142f3fafdde0f8b46e3d5476",
+    "fixed_base_bias_sha256": "913ff7834221bb7056374f12c0971fa66884577980ee4b4aae2215f32e46b354"
+  },
+  "prefix_proof_scope": {
+    "conditional_statement": "For this exact A3-only candidate, all operations upstream of scorer3.input and the original same-forward input bytes are unchanged; the fixed observed 512 rows are eligible for this suffix qualification.",
+    "observed_rows": 512,
+    "original_cache_chunks": 16,
+    "rows_per_chunk": 32,
+    "options": 7,
+    "width": 768,
+    "cache_capture": "Original first and resumed extractors both used eval/no_grad and detach().clone() pre-hooks on the same cell forward that produced the cached parent logits.",
+    "first_extractor_sha256": "52211b7707fe437309a07c5ada2ee13ef1fb84b7dade8362021add88d75874ac",
+    "resume_extractor_sha256": "e52500864e1ec7d7981699ff88dafaee48fdfe1c9025589ca878f129915e1a2d",
+    "row_lora_source_sha256": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d",
+    "original_comparator_sha256": "cb531f2ffc75956ae165623ccd15267547aa791e97dd1eac8f386aa23c5a3da5",
+    "original_encoder_attempt_interval": [
+      512,
+      544
+    ],
+    "original_encoder_exact_total_known": false,
+    "excluded_claims": [
+      "Edits of scorer1, upstream encoder, ACT head or arbitrary new candidates.",
+      "Exact generic F32 equivalence of merged weights to split RowLoRA.",
+      "A new held-out, blind or market-PnL qualification."
+    ]
+  },
+  "graph_and_precision": {
+    "reference": "base_value=F.linear(x, exact_F16_to_F32_base, exact_F16_to_F32_bias); inner=F.linear(x,A); delta=F.linear(inner,B); unmasked=base_value.index_add(-1,[0],delta); logits=unmasked.squeeze(-1).float().masked_fill(~original_BOOL_mask,-1e4).",
+    "per_row_shape": [
+      1,
+      7,
+      768
+    ],
+    "dtype": "F32",
+    "device": "CPU",
+    "native_reduction": "Sequential F32 products and additions; no merged effective matrix, F64 accumulation, explicit FMA, or fitted scale.",
+    "base_conversion": "Exact finite F16 widening including signed zero and subnormals; nonfinite source rejects.",
+    "stage_order": [
+      "parent/base",
+      "parent/inner",
+      "parent/adapter",
+      "parent/unmasked",
+      "parent/logits",
+      "candidate/base",
+      "candidate/inner",
+      "candidate/adapter",
+      "candidate/unmasked",
+      "candidate/logits"
+    ],
+    "output_bytes_per_implementation": 143384,
+    "backend_difference": "Sequential Rust and Torch/BLAS/FMA reduction may differ. The unchanged frozen final gate decides; failure is retained without changing reductions, tolerance or candidate within this intent."
+  },
+  "environment": {
+    "actual": {
+      "device": "cpu",
+      "dtype": "float32",
+      "interop_threads": 1,
+      "original_cache_torch": "2.15.0+cpu",
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "python_executable": "/usr/bin/python3.14",
+      "same_backend_as_original_cache_claimed": false,
+      "threads": 2,
+      "torch": "2.13.0+rocm10.0.0",
+      "torch_config": "PyTorch built with:\n  - GCC 13.3\n  - C++ Version: 202002\n  - Intel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)\n  - OpenMP 201511 (a.k.a. OpenMP 4.5)\n  - LAPACK is enabled (usually provided by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX512\n  - Build settings: BLAS_INFO=open, BUILD_TYPE=Release, COMMIT_SHA=6596a0dea537c1c78520c73cc6678214781a9d06, CUDA_FLAGS= -DLIBCUDACXX_ENABLE_SIMPLIFIED_COMPLEX_OPERATIONS -Xfatbin -compress-all  -Wno-deprecated-gpu-targets --expt-extended-lambda -DCUB_WRAPPED_NAMESPACE=at_cuda_detail -DDISABLE_CUSPARSE_DEPRECATED -DCUDA_HAS_FP16=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -DC10_NODEPRECATED, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS=-Wno-error=maybe-uninitialized -Wno-error=uninitialized -Wno-error=restrict -I/opt/python/cp314-cp314/lib/python3.14/site-packages/_rocm_sdk_devel/lib/rocm_sysdeps/include -I/opt/python/cp314-cp314/lib/python3.14/site-packages/_rocm_sdk_devel/include/roctracer -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DHAS_ROCTRACER -DUSE_FBGEMM -DUSE_MSLK -DUSE_PYTORCH_QNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-stringop-overflow, LAPACK_INFO=open, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.13.0, USE_CUDA=OFF, USE_CUDNN=OFF, USE_CUSPARSELT=OFF, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=ON, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=ON, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF, \n",
+      "torch_file": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/__init__.py"
+    },
+    "python": {
+      "path": "/usr/bin/python3.14",
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "torch_entry": "/home/qq/.venvs/rocm10/bin/python",
+    "explicit_runtime_files": [
+      {
+        "path": "/usr/bin/python3.14",
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+        "link_count": 1
+      },
+      {
+        "path": "/home/qq/.venvs/rocm10/pyvenv.cfg",
+        "bytes": 164,
+        "sha256": "d43d0c7c2e55c1ac2a1810a7de37610b8d1440c98fc90dd0808fde15aaa05d56",
+        "link_count": 1
+      },
+      {
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/version.py",
+        "bytes": 332,
+        "sha256": "fe8b454dc43bd9346a83138b48bb9b4a2b7e1a22cc2207f8b257ffd867a87f65",
+        "link_count": 1
+      },
+      {
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy/version.py",
+        "bytes": 293,
+        "sha256": "2a6201cf5d41c1ddefd7d267a6499a268770a3addb258945fa06b793621028e6",
+        "link_count": 1
+      },
+      {
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/nn/functional.py",
+        "bytes": 277195,
+        "sha256": "990a8b717645fa603b0dd2957b7b3ed68c5fb937fa205048c096ac8bb532510e",
+        "link_count": 1
+      },
+      {
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/_torch_docs.py",
+        "bytes": 439320,
+        "sha256": "38bd167709f8998348da6aaa926b3af3cf2d6e8eb525ac3026d58a256ade1b90",
+        "link_count": 1
+      },
+      {
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/_C.cpython-314-x86_64-linux-gnu.so",
+        "bytes": 15624,
+        "sha256": "6922136ad51f2bb513d8c777d6cf476efb33071f36f6bd9fae785aa9ef55b726",
+        "link_count": 1
+      },
+      {
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libtorch_cpu.so",
+        "bytes": 320564696,
+        "sha256": "629bb96792d931312a73d0e9e8c7c4804719a8a1492d6adee7f7c44a5abce2fb",
+        "link_count": 1
+      },
+      {
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libtorch_python.so",
+        "bytes": 31693816,
+        "sha256": "4d64a588d71f9a0d4ea3452471203819482ef5ad2d352651c8bd32afc22423c8",
+        "link_count": 1
+      },
+      {
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libtorch.so",
+        "bytes": 298192,
+        "sha256": "c12d69b7c2b1b7b8fbbb658c2c5ddfee9bad7fa443d0074712f76e009808f6bb",
+        "link_count": 1
+      },
+      {
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libc10.so",
+        "bytes": 1530824,
+        "sha256": "dae4c0b4f23ae0b635b8cfc23a72f7e2a98fddfe83808863431b8735db37b383",
+        "link_count": 1
+      },
+      {
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/torch/lib/libshm.so",
+        "bytes": 267232,
+        "sha256": "494ae88e7f6c70f0b1c1dcdf7928cc277f4bb5d0d91b8d25e13dc8d9c7212bab",
+        "link_count": 1
+      },
+      {
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+        "bytes": 10624953,
+        "sha256": "27bd88fd60f4b9fcd5c938572e9b9e3df0aed9cfed4888e57d94c516b45512b7",
+        "link_count": 1
+      },
+      {
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy.libs/libgfortran-83c28eba-468e71e5.so.5.0.0",
+        "bytes": 2862249,
+        "sha256": "a6a368328d02a5d8a149746f13f6268f8cc9192df5c18777b25c3c9b5ef52160",
+        "link_count": 1
+      },
+      {
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy.libs/libquadmath-2284e583-a9307bba.so.0.0.0",
+        "bytes": 275553,
+        "sha256": "6bc3069003caec1f075be3c51ae8355332f081fa9465910c4b5724e7fe7d8ad4",
+        "link_count": 1
+      },
+      {
+        "path": "/home/qq/.venvs/rocm10/lib/python3.14/site-packages/numpy.libs/libscipy_openblas64_-61654e39.so",
+        "bytes": 25210641,
+        "sha256": "6cad8d2ad994ddc43d2ccdb0fb5d9458373ff1b87ef7ff420f2f94406eb8f082",
+        "link_count": 1
+      }
+    ],
+    "attestation_limit": "The fixed listed interpreter/venv/Torch/NumPy files are authenticated before work and after reference execution. This is not a complete transitive dynamic-loader or hostile-root attestation.",
+    "available_host_choice": "The original authenticated inputs and working CPU Torch environment are present on ai395; this bounded CPU suffix does not allocate or retry the unavailable/denied Colab/Kaggle jobs."
+  },
+  "budget": {
+    "scientific_children": 2,
+    "cohort_phases": 4,
+    "row_suffixes": 2048,
+    "linear_calls": 6144,
+    "logical_scalar_products_charged_upper": 22034432,
+    "encoder_forwards": 0,
+    "gradient_steps": 0,
+    "calibrator_fits": 0,
+    "label_decodes": 0,
+    "parameter_writes": 0,
+    "checker_children": 1,
+    "per_implementation": {
+      "cohort_phases": 2,
+      "row_suffixes": 1024,
+      "linear_calls": 3072,
+      "scalar_products": 11017216
+    },
+    "interpretation": "These are two fixed phases, each once per implementation, not a retry count. Native loop counts actual executed scalar products; Torch counter is a logical upper charge before each linear call, not an assertion about BLAS hardware instruction count."
+  },
+  "resource_limits": {
+    "whole_window_seconds": 90,
+    "native": {
+      "wall_seconds": 20,
+      "cpu_seconds": 10,
+      "address_space_bytes": 536870912,
+      "rss_bytes": 268435456
+    },
+    "reference": {
+      "wall_seconds": 30,
+      "cpu_seconds": 20,
+      "address_space_bytes": 17179869184,
+      "rss_bytes": 2147483648
+    },
+    "checker": {
+      "wall_seconds": 10,
+      "cpu_seconds": 5,
+      "address_space_bytes": 536870912,
+      "rss_bytes": 268435456
+    },
+    "child_file_bytes": 2097152,
+    "child_open_files": 128,
+    "poll_seconds": 0.02,
+    "kill_reap_grace_seconds": 5,
+    "supervisor_cpu_seconds": 30,
+    "interpretation": "Reference AS16GiB allows the existing ROCm package's virtual library mappings; RSS is separately capped at2GiB and checked by sampling plus terminal wait4 high-water. Actual zero-suffix preflight peak was838766592B. These are ceilings, not expected physical usage.",
+    "wall_enforcement": "One original wall/monotonic/BOOTTIME window begins at the durable run claim and is never refreshed. Dispatch requires it live; parent checks whole and child BOOTTIME plus RSS every20ms, with post-exit duration checks. Polling is cooperative and scheduling/suspension may delay enforcement. Kernel CPU/AS/file limits apply independently. Owned children request SIGKILL on parent death with parentPID checked both sides of prctl. Unknown reaping remains UNKNOWN. Both layers reject set-ID and security.capability-bearing actual executables before dispatch. Final inner census is followed by a new check against the same original window. Internal elapsed values stop before RESULT publication; outer wait4 timing includes the complete inner process, including publication and exit.",
+    "supervisor_address_space_soft_bytes": 536870912,
+    "supervisor_address_space_inherited_hard_bytes": 17179869184,
+    "outer_supervision": {
+      "whole_wall_seconds": 90,
+      "inner_CPU_hard_seconds": 30,
+      "inner_AS_soft_bytes": 536870912,
+      "inner_AS_hard_bytes": 17179869184,
+      "inner_FSIZE_hard_bytes": 2097152,
+      "inner_NOFILE_hard": 256,
+      "sampled_inner_RSS_limit_bytes": 268435456,
+      "kill_reap_grace_seconds": 5,
+      "fail_closed_if_existing_hard_below_required": true,
+      "kernel_wait4_accounting": "RUSAGE_BOTH includes descendants that the inner runner reaped. The full aggregate is reported once, not added to per-child figures again.",
+      "derived_aggregate_cpu_upper_seconds": 65,
+      "derived_aggregate_maxrss_upper_bytes": 2147483648,
+      "inner_self_census": "Separately require inner RUSAGE_SELF CPU<=30sec and peak<=256MiB; parent /proc sample checks remain<=256MiB. Model-child own original caps remain unchanged.",
+      "source_scope_note": {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "blob": "f520490551e6ec4badf7aefaba38fee6572941b0",
+        "bytes": 2030,
+        "sha256": "5c9f0310b933676c0045956d115ab825fff2076d582c5fa19641721208d4ca88"
+      }
+    }
+  },
+  "acceptance": {
+    "threshold": 0.00001,
+    "four_final_pairs": [
+      "Native parent vs Torch parent",
+      "Native candidate vs Torch candidate",
+      "Native parent vs original cached parent",
+      "Torch parent vs original cached parent"
+    ],
+    "requirements": "Each full3584-logit comparison has maximum absolute error<=1e-5 and identical first-index argmax for all512rows. All10stages finite. False masks equal exact F32-10000 bits; true masks copy own unmasked bits; all-false rows choose index0.",
+    "all_stage_scalar_error_comparisons": 35840,
+    "additional_cached_parent_scalar_error_comparisons": 7168,
+    "total_scalar_error_comparisons": 43008,
+    "argmax_equality_pairs": 2048,
+    "stage_error_threshold": "None; intermediate errors are diagnostic, no added error gate.",
+    "no_extra_forward_for_check": true
+  },
+  "sequencing": [
+    "Authenticate externally pinned plan and runner; create the single fixed run directory and durable claim.",
+    "Authenticate source, packet, ELF, explicit runtime files, byte/export/environment/build evidence and all original exact-head CI/job receipts.",
+    "Reserve immutable nonrefundable native work, dispatch exactly one native parent+candidate worker; retain complete process and output identity.",
+    "Reserve immutable nonrefundable reference work, dispatch exactly one original-shape CPU Torch parent+candidate worker; retain complete process and backend receipt.",
+    "Reauthenticate sources/packet/runtime files; execute the independent checker once over the two existing outputs and cached parent.",
+    "Retain all stages, logs, charge/start/process files, external wall/CPU/RSS/exit/reap, complete numeric result and final census. No parameter publication."
+  ],
+  "one_shot": {
+    "idempotency_key": "laya-scorer3-split-fixed-5b426868-once-v1",
+    "run_directory": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/actual_once_v1",
+    "automatic_retry": false,
+    "timeout_or_unknown": "Reconcile only the original h key/session and retained files. Do not start a replacement intent, extend the original window, refund consumed work, change candidate/tolerance/backend/reduction, or call another full encoder.",
+    "failure": "Preserve all original failures/partials and charged upper bounds; report known completed counts separately from unknown partial work. Read-only qualification changes no weights, so it cannot require a new weight rollback; earlier native inverse proof remains separate."
+  },
+  "completed_source_only_evidence": {
+    "source_ci_push": {
+      "run": 46239393572,
+      "attempt": 1,
+      "status": "success"
+    },
+    "source_ci_pr": {
+      "run": 46239506406,
+      "attempt": 1,
+      "status": "success"
+    },
+    "full_runtime_ci": {
+      "run": 46239506378,
+      "attempt": 1,
+      "status": "in_progress_test_in_isolated_processes_both_jobs_at_080639_UTC"
+    },
+    "artifact": {
+      "id": 15300931955,
+      "zip_bytes": 252658,
+      "zip_sha256": "58d144bd9456a4adf8ee498aae1ce8cd0f5b51dfe66766a99747ddc4853a2dab",
+      "tar_bytes": 247547,
+      "tar_sha256": "0f50f2ddf8b1e59c22f08ff902d2e439665ee18d5258f51ae2877a438d28e41b"
+    },
+    "controls": {
+      "rust": 16,
+      "checker": 8,
+      "actual_model_calls": 0
+    },
+    "root_source_review": {
+      "blob": "2e882da6ce5302193731c210a5d900b82f0857f1",
+      "bytes": 4635,
+      "sha256": "f8679645d15ca75644d58d4953af12d9eb449f53d7437041fd8723597921ea11"
+    },
+    "peer_source_review": {
+      "blob": "97c78a29715449318dde3a51939a019a92524c22",
+      "bytes": 20512,
+      "sha256": "17ef34e782247fbab58d644bfe47345c33daccc52571fc892bbe863298c120f0"
+    }
+  },
+  "preparation_evidence": [
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/PREPARATION_RESULT_V2.json",
+      "blob": "d1366dccddc837fe6fb518ccb5e9146019f499b0",
+      "bytes": 12388,
+      "sha256": "44998740042e9474ef201eafdca3c250b3b3aff7849ebc5693954f0be7ee90eb"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/PACKET_EXPORT_RESULT_V1.json",
+      "blob": "8399a5a32f8e9c4a2e13778b64e1e221563de210",
+      "bytes": 6180,
+      "sha256": "899fb364009158adb32df1649fb68c4a1d8d5b97aec3e71570edd180b24b98e7"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/TORCH_ENVIRONMENT_PREFLIGHT_V1.json",
+      "blob": "397d2aa88093c1be7cdb9b1e8b5fa1e07f71f5de",
+      "bytes": 3402,
+      "sha256": "3c828ba5ba6f16df7ec8ec08f2b059a1f27e49aab2f9529b97b3e71d268fbb36"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/BYTE_EXPORT.PROCESS.json",
+      "blob": "f484d9fb1cdac5db0d127b05eafd869efc442e15",
+      "bytes": 2403,
+      "sha256": "31137d4b6d2aec1468e98a5eec3f7c05a732d1939f5c750fc1d790b1fcda0e0f"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/TORCH_PREFLIGHT.PROCESS.json",
+      "blob": "6a344e4826abac20493325d23e5a42d76757bdff",
+      "bytes": 1539,
+      "sha256": "ab1533bb67b4c9d3f8338441c6f97fcb3e2aadb6a9e5d0d82f8b3b91148c7908"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v1/PREPARATION_RESULT_V1.json",
+      "blob": "0ac135029775ac0afdd959c5f64c29f40b9af44d",
+      "bytes": 1331,
+      "sha256": "df1065008b357bb479ca4cb4ae6247619e1c67f0205a592211de57fbb75694d2"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/BYTE_EXPORT.stdout.log",
+      "blob": "41494292dfa617c7d133e88e3218ddd61c5ac174",
+      "bytes": 344,
+      "sha256": "61de718d6f59cf12ec6e003898ae04cd80f3534ef5357acbbc0559a89d1c735c"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/BYTE_EXPORT.stderr.log",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/TORCH_PREFLIGHT.stdout.log",
+      "blob": "fc680a83958203b534212cafee8923dcaae786fe",
+      "bytes": 489,
+      "sha256": "e87a0446c4db05dd5c6f4390766ed0c2a4146aaba7b3f61e5cdc9b022cc3bafd"
+    },
+    {
+      "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/TORCH_PREFLIGHT.stderr.log",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "BYTE_PREPARATION_RUNNER_V1.py",
+      "blob": "7200a59d990ddef5e1cdc8d7f44d8cbae9321b3a",
+      "bytes": 6776,
+      "sha256": "73e37ddb2011f8ffd97e079daa0cfd092b8b2e318bb88a96ac762d38b79d72bf"
+    },
+    {
+      "path": "BYTE_PREPARATION_RUNNER_V2.py",
+      "blob": "feca978e6ea56f5b4442c606411d3420047d4ef9",
+      "bytes": 6776,
+      "sha256": "004e3b0cdc09bd897a1e1481ed21b6ff79fce726c4ba8f8905c0f4a74cda9948"
+    }
+  ],
+  "prior_failures": {
+    "source_format": "Initialrun46238736865 failed fmt before compile/tests; full original evidence retained in source handoff1acdc273….",
+    "byte_transport": "Initial byte-preparationV1 strict base64 decoder rejected normal Git linefolds before any adapter write/export/environment child. Exact1331B failure and source preserved. V2 removed only CR/LF, then authenticated both full original adapterSHA; this was0NN transport repair, not a new scientific attempt.",
+    "unexecuted_harness_source_corrections": "V3 parent hard-AS512MiB would have rejected the fixed reference16GiB preexec; corrected before any scientific execution. Initial unexecuted outer draft treated wait4 aggregate as parent-only; primary Linux sources confirmed RUSAGE_BOTH and corrected attribution while retaining all original per-process ceilings."
+  },
+  "execution_state": {
+    "actual_suffix_calls": 0,
+    "actual_numeric_qualification": "UNEXECUTED",
+    "root_and_peer_runner_review": "V3 ordinary-exec/census changes independently reviewed; V4 AS inheritance and full outer launcher awaiting final review.",
+    "final_plan": "Will be create-only and bind this reviewed runner plus all completed original CI receipts; root review of final plan required before launch."
+  },
+  "launcher": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "blob": "cee300c505e83378df77b6ffe1aff4f568c37f34",
+    "bytes": 17250,
+    "sha256": "404a513ba26b15d74291f9bc49244033d690b36612de81b478480a83bcb63c8b",
+    "path": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/launch_actual_once_v2.py",
+    "executed": false,
+    "scientific_calls": 0,
+    "role": "One source-bound inner-program launch; complete startup/publication/exit/reap timing and terminal evidence, no scientific retries.",
+    "parent_death_signal": "SIGKILL with parent PID checks, ordinary Python executable requirement",
+    "run_claim": "/home/qq/.local/share/hepta-research/laya-s3-fixed-prefix-qualification-20261129-v2/OUTER_RUN_ONCE_CLAIM_V1.json"
+  }
+}

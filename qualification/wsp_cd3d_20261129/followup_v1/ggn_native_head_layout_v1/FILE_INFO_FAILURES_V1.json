@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.ggn-native-parent-read-receipt.v1",
+  "scope": "Two read-only file_info queries; no execution, mutation, byte retrieval or checkpoint qualification",
+  "observations": [
+    {
+      "host": "rog",
+      "path": "/home/qian-qi/wsp-runtime-cd3d-20261128/runtime_avtext_resume_v4/runtime_parent_view_recovered_v1/parent.safetensors",
+      "operation": "h_file_info",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on rog-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.1 port 22"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "host": "ai395",
+      "path": "/home/qq/.local/share/hepta-research/hcsn-rls-edit-1140569/run/137/basis.npz",
+      "operation": "h_file_info",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "remote helper on ai395-lan failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 22"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  ],
+  "source_identities_remain_historical": true,
+  "new_model_forwards": 0
+}

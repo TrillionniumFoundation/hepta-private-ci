@@ -1,0 +1,206 @@
+{
+  "schema": "hepta.root.laya.actual-native-scorer3-qualification-review.v1",
+  "status": "PASS_FIXED_CACHED_PREFIX_SPLIT_NUMERICAL_QUALIFICATION_ONLY",
+  "review_clock_observation": "2026-11-29 09:42:19 UTC",
+  "run_id": "laya-scorer3-split-fixed-5b426868-once-v1",
+  "runtime_source_commit": "5b426868b10048efd28f46c8ea3ba96acf462bf3",
+  "plan_sha256": "aa6e961a4df91ab6f7c691c06ae8c7d329d896994415d51f533eed588acd8edc",
+  "source_identity": "8cadafda223dab45f37319bf240872abc207847818d5a708d9d3ae1897e35b70",
+  "compiled_elf_sha256": "3a39a17b40daa17005b9458f66ce3ef3de35811e794b8da2979982af0453a8f3",
+  "packet_sha256": "051fc70e6823daaedeb4ccfb041608d5d331e7a89f36441b927a7df3029bed47",
+  "records_fully_read_by_root": [
+    {
+      "path": "RESULT.json",
+      "blob": "c80226d9f2ddc69a4248f6d5e75345e8eacabe8f",
+      "bytes": 30291,
+      "sha256": "a0f96fb3db01ab96f216c05a4e6e608b5f280a8f3f61b6d8c1d71a017910e5e0"
+    },
+    {
+      "path": "INDEPENDENT_NUMERIC_RESULT.json",
+      "blob": "6e5396ddf3e1b5842785d9a8f6ab1e7030f7fe93",
+      "bytes": 42782,
+      "sha256": "22c1ce77af8a9608a36669c34b53aa096bd827ad9c0b0348a263fcd9be8528f8"
+    },
+    {
+      "path": "OUTER_TERMINAL_RESULT_V1.json",
+      "blob": "dc4b32303de0bdb6c626f1ae45e7a000d578ed9a",
+      "bytes": 5805,
+      "sha256": "ab0c29da948aa4ea0245e026dd1345c50832bda1e00746ff4d10bb753beed073"
+    },
+    {
+      "path": "REFERENCE.json",
+      "blob": "04084a4163185963304cc81e1549228239e34070",
+      "bytes": 3766,
+      "sha256": "f8a00db921fe29fd22b8e6d9a8124731dd6d3081203e8c13881c4d1e89ae3056"
+    }
+  ],
+  "frozen_gate_results": {
+    "native_candidate_vs_reference": {
+      "max_absolute_error": 0.000008344650268554688,
+      "scalars": 3584,
+      "tolerance": 0.00001,
+      "argmax_matching_rows": 512
+    },
+    "native_parent_vs_cache": {
+      "max_absolute_error": 0.00000858306884765625,
+      "scalars": 3584,
+      "tolerance": 0.00001,
+      "argmax_matching_rows": 512
+    },
+    "native_parent_vs_reference": {
+      "max_absolute_error": 0.000008106231689453125,
+      "scalars": 3584,
+      "tolerance": 0.00001,
+      "argmax_matching_rows": 512
+    },
+    "reference_parent_vs_cache": {
+      "max_absolute_error": 0.000001430511474609375,
+      "scalars": 3584,
+      "tolerance": 0.00001,
+      "argmax_matching_rows": 512
+    }
+  },
+  "root_argmax_crosscheck": [
+    {
+      "gate": "native_candidate_vs_reference",
+      "arrays_512": true,
+      "actual_index_differences": 0,
+      "declared_matches": 512
+    },
+    {
+      "gate": "native_parent_vs_cache",
+      "arrays_512": true,
+      "actual_index_differences": 0,
+      "declared_matches": 512
+    },
+    {
+      "gate": "native_parent_vs_reference",
+      "arrays_512": true,
+      "actual_index_differences": 0,
+      "declared_matches": 512
+    },
+    {
+      "gate": "reference_parent_vs_cache",
+      "arrays_512": true,
+      "actual_index_differences": 0,
+      "declared_matches": 512
+    }
+  ],
+  "original_checker_work": {
+    "additional_cache_scalar_error_comparisons": 7168,
+    "additional_neural_evaluations": 0,
+    "argmax_equality_pairs": 2048,
+    "argmax_rows_computed": 2560,
+    "final_logit_gate_comparisons_reuse_stage_errors": true,
+    "final_logit_gate_scalar_comparisons": 14336,
+    "output_records_compared": 10,
+    "scalars_per_record": 3584,
+    "stage_scalar_error_comparisons": 35840,
+    "total_actual_scalar_error_comparisons": 43008
+  },
+  "original_actual_work": {
+    "scientific_children": 2,
+    "checker_children": 1,
+    "cohort_phases": 4,
+    "row_suffixes": 2048,
+    "linear_calls": 6144,
+    "scalar_products_upper": 22034432,
+    "encoder_forwards": 0,
+    "gradient_steps": 0,
+    "label_decodes": 0,
+    "parameter_writes": 0
+  },
+  "terminal_costs": {
+    "complete_inner_wall_seconds": 3.558206914924085,
+    "inclusive_wait4_cpu_seconds": 2.387097,
+    "inclusive_wait4_maxrss_bytes": 868851712,
+    "child_processes": [
+      {
+        "role": "native",
+        "external_wall_seconds": 0.23616824997588992,
+        "cpu_seconds": 0.140819,
+        "rss_bytes": 47239168,
+        "returncode": 0,
+        "reaped": true
+      },
+      {
+        "role": "reference",
+        "external_wall_seconds": 1.719983427785337,
+        "cpu_seconds": 1.63018,
+        "rss_bytes": 868851712,
+        "returncode": 0,
+        "reaped": true
+      },
+      {
+        "role": "checker",
+        "external_wall_seconds": 0.14098349586129189,
+        "cpu_seconds": 0.07399,
+        "rss_bytes": 65486848,
+        "returncode": 0,
+        "reaped": true
+      }
+    ],
+    "inclusive_costs_not_added_to_children_again": true
+  },
+  "independent_audit": {
+    "blob": "7a9271192a3ef06db772f109e29f821f1921afaa",
+    "bytes": 30274,
+    "sha256": "231c17ee03ae495f5b19df82f74628d780c8a5964a2cd28c67de725f24aefad3",
+    "checks_passed": 190,
+    "source_fully_read_by_root": true,
+    "whole_output_byte_custody": {
+      "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "f0a04188a05552a8036ca605decc850b9f5dcd11",
+      "prefix": "qualification/wsp_cd3d_20261129/followup_v1/laya_native_scorer3/actual_v1/",
+      "whole_binary_bytes_read": 286768,
+      "records_byte_sha256_checked": 20,
+      "record_float32_error_recomputations": 0
+    }
+  },
+  "handoff": {
+    "blob": "a27e006255543c9e25a0e78027f10b3387e4a61e",
+    "bytes": 34515,
+    "sha256": "d29fc6e9c836fecbd07133511ff87e9095ac86f2dab3d150818ff52229b85ed6",
+    "payloads": 59,
+    "payload_bytes": 631198
+  },
+  "intermediate_diagnostics": {
+    "candidate/adapter": 4.842877388000488e-8,
+    "candidate/base": 0.000008106231689453125,
+    "candidate/inner": 0.0000457763671875,
+    "candidate/logits": 0.000008344650268554688,
+    "candidate/unmasked": 0.000008344650268554688,
+    "parent/adapter": 2.0954757928848267e-9,
+    "parent/base": 0.000008106231689453125,
+    "parent/inner": 0.0000020265579223632812,
+    "parent/logits": 0.000008106231689453125,
+    "parent/unmasked": 0.000008106231689453125
+  },
+  "boundaries": {
+    "intermediate_error_threshold": null,
+    "actual_false_mask_slots": 0,
+    "actual_all_masked_rows": 0,
+    "false_mask_and_all_masked_actual_coverage_claimed": false,
+    "all_five_original_argmax_vectors_equal": true,
+    "quality_improvement_claimed": false,
+    "new_blind_test": false,
+    "full_encoder_reimplementation": false,
+    "same_backend_as_historical_cache": false,
+    "production_eligible": false,
+    "global_ndu_optimality_verified": false
+  },
+  "review_scope": {
+    "new_model_or_suffix_forwards": 0,
+    "new_numeric_checker_runs": 0,
+    "new_float32_error_recomputations": 0,
+    "stored_argmax_arrays_compared": true,
+    "whole_binary_custody": "Independent audit verified both complete 143384-byte original output blobs and 20 raw record SHA256 values; root read the audit and its complete source. Root did not rerun its F32 comparisons.",
+    "actual_mask_all_true": true,
+    "intermediate_threshold_was_never_declared": true,
+    "production_approval": false,
+    "global_ndu_optimality": false,
+    "quality_gain": false,
+    "full_encoder_qualification": false,
+    "original_failures_preserved": true
+  }
+}

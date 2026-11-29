@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.laya.exact-radius.source-peer-review.v1",
+  "verdict": "PASS_FOR_ONE_FIXED_IDEAL_REAL_NORM_ARITHMETIC_EVALUATION",
+  "sources": {
+    "implementation": {
+      "bytes": 4250,
+      "sha256": "9ba8fdedf3e9263fb45208edf0a032edfde1849a20965eb8774ce76adb1ebad8"
+    },
+    "protocol": {
+      "bytes": 1141,
+      "sha256": "29f5124915793dcae1a15b542f162129f6b94b22ef23b08652070bace5d1bf74"
+    },
+    "native_manifest": {
+      "bytes": 59587,
+      "sha256": "d68c9c1e4f195a3766d28b375eba277b239ec653ebaa232638465c0b06fad216"
+    },
+    "prior_scalar_audit": {
+      "bytes": 10637,
+      "sha256": "f866fc1cccd95c1772705a0caea38337f8da568f45dfcb1d11fec92c8664110a"
+    }
+  },
+  "reviewed_complete_source": true,
+  "input_cross_binding": {
+    "method": "Compare all 671 original-manifest little-endian expected/replacement hex words against the already retained, full-SHA-verified two 9572-byte artifacts; no new physical binary read.",
+    "manifest_word_pairs": 671,
+    "word_pair_mismatches": 0,
+    "indices_equal_prior_independent_byte_audit": true,
+    "changed_bytes": 1843,
+    "parent_sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "candidate_sha256": "ddc4dbbb17d14a33b468bb1282281455941f944d84b868a8bb49f22432e2246f",
+    "B_bits_hex": "3a815df7"
+  },
+  "mathematics": [
+    "A finite binary32 subnormal is sign*m*2^-149; a finite normal with biased exponent e is sign*(2^23+m)*2^(e-150), hence exact integer sign*(2^23+m)*2^(e-1) in 2^-149 units.",
+    "The manifest's expected/replacement words are little-endian; the scalar receipt's B word is canonical integer hex. The source distinguishes these byte conventions correctly.",
+    "Squared A-difference norm has denominator 2^298. Multiplying by squared B gives denominator 2^596. Every numeric calculation of this squared norm, rational reduction and radius comparison uses BigInt.",
+    "The comparison is exact after cross-multiplying against (2083/1000000)^2. The status uses strict < and separately reports equality/outside.",
+    "Newton integer-square-root starts above sqrt(n), monotonically descends until reaching floor(sqrt(n)); the zero/one base cases are covered.",
+    "floor(sqrt(floor(N*10^36/D))) equals floor(10^18*sqrt(N/D)); the explicit inequalities certify the reported inclusive lower and strict upper bracket even when the lower is exact.",
+    "The 671 sorted, unique, in-range coordinates, absolute byte offsets, nonzero numeric changes, exact 1843 changed-byte count, fixed B bits, finite FP32 exponent and actual parent/child pins are checked."
+  ],
+  "execution_conditions": [
+    "Caller must verify complete source/protocol/manifest/scalar-audit byte hashes exactly as pinned before evaluating the function; the function does not itself hash external JSON text.",
+    "Execute once for this fixed patch and radius. This review did not call exactLayaEffectiveRadius or calculate its exact norm result."
+  ],
+  "limitations": [
+    "The certificate concerns ideal real B_fixed*(A_child-A_parent), not actual separately rounded split F32 forward or a merged F32 matrix.",
+    "No fixed affine quality certificate is inherited until original feature/model/input identity is separately authenticated.",
+    "No quality row, label, activation cache, model forward, training step, optimizer, live deployment or weight mutation is performed."
+  ],
+  "accounting": {
+    "new_physical_binary_reads": 0,
+    "retained_byte_word_pairs_compared": 671,
+    "new_F32_numeric_decodes": 0,
+    "root_exact_arithmetic_executions": 0,
+    "new_model_forwards": 0,
+    "new_labels_decoded": 0
+  }
+}
