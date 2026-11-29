@@ -1,0 +1,65 @@
+{
+  "schema": "hepta-physics-two-manifest-recovery-v1",
+  "source_commit": "197604775ca7bc7b2474cf38025679bc38486c8d",
+  "record": 24377675,
+  "original_known_failure": {
+    "terminal": "exited",
+    "exit_code": 1,
+    "requests_attempted": 1,
+    "response_bytes_read": 0,
+    "http_status": 406,
+    "accept": "text/plain",
+    "result": {
+      "bytes": 1735,
+      "sha256": "53eb3b1cfb3edbfa0e47a3bfa232bba03f7d801240a28f6caf72a41fb8a84139"
+    },
+    "cpu_self_cumulative": 0.044740999999999996,
+    "wall_after_imports": 3.2040542629983975
+  },
+  "predeclared_content_negotiation_amendment": {
+    "only_change": "Accept: */*; same two observed URLs, exact sizes and original MD5; bounded 2 GET; original known failure retained.",
+    "protocol": {
+      "bytes": 949,
+      "sha256": "06330250fc3dd0f4dfa864a0ad70c9facf216d5a87a90e62f463ed310054be80"
+    }
+  },
+  "actual_amended_attempt": {
+    "terminal": "exited",
+    "exit_code": 0,
+    "same_original_identity_readback": true,
+    "previous_read_transport_failure_retained": true,
+    "automatic_start_retry": false,
+    "requests_attempted": 2,
+    "response_bytes_read": 85408,
+    "result": {
+      "bytes": 8755,
+      "sha256": "d8cc2c1cb3e27d773a41c4a585134092a2039b7588ce314cf4c62137cf098667"
+    },
+    "readme": {
+      "bytes": 2825,
+      "http_status": 200,
+      "original_md5_verified": true,
+      "sha256": "5b214714c5850ef99426c2e0665119ab7939c9dfe4142d19a27e2ec028e6bd34"
+    },
+    "manifest": {
+      "bytes": 82583,
+      "http_status": 200,
+      "original_md5_verified": true,
+      "sha256": "15d9bf3db87f35fcfe18a3b57f3747963f0e1bc37775efd12487fa2450b787af"
+    },
+    "cpu_self_cumulative": 0.047968,
+    "wall_after_imports": 9.263850790997822,
+    "complete_result_original_bytes_hash_verified": true
+  },
+  "remaining": {
+    "checkpoint_actual_bytes_not_read": true,
+    "large_archives_not_downloaded": true,
+    "full_manifest_filesize_only_advertised_for_members": true,
+    "separate_official_compute_profile_not_yet_qualified": true
+  },
+  "cost_scope": "Two manifest texts only; cumulative CPU through receipt snapshot; wall begins after imports; final fsync/teardown not separately measured.",
+  "control_plane_cpu_seconds": null,
+  "models": 0,
+  "optimizer_calls": 0,
+  "original_studies_modified": false
+}
