@@ -33,3 +33,14 @@ the replacement executor are NOT_RUN. The earlier 170-file recovery succeeded
 before the local environment disconnected; this is a new helper and does not
 inherit that execution result. Repository-wide just fmt is unavailable in the
 disconnected executor; no Rust source is changed.
+
+## Subsequent actual recovery
+
+On 2026-11-29 the unchanged helper completed the actual pinned-archive recovery
+on the replacement research executor. All 170 members and 49,906,528 extracted
+bytes matched their declared lengths and SHA-256 values. The five local controls
+also passed. ACTUAL_RECOVERY.json records the archive, source, binding and input
+receipt hashes, together with the earlier failed attempts. This operation made
+zero model forwards, training steps or parameter edits. Subsequent experiments
+have separate protocols, output directories and work ledgers. Raw inputs and
+provider/host identifiers remain private.
