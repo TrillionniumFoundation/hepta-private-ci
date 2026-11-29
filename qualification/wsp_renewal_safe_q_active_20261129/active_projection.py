@@ -22,14 +22,24 @@ def refuse(work, reason):
     raise SolverAbstained(reason)
 
 
+def checked_fraction(value, work, budget):
+    budget()
+    charge(work, "exact_dependency_bit_checks")
+    if max(value.numerator.bit_length(), value.denominator.bit_length()) > MAX_RATIONAL_BITS:
+        refuse(work, "dependent-row rational bit cap")
+    return value
+
+
 def exact_dependency(rows, row, work, budget):
     """Prove a dependent pending row over stored binary64 rationals, or refuse."""
     count, dimension = rows.shape
     if count > MAX_EXACT_DEPENDENCY_ACTIVE:
         refuse(work, "dependent-row exact fallback support cap")
     charge(work, "exact_dependency_attempts")
-    table = [[Fraction(float(rows[j, i])) for j in range(count)]
-             + [Fraction(float(row[i]))] for i in range(dimension)]
+    table = [[checked_fraction(Fraction(float(rows[j, i])), work, budget)
+              for j in range(count)]
+             + [checked_fraction(Fraction(float(row[i])), work, budget)]
+             for i in range(dimension)]
     for column in range(count):
         budget()
         pivot = next((i for i in range(column, dimension) if table[i][column]), None)
@@ -37,18 +47,17 @@ def exact_dependency(rows, row, work, budget):
             refuse(work, "active independence failed exact dependency check")
         table[column], table[pivot] = table[pivot], table[column]
         scale = table[column][column]
-        table[column] = [v / scale for v in table[column]]
+        table[column] = [checked_fraction(v / scale, work, budget) for v in table[column]]
         charge(work, "exact_dependency_rational_ops", count + 1)
         for i in range(dimension):
             budget()
             if i == column or not table[i][column]:
                 continue
             scale = table[i][column]
-            table[i] = [v - scale * p for v, p in zip(table[i], table[column])]
+            products = [checked_fraction(scale * p, work, budget) for p in table[column]]
+            table[i] = [checked_fraction(v - p, work, budget)
+                        for v, p in zip(table[i], products)]
             charge(work, "exact_dependency_rational_ops", 2 * (count + 1))
-            if any(max(v.numerator.bit_length(), v.denominator.bit_length())
-                   > MAX_RATIONAL_BITS for v in table[i]):
-                refuse(work, "dependent-row rational bit cap")
     if any(any(v for v in r[:count]) or r[-1] for r in table[count:]):
         refuse(work, "small numerical residual is not exact row dependence")
     result = np.array([float(table[i][-1]) for i in range(count)])

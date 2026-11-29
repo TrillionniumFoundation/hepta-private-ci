@@ -41,7 +41,11 @@ consistency check. At most 147 independent rows are intended.
 
 A tiny residual is not accepted as proof of dependence. For supports of at
 most 16 rows, rational elimination on the stored binary64 values must prove
-the relation exactly, with a fixed 4096-bit intermediate cap. Only then is
+the relation exactly. Each input Fraction, normalized pivot division result,
+and explicit multiplication/subtraction result is checked against a fixed
+4096-bit numerator/denominator cap. Python's internal integer temporaries
+remain covered by the process memory/CPU bounds, not a 4096-bit allocator.
+Only then is
 the primal direction set to zero while a blocking dual row is removed.
 Failure, near dependence, larger unsupported dependent supports, no finite
 step, and exhausted budgets all abstain. None is an infeasibility proof.
@@ -78,3 +82,11 @@ factorization approach; its original implementation uses Cholesky/QR.
 This small SVD implementation is independently written from the equations
 above, not copied from the paper or a third-party solver. It does not
 reproduce the full original implementation or its performance claims.
+
+## Review correction before model execution
+
+The initial e110af8 source omitted bit checks on input and normalized pivot
+entries. Independent review identified the gap; the corrected implementation
+checks every explicit Fraction result. A cap-3 control uses input .75 and 3.5,
+whose normalized ratio 14/3 exceeds the cap. No real checkpoint ran before
+this correction; the earlier successful mathematical CI is historical only.

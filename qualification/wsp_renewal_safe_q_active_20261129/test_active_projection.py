@@ -80,6 +80,13 @@ class ActiveProjectionTests(unittest.TestCase):
         with self.assertRaises(solver.SolverAbstained):
             solver.exact_dependency(np.array([[1., 0.]]), np.array([1., 1e-14]), work, lambda: None)
 
+    def test_rational_cap_checks_initial_and_normalized_pivot(self):
+        for cap in (2, 3):
+            with patch.object(solver, "MAX_RATIONAL_BITS", cap):
+                with self.assertRaisesRegex(solver.SolverAbstained, "rational bit cap"):
+                    solver.exact_dependency(np.array([[.75, 0.]]),
+                        np.array([3.5, 0.]), {}, lambda: None)
+
     def test_bad_inputs_and_bound(self):
         for a, b in [([[0]], [1]), ([[float("nan")]], [1]), ([[1]], [float("inf")])]:
             with self.assertRaises(ValueError):
