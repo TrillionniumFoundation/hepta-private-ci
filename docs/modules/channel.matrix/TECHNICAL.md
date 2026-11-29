@@ -92,6 +92,8 @@ Adapters translate one registered contract, verify final payload and grant immed
 
 Configuration is immutable for one process generation. Changes affecting authority, schema, compatibility, model identity, objective semantics or resource policy create a new revision or generation. Hidden mutable singletons, unbounded queues and implicit store fallback are prohibited.
 
+Matrixd runs its inbound sync and local projection without an outbound authority configuration. Outbox delivery requires a private `final-use.json` (schema 2) in the agent's Matrix secrets directory, with the grant issuer's public key and Unix broker socket plus a distinct revocation distributor identity and public key. The distributor publishes a signed `final-use-revocations.json` by atomic replacement before expiry. An invalid, stale or rolled-back publication cannot authorize delivery; existing queued rows are not treated as sent. An unsigned schema-1 feed must be migrated to a signed feed before enabling the sender.
+
 ## 5. Contracts, ports and compatibility
 
 Produced contracts:
