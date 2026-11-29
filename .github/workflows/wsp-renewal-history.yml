@@ -1,0 +1,49 @@
+name: WSP historical schedule metadata replay
+
+on:
+  pull_request:
+    paths:
+      - qualification/wsp_renewal_confirmation_20261129/rebuild_history.py
+      - qualification/wsp_renewal_confirmation_20261129/HISTORY_PROTOCOL.json
+      - .github/workflows/wsp-renewal-history.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wsp-renewal-history-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  history-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --no-input --disable-pip-version-check numpy==2.3.5
+      - name: Verify the exact old160 schedule archive with no model execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          python -B qualification/wsp_renewal_confirmation_20261129/rebuild_history.py --output "$RUNNER_TEMP/wsp-historical-schedules"
+          cp "$RUNNER_TEMP/wsp-historical-schedules/RESULT.json" HISTORY_REPLAY_RECEIPT.json
+          git diff --check
+          git diff --exit-code
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wsp-renewal-history-${{ github.event.pull_request.head.sha || github.sha }}
+          path: HISTORY_REPLAY_RECEIPT.json
+          if-no-files-found: error
+          retention-days: 14

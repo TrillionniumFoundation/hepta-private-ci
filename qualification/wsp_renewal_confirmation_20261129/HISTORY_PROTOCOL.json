@@ -1,0 +1,84 @@
+{
+ "schema": "hepta-preconfirmation-historical-metadata-replay-v1",
+ "source_sha256": "175e360802aec899d669426815d7fa2abe5e98ff71948baaf806854bc786a417",
+ "purpose": "Close the prespecified historical schedule exclusion before any new entropy or world is admitted.",
+ "public_sources": [
+  {
+   "local_path": "original/PROTOCOL_FROZEN.json",
+   "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+   "path": "tools/hcsn/wsp_20261122_next/PROTOCOL_FROZEN.json",
+   "bytes": 412929,
+   "sha256": "adca7eed0c7dc63a5d884fc44f8e8431d7dae56eb44d0566d522eb8dae405d10"
+  },
+  {
+   "local_path": "original/evidence/run/selection_attempt001/output/WORLDS_FROZEN.json",
+   "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+   "path": "tools/hcsn/wsp_20261122_next/evidence/run/selection_attempt001/output/WORLDS_FROZEN.json",
+   "bytes": 85568,
+   "sha256": "69db5eb41af3e40c55f1ab0070cf524e392b5c0fb2af381d2280e5a69fa82826"
+  },
+  {
+   "local_path": "original/evidence/run/confirmation_attempt001/output/WORLDS_FROZEN.json",
+   "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+   "path": "tools/hcsn/wsp_20261122_next/evidence/run/confirmation_attempt001/output/WORLDS_FROZEN.json",
+   "bytes": 86307,
+   "sha256": "8e38691a31435e7a569d69f6dd0dd5cf44ca6711372fd0516db93277b5d37ca2"
+  },
+  {
+   "local_path": "original/vendor/data_contract.py",
+   "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+   "path": "tools/hcsn/wsp_20261122_next/vendor/data_contract.py",
+   "bytes": 6542,
+   "sha256": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+  },
+  {
+   "local_path": "original/vendor/public_sampling.py",
+   "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+   "path": "tools/hcsn/wsp_20261122_next/vendor/public_sampling.py",
+   "bytes": 1301,
+   "sha256": "ba9a39e0581bbbbae41c4bf4b30b4acd14553c932752afb385851905b4fc2de7"
+  },
+  {
+   "local_path": "prior/experiment.py",
+   "commit": "1c5125c5462a45a1b91170ebad82f348e282df92",
+   "path": "tools/hcsn/wsp_oracle_distill_20261122/experiment.py",
+   "bytes": 11266,
+   "sha256": "f91fa5844b22da4c9ef06ed27cbc5db3459a99dad2bfaeb3e00496469efe94c1"
+  },
+  {
+   "local_path": "prior/records/ENTROPY.json",
+   "commit": "1c5125c5462a45a1b91170ebad82f348e282df92",
+   "path": "tools/hcsn/wsp_oracle_distill_20261122/records/ENTROPY.json",
+   "bytes": 159,
+   "sha256": "aebb792c383af67ca8e82dfd6d4877e3ed0988d61566bd935f0d0ea914444870"
+  },
+  {
+   "local_path": "prior/records/MODEL_SEAL.json",
+   "commit": "1c5125c5462a45a1b91170ebad82f348e282df92",
+   "path": "tools/hcsn/wsp_oracle_distill_20261122/records/MODEL_SEAL.json",
+   "bytes": 168,
+   "sha256": "56e743462c11750033dae9c1b09a4d4f4816d7689489f1b22d07c944aea4f3ab"
+  },
+  {
+   "local_path": "prior/records/ORIGINAL_RECORD_PINS.json",
+   "commit": "1c5125c5462a45a1b91170ebad82f348e282df92",
+   "path": "tools/hcsn/wsp_oracle_distill_20261122/records/ORIGINAL_RECORD_PINS.json",
+   "bytes": 968,
+   "sha256": "8f7e429d6cd0fb321a936f6e48cdd4bed95de082dbe99284cdacb27217d27ce5"
+  }
+ ],
+ "method": "Load the exact original data contract; compile only the original public_world and make_cases function AST nodes from authenticated source. Do not import or run fit_candidates, evaluate, main, os.urandom, a checkpoint, an encoder or a policy.",
+ "required_identity": "Recreated172338-byte historical WORLDS.json must equal original SHA5e05f88611f84f331714896acea63edced4e099696d60d4c75e11da8658742a4.",
+ "historical_counts": {
+  "before_prior_distill": 3956,
+  "prior_distill": 160,
+  "final_expected": 4116
+ },
+ "outputs": "Create-only private working metadata plus a public aggregate receipt. HISTORY_SET.json has only sorted schedule fingerprints, no model data, outcomes or new schedules.",
+ "new_entropy_calls": 0,
+ "new_confirmation_worlds": 0,
+ "private_model_reads": 0,
+ "model_forwards": 0,
+ "failure": "Stop on source/digest/count/collision mismatch; preserve owned failure. No new entropy, replacement or model run.",
+ "numeric_environment": "Python3.11+NumPy2.3.5; actual original output SHA is authoritative for this metadata-only replay."
+}
