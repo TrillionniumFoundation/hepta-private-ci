@@ -23,6 +23,9 @@ use crate::SignedLearningTrustDistributionV1;
 use crate::TrustedLearningSignerV1;
 use crate::activate_learning_trust;
 
+#[path = "dataset_ledger_binding_tests.rs"]
+mod dataset_ledger_binding_tests;
+
 #[track_caller]
 fn must<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
     match result {
