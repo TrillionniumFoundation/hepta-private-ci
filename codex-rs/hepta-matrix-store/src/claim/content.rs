@@ -42,6 +42,8 @@ impl MatrixDurableStore {
         // Validate complete DDL, including the sealed historical hold snapshot.
         // This critical-boundary check does not replace full startup integrity.
         for schema in [CONTENT_SCHEMA, LEGACY_SCHEMA] {
+            // Windows checkouts may use CRLF in the embedded migrations.
+            let schema = schema.replace("\r\n", "\n");
             for statement in schema
                 .split("\n\n")
                 .filter(|sql| sql.starts_with("CREATE "))
