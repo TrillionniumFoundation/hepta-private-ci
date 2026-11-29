@@ -28,6 +28,8 @@ use serde_json::json;
 use serial_test::serial;
 use std::collections::HashMap;
 use std::ffi::OsString;
+use std::fs::File;
+use std::fs::OpenOptions;
 use std::path::Path;
 use std::path::PathBuf;
 use tempfile::TempDir;
@@ -84,6 +86,22 @@ fn codex_home_for_windows_sandbox_test(name: &str) -> anyhow::Result<TestCodexHo
     }
 
     Ok(TestCodexHome::Temporary(TempDir::new()?))
+}
+
+// Bazel shards are separate processes, so serial(codex_home) alone cannot
+// prevent simultaneous tests from reprovisioning the same machine-local users.
+fn lock_elevated_sandbox_test_accounts() -> anyhow::Result<File> {
+    let app_data = dirs::data_local_dir().context("resolve Windows local application data")?;
+    let file = OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open(app_data.join("codex-elevated-sandbox-test-accounts.lock"))
+        .context("open the elevated sandbox test accounts lock")?;
+    file.lock()
+        .context("lock the elevated sandbox test accounts")?;
+    Ok(file)
 }
 
 fn stage_windows_sandbox_helpers() -> anyhow::Result<()> {
@@ -214,6 +232,7 @@ async fn windows_restricted_token_rejects_exact_and_glob_deny_read_policy() -> a
 #[tokio::test]
 #[serial(codex_home)]
 async fn windows_elevated_does_not_create_missing_workspace_metadata() -> anyhow::Result<()> {
+    let _account_lock = lock_elevated_sandbox_test_accounts()?;
     let codex_home =
         codex_home_for_windows_sandbox_test("windows-elevated-missing-metadata-codex-home")?;
     let _codex_home_guard = EnvVarGuard::set("CODEX_HOME", codex_home.path().as_os_str());
@@ -267,6 +286,7 @@ async fn windows_elevated_does_not_create_missing_workspace_metadata() -> anyhow
 #[tokio::test]
 #[serial(codex_home)]
 async fn windows_elevated_enforces_deny_read_and_protects_setup_marker() -> anyhow::Result<()> {
+    let _account_lock = lock_elevated_sandbox_test_accounts()?;
     let codex_home = codex_home_for_windows_sandbox_test("windows-elevated-deny-read-codex-home")?;
     let _codex_home_guard = EnvVarGuard::set("CODEX_HOME", codex_home.path().as_os_str());
     stage_windows_sandbox_helpers()?;
@@ -407,6 +427,7 @@ async fn windows_elevated_enforces_deny_read_and_protects_setup_marker() -> anyh
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 #[serial(codex_home)]
 async fn windows_elevated_unified_exec_enforces_managed_deny_reads() -> anyhow::Result<()> {
+    let _account_lock = lock_elevated_sandbox_test_accounts()?;
     let codex_home =
         codex_home_for_windows_sandbox_test("windows-elevated-tool-runtime-deny-read-codex-home")?;
     let _codex_home_guard = EnvVarGuard::set("CODEX_HOME", codex_home.path().as_os_str());

@@ -121,6 +121,13 @@ class GitGraphTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.git("init", "-q")
+        # These tests create many short-lived repositories; Git's opportunistic
+        # background maintenance can race TemporaryDirectory.cleanup() after
+        # a successful synchronous command and leave files inside .git.
+        # Disable only that asynchronous housekeeping in each test fixture,
+        # never the test's assertions, cleanup, or exact-revision checks.
+        self.git("config", "maintenance.auto", "false")
+        self.git("config", "gc.auto", "0")
         self.git("config", "user.name", "CI regression")
         self.git("config", "user.email", "ci@example.invalid")
         self.write(
@@ -151,6 +158,12 @@ renamed = { package = "leaf", path = "leaf" }
         self.git("add", ".")
         self.git("commit", "-qm", "fixture")
         return self.git("rev-parse", "HEAD")
+
+    def test_git_fixture_disables_unowned_background_maintenance(self):
+        self.assertEqual(self.git("config", "--get", "maintenance.auto"), "false")
+        self.assertEqual(self.git("config", "--get", "gc.auto"), "0")
+        # The command itself is still real Git against a durable history.
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.base)
 
     def test_workspace_alias_optional_target_and_build_dependencies(self):
         with (self.root / "codex-rs/owner/Cargo.toml").open("a") as stream:
@@ -217,6 +230,13 @@ class DocumentInputTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
         self.git("init", "-q")
+        # These tests create many short-lived repositories; Git's opportunistic
+        # background maintenance can race TemporaryDirectory.cleanup() after
+        # a successful synchronous command and leave files inside .git.
+        # Disable only that asynchronous housekeeping in each test fixture,
+        # never the test's assertions, cleanup, or exact-revision checks.
+        self.git("config", "maintenance.auto", "false")
+        self.git("config", "gc.auto", "0")
         self.git("config", "user.name", "Regression")
         self.git("config", "user.email", "regression@example.invalid")
         self.write(
@@ -392,6 +412,50 @@ class DocumentInputTests(unittest.TestCase):
             check=True,
         )
         self.assertTrue(json.loads(result.stdout)["scope"]["native"])
+
+
+class ExecutionShardTests(unittest.TestCase):
+    def test_shards_run_every_selected_package_once(self):
+        packages = [f"package-{index:03d}" for index in range(137)]
+        selected = {"packages": packages, "full_workspace": False}
+        shards = [ci.execution_shard(selected, index, 4) for index in range(4)]
+        commands = [
+            ci.execution_command({**selected, "packages": shard["packages"]}, "test")
+            for shard in shards
+        ]
+        for command in commands:
+            self.assertEqual(command[:3], ["just", "test", "--locked"])
+        actual = [package for command in commands for package in command[4::2]]
+        self.assertEqual(sorted(actual), packages)
+        self.assertLessEqual(max(len(shard["packages"]) for shard in shards), 35)
+        self.assertEqual(len({shard["coverage_digest"] for shard in shards}), 1)
+
+    def test_full_workspace_is_run_intact_once(self):
+        selected = {"packages": ["a", "b"], "full_workspace": True}
+        commands = [
+            ci.execution_command(
+                {
+                    **selected,
+                    "packages": ci.execution_shard(selected, index, 4)["packages"],
+                },
+                "test",
+            )
+            for index in range(4)
+        ]
+        self.assertEqual(
+            commands, [["just", "test", "--locked", "--workspace"], None, None, None]
+        )
+
+    def test_out_of_range_and_unsorted_inputs_fail(self):
+        selected = {"packages": ["a", "b"], "full_workspace": False}
+        for index, count in ((-1, 4), (4, 4), (0, 0), (0, 5), (1, 1)):
+            with self.subTest(index=index, count=count):
+                with self.assertRaises(ValueError):
+                    ci.execution_shard(selected, index, count)
+        for packages in (["b", "a"], ["a", "a"]):
+            with self.subTest(packages=packages):
+                with self.assertRaises(ValueError):
+                    ci.execution_shard({**selected, "packages": packages}, 0, 4)
 
 
 if __name__ == "__main__":

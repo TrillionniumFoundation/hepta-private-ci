@@ -715,7 +715,7 @@ async fn child_process_loss_cleans_up_and_rebuilds_the_shared_host() {
     std::fs::write(
         &proxy_program,
         format!(
-            "#!/bin/sh\nprintf '%s\\n' \"$$\" > '{}'\nexec '{}'\n",
+            "#!/bin/sh\n[ \"${{1-}}\" != --check-executable ] || exit 0\nprintf '%s\\n' \"$$\" > '{}'\nexec '{}'\n",
             pid_path.display(),
             host_program.display()
         ),
@@ -726,6 +726,30 @@ async fn child_process_loss_cleans_up_and_rebuilds_the_shared_host() {
         .permissions();
     permissions.set_mode(/*mode*/ 0o700);
     std::fs::set_permissions(&proxy_program, permissions).expect("make host proxy executable");
+
+    // Linux can still report ETXTBSY briefly for a freshly written script.
+    // Probe only the fixture startup; do not retry a real host session.
+    let mut retries_remaining = 2;
+    loop {
+        match tokio::process::Command::new(&proxy_program)
+            .arg("--check-executable")
+            .status()
+            .await
+        {
+            Ok(status) => {
+                assert!(status.success(), "host proxy probe failed: {status}");
+                break;
+            }
+            Err(error)
+                if error.kind() == std::io::ErrorKind::ExecutableFileBusy
+                    && retries_remaining > 0 =>
+            {
+                retries_remaining -= 1;
+                tokio::time::sleep(Duration::from_millis(10)).await;
+            }
+            Err(error) => panic!("execute host proxy probe: {error}"),
+        }
+    }
 
     let provider = ProcessOwnedCodeModeSessionProvider::with_host_program(proxy_program);
     let (delegate_a, mut events_a) = CancellationDelegate::new();

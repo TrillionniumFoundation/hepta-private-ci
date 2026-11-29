@@ -41,6 +41,7 @@ class PackageLayoutTest(unittest.TestCase):
                             bwrap_bin=None,
                             codex_command_runner_bin=None,
                             codex_windows_sandbox_setup_bin=None,
+                            codex_fs_helper_bin=None,
                         )
 
                         build_package_dir(package_dir, "1.2.3", variant, spec, inputs)
@@ -78,6 +79,7 @@ class PackageLayoutTest(unittest.TestCase):
                 bwrap_bin=touch_executable(root / "bwrap"),
                 codex_command_runner_bin=None,
                 codex_windows_sandbox_setup_bin=None,
+                codex_fs_helper_bin=None,
             )
 
             build_package_dir(

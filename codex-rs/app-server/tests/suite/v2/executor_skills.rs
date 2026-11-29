@@ -95,6 +95,15 @@ async fn exercise_executor_skill(scenario: ExecutorSkillScenario) -> Result<()> 
 
     let server = responses::start_mock_server().await;
     let codex_home = TempDir::new()?;
+    let denied_skill_dir = codex_home.path().join("denied-skill");
+    let denied_skill_permission = if scenario == ExecutorSkillScenario::RestrictedVisible {
+        // Some platforms allow their scratch directories even under a
+        // restricted profile. The fixture must request an explicit denial.
+        let path = toml::Value::String(denied_skill_dir.to_string_lossy().into_owned());
+        format!("\n[permissions.workspace.filesystem]\n{path} = \"none\"\n")
+    } else {
+        String::new()
+    };
     let (sandbox_config, permission_profile) = if restricted {
         (
             "default_permissions = \"workspace\"",
@@ -137,6 +146,7 @@ wire_api = "responses"
 request_max_retries = 0
 stream_max_retries = 0
 {permission_profile}
+{denied_skill_permission}
 {requested_permission_feature}
 "#,
             server.uri()
@@ -236,7 +246,6 @@ stream_max_retries = 0
     }
     #[cfg(unix)]
     if scenario == ExecutorSkillScenario::RestrictedVisible && !auto_env.environment().is_remote() {
-        let denied_skill_dir = codex_home.path().join("denied-skill");
         std::fs::create_dir_all(&denied_skill_dir)?;
         std::fs::write(
             denied_skill_dir.join("SKILL.md"),

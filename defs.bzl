@@ -197,13 +197,16 @@ def codex_rust_crate(
         rustc_env_files = [],
         deps_extra = [],
         integration_compile_data_extra = [],
+        integration_test_dependency_replacements = {},
         integration_test_args = [],
         unit_test_args = [],
         unit_test_dependency_replacements = {},
         unit_test_features = [],
         binary_test_target_compatible_with = [],
         integration_test_timeout = None,
+        integration_test_use_workspace_launcher = False,
         test_data_extra = [],
+        test_data_windows_extra = [],
         test_shard_counts = {},
         test_tags = [],
         test_threads = 0,
@@ -246,12 +249,17 @@ def codex_rust_crate(
         deps_extra: Extra normal deps beyond @crates resolution.
             Typically only needed when features add additional deps.
         integration_compile_data_extra: Extra compile_data for integration tests.
+        integration_test_dependency_replacements: Test-only workspace library
+            replacements keyed by generated integration test target name.
         integration_test_args: Optional args for integration test binaries.
         unit_test_args: Optional args for the unit test binary.
         binary_test_target_compatible_with: Platform constraints for binary unit tests.
         integration_test_timeout: Optional Bazel timeout for integration test
             targets generated from `tests/*.rs`.
+        integration_test_use_workspace_launcher: Use the native workspace launcher
+            for unsharded integration tests that need the launcher's environment.
         test_data_extra: Extra runtime data for tests.
+        test_data_windows_extra: Extra runtime data for tests on Windows.
         test_shard_counts: Mapping from generated test target name to Bazel
             shard count. Matching tests use native Bazel sharding on the outer
             workspace-root launcher, not rules_rust's inner sharding wrapper.
@@ -305,6 +313,10 @@ def codex_rust_crate(
     manifest_path = manifest_relpath + "/Cargo.toml"
 
     binaries = DEP_DATA.get(native.package_name())["binaries"]
+    windows_test_data = select({
+        "@platforms//os:windows": test_data_windows_extra,
+        "//conditions:default": [],
+    }) if test_data_windows_extra else []
 
     lib_srcs = crate_srcs or native.glob(["src/**/*.rs"], exclude = binaries.values(), allow_empty = True)
 
@@ -382,7 +394,7 @@ def codex_rust_crate(
                 "--remap-path-prefix=codex-rs=",
             ],
             rustc_env = rustc_env,
-            data = test_data_extra,
+            data = test_data_extra + windows_test_data,
             tags = test_tags + ["manual"],
         )
 
@@ -451,7 +463,7 @@ def codex_rust_crate(
                 "--remap-path-prefix=codex-rs=",
             ],
             rustc_env = rustc_env,
-            data = test_data_extra,
+            data = test_data_extra + windows_test_data,
             tags = test_tags + ["manual"],
         )
 
@@ -487,7 +499,7 @@ def codex_rust_crate(
         data
         for data in test_data_extra
         if data not in cargo_env_runfiles
-    ]
+    ] + windows_test_data
     non_windows_sanitized_binaries = []
     non_windows_cargo_env = {}
     non_windows_cargo_env_runfiles = {}
@@ -530,6 +542,9 @@ def codex_rust_crate(
             test_name += "-test"
         windows_cross_test_binary = test_name + "-windows-cross-bin"
 
+        replacements = integration_test_dependency_replacements.get(test_name, {})
+        test_deps = rust_test_dependencies(replacements, normal_dev = True) + maybe_deps + deps_extra
+
         test_kwargs = {}
         test_kwargs.update(integration_test_kwargs)
         test_shard_count = _test_shard_count(test_shard_counts, test_name)
@@ -543,13 +558,13 @@ def codex_rust_crate(
             test_kwargs["flaky"] = True
 
         integration_test_binary = test_name + "-bin"
+        use_workspace_launcher = test_shard_count or integration_test_use_workspace_launcher
 
         # There are four generated integration-test shapes:
         #
-        # 1. Unsharded native tests keep the plain rust_test label for minimal
-        #    churn and the usual rules_rust Cargo-like environment.
-        # 2. Sharded native tests split into a manual rust_test binary plus an
-        #    outer workspace_root_test. The outer test action receives Bazel's
+        # 1. Unsharded native tests normally remain plain rust_test targets.
+        # 2. Sharded and opted-in native tests split into a manual rust_test
+        #    binary and an outer workspace_root_test. The outer test action receives Bazel's
         #    sharding environment, resolves the real binary through the
         #    runfiles manifest, and implements stable libtest sharding itself.
         # 3. Windows cross tests always use the workspace_root_test wrapper so
@@ -561,7 +576,7 @@ def codex_rust_crate(
         #    owns cleanup. The outer workspace_root_test resolves the runner,
         #    test, and server from runfiles, sets a Cargo-like cwd, and applies
         #    the native test's shard count.
-        if test_shard_count:
+        if use_workspace_launcher:
             # This target is intentionally a binary-like helper, not the public
             # test target. The wrapper below owns cwd setup, runfile env
             # materialization, sharding, and flaky retry behavior.
@@ -572,7 +587,7 @@ def codex_rust_crate(
                 srcs = [test],
                 data = native.glob(["tests/**"], allow_empty = True) + integration_test_binaries + integration_test_data_extra,
                 compile_data = native.glob(["tests/**"], allow_empty = True) + integration_compile_data_extra,
-                deps = all_crate_deps(normal = True, normal_dev = True) + maybe_deps + deps_extra,
+                deps = test_deps,
                 # Bazel has emitted both `codex-rs/<crate>/...` and
                 # `../codex-rs/<crate>/...` paths for `file!()`. Strip either
                 # prefix so Insta records Cargo-like metadata such as `core/tests/...`.
@@ -587,6 +602,7 @@ def codex_rust_crate(
 
             workspace_root_test(
                 name = test_name,
+                chdir_workspace_root = bool(test_shard_count),
                 env = test_env,
                 # CARGO_BIN_EXE_* values are rlocation paths at analysis time.
                 # The launcher rewrites them to absolute paths at execution
@@ -612,7 +628,7 @@ def codex_rust_crate(
                 srcs = [test],
                 data = native.glob(["tests/**"], allow_empty = True) + integration_test_binaries + integration_test_data_extra,
                 compile_data = native.glob(["tests/**"], allow_empty = True) + integration_compile_data_extra,
-                deps = all_crate_deps(normal = True, normal_dev = True) + maybe_deps + deps_extra,
+                deps = test_deps,
                 # Bazel has emitted both `codex-rs/<crate>/...` and
                 # `../codex-rs/<crate>/...` paths for `file!()`. Strip either
                 # prefix so Insta records Cargo-like metadata such as `core/tests/...`.
@@ -629,7 +645,7 @@ def codex_rust_crate(
 
         if run_tests_with_wine_exec:
             wine_test_name = test_name.removesuffix("-test") + "-wine-exec-test"
-            native_test_binary = ":" + (integration_test_binary if test_shard_count else test_name)
+            native_test_binary = ":" + (integration_test_binary if use_workspace_launcher else test_name)
             wine_test_binaries = dict(wine_host_binaries)
 
             wine_exec_server = wine_test_name + "-windows-exec-server"
@@ -687,7 +703,7 @@ def codex_rust_crate(
             srcs = [test],
             data = native.glob(["tests/**"], allow_empty = True) + integration_test_binaries + integration_test_data_extra,
             compile_data = native.glob(["tests/**"], allow_empty = True) + integration_compile_data_extra,
-            deps = all_crate_deps(normal = True, normal_dev = True) + maybe_deps + deps_extra,
+            deps = test_deps,
             rustc_flags = rustc_flags_extra + WINDOWS_RUSTC_LINK_FLAGS + [
                 "--remap-path-prefix=../codex-rs=",
                 "--remap-path-prefix=codex-rs=",

@@ -665,6 +665,38 @@ fn seatbelt_writable_access_roots(
     roots
 }
 
+fn build_seatbelt_explicit_path_denies(
+    denied_roots: &BTreeSet<AbsolutePathBuf>,
+    allowed_roots: &[AbsolutePathBuf],
+    action: &str,
+    param_prefix: &str,
+) -> (String, Vec<(String, PathBuf)>) {
+    let mut rules = Vec::new();
+    let mut params = Vec::new();
+    let match_path = |param: &str| {
+        format!("(require-any (literal (param \"{param}\")) (subpath (param \"{param}\")))")
+    };
+    for (index, root) in denied_roots.iter().enumerate() {
+        let param = format!("{param_prefix}_{index}");
+        let mut filters = vec![match_path(&param)];
+        for (exception_index, allowed) in allowed_roots
+            .iter()
+            .filter(|allowed| *allowed != root && allowed.as_path().starts_with(root.as_path()))
+            .enumerate()
+        {
+            let exception_param = format!("{param}_CARVEOUT_{exception_index}");
+            filters.push(format!("(require-not {})", match_path(&exception_param)));
+            params.push((exception_param, allowed.to_path_buf()));
+        }
+        params.push((param, root.to_path_buf()));
+        rules.push(format!(
+            "(deny {action} (require-all {}))",
+            filters.join(" ")
+        ));
+    }
+    (rules.join("\n"), params)
+}
+
 fn build_seatbelt_unreadable_glob_policy(
     file_system_sandbox_policy: &FileSystemSandboxPolicy,
     cwd: &Path,
@@ -917,8 +949,12 @@ pub(crate) fn create_seatbelt_command_args_with_profile(
 
     let unreadable_roots =
         file_system_sandbox_policy.get_unreadable_roots_with_cwd(sandbox_policy_cwd);
+    let readable_roots = file_system_sandbox_policy.get_readable_roots_with_cwd(sandbox_policy_cwd);
     let writable_roots = file_system_sandbox_policy
         .get_writable_roots_with_cwd_preserving_mutable_paths(sandbox_policy_cwd);
+    let include_platform_defaults = file_system_sandbox_policy.include_platform_defaults();
+    let mut platform_deny_sections = Vec::new();
+    let mut platform_deny_params = Vec::new();
     // Protect ancestors of read-only paths so renaming a writable directory
     // cannot move its descendants outside their policy carveouts.
     let mut protected_ancestors = BTreeSet::new();
@@ -936,6 +972,43 @@ pub(crate) fn create_seatbelt_command_args_with_profile(
                 }
                 protected_ancestors.insert(ancestor);
             }
+        }
+    }
+    if include_platform_defaults && !unreadable_roots.is_empty() {
+        // Platform defaults grant filesystem access independently of the
+        // generated allows and their exclusions. Explicit denies must mask
+        // those grants without erasing explicitly permitted descendants.
+        let denied_roots: BTreeSet<_> = unreadable_roots
+            .iter()
+            .flat_map(|root| {
+                [
+                    Some(root.clone()),
+                    normalize_path_for_sandbox(root.as_path()),
+                ]
+                .into_iter()
+                .flatten()
+            })
+            .collect();
+        let write_exceptions = writable_roots
+            .iter()
+            .map(|root| root.root.clone())
+            .collect::<Vec<_>>();
+        for (action, prefix, exceptions) in [
+            (
+                "file-read* file-test-existence",
+                "EXPLICIT_READ_DENY",
+                &readable_roots,
+            ),
+            ("file-write*", "EXPLICIT_WRITE_DENY", &write_exceptions),
+        ] {
+            let (rules, params) =
+                build_seatbelt_explicit_path_denies(&denied_roots, exceptions, action, prefix);
+            platform_deny_sections.push(rules);
+            platform_deny_params.extend(params);
+        }
+        // A platform-default writable ancestor cannot relocate a denied path.
+        for root in &denied_roots {
+            protected_ancestors.extend(root.ancestors().skip(1));
         }
     }
     let protected_ancestor_params: Vec<(String, PathBuf)> = protected_ancestors
@@ -992,8 +1065,7 @@ pub(crate) fn create_seatbelt_command_args_with_profile(
         } else {
             let (policy, params) = build_seatbelt_access_policy(
                 SeatbeltAccessKind::Read,
-                file_system_sandbox_policy
-                    .get_readable_roots_with_cwd(sandbox_policy_cwd)
+                readable_roots
                     .into_iter()
                     .map(|root| SeatbeltAccessRoot {
                         excluded_subpaths: unreadable_roots
@@ -1026,7 +1098,6 @@ pub(crate) fn create_seatbelt_command_args_with_profile(
     let network_policy =
         dynamic_network_policy_for_network(network_sandbox_policy, enforce_managed_network, &proxy);
 
-    let include_platform_defaults = file_system_sandbox_policy.include_platform_defaults();
     let deny_read_policy =
         build_seatbelt_unreadable_glob_policy(file_system_sandbox_policy, sandbox_policy_cwd);
     let mut policy_sections = vec![
@@ -1044,6 +1115,7 @@ pub(crate) fn create_seatbelt_command_args_with_profile(
             policy_sections.push(MACOS_PROCESS_APPLICATIONS_READ_POLICY.to_string());
         }
     }
+    policy_sections.extend(platform_deny_sections);
     policy_sections.push(deny_read_policy);
     // Renaming an allowed ancestor relocates its protected descendants past
     // their pathname carveouts. Keep these denies last so no broader allowance
@@ -1061,6 +1133,7 @@ pub(crate) fn create_seatbelt_command_args_with_profile(
     let dir_params = [
         file_read_dir_params,
         file_write_dir_params,
+        platform_deny_params,
         protected_ancestor_params,
         unix_socket_dir_params(&proxy),
     ]

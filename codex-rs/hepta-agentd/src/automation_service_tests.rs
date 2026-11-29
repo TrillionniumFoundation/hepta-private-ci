@@ -313,6 +313,12 @@ async fn cancellation_preserves_in_flight_queue_ack_before_scheduler_exit() {
         .mark_runtime_prerequisites_ready()
         .expect("owner prerequisites");
     fixture.state.mark_app_server_ready().expect("ready");
+    assert!(
+        fixture
+            .state
+            .automation_admission_ready()
+            .expect("admission readiness")
+    );
     fixture.store.create_task(&draft()).await.expect("task");
     let queue = Arc::new(DelayedQueue {
         entered: Notify::new(),
@@ -334,9 +340,17 @@ async fn cancellation_preserves_in_flight_queue_ack_before_scheduler_exit() {
         stop.clone(),
         Duration::from_millis(1),
     ));
-    timeout(Duration::from_secs(2), queue.entered.notified())
-        .await
-        .expect("queue admission");
+    // The setup phase includes real SQLite claims and intent writes before
+    // this adapter is reached. It is separate from the scheduler's dispatch
+    // timeout and the timed drain assertion below.
+    tokio::select! {
+        entered = timeout(Duration::from_secs(10), queue.entered.notified()) => {
+            entered.unwrap_or_else(|_| {
+                panic!("queue admission timed out; owner availability: {:?}", fixture.state.automation_is_available())
+            });
+        }
+        result = &mut task => panic!("scheduler exited before entering the queue: {result:?}"),
+    }
     stop.cancel();
     assert!(timeout(Duration::from_millis(30), &mut task).await.is_err());
     queue.release.notify_one();

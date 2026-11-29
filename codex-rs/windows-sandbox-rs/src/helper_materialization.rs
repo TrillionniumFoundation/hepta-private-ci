@@ -120,6 +120,12 @@ pub fn resolve_exe_for_launch(source: &Path, codex_home: &Path) -> PathBuf {
     }
 }
 
+/// Locate the filesystem helper beside the configured Codex binary or in its
+/// packaged resources. Never use PATH or the request's working directory.
+pub fn find_filesystem_helper(codex_exe: &Path) -> Option<PathBuf> {
+    bundled_executable_path_for_exe(codex_exe, "codex-fs-helper.exe")
+}
+
 pub(crate) fn copy_helper_if_needed(
     kind: HelperExecutable,
     codex_home: &Path,

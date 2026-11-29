@@ -693,6 +693,67 @@ fn explicit_unreadable_paths_are_excluded_from_readable_roots() {
 }
 
 #[test]
+fn explicit_path_denies_mask_platform_defaults_but_keep_narrower_grants() {
+    let denied = absolute_path("/private/tmp/codex-platform-defaults/denied");
+    let read_only = denied.join("read-only");
+    let writable = denied.join("writable");
+    let policy = FileSystemSandboxPolicy::restricted(vec![
+        FileSystemSandboxEntry::new(
+            FileSystemPath::Special {
+                value: FileSystemSpecialPath::Minimal,
+            },
+            FileSystemAccessMode::Read,
+        ),
+        FileSystemSandboxEntry::new(denied.clone().into(), FileSystemAccessMode::Deny),
+        FileSystemSandboxEntry::new(read_only.clone().into(), FileSystemAccessMode::Read),
+        FileSystemSandboxEntry::new(writable.clone().into(), FileSystemAccessMode::Write),
+    ]);
+
+    let args = create_seatbelt_command_args(CreateSeatbeltCommandArgsParams {
+        command: vec!["/bin/true".to_string()],
+        file_system_sandbox_policy: &policy,
+        network_sandbox_policy: NetworkSandboxPolicy::Restricted,
+        sandbox_policy_cwd: Path::new("/"),
+        enforce_managed_network: false,
+        managed_network: None,
+        environment_id: None,
+        network: None,
+        extra_allow_unix_sockets: &[],
+    })
+    .expect("generate Seatbelt rules");
+
+    let policy_text = seatbelt_policy_arg(&args);
+    let default = policy_text
+        .find(r#"(allow file-read* file-write* (subpath "/private/tmp"))"#)
+        .expect("preserve required platform defaults");
+    let deny_read = policy_text
+        .find("(deny file-read* file-test-existence")
+        .expect("mask platform reads and existence checks");
+    let deny_write = policy_text
+        .find("(deny file-write* (require-all (require-any (literal (param \"EXPLICIT_WRITE_DENY")
+        .expect("mask platform writes");
+    assert!(default < deny_read && default < deny_write);
+    assert!(args.contains(&format!("-DEXPLICIT_READ_DENY_0={}", denied.display())));
+    assert!(args.contains(&format!("-DEXPLICIT_WRITE_DENY_0={}", denied.display())));
+    assert!(args.contains(&format!(
+        "-DEXPLICIT_READ_DENY_0_CARVEOUT_0={}",
+        read_only.display()
+    )));
+    assert!(args.contains(&format!(
+        "-DEXPLICIT_READ_DENY_0_CARVEOUT_1={}",
+        writable.display()
+    )));
+    assert!(args.contains(&format!(
+        "-DEXPLICIT_WRITE_DENY_0_CARVEOUT_0={}",
+        writable.display()
+    )));
+    assert!(!args.iter().any(|arg| {
+        arg.starts_with("-DEXPLICIT_WRITE_DENY_0_CARVEOUT_")
+            && arg.ends_with(&read_only.display().to_string())
+    }));
+}
+
+#[test]
 fn unreadable_globstar_slash_matches_zero_or_more_directories() {
     let regex = seatbelt_regex_for_unreadable_glob("/tmp/repo/**/*.env");
     assert_eq!(regex.as_deref(), Some(r"^/tmp/repo/(.*/)?[^/]*\.env$"));

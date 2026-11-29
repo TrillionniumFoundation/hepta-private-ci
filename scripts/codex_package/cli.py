@@ -162,6 +162,14 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "--codex-fs-helper-bin",
+        type=Path,
+        help=(
+            "Optional prebuilt Windows codex-fs-helper.exe executable. "
+            "If omitted for Windows targets, the filesystem helper is built with Cargo."
+        ),
+    )
+    parser.add_argument(
         "--rg-bin",
         type=Path,
         help=(
@@ -213,6 +221,11 @@ def main() -> int:
             "prebuilt Windows codex-windows-sandbox-setup.exe executable",
             "--codex-windows-sandbox-setup-bin",
         ),
+        codex_fs_helper_bin=resolve_optional_input_path(
+            args.codex_fs_helper_bin,
+            "prebuilt Windows codex-fs-helper.exe executable",
+            "--codex-fs-helper-bin",
+        ),
     )
     inputs = PackageInputs(
         entrypoint_bin=source_outputs.entrypoint_bin,
@@ -222,6 +235,7 @@ def main() -> int:
         bwrap_bin=source_outputs.bwrap_bin,
         codex_command_runner_bin=source_outputs.codex_command_runner_bin,
         codex_windows_sandbox_setup_bin=source_outputs.codex_windows_sandbox_setup_bin,
+        codex_fs_helper_bin=source_outputs.codex_fs_helper_bin,
     )
     prepare_package_dir(package_dir, force=args.force)
     build_package_dir(package_dir, args.package_version, variant, spec, inputs)

@@ -54,8 +54,13 @@ async fn authorized_read_rpc_is_capability_gated_and_denies_outside_root() -> Re
     .await?;
 
     let temp = tempfile::tempdir()?;
-    let allowed_dir = temp.path().join("allowed");
-    let denied_dir = temp.path().join("denied");
+    // The stable-handle reader rejects symlinks even above the allowed root.
+    #[cfg(unix)]
+    let temp_path = temp.path().canonicalize()?;
+    #[cfg(not(unix))]
+    let temp_path = temp.path().to_path_buf();
+    let allowed_dir = temp_path.join("allowed");
+    let denied_dir = temp_path.join("denied");
     std::fs::create_dir_all(&allowed_dir)?;
     std::fs::create_dir_all(&denied_dir)?;
     let allowed_file = allowed_dir.join("allowed.txt");
@@ -85,6 +90,22 @@ async fn authorized_read_rpc_is_capability_gated_and_denies_outside_root() -> Re
             assert_eq!(message, "bounded authorized file reads are unsupported");
         }
         Err(error) => bail!("unexpected authorized-read failure: {error:?}"),
+    }
+
+    if info.capabilities.stable_handle_authorized_read {
+        let oversized = client
+            .fs_read_file_authorized(FsReadFileAuthorizedParams {
+                path: PathUri::from_host_native_path(&allowed_file)?,
+                sandbox: sandbox.clone(),
+                max_bytes: ALLOWED.len() as u64 - 1,
+            })
+            .await
+            .expect_err("an authorized file over the bound must fail closed");
+        let ExecServerError::Server { code, message } = oversized else {
+            bail!("expected a bounded-read rejection, got {oversized:?}");
+        };
+        assert_eq!(code, -32603);
+        assert_eq!(message, "authorized file read exceeds bound");
     }
 
     let denied = client

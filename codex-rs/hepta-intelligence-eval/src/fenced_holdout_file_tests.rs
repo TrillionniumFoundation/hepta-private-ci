@@ -188,6 +188,23 @@ fn locked_file_store_replays_takeover_and_rejects_backup_rollback() {
 }
 
 #[test]
+#[cfg(unix)]
+fn owner_drop_releases_lock_with_an_inherited_description() {
+    let temp = TempFile::new();
+    let store = LockedFileFinalHoldoutCasStoreV1::create(temp.create(), digest("binding")).unwrap();
+    let duplicate = store.file.try_clone().unwrap();
+    assert_eq!(
+        LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), None).err(),
+        Some(LockedFileCasErrorV1::Busy)
+    );
+    drop(store);
+    assert!(
+        LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), None).is_ok()
+    );
+    drop(duplicate);
+}
+
+#[test]
 fn child_process_observes_lock_then_recovers_after_owner_exit() {
     if let Ok(path) = std::env::var("HEPTA_FENCED_CAS_CHILD") {
         let file = match OpenOptions::new().read(true).write(true).open(path) {

@@ -1,15 +1,26 @@
+load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
 load("//:defs.bzl", "MACOS_WEBRTC_RUSTC_LINK_FLAGS", "codex_rust_crate")
 load("//bazel/platforms:release_binaries.bzl", "multiplatform_binaries")
 load("//bazel/rules:e2e_benchmark.bzl", "codex_e2e_benchmark")
+
+copy_file(
+    name = "windows_filesystem_helper_test_resource",
+    src = "//codex-rs/exec-server:codex-fs-helper",
+    out = "codex-resources/codex-fs-helper.exe",
+    visibility = ["//codex-rs/core:__pkg__"],
+)
 
 codex_rust_crate(
     name = "cli",
     crate_name = "codex_cli",
     extra_binaries = [
         "//codex-rs/bwrap:bwrap",
+        "//codex-rs/windows-sandbox-rs:codex-command-runner",
+        "//codex-rs/windows-sandbox-rs:codex-windows-sandbox-setup",
     ],
     rustc_flags_extra = MACOS_WEBRTC_RUSTC_LINK_FLAGS,
     test_data_extra = glob(["src/**/snapshots/**"]),
+    test_data_windows_extra = [":windows_filesystem_helper_test_resource"],
 )
 
 multiplatform_binaries(

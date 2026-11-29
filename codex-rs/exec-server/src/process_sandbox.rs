@@ -219,6 +219,7 @@ pub(crate) async fn prepare_exec_request(
     let (program, args) = (program.into(), args.to_vec());
     let transform_request = SandboxDirectSpawnTransformRequest {
         workspace_roots,
+        windows_wrapper_exe: None,
         windows_sandbox_proxy_settings_mode,
         transform: SandboxTransformRequest {
             command: SandboxCommand {

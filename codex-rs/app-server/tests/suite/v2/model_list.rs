@@ -20,7 +20,8 @@ use codex_protocol::openai_models::MODEL_SPECIALTY_CYBER;
 use codex_protocol::openai_models::ModelInfo;
 use codex_protocol::openai_models::ModelPreset;
 use codex_protocol::openai_models::ModelsResponse;
-use core_test_support::responses::mount_models_once;
+use core_test_support::fs_wait::wait_for_matching_file;
+use core_test_support::responses::mount_models_once_with_delay;
 use pretty_assertions::assert_eq;
 use serde_json::json;
 use tempfile::TempDir;
@@ -43,7 +44,7 @@ fn model_from_preset(preset: &ModelPreset) -> Model {
             retirement_at: upgrade
                 .retirement_at
                 .as_ref()
-                .map(chrono::DateTime::timestamp),
+                .map(codex_utils_time::Timestamp::timestamp),
         }),
         availability_nux: preset.availability_nux.clone().map(Into::into),
         display_name: preset.display_name.clone(),
@@ -196,11 +197,12 @@ async fn list_models_uses_chatgpt_remote_catalog_as_source_of_truth() -> Result<
             }))
         })
         .collect::<Result<Vec<_>, _>>()?;
-    let models_mock = mount_models_once(
+    let models_mock = mount_models_once_with_delay(
         &server,
         ModelsResponse {
             models: remote_models.clone(),
         },
+        Duration::from_millis(750),
     )
     .await;
 
@@ -229,6 +231,15 @@ openai_base_url = "{server_uri}/v1"
         .with_env_overrides(&[("OPENAI_API_KEY", None)])
         .build_initialized()
         .await?;
+    // The startup worker fetches the catalog before we exercise model/list.
+    // Wait for a complete cache entry, not just the file's creation.
+    let cache_path = codex_home.path().join("models_cache.json");
+    wait_for_matching_file(codex_home.path(), DEFAULT_TIMEOUT, move |path| {
+        path == cache_path
+            && std::fs::read(path)
+                .is_ok_and(|bytes| serde_json::from_slice::<ModelsResponse>(&bytes).is_ok())
+    })
+    .await?;
     let request_id = mcp
         .send_list_models_request(ModelListParams {
             limit: Some(100),

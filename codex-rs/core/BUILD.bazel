@@ -1,4 +1,23 @@
+load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
 load("//:defs.bzl", "codex_rust_crate")
+
+copy_file(
+    name = "windows_filesystem_helper_test_resource",
+    src = "//codex-rs/exec-server:codex-fs-helper",
+    out = "codex-resources/codex-fs-helper.exe",
+)
+
+copy_file(
+    name = "windows_sandbox_setup_test_resource",
+    src = "//codex-rs/windows-sandbox-rs:codex-windows-sandbox-setup",
+    out = "codex-resources/codex-windows-sandbox-setup.exe",
+)
+
+copy_file(
+    name = "windows_command_runner_test_resource",
+    src = "//codex-rs/windows-sandbox-rs:codex-command-runner",
+    out = "codex-resources/codex-command-runner.exe",
+)
 
 codex_rust_crate(
     name = "core",
@@ -31,6 +50,8 @@ codex_rust_crate(
         "CARGO_MANIFEST_DIR": "codex-rs/core",
     },
     test_data_extra = [
+        ":windows_command_runner_test_resource",
+        ":windows_sandbox_setup_test_resource",
         "config.schema.json",
     ] + glob([
         "src/**/snapshots/**",
@@ -44,6 +65,10 @@ codex_rust_crate(
         # TODO(aibrahim): Update the tests so that `just bazel-remote-test`
         # succeeds without this workaround.
         "//:AGENTS.md",
+    ],
+    test_data_windows_extra = [
+        ":windows_filesystem_helper_test_resource",
+        "//codex-rs/cli:windows_filesystem_helper_test_resource",
     ],
     test_shard_counts = {
         "core-all-test": 16,

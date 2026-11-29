@@ -193,7 +193,9 @@ def code_mode_host_debug_symbols(
     target = pytestconfig.getoption("package_target")
     binaries = {"codex", "codex-app-server", "codex-code-mode-host"}
     if "windows" in target:
-        binaries.update({"codex-command-runner", "codex-windows-sandbox-setup"})
+        binaries.update(
+            {"codex-command-runner", "codex-windows-sandbox-setup", "codex-fs-helper"}
+        )
 
     if "apple-darwin" in target:
         markers = {
