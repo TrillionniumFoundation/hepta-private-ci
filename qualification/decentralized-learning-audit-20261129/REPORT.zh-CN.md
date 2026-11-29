@@ -21,7 +21,7 @@
 
 本地 Rust 验证记录精确输入、实际工具链和缩小工作区的范围。全仓、多平台、Bazel、真实目标机器与托管 CI 均以各自结果为准，不从单 crate 通过推断全仓通过。
 
-## 2. 本次已复现并修复的问题
+## 2. 本次修复与尚未通过的工程验证
 
 ### 2.1 Cell rollback
 
@@ -62,7 +62,81 @@
 
 后续 #7404 `700df0e4` 的原生 Mac ARM job [141426561002](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46288442631/job/141426561002) 实际执行 daemon 产品测试并通过（0.7 秒），转发测试也实际通过（45.3 秒），均非 cached。job 检出的 merge `f27fac0a` 完整 tree 与 `700df0e4` 相同。原 app-server zsh-decline 两次失败后被原重试机制覆盖，仍记录为 FLAKY 2/18。另一个新队列案例的结算边界与 Guardian 失败诊断已独立发布为 [#7430](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7430)，源码 +20/−1：保留原断言，增加使用原 10 秒 READ_TIMEOUT 值的结算阶段，不把 turn/completed 当作 SQLite 已提交的证明。
 
-当前候选仍包括 #7404 `700df0e4`、#7410 `f6b26ad2`、#7423 `5af43fdc` 与 #7430 `b81713c2`。完整 tree 已读回核对；Mac ARM 的这个目标通过，不代表其余平台或整条 CI 已通过。Windows shard 4 的文件系统案例报 1326，cargo-deny action 失败但完整日志尚不可读、内部原因仍 UNKNOWN，blob-policy job 则在 checkout 前的 Fence 服务初始化失败。临时 base 上的子 PR 均未开启 auto-merge。旧 head 的通过不传递给新 head，失败、受限、cached、flaky 和取消的执行分别保留。
+当前候选仍包括 #7404 `700df0e4`、#7410 `f6b26ad2`、#7423 `5af43fdc` 与 #7430 `b81713c2`。完整 tree 已读回核对；一个原生目标通过，不代表其余平台或整条 CI 已通过。Windows shard 4 的文件系统案例报 1326，cargo-deny action 失败但完整日志尚不可读、内部原因仍 UNKNOWN。临时 base 上的子 PR 均未开启 auto-merge。旧 head 的通过不传递给新 head，失败、受限、cached、flaky 和取消的执行分别保留。
+
+### 2.6 Chain Legacy successor 的已验证算术复用
+
+[Chain #1037](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1037) 是以 #1035 的 `9c1d9e310caf7ce859b374965f4debcd83d78938` 为唯一父的独立 draft，head `1380c06d25f35f1fe6e6d7ceda4b13ecfe378cfd`。生产修改只在已完成 M06、header/receipt-root 验证后，将适用的 Legacy snapshot 放入已有的有界历史算术缓存；原 AuthenticatedV1 路径保持。每次调用仍从真实 SQL 状态、规范 key/value 和 fresh root 开始，并保留最终 writer fence、packet、回滚及取消检查。缓存不是状态或权限的权威来源。
+
+原反例中，第一个 successor 使用 CheckedApply，第二个却退回 RebuiltTree；候选的两个 successor 均使用 CheckedApply。最终 2 项新回归与 25 项原有历史、admission、reorg、writer-ABA、损坏回滚和取消重启测试，共 27 个不同测试通过。初次构建的 SIGKILL、最初 2 项失败、候选第一次 1 通过/1 失败，以及新测试误把 cold recovery 当成保持旧 live head 的断言修正，均完整保留。最终测试版本没有再做一次原实现对照，因此不将较早测试版本的 before 结果描述为最终版本的成对运行。
+
+由于 store 身份属于现有源绑定合同，另对 6 份 current manifest 及其消费者做了精确传递更新；保留所有 frozen/historical 记录、原资格字段、门槛和断言。最终变更为 21 个源/绑定路径与 19 个证据路径。原控制套件的 319 个不同方法全部通过、0 跳过；根代理另行核对了 40 个实际叶变更，并用未变子树 SHA 证明没有夹带其他路径。完整[组件记录、源绑定验证和清单](https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/1380c06d25f35f1fe6e6d7ceda4b13ecfe378cfd/evidence/legacy-successor-material-20261129)保留了每次真实结果。
+
+这关闭了已指定的算术复用机制小项，不证明原 ARM64 四秒压力门已通过，也不是训练加速。SQLite loader-dir 的 UNQUALIFIED 状态仍保留。原 canonical-plan 完整检查曾因稀疏工作区缺少原 M00 文档而停止；后续只恢复确切原 Git 文件，继续原检查，不删链接或替换校验器。随后 exact-head 原 CI 的 ARM64 业务门实际仍失败，具体回执见第 8 节；依赖门的独立失败见第 2.10 节。
+
+### 2.7 Windows 共享账户测试生命周期
+
+[Hepta #7443](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7443)，head `7f4aa5ed5bad6facd99c3f556d2e7671b0b18742`，以 #7430 的 `b81713c2` 为唯一父。原 setup 使用两个固定 Windows 账户；完整 provisioning 会设置其密码，而不同 home 的单进程 singleflight 不合并这些操作。原 Windows job 中多个真实测试进程的生命周期重叠已确认，但日志没有记录足以证明本次 1326 必由密码轮换引起的具体时序。
+
+修复仅将现有跨进程测试账户文件锁覆盖到遗漏的测试生命周期：6 个测试源文件 +76/−1，12 个新增 guard 调用覆盖 16 个实际调用场景。保留已有 3 个 guard 函数、146 个原断言、原线程/分片/时限、1326/1312 的原恢复次数，以及生产账户代码。四个 elevated unit case 保留既有进程锁在先、文件锁在后的顺序。完整 [源码证据与验证边界](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/7f4aa5ed5bad6facd99c3f556d2e7671b0b18742/qualification/windows-sandbox-test-account-lock-20261129)随候选提交。
+
+最后 `just fmt` 与 diff 检查通过；本地没有把 Windows 编译或运行记成通过。后续 19:16 UTC 的原 CI 观察显示四个原生 Windows 分片与 aggregate 全部 SUCCESS。shard4 的 filesystem-windows 目标非 cached 通过，19.9 秒；两个 sandbox bin unit 目标分别通过，76.7/77.8 秒。实际 checkout `a76431f4357e4d7ddbdc4319ff040b74beedea2e` 的完整 tree 与 `7f4aa5ed` 相同。同一 job 中另一个 encrypted subagent-notification 原测试失败后被原重试机制覆盖，保留 FLAKY 1/17；不描述为整套无失败。完整日志在[后续 CI 证据](followup-ci/CI_EVIDENCE.md)。这个测试修复也没有关闭生产环境中多个 home 同时 provisioning 的设计问题。
+
+### 2.8 原生 CI 的后续真实结果
+
+以下状态按 2026-11-29 19:01 UTC 的观察记录；[完整日志、逐字节清单及检查快照](followup-ci/CI_EVIDENCE.md)保留成功和失败，均绑定实际 checkout。
+
+| 实际 source 与原 job | 观察到的结果 | 仍未关闭的部分 |
+| --- | --- | --- |
+| #7423 `5af43fdc`，Intel Mac job 141427844943 | FinalUse process integration 实际执行并通过，0.3 秒；其 host unit、issuer helper 和 infer binary 也通过 | 同一 job 的 13MiB forward write 在原 30 秒期限失败，Cloudflare affinity 用例等待 WebSocket 事件超时；整条 CI 失败 |
+| #7430 `b81713c2`，GNU job 141437984732 与 ARM Mac job 141437984743 | 两个 job 成功；app-server/core 目标均实际执行，日志无 FLAKY。ARM Mac 的 environment 与 forward 目标也实际通过 | 同 head Windows environment 仍失败，Intel Mac 当时未完成；不把 Wine 执行称作原生 Windows |
+| #7404 `700df0e4`，Intel Mac job 141426561010 | 完成；408 个执行目标中 407 通过、1 失败 | memory peer-truncation 失败保留；该受限审计范围未另开代理继续 |
+| #7410 `f6b26ad2`，Intel Mac job 141427416480 | 完成；408 个执行目标中 406 通过、2 失败 | memory 目标两项失败；supervisord 五 agent 重启用例报 read timed out。core 与 app-server 原重试后的 FLAKY 也保留 |
+| #7433 `bf1b8d13`，Windows shard3 job 141444133475 与 ARM Mac job 141444133409 | 前者旧 PowerShell stdio fixture 在原一秒期限失败；后者 supervisord 重启用例 read timed out | 这个研究分支没有继承 #7404 的 cmd fixture；不能称为新 cmd 修复的回归，也不能把科学实验完成当作 CI 通过 |
+
+#7404 的 blob-policy 原 job 141426486273 曾在 checkout 前的 Fence 初始化失败。等原 workflow 完成、确认 head 仍为 `700df0e4` 后，只执行了一次官方单 job 重试。新 job [141453580813](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46288442631/job/141453580813) 于 18:51:29 UTC 成功完成；实际 checkout `f27fac0a6b8cd91fadfad1b7f396621ac2a078a3` 的完整 tree 与该 head 相同，原 blob 检查和 clean-worktree 检查确实运行。Fence 记录为 audit / observation-only，`protection_available=false`；不能把其 healthy 状态描述为强制网络阻断。其他失败未被这次重试消除。
+
+当前 GitHub connection 对 main 的 classic branch protection 读取返回 403，没有因此换凭据或试图修改保护。cargo-deny 的 action 失败和日志读取失败分别记账，根因继续保持 UNKNOWN，不据此改依赖策略或批量重跑。
+
+### 2.9 重连测试代理的物理连接生命周期
+
+[Hepta #7446](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7446)，head `61f474fea179440fd47beef543c3834f10d43b43`，以 #7430 的 `b81713c2` 为唯一父。原 capability-discovery 测试代理在已建立的 WebSocket 连接出现未交换 close 的 EOF 时，会把该连接的错误传播出整个 listener。候选只让明确的物理连接终止错误结束这条连接，再接收下一条；JSON、其他协议错误和握手失败仍然终止测试代理。
+
+新组件用真实 Tokio/WebSocket 先完成双向 JSON echo，证明握手与转发已进入稳定阶段，再分别触发上游或下游真实 EOF。两条原实现反例均失败，候选均通过；坏 JSON 与保留 opcode 3 的两项严格负测在前后都通过。原完整案例的首次断连注入、第二次九秒延迟、十二秒外层期限、恰好两次 discovery 的断言，以及生产八秒恢复等待均保持。生产源码未改；另外三个原测试函数体逐字节相同。
+
+这里还暴露了一个必须保留的验证偏差：第二条标成 after 的命令虽选中了候选 manifest，却因两个同名工作区共用 Cargo target、相对路径和时间戳 fingerprint 而复用了旧 executable。它实际又执行了旧实现的 2 失败/2 通过，不能记成候选结果。确认实际二进制 SHA 未变后，只追加了一次使用全新独立 target 的候选执行；冻结源码、四个 case、lock、十二秒期限和零重试参数未改。真正的候选产生不同二进制，4/4 通过、0 跳过。总计保留 12 次实际 case：8 次旧工件、4 次新工件。
+
+两个源文件、最终 diff、全部三批 stdout/JUnit、原 Windows 完整日志、失败的准备命令和实际二进制身份都在 [66 成员完整证据包](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/61f474fea179440fd47beef543c3834f10d43b43/qualification/environment-proxy-20261129)中；逐成员字节数、SHA256 与 Git blob 已独立核对。本地结果只关闭了指定的代理 EOF 机制反例。后续原 Windows shard1 [job 141459034577](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46298857059/job/141459034577) 于 19:14:55 UTC 成功，完整 environment 集成目标非 cached 通过，9.7 秒；实际 checkout `bffff0a9b343af9da44ad7f3936fc422f2c312e8` 的完整 tree 与 `61f474fe` 相同。这补上了该原生目标的实际验证；原失败的具体时序原因仍未证明，也不代表所有平台和整条 CI 已通过。
+
+### 2.10 新出现的上游密码库依赖门
+
+Chain #1037 的 quality job 141455275456 与 prospective-merge quality job 141455275511 均因依赖策略失败。原主图和 fuzz 图的 JSONL 诊断各只有一个 error：`RUSTSEC-2026-0620`，对应已锁定的 `curve25519-dalek 5.0.0`。原工具已实际完成 registry fetch 和 advisory DB fetch，保留的数据库 commit 为 `ea5dfbd1213db9152043a034f2838f9cbf7a2585`；此处有完整错误证据，不归为网络失败。
+
+上游在 2026-11-29 公布 [AVX-512 scalar-multiplication 算术问题](https://github.com/dalek-cryptography/curve25519-dalek/issues/934)，指出受影响条件并确认修复发布于 `5.1.0`。这不表示当前 ARM64 执行触发了该后端，也不证明现有签名可被伪造。现在按正常依赖升级核对 registry checksum、上游差异、MSRV、两份 lock 和 current source-binding 闭包；不添加 advisory ignore、不删除原审计项。Hepta 的完整 cargo-deny 日志仍不可读，其 action 失败根因继续独立保持 UNKNOWN。
+
+三份原官方工件的完整 ZIP 身份、所有报告/日志/数据库以及明确排除的两个编译后二进制身份保存在 [Chain CI 证据](followup-ci/chain1037-ci/README.md)。原策略拒绝和原生压力失败不会因后续新候选而被覆盖。
+
+### 2.11 原 canonical 检查在确切提交上的输入闭包
+
+在 #1037 已发布的确切 head `1380c06d25f35f1fe6e6d7ceda4b13ecfe378cfd`、tree `ee246e35de896f8388b55ed13d26228fdbab5430` 上，恢复原 Git 索引中的缺失输入后，未修改的 `bash scripts/ci/check_canonical_development_plan.sh` 于 19:20:21–19:21:21 UTC 实际 exit 0。原 repository checker 返回 PASS；原 `test_repository.py` 的 58 项、原 reference suite 的 29 项全部通过，0 fail、0 skip。最终日志 SHA256 为 `69a75de49693da2898452695951e1dfec33630d967bb8785b0df75ca63be3179`。
+
+这项结果有明确范围：工作区实际恢复 6,142 个文件、358,949,205 bytes；索引有 42,217 个文件，原 checker 会扫描实际存在的输入。因此这是确切提交的稀疏输入验证，不能替代官方完整 checkout 的 repository-truth CI。该次 checker 计数为 26 个 package、1,642 个 Rust 文件、6,196 个本地链接、27 条 normal dependency edge；此前的 1,767 是 native inventory 的条目数。`runtime_implemented` 和 `activation` 仍为 false。
+
+前五次因缺少原文件而 exit 2 的日志、最初发布前缺少 M00 规格的拒绝、每批原文件恢复及全部字节身份均保留。没有改 checker、断言、预期值或使用占位文件；所有 40 个已发布变更文件与原 payload 一致，其余已恢复输入与原 parent 字节一致，工作区 clean。本次没有重跑 native 或压力实验，不能消除 2.10 的依赖拒绝或第 8 节的确认失败。主代理逐项复核了归档的 123 个成员、八个分片及 87 条不同的原测试通过行，见 [canonical 验证工件及恢复方法](followup-ci/canonical-1380/README.md)。
+
+### 2.12 后续完整 CI 对局部通过的限制
+
+19:33 UTC 的追加只读检查取得六份新完成的原 job 全日志，按实际 checkout、head、完整 tree 记录在 [原始日志及逐份身份](followup-ci/native-ci-1933/README.md)。它们没有重跑，也不覆盖前面的单项通过：
+
+| 原 job | 新取得的实际结果 |
+| --- | --- |
+| Chain head `141455275430`、prospective merge `141455275607` | 完整工作区的原 repository checker 均 PASS，8,758 个本地链接、1,642 个 Rust 文件，`runtime_implemented=false`、`activation=false`。之后原 `NativeControlErasure.test_only_observer_plumbing_is_added_to_native_control` 在 `test_legacy_activation_tail_diagnostic.py:86` 拒绝 `store.rs`，该 suite 为 9 项、1 fail，整个 repository-truth job 失败。merge `100615850b5d2cb4fc8ac2f33378b96f3369103f` 的 tree 与 exact1380 同为 `ee246e35…`，已单独读取 Git 对象确认。 |
+| Hepta #7430 Intel `141437984812` | `hepta-memory` 的 `product_v2_reports_peer_truncation_before_aggregation` 失败，274 pass、1 fail、7 既有 ignore。另有原 core 重试的 FLAKY/timeout 记录，全部保留。 |
+| Hepta #7433 Intel `141444133473` | `hepta-memory` 的 `terminal_bound_lease_transitions_audit_compact_journal_atomically` 失败，273 pass、1 fail、7 既有 ignore。固定编码实验的数据结果不因此变成全仓库资格。 |
+| Hepta #7443 ARM `141454965974` | `cognitive_product_e2e` 的五 agent store-failure 用例在 `thread/start` 写 Unix WebSocket 时返回 `No buffer space available (os error 55)`；8 pass、1 fail、4 既有 ignore。Windows 四 shard 成功不证明此项关闭。 |
+| Hepta #7446 Intel `141459034615` | 原 registry 依赖加载经 BuildBuddy 失败，日志明确 `Unable to resolve host remote.buildbuddy.io`；只完成 556/1061 个顶层 target，后续 BEP 上传也报同一 DNS 错误，exit 38。没有完整 native test 通过证据，不能把该 job 计为候选成功。 |
+
+新增的 Chain 校验失败正在只读核对原历史基线与本次生产缓存改动的关系；当前未删除原断言、改为恒真或扩宽容许差异。第 2.11 节 canonical 87 项通过与这里的失败属于不同检查入口，必须同时保留。受限审计范围未另开代理绕过，相关失败继续列为开放项。追加状态快照明确记录 Chain 只取第一页 100/151 个 check，因此不据此给出全仓库完成计数。
 
 ## 3. 主干真实闭环到哪里
 
@@ -165,6 +239,8 @@ HIA 本身不会产生正确的学习目标、表征对齐、独立效用证据�
 | 权限与撤回 | 来源用途授权、过期/撤回检查与版本化 lineage | 旧授权继续产生可采用的新工件 |
 
 HIA 可以为固定特征的统计量累积、rank-one 编辑、RLS 或稀疏消息操作提供明确算子，并让验证器复核这些运算。它不能只凭类型正确就宣告结果有用。对开放域生成模型，闭式读出只是一个子问题；仍需解释目标值如何得到、编辑如何影响未编辑任务、验证和搜索花了多少成本。
+
+一次受限的只读 HIA manifest 查询返回 MCP request timed out；没有得到足以补充上述合同的运行时内容，也没有执行 native HIA、生成或采用代码、运行宿主操作。超时既不证明语言没有这些能力，也不能算作它们已通过验证。[原始只读结果](followup-ci/read-limitations-20261129.json)与 branch-protection 403 分别保留。
 
 ## 7. 最新权重编辑能否替代 BP
 
@@ -300,7 +376,17 @@ RLS 与 batch ridge 权重误差约 5.76e−15，系统条件数约 29.68，最�
 
 另一个 retained-pressure job 失败于历史 artifact 不可取回，尚未进入压力执行。这与上述真实压力下的 deadline 失败分别保留。
 
+第 2.6 节候选 `1380c06d` 的新官方 ARM64 job 141455275484 也实际未达到原压力目标。source-before/after 均为同一完整 tree；原 release 构建和格式检查成功，五个指定 native 测试均执行且 exit 0，但原业务验证器仍给出 `CONFIRMATION_TARGET`。无压力确认延时为 1.884389148 秒；压力阶段 16 workers、四秒期限与 0.25 CPU/2GiB/无 swap 的父限制保持，7 次提交返回成功，6 个历史响应成功，独立客户端接受前 5 页，第 6 页返回 `PUBLIC_REQUEST_DEADLINE`，最终确认 0 笔。失败的未确认延时下界为 3.994356819 秒。不能把五个 native exit 0 换成业务成功。
+
+新报告还区分两种重叠定义：原 `overlap_demonstrated=false` 是依赖返回确认时点的旧字段；另一个明确按业务开始至原窗口末尾计算的只读 observation 记录了 487 次已知调用区间重叠，并保留 `confirmation_credit_granted=false`。它支持该窗口内确有压力调用，不额外证明接收端派发、完整攻击工作或确认成功。
+
+[逐页原始成本读回](followup-ci/chain1037-ci/PAGE_COST_READBACK.json)显示：基线第二页 caller CPU 37.754ms，其中 W1 31.406ms、W1 内 1,099 次 Host checkpoint 的 CPU 29.481ms，而 root commitment 仅 0.094ms。压力第二页 caller CPU 38.137ms、W1 32.076ms，但整页墙钟已达 404.065ms。各区间相互嵌套，不能相加。这些数字说明只优化这条 root-commitment 子步骤不足以证明全流程资格；它们不是跨运行的配对加速实验，也没有测出纯调度原因。
+
+同 head 的 x64 W1 fresh-service job 141455276115 同时保留原业务与 fresh-challenge 两条实际运行：前者 native exit 0、业务门失败；后者 exit 101、`FRESH_NATIVE_TEST_FAILED`。报告中的固定四秒期限、16 workers、两个二进制前后 SHA 相同和非生产授权标记均保留。不能用另一架构的 consistency job 成功替代这两个实际 service/confirmation 失败。
+
 本次还实际比较了在同一 SQLite owner fence 内避免重复解析候选参数的优化。保留原 37 项及新增 2 组语义测试，共 39 项通过。预先固定的 21 组前后对照、每组 64 次读出、同历史输入得到：读出循环中位数 186.302→183.412ms（下降约 1.55%）；完整冷进程 CPU 中位数 292.050→297.059ms、墙钟 292.582→297.392ms，未改善。因此保留为负面/有限收益实验，不作为生产性能修复发布，也不将其称作训练加速或压力门关闭。
+
+实际执行身份也必须单独验证。本次 RMCP 构建前置出现同一路径的预检与测试后 SHA 不同；代理组件又出现候选 manifest 正确但实际运行旧二进制的情况。这说明“命令标签/源摘要正确”不足以证明实际执行或加载了哪份代码与参数。合理的订单记录至少要把源与构建结果的绑定、实际 spawn/load 工件身份、当前授权、输入、独立输出检查和最终采用关联起来；这些字段仍只解决身份与执行中的部分问题，不自动提供可信宿主、抗串谋效用或共识安全。原错误执行及其成本也不能从训练订单历史中删去。
 
 ## 9. 关闭原目标需要的证据
 
