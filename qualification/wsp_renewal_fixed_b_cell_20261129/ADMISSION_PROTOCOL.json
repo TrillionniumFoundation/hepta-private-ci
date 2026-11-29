@@ -1,0 +1,35 @@
+{
+  "schema": "hepta-fixed-b-cell-two-job-admission-v1",
+  "status": "DRAFT_ADMISSION_CONTROLS_ONLY_NO_REAL_MODEL_RUN",
+  "source_sha256": {
+    "cell_admission.py": "0337f8be4756817bacb5e0bada868697559fba06aec5996f0cd87987bf4809b0",
+    "test_cell_admission.py": "ecfb261955ded5b359c58aec73983cba3e64f50b4223a3bbb68de741f60d8658"
+  },
+  "validation_protocol_sha256": "017111eb8da98bddc756ba710d42c12c05c85d1bcb1390dad4c2583df15d0cfa",
+  "parent_order": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "max_declared_jobs": 2,
+  "per_job_cpu_seconds": 480,
+  "per_job_wall_seconds": 540,
+  "original_profile_wall_seconds": 600,
+  "parent_scientific_cpu_seconds": 120,
+  "parent_hard_cpu_seconds": 125,
+  "parent_wall_seconds": 135,
+  "before_parent_reserve_cpu_seconds": 130,
+  "before_parent_reserve_wall_seconds": 150,
+  "cost": "Whole job origin precedes download/extraction/source and environment qualification. Self plus actually waited child CPU included. The parent120CPU scientific gate remains unchanged; hard125 cleanup envelope and any late rejected work are reported, never silently admitted.",
+  "all_parent_barrier": "All5 fixed parents,160 full-six-score SHA passes and160 exact fixed-B Bellman policy reconstructions precede every job's first optimizer.",
+  "continuation": "Only job1 normal completion with qualified preflight permits job2. Exact original receipt and ledger hashes must match study identity. Only a suffix explicitly NOT_RUN/BUDGET_BEFORE_START/attempt_started=false is eligible. Any already started, failed, UNKNOWN or unreaped parent is never rerun.",
+  "profile_failure": "Preflight/transport/profile failure or unknown whole-job completion cannot cause a second job. There is no third job or ad hoc retry.",
+  "ownership": "The executor coordinator must retain one unique launch identity per declared job. These pure predicates are research orchestration checks, not a distributed service preventing a hostile caller from launching duplicate jobs.",
+  "fork_contract": "A scientific parent may fork and wait4 its owned numerical child but must retain the formal runner's process group. No new session or process-group escape.",
+  "files": "Every file and declared artifact obeys33554432 bytes; complete private results ZIP plus a small summary, no dense A output and no splitting to evade the limit.",
+  "synthetic_controls": 6,
+  "actual_cloud_jobs": 0,
+  "actual_parent_solver_attempts": 0
+}
