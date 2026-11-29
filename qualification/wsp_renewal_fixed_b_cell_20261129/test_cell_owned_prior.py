@@ -5,7 +5,7 @@ import io
 import json
 import unittest
 import zipfile
-from cell_owned_prior import ARTIFACTS,FIELDS,bind_owned
+from cell_owned_prior import ARTIFACTS,FIELDS,bind_owned,expected_launch
 
 
 def pin(raw):return dict(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
@@ -28,7 +28,8 @@ def fixture():
     final=dict(schema="hepta-fixed-b-owned-final-v1",launch_sha256=pin(raw)["sha256"],
         request_sha256=expected["request_sha256"],job_index=1,terminal="SUCCEEDED",
         child_exit_code=0,child_signal=None,child_reaped=True,cleanup_certain=True,
-        process_group_terminated=True,scientific_cpu_seconds=1.,scientific_wall_seconds=2.,
+        process_group_terminated=True,scientific_cost_complete=True,
+        scientific_cpu_seconds=1.,scientific_wall_seconds=2.,
         scientific_artifacts={name:pin(value) for name,value in zip(ARTIFACTS,
             (zipped,summary,previous["receipt_bytes"],previous["ledger_bytes"]))})
     return raw,final,zipped,summary,expected,previous
@@ -45,10 +46,19 @@ class OwnedPriorTests(unittest.TestCase):
     def test_real_byte_bindings_and_external_costs_are_required(self):
         case=fixture()
         self.assertEqual(check(case)["kind"],"rog_owned_cpu")
-        for key,value in (("child_exit_code",True),("cleanup_certain",False),
+        for key,value in (("child_exit_code",True),("cleanup_certain",False),("scientific_cost_complete",False),
                 ("scientific_cpu_seconds",480.01),("scientific_wall_seconds",541.)):
             bad=copy.deepcopy(case);bad[1][key]=value
             with self.assertRaises(ValueError):check(bad)
+
+    def test_scientific_entry_identity_is_distinct_from_driver_identity(self):
+        protocol=dict(local_sources={"_entry":dict(sha256="8"*64)},execution_profile=dict(
+            profile_sha256="a"*64,launcher_source_sha256="b"*64,
+            entry_source_sha256="d"*64,limits={}))
+        expected=expected_launch(protocol,"f"*64,dict(boot_id_sha256="c"*64),"e"*64)
+        self.assertEqual(expected["entry_source_sha256"],"d"*64)
+        self.assertNotEqual(expected["entry_source_sha256"],protocol["local_sources"]["_entry"]["sha256"])
+        self.assertEqual(expected["study_protocol_sha256"],"f"*64)
 
     def test_metadata_cannot_replace_the_collected_zip_bytes(self):
         bad=list(fixture());bad[2]=bad[2]+b"changed"

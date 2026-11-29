@@ -18,7 +18,8 @@ class ProfileTests(unittest.TestCase):
             root=Path(root);boot=root/"boot";boot.write_text("synthetic-boot\n")
             profile=dict(schema="hepta-fixed-b-owned-profile-v1",kind="rog_owned_cpu",
                 probe_source_sha256="a"*64,launcher_source_sha256="b"*64,
-                observed_capability_sha256="c"*64,limits=p.LIMITS,boot_id="synthetic-boot",
+                observed_capability_sha256="c"*64,entry_source_sha256="d"*64,
+                limits=p.LIMITS,boot_id="synthetic-boot",
                 capabilities={k:True for k in ("fork","pidfd_open","pidfd_send_signal","sigchld_default")},
                 numeric_capsule=dict(binary="synthetic",mode=0))
             raw=json.dumps(profile).encode();path=root/"PROFILE.json";path.write_bytes(raw)

@@ -10,6 +10,14 @@ FIELDS = ("request_sha256","study_protocol_sha256","profile_sha256",
 ARTIFACTS = ("RESULTS.zip","SUMMARY.json","JOB_RECEIPT.json","ATTEMPT_LEDGER.json")
 
 
+def expected_launch(protocol, protocol_sha256, bound_profile, request_sha256):
+    profile=protocol["execution_profile"]
+    return dict(request_sha256=request_sha256,study_protocol_sha256=protocol_sha256,
+        profile_sha256=profile["profile_sha256"],launcher_source_sha256=profile["launcher_source_sha256"],
+        entry_source_sha256=profile["entry_source_sha256"],
+        boot_id_sha256=bound_profile["boot_id_sha256"],limits=profile["limits"])
+
+
 def bind_owned(launch_raw, launch_sha, final_raw, final_sha, archive_raw, summary_raw,
                expected, previous):
     if len(launch_raw)>65536 or len(final_raw)>65536 or len(summary_raw)>65536:
@@ -31,7 +39,8 @@ def bind_owned(launch_raw, launch_sha, final_raw, final_sha, archive_raw, summar
     if (final.get("terminal")!="SUCCEEDED" or type(final.get("child_exit_code")) is not int
             or final["child_exit_code"]!=0 or final.get("child_signal") is not None
             or final.get("child_reaped") is not True or final.get("cleanup_certain") is not True
-            or final.get("process_group_terminated") is not True):
+            or final.get("process_group_terminated") is not True
+            or final.get("scientific_cost_complete") is not True):
         raise ValueError("original owned terminal is not confirmed successful and reaped")
     for name,cap in (("scientific_cpu_seconds",480),("scientific_wall_seconds",540)):
         value=final.get(name)

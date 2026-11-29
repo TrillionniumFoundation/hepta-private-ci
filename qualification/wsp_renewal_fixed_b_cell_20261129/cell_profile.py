@@ -17,7 +17,7 @@ def verify(expected, path, actual_capsule, same_runtime):
     if not isinstance(expected,dict) or expected.get("kind")!="rog_owned_cpu":
         raise ValueError("complete fixed owned-CPU execution profile required")
     for name in ("profile_sha256","probe_source_sha256","launcher_source_sha256",
-                 "observed_capability_sha256"):
+                 "observed_capability_sha256","entry_source_sha256"):
         if not is_sha(expected.get(name)):
             raise ValueError("execution profile source/receipt identity incomplete")
     size=expected.get("profile_bytes")
@@ -29,7 +29,7 @@ def verify(expected, path, actual_capsule, same_runtime):
     profile=json.loads(raw)
     if profile.get("schema")!="hepta-fixed-b-owned-profile-v1" or profile.get("kind")!="rog_owned_cpu":
         raise ValueError("this study uses the fixed local owned profile, not a cloud status")
-    for key in ("probe_source_sha256","launcher_source_sha256","observed_capability_sha256"):
+    for key in ("probe_source_sha256","launcher_source_sha256","observed_capability_sha256","entry_source_sha256"):
         if profile.get(key)!=expected[key]:
             raise ValueError("observed profile source changed")
     if (profile.get("limits")!=LIMITS or expected.get("limits")!=LIMITS
@@ -46,6 +46,7 @@ def verify(expected, path, actual_capsule, same_runtime):
         observed_capability_sha256=expected["observed_capability_sha256"],
         probe_source_sha256=expected["probe_source_sha256"],
         launcher_source_sha256=expected["launcher_source_sha256"],
+        entry_source_sha256=expected["entry_source_sha256"],
         boot_id_sha256=hashlib.sha256(profile["boot_id"].encode()).hexdigest(),
         scope="Exact local consistency only. The sole owner authenticates original host/terminal observations; this is not a Colab receipt.")
 

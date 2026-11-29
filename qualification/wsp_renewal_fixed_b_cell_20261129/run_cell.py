@@ -121,6 +121,16 @@ def main(config, origin, protocol_sha256):
         sources["execution_profile"] = modules["cell_profile"].verify(protocol["execution_profile"],
             Path(config["profile_receipt"]),capsule,authority.same_runtime)
         budget()
+        staging_pin=config["staging_receipt"]
+        staging_raw=authority.read_pin(staging_pin["path"],staging_pin["sha256"],staging_pin["bytes"])
+        staging=admission.checked_json(staging_raw,staging_pin["sha256"])
+        if (staging["origin"]!=origin or staging["work"]["object_reads"]!=6
+                or staging["work"]["member_writes"]!=178):
+            raise ValueError("original same-process complete staging receipt differs")
+        with (output/"STAGING_RECEIPT.json").open("xb") as stream:
+            stream.write(staging_raw);stream.flush();os.fsync(stream.fileno())
+        io.sync(output/"STAGING_RECEIPT.json")
+        sources["staging_receipt"]={k:staging_pin[k] for k in ("bytes","sha256")}
         sources["transport_objects"] = authority.verify_input_objects(
             Path(config["objects"]), protocol["transport"])
         manifest = json.loads(raw_pin(ROOT/"INPUT_MEMBERS.json",protocol["input_members_sha256"]))
@@ -149,12 +159,8 @@ def main(config, origin, protocol_sha256):
             previous = dict(receipt_bytes=read_prior("receipt"),
                 receipt_sha256=prior["receipt"]["sha256"],ledger_bytes=read_prior("ledger"),
                 ledger_sha256=prior["ledger"]["sha256"])
-            profile=protocol["execution_profile"]
-            expected=dict(request_sha256=prior["original_request_sha256"],
-                study_protocol_sha256=protocol_sha256,profile_sha256=profile["profile_sha256"],
-                launcher_source_sha256=profile["launcher_source_sha256"],
-                entry_source_sha256=protocol["local_sources"]["_entry"]["sha256"],
-                boot_id_sha256=sources["execution_profile"]["boot_id_sha256"],limits=profile["limits"])
+            expected=modules["cell_owned_prior"].expected_launch(protocol,protocol_sha256,
+                sources["execution_profile"],prior["original_request_sha256"])
             prior_binding = modules["cell_owned_prior"].bind_owned(read_prior("launch"),
                 prior["launch"]["sha256"],read_prior("status"),prior["status"]["sha256"],
                 read_prior("archive"),read_prior("summary"),expected,previous)

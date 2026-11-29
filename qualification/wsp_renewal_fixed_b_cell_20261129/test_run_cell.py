@@ -43,7 +43,7 @@ def exercise(root, last_preflight_failure=False, unknown_child=False):
         return dict(state="UNKNOWN" if unknown_child else "FAILED",attempt_started=True,
             child_reaped=not unknown_child,cleanup_certain=not unknown_child,
             scientific_result_qualified=False)
-    modules=dict(cell_admission=cell_admission,cell_io=NS(),
+    modules=dict(cell_admission=cell_admission,cell_io=NS(sync=lambda path:None),
         cell_profile=NS(verify=lambda *args:{},work_observation=cell_profile.work_observation),
         data_contract=NS(read=lambda path:json.loads(Path(path).read_bytes())),
         cell_data=NS(preflight_parent=preflight),study_io=NS(),exact_dag_certificate=NS(),
@@ -54,6 +54,11 @@ def exercise(root, last_preflight_failure=False, unknown_child=False):
         numeric_profile=lambda *args:({"synthetic":True},lambda:None),
         verify_input_objects=lambda *args:[],inside=lambda base,rel:Path(base)/rel,
         read_pin=lambda path,sha,size=None:driver.raw_pin(path,sha),same_runtime=lambda a,b:a==b)
+    origin=dict(monotonic=time.monotonic(),pid=1,cpu_before_download=0)
+    staging=json.dumps(dict(origin=origin,work=dict(object_reads=6,member_writes=178))).encode()
+    (root/"STAGING.fixture.json").write_bytes(staging)
+    staging_pin=dict(path=str(root/"STAGING.fixture.json"),bytes=len(staging),
+        sha256=hashlib.sha256(staging).hexdigest())
     with ExitStack() as stack:
         stack.enter_context(patch.dict(sys.modules));sys.modules.pop("cell_authority",None)
         stack.enter_context(patch.object(sys,"path",sys.path.copy()))
@@ -64,7 +69,7 @@ def exercise(root, last_preflight_failure=False, unknown_child=False):
             (32<<20,32<<20) if key==resource.RLIMIT_FSIZE else (-1,-1)))
         stack.enter_context(patch.object(driver.resource,"setrlimit"))
         result=driver.main(dict(output=str(root/"output"),data=str(data),objects=str(root),
-            pinned=str(root),profile_receipt=str(root/"synthetic-profile"),job_index=1),dict(monotonic=time.monotonic(),pid=1,cpu_before_download=0),
+            pinned=str(root),profile_receipt=str(root/"synthetic-profile"),staging_receipt=staging_pin,job_index=1),origin,
             hashlib.sha256(encoded).hexdigest())
     return result,events,json.loads((root/"output"/"JOB_RECEIPT.json").read_bytes())
 

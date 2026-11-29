@@ -17,7 +17,7 @@
     "cell_authority":{"path":"cell_authority.py","sha256":"27509b58b06d02440f47805c901ba9efb49e7e4c48ce64534124c50a20f3d5d4"},
     "cell_prior":{"path":"cell_prior.py","sha256":"fc63aadeddd2264e37afd5f2dc8a68659862b35efef45b98b6ef693d26f4b969"},
     "cell_archive":{"path":"cell_archive.py","sha256":"6f1b4e80ec84c3617a9982e45fd3039aeef616be2f75b39ef17764b8778cf4e5"},
-    "_entry":{"path":"run_cell.py","sha256":"7f9fc14b1c9185fd56a053b3a2cd89d1b704e219d95e5fb8c46fa463d2c449cb"},
+    "_entry":{"path":"run_cell.py","sha256":"f82bb6a56fe0a597ea62297ed9e704923e65210913dc249e5c517c023bff87c3"},
     "_input_members":{"path":"INPUT_MEMBERS.json","sha256":"c1914a77a8aa8312ee65ef8249c70b941c490cc7e2547e0e013678d0455818c5"},
     "_CORE_PROTOCOL":{"path":"CORE_PROTOCOL.json","sha256":"2ed19162007127c41b2a8cbcd2b8e36d433c9e6a0f48a6b35e970b0cafabb712"},
     "_DATA_PROTOCOL":{"path":"DATA_PROTOCOL.json","sha256":"c06f4caf7795b9afe9e3d9ba77a6d9e3b285be2185ca8fb623c57eb4b3d7628c"},
@@ -27,8 +27,8 @@
     "_EXECUTION_PROTOCOL":{"path":"EXECUTION_PROTOCOL.json","sha256":"9d3041a1706b7b0944fb20d793b1efd7a195248d8fce337de563c57b84873dba"},
     "_AUTHORITY_PROTOCOL":{"path":"AUTHORITY_PROTOCOL.json","sha256":"83c541cfae14ff245e8c071325590c1779d23cf77a9ddd1a76508fc4aa378f8b"},
     "_ARTIFACT_PROTOCOL":{"path":"ARTIFACT_PROTOCOL.json","sha256":"ef10dd00f057435d8ee8f4a3dbc8aeed82cdec6244a73188c1f8581d0b30c52a"},
-    "cell_profile":{"path":"cell_profile.py","sha256":"b472053a521cce54ba0833d7e91196cd5d96fb775401b58fc959c6348a276ebf"},
-    "cell_owned_prior":{"path":"cell_owned_prior.py","sha256":"f6b48d5a881fe4c05abf85d0193cdfeb184a5e277e6b8170fb8f24fcc04db615"}
+    "cell_profile":{"path":"cell_profile.py","sha256":"36c09b10fab2c4fcdd29888ad943ab19ac27786ff105c284566e786c11c5d394"},
+    "cell_owned_prior":{"path":"cell_owned_prior.py","sha256":"5ad90a1b437e724a6c5215e0fc3061dc5464e815e1998e5af8079abc0ead3c4b"}
   },
   "original_sources":{
     "study_io":{"path":"study_io.py","sha256":"eaa27770f550a2e967563c8159289fb6daebd7053a7301230145c3309c66df56"},
@@ -43,7 +43,7 @@
     "safe_q":{"path":"wsp_renewal_safe_q_20261129/safe_q.py","sha256":"579f60dcc879fcbf9ca4e80ed825fd70a575677e09928413835ed98b912b6ab0"},
     "fresh_io":{"path":"wsp_renewal_confirmation_20261129/fresh_io.py","sha256":"96520388e7712c8a8e52626e4493147f24f0f6e3f0bbc8c930728ba56151c759"}
   },
-  "test_source_sha256":"63543fee41fc27b94209b282a97f42e4bd656a9627656a90b1436126b4381a18",
+  "test_source_sha256":"71ecf97b0c9d43d3998c517c46dfbc0bf1cff923aafa203008d681f147e4a46b",
   "input_members_sha256":"c1914a77a8aa8312ee65ef8249c70b941c490cc7e2547e0e013678d0455818c5",
   "target_archive_sha256":{"11":"82fa426a60307656007b8064a9c652aa9a42b1c1602ddeb3c0974f711493d49a","23":"067888d536f3497c015f9de7a3ab474ebe8df66e3c29ce1a7a369c8382cee7d7","37":"8440bdfdde84870f6dea1910bc4353be670ecbfa16f6f9776b0718c0f9d971cc","53":"4f3bf5cf08e783e912119591465d5fe191cc5110c43f3d888bc2f2e0b0e8eea6","71":"d2d615a1eb57a105c6f9750d612f641c6c22ea8951fa631662355f1ebfad47f6"},
   "mxcsr_sha256":"1d1a3b0b1f702e2959483055e4a91ec4c52a401a2a59ceebb00a9d5afce364ec",
@@ -65,12 +65,14 @@
   "prior_evidence":"The sole fresh160 trial was negative and remains unchanged. This is a new oldGEN reachability study; no future schedules are sampled.",
   "closing":"SUMMARY is a snapshot. Same-process post-summary-fsync gate and original owned terminal SUCCEEDED with actual waited scientific CPU<=480 and conservative fork-to-exit wall<=540 are both required. Owner orchestration/cleanup/sealing costs stay separately reported. No unverified archive module is imported when source qualification fails.",
   "pre_execution_failure":{"run":46300734611,"job":141464789003,"scope":"Three synthetic integration controls failed before entering main because the import mock intercepted unittest string-target patch resolution. Patch direct module objects; executable driver is unchanged; actual model calls0."},
-  "controls":{"previous_pure_and_owned_process":62,"new_profile_and_binding_controls":7,"new_failed_source_import_control":1,"actual_model_calls":0,"actual_scientific_jobs":0},
-  "profile_control_sha256":"11663d05963b4be013fa4a0f856b003aff77f3ef4b5774d67fb5c26337c811af",
-  "owned_prior_control_sha256":"8de347ebd04f03e6048f8a1166353d3328d82ffa61aeb4d93316ed973e6e18fc",
+  "controls":{"previous_pure_and_owned_process":62,"new_profile_and_binding_controls":8,"new_failed_source_import_control":1,"actual_model_calls":0,"actual_scientific_jobs":0},
+  "profile_control_sha256":"cf45afd1e6f22792c21ac6a865a4e6bed373e7874d4a3340c633fc6303b11a0a",
+  "owned_prior_control_sha256":"0c882fa9ac403faf45cc52a900fdc3dee76250e643ee4ac4b8c6a7d04e195257",
   "selected_platform":"rog_owned_cpu",
   "execution_profile":null,
   "historical_colab_source":{"repository":"TrillionniumFoundation/hepta-runtime","commit":"d3d75c30719db966b004756f610007a7c723729e","files":{"tools/cloud-compute/colab/hepta_colab.py":"df65c50a3e34100c4b24225c2687c656a953ff2752da5a1cf4de3508e93d2a2e","tools/cloud-compute/colab/remote_runner.py":"74be4f734c2e10d03ed76a9f5b35985b680bcbcc4e33a5dc7b78c83d75bb6d1e"}},
   "work_reporting":"Expected hidden forwards0 is a source/design expectation. Recorded source WORK counters, missing source records and incomplete phases are separately reported, including unexpected nonzero observed counts; interrupted work is never silently replaced by zero.",
-  "readonly_capability_observation":{"sha256":"2aa89b0589b099a47337492ae9545b3e7b85d40f827c000ce9fc9c995d24ce95","bytes":3013,"cpu_seconds":0.080797,"model_forwards":0,"forks":0,"source_probe_protocol_sha256":"404c9fd27e5543c72faafb97ab59595d26b7eb94c51b2a37e2fe2fea306aa772"}
+  "readonly_capability_observation":{"sha256":"2aa89b0589b099a47337492ae9545b3e7b85d40f827c000ce9fc9c995d24ce95","bytes":3013,"cpu_seconds":0.080797,"model_forwards":0,"forks":0,"source_probe_protocol_sha256":"404c9fd27e5543c72faafb97ab59595d26b7eb94c51b2a37e2fe2fea306aa772"},
+  "pre_execution_interface_amendment":{"reviewed_prior_head":"f30ee680010fcfb9d85b1594a7da84ef10a60eb0","changes":["Bind scientific_entry.py via execution_profile.entry_source_sha256; driver remains independently source-pinned","Require complete externally waited scientific cost for any owned continuation","Archive the exact original same-process STAGING_RECEIPT bytes inside RESULTS.zip"],"actual_scientific_jobs":0},
+  "owned_source_reference":{"repository":"TrillionniumFoundation/hepta-private-ci","commit":"384833879104364e17a861cc7b98a9690554572c","path":"qualification/wsp_renewal_owned_cpu_20261129","source_sha256":{"owned_launcher.py":"bb48757b34676e2526251d65e0019f59746fae60cee0b6b32ac9ecb6a4e144b3","scientific_entry.py":"0a72f1670dd8a8eeb05864ff01556d85505273e54fbc1dd89ef66af269559edb","profile_probe.py":"dae128f96f7a17eccafaf92439f584132035492aa51b95b473703e38c7e7e621","owned_process.py":"8757bcae47d800b077085b07a9d053e4231071c062ca97b44ef2c2e3c1206d9a"},"status":"Pending final source/capability seal; no scientific run"}
 }
