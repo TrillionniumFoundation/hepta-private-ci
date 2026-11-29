@@ -11,6 +11,7 @@
 use std::error::Error as StdError;
 use std::fmt;
 
+use codex_hepta_learning_ledger::CausalV2Error;
 use codex_hepta_learning_ledger::DatasetReceiptError;
 use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
 use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
@@ -105,6 +106,8 @@ impl PreparedSelfEvolutionSelectionV1 {
 #[derive(Clone, Debug)]
 pub struct VerifiedSelfEvolutionSelectionV1 {
     receipt: SelfEvolutionSelectionReceiptV1,
+    generator: VerifiedLearningEvidenceV1,
+    observer: VerifiedLearningEvidenceV1,
     selector: VerifiedLearningEvidenceV1,
     selector_evidence_digest: Digest32,
     selection_digest: Digest32,
@@ -337,6 +340,8 @@ pub fn admit_self_evolution_selection_v1(
     digest_bytes.extend_from_slice(&selector_evidence.signature);
     Ok(VerifiedSelfEvolutionSelectionV1 {
         receipt: prepared.receipt,
+        generator: prepared.generator,
+        observer: prepared.observer,
         selector,
         selector_evidence_digest,
         selection_digest: Digest32::of_bytes(&digest_bytes),
@@ -376,6 +381,31 @@ pub fn admit_self_evolution_rollback_v1(
         now,
     )?;
     verify_verified_role_separation(&selection.selector, &evaluator, now)?;
+    // Historical source identities remain an exclusion set, not current
+    // authorizations. Their expired evidence must not prevent an independent
+    // fresh evaluator from restoring a predecessor. The unchanged trust
+    // digest above fixes their authenticated identity/controller bindings.
+    for source in [&selection.generator, &selection.observer] {
+        if source.trust_digest() != evaluator.trust_digest()
+            || source.objective_digest() != evaluator.objective_digest()
+        {
+            return Err(SignedEvidenceError::ContextMismatch.into());
+        }
+        let previous = source.principal();
+        let current = evaluator.principal();
+        if previous.principal_id == current.principal_id
+            || previous.credential_chain_digest == current.credential_chain_digest
+            || previous.signing_key_digest == current.signing_key_digest
+        {
+            return Err(SignedEvidenceError::Principal(CausalV2Error::RoleCollision(
+                "historical rollback source",
+            ))
+            .into());
+        }
+        if source.controller_id() == evaluator.controller_id() {
+            return Err(SignedEvidenceError::ControllerCollision.into());
+        }
+    }
     let rollback_generation = selection
         .receipt
         .candidate_generation
@@ -496,22 +526,26 @@ impl From<SignedEvidenceError> for SelfEvolutionSelectionError {
 }
 
 #[cfg(test)]
+#[path = "self_evolution_rollback_tests.rs"]
+mod rollback_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
-    fn id(value: &str) -> StableId {
+    pub(super) fn id(value: &str) -> StableId {
         StableId::new(value).unwrap_or_else(|error| panic!("id: {error:?}"))
     }
 
-    fn digest(value: &str) -> Digest32 {
+    pub(super) fn digest(value: &str) -> Digest32 {
         Digest32::of_bytes(value.as_bytes())
     }
 
-    fn generation(value: u64) -> Generation {
+    pub(super) fn generation(value: u64) -> Generation {
         Generation::new(value).unwrap_or_else(|error| panic!("generation: {error:?}"))
     }
 
-    fn receipt() -> SelfEvolutionSelectionReceiptV1 {
+    pub(super) fn receipt() -> SelfEvolutionSelectionReceiptV1 {
         SelfEvolutionSelectionReceiptV1 {
             selection_id: id("selection"),
             objective_digest: digest("objective"),
@@ -547,7 +581,7 @@ mod tests {
         assert_ne!(first, second);
     }
 
-    fn principal(
+    pub(super) fn principal(
         name: &str,
         scope: Digest32,
         key: &ed25519_dalek::SigningKey,
@@ -563,7 +597,7 @@ mod tests {
         }
     }
 
-    fn signed(
+    pub(super) fn signed(
         verifier: &LearningEvidenceVerifierV1,
         key: &ed25519_dalek::SigningKey,
         name: &str,
