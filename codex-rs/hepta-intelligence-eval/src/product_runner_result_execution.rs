@@ -53,7 +53,11 @@ pub(super) fn compute<A: HoldoutAnchorAuthorityV1>(
 ) -> Result<RetainedProductTemporalEvaluationV2, ProductInputRetentionErrorV1> {
     // A pre-existing complete result must match the actual original ACK, not
     // merely have a locally valid seal or the same execution digest.
-    verified_stored_result(product, candidate, baseline, retained, consumed.receipt())?;
+    if let Some(previous) =
+        verified_stored_result(product, candidate, baseline, retained, consumed.receipt())?
+    {
+        previous.validate_current_numeric_profile()?;
+    }
     let bytes = retained
         .journal
         .input_bytes()

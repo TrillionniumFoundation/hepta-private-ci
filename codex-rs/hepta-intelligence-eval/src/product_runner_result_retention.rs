@@ -25,8 +25,6 @@ pub use types::RetainedProductEvaluationV2;
 pub use types::RetainedProductTemporalEvaluationV2;
 
 const JOB_DOMAIN: &[u8] = b"hepta.intelligence-eval.retained-evaluation-job.v2\0";
-const COMPUTE_PROFILE: &[u8] =
-    b"input-codec-v1;temporal-q32-v1;product-execution-v1;result-codec-v1;result-journal-v2";
 
 impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
     /// Preflight both retained envelopes before consumption. The host owns
@@ -86,7 +84,47 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         baseline: &TemporalEvaluationPlan,
         policy: ProductEvaluationRetentionPolicyV2,
     ) -> Result<RetainedProductEvaluationV2<A>, ProductInputRetentionErrorV1> {
-        let job = self.retained_result_job(product, candidate, baseline, policy)?;
+        self.recover_result_with_profile(
+            storage,
+            product,
+            candidate,
+            baseline,
+            policy,
+            TemporalNumericProfile::SnipsQ64V2,
+        )
+    }
+
+    /// Recover the exact pre-fix numeric job for historical access only.
+    /// Start/recompute reject this handle before release or computation.
+    pub fn recover_legacy_retained_evaluation_v2_readonly<A: HoldoutAnchorAuthorityV1>(
+        &self,
+        storage: ProductInputRetentionStorageV1<A>,
+        product: &ProductFrozenEvaluationPlanV1,
+        candidate: &TemporalEvaluationPlan,
+        baseline: &TemporalEvaluationPlan,
+        policy: ProductEvaluationRetentionPolicyV2,
+    ) -> Result<RetainedProductEvaluationV2<A>, ProductInputRetentionErrorV1> {
+        self.recover_result_with_profile(
+            storage,
+            product,
+            candidate,
+            baseline,
+            policy,
+            TemporalNumericProfile::LegacySnipsV1,
+        )
+    }
+
+    fn recover_result_with_profile<A: HoldoutAnchorAuthorityV1>(
+        &self,
+        storage: ProductInputRetentionStorageV1<A>,
+        product: &ProductFrozenEvaluationPlanV1,
+        candidate: &TemporalEvaluationPlan,
+        baseline: &TemporalEvaluationPlan,
+        policy: ProductEvaluationRetentionPolicyV2,
+        profile: TemporalNumericProfile,
+    ) -> Result<RetainedProductEvaluationV2<A>, ProductInputRetentionErrorV1> {
+        let job =
+            self.retained_result_job_for_profile(product, candidate, baseline, policy, profile)?;
         let ProductInputRetentionStorageV1 {
             file,
             mut authority,
@@ -214,7 +252,7 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         baseline: &TemporalEvaluationPlan,
         retained: &mut RetainedProductEvaluationV2<A>,
     ) -> Result<Option<RetainedProductTemporalEvaluationV2>, ProductInputRetentionErrorV1> {
-        self.check_retained_result_job(product, candidate, baseline, retained)?;
+        let profile = self.check_readable_result_job(product, candidate, baseline, retained)?;
         if retained.journal.result().is_none() {
             return Ok(None);
         }
@@ -229,6 +267,11 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         .ok_or(ProductInputRetentionErrorV1::Binding(
             "missing complete result",
         ))?;
+        if receipt.numeric_profile()? != profile {
+            return Err(ProductInputRetentionErrorV1::Binding(
+                "retained result numeric profile",
+            ));
+        }
         let stored = retained
             .journal
             .result()
@@ -266,6 +309,32 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         Ok(consumed)
     }
 
+    fn check_readable_result_job<A: HoldoutAnchorAuthorityV1>(
+        &self,
+        product: &ProductFrozenEvaluationPlanV1,
+        candidate: &TemporalEvaluationPlan,
+        baseline: &TemporalEvaluationPlan,
+        retained: &mut RetainedProductEvaluationV2<A>,
+    ) -> Result<TemporalNumericProfile, ProductInputRetentionErrorV1> {
+        for profile in [
+            TemporalNumericProfile::SnipsQ64V2,
+            TemporalNumericProfile::LegacySnipsV1,
+        ] {
+            let job = self.retained_result_job_for_profile(
+                product,
+                candidate,
+                baseline,
+                retained.policy,
+                profile,
+            )?;
+            if job == retained.job {
+                retained.ensure_current()?;
+                return Ok(profile);
+            }
+        }
+        Err(ProductInputRetentionErrorV1::Binding("retained result job"))
+    }
+
     fn check_retained_result_job<A: HoldoutAnchorAuthorityV1>(
         &self,
         product: &ProductFrozenEvaluationPlanV1,
@@ -286,6 +355,23 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         candidate: &TemporalEvaluationPlan,
         baseline: &TemporalEvaluationPlan,
         policy: ProductEvaluationRetentionPolicyV2,
+    ) -> Result<Digest32, ProductInputRetentionErrorV1> {
+        self.retained_result_job_for_profile(
+            product,
+            candidate,
+            baseline,
+            policy,
+            TemporalNumericProfile::SnipsQ64V2,
+        )
+    }
+
+    fn retained_result_job_for_profile(
+        &self,
+        product: &ProductFrozenEvaluationPlanV1,
+        candidate: &TemporalEvaluationPlan,
+        baseline: &TemporalEvaluationPlan,
+        policy: ProductEvaluationRetentionPolicyV2,
+        profile: TemporalNumericProfile,
     ) -> Result<Digest32, ProductInputRetentionErrorV1> {
         product.validate_integrity()?;
         let candidate_digest = candidate
@@ -311,7 +397,7 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         let frozen = crate::closure::encode_holdout_plan(&product.frozen_plan)
             .map_err(ProductEvaluationError::from)?;
         let mut bytes = JOB_DOMAIN.to_vec();
-        bytes.extend_from_slice(COMPUTE_PROFILE);
+        bytes.extend_from_slice(profile.result_compute_profile());
         for digest in [
             self.holdout.immutable_binding(),
             Digest32::of_bytes(&frozen),
