@@ -1,0 +1,78 @@
+name: HIA Dalek 5.1 isolated resolution diagnostic
+
+on:
+  push:
+    branches:
+      - codex/hia-dalek-5-1-resolution-diagnostic-20261129-57e0
+    paths:
+      - '.github/workflows/hia-dalek-5-1-resolution-diagnostic.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - name: Check out exact production candidate, not diagnostic source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: e0681c297e258796fe477e764c37828f3e494ea7
+          path: candidate
+          persist-credentials: false
+      - name: Verify checkout and resolve only the 5.x dependency
+        shell: bash
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/dalek-resolution"
+          mkdir "$evidence"
+          test "$(git rev-parse HEAD)" = "e0681c297e258796fe477e764c37828f3e494ea7"
+          test "$(git rev-parse 'HEAD^{tree}')" = "edf3224dbd05f0e945976ffa201f04c5c8f84217"
+          test "$(git hash-object codex-rs/Cargo.lock)" = "d213f88d8ca3ebeadf72dceddbf928bd5f55c610"
+          test -z "$(git status --porcelain)"
+          git rev-parse HEAD 'HEAD^{tree}' > "$evidence/source.txt"
+          cp codex-rs/Cargo.lock "$evidence/before.lock"
+          rustup toolchain install 1.96.1 --profile minimal --no-self-update
+          export RUSTUP_TOOLCHAIN=1.96.1
+          cargo --version | tee "$evidence/cargo-version.txt"
+          cd codex-rs
+          set +e
+          cargo update -p curve25519-dalek@5.0.0 --precise 5.1.0 2>&1 | tee "$evidence/update.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          printf '%s\n' "$rc" > "$evidence/update-exit.txt"
+          cp Cargo.lock "$evidence/after.lock"
+          git diff -- Cargo.lock > "$evidence/lock.diff"
+          git status --porcelain > "$evidence/status.txt"
+          test "$rc" -eq 0
+          test "$(git diff --name-only)" = "Cargo.lock"
+          test -z "$(git ls-files --others --exclude-standard)"
+          cargo metadata --locked --format-version 1 > "$evidence/metadata.json"
+          python3 - "$evidence" <<'PY'
+          import json, pathlib, sys, tomllib
+          p = pathlib.Path(sys.argv[1])
+          before = tomllib.loads((p / 'before.lock').read_text())
+          after = tomllib.loads((p / 'after.lock').read_text())
+          def versions(d):
+              return sorted(x['version'] for x in d['package'] if x['name'] == 'curve25519-dalek')
+          assert versions(before) == ['4.1.3', '5.0.0'], versions(before)
+          assert versions(after) == ['4.1.3', '5.1.0'], versions(after)
+          meta = json.loads((p / 'metadata.json').read_text())
+          assert meta['resolve'] is not None
+          assert any(x['name'] == 'curve25519-dalek' and x['version'] == '5.1.0' for x in meta['packages'])
+          print('5.x resolution verified; 4.x remains OPEN; no build or runtime qualification')
+          PY
+          test "$(git diff --name-only)" = "Cargo.lock"
+          cmp Cargo.lock "$evidence/after.lock"
+      - name: Preserve original result including failed resolution
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalek-5-1-resolution-e0681
+          path: ${{ runner.temp }}/dalek-resolution
+          if-no-files-found: error
