@@ -1,0 +1,76 @@
+name: WSP confirmation baseline bounded controls
+
+on:
+  pull_request:
+    paths:
+      - qualification/wsp_renewal_confirmation_20261129/**
+      - .github/workflows/wsp-renewal-confirmation-controls.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wsp-confirmation-controls-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --no-input --disable-pip-version-check numpy==2.3.5
+      - name: Run original-objective derivative and resource controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          export ORIGINAL_SOFT_VALUE="$RUNNER_TEMP/wsp-confirmation-soft-value.py"
+          python -B - <<'PY'
+          import ast, hashlib, json, os, urllib.request
+          from pathlib import Path
+          root = Path("qualification/wsp_renewal_confirmation_20261129")
+          p = json.loads((root / "BASELINE_CORE_PROTOCOL.json").read_text())
+          for name, expected in p["source_sha256"].items():
+              data = (root / name).read_bytes()
+              assert hashlib.sha256(data).hexdigest() == expected
+              ast.parse(data, filename=name)
+          url = ("https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/"
+                 + p["original_soft_value_commit"] + "/" + p["original_soft_value_path"])
+          with urllib.request.urlopen(url, timeout=30) as stream:
+              data = stream.read(16385)
+          assert len(data) <= 16384 and hashlib.sha256(data).hexdigest() == p["original_soft_value_sha256"]
+          Path(os.environ["ORIGINAL_SOFT_VALUE"]).write_bytes(data)
+          PY
+          python -B -m unittest discover -s qualification/wsp_renewal_confirmation_20261129 -p 'test_masked_bp.py' -v
+          python -B - <<'PY'
+          import hashlib, json, os, platform
+          from pathlib import Path
+          import numpy
+          p = Path("qualification/wsp_renewal_confirmation_20261129/BASELINE_CORE_PROTOCOL.json")
+          result = dict(status="PUBLIC_BASELINE_CORE_CONTROLS_PASS", source_commit=os.environ["EXPECTED_SHA"],
+              protocol_sha256=hashlib.sha256(p.read_bytes()).hexdigest(), python=platform.python_version(),
+              numpy=numpy.__version__, private_checkpoints=0, new_worlds=0, production_promotions=0)
+          Path("CI_RECEIPT.json").write_text(json.dumps(result, sort_keys=True, indent=1) + "\n")
+          PY
+          git diff --check
+          git diff --exit-code
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wsp-confirmation-controls-${{ github.event.pull_request.head.sha || github.sha }}
+          path: CI_RECEIPT.json
+          if-no-files-found: error
+          retention-days: 14
