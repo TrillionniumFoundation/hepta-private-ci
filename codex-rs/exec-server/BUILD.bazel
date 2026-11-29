@@ -21,7 +21,6 @@ copy_file(
 
 codex_rust_crate(
     name = "exec-server",
-    crate_name = "codex_exec_server",
     binary_rustc_flags_extra = {
         # Do not initialize CNG in the restricted filesystem child unless
         # called. The CLI, sandbox launcher, and tests retain their own imports.
@@ -33,6 +32,7 @@ codex_rust_crate(
             "//conditions:default": [],
         }),
     },
+    crate_name = "codex_exec_server",
     deps_extra = [
         "@crates//:opentelemetry",
         "@crates//:opentelemetry_sdk",
