@@ -30,6 +30,12 @@ impl ConfirmedHoldoutConsumptionV1 {
 }
 
 impl<S: FinalHoldoutCasStoreV1> FencedFinalHoldoutOwnerV1<S> {
+    /// The immutable CAS namespace, not the current writer fence or journal head.
+    /// Retained evaluation inputs must not cross this ownership boundary.
+    pub(crate) fn immutable_binding(&self) -> Digest32 {
+        self.binding
+    }
+
     /// Preserve the original successful CAS acknowledgement for a fresh
     /// evaluation. A second fallible read is unnecessary after that ACK.
     /// An ordinary retry never produces another release-capable observation.

@@ -347,6 +347,17 @@ impl ProductQualificationReceiptV1 {
 #[path = "product_runner_execution.rs"]
 mod execution;
 
+#[path = "product_runner_retention.rs"]
+mod retention;
+pub use retention::ProductEvaluationInputOriginV1;
+pub use retention::ProductInputRetentionAnchorV1;
+pub use retention::ProductInputRetentionErrorV1;
+pub use retention::ProductInputRetentionLimitsV1;
+pub use retention::ProductInputRetentionPolicyV1;
+pub use retention::ProductInputRetentionStorageV1;
+pub use retention::RetainedProductEvaluationInputsV1;
+pub use retention::RetainedProductTemporalEvaluationV1;
+
 pub struct ProductEvaluationRunnerV1<S> {
     holdout: FencedFinalHoldoutOwnerV1<S>,
 }
