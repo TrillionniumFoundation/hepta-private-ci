@@ -1,0 +1,66 @@
+{
+ "schema": "hepta-renewal-global-bounds-design-v1",
+ "date": "2026-11-29",
+ "status": "DERIVATION_AND_SOURCE_REVIEW_ONLY",
+ "new_model_forwards": 0,
+ "new_graphs": 0,
+ "new_optimizations": 0,
+ "new_candidates": 0,
+ "new_entropy": 0,
+ "confirmation_cohort_modified": false,
+ "original_source_commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+ "source_pins": {
+  "value_graph_py": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118",
+  "data_contract_py": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+ },
+ "source_functions": [
+  "strict_scores",
+  "build",
+  "evaluate",
+  "exact_radius",
+  "oracle_diagnostics"
+ ],
+ "primary_sources": [
+  {
+   "url": "https://ai.stanford.edu/~ddolgov/dolgov05stationary.html",
+   "authors": "Dmitri A. Dolgov; Edmund H. Durfee",
+   "year": 2005,
+   "use": "Established mixed-integer deterministic-MDP formulation background; not a reproduced Hepta experiment."
+  },
+  {
+   "url": "https://arxiv.org/pdf/2205.02580",
+   "authors": "Victor Cohen; Axel Parmentier",
+   "version": "arXiv v1, 2022-05-05; journal publication 2023",
+   "use": "Primary paper on memoryless-policy MILP and relaxation upper bounds; distinct policy class."
+  },
+  {
+   "url": "https://docs.gurobi.com/projects/optimizer/en/current/concepts/modeling/constraints.html",
+   "use": "Indicator and inequality semantics and finite-precision qualification."
+  },
+  {
+   "url": "https://docs.gurobi.com/projects/optimizer/en/current/concepts/numericguide/tolerances_scaling.html",
+   "use": "Official numerical warning about oversized big-M and loose bounds."
+  }
+ ],
+ "retrieval_limitations": [
+  "Two attempted Dolgov PDF locations were unavailable; the author's primary publication page was read.",
+  "The arXiv HTML endpoint failed; the complete primary PDF was available and used."
+ ],
+ "original_contribution_scope": "Task-specific derivation and implementation design; no new general optimization algorithm claimed.",
+ "license_scope": "No third-party implementation code copied or bundled. External papers and documentation retain their respective copyrights/licenses. Pinned repository source is referenced for the user's existing research profile.",
+ "pending_implementation": [
+  "Exact fixed-terminal Bellman envelope on the pinned actual stored DAGs.",
+  "Uniform arithmetic outer enclosures for actual F64 score comparisons.",
+  "Shared-weight complete policy-cell frontier and exact exclusion witnesses.",
+  "Certified lower/upper gap ledger with retained UNKNOWN branches."
+ ],
+ "not_claimed": [
+  "Global NDU optimality",
+  "Actual shared-head global bounds already measured",
+  "Zero numerical optimization",
+  "Fresh quality gain",
+  "Generalization to other graphs or live financial state",
+  "Call/Put semantics for this six-action Renewal profile"
+ ],
+ "uniform_enclosure_status": "Derived conditionally for a bound kernel with at most 98 rounded operations per 49-term dot product, round-to-nearest with gradual underflow and no overflow; not yet verified for the actual execution capsule."
+}
