@@ -1,0 +1,194 @@
+{
+  "schema": "hepta-fixed-b-upper-fresh-confirmation-draft-v1",
+  "status": "DRAFT_NO_ENTROPY_NO_EXECUTION",
+  "scope": "Two fixed successful original GEN heads; own-law schedule generalization only; not a training-seed population or matched-budget training comparison.",
+  "cases": [
+    {
+      "fit": 11,
+      "direct_head_sha256": "9b3adfba574d4bda41522cef1c4a83a2ab473f6a01d175914b3db6236b06c6ab",
+      "direct_model_sha256": "240f97e37fb40903e2b5a28b95a63fbb4b330ec901b42356c4ab46398dfed0b4",
+      "bp_raw_head_sha256": "ae41cec28dfb619389b94b652b68445f3f82edbc34693dfc9ea8b158e98c55c6",
+      "bp_raw_model_sha256": "178eaa6c50895babede1ad36d6799af98e4d41b4b245b324b25e7ff5288e25bf"
+    },
+    {
+      "fit": 23,
+      "direct_head_sha256": "de4d8bd85a386780ec533362e8a8756450ef94abfe466be4c46505446d3070d7",
+      "direct_model_sha256": "d6360c87b5a5ff399ef9833c6043e61134233fdccbc156984506bb78d89d7c79",
+      "bp_raw_head_sha256": "730c8dfeaf228689af25f0d66ead598bc3ed8f23d698ee0a5254d8f5d907e33e",
+      "bp_raw_model_sha256": "b19adc8234ca2fb737a0f9875607bbce01fe2a0db9e88b02974161007371b4dc"
+    }
+  ],
+  "cohort_sha256": null,
+  "strata": [
+    {
+      "fit": 11,
+      "domain": "IID",
+      "n": 512
+    },
+    {
+      "fit": 11,
+      "domain": "OOD",
+      "n": 512
+    },
+    {
+      "fit": 23,
+      "domain": "IID",
+      "n": 512
+    },
+    {
+      "fit": 23,
+      "domain": "OOD",
+      "n": 512
+    }
+  ],
+  "total_worlds": 2048,
+  "arms": [
+    "KEEP",
+    "SEALED_DIRECT",
+    "SEALED_BP_RAW_DESCRIPTIVE"
+  ],
+  "bp_adoption_route": "KEEP unchanged; raw BP is a separately labeled descriptive arm.",
+  "original_scientific_source": "d5ac23486df84994db2f779a95e54da0455dc0fe",
+  "original_scientific_result_commit": "d4cba74bb041d098932798b97c79882f0cec3ec2",
+  "original_scientific_protocol_sha256": "d423947a61910cc7b73547c30a89b0db35ff179e9448e612b6c2c92ba092496b",
+  "original_scientific_archive_sha256": "285c15756af6ac016aeaac43b218f99316672cfacad66d3229c5be1db46ac88a",
+  "original_bp_result_sha256": "987daf12ee2b1eccbde3e5fd38c4173f156d31fc86d9ab86707ed08ff9ff5a13",
+  "history": {
+    "old_history_sha256": "e320cc6f23bd25d83b6c64365869d180067f207a53655bec8dac60dec8d646d6",
+    "old_fresh_worlds_sha256": "30c0731aa16e3153927bc5d1386bc589be8039b39e62285f1388244e165594ad",
+    "expected_union": 4276,
+    "combined_history_sha256": null,
+    "collision": "Abort entire new draw, do not resample or replace. No statistical claim from incomplete/filtered cohort."
+  },
+  "entropy": {
+    "namespace": "hepta-fixed-b-upper-fresh-20261129-v1",
+    "draws": 1,
+    "bytes": 65536,
+    "world_seed_bytes": 32,
+    "seed_derivation": "One os.urandom(2048*32) table, sealed once. Fixed stratum/world order takes disjoint32-byte blocks; int.from_bytes(block,'little') directly initializes a fresh PCG64 for the original per-world sampler. No master-seed derivation or replacement seeds.",
+    "required_order": "Freeze implementation, complete input/head/cost/source cohort, history, budget, retention, and statistical contract; durably seal entropy and all2048 schedules before any graph or model call."
+  },
+  "generator": {
+    "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+    "sampler_sha256": "ba9a39e0581bbbbae41c4bf4b30b4acd14553c932752afb385851905b4fc2de7",
+    "joint_task_sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5",
+    "value_graph_sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118",
+    "initial_budget": 3,
+    "target_tick": 6,
+    "state_cap": 20000,
+    "prior_distances": [
+      0.125,
+      0.375,
+      0.75
+    ],
+    "domains": {
+      "IID": {
+        "delays": [
+          1,
+          2
+        ],
+        "drives": [
+          -1,
+          0,
+          1
+        ],
+        "durations": [
+          0.25,
+          0.5
+        ],
+        "prices": [
+          0.03,
+          0.12
+        ],
+        "reliabilities": [
+          0.65,
+          0.85
+        ],
+        "failure_probability": 0.08,
+        "latency_price": 0.025,
+        "repair_price": 0.03
+      },
+      "OOD": {
+        "delays": [
+          1,
+          2
+        ],
+        "drives": [
+          -1,
+          0,
+          1
+        ],
+        "durations": [
+          0.25,
+          0.75,
+          1.5
+        ],
+        "prices": [
+          0.01,
+          0.18
+        ],
+        "reliabilities": [
+          0.55,
+          0.95
+        ],
+        "failure_probability": 0.16,
+        "latency_price": 0.04,
+        "repair_price": 0.05
+      }
+    }
+  },
+  "statistics": {
+    "difference": "Stored F64 hard-policy utility(SEALED_DIRECT) minus utility(KEEP) on the same complete world; converted exactly to a dyadic Fraction for decisions.",
+    "uniform_D_lower_bound": -5,
+    "bound_chosen_before_entropy": true,
+    "mean_null_threshold": 1e-8,
+    "tail_event": "D < -0.05",
+    "tail_population_threshold": 0.01,
+    "per_test_alpha": {
+      "numerator": 1,
+      "denominator": 160
+    },
+    "primary_tests": 8,
+    "primary_family": "Four product-mean tests and four binomial upper-tail tests; Bonferroni .05.",
+    "mean_test": "Product_i(5+D_i) >160*(5+Fraction.from_float(1e-8))**512; exact rational decision, logs for display only.",
+    "zero_tail_bound": "1-(1/160)**(1/512), approximately.00986348246. Original worst>=-.05 gate also requires zero bad tails.",
+    "empirical_gate": "Same original mean>1e-8 and worst>=-.05 per stratum, independently of statistics.",
+    "bootstrap": "Optional descriptive paired-world intervals only; cannot replace the primary exact-product decision.",
+    "randomness_assumption": "Independent uniform OS seed blocks and a deterministic identical per-world sampler within each stratum. Each world gets its own seed; the proof does not assert mathematical independence of successive outputs of one PRNG stream.",
+    "reporting_abstention": "If freshness/resource/numeric gate aborts the whole fixed draw, report no confirmatory claim. Family false-report control is unconditional over the original IID draw, not conditional on passing all operational screens."
+  },
+  "expected_new_work": {
+    "complete_graph_builds": 2048,
+    "own_optimal_DPs": 2048,
+    "semantic_X_hidden_forwards": 2048,
+    "cached_head_forwards": 6144,
+    "F64_hard_policy_DPs": 6144,
+    "exact_candidate_certificates": 4096,
+    "independent_exact_policy_DPs": 8192,
+    "independent_exact_occupancy_passes": 4096,
+    "new_training_updates": 0,
+    "new_candidate_heads": 0,
+    "production_promotions": 0
+  },
+  "resource_draft": {
+    "execution_mapping": "Unselected: retain full worlds/H/raw scores within an approved owned job or a predeclared official multi-job artifact mapping. No job may start until this is sealed.",
+    "proposed_owned_science_cpu_seconds": 480,
+    "proposed_owned_science_wall_seconds": 540,
+    "memory_bytes": 2147483648,
+    "per_file_bytes": 33554432,
+    "total_states_cap": 1250000,
+    "total_retained_bytes_cap": 2147483648,
+    "world_artifacts": "A complete per-world bundle retains graph, X/H, three raw six-score arrays, actions, actual per-arm outputs, exact certificates, and source/state hashes. No deletion of raw failures to meet caps.",
+    "cap_failure": "Stop and preserve all completed prefix and cost; no replacement worlds, no new entropy, no inferential success from incomplete strata."
+  },
+  "execution_blockers": [
+    "Complete two-parent source/head/cost cohort has not been re-read and sealed for this new study.",
+    "Combined4276 history identity has not been constructed and sealed.",
+    "Uniform bound implementation/proof and its source-linked numeric checks need independent review before freezing.",
+    "Concrete artifact retention/upload and execution profile mapping is unselected; official single-job64MiB collect is insufficient for the likely complete raw data.",
+    "No final execution implementation, protocol, request identity, or entropy exists."
+  ],
+  "actual_new_entropy": 0,
+  "actual_new_worlds": 0,
+  "actual_new_model_calls": 0
+}
