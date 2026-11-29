@@ -1,0 +1,39 @@
+name: WSP exact representation-alias controls
+on:
+  push:
+    branches: [research/wsp-representation-alias-20261129-07fd]
+permissions:
+  contents: read
+jobs:
+  exact-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Authenticate complete exact-math source closure
+        env:
+          PYTHONDONTWRITEBYTECODE: 1
+        run: |
+          python3 -B - <<'PY'
+          import ast,hashlib,json,pathlib
+          root=pathlib.Path("qualification/wsp_renewal_representation_alias_20261129")
+          p=json.loads((root/"PROTOCOL.json").read_text())
+          assert p["status"]=="PURE_MATH_NOT_APPLIED_TO_FROZEN_TRIAL"
+          for name,digest in p["sources"].items():
+              raw=(root/name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==digest,name
+              if name.endswith(".py"): ast.parse(raw, filename=name)
+          for name,digest in p["dependencies"].items():
+              assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest,name
+          print("SOURCE_CLOSURE_PASS actual_model_calls=0 optimizer_calls=0 candidates=0")
+          PY
+      - name: Exact finite alias and false-positive controls
+        env:
+          PYTHONDONTWRITEBYTECODE: 1
+          PYTHONPATH: qualification/wsp_renewal_exact_certificate_20261129:qualification/wsp_renewal_optimal_support_20261129:qualification/wsp_renewal_representation_alias_20261129
+        run: |
+          python3 -B -m unittest discover -s qualification/wsp_renewal_representation_alias_20261129 -p 'test_*.py' -v
+          git diff --check
+          git diff --exit-code
