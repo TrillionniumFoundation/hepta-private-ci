@@ -138,6 +138,7 @@ pub(crate) fn retry_runner_spawn_once<T>(
     mut spawn: impl FnMut(SandboxCreds) -> Result<T>,
     refresh: impl FnOnce() -> Result<SandboxCreds>,
 ) -> Result<T> {
+    let _account_lease = crate::account_lease::AccountLease::acquire()?;
     match spawn(sandbox_creds) {
         Ok(result) => Ok(result),
         Err(err) if is_refreshable_sandbox_creds_error(&err, command) => spawn(refresh()?),
@@ -485,6 +486,10 @@ fn wait_for_complete_frame(pipe_read: &File, timeout: Duration) -> Result<()> {
         std::thread::sleep(RUNNER_SPAWN_READY_POLL_INTERVAL);
     }
 }
+
+#[cfg(test)]
+#[path = "runner_account_lease_tests.rs"]
+mod account_lease_tests;
 
 #[cfg(test)]
 mod tests {
