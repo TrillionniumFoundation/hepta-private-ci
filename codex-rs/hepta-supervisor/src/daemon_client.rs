@@ -223,13 +223,35 @@ impl SupervisordClient {
 
     async fn send(&self, method: SupervisordMethod) -> Result<SupervisordPayload, SupervisorError> {
         let request_id = self.next_request_id.fetch_add(1, Ordering::Relaxed);
+        // Keep timeout diagnostics independent of request fields and signed payloads.
+        let method_name = match &method {
+            SupervisordMethod::Health => "health",
+            SupervisordMethod::Roster { .. } => "roster",
+            SupervisordMethod::Snapshot { .. } => "snapshot",
+            SupervisordMethod::ReleaseSelection { .. } => "release_selection",
+            SupervisordMethod::ProductionMutationStatus { .. } => "production_mutation_status",
+            SupervisordMethod::Start { .. } => "start",
+            SupervisordMethod::Drain { .. } => "drain",
+            SupervisordMethod::Stop { .. } => "stop",
+            SupervisordMethod::Kill { .. } => "kill",
+            SupervisordMethod::Restart { .. } => "restart",
+            SupervisordMethod::Upgrade { .. } => "upgrade",
+            SupervisordMethod::Rollback { .. } => "rollback",
+            SupervisordMethod::SignedUpgrade { .. } => "signed_upgrade",
+            SupervisordMethod::SignedRollback { .. } => "signed_rollback",
+            SupervisordMethod::ResolveProductionRecovery { .. } => "resolve_production_recovery",
+        };
         let request = SupervisordRequest::new(request_id, method);
         request
             .validate()
             .map_err(|_| SupervisorError::Invalid("invalid supervisord request".to_string()))?;
         let stream = timeout(self.timeout, UnixStream::connect(&self.socket_path))
             .await
-            .map_err(|_| SupervisorError::Invalid("supervisord connect timed out".to_string()))??;
+            .map_err(|_| {
+                SupervisorError::Invalid(format!(
+                    "supervisord connect timed out: method={method_name}, request_id={request_id}"
+                ))
+            })??;
         let (reader, mut writer) = tokio::io::split(stream);
         let mut bytes = serde_json::to_vec(&request)
             .map_err(|error| SupervisorError::Invalid(format!("encode request: {error}")))?;
@@ -241,13 +263,24 @@ impl SupervisordClient {
         }
         timeout(self.timeout, writer.write_all(&bytes))
             .await
-            .map_err(|_| SupervisorError::Invalid("supervisord write timed out".to_string()))??;
-        writer.shutdown().await?;
+            .map_err(|_| {
+                SupervisorError::Invalid(format!(
+                    "supervisord write timed out: method={method_name}, request_id={request_id}"
+                ))
+            })??;
+        // The newline completes the request. The peer can already have sent its
+        // response and closed, so a successful write-half shutdown is not a
+        // prerequisite for reading and validating that response.
         let mut reader = BufReader::new(reader).take(MAX_SUPERVISORD_CONTROL_FRAME_BYTES + 1);
         let mut response_bytes = Vec::new();
         let count = timeout(self.timeout, reader.read_until(b'\n', &mut response_bytes))
             .await
-            .map_err(|_| SupervisorError::Invalid("supervisord read timed out".to_string()))??;
+            .map_err(|_| {
+                let received_bytes = response_bytes.len();
+                SupervisorError::Invalid(format!(
+                    "supervisord read timed out: method={method_name}, request_id={request_id}, received_bytes={received_bytes}"
+                ))
+            })??;
         if count == 0
             || count as u64 > MAX_SUPERVISORD_CONTROL_FRAME_BYTES
             || !response_bytes.ends_with(b"\n")

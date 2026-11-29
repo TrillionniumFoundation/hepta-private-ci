@@ -14,7 +14,9 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import hashlib
+import importlib.util
 import json
+import os
 import posixpath
 import re
 import subprocess
@@ -27,22 +29,6 @@ from typing import Iterable
 
 OID = re.compile(r"[0-9a-f]{40}\Z")
 WORKSPACE = "codex-rs"
-# Cargo's dependency graph knows libraries, not executables spawned by tests
-# from a different package. Build those bins without adding their tests to a shard.
-CLI_BIN = ("codex-cli", "codex")
-CODE_MODE_HOST_BIN = ("codex-code-mode-host", "codex-code-mode-host")
-MCP_STDIO_BIN = ("codex-rmcp-client", "test_stdio_server")
-TEST_BINARY_DEPS = {
-    "codex-app-server": (CLI_BIN, CODE_MODE_HOST_BIN, MCP_STDIO_BIN),
-    "codex-core": (
-        CLI_BIN,
-        CODE_MODE_HOST_BIN,
-        MCP_STDIO_BIN,
-        ("codex-rmcp-client", "test_streamable_http_server"),
-    ),
-    "codex-hepta-infer-worker-host": (CLI_BIN,),
-    "codex-rmcp-client": (CLI_BIN,),
-}
 SHARED = {
     "Cargo.toml",
     "Cargo.lock",
@@ -668,20 +654,6 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
     raise ValueError("unknown native check")
 
 
-def test_binary_command(packages: list[str]) -> list[str] | None:
-    required = {
-        binary for package in packages for binary in TEST_BINARY_DEPS.get(package, ())
-    }
-    if not required:
-        return None
-    command = ["cargo", "build", "--locked"]
-    for owner in sorted({owner for owner, _ in required}):
-        command.extend(["-p", owner])
-    for binary in sorted({binary for _, binary in required}):
-        command.extend(["--bin", binary])
-    return command
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
@@ -723,6 +695,19 @@ def main() -> None:
     payload = {"tested_sha": args.tested, "base_sha": args.base, **selected}
     if args.shard_count > 1:
         payload["execution_shard"] = shard
+    action = "test" if args.run else args.action
+    runtime = None
+    binary_plan = []
+    if action == "test" and shard["packages"]:
+        spec = importlib.util.spec_from_file_location(
+            "hepta_ci_runtime_binaries",
+            Path(__file__).with_name("hepta_ci_runtime_binaries.py"),
+        )
+        runtime = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(runtime)
+        binary_plan = runtime.binary_plan(shard["packages"])
+        if binary_plan:
+            payload["test_binary_builds"] = runtime.build_commands(binary_plan)
     text = json.dumps(payload, sort_keys=True) + "\n"
     print(text, end="")
     if args.output:
@@ -731,15 +716,25 @@ def main() -> None:
     if args.github_output:
         with args.github_output.open("a", encoding="utf-8") as stream:
             stream.write(f"has_packages={str(bool(selected['packages'])).lower()}\n")
-    action = "test" if args.run else args.action
     command = execution_command({**selected, "packages": shard["packages"]}, action)
     if command is not None:
-        working_directory = args.root / WORKSPACE
-        if action == "test" and not selected["full_workspace"]:
-            binary_command = test_binary_command(shard["packages"])
-            if binary_command is not None:
-                subprocess.run(binary_command, cwd=working_directory, check=True)
+        environment = None
+        if binary_plan:
+            try:
+                artifacts = runtime.build_binaries(
+                    args.root / WORKSPACE, binary_plan, args.record_output
+                )
+            finally:
                 git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
+            payload["runtime_binary_artifacts"] = artifacts
+            git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
+            text = json.dumps(payload, sort_keys=True) + "\n"
+            print(text, end="")
+            if args.output:
+                args.output.write_text(text, encoding="utf-8")
+            environment = runtime.test_environment(
+                artifacts, shard["packages"], os.environ
+            )
         if args.record_output:
             command = [
                 sys.executable,
@@ -749,7 +744,9 @@ def main() -> None:
                 "--",
                 *command,
             ]
-        result = subprocess.run(command, cwd=working_directory, check=False)
+        result = subprocess.run(
+            command, cwd=args.root / WORKSPACE, env=environment, check=False
+        )
         git(args.root, "diff", "--no-ext-diff", "--quiet", "HEAD", "--")
         raise SystemExit(
             result.returncode if result.returncode >= 0 else 128 - result.returncode
