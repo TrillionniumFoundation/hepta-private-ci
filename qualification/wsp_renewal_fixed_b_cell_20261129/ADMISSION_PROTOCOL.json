@@ -2,8 +2,8 @@
   "schema": "hepta-fixed-b-cell-two-job-admission-v1",
   "status": "DRAFT_ADMISSION_CONTROLS_ONLY_NO_REAL_MODEL_RUN",
   "source_sha256": {
-    "cell_admission.py": "21ec5e8a3bc6d8c08cb867aca9c34b92aa52c56df0a945ed93ecebbbde8f16c3",
-    "test_cell_admission.py": "17d440fbadc9e34eb6ab3e35a35bb18e65363bdbab19f85c1a1e4d06216ee6c1"
+    "cell_admission.py": "805f3595262e4b113a6daff5cafb2b299d3aafdc50dc067cbeeffbcf0815468c",
+    "test_cell_admission.py": "807ef83a401194a09dfc16498d2a0f6e06805cf3d86d625c0d36a88d96a8b3fe"
   },
   "validation_protocol_sha256": "e8d6e620e048c346d193b64310379ff2ee25426de18995380150e6295f022b0b",
   "parent_order": [
@@ -24,7 +24,7 @@
   "before_parent_reserve_wall_seconds": 150,
   "cost": "Whole job origin precedes download/extraction/source and environment qualification. Self plus actually waited child CPU included. The parent120CPU scientific gate remains unchanged; hard125 cleanup envelope and any late rejected work are reported, never silently admitted.",
   "all_parent_barrier": "All5 fixed parents,160 full-six-score SHA passes and160 exact fixed-B Bellman policy reconstructions precede every job's first optimizer.",
-  "continuation": "Only job1 normal completion with qualified preflight permits job2. Exact original receipt and ledger hashes must match study identity. Only a suffix explicitly NOT_RUN/BUDGET_BEFORE_START/attempt_started=false is eligible. Any already started, failed, UNKNOWN or unreaped parent is never rerun.",
+  "continuation": "Only job1 normal completion with qualified preflight permits job2. Exact original receipt and ledger hashes must match study identity. Only a suffix explicitly NOT_RUN/BUDGET_BEFORE_START/attempt_started=false is eligible. Any already started, failed, UNKNOWN or unreaped parent is never rerun. Every attempted prefix row must also have confirmed cleanup; uncertain cleanup aborts the job and cannot authorize continuation.",
   "profile_failure": "Preflight/transport/profile failure or unknown whole-job completion cannot cause a second job. There is no third job or ad hoc retry.",
   "ownership": "The executor coordinator must retain one unique launch identity per declared job. These pure predicates are research orchestration checks, not a distributed service preventing a hostile caller from launching duplicate jobs.",
   "fork_contract": "A scientific parent may fork and wait4 its owned numerical child but must retain the formal runner's process group. No new session or process-group escape.",

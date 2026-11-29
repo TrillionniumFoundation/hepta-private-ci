@@ -90,6 +90,27 @@ class ProcessTests(unittest.TestCase):
             for pid in pids:
                 real_wait(pid,0)
 
+    def test_pidfd_close_error_is_durable_uncertain_cleanup(self):
+        actual_open,actual_close=os.pidfd_open,os.close
+        descriptors=set()
+        def opened(pid):
+            fd=actual_open(pid);descriptors.add(fd);return fd
+        def close(fd):
+            actual_close(fd)
+            if fd in descriptors:
+                descriptors.remove(fd)
+                raise OSError(errno.EINTR,"synthetic close acknowledgement")
+        with tempfile.TemporaryDirectory() as root,patch("cell_process.os.pidfd_open",
+                side_effect=opened),patch("cell_process.os.close",side_effect=close):
+            directory=Path(root)/"attempt"
+            receipt=launch_owned(directory,lambda *a:dict(status="SYNTHETIC"),{},lambda:None)
+            self.assertTrue(receipt["child_reaped"])
+            self.assertFalse(receipt["cleanup_certain"])
+            self.assertEqual(receipt["state"],"UNKNOWN")
+            self.assertFalse(receipt["scientific_result_qualified"])
+            self.assertIn("close unresolved",receipt["wait_error"])
+            self.assertTrue((directory/"PROCESS_RECEIPT.json").exists())
+
     def test_spawn_failure_is_durable_and_not_retryable(self):
         with tempfile.TemporaryDirectory() as root,patch("cell_process.os.fork",side_effect=OSError("fork denied")):
             directory=Path(root)/"attempt"

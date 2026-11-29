@@ -9,7 +9,7 @@ from cell_admission import FITS, checked_json, initial_or_continued, may_start_p
 def previous(states=None):
     states=states or ["FINISHED","FAILED","UNKNOWN","NOT_RUN","NOT_RUN"]
     rows=[dict(fit=fit,state=state,attempt_started=state!="NOT_RUN",
-        child_reaped=state!="NOT_RUN",reason="BUDGET_BEFORE_START" if state=="NOT_RUN" else "")
+        child_reaped=state!="NOT_RUN",cleanup_certain=state!="NOT_RUN",reason="BUDGET_BEFORE_START" if state=="NOT_RUN" else "")
         for fit,state in zip(FITS,states)]
     ledger=dict(job_index=1,study_identity="fixed",parents=rows)
     receipt=dict(job_index=1,study_identity="fixed",completion="NORMAL_COMPLETION",

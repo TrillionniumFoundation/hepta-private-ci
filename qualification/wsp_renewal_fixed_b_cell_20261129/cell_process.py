@@ -101,7 +101,7 @@ def launch_owned(directory, task, original_work, numeric_check):
     try:
         pid = os.fork()
     except BaseException:
-        receipt = dict(state="FAILED", attempt_started=True, child_reaped=True, child_created=False,
+        receipt = dict(state="FAILED", attempt_started=True, child_reaped=True, cleanup_certain=True, child_created=False,
             traceback=traceback.format_exc(), cpu_seconds=cpu_total()-cpu,
             wall_seconds=time.monotonic()-wall, scientific_result_qualified=False)
         save(directory / "PROCESS_RECEIPT.json", receipt)
@@ -117,6 +117,7 @@ def launch_owned(directory, task, original_work, numeric_check):
             os._exit(2)
         os._exit(0 if okay else 1)
     timed_out, status, usage, pidfd, wait_error = False, None, None, None, None
+    cleanup_certain = True
     try:
         pidfd = os.pidfd_open(pid)
         while status is None:
@@ -154,13 +155,18 @@ def launch_owned(directory, task, original_work, numeric_check):
                 except ProcessLookupError:
                     pass
                 except BaseException:
+                    cleanup_certain = False
                     wait_error += "\npidfd cleanup unresolved: " + traceback.format_exc()
     finally:
         if pidfd is not None:
-            os.close(pidfd)
+            try:
+                os.close(pidfd)
+            except BaseException:
+                cleanup_certain = False
+                wait_error = (wait_error or "") + "\npidfd close unresolved: " + traceback.format_exc()
     if status is None:
         receipt = dict(state="UNKNOWN", attempt_started=True, child_created=True, pid=pid,
-            child_reaped=False, wait_error=wait_error, scientific_result_qualified=False,
+            child_reaped=False, cleanup_certain=False, wait_error=wait_error, scientific_result_qualified=False,
             waited_child_cpu_seconds=None, unresolved_upper_if_incomplete=UNRESOLVED_UPPER)
         save(directory / "PROCESS_RECEIPT.json", receipt)
         return receipt
@@ -183,8 +189,9 @@ def launch_owned(directory, task, original_work, numeric_check):
         and elapsed_cpu <= PARENT_CPU and elapsed_wall <= PARENT_WALL
         and close and close["complete_before_close"] and result
         and result["phase_completed_within_scientific_budget"] and not errors)
-    receipt = dict(state="FINISHED" if qualified else "FAILED", attempt_started=True,
-        child_created=True, child_reaped=True, pid=pid, exit_code=code, wall_timeout=timed_out,
+    receipt = dict(state="UNKNOWN" if not cleanup_certain else "FINISHED" if qualified else "FAILED", attempt_started=True,
+        child_created=True, child_reaped=True, cleanup_certain=cleanup_certain,
+        pid=pid, exit_code=code, wall_timeout=timed_out,
         wait_error=wait_error,
         waited_child_cpu_seconds=child_cpu, waited_child_maxrss_kib=usage.ru_maxrss,
         complete_observed_phase_cpu_seconds=elapsed_cpu, wall_seconds=elapsed_wall,

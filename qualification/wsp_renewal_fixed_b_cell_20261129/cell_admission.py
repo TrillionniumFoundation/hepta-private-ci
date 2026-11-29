@@ -57,7 +57,7 @@ def initial_or_continued(job_index, study_identity, previous=None):
         else:
             if (budget_suffix or row["attempt_started"] is not True
                     or row["state"] not in ("FINISHED", "FAILED", "UNKNOWN")
-                    or row.get("child_reaped") is not True):
+                    or row.get("child_reaped") is not True or row.get("cleanup_certain") is not True):
                 raise ValueError("prior attempted-prefix ownership or completion is unconfirmed")
     if not eligible:
         raise ValueError("no unattempted budget suffix; no second job allowed")
