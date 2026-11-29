@@ -167,6 +167,10 @@ impl HoldoutFenceIssuerV1 {
     }
 }
 
+#[path = "fenced_holdout_readback.rs"]
+mod readback;
+pub(crate) use readback::ConfirmedHoldoutConsumptionV1;
+
 pub struct FencedFinalHoldoutOwnerV1<S> {
     store: S,
     binding: Digest32,

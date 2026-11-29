@@ -27,7 +27,6 @@ use crate::FencedHoldoutError;
 use crate::FinalHoldoutCasStoreV1;
 use crate::FinalHoldoutJournalReceiptV1;
 use crate::HeldOutTarget;
-use crate::HoldoutUseDispositionV1;
 use crate::IndependentEvaluationBundleV1;
 use crate::IndependentEvaluationDispositionV1;
 use crate::LongitudinalTimeEvidenceV1;
@@ -345,6 +344,9 @@ impl ProductQualificationReceiptV1 {
     }
 }
 
+#[path = "product_runner_execution.rs"]
+mod execution;
+
 pub struct ProductEvaluationRunnerV1<S> {
     holdout: FencedFinalHoldoutOwnerV1<S>,
 }
@@ -387,75 +389,24 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
             return Err(ProductEvaluationError::Binding("final holdout manifest"));
         }
 
-        let holdout = self.holdout.consume(&product_plan.frozen_plan)?;
+        let consumed = self
+            .holdout
+            .consume_for_evaluation(&product_plan.frozen_plan)?;
         // Replaying the durable consumption is not permission to release the
         // holdout again, including after an indeterminate provider response.
-        match holdout.disposition {
-            HoldoutUseDispositionV1::Recorded => {}
-            HoldoutUseDispositionV1::IdempotentReplay => {
-                return Err(ProductEvaluationError::Binding(
-                    "final holdout already consumed",
-                ));
-            }
-        }
-        let mut inputs = provider.release_after_consumption(&holdout)?;
-        validate_released_inputs(&product_plan.frozen_plan, &inputs)?;
-        validate_comparable_observations(
-            &inputs.candidate_observations,
-            &inputs.baseline_observations,
-        )?;
-        normalize_unique_ids(&mut inputs.snapshot_ids)?;
-        normalize_unique_ids(&mut inputs.future_window_ids)?;
-
-        let candidate = evaluate_temporal_holdout(
-            candidate_plan,
-            &inputs.training,
-            &inputs.targets,
-            &inputs.candidate_observations,
-            &inputs.assignments,
-        )?;
-        let baseline = evaluate_temporal_holdout(
-            baseline_plan,
-            &inputs.training,
-            &inputs.targets,
-            &inputs.baseline_observations,
-            &inputs.assignments,
-        )?;
-        candidate.validate_integrity()?;
-        baseline.validate_integrity()?;
-
-        let metrics = derive_metric_gates(product_plan, &candidate.estimate, &baseline.estimate)?;
-        let (estimate_receipt_digest, support_audit_digest, confidence_receipt_digest) =
-            comparison_digests(&candidate, &baseline, &metrics);
-        let execution_digest = execution_digest(
-            &holdout,
-            product_plan,
-            &candidate,
-            &baseline,
-            &metrics,
-            &inputs.snapshot_ids,
-            &inputs.future_window_ids,
-            estimate_receipt_digest,
-            support_audit_digest,
-            confidence_receipt_digest,
-        );
-        let mut receipt = ProductTemporalEvaluationReceiptV1 {
-            holdout,
-            product_plan: product_plan.clone(),
-            candidate,
-            baseline,
-            metrics,
-            estimate_receipt_digest,
-            support_audit_digest,
-            confidence_receipt_digest,
-            snapshot_ids: inputs.snapshot_ids,
-            future_window_ids: inputs.future_window_ids,
-            execution_digest,
-            authority: AuthorityPosture::DENY_ALL,
-            receipt_seal: Digest32::ZERO,
+        let Some(consumed) = consumed else {
+            return Err(ProductEvaluationError::Binding(
+                "final holdout already consumed",
+            ));
         };
-        receipt.receipt_seal = product_evaluation_seal(&receipt)?;
-        Ok(receipt)
+        let inputs = provider.release_after_consumption(consumed.receipt())?;
+        execution::compute_from_owner_inputs(
+            product_plan,
+            candidate_plan,
+            baseline_plan,
+            consumed,
+            inputs,
+        )
     }
 
     pub fn qualification_bundle(
