@@ -1,0 +1,102 @@
+{
+  "schema": "hepta-native215-actual-pre-science-failure-v1",
+  "owner_source_commit": "1748adf9d1689b65f53fa13c10ab1e5bcff0375d",
+  "owner_protocol_sha256": "9e9341ca62613c8eafd8aa9dfa837adb2951437d3ee6a69390f61de2bf9c2aed",
+  "logical_request": {
+    "bytes": 1735,
+    "sha256": "96311f02c20ef086ad0b6ff746872d6dc356424b2a76f4d1e7eec998a373a9f3"
+  },
+  "original_h_request": {
+    "bytes": 6813,
+    "sha256": "3ae10b177620d67c4fc3c4495570c4a82d84264309c82f649f812560ae188eb7"
+  },
+  "transport_history": {
+    "initial_start": "UNKNOWN; not proof of zero execution",
+    "original_reads": "INVALID_ARGUMENT, no remote state inferred",
+    "independent_read_only_health": "authenticated and reachable; fixed SSH challenge",
+    "same_identity_reconciliation": "identical original payload; same session and boot; reused=false/running",
+    "final_original_terminal": "exited",
+    "exit_code": 1,
+    "capture_complete": true,
+    "new_semantic_identity": false,
+    "automatic_retry": false,
+    "control_plane_cost_seconds": null
+  },
+  "original_artifact_pins": {
+    "terminal_capture": {
+      "bytes": 1152,
+      "sha256": "f1eccdc5f654b5ff6803454daaa96d6e22c6eb4e74b689f8149b227aecff6d37"
+    },
+    "SOURCE_DELIVERY.json": {
+      "bytes": 691,
+      "sha256": "c888233cfaddb652ae39bdad91301cecdeec7b54d5587d86e8070030a329c0df"
+    },
+    "PROCESS_RESULT.json": {
+      "bytes": 931,
+      "sha256": "e075790c775fdba945e62d76dbb0e7a389617f91ccc9edf22ddde4b1dcea2d85"
+    },
+    "STDERR.log": {
+      "bytes": 513,
+      "sha256": "5dcfea958965606f4203fa40a6ad7eb4606bdcc5c39121ea763e129984e396db"
+    },
+    "STDOUT.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "OWNED_LAUNCH.json": {
+      "bytes": 1121,
+      "sha256": "09cce7971dc90b7a8e642704cbdbebc56836ae946d62ed23313e598332e4a3c0"
+    }
+  },
+  "actual_failure_order": [
+    {
+      "phase": "scientific entry before original program loading",
+      "source": "native_entry.py",
+      "line": 46,
+      "error_type": "TypeError",
+      "message": "runtime_record() missing 1 required positional argument: 'control_sha'",
+      "actual_signature": "runtime_record(control_path, control_sha)",
+      "source_sha256": "96520388e7712c8a8e52626e4493147f24f0f6e3f0bbc8c930728ba56151c759"
+    },
+    {
+      "phase": "owner after child reaped and immutable PROCESS_RESULT written",
+      "source": "owned_native.py",
+      "lines": [
+        117,
+        28
+      ],
+      "error_type": "AttributeError",
+      "message": "'tuple' object has no attribute 'get'",
+      "actual_return": "launch, result",
+      "source_sha256": "8757bcae47d800b077085b07a9d053e4231071c062ca97b44ef2c2e3c1206d9a"
+    }
+  ],
+  "causal_scope": {
+    "original_run_py_entered": false,
+    "native_elf_executions": 0,
+    "model_forwards": 0,
+    "graph_dp": 0,
+    "optimizer_calls": 0,
+    "basis": "Authenticated entry source calls runtime_record before reading/executing run.py; missing required positional argument raises before runtime_record's function body. Original child traceback identifies that exact call.",
+    "not_inferred_from_cpu_or_missing_files": true,
+    "original_raw_logs_retained_privately": true
+  },
+  "actual_process": {
+    "terminal": "FAILED",
+    "child_exit_code": 1,
+    "child_reaped": true,
+    "cleanup_certain": true,
+    "process_group_terminated": true,
+    "scientific_cost_complete": true,
+    "scientific_cpu_seconds": 0.10436499999999999,
+    "scientific_wall_seconds": 0.10668137999891769,
+    "max_rss_kib": 36596,
+    "outer_self_cpu_snapshot": 0.057396,
+    "outer_cpu_after_snapshot_seconds": null,
+    "source_phase_cpu_prefix": 0.024308999999999997,
+    "source_phase_wall_seconds": 0.03622762500162935,
+    "source_cpu_not_added_twice": true
+  },
+  "review_correction": "Earlier static no-blocker conclusions and eight manufactured dictionary/archive controls did not exercise the actual helper APIs. They do not qualify this adapter. The two real interface mismatches must be fixed and tested using the pinned original helpers before any new scientific entry.",
+  "future_amendment_rule": "Original failed key/payload and owned tree remain immutable. Only a separately identified pre-science adapter revision may proceed after meaningful whole-chain controls and review; original five targets, native ELF and mathematical protocol remain fixed."
+}
