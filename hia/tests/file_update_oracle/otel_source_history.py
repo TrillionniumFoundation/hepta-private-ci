@@ -83,7 +83,8 @@ def restore_predecessor(repo, actual, predecessor_identity):
         from . import combined_source_history as combined
         external_history, _ = external._history()
         fleet_history, _ = fleet._history()
-        if actual_identity == combined.COMBINED:
+        from . import dalek5_source_history as dalek
+        if actual_identity == combined.COMBINED or dalek.matches_pair(actual):
             combined_admission = combined.restore_predecessor(repo, actual, history["current_files"])
             restored = combined_admission["restored"]
         elif actual_identity == external_history["current_files"]:
@@ -103,7 +104,10 @@ def restore_predecessor(repo, actual, predecessor_identity):
     if _pair_identity(restored) != predecessor_identity:
         raise RuntimeError("OTEL inverse did not recover the complete OAuth2 pair")
     bazel_data, bazel_binding = _read(Path(repo) / "MODULE.bazel.lock")
-    if _identity(bazel_data) != history["bazel_lock"]:
+    from .dalek5_source_history import bazel_matches
+    dalek_projection = (combined_admission["report"].get("dalek5_source_history")
+                        if combined_admission is not None else None)
+    if not bazel_matches(bazel_data, bazel_binding, history["bazel_lock"], dalek_projection):
         raise RuntimeError("OTEL current Bazel dependency lock changed")
     crate = _crate(repo, history)
     _, helper_binding = _read(__file__)
@@ -125,7 +129,9 @@ def restore_predecessor(repo, actual, predecessor_identity):
         report["projected_otel_files"] = history["current_files"]
     if combined_admission is not None:
         report["combined_source_history"] = combined_admission["report"]
-        report["workspace_variant"] = "codex-external-and-windows-fleet-20261128"
+        report["workspace_variant"] = ("codex-dalek5-external-and-windows-fleet-20261129"
+                                       if dalek_projection is not None else
+                                       "codex-external-and-windows-fleet-20261128")
         report["projected_otel_files"] = history["current_files"]
     return {"restored": restored, "report": report}
 

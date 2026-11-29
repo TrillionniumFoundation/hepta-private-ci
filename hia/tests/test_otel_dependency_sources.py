@@ -24,13 +24,18 @@ class OtelDependencySourceTests(unittest.TestCase):
             "a2014bc6bfa1c1c9957edb3f14f8ae7d9ddcc095:" + p])
             for p in admission.ROOT_FILES}
 
+        from file_update_oracle import dalek5_source_history as dalek
+        cls.dalek_fixture = dalek.capture(REPO) if dalek.matches_pair(cls.current) else None
+        cls.fixture_bazel = (cls.dalek_fixture["restored"]["MODULE.bazel.lock"]
+                             if cls.dalek_fixture is not None else
+                             (REPO / "MODULE.bazel.lock").read_bytes())
         cls.external_fixture = None
         if admission._pair_identity(cls.current) != cls.history["current_files"]:
             from file_update_oracle import combined_source_history as combined
             from file_update_oracle import external_migration_source_history as external
             from file_update_oracle import windows_fleet_source_history as fleet
             identity = admission._pair_identity(cls.current)
-            if identity == combined.COMBINED:
+            if identity == combined.COMBINED or cls.dalek_fixture is not None:
                 cls.external_fixture = combined.restore_predecessor(REPO, cls.current, cls.history["current_files"])
                 cls.verify_fixture = staticmethod(combined.verify_predecessor)
             elif identity == external._history()[0]["current_files"]:
@@ -45,6 +50,9 @@ class OtelDependencySourceTests(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
+        if cls.dalek_fixture is not None:
+            from file_update_oracle.dalek5_source_history import verify
+            verify(cls.dalek_fixture)
         if cls.external_fixture is not None:
             cls.verify_fixture(cls.external_fixture)
 
@@ -58,7 +66,7 @@ class OtelDependencySourceTests(unittest.TestCase):
             target = self.root / path
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
-        (self.root / "MODULE.bazel.lock").write_bytes((REPO / "MODULE.bazel.lock").read_bytes())
+        (self.root / "MODULE.bazel.lock").write_bytes(self.fixture_bazel)
 
     def admit(self):
         return admission.admit_workspace_sources(self.root, self.original)

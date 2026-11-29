@@ -34,11 +34,14 @@ def main():
     report={"schema":"codex.hia.combined-dependency-source-controls.v1","passed":False,"tests":0,"controls":[],"failures":[],"errors":[]}
     try:
         actual={p:(repo/p).read_bytes() for p in admission.ROOT_FILES}
-        if admission._pair_identity(actual)!=combined.COMBINED:raise RuntimeError("combined control requires exact physical pair")
+        from file_update_oracle import dalek5_source_history as dalek
+        successor=dalek.matches_pair(actual)
+        if admission._pair_identity(actual)!=combined.COMBINED and not successor:raise RuntimeError("combined control requires exact physical pair")
         proof=admission.admit_workspace_sources(repo,original)
         assert proof["restored"]==original
-        assert [x["complete_package_inverses"] for x in proof["report"]["inverse"]]==[2,1,1,4,24]
+        assert [x["complete_package_inverses"] for x in proof["report"]["inverse"]]==([4,2,1,1,4,24] if successor else [2,1,1,4,24])
         nested=proof["report"]["oauth2_source_history"]["otel_source_history"]["combined_source_history"]
+        assert ("dalek5_source_history" in nested)==successor
         assert len(nested["external_crate"]["files"])==68
         assert {p:len(v["files"]) for p,v in nested["fleet_crates"].items()}=={fleet.CRATES[0]:21,fleet.CRATES[1]:14}
         assert not proof["report"]["dependency_graph_equivalence_claimed"]
@@ -81,7 +84,7 @@ def main():
         for p in admission.ROOT_FILES:
             control("input-byte-drift-"+p,p,"mutate","unreviewed or mixed workspace dependency source pair")
             control("terminal-inode-"+p,p,"inode","captured dependency source identity changed",True)
-        control("bazel-lock-byte-drift","MODULE.bazel.lock","mutate","combined Bazel lock differs")
+        control("bazel-lock-byte-drift","MODULE.bazel.lock","mutate","unreviewed or mixed Dalek source triple" if successor else "combined Bazel lock differs")
         control("bazel-terminal-inode","MODULE.bazel.lock","inode","captured OAuth2 source identity changed",True)
         admission.verify_workspace_sources(proof)
         report["tests"]=len(report["controls"])

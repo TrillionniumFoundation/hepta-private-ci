@@ -103,6 +103,12 @@ def admit_workspace_sources(repo, originals):
                                  "restored_files": fleet["predecessor_files"]})
             if "combined_source_history" in outer:
                 combined = outer["combined_source_history"]
+                if "dalek5_source_history" in combined:
+                    projection = combined["dalek5_source_history"]
+                    observed.append({"name": "dalek5-source", "from": "dalek5-external-and-windows-fleet",
+                                     "to": "external-and-windows-fleet",
+                                     "complete_package_inverses": projection["package_inverses"],
+                                     "restored_files": combined["projected_combined_files"]})
                 observed.append({"name": "external-and-windows-fleet-source",
                                  "from": "external-and-windows-fleet", "to": "otel-time",
                                  "complete_package_inverses": 2,

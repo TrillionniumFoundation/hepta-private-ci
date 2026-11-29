@@ -45,6 +45,21 @@ def project(actual, h):
         raise RuntimeError("Dalek inverse did not recover exact predecessor triple")
     return result
 
+def matches_pair(actual):
+    """Recognize only the complete exact successor manifest and Cargo lock."""
+    h, _ = history()
+    pair = h["paths"][:2]
+    return set(actual) == set(pair) and all(git_blob(actual[p]) == h["current"][p] for p in pair)
+
+def bazel_matches(data, binding, expected, projection):
+    """Only the admitted successor can project the regenerated physical Bazel lock."""
+    if _identity(data) == expected:
+        return projection is None
+    if projection is None:
+        return False
+    return (binding == projection["actual"]["MODULE.bazel.lock"]
+            and projection["restored"]["MODULE.bazel.lock"] == expected)
+
 def capture(repo):
     h, hb = history()
     files = {p: _read(Path(repo) / p) for p in h["paths"]}

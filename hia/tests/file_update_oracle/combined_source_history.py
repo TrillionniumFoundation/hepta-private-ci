@@ -33,15 +33,28 @@ def restore_predecessor(repo,actual,predecessor_identity):
     physical={p:_read(repo/p) for p in ROOT_FILES}
     if {p:v[0] for p,v in physical.items()}!=actual:
         raise RuntimeError("combined source input differs from physical pair")
-    restored=_project(actual,e,f,predecessor_identity)
+    projection=None
+    from . import dalek5_source_history as dalek
+    if dalek.matches_pair(actual):
+        successor=dalek.capture(repo)
+        projection=successor["report"]
+        if any(projection["actual"][p]!=physical[p][1] for p in ROOT_FILES):
+            raise RuntimeError("combined source changed during Dalek capture")
+        projected={p:successor["restored"][p] for p in ROOT_FILES}
+    else:
+        projected=actual
+    restored=_project(projected,e,f,predecessor_identity)
     bazel,bb=_read(repo/"MODULE.bazel.lock")
-    if _identity(bazel)!=e["bazel_lock"] or _identity(bazel)!=f["bazel_lock"]:
+    if not dalek.bazel_matches(bazel,bb,e["bazel_lock"],projection) or not dalek.bazel_matches(bazel,bb,f["bazel_lock"],projection):
         raise RuntimeError("combined Bazel lock differs")
     report={"schema":"codex.hia.combined-dependency-source-admission.v1","repo":str(repo),
         "actual_files":{p:v[1] for p,v in physical.items()},"predecessor_files":predecessor_identity,
         "bazel_lock":bb,"histories":[eh,fh],"helpers":[_read(p)[1] for p in (__file__,external.__file__,fleet.__file__)],
         "external_crate":external._crate(repo,e),"fleet_crates":fleet._crates(repo,f),
         "dependency_graph_equivalence_claimed":False,"windows_execution_qualified":False}
+    if projection is not None:
+        report["dalek5_source_history"]=projection
+        report["projected_combined_files"]=COMBINED
     result={"restored":restored,"report":report}
     verify_predecessor(result)
     return result
@@ -50,6 +63,9 @@ def verify_predecessor(admission):
     for binding in [*report["actual_files"].values(),report["bazel_lock"],*report["histories"],*report["helpers"]]:
         if _read(binding["path"])[1]!=binding:
             raise RuntimeError("combined captured identity changed: "+binding["path"])
+    if "dalek5_source_history" in report:
+        from .dalek5_source_history import verify as verify_dalek
+        verify_dalek({"report":report["dalek5_source_history"]})
     e,_=external._history()
     f,_=fleet._history()
     if external._crate(report["repo"],e)!=report["external_crate"] or fleet._crates(report["repo"],f)!=report["fleet_crates"]:

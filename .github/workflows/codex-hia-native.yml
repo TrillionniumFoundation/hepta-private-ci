@@ -1993,6 +1993,23 @@ jobs:
             codex-rs/hepta-fleet
             codex-rs/utils/path-utils
           sparse-checkout-cone-mode: false
+      - name: Check out immutable pre-Dalek combined dependency controls
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: e0681c297e258796fe477e764c37828f3e494ea7
+          path: dependency-combined-parent
+          persist-credentials: false
+          sparse-checkout: |
+            hia/tests
+            MODULE.bazel.lock
+            codex-rs/Cargo.toml
+            codex-rs/Cargo.lock
+            codex-rs/third_party/oauth2-5.0.0
+            codex-rs/otel
+            codex-rs/external-agent-migration
+            codex-rs/hepta-fleet
+            codex-rs/utils/path-utils
+          sparse-checkout-cone-mode: false
       - name: Verify immutable source controls and actual OAuth2 custody
         shell: bash
         run: |
@@ -2103,6 +2120,17 @@ jobs:
             --repo "$GITHUB_WORKSPACE/dependency-platform-parent" --original-root "$GITHUB_WORKSPACE/codex" \
             --report "$RUNNER_TEMP/hia-dependency-otel-platform-controls.json" \
             2>&1 | tee "$RUNNER_TEMP/hia-dependency-otel-platform-controls.log"
+          test "$(git -C dependency-combined-parent rev-parse HEAD)" = e0681c297e258796fe477e764c37828f3e494ea7
+          test "$(git -C dependency-combined-parent rev-parse HEAD:hia/tests/test_combined_dependency_sources.py)" = 79bb0578812625c8ff3848b2939cd1332d8a9dcb
+          python3 -B dependency-combined-parent/hia/tests/test_combined_dependency_sources.py \
+            --repo "$GITHUB_WORKSPACE/dependency-combined-parent" --original-root "$GITHUB_WORKSPACE/codex" \
+            --report "$RUNNER_TEMP/hia-dependency-combined-parent-controls.json" \
+            2>&1 | tee "$RUNNER_TEMP/hia-dependency-combined-parent-controls.log"
+          test -z "$(git -C dependency-combined-parent status --porcelain)"
+          git -C codex fetch --no-tags "$GITHUB_WORKSPACE/dependency-combined-parent" e0681c297e258796fe477e764c37828f3e494ea7
+          python3 -B codex/hia/tests/test_dalek5_source_history.py \
+            --repo "$GITHUB_WORKSPACE/codex" --report "$RUNNER_TEMP/hia-dependency-dalek5-controls.json" \
+            2>&1 | tee "$RUNNER_TEMP/hia-dependency-dalek5-controls.log"
           python3 -B codex/hia/tests/test_combined_dependency_sources.py \
             --repo "$GITHUB_WORKSPACE/codex" --original-root "$GITHUB_WORKSPACE/codex" \
             --report "$RUNNER_TEMP/hia-dependency-combined-controls.json" \
@@ -2110,7 +2138,9 @@ jobs:
           python3 - <<'PY'
           import json, os, pathlib
           root = pathlib.Path(os.environ["RUNNER_TEMP"])
-          for name, count in [("otel-time", 14), ("otel-platform", 14), ("combined", 27)]:
+          dalek = json.loads((root / "hia-dependency-dalek5-controls.json").read_bytes())
+          assert dalek["passed"] and dalek["tests"] == 17, dalek
+          for name, count in [("otel-time", 14), ("otel-platform", 14), ("combined-parent", 27), ("combined", 27)]:
               report = json.loads((root / f"hia-dependency-{name}-controls.json").read_bytes())
               assert report["passed"] and report["tests"] == count, report
               assert not report["errors"] and not report["failures"], report
@@ -2137,6 +2167,10 @@ jobs:
             ${{ runner.temp }}/hia-dependency-otel-platform-controls.log
             ${{ runner.temp }}/hia-dependency-combined-controls.json
             ${{ runner.temp }}/hia-dependency-combined-controls.log
+            ${{ runner.temp }}/hia-dependency-combined-parent-controls.json
+            ${{ runner.temp }}/hia-dependency-combined-parent-controls.log
+            ${{ runner.temp }}/hia-dependency-dalek5-controls.json
+            ${{ runner.temp }}/hia-dependency-dalek5-controls.log
             ${{ runner.temp }}/hia-dependency-external-controls.json
             ${{ runner.temp }}/hia-dependency-external-controls.log
             ${{ runner.temp }}/hia-dependency-windows-fleet-controls.json
