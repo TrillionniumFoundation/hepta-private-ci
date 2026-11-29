@@ -183,8 +183,24 @@ jobs:
           test ! -L "$bwrap"
           test -x "$bwrap"
           "$bwrap" --version | tee "$RUNNER_TEMP/external-clock-owners/bwrap-version.log"
-          sha256sum "$bwrap" > "$RUNNER_TEMP/external-clock-owners/bwrap.sha256"
-          digest=$(cut -d ' ' -f 1 "$RUNNER_TEMP/external-clock-owners/bwrap.sha256")
+          # The remote sandbox fixture re-enters the integration-test executable in
+          # debug/deps; its resolver also searches the parent codex-resources directory.
+          # Keep both supported layouts bound to the same original vendored binary.
+          resources="$CARGO_TARGET_DIR/debug/codex-resources"
+          test ! -L "$resources"
+          mkdir -p "$resources"
+          resource="$resources/bwrap"
+          test ! -L "$resource"
+          if [[ -e "$resource" ]]; then
+            cmp -- "$bwrap" "$resource"
+          else
+            install -m 0755 -- "$bwrap" "$resource"
+          fi
+          test -f "$resource"
+          test -x "$resource"
+          cmp -- "$bwrap" "$resource"
+          sha256sum "$bwrap" "$resource" > "$RUNNER_TEMP/external-clock-owners/bwrap.sha256"
+          digest=$(cut -d ' ' -f 1 "$RUNNER_TEMP/external-clock-owners/bwrap.sha256" | sort -u)
           [[ "$digest" =~ ^[0-9a-f]{64}$ ]]
           if [[ -v CODEX_BWRAP_SHA256 ]]; then
             test "$CODEX_BWRAP_SHA256" = "$digest"
@@ -207,7 +223,7 @@ jobs:
             test ! -L "$CARGO_TARGET_DIR/debug/$name"
             test -x "$CARGO_TARGET_DIR/debug/$name"
           done
-          sha256sum "$CARGO_TARGET_DIR/debug/"{bwrap,codex-code-mode-host,test_stdio_server,codex} \
+          sha256sum "$CARGO_TARGET_DIR/debug/"{bwrap,codex-resources/bwrap,codex-code-mode-host,test_stdio_server,codex} \
             > "$RUNNER_TEMP/external-clock-owners/default-fixtures.sha256"
           env -u CODEX_HIA_NATIVE_LIB_DIR cargo nextest list --locked \
             -p codex-app-server --profile default --message-format json \
@@ -236,7 +252,7 @@ jobs:
             test ! -L "$CARGO_TARGET_DIR/debug/$name"
             test -x "$CARGO_TARGET_DIR/debug/$name"
           done
-          sha256sum "$CARGO_TARGET_DIR/debug/"{bwrap,codex-code-mode-host,test_stdio_server,codex} \
+          sha256sum "$CARGO_TARGET_DIR/debug/"{bwrap,codex-resources/bwrap,codex-code-mode-host,test_stdio_server,codex} \
             > "$RUNNER_TEMP/external-clock-owners/native-fixtures.sha256"
           cargo nextest list --locked -p codex-app-server \
             --features codex-app-server/hia-native \
