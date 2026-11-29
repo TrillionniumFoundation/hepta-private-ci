@@ -1,11 +1,14 @@
 name: WSP fresh exact statistical controls
 on:
-  push:
-    branches: [research/wsp-renewal-fresh-exact-statistics-20261129-71c4]
+  pull_request:
+    paths:
+      - qualification/wsp_renewal_fresh_statistics_20261129/**
+      - .github/workflows/wsp-fresh-exact-statistics.yml
 permissions:
   contents: read
 jobs:
   exact-statistics:
+    if: github.head_ref == 'dot/renewal-fresh-dyadic-bound-20261129'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -15,7 +18,7 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
-      - name: Authenticate source and exercise nine manufactured statistical controls
+      - name: Authenticate source and exercise ten manufactured statistical controls
         env:
           PYTHONDONTWRITEBYTECODE: '1'
           PYTHONPATH: qualification/wsp_renewal_fresh_statistics_20261129
@@ -31,6 +34,8 @@ jobs:
               if name.endswith(".py"): ast.parse(raw,filename=name)
           for name,expected in p["design_sources"].items():
               assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==expected,name
+          import exact_confirmation as c
+          assert p["fixed_difference_bound"]==dict(numerator=c.B.numerator,denominator=c.B.denominator,f64_hex=c.B_F64_HEX)
           print("SOURCE_PASS actual_entropy=0 actual_worlds=0 model_calls=0")
           PY
           python -B -m unittest discover -s qualification/wsp_renewal_fresh_statistics_20261129 -p test_exact_confirmation.py -v
