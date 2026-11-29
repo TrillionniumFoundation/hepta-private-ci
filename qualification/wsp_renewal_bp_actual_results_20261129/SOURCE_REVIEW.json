@@ -1,0 +1,25 @@
+{
+ "source_commit": "cb03c28a8abfb1f4b5106456c36b46fb059044e7",
+ "protocol_sha256": "a75a6c6067d3f48cb2c62a84dafe954abafc4abd819455ba11e5ff98ec34a92f",
+ "supervisor_sha256": "5848a005302f3b5b2a1373b75caa04c430fdd745eafc428fd728c8f9fa8a40aa",
+ "review_mode": "STATIC_ONLY_NO_NEW_BP_RUN",
+ "closed_findings": [
+  "Per-parent spawn/preexec/log-open errors retained as KEEP with actual process usage and original traceback.",
+  "Missing/truncated or non-boolean child admission records retained without stopping remaining parents.",
+  "Return code and timeout prevent adoption of a child reporting admitted=true when process did not complete successfully."
+ ],
+ "method_budget_candidate_changes": false,
+ "remaining_blocking_findings": [],
+ "scope": "Source peer review only; await final CI and root's unique five-parent execution instruction.",
+ "reviewed_initial_source": "e0fd0580afc25ffb13b7f179dba4d74c0e05655f",
+ "actual_execution_after_final_ci": true,
+ "final_ci": {
+  "run_id": 46281277518,
+  "job_id": 141403795443,
+  "tests": 11,
+  "conclusion": "success"
+ },
+ "readback_verification": "All five PROCESS_RESULT original bytes matched the hashes and sizes recorded at owned-process exit. Each raw model hash also matched the exit manifest.",
+ "method_scope": "One predeclared analytic-gradient training baseline; original GEN only; no claim of equal actual CPU or superiority over all training.",
+ "reconstruction": "Initial soft objective inferred from step1 only when observed objective < recorded best; no extra forward."
+}
