@@ -1,0 +1,122 @@
+{
+  "schema": "hepta-fresh-cloud-capacity-design-v1",
+  "status": "DRAFT_CAPACITY_ONLY_NOT_EXECUTABLE",
+  "source_methods_unchanged": true,
+  "entropy_draws": 0,
+  "model_evaluations": 0,
+  "cloud_allocations": 0,
+  "profile_deployment": false,
+  "formal_profile_source": "30ec7cd96657644d10e25d3169537df2b2299594",
+  "profile_selector": "research-3600s-128m-v1",
+  "code_max_bytes": 262144,
+  "source_bundle_max_bytes": 1048576,
+  "jobs": [
+    {
+      "fit": 11,
+      "domain": "IID",
+      "start": 0,
+      "count": 512
+    },
+    {
+      "fit": 11,
+      "domain": "OOD",
+      "start": 512,
+      "count": 512
+    },
+    {
+      "fit": 23,
+      "domain": "IID",
+      "start": 1024,
+      "count": 512
+    },
+    {
+      "fit": 23,
+      "domain": "OOD",
+      "start": 1536,
+      "count": 512
+    }
+  ],
+  "entropy": {
+    "one_future_OS_draw_bytes": 65536,
+    "per_job_complete_table_bytes": 16384,
+    "seeds_per_world_bytes": 32,
+    "draw_before_all_models": true,
+    "all_schedules_sealed_before_job1": true
+  },
+  "parent_gzip_pins": {
+    "11": {
+      "bytes": 172526,
+      "sha256": "fd4e8104066879320811d8276eb96ff524fcb224f80aab4dd20dacb4a9d628e9"
+    },
+    "23": {
+      "bytes": 172558,
+      "sha256": "2037bf93f45bf19cd27f73201e57bedc41ddea08243728eaa466d8f7e3555693"
+    }
+  },
+  "per_head_complete_bytes": 1568,
+  "per_job_cpu_seconds": 480,
+  "per_job_scientific_wall_seconds": 540,
+  "per_job_formal_wall_seconds": 600,
+  "per_job_state_cap": 312500,
+  "collection": {
+    "files": 32,
+    "group_files": 29,
+    "world_max_bytes": 33554432,
+    "group_max_bytes": 67108864,
+    "all_groups_max_bytes": 469762048,
+    "current_world_max_bytes": 33554432,
+    "manifest_max_bytes": 4194304,
+    "ledger_max_bytes": 4194304,
+    "total_max_bytes": 511705088,
+    "explicit_collect_max_bytes": 536870912,
+    "whole_study_max_bytes": 2147483648,
+    "temporary_duplicate_max_bytes": 67108864,
+    "named_scientific_peak_bytes": 578813952,
+    "minimum_owned_workspace_reserve_bytes": 671088640,
+    "log_and_receipt_reserve_bytes": 25165824,
+    "whole_job_retained_max_bytes": 536870912,
+    "retention_plus_replacement_peak_bytes": 603979776,
+    "observed_log_overrun": "retain and declare budget failure; polling is not hard truncation"
+  },
+  "capacity_evidence": {
+    "kind": "V8 exact construction of synthetic all-zero complete files; Python control pending",
+    "cases": [
+      {
+        "fit": 11,
+        "domain": "IID",
+        "complete_code_bytes": 260578,
+        "remaining_bytes": 1566,
+        "synthetic_code_sha256": "ba2b6555951cf5287ba02793eb78b1853272d239ae266ac808177a5c2aabc342"
+      },
+      {
+        "fit": 11,
+        "domain": "OOD",
+        "complete_code_bytes": 260580,
+        "remaining_bytes": 1564,
+        "synthetic_code_sha256": "93309dc1c855d5b1533faf7182ae112d3ba41ce46ebbf51e608771f309ad0d32"
+      },
+      {
+        "fit": 23,
+        "domain": "IID",
+        "complete_code_bytes": 260625,
+        "remaining_bytes": 1519,
+        "synthetic_code_sha256": "e431d9cba68456e215badb52f6afb2a3825148f769c3d73d02151ac7a61f5c00"
+      },
+      {
+        "fit": 23,
+        "domain": "OOD",
+        "complete_code_bytes": 260625,
+        "remaining_bytes": 1519,
+        "synthetic_code_sha256": "fbbe96ec2cdda2abaf0a2fcc5b3d1dc45ee136e036a0f3e46f2d625ea318f0b8"
+      }
+    ]
+  },
+  "remaining": [
+    "Complete cohort/history and statistical source seal",
+    "Exact public source bundle and final entry API",
+    "Actual numerical environment and whole working-directory budget qualification",
+    "New resource release installation and official readiness",
+    "Real private input and complete code byte seal before one entropy draw",
+    "Whole-world writer and failure-prefix collection integration"
+  ]
+}

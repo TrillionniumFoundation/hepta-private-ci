@@ -1,0 +1,34 @@
+name: WSP fresh cloud capacity controls
+on:
+  pull_request:
+    paths:
+      - qualification/wsp_renewal_fresh_cloud_mapping_20261129/**
+      - .github/workflows/wsp-fresh-cloud-capacity.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capacity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.11"
+      - name: Complete input and raw retention controls, no entropy or models
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          python -B -m unittest discover -s qualification/wsp_renewal_fresh_cloud_mapping_20261129 -p 'test_*.py' -v
+          python -B qualification/wsp_renewal_fresh_cloud_mapping_20261129/inline_capacity.py
+          git diff --check
+          git diff --exit-code
