@@ -308,6 +308,7 @@ mod circuit_cell_representation_encoder;
 mod circuit_credit;
 mod circuit_learning_delivery;
 mod circuit_task;
+mod circuit_task_input_archive;
 #[cfg(target_os = "linux")]
 mod cpu_policy;
 #[cfg(target_os = "linux")]
@@ -552,6 +553,7 @@ pub use circuit_task::CircuitTaskReceiptV1;
 pub use circuit_task::CircuitTaskRequestV1;
 pub use circuit_task::CircuitTaskRuntimeBootstrapV1;
 pub use circuit_task::circuit_task_channel_v1;
+pub use circuit_task_input_archive::CircuitTaskInputArchiveV1;
 pub use client::AgentdClient;
 pub use codex_hepta_agent_protocol::AGENTD_CAPABILITY_AUTOMATION_CALENDAR_V2;
 pub use codex_hepta_agent_protocol::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT;
