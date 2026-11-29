@@ -1,5 +1,5 @@
 {
-  "schema": "hepta.fixed-upper.fresh-statistics.controls.v1",
+  "schema": "hepta.fixed-upper.fresh-statistics.controls.v2",
   "status": "PURE_CONTROLS_NO_ENTROPY_NO_MODEL",
   "design_commit": "e5c34f79db569c32d617c844117a14756b0e8c11",
   "design_sources": {
@@ -8,9 +8,9 @@
     "qualification/wsp_renewal_upper_fresh_design_20261129/DESIGN_DRAFT.json": "64fed3780f7f30e2dd70fab220858f748e9b7b7ecf9538c5499aa4a25220b1d4"
   },
   "sources": {
-    "exact_confirmation.py": "f7aa11607aed2eff12996c0a6356279d177b610b36ab8523c5c5c9f97529c695",
-    "test_exact_confirmation.py": "8883c763f16af9cab6a26892a5d08bf8a71fc3b67b84795db092d46f68f222ae",
-    "THEORY.md": "b9c27607b8787f7fe34a18ba1a45ed63530a614abcf3bc5fcf916135966405e5"
+    "exact_confirmation.py": "f8e8f217b8e6c46755fe3135b8a70e27b8820aeb4fa662958221917faf9cf338",
+    "test_exact_confirmation.py": "24685b649838cd95bf9eb971d42327426b572d1c374c941e0b00eddbedd14c0d",
+    "THEORY.md": "8bea3f323dee87484e64a7fb1a6c2f6f74a98d19d37bad4dbdcc6ed280b2af79"
   },
   "strata": [
     "11/IID",
@@ -29,10 +29,14 @@
     "numerator": 1,
     "denominator": 20
   },
-  "fixed_difference_bound": 5,
+  "fixed_difference_bound": {
+    "numerator": 985162418768771,
+    "denominator": 281474976710656,
+    "f64_hex": "0x1.c000000225c18p+1"
+  },
   "maximum_integer_bits": 1048576,
   "maximum_complete_certificate_bytes": 65536,
-  "controls": 9,
+  "controls": 10,
   "actual_entropy": 0,
   "actual_model_calls": 0,
   "actual_worlds": 0,
@@ -78,5 +82,9 @@
     "model_calls": 0,
     "scope": "Exact V8 BigInt check of source-bound scalar inequalities only; does not authenticate any new graph/host or replace symbolic proof."
   },
-  "scope": "Only fixed arithmetic and interface qualification; complete fresh execution/resource mapping still DRAFT."
+  "scope": "Only fixed arithmetic and interface qualification; complete fresh execution/resource mapping still DRAFT.",
+  "tight_range_review": {
+    "commit": "312098fedfb300a548f2221bae738ffdcdd90f29",
+    "decimal_rational": "3500000001/1000000000"
+  }
 }
