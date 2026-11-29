@@ -3,7 +3,7 @@ import hashlib
 import json
 import math
 import unittest
-from cell_admission import FITS, initial_or_continued, may_start_parent, require_all_preflight
+from cell_admission import FITS, checked_json, initial_or_continued, may_start_parent, require_all_preflight
 
 
 def previous(states=None):
@@ -50,6 +50,10 @@ class AdmissionTests(unittest.TestCase):
 
     def test_no_extra_job_or_changed_identity_or_reordered_prefix(self):
         r,l=previous()
+        for index in (True,1.0,2.0):
+            with self.assertRaises(ValueError):initial_or_continued(index,"fixed",packed(r,l))
+        for raw in (b'{"key":1,"key":2}',b'{"key":NaN}'):
+            with self.assertRaises(ValueError):checked_json(raw,hashlib.sha256(raw).hexdigest())
         with self.assertRaises(ValueError):initial_or_continued(3,"fixed",packed(r,l))
         with self.assertRaises(ValueError):initial_or_continued(2,"different",packed(r,l))
         l["parents"][2],l["parents"][3]=l["parents"][3],l["parents"][2]

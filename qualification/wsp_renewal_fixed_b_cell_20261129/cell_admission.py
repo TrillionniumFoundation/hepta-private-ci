@@ -13,10 +13,21 @@ FILE_CAP = 32 << 20
 def checked_json(raw, sha256):
     if len(raw) > FILE_CAP or hashlib.sha256(raw).hexdigest() != sha256:
         raise ValueError("prior immutable receipt bytes differ")
-    return json.loads(raw)
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("duplicate prior JSON key")
+            result[key] = value
+        return result
+    def invalid(value):
+        raise ValueError("nonfinite prior JSON constant")
+    return json.loads(raw, object_pairs_hook=unique, parse_constant=invalid)
 
 
 def initial_or_continued(job_index, study_identity, previous=None):
+    if type(job_index) is not int:
+        raise ValueError("exact integer job index required")
     if job_index == 1:
         if previous is not None:
             raise ValueError("first job cannot have prior input")

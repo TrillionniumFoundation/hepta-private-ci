@@ -1,0 +1,69 @@
+"""Small actual owned processes; no private inputs, model calls or cloud jobs."""
+import json
+import os
+from pathlib import Path
+import tempfile
+import time
+from unittest.mock import patch
+import unittest
+from cell_process import launch_owned
+
+
+class ProcessTests(unittest.TestCase):
+    def test_fork_keeps_official_group_and_waits_for_all_child_cpu(self):
+        with tempfile.TemporaryDirectory() as root:
+            directory=Path(root)/"attempt"
+            def task(work,budget,stage):
+                stage("SYNTHETIC")
+                work["synthetic_iterations"]=1
+                return dict(status="SYNTHETIC_COMPLETED",process_group=os.getpgrp())
+            receipt=launch_owned(directory,task,{},lambda:None)
+            result=json.loads((directory/"RESULT.json").read_text())
+            self.assertEqual(result["process_group"],os.getpgrp())
+            self.assertTrue(receipt["child_reaped"])
+            self.assertTrue(receipt["scientific_result_qualified"])
+            self.assertGreater(receipt["waited_child_cpu_seconds"],0)
+            self.assertEqual(receipt["unresolved_upper_if_incomplete"],None)
+
+    def test_external_timeout_kills_owned_child_and_preserves_unknown_work_bound(self):
+        with tempfile.TemporaryDirectory() as root,patch("cell_process.PARENT_WALL",.08):
+            def task(work,budget,stage):
+                stage("SYNTHETIC_BLOCK")
+                time.sleep(2)
+                return dict(status="SHOULD_NOT_COMPLETE")
+            directory=Path(root)/"attempt"
+            receipt=launch_owned(directory,task,{},lambda:None)
+            self.assertTrue(receipt["wall_timeout"])
+            self.assertTrue(receipt["child_reaped"])
+            self.assertFalse(receipt["scientific_result_qualified"])
+            self.assertEqual(receipt["exit_code"],-9)
+            self.assertTrue((directory/"STARTED.json").exists())
+            self.assertIsNotNone(receipt["unresolved_upper_if_incomplete"])
+
+    def test_failed_phase_retains_cost_and_cannot_be_reused(self):
+        with tempfile.TemporaryDirectory() as root:
+            directory=Path(root)/"attempt"
+            def task(work,budget,stage):
+                work["attempted_synthetic_operation"]=1
+                raise ValueError("synthetic failure")
+            receipt=launch_owned(directory,task,{},lambda:None)
+            result=json.loads((directory/"RESULT.json").read_text())
+            self.assertFalse(receipt["scientific_result_qualified"])
+            self.assertEqual(result["work"]["attempted_synthetic_operation"],1)
+            before=(directory/"PROCESS_RECEIPT.json").read_bytes()
+            with self.assertRaises(FileExistsError):
+                launch_owned(directory,task,{},lambda:None)
+            self.assertEqual((directory/"PROCESS_RECEIPT.json").read_bytes(),before)
+
+    def test_spawn_failure_is_durable_and_not_retryable(self):
+        with tempfile.TemporaryDirectory() as root,patch("cell_process.os.fork",side_effect=OSError("fork denied")):
+            directory=Path(root)/"attempt"
+            receipt=launch_owned(directory,lambda *a:None,{},lambda:None)
+            self.assertFalse(receipt["child_created"])
+            self.assertTrue(receipt["attempt_started"])
+            self.assertFalse(receipt["scientific_result_qualified"])
+            self.assertTrue((directory/"PROCESS_RECEIPT.json").exists())
+
+
+if __name__=="__main__":
+    unittest.main()

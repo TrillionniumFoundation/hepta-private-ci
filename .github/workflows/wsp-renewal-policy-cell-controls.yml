@@ -23,7 +23,7 @@ jobs:
           python-version: "3.11"
       - name: Install fixed numerical dependency for synthetic data controls
         run: python -m pip install --disable-pip-version-check numpy==2.3.5
-      - name: Authenticate sources and run thirty-six synthetic controls
+      - name: Authenticate sources and run forty synthetic and owned-process controls
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
@@ -69,6 +69,13 @@ jobs:
           assert hashlib.sha256((root/"VALIDATION_PROTOCOL.json").read_bytes()).hexdigest()==admission["validation_protocol_sha256"]
           assert admission["status"]=="DRAFT_ADMISSION_CONTROLS_ONLY_NO_REAL_MODEL_RUN"
           for name,digest in admission["source_sha256"].items():
+              raw=(root/name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==digest
+              ast.parse(raw,filename=name)
+          execution=json.loads((root/"EXECUTION_PROTOCOL.json").read_text())
+          assert hashlib.sha256((root/"ADMISSION_PROTOCOL.json").read_bytes()).hexdigest()==execution["admission_protocol_sha256"]
+          assert execution["status"]=="DRAFT_EXECUTION_CONTROLS_ONLY_NO_REAL_MODEL_RUN"
+          for name,digest in execution["source_sha256"].items():
               raw=(root/name).read_bytes()
               assert hashlib.sha256(raw).hexdigest()==digest
               ast.parse(raw,filename=name)
