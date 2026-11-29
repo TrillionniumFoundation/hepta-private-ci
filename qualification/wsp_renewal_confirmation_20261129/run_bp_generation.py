@@ -9,6 +9,7 @@ import resource
 import subprocess
 import sys
 import time
+import traceback
 
 ROOT = Path(__file__).resolve().parent
 
@@ -21,6 +22,23 @@ def save(path, value):
     with Path(path).open("x") as stream:
         json.dump(value, stream, sort_keys=True, allow_nan=False, separators=(",", ":"))
         stream.write("\n")
+
+
+def read_child_result(path, code, timeout):
+    outcome = dict(admitted=False, routing="KEEP")
+    try:
+        raw = Path(path).read_bytes()
+        outcome["child_result_sha256"] = hashlib.sha256(raw).hexdigest()
+        child = json.loads(raw)
+        if not isinstance(child, dict) or not isinstance(child["admitted"], bool):
+            raise ValueError("complete typed child result required")
+        outcome["child_result"] = child
+        outcome["admitted"] = code == 0 and not timeout and child["admitted"]
+        outcome["routing"] = "BP_Q147" if outcome["admitted"] else "KEEP"
+    except Exception:
+        outcome["result_read_error"] = traceback.format_exc()
+        outcome["partial_operation_counts"] = "UNKNOWN within129 objective calls and128 updates; process CPU recorded"
+    return outcome
 
 
 def main(args):
@@ -78,27 +96,26 @@ def main(args):
             "--fit", str(fit), "--output", str(args.output / str(fit))]
         before = resource.getrusage(resource.RUSAGE_CHILDREN)
         wall = time.monotonic()
-        with (args.output / (str(fit) + ".stdout")).open("xb") as out:
-            with (args.output / (str(fit) + ".stderr")).open("xb") as err:
-                try:
+        execution_error = None
+        try:
+            with (args.output / (str(fit) + ".stdout")).open("xb") as out:
+                with (args.output / (str(fit) + ".stderr")).open("xb") as err:
                     result = subprocess.run(command, stdout=out, stderr=err,
                         preexec_fn=limits, timeout=120, check=False)
                     code, timeout = result.returncode, False
-                except subprocess.TimeoutExpired:
-                    code, timeout = None, True
+        except subprocess.TimeoutExpired:
+            code, timeout = None, True
+        except Exception:
+            code, timeout = None, False
+            execution_error = traceback.format_exc()
         after = resource.getrusage(resource.RUSAGE_CHILDREN)
         outcome = dict(claim=claim, returncode=code, timeout=timeout,
             child_process_cpu_seconds=after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime,
             wall_seconds=time.monotonic()-wall, retries=0, admitted=False, routing="KEEP")
+        if execution_error is not None:
+            outcome["execution_error"] = execution_error
         result_path = args.output / str(fit) / "RESULT.json"
-        if result_path.is_file():
-            child = json.loads(result_path.read_text())
-            outcome["child_result"] = child
-            outcome["child_result_sha256"] = digest(result_path)
-            outcome["admitted"] = bool(code == 0 and not timeout and child["admitted"])
-            outcome["routing"] = "BP_Q147" if outcome["admitted"] else "KEEP"
-        else:
-            outcome["partial_operation_counts"] = "UNKNOWN within129 objective calls and128 updates; process CPU recorded"
+        outcome.update(read_child_result(result_path, code, timeout))
         save(args.output / (str(fit) + "_PROCESS_RESULT.json"), outcome)
         outcomes[str(fit)] = outcome
     result = dict(schema="hepta-renewal-confirmation-bp-generation-v1", parents=outcomes,
