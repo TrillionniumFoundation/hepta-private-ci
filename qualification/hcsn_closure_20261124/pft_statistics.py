@@ -5,16 +5,23 @@ The exact JSON canonical bytes are exported for readers in other languages.
 """
 
 from contextlib import contextmanager
+from copy import deepcopy
 import hashlib
 import json
 import math
 from pathlib import Path
 import re
 import sqlite3
+import sys
+from threading import RLock
 
 import numpy as np
 
 from .pft_linear import solve_normal
+
+
+SNAPSHOT_CACHE_MAX_BATCHES = 1024
+SNAPSHOT_CACHE_MAX_BYTES = 16 * 1024 * 1024
 
 
 DIGEST_FIELDS = (
@@ -170,6 +177,26 @@ def validate_packet(packet, contract):
     return g, h, t
 
 
+def _snapshot_cache_fits(value):
+    """Bound the retained cache, excluding working arrays and caller-owned copies."""
+    pending, seen, size = [value], set(), 0
+    while pending:
+        current = pending.pop()
+        if id(current) in seen:
+            continue
+        seen.add(id(current))
+        # Cached NumPy arrays own their buffers, included by getsizeof.
+        size += sys.getsizeof(current)
+        if size > SNAPSHOT_CACHE_MAX_BYTES:
+            return False
+        if isinstance(current, dict):
+            pending.extend(current)
+            pending.extend(current.values())
+        elif isinstance(current, (list, tuple)):
+            pending.extend(current)
+    return True
+
+
 class StatisticsLedger:
     """A single representation epoch with exactly-once declared sample admission."""
 
@@ -177,6 +204,8 @@ class StatisticsLedger:
         self.path = str(Path(path))
         self.contract = checked_contract(contract)
         self.contract_hash = digest(self.contract)
+        self._snapshot_lock = RLock()
+        self._snapshot_cache = None
         with self.connect() as db:
             db.execute(
                 "CREATE TABLE IF NOT EXISTS contract (singleton INTEGER PRIMARY KEY CHECK(singleton=1), body BLOB NOT NULL)"
@@ -253,18 +282,58 @@ class StatisticsLedger:
             raise ValueError("sample already admitted in another batch") from error
 
     def snapshot(self):
+        """Reuse only successful, byte-identical canonical snapshot prefixes."""
+        with self._snapshot_lock:
+            try:
+                return self._snapshot()
+            except BaseException:
+                self._snapshot_cache = None
+                raise
+
+    def _snapshot(self):
+        contract = checked_contract(self.contract)
+        contract_raw = canonical(contract)
+        if digest(contract) != self.contract_hash:
+            raise ValueError("ledger contract changed after construction")
         with self.connect() as db:
             db.execute("BEGIN")
+            stored = db.execute(
+                "SELECT body FROM contract WHERE singleton=1"
+            ).fetchone()
+            if stored != (contract_raw,):
+                raise ValueError("ledger belongs to a different contract/epoch")
             state = self.state(db)
-            rows = db.execute("SELECT body,digest FROM batches ORDER BY id").fetchall()
+            rows = db.execute(
+                "SELECT id,body,digest FROM batches ORDER BY id"
+            ).fetchall()
         if not rows:
             raise ValueError("no admitted statistics")
-        d, m = self.contract["dimension"], self.contract["outputs"]
-        g, h, t, count = np.zeros((d, d)), np.zeros((d, m)), np.zeros((m, m)), 0
-        for raw, packet_hash in rows:
+        # Both declared identities and actual row bytes come from one SQLite
+        # read transaction. A caller-supplied digest never suffices for a hit.
+        identities = tuple(
+            (batch_id, packet_hash, hashlib.sha256(raw).digest())
+            for batch_id, raw, packet_hash in rows
+        )
+        offset, cached = 0, self._snapshot_cache
+        if (
+            cached is not None
+            and cached[0] == contract_raw
+            and identities[: len(cached[1])] == cached[1]
+        ):
+            if identities == cached[1]:
+                return deepcopy(cached[2])
+            previous = cached[2]
+            g, h, t = (previous[name].copy() for name in ("gram", "rhs", "yty"))
+            count, offset = previous["candidate"]["count"], len(cached[1])
+        else:
+            d, m = contract["dimension"], contract["outputs"]
+            g, h, t, count = np.zeros((d, d)), np.zeros((d, m)), np.zeros((m, m)), 0
+        # A non-prefix insertion, deletion or modification rebuilds in the
+        # original sorted order; partial appends never mutate the saved sums.
+        for _, raw, packet_hash in rows[offset:]:
             body = json.loads(raw)
             gi, hi, ti = validate_packet(
-                dict(body=body, payload_sha256=packet_hash), self.contract
+                dict(body=body, payload_sha256=packet_hash), contract
             )
             try:
                 with np.errstate(over="raise", invalid="raise"):
@@ -276,14 +345,14 @@ class StatisticsLedger:
                     "accumulated statistics exceed float64 range"
                 ) from error
             count += body["count"]
-        weight = solve_normal(g, h, self.contract["regularizer"])
+        weight = solve_normal(g, h, contract["regularizer"])
         if not np.isfinite(weight).all():
             raise ValueError("nonfinite candidate")
         candidate = dict(
             schema="pft-online-candidate-v1",
-            contract=self.contract,
+            contract=contract,
             contract_sha256=self.contract_hash,
-            contract_canonical_json=canonical(self.contract).decode(),
+            contract_canonical_json=contract_raw.decode(),
             head=state["head"],
             revision=state["revision"],
             head_material_canonical_json=canonical(state["material"]).decode(),
@@ -295,4 +364,12 @@ class StatisticsLedger:
                 np.asarray(weight, dtype="<f8").tobytes(order="C")
             ).hexdigest(),
         )
-        return dict(candidate=candidate, gram=g, rhs=h, yty=t)
+        result = dict(candidate=candidate, gram=g, rhs=h, yty=t)
+        replacement = (contract_raw, identities, result)
+        if len(identities) <= SNAPSHOT_CACHE_MAX_BATCHES and _snapshot_cache_fits(
+            replacement
+        ):
+            self._snapshot_cache = deepcopy(replacement)
+        else:
+            self._snapshot_cache = None
+        return result
