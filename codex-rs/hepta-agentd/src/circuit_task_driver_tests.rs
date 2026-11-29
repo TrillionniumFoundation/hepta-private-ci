@@ -31,6 +31,9 @@ use crate::circuit_cell::tests::support::scope;
 use crate::circuit_cell_operation_id_v1;
 use crate::circuit_cell_scope_digest_v1;
 
+#[path = "circuit_task_data_tests.rs"]
+mod retained_data_tests;
+
 #[derive(Default)]
 struct Inputs {
     retained: BTreeMap<u64, CellStepInputV1>,
