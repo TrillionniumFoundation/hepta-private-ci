@@ -33,40 +33,54 @@ def old_policy_q(graph, values):
     return q
 
 
-def run(args):
+def run(args, attempt):
     protocol_path = ROOT / "PROTOCOL_FROZEN.json"
     protocol = json.loads(protocol_path.read_text())
+    def budget():
+        if time.process_time() - attempt["cpu_start"] > protocol["cpu_seconds_cap"]:
+            raise TimeoutError("fixed cooperative CPU cap; no adaptive replacement")
+    work = attempt["work"]
+    def counted(key, amount=1):
+        work[key] = work.get(key, 0) + amount
     if protocol["schema"] != "hepta-renewal-policy-cell-audit-v1":
         raise ValueError("protocol schema")
     for path, expected in protocol["source_sha256"].items():
+        budget(); counted("new_source_pin_checks")
         if sha(ROOT / path) != expected:
             raise ValueError("new source pin changed: " + path)
+    budget(); counted("original_protocol_pin_checks")
     if sha(args.original_protocol) != protocol["original_protocol_sha256"]:
         raise ValueError("original input selection changed")
     for spec in protocol["loader_source_pins"]:
+        budget(); counted("loader_source_pin_checks")
         if sha(args.pinned / spec["path"]) != spec["sha256"]:
             raise ValueError("pinned loader changed")
     sys.path.insert(0, str(args.pinned))
     import study_io
     import value_graph as vg
     import data_contract as dc
+    attempt["original_work"] = vg.WORK
 
     original = dc.read(args.original_protocol)
     if original["fit_ids"] != protocol["fit_ids"]:
         raise ValueError("fit order changed")
     args.output.mkdir(parents=True, exist_ok=False)
-    numeric = numerical_checks()
+    attempt["owned"] = True
+    stat = args.output.stat()
+    attempt["directory_identity"] = (stat.st_dev, stat.st_ino)
+    save(args.output / "ATTEMPT_CLAIM.json", dict(protocol_sha256=sha(protocol_path),
+        owner="this process created this directory exclusively"))
+    budget(); counted("numeric_preflight_calls")
+    numeric = numerical_checks(work)
     save(args.output / "NUMERICAL_PREFLIGHT.json", numeric)
-    started, cpu = time.monotonic(), time.process_time()
-    def budget():
-        if time.process_time() - cpu > protocol["cpu_seconds_cap"]:
-            raise TimeoutError("fixed attempt CPU cap; no adaptive replacement")
     parents, world_records, saved_heads = {}, [], {}
     for fit in protocol["fit_ids"]:
+        budget(); counted("gen_input_reader_calls")
         base, items = study_io.gen_items(original, args.inputs, fit)
         if len(items) != protocol["worlds_per_fit"]:
             raise ValueError("GEN count changed")
         anchor = dc.head(base)
+        counted("exact_radius_checks")
         radius = dc.exact_radius(anchor)["numeric_radius"]
         cache, occupied_hidden, pair_rows = [], [], []
         best = {"Q": None, "B": None}
@@ -86,12 +100,14 @@ def run(args):
             if float(np.max(np.abs(scores[:, 5] - np.tanh(logits[:, 3] / 2)))) > 1e-12:
                 raise ArithmeticError("sigmoid/tanh functional mismatch")
             report, detail = vg.evaluate(graph, scores)
+            counted("incumbent_q_sweeps")
             q = old_policy_q(graph, detail["values"])
             advantage = q - detail["values"][:, None]
             positive = np.flatnonzero(detail["occupancy"] > 0)
             occupied_hidden.append(H[positive])
             cache.append((item, scores, logits, report, detail, advantage))
             for index in positive:
+                budget()
                 winner = int(detail["actions"][index])
                 hnorm = float(np.linalg.norm(H[index]))
                 pairs = []
@@ -101,7 +117,7 @@ def run(args):
                         continue
                     if scores[index, target] == scores[index, winner]:
                         ties += 1
-                    boundary = pair_boundary(logits[index], winner, target)
+                    boundary = pair_boundary(logits[index], winner, target, work)
                     adv = float(advantage[index, target])
                     if boundary is None:
                         unknown += 1
@@ -116,13 +132,14 @@ def run(args):
                             min_profitable = distance if min_profitable is None else min(min_profitable, distance)
                     if adv <= protocol["positive_advantage_tolerance"]:
                         continue
-                    proposed = promoting_delta(logits[index], scores[index], masks[index], target, H[index])
+                    proposed = promoting_delta(logits[index], scores[index], masks[index], target, H[index], work)
                     if proposed is None:
                         continue
                     delta, family, row = proposed
                     norm = float(np.linalg.norm(delta))
                     if norm > radius * (1 - protocol["radius_interior_fraction"]):
                         continue
+                    counted("within_numeric_radius_promotions")
                     gain = float(detail["occupancy"][index]) * adv
                     key = (norm, -gain, int(item["world_index"]), int(index), target)
                     record = dict(key=key, delta=delta, row=row, item_index=item_index,
@@ -131,7 +148,10 @@ def run(args):
                         best[family] = record
                 pair_rows.append(dict(world_index=int(item["world_index"]), state=int(index),
                     winner=winner, occupancy=float(detail["occupancy"][index]), pairs=pairs))
+        budget(); counted("occupied_hidden_svd_calls")
+        counted("occupied_hidden_svd_rows", sum(len(h) for h in occupied_hidden))
         spectrum = np.linalg.svd(np.concatenate(occupied_hidden), compute_uv=False)
+        budget()
         result = dict(radius=radius, geometry_unknown_pairs=unknown, winner_pair_ties=ties,
             minimum_available_boundary_norm=min_any, minimum_profitable_pair_boundary_norm=min_profitable,
             complete_first_divergence_estimate=unknown == 0,
@@ -150,7 +170,9 @@ def run(args):
             row, delta = selected["row"], selected["delta"]
             chosen[row] = anchor[row] + delta[row]
             reverse[row] = anchor[row] - delta[row]
+            counted("exact_radius_checks")
             _, exact = dc.model_with_head(base, chosen, family)
+            counted("exact_radius_checks")
             _, reverse_exact = dc.model_with_head(base, reverse, family)
             point_scores, _, _ = vg.strict_scores(chosen, item["H"][selected["state"]:selected["state"] + 1])
             mask = np.asarray(item["graph"]["masks"], dtype=bool)[selected["state"]]
@@ -203,9 +225,11 @@ def run(args):
         np.savez_compressed(handle, **saved_heads)
     result = dict(status="COMPLETED_TRAIN_DIAGNOSTIC", protocol_sha256=sha(protocol_path),
         execution_scope="independent current-runtime ordered F64; old numeric admission not rerun",
-        numeric_preflight=numeric, parents=parents, work=dict(vg.WORK),
+        numeric_preflight=numeric, parents=parents,
+        work={"original_forward_and_dp": dict(vg.WORK), "audit": dict(work)},
         neural_optimizer_steps=0, neural_objective_gradients=0, fresh_worlds=0, production_promotions=0,
-        wall_seconds=time.monotonic() - started, cpu_seconds=time.process_time() - cpu,
+        wall_seconds=time.monotonic() - attempt["wall_start"],
+        cpu_seconds=time.process_time() - attempt["cpu_start"],
         raw_heads_sha256=sha(args.output / "CANDIDATE_HEADS.npz"))
     save(args.output / "RESULT.json", result)
 
@@ -215,9 +239,21 @@ if __name__ == "__main__":
     for key in ("output", "inputs", "pinned", "original-protocol"):
         parser.add_argument("--" + key, type=Path, required=True)
     args = parser.parse_args()
+    attempt = dict(owned=False, directory_identity=None, work={}, original_work={},
+                   wall_start=time.monotonic(), cpu_start=time.process_time())
     try:
-        run(args)
+        run(args, attempt)
     except Exception:
-        if args.output.exists() and not (args.output / "FAILURE.json").exists():
-            save(args.output / "FAILURE.json", dict(status="FAILED_NO_ADOPTION", traceback=traceback.format_exc()))
+        error = traceback.format_exc()
+        if attempt["owned"]:
+            try:
+                stat = args.output.stat()
+                if (stat.st_dev, stat.st_ino) == attempt["directory_identity"]:
+                    save(args.output / "FAILURE.json", dict(status="FAILED_NO_ADOPTION",
+                        traceback=error, partial_work=dict(attempt["work"]),
+                        partial_original_work=dict(attempt["original_work"]),
+                        wall_seconds=time.monotonic() - attempt["wall_start"],
+                        cpu_seconds=time.process_time() - attempt["cpu_start"]))
+            except Exception as ledger_error:
+                print("failure ledger could not be saved: " + repr(ledger_error), file=sys.stderr)
         raise

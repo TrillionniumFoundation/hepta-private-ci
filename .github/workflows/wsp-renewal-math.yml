@@ -1,0 +1,73 @@
+name: WSP renewal bounded mathematics
+
+on:
+  pull_request:
+    paths:
+      - qualification/wsp_renewal_policy_cell_20261129/**
+      - qualification/wsp_renewal_exact_certificate_20261129/**
+      - .github/workflows/wsp-renewal-math.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wsp-renewal-math-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mathematical-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.11"
+      - name: Install the fixed numerical dependency
+        run: python -m pip install --no-input --disable-pip-version-check numpy==2.3.5
+      - name: Parse and run bounded independent controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          python -B - <<'PY'
+          import ast
+          from pathlib import Path
+          for root in ("wsp_renewal_policy_cell_20261129", "wsp_renewal_exact_certificate_20261129"):
+              for path in (Path("qualification") / root).glob("*.py"):
+                  ast.parse(path.read_text(), filename=str(path))
+          PY
+          python -B -m unittest discover -s qualification/wsp_renewal_policy_cell_20261129 -p 'test_*.py' -v
+          python -B -m unittest discover -s qualification/wsp_renewal_exact_certificate_20261129 -p 'test_*.py' -v
+          python -B - <<'PY'
+          import hashlib, json, os, platform
+          from pathlib import Path
+          import numpy
+          pins = {}
+          for root in ("wsp_renewal_policy_cell_20261129", "wsp_renewal_exact_certificate_20261129"):
+              for path in (Path("qualification") / root).glob("*.py"):
+                  pins[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
+          result = dict(status="MATHEMATICAL_CONTROLS_PASS", source_sha=os.environ["EXPECTED_SHA"],
+              python=platform.python_version(), numpy=numpy.__version__, source_sha256=pins,
+              real_checkpoints_evaluated=0, fresh_worlds=0, production_promotions=0,
+              scope="Syntax, analytic geometry, artifact ownership, exact finite-DAG algebra controls only.")
+          Path("CI_RECEIPT.json").write_text(json.dumps(result, sort_keys=True, indent=1) + "\n")
+          PY
+          git diff --check
+          git diff --exit-code
+      - name: Retain the source-bound control receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wsp-renewal-math-${{ github.event.pull_request.head.sha || github.sha }}
+          path: CI_RECEIPT.json
+          if-no-files-found: error
+          retention-days: 14

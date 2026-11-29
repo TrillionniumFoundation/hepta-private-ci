@@ -51,11 +51,11 @@
  ],
  "evaluation": "All 32 GEN worlds and all DAG nodes; candidate occupancy, full hard-policy utility, PDI, mean/worst/tail loss, action changes. No adoption threshold or model promotion.",
  "cpu_seconds_cap": 120,
- "failure_policy": "Create-only output; any pin, shape, numerical, radius, prescribed argmax, causal identity or budget failure seals failure and stops. No replacement attempt is silently called the original run.",
+ "failure_policy": "Create-only directory claim with owned flag and inode identity. Only its owning invocation may add FAILURE.json. Existing output paths must remain byte-identical even when preflight or mkdir fails. Partial elapsed time and work counters are saved for owned failed attempts.",
  "numeric_environment": "Independent current NumPy ordered F64 study; no claim of reproducing original CPU7/MXCSR/binary admission.",
  "source_sha256": {
-  "policy_geometry.py": "7b6d568967c055ec80bb8ebbb61f90d2fd8d628a76bd3f819c9055425afc4ee7",
-  "run_policy_cell_audit.py": "a90e9b3fbc0c2b412a3fcaabedae30aab1b3f0981ab305c13b5e03d50a7abafd"
+  "policy_geometry.py": "fb202b631fdbfbefa4d053a7c323c61a125bda9f4b0152705278cacea66b1b87",
+  "run_policy_cell_audit.py": "01ac09b4a4753b25ed753ba2155fcfad3aa83cdec0187152f786c0754fd7a7c1"
  },
  "loader_source_pins": [
   {
@@ -99,5 +99,9 @@
   "global optimum of original neural objective",
   "native Runtime implementation",
   "completed numerical checks before execution"
- ]
+ ],
+ "revision": 2,
+ "supersedes_unexecuted_protocol_sha256": "8bcae4f02be5a6f8626728de4329cd78b67431ffe5b758e9f8b7d8d61c741ed6",
+ "amendment_reason": "Static review before first execution found possible failure-ledger mutation of a pre-existing output directory and incomplete cost accounting.",
+ "cpu_cap_scope": "Cooperative 120 CPU seconds from run entry including pin preflight and numeric controls, checked per occupied node and around SVD; one in-flight NumPy operation is not asynchronously interrupted. An external hard process deadline is separate."
 }
