@@ -18,7 +18,7 @@ Source roles:
 | run_cache_experiment.py | Frozen schedule, exclusive pre-spawn claims, CPU/wall journal and no UNKNOWN replay |
 | analyze_cache.py | All-case identities, saved output comparisons and predeclared paired gates |
 | test_cache_semantics.py | Synthetic byte equality, true CRC collision, UTF8 length boundary, namespace and retained-memory checks |
-| test_case_claim.py | Mocked-process completed/UNKNOWN claim behavior; no model execution |
+| test_cache_claim_runner.py | Mocked-process completed/UNKNOWN claim behavior; no model execution |
 
 Protocol/reference data, the cache algorithm and the runner/analyzer are separate reviewable stages. The final source manifest binds all stages; no formal process runs between them.
 
@@ -40,8 +40,10 @@ Run the synthetic checks once with the fixed thread environment:
 env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
     NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1 \
     /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 \
-    -m unittest -v test_cache_semantics.py test_case_claim.py
+    run_synthetic_checks.py
 ~~~
+
+The explicit selector first prints and validates sys.modules source paths and the six fully qualified case names, then runs exactly those cases. The original same-name import mistake and its intact first log are documented in PREEXECUTION_CORRECTION.md.
 
 The real corpus is not used by those synthetic tests. They directly compare baseline/cache feature-array bytes for their fixtures and use a mocked child for claim tests.
 

@@ -39,10 +39,16 @@
       "sha256": "193edaaf41b5e12851f42a845a0dd8998cc8b0220ad0f67d55056296891c1d31"
     },
     {
-      "bytes": 5364,
-      "git_blob": "2a6e3bd813c4751eae133296ab0957ce49cb67f7",
+      "bytes": 5593,
+      "git_blob": "7b4b729a2871ae2d7be1896f266c5b2122120d57",
       "path": "HARNESS_README.md",
-      "sha256": "9087b25395a67a9fbf71bf44ca02d2322da7d45e59f91426aca8d515cd8baeb1"
+      "sha256": "63d7005e7c4469e2a9e23046268f4ac8bad27031f18dac6ae5dc14580c0ccf96"
+    },
+    {
+      "bytes": 2337,
+      "git_blob": "b451e80b2fda6cc283ed039549ba3e089a7de4d6",
+      "path": "PREEXECUTION_CORRECTION.md",
+      "sha256": "0e89fb34cc8a9ea685bd8f1419eb7e4b1b6e7ffb503def2c1fc1df373a6fa501"
     },
     {
       "bytes": 14012,
@@ -99,19 +105,29 @@
       "sha256": "63eda97b319bfaa3fd4a70c3df1695a4496bd3f4cb358a3bb93953cd8f465324"
     },
     {
-      "bytes": 5262,
-      "git_blob": "d77878497d014b42c4f343058480c3dda2d0f306",
-      "path": "test_cache_semantics.py",
-      "sha256": "3af78842eaba2d2fdb5ebbf88b0e4bd4fd28288114d7fd96103a3f93dea37d3d"
+      "bytes": 2408,
+      "git_blob": "07c0b0a8b82723978277c9035bbf88e1dca70c97",
+      "path": "run_synthetic_checks.py",
+      "sha256": "7a72b54bed6f15a74abeced3829639f52bd057ccfbe73d9f4977b507e294849a"
     },
     {
       "bytes": 2696,
       "git_blob": "7911a5eac16710697a1fe6b9fdc22eb776b8d3fd",
-      "path": "test_case_claim.py",
+      "path": "test_cache_claim_runner.py",
       "sha256": "5c20a62af5f26c02f7158fe3261b7b3fd1505b2af0a144a017ac7ea87b363a76"
+    },
+    {
+      "bytes": 5262,
+      "git_blob": "d77878497d014b42c4f343058480c3dda2d0f306",
+      "path": "test_cache_semantics.py",
+      "sha256": "3af78842eaba2d2fdb5ebbf88b0e4bd4fd28288114d7fd96103a3f93dea37d3d"
     }
   ],
-  "frozen_utc": "2026-11-29 16:35:25 UTC",
+  "frozen_utc": "2026-11-29 16:43:14 UTC",
+  "initial_pre_execution_freeze": {
+    "commit": "d0dfc121280a1ba8a0ca693e88c4fda1864728a6",
+    "harness_sha256": "1a9535188264cb52cff278eb8d560171446a3f5a1605c6125cd1ca14022db46c"
+  },
   "schema": "snips.lexical64.hash-cache.harness.v1",
-  "scope": "candidate/source frozen before candidate invocation or model execution; review required before tests or formal timing"
+  "scope": "test-selector correction after four intended synthetic cache cases and two unintended old claim cases; no formal cost case, real corpus encoding or model fit has run"
 }
