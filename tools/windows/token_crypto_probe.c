@@ -5,8 +5,8 @@
 
 typedef NTSTATUS(WINAPI *GenRandom)(PVOID, PUCHAR, ULONG, ULONG);
 typedef BOOL(WINAPI *ProcessPrng)(PBYTE, SIZE_T);
-typedef NTSTATUS(NTAPI *OpenFile)(PHANDLE, ACCESS_MASK, POBJECT_ATTRIBUTES,
-                                PIO_STATUS_BLOCK, ULONG, ULONG);
+typedef NTSTATUS(NTAPI *NtOpenFileFn)(PHANDLE, ACCESS_MASK, POBJECT_ATTRIBUTES,
+                                    PIO_STATUS_BLOCK, ULONG, ULONG);
 
 static void text(const char *value) {
   DWORD written = 0;
@@ -66,8 +66,8 @@ static void device(void) {
   static WCHAR name[] = L"\\Device\\KsecDD";
   UNICODE_STRING path;
   OBJECT_ATTRIBUTES attributes;
-  OpenFile open_file = (OpenFile)GetProcAddress(GetModuleHandleW(L"ntdll.dll"),
-                                               "NtOpenFile");
+  NtOpenFileFn open_file = (NtOpenFileFn)GetProcAddress(GetModuleHandleW(L"ntdll.dll"),
+                                                       "NtOpenFile");
   ULONG index;
   path.Length = sizeof(name) - sizeof(WCHAR);
   path.MaximumLength = sizeof(name);
