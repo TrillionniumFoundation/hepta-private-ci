@@ -24,11 +24,18 @@ pub(crate) struct HostHarness {
 impl HostHarness {
     pub(crate) async fn start(listen_url: &str) -> Result<Self> {
         let host_program = codex_utils_cargo_bin::cargo_bin("codex-code-mode-host")?;
+        let is_grpc = listen_url.starts_with("grpc://");
+        let stderr = if is_grpc {
+            Stdio::inherit()
+        } else {
+            // WebSocket tests consume the child's diagnostic stream.
+            Stdio::piped()
+        };
         let mut child = Command::new(host_program)
             .args(["--listen", listen_url])
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
-            .stderr(Stdio::inherit())
+            .stderr(stderr)
             .kill_on_drop(/*kill_on_drop*/ true)
             .spawn()
             .context("failed to start code-mode host")?;
@@ -43,11 +50,7 @@ impl HostHarness {
         .await
         .context("timed out waiting for code-mode host endpoint")??
         .context("code-mode host exited before publishing its endpoint")?;
-        let expected_scheme = if listen_url.starts_with("grpc://") {
-            "http"
-        } else {
-            "ws"
-        };
+        let expected_scheme = if is_grpc { "http" } else { "ws" };
         if !endpoint.starts_with(&format!("{expected_scheme}://127.0.0.1:")) {
             anyhow::bail!("unexpected code-mode host endpoint `{endpoint}`");
         }
