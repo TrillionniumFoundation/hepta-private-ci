@@ -26,7 +26,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           fetch-depth: 1
-      - name: Authenticate and run ten bounded process controls
+      - name: Authenticate and run seventeen bounded source and process controls
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
@@ -39,7 +39,13 @@ jobs:
               raw=(root/name).read_bytes()
               assert hashlib.sha256(raw).hexdigest()==protocol["source_sha256"][key]
               ast.parse(raw,filename=name)
+          launcher=json.loads((root/"LAUNCHER_PROTOCOL.json").read_bytes())
+          assert launcher["process_sha256"]==protocol["source_sha256"]["owned_process"]
+          for name,expected in launcher["source_sha256"].items():
+              raw=(root/name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==expected
+              ast.parse(raw,filename=name)
           PY
-          python3 -B -m unittest discover -s qualification/wsp_renewal_owned_cpu_20261129 -p 'test_owned_process.py' -v
+          python3 -B -m unittest discover -s qualification/wsp_renewal_owned_cpu_20261129 -p 'test_*.py' -v
           git diff --check
           git diff --exit-code
