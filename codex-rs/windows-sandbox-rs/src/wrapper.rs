@@ -227,15 +227,12 @@ async fn run_windows_sandbox_wrapper_request(
 /// Use the OS-owned loader directory instead of inheriting a potentially
 /// absent or ambiguous value from the filesystem helper's filtered environment.
 fn set_filesystem_helper_system_root(env: &mut HashMap<String, String>) -> Result<()> {
-    let mut buffer = vec![0u16; 32_768];
+    const BUFFER_UNITS: u16 = 32_768;
+    let mut buffer = vec![0u16; usize::from(BUFFER_UNITS)];
     // SAFETY: the buffer has the declared writable length and remains alive
     // for the call. The function writes at most that many UTF-16 code units.
-    let length = unsafe {
-        GetSystemWindowsDirectoryW(
-            buffer.as_mut_ptr(),
-            u32::try_from(buffer.len()).expect("fixed Windows path buffer length fits in u32"),
-        )
-    };
+    let length =
+        unsafe { GetSystemWindowsDirectoryW(buffer.as_mut_ptr(), u32::from(BUFFER_UNITS)) };
     if length == 0 {
         return Err(std::io::Error::last_os_error()).context("read Windows system directory");
     }

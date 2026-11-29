@@ -37,6 +37,7 @@ use windows_sys::Win32::Foundation::CloseHandle;
 use windows_sys::Win32::Foundation::GetLastError;
 use windows_sys::Win32::Foundation::HANDLE;
 use windows_sys::Win32::Foundation::INVALID_HANDLE_VALUE;
+use windows_sys::Win32::Foundation::STATUS_DLL_INIT_FAILED;
 use windows_sys::Win32::Storage::FileSystem::WriteFile;
 use windows_sys::Win32::System::Console::COORD;
 use windows_sys::Win32::System::Console::ResizePseudoConsole;
@@ -422,8 +423,15 @@ pub(crate) async fn spawn_windows_sandbox_session_legacy(
     let command_for_wait = command.clone();
     let hpc_for_wait = hpc_handle.clone();
     let wait_logs_base_dir = common.logs_base_dir.clone();
+    let diagnostic_stderr = stderr_rx.as_ref().and_then(|(sender, _)| {
+        (use_private_desktop
+            && matches!(
+                ConsoleMode::for_piped_command(&command),
+                ConsoleMode::Detached
+            ))
+        .then(|| sender.clone())
+    });
     std::thread::spawn(move || {
-        let _desktop = desktop;
         let timeout = timeout_ms.map(|ms| ms as u32).unwrap_or(INFINITE);
         let wait_res = unsafe { WaitForSingleObject(pi.hProcess, timeout) };
         if wait_res == WAIT_TIMEOUT {
@@ -440,6 +448,17 @@ pub(crate) async fn spawn_windows_sandbox_session_legacy(
             let _ = guard.take();
         }
         drop(conpty_owner.take());
+        if let Some(desktop) = &desktop
+            && let Some(stderr) = diagnostic_stderr
+        {
+            let mut exit_code = 0;
+            if unsafe { GetExitCodeProcess(pi.hProcess, &mut exit_code) } != 0
+                && exit_code as i32 == STATUS_DLL_INIT_FAILED
+            {
+                let summary = desktop.loader_access_summary(token_handle);
+                let _ = stderr.send(format!("restricted-token backend: {summary}\n").into_bytes());
+            }
+        }
         unsafe {
             if token_handle != 0 && token_handle != INVALID_HANDLE_VALUE {
                 CloseHandle(token_handle);
