@@ -3,6 +3,9 @@ load("//:defs.bzl", "codex_rust_crate")
 codex_rust_crate(
     name = "hepta-supervisor",
     crate_name = "codex_hepta_supervisor",
+    # This target serially exercises two- and five-pair process fleets.
+    # The five-minute default has cut off real adoption on macOS ARM.
+    integration_test_timeout_overrides = {"hepta-supervisor-paired_process_product-test": "long"},
     test_data_extra = glob(["fixtures/robrix-control-v2/**"]),
 )
 
