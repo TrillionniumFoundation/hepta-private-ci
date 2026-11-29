@@ -577,7 +577,7 @@ async fn load_config_or_exit(cli_config_overrides: CliConfigOverrides) -> Config
 }
 
 fn safe_format_key(key: &str) -> String {
-    if key.len() <= 13 {
+    if key.len() <= 13 || !key.bytes().all(|byte| byte.is_ascii_graphic()) {
         return "***".to_string();
     }
     let prefix = &key[..8];
@@ -629,6 +629,17 @@ mod tests {
     fn formats_long_key() {
         let key = "sk-proj-1234567890ABCDE";
         assert_eq!(safe_format_key(key), "sk-proj-***ABCDE");
+    }
+
+    #[test]
+    fn redacts_keys_with_non_graphic_bytes() {
+        for key in [
+            "sk-projé12345ABCDE",
+            "sk-proj-1234éABCD",
+            "sk-proj-1234ABC\u{1b}D",
+        ] {
+            assert_eq!(safe_format_key(key), "***");
+        }
     }
 
     #[test]
