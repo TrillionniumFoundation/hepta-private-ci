@@ -6,6 +6,14 @@ use std::path::PathBuf;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
 
+#[track_caller]
+fn must<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
+    match result {
+        Ok(value) => value,
+        Err(error) => panic!("unexpected error: {error:?}"),
+    }
+}
+
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
 fn digest(value: &str) -> Digest32 {
@@ -27,17 +35,18 @@ impl Fixture {
             "hepta-learning-witness-{}-{serial}",
             std::process::id()
         ));
-        fs::create_dir(&root).unwrap();
-        File::create(root.join("witness")).unwrap();
+        must(fs::create_dir(&root));
+        must(File::create(root.join("witness")));
         Self { root }
     }
 
     fn file(&self) -> File {
-        OpenOptions::new()
-            .read(true)
-            .write(true)
-            .open(self.root.join("witness"))
-            .unwrap()
+        must(
+            OpenOptions::new()
+                .read(true)
+                .write(true)
+                .open(self.root.join("witness")),
+        )
     }
 }
 
@@ -50,7 +59,7 @@ impl Drop for Fixture {
 #[test]
 fn witness_advances_monotonically_and_recovers_exact_frontier() {
     let fixture = Fixture::new();
-    let mut store = LedgerWitnessStore::create(fixture.file(), binding()).unwrap();
+    let mut store = must(LedgerWitnessStore::create(fixture.file(), binding()));
     let empty = LedgerWitnessFrontier::empty();
     let one = LedgerWitnessFrontier {
         anchor: LedgerAnchor {
@@ -60,12 +69,12 @@ fn witness_advances_monotonically_and_recovers_exact_frontier() {
         segment: None,
         sealed: false,
     };
-    assert_eq!(store.advance(empty, one).unwrap(), one);
-    assert_eq!(store.frontier().unwrap(), one);
+    assert_eq!(must(store.advance(empty, one)), one);
+    assert_eq!(must(store.frontier()), one);
     drop(store);
 
-    let mut recovered = LedgerWitnessStore::recover(fixture.file(), binding()).unwrap();
-    assert_eq!(recovered.frontier().unwrap(), one);
+    let mut recovered = must(LedgerWitnessStore::recover(fixture.file(), binding()));
+    assert_eq!(must(recovered.frontier()), one);
     let two = LedgerWitnessFrontier {
         anchor: LedgerAnchor {
             sequence: 2,
@@ -74,13 +83,13 @@ fn witness_advances_monotonically_and_recovers_exact_frontier() {
         segment: None,
         sealed: false,
     };
-    assert_eq!(recovered.advance(one, two).unwrap(), two);
+    assert_eq!(must(recovered.advance(one, two)), two);
 }
 
 #[test]
 fn witness_rejects_skips_and_binding_mismatch() {
     let fixture = Fixture::new();
-    let mut store = LedgerWitnessStore::create(fixture.file(), binding()).unwrap();
+    let mut store = must(LedgerWitnessStore::create(fixture.file(), binding()));
     let skipped = LedgerWitnessFrontier {
         anchor: LedgerAnchor {
             sequence: 2,

@@ -131,7 +131,10 @@ fn caller_supplied_candidate_set_digest_drift_fails_closed() {
     let mut request = shadow_request();
     request.decision.candidate_set_digest = digest("forged-candidate-set");
 
-    let error = prepare_shadow_decision(request).expect_err("forged digest must reject");
+    let error = match prepare_shadow_decision(request) {
+        Ok(value) => panic!("forged digest must reject: {value:?}"),
+        Err(error) => error,
+    };
     assert!(matches!(
         error,
         ShadowDecisionError::CandidateSetDigestMismatch { .. }
@@ -147,7 +150,10 @@ fn reserved_abstain_cannot_be_smuggled_into_policy_candidates() {
         .push(candidate("abstain", 200, ProbabilityQ32::ONE, true, false));
     request.decision.candidate_set_digest = canonical_candidate_set_digest(&request.decision);
 
-    let error = prepare_shadow_decision(request).expect_err("reserved abstain must reject");
+    let error = match prepare_shadow_decision(request) {
+        Ok(value) => panic!("reserved abstain must reject: {value:?}"),
+        Err(error) => error,
+    };
     assert!(matches!(
         error,
         ShadowDecisionError::ReservedAbstainCandidate

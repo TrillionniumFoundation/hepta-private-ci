@@ -191,8 +191,14 @@ fn locked_file_store_replays_takeover_and_rejects_backup_rollback() {
 #[cfg(unix)]
 fn owner_drop_releases_lock_with_an_inherited_description() {
     let temp = TempFile::new();
-    let store = LockedFileFinalHoldoutCasStoreV1::create(temp.create(), digest("binding")).unwrap();
-    let duplicate = store.file.try_clone().unwrap();
+    let store = match LockedFileFinalHoldoutCasStoreV1::create(temp.create(), digest("binding")) {
+        Ok(value) => value,
+        Err(error) => panic!("create store: {error:?}"),
+    };
+    let duplicate = match store.file.try_clone() {
+        Ok(value) => value,
+        Err(error) => panic!("duplicate store handle: {error:?}"),
+    };
     assert_eq!(
         LockedFileFinalHoldoutCasStoreV1::recover(temp.open(), digest("binding"), None).err(),
         Some(LockedFileCasErrorV1::Busy)

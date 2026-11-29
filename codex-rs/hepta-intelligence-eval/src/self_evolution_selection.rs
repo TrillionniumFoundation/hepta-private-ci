@@ -11,6 +11,7 @@
 use std::error::Error as StdError;
 use std::fmt;
 
+use codex_hepta_learning_ledger::CausalV2Error;
 use codex_hepta_learning_ledger::DatasetReceiptError;
 use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
 use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
@@ -191,8 +192,7 @@ impl VerifiedSelfEvolutionRollbackV1 {
         {
             return Err(SelfEvolutionSelectionError::BindingMismatch);
         }
-        verify_verified_role_separation(&self.selection.selector, &self.evaluator, now)?;
-        Ok(())
+        verify_rollback_evaluator(&self.selection, &self.evaluator, now)
     }
 
     #[must_use]
@@ -438,7 +438,7 @@ pub fn admit_self_evolution_rollback_v1(
         &payload,
         now,
     )?;
-    verify_verified_role_separation(&selection.selector, &evaluator, now)?;
+    verify_rollback_evaluator(selection, &evaluator, now)?;
     let rollback_generation = selection
         .receipt
         .candidate_generation
@@ -456,6 +456,39 @@ pub fn admit_self_evolution_rollback_v1(
         rollback_digest: Digest32::of_bytes(&signed_bytes),
         admitted_at: now,
     })
+}
+
+fn verify_rollback_evaluator(
+    selection: &VerifiedSelfEvolutionSelectionV1,
+    evaluator: &VerifiedLearningEvidenceV1,
+    now: u64,
+) -> Result<(), SelfEvolutionSelectionError> {
+    verify_verified_role_separation(&selection.selector, evaluator, now)?;
+    let [generator, _, observer] = &selection.evaluation_actors;
+    // Earlier source identities are exclusions, not current authorizations.
+    // Their expiry does not prevent an independent evaluator from rolling back.
+    for source in [generator, observer] {
+        if source.trust_digest() != evaluator.trust_digest()
+            || source.objective_digest() != evaluator.objective_digest()
+        {
+            return Err(SignedEvidenceError::ContextMismatch.into());
+        }
+        let previous = source.principal();
+        let current = evaluator.principal();
+        if previous.principal_id == current.principal_id
+            || previous.credential_chain_digest == current.credential_chain_digest
+            || previous.signing_key_digest == current.signing_key_digest
+        {
+            return Err(SignedEvidenceError::Principal(CausalV2Error::RoleCollision(
+                "historical rollback source",
+            ))
+            .into());
+        }
+        if source.controller_id() == evaluator.controller_id() {
+            return Err(SignedEvidenceError::ControllerCollision.into());
+        }
+    }
+    Ok(())
 }
 
 fn validate_policy(
@@ -563,6 +596,10 @@ impl From<SignedEvidenceError> for SelfEvolutionSelectionError {
         Self::Evidence(value)
     }
 }
+
+#[cfg(test)]
+#[path = "self_evolution_rollback_tests.rs"]
+mod rollback_tests;
 
 #[cfg(test)]
 #[path = "self_evolution_selection_tests.rs"]
