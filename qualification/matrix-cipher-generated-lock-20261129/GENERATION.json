@@ -1,0 +1,46 @@
+{
+  "schema": "hepta-matrix-actual-lock-generation-v1",
+  "source_head": "9444c468baed9ce62e3fc5153d413d6e4d656274",
+  "workflow_run": 46232010804,
+  "result": "All three jobs failed the unchanged zero-drift assertion after actual lock generation and lock checking.",
+  "native_tests_executed": false,
+  "clippy_executed": false,
+  "input_module_blob": "bb7fb6827f138ca47c750d6c88aec6f5c3bb2775",
+  "generated_module_blob": "62b8fc8cf2da96a6fc2de2b38abdd220ac7957cb",
+  "generated_module_sha256": "e57e4093ff4fe3299d611e9adb4607e5516ecf8ffbc7fcd6ea0bc1f72a7f457f",
+  "all_three_generated_modules_byte_equal": true,
+  "cargo_lock_unchanged_blob": "1322b6b2ad3d201ed99ecad1e1f7c5708febe80c",
+  "only_semantic_lock_change": "Vendored matrix-sdk-sqlite 0.19.1 Tokio features: [sync, fs] -> [sync, fs, rt]. All other inner and outer JSON fields equal.",
+  "artifact_part_bytes": 450000,
+  "reassembly": "Concatenate part-1 through part-3 numerically, then verify the complete ZIP SHA256 before opening.",
+  "artifacts": [
+    {
+      "platform": "macos-x86_64",
+      "job_id": 141249676611,
+      "artifact_id": 15298676041,
+      "zip_bytes": 936973,
+      "zip_sha256": "7c8b3c3566623f9f645c45c2e832f19afef9fb159e63368e6bc07612f0852895",
+      "part_prefix": "artifact-15298676041.zip.part-",
+      "parts": 3
+    },
+    {
+      "platform": "linux-x86_64",
+      "job_id": 141249676800,
+      "artifact_id": 15298143244,
+      "zip_bytes": 936761,
+      "zip_sha256": "67da0fab5162c3553ce2f16763862cea6bd8edb11423d7216142ef653e393032",
+      "part_prefix": "artifact-15298143244.zip.part-",
+      "parts": 3
+    },
+    {
+      "platform": "macos-aarch64",
+      "job_id": 141249676760,
+      "artifact_id": 15297938985,
+      "zip_bytes": 936973,
+      "zip_sha256": "d4c68f2723b16ca7a2a6c7bb1c230ff2c83833e27225e35270eca0b12fa7fcd9",
+      "part_prefix": "artifact-15297938985.zip.part-",
+      "parts": 3
+    }
+  ],
+  "failure_logs_sha256": "79f401ffc50c67319fbf8affcb95ed51d60507fec58b09acd59b9d760e9fcd51"
+}
