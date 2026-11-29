@@ -448,3 +448,164 @@ fn lost_delivery_and_commit_ack_recover_from_original_files_without_redispatch()
     Ok(())
 }
 
+#[test]
+fn unknown_after_real_compute_remains_unknown_after_cold_reopen() -> anyhow::Result<()> {
+    let mut fixture = Fixture::new(/*factor*/ 1)?;
+    fixture
+        .worker
+        .lose_result
+        .store(/*val*/ true, Ordering::Release);
+    let input = fixture.input(/*partition*/ 0, "unknown", Q / 2)?;
+    let (mut owner, mut port) = fixture.open()?;
+    let request = fixture.start(&mut owner, &mut port, /*partition*/ 0, &input)?;
+    assert_eq!(
+        terminal(&mut port, &request),
+        Err(NeuronModelError::Indeterminate)
+    );
+    assert_eq!(fixture.worker.calls.load(Ordering::SeqCst), 1);
+    port.shutdown()?;
+    drop((owner, port));
+    fixture.reload_model()?;
+    let (mut owner, mut port) = fixture.open()?;
+    assert_eq!(port.read_feature(&request)?, None);
+    assert_eq!(
+        port.execute_feature(&request),
+        Err(NeuronModelError::Indeterminate)
+    );
+    assert_eq!(fixture.worker.calls.load(Ordering::SeqCst), 0);
+    assert!(owner.pending_inference(&input.scope)?.is_some());
+    let other = fixture.input(/*partition*/ 1, "independent", Q / 4)?;
+    let other_request = fixture.start(&mut owner, &mut port, /*partition*/ 1, &other)?;
+    assert_eq!(
+        terminal(&mut port, &other_request)?.drive_q24,
+        vec![Q / 2, 3 * Q / 4, 0, 0, 0]
+    );
+    fixture.commit(&mut owner, &mut port, /*partition*/ 1, &other)?;
+    assert_eq!(fixture.worker.calls.load(Ordering::SeqCst), 1);
+    assert_eq!(port.read_feature(&request)?, None);
+    port.shutdown()?;
+    Ok(())
+}
+
+#[test]
+fn cancellation_live_deadline_and_real_resource_limits_withhold_readouts() -> anyhow::Result<()> {
+    for mode in 0..7 {
+        let mut fixture = Fixture::new(/*factor*/ 1)?;
+        if mode == 0 {
+            fixture.worker.hold.store(/*val*/ true, Ordering::Release);
+        }
+        if mode == 1 {
+            fixture.clock.store(/*val*/ 1_000_000, Ordering::Release);
+        }
+        if mode == 2 {
+            fixture.specs[0].definition.max_resident_bytes = 1;
+        }
+        if mode == 3 {
+            fixture.specs[0]
+                .definition
+                .runtime
+                .resource_envelope
+                .transient_allocation_bytes = 369;
+        }
+        if mode == 4 {
+            fixture
+                .worker_clock_fault
+                .store(/*val*/ 1, Ordering::Release);
+        }
+        if mode == 5 {
+            fixture
+                .worker_clock_fault
+                .store(/*val*/ 2, Ordering::Release);
+        }
+        if mode == 6 {
+            fixture.specs[0]
+                .definition
+                .runtime
+                .resource_envelope
+                .transient_allocation_bytes = 1;
+        }
+        let input = fixture.input(/*partition*/ 0, "bounded", Q / 2)?;
+        let (mut owner, mut port) = fixture.open()?;
+        let request = fixture.start(&mut owner, &mut port, /*partition*/ 0, &input)?;
+        if mode == 0 {
+            for _ in 0..1000 {
+                if fixture.worker.calls.load(Ordering::SeqCst) != 0 {
+                    break;
+                }
+                thread::sleep(Duration::from_millis(/*millis*/ 1));
+            }
+            assert_eq!(fixture.worker.calls.load(Ordering::SeqCst), 1);
+            port.cancel(&request)?;
+        }
+        assert_eq!(
+            terminal(&mut port, &request),
+            Err(if mode == 5 {
+                NeuronModelError::Indeterminate
+            } else {
+                NeuronModelError::Rejected
+            })
+        );
+        assert!(owner.pending_inference(&input.scope)?.is_some());
+        assert_eq!(owner.snapshot(&input.scope)?.revision, 0);
+        if mode == 6 {
+            assert_eq!(fixture.worker.calls.load(Ordering::SeqCst), 0);
+        }
+        port.shutdown()?;
+    }
+    Ok(())
+}
+
+#[test]
+fn caller_cannot_rebind_real_admission_or_registry_and_unknown_profiles_are_rejected()
+-> anyhow::Result<()> {
+    let fixture = Fixture::new(/*factor*/ 1)?;
+    let input = fixture.input(/*partition*/ 0, "bound", Q / 2)?;
+    let (mut owner, mut port) = fixture.open()?;
+    assert!(
+        fixture.open().is_err(),
+        "a second journal writer must not open"
+    );
+    let request = fixture.start(&mut owner, &mut port, /*partition*/ 0, &input)?;
+    terminal(&mut port, &request)?;
+    for mutate in [
+        (|r: &mut NeuronFeatureRequestV1| {
+            r.request_id = StableId::new("unadmitted")?;
+            Ok(())
+        }) as fn(&mut NeuronFeatureRequestV1) -> anyhow::Result<()>,
+        |r| {
+            r.generation = Generation::new(/*value*/ 2)?;
+            Ok(())
+        },
+        |r| {
+            r.weights_digest = Digest32::of_bytes(b"other weights");
+            Ok(())
+        },
+        |r| {
+            r.input_digest = Digest32::of_bytes(b"other input");
+            Ok(())
+        },
+        |r| {
+            r.feature_vector_q24[0] += 1;
+            Ok(())
+        },
+        |r| {
+            r.expected_output_width = 1;
+            Ok(())
+        },
+    ] {
+        let mut changed = request.clone();
+        mutate(&mut changed)?;
+        assert_eq!(
+            port.execute_feature(&changed),
+            Err(NeuronModelError::Rejected)
+        );
+        assert_eq!(port.read_feature(&changed), Err(NeuronModelError::Rejected));
+    }
+    assert_eq!(fixture.worker.calls.load(Ordering::SeqCst), 1);
+    port.shutdown()?;
+    drop((owner, port));
+    let mut changed = fixture;
+    changed.manifest.profile = "unknown-feature-profile".into();
+    assert!(changed.open().is_err());
+    Ok(())
+}
