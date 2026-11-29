@@ -27,6 +27,134 @@ fn open_journal(path: &std::path::Path, pin: Digest32) -> Result<TaskDataJournal
 }
 
 #[test]
+fn full_inputs_reopen_identically_and_conflicting_replays_do_not_write() {
+    let root = tempfile::tempdir().expect("directory");
+    let path = root.path().join("source");
+    let pin = Digest32::of_bytes(b"profile");
+    let input = crate::circuit_cell::tests::support::input("run-1");
+    let value = serde_json::to_value(super::super::codec::InputWire::from(&input)).expect("wire");
+    let mut journal = open_journal(&path, pin).expect("owner");
+    journal
+        .retain("input:run-1:1".into(), value.clone())
+        .expect("retained");
+    let bytes = fs::read(&path).expect("durable bytes");
+    journal
+        .retain("input:run-1:1".into(), value.clone())
+        .expect("idempotent");
+    assert!(matches!(
+        journal.retain("input:run-1:1".into(), json!({"deadline": 999})),
+        Err(Error::InvalidBinding)
+    ));
+    assert_eq!(fs::read(&path).expect("original bytes"), bytes);
+    drop(journal);
+    let journal = open_journal(&path, pin).expect("cold reopen");
+    let stored = journal
+        .get("input:run-1:1")
+        .expect("read")
+        .expect("input")
+        .clone();
+    let decoded: super::super::codec::InputWire =
+        serde_json::from_value(stored).expect("full input");
+    assert_eq!(
+        CellStepInputV1::try_from(decoded).expect("validated input"),
+        input
+    );
+}
+
+use codex_hepta_neuron::CellStepInputV1;
+
+#[test]
+fn lock_scope_partial_tail_and_corruption_refuse_without_repair() {
+    let root = tempfile::tempdir().expect("directory");
+    let path = root.path().join("source");
+    let pin = Digest32::of_bytes(b"profile");
+    let mut journal = open_journal(&path, pin).expect("owner");
+    journal
+        .retain("request:run-1".into(), json!([1, 2, 3]))
+        .expect("retain");
+    assert!(matches!(open_journal(&path, pin), Err(Error::Unavailable)));
+    drop(journal);
+    let bytes = fs::read(&path).expect("original");
+    assert!(open_journal(&path, Digest32::of_bytes(b"other profile")).is_err());
+    assert_eq!(fs::read(&path).expect("unchanged"), bytes);
+    for tail in [1, 4, 32, bytes.len() - HEADER] {
+        let partial = &bytes[..bytes.len() - tail];
+        fs::write(&path, partial).expect("isolated crash tail");
+        let result = open_journal(&path, pin);
+        assert!(
+            result.is_err(),
+            "the independent witness also detects a valid old prefix"
+        );
+        drop(result);
+        assert_eq!(fs::read(&path).expect("tail retained"), partial);
+    }
+    let mut damaged = bytes;
+    damaged[HEADER + 5] ^= 1;
+    fs::write(&path, &damaged).expect("isolated byte damage");
+    assert!(open_journal(&path, pin).is_err());
+    assert_eq!(fs::read(&path).expect("damage retained"), damaged);
+}
+
+#[test]
+fn an_external_append_fences_the_live_view_and_never_overwrites_bytes() {
+    let root = tempfile::tempdir().expect("directory");
+    let path = root.path().join("source");
+    let pin = Digest32::of_bytes(b"profile");
+    let mut journal = open_journal(&path, pin).expect("owner");
+    journal.retain("original".into(), json!(1)).expect("first");
+    let mut external = OpenOptions::new()
+        .append(true)
+        .open(&path)
+        .expect("damage fixture");
+    external
+        .write_all(b"partial external tail")
+        .expect("damage");
+    let bytes = fs::read(&path).expect("damaged bytes");
+    assert!(matches!(
+        journal.retain("next".into(), json!(2)),
+        Err(Error::ReconciliationRequired)
+    ));
+    assert!(matches!(
+        journal.get("original"),
+        Err(Error::ReconciliationRequired)
+    ));
+    assert_eq!(fs::read(&path).expect("retained"), bytes);
+}
+
+#[test]
+fn complete_unacknowledged_frame_is_observed_once_before_returning_data() {
+    let root = tempfile::tempdir().expect("directory");
+    let path = root.path().join("source");
+    let pin = Digest32::of_bytes(b"profile");
+    let mut journal = open_journal(&path, pin).expect("owner");
+    let before = fs::read(path.with_extension("witness")).expect("prior acknowledgement");
+    journal
+        .retain("original".into(), json!({"exact": [4,5,6]}))
+        .expect("retained");
+    let bytes = fs::read(&path).expect("complete frame");
+    drop(journal);
+    // Isolated crash boundary: original data reached disk before its witness.
+    fs::write(path.with_extension("witness"), before).expect("prior witness fixture");
+    let journal = open_journal(&path, pin).expect("observe original frame");
+    assert_eq!(
+        journal.get("original").expect("read"),
+        Some(&json!({"exact": [4,5,6]}))
+    );
+    let acknowledged = fs::read(path.with_extension("witness")).expect("new acknowledgement");
+    drop(journal);
+    let journal = open_journal(&path, pin).expect("second cold observation");
+    assert_eq!(
+        journal.get("original").expect("read"),
+        Some(&json!({"exact": [4,5,6]}))
+    );
+    assert_eq!(
+        fs::read(path.with_extension("witness")).expect("unchanged witness"),
+        acknowledged
+    );
+    assert_eq!(fs::read(&path).expect("no data replay"), bytes);
+}
+
+#[test]
 fn reservation_survives_both_ack_boundaries_and_is_never_recreated() {
     let root = tempfile::tempdir().expect("directory");
     let path = root.path().join("source");
@@ -83,6 +211,82 @@ fn reservation_survives_both_ack_boundaries_and_is_never_recreated() {
         fs::read(&path).expect("no changed reservation plan"),
         complete
     );
+}
+
+#[test]
+fn record_capacity_preserves_withdrawal_and_terminal_slots() {
+    let root = tempfile::tempdir().expect("directory");
+    let path = root.path().join("source");
+    let pin = Digest32::of_bytes(b"slot-profile");
+    let future = BTreeMap::from([
+        ("published".to_string(), 512),
+        ("withdrawn".to_string(), 512),
+    ]);
+    let mut journal = open_journal(&path, pin).expect("owner");
+    journal
+        .retain_reserving("request".into(), json!(1), future.clone())
+        .expect("request");
+    for index in 0..MAX_ENTRIES - 3 {
+        journal
+            .retain(format!("earlier:{index}"), json!(index))
+            .expect("prior bounded data");
+    }
+    let before = fs::read(&path).expect("full logical slot budget");
+    assert!(
+        journal
+            .retain_reserving(
+                "new-input".into(),
+                json!(2),
+                BTreeMap::from([("new-result".to_string(), 512)])
+            )
+            .is_err()
+    );
+    assert_eq!(
+        fs::read(&path).expect("no input ACK before computation"),
+        before
+    );
+    journal
+        .retain("withdrawn".into(), json!(true))
+        .expect("withdrawal still fits");
+    journal
+        .retain("published".into(), json!({"count": 0}))
+        .expect("terminal still fits");
+    let complete = fs::read(&path).expect("full journal");
+    drop(journal);
+    let mut journal = open_journal(&path, pin).expect("cold complete journal");
+    journal
+        .retain_reserving("request".into(), json!(1), future)
+        .expect("no revived allowance");
+    assert!(journal.reserved.is_empty());
+    assert_eq!(fs::read(&path).expect("no new frame"), complete);
+}
+
+#[test]
+fn byte_capacity_cannot_be_consumed_by_an_unrelated_record() {
+    let root = tempfile::tempdir().expect("directory");
+    let path = root.path().join("source");
+    let pin = Digest32::of_bytes(b"byte-profile");
+    let mut journal = open_journal(&path, pin).expect("owner");
+    let future = BTreeMap::from([("result".to_string(), MAX_FRAME)]);
+    journal
+        .retain_reserving("input".into(), json!(1), future.clone())
+        .expect("input");
+    let large = json!("x".repeat(MAX_FRAME - 256));
+    for index in 0..31 {
+        journal
+            .retain(format!("prior:{index}"), large.clone())
+            .expect("bounded prior bytes");
+    }
+    let before = fs::read(&path).expect("retained prefix");
+    assert!(journal.retain("unrelated".into(), large.clone()).is_err());
+    assert_eq!(fs::read(&path).expect("reserved space unchanged"), before);
+    drop(journal);
+    let mut journal = open_journal(&path, pin).expect("cold reservation");
+    assert_eq!(journal.reserved, future);
+    journal
+        .retain("result".into(), large)
+        .expect("reserved result still fits");
+    assert!(journal.reserved.is_empty());
 }
 
 #[test]
