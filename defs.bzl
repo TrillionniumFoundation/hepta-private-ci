@@ -205,6 +205,7 @@ def codex_rust_crate(
         unit_test_features = [],
         binary_test_target_compatible_with = [],
         integration_test_timeout = None,
+        integration_test_timeout_overrides = {},
         integration_test_use_workspace_launcher = False,
         test_data_extra = [],
         test_data_windows_extra = [],
@@ -256,8 +257,10 @@ def codex_rust_crate(
         integration_test_args: Optional args for integration test binaries.
         unit_test_args: Optional args for the unit test binary.
         binary_test_target_compatible_with: Platform constraints for binary unit tests.
-        integration_test_timeout: Optional Bazel timeout for integration test
-            targets generated from `tests/*.rs`.
+        integration_test_timeout: Optional default Bazel timeout for
+            integration test targets generated from `tests/*.rs`.
+        integration_test_timeout_overrides: Bazel timeouts keyed by generated
+            integration test target name.
         integration_test_use_workspace_launcher: Use the native workspace launcher
             for unsharded integration tests that need the launcher's environment.
         test_data_extra: Extra runtime data for tests.
@@ -533,8 +536,6 @@ def codex_rust_crate(
     integration_test_kwargs = {}
     if integration_test_args:
         integration_test_kwargs["args"] = integration_test_args
-    if integration_test_timeout:
-        integration_test_kwargs["timeout"] = integration_test_timeout
 
     for test in native.glob(["tests/*.rs"], allow_empty = True):
         test_file_stem = test.removeprefix("tests/").removesuffix(".rs")
@@ -549,6 +550,9 @@ def codex_rust_crate(
 
         test_kwargs = {}
         test_kwargs.update(integration_test_kwargs)
+        test_timeout = integration_test_timeout_overrides.get(test_name, integration_test_timeout)
+        if test_timeout:
+            test_kwargs["timeout"] = test_timeout
         test_shard_count = _test_shard_count(test_shard_counts, test_name)
         if test_shard_count:
             # Put Bazel sharding on the label users/CI invoke. Do not set

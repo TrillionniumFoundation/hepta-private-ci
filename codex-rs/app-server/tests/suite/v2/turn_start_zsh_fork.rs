@@ -427,7 +427,7 @@ async fn turn_start_shell_zsh_fork_exec_approval_cancel_v2() -> Result<()> {
 }
 
 #[tokio::test]
-async fn turn_start_shell_zsh_fork_subcommand_decline_marks_parent_declined_v2() -> Result<()> {
+async fn turn_start_zsh_fork_subcommand_cancel_preserves_target_v2() -> Result<()> {
     // TODO(anp): Remove after zsh-fork fixtures can run in the selected remote environment.
     skip_if_remote!(
         Ok(()),
@@ -442,12 +442,12 @@ async fn turn_start_shell_zsh_fork_subcommand_decline_marks_parent_declined_v2()
     std::fs::create_dir(&workspace)?;
 
     let Some(zsh_path) = find_test_zsh_path()? else {
-        eprintln!("skipping zsh fork subcommand decline test: no zsh executable found");
+        eprintln!("skipping zsh fork subcommand cancel test: no zsh executable found");
         return Ok(());
     };
     if !supports_exec_wrapper_intercept(&zsh_path) {
         eprintln!(
-            "skipping zsh fork subcommand decline test: zsh does not support EXEC_WRAPPER intercepts ({})",
+            "skipping zsh fork subcommand cancel test: zsh does not support EXEC_WRAPPER intercepts ({})",
             zsh_path.display()
         );
         return Ok(());
@@ -470,7 +470,7 @@ async fn turn_start_shell_zsh_fork_subcommand_decline_marks_parent_declined_v2()
     let response = responses::sse(vec![
         responses::ev_response_created("resp-1"),
         responses::ev_function_call(
-            "call-zsh-fork-subcommand-decline",
+            "call-zsh-fork-subcommand-cancel",
             "exec_command",
             &tool_call_arguments,
         ),
@@ -481,7 +481,7 @@ async fn turn_start_shell_zsh_fork_subcommand_decline_marks_parent_declined_v2()
         responses::ev_completed("resp-2"),
     ]);
     // Linux CI has occasionally issued a second `/responses` POST after the
-    // subcommand-decline flow. This test is about approval/decline behavior in
+    // subcommand cancellation. This test is about approval/cancellation behavior in
     // the zsh fork, not exact model request count, so allow an extra request
     // and return a harmless no-op response if it arrives.
     let server =
@@ -553,7 +553,7 @@ async fn turn_start_shell_zsh_fork_subcommand_decline_marks_parent_declined_v2()
         else {
             panic!("expected CommandExecutionRequestApproval request");
         };
-        assert_eq!(params.item_id, "call-zsh-fork-subcommand-decline");
+        assert_eq!(params.item_id, "call-zsh-fork-subcommand-cancel");
         assert_eq!(params.thread_id, thread.id);
         let approval_command = params
             .command
@@ -619,101 +619,27 @@ async fn turn_start_shell_zsh_fork_subcommand_decline_marks_parent_declined_v2()
     assert_eq!(approved_subcommand_strings.len(), 2);
     assert!(approved_subcommand_strings[0].contains(&first_file.display().to_string()));
     assert!(approved_subcommand_strings[1].contains(&second_file.display().to_string()));
-    let parent_completed_command_execution = timeout(DEFAULT_READ_TIMEOUT, async {
-        loop {
-            let completed_notif = mcp
-                .read_stream_until_notification_message("item/completed")
-                .await?;
-            let completed: ItemCompletedNotification = serde_json::from_value(
-                completed_notif
-                    .params
-                    .clone()
-                    .expect("item/completed params"),
-            )?;
-            if let ThreadItem::CommandExecution { id, .. } = &completed.item
-                && id == "call-zsh-fork-subcommand-decline"
-            {
-                return Ok::<ThreadItem, anyhow::Error>(completed.item);
-            }
-        }
-    })
-    .await;
-
-    match parent_completed_command_execution {
-        Ok(Ok(parent_completed_command_execution)) => {
-            let ThreadItem::CommandExecution {
-                id,
-                status,
-                aggregated_output,
-                ..
-            } = parent_completed_command_execution
-            else {
-                unreachable!("loop ensures we break on parent command execution item");
-            };
-            assert_eq!(id, "call-zsh-fork-subcommand-decline");
-            assert_eq!(status, CommandExecutionStatus::Declined);
-            if let Some(output) = aggregated_output.as_deref() {
-                assert!(
-                    output == "exec command rejected by user"
-                        || output.contains("sandbox denied exec error"),
-                    "unexpected aggregated output: {output}"
-                );
-            }
-
-            match timeout(
-                DEFAULT_READ_TIMEOUT,
-                mcp.read_stream_until_notification_message("turn/completed"),
-            )
-            .await
-            {
-                Ok(Ok(completed_notif)) => {
-                    let completed: TurnCompletedNotification = serde_json::from_value(
-                        completed_notif
-                            .params
-                            .expect("turn/completed params must be present"),
-                    )?;
-                    assert_eq!(completed.thread_id, thread.id);
-                    assert_eq!(completed.turn.id, turn.id);
-                    assert!(matches!(
-                        completed.turn.status,
-                        TurnStatus::Interrupted | TurnStatus::Completed
-                    ));
-                }
-                Ok(Err(error)) => return Err(error),
-                Err(_) => {
-                    mcp.interrupt_turn_and_wait_for_aborted(
-                        thread.id.clone(),
-                        turn.id.clone(),
-                        DEFAULT_READ_TIMEOUT,
-                    )
-                    .await?;
-                }
-            }
-        }
-        Ok(Err(error)) => return Err(error),
-        Err(_) => {
-            // Some zsh builds abort the turn immediately after the rejected
-            // subcommand without emitting a parent `item/completed`, and Linux
-            // sandbox failures can also complete the turn before the parent
-            // completion item is observed.
-            let completed_notif = timeout(
-                DEFAULT_READ_TIMEOUT,
-                mcp.read_stream_until_notification_message("turn/completed"),
-            )
-            .await??;
-            let completed: TurnCompletedNotification = serde_json::from_value(
-                completed_notif
-                    .params
-                    .expect("turn/completed params must be present"),
-            )?;
-            assert_eq!(completed.thread_id, thread.id);
-            assert_eq!(completed.turn.id, turn.id);
-            assert!(matches!(
-                completed.turn.status,
-                TurnStatus::Interrupted | TurnStatus::Completed
-            ));
-        }
-    }
+    // Cancel interrupts the turn; it is not Decline, which allows the turn to
+    // continue. Shell exit and turn interruption can be reported in either order.
+    let completed_notif = timeout(
+        DEFAULT_READ_TIMEOUT,
+        mcp.read_stream_until_notification_message("turn/completed"),
+    )
+    .await??;
+    let completed: TurnCompletedNotification = serde_json::from_value(
+        completed_notif
+            .params
+            .expect("turn/completed params must be present"),
+    )?;
+    assert_eq!(completed.thread_id, thread.id);
+    assert_eq!(completed.turn.id, turn.id);
+    assert_eq!(completed.turn.status, TurnStatus::Interrupted);
+    assert!(!first_file.try_exists()?, "the approved removal must run");
+    assert_eq!(
+        std::fs::read_to_string(&second_file)?,
+        "two",
+        "the cancelled removal must not run",
+    );
 
     Ok(())
 }
