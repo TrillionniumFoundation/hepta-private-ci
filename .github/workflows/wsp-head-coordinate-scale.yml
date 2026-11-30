@@ -1,0 +1,77 @@
+name: WSP head coordinate-scale controls
+on:
+  push:
+    branches: ['research/wsp-head-coordinate-scale-20261130-*']
+    paths: ['qualification/wsp_head_coordinate_scale_20261130/**', '.github/workflows/wsp-head-coordinate-scale.yml']
+  pull_request:
+    paths: ['qualification/wsp_head_coordinate_scale_20261130/**', '.github/workflows/wsp-head-coordinate-scale.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      WSP_PUBLIC_CLASS_EXCERPT: CLASS_EXCERPT.control.py
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          ref: '${{ github.event.pull_request.head.sha || github.sha }}'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run required repository format dispatch for this change
+        run: |
+          if ! command -v just >/dev/null; then cargo install --locked just; fi
+          cd codex-rs
+          just fmt --base 92c747d048c36f8a3a9e15afdfebb08fb7892c43
+          git diff --exit-code
+      - name: Install fixed CPU control dependencies
+        run: |
+          python -m pip install --no-cache-dir --retries 0 numpy==2.3.5
+          python -m pip install --no-cache-dir --retries 0 torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Authenticate public source closure
+        working-directory: qualification/wsp_head_coordinate_scale_20261130
+        run: |
+          python3 -B - <<'PY'
+          import hashlib,json,os,urllib.request
+          from pathlib import Path
+          p=json.loads(Path("PROTOCOL.json").read_bytes())
+          for name,expected in p["source_files"].items():
+              assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==expected
+          for item in (p["fixture"],p["qualified_original_helper"]):
+              assert hashlib.sha256(Path(item["path"]).read_bytes()).hexdigest()==item["sha256"]
+          for name,item in (("model_source.py",p["loader"]),(os.environ["WSP_PUBLIC_CLASS_EXCERPT"],p["public_class_excerpt"])):
+              url="https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/"+item["commit"]+"/"+item["path"]
+              with urllib.request.urlopen(url,timeout=20) as response:raw=response.read(65537)
+              assert len(raw)==item["bytes"] and hashlib.sha256(raw).hexdigest()==item["sha256"]
+              Path(name).write_bytes(raw)
+          PY
+      - name: Run bounded manufactured optimization and rollback controls
+        working-directory: qualification/wsp_head_coordinate_scale_20261130
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY' 2>&1 | tee CONTROL.log
+          import json,sys,time,unittest
+          from pathlib import Path
+          import numpy,torch,test_scaled_coordinate
+          t=time.monotonic();c=time.process_time()
+          suite=unittest.defaultTestLoader.loadTestsFromModule(test_scaled_coordinate)
+          result=unittest.TextTestRunner(verbosity=2).run(suite)
+          out=dict(status="PASS" if result.wasSuccessful() else "FAIL",tests_run=result.testsRun,errors=len(result.errors),failures=len(result.failures),python=sys.version,numpy=numpy.__version__,torch=str(torch.__version__),cpu_seconds=time.process_time()-c,wall_seconds=time.monotonic()-t,manufactured_trial_work=test_scaled_coordinate.CoordinateScaleControls.work_records,independent_reference_optimizer_steps=test_scaled_coordinate.CoordinateScaleControls.reference_updates,coordinate_equivalence_errors=test_scaled_coordinate.CoordinateScaleControls.coordinate_errors,private_source_checkpoint_or_data_used=False,actual_model_forwards=0,actual_model_optimizer_updates=0,production_adoption=False)
+          Path("CONTROL_RESULT.json").write_text(json.dumps(out,sort_keys=True,indent=2,allow_nan=False)+"\n")
+          assert result.testsRun==3
+          sys.exit(0 if result.wasSuccessful() else 1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: head-coordinate-scale-controls
+          path: |
+            qualification/wsp_head_coordinate_scale_20261130/CONTROL.log
+            qualification/wsp_head_coordinate_scale_20261130/CONTROL_RESULT.json
+          retention-days: 30

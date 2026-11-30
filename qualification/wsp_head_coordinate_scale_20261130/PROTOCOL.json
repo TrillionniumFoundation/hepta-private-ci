@@ -1,0 +1,56 @@
+{
+  "schema": "hepta-scalenet-head-coordinate-scale-controls-v1",
+  "source_files": {
+    "head_bp_scaled.py": "9b14b243db68baf8f73008a762ccd84e0dda40d1cc3dd8ce62a999285efe5587",
+    "test_scaled_coordinate.py": "7f63a0df34c1b67acc792689613e869987b636a7f2eb1824d1f684f2739c2cbf",
+    "ORIGINAL_FUNCTIONS.py": "c15b9b5d177762b9e1cbc292aafd8f7d9a3a16ef6c0a9f00ace004bc45700241"
+  },
+  "loader": {
+    "commit": "021160188619a37c7dc1122b1e59bcb76655462c",
+    "path": "qualification/wsp_model_source_loader_20261130/model_source.py",
+    "bytes": 9705,
+    "sha256": "f3389f55e2328050f5f2de66b5834944417c8dee058a2ec32b8a3e5ee27fb152"
+  },
+  "public_class_excerpt": {
+    "commit": "2276725fe26a443ccc592c04f1f5c448228f0173",
+    "path": "qualification/wsp_pocket4_current_scalenet_20261130/ARCHITECTURE_EXCERPT.py",
+    "bytes": 5293,
+    "sha256": "ea507144a8a10db71fe2692d9845c966a297f8ff6cff0801dc450a226f0faec6"
+  },
+  "fixture": {
+    "path": "../wsp_model_head_bp_20261130/test_head_bp.py",
+    "sha256": "c9e09ca2f879b3f640d9634bc12d6daf0b886b8be3be5cf4e4862cb90e0786f5"
+  },
+  "qualified_original_helper": {
+    "path": "../wsp_model_head_bp_20261130/head_bp.py",
+    "sha256": "e41ec0bd12b9d8536ffcb84d9b4b55fa959845abbf7185c526e9e44bbcb982d1"
+  },
+  "previous_original_control_receipt": {
+    "run": 46416062448,
+    "job": 141838933393,
+    "artifact_sha256": "d7fac39434f0a09183dcc2ce44215316c969120b849679dacb7be347054778f8",
+    "tests": 6
+  },
+  "scale_rule": {
+    "derivation": "One fixed positive global c=RMS(original3072 head weights). W=cV; gV=c*gW; clip_W=clip_V/c; mV=c*mW; vV=c^2*vW. lr_W=c*lr_V, eps_W=eps_V/c, wd_W=wd_V/c.",
+    "lr_V": 0.002,
+    "eps_V": 1e-8,
+    "wd_V": 0.01,
+    "clip_V": 1,
+    "bit_equivalence_not_claimed": true,
+    "bounded_c": [
+      0.000001,
+      1000000
+    ],
+    "selected_from_quality": false
+  },
+  "controls": [
+    "independent_direct_V_gradient_first_update_at_two_original_scales",
+    "actual128_scaled_updates_all30word_restore_and27protected_state",
+    "zero_scale_refusal_before_model_work"
+  ],
+  "controls_expected": 3,
+  "actual_private_model_used": false,
+  "old_original6controls_reexecuted": false,
+  "production_adoption": false
+}
