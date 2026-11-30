@@ -69,10 +69,11 @@ def modules(root,p,work,budget):
 
 def run(config,out,budget,numeric_capsule):
     """No fork/download/provider/entropy; outer owns original setup origin and cleanup."""
-    started=time.process_time();wall=time.monotonic();work={};verified={};loaded={}
+    started=time.process_time();wall=time.monotonic();work={};verified={};loaded={};ctx=None
     report=dict(schema="hepta-seen437-numpy213-study-v1",status="STARTED",work=work,
         original_inputs=verified,old_cached_parity=None,actual_fresh_worlds=0,entropy_draws=0,
-        production_adoption=False,complete_old_worlds=0,numeric_profile_authority_checked_by_outer=False)
+        production_adoption=False,complete_old_worlds=0,arithmetic_audit=None,
+        numeric_profile_authority_checked_by_outer=False)
     root=Path(config["source_root"]).resolve();out=Path(out)
     if out.is_symlink() or not out.is_dir() or any(out.iterdir()):
         raise ValueError("unique owned empty diagnostic output directory")
@@ -133,6 +134,7 @@ def run(config,out,budget,numeric_capsule):
     except BaseException as error:
         report.update(status="FAILED",error=dict(type=type(error).__name__,message=str(error)[:2048]),
             body_cpu_seconds=time.process_time()-started,body_wall_seconds=time.monotonic()-wall)
+        report["arithmetic_audit"]=None if ctx is None else dict(ctx.arithmetic_audit)
         if "value_graph" in loaded:
             report["original_work_counters_observed"]=dict(loaded["value_graph"].WORK)
         try:

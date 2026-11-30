@@ -24,8 +24,8 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/seen437"
           "$RUNNER_TEMP/seen437/bin/python" -m pip install --disable-pip-version-check numpy==2.1.3
-      - name: Complete source admission and three new controls
+      - name: Source admission and new checked-mm failure-prefix control
         working-directory: qualification/wsp_seen437_numpy213_preflight_20261130
         run: |
           "$RUNNER_TEMP/seen437/bin/python" -B verify_sources.py
-          "$RUNNER_TEMP/seen437/bin/python" -B test_seen.py
+          "$RUNNER_TEMP/seen437/bin/python" -B test_seen.py Controls.test_entry_failure_retains_original_checked_mm_audit

@@ -19,3 +19,7 @@ Three controls use the pinned original three-arm producer API and real Journal/F
 The control environment pins NumPy 2.1.3. Its interpreter identity is reported; a manufacturing runner does not certify the future CPython3.13 provider. Old controls and all earlier failed jobs remain associated with their original source.
 
 The original four frozen 512-world fit11/23 programs are unchanged. The newer fit53 four-arm64 body remains independently pinned to NumPy 2.3.5. Any future change to that experiment requires its own explicit pre-entropy revision; this diagnostic does not make that change.
+
+## Revision 2 failure audit
+
+The first three controls passed at source9b4a7b5e, retained with their complete original log. Independent static review found that a failure after the context was built could omit consumed checked_mm audit records. The entry now snapshots that original context audit on every exception and records null when no context exists. The single new control calls the real entry failure path after one actual manufactured checked_mm operation; explicit synthetic protocol/platform seams reach that path without claiming provider authority. No new H/head/DP occurs in the failing call. Only this new control runs for revision2; prior three controls are not relabelled as executions of the revised source.

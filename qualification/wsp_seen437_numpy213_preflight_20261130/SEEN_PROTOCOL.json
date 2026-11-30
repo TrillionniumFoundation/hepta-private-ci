@@ -65,8 +65,8 @@
       "sha256": "8c9c81d98491857c5cb2d1c83964a45e98175b0c21c5145ad688120108043017"
     },
     "seen_run.py": {
-      "bytes": 7541,
-      "sha256": "cd14b04d277b0c750d4b0227f3781ba9f970a348b74489905e7668f2091fcbac"
+      "bytes": 7668,
+      "sha256": "38308fe92144a07fb83347481d24b279b4bbc3bafdc1812211e16aefc6af5243"
     }
   },
   "semantic_sources": {
@@ -211,13 +211,14 @@
     "original_numeric_profile_pass_not_inferred_from_equal_single_world": true
   },
   "controls": {
-    "new_manufactured_only": 3,
+    "new_manufactured_only": 4,
     "complete_two_zip_46member_original_producer_API_fixture": true,
     "mismatch_complete_and_third_policy_failure": true,
     "actual_source_loader_six_pin_contract": true,
     "numeric_library": "2.1.3",
     "actual_provider_profile_not_proven": true,
-    "results": null
+    "results": null,
+    "revision2_run_only_new_failure_audit_case": true
   },
   "actual_provider_profile": null,
   "actual_owner_source": null,
@@ -231,8 +232,8 @@
   "future_fit53_four_arm_capacity_claim": false,
   "control_sources": {
     "test_seen.py": {
-      "bytes": 10885,
-      "sha256": "ea35f3a2b26d1543e963dc723d0d4c4314ccbc9e65be531fc53fa833a6edb6aa"
+      "bytes": 13249,
+      "sha256": "82429bcab45a7f47bc84a05c41c0af67d2b745bb1f5c637be45ed05d29a559c7"
     },
     "original_paired.py": {
       "bytes": 10768,
@@ -254,5 +255,26 @@
       "Attempt/complete exact-DP work separated"
     ],
     "old_scientific_execution_repeated": false
+  },
+  "control_history": {
+    "revision1": {
+      "source": "9b4a7b5e6b44bff40167f73e755f6e9603fa49e1",
+      "run": 46473419044,
+      "job": 142041064891,
+      "tests": 3,
+      "status": "PASS",
+      "log": {
+        "bytes": 27869,
+        "sha256": "b1606c2ec77f5c995f03f854af05695282a766441e63b9544e8af88d900eb3b9"
+      }
+    },
+    "revision2": {
+      "reason": "Preserve ctx arithmetic_audit on exception after completed checked_mm; missing context is unknown/null",
+      "source_changed": [
+        "seen_run.py"
+      ],
+      "old_three_controls_not_rerun": true,
+      "results": null
+    }
   }
 }

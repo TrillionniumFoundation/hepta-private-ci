@@ -184,6 +184,42 @@ class Controls(unittest.TestCase):
             self.assertEqual(self.work["head_calls_completed"],3);self.assertEqual(self.work["policy_DPs_completed"],2)
 
 
+    def test_entry_failure_retains_original_checked_mm_audit(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);a,b=prepared(root,self.prep);self.prep_counts=dict(VG.WORK)
+            p=R.parse((ROOT/"SEEN_PROTOCOL.json").read_bytes())
+            mods=R.modules(ROOT,p,self.work,lambda:None)
+            semantic={k:dict(path=str(ROOT/v["path"]),bytes=v["bytes"],sha256=v["sha256"])
+                for k,v in p["semantic_sources"].items()}
+            ctx=mods["own_context"].load(semantic);old_policy=ctx.NumpyPolicy
+            def failed_policy(base):
+                ctx.checked_mm(np.ones((1,1)),np.ones((1,1)))
+                raise RuntimeError("manufactured policy setup after checked_mm")
+            ctx.NumpyPolicy=failed_policy
+            p=copy.deepcopy(p);p["status"]="FROZEN_FOR_ONE_SEEN437_NUMPY213_PREFLIGHT"
+            p["fixed_case"]["states"]=3
+            p["original_archives"]={"capacity":I.pin(a.read_bytes()),"cohort":I.pin(b.read_bytes())}
+            out=root/"entry_failure";out.mkdir()
+            config=dict(capacity_archive=str(a),cohort_archive=str(b),source_root=str(ROOT),
+                protocol_sha256=I.digest((ROOT/"SEEN_PROTOCOL.json").read_bytes()))
+            try:
+                # Explicit manufactured authority/platform seams, never a provider claim.
+                with patch.object(R,"parse",return_value=p),patch.object(R.sys,"version_info",(3,13,0)),\
+                        patch.object(mods["own_context"],"load",return_value=ctx),\
+                        self.assertRaisesRegex(RuntimeError,"after checked_mm"):
+                    R.run(config,out,lambda:None,{"numpy_version":"2.1.3"})
+            finally:ctx.NumpyPolicy=old_policy
+            result=I.parsed((out/"RESULT.json").read_bytes())
+            self.work.update(result["work"])
+            self.work["manufactured_original_checked_mm_completed"]=ctx.arithmetic_audit["count"]
+            self.assertEqual(result["status"],"FAILED")
+            self.assertEqual(result["arithmetic_audit"],ctx.arithmetic_audit)
+            self.assertEqual(result["arithmetic_audit"]["count"],1)
+            self.assertEqual(result["complete_old_worlds"],0)
+            for key in ("hidden_forward_calls","readout_forward_calls","complete_policy_DPs"):
+                self.assertEqual(VG.WORK[key]-self.prep_counts[key],0)
+
+
 if __name__=="__main__":
     start=time.monotonic();answer=unittest.main(exit=False,verbosity=2).result
     record=dict(schema="hepta-seen437-numpy213-manufactured-controls-v1",
