@@ -1,0 +1,364 @@
+{
+  "interpretation": {
+    "37": "Analytically exhausted this nonnegative scalar ray. No exclusion certificate, not feasibility and not unrestricted impossibility.",
+    "53": "Positive control: necessary-row outer system excludes joint all-graph upper-value attainment at the ORIGINAL radius, fixed B49 and original head family.",
+    "71": "Analytically exhausted this nonnegative scalar ray. No exclusion certificate, not feasibility and not unrestricted impossibility."
+  },
+  "local_readback": {
+    "cpu_seconds": 0.0020870769999999997,
+    "wall_seconds": 0.0020949859972461127
+  },
+  "method": {
+    "all_three_beta_strictly_positive": true,
+    "alpha": "lambda^T b",
+    "beta": "||A^T lambda||^2",
+    "maximum": "alpha^2/(2 beta) when alpha>0, otherwise zero",
+    "scale": "max(0, alpha/beta) for beta>0",
+    "strict_exclusion": "maximum > R^2/2"
+  },
+  "new_Bellman_DPs": 0,
+  "new_minimum_hit_DPs": 0,
+  "new_model_calls": 0,
+  "new_multiplier_direction": false,
+  "new_numerical_optimizer_calls": 0,
+  "new_worlds": 0,
+  "original_graph_module_work": {
+    "complete_policy_DPs": 0,
+    "hidden_forward_calls": 0,
+    "hidden_forward_rows": 0,
+    "own_graphs": 0,
+    "own_optimal_DPs": 0,
+    "readout_forward_calls": 0,
+    "readout_forward_rows": 0,
+    "semantic_complete_rows": 0,
+    "semantic_physical_calls": 0
+  },
+  "owner_qualification": {
+    "child_exit_code": 0,
+    "child_reaped": true,
+    "cleanup_certain": true,
+    "narrow_bounds_passed": true,
+    "narrow_cpu_bound_seconds": 120,
+    "narrow_wall_bound_seconds": 150,
+    "original_host_terminal_exit_code": 0,
+    "outer_final_transport_and_teardown_tail": "UNMEASURED",
+    "outer_self_cpu_prefix": 0.040953,
+    "process_group_terminated": true,
+    "scientific_cost_complete": true,
+    "scientific_cpu_seconds": 0.827453,
+    "scientific_wall_seconds": 1.3140393080029753
+  },
+  "parameter_writes": 0,
+  "parents": [
+    {
+      "alpha": {
+        "denominator": "20769187434139310514121985316880384",
+        "numerator": "30079714236366670300416707417096793"
+      },
+      "alpha_sign": 1,
+      "approximation": {
+        "alpha": 1.4482855591607402,
+        "ball_bound": 0.21025840456725498,
+        "beta": 75.32810313461133,
+        "maximum_ray_dual": 0.013922632945670024,
+        "optimal_scale": 0.01922636438319247
+      },
+      "beta": {
+        "denominator": "55213970774324510299478046898216203619608871777363092441300193790394368",
+        "numerator": "4159163684959732132975014974857828613161558741299540784275262051987934641"
+      },
+      "discarded_positive_rows": 5,
+      "exact_fraction_formula_checks": true,
+      "fit": 37,
+      "fixed_scale_one_dual": {
+        "denominator": "110427941548649020598956093796432407239217743554726184882600387580788736",
+        "numerator": "-3999232491886977451355879915285185929777623737069832557551579509649755569"
+      },
+      "maximum_minus_ball_bound": {
+        "denominator": "724628512322411560066277110643945828253207229690446090859299459194050716503471046435623419590451259512829669015552",
+        "numerator": "-142270498105821862632605215674470514820807526072104920415220652686376870360142177987984213724775964394175801396041"
+      },
+      "maximum_ray_dual": {
+        "denominator": "4159163684959732132975014974857828613161558741299540784275262051987934641",
+        "numerator": "57906509346654703322039046960754820278498697824522193959106350776630336"
+      },
+      "optimal_scale": {
+        "denominator": "4159163684959732132975014974857828613161558741299540784275262051987934641",
+        "numerator": "79965596536377340809567529786321341691967502114854113361841271169089536"
+      },
+      "original_ball_objective_bound": {
+        "denominator": "174224571863520493293247799005065324265472",
+        "numerator": "36632180516436882164642242215567365932313"
+      },
+      "original_hidden_sha256": "ba04da9c1c6b7fbb6d38f0a38e122ac533458a48d2ade3ebc501cf5739cad9a2",
+      "original_model_sha256": "1f4a3be85213f3fc221187dcb16308d033d033cccf48c86da7fec703e7bfb774",
+      "original_radius_squared": {
+        "denominator": "87112285931760246646623899502532662132736",
+        "numerator": "36632180516436882164642242215567365932313"
+      },
+      "original_row_identity_sha256": "d25ca74ad74b1b3e9582a290de4e9531c380ba7f24afe1e4c0fb25ba96730145",
+      "ray_input_word_sha256": {
+        "matrix_sha256": "a347b6425cc4ba5e7b09336744a51a2419c5f1e12927e68e7b9dde75ac8d5149",
+        "multiplier_sha256": "e02474927a02c5ec7e8d3a0648e067474d8d5c11f4f8be34295e05cdd7ae8f9e",
+        "parent_q_sha256": "aafe4753a60f27a16d39000d79cea3f7210540a9edb5037f4955461ae7ac1ce7",
+        "rhs_sha256": "c6fb3421c7a77f21ba5f9f28187fe408a0d421a61e8bfb631d965eeabd59b5d2"
+      },
+      "retained_positive_rows": 55,
+      "scope": "Only the frozen multiplier direction on the authenticated necessary rows, at the original radius.",
+      "status": "NO_UPGRADE_ALONG_FIXED_RAY"
+    },
+    {
+      "alpha": {
+        "denominator": "332306998946228968225951765070086144",
+        "numerator": "196030271637904027124992439840611413"
+      },
+      "alpha_sign": 1,
+      "approximation": {
+        "alpha": 0.5899071408653176,
+        "ball_bound": 0.22549397181824551,
+        "beta": 0.589907282924619,
+        "maximum_ray_dual": 0.2949534994030252,
+        "optimal_scale": 0.9999997591836793
+      },
+      "beta": {
+        "denominator": "220855883097298041197912187592864814478435487109452369765200775161577472",
+        "numerator": "130284493915844372935493556729126767868237826192444040602615135469902067"
+      },
+      "discarded_positive_rows": 0,
+      "exact_fraction_formula_checks": true,
+      "fit": 53,
+      "fixed_scale_one_dual": {
+        "denominator": "441711766194596082395824375185729628956870974218904739530401550323154944",
+        "numerator": "130284431166579434820521609708503800822262856643221469733682358688343821"
+      },
+      "maximum_minus_ball_bound": {
+        "denominator": "173177796729609881836864090791623797911336166261662447635392849878171771705174608540928254307685275734638592",
+        "numerator": "12028847949011703577792027258007799955413295683321537881581435455370810765603315939464114322285245666083563"
+      },
+      "maximum_ray_dual": {
+        "denominator": "130284493915844372935493556729126767868237826192444040602615135469902067",
+        "numerator": "38427867398430440025528785532095594645551473007029165230840161665856569"
+      },
+      "optimal_scale": {
+        "denominator": "130284493915844372935493556729126767868237826192444040602615135469902067",
+        "numerator": "130284462541211903878007583218815284345250341417832755168148747079122944"
+      },
+      "original_ball_objective_bound": {
+        "denominator": "1329227995784915872903807060280344576",
+        "numerator": "299732900221546776066747731729961943"
+      },
+      "original_hidden_sha256": "fcc8f34c88e4e3a9dd60b8eb328160ddcfd3d68005921eaf16cd38f35775c5af",
+      "original_model_sha256": "b412cd6743563caaa57d66399c46afdd7394bfd4fe4c964a84e221b3c23ffd24",
+      "original_radius_squared": {
+        "denominator": "664613997892457936451903530140172288",
+        "numerator": "299732900221546776066747731729961943"
+      },
+      "original_row_identity_sha256": "9cc3f7c5b2f4dbb17252c38273622e8efe93c4679cd7c9dad30368660abbd3ff",
+      "ray_input_word_sha256": {
+        "matrix_sha256": "eda8e25affe1b62d825de980378f068f009fba4fb17ac12939064d8607e5e595",
+        "multiplier_sha256": "fafd03e88226a3c0ad628dcf858b4073fd1e231b4e91fdbddaa937b8b539f4dc",
+        "parent_q_sha256": "2388d8ebe9f44da07f7896efb7ba7bb75b8cfcf72222f2b0e856c02ff55ace5b",
+        "rhs_sha256": "b0f410a4b94e4c4cf60b3123254251456c0d888d3acde27373c2aeb1115726c1"
+      },
+      "retained_positive_rows": 48,
+      "scope": "Only the frozen multiplier direction on the authenticated necessary rows, at the original radius.",
+      "status": "JOINT_ALL_GRAPH_UPPER_EXCLUDED_BY_FIXED_RAY"
+    },
+    {
+      "alpha": {
+        "denominator": "41538374868278621028243970633760768",
+        "numerator": "50095564892365531637777883450934919"
+      },
+      "alpha_sign": 1,
+      "approximation": {
+        "alpha": 1.2060068563400088,
+        "ball_bound": 0.1981808011246239,
+        "beta": 9.05207687528406,
+        "maximum_ray_dual": 0.08033805708778126,
+        "optimal_scale": 0.13322985133200868
+      },
+      "beta": {
+        "denominator": "441711766194596082395824375185729628956870974218904739530401550323154944",
+        "numerator": "3998408864310982650667428328067985889665486872378906773139355981692730889"
+      },
+      "discarded_positive_rows": 5,
+      "exact_fraction_formula_checks": true,
+      "fit": 71,
+      "fixed_scale_one_dual": {
+        "denominator": "883423532389192164791648750371459257913741948437809479060803100646309888",
+        "numerator": "-2932994027197506963113940889324113149134765743723643769764029474962341385"
+      },
+      "maximum_minus_ball_bound": {
+        "denominator": "680294016132701325975478522393764785776892282142473557221432935473625318305869118408598025953150559149927432192",
+        "numerator": "-80167713612921628538217515190316876339395764636905624840607037800795628360798731486232051035375150034786410465"
+      },
+      "maximum_ray_dual": {
+        "denominator": "3998408864310982650667428328067985889665486872378906773139355981692730889",
+        "numerator": "321224399601306367926386638281684844474696127860262812740512662212679808"
+      },
+      "optimal_scale": {
+        "denominator": "3998408864310982650667428328067985889665486872378906773139355981692730889",
+        "numerator": "532707418556737843776743719371936370265360564327631501687663253365194752"
+      },
+      "original_ball_objective_bound": {
+        "denominator": "170141183460469231731687303715884105728",
+        "numerator": "33718716042487404591882474244388178201"
+      },
+      "original_hidden_sha256": "d4295bb5465681f7c4e2bd9b0dbed9b64a45214b45c5a2b0724a0a4e85d21947",
+      "original_model_sha256": "8420c224f35255dfba2e30dbbd59947fe3e64281473877d9d47869bef995df6f",
+      "original_radius_squared": {
+        "denominator": "85070591730234615865843651857942052864",
+        "numerator": "33718716042487404591882474244388178201"
+      },
+      "original_row_identity_sha256": "1723a92e725a5cf5dc32d90894e343fcb90097f29290397157f1da8f3fdd2faa",
+      "ray_input_word_sha256": {
+        "matrix_sha256": "b63cd45b653fc7e323056c2074d383e4576deafc31bb0f6640483f7227e28386",
+        "multiplier_sha256": "79000c1bc3c4874955c1268de1f1335f3388a42950e5328ef596b5b7b2343c2c",
+        "parent_q_sha256": "62a19bccbe8bf07df9d6e321e0a2e3ec39f4f76a7b0a95cfd940c9f274d613b3",
+        "rhs_sha256": "8e530b16e54a083f7d9c6acf2389b02124b646fefab2aa78f6f1fb5bf1836d6f"
+      },
+      "retained_positive_rows": 49,
+      "scope": "Only the frozen multiplier direction on the authenticated necessary rows, at the original radius.",
+      "status": "NO_UPGRADE_ALONG_FIXED_RAY"
+    }
+  ],
+  "production_promotions": 0,
+  "protocol_sha256": "52df5f2c5b54a900a0303f7d80c27c16ca26623459e931a7f924f93d09e2d292",
+  "schema": "hepta-fixed-necessary-ray-actual-summary-v1",
+  "scope": "Original GEN, fixed filtered multiplier directions and original weight balls; no new QP, multiplier direction, checkpoint, world or production action.",
+  "source_commit": "05f784da989ed21a67c3f81fb3c606162a554a30",
+  "source_delivery_work_stage": {
+    "cpu_seconds": 0.019325,
+    "scope": "Stage Python cumulative CPU; wall measured after initial imports; excludes host transport and final interpreter teardown.",
+    "wall_seconds": 0.040799755
+  },
+  "status": "COMPLETED_ONE_FROZEN_THREE_PARENT_DIAGNOSIS",
+  "whole_work": {
+    "37": {
+      "affine_words_materialized": 117894,
+      "original_exact_dual": {
+        "exact_dual_products": 4655,
+        "exact_dual_support_rows": 60
+      },
+      "original_fraction_checks_attempted": 1,
+      "original_fraction_checks_completed": 1,
+      "original_gen_reader_calls_attempted": 1,
+      "original_gen_reader_calls_completed": 1,
+      "ray": {
+        "budget_checks": 16179,
+        "certificate_encodings_attempted": 1,
+        "certificate_encodings_completed": 1,
+        "fraction_add_attempts": 4612,
+        "fraction_divide_attempts": 5,
+        "fraction_from_float_attempts": 4520,
+        "fraction_gt_comparisons_attempted": 5,
+        "fraction_lt_comparisons_attempted": 3,
+        "fraction_multiply_attempts": 4615,
+        "fraction_subtract_attempts": 2,
+        "input_bytes_hashed": 957160,
+        "input_word_visits": 119645,
+        "positive_multiplier_rows": 55,
+        "ray_audits_attempted": 1,
+        "ray_audits_completed": 1,
+        "recorded_fraction_parse_attempts": 2
+      },
+      "reconstructed_unary_negations": 13279,
+      "recorded_affine_rows_attempted": 802,
+      "recorded_affine_rows_completed": 802,
+      "retained_direction_words_reconstructed": 802,
+      "saved_classification_rows_reused": 60,
+      "saved_npz_bytes_read": 14857,
+      "saved_ray_parent_attempts": 1,
+      "saved_ray_parent_completions": 1
+    },
+    "53": {
+      "affine_words_materialized": 96579,
+      "original_exact_dual": {
+        "exact_dual_products": 3626,
+        "exact_dual_support_rows": 48
+      },
+      "original_fraction_checks_attempted": 1,
+      "original_fraction_checks_completed": 1,
+      "original_gen_reader_calls_attempted": 1,
+      "original_gen_reader_calls_completed": 1,
+      "ray": {
+        "budget_checks": 13804,
+        "certificate_encodings_attempted": 1,
+        "certificate_encodings_completed": 1,
+        "fraction_add_attempts": 3968,
+        "fraction_divide_attempts": 5,
+        "fraction_from_float_attempts": 3869,
+        "fraction_gt_comparisons_attempted": 5,
+        "fraction_lt_comparisons_attempted": 2,
+        "fraction_multiply_attempts": 3971,
+        "fraction_subtract_attempts": 2,
+        "input_bytes_hashed": 784320,
+        "input_word_visits": 98040,
+        "positive_multiplier_rows": 48,
+        "ray_audits_attempted": 1,
+        "ray_audits_completed": 1,
+        "recorded_fraction_parse_attempts": 2
+      },
+      "reconstructed_unary_negations": 10878,
+      "recorded_affine_rows_attempted": 657,
+      "recorded_affine_rows_completed": 657,
+      "retained_direction_words_reconstructed": 657,
+      "saved_classification_rows_reused": 48,
+      "saved_npz_bytes_read": 12510,
+      "saved_ray_parent_attempts": 1,
+      "saved_ray_parent_completions": 1
+    },
+    "71": {
+      "affine_words_materialized": 114366,
+      "original_exact_dual": {
+        "exact_dual_products": 4263,
+        "exact_dual_support_rows": 54
+      },
+      "original_fraction_checks_attempted": 1,
+      "original_fraction_checks_completed": 1,
+      "original_gen_reader_calls_attempted": 1,
+      "original_gen_reader_calls_completed": 1,
+      "ray": {
+        "budget_checks": 14760,
+        "certificate_encodings_attempted": 1,
+        "certificate_encodings_completed": 1,
+        "fraction_add_attempts": 4165,
+        "fraction_divide_attempts": 5,
+        "fraction_from_float_attempts": 4067,
+        "fraction_gt_comparisons_attempted": 5,
+        "fraction_lt_comparisons_attempted": 3,
+        "fraction_multiply_attempts": 4168,
+        "fraction_subtract_attempts": 2,
+        "input_bytes_hashed": 928552,
+        "input_word_visits": 116069,
+        "positive_multiplier_rows": 49,
+        "ray_audits_attempted": 1,
+        "ray_audits_completed": 1,
+        "recorded_fraction_parse_attempts": 2
+      },
+      "reconstructed_unary_negations": 11662,
+      "recorded_affine_rows_attempted": 778,
+      "recorded_affine_rows_completed": 778,
+      "retained_direction_words_reconstructed": 778,
+      "saved_classification_rows_reused": 54,
+      "saved_npz_bytes_read": 14447,
+      "saved_ray_parent_attempts": 1,
+      "saved_ray_parent_completions": 1
+    },
+    "baseline_archive": {
+      "original_archive_bytes_seen": 723238,
+      "original_archive_pins_verified": 1,
+      "original_member_bytes_read": 1631453,
+      "original_member_reads_attempted": 135,
+      "original_members_verified": 135
+    },
+    "necessity_archive": {
+      "original_archive_bytes_seen": 19148,
+      "original_archive_pins_verified": 1,
+      "original_member_bytes_read": 88307,
+      "original_member_reads_attempted": 6,
+      "original_members_verified": 6
+    },
+    "original_input_bytes_read": 412929
+  }
+}
