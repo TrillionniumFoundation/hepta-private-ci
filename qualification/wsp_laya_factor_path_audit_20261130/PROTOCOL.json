@@ -1,0 +1,89 @@
+{
+  "schema": "hepta-laya-actual-factor-path-audit-v1",
+  "status": "FROZEN_BEFORE_ACTUAL_GEOMETRY_EXECUTION",
+  "scope": "Exact real arithmetic of the original finite F32 factors; scalar forward error envelope under explicit arithmetic assumptions. No original model forward or quality claim.",
+  "math_source": {
+    "commit": "ba2a5956392bbf337801844cc0606a4e3f109c9d",
+    "path": "qualification/wsp_laya_real_margin_20261130/exact_margin.mjs",
+    "bytes": 6933,
+    "sha256": "5561d58e2fdee6963b6cc9e340fa303b13d2a3210de138b918ef39486624a032"
+  },
+  "files": {
+    "factor_path.mjs": {
+      "bytes": 5811,
+      "sha256": "95c9fab88a29a9f7d1ababe5906be2f844a2cdb84b7128520b773d491be30c60"
+    },
+    "test_factor_path.mjs": {
+      "bytes": 2781,
+      "sha256": "0d0004abb0407479fc9fe1a1b404286a8c12ff76567bbb96eb32e2135db48941"
+    },
+    "audit_originals.mjs": {
+      "bytes": 2212,
+      "sha256": "fee0ad06c7e88c14fe7d676c5adeb35f1ddc8d876733bbd4420ca8d4b97ccf12"
+    },
+    "run_node.mjs": {
+      "bytes": 721,
+      "sha256": "790a5f8460dfb1cea2598bede31e085f67294aa428669ca0ca2b1f2036174575"
+    },
+    "byte_helpers.mjs": {
+      "bytes": 1717,
+      "sha256": "19555add7c34c5a15841a25c2fb9e1e09f92bcfc80aa60f16cf24bebd055367e"
+    },
+    "sha256_bytes.mjs": {
+      "bytes": 1790,
+      "sha256": "a023061c78f23a65922f998ba122e4a394fc5de2f3b12e1190a2a48318d9bb7c"
+    }
+  },
+  "original_inputs": {
+    "current": {
+      "bytes": 9988,
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0"
+    },
+    "parent": {
+      "bytes": 9572,
+      "sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73"
+    }
+  },
+  "declared_modules": {
+    "current": [
+      "model.scorer.1",
+      "model.scorer.3",
+      "model.act_head.2"
+    ],
+    "parent": [
+      "model.scorer.1",
+      "model.scorer.3"
+    ]
+  },
+  "expected_tensor_words": {
+    "current": 2379,
+    "parent": 2313
+  },
+  "expected_module_pairs": 5,
+  "expected_exact_scalar_products": 13952,
+  "expected_coordinates": 7808,
+  "controls": {
+    "count": 5,
+    "scope": "Exact manufactured factor products, input admission and four scalar binary32 zero-map forward witnesses; no original model forward.",
+    "manufactured_scalar_forward_cases": 4,
+    "scalar_dot_calls": 24,
+    "scalar_multiply_add_terms": 48,
+    "result": null
+  },
+  "execution": {
+    "runtime": "ChatGPT functions V8, same source definitions with only ESM import/export syntax removed",
+    "timing": "Date.now wall milliseconds, process CPU unavailable and reported null",
+    "binary_ingestion": "Full raw SHA is checked inside the pinned audit module before and after exact factor arithmetic; the strict UTF8 and SHA helpers are included and pinned.",
+    "precision": "BigInt reduced rationals from exact finite F32 values, no approximate arithmetic in diagnostics"
+  },
+  "exclusions": [
+    "No CUDA/ROCm GEMM equivalence claim",
+    "No actual forward error estimate",
+    "No checkpoint improvement or regression conclusion",
+    "No native controller REA admission claim; remote research copies are separate"
+  ],
+  "actual_result": null,
+  "model_forwards": 0,
+  "gradient_steps": 0,
+  "parameter_writes": 0
+}

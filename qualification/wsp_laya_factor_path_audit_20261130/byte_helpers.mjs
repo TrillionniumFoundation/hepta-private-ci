@@ -1,0 +1,8 @@
+export function byteHelpers() {
+ const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+ function fromBase64(s){if(s.length%4||!/^[A-Za-z0-9+/]*={0,2}$/.test(s))throw Error("bad base64");const out=[];for(let i=0;i<s.length;i+=4){const a=alphabet.indexOf(s[i]),b=alphabet.indexOf(s[i+1]),c=s[i+2]==="="?0:alphabet.indexOf(s[i+2]),d=s[i+3]==="="?0:alphabet.indexOf(s[i+3]);const n=(a<<18)|(b<<12)|(c<<6)|d;out.push((n>>>16)&255);if(s[i+2]!=="=")out.push((n>>>8)&255);if(s[i+3]!=="=")out.push(n&255);}return out;}
+ function toBase64(b){const out=[];for(let i=0;i<b.length;i+=3){const n=(b[i]<<16)|((b[i+1]??0)<<8)|(b[i+2]??0);out.push(alphabet[(n>>>18)&63]+alphabet[(n>>>12)&63]+(i+1<b.length?alphabet[(n>>>6)&63]:"=")+(i+2<b.length?alphabet[n&63]:"="));}return out.join("");}
+ function fromUtf8(s){const b=[];for(const ch of s){const c=ch.codePointAt(0);if(c>=0xd800&&c<=0xdfff)throw Error("surrogate");if(c<128)b.push(c);else if(c<2048)b.push(192|(c>>6),128|(c&63));else if(c<65536)b.push(224|(c>>12),128|((c>>6)&63),128|(c&63));else b.push(240|(c>>18),128|((c>>12)&63),128|((c>>6)&63),128|(c&63));}return b;}
+ function toUtf8(b){const out=[];for(let i=0;i<b.length;){const a=b[i++];let c,n,min;if(a<128){c=a;n=0;min=0;}else if(a>=194&&a<=223){c=a&31;n=1;min=128;}else if(a>=224&&a<=239){c=a&15;n=2;min=2048;}else if(a>=240&&a<=244){c=a&7;n=3;min=65536;}else throw Error("invalid UTF8 lead");for(let k=0;k<n;k++){if(i>=b.length||(b[i]&192)!==128)throw Error("invalid UTF8 continuation");c=(c<<6)|(b[i++]&63);}if(c<min||c>1114111||(c>=55296&&c<=57343))throw Error("noncanonical UTF8");out.push(String.fromCodePoint(c));}return out.join("");}
+ return {fromBase64,toBase64,fromUtf8,toUtf8};
+}
