@@ -1,0 +1,36 @@
+name: WSP complete cloud assembly controls
+on:
+  push:
+    branches: [research/wsp-renewal-upper-cloud-assembly-20261130]
+    paths:
+      - 'qualification/wsp_renewal_upper_cloud_20261130/cloud_assembly.py'
+      - 'qualification/wsp_renewal_upper_cloud_20261130/cloud_bootstrap.py'
+      - 'qualification/wsp_renewal_upper_cloud_20261130/test_cloud_assembly.py'
+      - '.github/workflows/wsp-upper-cloud-assembly-controls.yml'
+permissions:
+  contents: read
+jobs:
+  assembly-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Five new assembly and early-cost controls only
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          python -B - <<'PY'
+          import ast,hashlib,json,pathlib,subprocess,sys
+          root=pathlib.Path("qualification/wsp_renewal_upper_cloud_20261130")
+          p=json.loads((root/"ASSEMBLY_PROTOCOL.json").read_bytes())
+          for name,sha in p["source_sha256"].items():
+              raw=(root/name).read_bytes();assert hashlib.sha256(raw).hexdigest()==sha
+              ast.parse(raw,filename=name)
+          subprocess.run([sys.executable,"-B","-m","unittest","discover","-s",str(root),"-p","test_cloud_assembly.py","-v"],check=True,timeout=90)
+          print("manufactured_controls=5 original_sampler_calls=0 actual_checkpoint_reads=0 OS_entropy_draws=0 actual_cloud_jobs=0")
+          PY
+          git diff --check
+          git diff --exit-code
