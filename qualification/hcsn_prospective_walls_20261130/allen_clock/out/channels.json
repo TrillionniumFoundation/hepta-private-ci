@@ -1,0 +1,124 @@
+{
+  "interpretation": "full encoder minus no-put-force encoder; donor-equal clock-to-first-event or censoring",
+  "n_bins_used": 198174,
+  "channel_order": [
+    "log_wall",
+    "firing_mass",
+    "equity",
+    "put"
+  ],
+  "rows": [
+    {
+      "mode": "alone",
+      "head": "american_put",
+      "clock": "raw",
+      "per_channel_nll_per_window": {
+        "log_wall": 0.00034976881690933974,
+        "firing_mass": 0.03782903183663135,
+        "equity": -0.12105042193592859,
+        "put": -0.003393553705917167
+      },
+      "reference_nll_total": -0.0862651749883048,
+      "absolute_reconstruction_error": 2.636779683484747e-16,
+      "maximum_abs_logit_reconstruction_error": 3.635980405647388e-15
+    },
+    {
+      "mode": "alone",
+      "head": "american_put",
+      "clock": "calibrated",
+      "per_channel_nll_per_window": {
+        "log_wall": 0.00036100284342329683,
+        "firing_mass": 0.043667286111492204,
+        "equity": -0.12381164550503959,
+        "put": -0.0014208820875782008
+      },
+      "reference_nll_total": -0.08120423863770748,
+      "absolute_reconstruction_error": 5.190292640122607e-15,
+      "maximum_abs_logit_reconstruction_error": 3.635980405647388e-15
+    },
+    {
+      "mode": "alone",
+      "head": "no_put_force",
+      "clock": "raw",
+      "per_channel_nll_per_window": {
+        "log_wall": 0.0002839979829567025,
+        "firing_mass": 0.16520463583821268,
+        "equity": -0.068751814600488,
+        "put": 0.0033556978262495193
+      },
+      "reference_nll_total": 0.10009251704692873,
+      "absolute_reconstruction_error": 2.1649348980190553e-15,
+      "maximum_abs_logit_reconstruction_error": 4.440892098500626e-15
+    },
+    {
+      "mode": "alone",
+      "head": "no_put_force",
+      "clock": "calibrated",
+      "per_channel_nll_per_window": {
+        "log_wall": 0.00042259842148994635,
+        "firing_mass": 0.3126209202928065,
+        "equity": -0.08262417275148497,
+        "put": 0.017311016519316106
+      },
+      "reference_nll_total": 0.24773036248217012,
+      "absolute_reconstruction_error": 4.2521541843143495e-14,
+      "maximum_abs_logit_reconstruction_error": 4.440892098500626e-15
+    },
+    {
+      "mode": "augment",
+      "head": "american_put",
+      "clock": "raw",
+      "per_channel_nll_per_window": {
+        "log_wall": 0.00038936363609825615,
+        "firing_mass": 0.004852622601749126,
+        "equity": -0.026836642991885495,
+        "put": -0.00021155722292384328
+      },
+      "reference_nll_total": -0.021806213976961496,
+      "absolute_reconstruction_error": 4.614364446098307e-16,
+      "maximum_abs_logit_reconstruction_error": 3.941291737419306e-15
+    },
+    {
+      "mode": "augment",
+      "head": "american_put",
+      "clock": "calibrated",
+      "per_channel_nll_per_window": {
+        "log_wall": 0.0005827940637102371,
+        "firing_mass": 0.010382372522672984,
+        "equity": -0.035196646184610686,
+        "put": -0.00023847313814082344
+      },
+      "reference_nll_total": -0.024469952736369704,
+      "absolute_reconstruction_error": 1.4155343563970746e-15,
+      "maximum_abs_logit_reconstruction_error": 3.941291737419306e-15
+    },
+    {
+      "mode": "augment",
+      "head": "no_put_force",
+      "clock": "raw",
+      "per_channel_nll_per_window": {
+        "log_wall": 0.00020029891064742816,
+        "firing_mass": 0.005822435189063893,
+        "equity": -0.01954417937514802,
+        "put": 0.0005837690105281528
+      },
+      "reference_nll_total": -0.012937676264910762,
+      "absolute_reconstruction_error": 2.2169766022983595e-15,
+      "maximum_abs_logit_reconstruction_error": 3.95516952522712e-15
+    },
+    {
+      "mode": "augment",
+      "head": "no_put_force",
+      "clock": "calibrated",
+      "per_channel_nll_per_window": {
+        "log_wall": 0.00029610073135119997,
+        "firing_mass": 0.012509007550301801,
+        "equity": -0.025901083716307647,
+        "put": 0.000778338884851631
+      },
+      "reference_nll_total": -0.012317636549803751,
+      "absolute_reconstruction_error": 7.37257477290143e-16,
+      "maximum_abs_logit_reconstruction_error": 3.95516952522712e-15
+    }
+  ]
+}

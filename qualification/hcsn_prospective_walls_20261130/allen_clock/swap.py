@@ -13,7 +13,7 @@ import study
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--base',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
-    a=p.parse_args();e=a.base/'ephys';f=a.base/'ephys-followup'
+    p.add_argument('--channels',action='store_true');a=p.parse_args();e=a.base/'ephys';f=a.base/'ephys-followup'
     seal=study.read(a.out/'seal.json');up=study.read(f/'results/native-fit.json')
     src=['american_put','no_put_force']
     assert study.sha(f/'results/native-heads.npz')==seal['upstream_heads_sha256']
@@ -66,4 +66,7 @@ def main():
     study.dump(a.out/'swap.json',dict(held_sweeps=len(inputs),n_bins=len(y),encoder_seconds=clock,
         matching_diagonal_probability_errors=diagonal,raw_networks_evaluated=8,optimizer_steps=0,
         arms=out,full_encoder_minus_force_off_with_same_head=swaps))
+    if a.channels:
+        from channels import explain
+        explain(enc,xb,ws,seal,y,blocks,swaps,a.out/'channels.json')
 if __name__=='__main__':main()
