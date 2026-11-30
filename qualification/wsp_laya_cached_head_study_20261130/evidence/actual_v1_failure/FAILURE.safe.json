@@ -1,0 +1,68 @@
+{
+  "schema": "hepta-laya-actual-first-attempt-failure-v1",
+  "status": "FAILED_BEFORE_FIRST_FORWARD",
+  "source_commit": "c2fb979331851ec29ec026ba8d9a3be2d6a60348",
+  "protocol_sha256": "b45a3e9746c3ed959697822157c1df9ffeff76006866a62b7b5083ecd300ace3",
+  "scientific_result": [
+    {
+      "name": "RESULT.private.json",
+      "bytes": 4761,
+      "sha256": "ed825ce119baa1e76bec37712fc93c3754939d78bbf37d1ea4523d63f94caec4"
+    },
+    {
+      "name": "OWNED_FINAL.json",
+      "bytes": 2041,
+      "sha256": "349bc081185e38dbc57599b3559e1799302d9a68bc849641967df9eb1d8b0798"
+    }
+  ],
+  "error": {
+    "type": "ValueError",
+    "message": "original complete pretrained parameter count"
+  },
+  "work": {
+    "cache_parity_checked": 0,
+    "direct_svd_attempts": 0,
+    "direct_svd_completed": 0,
+    "full_forward_attempts": 0,
+    "full_forward_completed": 0,
+    "full_forward_rows_attempted": 0,
+    "neural_backward_attempts": 0,
+    "neural_backward_completed": 0,
+    "optimizer_exception_rollbacks": 0,
+    "optimizer_steps_applied": 0,
+    "optimizer_steps_attempted": 0,
+    "optimizer_steps_completed": 0,
+    "optimizer_steps_rolled_back": 0,
+    "proxy_gradient_steps": 0,
+    "selected_full_verifications": 0
+  },
+  "owner": {
+    "terminal": "FAILED",
+    "archive": {
+      "bytes": 5891,
+      "members": 6,
+      "sha256": "6ab74085bcf1d6e9f10dbc5669b2fcc141e1845caacf2d9300ccbaba74d15efb"
+    },
+    "whole_cpu_seconds": 7.527779,
+    "whole_wall_seconds": 11.83871117000468,
+    "child_reaped": true,
+    "all_children_absent_echild": true,
+    "cleanup_certain": true,
+    "unexpected_descendants": false
+  },
+  "actual_math_controls": {
+    "tests": 7,
+    "passed": 7,
+    "self_cpu_seconds": 0.10536701899999999,
+    "wall_seconds": 0.3630569879896939
+  },
+  "native_external": {
+    "exit_code": 1,
+    "output_complete": true,
+    "output_durable": true,
+    "untruncated": true
+  },
+  "root_cause": "The 321908998 safetensors elements include a persistent three-element temperature buffer. This was incorrectly compared to sum(raw.parameters()).",
+  "correction_scope": "Named checkpoint state keys/shapes/elements and explicit FP32 dtype are compared; parameter and buffer classifications are recorded before the gate. No scorer, optimization or cache algorithm changes.",
+  "claims": "No forward, direct SVD, gradient step, parameter edit or model-quality result was obtained in this failed attempt."
+}

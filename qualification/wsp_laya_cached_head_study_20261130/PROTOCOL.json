@@ -16,8 +16,8 @@
       "sha256": "a5a376562557225b91b13346b7240e2eeb88776a1ca0faea88ca6f0e7d529f3d"
     },
     "study.py": {
-      "bytes": 16311,
-      "sha256": "7301199f4cb8087735b6cfdb9bc05f8eccd7fbc64c1d090c51948f9da628dfbf"
+      "bytes": 17971,
+      "sha256": "5a358139c2c5b94e4f4d7adc142a5e43d0ef2fa56c14ebcb1bef3a7e0e3d9a03"
     },
     "run.py": {
       "bytes": 3696,
@@ -513,10 +513,1332 @@
     "scope": "Installed versions are rechecked by run.py; this does not borrow historical ROCm bit parity."
   },
   "freeze": {
-    "utc": "2026-11-30T19:21:53Z",
-    "source_commit": "596c185456bb9d01b539e7392e749d2c5f4082eb",
+    "utc": "2026-11-30T19:26:49Z",
+    "source_commit": "c2fb979331851ec29ec026ba8d9a3be2d6a60348",
     "actual_original_study_started": false,
     "automatic_retry": false,
-    "cloud_preference": "Original Kaggle request remains UNKNOWN with kernels.get permission refusal; Colab authenticated binding remains blocked. Isolated two-core CPU fallback authorized by ongoing task."
+    "cloud_preference": "Original Kaggle request remains UNKNOWN with kernels.get permission refusal; Colab authenticated binding remains blocked. Isolated two-core CPU fallback authorized by ongoing task.",
+    "revision": "v2-state-layout-gate-only"
+  },
+  "base_checkpoint_state_layout": {
+    "act_head.0.bias": {
+      "dtype": "F16",
+      "numel": 256,
+      "shape": [
+        256
+      ]
+    },
+    "act_head.0.weight": {
+      "dtype": "F16",
+      "numel": 197632,
+      "shape": [
+        256,
+        772
+      ]
+    },
+    "act_head.2.bias": {
+      "dtype": "F16",
+      "numel": 2,
+      "shape": [
+        2
+      ]
+    },
+    "act_head.2.weight": {
+      "dtype": "F16",
+      "numel": 512,
+      "shape": [
+        2,
+        256
+      ]
+    },
+    "encoder.embeddings.norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.embeddings.tok_embeddings.weight": {
+      "dtype": "F16",
+      "numel": 196608000,
+      "shape": [
+        256000,
+        768
+      ]
+    },
+    "encoder.final_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.0.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.0.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.0.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.0.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.0.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.1.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.1.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.1.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.1.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.1.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.1.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.10.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.10.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.10.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.10.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.10.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.10.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.11.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.11.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.11.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.11.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.11.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.11.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.12.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.12.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.12.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.12.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.12.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.12.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.13.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.13.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.13.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.13.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.13.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.13.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.14.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.14.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.14.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.14.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.14.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.14.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.15.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.15.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.15.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.15.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.15.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.15.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.16.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.16.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.16.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.16.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.16.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.16.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.17.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.17.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.17.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.17.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.17.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.17.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.18.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.18.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.18.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.18.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.18.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.18.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.19.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.19.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.19.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.19.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.19.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.19.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.2.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.2.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.2.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.2.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.2.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.2.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.20.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.20.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.20.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.20.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.20.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.20.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.21.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.21.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.21.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.21.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.21.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.21.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.3.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.3.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.3.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.3.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.3.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.3.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.4.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.4.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.4.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.4.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.4.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.4.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.5.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.5.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.5.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.5.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.5.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.5.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.6.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.6.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.6.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.6.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.6.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.6.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.7.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.7.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.7.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.7.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.7.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.7.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.8.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.8.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.8.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.8.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.8.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.8.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.9.attn.Wo.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "encoder.layers.9.attn.Wqkv.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.9.attn_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "encoder.layers.9.mlp.Wi.weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "encoder.layers.9.mlp.Wo.weight": {
+      "dtype": "F16",
+      "numel": 884736,
+      "shape": [
+        768,
+        1152
+      ]
+    },
+    "encoder.layers.9.mlp_norm.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "head.layers.0.linear1.bias": {
+      "dtype": "F16",
+      "numel": 3072,
+      "shape": [
+        3072
+      ]
+    },
+    "head.layers.0.linear1.weight": {
+      "dtype": "F16",
+      "numel": 2359296,
+      "shape": [
+        3072,
+        768
+      ]
+    },
+    "head.layers.0.linear2.bias": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "head.layers.0.linear2.weight": {
+      "dtype": "F16",
+      "numel": 2359296,
+      "shape": [
+        768,
+        3072
+      ]
+    },
+    "head.layers.0.norm1.bias": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "head.layers.0.norm1.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "head.layers.0.norm2.bias": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "head.layers.0.norm2.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "head.layers.0.self_attn.in_proj_bias": {
+      "dtype": "F16",
+      "numel": 2304,
+      "shape": [
+        2304
+      ]
+    },
+    "head.layers.0.self_attn.in_proj_weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "head.layers.0.self_attn.out_proj.bias": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "head.layers.0.self_attn.out_proj.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "head.layers.1.linear1.bias": {
+      "dtype": "F16",
+      "numel": 3072,
+      "shape": [
+        3072
+      ]
+    },
+    "head.layers.1.linear1.weight": {
+      "dtype": "F16",
+      "numel": 2359296,
+      "shape": [
+        3072,
+        768
+      ]
+    },
+    "head.layers.1.linear2.bias": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "head.layers.1.linear2.weight": {
+      "dtype": "F16",
+      "numel": 2359296,
+      "shape": [
+        768,
+        3072
+      ]
+    },
+    "head.layers.1.norm1.bias": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "head.layers.1.norm1.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "head.layers.1.norm2.bias": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "head.layers.1.norm2.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "head.layers.1.self_attn.in_proj_bias": {
+      "dtype": "F16",
+      "numel": 2304,
+      "shape": [
+        2304
+      ]
+    },
+    "head.layers.1.self_attn.in_proj_weight": {
+      "dtype": "F16",
+      "numel": 1769472,
+      "shape": [
+        2304,
+        768
+      ]
+    },
+    "head.layers.1.self_attn.out_proj.bias": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "head.layers.1.self_attn.out_proj.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "scorer.0.bias": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "scorer.0.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "scorer.1.bias": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        768
+      ]
+    },
+    "scorer.1.weight": {
+      "dtype": "F16",
+      "numel": 589824,
+      "shape": [
+        768,
+        768
+      ]
+    },
+    "scorer.3.bias": {
+      "dtype": "F16",
+      "numel": 1,
+      "shape": [
+        1
+      ]
+    },
+    "scorer.3.weight": {
+      "dtype": "F16",
+      "numel": 768,
+      "shape": [
+        1,
+        768
+      ]
+    },
+    "temperature": {
+      "dtype": "F32",
+      "numel": 3,
+      "shape": [
+        3
+      ]
+    },
+    "type_emb.weight": {
+      "dtype": "F16",
+      "numel": 2304,
+      "shape": [
+        3,
+        768
+      ]
+    }
+  },
+  "base_checkpoint_state_layout_provenance": {
+    "source": "Pinned public upstream safetensors header",
+    "header_bytes": 17504,
+    "header_sha256": "22ab94329063133fdd2944997b906bb6076d2cfd3e43eb05d7ea92187e9c3984",
+    "state_dict_tensors": 170,
+    "state_dict_elements": 321908998,
+    "loading_policy": "Exact named state shapes and explicit FP32 runtime; parameter and persistent/nonpersistent buffer counts reported separately."
+  },
+  "prior_attempt": {
+    "status": "FAILED_BEFORE_FIRST_MODEL_FORWARD",
+    "protocol_sha256": "b45a3e9746c3ed959697822157c1df9ffeff76006866a62b7b5083ecd300ace3",
+    "result_bytes": 4761,
+    "result_sha256": "ed825ce119baa1e76bec37712fc93c3754939d78bbf37d1ea4523d63f94caec4",
+    "owner_result_bytes": 2041,
+    "owner_result_sha256": "349bc081185e38dbc57599b3559e1799302d9a68bc849641967df9eb1d8b0798",
+    "whole_cpu_seconds": 7.527779,
+    "whole_wall_seconds": 11.83871117000468,
+    "error": "Checkpoint state elements incorrectly compared to unique Parameter elements; temperature is a persistent three-element buffer. Actual named state inventory is retained before the corrected gate."
+  },
+  "source_revision_review": {
+    "reviewer": "runtime_wsp",
+    "status": "NO_P0_P1_IDENTIFIED_IN_NARROW_STATE_LAYOUT_CORRECTION",
+    "study_sha256": "5a358139c2c5b94e4f4d7adc142a5e43d0ef2fa56c14ebcb1bef3a7e0e3d9a03",
+    "scope": "Corrected parameter/buffer classification and exact 170 checkpoint state keys/shapes/elements/FP32 gate. Actual inventory is stored before validation. Original optimizer/cache/word gates are unchanged.",
+    "execution_for_review": 0,
+    "prior_failure_preserved": true
   }
 }

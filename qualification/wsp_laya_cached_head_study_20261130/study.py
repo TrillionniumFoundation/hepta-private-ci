@@ -101,7 +101,29 @@ def execute(protocol,inputs,output):
         if base_id!=current["base_id"] or base_id!=parent["base_id"]:
             raise ValueError("old base commitment identity")
         total=sum(p.numel() for p in raw.parameters())
-        if total!=321908998:raise ValueError("original complete pretrained parameter count")
+        state=raw.state_dict()
+        named_parameters=dict(raw.named_parameters(remove_duplicate=False))
+        named_buffers=dict(raw.named_buffers(remove_duplicate=False))
+        inventory={"state_dict":{n:{"shape":list(v.shape),"dtype":str(v.dtype),
+            "numel":v.numel(),"kind":"parameter" if n in named_parameters else
+            "persistent_buffer" if n in named_buffers else "unclassified"}
+            for n,v in sorted(state.items())},
+            "unique_parameter_elements":total,
+            "named_parameter_elements_including_aliases":sum(v.numel() for v in named_parameters.values()),
+            "nonpersistent_buffers":{n:{"shape":list(v.shape),"dtype":str(v.dtype),"numel":v.numel()}
+                for n,v in named_buffers.items() if n not in state}}
+        inventory["state_dict_elements"]=sum(v.numel() for v in state.values())
+        inventory["state_dict_tensors"]=len(state)
+        result["base_state_inventory"]=store.json("BASE_STATE_INVENTORY.json",inventory)
+        expected=protocol["base_checkpoint_state_layout"]
+        if (len(state)!=170 or inventory["state_dict_elements"]!=321908998
+                or set(state)!=set(expected) or any(list(state[n].shape)!=spec["shape"]
+                or state[n].numel()!=spec["numel"] or str(state[n].dtype)!="torch.float32"
+                for n,spec in expected.items())
+                or any(v["kind"]=="unclassified" for v in inventory["state_dict"].values())):
+            raise ValueError("original complete checkpoint state layout after explicit FP32 loading")
+        result["base_state_counts"]={k:inventory[k] for k in ("unique_parameter_elements",
+            "named_parameter_elements_including_aliases","state_dict_elements","state_dict_tensors")}
         cell=ResidentDecisionCell(raw,base_id)
         cell.restore_parent(load(originals["parent_adapter"]),allow_scorer_only=True)
         parent_state=cell.trainable_state()
