@@ -93,7 +93,8 @@ impl FrozenSharedDenseSourceV1 {
         now: u64,
     ) -> Result<(), SharedDenseSourceError> {
         let current = source_owner
-            .read_shared_experience(consumer, self.source.policy_id(), purpose).await?;
+            .read_shared_experience(consumer, self.source.policy_id(), purpose)
+            .await?;
         if current != self.source {
             return Err(SharedDenseSourceError::Binding("source use changed"));
         }
@@ -143,7 +144,9 @@ pub async fn freeze_shared_dense_source_v1(
     verify_dataset_snapshot_receipt_against_ledger_v3(dataset, &ledger.snapshot()?, now)
         .map_err(|_| SharedDenseSourceError::Binding("current owner dataset"))?;
     let projected = project(source, ledger, dataset, now)?;
-    projected.revalidate(source_owner, consumer, purpose, ledger, now).await?;
+    projected
+        .revalidate(source_owner, consumer, purpose, ledger, now)
+        .await?;
     Ok(projected)
 }
 
@@ -155,7 +158,8 @@ fn project(
 ) -> Result<FrozenSharedDenseSourceV1, SharedDenseSourceError> {
     use SharedDenseSourceError::Binding;
     let content = source.memory().content.as_bytes();
-    if content.is_empty() || content.len() > MAX_SOURCE_BYTES
+    if content.is_empty()
+        || content.len() > MAX_SOURCE_BYTES
         || dataset.snapshot.source_record_digests.len() > MAX_SOURCE_RECORDS
     {
         return Err(Binding("source bounds"));
@@ -164,24 +168,37 @@ fn project(
         serde_json::from_slice(content).map_err(|_| Binding("source encoding"))?;
     if serde_json::to_vec(&document).map_err(|_| Binding("source encoding"))? != content
         || document.profile != SHARED_DENSE_SOURCE_PROFILE_V1
-        || document.rows.is_empty() || document.rows.len() > 512
-        || document.action_ids.is_empty() || document.action_ids.len() > 16
+        || document.rows.is_empty()
+        || document.rows.len() > 512
+        || document.action_ids.is_empty()
+        || document.action_ids.len() > 16
         || Digest32::from_array(document.objective_digest) != dataset.snapshot.objective_digest
-        || document.encoder_digest == [0; 32] || document.unit_profile_digest == [0; 32]
+        || document.encoder_digest == [0; 32]
+        || document.unit_profile_digest == [0; 32]
     {
         return Err(Binding("source profile"));
     }
     let cell_id = StableId::new(&document.cell_id).map_err(|_| Binding("cell identity"))?;
-    let action_ids: Vec<_> = document.action_ids.iter()
+    let action_ids: Vec<_> = document
+        .action_ids
+        .iter()
         .map(|id| StableId::new(id).map_err(|_| Binding("action identity")))
         .collect::<Result<_, _>>()?;
     let actions: BTreeSet<_> = action_ids.iter().cloned().collect();
     if actions.len() != action_ids.len() {
         return Err(Binding("duplicate action"));
     }
-    let support: Digest32 = source.source_support_digest().as_str().parse()
+    let support: Digest32 = source
+        .source_support_digest()
+        .as_str()
+        .parse()
         .map_err(|_| Binding("source support"))?;
-    let frozen: BTreeSet<_> = dataset.snapshot.source_record_digests.iter().copied().collect();
+    let frozen: BTreeSet<_> = dataset
+        .snapshot
+        .source_record_digests
+        .iter()
+        .copied()
+        .collect();
     let mut found = BTreeSet::new();
     let mut decisions = BTreeMap::new();
     let mut outcomes = BTreeMap::new();
@@ -196,25 +213,39 @@ fn project(
                     || value.support_digest != support
                     || value.candidate_ids.len() != action_ids.len()
                     || value.candidate_ids.iter().cloned().collect::<BTreeSet<_>>() != actions
-                    || decisions.insert(value.episode_id.clone(), (value.clone(), record.event_digest)).is_some()
+                    || decisions
+                        .insert(
+                            value.episode_id.clone(),
+                            (value.clone(), record.event_digest),
+                        )
+                        .is_some()
                 {
                     return Err(Binding("decision source/objective/actions"));
                 }
             }
-            LedgerEvent::AuthenticatedOutcomeV2(value) => {
-                if value.terminality != AuthenticatedOutcomeTerminality::Terminal
-                    || value.value.is_none() || value.finalized_at.is_none()
-                    || value.unit_profile_digest != Digest32::from_array(document.unit_profile_digest)
-                    || outcomes.insert(value.episode_id.clone(), (value.clone(), record.event_digest)).is_some()
-                {
-                    return Err(Binding("terminal outcome"));
-                }
+            LedgerEvent::AuthenticatedOutcomeV2(value)
+                if (value.terminality != AuthenticatedOutcomeTerminality::Terminal
+                    || value.value.is_none()
+                    || value.finalized_at.is_none()
+                    || value.unit_profile_digest
+                        != Digest32::from_array(document.unit_profile_digest)
+                    || outcomes
+                        .insert(
+                            value.episode_id.clone(),
+                            (value.clone(), record.event_digest),
+                        )
+                        .is_some()) =>
+            {
+                return Err(Binding("terminal outcome"));
             }
             // Other authenticated causal facts stay bound by the exact dataset.
             _ => {}
         }
     }
-    if found != frozen || decisions.len() != document.rows.len() || outcomes.len() != decisions.len() {
+    if found != frozen
+        || decisions.len() != document.rows.len()
+        || outcomes.len() != decisions.len()
+    {
         return Err(Binding("complete episode coverage"));
     }
     let mut rows = Vec::with_capacity(document.rows.len());
@@ -223,23 +254,37 @@ fn project(
     let mut counts = [0_usize; 3];
     for row in document.rows {
         let episode_id = StableId::new(row.episode_id).map_err(|_| Binding("episode identity"))?;
-        if !episodes.insert(episode_id.clone()) || row.run_snapshot_digest == [0; 32]
-            || row.input_features_q24.is_empty() || row.input_features_q24.len() > 64
-            || row.input_features_q24.iter().any(|value| !(-MAX_CELL_HEAD_Q24_V1..=MAX_CELL_HEAD_Q24_V1).contains(value))
-            || !inputs.insert(canonical_shared_encoder_input_digest_v1(&row.input_features_q24))
+        if !episodes.insert(episode_id.clone())
+            || row.run_snapshot_digest == [0; 32]
+            || row.input_features_q24.is_empty()
+            || row.input_features_q24.len() > 64
+            || row
+                .input_features_q24
+                .iter()
+                .any(|value| !(-MAX_CELL_HEAD_Q24_V1..=MAX_CELL_HEAD_Q24_V1).contains(value))
+            || !inputs.insert(canonical_shared_encoder_input_digest_v1(
+                &row.input_features_q24,
+            ))
         {
             return Err(Binding("row identity/input isolation"));
         }
-        let (decision, decision_digest) = decisions.get(&episode_id).ok_or(Binding("missing decision"))?;
-        let (outcome, outcome_digest) = outcomes.get(&episode_id).ok_or(Binding("missing outcome"))?;
+        let (decision, decision_digest) = decisions
+            .get(&episode_id)
+            .ok_or(Binding("missing decision"))?;
+        let (outcome, outcome_digest) = outcomes
+            .get(&episode_id)
+            .ok_or(Binding("missing outcome"))?;
         if decision.run_snapshot_digest != Digest32::from_array(row.run_snapshot_digest)
             || decision.generator_controller_id == outcome.observer_controller_id
         {
             return Err(Binding("run or independent observer"));
         }
-        let action = action_ids.iter().position(|id| id == &decision.selected_candidate_id)
+        let action = action_ids
+            .iter()
+            .position(|id| id == &decision.selected_candidate_id)
             .ok_or(Binding("selected action"))?;
-        let normalization = Digest32::of_bytes(b"hepta.shared-dense.utility.identity-normalization.v1");
+        let normalization =
+            Digest32::of_bytes(b"hepta.shared-dense.utility.identity-normalization.v1");
         let raw = outcome.value.ok_or(Binding("missing value"))?.raw();
         let (converted, conversion) = rescale_signal(
             &NumericSignalV1 {
@@ -261,24 +306,36 @@ fn project(
                 maximum_raw: MAX_CELL_HEAD_Q24_V1,
                 normalization_digest: normalization,
             },
-        ).map_err(|_| Binding("terminal value conversion"))?;
+        )
+        .map_err(|_| Binding("terminal value conversion"))?;
         let mut targets_q24 = vec![0; action_ids.len() + 1];
         targets_q24[action] = 1 << 24;
         targets_q24[action_ids.len()] = converted.values[0];
         let row_id = Digest32::of_parts(&[
-            b"hepta.shared-dense.episode.v1", support.as_array(), episode_id.as_str().as_bytes(),
+            b"hepta.shared-dense.episode.v1",
+            support.as_array(),
+            episode_id.as_str().as_bytes(),
         ]);
         let source_digest = Digest32::of_parts(&[
-            SHARED_DENSE_PROJECTION_PROFILE_V1.as_bytes(), support.as_array(),
-            decision_digest.as_array(), outcome_digest.as_array(), conversion.evidence_digest.as_array(),
+            SHARED_DENSE_PROJECTION_PROFILE_V1.as_bytes(),
+            support.as_array(),
+            decision_digest.as_array(),
+            outcome_digest.as_array(),
+            conversion.evidence_digest.as_array(),
         ]);
         match row.role {
             SharedDenseRowRoleV1::Training => counts[0] += 1,
             SharedDenseRowRoleV1::ParentAnchor => counts[1] += 1,
             SharedDenseRowRoleV1::Retention => counts[2] += 1,
         }
-        rows.push(SharedDenseSampleV1 { row_id, source_digest, episode_id, role: row.role,
-            input_features_q24: row.input_features_q24, targets_q24 });
+        rows.push(SharedDenseSampleV1 {
+            row_id,
+            source_digest,
+            episode_id,
+            role: row.role,
+            input_features_q24: row.input_features_q24,
+            targets_q24,
+        });
     }
     if counts[0] == 0 || counts[0] + counts[1] > 256 || counts[2] == 0 || counts[2] > 256 {
         return Err(Binding("training/anchor/retention counts"));
@@ -286,12 +343,17 @@ fn project(
     // FixedQ32 arithmetic is toward-zero. Only its raw Q32 scale is rescaled
     // here; the explicit target numeric profile rounds ties to even.
     let projection_digest = Digest32::of_parts(&[
-        SHARED_DENSE_PROJECTION_PROFILE_V1.as_bytes(), support.as_array(),
+        SHARED_DENSE_PROJECTION_PROFILE_V1.as_bytes(),
+        support.as_array(),
         dataset.snapshot.dataset_digest.as_array(),
     ]);
     Ok(FrozenSharedDenseSourceV1 {
-        source, dataset: dataset.clone(), cell_id,
+        source,
+        dataset: dataset.clone(),
+        cell_id,
         encoder_digest: Digest32::from_array(document.encoder_digest),
-        action_ids, projection_digest, rows,
+        action_ids,
+        projection_digest,
+        rows,
     })
 }
