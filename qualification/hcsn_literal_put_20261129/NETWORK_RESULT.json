@@ -1,0 +1,53 @@
+{
+  "torch": "2.6.0+cpu",
+  "sha256": {
+    "put_pricing.py": "f95f801fb0f80933bd3058ced4f40f1aafe9c8f9e5a0b0daabd843d53960c7ac",
+    "literal_fv.py": "5de0110fcc6f29e7ca2b1d47ad8965ceb2a46e491b8ba1f4ef95c1c4f831f4d2",
+    "test_literal_fv.py": "f41cffa9ce04b996577e001625e6fb3bbdcbc566bb577bc4ddd31e2357100d95"
+  },
+  "bptt": {
+    "credit_loss": {
+      "early_input_gradient": -1.780672455965429e-05,
+      "early_input_fd": -1.7806722762969684e-05,
+      "risk_gain_gradient": 1.4865277426693542e-07,
+      "risk_gain_fd": 1.4865053632462377e-07,
+      "first_layer_Adam_move": 0.0009999982408076535
+    },
+    "american_put": {
+      "early_input_gradient": 7.36869358928625e-06,
+      "early_input_fd": 7.368694543430364e-06,
+      "risk_gain_gradient": 3.1886045347333624e-07,
+      "risk_gain_fd": 3.188588282299065e-07,
+      "first_layer_Adam_move": 0.0009999976540061573
+    },
+    "off": {
+      "early_input_gradient": -6.000249239228364e-05,
+      "early_input_fd": -6.0002491863997414e-05,
+      "risk_gain_gradient": 0.0,
+      "risk_gain_fd": 0.0,
+      "first_layer_Adam_move": 0.0009999983923180134
+    }
+  },
+  "population_observables": {
+    "credit_loss": {
+      "actual_contract_price_error": 1.509903313490213e-14,
+      "equity_error": 1.0658141036401503e-13,
+      "mass_error": 2.4424906541753444e-15,
+      "interlayer_wire_error": 0.0
+    },
+    "american_put": {
+      "actual_contract_price_error": 2.6645352591003757e-15,
+      "equity_error": 7.105427357601002e-14,
+      "mass_error": 2.886579864025407e-15,
+      "interlayer_wire_error": 0.0
+    },
+    "off": {
+      "actual_contract_price_error": 0.0,
+      "equity_error": 7.105427357601002e-14,
+      "mass_error": 3.552713678800501e-15,
+      "interlayer_wire_error": 0.0
+    }
+  },
+  "put_vs_credit_max_abs_logit_delta": 0.13680911422289832,
+  "checkpoint_and_stream_controls": "matched restore; different/untagged/mislabelled checkpoint and cross-channel stream rejected"
+}
