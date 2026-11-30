@@ -1,0 +1,22 @@
+{
+  "schema": "hepta-scalenet-controlled-full-bp-v1",
+  "status": "DRAFT_NO_ORIGINAL_CHECKPOINT_EXECUTION",
+  "source_files": {"full_bp.py":"e4d7db9ef3632244ecb4655c55d810f9f9239b76cc59d21ba135643952402a60","test_full_bp.py":"a42240ef926d4a4a8cede1b0f6e21af0a925b9af8759ed668a827d0030d6efc2","ORIGINAL_FUNCTIONS.py":"c15b9b5d177762b9e1cbc292aafd8f7d9a3a16ef6c0a9f00ace004bc45700241"},
+  "original_functions": {"objective":{"with_lf_bytes":193,"with_lf_sha256":"abe692a93884740bd56018b3dd3371c173c43b402a41ef6b7e5c3b017f754566","ast_bytes":192,"ast_sha256":"3bef856170ed2f91412303308224a9a0e0d000f753a7291f09d3d1f54328e098"},"cached":{"with_lf_bytes":365,"with_lf_sha256":"a5450542e5bce1cfb37d218818e5fe0681b454522e295a2f5ac6bd2b822b1402","ast_bytes":364,"ast_sha256":"b496fbcb85d7b0e5db19998f1b55c37040c08fcc3fec26cd4f6da9c457c20bee"}},
+  "original_model_source_loader": {"commit":"021160188619a37c7dc1122b1e59bcb76655462c","path":"qualification/wsp_model_source_loader_20261130/model_source.py","bytes":9705,"sha256":"f3389f55e2328050f5f2de66b5834944417c8dee058a2ec32b8a3e5ee27fb152"},
+  "public_class_excerpt": {"commit":"2276725fe26a443ccc592c04f1f5c448228f0173","path":"qualification/wsp_pocket4_current_scalenet_20261130/ARCHITECTURE_EXCERPT.py","bytes":5293,"sha256":"ea507144a8a10db71fe2692d9845c966a297f8ff6cff0801dc450a226f0faec6"},
+  "training": {"seeds":[0,1,2],"train_rows":2048,"views":3,"batch":24,"retained_epoch_tail":8,"updates":128,"paired_rows_per_seed":3056,"microbatch":8,"parameters":17,"protected_buffers":13,"complete_state_tensors":30,"original_namespace":"dict; cached/objective retain its globals"},
+  "optimizer": {"kind":"AdamW","lr":0.002,"betas":[0.9,0.999],"eps":1e-8,"weight_decay":0.01,"foreach":false,"clip_norm":1,"clip_foreach":false,"clip_error_if_nonfinite":true},
+  "sampling": "CPU torch.Generator.manual_seed(seed), one randperm(2048) per epoch, keep tail8. NumPy <i8 or Torch int64 source containers remain the same kind in cached batches.",
+  "snapshots": {"steps":[0,32,128],"state":"all30 F32 tensors, complete words","context":"Temporary eval/no-grad; finally restore current training modes. Training hooks explicitly suspend in the callback; outer owns DEV counts and durable serialization.","baseline":"Snapshot0 verifies all original state words before a caller may record a baseline reference."},
+  "restoration": "Always restore original30state, all module modes, None gradient slots, original namespace objects, Python/NumPy/Torch CPU and already-initialized CUDA RNG, and remove all temporary hooks. Protected buffers remain fixed at every step and snapshot.",
+  "cost": "Actual network pre/post hooks split no-grad and grad calls/rows. Head-weight hooks count backward entry, not completed backwards. Cached completion certifies one original objective/leaf-gradient call; an interrupted cached call has an explicit opaque upper bound of one, plus observed network/backward prefix. Optimizer attempted/completed are separate.",
+  "expected_success_training_work": {"cached_calls":128,"no_grad_network_calls":1146,"grad_network_calls":1146,"no_grad_view_rows":9168,"grad_view_rows":9168,"head_weight_backward_entries":1146,"optimizer_updates":128},
+  "prefix": "Caller-owned step/snapshot/failure objects survive exceptions; every snapshot precedes synchronous emit. Callback acknowledgment is not durability proof. Body CPU includes callbacks; whole-process/setup/serialization and official runner limits remain outer obligations.",
+  "controls": {"count":4,"scope":"Exact original cached/objective and public stock forward, manufactured features/weights/buffers. Includes original NumPy success plus Torch interrupted path; no private checkpoint or financial bank.","planned_manufactured_optimizer_updates":160},
+  "actual_checkpoint_source_data_bindings": null,
+  "actual_outer_budget_and_dev_selection": null,
+  "original_training_trajectory_reproduced": false,
+  "actual_original_checkpoint_calls": 0,
+  "production_adoptions": 0
+}
