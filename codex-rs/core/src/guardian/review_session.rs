@@ -902,7 +902,9 @@ async fn run_review_on_session(
     if let Err(outcome) = run_before_review_deadline(
         deadline,
         params.external_cancel.as_ref(),
-        review_session.session.wait_for_task_terminalization_completion(),
+        review_session
+            .session
+            .wait_for_task_terminalization_completion(),
     )
     .await
     {

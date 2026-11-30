@@ -986,8 +986,8 @@ impl Session {
     /// release; a reusable private reviewer must wait for the actual owner.
     pub(crate) async fn wait_for_task_terminalization_completion(&self) {
         loop {
-            let completions =
-                self.pending_task_terminalization_completions_except(/*excluded_identity*/ None);
+            let completions = self
+                .pending_task_terminalization_completions_except(/*excluded_identity*/ None);
             if completions.is_empty() {
                 return;
             }

@@ -32,10 +32,7 @@ async fn reviewer_terminalization_wait_observes_all_owners_without_adopting() {
     let second = std::sync::Arc::new(());
     let first_completion = super::StartTransitionCompletion::new();
     let second_completion = super::StartTransitionCompletion::new();
-    for (identity, completion) in [
-        (&first, &first_completion),
-        (&second, &second_completion),
-    ] {
+    for (identity, completion) in [(&first, &first_completion), (&second, &second_completion)] {
         session.register_task_terminalization(
             std::sync::Arc::clone(identity),
             std::sync::Arc::clone(completion),
