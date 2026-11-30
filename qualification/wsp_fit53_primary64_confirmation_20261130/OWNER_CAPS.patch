@@ -1,0 +1,31 @@
+--- qualified_9bc/owned_process.py
++++ primary64/owned_process.py
+@@ -35,8 +35,8 @@
+ 
+ def inventory(directory):
+     files = sorted(x for x in Path(directory).rglob("*") if x.is_file())
+-    if (len(files) > 330 or any(x.is_symlink() or x.stat().st_size > 32 << 20 for x in files)
+-            or sum(x.stat().st_size for x in files) > 32 << 20):
++    if (len(files) > 330 or any(x.is_symlink() or x.stat().st_size > 128 << 20 for x in files)
++            or sum(x.stat().st_size for x in files) > 512 << 20):
+         raise ValueError("bounded owned output closure")
+     return files
+ 
+@@ -65,7 +65,7 @@
+     def limits():
+         resource.setrlimit(resource.RLIMIT_CPU, child_cpu)
+         resource.setrlimit(resource.RLIMIT_AS, (2 << 30, 2 << 30))
+-        resource.setrlimit(resource.RLIMIT_FSIZE, (32 << 20, 32 << 20))
++        resource.setrlimit(resource.RLIMIT_FSIZE, (128 << 20, 128 << 20))
+         os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+ 
+     def collect(pid, leader=False):
+@@ -191,7 +191,7 @@
+                     if len(data) != pin["bytes"] or hashlib.sha256(data).hexdigest() != pin["sha256"]:
+                         raise ValueError("archive member bytes")
+             data = archive.read_bytes()
+-            if len(data) > 32 << 20: raise ValueError("archive limit")
++            if len(data) > 512 << 20: raise ValueError("archive limit")
+             result["archive"] = dict(bytes=len(data), sha256=hashlib.sha256(data).hexdigest(), members=len(manifest) + 1)
+             scientific = json.loads((root / "science" / "RESULT.json").read_bytes())
+             result["scientific_complete"] = scientific["status"] == "COMPLETE"

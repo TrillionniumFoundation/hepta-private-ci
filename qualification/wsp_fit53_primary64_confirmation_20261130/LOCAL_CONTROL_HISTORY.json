@@ -1,0 +1,91 @@
+{
+  "metadata_probe_failures": [
+    {
+      "cause": "Original legacy manifest has explicit members list; fixed with separately selected legacy schema.",
+      "cpu_seconds": null,
+      "error": "ValueError: complete original archive membership",
+      "scientific_calls": 0
+    },
+    {
+      "cause": "Read-only probe caller reused preflight protocol without its new schedule_fields key; source did not call entropy.",
+      "cpu_seconds": null,
+      "error": "KeyError: schedule_fields",
+      "scientific_calls": 0
+    }
+  ],
+  "official_CI": "PENDING",
+  "original_suites_reexecuted": false,
+  "phases": [
+    {
+      "cpu_seconds": 3.433834175,
+      "log": {
+        "bytes": 851,
+        "sha256": "2e1c8399705dac31abb7170dc48d54309a3151bded4d3da356831082ac5a4eee"
+      },
+      "name": "exact_statistics",
+      "source": {
+        "bytes": 9646,
+        "sha256": "6439a6314ab3b176649e48a019ba9b7ae392789a28fdca9fd7da8bd7689a9eb7"
+      },
+      "status": "PASS",
+      "tests": 4,
+      "wall_seconds": 3.441927402
+    },
+    {
+      "cause": "Manufactured placeholder replacement changed RLIMIT_FSIZE. Both workers exited before the intended file-size gate. Apparent second PASS does not qualify that gate.",
+      "log": {
+        "bytes": 5225,
+        "sha256": "347fba1f14a5817c94a798c5455466c69d2642fc31de0f0a7d3c0636c8920bd5"
+      },
+      "name": "owner_profile_R1",
+      "source": {
+        "bytes": 3771,
+        "sha256": "8e457d06fc7190523ff2dd24148b7de29e1a4e4222ba79462367eb94b439a4f4"
+      },
+      "status": "FAILED",
+      "tests": 2
+    },
+    {
+      "actual_whole_owner_costs": "Original complete child and owner records retained verbatim in log.",
+      "log": {
+        "bytes": 4178,
+        "sha256": "0ba2b98ada890c6519f04dd41f09e23743b79610d02797779b9dca559c094437"
+      },
+      "name": "owner_profile_R2",
+      "owner_source": {
+        "bytes": 11042,
+        "sha256": "e8bcb354558731e64adfd8d263f95aaaa1097880978cf89bd959ecb83d8e1d60"
+      },
+      "status": "PASS",
+      "test_source": {
+        "bytes": 3957,
+        "sha256": "82f19ba3428d0690aece553b542fd79f1b1797a6147dcb273f88d5e55dee53e0"
+      },
+      "tests": 2
+    },
+    {
+      "log": {
+        "bytes": 4295,
+        "sha256": "522eaf734e18f822eb7de4f0fe559192451d4e74655ac98ece6eb13633fc0c3a"
+      },
+      "name": "glue_R1",
+      "scope": "Before adding pre-entropy128 explicit template plan and duplicate-release operation. Not authority for those later changes.",
+      "status": "PASS",
+      "tests": 3
+    },
+    {
+      "log": {
+        "bytes": 257,
+        "sha256": "c5f2b448abe282a2e00e42df70e349f62e8fea91e2edd8998e9f2ba0189e9ed8"
+      },
+      "name": "duplicate_release_R1",
+      "scope": "Manufactured successful tool reply exercises parser and byte-only deletion gate, not real Library authority.",
+      "status": "PASS",
+      "tests": 1
+    }
+  ],
+  "private_checkpoint_calls": 0,
+  "provider_calls": 0,
+  "real_entropy_calls": 0,
+  "schema": "hepta-fit53-primary64-local-control-history-v1"
+}

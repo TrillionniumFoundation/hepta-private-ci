@@ -1,0 +1,51 @@
+name: WSP fit53 primary64 glue controls
+on:
+  push:
+    branches: [research/wsp-fit53-primary64-confirmation-20261130-4cbd]
+    paths:
+      - qualification/wsp_fit53_primary64_confirmation_20261130/*.py
+      - qualification/wsp_fit53_primary64_confirmation_20261130/reference/*.py
+      - qualification/wsp_fit53_primary64_confirmation_20261130/semantic/*.py
+      - .github/workflows/wsp-fit53-primary64-confirmation.yml
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install declared control dependency
+        run: python -m pip install numpy==2.3.5
+      - name: Verify complete source closure
+        working-directory: qualification/wsp_fit53_primary64_confirmation_20261130
+        run: |
+          python -B - <<'PYVERIFY'
+          from pathlib import Path
+          import hashlib,json
+          for name,pin in json.loads(Path('CONTROL_SOURCES.json').read_bytes()).items():
+              raw=Path(name).read_bytes()
+              assert len(raw)==pin['bytes'] and hashlib.sha256(raw).hexdigest()==pin['sha256'],name
+          print('Complete declared control/source closure authenticated; no private inputs.')
+          PYVERIFY
+      - name: Four final glue controls only
+        working-directory: qualification/wsp_fit53_primary64_confirmation_20261130
+        shell: bash
+        run: |
+          set -o pipefail
+          python -B test_glue.py 2>&1 | tee GLUE_CONTROL_LOG.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fit53-primary64-glue-original-log
+          path: qualification/wsp_fit53_primary64_confirmation_20261130/GLUE_CONTROL_LOG.txt
+          if-no-files-found: error
