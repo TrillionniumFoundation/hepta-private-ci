@@ -1,0 +1,31 @@
+name: WSP seen437 NumPy213 source controls
+on:
+  push:
+    branches: [research/wsp-seen437-numpy213-preflight-20261130-4cbd]
+    paths:
+      - qualification/wsp_seen437_numpy213_preflight_20261130/**
+      - .github/workflows/wsp-seen437-numpy213.yml
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Fixed manufactured environment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/seen437"
+          "$RUNNER_TEMP/seen437/bin/python" -m pip install --disable-pip-version-check numpy==2.1.3
+      - name: Complete source admission and three new controls
+        working-directory: qualification/wsp_seen437_numpy213_preflight_20261130
+        run: |
+          "$RUNNER_TEMP/seen437/bin/python" -B verify_sources.py
+          "$RUNNER_TEMP/seen437/bin/python" -B test_seen.py
