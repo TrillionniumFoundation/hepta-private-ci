@@ -1,0 +1,37 @@
+name: ScaleNet owner admission and short Linux processes
+on:
+  push:
+    branches: [research/wsp-scalenet-owner-controls-20261130-4cbd]
+    paths:
+      - qualification/wsp_scalenet_owner_barrier_20261130/**
+      - .github/workflows/wsp-scalenet-owner-controls.yml
+permissions:
+  contents: read
+jobs:
+  controls:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: qualification/wsp_scalenet_owner_barrier_20261130
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Exact source files and real Linux capabilities
+        shell: bash
+        run: |
+          python3 -B - <<'PY'
+          import hashlib,json,os,pathlib,platform,signal
+          p=json.loads(pathlib.Path('CONTROL_SOURCE_PINS.json').read_text())
+          for name,item in p['files'].items():
+              raw=pathlib.Path(name).read_bytes()
+              assert {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}==item,name
+          children=pathlib.Path('/proc/self/task/%d/children'%os.getpid())
+          assert children.is_file(),'required Linux child view unavailable'
+          assert hasattr(os,'pidfd_open') and hasattr(signal,'pidfd_send_signal')
+          print(json.dumps({'python':platform.python_version(),'platform':platform.platform(),
+                            'private_model_inputs':0,'gpu_jobs':0,'provider_calls':0},sort_keys=True))
+          PY
+      - name: Four manufactured admission and real short process controls
+        shell: bash
+        run: python3 -B run_controls.py
