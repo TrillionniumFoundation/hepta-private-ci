@@ -1,0 +1,504 @@
+--- a/codex-rs/hepta-learning-artifacts/src/pinned.rs
++++ b/codex-rs/hepta-learning-artifacts/src/pinned.rs
+@@ -139,6 +139,7 @@
+     registry: ArtifactRegistry,
+     witness_digest: Digest32,
+     trust_digest: Digest32,
++    signed_head: crate::SignedCurrentArtifactHeadV1,
+ }
+ 
+ impl VerifiedCurrentRegistryViewV1 {
+@@ -147,13 +148,19 @@
+         registry: ArtifactRegistry,
+         witness_digest: Digest32,
+         trust_digest: Digest32,
++        signed_head: crate::SignedCurrentArtifactHeadV1,
+     ) -> Self {
+         Self {
+             receipt,
+             registry,
+             witness_digest,
+             trust_digest,
+-        }
++            signed_head,
++        }
++    }
++
++    pub(crate) fn signed_head(&self) -> &crate::SignedCurrentArtifactHeadV1 {
++        &self.signed_head
+     }
+ 
+     #[must_use]
+--- a/codex-rs/hepta-learning-artifacts/src/owner_host.rs
++++ b/codex-rs/hepta-learning-artifacts/src/owner_host.rs
+@@ -263,6 +263,7 @@
+             registry,
+             verified.witness_digest,
+             verified.trust_digest,
++            verified.signed,
+         ))
+     }
+ 
+@@ -817,6 +818,41 @@
+         now: u64,
+     ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
+         Ok(self.store_reader().current_registry_view(now)?.0)
++    }
++
++    /// Recheck an opaque view's retained authority against this live owner's
++    /// immutable trust. The service separately pins its current registry head.
++    /// This does not read CURRENT, authenticate a raw head, or refresh a grant.
++    pub(crate) fn revalidate_current_registry_view(
++        &self,
++        view: &VerifiedCurrentRegistryViewV1,
++        now: u64,
++    ) -> Result<(), ArtifactOwnerHostError> {
++        let signed = view.signed_head();
++        if view.trust_digest() != self.verifier.trust_digest()
++            || signed.withdrawal_scope_digest != self.verifier.trust.withdrawal_scope_digest
++            || signed.binding != view.receipt().binding
++            || signed.witness.head_digest != view.receipt().head_digest
++        {
++            return Err(ArtifactOwnerHostError::CurrentHeadContext);
++        }
++        let signer = self
++            .verifier
++            .head_signers
++            .get(&signed.witness.signer_id)
++            .ok_or(ArtifactOwnerHostError::UnknownSigner)?;
++        verify_signer_context(
++            signer,
++            signed.witness.signing_key_digest,
++            signed.witness.authority_epoch,
++            signed.witness.issued_at,
++            now,
++            true,
++        )?;
++        if now > signed.witness.expires_at {
++            return Err(ArtifactOwnerHostError::CurrentHeadExpired);
++        }
++        Ok(())
+     }
+ 
+     pub fn recover_current_registry(
+--- a/codex-rs/hepta-learning-artifacts/src/owner_current_reader.rs
++++ b/codex-rs/hepta-learning-artifacts/src/owner_current_reader.rs
+@@ -183,6 +183,7 @@
+                 registry,
+                 current.witness_digest,
+                 current.trust_digest,
++                current.signed.clone(),
+             ),
+             current,
+         ))
+--- a/codex-rs/hepta-learning-artifacts/src/owner_service.rs
++++ b/codex-rs/hepta-learning-artifacts/src/owner_service.rs
+@@ -165,6 +165,40 @@
+             ));
+         }
+         Ok(self.host.current_registry_view(now)?)
++    }
++
++    /// Recheck a previously owner-read opaque view immediately before bounded
++    /// read-only use. Trust, storage binding, current head and recovery state
++    /// come from this sole writer, never from the caller's proposed authority.
++    ///
++    /// The host supplies its actual clock after waits/I/O. Holding this shared
++    /// borrow excludes publication through this owner during the check, but
++    /// this method does not refresh Memory or provide a distributed effect lock.
++    pub fn revalidate_current_registry_view(
++        &self,
++        view: &VerifiedCurrentRegistryViewV1,
++        now: u64,
++    ) -> Result<(), LearningArtifactOwnerServiceError> {
++        if let Some(operation_id) = &self.recovery_required {
++            return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
++                operation_id.clone(),
++            ));
++        }
++        if now < self.last_now {
++            return Err(LearningArtifactOwnerServiceError::NonMonotonicTime);
++        }
++        if view.receipt().binding != self.storage_binding
++            || view.receipt().head_digest
++                != self
++                    .registry
++                    .records()
++                    .last()
++                    .map_or(Digest32::ZERO, |record| record.chain_digest)
++            || view.receipt().records != self.registry.records().len()
++        {
++            return Err(ArtifactOwnerHostError::CurrentHeadConflict.into());
++        }
++        Ok(self.host.revalidate_current_registry_view(view, now)?)
+     }
+ 
+     #[must_use]
+--- a/codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs
++++ b/codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs
+@@ -560,3 +560,6 @@
+     assert_eq!(service.status(request.now), status);
+     assert_eq!(snapshot(), before);
+ }
++
++#[path = "owner_service_current_view_tests.rs"]
++mod current_view;
+--- a/codex-rs/hepta-learning-artifacts/src/owner_service_current_view_tests.rs
++++ b/codex-rs/hepta-learning-artifacts/src/owner_service_current_view_tests.rs
+@@ -0,0 +1,248 @@
++//! Real owner stores and signatures; synthetic qualifications, no external grants.
++use super::*;
++
++fn store_bytes(directory: &TestDir) -> std::collections::BTreeMap<PathBuf, Vec<u8>> {
++    let mut files = std::collections::BTreeMap::new();
++    for category in [
++        "transactions",
++        "payloads",
++        "registries",
++        "witnesses",
++        "heads",
++    ] {
++        for entry in fs::read_dir(directory.0.join(category)).fixture("owner files") {
++            let path = entry.fixture("owner entry").path();
++            files.insert(path.clone(), fs::read(path).fixture("owner bytes"));
++        }
++    }
++    files
++}
++
++fn next_request(
++    service: &LearningArtifactOwnerService,
++    name: &str,
++    generation: u64,
++) -> LearningArtifactPublishRequestV1 {
++    let predecessor = service.registry().snapshot().head_digest;
++    let mut candidate = manifest();
++    candidate.artifact_id = id(name);
++    let admission = admit_manifest_at_withdrawal_head_v3(
++        service.withdrawal_registry(),
++        service.withdrawal_registry().head_digest(),
++        candidate,
++        20,
++    )
++    .fixture("next admission");
++    let operation = id(&format!("operation-{name}"));
++    let preview = ArtifactPublicationTransactionV1::begin(
++        operation.clone(),
++        admission.clone(),
++        service.withdrawal_registry(),
++        service.registry(),
++        predecessor,
++        20,
++    )
++    .fixture("next preview");
++    let mut staged = service.registry().clone();
++    service
++        .host
++        .stage_compatibility_registration(&preview, &mut staged, 20)
++        .fixture("next registry preview");
++    let mut signed = SignedCurrentArtifactHeadV1 {
++        withdrawal_scope_digest: service
++            .withdrawal_registry()
++            .scope_digest()
++            .fixture("scope"),
++        binding: service.storage_binding,
++        witness: RegistryHeadWitnessV1 {
++            registry_id: id("learning-artifacts"),
++            generation: Generation::new(generation).fixture("head generation"),
++            head_digest: staged.snapshot().head_digest,
++            predecessor_head_digest: predecessor,
++            authority_epoch: 1,
++            signer_id: id("owner-authority"),
++            signing_key_digest: Digest32::of_bytes(&key().verifying_key().to_bytes()),
++            issued_at: 20,
++            expires_at: 1_000,
++        },
++        signature: [0; 64],
++    };
++    signed.signature = key().sign(&signed.signing_bytes()).to_bytes();
++    LearningArtifactPublishRequestV1 {
++        operation_id: operation,
++        admission,
++        payload: b"payload".to_vec(),
++        signed_current_head: signed,
++        expected_registry_predecessor_head: predecessor,
++        now: 20,
++    }
++}
++
++#[test]
++fn current_view_rechecks_original_head_expiry_and_scheduled_signer_revocation() {
++    for scheduled in [false, true] {
++        let directory = TestDir::new();
++        let mut config = configuration(&directory);
++        if scheduled {
++            config.trust.head_signers[0].revoked_at = Some(40);
++        }
++        let mut service = LearningArtifactOwnerService::open(config).fixture("actual owner");
++        let mut request = publish_request(&service);
++        if !scheduled {
++            request.signed_current_head.witness.expires_at = 30;
++            request.signed_current_head.signature = key()
++                .sign(&request.signed_current_head.signing_bytes())
++                .to_bytes();
++        }
++        service.publish(request).fixture("actual publication");
++        let view = service
++            .current_registry_view(20)
++            .fixture("opaque current view");
++        let before = store_bytes(&directory);
++        let status = service.status(20);
++        service
++            .revalidate_current_registry_view(&view, if scheduled { 39 } else { 30 })
++            .fixture("still within original authority");
++        let expired =
++            service.revalidate_current_registry_view(&view, if scheduled { 40 } else { 31 });
++        if scheduled {
++            assert!(matches!(
++                expired,
++                Err(LearningArtifactOwnerServiceError::Host(
++                    ArtifactOwnerHostError::SignerRevoked
++                ))
++            ));
++        } else {
++            assert!(matches!(
++                expired,
++                Err(LearningArtifactOwnerServiceError::Host(
++                    ArtifactOwnerHostError::CurrentHeadExpired
++                ))
++            ));
++        }
++        assert!(matches!(
++            service.revalidate_current_registry_view(&view, 19),
++            Err(LearningArtifactOwnerServiceError::NonMonotonicTime)
++        ));
++        assert_eq!(service.status(20), status);
++        assert_eq!(store_bytes(&directory), before);
++    }
++}
++
++#[test]
++fn current_view_is_bound_to_live_storage_trust_key_and_epoch() {
++    let original_directory = TestDir::new();
++    let mut original = LearningArtifactOwnerService::open(configuration(&original_directory))
++        .fixture("original owner");
++    original
++        .publish(publish_request(&original))
++        .fixture("original publication");
++    let original_view = original
++        .current_registry_view(20)
++        .fixture("original opaque view");
++    for change in 0..4 {
++        let directory = TestDir::new();
++        let mut config = configuration(&directory);
++        let mut head_key = key();
++        match change {
++            0 => config.storage_binding = digest("another-owner-binding"),
++            1 => config.trust.head_signers[0].revoked_at = Some(100),
++            2 => {
++                head_key = SigningKey::from_bytes(&[10; 32]);
++                config.trust.head_signers[0].verifying_key = head_key.verifying_key().to_bytes();
++            }
++            _ => {
++                config.trust.minimum_authority_epoch = 2;
++                config.writer_lease.authority_epoch = 2;
++                config.writer_lease.signature =
++                    key().sign(&config.writer_lease.signing_bytes()).to_bytes();
++            }
++        }
++        let mut service =
++            LearningArtifactOwnerService::open(config).fixture("different valid owner");
++        let mut request = publish_request(&service);
++        request.signed_current_head.binding = service.storage_binding;
++        request.signed_current_head.witness.signing_key_digest =
++            Digest32::of_bytes(&head_key.verifying_key().to_bytes());
++        if change == 3 {
++            request.signed_current_head.witness.authority_epoch = 2;
++        }
++        request.signed_current_head.signature = head_key
++            .sign(&request.signed_current_head.signing_bytes())
++            .to_bytes();
++        service
++            .publish(request)
++            .fixture("real replacement publication");
++        let current = service
++            .current_registry_view(20)
++            .fixture("replacement current view");
++        let before = store_bytes(&directory);
++        let status = service.status(20);
++        assert!(
++            service
++                .revalidate_current_registry_view(&original_view, 20)
++                .is_err()
++        );
++        service
++            .revalidate_current_registry_view(&current, 20)
++            .fixture("own live view");
++        assert_eq!(store_bytes(&directory), before);
++        assert_eq!(service.status(20), status);
++    }
++}
++
++#[test]
++fn current_view_rejects_advanced_head_and_real_reopened_recovery_fence() {
++    let directory = TestDir::new();
++    let mut config = configuration(&directory);
++    let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("owner");
++    service
++        .publish(publish_request(&service))
++        .fixture("first publication");
++    let old = service.current_registry_view(20).fixture("old view");
++    let next = next_request(&service, "candidate-next", 2);
++    service
++        .publish(next.clone())
++        .fixture("second real publication");
++    let before = store_bytes(&directory);
++    assert!(matches!(
++        service.revalidate_current_registry_view(&old, 20),
++        Err(LearningArtifactOwnerServiceError::Host(
++            ArtifactOwnerHostError::CurrentHeadConflict
++        ))
++    ));
++    let current = service
++        .current_registry_view(20)
++        .fixture("new current view");
++    service
++        .revalidate_current_registry_view(&current, 20)
++        .fixture("current head");
++    assert_eq!(store_bytes(&directory), before);
++
++    let pending = next_request(&service, "candidate-pending", 3);
++    service
++        .host
++        .begin_publication(
++            pending.operation_id.clone(),
++            pending.admission,
++            service.withdrawal_registry(),
++            service.registry(),
++            pending.expected_registry_predecessor_head,
++            20,
++        )
++        .fixture("actual durable prepared operation");
++    config.required_current_head = Some(next.signed_current_head);
++    config.now = 21;
++    drop(service);
++    let reopened = LearningArtifactOwnerService::open(config).fixture("owner recovery");
++    assert_eq!(reopened.recovery_required(), Some(&pending.operation_id));
++    let before = store_bytes(&directory);
++    let status = reopened.status(21);
++    assert!(
++        matches!(reopened.revalidate_current_registry_view(&current, 21),
++        Err(LearningArtifactOwnerServiceError::RecoveryRequired(operation))
++            if operation == pending.operation_id)
++    );
++    assert_eq!(store_bytes(&directory), before);
++    assert_eq!(reopened.status(21), status);
++}
+--- a/codex-rs/hepta-learning-artifacts/src/selection.rs
++++ b/codex-rs/hepta-learning-artifacts/src/selection.rs
+@@ -478,7 +478,6 @@
+     use super::*;
+     use crate::ArtifactEvent;
+     use crate::ArtifactRegistry;
+-    use crate::RegistrySnapshotReceipt;
+     use crate::TrustedArtifactSignerV1;
+ 
+     fn must<T, E: Debug>(result: Result<T, E>) -> T {
+@@ -535,28 +534,56 @@
+     fn current_view(
+         manifest: &ArtifactManifest,
+         owner_trust: &ArtifactOwnerTrustV1,
++        owner_key: &SigningKey,
+     ) -> VerifiedCurrentRegistryViewV1 {
++        static NEXT_VIEW: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+         let mut registry = ArtifactRegistry::new();
+         must(registry.append(ArtifactEvent::Register {
+             event_id: id("register"),
+             manifest: manifest.clone(),
+         }));
+-        let owner_verifier = match ArtifactOwnerVerifierV1::new(owner_trust.clone()) {
+-            Ok(verifier) => verifier,
+-            Err(error) => panic!("owner trust fixture failed: {error:?}"),
++        let owner_verifier = must(ArtifactOwnerVerifierV1::new(owner_trust.clone()));
++        let path = std::env::temp_dir().join(format!(
++            "hepta-selection-view-{}-{}.snapshot",
++            std::process::id(),
++            NEXT_VIEW.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
++        ));
++        let receipt = must(crate::write_registry_snapshot(
++            must(crate::CreateOnlyArtifactFile::create(&path)),
++            &registry,
++            digest("binding"),
++        ));
++        let mut head = crate::SignedCurrentArtifactHeadV1 {
++            withdrawal_scope_digest: owner_trust.withdrawal_scope_digest,
++            binding: receipt.binding,
++            witness: crate::RegistryHeadWitnessV1 {
++                registry_id: owner_trust.registry_id.clone(),
++                generation: owner_trust.minimum_registry_generation,
++                head_digest: receipt.head_digest,
++                predecessor_head_digest: owner_trust.genesis_predecessor_head_digest,
++                authority_epoch: owner_trust.minimum_authority_epoch,
++                signer_id: id("artifact-owner"),
++                signing_key_digest: Digest32::of_bytes(&owner_key.verifying_key().to_bytes()),
++                issued_at: 10,
++                expires_at: 100,
++            },
++            signature: [0; 64],
+         };
+-        VerifiedCurrentRegistryViewV1::new(
+-            RegistrySnapshotReceipt {
+-                binding: digest("binding"),
+-                head_digest: registry.snapshot().head_digest,
+-                file_digest: digest("snapshot-file"),
+-                records: 1,
+-                encoded_bytes: 1,
++        head.signature = owner_key.sign(&head.signing_bytes()).to_bytes();
++        let view = must(owner_verifier.verify_current_registry_view(
++            must(File::open(&path)),
++            receipt,
++            &head,
++            &crate::RegistryHeadRequirementV1 {
++                registry_id: owner_trust.registry_id.clone(),
++                minimum_generation: owner_trust.minimum_registry_generation,
++                expected_predecessor_head_digest: owner_trust.genesis_predecessor_head_digest,
++                minimum_authority_epoch: owner_trust.minimum_authority_epoch,
++                now: 20,
+             },
+-            registry,
+-            digest("witness"),
+-            owner_verifier.trust_digest(),
+-        )
++        ));
++        must(std::fs::remove_file(path));
++        view
+     }
+ 
+     fn trust(key: &SigningKey, selector_id: StableId) -> ArtifactSelectionTrustV1 {
+@@ -618,7 +645,7 @@
+         let manifest = manifest(producer);
+         let owner_key = SigningKey::from_bytes(&[13; 32]);
+         let owner_trust = owner_trust(&owner_key);
+-        let current = current_view(&manifest, &owner_trust);
++        let current = current_view(&manifest, &owner_trust, &owner_key);
+         let verifier = must(ArtifactSelectionVerifierV1::new(
+             trust(&key, selector.clone()),
+             &owner_trust,
+@@ -647,7 +674,7 @@
+         let manifest = manifest(producer.clone());
+         let owner_key = SigningKey::from_bytes(&[13; 32]);
+         let owner_trust = owner_trust(&owner_key);
+-        let current = current_view(&manifest, &owner_trust);
++        let current = current_view(&manifest, &owner_trust, &owner_key);
+         let verifier = must(ArtifactSelectionVerifierV1::new(
+             trust(&key, producer.clone()),
+             &owner_trust,
+@@ -689,7 +716,7 @@
+         let manifest = manifest(producer.clone());
+         let owner_key = SigningKey::from_bytes(&[13; 32]);
+         let owner_trust = owner_trust(&owner_key);
+-        let current = current_view(&manifest, &owner_trust);
++        let current = current_view(&manifest, &owner_trust, &owner_key);
+         let verifier = must(ArtifactSelectionVerifierV1::new(
+             trust(&key, selector),
+             &owner_trust,

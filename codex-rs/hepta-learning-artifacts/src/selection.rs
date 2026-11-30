@@ -478,7 +478,6 @@ mod tests {
     use super::*;
     use crate::ArtifactEvent;
     use crate::ArtifactRegistry;
-    use crate::RegistrySnapshotReceipt;
     use crate::TrustedArtifactSignerV1;
 
     fn must<T, E: Debug>(result: Result<T, E>) -> T {
@@ -535,28 +534,56 @@ mod tests {
     fn current_view(
         manifest: &ArtifactManifest,
         owner_trust: &ArtifactOwnerTrustV1,
+        owner_key: &SigningKey,
     ) -> VerifiedCurrentRegistryViewV1 {
+        static NEXT_VIEW: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
         let mut registry = ArtifactRegistry::new();
         must(registry.append(ArtifactEvent::Register {
             event_id: id("register"),
             manifest: manifest.clone(),
         }));
-        let owner_verifier = match ArtifactOwnerVerifierV1::new(owner_trust.clone()) {
-            Ok(verifier) => verifier,
-            Err(error) => panic!("owner trust fixture failed: {error:?}"),
-        };
-        VerifiedCurrentRegistryViewV1::new(
-            RegistrySnapshotReceipt {
-                binding: digest("binding"),
-                head_digest: registry.snapshot().head_digest,
-                file_digest: digest("snapshot-file"),
-                records: 1,
-                encoded_bytes: 1,
+        let owner_verifier = must(ArtifactOwnerVerifierV1::new(owner_trust.clone()));
+        let path = std::env::temp_dir().join(format!(
+            "hepta-selection-view-{}-{}.snapshot",
+            std::process::id(),
+            NEXT_VIEW.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
+        ));
+        let receipt = must(crate::write_registry_snapshot(
+            must(crate::CreateOnlyArtifactFile::create(&path)),
+            &registry,
+            digest("binding"),
+        ));
+        let mut head = crate::SignedCurrentArtifactHeadV1 {
+            withdrawal_scope_digest: owner_trust.withdrawal_scope_digest,
+            binding: receipt.binding,
+            witness: crate::RegistryHeadWitnessV1 {
+                registry_id: owner_trust.registry_id.clone(),
+                generation: owner_trust.minimum_registry_generation,
+                head_digest: receipt.head_digest,
+                predecessor_head_digest: owner_trust.genesis_predecessor_head_digest,
+                authority_epoch: owner_trust.minimum_authority_epoch,
+                signer_id: id("artifact-owner"),
+                signing_key_digest: Digest32::of_bytes(&owner_key.verifying_key().to_bytes()),
+                issued_at: 10,
+                expires_at: 100,
             },
-            registry,
-            digest("witness"),
-            owner_verifier.trust_digest(),
-        )
+            signature: [0; 64],
+        };
+        head.signature = owner_key.sign(&head.signing_bytes()).to_bytes();
+        let view = must(owner_verifier.verify_current_registry_view(
+            must(File::open(&path)),
+            receipt,
+            &head,
+            &crate::RegistryHeadRequirementV1 {
+                registry_id: owner_trust.registry_id.clone(),
+                minimum_generation: owner_trust.minimum_registry_generation,
+                expected_predecessor_head_digest: owner_trust.genesis_predecessor_head_digest,
+                minimum_authority_epoch: owner_trust.minimum_authority_epoch,
+                now: 20,
+            },
+        ));
+        must(std::fs::remove_file(path));
+        view
     }
 
     fn trust(key: &SigningKey, selector_id: StableId) -> ArtifactSelectionTrustV1 {
@@ -618,7 +645,7 @@ mod tests {
         let manifest = manifest(producer);
         let owner_key = SigningKey::from_bytes(&[13; 32]);
         let owner_trust = owner_trust(&owner_key);
-        let current = current_view(&manifest, &owner_trust);
+        let current = current_view(&manifest, &owner_trust, &owner_key);
         let verifier = must(ArtifactSelectionVerifierV1::new(
             trust(&key, selector.clone()),
             &owner_trust,
@@ -647,7 +674,7 @@ mod tests {
         let manifest = manifest(producer.clone());
         let owner_key = SigningKey::from_bytes(&[13; 32]);
         let owner_trust = owner_trust(&owner_key);
-        let current = current_view(&manifest, &owner_trust);
+        let current = current_view(&manifest, &owner_trust, &owner_key);
         let verifier = must(ArtifactSelectionVerifierV1::new(
             trust(&key, producer.clone()),
             &owner_trust,
@@ -689,7 +716,7 @@ mod tests {
         let manifest = manifest(producer.clone());
         let owner_key = SigningKey::from_bytes(&[13; 32]);
         let owner_trust = owner_trust(&owner_key);
-        let current = current_view(&manifest, &owner_trust);
+        let current = current_view(&manifest, &owner_trust, &owner_key);
         let verifier = must(ArtifactSelectionVerifierV1::new(
             trust(&key, selector),
             &owner_trust,

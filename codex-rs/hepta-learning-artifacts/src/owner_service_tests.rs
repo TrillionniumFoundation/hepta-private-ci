@@ -560,3 +560,6 @@ fn owner_service_readonly_ack_survives_expiry_and_shutdown_without_mutation() {
     assert_eq!(service.status(request.now), status);
     assert_eq!(snapshot(), before);
 }
+
+#[path = "owner_service_current_view_tests.rs"]
+mod current_view;
