@@ -19,6 +19,7 @@ def main():
     ap.add_argument('--start',type=int,default=0)
     ap.add_argument('--limit',type=int,default=24)
     ap.add_argument('--history',action='store_true')
+    ap.add_argument('--count-mode',action='store_true')
     a=ap.parse_args();a.cache.mkdir(exist_ok=True)
     ordered=json.loads(a.candidates.read_text())['ordered'][a.start:]
     def obtain(item):
@@ -40,9 +41,14 @@ def main():
                         with h5py.File(dest) as h:
                             ver=pipeline_version(h)
                             for s in meta['sweeps']:
-                                rr,ff=scan(h,s,ver,history=a.history);rows.extend(rr);freq+=ff
+                                if a.count_mode:
+                                    from count_data import count_scan
+                                    rr,ff=count_scan(h,s,ver)
+                                else:rr,ff=scan(h,s,ver,history=a.history)
+                                rows.extend(rr);freq+=ff
                         if rows:
-                            output=dict(specimen=spec,nwb_sha256=rec['sha256'],rows=rows,prefix_hits=freq.tolist())
+                            output=dict(specimen=spec,nwb_sha256=rec['sha256'],rows=rows)
+                            output['count_totals' if a.count_mode else 'prefix_hits']=freq.tolist()
                         else:rec.update(eligible=False,reason='no eligible causal landmark')
                     break
             except (OSError,ValueError,KeyError,AssertionError) as exc:
