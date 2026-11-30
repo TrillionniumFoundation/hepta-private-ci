@@ -1,0 +1,74 @@
+{
+  "request_id": "hcsn-037661-wikitext-four-layer-strict-wall10m",
+  "digest": "71d763ae98b475ca3d0d1a6c27634e1af3b5d4df11fe0df95a4c58e0e341002b",
+  "provider_request_id": "hc-6825330a56c2d28cc2e2c951f2a31fa7bfc01360",
+  "adapter_job_id": "edce70ea-881c-42f5-85f1-4d89f50f9650",
+  "original_source_sha256": "15975a4017236858b1cdea312d5354acd2d20ba193605c319606d7cb43207409",
+  "provider_final_state": "failed",
+  "cloud_execution_stopped": true,
+  "compute_succeeded": false,
+  "allocated_device": {
+    "accelerator": "T4",
+    "shape": "STANDARD",
+    "variant": "GPU"
+  },
+  "expected_artifacts": [
+    "checkpoints.zip",
+    "result.json"
+  ],
+  "artifact_manifest": {
+    "checkpoints.zip": {
+      "sha256": "5423971a983e5689130d9b0bc9fb57b097deb72eb06132cc0d35451e260a34cb",
+      "size": 33554432
+    },
+    "stderr": {
+      "sha256": "beab44dfad486a79a8850009a667c74e73dc326811f4fd5465a4d79feb0940d4",
+      "size": 10956
+    },
+    "stdout": {
+      "sha256": "88f970c308c373f4de9f6c6b36b5b978a0078955438f6efa197c664aa4558c66",
+      "size": 10
+    }
+  },
+  "missing": [
+    "result.json"
+  ],
+  "retain_event": {
+    "at": "2026-11-30T07:05:48.484751+00:00",
+    "event": "artifacts_verified_and_retained"
+  },
+  "release_observation": {
+    "at": "2026-11-30T07:05:48.489579+00:00",
+    "error_code": "FIXED_RUNTIME_NOT_FOUND",
+    "status": "unknown"
+  },
+  "events": [
+    {
+      "at": "2026-11-30T07:05:48.489595+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "release"
+    },
+    {
+      "at": "2026-11-30T07:05:57.760633+00:00",
+      "error_code": "FIXED_RUNTIME_NOT_FOUND",
+      "event": "effect_response_unconfirmed",
+      "stage": "release"
+    }
+  ],
+  "stdout": "full 3580\n",
+  "stderr_trace_excerpt": [
+    "    archive.writestr(arm+'.pt',raw);compressed_sha=digest(raw)",
+    "OSError: [Errno 27] File too large",
+    "OSError: [Errno 27] File too large",
+    "    import resource,runpy,sys; resource.setrlimit(resource.RLIMIT_FSIZE, (33554432, 33554432)); runpy.run_path(sys.argv[1], run_name='__main__')",
+    "OSError: [Errno 27] File too large"
+  ],
+  "partial_zip": {
+    "size": 33554432,
+    "first_member": "full.pt",
+    "first_member_bytes": 19813045,
+    "first_member_sha256": "cdd81c6fa334b7ebcca58c2e5b026eff70c8ea70854121ab5b70c548ca4ab147",
+    "first_member_crc_verified": true,
+    "central_directory_present": false
+  }
+}
