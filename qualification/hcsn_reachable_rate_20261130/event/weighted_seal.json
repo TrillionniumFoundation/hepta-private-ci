@@ -1,0 +1,80 @@
+{
+  "sources": "689254fd125bec51b50f062008c7ed1835f8f03c17b96e3020ed265fc64cea99",
+  "weighted_protocol": "e460f86a624ea42987f786a503001db52dc46dd93d218217736a3e3f4d2be7d1",
+  "members": {
+    "basis.npy": "8eab0171cb54837d78659b297ff476e8e15a795c7364090cac685a97fb53227e",
+    "weighted_linear.npz": "eb090cd454c4add7f547a64ed63ff7138a2a7c8b8ceadca2a3ea7d5dafd9d8f3",
+    "american_put.pt": "cf6495ba313743dceacdd23dc2ea006a1f0b5ba54adf8d185b3961ce432ccf07",
+    "credit_loss.pt": "10e8e2291a6e4b5b353326fbf34147173b74f021293b16a1c4dc910cea3d934b",
+    "off.pt": "f06636df5d4f254cb49d5ceb1af874acee086d24fc4c114fad56a6055f1062af"
+  },
+  "dev": {
+    "weighted_linear": {
+      "rows": 132,
+      "accuracy": 0.5378787878787878,
+      "nll": 2.169513596661437,
+      "by_subject": {
+        "5": 0.509090909090909,
+        "12": 0.5,
+        "19": 0.5818181818181818
+      },
+      "balanced_accuracy": 0.5303030303030303
+    },
+    "american_put": {
+      "rows": 132,
+      "accuracy": 0.5757575757575758,
+      "nll": 2.0748636389216717,
+      "by_subject": {
+        "5": 0.5636363636363636,
+        "12": 0.5454545454545454,
+        "19": 0.6
+      },
+      "balanced_accuracy": 0.5696969696969697
+    },
+    "credit_loss": {
+      "rows": 132,
+      "accuracy": 0.5303030303030303,
+      "nll": 2.073403235648679,
+      "by_subject": {
+        "5": 0.5272727272727272,
+        "12": 0.5,
+        "19": 0.5454545454545454
+      },
+      "balanced_accuracy": 0.5242424242424243
+    },
+    "off": {
+      "rows": 132,
+      "accuracy": 0.5833333333333334,
+      "nll": 2.078513392698151,
+      "by_subject": {
+        "5": 0.5818181818181818,
+        "12": 0.5454545454545454,
+        "19": 0.6
+      },
+      "balanced_accuracy": 0.5757575757575757
+    }
+  },
+  "math": {
+    "ridge_shift": 0.000999999999531175,
+    "minimum_metric_eigenvalue": 0.008105762944792408,
+    "svd_lower_bound": 1.908905513665024,
+    "frozen_subspaces": {
+      "weighted": {
+        "metric_loss": 1.9089055136650237,
+        "relative_metric_loss": 0.44397446929649653,
+        "training_real_score_rmse": 0.2531266465189338
+      },
+      "unweighted": {
+        "metric_loss": 2.9337504168757227,
+        "relative_metric_loss": 0.6823335545194198,
+        "training_real_score_rmse": 0.301904491665198
+      },
+      "pca": {
+        "metric_loss": 2.2126265322562864,
+        "relative_metric_loss": 0.5146140986956235,
+        "training_real_score_rmse": 0.25971307383808667
+      }
+    }
+  },
+  "direct_fit_validation_seconds_excluding_basis": 2.125345718999597
+}

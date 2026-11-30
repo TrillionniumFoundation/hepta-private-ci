@@ -1,0 +1,122 @@
+{
+  "protocol": "e1d18d47a2fbd1e5b0ca05a804d41717bd9d5240ea22ccf6ad0e4fb39e140131",
+  "members": {
+    "surrogate.npz": "77fc35204d43f3bd9074f18b8c41a823961c3baab9935aca95e12fb27b1b02cf",
+    "american_put.pt": "132206d014cbd4f54b368fd111ec597cf79fc8662e4816e25f8051befc8ae40d",
+    "credit_loss.pt": "c157f6d12751a9a06f28f9aabe4e754b317ec59a03083c8b44851e143e5faa01",
+    "linear.npz": "4358c7045371063c0f88a26b34c30fc7e38ac697c9bfb4294b1bcd58fd99c4b9",
+    "off.pt": "dbb2fb40e2a8b2e2ddbe2d3eca6ff4fce353c14d9a029cfbf9d2dd9fd68518a3"
+  },
+  "dev": {
+    "optimized_surrogate": {
+      "rows": 132,
+      "accuracy": 0.5681818181818182,
+      "nll": 2.0800842359336262,
+      "by_subject": {
+        "5": 0.5454545454545454,
+        "12": 0.5909090909090909,
+        "19": 0.5818181818181818
+      },
+      "balanced_accuracy": 0.5727272727272726
+    },
+    "standardized_linear": {
+      "rows": 132,
+      "accuracy": 0.5681818181818182,
+      "nll": 2.080095519681566,
+      "by_subject": {
+        "5": 0.5454545454545454,
+        "12": 0.5909090909090909,
+        "19": 0.5818181818181818
+      },
+      "balanced_accuracy": 0.5727272727272726
+    },
+    "american_put": {
+      "rows": 132,
+      "accuracy": 0.6590909090909091,
+      "nll": 2.0075264749509385,
+      "by_subject": {
+        "5": 0.6363636363636364,
+        "12": 0.5454545454545454,
+        "19": 0.7272727272727273
+      },
+      "balanced_accuracy": 0.6363636363636364
+    },
+    "credit_loss": {
+      "rows": 132,
+      "accuracy": 0.6287878787878788,
+      "nll": 2.007902334310025,
+      "by_subject": {
+        "5": 0.6363636363636364,
+        "12": 0.45454545454545453,
+        "19": 0.6909090909090909
+      },
+      "balanced_accuracy": 0.5939393939393939
+    },
+    "off": {
+      "rows": 132,
+      "accuracy": 0.6515151515151515,
+      "nll": 2.0067395596235302,
+      "by_subject": {
+        "5": 0.6363636363636364,
+        "12": 0.5454545454545454,
+        "19": 0.7090909090909091
+      },
+      "balanced_accuracy": 0.6303030303030303
+    }
+  },
+  "blocks": [
+    {
+      "step": "initial",
+      "objective": 0.9150898911004732
+    },
+    {
+      "step": "B",
+      "objective": 0.5991489001563024,
+      "normal_relative_residual": 8.145903770442479e-16,
+      "seconds": 0.002373778999753995
+    },
+    {
+      "step": "U",
+      "objective": 0.5233423869307369,
+      "normal_relative_residual": 6.996314755378189e-16,
+      "seconds": 0.1892579659997864
+    },
+    {
+      "step": "B",
+      "objective": 0.4929555647556512,
+      "normal_relative_residual": 6.939392158562174e-16,
+      "seconds": 0.0049828089995571645
+    },
+    {
+      "step": "U",
+      "objective": 0.47837059699058065,
+      "normal_relative_residual": 8.198970562337443e-16,
+      "seconds": 0.1779330959998333
+    },
+    {
+      "step": "B",
+      "objective": 0.46994762254749173,
+      "normal_relative_residual": 7.111975739286038e-16,
+      "seconds": 0.0037122129997442244
+    },
+    {
+      "step": "U",
+      "objective": 0.46511953120881727,
+      "normal_relative_residual": 8.732432574026105e-16,
+      "seconds": 0.25825287499901606
+    },
+    {
+      "step": "B",
+      "objective": 0.4618585609437977,
+      "normal_relative_residual": 6.356856699998699e-16,
+      "seconds": 0.003802709999945364
+    }
+  ],
+  "init_seconds": 0.18970856300074956,
+  "physical_construction_fit_seconds": {
+    "american_put": 0.4265639999994164,
+    "credit_loss": 0.4475784520000161,
+    "off": 0.672862831999737
+  },
+  "total_fit_and_validation_seconds": 2.631811614999606
+}
