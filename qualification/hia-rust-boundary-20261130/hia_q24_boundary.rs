@@ -94,15 +94,16 @@ fn main() -> Result<()> {
                 let mut features = case.features_q24;
                 match case.mode {
                     Mode::Normal => {}
-                    Mode::EncoderMismatch => encoder = Digest32::of_bytes(b"wrong-boundary-encoder"),
+                    Mode::EncoderMismatch => {
+                        encoder = Digest32::of_bytes(b"wrong-boundary-encoder")
+                    }
                     Mode::GenerationMismatch => generation = generation.next()?,
                     Mode::CellMismatch => cell = StableId::new("wrong-boundary-cell")?,
                     Mode::FeatureWidthMismatch => {
                         features.pop();
                     }
                 }
-                let mut owner =
-                    SharedEncoderOwnerV1::new(encoder, generation, IdentityFeatures)?;
+                let mut owner = SharedEncoderOwnerV1::new(encoder, generation, IdentityFeatures)?;
                 let request = SharedEncoderRequestV1 {
                     request_id: StableId::new(case.id.clone())?,
                     generation,
