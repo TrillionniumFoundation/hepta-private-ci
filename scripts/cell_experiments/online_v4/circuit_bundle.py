@@ -6,13 +6,15 @@ answer. No verifier, reference answer or teacher is available to prediction.
 """
 
 from contextlib import ExitStack
+from copy import deepcopy
 from dataclasses import asdict
 import hashlib
 import math
 from pathlib import Path
+import sys
 import time
 
-from .. import adoption, chat_protocol, coding_sft, data
+from .. import adoption, chat_protocol, coding_sft, data, runtime_artifacts
 from . import circuit_contract, circuit_router
 from .circuit_contract import (
     Budget,
@@ -28,9 +30,18 @@ from .circuit_contract import (
 SCHEMA = "hepta.frozen-circuit-bundle.v1"
 FAMILY = "hepta-local-routed-circuit-v1"
 PROFILE = "local_last_answer_v1"
+RUNTIME_PACKAGES = (
+    "numpy",
+    "torch",
+    "transformers",
+    "peft",
+    "tokenizers",
+    "safetensors",
+)
+RUNTIME_SCHEMA = "hepta.circuit-runtime-binding.v1"
 
 
-def execution_binding():
+def execution_binding(runtime_binding=None):
     paths = [
         __file__,
         circuit_contract.__file__,
@@ -41,7 +52,75 @@ def execution_binding():
         Path(__file__).with_name("circuit_router_online.py"),
         Path(__file__).with_name("circuit_bundle_online.py"),
     ]
-    return digest({Path(path).name: coding_sft.file_hash(path) for path in paths})
+    sources = {Path(path).name: coding_sft.file_hash(path) for path in paths}
+    if runtime_binding is None:
+        return digest(sources)
+    _validate_runtime_binding(runtime_binding)
+    return digest(
+        {
+            "schema": "hepta.circuit-execution-binding.v2",
+            "sources": sources,
+            "artifact_verifier_sha256": coding_sft.file_hash(
+                runtime_artifacts.__file__
+            ),
+            "runtime_binding": runtime_binding,
+        }
+    )
+
+
+def _validate_runtime_binding(binding):
+    require(
+        isinstance(binding, dict)
+        and set(binding)
+        == {
+            "schema",
+            "artifacts",
+            "packages",
+            "python",
+            "executable_sha256",
+            "runtime_closure_complete",
+        }
+        and binding["schema"] == RUNTIME_SCHEMA
+        and binding["packages"] == list(RUNTIME_PACKAGES)
+        and isinstance(binding["python"], str)
+        and bool(binding["python"])
+        and is_sha(binding["executable_sha256"])
+        and binding["runtime_closure_complete"] is False,
+        "invalid declared runtime binding",
+    )
+    runtime_artifacts.validate(binding["artifacts"])
+
+
+def bind_runtime(manifest, root, expected):
+    """Bind declared installed bytes, not a complete import/native-loader closure."""
+    require(
+        manifest is not None and root is not None and is_sha(expected),
+        "runtime artifact manifest, root and independent digest are required together",
+    )
+    manifest = deepcopy(manifest)
+    require(digest(manifest) == expected, "runtime manifest commitment differs")
+    runtime_artifacts.verify_installed(manifest, root, RUNTIME_PACKAGES)
+    binding = {
+        "schema": RUNTIME_SCHEMA,
+        "artifacts": manifest,
+        "packages": list(RUNTIME_PACKAGES),
+        "python": sys.version,
+        "executable_sha256": coding_sft.file_hash(
+            Path(sys.executable).resolve(strict=True)
+        ),
+        "runtime_closure_complete": False,
+    }
+    _validate_runtime_binding(binding)
+    return binding
+
+
+def _verify_runtime(binding, root):
+    _validate_runtime_binding(binding)
+    require(
+        bind_runtime(binding["artifacts"], root, digest(binding["artifacts"]))
+        == binding,
+        "installed runtime or interpreter binding differs",
+    )
 
 
 def input_manifest(bundle):
@@ -132,7 +211,8 @@ def _components(bundle):
         "fitted router training bindings required",
     )
     require(
-        record["plan"]["execution_binding_digest"] == execution_binding()
+        record["plan"]["execution_binding_digest"]
+        == execution_binding(bundle.get("runtime_binding"))
         and record["cell_registry_digest"]
         == digest({key: asdict(cell) for key, cell in cells.items()})
         and record["budget_digest"] == digest(asdict(budget)),
@@ -161,8 +241,15 @@ def _components(bundle):
     return router, cells, budget
 
 
-def checked_bundle(bundle, materials):
+def checked_bundle(bundle, materials, *, runtime_artifacts_root=None):
     _components(bundle)
+    binding = bundle.get("runtime_binding")
+    if binding is not None:
+        _verify_runtime(binding, runtime_artifacts_root)
+    else:
+        require(
+            runtime_artifacts_root is None, "bundle has no declared runtime binding"
+        )
     for model in bundle["models"].values():
         coding_sft.verify_model(model, materials)
     return digest(bundle)
@@ -262,11 +349,29 @@ def fit_bundle(
     router_update="batch",
     previous_state_path=None,
     expected_state_digest=None,
+    runtime_artifacts_manifest=None,
+    runtime_artifacts_root=None,
+    expected_runtime_artifacts=None,
 ):
     """Fit with actual local generations and retain every graph-search observation."""
     from contextlib import closing
 
-    if router_update == "append":
+    runtime_options = (
+        runtime_artifacts_manifest,
+        runtime_artifacts_root,
+        expected_runtime_artifacts,
+    )
+    if router_update == "append_runtime_bound":
+        require(
+            all(value is not None for value in runtime_options),
+            "runtime artifact manifest, root and independent digest are required together",
+        )
+    else:
+        require(
+            all(value is None for value in runtime_options),
+            "runtime artifacts require the explicit append_runtime_bound profile",
+        )
+    if router_update in ("append", "append_runtime_bound"):
         from .circuit_bundle_online import fit_bundle_append
 
         return fit_bundle_append(
@@ -280,6 +385,9 @@ def fit_bundle(
             router_plan=router_plan,
             previous_state_path=previous_state_path,
             expected_state_digest=expected_state_digest,
+            runtime_artifacts_manifest=runtime_artifacts_manifest,
+            runtime_artifacts_root=runtime_artifacts_root,
+            expected_runtime_artifacts=expected_runtime_artifacts,
         )
     require(router_update == "batch", "unknown router update profile")
     require(
@@ -375,10 +483,26 @@ def _prediction(model_digest, routed, graph, nodes, elapsed):
 
 
 class Predictor:
-    def __init__(self, bundle, materials):
+    def __init__(self, bundle, materials, *, runtime_artifacts_root=None):
+        bundle = deepcopy(bundle)
+        binding = bundle.get("runtime_binding")
+        if runtime_artifacts_root is not None:
+            runtime_artifacts_root = Path(runtime_artifacts_root).resolve(strict=True)
         self.router, self.cells, self.budget = _components(bundle)
+        if binding is not None:
+            _verify_runtime(binding, runtime_artifacts_root)
+        else:
+            require(
+                runtime_artifacts_root is None, "bundle has no declared runtime binding"
+            )
         self.model_digest = digest(bundle)
         self.backend = LocalCells(bundle["models"], materials)
+        try:
+            if binding is not None:
+                _verify_runtime(binding, runtime_artifacts_root)
+        except BaseException:
+            self.backend.close()
+            raise
 
     def close(self):
         self.backend.close()
@@ -393,8 +517,8 @@ class Predictor:
         )
 
 
-def load_predictor(bundle, materials):
-    return Predictor(bundle, materials)
+def load_predictor(bundle, materials, *, runtime_artifacts_root=None):
+    return Predictor(bundle, materials, runtime_artifacts_root=runtime_artifacts_root)
 
 
 def check_prediction(bundle, raw_prediction, visible_task, tokenizer=None):

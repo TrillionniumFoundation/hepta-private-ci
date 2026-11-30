@@ -65,6 +65,9 @@ def fit_bundle_append(
     router_plan=None,
     previous_state_path=None,
     expected_state_digest=None,
+    runtime_artifacts_manifest=None,
+    runtime_artifacts_root=None,
+    expected_runtime_artifacts=None,
 ):
     """Fit new A through LocalCells and return a normal cumulatively routed bundle.
 
@@ -77,14 +80,23 @@ def fit_bundle_append(
         "persistent append profile requires POSIX regular-file state custody",
     )
     require(parent is None or is_sha(parent), "invalid bundle parent")
+    runtime_binding = None
+    runtime_options = (
+        runtime_artifacts_manifest,
+        runtime_artifacts_root,
+        expected_runtime_artifacts,
+    )
+    if any(value is not None for value in runtime_options):
+        runtime_binding = circuit.bind_runtime(*runtime_options)
+        runtime_artifacts_root = Path(runtime_artifacts_root).resolve(strict=True)
     plan = (
-        circuit_router.RouterPlan(circuit.execution_binding())
+        circuit_router.RouterPlan(circuit.execution_binding(runtime_binding))
         if router_plan is None
         else router_plan
     )
     circuit_router._validate_plan(plan)
     require(
-        plan.execution_binding_digest == circuit.execution_binding(),
+        plan.execution_binding_digest == circuit.execution_binding(runtime_binding),
         "router execution binding differs",
     )
     require(
@@ -113,7 +125,13 @@ def fit_bundle_append(
     if previous_state_path is not None:
         previous = _read_pinned_state(previous_state_path, expected_state_digest)
         prior_bundle = previous["bundle"]
-        prior_bundle_digest = circuit.checked_bundle(prior_bundle, materials)
+        require(
+            prior_bundle.get("runtime_binding") == runtime_binding,
+            "retained declared runtime binding differs; no profile upgrade or downgrade",
+        )
+        prior_bundle_digest = circuit.checked_bundle(
+            prior_bundle, materials, runtime_artifacts_root=runtime_artifacts_root
+        )
         inner, inner_digest = previous["router_state"], previous["router_state_digest"]
         require(
             prior_bundle_digest == previous["bundle_digest"]
@@ -192,7 +210,11 @@ def fit_bundle_append(
         "router": router.record,
         "router_sha256": router.expected_digest,
     }
-    bundle_digest = circuit.checked_bundle(bundle, materials)
+    if runtime_binding is not None:
+        bundle["runtime_binding"] = runtime_binding
+    bundle_digest = circuit.checked_bundle(
+        bundle, materials, runtime_artifacts_root=runtime_artifacts_root
+    )
     persisted = {
         "schema": SCHEMA,
         "parent_state_digest": expected_state_digest,
