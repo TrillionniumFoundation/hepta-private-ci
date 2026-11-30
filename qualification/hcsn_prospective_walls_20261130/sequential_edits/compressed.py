@@ -30,17 +30,19 @@ def protected(h,previous_counts,f,reg,inc,coverage):
 
 
 @torch.no_grad()
-def experiment(seed,moving,train,test,f):
+def experiment(seed,moving,train,test,f,group_size=3):
     x,y,_=train;tx,ty=test
     bits,idx,reg=constants(x,f);labels=y.argmax(1)
-    order=list(range(K));random.Random(41000+seed).shuffle(order)
+    class_count=y.shape[1]
+    order=list(range(class_count));random.Random(41000+seed).shuffle(order)
     w=packet.initial_sender(x.shape[-1],seed,x)
-    m=x.new_zeros(64); sm=x.new_zeros(64); joint=x.new_zeros(64,K)
-    blank=x.new_zeros(f.shape[1],K)
+    m=x.new_zeros(64); sm=x.new_zeros(64); joint=x.new_zeros(64,class_count)
+    blank=x.new_zeros(f.shape[1],class_count)
     compressed=blank.clone();decayed=blank.clone();distill=blank.clone();pruned=blank.clone();exact=blank.clone()
     output=[]
-    for stage in range(5):
-        new=order[stage*3:stage*3+3];seen=order[:stage*3+3];old=order[:stage*3]
+    for i in range(0,class_count,group_size):
+        stage=i//group_size
+        new=order[i:i+group_size];seen=order[:i+group_size];old=order[:i]
         take=torch.isin(labels,torch.tensor(new)); all_seen=torch.isin(labels,torch.tensor(seen))
         if moving:w=sender_write(x[take],y[take],w,f,bits,idx,reg)
         inc=mass(x[take],w,bits).T @ y[take]
