@@ -7,21 +7,39 @@
   "prior_ray_results": {
     "commit": "e39e80efe94ef5eb1f446ada35c5bde4e2f422dd",
     "directory": "qualification/wsp_renewal_f64_rays_results_20261130",
-    "summary": {"bytes": 23710, "sha256": "e5fa622ebb0854755a7faa1eb22cf6887a1c30f9b88fa0ca2a15459bfd3a414f"},
-    "selected_fit53": {"bytes": 2745, "sha256": "7ce79885ae70929840481fb4a5d879d78846e9d18a5ba919863d148a262b4d10"},
-    "complete_private_archive": {"bytes": 23964363, "sha256": "a815ea11d92a4cf0ba989a5239823d9b70216cc6d107c94e490e9d3c0fc3749e"}
+    "summary": {
+      "bytes": 23710,
+      "sha256": "e5fa622ebb0854755a7faa1eb22cf6887a1c30f9b88fa0ca2a15459bfd3a414f"
+    },
+    "selected_fit53": {
+      "bytes": 2745,
+      "sha256": "7ce79885ae70929840481fb4a5d879d78846e9d18a5ba919863d148a262b4d10"
+    },
+    "complete_private_archive": {
+      "bytes": 23964363,
+      "sha256": "a815ea11d92a4cf0ba989a5239823d9b70216cc6d107c94e490e9d3c0fc3749e"
+    }
   },
   "arms": [
     {
       "name": "KEEP",
-      "model_original_gzip": {"bytes": 172562, "sha256": "b412cd6743563caaa57d66399c46afdd7394bfd4fe4c964a84e221b3c23ffd24"},
+      "model_original_gzip": {
+        "bytes": 172562,
+        "sha256": "b412cd6743563caaa57d66399c46afdd7394bfd4fe4c964a84e221b3c23ffd24"
+      },
       "head196_sha256": "ad740d3f2de6e6595a1ff831dda1e8b1ded61f396c9341fa387bf4efb3703928"
     },
     {
       "name": "EDIT",
       "construction": "Already saved RAW_DIRECT ray at exact t=1/8; no reconstruction from displayed decimals",
-      "model_gzip": {"bytes": 162370, "sha256": "1263fca2868ff54750f04ad1b2c7ae8573397ba28704b9fa530d9f0188470466"},
-      "head196": {"bytes": 1568, "sha256": "38f5053e221f69c041b89dfc7de6df62f2c6ca88ff2f6096a9bf5c2034199cf2"},
+      "model_gzip": {
+        "bytes": 162370,
+        "sha256": "1263fca2868ff54750f04ad1b2c7ae8573397ba28704b9fa530d9f0188470466"
+      },
+      "head196": {
+        "bytes": 1568,
+        "sha256": "38f5053e221f69c041b89dfc7de6df62f2c6ca88ff2f6096a9bf5c2034199cf2"
+      },
       "alpha_hex": "0x1.0000000000000p-3"
     },
     {
@@ -46,57 +64,176 @@
     "seal": null,
     "complete_four_models_source_and_radius_revalidation_required": true,
     "Q147_radius_definition": "4 * exact sum(actual_serialized_Q-Q0)^2 <= exact sum(Q0)^2",
-    "radius_squared": {"numerator": "299732900221546776066747731729961943", "denominator": "664613997892457936451903530140172288"},
+    "radius_squared": {
+      "numerator": "299732900221546776066747731729961943",
+      "denominator": "664613997892457936451903530140172288"
+    },
     "B49_protection": "Complete little-endian F64 word identity to original parent",
     "nonhead_protection": "Restore the candidate head in canonical original typed JSON and require complete canonical bytes equal; do not use Python numeric equality"
   },
   "generator": {
     "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
-    "sampler": {"path": "tools/hcsn/wsp_20261122_next/vendor/public_sampling.py", "bytes": 1301, "sha256": "ba9a39e0581bbbbae41c4bf4b30b4acd14553c932752afb385851905b4fc2de7"},
-    "joint_task": {"path": "tools/hcsn/wsp_20261122_next/semantic/joint_task.py", "bytes": 12845, "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"},
-    "value_graph": {"path": "tools/hcsn/wsp_20261122_next/vendor/value_graph.py", "bytes": 11788, "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"},
+    "sampler": {
+      "path": "tools/hcsn/wsp_20261122_next/vendor/public_sampling.py",
+      "bytes": 1301,
+      "sha256": "ba9a39e0581bbbbae41c4bf4b30b4acd14553c932752afb385851905b4fc2de7"
+    },
+    "joint_task": {
+      "path": "tools/hcsn/wsp_20261122_next/semantic/joint_task.py",
+      "bytes": 12845,
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    "value_graph": {
+      "path": "tools/hcsn/wsp_20261122_next/vendor/value_graph.py",
+      "bytes": 11788,
+      "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+    },
     "initial_budget": 3,
     "target_tick": 6,
     "deadline": 6,
     "state_cap": 20000,
-    "prior_distances": [0.125, 0.375, 0.75],
+    "prior_distances": [
+      0.125,
+      0.375,
+      0.75
+    ],
     "domains": {
-      "IID": {"delays": [1, 2], "drives": [-1, 0, 1], "durations": [0.25, 0.5], "prices": [0.03, 0.12], "reliabilities": [0.65, 0.85], "failure_probability": 0.08, "latency_price": 0.025, "repair_price": 0.03},
-      "OOD": {"delays": [1, 2], "drives": [-1, 0, 1], "durations": [0.25, 0.75, 1.5], "prices": [0.01, 0.18], "reliabilities": [0.55, 0.95], "failure_probability": 0.16, "latency_price": 0.04, "repair_price": 0.05}
+      "IID": {
+        "delays": [
+          1,
+          2
+        ],
+        "drives": [
+          -1,
+          0,
+          1
+        ],
+        "durations": [
+          0.25,
+          0.5
+        ],
+        "prices": [
+          0.03,
+          0.12
+        ],
+        "reliabilities": [
+          0.65,
+          0.85
+        ],
+        "failure_probability": 0.08,
+        "latency_price": 0.025,
+        "repair_price": 0.03
+      },
+      "OOD": {
+        "delays": [
+          1,
+          2
+        ],
+        "drives": [
+          -1,
+          0,
+          1
+        ],
+        "durations": [
+          0.25,
+          0.75,
+          1.5
+        ],
+        "prices": [
+          0.01,
+          0.18
+        ],
+        "reliabilities": [
+          0.55,
+          0.95
+        ],
+        "failure_probability": 0.16,
+        "latency_price": 0.04,
+        "repair_price": 0.05
+      }
     }
   },
   "sampling": {
-    "strata": [{"domain": "IID", "N": 4096}, {"domain": "OOD", "N": 4096}],
+    "strata": [
+      {
+        "domain": "IID",
+        "N": 4096
+      },
+      {
+        "domain": "OOD",
+        "N": 4096
+      }
+    ],
     "total_worlds": 8192,
-    "job_worlds": 512,
-    "jobs": 16,
-    "order": "Eight IID blocks, then eight OOD blocks; fixed world order within each",
+    "job_worlds": 128,
+    "jobs": 64,
+    "order": "Thirty-two IID blocks, then thirty-two OOD blocks; fixed world order within each",
     "entropy_calls": 1,
     "entropy_bytes": 262144,
     "per_world_seed_bytes": 32,
     "sampler_seeding": "Disjoint OS seed blocks, int.from_bytes(little) into a fresh PCG64 for each world",
-    "old_history": {"bytes": 286494, "sha256": "d78d64f49b8706f17e136566066bf7996b892a574038584fb2bceeb660110c44", "fingerprints": 4276},
-    "existing_upper_worlds": {"bytes": 2616931, "sha256": "98b0b4b290d9fda5b659c282876dff48c840d77eb1834e59b19d9d2b158ba871", "fingerprints": 2048},
+    "old_history": {
+      "bytes": 286494,
+      "sha256": "d78d64f49b8706f17e136566066bf7996b892a574038584fb2bceeb660110c44",
+      "fingerprints": 4276
+    },
+    "existing_upper_worlds": {
+      "bytes": 2616931,
+      "sha256": "98b0b4b290d9fda5b659c282876dff48c840d77eb1834e59b19d9d2b158ba871",
+      "fingerprints": 2048
+    },
     "combined_history_expected": 6324,
     "combined_history": null,
     "entropy_seal": null,
     "worlds_seal": null,
     "collision_rule": "Whole study refusal; no replacement, rejection-sampling loop, redraw or selected subset",
-    "freeze_order": "All source, four heads, budgets, capacity/profile, complete history and statistics before entropy; complete8192 schedules and all16 programs before any graph/head call",
-    "not_a_claim_of_IID_conditional_on_operational_success": true
+    "freeze_order": "All source, four heads, budgets, capacity/profile, complete history and statistics before entropy; complete8192 schedules and all64 programs before any graph/head call",
+    "not_a_claim_of_IID_conditional_on_operational_success": true,
+    "partition_status": "TENTATIVE_128_STATE_BOUND_ONLY; complete byte and CPU qualification still required before entropy"
   },
   "statistics": {
-    "primary_contrasts": ["EDIT-KEEP", "EDIT-GD128_EIGHTH"],
-    "primary_domains": ["IID", "OOD"],
+    "primary_contrasts": [
+      "EDIT-KEEP",
+      "EDIT-GD128_EIGHTH"
+    ],
+    "primary_domains": [
+      "IID",
+      "OOD"
+    ],
     "primary_tests": 8,
-    "family_alpha": {"numerator": 1, "denominator": 20},
-    "per_test_alpha": {"numerator": 1, "denominator": 160},
+    "family_alpha": {
+      "numerator": 1,
+      "denominator": 20
+    },
+    "per_test_alpha": {
+      "numerator": 1,
+      "denominator": 160
+    },
     "difference": "One stored binary64 subtraction of already stored actual initial utility words",
-    "uniform_B": {"IID": {"numerator": 1263, "denominator": 500}, "OOD": {"numerator": 3051, "denominator": 1000}},
+    "uniform_B": {
+      "IID": {
+        "numerator": 1263,
+        "denominator": 500
+      },
+      "OOD": {
+        "numerator": 3051,
+        "denominator": 1000
+      }
+    },
     "mean_null": "E[D] <= exact represented1e-8",
     "mean_method": "Exact fixed convex mixture of bounded nonnegative product bets",
-    "rhos": ["1", "1/2", "1/4", "1/8"],
-    "weights": ["1/2", "1/4", "1/8", "1/8"],
+    "rhos": [
+      "1",
+      "1/2",
+      "1/4",
+      "1/8"
+    ],
+    "weights": [
+      "1/2",
+      "1/4",
+      "1/8",
+      "1/8"
+    ],
     "mean_factor": "1 + rho*(D-mu)/(B+mu)",
     "mean_reject": "Exact mixture >160; floating log is display only",
     "mean_CI": "Exact monotone inversion of same mixture; retain rational lower/upper root bracket",
@@ -140,12 +277,12 @@
     "per_job_provider_wall_seconds": 600,
     "per_job_collection_cpu_seconds": 240,
     "per_job_collection_wall_seconds": 300,
-    "total_science_cpu_ceiling_seconds": 7680,
-    "total_science_wall_ceiling_seconds": 8640,
-    "total_collection_cpu_ceiling_seconds": 3840,
-    "total_collection_wall_ceiling_seconds": 4800,
+    "total_science_cpu_ceiling_seconds": 30720,
+    "total_science_wall_ceiling_seconds": 34560,
+    "total_collection_cpu_ceiling_seconds": 15360,
+    "total_collection_wall_ceiling_seconds": 19200,
     "state_cap_per_job": 312500,
-    "state_cap_total": 5000000,
+    "state_cap_total": 10788864,
     "scientific_workspace_bytes": 671088640,
     "envelope_workspace_reservation_bytes": 1342177280,
     "single_world_bytes": 33554432,
@@ -153,18 +290,29 @@
     "group_bytes": 469762048,
     "declared_scientific_bytes": 511705088,
     "provider_output_bytes_per_job": 536870912,
-    "provider_output_bytes_total": 8589934592,
+    "provider_output_bytes_total": 34359738368,
     "scientific_artifacts": 32,
     "failure_rule": "Retain every completed/raw prefix and cost; no replacement world, new seed or retry. Any unknown process/cleanup blocks further dispatch and inference.",
-    "not_a_guarantee_of_all512_capacity_or_20hour_completion": true
+    "total_state_cap_scope": "New pre-entropy design revision:8192 times proven1317 path-node bound; old four512-world study unchanged",
+    "structural_states_per_world": 1317,
+    "structural_edges_per_world": 1316,
+    "structural_state_bound_source": {
+      "file": "capacity_tree.mjs",
+      "bytes": 3592,
+      "sha256": "0fc3a49ce733873f35cbb069afc918138d9fa567628a3577a8cac3419ff61335"
+    },
+    "worst_states_per_128_world_job": 168576,
+    "partition_is_not_byte_or_completion_qualification": true,
+    "not_a_guarantee_of_all128_capacity_or_20hour_completion": true
   },
   "blockers": [
     "Fourth damped head and complete canonical model are not yet constructed, serialized, reloaded and sealed.",
-    "Four-arm paired source, exact mixture/tail implementation and new16-code assembler are not yet qualified.",
+    "Four-arm paired source, exact mixture/tail implementation and new64-code assembler are not yet qualified.",
     "Four-arm durable layout has no pre-entropy physical-capacity qualification; existing three-arm437 measurement is insufficient.",
     "Complete6324 history and unique controller/entropy identity are not sealed.",
-    "New16-job Kaggle parameterization, whole-file collection authority and current resource admission are not qualified.",
-    "Original first upper Kaggle job has an actual scientific refusal; that independent study's failure is not permission to replace its code or reuse its seeds."
+    "New64-job Kaggle parameterization, whole-file collection authority and current resource admission are not qualified.",
+    "Original first upper Kaggle job has an actual scientific refusal; that independent study's failure is not permission to replace its code or reuse its seeds.",
+    "Tentative128-world partition satisfies the structural state cap only; complete four-arm per-section bytes,480CPU completion feasibility and durable transfer/offload still need pre-entropy qualification."
   ],
   "actual_new_entropy": 0,
   "actual_new_head_constructions": 0,
