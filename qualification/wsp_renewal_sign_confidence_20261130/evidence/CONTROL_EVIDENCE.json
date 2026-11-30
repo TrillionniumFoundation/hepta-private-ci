@@ -1,0 +1,37 @@
+{
+  "schema": "hepta-sign-confidence-controls-v1",
+  "source_commit": "e5a0071454991f8ebb9a0522e11d8b870150bef4",
+  "run_id": 46403671699,
+  "job_id": 141796330452,
+  "conclusion": "SUCCESS",
+  "tests_passed": 6,
+  "unittest_reported_seconds": 0.004,
+  "full_decoded_job_log": {
+    "bytes": 20506,
+    "sha256": "68a3e51ae1aaad4af30190b955048af0fbd2f5b41b494b833e4beef835b1fb0e",
+    "retained": "CONTROL_LOG.base64"
+  },
+  "artifact": {
+    "id": 15370942577,
+    "bytes": 423,
+    "sha256_reported_by_upload_action": "d321b07cabb34842a32ccdb91938350f914a100cae944323a98b6f01b436d86c",
+    "independent_zip_readback": false
+  },
+  "original_sources_authenticated_before_import": true,
+  "actual_models": 0,
+  "actual_worlds": 0,
+  "source_authority": false,
+  "peer_static_review": {
+    "agent": "neuron_audit",
+    "core_sha256": "b4ef3ca152a60db852f86ba8631245aff54009a9d941765ea9cf9dd3d8dcb188",
+    "tests_sha256": "4a48c5a56e6402851597c7da01530da6a17d786c7410cfe60899e0467b6908e2",
+    "finding": "No P0/P1 in core/tests; source identity is an actual-adapter precondition."
+  },
+  "local_reference_materialization_failure": {
+    "phase": "before controls",
+    "reason": "one appended LF caused exact original-source SHA rejection",
+    "remediation": "restore unchanged exact source bytes; no scientific or control call had started"
+  },
+  "metadata_update_new_computation": false,
+  "h_remote_executions": 0
+}
