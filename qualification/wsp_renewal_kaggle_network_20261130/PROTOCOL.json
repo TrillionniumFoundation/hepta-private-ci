@@ -1,0 +1,93 @@
+{
+  "accelerator": "cpu",
+  "actual_execution": false,
+  "control_history": {
+    "bytes": 880,
+    "sha256": "f856b5ab757a038dc26338854dc3b09ff9becb3b4087dacfc21317e6f0a657e8"
+  },
+  "controls": {
+    "exit_code": 0,
+    "logs": {
+      "CONTROL.stderr": {
+        "bytes": 246,
+        "sha256": "8fb96006273cc286ed983f7158ffe4871edf8e3015589afecbdc0270848bce3a"
+      },
+      "CONTROL.stdout": {
+        "bytes": 430,
+        "sha256": "4e525246b0edcce3ff2f1e9c618dcd445cb12b0640bb7b8ee4ab4d6a213507fb"
+      }
+    },
+    "outer_waited_child_cpu_seconds": 0.137678,
+    "scope": "one real manufactured child with DNS exception and real SIGALRM; seven distribution versions, zero package imports/provider/network/model/LP calls",
+    "wall_seconds": 0.16805348701018374
+  },
+  "entropy": 0,
+  "internet_requested": true,
+  "model_calls": 0,
+  "network_observation_not_a_model_or_provider_capacity_claim": true,
+  "observations": {
+    "distribution_metadata_only": [
+      "numpy",
+      "scipy",
+      "torch",
+      "transformers",
+      "tokenizers",
+      "safetensors",
+      "huggingface_hub"
+    ],
+    "execution_manifest": "KAGGLE_MANIFEST.json",
+    "getaddrinfo_runtime_caveat": "DNS C-library may defer Python alarm; external pidfd timeout bounds child lifetime",
+    "manifest_reserved_bytes": 65536,
+    "maximum_files_excluding_manifest": 16,
+    "maximum_requests": 4,
+    "network": "exactly one DNS and one HEAD per two original HTTPS URLs; no redirect, body read, retry, IP/DNS/proxy alteration",
+    "output_total_bytes": 2097152
+  },
+  "old_scientific_code_modified": false,
+  "original_scientific_retry": false,
+  "previous_attempt": {
+    "bytes": 2885,
+    "sha256": "5dd981ca02be3c266b72348216729aaa5ea0a5f704aa7f9e9e65d3fd6edf6631"
+  },
+  "private_inputs": 0,
+  "process_contract": {
+    "child_address_space": 536870912,
+    "child_cpu_hard": 10,
+    "child_cpu_soft": 8,
+    "child_file_size": 1048576,
+    "child_phase_alarm_seconds": 8,
+    "child_whole_wall_cooperative": 40,
+    "only_wait_helper_amendment": "590 seconds to50 seconds; all error/reap/close handling retained",
+    "original_wait_owner_bootstrap_sha256": "5f3ea51d747af0af48cc89b3b5d920c4d4def1c0b4cb481e7929be12ed1ba5d8",
+    "parent_cleanup_seconds": 5,
+    "parent_pidfd_timeout_seconds": 50,
+    "scope": "one authenticated stdlib child; no subprocess/fork in child, no model/numerical imports",
+    "unknown_writer_forbids_complete_archive": true
+  },
+  "provider": "kaggle",
+  "provider_authorization_does_not_prove_network": true,
+  "provider_request_id": "wsp-20261130-upper-public-network-4cbd-v1",
+  "schema": "hepta-public-kaggle-network-probe-protocol-v1",
+  "source_files": {
+    "KAGGLE_ENVIRONMENT_PROBE.py": {
+      "bytes": 13064,
+      "sha256": "5f8e445d17acfdb62f9e71bce903b60be28c30581a0356f31b4897afc39416b2"
+    },
+    "assemble_probe.py": {
+      "bytes": 4995,
+      "sha256": "b9a94f32f4d14cd19a0ae86736e0db58e88992597957c7e5f2e54fa6a9572c91"
+    },
+    "network_probe.py": {
+      "bytes": 6021,
+      "sha256": "b626440942246c9f1d0cf9f87d26f13c9d4fdbcfee93c7171077e12ec86f0aa0"
+    },
+    "test_probe.py": {
+      "bytes": 2761,
+      "sha256": "8102778fc859bd1e1c37213399f4b2a99d6c9c4376fd92766e6b3fba6568a5fa"
+    }
+  },
+  "status": "DRAFT_FOR_ONE_ENVIRONMENT_OBSERVATION",
+  "targetless_private_new_v1": true,
+  "timeout_seconds": 60,
+  "worlds": 0
+}
