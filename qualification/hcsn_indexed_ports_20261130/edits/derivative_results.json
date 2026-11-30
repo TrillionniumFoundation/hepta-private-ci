@@ -1,0 +1,197 @@
+{
+  "torch": "2.13.0+rocm10.0.0",
+  "devices": {
+    "cpu": {
+      "torch.float32": {
+        "corrected": {
+          "1": {
+            "errors": {
+              "value": 7.450580596923828e-9,
+              "jvp": 0,
+              "vjp": 0,
+              "hvp_forward_reverse": 0,
+              "hvp_reverse_reverse": 0
+            },
+            "tie": {
+              "value": 0,
+              "jvp": 1,
+              "vjp": 1,
+              "hvp": 0,
+              "hvp_reverse": 0
+            }
+          },
+          "2": {
+            "errors": {
+              "value": 0,
+              "jvp": 0,
+              "vjp": 0,
+              "hvp_forward_reverse": 0,
+              "hvp_reverse_reverse": 0
+            },
+            "tie": {
+              "value": 0,
+              "jvp": 0,
+              "vjp": 0,
+              "hvp": 2,
+              "hvp_reverse": 2
+            }
+          }
+        },
+        "naive": {
+          "clamp": {
+            "linear_gradient_at_zero": 2,
+            "quadratic_second_at_zero": 4
+          },
+          "relu": {
+            "linear_gradient_at_zero": 0,
+            "quadratic_second_at_zero": 0
+          }
+        }
+      },
+      "torch.float64": {
+        "corrected": {
+          "1": {
+            "errors": {
+              "value": 4.440892098500626e-16,
+              "jvp": 0,
+              "vjp": 0,
+              "hvp_forward_reverse": 0,
+              "hvp_reverse_reverse": 0
+            },
+            "tie": {
+              "value": 0,
+              "jvp": 1,
+              "vjp": 1,
+              "hvp": 0,
+              "hvp_reverse": 0
+            }
+          },
+          "2": {
+            "errors": {
+              "value": 3.469446951953614e-18,
+              "jvp": 0,
+              "vjp": 0,
+              "hvp_forward_reverse": 0,
+              "hvp_reverse_reverse": 0
+            },
+            "tie": {
+              "value": 0,
+              "jvp": 0,
+              "vjp": 0,
+              "hvp": 2,
+              "hvp_reverse": 2
+            }
+          }
+        },
+        "naive": {
+          "clamp": {
+            "linear_gradient_at_zero": 2,
+            "quadratic_second_at_zero": 4
+          },
+          "relu": {
+            "linear_gradient_at_zero": 0,
+            "quadratic_second_at_zero": 0
+          }
+        }
+      }
+    },
+    "cuda": {
+      "torch.float32": {
+        "corrected": {
+          "1": {
+            "errors": {
+              "value": 1.1920928955078125e-7,
+              "jvp": 0,
+              "vjp": 0,
+              "hvp_forward_reverse": 0,
+              "hvp_reverse_reverse": 0
+            },
+            "tie": {
+              "value": 0,
+              "jvp": 1,
+              "vjp": 1,
+              "hvp": 0,
+              "hvp_reverse": 0
+            }
+          },
+          "2": {
+            "errors": {
+              "value": 0,
+              "jvp": 0,
+              "vjp": 0,
+              "hvp_forward_reverse": 0,
+              "hvp_reverse_reverse": 0
+            },
+            "tie": {
+              "value": 0,
+              "jvp": 0,
+              "vjp": 0,
+              "hvp": 2,
+              "hvp_reverse": 2
+            }
+          }
+        },
+        "naive": {
+          "clamp": {
+            "linear_gradient_at_zero": 2,
+            "quadratic_second_at_zero": 4
+          },
+          "relu": {
+            "linear_gradient_at_zero": 0,
+            "quadratic_second_at_zero": 0
+          }
+        }
+      },
+      "torch.float64": {
+        "corrected": {
+          "1": {
+            "errors": {
+              "value": 1.3877787807814457e-17,
+              "jvp": 0,
+              "vjp": 0,
+              "hvp_forward_reverse": 0,
+              "hvp_reverse_reverse": 0
+            },
+            "tie": {
+              "value": 0,
+              "jvp": 1,
+              "vjp": 1,
+              "hvp": 0,
+              "hvp_reverse": 0
+            }
+          },
+          "2": {
+            "errors": {
+              "value": 0,
+              "jvp": 0,
+              "vjp": 0,
+              "hvp_forward_reverse": 0,
+              "hvp_reverse_reverse": 0
+            },
+            "tie": {
+              "value": 0,
+              "jvp": 0,
+              "vjp": 0,
+              "hvp": 2,
+              "hvp_reverse": 2
+            }
+          }
+        },
+        "naive": {
+          "clamp": {
+            "linear_gradient_at_zero": 2,
+            "quadratic_second_at_zero": 4
+          },
+          "relu": {
+            "linear_gradient_at_zero": 0,
+            "quadratic_second_at_zero": 0
+          }
+        }
+      }
+    }
+  },
+  "accelerator": "AMD Radeon 8060S Graphics",
+  "host": "ROG",
+  "original_terminal": "dpty-bb3f4b20c0ecff62c39de05d8db0229875c1fdd37d08a9b7657dc3c8442f70ca",
+  "exit": 0
+}
