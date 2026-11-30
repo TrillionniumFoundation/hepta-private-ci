@@ -1,0 +1,133 @@
+{
+  "source_sha256": {
+    "model.py": "e911506bc8d77028befc7c30d25c1983d94baa192b40f03363e29a27690e2f46",
+    "fit.py": "7f0df4a95189261dd962938d94f6575ca2b34336cd27ff3a245f1749bd52b7b9",
+    "score.py": "b3aba0635e930cd59f7bf53870e5911752a8d5f12866f067ca25b47de8ad2ef0",
+    "inputs.py": "c0d9f0749332c729233a4ec171740bfaeabc0455f050900ed86d262067b1f2e1",
+    "panel.py": "36dc6bd27c572c40be1485e27e6b537335c857f4c21c6175c5920f9bcc1f8a56",
+    "quotes.json": "c7f89ee465ddb2fb87fd1ccb0bacf51d5d85e5f0cd831338c004451826247659"
+  },
+  "torch": "2.6.0+cpu",
+  "physics": {
+    "sampled_drifts": 198,
+    "atoms": 4,
+    "outputs": 5,
+    "max_abs_transport_probability": 9.611638930873134e-07,
+    "max_abs_transport_drift_derivative": 0.0006835122743518891,
+    "mass_sum_max": 1.3215458238846622e-07,
+    "mass_grad_sum_max": 1.6833655536174774e-07,
+    "min_probability": 4.915369805992964e-35,
+    "hit_derivative_at_minus5_minus4_plus4_plus5": [
+      0.0,
+      -1.0618731134464602e-15,
+      -3.3630087273195386e-05,
+      0.0
+    ],
+    "endpoint_walls": [
+      47.6458064821901,
+      87.23722429901721
+    ],
+    "raw_quote_max_abs_by_channel": [
+      1.5890663007667172e-08,
+      1.127258286715005e-10
+    ],
+    "interpolated_quote_max_error": 4.890168270321738e-10,
+    "wall_gain_error": 4.996003610813204e-16,
+    "manual_recurrent_readout_max_error": 4.276357140620135e-08,
+    "manual_recurrent_direction_derivative_error": 7.864426001778779e-07,
+    "exact_recurrent_mass_error": 2.220446049250313e-16,
+    "derivative_of_equity_by_grid": [
+      [
+        44.47008337475628,
+        86.59093276112145,
+        98.54531682436048,
+        103.26660416003875
+      ],
+      [
+        68.83122997853258,
+        139.64317124024026,
+        164.59069834912617,
+        177.57256780105843
+      ]
+    ]
+  },
+  "retrieval": {
+    "max_error_against_exhaustive_tie_permutations": 1.1102230246251565e-16,
+    "largest_caption_vs_image_macro_on_fixture": 0.17857142857142855
+  },
+  "time_masks": {
+    "body": [
+      {
+        "model": "PricedCell",
+        "cut": false,
+        "mask_state_error": 0.0,
+        "compressed_error": 0.0
+      },
+      {
+        "model": "PricedCell",
+        "cut": true,
+        "mask_state_error": 0.0,
+        "compressed_error": 0.0
+      },
+      {
+        "model": "LIF",
+        "cut": null,
+        "mask_state_error": 0.0,
+        "compressed_error": 0.0
+      }
+    ],
+    "tower": {
+      "price": {
+        "right_pad_positional_change": 0.0,
+        "pad_position_gradient": 0.0,
+        "pad_token_gradient": 0.0,
+        "empty_caption_finite": true,
+        "nominal_parameters": 3488,
+        "gradient_connected_parameters": 3488,
+        "declared_trainable_parameters": 3488
+      },
+      "price_off": {
+        "right_pad_positional_change": 0.0,
+        "pad_position_gradient": 0.0,
+        "pad_token_gradient": 0.0,
+        "empty_caption_finite": true,
+        "nominal_parameters": 3488,
+        "gradient_connected_parameters": 3424,
+        "declared_trainable_parameters": 3488
+      },
+      "lif": {
+        "right_pad_positional_change": 0.0,
+        "pad_position_gradient": 0.0,
+        "pad_token_gradient": 0.0,
+        "empty_caption_finite": true,
+        "nominal_parameters": 3360,
+        "gradient_connected_parameters": 3360,
+        "declared_trainable_parameters": 3360
+      },
+      "transformer": {
+        "right_pad_positional_change": 5.960464477539063e-08,
+        "pad_position_gradient": 0.0,
+        "pad_token_gradient": 0.0,
+        "empty_caption_finite": false,
+        "nominal_parameters": 10816,
+        "gradient_connected_parameters": 10816,
+        "declared_trainable_parameters": 10816
+      }
+    }
+  },
+  "old_seal_test": {
+    "rejected_by_actual_code": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "fixtures": [
+      "different identity",
+      "wrong selection",
+      "invalid budgets",
+      "different input"
+    ],
+    "status": "original guard accepted all four malformed fixtures"
+  }
+}

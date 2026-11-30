@@ -1,0 +1,121 @@
+{
+  "source_sha256": {
+    "model.py": "aef8df3055e62f3d679151a8dc0647590d7726eed58b0566e6db25664ba0e657",
+    "fit.py": "0c7fb6ebd8f8adb4b450043393ddd56a4b7d6fb245e262a9b0903fe77a5f07d8",
+    "score.py": "9b0fb1d34a8508ae6eaff3dba37397203758650fdc050e611b41dd4f26e79fd7",
+    "inputs.py": "c0d9f0749332c729233a4ec171740bfaeabc0455f050900ed86d262067b1f2e1",
+    "panel.py": "5579c4bdf943319322fe1339f74e5e23418f986ab2d0606483bcd93a33551eee",
+    "quotes.json": "c7f89ee465ddb2fb87fd1ccb0bacf51d5d85e5f0cd831338c004451826247659"
+  },
+  "torch": "2.6.0+cpu",
+  "physics": {
+    "sampled_drifts": 198,
+    "atoms": 4,
+    "outputs": 5,
+    "max_abs_transport_probability": 9.611638930873134e-07,
+    "max_abs_transport_drift_derivative": 0.0006835122743518891,
+    "mass_sum_max": 1.3215458238846622e-07,
+    "mass_grad_sum_max": 1.6833655536174774e-07,
+    "min_probability": 4.915369805992964e-35,
+    "hit_derivative_at_minus5_minus4_plus4_plus5": [
+      0.0,
+      -1.0618731134464602e-15,
+      -3.3630087273195386e-05,
+      0.0
+    ],
+    "endpoint_walls": [
+      47.6458064821901,
+      87.23722429901721
+    ],
+    "raw_quote_max_abs_by_channel": [
+      1.5890663007667172e-08,
+      1.127258286715005e-10
+    ],
+    "interpolated_quote_max_error": 4.890168270321738e-10,
+    "wall_gain_error": 4.996003610813204e-16,
+    "manual_recurrent_readout_max_error": 4.276357140620135e-08,
+    "manual_recurrent_direction_derivative_error": 7.864426001778779e-07,
+    "exact_recurrent_mass_error": 2.220446049250313e-16,
+    "derivative_of_equity_by_grid": [
+      [
+        44.47008337475628,
+        86.59093276112145,
+        98.54531682436048,
+        103.26660416003875
+      ],
+      [
+        68.83122997853258,
+        139.64317124024026,
+        164.59069834912617,
+        177.57256780105843
+      ]
+    ]
+  },
+  "retrieval": {
+    "max_error_against_exhaustive_tie_permutations": 1.1102230246251565e-16,
+    "largest_caption_vs_image_macro_on_fixture": 0.17857142857142855
+  },
+  "time_masks": {
+    "body": [
+      {
+        "model": "PricedCell",
+        "cut": false,
+        "mask_state_error": 0.0,
+        "compressed_error": 0.0
+      },
+      {
+        "model": "PricedCell",
+        "cut": true,
+        "mask_state_error": 0.0,
+        "compressed_error": 0.0
+      },
+      {
+        "model": "LIF",
+        "cut": null,
+        "mask_state_error": 0.0,
+        "compressed_error": 0.0
+      }
+    ],
+    "tower": {
+      "price": {
+        "right_pad_positional_change": 0.0,
+        "pad_position_gradient": 0.0,
+        "pad_token_gradient": 0.0,
+        "empty_caption_finite": true,
+        "nominal_parameters": 3488,
+        "gradient_connected_parameters": 3488,
+        "declared_trainable_parameters": 3488
+      },
+      "price_off": {
+        "right_pad_positional_change": 0.0,
+        "pad_position_gradient": 0.0,
+        "pad_token_gradient": 0.0,
+        "empty_caption_finite": true,
+        "nominal_parameters": 3488,
+        "gradient_connected_parameters": 3424,
+        "declared_trainable_parameters": 3424
+      },
+      "lif": {
+        "right_pad_positional_change": 0.0,
+        "pad_position_gradient": 0.0,
+        "pad_token_gradient": 0.0,
+        "empty_caption_finite": true,
+        "nominal_parameters": 3360,
+        "gradient_connected_parameters": 3360,
+        "declared_trainable_parameters": 3360
+      },
+      "transformer": {
+        "right_pad_positional_change": 5.960464477539063e-08,
+        "pad_position_gradient": 0.0,
+        "pad_token_gradient": 0.0,
+        "empty_caption_finite": true,
+        "nominal_parameters": 10816,
+        "gradient_connected_parameters": 10816,
+        "declared_trainable_parameters": 10816
+      }
+    }
+  },
+  "old_seal_test": {
+    "status": "original guard replaced; inspect or use new strict guard test"
+  }
+}
