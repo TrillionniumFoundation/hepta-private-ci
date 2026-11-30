@@ -1,0 +1,389 @@
+{
+  "actual_device": "Tesla T4",
+  "capability": [
+    7,
+    5
+  ],
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "scope": "train and development only, no held input",
+  "hashes": {
+    "images": "c0f4c0b730ecb18808a3c9d89845d71ef63fc3bea6bcef8c2212a120d0d3cfc7",
+    "captions": "321b25374c9e96ab81d7c743d43177258ae29b1a0d6373ce222c3f0c8120ec01",
+    "owners": "c67c24705f92c24af9585a1007a281642fc5ac09306f8de8ab49a21a861c1cdc"
+  },
+  "rows": {
+    "price": {
+      "seed": 17,
+      "steps": 256,
+      "batch": 32,
+      "points": [
+        {
+          "step": 64,
+          "optimizer_seconds": 12.080803416000151,
+          "mean_loss": 3.5618973933160305,
+          "dev": {
+            "image_to_text": [
+              0.0078125,
+              0.03125,
+              0.07421875
+            ],
+            "text_to_image": [
+              0.00625,
+              0.040625,
+              0.07031250000000001
+            ],
+            "text_to_image_caption_weighted": [
+              0.00625,
+              0.040625,
+              0.0703125
+            ],
+            "mean": [
+              0.00703125,
+              0.0359375,
+              0.072265625
+            ]
+          }
+        },
+        {
+          "step": 128,
+          "optimizer_seconds": 23.524282495000364,
+          "mean_loss": 3.4219313226640224,
+          "dev": {
+            "image_to_text": [
+              0.01953125,
+              0.04296875,
+              0.0703125
+            ],
+            "text_to_image": [
+              0.015625,
+              0.05078125,
+              0.08828125
+            ],
+            "text_to_image_caption_weighted": [
+              0.015625,
+              0.05078125,
+              0.08828125
+            ],
+            "mean": [
+              0.017578125,
+              0.046875,
+              0.079296875
+            ]
+          }
+        },
+        {
+          "step": 256,
+          "optimizer_seconds": 46.62806644100033,
+          "mean_loss": 3.3693643901497126,
+          "dev": {
+            "image_to_text": [
+              0.015625,
+              0.0546875,
+              0.0859375
+            ],
+            "text_to_image": [
+              0.00859375,
+              0.04609375,
+              0.09140625
+            ],
+            "text_to_image_caption_weighted": [
+              0.00859375,
+              0.04609375,
+              0.09140625
+            ],
+            "mean": [
+              0.012109375,
+              0.050390625,
+              0.088671875
+            ]
+          }
+        }
+      ],
+      "selected": 256,
+      "optimizer_seconds": 46.62806644100033,
+      "model_init_fit_dev_seconds": 54.90527080099997,
+      "cuda_adam_moment_tensors": 38,
+      "peak_cuda_bytes": 59080704
+    },
+    "lif": {
+      "seed": 17,
+      "steps": 256,
+      "batch": 32,
+      "points": [
+        {
+          "step": 64,
+          "optimizer_seconds": 2.7676543850006965,
+          "mean_loss": 3.612782519310713,
+          "dev": {
+            "image_to_text": [
+              0.0078125,
+              0.03125,
+              0.0546875
+            ],
+            "text_to_image": [
+              0.00625,
+              0.032031250000000004,
+              0.0578125
+            ],
+            "text_to_image_caption_weighted": [
+              0.00625,
+              0.03203125,
+              0.0578125
+            ],
+            "mean": [
+              0.00703125,
+              0.031640625000000006,
+              0.05625
+            ]
+          }
+        },
+        {
+          "step": 128,
+          "optimizer_seconds": 5.7577750730008574,
+          "mean_loss": 3.43330405279994,
+          "dev": {
+            "image_to_text": [
+              0.01171875,
+              0.03125,
+              0.05078125
+            ],
+            "text_to_image": [
+              0.01015625,
+              0.0421875,
+              0.06796875000000001
+            ],
+            "text_to_image_caption_weighted": [
+              0.01015625,
+              0.0421875,
+              0.06796875
+            ],
+            "mean": [
+              0.0109375,
+              0.03671875,
+              0.059375000000000004
+            ]
+          }
+        },
+        {
+          "step": 256,
+          "optimizer_seconds": 12.21734784900059,
+          "mean_loss": 3.3893156852573156,
+          "dev": {
+            "image_to_text": [
+              0.0078125,
+              0.05078125,
+              0.08984375
+            ],
+            "text_to_image": [
+              0.010937500000000001,
+              0.0421875,
+              0.09296875
+            ],
+            "text_to_image_caption_weighted": [
+              0.0109375,
+              0.0421875,
+              0.09296875
+            ],
+            "mean": [
+              0.009375000000000001,
+              0.046484375,
+              0.09140625
+            ]
+          }
+        }
+      ],
+      "selected": 256,
+      "optimizer_seconds": 12.21734784900059,
+      "model_init_fit_dev_seconds": 13.120966739999972,
+      "cuda_adam_moment_tensors": 38,
+      "peak_cuda_bytes": 23150592
+    },
+    "transformer": {
+      "seed": 17,
+      "steps": 256,
+      "batch": 32,
+      "points": [
+        {
+          "step": 64,
+          "optimizer_seconds": 1.0237636780001367,
+          "mean_loss": 3.491989504545927,
+          "dev": {
+            "image_to_text": [
+              0.00390625,
+              0.0234375,
+              0.03515625
+            ],
+            "text_to_image": [
+              0.009375000000000001,
+              0.04296875,
+              0.06953124999999999
+            ],
+            "text_to_image_caption_weighted": [
+              0.009375,
+              0.04296875,
+              0.06953125
+            ],
+            "mean": [
+              0.006640625000000001,
+              0.033203125,
+              0.052343749999999994
+            ]
+          }
+        },
+        {
+          "step": 128,
+          "optimizer_seconds": 1.6687602240003798,
+          "mean_loss": 3.4003394320607185,
+          "dev": {
+            "image_to_text": [
+              0.0078125,
+              0.0390625,
+              0.05859375
+            ],
+            "text_to_image": [
+              0.00625,
+              0.055468750000000004,
+              0.0859375
+            ],
+            "text_to_image_caption_weighted": [
+              0.00625,
+              0.05546875,
+              0.0859375
+            ],
+            "mean": [
+              0.00703125,
+              0.047265625000000006,
+              0.072265625
+            ]
+          }
+        },
+        {
+          "step": 256,
+          "optimizer_seconds": 2.8549438839997947,
+          "mean_loss": 3.311493720859289,
+          "dev": {
+            "image_to_text": [
+              0.01953125,
+              0.05859375,
+              0.1015625
+            ],
+            "text_to_image": [
+              0.0125,
+              0.0609375,
+              0.10078125000000002
+            ],
+            "text_to_image_caption_weighted": [
+              0.0125,
+              0.0609375,
+              0.10078125
+            ],
+            "mean": [
+              0.016015625,
+              0.059765625,
+              0.10117187500000001
+            ]
+          }
+        }
+      ],
+      "selected": 256,
+      "optimizer_seconds": 2.8549438839997947,
+      "model_init_fit_dev_seconds": 3.2225654320000103,
+      "cuda_adam_moment_tensors": 74,
+      "peak_cuda_bytes": 26560000
+    },
+    "price_off": {
+      "seed": 17,
+      "steps": 256,
+      "batch": 32,
+      "points": [
+        {
+          "step": 64,
+          "optimizer_seconds": 9.641551705000666,
+          "mean_loss": 3.565949033945799,
+          "dev": {
+            "image_to_text": [
+              0.0078125,
+              0.03125,
+              0.0703125
+            ],
+            "text_to_image": [
+              0.0078125,
+              0.040625,
+              0.07187500000000001
+            ],
+            "text_to_image_caption_weighted": [
+              0.0078125,
+              0.040625,
+              0.071875
+            ],
+            "mean": [
+              0.0078125,
+              0.0359375,
+              0.07109375000000001
+            ]
+          }
+        },
+        {
+          "step": 128,
+          "optimizer_seconds": 19.012238072001082,
+          "mean_loss": 3.422258835285902,
+          "dev": {
+            "image_to_text": [
+              0.01953125,
+              0.0390625,
+              0.0703125
+            ],
+            "text_to_image": [
+              0.015625000000000003,
+              0.05,
+              0.08828125
+            ],
+            "text_to_image_caption_weighted": [
+              0.015625,
+              0.05,
+              0.08828125
+            ],
+            "mean": [
+              0.017578125,
+              0.04453125,
+              0.079296875
+            ]
+          }
+        },
+        {
+          "step": 256,
+          "optimizer_seconds": 37.0502931660003,
+          "mean_loss": 3.370474776253104,
+          "dev": {
+            "image_to_text": [
+              0.015625,
+              0.0625,
+              0.0859375
+            ],
+            "text_to_image": [
+              0.0078125,
+              0.0484375,
+              0.09140625000000001
+            ],
+            "text_to_image_caption_weighted": [
+              0.0078125,
+              0.0484375,
+              0.09140625
+            ],
+            "mean": [
+              0.01171875,
+              0.05546875,
+              0.08867187500000001
+            ]
+          }
+        }
+      ],
+      "selected": 256,
+      "optimizer_seconds": 37.0502931660003,
+      "model_init_fit_dev_seconds": 39.488210855000034,
+      "cuda_adam_moment_tensors": 34,
+      "peak_cuda_bytes": 57971200
+    }
+  }
+}
