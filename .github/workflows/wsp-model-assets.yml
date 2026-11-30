@@ -52,7 +52,7 @@ jobs:
           assert len(raw)==item["bytes"] and hashlib.sha256(raw).hexdigest()==item["sha256"]
           Path(os.environ["WSP_PUBLIC_CLASS_EXCERPT"]).write_bytes(raw)
           PY
-      - name: Execute four state and exact-definition controls without private models
+      - name: Execute five exact-wrapper state and definition controls without private models
         run: |
           set -euo pipefail
           python3 -B -m unittest -v test_model_assets.py 2>&1 | tee CONTROL.log

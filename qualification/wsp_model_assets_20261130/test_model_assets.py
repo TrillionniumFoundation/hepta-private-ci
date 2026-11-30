@@ -47,10 +47,10 @@ class Controls(unittest.TestCase):
         for arm in ("full", "noprice"):
             ns, state = fixture(arm)
             stream = io.BytesIO()
-            torch.save(state, stream)
+            torch.save(dict(binding=A.BINDING, selected_step=A.SELECTED_STEPS[arm], model=state), stream)
             raw = stream.getvalue()
             work = {}
-            loaded, pins = A.load_state(raw, model_source.pin(raw), torch, work, lambda: None)
+            loaded, pins = A.load_state(raw, model_source.pin(raw), arm, torch, work, lambda: None)
             self.assertEqual(len(pins), 30)
             self.assertEqual(sum(x["bytes"] for x in pins.values())//4, 1047612)
             rng = torch.get_rng_state().clone()
@@ -61,6 +61,20 @@ class Controls(unittest.TestCase):
             self.assertEqual(work["constructor_buffer_word_checks"], 12)
             self.assertEqual(work["strict_state_loads_completed"], 1)
             self.assertEqual(work["checkpoint_loads_completed"], 1)
+
+    def test_original_wrapper_refuses_bare_state_binding_step_and_extra_keys(self):
+        _ns, state = fixture()
+        good = dict(binding=A.BINDING, selected_step=2638, model=state)
+        variants = [state, dict(good, binding=A.BINDING[:-1]+"0"),
+                    dict(good, selected_step=2639), dict(good, selected_step=True),
+                    dict(good, optimizer=None)]
+        for saved in variants:
+            stream = io.BytesIO(); torch.save(saved, stream); raw = stream.getvalue()
+            work = {}
+            with self.assertRaisesRegex(ValueError, "checkpoint wrapper"):
+                A.load_state(raw, model_source.pin(raw), "full", torch, work, lambda: None)
+            self.assertEqual(work["checkpoint_loads_completed"], 1)
+            self.assertNotIn("state_tensors_checked", work)
 
     def test_changed_immutable_buffer_or_missing_tensor_is_refused(self):
         ns, state = fixture()

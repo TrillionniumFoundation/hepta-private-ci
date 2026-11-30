@@ -2,8 +2,8 @@
   "schema": "hepta-current-scalenet-assets-v1",
   "status": "DRAFT_NO_PRIVATE_ASSET_EXECUTION",
   "source_files": {
-    "model_assets.py": "48611201b7ae54dcb0c2fa297c37746ef04b3f571bdd3272d80693a9835d383c",
-    "test_model_assets.py": "d4bc4c60dd3e73a18555de843d7b71b7ed4c91ed1537ca158fb6306c1336e6c1",
+    "model_assets.py": "248b1497300843e467fb2fd3b675849fdaccb7514a639d8ff6df840b50b03ede",
+    "test_model_assets.py": "2ebd3ac00be35c62ce8adb839386fb03e5c317f118a9f27781c35ab0e321fa65",
     "STRICT_FUNCTION_EXCERPT.py": "2921ccda22644e4ee551de76b450d471aed5e1c253ead6ea559df6dceb20f39f"
   },
   "original_source": {
@@ -33,13 +33,13 @@
     "sha256": "ea507144a8a10db71fe2692d9845c966a297f8ff6cff0801dc450a226f0faec6"
   },
   "controls": {
-    "expected": 4,
+    "expected": 5,
     "actual": 0,
     "torch": "2.6.0+cpu",
     "numpy": "2.3.5",
     "original_source_or_checkpoint_used": false,
     "original_financial_solver_executed": false,
-    "scope": "Three manufactured state controls plus one exact original strict-function definition-only control; no financial-function call or actual private data/model."
+    "scope": "Original exact three-key wrapper with manufactured30-tensor model; wrapper mutations, constructor buffers/RNG, original strict AST definition, original-input fail-closed and owned bank directory. No private checkpoint load or financial solver call."
   },
   "private_inputs_transported": false,
   "actual_gpu_profile": null,
@@ -68,5 +68,34 @@
     "static_preflight_defect": "The original STRICT constant had a 65-hex typo and incorrectly compared the full text including final LF to an AST source segment excluding that LF. The three manufactured state controls did not exercise this private-source path.",
     "original_private_executions": 0,
     "financial_solver_calls": 0
+  },
+  "original_checkpoint_wrapper": {
+    "keys": [
+      "binding",
+      "model",
+      "selected_step"
+    ],
+    "binding": "7e0fba7ae409cdf42092755c0b31e9b81ed8243eb3fc8d34afea51644e27d60e-46e822214f4e8b8cdf10f82d434e349b120d8ecebb4dbc159e0c440bb5bcc442-434c0cab40491d6049b44ee74d3b7ab57b07bd2676d2a6e365a7f2caf96ae3bb",
+    "selected_steps": {
+      "full": 2638,
+      "noprice": 2666
+    },
+    "source": "Original frozen 8533-byte TRAIN_SOURCE.py save/load code and retained original 13064-byte pair inspection.",
+    "training_source_sha256": "46e822214f4e8b8cdf10f82d434e349b120d8ecebb4dbc159e0c440bb5bcc442",
+    "training_protocol_sha256": "7e0fba7ae409cdf42092755c0b31e9b81ed8243eb3fc8d34afea51644e27d60e",
+    "prior_raw_state_assumption_wrong": true,
+    "root_shape_corrected_without_relaxing_model_tensor_or_whole_file_pins": true
+  },
+  "preserved_second_source": {
+    "commit": "5755e8669865c7dd3715482c4d0d26d9efd2f64d",
+    "actual_controls": 4,
+    "run_id": 46384788481,
+    "job_id": 141732284687,
+    "log": {
+      "bytes": 32409,
+      "sha256": "7d118301b66733d14e9fc0338ffadeb15656fd5d614aedc7cd15027d3eb0c209"
+    },
+    "private_asset_executions": 0,
+    "limitation": "Four manufactured controls did not exercise the actual selected.pt outer wrapper. The independent original metadata reader found the naked-state assumption before this loader was run on a private checkpoint."
   }
 }

@@ -25,6 +25,8 @@ CHECKPOINTS = {
     "full": dict(bytes=4200045, sha256="79afa01977a492080f97022849071cdb5af9e29abea5445a7a51301a3de1fdd3"),
     "noprice": dict(bytes=4200045, sha256="b454fc2115e0be1b5df7e2ac0d7a2ad2e638a178fcad989e7b7601261e267a19"),
 }
+BINDING = "7e0fba7ae409cdf42092755c0b31e9b81ed8243eb3fc8d34afea51644e27d60e-46e822214f4e8b8cdf10f82d434e349b120d8ecebb4dbc159e0c440bb5bcc442-434c0cab40491d6049b44ee74d3b7ab57b07bd2676d2a6e365a7f2caf96ae3bb"
+SELECTED_STEPS = {"full": 2638, "noprice": 2666}
 WIDTH = 346
 
 
@@ -79,11 +81,18 @@ def validate_state(state, torch, work, budget):
     return records
 
 
-def load_state(raw, expected, torch, work, budget):
+def load_state(raw, expected, arm, torch, work, budget):
     model_source.verify(raw, expected, 8 << 20)
     charge(work, budget, "checkpoint_loads_attempted")
-    state = torch.load(io.BytesIO(raw), map_location="cpu", weights_only=True)
+    saved = torch.load(io.BytesIO(raw), map_location="cpu", weights_only=True)
     charge(work, budget, "checkpoint_loads_completed")
+    if (arm not in SELECTED_STEPS or not isinstance(saved, dict)
+            or set(saved) != {"binding", "selected_step", "model"}
+            or saved["binding"] != BINDING or type(saved["selected_step"]) is not int
+            or saved["selected_step"] != SELECTED_STEPS[arm]):
+        raise ValueError("exact original three-key checkpoint wrapper/binding/selected step")
+    state = saved["model"]
+    charge(work, budget, "original_checkpoint_wrappers_verified")
     records = validate_state(state, torch, work, budget)
     return state, records
 
@@ -237,7 +246,7 @@ def prepare(source_path, checkpoint_path, arm, device, bank_directory, work, bud
     checkpoint_raw = model_source.read_original(checkpoint_path, CHECKPOINTS[arm], 8 << 20)
     charge(work, budget, "source_input_bytes_read", len(source_raw))
     charge(work, budget, "checkpoint_input_bytes_read", len(checkpoint_raw))
-    state, state_pins = load_state(checkpoint_raw, CHECKPOINTS[arm], torch, work, budget)
+    state, state_pins = load_state(checkpoint_raw, CHECKPOINTS[arm], arm, torch, work, budget)
     namespace, definitions = original_namespace(source_raw, device, torch, work, budget)
     bank_receipt = regenerate_bank(source_raw, namespace, bank_directory, work, budget)
     data_receipt = decode_data(source_raw, namespace, work, budget)
@@ -248,6 +257,8 @@ def prepare(source_path, checkpoint_path, arm, device, bank_directory, work, bud
     charge(work, budget, "original_input_rechecks", 2)
     return dict(model=model, original_state=state, namespace=namespace,
         receipt=dict(arm=arm, original_source=SOURCE, original_checkpoint=CHECKPOINTS[arm],
+            original_checkpoint_wrapper=dict(binding=BINDING, selected_step=SELECTED_STEPS[arm],
+                state_key="model", root_keys=["binding", "model", "selected_step"]),
             original_state_tensor_pins=state_pins, definitions=definitions,
             bank=bank_receipt, data=data_receipt, all_original_state_words_equal=True,
             source_inputs_unchanged=True, original_main_executed=False,
