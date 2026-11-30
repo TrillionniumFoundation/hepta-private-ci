@@ -14,4 +14,4 @@
 
 [复算方法](METHODS.zh.md) · [逐种子输出](fusion_results.json) · [早先冻结的两分支评分源](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46327460874)
 
-本地独立执行 Python/NumPy 后得到 `fusion_results.json` 的 SHA-256 为 `882ee304238a0bad0e7bfda41f98a50c268740dded2c47238a0ad5a6d7ee2cd9`。同一源码已在 GitHub 排队执行独立复核。
+本地独立执行 Python/NumPy 后得到 `fusion_results.json` 的 SHA-256 为 `882ee304238a0bad0e7bfda41f98a50c268740dded2c47238a0ad5a6d7ee2cd9`。[GitHub 独立运行](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46351184753)成功结束。重新下载产物 15346254362，压缩包 SHA-256 为 `589c9bb9e85994d1cc7e460b9f0028b3bf696357035bbb5851a892a70112f2f4`，内含 JSON 与第一次执行逐字节相同。
