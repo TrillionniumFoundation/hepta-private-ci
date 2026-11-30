@@ -87,6 +87,7 @@ pub use cell_head_ridge::fit_cell_head_ridge;
 pub use cell_head_update::CellHeadRetentionSampleV1;
 pub use cell_head_update::CellHeadUpdateDatasetV1;
 pub use cell_head_update::CellHeadUpdateLearnerV1;
+pub use cell_head_update::CellHeadUpdateObjectiveV1;
 pub use cell_head_update::CellHeadUpdatePlanV1;
 pub use cell_inference::CellInferenceReadbackPortV1;
 pub use cell_inference::infer_cell;
