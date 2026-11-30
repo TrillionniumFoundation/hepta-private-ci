@@ -1,0 +1,38 @@
+{
+ "schema": "hepta-fresh-cloud-numeric-contract-v1",
+ "status": "PUBLIC_READER_CONTROLS_ONLY",
+ "base_commit": "584cd14d973949b6d052c36c7e41685190dc6a89",
+ "source_sha256": {
+  "mxcsr_reader.c": "c0a5157a42d749f8635da6ea48221f843fefdff83e577f821045cd016c2fd502",
+  "cloud_numeric.py": "c336283a47c88d04a1ae2cea42e1069277b2edda5488331390f4f8f98016a3f1",
+  "test_cloud_numeric.py": "b742b8efabc979c031a0c84ce53cdc1ef38a73480dd71962f1417f702010bcb1"
+ },
+ "architecture": "Linux x86-64",
+ "compiler": "Resolve cc once; hash and execute that resolved binary. Fixed -std=c11 -shared -fPIC -O2. No alternate compiler on failure.",
+ "compiler_limits": {
+  "cpu_seconds": 10,
+  "wall_seconds": 30,
+  "file_bytes": 65536,
+  "same_provider_process_group": true
+ },
+ "numeric": {
+  "numpy": "2.3.5",
+  "threads": 1,
+  "bytecode": false,
+  "required_zero_mxcsr_mask": "0xe040",
+  "read_only_instruction": "stmxcsr",
+  "mode_mutation": false
+ },
+ "provenance": "New public reader and observed per-cloud binary/NumPy/dispatch; never reuses the old15024B reader identity or original-host capsule. No cross-host bit parity claim.",
+ "cost": "One compilation attempt per actual cloud job, logs plus source/compiler/binary pins and cumulative self+waited-child CPU prefix/wall recorded. All setup belongs to the scientific job budget. Unknown or failed compiler outcome cannot proceed to models. Provider final cleanup/complete accounting remains separate.",
+ "controls": [
+  "actual new public C build and repeated read-only mode observation",
+  "source mismatch before compiler",
+  "actual compile error with retained logs/usage and no retry",
+  "all prohibited mode bits and wrong numerical environment refuse without FPU mutation"
+ ],
+ "actual_private_checkpoint_reads": 0,
+ "scientific_entropy_draws": 0,
+ "actual_fresh_worlds": 0,
+ "authority": "This module does not authenticate a study, payload, source closure, numeric provider, owner or cleanup."
+}
