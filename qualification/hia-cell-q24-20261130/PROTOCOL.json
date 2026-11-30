@@ -1,0 +1,249 @@
+{
+  "schema": "hepta.research.cell-head-hia-protocol.v1",
+  "created_utc": "2026-11-30T22:56:02.109Z",
+  "source_repository": "TrillionniumFoundation/hepta-private-ci",
+  "native_semantics_commit": "b738c187016371a60165fdf82ca2a57112f5082a",
+  "native_semantics_paths": [
+    "codex-rs/hepta-neuron/src/cell_head.rs",
+    "codex-rs/hepta-neuron/src/shared_encoder.rs"
+  ],
+  "native_semantics_blob_shas": [
+    "43e2259fd71a000c953cad69b85f024e506de1e3",
+    "195d93e81308b33662dc4dcba0516aa1d5071f3e"
+  ],
+  "chain_candidate_commit": "9f76ac1aa29e9e9cb98a08108c64ec020203782e",
+  "chain_lock_blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+  "compiler_repository": "TrillionniumFoundation/Hepta",
+  "compiler_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "backend": "explicit Python-hosted direct HIA machine emitter plus GNU ld; not native selfhost compiler",
+  "execution": "pinned hepta.hia_agent_runner disposable native child; no default slot or adoption",
+  "qualified_width": 3,
+  "qualified_action_widths": [
+    1,
+    2
+  ],
+  "inputs": "explicit deterministic fixture; no trained checkpoint, no public digits, no final-test scoring",
+  "reference": "arbitrary-precision transcription of pinned Rust CellHeadV1 Q24 arithmetic; original Rust crate is not executed by this protocol",
+  "fixtures": {
+    "primary": {
+      "cell_id": "hia-q24-fixture-d965",
+      "generation": 7,
+      "encoder_source": "hepta.hia.q24.fixture.encoder.v1",
+      "action_width": 2,
+      "weights_q24": [
+        16777217,
+        -8388608,
+        4194304,
+        -4194304,
+        16777219,
+        -8388608,
+        2097152,
+        -2097152,
+        1048576,
+        1048576,
+        0,
+        0
+      ],
+      "bias_q24": [
+        2097152,
+        -1048576,
+        0,
+        4194304
+      ],
+      "abstain_threshold_q24": 8388608
+    },
+    "cancellation": {
+      "cell_id": "hia-q24-cancellation-d965",
+      "generation": 7,
+      "encoder_source": "hepta.hia.q24.fixture.encoder.v1",
+      "action_width": 1,
+      "weights_q24": [
+        134217728,
+        134217728,
+        134217728,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "bias_q24": [
+        0,
+        0,
+        4194304
+      ],
+      "abstain_threshold_q24": 8388608
+    }
+  },
+  "valid_vectors": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      16777216,
+      0,
+      0
+    ],
+    [
+      0,
+      16777216,
+      0
+    ],
+    [
+      0,
+      0,
+      16777216
+    ],
+    [
+      -16777216,
+      0,
+      0
+    ],
+    [
+      0,
+      -16777216,
+      0
+    ],
+    [
+      0,
+      0,
+      -16777216
+    ],
+    [
+      16777216,
+      -16777216,
+      16777216
+    ],
+    [
+      -16777216,
+      16777216,
+      -16777216
+    ],
+    [
+      1,
+      -1,
+      1
+    ],
+    [
+      -1,
+      1,
+      -1
+    ],
+    [
+      3,
+      -5,
+      7
+    ]
+  ],
+  "negative_native_cases": [
+    {
+      "name": "feature_above_bound",
+      "row": 0,
+      "arguments": [
+        134217729,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "feature_below_bound",
+      "row": 0,
+      "arguments": [
+        -134217729,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "i64_max_input_guard",
+      "row": 0,
+      "arguments": [
+        "9223372036854775807",
+        0,
+        0
+      ],
+      "arguments_encoding": "first value is exact decimal i64"
+    },
+    {
+      "name": "i64_min_input_guard",
+      "row": 0,
+      "arguments": [
+        "-9223372036854775808",
+        0,
+        0
+      ],
+      "arguments_encoding": "first value is exact decimal i64"
+    },
+    {
+      "name": "positive_output_range",
+      "row": 0,
+      "arguments": [
+        134217728,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "negative_output_range",
+      "row": 0,
+      "arguments": [
+        -134217728,
+        16777216,
+        0
+      ]
+    },
+    {
+      "name": "negative_uncertainty",
+      "row": 3,
+      "arguments": [
+        -83886080,
+        0,
+        0
+      ]
+    }
+  ],
+  "cancellation_vector": [
+    134217728,
+    -134217728,
+    0
+  ],
+  "compiler_controls": [
+    "changed weight with stale head digest",
+    "out-of-range weight with recomputed digest",
+    "unsupported width 4",
+    "permuted feature layout"
+  ],
+  "binding_controls": [
+    "encoder substitution",
+    "generation substitution",
+    "cell membership substitution",
+    "layout digest substitution",
+    "feature digest substitution",
+    "same digest with changed feature",
+    "program instruction substitution"
+  ],
+  "acceptance": "all 51 declared scalar outputs exact, all seven native negative cases trap with terminal process confirmation, all four compiler and seven binding controls refuse; retain every failure without relaxation",
+  "warmup": 0,
+  "repetitions": 1,
+  "native_case_timeout_ms": 5000,
+  "native_memory_bytes": 268435456,
+  "expected_training_or_speedup_claim": false,
+  "live_installed_runtime": {
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+    "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642",
+    "state": "manifest/core/backend/proof read; next four read-only discovery calls plus one retry timed out; no candidate/compile/evaluate/adopt executed"
+  },
+  "scope_limits": [
+    "finite research fixture only",
+    "signed i64 functions outside published unsigned single-scalar independent refinement proof profile",
+    "3-parameter scalar row ABI only",
+    "row success is not full Cell/Circuit adoption",
+    "no i128-wide 4096-dimensional runtime port",
+    "no f64 ridge solver or BP replacement",
+    "unknown authoring/model/discovery costs remain incomplete"
+  ]
+}
