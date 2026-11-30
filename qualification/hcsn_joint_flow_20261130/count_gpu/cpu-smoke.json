@@ -1,0 +1,62 @@
+{
+  "cpu_smoke": true,
+  "cuda_toolkit": "None",
+  "device": "cpu",
+  "device_name": "cpu",
+  "matmul_max_abs_cpu64": 2.1598434010172696e-06,
+  "measurements": [
+    {
+      "arms": {
+        "exact": {
+          "grad_l2": [
+            0.002960065845400095,
+            0.012991433031857014,
+            0.006330585572868586
+          ],
+          "median_ms": 0.984408,
+          "ordinal_brier": 0.13303916156291962,
+          "times_ms": [
+            0.999723,
+            0.969093
+          ]
+        },
+        "normal": {
+          "grad_l2": [
+            0.0031438330188393593,
+            0.004991879686713219,
+            0.0038657975383102894
+          ],
+          "median_ms": 0.876997,
+          "ordinal_brier": 0.12964023649692535,
+          "times_ms": [
+            0.78299,
+            0.971004
+          ]
+        }
+      },
+      "cpu64_gradient_max_abs": 1.5108975130045943e-09,
+      "cpu64_output_max_abs": 1.0962323493401982e-07,
+      "exact_minus_normal_grad_relative_l2": [
+        0.7021560072898865,
+        0.8411480784416199,
+        0.41843491792678833
+      ],
+      "exact_minus_normal_mean_abs": 0.03256562352180481,
+      "shape_T_B_W_M_K": [
+        3,
+        3,
+        4,
+        4,
+        3
+      ]
+    }
+  ],
+  "schema": "hcsn.count.sequence-cost.v1",
+  "timed_pairs": 2,
+  "torch": "2.6.0+cpu",
+  "unit": {
+    "abs_reference_error": 1.1102230246251565e-16,
+    "gradient_max_abs_fd": 1.1689116341528916e-10
+  },
+  "warmups": 1
+}
