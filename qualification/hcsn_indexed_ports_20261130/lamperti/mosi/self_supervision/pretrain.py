@@ -149,11 +149,13 @@ def test(args):
             pred[k]=score;result[k]=enc.metrics(y,score)
             if trained:pred['masked_errors']=per_utterance(net,x,idx)
     ids=np.flatnonzero(d['partition']==0);prior,means,norm=baseline(d,ids)
-    trivial=[]
-    for k in idx:
-        n=d['length'][k];t=d['text'][k,:n]
-        trivial.append([-np.log(prior[t]).sum(),*[(np.square(d[name][k,:n]-mu).mean(-1)).sum() for name,mu in zip(['audio','face'],means)],n])
-    pred['constant_errors']=np.array(trivial);result['masked']=basic_eval(pred['masked_errors'],norm);result['constant']=basic_eval(pred['constant_errors'],norm)
+    length=x[-1][idx].numpy();mask=np.arange(64)[None,:]<length[:,None]
+    sums=[(-np.log(prior[x[0][idx].numpy()])*mask).sum(1)]
+    for values,mu in zip(x[1:3],means):
+        frame_mse=np.square(values[idx].numpy()-mu).mean(-1)
+        sums.append((frame_mse*mask).sum(1))
+    pred['constant_errors']=np.column_stack([*sums,length])
+    result['masked']=basic_eval(pred['masked_errors'],norm);result['constant']=basic_eval(pred['constant_errors'],norm)
     np.savez_compressed(args.out/f'{args.kind}-{args.seed}.held.npz',**pred)
     (args.out/f'{args.kind}-{args.seed}.test.json').write_text(json.dumps(result,indent=2)+'\n')
 
