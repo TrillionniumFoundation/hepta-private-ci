@@ -1,5 +1,6 @@
 """Wider real-trunk language training with strict byte, wall, and validation endpoints."""
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -51,6 +52,31 @@ def score(model,rows):
         v=F.cross_entropy(z.flatten(0,1),y.reshape(-1),reduction="none").reshape(-1,T)
         loss.append(v);correct.append(z.argmax(-1)==y)
     return metrics(torch.cat(loss),torch.cat(correct))
+
+
+@torch.no_grad()
+def cached_score(model,rows,cache):
+    """Checkpoint independent 1,024-window evaluation groups without changing row-order reductions."""
+    cache.mkdir(parents=True,exist_ok=True)
+    losses=[];hits=[]
+    for group,blocks in enumerate(rows.split(1024)):
+        output=cache/f"{group:04}.npz"
+        if output.is_file():
+            with np.load(output,allow_pickle=False) as saved:
+                loss=torch.from_numpy(saved["nll"]);hit=torch.from_numpy(saved["correct"])
+            assert loss.shape==hit.shape==(len(blocks),T) and hit.dtype==torch.bool
+        else:
+            part_loss=[];part_hit=[]
+            for row in blocks.split(32):
+                x=row.long();z=model(x[:,:-1]);y=x[:,1:]
+                nll=F.cross_entropy(z.flatten(0,1),y.reshape(-1),reduction="none").reshape(-1,T)
+                part_loss.append(nll);part_hit.append(z.argmax(-1)==y)
+            loss=torch.cat(part_loss);hit=torch.cat(part_hit)
+            temp=output.with_suffix(".writing")
+            with temp.open("wb") as out:np.savez(out,nll=loss.numpy(),correct=hit.numpy())
+            temp.replace(output)
+        losses.append(loss);hits.append(hit)
+    return metrics(torch.cat(losses),torch.cat(hits))
 
 
 @torch.no_grad()
@@ -223,15 +249,23 @@ def run(directory,table,arm,seed,out):
             snapshot("wall",j,elapsed);wall_pending=False
         if j%256==0:save_resume(j,elapsed)
     full_time=elapsed_now()
-    model.eval();vp,tp=panel(val),panel(test)
+    model.eval();model.zero_grad(set_to_none=True);del optimizer
+    vp,tp=panel(val),panel(test)
     for tag,rec in marks.items():
         if "file" not in rec:continue
-        saved=torch.load(rec.pop("file"),map_location="cpu",weights_only=True)
-        model.load_state_dict(saved["state"])
+        state_path=Path(rec.pop("file"))
+        digest=hashlib.sha256(state_path.read_bytes()).hexdigest()
+        cache=temp.parent/"wiki-evaluation"/out.stem/digest
+        saved=torch.load(state_path,map_location="cpu",weights_only=True)
+        model.load_state_dict(saved["state"]);del saved
         rec["causal_errors"]=mask_check(model,vp)
-        rec["validation"]=score(model,vp);rec["test"]=score(model,tp)
+        for name,split,key in (("validation",vp,"validation"),("test",tp,"test")):
+            stream_hash=source["partitions"][key]["stream_sha256"]
+            rec[name]=cached_score(model,split,cache/(name+"-"+stream_hash))
         if tag=="8M":
-            rec["full_validation"]=score(model,val);rec["full_test"]=score(model,test)
+            for name,split,key in (("full_validation",val,"validation"),("full_test",test,"test")):
+                stream_hash=source["partitions"][key]["stream_sha256"]
+                rec[name]=cached_score(model,split,cache/(name+"-"+stream_hash))
         print(arm,seed,tag,"B/B",round(rec["test"]["bpc"],5),flush=True)
     return {"arm":arm,"seed":seed,"params":params,"block_params":trunk,"source":source,
             "torch":torch.__version__,"device":"cpu","threads":torch.get_num_threads(),"cpu_affinity":sorted(os.sched_getaffinity(0)),
@@ -253,3 +287,6 @@ if __name__=="__main__":
     link.symlink_to(receipt);link.replace(a.out)
     restart=Path(os.environ.get("TMPDIR","/tmp"))/"037661-editing-runtime"/"restart"/(a.out.stem+".pt")
     restart.unlink(missing_ok=True)
+    import shutil
+    eval_cache=restart.parent.parent/"wiki-evaluation"/a.out.stem
+    if eval_cache.exists():shutil.rmtree(eval_cache)
