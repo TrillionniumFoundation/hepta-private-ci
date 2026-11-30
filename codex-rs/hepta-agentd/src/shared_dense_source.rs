@@ -12,6 +12,7 @@ use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
 use codex_hepta_learning_ledger::LedgerEvent;
 use codex_hepta_learning_ledger::LedgerWriter;
 use codex_hepta_learning_ledger::ProductionLedgerError;
+use codex_hepta_learning_ledger::verify_dataset_snapshot_receipt_against_ledger_v3;
 use codex_hepta_memory::CognitiveStore;
 use codex_hepta_memory::CognitiveStoreError;
 use codex_hepta_memory::FederationConsumerAccess;
@@ -124,6 +125,10 @@ pub async fn freeze_shared_dense_source_v1(
     dataset: &DatasetSnapshotReceiptV3,
     now: u64,
 ) -> Result<FrozenSharedDenseSourceV1, SharedDenseSourceError> {
+    // Refuse oversized caller receipts before any ledger validation or lookup.
+    if dataset.snapshot.source_record_digests.len() > MAX_SOURCE_RECORDS {
+        return Err(SharedDenseSourceError::Binding("dataset receipt bound"));
+    }
     if !matches!(purpose, SharedExperiencePurposeV1::Replay { artifact_consumer, .. }
         if artifact_consumer == consumer.agent_id())
     {
@@ -132,7 +137,11 @@ pub async fn freeze_shared_dense_source_v1(
     let source = source_owner
         .read_shared_experience(consumer, policy_id, purpose)
         .await?;
-    ledger.revalidate_dataset_snapshot(dataset, now)?;
+    // Initial admission recomputes all provenance from the current owner. The
+    // full owner snapshot cost is distinct from the bounded receipt/source size.
+    // This does not authenticate a caller's evaluator-signature claim.
+    verify_dataset_snapshot_receipt_against_ledger_v3(dataset, &ledger.snapshot()?, now)
+        .map_err(|_| SharedDenseSourceError::Binding("current owner dataset"))?;
     let projected = project(source, ledger, dataset, now)?;
     projected.revalidate(source_owner, consumer, purpose, ledger, now).await?;
     Ok(projected)
@@ -181,13 +190,13 @@ fn project(
             continue;
         }
         found.insert(record.event_digest);
-        match record.event {
+        match &record.event {
             LedgerEvent::AuthenticatedDecisionV2(value) => {
                 if value.objective_digest != dataset.snapshot.objective_digest
                     || value.support_digest != support
                     || value.candidate_ids.len() != action_ids.len()
                     || value.candidate_ids.iter().cloned().collect::<BTreeSet<_>>() != actions
-                    || decisions.insert(value.episode_id.clone(), (value, record.event_digest)).is_some()
+                    || decisions.insert(value.episode_id.clone(), (value.clone(), record.event_digest)).is_some()
                 {
                     return Err(Binding("decision source/objective/actions"));
                 }
@@ -196,7 +205,7 @@ fn project(
                 if value.terminality != AuthenticatedOutcomeTerminality::Terminal
                     || value.value.is_none() || value.finalized_at.is_none()
                     || value.unit_profile_digest != Digest32::from_array(document.unit_profile_digest)
-                    || outcomes.insert(value.episode_id.clone(), (value, record.event_digest)).is_some()
+                    || outcomes.insert(value.episode_id.clone(), (value.clone(), record.event_digest)).is_some()
                 {
                     return Err(Binding("terminal outcome"));
                 }
