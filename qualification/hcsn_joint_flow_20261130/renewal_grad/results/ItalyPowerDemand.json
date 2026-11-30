@@ -1,0 +1,61 @@
+{
+  "dataset": "ItalyPowerDemand",
+  "source_hashes": {
+    "ItalyPowerDemand_TRAIN.ts": "341269cb7e6cef96846b30e774580beec79addb93848ba360145219115a74b7c",
+    "ItalyPowerDemand_TEST.ts": "26122451f87dd0387ef90b18bc8a86c041371b8a1c068004922b939971247144"
+  },
+  "train": 67,
+  "test": 1029,
+  "minimum_source_contact_distance": 7.820948343673084e-07,
+  "forward_error": 3.3306690738754696e-16,
+  "gain_direction_fd_errors": [
+    6.362557702921379e-11,
+    2.4482665894609568e-11,
+    1.909952751510957e-11
+  ],
+  "input_direction_fd_error": 9.360453384621437e-12,
+  "gain_gradient": [
+    -0.2826666510754462,
+    0.22087313393865107,
+    -0.07524080490979919
+  ],
+  "gauss_newton": [
+    [
+      3.22271031291773,
+      -3.290824738655376,
+      1.4161228176573326
+    ],
+    [
+      -3.290824738655376,
+      3.844552919770965,
+      -1.792314802566231
+    ],
+    [
+      1.4161228176573326,
+      -1.792314802566231,
+      0.8712559480165549
+    ]
+  ],
+  "new_gains": [
+    0.30285465075874207,
+    0.168629720943082,
+    0.08521624423226862
+  ],
+  "line_search": [
+    [
+      1.0,
+      0.08889170604056766
+    ]
+  ],
+  "train_ce_before": 0.10352817508457576,
+  "train_ce_after": 0.08889170604056766,
+  "held_ce_before": 0.24712182570778413,
+  "held_ce_after": 0.22033707039007985,
+  "held_correct_before": 936,
+  "held_correct_after": 951,
+  "held_fixed": 23,
+  "held_lost": 8,
+  "original_encode_and_fit_seconds": 0.8100264480017358,
+  "differentiate_and_update_seconds": 0.3553265030059265,
+  "weights_sha256": "a131b8f3d887da5b3e0f313b9ef6bd46cf04392c366b5e8df94bbe078533d782"
+}
