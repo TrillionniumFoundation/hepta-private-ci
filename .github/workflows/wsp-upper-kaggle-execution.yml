@@ -1,0 +1,53 @@
+name: WSP Kaggle original-code ownership controls
+on:
+  push:
+    branches: [research/wsp-upper-kaggle-execution-20261130-4cbd]
+    paths:
+      - qualification/wsp_renewal_kaggle_execution_20261130/*.py
+      - .github/workflows/wsp-upper-kaggle-execution.yml
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Seven real Linux process controls, zero research models
+        working-directory: qualification/wsp_renewal_kaggle_execution_20261130
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B -u - <<'PYCODE' 2>&1 | tee CONTROLS.log
+          import hashlib,json,resource,time,unittest
+          from pathlib import Path
+          p=json.loads(Path('EXECUTION_PROFILE.json').read_bytes())
+          for name,pin in p['source_files'].items():
+              b=Path(name).read_bytes()
+              assert len(b)==pin['bytes'] and hashlib.sha256(b).hexdigest()==pin['sha256'],name
+          start=time.monotonic()
+          result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName('test_execution'))
+          own=resource.getrusage(resource.RUSAGE_SELF);children=resource.getrusage(resource.RUSAGE_CHILDREN)
+          receipt=dict(schema='hepta-upper-kaggle-control-result-v1',tests=result.testsRun,failures=len(result.failures),errors=len(result.errors),success=result.wasSuccessful(),wall_seconds=time.monotonic()-start,self_cpu_cumulative=own.ru_utime+own.ru_stime,waited_child_cpu_cumulative=children.ru_utime+children.ru_stime,research_model_calls=0,entropy_draws=0)
+          Path('CONTROL_RESULT.json').write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+          print(json.dumps(receipt),flush=True)
+          raise SystemExit(0 if result.wasSuccessful() else 1)
+          PYCODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: upper-kaggle-ownership-controls
+          path: |
+            qualification/wsp_renewal_kaggle_execution_20261130/CONTROL_RESULT.json
+            qualification/wsp_renewal_kaggle_execution_20261130/CONTROLS.log
+            qualification/wsp_renewal_kaggle_execution_20261130/CONTROL_OUTPUT/
+          retention-days: 30
