@@ -1,0 +1,260 @@
+--- a/codex-rs/hepta-supervisor/src/lib.rs
++++ b/codex-rs/hepta-supervisor/src/lib.rs
+@@ -4,6 +4,7 @@
+ 
+ mod authority_signer;
+ mod control;
++mod control_io;
+ mod daemon;
+ mod daemon_client;
+ mod daemon_protocol;
+--- a/codex-rs/hepta-supervisor/src/unix.rs
++++ b/codex-rs/hepta-supervisor/src/unix.rs
+@@ -491,7 +491,7 @@
+     stream.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
+     stream.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
+     stream.write_all(&bytes)?;
+-    stream.shutdown(Shutdown::Write)?;
++    crate::control_io::finish_write_shutdown(stream.shutdown(Shutdown::Write))?;
+ 
+     let mut reader = BufReader::new(stream).take(MAX_CONTROL_FRAME_BYTES + 1);
+     let mut response_bytes = Vec::new();
+@@ -551,7 +551,7 @@
+     stream.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
+     stream.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
+     stream.write_all(request)?;
+-    stream.shutdown(Shutdown::Write)?;
++    crate::control_io::finish_write_shutdown(stream.shutdown(Shutdown::Write))?;
+     let mut reader = BufReader::new(stream).take(MAX_CONTROL_FRAME_BYTES + 1);
+     let mut response = Vec::new();
+     reader.read_until(b'\n', &mut response)?;
+@@ -652,7 +652,7 @@
+     stream.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
+     stream.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
+     stream.write_all(&bytes)?;
+-    stream.shutdown(Shutdown::Write)?;
++    crate::control_io::finish_write_shutdown(stream.shutdown(Shutdown::Write))?;
+ 
+     let mut reader = BufReader::new(stream).take(MAX_MATRIXD_CONTROL_FRAME_BYTES + 1);
+     let mut response_bytes = Vec::new();
+--- a/codex-rs/hepta-supervisor/src/daemon_client.rs
++++ b/codex-rs/hepta-supervisor/src/daemon_client.rs
+@@ -242,7 +242,7 @@
+         timeout(self.timeout, writer.write_all(&bytes))
+             .await
+             .map_err(|_| SupervisorError::Invalid("supervisord write timed out".to_string()))??;
+-        writer.shutdown().await?;
++        crate::control_io::finish_write_shutdown(writer.shutdown().await)?;
+         let mut reader = BufReader::new(reader).take(MAX_SUPERVISORD_CONTROL_FRAME_BYTES + 1);
+         let mut response_bytes = Vec::new();
+         let count = timeout(self.timeout, reader.read_until(b'\n', &mut response_bytes))
+--- /dev/null
++++ b/codex-rs/hepta-supervisor/src/control_io.rs
+@@ -0,0 +1,15 @@
++use std::io;
++
++// Control requests are complete newline-delimited frames before this optional
++// half-close. Darwin may report NotConnected after the peer replies and closes.
++// The caller must still read and validate the complete bounded response.
++pub(crate) fn finish_write_shutdown(result: io::Result<()>) -> io::Result<()> {
++    match result {
++        Err(error) if error.kind() == io::ErrorKind::NotConnected => Ok(()),
++        result => result,
++    }
++}
++
++#[cfg(all(test, unix))]
++#[path = "control_io_tests.rs"]
++mod tests;
+--- /dev/null
++++ b/codex-rs/hepta-supervisor/src/control_io_tests.rs
+@@ -0,0 +1,83 @@
++use std::io::Read;
++use std::io::Write;
++use std::net::Shutdown;
++use std::os::unix::net::UnixStream;
++use std::time::Duration;
++
++use pretty_assertions::assert_eq;
++
++use super::finish_write_shutdown;
++
++#[test]
++fn closed_peer_preserves_a_complete_buffered_response() -> std::io::Result<()> {
++    let (mut client, mut peer) = UnixStream::pair()?;
++    let response = b"{\"request_id\":17,\"complete\":true}\n";
++    client.set_read_timeout(Some(Duration::from_secs(1)))?;
++    peer.write_all(response)?;
++    drop(peer);
++    finish_write_shutdown(client.shutdown(Shutdown::Write))?;
++    let mut received = Vec::new();
++    client.read_to_end(&mut received)?;
++    assert_eq!(received, response);
++    Ok(())
++}
++
++#[tokio::test]
++async fn async_closed_peer_preserves_a_complete_buffered_response() -> std::io::Result<()> {
++    use tokio::io::AsyncReadExt;
++    use tokio::io::AsyncWriteExt;
++
++    let (client, mut peer) = tokio::net::UnixStream::pair()?;
++    let response = b"{\"request_id\":19,\"complete\":true}\n";
++    peer.write_all(response).await?;
++    drop(peer);
++    let (mut reader, mut writer) = tokio::io::split(client);
++    finish_write_shutdown(writer.shutdown().await)?;
++    let mut received = Vec::new();
++    tokio::time::timeout(Duration::from_secs(1), reader.read_to_end(&mut received)).await??;
++    assert_eq!(received, response);
++    Ok(())
++}
++
++#[tokio::test]
++async fn client_rejects_peer_close_without_a_response() -> anyhow::Result<()> {
++    use tokio::io::AsyncBufReadExt;
++    use tokio::io::AsyncReadExt;
++    use tokio::io::BufReader;
++
++    let temp = tempfile::Builder::new()
++        .prefix("hsup-close-")
++        .tempdir_in("/tmp")?;
++    let socket = temp.path().join("control.sock");
++    let listener = tokio::net::UnixListener::bind(&socket)?;
++    let peer = tokio::spawn(async move {
++        let (stream, _) = listener.accept().await?;
++        let mut reader = BufReader::new(stream).take(65_537);
++        let mut request = Vec::new();
++        reader.read_until(b'\n', &mut request).await?;
++        assert!(request.ends_with(b"\n"));
++        Ok::<(), std::io::Error>(())
++    });
++    let client = crate::SupervisordClient::new(socket)?;
++    assert!(
++        client.health().await.is_err(),
++        "EOF is not a health response"
++    );
++    tokio::time::timeout(Duration::from_secs(1), peer).await???;
++    Ok(())
++}
++
++#[test]
++fn shutdown_only_tolerates_not_connected() {
++    for kind in [
++        std::io::ErrorKind::BrokenPipe,
++        std::io::ErrorKind::ConnectionReset,
++        std::io::ErrorKind::TimedOut,
++        std::io::ErrorKind::PermissionDenied,
++        std::io::ErrorKind::Interrupted,
++    ] {
++        let error = finish_write_shutdown(Err(std::io::Error::from(kind)))
++            .expect_err("non-closure errors must remain visible");
++        assert_eq!(error.kind(), kind);
++    }
++}
+--- a/codex-rs/exec-server/tests/process.rs
++++ b/codex-rs/exec-server/tests/process.rs
+@@ -1,4 +1,7 @@
+ mod common;
++
++#[path = "support/session_resume.rs"]
++mod session_resume;
+ 
+ use std::collections::HashMap;
+ 
+@@ -755,20 +758,15 @@
+     server.disconnect_websocket().await?;
+     server.reconnect_websocket().await?;
+ 
+-    let resume_initialize_id = server
+-        .send_request(
+-            "initialize",
+-            serde_json::to_value(InitializeParams {
+-                client_name: "exec-server-test".to_string(),
+-                resume_session_id: Some(initialize_response.session_id.clone()),
+-            })?,
+-        )
+-        .await?;
+-    let resume = server
+-        .wait_for_response(&resume_initialize_id)
+-        .await
+-        .context("reattach to original session")?;
+-    let resumed_response: InitializeResponse = serde_json::from_value(resume.result)?;
++    let resumed_response = session_resume::resume_session(
++        &mut server,
++        InitializeParams {
++            client_name: "exec-server-test".to_string(),
++            resume_session_id: Some(initialize_response.session_id.clone()),
++        },
++    )
++    .await
++    .context("reattach to original session")?;
+     assert_eq!(resumed_response, initialize_response);
+ 
+     server
+--- a/codex-rs/exec-server/tests/common/exec_server.rs
++++ b/codex-rs/exec-server/tests/common/exec_server.rs
+@@ -30,7 +30,7 @@
+ 
+ const CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
+ const CONNECT_RETRY_INTERVAL: Duration = Duration::from_millis(25);
+-const EVENT_TIMEOUT: Duration = Duration::from_secs(5);
++pub(crate) const EVENT_TIMEOUT: Duration = Duration::from_secs(5);
+ 
+ pub(crate) struct ExecServerHarness {
+     codex_home: TempDir,
+--- /dev/null
++++ b/codex-rs/exec-server/tests/support/session_resume.rs
+@@ -0,0 +1,52 @@
++use anyhow::Context;
++use codex_exec_server::InitializeParams;
++use codex_exec_server::InitializeResponse;
++use codex_exec_server_protocol::JSONRPCMessage;
++use std::time::Duration;
++
++use crate::common::exec_server::EVENT_TIMEOUT;
++use crate::common::exec_server::ExecServerHarness;
++
++// This is the same transient error classified by the production client's
++// recovery path. A live connection keeps exclusive session ownership until
++// its request dispatcher has finished shutting down.
++const SESSION_ALREADY_ATTACHED_ERROR_CODE: i64 = -32010;
++
++pub(crate) async fn resume_session(
++    server: &mut ExecServerHarness,
++    params: InitializeParams,
++) -> anyhow::Result<InitializeResponse> {
++    let params = serde_json::to_value(params)?;
++    tokio::time::timeout(EVENT_TIMEOUT, async {
++        loop {
++            let id = server.send_request("initialize", params.clone()).await?;
++            let reply = server
++                .wait_for_event(|event| match event {
++                    JSONRPCMessage::Response(response) => response.id == id,
++                    JSONRPCMessage::Error(response) => response.id == id,
++                    _ => false,
++                })
++                .await?;
++            match reply {
++                JSONRPCMessage::Response(response) => {
++                    return Ok(serde_json::from_value(response.result)?);
++                }
++                JSONRPCMessage::Error(response)
++                    if response.error.code == SESSION_ALREADY_ATTACHED_ERROR_CODE =>
++                {
++                    // Retry only a known rejection of this exact original
++                    // session. Unknown replies and all other errors propagate.
++                    server.disconnect_websocket().await?;
++                    tokio::time::sleep(Duration::from_millis(100)).await;
++                    server.reconnect_websocket().await?;
++                }
++                JSONRPCMessage::Error(response) => {
++                    anyhow::bail!("resume rejected request {id:?}: {:?}", response.error);
++                }
++                _ => unreachable!("matched only this request's response or error"),
++            }
++        }
++    })
++    .await
++    .context("timed out waiting for the original session to detach")?
++}

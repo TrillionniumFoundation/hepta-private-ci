@@ -1,0 +1,843 @@
+{
+  "actual": {
+    "v1": [
+      {
+        "argv": [
+          "/usr/bin/systemd-run",
+          "--user",
+          "--scope",
+          "--quiet",
+          "--property=MemoryMax=16G",
+          "--property=CPUQuota=200%",
+          "/usr/bin/nice",
+          "-n",
+          "10",
+          "/home/qian-qi/.cargo/bin/just",
+          "test",
+          "-p",
+          "codex-hepta-supervisor",
+          "--lib",
+          "--test",
+          "daemon_product",
+          "--test",
+          "paired_process_product",
+          "--success-output=immediate",
+          "--locked",
+          "--offline"
+        ],
+        "cwd": "/home/qian-qi/work/control-protocol-fixtures-3346/repo/codex-rs",
+        "ended_unix": 1796014989.5573442,
+        "exit_code": 0,
+        "source": [
+          {
+            "before_git_blob": "9765bcbbf6cda8009f8a8938c5a8779aaaa0d67e",
+            "before_sha256": "dbcb6eb231b58a3c6c88a64e7d22f19ba68360c3a8f1ea9ec1d01748e30e15ff",
+            "bytes": 7687,
+            "git_blob": "1de0d55f8db78946aacba61a1d8f447628372029",
+            "git_blob_sha1": "1de0d55f8db78946aacba61a1d8f447628372029",
+            "path": "codex-rs/hepta-supervisor/src/lib.rs",
+            "sha256": "774afe26fde3bfa16e62eaa704a8d73c10e533bfa631930b2c3a1abc897fc8d3"
+          },
+          {
+            "before_git_blob": "69641c92676f38ccc70748519643ef777dba16c2",
+            "before_sha256": "be33161d1ded5cd1c4eff8726ee3749bc3ae8a5a7044e7f03f7690b91a04c97a",
+            "bytes": 29072,
+            "git_blob": "84a2d3bfe81e76e66b721ab950dcdc8da2a126ad",
+            "git_blob_sha1": "84a2d3bfe81e76e66b721ab950dcdc8da2a126ad",
+            "path": "codex-rs/hepta-supervisor/src/unix.rs",
+            "sha256": "3c9fde9b20d7515c1813084b4a3e4dd8979795278d749c83e6c58fb06dbd6fc1"
+          },
+          {
+            "before_git_blob": "cea15c0b8f4f828681c0502a7070dc61b659fca3",
+            "before_sha256": "640387a61e5d50148f85d5131536edfd25ec532237763402fc399cfa015ad4a2",
+            "bytes": 9990,
+            "git_blob": "daf39631dceebd0aa68a8e2e14448dc69ffe5f04",
+            "git_blob_sha1": "daf39631dceebd0aa68a8e2e14448dc69ffe5f04",
+            "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+            "sha256": "0d46a885c32a577c3d8f3c792d69dd293c31e5f12c5fed9b1b855e972829e422"
+          },
+          {
+            "bytes": 526,
+            "git_blob": "ea256945e7c9c551b3f3942ba41774f059c2bcfc",
+            "git_blob_sha1": "ea256945e7c9c551b3f3942ba41774f059c2bcfc",
+            "new_file": true,
+            "path": "codex-rs/hepta-supervisor/src/control_io.rs",
+            "sha256": "5daaa1fc376ce5da77a0515b201c4786e5bbe84e78ab96171606d44226ec2adb"
+          },
+          {
+            "bytes": 2742,
+            "git_blob": "7a0190813f5bddf8d98f4371a30cfacaeec5ea4d",
+            "git_blob_sha1": "7a0190813f5bddf8d98f4371a30cfacaeec5ea4d",
+            "new_file": true,
+            "path": "codex-rs/hepta-supervisor/src/control_io_tests.rs",
+            "sha256": "3a252f564adb45337548e268c339f624342420b687edf843ba8d5ae3e6622ed4"
+          },
+          {
+            "before_git_blob": "6b101a9b3c8adf928e2d27f0bdd77a1ce2ada030",
+            "before_sha256": "7f2f37b47c3864cf81267f1ae144746ed2f3fcc3019250cdd9c19e38d7345a99",
+            "bytes": 26532,
+            "git_blob": "0c92541b79e8c2371005f35fc77770803719dde2",
+            "path": "codex-rs/exec-server/tests/process.rs",
+            "sha256": "3dfe9ad85a5a0ca16277ad2233e1eab205a77429709b542d424c54cca2e0f4df"
+          },
+          {
+            "before_git_blob": "0fe6557046633e785360f7b7d03d86d9a4ecf04c",
+            "before_sha256": "6475c9a1e38cf2f8b2806bc5dde8965c6aa810c869f35c71edc71d821b65f7fa",
+            "bytes": 13815,
+            "git_blob": "6ab5b7e48b4aa88ee3bcdb032ae3fd7abf1b1d4c",
+            "path": "codex-rs/exec-server/tests/common/exec_server.rs",
+            "sha256": "34c4faaee161ab8599033ea530ede6fd86f624ee614a40640dcbacb06cd6fc9b"
+          },
+          {
+            "bytes": 2232,
+            "git_blob": "a4ce89c9668c89b524d95fee20c18a6a61b3119d",
+            "new_file": true,
+            "path": "codex-rs/exec-server/tests/support/session_resume.rs",
+            "sha256": "56f316c76fcc98fd6219df733564be3e7d1cc6592eb99f356783b971d832d03c"
+          }
+        ],
+        "source_unchanged": true,
+        "started_unix": 1796014677.9590454,
+        "stderr": {
+          "bytes": 103565,
+          "path": "test-supervisor-v1.stderr",
+          "sha256": "6b18c7fa68ce1519c85243759509196aeb628c2b0b661d33af6f7216cb21b5ee"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "test-supervisor-v1.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "tail": [
+          "    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s",
+          "",
+          "",
+          "        PASS [  12.193s] codex-hepta-supervisor::paired_process_product two_real_pairs_restart_one_without_peer_pid_churn",
+          "  stdout ───",
+          "",
+          "    running 1 test",
+          "    test two_real_pairs_restart_one_without_peer_pid_churn ... ok",
+          "",
+          "    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 12.19s",
+          "",
+          "",
+          "  TRY 1 SLOW [> 30.000s] codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
+          "        PASS [  48.075s] codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
+          "  stdout ───",
+          "",
+          "    running 1 test",
+          "    test five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash ... ok",
+          "",
+          "    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 48.07s",
+          "",
+          "  stderr ───",
+          "    paired-stage warm_pair_complete elapsed=2.150303786s",
+          "    paired-stage ten_children_ready elapsed=16.739080119s",
+          "    paired-stage ten_children_adopted elapsed=34.073608348s",
+          "    paired-stage adopted_health_ready elapsed=34.077644631s",
+          "    paired-stage isolated_matrix_replaced elapsed=34.417979885s",
+          "",
+          "────────────",
+          "     Summary [  52.162s] 111 tests run: 111 passed (1 slow), 1 skipped"
+        ],
+        "timed_out": false,
+        "timeout_seconds": 2400
+      },
+      {
+        "argv": [
+          "/usr/bin/systemd-run",
+          "--user",
+          "--scope",
+          "--quiet",
+          "--property=MemoryMax=16G",
+          "--property=CPUQuota=200%",
+          "/usr/bin/nice",
+          "-n",
+          "10",
+          "/home/qian-qi/.cargo/bin/just",
+          "test",
+          "-p",
+          "codex-exec-server",
+          "--test",
+          "process",
+          "--success-output=immediate",
+          "--locked",
+          "--offline"
+        ],
+        "cwd": "/home/qian-qi/work/control-protocol-fixtures-3346/repo/codex-rs",
+        "ended_unix": 1796015166.2924325,
+        "exit_code": 0,
+        "source": [
+          {
+            "before_git_blob": "9765bcbbf6cda8009f8a8938c5a8779aaaa0d67e",
+            "before_sha256": "dbcb6eb231b58a3c6c88a64e7d22f19ba68360c3a8f1ea9ec1d01748e30e15ff",
+            "bytes": 7687,
+            "git_blob": "1de0d55f8db78946aacba61a1d8f447628372029",
+            "git_blob_sha1": "1de0d55f8db78946aacba61a1d8f447628372029",
+            "path": "codex-rs/hepta-supervisor/src/lib.rs",
+            "sha256": "774afe26fde3bfa16e62eaa704a8d73c10e533bfa631930b2c3a1abc897fc8d3"
+          },
+          {
+            "before_git_blob": "69641c92676f38ccc70748519643ef777dba16c2",
+            "before_sha256": "be33161d1ded5cd1c4eff8726ee3749bc3ae8a5a7044e7f03f7690b91a04c97a",
+            "bytes": 29072,
+            "git_blob": "84a2d3bfe81e76e66b721ab950dcdc8da2a126ad",
+            "git_blob_sha1": "84a2d3bfe81e76e66b721ab950dcdc8da2a126ad",
+            "path": "codex-rs/hepta-supervisor/src/unix.rs",
+            "sha256": "3c9fde9b20d7515c1813084b4a3e4dd8979795278d749c83e6c58fb06dbd6fc1"
+          },
+          {
+            "before_git_blob": "cea15c0b8f4f828681c0502a7070dc61b659fca3",
+            "before_sha256": "640387a61e5d50148f85d5131536edfd25ec532237763402fc399cfa015ad4a2",
+            "bytes": 9990,
+            "git_blob": "daf39631dceebd0aa68a8e2e14448dc69ffe5f04",
+            "git_blob_sha1": "daf39631dceebd0aa68a8e2e14448dc69ffe5f04",
+            "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+            "sha256": "0d46a885c32a577c3d8f3c792d69dd293c31e5f12c5fed9b1b855e972829e422"
+          },
+          {
+            "bytes": 526,
+            "git_blob": "ea256945e7c9c551b3f3942ba41774f059c2bcfc",
+            "git_blob_sha1": "ea256945e7c9c551b3f3942ba41774f059c2bcfc",
+            "new_file": true,
+            "path": "codex-rs/hepta-supervisor/src/control_io.rs",
+            "sha256": "5daaa1fc376ce5da77a0515b201c4786e5bbe84e78ab96171606d44226ec2adb"
+          },
+          {
+            "bytes": 2742,
+            "git_blob": "7a0190813f5bddf8d98f4371a30cfacaeec5ea4d",
+            "git_blob_sha1": "7a0190813f5bddf8d98f4371a30cfacaeec5ea4d",
+            "new_file": true,
+            "path": "codex-rs/hepta-supervisor/src/control_io_tests.rs",
+            "sha256": "3a252f564adb45337548e268c339f624342420b687edf843ba8d5ae3e6622ed4"
+          },
+          {
+            "before_git_blob": "6b101a9b3c8adf928e2d27f0bdd77a1ce2ada030",
+            "before_sha256": "7f2f37b47c3864cf81267f1ae144746ed2f3fcc3019250cdd9c19e38d7345a99",
+            "bytes": 26532,
+            "git_blob": "0c92541b79e8c2371005f35fc77770803719dde2",
+            "path": "codex-rs/exec-server/tests/process.rs",
+            "sha256": "3dfe9ad85a5a0ca16277ad2233e1eab205a77429709b542d424c54cca2e0f4df"
+          },
+          {
+            "before_git_blob": "0fe6557046633e785360f7b7d03d86d9a4ecf04c",
+            "before_sha256": "6475c9a1e38cf2f8b2806bc5dde8965c6aa810c869f35c71edc71d821b65f7fa",
+            "bytes": 13815,
+            "git_blob": "6ab5b7e48b4aa88ee3bcdb032ae3fd7abf1b1d4c",
+            "path": "codex-rs/exec-server/tests/common/exec_server.rs",
+            "sha256": "34c4faaee161ab8599033ea530ede6fd86f624ee614a40640dcbacb06cd6fc9b"
+          },
+          {
+            "bytes": 2232,
+            "git_blob": "a4ce89c9668c89b524d95fee20c18a6a61b3119d",
+            "new_file": true,
+            "path": "codex-rs/exec-server/tests/support/session_resume.rs",
+            "sha256": "56f316c76fcc98fd6219df733564be3e7d1cc6592eb99f356783b971d832d03c"
+          }
+        ],
+        "source_unchanged": true,
+        "started_unix": 1796014989.5692089,
+        "stderr": {
+          "bytes": 35941,
+          "path": "test-exec-process-v1.stderr",
+          "sha256": "179a385c5752cac7acfffa497a0497ca558effb741178779dcef0166353e4208"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "test-exec-process-v1.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "tail": [
+          "",
+          "        PASS [   0.190s] codex-exec-server::process exec_server_keeps_control_requests_live_during_long_reads_and_queued_requests",
+          "  stdout ───",
+          "",
+          "    running 1 test",
+          "    test exec_server_keeps_control_requests_live_during_long_reads_and_queued_requests ... ok",
+          "",
+          "    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.18s",
+          "",
+          "",
+          "        PASS [   0.057s] codex-exec-server::process exec_server_starts_process_over_websocket",
+          "  stdout ───",
+          "",
+          "    running 1 test",
+          "    test exec_server_starts_process_over_websocket ... ok",
+          "",
+          "    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.05s",
+          "",
+          "",
+          "        PASS [   0.397s] codex-exec-server::process exec_server_runs_ordinary_requests_serially_by_default",
+          "  stdout ───",
+          "",
+          "    running 1 test",
+          "    test exec_server_runs_ordinary_requests_serially_by_default ... ok",
+          "",
+          "    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.39s",
+          "",
+          "",
+          "────────────",
+          "     Summary [   0.648s] 6 tests run: 6 passed, 0 skipped"
+        ],
+        "timed_out": false,
+        "timeout_seconds": 2400
+      }
+    ],
+    "v2": [
+      {
+        "argv": [
+          "/usr/bin/systemd-run",
+          "--user",
+          "--scope",
+          "--quiet",
+          "--property=MemoryMax=16G",
+          "--property=CPUQuota=200%",
+          "/usr/bin/nice",
+          "-n",
+          "10",
+          "/home/qian-qi/.cargo/bin/just",
+          "test",
+          "-p",
+          "codex-hepta-supervisor",
+          "--lib",
+          "--test",
+          "daemon_product",
+          "--test",
+          "paired_process_product",
+          "--success-output=immediate",
+          "--locked",
+          "--offline"
+        ],
+        "cwd": "/home/qian-qi/work/control-protocol-fixtures-3346/repo/codex-rs",
+        "ended_unix": 1796015443.6276476,
+        "exit_code": 0,
+        "source": [
+          {
+            "before_git_blob": "9765bcbbf6cda8009f8a8938c5a8779aaaa0d67e",
+            "before_sha256": "dbcb6eb231b58a3c6c88a64e7d22f19ba68360c3a8f1ea9ec1d01748e30e15ff",
+            "bytes": 7700,
+            "git_blob": "7b8167f1b18dab1ef6284a3fb2836ee3fa988a0f",
+            "git_blob_sha1": "7b8167f1b18dab1ef6284a3fb2836ee3fa988a0f",
+            "path": "codex-rs/hepta-supervisor/src/lib.rs",
+            "sha256": "81c77243cdb1a68335dd4d835696988996a386d4cb5e996896808517f899627a"
+          },
+          {
+            "before_git_blob": "69641c92676f38ccc70748519643ef777dba16c2",
+            "before_sha256": "be33161d1ded5cd1c4eff8726ee3749bc3ae8a5a7044e7f03f7690b91a04c97a",
+            "bytes": 29072,
+            "git_blob": "84a2d3bfe81e76e66b721ab950dcdc8da2a126ad",
+            "git_blob_sha1": "84a2d3bfe81e76e66b721ab950dcdc8da2a126ad",
+            "path": "codex-rs/hepta-supervisor/src/unix.rs",
+            "sha256": "3c9fde9b20d7515c1813084b4a3e4dd8979795278d749c83e6c58fb06dbd6fc1"
+          },
+          {
+            "before_git_blob": "cea15c0b8f4f828681c0502a7070dc61b659fca3",
+            "before_sha256": "640387a61e5d50148f85d5131536edfd25ec532237763402fc399cfa015ad4a2",
+            "bytes": 9990,
+            "git_blob": "daf39631dceebd0aa68a8e2e14448dc69ffe5f04",
+            "git_blob_sha1": "daf39631dceebd0aa68a8e2e14448dc69ffe5f04",
+            "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+            "sha256": "0d46a885c32a577c3d8f3c792d69dd293c31e5f12c5fed9b1b855e972829e422"
+          },
+          {
+            "bytes": 526,
+            "git_blob": "ea256945e7c9c551b3f3942ba41774f059c2bcfc",
+            "git_blob_sha1": "ea256945e7c9c551b3f3942ba41774f059c2bcfc",
+            "new_file": true,
+            "path": "codex-rs/hepta-supervisor/src/control_io.rs",
+            "sha256": "5daaa1fc376ce5da77a0515b201c4786e5bbe84e78ab96171606d44226ec2adb"
+          },
+          {
+            "bytes": 2742,
+            "git_blob": "7a0190813f5bddf8d98f4371a30cfacaeec5ea4d",
+            "git_blob_sha1": "7a0190813f5bddf8d98f4371a30cfacaeec5ea4d",
+            "new_file": true,
+            "path": "codex-rs/hepta-supervisor/src/control_io_tests.rs",
+            "sha256": "3a252f564adb45337548e268c339f624342420b687edf843ba8d5ae3e6622ed4"
+          },
+          {
+            "before_git_blob": "6b101a9b3c8adf928e2d27f0bdd77a1ce2ada030",
+            "before_sha256": "7f2f37b47c3864cf81267f1ae144746ed2f3fcc3019250cdd9c19e38d7345a99",
+            "bytes": 26532,
+            "git_blob": "0c92541b79e8c2371005f35fc77770803719dde2",
+            "path": "codex-rs/exec-server/tests/process.rs",
+            "sha256": "3dfe9ad85a5a0ca16277ad2233e1eab205a77429709b542d424c54cca2e0f4df"
+          },
+          {
+            "before_git_blob": "0fe6557046633e785360f7b7d03d86d9a4ecf04c",
+            "before_sha256": "6475c9a1e38cf2f8b2806bc5dde8965c6aa810c869f35c71edc71d821b65f7fa",
+            "bytes": 13815,
+            "git_blob": "6ab5b7e48b4aa88ee3bcdb032ae3fd7abf1b1d4c",
+            "path": "codex-rs/exec-server/tests/common/exec_server.rs",
+            "sha256": "34c4faaee161ab8599033ea530ede6fd86f624ee614a40640dcbacb06cd6fc9b"
+          },
+          {
+            "bytes": 2232,
+            "git_blob": "a4ce89c9668c89b524d95fee20c18a6a61b3119d",
+            "new_file": true,
+            "path": "codex-rs/exec-server/tests/support/session_resume.rs",
+            "sha256": "56f316c76fcc98fd6219df733564be3e7d1cc6592eb99f356783b971d832d03c"
+          }
+        ],
+        "source_unchanged": true,
+        "started_unix": 1796015391.2219584,
+        "stderr": {
+          "bytes": 79659,
+          "path": "test-supervisor-v2.stderr",
+          "sha256": "0a4bb88f2a43cae38c370365f8234f37237f2a36b4173d9aad8d407a01aa3797"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "test-supervisor-v2.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "tail": [
+          "    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s",
+          "",
+          "",
+          "        PASS [  13.007s] codex-hepta-supervisor::paired_process_product two_real_pairs_restart_one_without_peer_pid_churn",
+          "  stdout ───",
+          "",
+          "    running 1 test",
+          "    test two_real_pairs_restart_one_without_peer_pid_churn ... ok",
+          "",
+          "    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 13.00s",
+          "",
+          "",
+          "  TRY 1 SLOW [> 30.000s] codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
+          "        PASS [  35.198s] codex-hepta-supervisor::paired_process_product five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash",
+          "  stdout ───",
+          "",
+          "    running 1 test",
+          "    test five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash ... ok",
+          "",
+          "    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 35.19s",
+          "",
+          "  stderr ───",
+          "    paired-stage warm_pair_complete elapsed=2.062695843s",
+          "    paired-stage ten_children_ready elapsed=11.39649857s",
+          "    paired-stage ten_children_adopted elapsed=21.202959463s",
+          "    paired-stage adopted_health_ready elapsed=21.205310453s",
+          "    paired-stage isolated_matrix_replaced elapsed=21.557137689s",
+          "",
+          "────────────",
+          "     Summary [  37.692s] 111 tests run: 111 passed (1 slow), 1 skipped"
+        ],
+        "timed_out": false,
+        "timeout_seconds": 2400
+      },
+      {
+        "argv": [
+          "/usr/bin/systemd-run",
+          "--user",
+          "--scope",
+          "--quiet",
+          "--property=MemoryMax=16G",
+          "--property=CPUQuota=200%",
+          "/usr/bin/nice",
+          "-n",
+          "10",
+          "/home/qian-qi/.cargo/bin/just",
+          "test",
+          "-p",
+          "codex-exec-server",
+          "--test",
+          "process",
+          "--success-output=immediate",
+          "--locked",
+          "--offline"
+        ],
+        "cwd": "/home/qian-qi/work/control-protocol-fixtures-3346/repo/codex-rs",
+        "ended_unix": 1796015445.2457132,
+        "exit_code": 0,
+        "source": [
+          {
+            "before_git_blob": "9765bcbbf6cda8009f8a8938c5a8779aaaa0d67e",
+            "before_sha256": "dbcb6eb231b58a3c6c88a64e7d22f19ba68360c3a8f1ea9ec1d01748e30e15ff",
+            "bytes": 7700,
+            "git_blob": "7b8167f1b18dab1ef6284a3fb2836ee3fa988a0f",
+            "git_blob_sha1": "7b8167f1b18dab1ef6284a3fb2836ee3fa988a0f",
+            "path": "codex-rs/hepta-supervisor/src/lib.rs",
+            "sha256": "81c77243cdb1a68335dd4d835696988996a386d4cb5e996896808517f899627a"
+          },
+          {
+            "before_git_blob": "69641c92676f38ccc70748519643ef777dba16c2",
+            "before_sha256": "be33161d1ded5cd1c4eff8726ee3749bc3ae8a5a7044e7f03f7690b91a04c97a",
+            "bytes": 29072,
+            "git_blob": "84a2d3bfe81e76e66b721ab950dcdc8da2a126ad",
+            "git_blob_sha1": "84a2d3bfe81e76e66b721ab950dcdc8da2a126ad",
+            "path": "codex-rs/hepta-supervisor/src/unix.rs",
+            "sha256": "3c9fde9b20d7515c1813084b4a3e4dd8979795278d749c83e6c58fb06dbd6fc1"
+          },
+          {
+            "before_git_blob": "cea15c0b8f4f828681c0502a7070dc61b659fca3",
+            "before_sha256": "640387a61e5d50148f85d5131536edfd25ec532237763402fc399cfa015ad4a2",
+            "bytes": 9990,
+            "git_blob": "daf39631dceebd0aa68a8e2e14448dc69ffe5f04",
+            "git_blob_sha1": "daf39631dceebd0aa68a8e2e14448dc69ffe5f04",
+            "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+            "sha256": "0d46a885c32a577c3d8f3c792d69dd293c31e5f12c5fed9b1b855e972829e422"
+          },
+          {
+            "bytes": 526,
+            "git_blob": "ea256945e7c9c551b3f3942ba41774f059c2bcfc",
+            "git_blob_sha1": "ea256945e7c9c551b3f3942ba41774f059c2bcfc",
+            "new_file": true,
+            "path": "codex-rs/hepta-supervisor/src/control_io.rs",
+            "sha256": "5daaa1fc376ce5da77a0515b201c4786e5bbe84e78ab96171606d44226ec2adb"
+          },
+          {
+            "bytes": 2742,
+            "git_blob": "7a0190813f5bddf8d98f4371a30cfacaeec5ea4d",
+            "git_blob_sha1": "7a0190813f5bddf8d98f4371a30cfacaeec5ea4d",
+            "new_file": true,
+            "path": "codex-rs/hepta-supervisor/src/control_io_tests.rs",
+            "sha256": "3a252f564adb45337548e268c339f624342420b687edf843ba8d5ae3e6622ed4"
+          },
+          {
+            "before_git_blob": "6b101a9b3c8adf928e2d27f0bdd77a1ce2ada030",
+            "before_sha256": "7f2f37b47c3864cf81267f1ae144746ed2f3fcc3019250cdd9c19e38d7345a99",
+            "bytes": 26532,
+            "git_blob": "0c92541b79e8c2371005f35fc77770803719dde2",
+            "path": "codex-rs/exec-server/tests/process.rs",
+            "sha256": "3dfe9ad85a5a0ca16277ad2233e1eab205a77429709b542d424c54cca2e0f4df"
+          },
+          {
+            "before_git_blob": "0fe6557046633e785360f7b7d03d86d9a4ecf04c",
+            "before_sha256": "6475c9a1e38cf2f8b2806bc5dde8965c6aa810c869f35c71edc71d821b65f7fa",
+            "bytes": 13815,
+            "git_blob": "6ab5b7e48b4aa88ee3bcdb032ae3fd7abf1b1d4c",
+            "path": "codex-rs/exec-server/tests/common/exec_server.rs",
+            "sha256": "34c4faaee161ab8599033ea530ede6fd86f624ee614a40640dcbacb06cd6fc9b"
+          },
+          {
+            "bytes": 2232,
+            "git_blob": "a4ce89c9668c89b524d95fee20c18a6a61b3119d",
+            "new_file": true,
+            "path": "codex-rs/exec-server/tests/support/session_resume.rs",
+            "sha256": "56f316c76fcc98fd6219df733564be3e7d1cc6592eb99f356783b971d832d03c"
+          }
+        ],
+        "source_unchanged": true,
+        "started_unix": 1796015443.6287205,
+        "stderr": {
+          "bytes": 25238,
+          "path": "test-exec-process-v2.stderr",
+          "sha256": "dcd73470722396276057b552a9c9028ae349892e3c71a0af2346460c6a70d4b3"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "test-exec-process-v2.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "tail": [
+          "",
+          "        PASS [   0.101s] codex-exec-server::process exec_server_resumes_detached_session_without_killing_processes",
+          "  stdout ───",
+          "",
+          "    running 1 test",
+          "    test exec_server_resumes_detached_session_without_killing_processes ... ok",
+          "",
+          "    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.09s",
+          "",
+          "",
+          "        PASS [   0.056s] codex-exec-server::process exec_server_starts_process_over_websocket",
+          "  stdout ───",
+          "",
+          "    running 1 test",
+          "    test exec_server_starts_process_over_websocket ... ok",
+          "",
+          "    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.05s",
+          "",
+          "",
+          "        PASS [   0.398s] codex-exec-server::process exec_server_runs_ordinary_requests_serially_by_default",
+          "  stdout ───",
+          "",
+          "    running 1 test",
+          "    test exec_server_runs_ordinary_requests_serially_by_default ... ok",
+          "",
+          "    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.39s",
+          "",
+          "",
+          "────────────",
+          "     Summary [   0.640s] 6 tests run: 6 passed, 0 skipped"
+        ],
+        "timed_out": false,
+        "timeout_seconds": 2400
+      }
+    ]
+  },
+  "final_fix": {
+    "argv": [
+      "/usr/bin/systemd-run",
+      "--user",
+      "--scope",
+      "--quiet",
+      "--property=MemoryMax=16G",
+      "--property=CPUQuota=200%",
+      "/usr/bin/nice",
+      "-n",
+      "10",
+      "/home/qian-qi/.cargo/bin/just",
+      "fix",
+      "-p",
+      "codex-hepta-supervisor",
+      "--lib",
+      "--test",
+      "daemon_product",
+      "--test",
+      "paired_process_product",
+      "--locked",
+      "--offline"
+    ],
+    "collateral_restored": 0,
+    "cwd": "/home/qian-qi/work/control-protocol-fixtures-3346/repo",
+    "elapsed_seconds": 16.550343990325928,
+    "exit_code": 0,
+    "outputs": {
+      "stderr": {
+        "git_blob_sha": "1d839d23fbef4c4343d5208a0f6c3b7af7b58a0f",
+        "path": "/home/qian-qi/work/control-protocol-fixtures-3346/fix-portable-v5.stderr",
+        "sha256": "775c7d4e67edf58e8c532b01c24b36873b1d7a9c90c84ed3461308c8cd30db8b",
+        "size": 27682
+      },
+      "stdout": {
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "/home/qian-qi/work/control-protocol-fixtures-3346/fix-portable-v5.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    "source_after": [
+      {
+        "git_blob_sha": "1de0d55f8db78946aacba61a1d8f447628372029",
+        "path": "codex-rs/hepta-supervisor/src/lib.rs",
+        "sha256": "774afe26fde3bfa16e62eaa704a8d73c10e533bfa631930b2c3a1abc897fc8d3",
+        "size": 7687
+      },
+      {
+        "git_blob_sha": "84a2d3bfe81e76e66b721ab950dcdc8da2a126ad",
+        "path": "codex-rs/hepta-supervisor/src/unix.rs",
+        "sha256": "3c9fde9b20d7515c1813084b4a3e4dd8979795278d749c83e6c58fb06dbd6fc1",
+        "size": 29072
+      },
+      {
+        "git_blob_sha": "daf39631dceebd0aa68a8e2e14448dc69ffe5f04",
+        "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+        "sha256": "0d46a885c32a577c3d8f3c792d69dd293c31e5f12c5fed9b1b855e972829e422",
+        "size": 9990
+      },
+      {
+        "git_blob_sha": "ea256945e7c9c551b3f3942ba41774f059c2bcfc",
+        "path": "codex-rs/hepta-supervisor/src/control_io.rs",
+        "sha256": "5daaa1fc376ce5da77a0515b201c4786e5bbe84e78ab96171606d44226ec2adb",
+        "size": 526
+      },
+      {
+        "git_blob_sha": "9fd7aec9e10f39f887ae5d9550224c42dd419ec6",
+        "path": "codex-rs/hepta-supervisor/src/control_io_tests.rs",
+        "sha256": "936245abb4bb042978f37def59a4d1e07347247bebe2268821a7a00894665736",
+        "size": 2799
+      },
+      {
+        "git_blob_sha": "0c92541b79e8c2371005f35fc77770803719dde2",
+        "path": "codex-rs/exec-server/tests/process.rs",
+        "sha256": "3dfe9ad85a5a0ca16277ad2233e1eab205a77429709b542d424c54cca2e0f4df",
+        "size": 26532
+      },
+      {
+        "git_blob_sha": "6ab5b7e48b4aa88ee3bcdb032ae3fd7abf1b1d4c",
+        "path": "codex-rs/exec-server/tests/common/exec_server.rs",
+        "sha256": "34c4faaee161ab8599033ea530ede6fd86f624ee614a40640dcbacb06cd6fc9b",
+        "size": 13815
+      },
+      {
+        "git_blob_sha": "a4ce89c9668c89b524d95fee20c18a6a61b3119d",
+        "path": "codex-rs/exec-server/tests/support/session_resume.rs",
+        "sha256": "56f316c76fcc98fd6219df733564be3e7d1cc6592eb99f356783b971d832d03c",
+        "size": 2232
+      }
+    ],
+    "source_before": [
+      {
+        "git_blob_sha": "1de0d55f8db78946aacba61a1d8f447628372029",
+        "path": "codex-rs/hepta-supervisor/src/lib.rs",
+        "sha256": "774afe26fde3bfa16e62eaa704a8d73c10e533bfa631930b2c3a1abc897fc8d3",
+        "size": 7687
+      },
+      {
+        "git_blob_sha": "84a2d3bfe81e76e66b721ab950dcdc8da2a126ad",
+        "path": "codex-rs/hepta-supervisor/src/unix.rs",
+        "sha256": "3c9fde9b20d7515c1813084b4a3e4dd8979795278d749c83e6c58fb06dbd6fc1",
+        "size": 29072
+      },
+      {
+        "git_blob_sha": "daf39631dceebd0aa68a8e2e14448dc69ffe5f04",
+        "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+        "sha256": "0d46a885c32a577c3d8f3c792d69dd293c31e5f12c5fed9b1b855e972829e422",
+        "size": 9990
+      },
+      {
+        "git_blob_sha": "ea256945e7c9c551b3f3942ba41774f059c2bcfc",
+        "path": "codex-rs/hepta-supervisor/src/control_io.rs",
+        "sha256": "5daaa1fc376ce5da77a0515b201c4786e5bbe84e78ab96171606d44226ec2adb",
+        "size": 526
+      },
+      {
+        "git_blob_sha": "9fd7aec9e10f39f887ae5d9550224c42dd419ec6",
+        "path": "codex-rs/hepta-supervisor/src/control_io_tests.rs",
+        "sha256": "936245abb4bb042978f37def59a4d1e07347247bebe2268821a7a00894665736",
+        "size": 2799
+      },
+      {
+        "git_blob_sha": "0c92541b79e8c2371005f35fc77770803719dde2",
+        "path": "codex-rs/exec-server/tests/process.rs",
+        "sha256": "3dfe9ad85a5a0ca16277ad2233e1eab205a77429709b542d424c54cca2e0f4df",
+        "size": 26532
+      },
+      {
+        "git_blob_sha": "6ab5b7e48b4aa88ee3bcdb032ae3fd7abf1b1d4c",
+        "path": "codex-rs/exec-server/tests/common/exec_server.rs",
+        "sha256": "34c4faaee161ab8599033ea530ede6fd86f624ee614a40640dcbacb06cd6fc9b",
+        "size": 13815
+      },
+      {
+        "git_blob_sha": "a4ce89c9668c89b524d95fee20c18a6a61b3119d",
+        "path": "codex-rs/exec-server/tests/support/session_resume.rs",
+        "sha256": "56f316c76fcc98fd6219df733564be3e7d1cc6592eb99f356783b971d832d03c",
+        "size": 2232
+      }
+    ],
+    "source_unchanged": true,
+    "tests_run": false
+  },
+  "final_fmt": {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "fmt",
+      "--base",
+      "7e1bba017888db783166a525d664d9de10936e88"
+    ],
+    "collateral_restored": 0,
+    "cwd": "/home/qian-qi/work/control-protocol-fixtures-3346/repo",
+    "elapsed_seconds": 0.19335222244262695,
+    "exit_code": 0,
+    "outputs": {
+      "stderr": {
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "/home/qian-qi/work/control-protocol-fixtures-3346/fmt-portable-v5.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "stdout": {
+        "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "/home/qian-qi/work/control-protocol-fixtures-3346/fmt-portable-v5.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    "source_after": [
+      {
+        "git_blob_sha": "1de0d55f8db78946aacba61a1d8f447628372029",
+        "path": "codex-rs/hepta-supervisor/src/lib.rs",
+        "sha256": "774afe26fde3bfa16e62eaa704a8d73c10e533bfa631930b2c3a1abc897fc8d3",
+        "size": 7687
+      },
+      {
+        "git_blob_sha": "84a2d3bfe81e76e66b721ab950dcdc8da2a126ad",
+        "path": "codex-rs/hepta-supervisor/src/unix.rs",
+        "sha256": "3c9fde9b20d7515c1813084b4a3e4dd8979795278d749c83e6c58fb06dbd6fc1",
+        "size": 29072
+      },
+      {
+        "git_blob_sha": "daf39631dceebd0aa68a8e2e14448dc69ffe5f04",
+        "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+        "sha256": "0d46a885c32a577c3d8f3c792d69dd293c31e5f12c5fed9b1b855e972829e422",
+        "size": 9990
+      },
+      {
+        "git_blob_sha": "ea256945e7c9c551b3f3942ba41774f059c2bcfc",
+        "path": "codex-rs/hepta-supervisor/src/control_io.rs",
+        "sha256": "5daaa1fc376ce5da77a0515b201c4786e5bbe84e78ab96171606d44226ec2adb",
+        "size": 526
+      },
+      {
+        "git_blob_sha": "9fd7aec9e10f39f887ae5d9550224c42dd419ec6",
+        "path": "codex-rs/hepta-supervisor/src/control_io_tests.rs",
+        "sha256": "936245abb4bb042978f37def59a4d1e07347247bebe2268821a7a00894665736",
+        "size": 2799
+      },
+      {
+        "git_blob_sha": "0c92541b79e8c2371005f35fc77770803719dde2",
+        "path": "codex-rs/exec-server/tests/process.rs",
+        "sha256": "3dfe9ad85a5a0ca16277ad2233e1eab205a77429709b542d424c54cca2e0f4df",
+        "size": 26532
+      },
+      {
+        "git_blob_sha": "6ab5b7e48b4aa88ee3bcdb032ae3fd7abf1b1d4c",
+        "path": "codex-rs/exec-server/tests/common/exec_server.rs",
+        "sha256": "34c4faaee161ab8599033ea530ede6fd86f624ee614a40640dcbacb06cd6fc9b",
+        "size": 13815
+      },
+      {
+        "git_blob_sha": "a4ce89c9668c89b524d95fee20c18a6a61b3119d",
+        "path": "codex-rs/exec-server/tests/support/session_resume.rs",
+        "sha256": "56f316c76fcc98fd6219df733564be3e7d1cc6592eb99f356783b971d832d03c",
+        "size": 2232
+      }
+    ],
+    "source_before": [
+      {
+        "git_blob_sha": "1de0d55f8db78946aacba61a1d8f447628372029",
+        "path": "codex-rs/hepta-supervisor/src/lib.rs",
+        "sha256": "774afe26fde3bfa16e62eaa704a8d73c10e533bfa631930b2c3a1abc897fc8d3",
+        "size": 7687
+      },
+      {
+        "git_blob_sha": "84a2d3bfe81e76e66b721ab950dcdc8da2a126ad",
+        "path": "codex-rs/hepta-supervisor/src/unix.rs",
+        "sha256": "3c9fde9b20d7515c1813084b4a3e4dd8979795278d749c83e6c58fb06dbd6fc1",
+        "size": 29072
+      },
+      {
+        "git_blob_sha": "daf39631dceebd0aa68a8e2e14448dc69ffe5f04",
+        "path": "codex-rs/hepta-supervisor/src/daemon_client.rs",
+        "sha256": "0d46a885c32a577c3d8f3c792d69dd293c31e5f12c5fed9b1b855e972829e422",
+        "size": 9990
+      },
+      {
+        "git_blob_sha": "ea256945e7c9c551b3f3942ba41774f059c2bcfc",
+        "path": "codex-rs/hepta-supervisor/src/control_io.rs",
+        "sha256": "5daaa1fc376ce5da77a0515b201c4786e5bbe84e78ab96171606d44226ec2adb",
+        "size": 526
+      },
+      {
+        "git_blob_sha": "9fd7aec9e10f39f887ae5d9550224c42dd419ec6",
+        "path": "codex-rs/hepta-supervisor/src/control_io_tests.rs",
+        "sha256": "936245abb4bb042978f37def59a4d1e07347247bebe2268821a7a00894665736",
+        "size": 2799
+      },
+      {
+        "git_blob_sha": "0c92541b79e8c2371005f35fc77770803719dde2",
+        "path": "codex-rs/exec-server/tests/process.rs",
+        "sha256": "3dfe9ad85a5a0ca16277ad2233e1eab205a77429709b542d424c54cca2e0f4df",
+        "size": 26532
+      },
+      {
+        "git_blob_sha": "6ab5b7e48b4aa88ee3bcdb032ae3fd7abf1b1d4c",
+        "path": "codex-rs/exec-server/tests/common/exec_server.rs",
+        "sha256": "34c4faaee161ab8599033ea530ede6fd86f624ee614a40640dcbacb06cd6fc9b",
+        "size": 13815
+      },
+      {
+        "git_blob_sha": "a4ce89c9668c89b524d95fee20c18a6a61b3119d",
+        "path": "codex-rs/exec-server/tests/support/session_resume.rs",
+        "sha256": "56f316c76fcc98fd6219df733564be3e7d1cc6592eb99f356783b971d832d03c",
+        "size": 2232
+      }
+    ],
+    "source_unchanged": true,
+    "tests_run": false
+  },
+  "full_platform_ci_for_final_commit": "pending"
+}
