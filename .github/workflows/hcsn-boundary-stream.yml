@@ -1,0 +1,61 @@
+name: HCSN observability of the complete boundary stream
+on:
+  push:
+    branches: ['research/hcsn-functional-metric-20261129']
+    paths:
+      - '.github/workflows/hcsn-boundary-stream.yml'
+      - 'qualification/hcsn_boundary_stream_20261129/stream.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  speech:
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [71, 137, 263]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch pinned physical reference, channel intervention and fixed protocol
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p hepta_spiking work
+          fetch() {
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/${GITHUB_REPOSITORY}/contents/$1?ref=$2" > "$3"
+          }
+          for name in __init__.py pricing.py network.py; do
+            fetch "qualification/hcsn-reference/hepta_spiking/$name" 896a2432ce7170cdd6ee2c39be4b830d3f83ae61 "hepta_spiking/$name"
+          done
+          fetch qualification/hcsn_time_consistency_20261129/torch_fv.py 2715eca9c45f9f53c4e8b17c0fb07d55fbc29dff work/torch_fv.py
+          fetch qualification/hcsn_spoken_arabic_20261129/study.py "$GITHUB_SHA" work/study.py
+          prefix=qualification/hcsn_boundary_stream_20261129
+          fetch "$prefix/stream.py" "$GITHUB_SHA" work/stream.py
+          fetch "$prefix/PROTOCOL.md" "$GITHUB_SHA" work/STREAM_PROTOCOL.md
+          fetch "$prefix/input/${{ matrix.seed }}/original.pt" "$GITHUB_SHA" work/original.pt
+          fetch "$prefix/input/${{ matrix.seed }}/training_ids.npy" "$GITHUB_SHA" work/training_ids.npy
+      - name: Install the original single-thread CPU stack
+        run: |
+          python -m pip install -q numpy==2.2.6 scipy==1.15.3
+          python -m pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Decode boundary trajectories and test eleven sealed readouts
+        run: |
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/work" /usr/bin/time -o process-time.txt -f '%e %U %S %M' python work/stream.py --seed ${{ matrix.seed }} --parent work/original.pt --ids work/training_ids.npy --data-dir source-data --out stream-result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hcsn-uci-stream-${{ matrix.seed }}
+          path: |
+            stream-result/
+            process-time.txt
+          if-no-files-found: warn
