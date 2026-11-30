@@ -37,13 +37,16 @@ class RolloverCountCell(nn.Module):
             raise ValueError('n must be a positive integer')
         if torch.any(noise<=0) or torch.any(ke<0) or torch.any(kp<0):
             raise ValueError('requires positive base noise and nonnegative gains')
-        z=self.coordinate(x,noise,ke,kp)+(n-1)*self.coordinate(d,noise,ke,kp)
+        if torch.any(d<=0) or torch.any(dead<0) or torch.any(time<0):
+            raise ValueError('requires a positive reset and nonnegative time and refractory duration')
+        immediate=(x<=0) & (time==0) & (n==1)
+        z=self.coordinate(torch.clamp_min(x,0.),noise,ke,kp)+(n-1)*self.coordinate(d,noise,ke,kp)
         active=time-(n-1)*dead
         t=torch.where(active>0,active,torch.ones_like(active))
         sd=torch.sqrt(t)
         logf=torch.logaddexp(torch.special.log_ndtr((-z-mu*t)/sd),
                              -2*mu*z+torch.special.log_ndtr((mu*t-z)/sd))
-        return torch.where(active>0,torch.exp(logf),torch.zeros_like(logf))
+        return torch.where(active>0,torch.exp(logf),immediate.to(logf.dtype))
 
 
 class RolloverBoundaryPair(nn.Module):

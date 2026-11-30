@@ -22,13 +22,17 @@ def prices(margin,boundary):
 
 
 def count_tail(margin,eta,noise,horizon,reset,refractory,n):
-    """Probability of >=n firings given positive starting/reset distances and fixed parameters.
+    """Probability of >=n firings for a fresh live cell and fixed parameters.
 
     Inputs may broadcast. Require n>=1, eta>=0, noise>0 and refractory>=0.
-    margin is the positive log(V/B) at the start of a forecast window.
+    A nonpositive initial margin is a fresh hit at time zero. Reset distances must be positive.
     """
     if not isinstance(n,int) or n<1:
         raise ValueError('n must be a positive integer')
+    if torch.any(eta<0) or torch.any(noise<=0) or torch.any(reset<=0) or torch.any(refractory<0) or torch.any(horizon<0):
+        raise ValueError('invalid gain, noise, reset distance, refractory duration or horizon')
+    immediate=(margin<=0) & (horizon==0) & (n==1)
+    margin=torch.clamp_min(margin,0.)
     active=horizon-(n-1)*refractory
     safe_time=torch.where(active>0,active,torch.ones_like(active))
     distance=margin+(n-1)*reset
@@ -39,7 +43,7 @@ def count_tail(margin,eta,noise,horizon,reset,refractory,n):
         distance+torch.special.log_ndtr((-running-distance)/sd))
     base=torch.log(2+eta)
     tilted=base-log_endowment(margin,eta)+(n-1)*(base-log_endowment(reset,eta))
-    return torch.where(active>0,torch.exp(tilted+log_laplace),torch.zeros_like(log_laplace))
+    return torch.where(active>0,torch.exp(tilted+log_laplace),immediate.to(log_laplace.dtype))
 
 
 class TwoLayerBoundaryPort(nn.Module):
@@ -57,7 +61,5 @@ class TwoLayerBoundaryPort(nn.Module):
         log_wall=self.wall_weight*(prob-.5)
         # The base receiver boundary is one. The coupon and put strike scale with this wall.
         remaining=log_receiver_value-log_wall
-        if torch.any(remaining<=0):
-            raise ValueError('receiver has already crossed the initial boundary')
         tail=count_tail(remaining,F.softplus(self.receiver_eta),a,t,d,refractory,2)
         return log_wall,tail
