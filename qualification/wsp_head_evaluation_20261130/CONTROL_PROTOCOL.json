@@ -2,14 +2,14 @@
   "schema": "hepta-cached-head-evaluation-manufactured-controls-v1",
   "status": "PENDING_CI_NO_PRIVATE_EVALUATION",
   "core": {
-    "commit": "d759d00d949f49d2fde43ad40ef6aa82fee64e0a",
+    "commit": null,
     "path": "qualification/wsp_head_evaluation_20261130/head_evaluation.py",
-    "bytes": 16674,
-    "sha256": "63db5c28c926b318a1c96260f2c3b914e05a69b4f498b91b2ee848ae641926b6"
+    "bytes": 17155,
+    "sha256": "71f7c81e3d0a3d291a4ac9f02b19ecdb56f7fd877439d7aead51a368aa941c93"
   },
   "tests": {
-    "bytes": 7796,
-    "sha256": "318f6d9016b048c9017cf1a6df7889a2da521219b8687eaee542826b1d62dae7",
+    "bytes": 8555,
+    "sha256": "e7662179bc7e8dd804b24bfdada3e29db2413107c4a99dce14d6e32b6ffde743",
     "count": 5
   },
   "public_class_excerpt": {
@@ -29,7 +29,7 @@
     "Complete 13056-byte temporary four-tensor proposal, protected26 tensors and full thirty-tensor restoration.",
     "Second-direction failure retains the first completed score matrix and unknown incomplete matrix work.",
     "Wrong cache order, nonfinite proposal and budget failure restore original state and remove owned hooks.",
-    "Unexpected protected tensor mutation from a manufactured callback is detected and restored."
+    "Mutation of one proposed center word after copy must refuse before any head; protected non-readout mutation must also refuse. Both restore all thirty tensors."
   ],
   "original_private_retrieval_metric_executed": false,
   "original_private_source_or_model_used": false,

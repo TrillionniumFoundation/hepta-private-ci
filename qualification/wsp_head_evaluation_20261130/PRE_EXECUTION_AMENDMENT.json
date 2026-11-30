@@ -1,0 +1,29 @@
+{
+  "schema": "hepta-cached-head-evaluation-pre-execution-amendment-v1",
+  "reason": "Root static review required the actual four target tensors to equal the original proposal slices before any forward, beyond the existing protected26 equality gate.",
+  "previous_source": "be59de3def9d1ee7b6c22a8aecc931c913a70eb0",
+  "previous_core_sha256": "63db5c28c926b318a1c96260f2c3b914e05a69b4f498b91b2ee848ae641926b6",
+  "previous_controls": {
+    "passed": 5,
+    "seconds": 0.174,
+    "run_id": 46386728559,
+    "job_id": 141738811672,
+    "full_log": {
+      "bytes": 33194,
+      "sha256": "dc4f4a87d502c7e7c233ef2599dd69cde73db24408f963fe7c4e97eddb4f4824"
+    }
+  },
+  "core": {
+    "bytes": 17155,
+    "sha256": "71f7c81e3d0a3d291a4ac9f02b19ecdb56f7fd877439d7aead51a368aa941c93"
+  },
+  "tests": {
+    "bytes": 8555,
+    "sha256": "e7662179bc7e8dd804b24bfdada3e29db2413107c4a99dce14d6e32b6ffde743"
+  },
+  "new_control": "Existing mutation test now injects a center word change through the budget callback after proposal copy; it requires FAILED with zero attempted heads and all thirty tensors restored.",
+  "original_private_models_before_amendment": 0,
+  "new_private_models": 0,
+  "fresh_protocol_changed": false,
+  "actual_validation": "Pending new source CI; prior control success does not qualify this revision."
+}

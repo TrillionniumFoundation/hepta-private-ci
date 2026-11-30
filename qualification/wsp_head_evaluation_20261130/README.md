@@ -15,7 +15,9 @@ The caller still owns the original panel semantics and feature provenance.
 
 A proposal is exactly13,056 little-endian float32 bytes, ordered as center,
 head0, head1, head2. None selects KEEP. Nonfinite or malformed proposals fail.
-The other26 tensors must remain byte-identical throughout the evaluation.
+Before any forward, all four target tensor shapes and raw words must exactly
+match the corresponding slices of the complete proposal. The other26 tensors
+must remain byte-identical throughout the evaluation.
 
 The instance feat method temporarily serves only the matching cache slices.
 Pre/post hooks check every original batch32 index sequence and count actual

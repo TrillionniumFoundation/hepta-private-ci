@@ -168,6 +168,15 @@ def evaluate(net, namespace, caches, sets, original_state_pins, proposal, work,
             tick("proposal_words_written", 3264)
         trial_pins = state_pins(net, tick)
         tick("whole_state_word_checks", 1047612)
+        if proposal is not None:
+            offset = 0
+            for name, shape in zip(EDIT_NAMES, EDIT_SHAPES):
+                extent = math.prod(shape)*4
+                expected = dict(shape=list(shape), **pin(proposal[offset:offset+extent]))
+                if trial_pins[name] != expected:
+                    raise ValueError("proposal tensor words changed before forward")
+                offset += extent
+            tick("proposal_tensor_word_bindings_completed", 4)
         if any(trial_pins[n] != pre_pins[n] for n in pre_pins if n not in EDIT_NAMES):
             raise ValueError("proposal changed a protected model tensor")
         if proposal is None and trial_pins != pre_pins:

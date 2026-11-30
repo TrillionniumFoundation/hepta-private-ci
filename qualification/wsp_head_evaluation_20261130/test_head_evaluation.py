@@ -150,8 +150,21 @@ class Controls(unittest.TestCase):
         self.assertNotIn("feat", net.__dict__)
         self.assertEqual(len(net._forward_hooks)+len(net._forward_pre_hooks), 0)
 
-    def test_unexpected_protected_tensor_mutation_is_detected_and_restored(self):
+    def test_unexpected_proposal_or_protected_tensor_mutation_is_detected_and_restored(self):
         ns, net, caches, sets, pins = fixture()
+        work, injected = {}, []
+        def fault():
+            if work.get("proposal_words_written") == 3264 and not injected:
+                with torch.no_grad():
+                    net.center[0, 0].add_(0.25)
+                injected.append(True)
+        rejected = H.evaluate(net, ns, caches, sets, pins, proposal_for(net), work, fault)
+        self.assertEqual(rejected["receipt"]["status"], "FAILED")
+        self.assertTrue(rejected["receipt"]["all_state_restored"])
+        self.assertEqual(len(injected), 1)
+        self.assertNotIn("cached_head_calls_attempted", rejected["receipt"]["work"])
+        self.assertIn("proposal tensor words", rejected["receipt"]["errors"][0]["message"])
+        self.assertEqual(H.state_pins(net), pins)
         ns["mutate_protected"] = True
         result = H.evaluate(net, ns, caches, sets, pins, None, {})
         self.assertEqual(result["receipt"]["status"], "FAILED")

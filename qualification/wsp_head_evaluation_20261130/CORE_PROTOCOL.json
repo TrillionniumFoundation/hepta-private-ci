@@ -3,8 +3,8 @@
   "status": "DRAFT_NO_PRIVATE_MODEL_EXECUTION",
   "source_files": {
     "head_evaluation.py": {
-      "bytes": 16674,
-      "sha256": "63db5c28c926b318a1c96260f2c3b914e05a69b4f498b91b2ee848ae641926b6"
+      "bytes": 17155,
+      "sha256": "71f7c81e3d0a3d291a4ac9f02b19ecdb56f7fd877439d7aead51a368aa941c93"
     }
   },
   "interface": "evaluate(net, namespace, caches, sets, original_state_pins, proposal, work, budget)",
@@ -39,7 +39,7 @@
   ],
   "source_authority": "The caller authenticates original source, class, functions, panel identities, all model words and feature cache provenance before calling; this core does not confer that authority.",
   "cache_contract": "Three ordered int64 index vectors with F32[Nj,64] features on the model device; unequal view counts allowed, speech/text equal and integer multiples of image count.",
-  "execution": "Call supplied original collect and original forward/normalization, batch32 with exact index order, then original six and original rank with a counting wrapper; no encoder fallback.",
+  "execution": "Call supplied original collect and original forward/normalization, batch32 with exact index order, then original six and original rank with a counting wrapper; no encoder fallback. Before any forward, each target tensor must exactly match its corresponding proposal-byte slice.",
   "restoration": "Finally remove owned hooks, restore prior instance feat and namespace rank, copy and verify all thirty tensor word arrays. Failed restoration is never COMPLETED.",
   "work": "Attempted/completed head calls and rows; six-matrix requested/completed entries, incomplete rank prefix remains unknown. Whole-state and cache work, function-entry CPU/wall are recorded; imports/setup/outer packaging belong to the caller.",
   "limits": {
