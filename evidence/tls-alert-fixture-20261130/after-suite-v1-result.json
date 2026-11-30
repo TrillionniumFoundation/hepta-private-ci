@@ -1,0 +1,90 @@
+{
+  "argv": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "-p",
+    "codex-http-client",
+    "--locked",
+    "--offline"
+  ],
+  "cwd": "/home/qian-qi/work/tls-alert-fixture-3346/repo/codex-rs",
+  "started_unix": 1796009627.7162104,
+  "source": {
+    "base": "e82fc1b599618b0922f7950dd820180f3eda03e2",
+    "production_unchanged": true,
+    "files": [
+      {
+        "path": "codex-rs/http-client/src/route_aware_tls_fallback_tests.rs",
+        "sha256": "6d3fafe2bf3581da8f52b48b55e62ff1aa880ea39977253877854262f01a7e21",
+        "bytes": 19212,
+        "git_blob": "6661e72023fa118bfd2bf9d5f9cec69d15696b92"
+      },
+      {
+        "path": "codex-rs/http-client/src/route_aware_tls_alert_fixture.rs",
+        "sha256": "173fb4ae73089d1f8b86d783160fedebbd347958f0b1eac43bece153e2fa074b",
+        "bytes": 3655,
+        "git_blob": "096571cc77a6c418dd7f6bc4fd0724691672ebcd"
+      },
+      {
+        "path": "codex-rs/http-client/src/route_aware_tls_alert_drain_tests.rs",
+        "sha256": "863231fe003b1564474f2f3aeb7481fb2f27a1a14ef83efb5b13657a4c4c768d",
+        "bytes": 1692,
+        "git_blob": "42820f841dac6b1b095eed3b1fcd20f3a9cd910c"
+      }
+    ],
+    "original_large_record_regression_unchanged": true
+  },
+  "ended_unix": 1796009631.9875464,
+  "exit_code": 0,
+  "source_unchanged": true,
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "bytes": 16490,
+    "sha256": "b88c775a024da34f17edf594078003c2447219434044361d4635ed8ab6c842bd"
+  },
+  "summary": [
+    "        PASS [   0.016s] codex-http-client transport::tests::disabled_request_logging_suppresses_transport_url_and_body",
+    "        PASS [   0.056s] codex-http-client outbound_proxy::tests::redirect_coverage_tests::route_aware_pool_retains_credentials_for_same_origin_and_route",
+    "        PASS [   0.066s] codex-http-client outbound_proxy::tests::route_aware_pool_logs_only_the_final_redirect_outcome",
+    "        PASS [   0.055s] codex-http-client route_aware_client_pool::tests::request_failures_classify_real_untrusted_certificate_handshakes",
+    "        PASS [   0.054s] codex-http-client route_aware_client_pool::tests::tls_fallback_pool_reselects_routes_for_each_redirect_hop",
+    "        PASS [   0.004s] codex-http-client::ca_env rejects_empty_pem_file_with_hint",
+    "        PASS [   0.015s] codex-http-client transport::tests::enabled_request_logging_emits_transport_url_and_body",
+    "        PASS [   0.004s] codex-http-client::ca_env rejects_malformed_pem_with_hint",
+    "        PASS [   0.055s] codex-http-client outbound_proxy::tests::redirect_coverage_tests::route_aware_pool_strips_credentials_on_cross_origin_redirect",
+    "        PASS [   0.035s] codex-http-client tls_backend_fallback::tests::cached_rustls_clients_are_reused_for_the_same_outbound_route",
+    "        PASS [   0.072s] codex-http-client route_aware_client_pool::tests::forwards_exact_urls_and_caches_clients_by_resolved_route",
+    "        PASS [   0.080s] codex-http-client client_builder::pinned_https_tests::pinned_https_isolates_ambient_authority_and_redirects",
+    "        PASS [   0.025s] codex-http-client::ca_env accepts_openssl_trusted_certificate",
+    "        PASS [   0.027s] codex-http-client::ca_env accepts_bundle_with_crl",
+    "        PASS [   0.041s] codex-http-client tls_backend_fallback::tests::evicting_a_destination_removes_its_unshared_route_client",
+    "        PASS [   0.026s] codex-http-client::ca_env falls_back_to_ssl_cert_file",
+    "        PASS [   0.041s] codex-http-client tls_backend_fallback::tests::cached_rustls_destinations_remain_bounded_while_sharing_a_route_client",
+    "        PASS [   0.039s] codex-http-client tls_backend_fallback::tests::rustls_fallback_decisions_are_scoped_to_origin_and_outbound_route",
+    "        PASS [   0.017s] codex-http-client::ca_env uses_codex_ca_cert_env",
+    "        PASS [   0.023s] codex-http-client::ca_env prefers_codex_ca_cert_over_ssl_cert_file",
+    "        PASS [   0.026s] codex-http-client::ca_env handles_multi_certificate_bundle",
+    "        PASS [   0.085s] codex-http-client route_aware_client_pool::tests::no_redirect_pool_returns_redirect_response",
+    "        PASS [   0.071s] codex-http-client route_aware_client_pool::tls_fallback_tests::default_pool_does_not_retry_a_native_tls_protocol_failure",
+    "        PASS [   0.086s] codex-http-client outbound_proxy::redirect_integration_tests::route_aware_pool_re_resolves_redirects_and_logs_only_final_outcome",
+    "        PASS [   0.097s] codex-http-client route_aware_client_pool::tests::cached_tls_backend_only_changes_its_destination_and_route",
+    "        PASS [   0.080s] codex-http-client route_aware_client_pool::tls_fallback_tests::does_not_retry_a_non_replayable_streaming_request",
+    "        PASS [   0.081s] codex-http-client route_aware_client_pool::tls_fallback_tests::does_not_retry_a_cached_rustls_tls_protocol_failure",
+    "        PASS [   0.107s] codex-http-client outbound_proxy::tests::redirect_coverage_tests::route_aware_pool_sanitizes_redirected_failure_logs",
+    "        PASS [   0.088s] codex-http-client route_aware_client_pool::tls_fallback_tests::retries_a_tls_protocol_failure_when_request_url_contains_certificate_markers",
+    "        PASS [   0.090s] codex-http-client route_aware_client_pool::tls_fallback_tests::retries_a_native_tls_protocol_failure_once_with_rustls",
+    "        PASS [   0.067s] codex-http-client::ca_env posts_to_tls13_server_using_custom_ca_bundle",
+    "        PASS [   0.103s] codex-http-client route_aware_client_pool::tls_fallback_tests::retries_a_native_tls_failure_after_another_request_caches_rustls",
+    "        PASS [   0.101s] codex-http-client route_aware_client_pool::tls_fallback_tests::successful_rustls_fallback_replays_the_request_and_reuses_the_destination",
+    "        PASS [   0.074s] codex-http-client::ca_env posts_to_token_origin_through_tls_intercepting_proxy_with_custom_ca_bundle",
+    "        PASS [   0.145s] codex-http-client route_aware_client_pool::tests::disabled_pool_logging_does_not_expose_request_or_response_data",
+    "        PASS [   0.145s] codex-http-client route_aware_client_pool::tests::rejects_redirects_beyond_the_limit",
+    "        PASS [   0.382s] codex-http-client route_aware_client_pool::tests::bounds_cached_routes_and_rebuilds_an_evicted_route",
+    "        PASS [   2.006s] codex-http-client route_aware_client_pool::tests::request_timeout_is_shared_across_redirect_hops",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "     Summary [   2.021s] 94 tests run: 94 passed, 0 skipped"
+  ]
+}
