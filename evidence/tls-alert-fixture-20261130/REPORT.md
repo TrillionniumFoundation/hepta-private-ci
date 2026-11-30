@@ -18,7 +18,7 @@ All tests ran in an isolated copy with a fresh target directory on ROG/Linux, Ru
 4. The first just fmt exited 2 because the isolated promisor object database lacked an exact parent Supervisor blob needed by the formatter's Git scope. This was a real formatting command failure, not a test failure. Its raw stderr and receipt are retained. Eight exact parent blobs were then inserted from already verified local bytes, with their Git object identities checked; no network fallback or source alteration was used for this step.
 5. The next just fmt and scoped git diff --check exited 0. Only rustfmt's expansion of the helper's final error closure changed the passing source. The parent fixture and regression remained byte-identical. No tests ran after final fix/fmt, in accordance with the repository workflow.
 
-The before log SHA256 is fb4e3c45db417ac7bc14cdc51160fea4b462c19792f4deb7ab5645a91f889bbf; the passing suite log is b88c775a024da34f17edf594078003c2447219434044361d4635ed8ab6c842bd. The three structured run/finalization receipts and independent review are committed in this draft. Complete raw local logs, runners and frozen source epochs remain retained on the remote host. A packaging terminal was acknowledged, but its completion/archive could not be read after the remote connection failed. The full raw archive is pending retrieval; this commit does not claim that it is attached.
+The before log SHA256 is fb4e3c45db417ac7bc14cdc51160fea4b462c19792f4deb7ab5645a91f889bbf; the passing suite log is b88c775a024da34f17edf594078003c2447219434044361d4635ed8ab6c842bd. Full retained logs, commands, source manifests and frozen source epochs are in EVIDENCE.tar.xz and indexed by FILES.json. RESULTS.json retains the structured run outcomes.
 
 ## Independent source review and exact limits
 
@@ -28,8 +28,12 @@ The regression constructs a complete record for the rejecting fixture, not a pro
 
 ## Provenance
 
-The included macOS log is explicitly a labelled excerpt with the SHA256 of the complete retrieved job log and its original URL; it is not represented as a full CI-log archive. The complete local before/after/lint/format logs are retained on the remote host and await archive retrieval. Build and tooling failures have not been overwritten. Packaging session dpty-f860c591a10b0834a680b67c4c80fc379c2bc9d49ef364b0d336513b514b4d08 has a retained acknowledged identity; failed readback is not reclassified as packaging success or replayed as a new job.
+The included macOS log is explicitly a labelled excerpt with the SHA256 of the complete retrieved job log and its original URL; it is not represented as a full CI-log archive. The complete local before/after/lint/format logs are archived. Build and tooling failures are retained rather than overwritten.
 
 Protocol basis: RFC 9293 section 3.6.1 describes half-duplex close and reset on discarded unread data (https://www.rfc-editor.org/rfc/rfc9293.html#section-3.6.1); Rust TcpStream shutdown documents half-close behavior (https://doc.rust-lang.org/std/net/struct.TcpStream.html#method.shutdown). These explain the failure mechanism; the concrete reproduction supplies the implementation evidence.
 
 Publication uses the already verified ProfHepta GitHub connector after the existing HeptaRuntime publication-channel timeout. This draft does not merge, approve, deploy or change branch protection.
+
+## Archive retrieval completion
+
+The originally acknowledged packaging terminal dpty-f860c591a10b0834a680b67c4c80fc379c2bc9d49ef364b0d336513b514b4d08 was later read successfully with exit 0 and output_complete=true. Earlier SSH read failures were retained; the packaging operation was not replayed. The 22,788-byte archive contains 38 members (37 listed raw/source/runner/review/CI entries plus its embedded FILES.json). Archive SHA256: b65b844fb7862c8ab921c047735aa1173cf61c3313fb1d239292e0126dd5ae11. Root independently verified the retrieved archive bytes and Git blob, retrieved FILES.json, and reconstructed RESULTS.json byte-for-byte from the already-read original receipts; its SHA256 matches the packaging receipt exactly. This evidence-only continuation changes none of the three source files and does not rerun tests.
