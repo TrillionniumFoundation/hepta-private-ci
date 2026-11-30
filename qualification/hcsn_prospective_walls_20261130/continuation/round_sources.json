@@ -1,0 +1,66 @@
+{
+  "report_sha256": [
+    {
+      "round": 7,
+      "report_sha256": "70fc93ab81697b661419afe93bb0d1e9d8b4e10e66f9ee569a5d8c6f037144ba"
+    },
+    {
+      "round": 8,
+      "report_sha256": "f6d051f0b13ed7139485dc913ec27e772a80af5a7dab6facd63fc7f9f2b0dfc4"
+    },
+    {
+      "round": 9,
+      "report_sha256": "86351a65beecb241a4bef801ff87f511caba2bca627bf743bd0d2864442b158e"
+    }
+  ],
+  "source_artifacts": [
+    {
+      "artifact": "0007/conclusion.md",
+      "sha256": "1a314ed2875a477f3fb67204d0041b63bee8f175fd3a09b33e7a77f713011cb9"
+    },
+    {
+      "artifact": "0007/work/verification.json",
+      "sha256": "db2f52370156907dc359544e25db8f7e68433ef7db930881eb368a34f78e8b92"
+    },
+    {
+      "artifact": "0008/conclusion.md",
+      "sha256": "1750d3ee91bbaf1d2f448bde58e71ba8e9ae14ea65f00d03ca58384017280a9f"
+    },
+    {
+      "artifact": "0008/work/verification.json",
+      "sha256": "1e56d7492bdba31394c4bbd14cf702d90b9afd22296d8f81183a932d7489f0c3"
+    },
+    {
+      "artifact": "0009/work/physionet/VERIFIED.json",
+      "sha256": "59e1b3e953128700d7dd234db441dd70d0aaa9edfb738a000a2ee249295ea974"
+    }
+  ],
+  "round_7": {
+    "evaluation": "isolated evaluation and cold load",
+    "files_checked": 55,
+    "frames": 96,
+    "worst_prediction_error": 1.234568003383174e-13,
+    "default_daemon_observed": false
+  },
+  "round_8": {
+    "evaluation": "twelve-bin state recoverability at certified model points",
+    "additional_state_coordinates_required_and_sufficient": 8,
+    "single_stream_local_horizon": 9,
+    "local_inverse_noise_gain_order": 263000000
+  },
+  "round_9": {
+    "evaluation": "physionet packet erasure study",
+    "held_labels": [
+      694,
+      103
+    ],
+    "verified_real_packet_masks": 1024,
+    "decoded_exact_from_frame": 4,
+    "following_physical_wall_rms": [
+      0.00519,
+      0.00863
+    ],
+    "conclusion_file_bytes_at_listing": 0
+  },
+  "additional_independent_electrophysiology_donors_in_these_three_reports": 0
+}
