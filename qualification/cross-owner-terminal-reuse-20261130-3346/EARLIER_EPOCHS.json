@@ -1,0 +1,421 @@
+[
+  {
+    "epoch": "check-v1",
+    "record": "check-v1-result.json",
+    "record_identity": {
+      "sha256": "6d0d1f54011f7198c01499fd500827258c56b7ea825b0fb7f7159595015b7ca7",
+      "git_blob": "5a3cda57452c72dc677783b7d407e34c1cb258d5",
+      "bytes": 1645,
+      "lines": 32
+    },
+    "log": "check-v1.log",
+    "log_identity": {
+      "sha256": "7fa4b40e1498eee53bb62c9ae6e01558798ff0f669e53f957e2c73366d1fcbb6",
+      "git_blob": "9c9944a4082495a4993accc51e182693aa1fae6a",
+      "bytes": 87517,
+      "lines": 1916
+    },
+    "exit_code": 0,
+    "reported_summary": [],
+    "command": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "check",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "--locked",
+      "--offline"
+    ],
+    "record_keys": [
+      "command",
+      "cwd",
+      "source_before",
+      "started_unix_ms",
+      "source_context",
+      "canonical_native_code",
+      "private_target",
+      "exit_code",
+      "elapsed_seconds",
+      "source_after",
+      "source_unchanged",
+      "log_sha256"
+    ]
+  },
+  {
+    "epoch": "check-v2",
+    "record": "check-v2-result.json",
+    "record_identity": {
+      "sha256": "54e4d29183cf20bbcd362890b4ba96898001827298b198b3582c38bcbbac5027",
+      "git_blob": "36d25696b398c0e8b73a0e1700c1b202caebccee",
+      "bytes": 1644,
+      "lines": 32
+    },
+    "log": "check-v2.log",
+    "log_identity": {
+      "sha256": "5e1bfb67ed680b78ecb3abc3cc653944465354ee14cef5019aa6397766e91678",
+      "git_blob": "83a883baccbf71f73cc7ce8c1f0def934e8756ed",
+      "bytes": 39861,
+      "lines": 916
+    },
+    "exit_code": 0,
+    "reported_summary": [],
+    "command": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "check",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "--locked",
+      "--offline"
+    ],
+    "record_keys": [
+      "command",
+      "cwd",
+      "source_before",
+      "started_unix_ms",
+      "source_context",
+      "canonical_native_code",
+      "private_target",
+      "exit_code",
+      "elapsed_seconds",
+      "source_after",
+      "source_unchanged",
+      "log_sha256"
+    ]
+  },
+  {
+    "epoch": "tests-v1",
+    "record": "tests-v1-result.json",
+    "record_identity": {
+      "sha256": "2bebed0bb33852af410000a12c2d9769f49974af52c22a2468a61f19ec0805bf",
+      "git_blob": "2c19abe05dc20503b002ad0b91ea042c0f2f0b72",
+      "bytes": 2801,
+      "lines": 42
+    },
+    "log": "tests-v1.log",
+    "log_identity": {
+      "sha256": "fdbbb402b58670aa02158efe2208a1d8b212abab9612be2be564531b197a862b",
+      "git_blob": "44be2f2387706a4d913ec479a2cbd69b0a1272e5",
+      "bytes": 359,
+      "lines": 8
+    },
+    "exit_code": 101,
+    "reported_summary": [
+      "error: no such command: `nextest`"
+    ],
+    "command": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "cross_owner_terminal",
+      "--locked",
+      "--offline"
+    ],
+    "record_keys": [
+      "command",
+      "cwd",
+      "source_before",
+      "started_unix_ms",
+      "source_context",
+      "canonical_native_code",
+      "private_target",
+      "credentials_and_observations",
+      "exit_code",
+      "elapsed_seconds",
+      "source_after",
+      "source_unchanged",
+      "log_sha256"
+    ]
+  },
+  {
+    "epoch": "tests-v2",
+    "record": "tests-v2-result.json",
+    "record_identity": {
+      "sha256": "956a2a3b901c6afbe218d05e94d75d8c89fbd71f0620718b8da9c83f33011f09",
+      "git_blob": "85e70cb3df8a1b756aa8ec5ef12ae2f0ae4bce40",
+      "bytes": 2799,
+      "lines": 42
+    },
+    "log": "tests-v2.log",
+    "log_identity": {
+      "sha256": "9af87445aed93b1447c5b4f77ee9276f7be6df93455370047197a1014da0a7df",
+      "git_blob": "f0d7781094181387daad7429235c45ae2137df75",
+      "bytes": 112778,
+      "lines": 2194
+    },
+    "exit_code": 100,
+    "reported_summary": [
+      "Starting 6 tests across 1 binary (227 tests skipped)",
+      "Summary [   0.361s] 6 tests run: 0 passed, 6 failed, 227 skipped"
+    ],
+    "command": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "cross_owner_terminal",
+      "--locked",
+      "--offline"
+    ],
+    "record_keys": [
+      "command",
+      "cwd",
+      "source_before",
+      "started_unix_ms",
+      "source_context",
+      "canonical_native_code",
+      "private_target",
+      "credentials_and_observations",
+      "exit_code",
+      "elapsed_seconds",
+      "source_after",
+      "source_unchanged",
+      "log_sha256"
+    ]
+  },
+  {
+    "epoch": "tests-v3",
+    "record": "tests-v3-result.json",
+    "record_identity": {
+      "sha256": "89d4846affb3e79138da617c85b4e63f949bad57a1d93eca54a5e1f659f3e52c",
+      "git_blob": "c82a664d59bac28d8eaefa22bcc6238633f39faf",
+      "bytes": 2799,
+      "lines": 42
+    },
+    "log": "tests-v3.log",
+    "log_identity": {
+      "sha256": "0ac86eec52030b311174626d808edd0f09a4f45edbe242a3b5642f77ca6077f4",
+      "git_blob": "abc0ba23d3f33f3f1444fa8145de0abe7fddbd1e",
+      "bytes": 71406,
+      "lines": 1368
+    },
+    "exit_code": 100,
+    "reported_summary": [
+      "Starting 6 tests across 1 binary (227 tests skipped)",
+      "Summary [   0.960s] 6 tests run: 0 passed, 6 failed, 227 skipped"
+    ],
+    "command": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "cross_owner_terminal",
+      "--locked",
+      "--offline"
+    ],
+    "record_keys": [
+      "command",
+      "cwd",
+      "source_before",
+      "started_unix_ms",
+      "source_context",
+      "canonical_native_code",
+      "private_target",
+      "credentials_and_observations",
+      "exit_code",
+      "elapsed_seconds",
+      "source_after",
+      "source_unchanged",
+      "log_sha256"
+    ]
+  },
+  {
+    "epoch": "tests-v4",
+    "record": "tests-v4-result.json",
+    "record_identity": {
+      "sha256": "f06169bd8b1e5ab52155a0427003fc1314b1172f3e1429eb3270dda0663d1ac3",
+      "git_blob": "3000d45c0675e6cbffda2c497bceee5cb4d3eb5b",
+      "bytes": 3291,
+      "lines": 46
+    },
+    "log": "tests-v4.log",
+    "log_identity": {
+      "sha256": "c62e68e6bfcc9cd06db82f646f9553fc3cf641f69c90b8876809a698622bef48",
+      "git_blob": "8f2812e58e4d11b96020920cd1695a031b037ba9",
+      "bytes": 72651,
+      "lines": 1399
+    },
+    "exit_code": 100,
+    "reported_summary": [
+      "Starting 6 tests across 1 binary (227 tests skipped)",
+      "Summary [   2.050s] 6 tests run: 0 passed, 6 failed, 227 skipped"
+    ],
+    "command": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "cross_owner_terminal",
+      "--locked",
+      "--offline"
+    ],
+    "record_keys": [
+      "command",
+      "cwd",
+      "source_before",
+      "started_unix_ms",
+      "source_context",
+      "canonical_native_code",
+      "private_target",
+      "credentials_and_observations",
+      "exit_code",
+      "elapsed_seconds",
+      "source_after",
+      "source_unchanged",
+      "log_sha256"
+    ]
+  },
+  {
+    "epoch": "cross-owner-v5",
+    "record": "cross-owner-v5/test-result.json",
+    "record_identity": {
+      "sha256": "5d041eb2f5b1d9d61c91c48c940024efd5b7b4c322d606a7de4bb7eccb5fe82b",
+      "git_blob": "e29489be1860ec78aae51cbcdc93e40aa9cd0ab6",
+      "bytes": 10785,
+      "lines": 228
+    },
+    "log": "cross-owner-v5/test.log",
+    "log_identity": {
+      "sha256": "c811e270d78d60f2fe96f3b4a21da2c37fde19657e78be9d14c44ab8f2105e97",
+      "git_blob": "370023e7e5705e77b686f93eea94fe7551881bd6",
+      "bytes": 76920,
+      "lines": 1458
+    },
+    "exit_code": 100,
+    "reported_summary": [
+      "Starting 8 tests across 1 binary (227 tests skipped)",
+      "Summary [   3.594s] 8 tests run: 0 passed, 8 failed, 227 skipped"
+    ],
+    "command": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "cross_owner_terminal",
+      "--locked",
+      "--offline"
+    ],
+    "record_keys": [
+      "command",
+      "cwd",
+      "source_before",
+      "started_unix_ms",
+      "workspace_git_head",
+      "canonical_native_code",
+      "canonical_ledger_overlay",
+      "scope",
+      "credentials",
+      "private_target",
+      "exit_code",
+      "elapsed_seconds",
+      "source_after",
+      "source_unchanged",
+      "log_sha256"
+    ]
+  },
+  {
+    "epoch": "cross-owner-v6",
+    "record": "cross-owner-v6/test-result.json",
+    "record_identity": {
+      "sha256": "4a457c230baf30e9b431b4ea3ede85af8246b822e0207267e4cbe4d6adae34d7",
+      "git_blob": "c9077365d4012225286c74bc2fa50fc54cf0718c",
+      "bytes": 10842,
+      "lines": 228
+    },
+    "log": "cross-owner-v6/test.log",
+    "log_identity": {
+      "sha256": "67553670e17cda308e3b20bfd87038ba4cb2dfbf16846a83f0c32e92d2e4c4a3",
+      "git_blob": "25e570af69f43527d4c3a55d2e848f877e2b7d42",
+      "bytes": 59484,
+      "lines": 1134
+    },
+    "exit_code": 0,
+    "reported_summary": [
+      "Starting 8 tests across 1 binary (227 tests skipped)",
+      "Summary [   2.548s] 8 tests run: 8 passed, 227 skipped"
+    ],
+    "command": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "cross_owner_terminal",
+      "--locked",
+      "--offline"
+    ],
+    "record_keys": [
+      "command",
+      "cwd",
+      "source_before",
+      "started_unix_ms",
+      "workspace_git_head",
+      "canonical_native_code",
+      "canonical_ledger_overlay",
+      "scope",
+      "credentials",
+      "private_target",
+      "exit_code",
+      "elapsed_seconds",
+      "source_after",
+      "source_unchanged",
+      "log_sha256"
+    ]
+  },
+  {
+    "epoch": "cross-owner+c3b-v7",
+    "record": "cross-owner-c3b-v7/test-result.json",
+    "record_identity": {
+      "sha256": "75e0521a55cb3c5216c1f2242a6fb7be11ef0abf03f3135c9b3a38fde5ee6b05",
+      "git_blob": "3405edccfc109c79aa740efd7148be7b676a7dcd",
+      "bytes": 12124,
+      "lines": 259
+    },
+    "log": "cross-owner-c3b-v7/test.log",
+    "log_identity": {
+      "sha256": "a453fbf7c3a967757b53538ef2c5075e1f90e5e09dfdfaadb0b32e19d7968099",
+      "git_blob": "d6fb2d3132ca83849c3a418f55385b10cb88dd1f",
+      "bytes": 70883,
+      "lines": 1257
+    },
+    "exit_code": 0,
+    "reported_summary": [
+      "Starting 16 tests across 1 binary (219 tests skipped)",
+      "Summary [   2.988s] 16 tests run: 16 passed, 219 skipped"
+    ],
+    "command": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "-E",
+      "test(cross_owner_terminal) | test(shared_terminal_runtime)",
+      "--success-output=immediate",
+      "--locked",
+      "--offline"
+    ],
+    "record_keys": [
+      "command",
+      "cwd",
+      "source_before",
+      "started_unix_ms",
+      "canonical_native_overlay",
+      "canonical_auth_layers",
+      "execution_checkout",
+      "scope",
+      "credentials",
+      "exit_code",
+      "elapsed_seconds",
+      "source_after",
+      "log_sha256",
+      "source_unchanged"
+    ]
+  }
+]
