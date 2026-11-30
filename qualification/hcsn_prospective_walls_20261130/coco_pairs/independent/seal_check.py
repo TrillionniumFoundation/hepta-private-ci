@@ -35,7 +35,7 @@ def main():
                 for j,d in zip((64,128,256),vals):
                     m=[d/2,d,.85]
                     c.append(dict(step=j,weights_sha256=dh if j==128 else '0'*64,
-                        dev=dict(image_to_text=m.copy(),text_to_image=m.copy(),mean=m.copy())))
+                        dev=dict(image_to_text=m.copy(),text_to_image=m.copy(),text_to_image_caption_weighted=m.copy(),mean=m.copy())))
                 return dict(arm=arm,seed=seed,batch=32,steps=256,curves=c,selected=128,binding=identity,selected_sha256=dh)
             base=record('price',17)
             def check(tag,modify):
@@ -53,8 +53,8 @@ def main():
                    check('wrong_selected_candidate',lambda r:r['curves'][1].update(weights_sha256='x')),
                    check('inconsistent_R5',lambda r:r['curves'][1]['dev']['mean'].__setitem__(1,.41)),
                    check('nonfinite_later_R5',lambda r:[r['curves'][2]['dev'][key].__setitem__(1,float('nan')) for key in ('image_to_text','text_to_image','mean')]),
-                   check('out_of_range_R5',lambda r:invalid_metric(r,-.1))]
-            assert all(x[1] for x in tests[:10])
+                   check('out_of_range_R5',lambda r:invalid_metric(r,-.1)),check('nonmonotone_caption_recalls',lambda r:r['curves'][2]['dev']['text_to_image_caption_weighted'].__setitem__(2,.1)),check('inconsistent_R1',lambda r:r['curves'][1]['dev']['mean'].__setitem__(0,.01))]
+            assert all(x[1] for x in tests)
             zero=check('valid earliest of tied maximum',lambda r:None);assert zero[1] is False
             for s in fit.SEEDS:
                 for arm in fit.ARMS:
