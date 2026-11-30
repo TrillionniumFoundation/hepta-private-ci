@@ -334,9 +334,20 @@ async fn cancellation_preserves_in_flight_queue_ack_before_scheduler_exit() {
         stop.clone(),
         Duration::from_millis(1),
     ));
-    timeout(Duration::from_secs(2), queue.entered.notified())
-        .await
-        .expect("queue admission");
+    if let Err(error) = timeout(Duration::from_secs(2), queue.entered.notified()).await {
+        // Preserve the original admission deadline. Observe the failed owner
+        // before cancellation and request bounded shutdown rather than
+        // immediately detaching the scheduler when the fixture is dropped.
+        let owner_available = fixture.state.automation_is_available();
+        let scheduler_finished = task.is_finished();
+        stop.cancel();
+        queue.release.notify_one();
+        let drain = timeout(Duration::from_secs(2), &mut task).await;
+        panic!(
+            "queue admission: {error:?}; owner available: {owner_available:?}; \
+             scheduler finished before cancel: {scheduler_finished}; drain: {drain:?}"
+        );
+    }
     stop.cancel();
     assert!(timeout(Duration::from_millis(30), &mut task).await.is_err());
     queue.release.notify_one();
