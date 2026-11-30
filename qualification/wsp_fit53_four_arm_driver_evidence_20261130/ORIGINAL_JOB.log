@@ -1,0 +1,203 @@
+﻿2026-11-30T17:03:35.6072066Z Current runner version: '2.338.2'
+2026-11-30T17:03:35.6092480Z ##[group]Runner Image Provisioner
+2026-11-30T17:03:35.6093213Z Hosted Compute Agent
+2026-11-30T17:03:35.6093698Z Version: 20261111.635
+2026-11-30T17:03:35.6094307Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T17:03:35.6094919Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T17:03:35.6095513Z Worker ID: {9fe00aa9-e7f2-4089-bdc2-496daa207034}
+2026-11-30T17:03:35.6096168Z Region: westus3
+2026-11-30T17:03:35.6096639Z Cloud: Azure
+2026-11-30T17:03:35.6097187Z ##[endgroup]
+2026-11-30T17:03:35.6098233Z ##[group]Operating System
+2026-11-30T17:03:35.6098928Z Ubuntu
+2026-11-30T17:03:35.6099418Z 24.04.5
+2026-11-30T17:03:35.6099862Z LTS
+2026-11-30T17:03:35.6100352Z ##[endgroup]
+2026-11-30T17:03:35.6100829Z ##[group]Runner Image
+2026-11-30T17:03:35.6101315Z Image: ubuntu-24.04
+2026-11-30T17:03:35.6101882Z Version: 20261122.23.1
+2026-11-30T17:03:35.6103192Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-30T17:03:35.6104530Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-30T17:03:35.6105300Z ##[endgroup]
+2026-11-30T17:03:35.6106307Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T17:03:35.6107889Z Contents: read
+2026-11-30T17:03:35.6108407Z Metadata: read
+2026-11-30T17:03:35.6109051Z ##[endgroup]
+2026-11-30T17:03:35.6110836Z Secret source: Actions
+2026-11-30T17:03:35.6111602Z Cache mode: write
+2026-11-30T17:03:35.6112276Z Prepare workflow directory
+2026-11-30T17:03:35.6448258Z Prepare all required actions
+2026-11-30T17:03:35.6496708Z Getting action download info
+2026-11-30T17:03:35.9248121Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-11-30T17:03:36.1089826Z Complete job name: controls
+2026-11-30T17:03:36.1820720Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-11-30T17:03:36.1821532Z with:
+2026-11-30T17:03:36.1821927Z   persist-credentials: false
+2026-11-30T17:03:36.1822409Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-11-30T17:03:36.1825448Z   token: ***
+2026-11-30T17:03:36.1825799Z   ssh-strict: true
+2026-11-30T17:03:36.1826157Z   ssh-user: git
+2026-11-30T17:03:36.1826501Z   clean: true
+2026-11-30T17:03:36.1826856Z   sparse-checkout-cone-mode: true
+2026-11-30T17:03:36.1827277Z   fetch-depth: 1
+2026-11-30T17:03:36.1827720Z   fetch-tags: false
+2026-11-30T17:03:36.1828076Z   show-progress: true
+2026-11-30T17:03:36.1828432Z   lfs: false
+2026-11-30T17:03:36.1828767Z   submodules: false
+2026-11-30T17:03:36.1829253Z   set-safe-directory: true
+2026-11-30T17:03:36.1829857Z env:
+2026-11-30T17:03:36.1830193Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T17:03:36.1830575Z   OMP_NUM_THREADS: 1
+2026-11-30T17:03:36.1830935Z   MKL_NUM_THREADS: 1
+2026-11-30T17:03:36.1831329Z   NUMEXPR_NUM_THREADS: 1
+2026-11-30T17:03:36.1831703Z ##[endgroup]
+2026-11-30T17:03:36.4164881Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-11-30T17:03:36.4166554Z ##[group]Getting Git version info
+2026-11-30T17:03:36.4167204Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-11-30T17:03:36.4168066Z [command]/usr/bin/git version
+2026-11-30T17:03:36.4234299Z git version 2.56.1
+2026-11-30T17:03:36.4253842Z ##[endgroup]
+2026-11-30T17:03:36.4267462Z Temporarily overriding HOME='/home/runner/work/_temp/702fb8a7-04b3-4d78-af18-580af827152a' before making global git config changes
+2026-11-30T17:03:36.4269705Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T17:03:36.4272212Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-11-30T17:03:36.4322897Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-11-30T17:03:36.4326581Z ##[group]Initializing the repository
+2026-11-30T17:03:36.4330879Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-11-30T17:03:36.4446668Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T17:03:36.4447652Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T17:03:36.4448406Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T17:03:36.4449177Z hint: call:
+2026-11-30T17:03:36.4449528Z hint:
+2026-11-30T17:03:36.4450015Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T17:03:36.4450619Z hint:
+2026-11-30T17:03:36.4451074Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T17:03:36.4451805Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T17:03:36.4452384Z hint:
+2026-11-30T17:03:36.4452821Z hint: 	git branch -m <name>
+2026-11-30T17:03:36.4453466Z hint:
+2026-11-30T17:03:36.4454272Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T17:03:36.4458652Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2026-11-30T17:03:36.4468404Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-11-30T17:03:36.4525398Z ##[endgroup]
+2026-11-30T17:03:36.4526136Z ##[group]Disabling automatic garbage collection
+2026-11-30T17:03:36.4528977Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T17:03:36.4580404Z ##[endgroup]
+2026-11-30T17:03:36.4581342Z ##[group]Setting up auth
+2026-11-30T17:03:36.4581977Z Removing SSH command configuration
+2026-11-30T17:03:36.4582967Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T17:03:36.4611779Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T17:03:36.4955167Z Removing HTTP extra header
+2026-11-30T17:03:36.4963419Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T17:03:36.5002764Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T17:03:36.5203882Z Removing includeIf entries pointing to credentials config files
+2026-11-30T17:03:36.5209229Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T17:03:36.5246171Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T17:03:36.5450665Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-8f367335-d9a5-4104-9ee5-5ceeead28fdf.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T17:03:36.5490279Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-8f367335-d9a5-4104-9ee5-5ceeead28fdf.config
+2026-11-30T17:03:36.5527727Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8f367335-d9a5-4104-9ee5-5ceeead28fdf.config
+2026-11-30T17:03:36.5562991Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8f367335-d9a5-4104-9ee5-5ceeead28fdf.config
+2026-11-30T17:03:36.5602866Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8f367335-d9a5-4104-9ee5-5ceeead28fdf.config
+2026-11-30T17:03:36.5634268Z ##[endgroup]
+2026-11-30T17:03:36.5634866Z ##[group]Fetching the repository
+2026-11-30T17:03:36.5641168Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +55113d84505f8332353220e7cebfda9e53d80538:refs/remotes/origin/research/wsp-fit53-four-arm64-driver-20261130-4cbd
+2026-11-30T17:03:46.8249099Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-11-30T17:03:46.8250100Z  * [new ref]         55113d84505f8332353220e7cebfda9e53d80538 -> origin/research/wsp-fit53-four-arm64-driver-20261130-4cbd
+2026-11-30T17:03:46.8269923Z [command]/usr/bin/git branch --list --remote origin/research/wsp-fit53-four-arm64-driver-20261130-4cbd
+2026-11-30T17:03:46.8299283Z   origin/research/wsp-fit53-four-arm64-driver-20261130-4cbd
+2026-11-30T17:03:46.8306401Z [command]/usr/bin/git rev-parse refs/remotes/origin/research/wsp-fit53-four-arm64-driver-20261130-4cbd
+2026-11-30T17:03:46.8333294Z 55113d84505f8332353220e7cebfda9e53d80538
+2026-11-30T17:03:46.8337643Z ##[endgroup]
+2026-11-30T17:03:46.8338138Z ##[group]Determining the checkout info
+2026-11-30T17:03:46.8338646Z ##[endgroup]
+2026-11-30T17:03:46.8342363Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T17:03:46.8397650Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T17:03:46.8431874Z ##[group]Checking out the ref
+2026-11-30T17:03:46.8434485Z [command]/usr/bin/git checkout --progress --force -B research/wsp-fit53-four-arm64-driver-20261130-4cbd refs/remotes/origin/research/wsp-fit53-four-arm64-driver-20261130-4cbd
+2026-11-30T17:03:47.4843148Z Switched to a new branch 'research/wsp-fit53-four-arm64-driver-20261130-4cbd'
+2026-11-30T17:03:47.4847460Z branch 'research/wsp-fit53-four-arm64-driver-20261130-4cbd' set up to track 'origin/research/wsp-fit53-four-arm64-driver-20261130-4cbd'.
+2026-11-30T17:03:47.4866402Z ##[endgroup]
+2026-11-30T17:03:47.4914286Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T17:03:47.4943451Z 55113d84505f8332353220e7cebfda9e53d80538
+2026-11-30T17:03:47.4952062Z ##[group]Removing auth
+2026-11-30T17:03:47.4952347Z Removing SSH command configuration
+2026-11-30T17:03:47.4956835Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T17:03:47.4991913Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T17:03:47.5209837Z Removing HTTP extra header
+2026-11-30T17:03:47.5214349Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T17:03:47.5250056Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T17:03:47.5466307Z Removing includeIf entries pointing to credentials config files
+2026-11-30T17:03:47.5469142Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T17:03:47.5503701Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-11-30T17:03:47.5504603Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-11-30T17:03:47.5505699Z includeif.gitdir:/github/workspace/.git.path
+2026-11-30T17:03:47.5506345Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T17:03:47.5513030Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-11-30T17:03:47.5540960Z /home/runner/work/_temp/git-credentials-8f367335-d9a5-4104-9ee5-5ceeead28fdf.config
+2026-11-30T17:03:47.5549698Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-8f367335-d9a5-4104-9ee5-5ceeead28fdf.config
+2026-11-30T17:03:47.5589252Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-11-30T17:03:47.5619264Z /home/runner/work/_temp/git-credentials-8f367335-d9a5-4104-9ee5-5ceeead28fdf.config
+2026-11-30T17:03:47.5627875Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8f367335-d9a5-4104-9ee5-5ceeead28fdf.config
+2026-11-30T17:03:47.5665070Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-30T17:03:47.5693137Z /github/runner_temp/git-credentials-8f367335-d9a5-4104-9ee5-5ceeead28fdf.config
+2026-11-30T17:03:47.5699727Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8f367335-d9a5-4104-9ee5-5ceeead28fdf.config
+2026-11-30T17:03:47.5938390Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T17:03:47.5967616Z /github/runner_temp/git-credentials-8f367335-d9a5-4104-9ee5-5ceeead28fdf.config
+2026-11-30T17:03:47.5974561Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8f367335-d9a5-4104-9ee5-5ceeead28fdf.config
+2026-11-30T17:03:47.6011419Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T17:03:47.6228499Z Removing credentials config '/home/runner/work/_temp/git-credentials-8f367335-d9a5-4104-9ee5-5ceeead28fdf.config'
+2026-11-30T17:03:47.6237208Z ##[endgroup]
+2026-11-30T17:03:47.6418431Z ##[group]Run python3 -m venv "$RUNNER_TEMP/fit53-four-arm"
+2026-11-30T17:03:47.6419043Z [36;1mpython3 -m venv "$RUNNER_TEMP/fit53-four-arm"[0m
+2026-11-30T17:03:47.6419542Z [36;1m"$RUNNER_TEMP/fit53-four-arm/bin/python" -m pip install --disable-pip-version-check numpy==2.3.5[0m
+2026-11-30T17:03:47.6461042Z shell: /usr/bin/bash -e {0}
+2026-11-30T17:03:47.6461301Z env:
+2026-11-30T17:03:47.6461521Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T17:03:47.6461750Z   OMP_NUM_THREADS: 1
+2026-11-30T17:03:47.6461956Z   MKL_NUM_THREADS: 1
+2026-11-30T17:03:47.6462166Z   NUMEXPR_NUM_THREADS: 1
+2026-11-30T17:03:47.6462379Z ##[endgroup]
+2026-11-30T17:03:50.7751341Z Collecting numpy==2.3.5
+2026-11-30T17:03:50.8207439Z   Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-11-30T17:03:50.9644025Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 366.2 kB/s eta 0:00:00
+2026-11-30T17:03:50.9828296Z Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+2026-11-30T17:03:51.2078216Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 58.3 MB/s eta 0:00:00
+2026-11-30T17:03:51.2368494Z Installing collected packages: numpy
+2026-11-30T17:03:52.8190432Z Successfully installed numpy-2.3.5
+2026-11-30T17:03:52.8908627Z ##[group]Run "$RUNNER_TEMP/fit53-four-arm/bin/python" -B verify_sources.py
+2026-11-30T17:03:52.8909319Z [36;1m"$RUNNER_TEMP/fit53-four-arm/bin/python" -B verify_sources.py[0m
+2026-11-30T17:03:52.8909712Z [36;1m"$RUNNER_TEMP/fit53-four-arm/bin/python" -B test_four_arm.py[0m
+2026-11-30T17:03:52.8949035Z shell: /usr/bin/bash -e {0}
+2026-11-30T17:03:52.8949277Z env:
+2026-11-30T17:03:52.8949444Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T17:03:52.8949631Z   OMP_NUM_THREADS: 1
+2026-11-30T17:03:52.8949813Z   MKL_NUM_THREADS: 1
+2026-11-30T17:03:52.8950013Z   NUMEXPR_NUM_THREADS: 1
+2026-11-30T17:03:52.8950199Z ##[endgroup]
+2026-11-30T17:03:52.9190357Z {"source_files_verified": 12, "status": "DRAFT_CONTROL_ONLY_NO_COHORT_OR_PROVIDER_AUTHORITY", "actual_private_checkpoints": 0, "actual_fresh_worlds": 0}
+2026-11-30T17:03:55.7820048Z test_complete64_original_numerics_and_all36_checkpoints (__main__.FourArmTests.test_complete64_original_numerics_and_all36_checkpoints) ... ok
+2026-11-30T17:03:55.7987114Z test_fourth_B_signed_zero_precedes_any_graph (__main__.FourArmTests.test_fourth_B_signed_zero_precedes_any_graph) ... ok
+2026-11-30T17:03:55.8155090Z test_fourth_policy_failure_keeps_three_complete_arms_and_fourth_head (__main__.FourArmTests.test_fourth_policy_failure_keeps_three_complete_arms_and_fourth_head) ... ok
+2026-11-30T17:03:55.8182498Z test_seen_capacity_pin_preserves_public_while_fresh_refuses_it (__main__.FourArmTests.test_seen_capacity_pin_preserves_public_while_fresh_refuses_it) ... ok
+2026-11-30T17:03:55.8321192Z test_wrong_complete_partition_precedes_any_graph_or_retention (__main__.FourArmTests.test_wrong_complete_partition_precedes_any_graph_or_retention) ... ok
+2026-11-30T17:03:55.8321907Z 
+2026-11-30T17:03:55.8322048Z ----------------------------------------------------------------------
+2026-11-30T17:03:55.8322359Z Ran 5 tests in 2.796s
+2026-11-30T17:03:55.8322513Z 
+2026-11-30T17:03:55.8322599Z OK
+2026-11-30T17:03:55.8351850Z {"actual_fresh_worlds": 0, "entropy_draws": 0, "graph_builder": "manufactured3-node original-format DAG; no actual own-law graph construction", "numerical_paths": "original semantic/H/strict_scores/evaluate/exact.certify plus real fsync CURRENT/groups", "observations": [{"driver_work": {"batch_radius_checks_attempted": 4, "batch_radius_checks_completed": 4, "batches_completed": 1, "complete_schedule_partition_replays": 1, "complete_states_constructed": 192, "exact_certificates_attempted": 192, "exact_certificates_completed": 192, "exact_occupancy_completed": 192, "exact_occupancy_started_upper": 192, "exact_policy_DP_started_upper": 384, "exact_policy_DPs_completed": 384, "frame_append_bytes_verified": 1296142, "frame_commits_attempted": 64, "frame_commits_completed": 64, "frame_current_bytes_read": 27002545, "frame_final_bytes_verified": 1296722, "frame_group_bytes_written": 1296722, "frame_ledger_bytes_written": 319095, "frame_manifest_bytes_written": 752449, "graph_builds_attempted": 64, "graph_builds_completed": 64, "graph_normalization_bytes": 175963, "hard_policy_DPs_attempted": 256, "hard_policy_DPs_completed": 256, "head_calls_attempted": 256, "head_calls_completed": 256, "head_rows_attempted": 768, "head_rows_completed": 768, "hidden_calls_attempted": 64, "hidden_calls_completed": 64, "journal_blob_bytes_hashed": 8091611, "journal_bytes_written": 27002545, "journal_checkpoints_attempted": 2304, "journal_checkpoints_completed": 2304, "journal_distinct_blobs": 2944, "journal_frames_read_attempted": 5248, "journal_frames_read_completed": 5248, "journal_fsync_attempted": 2304, "journal_fsync_completed": 2304, "journal_write_calls_attempted": 5312, "journal_write_calls_completed": 5312, "model_context_initializations_attempted": 1, "model_context_initializations_completed": 1, "paired_kernel_completed": 64, "paired_worlds_attempted": 64, "preflight_graph_validations_attempted": 64, "preflight_graph_validations_completed": 64, "replay_pcg64_initializations_attempted": 64, "replay_pcg64_initializations_completed": 64, "replay_public_samplers_attempted": 64, "replay_public_samplers_completed": 64, "retention_checkpoints_attempted": 1792, "retention_checkpoints_returned": 1792, "semantic_inputs_attempted": 64, "semantic_inputs_completed": 64, "stored_world_payload_bytes": 1287950, "uncompressed_world_bytes": 27002545, "whole_world_compressions_attempted": 64, "whole_world_compressions_completed": 64, "whole_world_decodes_attempted": 128, "whole_world_decodes_completed": 128, "whole_worlds_grouped": 64}, "manufactured_schedule_preparation": {"replay_pcg64_initializations_attempted": 64, "replay_pcg64_initializations_completed": 64, "replay_public_samplers_attempted": 64, "replay_public_samplers_completed": 64}, "original_numerical_counters": {"complete_policy_DPs": 256, "hidden_forward_calls": 64, "hidden_forward_rows": 192, "own_graphs": 64, "own_optimal_DPs": 64, "readout_forward_calls": 256, "readout_forward_rows": 768, "semantic_complete_rows": 192, "semantic_physical_calls": 128}, "test": "__main__.FourArmTests.test_complete64_original_numerics_and_all36_checkpoints"}, {"driver_work": {"batch_radius_checks_attempted": 3, "batch_radius_checks_completed": 3, "complete_schedule_partition_replays": 1, "replay_pcg64_initializations_attempted": 64, "replay_pcg64_initializations_completed": 64, "replay_public_samplers_attempted": 64, "replay_public_samplers_completed": 64}, "manufactured_schedule_preparation": {"replay_pcg64_initializations_attempted": 64, "replay_pcg64_initializations_completed": 64, "replay_public_samplers_attempted": 64, "replay_public_samplers_completed": 64}, "original_numerical_counters": {"complete_policy_DPs": 0, "hidden_forward_calls": 0, "hidden_forward_rows": 0, "own_graphs": 0, "own_optimal_DPs": 0, "readout_forward_calls": 0, "readout_forward_rows": 0, "semantic_complete_rows": 0, "semantic_physical_calls": 0}, "test": "__main__.FourArmTests.test_fourth_B_signed_zero_precedes_any_graph"}, {"driver_work": {"exact_certificates_attempted": 2, "exact_certificates_completed": 2, "exact_occupancy_completed": 2, "exact_occupancy_started_upper": 2, "exact_policy_DP_started_upper": 4, "exact_policy_DPs_completed": 4, "hard_policy_DPs_attempted": 4, "hard_policy_DPs_completed": 3, "head_calls_attempted": 4, "head_calls_completed": 4, "head_rows_attempted": 12, "head_rows_completed": 12, "journal_blob_bytes_hashed": 59271, "journal_bytes_written": 193621, "journal_checkpoints_attempted": 25, "journal_checkpoints_completed": 25, "journal_distinct_blobs": 27, "journal_fsync_attempted": 25, "journal_fsync_completed": 25, "journal_write_calls_attempted": 53, "journal_write_calls_completed": 53, "paired_worlds_attempted": 1, "preflight_graph_validations_attempted": 1, "preflight_graph_validations_completed": 1, "retention_checkpoints_attempted": 24, "retention_checkpoints_returned": 24}, "manufactured_schedule_preparation": {}, "original_numerical_counters": {"complete_policy_DPs": 3, "hidden_forward_calls": 0, "hidden_forward_rows": 0, "own_graphs": 0, "own_optimal_DPs": 0, "readout_forward_calls": 4, "readout_forward_rows": 12, "semantic_complete_rows": 0, "semantic_physical_calls": 0}, "test": "__main__.FourArmTests.test_fourth_policy_failure_keeps_three_complete_arms_and_fourth_head"}, {"driver_work": {"exact_certificates_attempted": 3, "exact_certificates_completed": 3, "exact_occupancy_completed": 3, "exact_occupancy_started_upper": 3, "exact_policy_DP_started_upper": 6, "exact_policy_DPs_completed": 6, "hard_policy_DPs_attempted": 4, "hard_policy_DPs_completed": 4, "head_calls_attempted": 4, "head_calls_completed": 4, "head_rows_attempted": 12, "head_rows_completed": 12, "paired_kernel_completed": 1, "paired_worlds_attempted": 3, "preflight_graph_validations_attempted": 1, "preflight_graph_validations_completed": 1}, "manufactured_schedule_preparation": {}, "original_numerical_counters": {"complete_policy_DPs": 4, "hidden_forward_calls": 0, "hidden_forward_rows": 0, "own_graphs": 0, "own_optimal_DPs": 0, "readout_forward_calls": 4, "readout_forward_rows": 12, "semantic_complete_rows": 0, "semantic_physical_calls": 0}, "test": "__main__.FourArmTests.test_seen_capacity_pin_preserves_public_while_fresh_refuses_it"}, {"driver_work": {"replay_pcg64_initializations_attempted": 64, "replay_pcg64_initializations_completed": 64, "replay_public_samplers_attempted": 64, "replay_public_samplers_completed": 64}, "manufactured_schedule_preparation": {"replay_pcg64_initializations_attempted": 64, "replay_pcg64_initializations_completed": 64, "replay_public_samplers_attempted": 64, "replay_public_samplers_completed": 64}, "original_numerical_counters": {"complete_policy_DPs": 0, "hidden_forward_calls": 0, "hidden_forward_rows": 0, "own_graphs": 0, "own_optimal_DPs": 0, "readout_forward_calls": 0, "readout_forward_rows": 0, "semantic_complete_rows": 0, "semantic_physical_calls": 0}, "test": "__main__.FourArmTests.test_wrong_complete_partition_precedes_any_graph_or_retention"}], "original_private_checkpoints": 0, "provider_calls": 0, "schema": "hepta-fit53-four-arm-manufactured-controls-v1", "self_cpu_cumulative_seconds": 1.8934939999999998, "successful": true, "tests_run": 5, "wall_tests_seconds": 2.7967018850000045}
+2026-11-30T17:03:55.8661708Z Post job cleanup.
+2026-11-30T17:03:55.9351052Z [command]/usr/bin/git version
+2026-11-30T17:03:55.9385475Z git version 2.56.1
+2026-11-30T17:03:55.9449438Z Temporarily overriding HOME='/home/runner/work/_temp/07c64f07-c2b9-40f9-ad92-472d9ac27a6f' before making global git config changes
+2026-11-30T17:03:55.9450585Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T17:03:55.9453449Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-11-30T17:03:55.9484794Z Removing SSH command configuration
+2026-11-30T17:03:55.9490787Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T17:03:55.9521839Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T17:03:55.9775529Z Removing HTTP extra header
+2026-11-30T17:03:55.9781225Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T17:03:55.9822910Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T17:03:56.0052815Z Removing includeIf entries pointing to credentials config files
+2026-11-30T17:03:56.0059342Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T17:03:56.0112246Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T17:03:56.0530545Z Cleaning up orphan processes
