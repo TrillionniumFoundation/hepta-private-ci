@@ -1,0 +1,272 @@
+--- a/codex-rs/hepta-agentd/src/cross_owner_terminal_test_owners.rs
++++ b/codex-rs/hepta-agentd/src/cross_owner_terminal_test_owners.rs
+@@ -30,6 +30,7 @@
+     pub principals: Vec<AuthenticatedPrincipalV1>,
+     keys: [SigningKey; 4],
+     unit: u64,
++    activated: ActivatedLearningTrustV1,
+ }
+ 
+ impl Signing {
+@@ -175,7 +176,7 @@
+     let writable = LedgerWitnessStore::create(create("witness"), binding).expect("witness");
+     let witness = writable;
+     let parent = open_directory(path);
+-    let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)
++    let writer = LedgerWriter::from_durable(ledger, witness, activated.clone(), &parent, &parent)
+         .expect("sole writer");
+     (
+         Arc::new(IntuitionPolicyLearningSink::new(writer)),
+@@ -185,8 +186,72 @@
+             principals,
+             keys,
+             unit,
++            activated,
+         },
+     )
++}
++
++/// Read durable bytes only after the sole owner has closed its original locks.
++/// Recover from the exact acknowledged frontier and retained activated trust;
++/// this test helper neither creates replacement history nor signs a new grant.
++pub(super) fn close_read_recover(
++    learning: Arc<IntuitionPolicyLearningSink>,
++    path: &Path,
++    signing: &Signing,
++) -> (Arc<IntuitionPolicyLearningSink>, [Vec<u8>; 2]) {
++    let (records, frontier) = learning
++        .with_writer(|writer| {
++            (
++                writer
++                    .snapshot()
++                    .expect("before close snapshot")
++                    .records()
++                    .to_vec(),
++                writer.witness_frontier().expect("before close witness"),
++            )
++        })
++        .expect("sole owner");
++    assert_eq!(
++        Arc::strong_count(&learning),
++        1,
++        "close the actual sole owner"
++    );
++    drop(learning);
++    let bytes = [
++        std::fs::read(path.join("ledger")).expect("closed ledger bytes"),
++        std::fs::read(path.join("witness")).expect("closed witness bytes"),
++    ];
++    let open = |name: &str| {
++        OpenOptions::new()
++            .read(true)
++            .write(true)
++            .open(path.join(name))
++            .expect("original existing file")
++    };
++    let binding = digest("native-ledger-binding");
++    let witness =
++        LedgerWitnessStore::recover(open("witness"), binding).expect("original witness recovery");
++    assert_eq!(witness.frontier().expect("recovered witness"), frontier);
++    let ledger = DurableLedger::recover(
++        open("ledger"),
++        binding,
++        64,
++        LedgerRecovery::Acknowledged(frontier.anchor),
++    )
++    .expect("original acknowledged ledger recovery");
++    let parent = open_directory(path);
++    let writer =
++        LedgerWriter::from_durable(ledger, witness, signing.activated.clone(), &parent, &parent)
++            .expect("one recovered writer with original trust");
++    assert_eq!(
++        writer.snapshot().expect("recovered snapshot").records(),
++        records.as_slice()
++    );
++    assert_eq!(
++        writer.witness_frontier().expect("recovered writer witness"),
++        frontier
++    );
++    (Arc::new(IntuitionPolicyLearningSink::new(writer)), bytes)
+ }
+ 
+ impl Signing {
+--- a/codex-rs/hepta-agentd/src/cross_owner_terminal_test_fixture.rs
++++ b/codex-rs/hepta-agentd/src/cross_owner_terminal_test_fixture.rs
+@@ -29,6 +29,7 @@
+ use codex_hepta_types::Digest32;
+ use codex_hepta_types::FixedQ32;
+ use codex_hepta_types::Generation;
++use std::collections::BTreeMap;
+ use std::fs::File;
+ use std::sync::Arc;
+ 
+@@ -52,6 +53,7 @@
+     pub owner: LearningArtifactOwnerService,
+     pub request: CrossOwnerTerminalReuseRequestV1,
+     pub publication: ArtifactPublicationReceiptV1,
++    pub ledger_bytes_before: BTreeMap<String, Vec<u8>>,
+ }
+ 
+ fn populate(
+@@ -227,6 +229,18 @@
+             sign_a.verifier.trust_digest(),
+             sign_b.verifier.trust_digest()
+         );
++        // No prepared object or policy Arc exists yet. Close each real writer,
++        // read all bytes while unlocked, and recover before pinning owner identity.
++        let (a, [a_ledger, a_witness]) =
++            owners::close_read_recover(a, &root.path().join("a-ledger"), &sign_a);
++        let (b, [b_ledger, b_witness]) =
++            owners::close_read_recover(b, &root.path().join("b-evaluation-ledger"), &sign_b);
++        let ledger_bytes_before = BTreeMap::from([
++            ("a-ledger/ledger".into(), a_ledger),
++            ("a-ledger/witness".into(), a_witness),
++            ("b-evaluation-ledger/ledger".into(), b_ledger),
++            ("b-evaluation-ledger/witness".into(), b_witness),
++        ]);
+         let bindings = a
+             .with_writer(|writer| {
+                 writer
+@@ -372,7 +386,35 @@
+             owner,
+             request,
+             publication,
++            ledger_bytes_before,
+         }
++    }
++
++    /// Consume the fixture only after every preview/prepared object is dropped.
++    /// Strong-count assertions make a retained owner an explicit test failure.
++    pub fn into_ledger_bytes(self) -> BTreeMap<String, Vec<u8>> {
++        let Self {
++            root, a, b, policy, ..
++        } = self;
++        drop(policy);
++        assert_eq!(Arc::strong_count(&a), 1, "all A owner references released");
++        assert_eq!(Arc::strong_count(&b), 1, "all B owner references released");
++        drop(a);
++        drop(b);
++        [
++            "a-ledger/ledger",
++            "a-ledger/witness",
++            "b-evaluation-ledger/ledger",
++            "b-evaluation-ledger/witness",
++        ]
++        .into_iter()
++        .map(|path| {
++            (
++                path.to_owned(),
++                std::fs::read(root.path().join(path)).expect("closed owner bytes"),
++            )
++        })
++        .collect()
+     }
+ 
+     pub fn files(&self) -> (File, File) {
+--- a/codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs
++++ b/codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs
+@@ -9,7 +9,6 @@
+ use codex_hepta_learning_ledger::outcome_signing_payload_v2;
+ use codex_hepta_memory::FederationConsumerAccess;
+ use codex_hepta_types::FixedQ32;
+-use std::collections::BTreeMap;
+ use std::sync::Arc;
+ 
+ #[path = "cross_owner_terminal_test_evaluation.rs"]
+@@ -23,23 +22,6 @@
+ use owners::digest;
+ use owners::id;
+ 
+-fn ledger_bytes(f: &Fixture) -> BTreeMap<String, Vec<u8>> {
+-    [
+-        "a-ledger/ledger",
+-        "a-ledger/witness",
+-        "b-evaluation-ledger/ledger",
+-        "b-evaluation-ledger/witness",
+-    ]
+-    .into_iter()
+-    .map(|path| {
+-        (
+-            path.to_owned(),
+-            std::fs::read(f.root.path().join(path)).expect("owner bytes"),
+-        )
+-    })
+-    .collect()
+-}
+-
+ fn resign(f: &Fixture, request: &mut CrossOwnerTerminalReuseRequestV1) {
+     let payload =
+         cross_owner_terminal_reuse_payload_v1(&request.relation.binding).expect("payload");
+@@ -53,7 +35,7 @@
+ #[tokio::test]
+ async fn two_actual_owners_use_immutable_model_after_separate_grants_then_b_revokes() {
+     let f = Fixture::new().await;
+-    let bytes = ledger_bytes(&f);
++    let bytes = f.ledger_bytes_before.clone();
+     let admitted = f
+         .prepare(f.request.clone())
+         .await
+@@ -120,15 +102,16 @@
+     );
+     assert!(f.prepare(f.request.clone()).await.is_err());
+     assert_eq!(
+-        ledger_bytes(&f),
+-        bytes,
+-        "reuse never appends, renews, or repairs either ledger"
+-    );
+-    assert_eq!(
+         f.owner
+             .acknowledged_publication_receipt(&f.request.original_publication)
+             .expect("historical lookup"),
+         Some(f.publication.clone())
++    );
++    drop(preview);
++    assert_eq!(
++        f.into_ledger_bytes(),
++        bytes,
++        "reuse never appends, renews, or repairs either ledger"
+     );
+ }
+ 
+@@ -234,7 +217,7 @@
+ #[tokio::test]
+ async fn valid_signatures_cannot_replace_model_provenance_publication_or_evaluation_identity() {
+     let f = Fixture::new().await;
+-    let before = ledger_bytes(&f);
++    let before = f.ledger_bytes_before.clone();
+     for change in 0..9 {
+         let mut request = f.request.clone();
+         let binding = &mut request.relation.binding;
+@@ -277,7 +260,7 @@
+         f.prepare(request).await.is_err(),
+         "full current evaluation dataset is required"
+     );
+-    assert_eq!(ledger_bytes(&f), before);
++    assert_eq!(f.into_ledger_bytes(), before);
+ }
+ 
+ #[tokio::test]
+@@ -485,7 +468,7 @@
+ #[tokio::test]
+ async fn current_dataset_withdrawal_blocks_reuse_while_grant_selection_and_historical_ack_remain() {
+     let mut f = Fixture::new().await;
+-    let before = ledger_bytes(&f);
++    let before = f.ledger_bytes_before.clone();
+     let admitted = f
+         .prepare(f.request.clone())
+         .await
+@@ -562,11 +545,12 @@
+             .await
+             .is_err()
+     );
+-    assert_eq!(ledger_bytes(&f), before);
+     assert_eq!(
+         f.owner
+             .acknowledged_publication_receipt(&f.request.original_publication)
+             .expect("historical fact survives withdrawal"),
+         Some(f.publication.clone())
+     );
+-}
++    drop(preview);
++    assert_eq!(f.into_ledger_bytes(), before);
++}

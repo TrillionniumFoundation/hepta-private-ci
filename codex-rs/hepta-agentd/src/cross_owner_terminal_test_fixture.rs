@@ -29,6 +29,7 @@ use codex_hepta_paths::HeptaFleetRoot;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
+use std::collections::BTreeMap;
 use std::fs::File;
 use std::sync::Arc;
 
@@ -52,6 +53,7 @@ pub(super) struct Fixture {
     pub owner: LearningArtifactOwnerService,
     pub request: CrossOwnerTerminalReuseRequestV1,
     pub publication: ArtifactPublicationReceiptV1,
+    pub ledger_bytes_before: BTreeMap<String, Vec<u8>>,
 }
 
 fn populate(
@@ -227,6 +229,18 @@ impl Fixture {
             sign_a.verifier.trust_digest(),
             sign_b.verifier.trust_digest()
         );
+        // No prepared object or policy Arc exists yet. Close each real writer,
+        // read all bytes while unlocked, and recover before pinning owner identity.
+        let (a, [a_ledger, a_witness]) =
+            owners::close_read_recover(a, &root.path().join("a-ledger"), &sign_a);
+        let (b, [b_ledger, b_witness]) =
+            owners::close_read_recover(b, &root.path().join("b-evaluation-ledger"), &sign_b);
+        let ledger_bytes_before = BTreeMap::from([
+            ("a-ledger/ledger".into(), a_ledger),
+            ("a-ledger/witness".into(), a_witness),
+            ("b-evaluation-ledger/ledger".into(), b_ledger),
+            ("b-evaluation-ledger/witness".into(), b_witness),
+        ]);
         let bindings = a
             .with_writer(|writer| {
                 writer
@@ -372,7 +386,35 @@ impl Fixture {
             owner,
             request,
             publication,
+            ledger_bytes_before,
         }
+    }
+
+    /// Consume the fixture only after every preview/prepared object is dropped.
+    /// Strong-count assertions make a retained owner an explicit test failure.
+    pub fn into_ledger_bytes(self) -> BTreeMap<String, Vec<u8>> {
+        let Self {
+            root, a, b, policy, ..
+        } = self;
+        drop(policy);
+        assert_eq!(Arc::strong_count(&a), 1, "all A owner references released");
+        assert_eq!(Arc::strong_count(&b), 1, "all B owner references released");
+        drop(a);
+        drop(b);
+        [
+            "a-ledger/ledger",
+            "a-ledger/witness",
+            "b-evaluation-ledger/ledger",
+            "b-evaluation-ledger/witness",
+        ]
+        .into_iter()
+        .map(|path| {
+            (
+                path.to_owned(),
+                std::fs::read(root.path().join(path)).expect("closed owner bytes"),
+            )
+        })
+        .collect()
     }
 
     pub fn files(&self) -> (File, File) {

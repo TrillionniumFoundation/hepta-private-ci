@@ -9,7 +9,6 @@ use codex_hepta_learning_ledger::SignedEvidenceError;
 use codex_hepta_learning_ledger::outcome_signing_payload_v2;
 use codex_hepta_memory::FederationConsumerAccess;
 use codex_hepta_types::FixedQ32;
-use std::collections::BTreeMap;
 use std::sync::Arc;
 
 #[path = "cross_owner_terminal_test_evaluation.rs"]
@@ -22,23 +21,6 @@ use fixture::Fixture;
 use fixture::now_ms;
 use owners::digest;
 use owners::id;
-
-fn ledger_bytes(f: &Fixture) -> BTreeMap<String, Vec<u8>> {
-    [
-        "a-ledger/ledger",
-        "a-ledger/witness",
-        "b-evaluation-ledger/ledger",
-        "b-evaluation-ledger/witness",
-    ]
-    .into_iter()
-    .map(|path| {
-        (
-            path.to_owned(),
-            std::fs::read(f.root.path().join(path)).expect("owner bytes"),
-        )
-    })
-    .collect()
-}
 
 fn resign(f: &Fixture, request: &mut CrossOwnerTerminalReuseRequestV1) {
     let payload =
@@ -53,7 +35,7 @@ fn resign(f: &Fixture, request: &mut CrossOwnerTerminalReuseRequestV1) {
 #[tokio::test]
 async fn two_actual_owners_use_immutable_model_after_separate_grants_then_b_revokes() {
     let f = Fixture::new().await;
-    let bytes = ledger_bytes(&f);
+    let bytes = f.ledger_bytes_before.clone();
     let admitted = f
         .prepare(f.request.clone())
         .await
@@ -120,15 +102,16 @@ async fn two_actual_owners_use_immutable_model_after_separate_grants_then_b_revo
     );
     assert!(f.prepare(f.request.clone()).await.is_err());
     assert_eq!(
-        ledger_bytes(&f),
-        bytes,
-        "reuse never appends, renews, or repairs either ledger"
-    );
-    assert_eq!(
         f.owner
             .acknowledged_publication_receipt(&f.request.original_publication)
             .expect("historical lookup"),
         Some(f.publication.clone())
+    );
+    drop(preview);
+    assert_eq!(
+        f.into_ledger_bytes(),
+        bytes,
+        "reuse never appends, renews, or repairs either ledger"
     );
 }
 
@@ -234,7 +217,7 @@ async fn receiver_policy_pins_owner_selector_workspace_and_failed_cache_does_not
 #[tokio::test]
 async fn valid_signatures_cannot_replace_model_provenance_publication_or_evaluation_identity() {
     let f = Fixture::new().await;
-    let before = ledger_bytes(&f);
+    let before = f.ledger_bytes_before.clone();
     for change in 0..9 {
         let mut request = f.request.clone();
         let binding = &mut request.relation.binding;
@@ -277,7 +260,7 @@ async fn valid_signatures_cannot_replace_model_provenance_publication_or_evaluat
         f.prepare(request).await.is_err(),
         "full current evaluation dataset is required"
     );
-    assert_eq!(ledger_bytes(&f), before);
+    assert_eq!(f.into_ledger_bytes(), before);
 }
 
 #[tokio::test]
@@ -485,7 +468,7 @@ async fn final_owner_boundary_samples_real_ms_and_micros_after_elapsed_work() {
 #[tokio::test]
 async fn current_dataset_withdrawal_blocks_reuse_while_grant_selection_and_historical_ack_remain() {
     let mut f = Fixture::new().await;
-    let before = ledger_bytes(&f);
+    let before = f.ledger_bytes_before.clone();
     let admitted = f
         .prepare(f.request.clone())
         .await
@@ -562,11 +545,12 @@ async fn current_dataset_withdrawal_blocks_reuse_while_grant_selection_and_histo
             .await
             .is_err()
     );
-    assert_eq!(ledger_bytes(&f), before);
     assert_eq!(
         f.owner
             .acknowledged_publication_receipt(&f.request.original_publication)
             .expect("historical fact survives withdrawal"),
         Some(f.publication.clone())
     );
+    drop(preview);
+    assert_eq!(f.into_ledger_bytes(), before);
 }

@@ -30,6 +30,7 @@ pub(super) struct Signing {
     pub principals: Vec<AuthenticatedPrincipalV1>,
     keys: [SigningKey; 4],
     unit: u64,
+    activated: ActivatedLearningTrustV1,
 }
 
 impl Signing {
@@ -175,7 +176,7 @@ pub(super) fn learning(
     let writable = LedgerWitnessStore::create(create("witness"), binding).expect("witness");
     let witness = writable;
     let parent = open_directory(path);
-    let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)
+    let writer = LedgerWriter::from_durable(ledger, witness, activated.clone(), &parent, &parent)
         .expect("sole writer");
     (
         Arc::new(IntuitionPolicyLearningSink::new(writer)),
@@ -185,8 +186,72 @@ pub(super) fn learning(
             principals,
             keys,
             unit,
+            activated,
         },
     )
+}
+
+/// Read durable bytes only after the sole owner has closed its original locks.
+/// Recover from the exact acknowledged frontier and retained activated trust;
+/// this test helper neither creates replacement history nor signs a new grant.
+pub(super) fn close_read_recover(
+    learning: Arc<IntuitionPolicyLearningSink>,
+    path: &Path,
+    signing: &Signing,
+) -> (Arc<IntuitionPolicyLearningSink>, [Vec<u8>; 2]) {
+    let (records, frontier) = learning
+        .with_writer(|writer| {
+            (
+                writer
+                    .snapshot()
+                    .expect("before close snapshot")
+                    .records()
+                    .to_vec(),
+                writer.witness_frontier().expect("before close witness"),
+            )
+        })
+        .expect("sole owner");
+    assert_eq!(
+        Arc::strong_count(&learning),
+        1,
+        "close the actual sole owner"
+    );
+    drop(learning);
+    let bytes = [
+        std::fs::read(path.join("ledger")).expect("closed ledger bytes"),
+        std::fs::read(path.join("witness")).expect("closed witness bytes"),
+    ];
+    let open = |name: &str| {
+        OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(path.join(name))
+            .expect("original existing file")
+    };
+    let binding = digest("native-ledger-binding");
+    let witness =
+        LedgerWitnessStore::recover(open("witness"), binding).expect("original witness recovery");
+    assert_eq!(witness.frontier().expect("recovered witness"), frontier);
+    let ledger = DurableLedger::recover(
+        open("ledger"),
+        binding,
+        64,
+        LedgerRecovery::Acknowledged(frontier.anchor),
+    )
+    .expect("original acknowledged ledger recovery");
+    let parent = open_directory(path);
+    let writer =
+        LedgerWriter::from_durable(ledger, witness, signing.activated.clone(), &parent, &parent)
+            .expect("one recovered writer with original trust");
+    assert_eq!(
+        writer.snapshot().expect("recovered snapshot").records(),
+        records.as_slice()
+    );
+    assert_eq!(
+        writer.witness_frontier().expect("recovered writer witness"),
+        frontier
+    );
+    (Arc::new(IntuitionPolicyLearningSink::new(writer)), bytes)
 }
 
 impl Signing {
