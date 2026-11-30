@@ -9,6 +9,7 @@ still run metadata but skip the expensive build matrices.
 """
 
 import argparse
+import re
 import subprocess
 import tomllib
 from fnmatch import fnmatchcase
@@ -63,7 +64,7 @@ def matching_canary_paths(changed_files: set[str]) -> set[str]:
 
 def canary_required(
     changed_files: set[str],
-    base_v8_version: str,
+    base_v8_version: str | None,
     head_v8_version: str,
     *,
     force: bool = False,
@@ -86,21 +87,31 @@ def matching_windows_source_paths(changed_files: set[str]) -> set[str]:
 
 
 def resolved_v8_version(cargo_lock: bytes) -> str:
-    versions = sorted(
-        {
-            package["version"]
-            for package in tomllib.loads(cargo_lock.decode())["package"]
-            if package["name"] == "v8"
-        }
-    )
+    packages = tomllib.loads(cargo_lock.decode()).get("package")
+    if not isinstance(packages, list):
+        raise ValueError("expected a Cargo.lock package list")
+    versions: set[str] = set()
+    for package in packages:
+        if not isinstance(package, dict) or not isinstance(package.get("name"), str):
+            raise ValueError("invalid Cargo.lock package entry")
+        if package["name"] == "v8":
+            version = package.get("version")
+            if not isinstance(version, str) or not re.fullmatch(
+                r"[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?",
+                version,
+            ):
+                raise ValueError("invalid v8 version in Cargo.lock")
+            versions.add(version)
     if len(versions) != 1:
-        raise ValueError(f"expected exactly one resolved v8 version, found: {versions}")
-    return versions[0]
+        raise ValueError(
+            f"expected exactly one resolved v8 version, found: {sorted(versions)}"
+        )
+    return next(iter(versions))
 
 
 def windows_source_required(
     changed_files: set[str],
-    base_v8_version: str,
+    base_v8_version: str | None,
     head_v8_version: str,
     *,
     force: bool = False,
@@ -121,6 +132,20 @@ def v8_version_at_revision(revision: str, *, root: Path = ROOT) -> str:
     return resolved_v8_version(
         git_output("show", f"{revision}:codex-rs/Cargo.lock", root=root)
     )
+
+
+def historical_v8_version(revision: str, *, root: Path = ROOT) -> str | None:
+    # An old tree may predate the lockfile or contain a malformed lock.
+    # A Git/object failure is different and must still fail the workflow.
+    if not git_output(
+        "ls-tree", "--name-only", revision, "--", "codex-rs/Cargo.lock", root=root
+    ):
+        return None
+    lock = git_output("show", f"{revision}:codex-rs/Cargo.lock", root=root)
+    try:
+        return resolved_v8_version(lock)
+    except ValueError:
+        return None
 
 
 def merge_base(base: str, head: str, *, root: Path = ROOT) -> str:
@@ -160,14 +185,17 @@ def main() -> None:
     elif not args.base or not args.head:
         raise SystemExit("--base and --head are required unless --force is set")
     else:
-        files = changed_files(args.base, args.head)
-        base_version = v8_version_at_revision(merge_base(args.base, args.head))
         head_version = v8_version_at_revision(args.head)
+        files = changed_files(args.base, args.head)
+        base_version = historical_v8_version(merge_base(args.base, args.head))
 
         matched_canary_paths = sorted(matching_canary_paths(files))
         canary = canary_required(files, base_version, head_version)
         windows_source = windows_source_required(files, base_version, head_version)
-        if base_version != head_version:
+        if base_version is None:
+            canary_reason = "no usable V8 version in merge-base Cargo.lock"
+            windows_source_reason = canary_reason
+        elif base_version != head_version:
             canary_reason = f"v8 version changed from {base_version} to {head_version}"
             windows_source_reason = canary_reason
         else:

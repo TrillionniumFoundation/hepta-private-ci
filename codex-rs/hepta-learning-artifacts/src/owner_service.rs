@@ -149,6 +149,12 @@ impl LearningArtifactOwnerService {
         &self.registry
     }
 
+    /// Authenticated trust configuration of this sole artifact owner.
+    #[must_use]
+    pub fn trust_digest(&self) -> Digest32 {
+        self.host.trust_digest()
+    }
+
     pub fn current_registry_view(
         &self,
         now: u64,
@@ -292,53 +298,18 @@ impl LearningArtifactOwnerService {
         &mut self,
         request: &LearningArtifactPublishRequestV1,
     ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
-        let manifest = &request.admission.validated_manifest.manifest;
-        if request.signed_current_head.binding != self.storage_binding
-            || request.signed_current_head.witness.predecessor_head_digest
-                != request.expected_registry_predecessor_head
-            || request.signed_current_head.withdrawal_scope_digest
-                != self.trust.withdrawal_scope_digest
-            || request.admission.withdrawal_scope_digest != self.trust.withdrawal_scope_digest
-            || request.payload.len() as u64 != manifest.encoded_size_bytes
-            || request.payload.len() > 64 * 1024 * 1024
-            || Digest32::of_bytes(&request.payload) != manifest.bytes_digest
-        {
-            return Err(LearningArtifactOwnerServiceError::RequestMismatch);
-        }
-        // Validate the whole admission, not only caller-writable digest fields,
-        // including for terminal receipt lookups after credential expiry.
-        verify_artifact_admission_v3(
-            &request.admission,
-            request.admission.withdrawal_head_digest,
-            request.admission.admitted_at,
-        )
-        .map_err(ArtifactPublicationError::from)?;
+        self.validate_request(request)?;
 
         let checkpoint = self.host.recover_publication(&request.operation_id)?;
         if let Some(recovery) = checkpoint.as_ref() {
             validate_request_against_checkpoint(request, &recovery.checkpoint)?;
             if recovery.checkpoint.phase == ArtifactPublicationPhaseV1::Acknowledged {
-                let at = recovery
-                    .checkpoint
-                    .acknowledged_at
-                    .ok_or(LearningArtifactOwnerServiceError::CheckpointShape)?;
-                let witness_digest = self.authenticate_head(request, at, true)?;
-                if recovery
-                    .checkpoint
-                    .witness_receipt
-                    .is_none_or(|receipt| receipt.witness_digest != witness_digest)
-                    || recovery.checkpoint.registry_receipt.is_none_or(|receipt| {
-                        receipt.head_digest != request.signed_current_head.witness.head_digest
-                            || receipt.binding != self.storage_binding
-                    })
-                {
-                    return Err(LearningArtifactOwnerServiceError::RequestMismatch);
-                }
+                let receipt = self.authenticated_receipt(request, &recovery.checkpoint)?;
                 if self.recovery_required.is_some() {
                     self.registry = self.host.recover_current_registry(request.now)?;
                 }
                 self.terminal_replays = self.terminal_replays.saturating_add(1);
-                return receipt_from_checkpoint(&recovery.checkpoint);
+                return Ok(receipt);
             }
         } else if request.expected_registry_predecessor_head != self.registry.snapshot().head_digest
         {
@@ -434,6 +405,76 @@ impl LearningArtifactOwnerService {
                 .acknowledge(&mut transaction, &self.withdrawal_registry, request.now)?;
         self.registry = staged;
         Ok(receipt)
+    }
+
+    /// Read an exact historical ACK without admitting or resuming publication.
+    /// This remains available while draining or after source/lease expiry. It
+    /// returns recovery evidence only and never a currently usable candidate.
+    pub fn acknowledged_publication_receipt(
+        &self,
+        request: &LearningArtifactPublishRequestV1,
+    ) -> Result<Option<ArtifactPublicationReceiptV1>, LearningArtifactOwnerServiceError> {
+        self.validate_request(request)?;
+        let Some(recovery) = self.host.recover_publication(&request.operation_id)? else {
+            return Ok(None);
+        };
+        validate_request_against_checkpoint(request, &recovery.checkpoint)?;
+        if recovery.checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged {
+            return Ok(None);
+        }
+        self.authenticated_receipt(request, &recovery.checkpoint)
+            .map(Some)
+    }
+
+    fn validate_request(
+        &self,
+        request: &LearningArtifactPublishRequestV1,
+    ) -> Result<(), LearningArtifactOwnerServiceError> {
+        let manifest = &request.admission.validated_manifest.manifest;
+        if request.signed_current_head.binding != self.storage_binding
+            || request.signed_current_head.witness.predecessor_head_digest
+                != request.expected_registry_predecessor_head
+            || request.signed_current_head.withdrawal_scope_digest
+                != self.trust.withdrawal_scope_digest
+            || request.admission.withdrawal_scope_digest != self.trust.withdrawal_scope_digest
+            || request.payload.len() as u64 != manifest.encoded_size_bytes
+            || request.payload.len() > 64 * 1024 * 1024
+            || Digest32::of_bytes(&request.payload) != manifest.bytes_digest
+        {
+            return Err(LearningArtifactOwnerServiceError::RequestMismatch);
+        }
+        // Validate the whole admission, not only caller-writable digest fields,
+        // including for terminal receipt lookups after credential expiry.
+        verify_artifact_admission_v3(
+            &request.admission,
+            request.admission.withdrawal_head_digest,
+            request.admission.admitted_at,
+        )
+        .map_err(ArtifactPublicationError::from)?;
+
+        Ok(())
+    }
+
+    fn authenticated_receipt(
+        &self,
+        request: &LearningArtifactPublishRequestV1,
+        checkpoint: &ArtifactOwnerPublicationCheckpointV1,
+    ) -> Result<ArtifactPublicationReceiptV1, LearningArtifactOwnerServiceError> {
+        let at = checkpoint
+            .acknowledged_at
+            .ok_or(LearningArtifactOwnerServiceError::CheckpointShape)?;
+        let witness_digest = self.authenticate_head(request, at, /*historical*/ true)?;
+        if checkpoint
+            .witness_receipt
+            .is_none_or(|receipt| receipt.witness_digest != witness_digest)
+            || checkpoint.registry_receipt.is_none_or(|receipt| {
+                receipt.head_digest != request.signed_current_head.witness.head_digest
+                    || receipt.binding != self.storage_binding
+            })
+        {
+            return Err(LearningArtifactOwnerServiceError::RequestMismatch);
+        }
+        receipt_from_checkpoint(checkpoint)
     }
 
     fn authenticate_head(

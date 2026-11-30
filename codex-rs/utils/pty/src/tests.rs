@@ -30,6 +30,16 @@ fn find_python() -> Option<String> {
     None
 }
 
+// These fixtures only need the standard library. Do not load runner-local
+// site initialization, user packages, or Python startup environment overrides.
+#[cfg(unix)]
+fn isolated_python_args(args: impl IntoIterator<Item = String>) -> Vec<String> {
+    ["-I".to_string(), "-S".to_string()]
+        .into_iter()
+        .chain(args)
+        .collect()
+}
+
 fn setsid_available() -> bool {
     if cfg!(windows) {
         return false;
@@ -1003,7 +1013,7 @@ fn pty_terminate_allows_runtime_shutdown_with_full_output_channel() -> anyhow::R
                 ..
             } = spawn_pty_process(
                 &python,
-                &["-c".to_string(), script.to_string()],
+                &isolated_python_args(["-c".to_string(), script.to_string()]),
                 Path::new("."),
                 &env_map,
                 &None,
@@ -1067,7 +1077,7 @@ async fn pty_dropped_output_receiver_keeps_draining_child() -> anyhow::Result<()
             ..
         } = spawn_pty_process(
             &python,
-            &["-c".to_string(), script.to_string()],
+            &isolated_python_args(["-c".to_string(), script.to_string()]),
             Path::new("."),
             &env_map,
             &None,
@@ -1106,7 +1116,7 @@ print('__complete__', flush=True)
     let env_map: HashMap<String, String> = std::env::vars().collect();
     let spawned = spawn_pty_process(
         &python,
-        &["-c".to_string(), script.to_string()],
+        &isolated_python_args(["-c".to_string(), script.to_string()]),
         Path::new("."),
         &env_map,
         &None,
@@ -1123,7 +1133,8 @@ print('__complete__', flush=True)
     drop(writer);
     session.close_stdin();
 
-    let (output, code) = collect_output_until_exit(output_rx, exit_rx, /*timeout_ms*/ 5_000).await;
+    // Let the child's ten-second alarm report a stuck transfer before the harness times out.
+    let (output, code) = collect_output_until_exit(output_rx, exit_rx, /*timeout_ms*/ 12_000).await;
     assert_eq!(
         (code, String::from_utf8_lossy(&output).trim()),
         (0, "__complete__")
@@ -1355,7 +1366,7 @@ async fn pty_preserving_inherited_fds_keeps_python_repl_running() -> anyhow::Res
     ];
     let spawned = spawn_pty_process(
         &python,
-        &args,
+        &isolated_python_args(args),
         Path::new("."),
         &env_map,
         &None,
@@ -1389,7 +1400,9 @@ async fn pty_preserving_inherited_fds_keeps_python_repl_running() -> anyhow::Res
         "expected python pid {python_pid} to stay alive after prompt output"
     );
 
-    writer.send(format!("exit(){newline}").into_bytes()).await?;
+    writer
+        .send(format!("raise SystemExit(0){newline}").into_bytes())
+        .await?;
     let (_, code) = collect_output_until_exit(output_rx, exit_rx, /*timeout_ms*/ 5_000).await;
 
     assert_eq!(code, 0, "expected python to exit cleanly");

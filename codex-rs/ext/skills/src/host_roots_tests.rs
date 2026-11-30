@@ -406,7 +406,27 @@ async fn repo_ancestry_without_project_marker_does_not_walk_parents() {
     fs::create_dir_all(outer.join(".agents/skills")).expect("create outer skills");
     fs::create_dir_all(cwd.join(".agents/skills")).expect("create cwd skills");
 
-    let roots = repo_agents_skill_roots(Some(Arc::clone(&LOCAL_FS)), &stack(Vec::new()), &cwd)
+    // Keep this no-marker case independent of repo markers in the host's
+    // temporary-directory ancestors. The next test exercises the default .git
+    // marker with a real fixture.
+    let temp_name = temp_dir
+        .path()
+        .file_name()
+        .expect("temporary directory name");
+    let marker = format!(".skills-test-root-{}", temp_name.to_string_lossy());
+    let mut config = toml::map::Map::new();
+    config.insert(
+        "project_root_markers".to_string(),
+        toml::Value::Array(vec![toml::Value::String(marker)]),
+    );
+    let layer = ConfigLayerEntry::new(
+        ConfigLayerSource::User {
+            file: outer.join("config.toml"),
+            profile: None,
+        },
+        toml::Value::Table(config),
+    );
+    let roots = repo_agents_skill_roots(Some(Arc::clone(&LOCAL_FS)), &stack(vec![layer]), &cwd)
         .await
         .into_iter()
         .map(|root| root.path)

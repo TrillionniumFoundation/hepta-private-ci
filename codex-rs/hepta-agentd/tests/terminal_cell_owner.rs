@@ -13,6 +13,8 @@ use codex_hepta_learning_ledger::*;
 use codex_hepta_types::FixedQ32;
 use std::fs::File;
 
+#[path = "support/terminal_publication_owner.rs"]
+mod publication_support;
 #[path = "support/terminal_cell_owner.rs"]
 mod support;
 use support::Fixture;
@@ -563,6 +565,174 @@ async fn clean_agent_recall_replay_training_load_and_source_withdrawal() {
         .load(candidate.clone(), &ledger, &registry, &payload, 50)
         .await
         .unwrap();
+    // The real V2/V3 publisher binds registry support to the full manifest.
+    // A manually registered V1 fixture does not exercise this owner boundary.
+    let publication_fixture =
+        publication_support::PublicationFixture::new(candidate.artifact().producer_id.clone());
+    let mut artifact_owner =
+        artifacts::LearningArtifactOwnerService::open(publication_fixture.config.clone()).unwrap();
+    let publication_request = publication_fixture.request(
+        &artifact_owner,
+        candidate.artifact(),
+        candidate.source_use_digest(),
+    );
+    let mut foreign_dataset = publication_request.clone();
+    let mut foreign_manifest = foreign_dataset
+        .admission
+        .validated_manifest
+        .manifest
+        .clone();
+    foreign_manifest.source_dataset_digests = vec![digest("another-owner-dataset")];
+    foreign_dataset.admission = artifacts::admit_manifest_at_withdrawal_head_v3(
+        artifact_owner.withdrawal_registry(),
+        artifact_owner.withdrawal_registry().head_digest(),
+        foreign_manifest,
+        50,
+    )
+    .unwrap();
+    assert!(matches!(
+        host.publish(
+            candidate.clone(),
+            &ledger,
+            &mut artifact_owner,
+            foreign_dataset
+        )
+        .await,
+        Err(codex_hepta_agentd::SharedTerminalCellError::Publication(
+            codex_hepta_agentd::SharedTerminalPublicationErrorV1::Binding("candidate manifest")
+        ))
+    ));
+    assert!(artifact_owner.registry().records().is_empty());
+    let publication = host
+        .publish(
+            candidate.clone(),
+            &ledger,
+            &mut artifact_owner,
+            publication_request.clone(),
+        )
+        .await
+        .unwrap();
+    let repeated = host
+        .publish(
+            candidate.clone(),
+            &ledger,
+            &mut artifact_owner,
+            publication_request.clone(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(publication.receipt(), repeated.receipt());
+    let acknowledged = publication.receipt().clone();
+    assert_eq!(artifact_owner.status(50).terminal_replays, 1);
+    // Identical registry history and bytes signed by another valid owner
+    // context must not move the original publication to that context.
+    for change_binding in [true, false] {
+        let original = host
+            .publish(
+                candidate.clone(),
+                &ledger,
+                &mut artifact_owner,
+                publication_request.clone(),
+            )
+            .await
+            .unwrap();
+        let mut other =
+            publication_support::PublicationFixture::new(candidate.artifact().producer_id.clone());
+        if change_binding {
+            other.config.storage_binding = digest("another-storage-owner");
+        } else {
+            other.config.trust.head_signers[0].maximum_authority_epoch += 1;
+        }
+        let mut other_owner =
+            artifacts::LearningArtifactOwnerService::open(other.config.clone()).unwrap();
+        let request = other.request(
+            &other_owner,
+            candidate.artifact(),
+            candidate.source_use_digest(),
+        );
+        other_owner.publish(request).unwrap();
+        assert_eq!(
+            other_owner.registry().snapshot().head_digest,
+            acknowledged.registry_head_digest
+        );
+        let (snapshot, bytes) = other.files(&other_owner, candidate.artifact());
+        assert!(matches!(
+            host.load_published(original, &ledger, snapshot, bytes, &other_owner, 50)
+                .await,
+            Err(codex_hepta_agentd::SharedTerminalCellError::Publication(
+                codex_hepta_agentd::SharedTerminalPublicationErrorV1::Binding("publication owner")
+            ))
+        ));
+    }
+    let mut reopened_config = publication_fixture.config.clone();
+    reopened_config.required_current_head = Some(publication_request.signed_current_head.clone());
+    drop(artifact_owner);
+    let mut artifact_owner =
+        artifacts::LearningArtifactOwnerService::open(reopened_config).unwrap();
+    let (published_snapshot, published_payload) =
+        publication_fixture.files(&artifact_owner, candidate.artifact());
+    let mut published_model = host
+        .load_published(
+            publication,
+            &ledger,
+            published_snapshot,
+            published_payload,
+            &artifact_owner,
+            50,
+        )
+        .await
+        .unwrap();
+    let published_read = host
+        .predict_published(
+            &mut published_model,
+            &ledger,
+            &artifact_owner,
+            &id("single-approved-state"),
+            &id("read"),
+            50,
+        )
+        .await
+        .unwrap();
+    // A failed live CURRENT acquisition closes the consumer. Restoring a
+    // previously valid owner file must not revive that handle implicitly.
+    let (snapshot, bytes) = publication_fixture.files(&artifact_owner, candidate.artifact());
+    let mut closed_model = host
+        .load_published(repeated, &ledger, snapshot, bytes, &artifact_owner, 50)
+        .await
+        .unwrap();
+    let current_path = std::fs::read_dir(publication_fixture.directory.path().join("heads"))
+        .unwrap()
+        .next()
+        .unwrap()
+        .unwrap()
+        .path();
+    let saved_current = std::fs::read(&current_path).unwrap();
+    std::fs::write(&current_path, b"corrupted-current").unwrap();
+    assert!(
+        host.predict_published(
+            &mut closed_model,
+            &ledger,
+            &artifact_owner,
+            &id("single-approved-state"),
+            &id("read"),
+            50
+        )
+        .await
+        .is_err()
+    );
+    std::fs::write(&current_path, saved_current).unwrap();
+    assert!(
+        host.predict_published(
+            &mut closed_model,
+            &ledger,
+            &artifact_owner,
+            &id("single-approved-state"),
+            &id("read"),
+            50
+        )
+        .await
+        .is_err()
+    );
     let read = host
         .predict(
             &model,
@@ -590,6 +760,7 @@ async fn clean_agent_recall_replay_training_load_and_source_withdrawal() {
         read.authority,
         codex_hepta_types::AuthorityPosture::DENY_ALL
     );
+    assert_eq!(published_read, read);
     let mut tampered = payload.clone();
     tampered[0] ^= 1;
     assert!(
@@ -709,6 +880,49 @@ async fn clean_agent_recall_replay_training_load_and_source_withdrawal() {
             .await
             .is_err()
     );
+    assert!(
+        artifact_owner
+            .registry()
+            .is_eligible(&candidate.artifact().artifact_id)
+    );
+    assert!(
+        host.predict_published(
+            &mut published_model,
+            &ledger,
+            &artifact_owner,
+            &id("single-approved-state"),
+            &id("read"),
+            50,
+        )
+        .await
+        .is_err(),
+        "a durable publication cannot outlive its Replay permission"
+    );
+    let before_recovery = artifact_owner.status(50);
+    let recovery = host
+        .publish(
+            candidate.clone(),
+            &ledger,
+            &mut artifact_owner,
+            publication_request.clone(),
+        )
+        .await
+        .err()
+        .unwrap();
+    assert_eq!(
+        recovery.acknowledged_publication_receipt(),
+        Some(&acknowledged)
+    );
+    assert_eq!(artifact_owner.status(50), before_recovery);
+    let mut unseen = publication_request;
+    unseen.operation_id = id("never-published");
+    let rejection = host
+        .publish(candidate.clone(), &ledger, &mut artifact_owner, unseen)
+        .await
+        .err()
+        .unwrap();
+    assert!(rejection.acknowledged_publication_receipt().is_none());
+    assert_eq!(artifact_owner.status(50), before_recovery);
     registry
         .append(artifacts::ArtifactEvent::Revoke(artifacts::StateChange {
             event_id: id("source.withdrawal"),

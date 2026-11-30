@@ -299,12 +299,14 @@ fn owner_service_terminal_retry_rejects_payload_and_head_drift() {
     let receipt = service.publish(request.clone()).fixture("publish");
     let mut drift = request.clone();
     drift.payload[0] ^= 1;
+    assert!(service.acknowledged_publication_receipt(&drift).is_err());
     assert!(service.publish(drift).is_err());
     let mut drift = request.clone();
     drift.signed_current_head.witness.expires_at -= 1;
     drift.signed_current_head.signature = key()
         .sign(&drift.signed_current_head.signing_bytes())
         .to_bytes();
+    assert!(service.acknowledged_publication_receipt(&drift).is_err());
     assert!(service.publish(drift).is_err());
     let mut drift = request.clone();
     drift
@@ -312,6 +314,7 @@ fn owner_service_terminal_retry_rejects_payload_and_head_drift() {
         .validated_manifest
         .manifest
         .training_code_digest = digest("substituted-training-code");
+    assert!(service.acknowledged_publication_receipt(&drift).is_err());
     assert!(service.publish(drift).is_err());
     assert_eq!(
         service.publish(request).fixture("unchanged terminal retry"),
@@ -417,6 +420,13 @@ fn owner_service_rotation_resumes_without_recreating_prepared() {
     let mut reopened =
         LearningArtifactOwnerService::open(config).fixture("reopen with renewed lease");
     assert_eq!(reopened.recovery_required(), Some(&request.operation_id));
+    assert_eq!(
+        reopened
+            .acknowledged_publication_receipt(&request)
+            .fixture("no ACK yet"),
+        None
+    );
+    assert_eq!(reopened.recovery_required(), Some(&request.operation_id));
     let receipt = reopened
         .publish(request.clone())
         .fixture("resume exact operation");
@@ -487,6 +497,13 @@ fn owner_service_fences_current_view_until_interrupted_publication_is_reconciled
     config.required_current_head = Some(request.signed_current_head.clone());
     let mut reopened = LearningArtifactOwnerService::open(config).fixture("reopen");
     assert_eq!(reopened.recovery_required(), Some(&request.operation_id));
+    assert_eq!(
+        reopened
+            .acknowledged_publication_receipt(&request)
+            .fixture("no ACK yet"),
+        None
+    );
+    assert_eq!(reopened.recovery_required(), Some(&request.operation_id));
     assert!(matches!(
         reopened.current_registry_view(request.now),
         Err(LearningArtifactOwnerServiceError::RecoveryRequired(operation_id))
@@ -504,4 +521,42 @@ fn owner_service_fences_current_view_until_interrupted_publication_is_reconciled
         receipt.registry_head_digest
     );
     assert_eq!(reopened.publish(request).fixture("terminal retry"), receipt);
+}
+
+#[test]
+fn owner_service_readonly_ack_survives_expiry_and_shutdown_without_mutation() {
+    let directory = TestDir::new();
+    let mut service =
+        LearningArtifactOwnerService::open(configuration(&directory)).fixture("service");
+    let mut request = publish_request(&service);
+    assert_eq!(
+        service
+            .acknowledged_publication_receipt(&request)
+            .fixture("unseen operation"),
+        None
+    );
+    assert_no_publication_files(&directory);
+    let receipt = service.publish(request.clone()).fixture("publish");
+    service.begin_shutdown();
+    request.now = 2_000;
+    let status = service.status(request.now);
+    let snapshot = || {
+        let mut files = std::collections::BTreeMap::new();
+        for category in ["transactions", "payloads", "registries", "heads"] {
+            for entry in fs::read_dir(directory.0.join(category)).fixture("list durable files") {
+                let path = entry.fixture("durable entry").path();
+                files.insert(path.clone(), fs::read(path).fixture("durable bytes"));
+            }
+        }
+        files
+    };
+    let before = snapshot();
+    assert_eq!(
+        service
+            .acknowledged_publication_receipt(&request)
+            .fixture("historical ACK"),
+        Some(receipt)
+    );
+    assert_eq!(service.status(request.now), status);
+    assert_eq!(snapshot(), before);
 }
