@@ -1,0 +1,113 @@
+{
+  "source": "First completed local float64 NumPy/SciPy run, 12 seeds x 2 class orientations. Accuracy pairs are [new, old]. Timings are CPU edit-only medians in milliseconds on that host. These aggregate values were read before the local execution environment became unavailable. cpu_replay.py reconstructs the method on a separate host.",
+  "digits_subset": {
+    "n_test": 545,
+    "frozen": [
+      0.8310046775120304,
+      0.7586603551677081
+    ],
+    "frozen_iterative": [
+      0.8310046775120304,
+      0.7586603551677081
+    ],
+    "joint": [
+      0.8713987197443079,
+      0.8313217113768584
+    ],
+    "parent_old": 0.939612623895712,
+    "relu_direct": [
+      0.8432612628384687,
+      0.7852883942038353
+    ],
+    "margin_direct": [
+      0.817721800258565,
+      0.740470467032967
+    ],
+    "raw_direct": [
+      0.837745995834231,
+      0.736188545931193
+    ],
+    "frozen_vs_iterative_max_score_error": 7.946287014504172e-8,
+    "median_paired_iterative_over_direct_time": 11.81270083611457,
+    "joint_converged": 0,
+    "frozen_within_one_pp_both_vs_joint": 0
+  },
+  "optdigits": {
+    "n_train": 3823,
+    "n_test": 1797,
+    "frozen": [
+      0.842,
+      0.7617
+    ],
+    "joint": [
+      0.8839,
+      0.8392
+    ],
+    "adapt": [
+      0.884,
+      0.7806
+    ],
+    "residual": [
+      0.8759,
+      0.8245
+    ],
+    "lda_transported": [
+      0.9078574236298292,
+      0.8547369345733576
+    ],
+    "parent_old": 0.9611,
+    "raw_lda_identical_predictions": true,
+    "max_transport_error": 2.842170943040401e-14,
+    "within_one_pp_both_vs_joint": {
+      "frozen": 0,
+      "adapt": 2,
+      "residual": 4,
+      "lda_transported": 16
+    },
+    "fit_ms": {
+      "frozen": 0.74,
+      "joint": 159.98,
+      "adapt": 1.96,
+      "residual": 1.87
+    }
+  },
+  "mnist": {
+    "n_train": 60000,
+    "n_test": 10000,
+    "frozen": [
+      0.7436,
+      0.581
+    ],
+    "joint": [
+      0.7955,
+      0.6699
+    ],
+    "adapt": [
+      0.7798,
+      0.6097
+    ],
+    "residual": [
+      0.7648,
+      0.6778
+    ],
+    "lda_transported": [
+      0.797218485667797,
+      0.7079398225457897
+    ],
+    "parent_old": 0.9246,
+    "raw_lda_identical_predictions": true,
+    "max_transport_error": 4.263256414560601e-14,
+    "within_one_pp_both_vs_joint": {
+      "frozen": 0,
+      "adapt": 3,
+      "residual": 3,
+      "lda_transported": 14
+    },
+    "fit_ms": {
+      "frozen": 0.94,
+      "joint": 198.56,
+      "adapt": 2.29,
+      "residual": 2.56
+    }
+  }
+}
