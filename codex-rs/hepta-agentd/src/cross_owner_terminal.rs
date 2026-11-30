@@ -252,6 +252,7 @@ impl AgentdSharedReplayHostV1 {
                     owner,
                     ms,
                     us,
+                    || Ok(()),
                 )
                 .map(|(receipt, _)| receipt)
             },
@@ -280,12 +281,13 @@ impl PreparedCrossOwnerTerminalReuseV1 {
         AuthorityPosture::DENY_ALL
     }
 
-    pub(crate) async fn with_current<T>(
+    pub(crate) async fn with_current_admission<T>(
         &self,
         host: &Arc<AgentdSharedReplayHostV1>,
         recipient_policy: &CrossOwnerTerminalRecipientPolicyV1,
         learning: &Arc<IntuitionPolicyLearningSink>,
         owner: &LearningArtifactOwnerService,
+        admission: &(impl Fn() -> Result<(), CrossOwnerTerminalReuseErrorV1> + Sync),
         consume: impl FnOnce(VerifiedCurrentRegistryViewV1) -> Result<T, CrossOwnerTerminalReuseErrorV1>,
     ) -> Result<T, CrossOwnerTerminalReuseErrorV1> {
         if !Arc::ptr_eq(host, &self.recipient_host)
@@ -320,6 +322,7 @@ impl PreparedCrossOwnerTerminalReuseV1 {
                     owner,
                     ms,
                     us,
+                    admission,
                 )?;
                 if publication != self.publication {
                     return Err(CrossOwnerTerminalReuseErrorV1::Binding(

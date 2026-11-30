@@ -31,6 +31,7 @@ pub(super) fn validate(
     owner: &LearningArtifactOwnerService,
     now: u64,
     now_unix_micros: u64,
+    before_use: impl FnOnce() -> Result<(), CrossOwnerTerminalReuseErrorV1>,
 ) -> Result<
     (ArtifactPublicationReceiptV1, VerifiedCurrentRegistryViewV1),
     CrossOwnerTerminalReuseErrorV1,
@@ -221,6 +222,10 @@ pub(super) fn validate(
     // Linearization for these owner-local time checks: both real ledger writer
     // locks remain held, all expensive signature/current-store work is finished,
     // and no await follows before the bounded read-only consumer.
+    // Native admission may itself wait for Fleet state. Recheck it under both
+    // writer locks, then sample the clock after that work rather than extending
+    // evidence windows by the time spent checking runtime readiness.
+    before_use()?;
     let (at_use_ms, at_use_micros) = super::now_pair()?;
     if at_use_micros < now_unix_micros {
         return Err(CrossOwnerTerminalReuseErrorV1::Binding(

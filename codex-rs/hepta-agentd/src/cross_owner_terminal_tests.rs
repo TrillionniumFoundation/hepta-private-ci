@@ -440,15 +440,31 @@ async fn final_owner_boundary_samples_real_ms_and_micros_after_elapsed_work() {
                 )
                 .expect("original A proof is live");
         }
-        // The initial sample is a real captured time, not a fabricated or
-        // shifted timestamp. Delayed work must not authorize use at that old time.
-        tokio::time::sleep(std::time::Duration::from_millis(150)).await;
+        // This is real synchronous work inside final owner admission. Its
+        // elapsed duration must not extend either original time domain.
+        let mut callback_ran = false;
         let recipient = f.host_b.read_source(f.grant_b.policy_id()).await.unwrap();
         let result = with_owners(&f.a, &f.policy, |a, b, _, _| {
             validation::validate(
-                &request, &recipient, &f.policy, a, b, &f.owner, start_ms, start_us,
+                &request,
+                &recipient,
+                &f.policy,
+                a,
+                b,
+                &f.owner,
+                start_ms,
+                start_us,
+                || {
+                    callback_ran = true;
+                    std::thread::sleep(std::time::Duration::from_millis(150));
+                    Ok(())
+                },
             )
         });
+        assert!(
+            callback_ran,
+            "the actual admission callback must run before the late clock check"
+        );
         assert!(
             matches!(
                 result,

@@ -1,0 +1,233 @@
+--- a/codex-rs/hepta-agentd/src/cross_owner_terminal.rs
++++ b/codex-rs/hepta-agentd/src/cross_owner_terminal.rs
+@@ -252,6 +252,7 @@
+                     owner,
+                     ms,
+                     us,
++                    || Ok(()),
+                 )
+                 .map(|(receipt, _)| receipt)
+             },
+@@ -280,12 +281,13 @@
+         AuthorityPosture::DENY_ALL
+     }
+ 
+-    pub(crate) async fn with_current<T>(
++    pub(crate) async fn with_current_admission<T>(
+         &self,
+         host: &Arc<AgentdSharedReplayHostV1>,
+         recipient_policy: &CrossOwnerTerminalRecipientPolicyV1,
+         learning: &Arc<IntuitionPolicyLearningSink>,
+         owner: &LearningArtifactOwnerService,
++        admission: &(impl Fn() -> Result<(), CrossOwnerTerminalReuseErrorV1> + Sync),
+         consume: impl FnOnce(VerifiedCurrentRegistryViewV1) -> Result<T, CrossOwnerTerminalReuseErrorV1>,
+     ) -> Result<T, CrossOwnerTerminalReuseErrorV1> {
+         if !Arc::ptr_eq(host, &self.recipient_host)
+@@ -320,6 +322,7 @@
+                     owner,
+                     ms,
+                     us,
++                    admission,
+                 )?;
+                 if publication != self.publication {
+                     return Err(CrossOwnerTerminalReuseErrorV1::Binding(
+--- a/codex-rs/hepta-agentd/src/cross_owner_terminal_validation.rs
++++ b/codex-rs/hepta-agentd/src/cross_owner_terminal_validation.rs
+@@ -31,6 +31,7 @@
+     owner: &LearningArtifactOwnerService,
+     now: u64,
+     now_unix_micros: u64,
++    before_use: impl FnOnce() -> Result<(), CrossOwnerTerminalReuseErrorV1>,
+ ) -> Result<
+     (ArtifactPublicationReceiptV1, VerifiedCurrentRegistryViewV1),
+     CrossOwnerTerminalReuseErrorV1,
+@@ -221,6 +222,10 @@
+     // Linearization for these owner-local time checks: both real ledger writer
+     // locks remain held, all expensive signature/current-store work is finished,
+     // and no await follows before the bounded read-only consumer.
++    // Native admission may itself wait for Fleet state. Recheck it under both
++    // writer locks, then sample the clock after that work rather than extending
++    // evidence windows by the time spent checking runtime readiness.
++    before_use()?;
+     let (at_use_ms, at_use_micros) = super::now_pair()?;
+     if at_use_micros < now_unix_micros {
+         return Err(CrossOwnerTerminalReuseErrorV1::Binding(
+--- a/codex-rs/hepta-agentd/src/cross_owner_terminal_preview.rs
++++ b/codex-rs/hepta-agentd/src/cross_owner_terminal_preview.rs
+@@ -38,8 +38,31 @@
+         learning: &Arc<IntuitionPolicyLearningSink>,
+         owner: &LearningArtifactOwnerService,
+     ) -> Result<CrossOwnerTerminalPreviewV1, CrossOwnerTerminalReuseErrorV1> {
++        self.load_preview_with_admission(
++            snapshot,
++            payload,
++            host,
++            recipient_policy,
++            learning,
++            owner,
++            &|| Ok(()),
++        )
++        .await
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub(crate) async fn load_preview_with_admission(
++        self,
++        snapshot: File,
++        payload: File,
++        host: &Arc<AgentdSharedReplayHostV1>,
++        recipient_policy: &CrossOwnerTerminalRecipientPolicyV1,
++        learning: &Arc<IntuitionPolicyLearningSink>,
++        owner: &LearningArtifactOwnerService,
++        admission: &(impl Fn() -> Result<(), CrossOwnerTerminalReuseErrorV1> + Sync),
++    ) -> Result<CrossOwnerTerminalPreviewV1, CrossOwnerTerminalReuseErrorV1> {
+         let current = self
+-            .with_current(host, recipient_policy, learning, owner, Ok)
++            .with_current_admission(host, recipient_policy, learning, owner, admission, Ok)
+             .await?;
+         let validated = &self
+             .request
+@@ -75,9 +98,14 @@
+         let mut cache = RevalidatingCandidate::new(pinned);
+         // File reads and decoding can outlive the first view. Refresh after
+         // that work, then guard the final bounded load under the real owners.
+-        self.with_current(host, recipient_policy, learning, owner, |current| {
+-            Ok(cache.with_current(current, |_| ())?)
+-        })
++        self.with_current_admission(
++            host,
++            recipient_policy,
++            learning,
++            owner,
++            admission,
++            |current| Ok(cache.with_current(current, |_| ())?),
++        )
+         .await?;
+         Ok(CrossOwnerTerminalPreviewV1 {
+             admission: self,
+@@ -101,6 +129,29 @@
+         sensor: &StableId,
+         action: &StableId,
+     ) -> Result<TabularOperatorPredictionV1, CrossOwnerTerminalReuseErrorV1> {
++        self.predict_with_admission(
++            host,
++            recipient_policy,
++            learning,
++            owner,
++            sensor,
++            action,
++            &|| Ok(()),
++        )
++        .await
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub(crate) async fn predict_with_admission(
++        &mut self,
++        host: &Arc<AgentdSharedReplayHostV1>,
++        recipient_policy: &CrossOwnerTerminalRecipientPolicyV1,
++        learning: &Arc<IntuitionPolicyLearningSink>,
++        owner: &LearningArtifactOwnerService,
++        sensor: &StableId,
++        action: &StableId,
++        admission: &(impl Fn() -> Result<(), CrossOwnerTerminalReuseErrorV1> + Sync),
++    ) -> Result<TabularOperatorPredictionV1, CrossOwnerTerminalReuseErrorV1> {
+         // Fail closed on cancellation, source withdrawal, expiry or any error:
+         // taking the cache before the first await leaves no stale fallback.
+         let mut cache = self
+@@ -109,9 +160,14 @@
+             .ok_or(PinnedCandidateLoadError::Unavailable)?;
+         let prediction = self
+             .admission
+-            .with_current(host, recipient_policy, learning, owner, |current| {
+-                Ok(cache.with_current(current, |_| self.model.predict(sensor, action))??)
+-            })
++            .with_current_admission(
++                host,
++                recipient_policy,
++                learning,
++                owner,
++                admission,
++                |current| Ok(cache.with_current(current, |_| self.model.predict(sensor, action))??),
++            )
+             .await?;
+         if prediction.authority.grants_any() {
+             return Err(CrossOwnerTerminalReuseErrorV1::Binding("preview authority"));
+--- a/codex-rs/hepta-agentd/src/cross_owner_terminal_test_fixture.rs
++++ b/codex-rs/hepta-agentd/src/cross_owner_terminal_test_fixture.rs
+@@ -20,7 +20,10 @@
+ use codex_hepta_bellman_operator::encode_tabular_payload_v1;
+ use codex_hepta_contracts::AgentId;
+ use codex_hepta_contracts::FinalUseBinding;
++use codex_hepta_fleet::AgentManifest;
+ use codex_hepta_fleet::FleetRegistry;
++use codex_hepta_fleet::ResourceBudget;
++use codex_hepta_fleet::WorkspaceBinding;
+ use codex_hepta_learning_artifacts::ArtifactPublicationReceiptV1;
+ use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
+ use codex_hepta_learning_ledger::*;
+@@ -122,10 +125,25 @@
+     pub async fn new() -> Self {
+         let root = tempfile::tempdir().expect("qualification root");
+         let fleet = HeptaFleetRoot::parse(root.path().join("fleet")).expect("fleet root");
+-        FleetRegistry::initialize(fleet.clone()).expect("Fleet store");
++        let registry = FleetRegistry::initialize(fleet.clone()).expect("Fleet store");
+         let source_id = AgentId::parse("00000000-0000-4000-8000-000000000031").expect("source");
+         let a_id = AgentId::parse("00000000-0000-4000-8000-000000000032").expect("A");
+         let b_id = AgentId::parse("00000000-0000-4000-8000-000000000033").expect("B");
++        // The native consumer opens the full Fleet. Register the source owner
++        // before creating its CognitiveStore, preserving normal registry checks.
++        let source_workspace = root.path().join("source-workspace");
++        std::fs::create_dir(&source_workspace).expect("source workspace");
++        registry
++            .register(
++                AgentManifest::new(
++                    source_id.clone(),
++                    WorkspaceBinding::new(&source_workspace, &fleet)
++                        .expect("source workspace binding"),
++                    ResourceBudget::local_default(),
++                )
++                .expect("source manifest"),
++            )
++            .expect("register actual source owner");
+         let source = Arc::new(
+             CognitiveStore::open(&fleet.layout().agent(&source_id))
+                 .await
+--- a/codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs
++++ b/codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs
+@@ -440,15 +440,31 @@
+                 )
+                 .expect("original A proof is live");
+         }
+-        // The initial sample is a real captured time, not a fabricated or
+-        // shifted timestamp. Delayed work must not authorize use at that old time.
+-        tokio::time::sleep(std::time::Duration::from_millis(150)).await;
++        // This is real synchronous work inside final owner admission. Its
++        // elapsed duration must not extend either original time domain.
++        let mut callback_ran = false;
+         let recipient = f.host_b.read_source(f.grant_b.policy_id()).await.unwrap();
+         let result = with_owners(&f.a, &f.policy, |a, b, _, _| {
+             validation::validate(
+-                &request, &recipient, &f.policy, a, b, &f.owner, start_ms, start_us,
++                &request,
++                &recipient,
++                &f.policy,
++                a,
++                b,
++                &f.owner,
++                start_ms,
++                start_us,
++                || {
++                    callback_ran = true;
++                    std::thread::sleep(std::time::Duration::from_millis(150));
++                    Ok(())
++                },
+             )
+         });
++        assert!(
++            callback_ran,
++            "the actual admission callback must run before the late clock check"
++        );
+         assert!(
+             matches!(
+                 result,

@@ -1,0 +1,34 @@
+--- a/codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs
++++ b/codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs
+@@ -440,9 +440,9 @@
+                 )
+                 .expect("original A proof is live");
+         }
+-        // The initial sample is a real captured time, not a fabricated or
+-        // shifted timestamp. Delayed work must not authorize use at that old time.
+-        tokio::time::sleep(std::time::Duration::from_millis(150)).await;
++        // This is real synchronous work inside final owner admission. Its
++        // elapsed duration must not extend either original time domain.
++        let mut callback_ran = false;
+         let recipient = f.host_b.read_source(f.grant_b.policy_id()).await.unwrap();
+         let result = with_owners(&f.a, &f.policy, |a, b, _, _| {
+             validation::validate(
+@@ -454,9 +454,17 @@
+                 &f.owner,
+                 start_ms,
+                 start_us,
+-                || Ok(()),
++                || {
++                    callback_ran = true;
++                    std::thread::sleep(std::time::Duration::from_millis(150));
++                    Ok(())
++                },
+             )
+         });
++        assert!(
++            callback_ran,
++            "the actual admission callback must run before the late clock check"
++        );
+         assert!(
+             matches!(
+                 result,

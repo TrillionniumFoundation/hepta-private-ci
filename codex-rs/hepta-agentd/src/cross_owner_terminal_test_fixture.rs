@@ -20,7 +20,10 @@ use codex_hepta_bellman_operator::TerminalCellProfileV1;
 use codex_hepta_bellman_operator::encode_tabular_payload_v1;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::FinalUseBinding;
+use codex_hepta_fleet::AgentManifest;
 use codex_hepta_fleet::FleetRegistry;
+use codex_hepta_fleet::ResourceBudget;
+use codex_hepta_fleet::WorkspaceBinding;
 use codex_hepta_learning_artifacts::ArtifactPublicationReceiptV1;
 use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
 use codex_hepta_learning_ledger::*;
@@ -122,10 +125,25 @@ impl Fixture {
     pub async fn new() -> Self {
         let root = tempfile::tempdir().expect("qualification root");
         let fleet = HeptaFleetRoot::parse(root.path().join("fleet")).expect("fleet root");
-        FleetRegistry::initialize(fleet.clone()).expect("Fleet store");
+        let registry = FleetRegistry::initialize(fleet.clone()).expect("Fleet store");
         let source_id = AgentId::parse("00000000-0000-4000-8000-000000000031").expect("source");
         let a_id = AgentId::parse("00000000-0000-4000-8000-000000000032").expect("A");
         let b_id = AgentId::parse("00000000-0000-4000-8000-000000000033").expect("B");
+        // The native consumer opens the full Fleet. Register the source owner
+        // before creating its CognitiveStore, preserving normal registry checks.
+        let source_workspace = root.path().join("source-workspace");
+        std::fs::create_dir(&source_workspace).expect("source workspace");
+        registry
+            .register(
+                AgentManifest::new(
+                    source_id.clone(),
+                    WorkspaceBinding::new(&source_workspace, &fleet)
+                        .expect("source workspace binding"),
+                    ResourceBudget::local_default(),
+                )
+                .expect("source manifest"),
+            )
+            .expect("register actual source owner");
         let source = Arc::new(
             CognitiveStore::open(&fleet.layout().agent(&source_id))
                 .await

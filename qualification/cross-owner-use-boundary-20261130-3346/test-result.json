@@ -1,0 +1,222 @@
+{
+  "command": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-agentd",
+    "--lib",
+    "-E",
+    "test(cross_owner_terminal)",
+    "--locked",
+    "--offline"
+  ],
+  "cwd": "/home/qian-qi/work/cross-owner-reuse-20261130-3346/use-boundary-source/codex-rs",
+  "source_before": {
+    "codex-rs/hepta-agentd/src/cross_owner_terminal.rs": {
+      "sha256": "a0d5a8ff7fa21cca099b6e52422919ec8fc432ecfe1fb107fbf04ac6656013f5",
+      "bytes": 17373
+    },
+    "codex-rs/hepta-agentd/src/cross_owner_terminal_preview.rs": {
+      "sha256": "ae571d26a7cc578994c84fbb19c1db7a4c383b425818196d3bf4a703874ce274",
+      "bytes": 6589
+    },
+    "codex-rs/hepta-agentd/src/cross_owner_terminal_test_evaluation.rs": {
+      "sha256": "668b3dd9d74060901c08e82ad9d57e879a39b56cb7e25019cdb3fe63783b9211",
+      "bytes": 20706
+    },
+    "codex-rs/hepta-agentd/src/cross_owner_terminal_test_fixture.rs": {
+      "sha256": "ce9889f77ccf78422afdcb934cec7841b8357f42ec0d1d3b4454153190581951",
+      "bytes": 19944
+    },
+    "codex-rs/hepta-agentd/src/cross_owner_terminal_test_owners.rs": {
+      "sha256": "dbc1acee99495d6f6032683e0dcd1bfbf2b24abbe6bcc833f11230787de03ffe",
+      "bytes": 17857
+    },
+    "codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs": {
+      "sha256": "905c5b5febbdbdc2ea8f62932ce22faa8c0bab18fd69605d71b0e98242cd375d",
+      "bytes": 19500
+    },
+    "codex-rs/hepta-agentd/src/cross_owner_terminal_validation.rs": {
+      "sha256": "68810557743c557ddb3f2124607e4246b94e7c9a0e8522e7ee607ce88fc286c2",
+      "bytes": 14932
+    },
+    "codex-rs/hepta-agentd/src/lib.rs": {
+      "sha256": "4f99f7c2b45930badad576f7d676d689eedb6fa04d89521dc2027971b4ba545f",
+      "bytes": 14452
+    },
+    "codex-rs/hepta-agentd/src/shared_terminal_cell.rs": {
+      "sha256": "922161f7e21e82a2034423b5b20081dffa30e853086baaab4ec1e49b9b95bb66",
+      "bytes": 21017
+    },
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs": {
+      "sha256": "1eae6152384a8ff1ffa925ba914b200fb94ffdd154820c7615dd636e490d30da",
+      "bytes": 18247
+    },
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs": {
+      "sha256": "bac1098d2e1837e04a3f1381970d59ec3122c7cfe530c511160549dbc7f59fa4",
+      "bytes": 7518
+    },
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs": {
+      "sha256": "73a1570e9f96a8f78b6b0f0c4c399fb2cc27e6d8618f57c1c552418d5ca36fdf",
+      "bytes": 19045
+    },
+    "codex-rs/hepta-learning-artifacts/src/owner_current_reader.rs": {
+      "sha256": "9a98a97985957bdbf38658e3f3c959fcd9cfb34339db89004f91e579cb8afb2d",
+      "bytes": 13852
+    },
+    "codex-rs/hepta-learning-artifacts/src/owner_host.rs": {
+      "sha256": "e506f646ca563d6c422696873781e2ef5fafb46adf45fa7fd3c63f49792b072a",
+      "bytes": 82636
+    },
+    "codex-rs/hepta-learning-artifacts/src/owner_service.rs": {
+      "sha256": "33a511b89904a06012de22a771cd22b697cc2ee7b54f6124c41864267e9b4178",
+      "bytes": 28094
+    },
+    "codex-rs/hepta-learning-artifacts/src/owner_service_current_view_tests.rs": {
+      "sha256": "669f0c8efc7c8cc6cfad184c93f1db24317805c62a547494ef8378483d90ad3f",
+      "bytes": 9420
+    },
+    "codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs": {
+      "sha256": "dbf6d4e8d6ec9140604e7c3b1c056b2ded56a39532c95c63c7685e3a92e32953",
+      "bytes": 19785
+    },
+    "codex-rs/hepta-learning-artifacts/src/pinned.rs": {
+      "sha256": "af432224e95ad6bdcbb5710b017ab24be7689397502a1b542f735e42c8fc60c3",
+      "bytes": 10487
+    },
+    "codex-rs/hepta-learning-artifacts/src/selection.rs": {
+      "sha256": "c5b816f817bc20eef496ae43b0235865333975afaf2a86fb2d9ae5ad0325ffed",
+      "bytes": 30673
+    },
+    "codex-rs/hepta-learning-ledger/src/signed_evidence.rs": {
+      "sha256": "fd061172939460ff0788b4f9a52803939bc134b77ad30a541b3208e1ba3724b3",
+      "bytes": 16315
+    },
+    "codex-rs/hepta-learning-ledger/src/signed_evidence_tests.rs": {
+      "sha256": "f1bfcafa285128b03925e869ac11110cb0056b0e3ca2b5fcd2b72c0edf9bd6f0",
+      "bytes": 15896
+    },
+    "codex-rs/hepta-memory/src/shared_experience.rs": {
+      "sha256": "a64fb342dd55a1a69d9d6a759aeb6db549de87d0e3ab5495e045779bd8df6b2a",
+      "bytes": 17791
+    },
+    "codex-rs/hepta-memory/src/shared_experience_tests.rs": {
+      "sha256": "4fd1ecd1599bbac36c8872309c56db5abb0bac23a4cce83b7a89e553d32b6882",
+      "bytes": 17328
+    }
+  },
+  "started_unix_ms": 1796023061856,
+  "canonical_parent": "4e5b918e2f0b5779bb69671ff8146c9643d5979c",
+  "context": "same isolated original component context with exact c3b native cache files; no new native CrossOwner runtime or Capture code",
+  "scope": "five-file current-use callback prerequisite; existing eight component cases, actual callback delay in both original ms/us domains; test keys and synthetic evaluation",
+  "exit_code": 0,
+  "elapsed_seconds": 32.52633239699935,
+  "source_after": {
+    "codex-rs/hepta-agentd/src/cross_owner_terminal.rs": {
+      "sha256": "a0d5a8ff7fa21cca099b6e52422919ec8fc432ecfe1fb107fbf04ac6656013f5",
+      "bytes": 17373
+    },
+    "codex-rs/hepta-agentd/src/cross_owner_terminal_preview.rs": {
+      "sha256": "ae571d26a7cc578994c84fbb19c1db7a4c383b425818196d3bf4a703874ce274",
+      "bytes": 6589
+    },
+    "codex-rs/hepta-agentd/src/cross_owner_terminal_test_evaluation.rs": {
+      "sha256": "668b3dd9d74060901c08e82ad9d57e879a39b56cb7e25019cdb3fe63783b9211",
+      "bytes": 20706
+    },
+    "codex-rs/hepta-agentd/src/cross_owner_terminal_test_fixture.rs": {
+      "sha256": "ce9889f77ccf78422afdcb934cec7841b8357f42ec0d1d3b4454153190581951",
+      "bytes": 19944
+    },
+    "codex-rs/hepta-agentd/src/cross_owner_terminal_test_owners.rs": {
+      "sha256": "dbc1acee99495d6f6032683e0dcd1bfbf2b24abbe6bcc833f11230787de03ffe",
+      "bytes": 17857
+    },
+    "codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs": {
+      "sha256": "905c5b5febbdbdc2ea8f62932ce22faa8c0bab18fd69605d71b0e98242cd375d",
+      "bytes": 19500
+    },
+    "codex-rs/hepta-agentd/src/cross_owner_terminal_validation.rs": {
+      "sha256": "68810557743c557ddb3f2124607e4246b94e7c9a0e8522e7ee607ce88fc286c2",
+      "bytes": 14932
+    },
+    "codex-rs/hepta-agentd/src/lib.rs": {
+      "sha256": "4f99f7c2b45930badad576f7d676d689eedb6fa04d89521dc2027971b4ba545f",
+      "bytes": 14452
+    },
+    "codex-rs/hepta-agentd/src/shared_terminal_cell.rs": {
+      "sha256": "922161f7e21e82a2034423b5b20081dffa30e853086baaab4ec1e49b9b95bb66",
+      "bytes": 21017
+    },
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs": {
+      "sha256": "1eae6152384a8ff1ffa925ba914b200fb94ffdd154820c7615dd636e490d30da",
+      "bytes": 18247
+    },
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs": {
+      "sha256": "bac1098d2e1837e04a3f1381970d59ec3122c7cfe530c511160549dbc7f59fa4",
+      "bytes": 7518
+    },
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs": {
+      "sha256": "73a1570e9f96a8f78b6b0f0c4c399fb2cc27e6d8618f57c1c552418d5ca36fdf",
+      "bytes": 19045
+    },
+    "codex-rs/hepta-learning-artifacts/src/owner_current_reader.rs": {
+      "sha256": "9a98a97985957bdbf38658e3f3c959fcd9cfb34339db89004f91e579cb8afb2d",
+      "bytes": 13852
+    },
+    "codex-rs/hepta-learning-artifacts/src/owner_host.rs": {
+      "sha256": "e506f646ca563d6c422696873781e2ef5fafb46adf45fa7fd3c63f49792b072a",
+      "bytes": 82636
+    },
+    "codex-rs/hepta-learning-artifacts/src/owner_service.rs": {
+      "sha256": "33a511b89904a06012de22a771cd22b697cc2ee7b54f6124c41864267e9b4178",
+      "bytes": 28094
+    },
+    "codex-rs/hepta-learning-artifacts/src/owner_service_current_view_tests.rs": {
+      "sha256": "669f0c8efc7c8cc6cfad184c93f1db24317805c62a547494ef8378483d90ad3f",
+      "bytes": 9420
+    },
+    "codex-rs/hepta-learning-artifacts/src/owner_service_tests.rs": {
+      "sha256": "dbf6d4e8d6ec9140604e7c3b1c056b2ded56a39532c95c63c7685e3a92e32953",
+      "bytes": 19785
+    },
+    "codex-rs/hepta-learning-artifacts/src/pinned.rs": {
+      "sha256": "af432224e95ad6bdcbb5710b017ab24be7689397502a1b542f735e42c8fc60c3",
+      "bytes": 10487
+    },
+    "codex-rs/hepta-learning-artifacts/src/selection.rs": {
+      "sha256": "c5b816f817bc20eef496ae43b0235865333975afaf2a86fb2d9ae5ad0325ffed",
+      "bytes": 30673
+    },
+    "codex-rs/hepta-learning-ledger/src/signed_evidence.rs": {
+      "sha256": "fd061172939460ff0788b4f9a52803939bc134b77ad30a541b3208e1ba3724b3",
+      "bytes": 16315
+    },
+    "codex-rs/hepta-learning-ledger/src/signed_evidence_tests.rs": {
+      "sha256": "f1bfcafa285128b03925e869ac11110cb0056b0e3ca2b5fcd2b72c0edf9bd6f0",
+      "bytes": 15896
+    },
+    "codex-rs/hepta-memory/src/shared_experience.rs": {
+      "sha256": "a64fb342dd55a1a69d9d6a759aeb6db549de87d0e3ab5495e045779bd8df6b2a",
+      "bytes": 17791
+    },
+    "codex-rs/hepta-memory/src/shared_experience_tests.rs": {
+      "sha256": "4fd1ecd1599bbac36c8872309c56db5abb0bac23a4cce83b7a89e553d32b6882",
+      "bytes": 17328
+    }
+  },
+  "log_sha256": "2b88020ce38f2c329829786e3b7bd75990662abc1a564ece4f4049f2f2421c17",
+  "summary": [
+    "    Starting 8 tests across 1 binary (227 tests skipped)",
+    "        PASS [   1.502s] codex-hepta-agentd cross_owner_terminal::tests::preview_reads_actual_pinned_bytes_without_candidate_fallback",
+    "        PASS [   1.584s] codex-hepta-agentd cross_owner_terminal::tests::separate_clocks_expiry_and_cross_trust_signature_substitution_fail_closed",
+    "        PASS [   1.677s] codex-hepta-agentd cross_owner_terminal::tests::receiver_policy_pins_owner_selector_workspace_and_failed_cache_does_not_revive",
+    "        PASS [   1.724s] codex-hepta-agentd cross_owner_terminal::tests::corrected_b_evaluation_closes_selection_that_alone_is_still_live",
+    "        PASS [   1.822s] codex-hepta-agentd cross_owner_terminal::tests::current_dataset_withdrawal_blocks_reuse_while_grant_selection_and_historical_ack_remain",
+    "        PASS [   1.846s] codex-hepta-agentd cross_owner_terminal::tests::two_actual_owners_use_immutable_model_after_separate_grants_then_b_revokes",
+    "        PASS [   1.940s] codex-hepta-agentd cross_owner_terminal::tests::final_owner_boundary_samples_real_ms_and_micros_after_elapsed_work",
+    "        PASS [   1.994s] codex-hepta-agentd cross_owner_terminal::tests::valid_signatures_cannot_replace_model_provenance_publication_or_evaluation_identity",
+    "     Summary [   1.997s] 8 tests run: 8 passed, 227 skipped"
+  ],
+  "source_unchanged": true
+}
