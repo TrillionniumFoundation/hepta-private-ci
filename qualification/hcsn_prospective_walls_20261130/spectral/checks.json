@@ -1,0 +1,65 @@
+{
+  "spectrum_grid_points": 257,
+  "scalar_gain_max_error": 1.9506542159319906e-08,
+  "inverse_gain_max_error": 3.978821139227762e-08,
+  "cases": [
+    {
+      "kind": "unequal rates",
+      "eigenvalues": [
+        6.66133810697878e-17,
+        0.29442440078911686,
+        0.8606848071752244,
+        1.8418059790501733
+      ],
+      "max_value_error": 1.9140424245556176e-09,
+      "grad_cost_error": 1.6803460400893755e-08,
+      "grad_edge_error": 4.976631468034398e-10,
+      "inverse_roundtrip_error": 2.70907428434608e-13
+    },
+    {
+      "kind": "triple-degenerate modes",
+      "eigenvalues": [
+        8.881784197001252e-16,
+        1.3333333333333333,
+        1.3333333333333335,
+        1.3333333333333335
+      ],
+      "max_value_error": 1.8692483116922176e-09,
+      "grad_cost_error": 1.58406696648683e-08,
+      "grad_edge_error": 9.97358480525623e-11,
+      "inverse_roundtrip_error": 2.4466539905176887e-13
+    },
+    {
+      "kind": "near-degenerate modes",
+      "eigenvalues": [
+        4.440892098500626e-16,
+        1.3333333291297453,
+        1.3333333339175821,
+        1.3333333369526719
+      ],
+      "max_value_error": 1.8692504766271156e-09,
+      "grad_cost_error": 1.5840681655276967e-08,
+      "grad_edge_error": 9.009701665285696e-11,
+      "inverse_roundtrip_error": 2.449984659591564e-13
+    }
+  ],
+  "identification": {
+    "train": 40,
+    "held": 16,
+    "train_noise_sd": 0.0001,
+    "oracle_logits": [
+      -0.4,
+      1.1,
+      -0.8
+    ],
+    "estimated_logits": [
+      -0.39981336120927524,
+      1.0991209421232668,
+      -0.7996138024762405
+    ],
+    "held_rmse_before": 0.01815785104714427,
+    "held_rmse_after": 1.1175211292784795e-05,
+    "closure_calls": 19,
+    "max_flat_probe_edge_gradient": 1.4917556312675763e-16
+  }
+}
