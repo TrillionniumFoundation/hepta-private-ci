@@ -1,0 +1,18 @@
+# Exact fixed-wall equity interaction compiles into a cross-modal dot product
+
+If modality A determines a reserve margin x and modality B changes the annual coupon by y (and principal by ρy) at fixed barrier, its joint equity is E₀(x)+ψ(x)y. The incremental cross-modal term is exactly ψ(x)y. Summing over d sites gives an inner product between a transformed margin tower and a liability-composition tower. For fixed separately encoded inputs this directed score matrix has rank at most d. Averaging the two directions gives rank at most 2d, with explicit features [f(A),t(A)]/√2 and [t(B),f(B)]/√2. Adding an original d-dimensional retrieval score produces an upper bound of 3d on the combined matrix rank. These results apply to this constant-wall interaction. They do not apply to arbitrary coupling that subsequently changes future margins or to a general recurrent network.
+
+We tested this exact interaction on actual COCO image-caption retrieval. The starting towers are upstream image-patch and word-frequency CCA embeddings with 32 output coordinates, previously fitted to 2,048 training images and their captions. Each score uses 32 signed pairs of complementary reserve margins to make a signed equity sensitivity, plus a signed coupon displacement. The source code checks 200 direct repricings against the compiled two-tower term; maximum error was 2.74e-7 including lookup interpolation. Both towers are normalized separately, preserving the dot-product realization. The ordinary control has the same pair of tower views with the rational function Lx²/(x²+a) matched to the genuine composition sensitivity at x=.26 and at infinity; the tanh control needs 32 dimensions after eliminating a duplicate. The source basis and input hashes are verified.
+
+The 256-image source development partition selected *zero* weight on the additional view for all three nonlinear families. Dev R@5 was 8.242% for raw, 7.812% for the pure equity branch, 7.852% for the pure rational branch and 7.734% for pure tanh. Each pure nonlinear branch independently selected the smallest candidate k=.25. The frozen deployed decision was therefore raw CCA on all held panels. Evaluation used previously studied mutually disjoint COCO galleries. The project-level comparison is exploratory.
+
+| Bidirectional mean R@5 | First, 512 images / 2,564 captions | Second, 512 / 2,561 | Third, 512 / 2,561 |
+|---|---:|---:|---:|
+| Selected scheme / original raw CCA | 5.117% | 4.297% | 4.902% |
+| Pure exact equity interaction | 5.430% | 4.277% | 4.883% |
+| Matched rational interaction | 5.410% | 4.277% | 4.883% |
+| Pure ordinary tanh | 5.117% | 4.141% | 4.668% |
+
+On the two later panels, the first and second nonlinear rows had identical per-image averaged R@5. Their paired difference in the first was +0.0195 percentage points (95% gallery-conditional query-image bootstrap interval [0,+0.0586] percentage points). Thus this setting documents a finance-grounded, deployable cross-modal interaction and its low-rank structure, without evidence of an accuracy gain beyond a matched ordinary feature. The raw image-level measurements exactly reproduce the upstream sealed retrieval baseline. The retrieval experiment includes no temporal recurrence, new encoder pretraining, or free inference of desired hidden ports from class labels.
+
+The saved source-selection table includes every candidate amplitude and mixing weight. Held archives include per-image R@1/5/10, paired intervals and source identifiers. Run `python verify.py`, or invoke `python run.py ORIGINAL_COCO_PAIRS_DIR COCO_FUSION_DIR ISOWALL_DIR DUAL_SPEECH_DIR ORIGINAL_PRICING_PY COMMON_WALL_PUT_PY select --out results` followed by the same command with `test`. COCO dataset: https://cocodataset.org/ .
