@@ -6,7 +6,23 @@
   },
   "control_requirements": {
     "dual_manufactured_controls": "bedd3f594ec05c2f899188d619d25158fe4c1d33/qualification/wsp_renewal_dual_refit_20261130/evidence",
-    "exact_target_manufactured_controls": null,
+    "exact_target_manufactured_controls": {
+      "log": {
+        "bytes": 1386,
+        "sha256": "d66b0c9f7c08cca967bb7d23b3947f23854a2d177763d30bae52551401be56e2"
+      },
+      "original_models": 0,
+      "original_worlds": 0,
+      "record_bytes": 1195,
+      "record_sha256": "981b9205f67c95a086b5b33dbfb3073b4183e979fe1815c33636268af42f7ed7",
+      "target_source": {
+        "bytes": 2749,
+        "sha256": "7b73e1366bbb4d219c812a676bfe835010e752e00b9fbf1c65f506ae859b07ac"
+      },
+      "tests": 8,
+      "waited_child_cpu_seconds": 0.259752,
+      "wall_seconds": 0.2650332570046885
+    },
     "independent_source_review_complete": true,
     "single_python_owner_qualification": {
       "commit": "264d1eb6958f68d4424f4d36a4d243cc17751089",
@@ -27,6 +43,7 @@
     "rows": 657
   },
   "fit": 53,
+  "freeze_scope": "Exactly one newly owned scientific computation. No direct or gradient model-quality comparison is performed in this stage.",
   "independent_source_review": {
     "actual_original_execution": false,
     "conclusion": "No mathematical authorization blocker found; added budget check after final admission before the only numerical solve. Completed-world snapshots now retained independently.",
@@ -154,5 +171,5 @@
       "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
     }
   },
-  "status": "DRAFT"
+  "status": "FROZEN_FOR_ONE_LOCAL_STUDY"
 }
