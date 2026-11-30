@@ -7,8 +7,8 @@ use std::collections::HashMap;
 use std::ffi::OsStr;
 use std::ffi::OsString;
 use std::fs;
+use std::io::ErrorKind;
 use std::net::SocketAddr;
-use std::net::TcpListener;
 use std::path::Path;
 use std::path::PathBuf;
 use std::process::Command as StdCommand;
@@ -3766,16 +3766,13 @@ async fn start_streamable_http_test_server(
         ));
     }
 
-    let listener = TcpListener::bind("127.0.0.1:0")?;
-    let port = listener.local_addr()?.port();
-    drop(listener);
-    let bind_addr = format!("127.0.0.1:{port}");
-    let server_url = format!("http://{bind_addr}/mcp");
-
+    let readiness_dir = tempfile::tempdir()?;
+    let bound_addr_file = readiness_dir.path().join("bound-address");
     let mut command = Command::new(&rmcp_http_server_bin);
     command
         .kill_on_drop(true)
-        .env("MCP_STREAMABLE_HTTP_BIND_ADDR", &bind_addr)
+        .env("MCP_STREAMABLE_HTTP_BIND_ADDR", "127.0.0.1:0")
+        .env("MCP_STREAMABLE_HTTP_BOUND_ADDR_FILE", &bound_addr_file)
         .env("MCP_TEST_VALUE", expected_env_value);
     if let Some(expected_token) = expected_token {
         command.env("MCP_EXPECT_BEARER", expected_token);
@@ -3785,7 +3782,7 @@ async fn start_streamable_http_test_server(
     }
     let mut child = command.spawn()?;
 
-    wait_for_local_streamable_http_server(&mut child, &server_url, Duration::from_secs(5)).await?;
+    let server_url = wait_for_local_streamable_http_server(&mut child, &bound_addr_file).await?;
     Ok(Some(StreamableHttpTestServer {
         server_url,
         process: StreamableHttpTestServerProcess::Local(child),
@@ -3938,54 +3935,52 @@ fn remote_container_ip(container_name: &str) -> anyhow::Result<String> {
     }
 }
 
-/// Waits for the local Streamable HTTP test server to publish OAuth metadata.
+/// Waits for the child-owned listener to publish and serve OAuth metadata.
 async fn wait_for_local_streamable_http_server(
     server_child: &mut Child,
-    server_url: &str,
-    timeout: Duration,
-) -> anyhow::Result<()> {
-    let deadline = Instant::now() + timeout;
-    let metadata_url = streamable_http_metadata_url(server_url);
+    bound_addr_file: &Path,
+) -> anyhow::Result<String> {
+    let deadline = Instant::now() + Duration::from_secs(15);
+    let bound_addr = loop {
+        if let Some(status) = server_child.try_wait()? {
+            anyhow::bail!("streamable HTTP server exited early with status {status}");
+        }
+        match tokio::fs::read_to_string(bound_addr_file).await {
+            Ok(value) => {
+                let address: SocketAddr =
+                    value.trim().parse().context("parse child HTTP address")?;
+                ensure!(
+                    address.ip().is_loopback() && address.port() != 0,
+                    "child HTTP server did not report a bound loopback address"
+                );
+                break address;
+            }
+            Err(error) if error.kind() == ErrorKind::NotFound => {}
+            Err(error) => return Err(error).context("read child HTTP address"),
+        }
+        ensure!(
+            Instant::now() < deadline,
+            "timed out waiting for the child HTTP address"
+        );
+        sleep(Duration::from_millis(50)).await;
+    };
+
+    let server_url = format!("http://{bound_addr}/mcp");
+    let metadata_url = streamable_http_metadata_url(&server_url);
     let client = HttpClientBuilder::new().build_direct()?;
     loop {
         if let Some(status) = server_child.try_wait()? {
-            return Err(anyhow::anyhow!(
-                "streamable HTTP server exited early with status {status}"
-            ));
+            anyhow::bail!("streamable HTTP server exited early with status {status}");
         }
-
         let remaining = deadline.saturating_duration_since(Instant::now());
-
-        if remaining.is_zero() {
-            return Err(anyhow::anyhow!(
-                "timed out waiting for streamable HTTP server metadata at {metadata_url}: deadline reached"
-            ));
+        ensure!(!remaining.is_zero(), "timed out waiting for {metadata_url}");
+        let attempt = remaining.min(Duration::from_secs(2));
+        if let Ok(Ok(response)) =
+            tokio::time::timeout(attempt, client.get(&metadata_url).send()).await
+            && response.status() == StatusCode::OK
+        {
+            return Ok(server_url);
         }
-
-        match tokio::time::timeout(remaining, client.get(&metadata_url).send()).await {
-            Ok(Ok(response)) if response.status() == StatusCode::OK => return Ok(()),
-            Ok(Ok(response)) => {
-                if Instant::now() >= deadline {
-                    return Err(anyhow::anyhow!(
-                        "timed out waiting for streamable HTTP server metadata at {metadata_url}: HTTP {}",
-                        response.status()
-                    ));
-                }
-            }
-            Ok(Err(error)) => {
-                if Instant::now() >= deadline {
-                    return Err(anyhow::anyhow!(
-                        "timed out waiting for streamable HTTP server metadata at {metadata_url}: {error}"
-                    ));
-                }
-            }
-            Err(_) => {
-                return Err(anyhow::anyhow!(
-                    "timed out waiting for streamable HTTP server metadata at {metadata_url}: request timed out"
-                ));
-            }
-        }
-
         sleep(Duration::from_millis(50)).await;
     }
 }

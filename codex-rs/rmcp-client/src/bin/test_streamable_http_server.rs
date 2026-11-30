@@ -146,13 +146,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     };
     let actual_bind_addr = listener.local_addr()?;
-    if let Some(bound_addr_file) = std::env::var_os("MCP_STREAMABLE_HTTP_BOUND_ADDR_FILE") {
-        let mut pending = bound_addr_file.clone();
-        pending.push(".pending");
-        fs::write(&pending, actual_bind_addr.to_string())?;
-        fs::rename(pending, bound_addr_file)?;
-    }
-    eprintln!("starting rmcp streamable http test server on http://{actual_bind_addr}/mcp");
 
     let router = Router::new()
         .route(
@@ -233,6 +226,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     } else {
         router
     };
+
+    if let Some(bound_addr_file) = std::env::var_os("MCP_STREAMABLE_HTTP_BOUND_ADDR_FILE") {
+        let mut pending = bound_addr_file.clone();
+        pending.push(".pending");
+        fs::write(&pending, actual_bind_addr.to_string())?;
+        fs::rename(pending, bound_addr_file)?;
+    }
+    eprintln!("starting rmcp streamable http test server on http://{actual_bind_addr}/mcp");
 
     axum::serve(listener, router).await?;
     task::yield_now().await;

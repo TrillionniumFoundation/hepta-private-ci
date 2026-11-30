@@ -25,6 +25,7 @@ use codex_exec_server::Environment;
 use codex_exec_server::ExecServerClient;
 use codex_exec_server::HttpClient;
 use codex_exec_server::RemoteExecServerConnectArgs;
+use codex_http_client::HttpClientBuilder;
 use codex_http_client::HttpClientFactory;
 use codex_http_client::OutboundProxyPolicy;
 use codex_rmcp_client::ElicitationAction;
@@ -387,8 +388,8 @@ async fn wait_for_streamable_http_server(
     server_child: &mut Child,
     bound_addr_file: &Path,
 ) -> anyhow::Result<SocketAddr> {
-    let deadline = Instant::now() + Duration::from_secs(5);
-    loop {
+    let deadline = Instant::now() + Duration::from_secs(15);
+    let bound_addr = loop {
         if let Some(status) = server_child.try_wait()? {
             anyhow::bail!("streamable HTTP server exited early with status {status}");
         }
@@ -402,13 +403,32 @@ async fn wait_for_streamable_http_server(
                     bound_addr.ip().is_loopback() && bound_addr.port() != 0,
                     "child HTTP listener did not report a bound loopback address"
                 );
-                return Ok(bound_addr);
+                break bound_addr;
             }
             Err(error) if error.kind() == ErrorKind::NotFound => {}
             Err(error) => return Err(error).context("read child HTTP listener address"),
         }
         if Instant::now() >= deadline {
             anyhow::bail!("timed out waiting for the child HTTP listener address");
+        }
+        sleep(Duration::from_millis(50)).await;
+    };
+
+    // Binding a socket is not enough: the test starts only once the application answers.
+    let metadata_url = format!("http://{bound_addr}/.well-known/oauth-authorization-server/mcp");
+    let client = HttpClientBuilder::new().build_direct()?;
+    loop {
+        if let Some(status) = server_child.try_wait()? {
+            anyhow::bail!("streamable HTTP server exited early with status {status}");
+        }
+        let remaining = deadline.saturating_duration_since(Instant::now());
+        anyhow::ensure!(!remaining.is_zero(), "timed out waiting for {metadata_url}");
+        let attempt = remaining.min(Duration::from_secs(2));
+        if let Ok(Ok(response)) =
+            tokio::time::timeout(attempt, client.get(&metadata_url).send()).await
+            && response.status().is_success()
+        {
+            return Ok(bound_addr);
         }
         sleep(Duration::from_millis(50)).await;
     }
