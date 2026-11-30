@@ -1,0 +1,569 @@
+{
+  "arms": {
+    "lif-38287.dev.json": {
+      "kind": "lif",
+      "seed": 38287,
+      "batch_sha256": "4b41fb17edc1af95be08f90c7933da1f0117b6df66528b4a7f4d143809a04b62",
+      "arm_trainable": 33993,
+      "best_step": 100,
+      "validation": [
+        {
+          "step": 50,
+          "mae": 1.38202702999115,
+          "pearson": 0.14321507543532463,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5671641791044776
+        },
+        {
+          "step": 100,
+          "mae": 1.348915696144104,
+          "pearson": 0.19066757740105814,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5920398009950248
+        },
+        {
+          "step": 175,
+          "mae": 1.4020369052886963,
+          "pearson": 0.11972149872893142,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5422885572139303
+        },
+        {
+          "step": 250,
+          "mae": 1.4068589210510254,
+          "pearson": 0.11841298912332719,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5422885572139303
+        }
+      ],
+      "weights_sha256": "c1b3c58589fbdb36578e1297185d9d155966d5d3e0e6f029ca775cc443c74de7",
+      "setup_s": 1.0086297979942174,
+      "optimizer_s": 3.6099806219281163,
+      "validation_s": 0.09139447300549364,
+      "total_s": 4.931785879001836,
+      "first_gradient": {
+        "embedding": 0.049523621797561646,
+        "first_encoder": 1.0029948949813843,
+        "last_encoder": 0.8470354080200195
+      }
+    },
+    "finance-38287.dev.json": {
+      "kind": "finance",
+      "seed": 38287,
+      "batch_sha256": "4b41fb17edc1af95be08f90c7933da1f0117b6df66528b4a7f4d143809a04b62",
+      "arm_trainable": 38153,
+      "best_step": 100,
+      "validation": [
+        {
+          "step": 50,
+          "mae": 1.3391802310943604,
+          "pearson": 0.19637901750189185,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.6268656716417911
+        },
+        {
+          "step": 100,
+          "mae": 1.3306697607040405,
+          "pearson": 0.2529518767719177,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.6268656716417911
+        },
+        {
+          "step": 175,
+          "mae": 1.4141241312026978,
+          "pearson": 0.18250816472166997,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.582089552238806
+        },
+        {
+          "step": 250,
+          "mae": 1.3837493658065796,
+          "pearson": 0.2008319581367671,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.6069651741293532
+        }
+      ],
+      "weights_sha256": "316faf53e02097e96f876eb9cf81f9fcd88455d650a341c94af8992c292f2cf3",
+      "setup_s": 0.9977632650043233,
+      "optimizer_s": 2.2793685198776075,
+      "validation_s": 0.10397980899870163,
+      "total_s": 3.5988651099978597,
+      "first_gradient": {
+        "embedding": 0.0496111623942852,
+        "first_encoder": 0.570023238658905,
+        "last_encoder": 0.6322286128997803
+      }
+    },
+    "brownian-38287.dev.json": {
+      "kind": "brownian",
+      "seed": 38287,
+      "batch_sha256": "4b41fb17edc1af95be08f90c7933da1f0117b6df66528b4a7f4d143809a04b62",
+      "arm_trainable": 38153,
+      "best_step": 100,
+      "validation": [
+        {
+          "step": 50,
+          "mae": 1.345562219619751,
+          "pearson": 0.18898031609161364,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.6368159203980099
+        },
+        {
+          "step": 100,
+          "mae": 1.3271828889846802,
+          "pearson": 0.25168527663888934,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.6169154228855721
+        },
+        {
+          "step": 175,
+          "mae": 1.4524182081222534,
+          "pearson": 0.1566081232058282,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.582089552238806
+        },
+        {
+          "step": 250,
+          "mae": 1.3819530010223389,
+          "pearson": 0.1745085630611327,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5572139303482587
+        }
+      ],
+      "weights_sha256": "d2c98b86e660447a989c75e9e18847b5a668cc55e90fda7a5405af5f09573f5e",
+      "setup_s": 1.1089333889976842,
+      "optimizer_s": 2.445648962086125,
+      "validation_s": 0.10819258300034562,
+      "total_s": 3.8795803009998053,
+      "first_gradient": {
+        "embedding": 0.049716707319021225,
+        "first_encoder": 0.5666974782943726,
+        "last_encoder": 0.6315429210662842
+      }
+    },
+    "attention-38287.dev.json": {
+      "kind": "attention",
+      "seed": 38287,
+      "batch_sha256": "4b41fb17edc1af95be08f90c7933da1f0117b6df66528b4a7f4d143809a04b62",
+      "arm_trainable": 48841,
+      "best_step": 100,
+      "validation": [
+        {
+          "step": 50,
+          "mae": 1.3979803323745728,
+          "pearson": 0.18288164452270336,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.6069651741293532
+        },
+        {
+          "step": 100,
+          "mae": 1.3405956029891968,
+          "pearson": 0.25315315400442845,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.6019900497512438
+        },
+        {
+          "step": 175,
+          "mae": 1.4310463666915894,
+          "pearson": 0.17085807527796326,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5572139303482587
+        },
+        {
+          "step": 250,
+          "mae": 1.3794903755187988,
+          "pearson": 0.24407969999120888,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.572139303482587
+        }
+      ],
+      "weights_sha256": "ea436e8a4d183041a40456c06e36f50a0cebb51429daffeff83462c0960a8819",
+      "setup_s": 0.8924967080019997,
+      "optimizer_s": 3.0225570499897003,
+      "validation_s": 0.11639209799614036,
+      "total_s": 4.236329493003723,
+      "first_gradient": {
+        "embedding": 0.03781021386384964,
+        "first_encoder": 0.16487832367420197,
+        "last_encoder": 0.17435696721076965
+      }
+    },
+    "lif-38113.dev.json": {
+      "kind": "lif",
+      "seed": 38113,
+      "batch_sha256": "601e96c0e4eb2e7f646e6b46e7d24dcb982a8e626c81451c1bba9a942253491a",
+      "arm_trainable": 33993,
+      "best_step": 50,
+      "validation": [
+        {
+          "step": 50,
+          "mae": 1.3586468696594238,
+          "pearson": 0.20117121124373263,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5970149253731343
+        },
+        {
+          "step": 100,
+          "mae": 1.375319480895996,
+          "pearson": 0.20413952517929645,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5870646766169154
+        },
+        {
+          "step": 175,
+          "mae": 1.4089711904525757,
+          "pearson": 0.17083631851734424,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.6019900497512438
+        },
+        {
+          "step": 250,
+          "mae": 1.496537208557129,
+          "pearson": 0.029777446680352523,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5422885572139303
+        }
+      ],
+      "weights_sha256": "c769e7a8ba78e92b4d98a76aaca55d2a03e47bf2004d18efcd4fd3f884489acf",
+      "setup_s": 0.9845017990010092,
+      "optimizer_s": 4.65461104100541,
+      "validation_s": 0.13283275999856414,
+      "total_s": 6.0016205119973165,
+      "first_gradient": {
+        "embedding": 0.035250067710876465,
+        "first_encoder": 0.7537432312965393,
+        "last_encoder": 0.5108100175857544
+      }
+    },
+    "finance-38113.dev.json": {
+      "kind": "finance",
+      "seed": 38113,
+      "batch_sha256": "601e96c0e4eb2e7f646e6b46e7d24dcb982a8e626c81451c1bba9a942253491a",
+      "arm_trainable": 38153,
+      "best_step": 100,
+      "validation": [
+        {
+          "step": 50,
+          "mae": 1.4241894483566284,
+          "pearson": 0.13718801411261142,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5671641791044776
+        },
+        {
+          "step": 100,
+          "mae": 1.317366600036621,
+          "pearson": 0.2691649963420628,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.6069651741293532
+        },
+        {
+          "step": 175,
+          "mae": 1.4530428647994995,
+          "pearson": 0.144638444220437,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.572139303482587
+        },
+        {
+          "step": 250,
+          "mae": 1.4758691787719727,
+          "pearson": 0.17820696229008245,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5970149253731343
+        }
+      ],
+      "weights_sha256": "b863568ca03c3c11e55adea1d9f2b2dcb969c69d4ecd2f8c4871a15ace3b8c73",
+      "setup_s": 1.171984499997052,
+      "optimizer_s": 3.0140834779595025,
+      "validation_s": 0.13580783100042026,
+      "total_s": 4.540012069999648,
+      "first_gradient": {
+        "embedding": 0.04108025133609772,
+        "first_encoder": 0.48096567392349243,
+        "last_encoder": 0.4605785310268402
+      }
+    },
+    "brownian-38113.dev.json": {
+      "kind": "brownian",
+      "seed": 38113,
+      "batch_sha256": "601e96c0e4eb2e7f646e6b46e7d24dcb982a8e626c81451c1bba9a942253491a",
+      "arm_trainable": 38153,
+      "best_step": 100,
+      "validation": [
+        {
+          "step": 50,
+          "mae": 1.429699420928955,
+          "pearson": 0.13233094795129255,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5621890547263682
+        },
+        {
+          "step": 100,
+          "mae": 1.3134626150131226,
+          "pearson": 0.269661444924326,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.6567164179104478
+        },
+        {
+          "step": 175,
+          "mae": 1.366534948348999,
+          "pearson": 0.24386103058525654,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5970149253731343
+        },
+        {
+          "step": 250,
+          "mae": 1.512821078300476,
+          "pearson": 0.09889427690288295,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5671641791044776
+        }
+      ],
+      "weights_sha256": "6c20c762c7c4515d02972eb642dd04a51a51f83424187414cd0ccff0cfe761e0",
+      "setup_s": 1.0079896150054992,
+      "optimizer_s": 2.0600233250806923,
+      "validation_s": 0.09985389501525788,
+      "total_s": 3.3930244329967536,
+      "first_gradient": {
+        "embedding": 0.04140598326921463,
+        "first_encoder": 0.4888770878314972,
+        "last_encoder": 0.4608995020389557
+      }
+    },
+    "attention-38113.dev.json": {
+      "kind": "attention",
+      "seed": 38113,
+      "batch_sha256": "601e96c0e4eb2e7f646e6b46e7d24dcb982a8e626c81451c1bba9a942253491a",
+      "arm_trainable": 48841,
+      "best_step": 250,
+      "validation": [
+        {
+          "step": 50,
+          "mae": 1.4591535329818726,
+          "pearson": 0.23183124044375683,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5373134328358209
+        },
+        {
+          "step": 100,
+          "mae": 1.3396296501159668,
+          "pearson": 0.3509778043756967,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.582089552238806
+        },
+        {
+          "step": 175,
+          "mae": 1.31647527217865,
+          "pearson": 0.31837353335792884,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.6069651741293532
+        },
+        {
+          "step": 250,
+          "mae": 1.2952110767364502,
+          "pearson": 0.3181476756996191,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.6119402985074627
+        }
+      ],
+      "weights_sha256": "00d9eed4bdae19b9eb96a6a2c1d2a8a3a427a4a20113492006d812d068c1f1b6",
+      "setup_s": 1.0080771869979799,
+      "optimizer_s": 2.6436648960370803,
+      "validation_s": 0.0992013350041816,
+      "total_s": 3.9587839980013086,
+      "first_gradient": {
+        "embedding": 0.038338568061590195,
+        "first_encoder": 0.14220158755779266,
+        "last_encoder": 0.1711859107017517
+      }
+    },
+    "brownian-38071.dev.json": {
+      "kind": "brownian",
+      "seed": 38071,
+      "batch_sha256": "ef6039a397ccb28c53bc15514a1a4ce6fc84934ebfa51473e9efe71d76cbbfe7",
+      "arm_trainable": 38153,
+      "best_step": 50,
+      "validation": [
+        {
+          "step": 50,
+          "mae": 1.3161792755126953,
+          "pearson": 0.2773834291387328,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5870646766169154
+        },
+        {
+          "step": 100,
+          "mae": 1.3449428081512451,
+          "pearson": 0.19992646570414843,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.6019900497512438
+        },
+        {
+          "step": 175,
+          "mae": 1.5908676385879517,
+          "pearson": 0.0150909562207772,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.4527363184079602
+        },
+        {
+          "step": 250,
+          "mae": 1.5445225238800049,
+          "pearson": 0.10380671290109504,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.527363184079602
+        }
+      ],
+      "weights_sha256": "657fe0c2dd14f1638856fc2813ae03eb9db7124147f20f6d02da611795a06284",
+      "setup_s": 1.496559180006443,
+      "optimizer_s": 3.310261171973252,
+      "validation_s": 0.16077393200976076,
+      "total_s": 5.249954662001983,
+      "first_gradient": {
+        "embedding": 0.07907764613628387,
+        "first_encoder": 0.8140928149223328,
+        "last_encoder": 0.6685143113136292
+      }
+    },
+    "finance-38071.dev.json": {
+      "kind": "finance",
+      "seed": 38071,
+      "batch_sha256": "ef6039a397ccb28c53bc15514a1a4ce6fc84934ebfa51473e9efe71d76cbbfe7",
+      "arm_trainable": 38153,
+      "best_step": 50,
+      "validation": [
+        {
+          "step": 50,
+          "mae": 1.3178026676177979,
+          "pearson": 0.26752367445034886,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.582089552238806
+        },
+        {
+          "step": 100,
+          "mae": 1.3223475217819214,
+          "pearson": 0.22154179314438402,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5920398009950248
+        },
+        {
+          "step": 175,
+          "mae": 1.5684401988983154,
+          "pearson": 0.06538163921600024,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.472636815920398
+        },
+        {
+          "step": 250,
+          "mae": 1.4666922092437744,
+          "pearson": 0.13014129346587186,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5522388059701493
+        }
+      ],
+      "weights_sha256": "813455d3bef81ca02e76473659e36d573bb7ffb00a5bea062c7243701d81eb1f",
+      "setup_s": 1.525806746998569,
+      "optimizer_s": 3.3091712999448646,
+      "validation_s": 0.16713875000277767,
+      "total_s": 5.304447156995593,
+      "first_gradient": {
+        "embedding": 0.07919027656316757,
+        "first_encoder": 0.8135936260223389,
+        "last_encoder": 0.6648753881454468
+      }
+    },
+    "lif-38071.dev.json": {
+      "kind": "lif",
+      "seed": 38071,
+      "batch_sha256": "ef6039a397ccb28c53bc15514a1a4ce6fc84934ebfa51473e9efe71d76cbbfe7",
+      "arm_trainable": 33993,
+      "best_step": 50,
+      "validation": [
+        {
+          "step": 50,
+          "mae": 1.370654821395874,
+          "pearson": 0.1941960698336324,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5920398009950248
+        },
+        {
+          "step": 100,
+          "mae": 1.4820826053619385,
+          "pearson": -0.06376180943209803,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.48756218905472637
+        },
+        {
+          "step": 175,
+          "mae": 1.5311199426651,
+          "pearson": 0.0028042964903742212,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.46766169154228854
+        },
+        {
+          "step": 250,
+          "mae": 1.444050669670105,
+          "pearson": 0.1725532260966043,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5671641791044776
+        }
+      ],
+      "weights_sha256": "895dea1189da8cba1a94b517773aef6ab37c7cdff28c306d34e71769c2ba3f8e",
+      "setup_s": 1.052001466996444,
+      "optimizer_s": 3.6115261979502975,
+      "validation_s": 0.10990163600217784,
+      "total_s": 5.031117988997721,
+      "first_gradient": {
+        "embedding": 0.03163759782910347,
+        "first_encoder": 0.6841486692428589,
+        "last_encoder": 0.7777034640312195
+      }
+    },
+    "attention-38071.dev.json": {
+      "kind": "attention",
+      "seed": 38071,
+      "batch_sha256": "ef6039a397ccb28c53bc15514a1a4ce6fc84934ebfa51473e9efe71d76cbbfe7",
+      "arm_trainable": 48841,
+      "best_step": 250,
+      "validation": [
+        {
+          "step": 50,
+          "mae": 1.450827956199646,
+          "pearson": 0.14970594157050088,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.582089552238806
+        },
+        {
+          "step": 100,
+          "mae": 1.4469525814056396,
+          "pearson": 0.05777097507092094,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5323383084577115
+        },
+        {
+          "step": 175,
+          "mae": 1.4962621927261353,
+          "pearson": 0.16159548114314493,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5522388059701493
+        },
+        {
+          "step": 250,
+          "mae": 1.4079539775848389,
+          "pearson": 0.1901273479463699,
+          "nonneutral_count": 201,
+          "nonneutral_accuracy": 0.5671641791044776
+        }
+      ],
+      "weights_sha256": "55cde09e7b6bd71805366bc653cb683d2d645049892bee2de41a04ef2b47ee8a",
+      "setup_s": 1.0552503610015265,
+      "optimizer_s": 2.9994395510220784,
+      "validation_s": 0.14242806599941105,
+      "total_s": 4.469380369999271,
+      "first_gradient": {
+        "embedding": 0.06052040681242943,
+        "first_encoder": 0.20055584609508514,
+        "last_encoder": 0.2752666175365448
+      }
+    }
+  },
+  "selection": "12 independently cold-reloaded weights; minimum validation MAE at 50/100/175/250. Official test metrics withheld."
+}
