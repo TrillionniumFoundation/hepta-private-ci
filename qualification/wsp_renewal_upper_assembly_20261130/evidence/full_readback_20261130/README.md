@@ -1,0 +1,7 @@
+# Original four-code archive readback is complete
+
+The same once-only assembly ended with official exit 0. All 13 original archive chunks are now present, with the full archive and all 12 members verified. The earlier 4/13 readback record remains history. No assembly, entropy draw, graph, or model was repeated to close this transfer. All four full code files and the original private dispatch record retain their frozen byte identities; the full original archive and outer receipts have been privately retained.
+
+This closes input preparation, not cloud execution. There have been zero allocations or submissions for these four batches. A later official read-only readiness refresh acknowledged its start, but the readback request was explicitly refused because controller request auditing was unavailable. Its terminal state, cost, and current provider inventory remain unknown. The refusal applies to that read request; it does not prove that the previously started refresh did not execute. No alternative route or new provider identity was used. An earlier unowned active runtime is not adopted or released, and its historical observation is not asserted to be current.
+
+The sidecar records preserve the exact public-safe error, original request hash, completed assembly costs, and unmeasured owner/refresh tails. No private code, parameter bytes, account identifiers, paths, runtime identities, or signed transfers are included.

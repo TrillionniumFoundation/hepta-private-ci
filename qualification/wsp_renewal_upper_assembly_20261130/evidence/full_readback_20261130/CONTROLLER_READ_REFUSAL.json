@@ -1,0 +1,35 @@
+{
+  "schema": "hepta-controller-readback-dispatch-refusal-v1",
+  "recorded_at_utc": "2026-11-30T10:54:35Z",
+  "original_readonly_refresh_request": {
+    "bytes": 20775,
+    "sha256": "87833d71395dc4ab674e612afbf51deb8f3dc8fd03b74cd2e6a1a9915ddff921"
+  },
+  "original_start_acknowledged": true,
+  "original_started_at_utc": "2026-11-30T10:34:13.575Z",
+  "refused_operation": "official h_pty_read for the already started readonly readiness refresh",
+  "refused_read_dispatched": false,
+  "original_refresh_terminal": "UNKNOWN",
+  "original_refresh_cpu_seconds": null,
+  "original_refresh_may_have_completed": true,
+  "exact_error": {
+    "error": "McpServerError: request audit unavailable; dispatch refused",
+    "error_code": "UNAVAILABLE",
+    "error_data": {
+      "type": "json_rpc_error",
+      "code": -32603,
+      "message": "request audit unavailable; dispatch refused"
+    }
+  },
+  "tool_result_serialization": "JSON.stringify of complete CallToolResult",
+  "tool_result_sha256": "8200ac31f733c7589cad3b3706ebd2ec90cbfbe8a35a0276e73bb6df2e34e5ea",
+  "target_connectivity_not_inferred": true,
+  "current_provider_inventory": "UNKNOWN",
+  "historical_nonempty_inventory_not_promoted_to_current": true,
+  "cloud_allocations": 0,
+  "cloud_submissions": 0,
+  "unknown_runtime_adoptions": 0,
+  "unknown_runtime_releases": 0,
+  "retry_or_alternate_route": false,
+  "source_protocol_and_four_code_identities_changed": false
+}
