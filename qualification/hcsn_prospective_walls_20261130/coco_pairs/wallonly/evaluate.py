@@ -8,6 +8,7 @@ import numpy as np
 import torch
 from net import WallPair,MODES,ROOT
 from seal import HERE,WORK,SEEDS,sha,read
+from weights import load_state
 sys.path.insert(0,str(ROOT/'independent'))
 from rank_reference import independent_scores
 from model import Pair
@@ -51,8 +52,8 @@ def main():
         record('cca',raw(raw_weights,img,tok))
         for seed in SEEDS:
             for arm in MODES:
-                name=f'{arm}-{seed}';file=WORK/name/'selected.pt';assert sha(file)==sel[name]['selected_sha']
-                m=WallPair(arm,2048,quote).eval();m.load_state_dict(torch.load(file,weights_only=True))
+                name=f'{arm}-{seed}'
+                m=load_state(WallPair(arm,2048,quote),name,sel[name]).eval()
                 record(name,metrics(m,img,tok))
             for arm in ('price','lif','transformer'):
                 name=f'{arm}-{seed}';pred=Pair(arm,2048,quote).eval()

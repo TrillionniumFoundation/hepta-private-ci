@@ -5,6 +5,7 @@ import torch
 from net import ROOT,WallPair
 from seal import HERE,WORK,SEEDS,read,sha
 from evaluate import metrics,independent_scores
+from weights import load_state
 
 
 @torch.inference_mode()
@@ -16,9 +17,8 @@ def main():
     img=torch.from_numpy(data['images']);cap=torch.from_numpy(data['captions'].astype(np.int64));own=data['owners']
     out={};per={}
     for seed in SEEDS:
-        name=f'full-{seed}';f=WORK/name/'selected.pt';assert sha(f)==seal['selections'][name]['selected_sha']
-        m=WallPair('full',2048,read(ROOT/'quotes.json')).eval()
-        m.load_state_dict(torch.load(f,weights_only=True))
+        name=f'full-{seed}'
+        m=load_state(WallPair('full',2048,read(ROOT/'quotes.json')),name,seal['selections'][name]).eval()
         for ablate in ('none','lower','upper','both'):
             for tower in (m.img,m.txt):
                 tower.first.mode='no_put' if ablate in ('lower','both') else 'full'
