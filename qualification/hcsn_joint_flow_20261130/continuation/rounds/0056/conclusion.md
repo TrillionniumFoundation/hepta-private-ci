@@ -1,0 +1,5 @@
+第 56 轮已完成。固定主线的 HCSN 准备入口只接受与原作业绑定的任务损失 BP 交接。隔离试验中，原生发布后的正例被独立评估采用，留出损失从 **6.93394 降至 0.04340**。小步候选触发 `NoUpdate`，独立冷进程恢复原模型，**96 帧输出逐字节一致**。25 次拒绝均输出零字节。 [报告](/Volumes/T5/Legacy-App-Archives/hcsn-original-research-workspace-38f92/rounds/0056/work/REPORT.zh.md)
+
+新发现是，`WitnessDurable` 后，独立读者可以在发布确认前看到新登记视图。若已有匹配的新选择，它也能恢复原模型。研究夹具要求同一视图的发布回执后，确认前的调用均无输出。最新见证的签发者过期后，即使第二写者租约有效，新所有者也会在启动时拒绝，尚未进入同操作恢复分支。 [证明](/Volumes/T5/Legacy-App-Archives/hcsn-original-research-workspace-38f92/rounds/0056/work/PROOF.zh.md)
+
+证据覆盖冻结的原生工件链和隔离采用策略。完整默认 `agentd` 仍限于源码核查。最高价值的下一问是，签发者过期后，原生服务能否沿同一操作给出可验证的完成或终止回执，并据此开放独立冷读。离线复跑已逐字节重现 **236 件证据**。 [复跑脚本](/Volumes/T5/Legacy-App-Archives/hcsn-original-research-workspace-38f92/rounds/0056/work/replay.sh) · [核验输出](/Volumes/T5/Legacy-App-Archives/hcsn-original-research-workspace-38f92/rounds/0056/work/VERIFY.json)
