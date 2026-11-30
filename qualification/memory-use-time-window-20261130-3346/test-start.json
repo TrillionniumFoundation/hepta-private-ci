@@ -1,0 +1,42 @@
+{
+  "command": [
+    "/home/qian-qi/.cargo/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-memory",
+    "--lib",
+    "shared_experience",
+    "--locked",
+    "--offline"
+  ],
+  "cwd": "/home/qian-qi/work/cross-owner-reuse-20261130-3346/source/codex-rs",
+  "source_before": {
+    "codex-rs/hepta-memory/src/shared_experience.rs": {
+      "sha256": "b165a712dba9d4a56ac26da719cfc90286e9d1ba60dd9f571de104e2f6e178f5",
+      "git_blob": "b3aaad402375b9f1da267a2e7fb22026291fceb2",
+      "bytes": 17792
+    },
+    "codex-rs/hepta-memory/src/shared_experience_tests.rs": {
+      "sha256": "279cef274abe62fae4543f27ee01e8fa4a0553b9f693d037cfd70f6749990fd6",
+      "git_blob": "3e6aa833685e4c1df9d900f9ed2b77b7819e9dfa",
+      "bytes": 16539
+    },
+    "codex-rs/hepta-learning-ledger/src/signed_evidence.rs": {
+      "sha256": "fd061172939460ff0788b4f9a52803939bc134b77ad30a541b3208e1ba3724b3",
+      "git_blob": "979019c0a447e0c7e61a730024d31e4e0873524b",
+      "bytes": 16315
+    },
+    "codex-rs/hepta-learning-ledger/src/signed_evidence_tests.rs": {
+      "sha256": "f1bfcafa285128b03925e869ac11110cb0056b0e3ca2b5fcd2b72c0edf9bd6f0",
+      "git_blob": "436b42ee783f50028c9210bb1f5774e0ec0c1926",
+      "bytes": 15896
+    }
+  },
+  "started_unix_ms": 1796012100564,
+  "workspace_git_head": "a5a844ec892cd5ca46e3164feeb5a3e09f4c442e",
+  "canonical_native_code": "f01e71275f83d212a88b37a416850e1d41435db0",
+  "canonical_ledger_overlay": "a0b3b0999c669b7dbd745cba918e9e6765431b23",
+  "scope": "two Memory sources only; observed policy/source time windows, existing owner-backed revocation reads remain required; no Agentd bridge qualification",
+  "credentials": "explicit synthetic Memory observations and owner grants in actual SQLite stores; one test waits for real Unix-seconds expiry and reopens the store",
+  "private_target": "/home/qian-qi/work/cross-owner-reuse-20261130-3346/native-target"
+}

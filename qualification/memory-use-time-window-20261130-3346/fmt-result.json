@@ -1,0 +1,96 @@
+{
+  "command": [
+    "/home/qian-qi/.cargo/bin/just",
+    "fmt"
+  ],
+  "cwd": "/home/qian-qi/work/cross-owner-reuse-20261130-3346/memory-time-format",
+  "projection_baseline": "2b1a1bf2a4f971bda0b4b155e2bbe698d41e1324",
+  "format_inputs": {
+    "justfile": {
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "bytes": 7838,
+      "lines": 214
+    },
+    "scripts/just-shell.py": {
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "bytes": 2030,
+      "lines": 72
+    },
+    "scripts/format.py": {
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "bytes": 18117,
+      "lines": 528
+    },
+    "codex-rs/Cargo.toml": {
+      "sha256": "31c8a6618d71beb195f4b4186c1a65a96fc18c0b8be29bf8b502cc5e1260eb85",
+      "git_blob": "f51d0a8e3710e487fff8b9aa4512176c901e2c6b",
+      "bytes": 23390,
+      "lines": 711
+    },
+    "codex-rs/hepta-memory/Cargo.toml": {
+      "sha256": "5ec9e7bd2a5757cc6241351e65d93cb35812d960ba4516343b4cd66dbbeb016c",
+      "git_blob": "6ba04f39f78e7d6295c9922d279e37e0492180f2",
+      "bytes": 1399,
+      "lines": 42
+    },
+    "codex-rs/rustfmt.toml": {
+      "sha256": "384d5d8a1366a86cd6fc01aecde2b0a5806a9e77073ff53abd97b4f6cad94d1c",
+      "git_blob": "f9686f9732d3d48311c41c4fd06b40781928b8ec",
+      "bytes": 164,
+      "lines": 4
+    },
+    "codex-rs/rust-toolchain.toml": {
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866",
+      "bytes": 78,
+      "lines": 3
+    },
+    "codex-rs/hepta-memory/src/shared_experience.rs": {
+      "sha256": "b165a712dba9d4a56ac26da719cfc90286e9d1ba60dd9f571de104e2f6e178f5",
+      "git_blob": "b3aaad402375b9f1da267a2e7fb22026291fceb2",
+      "bytes": 17792,
+      "lines": 431
+    },
+    "codex-rs/hepta-memory/src/shared_experience_tests.rs": {
+      "sha256": "279cef274abe62fae4543f27ee01e8fa4a0553b9f693d037cfd70f6749990fd6",
+      "git_blob": "3e6aa833685e4c1df9d900f9ed2b77b7819e9dfa",
+      "bytes": 16539,
+      "lines": 442
+    }
+  },
+  "source_before": {
+    "codex-rs/hepta-memory/src/shared_experience.rs": {
+      "sha256": "b165a712dba9d4a56ac26da719cfc90286e9d1ba60dd9f571de104e2f6e178f5",
+      "git_blob": "b3aaad402375b9f1da267a2e7fb22026291fceb2",
+      "bytes": 17792,
+      "lines": 431
+    },
+    "codex-rs/hepta-memory/src/shared_experience_tests.rs": {
+      "sha256": "279cef274abe62fae4543f27ee01e8fa4a0553b9f693d037cfd70f6749990fd6",
+      "git_blob": "3e6aa833685e4c1df9d900f9ed2b77b7819e9dfa",
+      "bytes": 16539,
+      "lines": 442
+    }
+  },
+  "scope": "exact two changed Memory sources and canonical formatter/configuration; no bridge formatting",
+  "exit_code": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_after": {
+    "codex-rs/hepta-memory/src/shared_experience.rs": {
+      "sha256": "a64fb342dd55a1a69d9d6a759aeb6db549de87d0e3ab5495e045779bd8df6b2a",
+      "git_blob": "1f366b67081391288a25ab5ea7173e80b25a8414",
+      "bytes": 17791,
+      "lines": 430
+    },
+    "codex-rs/hepta-memory/src/shared_experience_tests.rs": {
+      "sha256": "4fd1ecd1599bbac36c8872309c56db5abb0bac23a4cce83b7a89e553d32b6882",
+      "git_blob": "301fd1e8f94d29f8cf661cd192be4c737f85fd5b",
+      "bytes": 17328,
+      "lines": 512
+    }
+  },
+  "source_unchanged": false
+}

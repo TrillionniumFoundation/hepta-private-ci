@@ -72,6 +72,7 @@ pub struct SharedExperienceUseV1 {
     owner_id: AgentId,
     consumer: FederationConsumerAccess,
     purpose: SharedExperiencePurposeV1,
+    expires_at_unix_seconds: i64,
     memory: MemoryRevisionRecord,
 }
 
@@ -95,6 +96,26 @@ impl SharedExperienceUseV1 {
     /// Exact consumer already authenticated when this source use was read.
     pub fn consumer(&self) -> &FederationConsumerAccess {
         &self.consumer
+    }
+
+    /// Expiry from the exact owner-authenticated policy revision.
+    pub fn expires_at_unix_seconds(&self) -> i64 {
+        self.expires_at_unix_seconds
+    }
+
+    /// Recheck elapsed time after awaits or owner-lock acquisition, using the
+    /// host's actual Unix-seconds clock. This only checks the observed policy
+    /// and source windows; it cannot discover later revocation or revision.
+    /// Keep the owner-backed read/revalidation at every use boundary.
+    pub fn revalidate_time_window(&self, now_unix_seconds: i64) -> Result<(), CognitiveStoreError> {
+        if now_unix_seconds >= self.expires_at_unix_seconds
+            || !valid_memory(&self.memory, now_unix_seconds)
+        {
+            return Err(CognitiveStoreError::AccessDenied(
+                "shared use time window ended".into(),
+            ));
+        }
+        Ok(())
     }
 
     /// Bind learning support to this exact source revision, not just equal text.
@@ -206,6 +227,7 @@ impl CognitiveStore {
                     owner_id: self.owner_agent_id().clone(),
                     consumer: request.consumer.clone(),
                     purpose: request.purpose.clone(),
+                    expires_at_unix_seconds: request.expires_at_unix_seconds,
                     memory,
                 });
             }
@@ -241,6 +263,7 @@ impl CognitiveStore {
             owner_id: self.owner_agent_id().clone(),
             consumer: request.consumer.clone(),
             purpose: request.purpose.clone(),
+            expires_at_unix_seconds: request.expires_at_unix_seconds,
             memory,
         })
     }
@@ -319,9 +342,11 @@ impl CognitiveStore {
             owner_id: self.owner_agent_id().clone(),
             consumer: consumer.clone(),
             purpose: purpose.clone(),
+            expires_at_unix_seconds: row.try_get::<i64, _>("expires_at").map_err(unavailable)?,
             memory,
         };
         tx.commit().await.map_err(unavailable)?;
+        result.revalidate_time_window(now()?)?;
         Ok(result)
     }
 
