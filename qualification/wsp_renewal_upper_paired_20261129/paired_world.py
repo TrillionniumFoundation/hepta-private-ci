@@ -72,8 +72,38 @@ def public_contract(public,domain):
         raise ValueError("no external packet authority in supplied own-law study")
 
 
-def graph_contract(graph,domain,exact,work,budget):
-    public_contract(graph["public"],domain)
+
+def seen_public_contract(public,domain,expected_sha256):
+    """Only a frozen old-cache caller may supply this separately bound public pin.
+
+    The original public object is retained and used for every semantic/DP call.
+    The temporary projection is solely the numerical support check; no packet
+    is opened and the ordinary fresh public_contract remains unchanged.
+    """
+    if (type(expected_sha256) is not str or len(expected_sha256)!=64
+            or set(expected_sha256)-set("0123456789abcdef")
+            or digest(canonical(public))!=expected_sha256):
+        raise ValueError("complete original seen-public pin differs")
+    hashes=public.get("packet_sha256")
+    if (public.get("packets")!=["boundary_"+str(i)+".json" for i in range(1,7)]
+            or type(hashes) is not list or len(hashes)!=6
+            or any(type(h) is not str or len(h)!=64 or set(h)-set("0123456789abcdef")
+                   or h=="0"*64 for h in hashes)):
+        raise ValueError("original seen six-packet metadata contract")
+    view=dict(public,packets=["not_opened_"+str(i)+".json" for i in range(6)],
+              packet_sha256=["0"*64]*6)
+    public_contract(view,domain)
+    return dict(scope="PINNED_SEEN_CACHE_METADATA_ONLY",original_public_sha256=expected_sha256,
+        original_packet_manifest_sha256=digest(canonical({k:public[k] for k in ("packets","packet_sha256")})),
+        packet_files_opened=0,fresh_sample=False)
+
+
+def graph_contract(graph,domain,exact,work,budget,seen_public_sha256=None):
+    if seen_public_sha256 is None:
+        public_contract(graph["public"],domain)
+        seen=None
+    else:
+        seen=seen_public_contract(graph["public"],domain,seen_public_sha256)
     n=len(graph["states"])
     charge(work,budget,"preflight_graph_validations_attempted")
     checked=exact.validate(graph,[0]*n,[0]*n)
@@ -99,9 +129,11 @@ def graph_contract(graph,domain,exact,work,budget):
             raise ValueError("complete finite original graph metadata")
     if np.any(np.asarray(graph["posterior"])<0) or np.any(np.asarray(graph["posterior"])>1):
         raise ValueError("own-law posterior domain")
-    return dict(states=n,maximum_stored_fee=exact.pair(max_fee),
+    result=dict(states=n,maximum_stored_fee=exact.pair(max_fee),
                 maximum_exact_mass_discrepancy=exact.pair(probability_error),
                 source_completeness_authenticated=False)
+    if seen is not None:result["seen_public_admission"]=seen
+    return result
 
 
 def pair_fraction(value):
@@ -109,12 +141,12 @@ def pair_fraction(value):
 
 
 def evaluate_world(graph,H,heads,head_pins,domain,vg,exact,work,budget=lambda:None,
-                   *,prefix=None,sink=None):
+                   *,prefix=None,sink=None,seen_public_sha256=None):
     """Optionally checkpoint to a synchronous sink; no implicit retry or file I/O."""
     retained=Prefix(prefix,sink,graph,H,head_pins,work,vg)
     try:
         retained.emit("WORLD_STARTED")
-        result,raw=_evaluate_world(graph,H,heads,head_pins,domain,vg,exact,work,budget,retained)
+        result,raw=_evaluate_world(graph,H,heads,head_pins,domain,vg,exact,work,budget,retained,seen_public_sha256)
         retained.data["result"]=result
         retained.emit("WORLD_COMPLETED")
         return result,raw
@@ -123,7 +155,7 @@ def evaluate_world(graph,H,heads,head_pins,domain,vg,exact,work,budget=lambda:No
         raise
 
 
-def _evaluate_world(graph,H,heads,head_pins,domain,vg,exact,work,budget,retained):
+def _evaluate_world(graph,H,heads,head_pins,domain,vg,exact,work,budget,retained,seen_public_sha256=None):
     """Original F64 decisions plus independent exact PDI, without authority flags."""
     charge(work,budget,"paired_worlds_attempted")
     if (type(heads) is not dict or type(head_pins) is not dict
@@ -131,7 +163,7 @@ def _evaluate_world(graph,H,heads,head_pins,domain,vg,exact,work,budget,retained
         raise ValueError("all three predeclared arms required")
     graph_sha=digest(canonical(graph))
     before=dict(vg.WORK)
-    contract=graph_contract(graph,domain,exact,work,budget)
+    contract=graph_contract(graph,domain,exact,work,budget,seen_public_sha256)
     H=np.asarray(H)
     if (H.dtype!=np.dtype(np.float64) or H.shape!=(contract["states"],49)
             or not np.isfinite(H).all() or np.any(np.abs(H[:,:48])>1)

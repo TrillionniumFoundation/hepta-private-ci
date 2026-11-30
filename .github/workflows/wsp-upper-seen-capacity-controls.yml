@@ -1,0 +1,51 @@
+name: WSP pinned seen-cache capacity controls
+on:
+  push:
+    branches: [research/wsp-renewal-upper-seen-capacity-20261130]
+    paths:
+      - qualification/wsp_renewal_upper_capacity_20261130/**
+      - .github/workflows/wsp-upper-seen-capacity-controls.yml
+permissions:
+  contents: read
+jobs:
+  original-files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Authenticate complete reused closure and run only three new seen-cache controls
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          python -B - <<'PY'
+          import ast,hashlib,json,os,pathlib,sys,unittest,urllib.request
+          root=pathlib.Path("qualification/wsp_renewal_upper_capacity_20261130")
+          p=json.loads((root/"DRIVER_PROTOCOL.json").read_bytes())
+          for name,sha in p["control_sources"].items():assert hashlib.sha256((root/name).read_bytes()).hexdigest()==sha
+          assert hashlib.sha256((root/"INPUT_MEMBERS.json").read_bytes()).hexdigest()==p["input_members_sha256"]
+          item=p["public_pin_observation"]["original_receipt"];raw=(root/item["path"]).read_bytes()
+          assert len(raw)==item["bytes"] and hashlib.sha256(raw).hexdigest()==item["sha256"]
+          stage=pathlib.Path(os.environ["RUNNER_TEMP"])/"seen_capacity_public_control_sources";stage.mkdir()
+          directories={str(root)}
+          for item in p["control_dependencies"]:
+              path=pathlib.Path(item["path"])
+              if path.is_file():raw=path.read_bytes()
+              else:
+                  url="https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/"+item["commit"]+"/"+item["path"]
+                  with urllib.request.urlopen(url,timeout=30) as stream:raw=stream.read(32769)
+                  assert len(raw)<=32768
+                  path=stage/item["name"]
+              assert hashlib.sha256(raw).hexdigest()==item["sha256"],str(path)
+              ast.parse(raw)
+              if not path.exists():path.write_bytes(raw)
+              directories.add(str(path.parent))
+          sys.path[:0]=sorted(directories)
+          result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover(str(root),pattern="test_seen_capacity.py"))
+          if not result.wasSuccessful():raise SystemExit(1)
+          PY

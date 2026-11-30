@@ -8,7 +8,7 @@ import frame_groups as F
 import paired_world as P
 
 
-def measure(root,graph,cached_hidden,base,heads,head_pins,domain,ctx,vg,dc,exact,work,budget=lambda:None):
+def measure(root,graph,cached_hidden,base,heads,head_pins,domain,ctx,vg,dc,exact,work,budget=lambda:None,*,seen_public_sha256=None):
     """No graph builder/sampler/optimizer. One source feature and hidden replay."""
     started=time.process_time();wall=time.monotonic();before=dict(vg.WORK)
     n=len(graph["states"]);original=dc.head(base)
@@ -79,7 +79,7 @@ def measure(root,graph,cached_hidden,base,heads,head_pins,domain,ctx,vg,dc,exact
             raise ValueError("original cached hidden bytes differ; no head replay")
         observation("HIDDEN_COMPLETED")
         start=time.process_time();counter=dict(vg.WORK)
-        result,_=P.evaluate_world(graph,H,heads,head_pins,domain,vg,exact,work,budget,prefix=prefix,sink=journal)
+        result,_=P.evaluate_world(graph,H,heads,head_pins,domain,vg,exact,work,budget,prefix=prefix,sink=journal,seen_public_sha256=seen_public_sha256)
         mark("three_fixed_heads_policy_and_exact_checks",start,counter)
         journal.close();journal=None
         raw=F.read(groups.root/"CURRENT_WORLD.bin",J.CAP)
@@ -119,6 +119,7 @@ def measure(root,graph,cached_hidden,base,heads,head_pins,domain,ctx,vg,dc,exact
             body_cpu_seconds=time.process_time()-started,body_wall_seconds=time.monotonic()-wall,
             original_graph_rebuilt=False,original_optimal_DP_recomputed=False,
             features_and_hidden_replayed=True,actual_cached_hidden_bit_parity=True,
+            seen_public_admission=result["contract"].get("seen_public_admission"),
             three_fixed_heads_evaluated=True,actual_new_worlds=0,entropy_draws=0,new_candidates=0,
             retained_groups_complete=False,not_a512_world_batch=True,all512_capacity_guaranteed=False,
             header_difference="Old-world capacity schedule metadata, not a future entropy-derived schedule; graph/arrays/checkpoint encoding is original.",

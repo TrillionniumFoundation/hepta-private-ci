@@ -146,16 +146,20 @@ def execute(config,origin,protocol_sha256):
             if z.files!=["H"]:raise ValueError("one original complete hidden member")
             H=z["H"][27755:28192].copy()
         paired=modules["paired_world"];domains=[]
+        public_pin=p["original_seen_public"]
+        if pin(paired.canonical(graph["public"]))!=public_pin:raise ValueError("frozen original seen public bytes")
+        work["original_seen_public_pin_checks"]=1
         for domain in ("IID","OOD"):
-            try:paired.public_contract(graph["public"],domain)
+            work["seen_support_classifications_attempted"]=work.get("seen_support_classifications_attempted",0)+1
+            try:paired.seen_public_contract(graph["public"],domain,public_pin["sha256"])
             except ValueError:continue
             domains.append(domain)
         if len(domains)!=1:raise ValueError("fixed original schedule outside or ambiguous source support; no replacement")
         semantic={key:dict(path=str(locations["_semantic_"+key][0]),sha256=item["sha256"]) for key,item in p["semantic_sources"].items()}
         ctx=modules["own_context"].load(semantic);budget();stage="ONE_FIXED_SEEN_WORLD"
         result=modules["capacity_world"].measure(out/"retained",graph,H,base,heads,head_pins,domains[0],
-            ctx,modules["value_graph"],modules["data_contract"],modules["exact_dag_certificate"],work.setdefault("capacity",{}),budget)
-        sources["original_case"]=fixed;sources["source_domain"]=domains[0];save(out/"CAPACITY.json",result)
+            ctx,modules["value_graph"],modules["data_contract"],modules["exact_dag_certificate"],work.setdefault("capacity",{}),budget,seen_public_sha256=public_pin["sha256"])
+        sources["original_case"]=fixed;sources["source_domain"]=domains[0];sources["original_seen_public"]=public_pin;save(out/"CAPACITY.json",result)
         authority.authenticate(ROOT,Path(config["pinned"]),p)
         final,mode=authority.numeric_profile(modules,Path(config["data"])/"numeric/mxcsr.so",p["mxcsr_sha256"])
         if not authority.same_runtime(capsule,final):raise ValueError("numeric profile changed")
