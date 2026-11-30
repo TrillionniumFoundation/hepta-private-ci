@@ -44,6 +44,11 @@ def sync(path):
     finally:os.close(fd)
 
 
+def semantic_pins(protocol,locations):
+    return {key:dict(path=str(locations["_semantic_"+key][0]),bytes=item["bytes"],sha256=item["sha256"])
+            for key,item in protocol["semantic_sources"].items()}
+
+
 def execute(config,origin,protocol_sha256):
     p=json.loads(read_pin(ROOT/"DRIVER_PROTOCOL.json",protocol_sha256))
     if p["status"]!="FROZEN_FOR_ONE_STUDY" or p["baseline_artifacts"] is None or p["cohort_members"] is None:
@@ -155,7 +160,7 @@ def execute(config,origin,protocol_sha256):
             except ValueError:continue
             domains.append(domain)
         if len(domains)!=1:raise ValueError("fixed original schedule outside or ambiguous source support; no replacement")
-        semantic={key:dict(path=str(locations["_semantic_"+key][0]),sha256=item["sha256"]) for key,item in p["semantic_sources"].items()}
+        semantic=semantic_pins(p,locations)
         ctx=modules["own_context"].load(semantic);budget();stage="ONE_FIXED_SEEN_WORLD"
         result=modules["capacity_world"].measure(out/"retained",graph,H,base,heads,head_pins,domains[0],
             ctx,modules["value_graph"],modules["data_contract"],modules["exact_dag_certificate"],work.setdefault("capacity",{}),budget,seen_public_sha256=public_pin["sha256"])

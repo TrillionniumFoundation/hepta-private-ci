@@ -1,0 +1,49 @@
+name: WSP original semantic loader interface
+on:
+  push:
+    branches: [research/wsp-renewal-upper-capacity-loader-20261130]
+    paths:
+      - qualification/wsp_renewal_upper_capacity_20261130/**
+      - .github/workflows/wsp-upper-capacity-loader.yml
+permissions:
+  contents: read
+jobs:
+  original-loader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Original six-source load through the actual entry helper
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          python -B - <<'PY'
+          import hashlib,json,os,pathlib,sys,unittest,urllib.request
+          root=pathlib.Path("qualification/wsp_renewal_upper_capacity_20261130")
+          p=json.loads((root/"DRIVER_PROTOCOL.json").read_bytes())
+          for name,sha in p["semantic_control_sources"].items():
+              assert hashlib.sha256((root/name).read_bytes()).hexdigest()==sha
+          stage=pathlib.Path(os.environ["RUNNER_TEMP"])/"original_semantic_loader_sources";stage.mkdir()
+          def original(relative,item):
+              path=pathlib.Path("tools/hcsn/wsp_20261122_next")/relative
+              if path.is_file():raw=path.read_bytes()
+              else:
+                  url="https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/"+p["original_source_commit"]+"/"+str(path)
+                  with urllib.request.urlopen(url,timeout=30) as f:raw=f.read(32769)
+              assert len(raw)<=32768 and hashlib.sha256(raw).hexdigest()==item["sha256"]
+              if "bytes" in item:assert len(raw)==item["bytes"]
+              target=stage/relative;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
+          for name in ("own_context","data_contract","value_graph"):
+              item=p["original_sources"][name];original(item["path"],item)
+          for item in p["semantic_sources"].values():original(item["path"],item)
+          os.environ["WSP_SEMANTIC_CONTROL_ROOT"]=str(stage)
+          sys.path[:0]=[str(root),str(stage/"vendor")]
+          result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover(str(root),pattern="test_original_loader.py"))
+          if not result.wasSuccessful():raise SystemExit(1)
+          PY
