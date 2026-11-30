@@ -1,6 +1,6 @@
 # One actual owner request
 
-Stage the 15 files in PROTOCOL.source_files plus the exact PROTOCOL.json into a
+Stage the 16 files in PROTOCOL.source_files plus the exact PROTOCOL.json into a
 fresh owned source directory. Verify all whole bytes before launching; there
 must be no previous scientific child or writable competing source.
 

@@ -78,3 +78,22 @@ numerical controls. Exact original logs and receipt are under evidence/R3_*.
 The current fifteen-file closure is covered by the unchanged mathematical
 controls plus this narrow revised-interface control and independent review;
 no original control is attributed to a different source revision.
+
+## Complete runtime qualification revision
+
+A second owned attempt authenticated both original inputs and all173 members,
+then stopped before scientific operations because zlib had no __file__.
+Its full FAILED record and input-authentication costs remain preserved.
+The current DRAFT extracts the complete actual runtime capsule into one shared
+helper used by both the scientific entry and a read-only qualification script.
+The script calls the same authenticated imports and same complete capsule,
+not a fabricated module fixture. Built-in provenance must be observed and
+validated, not inferred solely from the missing attribute. No weight result
+has yet been obtained from either retained environment refusal.
+
+This revision is blocked on one actual current-ROG metadata qualification and
+independent source review. Only its complete normalized capsule byte commitment
+will be public; full runtime paths/configuration remain private. The current
+focused CI step only parses/compiles sources without executing them and is
+explicitly not this required actual runtime qualification. Original numerical
+and compression controls remain attached to their exact older revisions.

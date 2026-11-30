@@ -1,6 +1,6 @@
 {
   "schema": "hepta-fit53-selected-reconstruction-study-v1",
-  "status": "FROZEN_FOR_ONE_LOCAL_STUDY",
+  "status": "DRAFT",
   "maximum_scientific_attempts": 1,
   "fit": 53,
   "worlds": 32,
@@ -15,8 +15,8 @@
       "sha256": "2ea7fe8b2281ccb8534ebd2a73c49690aae5d7bd0ae8cbfa6f09ec6a714e6747"
     },
     "run.py": {
-      "bytes": 10383,
-      "sha256": "d80536435930108f3880913a942a6fb5cd41498833ba4715d09d7ad548409807"
+      "bytes": 9682,
+      "sha256": "aa1e8f129084bc0af7157ade2169b20f71473e47e40b1ea80dc7b60a64d7546a"
     },
     "records.py": {
       "bytes": 7201,
@@ -65,6 +65,10 @@
     "_compression.py": {
       "bytes": 5681,
       "sha256": "3ad5d60627477a60939ee44fc1bb3a05dbe8fb52f0f75039b8f5d8f1a278b981"
+    },
+    "runtime_capsule.py": {
+      "bytes": 4767,
+      "sha256": "27850e64ee1b37f4ceaac8714a3bfbc8125535f9b197a1a75fdb5b58f3740f08"
     }
   },
   "objects": {
@@ -353,17 +357,14 @@
       },
       "scope": "Real current 3.14.4 interface and original source only; not the ROG numeric capsule or original candidate recovery"
     },
-    "original_actual_attempts": 1,
+    "original_actual_attempts": 2,
     "current_revision_actual_started": false
   },
   "freeze": {
-    "status": "FROZEN_NEW_COMPATIBILITY_IDENTITY",
-    "source_commit": "0f6000353c16b5a4c74839684a1c6528d1543193",
-    "metadata_only_after_actual_interface_control": true,
-    "scientific_code_unchanged_since_this_source": true,
-    "original_v1_freeze_retained": true,
-    "new_owned_request_required": true,
-    "maximum_requests_for_this_revision": 1
+    "status": "NEW_RUNTIME_PROVENANCE_REVISION_NOT_YET_FROZEN",
+    "previous_v1_and_v2_frozen_history_retained": true,
+    "metadata_qualification_required": true,
+    "new_scientific_identity_required": true
   },
   "compatibility_revision": {
     "prior_frozen_commit": "1586acd4d3919ad676718ab2bb1bfa159dc09642",
@@ -430,6 +431,74 @@
     "prior_request": {
       "bytes": 429,
       "sha256": "11a4ca464442ac6fbe225f14586c7e7c146e1d9e52e5760e703329ff43acba1c"
+    }
+  },
+  "qualified_runtime_capsule": null,
+  "read_only_probe": {
+    "filename": "qualify_capsule.py",
+    "source": {
+      "bytes": 6437,
+      "sha256": "a6abb0b4fee5969b83aa119348b9499b46ceea9ba7bc27d318ba095e7b6866eb"
+    },
+    "status": "NOT_YET_EXECUTED",
+    "calls": 1,
+    "metadata_body_cpu_seconds": 10,
+    "metadata_body_wall_seconds": 12,
+    "cpu_soft_seconds": 10,
+    "cpu_hard_seconds": 12,
+    "wall_alarm_seconds": 15,
+    "address_space_bytes": 2147483648,
+    "file_bytes": 1048576,
+    "original_reader_from_completed_v2_attempt": true,
+    "new_input_object_reads": 0,
+    "new_model_or_DP_or_solver_or_compress": 0,
+    "source_identity_and_same_complete_scientific_import_and_capsule_functions": true,
+    "full_capsule_bytes_private_only": true,
+    "public_commitment_in_final_protocol": true,
+    "source_preparation_control_pending": true
+  },
+  "runtime_provenance_revision": {
+    "prior_frozen_commit": "b7fb353718beb684e7d7b0a1c518568c695d9249",
+    "prior_protocol": {
+      "bytes": 16158,
+      "sha256": "dd30dbded3f3f47f2261c7739f93e34ec6f8161331a450c6e5e8b5891ac343c8"
+    },
+    "prior_failure": "AttributeError: module 'zlib' has no attribute '__file__'",
+    "prior_failure_stage": "Full input authentication completed; capsule construction before any model decode, strict readout, teacher DP, solver or compression.",
+    "prior_result": {
+      "bytes": 1611,
+      "sha256": "017875e0cf9dbacbf0d29c4150821fa512d6733679d50b9755c487e9164c45c5"
+    },
+    "prior_archive": {
+      "bytes": 12091,
+      "sha256": "fb59cdeed5f867884cb739aec991ad833de3c764ed06ada341b673fe0b2c757b"
+    },
+    "prior_evidence": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "f38e6b780f61068cfecc2dfc1157bd5df93e3f2b",
+      "directory": "qualification/wsp_fit53_selected_reconstruction_actual_20261130/v2_failure",
+      "path": "qualification/wsp_fit53_selected_reconstruction_actual_20261130/v2_failure/PROVENANCE.json",
+      "bytes": 4044,
+      "sha256": "f2ec55631b8c48e9ea280323f1fb528b6948d23855445eb448636515c9f6730a"
+    },
+    "original_input_bytes_verified": 13256115,
+    "original_members_verified": 173,
+    "scientific_frames": 0,
+    "prior_scientific_calls": 0,
+    "old_request_replayed": false,
+    "math_and_compression_source_unchanged": true,
+    "header_patch": false,
+    "repair": "Shared actual module-load and complete capsule path; built-in or dynamic zlib provenance validated against actual spec/loader, builtin table, interpreter and complete mapped-file byte hashes. No extension pathname is invented.",
+    "root_authorized_one_new_identity_after_actual_read_only_qualification_and_peer_review": true,
+    "prior_request": {
+      "bytes": 429,
+      "sha256": "16e79a1cb1df99ce8d0fbcb6c6f003379fb85e323b94e99180006261b9b194b2"
+    },
+    "prior_external_cost": {
+      "cpu_seconds": 0.552669,
+      "wall_prefix_seconds": 0.7258326640003361,
+      "observer_cpu_prefix_seconds": 0.019045233,
+      "unmeasured_tail": "external final receipt write/fsync and interpreter exit"
     }
   }
 }

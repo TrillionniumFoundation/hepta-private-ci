@@ -1,7 +1,5 @@
 """One source-sealed selected-head reconstruction; no model-quality rerun."""
-import contextlib
 import hashlib
-import io
 import json
 import os
 from pathlib import Path
@@ -33,6 +31,50 @@ def load_original_writer(source, pins):
         sys.path[:] = saved_path
 
 
+def load_scientific_modules(source, p):
+    for name, pin in p["source_files"].items():
+        rel = Path(name)
+        if rel.name != name or rel.is_absolute() or (source/rel).is_symlink():
+            raise ValueError("flat authenticated source closure")
+        body = (source/rel).read_bytes()
+        if dict(bytes=len(body), sha256=hashlib.sha256(body).hexdigest()) != pin:
+            raise ValueError("whole source changed")
+    names = ("rebuild", "rebuild_inputs", "records", "calibration", "ball_quadratic",
+             "ray_interval", "fixed_b_targets", "exact_dag_certificate", "data_contract",
+             "value_graph", "fresh_io", "runtime_capsule", "_compression", "original_gzip312", "numpy")
+    if any(name in sys.modules for name in names):
+        raise ValueError("foreign preloaded scientific module")
+    if (not sys.dont_write_bytecode or sys.byteorder != "little"
+            or len(os.sched_getaffinity(0)) != 1
+            or any(os.environ.get(k) != "1" for k in p["threadpool_variables"])):
+        raise ValueError("owned -B / little endian / single CPU / four pool contract")
+    sys.path.insert(0, str(source))
+    original_gzip312 = load_original_writer(source, p["source_files"])
+    import numpy as np
+    import numpy.linalg._umath_linalg as linalg_extension
+    import records
+    import rebuild_inputs
+    import rebuild
+    import ball_quadratic as Q
+    import calibration
+    import ray_interval
+    import fixed_b_targets
+    import exact_dag_certificate
+    import data_contract as dc
+    import value_graph as vg
+    import fresh_io
+    import runtime_capsule
+    for name in names[:-1]:
+        module = sys.modules[name]
+        if Path(module.__file__).resolve() != source/(name+".py"):
+            raise ValueError("authenticated scientific module origin")
+    return dict(np=np, linalg_extension=linalg_extension, original_gzip312=original_gzip312,
+        records=records, rebuild_inputs=rebuild_inputs, rebuild=rebuild, Q=Q,
+        calibration=calibration, ray_interval=ray_interval, fixed_b_targets=fixed_b_targets,
+        exact_dag_certificate=exact_dag_certificate, dc=dc, vg=vg,
+        fresh_io=fresh_io, runtime_capsule=runtime_capsule)
+
+
 def main():
     begun = time.monotonic()
     protocol_path, protocol_sha, inputs_path, output_path = sys.argv[1:]
@@ -60,41 +102,11 @@ def main():
         p = json.loads(raw)
         if p["status"] != "FROZEN_FOR_ONE_LOCAL_STUDY":
             raise ValueError("DRAFT is not executable")
-        for name, pin in p["source_files"].items():
-            rel = Path(name)
-            if rel.name != name or rel.is_absolute() or (source/rel).is_symlink():
-                raise ValueError("flat authenticated source closure")
-            body = (source/rel).read_bytes()
-            if dict(bytes=len(body), sha256=hashlib.sha256(body).hexdigest()) != pin:
-                raise ValueError("whole source changed")
-        names = ("rebuild", "rebuild_inputs", "records", "calibration", "ball_quadratic",
-                 "ray_interval", "fixed_b_targets", "exact_dag_certificate", "data_contract",
-                 "value_graph", "fresh_io", "_compression", "original_gzip312", "numpy")
-        if any(name in sys.modules for name in names):
-            raise ValueError("foreign preloaded scientific module")
-        if (not sys.dont_write_bytecode or sys.byteorder != "little"
-                or len(os.sched_getaffinity(0)) != 1
-                or any(os.environ.get(k) != "1" for k in p["threadpool_variables"])):
-            raise ValueError("owned -B / little endian / single CPU / four pool contract")
-        sys.path.insert(0, str(source))
-        original_gzip312 = load_original_writer(source, p["source_files"])
-        import numpy as np
-        import numpy.linalg._umath_linalg as linalg_extension
-        import records
-        import rebuild_inputs
-        import rebuild
-        import ball_quadratic as Q
-        import calibration
-        import ray_interval
-        import fixed_b_targets
-        import exact_dag_certificate
-        import data_contract as dc
-        import value_graph as vg
-        import fresh_io
-        for name in names[:-1]:
-            module = sys.modules[name]
-            if Path(module.__file__).resolve() != source/(name+".py"):
-                raise ValueError("authenticated scientific module origin")
+        modules = load_scientific_modules(source, p)
+        np, records, vg = modules["np"], modules["records"], modules["vg"]
+        rebuild_inputs, rebuild = modules["rebuild_inputs"], modules["rebuild"]
+        dc, original_gzip312 = modules["dc"], modules["original_gzip312"]
+        runtime_capsule = modules["runtime_capsule"]
         store = records.Records(output, np)
         config = records.parsed(Path(inputs_path).read_bytes())
         original, members, hidden_raw, member_pins = rebuild_inputs.read_objects(config, p, work, budget)
@@ -102,43 +114,22 @@ def main():
             original_protocol=p["extras"]["ORIGINAL_PROTOCOL.json"], all173_verified=True))
         reader_pin = rebuild.put_bytes(store, "MXCSR_READER.so", members["numeric/mxcsr.so"])
         def capsule():
-            observed = fresh_io.runtime_record(output/"MXCSR_READER.so", reader_pin["sha256"])
-            if np.__version__ != "2.3.5" or len(list(Path("/proc/self/task").iterdir())) != 1:
-                raise ValueError("fixed NumPy2.3.5 and no hidden science threads")
-            stream = io.StringIO()
-            with contextlib.redirect_stdout(stream):
-                np.__config__.show()
-            def file_pin(path):
-                body = Path(path).read_bytes()
-                return dict(bytes=len(body), sha256=records.sha(body))
-            libraries = {}
-            for line in Path("/proc/self/maps").read_text().splitlines():
-                pieces = line.split(maxsplit=5)
-                if len(pieces) != 6 or not pieces[5].startswith("/"):
-                    continue
-                path = Path(pieces[5])
-                if any(k in path.name.lower() for k in ("openblas", "libblas", "lapack", "gfortran", "quadmath")):
-                    libraries[path.name] = file_pin(path)
-            import zlib
-            return dict(numeric=observed, linalg_extension=file_pin(linalg_extension.__file__),
-                blas_libraries=libraries, numpy_configuration=stream.getvalue(),
-                zlib_compile_version=zlib.ZLIB_VERSION, zlib_runtime_version=zlib.ZLIB_RUNTIME_VERSION,
-                zlib_extension=file_pin(zlib.__file__),
-                gzip_writer_source_sha256=p["source_files"]["original_gzip312.py"]["sha256"],
-                writer_scope="Original CPython3.12.14 gzip.py source under this current interpreter/zlib; not the old runtime")
+            return runtime_capsule.capture(np, modules["linalg_extension"], modules["fresh_io"],
+                output/"MXCSR_READER.so", reader_pin["sha256"],
+                p["source_files"]["original_gzip312.py"]["sha256"])
         numeric_before = capsule()
         store.put("NUMERIC_BEFORE.json", numeric_before)
         if {k:v for k,v in numeric_before["numeric"].items() if k != "mxcsr_hex"} != p["expected_current_numeric"]:
             raise ValueError("predeclared available ROG numeric capsule mismatch; no alternative runtime")
+        if runtime_capsule.commitment(numeric_before) != p["qualified_runtime_capsule"]:
+            raise ValueError("complete current runtime differs from original read-only qualification")
         budget()
         base, worlds = rebuild_inputs.decode_fit(original, members, hidden_raw, np, dc, work, budget)
         if len(worlds) != 32 or sum(len(w["h"]) for w in worlds) != 14413:
             raise ValueError("fixed original53 32-world/14413-row identity")
         rebuild.reconstruct(base, worlds, dc, vg, original_gzip312, store, work, budget, p, result)
         after = capsule(); store.put("NUMERIC_AFTER.json", after)
-        before_clean = dict(numeric_before, numeric={k:v for k,v in numeric_before["numeric"].items() if k != "mxcsr_hex"})
-        after_clean = dict(after, numeric={k:v for k,v in after["numeric"].items() if k != "mxcsr_hex"})
-        if before_clean != after_clean:
+        if runtime_capsule.commitment(numeric_before) != runtime_capsule.commitment(after):
             raise ValueError("numeric/writer capsule changed during the one attempt")
         expected = {k:0 for k in vg.WORK}
         expected.update(readout_forward_calls=32, readout_forward_rows=14413)
