@@ -1,4 +1,4 @@
-name: Dense Agentd source owner validation evidence
+name: Dense Agentd native pipeline validation evidence
 
 # Isolated diagnostic branch only. The tested production source is pinned below.
 # This job never replaces blocking-ci, native platform gates or adoption review.
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      EXPECTED_SOURCE: 59cce2cf303869610d0470b62e5479313387612d
+      EXPECTED_SOURCE: a755056c3b8d4def860c56834bc3a72398099c8e
       WORKFLOW_HEAD: ${{ github.event.pull_request.head.sha }}
       CARGO_BUILD_JOBS: "2"
       CARGO_INCREMENTAL: "0"
@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           ref: ${{ env.EXPECTED_SOURCE }}
-          fetch-depth: 4
+          fetch-depth: 6
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
         with:
@@ -41,7 +41,7 @@ jobs:
           tool: just@1.59.0,nextest@0.9.152
       - name: Execute original tests, scoped fix and final formatting
         env:
-          CARGO_TARGET_DIR: ${{ runner.temp }}/hepta-dense-agentd-source-target
+          CARGO_TARGET_DIR: ${{ runner.temp }}/hepta-dense-agentd-native-target
         shell: bash
         run: |
           set -euo pipefail
@@ -57,7 +57,7 @@ jobs:
           import time
           
           repo = Path.cwd()
-          output = Path(os.environ["RUNNER_TEMP"]) / "hepta-dense-agentd-source-validation"
+          output = Path(os.environ["RUNNER_TEMP"]) / "hepta-dense-agentd-native-validation"
           output.mkdir(exist_ok=False)
           logs = output / "logs"
           logs.mkdir()
@@ -114,7 +114,8 @@ jobs:
           try:
               command("rustc-version", ["rustc", "--version", "--verbose"], repo / "codex-rs")
               command("native-tests", ["just", "test", "--locked", "-p", "codex-hepta-agentd",
-                                      "--test", "shared_dense_source", "--retries", "0"], repo / "codex-rs")
+                                      "--test", "shared_dense_source", "--test", "shared_dense_cell",
+                                      "--test", "shared_dense_consumer", "--retries", "0"], repo / "codex-rs")
               save(output / "TESTED_FILES.json", manifest())
               command("scoped-fix", ["just", "fix", "-p", "codex-hepta-agentd", "--locked"],
                       repo / "codex-rs")
@@ -134,9 +135,14 @@ jobs:
                       shutil.copyfile(repo / name, dest)
               for path in [
                   "codex-rs/hepta-agentd/src/shared_dense_source.rs",
+                  "codex-rs/hepta-agentd/src/shared_dense_cell.rs",
+                  "codex-rs/hepta-agentd/src/shared_dense_cell_training.rs",
                   "codex-rs/hepta-agentd/src/shared_dense_source_wire.rs",
                   "codex-rs/hepta-agentd/src/lib.rs",
                   "codex-rs/hepta-agentd/tests/shared_dense_source.rs",
+                  "codex-rs/hepta-agentd/tests/shared_dense_cell.rs",
+                  "codex-rs/hepta-agentd/tests/shared_dense_consumer.rs",
+                  "codex-rs/hepta-agentd/tests/support/shared_dense_cell.rs",
                   "codex-rs/hepta-agentd/tests/support/shared_dense_source.rs",
               ]:
                   raw = (repo / path).read_bytes()
@@ -155,7 +161,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: hepta-dense-agentd-source-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/hepta-dense-agentd-source-validation/
+          name: hepta-dense-agentd-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-dense-agentd-native-validation/
           if-no-files-found: error
           retention-days: 30
