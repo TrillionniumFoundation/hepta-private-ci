@@ -1,0 +1,240 @@
+{
+  "actual_child_failures": 0,
+  "actual_measurement_children": 21,
+  "actual_qualification_children": 7,
+  "base_commit": "168f2c9aa87749614cc785654cc31369d0aa02f0",
+  "bundle": "QUALIFICATION_EVIDENCE.tar.xz; see BUNDLE.json for digest and member manifest. Actual ELF bytes are preserved separately, not embedded in the small evidence bundle.",
+  "executed_source_manifest": {
+    "bytes": 1440477,
+    "files": 107,
+    "path": "evidence/MEASURED_SOURCE.json",
+    "sha256": "d1d1ecbd6fd8b27590f1f6ce79b66de9db5238be48118c1d5f65756ce40ed890"
+  },
+  "final_source_manifest": {
+    "path": "evidence/FINAL_SOURCE.json",
+    "sha256": "24eee15f35cbf9ce9c3e57b2971e34c06fba6ef67add3009d4e00527f71a48fa",
+    "tests_or_benchmark_after_fix_fmt": false
+  },
+  "frozen_native_elf_manifest_sha256": "b614be008bbf15e1b6b95ddbeec22166f9997aa9df35f8e93240577a83633ddd",
+  "historical_source_preparation_sha256": "ae0b7df83b8d1a94caccf5666c4f2e4912a5983cee2daa8a6e9f6b51cca10d3a",
+  "limits": [
+    "Original public heldout and results were already seen; not new blind or independent validation.",
+    "Only seven paired groups, millisecond-scale local costs; preserve ranges and direction counts.",
+    "No cross-ELF pooling with the original 24x steepest-descent comparison.",
+    "Native ridge retains additional condition/inverse diagnostics not duplicated by iterative examples.",
+    "Retention is exactly five percentage points below the parent; not absence of forgetting.",
+    "Final formatted source has not been rerun; the original measured ELF/source are preserved.",
+    "This is not a production owner, model-adoption, payment, decentralized-training or large-model BP speed proof."
+  ],
+  "measured_elf": {
+    "build_receipt_sha256": "3b79d4bf07401874b3f825db46490d6ec2cdae1d7c78ba0212133c7e1356f7fd",
+    "bytes": 4159272,
+    "measured_source_manifest_sha256": "d1d1ecbd6fd8b27590f1f6ce79b66de9db5238be48118c1d5f65756ce40ed890",
+    "mode": "0o755",
+    "mtime_ns": 1796037614601455301,
+    "original_path": "/workspace/scratch/6b5ea481277a/audit/digits-krylov-native-target-6b5e/release/examples/digits_head_krylov",
+    "policy": "This is the actual measured pre-fix/pre-format ELF; do not rebuild final formatting and call it measured.",
+    "preserved_path": "/tmp/hepta-digits-krylov-native-evidence-6b5e/measured-elf/digits_head_krylov",
+    "sha256": "dd41f7d21f93d389c22074f9254aa9593fccaeb61b1491034a59e887c6797602"
+  },
+  "measured_to_final_patch_sha256": "0b258085f18be17afddc42bc576df2ba4be7dfdf0bfbf12c25982810bece55d9",
+  "native_tests_passed": 159,
+  "native_tests_skipped": 0,
+  "new_example_tests": 3,
+  "original_library_tests": 156,
+  "profile": "unchanged original workspace dev/test and release profiles, locked/offline, jobs=1, no profile/rustflags/incremental/target overrides",
+  "protocol_sha256": "69e12d8f9024f834512c14fe47110a0e7543364d2141ccb96426f772db97dcb4",
+  "results_sha256": "b81590a0e635e96c7678966996edabe4aa7325c134e1d43c4ac4a6fd32b596de",
+  "retry_or_extra_checkpoint": false,
+  "review": {
+    "no_reexecution": true,
+    "reviewer": "/root/research",
+    "status": "independent static and actual-evidence read-only review completed",
+    "verified": "28 child-cost records exactly match the attempts ledger; 21 scheduled entries exact; 113 result/log/artifact/index/ELF digests; raw prediction counts; independent integer cross-multiplied quality gates; paired medians; two post-measurement source equivalences"
+  },
+  "runs_in_order": [
+    {
+      "action": "test",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-neuron",
+        "--lib",
+        "--example",
+        "digits_head_krylov",
+        "--retries",
+        "0"
+      ],
+      "command_tree_cpu_seconds": 21.651428000000003,
+      "exit_code": 0,
+      "label": "test-01",
+      "log_bytes": 22915,
+      "log_sha256": "6729a6961d7f6fe1ee4c3f5223110ad526769eef08c9aa905371e78eb800bebc",
+      "receipt_sha256": "6ba1cbce1a0bccf3e066b4639d1d5304df920e6d95b708dd5c492e270e6666bb",
+      "wall_ns": 22102675060
+    },
+    {
+      "action": "build",
+      "command": [
+        "python3",
+        "/tmp/hepta-digits-krylov-6b5e/qualification/public-digits-krylov-supplement-20261130/build_supplement.py",
+        "--original",
+        "/tmp/hepta-digits-benchmark-6b5e",
+        "--target",
+        "/workspace/scratch/6b5ea481277a/audit/digits-krylov-native-target-6b5e",
+        "--out",
+        "/tmp/hepta-digits-krylov-native-evidence-6b5e/release-build"
+      ],
+      "command_tree_cpu_seconds": 28.107201,
+      "exit_code": 0,
+      "label": "build-01",
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "44ec2101fb08fcd3e6276c8a8b233300f21f0a6ab33acc2aad6ca7d033121272",
+      "wall_ns": 28377771415
+    },
+    {
+      "action": "qualification",
+      "command": [
+        "python3",
+        "/tmp/hepta-digits-krylov-6b5e/qualification/public-digits-krylov-supplement-20261130/run_supplement.py",
+        "qualification",
+        "--original",
+        "/tmp/hepta-digits-benchmark-6b5e",
+        "--binary",
+        "/workspace/scratch/6b5ea481277a/audit/digits-krylov-native-target-6b5e/release/examples/digits_head_krylov",
+        "--build-receipt",
+        "/tmp/hepta-digits-krylov-native-evidence-6b5e/release-build/BUILD_RECEIPT.json",
+        "--out",
+        "/tmp/hepta-digits-krylov-results-6b5e"
+      ],
+      "command_tree_cpu_seconds": 0.18357400000000001,
+      "exit_code": 0,
+      "label": "qualification-01",
+      "log_bytes": 839,
+      "log_sha256": "564758244715274a6365e0b5063dd86679ea29bc2384bcc0bb38e39db6c9d7eb",
+      "receipt_sha256": "a92c6668d2d429641ff7bec280d5c40d6c8e4b91dfeaf80c7291b173402ed51a",
+      "wall_ns": 180016702
+    },
+    {
+      "action": "measurement",
+      "command": [
+        "python3",
+        "/tmp/hepta-digits-krylov-6b5e/qualification/public-digits-krylov-supplement-20261130/run_supplement.py",
+        "measurement",
+        "--original",
+        "/tmp/hepta-digits-benchmark-6b5e",
+        "--binary",
+        "/workspace/scratch/6b5ea481277a/audit/digits-krylov-native-target-6b5e/release/examples/digits_head_krylov",
+        "--build-receipt",
+        "/tmp/hepta-digits-krylov-native-evidence-6b5e/release-build/BUILD_RECEIPT.json",
+        "--out",
+        "/tmp/hepta-digits-krylov-results-6b5e"
+      ],
+      "command_tree_cpu_seconds": 0.505403,
+      "exit_code": 0,
+      "label": "measurement-01",
+      "log_bytes": 2200,
+      "log_sha256": "97ce105e05ec5849ac9e8b5f685fa1fd267af20d456acd952e9b16e0f2d83caa",
+      "receipt_sha256": "f1bfd78a0e36238de319d53bba66d08039ff932c74a20955e750cbf013589c53",
+      "wall_ns": 499876255
+    },
+    {
+      "action": "report",
+      "command": [
+        "python3",
+        "/tmp/hepta-digits-krylov-6b5e/qualification/public-digits-krylov-supplement-20261130/report_supplement.py",
+        "--original",
+        "/tmp/hepta-digits-benchmark-6b5e",
+        "--out",
+        "/tmp/hepta-digits-krylov-results-6b5e"
+      ],
+      "command_tree_cpu_seconds": 0.10502199999999999,
+      "exit_code": 0,
+      "label": "report-01",
+      "log_bytes": 1065,
+      "log_sha256": "d8067ab295f398595d41040c852fa779abbffd95cdad0b17d67c60475e72683a",
+      "receipt_sha256": "064cf9710abb10288acb1c55515e5d0e927251e61234ac0ce54fb3332975a0cc",
+      "wall_ns": 105456518
+    },
+    {
+      "action": "fix",
+      "command": [
+        "just",
+        "fix",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-neuron",
+        "--lib",
+        "--example",
+        "digits_head_krylov"
+      ],
+      "command_tree_cpu_seconds": 11.593233999999999,
+      "exit_code": 0,
+      "label": "fix-01",
+      "log_bytes": 2062,
+      "log_sha256": "3e633763568ac6aeebb9ed4e4742ad3de95e2d7e040c3c9eaa7b692ac124aa66",
+      "receipt_sha256": "a60891814bce34487c40e9c8f73d3439388aa2f5b2010e8a922e38fa25e3983d",
+      "wall_ns": 11974875238
+    },
+    {
+      "action": "fix",
+      "command": [
+        "just",
+        "fix",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-neuron",
+        "--lib",
+        "--example",
+        "digits_head_krylov"
+      ],
+      "command_tree_cpu_seconds": 4.504036,
+      "exit_code": 0,
+      "label": "fix-02",
+      "log_bytes": 666,
+      "log_sha256": "bb0a9a349c6201cea30fed3dc6cf0870878dba4ac2dab66ea4dc1c3b560c74c7",
+      "receipt_sha256": "0c74349ff2b95416dcaafda01b760792858f105d39c3f8ac17d22ec66a563042",
+      "wall_ns": 4539969707
+    },
+    {
+      "action": "fmt",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "command_tree_cpu_seconds": 0.270864,
+      "exit_code": 0,
+      "label": "fmt-01",
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "8cc31389ee82cea1e1fca168ff21c2d07be41c370c4ef384d56e2be51b8d77f8",
+      "wall_ns": 293476667
+    },
+    {
+      "action": "fmtcheck",
+      "command": [
+        "just",
+        "fmt",
+        "--check"
+      ],
+      "command_tree_cpu_seconds": 0.17917,
+      "exit_code": 0,
+      "label": "fmtcheck-01",
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "ebb941a0545e935b8287feac138eb7e7100786d61bfc7cf75ae15ae9204a8b86",
+      "wall_ns": 192970795
+    }
+  ],
+  "schema": "hepta.public-digits.krylov-qualified-supplement.v1",
+  "scope": "supplemental, already examined public Digits split; local 65-coordinate affine head, not production owner/Agentd/main/foundation-model acceptance",
+  "source_map_sha256": "c1926f6aed5783223f6cb09419a8d0594e0ea7f0c0264f62f8f1277e39c31614",
+  "test_scope_note": "All original library tests of this exact historical kernel base plus the new example; not the later integrated 227-test tree or current main.",
+  "upstream_original_base": "d28e19fb275915ec6336ca8c0e2a4d87ad871975"
+}

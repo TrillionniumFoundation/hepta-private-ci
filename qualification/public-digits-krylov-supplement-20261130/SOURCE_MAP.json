@@ -1,0 +1,59 @@
+{
+  "changed_paths": [
+    {
+      "final_bytes": 7669,
+      "final_sha256": "d0314c58d001d621b369d0393055f42f87a367934932016c5540d8b2c44ff0f9",
+      "measured_bytes": 7316,
+      "measured_sha256": "d87160d81800b46ef4ce17a8eaafa79574803c6b7008fcda2b78b14c8075da77",
+      "path": "codex-rs/hepta-neuron/examples/digits_head_krylov.rs"
+    },
+    {
+      "final_bytes": 9063,
+      "final_sha256": "d315aae6ad20cbc0410b71074019a8c87ddfc572965a90a18664ebd2472c65e2",
+      "measured_bytes": 7950,
+      "measured_sha256": "ca33847ca0c75f342ead44d90ec7773c6f4f52ad564e5e5509c94027473212b0",
+      "path": "codex-rs/hepta-neuron/examples/digits_krylov/fixture.rs"
+    },
+    {
+      "final_bytes": 5703,
+      "final_sha256": "178bb82ba7008015ab9f45c6511f4fc94e7baca5c019ce9d025138d9b4a70790",
+      "measured_bytes": 5261,
+      "measured_sha256": "9d2ca783d0d762fbc436f4c8337b37e821a4957ba3873339aa136b7f41b35df9",
+      "path": "codex-rs/hepta-neuron/examples/digits_krylov/search.rs"
+    },
+    {
+      "final_bytes": 6618,
+      "final_sha256": "cce60cc91557c1e717735bea554a3fe01d0a7cd3df94769eaad8dde726c39042",
+      "measured_bytes": 5990,
+      "measured_sha256": "bfdb32d9e542219d1cf249c0bbc22217a44f0c55ef2c125c819ef2de6cdee39d",
+      "path": "codex-rs/hepta-neuron/examples/digits_krylov/solver.rs"
+    },
+    {
+      "final_bytes": 1568,
+      "final_sha256": "ad7b10376b3fdc58b37695f2e3a46969ff7c8c08119bd70cd7eacfff857dd6f1",
+      "measured_bytes": 1452,
+      "measured_sha256": "99c1228770b8dc6e9d01cb84aa670f5ccfe5ecd7fc10b760e19c18d575398640",
+      "path": "codex-rs/hepta-neuron/examples/digits_krylov/solver_tests.rs"
+    },
+    {
+      "final_bytes": 14425,
+      "final_sha256": "932c1afc97edd439014687bdb1795f50731ce77fb078f59abdb6445ea7f42abd",
+      "measured_bytes": 10670,
+      "measured_sha256": "ef7ef46300d7fa3da54575d49398807f32d89aef62e7885b2313d1e2be9abf00",
+      "path": "qualification/public-digits-krylov-supplement-20261130/README.md"
+    }
+  ],
+  "final_source_manifest_sha256": "24eee15f35cbf9ce9c3e57b2971e34c06fba6ef67add3009d4e00527f71a48fa",
+  "helper_provenance": "HELPER_ORIGIN extracted_sha256 identifies the literal measured fixture; its final formatting is separately mapped here, not relabeled as literal extraction.",
+  "independent_static_equivalence_review": "/root/research read the complete measured/final solver diff and accepted the two bounded-control/iteration equivalences; this is not execution of final bytes.",
+  "measured_elf_sha256": "dd41f7d21f93d389c22074f9254aa9593fccaeb61b1491034a59e887c6797602",
+  "measured_source_manifest_sha256": "d1d1ecbd6fd8b27590f1f6ce79b66de9db5238be48118c1d5f65756ce40ed890",
+  "no_post_fix_test_or_benchmark": true,
+  "reasons": [
+    "Original just fix automatically replaced rhs.len()%width!=0 with !rhs.len().is_multiple_of(width); the leftmost bounded-width short circuit excludes zero in both forms.",
+    "Manual resolution of the remaining needless_range_loop lint iterates mutable rho entries in the same 0..rows order; offsets, dot operation order and require_rho are unchanged.",
+    "Original just fmt formatted the five example Rust files. It did not modify the original native numerical kernels, Cargo manifest/lockfile, protocol or Python experiment drivers.",
+    "README was updated from historical source-only preparation to completed scoped qualification and observed results. SOURCE_PREPARATION remains the historical preparation record."
+  ],
+  "schema": "hepta.public-digits.krylov-measured-final-map.v1"
+}
