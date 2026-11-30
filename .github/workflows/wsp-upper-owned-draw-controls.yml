@@ -1,0 +1,46 @@
+name: WSP owned unique draw controls
+on:
+  push:
+    branches: [research/wsp-renewal-upper-draw-owned-20261130]
+    paths:
+      - 'qualification/wsp_renewal_upper_draw_20261130/**'
+      - '.github/workflows/wsp-upper-owned-draw-controls.yml'
+permissions:
+  contents: read
+jobs:
+  owned-draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pinned public dependency for manufactured controls
+        run: python -m pip install --only-binary=:all: numpy==2.3.5
+      - name: Authenticate only required original public sources
+        run: |
+          python -B - <<'PY'
+          import ast,hashlib,json,os,pathlib,urllib.request
+          root=pathlib.Path("qualification/wsp_renewal_upper_draw_20261130")
+          p=json.loads((root/"DRIVER_PROTOCOL.json").read_bytes())
+          stage=pathlib.Path(os.environ["RUNNER_TEMP"])/"owned_draw_controls"
+          stage.mkdir();(stage/"DRIVER_PROTOCOL.json").write_bytes((root/"DRIVER_PROTOCOL.json").read_bytes())
+          for name,expected in p["control_sources"].items():
+              raw=(root/name).read_bytes();assert hashlib.sha256(raw).hexdigest()==expected
+              ast.parse(raw);(stage/name).write_bytes(raw)
+          for item in p["control_dependencies"]:
+              url="https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/"+item["commit"]+"/"+item["path"]
+              with urllib.request.urlopen(url,timeout=30) as stream:raw=stream.read(32769)
+              assert len(raw)<=32768 and hashlib.sha256(raw).hexdigest()==item["sha256"]
+              ast.parse(raw);(stage/item["name"]).write_bytes(raw)
+          PY
+          python -B -m unittest discover -s "$RUNNER_TEMP/owned_draw_controls" -p test_owned_draw.py -v
+          git diff --check
+          git diff --exit-code
