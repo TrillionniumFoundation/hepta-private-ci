@@ -76,3 +76,34 @@ At a=(5,4.7), b=(5.1,4.9), ρ=.57, the derivative of log Q with respect to atanh
 Inputs with exactly singular correlation or on a wall were rejected by the tail-gradient interface. Inputs with ρ=−.9999999999 and ρ=−.999999999 exceeded the image budget. The raw failures, numerical intervals and per-direction resolution flags remain in stress.json. The measured domain concerns a conditional two-cell mathematical model. Timing, predictive task quality, deep-network gradient propagation and correlations between larger groups require their own evidence.
 
 Replay with Python, NumPy, SciPy and mpmath using `python stress.py > stress-replay.json`.
+
+## Tightening the value enclosure by independent positive series
+
+`spectral_bounds.py` intersects the image enclosure with an outward-rounded eigenfunction enclosure for z≤40. It sums the positive defining series for each Bessel function in 75-decimal interval arithmetic. After the radial term ratio falls below one, the omitted radial terms are bounded by the next term times the corresponding geometric multiplier. The angular factors can have either sign and are handled by interval multiplication. An envelope for one mode is
+
+$$
+I_\nu(z) \le B_\nu(z)
+=\frac{(z/2)^\nu}{\Gamma(\nu+1)}\exp\left(\frac{z^2}{4(\nu+1)}\right).
+$$
+
+For order increment h=π/α≥1, the ratio of successive envelopes is at most [z/(2(ν+1))]ʰ. This follows from Γ(ν+1+h)/Γ(ν+1)≥(ν+1)ʰ by Jensen's inequality under the unit-scale Gamma(ν+1) distribution. Hence the omitted angular series has a computable geometric upper bound after that ratio becomes smaller than one. Multiplication by the heat-kernel prefactor translates it to an absolute probability error. The calculation encloses final log Q before binary64 rounding.
+
+At width 1e−9 all four rare-hit fixtures are now resolved. For the correlated a=(5,4.7), b=(5.1,4.9) case the original image enclosure had width 2.55e−7; the intersected enclosure has width 7.47e−11. All four symmetric near-common-noise fixtures are resolved in nine angular modes each, with enclosure widths between 9.46e−12 and 4.89e−11. Five of eight near-positive-singular fixtures and all three near-negative-singular fixtures are resolved. In the three remaining fixtures the dominant cell changes between endpoints and z exceeds the interval-spectrum range; their image enclosure still has width .310435 in log Q. These are retained in spectral-bounds.json. Run `python spectral_bounds.py` after reproducing the stress results.
+
+## Resolving the three changing-order cases
+
+A third enclosure resolves the three remaining fixtures. It rigorously integrates the previously omitted angular correction with 55-decimal interval arithmetic. Scale time by x=√z t. On x≥L the combined omitted integral is bounded by 2 exp[−2z cos²(D/2)] exp(−L²/2). We used L=10. On [0,L] there are four signed terms. For each angular argument v, let d be its distance from 2π times an integer. A positive d separates the integration path from the nearest complex pole. Choose
+
+$$
+R=\min\left(\tfrac12,\frac{\sqrt z\,d}{2h},\tfrac\pi2\sqrt z\right).
+$$
+
+On a disk of radius R around any real point, the modulus of exp[−z(cosh(x/√z)−1)] is at most exp(R²/2). Factoring the angular denominator into two hyperbolic sines bounds its modulus below by 2 sin²(d/4). This yields a uniform complex bound M for the entire signed term, including its prefactor. By Cauchy's estimate, its sixteenth derivative divided by 16! is at most M/R¹⁶. An eight-node Gaussian quadrature panel of width l then has absolute error at most
+
+$$
+\frac{l}{17\binom{16}{8}^2}\left(\frac lR\right)^{16} M .
+$$
+
+All Gaussian nodes are isolated as rational brackets for distinct simple roots of the eighth Legendre polynomial. The weights, integrand, panel sum and error are enclosed using interval arithmetic. The reference emits a failure status when an angular cutoff is ambiguous, the pole is too close, or the requested truncation/panel bounds exceed the work budget.
+
+For ρ=.9999, .999999 and .99999999, the four angular terms each used 45, 40, 52 and 127 panels respectively. The log-probability widths were 6.02e−13, 5.90e−13 and 5.90e−13. This closes the value-resolution test on all 15 pre-existing limit and rare-hit fixtures at width 1e−9. The three earlier wide intervals remain available for comparison. Coverage of these inputs does not imply that every two-cell input falls in a numerically resolved domain; exact cutoffs, out-of-budget states, and derivative flags remain explicit. Reproduce the final intersection with `python integral_bounds.py > integral-bounds-replay.json`. Source files `stress.json` and `spectral-bounds.json` must already be present.

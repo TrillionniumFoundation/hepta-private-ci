@@ -82,6 +82,8 @@ An initial 32-step pilot selected the last checkpoint on nine splits. The expand
 
 The longer-budget joint update beat the direct head on the average of the two held-out accuracies in nine of ten paired splits. Six of ten selected 256 steps, so this remains a finite-compute comparison. The local direct update gave faster adaptation and a measurable clean-domain loss. The extra representation updates recovered part of that loss and improved mean shifted accuracy. This small experiment does not include general-purpose model pretraining.
 
+A fourth hybrid resolves the exact anchored head after every encoder update. If $W_\star(\theta)$ minimizes the ridge objective at encoder parameter $\theta$, stationarity of its head term gives the derivative of the reduced objective by holding this optimal head fixed. The method applies BP to the encoder alone and checks the resulting reduced gradient against central differences after re-solving the head in the two displaced models. Across ten splits, the best finite-difference step in each check gave maximum relative discrepancy $1.23\times10^{-9}$. The mean clean/shifted test accuracies were 91.15%/88.44%, at a median selected trajectory cost of 0.538 s. This hybrid recovered some clean-domain accuracy relative to one head solve and remained below the full joint update on both averages. The validated steps for the reduced-gradient method were 0, 32, 96, or 256. The full grid cost a median 6.54 s.
+
 ## Recovering two independent cell coordinates
 
 For a fixed horizon, normalized equity and hit probability depend on one ratio. Let a second state determine a positive forecast horizon. On the active side the normalized equity derivative and the first-hit time density satisfy
@@ -113,6 +115,7 @@ The offline experiment needs NumPy, SciPy, scikit-learn and threadpoolctl. All s
 python carrier_sufficiency.py --output carrier_sufficiency_results.json
 OPENBLAS_NUM_THREADS=1 python boundary_digits.py --output boundary_digits_results.json
 OPENBLAS_NUM_THREADS=1 python joint_boundary_bp.py --output joint_boundary_bp_results.json
+OPENBLAS_NUM_THREADS=1 python variable_projection.py
 OPENBLAS_NUM_THREADS=1 python horizon_identification.py
 OPENBLAS_NUM_THREADS=1 python inverse_channel_edit.py
 ```
