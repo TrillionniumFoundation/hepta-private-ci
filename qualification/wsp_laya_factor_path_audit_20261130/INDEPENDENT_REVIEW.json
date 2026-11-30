@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.wsp.laya-factor-path.static-review.v1",
+  "reviewer": "runtime_wsp",
+  "source_commit": "6a1e6b90d5168faa1a1fb23bd9b00fc517d67135",
+  "status": "PASS_STATIC_SCOPE_ONLY",
+  "files": {
+    "factor_path.mjs": {
+      "bytes": 5811,
+      "sha256": "95c9fab88a29a9f7d1ababe5906be2f844a2cdb84b7128520b773d491be30c60"
+    },
+    "THEORY.md": {
+      "bytes": 5667,
+      "sha256": "0c7a0f394deef59c838e86d09a4447c01e88e9c083de1bb28b03ac156de00809"
+    }
+  },
+  "findings": [
+    "No P0/P1 found in the reviewed pure arithmetic and declared scalar scope.",
+    "The local bound u*abs(y)+eta with eta=2^-150 propagates through at most two scalar rounds per term to gamma_(2d) and tau_(2d); the outer layer yields exactly the implemented alpha and beta.",
+    "The Euclidean bound follows from the entrywise nonnegative path matrix and its Frobenius norm; squared quantities remain exact rational outputs.",
+    "The manufactured zero merged matrix counterexample gives inner results 2^24 and 3*2^24+4, hence a factor result of -4, for either two-term order and rounded-product/add or FMA variants.",
+    "Rank-one equality of absolute path and absolute effective matrix does not imply equal rounded factor and merged forwards.",
+    "The original-adapter parser verifies exact declared names, F32 shapes and complete contiguous nonoverlapping payload; actual whole-file source identity must still be authenticated by the enclosing frozen study."
+  ],
+  "limits": [
+    "Finite represented binary32 inputs and factors; RN ties-even; gradual underflow; no intermediate overflow; at most one product and one addition per dot-product term.",
+    "No CUDA/ROCm/tensor-core trace, base branch or final base-plus-adapter addition qualification.",
+    "No actual model, activation, quality, observed-error-cause or adoption claim.",
+    "The reviewer did not run the five controls, inspect original parameter arrays, or execute factor forwards."
+  ],
+  "work": {
+    "tests": 0,
+    "original_inputs_read": 0,
+    "model_forwards": 0,
+    "parameter_products_on_originals": 0,
+    "parameter_writes": 0,
+    "gradient_steps": 0,
+    "cpu_seconds": null
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "hepta-factor-path-manufactured-controls-v1",
+  "status": "PASS",
+  "controls": [
+    "rank_one_exact_path",
+    "finite_cancellation_path",
+    "zero_map_not_zero_path",
+    "sign_symmetry_and_admission",
+    "zero_merged_map_nonzero_scalar_forward"
+  ],
+  "count": 5,
+  "zero_map_scalar_witness": [
+    {
+      "fused": false,
+      "reverse": false,
+      "merged_words": [
+        0,
+        0
+      ],
+      "factor_output": -4,
+      "merged_output": 0
+    },
+    {
+      "fused": false,
+      "reverse": true,
+      "merged_words": [
+        0,
+        0
+      ],
+      "factor_output": -4,
+      "merged_output": 0
+    },
+    {
+      "fused": true,
+      "reverse": false,
+      "merged_words": [
+        0,
+        0
+      ],
+      "factor_output": -4,
+      "merged_output": 0
+    },
+    {
+      "fused": true,
+      "reverse": true,
+      "merged_words": [
+        0,
+        0
+      ],
+      "factor_output": -4,
+      "merged_output": 0
+    }
+  ],
+  "manufactured_scalar_forward_cases": 4,
+  "scalar_dot_calls": 24,
+  "scalar_multiply_add_terms": 48,
+  "actual_adapters": 0,
+  "actual_model_forwards": 0,
+  "gradient_steps": 0,
+  "parameter_writes": 0,
+  "measurement": {
+    "wall_milliseconds": 3,
+    "clock_resolution": "integer milliseconds",
+    "cpu_seconds": null,
+    "cpu_unavailable_reason": "functions V8 exposes no process CPU API",
+    "scope": "same pinned source evaluation and five manufactured controls"
+  },
+  "source_commit": "6a1e6b90d5168faa1a1fb23bd9b00fc517d67135",
+  "first_attempt": true
+}

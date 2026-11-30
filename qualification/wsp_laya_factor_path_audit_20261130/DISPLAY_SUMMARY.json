@@ -1,0 +1,83 @@
+{
+  "status": "COMPLETED_EXACT_PARAMETER_DIAGNOSTIC",
+  "measurement": {
+    "wall_milliseconds": 280,
+    "clock_resolution": "integer milliseconds",
+    "cpu_seconds": null,
+    "cpu_unavailable_reason": "functions V8 exposes no process CPU API",
+    "scope": "same source evaluation, original byte decoding, four full input SHA passes and all five exact parameter diagnostics"
+  },
+  "work": {
+    "input_float32_words": 4692,
+    "module_pairs": 5,
+    "exact_scalar_weight_products": 13952,
+    "coordinates": 7808,
+    "whole_input_sha256_passes": 4,
+    "actual_model_forwards": 0,
+    "gradient_steps": 0,
+    "parameter_writes": 0
+  },
+  "modules": [
+    {
+      "role": "current",
+      "module": "model.scorer.1",
+      "coordinates": 3072,
+      "path_frobenius_norm": 0.007166162262926009,
+      "effective_frobenius_norm": 0.006451160664110439,
+      "path_amplification": 1.1108330168853675,
+      "cancelling_coordinates": 1352,
+      "zero_effective_nonzero_path_coordinates": 0,
+      "maximum_finite_coordinate_amplification": 5899.814310708988,
+      "scalar_alpha": 0.00009179955751144958
+    },
+    {
+      "role": "current",
+      "module": "model.scorer.3",
+      "coordinates": 768,
+      "path_frobenius_norm": 0.002225649953447326,
+      "effective_frobenius_norm": 0.002225649953447326,
+      "path_amplification": 1,
+      "cancelling_coordinates": 0,
+      "zero_effective_nonzero_path_coordinates": 0,
+      "maximum_finite_coordinate_amplification": 1,
+      "scalar_alpha": 0.0000916803372643266
+    },
+    {
+      "role": "current",
+      "module": "model.act_head.2",
+      "coordinates": 128,
+      "path_frobenius_norm": 0.0013765276374831568,
+      "effective_frobenius_norm": 0.0013765276374831568,
+      "path_amplification": 1,
+      "cancelling_coordinates": 0,
+      "zero_effective_nonzero_path_coordinates": 0,
+      "maximum_finite_coordinate_amplification": 1,
+      "scalar_alpha": 0.000007748662952618393
+    },
+    {
+      "role": "parent",
+      "module": "model.scorer.1",
+      "coordinates": 3072,
+      "path_frobenius_norm": 0.0009231695010796642,
+      "effective_frobenius_norm": 0.0007304054243212536,
+      "path_amplification": 1.2639138077835896,
+      "cancelling_coordinates": 1514,
+      "zero_effective_nonzero_path_coordinates": 0,
+      "maximum_finite_coordinate_amplification": 1644.3058472985301,
+      "scalar_alpha": 0.00009179955751144958
+    },
+    {
+      "role": "parent",
+      "module": "model.scorer.3",
+      "coordinates": 768,
+      "path_frobenius_norm": 0.00029004993107274615,
+      "effective_frobenius_norm": 0.00029004993107274615,
+      "path_amplification": 1,
+      "cancelling_coordinates": 0,
+      "zero_effective_nonzero_path_coordinates": 0,
+      "maximum_finite_coordinate_amplification": 1,
+      "scalar_alpha": 0.0000916803372643266
+    }
+  ],
+  "approximation_note": "Displayed decimal ratios/norms are descriptive; the stored result contains exact reduced rational squares and constants."
+}

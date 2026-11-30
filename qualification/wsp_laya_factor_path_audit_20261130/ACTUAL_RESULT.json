@@ -1,0 +1,446 @@
+{
+  "schema": "hepta-laya-actual-factor-path-result-v1",
+  "status": "COMPLETED_EXACT_PARAMETER_DIAGNOSTIC",
+  "original_inputs": {
+    "current": {
+      "bytes": 9988,
+      "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+      "header_bytes": 464,
+      "payload_bytes": 9516
+    },
+    "parent": {
+      "bytes": 9572,
+      "sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+      "header_bytes": 312,
+      "payload_bytes": 9252
+    }
+  },
+  "modules": [
+    {
+      "kind": "current",
+      "name": "model.scorer.1",
+      "diagnostic": {
+        "schema": "hepta-exact-factor-path-v1",
+        "rows": 4,
+        "rank": 2,
+        "input_width": 768,
+        "exact_scalar_weight_products": 6144,
+        "coordinates": 3072,
+        "effective_frobenius_squared": {
+          "numerator": "928100681566307019311584759637368849673",
+          "denominator": "22300745198530623141535718272648361505980416"
+        },
+        "absolute_path_frobenius_squared": {
+          "numerator": "1145229828039535755686690724140107040009",
+          "denominator": "22300745198530623141535718272648361505980416"
+        },
+        "squared_path_amplification": {
+          "numerator": "1145229828039535755686690724140107040009",
+          "denominator": "928100681566307019311584759637368849673"
+        },
+        "cancelling_coordinates": 1352,
+        "zero_effective_nonzero_path_coordinates": 0,
+        "maximum_finite_coordinate_squared_amplification": {
+          "numerator": "1163741830527282298121784361",
+          "denominator": "33433354964752705561"
+        },
+        "row_effective_squared": [
+          {
+            "numerator": "10873676050914983629710021205580704631",
+            "denominator": "696898287454081973172991196020261297061888"
+          },
+          {
+            "numerator": "5442121890472474924528864015234818009",
+            "denominator": "348449143727040986586495598010130648530944"
+          },
+          {
+            "numerator": "5448678056128907309040662768412931721",
+            "denominator": "22300745198530623141535718272648361505980416"
+          },
+          {
+            "numerator": "7074955277833132521311753791104531787",
+            "denominator": "696898287454081973172991196020261297061888"
+          }
+        ],
+        "row_path_squared": [
+          {
+            "numerator": "13344893691944488093470872023796359031",
+            "denominator": "696898287454081973172991196020261297061888"
+          },
+          {
+            "numerator": "6678758727445496557880663066738638809",
+            "denominator": "348449143727040986586495598010130648530944"
+          },
+          {
+            "numerator": "12909188193195388130153758066871826057",
+            "denominator": "22300745198530623141535718272648361505980416"
+          },
+          {
+            "numerator": "8682608848362655276909582032514963787",
+            "denominator": "696898287454081973172991196020261297061888"
+          }
+        ],
+        "scalar_rounding_envelope": {
+          "alpha": {
+            "numerator": "12615677",
+            "denominator": "137426337795"
+          },
+          "beta_squared_norm": {
+            "numerator": "1371393646706851",
+            "denominator": "1433173493531127543432077847442091600516002306560593060910563902520179889352887124261660140117315026944"
+          },
+          "alpha_squared_path_norm": {
+            "numerator": "182269403914735085018323516546865285729166715691674961",
+            "denominator": "421171836348520659229086535094547789555845037786105500005721702400"
+          },
+          "formula": "||fl(B fl(A x))-BAx||_2 <= alpha || |B||A| ||_F ||x||_2 + ||beta||_2",
+          "assumptions": [
+            "finite represented binary32 inputs and factors",
+            "each scalar term uses at most one product and one addition",
+            "every rounded operation is binary32 RN-even",
+            "gradual underflow",
+            "no intermediate overflow"
+          ],
+          "cuda_rocm_kernel_certified": false,
+          "full_base_plus_adapter_forward_certified": false
+        },
+        "model_forwards": 0,
+        "gradient_steps": 0,
+        "parameter_writes": 0
+      }
+    },
+    {
+      "kind": "current",
+      "name": "model.scorer.3",
+      "diagnostic": {
+        "schema": "hepta-exact-factor-path-v1",
+        "rows": 1,
+        "rank": 1,
+        "input_width": 768,
+        "exact_scalar_weight_products": 768,
+        "coordinates": 768,
+        "effective_frobenius_squared": {
+          "numerator": "6904196025304295140674984409561267941",
+          "denominator": "1393796574908163946345982392040522594123776"
+        },
+        "absolute_path_frobenius_squared": {
+          "numerator": "6904196025304295140674984409561267941",
+          "denominator": "1393796574908163946345982392040522594123776"
+        },
+        "squared_path_amplification": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "cancelling_coordinates": 0,
+        "zero_effective_nonzero_path_coordinates": 0,
+        "maximum_finite_coordinate_squared_amplification": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "row_effective_squared": [
+          {
+            "numerator": "6904196025304295140674984409561267941",
+            "denominator": "1393796574908163946345982392040522594123776"
+          }
+        ],
+        "row_path_squared": [
+          {
+            "numerator": "6904196025304295140674984409561267941",
+            "denominator": "1393796574908163946345982392040522594123776"
+          }
+        ],
+        "scalar_rounding_envelope": {
+          "alpha": {
+            "numerator": "25198589",
+            "denominator": "274852708355"
+          },
+          "beta_squared_norm": {
+            "numerator": "2937978542953129",
+            "denominator": "35829345880660432756912697398368770382905770775938215830831479665929655518075308529149822247425697382400"
+          },
+          "alpha_squared_path_norm": {
+            "numerator": "4383949669897126541262742668104272925087905679963661",
+            "denominator": "105292984190935341276659956149085469812007179906734487366952550400"
+          },
+          "formula": "||fl(B fl(A x))-BAx||_2 <= alpha || |B||A| ||_F ||x||_2 + ||beta||_2",
+          "assumptions": [
+            "finite represented binary32 inputs and factors",
+            "each scalar term uses at most one product and one addition",
+            "every rounded operation is binary32 RN-even",
+            "gradual underflow",
+            "no intermediate overflow"
+          ],
+          "cuda_rocm_kernel_certified": false,
+          "full_base_plus_adapter_forward_certified": false
+        },
+        "model_forwards": 0,
+        "gradient_steps": 0,
+        "parameter_writes": 0
+      }
+    },
+    {
+      "kind": "current",
+      "name": "model.act_head.2",
+      "diagnostic": {
+        "schema": "hepta-exact-factor-path-v1",
+        "rows": 2,
+        "rank": 1,
+        "input_width": 64,
+        "exact_scalar_weight_products": 128,
+        "coordinates": 128,
+        "effective_frobenius_squared": {
+          "numerator": "5158213370718744729916045226930625",
+          "denominator": "2722258935367507707706996859454145691648"
+        },
+        "absolute_path_frobenius_squared": {
+          "numerator": "5158213370718744729916045226930625",
+          "denominator": "2722258935367507707706996859454145691648"
+        },
+        "squared_path_amplification": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "cancelling_coordinates": 0,
+        "zero_effective_nonzero_path_coordinates": 0,
+        "maximum_finite_coordinate_squared_amplification": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "row_effective_squared": [
+          {
+            "numerator": "5158213370718744729916045226930625",
+            "denominator": "5444517870735015415413993718908291383296"
+          },
+          {
+            "numerator": "5158213370718744729916045226930625",
+            "denominator": "5444517870735015415413993718908291383296"
+          }
+        ],
+        "row_path_squared": [
+          {
+            "numerator": "5158213370718744729916045226930625",
+            "denominator": "5444517870735015415413993718908291383296"
+          },
+          {
+            "numerator": "5158213370718744729916045226930625",
+            "denominator": "5444517870735015415413993718908291383296"
+          }
+        ],
+        "scalar_rounding_envelope": {
+          "alpha": {
+            "numerator": "8519679",
+            "denominator": "1099503108097"
+          },
+          "beta_squared_norm": {
+            "numerator": "188961286049761",
+            "denominator": "17917680260216165914224887965459213350346984848200043402582613396458607442138472589022438482557085417472"
+          },
+          "alpha_squared_path_norm": {
+            "numerator": "374408557795505739156054381175439983018308530625",
+            "denominator": "3290958113394393353216830361534977163247301959023433757629612032"
+          },
+          "formula": "||fl(B fl(A x))-BAx||_2 <= alpha || |B||A| ||_F ||x||_2 + ||beta||_2",
+          "assumptions": [
+            "finite represented binary32 inputs and factors",
+            "each scalar term uses at most one product and one addition",
+            "every rounded operation is binary32 RN-even",
+            "gradual underflow",
+            "no intermediate overflow"
+          ],
+          "cuda_rocm_kernel_certified": false,
+          "full_base_plus_adapter_forward_certified": false
+        },
+        "model_forwards": 0,
+        "gradient_steps": 0,
+        "parameter_writes": 0
+      }
+    },
+    {
+      "kind": "parent",
+      "name": "model.scorer.1",
+      "diagnostic": {
+        "schema": "hepta-exact-factor-path-v1",
+        "rows": 4,
+        "rank": 2,
+        "input_width": 768,
+        "exact_scalar_weight_products": 6144,
+        "coordinates": 3072,
+        "effective_frobenius_squared": {
+          "numerator": "48731222130665114185651492336648668774361",
+          "denominator": "91343852333181432387730302044767688728495783936"
+        },
+        "absolute_path_frobenius_squared": {
+          "numerator": "77847060798137355187326011437409606827993",
+          "denominator": "91343852333181432387730302044767688728495783936"
+        },
+        "squared_path_amplification": {
+          "numerator": "77847060798137355187326011437409606827993",
+          "denominator": "48731222130665114185651492336648668774361"
+        },
+        "cancelling_coordinates": 1514,
+        "zero_effective_nonzero_path_coordinates": 0,
+        "maximum_finite_coordinate_squared_amplification": {
+          "numerator": "54372577758696513645424444801",
+          "denominator": "20110122711555909279025"
+        },
+        "row_effective_squared": [
+          {
+            "numerator": "4876746243873442510152308883762718671",
+            "denominator": "22300745198530623141535718272648361505980416"
+          },
+          {
+            "numerator": "18186525673309108180768226967600160809",
+            "denominator": "89202980794122492566142873090593446023921664"
+          },
+          {
+            "numerator": "4851107858220186864849112498156746579",
+            "denominator": "44601490397061246283071436545296723011960832"
+          },
+          {
+            "numerator": "197998332656024187749988337708991435737",
+            "denominator": "91343852333181432387730302044767688728495783936"
+          }
+        ],
+        "row_path_squared": [
+          {
+            "numerator": "7804211124527984843956574101353441231",
+            "denominator": "22300745198530623141535718272648361505980416"
+          },
+          {
+            "numerator": "29068532432479079557587301166846107689",
+            "denominator": "89202980794122492566142873090593446023921664"
+          },
+          {
+            "numerator": "7758489242826808952106915285853878099",
+            "denominator": "44601490397061246283071436545296723011960832"
+          },
+          {
+            "numerator": "225448851902847065595525017986754925529",
+            "denominator": "91343852333181432387730302044767688728495783936"
+          }
+        ],
+        "scalar_rounding_envelope": {
+          "alpha": {
+            "numerator": "12615677",
+            "denominator": "137426337795"
+          },
+          "beta_squared_norm": {
+            "numerator": "115802520902938117",
+            "denominator": "1319163736967078296156806935533215100160347291611727905053858369600597039727960822691182007622589292216320"
+          },
+          "alpha_squared_path_norm": {
+            "numerator": "12389772795632072891959221533407826001296636988607233697",
+            "denominator": "1725119841683540620202338447747267746020741274771888128023436093030400"
+          },
+          "formula": "||fl(B fl(A x))-BAx||_2 <= alpha || |B||A| ||_F ||x||_2 + ||beta||_2",
+          "assumptions": [
+            "finite represented binary32 inputs and factors",
+            "each scalar term uses at most one product and one addition",
+            "every rounded operation is binary32 RN-even",
+            "gradual underflow",
+            "no intermediate overflow"
+          ],
+          "cuda_rocm_kernel_certified": false,
+          "full_base_plus_adapter_forward_certified": false
+        },
+        "model_forwards": 0,
+        "gradient_steps": 0,
+        "parameter_writes": 0
+      }
+    },
+    {
+      "kind": "parent",
+      "name": "model.scorer.3",
+      "diagnostic": {
+        "schema": "hepta-exact-factor-path-v1",
+        "rows": 1,
+        "rank": 1,
+        "input_width": 768,
+        "exact_scalar_weight_products": 768,
+        "coordinates": 768,
+        "effective_frobenius_squared": {
+          "numerator": "30018216909928735292522764299232197665",
+          "denominator": "356811923176489970264571492362373784095686656"
+        },
+        "absolute_path_frobenius_squared": {
+          "numerator": "30018216909928735292522764299232197665",
+          "denominator": "356811923176489970264571492362373784095686656"
+        },
+        "squared_path_amplification": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "cancelling_coordinates": 0,
+        "zero_effective_nonzero_path_coordinates": 0,
+        "maximum_finite_coordinate_squared_amplification": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "row_effective_squared": [
+          {
+            "numerator": "30018216909928735292522764299232197665",
+            "denominator": "356811923176489970264571492362373784095686656"
+          }
+        ],
+        "row_path_squared": [
+          {
+            "numerator": "30018216909928735292522764299232197665",
+            "denominator": "356811923176489970264571492362373784095686656"
+          }
+        ],
+        "scalar_rounding_envelope": {
+          "alpha": {
+            "numerator": "25198589",
+            "denominator": "274852708355"
+          },
+          "beta_squared_norm": {
+            "numerator": "3479343123205849",
+            "denominator": "573269534090566924110603158373900326126492332415011453293303674654874488289204936466397155958811158118400"
+          },
+          "alpha_squared_path_norm": {
+            "numerator": "3812126759752084610528559451407929581675127666279893",
+            "denominator": "5391000790575889473364989754833176054374767611224805753187970580480"
+          },
+          "formula": "||fl(B fl(A x))-BAx||_2 <= alpha || |B||A| ||_F ||x||_2 + ||beta||_2",
+          "assumptions": [
+            "finite represented binary32 inputs and factors",
+            "each scalar term uses at most one product and one addition",
+            "every rounded operation is binary32 RN-even",
+            "gradual underflow",
+            "no intermediate overflow"
+          ],
+          "cuda_rocm_kernel_certified": false,
+          "full_base_plus_adapter_forward_certified": false
+        },
+        "model_forwards": 0,
+        "gradient_steps": 0,
+        "parameter_writes": 0
+      }
+    }
+  ],
+  "work": {
+    "input_float32_words": 4692,
+    "module_pairs": 5,
+    "exact_scalar_weight_products": 13952,
+    "coordinates": 7808,
+    "whole_input_sha256_passes": 4,
+    "actual_model_forwards": 0,
+    "gradient_steps": 0,
+    "parameter_writes": 0
+  },
+  "interpretation": {
+    "actual_gpu_error_measured": false,
+    "prediction_quality_measured": false,
+    "native_controller_admission": false,
+    "production_adoption": false
+  },
+  "measurement": {
+    "wall_milliseconds": 280,
+    "clock_resolution": "integer milliseconds",
+    "cpu_seconds": null,
+    "cpu_unavailable_reason": "functions V8 exposes no process CPU API",
+    "scope": "same source evaluation, original byte decoding, four full input SHA passes and all five exact parameter diagnostics"
+  },
+  "source_commit": "6a1e6b90d5168faa1a1fb23bd9b00fc517d67135",
+  "first_attempt": true
+}

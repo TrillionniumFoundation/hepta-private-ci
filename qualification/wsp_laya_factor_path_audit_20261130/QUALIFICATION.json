@@ -1,0 +1,51 @@
+{
+  "schema": "hepta-laya-factor-path-qualification-v1",
+  "source_commit": "6a1e6b90d5168faa1a1fb23bd9b00fc517d67135",
+  "source_whole_file_readbacks": 9,
+  "status": "FIRST_CONTROLS_AND_ACTUAL_PARAMETER_DIAGNOSTIC_COMPLETE",
+  "controls": {
+    "count": 5,
+    "first_attempt": true,
+    "status": "PASS",
+    "wall_milliseconds": 3,
+    "cpu_seconds": null,
+    "manufactured_scalar_forward_cases": 4
+  },
+  "actual": {
+    "first_attempt": true,
+    "status": "COMPLETED_EXACT_PARAMETER_DIAGNOSTIC",
+    "wall_milliseconds": 280,
+    "cpu_seconds": null,
+    "original_adapter_files": 2,
+    "module_pairs": 5,
+    "exact_scalar_weight_products": 13952,
+    "coordinates": 7808,
+    "original_model_forwards": 0,
+    "gradient_steps": 0,
+    "parameter_writes": 0
+  },
+  "artifacts": {
+    "ACTUAL_RESULT.json": {
+      "bytes": 17055,
+      "sha256": "3abb9d156ae5aef2f8b40193236636c320328ea9780b4e73a1d12a48022e8864"
+    },
+    "CONTROL_RESULT.json": {
+      "bytes": 1543,
+      "sha256": "e9923d10fda053ab3c13a65522839d6d8967881beea19c4f24e298626046406e"
+    },
+    "DISPLAY_SUMMARY.json": {
+      "bytes": 2995,
+      "sha256": "88c65f756e2d092547a477e82644ec75e1c06d28803946bf8a3f36001f6e46ab"
+    }
+  },
+  "peer_review": {
+    "kind": "independent static review",
+    "git_blob": "ed318e44264c7c4b6d8e9f221062d41354c3eb9f",
+    "bytes": 2164,
+    "sha256": "a639658a32772ce9776907c6bee1c226b8aedbe8be0d2d09ba0f77cacb1dac55",
+    "new_execution": false
+  },
+  "interpretation": "The general merged-matrix-only guard is insufficient for unrestricted factor rewrites. These actual factors have nonzero aggregate effective norms and finite aggregate path ratios; no GPU error, hidden-state defect or end-to-end quality cause is established.",
+  "actual_cuda_rocm_forwards": 0,
+  "production_adoption": false
+}
