@@ -14,3 +14,9 @@ BF16 只改变十六次预测，在 3,840 次种子×发音上却有某次点逆
 ai395 单线程 CPU 使用 PyTorch 2.13.0+rocm10.0.0、NumPy 2.5.5、SciPy 1.18.1，关闭 GPU。首先执行严格逐分数重放，因首个模型超过 1e−10 而终止。独立跨运行时复算保留原阈值的状态，三个旧 FP32 分数偏差最大分别为 3.86e−7、2.65e−7、8.32e−7，各种子全部 2,200 个首选类与原档吻合，三个模型均超出原严格阈值。表中结果来自此跨运行时测量。原 PyTorch 2.6.0 的[独立复核](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46351372607)另行记录。
 
 复算使用 `patch -o precision_portability.py precision.py < precision_portability.patch`，然后按工作流取得固定输入并执行 `python precision_portability.py . --cross-runtime`。输入包、三个模型和官方语料的散列均核对，标签逐条复核。完整[逐种子与逐帧结果](precision_cross_runtime.json)的 SHA-256 为 `a19ad4e44d2dd3dac4315a03c03df934b4e020b91d733cf3da67ed364c35bb69`。见[数学推导与协议](METHODS.zh.md)。
+
+## 第二套 CPU 的复核
+
+原依赖版本的 [GitHub 运行](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46351372607)在第一个模型的逐分数 1e−10 门退出。在第二台使用 PyTorch 2.6.0+cpu、NumPy 2.3.5、SciPy 1.17.0 的机器上，用原始 `capture` 直接重放，与本实验手写提取的全部边界数值逐项相同。种子 71 的原始 MFCC 头最大分数差为 1.11e−15，首层线性投影读出差为 2.14e−7。切换五种 MKL 兼容模式仍有约 1.68e−7 至 2.14e−7 的投影头误差。现有结果只定位到较早的浮点前向路径。
+
+单独使用跨运行时诊断时，三个边界头相对各自原归档的分数最大差为 4.06e−7、0、8.32e−7，首选类别均完全吻合。种子 137 在此主机通过严格归档门。比较两台机器、两版 PyTorch 的全部四种精度：每个种子每种精度的完整点逆数、逐帧首次失败数、正确数和首选类变化数逐项相等；完成者投影误差各分位数的跨机最大绝对差为 3.15e−10。[第二台机器的实际结果](precision_torch26_sensitivity.json)文件 SHA-256 为 `3f010d326e8c1258389d3c58d846398a1b275b16b8d49badd1c532c32dc4e8d0`。
