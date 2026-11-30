@@ -1,0 +1,92 @@
+test_bias_and_feature_energy_agree_with_declared_rows (cell_experiments.online_v4.test_circuit_router_moments.RouterMomentTests.test_bias_and_feature_energy_agree_with_declared_rows) ... 
+  test_bias_and_feature_energy_agree_with_declared_rows (cell_experiments.online_v4.test_circuit_router_moments.RouterMomentTests.test_bias_and_feature_energy_agree_with_declared_rows) (case=0) ... FAIL
+  test_bias_and_feature_energy_agree_with_declared_rows (cell_experiments.online_v4.test_circuit_router_moments.RouterMomentTests.test_bias_and_feature_energy_agree_with_declared_rows) (case=1) ... FAIL
+test_rehashed_rank_exceeds_declared_sample_count (cell_experiments.online_v4.test_circuit_router_moments.RouterMomentTests.test_rehashed_rank_exceeds_declared_sample_count) ... FAIL
+test_serialized_matrices_do_not_coerce_strings_or_booleans (cell_experiments.online_v4.test_circuit_router_moments.RouterMomentTests.test_serialized_matrices_do_not_coerce_strings_or_booleans) ... 
+  test_serialized_matrices_do_not_coerce_strings_or_booleans (cell_experiments.online_v4.test_circuit_router_moments.RouterMomentTests.test_serialized_matrices_do_not_coerce_strings_or_booleans) (scalar='1.0') ... FAIL
+  test_serialized_matrices_do_not_coerce_strings_or_booleans (cell_experiments.online_v4.test_circuit_router_moments.RouterMomentTests.test_serialized_matrices_do_not_coerce_strings_or_booleans) (scalar=True) ... FAIL
+test_small_output_energy_cannot_hide_impossible_cross_moments (cell_experiments.online_v4.test_circuit_router_moments.RouterMomentTests.test_small_output_energy_cannot_hide_impossible_cross_moments) ... 
+  test_small_output_energy_cannot_hide_impossible_cross_moments (cell_experiments.online_v4.test_circuit_router_moments.RouterMomentTests.test_small_output_energy_cannot_hide_impossible_cross_moments) (energy=0.0) ... FAIL
+  test_small_output_energy_cannot_hide_impossible_cross_moments (cell_experiments.online_v4.test_circuit_router_moments.RouterMomentTests.test_small_output_energy_cannot_hide_impossible_cross_moments) (energy=2.5e-25) ... FAIL
+
+======================================================================
+FAIL: test_bias_and_feature_energy_agree_with_declared_rows (cell_experiments.online_v4.test_circuit_router_moments.RouterMomentTests.test_bias_and_feature_energy_agree_with_declared_rows) (case=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3346e6a80478/router-snapshot/scripts/cell_experiments/online_v4/test_circuit_router_moments.py", line 79, in test_bias_and_feature_energy_agree_with_declared_rows
+    self.reject(changed, f"impossible-feature-{index}")
+  File "/workspace/scratch/3346e6a80478/router-snapshot/scripts/cell_experiments/online_v4/test_circuit_router_moments.py", line 39, in reject
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_bias_and_feature_energy_agree_with_declared_rows (cell_experiments.online_v4.test_circuit_router_moments.RouterMomentTests.test_bias_and_feature_energy_agree_with_declared_rows) (case=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3346e6a80478/router-snapshot/scripts/cell_experiments/online_v4/test_circuit_router_moments.py", line 79, in test_bias_and_feature_energy_agree_with_declared_rows
+    self.reject(changed, f"impossible-feature-{index}")
+  File "/workspace/scratch/3346e6a80478/router-snapshot/scripts/cell_experiments/online_v4/test_circuit_router_moments.py", line 39, in reject
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rehashed_rank_exceeds_declared_sample_count (cell_experiments.online_v4.test_circuit_router_moments.RouterMomentTests.test_rehashed_rank_exceeds_declared_sample_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3346e6a80478/router-snapshot/scripts/cell_experiments/online_v4/test_circuit_router_moments.py", line 56, in test_rehashed_rank_exceeds_declared_sample_count
+    self.reject(changed, "rank-three-for-one-row")
+  File "/workspace/scratch/3346e6a80478/router-snapshot/scripts/cell_experiments/online_v4/test_circuit_router_moments.py", line 39, in reject
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_serialized_matrices_do_not_coerce_strings_or_booleans (cell_experiments.online_v4.test_circuit_router_moments.RouterMomentTests.test_serialized_matrices_do_not_coerce_strings_or_booleans) (scalar='1.0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3346e6a80478/router-snapshot/scripts/cell_experiments/online_v4/test_circuit_router_moments.py", line 87, in test_serialized_matrices_do_not_coerce_strings_or_booleans
+    self.reject(changed, f"coerced-{index}")
+  File "/workspace/scratch/3346e6a80478/router-snapshot/scripts/cell_experiments/online_v4/test_circuit_router_moments.py", line 39, in reject
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_serialized_matrices_do_not_coerce_strings_or_booleans (cell_experiments.online_v4.test_circuit_router_moments.RouterMomentTests.test_serialized_matrices_do_not_coerce_strings_or_booleans) (scalar=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3346e6a80478/router-snapshot/scripts/cell_experiments/online_v4/test_circuit_router_moments.py", line 87, in test_serialized_matrices_do_not_coerce_strings_or_booleans
+    self.reject(changed, f"coerced-{index}")
+  File "/workspace/scratch/3346e6a80478/router-snapshot/scripts/cell_experiments/online_v4/test_circuit_router_moments.py", line 39, in reject
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_small_output_energy_cannot_hide_impossible_cross_moments (cell_experiments.online_v4.test_circuit_router_moments.RouterMomentTests.test_small_output_energy_cannot_hide_impossible_cross_moments) (energy=0.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3346e6a80478/router-snapshot/scripts/cell_experiments/online_v4/test_circuit_router_moments.py", line 67, in test_small_output_energy_cannot_hide_impossible_cross_moments
+    self.reject(changed, f"impossible-small-energy-{index}")
+  File "/workspace/scratch/3346e6a80478/router-snapshot/scripts/cell_experiments/online_v4/test_circuit_router_moments.py", line 39, in reject
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_small_output_energy_cannot_hide_impossible_cross_moments (cell_experiments.online_v4.test_circuit_router_moments.RouterMomentTests.test_small_output_energy_cannot_hide_impossible_cross_moments) (energy=2.5e-25)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/3346e6a80478/router-snapshot/scripts/cell_experiments/online_v4/test_circuit_router_moments.py", line 67, in test_small_output_energy_cannot_hide_impossible_cross_moments
+    self.reject(changed, f"impossible-small-energy-{index}")
+  File "/workspace/scratch/3346e6a80478/router-snapshot/scripts/cell_experiments/online_v4/test_circuit_router_moments.py", line 39, in reject
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.915s
+
+FAILED (failures=7)
