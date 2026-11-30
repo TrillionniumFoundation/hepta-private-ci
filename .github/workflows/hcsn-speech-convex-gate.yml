@@ -1,0 +1,32 @@
+name: HCSN speech convex-gate replay
+on:
+  push:
+    branches: ['research/hcsn-prospective-walls-037661']
+    paths:
+      - 'qualification/hcsn_prospective_walls_20261130/speech/fusion.py'
+      - '.github/workflows/hcsn-speech-convex-gate.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Recompute historical speech geometry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --method GET -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/qualification/hcsn_prospective_walls_20261130/speech/fusion.py" -f ref="$GITHUB_SHA" > fusion.py
+          python3 -m venv .venv
+          .venv/bin/pip -q install numpy==2.3.5
+          for pair in '71 15336825589' '137 15336044941' '263 15336582306'; do
+            read -r seed artifact <<< "$pair"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "stream$seed.zip"
+          done
+          OPENBLAS_NUM_THREADS=1 .venv/bin/python fusion.py . results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hcsn-speech-convex-gate
+          path: results.json
