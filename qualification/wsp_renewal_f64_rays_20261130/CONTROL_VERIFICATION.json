@@ -1,0 +1,132 @@
+{
+  "failed_source_snapshots": [
+    "evidence/v1/*.py",
+    "evidence/r2/source/*.py"
+  ],
+  "final_control_result": {
+    "bytes": 1729,
+    "sha256": "cee2f18edc64975bef84fd324ea4939b93a5813f896ece5c77f5d3c74601d56b"
+  },
+  "final_revision": "r3",
+  "final_source": {
+    "ordered_dp.py": {
+      "bytes": 5705,
+      "sha256": "deac4774e46a685c2245989df26d4f1d09df75a46843ad1740e9fbf0737d9485"
+    },
+    "ray_interval.py": {
+      "bytes": 7855,
+      "sha256": "da7d0045e4f7aaae474e01ca3493fa05bd0f6f04eb6682895577f50d9093551f"
+    },
+    "ray_search.py": {
+      "bytes": 11161,
+      "sha256": "b0346352cef17fc39f61bd8145f29e7233561e922a93a6686e2c8f10fff87510"
+    },
+    "run_controls.py": {
+      "bytes": 1975,
+      "sha256": "a2e32355aab3cb3cb1e4a7a3660362c309ea85a819402db95368189888890434"
+    },
+    "test_ray_search.py": {
+      "bytes": 12510,
+      "sha256": "313a89c67af83bf13e205984470649bce4be4098924eb1caca1bc61705b53c31"
+    }
+  },
+  "history": [
+    {
+      "exit": {
+        "exit_code": 1,
+        "log": {
+          "bytes": 2716,
+          "sha256": "a7c8f284b63f322ca9317ca9cf4e265c69ed02d6827c960b82112a5e40b53943"
+        },
+        "original_model_calls": 0,
+        "waited_cpu_seconds": 0.17346099999999998,
+        "wall_seconds": 0.216335495992098
+      },
+      "original_log": {
+        "bytes": 2716,
+        "sha256": "a7c8f284b63f322ca9317ca9cf4e265c69ed02d6827c960b82112a5e40b53943"
+      },
+      "public_log": {
+        "bytes": 2536,
+        "sha256": "6feec0c23c6fdeb66329f4c927ab688b638686ba274a39e0edf82fd37a544823"
+      },
+      "public_log_path": "evidence/v1/CONTROL_PUBLIC.log",
+      "redaction": "Replace only the own local source-root prefix with <CONTROL_SOURCE>; original bytes preserved privately.",
+      "result": {
+        "bytes": 1726,
+        "sha256": "8c1a2d9f12bb6fd46e2bfd9f9a46f38ae404bf087bce786d382e75d5bead3f68"
+      },
+      "revision": "v1"
+    },
+    {
+      "exit": {
+        "exit_code": 1,
+        "log": {
+          "bytes": 2398,
+          "sha256": "010ca06fd740bb3eed08b3ca7c17a666e37ad8c6d6c50a60725c4430b875ba9f"
+        },
+        "original_model_calls": 0,
+        "waited_cpu_seconds": 0.788026,
+        "wall_seconds": 0.8215069330035476
+      },
+      "original_log": {
+        "bytes": 2398,
+        "sha256": "010ca06fd740bb3eed08b3ca7c17a666e37ad8c6d6c50a60725c4430b875ba9f"
+      },
+      "public_log": {
+        "bytes": 2353,
+        "sha256": "782b13942521a56ad1c8feb0527e5383802915209718f706c4ea9e0058de85a5"
+      },
+      "public_log_path": "evidence/r2/CONTROL_PUBLIC.log",
+      "redaction": "Replace only the own local source-root prefix with <CONTROL_SOURCE>; original bytes preserved privately.",
+      "result": {
+        "bytes": 1730,
+        "sha256": "15669d71e412aff49211290bf4f1830d1090ca198856222dbba016dde6b6c557"
+      },
+      "revision": "r2"
+    },
+    {
+      "exit": {
+        "exit_code": 0,
+        "log": {
+          "bytes": 1603,
+          "sha256": "f2874fecb598f2cec0a34ae3a88cc4fea11246e92fc1481a752d3c0fbbadaac4"
+        },
+        "original_model_calls": 0,
+        "waited_cpu_seconds": 0.800106,
+        "wall_seconds": 0.8694340540096164
+      },
+      "original_log": {
+        "bytes": 1603,
+        "sha256": "f2874fecb598f2cec0a34ae3a88cc4fea11246e92fc1481a752d3c0fbbadaac4"
+      },
+      "public_log": {
+        "bytes": 1603,
+        "sha256": "f2874fecb598f2cec0a34ae3a88cc4fea11246e92fc1481a752d3c0fbbadaac4"
+      },
+      "public_log_path": "evidence/r3/CONTROL.log",
+      "redaction": "none",
+      "result": {
+        "bytes": 1729,
+        "sha256": "cee2f18edc64975bef84fd324ea4939b93a5813f896ece5c77f5d3c74601d56b"
+      },
+      "revision": "r3"
+    }
+  ],
+  "hosted_CI_executed": false,
+  "new_entropy": 0,
+  "new_worlds": 0,
+  "original_model_calls": 0,
+  "production_adoption": false,
+  "qualification": "LOCAL_MANUFACTURED_PROCESS_ONLY",
+  "raw_original_archive_location": "Private retained original evidence; no host locator is published.",
+  "raw_original_log_archive": {
+    "bytes": 6569,
+    "sha256": "398f4437f467188338a10c15563d201b14deea0d1af4cd76b978c1bd12e7fc30"
+  },
+  "review": {
+    "bytes": 2000,
+    "sha256": "af77ccc4d9620704e792b59ced1e3f33974057edfa0dfa3d9b210bda9020c34c"
+  },
+  "schema": "hepta-four-ray-control-history-v1"
+}

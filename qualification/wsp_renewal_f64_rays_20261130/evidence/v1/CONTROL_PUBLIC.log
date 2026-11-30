@@ -1,0 +1,31 @@
+test_cap_budget_and_overflow_keep_complete_unresolved_cover (test_safe_ray.Controls.test_cap_budget_and_overflow_keep_complete_unresolved_cover) ... ok
+test_conditional_frontier_finds_task_gain_not_teacher_fit (test_safe_ray.Controls.test_conditional_frontier_finds_task_gain_not_teacher_fit) ... ERROR
+test_exact_zero_advantage_does_not_imply_F64_nondecrease (test_safe_ray.Controls.test_exact_zero_advantage_does_not_imply_F64_nondecrease) ... ok
+test_lowest_index_ties_and_illegal_dominators (test_safe_ray.Controls.test_lowest_index_ties_and_illegal_dominators) ... ok
+test_multi_leaf_real_constant_has_two_actual_winner_flips (test_safe_ray.Controls.test_multi_leaf_real_constant_has_two_actual_winner_flips) ... ok
+test_negative_hidden_enclosure_and_original_ball (test_safe_ray.Controls.test_negative_hidden_enclosure_and_original_ball) ... ok
+test_old_occupancy_misses_a_newly_reached_harmful_action (test_safe_ray.Controls.test_old_occupancy_misses_a_newly_reached_harmful_action) ... ok
+test_ordered_bound_matches_exhaustive_policies_with_nonunit_mass (test_safe_ray.Controls.test_ordered_bound_matches_exhaustive_policies_with_nonunit_mass) ... ok
+test_original_49_tree_all_coordinates_and256_chunk_boundary (test_safe_ray.Controls.test_original_49_tree_all_coordinates_and256_chunk_boundary) ... ok
+
+======================================================================
+ERROR: test_conditional_frontier_finds_task_gain_not_teacher_fit (test_safe_ray.Controls.test_conditional_frontier_finds_task_gain_not_teacher_fit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CONTROL_SOURCE>/test_safe_ray.py", line 154, in test_conditional_frontier_finds_task_gain_not_teacher_fit
+    self.assertEqual(frontier.advance(), 'CONDITIONAL_SAFE_RAY_OPTIMUM')
+                     ^^^^^^^^^^^^^^^^^^
+  File "<CONTROL_SOURCE>/safe_ray.py", line 151, in advance
+    point = p.point(item['ray'], key)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<CONTROL_SOURCE>/safe_ray.py", line 85, in point
+    actual_values.append(D.upper(world['prepared'], single, self.work, self.budget)['initial_value'])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<CONTROL_SOURCE>/ordered_dp.py", line 97, in upper
+    raise ValueError('nonempty subset of legal actions required')
+ValueError: nonempty subset of legal actions required
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.068s
+
+FAILED (errors=1)

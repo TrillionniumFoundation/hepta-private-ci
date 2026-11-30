@@ -1,0 +1,26 @@
+test_cap_budget_and_overflow_keep_complete_unresolved_cover (test_ray_search.Controls.test_cap_budget_and_overflow_keep_complete_unresolved_cover) ... ok
+test_conditional_frontier_finds_task_gain_not_teacher_fit (test_ray_search.Controls.test_conditional_frontier_finds_task_gain_not_teacher_fit) ... ok
+test_exact_zero_advantage_does_not_imply_F64_nondecrease (test_ray_search.Controls.test_exact_zero_advantage_does_not_imply_F64_nondecrease) ... ok
+test_full_NDU_search_keeps_reached_negative_advantage_with_positive_PDI (test_ray_search.Controls.test_full_NDU_search_keeps_reached_negative_advantage_with_positive_PDI) ... FAIL
+test_lowest_index_ties_and_illegal_dominators (test_ray_search.Controls.test_lowest_index_ties_and_illegal_dominators) ... ok
+test_multi_leaf_real_constant_has_two_actual_winner_flips (test_ray_search.Controls.test_multi_leaf_real_constant_has_two_actual_winner_flips) ... ok
+test_negative_hidden_enclosure_and_original_ball (test_ray_search.Controls.test_negative_hidden_enclosure_and_original_ball) ... ok
+test_old_occupancy_misses_a_newly_reached_harmful_action (test_ray_search.Controls.test_old_occupancy_misses_a_newly_reached_harmful_action) ... ok
+test_ordered_bound_matches_exhaustive_policies_with_nonunit_mass (test_ray_search.Controls.test_ordered_bound_matches_exhaustive_policies_with_nonunit_mass) ... ok
+test_original_49_tree_all_coordinates_and256_chunk_boundary (test_ray_search.Controls.test_original_49_tree_all_coordinates_and256_chunk_boundary) ... ok
+
+======================================================================
+FAIL: test_full_NDU_search_keeps_reached_negative_advantage_with_positive_PDI (test_ray_search.Controls.test_full_NDU_search_keeps_reached_negative_advantage_with_positive_PDI)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CONTROL_SOURCE>/test_ray_search.py", line 172, in test_full_NDU_search_keeps_reached_negative_advantage_with_positive_PDI
+    self.assertEqual(frontier.advance(), 'CONDITIONAL_FULL_RAY_NDU_OPTIMUM')
+AssertionError: 'EXPANSION_CAP_PENDING_COVER_RETAINED' != 'CONDITIONAL_FULL_RAY_NDU_OPTIMUM'
+- EXPANSION_CAP_PENDING_COVER_RETAINED
++ CONDITIONAL_FULL_RAY_NDU_OPTIMUM
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.630s
+
+FAILED (failures=1)

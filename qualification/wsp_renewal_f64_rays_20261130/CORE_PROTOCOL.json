@@ -1,0 +1,88 @@
+{
+  "actual_inputs": null,
+  "actual_numeric_profile": null,
+  "actual_owner": null,
+  "actual_raw_prefix_writer": null,
+  "actual_scientific_cpu_wall_storage_budget": null,
+  "actual_serialized_point_adapter": null,
+  "actual_source_admission": null,
+  "budget_exception_scope": "Controlled precommit exceptions preserve an in-memory inclusive covering state. This is not asynchronous crash recovery or filesystem durability.",
+  "conditional_core_point_uses_original_evaluate": false,
+  "conditional_core_point_uses_original_exact_certificate": true,
+  "conditional_core_point_uses_original_strict_scores": false,
+  "control_verification": {
+    "bytes": 4305,
+    "sha256": "03fd242f4c69a9b7a944b2d3fffeebfbb5162531bd167e6a6bf7f27c46403a91"
+  },
+  "family": "FULL_FOUR_RAYS_NO_ADVANTAGE_FILTER",
+  "fixed_endpoint_order": [
+    "RAW_DIRECT",
+    "RAW_GD",
+    "ALIGNED_DIRECT",
+    "ALIGNED_GD"
+  ],
+  "fresh_generalization": false,
+  "hard_input_shape_limits": {
+    "B_words": 49,
+    "Q_words": 147,
+    "graphs_per_parent_max": 32,
+    "rays": 4,
+    "states_per_parent_max": 20000
+  },
+  "interpolation": "One RN-even rounding of exact dyadic (1-t)*q0+t*q1 per Q147 word; exact endpoint words; fixed B49",
+  "main_search_uses_advantage_sign_filter": false,
+  "main_search_uses_original_retention_gate": false,
+  "manufactured_default_caps": {
+    "expansions": 64,
+    "maximum_accepted_each": 4096,
+    "point_attempts": 64
+  },
+  "numeric_authority": false,
+  "objective": "Exact rational mean of initial ordered-F64 utility words",
+  "optional_safe_filter_ablation_implemented": false,
+  "original_quality_gate_required_for_actual_acceptance": true,
+  "parameter": "All nonnegative finite binary64 words in [0,1]; unique parameter +0",
+  "production_adoption": false,
+  "provider_authority": false,
+  "pruning_requires_qualified_actual_lower_bound": true,
+  "rounding_premises": [
+    "Same original49-word multiplication/reduction tree",
+    "RN-even and gradual underflow",
+    "Finite intermediate operations",
+    "Original graph stored nonnegative edge weights; no renormalization",
+    "Same ordered subtract/multiply/add value recurrence"
+  ],
+  "schema": "hepta-four-frozen-Q147-rays-core-v1",
+  "source_authority": false,
+  "source_files": {
+    "ordered_dp.py": {
+      "bytes": 5705,
+      "sha256": "deac4774e46a685c2245989df26d4f1d09df75a46843ad1740e9fbf0737d9485"
+    },
+    "ray_interval.py": {
+      "bytes": 7855,
+      "sha256": "da7d0045e4f7aaae474e01ca3493fa05bd0f6f04eb6682895577f50d9093551f"
+    },
+    "ray_search.py": {
+      "bytes": 11161,
+      "sha256": "b0346352cef17fc39f61bd8145f29e7233561e922a93a6686e2c8f10fff87510"
+    },
+    "run_controls.py": {
+      "bytes": 1975,
+      "sha256": "a2e32355aab3cb3cb1e4a7a3660362c309ea85a819402db95368189888890434"
+    },
+    "test_ray_search.py": {
+      "bytes": 12510,
+      "sha256": "313a89c67af83bf13e205984470649bce4be4098924eb1caca1bc61705b53c31"
+    }
+  },
+  "source_map": {
+    "bytes": 4872,
+    "sha256": "2d59dd2ed36bd276dee62acc89ee74fa6e4fd2b92a3a090ca6504187d245cac9"
+  },
+  "status": "CONDITIONAL_CORE_ONLY_NO_ACTUAL_STUDY",
+  "theory": {
+    "bytes": 16584,
+    "sha256": "340734db01709210c6455babecba336d8715ad9ad035179746b353ad8c558d8d"
+  }
+}
