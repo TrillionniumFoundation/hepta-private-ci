@@ -1,0 +1,32 @@
+name: WSP original collected cloud reader controls
+on:
+  push:
+    branches: [research/wsp-renewal-upper-collection-controls-20261130]
+    paths:
+      - 'qualification/wsp_renewal_upper_collection_20261130/**'
+      - '.github/workflows/wsp-upper-collection-controls.yml'
+permissions:
+  contents: read
+jobs:
+  collected-reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate and run only four new local reader controls
+        run: |
+          python -B - <<'PY'
+          import ast,hashlib,json,pathlib
+          root=pathlib.Path("qualification/wsp_renewal_upper_collection_20261130")
+          p=json.loads((root/"PROTOCOL.json").read_bytes())
+          for name,key in (("cloud_collection.py","source_sha256"),("test_cloud_collection.py","test_sha256")):
+              raw=(root/name).read_bytes();assert hashlib.sha256(raw).hexdigest()==p[key];ast.parse(raw)
+          PY
+          python -B -m unittest discover -s qualification/wsp_renewal_upper_collection_20261130 -p test_cloud_collection.py -v
+          git diff --check
+          git diff --exit-code
