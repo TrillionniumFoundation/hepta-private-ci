@@ -28,8 +28,8 @@ def main(input_path,dest):
                     cand=[r for r in pts if r[clock]<=budget]
                     med[clock][budget]=min(cand,key=lambda r:(r['validation'],r[clock])) if cand else None
             first={q:next((r for r in pts if r['validation']<=q),None) for q in THRESH}
-            deploy=s['deploy']['cold_whole_test']
-            records.append(dict(seed=seed,points=pts,first=first,budgets=med,final_corpus=deploy,
+            full_precision=s['points']['24966']['whole_test']; deploy=s['deploy']['cold_whole_test']
+            records.append(dict(seed=seed,points=pts,first=first,budgets=med,final_corpus=full_precision,final_deployed_corpus=deploy,
                 end_to_end_components=dict(initial=cold,restore=meta['restore_time'],checkpoint_io=meta['checkpoint_io_seconds'],
                     all_checkpoint_scoring=sum(x['scoring_seconds'] for x in s['points'].values())),
                 parameter_count=s['parameters']))
