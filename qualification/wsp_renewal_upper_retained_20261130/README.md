@@ -1,0 +1,7 @@
+# Complete saved-world readback
+
+This read-only component connects original collected physical artifacts to the actual paired statistical words. It consumes metadata first, requires the final BATCH_COMPLETED ledger, then checks all29 complete groups and all512 original CURRENT journals. It binds the saved public schedule, original graph return and normalized graph, H/X, three complete sets of raw score/action/value/occupancy/gap arrays and the original exact certificates. Saved scores are reduced to their masked lowest-index argmax again; no model, hidden state or policy DP is rerun.
+
+The final batch observation must equal each actual saved F64 subtraction, including signed zero. Its source setup includes the original program header, all four private input hashes, full public compiler evidence, same-job numerical observation and prepared NumPy identity. Completion requires original final collected bytes and cost as well as all worlds. A failure leaves the immutable files and completed readback prefix available; it does not permit a new scientific attempt.
+
+The original provider and owned cohort/draw/assembly are separate authority boundaries. Direct-account collection needs its own authenticated source schema. Reusing byte helpers from the earlier router reader does not assert that router executed this job. The four manufactured controls do not establish real-world/source/provider authority. The following owned postprocessor must persist the result and join all four strata before invoking the unchanged family statistics.
