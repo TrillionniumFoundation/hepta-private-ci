@@ -4,20 +4,20 @@
   "purpose": "One isolated actual-checkpoint historical CPU comparison; no production adoption.",
   "source_files": {
     "cached_features.py": {
-      "bytes": 7419,
-      "sha256": "b6ae37084a3e7df8abb2e0a4660d8946f98bcf18ab63ba4d8282b3ed214471b8"
+      "bytes": 9838,
+      "sha256": "b27962994f707f961c2f8cd34f15a0bc1f4549a34d77f0ebde78516232058346"
     },
     "bounded_arms.py": {
-      "bytes": 11393,
-      "sha256": "f04c5359ce885e83e2eda3c57346f6e8410e1f4592ec8fe9c1328e966e98318f"
+      "bytes": 12377,
+      "sha256": "733024b258a591f3c575c06be8676cc19ad475ca956d55df365371039144fab1"
     },
     "capsule_io.py": {
-      "bytes": 4033,
-      "sha256": "8a3d6de47bcae264539bfefe28e21949aa76fcefcb76dbb2207f80cdb8032c7a"
+      "bytes": 4256,
+      "sha256": "a5a376562557225b91b13346b7240e2eeb88776a1ca0faea88ca6f0e7d529f3d"
     },
     "study.py": {
       "bytes": 16130,
-      "sha256": "28d3c0dac2fce5b523ed27e33128deee6e2c2ce0c6bd012f945563f6c8026f1d"
+      "sha256": "0d413cb9317565ad2579a66ef5111fc7271d32f640052d4258c0f9626ef3c456"
     },
     "run.py": {
       "bytes": 3696,
@@ -250,6 +250,18 @@
     "LAYA_UPSTREAM_pyproject.toml": {
       "bytes": 2932,
       "sha256": "a85350450c067120b040cf6ce08f660156e6264f1fed0d24748035f1caed6fe8"
+    },
+    "test_driver.py": {
+      "bytes": 9739,
+      "sha256": "6915f4c47e1e7cec8f35194bf12c5bd633e89252bf389a28c01bcb7a614750cf"
+    },
+    "owned_process.py": {
+      "bytes": 15905,
+      "sha256": "af8892532f8220011522fda72a0bbd26565e8a3d9f5c957bf7fe0faa55c78f50"
+    },
+    "test_owned_process.py": {
+      "bytes": 10262,
+      "sha256": "a241bf13118a49da97297c902cc1931cd721b300991013a38eacbdce064d8e00"
     }
   },
   "upstream": {
@@ -374,5 +386,13 @@
     "ACT/ESCALATE remains RAW input predictive correctness cost, not Call/Put, BUY/SELL or financial NDU.",
     "Seven mathematical controls must pass on the actual CPU capsule before original input reads.",
     "New driver/owner controls and independent source review are pending."
-  ]
+  ],
+  "resource_profile": "laya-cpu-two-cores-v1",
+  "limits": {
+    "child_wall_seconds": 3300,
+    "cleanup_wall_seconds": 10,
+    "whole_cpu_seconds": 7200,
+    "whole_wall_seconds": 3600
+  },
+  "source_review_status": "RUNTIME_PEER_REVIEW_IN_PROGRESS; returned-prefix retention and optimizer-attempt accounting fixes included"
 }

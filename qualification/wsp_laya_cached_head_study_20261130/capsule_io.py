@@ -32,9 +32,13 @@ class Store:
         if not self.root.is_absolute() or self.root.parent.resolve()!=self.root.parent:
             raise ValueError("owned canonical output parent")
         self.root.mkdir(mode=0o700,parents=False,exist_ok=False)
+        parent_fd=os.open(self.root.parent,os.O_RDONLY|os.O_DIRECTORY)
+        try:os.fsync(parent_fd)
+        finally:os.close(parent_fd)
         self.total=0;self.entries={};self.files=0
         self.journal_file=self._open("JOURNAL.jsonl")
         self.failure_file=self._open("FAILED_ADAPTER_STATES.frames")
+        self.sync_dir()
     def _open(self,name):
         if name in self.entries or "/" in name or name in ("",".",".."):
             raise ValueError("create-only flat output name")
@@ -44,7 +48,8 @@ class Store:
         return f
     def _append(self,f,data):
         if self.total+len(data)>MAX_OUTPUT_BYTES:raise ValueError("output byte cap")
-        f.write(data);f.flush();os.fsync(f.fileno());self.total+=len(data)
+        if f.write(data)!=len(data):raise OSError("short artifact write")
+        f.flush();os.fsync(f.fileno());self.total+=len(data)
     def bytes(self,name,data):
         with self._open(name) as f:self._append(f,data)
         result=pin(data);self.entries[name]=result;self.sync_dir()

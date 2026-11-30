@@ -159,7 +159,21 @@ def train(cell,cache,profile,rows,last_only,record,work,journal,failed_state):
             for p,g in zip(chosen.values(),gradients):p.grad=g
             gradient_norm=float(torch.nn.utils.clip_grad_norm_(list(chosen.values()),1.,error_if_nonfinite=True))
             gradient_hash={n:tensor_hash(p.grad) for n,p in chosen.items()}
-            optimizer.step();work["optimizer_steps_attempted"]+=1
+            work["optimizer_steps_attempted"]+=1
+            try:
+                optimizer.step()
+            except BaseException as exc:
+                failed_state(cell.trainable_state(),{"profile":profile,"epoch":epoch+1,
+                    "batch":index+1,"reason":"OPTIMIZER_STEP_EXCEPTION","type":type(exc).__name__})
+                cell.restore_trainable(saved);optimizer.load_state_dict(opt)
+                if any(not torch.equal(v,cell.trainable_state()[n]) for n,v in saved.items()) or not same_optimizer_state(opt,optimizer.state_dict()):
+                    raise ArithmeticError("failed optimizer call rollback failed") from exc
+                work["optimizer_exception_rollbacks"]+=1
+                journal({"event":"OPTIMIZER_STEP_EXCEPTION_ROLLED_BACK","profile":profile,
+                    "epoch":epoch+1,"batch":index+1,"type":type(exc).__name__,
+                    "cpu_seconds":time.process_time()-cpu_start,"wall_seconds":time.monotonic()-start})
+                raise
+            work["optimizer_steps_completed"]+=1
             norm=cell.norm_report();applied=norm["within_profile"] is True
             if not applied:
                 failed_state(cell.trainable_state(),{"profile":profile,"epoch":epoch+1,

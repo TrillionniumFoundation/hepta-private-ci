@@ -1,10 +1,8 @@
-"""Exact frozen-feature reuse for the original Laya scorer/action computation.
+"""Persist complete original forward prefixes before cached-head validation.
 
-Every entry is keyed by renderer, original ordered row IDs and grad-enabled
-mode. Original complete forwards populate the cache once; cached replays must
-be bit-identical before any parameter proposal. ACT always uses RAW input.
+Keys include renderer, ordered original row IDs, grad mode and exact batch
+shape. ACT reports always use RAW input, including COMPACT PRICE arms.
 """
-from contextlib import nullcontext
 import time
 import torch
 from original.dataset import encode_rows
@@ -18,8 +16,7 @@ def checked_tensor(t, shape=None):
     return t
 
 def scorer(cell, entry):
-    m=entry["m"]
-    logits=cell.model.scorer(m).squeeze(-1).float()
+    logits=cell.model.scorer(entry["m"]).squeeze(-1).float()
     logits=logits.masked_fill(~entry["marker_mask"],-1e4)
     return checked_tensor(logits,(len(entry["row_ids"]),7))
 
@@ -34,15 +31,18 @@ def action_from_raw(cell, raw_entry, raw_logits):
     return checked_tensor(cell.model.act_head(act_input),(len(raw_entry["row_ids"]),2))
 
 class Cache:
-    def __init__(self,cell,tokenizer,journal,work):
+    def __init__(self,cell,tokenizer,journal,work,persist):
         self.cell=cell;self.tokenizer=tokenizer;self.journal=journal;self.work=work
-        self.entries={}
+        self.persist=persist;self.entries={};self.capture_index=0;self.verify_index=0
     @staticmethod
     def key(profile,rows,grad):
         return profile,tuple(row_id(row) for row in rows),bool(grad)
+    def _persist(self,name,tensors):
+        return {"name":name,**self.persist(name,tensors)}
     def capture(self,profile,rows,grad):
         key=self.key(profile,rows,grad)
         if key in self.entries:raise ValueError("one original full forward per cache key")
+        self.capture_index+=1
         batch=encode_rows(self.tokenizer,rows,price_input_profile=profile)
         if not batch["marker_mask"].all() or tuple(batch["marker_mask"].shape)!=(len(rows),7):
             raise ValueError("all seven original options must be present")
@@ -50,7 +50,8 @@ class Cache:
         def pre(name):
             def hook(module,args):
                 if name in captured:raise ValueError("exactly one hook event")
-                captured[name]=checked_tensor(args[0].detach()).clone()
+                # Preserve raw F32 words, including a possible nonfinite failure.
+                captured[name]=args[0].detach().clone()
             return hook
         handles=[self.cell.model.scorer.register_forward_pre_hook(pre("m")),
                  self.cell.model.scorer[3].register_forward_pre_hook(pre("g")),
@@ -58,14 +59,31 @@ class Cache:
         before=time.monotonic();cpu=time.process_time()
         self.work["full_forward_attempts"]+=1
         self.work["full_forward_rows_attempted"]+=len(rows)
+        price=act=None;failure=None;returned=False
         try:
             self.cell.train(bool(grad))
             with torch.set_grad_enabled(bool(grad)):
                 price,act=self.cell(**batch)
-                price=checked_tensor(price.detach(),(len(rows),7)).clone()
-                act=checked_tensor(act.detach(),(len(rows),2)).clone()
+                returned=True
+                self.work["full_forward_completed"]+=1
+                price=price.detach().clone();act=act.detach().clone()
+        except BaseException as exc:
+            failure=exc
         finally:
             for handle in handles:handle.remove()
+        cost={"forward_self_cpu_seconds":time.process_time()-cpu,
+              "forward_wall_seconds":time.monotonic()-before}
+        tensors={"marker_mask":batch["marker_mask"].detach().clone(),**captured}
+        if price is not None:tensors["original_price"]=price
+        if act is not None:tensors["original_act"]=act
+        artifact=self._persist("FEATURE_%03d.safetensors"%self.capture_index,tensors)
+        first={"event":"FULL_CAPTURE_RETURN_OR_FAILURE","profile":profile,
+            "row_ids":list(key[1]),"grad_enabled":bool(grad),
+            "batch_shape":list(batch["input_ids"].shape),"original_forward_returned":returned,
+            "raw_tensor_artifact":artifact,"captured_tensor_names":list(tensors),**cost}
+        if failure is not None:first["error"]={"type":type(failure).__name__,"message":str(failure)}
+        self.journal(first)
+        if failure is not None:raise failure
         if set(captured)!={"m","g","act_input"}:
             raise ValueError("complete frozen-feature hooks required")
         entry={"profile":profile,"row_ids":key[1],"grad_enabled":bool(grad),
@@ -73,23 +91,28 @@ class Cache:
                "m":checked_tensor(captured["m"],(len(rows),7,768)),
                "g":checked_tensor(captured["g"],(len(rows),7,768)),
                "pooled":checked_tensor(captured["act_input"][:,:768],(len(rows),768)),
-               "original_price":price,"original_act":act,
-               "tokenized":{name:tensor_hash(t) for name,t in batch.items()}}
-        # Head-only execution uses exactly the same grad mode and batch shape.
+               "original_price":checked_tensor(price,(len(rows),7)),
+               "original_act":checked_tensor(act,(len(rows),2)),
+               "tokenized":{name:tensor_hash(t) for name,t in batch.items()},
+               "artifact":artifact}
         with torch.set_grad_enabled(bool(grad)):
             replay=scorer(self.cell,entry)
             replay_act=action_from_raw(self.cell,entry,replay)
-        if not torch.equal(replay.detach(),price) or not torch.equal(replay_act.detach(),act):
+        equal=torch.equal(replay.detach(),price) and torch.equal(replay_act.detach(),act)
+        if not equal:
+            failed=self._persist("CACHE_REPLAY_FAILURE_%03d.safetensors"%self.capture_index,
+                {"replayed_price":replay.detach(),"replayed_act":replay_act.detach()})
+            self.journal({"event":"CACHE_PARITY_FAILED","profile":profile,
+                "row_ids":list(key[1]),"original":artifact,"replay":failed})
             raise ArithmeticError("cached head does not reproduce original full forward bitwise")
-        self.work["full_forward_completed"]+=1
         self.work["cache_parity_checked"]+=1
-        record={"event":"CACHE_CAPTURE","profile":profile,"row_ids":list(key[1]),
-                "grad_enabled":bool(grad),"batch_shape":list(batch["input_ids"].shape),
-                "cpu_seconds":time.process_time()-cpu,"wall_seconds":time.monotonic()-before,
-                "feature_hashes":{n:tensor_hash(entry[n]) for n in ("m","g","pooled")},
-                "price":price.tolist(),"act":act.tolist(),"parity":"EXACT_F32_WORDS",
-                "tokenized":entry["tokenized"]}
-        self.journal(record)
+        self.journal({"event":"CACHE_PARITY_CHECKED","profile":profile,"row_ids":list(key[1]),
+            "grad_enabled":bool(grad),"raw_tensor_artifact":artifact,
+            "feature_hashes":{n:tensor_hash(entry[n]) for n in ("m","g","pooled")},
+            "price":price.tolist(),"act":act.tolist(),"parity":"EXACT_F32_WORDS",
+            "tokenized":entry["tokenized"],
+            "whole_capture_self_cpu_seconds":time.process_time()-cpu,
+            "whole_capture_wall_seconds":time.monotonic()-before})
         self.entries[key]=entry
         return entry
     def get(self,profile,rows,grad):
@@ -108,16 +131,15 @@ class Cache:
         with torch.no_grad():
             self.cell.eval()
             for row in rows:
-                e=self.get(profile,[row],False)
+                entry=self.get(profile,[row],False)
                 raw=self.get(RAW,[row],False)
-                p=scorer(self.cell,e)
+                p=scorer(self.cell,entry)
                 rp=p if profile==RAW else scorer(self.cell,raw)
                 price.append(p[0]);action.append(action_from_raw(self.cell,raw,rp)[0])
         return torch.stack(price),torch.stack(action)
     def full_verify(self,profile,rows,label):
-        """No new cache entry: independently rerun sealed selected weights."""
-        checks=[]
-        self.cell.eval()
+        """Persist selected original-model return before checking exact parity."""
+        checks=[];self.cell.eval()
         with torch.no_grad():
             for row in rows:
                 entry=self.get(profile,[row],False)
@@ -126,16 +148,31 @@ class Cache:
                 batch=encode_rows(self.tokenizer,[row],price_input_profile=profile)
                 if {name:tensor_hash(t) for name,t in batch.items()}!=entry["tokenized"]:
                     raise ValueError("verification tokenized input changed")
+                self.verify_index+=1
                 before=time.monotonic();cpu=time.process_time()
                 self.work["full_forward_attempts"]+=1
                 self.work["full_forward_rows_attempted"]+=1
-                actual,actual_act=self.cell(**batch)
-                if not torch.equal(actual,expected) or not torch.equal(actual_act,expected_act):
-                    raise ArithmeticError("selected adapter original full forward mismatch")
-                self.work["full_forward_completed"]+=1
+                failure=None;returned=False;actual=actual_act=None
+                try:
+                    actual,actual_act=self.cell(**batch)
+                    returned=True;self.work["full_forward_completed"]+=1
+                except BaseException as exc:failure=exc
+                tensors={"expected_price":expected,"expected_act":expected_act}
+                if actual is not None:tensors["actual_price"]=actual
+                if actual_act is not None:tensors["actual_act"]=actual_act
+                cost={"forward_self_cpu_seconds":time.process_time()-cpu,
+                      "forward_wall_seconds":time.monotonic()-before}
+                artifact=self._persist("VERIFY_%03d.safetensors"%self.verify_index,tensors)
+                check={"event":"SELECTED_FULL_FORWARD_RETURN_OR_FAILURE","label":label,
+                    "profile":profile,"row_id":row_id(row),"original_forward_returned":returned,
+                    "raw_tensor_artifact":artifact,**cost}
+                if failure is not None:
+                    check["error"]={"type":type(failure).__name__,"message":str(failure)}
+                    self.journal(check);raise failure
+                equal=torch.equal(actual,expected) and torch.equal(actual_act,expected_act)
+                check["parity"]="EXACT_F32_WORDS" if equal else "FAILED"
+                self.journal(check)
+                if not equal:raise ArithmeticError("selected adapter original full forward mismatch")
                 self.work["selected_full_verifications"]+=1
-                check={"event":"SELECTED_FULL_FORWARD","label":label,"profile":profile,
-                       "row_id":row_id(row),"cpu_seconds":time.process_time()-cpu,
-                       "wall_seconds":time.monotonic()-before,"parity":"EXACT_F32_WORDS"}
-                self.journal(check);checks.append(check)
+                checks.append(check)
         return checks

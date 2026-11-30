@@ -21,7 +21,7 @@ WORK_KEYS=("full_forward_attempts","full_forward_rows_attempted","full_forward_c
     "cache_parity_checked","selected_full_verifications","direct_svd_attempts",
     "direct_svd_completed","proxy_gradient_steps","neural_backward_attempts",
     "neural_backward_completed","optimizer_steps_attempted","optimizer_steps_applied",
-    "optimizer_steps_rolled_back")
+    "optimizer_steps_rolled_back","optimizer_steps_completed","optimizer_exception_rollbacks")
 
 def state_identical(a,b):
     return set(a)==set(b) and all(torch.equal(a[n],b[n]) for n in a)
@@ -125,7 +125,7 @@ def execute(protocol,inputs,output):
             "cpu_affinity":sorted(os.sched_getaffinity(0)),"device":"cpu",
             "gpu_initialized":torch.cuda.is_initialized(),"deterministic_algorithms":True,
             "float32_matmul_precision":torch.get_float32_matmul_precision()}
-        cache=Cache(cell,tokenizer,store.journal,work);cache._study_train_rows=train_rows
+        cache=Cache(cell,tokenizer,store.journal,work,store.adapter);cache._study_train_rows=train_rows
         cache_start=time.monotonic();cache_cpu=time.process_time()
         all_rows=train_rows+purged
         for profile in PROFILES:
@@ -135,10 +135,7 @@ def execute(protocol,inputs,output):
                 "full_forward_completed":work["full_forward_completed"]}),flush=True)
         if len(cache.entries)!=116 or work["cache_parity_checked"]!=116:
             raise ValueError("exact84 singles and32 training pairs")
-        # Retain every original frozen feature tensor, not merely its digest.
-        for i,(key,entry) in enumerate(cache.entries.items()):
-            store.adapter("FEATURE_%03d.safetensors"%i,
-                {n:entry[n] for n in ("m","g","pooled","marker_mask","original_price","original_act")})
+        # Every original feature prefix was already persisted before its parity gate.
         result["shared_feature_capture"]={"wall_seconds":time.monotonic()-cache_start,
             "self_cpu_seconds":time.process_time()-cache_cpu,
             "full_forward_calls":116,"forward_rows":148,
@@ -177,10 +174,11 @@ def execute(protocol,inputs,output):
                     record["state_hashes"]=state_hashes(candidate)
                     record["status"]="SEALED_HISTORICAL_CANDIDATE"
                     sealed_states[name]=candidate
-                except (ValueError,ArithmeticError) as exc:
+                except BaseException as exc:
                     store.failed_state(cell.trainable_state(),{"arm":name,
                         "type":type(exc).__name__,"reason":str(exc)})
                     record["error"]={"type":type(exc).__name__,"message":str(exc)}
+                    if not isinstance(exc,(ValueError,ArithmeticError)):raise
                 finally:
                     cell.restore_trainable(current_state)
                     if not state_identical(current_state,cell.trainable_state()):
@@ -241,6 +239,7 @@ def execute(protocol,inputs,output):
         result["body_self_cpu_seconds"]=time.process_time()-cpu
         result["max_rss_bytes"]=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024
         result["original_files_opened_read_only"]=True
+        result["forward_completed_counter_means_returned_not_qualified"]=True
         result["compute_matched_quality_claimed"]=False
         result["shared_encoder_cost_cannot_be_hidden_in_speed_comparison"]=True
         store.seal_streams()
