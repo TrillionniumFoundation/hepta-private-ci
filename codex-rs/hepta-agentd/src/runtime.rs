@@ -41,6 +41,7 @@ pub async fn run(
 ) -> Result<(), AgentdError> {
     let production_operations = config.take_production_operations();
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
+    let shared_terminal_runtime = config.take_shared_terminal_runtime();
     let trust_file = config
         .authbus_trust_file()
         .map(std::path::Path::to_path_buf);
@@ -288,6 +289,12 @@ pub async fn run(
         if let Some(owner) = plasticity_runtime {
             tasks.spawn_required(
                 "plasticity-owner",
+                owner.run(Arc::clone(&state), cancellation.clone()),
+            )?;
+        }
+        if let Some(owner) = shared_terminal_runtime {
+            tasks.spawn_required(
+                "shared-terminal-owner",
                 owner.run(Arc::clone(&state), cancellation.clone()),
             )?;
         }

@@ -1,0 +1,456 @@
+//! Typed terminal learning caller for one live Agentd generation.
+//!
+//! The runtime shares the configured production intuition sink's one writer.
+//! Every ledger operation is synchronous; Memory I/O never holds its mutex.
+//! This endpoint creates no signer, trust root, selection or effect authority.
+
+use std::sync::Arc;
+use std::sync::Weak;
+
+use codex_hepta_contracts::AgentId;
+use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
+use tokio::sync::mpsc;
+use tokio_util::sync::CancellationToken;
+
+use crate::AgentdError;
+use crate::AgentdIdentity;
+use crate::AgentdIntuitionPolicyHostV1;
+use crate::AgentdSharedReplayHostV1;
+use crate::AgentdState;
+use crate::IntuitionPolicyLearningSink;
+use crate::PublishedSharedTerminalModelV1;
+use crate::SharedTerminalCandidateV1;
+use crate::SharedTerminalCellError;
+use crate::shared_terminal_clock::SharedTerminalClockV1;
+
+#[path = "shared_terminal_runtime_protocol.rs"]
+mod protocol;
+use protocol::Command;
+pub use protocol::SharedTerminalRuntimeErrorV1;
+pub use protocol::SharedTerminalRuntimeHandleV1;
+pub use protocol::SharedTerminalRuntimeModelV1;
+pub use protocol::SharedTerminalRuntimeRecoveryV1;
+pub use protocol::SharedTerminalRuntimeReplyV1;
+pub use protocol::SharedTerminalRuntimeRequestV1;
+
+const MAX_TERMINAL_RUNTIME_QUEUE: usize = 64;
+const MAX_TERMINAL_RESIDENT_MODELS: usize = 64;
+
+/// Consumed once by AgentdConfig. Signed ledger/artifact lifetimes use the native
+/// Agentd Unix millisecond clock. Memory grants keep their own seconds clock.
+/// No request executes until the real daemon runs this exact owner composition.
+pub struct SharedTerminalRuntimeBootstrapV1 {
+    owner: SharedTerminalRuntimeOwnerV1,
+}
+
+impl SharedTerminalRuntimeBootstrapV1 {
+    pub fn new(
+        agent_id: AgentId,
+        spawn_generation: u64,
+        replay: AgentdSharedReplayHostV1,
+        learning: Arc<IntuitionPolicyLearningSink>,
+        artifacts: LearningArtifactOwnerService,
+        capacity: usize,
+    ) -> Result<(Self, SharedTerminalRuntimeHandleV1), SharedTerminalRuntimeErrorV1> {
+        if spawn_generation == 0 || !(1..=MAX_TERMINAL_RUNTIME_QUEUE).contains(&capacity) {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "generation or capacity",
+            ));
+        }
+        let (sender, receiver) = mpsc::channel(capacity);
+        Ok((
+            Self {
+                owner: SharedTerminalRuntimeOwnerV1 {
+                    agent_id,
+                    spawn_generation,
+                    replay,
+                    learning,
+                    artifacts,
+                    receiver,
+                    identity: Arc::new(()),
+                    models: Vec::new(),
+                },
+            },
+            SharedTerminalRuntimeHandleV1 { sender },
+        ))
+    }
+
+    pub(crate) fn require_identity(&self, identity: &AgentdIdentity) -> Result<(), AgentdError> {
+        self.owner.require_identity(identity)
+    }
+
+    pub(crate) fn require_policy_host(
+        &self,
+        host: &AgentdIntuitionPolicyHostV1,
+    ) -> Result<(), AgentdError> {
+        host.require_learning_sink(&self.owner.learning)
+            .map_err(|error| AgentdError::Invalid(error.to_string()))
+    }
+
+    pub(crate) fn into_owner(self) -> SharedTerminalRuntimeOwnerV1 {
+        self.owner
+    }
+}
+
+pub(crate) struct SharedTerminalRuntimeOwnerV1 {
+    agent_id: AgentId,
+    spawn_generation: u64,
+    replay: AgentdSharedReplayHostV1,
+    learning: Arc<IntuitionPolicyLearningSink>,
+    artifacts: LearningArtifactOwnerService,
+    receiver: mpsc::Receiver<Command>,
+    identity: Arc<()>,
+    models: Vec<ResidentModel>,
+}
+
+// Only this owner stores model bytes. A caller's cloneable slot contains no
+// cache; dropping all handles makes the resident entry eligible for eviction.
+struct ResidentModel {
+    slot: Weak<()>,
+    model: PublishedSharedTerminalModelV1,
+}
+
+impl SharedTerminalRuntimeOwnerV1 {
+    fn require_identity(&self, identity: &AgentdIdentity) -> Result<(), AgentdError> {
+        if self.agent_id != identity.agent_id || self.spawn_generation != identity.spawn_generation
+        {
+            return Err(AgentdError::Invalid(
+                "shared terminal runtime identity/generation".into(),
+            ));
+        }
+        self.replay
+            .require_native_consumer(&identity.agent_id, &identity.workspace)
+            .map_err(|error| AgentdError::Invalid(error.to_string()))
+    }
+
+    pub(crate) async fn run(
+        mut self,
+        state: Arc<AgentdState>,
+        cancellation: CancellationToken,
+    ) -> Result<(), AgentdError> {
+        self.require_identity(state.identity())?;
+        let host = state.intuition_policy.get().ok_or_else(|| {
+            AgentdError::Invalid(
+                "shared terminal runtime requires the product intuition owner".into(),
+            )
+        })?;
+        host.require_learning_sink(&self.learning)
+            .map_err(|error| AgentdError::Invalid(error.to_string()))?;
+        loop {
+            let command = tokio::select! {
+                biased;
+                _ = cancellation.cancelled() => return Ok(()),
+                command = self.receiver.recv() => command,
+            };
+            let Some(command) = command else {
+                cancellation.cancelled().await;
+                return Ok(());
+            };
+            self.prune_models();
+            let result = match state.automation_admission_ready() {
+                Ok(true) if !cancellation.is_cancelled() => {
+                    self.execute(command.request, &state, &cancellation).await
+                }
+                Ok(_) => {
+                    self.models.clear();
+                    Err(SharedTerminalRuntimeErrorV1::NotReady)
+                }
+                Err(error) => {
+                    self.models.clear();
+                    Err(error.into())
+                }
+            };
+            let result = match result {
+                Ok(reply) => {
+                    if matches!(state.automation_admission_ready(), Ok(true))
+                        && !cancellation.is_cancelled()
+                    {
+                        Ok(reply)
+                    } else {
+                        self.models.clear();
+                        let recovery = match reply {
+                            SharedTerminalRuntimeReplyV1::Append(receipt) => Some(
+                                SharedTerminalRuntimeRecoveryV1::LedgerAcknowledged(*receipt),
+                            ),
+                            SharedTerminalRuntimeReplyV1::Publication(publication) => {
+                                Some(SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
+                                    publication.receipt().clone(),
+                                ))
+                            }
+                            SharedTerminalRuntimeReplyV1::HistoricalAppend(receipt) => {
+                                receipt.map(|receipt| {
+                                    SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)
+                                })
+                            }
+                            SharedTerminalRuntimeReplyV1::Snapshot(_)
+                            | SharedTerminalRuntimeReplyV1::Dataset(_)
+                            | SharedTerminalRuntimeReplyV1::Candidate(_)
+                            | SharedTerminalRuntimeReplyV1::Loaded(_)
+                            | SharedTerminalRuntimeReplyV1::Prediction(_) => None,
+                        };
+                        Err(SharedTerminalRuntimeErrorV1::AdmissionChanged {
+                            recovery: recovery.map(Box::new),
+                        })
+                    }
+                }
+                Err(error) => Err(error),
+            };
+            // Cancelling a producer future does not cancel an admitted operation.
+            // A lost reply is reconciled through the existing durable owners.
+            let _ = command.response.send(result);
+            self.prune_models();
+        }
+    }
+
+    fn prune_models(&mut self) {
+        self.models
+            .retain(|resident| resident.slot.strong_count() > 0);
+    }
+
+    fn require_admission(
+        state: &AgentdState,
+        cancellation: &CancellationToken,
+    ) -> Result<(), SharedTerminalRuntimeErrorV1> {
+        if state.automation_admission_ready()? && !cancellation.is_cancelled() {
+            Ok(())
+        } else {
+            Err(SharedTerminalRuntimeErrorV1::NotReady)
+        }
+    }
+
+    async fn execute(
+        &mut self,
+        request: SharedTerminalRuntimeRequestV1,
+        state: &AgentdState,
+        cancellation: &CancellationToken,
+    ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
+        use SharedTerminalRuntimeReplyV1 as Reply;
+        use SharedTerminalRuntimeRequestV1 as Request;
+        let clock = SharedTerminalClockV1::NativeMilliseconds;
+        let learning = Arc::clone(&self.learning);
+        let mut check_ledger = |candidate: &SharedTerminalCandidateV1, _| {
+            learning
+                .with_writer(|writer| {
+                    Self::require_admission(state, cancellation)
+                        .map_err(|_| SharedTerminalCellError::Binding("native owner admission"))?;
+                    // Waiting for the shared synchronous owner cannot extend a lease.
+                    candidate.revalidate_ledger(writer, clock.now()?)
+                })
+                .map_err(|_| SharedTerminalCellError::Binding("learning owner unavailable"))?
+        };
+        Ok(match request {
+            Request::Snapshot => {
+                let snapshot = learning.with_writer(
+                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                        Self::require_admission(state, cancellation)?;
+                        Ok(writer.snapshot()?)
+                    },
+                )??;
+                Reply::Snapshot(Box::new(snapshot))
+            }
+            Request::Decision {
+                predecessor,
+                decision,
+                evidence,
+            } => {
+                let receipt = learning.with_writer(
+                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                        Self::require_admission(state, cancellation)?;
+                        Ok(writer.append_decision(
+                            predecessor,
+                            *decision,
+                            &evidence,
+                            clock.now()?,
+                        )?)
+                    },
+                )??;
+                Reply::Append(Box::new(receipt))
+            }
+            Request::Outcome {
+                predecessor,
+                outcome,
+                evidence,
+            } => {
+                let receipt =
+                    learning.with_writer(
+                        |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                            Self::require_admission(state, cancellation)?;
+                            Ok(writer.append_outcome(
+                                predecessor,
+                                *outcome,
+                                &evidence,
+                                clock.now()?,
+                            )?)
+                        },
+                    )??;
+                Reply::Append(Box::new(receipt))
+            }
+            Request::HistoricalDecision {
+                predecessor,
+                decision,
+                evidence,
+            } => {
+                let receipt =
+                    learning.with_writer(
+                        |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                            Self::require_admission(state, cancellation)?;
+                            Ok(writer.historical_decision_receipt(
+                                predecessor,
+                                &decision,
+                                &evidence,
+                            )?)
+                        },
+                    )??;
+                Reply::HistoricalAppend(receipt.map(Box::new))
+            }
+            Request::HistoricalOutcome {
+                predecessor,
+                outcome,
+                evidence,
+            } => {
+                let receipt = learning.with_writer(
+                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                        Self::require_admission(state, cancellation)?;
+                        Ok(writer.historical_outcome_receipt(predecessor, &outcome, &evidence)?)
+                    },
+                )??;
+                Reply::HistoricalAppend(receipt.map(Box::new))
+            }
+            Request::Freeze { plan, evidence } => {
+                let dataset = learning.with_writer(
+                    |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {
+                        Self::require_admission(state, cancellation)?;
+                        Ok(writer.freeze_dataset(plan, &evidence, clock.now()?)?)
+                    },
+                )??;
+                Reply::Dataset(Box::new(dataset))
+            }
+            Request::Train {
+                policy_id,
+                dataset,
+                profile,
+            } => {
+                let source = self.replay.read_source(&policy_id).await?;
+                let candidate = learning.with_writer(|writer| {
+                    Self::require_admission(state, cancellation)
+                        .map_err(|_| SharedTerminalCellError::Binding("native owner admission"))?;
+                    AgentdSharedReplayHostV1::fit_from_source(
+                        source,
+                        writer,
+                        &dataset,
+                        profile,
+                        clock.now()?,
+                    )
+                })??;
+                self.replay
+                    .revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)
+                    .await?;
+                Reply::Candidate(Box::new(candidate))
+            }
+            Request::TrainBound {
+                policy_id,
+                dataset,
+                profile,
+                source_bindings,
+            } => {
+                let source = self.replay.read_source(&policy_id).await?;
+                let candidate = learning.with_writer(|writer| {
+                    Self::require_admission(state, cancellation)
+                        .map_err(|_| SharedTerminalCellError::Binding("native owner admission"))?;
+                    AgentdSharedReplayHostV1::fit_bound_from_source(
+                        source,
+                        writer,
+                        &dataset,
+                        profile,
+                        source_bindings,
+                        clock.now()?,
+                    )
+                })??;
+                self.replay
+                    .revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)
+                    .await?;
+                Reply::Candidate(Box::new(candidate))
+            }
+            Request::Publish { candidate, request } => Reply::Publication(Box::new(
+                self.replay
+                    .publish_with_ledger_check(
+                        *candidate,
+                        &mut self.artifacts,
+                        *request,
+                        clock,
+                        check_ledger,
+                    )
+                    .await?,
+            )),
+            Request::Load {
+                publication,
+                snapshot,
+                payload,
+            } => {
+                let model = self
+                    .replay
+                    .load_with_ledger_check(
+                        *publication,
+                        snapshot,
+                        payload,
+                        &self.artifacts,
+                        clock,
+                        check_ledger,
+                    )
+                    .await?;
+                Self::require_admission(state, cancellation)?;
+                self.prune_models();
+                if self.models.len() >= MAX_TERMINAL_RESIDENT_MODELS {
+                    return Err(SharedTerminalRuntimeErrorV1::ModelCapacity);
+                }
+                let slot = Arc::new(());
+                self.models.push(ResidentModel {
+                    slot: Arc::downgrade(&slot),
+                    model,
+                });
+                Reply::Loaded(SharedTerminalRuntimeModelV1 {
+                    owner: Arc::clone(&self.identity),
+                    slot,
+                })
+            }
+            Request::Predict {
+                model,
+                sensor,
+                action,
+            } => {
+                if !Arc::ptr_eq(&model.owner, &self.identity) {
+                    return Err(SharedTerminalRuntimeErrorV1::Binding("model runtime owner"));
+                }
+                let slot = Arc::downgrade(&model.slot);
+                let position = self
+                    .models
+                    .iter()
+                    .position(|resident| Weak::ptr_eq(&resident.slot, &slot))
+                    .ok_or(SharedTerminalRuntimeErrorV1::Binding(
+                        "model is not resident",
+                    ))?;
+                // Own the cache across asynchronous source checks. An error or
+                // stopping this owner drops it; caller handles retain no cache.
+                // No mutex guard crosses an await.
+                let mut resident = self.models.swap_remove(position);
+                let prediction = tokio::select! {
+                    biased;
+                    _ = cancellation.cancelled() => {
+                        return Err(SharedTerminalRuntimeErrorV1::NotReady);
+                    }
+                    prediction = self.replay.predict_with_ledger_check(
+                        &mut resident.model,
+                        &self.artifacts,
+                        &sensor,
+                        &action,
+                        clock,
+                        check_ledger,
+                    ) => prediction?,
+                };
+                Self::require_admission(state, cancellation)?;
+                self.models.push(resident);
+                Reply::Prediction(prediction)
+            }
+        })
+    }
+}

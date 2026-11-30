@@ -92,6 +92,11 @@ impl SharedExperienceUseV1 {
         &self.owner_id
     }
 
+    /// Exact consumer already authenticated when this source use was read.
+    pub fn consumer(&self) -> &FederationConsumerAccess {
+        &self.consumer
+    }
+
     /// Bind learning support to this exact source revision, not just equal text.
     /// Consumer/purpose authorization is checked separately at every use boundary.
     pub fn source_support_digest(&self) -> Sha256Digest {

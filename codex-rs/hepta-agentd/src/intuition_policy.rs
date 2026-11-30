@@ -92,11 +92,20 @@ impl IntuitionPolicyLearningSink {
     }
 
     pub fn trust_digest(&self) -> Result<Digest32, AgentdIntuitionPolicyError> {
-        let writer = self
+        self.with_writer(|writer| writer.verifier().trust_digest())
+    }
+
+    /// Borrow the sole writer only for a synchronous operation. The returned
+    /// value cannot borrow it, so a guard cannot escape into asynchronous I/O.
+    pub(crate) fn with_writer<T>(
+        &self,
+        operation: impl FnOnce(&mut LedgerWriter) -> T,
+    ) -> Result<T, AgentdIntuitionPolicyError> {
+        let mut writer = self
             .writer
             .lock()
             .map_err(|_| AgentdIntuitionPolicyError::LearningLockPoisoned)?;
-        Ok(writer.verifier().trust_digest())
+        Ok(operation(&mut writer))
     }
 
     fn append_decision(
@@ -106,11 +115,9 @@ impl IntuitionPolicyLearningSink {
         evidence: SignedLearningEvidenceV1,
         now: u64,
     ) -> Result<AppendReceipt, AgentdIntuitionPolicyError> {
-        let mut writer = self
-            .writer
-            .lock()
-            .map_err(|_| AgentdIntuitionPolicyError::LearningLockPoisoned)?;
-        match writer.append_decision(expected_predecessor, request, &evidence, now) {
+        match self.with_writer(|writer| {
+            writer.append_decision(expected_predecessor, request, &evidence, now)
+        })? {
             Ok(receipt) => Ok(receipt),
             Err(ProductionLedgerError::IndeterminateAfterLedgerCommit {
                 receipt,
@@ -277,6 +284,23 @@ impl From<IntuitionQualificationErrorV3> for AgentdIntuitionPolicyError {
 }
 
 impl AgentdIntuitionPolicyHostV1 {
+    pub(crate) fn require_learning_sink(
+        &self,
+        learning: &Arc<IntuitionPolicyLearningSink>,
+    ) -> Result<(), AgentdIntuitionPolicyError> {
+        if self
+            .product
+            .as_ref()
+            .is_some_and(|product| Arc::ptr_eq(&product.learning, learning))
+        {
+            Ok(())
+        } else {
+            Err(AgentdIntuitionPolicyError::InvalidHost(
+                "learning owner identity",
+            ))
+        }
+    }
+
     /// Historical constructor retained for replay/migration only.
     pub fn new(
         agent_id: AgentId,
@@ -1056,3 +1080,7 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "shared_terminal_runtime_tests.rs"]
+mod shared_terminal_runtime_tests;

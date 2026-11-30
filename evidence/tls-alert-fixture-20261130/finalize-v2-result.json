@@ -1,0 +1,148 @@
+{
+  "started_unix": 1796009768.1225863,
+  "before": {
+    "base": "e82fc1b599618b0922f7950dd820180f3eda03e2",
+    "production_unchanged": true,
+    "files": [
+      {
+        "path": "codex-rs/http-client/src/route_aware_tls_fallback_tests.rs",
+        "sha256": "6d3fafe2bf3581da8f52b48b55e62ff1aa880ea39977253877854262f01a7e21",
+        "bytes": 19212,
+        "git_blob": "6661e72023fa118bfd2bf9d5f9cec69d15696b92"
+      },
+      {
+        "path": "codex-rs/http-client/src/route_aware_tls_alert_fixture.rs",
+        "sha256": "173fb4ae73089d1f8b86d783160fedebbd347958f0b1eac43bece153e2fa074b",
+        "bytes": 3655,
+        "git_blob": "096571cc77a6c418dd7f6bc4fd0724691672ebcd"
+      },
+      {
+        "path": "codex-rs/http-client/src/route_aware_tls_alert_drain_tests.rs",
+        "sha256": "863231fe003b1564474f2f3aeb7481fb2f27a1a14ef83efb5b13657a4c4c768d",
+        "bytes": 1692,
+        "git_blob": "42820f841dac6b1b095eed3b1fcd20f3a9cd910c"
+      }
+    ],
+    "original_large_record_regression_unchanged": true
+  },
+  "commands": [
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-http-client",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "final-fix-v1.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "final-fix-v1.stderr",
+        "bytes": 6006,
+        "sha256": "cb3b9494a5480cafc401d9b5ee8133ab6216bbf438ed141019f64d3cacb107c1"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "exit_code": 2,
+      "stdout": {
+        "path": "final-fmt-v1.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "final-fmt-v1.stderr",
+        "bytes": 378,
+        "sha256": "b3e00ce5d79d1fcfaeb6481f437905a854d3a3a5dace4b23823cf143697f0eee"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "final-fmt-v2.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "final-fmt-v2.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "unrelated_tool_changes_preserved_then_reverted": [],
+  "tests_after_final_fix_or_fmt": false,
+  "exact_parent_object_hydration": [
+    {
+      "path": "codex-rs/hepta-supervisor/src/driver.rs",
+      "git_blob": "dc6257b501e9e652971c3b4444734247e1e16949"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/tick.rs",
+      "git_blob": "91a2b74109678e62758f342911a11543e1663b5a"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/matrix.rs",
+      "git_blob": "c62c86d2301a49cccdf21dcfb17beaa468cd7475"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/process_deadline.rs",
+      "git_blob": "d5f11d742a8e9ff3d64090070e93c602ea387d37"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/unix.rs",
+      "git_blob": "69641c92676f38ccc70748519643ef777dba16c2"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/unix_process.rs",
+      "git_blob": "08bd574d700bbceda5c9625ded35604572a0f2b7"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/process_deadline_exit_tests.rs",
+      "git_blob": "b4472d5ba937534fafb7f1e73c01254035d464f2"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/unix_exit_log_tests.rs",
+      "git_blob": "6e2a8a4cffbca4cf8b46272c631f78f068c6d72d"
+    }
+  ],
+  "after": [
+    {
+      "path": "codex-rs/http-client/src/route_aware_tls_fallback_tests.rs",
+      "bytes": 19212,
+      "sha256": "6d3fafe2bf3581da8f52b48b55e62ff1aa880ea39977253877854262f01a7e21",
+      "git_blob": "6661e72023fa118bfd2bf9d5f9cec69d15696b92"
+    },
+    {
+      "path": "codex-rs/http-client/src/route_aware_tls_alert_fixture.rs",
+      "bytes": 3761,
+      "sha256": "d82beca67aebba19d80433e788b129f6d5981da6f01f4cda33f06c90fc79f4ad",
+      "git_blob": "7d392ed7a97fbcdfe5652047d2d0b23c8f75e415"
+    },
+    {
+      "path": "codex-rs/http-client/src/route_aware_tls_alert_drain_tests.rs",
+      "bytes": 1692,
+      "sha256": "863231fe003b1564474f2f3aeb7481fb2f27a1a14ef83efb5b13657a4c4c768d",
+      "git_blob": "42820f841dac6b1b095eed3b1fcd20f3a9cd910c"
+    }
+  ],
+  "diff_check": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "diff_stat": " .../src/route_aware_tls_alert_drain_tests.rs       |  47 +++++++++\n .../src/route_aware_tls_alert_fixture.rs           | 114 +++++++++++++++++++++\n .../src/route_aware_tls_fallback_tests.rs          |  25 ++---\n 3 files changed, 169 insertions(+), 17 deletions(-)\n",
+  "ended_unix": 1796009896.3159237
+}

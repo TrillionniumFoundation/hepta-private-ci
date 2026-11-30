@@ -3644,7 +3644,8 @@ async fn resume_thread_subagent_restores_stored_metadata() {
 
 #[tokio::test]
 async fn resume_agent_from_rollout_reads_archived_rollout_path() {
-    let harness = AgentControlHarness::new().await;
+    let server = start_mock_server().await;
+    let harness = AgentControlHarness::new_with_mock_model(&server).await;
     let child_thread_id = harness
         .control
         .spawn_agent(
@@ -3694,7 +3695,8 @@ async fn resume_agent_from_rollout_reads_archived_rollout_path() {
 #[tokio::test]
 async fn resume_agent_from_paginated_rollout_loads_model_context() {
     let server = start_mock_server().await;
-    let harness = AgentControlHarness::new_with_mock_model(&server).await;
+    let (home, config) = test_config().await;
+    let harness = AgentControlHarness::new_with_tree_model(home, config, &server).await;
     let (parent_thread_id, parent_thread) = harness.start_paginated_thread().await;
     let child_thread_id = harness
         .spawn_anonymous_child(

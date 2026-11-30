@@ -89,6 +89,7 @@ pub struct AgentdConfig {
     cognitive_retrieval_context: Option<std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
     cognitive_retrieval_learning: Option<std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
     plasticity_bootstrap: Option<crate::PlasticityRuntimeBootstrapV1>,
+    shared_terminal_bootstrap: Option<crate::SharedTerminalRuntimeBootstrapV1>,
     intuition_policy_host: Option<std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>>,
     intelligence_product_runner: Option<std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     intelligence_invocation_provider:
@@ -212,6 +213,7 @@ impl AgentdConfig {
             cognitive_retrieval_context: None,
             cognitive_retrieval_learning: None,
             plasticity_bootstrap: None,
+            shared_terminal_bootstrap: None,
             intuition_policy_host: None,
             intelligence_product_runner: None,
             intelligence_invocation_provider: None,
@@ -465,6 +467,36 @@ impl AgentdConfig {
         &mut self,
     ) -> Option<crate::PlasticityRuntimeBootstrapV1> {
         self.plasticity_bootstrap.take()
+    }
+
+    /// Attach learning for this exact workspace and generation, sharing the
+    /// configured product intuition sink's sole LedgerWriter instance.
+    pub fn with_shared_terminal_runtime(
+        mut self,
+        bootstrap: crate::SharedTerminalRuntimeBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        bootstrap.require_identity(&self.identity)?;
+        let host = self.intuition_policy_host.as_ref().ok_or_else(|| {
+            AgentdError::Invalid(
+                "configure the product intuition owner before shared terminal learning".into(),
+            )
+        })?;
+        bootstrap.require_policy_host(host)?;
+        if self.shared_terminal_bootstrap.is_some() {
+            return Err(AgentdError::Invalid(
+                "shared terminal runtime already configured".into(),
+            ));
+        }
+        self.shared_terminal_bootstrap = Some(bootstrap);
+        Ok(self)
+    }
+
+    pub(crate) fn take_shared_terminal_runtime(
+        &mut self,
+    ) -> Option<crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1> {
+        self.shared_terminal_bootstrap
+            .take()
+            .map(crate::SharedTerminalRuntimeBootstrapV1::into_owner)
     }
 
     /// Attach the authenticated current intuition-policy product caller.

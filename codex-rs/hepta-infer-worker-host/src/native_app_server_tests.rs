@@ -67,6 +67,27 @@ fn output() -> NativeRunOutput {
 }
 
 #[test]
+fn native_turn_budget_cannot_be_extended_by_wall_clock_rollback() {
+    let signed_deadline_ms = 10_000;
+    assert_eq!(
+        remaining_budget(7_500, signed_deadline_ms, Duration::from_secs(1)),
+        Duration::from_secs(1)
+    );
+    assert_eq!(
+        remaining_budget(7_500, signed_deadline_ms, Duration::ZERO),
+        Duration::ZERO
+    );
+    assert_eq!(
+        remaining_budget(9_750, signed_deadline_ms, Duration::from_secs(1)),
+        Duration::from_millis(250)
+    );
+    assert_eq!(
+        remaining_budget(10_001, signed_deadline_ms, Duration::from_secs(1)),
+        Duration::ZERO
+    );
+}
+
+#[test]
 fn appended_reconciliation_reason_stays_within_durable_utf8_byte_limit() {
     let note = format!("grace observed: {}", "界".repeat(1024));
     let reason = append_stop_reason(
@@ -517,7 +538,8 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     })?
     .with_turn_start_authorizer(Arc::new(authorizer));
     let journal = temporary.path().join("journal");
-    let mut durable = DurableInferenceControl::open(&journal, 8)?;
+    let mut durable = DurableInferenceControl::open(&journal, 8)
+        .map_err(|error| format!("open physical worker journal: {error}"))?;
 
     let accepted = driver
         .run(
@@ -682,7 +704,8 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     );
 
     drop(durable);
-    let reopened = DurableInferenceControl::open(&journal, 8)?;
+    let reopened = DurableInferenceControl::open(&journal, 8)
+        .map_err(|error| format!("reopen journal after physical worker checks: {error}"))?;
     assert_eq!(
         reopened.native_record(ACCEPT_REQUEST_ID),
         Some(&accepted_record)

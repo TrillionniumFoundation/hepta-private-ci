@@ -583,6 +583,9 @@ impl AppServerModelDriver {
         let turn_payload = serde_json::to_vec(&turn_params)?;
         let payload_digest = Digest32::of_bytes(&turn_payload);
         let user_input_digest = Digest32::of_bytes(&serde_json::to_vec(&turn_params.input)?);
+        let monotonic_deadline = Instant::now()
+            .checked_add(self.config.timeout)
+            .ok_or("native execution deadline overflow")?;
         let adapted_at_ms = unix_time_ms()?;
         let execution_timeout_ms = u64::try_from(self.config.timeout.as_millis())
             .map_err(|_| "native execution timeout does not fit u64 milliseconds")?;
@@ -627,7 +630,7 @@ impl AppServerModelDriver {
             .turn_start_authorizer
             .as_ref()
             .ok_or("runtime.codex turn/start final-use authorizer is required")?;
-        let claim_budget = remaining_before(adapter_intent.deadline_ms)?;
+        let claim_budget = remaining_before(adapter_intent.deadline_ms, monotonic_deadline)?;
         let verified_use = timeout(claim_budget, authorizer.claim(authority_binding.clone()))
             .await
             .map_err(|_| "final-use authority request exceeded runtime.codex deadline")??;
@@ -772,7 +775,16 @@ impl AppServerModelDriver {
             return Err("cancelled before model dispatch".into());
         }
 
-        let send_budget = remaining_before(adapter_intent.deadline_ms)?.min(RPC_TIMEOUT);
+        let send_budget = match remaining_before(adapter_intent.deadline_ms, monotonic_deadline) {
+            Ok(budget) => budget.min(RPC_TIMEOUT),
+            Err(error) => {
+                let stopped =
+                    control.abort_native_before_effect(pre_effect_abort, error.to_string());
+                let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+                stopped?;
+                return Err(error);
+            }
+        };
         let entered_use = match verified_use.enter(&authority_binding) {
             Ok(entered) if entered.matches(&authority_binding) => entered,
             Ok(_) => {
@@ -901,8 +913,14 @@ impl AppServerModelDriver {
             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
             return Err(error.into());
         }
-        let deadline =
-            Instant::now() + observation_budget_from(unix_time_ms()?, binding.intent.deadline_ms);
+        let wall_now_ms = unix_time_ms()?;
+        let now = Instant::now();
+        let deadline = now
+            + remaining_budget(
+                wall_now_ms,
+                binding.intent.deadline_ms,
+                monotonic_deadline.saturating_duration_since(now),
+            );
         let result = self
             .observe(
                 &mut client,
@@ -1086,16 +1104,26 @@ fn final_use_binding(
     })
 }
 
-fn remaining_before(deadline_ms: u64) -> Result<Duration> {
-    let now_ms = unix_time_ms()?;
-    if now_ms >= deadline_ms {
+fn remaining_before(wall_deadline_ms: u64, monotonic_deadline: Instant) -> Result<Duration> {
+    let wall_now_ms = unix_time_ms()?;
+    let remaining = remaining_budget(
+        wall_now_ms,
+        wall_deadline_ms,
+        monotonic_deadline.saturating_duration_since(Instant::now()),
+    );
+    if remaining.is_zero() {
         return Err("runtime.codex request deadline elapsed before effect entry".into());
     }
-    Ok(Duration::from_millis(deadline_ms - now_ms))
+    Ok(remaining)
 }
 
-fn observation_budget_from(now_ms: u64, deadline_ms: u64) -> Duration {
-    Duration::from_millis(deadline_ms.saturating_sub(now_ms))
+fn remaining_budget(
+    wall_now_ms: u64,
+    wall_deadline_ms: u64,
+    monotonic_remaining: Duration,
+) -> Duration {
+    // A wall-clock correction must not extend the local signed request budget.
+    Duration::from_millis(wall_deadline_ms.saturating_sub(wall_now_ms)).min(monotonic_remaining)
 }
 
 fn classify_observation_failure(reason: &str) -> NativeBoundaryStatus {

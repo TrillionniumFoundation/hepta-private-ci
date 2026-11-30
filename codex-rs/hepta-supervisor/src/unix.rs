@@ -12,7 +12,6 @@ use std::sync::atomic::AtomicBool;
 use std::sync::atomic::Ordering;
 use std::sync::mpsc::Receiver;
 use std::sync::mpsc::SyncSender;
-use std::sync::mpsc::TryRecvError;
 use std::time::Duration;
 
 use codex_hepta_agent_protocol::AGENTD_CONTROL_SCHEMA_VERSION;
@@ -34,7 +33,6 @@ use codex_hepta_matrix_protocol::MatrixdResponse;
 
 use crate::AdoptSpec;
 use crate::Adoption;
-use crate::ManagedProcess;
 use crate::MatrixAdoptSpec;
 use crate::MatrixSpawnSpec;
 use crate::ProcessDriver;
@@ -42,11 +40,14 @@ use crate::ProcessDriverError;
 use crate::ProcessExit;
 use crate::ProcessIdentity;
 use crate::ProcessLog;
-use crate::ProcessObservation;
-use crate::ProcessState;
 use crate::ProcessStream;
 use crate::SpawnSpec;
 use crate::driver::SpawnedProcess;
+
+#[path = "unix_process.rs"]
+mod process;
+
+use process::ReapedExit;
 
 const LOG_CHUNK_BYTES: usize = 4_096;
 const HEALTH_PROBE_INTERVAL: Duration = Duration::from_millis(50);
@@ -73,6 +74,7 @@ impl UnixProcessDriver {
 
 pub struct UnixManagedProcess {
     handle: UnixProcessHandle,
+    reaped_exit: Option<ReapedExit>,
     logs: Receiver<ProcessLog>,
     health_probe: HealthProbe,
     agent_control: Option<AgentHealthProbeIdentity>,
@@ -91,84 +93,6 @@ impl UnixProcessHandle {
             Self::Child(child) => child.id(),
             Self::Adopted { process_id } => *process_id,
         }
-    }
-}
-
-impl ManagedProcess for UnixManagedProcess {
-    fn poll(&mut self, max_logs: usize) -> Result<ProcessObservation, ProcessDriverError> {
-        let mut logs = Vec::with_capacity(max_logs);
-        for _ in 0..max_logs {
-            match self.logs.try_recv() {
-                Ok(log) => logs.push(log),
-                Err(TryRecvError::Empty | TryRecvError::Disconnected) => break,
-            }
-        }
-        let running = match &mut self.handle {
-            UnixProcessHandle::Child(child) => match child.try_wait()? {
-                Some(status) => {
-                    self.health_probe.shutdown();
-                    return Ok(ProcessObservation {
-                        state: ProcessState::Exited(ProcessExit {
-                            success: status.success(),
-                            code: status.code(),
-                        }),
-                        logs,
-                    });
-                }
-                None => true,
-            },
-            UnixProcessHandle::Adopted { process_id } => {
-                if let Some(exit) = poll_adopted_process(*process_id)? {
-                    self.health_probe.shutdown();
-                    return Ok(ProcessObservation {
-                        state: ProcessState::Exited(exit),
-                        logs,
-                    });
-                }
-                true
-            }
-        };
-        debug_assert!(running);
-        let drained = if self.drain_requested {
-            match self.agent_control.as_ref() {
-                Some(identity) => {
-                    let request_id = self.next_drain_request_id;
-                    self.next_drain_request_id = self.next_drain_request_id.wrapping_add(1).max(1);
-                    query_agent_drain_once(identity, request_id)?
-                }
-                None => false,
-            }
-        } else {
-            false
-        };
-        Ok(ProcessObservation {
-            state: ProcessState::Running {
-                healthy: self.health_probe.ready(),
-                drained,
-            },
-            logs,
-        })
-    }
-
-    fn request_drain(&mut self) -> Result<(), ProcessDriverError> {
-        let Some(identity) = self.agent_control.as_ref() else {
-            return Err(ProcessDriverError::new(
-                "managed process does not expose the Agentd drain protocol",
-            ));
-        };
-        let request_id = self.next_drain_request_id;
-        self.next_drain_request_id = self.next_drain_request_id.wrapping_add(1).max(1);
-        let _ = query_agent_drain_once(identity, request_id)?;
-        self.drain_requested = true;
-        Ok(())
-    }
-
-    fn request_stop(&mut self) -> Result<(), ProcessDriverError> {
-        send_signal(self.handle.process_id(), libc::SIGTERM)
-    }
-
-    fn kill(&mut self) -> Result<(), ProcessDriverError> {
-        send_signal(self.handle.process_id(), libc::SIGKILL)
     }
 }
 
@@ -223,6 +147,7 @@ impl ProcessDriver for UnixProcessDriver {
             identity,
             process: UnixManagedProcess {
                 handle: UnixProcessHandle::Child(child),
+                reaped_exit: None,
                 logs,
                 health_probe,
                 agent_control: Some(agent_control),
@@ -245,6 +170,7 @@ impl ProcessDriver for UnixProcessDriver {
             let (_sender, logs) = std::sync::mpsc::sync_channel(1);
             return Ok(Adoption::Adopted(UnixManagedProcess {
                 handle: UnixProcessHandle::Adopted { process_id },
+                reaped_exit: None,
                 logs,
                 health_probe,
                 agent_control: Some(agent_control),
@@ -325,6 +251,7 @@ impl ProcessDriver for UnixProcessDriver {
             identity,
             process: UnixManagedProcess {
                 handle: UnixProcessHandle::Child(child),
+                reaped_exit: None,
                 logs,
                 health_probe,
                 agent_control: None,
@@ -350,6 +277,7 @@ impl ProcessDriver for UnixProcessDriver {
             let (_sender, logs) = std::sync::mpsc::sync_channel(1);
             return Ok(Adoption::Adopted(UnixManagedProcess {
                 handle: UnixProcessHandle::Adopted { process_id },
+                reaped_exit: None,
                 logs,
                 health_probe,
                 agent_control: None,
@@ -545,6 +473,16 @@ fn query_health_once(
     }
 }
 
+// A complete newline-delimited request can be answered before the peer closes
+// its socket. Darwin can report that close during shutdown; the caller still
+// needs to read and validate the response.
+fn finish_control_request(shutdown: std::io::Result<()>) -> std::io::Result<()> {
+    match shutdown {
+        Err(error) if error.kind() == std::io::ErrorKind::NotConnected => Ok(()),
+        result => result,
+    }
+}
+
 fn query_agent_health_once(
     identity: &AgentHealthProbeIdentity,
     request_id: u64,
@@ -563,7 +501,7 @@ fn query_agent_health_once(
     stream.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     stream.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     stream.write_all(&bytes)?;
-    stream.shutdown(Shutdown::Write)?;
+    finish_control_request(stream.shutdown(Shutdown::Write))?;
 
     let mut reader = BufReader::new(stream).take(MAX_CONTROL_FRAME_BYTES + 1);
     let mut response_bytes = Vec::new();
@@ -623,7 +561,7 @@ fn read_agent_drain_frame(
     stream.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     stream.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     stream.write_all(request)?;
-    stream.shutdown(Shutdown::Write)?;
+    finish_control_request(stream.shutdown(Shutdown::Write))?;
     let mut reader = BufReader::new(stream).take(MAX_CONTROL_FRAME_BYTES + 1);
     let mut response = Vec::new();
     reader.read_until(b'\n', &mut response)?;
@@ -666,6 +604,14 @@ fn query_agent_drain_once(
         }
         Err(error) => return Err(error.into()),
     };
+    parse_agent_drain_response(identity, request_id, &response_bytes)
+}
+
+fn parse_agent_drain_response(
+    identity: &AgentHealthProbeIdentity,
+    request_id: u64,
+    response_bytes: &[u8],
+) -> Result<bool, ProcessDriverError> {
     if response_bytes.is_empty() {
         return Ok(false);
     }
@@ -674,7 +620,7 @@ fn query_agent_drain_once(
             "Agentd drain response was not a bounded complete frame",
         ));
     }
-    let response: AgentdResponse = serde_json::from_slice(&response_bytes)?;
+    let response: AgentdResponse = serde_json::from_slice(response_bytes)?;
     let exact_envelope = response.schema_version == AGENTD_CONTROL_SCHEMA_VERSION
         && response.request_id == request_id
         && response.agent_id == identity.agent_id
@@ -724,7 +670,7 @@ fn query_matrix_health_once(
     stream.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     stream.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     stream.write_all(&bytes)?;
-    stream.shutdown(Shutdown::Write)?;
+    finish_control_request(stream.shutdown(Shutdown::Write))?;
 
     let mut reader = BufReader::new(stream).take(MAX_MATRIXD_CONTROL_FRAME_BYTES + 1);
     let mut response_bytes = Vec::new();
@@ -868,3 +814,7 @@ mod tests;
 #[cfg(test)]
 #[path = "unix_drain_tests.rs"]
 mod drain_tests;
+
+#[cfg(test)]
+#[path = "unix_exit_log_tests.rs"]
+mod exit_log_tests;
