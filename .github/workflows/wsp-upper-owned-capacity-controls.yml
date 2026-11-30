@@ -1,0 +1,47 @@
+name: WSP owned seen-world capacity controls
+on:
+  push:
+    branches: [research/wsp-renewal-upper-capacity-owned-20261130]
+    paths:
+      - 'qualification/wsp_renewal_upper_capacity_20261130/run_capacity.py'
+      - 'qualification/wsp_renewal_upper_capacity_20261130/test_owned_capacity.py'
+      - '.github/workflows/wsp-upper-owned-capacity-controls.yml'
+permissions:
+  contents: read
+jobs:
+  capacity-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fixed public dependency for manufactured controls
+        run: python -m pip install --no-deps 'numpy @ https://files.pythonhosted.org/packages/b6/23/2a1b231b8ff672b4c450dac27164a8b2ca7d9b7144f9c02d2396518352eb/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl#sha256=0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28'
+      - name: Authenticate complete public sources; three new controls only
+        run: |
+          python -B - <<'PY'
+          import ast,hashlib,json,os,pathlib,urllib.request
+          root=pathlib.Path("qualification/wsp_renewal_upper_capacity_20261130")
+          p=json.loads((root/"DRIVER_PROTOCOL.json").read_bytes())
+          stage=pathlib.Path(os.environ["RUNNER_TEMP"])/"capacity_controls"
+          stage.mkdir();(stage/"DRIVER_PROTOCOL.json").write_bytes((root/"DRIVER_PROTOCOL.json").read_bytes())
+          for name,expected in p["control_sources"].items():
+              raw=(root/name).read_bytes();assert hashlib.sha256(raw).hexdigest()==expected
+              ast.parse(raw,filename=name);(stage/name).write_bytes(raw)
+          for item in p["control_dependencies"]:
+              url="https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/"+item["commit"]+"/"+item["path"]
+              with urllib.request.urlopen(url,timeout=30) as stream:raw=stream.read(32769)
+              assert len(raw)<=32768 and hashlib.sha256(raw).hexdigest()==item["sha256"]
+              ast.parse(raw,filename=item["name"]);(stage/item["name"]).write_bytes(raw)
+          PY
+          python -B -m unittest discover -s "$RUNNER_TEMP/capacity_controls" -p test_owned_capacity.py -v
+          git diff --check
+          git diff --exit-code
