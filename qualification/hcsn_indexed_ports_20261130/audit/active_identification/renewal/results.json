@@ -1,0 +1,198 @@
+{
+  "drives": [
+    0.35,
+    0.85
+  ],
+  "one_drive_counterexample": {
+    "alternative": [
+      2.5,
+      3.0367775831873915,
+      0.1104771393596069,
+      1.353517877739331,
+      2.600571945840402
+    ],
+    "drive": 0.85,
+    "first": [
+      3.0,
+      2.0,
+      0.25,
+      1.353517877739331,
+      2.600571945840402
+    ]
+  },
+  "recovery": 2.0,
+  "replicates": 512,
+  "results": [
+    {
+      "independent_detection_diagnostic": [
+        {
+          "apparent_mix": 0.2500000000000009,
+          "apparent_recovery": 2.0000000000000013,
+          "apparent_speed": 2.999999999999999,
+          "detection_probability": 1.0
+        },
+        {
+          "apparent_mix": 0.3460911225309361,
+          "apparent_recovery": 1.9000000000000021,
+          "apparent_speed": 2.8499999999999988,
+          "detection_probability": 0.95
+        },
+        {
+          "apparent_mix": 0.48874859875791965,
+          "apparent_recovery": 1.7000000000000015,
+          "apparent_speed": 2.5499999999999994,
+          "detection_probability": 0.85
+        }
+      ],
+      "moments": [
+        [
+          4.1734693877551035,
+          29.845167570336315
+        ],
+        [
+          1.353517877739331,
+          2.600571945840402
+        ]
+      ],
+      "trials": [
+        {
+          "conditional_mix_quantiles": [
+            -0.3682312878835486,
+            0.19552329436900978,
+            0.508507478696232
+          ],
+          "conditional_mix_rmse": 0.23143817685998216,
+          "in_unit_interval_fraction": 0.8359375,
+          "intervals_per_drive": 250,
+          "median_rates": [
+            2.985922314059917,
+            2.018572910531753
+          ],
+          "valid_rate_fraction": 1.0
+        },
+        {
+          "conditional_mix_quantiles": [
+            0.12492836389953191,
+            0.24546652912682376,
+            0.34316317618719927
+          ],
+          "conditional_mix_rmse": 0.054466214002887293,
+          "in_unit_interval_fraction": 1.0,
+          "intervals_per_drive": 2500,
+          "median_rates": [
+            3.003016602000184,
+            1.9984456272393945
+          ],
+          "valid_rate_fraction": 1.0
+        },
+        {
+          "conditional_mix_quantiles": [
+            0.21799128254117237,
+            0.2482025065345264,
+            0.2810493290651635
+          ],
+          "conditional_mix_rmse": 0.01683636941483858,
+          "in_unit_interval_fraction": 1.0,
+          "intervals_per_drive": 25000,
+          "median_rates": [
+            2.999534227452945,
+            2.0024275232335365
+          ],
+          "valid_rate_fraction": 1.0
+        }
+      ],
+      "true_mix": 0.25
+    },
+    {
+      "independent_detection_diagnostic": [
+        {
+          "apparent_mix": 0.5000000000000004,
+          "apparent_recovery": 2.0000000000000013,
+          "apparent_speed": 2.999999999999999,
+          "detection_probability": 1.0
+        },
+        {
+          "apparent_mix": 0.5448463106233811,
+          "apparent_recovery": 1.9000000000000021,
+          "apparent_speed": 2.8499999999999988,
+          "detection_probability": 0.95
+        },
+        {
+          "apparent_mix": 0.618788828876641,
+          "apparent_recovery": 1.7000000000000015,
+          "apparent_speed": 2.5499999999999994,
+          "detection_probability": 0.85
+        }
+      ],
+      "moments": [
+        [
+          4.1734693877551035,
+          30.44759478724494
+        ],
+        [
+          1.353517877739331,
+          2.7703850638507017
+        ]
+      ],
+      "trials": [
+        {
+          "conditional_mix_quantiles": [
+            0.17016750184400156,
+            0.47394479445110854,
+            0.6911574629310421
+          ],
+          "conditional_mix_rmse": 0.14142235026425587,
+          "in_unit_interval_fraction": 0.99609375,
+          "intervals_per_drive": 250,
+          "median_rates": [
+            2.982829001700571,
+            2.0305478370210954
+          ],
+          "valid_rate_fraction": 1.0
+        },
+        {
+          "conditional_mix_quantiles": [
+            0.4178619945044589,
+            0.4987861555850241,
+            0.5716888765827697
+          ],
+          "conditional_mix_rmse": 0.03920820256396635,
+          "in_unit_interval_fraction": 1.0,
+          "intervals_per_drive": 2500,
+          "median_rates": [
+            2.998753666955956,
+            2.0050240367562067
+          ],
+          "valid_rate_fraction": 1.0
+        },
+        {
+          "conditional_mix_quantiles": [
+            0.4759275364064941,
+            0.501086667912021,
+            0.5262527912147164
+          ],
+          "conditional_mix_rmse": 0.013154603325599978,
+          "in_unit_interval_fraction": 1.0,
+          "intervals_per_drive": 25000,
+          "median_rates": [
+            3.000040161196945,
+            2.001062160918868
+          ],
+          "valid_rate_fraction": 1.0
+        }
+      ],
+      "true_mix": 0.5
+    }
+  ],
+  "seed": 2026113053,
+  "speed": 3.0,
+  "verification": {
+    "cases": 120,
+    "laplace_abs": 3.3306690738754696e-16,
+    "matrix_mean_abs": 3.410605131648481e-13,
+    "matrix_second_abs": 5.820766091346741e-10,
+    "mix_abs": 7.974468307914151e-12,
+    "recovery_abs": 2.0463630789890885e-12,
+    "speed_abs": 3.2951419370874646e-13
+  }
+}
