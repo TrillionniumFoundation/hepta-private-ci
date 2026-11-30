@@ -1,0 +1,12 @@
+--- kaggle_collection_pre_budget_ack.py
++++ kaggle_collection.py
+@@
+     def read(name):
+         nonlocal total
+-        raw = C.read_entry(root/name, files[name], limit(name), work, budget)
++        budget()
++        raw = C.read_entry(root/name, files[name], limit(name), work, lambda: None)
+         prefix["verified_files"][name] = files[name]; total += len(raw)
+         if total > 512<<20: raise ValueError("complete output512MiB ceiling")
++        budget()
+         return raw

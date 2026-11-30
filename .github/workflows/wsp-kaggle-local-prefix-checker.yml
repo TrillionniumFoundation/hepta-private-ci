@@ -1,0 +1,21 @@
+name: wsp-kaggle-local-prefix-checker
+on:
+  push:
+    branches: [research/wsp-kaggle-local-prefix-checker-20261130-4cbd]
+    paths:
+      - 'qualification/wsp_renewal_upper_kaggle_collection_20261130/kaggle_collection.py'
+      - 'qualification/wsp_renewal_upper_kaggle_collection_20261130/test_posthash_budget.py'
+      - 'qualification/wsp_renewal_upper_kaggle_collection_20261130/reference/cloud_collection.py'
+      - '.github/workflows/wsp-kaggle-local-prefix-checker.yml'
+permissions:
+  contents: read
+jobs:
+  exact-source-budget-prefix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: One necessary actual nested-reader boundary control
+        run: python3 -B qualification/wsp_renewal_upper_kaggle_collection_20261130/test_posthash_budget.py
