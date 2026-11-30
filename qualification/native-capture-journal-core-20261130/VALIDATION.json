@@ -1,0 +1,187 @@
+{
+  "schema": "hepta.native-capture-journal.validation.v1",
+  "canonical_parent": "85ac91c1a66f38a053e375f7f3d22f76f3659aba",
+  "canonical_parent_tree": "ff7ac5cd824c86a1542649a0377216370db89c6b",
+  "final": {
+    "canonical_parent": "85ac91c1a66f38a053e375f7f3d22f76f3659aba",
+    "tested_checkpoint": "4cce742832e0e2da362fbef33860e153c9285447",
+    "final_checkpoint": "3dc18d6cf3b89c2d359f83140f84ed331faaa4bc",
+    "tree": "ecd686717a7bbbe257951d8f21ab422190b56654",
+    "sources": [
+      {
+        "path": "codex-rs/hepta-infer-core/src/native_capture_journal.rs",
+        "sha256": "ff1b964d6399d6fcfc724e06fd338af6063ba66044a71c5f71a5c81f5491e05c",
+        "git_blob": "cba536846c5b9727bb395cd11335730a67d2bc47",
+        "bytes": 14358
+      },
+      {
+        "path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+        "sha256": "5033bdf655dcb0b50cf07ae16d8846e83ebbc547fa275685c6a55aa8ebcf724f",
+        "git_blob": "f3e0512d08ac25a6872f0707644bed3f22d4b4f8",
+        "bytes": 30064
+      },
+      {
+        "path": "codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs",
+        "sha256": "8ae00c45716bea637cb577046e90cf4b6e8ce6c6a1fc7768bd802757292c43b6",
+        "git_blob": "6ef26fc1a5f145aa79b83d06ec4cf5d009200188",
+        "bytes": 13258
+      }
+    ],
+    "tests": {
+      "passed": 61,
+      "original_skipped": 1,
+      "new_cases": 6
+    },
+    "tests_rerun_after_fix_fmt": false,
+    "cargo_lock_unchanged": true
+  },
+  "test": {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-infer-core",
+      "--lib",
+      "--locked",
+      "--offline"
+    ],
+    "cwd": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/capture-journal-repo/codex-rs",
+    "exit_code": 0,
+    "elapsed_seconds": 11.792186260223389,
+    "checkpoint": {
+      "canonical_parent": "85ac91c1a66f38a053e375f7f3d22f76f3659aba",
+      "head": "4cce742832e0e2da362fbef33860e153c9285447",
+      "tree": "b039ee6bb52a5129b1901d6d1119748959a5b8e5",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-infer-core/src/native_capture_journal.rs",
+          "base_git_blob": null,
+          "git_blob": "176c52548328629d3fcf42c4997e4ed20e9f46df",
+          "sha256": "36dd6dbf41aead1f5642474d94224d4070ff074c6def76c699f6955d8cf299a2",
+          "bytes": 13786
+        },
+        {
+          "path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+          "base_git_blob": "339ba148df339c48897aa977b27d2d995271b278",
+          "git_blob": "f3e0512d08ac25a6872f0707644bed3f22d4b4f8",
+          "sha256": "5033bdf655dcb0b50cf07ae16d8846e83ebbc547fa275685c6a55aa8ebcf724f",
+          "bytes": 30064
+        },
+        {
+          "path": "codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs",
+          "base_git_blob": null,
+          "git_blob": "2cd991d03bfe1ef8141b7ec9f7957f4df984954d",
+          "sha256": "bb9c2d1182e868fee1f52c62064d0eb8ae195d25c5aeed26776d66636331e608",
+          "bytes": 11740
+        }
+      ],
+      "cwd": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/capture-journal-repo/codex-rs"
+    },
+    "after": [
+      {
+        "path": "codex-rs/hepta-infer-core/src/native_capture_journal.rs",
+        "sha256": "36dd6dbf41aead1f5642474d94224d4070ff074c6def76c699f6955d8cf299a2",
+        "git_blob": "176c52548328629d3fcf42c4997e4ed20e9f46df"
+      },
+      {
+        "path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+        "sha256": "5033bdf655dcb0b50cf07ae16d8846e83ebbc547fa275685c6a55aa8ebcf724f",
+        "git_blob": "f3e0512d08ac25a6872f0707644bed3f22d4b4f8"
+      },
+      {
+        "path": "codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs",
+        "sha256": "bb9c2d1182e868fee1f52c62064d0eb8ae195d25c5aeed26776d66636331e608",
+        "git_blob": "2cd991d03bfe1ef8141b7ec9f7957f4df984954d"
+      }
+    ],
+    "source_unchanged": true,
+    "log": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/capture-journal-core-tests-v3.log",
+    "log_sha256": "b0a740527e8f8845632c2e4c88d32ea5227157bfb92b9c4ac2a26b985bf27674",
+    "environment": {
+      "CARGO_TARGET_DIR": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/journal-core-target",
+      "CARGO_BUILD_JOBS": "1",
+      "CARGO_HOME": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/cargo-home",
+      "TMPDIR": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/tmp"
+    }
+  },
+  "finishing": [
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-infer-core",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "clippy::await-holding-invalid-type",
+        "-D",
+        "unused-imports"
+      ],
+      "cwd": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/capture-journal-repo/codex-rs",
+      "head": "4cce742832e0e2da362fbef33860e153c9285447",
+      "exit_code": 0,
+      "elapsed_seconds": 8.446409940719604,
+      "before": {
+        "codex-rs/hepta-infer-core/src/native_capture_journal.rs": "36dd6dbf41aead1f5642474d94224d4070ff074c6def76c699f6955d8cf299a2",
+        "codex-rs/hepta-infer-core/src/durable_control.rs": "5033bdf655dcb0b50cf07ae16d8846e83ebbc547fa275685c6a55aa8ebcf724f",
+        "codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs": "bb9c2d1182e868fee1f52c62064d0eb8ae195d25c5aeed26776d66636331e608"
+      },
+      "after": {
+        "codex-rs/hepta-infer-core/src/native_capture_journal.rs": "36dd6dbf41aead1f5642474d94224d4070ff074c6def76c699f6955d8cf299a2",
+        "codex-rs/hepta-infer-core/src/durable_control.rs": "5033bdf655dcb0b50cf07ae16d8846e83ebbc547fa275685c6a55aa8ebcf724f",
+        "codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs": "bb9c2d1182e868fee1f52c62064d0eb8ae195d25c5aeed26776d66636331e608"
+      },
+      "restored_unrelated": [],
+      "log_sha256": "d7d872d254572809abe6e2bfbb220cd7cd1d95f6443dde47688eee9d8a21e0bf",
+      "strict_await_gate": true
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt",
+        "--base",
+        "9630cd04a0f09f61047f71d4c902ad4bd898bbd8"
+      ],
+      "cwd": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/capture-journal-repo/codex-rs",
+      "head": "4cce742832e0e2da362fbef33860e153c9285447",
+      "exit_code": 0,
+      "elapsed_seconds": 0.13918209075927734,
+      "before": {
+        "codex-rs/hepta-infer-core/src/native_capture_journal.rs": "36dd6dbf41aead1f5642474d94224d4070ff074c6def76c699f6955d8cf299a2",
+        "codex-rs/hepta-infer-core/src/durable_control.rs": "5033bdf655dcb0b50cf07ae16d8846e83ebbc547fa275685c6a55aa8ebcf724f",
+        "codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs": "bb9c2d1182e868fee1f52c62064d0eb8ae195d25c5aeed26776d66636331e608"
+      },
+      "after": {
+        "codex-rs/hepta-infer-core/src/native_capture_journal.rs": "ff1b964d6399d6fcfc724e06fd338af6063ba66044a71c5f71a5c81f5491e05c",
+        "codex-rs/hepta-infer-core/src/durable_control.rs": "5033bdf655dcb0b50cf07ae16d8846e83ebbc547fa275685c6a55aa8ebcf724f",
+        "codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs": "8ae00c45716bea637cb577046e90cf4b6e8ce6c6a1fc7768bd802757292c43b6"
+      },
+      "restored_unrelated": [],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "strict_await_gate": true
+    }
+  ],
+  "source_lines": {
+    "production": 403,
+    "tests": 386,
+    "total_added": 789
+  },
+  "archive": {
+    "path": "journal-core-evidence.tar.gz",
+    "sha256": "e9dc43658ddb13a55fbdbf28bb72e68a2cabe108b1593fa4a8f7b92f5c00ffb4",
+    "git_blob": "627f6e0a4a69e71502c7d6e8f52f4db31db4fef5",
+    "bytes": 92445
+  },
+  "claims": {
+    "storage_layer": true,
+    "actual_workspace": true,
+    "facade": false,
+    "real_user": false,
+    "observer_transport_connected": false,
+    "trainer_handoff": false,
+    "final_use": false
+  },
+  "deferred_parallel_change": "#7511 durable_control explicit Unix unlock/try_lock error propagation not in this tested source epoch"
+}

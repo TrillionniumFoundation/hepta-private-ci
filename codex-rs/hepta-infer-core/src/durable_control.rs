@@ -16,6 +16,9 @@ use std::path::PathBuf;
 #[path = "native_control.rs"]
 pub mod native;
 
+#[path = "native_capture_journal.rs"]
+pub mod capture;
+
 const MAX_RECORDS: usize = 16_384;
 const MAX_JOURNAL_BYTES: u64 = 64 * 1024 * 1024;
 const MAX_JOURNAL_LINE_BYTES: usize = 8 * 1024 * 1024;
@@ -173,6 +176,7 @@ pub struct DurableInferenceControl {
     file: File,
     records: BTreeMap<String, RequestRecord>,
     native: native::NativeJournal,
+    capture: capture::NativeCaptureJournal,
     capacity: usize,
     journal_bytes: u64,
     poisoned: bool,
@@ -199,6 +203,7 @@ impl DurableInferenceControl {
         file.try_lock().map_err(|_| Error::WriterUnavailable)?;
         let mut records = BTreeMap::new();
         let mut native = native::NativeJournal::default();
+        let mut capture = capture::NativeCaptureJournal::default();
         let mut reader = BufReader::new(file.try_clone()?);
         let mut journal_bytes = 0_u64;
         let mut line = Vec::new();
@@ -228,10 +233,13 @@ impl DurableInferenceControl {
             }
             if let Some(json) = line.strip_prefix(native::JOURNAL_PREFIX) {
                 native.replay(json)?;
+            } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {
+                capture.replay(json, &native.records)?;
             } else {
                 apply_event(&mut records, &decode_event(line)?, /*replay*/ true)?;
             }
             if records.len() + native.records.len() > capacity
+                || capture.records.len() > capacity
                 || records.keys().any(|id| native.records.contains_key(id))
             {
                 return Err(Error::CapacityExceeded);
@@ -250,6 +258,7 @@ impl DurableInferenceControl {
             file,
             records,
             native,
+            capture,
             capacity,
             journal_bytes,
             poisoned: false,
