@@ -1,0 +1,104 @@
+{
+  "allocation_create_observed_utc": "2026-11-30T11:03:29.035584+00:00",
+  "automatic_retry": false,
+  "credential_inspection_or_changes": false,
+  "current_cloud_hold_end_or_lease_expiry_unobserved": true,
+  "earlier_ack_unknown_not_reinterpreted_as_never_admitted": true,
+  "earlier_ack_unknown_preserved": true,
+  "elapsed_is_not_a_provider_billing_or_lifetime_certificate": true,
+  "elapsed_since_create_at_release_attempt_seconds": 7659.266416,
+  "entropy_redraws": 0,
+  "foreign_resources_touched": false,
+  "never_dispatched_science": true,
+  "new_scientific_runs": 0,
+  "new_worlds": 0,
+  "observations": [
+    {
+      "command_exit_code": 0,
+      "command_receipt": {
+        "bytes": 815,
+        "sha256": "6cc0f09ecb0c39bac29664d79f7d057ac06e51d79a4823c25d6bff4c066870ee"
+      },
+      "command_wall_seconds": 1.172639030002756,
+      "dispatched_at": null,
+      "owner_cpu_prefix_seconds": 0.021642,
+      "stage": "status_cleanup_current",
+      "status": "queued",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 733,
+        "sha256": "f4f939792362ab2850c6c8b9d6122f47ec8fcc0e495a7c17871c05cadf473f0b"
+      },
+      "submit_attempts": 0,
+      "unmeasured_tail": "receipt write, interpreter exit and external transport latency not measured as CPU",
+      "utc_approx_from_original_pty_start": "2026-11-30T13:08:42Z",
+      "waited_child_cpu_seconds": 0.983766
+    },
+    {
+      "cloud_execution_stopped": false,
+      "command_exit_code": 0,
+      "command_receipt": {
+        "bytes": 822,
+        "sha256": "fd6edbb9c38e26b74dfc03b9091ded89cdebfd3751e1395e07e1da7aa9d8345f"
+      },
+      "command_wall_seconds": 1.1726132710027741,
+      "dispatched_at": null,
+      "local_only_cancel": true,
+      "owner_cpu_prefix_seconds": 0.018101,
+      "stage": "cancel_unstarted",
+      "status": "cancelled",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 749,
+        "sha256": "28811e5d907513409561bb7f5c4bc066afa0053a4b3cd3b14ea85004f61fce60"
+      },
+      "submit_attempts": 0,
+      "unmeasured_tail": "receipt write, interpreter exit and external transport latency not measured as CPU",
+      "utc_approx_from_original_pty_start": "2026-11-30T13:09:29Z",
+      "waited_child_cpu_seconds": 0.9851289999999999,
+      "worker_pid": null
+    },
+    {
+      "command_exit_code": 3,
+      "command_receipt": {
+        "bytes": 755,
+        "sha256": "fa265bc52ac8f25b7f7cd574b0ab6b21f2e78b483e2230a5c581d3b918ab998d"
+      },
+      "command_wall_seconds": 1.073917164991144,
+      "error_code": "AUTH_KEYRING_LOCKED",
+      "owner_cpu_prefix_seconds": 0.023941,
+      "release_confirmed": false,
+      "stage": "release_cancelled_unstarted",
+      "status": "authorization_required",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 71,
+        "sha256": "2be71b6f8357c22f3ca036bc807b697da99ab362bf4eb76342eaf11860c41aa9"
+      },
+      "unmeasured_tail": "receipt write, interpreter exit and external transport latency not measured as CPU",
+      "utc_approx_from_original_pty_start": "2026-11-30T13:11:08Z",
+      "waited_child_cpu_seconds": 0.899504
+    }
+  ],
+  "original_cancel_reconciled_same_complete_payload": true,
+  "original_cancel_request": {
+    "bytes": 3973,
+    "sha256": "dd2b5e90d19e9d08c2e0715122fda85f50048b41c43d84f243761c7542fb3492"
+  },
+  "original_job_terminal_cancelled": true,
+  "original_scientific_state": "NOT_RUN",
+  "resource_release_blocker": "AUTH_KEYRING_LOCKED",
+  "resource_release_confirmed": false,
+  "same_key_reconciliation_returned_reused": false,
+  "schema": "hepta-direct-original-cancel-release-observation-v1",
+  "scope": "Same original owned job cancellation succeeded. Provider release returned an explicit authorization-required error. This does not establish successful resource release or scientific completion."
+}
