@@ -1,0 +1,4206 @@
+{
+  "data": "Allen public human NWB Long Square, 0.5 seconds after detected onset",
+  "participants": 15,
+  "sweeps": 82,
+  "events": 481,
+  "censored_first": 22,
+  "folds": {
+    "571458187": 0,
+    "611526465": 1,
+    "595954915": 2,
+    "567704703": 0,
+    "569008241": 1,
+    "561414332": 2,
+    "488771222": 0,
+    "487502058": 1,
+    "536912860": 2,
+    "587641390": 0,
+    "596832620": 1,
+    "500830126": 2,
+    "539522943": 0,
+    "545510854": 1,
+    "569800644": 2
+  },
+  "protocol_sha256": "34654369961974e3d77dc8bfa4c28af3b5859dcf65173a06db2c934b67c6689a",
+  "panel_sha256": "cd9a749122b592fb0f88e3c4e10cea681af4d72124e5f398fc9f7c91477f8e42",
+  "likelihood": "Joint mass of ordered sample cells and no further event by horizon",
+  "summary": {
+    "homogeneous_renewal": {
+      "donor_mean_nll": 55.46552444991924,
+      "per_donor_nll": {
+        "487502058": 35.87315709560181,
+        "488771222": 69.18298998159678,
+        "500830126": 51.345253217738005,
+        "536912860": 18.80246695429652,
+        "539522943": 16.15382129066624,
+        "545510854": 56.304610365831316,
+        "561414332": 105.4186717556877,
+        "567704703": 29.25501812101679,
+        "569008241": 58.62602107838021,
+        "569800644": 40.49384625537255,
+        "571458187": 44.7504198116226,
+        "587641390": 28.1700985348705,
+        "595954915": 89.13184309309042,
+        "596832620": 54.251745333077515,
+        "611526465": 134.22290385993958
+      },
+      "first_event_PIT_KS_D": 0.2558448205461301
+    },
+    "current_renewal": {
+      "donor_mean_nll": 55.79544989358349,
+      "per_donor_nll": {
+        "487502058": 35.466670346183484,
+        "488771222": 68.30085899861103,
+        "500830126": 51.00303959191982,
+        "536912860": 18.9128737501777,
+        "539522943": 21.895384083407652,
+        "545510854": 55.77275030547285,
+        "561414332": 105.25139281196859,
+        "567704703": 28.392719444928275,
+        "569008241": 58.69839442814447,
+        "569800644": 40.19709043679361,
+        "571458187": 45.376645566647646,
+        "587641390": 29.31380385937396,
+        "595954915": 89.05647103105225,
+        "596832620": 53.904353335553814,
+        "611526465": 135.38930041351728
+      },
+      "first_event_PIT_KS_D": 0.24670616258553124
+    },
+    "HX_initial_wall": {
+      "donor_mean_nll": 55.81232986643054,
+      "per_donor_nll": {
+        "487502058": 35.489454810040975,
+        "488771222": 68.29083601253987,
+        "500830126": 51.01478005609228,
+        "536912860": 18.965059723615763,
+        "539522943": 22.023965713099823,
+        "545510854": 55.76468054852776,
+        "561414332": 105.24482392101129,
+        "567704703": 28.401649416181275,
+        "569008241": 58.69343219142943,
+        "569800644": 40.210186301310756,
+        "571458187": 45.43162234623963,
+        "587641390": 29.357071735224547,
+        "595954915": 88.9307361805726,
+        "596832620": 53.92776777372268,
+        "611526465": 135.4388812668494
+      },
+      "first_event_PIT_KS_D": 0.2596464619556599
+    },
+    "weibull_current": {
+      "donor_mean_nll": 57.44177102664298,
+      "per_donor_nll": {
+        "487502058": 36.080415047564856,
+        "488771222": 69.18882560336482,
+        "500830126": 51.76839470441047,
+        "536912860": 19.413638054621092,
+        "539522943": 22.136345195882626,
+        "545510854": 58.071754232975685,
+        "561414332": 110.24358618774606,
+        "567704703": 29.213797659268916,
+        "569008241": 60.380526053638725,
+        "569800644": 40.629104556908885,
+        "571458187": 46.14087117636263,
+        "587641390": 30.506720193723737,
+        "595954915": 91.88267712280533,
+        "596832620": 54.41743884747754,
+        "611526465": 141.55247076289328
+      },
+      "first_event_PIT_KS_D": 0.26409266122352903
+    }
+  },
+  "fits": [
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "parameters": [
+        -12.865616267072477,
+        1.687203264181133
+      ],
+      "train_mean_nll": 64.26421602865412,
+      "scipy_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "success": true,
+      "mesh_3_to_7": 1.4210854715202004e-14
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "parameters": [
+        -3.2509174128979788,
+        -8.925058934498091,
+        1.659792156959609
+      ],
+      "train_mean_nll": 63.94600965396792,
+      "scipy_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "success": true,
+      "mesh_3_to_7": 2.842170943040401e-14
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "parameters": [
+        -3.289883809378977,
+        -8.839219124525371,
+        1.6547209085495147
+      ],
+      "train_mean_nll": 63.942574804250626,
+      "scipy_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "success": true,
+      "mesh_3_to_7": 1.4210854715202004e-14
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "parameters": [
+        2.2843352207233,
+        0.40303478043155505,
+        -0.14501921747058125
+      ],
+      "train_mean_nll": 66.03510398582586,
+      "scipy_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "success": true,
+      "mesh_3_to_7": 2.842170943040401e-14
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "parameters": [
+        -8.77559525956383,
+        1.6136118813470293
+      ],
+      "train_mean_nll": 49.06420590227907,
+      "scipy_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "success": true,
+      "mesh_3_to_7": 5.684341886080802e-14
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "parameters": [
+        -3.084831326304766,
+        -3.822234542642372,
+        1.598058269118216
+      ],
+      "train_mean_nll": 48.928715272358616,
+      "scipy_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "success": true,
+      "mesh_3_to_7": 1.4210854715202004e-13
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "parameters": [
+        -3.1246890096041704,
+        -3.743945562857385,
+        1.5914717588988294
+      ],
+      "train_mean_nll": 48.93835996593768,
+      "scipy_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "success": true,
+      "mesh_3_to_7": 5.684341886080802e-14
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "parameters": [
+        2.0867351068750803,
+        0.22936607177900398,
+        -0.17202404494765045
+      ],
+      "train_mean_nll": 50.292116496892376,
+      "scipy_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "success": true,
+      "mesh_3_to_7": 1.1368683772161603e-13
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "parameters": [
+        -9.3271264458859,
+        1.662825033358256
+      ],
+      "train_mean_nll": 52.419087846069125,
+      "scipy_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "success": true,
+      "mesh_3_to_7": 2.842170943040401e-14
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "parameters": [
+        -4.813022239708314,
+        -3.3127308816534824,
+        1.653373902458965
+      ],
+      "train_mean_nll": 52.32234360237106,
+      "scipy_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "success": true,
+      "mesh_3_to_7": 8.526512829121202e-14
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "parameters": [
+        -4.833754892002259,
+        -3.237834700399251,
+        1.6497065022376556
+      ],
+      "train_mean_nll": 52.34318985738137,
+      "scipy_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "success": true,
+      "mesh_3_to_7": 5.684341886080802e-14
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "parameters": [
+        2.286169734988549,
+        0.17268485128968225,
+        -0.19724398284221245
+      ],
+      "train_mean_nll": 53.864116050460005,
+      "scipy_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "success": true,
+      "mesh_3_to_7": 1.1368683772161603e-13
+    }
+  ],
+  "observations": [
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 488771222,
+      "sweep": 27,
+      "events": 3,
+      "logmass": -32.184524196557,
+      "first_pit_bounds": [
+        0.7218752542451036,
+        0.7219436044557312
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 488771222,
+      "sweep": 28,
+      "events": 6,
+      "logmass": -57.35865895704485,
+      "first_pit_bounds": [
+        0.5316739076946646,
+        0.5318345033736699
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 488771222,
+      "sweep": 31,
+      "events": 14,
+      "logmass": -119.67106488647786,
+      "first_pit_bounds": [
+        0.29442914226950345,
+        0.294748785598855
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 488771222,
+      "sweep": 33,
+      "events": 18,
+      "logmass": -149.99052833388438,
+      "first_pit_bounds": [
+        0.16227521021218072,
+        0.16267346110845873
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 488771222,
+      "sweep": 36,
+      "events": 3,
+      "logmass": -32.609466917954194,
+      "first_pit_bounds": [
+        0.6994879897642673,
+        0.699565250673322
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 488771222,
+      "sweep": 38,
+      "events": 2,
+      "logmass": -23.283696597662296,
+      "first_pit_bounds": [
+        0.6958994478897969,
+        0.6959781853217755
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 539522943,
+      "sweep": 56,
+      "events": 0,
+      "logmass": -4.193640901905445,
+      "first_pit_bounds": [
+        0.9849087609952961,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 539522943,
+      "sweep": 61,
+      "events": 0,
+      "logmass": -4.193640901905445,
+      "first_pit_bounds": [
+        0.9849087609952961,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 539522943,
+      "sweep": 69,
+      "events": 0,
+      "logmass": -4.193640901905445,
+      "first_pit_bounds": [
+        0.9849087609952961,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 539522943,
+      "sweep": 73,
+      "events": 3,
+      "logmass": -31.064868627231206,
+      "first_pit_bounds": [
+        0.77729560197675,
+        0.7773441038993041
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 539522943,
+      "sweep": 78,
+      "events": 5,
+      "logmass": -49.08349550914447,
+      "first_pit_bounds": [
+        0.6240318115899237,
+        0.6241429394888003
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 539522943,
+      "sweep": 82,
+      "events": 0,
+      "logmass": -4.193640901905445,
+      "first_pit_bounds": [
+        0.9849087609952961,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 567704703,
+      "sweep": 53,
+      "events": 0,
+      "logmass": -4.193640901905445,
+      "first_pit_bounds": [
+        0.9849087609952961,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 567704703,
+      "sweep": 60,
+      "events": 10,
+      "logmass": -89.00776915376545,
+      "first_pit_bounds": [
+        0.3695333785887992,
+        0.3697996337001648
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 567704703,
+      "sweep": 64,
+      "events": 1,
+      "logmass": -14.331866136673607,
+      "first_pit_bounds": [
+        0.9151776424984106,
+        0.9151900866312449
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 567704703,
+      "sweep": 67,
+      "events": 0,
+      "logmass": -4.193640901905445,
+      "first_pit_bounds": [
+        0.9849087609952961,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 567704703,
+      "sweep": 72,
+      "events": 1,
+      "logmass": -14.144963811358606,
+      "first_pit_bounds": [
+        0.8817956442765688,
+        0.8818150984070563
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 567704703,
+      "sweep": 73,
+      "events": 5,
+      "logmass": -49.65822782049218,
+      "first_pit_bounds": [
+        0.5958205462145951,
+        0.5959458579553866
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 571458187,
+      "sweep": 32,
+      "events": 0,
+      "logmass": -4.193640901905445,
+      "first_pit_bounds": [
+        0.9849087609952961,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 571458187,
+      "sweep": 37,
+      "events": 7,
+      "logmass": -65.5341082426412,
+      "first_pit_bounds": [
+        0.6081577520443476,
+        0.6082767594623788
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 571458187,
+      "sweep": 41,
+      "events": 14,
+      "logmass": -119.10295909040087,
+      "first_pit_bounds": [
+        0.36497814666863543,
+        0.36524761957392554
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 571458187,
+      "sweep": 44,
+      "events": 1,
+      "logmass": -14.475634855270958,
+      "first_pit_bounds": [
+        0.9457061382517796,
+        0.9457131485639614
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 571458187,
+      "sweep": 47,
+      "events": 3,
+      "logmass": -32.55994209900223,
+      "first_pit_bounds": [
+        0.7744548427317184,
+        0.7745042861644093
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 571458187,
+      "sweep": 50,
+      "events": 3,
+      "logmass": -32.6362336805149,
+      "first_pit_bounds": [
+        0.7930848670249758,
+        0.7931282839841333
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 587641390,
+      "sweep": 46,
+      "events": 0,
+      "logmass": -4.193640901905445,
+      "first_pit_bounds": [
+        0.9849087609952961,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 587641390,
+      "sweep": 51,
+      "events": 0,
+      "logmass": -4.193640901905445,
+      "first_pit_bounds": [
+        0.9849087609952961,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 587641390,
+      "sweep": 61,
+      "events": 13,
+      "logmass": -111.39132943637097,
+      "first_pit_bounds": [
+        0.25614355896862306,
+        0.25648965952789016
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 587641390,
+      "sweep": 63,
+      "events": 0,
+      "logmass": -4.193640901905445,
+      "first_pit_bounds": [
+        0.9849087609952961,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 587641390,
+      "sweep": 69,
+      "events": 1,
+      "logmass": -13.828430534284584,
+      "first_pit_bounds": [
+        0.8220665156796371,
+        0.8221012480823578
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "homogeneous_renewal",
+      "donor": 587641390,
+      "sweep": 71,
+      "events": 3,
+      "logmass": -31.21990853285111,
+      "first_pit_bounds": [
+        0.5460671693528724,
+        0.5462194877949704
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 488771222,
+      "sweep": 27,
+      "events": 3,
+      "logmass": -31.81853924132991,
+      "first_pit_bounds": [
+        0.6628348071198149,
+        0.662903930465281
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 488771222,
+      "sweep": 28,
+      "events": 6,
+      "logmass": -57.17599037915476,
+      "first_pit_bounds": [
+        0.5009253555008947,
+        0.5010849256494764
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 488771222,
+      "sweep": 31,
+      "events": 14,
+      "logmass": -118.58583015387734,
+      "first_pit_bounds": [
+        0.3156217147269984,
+        0.3159739502650334
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 488771222,
+      "sweep": 33,
+      "events": 18,
+      "logmass": -147.3412650827956,
+      "first_pit_bounds": [
+        0.18984695212269473,
+        0.1903259657348511
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 488771222,
+      "sweep": 36,
+      "events": 3,
+      "logmass": -32.160423624230695,
+      "first_pit_bounds": [
+        0.6402919430530518,
+        0.6403694182599414
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 488771222,
+      "sweep": 38,
+      "events": 2,
+      "logmass": -22.72310551027789,
+      "first_pit_bounds": [
+        0.6366958098874756,
+        0.6367746645326307
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 539522943,
+      "sweep": 56,
+      "events": 0,
+      "logmass": -2.540596615515166,
+      "first_pit_bounds": [
+        0.921180639093606,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 539522943,
+      "sweep": 61,
+      "events": 0,
+      "logmass": -4.8732072376427364,
+      "first_pit_bounds": [
+        0.9923512055947105,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 539522943,
+      "sweep": 69,
+      "events": 0,
+      "logmass": -11.086911485171946,
+      "first_pit_bounds": [
+        0.9999846885781996,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 539522943,
+      "sweep": 73,
+      "events": 3,
+      "logmass": -39.01079020189381,
+      "first_pit_bounds": [
+        0.9777561521520928,
+        0.9777716621849285
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 539522943,
+      "sweep": 78,
+      "events": 5,
+      "logmass": -60.15417730563195,
+      "first_pit_bounds": [
+        0.9480213384344206,
+        0.9480778624896743
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 539522943,
+      "sweep": 82,
+      "events": 0,
+      "logmass": -13.706621654590318,
+      "first_pit_bounds": [
+        0.9999988849615336,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 567704703,
+      "sweep": 53,
+      "events": 0,
+      "logmass": -2.540596615515166,
+      "first_pit_bounds": [
+        0.921180639093606,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 567704703,
+      "sweep": 60,
+      "events": 10,
+      "logmass": -88.32059189033068,
+      "first_pit_bounds": [
+        0.41788492435612273,
+        0.4181884046987607
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 567704703,
+      "sweep": 64,
+      "events": 1,
+      "logmass": -13.437461075193411,
+      "first_pit_bounds": [
+        0.8564602008576961,
+        0.8564754483439607
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 567704703,
+      "sweep": 67,
+      "events": 0,
+      "logmass": -3.126536414923298,
+      "first_pit_bounds": [
+        0.9561305199055222,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 567704703,
+      "sweep": 72,
+      "events": 1,
+      "logmass": -13.406924229836795,
+      "first_pit_bounds": [
+        0.832065302084515,
+        0.8320872855892575
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 567704703,
+      "sweep": 73,
+      "events": 5,
+      "logmass": -49.524206443770304,
+      "first_pit_bounds": [
+        0.5916644195348015,
+        0.5917932354391675
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 571458187,
+      "sweep": 32,
+      "events": 0,
+      "logmass": -3.126536414923298,
+      "first_pit_bounds": [
+        0.9561305199055222,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 571458187,
+      "sweep": 37,
+      "events": 7,
+      "logmass": -66.77684509102954,
+      "first_pit_bounds": [
+        0.7862808210966404,
+        0.7864011420558571
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 571458187,
+      "sweep": 41,
+      "events": 14,
+      "logmass": -118.02692435618168,
+      "first_pit_bounds": [
+        0.6593884838138032,
+        0.6597648402638923
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 571458187,
+      "sweep": 44,
+      "events": 1,
+      "logmass": -15.774272440899669,
+      "first_pit_bounds": [
+        0.97830565653884,
+        0.9783098068039281
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 571458187,
+      "sweep": 47,
+      "events": 3,
+      "logmass": -34.33372483986158,
+      "first_pit_bounds": [
+        0.8803398579221853,
+        0.8803820299231312
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 571458187,
+      "sweep": 50,
+      "events": 3,
+      "logmass": -34.22157025699012,
+      "first_pit_bounds": [
+        0.8959152704527104,
+        0.8959508085227258
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 587641390,
+      "sweep": 46,
+      "events": 0,
+      "logmass": -2.540596615515166,
+      "first_pit_bounds": [
+        0.921180639093606,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 587641390,
+      "sweep": 51,
+      "events": 0,
+      "logmass": -4.8732072376427364,
+      "first_pit_bounds": [
+        0.9923512055947105,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 587641390,
+      "sweep": 61,
+      "events": 13,
+      "logmass": -109.8747998089633,
+      "first_pit_bounds": [
+        0.4150072676459896,
+        0.41553192486785084
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 587641390,
+      "sweep": 63,
+      "events": 0,
+      "logmass": -7.195425202093043,
+      "first_pit_bounds": [
+        0.999249990887939,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 587641390,
+      "sweep": 69,
+      "events": 1,
+      "logmass": -16.785072495783805,
+      "first_pit_bounds": [
+        0.9263944392857303,
+        0.9264194806532167
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "current_renewal",
+      "donor": 587641390,
+      "sweep": 71,
+      "events": 3,
+      "logmass": -34.61372179624569,
+      "first_pit_bounds": [
+        0.7095550282163788,
+        0.709723627967607
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 488771222,
+      "sweep": 27,
+      "events": 3,
+      "logmass": -31.8250533539603,
+      "first_pit_bounds": [
+        0.6705781803119346,
+        0.6706461324904734
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 488771222,
+      "sweep": 28,
+      "events": 6,
+      "logmass": -57.16458597043916,
+      "first_pit_bounds": [
+        0.514451691091842,
+        0.5146089934266753
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 488771222,
+      "sweep": 31,
+      "events": 14,
+      "logmass": -118.56518104261032,
+      "first_pit_bounds": [
+        0.3428740670108237,
+        0.3432278320675961
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 488771222,
+      "sweep": 33,
+      "events": 18,
+      "logmass": -147.29711466657656,
+      "first_pit_bounds": [
+        0.222503740799882,
+        0.22300887191663651
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 488771222,
+      "sweep": 36,
+      "events": 3,
+      "logmass": -32.16218909473773,
+      "first_pit_bounds": [
+        0.6484080781495904,
+        0.6484843040428953
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 488771222,
+      "sweep": 38,
+      "events": 2,
+      "logmass": -22.73089194691516,
+      "first_pit_bounds": [
+        0.6448696886071857,
+        0.6449472822320952
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 539522943,
+      "sweep": 56,
+      "events": 0,
+      "logmass": -2.5558513970543286,
+      "first_pit_bounds": [
+        0.9223738867195598,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 539522943,
+      "sweep": 61,
+      "events": 0,
+      "logmass": -4.933945150431122,
+      "first_pit_bounds": [
+        0.9928019501976274,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 539522943,
+      "sweep": 69,
+      "events": 0,
+      "logmass": -11.240035510514888,
+      "first_pit_bounds": [
+        0.9999868624433609,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 539522943,
+      "sweep": 73,
+      "events": 3,
+      "logmass": -39.17983528076495,
+      "first_pit_bounds": [
+        0.9823666306389953,
+        0.9823789819734574
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 539522943,
+      "sweep": 78,
+      "events": 5,
+      "logmass": -60.341686464924415,
+      "first_pit_bounds": [
+        0.9621583653087539,
+        0.9622001494969884
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 539522943,
+      "sweep": 82,
+      "events": 0,
+      "logmass": -13.892440474909217,
+      "first_pit_bounds": [
+        0.9999990740452549,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 567704703,
+      "sweep": 53,
+      "events": 0,
+      "logmass": -2.5558513970543286,
+      "first_pit_bounds": [
+        0.9223738867195598,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 567704703,
+      "sweep": 60,
+      "events": 10,
+      "logmass": -88.29370013206409,
+      "first_pit_bounds": [
+        0.4488401215879302,
+        0.4491383718932977
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 567704703,
+      "sweep": 64,
+      "events": 1,
+      "logmass": -13.455149228011898,
+      "first_pit_bounds": [
+        0.8597373756639006,
+        0.8597523329923734
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 567704703,
+      "sweep": 67,
+      "events": 0,
+      "logmass": -3.154234707466464,
+      "first_pit_bounds": [
+        0.9573289556681667,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 567704703,
+      "sweep": 72,
+      "events": 1,
+      "logmass": -13.427915750650927,
+      "first_pit_bounds": [
+        0.836469933173884,
+        0.836491424613222
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 567704703,
+      "sweep": 73,
+      "events": 5,
+      "logmass": -49.52304528183995,
+      "first_pit_bounds": [
+        0.6068769102497117,
+        0.6070024428064515
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 571458187,
+      "sweep": 32,
+      "events": 0,
+      "logmass": -3.154234707466464,
+      "first_pit_bounds": [
+        0.9573289556681667,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 571458187,
+      "sweep": 37,
+      "events": 7,
+      "logmass": -66.83126317827542,
+      "first_pit_bounds": [
+        0.8117205745435588,
+        0.81182840165428
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 571458187,
+      "sweep": 41,
+      "events": 14,
+      "logmass": -118.08613926715317,
+      "first_pit_bounds": [
+        0.7259895870830304,
+        0.7263104427535129
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 571458187,
+      "sweep": 44,
+      "events": 1,
+      "logmass": -15.839912768855433,
+      "first_pit_bounds": [
+        0.9798922321630328,
+        0.9798960822849921
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 571458187,
+      "sweep": 47,
+      "events": 3,
+      "logmass": -34.393536415946,
+      "first_pit_bounds": [
+        0.8912358612209486,
+        0.8912744320201439
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 571458187,
+      "sweep": 50,
+      "events": 3,
+      "logmass": -34.284647739741274,
+      "first_pit_bounds": [
+        0.9054696317888291,
+        0.905502082115616
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 587641390,
+      "sweep": 46,
+      "events": 0,
+      "logmass": -2.5558513970543286,
+      "first_pit_bounds": [
+        0.9223738867195598,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 587641390,
+      "sweep": 51,
+      "events": 0,
+      "logmass": -4.933945150431122,
+      "first_pit_bounds": [
+        0.9928019501976274,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 587641390,
+      "sweep": 61,
+      "events": 13,
+      "logmass": -109.82804992217797,
+      "first_pit_bounds": [
+        0.483694386113514,
+        0.48419932044611547
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 587641390,
+      "sweep": 63,
+      "events": 0,
+      "logmass": -7.294026627644076,
+      "first_pit_bounds": [
+        0.9993204139041187,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 587641390,
+      "sweep": 69,
+      "events": 1,
+      "logmass": -16.866367224113066,
+      "first_pit_bounds": [
+        0.9336795198543845,
+        0.9337021752603792
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "HX_initial_wall",
+      "donor": 587641390,
+      "sweep": 71,
+      "events": 3,
+      "logmass": -34.66419008992672,
+      "first_pit_bounds": [
+        0.7409821192538643,
+        0.7411359227046074
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 488771222,
+      "sweep": 27,
+      "events": 3,
+      "logmass": -31.287987502902286,
+      "first_pit_bounds": [
+        0.6351840611954792,
+        0.6352661154606422
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 488771222,
+      "sweep": 28,
+      "events": 6,
+      "logmass": -56.733832247537435,
+      "first_pit_bounds": [
+        0.46568963103994887,
+        0.4658299254821801
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 488771222,
+      "sweep": 31,
+      "events": 14,
+      "logmass": -121.2771382380214,
+      "first_pit_bounds": [
+        0.3441312042578519,
+        0.34436449384950607
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 488771222,
+      "sweep": 33,
+      "events": 18,
+      "logmass": -151.76156333395647,
+      "first_pit_bounds": [
+        0.2817926867912044,
+        0.28210438863403914
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 488771222,
+      "sweep": 36,
+      "events": 3,
+      "logmass": -31.398650004053234,
+      "first_pit_bounds": [
+        0.6088620466472556,
+        0.6089510094398265
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 488771222,
+      "sweep": 38,
+      "events": 2,
+      "logmass": -22.673782293718098,
+      "first_pit_bounds": [
+        0.6047441117503697,
+        0.6048341686602264
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 539522943,
+      "sweep": 56,
+      "events": 0,
+      "logmass": -4.397230381393229,
+      "first_pit_bounds": [
+        0.9876886094159608,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 539522943,
+      "sweep": 61,
+      "events": 0,
+      "logmass": -6.231407602521913,
+      "first_pit_bounds": [
+        0.9980333183586503,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 539522943,
+      "sweep": 69,
+      "events": 0,
+      "logmass": -10.885221425442646,
+      "first_pit_bounds": [
+        0.9999812669539534,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 539522943,
+      "sweep": 73,
+      "events": 3,
+      "logmass": -38.32311859382681,
+      "first_pit_bounds": [
+        0.9690724152163995,
+        0.9690916247407064
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 539522943,
+      "sweep": 78,
+      "events": 5,
+      "logmass": -60.02301052293519,
+      "first_pit_bounds": [
+        0.9515078276155865,
+        0.9515538737136844
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 539522943,
+      "sweep": 82,
+      "events": 0,
+      "logmass": -12.958082649175974,
+      "first_pit_bounds": [
+        0.9999976429097609,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 567704703,
+      "sweep": 53,
+      "events": 0,
+      "logmass": -4.397230381393229,
+      "first_pit_bounds": [
+        0.9876886094159608,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 567704703,
+      "sweep": 60,
+      "events": 10,
+      "logmass": -89.43716210500094,
+      "first_pit_bounds": [
+        0.42234213987714003,
+        0.42255589779003816
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 567704703,
+      "sweep": 64,
+      "events": 1,
+      "logmass": -13.909791136136235,
+      "first_pit_bounds": [
+        0.8975817652718376,
+        0.8976012483121
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 567704703,
+      "sweep": 67,
+      "events": 0,
+      "logmass": -4.882039640031351,
+      "first_pit_bounds": [
+        0.9924184653548015,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 567704703,
+      "sweep": 72,
+      "events": 1,
+      "logmass": -14.004031603812637,
+      "first_pit_bounds": [
+        0.8550780044132622,
+        0.8551074564578485
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 567704703,
+      "sweep": 73,
+      "events": 5,
+      "logmass": -48.652531089239105,
+      "first_pit_bounds": [
+        0.5495791265343579,
+        0.5497025903569094
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 571458187,
+      "sweep": 32,
+      "events": 0,
+      "logmass": -4.882039640031351,
+      "first_pit_bounds": [
+        0.9924184653548015,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 571458187,
+      "sweep": 37,
+      "events": 7,
+      "logmass": -66.608746424714,
+      "first_pit_bounds": [
+        0.75144168394063,
+        0.7515560015090275
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 571458187,
+      "sweep": 41,
+      "events": 14,
+      "logmass": -122.56799516837981,
+      "first_pit_bounds": [
+        0.7266148027075495,
+        0.726857024823049
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 571458187,
+      "sweep": 44,
+      "events": 1,
+      "logmass": -15.835624935833602,
+      "first_pit_bounds": [
+        0.9832440520653218,
+        0.9832484055869991
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 571458187,
+      "sweep": 47,
+      "events": 3,
+      "logmass": -33.491391645738716,
+      "first_pit_bounds": [
+        0.850704941058889,
+        0.8507562970645346
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 571458187,
+      "sweep": 50,
+      "events": 3,
+      "logmass": -33.459429243478304,
+      "first_pit_bounds": [
+        0.8698905700221489,
+        0.8699348414066623
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 587641390,
+      "sweep": 46,
+      "events": 0,
+      "logmass": -4.397230381393229,
+      "first_pit_bounds": [
+        0.9876886094159608,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 587641390,
+      "sweep": 51,
+      "events": 0,
+      "logmass": -6.231407602521913,
+      "first_pit_bounds": [
+        0.9980333183586503,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 587641390,
+      "sweep": 61,
+      "events": 13,
+      "logmass": -113.32510919573757,
+      "first_pit_bounds": [
+        0.5097170039602918,
+        0.510048865994692
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 587641390,
+      "sweep": 63,
+      "events": 0,
+      "logmass": -7.953733380145448,
+      "first_pit_bounds": [
+        0.9996486520026259,
+        1.0
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 587641390,
+      "sweep": 69,
+      "events": 1,
+      "logmass": -16.84272628507137,
+      "first_pit_bounds": [
+        0.9067244024229901,
+        0.9067566754381161
+      ]
+    },
+    {
+      "fold": 0,
+      "arm": "weibull_current",
+      "donor": 587641390,
+      "sweep": 71,
+      "events": 3,
+      "logmass": -34.290114317472884,
+      "first_pit_bounds": [
+        0.6792059419671426,
+        0.679352202389144
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 487502058,
+      "sweep": 43,
+      "events": 0,
+      "logmass": -3.207397356749528,
+      "first_pit_bounds": [
+        0.9595382160593257,
+        1.0
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 487502058,
+      "sweep": 47,
+      "events": 0,
+      "logmass": -3.207397356749528,
+      "first_pit_bounds": [
+        0.9595382160593257,
+        1.0
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 487502058,
+      "sweep": 50,
+      "events": 2,
+      "logmass": -25.85592614984487,
+      "first_pit_bounds": [
+        0.7848156386053547,
+        0.7848231579254117
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 487502058,
+      "sweep": 52,
+      "events": 5,
+      "logmass": -56.16265875875441,
+      "first_pit_bounds": [
+        0.5685902918691459,
+        0.5686150481831013
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 487502058,
+      "sweep": 56,
+      "events": 11,
+      "logmass": -112.05206423683447,
+      "first_pit_bounds": [
+        0.2817559395289573,
+        0.2818187902919571
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 487502058,
+      "sweep": 60,
+      "events": 1,
+      "logmass": -14.753498714678084,
+      "first_pit_bounds": [
+        0.8439878647615514,
+        0.8439924179209953
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 545510854,
+      "sweep": 32,
+      "events": 0,
+      "logmass": -3.207397356749528,
+      "first_pit_bounds": [
+        0.9595382160593257,
+        1.0
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 545510854,
+      "sweep": 34,
+      "events": 3,
+      "logmass": -31.503687705475627,
+      "first_pit_bounds": [
+        0.5880252525170994,
+        0.5881163297176893
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 545510854,
+      "sweep": 38,
+      "events": 15,
+      "logmass": -127.39856568170663,
+      "first_pit_bounds": [
+        0.19528051388597464,
+        0.19557991242382905
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 545510854,
+      "sweep": 39,
+      "events": 18,
+      "logmass": -150.32436538293476,
+      "first_pit_bounds": [
+        0.11380337619513975,
+        0.11412712712537151
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 545510854,
+      "sweep": 41,
+      "events": 0,
+      "logmass": -3.207397356749528,
+      "first_pit_bounds": [
+        0.9595382160593257,
+        1.0
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 545510854,
+      "sweep": 46,
+      "events": 2,
+      "logmass": -22.18624871137185,
+      "first_pit_bounds": [
+        0.6303491480960133,
+        0.6304241626528224
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 569008241,
+      "sweep": 30,
+      "events": 12,
+      "logmass": -104.24752611733652,
+      "first_pit_bounds": [
+        0.303817499633483,
+        0.3040556890044981
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 569008241,
+      "sweep": 37,
+      "events": 1,
+      "logmass": -13.004516039423907,
+      "first_pit_bounds": [
+        0.7680149310911955,
+        0.768048893351572
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 596832620,
+      "sweep": 35,
+      "events": 0,
+      "logmass": -3.207397356749528,
+      "first_pit_bounds": [
+        0.9595382160593257,
+        1.0
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 596832620,
+      "sweep": 37,
+      "events": 1,
+      "logmass": -13.495552183845483,
+      "first_pit_bounds": [
+        0.8715353408927593,
+        0.8715489709077343
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 596832620,
+      "sweep": 39,
+      "events": 6,
+      "logmass": -57.24938749596419,
+      "first_pit_bounds": [
+        0.6082247612787627,
+        0.608307965551562
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 596832620,
+      "sweep": 43,
+      "events": 14,
+      "logmass": -121.11219398059102,
+      "first_pit_bounds": [
+        0.34512400594346343,
+        0.3453376213744727
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 596832620,
+      "sweep": 52,
+      "events": 5,
+      "logmass": -48.83714014542794,
+      "first_pit_bounds": [
+        0.6008627121775922,
+        0.600948742032697
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 596832620,
+      "sweep": 56,
+      "events": 9,
+      "logmass": -81.60880083588695,
+      "first_pit_bounds": [
+        0.4621653445956255,
+        0.4623139228522659
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 611526465,
+      "sweep": 35,
+      "events": 1,
+      "logmass": -13.175671270441166,
+      "first_pit_bounds": [
+        0.8043197649477485,
+        0.8043456181876092
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 611526465,
+      "sweep": 37,
+      "events": 1,
+      "logmass": -13.197266697998039,
+      "first_pit_bounds": [
+        0.8088133166431646,
+        0.8088382411324604
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 611526465,
+      "sweep": 44,
+      "events": 32,
+      "logmass": -259.2197091431054,
+      "first_pit_bounds": [
+        0.003812774359028684,
+        0.003898374788684935
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "homogeneous_renewal",
+      "donor": 611526465,
+      "sweep": 46,
+      "events": 31,
+      "logmass": -251.29896832821376,
+      "first_pit_bounds": [
+        0.004252355840510442,
+        0.004343756678516197
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 487502058,
+      "sweep": 43,
+      "events": 0,
+      "logmass": -2.1956004549017587,
+      "first_pit_bounds": [
+        0.8887082842182663,
+        1.0
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 487502058,
+      "sweep": 47,
+      "events": 0,
+      "logmass": -2.8533601589607027,
+      "first_pit_bounds": [
+        0.9423497190532034,
+        1.0
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 487502058,
+      "sweep": 50,
+      "events": 2,
+      "logmass": -25.928250140720284,
+      "first_pit_bounds": [
+        0.7985479474150757,
+        0.7985555110161774
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 487502058,
+      "sweep": 52,
+      "events": 5,
+      "logmass": -56.10499504350484,
+      "first_pit_bounds": [
+        0.6044221817150682,
+        0.6044482392312288
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 487502058,
+      "sweep": 56,
+      "events": 11,
+      "logmass": -110.80706334287396,
+      "first_pit_bounds": [
+        0.3300445293228653,
+        0.3301181691724612
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 487502058,
+      "sweep": 60,
+      "events": 1,
+      "logmass": -14.910752936139371,
+      "first_pit_bounds": [
+        0.8576226007088801,
+        0.8576271054072383
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 545510854,
+      "sweep": 32,
+      "events": 0,
+      "logmass": -2.1956004292057054,
+      "first_pit_bounds": [
+        0.8887082813585084,
+        1.0
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 545510854,
+      "sweep": 34,
+      "events": 3,
+      "logmass": -31.236247360124977,
+      "first_pit_bounds": [
+        0.5294437149744559,
+        0.5295302152288677
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 545510854,
+      "sweep": 38,
+      "events": 15,
+      "logmass": -127.32688685744229,
+      "first_pit_bounds": [
+        0.1890009569869599,
+        0.18929821197605412
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 545510854,
+      "sweep": 39,
+      "events": 18,
+      "logmass": -149.88809706938858,
+      "first_pit_bounds": [
+        0.11174180443538513,
+        0.11206785245259206
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 545510854,
+      "sweep": 41,
+      "events": 0,
+      "logmass": -2.2706563839604423,
+      "first_pit_bounds": [
+        0.8967556101241884,
+        1.0
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 545510854,
+      "sweep": 46,
+      "events": 2,
+      "logmass": -21.71901373271509,
+      "first_pit_bounds": [
+        0.562558654622793,
+        0.5626299637333815
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 569008241,
+      "sweep": 30,
+      "events": 12,
+      "logmass": -105.17824098431123,
+      "first_pit_bounds": [
+        0.26616004904639434,
+        0.266375943983881
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 569008241,
+      "sweep": 37,
+      "events": 1,
+      "logmass": -12.21854787197771,
+      "first_pit_bounds": [
+        0.6714683155306229,
+        0.6715018137560362
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 596832620,
+      "sweep": 35,
+      "events": 0,
+      "logmass": -2.1956004292057054,
+      "first_pit_bounds": [
+        0.8887082813585084,
+        1.0
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 596832620,
+      "sweep": 37,
+      "events": 1,
+      "logmass": -12.96744214994777,
+      "first_pit_bounds": [
+        0.8130460949306818,
+        0.813061035577073
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 596832620,
+      "sweep": 39,
+      "events": 6,
+      "logmass": -57.33158621148996,
+      "first_pit_bounds": [
+        0.5769009321115128,
+        0.5769830828506396
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 596832620,
+      "sweep": 43,
+      "events": 14,
+      "logmass": -120.52381537444943,
+      "first_pit_bounds": [
+        0.3570071830810702,
+        0.35723176794467953
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 596832620,
+      "sweep": 52,
+      "events": 5,
+      "logmass": -48.83800101235017,
+      "first_pit_bounds": [
+        0.5696357831543882,
+        0.5697206389440613
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 596832620,
+      "sweep": 56,
+      "events": 9,
+      "logmass": -81.56967483587984,
+      "first_pit_bounds": [
+        0.45686706168767754,
+        0.4570172863229413
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 611526465,
+      "sweep": 35,
+      "events": 1,
+      "logmass": -12.305251439238905,
+      "first_pit_bounds": [
+        0.6901376617656192,
+        0.6901635857089331
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 611526465,
+      "sweep": 37,
+      "events": 1,
+      "logmass": -12.329121202715053,
+      "first_pit_bounds": [
+        0.6946538232573183,
+        0.6946789318376031
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 611526465,
+      "sweep": 44,
+      "events": 32,
+      "logmass": -262.4983799048946,
+      "first_pit_bounds": [
+        0.003017299312174556,
+        0.0030870733039126733
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "current_renewal",
+      "donor": 611526465,
+      "sweep": 46,
+      "events": 31,
+      "logmass": -254.42444910722048,
+      "first_pit_bounds": [
+        0.0033760772530743288,
+        0.003450818191844218
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 487502058,
+      "sweep": 43,
+      "events": 0,
+      "logmass": -2.2087605449237433,
+      "first_pit_bounds": [
+        0.8901632981602433,
+        1.0
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 487502058,
+      "sweep": 47,
+      "events": 0,
+      "logmass": -2.893721927210139,
+      "first_pit_bounds": [
+        0.944630253542131,
+        1.0
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 487502058,
+      "sweep": 50,
+      "events": 2,
+      "logmass": -25.966787771459654,
+      "first_pit_bounds": [
+        0.8107305505648588,
+        0.8107376858475114
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 487502058,
+      "sweep": 52,
+      "events": 5,
+      "logmass": -56.12380569521802,
+      "first_pit_bounds": [
+        0.6322731876171048,
+        0.6322978533948458
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 487502058,
+      "sweep": 56,
+      "events": 11,
+      "logmass": -110.78541329131845,
+      "first_pit_bounds": [
+        0.38298405800740176,
+        0.3830573003202391
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 487502058,
+      "sweep": 60,
+      "events": 1,
+      "logmass": -14.958239630115871,
+      "first_pit_bounds": [
+        0.8663646916402986,
+        0.8663689272249707
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 545510854,
+      "sweep": 32,
+      "events": 0,
+      "logmass": -2.208760518105154,
+      "first_pit_bounds": [
+        0.8901632952145779,
+        1.0
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 545510854,
+      "sweep": 34,
+      "events": 3,
+      "logmass": -31.229451285833026,
+      "first_pit_bounds": [
+        0.5380681723312039,
+        0.5381537666946067
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 545510854,
+      "sweep": 38,
+      "events": 15,
+      "logmass": -127.29808856700014,
+      "first_pit_bounds": [
+        0.21149313242261264,
+        0.21180121027322693
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 545510854,
+      "sweep": 39,
+      "events": 18,
+      "logmass": -149.84639680209247,
+      "first_pit_bounds": [
+        0.13302964686967628,
+        0.13338403787288367
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 545510854,
+      "sweep": 41,
+      "events": 0,
+      "logmass": -2.287073875564473,
+      "first_pit_bounds": [
+        0.8984367859223577,
+        1.0
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 545510854,
+      "sweep": 46,
+      "events": 2,
+      "logmass": -21.71831224257124,
+      "first_pit_bounds": [
+        0.5693685886781366,
+        0.5694392408144688
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 569008241,
+      "sweep": 30,
+      "events": 12,
+      "logmass": -105.16617285590523,
+      "first_pit_bounds": [
+        0.2756752479807191,
+        0.27589245797680817
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 569008241,
+      "sweep": 37,
+      "events": 1,
+      "logmass": -12.220691526953633,
+      "first_pit_bounds": [
+        0.6738151384498448,
+        0.673848548558181
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 596832620,
+      "sweep": 35,
+      "events": 0,
+      "logmass": -2.208760518105154,
+      "first_pit_bounds": [
+        0.8901632952145779,
+        1.0
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 596832620,
+      "sweep": 37,
+      "events": 1,
+      "logmass": -12.982323466889197,
+      "first_pit_bounds": [
+        0.8173559970043943,
+        0.817370650383521
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 596832620,
+      "sweep": 39,
+      "events": 6,
+      "logmass": -57.34836786660873,
+      "first_pit_bounds": [
+        0.5907727933559735,
+        0.5908530590977547
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 596832620,
+      "sweep": 43,
+      "events": 14,
+      "logmass": -120.5734429233144,
+      "first_pit_bounds": [
+        0.38936360485324234,
+        0.38958625746968967
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 596832620,
+      "sweep": 52,
+      "events": 5,
+      "logmass": -48.85914594330104,
+      "first_pit_bounds": [
+        0.5836726531938969,
+        0.5837556011682236
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 596832620,
+      "sweep": 56,
+      "events": 9,
+      "logmass": -81.59456592411755,
+      "first_pit_bounds": [
+        0.4800660393903053,
+        0.48021313030490825
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 611526465,
+      "sweep": 35,
+      "events": 1,
+      "logmass": -12.302096204580513,
+      "first_pit_bounds": [
+        0.6904515714179038,
+        0.690477591998235
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 611526465,
+      "sweep": 37,
+      "events": 1,
+      "logmass": -12.32592015255773,
+      "first_pit_bounds": [
+        0.6949845465076941,
+        0.695009748441943
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 611526465,
+      "sweep": 44,
+      "events": 32,
+      "logmass": -262.6116200962071,
+      "first_pit_bounds": [
+        0.003846446411611231,
+        0.003931305870318411
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "HX_initial_wall",
+      "donor": 611526465,
+      "sweep": 46,
+      "events": 31,
+      "logmass": -254.51588861405227,
+      "first_pit_bounds": [
+        0.004281898455497595,
+        0.004372343281706375
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 487502058,
+      "sweep": 43,
+      "events": 0,
+      "logmass": -3.425607557314689,
+      "first_pit_bounds": [
+        0.9674704885584746,
+        1.0
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 487502058,
+      "sweep": 47,
+      "events": 0,
+      "logmass": -3.9979122761588655,
+      "first_pit_bounds": [
+        0.9816460831723125,
+        1.0
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 487502058,
+      "sweep": 50,
+      "events": 2,
+      "logmass": -25.32848315447229,
+      "first_pit_bounds": [
+        0.7851867005294066,
+        0.7851966275132463
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 487502058,
+      "sweep": 52,
+      "events": 5,
+      "logmass": -55.48960167461075,
+      "first_pit_bounds": [
+        0.5600528867520997,
+        0.5600779569709691
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 487502058,
+      "sweep": 56,
+      "events": 11,
+      "logmass": -113.22837731765067,
+      "first_pit_bounds": [
+        0.3605219533874529,
+        0.36057102351415526
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 487502058,
+      "sweep": 60,
+      "events": 1,
+      "logmass": -15.012508305181871,
+      "first_pit_bounds": [
+        0.8637563044891129,
+        0.8637623014802182
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 545510854,
+      "sweep": 32,
+      "events": 0,
+      "logmass": -3.4256075343628263,
+      "first_pit_bounds": [
+        0.9674704878118617,
+        1.0
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 545510854,
+      "sweep": 34,
+      "events": 3,
+      "logmass": -30.736916132227638,
+      "first_pit_bounds": [
+        0.48417744132923285,
+        0.4842662359212424
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 545510854,
+      "sweep": 38,
+      "events": 15,
+      "logmass": -132.33176418107143,
+      "first_pit_bounds": [
+        0.23356513891216288,
+        0.23375321480086084
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 545510854,
+      "sweep": 39,
+      "events": 18,
+      "logmass": -156.71780067099164,
+      "first_pit_bounds": [
+        0.18838816648244636,
+        0.1886063762132292
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 545510854,
+      "sweep": 41,
+      "events": 0,
+      "logmass": -3.4924046872085697,
+      "first_pit_bounds": [
+        0.9695723847706266,
+        1.0
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 545510854,
+      "sweep": 46,
+      "events": 2,
+      "logmass": -21.726032191991955,
+      "first_pit_bounds": [
+        0.5203850372220474,
+        0.5204641629446884
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 569008241,
+      "sweep": 30,
+      "events": 12,
+      "logmass": -108.15307652946481,
+      "first_pit_bounds": [
+        0.2667955971552346,
+        0.266941093061765
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 569008241,
+      "sweep": 37,
+      "events": 1,
+      "logmass": -12.607975577812637,
+      "first_pit_bounds": [
+        0.6668097474878832,
+        0.6668573269506396
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 596832620,
+      "sweep": 35,
+      "events": 0,
+      "logmass": -3.4256075343628263,
+      "first_pit_bounds": [
+        0.9674704878118617,
+        1.0
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 596832620,
+      "sweep": 37,
+      "events": 1,
+      "logmass": -12.984026589302994,
+      "first_pit_bounds": [
+        0.8494539727563699,
+        0.8494752491892208
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 596832620,
+      "sweep": 39,
+      "events": 6,
+      "logmass": -56.73339998161204,
+      "first_pit_bounds": [
+        0.531428806558095,
+        0.531514996678367
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 596832620,
+      "sweep": 43,
+      "events": 14,
+      "logmass": -123.31218614122152,
+      "first_pit_bounds": [
+        0.35375506394534406,
+        0.35391345331293445
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 596832620,
+      "sweep": 52,
+      "events": 5,
+      "logmass": -48.04342601616601,
+      "first_pit_bounds": [
+        0.5238538226525739,
+        0.5239417582739309
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 596832620,
+      "sweep": 56,
+      "events": 9,
+      "logmass": -82.00598682219989,
+      "first_pit_bounds": [
+        0.42220609631815176,
+        0.4223298790728912
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 611526465,
+      "sweep": 35,
+      "events": 1,
+      "logmass": -12.554299810206604,
+      "first_pit_bounds": [
+        0.7057632580901779,
+        0.7058025920710179
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 611526465,
+      "sweep": 37,
+      "events": 1,
+      "logmass": -12.560658748104466,
+      "first_pit_bounds": [
+        0.7126319389275547,
+        0.712670217057913
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 611526465,
+      "sweep": 44,
+      "events": 32,
+      "logmass": -274.68092967766864,
+      "first_pit_bounds": [
+        0.06914521708044927,
+        0.06939976980120195
+      ]
+    },
+    {
+      "fold": 1,
+      "arm": "weibull_current",
+      "donor": 611526465,
+      "sweep": 46,
+      "events": 31,
+      "logmass": -266.41399481559336,
+      "first_pit_bounds": [
+        0.0704154807902334,
+        0.07066878904617512
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 500830126,
+      "sweep": 36,
+      "events": 9,
+      "logmass": -81.52918232951616,
+      "first_pit_bounds": [
+        0.41233305024838207,
+        0.4125219737036014
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 500830126,
+      "sweep": 38,
+      "events": 11,
+      "logmass": -97.33942553407732,
+      "first_pit_bounds": [
+        0.3060003482080649,
+        0.3062569427167566
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 500830126,
+      "sweep": 41,
+      "events": 1,
+      "logmass": -13.105100651669325,
+      "first_pit_bounds": [
+        0.7758306869359427,
+        0.7758646729446051
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 500830126,
+      "sweep": 43,
+      "events": 1,
+      "logmass": -13.407304355689249,
+      "first_pit_bounds": [
+        0.8356628869081677,
+        0.8356836404372956
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 536912860,
+      "sweep": 40,
+      "events": 0,
+      "logmass": -3.2973881182644886,
+      "first_pit_bounds": [
+        0.9630203722107512,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 536912860,
+      "sweep": 45,
+      "events": 0,
+      "logmass": -3.2973881182644886,
+      "first_pit_bounds": [
+        0.9630203722107512,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 536912860,
+      "sweep": 51,
+      "events": 3,
+      "logmass": -32.11102783911017,
+      "first_pit_bounds": [
+        0.708761403792711,
+        0.7088141019898434
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 536912860,
+      "sweep": 55,
+      "events": 6,
+      "logmass": -57.32611401837642,
+      "first_pit_bounds": [
+        0.5446564816099827,
+        0.5447736633553958
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 536912860,
+      "sweep": 57,
+      "events": 0,
+      "logmass": -3.2973881182644886,
+      "first_pit_bounds": [
+        0.9630203722107512,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 536912860,
+      "sweep": 59,
+      "events": 1,
+      "logmass": -13.485495513499067,
+      "first_pit_bounds": [
+        0.8507954689947306,
+        0.85081336893862
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 561414332,
+      "sweep": 28,
+      "events": 0,
+      "logmass": -3.2973881182644886,
+      "first_pit_bounds": [
+        0.9630203722107512,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 561414332,
+      "sweep": 30,
+      "events": 13,
+      "logmass": -112.40002023862651,
+      "first_pit_bounds": [
+        0.2511526887218424,
+        0.2514449892504822
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 561414332,
+      "sweep": 32,
+      "events": 24,
+      "logmass": -195.19617721353973,
+      "first_pit_bounds": [
+        0.06633822760907004,
+        0.06667316860340394
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 561414332,
+      "sweep": 35,
+      "events": 36,
+      "logmass": -287.1704242730605,
+      "first_pit_bounds": [
+        0.010765648831184239,
+        0.010934107598308259
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 561414332,
+      "sweep": 39,
+      "events": 3,
+      "logmass": -31.15063257237041,
+      "first_pit_bounds": [
+        0.9308351108642797,
+        0.9308410770304917
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 561414332,
+      "sweep": 42,
+      "events": 0,
+      "logmass": -3.2973881182644886,
+      "first_pit_bounds": [
+        0.9630203722107512,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 569800644,
+      "sweep": 33,
+      "events": 0,
+      "logmass": -3.2973881182644886,
+      "first_pit_bounds": [
+        0.9630203722107512,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 569800644,
+      "sweep": 35,
+      "events": 2,
+      "logmass": -22.84267148823232,
+      "first_pit_bounds": [
+        0.7110127325885003,
+        0.7110647335057616
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 569800644,
+      "sweep": 39,
+      "events": 8,
+      "logmass": -73.41930680834155,
+      "first_pit_bounds": [
+        0.4085305127492975,
+        0.4087217346712701
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 569800644,
+      "sweep": 40,
+      "events": 10,
+      "logmass": -89.44487221808453,
+      "first_pit_bounds": [
+        0.3638963617965203,
+        0.3641153592855905
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 569800644,
+      "sweep": 47,
+      "events": 1,
+      "logmass": -13.251563003375653,
+      "first_pit_bounds": [
+        0.8052898061322419,
+        0.8053168820293948
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 569800644,
+      "sweep": 51,
+      "events": 4,
+      "logmass": -40.7072758959368,
+      "first_pit_bounds": [
+        0.571160584097231,
+        0.5712654895669681
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 595954915,
+      "sweep": 29,
+      "events": 24,
+      "logmass": -197.4797668962645,
+      "first_pit_bounds": [
+        0.0009767226759374388,
+        0.001015790031747551
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 595954915,
+      "sweep": 31,
+      "events": 0,
+      "logmass": -3.2973881182644886,
+      "first_pit_bounds": [
+        0.9630203722107512,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 595954915,
+      "sweep": 34,
+      "events": 1,
+      "logmass": -11.5730418433876,
+      "first_pit_bounds": [
+        0.347524871915901,
+        0.347754369714407
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 595954915,
+      "sweep": 36,
+      "events": 10,
+      "logmass": -89.41262161989228,
+      "first_pit_bounds": [
+        0.05260713288694216,
+        0.052925299363809235
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 595954915,
+      "sweep": 38,
+      "events": 10,
+      "logmass": -89.53602088067856,
+      "first_pit_bounds": [
+        0.04665960375069734,
+        0.046967746982154585
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "homogeneous_renewal",
+      "donor": 595954915,
+      "sweep": 40,
+      "events": 17,
+      "logmass": -143.49221920005516,
+      "first_pit_bounds": [
+        0.009310630343720169,
+        0.009466825820096919
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 500830126,
+      "sweep": 36,
+      "events": 9,
+      "logmass": -81.40294211584971,
+      "first_pit_bounds": [
+        0.4141087416325136,
+        0.4143007110500231
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 500830126,
+      "sweep": 38,
+      "events": 11,
+      "logmass": -96.91062716483773,
+      "first_pit_bounds": [
+        0.31906343990706937,
+        0.3193331989268036
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 500830126,
+      "sweep": 41,
+      "events": 1,
+      "logmass": -12.693613513338676,
+      "first_pit_bounds": [
+        0.7348811557085786,
+        0.7349155469508192
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 500830126,
+      "sweep": 43,
+      "events": 1,
+      "logmass": -13.004975573653192,
+      "first_pit_bounds": [
+        0.796247419072454,
+        0.7962690420891587
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 536912860,
+      "sweep": 40,
+      "events": 0,
+      "logmass": -2.516146564568823,
+      "first_pit_bounds": [
+        0.9192297492120634,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 536912860,
+      "sweep": 45,
+      "events": 0,
+      "logmass": -3.2557296871293797,
+      "first_pit_bounds": [
+        0.9614473209963529,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 536912860,
+      "sweep": 51,
+      "events": 3,
+      "logmass": -32.45384572376148,
+      "first_pit_bounds": [
+        0.7697806213872435,
+        0.7698334589946686
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 536912860,
+      "sweep": 55,
+      "events": 6,
+      "logmass": -57.38738158724404,
+      "first_pit_bounds": [
+        0.6387507100987223,
+        0.6388789723499925
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 536912860,
+      "sweep": 57,
+      "events": 0,
+      "logmass": -3.8618407282814617,
+      "first_pit_bounds": [
+        0.9789707452692571,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 536912860,
+      "sweep": 59,
+      "events": 1,
+      "logmass": -14.00229821008101,
+      "first_pit_bounds": [
+        0.887060162314926,
+        0.8870767252340475
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 561414332,
+      "sweep": 28,
+      "events": 0,
+      "logmass": -2.516146564568823,
+      "first_pit_bounds": [
+        0.9192297492120634,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 561414332,
+      "sweep": 30,
+      "events": 13,
+      "logmass": -113.03811596585362,
+      "first_pit_bounds": [
+        0.22978239184619773,
+        0.23005530236209676
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 561414332,
+      "sweep": 32,
+      "events": 24,
+      "logmass": -195.88550451217017,
+      "first_pit_bounds": [
+        0.061968563297505296,
+        0.06228685842551583
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 561414332,
+      "sweep": 35,
+      "events": 36,
+      "logmass": -286.32798761496053,
+      "first_pit_bounds": [
+        0.010448225706711289,
+        0.010614519484151633
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 561414332,
+      "sweep": 39,
+      "events": 3,
+      "logmass": -31.017649071440072,
+      "first_pit_bounds": [
+        0.8943752753076342,
+        0.894382315396988
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 561414332,
+      "sweep": 42,
+      "events": 0,
+      "logmass": -2.7229531428183704,
+      "first_pit_bounds": [
+        0.9343194961655006,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 569800644,
+      "sweep": 33,
+      "events": 0,
+      "logmass": -2.6526137844518862,
+      "first_pit_bounds": [
+        0.9295332128519856,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 569800644,
+      "sweep": 35,
+      "events": 2,
+      "logmass": -22.615187886760175,
+      "first_pit_bounds": [
+        0.682089022710942,
+        0.6821409527637606
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 569800644,
+      "sweep": 39,
+      "events": 8,
+      "logmass": -73.24792095197704,
+      "first_pit_bounds": [
+        0.41847394847707226,
+        0.4186713861739887
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 569800644,
+      "sweep": 40,
+      "events": 10,
+      "logmass": -89.05290647139005,
+      "first_pit_bounds": [
+        0.37990359659781353,
+        0.38013359115539275
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 569800644,
+      "sweep": 47,
+      "events": 1,
+      "logmass": -12.958111857584173,
+      "first_pit_bounds": [
+        0.7772573594675627,
+        0.7772850530678748
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 569800644,
+      "sweep": 51,
+      "events": 4,
+      "logmass": -40.65580166859833,
+      "first_pit_bounds": [
+        0.5650213304309115,
+        0.5651267039336699
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 595954915,
+      "sweep": 29,
+      "events": 24,
+      "logmass": -197.29358589899303,
+      "first_pit_bounds": [
+        0.0008879302459943401,
+        0.0009240911943931501
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 595954915,
+      "sweep": 31,
+      "events": 0,
+      "logmass": -2.449994022524109,
+      "first_pit_bounds": [
+        0.913705897681255,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 595954915,
+      "sweep": 34,
+      "events": 1,
+      "logmass": -10.926575940074951,
+      "first_pit_bounds": [
+        0.3065249932692612,
+        0.3067328039944494
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 595954915,
+      "sweep": 36,
+      "events": 10,
+      "logmass": -89.82632089875138,
+      "first_pit_bounds": [
+        0.04673799297944528,
+        0.04702579094387403
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 595954915,
+      "sweep": 38,
+      "events": 10,
+      "logmass": -89.9455694711843,
+      "first_pit_bounds": [
+        0.04136424106216194,
+        0.04164236165915578
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "current_renewal",
+      "donor": 595954915,
+      "sweep": 40,
+      "events": 17,
+      "logmass": -143.89677995478576,
+      "first_pit_bounds": [
+        0.008404149938139266,
+        0.008547648636053945
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 500830126,
+      "sweep": 36,
+      "events": 9,
+      "logmass": -81.41246773684372,
+      "first_pit_bounds": [
+        0.439149258116314,
+        0.4393379777450595
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 500830126,
+      "sweep": 38,
+      "events": 11,
+      "logmass": -96.91627076890428,
+      "first_pit_bounds": [
+        0.352660715085673,
+        0.3529303110544111
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 500830126,
+      "sweep": 41,
+      "events": 1,
+      "logmass": -12.708687159987061,
+      "first_pit_bounds": [
+        0.7409303223694703,
+        0.740964017125847
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 500830126,
+      "sweep": 43,
+      "events": 1,
+      "logmass": -13.021694558634056,
+      "first_pit_bounds": [
+        0.8010065999255328,
+        0.8010277527148102
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 536912860,
+      "sweep": 40,
+      "events": 0,
+      "logmass": -2.5282114098979864,
+      "first_pit_bounds": [
+        0.9201983748861073,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 536912860,
+      "sweep": 45,
+      "events": 0,
+      "logmass": -3.298912054052995,
+      "first_pit_bounds": [
+        0.96307668387041,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 536912860,
+      "sweep": 51,
+      "events": 3,
+      "logmass": -32.517711366658965,
+      "first_pit_bounds": [
+        0.7910800402563943,
+        0.7911282744172558
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 536912860,
+      "sweep": 55,
+      "events": 6,
+      "logmass": -57.45602091498301,
+      "first_pit_bounds": [
+        0.6818896660253897,
+        0.6820054313778259
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 536912860,
+      "sweep": 57,
+      "events": 0,
+      "logmass": -3.9276967270417424,
+      "first_pit_bounds": [
+        0.980311030561622,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 536912860,
+      "sweep": 59,
+      "events": 1,
+      "logmass": -14.061805869059883,
+      "first_pit_bounds": [
+        0.8957194759026708,
+        0.895734732722311
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 561414332,
+      "sweep": 28,
+      "events": 0,
+      "logmass": -2.5282114098979864,
+      "first_pit_bounds": [
+        0.9201983748861073,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 561414332,
+      "sweep": 30,
+      "events": 13,
+      "logmass": -113.01521101379538,
+      "first_pit_bounds": [
+        0.2402875056294597,
+        0.24056330388237268
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 561414332,
+      "sweep": 32,
+      "events": 24,
+      "logmass": -195.86108003475553,
+      "first_pit_bounds": [
+        0.07196141658782104,
+        0.07230904955097896
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 561414332,
+      "sweep": 35,
+      "events": 36,
+      "logmass": -286.2902708194718,
+      "first_pit_bounds": [
+        0.015688902283063147,
+        0.015914190439582854
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 561414332,
+      "sweep": 39,
+      "events": 3,
+      "logmass": -31.030013923830406,
+      "first_pit_bounds": [
+        0.8965567814585247,
+        0.8965636820938965
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 561414332,
+      "sweep": 42,
+      "events": 0,
+      "logmass": -2.7441563243166294,
+      "first_pit_bounds": [
+        0.9356974714542544,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 569800644,
+      "sweep": 33,
+      "events": 0,
+      "logmass": -2.67074984660272,
+      "first_pit_bounds": [
+        0.9307996837721766,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 569800644,
+      "sweep": 35,
+      "events": 2,
+      "logmass": -22.62995214192759,
+      "first_pit_bounds": [
+        0.6914192521138296,
+        0.6914698729078392
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 569800644,
+      "sweep": 39,
+      "events": 8,
+      "logmass": -73.25217907625584,
+      "first_pit_bounds": [
+        0.44711687177766235,
+        0.44731029931243266
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 569800644,
+      "sweep": 40,
+      "events": 10,
+      "logmass": -89.06045846123675,
+      "first_pit_bounds": [
+        0.41300280691860675,
+        0.4132292875586262
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 569800644,
+      "sweep": 47,
+      "events": 1,
+      "logmass": -12.97944149340077,
+      "first_pit_bounds": [
+        0.7840223006551017,
+        0.784049203948627
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 569800644,
+      "sweep": 51,
+      "events": 4,
+      "logmass": -40.66833678844086,
+      "first_pit_bounds": [
+        0.5829839897489875,
+        0.5830862072622616
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 595954915,
+      "sweep": 29,
+      "events": 24,
+      "logmass": -196.89485800086536,
+      "first_pit_bounds": [
+        0.0015722623772454593,
+        0.0016305655480735681
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 595954915,
+      "sweep": 31,
+      "events": 0,
+      "logmass": -2.459056510554486,
+      "first_pit_bounds": [
+        0.9144844040202864,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 595954915,
+      "sweep": 34,
+      "events": 1,
+      "logmass": -10.924776822919155,
+      "first_pit_bounds": [
+        0.31030769651889356,
+        0.31051577623052
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 595954915,
+      "sweep": 36,
+      "events": 10,
+      "logmass": -89.7450552969776,
+      "first_pit_bounds": [
+        0.05168828146237949,
+        0.05199497292808441
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 595954915,
+      "sweep": 38,
+      "events": 10,
+      "logmass": -89.85923282501919,
+      "first_pit_bounds": [
+        0.045949043705163596,
+        0.046246698611509714
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "HX_initial_wall",
+      "donor": 595954915,
+      "sweep": 40,
+      "events": 17,
+      "logmass": -143.7014376270998,
+      "first_pit_bounds": [
+        0.011021699215496172,
+        0.011198120322513706
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 500830126,
+      "sweep": 36,
+      "events": 9,
+      "logmass": -82.13587846507542,
+      "first_pit_bounds": [
+        0.39497081707019444,
+        0.39511791356936854
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 500830126,
+      "sweep": 38,
+      "events": 11,
+      "logmass": -98.43678682585272,
+      "first_pit_bounds": [
+        0.3324755533436084,
+        0.33265789688803543
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 500830126,
+      "sweep": 41,
+      "events": 1,
+      "logmass": -13.195866429218128,
+      "first_pit_bounds": [
+        0.7303834697279087,
+        0.7304297946471142
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 500830126,
+      "sweep": 43,
+      "events": 1,
+      "logmass": -13.305047097495617,
+      "first_pit_bounds": [
+        0.8148799141726478,
+        0.8149100195031559
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 536912860,
+      "sweep": 40,
+      "events": 0,
+      "logmass": -3.858921892529627,
+      "first_pit_bounds": [
+        0.9789092746610523,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 536912860,
+      "sweep": 45,
+      "events": 0,
+      "logmass": -4.44669190273176,
+      "first_pit_bounds": [
+        0.9882827352213468,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 536912860,
+      "sweep": 51,
+      "events": 3,
+      "logmass": -31.85130203599279,
+      "first_pit_bounds": [
+        0.7358873936730723,
+        0.735949103773056
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 536912860,
+      "sweep": 55,
+      "events": 6,
+      "logmass": -57.27071649729598,
+      "first_pit_bounds": [
+        0.6001229899151403,
+        0.6002393544710097
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 536912860,
+      "sweep": 57,
+      "events": 0,
+      "logmass": -4.91062510808324,
+      "first_pit_bounds": [
+        0.9926321188305444,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 536912860,
+      "sweep": 59,
+      "events": 1,
+      "logmass": -14.143570891093143,
+      "first_pit_bounds": [
+        0.8904680689057095,
+        0.8904894518365928
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 561414332,
+      "sweep": 28,
+      "events": 0,
+      "logmass": -3.858921892529627,
+      "first_pit_bounds": [
+        0.9789092746610523,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 561414332,
+      "sweep": 30,
+      "events": 13,
+      "logmass": -116.129417296047,
+      "first_pit_bounds": [
+        0.2548167398087769,
+        0.25499407346825587
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 561414332,
+      "sweep": 32,
+      "events": 24,
+      "logmass": -206.07387611425892,
+      "first_pit_bounds": [
+        0.14995654755331608,
+        0.150203215894587
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 561414332,
+      "sweep": 35,
+      "events": 36,
+      "logmass": -300.56384738195607,
+      "first_pit_bounds": [
+        0.10286868407417472,
+        0.10318391484344722
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 561414332,
+      "sweep": 39,
+      "events": 3,
+      "logmass": -30.808865435778248,
+      "first_pit_bounds": [
+        0.9465971556321839,
+        0.9466047235261317
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 561414332,
+      "sweep": 42,
+      "events": 0,
+      "logmass": -4.026589005906579,
+      "first_pit_bounds": [
+        0.9821649383930826,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 569800644,
+      "sweep": 33,
+      "events": 0,
+      "logmass": -3.969905782207933,
+      "first_pit_bounds": [
+        0.9811247885678775,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 569800644,
+      "sweep": 35,
+      "events": 2,
+      "logmass": -22.346503601001913,
+      "first_pit_bounds": [
+        0.6567102847743946,
+        0.6567741130703546
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 569800644,
+      "sweep": 39,
+      "events": 8,
+      "logmass": -73.76890545422093,
+      "first_pit_bounds": [
+        0.4006571998923745,
+        0.40080742259316504
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 569800644,
+      "sweep": 40,
+      "events": 10,
+      "logmass": -90.37724835385384,
+      "first_pit_bounds": [
+        0.37483016163918725,
+        0.37499543224950577
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 569800644,
+      "sweep": 47,
+      "events": 1,
+      "logmass": -13.351096627033606,
+      "first_pit_bounds": [
+        0.7808184101163542,
+        0.7808561656868063
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 569800644,
+      "sweep": 51,
+      "events": 4,
+      "logmass": -39.96096752313508,
+      "first_pit_bounds": [
+        0.5239667700041281,
+        0.5240694612972968
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 595954915,
+      "sweep": 29,
+      "events": 24,
+      "logmass": -204.90831650991947,
+      "first_pit_bounds": [
+        0.06855361157712155,
+        0.06890035882153095
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 595954915,
+      "sweep": 31,
+      "events": 0,
+      "logmass": -3.8045989481652196,
+      "first_pit_bounds": [
+        0.977731873951726,
+        1.0
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 595954915,
+      "sweep": 34,
+      "events": 1,
+      "logmass": -12.490748367860283,
+      "first_pit_bounds": [
+        0.3015875134853693,
+        0.3017360378309307
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 595954915,
+      "sweep": 36,
+      "events": 10,
+      "logmass": -90.76119866203463,
+      "first_pit_bounds": [
+        0.13228615775196817,
+        0.1325281861570242
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 595954915,
+      "sweep": 38,
+      "events": 10,
+      "logmass": -90.7816218659113,
+      "first_pit_bounds": [
+        0.12765459285591724,
+        0.12789994756046397
+      ]
+    },
+    {
+      "fold": 2,
+      "arm": "weibull_current",
+      "donor": 595954915,
+      "sweep": 40,
+      "events": 17,
+      "logmass": -148.5495783829411,
+      "first_pit_bounds": [
+        0.09224934776933168,
+        0.09254420172296918
+      ]
+    }
+  ]
+}

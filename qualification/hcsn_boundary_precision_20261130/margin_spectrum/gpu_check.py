@@ -52,6 +52,26 @@ def compute(payload, device):
                 passes=int((err.amax(0)<1e-3).sum()),max_target_error=float(err.diag().max()),
                 max_old_shift=float(err[~eye.bool()].max()),max_grad=float(grad.abs().max()),
                 finite_grad=bool(torch.isfinite(grad).all()))
+        # Export the wall to FP16. Demodulate in FP32, then store trainable Walsh readout in FP16.
+        # Opposite masks must still form the same physical orbit after the true sigmoid sender.
+        q=actual.half()
+        decoded=q.float().clone()
+        size=1
+        while size<64:
+            y=decoded.reshape(64,-1,2,size)
+            u,v=y[:,:,0].clone(),y[:,:,1].clone()
+            y[:,:,0]=u+v
+            y[:,:,1]=u-v
+            size*=2
+        deployed_gain=(parity@q[0].double()).float()
+        keep=deployed_gain[1:]!=0
+        factors=decoded[:,1:][:,keep]/deployed_gain[1:][keep]
+        readout=(parity[1:][keep]/64).half().float()
+        output=factors@readout+bias.half().float()
+        delta=(output.double()-eye).abs()
+        result[sender]["factored_f16"]=dict(rank=int(keep.sum()),
+            orbit_breaks=int((q!=q[0][bank_ids]).sum()),passes=int((delta.amax(0)<1e-3).sum()),
+            max_target_error=float(delta.diag().max()), max_old_shift=float(delta[~eye.bool()].max()))
     return result
 
 
@@ -60,7 +80,7 @@ def main(payload):
     res=compute(payload,"cuda:0")
     torch.cuda.synchronize()
     record=dict(device=torch.cuda.get_device_name(0),torch_version=str(torch.__version__),
-                cuda=torch.version.cuda,task="hcsn-wall-signbank-f400-v1",results=res,
+                cuda=torch.version.cuda,task="hcsn-wall-signbank-f400-v2",results=res,
                 input_sha256=hashlib.sha256(json.dumps(payload,sort_keys=True).encode()).hexdigest())
     Path("result.json").write_text(json.dumps(record,sort_keys=True,indent=2))
     print(json.dumps(record))
