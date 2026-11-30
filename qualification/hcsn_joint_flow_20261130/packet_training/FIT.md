@@ -1,0 +1,35 @@
+# Updating a finite-bit first-passage encoder on 6,600 spoken utterances
+
+We trained a boundary-feature encoder on all official 6,600 UCI Spoken Arabic Digit training utterances. Each of the 52 coefficient/time-block groups has a learnable common log-margin gain on its four atoms. Five first-passage horizons per group feed a linear ten-class logit map. The model has 52 upstream gains, 2,600 readout weights and ten biases. Training uses the actual class labels and exact analytic first-passage derivative for the gains. We used the same 2,200 test utterances from 22 speakers disjoint from the 66 training speakers. These are fixed public sequences, with multiple optimization seeds on the same held individuals. [UCI source, Bedda and Hammami](https://archive.ics.uci.edu/dataset/195/spoken%2Barabic%2Bdigit)
+
+The shared start was a ridge readout fitted on 19 exact off-knot query features and projected to the five-knot readout; feature extraction and this fit took 2.168 seconds after MFCC parsing and common preprocessing. The conditional estimator and straight-through estimator use identical sampled integer forward computations, minibatch order and initial weights for their paired seed and precision. Each iterative arm ran two full epochs, 132 Adam steps, uniformly at learning rate .003. All head and gain parameters were updated, except in the explicitly frozen-gain comparison. The deterministic deployment uses nearest rounding. Stochastic expected CE is an eight-draw mean on the whole held split with shared evaluation random numbers.
+
+## One sampled forward produces all unbiased conditional differences
+
+For a rounded probability at its lower endpoint the exact conditional cross-entropy difference, divided by its bin size $\Delta$, is $\log\sum_c p_c e^{\Delta w_{ic}}/\Delta-w_{iy}$, where $p$ is the class softmax from the common sampled forward and y the correct class. At an upper endpoint it is $-\log\sum_c p_c e^{-\Delta w_{ic}}/\Delta-w_{iy}$. Independent rounding of the other coordinates gives an unbiased estimator of each input derivative of expected stochastic cross-entropy. Apply all the class normalizer changes with two matrix products of the batch softmax by the exponentiated readout. Centering each weight row and using expm1/log1p improves numerical accuracy. Ordinary lower-layer chain rule then gives the 52 gain gradients. For the downstream W, the usual sampled cross-entropy gradient already has the correct expectation.
+
+For this affine head one also has a uniform bound on the error of a straight-through coordinate derivative relative to its conditional endpoint secant. Along coordinate i the second derivative of cross-entropy is the softmax-weighted variance of the i-th row of W, bounded above by $(\max_c w_{ic}-\min_c w_{ic})^2/4$. The slope at either sampled endpoint differs from the average slope over its bin by at most half the width times that bound. Thus the conditional secant and straight-through derivative differ by at most $\Delta(\max_c w_{ic}-\min_c w_{ic})^2/8$ for every Cartesian rounding sample. For a physical parameter, sum these per-coordinate bounds weighted by the magnitude of its packet Jacobian. The approximation tends to improve as bit depth increases. The exact objective here is the expected stochastic cross-entropy. Deterministic deployment accuracy and sampled-objective optimization can have different rankings.
+
+## All results on the fixed test split
+
+| Trained method | Bits | Correct test clips, seeds 801 / 802 / 803 | Mean deployed cross-entropy | Mean stochastic cross-entropy | Median update time |
+|---|---:|---|---:|---:|---:|
+| Floating-point gains and head | float64 | 2,035 / 2,042 / 2,052 | .61523 | .61523 | 1.039 s |
+| Floating-point head alone | float64 | 2,040 / 2,051 / 2,057 | .70965 | .70965 | .846 s |
+| Stochastic forward, straight-through | 2 | 1,960 / 1,980 / 1,993 | .66631 | .77460 | 1.081 s |
+| Stochastic forward, exact conditional differences | 2 | 1,985 / 1,991 / 2,004 | .65687 | .78020 | 1.167 s |
+| Stochastic forward, straight-through | 8 | 2,034 / 2,042 / 2,052 | .61529 | .61524 | 1.095 s |
+| Stochastic forward, exact conditional differences | 8 | 2,034 / 2,042 / 2,052 | .61530 | .61524 | 1.258 s |
+
+Times refer to training after the common initialization on one CPU/BLAS thread, with arm order randomized per seed. Evaluation, file parsing and common input preprocessing are separate. At two bits the exact conditional rule gained 25, 11 and 11 deterministic correct clips over the paired straight-through rule, while the straight-through method reached a lower average stochastic cross-entropy. At eight bits the two rules produced identical predicted labels on all 2,200 utterances for each of the three paired seeds. Prediction digests are recorded in replay.json. The resulting losses were also similar. The conditional update took longer in median time at both resolutions. The table supports training through a finite-bit layer and quantifies its cost. It does not establish an unconditional training-speed advantage.
+
+A separate direct head update used the same training labels and fitted a single ridge regression to **the actual deterministic five-knot deployment features**, freezing all upstream gains. Feature extraction plus the solve took .417 seconds on unquantized inputs, .428 seconds at two bits and .425 seconds at eight bits. Held accuracy was 2,071, 2,016, and 2,073 correct, respectively. Corresponding deterministic cross-entropies were 1.71022, 1.75684 and 1.71032. The iterative models were trained to reduce cross-entropy and did reduce it substantially. The direct fit targeted squared one-hot error and retained higher top-one accuracy in this short training budget. The common 19-query initialization alone had 2,070 correct in floating point, 1,718 at two bits and 2,073 at eight bits. Keeping the original near-contact gains is viable for these class labels. A frozen head cannot generally compensate for non-representable tasks, and this experiment uses a fixed input feature map with only 52 adjustable gains.
+
+All 18 iterative models, direct heads and training normalization parameters are in weights.npz. The complete fitting results include same-seed deterministic and stochastic losses, gain magnitudes and measured times. Reloading the trained weights reproduces all 18 deterministic correct counts, with per-example prediction digests in replay.json. The run accesses the previously seen official test split for final scoring, and the settings were fixed before these runs. This small experiment does not measure a learned finite-maturity equity/put recurrent layer, a Transformer comparison, GPU pretraining, or energy.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python fit.py /path/to/horizon-extension /path/to/spoken_arabic_digit.zip
+OPENBLAS_NUM_THREADS=1 python verify_fit.py /path/to/horizon-extension /path/to/spoken_arabic_digit.zip
+```
+
+The source archive SHA-256 is embedded in the data-loading code. The speech data are used under CC BY 4.0. No raw speech records are included in these weights.

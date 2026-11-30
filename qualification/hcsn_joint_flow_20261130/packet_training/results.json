@@ -1,0 +1,288 @@
+{
+  "train": 6600,
+  "test": 2200,
+  "epochs": 2,
+  "batch": 100,
+  "updates_each": 132,
+  "train_earlier_representation_s": 2.1679938939996646,
+  "json_source": "5ef2c9dd769134e8146fa470d93a0842af35c893771cf27ff6349dacce6ce190",
+  "protocol": "a3d96c22086b2435612aa95d9b0bbd950baa54a81ba8d5bd0a1c616095101364",
+  "parameter_sha256": "1886521aba2aeb40746ceb2856808335aad6529bd7f8c504e3c65cc1d13c13f0",
+  "baselines": {
+    "None": {
+      "init": {
+        "deployed_correct": 2070,
+        "deployed_cross_entropy": 1.7399975782029888,
+        "float_correct": 2070,
+        "float_cross_entropy": 1.7399975782029888,
+        "mean_stochastic_cross_entropy": 1.7399975782029888,
+        "max_abs_gain": 0.0
+      },
+      "direct_ridge": {
+        "deployed_correct": 2071,
+        "deployed_cross_entropy": 1.7102193406816175,
+        "float_correct": 2071,
+        "float_cross_entropy": 1.7102193406816175,
+        "mean_stochastic_cross_entropy": 1.7102193406816175,
+        "max_abs_gain": 0.0
+      },
+      "direct_full_training_seconds": 0.4166061330033699
+    },
+    "2": {
+      "init": {
+        "deployed_correct": 1718,
+        "deployed_cross_entropy": 1.5968007091567853,
+        "float_correct": 2070,
+        "float_cross_entropy": 1.7399975782029888,
+        "mean_stochastic_cross_entropy": 1.814674062725826,
+        "max_abs_gain": 0.0
+      },
+      "direct_ridge": {
+        "deployed_correct": 2016,
+        "deployed_cross_entropy": 1.7568391041947358,
+        "float_correct": 2018,
+        "float_cross_entropy": 1.8441547475768518,
+        "mean_stochastic_cross_entropy": 1.8555226966169411,
+        "max_abs_gain": 0.0
+      },
+      "direct_full_training_seconds": 0.42828624499816215
+    },
+    "8": {
+      "init": {
+        "deployed_correct": 2073,
+        "deployed_cross_entropy": 1.7403743373133695,
+        "float_correct": 2070,
+        "float_cross_entropy": 1.7399975782029888,
+        "mean_stochastic_cross_entropy": 1.7400865855923504,
+        "max_abs_gain": 0.0
+      },
+      "direct_ridge": {
+        "deployed_correct": 2073,
+        "deployed_cross_entropy": 1.7103169391868032,
+        "float_correct": 2071,
+        "float_cross_entropy": 1.7100165784775576,
+        "mean_stochastic_cross_entropy": 1.7100826261258624,
+        "max_abs_gain": 0.0
+      },
+      "direct_full_training_seconds": 0.42491774600057397
+    }
+  },
+  "rows": [
+    {
+      "seed": 801,
+      "method": "conditional",
+      "bits": 8,
+      "training_s": 1.1206167150012334,
+      "deployed_correct": 2034,
+      "deployed_cross_entropy": 0.6231754253449489,
+      "float_correct": 2035,
+      "float_cross_entropy": 0.6231336673773276,
+      "mean_stochastic_cross_entropy": 0.623141984366203,
+      "max_abs_gain": 0.31504281886928254
+    },
+    {
+      "seed": 801,
+      "method": "float",
+      "bits": null,
+      "training_s": 1.0385353120000218,
+      "deployed_correct": 2035,
+      "deployed_cross_entropy": 0.6231328908109782,
+      "float_correct": 2035,
+      "float_cross_entropy": 0.6231328908109782,
+      "mean_stochastic_cross_entropy": 0.6231328908109782,
+      "max_abs_gain": 0.315226098471125
+    },
+    {
+      "seed": 801,
+      "method": "head_only",
+      "bits": null,
+      "training_s": 0.9200554639974143,
+      "deployed_correct": 2040,
+      "deployed_cross_entropy": 0.7183087182162818,
+      "float_correct": 2040,
+      "float_cross_entropy": 0.7183087182162818,
+      "mean_stochastic_cross_entropy": 0.7183087182162818,
+      "max_abs_gain": 0.0
+    },
+    {
+      "seed": 801,
+      "method": "conditional",
+      "bits": 2,
+      "training_s": 1.120099243002187,
+      "deployed_correct": 1985,
+      "deployed_cross_entropy": 0.6647475471113726,
+      "float_correct": 2011,
+      "float_cross_entropy": 0.6966578492040411,
+      "mean_stochastic_cross_entropy": 0.7899479989682059,
+      "max_abs_gain": 0.3030156253666477
+    },
+    {
+      "seed": 801,
+      "method": "ste",
+      "bits": 2,
+      "training_s": 1.1394339090038557,
+      "deployed_correct": 1960,
+      "deployed_cross_entropy": 0.6744866014740373,
+      "float_correct": 2009,
+      "float_cross_entropy": 0.6895854138400243,
+      "mean_stochastic_cross_entropy": 0.7833795015748639,
+      "max_abs_gain": 0.30838038031318377
+    },
+    {
+      "seed": 801,
+      "method": "ste",
+      "bits": 8,
+      "training_s": 1.1658471180053311,
+      "deployed_correct": 2034,
+      "deployed_cross_entropy": 0.6231683785038822,
+      "float_correct": 2035,
+      "float_cross_entropy": 0.6231326964198681,
+      "mean_stochastic_cross_entropy": 0.6231425210078859,
+      "max_abs_gain": 0.3150598322637291
+    },
+    {
+      "seed": 802,
+      "method": "head_only",
+      "bits": null,
+      "training_s": 0.8463493599992944,
+      "deployed_correct": 2051,
+      "deployed_cross_entropy": 0.7063167802469748,
+      "float_correct": 2051,
+      "float_cross_entropy": 0.7063167802469748,
+      "mean_stochastic_cross_entropy": 0.7063167802469748,
+      "max_abs_gain": 0.0
+    },
+    {
+      "seed": 802,
+      "method": "ste",
+      "bits": 8,
+      "training_s": 1.0946688320036628,
+      "deployed_correct": 2042,
+      "deployed_cross_entropy": 0.6123391342595942,
+      "float_correct": 2042,
+      "float_cross_entropy": 0.6123046158129922,
+      "mean_stochastic_cross_entropy": 0.6123117248986207,
+      "max_abs_gain": 0.31759194216722886
+    },
+    {
+      "seed": 802,
+      "method": "conditional",
+      "bits": 2,
+      "training_s": 1.1670978870024555,
+      "deployed_correct": 1991,
+      "deployed_cross_entropy": 0.6547944285293217,
+      "float_correct": 2034,
+      "float_cross_entropy": 0.6823072026249346,
+      "mean_stochastic_cross_entropy": 0.7770321914844425,
+      "max_abs_gain": 0.3076095875795097
+    },
+    {
+      "seed": 802,
+      "method": "float",
+      "bits": null,
+      "training_s": 1.0323207359979278,
+      "deployed_correct": 2042,
+      "deployed_cross_entropy": 0.6122786339577151,
+      "float_correct": 2042,
+      "float_cross_entropy": 0.6122786339577151,
+      "mean_stochastic_cross_entropy": 0.6122786339577151,
+      "max_abs_gain": 0.3175584525826314
+    },
+    {
+      "seed": 802,
+      "method": "conditional",
+      "bits": 8,
+      "training_s": 1.2580759490010678,
+      "deployed_correct": 2042,
+      "deployed_cross_entropy": 0.6123460792669436,
+      "float_correct": 2042,
+      "float_cross_entropy": 0.6123060744291299,
+      "mean_stochastic_cross_entropy": 0.6123173103933711,
+      "max_abs_gain": 0.3175866472303487
+    },
+    {
+      "seed": 802,
+      "method": "ste",
+      "bits": 2,
+      "training_s": 1.0813672320000478,
+      "deployed_correct": 1980,
+      "deployed_cross_entropy": 0.6646723352071184,
+      "float_correct": 2034,
+      "float_cross_entropy": 0.6765123693803519,
+      "mean_stochastic_cross_entropy": 0.7720652054235301,
+      "max_abs_gain": 0.3203060439563361
+    },
+    {
+      "seed": 803,
+      "method": "head_only",
+      "bits": null,
+      "training_s": 0.8310619589974522,
+      "deployed_correct": 2057,
+      "deployed_cross_entropy": 0.7043325527134369,
+      "float_correct": 2057,
+      "float_cross_entropy": 0.7043325527134369,
+      "mean_stochastic_cross_entropy": 0.7043325527134369,
+      "max_abs_gain": 0.0
+    },
+    {
+      "seed": 803,
+      "method": "float",
+      "bits": null,
+      "training_s": 1.086360330999014,
+      "deployed_correct": 2052,
+      "deployed_cross_entropy": 0.6102750395744273,
+      "float_correct": 2052,
+      "float_cross_entropy": 0.6102750395744273,
+      "mean_stochastic_cross_entropy": 0.6102750395744273,
+      "max_abs_gain": 0.3173195246868291
+    },
+    {
+      "seed": 803,
+      "method": "conditional",
+      "bits": 8,
+      "training_s": 1.4946055260006688,
+      "deployed_correct": 2052,
+      "deployed_cross_entropy": 0.6103862793656534,
+      "float_correct": 2052,
+      "float_cross_entropy": 0.6103011046355017,
+      "mean_stochastic_cross_entropy": 0.6102723956701599,
+      "max_abs_gain": 0.3173526722001552
+    },
+    {
+      "seed": 803,
+      "method": "ste",
+      "bits": 8,
+      "training_s": 1.0175553630033392,
+      "deployed_correct": 2052,
+      "deployed_cross_entropy": 0.6103767959451589,
+      "float_correct": 2052,
+      "float_cross_entropy": 0.6102993175521512,
+      "mean_stochastic_cross_entropy": 0.6102670515038255,
+      "max_abs_gain": 0.31734522285486905
+    },
+    {
+      "seed": 803,
+      "method": "conditional",
+      "bits": 2,
+      "training_s": 1.224377821003145,
+      "deployed_correct": 2004,
+      "deployed_cross_entropy": 0.6510657058254646,
+      "float_correct": 2055,
+      "float_cross_entropy": 0.6783395041635778,
+      "mean_stochastic_cross_entropy": 0.7736309029283506,
+      "max_abs_gain": 0.3054065859748775
+    },
+    {
+      "seed": 803,
+      "method": "ste",
+      "bits": 2,
+      "training_s": 1.0296044670030824,
+      "deployed_correct": 1993,
+      "deployed_cross_entropy": 0.6597834503122103,
+      "float_correct": 2052,
+      "float_cross_entropy": 0.6724205505986365,
+      "mean_stochastic_cross_entropy": 0.7683631179564222,
+      "max_abs_gain": 0.3191711515767338
+    }
+  ]
+}
