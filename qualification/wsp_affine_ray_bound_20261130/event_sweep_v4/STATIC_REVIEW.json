@@ -1,0 +1,78 @@
+{
+  "closed_draft_findings": [
+    {
+      "issue": "Draft root run accessed missing Engine.values attribute.",
+      "resolution": "Current run reads one snapshot_values() per changed world and initial_value() for all world initial words.",
+      "resolved_in_run_sha256": "1f652e9db9887a6b52bfc5ffb21b6140a9c343011ab8931a560e1a5ca78dd160"
+    },
+    {
+      "issue": "Draft set COMPLETE before the summary write and did not reset status if that write failed.",
+      "resolution": "The exception branch explicitly resets status to FAILED and complete_parent_cover to false. Invalid engine last_attempt is separately retained when possible.",
+      "resolved_in_run_sha256": "1f652e9db9887a6b52bfc5ffb21b6140a9c343011ab8931a560e1a5ca78dd160"
+    }
+  ],
+  "executions": {
+    "DPs": 0,
+    "candidate_or_entropy_generation": 0,
+    "head_forwards": 0,
+    "models": 0,
+    "new_controls": 0,
+    "original_input_evaluations": 0
+  },
+  "findings": [
+    "Exact integer half-open event boundaries represent every inclusive nonempty necessary action window; zero-width key cells and ties at endpoints are retained. All state/world changes at one alpha are simultaneous.",
+    "The first mask is explicitly applied relative to the authenticated parent mask; later toggles update complete rows. Every retained current mask is nonempty and a subset of the fixed parent mask.",
+    "The per-job expected event count is checked against both authenticated composed metadata and newly derived event partition. Increasing gap-free endpoints and final right endpoint are enforced. Four jobs together require the separately frozen 315+991+315+958=2579 cover.",
+    "Incremental node evaluation calls the unchanged ordered action_value and lowest-action-index tie rule. Reverse topological queue order, immutable arithmetic graph copies, deduplicated pending nodes, and full-word change detection support equality with a full upper DP, conditional on the authenticated initial parent values.",
+    "Only legal nonzero-probability predecessors need propagation because original action_value explicitly skips zero-probability edges. Finite nonnegative edges and a strict topological order are checked. Signed-zero changes are retained as different words.",
+    "Whole prior request/protocol/owner/exit/archive and source pins are checked before numerical refinement. All predecessor members and arrays are fully authenticated, original graphs preserve declared 32-world order and 14413 states, and parent initial-word means reconcile exactly.",
+    "Original ray-frame metadata and original witness custody flags are reused without new lower-bound construction. Every authenticated old point in each current key cell guards against a reported upper below its exact observed objective.",
+    "Canonical JSON frames have bounded length, SHA, bounded complete decompression and explicit fsync after each cell. Completed cells remain reconstructible from authenticated parent arrays and stored deltas. An interrupted cell is not promoted to a completed key interval.",
+    "On failure, the source preserves completed-prefix facts and explicitly keeps the parent bound over uncovered keys. A later complete four-ray bound must also retain all16 unchanged dominated parents; this is not established merely by a single owner succeeding.",
+    "The per-cell possible-action masks are a necessary relaxation, not a proof of a feasible shared head. Exact averages of the original ordered F64 initial words are the specified objective; unrestricted147-dimensional, fresh-data and production claims remain false."
+  ],
+  "reviewer": "wsp_literature",
+  "schema": "hepta.alpha-event-sweep.independent-static-review.v1",
+  "scope_limits": [
+    "This is a static source review, not a new control run, actual execution, source freeze or provider qualification.",
+    "The current protocol/request and final four-owner composition have not yet been supplied for this review. They must bind these bodies, the four fixed parents, expected counts and all original input identities.",
+    "The numerical theorem retains the original RN/gradual-underflow and literal49 scoring assumptions. Version/RN/subnormal spot checks do not on their own certify a new numerical capsule.",
+    "No standalone H or model input is loaded by read_inputs. The complete old ray-frame container is nevertheless read and all embedded ZIP payloads are decompressed for CRC; it is not correct to call this zero raw archived-weight byte access. Only metadata stages are materialized as arrays for this consumer.",
+    "Storage or finalization errors can prevent a complete RESULT receipt; the outer owner and complete archive readback remain necessary. A failed or incomplete journal never establishes full coverage."
+  ],
+  "sources": {
+    "THEORY.md": {
+      "bytes": 5723,
+      "sha256": "d13545aab267ea061da1dacf185395c848f136b31085f7c4fb0a27935122aed4"
+    },
+    "events.py": {
+      "bytes": 3145,
+      "sha256": "8194c79b2e56f8e8debcecca336f4b2cdb0081f66e83130f470858889056f394"
+    },
+    "incremental/incremental_dp.py": {
+      "bytes": 9365,
+      "sha256": "2b1178067b53b9bdeab5913739e0f762ac90a725ead4013b4aab9fdf5630e195"
+    },
+    "incremental/ordered_dp.py": {
+      "bytes": 5705,
+      "sha256": "deac4774e46a685c2245989df26d4f1d09df75a46843ad1740e9fbf0737d9485"
+    },
+    "read_inputs.py": {
+      "bytes": 7925,
+      "sha256": "74f296ec053677164a43b74709883746c562e2639356e025ed8d855a8f92bb2c"
+    },
+    "reused/read_originals.py": {
+      "bytes": 8205,
+      "sha256": "a71c6f1ef9b2e056e2b9d1c571fb911442321d80bfc9391676ca84675490b848"
+    },
+    "run.py": {
+      "bytes": 9409,
+      "sha256": "1f652e9db9887a6b52bfc5ffb21b6140a9c343011ab8931a560e1a5ca78dd160"
+    },
+    "test_events.py": {
+      "bytes": 2379,
+      "sha256": "6461b77cf002551ddc5905233109653d1e48f6a939e5fac04563695a2f0c3fdd"
+    }
+  },
+  "status": "PASS_STATIC_SCOPE_NO_P0_P1"
+}

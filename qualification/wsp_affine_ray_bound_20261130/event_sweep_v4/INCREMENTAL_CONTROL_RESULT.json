@@ -1,0 +1,159 @@
+{
+  "actual_graph_or_owner_qualification": false,
+  "all_pass": true,
+  "body_cpu_seconds": 0.043539917000000004,
+  "body_wall_seconds": 0.043560259000514634,
+  "controls_run": 4,
+  "cost_scope": "Four manufactured controls and imports after the initial time import; final receipt write excluded.",
+  "cumulative_process_cpu_seconds": 0.05850799999999999,
+  "errors": 0,
+  "failures": 0,
+  "head_forwards": 0,
+  "hidden_forwards": 0,
+  "manufactured_reference_full_DPs": 11,
+  "model_forwards": 0,
+  "original_inputs_read": 0,
+  "original_policy_DPs": 0,
+  "records": [
+    {
+      "incremental_work": {
+        "incremental_apply_attempts": 4,
+        "incremental_graph_edges_attempted": 10,
+        "incremental_graph_validation_attempts": 8,
+        "incremental_graph_validations_completed": 1,
+        "incremental_legal_nonzero_edges_indexed": 6,
+        "injected_failure_prefix": {
+          "incremental_apply_attempts": 1,
+          "incremental_graph_edges_attempted": 2,
+          "incremental_graph_validation_attempts": 1,
+          "incremental_graph_validations_completed": 1,
+          "incremental_legal_nonzero_edges_indexed": 2,
+          "incremental_mask_updates_completed": 1,
+          "incremental_nodes_recompute_attempts": 1,
+          "incremental_nodes_recomputed": 1,
+          "incremental_queue_pushes_completed": 1,
+          "incremental_value_words_changed": 1,
+          "ordered_action_values_attempted": 2,
+          "ordered_action_values_completed": 2
+        }
+      },
+      "name": "test_invalid_topology_masks_and_budget_failure_are_fail_closed",
+      "reference_work": {
+        "ordered_action_values_attempted": 3,
+        "ordered_action_values_completed": 3,
+        "ordered_additions_completed": 2,
+        "ordered_edges_attempted": 2,
+        "ordered_edges_completed": 2,
+        "ordered_products_completed": 2,
+        "ordered_subtractions_completed": 2,
+        "relaxed_ordered_DPs_completed": 1,
+        "relaxed_ordered_value_nodes_completed": 3
+      }
+    },
+    {
+      "incremental_work": {
+        "incremental_apply_attempts": 4,
+        "incremental_apply_completed": 4,
+        "incremental_graph_edges_attempted": 2,
+        "incremental_graph_validation_attempts": 1,
+        "incremental_graph_validations_completed": 1,
+        "incremental_legal_nonzero_edges_indexed": 2,
+        "incremental_mask_updates_completed": 3,
+        "incremental_nodes_recompute_attempts": 7,
+        "incremental_nodes_recomputed": 7,
+        "incremental_queue_pushes_completed": 7,
+        "incremental_value_words_changed": 6,
+        "ordered_action_values_attempted": 9,
+        "ordered_action_values_completed": 9,
+        "ordered_additions_completed": 5,
+        "ordered_edges_attempted": 5,
+        "ordered_edges_completed": 5,
+        "ordered_products_completed": 5,
+        "ordered_subtractions_completed": 5
+      },
+      "name": "test_mask_add_remove_and_same_value_action_change",
+      "reference_work": {
+        "ordered_action_values_attempted": 14,
+        "ordered_action_values_completed": 14,
+        "ordered_additions_completed": 8,
+        "ordered_edges_attempted": 8,
+        "ordered_edges_completed": 8,
+        "ordered_products_completed": 8,
+        "ordered_subtractions_completed": 8,
+        "relaxed_ordered_DPs_completed": 4,
+        "relaxed_ordered_value_nodes_completed": 12
+      }
+    },
+    {
+      "incremental_work": {
+        "incremental_apply_attempts": 2,
+        "incremental_apply_completed": 2,
+        "incremental_graph_edges_attempted": 2,
+        "incremental_graph_validation_attempts": 2,
+        "incremental_graph_validations_completed": 2,
+        "incremental_legal_nonzero_edges_indexed": 1,
+        "incremental_mask_updates_completed": 2,
+        "incremental_nodes_recompute_attempts": 3,
+        "incremental_nodes_recomputed": 3,
+        "incremental_queue_pushes_completed": 3,
+        "incremental_value_words_changed": 2,
+        "ordered_action_values_attempted": 3,
+        "ordered_action_values_completed": 3,
+        "ordered_additions_completed": 1,
+        "ordered_edges_attempted": 1,
+        "ordered_edges_completed": 1,
+        "ordered_products_completed": 1,
+        "ordered_subtractions_completed": 1
+      },
+      "name": "test_signed_zero_words_propagate_but_zero_probability_does_not",
+      "reference_work": {
+        "ordered_action_values_attempted": 8,
+        "ordered_action_values_completed": 8,
+        "ordered_additions_completed": 2,
+        "ordered_edges_attempted": 2,
+        "ordered_edges_completed": 2,
+        "ordered_products_completed": 2,
+        "ordered_subtractions_completed": 2,
+        "relaxed_ordered_DPs_completed": 4,
+        "relaxed_ordered_value_nodes_completed": 8,
+        "zero_edges_skipped": 2
+      }
+    },
+    {
+      "incremental_work": {
+        "incremental_apply_attempts": 1,
+        "incremental_apply_completed": 1,
+        "incremental_graph_edges_attempted": 5,
+        "incremental_graph_validation_attempts": 1,
+        "incremental_graph_validations_completed": 1,
+        "incremental_legal_nonzero_edges_indexed": 5,
+        "incremental_mask_updates_completed": 2,
+        "incremental_nodes_recompute_attempts": 4,
+        "incremental_nodes_recomputed": 4,
+        "incremental_queue_pushes_completed": 4,
+        "incremental_value_words_changed": 4,
+        "ordered_action_values_attempted": 7,
+        "ordered_action_values_completed": 7,
+        "ordered_additions_completed": 5,
+        "ordered_edges_attempted": 5,
+        "ordered_edges_completed": 5,
+        "ordered_products_completed": 5,
+        "ordered_subtractions_completed": 5
+      },
+      "name": "test_simultaneous_ancestor_leaf_diamond_and_dormant_action",
+      "reference_work": {
+        "ordered_action_values_attempted": 12,
+        "ordered_action_values_completed": 12,
+        "ordered_additions_completed": 10,
+        "ordered_edges_attempted": 10,
+        "ordered_edges_completed": 10,
+        "ordered_products_completed": 10,
+        "ordered_subtractions_completed": 10,
+        "relaxed_ordered_DPs_completed": 2,
+        "relaxed_ordered_value_nodes_completed": 8
+      }
+    }
+  ],
+  "schema": "hepta-incremental-dp-manufactured-controls-v1",
+  "source_unchanged": true
+}
