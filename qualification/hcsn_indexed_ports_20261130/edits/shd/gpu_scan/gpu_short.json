@@ -1,0 +1,513 @@
+{
+  "device": "AMD Radeon 8060S Graphics",
+  "torch": "2.13.0+rocm10.0.0",
+  "hip": "7.15.26333",
+  "probe": 4150784.0,
+  "free_total_initial_bytes": [
+    106319249408,
+    107374182400
+  ],
+  "properties": "_CudaDeviceProperties(name='AMD Radeon 8060S Graphics', major=11, minor=5, gcnArchName='gfx1151', total_memory=102400MB, multi_processor_count=20, uuid=58580000-0000-0000-0000-000000000000, pci_bus_id=196, pci_device_id=0, pci_domain_id=0, L2_cache_size=2MB)",
+  "rows": {
+    "48_float32": {
+      "fused": {
+        "kernel_fwd": {
+          "seconds": [
+            8.730299305170774e-05,
+            7.328699575737119e-05,
+            9.352499910164624e-05
+          ],
+          "median_seconds": 8.730299305170774e-05,
+          "max_extra_torch_allocated_bytes": 184320
+        },
+        "kernel_fwd_bwd": {
+          "seconds": [
+            0.00018451600044500083,
+            0.00018489500507712364,
+            0.00014195500989444554
+          ],
+          "median_seconds": 0.00018451600044500083,
+          "max_extra_torch_allocated_bytes": 1475584
+        },
+        "two_layer_fwd": {
+          "seconds": [
+            0.0008516439993400127,
+            0.0008367550035472959,
+            0.0009112249972531572
+          ],
+          "median_seconds": 0.0008516439993400127,
+          "max_extra_torch_allocated_bytes": 9527808
+        },
+        "two_layer_fwd_bwd": {
+          "seconds": [
+            0.0020452269964152947,
+            0.0020400770008563995,
+            0.0018623639916768298
+          ],
+          "median_seconds": 0.0020400770008563995,
+          "max_extra_torch_allocated_bytes": 14074368
+        }
+      },
+      "tree": {
+        "kernel_fwd": {
+          "seconds": [
+            0.000640968995867297,
+            0.0005178290011826903,
+            0.0006166140083223581
+          ],
+          "median_seconds": 0.0006166140083223581,
+          "max_extra_torch_allocated_bytes": 1103360
+        },
+        "kernel_fwd_bwd": {
+          "seconds": [
+            0.0016633729974273592,
+            0.0016918449982767925,
+            0.001761576990247704
+          ],
+          "median_seconds": 0.0016918449982767925,
+          "max_extra_torch_allocated_bytes": 3503104
+        },
+        "two_layer_fwd": {
+          "seconds": [
+            0.0019214560015825555,
+            0.001873935994808562,
+            0.0016444369975943118
+          ],
+          "median_seconds": 0.001873935994808562,
+          "max_extra_torch_allocated_bytes": 9527808
+        },
+        "two_layer_fwd_bwd": {
+          "seconds": [
+            0.005714812999940477,
+            0.005180492997169495,
+            0.005225418004556559
+          ],
+          "median_seconds": 0.005225418004556559,
+          "max_extra_torch_allocated_bytes": 15884800
+        }
+      },
+      "comparison": {
+        "loss": 3.0929973125457764,
+        "loss_diff": 2.384185791015625e-07,
+        "outputs": {
+          "wall": {
+            "max_abs": 7.62939453125e-06,
+            "relative_l2": 8.831701509933241e-09
+          },
+          "upper_state": {
+            "max_abs": 2.086162567138672e-07,
+            "relative_l2": 1.4877047088381846e-07
+          },
+          "upper_native_ports": {
+            "max_abs": 6.556510925292969e-07,
+            "relative_l2": 1.5173639785783202e-07
+          },
+          "class_logits": {
+            "max_abs": 2.086162567138672e-07,
+            "relative_l2": 2.579798851801154e-07
+          }
+        },
+        "gradients": {
+          "lower_mixer": {
+            "max_abs": 1.280568540096283e-09,
+            "relative_l2": 4.661017132696926e-07
+          },
+          "upper_gain": {
+            "max_abs": 4.656612873077393e-10,
+            "relative_l2": 2.783382280761528e-07
+          },
+          "head_weight": {
+            "max_abs": 4.0978193283081055e-08,
+            "relative_l2": 1.8245398065296789e-07
+          },
+          "head_bias": {
+            "max_abs": 7.450580596923828e-09,
+            "relative_l2": 6.124864503725808e-08
+          }
+        }
+      },
+      "fused_vs_float64": {
+        "outputs": [
+          6.09754281214317e-08,
+          2.1698948187781871e-07,
+          4.290945901735982e-07,
+          5.35751298980865e-07
+        ],
+        "gradients": [
+          7.257821893080109e-06,
+          8.528809381257566e-06,
+          4.037224215289798e-07,
+          1.0029201177364781e-07
+        ]
+      }
+    },
+    "48_float64": {
+      "fused": {
+        "kernel_fwd": {
+          "seconds": [
+            9.635998867452145e-05,
+            0.00010967500566039234,
+            8.58309940667823e-05
+          ],
+          "median_seconds": 9.635998867452145e-05,
+          "max_extra_torch_allocated_bytes": 368640
+        },
+        "kernel_fwd_bwd": {
+          "seconds": [
+            0.00021553300030063838,
+            0.0002598160062916577,
+            0.00021338900842238218
+          ],
+          "median_seconds": 0.00021553300030063838,
+          "max_extra_torch_allocated_bytes": 2950144
+        },
+        "two_layer_fwd": {
+          "seconds": [
+            0.001402463996782899,
+            0.0012546180078061298,
+            0.0014377810002770275
+          ],
+          "median_seconds": 0.001402463996782899,
+          "max_extra_torch_allocated_bytes": 18931712
+        },
+        "two_layer_fwd_bwd": {
+          "seconds": [
+            0.0028598009957931936,
+            0.0025549209967721254,
+            0.002602840992040001
+          ],
+          "median_seconds": 0.002602840992040001,
+          "max_extra_torch_allocated_bytes": 28024832
+        }
+      },
+      "tree": {
+        "kernel_fwd": {
+          "seconds": [
+            0.003992601006757468,
+            0.0009603159996913746,
+            0.0009405099990544841
+          ],
+          "median_seconds": 0.0009603159996913746,
+          "max_extra_torch_allocated_bytes": 2204160
+        },
+        "kernel_fwd_bwd": {
+          "seconds": [
+            0.0027088179922429845,
+            0.0026738939923234284,
+            0.0027649140101857483
+          ],
+          "median_seconds": 0.0027088179922429845,
+          "max_extra_torch_allocated_bytes": 7005184
+        },
+        "two_layer_fwd": {
+          "seconds": [
+            0.003407976997550577,
+            0.003372711013071239,
+            0.0034304389992030337
+          ],
+          "median_seconds": 0.003407976997550577,
+          "max_extra_torch_allocated_bytes": 18931712
+        },
+        "two_layer_fwd_bwd": {
+          "seconds": [
+            0.008463346006465144,
+            0.008583079994423315,
+            0.009074429995962419
+          ],
+          "median_seconds": 0.008583079994423315,
+          "max_extra_torch_allocated_bytes": 31642112
+        }
+      },
+      "comparison": {
+        "loss": 3.0929975306329736,
+        "loss_diff": 0.0,
+        "outputs": {
+          "wall": {
+            "max_abs": 2.842170943040401e-14,
+            "relative_l2": 1.4047140670024703e-17
+          },
+          "upper_state": {
+            "max_abs": 3.885780586188048e-16,
+            "relative_l2": 2.450395251209157e-16
+          },
+          "upper_native_ports": {
+            "max_abs": 1.0547118733938987e-15,
+            "relative_l2": 2.591722031396443e-16
+          },
+          "class_logits": {
+            "max_abs": 3.3306690738754696e-16,
+            "relative_l2": 4.0671111042851423e-16
+          }
+        },
+        "gradients": {
+          "lower_mixer": {
+            "max_abs": 1.5178830414797062e-18,
+            "relative_l2": 6.076798000406164e-16
+          },
+          "upper_gain": {
+            "max_abs": 1.0842021724855044e-18,
+            "relative_l2": 4.749945040485684e-16
+          },
+          "head_weight": {
+            "max_abs": 6.245004513516506e-17,
+            "relative_l2": 3.270761805513928e-16
+          },
+          "head_bias": {
+            "max_abs": 2.7755575615628914e-17,
+            "relative_l2": 1.3870820245321566e-16
+          }
+        }
+      }
+    },
+    "240_float32": {
+      "fused": {
+        "kernel_fwd": {
+          "seconds": [
+            0.0003305489954072982,
+            0.0002586539922049269,
+            0.00033687100221868604
+          ],
+          "median_seconds": 0.0003305489954072982,
+          "max_extra_torch_allocated_bytes": 921600
+        },
+        "kernel_fwd_bwd": {
+          "seconds": [
+            0.000870217991177924,
+            0.000939717996516265,
+            0.0008806170080788434
+          ],
+          "median_seconds": 0.0008806170080788434,
+          "max_extra_torch_allocated_bytes": 7373824
+        },
+        "two_layer_fwd": {
+          "seconds": [
+            0.003441740002017468,
+            0.0033626219956204295,
+            0.003206269000656903
+          ],
+          "median_seconds": 0.0033626219956204295,
+          "max_extra_torch_allocated_bytes": 47620608
+        },
+        "two_layer_fwd_bwd": {
+          "seconds": [
+            0.007164374997955747,
+            0.006490244995802641,
+            0.00612193500273861
+          ],
+          "median_seconds": 0.006490244995802641,
+          "max_extra_torch_allocated_bytes": 70353408
+        }
+      },
+      "tree": {
+        "kernel_fwd": {
+          "seconds": [
+            0.0023686519998591393,
+            0.002229912002803758,
+            0.0023344479996012524
+          ],
+          "median_seconds": 0.0023344479996012524,
+          "max_extra_torch_allocated_bytes": 5671936
+        },
+        "kernel_fwd_bwd": {
+          "seconds": [
+            0.004229073005262762,
+            0.004332536002038978,
+            0.0045451640035025775
+          ],
+          "median_seconds": 0.004332536002038978,
+          "max_extra_torch_allocated_bytes": 18244096
+        },
+        "two_layer_fwd": {
+          "seconds": [
+            0.006853403989225626,
+            0.019681967998621985,
+            0.0064153940038522705
+          ],
+          "median_seconds": 0.006853403989225626,
+          "max_extra_torch_allocated_bytes": 47620608
+        },
+        "two_layer_fwd_bwd": {
+          "seconds": [
+            0.013976571994135156,
+            0.013828745999489911,
+            0.013670370011823252
+          ],
+          "median_seconds": 0.013828745999489911,
+          "max_extra_torch_allocated_bytes": 81730048
+        }
+      },
+      "comparison": {
+        "loss": 3.111748218536377,
+        "loss_diff": 0.0,
+        "outputs": {
+          "wall": {
+            "max_abs": 1.52587890625e-05,
+            "relative_l2": 1.7199715411807097e-08
+          },
+          "upper_state": {
+            "max_abs": 1.0728836059570312e-06,
+            "relative_l2": 9.163459475354912e-07
+          },
+          "upper_native_ports": {
+            "max_abs": 1.9669532775878906e-06,
+            "relative_l2": 9.368341845897395e-07
+          },
+          "class_logits": {
+            "max_abs": 1.0132789611816406e-06,
+            "relative_l2": 1.0978161094410807e-06
+          }
+        },
+        "gradients": {
+          "lower_mixer": {
+            "max_abs": 4.394678398966789e-09,
+            "relative_l2": 2.269493126308466e-06
+          },
+          "upper_gain": {
+            "max_abs": 6.495974957942963e-08,
+            "relative_l2": 1.1807055280826755e-05
+          },
+          "head_weight": {
+            "max_abs": 1.564621925354004e-07,
+            "relative_l2": 1.0494899383823907e-06
+          },
+          "head_bias": {
+            "max_abs": 4.470348358154297e-08,
+            "relative_l2": 2.505013190682561e-07
+          }
+        }
+      },
+      "fused_vs_float64": {
+        "outputs": [
+          5.890865875916633e-08,
+          1.0242417468127663e-06,
+          1.1760668236135797e-06,
+          1.267954588958816e-06
+        ],
+        "gradients": [
+          4.251311543913582e-05,
+          2.2385931457572013e-05,
+          1.2741754354801946e-06,
+          3.121807008979613e-07
+        ]
+      }
+    },
+    "240_float64": {
+      "fused": {
+        "kernel_fwd": {
+          "seconds": [
+            0.0004068609996465966,
+            0.0003403870068723336,
+            0.00036476299283094704
+          ],
+          "median_seconds": 0.00036476299283094704,
+          "max_extra_torch_allocated_bytes": 1843200
+        },
+        "kernel_fwd_bwd": {
+          "seconds": [
+            0.0010233649954898283,
+            0.001012654000078328,
+            0.0010216319933533669
+          ],
+          "median_seconds": 0.0010216319933533669,
+          "max_extra_torch_allocated_bytes": 14746624
+        },
+        "two_layer_fwd": {
+          "seconds": [
+            0.005544585001189262,
+            0.0050046240066876635,
+            0.005351202009478584
+          ],
+          "median_seconds": 0.005351202009478584,
+          "max_extra_torch_allocated_bytes": 95322112
+        },
+        "two_layer_fwd_bwd": {
+          "seconds": [
+            0.01027213099587243,
+            0.0107753829943249,
+            0.010433092000312172
+          ],
+          "median_seconds": 0.010433092000312172,
+          "max_extra_torch_allocated_bytes": 140787712
+        }
+      },
+      "tree": {
+        "kernel_fwd": {
+          "seconds": [
+            0.004713941001682542,
+            0.00445482500072103,
+            0.0043410719954408705
+          ],
+          "median_seconds": 0.00445482500072103,
+          "max_extra_torch_allocated_bytes": 11578880
+        },
+        "kernel_fwd_bwd": {
+          "seconds": [
+            0.011465914998552762,
+            0.010902470006840304,
+            0.010800219009979628
+          ],
+          "median_seconds": 0.010902470006840304,
+          "max_extra_torch_allocated_bytes": 36389376
+        },
+        "two_layer_fwd": {
+          "seconds": [
+            0.012296208005864173,
+            0.013040179997915402,
+            0.013700064999284223
+          ],
+          "median_seconds": 0.013040179997915402,
+          "max_extra_torch_allocated_bytes": 95322112
+        },
+        "two_layer_fwd_bwd": {
+          "seconds": [
+            0.03635636800026987,
+            0.034808611002517864,
+            0.03587813299964182
+          ],
+          "median_seconds": 0.03587813299964182,
+          "max_extra_torch_allocated_bytes": 162779648
+        }
+      },
+      "comparison": {
+        "loss": 3.1117486439390696,
+        "loss_diff": 0.0,
+        "outputs": {
+          "wall": {
+            "max_abs": 1.4210854715202004e-14,
+            "relative_l2": 3.704467678478053e-17
+          },
+          "upper_state": {
+            "max_abs": 1.2212453270876722e-15,
+            "relative_l2": 7.912985899392543e-16
+          },
+          "upper_native_ports": {
+            "max_abs": 2.55351295663786e-15,
+            "relative_l2": 8.447928060443559e-16
+          },
+          "class_logits": {
+            "max_abs": 1.0547118733938987e-15,
+            "relative_l2": 1.0670484298875713e-15
+          }
+        },
+        "gradients": {
+          "lower_mixer": {
+            "max_abs": 2.710505431213761e-18,
+            "relative_l2": 1.8345369702376974e-15
+          },
+          "upper_gain": {
+            "max_abs": 4.228388472693467e-18,
+            "relative_l2": 1.823585355504882e-15
+          },
+          "head_weight": {
+            "max_abs": 1.942890293094024e-16,
+            "relative_l2": 9.324364952861536e-16
+          },
+          "head_bias": {
+            "max_abs": 4.163336342344337e-17,
+            "relative_l2": 2.371055028737984e-16
+          }
+        }
+      }
+    }
+  }
+}
