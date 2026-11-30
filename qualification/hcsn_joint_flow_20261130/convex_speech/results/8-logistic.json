@@ -1,0 +1,116 @@
+{
+  "precision": "8",
+  "method": "logistic",
+  "selected": [
+    {
+      "lam": 0.01,
+      "solver": {
+        "penalty": 0.01,
+        "lbfgs_iterations": 500,
+        "lbfgs_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+        "lbfgs_residual": 2.0409309979223375e-05,
+        "polish_steps": [
+          {
+            "cg_iterations": 499,
+            "cg_status": 0,
+            "step": 1.0
+          },
+          {
+            "cg_iterations": 748,
+            "cg_status": 0,
+            "step": 1.0
+          }
+        ],
+        "final_gradient_inf": 2.6084867594249355e-10,
+        "objective": 0.022384666510081336,
+        "original_objective": 0.02238466651007994,
+        "reparam_error": 1.394717674685353e-15
+      },
+      "scale": 0.8365576258715179,
+      "validation": {
+        "correct": 1293,
+        "ce": 0.07246831432009879,
+        "brier": 0.033499849514420546,
+        "prediction_digest": "565cbbc8e02f373701f2baa215f58ffd3539c7c4833df2e6481bcc08e3d7adf2"
+      }
+    },
+    {
+      "lam": 1.0,
+      "solver": {
+        "penalty": 1.0,
+        "lbfgs_iterations": 191,
+        "lbfgs_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "lbfgs_residual": 1.3112534633012507e-08,
+        "polish_steps": [],
+        "final_gradient_inf": 1.3112534633012507e-08,
+        "objective": 0.22490932150006804,
+        "original_objective": 0.22490932150006854,
+        "reparam_error": 4.996003610813204e-16
+      },
+      "scale": 1.9076026174785072,
+      "validation": {
+        "correct": 1283,
+        "ce": 0.09479917079763195,
+        "brier": 0.04542751171930221,
+        "prediction_digest": "c43daec3694ed4109455d41422253433fbe6bea006124f429e0d9499c591240c"
+      }
+    },
+    {
+      "lam": 100.0,
+      "solver": {
+        "penalty": 100.0,
+        "lbfgs_iterations": 34,
+        "lbfgs_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+        "lbfgs_residual": 1.2084868778112592e-08,
+        "polish_steps": [],
+        "final_gradient_inf": 1.2084868778112592e-08,
+        "objective": 1.4744591268985796,
+        "original_objective": 1.4744591268985794,
+        "reparam_error": 2.220446049250313e-16
+      },
+      "scale": 5.073048353750728,
+      "validation": {
+        "correct": 1185,
+        "ce": 0.29145078776614425,
+        "brier": 0.14529488497879378,
+        "prediction_digest": "414ff3cdd32f086a4a2b89e34372142f43d3b3dd772b47f53904f5e6376db9cf"
+      }
+    }
+  ],
+  "lambda_selected": 0.01,
+  "scale": 0.8365576258715179,
+  "final_solver": {
+    "penalty": 0.01,
+    "lbfgs_iterations": 500,
+    "lbfgs_message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+    "lbfgs_residual": 1.035003584730333e-05,
+    "polish_steps": [
+      {
+        "cg_iterations": 533,
+        "cg_status": 0,
+        "step": 1.0
+      },
+      {
+        "cg_iterations": 715,
+        "cg_status": 0,
+        "step": 1.0
+      }
+    ],
+    "final_gradient_inf": 7.336633015777404e-10,
+    "objective": 0.022307096193205887,
+    "original_objective": 0.02230709619320604,
+    "reparam_error": 1.5265566588595902e-16
+  },
+  "held": {
+    "correct": 2092,
+    "ce": 0.15813099227259483,
+    "brier": 0.07488705436319376,
+    "prediction_digest": "f7ae4a6a135b08b4ae26af70c74ded9e734c8309b86c4684f751c0a0ba80e216"
+  },
+  "feature_s": 0.4617530489995261,
+  "selection_s": 10.733717710005294,
+  "final_fit_s": 10.00848745899566,
+  "total_s": 21.20395821800048,
+  "source_sha256": "817f096cbbfc8b0b35c995319961546cfabbd5c5405dbacd2d08515c2b3f40ca",
+  "weights_sha256": "68c670015590b2b9888215c0f19530dbf4d101424e997cc7feb7f4d28e783d61"
+}

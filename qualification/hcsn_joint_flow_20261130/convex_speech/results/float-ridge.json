@@ -1,0 +1,62 @@
+{
+  "precision": "float",
+  "method": "ridge",
+  "selected": [
+    {
+      "lam": 0.01,
+      "solver": {
+        "penalty": 0.01
+      },
+      "scale": 14.7101382820439,
+      "validation": {
+        "correct": 1284,
+        "ce": 0.09345070818360472,
+        "brier": 0.044425557446124246,
+        "prediction_digest": "8f596d7f76e1d8be9f0f25da356b002e1967013d8d4b175c158b03e3a979b0b0"
+      }
+    },
+    {
+      "lam": 1.0,
+      "solver": {
+        "penalty": 1.0
+      },
+      "scale": 14.63917683716196,
+      "validation": {
+        "correct": 1275,
+        "ce": 0.11871758274692545,
+        "brier": 0.0558759902626844,
+        "prediction_digest": "b214c07735965cd22d18201fdebc7fbe45953a7bb76c577c9c8578d856128522"
+      }
+    },
+    {
+      "lam": 100.0,
+      "solver": {
+        "penalty": 100.0
+      },
+      "scale": 18.85071275885591,
+      "validation": {
+        "correct": 1224,
+        "ce": 0.23297525077700296,
+        "brier": 0.1120084890671853,
+        "prediction_digest": "49461000d91919b2bfbef42a711d555d08936bc666679887516fadab51af8448"
+      }
+    }
+  ],
+  "lambda_selected": 0.01,
+  "scale": 14.7101382820439,
+  "final_solver": {
+    "penalty": 0.01
+  },
+  "held": {
+    "correct": 2085,
+    "ce": 0.1781510351336262,
+    "brier": 0.08172404861736632,
+    "prediction_digest": "0a77a6edadd194193da22ec098f364450f9e1fa7e17c326c9513740b6071a631"
+  },
+  "feature_s": 0.45833985100034624,
+  "selection_s": 0.06849278700246941,
+  "final_fit_s": 0.014291522995335981,
+  "total_s": 0.5411241609981516,
+  "source_sha256": "817f096cbbfc8b0b35c995319961546cfabbd5c5405dbacd2d08515c2b3f40ca",
+  "weights_sha256": "fc9ff7b2e43b52cb0e8e203e0ae69e39ff4a38b19cfe61a81fb36a15154b4f06"
+}
