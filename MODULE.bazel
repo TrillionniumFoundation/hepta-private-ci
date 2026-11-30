@@ -367,6 +367,17 @@ crate.annotation(
         "-Coverflow-checks=on",
     ],
 )
+# Match the measured Cargo test configuration for Matrix KDF on Bazel.
+crate.annotation(
+    crate = "sha2",
+    repositories = ["crates"],
+    rustc_flags = [
+        "-Copt-level=3",
+        "-Cdebug-assertions=on",
+        "-Coverflow-checks=on",
+    ],
+    version = "0.11.0",
+)
 crate.annotation(
     # rules_rust appends CFLAGS without replacing the toolchain flags.
     build_script_env = {

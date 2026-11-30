@@ -1,0 +1,73 @@
+name: HIA Intel Matrix SHA2 diagnostic
+on:
+  push:
+    branches: ["codex/hia-intel-matrix-sha2-20261130-57e0"]
+permissions:
+  contents: read
+jobs:
+  matrix-storage:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline, candidate]
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    environment:
+      name: bazel
+      deployment: false
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ matrix.variant == 'baseline' && '0f67400c3d714374ac33bc3ea2f4389d3d79113d' || github.sha }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: 1.96.0
+      - uses: ./.github/actions/prepare-bazel-ci
+        with:
+          target: x86_64-apple-darwin
+          cache-scope: hia-intel-matrix-sha2
+      - name: Verify exact source and generate actual diagnostic lock
+        shell: bash
+        env:
+          EXPECTED_HEAD: ${{ matrix.variant == 'baseline' && '0f67400c3d714374ac33bc3ea2f4389d3d79113d' || github.sha }}
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          evidence="$RUNNER_TEMP/hia-intel-matrix-sha2"
+          mkdir -p "$evidence"
+          git rev-parse HEAD HEAD^{tree} > "$evidence/source.txt"
+          git hash-object codex-rs/Cargo.lock MODULE.bazel MODULE.bazel.lock > "$evidence/preimage.txt"
+          test "$(git hash-object codex-rs/Cargo.lock)" = 0aef79de410ae57d5bfc09cb5bcf862ed0fe8e69
+          cp MODULE.bazel.lock "$evidence/before.lock"
+          just bazel-lock-update 2>&1 | tee "$evidence/lock-update.log"
+          just bazel-lock-check 2>&1 | tee "$evidence/lock-check.log"
+          cp MODULE.bazel.lock "$evidence/after.lock"
+          git diff --binary > "$evidence/generated-lock.patch"
+          python3 - <<'PY'
+          import os, subprocess
+          changes = subprocess.check_output(["git", "diff", "--name-only"], text=True).splitlines()
+          assert not set(changes) - {"MODULE.bazel.lock"}, changes
+          if os.environ["VARIANT"] == "baseline":
+              assert not changes, changes
+          PY
+      - name: Execute original failing storage upgrade target without retries
+        shell: bash
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        run: |
+          set -euo pipefail
+          ./.github/scripts/run-bazel-ci.sh --print-failed-action-summary --print-failed-test-logs -- \
+            test --nocache_test_results --flaky_test_attempts=1 --test_output=all -- \
+            //codex-rs/hepta-matrix-sdk:hepta-matrix-sdk-storage_upgrade-test \
+            2>&1 | tee "$RUNNER_TEMP/hia-intel-matrix-sha2/tests.log"
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        if: always() && !cancelled()
+        with:
+          name: hia-intel-matrix-sha2-${{ matrix.variant }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/hia-intel-matrix-sha2
+            ${{ runner.temp }}/bazel-execution-logs
+          if-no-files-found: error
