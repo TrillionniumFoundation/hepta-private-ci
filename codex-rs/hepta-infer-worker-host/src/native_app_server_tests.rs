@@ -488,7 +488,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
             std::path::Path::new(&binary_name),
         )?
     } else {
-        return Err("real source-built Codex executable path is not configured".into());
+        codex_utils_cargo_bin::cargo_bin("codex")?
     };
     let host = CognitiveTestHost::start(
         root,
