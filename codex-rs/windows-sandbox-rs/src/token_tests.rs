@@ -262,6 +262,48 @@ fn workspace_capabilities_deny_writes_and_deletes_under_broad_identity_aces() ->
     });
     let (outside_read, refused) = {
         let _impersonation = unsafe { Impersonation::enter(token.0)? };
+        // Observe the native access checks before the original mutating operations.
+        // A successful open does not delete anything; the original assertions below
+        // still exercise real deletion, including the parent-directory access path.
+        use std::os::windows::fs::OpenOptionsExt;
+        use windows_sys::Win32::Storage::FileSystem::FILE_DELETE_CHILD;
+        use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_BACKUP_SEMANTICS;
+        use windows_sys::Win32::Storage::FileSystem::FILE_READ_DATA;
+        use windows_sys::Win32::Storage::FileSystem::FILE_WRITE_DATA;
+
+        for (label, root, file_name, directory_name) in [
+            ("allowed", &allowed[0], "delete.txt", "delete-dir"),
+            ("outside", &outside, "keep.txt", "keep-dir"),
+        ] {
+            let file = root.join(file_name);
+            let directory = root.join(directory_name);
+            for (name, path, access, flags) in [
+                ("file_read", file.as_path(), FILE_READ_DATA, 0),
+                ("file_write", file.as_path(), FILE_WRITE_DATA, 0),
+                ("file_delete", file.as_path(), DELETE, 0),
+                (
+                    "directory_delete",
+                    directory.as_path(),
+                    DELETE,
+                    FILE_FLAG_BACKUP_SEMANTICS,
+                ),
+                (
+                    "parent_delete_child",
+                    root.as_path(),
+                    FILE_DELETE_CHILD,
+                    FILE_FLAG_BACKUP_SEMANTICS,
+                ),
+            ] {
+                let result = std::fs::OpenOptions::new()
+                    .access_mode(access)
+                    .custom_flags(flags)
+                    .open(path);
+                eprintln!(
+                    "workspace_access_probe {label} {name} mask={access:#010x}: {:?}",
+                    result.as_ref().err().map(|error| error.raw_os_error()),
+                );
+            }
+        }
         for path in &allowed {
             std::fs::write(path.join("created.txt"), "allowed")?;
             std::fs::remove_file(path.join("delete.txt"))?;
