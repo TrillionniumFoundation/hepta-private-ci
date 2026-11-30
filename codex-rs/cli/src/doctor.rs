@@ -40,6 +40,7 @@ use codex_core::config::ConfigOverrides;
 use codex_core::config::find_codex_home;
 use codex_features::FEATURES;
 use codex_http_client::ClientRouteClass;
+use codex_http_client::HttpClient;
 use codex_http_client::HttpClientFactory;
 use codex_http_client::OutboundProxyPolicy;
 use codex_http_client::RouteAwareClientPool;
@@ -2915,17 +2916,22 @@ async fn mcp_http_probe_url(url: &str) -> Result<String, String> {
 }
 
 async fn mcp_http_probe_url_with_timeout(url: &str, timeout: Duration) -> Result<String, String> {
-    match http_probe_url_with_timeout(url, timeout).await {
+    let client = create_client_without_request_logging();
+    match http_probe_url_with_timeout(&client, url, timeout).await {
         Ok(status) => Ok(status),
-        Err(head_err) => match http_get_probe_url_with_timeout(url, timeout).await {
+        Err(head_err) => match http_get_probe_url_with_timeout(&client, url, timeout).await {
             Ok(status) => Ok(status),
             Err(get_err) => Err(format!("HEAD {head_err}; GET {get_err}")),
         },
     }
 }
 
-async fn http_probe_url_with_timeout(url: &str, timeout: Duration) -> Result<String, String> {
-    let response = create_client_without_request_logging()
+async fn http_probe_url_with_timeout(
+    client: &HttpClient,
+    url: &str,
+    timeout: Duration,
+) -> Result<String, String> {
+    let response = client
         .head(url)
         .timeout(timeout)
         .send()
@@ -2944,14 +2950,22 @@ async fn http_probe_url_with_timeout(url: &str, timeout: Duration) -> Result<Str
     Ok(format!("HTTP {}", response.status().as_u16()))
 }
 
-async fn http_get_probe_url_with_timeout(url: &str, timeout: Duration) -> Result<String, String> {
-    http_get_probe_status_with_timeout(url, timeout)
+async fn http_get_probe_url_with_timeout(
+    client: &HttpClient,
+    url: &str,
+    timeout: Duration,
+) -> Result<String, String> {
+    http_get_probe_status_with_timeout(client, url, timeout)
         .await
         .map(|status| format!("HTTP {status}"))
 }
 
-async fn http_get_probe_status_with_timeout(url: &str, timeout: Duration) -> Result<u16, String> {
-    let response = create_client_without_request_logging()
+async fn http_get_probe_status_with_timeout(
+    client: &HttpClient,
+    url: &str,
+    timeout: Duration,
+) -> Result<u16, String> {
+    let response = client
         .get(url)
         .timeout(timeout)
         .send()
@@ -3959,9 +3973,12 @@ mod tests {
                 .expect("write response");
         });
 
-        let status =
-            http_probe_url_with_timeout(&format!("http://{addr}/mcp"), Duration::from_secs(3))
-                .await;
+        let status = http_probe_url_with_timeout(
+            &create_client_without_request_logging(),
+            &format!("http://{addr}/mcp"),
+            Duration::from_secs(3),
+        )
+        .await;
         server.join().expect("probe server thread should finish");
 
         assert_eq!(status, Ok("HTTP 405".to_string()));
@@ -3971,24 +3988,43 @@ mod tests {
     async fn mcp_http_probe_falls_back_to_get_when_head_times_out() {
         let listener = TcpListener::bind("127.0.0.1:0").expect("bind test listener");
         let addr = listener.local_addr().expect("listener address");
+        let (ready_tx, ready_rx) = std::sync::mpsc::sync_channel(0);
         let server = std::thread::spawn(move || {
-            let (mut head_stream, _) = listener.accept().expect("accept HEAD probe request");
-            let head = std::thread::spawn(move || {
-                let mut request = [0; 1024];
-                let _ = head_stream.read(&mut request);
-                std::thread::sleep(Duration::from_millis(50));
-            });
+            use std::io::BufRead;
 
+            let read_request = |stream: &mut std::net::TcpStream, method: &str| {
+                let mut reader = std::io::BufReader::new(stream);
+                let mut line = String::new();
+                reader.read_line(&mut line).expect("read request line");
+                assert!(line.starts_with(method), "unexpected request: {line:?}");
+                loop {
+                    line.clear();
+                    let count = reader.read_line(&mut line).expect("read request header");
+                    assert_ne!(count, 0, "incomplete HTTP request");
+                    if line == "\r\n" {
+                        break;
+                    }
+                }
+            };
+            ready_tx.send(()).expect("probe server ready");
+            let (mut head_stream, _) = listener.accept().expect("accept HEAD probe request");
+            let head_started = Instant::now();
+            read_request(&mut head_stream, "HEAD /mcp ");
+
+            // Keep HEAD unanswered while accepting GET. Do not spawn a new thread
+            // on the critical path of the original ten-millisecond timeout.
             let (mut get_stream, _) = listener.accept().expect("accept GET probe request");
-            let mut request = [0; 1024];
-            let _ = get_stream.read(&mut request);
+            read_request(&mut get_stream, "GET /mcp ");
             get_stream
                 .write_all(
                     b"HTTP/1.1 405 Method Not Allowed\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
                 )
                 .expect("write response");
-            head.join().expect("HEAD holder should finish");
+            drop(get_stream);
+            std::thread::sleep(Duration::from_millis(50).saturating_sub(head_started.elapsed()));
+            drop(head_stream);
         });
+        ready_rx.recv().expect("probe server ready");
 
         let status = mcp_http_probe_url_with_timeout(
             &format!("http://{addr}/mcp"),
