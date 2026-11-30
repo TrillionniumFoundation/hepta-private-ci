@@ -406,7 +406,27 @@ async fn repo_ancestry_without_project_marker_does_not_walk_parents() {
     fs::create_dir_all(outer.join(".agents/skills")).expect("create outer skills");
     fs::create_dir_all(cwd.join(".agents/skills")).expect("create cwd skills");
 
-    let roots = repo_agents_skill_roots(Some(Arc::clone(&LOCAL_FS)), &stack(Vec::new()), &cwd)
+    // The host temporary directory may itself be inside a Git repository.
+    // Probe a unique absent marker so the real ancestor walk still runs.
+    let marker = format!(
+        "absent-project-marker-{}",
+        temp_dir
+            .path()
+            .file_name()
+            .expect("temporary directory name")
+            .to_string_lossy()
+    );
+    for ancestor in cwd.ancestors() {
+        assert!(!ancestor.join(&marker).try_exists().expect("probe marker"));
+    }
+    let mut config = empty_config();
+    config["project_root_markers"] = toml::Value::Array(vec![toml::Value::String(marker)]);
+    let config_stack = stack(vec![ConfigLayerEntry::new(
+        ConfigLayerSource::SessionFlags,
+        config,
+    )]);
+
+    let roots = repo_agents_skill_roots(Some(Arc::clone(&LOCAL_FS)), &config_stack, &cwd)
         .await
         .into_iter()
         .map(|root| root.path)
