@@ -1,6 +1,6 @@
 {
   "schema": "hepta-fit53-selected-reconstruction-study-v1",
-  "status": "DRAFT",
+  "status": "FROZEN_FOR_ONE_LOCAL_STUDY",
   "maximum_scientific_attempts": 1,
   "fit": 53,
   "worlds": 32,
@@ -282,8 +282,40 @@
     "original_job_conclusion": "failure",
     "original_child_exit_code": 0,
     "wrapper_failure": "JSON records preceded by verbose unittest progress were missed; original source/test bytes remain unchanged.",
-    "metadata_only_parser_recovery_pending": true,
+    "metadata_only_parser_recovery_pending": false,
     "old_controls_not_repeated": true,
-    "actual_started": false
+    "actual_started": false,
+    "parser_recovery": {
+      "source_commit": "46b45f15d7850b5b8d4eb3336037a4e0c1398d98",
+      "run_id": 46481479657,
+      "job_id": 142069663228,
+      "conclusion": "success",
+      "full_log": {
+        "bytes": 22620,
+        "sha256": "906c6e715081d47e247a9c266b24cc2b756f78e360edcdfd5de2619c9092ba9c"
+      },
+      "new_numerical_calls": 0,
+      "new_test_subprocesses": 0,
+      "original_test_stdout": {
+        "bytes": 4871,
+        "sha256": "54340afff9e07f60e7da4d06226eba78b6fa130c45f623ff997699c24a91bf30"
+      }
+    },
+    "independent_static_review": {
+      "reviewer": "wsp_literature",
+      "bytes": 4614,
+      "sha256": "17a23f2cd3623fda1eb31ca8cdff51b0654201b96cf9f42c56ff4343ede4c7cb",
+      "blocking_findings": 0,
+      "actual_calls": 0
+    },
+    "original_R1_job_failure_preserved": true
+  },
+  "freeze": {
+    "metadata_only": true,
+    "scientific_sources_and_test_unchanged_from": "854ec20701d9ce5c51472bbc51f4b095bceac043",
+    "actual_execution_at_freeze": "NOT_STARTED",
+    "authorized_scope": "One original fit53 deterministic reconstruction under this one numerical profile and owner. No alternate candidate, profile, tolerance or retry.",
+    "full_original_173_members_plus_fit53_hidden_required": true,
+    "original_owner_and_external_terminal_still_required": true
   }
 }
