@@ -4,6 +4,9 @@ import json
 import math
 from pathlib import Path
 import time
+if __name__=="__main__":
+    from wiki_slots import lease
+    _lease=lease("supplement",1)
 import numpy as np
 from scipy.optimize import minimize
 import torch

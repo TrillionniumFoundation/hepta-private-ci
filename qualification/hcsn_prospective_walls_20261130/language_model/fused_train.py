@@ -5,6 +5,9 @@ import os
 from pathlib import Path
 import resource
 import time
+if __name__=="__main__":
+    from wiki_slots import lease
+    _lease=lease("supplement",1)
 import torch
 from fused_benchmark import optimized
 from lm import stream_ids,table_tensor

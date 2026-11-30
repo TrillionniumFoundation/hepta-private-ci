@@ -6,6 +6,16 @@ import os
 from pathlib import Path
 import time
 import numpy as np
+if __name__=="__main__":
+    import sys
+    from wiki_slots import lease,key_lease
+    _path=Path(sys.argv[-1])
+    _guard=key_lease(_path)
+    if _path.is_file():
+        _done=json.loads(_path.read_text())
+        assert _done["arm"]==sys.argv[-3] and _done["seed"]==int(sys.argv[-2]) and "full_test" in _done["marks"]["8M"]
+        raise SystemExit(0)
+    _lease=lease("wiki",3)
 import torch
 from torch import nn
 from torch.nn import functional as F
@@ -131,22 +141,62 @@ def run(directory,table,arm,seed,out):
     else:
         state_dir=Path(os.environ.get("TMPDIR","/tmp"))/"037661-editing-runtime"/"wiki-states"/out.stem
     state_dir.mkdir(parents=True,exist_ok=True)
-    marks={};initial=time.perf_counter()-start;phase=None
-    fit_clock=time.perf_counter();j=0;io_time=0.
+    temp=Path(os.environ.get("TMPDIR","/tmp"))/"037661-editing-runtime"/"restart"
+    temp.mkdir(parents=True,exist_ok=True)
+    resume_path=temp/(out.stem+".pt")
+    marks={};prior=0.;j=0;phase=None;recovery=[];io_time=0.
+    for tag in ("2M","wall","8M"):
+        for base in (state_dir,out.parent/(out.stem+"-states")):
+            path=base/(tag+".pt")
+            if not path.is_file():continue
+            record=torch.load(path,map_location="cpu",weights_only=True)
+            assert record["arm"]==arm and record["seed"]==seed
+            marks[tag]={"updates":record["updates"],"train_bytes":1024*record["updates"],
+                        "fit_seconds":record["training_seconds"],"file":str(path)}
+            break
+    inherited={v["updates"]:v["file"] for v in marks.values()}
+    if resume_path.is_file():
+        saved=torch.load(resume_path,map_location="cpu",weights_only=True)
+        assert saved["arm"]==arm and saved["seed"]==seed
+        model.load_state_dict(saved["model"]);optimizer.load_state_dict(saved["optimizer"])
+        j=saved["updates"];prior=saved["seconds"];phase=saved["phase"]
+        recovery=saved["recovery"]+[{"resumed_model_and_adam_at":j}]
+        del saved
+    elif "8M" in marks and "wall" in marks and "2M" in marks:
+        j=8192;prior=marks["8M"]["fit_seconds"]
+        recovery.append({"replayed_only_evaluation":j})
+    elif arm=="hybrid" and "2M" in marks:
+        saved=torch.load(marks["2M"]["file"],map_location="cpu",weights_only=True)
+        model.load_state_dict(saved["state"]);j=2048;prior=saved["training_seconds"];del saved
+        phase={"batches":[410,410,410,409,409],"seconds":None,"total_seconds":prior,
+               "source":"Recovered original direct-stage wall from checkpoint; optimizer state is empty at start of BP."}
+        recovery.append({"resumed_completed_direct_model_at":j})
+    elif marks:
+        recovery.append({"required_seeded_reconstruction_of_missing_adam_state":True,"inherited_scores":sorted(marks)})
+    for _ in range(j):next(feed)
+    initial=time.perf_counter()-start;fit_clock=time.perf_counter()
+    def elapsed_now():return prior+time.perf_counter()-fit_clock-io_time
+    def save_resume(n,elapsed):
+        nonlocal io_time
+        t=time.perf_counter();tmp=resume_path.with_suffix(".tmp")
+        torch.save({"model":model.state_dict(),"optimizer":optimizer.state_dict(),"updates":n,"seconds":elapsed,
+                    "phase":phase,"recovery":recovery,"arm":arm,"seed":seed},tmp)
+        tmp.replace(resume_path);io_time+=time.perf_counter()-t
     def snapshot(tag,n,elapsed):
         nonlocal io_time
-        tick=time.perf_counter()
-        f=state_dir/(tag+".pt")
+        if tag in marks:return
+        tick=time.perf_counter();f=state_dir/(tag+".pt")
         torch.save({"state":model.state_dict(),"updates":n,"seed":seed,"arm":arm,"training_seconds":elapsed},f.with_suffix(".tmp"))
         f.with_suffix(".tmp").replace(f)
         marks[tag]={"updates":n,"train_bytes":n*1024,"fit_seconds":elapsed,"file":str(f)}
         print(arm,seed,tag,n,round(elapsed,3),flush=True)
         io_time+=time.perf_counter()-tick
-    wall_pending=True
-    if arm=="hybrid":
+    if arm=="hybrid" and "2M" in marks and marks["2M"]["fit_seconds"]>=180 and "wall" not in marks:
+        marks["wall"]={"unavailable":"Five-phase model was not deployable by the time budget","fit_seconds":marks["2M"]["fit_seconds"]}
+    wall_pending="wall" not in marks
+    if arm=="hybrid" and j==0:
         phase=direct_program(model,rows,feed);j=2048
-        elapsed=time.perf_counter()-fit_clock-io_time
-        snapshot("2M",j,elapsed)
+        elapsed=elapsed_now();snapshot("2M",j,elapsed);save_resume(j,elapsed)
         if elapsed>=180:
             marks["wall"]={"unavailable":"Five-phase model was not deployable by the time budget","fit_seconds":elapsed}
             wall_pending=False
@@ -156,11 +206,19 @@ def run(directory,table,arm,seed,out):
         z=model(x[:,:-1])
         loss=F.cross_entropy(z.flatten(0,1),x[:,1:].reshape(-1))
         loss.backward();nn.utils.clip_grad_norm_(model.parameters(),1.);optimizer.step();j+=1
-        elapsed=time.perf_counter()-fit_clock-io_time
+        elapsed=elapsed_now()
+        if j in inherited:
+            check_start=time.perf_counter()
+            expected=torch.load(inherited[j],map_location="cpu",weights_only=True)["state"]
+            deviation=max(float((v-expected[k]).abs().max()) for k,v in model.state_dict().items())
+            recovery.append({"checked_replayed_trajectory_at":j,"max_parameter_difference":deviation})
+            del expected
+            io_time+=time.perf_counter()-check_start
         if j in (2048,8192):snapshot("2M" if j==2048 else "8M",j,elapsed)
         if wall_pending and elapsed>=180:
             snapshot("wall",j,elapsed);wall_pending=False
-    full_time=time.perf_counter()-fit_clock-io_time
+        if j%256==0:save_resume(j,elapsed)
+    full_time=elapsed_now()
     model.eval();vp,tp=panel(val),panel(test)
     for tag,rec in marks.items():
         if "file" not in rec:continue
@@ -173,7 +231,7 @@ def run(directory,table,arm,seed,out):
         print(arm,seed,tag,"B/B",round(rec["test"]["bpc"],5),flush=True)
     return {"arm":arm,"seed":seed,"params":params,"block_params":trunk,"source":source,
             "torch":torch.__version__,"device":"cpu","threads":torch.get_num_threads(),"cpu_affinity":sorted(os.sched_getaffinity(0)),
-            "hybrid_direct_phase":phase,"marks":marks,"init_seconds":initial,"total_fit_seconds":full_time,
+            "hybrid_direct_phase":phase,"recovery_events":recovery,"marks":marks,"init_seconds":initial,"total_fit_seconds":full_time,
             "snapshot_io_seconds":io_time,"complete_seconds":time.perf_counter()-start}
 
 
@@ -181,19 +239,13 @@ if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("dir",type=Path);p.add_argument("table",type=Path)
     p.add_argument("arm",choices=("physical","lif","reference","transformer","hybrid"));p.add_argument("seed",type=int);p.add_argument("out",type=Path)
     a=p.parse_args();torch.set_num_threads(1);torch.set_num_interop_threads(1)
-    import fcntl
-    lock_dir=a.out.parent/"worker_locks";lock_dir.mkdir(exist_ok=True)
-    with (lock_dir/(a.out.stem+".lock")).open("a") as guard:
-        fcntl.flock(guard,fcntl.LOCK_EX)
-        if a.out.is_file():
-            present=json.loads(a.out.read_text())
-            assert present["arm"]==a.arm and present["seed"]==a.seed and "full_test" in present["marks"]["8M"]
-        else:
-            r=run(a.dir,table_tensor(json.loads(a.table.read_text())),a.arm,a.seed,a.out)
-            receipt_dir=Path(os.environ.get("TMPDIR","/tmp"))/"037661-editing-runtime"/"wiki-receipts"
-            receipt_dir.mkdir(parents=True,exist_ok=True)
-            receipt=receipt_dir/a.out.name
-            tmp=receipt.with_suffix(".tmp");tmp.write_text(json.dumps(r,separators=(",",":"),allow_nan=False)+"\n");tmp.replace(receipt)
-            link=a.out.with_suffix(".pending")
-            if link.is_symlink():link.unlink()
-            link.symlink_to(receipt);link.replace(a.out)
+    r=run(a.dir,table_tensor(json.loads(a.table.read_text())),a.arm,a.seed,a.out)
+    receipt_dir=Path(os.environ.get("TMPDIR","/tmp"))/"037661-editing-runtime"/"wiki-receipts"
+    receipt_dir.mkdir(parents=True,exist_ok=True)
+    receipt=receipt_dir/a.out.name
+    tmp=receipt.with_suffix(".tmp");tmp.write_text(json.dumps(r,separators=(",",":"),allow_nan=False)+"\n");tmp.replace(receipt)
+    link=a.out.with_suffix(".pending")
+    if link.is_symlink():link.unlink()
+    link.symlink_to(receipt);link.replace(a.out)
+    restart=Path(os.environ.get("TMPDIR","/tmp"))/"037661-editing-runtime"/"restart"/(a.out.stem+".pt")
+    restart.unlink(missing_ok=True)

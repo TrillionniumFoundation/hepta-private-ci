@@ -1,0 +1,63 @@
+{
+  "aggregate_unreused_prior_fit_seconds_lower_bound": 854.724,
+  "failed_attempts": [
+    {
+      "arm": "reference",
+      "execution_log": "lane-1.log",
+      "known_previous_fit_seconds_not_reusable_floor": 556.32,
+      "seed": 17,
+      "signal": "SIGKILL; host memory constrained; kernel OOM root cause not individually exposed",
+      "snapshots": [
+        {
+          "console_line": "reference 17 wall 593 180.197",
+          "mtime_utc": "2026-11-30T05:45:36.978627+00:00",
+          "tag": "wall",
+          "weight_file_sha256": "146d69c69ed26cf8564234cab36ca731ae04fdace0e5a87b95bbbeb667d1e3c0"
+        },
+        {
+          "console_line": "reference 17 2M 2048 556.32",
+          "mtime_utc": "2026-11-30T05:51:53.120386+00:00",
+          "tag": "2M",
+          "weight_file_sha256": "2cbdc45b507c3ba6a9563a95e100fa29f8d6dffd0cc98133f1a802a3686cfd06"
+        }
+      ]
+    },
+    {
+      "arm": "hybrid",
+      "execution_log": "lane-3.log",
+      "known_previous_fit_seconds_not_reusable_floor": 118.172,
+      "seed": 17,
+      "signal": "SIGKILL; host memory constrained; kernel OOM root cause not individually exposed",
+      "snapshots": [
+        {
+          "console_line": "hybrid 17 2M 2048 61.932",
+          "mtime_utc": "2026-11-30T05:43:38.176389+00:00",
+          "tag": "2M",
+          "weight_file_sha256": "a9516a58b3eb7019fb7396e8b888f057dfd0655f8d90e0ed22281a49c0aa8b15"
+        },
+        {
+          "console_line": "hybrid 17 wall 2443 180.104",
+          "mtime_utc": "2026-11-30T05:45:36.374656+00:00",
+          "tag": "wall",
+          "weight_file_sha256": "3c183840d8e97218884f56d97726b16d6f0d28e613f6924b2485399ad8be7d29"
+        }
+      ]
+    },
+    {
+      "arm": "reference",
+      "execution_log": "lane-extra.log",
+      "known_previous_fit_seconds_not_reusable_floor": 180.232,
+      "seed": 73,
+      "signal": "SIGKILL; host memory constrained; kernel OOM root cause not individually exposed",
+      "snapshots": [
+        {
+          "console_line": "reference 73 wall 564 180.232",
+          "mtime_utc": "2026-11-30T06:00:11.176277+00:00",
+          "tag": "wall",
+          "weight_file_sha256": "6f21d373349e41519944dd952a8b4f5e903ea925a22ad345a2d3ea7d0d93656b"
+        }
+      ]
+    }
+  ],
+  "mitigation": "At most three canonical workers and one supplementary worker, leases before tensor imports. Atomic model+Adam checkpoints every 256 updates. Existing snapshots stay fixed. No fallback CPU/GPU relabeling."
+}
