@@ -48,12 +48,14 @@ fn committed_representation_recovers_exact_original_channels_without_inference()
     let next = proposal(&mut journal, next);
     checked(commit_cell_step(&mut journal, next, /*now_micros*/ 23));
     let bytes = journal_bytes(&mut journal);
-    let mut caller = checked(journal.reconcile(
-        &committed.scope,
-        &committed.operation_id,
-        committed.operation_digest,
-    ))
-    .expect("original committed receipt");
+    let mut caller = checked(
+        checked(journal.reconcile(
+            &committed.scope,
+            &committed.operation_id,
+            committed.operation_digest,
+        ))
+        .ok_or("original committed receipt"),
+    );
     assert!(Arc::ptr_eq(
         &caller.representation,
         &committed.representation
@@ -89,12 +91,14 @@ fn committed_representation_recovers_exact_original_channels_without_inference()
         CellStepEntryV1::Ready(_) => panic!("committed representation must use original readback"),
     };
     assert_eq!(replayed, committed);
-    let cold_readback = checked(reopened.reconcile(
-        &committed.scope,
-        &committed.operation_id,
-        committed.operation_digest,
-    ))
-    .expect("original cold receipt");
+    let cold_readback = checked(
+        checked(reopened.reconcile(
+            &committed.scope,
+            &committed.operation_id,
+            committed.operation_digest,
+        ))
+        .ok_or("original cold receipt"),
+    );
     assert!(Arc::ptr_eq(
         &replayed.representation,
         &cold_readback.representation

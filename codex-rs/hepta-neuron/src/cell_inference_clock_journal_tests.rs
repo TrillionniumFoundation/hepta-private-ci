@@ -59,8 +59,10 @@ fn single_admission_sync_rechecks_deadline_clock_and_queue_before_contact() {
             specs,
             /*max_records*/ 64,
         ));
-        let pending = checked(journal.pending_inference(&request.scope))
-            .expect("durable admission survives refusal");
+        let pending = checked(
+            checked(journal.pending_inference(&request.scope))
+                .ok_or("durable admission survives refusal"),
+        );
         assert_eq!(pending.host_queue_age_micros, None);
         assert_eq!(checked(journal.snapshot(&request.scope)), before);
         assert!(matches!(
@@ -205,8 +207,10 @@ fn single_queue_cost_and_policy_survive_errors_and_lost_measurement_ack() {
             specs.clone(),
             /*max_records*/ 64,
         ));
-        let pending = checked(journal.pending_inference(&request.scope))
-            .expect("original request remains admitted");
+        let pending = checked(
+            checked(journal.pending_inference(&request.scope))
+                .ok_or("original request remains admitted"),
+        );
         assert_eq!(pending.host_queue_age_micros, Some(20));
         assert_eq!(
             Some(feature_request(&pending.model_request)),
@@ -221,7 +225,7 @@ fn single_queue_cost_and_policy_survive_errors_and_lost_measurement_ack() {
             /*now_micros*/ 150,
         ));
         let proposed = checked(decide_cell(inferred, /*now_micros*/ 150));
-        let (receipt, checkpoint) = expected.as_ref().expect("successful baseline");
+        let (receipt, checkpoint) = checked(expected.as_ref().ok_or("successful baseline"));
         assert_eq!(
             (proposed.receipt(), proposed.checkpoint()),
             (receipt, checkpoint),

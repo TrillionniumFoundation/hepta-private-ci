@@ -181,7 +181,7 @@ fn successor_reopen_requires_exact_predecessor_seed_and_acknowledged_suffix() {
 
     let mut wrong_config = config();
     wrong_config.threshold_rate_q24 += 1;
-    let seed = checked(root.current()).expect("root seed");
+    let seed = checked(checked(root.current()).ok_or("root seed"));
     assert_eq!(
         SparseJournal::open_successor(
             fixture.file("successor"),

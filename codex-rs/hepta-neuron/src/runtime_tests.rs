@@ -281,10 +281,11 @@ fn canonical_runtime_commits_model_bound_calibrated_signal_and_recovers() {
     assert_eq!(first.tick.sparsity_ppm, 200_000);
     assert_eq!(first.signal.model_runtime_digest.is_zero(), false);
     assert_eq!(model.calls, 1);
-    let eligibility = checked(runtime.current_eligibility_sample()).expect("committed eligibility");
+    let eligibility =
+        checked(checked(runtime.current_eligibility_sample()).ok_or("committed eligibility"));
     assert_eq!(eligibility.checkpoint_digest(), first.tick.checkpoint_after);
     assert_eq!(eligibility.eligibility_q24().len(), native.width);
-    let first_anchor = checked(runtime.current_anchor()).expect("committed anchor");
+    let first_anchor = checked(checked(runtime.current_anchor()).ok_or("committed anchor"));
     assert_eq!(checked(witness.current()), Some(first_anchor));
     drop(runtime);
 
@@ -331,7 +332,7 @@ fn witness_failure_after_commit_reconciles_without_reinvoking_model() {
     assert_eq!(model.calls, 1);
     let recovered = checked(runtime.tick(&mut model, tick));
     assert_eq!(model.calls, 1);
-    let current_anchor = checked(runtime.current_anchor()).expect("reconciled anchor");
+    let current_anchor = checked(checked(runtime.current_anchor()).ok_or("reconciled anchor"));
     assert_eq!(checked(witness.current()), Some(current_anchor));
     assert_eq!(
         recovered.tick.checkpoint_after,
@@ -398,16 +399,14 @@ fn expired_calibration_advances_state_but_forces_fail_closed_abstention() {
     ));
     let mut model = FakeModel::new();
     let first = checked(runtime.tick(&mut model, input(1, Digest32::ZERO)));
-    let first_anchor = checked(runtime.current_anchor()).expect("first anchor");
+    let first_anchor = checked(checked(runtime.current_anchor()).ok_or("first anchor"));
     assert!(!first.tick.abstain);
     let second = checked(runtime.tick(&mut model, input(2, first_anchor.checkpoint_digest)));
     assert!(second.tick.abstain);
     assert_eq!(second.tick.confidence_ppm, 0);
     assert_eq!(second.tick.ood_ppm, 1_000_000);
     assert_eq!(
-        checked(runtime.current_anchor())
-            .expect("second anchor")
-            .sequence,
+        checked(checked(runtime.current_anchor()).ok_or("second anchor")).sequence,
         2
     );
 }
@@ -449,9 +448,7 @@ fn runtime_rollover_and_chain_recovery_preserve_latest_witness() {
         witness.clone(),
     ));
     assert_eq!(
-        checked(recovered.current_anchor())
-            .expect("root end")
-            .sequence,
+        checked(checked(recovered.current_anchor()).ok_or("root end")).sequence,
         2
     );
     checked(recovered.recover_next_segment(fixture.named_file("successor"), /*max_records*/ 2));
