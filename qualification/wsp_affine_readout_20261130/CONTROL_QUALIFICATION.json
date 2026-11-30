@@ -1,0 +1,76 @@
+{
+  "schema": "hepta-affine-readout-control-qualification-v1",
+  "scientific_source_commit": "581f01e043bc80cf44f968673ab118af2a419f1d",
+  "scope": "Manufactured algebra controls only; no checkpoint feature extraction, cloud allocation or gradient baseline execution.",
+  "final_source_run": {
+    "run_id": 46366915569,
+    "job_id": 141674627559,
+    "status": "completed",
+    "conclusion": "success",
+    "tests": 3,
+    "unittest_wall_seconds": 0.04,
+    "log": {
+      "bytes": 20214,
+      "sha256": "5a8052711518c7dc35e255cc67d1a754a3417f2ba45b9098cae097f9aec8d45d"
+    },
+    "checkout": "Prospective PR merge 390d719; the workflow authenticated full candidate and compile-only source file hashes before running controls."
+  },
+  "previous_source_run": {
+    "source_commit": "42ba3e11967d549f6fcd7290819c617bad9aee00",
+    "run_id": 46365972480,
+    "job_id": 141671645306,
+    "status": "completed",
+    "conclusion": "success",
+    "tests": 3,
+    "unittest_wall_seconds": 0.101,
+    "log": {
+      "bytes": 20180,
+      "sha256": "fc714cb9e832b60f911e8bf0474691b3e96b29f48d2439c9ec81bc1c04eb71e6"
+    },
+    "purpose": "Original algebra controls retained. Final revision also counts signed-zero changes using uint32 words.",
+    "checkout": "Prospective PR merge 1dcbd08; candidate source hashes authenticated by the workflow."
+  },
+  "final_source_files": [
+    {
+      "path": "qualification/wsp_affine_readout_20261130/affine_readout.py",
+      "bytes": 6646,
+      "sha256": "bf797f453225161d214fa445a79b6ed8a248cffe40266d02902ccc75e1334b3d"
+    },
+    {
+      "path": "qualification/wsp_affine_readout_20261130/test_affine_readout.py",
+      "bytes": 4053,
+      "sha256": "d94632c886f643a493169445f2437a1aa8562acd325d1ff40362baff0fccbc61"
+    },
+    {
+      "path": "qualification/wsp_affine_readout_20261130/gradient_baseline.py",
+      "bytes": 3659,
+      "sha256": "635d1fcde3189c33e1622d8ce541ef80807812c3cbf747e9271cd48283644187"
+    },
+    {
+      "path": "qualification/wsp_affine_readout_20261130/PROTOCOL.json",
+      "bytes": 4699,
+      "sha256": "25443a6db5ba7e8f5d115895b01c580fc878d6ad427fb4df07395a113544ee79"
+    },
+    {
+      "path": "qualification/wsp_affine_readout_20261130/README.md",
+      "bytes": 6280,
+      "sha256": "9381118098a50ec08b7c4f231e9375e5077ddb793dc3e3d4df830bf9827116bd"
+    },
+    {
+      "path": ".github/workflows/wsp-affine-readout-controls.yml",
+      "bytes": 1538,
+      "sha256": "fb616a7e9d032124817ccadccf5465cade671c9a4d1f31d62f556103a2733846"
+    }
+  ],
+  "artifact_archive": {
+    "artifact_id": 15352843653,
+    "reported_zip_bytes": 349,
+    "reported_zip_sha256": "f89d9382dfdeb099b58bff553c3076f89c2b3fda6dd9dd91411aa2941c4f0f2f",
+    "independent_whole_zip_readback": false
+  },
+  "actual_model_forward_calls": 0,
+  "actual_training_updates": 0,
+  "actual_private_checkpoint_runs": 0,
+  "production_adoptions": 0,
+  "remaining": "Private input/loader/stock-feature parity, actual GPU environment, fixed model/data pins, baseline execution, DEV selection and historical held evaluation remain unqualified."
+}
