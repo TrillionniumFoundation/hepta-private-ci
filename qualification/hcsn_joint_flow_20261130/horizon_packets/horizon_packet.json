@@ -1,0 +1,235 @@
+{
+  "source_hash": "51314f49af402facaec82c80955281ea16eb198099992b23855563a68abad57d",
+  "tmin": 0.01,
+  "tmax": 1.0,
+  "mu": 0.033549999999999996,
+  "sigma": 0.23,
+  "curvature_bound": 0.4507258792137111,
+  "dense_checks": [
+    {
+      "channels": 3,
+      "bits": null,
+      "per_packet_bits": null,
+      "sampled_max_error": 0.08137420952625266,
+      "all_populations_uniform_bound": 0.2987128359183613
+    },
+    {
+      "channels": 3,
+      "bits": 8,
+      "per_packet_bits": 24,
+      "sampled_max_error": 0.08172115332843065,
+      "all_populations_uniform_bound": 0.30067362023208677
+    },
+    {
+      "channels": 3,
+      "bits": 12,
+      "per_packet_bits": 36,
+      "sampled_max_error": 0.08137466538681046,
+      "all_populations_uniform_bound": 0.2988349360404614
+    },
+    {
+      "channels": 5,
+      "bits": null,
+      "per_packet_bits": null,
+      "sampled_max_error": 0.024379598966577584,
+      "all_populations_uniform_bound": 0.07467820897959032
+    },
+    {
+      "channels": 5,
+      "bits": 8,
+      "per_packet_bits": 40,
+      "sampled_max_error": 0.025696581981497463,
+      "all_populations_uniform_bound": 0.0766389932933158
+    },
+    {
+      "channels": 5,
+      "bits": 12,
+      "per_packet_bits": 60,
+      "sampled_max_error": 0.02434565212006306,
+      "all_populations_uniform_bound": 0.07480030910169044
+    },
+    {
+      "channels": 9,
+      "bits": null,
+      "per_packet_bits": null,
+      "sampled_max_error": 0.006424969614687567,
+      "all_populations_uniform_bound": 0.01866955224489758
+    },
+    {
+      "channels": 9,
+      "bits": 8,
+      "per_packet_bits": 72,
+      "sampled_max_error": 0.007816185135240378,
+      "all_populations_uniform_bound": 0.02063033655862307
+    },
+    {
+      "channels": 9,
+      "bits": 12,
+      "per_packet_bits": 108,
+      "sampled_max_error": 0.006418468122494747,
+      "all_populations_uniform_bound": 0.018791652366997702
+    },
+    {
+      "channels": 17,
+      "bits": null,
+      "per_packet_bits": null,
+      "sampled_max_error": 0.0016278616568221535,
+      "all_populations_uniform_bound": 0.004667388061224395
+    },
+    {
+      "channels": 17,
+      "bits": 8,
+      "per_packet_bits": 136,
+      "sampled_max_error": 0.0034746889083238225,
+      "all_populations_uniform_bound": 0.006628172374949885
+    },
+    {
+      "channels": 17,
+      "bits": 12,
+      "per_packet_bits": 204,
+      "sampled_max_error": 0.0016963525284834843,
+      "all_populations_uniform_bound": 0.004789488183324517
+    },
+    {
+      "channels": 33,
+      "bits": null,
+      "per_packet_bits": null,
+      "sampled_max_error": 0.0004088454580121609,
+      "all_populations_uniform_bound": 0.0011668470153060988
+    },
+    {
+      "channels": 33,
+      "bits": 8,
+      "per_packet_bits": 264,
+      "sampled_max_error": 0.0021209540275602956,
+      "all_populations_uniform_bound": 0.003127631329031589
+    },
+    {
+      "channels": 33,
+      "bits": 12,
+      "per_packet_bits": 396,
+      "sampled_max_error": 0.0005129335711236208,
+      "all_populations_uniform_bound": 0.0012889471374062209
+    }
+  ],
+  "deadline_classification": {
+    "cases": 10000,
+    "atoms_per_population": 6,
+    "class_counts": [
+      5019,
+      4981
+    ],
+    "rows": [
+      {
+        "channels": 3,
+        "bits": 8,
+        "per_population_packet_bits": 24,
+        "correct": 9815,
+        "ties": 1,
+        "balanced_accuracy": 0.9815054329384516,
+        "true_margin_guaranteed": 199,
+        "received_margin_guaranteed": 137,
+        "max_score_error": 0.06748083995348904
+      },
+      {
+        "channels": 3,
+        "bits": 12,
+        "per_population_packet_bits": 36,
+        "correct": 9815,
+        "ties": 0,
+        "balanced_accuracy": 0.9815069529604008,
+        "true_margin_guaranteed": 212,
+        "received_margin_guaranteed": 147,
+        "max_score_error": 0.06632154015564783
+      },
+      {
+        "channels": 5,
+        "bits": 8,
+        "per_population_packet_bits": 40,
+        "correct": 9951,
+        "ties": 3,
+        "balanced_accuracy": 0.995099549237491,
+        "true_margin_guaranteed": 5575,
+        "received_margin_guaranteed": 5524,
+        "max_score_error": 0.019880229012978215
+      },
+      {
+        "channels": 5,
+        "bits": 12,
+        "per_population_packet_bits": 60,
+        "correct": 9955,
+        "ties": 0,
+        "balanced_accuracy": 0.9955018350464981,
+        "true_margin_guaranteed": 5684,
+        "received_margin_guaranteed": 5633,
+        "max_score_error": 0.019427393177937423
+      },
+      {
+        "channels": 9,
+        "bits": 8,
+        "per_population_packet_bits": 72,
+        "correct": 9979,
+        "ties": 1,
+        "balanced_accuracy": 0.997901109692024,
+        "true_margin_guaranteed": 8702,
+        "received_margin_guaranteed": 8696,
+        "max_score_error": 0.006528027960563509
+      },
+      {
+        "channels": 9,
+        "bits": 12,
+        "per_population_packet_bits": 108,
+        "correct": 9991,
+        "ties": 0,
+        "balanced_accuracy": 0.9991011270202741,
+        "true_margin_guaranteed": 8801,
+        "received_margin_guaranteed": 8795,
+        "max_score_error": 0.0056924528804540575
+      },
+      {
+        "channels": 17,
+        "bits": 8,
+        "per_population_packet_bits": 136,
+        "correct": 9983,
+        "ties": 8,
+        "balanced_accuracy": 0.9983003554571328,
+        "true_margin_guaranteed": 9576,
+        "received_margin_guaranteed": 9581,
+        "max_score_error": 0.0027264165301951193
+      },
+      {
+        "channels": 17,
+        "bits": 12,
+        "per_population_packet_bits": 204,
+        "correct": 9995,
+        "ties": 0,
+        "balanced_accuracy": 0.9995011327963575,
+        "true_margin_guaranteed": 9682,
+        "received_margin_guaranteed": 9681,
+        "max_score_error": 0.001363455946206571
+      },
+      {
+        "channels": 33,
+        "bits": 8,
+        "per_population_packet_bits": 264,
+        "correct": 9983,
+        "ties": 12,
+        "balanced_accuracy": 0.9982988354351837,
+        "true_margin_guaranteed": 9810,
+        "received_margin_guaranteed": 9805,
+        "max_score_error": 0.0020919061569776576
+      },
+      {
+        "channels": 33,
+        "bits": 12,
+        "per_population_packet_bits": 396,
+        "correct": 10000,
+        "ties": 0,
+        "balanced_accuracy": 1.0,
+        "true_margin_guaranteed": 9934,
+        "received_margin_guaranteed": 9935,
+        "max_score_error": 0.0004389596367446874
+      }
+    ]
+  }
+}

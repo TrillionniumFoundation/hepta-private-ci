@@ -1,0 +1,66 @@
+{
+  "source_sha256": "3c8c83404289c49631605421830872be337d92d887e61798385aacbe9423010d",
+  "script_sha256": "8de98a1c4faacc9bddf4f9894437e1b56c227890375cbcb762594acbb703e111",
+  "protocol_sha256": "e3bd781cd22160ed2b4d47537b41d2acd1d095360ef5114dcb6fdb5008a1dd8a",
+  "train": 6600,
+  "test": 2200,
+  "train_speakers": 66,
+  "test_speakers": 22,
+  "exact_correct": 2069,
+  "simple_baselines": {
+    "raw_16_frames": 2070,
+    "binned_means": 2042
+  },
+  "packets": [
+    {
+      "mode": "direct_queried_probabilities",
+      "packet_channels": 19,
+      "bytes_per_utterance": 988,
+      "correct": 2068,
+      "prediction_changes": 1,
+      "held_max_abs_feature_error": 0.001960778841139264,
+      "held_max_abs_logit_error": 0.013962397303529772,
+      "analytically_guaranteed_unchanged_using_packet_scores": 1945
+    },
+    {
+      "mode": "horizon_grid",
+      "packet_channels": 3,
+      "bytes_per_utterance": 156,
+      "correct": 1970,
+      "prediction_changes": 195,
+      "held_max_abs_feature_error": 0.08026955248614662,
+      "held_max_abs_logit_error": 0.5098122086037052,
+      "analytically_guaranteed_unchanged_using_packet_scores": 0
+    },
+    {
+      "mode": "horizon_grid",
+      "packet_channels": 5,
+      "bytes_per_utterance": 260,
+      "correct": 2073,
+      "prediction_changes": 23,
+      "held_max_abs_feature_error": 0.02486336770349451,
+      "held_max_abs_logit_error": 0.12150872394796575,
+      "analytically_guaranteed_unchanged_using_packet_scores": 0
+    },
+    {
+      "mode": "horizon_grid",
+      "packet_channels": 9,
+      "bytes_per_utterance": 468,
+      "correct": 2071,
+      "prediction_changes": 8,
+      "held_max_abs_feature_error": 0.007695985911263498,
+      "held_max_abs_logit_error": 0.03883373813520674,
+      "analytically_guaranteed_unchanged_using_packet_scores": 0
+    },
+    {
+      "mode": "horizon_grid",
+      "packet_channels": 17,
+      "bytes_per_utterance": 884,
+      "correct": 2070,
+      "prediction_changes": 2,
+      "held_max_abs_feature_error": 0.0033842705239504056,
+      "held_max_abs_logit_error": 0.016776663528442093,
+      "analytically_guaranteed_unchanged_using_packet_scores": 1111
+    }
+  ]
+}
