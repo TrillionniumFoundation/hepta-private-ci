@@ -1,0 +1,564 @@
+{
+  "main": "ba8f68bf75d2cefd8238a6af7fac6f626796b0e7",
+  "rustc": "1.96.0 (ac68faa20 2026-05-25)",
+  "ordinary_artifact_libtest": {
+    "passed": 122,
+    "failed": 0,
+    "ignored_child_only": 1,
+    "test_body_s": 1.46
+  },
+  "jobs": {
+    "A": {
+      "schedule": {
+        "adam_lr": 0.003,
+        "atoms": 4,
+        "gradient_clip_norm": 1,
+        "graph": [
+          [
+            "encoder.cells.0.flow_feedback",
+            "torch.float32",
+            [
+              6
+            ]
+          ],
+          [
+            "encoder.cells.0.force_logits",
+            "torch.float32",
+            [
+              6,
+              2
+            ]
+          ],
+          [
+            "encoder.cells.0.input_projection.weight",
+            "torch.float32",
+            [
+              6,
+              13
+            ]
+          ],
+          [
+            "encoder.cells.0.input_projection.bias",
+            "torch.float32",
+            [
+              6
+            ]
+          ],
+          [
+            "encoder.cells.0.recurrent.weight",
+            "torch.float32",
+            [
+              6,
+              6
+            ]
+          ],
+          [
+            "encoder.cells.1.flow_feedback",
+            "torch.float32",
+            [
+              6
+            ]
+          ],
+          [
+            "encoder.cells.1.force_logits",
+            "torch.float32",
+            [
+              6,
+              2
+            ]
+          ],
+          [
+            "encoder.cells.1.input_projection.weight",
+            "torch.float32",
+            [
+              6,
+              6
+            ]
+          ],
+          [
+            "encoder.cells.1.input_projection.bias",
+            "torch.float32",
+            [
+              6
+            ]
+          ],
+          [
+            "encoder.cells.1.recurrent.weight",
+            "torch.float32",
+            [
+              6,
+              6
+            ]
+          ],
+          [
+            "head.weight",
+            "torch.float64",
+            [
+              10,
+              192
+            ]
+          ],
+          [
+            "head.bias",
+            "torch.float64",
+            [
+              10
+            ]
+          ]
+        ],
+        "intervals": 8,
+        "logical_layers": 2,
+        "objective": "ten-class cross entropy",
+        "risk_channel": "american_put",
+        "role": "A",
+        "seed": 71,
+        "selection_rule": "development nll lower and accuracy >= incumbent",
+        "steps": 16,
+        "train_index_digest": "607dd6171389795407bfb16c35fa0bd7556f16615e158f101b0896f8435a00ac",
+        "width": 6
+      },
+      "admitted": {
+        "base_checkpoint_digest": "ec26dfde943ee6461a542f5e73a7c195c45051c1b0f4f7121531891e73c41dbf",
+        "dataset_digest": "3c8c83404289c49631605421830872be337d92d887e61798385aacbe9423010d",
+        "graph_digest": "3050e85d60e25c3543fcd5209d14dbdbc57d83200dd774f032cd6540c57bc6dd",
+        "logical_cells": 12,
+        "operation_id": "speech-utility-A",
+        "optimizer_steps": 16,
+        "request_digest": "7c0755f2aed104df9b394643d26804ccbb804941cef17f6e8fcfb679e85ca879",
+        "runtime_tuple_digest": "88f62fc69c8a6f128fdf9e11b8e02409a19b236c1c1d1eb46525cdf66a464b62",
+        "target_generation": 1,
+        "time_profile_digest": "4ca40a15ea64599e0e99dc01821400b17f03d5d4e44b828f66890cdea50ce2e3",
+        "trainable_parameters": 2164,
+        "training_code_digest": "d0eaca9fb9b513506d56e292bce43df35dedf0861a70b81bd9220e0d33615289"
+      },
+      "worker/receipt": {
+        "base_sha256": "ec26dfde943ee6461a542f5e73a7c195c45051c1b0f4f7121531891e73c41dbf",
+        "candidate_sha256": "5351b156c7009366c1708708bb1747660cb8ed4e97d8c029a71ded066ce9eb54",
+        "connected_cells": 12,
+        "connected_scalar_slots": 2164,
+        "gradient_digest": "5c67b331e2099586755113a32380caf4ed17b07432dc9f38e7d16502bcdf1d45",
+        "job": "speech-utility-A",
+        "minibatch_losses": [
+          2.3061351046306484,
+          2.135688854046757,
+          1.9338773243648164,
+          1.8421514921600888,
+          1.64601973779801,
+          1.6896425825097208,
+          1.4337308320127748,
+          1.4737969860960485,
+          1.3121354539385337,
+          1.3953928836554823,
+          1.1560177006008583,
+          0.9070865544249572,
+          0.9439696090118813,
+          0.8527472408099749,
+          1.1400922269697182,
+          0.9633297592276259
+        ],
+        "per_parameter_tensor_gradient_max": {
+          "encoder.cells.0.flow_feedback": 0.03279246762394905,
+          "encoder.cells.0.force_logits": 0.0008186781778931618,
+          "encoder.cells.0.input_projection.bias": 0.2630693316459656,
+          "encoder.cells.0.input_projection.weight": 0.5966885089874268,
+          "encoder.cells.0.recurrent.weight": 0.03173910453915596,
+          "encoder.cells.1.flow_feedback": 0.040938861668109894,
+          "encoder.cells.1.force_logits": 0.02305636927485466,
+          "encoder.cells.1.input_projection.bias": 0.29993927478790283,
+          "encoder.cells.1.input_projection.weight": 0.04343073442578316,
+          "encoder.cells.1.recurrent.weight": 0.03365543484687805,
+          "head.bias": 0.11763639008211894,
+          "head.weight": 0.40949037107250025
+        },
+        "per_parameter_tensor_weight_change_max": {
+          "encoder.cells.0.flow_feedback": 0.028811603784561157,
+          "encoder.cells.0.force_logits": 0.03222095966339111,
+          "encoder.cells.0.input_projection.bias": 0.035937320441007614,
+          "encoder.cells.0.input_projection.weight": 0.045606084167957306,
+          "encoder.cells.0.recurrent.weight": 0.040254104882478714,
+          "encoder.cells.1.flow_feedback": 0.031084567308425903,
+          "encoder.cells.1.force_logits": 0.03902244567871094,
+          "encoder.cells.1.input_projection.bias": 0.03164404258131981,
+          "encoder.cells.1.input_projection.weight": 0.04484844207763672,
+          "encoder.cells.1.recurrent.weight": 0.042947933077812195,
+          "head.bias": 0.02670039853151155,
+          "head.weight": 0.044662480680579875
+        },
+        "pid": 9,
+        "steps": 16,
+        "train_seconds": 1.0799451300008513
+      },
+      "publication": {
+        "acknowledged_at": 10,
+        "admission_digest": "ade9035f80d3441ff9bbb7c2135474e946c01341b4a02400670165aac5ca2545",
+        "authority": "DENY_ALL",
+        "candidate_digest": "5351b156c7009366c1708708bb1747660cb8ed4e97d8c029a71ded066ce9eb54",
+        "candidate_only": true,
+        "changed_receipt_rejected": true,
+        "pid": 5,
+        "production_trust": false,
+        "publication_state_digest": "b7a8e928d88d568d36af9dab7d920d52d963f9e00bdfd94f85985b8dc82a3ac5",
+        "registry_head_digest": "0f8799d574db610fbe002964a1f5fbfee772d27d7ac997b1d0c35062b2bc95c4",
+        "retry_same_receipt": true,
+        "second_writer_rejected": true,
+        "synthetic_test_trust": true,
+        "witness_digest": "3cb4cede297ba6b81ff2c46d2dfb98c357c4e6bede4bfd23bfb7069bc6f5508a",
+        "wrong_dispatch_rejected": true
+      },
+      "decision": {
+        "candidate_sha256": "5351b156c7009366c1708708bb1747660cb8ed4e97d8c029a71ded066ce9eb54",
+        "chosen_sha256": "5351b156c7009366c1708708bb1747660cb8ed4e97d8c029a71ded066ce9eb54",
+        "dev_candidate": {
+          "accuracy": 0.77,
+          "correct": 308,
+          "nll": 0.8909421820644955,
+          "rows": 400
+        },
+        "dev_incumbent": {
+          "accuracy": 0.0625,
+          "correct": 25,
+          "nll": 2.3061096447592995,
+          "rows": 400
+        },
+        "dev_index_digest": "8d743a82a527e76c8360986a1d1e0fc8c4e1c37a4db8a7018f038361222a4b21",
+        "dev_n": 400,
+        "incumbent_sha256": "ec26dfde943ee6461a542f5e73a7c195c45051c1b0f4f7121531891e73c41dbf",
+        "pid": 10,
+        "take": true
+      },
+      "selected": {
+        "consumer_authority": "DENY_ALL",
+        "missing_lifecycle_predecessors_rejected": true,
+        "pid": 6,
+        "scientific_decision_digest": "089d265d8bfc01cc1ba2a8b3915e42b8723c70d5d26456ac7e528b79cd9d24c3",
+        "selection_digest": "96ac819ca365d77f3f7719544a9e0a7cc12b1b9717d1945d2f3cf9b2dfb8117d"
+      },
+      "cold": {
+        "corrupt_selector_signature_rejected": true,
+        "owner_reader_open_existing": true,
+        "per_use_current_verified": true,
+        "pid": 7,
+        "readback": "5351b156c7009366c1708708bb1747660cb8ed4e97d8c029a71ded066ce9eb54"
+      },
+      "held": {
+        "official_test": {
+          "candidate": {
+            "accuracy": 0.7445454545454545,
+            "correct": 1638,
+            "logits_sha256": "a22c93c68ecd039e2a620934c70421673f106ca968de40caff1a8a0a19df563e",
+            "nll": 0.8510416405276268,
+            "rows": 2200
+          },
+          "chosen": {
+            "accuracy": 0.7445454545454545,
+            "correct": 1638,
+            "logits_sha256": "a22c93c68ecd039e2a620934c70421673f106ca968de40caff1a8a0a19df563e",
+            "nll": 0.8510416405276268,
+            "rows": 2200
+          },
+          "incumbent": {
+            "accuracy": 0.07363636363636364,
+            "correct": 162,
+            "logits_sha256": "64412010df7cdf4d05b6d9ee6bc281d932d8ad9de50e22586354b7e99db03180",
+            "nll": 2.3065089417049043,
+            "rows": 2200
+          }
+        },
+        "pid": 2
+      },
+      "cold-held": {
+        "official_test_from_cold_model": {
+          "accuracy": 0.7445454545454545,
+          "correct": 1638,
+          "logits_sha256": "a22c93c68ecd039e2a620934c70421673f106ca968de40caff1a8a0a19df563e",
+          "nll": 0.8510416405276268,
+          "rows": 2200
+        },
+        "pid": 9,
+        "readback_checkpoint_sha256": "5351b156c7009366c1708708bb1747660cb8ed4e97d8c029a71ded066ce9eb54"
+      }
+    },
+    "B": {
+      "schedule": {
+        "adam_lr": 10.0,
+        "atoms": 4,
+        "gradient_clip_norm": 1,
+        "graph": [
+          [
+            "encoder.cells.0.flow_feedback",
+            "torch.float32",
+            [
+              6
+            ]
+          ],
+          [
+            "encoder.cells.0.force_logits",
+            "torch.float32",
+            [
+              6,
+              2
+            ]
+          ],
+          [
+            "encoder.cells.0.input_projection.weight",
+            "torch.float32",
+            [
+              6,
+              13
+            ]
+          ],
+          [
+            "encoder.cells.0.input_projection.bias",
+            "torch.float32",
+            [
+              6
+            ]
+          ],
+          [
+            "encoder.cells.0.recurrent.weight",
+            "torch.float32",
+            [
+              6,
+              6
+            ]
+          ],
+          [
+            "encoder.cells.1.flow_feedback",
+            "torch.float32",
+            [
+              6
+            ]
+          ],
+          [
+            "encoder.cells.1.force_logits",
+            "torch.float32",
+            [
+              6,
+              2
+            ]
+          ],
+          [
+            "encoder.cells.1.input_projection.weight",
+            "torch.float32",
+            [
+              6,
+              6
+            ]
+          ],
+          [
+            "encoder.cells.1.input_projection.bias",
+            "torch.float32",
+            [
+              6
+            ]
+          ],
+          [
+            "encoder.cells.1.recurrent.weight",
+            "torch.float32",
+            [
+              6,
+              6
+            ]
+          ],
+          [
+            "head.weight",
+            "torch.float64",
+            [
+              10,
+              192
+            ]
+          ],
+          [
+            "head.bias",
+            "torch.float64",
+            [
+              10
+            ]
+          ]
+        ],
+        "intervals": 8,
+        "logical_layers": 2,
+        "objective": "ten-class cross entropy",
+        "risk_channel": "american_put",
+        "role": "B",
+        "seed": 71,
+        "selection_rule": "development nll lower and accuracy >= incumbent",
+        "steps": 1,
+        "train_index_digest": "7f257dabc3f0274e8f1b66e37d1e0ab10b27c75928d66e528f0002d0b7536595",
+        "width": 6
+      },
+      "admitted": {
+        "base_checkpoint_digest": "5351b156c7009366c1708708bb1747660cb8ed4e97d8c029a71ded066ce9eb54",
+        "dataset_digest": "3c8c83404289c49631605421830872be337d92d887e61798385aacbe9423010d",
+        "graph_digest": "3050e85d60e25c3543fcd5209d14dbdbc57d83200dd774f032cd6540c57bc6dd",
+        "logical_cells": 12,
+        "operation_id": "speech-utility-B",
+        "optimizer_steps": 1,
+        "request_digest": "f9cc921a61851ba52a70aa589a61697924bd6474104317a9b949e6f22e723351",
+        "runtime_tuple_digest": "88f62fc69c8a6f128fdf9e11b8e02409a19b236c1c1d1eb46525cdf66a464b62",
+        "target_generation": 1,
+        "time_profile_digest": "4ca40a15ea64599e0e99dc01821400b17f03d5d4e44b828f66890cdea50ce2e3",
+        "trainable_parameters": 2164,
+        "training_code_digest": "d0eaca9fb9b513506d56e292bce43df35dedf0861a70b81bd9220e0d33615289"
+      },
+      "worker/receipt": {
+        "base_sha256": "5351b156c7009366c1708708bb1747660cb8ed4e97d8c029a71ded066ce9eb54",
+        "candidate_sha256": "e63c550d4b50771da66042585dc4a101666e93f49eaa5b7498fbf77dfcac6cd7",
+        "connected_cells": 12,
+        "connected_scalar_slots": 2164,
+        "gradient_digest": "f3efe36cddf5a8e289d0ed1ab5e5729a0983ed51d335b07d99a293eee7487188",
+        "job": "speech-utility-B",
+        "minibatch_losses": [
+          0.7092282392017034
+        ],
+        "per_parameter_tensor_gradient_max": {
+          "encoder.cells.0.flow_feedback": 0.019671231508255005,
+          "encoder.cells.0.force_logits": 0.00036945854662917554,
+          "encoder.cells.0.input_projection.bias": 0.12806716561317444,
+          "encoder.cells.0.input_projection.weight": 0.22665652632713318,
+          "encoder.cells.0.recurrent.weight": 0.013335145078599453,
+          "encoder.cells.1.flow_feedback": 0.025454023852944374,
+          "encoder.cells.1.force_logits": 0.016480233520269394,
+          "encoder.cells.1.input_projection.bias": 0.17401738464832306,
+          "encoder.cells.1.input_projection.weight": 0.021447954699397087,
+          "encoder.cells.1.recurrent.weight": 0.013128685764968395,
+          "head.bias": 0.08209271778193167,
+          "head.weight": 0.15768072515874124
+        },
+        "per_parameter_tensor_weight_change_max": {
+          "encoder.cells.0.flow_feedback": 9.99998950958252,
+          "encoder.cells.0.force_logits": 9.999480247497559,
+          "encoder.cells.0.input_projection.bias": 9.999998092651367,
+          "encoder.cells.0.input_projection.weight": 9.999999046325684,
+          "encoder.cells.0.recurrent.weight": 9.999984741210938,
+          "encoder.cells.1.flow_feedback": 9.999990463256836,
+          "encoder.cells.1.force_logits": 9.999987602233887,
+          "encoder.cells.1.input_projection.bias": 9.999999046325684,
+          "encoder.cells.1.input_projection.weight": 9.99998950958252,
+          "encoder.cells.1.recurrent.weight": 9.999985694885254,
+          "head.bias": 9.999997659538549,
+          "head.weight": 9.999998781494297
+        },
+        "pid": 12,
+        "steps": 1,
+        "train_seconds": 0.056381349999355734
+      },
+      "publication": {
+        "acknowledged_at": 10,
+        "admission_digest": "9efcee88e6f8228758f716c25b37ee7cb8a7d3e8363b9af1e0e23ea51551c193",
+        "authority": "DENY_ALL",
+        "candidate_digest": "e63c550d4b50771da66042585dc4a101666e93f49eaa5b7498fbf77dfcac6cd7",
+        "candidate_only": true,
+        "changed_receipt_rejected": true,
+        "pid": 5,
+        "production_trust": false,
+        "publication_state_digest": "7f03c48aad1617db709724135d4fbb17eaf7e5056cb133578ef5c784e99aa774",
+        "registry_head_digest": "739ea569ef6895a2a0a07eb388450aa49aee8d840f1fefd89473ed6d74195c0a",
+        "retry_same_receipt": true,
+        "second_writer_rejected": true,
+        "synthetic_test_trust": true,
+        "witness_digest": "7cbb6df3b9a9eb2e4dc94c82594d3f385b6d952655b664328e987a8bf0cd9e31",
+        "wrong_dispatch_rejected": true
+      },
+      "decision": {
+        "candidate_sha256": "e63c550d4b50771da66042585dc4a101666e93f49eaa5b7498fbf77dfcac6cd7",
+        "chosen_sha256": "5351b156c7009366c1708708bb1747660cb8ed4e97d8c029a71ded066ce9eb54",
+        "dev_candidate": {
+          "accuracy": 0.1,
+          "correct": 40,
+          "nll": 1822.2046910587626,
+          "rows": 400
+        },
+        "dev_incumbent": {
+          "accuracy": 0.77,
+          "correct": 308,
+          "nll": 0.8909421820644955,
+          "rows": 400
+        },
+        "dev_index_digest": "8d743a82a527e76c8360986a1d1e0fc8c4e1c37a4db8a7018f038361222a4b21",
+        "dev_n": 400,
+        "incumbent_sha256": "5351b156c7009366c1708708bb1747660cb8ed4e97d8c029a71ded066ce9eb54",
+        "pid": 2,
+        "take": false
+      },
+      "retained": {
+        "pid": 6,
+        "reason": "utility rule retained incumbent",
+        "unchanged_payload": "5351b156c7009366c1708708bb1747660cb8ed4e97d8c029a71ded066ce9eb54",
+        "unsigned_candidate_remains_candidate": true
+      },
+      "cold": {
+        "corrupt_selector_signature_rejected": true,
+        "owner_reader_open_existing": true,
+        "per_use_current_verified": true,
+        "pid": 2,
+        "readback": "5351b156c7009366c1708708bb1747660cb8ed4e97d8c029a71ded066ce9eb54"
+      },
+      "held": {
+        "official_test": {
+          "candidate": {
+            "accuracy": 0.10045454545454545,
+            "correct": 221,
+            "logits_sha256": "f017af9ae561b6bed66f7a57ea10f6fc7b70cd1e28f93220fcaeebe8262f4e89",
+            "nll": 1807.1830558360277,
+            "rows": 2200
+          },
+          "chosen": {
+            "accuracy": 0.7445454545454545,
+            "correct": 1638,
+            "logits_sha256": "a22c93c68ecd039e2a620934c70421673f106ca968de40caff1a8a0a19df563e",
+            "nll": 0.8510416405276268,
+            "rows": 2200
+          },
+          "incumbent": {
+            "accuracy": 0.7445454545454545,
+            "correct": 1638,
+            "logits_sha256": "a22c93c68ecd039e2a620934c70421673f106ca968de40caff1a8a0a19df563e",
+            "nll": 0.8510416405276268,
+            "rows": 2200
+          }
+        },
+        "pid": 2
+      },
+      "cold-held": {
+        "official_test_from_cold_model": {
+          "accuracy": 0.7445454545454545,
+          "correct": 1638,
+          "logits_sha256": "a22c93c68ecd039e2a620934c70421673f106ca968de40caff1a8a0a19df563e",
+          "nll": 0.8510416405276268,
+          "rows": 2200
+        },
+        "pid": 2,
+        "readback_checkpoint_sha256": "5351b156c7009366c1708708bb1747660cb8ed4e97d8c029a71ded066ce9eb54"
+      }
+    }
+  },
+  "scope": {
+    "governance": "Synthetic local trust. Role-separated processes in one sandbox. The official held partition was previously used in other runs. No absolute service authority or human approvals issued.",
+    "store": "Each job gets a separate generation-1 publication root. B references A as the actual base and reads from A’s verified store for retention. No daemon restart, two-generation registry or live CLI route claimed."
+  },
+  "fresh_portable_replay": {
+    "A": {
+      "same_base_bytes": true,
+      "same_candidate_bytes": true,
+      "same_cold_model_bytes": true,
+      "same_held_logits_digest_and_all_metrics": true,
+      "readback_checkpoint": "5351b156c7009366c1708708bb1747660cb8ed4e97d8c029a71ded066ce9eb54",
+      "official_top1_count": 1638
+    },
+    "B": {
+      "same_base_bytes": true,
+      "same_candidate_bytes": true,
+      "same_cold_model_bytes": true,
+      "same_held_logits_digest_and_all_metrics": true,
+      "readback_checkpoint": "5351b156c7009366c1708708bb1747660cb8ed4e97d8c029a71ded066ce9eb54",
+      "official_top1_count": 1638
+    }
+  },
+  "independent_generic_plasticity_libtests": {
+    "passed": 9,
+    "failed": 0,
+    "includes": "no_admissible_update_is_independently_attested_and_durably_recorded",
+    "linked_to_hcsn_worker_in_main": false
+  }
+}
