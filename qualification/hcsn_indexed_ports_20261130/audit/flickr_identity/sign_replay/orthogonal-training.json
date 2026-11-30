@@ -1,0 +1,151 @@
+{
+  "construction": "Pair rotations inside predeclared 2D groups, or one common 32D orthogonal matrix.",
+  "observations": "First 500 images and 1500 captions for equivariance, first 200 training images x 1000 training captions for cosine.",
+  "rotation_angles": [
+    1.1715357085569094,
+    0.5008516945403065,
+    0.21285956165397185,
+    0.40402991119403675,
+    0.40743709398040406,
+    0.3541190336222776,
+    0.28749845472231494,
+    0.739073334448207,
+    0.9174275890109616,
+    1.030064086276276,
+    0.497663667692019,
+    1.0894775340450407,
+    0.9744155577821929,
+    1.1266502142846708,
+    0.48138706148500365,
+    0.8903278614415486
+  ],
+  "rows": {
+    "bipolar_finance": {
+      "equivariance": {
+        "orthogonal32": {
+          "max_absolute": 0.1323936699807103,
+          "relative_frobenius": 0.279131769090125
+        },
+        "pair_rotations": {
+          "max_absolute": 0.10114051353900506,
+          "relative_frobenius": 0.1653826535925287
+        },
+        "sign": {
+          "max_absolute": 0.0,
+          "relative_frobenius": 0.0
+        }
+      },
+      "train_cosine_max_abs_change": 0.4056891895201218,
+      "train_cosine_rms": 0.04412486440655576
+    },
+    "centered_finance": {
+      "equivariance": {
+        "orthogonal32": {
+          "max_absolute": 0.13126415424489413,
+          "relative_frobenius": 0.844526575881539
+        },
+        "pair_rotations": {
+          "max_absolute": 0.08101935013933449,
+          "relative_frobenius": 0.5031819863032029
+        },
+        "sign": {
+          "max_absolute": 0.06950460574052914,
+          "relative_frobenius": 0.6392754223946591
+        }
+      },
+      "train_cosine_max_abs_change": 0.6861097119835294,
+      "train_cosine_rms": 0.19876220669278363
+    },
+    "identity": {
+      "equivariance": {
+        "orthogonal32": {
+          "max_absolute": 0.0,
+          "relative_frobenius": 0.0
+        },
+        "pair_rotations": {
+          "max_absolute": 0.0,
+          "relative_frobenius": 0.0
+        },
+        "sign": {
+          "max_absolute": 0.0,
+          "relative_frobenius": 0.0
+        }
+      },
+      "train_cosine_max_abs_change": 0.0,
+      "train_cosine_rms": 0.0
+    },
+    "radial_group2": {
+      "equivariance": {
+        "orthogonal32": {
+          "max_absolute": 0.10622169929809094,
+          "relative_frobenius": 0.1959834346789343
+        },
+        "pair_rotations": {
+          "max_absolute": 3.3306690738754696e-16,
+          "relative_frobenius": 3.1479686746269815e-16
+        },
+        "sign": {
+          "max_absolute": 0.0,
+          "relative_frobenius": 0.0
+        }
+      },
+      "train_cosine_max_abs_change": 0.28356121758320596,
+      "train_cosine_rms": 0.029309398532930346
+    },
+    "radial_group32": {
+      "equivariance": {
+        "orthogonal32": {
+          "max_absolute": 5.828670879282072e-16,
+          "relative_frobenius": 4.88602998907415e-16
+        },
+        "pair_rotations": {
+          "max_absolute": 6.245004513516506e-16,
+          "relative_frobenius": 3.210186206146409e-16
+        },
+        "sign": {
+          "max_absolute": 0.0,
+          "relative_frobenius": 0.0
+        }
+      },
+      "train_cosine_max_abs_change": 4.440892098500626e-16,
+      "train_cosine_rms": 4.161583513304627e-17
+    },
+    "tanh": {
+      "equivariance": {
+        "orthogonal32": {
+          "max_absolute": 1.7484615377617385,
+          "relative_frobenius": 0.3894105093798327
+        },
+        "pair_rotations": {
+          "max_absolute": 1.2015730289486979,
+          "relative_frobenius": 0.23776562067342705
+        },
+        "sign": {
+          "max_absolute": 0.0,
+          "relative_frobenius": 0.0
+        }
+      },
+      "train_cosine_max_abs_change": 0.4757879023447973,
+      "train_cosine_rms": 0.06619644931944144
+    }
+  },
+  "signal": "Physical full-contract first-passage output, centered or bipolar, common scale 1.",
+  "synthetic_tied_cross_covariance_reconstruction_error": 1.1102230246251565e-16,
+  "synthetic_tied_matrix": [
+    [
+      0.65,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.65,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.2
+    ]
+  ]
+}
