@@ -126,9 +126,11 @@ impl PreparedTerminalPublicationV1 {
     }
 
     pub(crate) fn publish(
-        self,
+        mut self,
         owner: &mut LearningArtifactOwnerService,
+        now: u64,
     ) -> Result<PublishedTerminalArtifactV1, SharedTerminalPublicationErrorV1> {
+        self.request.now = now;
         let manifest = self.request.admission.validated_manifest.clone();
         let storage_binding = self.request.signed_current_head.binding;
         let trust_digest = owner.trust_digest();

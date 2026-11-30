@@ -36,6 +36,7 @@ use codex_hepta_types::StableId;
 use std::sync::Arc;
 
 use crate::DecisionReplayBindingErrorV1;
+use crate::shared_terminal_clock::SharedTerminalClockV1;
 
 #[path = "shared_terminal_bound_training.rs"]
 mod bound_training;
@@ -155,6 +156,22 @@ pub struct AgentdSharedReplayHostV1 {
 }
 
 impl AgentdSharedReplayHostV1 {
+    pub(crate) fn require_native_consumer(
+        &self,
+        agent_id: &AgentId,
+        workspace: &std::path::Path,
+    ) -> Result<(), SharedTerminalCellError> {
+        if self.consumer.agent_id() != agent_id
+            || self.consumer.workspace_sha256()
+                != &codex_hepta_memory::workspace_binding_digest(workspace)
+        {
+            return Err(SharedTerminalCellError::Binding(
+                "native consumer workspace",
+            ));
+        }
+        Ok(())
+    }
+
     pub fn new(
         source: Arc<CognitiveStore>,
         consumer: FederationConsumerAccess,
@@ -178,6 +195,20 @@ impl AgentdSharedReplayHostV1 {
         })
     }
 
+    pub async fn train(
+        &self,
+        policy_id: &Sha256Digest,
+        ledger: &LedgerWriter,
+        dataset: &DatasetSnapshotReceiptV3,
+        profile: TerminalCellProfileV1,
+        now: u64,
+    ) -> Result<SharedTerminalCandidateV1, SharedTerminalCellError> {
+        let source = self.read_source(policy_id).await?;
+        let candidate = Self::fit_from_source(source, ledger, dataset, profile, now)?;
+        self.revalidate(&candidate, ledger, now).await?;
+        Ok(candidate)
+    }
+
     pub(crate) async fn read_source(
         &self,
         policy_id: &Sha256Digest,
@@ -188,15 +219,13 @@ impl AgentdSharedReplayHostV1 {
             .await?)
     }
 
-    pub async fn train(
-        &self,
-        policy_id: &Sha256Digest,
+    pub(crate) fn fit_from_source(
+        source: SharedExperienceUseV1,
         ledger: &LedgerWriter,
         dataset: &DatasetSnapshotReceiptV3,
         profile: TerminalCellProfileV1,
         now: u64,
     ) -> Result<SharedTerminalCandidateV1, SharedTerminalCellError> {
-        let source = self.read_source(policy_id).await?;
         let support: Digest32 = source
             .source_support_digest()
             .as_str()
@@ -216,14 +245,12 @@ impl AgentdSharedReplayHostV1 {
             return Err(SharedTerminalCellError::Binding("decision source support"));
         }
         let artifact = fit_terminal_cell_from_owner_v1(ledger, frozen, now)?;
-        let candidate = SharedTerminalCandidateV1::from_artifact(
+        SharedTerminalCandidateV1::from_artifact(
             artifact,
             dataset,
             source,
             SharedTerminalSourceRelationV1::LegacyDirect,
-        )?;
-        self.revalidate(&candidate, ledger, now).await?;
-        Ok(candidate)
+        )
     }
 
     /// Publish the trained bytes through the existing durable owner, using an
@@ -235,13 +262,33 @@ impl AgentdSharedReplayHostV1 {
         owner: &mut LearningArtifactOwnerService,
         request: LearningArtifactPublishRequestV1,
     ) -> Result<PublishedSharedTerminalCandidateV1, SharedTerminalCellError> {
-        let now = request.now;
+        let clock = SharedTerminalClockV1::Fixed(request.now);
+        self.publish_with_ledger_check(candidate, owner, request, clock, |candidate, now| {
+            candidate.revalidate_ledger(ledger, now)
+        })
+        .await
+    }
+
+    pub(crate) async fn publish_with_ledger_check<F>(
+        &self,
+        candidate: SharedTerminalCandidateV1,
+        owner: &mut LearningArtifactOwnerService,
+        request: LearningArtifactPublishRequestV1,
+        clock: SharedTerminalClockV1,
+        mut check_ledger: F,
+    ) -> Result<PublishedSharedTerminalCandidateV1, SharedTerminalCellError>
+    where
+        F: FnMut(&SharedTerminalCandidateV1, u64) -> Result<(), SharedTerminalCellError>,
+    {
         let prepared = PreparedTerminalPublicationV1::prepare(
             &candidate.artifact,
             candidate.source_use_digest(),
             request,
         )?;
-        if let Err(source) = self.revalidate(&candidate, ledger, now).await {
+        if let Err(source) = self
+            .revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)
+            .await
+        {
             return match prepared.acknowledged_receipt(owner)? {
                 Some(receipt) => Err(
                     SharedTerminalCellError::PublicationAcknowledgedSourceUnavailable {
@@ -252,10 +299,10 @@ impl AgentdSharedReplayHostV1 {
                 None => Err(source),
             };
         }
-        let published = prepared.publish(owner)?;
+        let published = prepared.publish(owner, clock.now()?)?;
         // If source permission changes during publication, keep the durable
         // owner's truthful result but do not return a usable consumer handle.
-        self.revalidate(&candidate, ledger, now)
+        self.revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)
             .await
             .map_err(|source| {
                 SharedTerminalCellError::PublicationAcknowledgedSourceUnavailable {
@@ -280,14 +327,40 @@ impl AgentdSharedReplayHostV1 {
         owner: &LearningArtifactOwnerService,
         now: u64,
     ) -> Result<PublishedSharedTerminalModelV1, SharedTerminalCellError> {
-        self.revalidate(&publication.candidate, ledger, now).await?;
+        self.load_with_ledger_check(
+            publication,
+            snapshot,
+            payload,
+            owner,
+            SharedTerminalClockV1::Fixed(now),
+            |candidate, now| candidate.revalidate_ledger(ledger, now),
+        )
+        .await
+    }
+
+    pub(crate) async fn load_with_ledger_check<F>(
+        &self,
+        publication: PublishedSharedTerminalCandidateV1,
+        snapshot: std::fs::File,
+        payload: std::fs::File,
+        owner: &LearningArtifactOwnerService,
+        clock: SharedTerminalClockV1,
+        mut check_ledger: F,
+    ) -> Result<PublishedSharedTerminalModelV1, SharedTerminalCellError>
+    where
+        F: FnMut(&SharedTerminalCandidateV1, u64) -> Result<(), SharedTerminalCellError>,
+    {
+        self.revalidate_with_ledger_check(&publication.candidate, clock, &mut check_ledger)
+            .await?;
+        let now = clock.now()?;
         let current = owner
             .current_registry_view(now)
             .map_err(SharedTerminalPublicationErrorV1::from)?;
         let loaded = publication
             .published
             .load(snapshot, payload, current, now)?;
-        self.revalidate(&publication.candidate, ledger, now).await?;
+        self.revalidate_with_ledger_check(&publication.candidate, clock, &mut check_ledger)
+            .await?;
         Ok(PublishedSharedTerminalModelV1 {
             candidate: publication.candidate,
             loaded,
@@ -303,10 +376,43 @@ impl AgentdSharedReplayHostV1 {
         action: &StableId,
         now: u64,
     ) -> Result<TabularOperatorPredictionV1, SharedTerminalCellError> {
-        if let Err(error) = self.revalidate(&model.candidate, ledger, now).await {
+        self.predict_with_ledger_check(
+            model,
+            owner,
+            sensor,
+            action,
+            SharedTerminalClockV1::Fixed(now),
+            |candidate, now| candidate.revalidate_ledger(ledger, now),
+        )
+        .await
+    }
+
+    pub(crate) async fn predict_with_ledger_check<F>(
+        &self,
+        model: &mut PublishedSharedTerminalModelV1,
+        owner: &LearningArtifactOwnerService,
+        sensor: &StableId,
+        action: &StableId,
+        clock: SharedTerminalClockV1,
+        mut check_ledger: F,
+    ) -> Result<TabularOperatorPredictionV1, SharedTerminalCellError>
+    where
+        F: FnMut(&SharedTerminalCandidateV1, u64) -> Result<(), SharedTerminalCellError>,
+    {
+        if let Err(error) = self
+            .revalidate_with_ledger_check(&model.candidate, clock, &mut check_ledger)
+            .await
+        {
             model.loaded.close();
             return Err(error);
         }
+        let now = match clock.now() {
+            Ok(now) => now,
+            Err(error) => {
+                model.loaded.close();
+                return Err(error);
+            }
+        };
         let current = match owner.current_registry_view(now) {
             Ok(current) => current,
             Err(error) => {
@@ -402,10 +508,29 @@ impl AgentdSharedReplayHostV1 {
         ledger: &LedgerWriter,
         now: u64,
     ) -> Result<(), SharedTerminalCellError> {
+        self.revalidate_with_ledger_check(
+            candidate,
+            SharedTerminalClockV1::Fixed(now),
+            &mut |candidate, now| candidate.revalidate_ledger(ledger, now),
+        )
+        .await
+    }
+
+    /// Await Memory before a short synchronous owner callback. The callback
+    /// cannot return a guard/future. Native time is sampled after the await.
+    pub(crate) async fn revalidate_with_ledger_check<F>(
+        &self,
+        candidate: &SharedTerminalCandidateV1,
+        clock: SharedTerminalClockV1,
+        check_ledger: &mut F,
+    ) -> Result<(), SharedTerminalCellError>
+    where
+        F: FnMut(&SharedTerminalCandidateV1, u64) -> Result<(), SharedTerminalCellError>,
+    {
         let current = self.read_source(candidate.source.policy_id()).await?;
         if current != candidate.source {
             return Err(SharedTerminalCellError::Binding("source use changed"));
         }
-        candidate.revalidate_ledger(ledger, now)
+        check_ledger(candidate, clock.now()?)
     }
 }
