@@ -24,6 +24,40 @@ use std::collections::BTreeMap;
 
 use super::TurnInput;
 
+// A terminal event does not retire the independent completion registry.
+#[tokio::test]
+async fn reviewer_terminalization_wait_observes_all_owners_without_adopting() {
+    let (session, _turn) = crate::session::tests::make_session_and_context().await;
+    let first = std::sync::Arc::new(());
+    let second = std::sync::Arc::new(());
+    let first_completion = super::StartTransitionCompletion::new();
+    let second_completion = super::StartTransitionCompletion::new();
+    for (identity, completion) in [(&first, &first_completion), (&second, &second_completion)] {
+        session.register_task_terminalization(
+            std::sync::Arc::clone(identity),
+            std::sync::Arc::clone(completion),
+            super::TaskTerminalizationKind::Finish,
+            /*suspension_handoff*/ None,
+            /*abort_handoff*/ None,
+            /*finish_handoff*/ None,
+        );
+    }
+
+    // Cancelling an observer must not retire either owner's fence.
+    {
+        let mut wait = std::pin::pin!(session.wait_for_task_terminalization_completion());
+        assert!(futures::poll!(wait.as_mut()).is_pending());
+    }
+    assert!(session.has_pending_task_terminalization());
+    let mut wait = std::pin::pin!(session.wait_for_task_terminalization_completion());
+    assert!(futures::poll!(wait.as_mut()).is_pending());
+    session.finish_task_terminalization(&first, &first_completion);
+    assert!(futures::poll!(wait.as_mut()).is_pending());
+    session.finish_task_terminalization(&second, &second_completion);
+    assert!(futures::poll!(wait.as_mut()).is_ready());
+    assert!(!session.has_pending_task_terminalization());
+}
+
 #[test]
 fn qualification_admission_identity_requires_one_client_bound_user_input() {
     let content = vec![UserInput::Text {

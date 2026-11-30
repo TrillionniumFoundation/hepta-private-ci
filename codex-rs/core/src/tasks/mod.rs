@@ -981,6 +981,22 @@ impl Session {
             .collect()
     }
 
+    /// Wait for existing terminalization owners without adopting or driving
+    /// their handoffs. A terminal event can precede the final admission-fence
+    /// release; a reusable private reviewer must wait for the actual owner.
+    pub(crate) async fn wait_for_task_terminalization_completion(&self) {
+        loop {
+            let completions = self
+                .pending_task_terminalization_completions_except(/*excluded_identity*/ None);
+            if completions.is_empty() {
+                return;
+            }
+            for completion in completions {
+                completion.wait().await;
+            }
+        }
+    }
+
     /// Shutdown waits for every materialized task terminalizer.  A panic or
     /// hang intentionally leaves its fence unresolved, so teardown remains
     /// fail-closed instead of publishing thread-stop or closing persistence

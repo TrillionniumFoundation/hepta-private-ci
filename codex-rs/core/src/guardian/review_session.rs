@@ -893,6 +893,28 @@ async fn run_review_on_session(
     bool,
     GuardianReviewAnalyticsResult,
 ) {
+    // TurnComplete/TurnAborted is published before the task terminalizer
+    // retires its independent admission fence. The review lock serializes
+    // callers, not that detached owner. Observe its completion before using
+    // the cached reviewer's history or trying StartIfIdle. Retain the original
+    // deadline and cancellation; never retry a submitted review or bypass
+    // the normal admission gate.
+    if let Err(outcome) = run_before_review_deadline(
+        deadline,
+        params.external_cancel.as_ref(),
+        review_session
+            .session
+            .wait_for_task_terminalization_completion(),
+    )
+    .await
+    {
+        return (
+            outcome,
+            false,
+            GuardianReviewAnalyticsResult::without_session(),
+        );
+    }
+
     let (send_followup_reminder, prompt_mode, last_admitted_node_repl_response_sequence) = {
         let mut state = review_session.state.lock().await;
         state.pending_node_repl_evidence_admission = None;
