@@ -1,0 +1,80 @@
+{
+  "schema": "hepta-independent-retention-static-review-v1",
+  "reviewer": "runtime_wsp",
+  "source_commit": "6a9ceeef327bc1deb50cb0d7424607e45a235317",
+  "verdict": "NO_P0_P1_FOUND_IN_CONDITIONAL_SCHEMA_BOUND",
+  "reviewed": [
+    {
+      "name": "RETENTION_BOUND.md",
+      "bytes": 13950,
+      "sha256": "06a3f3ea3f005dff8e0ee8a96e7a7969987891b2463cdafa4a5e0003270518eb"
+    },
+    {
+      "name": "retention_bound.mjs",
+      "bytes": 7586,
+      "sha256": "ae92c0d5343c3d0be525acee5dda4e74735e49ab3b6bab35e9ee90104afb6dc1"
+    },
+    {
+      "name": "CAPACITY_PROOF.md",
+      "bytes": 8875,
+      "sha256": "b5a4f81e0fcc00f88b1ad8f77aa2efb4084185c8f1256278ad131398c9edce66"
+    },
+    {
+      "name": "capacity_tree.mjs",
+      "bytes": 3592,
+      "sha256": "0fc3a49ce733873f35cbb069afc918138d9fa567628a3577a8cac3419ff61335"
+    },
+    {
+      "name": "DRAFT_PROTOCOL.json",
+      "bytes": 12822,
+      "sha256": "ddf5c78dad144111a433cc516cd7da79a3ba1a54bbfc77bd41aab19c063ef979"
+    },
+    {
+      "name": "world_journal.py",
+      "bytes": 9278,
+      "sha256": "00e16e58fd42725b581ad0e1ff93de7f96d88bf137ce7acdc97ec2fe579694d9"
+    },
+    {
+      "name": "frame_groups.py",
+      "bytes": 12005,
+      "sha256": "5485ee8a981d381d583e473e3d15e3a1a97254b6e9013856dfd84125b53b0afc"
+    },
+    {
+      "name": "paired_world.py",
+      "bytes": 10768,
+      "sha256": "79e06d5f109364f81dbd0a1de4d574aadf14e3e71717616efbce248c02f8752e"
+    },
+    {
+      "name": "paired_retention.py",
+      "bytes": 2971,
+      "sha256": "34ae5ce20b293615f4e4320e990a716018b2924aabae6d24546f3ac479383aa0"
+    },
+    {
+      "name": "exact_cert.py",
+      "bytes": 9991,
+      "sha256": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458"
+    }
+  ],
+  "verified_reasoning": [
+    "Unmerged six-tick path multiplicities bound retained graph states and branches, including zero-probability branches; no continuation edge exceeds a tick.",
+    "Weighted canonical-key and tagged-state sizes use the same multiplicity recurrence and history-length distribution; their combined maximum suffices for each retained graph.",
+    "The original lossless journal uses 41-byte frame overhead and immutable blob references. Group frame overhead is 128 bytes; min(raw,zlib) cannot enlarge payload.",
+    "For the specified four-arm loop, five checkpoints per arm plus two certificate checkpoints for each of three non-KEEP arms and two world checkpoints total 28; eight construction checkpoints give 36.",
+    "Report cumulative copies are 24+19+12+5=60. Three KEEP-relative difference copies are16+9+2=27; the fourth completion-only contrast adds one.",
+    "With each stored binary64 denominator dividing2^1074, at tick t the value/advantage denominator divides2^(1074*(7-t)); occupancy divides2^(1074*t). All eleven exact returned fractions therefore divide2^7518.",
+    "Examined exact.certify returns no separately summed positive/negative total-variation contributions; absolute-value-under8 scope is appropriate to those eleven fields and the specified fee/mass supports.",
+    "64 raw-bound worlds and frame/group headers fit414680324 bytes. With full failed CURRENT, both metadata hard caps and24MiB envelope allowance,481789188 bytes; one transient pending manifest raises to485983492, below512MiB."
+  ],
+  "limits": [
+    "36/60/28 is a future four-arm source contract, not a qualification of the existing three-arm source.",
+    "Future four-arm implementation must retain belief and logits when merging evaluate outputs, keep the exact declared fields and checkpoint placement, and qualify physical retention.",
+    "The original Groups.finish requires512 worlds; a new explicit64-world contract remains necessary. Static arithmetic does not authorize patching a frozen512-world experiment.",
+    "The per-world bound does not prove arbitrary later statistical ledger sizes, whole-study storage liveness, cloud CPU feasibility, completion time, provider collection, or actual fresh-world success.",
+    "No tests, original models, graph builder, hidden/head forward, policy DP, optimizer, entropy, or provider calls were executed by this review."
+  ],
+  "work": {
+    "source_review_only": true,
+    "model_calls": 0,
+    "controls_run": 0
+  }
+}
