@@ -1,0 +1,286 @@
+{
+  "affinity": [
+    7
+  ],
+  "bytes_per_update": 1024,
+  "checks": {
+    "local": [
+      {
+        "kind": "random",
+        "max_derivative": 2.384185791015625e-07,
+        "max_forward": 1.7881393432617188e-07,
+        "shape": [
+          2,
+          1,
+          3
+        ]
+      },
+      {
+        "kind": "zero_one",
+        "max_derivative": 2.384185791015625e-07,
+        "max_forward": 1.1920928955078125e-07,
+        "shape": [
+          2,
+          1,
+          3
+        ]
+      },
+      {
+        "kind": "uniform",
+        "max_derivative": 7.152557373046875e-07,
+        "max_forward": 5.21540641784668e-08,
+        "shape": [
+          2,
+          1,
+          3
+        ]
+      },
+      {
+        "kind": "random",
+        "max_derivative": 1.1920928955078125e-06,
+        "max_forward": 3.5762786865234375e-07,
+        "shape": [
+          3,
+          7,
+          8
+        ]
+      },
+      {
+        "kind": "zero_one",
+        "max_derivative": 1.430511474609375e-06,
+        "max_forward": 2.384185791015625e-07,
+        "shape": [
+          3,
+          7,
+          8
+        ]
+      },
+      {
+        "kind": "uniform",
+        "max_derivative": 9.5367431640625e-07,
+        "max_forward": 7.450580596923828e-08,
+        "shape": [
+          3,
+          7,
+          8
+        ]
+      },
+      {
+        "kind": "random",
+        "max_derivative": 2.1457672119140625e-06,
+        "max_forward": 4.76837158203125e-07,
+        "shape": [
+          2,
+          31,
+          32
+        ]
+      },
+      {
+        "kind": "zero_one",
+        "max_derivative": 1.9073486328125e-06,
+        "max_forward": 2.384185791015625e-07,
+        "shape": [
+          2,
+          31,
+          32
+        ]
+      },
+      {
+        "kind": "uniform",
+        "max_derivative": 1.9073486328125e-06,
+        "max_forward": 7.450580596923828e-08,
+        "shape": [
+          2,
+          31,
+          32
+        ]
+      },
+      {
+        "kind": "random",
+        "max_derivative": 1.9073486328125e-06,
+        "max_forward": 3.5762786865234375e-07,
+        "shape": [
+          1,
+          64,
+          32
+        ]
+      },
+      {
+        "kind": "zero_one",
+        "max_derivative": 1.9073486328125e-06,
+        "max_forward": 2.384185791015625e-07,
+        "shape": [
+          1,
+          64,
+          32
+        ]
+      },
+      {
+        "kind": "uniform",
+        "max_derivative": 1.9073486328125e-06,
+        "max_forward": 7.450580596923828e-08,
+        "shape": [
+          1,
+          64,
+          32
+        ]
+      }
+    ],
+    "models": {
+      "closed_reference": {
+        "max_logits": 2.384185791015625e-06,
+        "max_parameter_gradient": 5.960464477539063e-08
+      },
+      "fused": {
+        "max_logits": 2.682209014892578e-06,
+        "max_parameter_gradient": 5.960464477539063e-08
+      }
+    }
+  },
+  "eight_rounds": [
+    {
+      "order": [
+        "physical",
+        "fused",
+        "reference",
+        "closed_reference"
+      ],
+      "seconds": {
+        "closed_reference": 0.3546199889970012,
+        "fused": 0.394762878997426,
+        "physical": 0.7741099110025971,
+        "reference": 0.6257033850015432
+      }
+    },
+    {
+      "order": [
+        "fused",
+        "reference",
+        "closed_reference",
+        "physical"
+      ],
+      "seconds": {
+        "closed_reference": 0.3318852179982059,
+        "fused": 0.3912665810021281,
+        "physical": 0.6744796749990201,
+        "reference": 0.6190855819986609
+      }
+    },
+    {
+      "order": [
+        "reference",
+        "closed_reference",
+        "physical",
+        "fused"
+      ],
+      "seconds": {
+        "closed_reference": 0.48324157299794024,
+        "fused": 0.6594242579994898,
+        "physical": 0.9653330030014331,
+        "reference": 1.071638385001279
+      }
+    },
+    {
+      "order": [
+        "closed_reference",
+        "physical",
+        "fused",
+        "reference"
+      ],
+      "seconds": {
+        "closed_reference": 0.5012343559974397,
+        "fused": 0.6719455960010237,
+        "physical": 0.899037800001679,
+        "reference": 0.798910795001575
+      }
+    },
+    {
+      "order": [
+        "closed_reference",
+        "reference",
+        "fused",
+        "physical"
+      ],
+      "seconds": {
+        "closed_reference": 0.6741917580002337,
+        "fused": 0.610325671001192,
+        "physical": 0.9129854899983911,
+        "reference": 1.1368800519994693
+      }
+    },
+    {
+      "order": [
+        "physical",
+        "closed_reference",
+        "reference",
+        "fused"
+      ],
+      "seconds": {
+        "closed_reference": 0.5185511170020618,
+        "fused": 0.5811994879986742,
+        "physical": 0.9351512789980916,
+        "reference": 0.9891620849994069
+      }
+    },
+    {
+      "order": [
+        "fused",
+        "physical",
+        "closed_reference",
+        "reference"
+      ],
+      "seconds": {
+        "closed_reference": 0.3837108250008896,
+        "fused": 0.5651427970005898,
+        "physical": 0.7321419529980631,
+        "reference": 0.9787995129991032
+      }
+    },
+    {
+      "order": [
+        "reference",
+        "fused",
+        "physical",
+        "closed_reference"
+      ],
+      "seconds": {
+        "closed_reference": 0.34358789900215925,
+        "fused": 0.3942638219996297,
+        "physical": 0.6074606589972973,
+        "reference": 0.7047421480019693
+      }
+    }
+  ],
+  "paired": {
+    "closed_reference": {
+      "median_speed_ratio": 1.8864551640309846,
+      "num_faster": 8,
+      "ratios": [
+        1.7644334905408685,
+        1.86536051750882,
+        2.2176038753309966,
+        1.5938867426830092,
+        1.6862858949383288,
+        1.9075498105531492,
+        2.550878029038753,
+        2.051126218497993
+      ]
+    },
+    "fused": {
+      "median_speed_ratio": 1.5183227618663058,
+      "num_faster": 8,
+      "ratios": [
+        1.9609490967554843,
+        1.7238366570217036,
+        1.463902777750375,
+        1.3379621882369022,
+        1.4958988837888945,
+        1.6090022415852934,
+        1.2954990435758822,
+        1.540746639943717
+      ]
+    }
+  },
+  "torch": "2.6.0+cpu",
+  "updates_per_round": 4
+}

@@ -1,0 +1,134 @@
+{
+  "affinity": [
+    7
+  ],
+  "bytes_per_update": 1024,
+  "paired_physical_seconds_over_reference_seconds": {
+    "lif": 1.5302231446727315,
+    "reference": 1.073215208708506,
+    "transformer": 3.329197578864036
+  },
+  "rounds": [
+    {
+      "order": [
+        "physical",
+        "reference",
+        "lif",
+        "transformer"
+      ],
+      "seconds": {
+        "lif": 0.3723587269996642,
+        "physical": 0.90766656499909,
+        "reference": 0.6480414210018353,
+        "transformer": 0.2710975829977542
+      }
+    },
+    {
+      "order": [
+        "reference",
+        "lif",
+        "transformer",
+        "physical"
+      ],
+      "seconds": {
+        "lif": 0.441596822001884,
+        "physical": 0.9823413269987213,
+        "reference": 0.6171773009991739,
+        "transformer": 0.2967549649983994
+      }
+    },
+    {
+      "order": [
+        "lif",
+        "transformer",
+        "physical",
+        "reference"
+      ],
+      "seconds": {
+        "lif": 0.5591064489999553,
+        "physical": 0.8078174190013669,
+        "reference": 0.7702478680002969,
+        "transformer": 0.2674058650009101
+      }
+    },
+    {
+      "order": [
+        "transformer",
+        "physical",
+        "reference",
+        "lif"
+      ],
+      "seconds": {
+        "lif": 0.5544590270001208,
+        "physical": 0.8591663589977543,
+        "reference": 0.7827293230002397,
+        "transformer": 0.2248874569995678
+      }
+    },
+    {
+      "order": [
+        "transformer",
+        "lif",
+        "reference",
+        "physical"
+      ],
+      "seconds": {
+        "lif": 0.5557057540027017,
+        "physical": 1.0602148109974223,
+        "reference": 1.0215670530014904,
+        "transformer": 0.21828385700064246
+      }
+    },
+    {
+      "order": [
+        "physical",
+        "transformer",
+        "lif",
+        "reference"
+      ],
+      "seconds": {
+        "lif": 0.5011494299978949,
+        "physical": 0.7571808610009612,
+        "reference": 0.7503854789974866,
+        "transformer": 0.20751820000077714
+      }
+    },
+    {
+      "order": [
+        "reference",
+        "physical",
+        "transformer",
+        "lif"
+      ],
+      "seconds": {
+        "lif": 0.5580342829998699,
+        "physical": 0.5847063170003821,
+        "reference": 0.7622943980022683,
+        "transformer": 0.2350444020012219
+      }
+    },
+    {
+      "order": [
+        "lif",
+        "reference",
+        "physical",
+        "transformer"
+      ],
+      "seconds": {
+        "lif": 0.6118795009970199,
+        "physical": 0.7652793719971669,
+        "reference": 0.6709816099973978,
+        "transformer": 0.3094450019998476
+      }
+    }
+  ],
+  "threads": 1,
+  "torch": "2.6.0+cpu",
+  "updates_bytes_per_second_median": {
+    "lif": 7379.09405122723,
+    "physical": 4918.932336027725,
+    "reference": 5415.889967923857,
+    "transformer": 16372.01723282081
+  },
+  "updates_per_timed_segment": 4
+}
