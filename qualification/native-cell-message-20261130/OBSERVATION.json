@@ -1,0 +1,353 @@
+{
+  "schema": "hepta.native-cell-message.qualification-observation.r1",
+  "status": "actual R1 mechanism qualification completed; flat quality comparator is better",
+  "authority": "DENY_ALL",
+  "scope": "Pure opt-in Neuron mathematics; no production Circuit adapter, owner/authorization or real-user experiment.",
+  "publication": {
+    "branch": "research/native-cell-message-20261130-6b5e",
+    "base_commit": "efb8a3a80181220351141cae2caec328cbb78b3c",
+    "base_tree": "10c6f026f5f85d1e8b95d218538391c71f1935bc",
+    "local_head": "d28e19fb275915ec6336ca8c0e2a4d87ad871975",
+    "staged_native_overlay_excluded": true
+  },
+  "recovery": {
+    "revision": "R1",
+    "original_protocol_exactly_recovered": true,
+    "original_protocol_sha256": "fb4bdd9b6c1e93666279024f01d8d1c1a1936e18f677668d4b6f13aa3a3095d3",
+    "original_source_byte_identity_claimed": false,
+    "frozen_protocol_source_only_status": "Pre-execution declaration preserved verbatim; this observation records subsequent actual execution."
+  },
+  "source_identity": {
+    "measured_source_manifest": "PRE_EXECUTION_FREEZE.json",
+    "measured_source_manifest_sha256": "1a7db4330e5b730d5d19e4d08e588b26d39d4cf790f4ff0fa89c5932207fe03c",
+    "final_source_manifest": "FINAL_SOURCE.json",
+    "final_source_manifest_sha256": "0898bcf28f18d6cb33df156ae4a837c26557dc3ba1582fa7aa6f45c9a9d4ed25",
+    "named_source_and_config_files": 363,
+    "unchanged_files": 357,
+    "formatted_example_files": 6,
+    "comparison_sha256": "46b4da19e65819235c8ea0a70d8bf8d1033a08aeecf9e37f6f0cf22b9d181d3a",
+    "comparison": "Exact original formatter stdout for measured source equals final bytes; just fix changed no source.",
+    "tests_or_numerics_after_format": false
+  },
+  "actual_release_elf": {
+    "build_path": "/dev/shm/hepta-native-message-r1-target/release/examples/native_cell_message",
+    "frozen_path": "/workspace/scratch/6b5ea481277a/audit/native-message-evidence-r1/elf/native_cell_message",
+    "sha256": "0c3caab560bb817918870ac6e78cb7102afe1c62e9d9a3bd88983144a2d8b66b",
+    "bytes": 4520856
+  },
+  "experiment": {
+    "repeats": 1,
+    "arms": 5,
+    "fitted_receiver_arms": 4,
+    "training_rows": {
+      "sender": 8,
+      "each_receiver": 81
+    },
+    "heldout_rows": 64,
+    "logical_cells_per_circuit": 2,
+    "directed_edges": 1,
+    "native_input_widths": {
+      "sender": 1,
+      "receiver": 2
+    },
+    "lambda": "1/4096",
+    "objective": "SUM squared error plus parent regularization including bias",
+    "task": "abs(a-b); sender target a",
+    "known_authored_task": true,
+    "training_or_evaluation_tuning_after_results": false
+  },
+  "mechanism": {
+    "qualified": true,
+    "sender_changed_parameters": 1,
+    "each_receiver_changed_parameters": 3,
+    "intact_same_trained_head_zero_changed_features": 64,
+    "intact_same_trained_head_zero_changed_predictions": 64,
+    "dyadic_chain_equals_folded_exact_rows": 64,
+    "all_artifacts_cold_load_exact": true,
+    "complete_raw_outputs": 28
+  },
+  "quality": [
+    {
+      "arm": "intact",
+      "rows": 64,
+      "squared_error_q48": "21367824",
+      "absolute_error_sum_q24": "30400",
+      "mse": 1.1861525095469005e-09,
+      "mae": 2.8312206268310547e-05,
+      "changed_features_under_zero": 64,
+      "changed_predictions_under_zero": 64
+    },
+    {
+      "arm": "cut",
+      "rows": 64,
+      "squared_error_q48": "3157502128824848",
+      "absolute_error_sum_q24": "377488220",
+      "mse": 0.17527657818621467,
+      "mae": 0.35156330093741417,
+      "changed_features_under_zero": 0,
+      "changed_predictions_under_zero": 0
+    },
+    {
+      "arm": "mismatched",
+      "rows": 64,
+      "squared_error_q48": "3715622040110930",
+      "absolute_error_sum_q24": "412917058",
+      "mse": 0.20625845698679257,
+      "mae": 0.38455897755920887,
+      "changed_features_under_zero": 64,
+      "changed_predictions_under_zero": 64
+    },
+    {
+      "arm": "flat",
+      "rows": 64,
+      "squared_error_q48": "1678768",
+      "absolute_error_sum_q24": "8824",
+      "mse": 9.319034433019624e-11,
+      "mae": 8.217990398406982e-06,
+      "changed_features_under_zero": 64,
+      "changed_predictions_under_zero": 64
+    }
+  ],
+  "paired_differences_retained": true,
+  "mismatched_sources_with_unchanged_scalar": {
+    "training": 9,
+    "heldout": 8
+  },
+  "flat_has_lower_error": true,
+  "intact_over_flat_sse": "1335489/104923",
+  "observed_counts_match_pre_execution": true,
+  "expected_successful_counts": {
+    "sender_common": {
+      "encoder_owner_requests": 8,
+      "encoder_driver_calls": 8,
+      "native_ridge_fit_calls": 1,
+      "native_artifact_decode_calls": 1
+    },
+    "each_intact_cut_mismatched": {
+      "sender_native_head_calls": 145,
+      "encoder_owner_requests": 354,
+      "encoder_driver_calls": 354,
+      "native_sparse_tick_calls": 209,
+      "receiver_trace_head_calls": 64,
+      "receiver_intervention_head_calls": 64,
+      "native_evaluate_holdout_calls": 1,
+      "native_holdout_completed_head_calls": 64,
+      "native_ridge_fit_calls": 1,
+      "native_artifact_decode_calls": 1
+    },
+    "flat": {
+      "sender_native_head_calls": 0,
+      "encoder_owner_requests": 209,
+      "encoder_driver_calls": 209,
+      "native_sparse_tick_calls": 209,
+      "receiver_trace_head_calls": 64,
+      "receiver_intervention_head_calls": 64,
+      "native_evaluate_holdout_calls": 1,
+      "native_holdout_completed_head_calls": 64,
+      "native_ridge_fit_calls": 1,
+      "native_artifact_decode_calls": 1
+    },
+    "dyadic_fold": {
+      "sender_native_head_calls": 64,
+      "receiver_trace_head_calls": 64,
+      "folded_native_head_calls": 64,
+      "encoder_owner_requests": 192,
+      "encoder_driver_calls": 192,
+      "native_sparse_tick_calls": 0,
+      "native_ridge_fit_calls": 0,
+      "native_artifact_decode_calls": 3
+    }
+  },
+  "complete_numerical_process": {
+    "wall_nanos": 31251095,
+    "children_user_seconds": 0.012452000000000001,
+    "children_system_seconds": 0.006225
+  },
+  "speed_claim": false,
+  "test_composition": {
+    "passed": 227,
+    "skipped": 0,
+    "failed": 0,
+    "compiled_binaries": 3,
+    "library_cases": 227,
+    "digits_head_compare_example_cases": 0,
+    "native_cell_message_example_cases": 0,
+    "new_example_actual_execution": "Separate original release build and one frozen numerical execution.",
+    "counts_from_other_runs_not_added": true,
+    "manifest_sha256": "d4c22db3d1e2020d84d69b628cab1f40b56031d699124f92eee3c3dae7025e0e"
+  },
+  "commands": [
+    {
+      "label": "metadata-attempt1",
+      "phase": "metadata",
+      "command": [
+        "cargo",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--no-deps",
+        "--format-version=1"
+      ],
+      "status": "completed",
+      "exit_code": 0,
+      "wall_nanos": 132998549,
+      "children_user_seconds": 0.079886,
+      "children_system_seconds": 0.052218,
+      "sources_unchanged": true,
+      "receipt": "metadata-attempt1.json",
+      "receipt_sha256": "19f08ac2132e58321e8e09f37b9a9cb9bd0163f6bff7ff781c90d4f5956aed4d",
+      "log": "metadata-attempt1.log",
+      "log_sha256": "af777bf33a23c0c80981e78634939c908cbe92736c683ace54dca043330311b5"
+    },
+    {
+      "label": "test-attempt1",
+      "phase": "test",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-neuron",
+        "--all-targets",
+        "--retries",
+        "0"
+      ],
+      "status": "completed",
+      "exit_code": 0,
+      "wall_nanos": 27894533939,
+      "children_user_seconds": 22.288136,
+      "children_system_seconds": 6.430642,
+      "sources_unchanged": true,
+      "receipt": "test-attempt1.json",
+      "receipt_sha256": "29029e600a393cba847ee0eba6704fc10f066b9fbbe50c59884bcd33ad67582e",
+      "log": "test-attempt1.log",
+      "log_sha256": "c35e903e5f8a37ff27e574522efe419ce19dc3ac7aafe52691c73ff53ee39071"
+    },
+    {
+      "label": "build-attempt1",
+      "phase": "build",
+      "command": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--release",
+        "-p",
+        "codex-hepta-neuron",
+        "--example",
+        "native_cell_message"
+      ],
+      "status": "completed",
+      "exit_code": 0,
+      "wall_nanos": 31214984870,
+      "children_user_seconds": 26.666897,
+      "children_system_seconds": 4.236649999999999,
+      "sources_unchanged": true,
+      "receipt": "build-attempt1.json",
+      "receipt_sha256": "b98a3133d38106ce03f13e0fdd087b0021df7e13ff9eb97a451c30b92830721e",
+      "log": "build-attempt1.log",
+      "log_sha256": "e83393692cf34c686f7ccbcb0aa30d8286f53339f9f0188a067777b9a065ea72"
+    },
+    {
+      "label": "numerical-attempt1",
+      "phase": "run",
+      "command": [
+        "/workspace/scratch/6b5ea481277a/audit/native-message-evidence-r1/elf/native_cell_message",
+        "/workspace/scratch/6b5ea481277a/audit/native-message-evidence-r1/numerical-attempt-1"
+      ],
+      "status": "completed",
+      "exit_code": 0,
+      "wall_nanos": 31251095,
+      "children_user_seconds": 0.012452000000000001,
+      "children_system_seconds": 0.006225,
+      "sources_unchanged": true,
+      "receipt": "numerical-attempt1.json",
+      "receipt_sha256": "910ee821fb4b082795ffbe1937d223d2bca1641595ed3c89a82940a9a930cfd3",
+      "log": "numerical-attempt1.log",
+      "log_sha256": "e0e8ec2dd261e0defafa6c7b59af2a088f3a89c43b1659ae111ddba6837719e5"
+    },
+    {
+      "label": "fix-attempt1",
+      "phase": "fix",
+      "command": [
+        "just",
+        "fix",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-neuron",
+        "--all-targets"
+      ],
+      "status": "completed",
+      "exit_code": 0,
+      "wall_nanos": 15295549574,
+      "children_user_seconds": 11.929464,
+      "children_system_seconds": 2.79699,
+      "sources_unchanged": true,
+      "receipt": "fix-attempt1.json",
+      "receipt_sha256": "cebb9b20733228e1d13d286c00f669bd258bbf1ad6553465c7484a1d9a7e5de6",
+      "log": "fix-attempt1.log",
+      "log_sha256": "217528ff414702b5292633459360328c1178f85c3e1c2296a6f84604bf4219e1"
+    },
+    {
+      "label": "fmt-attempt1",
+      "phase": "fmt",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "status": "completed",
+      "exit_code": 0,
+      "wall_nanos": 751999868,
+      "children_user_seconds": 0.350879,
+      "children_system_seconds": 0.30192399999999997,
+      "sources_unchanged": false,
+      "receipt": "fmt-attempt1.json",
+      "receipt_sha256": "10dab1e79db01e66830a16e990fabb63cb8e884320094ad3200b97fb98ae9096",
+      "log": "fmt-attempt1.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "fmt-check-attempt1",
+      "phase": "fmt-check",
+      "command": [
+        "just",
+        "fmt",
+        "--check"
+      ],
+      "status": "completed",
+      "exit_code": 0,
+      "wall_nanos": 276339177,
+      "children_user_seconds": 0.179863,
+      "children_system_seconds": 0.09881999999999999,
+      "sources_unchanged": true,
+      "receipt": "fmt-check-attempt1.json",
+      "receipt_sha256": "86659cc2af06626673dc60e6f25000dd1996aee3d6c4282e9b8f54ade7efabf4",
+      "log": "fmt-check-attempt1.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "independent_readonly_review": {
+    "path": "independent-review/NATIVE_MESSAGE_READONLY_REVIEW_R1.json",
+    "sha256": "ad2a7a077910d7aa264e3a238719b3494af1bbe33006a0e50135cf089e01fece",
+    "reran_model_or_author_verifier": false,
+    "raw_outputs_verified": 28,
+    "measured_source_hashes_verified": 363,
+    "heldout_rows_recomputed": 256,
+    "paired_rows_recomputed": 192
+  },
+  "interpretation": {
+    "closed_in_example": "Real fitted/cold-loaded native sender output affects real native receiver features and predictions through a typed scalar message and existing Sparse operator.",
+    "negative_quality_result": "Intact does not outperform the same-Sparse flat baseline.",
+    "affine_negative_control": "On the frozen dyadic grid the affine chain exactly collapses to a native single head.",
+    "open": [
+      "Production Circuit-to-native numerical adapter",
+      "Learned routing or topology",
+      "Joint cross-Cell credit assignment",
+      "Learned semantic feature encoder",
+      "Independent-user benefit and useful-work qualification",
+      "Foundation-model scaling or convergence"
+    ]
+  }
+}
