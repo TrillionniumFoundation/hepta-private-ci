@@ -1,6 +1,14 @@
 {
-  "actual_execution": null,
-  "actual_execution_authorized": false,
+  "actual_execution": {
+    "adoption": false,
+    "maximum_scientific_attempts": 1,
+    "metadata_only_freeze": true,
+    "reviewed_draft_commit": "68a20cc3eef5f4872feb5d5a7eade927277908ce",
+    "shared_owner_source_sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214",
+    "source_review": "Root independently read complete actual run/trial/records/corrected teacher reader/protocol and original evaluator APIs. The eight-key P1 was closed before any original execution; no other P0/P1 blocker found.",
+    "state_at_freeze": "NOT_STARTED"
+  },
+  "actual_execution_authorized": true,
   "arms": [
     "KEEP",
     "RAW_DIRECT",
@@ -378,7 +386,7 @@
       "sha256": "a0574c07d18dfb6550e3bf2799161dae35bc264830c4ac1e65a8d27c6cb0de25"
     }
   },
-  "status": "DRAFT_PENDING_INDEPENDENT_ACTUAL_ADAPTER_REVIEW",
+  "status": "FROZEN_FOR_ONE_LOCAL_STUDY",
   "targets": {
     "ALIGNED": "float(exact_Q + Fraction(actual_T_B) - exact_r_B)",
     "RAW": "float(exact_Q)",

@@ -1,9 +1,9 @@
 # Fixed-B target calibration and solver comparison on the original GEN graphs
 
-This draft connects the reviewed calibration core to the five original parents
+This frozen study connects the reviewed calibration core to the five original parents
 and their 160 already observed GEN worlds. It makes no fresh-generalization,
 production-adoption or exact numerical least-squares optimality claim. It is
-not executable while the protocol remains DRAFT.
+executable only under its exact FROZEN_FOR_ONE_LOCAL_STUDY protocol and the unchanged qualified owner.
 
 The five fixed arms are KEEP, RAW_DIRECT, RAW_GD, ALIGNED_DIRECT and ALIGNED_GD.
 Each parent has one shared set of three Gram/eigensystems, one legal-row count,
