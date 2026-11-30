@@ -1,0 +1,5 @@
+第 76 轮完成。交叉切换风险开关、合同和敞口，消去了所有只涉及一项或两项命令的加性串扰。在 8 名历史留出者的 64 个快照上，原单位增益的精确分离阈值为 **\(1.4010\times10^{-6}\)**。当三因素残余串扰允许达到 \(2\times10^{-6}\) 时，共壁看跌与中央力匹配的跨窗置换可以产生完全相同的读数，增加采样也无法区分。 [中文报告](/Volumes/T5/Legacy-App-Archives/hcsn-original-research-workspace-38f92/rounds/0076/work/REPORT.zh.md) · [证明](/Volumes/T5/Legacy-App-Archives/hcsn-original-research-workspace-38f92/rounds/0076/work/PROOF.zh.md)
+
+同一串扰上限下，单位增益可区分格点置乱的 59 个快照，尺度匹配债损没有可分的快照，精确同形对照始终等价。追加的八倍增益试验使主跨窗置换在 **28/64** 个快照上可分，但二值首达读数的模拟成本仍很高。独立复算核验了 8,704 个首达概率，17 份输出逐字节复现。 [数值核验](/Volumes/T5/Legacy-App-Archives/hcsn-original-research-workspace-38f92/rounds/0076/work/VERIFIED.json) · [复跑方法](/Volumes/T5/Legacy-App-Archives/hcsn-original-research-workspace-38f92/rounds/0076/work/REPRODUCE.zh.md)
+
+结果限于历史留出快照和软件干预。最值得继续检验的是，独立执行器能否在实际 A/B 指令下维持同一串扰上限，同时将单个漂移补偿读数的绝对误差压到 **\(7.42\times10^{-7}\)** 以下。
