@@ -1,0 +1,160 @@
+{
+  "utterances": 686,
+  "videos": 31,
+  "nonneutral": 656,
+  "summary": {
+    "finance": {
+      "modes": {
+        "all": {
+          "mae": 1.4604947169621785,
+          "pearson": 0.20327445218867704,
+          "nonneutral_accuracy": 0.5701219512195123
+        },
+        "no_text": {
+          "mae": 1.5125670830408733,
+          "pearson": 0.18461242975800987,
+          "nonneutral_accuracy": 0.546239837398374
+        },
+        "no_av": {
+          "mae": 1.4690947532653809,
+          "pearson": 0.11006280711730206,
+          "nonneutral_accuracy": 0.543191056910569
+        }
+      },
+      "time_s": 2.867541099260658,
+      "params": 38153
+    },
+    "brownian": {
+      "modes": {
+        "all": {
+          "mae": 1.4611132939656575,
+          "pearson": 0.21132169034860526,
+          "nonneutral_accuracy": 0.5675813008130082
+        },
+        "no_text": {
+          "mae": 1.5140693585077922,
+          "pearson": 0.19544099345327712,
+          "nonneutral_accuracy": 0.5472560975609756
+        },
+        "no_av": {
+          "mae": 1.4812986453374226,
+          "pearson": 0.10301947171648279,
+          "nonneutral_accuracy": 0.5335365853658537
+        }
+      },
+      "time_s": 2.60531115304669,
+      "params": 38153
+    },
+    "lif": {
+      "modes": {
+        "all": {
+          "mae": 1.4437273343404133,
+          "pearson": 0.19599570627217913,
+          "nonneutral_accuracy": 0.551829268292683
+        },
+        "no_text": {
+          "mae": 1.4518784284591675,
+          "pearson": 0.19929413461382484,
+          "nonneutral_accuracy": 0.5401422764227642
+        },
+        "no_av": {
+          "mae": 1.479369044303894,
+          "pearson": 0.048732251640937495,
+          "nonneutral_accuracy": 0.4613821138211382
+        }
+      },
+      "time_s": 3.958705953627941,
+      "params": 33993
+    },
+    "attention": {
+      "modes": {
+        "all": {
+          "mae": 1.4779030481974285,
+          "pearson": 0.2401846807190954,
+          "nonneutral_accuracy": 0.5533536585365854
+        },
+        "no_text": {
+          "mae": 1.5284788211186726,
+          "pearson": 0.22012875514135258,
+          "nonneutral_accuracy": 0.5497967479674797
+        },
+        "no_av": {
+          "mae": 1.5607897440592449,
+          "pearson": 0.10950004273792475,
+          "nonneutral_accuracy": 0.51880081300813
+        }
+      },
+      "time_s": 2.88855383234962,
+      "params": 48841
+    },
+    "ridge_all": {
+      "alpha": 100,
+      "mae": 1.285411407700208,
+      "pearson": 0.4246782151279145,
+      "nonneutral_accuracy": 0.663109756097561
+    },
+    "ridge_text": {
+      "alpha": 100,
+      "mae": 1.1864786721452618,
+      "pearson": 0.4553211656618581,
+      "nonneutral_accuracy": 0.7073170731707317
+    },
+    "ridge_av": {
+      "alpha": 1,
+      "mae": 1.665726369994742,
+      "pearson": 0.09952743865537446,
+      "nonneutral_accuracy": 0.49085365853658536
+    }
+  },
+  "contrasts": {
+    "finance": {
+      "finance_minus_candidate_MAE": 0,
+      "video_paired_95": [
+        0,
+        0
+      ]
+    },
+    "brownian": {
+      "finance_minus_candidate_MAE": -0.0006186190294101834,
+      "video_paired_95": [
+        -0.012074054955287046,
+        0.010227759709589999
+      ]
+    },
+    "lif": {
+      "finance_minus_candidate_MAE": 0.016767309978604317,
+      "video_paired_95": [
+        -0.036464428542783624,
+        0.06893797067244785
+      ]
+    },
+    "attention": {
+      "finance_minus_candidate_MAE": -0.017408372834324837,
+      "video_paired_95": [
+        -0.0712536749484003,
+        0.04226003789656769
+      ]
+    },
+    "ridge_all": {
+      "finance_minus_candidate_MAE": 0.17508327095193954,
+      "video_paired_95": [
+        0.08776703922183579,
+        0.2588391467012132
+      ]
+    },
+    "ridge_text": {
+      "finance_minus_candidate_MAE": 0.2740160065068857,
+      "video_paired_95": [
+        0.17712484940917586,
+        0.37208896508144046
+      ]
+    },
+    "ridge_av": {
+      "finance_minus_candidate_MAE": -0.20523169134259475,
+      "video_paired_95": [
+        -0.3870241638935215,
+        -0.0417966764511025
+      ]
+    }
+  }
+}
