@@ -215,6 +215,52 @@ fn signed_half_ties_and_unsupported_features_have_explicit_results() {
 }
 
 #[test]
+fn request_binding_and_budgets_fail_before_retaining_any_decision() {
+    let f = fixture();
+    let edits: &[fn(&mut CellUpdateRequestV1)] = &[
+        |r| r.scope.cell_id = id("another-cell"),
+        |r| r.source_frontier = d("other-frontier"),
+        |r| r.base_bundle_digest = d("other-bundle"),
+        |r| r.dataset_digest = d("other-data"),
+        |r| r.dataset_bytes += 1,
+        |r| r.credit_profile_digest = d("other-credit"),
+        |r| r.trainable_mask_digest = d("other-mask"),
+        |r| {
+            r.trainable_parameters.push(id("unknown"));
+            r.trainable_mask_digest = mask(&r.trainable_parameters);
+        },
+        |r| {
+            r.trainable_parameters
+                .push(r.trainable_parameters[0].clone());
+            r.trainable_mask_digest = mask(&r.trainable_parameters);
+        },
+        |r| r.candidate_generation = r.from_generation,
+        |r| r.budget.maximum_dataset_bytes = 0,
+        |r| r.budget.maximum_steps = 0,
+        |r| r.budget.maximum_elapsed_micros = 0,
+        |r| r.budget.maximum_working_bytes = 0,
+    ];
+    for edit in edits {
+        let mut learner = f.learner();
+        let mut request = f.request();
+        edit(&mut request);
+        assert!(learner.propose(&request).is_err());
+        assert_eq!(learner.candidate_artifact(), None);
+        assert!(matches!(
+            checked(learner.propose(&f.request())),
+            CellUpdateOutcomeV1::Candidate(_)
+        ));
+    }
+    let mut scoped = fixture();
+    let mut request = scoped.request();
+    request.scope.cell_id = id("other-cell");
+    scoped.data.scope_digest = request.scope.digest().into_array();
+    request.dataset_digest = checked(scoped.data.digest());
+    request.dataset_bytes = checked(scoped.data.to_bytes()).len() as u64;
+    assert!(scoped.learner().propose(&request).is_err());
+}
+
+#[test]
 fn successful_and_no_update_decisions_replay_only_the_exact_request() {
     for no_update in [false, true] {
         let mut f = fixture();
@@ -259,6 +305,37 @@ fn successful_and_no_update_decisions_replay_only_the_exact_request() {
 }
 
 #[test]
+fn data_shape_extremes_and_train_probe_overlap_are_rejected() {
+    let f = fixture();
+    let edits: &[fn(&mut CellReadoutDatasetV1)] = &[
+        |d| d.samples[0].features_q24[0] = i64::MIN,
+        |d| d.samples[0].targets_q24[0] = i64::MAX,
+        |d| {
+            d.samples[0].features_q24.pop();
+        },
+        |d| d.retention_probes[0].sample_id = d.samples[0].sample_id.clone(),
+        |d| d.samples.push(d.samples[0].clone()),
+        |d| d.samples.clear(),
+        |d| d.retention_probes.clear(),
+        |d| d.source_receipt_digest = [0; 32],
+        |d| d.credit_profile_digest = [0; 32],
+        |d| d.fit_profile_digest = [0; 32],
+        |d| d.feature_schema = [0; 32],
+        |d| d.base_artifact = [0; 32],
+    ];
+    for edit in edits {
+        let mut data = f.data.clone();
+        edit(&mut data);
+        assert!(
+            CellReadoutLearnerV1::new(&f.definition, f.base.clone(), data, f.profile.clone())
+                .is_err()
+        );
+    }
+    assert!(f.base.evaluate(&[i64::MIN, 0, 0, 0, 0]).is_err());
+    assert!(f.base.evaluate(&[Q]).is_err());
+}
+
+#[test]
 fn retention_drift_weight_limits_and_out_of_range_solution_leave_no_artifact() {
     for variant in 0..3 {
         let mut f = fixture();
@@ -277,6 +354,22 @@ fn retention_drift_weight_limits_and_out_of_range_solution_leave_no_artifact() {
         assert!(learner.propose(&f.request()).is_err());
         assert_eq!(learner.candidate_artifact(), None);
         assert_eq!(f.base, original);
+    }
+}
+
+#[test]
+fn cold_loader_rejects_rehashed_noncanonical_or_invalid_artifacts() {
+    let f = fixture();
+    let bytes = checked(f.base.to_bytes());
+    assert!(CellReadoutArtifactV1::from_bytes(&bytes, d("wrong-pin")).is_err());
+    let mut variants = vec![bytes.clone(), bytes.clone()];
+    variants[0].push(b' ');
+    variants[1][0] = b'!';
+    let mut value: serde_json::Value = checked(serde_json::from_slice(&bytes));
+    value["generation"] = 2.into(); // a successor must bind lineage
+    variants.push(checked(serde_json::to_vec(&value)));
+    for changed in variants {
+        assert!(CellReadoutArtifactV1::from_bytes(&changed, Digest32::of_bytes(&changed)).is_err());
     }
 }
 
