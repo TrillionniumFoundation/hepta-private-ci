@@ -23,7 +23,7 @@ def cpu():
     return a.ru_utime+a.ru_stime+b.ru_utime+b.ru_stime
 
 
-def main(job,input_root,origin,source_root=ROOT,output_root=Path("retained")):
+def main(job,input_root,origin,source_root=ROOT,output_root=Path("retained"),dependency_preparation=None):
     root=Path(source_root).resolve();output_root=Path(output_root)
     raw=(root/"CLOUD_PROTOCOL.json").read_bytes()
     if len(raw)>65536 or hashlib.sha256(raw).hexdigest()!=job["protocol_sha256"]:
@@ -31,6 +31,8 @@ def main(job,input_root,origin,source_root=ROOT,output_root=Path("retained")):
     pre=json.loads(raw)
     if pre["status"]!="FROZEN_FOR_ONE_STUDY" or pre["cohort"] is None or pre["resource_admission"] is None:
         raise ValueError("four-job scientific glue remains DRAFT")
+    if pre.get("dependencies_required") and dependency_preparation is None:
+        raise ValueError("owned NumPy preparation is required before research import")
     helper=root/"cloud_source.py";expected=pre["files"]["cloud_source.py"]
     data=helper.read_bytes()
     if (helper.is_symlink() or len(data)!=expected["bytes"]
@@ -53,9 +55,14 @@ def main(job,input_root,origin,source_root=ROOT,output_root=Path("retained")):
     budget();protocol,modules=authority.authenticate(root,job,raw);budget()
     N,F,R,dc,vg=map(modules.__getitem__,("cloud_numeric","frame_groups","run_batch","data_contract","value_graph"))
     if any(vg.WORK.values()):raise ValueError("fresh numerical module counters")
+    if protocol.get("dependencies_required"):
+        outer_work["dependency_verifications_attempted"]=1
+        modules["cloud_dependencies"].verify(dependency_preparation,protocol,origin)
+        outer_work["dependency_verifications_completed"]=1;budget()
     setup=dict(schema="hepta-upper-cloud-execution-v1",stage="SOURCE_AUTHENTICATED",
         protocol_sha256=job["protocol_sha256"],job_header=job,origin=origin,
         compilation=None,numeric_before=None,numeric_after=None,source_imports_complete=True,
+        dependency_preparation=dependency_preparation,
         formal_provider_authentication=False,scientific_qualification=False,
         entropy_draws=0,new_candidates=0,parameter_writes=0,production_adoptions=0)
     class Scope(F.Groups):
@@ -100,6 +107,8 @@ def main(job,input_root,origin,source_root=ROOT,output_root=Path("retained")):
         setup["compilation"]=compiled
         setup["compiler_outputs"]=compiler_outputs()
         before,mode=N.observe(reader,compiled["binary"],outer_work)
+        if dependency_preparation is not None and before["numpy_extension_sha256"]!=dependency_preparation["record"]["numpy_extension"]["sha256"]:
+            raise ValueError("numerical capsule did not observe the prepared wheel")
         setup["numeric_before"]=before;setup["stage"]="NUMERIC_PROFILE_OBSERVED";retained_setup()
         import numpy as np
         base,heads,head_pins,seeds,pins=authority.inputs(input_root,job,protocol,np,dc)
@@ -136,5 +145,5 @@ def main(job,input_root,origin,source_root=ROOT,output_root=Path("retained")):
 
 
 if __name__=="__main__":
-    result=main(SEALED_JOB,SEALED_INPUTS,SCIENTIFIC_ORIGIN)
+    result=main(SEALED_JOB,SEALED_INPUTS,SCIENTIFIC_ORIGIN,dependency_preparation=DEPENDENCY_PREPARATION)
     print(json.dumps(result,sort_keys=True,separators=(",",":"),allow_nan=False))

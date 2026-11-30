@@ -43,7 +43,9 @@ try:
         p.parent.mkdir(parents=True,exist_ok=True);save(p,b)
     entry=source.joinpath(*rel(P["entry"]).parts)
     if entry.is_symlink() or digest(entry.read_bytes())!=P["entry_sha256"]:raise ValueError("entry identity")
-    runpy.run_path(str(entry),init_globals={"SEALED_JOB":P,"SEALED_INPUTS":str(data),"SCIENTIFIC_ORIGIN":ORIGIN},run_name="__main__")
+    dep=runpy.run_path(str(source/"cloud_dependencies.py"))["prepare"](source,P,ORIGIN)
+    print(json.dumps({"dependency_prepared":dep},allow_nan=False),file=sys.stderr)
+    runpy.run_path(str(entry),init_globals={"SEALED_JOB":P,"SEALED_INPUTS":str(data),"SCIENTIFIC_ORIGIN":ORIGIN,"DEPENDENCY_PREPARATION":dep},run_name="__main__")
 except BaseException:
     error=traceback.format_exc()[-2048:];raise
 finally:

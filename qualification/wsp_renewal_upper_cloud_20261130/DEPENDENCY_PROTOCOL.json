@@ -1,0 +1,45 @@
+{
+  "schema": "hepta-upper-public-dependency-contract-v1",
+  "status": "PUBLIC_SOFTWARE_AND_MANUFACTURED_CONTROLS_ONLY",
+  "historical_base": "6db507696b396401f2122090280759a4b4131b08",
+  "source_sha256": {
+    "cloud_dependencies.py": "8e7c7930848e946d8ef732b04c22c85eca57b1acf00e186ce517de4047dd3eb5",
+    "test_cloud_dependencies.py": "bbd8ba30ee130eb14b897a06e7c77a1f215c4ec9041fd16a7dbc31578d0b103a",
+    "qualify_wheels.py": "fbc7e85b3044cf4349f647e20e8f3a2842f833eb05d029a2ae343730b27afe28",
+    "cloud_entry.py": "e9a06fc8417b6c5d68ff927f8d243a60209466446c8c3f74caf1d4898522e293",
+    "cloud_bootstrap.py": "19332064936813242a7dfd71e9f7b353dc18718b90c3e26b21d1d1a3c9f988e4",
+    "WHEELS.json": "702b8929a2ec8d89666469c6d4feb60664a192a6e60634fdf402ac0d4af944d7"
+  },
+  "scientific_protocol_sha256": "c88c8f5c6f7f108e0a3f05fe09c4c9fdc31000c55d391aa5ad8ecb6db32ff2e4",
+  "assembly_protocol_sha256": "3b99ef38ff84a6ca2822c96d6972d8fc6b722028d17970be5f9b845b3c301bff",
+  "fixed_budgets": {
+    "science_cpu_seconds": 480,
+    "science_wall_seconds": 540,
+    "workspace_bytes": 671088640
+  },
+  "phases": {
+    "install_peak_mib": 146,
+    "science_peak_mib": 619,
+    "directory_reserve_mib": 1,
+    "total_declared_task_peak_mib": 620
+  },
+  "source": "Official PyPI numpy2.3.5 per-file SHA256 and files.pythonhosted.org URLs. Complete wheels, not selected pieces.",
+  "lifecycle": [
+    "before download: create-only INTENT+fsync",
+    "whole wheel SHA and file allocation gate",
+    "all members CRC/SHA, allocation cap, file/directory fsync",
+    "MEMBERS and INSTALLED durable",
+    "unlink original owned public wheel and fsync directory",
+    "final RECEIPT then exact owned NumPy import/extension identity",
+    "new readonly MXCSR, actual RN/gradual and original limits before any graph"
+  ],
+  "failure": "No retry or fallback. Preserve complete/partial owned files and attempted/completed work. Missing setup receipt is not zero cost; original outer status is required.",
+  "qualification": "All four complete official wheels are downloaded once and fully read/CRC/hash checked; only current CPython3.12 wheel is imported. Each actual scientific host independently imports its exact owned ABI wheel before graph1. No assumption of preinstalled NumPy.",
+  "new_controls": 7,
+  "public_software_qualification_runs": 1,
+  "original_control_suites_rerun": 0,
+  "actual_entropy_draws": 0,
+  "actual_scientific_models": 0,
+  "actual_fresh_worlds": 0,
+  "actual_cloud_allocations": 0
+}

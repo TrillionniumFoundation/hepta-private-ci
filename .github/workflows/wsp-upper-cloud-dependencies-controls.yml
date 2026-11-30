@@ -1,0 +1,53 @@
+name: WSP owned public NumPy dependency controls
+on:
+  push:
+    branches: [research/wsp-renewal-upper-cloud-dependencies-20261130]
+    paths:
+      - 'qualification/wsp_renewal_upper_cloud_20261130/cloud_dependencies.py'
+      - 'qualification/wsp_renewal_upper_cloud_20261130/WHEELS.json'
+      - 'qualification/wsp_renewal_upper_cloud_20261130/qualify_wheels.py'
+      - 'qualification/wsp_renewal_upper_cloud_20261130/test_cloud_dependencies.py'
+      - 'qualification/wsp_renewal_upper_cloud_20261130/cloud_entry.py'
+      - 'qualification/wsp_renewal_upper_cloud_20261130/cloud_bootstrap.py'
+      - '.github/workflows/wsp-upper-cloud-dependencies-controls.yml'
+permissions:
+  contents: read
+jobs:
+  dependency-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate source and four whole public wheels once
+        run: |
+          python -B - <<'PY'
+          import ast,hashlib,json,pathlib
+          root=pathlib.Path("qualification/wsp_renewal_upper_cloud_20261130")
+          p=json.loads((root/"DEPENDENCY_PROTOCOL.json").read_bytes())
+          for name,sha in p["source_sha256"].items():
+              b=(root/name).read_bytes();assert hashlib.sha256(b).hexdigest()==sha
+              if name.endswith(".py"):ast.parse(b,filename=name)
+          for key,name in (("scientific_protocol_sha256","CLOUD_PROTOCOL.json"),("assembly_protocol_sha256","ASSEMBLY_PROTOCOL.json")):
+              assert hashlib.sha256((root/name).read_bytes()).hexdigest()==p[key]
+          PY
+          python -B qualification/wsp_renewal_upper_cloud_20261130/qualify_wheels.py "$RUNNER_TEMP/wsp_public_numpy"
+      - name: Seven new controls only
+        run: |
+          PYTHONPATH="$RUNNER_TEMP/wsp_public_numpy/cpython-312/site" python -B -m unittest discover -s qualification/wsp_renewal_upper_cloud_20261130 -p test_cloud_dependencies.py -v
+          git diff --check
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-numpy-qualification
+          path: ${{ runner.temp }}/wsp_public_numpy/PUBLIC_WHEEL_RESULT.json
+          if-no-files-found: ignore
