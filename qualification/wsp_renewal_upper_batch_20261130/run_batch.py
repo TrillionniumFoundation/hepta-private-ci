@@ -51,7 +51,7 @@ def replay_partition(seeds,expected,schedule_fields,work,budget):
 
 
 def run_batch(root,seeds,partition,schedule_fields,base,heads,head_pins,world_cap,
-              ctx,vg,exact,dc,work,budget=lambda:None):
+              ctx,vg,exact,dc,work,budget=lambda:None,*,retention_factory=G.Groups):
     """Source-pinned outer supplies the immutable objects and whole-job budget."""
     rows=replay_partition(seeds,partition,schedule_fields,work,budget)
     if type(world_cap) is not int or not 1<=world_cap<=STATE_CAP:
@@ -70,7 +70,7 @@ def run_batch(root,seeds,partition,schedule_fields,base,heads,head_pins,world_ca
         work["batch_radius_checks_completed"]=work.get("batch_radius_checks_completed",0)+1
         if not radius[arm]["within_shared_ball"]:raise ValueError("original parameter ball")
     base_sha=J.digest(P.canonical(base));before=dict(vg.WORK)
-    groups=G.Groups(root,work,budget);journal=None;prefix={};total_states=0
+    groups=retention_factory(root,work,budget);journal=None;prefix={};total_states=0
     differences={arm:[] for arm in P.ARMS[1:]}
     try:
         groups._event("MODEL_CONTEXT_STARTED",base_canonical_sha256=base_sha,head_sha256=head_pins)
