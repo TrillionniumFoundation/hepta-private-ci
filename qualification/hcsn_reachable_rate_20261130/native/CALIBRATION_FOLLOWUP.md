@@ -1,0 +1,5 @@
+# Calibration of the eight-frame classifiers
+
+Freeze this exploratory follow-up while the primary BP comparisons are still fitting. Use the primary development-selected candidate of the direct, BP and hybrid families for seeds 71, 137 and 263. Keep their weights and prior checkpoint choice fixed. Calibrate each natural-logit scale on forty examples per class, selected from the official training set with PCG64(seed+91000) without replacement after excluding every fitting and primary development index. This introduces 400 additional labels, identically for all methods. Verify disjointness. The official test is the same previously examined speech cohort.
+
+Choose one positive multiplier between .001 and 100, minimizing average calibration cross entropy using bounded scalar minimization. Also compare both endpoints and 1. Report the exact chosen scalar, held NLL before and after, top-1 invariance and standalone cost of fitting this scalar separately from original BP or algebraic writes. Predictions and all predefined endpoints must stay. This is a calibration sensitivity analysis. It does not change the original quality gate or timing.

@@ -25,6 +25,11 @@ def dot(x,y):
 def bfun(z):
     # All drift-distance products along the chosen path are bounded away from zero.
     assert not z.contains(0)
+    if os.environ.get("HCSN_ARB_FLUX")=="reference":
+        if abs(z)<A(".01"):
+            return (1-z/2+z**2/12-z**4/720+z**6/30240,
+                    -A(1)/2+z/6-z**3/180+z**5/5040)
+        assert abs(z)>A(".01")
     em=z.expm1()
     return z/em, (em-z*z.exp())/(em**2)
 

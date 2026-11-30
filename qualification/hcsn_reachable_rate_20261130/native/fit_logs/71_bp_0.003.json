@@ -1,0 +1,73 @@
+{
+  "seed": 71,
+  "family": "bp",
+  "lr": 0.003,
+  "checkpoints": [
+    {
+      "correct": 40,
+      "rows": 400,
+      "accuracy": 0.1,
+      "nll": 2.302585092994046,
+      "step": 0,
+      "file": "0.pt",
+      "elapsed_from_entry": 8.888493669001036,
+      "sha256": "b9129e874658a261e3b9421d0966414be74fd0f82460faa9068232bd9f1a38df"
+    },
+    {
+      "correct": 290,
+      "rows": 400,
+      "accuracy": 0.725,
+      "nll": 1.0806115733097899,
+      "step": 12,
+      "file": "12.pt",
+      "elapsed_from_entry": 12.172436673001357,
+      "sha256": "c8297e996359f03b5c9af76e31eff2fdf7e90a0188d199d1d1b92a2fd4584624"
+    },
+    {
+      "correct": 359,
+      "rows": 400,
+      "accuracy": 0.8975,
+      "nll": 0.3495766885925823,
+      "step": 48,
+      "file": "48.pt",
+      "elapsed_from_entry": 19.84741244200086,
+      "sha256": "cbacd6dc2f77fbc473defb7534633ef2be8d60d14d853625735e8e84dede7a59"
+    },
+    {
+      "correct": 372,
+      "rows": 400,
+      "accuracy": 0.93,
+      "nll": 0.23704475761492716,
+      "step": 96,
+      "file": "96.pt",
+      "elapsed_from_entry": 31.266214602001128,
+      "sha256": "ec44fc7ef023e9d54d6fc141b87a4abac0ef330909282fdf1848dcb69fe83c64"
+    },
+    {
+      "correct": 380,
+      "rows": 400,
+      "accuracy": 0.95,
+      "nll": 0.16748233553394398,
+      "step": 192,
+      "file": "192.pt",
+      "elapsed_from_entry": 42.13986961699993,
+      "sha256": "422d6eda8658902dc6bbd7fa859d21737dbd07bcb930451538ba280b9fea3a16"
+    }
+  ],
+  "max_parameter_changes": {
+    "encoder.cells.0.flow_feedback": 0.12232089042663574,
+    "encoder.cells.0.force_logits": 0.1437751054763794,
+    "encoder.cells.0.input_projection.weight": 0.24394483864307404,
+    "encoder.cells.0.input_projection.bias": 0.15425549447536469,
+    "encoder.cells.0.recurrent.weight": 0.1587488353252411,
+    "encoder.cells.1.flow_feedback": 0.0916530191898346,
+    "encoder.cells.1.force_logits": 0.11983084678649902,
+    "encoder.cells.1.input_projection.weight": 0.3122892379760742,
+    "encoder.cells.1.input_projection.bias": 0.09428981691598892,
+    "encoder.cells.1.recurrent.weight": 0.1487310528755188,
+    "head.weight": 0.22443252657827026,
+    "head.bias": 0.11090783117647492
+  },
+  "seconds_from_entry_to_fit_end": 42.14050551600121,
+  "corpus_seconds": 3.937661322999702
+}

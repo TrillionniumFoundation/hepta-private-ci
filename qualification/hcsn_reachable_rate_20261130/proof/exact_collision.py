@@ -1,6 +1,7 @@
 """Prove an exact reachable summary collision by a four-dimensional interval contraction."""
 import argparse
 import json
+import os
 from pathlib import Path
 from flint import arb as A, arb_mat as M
 from reachable_rank import path, bits
@@ -42,7 +43,7 @@ def run(input_path,seed):
     assert all(k<A('.01') for k in row_sums)
     gap=base_fire-fb
     assert gap>A('.0155')
-    return {'seed':seed,'bits':bits,'columns_zero_based':coordinates,
+    return {'seed':seed,'bits':bits,'flux':os.environ.get('HCSN_ARB_FLUX','exact'),'columns_zero_based':coordinates,
         'histories_center_right':[v.str(68) for v in center],
         'coordinate_box_radius':'1e-48','jacobian_defect_row_sums':[v.str(8) for v in row_sums],
         'newton_displacement_bounds':[v.str(8) for v in shifts],

@@ -1,0 +1,79 @@
+name: HCSN dual-modality category retrieval
+
+on:
+  push:
+    branches:
+      - research/hcsn-reachable-equal-rate-38f92
+    paths:
+      - '.github/workflows/hcsn-dual-category-retrieval.yml'
+      - 'qualification/hcsn_reachable_rate_20261130/dual/**'
+      - 'qualification/hcsn_reachable_rate_20261130/proof/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fit-and-rank:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      STUDY: qualification/hcsn_reachable_rate_20261130/dual
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+    steps:
+      - name: Check out the study at the triggering commit
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: qualification/hcsn_reachable_rate_20261130/dual
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned CPU numerical dependencies
+        run: |
+          python -m pip install --disable-pip-version-check numpy==2.3.5 scipy==1.17.0
+          python -m pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+      - name: Verify original repository source blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python "$STUDY/prepare.py"
+      - name: Train both encoders, perform both rankings, and check every saved prediction
+        run: bash "$STUDY/reproduce.sh"
+      - name: Upload full verified evaluation evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: hcsn-dual-category-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            qualification/hcsn_reachable_rate_20261130/dual/run/
+            qualification/hcsn_reachable_rate_20261130/dual/results.json
+            qualification/hcsn_reachable_rate_20261130/dual/crossed.json
+            qualification/hcsn_reachable_rate_20261130/dual/verification.json
+            qualification/hcsn_reachable_rate_20261130/dual/summary.json
+            qualification/hcsn_reachable_rate_20261130/dual/vendor_sources.json
+            qualification/hcsn_reachable_rate_20261130/dual/PROTOCOL.md
+            qualification/hcsn_reachable_rate_20261130/dual/CROSSED_PROTOCOL.md
+          if-no-files-found: error
+          retention-days: 30
+  reachable-state-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      ROOT_DIR: qualification/hcsn_reachable_rate_20261130
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: qualification/hcsn_reachable_rate_20261130
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reproduce the full interval proof of exact equal-summary reachable histories
+        run: |
+          python -m pip install --disable-pip-version-check python-flint==0.9.0
+          cd "$ROOT_DIR/proof"
+          python reachable_rank.py --bits 384
+          HCSN_ARB_BITS=768 python exact_collision.py ../state/reachable.json
+          HCSN_ARB_FLUX=reference HCSN_ARB_BITS=768 python exact_collision.py ../state/reachable.json
