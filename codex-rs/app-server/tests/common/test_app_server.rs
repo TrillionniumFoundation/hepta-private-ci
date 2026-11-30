@@ -1762,7 +1762,9 @@ impl TestAppServer {
     /// Reads the next message relevant to lifecycle ordering while retaining global
     /// skills watcher notifications for later inspection. All other messages,
     /// including lifecycle notifications, retain their original order.
-    pub async fn read_next_message_except_skills_changed(&mut self) -> anyhow::Result<JSONRPCMessage> {
+    pub async fn read_next_message_except_skills_changed(
+        &mut self,
+    ) -> anyhow::Result<JSONRPCMessage> {
         self.read_stream_until_message(|message| {
             !matches!(message, JSONRPCMessage::Notification(notification) if notification.method == "skills/changed")
         })
