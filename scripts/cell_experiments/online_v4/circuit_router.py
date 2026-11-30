@@ -100,7 +100,22 @@ class FrozenRouter:
             len({row["graph_id"] for row in record["graphs"]}) == len(record["graphs"]),
             "duplicate frozen graph IDs",
         )
-        weights = np.asarray(record["weights"], dtype=np.float64)
+        raw_weights = record.get("weights")
+        require(
+            isinstance(raw_weights, list)
+            and len(raw_weights) == len(record["graphs"])
+            and all(
+                isinstance(row, list)
+                and len(row) == plan.feature_dimensions + 1
+                and all(type(value) in (int, float) for value in row)
+                for row in raw_weights
+            ),
+            "invalid frozen router parameters",
+        )
+        try:
+            weights = np.asarray(raw_weights, dtype=np.float64)
+        except (OverflowError, TypeError, ValueError) as error:
+            raise ValueError("invalid frozen router parameters") from error
         require(
             weights.shape == (len(record["graphs"]), plan.feature_dimensions + 1)
             and np.isfinite(weights).all(),
@@ -115,7 +130,11 @@ class FrozenRouter:
         features, feature_cost = prompt_features(
             record, self.record["plan"]["feature_dimensions"]
         )
-        scores = np.asarray(self.record["weights"]) @ features
+        # Finite coefficients can still overflow on a new prompt. Refuse the
+        # route before selecting a graph or dispatching any downstream Cell.
+        with np.errstate(over="ignore", invalid="ignore"):
+            scores = np.asarray(self.record["weights"], dtype=np.float64) @ features
+        require(np.isfinite(scores).all(), "nonfinite router scores")
         index = min(
             range(len(scores)),
             key=lambda i: (-float(scores[i]), self.record["graphs"][i]["graph_id"]),
