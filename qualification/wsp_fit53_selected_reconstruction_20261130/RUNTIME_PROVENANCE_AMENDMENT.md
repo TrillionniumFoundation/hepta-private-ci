@@ -52,3 +52,8 @@ budget/exit failure. No original input object, model, graph or H cache is read.
 This metadata identity is separate from both prior requests and from the future
 scientific request. After actual qualification the protocol will be sealed with
 the exact full capsule commitment; the executable files will remain unchanged.
+
+The shared capsule explicitly imports resource, which the metadata entry also
+uses for its limits. Thus a dynamic resource extension is part of both actual
+module closures before the full mapping commitment, not a probe-only mapping.
+This was found by independent static review before the metadata process ran.

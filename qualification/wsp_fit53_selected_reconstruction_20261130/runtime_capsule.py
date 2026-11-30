@@ -5,6 +5,7 @@ import importlib.machinery
 import io
 import json
 import os
+import resource  # Included by both metadata and scientific processes before mapping.
 from pathlib import Path
 import sys
 import zlib
