@@ -1,0 +1,50 @@
+{
+  "schema": "hepta-fit53-four-arm-preflight-static-review-v1",
+  "reviewer": "runtime_wsp",
+  "result": "NO_P0_P1_IDENTIFIED_IN_DECLARED_SCOPE",
+  "sources": {
+    "run.py": {
+      "bytes": 6251,
+      "sha256": "a2c69ce0e40ad0c96555730998bf48e0eadb318e2d870a7b166ff0d78f4477b5"
+    },
+    "preflight_inputs.py": {
+      "bytes": 6358,
+      "sha256": "5c55133e4c4f32c7f4e8380150e90f2305eca87231ece9a03c04ec35329ff3df"
+    },
+    "measure_world.py": {
+      "bytes": 9089,
+      "sha256": "9814f61621be3e7fe84361a9095417ff7f601a122a41ce49f1c9bba7501dbda7"
+    },
+    "PROTOCOL.json": {
+      "bytes": 9479,
+      "sha256": "cd3350e835d35efc94319800075588df4d774fd48ec82bb558f1c4188f32c5d2"
+    },
+    "test_preflight.py": {
+      "bytes": 4826,
+      "sha256": "ec0b564b2956be28f752c281e3454baa98f8b5587769f338ff378d6868559475"
+    }
+  },
+  "findings": [
+    "All five whole inputs and the complete cohort ZIP/member manifest are authenticated before numeric inputs. The original graph index, parent model, H slice and semantic source pins are tied to the original protocol.",
+    "The reconstructed graph is checkpointed before the complete canonical-byte gate. The new H is checkpointed before dtype, shape and all-word comparison. Only after both gates can paired_world evaluate the four sealed heads.",
+    "Each head is re-extracted from its complete serialized model, compared with the frozen1568-byte head, checked for B49 byte preservation and typed nonhead equality, and rechecked by the original exact shared-ball predicate.",
+    "The one-world retained journal must recover at sequence36/WORLD_COMPLETED. Its committed group is independently parsed, CURRENT must be empty, and the manifest must remain complete=false with exactly one world. No Groups.finish64 or fresh schedule is invoked.",
+    "Normal execution verifies1graph,1hidden,4readouts,4F64 policy DPs,3exact certificates,6exact policy DPs and3occupancy passes. Exception paths preserve current work, original vg.WORK and ctx arithmetic audit plus the available retained prefix.",
+    "The same original four-argument scientific entry and the original9bc owner are used. Internal110CPU/135wall checks do not replace external actual wait/cleanup and whole120CPU/150wall gates."
+  ],
+  "limits": [
+    "Static review does not reproduce the three new controls or qualify any original checkpoint execution.",
+    "Source/namespace checks assume the owned non-adversarial same-UID execution scope; this is not a hostile-filesystem loader.",
+    "The existing-world measurement and a one-group partial manifest cannot establish all64-world capacity, CPU bounds, statistical validity or fresh authority.",
+    "The DRAFT must be metadata-frozen before the original owner admits execution; no post-result input or numerical-gate substitution is authorized."
+  ],
+  "review_cost": {
+    "tests": 0,
+    "original_inputs_opened": 0,
+    "model_calls": 0,
+    "hidden_calls": 0,
+    "head_calls": 0,
+    "DP_calls": 0,
+    "provider_calls": 0
+  }
+}
