@@ -7,10 +7,12 @@ use super::spawn_exit_watcher;
 use super::start_streaming_output;
 use super::utf8_boundary;
 use crate::session::tests::make_session_and_context_with_rx;
+use crate::unified_exec::UNIFIED_EXEC_OUTPUT_MAX_BYTES;
 use crate::unified_exec::UnifiedExecContext;
 use crate::unified_exec::head_tail_buffer::HeadTailBuffer;
 use crate::unified_exec::process::NoopSpawnLifecycle;
 use crate::unified_exec::process::UnifiedExecProcess;
+use crate::unified_exec::process::capture_output_chunk;
 use codex_protocol::items::CommandExecutionStatus;
 use codex_protocol::items::TurnItem;
 use codex_protocol::protocol::Event;
@@ -33,6 +35,12 @@ struct StreamingOutputHarness {
 }
 
 async fn streaming_output_harness() -> anyhow::Result<StreamingOutputHarness> {
+    streaming_output_harness_with_subscription(/*subscribe*/ true).await
+}
+
+async fn streaming_output_harness_with_subscription(
+    subscribe: bool,
+) -> anyhow::Result<StreamingOutputHarness> {
     let (writer_tx, _writer_rx) = tokio::sync::mpsc::channel::<Vec<u8>>(1);
     let (stdout_tx, stdout_rx) = tokio::sync::broadcast::channel::<Vec<u8>>(8);
     let (exit_tx, exit_rx) = tokio::sync::oneshot::channel::<i32>();
@@ -58,8 +66,10 @@ async fn streaming_output_harness() -> anyhow::Result<StreamingOutputHarness> {
         tokio_util::sync::CancellationToken::new(),
         "streaming-output-test".to_string(),
     );
-    let transcript = Arc::new(tokio::sync::Mutex::new(HeadTailBuffer::default()));
-    start_streaming_output(&process, &context, Arc::clone(&transcript));
+    let transcript = process.output_transcript();
+    if subscribe {
+        start_streaming_output(&process, &context);
+    }
 
     Ok(StreamingOutputHarness {
         process,
@@ -69,6 +79,115 @@ async fn streaming_output_harness() -> anyhow::Result<StreamingOutputHarness> {
         context,
         rx_event,
     })
+}
+
+#[tokio::test]
+async fn terminal_capture_survives_late_subscription_and_polling() -> anyhow::Result<()> {
+    for chunk_count in [1, 80] {
+        let StreamingOutputHarness {
+            process,
+            stdout_tx,
+            exit_tx,
+            transcript,
+            context,
+            rx_event,
+        } = streaming_output_harness_with_subscription(/*subscribe*/ false).await?;
+        let mut all_bytes = Vec::new();
+        for index in 0..chunk_count {
+            let mut chunk = vec![b'a' + (index % 26) as u8; 16 * 1024];
+            if index == 0 {
+                chunk[..5].copy_from_slice(b"HEAD\n");
+            }
+            if index + 1 == chunk_count {
+                let end = chunk.len();
+                chunk[end - 5..].copy_from_slice(b"TAIL\n");
+            }
+            all_bytes.extend_from_slice(&chunk);
+            stdout_tx.send(chunk)?;
+            // Keep the source transport lossless while no streaming consumer exists.
+            tokio::time::timeout(Duration::from_secs(5), async {
+                while process
+                    .output_handles()
+                    .output_buffer
+                    .lock()
+                    .await
+                    .total_bytes()
+                    < all_bytes.len()
+                {
+                    tokio::task::yield_now().await;
+                }
+            })
+            .await?;
+        }
+
+        let omitted = all_bytes
+            .len()
+            .saturating_sub(UNIFIED_EXEC_OUTPUT_MAX_BYTES);
+        {
+            let captured = transcript.lock().await;
+            assert_eq!(captured.total_bytes(), all_bytes.len());
+            assert_eq!(captured.omitted_bytes(), omitted);
+            assert_eq!(
+                captured.retained_bytes(),
+                all_bytes.len().min(UNIFIED_EXEC_OUTPUT_MAX_BYTES)
+            );
+        }
+        // Reading a tool response must not consume the independent terminal transcript.
+        let _ = std::mem::take(&mut *process.output_handles().output_buffer.lock().await);
+        start_streaming_output(&process, &context);
+        #[allow(deprecated)]
+        let cwd = context.step_context.turn.cwd.clone().into();
+        spawn_exit_watcher(
+            Arc::clone(&process),
+            Arc::clone(&context.session),
+            Arc::clone(&context.step_context.turn),
+            context.call_id.clone(),
+            vec!["proof".to_string()],
+            cwd,
+            /*process_id*/ 123,
+            /*plugin_attribution*/ None,
+            transcript,
+            Instant::now(),
+            /*network_denial_monitor*/ None,
+            /*plugin_metrics_sidecar*/ None,
+        );
+        exit_tx
+            .send(0)
+            .map_err(|code| anyhow::anyhow!("exit receiver closed before status {code}"))?;
+        drop(stdout_tx);
+        let item = tokio::time::timeout(Duration::from_secs(5), async {
+            loop {
+                if let EventMsg::ItemCompleted(completed) = rx_event.recv().await?.msg {
+                    if let TurnItem::CommandExecution(item) = completed.item {
+                        break anyhow::Ok(item);
+                    }
+                }
+            }
+        })
+        .await??;
+        assert_eq!(item.status, CommandExecutionStatus::Completed);
+        assert_eq!(item.exit_code, Some(0));
+        let actual = item
+            .aggregated_output
+            .ok_or_else(|| anyhow::anyhow!("terminal output is missing"))?;
+        let expected = if omitted == 0 {
+            all_bytes
+        } else {
+            let head = UNIFIED_EXEC_OUTPUT_MAX_BYTES / 2;
+            let tail = UNIFIED_EXEC_OUTPUT_MAX_BYTES - head;
+            let mut expected = all_bytes[..head].to_vec();
+            expected.extend_from_slice(format!("\n... {omitted} bytes omitted ...\n").as_bytes());
+            expected.extend_from_slice(&all_bytes[all_bytes.len() - tail..]);
+            expected
+        };
+        assert!(
+            actual.as_bytes() == expected,
+            "terminal capture differs for {chunk_count} chunks: {} vs {} bytes",
+            actual.len(),
+            expected.len()
+        );
+    }
+    Ok(())
 }
 
 #[tokio::test]
@@ -302,10 +421,10 @@ fn utf8_boundary_batches_malformed_output() {
 #[tokio::test]
 async fn streaming_output_bounds_invalid_bytes_and_keeps_the_full_transcript() {
     let (session, turn, rx_event) = make_session_and_context_with_rx().await;
+    let output_buffer = Arc::new(tokio::sync::Mutex::new(HeadTailBuffer::default()));
     let transcript = Arc::new(tokio::sync::Mutex::new(HeadTailBuffer::default()));
     let mut output = Buffer::<8> {
         pending: Vec::new(),
-        transcript: Arc::clone(&transcript),
         emitter: Emitter {
             remaining_deltas: 2,
             session,
@@ -316,7 +435,11 @@ async fn streaming_output_bounds_invalid_bytes_and_keeps_the_full_transcript() {
 
     // The first frame splits 😀; the last allowed frame leaves é incomplete.
     let bytes = b"\xff\xff\xff\xff\xff\xff\xf0\x9f\x98\x80\xff\xff\xff\xc3\xa9";
+    capture_output_chunk(&output_buffer, &transcript, bytes).await;
     output.push(bytes.to_vec()).await;
+    // Polling consumes one response buffer without changing the terminal transcript.
+    let _ = std::mem::take(&mut *output_buffer.lock().await);
+    capture_output_chunk(&output_buffer, &transcript, &[0xfe, 0xfe]).await;
     output.push(vec![0xfe, 0xfe]).await;
     output.finish().await;
 

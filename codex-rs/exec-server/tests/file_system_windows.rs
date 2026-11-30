@@ -30,6 +30,7 @@ use uuid::Uuid;
 use crate::support::FileSystemImplementation;
 use crate::support::create_file_system_context;
 use crate::support::is_unsupported_restricted_token_host;
+use crate::support::lock_elevated_sandbox_test_accounts;
 use crate::support::workspace_write_sandbox;
 
 fn create_directory_junction(target: &Path, alias: &Path) -> Result<()> {
@@ -77,6 +78,7 @@ async fn file_system_sandboxed_canonicalize_resolves_directory_junction(
 async fn file_system_operations_can_reject_junctions_in_any_path_component(
     implementation: FileSystemImplementation,
 ) -> Result<()> {
+    let _account_lock = lock_elevated_sandbox_test_accounts()?;
     let context = create_file_system_context(implementation).await?;
     let tmp = tempfile::TempDir::new()?;
     let real = tmp.path().join("real");

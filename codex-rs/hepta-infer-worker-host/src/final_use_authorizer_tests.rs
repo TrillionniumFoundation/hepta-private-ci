@@ -1,13 +1,12 @@
 use super::*;
 
 use std::os::unix::fs::PermissionsExt;
-use std::time::SystemTime;
-use std::time::UNIX_EPOCH;
 
-use codex_hepta_contracts::FinalUseGrant;
-use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 use tokio::net::UnixListener;
+
+#[path = "final_use_issuer_test_support.rs"]
+mod issuer_fixture;
 
 fn binding(label: u8) -> FinalUseBinding {
     FinalUseBinding {
@@ -57,53 +56,9 @@ async fn serve_once(
     nonce: u8,
     denial_reason: Option<&str>,
 ) -> Result<()> {
-    let (mut stream, _) = listener.accept().await?;
-    let mut length = [0_u8; 4];
-    stream.read_exact(&mut length).await?;
-    let request_len = usize::try_from(u32::from_be_bytes(length))?;
-    if request_len == 0 || request_len > MAX_REQUEST_BYTES {
-        return Err("invalid test authority request length".into());
-    }
-    let mut request_bytes = vec![0_u8; request_len];
-    stream.read_exact(&mut request_bytes).await?;
-    let request: IssuerRequest = serde_json::from_slice(&request_bytes)?;
-    if request.schema_version != AUTHORITY_PORT_SCHEMA_VERSION
-        || request.operation != AUTHORITY_PORT_OPERATION
-    {
-        return Err("unexpected authority request protocol".into());
-    }
-
-    let grant = match signer {
-        Some(signer) => {
-            let now = u64::try_from(SystemTime::now().duration_since(UNIX_EPOCH)?.as_millis())?;
-            let grant = FinalUseGrant {
-                schema_version: 1,
-                signer_id: "authority-owner".to_string(),
-                authority_epoch: head.authority_epoch,
-                grant_id: format!("grant-{nonce}"),
-                nonce: [nonce; 32],
-                binding: request.binding,
-                not_before_unix_ms: now.saturating_sub(1_000),
-                expires_at_unix_ms: now
-                    .checked_add(60_000)
-                    .ok_or("test grant expiry overflow")?,
-            };
-            let signature = signer.sign(&grant.signing_bytes()?).to_bytes().to_vec();
-            Some(SignedFinalUseGrant { grant, signature })
-        }
-        None => None,
-    };
-    let response = IssuerResponse {
-        schema_version: AUTHORITY_PORT_SCHEMA_VERSION,
-        revocations: head,
-        grant,
-        denial_reason: denial_reason.map(str::to_string),
-    };
-    let response_bytes = serde_json::to_vec(&response)?;
-    let response_len = u32::try_from(response_bytes.len())?;
-    stream.write_all(&response_len.to_be_bytes()).await?;
-    stream.write_all(&response_bytes).await?;
-    stream.flush().await?;
+    let (stream, _) = listener.accept().await?;
+    let (reader, writer) = stream.into_split();
+    issuer_fixture::serve_connection(reader, writer, signer, head, nonce, denial_reason).await?;
     Ok(())
 }
 
@@ -215,16 +170,6 @@ fn connected_issuer_peer_uid_must_match_configured_owner() {
 }
 
 #[cfg(target_os = "linux")]
-fn current_process_identity() -> Result<IssuerProcessIdentityConfig> {
-    let snapshot = capture_issuer_process_identity(std::process::id())?;
-    Ok(IssuerProcessIdentityConfig {
-        executable_sha256: snapshot.executable_sha256,
-        cgroup_sha256: snapshot.cgroup_sha256,
-        boot_id_sha256: snapshot.boot_id_sha256,
-    })
-}
-
-#[cfg(target_os = "linux")]
 #[test]
 fn linux_issuer_process_pin_checks_each_field() -> Result<()> {
     let snapshot = IssuerProcessSnapshot {
@@ -250,39 +195,6 @@ fn linux_issuer_process_pin_checks_each_field() -> Result<()> {
     wrong_boot.boot_id_sha256 = "3".repeat(64);
     assert!(validate_issuer_process_snapshot(&snapshot, &wrong_boot).is_err());
     assert!(validate_connected_issuer_process(None, Some(&wrong_boot)).is_err());
-    Ok(())
-}
-
-#[cfg(target_os = "linux")]
-#[tokio::test]
-async fn linux_connected_peer_is_bound_before_and_after_grant_exchange() -> Result<()> {
-    let directory = tempfile::tempdir()?;
-    let (listener, socket) = listener(directory.path(), "process-bound.sock").await?;
-    let signer = SigningKey::from_bytes(&[45; 32]);
-    let mut authorizer_config = config(directory.path(), socket, signer.verifying_key().to_bytes());
-    // Nextest's test binary is much larger than the independent issuer.
-    // Keep the complete pre/post hashing checks within the maximum production budget.
-    authorizer_config.issuer_timeout_ms = u64::try_from(MAX_ISSUER_TIMEOUT.as_millis())?;
-    authorizer_config.issuer_process_identity = Some(current_process_identity()?);
-    let authorizer = UnixFinalUseAuthorizer::from_config(authorizer_config)?;
-    let server_signer = signer.clone();
-    let server = tokio::spawn(async move {
-        serve_once(
-            &listener,
-            Some(&server_signer),
-            revocations(1, &[]),
-            11,
-            None,
-        )
-        .await
-    });
-
-    let expected = binding(41);
-    let token = authorizer.claim(expected.clone()).await?;
-    if !token.enter(&expected)?.matches(&expected) {
-        return Err("process-bound token lost its exact binding".into());
-    }
-    server.await??;
     Ok(())
 }
 

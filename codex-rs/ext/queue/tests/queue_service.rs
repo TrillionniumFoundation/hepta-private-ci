@@ -2312,6 +2312,11 @@ async fn registered_queue_lifecycle_starts_messages_in_fifo_order() -> anyhow::R
             })
             .await;
         }
+        // TurnComplete belongs to Core; the queue dispatch owner removes the
+        // durable row separately. Keep that settlement within the same deadline.
+        while !queue.list(thread_id).await?.is_empty() {
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
         anyhow::Ok(())
     })
     .await??;

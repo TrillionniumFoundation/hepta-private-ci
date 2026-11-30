@@ -1,9 +1,9 @@
 use anyhow::Result;
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD as BASE64;
-use rand::RngCore;
-use rand::SeedableRng;
-use rand::rngs::SmallRng;
+use rand::Rng;
+use rand::rngs::OsRng;
+use rand::seq::SliceRandom;
 use serde::Serialize;
 use std::ffi::OsStr;
 use std::ffi::c_void;
@@ -366,15 +366,41 @@ pub fn sid_bytes_to_psid(sid: &[u8]) -> Result<*mut c_void> {
 fn random_password() -> String {
     const CHARS: &[u8] =
         b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()-_=+";
-    let mut rng = SmallRng::from_entropy();
-    let mut buf = [0u8; 24];
-    rng.fill_bytes(&mut buf);
-    buf.iter()
-        .map(|b| {
-            let idx = (*b as usize) % CHARS.len();
-            CHARS[idx] as char
-        })
-        .collect()
+    const CLASSES: [&[u8]; 4] = [
+        b"ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        b"abcdefghijklmnopqrstuvwxyz",
+        b"0123456789",
+        b"!@#$%^&*()-_=+",
+    ];
+
+    // Windows account policy can reject a password composed from too few classes.
+    // Include all four, and shuffle so their positions are not fixed.
+    let mut rng = OsRng;
+    let mut password = [0u8; 24];
+    for (index, byte) in password.iter_mut().enumerate() {
+        let alphabet = CLASSES.get(index).copied().unwrap_or(CHARS);
+        *byte = alphabet[rng.gen_range(0..alphabet.len())];
+    }
+    password.shuffle(&mut rng);
+    password.into_iter().map(char::from).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::random_password;
+
+    #[test]
+    fn generated_passwords_have_all_windows_complexity_classes() {
+        for _ in 0..256 {
+            let password = random_password();
+            assert_eq!(password.len(), 24);
+            assert!(password.bytes().all(|byte| byte.is_ascii_graphic()));
+            assert!(password.bytes().any(|byte| byte.is_ascii_uppercase()));
+            assert!(password.bytes().any(|byte| byte.is_ascii_lowercase()));
+            assert!(password.bytes().any(|byte| byte.is_ascii_digit()));
+            assert!(password.bytes().any(|byte| byte.is_ascii_punctuation()));
+        }
+    }
 }
 
 #[derive(Serialize)]

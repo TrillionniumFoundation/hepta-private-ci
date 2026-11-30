@@ -10,6 +10,10 @@ name = "codex_hepta_infer_worker_host"
 path = "src/lib.rs"
 doctest = false
 
+[[bin]]
+name = "test_final_use_issuer"
+path = "src/bin/test_final_use_issuer.rs"
+
 [lints]
 workspace = true
 
@@ -36,5 +40,6 @@ sha2 = { workspace = true }
 [dev-dependencies]
 codex-utils-cargo-bin = { workspace = true }
 core_test_support = { workspace = true }
+tokio = { workspace = true, features = ["process"] }
 
 codex-app-server-client = { workspace = true, features = ["test-support"] }
