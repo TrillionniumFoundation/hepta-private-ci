@@ -1,0 +1,104 @@
+{
+  "schema": "hepta-laya-cpu-owner-driver-qualification-v1",
+  "status": "QUALIFIED_FOR_ONE_DECLARED_CPU_STUDY",
+  "source_commit": "596c185456bb9d01b539e7392e749d2c5f4082eb",
+  "owner": {
+    "tests": 3,
+    "passed": 3,
+    "original_model_calls": 0,
+    "observations": [
+      {
+        "archive": {
+          "bytes": 34404,
+          "members": 3,
+          "sha256": "75707618d24f39e6d20559c280701302a16bc009fc42e835f88ae52f90ffbf22"
+        },
+        "control": "normal",
+        "model_forwards": 0,
+        "original_checkpoint_reads": 0,
+        "owner_exit_code": 0,
+        "terminal": "SUCCEEDED",
+        "waited_rows": 1,
+        "whole_cpu_seconds": 0.297541,
+        "whole_wall_seconds": 0.3192586890124949
+      },
+      {
+        "archive": {
+          "bytes": 586,
+          "members": 2,
+          "sha256": "d60d32c2f2a8bd7124a244638c7263444f8ad6b7b763369d3ca0f1381edf202a"
+        },
+        "control": "orphan",
+        "model_forwards": 0,
+        "original_checkpoint_reads": 0,
+        "owner_exit_code": 1,
+        "terminal": "FAILED",
+        "waited_rows": 2,
+        "whole_cpu_seconds": 0.05284899999999999,
+        "whole_wall_seconds": 0.14339379100943916
+      },
+      {
+        "archive": {
+          "bytes": 586,
+          "members": 2,
+          "sha256": "d60d32c2f2a8bd7124a244638c7263444f8ad6b7b763369d3ca0f1381edf202a"
+        },
+        "control": "timeout",
+        "model_forwards": 0,
+        "original_checkpoint_reads": 0,
+        "owner_exit_code": 1,
+        "terminal": "FAILED",
+        "waited_rows": 1,
+        "whole_cpu_seconds": 0.049185999999999994,
+        "whole_wall_seconds": 0.5526689540036023
+      }
+    ],
+    "outer_harness_cpu_measured": false
+  },
+  "driver": {
+    "tests": 5,
+    "passed": 5,
+    "observations": [
+      {
+        "schema": "hepta-laya-cached-head-driver-controls-v1",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "self_cpu_seconds": 1.1418577280000002,
+        "wall_seconds": 1.2441828610026278,
+        "original_checkpoint_reads": 0,
+        "original_dataset_reads": 0,
+        "original_model_forwards": 0,
+        "actual_manufactured_counts": {
+          "manufactured_full_forward_attempts": 8,
+          "manufactured_full_forward_returned": 8,
+          "manufactured_adamw_calls": 2
+        }
+      },
+      {
+        "schema": "hepta-laya-driver-control-outer-cost-v1",
+        "exit_code": 0,
+        "self_cpu_cumulative_seconds": 2.136052,
+        "waited_child_cpu_cumulative_seconds": 0,
+        "wall_since_before_import_seconds": 2.4961106030095834,
+        "maximum_rss_bytes": 388362240,
+        "original_model_calls": 0,
+        "tail": "final console and interpreter/native-supervisor exit"
+      }
+    ]
+  },
+  "native_terminal": {
+    "owner_exit_code": 0,
+    "driver_exit_code": 0,
+    "both_output_complete": true,
+    "both_output_durable": true,
+    "both_untruncated": true
+  },
+  "review": {
+    "sha256": "ddb8222586564012f41ea9acb125a9adb1d998a271c1bc3f040fccef874917b2",
+    "bytes": 8429,
+    "result": "NO_P0_P1_IDENTIFIED_IN_DECLARED_STATIC_SCOPE",
+    "scope": "Driver peer review; owner and direct-math fixes also separately reviewed by root."
+  },
+  "limits": "Manufactured control qualification only. The seven math controls execute in the actual CPU entry before original input reads. No original model run has yet been performed."
+}

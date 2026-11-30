@@ -1,0 +1,129 @@
+{
+  "schema": "hepta-laya-cached-head-study-independent-static-review-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_commit": "596c185456bb9d01b539e7392e749d2c5f4082eb",
+  "reviewed_directory": "qualification/wsp_laya_cached_head_study_20261130",
+  "reviewer": "runtime_wsp",
+  "result": "NO_P0_P1_IDENTIFIED_IN_DECLARED_STATIC_SCOPE",
+  "review_type": "Full relevant driver/optimizer/cache/storage reading plus narrow final revision and original model-contract cross-check; no execution",
+  "source_files": {
+    "tensor_words.py": {
+      "bytes": 769,
+      "sha256": "a063dcb8610ea25574fa8d76d59bdc78c95275555d5ec958d5a083b04929410c"
+    },
+    "cached_features.py": {
+      "bytes": 9865,
+      "sha256": "89f20ac9f4bc97e6fb43da468417112868038420d167ed2063fa492112112366"
+    },
+    "bounded_arms.py": {
+      "bytes": 12400,
+      "sha256": "b6231456b83bd94f986cdade70071ef5c944284d112bf41d5918510f0144477a"
+    },
+    "study.py": {
+      "bytes": 16311,
+      "sha256": "7301199f4cb8087735b6cfdb9bc05f8eccd7fbc64c1d090c51948f9da628dfbf"
+    },
+    "test_driver.py": {
+      "bytes": 10052,
+      "sha256": "583a1cabac33bf1268f979116278cebf014edc21bc3503ecb94224190e0abf40"
+    },
+    "owned_process.py": {
+      "bytes": 15905,
+      "sha256": "af8892532f8220011522fda72a0bbd26565e8a3d9f5c957bf7fe0faa55c78f50"
+    },
+    "test_owned_process.py": {
+      "bytes": 10262,
+      "sha256": "a241bf13118a49da97297c902cc1931cd721b300991013a38eacbdce064d8e00"
+    },
+    "capsule_io.py": {
+      "bytes": 4256,
+      "sha256": "a5a376562557225b91b13346b7240e2eeb88776a1ca0faea88ca6f0e7d529f3d"
+    },
+    "run.py": {
+      "bytes": 3696,
+      "sha256": "a9d51be44ea9ad5b1572abe6a0c354b4805381b22529bdf4b93d7d80b121c8fc"
+    },
+    "direct_math.py": {
+      "bytes": 8558,
+      "sha256": "711e9c8734989834156c591b3dc4cab30349fb4369100f62af0966d58743ce59"
+    },
+    "test_direct_math.py": {
+      "bytes": 4337,
+      "sha256": "4592db32739047c77b02b021e7a92212518c5a029d9a0f3e29d8d3f68792d758"
+    }
+  },
+  "protocol": {
+    "path": "PROTOCOL.json",
+    "bytes": 14720,
+    "sha256": "386d2de4fef15a7b0e0228cc5123e91f248ddca3060c458fb4879f7eb51b1ef1",
+    "status": "DRAFT_PENDING_DRIVER_CONTROLS_OWNER_AND_ACTUAL_CPU_DEPENDENCIES"
+  },
+  "original_model_source": {
+    "repository": "TrillionniumFoundation/heptatrader",
+    "commit": "ffec655e69c610e0c4af41c00e3565e84edeb940",
+    "files": {
+      "research/neuron_learning/laya_cell/model.py": {
+        "bytes": 11087,
+        "sha256": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d"
+      },
+      "research/neuron_learning/laya_cell/resident_model.py": {
+        "bytes": 4248,
+        "sha256": "5d4c0dc65fd5b765f4f01e949220854a352ef5cb2e984e5551d2470ec4f34cdb"
+      }
+    }
+  },
+  "checked": [
+    "Original TradingDecisionCell.train always forces the complete pretrained model to eval; only adapter wrappers retain the requested training mode. The frozen encoder cache is not made stochastic by the grad-mode key.",
+    "Cache keys retain renderer, ordered row identities, grad mode and therefore batch shape. Mutable scorer.1 training recomputes the complete scorer from m; fixed incumbent g is used only by final-row-only proposals.",
+    "Original full-forward returns are counted before finite/shape/parity gates. Raw available m/g/act_input/price/ACT words and actual returned-or-failed cost are persisted before validation; selected full verification likewise persists actual and expected words first.",
+    "Optimizer attempts precede step; completed follows returned step. An exception preserves the partially changed weights then checks weight and optimizer-state restoration. Norm rejection restores both before the next batch. Outer finally restores the incumbent and clears gradients.",
+    "same_bits checks tensor type, shape, dtype, dense ordinary CPU layout and exact uint8 logical words, including signed zero and scalar optimizer tensors; cache, verification, protected ACT, gauge, optimizer and incumbent commitments now use it.",
+    "Final incumbent-restoration False raises into FAILED, so a COMPLETE scientific result cannot merely record a failed restoration flag.",
+    "RAW ACT uses each candidate's RAW PRICE plus RAW pooled features; COMPACT PRICE has a separate RAW ACT verification. These are predictive-cost diagnostics, not financial utility or trade permission.",
+    "All twelve named renderer/arm outcomes, including explicit ABSTAINs, are recorded and eligible candidates sealed before ten purged historical quality metrics. Selection uses TRAIN NLL with declared KEEP tie priority. No prospective or independent-market generalization is claimed.",
+    "Direct ridge and matched proxy GD share the original-parent-centered last-row ball and quadratic. Exact factored forward is retained, and the original actual F32 emitted norm gate is checked. The finite/KKT/active-constraint refusal fixes remain byte-identical.",
+    "Storage is create-only with raw input whole hashes, bounded flat artifacts, short-write rejection, stream fsync and directory synchronization. The final original source files remain read-only.",
+    "The new owner protocol matches the four-argument science API and RESULT.private.json/COMPLETE_HISTORICAL_CPU_DIAGNOSTIC. Fixed resource profile and pool map are consistent with the study."
+  ],
+  "resolved_findings": [
+    {
+      "original_scope": "590a95969c5de95d13ba0c9314bd17fa5f2a720b",
+      "finding": "Returned full forwards and available feature prefixes could be lost or undercounted after a later parity failure.",
+      "resolution": "43ec prefix/cost/persist ordering retained in final source."
+    },
+    {
+      "original_scope": "590a95969c5de95d13ba0c9314bd17fa5f2a720b",
+      "finding": "Optimizer attempt was counted after step, and partial step exceptions lacked their own preserved state/restoration acknowledgement.",
+      "resolution": "43ec attempt-before-step and exception restoration retained."
+    },
+    {
+      "original_scope": "43ec3be70d1d7d4ab9e1f954a9b4abed6c58482d",
+      "finding": "torch.equal could accept signed-zero or dtype differences despite exact-word claims.",
+      "resolution": "Final tensor_words.same_bits and call-site replacements; existing first driver control includes signed-zero/dtype/scalar assertions."
+    },
+    {
+      "original_scope": "43ec3be70d1d7d4ab9e1f954a9b4abed6c58482d",
+      "finding": "A False final restoration flag did not independently force scientific failure.",
+      "resolution": "Final restoration false explicitly raises and sets FAILED."
+    }
+  ],
+  "boundaries": [
+    "The reviewer authored the new fixed-resource owner and two direct-math narrow fixes; this receipt does not substitute for a separate reviewer of those authored changes.",
+    "No test, private model, original input or scientific forward was executed for this review. The three new process controls, five manufactured driver controls and actual CPU dependency/capsule qualification still require their own completed evidence.",
+    "The protocol binds 66 source files; this review directly read the eleven listed relevant files and the two original model modules, not every upstream dependency body.",
+    "Disk failure may prevent saving a complete prefix. It must remain an incomplete or failed run, not become a successful study; optimizer rollback counters increase only after their own acknowledgement. An artifact-write failure can unwind to incumbent restoration while the local optimizer is discarded.",
+    "The owner is a cooperative no-spawn-science contract with pidfd/wait4/subreaper/ECHILD evidence, not a generic adversarial process or network sandbox. Its new resource profile cannot inherit legacy qualification.",
+    "Full-forward, backward and proxy-step counters are explicit selected operation classes, not an exhaustive count of every cached-head primitive; actual CPU/wall includes those replays.",
+    "Strict CPU cached replay is distinct from historical ROCm numerical parity. Ten purged historical rows are not prospective financial validation, and passing an artifact or owner gate does not authorize adoption."
+  ],
+  "execution": {
+    "tests": 0,
+    "original_model_reads": 0,
+    "original_dataset_reads": 0,
+    "model_forwards": 0,
+    "neural_backwards": 0,
+    "provider_calls": 0
+  },
+  "source_review_only": true,
+  "production_adoption_authority": false
+}
