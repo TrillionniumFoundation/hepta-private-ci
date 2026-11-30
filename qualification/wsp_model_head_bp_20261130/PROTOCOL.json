@@ -1,0 +1,81 @@
+{
+  "schema": "hepta-scalenet-frozen-feature-head-bp-controls-v1",
+  "status": "DRAFT_CONTROLS_NOT_EXECUTED",
+  "source_files": {
+    "head_bp.py": "e41ec0bd12b9d8536ffcb84d9b4b55fa959845abbf7185c526e9e44bbcb982d1",
+    "test_head_bp.py": "c9e09ca2f879b3f640d9634bc12d6daf0b886b8be3be5cf4e4862cb90e0786f5",
+    "ORIGINAL_FUNCTIONS.py": "c15b9b5d177762b9e1cbc292aafd8f7d9a3a16ef6c0a9f00ace004bc45700241"
+  },
+  "loader": {
+    "commit": "021160188619a37c7dc1122b1e59bcb76655462c",
+    "path": "qualification/wsp_model_source_loader_20261130/model_source.py",
+    "bytes": 9705,
+    "sha256": "f3389f55e2328050f5f2de66b5834944417c8dee058a2ec32b8a3e5ee27fb152"
+  },
+  "public_class_excerpt": {
+    "commit": "2276725fe26a443ccc592c04f1f5c448228f0173",
+    "path": "qualification/wsp_pocket4_current_scalenet_20261130/ARCHITECTURE_EXCERPT.py",
+    "bytes": 5293,
+    "sha256": "ea507144a8a10db71fe2692d9845c966a297f8ff6cff0801dc450a226f0faec6"
+  },
+  "original_full_baseline": {
+    "commit": "bfbd25f29d754e44685a24f7ddefdc96dba25b70",
+    "path": "qualification/wsp_model_full_bp_20261130/full_bp.py",
+    "bytes": 13981,
+    "sha256": "e4d7db9ef3632244ecb4655c55d810f9f9239b76cc59d21ba135643952402a60"
+  },
+  "control_groups": [
+    "fixed128_original_cached_no_encoder_protected_trunk",
+    "independent_one_step_direct_contrastive_gradient_reference",
+    "snapshot32_failure_full_state_and_signed_zero_restoration",
+    "bad_cache_index_pool_prework_refusal",
+    "callback_via_forward_encoder_attempt_guard",
+    "preexisting_gradient_slot_preservation"
+  ],
+  "control_groups_expected": 6,
+  "control_groups_executed": 0,
+  "parameters": {
+    "train_pairs": 2048,
+    "feature_dimension": 64,
+    "views": 3,
+    "head_output_dimension": 16,
+    "head_parameter_tensors": 3,
+    "head_parameter_words": 3072,
+    "protected_state_tensors": 27,
+    "complete_state_tensors": 30,
+    "seed_options": [
+      0,
+      1,
+      2
+    ],
+    "updates": 128,
+    "snapshot_steps": [
+      0,
+      32,
+      128
+    ],
+    "batch_rows": 24,
+    "microbatch_rows": 8,
+    "tail_batch_rows": 8,
+    "paired_rows_completed": 3056
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.002,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-8,
+    "weight_decay": 0.01,
+    "foreach": false,
+    "clip_norm": 1
+  },
+  "callback_contract": "Trusted owner pins a serialization-only sink; arbitrary Python is not sandboxed. Full encoder and quality evaluation are outside this helper.",
+  "cost_contract": "All tensor copy counts and whole body CPU/wall include protection. Protected-check time is separately retained; it is not a pure accelerator-kernel timing.",
+  "private_source_checkpoint_or_data_in_ci": false,
+  "manufactured_trunk_was_original": false,
+  "actual_model_quality_evaluated": false,
+  "original_training_trajectory_reproduced": false,
+  "production_adoption": false
+}
