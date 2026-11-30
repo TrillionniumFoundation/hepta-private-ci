@@ -388,15 +388,7 @@ fn spawn_successful_tls_fallback_server() -> io::Result<SuccessfulTlsFallbackSer
                 stream.set_write_timeout(Some(Duration::from_secs(5)))?;
 
                 if connection_index == 0 {
-                    let mut client_hello = [0_u8; 2_048];
-                    if stream.read(&mut client_hello)? == 0 {
-                        return Err(io::Error::new(
-                            io::ErrorKind::UnexpectedEof,
-                            "native TLS peer closed before sending a ClientHello",
-                        ));
-                    }
-                    stream.write_all(PROTOCOL_VERSION_TLS_ALERT)?;
-                    stream.flush()?;
+                    alert_fixture::send_protocol_version_alert(&mut stream)?;
                     continue;
                 }
 
@@ -485,14 +477,7 @@ fn spawn_protocol_version_rejection_server(
                     Ok((mut stream, _)) => {
                         stream.set_nonblocking(false)?;
                         stream.set_read_timeout(Some(Duration::from_secs(2)))?;
-                        let mut client_hello = [0_u8; 2_048];
-                        if stream.read(&mut client_hello)? == 0 {
-                            return Err(io::Error::new(
-                                io::ErrorKind::UnexpectedEof,
-                                "TLS peer closed before sending a ClientHello",
-                            ));
-                        }
-                        stream.write_all(PROTOCOL_VERSION_TLS_ALERT)?;
+                        alert_fixture::send_protocol_version_alert(&mut stream)?;
                         attempts += 1;
                     }
                     Err(error) if error.kind() == io::ErrorKind::WouldBlock => {
@@ -508,3 +493,9 @@ fn spawn_protocol_version_rejection_server(
 
     Ok((format!("https://{address}/mcp"), attempts_rx, stop_tx))
 }
+
+#[path = "route_aware_tls_alert_fixture.rs"]
+mod alert_fixture;
+
+#[path = "route_aware_tls_alert_drain_tests.rs"]
+mod alert_drain_tests;
