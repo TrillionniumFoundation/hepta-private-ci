@@ -5,10 +5,10 @@
 //! This endpoint creates no signer, trust root, selection or effect authority.
 
 use std::sync::Arc;
+use std::sync::Weak;
 
 use codex_hepta_contracts::AgentId;
 use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
-use tokio::sync::Mutex;
 use tokio::sync::mpsc;
 use tokio_util::sync::CancellationToken;
 
@@ -18,6 +18,7 @@ use crate::AgentdIntuitionPolicyHostV1;
 use crate::AgentdSharedReplayHostV1;
 use crate::AgentdState;
 use crate::IntuitionPolicyLearningSink;
+use crate::PublishedSharedTerminalModelV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::shared_terminal_clock::SharedTerminalClockV1;
@@ -33,6 +34,7 @@ pub use protocol::SharedTerminalRuntimeReplyV1;
 pub use protocol::SharedTerminalRuntimeRequestV1;
 
 const MAX_TERMINAL_RUNTIME_QUEUE: usize = 64;
+const MAX_TERMINAL_RESIDENT_MODELS: usize = 64;
 
 /// Consumed once by AgentdConfig. Signed ledger/artifact lifetimes use the native
 /// Agentd Unix millisecond clock. Memory grants keep their own seconds clock.
@@ -66,6 +68,7 @@ impl SharedTerminalRuntimeBootstrapV1 {
                     artifacts,
                     receiver,
                     identity: Arc::new(()),
+                    models: Vec::new(),
                 },
             },
             SharedTerminalRuntimeHandleV1 { sender },
@@ -97,6 +100,14 @@ pub(crate) struct SharedTerminalRuntimeOwnerV1 {
     artifacts: LearningArtifactOwnerService,
     receiver: mpsc::Receiver<Command>,
     identity: Arc<()>,
+    models: Vec<ResidentModel>,
+}
+
+// Only this owner stores model bytes. A caller's cloneable slot contains no
+// cache; dropping all handles makes the resident entry eligible for eviction.
+struct ResidentModel {
+    slot: Weak<()>,
+    model: PublishedSharedTerminalModelV1,
 }
 
 impl SharedTerminalRuntimeOwnerV1 {
@@ -135,12 +146,19 @@ impl SharedTerminalRuntimeOwnerV1 {
                 cancellation.cancelled().await;
                 return Ok(());
             };
+            self.prune_models();
             let result = match state.automation_admission_ready() {
                 Ok(true) if !cancellation.is_cancelled() => {
                     self.execute(command.request, &state, &cancellation).await
                 }
-                Ok(_) => Err(SharedTerminalRuntimeErrorV1::NotReady),
-                Err(error) => Err(error.into()),
+                Ok(_) => {
+                    self.models.clear();
+                    Err(SharedTerminalRuntimeErrorV1::NotReady)
+                }
+                Err(error) => {
+                    self.models.clear();
+                    Err(error.into())
+                }
             };
             let result = match result {
                 Ok(reply) => {
@@ -149,6 +167,7 @@ impl SharedTerminalRuntimeOwnerV1 {
                     {
                         Ok(reply)
                     } else {
+                        self.models.clear();
                         let recovery = match reply {
                             SharedTerminalRuntimeReplyV1::Append(receipt) => Some(
                                 SharedTerminalRuntimeRecoveryV1::LedgerAcknowledged(*receipt),
@@ -179,7 +198,13 @@ impl SharedTerminalRuntimeOwnerV1 {
             // Cancelling a producer future does not cancel an admitted operation.
             // A lost reply is reconciled through the existing durable owners.
             let _ = command.response.send(result);
+            self.prune_models();
         }
+    }
+
+    fn prune_models(&mut self) {
+        self.models
+            .retain(|resident| resident.slot.strong_count() > 0);
     }
 
     fn require_admission(
@@ -373,9 +398,19 @@ impl SharedTerminalRuntimeOwnerV1 {
                         check_ledger,
                     )
                     .await?;
+                Self::require_admission(state, cancellation)?;
+                self.prune_models();
+                if self.models.len() >= MAX_TERMINAL_RESIDENT_MODELS {
+                    return Err(SharedTerminalRuntimeErrorV1::ModelCapacity);
+                }
+                let slot = Arc::new(());
+                self.models.push(ResidentModel {
+                    slot: Arc::downgrade(&slot),
+                    model,
+                });
                 Reply::Loaded(SharedTerminalRuntimeModelV1 {
                     owner: Arc::clone(&self.identity),
-                    model: Arc::new(Mutex::new(model)),
+                    slot,
                 })
             }
             Request::Predict {
@@ -386,19 +421,35 @@ impl SharedTerminalRuntimeOwnerV1 {
                 if !Arc::ptr_eq(&model.owner, &self.identity) {
                     return Err(SharedTerminalRuntimeErrorV1::Binding("model runtime owner"));
                 }
-                let mut model = model.model.lock().await;
-                Reply::Prediction(
-                    self.replay
-                        .predict_with_ledger_check(
-                            &mut model,
-                            &self.artifacts,
-                            &sensor,
-                            &action,
-                            clock,
-                            check_ledger,
-                        )
-                        .await?,
-                )
+                let slot = Arc::downgrade(&model.slot);
+                let position = self
+                    .models
+                    .iter()
+                    .position(|resident| Weak::ptr_eq(&resident.slot, &slot))
+                    .ok_or(SharedTerminalRuntimeErrorV1::Binding(
+                        "model is not resident",
+                    ))?;
+                // Own the cache across asynchronous source checks. An error or
+                // stopping this owner drops it; caller handles retain no cache.
+                // No mutex guard crosses an await.
+                let mut resident = self.models.swap_remove(position);
+                let prediction = tokio::select! {
+                    biased;
+                    _ = cancellation.cancelled() => {
+                        return Err(SharedTerminalRuntimeErrorV1::NotReady);
+                    }
+                    prediction = self.replay.predict_with_ledger_check(
+                        &mut resident.model,
+                        &self.artifacts,
+                        &sensor,
+                        &action,
+                        clock,
+                        check_ledger,
+                    ) => prediction?,
+                };
+                Self::require_admission(state, cancellation)?;
+                self.models.push(resident);
+                Reply::Prediction(prediction)
             }
         })
     }

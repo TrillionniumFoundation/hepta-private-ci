@@ -108,3 +108,11 @@ Training-code, runtime, device, schema, and normalization manifest pins remain c
 Model and candidate handles are process-local. Durable artifact files and historical receipts survive owner recovery, but this stage does not add a fully serialized cold-process learner reconstruction protocol.
 
 All model outputs remain DENY_ALL. Production selection, adoption, paid service accounting, and FinalUse remain separate owners and gates.
+
+## Lossless log archive
+
+The original nine raw logs are now stored in `native-raw-logs.tar.gz` to preserve compiler output without treating it as editable prose. `native-raw-log-index.json` maps each original path to its archive member and records its exact original Git blob, SHA-256 and byte count. Every extracted member was compared byte for byte with commit `f01e71275f83d212a88b37a416850e1d41435db0`. Existing result records and their digests are unchanged.
+
+Extract the archive with `tar -xzf native-raw-logs.tar.gz` from this directory. The original plain logs remain in that historical commit.
+
+The original strict Bazel Clippy failure and the subsequent owner-resident model correction are documented separately in [the owner correction report](../agentd-native-owner-model/RESULTS.md). Earlier scoped checks are not a claim that the failing strict gate had passed.

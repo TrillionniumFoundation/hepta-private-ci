@@ -19,14 +19,12 @@ use codex_hepta_learning_ledger::ProductionLedgerError;
 use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
-use tokio::sync::Mutex;
 use tokio::sync::mpsc;
 use tokio::sync::oneshot;
 
 use crate::AgentdError;
 use crate::AgentdIntuitionPolicyError;
 use crate::PublishedSharedTerminalCandidateV1;
-use crate::PublishedSharedTerminalModelV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
 use crate::SignedDecisionReplayBindingV1;
@@ -111,6 +109,8 @@ pub enum SharedTerminalRuntimeRecoveryV1 {
 pub enum SharedTerminalRuntimeErrorV1 {
     #[error("terminal runtime queue is full; request was not admitted")]
     Busy,
+    #[error("terminal model cache is full; drop unused handles before loading")]
+    ModelCapacity,
     #[error("terminal response unavailable; durable work may need reconciliation")]
     Closed,
     #[error("terminal runtime is not ready")]
@@ -148,6 +148,7 @@ impl SharedTerminalRuntimeErrorV1 {
                 SharedTerminalRuntimeRecoveryV1::LedgerCommittedUnacknowledged(receipt.clone()),
             ),
             Self::Busy
+            | Self::ModelCapacity
             | Self::Closed
             | Self::NotReady
             | Self::Binding(_)
@@ -158,11 +159,13 @@ impl SharedTerminalRuntimeErrorV1 {
     }
 }
 
-/// Opaque process-local cache. Another runtime generation cannot use this model.
+/// Opaque process-local model reference. Model bytes reside only in the runtime
+/// owner and are dropped when that owner stops. Another runtime generation
+/// cannot use this slot. Drop unused handles to release the bounded cache slot.
 #[derive(Clone)]
 pub struct SharedTerminalRuntimeModelV1 {
     pub(super) owner: Arc<()>,
-    pub(super) model: Arc<Mutex<PublishedSharedTerminalModelV1>>,
+    pub(super) slot: Arc<()>,
 }
 
 pub(super) struct Command {

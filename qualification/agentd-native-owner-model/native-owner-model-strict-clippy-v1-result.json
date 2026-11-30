@@ -1,0 +1,45 @@
+{
+  "command": [
+    "cargo",
+    "clippy",
+    "-p",
+    "codex-hepta-agentd",
+    "--lib",
+    "--locked",
+    "--offline",
+    "--",
+    "-D",
+    "clippy::await-holding-invalid-type"
+  ],
+  "cwd": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-owner-model-fix-repo/codex-rs",
+  "canonical_base": "f01e71275f83d212a88b37a416850e1d41435db0",
+  "source_sha256": {
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs": "456d5b462a6383db39da83a8b2086c897c8b808b0dd09ef84bb8ffc73d89ac4f",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs": "bac1098d2e1837e04a3f1381970d59ec3122c7cfe530c511160549dbc7f59fa4",
+    "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs": "cbd0c3edd0b6adcc45a14964d4cd529e40edbaa4064b0347b3db193688c869e5"
+  },
+  "env": {
+    "CARGO_HOME": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/cargo-home",
+    "CARGO_TARGET_DIR": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-target",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "TMPDIR": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/tmp",
+    "RUSTY_V8_ARCHIVE": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-v8-assets/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+    "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-v8-assets/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/work/ci-learning-20261129-3346e6a80478/tools:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+    "CLIPPY_CONF_DIR": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-owner-model-fix-repo/codex-rs"
+  },
+  "started_unix": 1796012476.1353858,
+  "resource_limits": {
+    "memory_bytes": 21474836480,
+    "cpu_quota_percent": 200,
+    "nice": 10
+  },
+  "validation_scope": "Cargo scoped native library with unchanged repository clippy.toml and exact denied lint; not whole Bazel CI",
+  "returncode": 0,
+  "ended_unix": 1796012657.3218968,
+  "source_unchanged": true,
+  "log_sha256": "a55d33bc913a1e03b8ef97c73b85f55d0feeb3d5e945f3a502931634d7b7b6a1"
+}

@@ -314,6 +314,25 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         prediction.authority,
         codex_hepta_types::AuthorityPosture::DENY_ALL
     );
+    let mut other = Fixture::new(WitnessMode::Writable).await;
+    other.state.mark_app_server_ready().expect("other ready");
+    let other_task = other.start();
+    assert!(matches!(
+        other
+            .handle
+            .call(Request::Predict {
+                model: model.clone(),
+                sensor: id("native-qualified-state"),
+                action: id("read"),
+            })
+            .await,
+        Err(Error::Binding("model runtime owner"))
+    ));
+    other.cancellation.cancel();
+    other_task
+        .await
+        .expect("other join")
+        .expect("other shutdown");
     fixture
         .source
         .revoke_shared_experience(&access, &source)
@@ -323,13 +342,26 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         fixture
             .handle
             .call(Request::Predict {
-                model,
+                model: model.clone(),
                 sensor: id("native-qualified-state"),
                 action: id("read"),
             })
             .await
             .is_err()
     );
+    // A failed current-use check destroys the owner-resident model. A clone of
+    // the opaque handle cannot retain or revive the invalidated cache.
+    assert!(matches!(
+        fixture
+            .handle
+            .call(Request::Predict {
+                model: model.clone(),
+                sensor: id("native-qualified-state"),
+                action: id("read"),
+            })
+            .await,
+        Err(Error::Binding("model is not resident"))
+    ));
     let error = fixture
         .handle
         .call(Request::Publish {
@@ -345,6 +377,17 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
     assert_eq!(receipt, acknowledged);
     fixture.cancellation.cancel();
     task.await.expect("join").expect("shutdown");
+    assert!(matches!(
+        fixture
+            .handle
+            .call(Request::Predict {
+                model,
+                sensor: id("native-qualified-state"),
+                action: id("read"),
+            })
+            .await,
+        Err(Error::Closed)
+    ));
 }
 
 // Independent fixture head authority computes the declared genesis projection.
