@@ -1,0 +1,16 @@
+{
+  "schema": "hepta-owned-draw-import-failure-v1",
+  "source_commit": "63734054822cfeb61fec429d92bff823a8d07f01",
+  "run": 46364681138,
+  "job": 141667506876,
+  "conclusion": "failure",
+  "full_decoded_log": {
+    "bytes": 19170,
+    "sha256": "a0226b75c0123fc2f4c7d81b6784adf1b19618781e4e4756b1a03c605158e762"
+  },
+  "cause": "upper_schedule imports paired_world, which imports paired_retention; these two unchanged original modules were absent from the declared execution/control closure.",
+  "actual_test_bodies": 0,
+  "actual_entropy_calls": 0,
+  "actual_model_calls": 0,
+  "amendment": "Add the two original source pins to both execution and control closure. No numerical function, entropy rule, source body, target, budget or tolerance changes."
+}
