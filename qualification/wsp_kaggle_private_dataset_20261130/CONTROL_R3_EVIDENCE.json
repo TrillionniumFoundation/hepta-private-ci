@@ -1,0 +1,30 @@
+{
+  "schema": "hepta-private-dataset-controls.v1",
+  "source_commit": "87fc7a7e7370e8cbfb78880dfab5badfdbbe87ce",
+  "workflow_run_id": 46475255849,
+  "job_id": 142047565661,
+  "conclusion": "success",
+  "tests_passed": 12,
+  "test_seconds": 0.83,
+  "full_log": {
+    "path": "CONTROL_R3_JOB.log",
+    "bytes": 20851,
+    "sha256": "ea6577a88a61c881dbe7bea26cf2c0ed850712b541a7ab8f9ed02dcbe6124177"
+  },
+  "new_branch_controls": [
+    "Existing Dataset root after a failed parent fsync is synchronized before dispatch; a repeated parent fsync failure dispatches zero RPCs.",
+    "A real HTTPError.read path raising IncompleteRead retains its actual bounded bytes and complete=false; no network opener is used."
+  ],
+  "source_scope": "The prior two controls are extended; total remains twelve. The exact official SDK is installed and source-pinned by the job. Tests use manufactured files, fake provider responses and temporary local journals.",
+  "original_provider_calls": 0,
+  "original_account_authentication": 0,
+  "model_calls": 0,
+  "actual_installed": false,
+  "cpu_seconds": null,
+  "earlier_results_preserved": [
+    "b2cd8e5c8dba261579ec0ecf91f2f1cf49ad07d0 ten controls",
+    "4726cc47d7d3ee3ab8078b0b58c564b3b60e793f twelve controls"
+  ],
+  "self_review_scope": "The implementer previously identified the residual branches and inspected the narrow fix; this evidence does not claim an additional independent code review.",
+  "status": "SOURCE_CONTROLS_PASS_INSTALLATION_AND_PROVIDER_GATES_PENDING"
+}

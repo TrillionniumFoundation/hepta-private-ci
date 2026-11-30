@@ -1,0 +1,228 @@
+﻿2026-11-30T17:36:54.2917622Z Current runner version: '2.338.2'
+2026-11-30T17:36:54.2946215Z ##[group]Runner Image Provisioner
+2026-11-30T17:36:54.2947275Z Hosted Compute Agent
+2026-11-30T17:36:54.2947881Z Version: 20261111.635
+2026-11-30T17:36:54.2948609Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T17:36:54.2949355Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T17:36:54.2950024Z Worker ID: {ae046d96-8d62-480c-ad52-f0146be19ccc}
+2026-11-30T17:36:54.2950840Z Region: eastus
+2026-11-30T17:36:54.2951398Z Cloud: Azure
+2026-11-30T17:36:54.2951962Z ##[endgroup]
+2026-11-30T17:36:54.2954080Z ##[group]Operating System
+2026-11-30T17:36:54.2954764Z Ubuntu
+2026-11-30T17:36:54.2955430Z 24.04.5
+2026-11-30T17:36:54.2955953Z LTS
+2026-11-30T17:36:54.2956542Z ##[endgroup]
+2026-11-30T17:36:54.2957124Z ##[group]Runner Image
+2026-11-30T17:36:54.2958975Z Image: ubuntu-24.04
+2026-11-30T17:36:54.2960334Z Version: 20261122.23.1
+2026-11-30T17:36:54.2962335Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-30T17:36:54.2965232Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-30T17:36:54.2967068Z ##[endgroup]
+2026-11-30T17:36:54.2969201Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T17:36:54.2972111Z Contents: read
+2026-11-30T17:36:54.2973365Z Metadata: read
+2026-11-30T17:36:54.2973995Z ##[endgroup]
+2026-11-30T17:36:54.2976325Z Secret source: Actions
+2026-11-30T17:36:54.2977338Z Cache mode: write
+2026-11-30T17:36:54.2978418Z Prepare workflow directory
+2026-11-30T17:36:54.3454799Z Prepare all required actions
+2026-11-30T17:36:54.3504450Z Getting action download info
+2026-11-30T17:36:54.5738875Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-30T17:36:54.6974482Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-30T17:36:54.8919584Z Complete job name: private-dataset-controls
+2026-11-30T17:36:54.9814768Z ##[group]Run actions/checkout@v4
+2026-11-30T17:36:54.9815787Z with:
+2026-11-30T17:36:54.9816333Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-11-30T17:36:54.9820068Z   token: ***
+2026-11-30T17:36:54.9820518Z   ssh-strict: true
+2026-11-30T17:36:54.9820958Z   ssh-user: git
+2026-11-30T17:36:54.9821407Z   persist-credentials: true
+2026-11-30T17:36:54.9821897Z   clean: true
+2026-11-30T17:36:54.9822351Z   sparse-checkout-cone-mode: true
+2026-11-30T17:36:54.9822877Z   fetch-depth: 1
+2026-11-30T17:36:54.9823463Z   fetch-tags: false
+2026-11-30T17:36:54.9823908Z   show-progress: true
+2026-11-30T17:36:54.9824354Z   lfs: false
+2026-11-30T17:36:54.9824787Z   submodules: false
+2026-11-30T17:36:54.9825239Z   set-safe-directory: true
+2026-11-30T17:36:54.9825754Z   allow-unsafe-pr-checkout: false
+2026-11-30T17:36:54.9826541Z ##[endgroup]
+2026-11-30T17:36:55.2735194Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-11-30T17:36:55.2737671Z ##[group]Getting Git version info
+2026-11-30T17:36:55.2739219Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-11-30T17:36:55.2740714Z [command]/usr/bin/git version
+2026-11-30T17:36:55.2823924Z git version 2.56.1
+2026-11-30T17:36:55.2850847Z ##[endgroup]
+2026-11-30T17:36:55.2885076Z Temporarily overriding HOME='/home/runner/work/_temp/c7904b17-f5b7-4313-b1b7-372b8f55e686' before making global git config changes
+2026-11-30T17:36:55.2888520Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T17:36:55.2905581Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-11-30T17:36:55.2931633Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-11-30T17:36:55.2938926Z ##[group]Initializing the repository
+2026-11-30T17:36:55.2945208Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-11-30T17:36:55.3095354Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T17:36:55.3098044Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T17:36:55.3099973Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T17:36:55.3101644Z hint: call:
+2026-11-30T17:36:55.3102475Z hint:
+2026-11-30T17:36:55.3103834Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T17:36:55.3105258Z hint:
+2026-11-30T17:36:55.3106565Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T17:36:55.3108672Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T17:36:55.3110344Z hint:
+2026-11-30T17:36:55.3111269Z hint: 	git branch -m <name>
+2026-11-30T17:36:55.3112288Z hint:
+2026-11-30T17:36:55.3113899Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T17:36:55.3174319Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2026-11-30T17:36:55.3191955Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-11-30T17:36:55.3259858Z ##[endgroup]
+2026-11-30T17:36:55.3261069Z ##[group]Disabling automatic garbage collection
+2026-11-30T17:36:55.3262010Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T17:36:55.3357396Z ##[endgroup]
+2026-11-30T17:36:55.3358940Z ##[group]Setting up auth
+2026-11-30T17:36:55.3360428Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T17:36:55.3402513Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T17:36:55.3905247Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T17:36:55.3963484Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T17:36:55.4234196Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T17:36:55.4297071Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T17:36:55.4559274Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T17:36:55.4611562Z ##[endgroup]
+2026-11-30T17:36:55.4613481Z ##[group]Fetching the repository
+2026-11-30T17:36:55.4626691Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +87fc7a7e7370e8cbfb78880dfab5badfdbbe87ce:refs/remotes/origin/research/wsp-kaggle-private-dataset-20261130-4cbd
+2026-11-30T17:37:00.0032455Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-11-30T17:37:00.0036924Z  * [new ref]         87fc7a7e7370e8cbfb78880dfab5badfdbbe87ce -> origin/research/wsp-kaggle-private-dataset-20261130-4cbd
+2026-11-30T17:37:00.0041186Z ##[endgroup]
+2026-11-30T17:37:00.0042408Z ##[group]Determining the checkout info
+2026-11-30T17:37:00.0044129Z ##[endgroup]
+2026-11-30T17:37:00.0046713Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T17:37:00.0129688Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T17:37:00.0178700Z ##[group]Checking out the ref
+2026-11-30T17:37:00.0184607Z [command]/usr/bin/git checkout --progress --force -B research/wsp-kaggle-private-dataset-20261130-4cbd refs/remotes/origin/research/wsp-kaggle-private-dataset-20261130-4cbd
+2026-11-30T17:37:00.8448097Z Switched to a new branch 'research/wsp-kaggle-private-dataset-20261130-4cbd'
+2026-11-30T17:37:00.8452795Z branch 'research/wsp-kaggle-private-dataset-20261130-4cbd' set up to track 'origin/research/wsp-kaggle-private-dataset-20261130-4cbd'.
+2026-11-30T17:37:00.8474459Z ##[endgroup]
+2026-11-30T17:37:00.8539329Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T17:37:00.8581568Z 87fc7a7e7370e8cbfb78880dfab5badfdbbe87ce
+2026-11-30T17:37:00.8873950Z ##[group]Run actions/setup-python@v5
+2026-11-30T17:37:00.8874317Z with:
+2026-11-30T17:37:00.8874536Z   python-version: 3.12
+2026-11-30T17:37:00.8874825Z   check-latest: false
+2026-11-30T17:37:00.8877065Z   token: ***
+2026-11-30T17:37:00.8877294Z   update-environment: true
+2026-11-30T17:37:00.8877544Z   allow-prereleases: false
+2026-11-30T17:37:00.8877774Z   freethreaded: false
+2026-11-30T17:37:00.8877989Z ##[endgroup]
+2026-11-30T17:37:01.0319825Z ##[group]Installed versions
+2026-11-30T17:37:01.0408437Z (node:2357) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T17:37:01.0409274Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T17:37:01.0410394Z Successfully set up CPython (3.12.16)
+2026-11-30T17:37:01.0411731Z ##[endgroup]
+2026-11-30T17:37:01.0630185Z ##[group]Run python -m pip install 'git+https://github.com/Kaggle/kaggle-sdk-python.git@46efde203816039e34205bb6cd62ad57d946c25a'
+2026-11-30T17:37:01.0631898Z [36;1mpython -m pip install 'git+https://github.com/Kaggle/kaggle-sdk-python.git@46efde203816039e34205bb6cd62ad57d946c25a'[0m
+2026-11-30T17:37:01.1041700Z shell: /usr/bin/bash -e {0}
+2026-11-30T17:37:01.1042031Z env:
+2026-11-30T17:37:01.1042326Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T17:37:01.1042807Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T17:37:01.1043536Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T17:37:01.1119034Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T17:37:01.1119856Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T17:37:01.1120655Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T17:37:01.1121330Z ##[endgroup]
+2026-11-30T17:37:08.2771702Z Collecting git+https://github.com/Kaggle/kaggle-sdk-python.git@46efde203816039e34205bb6cd62ad57d946c25a
+2026-11-30T17:37:08.2780145Z   Cloning https://github.com/Kaggle/kaggle-sdk-python.git (to revision 46efde203816039e34205bb6cd62ad57d946c25a) to /tmp/pip-req-build-4wn_4_py
+2026-11-30T17:37:08.2803124Z   Running command git clone --filter=blob:none --quiet https://github.com/Kaggle/kaggle-sdk-python.git /tmp/pip-req-build-4wn_4_py
+2026-11-30T17:37:08.6952289Z   Running command git rev-parse -q --verify '46efde203816039e34205bb6cd62ad57d946c25a^{commit}'
+2026-11-30T17:37:08.6971447Z   46efde203816039e34205bb6cd62ad57d946c25a
+2026-11-30T17:37:08.6992342Z   Running command git checkout -q 46efde203816039e34205bb6cd62ad57d946c25a
+2026-11-30T17:37:08.8141970Z   Resolved https://github.com/Kaggle/kaggle-sdk-python.git to commit 46efde203816039e34205bb6cd62ad57d946c25a
+2026-11-30T17:37:08.8179349Z   Installing build dependencies: started
+2026-11-30T17:37:10.4264915Z   Installing build dependencies: finished with status 'done'
+2026-11-30T17:37:10.4270819Z   Getting requirements to build wheel: started
+2026-11-30T17:37:10.6414398Z   Getting requirements to build wheel: finished with status 'done'
+2026-11-30T17:37:10.6423277Z   Preparing metadata (pyproject.toml): started
+2026-11-30T17:37:10.9760086Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2026-11-30T17:37:11.0561382Z Collecting certifi>=2026.10.19 (from kagglesdk==0.1.38)
+2026-11-30T17:37:11.1220898Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-11-30T17:37:11.3106573Z Collecting protobuf (from kagglesdk==0.1.38)
+2026-11-30T17:37:11.3208936Z   Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+2026-11-30T17:37:11.3507652Z Collecting requests (from kagglesdk==0.1.38)
+2026-11-30T17:37:11.3606370Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-11-30T17:37:11.5013406Z Collecting charset_normalizer<4,>=2 (from requests->kagglesdk==0.1.38)
+2026-11-30T17:37:11.5115697Z   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-11-30T17:37:11.5454379Z Collecting idna<4,>=2.5 (from requests->kagglesdk==0.1.38)
+2026-11-30T17:37:11.5566858Z   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+2026-11-30T17:37:11.5839804Z Collecting urllib3<3,>=1.26 (from requests->kagglesdk==0.1.38)
+2026-11-30T17:37:11.5949261Z   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-11-30T17:37:11.6112636Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-11-30T17:37:11.6355328Z Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+2026-11-30T17:37:11.6785532Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-11-30T17:37:11.6942510Z Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+2026-11-30T17:37:11.7253996Z Downloading idna-3.20-py3-none-any.whl (69 kB)
+2026-11-30T17:37:11.7407179Z Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-11-30T17:37:11.7698730Z Building wheels for collected packages: kagglesdk
+2026-11-30T17:37:11.7748971Z   Building wheel for kagglesdk (pyproject.toml): started
+2026-11-30T17:37:11.8087091Z   Building wheel for kagglesdk (pyproject.toml): finished with status 'done'
+2026-11-30T17:37:11.8094555Z   Created wheel for kagglesdk: filename=kagglesdk-0.1.38-py3-none-any.whl size=290887 sha256=572730680ed5f7f34ce8e70bfa6a7d9743771069745b869be1cdda1a4611e83b
+2026-11-30T17:37:11.8096161Z   Stored in directory: /home/runner/.cache/pip/wheels/77/c3/c2/72585a81d354c0e14248b846046f44adff81f8dfb35611ff00
+2026-11-30T17:37:11.8137053Z Successfully built kagglesdk
+2026-11-30T17:37:11.8448405Z Installing collected packages: urllib3, protobuf, idna, charset_normalizer, certifi, requests, kagglesdk
+2026-11-30T17:37:12.5813844Z 
+2026-11-30T17:37:12.5829689Z Successfully installed certifi-2026.11.20 charset_normalizer-3.5.3 idna-3.20 kagglesdk-0.1.38 protobuf-7.36.2 requests-2.34.2 urllib3-2.8.0
+2026-11-30T17:37:12.6702255Z ##[group]Run python - <<'PY'
+2026-11-30T17:37:12.6702600Z [36;1mpython - <<'PY'[0m
+2026-11-30T17:37:12.6702887Z [36;1mimport hashlib,json,pathlib[0m
+2026-11-30T17:37:12.6703592Z [36;1mp=json.loads(pathlib.Path('PROTOCOL.json').read_bytes())[0m
+2026-11-30T17:37:12.6703992Z [36;1mfor name,pin in p['source_sha256'].items():[0m
+2026-11-30T17:37:12.6704312Z [36;1m    raw=pathlib.Path(name).read_bytes()[0m
+2026-11-30T17:37:12.6704760Z [36;1m    assert len(raw)==pin['bytes'] and hashlib.sha256(raw).hexdigest()==pin['sha256'], name[0m
+2026-11-30T17:37:12.6705262Z [36;1mfor name,pin in p['controls']['source_sha256'].items():[0m
+2026-11-30T17:37:12.6705621Z [36;1m    raw=pathlib.Path(name).read_bytes()[0m
+2026-11-30T17:37:12.6706045Z [36;1m    assert len(raw)==pin['bytes'] and hashlib.sha256(raw).hexdigest()==pin['sha256'], name[0m
+2026-11-30T17:37:12.6706466Z [36;1mPY[0m
+2026-11-30T17:37:12.6706727Z [36;1mpython -B -m unittest -v test_private_dataset.py[0m
+2026-11-30T17:37:12.6752048Z shell: /usr/bin/bash -e {0}
+2026-11-30T17:37:12.6752343Z env:
+2026-11-30T17:37:12.6752625Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T17:37:12.6753298Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T17:37:12.6753748Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T17:37:12.6754151Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T17:37:12.6754527Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T17:37:12.6754911Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T17:37:12.6755230Z ##[endgroup]
+2026-11-30T17:37:13.9704261Z test_anonymous_whole_put_and_no_redirect_or_retries (test_private_dataset.Controls.test_anonymous_whole_put_and_no_redirect_or_retries) ... ok
+2026-11-30T17:37:13.9989066Z test_blob_and_put_unknown_block_create_and_replay (test_private_dataset.Controls.test_blob_and_put_unknown_block_create_and_replay) ... ok
+2026-11-30T17:37:14.5130563Z test_bounded_error_prefix_tokens_and_no_create_observation_are_retained (test_private_dataset.Controls.test_bounded_error_prefix_tokens_and_no_create_observation_are_retained) ... ok
+2026-11-30T17:37:14.5626954Z test_complete_create_readback_and_same_key_never_writes_again (test_private_dataset.Controls.test_complete_create_readback_and_same_key_never_writes_again) ... ok
+2026-11-30T17:37:14.5642850Z test_exact_sdk_serialization_and_private_required (test_private_dataset.Controls.test_exact_sdk_serialization_and_private_required) ... ok
+2026-11-30T17:37:14.5680533Z test_kernel_metadata_distinguishes_missing_flag_and_never_writes_provider (test_private_dataset.Controls.test_kernel_metadata_distinguishes_missing_flag_and_never_writes_provider) ... ok
+2026-11-30T17:37:14.5705938Z test_limits_and_source_guard_fail_before_provider (test_private_dataset.Controls.test_limits_and_source_guard_fail_before_provider) ... ok
+2026-11-30T17:37:14.6246176Z test_new_directory_entries_are_synced_before_first_provider_dispatch (test_private_dataset.Controls.test_new_directory_entries_are_synced_before_first_provider_dispatch) ... ok
+2026-11-30T17:37:14.6384625Z test_only_exact_http404_establishes_absence (test_private_dataset.Controls.test_only_exact_http404_establishes_absence) ... ok
+2026-11-30T17:37:14.6415789Z test_original_override_denial_and_oauth_wrong_account_before_refresh (test_private_dataset.Controls.test_original_override_denial_and_oauth_wrong_account_before_refresh) ... ok
+2026-11-30T17:37:14.6893552Z test_unknown_create_can_only_reconcile_original_private_version (test_private_dataset.Controls.test_unknown_create_can_only_reconcile_original_private_version) ... ok
+2026-11-30T17:37:14.7784583Z test_wrong_private_version_owner_and_whole_bytes_rejected (test_private_dataset.Controls.test_wrong_private_version_owner_and_whole_bytes_rejected) ... ok
+2026-11-30T17:37:14.7785433Z 
+2026-11-30T17:37:14.7785616Z ----------------------------------------------------------------------
+2026-11-30T17:37:14.7786499Z Ran 12 tests in 0.830s
+2026-11-30T17:37:14.7786671Z 
+2026-11-30T17:37:14.7786756Z OK
+2026-11-30T17:37:14.8280041Z Post job cleanup.
+2026-11-30T17:37:14.9553635Z (node:2462) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T17:37:14.9554590Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T17:37:14.9729480Z Post job cleanup.
+2026-11-30T17:37:15.0741568Z [command]/usr/bin/git version
+2026-11-30T17:37:15.0791068Z git version 2.56.1
+2026-11-30T17:37:15.0869682Z Temporarily overriding HOME='/home/runner/work/_temp/abbd4e24-9f3c-4f80-958c-2eacb6a2280b' before making global git config changes
+2026-11-30T17:37:15.0870973Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T17:37:15.0877962Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-11-30T17:37:15.0932768Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T17:37:15.0977208Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T17:37:15.1300437Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T17:37:15.1353560Z http.https://github.com/.extraheader
+2026-11-30T17:37:15.1433982Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T17:37:15.1494771Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T17:37:15.1758562Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T17:37:15.1859442Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T17:37:15.2367282Z Cleaning up orphan processes
+2026-11-30T17:37:15.2751903Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
