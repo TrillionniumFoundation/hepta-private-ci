@@ -56,7 +56,25 @@ function finiteResponse(nu,N=512,extraCost=0,contract={}) {
   let variance=sigma*sigma,mu=r-delta-variance/2,a=mu/variance;
   let beta=s=>(Math.sqrt(mu*mu+2*variance*s)-mu)/variance, kappa=s=>beta(s)+2*a;
   let z=s=>beta(s)+a;
-  let I=(s,t)=>sigma*Math.exp(-mu*mu*t/(2*variance))/Math.sqrt(2*Math.PI*t)-z(s)*variance*Math.exp(s*t)*normalTail(z(s)*sigma*Math.sqrt(t));
+  function I(s,t) {
+    const u=z(s)*sigma*Math.sqrt(t);
+    if (u<8) {
+      return sigma*Math.exp(-mu*mu*t/(2*variance))/Math.sqrt(2*Math.PI*t)
+        -z(s)*variance*Math.exp(s*t)*normalTail(u);
+    }
+    // Asymptotic erfc expansion for 1 - u Phi(-u)/phi(u), stopping at the least term.
+    // This avoids overflow of exp(s*t) and subtraction of two almost equal terms.
+    const invSquare=1/(u*u);
+    let term=invSquare, series=term;
+    for(let k=1;k<128;k++) {
+      const next=-term*(2*k+1)*invSquare;
+      if (Math.abs(next)>=Math.abs(term)) break;
+      series+=next;
+      if (Math.abs(next)<=Math.abs(series)*Number.EPSILON) break;
+      term=next;
+    }
+    return sigma*Math.exp(-mu*mu*t/(2*variance))*series/Math.sqrt(2*Math.PI*t);
+  }
   let Fbar=integrateTime(t=>I(r,t),m,N),Gbar=integrateTime(t=>Math.exp(-q*t)*I(r,t),m,N);
   let p=P/m,c=C/m,br=beta(r),den=delta/(br-1)+alpha/m*Gbar;
   let constant=(c/q-(1-tax)*C-p-extraCost)/br+Math.exp(-q*m)*(p-c/q)*(1/br-Fbar)-c/q*Gbar;
