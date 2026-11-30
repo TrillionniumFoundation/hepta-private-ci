@@ -1,0 +1,3 @@
+# Before scoring a larger caption catalogue
+
+Freeze all sealed heads. For the same eight queries, append every original held-out caption and every additional held-out caption to the 1,280 known choices. Report written target R@1/5, ranks and whether the winning candidate comes from an appended gallery, without changing any weights or filtering near-duplicate descriptions. An unselected caption with identical text/embedding can tie, so use the previous uniform tie convention. Also independently reconstruct the quadratic-program dual bound on the deposited rank readout and save the modest sufficient statistics needed to replay this optimization without the image towers.
