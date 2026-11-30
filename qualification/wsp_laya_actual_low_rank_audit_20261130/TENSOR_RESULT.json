@@ -1,0 +1,304 @@
+{
+  "base_selected_bytes": 1182214,
+  "base_whole_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "body_cpu_seconds": 0.03967366200000001,
+  "body_wall_seconds": 0.04224146499473136,
+  "candidate": {
+    "bytes": 9988,
+    "sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+    "tensor_count": 6,
+    "word_count": 2379
+  },
+  "continuous_generic_dimension": {
+    "effective_matrix_mask_coordinates": 3968,
+    "factor_coordinates": 2379,
+    "gauge_dimension": 6,
+    "not_a_discrete_F32_state_count": true,
+    "rank_manifold_dimension": 2373
+  },
+  "cost_scope": "Body includes raw output archive write; excludes imports and final result write",
+  "historical_output_reanalysis": true,
+  "ideal_temperature_path": {
+    "derivative_calls": 4,
+    "derivatives": {
+      "four": 1.0570105212080003,
+      "lower": 0.6092328815303423,
+      "upper": 0.6105037076249914,
+      "zero": 0.18869615468616396
+    },
+    "global_weight_optimality": false,
+    "interval": {
+      "allowed_squared_displacement": {
+        "denominator": "25711008708143844408671393477458601640355247900524685364822016",
+        "numerator": "111470241741256980847884695166967500182716682455180581125"
+      },
+      "current_squared_norm": {
+        "denominator": "37778931862957161709568",
+        "numerator": "6553406484650060824697"
+      },
+      "emitted_factor_rounding_or_original_GPU_execution_verified": false,
+      "layer_limit": 0.005,
+      "layer_limit_exact": {
+        "denominator": "1152921504606846976",
+        "numerator": "5764607523034235"
+      },
+      "lower_exact_residual": {
+        "denominator": "25711008708143844408671393477458601640355247900524685364822016",
+        "numerator": "-131589317568797832602521382190905842407685"
+      },
+      "lower_hex": "0x1.ff084b87b3c0fp-1",
+      "mathematical_scope": "Real scalar multiple of the reconstructed effective F32 final row; final-layer ball only. Global/other-layer gates can only narrow the set.",
+      "parent_current_dot": {
+        "denominator": "151115727451828646838272",
+        "numerator": "26209788892330582059989"
+      },
+      "parent_squared_norm": {
+        "denominator": "19342813113834066795298816",
+        "numerator": "3354435569962043512921805"
+      },
+      "upper_exact_residual": {
+        "denominator": "25711008708143844408671393477458601640355247900524685364822016",
+        "numerator": "-909334811512658318028403502889951301933317"
+      },
+      "upper_hex": "0x1.0068aaabb326ep+0"
+    },
+    "other_weight_directions_excluded": false,
+    "scalar_layer_minimum_still_above_uniform_nll": true,
+    "scope": "Ideal mathematical softmax of scaled cached log-probabilities with all current prefix features fixed. No parameter artifact emitted; no original GPU forward or F32 equality is claimed.",
+    "selected_constrained_scale": 0.99811016112824,
+    "wider_search_scale": 0.0,
+    "wider_search_status": "NONNEGATIVE_SCALE_GLOBAL_MIN_AT_ZERO_BY_CONVEXITY_OF_IDEAL_CACHED_LOGIT_NLL"
+  },
+  "layers": {
+    "act_head.2": {
+      "algebraic_update_rank_upper": 1,
+      "changed_f32_factor_words": {
+        "model.act_head.2.A": null,
+        "model.act_head.2.B": null
+      },
+      "effective_mask_coordinates": 128,
+      "factor_ranks": {
+        "A": 1,
+        "B": 1
+      },
+      "missing_parent_action_factor": "No parent action adapter; only zero effective update is established",
+      "reconstructed_relative_l2": 0.001662791511213454,
+      "reconstruction_scope": "F64 from original F32 factors and F16 base; descriptive, not original GPU norm admission",
+      "shapes": {
+        "A": [
+          1,
+          64
+        ],
+        "B": [
+          2,
+          1
+        ]
+      }
+    },
+    "scorer.1": {
+      "algebraic_update_rank_upper": 2,
+      "changed_f32_factor_words": {
+        "model.scorer.1.A": 1536,
+        "model.scorer.1.B": 8
+      },
+      "effective_mask_coordinates": 3072,
+      "factor_ranks": {
+        "A": 2,
+        "B": 2
+      },
+      "missing_parent_action_factor": null,
+      "reconstructed_relative_l2": 0.0003084495160478363,
+      "reconstruction_scope": "F64 from original F32 factors and F16 base; descriptive, not original GPU norm admission",
+      "shapes": {
+        "A": [
+          2,
+          768
+        ],
+        "B": [
+          4,
+          2
+        ]
+      }
+    },
+    "scorer.3": {
+      "algebraic_update_rank_upper": 1,
+      "changed_f32_factor_words": {
+        "model.scorer.3.A": 669,
+        "model.scorer.3.B": 1
+      },
+      "effective_mask_coordinates": 768,
+      "factor_ranks": {
+        "A": 1,
+        "B": 1
+      },
+      "missing_parent_action_factor": null,
+      "reconstructed_relative_l2": 0.004688384198413212,
+      "reconstruction_scope": "F64 from original F32 factors and F16 base; descriptive, not original GPU norm admission",
+      "shapes": {
+        "A": [
+          1,
+          768
+        ],
+        "B": [
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "measured_metrics": {
+    "CANDIDATE_RAW": {
+      "argmax_counts": [
+        20,
+        0,
+        1,
+        0,
+        2,
+        8,
+        1
+      ],
+      "brier": 0.9829790901313398,
+      "correct": 1,
+      "nll": 2.3504294523179374,
+      "rows": 32
+    },
+    "EXISTING_CALIBRATED_CANDIDATE": {
+      "argmax_counts": [
+        0,
+        0,
+        0,
+        32,
+        0,
+        0,
+        0
+      ],
+      "brier": 0.7949825827383401,
+      "correct": 9,
+      "nll": 1.6834371928823815,
+      "rows": 32
+    },
+    "IDEAL_TEMPERATURE_LAYER_LOWER": {
+      "argmax_counts": [
+        20,
+        0,
+        1,
+        0,
+        2,
+        8,
+        1
+      ],
+      "brier": 0.9826231893822345,
+      "correct": 1,
+      "nll": 2.3492774491073702,
+      "rows": 32
+    },
+    "IDEAL_TEMPERATURE_LAYER_OPTIMUM": {
+      "argmax_counts": [
+        20,
+        0,
+        1,
+        0,
+        2,
+        8,
+        1
+      ],
+      "brier": 0.9826231893822345,
+      "correct": 1,
+      "nll": 2.3492774491073702,
+      "rows": 32
+    },
+    "IDEAL_TEMPERATURE_LAYER_UPPER": {
+      "argmax_counts": [
+        20,
+        0,
+        1,
+        0,
+        2,
+        8,
+        1
+      ],
+      "brier": 0.9832800420626532,
+      "correct": 1,
+      "nll": 2.351404015259247,
+      "rows": 32
+    },
+    "IDEAL_TEMPERATURE_NONNEGATIVE_SEARCH": {
+      "argmax_counts": [
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "brier": 0.8571428571428572,
+      "correct": 0,
+      "nll": 1.9459101490553132,
+      "rows": 32
+    },
+    "PARENT_RAW": {
+      "argmax_counts": [
+        20,
+        0,
+        1,
+        0,
+        2,
+        8,
+        1
+      ],
+      "brier": 0.9836789726268702,
+      "correct": 1,
+      "nll": 2.3527060203075947,
+      "rows": 32
+    },
+    "TRAIN_PRIOR": {
+      "argmax_counts": [
+        0,
+        0,
+        0,
+        32,
+        0,
+        0,
+        0
+      ],
+      "brier": 0.7950361604207759,
+      "correct": 9,
+      "nll": 1.6838880218104881,
+      "rows": 32
+    },
+    "UNIFORM": {
+      "argmax_counts": [
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "brier": 0.8571428571428572,
+      "correct": 0,
+      "nll": 1.9459101490553132,
+      "rows": 32
+    }
+  },
+  "model_forwards": 0,
+  "neural_gradients": 0,
+  "new_future_samples": 0,
+  "optimizer_updates": 0,
+  "paired_training_rows": 32,
+  "parent": {
+    "bytes": 9572,
+    "sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73",
+    "tensor_count": 4,
+    "word_count": 2313
+  },
+  "production_adoption": false,
+  "schema": "hepta.actual-laya-adapter-and-ideal-temperature-audit.v1",
+  "source_status_scope": "Current original checkpoint identity; saved32 TRAIN outputs were measured historically.",
+  "status": "COMPLETE",
+  "torch_imported": false,
+  "training_only": true,
+  "weight_writes": 0
+}

@@ -1,0 +1,64 @@
+{
+  "all_horizon_rows": 1006,
+  "body_cpu_seconds": 0.271738745,
+  "body_wall_seconds": 0.2741226350044599,
+  "calibration": {
+    "affine_logit_compilation_obstruction_applies": true,
+    "all_affine_probability_intercepts_strictly_positive": true,
+    "minimum_affine_probability_intercept": 0.014353127778658879,
+    "model_weight": 0.0397510467570488,
+    "nonconstant": true,
+    "obstruction_scope": "No single finite affine map on all possible class logits can realize this nonconstant probability-affine map globally. This does not exclude arbitrary nonlinear circuit edits or fitting finite examples."
+  },
+  "cost_scope": "Includes private derived row write; excludes imports and final RESULT write",
+  "exact_GD_or_AdamW_quality_comparison": false,
+  "excluded_rows": 18,
+  "independent_future_performance_observations": 0,
+  "interval_scope": "Closed [earliest source input quote event, observed 300s label availability]. Disjoint intervals do not prove stochastic independence or unseen use in other research.",
+  "matched_original_price_inputs_and_labels": 32,
+  "neural_gradients": 0,
+  "new_neural_forwards": 0,
+  "new_optimizers": 0,
+  "not_used_in_current_price_gradient": 480,
+  "not_used_with_overlapping_train_information_intervals": 470,
+  "original_dataset_bytes": 6280109,
+  "original_dataset_sha256": "3d433188692b36ae93cef13192a79397f64e256a6788e0adc401b188e47452e9",
+  "original_input_causal_and_gap_checks": 512,
+  "original_primary_rows": 512,
+  "original_sample_count": 512,
+  "original_tokenization_replayed": false,
+  "production_adoption": false,
+  "prospective_after_all_used_train_labels": 0,
+  "purged_nonoverlapping_historical_replay_rows": 10,
+  "scalar_head_gauge_geometry": {
+    "CURRENT": {
+      "a_norm_squared": 0.0979479191393118,
+      "b_squared": 5.057297550379474e-05,
+      "condition_exact": {
+        "denominator": "15284743965318905856",
+        "numerator": "29618226850225306542277"
+      },
+      "first_order_plain_SGD_metric_condition": 1937.7640160299109,
+      "scope": "Euclidean factor-SGD pullback metric b^2 I + a a^T only. Actual original optimizer is AdamW; its effective conditioning and convergence are not established by this diagnostic."
+    },
+    "PARENT": {
+      "a_norm_squared": 0.0863610740345931,
+      "b_squared": 9.741537313628798e-07,
+      "condition_exact": {
+        "denominator": "4710718392474075136",
+        "numerator": "417621239558673016878801"
+      },
+      "first_order_plain_SGD_metric_condition": 88653.40798674613,
+      "scope": "Euclidean factor-SGD pullback metric b^2 I + a a^T only. Actual original optimizer is AdamW; its effective conditioning and convergence are not established by this diagnostic."
+    }
+  },
+  "schema": "hepta.actual-laya-data-and-parameterization-audit.v1",
+  "source_events_after_parent_training_cutoff": 512,
+  "source_history_max_quotes": 24,
+  "source_history_min_quotes": 6,
+  "source_parser": "byte-identical original historical job dataset.py / integrity.py / resident_row_accounting.py",
+  "source_prefix_files_replayed": false,
+  "status": "COMPLETE",
+  "used_price_training_rows": 32,
+  "weight_writes": 0
+}
