@@ -1,0 +1,850 @@
+{
+  "compile_seconds": 0.35383687099965755,
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "machine": "x86_64",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "upstream_blob": "70a84c0e350cd4e04d3bf9bacb4dfc6879f12113",
+  "construction": [
+    {
+      "seconds": 0.009136738000961486,
+      "min_entry": 0.0,
+      "max_mass_error": 3.3306690738754696e-16,
+      "bytes": 28392,
+      "knots": 21,
+      "atoms": 12,
+      "spacing": 0.05,
+      "curvature_l1_bound": 52.24479118640877,
+      "one_step_l1_bound": 0.016326497245752743,
+      "one_step_drift_derivative_l1_bound": 2.9387695042354935
+    },
+    {
+      "seconds": 0.010923828998784302,
+      "min_entry": 0.0,
+      "max_mass_error": 4.440892098500626e-16,
+      "bytes": 93288,
+      "knots": 69,
+      "atoms": 12,
+      "spacing": 0.0125,
+      "curvature_l1_bound": 46.947882750191134,
+      "one_step_l1_bound": 0.0009169508349646706,
+      "one_step_drift_derivative_l1_bound": 0.6602046011745628
+    },
+    {
+      "seconds": 0.0032845679997990374,
+      "min_entry": 0.0,
+      "max_mass_error": 4.551914400963142e-15,
+      "bytes": 403368,
+      "knots": 21,
+      "atoms": 48,
+      "spacing": 0.05,
+      "curvature_l1_bound": 25.106551336682333,
+      "one_step_l1_bound": 0.00784579729271323,
+      "one_step_drift_derivative_l1_bound": 1.4122435126883814
+    },
+    {
+      "seconds": 0.012812092001695419,
+      "min_entry": 0.0,
+      "max_mass_error": 5.773159728050814e-15,
+      "bytes": 1325352,
+      "knots": 69,
+      "atoms": 48,
+      "spacing": 0.0125,
+      "curvature_l1_bound": 24.242022917098755,
+      "one_step_l1_bound": 0.0004734770100995851,
+      "one_step_drift_derivative_l1_bound": 0.34090344727170124
+    },
+    {
+      "seconds": 0.01974682099898928,
+      "min_entry": 0.0,
+      "max_mass_error": 1.6986412276764895e-14,
+      "bytes": 1580712,
+      "knots": 21,
+      "atoms": 96,
+      "spacing": 0.05,
+      "curvature_l1_bound": 22.17728740705053,
+      "one_step_l1_bound": 0.0069304023147032925,
+      "one_step_drift_derivative_l1_bound": 1.2474724166465925
+    },
+    {
+      "seconds": 0.05834087300172541,
+      "min_entry": 0.0,
+      "max_mass_error": 2.3314683517128287e-14,
+      "bytes": 5193768,
+      "knots": 69,
+      "atoms": 96,
+      "spacing": 0.0125,
+      "curvature_l1_bound": 21.735480611820353,
+      "one_step_l1_bound": 0.0004245211056996163,
+      "one_step_drift_derivative_l1_bound": 0.3056551961037237
+    }
+  ],
+  "rows": [
+    {
+      "method": "banded",
+      "atoms": 12,
+      "steps": 32,
+      "seconds": [
+        0.00011590400026761927,
+        0.00010556900087976828,
+        0.00011411999730626121
+      ],
+      "warm_median": 0.00011411999730626121,
+      "loss": 0.05877785931104837,
+      "theta_gradient": [
+        -0.06772120425171921,
+        -0.09412041788101415,
+        -0.112846470366279
+      ],
+      "max_state_l1_error": 0.0,
+      "max_firing_abs_error": 0.0,
+      "max_drift_gradient_error": 0.0,
+      "theta_gradient_max_error": 0.0,
+      "initial_adjoint_max_error": 0.0,
+      "absolute_loss_error": 0.0,
+      "max_mass_error": 1.1102230246251565e-15,
+      "min_state": 0.0,
+      "warm_speedup": 1.0,
+      "mixed_four_point_error": 2.051573320949185e-12
+    },
+    {
+      "method": "coarse",
+      "atoms": 12,
+      "steps": 32,
+      "seconds": [
+        4.540100053418428e-05,
+        4.221299968776293e-05,
+        4.5191001845523715e-05
+      ],
+      "warm_median": 4.5191001845523715e-05,
+      "loss": 0.05878497912809753,
+      "theta_gradient": [
+        -0.06769372241892128,
+        -0.09407786535131858,
+        -0.11279450574702074
+      ],
+      "max_state_l1_error": 0.0009858404022264943,
+      "max_firing_abs_error": 0.00010779508450474429,
+      "max_drift_gradient_error": 8.296093656311523e-06,
+      "theta_gradient_max_error": 5.196461925825735e-05,
+      "initial_adjoint_max_error": 3.309745750536275e-05,
+      "absolute_loss_error": 7.119817049157373e-06,
+      "max_mass_error": 4.440892098500626e-16,
+      "min_state": 0.0,
+      "warm_speedup": 2.525281419879942,
+      "full_table_and_one_sequence_seconds": 0.00918192900280701,
+      "sequence_value_bound": 0.5224479118640878,
+      "repeated_sequences_to_amortize": 133,
+      "mixed_four_point_error": 7.067029253460255e-13
+    },
+    {
+      "method": "fine",
+      "atoms": 12,
+      "steps": 32,
+      "seconds": [
+        4.7686000471003354e-05,
+        4.578999869409017e-05,
+        7.529200229328126e-05
+      ],
+      "warm_median": 4.7686000471003354e-05,
+      "loss": 0.05877830294066257,
+      "theta_gradient": [
+        -0.06771949916205185,
+        -0.09411782353638849,
+        -0.11284331823948705
+      ],
+      "max_state_l1_error": 6.167283807729233e-05,
+      "max_firing_abs_error": 6.745727750057107e-06,
+      "max_drift_gradient_error": 5.548927881453281e-07,
+      "theta_gradient_max_error": 3.1521267919443208e-06,
+      "initial_adjoint_max_error": 2.0685574754833458e-06,
+      "absolute_loss_error": 4.4362961420379987e-07,
+      "max_mass_error": 4.440892098500626e-16,
+      "min_state": 0.0,
+      "warm_speedup": 2.3931551436286775,
+      "full_table_and_one_sequence_seconds": 0.010971514999255305,
+      "sequence_value_bound": 0.02934242671886946,
+      "repeated_sequences_to_amortize": 165,
+      "mixed_four_point_error": 7.906548679659231e-13
+    },
+    {
+      "method": "banded",
+      "atoms": 12,
+      "steps": 256,
+      "seconds": [
+        0.0007320000004256144,
+        0.0007866000014473684,
+        0.0006849710007372778
+      ],
+      "warm_median": 0.0007320000004256144,
+      "loss": 0.07062223165775541,
+      "theta_gradient": [
+        0.0004622127733712488,
+        -0.02566770116900582,
+        -0.060951637802162964
+      ],
+      "max_state_l1_error": 0.0,
+      "max_firing_abs_error": 0.0,
+      "max_drift_gradient_error": 0.0,
+      "theta_gradient_max_error": 0.0,
+      "initial_adjoint_max_error": 0.0,
+      "absolute_loss_error": 0.0,
+      "max_mass_error": 5.995204332975845e-15,
+      "min_state": 0.0,
+      "warm_speedup": 1.0
+    },
+    {
+      "method": "coarse",
+      "atoms": 12,
+      "steps": 256,
+      "seconds": [
+        0.00012822099961340427,
+        0.00020736700025736354,
+        0.00011626999912550673
+      ],
+      "warm_median": 0.00012822099961340427,
+      "loss": 0.07064878546604404,
+      "theta_gradient": [
+        0.00046228150172651595,
+        -0.025652322093138943,
+        -0.060924184811027654
+      ],
+      "max_state_l1_error": 0.0010877836881033071,
+      "max_firing_abs_error": 0.00010779508450474429,
+      "max_drift_gradient_error": 1.633260402641827e-05,
+      "theta_gradient_max_error": 2.7452991135309968e-05,
+      "initial_adjoint_max_error": 2.694474772517441e-05,
+      "absolute_loss_error": 2.6553808288629077e-05,
+      "max_mass_error": 2.886579864025407e-15,
+      "min_state": 0.0,
+      "warm_speedup": 5.708893259549123,
+      "full_table_and_one_sequence_seconds": 0.00926495900057489,
+      "sequence_value_bound": 4.179583294912702,
+      "repeated_sequences_to_amortize": 16
+    },
+    {
+      "method": "fine",
+      "atoms": 12,
+      "steps": 256,
+      "seconds": [
+        0.00011659200026770122,
+        0.00011828499918919988,
+        0.00012339199747657403
+      ],
+      "warm_median": 0.00011828499918919988,
+      "loss": 0.07062389415848881,
+      "theta_gradient": [
+        0.00046225248210470253,
+        -0.025666762249485404,
+        -0.06094997865968533
+      ],
+      "max_state_l1_error": 6.800487732641115e-05,
+      "max_firing_abs_error": 6.745727750057107e-06,
+      "max_drift_gradient_error": 9.155640061341008e-07,
+      "theta_gradient_max_error": 1.659142477634934e-06,
+      "initial_adjoint_max_error": 1.687024808544324e-06,
+      "absolute_loss_error": 1.6625007333986863e-06,
+      "max_mass_error": 1.7763568394002505e-15,
+      "min_state": 0.0,
+      "warm_speedup": 6.188443212945047,
+      "full_table_and_one_sequence_seconds": 0.011042113997973502,
+      "sequence_value_bound": 0.23473941375095567,
+      "repeated_sequences_to_amortize": 18
+    },
+    {
+      "method": "banded",
+      "atoms": 12,
+      "steps": 1024,
+      "seconds": [
+        0.002528568002162501,
+        0.002486207002220908,
+        0.00259744100185344
+      ],
+      "warm_median": 0.002528568002162501,
+      "loss": 0.0647419898756879,
+      "theta_gradient": [
+        0.003067261276300356,
+        -0.017706163968107518,
+        -0.04291892147487134
+      ],
+      "max_state_l1_error": 0.0,
+      "max_firing_abs_error": 0.0,
+      "max_drift_gradient_error": 0.0,
+      "theta_gradient_max_error": 0.0,
+      "initial_adjoint_max_error": 0.0,
+      "absolute_loss_error": 0.0,
+      "max_mass_error": 7.993605777301127e-15,
+      "min_state": 0.0,
+      "warm_speedup": 1.0
+    },
+    {
+      "method": "coarse",
+      "atoms": 12,
+      "steps": 1024,
+      "seconds": [
+        0.00038548800148419105,
+        0.0004682279977714643,
+        0.0003635559987742454
+      ],
+      "warm_median": 0.00038548800148419105,
+      "loss": 0.06476445151521154,
+      "theta_gradient": [
+        0.003070734092634486,
+        -0.01769049983407951,
+        -0.042908467574571035
+      ],
+      "max_state_l1_error": 0.0012413052877924427,
+      "max_firing_abs_error": 0.00010779508450474429,
+      "max_drift_gradient_error": 1.2414012519191935e-05,
+      "theta_gradient_max_error": 1.566413402800948e-05,
+      "initial_adjoint_max_error": 2.2559377202469033e-05,
+      "absolute_loss_error": 2.2461639523643773e-05,
+      "max_mass_error": 1.199040866595169e-14,
+      "min_state": 0.0,
+      "warm_speedup": 6.559394825330766,
+      "full_table_and_one_sequence_seconds": 0.009522226002445677,
+      "sequence_value_bound": 16.71833317965081,
+      "repeated_sequences_to_amortize": 5
+    },
+    {
+      "method": "fine",
+      "atoms": 12,
+      "steps": 1024,
+      "seconds": [
+        0.0004664899970521219,
+        0.00039215400101966225,
+        0.0003703279980982188
+      ],
+      "warm_median": 0.00039215400101966225,
+      "loss": 0.0647433947902864,
+      "theta_gradient": [
+        0.0030674871708938206,
+        -0.017705191354299394,
+        -0.042918277189175125
+      ],
+      "max_state_l1_error": 7.772599227440623e-05,
+      "max_firing_abs_error": 6.745727750057107e-06,
+      "max_drift_gradient_error": 7.981842694050612e-07,
+      "theta_gradient_max_error": 9.726138081242452e-07,
+      "initial_adjoint_max_error": 1.4110457938754095e-06,
+      "absolute_loss_error": 1.4049145985045586e-06,
+      "max_mass_error": 6.661338147750939e-15,
+      "min_state": 0.0,
+      "warm_speedup": 6.447895458385801,
+      "full_table_and_one_sequence_seconds": 0.011315982999803964,
+      "sequence_value_bound": 0.9389576550038227,
+      "repeated_sequences_to_amortize": 6
+    },
+    {
+      "method": "banded",
+      "atoms": 48,
+      "steps": 32,
+      "seconds": [
+        0.00044641600106842816,
+        0.0004252149992680643,
+        0.00042994799878215417
+      ],
+      "warm_median": 0.00042994799878215417,
+      "loss": 0.05263403649091115,
+      "theta_gradient": [
+        -0.0651806914623714,
+        -0.08879026714304634,
+        -0.10656669868370543
+      ],
+      "max_state_l1_error": 0.0,
+      "max_firing_abs_error": 0.0,
+      "max_drift_gradient_error": 0.0,
+      "theta_gradient_max_error": 0.0,
+      "initial_adjoint_max_error": 0.0,
+      "absolute_loss_error": 0.0,
+      "max_mass_error": 5.10702591327572e-15,
+      "min_state": 0.0,
+      "warm_speedup": 1.0
+    },
+    {
+      "method": "coarse",
+      "atoms": 48,
+      "steps": 32,
+      "seconds": [
+        0.0002332420008315239,
+        0.00021158800154807977,
+        0.00014147100228001364
+      ],
+      "warm_median": 0.00021158800154807977,
+      "loss": 0.05263758409973272,
+      "theta_gradient": [
+        -0.06515850957347354,
+        -0.08875884306452977,
+        -0.10652935720224209
+      ],
+      "max_state_l1_error": 0.0007126436837222725,
+      "max_firing_abs_error": 7.328463719040446e-05,
+      "max_drift_gradient_error": 4.88812977729805e-06,
+      "theta_gradient_max_error": 3.734148146333771e-05,
+      "initial_adjoint_max_error": 2.140254365354038e-05,
+      "absolute_loss_error": 3.547608821576065e-06,
+      "max_mass_error": 3.108624468950438e-14,
+      "min_state": 0.0,
+      "warm_speedup": 2.0320055751576054,
+      "full_table_and_one_sequence_seconds": 0.003496156001347117,
+      "sequence_value_bound": 0.25106551336682337,
+      "repeated_sequences_to_amortize": 16
+    },
+    {
+      "method": "fine",
+      "atoms": 48,
+      "steps": 32,
+      "seconds": [
+        0.0001396690022374969,
+        0.00015445099779753946,
+        0.00025954900047509
+      ],
+      "warm_median": 0.00015445099779753946,
+      "loss": 0.05263425758981866,
+      "theta_gradient": [
+        -0.06517930785034048,
+        -0.08878831937288344,
+        -0.106564388744886
+      ],
+      "max_state_l1_error": 4.4570960738206305e-05,
+      "max_firing_abs_error": 4.574122150831361e-06,
+      "max_drift_gradient_error": 3.118420524236831e-07,
+      "theta_gradient_max_error": 2.309938819430868e-06,
+      "initial_adjoint_max_error": 1.3377959865758238e-06,
+      "absolute_loss_error": 2.210989075157599e-07,
+      "max_mass_error": 3.574918139293004e-14,
+      "min_state": 0.0,
+      "warm_speedup": 2.7837178452271782,
+      "full_table_and_one_sequence_seconds": 0.012966542999492958,
+      "sequence_value_bound": 0.015151264323186723,
+      "repeated_sequences_to_amortize": 47
+    },
+    {
+      "method": "banded",
+      "atoms": 48,
+      "steps": 256,
+      "seconds": [
+        0.003120738998404704,
+        0.004089270998520078,
+        0.0030691300016769674
+      ],
+      "warm_median": 0.003120738998404704,
+      "loss": 0.06802055312502157,
+      "theta_gradient": [
+        0.0005903365617181636,
+        -0.022145203120997835,
+        -0.05301483534262648
+      ],
+      "max_state_l1_error": 0.0,
+      "max_firing_abs_error": 0.0,
+      "max_drift_gradient_error": 0.0,
+      "theta_gradient_max_error": 0.0,
+      "initial_adjoint_max_error": 0.0,
+      "absolute_loss_error": 0.0,
+      "max_mass_error": 5.10702591327572e-15,
+      "min_state": 0.0,
+      "warm_speedup": 1.0,
+      "mixed_four_point_error": 2.254814455808496e-11
+    },
+    {
+      "method": "coarse",
+      "atoms": 48,
+      "steps": 256,
+      "seconds": [
+        0.0010035129998868797,
+        0.0009628640000300948,
+        0.0010833239975909237
+      ],
+      "warm_median": 0.0010035129998868797,
+      "loss": 0.06803820485992274,
+      "theta_gradient": [
+        0.0005922693583665013,
+        -0.022136015067626153,
+        -0.053000606363308354
+      ],
+      "max_state_l1_error": 0.0008282771868893474,
+      "max_firing_abs_error": 7.328463719040446e-05,
+      "max_drift_gradient_error": 4.544438255800129e-06,
+      "theta_gradient_max_error": 1.4228979318124668e-05,
+      "initial_adjoint_max_error": 1.7796037692890954e-05,
+      "absolute_loss_error": 1.765173490116123e-05,
+      "max_mass_error": 2.1760371282653068e-13,
+      "min_state": 0.0,
+      "warm_speedup": 3.1098142213967206,
+      "full_table_and_one_sequence_seconds": 0.004288080999685917,
+      "sequence_value_bound": 2.008524106934587,
+      "repeated_sequences_to_amortize": 2,
+      "mixed_four_point_error": 4.322199716189079e-12
+    },
+    {
+      "method": "fine",
+      "atoms": 48,
+      "steps": 256,
+      "seconds": [
+        0.0013389730011112988,
+        0.0014318299981823657,
+        0.0009835849996306933
+      ],
+      "warm_median": 0.0013389730011112988,
+      "loss": 0.06802165653078643,
+      "theta_gradient": [
+        0.0005904447137968949,
+        -0.022144623459872934,
+        -0.053013924902703416
+      ],
+      "max_state_l1_error": 5.1782473538618426e-05,
+      "max_firing_abs_error": 4.574122150831361e-06,
+      "max_drift_gradient_error": 2.5787517028827076e-07,
+      "theta_gradient_max_error": 9.104399230630555e-07,
+      "initial_adjoint_max_error": 1.1124434143722217e-06,
+      "absolute_loss_error": 1.1034057648545703e-06,
+      "max_mass_error": 2.291500322826323e-13,
+      "min_state": 0.0,
+      "warm_speedup": 2.330695985516216,
+      "full_table_and_one_sequence_seconds": 0.014151065002806718,
+      "sequence_value_bound": 0.12121011458549379,
+      "repeated_sequences_to_amortize": 8,
+      "mixed_four_point_error": 6.335752235353542e-14
+    },
+    {
+      "method": "banded",
+      "atoms": 48,
+      "steps": 1024,
+      "seconds": [
+        0.011398616999940714,
+        0.012301593000302091,
+        0.012984714001504472
+      ],
+      "warm_median": 0.012301593000302091,
+      "loss": 0.06314256534695574,
+      "theta_gradient": [
+        0.0030288215633584178,
+        -0.015334610216649088,
+        -0.03773746082501513
+      ],
+      "max_state_l1_error": 0.0,
+      "max_firing_abs_error": 0.0,
+      "max_drift_gradient_error": 0.0,
+      "theta_gradient_max_error": 0.0,
+      "initial_adjoint_max_error": 0.0,
+      "absolute_loss_error": 0.0,
+      "max_mass_error": 1.2989609388114332e-14,
+      "min_state": 0.0,
+      "warm_speedup": 1.0
+    },
+    {
+      "method": "coarse",
+      "atoms": 48,
+      "steps": 1024,
+      "seconds": [
+        0.003827168002317194,
+        0.0037442920001922175,
+        0.0038271160010481253
+      ],
+      "warm_median": 0.0038271160010481253,
+      "loss": 0.06315782954168746,
+      "theta_gradient": [
+        0.003031480190568143,
+        -0.015324748538065362,
+        -0.03773175502335452
+      ],
+      "max_state_l1_error": 0.0008765545743031825,
+      "max_firing_abs_error": 7.328463719040446e-05,
+      "max_drift_gradient_error": 4.670448724076581e-06,
+      "theta_gradient_max_error": 9.861678583725567e-06,
+      "initial_adjoint_max_error": 1.5300270683846207e-05,
+      "absolute_loss_error": 1.5264194731717806e-05,
+      "max_mass_error": 8.412159857584811e-13,
+      "min_state": 0.0,
+      "warm_speedup": 3.21432457153979,
+      "full_table_and_one_sequence_seconds": 0.007111684000847163,
+      "sequence_value_bound": 8.034096427738348,
+      "repeated_sequences_to_amortize": 1
+    },
+    {
+      "method": "fine",
+      "atoms": 48,
+      "steps": 1024,
+      "seconds": [
+        0.0046644849971926305,
+        0.0045873010021750815,
+        0.0037397150008473545
+      ],
+      "warm_median": 0.0045873010021750815,
+      "loss": 0.0631435190935509,
+      "theta_gradient": [
+        0.0030290015536773938,
+        -0.015334022198304606,
+        -0.03773714944944939
+      ],
+      "max_state_l1_error": 5.4823962073259336e-05,
+      "max_firing_abs_error": 4.574122150831361e-06,
+      "max_drift_gradient_error": 2.544780384090839e-07,
+      "theta_gradient_max_error": 5.880183444814668e-07,
+      "initial_adjoint_max_error": 9.560060233171352e-07,
+      "absolute_loss_error": 9.537465951586777e-07,
+      "max_mass_error": 9.248157795127554e-13,
+      "min_state": 0.0,
+      "warm_speedup": 2.681662483989879,
+      "full_table_and_one_sequence_seconds": 0.0173993930038705,
+      "sequence_value_bound": 0.48484045834197514,
+      "repeated_sequences_to_amortize": 2
+    },
+    {
+      "method": "banded",
+      "atoms": 96,
+      "steps": 32,
+      "seconds": [
+        0.0015723469987278804,
+        0.0014397560007637367,
+        0.0017761210001481231
+      ],
+      "warm_median": 0.0015723469987278804,
+      "loss": 0.051129456298065805,
+      "theta_gradient": [
+        -0.06425921823099899,
+        -0.08712269032835603,
+        -0.104625921381501
+      ],
+      "max_state_l1_error": 0.0,
+      "max_firing_abs_error": 0.0,
+      "max_drift_gradient_error": 0.0,
+      "theta_gradient_max_error": 0.0,
+      "initial_adjoint_max_error": 0.0,
+      "absolute_loss_error": 0.0,
+      "max_mass_error": 4.6629367034256575e-15,
+      "min_state": 0.0,
+      "warm_speedup": 1.0
+    },
+    {
+      "method": "coarse",
+      "atoms": 96,
+      "steps": 32,
+      "seconds": [
+        0.0013563200009230059,
+        0.00048722399878897704,
+        0.0005593060013779905
+      ],
+      "warm_median": 0.0005593060013779905,
+      "loss": 0.051133032600692574,
+      "theta_gradient": [
+        -0.06423684710148622,
+        -0.08709150521041074,
+        -0.10458895765784831
+      ],
+      "max_state_l1_error": 0.0007131553268634187,
+      "max_firing_abs_error": 7.068945561598816e-05,
+      "max_drift_gradient_error": 4.697323041931434e-06,
+      "theta_gradient_max_error": 3.6963723652680414e-05,
+      "initial_adjoint_max_error": 2.0782377742900766e-05,
+      "absolute_loss_error": 3.5763026267690567e-06,
+      "max_mass_error": 1.0791367799356522e-13,
+      "min_state": 0.0,
+      "warm_speedup": 2.8112464283487206,
+      "full_table_and_one_sequence_seconds": 0.02030612700036727,
+      "sequence_value_bound": 0.22177287407050536,
+      "repeated_sequences_to_amortize": 20
+    },
+    {
+      "method": "fine",
+      "atoms": 96,
+      "steps": 32,
+      "seconds": [
+        0.0005320099990058225,
+        0.00045895199946244247,
+        0.00047748200086061843
+      ],
+      "warm_median": 0.00047748200086061843,
+      "loss": 0.05112967924602891,
+      "theta_gradient": [
+        -0.06425782247096958,
+        -0.08712075527367179,
+        -0.10462363169571191
+      ],
+      "max_state_l1_error": 4.4576735356939256e-05,
+      "max_firing_abs_error": 4.414260602478293e-06,
+      "max_drift_gradient_error": 2.974242542669314e-07,
+      "theta_gradient_max_error": 2.289685789080842e-06,
+      "initial_adjoint_max_error": 1.2990333381054583e-06,
+      "absolute_loss_error": 2.2294796310495801e-07,
+      "max_mass_error": 9.214851104388799e-14,
+      "min_state": 0.0,
+      "warm_speedup": 3.292997423764385,
+      "full_table_and_one_sequence_seconds": 0.05881835500258603,
+      "sequence_value_bound": 0.013584675382387721,
+      "repeated_sequences_to_amortize": 54
+    },
+    {
+      "method": "banded",
+      "atoms": 96,
+      "steps": 256,
+      "seconds": [
+        0.014096180999331409,
+        0.012945888000103878,
+        0.01212693500201567
+      ],
+      "warm_median": 0.012945888000103878,
+      "loss": 0.06760486861867926,
+      "theta_gradient": [
+        0.000711087498767129,
+        -0.021311066762879017,
+        -0.05121666298858697
+      ],
+      "max_state_l1_error": 0.0,
+      "max_firing_abs_error": 0.0,
+      "max_drift_gradient_error": 0.0,
+      "theta_gradient_max_error": 0.0,
+      "initial_adjoint_max_error": 0.0,
+      "absolute_loss_error": 0.0,
+      "max_mass_error": 1.432187701766452e-14,
+      "min_state": 0.0,
+      "warm_speedup": 1.0
+    },
+    {
+      "method": "coarse",
+      "atoms": 96,
+      "steps": 256,
+      "seconds": [
+        0.006308730997261591,
+        0.00448022699856665,
+        0.0033840690011857077
+      ],
+      "warm_median": 0.00448022699856665,
+      "loss": 0.06762190610146311,
+      "theta_gradient": [
+        0.0007131181298267867,
+        -0.0213025205998219,
+        -0.051203827774068275
+      ],
+      "max_state_l1_error": 0.0008165326624210724,
+      "max_firing_abs_error": 7.068945561598816e-05,
+      "max_drift_gradient_error": 3.866695328562028e-06,
+      "theta_gradient_max_error": 1.283521451869718e-05,
+      "initial_adjoint_max_error": 1.71527805700733e-05,
+      "absolute_loss_error": 1.7037482783852087e-05,
+      "max_mass_error": 7.616129948928574e-13,
+      "min_state": 0.0,
+      "warm_speedup": 2.8895607307945848,
+      "full_table_and_one_sequence_seconds": 0.02422704799755593,
+      "sequence_value_bound": 1.7741829925640429,
+      "repeated_sequences_to_amortize": 3
+    },
+    {
+      "method": "fine",
+      "atoms": 96,
+      "steps": 256,
+      "seconds": [
+        0.004316956998081878,
+        0.0035469380018184893,
+        0.003738513998541748
+      ],
+      "warm_median": 0.003738513998541748,
+      "loss": 0.06760593360239216,
+      "theta_gradient": [
+        0.0007112019238501838,
+        -0.02131052717062835,
+        -0.05121584015085346
+      ],
+      "max_state_l1_error": 5.1048805510460596e-05,
+      "max_firing_abs_error": 4.414260602478293e-06,
+      "max_drift_gradient_error": 2.2070312490725039e-07,
+      "theta_gradient_max_error": 8.228377335120496e-07,
+      "initial_adjoint_max_error": 1.0722042300403967e-06,
+      "absolute_loss_error": 1.0649837128978712e-06,
+      "max_mass_error": 9.028333636251773e-13,
+      "min_state": 0.0,
+      "warm_speedup": 3.4628432594216783,
+      "full_table_and_one_sequence_seconds": 0.06207938700026716,
+      "sequence_value_bound": 0.10867740305910177,
+      "repeated_sequences_to_amortize": 7
+    },
+    {
+      "method": "banded",
+      "atoms": 96,
+      "steps": 1024,
+      "seconds": [
+        0.04545698599758907,
+        0.04323239700170234,
+        0.04418796000027214
+      ],
+      "warm_median": 0.04418796000027214,
+      "loss": 0.06294772246161408,
+      "theta_gradient": [
+        0.003064731274154731,
+        -0.014779829568861882,
+        -0.036559251798499684
+      ],
+      "max_state_l1_error": 0.0,
+      "max_firing_abs_error": 0.0,
+      "max_drift_gradient_error": 0.0,
+      "theta_gradient_max_error": 0.0,
+      "initial_adjoint_max_error": 0.0,
+      "absolute_loss_error": 0.0,
+      "max_mass_error": 4.340972026284362e-14,
+      "min_state": 0.0,
+      "warm_speedup": 1.0,
+      "mixed_four_point_error": 4.61645743334016e-11
+    },
+    {
+      "method": "coarse",
+      "atoms": 96,
+      "steps": 1024,
+      "seconds": [
+        0.013572584000939969,
+        0.013590222002676455,
+        0.013102207001793431
+      ],
+      "warm_median": 0.013572584000939969,
+      "loss": 0.0629624852161252,
+      "theta_gradient": [
+        0.0030673322364776134,
+        -0.014770509835230783,
+        -0.036554164155248314
+      ],
+      "max_state_l1_error": 0.0008622949716833906,
+      "max_firing_abs_error": 7.068945561598816e-05,
+      "max_drift_gradient_error": 3.97407265082016e-06,
+      "theta_gradient_max_error": 9.319733631099267e-06,
+      "initial_adjoint_max_error": 1.4791579144093903e-05,
+      "absolute_loss_error": 1.4762754511121745e-05,
+      "max_mass_error": 3.150146810071419e-12,
+      "min_state": 0.0,
+      "warm_speedup": 3.2556777690388143,
+      "full_table_and_one_sequence_seconds": 0.03331940499992925,
+      "sequence_value_bound": 7.0967319702561715,
+      "repeated_sequences_to_amortize": 1,
+      "mixed_four_point_error": 3.2239066017486495e-12
+    },
+    {
+      "method": "fine",
+      "atoms": 96,
+      "steps": 1024,
+      "seconds": [
+        0.015992366999853402,
+        0.013930799999798182,
+        0.015104196001630044
+      ],
+      "warm_median": 0.015104196001630044,
+      "loss": 0.06294864486964588,
+      "theta_gradient": [
+        0.003064906281704312,
+        -0.014779272962308207,
+        -0.03655897519441968
+      ],
+      "max_state_l1_error": 5.39274933784542e-05,
+      "max_firing_abs_error": 4.414260602478293e-06,
+      "max_drift_gradient_error": 2.3156492320181021e-07,
+      "theta_gradient_max_error": 5.566065536758563e-07,
+      "initial_adjoint_max_error": 9.242131729647607e-07,
+      "absolute_loss_error": 9.224080318032124e-07,
+      "max_mass_error": 4.195754854663392e-12,
+      "min_state": 0.0,
+      "warm_speedup": 2.925542014649663,
+      "full_table_and_one_sequence_seconds": 0.07344506900335546,
+      "sequence_value_bound": 0.4347096122364071,
+      "repeated_sequences_to_amortize": 3,
+      "mixed_four_point_error": 1.6657909860523512e-13
+    }
+  ]
+}
