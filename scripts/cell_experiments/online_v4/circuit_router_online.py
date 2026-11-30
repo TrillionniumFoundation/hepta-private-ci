@@ -69,9 +69,59 @@ def _numerically_consistent(gram, rhs, inverse, weights, ridge):
         np.linalg.norm(rhs, ord=np.inf),
     )
     return bool(
-        precision_error <= 5e-8
+        np.isfinite((precision_error, residual, scale)).all()
+        and precision_error <= 5e-8
         and residual <= 5e-10 * scale
         and np.allclose(inverse, inverse.T, rtol=1e-12, atol=1e-12)
+    )
+
+
+def _validate_moments(gram, rhs, yty, row_count):
+    """Check representable sample geometry, without authenticating historical rows."""
+    augmented = np.block([[gram, rhs], [rhs.T, yty]])
+    diagonal = np.diag(augmented)
+    require(np.all(diagonal >= 0), "negative prior moment energy")
+    require(
+        np.all((diagonal == 0) | (diagonal >= np.finfo(np.float64).tiny)),
+        "subnormal moment energy has insufficient relative precision",
+    )
+    # A coordinate with exactly zero squared energy has no nonzero samples.
+    zero = diagonal == 0
+    require(
+        np.all(augmented[zero, :] == 0) and np.all(augmented[:, zero] == 0),
+        "zero prior moment energy has nonzero cross moments",
+    )
+    active = ~zero
+    scales = np.sqrt(diagonal[active])
+    large = np.maximum(scales[:, None], scales[None, :])
+    small = np.minimum(scales[:, None], scales[None, :])
+    # Divide by the larger factor first: representable, valid cross moments
+    # cannot overflow merely because two coordinates use different units.
+    with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
+        correlation = (augmented[np.ix_(active, active)] / large) / small
+    tolerance = 64 * np.finfo(np.float64).eps * max(row_count, len(augmented))
+    require(
+        np.isfinite(correlation).all()
+        and np.all(np.abs(correlation) <= 1 + tolerance)
+        and np.allclose(correlation, correlation.T, rtol=0, atol=tolerance),
+        "invalid prior normalized cross moments",
+    )
+    require(gram[-1, -1] == row_count, "prior unit bias differs from row count")
+    with np.errstate(over="ignore", invalid="ignore"):
+        energy = float(np.trace(gram[:-1, :-1]))
+    require(np.isfinite(energy), "prior feature energy is not representable")
+    normalized_rows = round(energy)
+    require(
+        0 <= normalized_rows <= row_count
+        and abs(energy - normalized_rows) <= tolerance * max(1, row_count),
+        "prior features do not have per-row unit or zero energy",
+    )
+    eigenvalues = np.linalg.eigvalsh((correlation + correlation.T) * 0.5)
+    threshold = tolerance * max(1.0, float(np.linalg.norm(correlation, ord=np.inf)))
+    require(
+        eigenvalues[0] >= -threshold
+        and np.count_nonzero(eigenvalues > threshold) <= row_count,
+        "prior sufficient statistics are not feasible for the declared rows",
     )
 
 
@@ -152,20 +202,27 @@ def _restore(previous_state, expected_digest, binding, width, outputs):
         ("inverse", (width, width)),
         ("weights", (outputs, width)),
     ):
-        value = np.asarray(state.get(key), dtype=np.float64)
+        raw = state.get(key)
+        require(
+            isinstance(raw, list)
+            and len(raw) == shape[0]
+            and all(
+                isinstance(row, list)
+                and len(row) == shape[1]
+                and all(type(item) in (int, float) for item in row)
+                for row in raw
+            ),
+            "invalid prior numeric matrix " + key,
+        )
+        try:
+            value = np.asarray(raw, dtype=np.float64)
+        except (OverflowError, TypeError, ValueError) as error:
+            raise ValueError("invalid prior " + key) from error
         require(
             value.shape == shape and np.isfinite(value).all(), "invalid prior " + key
         )
         matrices[key] = value
-    augmented = np.block(
-        [[matrices["gram"], matrices["rhs"]], [matrices["rhs"].T, matrices["yty"]]]
-    )
-    scale = max(1.0, float(np.linalg.norm(augmented, ord=np.inf)))
-    require(
-        np.allclose(augmented, augmented.T, rtol=1e-12, atol=1e-12)
-        and np.linalg.eigvalsh(augmented)[0] >= -1e-10 * scale,
-        "invalid prior sufficient statistics",
-    )
+    _validate_moments(matrices["gram"], matrices["rhs"], matrices["yty"], len(rows))
     require(
         _numerically_consistent(
             matrices["gram"],
@@ -308,6 +365,9 @@ def fit_incremental_router(
         _numerically_consistent(gram, rhs, inverse, weights, plan.ridge),
         "updated RLS state cannot solve the declared objective",
     )
+    # A successful update must satisfy the same geometry gate as its next
+    # restore. Search attempts survive a failure; no usable state is published.
+    _validate_moments(gram, rhs, yty, len(all_rows))
     solve_wall, solve_cpu = time.perf_counter() - tick, time.process_time() - cpu
     history = state["batches"] + [
         {
