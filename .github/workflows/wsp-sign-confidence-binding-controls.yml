@@ -1,0 +1,51 @@
+name: WSP sign-confidence binding controls
+on:
+  push:
+    branches: [research/wsp-sign-confidence-owned-binding-20261130-4cbd]
+    paths:
+      - qualification/wsp_renewal_sign_conf_actual_20261130/bank_bundle.py
+      - qualification/wsp_renewal_sign_conf_actual_20261130/test_bank_bundle.py
+      - qualification/wsp_renewal_sign_conf_actual_20261130/run_sign_conf.py
+      - .github/workflows/wsp-sign-confidence-binding-controls.yml
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --no-cache-dir --retries 0 numpy==2.3.5
+      - name: Authenticate original source and run three binding controls
+        working-directory: qualification/wsp_renewal_sign_conf_actual_20261130
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B - <<'PY'
+          import hashlib,json,urllib.request
+          from pathlib import Path
+          p=json.loads(Path('CONTROL_PROTOCOL.json').read_bytes())
+          for name,expected in p['local_sources'].items():
+              assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==expected
+          for name,row in p['dependencies'].items():
+              url='https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/'+row['commit']+'/'+row['path']
+              with urllib.request.urlopen(url,timeout=30) as response:raw=response.read(row['bytes']+1)
+              assert len(raw)==row['bytes'] and hashlib.sha256(raw).hexdigest()==row['sha256']
+              target=Path('reference')/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
+          PY
+          python -B -m unittest -v test_bank_bundle.py 2>&1 | tee CONTROL.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sign-confidence-binding-controls
+          path: qualification/wsp_renewal_sign_conf_actual_20261130/CONTROL.log
+          retention-days: 30
+
