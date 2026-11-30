@@ -57,3 +57,5 @@
     python indexed_replay.py /tmp/hx_pricing_reference.py
 
 本实验使用合成扩散，NumPy、SciPy 和 CPU。它给出可定价的移动边界、数据通信的不可识别性及条件核。真实跨模态质量、生理机制和基础模型训练时间需要各自的实验。
+
+[独立 ROG 复算的完整数值](indexed_results.json) · [多窗 PyTorch 反传、延迟复位与漏质量](TORCH.zh.md) · [单比特壁通信与内部状态下界](FINITE_WIRE.zh.md)
