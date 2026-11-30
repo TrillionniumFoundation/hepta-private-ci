@@ -136,7 +136,10 @@ fn main() -> Result<()> {
     } else {
         fit_cell_head_ridge_retained(
             &parent,
-            &CellHeadRetentionPlanV1 { ridge: plan, anchor_weight: input.anchor_weight },
+            &CellHeadRetentionPlanV1 {
+                ridge: plan,
+                anchor_weight: input.anchor_weight,
+            },
             &training,
             &anchors,
         )?
@@ -163,7 +166,10 @@ fn main() -> Result<()> {
         "total_before_result_write_nanos":started.elapsed().as_nanos(),
         "scope":"public fixed encoder; no final split loaded, no production adoption or user identity"
     });
-    fs::write(output.join("RESULT.json"), serde_json::to_vec_pretty(&record)?)?;
+    fs::write(
+        output.join("RESULT.json"),
+        serde_json::to_vec_pretty(&record)?,
+    )?;
     println!("{}", serde_json::to_string(&record)?);
     Ok(())
 }

@@ -32,8 +32,7 @@ fn main() -> Result<()> {
     }
     let numerator: i64 = args[3].parse()?;
     let offset: i64 = args[4].parse()?;
-    if ![2, 3, 4, 6].contains(&numerator)
-        || ![0, 1_677_722, 3_355_443, 5_033_165].contains(&offset)
+    if ![2, 3, 4, 6].contains(&numerator) || ![0, 1_677_722, 3_355_443, 5_033_165].contains(&offset)
     {
         return Err("calibration outside fixed research grid".into());
     }
@@ -71,12 +70,25 @@ fn main() -> Result<()> {
     let l1_delta: u128 = delta.iter().map(|value| u128::from(*value)).sum();
     let generation = parent.generation().next()?;
     let digest = canonical_cell_head_digest_v1(
-        parent.cell_id(), generation, parent.encoder_digest(), WIDTH,
-        /*action_width*/ 10, &weights, &bias, parent.abstain_threshold_q24(),
+        parent.cell_id(),
+        generation,
+        parent.encoder_digest(),
+        WIDTH,
+        /*action_width*/ 10,
+        &weights,
+        &bias,
+        parent.abstain_threshold_q24(),
     );
     let artifact = CellHeadArtifactV1::from_head(CellHeadV1::new(
-        parent.cell_id().clone(), generation, parent.encoder_digest(), digest, WIDTH,
-        /*action_width*/ 10, weights, bias, parent.abstain_threshold_q24(),
+        parent.cell_id().clone(),
+        generation,
+        parent.encoder_digest(),
+        digest,
+        WIDTH,
+        /*action_width*/ 10,
+        weights,
+        bias,
+        parent.abstain_threshold_q24(),
     )?);
     let output = Path::new(&args[5]);
     fs::create_dir(output)?;
@@ -108,7 +120,10 @@ fn main() -> Result<()> {
         "cold_readback_equal":true, "elapsed_before_result_write_nanos":started.elapsed().as_nanos(),
         "scope":"editor loads no labels; source child fitting and program search costs are additional"
     });
-    fs::write(output.join("RESULT.json"), serde_json::to_vec_pretty(&result)?)?;
+    fs::write(
+        output.join("RESULT.json"),
+        serde_json::to_vec_pretty(&result)?,
+    )?;
     println!("{}", serde_json::to_string(&result)?);
     Ok(())
 }
