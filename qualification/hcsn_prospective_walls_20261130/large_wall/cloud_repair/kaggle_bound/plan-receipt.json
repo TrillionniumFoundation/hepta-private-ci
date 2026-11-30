@@ -1,0 +1,111 @@
+{
+  "stage": "PLANNED",
+  "request": "hcsn-037661-kaggle-long-wall-3seed-v1",
+  "provider_key": "hc-0f63b86519bdf776fb0398d67ec6cfff8aea1368",
+  "plan_source_sha": "8638b1bc9e8d0225f818c1ea7bfbed1e7f40898a1c7ff6eca8cbc9ca39053660",
+  "execution_source_sha": "d2f9278aaabf9f188b7ffd5f76803476f8bf37c2e489a14dc1b844f45c24ade0",
+  "router_intent_digest": "037346f937dd701f860f41046042b9beabc6dfc8fc12a80917c9a0e0c1de4726",
+  "canonical_training_source": "ec58b26db07477ca6269000aad82068e77f0bf4c32b75edcd81053605af776cb",
+  "selected_account": "qiqian",
+  "long_seconds": 43200,
+  "artifacts": [
+    "progress.jsonl",
+    "result.json",
+    "resume.zip",
+    "weights.zip"
+  ],
+  "anticipated_inner_training_seconds": 42500,
+  "capacity": {
+    "at": "2026-11-30T07:44:45.265642+00:00",
+    "capacity": [
+      {
+        "account": "qiqian",
+        "ready": true,
+        "blockers": [],
+        "resource": {
+          "accelerator": "T4",
+          "eligible": true,
+          "remaining_seconds": 107759.23
+        },
+        "submission_route": "SaveKernel.targetless-new-title.v1"
+      },
+      {
+        "account": "sunfo",
+        "ready": true,
+        "blockers": [],
+        "resource": {
+          "accelerator": "T4",
+          "eligible": true,
+          "remaining_seconds": 108000
+        },
+        "submission_route": "SaveKernel.targetless-new-title.v1"
+      },
+      {
+        "account": "tomas",
+        "ready": true,
+        "blockers": [],
+        "resource": {
+          "accelerator": "T4",
+          "eligible": true,
+          "remaining_seconds": 108000
+        },
+        "submission_route": "SaveKernel.targetless-new-title.v1"
+      }
+    ],
+    "existing": {
+      "qiqian": [
+        [
+          "RUNNING",
+          []
+        ],
+        [
+          "RUNNING",
+          []
+        ]
+      ],
+      "tomas": [
+        [
+          "RECONCILIATION_REQUIRED",
+          [
+            "submit"
+          ]
+        ],
+        [
+          "PLANNED",
+          []
+        ]
+      ],
+      "sunfo": [
+        [
+          "RECONCILIATION_REQUIRED",
+          [
+            "submit"
+          ]
+        ]
+      ]
+    },
+    "tomas_excluded_by_previous_historical_unknown": true
+  },
+  "final_same_account_active_before_plan": 0,
+  "retained_terminal_count": 1,
+  "original_precise_checks": [
+    {
+      "provider_key": "hc-05d05f32a3196dcceba5b5ef81cc367d26abf17c",
+      "prior": "RUNNING",
+      "provider_state": "COMPLETE",
+      "identity_verified": true,
+      "remote_effect_unknown": false,
+      "official_state": "REMOTE_TERMINAL"
+    }
+  ],
+  "site_check": {
+    "verified_release": "/home/qian-qi/.hepta-kaggle-adoption-releases/v9-live-capacity-6545",
+    "verified_manifest_sha256": "e78c3ebd33ca2068d90da4edf70f2fc6b40154c4e8dfd74eb09f93204c8fe88c",
+    "stock_router": "hepta_compute_adoption.Router",
+    "created_plan": false
+  },
+  "plan_pty": "dpty-97db0b10af47f02cb34683bc209bd1f2068599382e53378ca3d10e60fdbb8339",
+  "sole_execute_operation_key": "hcsn-037661-long-kaggle-single-execute-037346f9",
+  "validation_protocol_commit": "e2d1e265",
+  "hardware_execution_confirmed": false
+}
