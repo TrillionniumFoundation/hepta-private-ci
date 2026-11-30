@@ -2,8 +2,8 @@
   "schema": "hepta-scalenet-fixed-causal-probe-v1",
   "status": "DRAFT_NO_ORIGINAL_CHECKPOINT_EXECUTION",
   "source_files": {
-    "causal_probe.py": "da4079d37e9617b5354abbd7e594741a09f648300507748aee4d56ed7a904474",
-    "test_causal_probe.py": "d42299c22e931f8a3064166325d2ece1381eaa2ec201d037cf56c43d5240fea6"
+    "causal_probe.py": "feac9a3506494d17f4e5ba5d8185c41c6219a1872e35368f69274f01900f4649",
+    "test_causal_probe.py": "6313b7fa623fac322016a89029dbcadc0a2ee856b9754b56135c3fdf90ca7374"
   },
   "original_model_source_loader": {
     "commit": "021160188619a37c7dc1122b1e59bcb76655462c",
@@ -36,7 +36,7 @@
     "Reset only: index4=63/64,index5=1/64; reuse the captured original initial live/rf/last/fire; first2 marks must remain equal."
   ],
   "criterion": "Only observed final-state F32 word changes qualify as a nonempty intervention. Unchanged final state is INCONCLUSIVE, not a positive result. Later mark change is separately reported; no quality/call-put claim.",
-  "preservation": "Capture original full series inputs/outputs, do not rewrite series/transport. All temporary hooks, instance attributes and reset words restore in finally; complete model tensor words must match. Unexpected other mutation is restored and fails the phase.",
+  "preservation": "Capture original full series inputs/outputs, do not rewrite series/transport. All temporary hooks, instance attributes and reset words restore in finally; complete model tensor words must match. Unexpected other mutation is restored and fails the phase. Training-mode mutation is recorded before restoration, every original mode is restored, and any unexpected mutation still rejects the phase.",
   "prefix": "Caller-owned raw-array prefix and synchronous trusted emit preserve completed returns after exceptions. Sink acknowledgment alone is not durable or externally owned proof.",
   "cost": "Count actual original feat and series attempts/completions, row/tick/neuron units, copied tensor words and phase CPU/wall. Partial failed series work remains attempted rather than falsely completed; whole-process/setup/serialization cost belongs to the outer driver.",
   "manufactured_controls": 5,
@@ -46,5 +46,10 @@
   "actual_owned_budget": null,
   "actual_original_checkpoint_calls": 0,
   "actual_training": 0,
-  "production_adoptions": 0
+  "production_adoptions": 0,
+  "pre_execution_revision": {
+    "prior_source_commit": "ee50ac2e8f3faf29a07d470769df2598d24f4a0a",
+    "reason": "Restore each saved training mode after recording whether it changed; add a mode-only failure subcase to the existing mutation control.",
+    "actual_original_checkpoint_calls_before_revision": 0
+  }
 }

@@ -112,17 +112,24 @@ class CausalControls(unittest.TestCase):
         self.assertEqual(self.prefix,[])
 
     def test_unexpected_parameter_mutation_is_restored_and_rejected(self):
-        m,sets=self.model();before=self.snapshot(m)
-        def damage(record,_work):
-            if record["kind"]=="COMPARISON":
-                m.maps[0].weight[0,0]+=1
-                raise RuntimeError("manufactured parameter mutation")
-        with self.assertRaisesRegex(RuntimeError,"preserve the full original model"):
-            self.run_probe(m,sets,damage)
-        self.assertEqual(self.snapshot(m),before)
-        self.assertTrue(self.work["unexpected_model_mutation"])
-        self.assertTrue(self.work["whole_model_words_restored"])
-        self.assertFalse(self.work["complete"])
+        for kind in ("parameter","training_mode"):
+            with self.subTest(kind=kind):
+                m,sets=self.model();before=self.snapshot(m)
+                modes=[(module,module.training) for module in m.modules()]
+                def damage(record,_work):
+                    if record["kind"]=="COMPARISON":
+                        if kind=="parameter":m.maps[0].weight[0,0]+=1
+                        else:m.cells[1].training=True
+                        raise RuntimeError("manufactured mutation")
+                with self.assertRaisesRegex(RuntimeError,"preserve the full original model"):
+                    self.run_probe(m,sets,damage)
+                self.assertEqual(self.snapshot(m),before)
+                self.assertTrue(all(module.training==mode for module,mode in modes))
+                self.assertTrue(self.work["unexpected_model_mutation"])
+                self.assertTrue(self.work["whole_model_words_restored"])
+                self.assertTrue(self.work["training_modes_restored"])
+                self.assertEqual(self.work["training_modes_unchanged"],kind=="parameter")
+                self.assertFalse(self.work["complete"])
 
 
 if __name__=="__main__":unittest.main()

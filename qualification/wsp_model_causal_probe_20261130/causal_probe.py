@@ -182,9 +182,12 @@ def causal_probe(model,sets,*,work,prefix,emit,budget):
             for c,(had,raw,_call,_reset) in zip(cells,saved))
         work["projection_hooks_removed"]=all(not c.inp._forward_hooks and not c.inp._forward_pre_hooks for c in cells)
         work["training_modes_unchanged"]=all(bool(m.training)==old for m,old in modes)
+        for module,mode in modes:module.training=mode
+        work["training_modes_restored"]=all(bool(m.training)==old for m,old in modes)
+        if not work["training_modes_unchanged"]:work["unexpected_model_mutation"]=True
         work["cleanup_errors"]=cleanup_errors
         work["body_cpu_seconds"]=time.process_time()-started_cpu;work["body_wall_seconds"]=time.monotonic()-started_wall
-        if cleanup_errors or not all(work[k] for k in ("whole_model_words_restored","instance_series_restored","projection_hooks_removed","training_modes_unchanged")) or not same:
+        if cleanup_errors or not all(work[k] for k in ("whole_model_words_restored","instance_series_restored","projection_hooks_removed","training_modes_restored")) or not same or not work["training_modes_unchanged"]:
             raise RuntimeError("causal phase did not preserve the full original model")
     if len(reports)!=18:raise ValueError("exactly three fixed interventions per original cell/view")
     budget();work["complete"]=True
