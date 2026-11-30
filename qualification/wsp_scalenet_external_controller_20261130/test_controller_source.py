@@ -52,6 +52,38 @@ def fixture(root):
 
 
 class SourceControls(unittest.TestCase):
+    def test_actual_source_admission_reaches_complete_manifest_gate(self):
+        # These FROZEN/smoke values are a manufactured source-control fixture,
+        # not a real execution plan or evidence of provider authentication.
+        protocol=C.strict_json(C.read(SCIENCE/'PROTOCOL.json',cap=1<<20))
+        runtime=dict(profile_sha256='0'*64,runner_source_sha256=K.RUNNER,
+            adapter_source_sha256=K.ADAPTER,
+            supervisor_source_sha256=protocol['source_files']['gpu_supervisor.py']['sha256'])
+        installed=[dict(path=str(RUNTIME/n),pin=C.pin((RUNTIME/n).read_bytes())) for n in
+            ('hepta_colab.py','remote_runner.py','whole_inputs.py','account_launcher.py')]
+        protocol.update(status='FROZEN',all_source_and_control_readback_complete=True,
+            science_profile={'manufactured_no_GPU_observation':True},
+            external_runtime_qualification=dict(actual_smokes_completed=True,
+                owner_runtime_contract=runtime,owned_supervisor_source_sha256=runtime['supervisor_source_sha256'],
+                whole_input_smoke_sha256='1'*64,gpu_environment_smoke_sha256='2'*64,
+                runtime_source_manifest_sha256=C.pin(C.canonical(installed))['sha256']))
+        raw=C.canonical(protocol)
+        plan=dict(schema='hepta-scalenet-private-controller-plan-v1',status='FROZEN',runtime=runtime,
+            science_root=str(SCIENCE),controller_sources={n:C.pin((ROOT/n).read_bytes()) for n in
+                ('controller.py','controller_io.py','job_code.py','phase_receipts.py')},
+            account=dict(installed_sources=installed),
+            science=dict(protocol_sha256=C.pin(raw)['sha256'],
+                source_closure_sha256=C.pin(C.canonical(protocol['source_files']))['sha256'],
+                science_profile_sha256=C.pin(C.canonical(protocol['science_profile']))['sha256']),
+            job_keys={k:'manufactured-'+k.replace('/','-') for k in K.ORDER})
+        names=('controller_io','parent_admission','gpu_supervisor','owned_io','selection','phase_receipts','job_code')
+        with mock.patch.dict(sys.modules),mock.patch('subprocess.run',side_effect=AssertionError('no provider')):
+            for name in names: sys.modules.pop(name,None)
+            actual,_,helpers,_,_=K.admit_sources(plan,raw)
+            self.assertEqual(actual,protocol)
+            self.assertEqual(set(helpers),{'parent_admission','gpu_supervisor','owned_io','selection'})
+            self.assertEqual(helpers['parent_admission'].__file__,str(SCIENCE/'parent_admission.py'))
+
     def test_current_draft_rejects_before_helper_or_provider(self):
         raw=C.read(SCIENCE/'PROTOCOL.json',cap=1<<20)
         self.assertEqual(json.loads(raw)['status'],'DRAFT')

@@ -80,8 +80,8 @@ def admit_sources(plan, protocol_raw):
     own = {n:checked(base/n,p) for n,p in plan['controller_sources'].items()}
     science_root = Path(plan['science_root'])
     for n in protocol['source_files']:
-        q=Path(n)
-        if q.is_absolute() or '..' in q.parts or str(q)!=n:
+        relative_source=Path(n)
+        if relative_source.is_absolute() or '..' in relative_source.parts or str(relative_source)!=n:
             raise ValueError('bounded original scientific source name')
     scientific = {n:checked(science_root/n,p) for n,p in protocol['source_files'].items()}
     C = load_verified('controller_io', base/'controller_io.py', own['controller_io.py'])
