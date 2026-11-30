@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.fit53.full657.audit-provenance.v1",
+  "status": "EXISTING_CERTIFICATE_RECONCILED_NO_NEW_OPTIMIZATION",
+  "original_necessary_evidence": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "0091b8f0e8f5a95f0ce0872d957fd878275a49ca",
+    "path": "qualification/wsp_renewal_necessary_actual_20261129/evidence/actual_20261129",
+    "summary": {
+      "bytes": 24485,
+      "sha256": "e9a5e539caafab7b04aa5a860d25fdef8f7fa09f0288c7df2a4cd3b5dea63f11"
+    },
+    "provenance": {
+      "bytes": 3891,
+      "sha256": "13ef5a257a6669bfe88e824c4c1869ebe3c83701a7d3ae2409eac00cd6508a97"
+    }
+  },
+  "original_matrix_reconstruction": {
+    "commit": "aee0c882c52b3a0c178504ab94c6a3a3d25234ea",
+    "path": "qualification/wsp_fit53_numerical_reconstruction_20261130/evidence/actual_20261130",
+    "archive": {
+      "bytes": 807830,
+      "sha256": "d20144b16fdec1ced6962fceea78baaa44ec977fc404f20df8960bd1d1774a08"
+    }
+  },
+  "original_primal": {
+    "frozen_commit": "1f2a98b1fbd30f47d92f38d5c1ada8e637a45c38",
+    "path": "qualification/wsp_fit53_cutoff_primal_20261130",
+    "result": {
+      "bytes": 7830,
+      "sha256": "9121958e4823c72e6ba7994a8e9f4ddcb01560f477361283d29a7c5a40182bdd"
+    }
+  },
+  "audit_checker_private_source": {
+    "bytes": 8981,
+    "sha256": "7e5ffec0f99c8f673b0bfd18794d94ea5f43280219772d567c7729fb347add4b",
+    "included_in_private_package": true,
+    "operational_locations_not_published": true
+  },
+  "audit_result": {
+    "bytes": 7974,
+    "sha256": "97256fb851d9786c41ad77ecf39c77779566b5ee0848172bb1c61fc66a4c0784"
+  },
+  "terminal_exit_code": 0,
+  "arithmetic_cost_before_final_write": {
+    "final_write_excluded": true,
+    "imports_excluded": true,
+    "self_cpu_seconds": 0.03545030600000001,
+    "wall_seconds": 0.03546585900767241
+  },
+  "private_package": {
+    "schema": "hepta.full657.audit-package.v1",
+    "bytes": 178462,
+    "sha256": "e36e8e01496199f51ae4bf30728456728215b7e993ca86d024667cba035d25e6",
+    "members": 26,
+    "all_member_crc_size_sha256_checked": true,
+    "source_code_included": true,
+    "original_private_arrays_included": true,
+    "new_scientific_calls": 0,
+    "packaging_self_cpu_before_finalwrite": 0.016873475000000006,
+    "packaging_wall_before_finalwrite": 0.01750412001274526
+  },
+  "private_persistence_completed": true,
+  "new_model_forwards": 0,
+  "new_graph_DPs": 0,
+  "new_minimum_hit_DPs": 0,
+  "new_numerical_solves": 0,
+  "new_candidates": 0,
+  "new_worlds": 0,
+  "scope_limitations": [
+    "The old private per-node necessity result was not restored or rerun in this audit; its authenticated public aggregate and downstream full certificate were reconciled.",
+    "The 1.143692592902710 radius factor in this audit applies only to the fixed recorded outer system; larger-radius source-model qualification is separate.",
+    "No ordered-binary64 evaluator global bound or incumbent optimality gap is claimed."
+  ]
+}
