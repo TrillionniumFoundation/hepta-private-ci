@@ -503,3 +503,6 @@ async fn valid_signatures_cannot_borrow_a_changed_generator_identity() {
         );
     }
 }
+
+#[path = "support/decision_replay_training.rs"]
+mod training;

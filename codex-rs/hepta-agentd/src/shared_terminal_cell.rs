@@ -35,10 +35,15 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 use std::sync::Arc;
 
+use crate::DecisionReplayBindingErrorV1;
+
+#[path = "shared_terminal_bound_training.rs"]
+mod bound_training;
 use crate::shared_terminal_publication::LoadedPublishedTerminalV1;
 use crate::shared_terminal_publication::PreparedTerminalPublicationV1;
 use crate::shared_terminal_publication::PublishedTerminalArtifactV1;
 use crate::shared_terminal_publication::SharedTerminalPublicationErrorV1;
+use bound_training::SharedTerminalSourceRelationV1;
 
 #[derive(Debug, thiserror::Error)]
 pub enum SharedTerminalCellError {
@@ -48,6 +53,8 @@ pub enum SharedTerminalCellError {
     Ledger(#[from] ProductionLedgerError),
     #[error("terminal cell: {0}")]
     Cell(#[from] TerminalCellError),
+    #[error("terminal source relation: {0}")]
+    SourceRelation(#[from] DecisionReplayBindingErrorV1),
     #[error("terminal publication: {0}")]
     Publication(#[from] SharedTerminalPublicationErrorV1),
     #[error("terminal publication acknowledged, but current source revalidation failed: {source}")]
@@ -67,6 +74,7 @@ impl SharedTerminalCellError {
             Self::Source(_)
             | Self::Ledger(_)
             | Self::Cell(_)
+            | Self::SourceRelation(_)
             | Self::Publication(_)
             | Self::Binding(_) => None,
         }
@@ -80,6 +88,7 @@ pub struct SharedTerminalCandidateV1 {
     artifact: TabularOperatorArtifactV1,
     dataset: DatasetSnapshotReceiptV3,
     source: SharedExperienceUseV1,
+    source_relation: SharedTerminalSourceRelationV1,
     payload_digest: Digest32,
     payload_bytes: u64,
 }
@@ -89,14 +98,26 @@ impl SharedTerminalCandidateV1 {
         &self.artifact
     }
 
+    pub(crate) fn revalidate_ledger(
+        &self,
+        ledger: &LedgerWriter,
+        now: u64,
+    ) -> Result<(), SharedTerminalCellError> {
+        ledger.revalidate_dataset_snapshot(&self.dataset, now)?;
+        self.source_relation
+            .revalidate(&self.source, ledger, &self.dataset, now)
+    }
+
     /// Exact Replay policy revision and source support required in the durable
-    /// publication lineage. This hash contains no shared Memory content.
+    /// publication lineage, including any separately signed Decision relation.
+    /// This hash contains no shared Memory content.
     pub fn source_use_digest(&self) -> Digest32 {
         let mut bytes = b"hepta.shared-terminal.source-use.v1\0".to_vec();
         bytes.extend_from_slice(self.source.policy_id().as_str().as_bytes());
         bytes.extend_from_slice(&self.source.policy_revision().to_be_bytes());
         bytes.extend_from_slice(self.source.source_support_digest().as_str().as_bytes());
-        Digest32::of_bytes(&bytes)
+        self.source_relation
+            .bind_replay_use(Digest32::of_bytes(&bytes))
     }
 }
 
@@ -157,6 +178,16 @@ impl AgentdSharedReplayHostV1 {
         })
     }
 
+    pub(crate) async fn read_source(
+        &self,
+        policy_id: &Sha256Digest,
+    ) -> Result<SharedExperienceUseV1, SharedTerminalCellError> {
+        Ok(self
+            .source
+            .read_shared_experience(&self.consumer, policy_id, &self.purpose)
+            .await?)
+    }
+
     pub async fn train(
         &self,
         policy_id: &Sha256Digest,
@@ -165,10 +196,7 @@ impl AgentdSharedReplayHostV1 {
         profile: TerminalCellProfileV1,
         now: u64,
     ) -> Result<SharedTerminalCandidateV1, SharedTerminalCellError> {
-        let source = self
-            .source
-            .read_shared_experience(&self.consumer, policy_id, &self.purpose)
-            .await?;
+        let source = self.read_source(policy_id).await?;
         let support: Digest32 = source
             .source_support_digest()
             .as_str()
@@ -188,15 +216,12 @@ impl AgentdSharedReplayHostV1 {
             return Err(SharedTerminalCellError::Binding("decision source support"));
         }
         let artifact = fit_terminal_cell_from_owner_v1(ledger, frozen, now)?;
-        let bytes = encode_tabular_payload_v1(&artifact)
-            .map_err(|_| SharedTerminalCellError::Binding("artifact encoding"))?;
-        let candidate = SharedTerminalCandidateV1 {
+        let candidate = SharedTerminalCandidateV1::from_artifact(
             artifact,
-            dataset: dataset.clone(),
+            dataset,
             source,
-            payload_digest: Digest32::of_bytes(&bytes),
-            payload_bytes: bytes.len() as u64,
-        };
+            SharedTerminalSourceRelationV1::LegacyDirect,
+        )?;
         self.revalidate(&candidate, ledger, now).await?;
         Ok(candidate)
     }
@@ -377,14 +402,10 @@ impl AgentdSharedReplayHostV1 {
         ledger: &LedgerWriter,
         now: u64,
     ) -> Result<(), SharedTerminalCellError> {
-        let current = self
-            .source
-            .read_shared_experience(&self.consumer, candidate.source.policy_id(), &self.purpose)
-            .await?;
+        let current = self.read_source(candidate.source.policy_id()).await?;
         if current != candidate.source {
             return Err(SharedTerminalCellError::Binding("source use changed"));
         }
-        ledger.revalidate_dataset_snapshot(&candidate.dataset, now)?;
-        Ok(())
+        candidate.revalidate_ledger(ledger, now)
     }
 }
