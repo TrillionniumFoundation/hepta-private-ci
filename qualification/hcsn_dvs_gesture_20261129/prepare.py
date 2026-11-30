@@ -50,13 +50,18 @@ def download(split, path):
 def bin_events(events):
     if events.ndim != 2 or events.shape[1] != 4 or len(events) == 0:
         raise ValueError('Expected nonempty events [n,(x,y,p,t_ms)]')
-    if not np.issubdtype(events.dtype,np.integer):
-        if not np.isfinite(events).all() or not np.equal(events, np.floor(events)).all():
-            raise ValueError('Expected losslessly integer coordinates and time')
-    # Convert before arithmetic: source files may store narrow integer coordinates.
-    x,y,p,t = events.T.astype(np.int64,copy=False)
+    addresses = events[:, :3]
+    timestamp = events[:, 3]
+    if not np.isfinite(events).all():
+        raise ValueError('Nonfinite event in the verified data')
+    if not np.equal(addresses, np.floor(addresses)).all():
+        raise ValueError(f'Nonintegral spatial or polarity address; bounds={[(float(col.min()),float(col.max())) for col in addresses.T]}')
+    # The official reader accepts floating-point milliseconds. The locked feature
+    # map explicitly uses integer milliseconds, so quantize the timestamp only.
+    x, y, p = addresses.T.astype(np.int64,copy=False)
+    t = np.floor(timestamp).astype(np.int64)
     if x.min()<0 or y.min()<0 or x.max()>127 or y.max()>127 or p.min()<0 or p.max()>1:
-        raise ValueError('Invalid 128x128 address or polarity')
+        raise ValueError(f'Invalid 128x128 address or polarity: bounds={[(int(col.min()),int(col.max())) for col in (x,y,p)]}')
     first=int(t.min());span=int(t.max())-first+1
     phase=(12*(t-first))//span
     idx=((phase*8+y//16)*8+x//16)*2+p
