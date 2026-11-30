@@ -31,6 +31,7 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           ref: ${{ env.EXPECTED_SOURCE }}
+          fetch-depth: 2
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
         with:
@@ -38,7 +39,7 @@ jobs:
       - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
           tool: just@1.59.0,nextest@0.9.152
-      - name: Execute original tests, scoped fix and final formatting
+      - name: Recover formatting for committed production files
         env:
           CARGO_TARGET_DIR: ${{ runner.temp }}/hepta-native-owner-target
         shell: bash
@@ -111,15 +112,13 @@ jobs:
                   raise RuntimeError("command failed: " + name)
           
           try:
+              # The original source already passed 244 tests and scoped fix in
+              # run 46533419788, job 142253003157. Recover committed-file formatting
+              # with the repository's explicit base selector; do not rerun tests.
               command("rustc-version", ["rustc", "--version", "--verbose"], repo / "codex-rs")
-              command("native-tests", ["just", "test", "--locked", "-p", "codex-hepta-neuron",
-                                      "--retries", "0"], repo / "codex-rs")
-              save(output / "TESTED_FILES.json", manifest())
-              command("scoped-fix", ["just", "fix", "-p", "codex-hepta-neuron", "--locked"],
-                      repo / "codex-rs")
-              (output / "FIX.patch").write_bytes(subprocess.check_output(["git", "diff", "--binary"]))
-              save(output / "AFTER_FIX_FILES.json", manifest())
-              command("final-fmt", ["just", "fmt"], repo / "codex-rs")
+              command("committed-source-fmt", [
+                  "just", "fmt", "--base", "34b51ed2ffc3bed04dc03c52c9259c1f27640ab9"
+              ], repo / "codex-rs")
               command("diff-check", ["git", "diff", "--check"], repo)
               status = "completed"
           finally:
@@ -142,7 +141,8 @@ jobs:
               save(output / "EXECUTION.json", {"status": status, "source_sha": source_sha,
                    "workflow_head_sha": os.environ["WORKFLOW_HEAD"], "commands": commands,
                    "wall_seconds": time.perf_counter() - started,
-                   "test_results_apply_to_original_source": True,
+                   "prior_test_run": "46533419788", "prior_test_job": "142253003157",
+                   "test_commands_in_this_job": 0,
                    "post_fix_or_fmt_tests_run": False})
               save(output / "MANIFEST.json", {str(p.relative_to(output)): hashes(p.read_bytes())
                    for p in sorted(output.rglob("*")) if p.is_file()})
