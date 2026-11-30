@@ -802,6 +802,23 @@ async fn queue_start_while_active_returns_busy_and_preserves_the_queue() -> Resu
         }
     };
     assert_eq!(completed.turn.status, TurnStatus::Completed);
+    // Turn completion can precede the queue's durable dispatch settlement.
+    // Buffered queue notifications are hints, so re-read the persisted state.
+    timeout(READ_TIMEOUT, async {
+        while !list_queue(&mut app, &thread_id).await?.data.is_empty() {
+            let changed: ThreadQueueChangedNotification =
+                app.read_notification("thread/queue/changed").await?;
+            assert_eq!(
+                changed,
+                ThreadQueueChangedNotification {
+                    thread_id: thread_id.clone(),
+                }
+            );
+        }
+        Ok::<(), anyhow::Error>(())
+    })
+    .await
+    .context("queued turn completed without settling its durable queue entry")??;
     assert!(list_queue(&mut app, &thread_id).await?.data.is_empty());
     Ok(())
 }

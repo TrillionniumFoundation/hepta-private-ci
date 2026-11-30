@@ -47,22 +47,22 @@
       "mappingClass": "owner_native",
       "ownerEntrypoint": {
         "role": "owner_entrypoint",
-        "path": "codex-rs/hepta-matrixd/src/send_observer.rs",
-        "symbol": "pub fn prepare_send(",
-        "buildTarget": "codex-hepta-matrixd::send_observer"
+        "path": "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
+        "symbol": "pub async fn dispatch_outbox_once<",
+        "buildTarget": "codex-hepta-matrix-sdk::outbound_v2"
       },
       "delegatedCallees": [],
       "tests": [
         {
-          "path": "codex-rs/hepta-matrixd/src/send_observer_tests.rs",
+          "path": "codex-rs/hepta-matrix-sdk/tests/final_poll_regressions.rs",
           "kind": "send_identity",
-          "command": "just test -p codex-hepta-matrixd --lib"
+          "command": "just test -p codex-hepta-matrix-sdk --test final_poll_regressions"
         }
       ],
-      "sourceSemantics": "Binds room, session, payload, authority epoch, and one Matrix transaction identity before dispatch.",
+      "sourceSemantics": "Claims a durable outbox attempt and binds Matrix identity, content, and final-use authority before its first transport poll.",
       "operation": "prepare_send",
-      "nativeSymbol": "pub fn prepare_send(",
-      "sourcePath": "codex-rs/hepta-matrixd/src/send_observer.rs",
+      "nativeSymbol": "pub async fn dispatch_outbox_once<",
+      "sourcePath": "codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs",
       "sourcePathExists": true
     },
     {
@@ -70,22 +70,22 @@
       "mappingClass": "owner_native",
       "ownerEntrypoint": {
         "role": "owner_entrypoint",
-        "path": "codex-rs/hepta-matrixd/src/send_observer.rs",
-        "symbol": "pub fn observe_send(",
-        "buildTarget": "codex-hepta-matrixd::send_observer"
+        "path": "codex-rs/hepta-matrix-sdk/src/sync.rs",
+        "symbol": "pub async fn commit_response(",
+        "buildTarget": "codex-hepta-matrix-sdk::sync"
       },
       "delegatedCallees": [],
       "tests": [
         {
-          "path": "codex-rs/hepta-matrixd/src/send_observer_tests.rs",
+          "path": "codex-rs/hepta-matrix-sdk/tests/final_poll_regressions.rs",
           "kind": "acknowledgement_and_reconciliation",
-          "command": "just test -p codex-hepta-matrixd --lib"
+          "command": "just test -p codex-hepta-matrix-sdk --test final_poll_regressions"
         }
       ],
-      "sourceSemantics": "Records trusted server-event acknowledgement or preserves the same transaction as indeterminate for reconciliation.",
+      "sourceSemantics": "Commits the homeserver sync decision to the durable store. Transport acceptance alone remains unconfirmed; an indeterminate attempt retains its Matrix transaction for reconciliation.",
       "operation": "observe_send",
-      "nativeSymbol": "pub fn observe_send(",
-      "sourcePath": "codex-rs/hepta-matrixd/src/send_observer.rs",
+      "nativeSymbol": "pub async fn commit_response(",
+      "sourcePath": "codex-rs/hepta-matrix-sdk/src/sync.rs",
       "sourcePathExists": true
     }
   ],

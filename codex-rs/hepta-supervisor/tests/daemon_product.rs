@@ -1,6 +1,5 @@
 #![cfg(unix)]
 
-use std::io::ErrorKind;
 use std::io::Read;
 use std::io::Write;
 use std::os::unix::fs::PermissionsExt;
@@ -10,6 +9,7 @@ use std::process::Stdio;
 use std::time::Duration;
 use std::time::Instant;
 
+use anyhow::Context;
 use anyhow::Result;
 use anyhow::ensure;
 use codex_hepta_contracts::AgentId;
@@ -46,7 +46,7 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
 
     let mut daemon = DaemonChild::spawn(fleet_root.as_path())?;
     let client = wait_for_daemon(&registry).await?;
-    let health = client.health().await?;
+    let health = client.health().await.context("initial daemon health")?;
     ensure!(health.ready && health.registered_agents == 1);
     let initial_epoch = health.supervisor_epoch;
     ensure!(
@@ -98,19 +98,30 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
         "invalid frame reflected private request content"
     );
     ensure!(
-        client.health().await?.ready,
+        client
+            .health()
+            .await
+            .context("health after malformed frames")?
+            .ready,
         "malformed frame stopped daemon"
     );
     send_oversized_frame(registry.layout().supervisor_socket())?;
     ensure!(
-        client.health().await?.ready,
+        client
+            .health()
+            .await
+            .context("health after oversized frame")?
+            .ready,
         "oversized frame stopped daemon"
     );
 
     daemon.kill()?;
     let mut restarted = DaemonChild::spawn(fleet_root.as_path())?;
     let restarted_client = wait_for_daemon(&registry).await?;
-    let restarted_health = restarted_client.health().await?;
+    let restarted_health = restarted_client
+        .health()
+        .await
+        .context("health after daemon restart")?;
     ensure!(restarted_health.ready);
     ensure!(
         restarted_health.supervisor_epoch != initial_epoch,
@@ -125,10 +136,14 @@ async fn product_binary_is_single_instance_owner_only_and_bad_frames_are_isolate
 fn send_bounded_frame(path: &std::path::Path, frame: &[u8]) -> Result<serde_json::Value> {
     let mut stream = std::os::unix::net::UnixStream::connect(path)?;
     stream.set_read_timeout(Some(Duration::from_secs(3)))?;
-    stream.write_all(frame)?;
-    finish_request(&stream)?;
+    stream
+        .write_all(frame)
+        .context("write bounded control frame")?;
+    // The newline completes this frame; the daemon may close after its reply.
     let mut response = Vec::new();
-    stream.read_to_end(&mut response)?;
+    stream
+        .read_to_end(&mut response)
+        .context("read bounded control response")?;
     ensure!(
         response.ends_with(b"\n"),
         "bad frame did not get bounded error"
@@ -150,18 +165,13 @@ fn assert_wire_error(value: &serde_json::Value, request_id: u64, code: &str) -> 
 fn send_oversized_frame(path: &std::path::Path) -> Result<()> {
     let mut stream = std::os::unix::net::UnixStream::connect(path)?;
     stream.set_write_timeout(Some(Duration::from_secs(3)))?;
-    stream.write_all(&vec![b'x'; 65_537])?;
-    finish_request(&stream)?;
+    stream
+        .write_all(&vec![b'x'; 65_537])
+        .context("write oversized control frame")?;
+    // The extra byte reaches the server's original take(MAX + 1) rejection.
+    // Dropping this peer closes it without requiring a successful half-close
+    // after the server has rejected the frame and closed its end.
     Ok(())
-}
-
-fn finish_request(stream: &std::os::unix::net::UnixStream) -> std::io::Result<()> {
-    // The daemon may already have rejected the complete frame and closed its
-    // end. Darwin can report that close during this optional half-shutdown.
-    match stream.shutdown(std::net::Shutdown::Write) {
-        Err(error) if error.kind() == ErrorKind::NotConnected => Ok(()),
-        result => result,
-    }
 }
 
 async fn wait_for_daemon(registry: &FleetRegistry) -> Result<SupervisordClient> {

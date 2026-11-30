@@ -100,7 +100,9 @@
       "privilegedMethods": {
         "new": "final_use_revocation_feed_trust",
         "new_with_keys": "final_use_revocation_feed_trust",
-        "apply": "final_use_revocation_feed_apply"
+        "apply": "final_use_revocation_feed_apply",
+        "open_authority_from_feed": "final_use_revocation_feed_open_authority",
+        "refresh_authority_from_feed": "final_use_revocation_feed_refresh_authority"
       },
       "nonPrivilegedMethods": []
     },
@@ -160,6 +162,7 @@
       "allowedCallers": [
         "codex-rs/hepta-agentd/src/automation_effect_host.rs",
         "codex-rs/hepta-agentd/src/bin/hepta-agentd-browser.rs",
+        "codex-rs/hepta-contracts/src/final_use_control.rs",
         "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"
       ]
     },
@@ -307,7 +310,33 @@
         "FinalUseRevocationFeedVerifier\\s*::\\s*new\\s*\\(",
         "FinalUseRevocationFeedVerifier\\s*::\\s*new_with_keys\\s*\\("
       ],
-      "allowedCallers": []
+      "allowedCallers": [
+        "codex-rs/hepta-matrixd/src/final_use.rs"
+      ]
+    },
+    {
+      "id": "final_use_revocation_feed_open_authority",
+      "typeMarker": "FinalUseRevocationFeedVerifier",
+      "definitionPath": "codex-rs/hepta-contracts/src/final_use_control.rs",
+      "callPatterns": [
+        "revocation_verifier\\s*\\.\\s*open_authority_from_feed\\s*\\(",
+        "FinalUseRevocationFeedVerifier\\s*::\\s*open_authority_from_feed\\s*\\("
+      ],
+      "allowedCallers": [
+        "codex-rs/hepta-matrixd/src/final_use.rs"
+      ]
+    },
+    {
+      "id": "final_use_revocation_feed_refresh_authority",
+      "typeMarker": "FinalUseRevocationFeedVerifier",
+      "definitionPath": "codex-rs/hepta-contracts/src/final_use_control.rs",
+      "callPatterns": [
+        "revocation_verifier\\s*\\.\\s*refresh_authority_from_feed\\s*\\(",
+        "FinalUseRevocationFeedVerifier\\s*::\\s*refresh_authority_from_feed\\s*\\("
+      ],
+      "allowedCallers": [
+        "codex-rs/hepta-matrixd/src/final_use.rs"
+      ]
     },
     {
       "id": "final_use_revocation_feed_apply",

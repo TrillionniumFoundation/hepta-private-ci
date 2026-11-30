@@ -1,6 +1,12 @@
 use std::fmt;
+#[cfg(windows)]
+use std::fs::File;
+#[cfg(windows)]
+use std::fs::OpenOptions;
 use std::sync::Arc;
 
+#[cfg(windows)]
+use anyhow::Context;
 use anyhow::Result;
 use codex_exec_server::Environment;
 use codex_exec_server::ExecServerRuntimePaths;
@@ -28,6 +34,22 @@ pub(crate) struct FileSystemContext {
     pub(crate) file_system: Arc<dyn ExecutorFileSystem>,
     _helper_paths: Option<TestCodexHelperPaths>,
     _server: Option<ExecServerHarness>,
+}
+
+// Share the account lock with core and windows-sandbox tests across Bazel targets.
+#[cfg(windows)]
+pub(crate) fn lock_elevated_sandbox_test_accounts() -> Result<File> {
+    let app_data = dirs::data_local_dir().context("resolve Windows local application data")?;
+    let file = OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open(app_data.join("codex-elevated-sandbox-test-accounts.lock"))
+        .context("open the elevated sandbox test accounts lock")?;
+    file.lock()
+        .context("lock the elevated sandbox test accounts")?;
+    Ok(file)
 }
 
 #[derive(Clone, Copy, Debug)]

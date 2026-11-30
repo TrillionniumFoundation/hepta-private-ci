@@ -1,5 +1,4 @@
 use std::fs;
-use std::time::Duration;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
@@ -214,7 +213,7 @@ async fn explicit_owner_writes_bound_witness_and_replays_without_registration() 
 }
 
 #[tokio::test]
-async fn explicit_owner_expires_bound_lease_and_fences_old_witness() {
+async fn explicit_owner_expires_bound_lease_and_fences_old_admission() {
     let temp = TempDir::new().expect("temp");
     let fleet_root = temp.path().join("fleet");
     fs::create_dir_all(&fleet_root).expect("fleet root");
@@ -224,12 +223,15 @@ async fn explicit_owner_expires_bound_lease_and_fences_old_witness() {
         .await
         .expect("store");
     let current_fence = CompactFence::new(7, 8, 1, "e21-owner-fence").expect("fence");
-    let checkpoint = checkpoint(current_fence.clone());
+    // The same-lease compact writer transition is exercised by
+    // local_compact_executor_tests::explicit_expiry_fences_bound_executor
+    // through the core crate's private clock seam. The owner uses its real clock
+    // here, with no live deadline racing the SQLite fixture setup.
     let expires_at = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .expect("clock")
         .as_secs()
-        + 1;
+        .saturating_sub(/*rhs*/ 1);
     let lease = match store
         .acquire_local_lease_bound(
             "lease:e21-owner",
@@ -244,16 +246,6 @@ async fn explicit_owner_expires_bound_lease_and_fences_old_witness() {
     {
         LocalLeaseAcquire::Acquired(lease) | LocalLeaseAcquire::Replay(lease) => lease,
     };
-    let executor = store
-        .open_local_compact_executor_bound("journal:e21-owner", current_fence, &lease)
-        .await
-        .expect("bound executor");
-    let current = checkpoint.lease.snapshot.clone();
-    executor
-        .append_intent("operation:e21-owner", &checkpoint, &current)
-        .await
-        .expect("intent");
-
     let other_temp = TempDir::new().expect("other temp");
     let other_root = other_temp.path().join("fleet");
     fs::create_dir_all(&other_root).expect("other fleet root");
@@ -269,17 +261,6 @@ async fn explicit_owner_expires_bound_lease_and_fences_old_witness() {
         Err(HeptaLocalDevelopmentLifecycleOwnerError::StoreBindingMismatch)
     ));
 
-    for _ in 0..120 {
-        if SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .expect("clock")
-            .as_secs()
-            >= expires_at
-        {
-            break;
-        }
-        tokio::time::sleep(Duration::from_millis(25)).await;
-    }
     assert!(
         SystemTime::now()
             .duration_since(UNIX_EPOCH)
@@ -288,6 +269,14 @@ async fn explicit_owner_expires_bound_lease_and_fences_old_witness() {
             >= expires_at,
         "test lease did not expire"
     );
+
+    assert!(matches!(
+        lease
+            .admit("occurrence:e21-expired-before-owner", "topic", "payload")
+            .await,
+        Err(codex_hepta_memory::LocalLeaseOutboxError::StaleFence(message))
+            if message.contains("has expired")
+    ));
 
     let terminal = owner
         .expire_local_lease(&store, &lease)
@@ -299,15 +288,16 @@ async fn explicit_owner_expires_bound_lease_and_fences_old_witness() {
         .await
         .expect("owner timeout replay");
     assert_eq!(replay, terminal);
+    let persisted = match store.inspect_local_lease_head("lease:e21-owner").await {
+        Ok(persisted) => persisted,
+        Err(error) => panic!("persisted terminal head: {error}"),
+    };
+    assert_eq!(persisted.head, Some(terminal.clone()));
+    assert_eq!(
+        persisted.disposition,
+        codex_hepta_memory::LocalLeaseHeadDisposition::RolledBack
+    );
 
-    assert!(matches!(
-        executor
-            .append_intent("operation:e21-after-expiry", &checkpoint, &current)
-            .await,
-        Err(codex_hepta_memory::LocalCompactExecutorError::Lease(
-            codex_hepta_memory::LocalLeaseOutboxError::StaleFence(_)
-        ))
-    ));
     assert!(matches!(
         lease
             .admit("occurrence:e21-after-expiry", "topic", "payload")

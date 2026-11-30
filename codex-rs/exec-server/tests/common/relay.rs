@@ -66,8 +66,8 @@ pub(crate) struct RelayTest {
 
 pub(crate) struct RelayConnection {
     pub(crate) client: ExecServerClient,
-    captured_frames: Arc<Mutex<Vec<Vec<u8>>>>,
-    relay_task: AbortOnDropHandle<Result<()>>,
+    pub(super) captured_frames: Arc<Mutex<Vec<Vec<u8>>>>,
+    pub(super) relay_task: AbortOnDropHandle<Result<()>>,
 }
 
 impl RelayTest {

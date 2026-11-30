@@ -567,10 +567,72 @@ impl FinalUseRevocationFeedVerifier {
         signed: &SignedFinalUseRevocationUpdate,
         now_unix_ms: u64,
     ) -> Result<FinalUseRevocationReceipt, FinalUseControlError> {
-        let key_id = self.verify_signed(signed, now_unix_ms)?.to_owned();
+        let receipt = self.authenticated_receipt(signed, now_unix_ms)?;
         authority
             .update_revocations(signed.update.head.clone())
             .map_err(FinalUseControlError::Authority)?;
+        Ok(receipt)
+    }
+
+    /// Open the host's durable consumer only from an authenticated, fresh
+    /// snapshot. A rollback of the published head must not become a new
+    /// bootstrap merely because the host process restarts.
+    pub fn open_authority_from_feed(
+        &self,
+        directory: &std::path::Path,
+        signer_id: String,
+        verifying_key: [u8; 32],
+        signed: &SignedFinalUseRevocationUpdate,
+        now_unix_ms: u64,
+    ) -> Result<(FinalUseAuthority, FinalUseRevocationReceipt), FinalUseControlError> {
+        let receipt = self.authenticated_receipt(signed, now_unix_ms)?;
+        let authority = FinalUseAuthority::open_state_dir(
+            directory,
+            signer_id,
+            verifying_key,
+            signed.update.head.clone(),
+        )
+        .map_err(FinalUseControlError::Authority)?;
+        if authority
+            .revocation_head()
+            .map_err(FinalUseControlError::Authority)?
+            != signed.update.head
+        {
+            return Err(FinalUseControlError::Authority(
+                FinalUseError::StaleRevocationHead,
+            ));
+        }
+        Ok((authority, receipt))
+    }
+
+    /// Verify a replacement publication against the actual durable head.
+    /// A re-signed, unchanged head may refresh its expiry but must not append
+    /// another authority transition. Changed heads use the strict update.
+    pub fn refresh_authority_from_feed(
+        &self,
+        authority: &FinalUseAuthority,
+        signed: &SignedFinalUseRevocationUpdate,
+        now_unix_ms: u64,
+    ) -> Result<FinalUseRevocationReceipt, FinalUseControlError> {
+        let receipt = self.authenticated_receipt(signed, now_unix_ms)?;
+        if authority
+            .revocation_head()
+            .map_err(FinalUseControlError::Authority)?
+            != signed.update.head
+        {
+            authority
+                .update_revocations(signed.update.head.clone())
+                .map_err(FinalUseControlError::Authority)?;
+        }
+        Ok(receipt)
+    }
+
+    fn authenticated_receipt(
+        &self,
+        signed: &SignedFinalUseRevocationUpdate,
+        now_unix_ms: u64,
+    ) -> Result<FinalUseRevocationReceipt, FinalUseControlError> {
+        let key_id = self.verify_signed(signed, now_unix_ms)?.to_owned();
         Ok(FinalUseRevocationReceipt {
             distributor_id: self.distributor_id.clone(),
             trust_key_id: key_id,
@@ -841,6 +903,69 @@ mod tests {
             verifier.apply(&authority, &signed, 2_000),
             Err(FinalUseControlError::RevocationFeedStale)
         );
+    }
+
+    #[test]
+    fn signed_feed_bootstrap_and_refresh_preserve_the_durable_head()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let directory = tempfile::tempdir()?;
+        std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))?;
+        let store = directory.path().join("consumer");
+        let issuer = SigningKey::from_bytes(&[41; 32]);
+        let distributor = SigningKey::from_bytes(&[43; 32]);
+        let feed = FinalUseRevocationFeedVerifier::new(
+            "revocation-distributor".into(),
+            distributor.verifying_key().to_bytes(),
+        )?;
+        let sign = |key: &SigningKey, revision, expiry| {
+            let update = FinalUseRevocationUpdate::new(
+                "revocation-distributor".into(),
+                FinalUseRevocations {
+                    authority_epoch: 11,
+                    revision,
+                    revoked_grant_ids: BTreeSet::from(["revoked".into()]),
+                },
+                1_000,
+                expiry,
+            );
+            let signature = key.sign(&update.signing_bytes()?).to_bytes().to_vec();
+            Ok::<_, FinalUseControlError>(SignedFinalUseRevocationUpdate { update, signature })
+        };
+        let open = |signed| {
+            feed.open_authority_from_feed(
+                &store,
+                "security-owner".into(),
+                issuer.verifying_key().to_bytes(),
+                signed,
+                2_000,
+            )
+        };
+        let forged = sign(&issuer, 2, 4_000)?;
+        assert!(matches!(
+            open(&forged),
+            Err(FinalUseControlError::InvalidSignature)
+        ));
+        assert!(!store.exists());
+
+        let first = sign(&distributor, 2, 4_000)?;
+        let (authority, _) = open(&first)?;
+        let fresher = sign(&distributor, 2, 5_000)?;
+        let receipt = feed.refresh_authority_from_feed(&authority, &fresher, 2_100)?;
+        assert_eq!(receipt.valid_until_unix_ms(), 5_000);
+        assert_eq!(authority.revocation_head()?, first.update.head);
+        let next = sign(&distributor, 3, 5_000)?;
+        feed.refresh_authority_from_feed(&authority, &next, 2_100)?;
+        drop(authority);
+
+        assert!(matches!(
+            open(&first),
+            Err(FinalUseControlError::Authority(
+                FinalUseError::StaleRevocationHead
+            ))
+        ));
+        let (current, _) = open(&next)?;
+        assert_eq!(current.revocation_head()?, next.update.head);
+        Ok(())
     }
 
     #[test]

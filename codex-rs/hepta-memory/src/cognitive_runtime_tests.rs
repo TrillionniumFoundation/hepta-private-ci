@@ -452,6 +452,8 @@ async fn product_v2_reports_peer_truncation_before_aggregation() {
             )
             .await
             .expect("grant");
+        // Finish fixture writes and release their SQLite workers before read-only discovery.
+        owner.close().await;
         owner_layouts.push(owner_layout);
     }
 
