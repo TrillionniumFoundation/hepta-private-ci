@@ -1,0 +1,24 @@
+name: Verify public speech input for native accelerator replay
+on:
+  push:
+    branches: ['research/hcsn-functional-metric-20261129']
+    paths: ['.github/workflows/hcsn-native-speech-input.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-input:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Verify official UCI archive bytes
+        run: |
+          set -eu
+          curl -fLsS --retry 3 --max-time 180 'https://archive.ics.uci.edu/static/public/195/spoken%2Barabic%2Bdigit.zip' -o spoken_arabic_digit.zip
+          echo '3c8c83404289c49631605421830872be337d92d887e61798385aacbe9423010d  spoken_arabic_digit.zip' | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hcsn-verified-public-speech-input
+          path: spoken_arabic_digit.zip
+          compression-level: 0
+          if-no-files-found: error
