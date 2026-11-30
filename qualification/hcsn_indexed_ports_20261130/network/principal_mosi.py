@@ -18,21 +18,27 @@ from principal import PrincipalReceiver
 
 original=m.Encoder
 
-def install(table):
-    receiver=PrincipalReceiver(json.loads(table.read_bytes()))
-    asset=1.38*receiver.wall
+def install(table,style='principal'):
+    data=json.loads(table.read_bytes())
     x=np.linspace(.07,.76,8193)
-    # Two tiny guard intervals accommodate linear interpolation at the theoretical extrema.
-    # Actual network walls are strictly in the analytically certified range.
-    h=receiver.tails(asset,asset/(1+x),validate=False)[0]
-    center=receiver.tails(asset,receiver.wall)[0]
-    class VariablePrincipalEncoder(original):
+    if style=='principal':
+        receiver=PrincipalReceiver(data)
+        asset=1.38*receiver.wall
+        # The two guard intervals outside the certified layer's output facilitate interpolation.
+        h=receiver.tails(asset,asset/(1+x),validate=False)[0]
+        center=receiver.tails(asset,receiver.wall)[0]
+    else:
+        from native_credit import NativeReceiver
+        receiver=NativeReceiver(data,style)
+        h=receiver.tails(x)
+        center=receiver.tails(.38)
+    class PhysicalPriceEncoder(original):
         def __init__(self,kind,cell):
             super().__init__(kind,cell)
             for layer in self.layers:
                 layer.cdf.copy_(torch.tensor(h,dtype=layer.cdf.dtype))
                 layer.center.copy_(torch.tensor(center,dtype=layer.center.dtype))
-    m.Encoder=VariablePrincipalEncoder
+    m.Encoder=PhysicalPriceEncoder
 
 def test(panel,prices,out):
     torch.set_num_threads(1);d=np.load(panel);x=m.tensor_data(d);idx=np.flatnonzero(d['partition']==2)
@@ -53,6 +59,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     for v in ['panel','prices','table','out']:p.add_argument(v,type=Path)
     p.add_argument('stage',choices=['train','test']);p.add_argument('--seed',type=int,choices=m.SEEDS)
-    args=p.parse_args();install(args.table)
+    p.add_argument('--style',choices=['principal','native','native_normalized'],default='principal')
+    args=p.parse_args();install(args.table,args.style)
     if args.stage=='train':m.train(args.panel,args.prices,args.out,'finance',args.seed)
     else:test(args.panel,args.prices,args.out)
