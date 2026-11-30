@@ -139,10 +139,14 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--candidates',type=Path,required=True)
     ap.add_argument('--output',type=Path,required=True)
+    ap.add_argument('--panel',choices=['original','price'],default='original')
     args=ap.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     allrows=json.loads(args.candidates.read_text())['ordered_candidates']
-    byrole={k:[d for d in allrows if d['role']==k] for k in ('train','held')}
+    if args.panel=='price':
+        byrole={'held-price':[dict(r,role='held-price') for r in allrows[24:40]]}
+    else:
+        byrole={k:[d for d in allrows if d['role']==k] for k in ('train','held')}
     accepted={k:0 for k in byrole}
     manifest=[]
     def obtain(r):
@@ -175,7 +179,7 @@ def main():
         print(spec,reason,flush=True)
         return rec
     with ThreadPoolExecutor(4) as ex:
-        for pos in range(0,20,2):
+        for pos in range(0,max(map(len,byrole.values())),2):
             candidates=[r for role in byrole if accepted[role]<12 for r in byrole[role][pos:pos+2]]
             if not candidates:break
             for row in ex.map(obtain,candidates):
