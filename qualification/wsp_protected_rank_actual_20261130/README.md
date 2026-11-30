@@ -1,6 +1,6 @@
 # Original cached H: exact protected-readout rank diagnosis
 
-This DRAFT adds one narrow read-only diagnosis to the already qualified rank theorem in PR7540. It does not propose another ridge fit or neural training run. A full-rank witness would show that exact affine equality on these particular original GEN states leaves no nonzero readout edit; argmax margins, rounded outputs and value constraints remain separate questions.
+This separately frozen diagnostic adds one narrow read-only diagnosis to the already qualified rank theorem in PR7540. It does not propose another ridge fit or neural training run. A full-rank witness would show that exact affine equality on these particular original GEN states leaves no nonzero readout edit; argmax margins, rounded outputs and value constraints remain separate questions.
 
 The original five models and their cached H archives are identified by the unchanged original protocol. The entry reads only H, preserving the original GEN graph-list ordering and each recorded row_start/row_end. It never treats the first2048 rows of the entire NPZ as the GEN cohort. All32 headers are checked before scanning; the first full49-row witness stops the scan, and failure to find one within2048 rows remains inconclusive.
 
@@ -20,7 +20,7 @@ The four new manufactured controls address selection of the correct stored rows,
 
 The predecessor implementation at2242df6476df438fc9460cc6076f8815bc043e3f completed11/11 mathematical controls in0.035s (run46354831776/job141636395889). Its full decoded log is21750 bytes, SHA2568b0a86cc7c4fc834d4af83d28987a4e2fa90d5cd296ed1b0ebb8968b739b2cbe. The earlier9-control run is preserved separately.
 
-The new four controls and real diagnosis have not executed when this DRAFT is committed. DRIVER_PROTOCOL remains non-executable until source review and the control result are sealed. All existing scientific candidates, gates and data remain unchanged.
+The four cached-row controls actually passed in0.016s on the exact source bdd473fa0b94f59fcf5afd1f2c7ba65696bf6485 (run46356119439/job141640495496). CONTROL_EVIDENCE.json preserves the complete decoded19877-byte job log with SHA2567f9db164409ba8fac476ab6c5bfba3d66b95f995bee579eb75c12470c550f4f8. The scientific source files are unchanged in this metadata freeze. The actual five-parent diagnosis still has not run; original-owner launch, terminal, complete private artifacts and whole-cost qualification remain necessary. Existing candidates, gates and data are unchanged.
 
 ## Method source
 
