@@ -1,0 +1,51 @@
+name: WSP reviewed model source loader controls
+on:
+  pull_request:
+    paths:
+      - 'qualification/wsp_model_source_loader_20261130/**'
+      - '.github/workflows/wsp-model-source-loader.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    defaults:
+      run:
+        working-directory: qualification/wsp_model_source_loader_20261130
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      WSP_PUBLIC_CLASS_EXCERPT: CLASS_EXCERPT.control.py
+      WSP_PUBLIC_CLASS_EXCERPT_SHA256: ea507144a8a10db71fe2692d9845c966a297f8ff6cff0801dc450a226f0faec6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: '${{ github.event.pull_request.head.sha || github.sha }}'
+      - name: Authenticate source and the previously public class excerpt
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import hashlib,json,os,urllib.request
+          from pathlib import Path
+          p=json.loads(Path("PROTOCOL.json").read_bytes())
+          for name,expected in p["source_files"].items():
+              assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==expected
+          item=p["public_class_excerpt"]
+          url="https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/"+item["commit"]+"/"+item["path"]
+          with urllib.request.urlopen(url,timeout=20) as response:
+              raw=response.read(8193)
+          assert len(raw)==item["bytes"] and hashlib.sha256(raw).hexdigest()==item["sha256"]
+          Path(os.environ["WSP_PUBLIC_CLASS_EXCERPT"]).write_bytes(raw)
+          PY
+      - name: Execute five source-selection controls without torch or models
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest -v test_model_source.py 2>&1 | tee CONTROL.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reviewed-model-source-controls
+          path: qualification/wsp_model_source_loader_20261130/CONTROL.log
+          retention-days: 30
