@@ -15,6 +15,7 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--manifest',type=Path,required=True)
     ap.add_argument('--output',type=Path,required=True)
+    ap.add_argument('--role',help='optional frozen selection role such as train')
     args=ap.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     data=json.loads(args.manifest.read_text())
@@ -46,7 +47,8 @@ def main():
                     raw_endpoints_sha256={k:hashlib.sha256(a.astype('<f8').tobytes()).hexdigest() for k,a in raw.items()},
                     counts={k:len(a) for k,a in raw.items()})
     with ThreadPoolExecutor(3) as ex:
-        rec=list(ex.map(obtain,[d for d in data['records'] if d['selected']]))
+        rec=list(ex.map(obtain,[d for d in data['records'] if d['selected'] and
+                                (args.role is None or d['role']==args.role)]))
     (args.output/'endpoint_receipt.json').write_text(json.dumps(rec,separators=(',',':'))+'\n')
     print(len(rec),sum(sum(d['counts'].values()) for d in rec),flush=True)
 
