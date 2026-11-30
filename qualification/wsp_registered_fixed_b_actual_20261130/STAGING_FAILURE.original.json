@@ -1,0 +1,17 @@
+{
+  "cost_scope": "post-stdlib start through result construction; final fsync/print/exit tail unmeasured",
+  "error_message": "staging whole wall 120 seconds",
+  "error_type": "TimeoutError",
+  "model_calls": 0,
+  "native_calls": 0,
+  "no_automatic_retry": true,
+  "release_artifact_id": 15411347839,
+  "schema": "hepta.registered-fixed-b.staging.v1",
+  "science_starts": 0,
+  "scientific_execution_performed": false,
+  "source_bundle_sha256": "ff646971f0e14e2e088f3d72201e6b4a44a3e96e27a6070e35b8d5aac856f2f7",
+  "staging_cpu_seconds": 0.122464119,
+  "staging_wall_seconds": 120.00138838699786,
+  "status": "FAILED",
+  "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 46, in <module>\n    b=response.read(65536)\n  File \"/usr/lib/python3.14/http/client.py\", line 484, in read\n    s = self.fp.read(amt)\n  File \"/usr/lib/python3.14/socket.py\", line 725, in readinto\n    return self._sock.recv_into(b)\n           ~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/usr/lib/python3.14/ssl.py\", line 1304, in recv_into\n    return self.read(nbytes, buffer)\n           ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ssl.py\", line 1138, in read\n    return self._sslobj.read(len, buffer)\n           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"<string>\", line 6, in alarm\n    def alarm(*_): raise TimeoutError(\"staging whole wall 120 seconds\")\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTimeoutError: staging whole wall 120 seconds\n"
+}
