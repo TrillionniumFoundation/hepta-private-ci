@@ -1,0 +1,55 @@
+{
+  "cuda": "13.0",
+  "device": "Tesla T4",
+  "input_sha256": "b9425810354ee6fcbfd2716f7f42ec1cde9f7dc97d4804bfd10aa3f8e63a2196",
+  "results": {
+    "calibrated": {
+      "factored_f16": {
+        "max_old_shift": 0.0,
+        "max_target_error": 0.0,
+        "orbit_breaks": 0,
+        "passes": 64,
+        "rank": 63
+      },
+      "torch.float16": {
+        "finite_grad": true,
+        "max_grad": 0.0004005779337603599,
+        "max_old_shift": 0.06129264831542969,
+        "max_target_error": 0.014901161193847656,
+        "passes": 0
+      },
+      "torch.float32": {
+        "finite_grad": true,
+        "max_grad": 8.924917693775569e-08,
+        "max_old_shift": 3.147125244140625e-05,
+        "max_target_error": 1.33514404296875e-05,
+        "passes": 64
+      }
+    },
+    "centered": {
+      "factored_f16": {
+        "max_old_shift": 0.03125,
+        "max_target_error": 0.03125,
+        "orbit_breaks": 0,
+        "passes": 0,
+        "rank": 61
+      },
+      "torch.float16": {
+        "finite_grad": true,
+        "max_grad": 0.030463654547929764,
+        "max_old_shift": 3.9677734375,
+        "max_target_error": 2.08984375,
+        "passes": 0
+      },
+      "torch.float32": {
+        "finite_grad": true,
+        "max_grad": 8.834073014440946e-06,
+        "max_old_shift": 0.004055023193359375,
+        "max_target_error": 0.0027141571044921875,
+        "passes": 0
+      }
+    }
+  },
+  "task": "hcsn-wall-signbank-f400-v2",
+  "torch_version": "2.11.0+cu130"
+}
