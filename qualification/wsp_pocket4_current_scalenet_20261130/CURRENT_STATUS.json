@@ -1,0 +1,85 @@
+{
+  "schema": "hepta-pocket-current-safe-projection-v1",
+  "observation_utc": "2026-11-30T05:23:23.700978+00:00",
+  "source_readiness": {
+    "source": {
+      "bytes": 52070,
+      "sha256": "76e20d1a6f44468d450faa9a423d450a1a67f4e59de2fdc0ea2fbbdc64bedbfa"
+    },
+    "at_ms": 1796015297691,
+    "published_at_ms": 1796015297722,
+    "state": "HOLD_NEW_FUSION_WINDOW",
+    "assessment_kind": "STALE_HOLD_HEARTBEAT",
+    "latest_source_quote_ms": 1793768352990,
+    "latest_source_quote_utc": "2026-11-04T04:59:12.990Z",
+    "latest_quote_age_ms": 2246944732,
+    "usable": 0,
+    "unusable": 24,
+    "counts": {
+      "INPUT_UNAVAILABLE": 24
+    },
+    "reasons": [
+      "INSUFFICIENT_COMPLETE_HISTORY_SPAN",
+      "LATEST_AUTHORITATIVE_QUOTE_NOT_FRESH",
+      "INSUFFICIENT_ENDPOINT_AND_PATH_COVERAGE"
+    ],
+    "rule": {
+      "endpoint_tolerance_ms": 5000,
+      "horizon_ms": 300000,
+      "input_grace_ms": 60000,
+      "input_probes": 24,
+      "maximum_missing": 4,
+      "minimum_usable": 20,
+      "path_gap_max_ms": 30000,
+      "schema": "heptatrader.quote-readiness.v1",
+      "source_ttl_ms": 5000,
+      "spacing_ms": 60000,
+      "statistics_scope": "OVERLAPPING_OPERATIONAL_COVERAGE_NOT_PERFORMANCE"
+    },
+    "trading_authority": false,
+    "orders_sent": 0,
+    "automatic_trial_registration": false,
+    "past_probe_labels_are_not_independent_efficacy_samples": true,
+    "interpretation": "input availability gate; not a model-quality measurement"
+  },
+  "financial_consumer": {
+    "source": {
+      "bytes": 151,
+      "sha256": "c2442e238363f109b142b8665b8923f0aef219724b18ce9fc5081054ed71f548"
+    },
+    "at_ms": 1796015265341,
+    "automatic_training": false,
+    "broker_orders_sent": 0,
+    "reason": "ACCOUNTING_EVIDENCE_UNAVAILABLE",
+    "state": "UNAVAILABLE_FAIL_CLOSED"
+  },
+  "separate_existing_benchmark": {
+    "active_arm": "1327-attention",
+    "completed_arms": 25,
+    "device": "AMD Radeon 890M Graphics",
+    "target_arms": 32,
+    "target_optimizer_seconds": 72000,
+    "total_optimizer_seconds": 58268.3431196218,
+    "total_updates": 434675,
+    "utc": "2026-11-30T05:22:46Z",
+    "initial_utc": "2026-11-29T11:14:30Z",
+    "task": "nonlexical Flickr8k image/audio/text retrieval",
+    "panels": {
+      "train_images": 6000,
+      "dev_images": 1000,
+      "held_images": 1000,
+      "descriptions_or_recordings_per_image": 5
+    },
+    "newly_launched_by_this_audit": false,
+    "optimizer_seconds_are_not_active_assistant_research_hours": true
+  },
+  "audit": {
+    "training_or_weight_changes": 0,
+    "model_forwards": 0,
+    "original_directory_scan_complete": false,
+    "original_scan_entries": 5001,
+    "original_scan_cap": 5000,
+    "subsequent_actual_process_locator_used": true,
+    "current_training_vs_financial_consumer_distinguished": true
+  }
+}

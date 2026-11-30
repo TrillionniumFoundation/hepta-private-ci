@@ -1,0 +1,269 @@
+{
+  "schema": "hepta-pocket-current-checkpoint-static-v1",
+  "full_source": {
+    "bytes": 1401539,
+    "sha256": "434c0cab40491d6049b44ee74d3b7ab57b07bd2676d2a6e365a7f2caf96ae3bb"
+  },
+  "architecture_excerpt": {
+    "bytes": 5293,
+    "sha256": "ea507144a8a10db71fe2692d9845c966a297f8ff6cff0801dc450a226f0faec6"
+  },
+  "original_public_repo_locator": "not recovered; excerpt is an exact AST class-span extraction from the source authenticated by the active research identity",
+  "source_executed": false,
+  "torch_imported": false,
+  "model_constructed": false,
+  "model_forwards": 0,
+  "active_arm": "1327-attention",
+  "checkpoint": {
+    "bytes": 4196993,
+    "sha256": "0e98ff84975cd7ed6f6971de00e884104cfdc31f1823058cbe4cc22113cf4791",
+    "selected_step": 0,
+    "binding": "7e0fba7ae409cdf42092755c0b31e9b81ed8243eb3fc8d34afea51644e27d60e-46e822214f4e8b8cdf10f82d434e349b120d8ecebb4dbc159e0c440bb5bcc442-434c0cab40491d6049b44ee74d3b7ab57b07bd2676d2a6e365a7f2caf96ae3bb",
+    "zip_members": 26,
+    "crc_all_pass": true,
+    "pickle_bytes": 2451,
+    "pickle_sha256": "06eb9b7fb459abe590b8d264f121270cf5712eb84e7f90c8c2e8a26e22e3d374",
+    "tensor_count": 20,
+    "logical_words": 1047492,
+    "trainable_parameter_count_reported": 1000244
+  },
+  "tensors": [
+    {
+      "name": "proj",
+      "shape": [
+        692,
+        64
+      ],
+      "logical_words": 44288,
+      "storage_type": "FloatStorage"
+    },
+    {
+      "name": "center",
+      "shape": [
+        3,
+        64
+      ],
+      "logical_words": 192,
+      "storage_type": "FloatStorage"
+    },
+    {
+      "name": "pos",
+      "shape": [
+        8,
+        346
+      ],
+      "logical_words": 2768,
+      "storage_type": "FloatStorage"
+    },
+    {
+      "name": "maps.0.weight",
+      "shape": [
+        346,
+        48
+      ],
+      "logical_words": 16608,
+      "storage_type": "FloatStorage"
+    },
+    {
+      "name": "maps.0.bias",
+      "shape": [
+        346
+      ],
+      "logical_words": 346,
+      "storage_type": "FloatStorage"
+    },
+    {
+      "name": "maps.1.weight",
+      "shape": [
+        346,
+        48
+      ],
+      "logical_words": 16608,
+      "storage_type": "FloatStorage"
+    },
+    {
+      "name": "maps.1.bias",
+      "shape": [
+        346
+      ],
+      "logical_words": 346,
+      "storage_type": "FloatStorage"
+    },
+    {
+      "name": "maps.2.weight",
+      "shape": [
+        346,
+        7
+      ],
+      "logical_words": 2422,
+      "storage_type": "FloatStorage"
+    },
+    {
+      "name": "maps.2.bias",
+      "shape": [
+        346
+      ],
+      "logical_words": 346,
+      "storage_type": "FloatStorage"
+    },
+    {
+      "name": "cells.0.inp.weight",
+      "shape": [
+        1038,
+        346
+      ],
+      "logical_words": 359148,
+      "storage_type": "FloatStorage"
+    },
+    {
+      "name": "cells.0.inp.bias",
+      "shape": [
+        1038
+      ],
+      "logical_words": 1038,
+      "storage_type": "FloatStorage"
+    },
+    {
+      "name": "cells.0.fb.weight",
+      "shape": [
+        346,
+        346
+      ],
+      "logical_words": 119716,
+      "storage_type": "FloatStorage"
+    },
+    {
+      "name": "cells.0.fb.bias",
+      "shape": [
+        346
+      ],
+      "logical_words": 346,
+      "storage_type": "FloatStorage"
+    },
+    {
+      "name": "cells.1.inp.weight",
+      "shape": [
+        1038,
+        346
+      ],
+      "logical_words": 359148,
+      "storage_type": "FloatStorage"
+    },
+    {
+      "name": "cells.1.inp.bias",
+      "shape": [
+        1038
+      ],
+      "logical_words": 1038,
+      "storage_type": "FloatStorage"
+    },
+    {
+      "name": "cells.1.fb.weight",
+      "shape": [
+        346,
+        346
+      ],
+      "logical_words": 119716,
+      "storage_type": "FloatStorage"
+    },
+    {
+      "name": "cells.1.fb.bias",
+      "shape": [
+        346
+      ],
+      "logical_words": 346,
+      "storage_type": "FloatStorage"
+    },
+    {
+      "name": "head.0.weight",
+      "shape": [
+        16,
+        64
+      ],
+      "logical_words": 1024,
+      "storage_type": "FloatStorage"
+    },
+    {
+      "name": "head.1.weight",
+      "shape": [
+        16,
+        64
+      ],
+      "logical_words": 1024,
+      "storage_type": "FloatStorage"
+    },
+    {
+      "name": "head.2.weight",
+      "shape": [
+        16,
+        64
+      ],
+      "logical_words": 1024,
+      "storage_type": "FloatStorage"
+    }
+  ],
+  "scope": {
+    "selected_checkpoint_is_attention": true,
+    "full_physical_buffers_in_this_attention_checkpoint": false,
+    "no_claim_of_full_or_noprice_actual_price_buffer_values": true,
+    "private_weights_published": false
+  },
+  "source_function_index": [
+    {
+      "bytes": 3779,
+      "end_lineno": 94,
+      "kind": "ClassDef",
+      "lineno": 23,
+      "name": "Mix",
+      "sha256": "73d6962c59e23c54d7810a3152901242a0e9e738dd22190818364a065ba941b0"
+    },
+    {
+      "bytes": 1511,
+      "end_lineno": 166,
+      "kind": "ClassDef",
+      "lineno": 148,
+      "name": "ScaleNet",
+      "sha256": "58981d2c8a3d93133c54ebf8f1fcc3828bb0a016364ff030f61d718b0245c5db"
+    },
+    {
+      "bytes": 460,
+      "end_lineno": 177,
+      "kind": "FunctionDef",
+      "lineno": 172,
+      "name": "cca",
+      "sha256": "c7890fad40dedd35d346d7fb5ce5befbfff61bffcb13d1b383f6b56bb8c5cdc6"
+    },
+    {
+      "bytes": 193,
+      "end_lineno": 181,
+      "kind": "FunctionDef",
+      "lineno": 179,
+      "name": "objective",
+      "sha256": "abe692a93884740bd56018b3dd3371c173c43b402a41ef6b7e5c3b017f754566"
+    },
+    {
+      "bytes": 365,
+      "end_lineno": 187,
+      "kind": "FunctionDef",
+      "lineno": 182,
+      "name": "cached",
+      "sha256": "a5450542e5bce1cfb37d218818e5fe0681b454522e295a2f5ac6bd2b822b1402"
+    },
+    {
+      "bytes": 750,
+      "end_lineno": 202,
+      "kind": "FunctionDef",
+      "lineno": 194,
+      "name": "rank",
+      "sha256": "86fba7d4a6df207a21b12074859afb538c242c976ea3277d9695f2c6ff5320a9"
+    },
+    {
+      "bytes": 281,
+      "end_lineno": 206,
+      "kind": "FunctionDef",
+      "lineno": 203,
+      "name": "six",
+      "sha256": "0d3cfb50b092c75733d88acc85da540e2099169854e00b8f936ab3b0ba2973e1"
+    }
+  ]
+}

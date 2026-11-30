@@ -1,0 +1,81 @@
+{
+  "schema": "hepta-pocket-audit-provenance-v1",
+  "private_originals_retained": true,
+  "public_content": "source excerpt plus status/performance scalar-and-hash projection; no model arrays, source examples, host paths, account data or authentication",
+  "original_source_chain": {
+    "protocol": {
+      "bytes": 2717,
+      "sha256": "7e0fba7ae409cdf42092755c0b31e9b81ed8243eb3fc8d34afea51644e27d60e"
+    },
+    "train_script": {
+      "bytes": 8533,
+      "sha256": "46e822214f4e8b8cdf10f82d434e349b120d8ecebb4dbc159e0c440bb5bcc442"
+    },
+    "pinned_original": {
+      "bytes": 1401539,
+      "sha256": "434c0cab40491d6049b44ee74d3b7ab57b07bd2676d2a6e365a7f2caf96ae3bb"
+    },
+    "data_sha256": "612f98bcaf3a61ade11e2504cd0da1620e254e5ad7006d791cd153c37944a65d",
+    "identity_binding": "7e0fba7ae409cdf42092755c0b31e9b81ed8243eb3fc8d34afea51644e27d60e-46e822214f4e8b8cdf10f82d434e349b120d8ecebb4dbc159e0c440bb5bcc442-434c0cab40491d6049b44ee74d3b7ab57b07bd2676d2a6e365a7f2caf96ae3bb"
+  },
+  "readback_evidence": [
+    {
+      "phase": "current bounded read-only process/status audit",
+      "bytes": 24191,
+      "sha256": "e6938721a54a8a729cc1a768f7c3833bb2bf095ed3a46c851283230d997d15db",
+      "status": "complete within scan cap; not exhaustive",
+      "cost": {
+        "self_cpu_cumulative": 0.083727,
+        "wall_after_imports": 0.10107177100144327
+      }
+    },
+    {
+      "phase": "actual research process locator",
+      "bytes": 1664,
+      "sha256": "5119e7fbcc08ef50dcc197bddd1c9abca57d2618f356af64f3ab328b298f68ca",
+      "status": "partial; two actual process links obtained then ancestor access refused; no bypass",
+      "self_cpu": 0.03549,
+      "wall_after_imports": 0.001245
+    },
+    {
+      "phase": "stable active checkpoint and all existing held, revision2",
+      "bytes": 109326,
+      "sha256": "ef4e0dc4c6ed2b3235b26c5ca9a872c8546126dae5aad91d384ece8ee452db84",
+      "status": "partial: requested snapshots stable and complete; subsequent whole-source read exceeded the checker 1 MiB cap",
+      "cost": {
+        "self_cpu_cumulative": 0.10256499999999999,
+        "wall_after_imports": 0.11030193400802091
+      }
+    },
+    {
+      "phase": "complete bounded source AST and saved-checkpoint metadata audit",
+      "bytes": 44184,
+      "sha256": "4e86c0df0f1571707d0253f7c2c0de69b128e8655c8f838361dc8f635b6502d6",
+      "status": "COMPLETE_STATIC_READONLY",
+      "cost": {
+        "self_cpu_cumulative": 0.09120299999999999,
+        "wall_after_imports": 0.07046158498269506
+      }
+    }
+  ],
+  "preserved_failures": [
+    {
+      "phase": "active snapshot revision1",
+      "status": "source size assertion failure after train script snapshot; not model failure",
+      "bytes": 1082,
+      "sha256_note": "prefix from retained summary only; complete original remains private, do not treat prefix as a full digest",
+      "self_cpu": 0.043363,
+      "wall_after_imports": 0.004154,
+      "sha256_prefix": "333a75"
+    },
+    {
+      "phase": "static source start transport",
+      "status": "initial UNKNOWN retained; exact same-key reconciliation led to an actual completed owner; transport tail cost unmeasured"
+    }
+  ],
+  "new_model_forward_calls": 0,
+  "new_gradient_steps": 0,
+  "new_training_jobs": 0,
+  "new_weight_edits": 0,
+  "verification": "All public metrics are projections of authenticated existing records, not new inference or statistical significance results."
+}
