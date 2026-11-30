@@ -1,0 +1,447 @@
+{
+  "source_sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
+  "torch": "2.6.0+cpu",
+  "numpy": "2.3.5",
+  "common_contour_preprocessing_s": 0.23210794300030102,
+  "original_train_test_subjects_disjoint": true,
+  "results": [
+    {
+      "compiled": true,
+      "fixed_finite_passage": false,
+      "ordinary_label_ridge_fit": {
+        "median_s": 0.07662223400257062,
+        "samples_s": [
+          0.08324185099991155,
+          0.07498318499710876,
+          0.07662223400257062
+        ]
+      },
+      "feature_columns_with_bias": 562,
+      "groups": 188,
+      "physical_blocks": 376,
+      "stored_logits": 6016,
+      "effective_ridge_coefficients": 3372,
+      "maximum_ridge_coefficient": 1.5482542096762566,
+      "attempts": [
+        {
+          "scale": 0.00390625,
+          "minimum_transition_probability": 0.12865940193164324,
+          "forward_max_differential_error": 1.0950321552294362e-10,
+          "seconds": 0.17099123000298277
+        }
+      ],
+      "training_graph": {
+        "samples": 7352,
+        "correct": 7238,
+        "accuracy": 0.98449401523395,
+        "subjects": 21,
+        "subject_macro_accuracy": 0.9844743603778576,
+        "per_subject_accuracy": [
+          1.0,
+          0.9941348973607038,
+          0.9602649006622517,
+          0.963076923076923,
+          0.961038961038961,
+          0.9928825622775801,
+          1.0,
+          0.9969040247678018,
+          1.0,
+          0.9316939890710383,
+          0.9809782608695652,
+          0.9805555555555555,
+          0.9754901960784313,
+          0.9968847352024922,
+          0.9919354838709677,
+          0.9902200488997555,
+          0.9923469387755102,
+          0.9920212765957447,
+          0.9764397905759162,
+          0.997093023255814,
+          1.0
+        ]
+      },
+      "original_ridge_test": {
+        "samples": 2947,
+        "correct": 2820,
+        "accuracy": 0.9569053274516457,
+        "subjects": 9,
+        "subject_macro_accuracy": 0.9540490621641654,
+        "per_subject_accuracy": [
+          0.9801324503311258,
+          0.9747634069400631,
+          0.9201388888888888,
+          0.8163265306122449,
+          0.965625,
+          0.9938837920489296,
+          0.9807692307692307,
+          0.9548022598870056,
+          1.0
+        ]
+      },
+      "graph_float64_test": {
+        "samples": 2947,
+        "correct": 2820,
+        "accuracy": 0.9569053274516457,
+        "subjects": 9,
+        "subject_macro_accuracy": 0.9540490621641654,
+        "per_subject_accuracy": [
+          0.9801324503311258,
+          0.9747634069400631,
+          0.9201388888888888,
+          0.8163265306122449,
+          0.965625,
+          0.9938837920489296,
+          0.9807692307692307,
+          0.9548022598870056,
+          1.0
+        ]
+      },
+      "graph_float32_test": {
+        "samples": 2947,
+        "correct": 2820,
+        "accuracy": 0.9569053274516457,
+        "subjects": 9,
+        "subject_macro_accuracy": 0.9542210907945932,
+        "per_subject_accuracy": [
+          0.9801324503311258,
+          0.9716088328075709,
+          0.9236111111111112,
+          0.8231292517006803,
+          0.965625,
+          0.9938837920489296,
+          0.978021978021978,
+          0.9519774011299436,
+          1.0
+        ]
+      },
+      "float64_difference": {
+        "max_score_difference": 2.1431092678270147e-08,
+        "rms_score_difference": 4.5108031569708205e-09,
+        "changed_predictions": 0
+      },
+      "float32_difference": {
+        "max_score_difference": 0.039332313412022146,
+        "rms_score_difference": 0.022183890631872608,
+        "changed_predictions": 6
+      },
+      "unedited_max_score_abs": 0.0,
+      "unedited_test": {
+        "samples": 2947,
+        "correct": 496,
+        "accuracy": 0.168306752629793,
+        "subjects": 9,
+        "subject_macro_accuracy": 0.16957479988329474,
+        "per_subject_accuracy": [
+          0.19536423841059603,
+          0.1892744479495268,
+          0.18055555555555555,
+          0.18027210884353742,
+          0.15625,
+          0.1743119266055046,
+          0.15384615384615385,
+          0.1440677966101695,
+          0.15223097112860892
+        ]
+      },
+      "original_ridge_inference": {
+        "median_s": 0.0030679369992867578,
+        "samples_s": [
+          0.003329721002955921,
+          0.0030679369992867578,
+          0.003462486001808429,
+          0.0027896330029761884,
+          0.0018990089993167203
+        ]
+      },
+      "graph_inference_float64": {
+        "median_s": 0.008479715997964377,
+        "samples_s": [
+          0.019776177003222983,
+          0.008479715997964377,
+          0.008689623999089235,
+          0.008410804999584798,
+          0.007695600997976726
+        ]
+      },
+      "graph_inference_float32": {
+        "median_s": 0.006868946999020409,
+        "samples_s": [
+          0.0075222320010652766,
+          0.0072873979988798965,
+          0.006868946999020409,
+          0.006304594997345703,
+          0.006534759999340167
+        ]
+      },
+      "physical_replays": [
+        {
+          "group": 0,
+          "class_bank": 0,
+          "space": 250,
+          "time": 350,
+          "max_target": 0.0019213432975168682,
+          "max_differential_error": 5.556535478917594e-07
+        },
+        {
+          "group": 94,
+          "class_bank": 0,
+          "space": 250,
+          "time": 350,
+          "max_target": 0.0005664079814617479,
+          "max_differential_error": 1.5234374810485854e-07
+        },
+        {
+          "group": 187,
+          "class_bank": 1,
+          "space": 250,
+          "time": 350,
+          "max_target": 0.006047868006547877,
+          "max_differential_error": 1.3904329061531842e-06
+        },
+        {
+          "group": 0,
+          "class_bank": 0,
+          "space": 600,
+          "time": 850,
+          "max_target": 0.0019213432975168682,
+          "max_differential_error": 1.8153432073840167e-07
+        },
+        {
+          "group": 94,
+          "class_bank": 0,
+          "space": 600,
+          "time": 850,
+          "max_target": 0.0005664079814617479,
+          "max_differential_error": 4.981478967042499e-08
+        },
+        {
+          "group": 187,
+          "class_bank": 1,
+          "space": 600,
+          "time": 850,
+          "max_target": 0.006047868006547877,
+          "max_differential_error": 4.335393066845841e-07
+        }
+      ]
+    },
+    {
+      "compiled": true,
+      "fixed_finite_passage": true,
+      "ordinary_label_ridge_fit": {
+        "median_s": 0.2834205010003643,
+        "samples_s": [
+          0.2862757520015293,
+          0.2834205010003643,
+          0.26856150700041326
+        ]
+      },
+      "feature_columns_with_bias": 1123,
+      "groups": 375,
+      "physical_blocks": 750,
+      "stored_logits": 12000,
+      "effective_ridge_coefficients": 6738,
+      "maximum_ridge_coefficient": 1.7211314875196306,
+      "attempts": [
+        {
+          "scale": 0.00390625,
+          "minimum_transition_probability": 0.1289435818167779,
+          "forward_max_differential_error": 1.0091087514207953e-10,
+          "seconds": 0.2402569610021601
+        }
+      ],
+      "training_graph": {
+        "samples": 7352,
+        "correct": 7242,
+        "accuracy": 0.985038084874864,
+        "subjects": 21,
+        "subject_macro_accuracy": 0.9850054935810293,
+        "per_subject_accuracy": [
+          1.0,
+          0.9941348973607038,
+          0.956953642384106,
+          0.9692307692307692,
+          0.9642857142857143,
+          0.9928825622775801,
+          1.0,
+          0.9969040247678018,
+          1.0,
+          0.9344262295081968,
+          0.9809782608695652,
+          0.9805555555555555,
+          0.9754901960784313,
+          0.9968847352024922,
+          0.9946236559139785,
+          0.9902200488997555,
+          0.9948979591836735,
+          0.9920212765957447,
+          0.9764397905759162,
+          0.9941860465116279,
+          1.0
+        ]
+      },
+      "original_ridge_test": {
+        "samples": 2947,
+        "correct": 2826,
+        "accuracy": 0.9589412962334578,
+        "subjects": 9,
+        "subject_macro_accuracy": 0.9560837505078932,
+        "per_subject_accuracy": [
+          0.9834437086092715,
+          0.9747634069400631,
+          0.9201388888888888,
+          0.8197278911564626,
+          0.96875,
+          0.9938837920489296,
+          0.9807692307692307,
+          0.963276836158192,
+          1.0
+        ]
+      },
+      "graph_float64_test": {
+        "samples": 2947,
+        "correct": 2826,
+        "accuracy": 0.9589412962334578,
+        "subjects": 9,
+        "subject_macro_accuracy": 0.9560837505078932,
+        "per_subject_accuracy": [
+          0.9834437086092715,
+          0.9747634069400631,
+          0.9201388888888888,
+          0.8197278911564626,
+          0.96875,
+          0.9938837920489296,
+          0.9807692307692307,
+          0.963276836158192,
+          1.0
+        ]
+      },
+      "graph_float32_test": {
+        "samples": 2947,
+        "correct": 2826,
+        "accuracy": 0.9589412962334578,
+        "subjects": 9,
+        "subject_macro_accuracy": 0.9559889880266295,
+        "per_subject_accuracy": [
+          0.9834437086092715,
+          0.9747634069400631,
+          0.9201388888888888,
+          0.8129251700680272,
+          0.971875,
+          0.9938837920489296,
+          0.9807692307692307,
+          0.9661016949152542,
+          1.0
+        ]
+      },
+      "float64_difference": {
+        "max_score_difference": 2.111131180981829e-08,
+        "rms_score_difference": 4.443873348164555e-09,
+        "changed_predictions": 0
+      },
+      "float32_difference": {
+        "max_score_difference": 0.023575269923180153,
+        "rms_score_difference": 0.006830711118076742,
+        "changed_predictions": 4
+      },
+      "unedited_max_score_abs": 0.0,
+      "unedited_test": {
+        "samples": 2947,
+        "correct": 496,
+        "accuracy": 0.168306752629793,
+        "subjects": 9,
+        "subject_macro_accuracy": 0.16957479988329474,
+        "per_subject_accuracy": [
+          0.19536423841059603,
+          0.1892744479495268,
+          0.18055555555555555,
+          0.18027210884353742,
+          0.15625,
+          0.1743119266055046,
+          0.15384615384615385,
+          0.1440677966101695,
+          0.15223097112860892
+        ]
+      },
+      "original_ridge_inference": {
+        "median_s": 0.005667991001246264,
+        "samples_s": [
+          0.006998092001595069,
+          0.007847599998058286,
+          0.005667991001246264,
+          0.004378795998491114,
+          0.0043494569981703535
+        ]
+      },
+      "graph_inference_float64": {
+        "median_s": 0.014340303998324089,
+        "samples_s": [
+          0.025187809002090944,
+          0.01855043899922748,
+          0.014340303998324089,
+          0.014178331999573857,
+          0.013055537001491757
+        ]
+      },
+      "graph_inference_float32": {
+        "median_s": 0.015152119998674607,
+        "samples_s": [
+          0.016975935999653302,
+          0.013042957998550264,
+          0.012358189000224229,
+          0.015212151000014273,
+          0.015152119998674607
+        ]
+      },
+      "physical_replays": [
+        {
+          "group": 0,
+          "class_bank": 0,
+          "space": 250,
+          "time": 350,
+          "max_target": 0.0017337446386446339,
+          "max_differential_error": 5.01173938223607e-07
+        },
+        {
+          "group": 187,
+          "class_bank": 1,
+          "space": 250,
+          "time": 350,
+          "max_target": 0.0002896048252429938,
+          "max_differential_error": 7.662893119055134e-08
+        },
+        {
+          "group": 374,
+          "class_bank": 1,
+          "space": 250,
+          "time": 350,
+          "max_target": 0.006723169873123557,
+          "max_differential_error": 1.5737919332632633e-06
+        },
+        {
+          "group": 0,
+          "class_bank": 0,
+          "space": 600,
+          "time": 850,
+          "max_target": 0.0017337446386446339,
+          "max_differential_error": 1.6375734577947845e-07
+        },
+        {
+          "group": 187,
+          "class_bank": 1,
+          "space": 600,
+          "time": 850,
+          "max_target": 0.0002896048252429938,
+          "max_differential_error": 2.4654484666168132e-08
+        },
+        {
+          "group": 374,
+          "class_bank": 1,
+          "space": 600,
+          "time": 850,
+          "max_target": 0.006723169873123557,
+          "max_differential_error": 4.932554203314343e-07
+        }
+      ]
+    }
+  ]
+}
