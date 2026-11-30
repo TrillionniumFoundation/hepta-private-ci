@@ -1,0 +1,143 @@
+{
+  "actual_execution_authorized": false,
+  "actual_input_manifest": null,
+  "actual_numeric_profile": null,
+  "actual_owner": null,
+  "arms": [
+    "KEEP",
+    "RAW_DIRECT",
+    "RAW_GD",
+    "ALIGNED_DIRECT",
+    "ALIGNED_GD"
+  ],
+  "ball": {
+    "B49_bytes_protected": true,
+    "center": "original represented Q147",
+    "exact_final_word_gate": true,
+    "inward_factor": 0.9999999999990905,
+    "maximum_projection_repairs": 4,
+    "non_head_canonical_bytes_protection_required_in_actual_runner": true,
+    "one_global_ball": true,
+    "radius_squared": "sum(Fraction(original_Q_word)^2)/4"
+  },
+  "direct": {
+    "common_secular_multiplier": true,
+    "eigensystem_relative_gate": 1e-10,
+    "exact_numerical_optimum_claimed": false,
+    "maximum_bisections": 96,
+    "maximum_bracket_doublings": 32,
+    "numerical_kkt_reporting_threshold": 1e-08,
+    "shared_eigendecompositions": 3,
+    "shared_gram_blocks": 3,
+    "unconstrained_convention": "minimum Euclidean displacement"
+  },
+  "entropy_calls": 0,
+  "first_controls": {
+    "exit_code": 0,
+    "log": {
+      "bytes": 1386,
+      "sha256": "d66b0c9f7c08cca967bb7d23b3947f23854a2d177763d30bae52551401be56e2"
+    },
+    "original_models": 0,
+    "original_worlds": 0,
+    "provider_calls": 0,
+    "receipt": {
+      "bytes": 1195,
+      "sha256": "981b9205f67c95a086b5b33dbfb3073b4183e979fe1815c33636268af42f7ed7"
+    },
+    "tests": 8
+  },
+  "fixed_historical_parents": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "gd": {
+    "gradient": "full-batch sufficient-statistic quadratic",
+    "initial_delta": 0,
+    "neural_backpropagation": false,
+    "selection": "final iterate only",
+    "step_size": "1 / max admitted eigenvalue of the same three Grams",
+    "updates": 128,
+    "zero_radius": "explicit KEEP with zero updates"
+  },
+  "new_worlds": 0,
+  "objective": {
+    "M": "All legal state-action rows across the parent 32 graphs",
+    "formula": "sum_legal (H*q-y)^2 / (2*M)",
+    "maximum_states_per_parent": 200000,
+    "occupancy_weighting": false,
+    "per_world_normalization": false,
+    "ridge": 0
+  },
+  "prior_absolute_q_logit_distillation": {
+    "commit": "1c5125c5462a45a1b91170ebad82f348e282df92",
+    "path": "tools/hcsn/wsp_oracle_distill_20261122/README.md",
+    "pull_request": 6984,
+    "scope": "Existing full196 absolute oracleQ plus posterior-logit ridge direct-vs128PGD study; no new claim for the solver idea."
+  },
+  "prior_construction": {
+    "commit": "a62281bd48eabe6b3afedce0f710fe5617740972",
+    "kappa": 1,
+    "new_theorem_claimed": false,
+    "path": "qualification/wsp_renewal_transfer_limits_20261129/THEORY.md",
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "section": "6, decision-consistent score construction",
+    "sha256": "c1e5d98f8f2817eaaf0d2bc6b7fe35085bd0aa0b4b86ac96f2c8a0936789ad7a"
+  },
+  "reporting": {
+    "actual_ordered_F64_NDU_required": true,
+    "actual_saved_head_strict_scores_required": true,
+    "complete_owner_cost_required": true,
+    "failure_prefix_must_be_saved": true,
+    "independent_exact_stored_DAG_values_required": true,
+    "no_fresh_generalization_claim": true,
+    "no_retry_or_parameter_tuning": true,
+    "per_world_changes_and_harm_counts_required": true,
+    "production_adoption": false,
+    "retain_all_five_arms": true,
+    "retain_both_target_losses": true,
+    "shared_setup_separate_from_solver_and_evaluation": true,
+    "source_authority_of_pure_core": false
+  },
+  "schema": "hepta-fixed-b-calibration-comparison-v1",
+  "source_files": {
+    "THEORY.md": {
+      "bytes": 11026,
+      "sha256": "e7e14fa1a3d2ebb7687643c501e4db33140e725ed024b727541f9be2810c8b71"
+    },
+    "ball_quadratic.py": {
+      "bytes": 11516,
+      "sha256": "2f35be10bd4310c79296b2aba1e8e2f353b0a8ed06abf7c86384740d05df615b"
+    },
+    "calibration.py": {
+      "bytes": 4767,
+      "sha256": "67e5808b89da247828978110aeb5cf15e2106b7a1280674fe9c694e57951c768"
+    },
+    "reference/exact_dag_certificate.py": {
+      "bytes": 9991,
+      "sha256": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458"
+    },
+    "reference/fixed_b_targets.py": {
+      "bytes": 2749,
+      "sha256": "7b73e1366bbb4d219c812a676bfe835010e752e00b9fbf1c65f506ae859b07ac"
+    },
+    "test_calibration.py": {
+      "bytes": 9311,
+      "sha256": "6ed62cb916d1ebabd46a9476e6c48d65bcc28d8e2a65b805051934ca3369e8f5"
+    }
+  },
+  "status": "DRAFT_PURE_KERNEL_MANUFACTURED_CONTROLS_ONLY",
+  "targets": {
+    "ALIGNED": "float(exact_Q + Fraction(actual_T_B) - exact_r_B)",
+    "RAW": "float(exact_Q)",
+    "illegal_rows_excluded": true,
+    "illegal_storage": 0,
+    "reuse_reconstructed_target_only_with_complete_source_input_and_array_pins": true,
+    "same_target_snapshot_for_both_solvers": true,
+    "teacher": "Shared exact fixed_b_targets.compute, fixed actual terminal winner plus legal continuations"
+  },
+  "worlds_per_parent": 32
+}
