@@ -1,0 +1,39 @@
+name: WSP owned retained stratum controls
+on:
+  push:
+    branches: [research/wsp-renewal-upper-postprocess-20261130]
+    paths:
+      - qualification/wsp_renewal_upper_postprocess_20261130/**
+      - .github/workflows/wsp-upper-owned-retained-controls.yml
+permissions:
+  contents: read
+jobs:
+  original-files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Authenticate complete reused closure and run only four new owned controls
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          python -B - <<'PY'
+          import hashlib,json,pathlib,sys,unittest
+          root=pathlib.Path("qualification/wsp_renewal_upper_postprocess_20261130")
+          p=json.loads((root/"DRIVER_PROTOCOL.json").read_bytes())
+          for name,sha in p["control_sources"].items():assert hashlib.sha256((root/name).read_bytes()).hexdigest()==sha
+          assert hashlib.sha256((root/"INPUT_MEMBERS.json").read_bytes()).hexdigest()==p["input_members_sha256"]
+          directories={str(root)}
+          for item in p["control_dependencies"]:
+              path=pathlib.Path(item["path"]);assert hashlib.sha256(path.read_bytes()).hexdigest()==item["sha256"],str(path)
+              directories.add(str(path.parent))
+          sys.path[:0]=sorted(directories)
+          result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover(str(root),pattern="test_owned_retained.py"))
+          if not result.wasSuccessful():raise SystemExit(1)
+          PY
