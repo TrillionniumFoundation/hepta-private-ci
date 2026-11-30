@@ -1,0 +1,48 @@
+--- precision.py
++++ precision_portability.py
+@@ -46,7 +46,7 @@
+ 
+ 
+ @torch.no_grad()
+-def run(seed, corpus, y, parent, archive):
++def run(seed, corpus, y, parent, archive, comparison):
+     assert sha(parent.read_bytes()) == EXPECTED[seed][0]
+     assert hashlib.sha256(archive.read_bytes()).hexdigest() == DIGEST[seed]
+     with zipfile.ZipFile(archive) as z:
+@@ -62,7 +62,9 @@
+     full32 = torch.cat([trajectory(model,b)[0][:,:,:6] for b in corpus.split(48)]).double()
+     scored32 = design(full32.flatten(1),norm) @ w
+     archived_drift = (scored32 - historical).abs().max().item()
+-    assert archived_drift < 1e-10
++    passes_source_tolerance = archived_drift < 1e-10
++    if not passes_source_tolerance and not comparison:
++        raise ValueError(f"Seed {seed} exceeds reference replay tolerance: {archived_drift:.12g}")
+     model.double()
+     inverse = [torch.linalg.pinv(c.input_projection.weight.T) for c in model.cells]
+     marks = torch.cat([trajectory(model,b.double())[0][:,:,:6] for b in corpus.split(48)])
+@@ -89,6 +91,8 @@
+             "max_logit_change_vs_f64":(scored-ref).abs().max().item(),
+         }
+     return {"archived_logit_replay_max_error":archived_drift,
++            "archived_replay_passes_1e_10":passes_source_tolerance,
++            "f32_vs_historical_f32_prediction_changes":(scored32.argmax(1)!=historical.argmax(1)).sum().item(),
+             "f64_vs_historical_f32_prediction_changes":(ref.argmax(1)!=historical.argmax(1)).sum().item(),
+             "wire_shapes":list(marks.shape),"precision":summary}
+ 
+@@ -96,13 +100,15 @@
+ def main():
+     p=argparse.ArgumentParser()
+     p.add_argument("work",type=Path)
++    p.add_argument("--cross-runtime", action="store_true",
++                   help="Also record sensitivity if this runtime misses the original replay tolerance")
+     args=p.parse_args()
+     torch.set_num_threads(1)
+     torch.set_num_interop_threads(1)
+     torch.use_deterministic_algorithms(True)
+     _,_,held,y,src=read_inputs(args.work/"corpus")
+     assert src["archive_sha256"]=="3c8c83404289c49631605421830872be337d92d887e61798385aacbe9423010d"
+-    results = {seed:run(seed,held,y,args.work/f"parent{seed}.pt",args.work/f"stream{seed}.zip") for seed in DIGEST}
++    results = {seed:run(seed,held,y,args.work/f"parent{seed}.pt",args.work/f"stream{seed}.zip",args.cross_runtime) for seed in DIGEST}
+     encoded = json.dumps(results,sort_keys=True,indent=2)
+     (args.work/"precision.json").write_text(encoded+"\n")
+     print(encoded)
