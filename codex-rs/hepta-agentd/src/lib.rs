@@ -47,6 +47,7 @@ mod runtime;
 mod runtime_tasks;
 mod shared_terminal_cell;
 mod shared_terminal_publication;
+mod shared_terminal_source_binding;
 mod state;
 pub use shared_terminal_cell::AgentdSharedReplayHostV1;
 pub use shared_terminal_cell::PublishedSharedTerminalCandidateV1;
@@ -256,3 +257,9 @@ pub use topology_plasticity_host::rollover_agentd_topology_writer_v1;
 use control::AgentdControlServer;
 use event_buffer::EventBuffer;
 use state::AgentdState;
+
+pub use shared_terminal_source_binding::DecisionReplayBindingErrorV1;
+pub use shared_terminal_source_binding::DecisionReplayBindingV1;
+pub use shared_terminal_source_binding::SignedDecisionReplayBindingV1;
+pub use shared_terminal_source_binding::decision_replay_binding_payload_v1;
+pub use shared_terminal_source_binding::verify_decision_replay_bindings_v1;
