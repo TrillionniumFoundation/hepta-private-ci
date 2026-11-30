@@ -165,9 +165,9 @@
       }
     ],
     "total_worlds": 8192,
-    "job_worlds": 128,
-    "jobs": 64,
-    "order": "Thirty-two IID blocks, then thirty-two OOD blocks; fixed world order within each",
+    "job_worlds": 64,
+    "jobs": 128,
+    "order": "Sixty-four IID blocks, then sixty-four OOD blocks; fixed64-world order within each",
     "entropy_calls": 1,
     "entropy_bytes": 262144,
     "per_world_seed_bytes": 32,
@@ -187,9 +187,9 @@
     "entropy_seal": null,
     "worlds_seal": null,
     "collision_rule": "Whole study refusal; no replacement, rejection-sampling loop, redraw or selected subset",
-    "freeze_order": "All source, four heads, budgets, capacity/profile, complete history and statistics before entropy; complete8192 schedules and all64 programs before any graph/head call",
+    "freeze_order": "All source, four heads, budgets, capacity/profile, complete history and statistics before entropy; complete8192 schedules and all128 programs before any fresh graph/head call",
     "not_a_claim_of_IID_conditional_on_operational_success": true,
-    "partition_status": "TENTATIVE_128_STATE_BOUND_ONLY; complete byte and CPU qualification still required before entropy"
+    "partition_status": "PLANNED_64_WITH_COMPLETE_SCHEMA_BYTE_BOUND; future exact source match and physical/CPU qualification still required before entropy"
   },
   "statistics": {
     "primary_contrasts": [
@@ -277,10 +277,10 @@
     "per_job_provider_wall_seconds": 600,
     "per_job_collection_cpu_seconds": 240,
     "per_job_collection_wall_seconds": 300,
-    "total_science_cpu_ceiling_seconds": 30720,
-    "total_science_wall_ceiling_seconds": 34560,
-    "total_collection_cpu_ceiling_seconds": 15360,
-    "total_collection_wall_ceiling_seconds": 19200,
+    "total_science_cpu_ceiling_seconds": 61440,
+    "total_science_wall_ceiling_seconds": 69120,
+    "total_collection_cpu_ceiling_seconds": 30720,
+    "total_collection_wall_ceiling_seconds": 38400,
     "state_cap_per_job": 312500,
     "state_cap_total": 10788864,
     "scientific_workspace_bytes": 671088640,
@@ -290,7 +290,7 @@
     "group_bytes": 469762048,
     "declared_scientific_bytes": 511705088,
     "provider_output_bytes_per_job": 536870912,
-    "provider_output_bytes_total": 34359738368,
+    "provider_output_bytes_total": 68719476736,
     "scientific_artifacts": 32,
     "failure_rule": "Retain every completed/raw prefix and cost; no replacement world, new seed or retry. Any unknown process/cleanup blocks further dispatch and inference.",
     "total_state_cap_scope": "New pre-entropy design revision:8192 times proven1317 path-node bound; old four512-world study unchanged",
@@ -301,18 +301,32 @@
       "bytes": 3592,
       "sha256": "0fc3a49ce733873f35cbb069afc918138d9fa567628a3577a8cac3419ff61335"
     },
-    "worst_states_per_128_world_job": 168576,
-    "partition_is_not_byte_or_completion_qualification": true,
-    "not_a_guarantee_of_all128_capacity_or_20hour_completion": true
+    "partition_is_not_byte_or_completion_qualification": false,
+    "worst_states_per_64_world_job": 84288,
+    "not_a_guarantee_of_all64_physical_or_20hour_completion": true,
+    "complete_schema_bound_does_not_qualify_future_source_or_CPU": true,
+    "retention_schema_bound": {
+      "file": "retention_bound.mjs",
+      "bytes": 7586,
+      "sha256": "ae92c0d5343c3d0be525acee5dda4e74735e49ab3b6bab35e9ee90104afb6dc1",
+      "current_bytes": 6479243,
+      "groups_bytes": 414680324,
+      "group_margin_bytes": 55081724,
+      "ledger_bytes": 581808,
+      "manifest_bytes": 34048,
+      "provider_output_with_overhead_bytes": 481789188,
+      "compression_assumed": false,
+      "physical_preflight_completed": false
+    }
   },
   "blockers": [
     "Fourth damped head and complete canonical model are not yet constructed, serialized, reloaded and sealed.",
-    "Four-arm paired source, exact mixture/tail implementation and new64-code assembler are not yet qualified.",
+    "Four-arm paired source, exact mixture/tail implementation and new128-code assembler are not yet qualified.",
     "Four-arm durable layout has no pre-entropy physical-capacity qualification; existing three-arm437 measurement is insufficient.",
     "Complete6324 history and unique controller/entropy identity are not sealed.",
-    "New64-job Kaggle parameterization, whole-file collection authority and current resource admission are not qualified.",
+    "New128-job Kaggle parameterization, whole-file collection authority and current resource admission are not qualified.",
     "Original first upper Kaggle job has an actual scientific refusal; that independent study's failure is not permission to replace its code or reuse its seeds.",
-    "Tentative128-world partition satisfies the structural state cap only; complete four-arm per-section bytes,480CPU completion feasibility and durable transfer/offload still need pre-entropy qualification."
+    "The explicit64-world schema bound must match final four-arm source; original-world physical/CPU/I/O preflight and complete source/owner closure remain required before entropy."
   ],
   "actual_new_entropy": 0,
   "actual_new_head_constructions": 0,

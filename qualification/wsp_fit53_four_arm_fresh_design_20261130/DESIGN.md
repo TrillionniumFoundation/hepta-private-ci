@@ -27,9 +27,9 @@ The original calibration and ray execution costs remain in the report: whole wai
 
 ## Fixed population and sample size
 
-There are two strata, fit53/IID and fit53/OOD, with **4,096 worlds each**. The tentative revision uses64 sequential jobs, each receiving a predetermined block of128; the first32 are IID and the next32 OOD. The exact public-state path bound is1317 per world, so128 worlds require at most168,576 states, below the unchanged312,500 per-job state cap. This partition remains conditional on complete byte and CPU capacity qualification before entropy. The block partition does not change the stratum sample size or test. All four arms share each complete world, graph, semantic input, H and own-law reference, so within-world differences remove schedule variability without comparing different worlds.
+There are two strata, fit53/IID and fit53/OOD, with **4,096 worlds each**. The current revision uses128 sequential jobs, each receiving a predetermined block of64; the first64 are IID and the next64 OOD. The exact public-state path bound is1317 per world, so64 worlds require at most84,288 states, below the unchanged312,500 per-job state cap. The explicit byte-schema bound below supports this mapping; final source matching and physical/CPU qualification remain necessary before entropy. The block partition does not change the stratum sample size or test. All four arms share each complete world, graph, semantic input, H and own-law reference, so within-world differences remove schedule variability without comparing different worlds.
 
-One OS entropy request produces exactly262,144 bytes, split into8,192 ordered32-byte seeds. Each seed initializes a fresh original PCG64 sampler; no single long PRNG stream is assumed mathematically independent. The complete entropy, all schedules, the64 partitions and all64 complete source programs must be durably sealed before the first graph or model call.
+One OS entropy request produces exactly262,144 bytes, split into8,192 ordered32-byte seeds. Each seed initializes a fresh original PCG64 sampler; no single long PRNG stream is assumed mathematically independent. The complete entropy, all schedules, the128 partitions and all128 complete source programs must be durably sealed before the first graph or model call.
 
 The exclusion history is the authenticated original4,276 fingerprints plus the already sealed2,048 upper-study fingerprints, a6,324-element disjoint union. Any collision with that history or within the new draw aborts the whole draw. There is no replacement, redraw, favorable subset, additional sample after a weak result, or substitution of the new fit53 study for an existing fit11/23 job. The statistical guarantee is unconditional over the original independent draw; intersecting it with operational success cannot increase false-report probability. It is not a claim of coverage conditional on surviving a collision/operational screen.
 
@@ -66,13 +66,59 @@ The sample size has a distribution-free cost that cannot be dismissed by the sma
 
 ## Work, retention and resource mapping
 
-Expected complete work is8,192 full graphs/own-optimal DPs/semantic-H evaluations,32,768 cached four-head calls and F64 policy DPs, and24,576 exact candidate-vs-KEEP certificates (49,152 exact policy DPs and24,576 occupancy passes). EDIT−damped-GD statistics use the already saved actual utilities; its exact initial difference can also be derived from the two saved exact KEEP-relative certificate differences without another DP. All attempted and completed work is retained. Actual counts may exceed nominal setup assumptions only where the predeclared source explicitly charges them; no repeated scientific call is allowed to repair a failure.
+Expected complete work is8,192 full graphs/own-optimal DPs/semantic-H evaluations,
+32,768 cached four-head calls and F64 policy DPs, and24,576 exact candidate-vs-KEEP
+certificates (49,152 exact policy DPs and24,576 occupancy passes). EDIT-minus-damped
+statistics use the saved actual utility words. Its exact initial difference may
+be derived from the two saved KEEP-relative certificate differences with no
+additional DP. No completed call is repeated to repair a failure.
 
-Each tentative128-world job retains the original graph, X/H, all four raw six-score/logit/belief arrays, actions/values/occupancies and certificates in the same durable CURRENT/append-frame design. Limits remain: perworld32MiB, perframe group64MiB, groups448MiB,32 declared scientific files488MiB, full provider output512MiB, and science workspace640MiB. The qualified Kaggle envelope separately reserves1280MiB for scientific plus exported copies. Adding an arm requires an explicit new byte/work-capacity preflight before entropy; the prior437-world/three-arm measurement does not certify this four-arm layout or a complete128-world four-arm batch.
+The current pre-entropy revision chooses **64 worlds per job,128 sequential
+jobs**,64 IID then64 OOD. It keeps the existing lossless CURRENT and append-frame
+semantics. No extra serializer, compression-ratio assumption or state omission
+is introduced to fit128 worlds. All4,096 original planned samples per stratum
+remain; neither the arms nor statistics change.
 
-The tentative64 sequential jobs retain the original per-job science480CPU/540wall, group-owner590wall/provider600wall and independent collection/semantic-readback240CPU/300wall. Aggregate ceilings are30,720 scientific CPU seconds and34,560 scientific wall seconds, plus15,360 readback CPU seconds and19,200 readback wall seconds. The new total structural state cap is10,788,864=8192×1317; this explicitly supersedes this design's earlier5,000,000 proposal and changes no old-study limit. These are additive budget ceilings, not a measured20-hour result or a completion guarantee. The full source/environment/installer and final packaging costs are inside each scientific clock. Provider queue time, control/transport, release and local preparation are separately retained. Maximum retained output is32GiB plus explicitly accounted metadata/private source custody; local collection must durably offload verified whole objects before the next job rather than assume the current small scratch disk can hold this study.
+`RETENTION_BOUND.md` gives a complete explicit schema bound of6,479,243 bytes
+per successful four-arm world and414,680,324 bytes for all64 framed worlds,
+leaving55,081,724 bytes below the existing448MiB group cap. It accounts for both
+original and normalized graphs, all X/H and four-arm raw arrays, three exact
+certificates,36 synchronous checkpoints and the final duplicate report. Ledger
+and manifest upper bounds are581,808 and34,048 bytes. Adding the separate32MiB
+failed CURRENT, both4MiB metadata limits and24MiB provider/log allowance gives
+481,789,188 bytes below512MiB. The4MiB transient pending manifest is charged to
+workspace separately. Science workspace640MiB and envelope1280MiB remain hard
+limits; the old install/science lifecycle reservation is not replaced by an
+artifact-only sum.
 
-Reuse the already qualified Kaggle group/cleanup/bootstrap implementation with a new frozen parameterization and new identities; do not mutate the old four-code table or bypass source/account/same-version/whole-output qualification. Any unknown ownership, failed cleanup, incomplete128-prefix, capacity refusal or numerical mismatch blocks inference and further scientific dispatch under this design. Completed prefixes remain available; there is no replacement world or fresh seed. The executable follow-up, final64 exact source sizes, owner parameters, capacity preflight, complete histories, four heads and resource admission remain blockers.
+These are source-derived schema bounds and four arithmetic controls, **not**
+a completed four-arm executable or cloud physical qualification. The new loop
+must match the stated field/count contract. A fixed old-world physical preflight
+must retain the actual new four-arm bytes, CPU and I/O before entropy. The old
+three-arm437-state measurement is insufficient for this step and cannot be
+multiplied into a rigorous cloud-seconds bound.
+
+Each new job retains science480CPU/540wall, owner590wall/provider600wall, and
+independent complete collection/semantic readback240CPU/300wall. Aggregate
+ceilings are61,440 science CPU seconds /69,120 science wall seconds, plus30,720
+readback CPU seconds /38,400 readback wall seconds. Their combined wall budgets
+total107,520 seconds, approximately29.87 hours, before provider queue, control,
+transport, release and local preparation. These are allowed ceilings, not
+measured work, a speed comparison or a20-hour completion claim. Complete
+provider output allowance is64GiB; verified whole jobs must be durably offloaded
+before the next job instead of accumulating them in small scratch storage.
+
+The structural cap remains10,788,864=8192*1317 total states and312,500 per job;
+64 worlds need at most84,288. All setup/source/environment/compiler/install,
+scientific work, fsync and final packaging stay in the job clock. Original
+historical costs and unknown terminal tails remain separate; inclusive counters
+are never summed as disjoint costs.
+
+Reuse the qualified Kaggle group/cleanup/bootstrap with a new source/profile
+and new identities. The old four512-world programs, schedules, quotas and failure
+history are unchanged. Unknown ownership, failed cleanup, incomplete64-prefix,
+capacity refusal or numerical mismatch blocks inference and further dispatch.
+There is no redraw, replacement world or silent budget increase.
 
 ## Evidence scope
 
@@ -80,4 +126,9 @@ This study concerns fit53's supplied finite CTMC/decoder law and two explicitly 
 
 ## Capacity revision remains a prerequisite
 
-`CAPACITY_PROOF.md` and the exact arithmetic record explain why256 and512 worlds cannot be admitted using the present312,500-state worst-case contract, and why128 is only a state-safe tentative choice. The unchanged448MiB group cap,32MiB CURRENT cap and480CPU limit are not certified by that state count. The earlier three-arm437-state measurement remains an observed comparison, not a universal four-arm bound. No64-job source, entropy, new head, world or provider request is sealed by this amendment.
+`CAPACITY_PROOF.md` preserves the original state-only512/256/128/64 comparison.
+`RETENTION_BOUND.md` is the later64-world byte analysis and current planned
+mapping. The complete four-arm source, physical preflight,128 sealed code
+bodies, exact histories, four-head cohort and current provider authority remain
+unqualified. No entropy, fourth-head construction or actual fresh model call
+has occurred under this revision.

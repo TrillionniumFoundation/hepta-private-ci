@@ -1,3 +1,5 @@
+> Historical state-only comparison retained from7dc7b5b9f1511407136a5fd10bba02d5e1058b30. The current DRAFT selects64 worlds using the later RETENTION_BOUND.md; this document's128-world discussion is not the active mapping.
+
 # Structural capacity of the new fit53 four-arm design
 
 This is a pre-entropy arithmetic and source analysis. It neither reads a model nor builds an evaluation graph. The old four fit11/23 batches remain unchanged.
