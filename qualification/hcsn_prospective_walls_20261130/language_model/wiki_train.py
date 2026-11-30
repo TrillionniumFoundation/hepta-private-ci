@@ -5,7 +5,6 @@ import math
 import os
 from pathlib import Path
 import time
-import numpy as np
 if __name__=="__main__":
     import sys
     from wiki_slots import lease,key_lease
@@ -15,7 +14,8 @@ if __name__=="__main__":
         _done=json.loads(_path.read_text())
         assert _done["arm"]==sys.argv[-3] and _done["seed"]==int(sys.argv[-2]) and "full_test" in _done["marks"]["8M"]
         raise SystemExit(0)
-    _lease=lease("wiki",3)
+    _lease=lease("wiki",2)
+import numpy as np
 import torch
 from torch import nn
 from torch.nn import functional as F
