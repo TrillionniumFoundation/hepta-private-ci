@@ -51,8 +51,8 @@ function integrateTime(f,m,N) {
   for(let j=0;j<N;j++){let theta=(j+0.5)*Math.PI/(2*N),sn=Math.sin(theta),cs=Math.cos(theta); sum+=f(m*sn*sn,m*cs*cs)*2*m*sn*cs;}
   return sum*Math.PI/(2*N);
 }
-function finiteResponse(nu,N=512,extraCost=0) {
-  let r=.08,delta=.02,sigma=.23,tax=.27,alpha=.6,m=1,C=6.39,P=61.68,q=.09;
+function finiteResponse(nu,N=512,extraCost=0,contract={}) {
+  const {r,delta,sigma,tax,alpha,m,C,P,q} = {r:.08,delta:.02,sigma:.23,tax:.27,alpha:.6,m:1,C:6.39,P:61.68,q:.09,...contract};
   let variance=sigma*sigma,mu=r-delta-variance/2,a=mu/variance;
   let beta=s=>(Math.sqrt(mu*mu+2*variance*s)-mu)/variance, kappa=s=>beta(s)+2*a;
   let z=s=>beta(s)+a;
@@ -195,4 +195,6 @@ function runChecks() {
   return { reduced, finiteMaturityQuadrature: exposure, staticCentral, nonlinearFiniteMaturity:coupled };
 }
 
-console.log(JSON.stringify(runChecks(), null, 2));
+if (require.main === module) console.log(JSON.stringify(runChecks(), null, 2));
+module.exports = { finiteResponse, Phi, phi };
+
