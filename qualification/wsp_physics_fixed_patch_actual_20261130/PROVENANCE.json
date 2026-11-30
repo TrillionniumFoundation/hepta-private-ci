@@ -1,0 +1,85 @@
+{
+  "schema": "hepta-public-physics-readback-v1",
+  "source_commit": "12f8288394a1dfc904c383c684b659234aaf804e",
+  "source_protocol_sha256": "d952536111a291d590857539e23b5e5139972cdb1cf5cd16d5c97b637716456b",
+  "run_id": 46351465436,
+  "job_id": 141625753041,
+  "artifact": {
+    "id": 15348265502,
+    "bytes": 2393323,
+    "sha256": "d6a2307edc7c18c72623b29a398402c8137c5eeb723df72c8b7e3fa8547c449e",
+    "members": 97,
+    "total_uncompressed_bytes": 4493820,
+    "all_crc_and_member_sha256_checked": true
+  },
+  "original_files": [
+    {
+      "name": "RESULT.json",
+      "bytes": 38235,
+      "sha256": "d7c983a5f9a1c3509dc926ec2568215a92a7d81a327e41a63ac7a82ffd396084",
+      "encoding": "base64"
+    },
+    {
+      "name": "MODEL_AUDIT.json",
+      "bytes": 12570,
+      "sha256": "e941af4856c59ed646e04e4e3d3f913a50dc66ee8d3cdc89aeeffff6b373ffd4",
+      "encoding": "base64"
+    },
+    {
+      "name": "ORIGINAL_METRICS.json",
+      "bytes": 797,
+      "sha256": "19a4771f89dd81a9903e471c9d9e7575e8fecf7185dcef297c04fecc2e6f8a26",
+      "encoding": "base64"
+    },
+    {
+      "name": "AUTHOR_EDIT_METRICS.json",
+      "bytes": 816,
+      "sha256": "714c59112e8f0c275b8158098f554c62f574b6a25d051936532ad95dec344159",
+      "encoding": "base64"
+    }
+  ],
+  "metadata_copy_format": "The four semantic JSON files are minified without dropping any field. ORIGINAL_BYTES.json preserves every original byte and its SHA256; the original CI files and artifact are not rewritten.",
+  "science_reexecution": false,
+  "readback_new_models": 0,
+  "original_work": {
+    "body_module_attempted": 80,
+    "body_module_completed": 80,
+    "classifier_module_attempted": 80,
+    "classifier_module_completed": 80,
+    "generator_calls": 0,
+    "jet_rows_attempted": 2560,
+    "jet_rows_completed": 2560,
+    "logits_batch_attempted": 80,
+    "logits_batch_completed": 80,
+    "neural_gradients": 0,
+    "optimizer_calls": 0,
+    "parameter_state_loads": 2
+  },
+  "interpretation": {
+    "fixed_historical_test_jets": 640,
+    "jet_evaluations": 2560,
+    "batch32_forward_calls": 80,
+    "fresh_holdout": false,
+    "full_paper": false,
+    "Hepta_model_quality": false,
+    "generator_gates_replayed": false
+  },
+  "retrieval": {
+    "first_attempt": {
+      "status": "HTTP403_LINK_EXPIRED_BEFORE_FIRST_COMPLETE_ARTIFACT",
+      "completed_artifacts": 0,
+      "metadata_sha256": "79abf756f4356c1746afb4703929110e0bb34c40a69bf10208f8857c7e939db3",
+      "self_cpu_cumulative": 0.119034,
+      "wall_after_imports": 3.06695975799812,
+      "second_artifact_requested": false
+    },
+    "second_attempt": {
+      "status": "COMPLETE",
+      "completed_artifacts": 2,
+      "whole_readback_sha256": "a1625cef30070335eba2758eb01a522c58bd3b5c8b89d77f2224d3bb2ff0bdf1",
+      "self_cpu_cumulative": 0.121761,
+      "wall_after_imports": 34.894040262995986,
+      "cost_scope": "Two existing public ZIPs, includes FMA build; not the original scientific runtime. Host/API transport tail is not measured as zero."
+    }
+  }
+}
