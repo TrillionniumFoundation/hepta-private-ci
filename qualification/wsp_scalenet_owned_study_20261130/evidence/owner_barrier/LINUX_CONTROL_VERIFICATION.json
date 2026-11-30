@@ -1,0 +1,293 @@
+{
+  "run_id": 46405187801,
+  "job_id": 141801602345,
+  "source_commit": "a6e3498eae70bc924fd6e6f81d64d6e46967adf0",
+  "run_attempt": 1,
+  "full_log": {
+    "bytes": 17078,
+    "sha256": "cd820ba022a651ec224d747c4e5d235eef80fc9dab85cbc6373c420be3075258"
+  },
+  "result": {
+    "actual_waited_child_system_cpu_seconds": 0.025547,
+    "actual_waited_child_user_cpu_seconds": 0.039112,
+    "gpu_jobs": 0,
+    "observations": [
+      {
+        "call_index": 0,
+        "error": null,
+        "result": {
+          "cleanup_certain": false,
+          "error_count": 1,
+          "errors": [
+            {
+              "message": "manufactured pidfd failure",
+              "type": "OSError",
+              "where": "launch_or_observe"
+            }
+          ],
+          "observed_wall_seconds": 0.011485927000002505,
+          "official_outer_group_cleanup_verified_here": false,
+          "official_process_group": 1910,
+          "reason": null,
+          "same_official_process_group": true,
+          "scientific_cost_complete": true,
+          "scientific_cpu_seconds": 0.00106,
+          "scientific_wall_seconds": 0.011485927000002505,
+          "status": "UNKNOWN_CLEANUP",
+          "unexpected_descendants": [],
+          "waited_cpu_seconds": 0.00106,
+          "waited_usage": [
+            {
+              "max_rss_kib": 18064,
+              "pid": 2097,
+              "system_cpu_seconds": 0.00106,
+              "user_cpu_seconds": 0
+            }
+          ],
+          "worker_exit_code": null,
+          "worker_pid": 2097,
+          "worker_reaped": true,
+          "worker_signal": 9,
+          "worker_started": true
+        }
+      },
+      {
+        "call_index": 1,
+        "error": null,
+        "result": {
+          "cleanup_certain": false,
+          "error_count": 1,
+          "errors": [
+            {
+              "message": "manufactured lost wait4 receipt",
+              "type": "ChildProcessError",
+              "where": "worker_wait4"
+            }
+          ],
+          "observed_wall_seconds": 0.01813618799999972,
+          "official_outer_group_cleanup_verified_here": false,
+          "official_process_group": 1910,
+          "reason": null,
+          "same_official_process_group": true,
+          "scientific_cost_complete": false,
+          "scientific_cpu_seconds": null,
+          "scientific_wall_seconds": null,
+          "status": "UNKNOWN_CLEANUP",
+          "unexpected_descendants": [],
+          "waited_cpu_seconds": 0,
+          "waited_usage": [],
+          "worker_exit_code": null,
+          "worker_pid": 2098,
+          "worker_reaped": false,
+          "worker_signal": null,
+          "worker_started": true
+        }
+      },
+      {
+        "call_index": 2,
+        "error": null,
+        "result": {
+          "cleanup_certain": true,
+          "errors": [],
+          "observed_wall_seconds": 0.11201816499999495,
+          "official_outer_group_cleanup_verified_here": false,
+          "official_process_group": 1910,
+          "reason": "worker_wall_limit",
+          "same_official_process_group": true,
+          "scientific_cost_complete": true,
+          "scientific_cpu_seconds": 0.011494999999999998,
+          "scientific_wall_seconds": 0.11201816499999495,
+          "status": "TIMED_OUT",
+          "unexpected_descendants": [],
+          "waited_cpu_seconds": 0.011494999999999998,
+          "waited_usage": [
+            {
+              "max_rss_kib": 18228,
+              "pid": 2099,
+              "system_cpu_seconds": 0.005225,
+              "user_cpu_seconds": 0.0062699999999999995
+            }
+          ],
+          "worker_exit_code": null,
+          "worker_pid": 2099,
+          "worker_reaped": true,
+          "worker_signal": 9,
+          "worker_started": true
+        }
+      },
+      {
+        "call_index": 3,
+        "error": null,
+        "result": {
+          "cleanup_certain": true,
+          "errors": [],
+          "observed_wall_seconds": 0.031141942000004974,
+          "official_outer_group_cleanup_verified_here": false,
+          "official_process_group": 1910,
+          "reason": null,
+          "same_official_process_group": true,
+          "scientific_cost_complete": true,
+          "scientific_cpu_seconds": 0.011328999999999999,
+          "scientific_wall_seconds": 0.031141942000004974,
+          "status": "FAILED",
+          "unexpected_descendants": [
+            {
+              "pid": 2101,
+              "wait_status": 9
+            }
+          ],
+          "waited_cpu_seconds": 0.011328999999999999,
+          "waited_usage": [
+            {
+              "max_rss_kib": 18228,
+              "pid": 2100,
+              "system_cpu_seconds": 0.0042499999999999994,
+              "user_cpu_seconds": 0.006375
+            },
+            {
+              "max_rss_kib": 7240,
+              "pid": 2101,
+              "system_cpu_seconds": 0.000704,
+              "user_cpu_seconds": 0
+            }
+          ],
+          "worker_exit_code": 0,
+          "worker_pid": 2100,
+          "worker_reaped": true,
+          "worker_signal": null,
+          "worker_started": true
+        }
+      },
+      {
+        "call_index": 4,
+        "error": null,
+        "result": {
+          "cleanup_certain": true,
+          "errors": [],
+          "observed_wall_seconds": 0.020803348000001165,
+          "official_outer_group_cleanup_verified_here": false,
+          "official_process_group": 1910,
+          "reason": null,
+          "same_official_process_group": true,
+          "scientific_cost_complete": true,
+          "scientific_cpu_seconds": 0.011653,
+          "scientific_wall_seconds": 0.020803348000001165,
+          "status": "SUCCEEDED",
+          "unexpected_descendants": [],
+          "waited_cpu_seconds": 0.011653,
+          "waited_usage": [
+            {
+              "max_rss_kib": 18228,
+              "pid": 2102,
+              "system_cpu_seconds": 0.002913,
+              "user_cpu_seconds": 0.00874
+            }
+          ],
+          "worker_exit_code": 0,
+          "worker_pid": 2102,
+          "worker_reaped": true,
+          "worker_signal": null,
+          "worker_started": true
+        }
+      },
+      {
+        "call_index": 5,
+        "error": null,
+        "result": {
+          "cleanup_certain": true,
+          "errors": [],
+          "observed_wall_seconds": 0.02079383299999904,
+          "official_outer_group_cleanup_verified_here": false,
+          "official_process_group": 1910,
+          "reason": null,
+          "same_official_process_group": true,
+          "scientific_cost_complete": true,
+          "scientific_cpu_seconds": 0.011574,
+          "scientific_wall_seconds": 0.02079383299999904,
+          "status": "FAILED",
+          "unexpected_descendants": [],
+          "waited_cpu_seconds": 0.011574,
+          "waited_usage": [
+            {
+              "max_rss_kib": 18232,
+              "pid": 2103,
+              "system_cpu_seconds": 0.002104,
+              "user_cpu_seconds": 0.00947
+            }
+          ],
+          "worker_exit_code": 7,
+          "worker_pid": 2103,
+          "worker_reaped": true,
+          "worker_signal": null,
+          "worker_started": true
+        }
+      }
+    ],
+    "original_private_models": 0,
+    "provider_calls": 0,
+    "schema": "hepta-scalenet-owner-linux-controls-v1",
+    "scope": "Manufactured admission and real short Linux process controls only",
+    "self_cpu_seconds": 0.038781288000000004,
+    "success": true,
+    "tests": 4,
+    "wall_seconds": 0.4686295129999962
+  },
+  "readback": [
+    {
+      "path": "qualification/wsp_scalenet_owner_barrier_20261130/gpu_supervisor.py",
+      "match": true,
+      "bytes": 15415,
+      "sha256": "79986eef5c1eb447b8b445ccd70290c1df076ffa63e3facae77b75f0a4af3e54",
+      "error": false
+    },
+    {
+      "path": "qualification/wsp_scalenet_owner_barrier_20261130/parent_admission.py",
+      "match": true,
+      "bytes": 11744,
+      "sha256": "fcf35482bf7d75adc12e874e878e6c0ffd4d43ab4b0344e0098c9e11edd570c3",
+      "error": false
+    },
+    {
+      "path": "qualification/wsp_scalenet_owner_barrier_20261130/test_owner_barrier.py",
+      "match": true,
+      "bytes": 9363,
+      "sha256": "34d2fe3c60995ed756258f28865c33e4016fa87c646299abea186b63658882e8",
+      "error": false
+    },
+    {
+      "path": "qualification/wsp_scalenet_owner_barrier_20261130/CONTROL_SOURCE_PINS.json",
+      "match": true,
+      "bytes": 692,
+      "sha256": "ad50f2b4d6600c4d29952e3c26b588967bcd3d210d2adf1208cf3c68ef399a24",
+      "error": false
+    },
+    {
+      "path": "qualification/wsp_scalenet_owner_barrier_20261130/LOCAL_CONTROL_HISTORY.json",
+      "match": true,
+      "bytes": 11914,
+      "sha256": "2ac2ba9d00df5820f09de3b313e1889da2b7017d4457eeff308027810a29eb99",
+      "error": false
+    },
+    {
+      "path": "qualification/wsp_scalenet_owner_barrier_20261130/README.md",
+      "match": true,
+      "bytes": 1157,
+      "sha256": "61581bcf4848dc319abc4732e0f8cf02af525e6afdac8a091ac95b3ebe1d5883",
+      "error": false
+    },
+    {
+      "path": ".github/workflows/wsp-scalenet-owner-controls.yml",
+      "match": true,
+      "bytes": 1607,
+      "sha256": "3821ee56cc585c8769336b18fcdf9ae2155e631f3292343462563a4d01f3daa2",
+      "error": false
+    },
+    {
+      "path": "qualification/wsp_scalenet_owner_barrier_20261130/run_controls.py",
+      "match": true,
+      "bytes": 1822,
+      "sha256": "f6375df370974be77bdb0af7f851cc0ad7fd3240169dc12e98741675d24cc039",
+      "error": false
+    }
+  ]
+}

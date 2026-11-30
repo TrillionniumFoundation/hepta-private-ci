@@ -1,161 +1,199 @@
 {
-  "schema": "hepta-scalenet-owned-dependency-source-provenance-v1",
-  "repository": "TrillionniumFoundation/hepta-private-ci",
   "copy_mode": "exact original complete UTF-8 source bytes; no code transformations",
-  "original_private_checkpoint_qualification": false,
   "dependencies": {
-    "vendor/model_source.py": {
-      "source_commit": "021160188619a37c7dc1122b1e59bcb76655462c",
-      "source_path": "qualification/wsp_model_source_loader_20261130/model_source.py",
-      "source": {
-        "bytes": 9705,
-        "sha256": "f3389f55e2328050f5f2de66b5834944417c8dee058a2ec32b8a3e5ee27fb152"
-      },
-      "pull_request": 7604,
-      "public_manufactured_controls": {
+    "gpu_supervisor.py": {
+      "actual_original_gpu_model_calls": 0,
+      "actual_provider_authority": false,
+      "public_controls": {
+        "count": 4,
+        "real_short_linux_process_observations": 6,
         "status": "PASS",
-        "count": 5,
-        "workflow_run_id": 46377783815,
-        "workflow_job_id": 141709311098,
-        "whole_log_sha256": "bac52e7337f76ac3003b2f3ca8bfb26335faab10f3aa4e6440bda464697f273f"
+        "whole_log_sha256": "cd820ba022a651ec224d747c4e5d235eef80fc9dab85cbc6373c420be3075258",
+        "workflow_job_id": 141801602345,
+        "workflow_run_id": 46405187801
       },
-      "original_private_model_calls": 0
+      "pull_request": 7639,
+      "source": {
+        "bytes": 15415,
+        "sha256": "79986eef5c1eb447b8b445ccd70290c1df076ffa63e3facae77b75f0a4af3e54"
+      },
+      "source_commit": "a6e3498eae70bc924fd6e6f81d64d6e46967adf0",
+      "source_path": "qualification/wsp_scalenet_owner_barrier_20261130/gpu_supervisor.py"
     },
-    "vendor/model_assets.py": {
-      "source_commit": "a6b6e27ad39621fdff38782c6bed52d55c527b7e",
-      "source_path": "qualification/wsp_model_assets_20261130/model_assets.py",
-      "source": {
-        "bytes": 13473,
-        "sha256": "248b1497300843e467fb2fd3b675849fdaccb7514a639d8ff6df840b50b03ede"
-      },
-      "pull_request": 7618,
-      "public_manufactured_controls": {
+    "parent_admission.py": {
+      "actual_original_gpu_model_calls": 0,
+      "actual_provider_authority": false,
+      "public_controls": {
+        "count": 4,
+        "real_short_linux_process_observations": 6,
         "status": "PASS",
-        "count": 5,
-        "workflow_run_id": 46396603103,
-        "workflow_job_id": 141772101067,
-        "whole_log_sha256": "a6f3baa3c8fdb36915c4ce0851f1efafccf7af3ee1731935d248ee2f0a7c192c"
+        "whole_log_sha256": "cd820ba022a651ec224d747c4e5d235eef80fc9dab85cbc6373c420be3075258",
+        "workflow_job_id": 141801602345,
+        "workflow_run_id": 46405187801
       },
-      "original_private_model_calls": 0
+      "pull_request": 7639,
+      "source": {
+        "bytes": 11744,
+        "sha256": "fcf35482bf7d75adc12e874e878e6c0ffd4d43ab4b0344e0098c9e11edd570c3"
+      },
+      "source_commit": "a6e3498eae70bc924fd6e6f81d64d6e46967adf0",
+      "source_path": "qualification/wsp_scalenet_owner_barrier_20261130/parent_admission.py"
     },
     "vendor/affine_readout.py": {
-      "source_commit": "581f01e043bc80cf44f968673ab118af2a419f1d",
-      "source_path": "qualification/wsp_affine_readout_20261130/affine_readout.py",
+      "original_private_model_calls": 0,
+      "public_manufactured_controls": {
+        "count": 3,
+        "status": "PASS",
+        "whole_log_sha256": null,
+        "workflow_job_id": 141674627559,
+        "workflow_run_id": 46366915569
+      },
+      "pull_request": 7574,
       "source": {
         "bytes": 6646,
         "sha256": "bf797f453225161d214fa445a79b6ed8a248cffe40266d02902ccc75e1334b3d"
       },
-      "pull_request": 7574,
-      "public_manufactured_controls": {
-        "status": "PASS",
-        "count": 3,
-        "workflow_run_id": 46366915569,
-        "workflow_job_id": 141674627559,
-        "whole_log_sha256": null
-      },
-      "original_private_model_calls": 0
-    },
-    "vendor/controlled_head_training.py": {
-      "source_commit": "7b02acb9008562c2b44e02412979b2c1cd96e3c4",
-      "source_path": "qualification/wsp_controlled_head_training_20261130/controlled_head_training.py",
-      "source": {
-        "bytes": 6676,
-        "sha256": "7c1d874d4b6e797e64d6436a6fc93416dee2d6bf4413024b7f6a2734e6a21554"
-      },
-      "pull_request": 7624,
-      "public_manufactured_controls": {
-        "status": "PASS",
-        "count": 3,
-        "workflow_run_id": 46386792832,
-        "workflow_job_id": 141739036159,
-        "whole_log_sha256": "da77ea868cab17d52ae9b5ee65e3800f0105a0564e6b71aed3b73f828c9677bc"
-      },
-      "original_private_model_calls": 0
-    },
-    "vendor/feature_cache.py": {
-      "source_commit": "c3dd0bbe729179bef457f7fd4f91f8223dd23eeb",
-      "source_path": "qualification/wsp_model_feature_cache_20261130/feature_cache.py",
-      "source": {
-        "bytes": 11491,
-        "sha256": "3d1108d6041c0957e3bd5595557fc3dcfee460cf0261fcc40993da9de0393bcc"
-      },
-      "pull_request": 7616,
-      "public_manufactured_controls": {
-        "status": "PASS",
-        "count": 6,
-        "workflow_run_id": 46388027147,
-        "workflow_job_id": 141743170365,
-        "whole_log_sha256": "a6e31d08f74cb5f9ead6b3ca8cd22bfb9771e6c97e484704ddf2665ff08db717"
-      },
-      "original_private_model_calls": 0
-    },
-    "vendor/head_evaluation.py": {
-      "source_commit": "051043c6be1bf5b3f52c779f5ce58875eabd2d7a",
-      "source_path": "qualification/wsp_head_evaluation_20261130/head_evaluation.py",
-      "source": {
-        "bytes": 17456,
-        "sha256": "e32b990a4989711340f811fa182211ca41a6d481fe2364a0983067fb2ce3ef5c"
-      },
-      "pull_request": 7626,
-      "public_manufactured_controls": {
-        "status": "PASS",
-        "count": 5,
-        "workflow_run_id": 46388454368,
-        "workflow_job_id": 141744610749,
-        "whole_log_sha256": "ac024e80b2dcccb390fca042ebbb38a97a0e1f35fe433167839d094b14ca582e"
-      },
-      "original_private_model_calls": 0
-    },
-    "vendor/full_bp.py": {
-      "source_commit": "bfbd25f29d754e44685a24f7ddefdc96dba25b70",
-      "source_path": "qualification/wsp_model_full_bp_20261130/full_bp.py",
-      "source": {
-        "bytes": 13981,
-        "sha256": "e4d7db9ef3632244ecb4655c55d810f9f9239b76cc59d21ba135643952402a60"
-      },
-      "pull_request": 7627,
-      "public_manufactured_controls": {
-        "status": "PASS",
-        "count": 4,
-        "workflow_run_id": 46388566821,
-        "workflow_job_id": 141744987007,
-        "whole_log_sha256": "6f89bfe661c238af989b8452056e3e924c80786710a5b57b3b94e21b0b1e6162"
-      },
-      "original_private_model_calls": 0
+      "source_commit": "581f01e043bc80cf44f968673ab118af2a419f1d",
+      "source_path": "qualification/wsp_affine_readout_20261130/affine_readout.py"
     },
     "vendor/causal_probe.py": {
-      "source_commit": "fcc92e73c7162bd56c60ee91850d0a01206c58ac",
-      "source_path": "qualification/wsp_model_causal_probe_20261130/causal_probe.py",
+      "original_private_model_calls": 0,
+      "public_manufactured_controls": {
+        "count": 5,
+        "status": "PASS",
+        "whole_log_sha256": "9026e835b03e52b24f5c8b357811e10cc4ac8417b78a49c2a5fc0e3e3245b975",
+        "workflow_job_id": 141743354819,
+        "workflow_run_id": 46388083949
+      },
+      "pull_request": 7622,
       "source": {
         "bytes": 12568,
         "sha256": "b7e288fe44b8ec05f550aa5cd459e36d5cff2d8be3cf653cbef381c6ad572c59"
       },
-      "pull_request": 7622,
+      "source_commit": "fcc92e73c7162bd56c60ee91850d0a01206c58ac",
+      "source_path": "qualification/wsp_model_causal_probe_20261130/causal_probe.py"
+    },
+    "vendor/controlled_head_training.py": {
+      "original_private_model_calls": 0,
       "public_manufactured_controls": {
+        "count": 3,
         "status": "PASS",
-        "count": 5,
-        "workflow_run_id": 46388083949,
-        "workflow_job_id": 141743354819,
-        "whole_log_sha256": "9026e835b03e52b24f5c8b357811e10cc4ac8417b78a49c2a5fc0e3e3245b975"
+        "whole_log_sha256": "da77ea868cab17d52ae9b5ee65e3800f0105a0564e6b71aed3b73f828c9677bc",
+        "workflow_job_id": 141739036159,
+        "workflow_run_id": 46386792832
       },
-      "original_private_model_calls": 0
+      "pull_request": 7624,
+      "source": {
+        "bytes": 6676,
+        "sha256": "7c1d874d4b6e797e64d6436a6fc93416dee2d6bf4413024b7f6a2734e6a21554"
+      },
+      "source_commit": "7b02acb9008562c2b44e02412979b2c1cd96e3c4",
+      "source_path": "qualification/wsp_controlled_head_training_20261130/controlled_head_training.py"
+    },
+    "vendor/feature_cache.py": {
+      "original_private_model_calls": 0,
+      "public_manufactured_controls": {
+        "count": 6,
+        "status": "PASS",
+        "whole_log_sha256": "a6e31d08f74cb5f9ead6b3ca8cd22bfb9771e6c97e484704ddf2665ff08db717",
+        "workflow_job_id": 141743170365,
+        "workflow_run_id": 46388027147
+      },
+      "pull_request": 7616,
+      "source": {
+        "bytes": 11491,
+        "sha256": "3d1108d6041c0957e3bd5595557fc3dcfee460cf0261fcc40993da9de0393bcc"
+      },
+      "source_commit": "c3dd0bbe729179bef457f7fd4f91f8223dd23eeb",
+      "source_path": "qualification/wsp_model_feature_cache_20261130/feature_cache.py"
+    },
+    "vendor/full_bp.py": {
+      "original_private_model_calls": 0,
+      "public_manufactured_controls": {
+        "count": 4,
+        "status": "PASS",
+        "whole_log_sha256": "6f89bfe661c238af989b8452056e3e924c80786710a5b57b3b94e21b0b1e6162",
+        "workflow_job_id": 141744987007,
+        "workflow_run_id": 46388566821
+      },
+      "pull_request": 7627,
+      "source": {
+        "bytes": 13981,
+        "sha256": "e4d7db9ef3632244ecb4655c55d810f9f9239b76cc59d21ba135643952402a60"
+      },
+      "source_commit": "bfbd25f29d754e44685a24f7ddefdc96dba25b70",
+      "source_path": "qualification/wsp_model_full_bp_20261130/full_bp.py"
+    },
+    "vendor/head_evaluation.py": {
+      "original_private_model_calls": 0,
+      "public_manufactured_controls": {
+        "count": 5,
+        "status": "PASS",
+        "whole_log_sha256": "ac024e80b2dcccb390fca042ebbb38a97a0e1f35fe433167839d094b14ca582e",
+        "workflow_job_id": 141744610749,
+        "workflow_run_id": 46388454368
+      },
+      "pull_request": 7626,
+      "source": {
+        "bytes": 17456,
+        "sha256": "e32b990a4989711340f811fa182211ca41a6d481fe2364a0983067fb2ce3ef5c"
+      },
+      "source_commit": "051043c6be1bf5b3f52c779f5ce58875eabd2d7a",
+      "source_path": "qualification/wsp_head_evaluation_20261130/head_evaluation.py"
+    },
+    "vendor/model_assets.py": {
+      "original_private_model_calls": 0,
+      "public_manufactured_controls": {
+        "count": 5,
+        "status": "PASS",
+        "whole_log_sha256": "a6f3baa3c8fdb36915c4ce0851f1efafccf7af3ee1731935d248ee2f0a7c192c",
+        "workflow_job_id": 141772101067,
+        "workflow_run_id": 46396603103
+      },
+      "pull_request": 7618,
+      "source": {
+        "bytes": 13473,
+        "sha256": "248b1497300843e467fb2fd3b675849fdaccb7514a639d8ff6df840b50b03ede"
+      },
+      "source_commit": "a6b6e27ad39621fdff38782c6bed52d55c527b7e",
+      "source_path": "qualification/wsp_model_assets_20261130/model_assets.py"
+    },
+    "vendor/model_source.py": {
+      "original_private_model_calls": 0,
+      "public_manufactured_controls": {
+        "count": 5,
+        "status": "PASS",
+        "whole_log_sha256": "bac52e7337f76ac3003b2f3ca8bfb26335faab10f3aa4e6440bda464697f273f",
+        "workflow_job_id": 141709311098,
+        "workflow_run_id": 46377783815
+      },
+      "pull_request": 7604,
+      "source": {
+        "bytes": 9705,
+        "sha256": "f3389f55e2328050f5f2de66b5834944417c8dee058a2ec32b8a3e5ee27fb152"
+      },
+      "source_commit": "021160188619a37c7dc1122b1e59bcb76655462c",
+      "source_path": "qualification/wsp_model_source_loader_20261130/model_source.py"
     },
     "vendor/owned_metrics.py": {
-      "source_commit": "51d65b864da3d71ec3d0e2fb61e19af420a77692",
-      "source_path": "qualification/wsp_owned_metrics_20261130/owned_metrics.py",
+      "original_private_model_calls": 0,
+      "public_manufactured_controls": {
+        "count": 3,
+        "status": "PASS",
+        "whole_log_sha256": "234e40cc6e1a7a9fc8ffcc20fbbfd43c993740662d3bd4d67eceb9e94616ac67",
+        "workflow_job_id": 141758624126,
+        "workflow_run_id": 46392631061
+      },
+      "pull_request": 7630,
       "source": {
         "bytes": 11261,
         "sha256": "40828c84b38eeca98977301dd970c805d7594c85232a90487ff75c8ad7e1e1ab"
       },
-      "pull_request": 7630,
-      "public_manufactured_controls": {
-        "status": "PASS",
-        "count": 3,
-        "workflow_run_id": 46392631061,
-        "workflow_job_id": 141758624126,
-        "whole_log_sha256": "234e40cc6e1a7a9fc8ffcc20fbbfd43c993740662d3bd4d67eceb9e94616ac67"
-      },
-      "original_private_model_calls": 0
+      "source_commit": "51d65b864da3d71ec3d0e2fb61e19af420a77692",
+      "source_path": "qualification/wsp_owned_metrics_20261130/owned_metrics.py"
     }
-  }
+  },
+  "original_private_checkpoint_qualification": false,
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "schema": "hepta-scalenet-owned-dependency-source-provenance-v1"
 }

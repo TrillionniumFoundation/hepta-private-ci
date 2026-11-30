@@ -10,7 +10,7 @@
   "all_source_and_control_readback_complete": false,
   "external_runtime_qualification": null,
   "open_qualifications": [
-    "complete public source and evidence Git readback",
+    "freeze final controller and scientific source closure after actual external smokes",
     "actual whole-input runtime smoke",
     "actual fixed GPU numerical profile smoke",
     "external owner terminal/cleanup/cost/fetch admission for both Phase A runs",
@@ -32,10 +32,32 @@
     "soft_wall_seconds": 3000
   },
   "public_controls": {
+    "actual_study_owner_gate": {
+      "count": 2,
+      "evidence_commit": "cc8dab93b02095e0b59416963b0354b771bc1263",
+      "log": "evidence/owner_barrier/STUDY_GATE_FULL.log",
+      "provider_authority_established": false,
+      "record": "evidence/owner_barrier/STUDY_GATE_VERIFICATION.json",
+      "rejection_cases": 3,
+      "status": "PASS",
+      "target_source": {
+        "bytes": 27801,
+        "sha256": "55aac046b370a4b2731aaf300a1cd4effa1938d688490408311ecac35e73758c"
+      }
+    },
     "driver": {
       "count": 9,
       "log": "evidence/driver/LOCAL_CONTROLS_FINAL.log",
       "record": "evidence/driver/LOCAL_CONTROL_RESULT.json",
+      "status": "PASS"
+    },
+    "linux_owner": {
+      "count": 4,
+      "log": "evidence/owner_barrier/LINUX_CONTROL_FULL.log",
+      "observations": 6,
+      "provider_authority_established": false,
+      "record": "evidence/owner_barrier/LINUX_CONTROL_VERIFICATION.json",
+      "source_commit": "a6e3498eae70bc924fd6e6f81d64d6e46967adf0",
       "status": "PASS"
     },
     "paired": {
@@ -52,6 +74,10 @@
       "bytes": 7668,
       "sha256": "e15ea57748e3df61eda53a41e62a8b3995c7293c1d3d0fe4cc4bf7d74d186fb0"
     },
+    "gpu_supervisor.py": {
+      "bytes": 15415,
+      "sha256": "79986eef5c1eb447b8b445ccd70290c1df076ffa63e3facae77b75f0a4af3e54"
+    },
     "owned_io.py": {
       "bytes": 20297,
       "sha256": "2be6401fbbb3e23736ab503e3913863fbc7ada4e3f28945ad7d4db13efd62254"
@@ -64,6 +90,10 @@
       "bytes": 1984,
       "sha256": "183eb0c455c43bc66425556a21cdefb76b2409402ae828debc82b7121177f49d"
     },
+    "parent_admission.py": {
+      "bytes": 11744,
+      "sha256": "fcf35482bf7d75adc12e874e878e6c0ffd4d43ab4b0344e0098c9e11edd570c3"
+    },
     "science_profile.py": {
       "bytes": 2466,
       "sha256": "54581fc7b54b6ebb1135921ecf6b258ea68785cb6cec80b4e5c02200dade659b"
@@ -73,8 +103,8 @@
       "sha256": "3baf554fc0d5b2fe1884852451bab3fab075b76018e9014444e7decdab135051"
     },
     "study.py": {
-      "bytes": 25682,
-      "sha256": "e8e68032d562a6921f0534cd71e2b7dafa710546ba91fb9b28d9b1dc71a14055"
+      "bytes": 27801,
+      "sha256": "55aac046b370a4b2731aaf300a1cd4effa1938d688490408311ecac35e73758c"
     },
     "vendor/affine_readout.py": {
       "bytes": 6646,

@@ -15,6 +15,7 @@ import numpy as np
 import owned_io as IO
 import panels
 import selection as S
+import parent_admission as PA
 
 VENDOR = Path(__file__).resolve().parent / 'vendor'
 
@@ -252,6 +253,18 @@ class Study:
     def admit_parents(self):
         if set(self.config.get('parents', {})) != set(S.ARMS):
             raise ValueError('both whole original DEV observation packs')
+        admission_raw = self.config['parent_admission_canonical'].encode('utf-8')
+        science = dict(protocol_sha256=self.config['protocol_sha256'],
+            source_closure_sha256=S.digest(self.protocol['source_files']),
+            science_profile_sha256=S.digest(self.protocol['science_profile']),
+            panels_sha256=S.digest(self.panel_receipt))
+        qualification = self.protocol['external_runtime_qualification']
+        runtime = qualification['owner_runtime_contract']
+        if runtime['supervisor_source_sha256'] != qualification['owned_supervisor_source_sha256']:
+            raise ValueError('same independently qualified owner source in both runtime fields')
+        external_gate = PA.admit(admission_raw,
+            self.config['parent_admission_sha256'], science, runtime)
+        observed = {}
         self.parent_packs, parents = {}, {}
         for arm in S.ARMS:
             item = self.config['parents'][arm]
@@ -323,7 +336,26 @@ class Study:
                 if row['candidate_sha256'] != candidate['sha256'] or row['metric_sha256'] != metric['sha256']:
                     raise ValueError('sealed record candidate/metric identity')
             parents[arm] = seal
+            selected = {label: dict(selected_dev_id=key,
+                candidate_sha256=seal['records'][key]['candidate_sha256'],
+                metric_sha256=seal['records'][key]['metric_sha256'])
+                for label, key in seal['selected'].items()}
+            observed[arm] = dict(bindings=seal['bindings'],
+                completion_pin=IO.pin(completion_raw),
+                packs={name: {k: committed_packs[name][k] for k in ('bytes', 'sha256')}
+                    for name in PA.PACK_NAMES},
+                result_pin=IO.pin(result_raw), all_dev_seal_sha256=S.digest(seal),
+                selected_candidate_map_sha256=S.digest(selected))
         barrier = S.global_seal(parents)
+        binding = PA.match_contents(external_gate, observed, S.digest(barrier))
+        self.store.write('PARENT_ADMISSION.json', admission_raw)
+        self.store.json('PARENT_OWNER_BINDING.json', binding)
+        for arm in S.ARMS:
+            row = external_gate['admission']['parents'][arm]
+            for key, basename in (('owner_launch', 'OWNER_LAUNCH.json'),
+                    ('owner_final', 'OWNER_FINAL.json'), ('status', 'FORMAL_STATUS.json')):
+                self.store.write('parents/' + arm + '/' + basename,
+                                 row[key]['raw_utf8'].encode('utf-8'))
         written = self.store.json('ALL_DEV_GLOBAL_SEAL.json', barrier)
         if self.store.read(written['artifact']['path']) != IO.canonical(written['value']) + b'\n':
             raise ValueError('durable read-back global selection barrier')

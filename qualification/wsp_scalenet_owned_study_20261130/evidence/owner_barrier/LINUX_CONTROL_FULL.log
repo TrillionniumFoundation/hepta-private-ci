@@ -1,0 +1,146 @@
+﻿2026-11-30T11:00:14.1129238Z Current runner version: '2.338.2'
+2026-11-30T11:00:14.1145685Z ##[group]Runner Image Provisioner
+2026-11-30T11:00:14.1146309Z Hosted Compute Agent
+2026-11-30T11:00:14.1146662Z Version: 20261111.635
+2026-11-30T11:00:14.1147124Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T11:00:14.1147563Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T11:00:14.1148120Z Worker ID: {aaf9b267-f0be-4373-bf8e-0a82d4700ec1}
+2026-11-30T11:00:14.1148615Z Region: eastus2
+2026-11-30T11:00:14.1148952Z Cloud: Azure
+2026-11-30T11:00:14.1149312Z ##[endgroup]
+2026-11-30T11:00:14.1150081Z ##[group]Operating System
+2026-11-30T11:00:14.1150478Z Ubuntu
+2026-11-30T11:00:14.1150861Z 24.04.5
+2026-11-30T11:00:14.1151191Z LTS
+2026-11-30T11:00:14.1151494Z ##[endgroup]
+2026-11-30T11:00:14.1151880Z ##[group]Runner Image
+2026-11-30T11:00:14.1152303Z Image: ubuntu-24.04
+2026-11-30T11:00:14.1152686Z Version: 20261122.23.1
+2026-11-30T11:00:14.1153383Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-30T11:00:14.1154796Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-30T11:00:14.1155376Z ##[endgroup]
+2026-11-30T11:00:14.1156089Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T11:00:14.1157429Z Contents: read
+2026-11-30T11:00:14.1157881Z Metadata: read
+2026-11-30T11:00:14.1158253Z ##[endgroup]
+2026-11-30T11:00:14.1159925Z Secret source: Actions
+2026-11-30T11:00:14.1160493Z Cache mode: write
+2026-11-30T11:00:14.1160996Z Prepare workflow directory
+2026-11-30T11:00:14.1427110Z Prepare all required actions
+2026-11-30T11:00:14.1457549Z Getting action download info
+2026-11-30T11:00:14.3185594Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-11-30T11:00:14.5018065Z Complete job name: controls
+2026-11-30T11:00:14.5589820Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-11-30T11:00:14.5590321Z with:
+2026-11-30T11:00:14.5590622Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-11-30T11:00:14.5593034Z   token: ***
+2026-11-30T11:00:14.5593274Z   ssh-strict: true
+2026-11-30T11:00:14.5593516Z   ssh-user: git
+2026-11-30T11:00:14.5593761Z   persist-credentials: true
+2026-11-30T11:00:14.5594166Z   clean: true
+2026-11-30T11:00:14.5594416Z   sparse-checkout-cone-mode: true
+2026-11-30T11:00:14.5594703Z   fetch-depth: 1
+2026-11-30T11:00:14.5594943Z   fetch-tags: false
+2026-11-30T11:00:14.5595190Z   show-progress: true
+2026-11-30T11:00:14.5595442Z   lfs: false
+2026-11-30T11:00:14.5595673Z   submodules: false
+2026-11-30T11:00:14.5595926Z   set-safe-directory: true
+2026-11-30T11:00:14.5596273Z ##[endgroup]
+2026-11-30T11:00:14.7876006Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-11-30T11:00:14.7877107Z ##[group]Getting Git version info
+2026-11-30T11:00:14.7877607Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-11-30T11:00:14.7878187Z [command]/usr/bin/git version
+2026-11-30T11:00:14.7962896Z git version 2.56.1
+2026-11-30T11:00:14.7980031Z ##[endgroup]
+2026-11-30T11:00:14.7984858Z Temporarily overriding HOME='/home/runner/work/_temp/3475868e-bf57-4a15-a7d8-8665db27b146' before making global git config changes
+2026-11-30T11:00:14.7986077Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T11:00:14.7989322Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-11-30T11:00:14.8035593Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-11-30T11:00:14.8039676Z ##[group]Initializing the repository
+2026-11-30T11:00:14.8042954Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-11-30T11:00:14.8140562Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T11:00:14.8141343Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T11:00:14.8142141Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T11:00:14.8143076Z hint: call:
+2026-11-30T11:00:14.8143406Z hint:
+2026-11-30T11:00:14.8143854Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T11:00:14.8144481Z hint:
+2026-11-30T11:00:14.8144950Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T11:00:14.8145666Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T11:00:14.8146310Z hint:
+2026-11-30T11:00:14.8146653Z hint: 	git branch -m <name>
+2026-11-30T11:00:14.8147041Z hint:
+2026-11-30T11:00:14.8147573Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T11:00:14.8158228Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2026-11-30T11:00:14.8165302Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-11-30T11:00:14.8213776Z ##[endgroup]
+2026-11-30T11:00:14.8214658Z ##[group]Disabling automatic garbage collection
+2026-11-30T11:00:14.8216698Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T11:00:14.8244585Z ##[endgroup]
+2026-11-30T11:00:14.8245208Z ##[group]Setting up auth
+2026-11-30T11:00:14.8249331Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T11:00:14.8281571Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T11:00:14.8624509Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T11:00:14.8661344Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T11:00:14.8846693Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T11:00:14.8888889Z ##[endgroup]
+2026-11-30T11:00:14.8889409Z ##[group]Fetching the repository
+2026-11-30T11:00:14.8897504Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a6e3498eae70bc924fd6e6f81d64d6e46967adf0:refs/remotes/origin/research/wsp-scalenet-owner-controls-20261130-4cbd
+2026-11-30T11:00:23.4160726Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-11-30T11:00:23.4162821Z  * [new ref]         a6e3498eae70bc924fd6e6f81d64d6e46967adf0 -> origin/research/wsp-scalenet-owner-controls-20261130-4cbd
+2026-11-30T11:00:23.4166989Z ##[endgroup]
+2026-11-30T11:00:23.4168139Z ##[group]Determining the checkout info
+2026-11-30T11:00:23.4169443Z ##[endgroup]
+2026-11-30T11:00:23.4170177Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T11:00:23.4232002Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T11:00:23.4267128Z ##[group]Checking out the ref
+2026-11-30T11:00:23.4269116Z [command]/usr/bin/git checkout --progress --force -B research/wsp-scalenet-owner-controls-20261130-4cbd refs/remotes/origin/research/wsp-scalenet-owner-controls-20261130-4cbd
+2026-11-30T11:00:23.9806570Z Switched to a new branch 'research/wsp-scalenet-owner-controls-20261130-4cbd'
+2026-11-30T11:00:23.9810000Z branch 'research/wsp-scalenet-owner-controls-20261130-4cbd' set up to track 'origin/research/wsp-scalenet-owner-controls-20261130-4cbd'.
+2026-11-30T11:00:23.9831461Z ##[endgroup]
+2026-11-30T11:00:23.9881146Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T11:00:23.9911243Z a6e3498eae70bc924fd6e6f81d64d6e46967adf0
+2026-11-30T11:00:24.0081082Z ##[group]Run python3 -B - <<'PY'
+2026-11-30T11:00:24.0081354Z [36;1mpython3 -B - <<'PY'[0m
+2026-11-30T11:00:24.0081575Z [36;1mimport hashlib,json,os,pathlib,platform,signal[0m
+2026-11-30T11:00:24.0081882Z [36;1mp=json.loads(pathlib.Path('CONTROL_SOURCE_PINS.json').read_text())[0m
+2026-11-30T11:00:24.0082147Z [36;1mfor name,item in p['files'].items():[0m
+2026-11-30T11:00:24.0082508Z [36;1m    raw=pathlib.Path(name).read_bytes()[0m
+2026-11-30T11:00:24.0082776Z [36;1m    assert {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}==item,name[0m
+2026-11-30T11:00:24.0083091Z [36;1mchildren=pathlib.Path('/proc/self/task/%d/children'%os.getpid())[0m
+2026-11-30T11:00:24.0083380Z [36;1massert children.is_file(),'required Linux child view unavailable'[0m
+2026-11-30T11:00:24.0083677Z [36;1massert hasattr(os,'pidfd_open') and hasattr(signal,'pidfd_send_signal')[0m
+2026-11-30T11:00:24.0084193Z [36;1mprint(json.dumps({'python':platform.python_version(),'platform':platform.platform(),[0m
+2026-11-30T11:00:24.0084550Z [36;1m                  'private_model_inputs':0,'gpu_jobs':0,'provider_calls':0},sort_keys=True))[0m
+2026-11-30T11:00:24.0084793Z [36;1mPY[0m
+2026-11-30T11:00:24.0122365Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T11:00:24.0122588Z ##[endgroup]
+2026-11-30T11:00:24.0389814Z {"gpu_jobs": 0, "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39", "private_model_inputs": 0, "provider_calls": 0, "python": "3.12.3"}
+2026-11-30T11:00:24.0454351Z ##[group]Run python3 -B run_controls.py
+2026-11-30T11:00:24.0454595Z [36;1mpython3 -B run_controls.py[0m
+2026-11-30T11:00:24.0487601Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T11:00:24.0487825Z ##[endgroup]
+2026-11-30T11:00:24.4670185Z test_complete_chain_and_late_outer_failure (test_owner_barrier.AdmissionControls.test_complete_chain_and_late_outer_failure) ... ok
+2026-11-30T11:00:24.4977642Z test_pidfd_open_refusal_and_lost_wait_accounting (test_owner_barrier.ProcessControls.test_pidfd_open_refusal_and_lost_wait_accounting) ... ok
+2026-11-30T11:00:24.6414343Z test_timeout_and_adopted_orphan_are_not_success (test_owner_barrier.ProcessControls.test_timeout_and_adopted_orphan_are_not_success) ... ok
+2026-11-30T11:00:24.6840312Z test_wait4_success_and_nonzero_preserve_group (test_owner_barrier.ProcessControls.test_wait4_success_and_nonzero_preserve_group) ... ok
+2026-11-30T11:00:24.6840888Z 
+2026-11-30T11:00:24.6841109Z ----------------------------------------------------------------------
+2026-11-30T11:00:24.6841396Z Ran 4 tests in 0.220s
+2026-11-30T11:00:24.6841491Z 
+2026-11-30T11:00:24.6841585Z OK
+2026-11-30T11:00:24.6873006Z HEPTA_OWNER_CONTROLS {"actual_waited_child_system_cpu_seconds":0.025547,"actual_waited_child_user_cpu_seconds":0.039112,"gpu_jobs":0,"observations":[{"call_index":0,"error":null,"result":{"cleanup_certain":false,"error_count":1,"errors":[{"message":"manufactured pidfd failure","type":"OSError","where":"launch_or_observe"}],"observed_wall_seconds":0.011485927000002505,"official_outer_group_cleanup_verified_here":false,"official_process_group":1910,"reason":null,"same_official_process_group":true,"scientific_cost_complete":true,"scientific_cpu_seconds":0.00106,"scientific_wall_seconds":0.011485927000002505,"status":"UNKNOWN_CLEANUP","unexpected_descendants":[],"waited_cpu_seconds":0.00106,"waited_usage":[{"max_rss_kib":18064,"pid":2097,"system_cpu_seconds":0.00106,"user_cpu_seconds":0.0}],"worker_exit_code":null,"worker_pid":2097,"worker_reaped":true,"worker_signal":9,"worker_started":true}},{"call_index":1,"error":null,"result":{"cleanup_certain":false,"error_count":1,"errors":[{"message":"manufactured lost wait4 receipt","type":"ChildProcessError","where":"worker_wait4"}],"observed_wall_seconds":0.01813618799999972,"official_outer_group_cleanup_verified_here":false,"official_process_group":1910,"reason":null,"same_official_process_group":true,"scientific_cost_complete":false,"scientific_cpu_seconds":null,"scientific_wall_seconds":null,"status":"UNKNOWN_CLEANUP","unexpected_descendants":[],"waited_cpu_seconds":0,"waited_usage":[],"worker_exit_code":null,"worker_pid":2098,"worker_reaped":false,"worker_signal":null,"worker_started":true}},{"call_index":2,"error":null,"result":{"cleanup_certain":true,"errors":[],"observed_wall_seconds":0.11201816499999495,"official_outer_group_cleanup_verified_here":false,"official_process_group":1910,"reason":"worker_wall_limit","same_official_process_group":true,"scientific_cost_complete":true,"scientific_cpu_seconds":0.011494999999999998,"scientific_wall_seconds":0.11201816499999495,"status":"TIMED_OUT","unexpected_descendants":[],"waited_cpu_seconds":0.011494999999999998,"waited_usage":[{"max_rss_kib":18228,"pid":2099,"system_cpu_seconds":0.005225,"user_cpu_seconds":0.0062699999999999995}],"worker_exit_code":null,"worker_pid":2099,"worker_reaped":true,"worker_signal":9,"worker_started":true}},{"call_index":3,"error":null,"result":{"cleanup_certain":true,"errors":[],"observed_wall_seconds":0.031141942000004974,"official_outer_group_cleanup_verified_here":false,"official_process_group":1910,"reason":null,"same_official_process_group":true,"scientific_cost_complete":true,"scientific_cpu_seconds":0.011328999999999999,"scientific_wall_seconds":0.031141942000004974,"status":"FAILED","unexpected_descendants":[{"pid":2101,"wait_status":9}],"waited_cpu_seconds":0.011328999999999999,"waited_usage":[{"max_rss_kib":18228,"pid":2100,"system_cpu_seconds":0.0042499999999999994,"user_cpu_seconds":0.006375},{"max_rss_kib":7240,"pid":2101,"system_cpu_seconds":0.000704,"user_cpu_seconds":0.0}],"worker_exit_code":0,"worker_pid":2100,"worker_reaped":true,"worker_signal":null,"worker_started":true}},{"call_index":4,"error":null,"result":{"cleanup_certain":true,"errors":[],"observed_wall_seconds":0.020803348000001165,"official_outer_group_cleanup_verified_here":false,"official_process_group":1910,"reason":null,"same_official_process_group":true,"scientific_cost_complete":true,"scientific_cpu_seconds":0.011653,"scientific_wall_seconds":0.020803348000001165,"status":"SUCCEEDED","unexpected_descendants":[],"waited_cpu_seconds":0.011653,"waited_usage":[{"max_rss_kib":18228,"pid":2102,"system_cpu_seconds":0.002913,"user_cpu_seconds":0.00874}],"worker_exit_code":0,"worker_pid":2102,"worker_reaped":true,"worker_signal":null,"worker_started":true}},{"call_index":5,"error":null,"result":{"cleanup_certain":true,"errors":[],"observed_wall_seconds":0.02079383299999904,"official_outer_group_cleanup_verified_here":false,"official_process_group":1910,"reason":null,"same_official_process_group":true,"scientific_cost_complete":true,"scientific_cpu_seconds":0.011574,"scientific_wall_seconds":0.02079383299999904,"status":"FAILED","unexpected_descendants":[],"waited_cpu_seconds":0.011574,"waited_usage":[{"max_rss_kib":18232,"pid":2103,"system_cpu_seconds":0.002104,"user_cpu_seconds":0.00947}],"worker_exit_code":7,"worker_pid":2103,"worker_reaped":true,"worker_signal":null,"worker_started":true}}],"original_private_models":0,"provider_calls":0,"schema":"hepta-scalenet-owner-linux-controls-v1","scope":"Manufactured admission and real short Linux process controls only","self_cpu_seconds":0.038781288000000004,"success":true,"tests":4,"wall_seconds":0.4686295129999962}
+2026-11-30T11:00:24.7049634Z Post job cleanup.
+2026-11-30T11:00:24.7690931Z [command]/usr/bin/git version
+2026-11-30T11:00:24.7723131Z git version 2.56.1
+2026-11-30T11:00:24.7747941Z Temporarily overriding HOME='/home/runner/work/_temp/a3205c63-43c7-410f-8463-32c7961ee9b0' before making global git config changes
+2026-11-30T11:00:24.7748904Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T11:00:24.7750259Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-11-30T11:00:24.7781567Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T11:00:24.7809145Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T11:00:24.8072213Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T11:00:24.8106540Z http.https://github.com/.extraheader
+2026-11-30T11:00:24.8116289Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T11:00:24.8151264Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T11:00:24.8503844Z Cleaning up orphan processes
+2026-11-30T11:00:24.8778173Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
