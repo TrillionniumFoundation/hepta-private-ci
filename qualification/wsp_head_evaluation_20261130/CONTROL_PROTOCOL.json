@@ -1,0 +1,41 @@
+{
+  "schema": "hepta-cached-head-evaluation-manufactured-controls-v1",
+  "status": "PENDING_CI_NO_PRIVATE_EVALUATION",
+  "core": {
+    "commit": "d759d00d949f49d2fde43ad40ef6aa82fee64e0a",
+    "path": "qualification/wsp_head_evaluation_20261130/head_evaluation.py",
+    "bytes": 16674,
+    "sha256": "63db5c28c926b318a1c96260f2c3b914e05a69b4f498b91b2ee848ae641926b6"
+  },
+  "tests": {
+    "bytes": 7796,
+    "sha256": "318f6d9016b048c9017cf1a6df7889a2da521219b8687eaee542826b1d62dae7",
+    "count": 5
+  },
+  "public_class_excerpt": {
+    "commit": "2276725fe26a443ccc592c04f1f5c448228f0173",
+    "path": "qualification/wsp_pocket4_current_scalenet_20261130/ARCHITECTURE_EXCERPT.py",
+    "bytes": 5293,
+    "sha256": "ea507144a8a10db71fe2692d9845c966a297f8ff6cff0801dc450a226f0faec6"
+  },
+  "dependencies": {
+    "python": "3.12",
+    "numpy": "2.3.5",
+    "torch": "2.6.0+cpu",
+    "threads": 1
+  },
+  "controls": [
+    "Original public forward with manufactured 33/66/66 cached views, ordered batch32 and exact returned embeddings.",
+    "Complete 13056-byte temporary four-tensor proposal, protected26 tensors and full thirty-tensor restoration.",
+    "Second-direction failure retains the first completed score matrix and unknown incomplete matrix work.",
+    "Wrong cache order, nonfinite proposal and budget failure restore original state and remove owned hooks.",
+    "Unexpected protected tensor mutation from a manufactured callback is detected and restored."
+  ],
+  "original_private_retrieval_metric_executed": false,
+  "original_private_source_or_model_used": false,
+  "manufactured_metric_functions_are_not_original_quality_results": true,
+  "original_model_forwards": 0,
+  "original_encoder_calls": 0,
+  "provider_calls": 0,
+  "production_adoption": false
+}

@@ -1,0 +1,65 @@
+name: WSP cached head evaluation controls
+on:
+  pull_request:
+    paths:
+      - 'qualification/wsp_head_evaluation_20261130/**'
+      - '.github/workflows/wsp-head-evaluation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: qualification/wsp_head_evaluation_20261130
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      WSP_PUBLIC_CLASS_EXCERPT: CLASS_EXCERPT.control.py
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: '${{ github.event.pull_request.head.sha || github.sha }}'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install fixed manufactured CPU control dependencies
+        run: |
+          python -m pip install --no-cache-dir --retries 0 numpy==2.3.5
+          python -m pip install --no-cache-dir --retries 0 torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Authenticate source and public class fixture
+        run: |
+          python -B - <<'PY'
+          import ast, hashlib, json, os, urllib.request
+          from pathlib import Path
+          p=json.loads(Path("CONTROL_PROTOCOL.json").read_bytes())
+          for name,key in (("head_evaluation.py","core"),("test_head_evaluation.py","tests")):
+              raw=Path(name).read_bytes()
+              assert len(raw)==p[key]["bytes"] and hashlib.sha256(raw).hexdigest()==p[key]["sha256"]
+              ast.parse(raw)
+          item=p["public_class_excerpt"]
+          url="https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/"+item["commit"]+"/"+item["path"]
+          with urllib.request.urlopen(url,timeout=20) as response:
+              raw=response.read(8193)
+          assert len(raw)==item["bytes"] and hashlib.sha256(raw).hexdigest()==item["sha256"]
+          Path(os.environ["WSP_PUBLIC_CLASS_EXCERPT"]).write_bytes(raw)
+          Path("SOURCE.json").write_text(json.dumps(p,sort_keys=True,indent=2)+"\n")
+          PY
+      - name: Execute five manufactured integration controls
+        run: |
+          set -euo pipefail
+          python -B -m unittest -v test_head_evaluation.py 2>&1 | tee CONTROL.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cached-head-evaluation-controls
+          path: |
+            qualification/wsp_head_evaluation_20261130/CONTROL.log
+            qualification/wsp_head_evaluation_20261130/SOURCE.json
+          retention-days: 30
