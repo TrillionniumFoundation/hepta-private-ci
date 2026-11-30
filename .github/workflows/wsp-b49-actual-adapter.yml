@@ -1,0 +1,53 @@
+name: WSP B49 original API and baseline adapter controls
+on:
+  push:
+    branches: [research/wsp-b49-actual-adapter-20261130-4cbd]
+    paths:
+      - qualification/wsp_renewal_b49_class_20261130/run.py
+      - qualification/wsp_renewal_b49_class_20261130/baseline.py
+      - qualification/wsp_renewal_b49_class_20261130/candidate.py
+      - qualification/wsp_renewal_b49_class_20261130/test_adapter.py
+      - .github/workflows/wsp-b49-actual-adapter.yml
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --no-cache-dir --retries 0 numpy==2.3.5
+      - name: Authenticate complete original source interfaces and run six controls
+        working-directory: qualification/wsp_renewal_b49_class_20261130
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B - <<'PY'
+          import hashlib,json,urllib.request
+          from pathlib import Path
+          p=json.loads(Path('PROTOCOL.json').read_bytes())
+          for name,ref in p['dependency_references'].items():
+              pin=p['source_files'][name]
+              url='https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/'+ref['commit']+'/'+ref['path']
+              with urllib.request.urlopen(url,timeout=30) as r:raw=r.read(pin['bytes']+1)
+              assert len(raw)==pin['bytes'] and hashlib.sha256(raw).hexdigest()==pin['sha256']
+              target=Path(name);target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
+          for name,pin in p['source_files'].items():
+              raw=Path(name).read_bytes();assert len(raw)==pin['bytes'] and hashlib.sha256(raw).hexdigest()==pin['sha256']
+          PY
+          PYTHONPATH=reference python -B -m unittest -v test_adapter.py 2>&1 | tee ADAPTER_CONTROLS.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b49-original-api-adapter-controls
+          path: qualification/wsp_renewal_b49_class_20261130/ADAPTER_CONTROLS.log
+          retention-days: 30
