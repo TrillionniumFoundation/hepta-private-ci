@@ -1,0 +1,43 @@
+name: WSP upper owner delivery compatibility
+on:
+  push:
+    branches: [research/wsp-renewal-upper-owner-compat-20261130]
+    paths:
+      - 'qualification/wsp_renewal_upper_owner_compat_20261130/**'
+      - 'qualification/wsp_renewal_upper_cohort_20261129/run_upper_cohort.py'
+      - 'qualification/wsp_renewal_upper_capacity_20261130/run_capacity.py'
+      - '.github/workflows/wsp-upper-owner-compat.yml'
+permissions:
+  contents: read
+jobs:
+  owner-delivery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pin original launcher and parse changed drivers
+        run: |
+          python -B - <<'PY'
+          import ast,hashlib,json,os,pathlib,urllib.request
+          root=pathlib.Path("qualification/wsp_renewal_upper_owner_compat_20261130")
+          p=json.loads((root/"PROTOCOL.json").read_bytes())
+          test=(root/"test_owner_delivery.py").read_bytes()
+          assert hashlib.sha256(test).hexdigest()==p["test_sha256"];ast.parse(test)
+          for item in p["drivers"]:
+              raw=pathlib.Path(item["driver"]).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==item["sha256"];ast.parse(raw)
+          item=p["owner"]
+          with urllib.request.urlopen("https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/"+item["commit"]+"/"+item["path"],timeout=30) as stream:raw=stream.read(16385)
+          assert len(raw)==item["bytes"] and hashlib.sha256(raw).hexdigest()==item["sha256"]
+          ast.parse(raw);(pathlib.Path(os.environ["RUNNER_TEMP"])/"original_owned_launcher.py").write_bytes(raw)
+          PY
+      - name: Only two new complete delivery controls
+        run: |
+          REPO_ROOT="$GITHUB_WORKSPACE" OWNER_SOURCE="$RUNNER_TEMP/original_owned_launcher.py" python -B -m unittest discover -s qualification/wsp_renewal_upper_owner_compat_20261130 -p test_owner_delivery.py -v
+          git diff --check
+          git diff --exit-code

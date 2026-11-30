@@ -56,7 +56,7 @@ def execute(config,origin,protocol_sha256):
     authority.verify_origin(origin)
     out=Path(config["output"]);out.mkdir(mode=0o700,exist_ok=False)
     stat=out.stat();identity=[stat.st_dev,stat.st_ino]
-    study=hashlib.sha256(b"hepta-fixed-upper-cohort-v1\0"+bytes.fromhex(protocol_sha256)).hexdigest()
+    study=hashlib.sha256(b"hepta-fixed-b-cell-study-v1\0"+bytes.fromhex(protocol_sha256)).hexdigest()
     modules,work,sources,result={},{},{},None
     completion,error,stage="FAILED_OR_UNKNOWN",None,"SOURCE_PROFILE_AND_PRIOR"
     mode=lambda:None
