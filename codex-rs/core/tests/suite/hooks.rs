@@ -365,7 +365,13 @@ if {gated}:
         with Path(r"{started_path}").open("x", encoding="utf-8") as marker:
             marker.write(prompt)
     except FileExistsError:
-        Path(r"{repeated_path}").write_text(prompt, encoding="utf-8")
+        # Publish only after the complete prompt is written and the handle is closed.
+        # The observer waits for existence, so creating the final path first races it.
+        import tempfile
+        repeated = Path(r"{repeated_path}")
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=repeated.parent, delete=False) as marker:
+            marker.write(prompt)
+        Path(marker.name).replace(repeated)
         print("{{}}", flush=True)
         sys.exit(0)
 else:
