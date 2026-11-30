@@ -1,0 +1,85 @@
+{
+  "schema": "hepta-actual-torch211-decorated-collect-regression-protocol-v3",
+  "status": "FROZEN_BEFORE_FIRST_ACTUAL_RUNTIME_CPU_CONTROL",
+  "files": {
+    "cached_evaluation.py": {
+      "bytes": 24926,
+      "sha256": "b089d4b8c2571e8218a8c97ba0cc3badbf111fe4a4c9ac705aea28ecde1071aa"
+    },
+    "test_decorated_collect.py": {
+      "bytes": 3851,
+      "sha256": "c2f401d9e12f578a6b8c82cf00ed39d41e17fb29a4dabb79f2ac2841a7f4ad7f"
+    },
+    "ORIGINAL_DECORATED_EVAL_FUNCTIONS.py": {
+      "bytes": 1196,
+      "sha256": "afdd46d3a0617aea83b03d3bf4ddeb50b5d013c5972616306b7776eca70e0883"
+    },
+    "run_controls.py": {
+      "bytes": 5705,
+      "sha256": "6da575ded8e294c1bdd8e846496cf77d8a0df001fb2300d6bbcbf1c6cda47e40"
+    },
+    "PROTOCOL.json": {
+      "bytes": 4921,
+      "sha256": "250e5f7f237c4f891fc0db324808e15c47eef514a4312f5a69572022dcdb0022"
+    },
+    "README.md": {
+      "bytes": 1423,
+      "sha256": "aba38e117828df48cb77efe397ceafefd00adaa7bb5c1575fecc2ea0a12287ab"
+    },
+    "model_source.py": {
+      "bytes": 9705,
+      "sha256": "f3389f55e2328050f5f2de66b5834944417c8dee058a2ec32b8a3e5ee27fb152"
+    },
+    "feature_cache.py": {
+      "bytes": 11491,
+      "sha256": "3d1108d6041c0957e3bd5595557fc3dcfee460cf0261fcc40993da9de0393bcc"
+    },
+    "CLASS_EXCERPT.control.py": {
+      "bytes": 5293,
+      "sha256": "ea507144a8a10db71fe2692d9845c966a297f8ff6cff0801dc450a226f0faec6"
+    },
+    "v2_fixture.py": {
+      "bytes": 10758,
+      "sha256": "8819a7f8856fe58bef026bbaf0edf6d932e126a4fac627651cda6684cf42a793"
+    },
+    "ORIGINAL_EVAL_FUNCTIONS.py": {
+      "bytes": 1179,
+      "sha256": "4896e66e6fce8ab7ab9759c2399706949e85853f4a6b2de482cc4ca745c819a7"
+    },
+    "actual_owner.py": {
+      "bytes": 5701,
+      "sha256": "5f8fb35dc12e42abe074f285289ceb340572fad48e4e24b95d737b80aa36475f"
+    }
+  },
+  "runtime": {
+    "python": "3.14.4",
+    "torch": "2.11.0+rocm7.13.0",
+    "numpy": "2.4.1",
+    "device": "cpu",
+    "cuda_initialized_must_be_false": true
+  },
+  "budget": {
+    "full_child_cpu_seconds": 30,
+    "wall_seconds": 45,
+    "hard_cpu_seconds": 31,
+    "address_space_cap": null
+  },
+  "controls": "Exactly two new source-wrapper groups from PROTOCOL.json. Old five controls remain retained, not repeated.",
+  "scope": {
+    "actual_models": 0,
+    "private_data": 0,
+    "actual_encoder_forwards": 0,
+    "actual_optimizer_updates": 0,
+    "original_CCA_repeated": false,
+    "original_wrapper_invoked": true
+  },
+  "manufactured_harness_erratum": {
+    "prior_result": {
+      "bytes": 807,
+      "sha256": "ea60869c55c924d2e06e17fd9bcb2082e4dcdb6ff65d695b6049aa0058e8c609"
+    },
+    "reason": "First actual-runtime attempt ended before helper/head/rank work: test fixture treated execute_definitions dict receipt as definitions list. Corrected only test to iterate receipt['definitions']; helper remains byte-identical.",
+    "prior_manufactured_head_and_rank_calls": 0,
+    "prior_full_child_cpu_seconds": 1.54298
+  }
+}

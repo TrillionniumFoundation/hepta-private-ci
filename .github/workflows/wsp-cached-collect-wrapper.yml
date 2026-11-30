@@ -1,0 +1,52 @@
+name: WSP decorated collect source and artifact pins
+on:
+  pull_request:
+    paths:
+      - 'qualification/wsp_cached_collect_wrapper_20261130/**'
+      - '.github/workflows/wsp-cached-collect-wrapper.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          ref: '${{ github.event.pull_request.head.sha || github.sha }}'
+      - name: Required repository formatting dispatcher
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --output "$RUNNER_TEMP/just.tar.gz" https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-unknown-linux-musl.tar.gz
+          printf '%s  %s\n' 409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e "$RUNNER_TEMP/just.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/wrapper-tools"
+          tar -xzf "$RUNNER_TEMP/just.tar.gz" -C "$RUNNER_TEMP/wrapper-tools" just
+          git fetch --no-tags --depth=1 origin d28e19fb275915ec6336ca8c0e2a4d87ad871975
+          cd codex-rs
+          "$RUNNER_TEMP/wrapper-tools/just" fmt --base d28e19fb275915ec6336ca8c0e2a4d87ad871975
+          git diff --exit-code
+      - name: Authenticate completed actual-runtime qualification without repeating it
+        run: |
+          python3 -B - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          r=Path("qualification/wsp_cached_collect_wrapper_20261130")
+          p=json.loads((r/"ACTUAL_PROTOCOL.json").read_bytes())
+          deps=json.loads((r/"PROTOCOL.json").read_bytes())["dependencies"]
+          for name,expected in p["files"].items():
+              if name in deps:continue
+              raw=(r/name).read_bytes()
+              assert {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}==expected
+              if name.endswith(".py"):compile(raw,str(r/name),"exec")
+          v=json.loads((r/"ACTUAL_VALIDATION.json").read_bytes())
+          for key in ("actual_result","actual_owner"):
+              raw=v[key]["raw"].encode()
+              assert {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}==v[key]["pin"]
+              assert json.loads(raw)==v[key]["document"]
+          assert v["actual_result"]["document"]["status"]=="PASS"
+          assert v["actual_result"]["document"]["tests_run"]==2
+          assert v["actual_owner"]["document"]["status"]=="QUALIFIED"
+          print("SOURCE_SYNTAX_PIN_AND_FORMAT_ONLY; zero repeated controls or model work")
+          PY

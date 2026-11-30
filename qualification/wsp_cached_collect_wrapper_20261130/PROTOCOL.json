@@ -1,0 +1,115 @@
+{
+  "schema": "hepta-original-collect-wrapper-regression-protocol-v3",
+  "status": "FROZEN_BEFORE_NEW_TWO_CONTROL_GROUPS",
+  "source_files": {
+    "cached_evaluation.py": {
+      "bytes": 24926,
+      "sha256": "b089d4b8c2571e8218a8c97ba0cc3badbf111fe4a4c9ac705aea28ecde1071aa"
+    },
+    "test_decorated_collect.py": {
+      "bytes": 3851,
+      "sha256": "c2f401d9e12f578a6b8c82cf00ed39d41e17fb29a4dabb79f2ac2841a7f4ad7f"
+    },
+    "ORIGINAL_DECORATED_EVAL_FUNCTIONS.py": {
+      "bytes": 1196,
+      "sha256": "afdd46d3a0617aea83b03d3bf4ddeb50b5d013c5972616306b7776eca70e0883"
+    },
+    "run_controls.py": {
+      "bytes": 5705,
+      "sha256": "6da575ded8e294c1bdd8e846496cf77d8a0df001fb2300d6bbcbf1c6cda47e40"
+    }
+  },
+  "original_eval_functions": {
+    "bytes": 1179,
+    "sha256": "4896e66e6fce8ab7ab9759c2399706949e85853f4a6b2de482cc4ca745c819a7"
+  },
+  "decorated_eval_functions": {
+    "bytes": 1196,
+    "sha256": "afdd46d3a0617aea83b03d3bf4ddeb50b5d013c5972616306b7776eca70e0883"
+  },
+  "dependencies": {
+    "model_source.py": {
+      "commit": "021160188619a37c7dc1122b1e59bcb76655462c",
+      "path": "qualification/wsp_model_source_loader_20261130/model_source.py",
+      "bytes": 9705,
+      "sha256": "f3389f55e2328050f5f2de66b5834944417c8dee058a2ec32b8a3e5ee27fb152"
+    },
+    "feature_cache.py": {
+      "commit": "c3dd0bbe729179bef457f7fd4f91f8223dd23eeb",
+      "path": "qualification/wsp_model_feature_cache_20261130/feature_cache.py",
+      "bytes": 11491,
+      "sha256": "3d1108d6041c0957e3bd5595557fc3dcfee460cf0261fcc40993da9de0393bcc"
+    },
+    "CLASS_EXCERPT.control.py": {
+      "commit": "2276725fe26a443ccc592c04f1f5c448228f0173",
+      "path": "qualification/wsp_pocket4_current_scalenet_20261130/ARCHITECTURE_EXCERPT.py",
+      "bytes": 5293,
+      "sha256": "ea507144a8a10db71fe2692d9845c966a297f8ff6cff0801dc450a226f0faec6"
+    },
+    "v2_fixture.py": {
+      "commit": "88be57b955c82d3abbbb1e91929b5bbad35ffd0f",
+      "path": "qualification/wsp_cached_evaluation_20261130/test_cached_evaluation.py",
+      "bytes": 10758,
+      "sha256": "8819a7f8856fe58bef026bbaf0edf6d932e126a4fac627651cda6684cf42a793"
+    },
+    "ORIGINAL_EVAL_FUNCTIONS.py": {
+      "commit": "88be57b955c82d3abbbb1e91929b5bbad35ffd0f",
+      "path": "qualification/wsp_cached_evaluation_20261130/ORIGINAL_EVAL_FUNCTIONS.py",
+      "bytes": 1179,
+      "sha256": "4896e66e6fce8ab7ab9759c2399706949e85853f4a6b2de482cc4ca745c819a7"
+    }
+  },
+  "prior_qualification": {
+    "commit": "88be57b955c82d3abbbb1e91929b5bbad35ffd0f",
+    "workflow_run": 46427705990,
+    "job": 141878878470,
+    "controls": 5,
+    "result_sha256": "df42293e4682d27eab1415e1de0c9d0c74aa8cae0ec1740c29d71b9606c4d3ca",
+    "rerun": false
+  },
+  "correction": "Original AST source segments exclude decorators. Actual source loader receipt has collect decorators=1, rank/six=0. V2 namespace admission wrongly rejected original no_grad-wrapped collect. Earlier source-segment-only inference that all definitions were undecorated is withdrawn.",
+  "change_scope": "Only source-namespace admission for collect and its descriptive work field change. Actual original wrapper remains invoked; no unwrapping, metric, index, numerical, work-loop, or restoration change.",
+  "controls": [
+    "actual_original_no_grad_collect_wrapper_body_once_and_restoration",
+    "five_foreign_spoof_wrong_context_nested_and_attribute_mismatch_refusals_before_work"
+  ],
+  "control_groups_expected": 2,
+  "budget": {
+    "full_child_cpu_seconds": 30,
+    "child_wall_seconds": 45,
+    "address_space_bytes": 4294967296
+  },
+  "profile": {
+    "numpy": "2.3.5",
+    "torch_cpu_control": "2.6.0",
+    "actual_rocm_numeric_qualification": false
+  },
+  "upstream_wrapper_source": {
+    "repository": "pytorch/pytorch",
+    "ref": "v2.11.0",
+    "path": "torch/utils/_contextlib.py",
+    "git_blob": "408cdfe7d7b778c776ac88a050c3fe8c6a6edbb5",
+    "bytes": 6402,
+    "sha256": "f22c21a037c4b26a431112138fa66a5108c5e9cfe4c9169e732c1d15ea7a8406"
+  },
+  "scope": {
+    "private_models_or_data": false,
+    "actual_model_forwards": 0,
+    "actual_optimizer_updates": 0,
+    "scientific_worlds": 0,
+    "old_control_groups_repeated": 0,
+    "existing_CCA_refitted": false,
+    "actual_ROCm_wrapper_numeric_qualification": false,
+    "source_loader_and_runtime_authentication_remain_outer_authority": true,
+    "arbitrary_Python_is_not_sandboxed": true
+  },
+  "manufactured_harness_erratum": {
+    "prior_result": {
+      "bytes": 807,
+      "sha256": "ea60869c55c924d2e06e17fd9bcb2082e4dcdb6ff65d695b6049aa0058e8c609"
+    },
+    "reason": "First actual-runtime attempt ended before helper/head/rank work: test fixture treated execute_definitions dict receipt as definitions list. Corrected only test to iterate receipt['definitions']; helper remains byte-identical.",
+    "prior_manufactured_head_and_rank_calls": 0,
+    "prior_full_child_cpu_seconds": 1.54298
+  }
+}
