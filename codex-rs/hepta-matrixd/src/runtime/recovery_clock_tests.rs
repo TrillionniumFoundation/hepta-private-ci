@@ -1,5 +1,6 @@
 use super::*;
 use codex_hepta_matrix_store::MatrixRecoveryDisposition;
+use pretty_assertions::assert_eq;
 
 #[tokio::test]
 async fn scheduled_recovery_does_not_consume_before_its_durable_due_time() -> anyhow::Result<()> {
