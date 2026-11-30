@@ -1,0 +1,80 @@
+{
+  "category": "direct",
+  "common_input_s": 1.3350048439970124,
+  "common_price_s": 0.3719878960000642,
+  "common_layer_and_contour_s": 0.19308779599668924,
+  "inner_train_subjects": 15,
+  "inner_validation_subjects": 6,
+  "inner_train_samples": 5186,
+  "inner_validation_samples": 2166,
+  "full_train_samples": 7352,
+  "test_samples": 2947,
+  "analytic": {
+    "inner_fit": {
+      "solver_and_price_input_s": 0.15457321900248644,
+      "physical_write_s": 0.3219353769964073,
+      "physical_evaluation_s": 0.0647452249941125,
+      "total_s": 0.5421933170000557,
+      "second_write": {
+        "graphs": 46,
+        "logits": 736,
+        "scale": 0.00390625,
+        "earlier_rejections": [],
+        "minimum_probability": 0.1137186613961534,
+        "maximum_transfer_change_error": 2.1361947974418705e-10,
+        "max_logit_change": 0.2668478782902435
+      }
+    },
+    "inner_validation": {
+      "samples": 2166,
+      "correct": 2119,
+      "accuracy": 0.9783010156971376,
+      "subjects": 6,
+      "subject_macro_accuracy": 0.9774641936052846,
+      "per_subject_accuracy": [
+        1.0,
+        0.922077922077922,
+        1.0,
+        0.9632352941176471,
+        0.9846938775510204,
+        0.9947780678851175
+      ],
+      "mse": 0.008024179515147827
+    },
+    "full_fit": {
+      "solver_and_price_input_s": 0.17132919599680463,
+      "physical_write_s": 0.2773809310019715,
+      "physical_evaluation_s": 0.03516164600296179,
+      "total_s": 0.4844786559988279,
+      "second_write": {
+        "graphs": 46,
+        "logits": 736,
+        "scale": 0.00390625,
+        "earlier_rejections": [],
+        "minimum_probability": 0.10795514984281529,
+        "maximum_transfer_change_error": 2.4350015059848573e-10,
+        "max_logit_change": 0.31292966440982184
+      }
+    },
+    "test": {
+      "samples": 2947,
+      "correct": 2835,
+      "accuracy": 0.9619952494061758,
+      "subjects": 9,
+      "subject_macro_accuracy": 0.9591328295589465,
+      "per_subject_accuracy": [
+        0.9867549668874173,
+        0.9684542586750788,
+        0.8715277777777778,
+        0.8843537414965986,
+        0.971875,
+        0.9969418960244648,
+        0.989010989010989,
+        0.963276836158192,
+        1.0
+      ],
+      "mse": 0.012072873425043996
+    },
+    "deployed_score_difference_to_bp_model": 2.7460700380288472e-11
+  }
+}
