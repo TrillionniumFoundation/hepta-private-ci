@@ -1,0 +1,31 @@
+name: WSP ScaleNet original pooled observer source
+on:
+  pull_request:
+    paths:
+      - 'qualification/wsp_scalenet_pooled692_observer_20261130/**'
+      - '.github/workflows/wsp-scalenet-pooled-observer.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          ref: '${{ github.event.pull_request.head.sha || github.sha }}'
+      - name: Required repository formatting dispatcher
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --output "$RUNNER_TEMP/just.tar.gz" https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-unknown-linux-musl.tar.gz
+          printf '%s  %s\n' 409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e "$RUNNER_TEMP/just.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/pooled-observer-tools"
+          tar -xzf "$RUNNER_TEMP/just.tar.gz" -C "$RUNNER_TEMP/pooled-observer-tools" just
+          git fetch --no-tags --depth=1 origin d28e19fb275915ec6336ca8c0e2a4d87ad871975
+          cd codex-rs
+          "$RUNNER_TEMP/pooled-observer-tools/just" fmt --base d28e19fb275915ec6336ca8c0e2a4d87ad871975
+          git diff --exit-code
+      - name: Compile source without importing scientific libraries or running experiments
+        run: python3 -m py_compile qualification/wsp_scalenet_pooled692_observer_20261130/pooled_observer.py qualification/wsp_scalenet_pooled692_observer_20261130/feature_cache.py qualification/wsp_scalenet_pooled692_observer_20261130/controls.py qualification/wsp_scalenet_pooled692_observer_20261130/cpu_owner.py
