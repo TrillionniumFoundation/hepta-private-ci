@@ -43,6 +43,6 @@ jobs:
               assert len(raw)<=32768 and hashlib.sha256(raw).hexdigest()==item["sha256"]
               ast.parse(raw,filename=item["name"]);(stage/item["name"]).write_bytes(raw)
           PY
-          python -B -m unittest discover -s "$RUNNER_TEMP/capacity_controls" -p test_upper_draw.py -v
+          python -B -m unittest discover -s "$RUNNER_TEMP/draw_controls" -p test_upper_draw.py -v
           git diff --check
           git diff --exit-code
