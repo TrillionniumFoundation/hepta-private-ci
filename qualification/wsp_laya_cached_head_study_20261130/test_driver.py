@@ -6,6 +6,7 @@ The original DecisionModel.forward runs on a tiny frozen manufactured encoder.
 import copy,types,unittest
 from unittest import mock
 import torch
+from tensor_words import same_bits
 from torch import nn
 import cached_features as C
 import bounded_arms as A
@@ -69,7 +70,7 @@ def fixture():
     return cell,cache,saved,events,artifacts,w
 
 def same(a,b):
-    return set(a)==set(b) and all(torch.equal(a[n],b[n]) for n in a)
+    return set(a)==set(b) and all(same_bits(a[n],b[n]) for n in a)
 
 class Controls(unittest.TestCase):
     def setUp(self):
@@ -77,11 +78,15 @@ class Controls(unittest.TestCase):
     def tearDown(self):self.encode.stop()
 
     def test_original_forward_cache_separates_grad_and_batch_shape(self):
+        positive=torch.tensor(0.,dtype=torch.float32);negative=torch.tensor(-0.,dtype=torch.float32)
+        self.assertFalse(same_bits(positive,negative))
+        self.assertFalse(same_bits(positive,positive.double()))
+        self.assertTrue(same_bits(positive,positive.clone()))
         cell,cache,saved,events,artifacts,w=fixture();r=rows(2)
         one=cache.capture(RAW,r[:1],False)
         grad=cache.capture(RAW,r[:1],True)
         pair=cache.capture(RAW,r,True)
-        self.assertFalse(torch.equal(one["m"],grad["m"]))
+        self.assertFalse(same_bits(one["m"],grad["m"]))
         self.assertEqual(len(cache.entries),3)
         self.assertEqual(w["full_forward_completed"],3)
         self.assertEqual(w["cache_parity_checked"],3)

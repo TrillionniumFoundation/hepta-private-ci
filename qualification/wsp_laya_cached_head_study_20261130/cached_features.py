@@ -5,6 +5,7 @@ shape. ACT reports always use RAW input, including COMPACT PRICE arms.
 """
 import time
 import torch
+from tensor_words import same_bits
 from original.dataset import encode_rows
 from original.resident_row_accounting import row_id
 from original.resident_price_input import RAW
@@ -98,7 +99,7 @@ class Cache:
         with torch.set_grad_enabled(bool(grad)):
             replay=scorer(self.cell,entry)
             replay_act=action_from_raw(self.cell,entry,replay)
-        equal=torch.equal(replay.detach(),price) and torch.equal(replay_act.detach(),act)
+        equal=same_bits(replay.detach(),price) and same_bits(replay_act.detach(),act)
         if not equal:
             failed=self._persist("CACHE_REPLAY_FAILURE_%03d.safetensors"%self.capture_index,
                 {"replayed_price":replay.detach(),"replayed_act":replay_act.detach()})
@@ -169,7 +170,7 @@ class Cache:
                 if failure is not None:
                     check["error"]={"type":type(failure).__name__,"message":str(failure)}
                     self.journal(check);raise failure
-                equal=torch.equal(actual,expected) and torch.equal(actual_act,expected_act)
+                equal=same_bits(actual,expected) and same_bits(actual_act,expected_act)
                 check["parity"]="EXACT_F32_WORDS" if equal else "FAILED"
                 self.journal(check)
                 if not equal:raise ArithmeticError("selected adapter original full forward mismatch")

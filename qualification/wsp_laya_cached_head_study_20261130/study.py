@@ -2,6 +2,7 @@
 import copy,hashlib,importlib.metadata,json,os,pathlib,resource,time,traceback
 import numpy as np
 import torch
+from tensor_words import same_bits
 from safetensors.torch import load
 from original.integrity import digest
 from original.model import load_verified_laya,tensor_hash
@@ -24,7 +25,7 @@ WORK_KEYS=("full_forward_attempts","full_forward_rows_attempted","full_forward_c
     "optimizer_steps_rolled_back","optimizer_steps_completed","optimizer_exception_rollbacks")
 
 def state_identical(a,b):
-    return set(a)==set(b) and all(torch.equal(a[n],b[n]) for n in a)
+    return set(a)==set(b) and all(same_bits(a[n],b[n]) for n in a)
 
 def state_hashes(state):
     return {n:tensor_hash(t) for n,t in sorted(state.items())}
@@ -231,6 +232,8 @@ def execute(protocol,inputs,output):
                 cell.restore_trainable(current_state)
                 for p in cell.parameters():p.grad=None
                 result["in_memory_incumbent_restored"]=state_identical(current_state,cell.trainable_state())
+                if not result["in_memory_incumbent_restored"]:
+                    raise ArithmeticError("final incumbent word restoration failed")
                 cell.assert_frozen();result["pretrained_base_unchanged"]=True
             except BaseException as exc:
                 result["status"]="FAILED"

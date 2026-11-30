@@ -4,20 +4,20 @@
   "purpose": "One isolated actual-checkpoint historical CPU comparison; no production adoption.",
   "source_files": {
     "cached_features.py": {
-      "bytes": 9838,
-      "sha256": "b27962994f707f961c2f8cd34f15a0bc1f4549a34d77f0ebde78516232058346"
+      "bytes": 9865,
+      "sha256": "89f20ac9f4bc97e6fb43da468417112868038420d167ed2063fa492112112366"
     },
     "bounded_arms.py": {
-      "bytes": 12377,
-      "sha256": "733024b258a591f3c575c06be8676cc19ad475ca956d55df365371039144fab1"
+      "bytes": 12400,
+      "sha256": "b6231456b83bd94f986cdade70071ef5c944284d112bf41d5918510f0144477a"
     },
     "capsule_io.py": {
       "bytes": 4256,
       "sha256": "a5a376562557225b91b13346b7240e2eeb88776a1ca0faea88ca6f0e7d529f3d"
     },
     "study.py": {
-      "bytes": 16130,
-      "sha256": "0d413cb9317565ad2579a66ef5111fc7271d32f640052d4258c0f9626ef3c456"
+      "bytes": 16311,
+      "sha256": "7301199f4cb8087735b6cfdb9bc05f8eccd7fbc64c1d090c51948f9da628dfbf"
     },
     "run.py": {
       "bytes": 3696,
@@ -252,8 +252,8 @@
       "sha256": "a85350450c067120b040cf6ce08f660156e6264f1fed0d24748035f1caed6fe8"
     },
     "test_driver.py": {
-      "bytes": 9739,
-      "sha256": "6915f4c47e1e7cec8f35194bf12c5bd633e89252bf389a28c01bcb7a614750cf"
+      "bytes": 10052,
+      "sha256": "583a1cabac33bf1268f979116278cebf014edc21bc3503ecb94224190e0abf40"
     },
     "owned_process.py": {
       "bytes": 15905,
@@ -262,6 +262,10 @@
     "test_owned_process.py": {
       "bytes": 10262,
       "sha256": "a241bf13118a49da97297c902cc1931cd721b300991013a38eacbdce064d8e00"
+    },
+    "tensor_words.py": {
+      "bytes": 769,
+      "sha256": "a063dcb8610ea25574fa8d76d59bdc78c95275555d5ec958d5a083b04929410c"
     }
   },
   "upstream": {
@@ -394,5 +398,6 @@
     "whole_cpu_seconds": 7200,
     "whole_wall_seconds": 3600
   },
-  "source_review_status": "RUNTIME_PEER_REVIEW_IN_PROGRESS; returned-prefix retention and optimizer-attempt accounting fixes included"
+  "source_review_status": "PENDING_FINAL_REVIEW_AFTER_RAW_WORD_AND_FINAL_RESTORE_GATES",
+  "strict_tensor_comparison": "shape + dtype + logical raw CPU bytes; signed zeros differ; scalar optimizer state supported"
 }

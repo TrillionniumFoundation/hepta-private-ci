@@ -4,6 +4,7 @@ import math
 import time
 import numpy as np
 import torch
+from tensor_words import same_bits
 from original.model import tensor_hash
 from original.resident_row_accounting import batches, row_id
 from original.resident_price_input import RAW
@@ -25,7 +26,7 @@ def trainable_parameters(cell,last_only):
 
 def unchanged_action(before,after):
     names=[n for n in before if ".act_head." in n]
-    if len(names)!=2 or any(not torch.equal(before[n],after[n]) for n in names):
+    if len(names)!=2 or any(not same_bits(before[n],after[n]) for n in names):
         raise ValueError("ACT adapter changed in PRICE-only study")
 
 def effective_last(cell):
@@ -121,11 +122,11 @@ def gauge(cell,cache,profiles,rows):
         layer.A.mul_(2.**exponent);layer.B.mul_(2.**(-exponent))
     if not torch.isfinite(layer.A).all() or not torch.isfinite(layer.B).all():
         raise ArithmeticError("gauge factors nonfinite")
-    if not torch.equal(before_effective,layer.full_effective_weight().detach()) or cell.norm_report()!=before_norm:
+    if not same_bits(before_effective,layer.full_effective_weight().detach()) or cell.norm_report()!=before_norm:
         raise ArithmeticError("gauge changed emitted effective weight or norm")
     for profile in profiles:
         after=cache.price_and_action(profile,rows)
-        if any(not torch.equal(a,b) for a,b in zip(before[profile],after)):
+        if any(not same_bits(a,b) for a,b in zip(before[profile],after)):
             raise ArithmeticError("gauge changed original factored PRICE or RAW ACT")
     return {"power_of_two_exponent":exponent,"before_A_norm":a_norm,"before_B_norm":b_norm,
             "forward_equivalence":"EXACT_F32_ON_ALL32_TRAIN_AND_BOTH_RENDERERS",
@@ -166,7 +167,7 @@ def train(cell,cache,profile,rows,last_only,record,work,journal,failed_state):
                 failed_state(cell.trainable_state(),{"profile":profile,"epoch":epoch+1,
                     "batch":index+1,"reason":"OPTIMIZER_STEP_EXCEPTION","type":type(exc).__name__})
                 cell.restore_trainable(saved);optimizer.load_state_dict(opt)
-                if any(not torch.equal(v,cell.trainable_state()[n]) for n,v in saved.items()) or not same_optimizer_state(opt,optimizer.state_dict()):
+                if any(not same_bits(v,cell.trainable_state()[n]) for n,v in saved.items()) or not same_optimizer_state(opt,optimizer.state_dict()):
                     raise ArithmeticError("failed optimizer call rollback failed") from exc
                 work["optimizer_exception_rollbacks"]+=1
                 journal({"event":"OPTIMIZER_STEP_EXCEPTION_ROLLED_BACK","profile":profile,
@@ -179,7 +180,7 @@ def train(cell,cache,profile,rows,last_only,record,work,journal,failed_state):
                 failed_state(cell.trainable_state(),{"profile":profile,"epoch":epoch+1,
                     "batch":index+1,"reason":"ORIGINAL_PARENT_NORM_GATE","norm":norm})
                 cell.restore_trainable(saved);optimizer.load_state_dict(opt)
-                if any(not torch.equal(v,cell.trainable_state()[n]) for n,v in saved.items()):
+                if any(not same_bits(v,cell.trainable_state()[n]) for n,v in saved.items()):
                     raise ArithmeticError("adapter rollback failed")
                 # Tensor-bearing optimizer state is checked recursively by the caller's helper.
                 if not same_optimizer_state(opt,optimizer.state_dict()):
@@ -205,7 +206,7 @@ def train(cell,cache,profile,rows,last_only,record,work,journal,failed_state):
 
 def same_optimizer_state(a,b):
     if type(a) is not type(b):return False
-    if isinstance(a,torch.Tensor):return torch.equal(a,b)
+    if isinstance(a,torch.Tensor):return same_bits(a,b)
     if isinstance(a,dict):return a.keys()==b.keys() and all(same_optimizer_state(a[k],b[k]) for k in a)
     if isinstance(a,(tuple,list)):return len(a)==len(b) and all(same_optimizer_state(x,y) for x,y in zip(a,b))
     return a==b
