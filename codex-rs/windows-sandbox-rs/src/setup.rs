@@ -39,7 +39,6 @@ use base64::engine::general_purpose::STANDARD as BASE64_STANDARD;
 use codex_protocol::models::PermissionProfile;
 use codex_utils_absolute_path::AbsolutePathBuf;
 
-use windows_sys::Win32::Foundation::CloseHandle;
 use windows_sys::Win32::Foundation::GetLastError;
 use windows_sys::Win32::Security::AllocateAndInitializeSid;
 use windows_sys::Win32::Security::CheckTokenMembership;
@@ -143,7 +142,17 @@ impl SetupFlight {
 
 static SETUP_FLIGHTS: OnceLock<Mutex<HashMap<String, Arc<SetupFlight>>>> = OnceLock::new();
 
+#[cfg(test)]
+#[path = "setup_account_lease_tests.rs"]
+mod account_lease_tests;
+
 fn run_setup_singleflight(key: String, run: impl FnOnce() -> Result<()>) -> Result<()> {
+    // A pending leader may be waiting for this thread's account lease. Recovery
+    // must run its own identical payload, rather than join that leader while
+    // retaining the lease. Ordinary callers keep the original coalescing path.
+    if crate::account_lease::AccountLease::held_by_current_thread() {
+        return run();
+    }
     let flights = SETUP_FLIGHTS.get_or_init(|| Mutex::new(HashMap::new()));
     let (flight, is_leader) = {
         let mut flights = flights
@@ -914,13 +923,15 @@ fn run_setup_exe_payload(
     needs_elevation: bool,
     codex_home: &Path,
 ) -> Result<()> {
-    use windows_sys::Win32::System::Threading::GetExitCodeProcess;
-    use windows_sys::Win32::System::Threading::INFINITE;
-    use windows_sys::Win32::System::Threading::WaitForSingleObject;
+    use std::os::windows::io::FromRawHandle;
+    use std::os::windows::io::OwnedHandle;
     use windows_sys::Win32::UI::Shell::SEE_MASK_NOASYNC;
     use windows_sys::Win32::UI::Shell::SEE_MASK_NOCLOSEPROCESS;
     use windows_sys::Win32::UI::Shell::SHELLEXECUTEINFOW;
     use windows_sys::Win32::UI::Shell::ShellExecuteExW;
+    // Declare the lease first so an owned helper is reaped before it on every
+    // return or unwind path. The helper itself never takes this parent mutex.
+    let _account_lease = crate::account_lease::AccountLease::acquire()?;
     let exe = find_setup_exe();
     let cleared_report = match clear_setup_error_report(codex_home) {
         Ok(()) => true,
@@ -936,24 +947,31 @@ fn run_setup_exe_payload(
     };
 
     if !needs_elevation {
-        let status = Command::new(&exe)
+        let child = Command::new(&exe)
             .arg(payload_b64)
             .creation_flags(0x08000000) // CREATE_NO_WINDOW
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null())
-            .status()
+            .spawn()
             .map_err(|err| {
                 failure(
                     SetupErrorCode::OrchestratorHelperLaunchFailed,
                     format!("failed to launch setup helper (non-elevated): {err}"),
                 )
             })?;
-        if !status.success() {
+        let mut process = crate::setup_process::SetupProcess::new(child.into());
+        let code = process.wait().map_err(|err| {
+            failure(
+                SetupErrorCode::OrchestratorHelperLaunchFailed,
+                format!("failed to wait for setup helper (non-elevated): {err}"),
+            )
+        })?;
+        if code != 0 {
             return Err(report_helper_failure(
                 codex_home,
                 cleared_report,
-                status.code(),
+                Some(code as i32),
             ));
         }
         verify_setup_completed(codex_home)?;
@@ -995,18 +1013,29 @@ fn run_setup_exe_payload(
             format!("ShellExecuteExW failed to launch setup helper: {last_error}"),
         ));
     }
-    unsafe {
-        WaitForSingleObject(sei.hProcess, INFINITE);
-        let mut code: u32 = 1;
-        GetExitCodeProcess(sei.hProcess, &mut code);
-        CloseHandle(sei.hProcess);
-        if code != 0 {
-            return Err(report_helper_failure(
-                codex_home,
-                cleared_report,
-                Some(code as i32),
-            ));
-        }
+    if sei.hProcess == 0 {
+        return Err(failure(
+            SetupErrorCode::OrchestratorHelperLaunchFailed,
+            "ShellExecuteExW returned no setup helper process handle".to_string(),
+        ));
+    }
+    // SAFETY: successful ShellExecuteExW with SEE_MASK_NOCLOSEPROCESS returns
+    // this exclusively owned process handle. SetupProcess confirms termination
+    // before its handle and the enclosing account lease can be released.
+    let handle = unsafe { OwnedHandle::from_raw_handle(sei.hProcess as _) };
+    let mut process = crate::setup_process::SetupProcess::new(handle);
+    let code = process.wait().map_err(|err| {
+        failure(
+            SetupErrorCode::OrchestratorHelperLaunchFailed,
+            format!("failed to wait for elevated setup helper: {err}"),
+        )
+    })?;
+    if code != 0 {
+        return Err(report_helper_failure(
+            codex_home,
+            cleared_report,
+            Some(code as i32),
+        ));
     }
     verify_setup_completed(codex_home)?;
     if let Err(err) = clear_setup_error_report(codex_home) {

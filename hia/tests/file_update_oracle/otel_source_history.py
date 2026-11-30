@@ -75,11 +75,26 @@ def restore_predecessor(repo, actual, predecessor_identity):
     if {p: row[0] for p, row in physical.items()} != actual:
         raise RuntimeError("OTEL source input differs from physical current pair")
     restored = dict(actual)
-    external_admission = None
-    if _pair_identity(actual) != history["current_files"]:
-        from .external_migration_source_history import restore_predecessor as restore_external
-        external_admission = restore_external(repo, actual, history["current_files"])
-        restored = external_admission["restored"]
+    external_admission = fleet_admission = combined_admission = None
+    actual_identity = _pair_identity(actual)
+    if actual_identity != history["current_files"]:
+        from . import external_migration_source_history as external
+        from . import windows_fleet_source_history as fleet
+        from . import combined_source_history as combined
+        external_history, _ = external._history()
+        fleet_history, _ = fleet._history()
+        from . import dalek5_source_history as dalek
+        if actual_identity == combined.COMBINED or dalek.matches_pair(actual):
+            combined_admission = combined.restore_predecessor(repo, actual, history["current_files"])
+            restored = combined_admission["restored"]
+        elif actual_identity == external_history["current_files"]:
+            external_admission = external.restore_predecessor(repo, actual, history["current_files"])
+            restored = external_admission["restored"]
+        elif actual_identity == fleet_history["current_files"]:
+            fleet_admission = fleet.restore_predecessor(repo, actual, history["current_files"])
+            restored = fleet_admission["restored"]
+        else:
+            raise RuntimeError("unreviewed or mixed workspace dependency source pair")
     blocks = restored[ROOT_FILES[1]].split(b"\n[[package]]\n")
     after = history["lock_inverse"]["after"].encode()
     if blocks.count(after) != 1:
@@ -89,7 +104,10 @@ def restore_predecessor(repo, actual, predecessor_identity):
     if _pair_identity(restored) != predecessor_identity:
         raise RuntimeError("OTEL inverse did not recover the complete OAuth2 pair")
     bazel_data, bazel_binding = _read(Path(repo) / "MODULE.bazel.lock")
-    if _identity(bazel_data) != history["bazel_lock"]:
+    from .dalek5_source_history import bazel_matches
+    dalek_projection = (combined_admission["report"].get("dalek5_source_history")
+                        if combined_admission is not None else None)
+    if not bazel_matches(bazel_data, bazel_binding, history["bazel_lock"], dalek_projection):
         raise RuntimeError("OTEL current Bazel dependency lock changed")
     crate = _crate(repo, history)
     _, helper_binding = _read(__file__)
@@ -104,6 +122,16 @@ def restore_predecessor(repo, actual, predecessor_identity):
     if external_admission is not None:
         report["external_migration_source_history"] = external_admission["report"]
         report["workspace_variant"] = external_admission["report"]["source_variant"]
+        report["projected_otel_files"] = history["current_files"]
+    if fleet_admission is not None:
+        report["windows_fleet_source_history"] = fleet_admission["report"]
+        report["workspace_variant"] = fleet_admission["report"]["source_variant"]
+        report["projected_otel_files"] = history["current_files"]
+    if combined_admission is not None:
+        report["combined_source_history"] = combined_admission["report"]
+        report["workspace_variant"] = ("codex-dalek5-external-and-windows-fleet-20261129"
+                                       if dalek_projection is not None else
+                                       "codex-external-and-windows-fleet-20261128")
         report["projected_otel_files"] = history["current_files"]
     return {"restored": restored, "report": report}
 
@@ -123,3 +151,9 @@ def verify_predecessor(admission):
     if "external_migration_source_history" in report:
         from .external_migration_source_history import verify_predecessor as verify_external
         verify_external({"report": report["external_migration_source_history"]})
+    if "windows_fleet_source_history" in report:
+        from .windows_fleet_source_history import verify_predecessor as verify_fleet
+        verify_fleet({"report": report["windows_fleet_source_history"]})
+    if "combined_source_history" in report:
+        from .combined_source_history import verify_predecessor as verify_combined
+        verify_combined({"report": report["combined_source_history"]})

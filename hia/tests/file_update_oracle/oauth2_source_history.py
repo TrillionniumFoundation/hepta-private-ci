@@ -97,7 +97,10 @@ def restore_predecessor(repo, actual, predecessor_identity):
     if _pair_identity(restored) != predecessor_identity:
         raise RuntimeError("OAuth2 inverse did not recover the complete SQLx pair")
     bazel_data, bazel_binding = _read(Path(repo) / "MODULE.bazel.lock")
-    if _identity(bazel_data) != history["bazel_lock"]:
+    from .dalek5_source_history import bazel_matches
+    dalek_projection = (otel_admission["report"].get("combined_source_history", {}).get("dalek5_source_history")
+                        if otel_admission is not None else None)
+    if not bazel_matches(bazel_data, bazel_binding, history["bazel_lock"], dalek_projection):
         raise RuntimeError("OAuth2 current Bazel dependency lock changed")
     vendor = _vendor(repo, history)
     _, helper_binding = _read(__file__)

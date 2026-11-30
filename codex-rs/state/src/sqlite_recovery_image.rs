@@ -157,7 +157,9 @@ impl SqliteConfig {
         }
         #[cfg(windows)]
         {
-            if target.parent() != Some(self.home()) || target == guard.inner.database_path {
+            if !super::parent_matches_home(target, self.home())
+                || target == guard.inner.database_path
+            {
                 return Err(SqliteRecoveryError::Indeterminate);
             }
             guard.revalidate_for(self)?;
