@@ -42,6 +42,7 @@ mod cell_journal_codec;
 mod cell_owner;
 mod cell_readout;
 mod cell_readout_learner;
+mod cell_readout_model;
 mod cell_task_cost;
 #[cfg(test)]
 mod cell_test_support;
@@ -142,6 +143,10 @@ pub use cell_readout::CellReadoutProbeV1;
 pub use cell_readout::CellReadoutSampleV1;
 pub use cell_readout_learner::CellReadoutFitProfileV1;
 pub use cell_readout_learner::CellReadoutLearnerV1;
+pub use cell_readout_model::CellReadoutHostObservationV1;
+pub use cell_readout_model::CellReadoutHostObserverV1;
+pub use cell_readout_model::CellReadoutModelPortV1;
+pub use cell_readout_model::cell_readout_reconstruction_manifest_v1;
 pub use cell_task_cost::CellCostAccountingV2;
 pub use cell_task_cost::CellCostEntryV2;
 pub use cell_task_cost::CellCostMetricsV2;
