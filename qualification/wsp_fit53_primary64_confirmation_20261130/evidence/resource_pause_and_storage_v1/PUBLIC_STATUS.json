@@ -1,0 +1,92 @@
+{
+  "schema": "hepta-primary64-resource-pause-storage-continuation-public-v1",
+  "study_identity": "hepta-fit53-primary64-4cbd-20261130-v1",
+  "method_protocol": {
+    "bytes": 14039,
+    "sha256": "c2be3206629abd5e8ac239e475a242b38813f1511ac75ef39f56d9b33f579b99"
+  },
+  "all128_plan": {
+    "bytes": 45820,
+    "sha256": "cd53cbbc037bd5ffd3bb1939847600d538253d23c3cb4d55e8d6ed1088af12f8"
+  },
+  "resource_pause": {
+    "complete_saved_batches": 103,
+    "complete_worlds": 6592,
+    "next_batch": 103,
+    "scientific_stop_file_absent": true,
+    "suffix103_through127_all_unstarted": true,
+    "observation": {
+      "bytes": 1660,
+      "sha256": "53f4bca4950677e6b8ef62f3852b994a702eba8cd265613ef1f31760f180794f"
+    },
+    "original_continuation_exit": {
+      "bytes": 504,
+      "sha256": "e708de8556bdd19b428ab8010056f3b1beaed4566f5ca480a13dba0e41baab40"
+    },
+    "exit_code": 1,
+    "signal": null,
+    "reaped": true,
+    "reason": "The original2GiB disk guard refused the next batch before PREEXECUTION or a scientific child.",
+    "original_stderr": {
+      "bytes": 571,
+      "sha256": "0c05ecb874184e29ab74f4b381600befa7a146f2a587126a4f3f53b58f74e72c"
+    },
+    "whole_continuation_waited_cpu_seconds": 2102.351614,
+    "whole_continuation_wall_seconds": 2502.903872055991,
+    "cost_scope": "Inclusive original continuation028..102, including its scientific/readback/package/upload children. Do not add again to those component costs."
+  },
+  "storage": {
+    "status": "COMPLETE_BYTE_AND_METADATA_VERIFICATION",
+    "receipt": {
+      "bytes": 1361,
+      "sha256": "ab66ae85e21ccfd5b056e0e7d8505c044cd5919f8fb146280ac3ab1c25a7cf91"
+    },
+    "original_files": 6826,
+    "original_apparent_bytes": 58077824,
+    "original_unique_inode_bytes": 27196127,
+    "original_filesystem_device": 39,
+    "new_filesystem_device": 40,
+    "original_path_preserved_by_one_directory_alias": true,
+    "original_backup_retained": true,
+    "bytes_size_mode_owner_group_mtime_xattrs_equal": true,
+    "internal_hardlink_groups_preserved": true,
+    "external_draw_hardlink_same_inode": false,
+    "external_draw_hardlink_note": "The old external draw alias remains a byte-identical independent copy across the filesystem boundary. No protocol uses its link count.",
+    "all103_original_saved_receipts_checked": true,
+    "all128_original_request_config_protocol_and_source_checked": true,
+    "four_complete_batch_input_pins_checked": true,
+    "output_filesystem_free_bytes_after_copy": 4995039232,
+    "copy_and_verification_cpu_seconds": 1.969975363,
+    "copy_and_verification_wall_seconds": 1.9748098319978453,
+    "final_receipt_tail_cost_unknown": true,
+    "scientific_work": false
+  },
+  "continuation103": {
+    "source": {
+      "bytes": 4544,
+      "sha256": "c7ceed7090eb28f861d2c4d681027e14e5b33125fb84cd2173af6842374139be"
+    },
+    "fixed_range": [
+      103,
+      128
+    ],
+    "upper_endpoint_exclusive": true,
+    "launches": 1,
+    "original_scientific_disk_guard_bytes": 2147483648,
+    "additional_restart_margin_bytes": 209715200,
+    "status_at_this_metadata": "UNKNOWN_AFTER_EXEC_TRANSPORT_DISCONNECTION",
+    "original_terminal_received": false,
+    "waited_cpu_seconds": null,
+    "wall_seconds": null,
+    "reconciliation_rule": "Read the original continuation and per-batch owner/readback/persistence records when access returns. Unknown does not authorize scientific retry."
+  },
+  "science_sources_changed": false,
+  "requests_changed": false,
+  "extra_entropy_calls": 0,
+  "scientific_retries": 0,
+  "interim_quality_accessed": false,
+  "family_statistics_executed": false,
+  "old_batch027_upload_unknown_preserved": true,
+  "old_cloud_unknown_and_keyring_failures_unchanged": true,
+  "production_adoption": false
+}
