@@ -1,0 +1,176 @@
+{
+  "schema": "hepta-capacity-original-loader-final-admission-v1",
+  "source_commit": "413a10555f8fb8d041c0abce0ba94c02cbd1ba19",
+  "protocol": {
+    "bytes": 28298,
+    "sha256": "c0ac3349f73935b0a0ba7cce4cbfdfc742a3c7dc8ffa128f16dfe34c0f48fbec"
+  },
+  "entry_sha256": "9b00bbc4b83313ded7c76d6d3c39e3e9920e2e03d47dbc55571bef9076ee306f",
+  "original_six_semantic_pins": {
+    "checked_replay": {
+      "path": "semantic/checked_replay.py",
+      "bytes": 2614,
+      "sha256": "d0922ab0c458d9d382e1f9c851c52731c4a71256870000862dbebf5d38366b24"
+    },
+    "joint_deploy": {
+      "path": "semantic/joint_deploy.py",
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "joint_task": {
+      "path": "semantic/joint_task.py",
+      "bytes": 12845,
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    "legacy_task": {
+      "path": "semantic/legacy_task.py",
+      "bytes": 12163,
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    },
+    "planning": {
+      "path": "semantic/planning.py",
+      "bytes": 12785,
+      "sha256": "2fbd9b00861d3ff932c81b975b60e39dc9d4e9138e160a99222e6fdc6eb0a687"
+    },
+    "run_head_edit": {
+      "path": "semantic/run_head_edit.py",
+      "bytes": 18348,
+      "sha256": "fe0681ef732b660db0b195bda21cf9ab40b0d6cd8b7fe0c69ade7b9e67198b6f"
+    }
+  },
+  "review": {
+    "reviewer": "root",
+    "source_commit": "413a10555f8fb8d041c0abce0ba94c02cbd1ba19",
+    "conclusion": "NO_P0_P1_FOUND_IN_REVIEWED_SCOPE",
+    "scope": "Entry semantic_pins consumes the original declared bytes/SHA and is directly used by actual execute; original six-source own_context.load integration, wrong-byte and missing-byte failures with zero arithmetic/VG calls.",
+    "new_model_calls": 0
+  },
+  "control": {
+    "source_commit": "413a10555f8fb8d041c0abce0ba94c02cbd1ba19",
+    "run_id": 46376523543,
+    "job_id": 141705223637,
+    "conclusion": "success",
+    "controls": 1,
+    "log": {
+      "bytes": 16779,
+      "sha256": "7cbe927172e6940f9b432c188eda73491de61ee4feac0e8e3b12dbe01dc2a169"
+    },
+    "scope": "Actual original six public semantic sources and own_context.load called through run_capacity.semantic_pins; zero original checkpoints/graphs/semantic forwards/H/head/DP/entropy.",
+    "reported_seconds": 0.037
+  },
+  "first_failed_attempt": {
+    "source_commit": "a16ed917422d316c3ff018b12aa50a11c670a995",
+    "protocol_sha256": "db2e4b6659deb11b0346e16c5f1eb50657995b70b8af5c38a5027d420dc00afd",
+    "request": {
+      "bytes": 2726,
+      "sha256": "35f303a9b2d630e8f5f09fbec2bd2ecae6ba60b6fcd59143614e5d0b32aad56b"
+    },
+    "original_receipt": {
+      "bytes": 5246,
+      "sha256": "9f883f894fbf82dc81cfa002540a849f1f72526c79d6cf90923484aa60722656"
+    },
+    "archive": {
+      "bytes": 3759,
+      "sha256": "13cbebdc43c87984f8bda6bbdbcdd0c28fb89f129e732cd04fcc70e87e493cc4"
+    },
+    "final": {
+      "bytes": 1399,
+      "sha256": "dd59f6f10e8add579dbc80f84f53b0f00b92a3f7598f724e6ac2b1302982504d"
+    },
+    "terminal": "FAILED",
+    "exit_code": 1,
+    "child_reaped": true,
+    "cleanup_certain": true,
+    "science_cpu_seconds": 0.555574,
+    "science_wall_seconds": 1.4603353649945348,
+    "semantic_calls": 0,
+    "hidden_calls": 0,
+    "head_calls": 0,
+    "policy_DPs": 0,
+    "new_worlds": 0,
+    "entropy_calls": 0,
+    "reason": "Original numerical schedule is IID, but historical boundary_i.json and six nonzero digests differ from fresh non-opening packet placeholders.",
+    "source": "qualification/wsp_renewal_upper_capacity_refusal_20261130/READBACK.json",
+    "source_commit_readback": "fbfb249fd8266fa2d87bd33f407990e261cde6c6",
+    "readback_sha256": "cd2ad92a3e7b5fcb9cc236f2f6d6904e4fd543dd615cec68f976687da82d621c"
+  },
+  "second_failed_attempt": {
+    "reason": "Actual seen-only attempt passed its original public admission, then original own_context.load refused because the entry mapping omitted the already frozen bytes field. This revision passes that exact field through the entry helper; it never computes replacement source pins from observed files.",
+    "reviewed_numeric_and_retention_code_unchanged": true,
+    "previous_source_commit": "4f7094a7814103997205a0e1809b00efd3434ca3",
+    "previous_protocol_sha256": "d02755b11b332e2eeab15604c295960bf5ed0083daa6822b24580fa8ba9eb963",
+    "previous_request": {
+      "bytes": 2726,
+      "sha256": "f2c30d500a08f0d096c62943e9da2262e90b2ab7c9310508262f7db043f3ee77"
+    },
+    "previous_failed_receipt": {
+      "bytes": 5764,
+      "sha256": "4a4954191af54878869b6d51e1f18a23efb7bc5fb26ead6c5285009a82f34dfb"
+    },
+    "previous_failed_archive": {
+      "bytes": 3906,
+      "sha256": "c41e9b723fd213731f8cbba08dfa9614689a533a2a5fde562992607fdf9ab53a"
+    },
+    "previous_owner_cost": {
+      "scientific_cpu_seconds": 0.9542279999999999,
+      "scientific_wall_seconds": 1.6543683709969628,
+      "scientific_cost_complete": true,
+      "outer_self_cpu_cumulative": 0.06974,
+      "outer_wall_before_receipt": 1.6641242309997324,
+      "after_receipt_tail_cost": "UNMEASURED"
+    },
+    "previous_terminal": "FAILED",
+    "child_reaped": true,
+    "cleanup_certain": true,
+    "semantic_calls": 0,
+    "hidden_calls": 0,
+    "head_calls": 0,
+    "policy_DPs": 0,
+    "entropy_draws": 0,
+    "full_failure_readback_pending": false,
+    "full_failure_archive_independently_verified": true,
+    "previous_source_preparation_cost": {
+      "cpu_seconds": 0.040758,
+      "wall_after_imports": 1.3090340810013004,
+      "scope": "Separate source delivery; no scientific calls."
+    },
+    "previous_original_artifacts": {
+      "launch": {
+        "bytes": 854,
+        "sha256": "e89181e87d569eed611f65fc6b19b7d0860517ed6f15766074900943fde66ea6"
+      },
+      "status": {
+        "bytes": 1430,
+        "sha256": "853fffeba33571d1b86a9c435301772f48ec0187a7dd81831828ccc9a63e1df8"
+      },
+      "summary": {
+        "bytes": 1162,
+        "sha256": "38881d2c6969869e55d9bf3c1f8003ea5756e5bee3fc8671a803065a9a4fda11"
+      },
+      "ledger": {
+        "bytes": 186,
+        "sha256": "4811618c2b24545f3140d24c3e02042aa8b22bdd9b5428a2b72ba85bab8e200d"
+      },
+      "receipt": {
+        "bytes": 5764,
+        "sha256": "4a4954191af54878869b6d51e1f18a23efb7bc5fb26ead6c5285009a82f34dfb"
+      },
+      "archive": {
+        "bytes": 3906,
+        "sha256": "c41e9b723fd213731f8cbba08dfa9614689a533a2a5fde562992607fdf9ab53a"
+      }
+    },
+    "previous_archive_manifest": {
+      "bytes": 408,
+      "sha256": "a18deb341c0b3c84c3fd8cbc431f78b27ca39ab5aa38c0b7b803706377620a8d"
+    },
+    "previous_archive_members_verified": 4,
+    "previous_external_receipt_and_ledger_byte_identical": true,
+    "previous_model_decodes": 1
+  },
+  "numeric_retention_head_graph_change": false,
+  "actual_new_loader_attempts": 0,
+  "entropy_draws": 0,
+  "production_adoption": false,
+  "scope": "Metadata-only freeze after original six-source loader integration control and independent review. Both prior failed preconditions remain complete, counted and immutable. A distinct new owner/request may run this same one old world; actual physical capacity remains unproven until its successful terminal and complete readback."
+}
