@@ -41,12 +41,14 @@ def measure(corpus,raw,ptb,tab,target_file,method,seed):
         opt=torch.optim.AdamW(model.parameters(),lr=.002,weight_decay=.01,foreach=False)
         gen=stream_ids(len(rows),32,seed);monitor=0.
         train_start=time.perf_counter()
-        for j in range(1,981):
+        limit=72 if method=="BP72" else 980
+        for j in range(1,limit+1):
             x=rows[next(gen)].long()
             opt.zero_grad(set_to_none=True)
             loss=F.cross_entropy(model(x[:,:-1]).reshape(-1,v),x[:,1:].reshape(-1))
             loss.backward();nn.utils.clip_grad_norm_(model.parameters(),1.);opt.step()
-            if j%8 and j!=980:continue
+            if method=="BP72" and j!=limit:continue
+            if j%8 and j!=limit:continue
             begin=time.perf_counter()
             fit_seconds=begin-train_start-monitor
             model.eval();vd=evaluate(model,val,dev);model.train()
@@ -67,7 +69,7 @@ def measure(corpus,raw,ptb,tab,target_file,method,seed):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("corpus",choices=("shakespeare","ptb"));p.add_argument("raw",type=Path);p.add_argument("ptb",type=Path)
-    p.add_argument("table",type=Path);p.add_argument("target",type=Path);p.add_argument("method",choices=("written","BP"))
+    p.add_argument("table",type=Path);p.add_argument("target",type=Path);p.add_argument("method",choices=("written","BP","BP72"))
     p.add_argument("seed",type=int);p.add_argument("out",type=Path);a=p.parse_args()
     torch.set_num_threads(1);torch.set_num_interop_threads(1)
     result=measure(a.corpus,a.raw,a.ptb,a.table,a.target,a.method,a.seed)
