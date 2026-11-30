@@ -124,9 +124,12 @@ impl fmt::Display for PopulationSparseError {
 impl StdError for PopulationSparseError {}
 
 impl PopulationSparseConfigV2 {
+    /// Length-framed V2 identity. Unframed V2 identities are not accepted on
+    /// continuation; their adjacent edge tables could describe different laws
+    /// with identical bytes. The durable V1 sparse profile is unchanged.
     pub fn digest(&self) -> Result<Digest32, PopulationSparseError> {
         self.validate()?;
-        let mut bytes = b"hepta.neuron.population-sparse-config.q24.v2".to_vec();
+        let mut bytes = b"hepta.neuron.population-sparse-config.q24.v2.length-framed.v1".to_vec();
         bytes.extend_from_slice(self.model_digest.as_array());
         bytes.extend_from_slice(self.normalization_digest.as_array());
         bytes.extend_from_slice(&self.generation.get().to_be_bytes());
@@ -152,6 +155,20 @@ impl PopulationSparseConfigV2 {
             self.eligibility_decay_q24,
         ] {
             bytes.extend_from_slice(&value.to_be_bytes());
+        }
+        // All three tables contain triples of 64-bit values. Bind their
+        // lengths before any entries so a projection cannot become inhibition
+        // (or a population boundary) while retaining its configuration digest.
+        for count in [
+            self.projection.len(),
+            self.inhibition.len(),
+            self.populations.len(),
+        ] {
+            bytes.extend_from_slice(
+                &u64::try_from(count)
+                    .map_err(|_| PopulationSparseError::Arithmetic)?
+                    .to_be_bytes(),
+            );
         }
         let mut projections = self.projection.clone();
         projections.sort();
