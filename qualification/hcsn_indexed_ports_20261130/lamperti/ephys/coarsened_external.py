@@ -16,8 +16,10 @@ from force_acquire import BASE,query,extract,pipeline_version
 def main():
     ap=argparse.ArgumentParser()
     for k in ['candidates','cache','out','manifest']:ap.add_argument('--'+k,type=Path,required=True)
+    ap.add_argument('--start',type=int,default=0)
+    ap.add_argument('--limit',type=int,default=24)
     a=ap.parse_args();a.cache.mkdir(exist_ok=True)
-    ordered=json.loads(a.candidates.read_text())['ordered']
+    ordered=json.loads(a.candidates.read_text())['ordered'][a.start:]
     def obtain(item):
         donor=item['donor'];spec=item['specimen'];saved=a.cache/(str(donor)+'.json')
         if saved.is_file():return json.loads(saved.read_text())
@@ -52,11 +54,11 @@ def main():
     with ThreadPoolExecutor(4) as ex:
         for off in range(0,len(ordered),4):
             for result in ex.map(obtain,ordered[off:off+4]):
-                rec=result['record'];use=result['data'] is not None and len(obtained)<24
+                rec=result['record'];use=result['data'] is not None and len(obtained)<a.limit
                 receipt.append(dict(rec,selected=use))
                 if use:obtained[str(rec['donor'])]=result['data']
             print('inspected',len(receipt),'qualified selected',len(obtained),flush=True)
-            if len(obtained)>=24:break
+            if len(obtained)>=a.limit:break
     a.out.write_text(json.dumps(obtained,separators=(',',':'),allow_nan=False)+'\n')
     a.manifest.write_text(json.dumps(dict(records=receipt,selected=len(obtained)),separators=(',',':'),allow_nan=False)+'\n')
 
