@@ -18,6 +18,7 @@ def main():
     for k in ['candidates','cache','out','manifest']:ap.add_argument('--'+k,type=Path,required=True)
     ap.add_argument('--start',type=int,default=0)
     ap.add_argument('--limit',type=int,default=24)
+    ap.add_argument('--workers',type=int,default=4)
     ap.add_argument('--history',action='store_true')
     ap.add_argument('--count-mode',action='store_true')
     a=ap.parse_args();a.cache.mkdir(exist_ok=True)
@@ -58,7 +59,7 @@ def main():
         saved.write_text(json.dumps(entry,separators=(',',':'),allow_nan=False)+'\n')
         return entry
     obtained={};receipt=[]
-    with ThreadPoolExecutor(4) as ex:
+    with ThreadPoolExecutor(a.workers) as ex:
         for off in range(0,len(ordered),4):
             for result in ex.map(obtain,ordered[off:off+4]):
                 rec=result['record'];use=result['data'] is not None and len(obtained)<a.limit
