@@ -55,9 +55,13 @@ use crate::write_registry_snapshot_beneath;
 
 #[path = "owner_current_reader.rs"]
 mod current_reader;
+#[path = "owner_revocation.rs"]
+mod revocation;
 
 pub use current_reader::ArtifactOwnerCurrentReaderV1;
 use current_reader::ArtifactOwnerStoreReader;
+pub use revocation::ArtifactOwnerRevocationReceiptV1;
+pub use revocation::ArtifactOwnerRevocationRequestV1;
 
 const MAX_TRUSTED_SIGNERS: usize = 32;
 const MAX_HEAD_RECORDS: usize = 4_096;
@@ -474,6 +478,7 @@ impl LearningArtifactOwnerHost {
         &self,
         now: u64,
     ) -> Result<VerifiedArtifactWriterLeaseV1, ArtifactOwnerHostError> {
+        self.require_no_pending_revocation()?;
         self.verifier.verify_writer_lease(&self.lease, now)
     }
 
@@ -800,6 +805,12 @@ impl LearningArtifactOwnerHost {
                 Some(_) => {}
                 None => matched = Some(receipt),
             }
+        }
+        if let Some((receipt, _)) =
+            revocation::receipt_for_head(&self.root, &self.verifier, head_digest)?
+            && matched.replace(receipt).is_some()
+        {
+            return Err(ArtifactOwnerHostError::IdentityConflict);
         }
         let receipt = matched.ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
         let path = self.root.join("registries").join(format!(

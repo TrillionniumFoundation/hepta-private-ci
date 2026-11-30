@@ -126,6 +126,8 @@ pub use owner_host::ArtifactOwnerCurrentReaderV1;
 pub use owner_host::ArtifactOwnerHostError;
 pub use owner_host::ArtifactOwnerPublicationCheckpointV1;
 pub use owner_host::ArtifactOwnerRecoveryV1;
+pub use owner_host::ArtifactOwnerRevocationReceiptV1;
+pub use owner_host::ArtifactOwnerRevocationRequestV1;
 pub use owner_host::ArtifactOwnerTrustV1;
 pub use owner_host::ArtifactOwnerVerifierV1;
 pub use owner_host::LearningArtifactOwnerHost;

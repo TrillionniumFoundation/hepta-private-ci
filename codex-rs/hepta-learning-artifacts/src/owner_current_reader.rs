@@ -151,6 +151,14 @@ impl ArtifactOwnerStoreReader<'_> {
                 None => matched = Some(registry_receipt),
             }
         }
+        if let Some((receipt, signed)) = super::revocation::receipt_for_head(
+            self.root,
+            self.verifier,
+            current.signed.witness.head_digest,
+        )? && (signed != current.signed || matched.replace(receipt).is_some())
+        {
+            return Err(ArtifactOwnerHostError::IdentityConflict);
+        }
         matched.ok_or(ArtifactOwnerHostError::CheckpointMissing)
     }
 
