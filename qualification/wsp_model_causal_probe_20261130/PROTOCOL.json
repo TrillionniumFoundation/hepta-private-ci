@@ -1,0 +1,50 @@
+{
+  "schema": "hepta-scalenet-fixed-causal-probe-v1",
+  "status": "DRAFT_NO_ORIGINAL_CHECKPOINT_EXECUTION",
+  "source_files": {
+    "causal_probe.py": "da4079d37e9617b5354abbd7e594741a09f648300507748aee4d56ed7a904474",
+    "test_causal_probe.py": "d42299c22e931f8a3064166325d2ece1381eaa2ec201d037cf56c43d5240fea6"
+  },
+  "original_model_source_loader": {
+    "commit": "021160188619a37c7dc1122b1e59bcb76655462c",
+    "path": "qualification/wsp_model_source_loader_20261130/model_source.py",
+    "bytes": 9705,
+    "sha256": "f3389f55e2328050f5f2de66b5834944417c8dee058a2ec32b8a3e5ee27fb152"
+  },
+  "public_class_excerpt": {
+    "commit": "2276725fe26a443ccc592c04f1f5c448228f0173",
+    "path": "qualification/wsp_pocket4_current_scalenet_20261130/ARCHITECTURE_EXCERPT.py",
+    "bytes": 5293,
+    "sha256": "ea507144a8a10db71fe2692d9845c966a297f8ff6cff0801dc450a226f0faec6"
+  },
+  "contract": {
+    "views": 3,
+    "rows_per_view": 32,
+    "cells": 2,
+    "ticks": 8,
+    "cell_kind": "full",
+    "use_fused": false,
+    "baseline_feature_calls_per_model": 3,
+    "baseline_series_calls_per_model": 6,
+    "extra_series_calls_per_model": 18,
+    "actual_study_width": 346,
+    "width_authenticated_by_outer_source": true
+  },
+  "interventions": [
+    "Last-tick physical half of the original inp output plus0.5; all8 mark ticks must remain equal.",
+    "Tick0 physical half plus0.5; mark0 must remain equal; later change is conditional.",
+    "Reset only: index4=63/64,index5=1/64; reuse the captured original initial live/rf/last/fire; first2 marks must remain equal."
+  ],
+  "criterion": "Only observed final-state F32 word changes qualify as a nonempty intervention. Unchanged final state is INCONCLUSIVE, not a positive result. Later mark change is separately reported; no quality/call-put claim.",
+  "preservation": "Capture original full series inputs/outputs, do not rewrite series/transport. All temporary hooks, instance attributes and reset words restore in finally; complete model tensor words must match. Unexpected other mutation is restored and fails the phase.",
+  "prefix": "Caller-owned raw-array prefix and synchronous trusted emit preserve completed returns after exceptions. Sink acknowledgment alone is not durable or externally owned proof.",
+  "cost": "Count actual original feat and series attempts/completions, row/tick/neuron units, copied tensor words and phase CPU/wall. Partial failed series work remains attempted rather than falsely completed; whole-process/setup/serialization cost belongs to the outer driver.",
+  "manufactured_controls": 5,
+  "control_scope": "Previously public original feat/series with manufactured buffers, data, weights and a manufactured normal CDF. No original private checkpoint, financial quote/B or actual financial bank is asserted. Small width2 controls are not the actual width346 study.",
+  "original_source_checkpoint_data_bindings": null,
+  "actual_numeric_profile": null,
+  "actual_owned_budget": null,
+  "actual_original_checkpoint_calls": 0,
+  "actual_training": 0,
+  "production_adoptions": 0
+}

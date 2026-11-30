@@ -1,0 +1,63 @@
+name: WSP original causal probe controls
+on:
+  pull_request:
+    paths:
+      - 'qualification/wsp_model_causal_probe_20261130/**'
+      - '.github/workflows/wsp-model-causal-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    defaults:
+      run:
+        working-directory: qualification/wsp_model_causal_probe_20261130
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      WSP_PUBLIC_CLASS_EXCERPT: CLASS_EXCERPT.control.py
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: '${{ github.event.pull_request.head.sha || github.sha }}'
+      - name: Authenticate causal source and original public class definitions
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import hashlib,json,os,urllib.request
+          from pathlib import Path
+          p=json.loads(Path("PROTOCOL.json").read_bytes())
+          for name,expected in p["source_files"].items():
+              assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==expected
+          item=p["original_model_source_loader"]
+          raw=(Path("../..")/item["path"]).read_bytes()
+          assert len(raw)==item["bytes"] and hashlib.sha256(raw).hexdigest()==item["sha256"]
+          Path("model_source.py").write_bytes(raw)
+          item=p["public_class_excerpt"]
+          url="https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/"+item["commit"]+"/"+item["path"]
+          with urllib.request.urlopen(url,timeout=20) as response:raw=response.read(8193)
+          assert len(raw)==item["bytes"] and hashlib.sha256(raw).hexdigest()==item["sha256"]
+          Path(os.environ["WSP_PUBLIC_CLASS_EXCERPT"]).write_bytes(raw)
+          PY
+      - name: Prepare fixed CPU tensor libraries for manufactured controls
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/causal-probe-env"
+          "$RUNNER_TEMP/causal-probe-env/bin/python" -m pip install --disable-pip-version-check numpy==2.3.5
+          "$RUNNER_TEMP/causal-probe-env/bin/python" -m pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+      - name: Execute five manufactured causal controls with no original checkpoint
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/causal-probe-env/bin/python" -B -m unittest -v test_causal_probe.py 2>&1 | tee CONTROL.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-causal-probe-controls
+          path: qualification/wsp_model_causal_probe_20261130/CONTROL.log
+          retention-days: 30
