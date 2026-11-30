@@ -14,7 +14,7 @@ import numpy as np
 import torch
 from codec import compile_model,numerical_test,ROOT
 from stats import BUDGETS,TAUS,collect,fit_candidate,partition,panel,per_block,summaries,read,sha
-from compiler import forward_metric
+from codec import native_metric as forward_metric
 
 
 def save(path,obj):
@@ -40,6 +40,13 @@ def run(data,targets):
     best_t=min(baret,key=baret.get)
     baseline_choice_s=perf_counter()-tic
     tables=read(ROOT.parent/'tables.json')
+    stat=loc/'stats.npz';np.savez_compressed(stat,counts=counts)
+    refpath=loc/'selected-ref.npz';np.savez_compressed(refpath,**hold)
+    min_count=int(arc['pair_counts'].ravel()[hold['pair_ids']].min())
+    max_count=int(arc['pair_counts'].ravel()[hold['pair_ids']].max())
+    del counts,arc,train,dev
+    import gc
+    gc.collect()
     models={};comp={};full_ready=None;validation=None
     for which in ('full','off','ordinary'):
         t=perf_counter();m,geometry=compile_model(hold,tables,which);construction=perf_counter()-t
@@ -68,8 +75,6 @@ def run(data,targets):
         assert h.hexdigest()==models[which]['sha256']
         comp[which]=dict(sha=sha(dest),bytes=dest.stat().st_size,seconds=perf_counter()-t)
         f.unlink()  # The exact native bytes were verified after lossless compression.
-    stat=loc/'stats.npz';np.savez_compressed(stat,counts=counts)
-    refpath=loc/'selected-ref.npz';np.savez_compressed(refpath,**hold)
     source={k:sha(ROOT/k) for k in ('PROTOCOL.md','codec.py','stats.py','train.py')}
     import time
     tick=int(Path('/proc/self/stat').read_text().rsplit(')',1)[1].split()[19])
@@ -84,8 +89,8 @@ def run(data,targets):
              statistics_sha256=sha(stat),sparse_ref_sha256=sha(refpath),models=models,compressed=comp,backward_calls=0,
              parameters=9897792,peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
              affinity=sorted(os.sched_getaffinity(0)),genuinely_conditioned_contexts=len(hold['pair_ids']),
-             selected_pair_count_min=int(arc['pair_counts'].ravel()[hold['pair_ids']].min()),
-             selected_pair_count_max=int(arc['pair_counts'].ravel()[hold['pair_ids']].max()))
+             selected_pair_count_min=min_count,
+             selected_pair_count_max=max_count)
     save(loc/'seal.json',out);print(targets,selected,best,baret[best_t],full_ready,flush=True)
 
 

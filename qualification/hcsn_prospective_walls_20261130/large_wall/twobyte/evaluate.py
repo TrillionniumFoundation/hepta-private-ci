@@ -11,7 +11,7 @@ import numpy as np
 import torch
 from codec import ROOT, ordinary
 from stats import BUDGETS,partition,panel,per_block,read,sha,summaries,addresses
-from compiler import forward_metric
+from codec import native_metric as forward_metric
 from study import Model
 from train import save
 

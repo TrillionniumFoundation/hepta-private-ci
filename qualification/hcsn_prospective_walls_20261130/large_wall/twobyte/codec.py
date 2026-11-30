@@ -134,3 +134,14 @@ def numerical_test(m,ref):
     assert max(worst,native_gap)<.01 and future<1e-6 and clamped==0 and unary_error<1e-5
     return dict(unary_max=unary_error,all_65792_contexts_logp_max=worst,bos_logp_max=bos_error,
                 full_forward_96_sequences_logp_max=native_gap,prefix_error=future,clamped_fourth_port_error=clamped)
+
+
+@torch.inference_mode()
+def native_metric(model,rows):
+    model.eval();loss=[]
+    for j in range(0,len(rows),4):
+        token=torch.from_numpy(np.array(rows[j:j+4])).long()
+        pred=model(token[:,:-1]);target=token[:,1:]
+        point=torch.nn.functional.cross_entropy(pred.flatten(0,1),target.reshape(-1),reduction='none').reshape(len(token),-1)
+        loss.extend((point.mean(1)/math.log(2)).tolist())
+    return dict(bpb=float(np.mean(loss)),per_block_bpb=loss)
