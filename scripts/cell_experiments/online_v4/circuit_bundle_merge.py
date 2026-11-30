@@ -117,7 +117,7 @@ def merge_bundle_states(
     models = deepcopy(common["models"])
     budget = circuit.Budget(**common["budget"])
     graphs = [circuit._graph(row) for row in common["graphs"]]
-    plan = circuit_router.RouterPlan(**common["plan"])
+    plan = circuit_router.restore_plan(common["plan"])
     cells = circuit._registry(models, budget)
     binding = online._binding(plan, graphs, cells, budget, circuit.PROFILE)
     state_pins = set(expected_state_digests)

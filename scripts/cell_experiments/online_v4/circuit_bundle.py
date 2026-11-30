@@ -534,12 +534,15 @@ def check_prediction(bundle, raw_prediction, visible_task, tokenizer=None):
     )
     for key in ("router_digest", "graph_id", "scores", "features_digest", "reads"):
         require(trace["route"][key] == route[key], "retained routing decision differs")
-    for key in (
+    feature_counters = (
         "prompt_bytes",
         "lexical_hashes",
         "score_dot_mac",
         "full_operation_count_known",
-    ):
+    )
+    if router.record["schema"] == circuit_router.HISTORY_SCHEMA:
+        feature_counters += ("history_bytes", "history_messages")
+    for key in feature_counters:
         require(
             trace["route"]["cost"][key] == route["cost"][key],
             "retained router cost differs",

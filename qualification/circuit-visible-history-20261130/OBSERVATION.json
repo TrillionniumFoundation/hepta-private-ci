@@ -1,0 +1,165 @@
+{
+  "source_parent": "48ad021075fbd44663a8166468a151fc28359ed3",
+  "requires_preceding_patch": "qualification/circuit-router-numerics-20261130",
+  "controlled_comparison": {
+    "prompt_only": {
+      "results": [
+        {
+          "features_digest": "d92d0a562ea170fdf08bb68efa825d501923844b7227f7388d5c468dd5e16754",
+          "graph": "red-route",
+          "model_calls": 2,
+          "success": false
+        },
+        {
+          "features_digest": "d92d0a562ea170fdf08bb68efa825d501923844b7227f7388d5c468dd5e16754",
+          "graph": "red-route",
+          "model_calls": 2,
+          "success": true
+        }
+      ],
+      "router_parameters": 34,
+      "successes": 1,
+      "total_model_calls": 12,
+      "training_model_calls": 8
+    },
+    "scope": "authored counterexample; same known visible history semantics; no neural generalization or independent-user claim",
+    "visible_history": {
+      "results": [
+        {
+          "features_digest": "bc07d76209c22c9aeb93fa74cb8f3b31b3e41f16372f10b6442c94b33ecbc2ba",
+          "graph": "blue-route",
+          "model_calls": 2,
+          "success": true
+        },
+        {
+          "features_digest": "42373986511bb8bc4402576cc01da06c975328da31c1a5b16a6700664e5f82c8",
+          "graph": "red-route",
+          "model_calls": 2,
+          "success": true
+        }
+      ],
+      "router_parameters": 34,
+      "successes": 2,
+      "total_model_calls": 12,
+      "training_model_calls": 8
+    }
+  },
+  "combined_execution": {
+    "source_parent": "48ad021075fbd44663a8166468a151fc28359ed3",
+    "preceding_repair": "staged frozen-router-numerics patch",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-m",
+      "unittest",
+      "cell_experiments.online_v4.test_circuit_router_history",
+      "cell_experiments.online_v4.test_circuit_router_numerics",
+      "cell_experiments.online_v4.test_circuit_router",
+      "cell_experiments.online_v4.test_circuit_router_online",
+      "cell_experiments.online_v4.test_circuit_router_moments",
+      "cell_experiments.online_v4.test_circuit_router_merge",
+      "cell_experiments.online_v4.test_circuit_bundle_online",
+      "cell_experiments.online_v4.test_circuit_bundle_merge",
+      "-v"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 35.18628300599812,
+    "log_bytes": 10339,
+    "log_sha256": "5211063c93fbf879b039f5ad94126caa0894f0fe2bec4f32c3a716bfdb7329c8",
+    "tested_source_sha256": {
+      "circuit_router.py": "5463572d4bc6fae3500db0524dde0ded355ddd9a9d77fcc5921806bb21918760",
+      "circuit_router_online.py": "465c6e30bbaff94b43de2b617aea5bc2a90013167c8ea008cec8175c0b7d506c",
+      "circuit_router_merge.py": "b1105103b335ffc20c0c62c20c722c9d5bbe13546275013d8feea9e803a78fa0",
+      "circuit_bundle_merge.py": "7e49554fb4badc9d4f44747d0ebc47e88c180a25e24621d717715e1e5d2c3964",
+      "circuit_bundle.py": "5aab302bedec28b3de93bdcda31c725d54b911df1b02bc8915b9b2e5757a7637",
+      "test_circuit_router_history.py": "2bc365febcdadca5333de12d86a92b7fc0e35354788b279f73c27b9e3313d585"
+    },
+    "scope": "authored CPU controls with actual numerical fit/merge/business verifier and scripted providers; no neural forward or real-user utility qualification"
+  },
+  "format": {
+    "format_commands": [
+      {
+        "command": [
+          "just",
+          "fmt"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 0.11842731200158596,
+        "output": ""
+      },
+      {
+        "command": [
+          "just",
+          "fmt",
+          "--check"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 0.13586019499780377,
+        "output": ""
+      },
+      {
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 0.006963972999074031,
+        "output": ""
+      }
+    ],
+    "sources": [
+      {
+        "path": "scripts/cell_experiments/online_v4/circuit_router.py",
+        "tested_sha256": "5463572d4bc6fae3500db0524dde0ded355ddd9a9d77fcc5921806bb21918760",
+        "final_sha256": "8fe3b2548f0f598433871fcda4376dd39dd5383c1cd56f55fd4ca3bc7626addf",
+        "identical_bytes": false,
+        "same_ast": true
+      },
+      {
+        "path": "scripts/cell_experiments/online_v4/circuit_router_online.py",
+        "tested_sha256": "465c6e30bbaff94b43de2b617aea5bc2a90013167c8ea008cec8175c0b7d506c",
+        "final_sha256": "c5a501200756ab491ea6ad7bd7537f10a5bc2ee57ce18a27b0d94af7b5adabcf",
+        "identical_bytes": false,
+        "same_ast": true
+      },
+      {
+        "path": "scripts/cell_experiments/online_v4/circuit_router_merge.py",
+        "tested_sha256": "b1105103b335ffc20c0c62c20c722c9d5bbe13546275013d8feea9e803a78fa0",
+        "final_sha256": "b1105103b335ffc20c0c62c20c722c9d5bbe13546275013d8feea9e803a78fa0",
+        "identical_bytes": true,
+        "same_ast": true
+      },
+      {
+        "path": "scripts/cell_experiments/online_v4/circuit_bundle_merge.py",
+        "tested_sha256": "7e49554fb4badc9d4f44747d0ebc47e88c180a25e24621d717715e1e5d2c3964",
+        "final_sha256": "7e49554fb4badc9d4f44747d0ebc47e88c180a25e24621d717715e1e5d2c3964",
+        "identical_bytes": true,
+        "same_ast": true
+      },
+      {
+        "path": "scripts/cell_experiments/online_v4/circuit_bundle.py",
+        "tested_sha256": "5aab302bedec28b3de93bdcda31c725d54b911df1b02bc8915b9b2e5757a7637",
+        "final_sha256": "5aab302bedec28b3de93bdcda31c725d54b911df1b02bc8915b9b2e5757a7637",
+        "identical_bytes": true,
+        "same_ast": true
+      },
+      {
+        "path": "scripts/cell_experiments/online_v4/test_circuit_router_history.py",
+        "tested_sha256": "2bc365febcdadca5333de12d86a92b7fc0e35354788b279f73c27b9e3313d585",
+        "final_sha256": "350b99f845bf25bae8706a629399230b9c6f1fa8ccdacaf30fcf9e85fddf9de7",
+        "identical_bytes": false,
+        "same_ast": true
+      }
+    ],
+    "tests_after_final_format": false
+  },
+  "archive": {
+    "path": "EXECUTION.tar.gz",
+    "bytes": 24031,
+    "sha256": "f075ad66f7f712edc2d7879f288bc6d24632972c1323b217749fa921874b9712",
+    "members": 12,
+    "verified_data_members": 11
+  },
+  "qualification_scope": "component execution and authored representation counterexample; no neural quality, real-user gain, automatic adoption, FinalUse, economic utility or BP speed claim",
+  "complete_system_cost_known": false
+}
