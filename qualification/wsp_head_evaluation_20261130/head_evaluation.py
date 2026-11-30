@@ -69,6 +69,11 @@ def state_pins(net, tick=None):
 
 
 def indices(value):
+    if isinstance(value, np.ndarray):
+        if (value.dtype != np.dtype("<i8") or value.ndim != 1
+                or value.size == 0 or np.any(value < 0)):
+            raise ValueError("nonempty original NumPy int64 indices")
+        return torch.from_numpy(np.ascontiguousarray(value))
     if (not isinstance(value, torch.Tensor) or value.dtype != torch.int64
             or value.ndim != 1 or value.numel() == 0 or (value < 0).any().item()):
         raise ValueError("nonempty original int64 indices")
@@ -87,7 +92,7 @@ def evaluate(net, namespace, caches, sets, original_state_pins, proposal, work,
              budget=lambda: None):
     """Return original six-direction outputs or a failure with restored state.
 
-    Each cache has only indices:int64[Nj] and features:float32[Nj,64].
+    Each cache has indices:int64[Nj] (NumPy or Torch) and features:float32[Nj,64].
     Their order must equal sets. No index sorting or encoder fallback is allowed.
     Proposal bytes are center, head0, head1, head2, all contiguous little-endian
     F32. None means KEEP. External source and panel authority remain the caller's.

@@ -18,7 +18,7 @@ def collect(model, views, use_head):
     assert use_head is True
     output = []
     for view, ids in enumerate(views):
-        output.append(torch.cat([model(view, chunk) for chunk in ids.split(32)], dim=0))
+        output.append(torch.cat([model(view, ids[i:i+32]) for i in range(0, len(ids), 32)], dim=0))
     return output
 
 def rank(query, gallery, role, n):
@@ -75,6 +75,8 @@ def proposal_for(net):
 class Controls(unittest.TestCase):
     def test_keep_original_forward_unequal_views_and_restoration(self):
         ns, net, caches, sets, pins = fixture()
+        sets = [value.numpy().copy() for value in sets]
+        caches[1]["indices"] = caches[1]["indices"].numpy().copy()
         original_feat = types.MethodType(lambda self, j, ids: caches[j]["features"][ids], net)
         net.feat = original_feat
         with torch.no_grad():

@@ -9,7 +9,8 @@ It does not reconstruct retrieval targets, sorting, normalization or averages.
 The caller supplies an already authenticated original eval-mode model,
 namespace, the complete thirty-tensor word commitments, three ordered feature
 caches and the matching original index sets. Each cache contains an int64
-index vector and a contiguous float32 feature matrix with64 columns. View
+index vector (NumPy or Torch) and a contiguous float32 feature matrix with64
+columns. Original index containers are passed unchanged into original collect. View
 lengths need not be equal; the original paired-panel cardinalities are checked.
 The caller still owns the original panel semantics and feature provenance.
 

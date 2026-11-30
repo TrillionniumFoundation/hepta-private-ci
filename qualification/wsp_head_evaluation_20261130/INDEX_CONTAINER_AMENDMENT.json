@@ -1,0 +1,29 @@
+{
+  "schema": "hepta-cached-head-evaluation-index-container-amendment-v1",
+  "reason": "The original panel constructors produce NumPy int64 arrays. Preserve those actual sets unchanged in original collect while permitting either exact int64 container in the validation-only index view.",
+  "prior_revision": "4ec28f78bd88fa73f0a8e5b1a9d995381b11e0fa",
+  "prior_core_sha256": "71f7c81e3d0a3d291a4ac9f02b19ecdb56f7fd877439d7aead51a368aa941c93",
+  "prior_controls": {
+    "passed": 5,
+    "seconds": 0.217,
+    "run_id": 46387513244,
+    "job_id": 141741460882,
+    "full_log": {
+      "bytes": 33198,
+      "sha256": "03cb95b418a4771b5b7569db666f0a5c25700cca1fc581a3defd2a7df551af0b"
+    }
+  },
+  "core": {
+    "bytes": 17456,
+    "sha256": "e32b990a4989711340f811fa182211ca41a6d481fe2364a0983067fb2ce3ef5c"
+  },
+  "tests": {
+    "bytes": 8689,
+    "sha256": "31b6b95860239e286e1f85485b938c752063a0a6a6990d35e11ce3ba3006129b"
+  },
+  "transformation": "No caller indices are sorted, converted in-place, or replaced. Validation creates an exact CPU int64 view; original objects are passed to the authenticated original collect.",
+  "original_source_or_private_arrays_included": false,
+  "private_models_executed": 0,
+  "new_forward_algorithms": 0,
+  "actual_validation": "Pending new source CI; prior success remains attached to its exact source."
+}
