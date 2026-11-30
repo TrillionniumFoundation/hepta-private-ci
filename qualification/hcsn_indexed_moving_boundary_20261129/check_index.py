@@ -44,7 +44,10 @@ def evaluate(module,g,nu,rho):
             yes=-math.expm1(-2*x*z/(sr2*t))
             conditional_mean=math.exp(g*t+beta*scale*w-.5*beta**2*sr2*t)
             return math.exp(-w*w/2)*conditional_mean*yes/math.sqrt(2*math.pi)
-        return quad(density,max(-12.,-z0/scale),12.,epsabs=3e-13,epsrel=3e-12)[0]
+        lower = max(-12., -z0/scale)
+        if lower >= 12.:
+            return 0.
+        return quad(density, lower, 12., epsabs=3e-13, epsrel=3e-12)[0]
 
     def bond(x):
         m=p.maturity

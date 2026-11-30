@@ -166,3 +166,37 @@ A further test applies the transposed tridiagonal powers to a signed downstream 
 python uniformization_control.py --output uniform_replay.json
 python uniform_adjoint.py --output adjoint_replay.json
 ```
+
+## Sparse state for a fixed physical delay under switching drift
+
+The moving-drift test keeps a fixed positive refractory duration τ and a fixed relative reset distribution r. The drift is an external control. Earlier work implemented the [full delayed finite-state flow](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/6741), [independent changing-schedule validation](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/6760), and a [method-of-steps research solver](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/6129). The earlier full marked construction retained 134,256 logical bytes in its richer scalar 64-delay-window example, where its packet generator grew to order 128. The following exact-arithmetic reduction applies to probability and count, with fixed delay/reset and finite, supplied control regimes.
+
+Let u(t) be the live row vector, Q(t) the transient subgenerator, a(t) its lower exit-rate column and C(t) the cumulative expected firing count. The absorbing upper loss is zero for the present reflecting geometry. Before t=0 the firing flux is zero. The equations are
+
+$$
+u'(t)=u(t)Q(t)+[u(t-\tau)a(t-\tau)]r,\qquad C'(t)=u(t)a(t).
+$$
+
+Store Lⱼ(t)=(u(t−jτ),C(t−jτ)) for integer j from zero through floor(t/τ). On an interval between external switch times shifted by jτ, these blocks obey a constant linear system coupling each block only to its own state and its older neighbor. At t=jτ, a new last block enters with its known initial live distribution and zero count. The refractory mass is C(t)−C(t−τ). The variational equations for a fixed number of regime parameters have the same sparse connections. This representation requires (floor(t/τ)+1)(K+1) scalars for the primary live/count state, plus the past regime schedule, physical coefficients and any requested sensitivity blocks. The archived implementation constructs only the nonzero neighboring-block entries for the augmented exponential action. It continues from the saved state and schedule by adding future controls as they arrive.
+
+Five horizons reproduce the independent exponential-rate/finite Gamma sum for the one-state rate 1.7 process with τ=0.2. Across live mass, firing count, refractory mass and the derivatives of all three with respect to rate, the maximum absolute error was 2.49×10⁻¹⁴. At 64 delay windows the primary state occupies 1,040 bytes for 65 two-scalar blocks. Adding its rate derivative brings the numeric payload to 2,080 bytes, excluding schedule metadata, operator workspace, allocator and Python objects. The older 134,256-byte packet test also carried signed information and other semantics. These numbers characterize two distinct representations and scopes.
+
+The independent moving-wall case sets τ=0.25 and uses relative drift +0.2, −0.28, +0.2 with nonaligned switches at 0.37 and 0.82. At 24 spatial cells and t=1 the mean count is 0.2306557342, live probability 0.9173596086 and refractory probability 0.0826403914. Two independent DOP853 dense-history integrations with finite differences at multiple perturbations validate 12- and 24-cell results. Across both sizes the maximum primal discrepancy was 3.66×10⁻¹⁴ and the largest discrepancy in the two physical drift derivatives was 8.14×10⁻¹². Probability and derivative balance were within 4.72×10⁻¹⁶. A fresh process resumed each serialized state at 0.43; only the previous controls were included, and the later switch arrived as a separate input. The entire resumed state and sensitivity array matched uninterrupted execution within 5.56×10⁻¹⁶. This supports a resumable fixed-delay subsystem. Expanding the representation to changing event-time delays, signed content, task-driven hidden-state feedback and the entire network still requires separate work.
+
+```sh
+python delay_ladder.py --output ladder_replay.json
+```
+
+## Learning physical event times on a smooth schedule
+
+With fixed positive reset distance and a supplied sequence of relative drift regimes, the durations τ and switch times sᵢ can themselves receive gradients. The smooth domain requires a locally constant ordering of all relevant physical knots sᵢ+jτ and the terminal readout. On one such interval, the lifted linear operator A is constant. If the interval length is Δ and z₊=exp(ΔA)z₋, then a clock derivative w propagates as
+
+$$
+w_+=\exp(\Delta A)w_- + (\partial\Delta)A z_+.
+$$
+
+The speed of a knot with respect to τ is j; the speed with respect to its generating switch is one. New history blocks enter at their own birth time with the fixed initial distribution and zero total derivative there. At the fixed physical readout, the resulting derivative includes every moving-duration term. A two-regime schedule with τ=0.23, switches at 0.37 and 0.82, and horizon 1 gives a noncolliding test. The 24-cell expected count is 0.23120424 and its three clock derivatives are −0.02905815, −0.68199635 and +0.39975314 in the order (τ,s₁,s₂). Its refractory probability is 0.07264960, with derivatives +0.50491478, −0.11278367 and +0.39975314. Across scalar, 12-cell and 24-cell models, 27 Jacobian coordinates agree with independent fourth-order differences of the DOP853 history solver within 2.36×10⁻¹⁰. The largest derivative mass-balance residual is 2.14×10⁻¹⁵. Two explicit knot-collision inputs are rejected by this smooth-domain implementation. Assessing one-sided or generalized derivatives at collisions requires an additional argument.
+
+```sh
+python event_time_gradient.py --output time_gradient_replay.json
+```
