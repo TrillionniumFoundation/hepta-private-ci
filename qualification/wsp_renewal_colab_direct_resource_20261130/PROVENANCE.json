@@ -1,0 +1,75 @@
+{
+  "schema": "hepta-formal-direct-colab-resource-provenance-v1",
+  "purpose": "Pre-entropy CPU capability observation through the installed official account launcher",
+  "original_observation": {
+    "bytes": 4075,
+    "sha256": "5cd1aa60c99f21b620ef80931102078e768e7df6995661b95256a3efeaea6e32"
+  },
+  "original_readiness": {
+    "bytes": 195,
+    "sha256": "8f9871b6b9f0d99839c2de86d724311cc4063e9587fd1dc57a04752a33207dfb"
+  },
+  "original_inventory_private": {
+    "bytes": 1736,
+    "sha256": "bf4f88bb99d79eba44f3f219e2ad0f8e80361a97e34d95698c0b40e83ab98000",
+    "independent_complete_stdout_readback": true,
+    "public_body": false
+  },
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "commit": "30ec7cd96657644d10e25d3169537df2b2299594",
+    "official_modules": 14,
+    "installed_whole_hashes_in_original_result": true,
+    "observation_program_sha256": "52d18dc143298bf79119b875097f56fe404702465f88d6296579b50f73fc51c0",
+    "original_request_sha256": "3b1779dbd93ffcc21cd68e24e6373568ba994b07825f7f525cced5c064b6cb19"
+  },
+  "official_terminal": {
+    "exit_code": 0,
+    "output_complete": true,
+    "capture_error": null,
+    "same_owned_identity_recovered": true,
+    "authentication_scope": "Sole controller owner recovered the original official terminal and private files. The published JSON is a source-bound readback, not a provider signature."
+  },
+  "retained_previous_attempt": {
+    "original_result": {
+      "bytes": 2807,
+      "sha256": "3c1710110db517821f71d691ef96bcb4a5002670ae0b146ba58487a36cf69360"
+    },
+    "official_exit_code": 1,
+    "stage": "Local pre-API resource-contract hash check",
+    "cause": "The official contract embeds its own sha256. The first check incorrectly hashed that field again. Revision2 independently verifies the canonical value excluding sha256 against the original fixed contract digest.",
+    "official_readiness_or_inventory_calls": 0,
+    "allocations": 0,
+    "source_or_resource_change": false,
+    "previous_cost": {
+      "self_cpu_cumulative": 0.046085,
+      "waited_children_cpu_cumulative": 0,
+      "wall_after_imports": 0.011833692005893681
+    }
+  },
+  "successful_observation_cost": {
+    "self_cpu_cumulative": 0.055463,
+    "waited_children_cpu_cumulative": 3.092808,
+    "wall_after_imports": 20.888182666007197
+  },
+  "limits": {
+    "whole_program_cpu_seconds": 30,
+    "whole_program_wall_seconds": 60,
+    "scope": "Program self cumulative CPU and actually waited official children are reported; wall starts after bootstrap imports, unmeasured surrounding transport/tail is not zero."
+  },
+  "pre_entropy_scope": {
+    "entropy_draws": 0,
+    "allocations": 0,
+    "cloud_runs": 0,
+    "model_calls": 0,
+    "router_executions": 0,
+    "old_job_actions": 0,
+    "gpu_eligibility_established": false,
+    "cpu_eligible_observed": true,
+    "not_a_reservation": true,
+    "create_bind_recheck_required": true,
+    "current_release_must_stay_pinned_for_four_fresh_batches": true,
+    "retained_runner_sha256": "e5c1ab1259a466772f91254f4ca2d87323083fab54ade944a795fe4eba73d9a7"
+  },
+  "retention_contract": "Only the approved formal direct account create/bind/scoped run/status/34 whole-file fetch/release chain is planned. No router receipt is synthesized. Original per-job science/retention/source gates remain separate."
+}
