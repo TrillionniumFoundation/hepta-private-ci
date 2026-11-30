@@ -27,6 +27,11 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
 mod protocol;
 pub use protocol::*;
 
+#[path = "native_terminal_capture_wire.rs"]
+mod wire;
+pub use wire::NativeTerminalSignedOutcomeWireV1;
+pub use wire::decode_native_terminal_capture_payload_v1;
+
 impl SharedTerminalRuntimeOwnerV1 {
     pub(super) async fn prepare_native_terminal(
         &self,
@@ -40,10 +45,12 @@ impl SharedTerminalRuntimeOwnerV1 {
         self.learning.with_writer(|writer| {
             Self::require_admission(state, cancellation)?;
             let run = state.native_terminal_capture_run(&observation)?;
-            let event = require_original_decision(writer, &observation, &decision)?;
+            let (event, ledger_binding_digest) =
+                require_original_decision(writer, &observation, &decision)?;
             let binding = bind_current_source(&source, observation, &decision, event, run)?;
             Ok(PreparedNativeTerminalCaptureV1 {
                 owner: Arc::clone(&self.identity),
+                ledger_binding_digest,
                 binding,
                 decision,
                 predecessor: writer.snapshot()?.head_digest,
@@ -73,11 +80,14 @@ impl SharedTerminalRuntimeOwnerV1 {
                 let admission = (|| -> Result<u64, Error> {
                     Self::require_admission(state, cancellation)?;
                     let run = state.native_terminal_capture_run(&prepared.binding.observation)?;
-                    let event = require_original_decision(
+                    let (event, ledger_binding_digest) = require_original_decision(
                         writer,
                         &prepared.binding.observation,
                         &prepared.decision,
                     )?;
+                    if ledger_binding_digest != prepared.ledger_binding_digest {
+                        return Err(Error::Binding("native capture ledger owner changed"));
+                    }
                     let current = bind_current_source(
                         &source,
                         prepared.binding.observation.clone(),
@@ -157,7 +167,7 @@ fn require_original_decision(
     writer: &LedgerWriter,
     observation: &NativeTerminalObservationV1,
     original: &NativeTerminalDecisionV1,
-) -> Result<Digest32, Error> {
+) -> Result<(Digest32, Digest32), Error> {
     if original.decision.episode_id != observation.run_id {
         return Err(Error::Binding("native run original Decision episode"));
     }
@@ -171,7 +181,10 @@ fn require_original_decision(
         &original.decision.record_id,
         &original.decision.episode_id,
     )?;
-    Ok(historical.append.event_digest)
+    Ok((
+        historical.append.event_digest,
+        historical.ledger_binding_digest,
+    ))
 }
 
 fn bind_current_source(

@@ -286,3 +286,79 @@ async fn native_capture_cancellation_leaves_no_current_use_from_preparation() {
     ));
     assert_eq!(capture.records(), before);
 }
+
+#[tokio::test]
+async fn native_capture_wire_preserves_exact_claims_and_rejects_malformed_shapes() {
+    let mut capture = Capture::new().await;
+    let task = capture.fixture.start();
+    let prepared = capture.prepare().await;
+    let historical = capture
+        .fixture
+        .learning
+        .with_writer(|writer| {
+            writer.historical_decision_receipt(
+                capture.original.predecessor,
+                &capture.original.decision,
+                &capture.original.evidence,
+            )
+        })
+        .expect("existing owner")
+        .expect("historical read")
+        .expect("original ACK");
+    assert_eq!(
+        prepared.ledger_binding_digest(),
+        historical.ledger_binding_digest
+    );
+    let encoded =
+        crate::native_terminal_capture_payload_v1(prepared.binding()).expect("canonical payload");
+    assert_eq!(
+        crate::decode_native_terminal_capture_payload_v1(&encoded).expect("lossless decode"),
+        *prepared.binding()
+    );
+    let mut trailing = encoded.clone();
+    trailing.push(0);
+    assert!(crate::decode_native_terminal_capture_payload_v1(&trailing).is_err());
+    assert!(
+        crate::decode_native_terminal_capture_payload_v1(&encoded[..encoded.len() - 1]).is_err()
+    );
+    let signed = capture.signed(
+        prepared.binding(),
+        true,
+        capture.fixture.signing.now + 30_000,
+    );
+    let wire = crate::NativeTerminalSignedOutcomeWireV1::from_signed(&signed);
+    let json = serde_json::to_vec(&wire).expect("wire");
+    let decoded: crate::NativeTerminalSignedOutcomeWireV1 =
+        serde_json::from_slice(&json).expect("strict shape");
+    assert_eq!(decoded.into_signed().expect("exact claims"), signed);
+    // Decode preserves untrusted claim values exactly. It does not silently
+    // normalize them or claim that a modified value still has a valid signature.
+    for raw in [i64::MIN, 0, i64::MAX] {
+        let mut claim = signed.clone();
+        claim.outcome.value = Some(FixedQ32::from_raw(raw));
+        let wire = crate::NativeTerminalSignedOutcomeWireV1::from_signed(&claim);
+        assert_eq!(wire.into_signed().expect("raw Q32 preserved"), claim);
+    }
+    for shape in ["role", "signature", "unknown"] {
+        let mut value = serde_json::to_value(&wire).expect("value");
+        match shape {
+            "role" => value["outcome_evidence"]["role"] = serde_json::json!("generator"),
+            "signature" => value["relation_evidence"]["signature"] = serde_json::json!(vec![0; 63]),
+            "unknown" => value["extra"] = serde_json::json!(true),
+            _ => unreachable!(),
+        }
+        let decoded = serde_json::from_value::<crate::NativeTerminalSignedOutcomeWireV1>(value);
+        assert!(
+            decoded
+                .map(|value| value.into_signed().is_err())
+                .unwrap_or(true)
+        );
+    }
+    assert_eq!(
+        capture.records().len(),
+        1,
+        "wire conversion must not append"
+    );
+    capture.fixture.cancellation.cancel();
+    task.await.expect("join").expect("shutdown");
+}

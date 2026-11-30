@@ -150,6 +150,7 @@ impl NativeTerminalCaptureBindingV1 {
 #[derive(Clone)]
 pub struct PreparedNativeTerminalCaptureV1 {
     pub(super) owner: Arc<()>,
+    pub(super) ledger_binding_digest: Digest32,
     pub(super) binding: NativeTerminalCaptureBindingV1,
     pub(super) decision: NativeTerminalDecisionV1,
     pub(super) predecessor: Digest32,
@@ -157,6 +158,12 @@ pub struct PreparedNativeTerminalCaptureV1 {
 }
 
 impl PreparedNativeTerminalCaptureV1 {
+    /// Pin the exact durable ledger behind this preparation for read-only
+    /// historical reconciliation. This digest conveys no append authority.
+    pub fn ledger_binding_digest(&self) -> Digest32 {
+        self.ledger_binding_digest
+    }
+
     pub fn binding(&self) -> &NativeTerminalCaptureBindingV1 {
         &self.binding
     }

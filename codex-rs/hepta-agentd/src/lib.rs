@@ -67,6 +67,7 @@ pub use shared_terminal_runtime::NativeTerminalDecisionV1;
 pub use shared_terminal_runtime::NativeTerminalObservationV1;
 pub use shared_terminal_runtime::NativeTerminalPhysicalStatusV1;
 pub use shared_terminal_runtime::NativeTerminalRunBindingV1;
+pub use shared_terminal_runtime::NativeTerminalSignedOutcomeWireV1;
 pub use shared_terminal_runtime::PreparedNativeTerminalCaptureV1;
 pub use shared_terminal_runtime::SharedTerminalRuntimeBootstrapV1;
 pub use shared_terminal_runtime::SharedTerminalRuntimeErrorV1;
@@ -76,6 +77,7 @@ pub use shared_terminal_runtime::SharedTerminalRuntimeRecoveryV1;
 pub use shared_terminal_runtime::SharedTerminalRuntimeReplyV1;
 pub use shared_terminal_runtime::SharedTerminalRuntimeRequestV1;
 pub use shared_terminal_runtime::SignedNativeTerminalOutcomeV1;
+pub use shared_terminal_runtime::decode_native_terminal_capture_payload_v1;
 pub use shared_terminal_runtime::native_terminal_capture_payload_v1;
 pub use shared_terminal_runtime::native_terminal_outcome_relation_payload_v1;
 #[doc(hidden)]
