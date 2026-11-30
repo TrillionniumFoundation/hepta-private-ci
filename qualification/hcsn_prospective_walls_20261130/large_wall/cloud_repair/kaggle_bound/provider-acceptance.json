@@ -1,0 +1,53 @@
+{
+  "request": "hcsn-037661-kaggle-long-wall-3seed-v1",
+  "submitted_once": true,
+  "source_emitted_by_original_provider_adapter": "d2f9278aaabf9f188b7ffd5f76803476f8bf37c2e489a14dc1b844f45c24ade0",
+  "native_input_digest": "344c0c6cd662cd97aa292dd9bd6cb7252616a8b1585ab0a19b4f418c6f11c1cc",
+  "native_pinned_intent": {
+    "accelerator": "NvidiaTeslaT4",
+    "competition_sources": [],
+    "dataset_sources": [
+      "rohitgr/wikitext"
+    ],
+    "docker_image": "gcr.io/kaggle-gpu-images/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+    "docker_image_pinning_type": "original",
+    "internet": false,
+    "is_private": true,
+    "kernel_sources": [],
+    "kernel_type": "script",
+    "language": "python",
+    "model_sources": [],
+    "source_sha256": "d2f9278aaabf9f188b7ffd5f76803476f8bf37c2e489a14dc1b844f45c24ade0",
+    "timeout_seconds": 43200
+  },
+  "provider_key": "hc-0f63b86519bdf776fb0398d67ec6cfff8aea1368",
+  "kernel_id": 148503775,
+  "version": 1,
+  "kaggle_notebook": "alexqipku/hepta-hc-0f63b86519bdf77-7806e4046c98db3275d84482",
+  "initial_remote_state": "QUEUED",
+  "ack": "ACKNOWLEDGED",
+  "original_guard_state": "RECONCILIATION_REQUIRED",
+  "original_checker_error": "WIKITEXT_NATIVE_INPUT_DIGEST_MISMATCH",
+  "cause": "Provider's installed targetless GPU adapter also freezes docker_image and docker_image_pinning_type in the native intent.",
+  "installed_policy": {
+    "file": "kaggle_create_only.py",
+    "sha256": "0efeea9fcb10350720b41e197ae70ff7a3c8907f4e741efa689681c24073ea35",
+    "line": 157
+  },
+  "reconciliation": {
+    "state": "RUNNING",
+    "submit_effect": {
+      "at": "2026-11-30T07:49:25.470779+00:00",
+      "error_code": "WIKITEXT_NATIVE_INPUT_DIGEST_MISMATCH",
+      "status": "confirmed"
+    },
+    "remote_state": "QUEUED",
+    "confirmed_input_digest": "344c0c6cd662cd97aa292dd9bd6cb7252616a8b1585ab0a19b4f418c6f11c1cc",
+    "kernel_id": 148503775,
+    "version": 1,
+    "identity": true,
+    "at": "2026-11-30T07:52:26.616062+00:00"
+  },
+  "compute_data_available": false,
+  "official_stdout_pty": "dpty-be88478e07f42d7212c8c9693a30d8461444489cc57e6b9d443c54165bfbe26c"
+}
