@@ -1,0 +1,23 @@
+{
+  "schema": "hepta-public-wsp-fixed-patch-subset-v1",
+  "status": "FROZEN_ONE_PUBLIC_REPLAY",
+  "source_files": {"run_replay.py":"0b35dd7a65099c0646de6a3c3b427c8f1a4eea952d72b89da409c6c04c4dca8a","owner.py":"07451af06c90b07aa0d38df1ddd6651e027aa33139adf23d2ccc8e175fe7de7e","setup.py":"4d2163a3dae030931de66f22150dbcf8de2d332dd39b164594274ce8b49f851e","test_owner.py":"dc5ca3f1aa1609b773b3ab2127db60ca1cd4261b5325c9324a6de02d53a95acb","README.md":"0f7fad314271de7cb32d3c6face52ba047cdcc3ab942ae1be3ac5fd7cab9767d","AUTHOR_SOURCES.json":"0699a93ce3d2b9726764c6c36bb15dee93fc14d3555c20331a8324e5134c6ecb","../wsp_physics_public_transfer_20261130/range_zip.py":"85d91f335ca0f44e0bad7bed854283b91af6630612256e336caeed481f4bf0f1","../../.github/workflows/wsp-physics-public-fixed-replay.yml":"d79edf431696b93d96f5b33da45f5b56dee535cf3b3f07a5d94978f363366539"},
+  "author_sources_file_sha256": "0699a93ce3d2b9726764c6c36bb15dee93fc14d3555c20331a8324e5134c6ecb",
+  "author_repository": "rbonnetguerrini/WSP-mech-interp-for-model-editing-in-particle-physics",
+  "author_commit": "197604775ca7bc7b2474cf38025679bc38486c8d",
+  "omnilearned_repository": "ViniciusMikuni/OmniLearned",
+  "omnilearned_commit": "25fef9fe9e00d822efff80fae0d505a1bd8c0069",
+  "checkpoint": {"url":"https://portal.nersc.gov/cfs/m4567/checkpoints/best_model_pretrain_s.pt","bytes":34605223,"sha256":"7e8331b0953303502fcc64461e8e2332a7582184c8e3592db2e27d752612b1bc","output":"best_model_pretrain_s.pt"},
+  "archives": [{"url":"https://zenodo.org/api/records/24377675/files/edits_agents.zip/content","bytes":7859276428,"members":[{"path":"edits/agents/target_informed/small/run2/edit_large.npz","sha256":"bca55e239d99e3ee0be1273ad49a15c2511215da40c5cb863980904eb9fba7fa","bytes":3114480,"output":"edit_large.npz"}]},{"url":"https://zenodo.org/api/records/24377675/files/jet_sets.zip/content","bytes":2820861830,"members":[{"path":"jet_sets/test/meta.json","sha256":"fd608da61d943966b188445850e47d188936df923b271dad0d212d2b55ee5040","output":"meta.json"},{"path":"jet_sets/test/labels.npy","sha256":"151ba922443df72cbae04da4ee5c1e1e607db28c40187e43167b46959d893824","output":"labels.npy"},{"path":"jet_sets/test/clean.npy","sha256":"4cd8e4a1c0d2b89f1d40b064211143bf8ddc8ac50e8ec2bb2500103b0a1093d8","output":"clean.npy"},{"path":"jet_sets/test/soft1e-3.npy","sha256":"cad0d877748780945c3cba1c96551e095c3f70952bdae296c7f3b1400719906d","output":"soft1e-3.npy"},{"path":"jet_sets/test/soft1e-3.ok.npy","sha256":"90fda15e350ac79fad748a2b6df2007a7c0aa36177fabff1329543e79711706a","output":"soft1e-3.ok.npy"}]}],
+  "selection": {"author_variant":"target_informed","size":"small","run":2,"edit":"edit_large","variant":"soft1e-3","classes":[2,3,4,5,6,7,8,9,10,11],"full_class_rows":2048,"first_rows_per_class":64,"total_rows":640,"prepared_indices":"class_block*2048 + 0..63; source original HDF rows50000..50063; never index50000 into the prepared20480 array","batch":32,"arms":["ORIGINAL","AUTHOR_EDIT"]},
+  "counts": {"max_classifier_calls":80,"max_jet_evaluations":2560,"generator_calls":0,"neural_gradients":0,"optimizer_calls":0,"candidate_selection_calls":0,"body_module_calls":80,"classifier_module_calls":80},
+  "limits": {"download_body_bytes":402653184,"download_requests":512,"download_wall_seconds":300,"science_cpu_seconds":900,"science_wall_seconds":1200,"cpu_hard_seconds":930,"cleanup_wall_seconds":30,"address_space_bytes":8589934592,"file_bytes":134217728,"science_threads":1,"public_result_archive_bytes":67108864,"setup_cpu_seconds":600,"setup_wall_seconds":600},
+  "numerics": {"python_minor":"3.10","torch":"2.6.0+cpu","numpy":"2.2.6","einops":"0.8.2","scipy":"1.15.3","torchdiffeq":"0.2.5","device":"cpu","math_attention":true,"bit_identical_to_author_cuda_claim":false},
+  "interpretation": "Prespecified paired mechanism replay of one author-selected patch on640 existing test jets and one perturbation, not independent heldout selection, agent rediscovery, complete paper gates, generator preservation, Hepta model quality or matched-cost training superiority.",
+  "resource_routing": "Official HeptaRuntime Colab/Kaggle remains preferred for private scientific jobs; this independent public CPU subset uses GitHub CI while the official ROG controller is unreachable. No private credential or model is transferred.",
+  "actual_model_forwards_before_freeze": 0,
+  "retries": 0,
+  "environment": {"SOFTREPAIR_MATH_SDP":"1","SOFTREPAIR_EVAL_BATCH":"32","SOFTREPAIR_MAX_BATCH":"32","OMP_NUM_THREADS":"1","MKL_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1","TORCH_FORCE_WEIGHTS_ONLY_LOAD":"1","PYTHONDONTWRITEBYTECODE":"1","PYTHONHASHSEED":"0"},
+  "frozen_scientific_branch": "research/wsp-physics-public-fixed-replay-20261130-71c4",
+  "one_creation_push_only": true
+}

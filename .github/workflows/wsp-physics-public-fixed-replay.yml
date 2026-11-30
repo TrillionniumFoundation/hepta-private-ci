@@ -1,0 +1,62 @@
+name: Public fixed physics weight patch replay
+on:
+  push:
+    branches: [research/wsp-physics-public-fixed-replay-20261130-71c4]
+permissions:
+  contents: read
+concurrency:
+  group: public-physics-fixed-20261130-71c4
+  cancel-in-progress: false
+jobs:
+  replay:
+    if: github.event.created == true && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      SOFTREPAIR_MATH_SDP: '1'
+      SOFTREPAIR_EVAL_BATCH: '32'
+      SOFTREPAIR_MAX_BATCH: '32'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      TORCH_FORCE_WEIGHTS_ONLY_LOAD: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONHASHSEED: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rbonnetguerrini/WSP-mech-interp-for-model-editing-in-particle-physics
+          ref: 197604775ca7bc7b2474cf38025679bc38486c8d
+          path: public_author_softrepair
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ViniciusMikuni/OmniLearned
+          ref: 25fef9fe9e00d822efff80fae0d505a1bd8c0069
+          path: public_author_omnilearned
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Four new ownership controls
+        run: python -m unittest discover -s qualification/wsp_physics_subset_20261130 -p test_owner.py -v
+      - name: Bounded original package setup
+        run: python qualification/wsp_physics_subset_20261130/setup.py public_physics_setup public_author_softrepair public_author_omnilearned
+      - name: One fixed original model and patch comparison
+        run: python qualification/wsp_physics_subset_20261130/owner.py public_physics_result
+      - name: Retain original logs prefixes and complete numerical outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-physics-fixed-replay
+          path: |
+            public_physics_setup/*
+            public_physics_result/*.json
+            public_physics_result/*.jsonl
+            public_physics_result/*.log
+            public_physics_result/*.npy
+          if-no-files-found: warn
+          retention-days: 30
