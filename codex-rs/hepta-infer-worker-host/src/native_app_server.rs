@@ -75,6 +75,14 @@ use codex_utils_absolute_path::AbsolutePathBuf;
 mod control;
 pub use control::NativeAdmission;
 pub use control::NativeIntelligenceRunBinding;
+
+#[path = "native_terminal_learning.rs"]
+mod learning;
+pub use learning::NativeIntelligenceLearningRunV1;
+pub use learning::NativeLearningCaptureV1;
+pub use learning::NativeLearningRunOutputV1;
+pub use learning::NativeTerminalLearningV1;
+pub use learning::NativeTerminalObserverV1;
 use tokio::time::Instant;
 use tokio::time::timeout;
 use tokio::time::timeout_at;
@@ -470,10 +478,11 @@ impl AppServerModelDriver {
                 );
             }
         }
-        let mut intelligence_revision = match intelligence {
+        let intelligence_handoff = match intelligence {
             Some(binding) => Some(require_intelligence_handoff(&owner, binding).await?),
             None => None,
         };
+        let mut intelligence_revision = intelligence_handoff.map(|handoff| handoff.revision);
         let ingress = owner.session_ingress().await?;
         let ingress_socket_path = ingress.socket_path;
         let socket_path = AbsolutePathBuf::from_absolute_path(ingress_socket_path.clone())?;
@@ -563,10 +572,10 @@ impl AppServerModelDriver {
             return Err("cancelled before model dispatch".into());
         }
         if let Some(binding) = intelligence {
-            let current_revision = require_intelligence_handoff(&owner, binding).await?;
-            if Some(current_revision) != intelligence_revision {
+            let current_handoff = require_intelligence_handoff(&owner, binding).await?;
+            if Some(current_handoff) != intelligence_handoff {
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
-                return Err("intelligence handoff revision changed before dispatch".into());
+                return Err("intelligence handoff fence changed before dispatch".into());
             }
         }
         let turn_params = TurnStartParams {
@@ -682,7 +691,8 @@ impl AppServerModelDriver {
             // physical-send permit. A competing worker must not redispatch.
             if dispatched.phase != AgentRunPhase::Dispatched
                 || dispatched.idempotent
-                || dispatched.generation != self.config.generation
+                || Some(dispatched.generation)
+                    != intelligence_handoff.map(|handoff| handoff.generation)
                 || dispatched.terminal_observed
                 || dispatched.context_digest.as_deref() != Some(binding.context_digest.as_str())
                 || dispatched.compilation_receipt_digest.as_deref()
@@ -1265,10 +1275,18 @@ async fn reconcile_intelligence_start_unknown(
     output
 }
 
+// Control requests pin the process spawn generation. Run receipts instead
+// carry the Fleet lifecycle generation admitted for this intelligence run.
+#[derive(Clone, Copy, Eq, PartialEq)]
+struct IntelligenceHandoffFence {
+    revision: u64,
+    generation: u64,
+}
+
 async fn require_intelligence_handoff(
     owner: &AgentdClient,
     binding: &NativeIntelligenceRunBinding,
-) -> Result<u64> {
+) -> Result<IntelligenceHandoffFence> {
     if binding.run_id.is_empty()
         || binding.expected_revision == 0
         || binding.context_digest.is_empty()
@@ -1294,7 +1312,10 @@ async fn require_intelligence_handoff(
     {
         return Err("Agentd intelligence handoff is stale or mixed".into());
     }
-    Ok(run.revision)
+    Ok(IntelligenceHandoffFence {
+        revision: run.revision,
+        generation: run.generation,
+    })
 }
 
 async fn commit_intelligence_terminal(

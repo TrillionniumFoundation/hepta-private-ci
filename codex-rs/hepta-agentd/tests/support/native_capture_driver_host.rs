@@ -1,0 +1,409 @@
+//! Public AgentdConfig/run composition; no private AgentdState test export.
+use std::sync::Arc;
+use std::time::Duration;
+
+use codex_arg0::Arg0DispatchPaths;
+use codex_hepta_agentd::*;
+use codex_hepta_contracts::AgentId;
+use codex_hepta_contracts::Sha256Digest;
+use codex_hepta_fleet::AgentLifecycle;
+use codex_hepta_fleet::AgentManifest;
+use codex_hepta_fleet::FleetRegistry;
+use codex_hepta_fleet::ResourceBudget;
+use codex_hepta_fleet::WorkspaceBinding;
+use codex_hepta_infer_worker_host::native_app_server::*;
+use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
+use codex_hepta_learning_ledger::LedgerRecord;
+use codex_hepta_learning_ledger::decision_signing_payload_v2;
+use codex_hepta_memory::*;
+use codex_hepta_paths::HeptaFleetRoot;
+use codex_utils_absolute_path::AbsolutePathBuf;
+
+use crate::TestResult;
+use crate::effect;
+use crate::observer::Observer;
+use crate::owners::Signing;
+use crate::owners::digest;
+use crate::owners::{self};
+
+pub(super) struct DriverHost {
+    pub root: tempfile::TempDir,
+    pub identity: AgentdIdentity,
+    pub handle: SharedTerminalRuntimeHandleV1,
+    pub signing: Arc<Signing>,
+    pub policy: Sha256Digest,
+    pub original: NativeTerminalDecisionV1,
+    pub intelligence: NativeIntelligenceRunBinding,
+    pub driver: AppServerModelDriver,
+    registry: FleetRegistry,
+    runtime: tokio::task::JoinHandle<Result<(), AgentdError>>,
+    issuer: tokio::task::JoinHandle<TestResult<()>>,
+}
+
+impl DriverHost {
+    pub async fn start(base_url: &str) -> TestResult<Self> {
+        // Real Unix control and App Server sockets must fit sockaddr_un even
+        // when the build's TMPDIR contains a long workspace path.
+        let root = tempfile::Builder::new().prefix("ncap").tempdir_in("/tmp")?;
+        let canonical = root.path().canonicalize()?;
+        let fleet_path = canonical.join("fleet");
+        let fleet = HeptaFleetRoot::parse(fleet_path.clone())?;
+        let registry = FleetRegistry::initialize(fleet.clone())?;
+        let workspace = canonical.join("workspace");
+        std::fs::create_dir(&workspace)?;
+        let agent = AgentId::parse("00000000-0000-4000-8000-000000000032")?;
+        let record = registry.register(AgentManifest::new(
+            agent.clone(),
+            WorkspaceBinding::new(&workspace, &fleet)?,
+            ResourceBudget::local_default(),
+        )?)?;
+        registry.compare_and_transition(&agent, 0, AgentLifecycle::Starting)?;
+        let config = AgentdConfig::load(
+            fleet_path,
+            agent.clone(),
+            1,
+            record.layout.home_root().to_path_buf(),
+            record.layout.run_root().to_path_buf(),
+            record.layout.home_root().to_path_buf(),
+            workspace,
+        )?;
+        let identity = config.identity().clone();
+        let now = owners::now_ms()?;
+        let (writer, signing) = owners::learning(
+            &canonical.join("learning"),
+            owners::WitnessMode::Writable,
+            now,
+        )?;
+        let learning = Arc::new(IntuitionPolicyLearningSink::new(writer));
+        let signing = Arc::new(signing);
+        let policy_host = Arc::new(AgentdIntuitionPolicyHostV1::new_product(
+            agent.clone(),
+            1,
+            Arc::clone(&signing.verifier),
+            AgentdIntuitionPolicyPinsV2 {
+                policy_profile_digest: digest("native-policy-profile"),
+                policy_digest: digest("native-policy"),
+                policy_generation: codex_hepta_intuition::PolicyGeneration::new(1)?,
+                objective_class_digest: digest("native-objective-class"),
+                model_artifact_digest: digest("native-model"),
+                scorer_contract_digest: digest("native-scorer"),
+                calibration_artifact_digest: digest("native-calibration"),
+                ood_artifact_digest: digest("native-ood"),
+                risk_rule_digest: digest("native-risk-rule"),
+                rng_owner_digest: None,
+            },
+            Arc::clone(&learning),
+        )?);
+        let source_id = AgentId::parse("00000000-0000-4000-8000-000000000031")?;
+        // The real daemon enumerates every physical agent root. Register the
+        // source owner before opening its store so the Fleet remains complete.
+        let source_workspace = canonical.join("source-workspace");
+        std::fs::create_dir(&source_workspace)?;
+        let source_record = registry.register(AgentManifest::new(
+            source_id,
+            WorkspaceBinding::new(&source_workspace, &fleet)?,
+            ResourceBudget::local_default(),
+        )?)?;
+        let source = Arc::new(CognitiveStore::open(&source_record.layout).await?);
+        let consumer = FederationConsumerAccess::new(
+            agent.clone(),
+            workspace_binding_digest(&identity.workspace),
+        );
+        let replay = AgentdSharedReplayHostV1::new(
+            Arc::clone(&source),
+            consumer.clone(),
+            "native.terminal".into(),
+            agent.clone(),
+        )?;
+        let (bootstrap, handle) = SharedTerminalRuntimeBootstrapV1::new(
+            agent.clone(),
+            1,
+            replay,
+            learning,
+            owners::artifact_owner(&canonical.join("artifacts"), now)?,
+            4,
+        )?;
+        let config = config
+            .with_intuition_policy_host(policy_host)?
+            .with_shared_terminal_runtime(bootstrap)?;
+        let policy = seed_replay(&source, &consumer).await?;
+        let executable = if let Some(path) = std::env::var_os("HEPTA_COGNITIVE_TEST_CODEX_EXE") {
+            std::path::PathBuf::from(path)
+        } else if codex_utils_cargo_bin::runfiles_available() {
+            codex_utils_cargo_bin::resolve_bazel_runfile(
+                Some("codex-rs/cli"),
+                std::path::Path::new("codex"),
+            )?
+        } else {
+            codex_utils_cargo_bin::cargo_bin("codex")?
+        };
+        if !executable.is_absolute() || !executable.is_file() {
+            return Err("capture test requires a real source-built Codex executable".into());
+        }
+        std::fs::write(
+            identity.home_root.join("config.toml"),
+            format!(
+                "model = \"mock-model\"\napproval_policy = \"never\"\nsandbox_mode = \"read-only\"\nmodel_provider = \"capture_fixture\"\n[model_providers.capture_fixture]\nname = \"Native capture qualification\"\nbase_url = \"{base_url}/v1\"\nwire_api = \"responses\"\nrequest_max_retries = 0\nstream_max_retries = 0\n"
+            ),
+        )?;
+        codex_utils_home_dir::set_process_codex_home_override(
+            AbsolutePathBuf::from_absolute_path(identity.home_root.clone())?,
+        )?;
+        let mut runtime = tokio::spawn(codex_hepta_agentd::run(
+            config,
+            Arg0DispatchPaths {
+                codex_self_exe: Some(executable),
+                ..Arg0DispatchPaths::default()
+            },
+        ));
+        let client = AgentdClient::new(identity.control_socket.clone(), agent.clone(), 1)?;
+        tokio::time::timeout(Duration::from_secs(10), async {
+            let mut promoted = false;
+            loop {
+                if runtime.is_finished() {
+                    return Err(format!(
+                        "actual Agentd runtime exited: {:?}",
+                        (&mut runtime).await
+                    )
+                    .into());
+                }
+                if let Ok(health) = client.health().await {
+                    if health.promotion_ready && !promoted {
+                        registry.compare_and_transition(&agent, 1, AgentLifecycle::Running)?;
+                        promoted = true;
+                    }
+                    if health.ready {
+                        return Ok::<(), Box<dyn std::error::Error + Send + Sync>>(());
+                    }
+                }
+                tokio::time::sleep(Duration::from_millis(10)).await;
+            }
+        })
+        .await??;
+        let (authorizer, issuer) =
+            effect::start(&canonical.join("effect"), agent.clone().to_string(), 2).await?;
+        let driver = AppServerModelDriver::new(NativeWorkerConfig {
+            agentd_socket: identity.control_socket.clone(),
+            agent_id: agent,
+            generation: 1,
+            model: "mock-model".into(),
+            timeout: Duration::from_secs(20),
+        })?
+        .with_turn_start_authorizer(Arc::new(authorizer));
+        let (original, intelligence) =
+            admit(&handle, &signing, &identity, &registry, "capture-first").await?;
+        Ok(Self {
+            root,
+            identity,
+            handle,
+            signing,
+            policy,
+            original,
+            intelligence,
+            driver,
+            registry,
+            runtime,
+            issuer,
+        })
+    }
+
+    pub async fn admit_next(&mut self) -> TestResult<()> {
+        let (original, intelligence) = admit(
+            &self.handle,
+            &self.signing,
+            &self.identity,
+            &self.registry,
+            "capture-recovery",
+        )
+        .await?;
+        self.original = original;
+        self.intelligence = intelligence;
+        Ok(())
+    }
+
+    pub fn request(&self) -> NativeIntelligenceLearningRunV1 {
+        NativeIntelligenceLearningRunV1 {
+            admission: NativeAdmission {
+                request_id: format!("{}.physical", self.original.decision.episode_id),
+                maximum_in_flight: 1,
+            },
+            prompt: "Return the qualification response.".into(),
+            context_query: None,
+            intelligence: self.intelligence.clone(),
+        }
+    }
+
+    pub fn learning(
+        &self,
+        observer: Arc<Observer>,
+        timeout: Duration,
+    ) -> TestResult<NativeTerminalLearningV1> {
+        NativeTerminalLearningV1::new(
+            self.handle.clone(),
+            self.policy.clone(),
+            self.original.clone(),
+            observer,
+            timeout,
+        )
+    }
+
+    pub async fn records(&self) -> TestResult<Vec<LedgerRecord>> {
+        let SharedTerminalRuntimeReplyV1::Snapshot(snapshot) = self
+            .handle
+            .call(SharedTerminalRuntimeRequestV1::Snapshot)
+            .await?
+        else {
+            return Err("unexpected Snapshot reply".into());
+        };
+        Ok(snapshot.records().to_vec())
+    }
+
+    pub async fn shutdown(self) {
+        self.runtime.abort();
+        let _ = self.runtime.await;
+        self.issuer.abort();
+        let _ = self.issuer.await;
+    }
+}
+
+async fn admit(
+    handle: &SharedTerminalRuntimeHandleV1,
+    signing: &Signing,
+    identity: &AgentdIdentity,
+    registry: &FleetRegistry,
+    name: &str,
+) -> TestResult<(NativeTerminalDecisionV1, NativeIntelligenceRunBinding)> {
+    let SharedTerminalRuntimeReplyV1::Snapshot(snapshot) = handle
+        .call(SharedTerminalRuntimeRequestV1::Snapshot)
+        .await?
+    else {
+        return Err("Snapshot reply".into());
+    };
+    let decision = owners::decision(name)?;
+    let evidence = signing.sign(
+        LearningEvidenceRoleV1::Generator,
+        &decision_signing_payload_v2(&decision)?,
+    )?;
+    handle
+        .call(SharedTerminalRuntimeRequestV1::Decision {
+            predecessor: snapshot.head_digest,
+            decision: Box::new(decision.clone()),
+            evidence: Box::new(evidence.clone()),
+        })
+        .await?;
+    let original = NativeTerminalDecisionV1 {
+        predecessor: snapshot.head_digest,
+        decision,
+        evidence,
+    };
+    let generation = registry
+        .load()?
+        .agent(&identity.agent_id)
+        .ok_or("missing Agent")?
+        .lifecycle
+        .generation;
+    let mut material = b"hepta:agentd:objective-fence:v1\0".to_vec();
+    material.extend_from_slice(identity.agent_id.as_str().as_bytes());
+    material.extend_from_slice(&identity.spawn_generation.to_be_bytes());
+    material.extend_from_slice(&generation.to_be_bytes());
+    let run = AgentRunSnapshot {
+        run_id: original.decision.episode_id.to_string(),
+        request_digest: digest(name).to_string(),
+        objective_digest: original.decision.objective_digest.to_string(),
+        body_digest: digest("native-body").to_string(),
+        artifact_set_digest: digest("native-artifacts").to_string(),
+        authority_epoch: 13,
+        generation,
+        fence_digest: Sha256Digest::for_bytes(&material).as_str().to_string(),
+        deadline_ms: owners::now_ms()? + 30_000,
+    };
+    let context = digest("capture-context").to_string();
+    let envelope = digest("capture-envelope").to_string();
+    let client = AgentdClient::new(
+        identity.control_socket.clone(),
+        identity.agent_id.clone(),
+        1,
+    )?;
+    let admitted = client.run_start(run.clone()).await?;
+    let attached = client
+        .run_attach_context(
+            admitted.revision,
+            AgentContextAttachment {
+                run_id: run.run_id.clone(),
+                request_digest: run.request_digest,
+                objective_digest: run.objective_digest,
+                body_digest: run.body_digest,
+                artifact_set_digest: run.artifact_set_digest,
+                authority_epoch: run.authority_epoch,
+                generation: run.generation,
+                fence_digest: run.fence_digest,
+                deadline_ms: run.deadline_ms,
+                context_digest: context.clone(),
+                compilation_receipt_digest: envelope.clone(),
+            },
+        )
+        .await?;
+    Ok((
+        original,
+        NativeIntelligenceRunBinding {
+            run_id: run.run_id,
+            expected_revision: attached.revision,
+            context_digest: context,
+            envelope_digest: envelope,
+        },
+    ))
+}
+
+async fn seed_replay(
+    source: &CognitiveStore,
+    consumer: &FederationConsumerAccess,
+) -> TestResult<Sha256Digest> {
+    let access = CognitiveAccess::agent_private(source.owner_agent_id().clone());
+    let seconds = i64::try_from(owners::now_ms()? / 1_000)?;
+    let citation = source
+        .append_source(
+            &access,
+            &SourceDraft {
+                scope: CognitiveScope::AgentPrivate,
+                kind: LedgerSourceKind::PersistedToolResult,
+                event_key: "native.capture.qualification".into(),
+                content: b"qualification terminal supervision".to_vec(),
+                observed_at_unix_seconds: seconds,
+            },
+        )
+        .await?;
+    let memory = source
+        .remember_memory(
+            &access,
+            &MemoryDraft {
+                stable_key: "native.capture.replay".into(),
+                revision: MemoryRevisionDraft {
+                    scope: CognitiveScope::AgentPrivate,
+                    content: "qualification terminal supervision".into(),
+                    verification: MemoryVerification::Verified,
+                    lifecycle: MemoryLifecycleState::Active,
+                    valid_from_unix_seconds: seconds,
+                    valid_to_unix_seconds: None,
+                    citations: vec![citation],
+                },
+            },
+        )
+        .await?;
+    let granted = source
+        .grant_shared_experience(
+            &access,
+            &SharedExperienceGrantV1 {
+                memory_id: memory.id.memory_id,
+                memory_revision: memory.id.revision,
+                consumer: consumer.clone(),
+                purpose: SharedExperiencePurposeV1::Replay {
+                    parameter_scope: "native.terminal".into(),
+                    artifact_consumer: consumer.agent_id().clone(),
+                },
+                expires_at_unix_seconds: seconds + 3_600,
+            },
+            0,
+        )
+        .await?;
+    Ok(granted.policy_id().clone())
+}
