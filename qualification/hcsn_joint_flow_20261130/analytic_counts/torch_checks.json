@@ -1,0 +1,42 @@
+{
+  "torch": "2.6.0+cpu",
+  "seed": 12731,
+  "unit": {
+    "cdf_reference_max_error": 1.1102230246251565e-16,
+    "interior_gradcheck": true,
+    "outward_gradcheck": true,
+    "outward_eventual_hit": 0.17148400086882942,
+    "no_time_after_refractory": [
+      0.0,
+      0.0
+    ]
+  },
+  "native_float64": {
+    "output_shape": [
+      3,
+      2,
+      6
+    ],
+    "min_prob": 3.649226144708954e-24,
+    "max_prob": 0.48302787487871207,
+    "input_gradient_norm": 0.03610282747162406,
+    "first_projection_gradient_norm": 0.08151651101972737,
+    "top_force_gradient_norm": 0.03712090137585152,
+    "directional_bp": 0.004191686948698576,
+    "directional_fd": 0.004191686934021327
+  },
+  "native_float32": {
+    "output_shape": [
+      3,
+      2,
+      6
+    ],
+    "min_prob": 4.733575638996786e-24,
+    "max_prob": 0.3476320505142212,
+    "input_gradient_norm": 0.07840122282505035,
+    "first_projection_gradient_norm": 0.11046739667654037,
+    "top_force_gradient_norm": 0.04191339388489723,
+    "directional_bp": 0.019300872460007668,
+    "directional_fd": 0.019288554787635803
+  }
+}
