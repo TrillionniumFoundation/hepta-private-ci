@@ -91,3 +91,69 @@ confirmation and scientific improvement retain their separate acceptance gates.
 Engineering checks use temporary installed distribution metadata and the retained
 original engineering archive. They do not run training, cold model inference,
 native adoption, payment, or the frozen E1–E6 experiments.
+
+## Explicit runtime-bound circuit append
+
+The local Circuit entry point has an opt-in
+`router_update="append_runtime_bound"` profile. Existing `batch` and `append`
+calls keep their unbound research semantics and reject runtime artifact options;
+they are not implicitly upgraded. The bound profile requires the manifest,
+local material root and independently retained manifest digest on every fit,
+including resume:
+
+```python
+from cell_experiments import runtime_artifacts
+from cell_experiments.online_v4 import circuit_bundle
+
+manifest = runtime_artifacts.load(manifest_path, expected_manifest_sha256)
+bundle = circuit_bundle.fit_bundle(
+    records, models, graphs, budget, model_materials, output_directory,
+    router_update="append_runtime_bound",
+    runtime_artifacts_manifest=manifest,
+    runtime_artifacts_root=runtime_materials,
+    expected_runtime_artifacts=expected_manifest_sha256,
+    # For resume, also supply the retained absolute previous_state_path
+    # and its independently retained expected_state_digest.
+)
+predictor = circuit_bundle.load_predictor(
+    bundle, model_materials, runtime_artifacts_root=runtime_materials,
+)
+try:
+    prediction = predictor.predict(visible_record)
+finally:
+    predictor.close()
+```
+
+This profile verifies all recorded installed files of `numpy`, `torch`,
+`transformers`, `peft`, `tokenizers` and `safetensors` with the existing
+artifact verifier. Its portable binding includes the full declared manifest,
+package set, Python version and interpreter executable hash. The router's
+execution identity additionally binds the artifact-verifier source and this
+runtime binding. Absolute host paths are not stored in that binding.
+
+Resume requires the same declared runtime binding as the pinned prior state;
+a changed manifest cannot be accepted by supplying a new manifest pin. Profile
+upgrade or downgrade on an existing state is refused. A runtime change requires
+a new explicitly qualified epoch. As with other source changes, these modified
+source bytes also change the source-bound execution identity; this is not an
+automatic migration of states produced by an older implementation.
+
+The runtime is checked before model construction and again before successful
+bundle/state publication. Observed drift during graph search preserves the
+search attempt but publishes no successful `BUNDLE.json`, `ROUTER_STATE.json`
+or `RESUME.json`. A bound predictor requires an explicit local runtime root,
+checks before and after loading, and closes loaded Cells if the latter check
+fails. Removing the runtime binding does not turn a bound bundle into a valid
+legacy bundle: its router still commits the bound execution identity.
+
+These checks are at fit and predictor-load boundaries, not on every prediction.
+They require owner-controlled immutable runtime material during execution.
+They do not attest already imported module objects, every transitive dependency,
+native-loader state, shared-library mappings or drivers, and do not prevent
+change-and-restore races. `runtime_closure_complete` remains false. The original
+unbound `append` profile remains outside this stronger declared-artifact scope.
+
+The extra full-file reads add setup, load and finalization cost. No training or
+end-to-end speedup is claimed. The focused regressions use a temporary installed
+distribution and the retained original scripted Cell fixture; they do not
+qualify actual NumPy/Torch inference, scientific improvement or E1–E6 outcomes.
