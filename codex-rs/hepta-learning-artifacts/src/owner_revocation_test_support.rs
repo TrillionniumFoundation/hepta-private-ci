@@ -213,6 +213,18 @@ impl Case {
         );
         self.now = 30;
     }
+
+    pub fn service_config(&self) -> crate::LearningArtifactOwnerServiceConfigV1 {
+        crate::LearningArtifactOwnerServiceConfigV1 {
+            root: self.root.0.clone(),
+            trust: self.trust.clone(),
+            writer_lease: self.lease.clone(),
+            required_current_head: self.head.clone(),
+            withdrawal_registry: self.withdrawals.clone(),
+            storage_binding: digest("binding"),
+            now: self.now,
+        }
+    }
 }
 
 pub(super) fn files(root: &Path) -> BTreeMap<PathBuf, Vec<u8>> {

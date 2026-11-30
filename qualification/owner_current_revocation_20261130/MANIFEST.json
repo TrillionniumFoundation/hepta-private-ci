@@ -1,0 +1,97 @@
+{
+  "schema": "owner-current-revocation-qualification-v1",
+  "base": "d28e19fb275915ec6336ca8c0e2a4d87ad871975",
+  "scope": "Original native artifacts package on d28; later stacked branch and Agentd execution are separate.",
+  "archive": {
+    "path": "qualification/owner_current_revocation_20261130/observations.tar.xz",
+    "bytes": 139328,
+    "sha256": "a6dd1757f54fd9f7aa98dd0ccc1c25e1d70c665d774b4078580f43bec25bb9e3",
+    "members": 59
+  },
+  "readme": {
+    "path": "qualification/owner_current_revocation_20261130/README.md",
+    "bytes": 9034,
+    "sha256": "0f75d2fed0897cfa0e76aeed60a298114827c0ed038e3efa8e5901cf79af5b38"
+  },
+  "final_source": [
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/lib.rs",
+      "sha256": "e2dc0d84bca8d8898621e11ec5b911780a4a8d70d85aa58db3261a760a2094d4",
+      "bytes": 8041,
+      "lines": 181
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "sha256": "65ad551f34910d10853bc133a1f141b3d89a056a56fc9036f22207521fef2578",
+      "bytes": 81686,
+      "lines": 2175
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_current_reader.rs",
+      "sha256": "cb0160f399385c8a3e625a4603566dec1f676aa9abe814653a74a36db4195c86",
+      "bytes": 14153,
+      "lines": 361
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+      "sha256": "1f4ba0e4e5c7b2c0fde534b8012b36c7cf33341ffc5ad9613d0194bc4f050a5c",
+      "bytes": 25205,
+      "lines": 629
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_revocation.rs",
+      "sha256": "8ab1261a0797ef422c15a663ee8d9f4ee83057079aeefbcb25f0e6d0ade6f46c",
+      "bytes": 7719,
+      "lines": 196
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_revocation_codec.rs",
+      "sha256": "1d0f33d751df6a1cb9e48ad720a5c5e010f12089e5ff99c99ad9e847d8011d0f",
+      "bytes": 8506,
+      "lines": 227
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_revocation_store.rs",
+      "sha256": "547d98a8b72ad67c8b010791643a5d5cea37448b9c3567c9110c1911a15f6697",
+      "bytes": 10195,
+      "lines": 272
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_revocation_test_support.rs",
+      "sha256": "6c374f7deae6acbdaee9f02f1cdd11e924d9ab308c346f7230e2def7b5b2f310",
+      "bytes": 8516,
+      "lines": 251
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_revocation_tests.rs",
+      "sha256": "8587293620da9fd683d34ecf455b240b1596070e5f7c9d5fb7769e72d1942b11",
+      "bytes": 23998,
+      "lines": 599
+    }
+  ],
+  "source_line_delta": {
+    "added": 1568,
+    "removed": 0
+  },
+  "native_result": {
+    "passed": 130,
+    "failed": 0,
+    "new_methods": 8,
+    "retained_executed_methods": 122,
+    "original_ignored": 1
+  },
+  "original_ignored_method": "owner_host::tests::owner_host_process_fault_worker",
+  "original_process_kill_reopen_parent_passed": true,
+  "post_test_transformations": [
+    "Two automatic collapsible-if edits",
+    "Pure equivalent factoring of the pending-head boolean predicate",
+    "Repository rustfmt"
+  ],
+  "tests_rerun_after_fix_or_fmt": false,
+  "all_five_recorded_commands_exit_zero": true,
+  "final_lint_has_no_warning_from_this_package": true,
+  "original_dependency_warnings_retained": true,
+  "test_elf_sha256": "db536e91da82b2d30dffe8b12cfe14edbc0ee4a7d92f247c61d22fe186192fd0",
+  "review_stage_source_line_additions": [714, 409, 445],
+  "safety_scope": "Administrative revocation only; current authorization required even on retry; expired pending state has no abort or renewal path."
+}
