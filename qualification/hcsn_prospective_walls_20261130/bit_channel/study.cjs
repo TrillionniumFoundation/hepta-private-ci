@@ -296,4 +296,4 @@ if(require.main===module) {
   }
   process.stdout.write(JSON.stringify(result,null,2)+"\n");
 }
-module.exports={prepare,receiver,random,fit,runCorpus,quotes};
+module.exports={prepare,receiver,random,fit,runCorpus,quotes,physicalFeatures};

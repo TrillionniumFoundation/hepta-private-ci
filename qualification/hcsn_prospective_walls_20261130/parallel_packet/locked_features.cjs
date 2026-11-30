@@ -1,0 +1,11 @@
+const {physicalFeatures,receiver}=require('../bit_channel/study.cjs');
+const fs=require('node:fs');
+const actual=Array.from({length:64},(_,i)=>physicalFeatures(i,true).slice(1));
+const off=Array.from({length:64},(_,i)=>physicalFeatures(i,false).slice(1));
+const ref=receiver('physical').map(r=>r.slice(1)),width=actual[0].length;
+const mean=Array.from({length:width},(_,i)=>actual.reduce((s,r)=>s+r[i],0)/64);
+const std=mean.map((m,i)=>Math.max(1e-6,Math.sqrt(actual.reduce((s,r)=>s+(r[i]-m)**2,0)/64)));
+const center=xs=>xs.map(row=>row.map((v,j)=>(v-mean[j])/std[j]));
+const norm=center(actual);
+if(norm.some((r,i)=>r.some((v,j)=>Math.abs(v-ref[i][j])>3e-13))) throw Error('physical training alphabet normalization mismatch');
+fs.writeFileSync(process.argv[2],JSON.stringify({physical:norm,off:center(off)}));
