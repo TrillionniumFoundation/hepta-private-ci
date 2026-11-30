@@ -225,11 +225,20 @@ async fn explicit_owner_expires_bound_lease_and_fences_old_witness() {
         .expect("store");
     let current_fence = CompactFence::new(7, 8, 1, "e21-owner-fence").expect("fence");
     let checkpoint = checkpoint(current_fence.clone());
-    let expires_at = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .expect("clock")
-        .as_secs()
-        + 1;
+    let other_temp = TempDir::new().expect("other temp");
+    let other_root = other_temp.path().join("fleet");
+    fs::create_dir_all(&other_root).expect("other fleet root");
+    let other_fleet = HeptaFleetRoot::parse(other_root).expect("other fleet");
+    let other_store = CognitiveStore::open(&other_fleet.layout().agent(&owner_id))
+        .await
+        .expect("other store");
+
+    // Finish both stores before starting the real lease. Reserve five seconds
+    // for lease/executor/intent setup, rounded up to a whole Unix second.
+    // A slower setup must still fail the original successful-intent control.
+    let now = SystemTime::now().duration_since(UNIX_EPOCH).expect("clock");
+    let rounded_up_second = now.as_secs() + if now.subsec_nanos() == 0 { 0 } else { 1 };
+    let expires_at = rounded_up_second + 5;
     let lease = match store
         .acquire_local_lease_bound(
             "lease:e21-owner",
@@ -254,13 +263,6 @@ async fn explicit_owner_expires_bound_lease_and_fences_old_witness() {
         .await
         .expect("intent");
 
-    let other_temp = TempDir::new().expect("other temp");
-    let other_root = other_temp.path().join("fleet");
-    fs::create_dir_all(&other_root).expect("other fleet root");
-    let other_fleet = HeptaFleetRoot::parse(other_root).expect("other fleet");
-    let other_store = CognitiveStore::open(&other_fleet.layout().agent(&owner_id))
-        .await
-        .expect("other store");
     let owner = HeptaLocalDevelopmentLifecycleOwner::qualification_only();
     assert!(!owner.runtime_registered());
     assert!(!owner.production_caller());
@@ -269,17 +271,27 @@ async fn explicit_owner_expires_bound_lease_and_fences_old_witness() {
         Err(HeptaLocalDevelopmentLifecycleOwnerError::StoreBindingMismatch)
     ));
 
-    for _ in 0..120 {
-        if SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .expect("clock")
-            .as_secs()
-            >= expires_at
-        {
-            break;
+    // Derive the wait from the actual persisted deadline. The monotonic
+    // timeout bounds scheduling delay; only the wall clock proves expiry.
+    let wait_budget = (UNIX_EPOCH + Duration::from_secs(expires_at))
+        .duration_since(SystemTime::now())
+        .unwrap_or_default()
+        + Duration::from_secs(3);
+    tokio::time::timeout(wait_budget, async {
+        loop {
+            if SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .expect("clock")
+                .as_secs()
+                >= expires_at
+            {
+                break;
+            }
+            tokio::time::sleep(Duration::from_millis(25)).await;
         }
-        tokio::time::sleep(Duration::from_millis(25)).await;
-    }
+    })
+    .await
+    .expect("test lease did not reach its real expiry");
     assert!(
         SystemTime::now()
             .duration_since(UNIX_EPOCH)
