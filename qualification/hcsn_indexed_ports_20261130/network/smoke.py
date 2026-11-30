@@ -10,10 +10,10 @@ from torch.nn import functional as F
 from network import HeptaContinuousSpikingNetwork
 
 
-def main(table,panel):
+def main(table,panel,contract='shared_wall_put'):
     torch.set_num_threads(1);torch.manual_seed(81306)
     table=json.loads(table.read_bytes())
-    m=HeptaContinuousSpikingNetwork(3,4,1,depth=3,table=table)
+    m=HeptaContinuousSpikingNetwork(3,4,1,depth=3,table=table,contract=contract)
     data=np.load(panel);ids=np.flatnonzero(data['partition']==0)[:32]
     # Three actual training observations per utterance, with no held-video use or random labels.
     x=np.stack([(data['text'][ids]!=0).sum(1)/64,data['audio'][ids,0,0],data['face'][ids,0,0]],axis=1)
@@ -27,7 +27,7 @@ def main(table,panel):
     assert batch_error<1e-12
     assert torch.autograd.gradcheck(lambda a:m(a).prediction,(xs,),eps=1e-5,atol=1e-8,rtol=1e-5)
     assert torch.allclose(m(xs.float()).prediction,trace.prediction,atol=1e-7,rtol=1e-6)
-    try:m.cell.coordinate(torch.tensor(2.000001),torch.tensor(.22),torch.tensor(.025),torch.tensor(.018))
+    try:m.cell.coordinate(torch.tensor(table['knots'][-1]+.000001,dtype=torch.float64),torch.tensor(.22),torch.tensor(.025),torch.tensor(.018))
     except ValueError:pass
     else:raise AssertionError('out-of-table endpoint was silently accepted')
     direction={}
@@ -51,7 +51,7 @@ def main(table,panel):
     after=F.mse_loss(m(x).prediction,y).item();assert after<before
     with tempfile.TemporaryDirectory() as d:
         path=Path(d)/'state.pt';torch.save(m.state_dict(),path)
-        fresh=HeptaContinuousSpikingNetwork(3,4,1,3,table)
+        fresh=HeptaContinuousSpikingNetwork(3,4,1,3,table,contract=contract)
         fresh.load_state_dict(torch.load(path,weights_only=True))
         for a,b in zip(m(x),fresh(x)):assert torch.equal(a,b)
     return dict(input_shape=list(xs.shape),wall_trace_shape=list(trace.boundary.shape),real_training_utterances=len(x),
@@ -63,4 +63,5 @@ def main(table,panel):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('table',type=Path);p.add_argument('panel',type=Path);p.add_argument('output',type=Path)
-    a=p.parse_args();r=main(a.table,a.panel);a.output.write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r))
+    p.add_argument('--contract',choices=['shared_wall_put','original_smooth'],default='shared_wall_put')
+    a=p.parse_args();r=main(a.table,a.panel,a.contract);a.output.write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r))

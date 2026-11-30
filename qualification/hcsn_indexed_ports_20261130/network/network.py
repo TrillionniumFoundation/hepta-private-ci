@@ -28,12 +28,22 @@ class HeptaContinuousSpikingNetwork(nn.Module):
     bridge transport; reusing a fixed-window call is a different physical assumption.
     """
 
-    def __init__(self,input_size,hidden_size,output_size,depth=2,table=None,wall_span=.22):
+    def __init__(self,input_size,hidden_size,output_size,depth=2,table=None,wall_span=.22,contract='shared_wall_put'):
         super().__init__()
         if min(input_size,hidden_size,output_size,depth)<1 or wall_span<=0:
             raise ValueError('positive dimensions and wall span required')
+        if contract not in ('shared_wall_put','original_smooth'):
+            raise ValueError("contract must be 'shared_wall_put' or 'original_smooth'")
         if table is None:
-            table=json.loads((Path(__file__).resolve().parent.parent/'lamperti/price_table.json').read_bytes())
+            folder=Path(__file__).resolve().parent
+            filename=(folder/'native_smooth_table.json' if contract=='original_smooth'
+                      else folder.parent/'lamperti/price_table.json')
+            table=json.loads(filename.read_bytes())
+        if contract=='original_smooth':
+            check=table.get('compatibility',{})
+            sides=[check.get('normalized_loss_left_derivative'),check.get('normalized_loss_right_derivative')]
+            if 'credit' not in table or None in sides or abs(sides[0]-sides[1])>1.e-9:
+                raise ValueError('shared smooth-pasting must hold for both original prices')
         self.cell=RolloverCountCell(table)
         self.entry=nn.Linear(input_size,hidden_size)
         self.links=nn.ModuleList(nn.Linear(2*hidden_size,hidden_size) for i in range(depth-1))

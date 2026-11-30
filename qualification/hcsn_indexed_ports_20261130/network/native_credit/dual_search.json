@@ -1,0 +1,1320 @@
+{
+  "total_grid": 10800,
+  "nonsingular": 10800,
+  "nonnegative_coupon": 7940,
+  "strictly_feasible": 4290,
+  "premium_scan_count": 801,
+  "premium_positive_count": 237,
+  "premium_feasibility_changes": [
+    0.0663017649034662,
+    0.1845531367639671
+  ],
+  "premium_scan": [
+    {
+      "premium": 0.0,
+      "coupon": -0.02143582637344039,
+      "principal": 0.8912646780663288,
+      "slack": [
+        -0.02143582637344039,
+        0.8912646780663288,
+        0.29126467806632883,
+        -0.0694358263734404,
+        0.2556165248137173
+      ],
+      "feasible": false,
+      "determinant": -10.215854519781121
+    },
+    {
+      "premium": 0.01,
+      "coupon": -0.0036578567989720375,
+      "principal": 0.8708046987677655,
+      "slack": [
+        -0.0036578567989720375,
+        0.8708046987677655,
+        0.2708046987677655,
+        -0.057657856798972035,
+        0.24813446330451588
+      ],
+      "feasible": false,
+      "determinant": -10.371125872617911
+    },
+    {
+      "premium": 0.05,
+      "coupon": 0.06267762457757305,
+      "principal": 0.795668448845185,
+      "slack": [
+        0.06267762457757305,
+        0.795668448845185,
+        0.19566844884518497,
+        -0.015322375422426954,
+        0.22142311478681329
+      ],
+      "feasible": false,
+      "determinant": -10.974716754627758
+    },
+    {
+      "premium": 0.1,
+      "coupon": 0.13666863620903388,
+      "principal": 0.7142635880522764,
+      "slack": [
+        0.13666863620903388,
+        0.7142635880522764,
+        0.11426358805227643,
+        0.028668636209033885,
+        0.19403169248487118
+      ],
+      "feasible": true,
+      "determinant": -11.691031147735892
+    },
+    {
+      "premium": 0.2,
+      "coupon": 0.26308489104024196,
+      "principal": 0.5816039809372444,
+      "slack": [
+        0.26308489104024196,
+        0.5816039809372444,
+        -0.018396019062755564,
+        0.09508489104024195,
+        0.15365595139662108
+      ],
+      "feasible": false,
+      "determinant": -13.003650505573143
+    },
+    {
+      "premium": 0.3,
+      "coupon": 0.3698715059264489,
+      "principal": 0.4762728933695003,
+      "slack": [
+        0.3698715059264489,
+        0.4762728933695003,
+        -0.12372710663049968,
+        0.14187150592644893,
+        0.126279092695808
+      ],
+      "feasible": false,
+      "determinant": -14.168245807976028
+    },
+    {
+      "premium": 0.4,
+      "coupon": 0.463693296869376,
+      "principal": 0.3888789135851757,
+      "slack": [
+        0.463693296869376,
+        0.3888789135851757,
+        -0.2111210864148243,
+        0.17569329686937596,
+        0.10737502029982016
+      ],
+      "feasible": false,
+      "determinant": -15.198223540097581
+    }
+  ],
+  "closest": [
+    {
+      "distance": [
+        1,
+        0.35000000000000003
+      ],
+      "parameters": {
+        "r": 0.08,
+        "payout": 0.02,
+        "sigma": 0.23,
+        "maturity": 1.0,
+        "recovery": 0.6,
+        "tax": 0.27,
+        "premium": 0.08
+      },
+      "normalized_solution": {
+        "coupon": 0.1081166312115907,
+        "principal": 0.745362994772259,
+        "slack": [
+          0.1081166312115907,
+          0.745362994772259,
+          0.145362994772259,
+          0.012116631211590692,
+          0.2042881355567202
+        ],
+        "feasible": true,
+        "determinant": -11.40948608850094
+      },
+      "reprice": [
+        {
+          "wall": 0.9999999999999999,
+          "target_B": 1.0,
+          "bond_at_wall": 0.5999999999999999,
+          "repayment_at_wall": 0.5999999999999999,
+          "bond_derivative_fd": 0.6000000001560313,
+          "bond_derivative_closed": 0.6000000000000004,
+          "immediate_recovery_derivative": 0.5999999999999999,
+          "equity_derivative_fd": 1.0831521858118766e-09,
+          "prices": [
+            {
+              "log_asset_margin": -0.0001,
+              "equity": 0.0,
+              "credit_shortfall": 0.1351271650248056
+            },
+            {
+              "log_asset_margin": 0.0,
+              "equity": 0.0,
+              "credit_shortfall": 0.13506716802470564
+            },
+            {
+              "log_asset_margin": 0.0001,
+              "equity": 3.861225573205983e-08,
+              "credit_shortfall": 0.13500717412120167
+            },
+            {
+              "log_asset_margin": 0.01,
+              "equity": 0.000380684532990917,
+              "credit_shortfall": 0.12912884568446215
+            },
+            {
+              "log_asset_margin": 0.1,
+              "equity": 0.03353345435000729,
+              "credit_shortfall": 0.08181229837408632
+            },
+            {
+              "log_asset_margin": 0.35,
+              "equity": 0.30014974580381054,
+              "credit_shortfall": 0.01298610443418069
+            },
+            {
+              "log_asset_margin": 0.75,
+              "equity": 0.998758119572134,
+              "credit_shortfall": 8.568117530205477e-05
+            },
+            {
+              "log_asset_margin": 1.0,
+              "equity": 1.601412802052238,
+              "credit_shortfall": 9.009504263746138e-07
+            },
+            {
+              "log_asset_margin": 2.0,
+              "equity": 6.2736601504779905,
+              "credit_shortfall": 0.0
+            }
+          ]
+        },
+        {
+          "wall": 67.44151539060364,
+          "target_B": 67.44151539060366,
+          "bond_at_wall": 40.46490923436218,
+          "repayment_at_wall": 40.46490923436218,
+          "bond_derivative_fd": 40.464909243098646,
+          "bond_derivative_closed": 40.46490923436224,
+          "immediate_recovery_derivative": 40.46490923436218,
+          "equity_derivative_fd": 7.373293788994806e-08,
+          "prices": [
+            {
+              "log_asset_margin": -0.0001,
+              "equity": 0.0,
+              "credit_shortfall": 9.113180779709076
+            },
+            {
+              "log_asset_margin": 0.0,
+              "equity": 0.0,
+              "credit_shortfall": 9.10913449110344
+            },
+            {
+              "log_asset_margin": 0.0001,
+              "equity": 2.6040690434015133e-06,
+              "credit_shortfall": 9.105088411336936
+            },
+            {
+              "log_asset_margin": 0.01,
+              "equity": 0.025673941790658954,
+              "credit_shortfall": 8.708645033599545
+            },
+            {
+              "log_asset_margin": 0.1,
+              "equity": 2.2615469776461326,
+              "credit_shortfall": 5.5175453799366
+            },
+            {
+              "log_asset_margin": 0.35,
+              "equity": 20.24255370111346,
+              "credit_shortfall": 0.8758025620617857
+            },
+            {
+              "log_asset_margin": 0.75,
+              "equity": 67.35776109261448,
+              "credit_shortfall": 0.005778468302828799
+            },
+            {
+              "log_asset_margin": 1.0,
+              "equity": 108.00170613631573,
+              "credit_shortfall": 6.076146204492261e-05
+            },
+            {
+              "log_asset_margin": 2.0,
+              "equity": 423.1051475938782,
+              "credit_shortfall": 0.0
+            }
+          ]
+        },
+        {
+          "wall": 100.0,
+          "target_B": 100.0,
+          "bond_at_wall": 60.0,
+          "repayment_at_wall": 60.0,
+          "bond_derivative_fd": 60.00000001371574,
+          "bond_derivative_closed": 59.99999999999997,
+          "immediate_recovery_derivative": 60.0,
+          "equity_derivative_fd": 1.108060995698656e-07,
+          "prices": [
+            {
+              "log_asset_margin": -0.0001,
+              "equity": 0.0,
+              "credit_shortfall": 13.51271650248055
+            },
+            {
+              "log_asset_margin": 0.0,
+              "equity": 0.0,
+              "credit_shortfall": 13.50671680247055
+            },
+            {
+              "log_asset_margin": 0.0001,
+              "equity": 3.861225584202286e-06,
+              "credit_shortfall": 13.500717412120146
+            },
+            {
+              "log_asset_margin": 0.01,
+              "equity": 0.03806845329908723,
+              "credit_shortfall": 12.91288456844621
+            },
+            {
+              "log_asset_margin": 0.1,
+              "equity": 3.3533454350007377,
+              "credit_shortfall": 8.181229837408623
+            },
+            {
+              "log_asset_margin": 0.35,
+              "equity": 30.014974580381054,
+              "credit_shortfall": 1.2986104434180703
+            },
+            {
+              "log_asset_margin": 0.75,
+              "equity": 99.87581195721343,
+              "credit_shortfall": 0.008568117530217023
+            },
+            {
+              "log_asset_margin": 1.0,
+              "equity": 160.14128020522384,
+              "credit_shortfall": 9.009504263701729e-05
+            },
+            {
+              "log_asset_margin": 2.0,
+              "equity": 627.366015047799,
+              "credit_shortfall": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distance": [
+        1,
+        0.4666666666666666
+      ],
+      "parameters": {
+        "r": 0.08,
+        "payout": 0.02,
+        "sigma": 0.23,
+        "maturity": 1.0,
+        "recovery": 0.95,
+        "tax": 0.27,
+        "premium": 0.01
+      },
+      "normalized_solution": {
+        "coupon": 0.10569926894741072,
+        "principal": 1.1617526265796678,
+        "slack": [
+          0.10569926894741072,
+          1.1617526265796678,
+          0.21175262657966787,
+          0.020199268947410726,
+          0.2689130929112777
+        ],
+        "feasible": true,
+        "determinant": -8.116750251573599
+      },
+      "reprice": [
+        {
+          "wall": 0.9999999999999999,
+          "target_B": 1.0,
+          "bond_at_wall": 0.9499999999999998,
+          "repayment_at_wall": 0.9499999999999998,
+          "bond_derivative_fd": 0.9500000002271579,
+          "bond_derivative_closed": 0.9500000000000002,
+          "immediate_recovery_derivative": 0.9499999999999998,
+          "equity_derivative_fd": 9.508077691784377e-10,
+          "prices": [
+            {
+              "log_asset_margin": -0.0001,
+              "equity": 0.0,
+              "credit_shortfall": 0.2129392924298693
+            },
+            {
+              "log_asset_margin": 0.0,
+              "equity": 0.0,
+              "credit_shortfall": 0.21284429717971098
+            },
+            {
+              "log_asset_margin": 0.0001,
+              "equity": 5.0825970691714645e-08,
+              "credit_shortfall": 0.2127493070242561
+            },
+            {
+              "log_asset_margin": 0.01,
+              "equity": 0.0005001504610240273,
+              "credit_shortfall": 0.20344383434428304
+            },
+            {
+              "log_asset_margin": 0.1,
+              "equity": 0.04326010602202715,
+              "credit_shortfall": 0.12867602350059393
+            },
+            {
+              "log_asset_margin": 0.35,
+              "equity": 0.36603988587223385,
+              "credit_shortfall": 0.02036115810555872
+            },
+            {
+              "log_asset_margin": 0.75,
+              "equity": 1.1257857564587213,
+              "credit_shortfall": 0.00013406662101145272
+            },
+            {
+              "log_asset_margin": 1.0,
+              "equity": 1.745733102550006,
+              "credit_shortfall": 1.4089831412711362e-06
+            },
+            {
+              "log_asset_margin": 2.0,
+              "equity": 6.436389596338648,
+              "credit_shortfall": 0.0
+            }
+          ]
+        },
+        {
+          "wall": 67.44151539060364,
+          "target_B": 67.44151539060366,
+          "bond_at_wall": 64.06943962107346,
+          "repayment_at_wall": 64.06943962107346,
+          "bond_derivative_fd": 64.06943963455092,
+          "bond_derivative_closed": 64.06943962107351,
+          "immediate_recovery_derivative": 64.06943962107346,
+          "equity_derivative_fd": 5.889091874726841e-08,
+          "prices": [
+            {
+              "log_asset_margin": -0.0001,
+              "equity": 0.0,
+              "credit_shortfall": 14.36094856767329
+            },
+            {
+              "log_asset_margin": 0.0,
+              "equity": 0.0,
+              "credit_shortfall": 14.354541944047696
+            },
+            {
+              "log_asset_margin": 0.0001,
+              "equity": 3.427780436612072e-06,
+              "credit_shortfall": 14.348135664016638
+            },
+            {
+              "log_asset_margin": 0.01,
+              "equity": 0.033730905014718655,
+              "credit_shortfall": 13.720560485053383
+            },
+            {
+              "log_asset_margin": 0.1,
+              "equity": 2.9175271060836514,
+              "credit_shortfall": 8.67810601931697
+            },
+            {
+              "log_asset_margin": 0.35,
+              "equity": 24.686284596627022,
+              "credit_shortfall": 1.373187357746545
+            },
+            {
+              "log_asset_margin": 0.75,
+              "equity": 75.92469742073318,
+              "credit_shortfall": 0.009041656084306737
+            },
+            {
+              "log_asset_margin": 1.0,
+              "equity": 117.73488590351245,
+              "credit_shortfall": 9.502395819538378e-05
+            },
+            {
+              "log_asset_margin": 2.0,
+              "equity": 434.079868021394,
+              "credit_shortfall": 0.0
+            }
+          ]
+        },
+        {
+          "wall": 99.99999999999999,
+          "target_B": 100.0,
+          "bond_at_wall": 94.99999999999999,
+          "repayment_at_wall": 94.99999999999999,
+          "bond_derivative_fd": 95.0000000237594,
+          "bond_derivative_closed": 95.00000000000001,
+          "immediate_recovery_derivative": 94.99999999999999,
+          "equity_derivative_fd": 9.496744362875604e-08,
+          "prices": [
+            {
+              "log_asset_margin": -0.0001,
+              "equity": 0.0,
+              "credit_shortfall": 21.29392924298692
+            },
+            {
+              "log_asset_margin": 0.0,
+              "equity": 0.0,
+              "credit_shortfall": 21.284429717971094
+            },
+            {
+              "log_asset_margin": 0.0001,
+              "equity": 5.082597053296327e-06,
+              "credit_shortfall": 21.274930702425607
+            },
+            {
+              "log_asset_margin": 0.01,
+              "equity": 0.05001504610238777,
+              "credit_shortfall": 20.344383434428295
+            },
+            {
+              "log_asset_margin": 0.1,
+              "equity": 4.326010602202711,
+              "credit_shortfall": 12.867602350059371
+            },
+            {
+              "log_asset_margin": 0.35,
+              "equity": 36.603988587223384,
+              "credit_shortfall": 2.03611581055587
+            },
+            {
+              "log_asset_margin": 0.75,
+              "equity": 112.57857564587212,
+              "credit_shortfall": 0.013406662101147049
+            },
+            {
+              "log_asset_margin": 1.0,
+              "equity": 174.5733102550006,
+              "credit_shortfall": 0.00014089831411467912
+            },
+            {
+              "log_asset_margin": 2.0,
+              "equity": 643.6389596338647,
+              "credit_shortfall": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distance": [
+        1,
+        1.0
+      ],
+      "parameters": {
+        "r": 0.02,
+        "payout": 0.02,
+        "sigma": 0.23,
+        "maturity": 1.0,
+        "recovery": 0.6,
+        "tax": 0.27,
+        "premium": 0.01
+      },
+      "normalized_solution": {
+        "coupon": 0.02933448892256512,
+        "principal": 0.7816920750315891,
+        "slack": [
+          0.02933448892256512,
+          0.7816920750315891,
+          0.18169207503158913,
+          0.011334488922565122,
+          0.18310625194506167
+        ],
+        "feasible": true,
+        "determinant": -9.614152119053898
+      },
+      "reprice": [
+        {
+          "wall": 1.0,
+          "target_B": 1.0,
+          "bond_at_wall": 0.6,
+          "repayment_at_wall": 0.6,
+          "bond_derivative_fd": 0.6000000003447692,
+          "bond_derivative_closed": 0.6,
+          "immediate_recovery_derivative": 0.6,
+          "equity_derivative_fd": 7.899711739690792e-10,
+          "prices": [
+            {
+              "log_asset_margin": -0.0001,
+              "equity": 0.0,
+              "credit_shortfall": 0.1875484187825579
+            },
+            {
+              "log_asset_margin": 0.0,
+              "equity": 0.0,
+              "credit_shortfall": 0.18748842178245795
+            },
+            {
+              "log_asset_margin": 0.0001,
+              "equity": 3.4610906574538366e-08,
+              "credit_shortfall": 0.18742842092674838
+            },
+            {
+              "log_asset_margin": 0.01,
+              "equity": 0.0003433762005744988,
+              "credit_shortfall": 0.18148152092189374
+            },
+            {
+              "log_asset_margin": 0.1,
+              "equity": 0.031813457516822005,
+              "credit_shortfall": 0.12833062899724512
+            },
+            {
+              "log_asset_margin": 0.35,
+              "equity": 0.3096241447350279,
+              "credit_shortfall": 0.027351668922535044
+            },
+            {
+              "log_asset_margin": 0.75,
+              "equity": 1.0599440033491148,
+              "credit_shortfall": 0.0002856918953805243
+            },
+            {
+              "log_asset_margin": 1.0,
+              "equity": 1.6938294553057285,
+              "credit_shortfall": 3.994107599103458e-06
+            },
+            {
+              "log_asset_margin": 2.0,
+              "equity": 6.460889656665624,
+              "credit_shortfall": 0.0
+            }
+          ]
+        },
+        {
+          "wall": 67.44151539060363,
+          "target_B": 67.44151539060366,
+          "bond_at_wall": 40.464909234362175,
+          "repayment_at_wall": 40.464909234362175,
+          "bond_derivative_fd": 40.464909258730586,
+          "bond_derivative_closed": 40.46490923436224,
+          "immediate_recovery_derivative": 40.464909234362175,
+          "equity_derivative_fd": 6.744719254022731e-08,
+          "prices": [
+            {
+              "log_asset_margin": -0.0001,
+              "equity": 0.0,
+              "credit_shortfall": 12.64854957180728
+            },
+            {
+              "log_asset_margin": 0.0,
+              "equity": 0.0,
+              "credit_shortfall": 12.644503283201644
+            },
+            {
+              "log_asset_margin": 0.0001,
+              "equity": 2.3342120612974924e-06,
+              "credit_shortfall": 12.640456734567856
+            },
+            {
+              "log_asset_margin": 0.01,
+              "equity": 0.02315781131590363,
+              "credit_shortfall": 12.239388786364067
+            },
+            {
+              "log_asset_margin": 0.1,
+              "equity": 2.1455477847491777,
+              "credit_shortfall": 8.654812090603563
+            },
+            {
+              "log_asset_margin": 0.35,
+              "equity": 20.88152152245003,
+              "credit_shortfall": 1.844638000597854
+            },
+            {
+              "log_asset_margin": 0.75,
+              "equity": 71.48422981504757,
+              "credit_shortfall": 0.019267494359283432
+            },
+            {
+              "log_asset_margin": 1.0,
+              "equity": 114.23442527905935,
+              "credit_shortfall": 0.00026936866912308233
+            },
+            {
+              "log_asset_margin": 2.0,
+              "equity": 435.73218921700686,
+              "credit_shortfall": 0.0
+            }
+          ]
+        },
+        {
+          "wall": 100.00000000000003,
+          "target_B": 100.0,
+          "bond_at_wall": 60.000000000000014,
+          "repayment_at_wall": 60.000000000000014,
+          "bond_derivative_fd": 60.00000003218985,
+          "bond_derivative_closed": 59.99999999999998,
+          "immediate_recovery_derivative": 60.000000000000014,
+          "equity_derivative_fd": 8.169119843422766e-08,
+          "prices": [
+            {
+              "log_asset_margin": -0.0001,
+              "equity": 0.0,
+              "credit_shortfall": 18.754841878255796
+            },
+            {
+              "log_asset_margin": 0.0,
+              "equity": 0.0,
+              "credit_shortfall": 18.748842178245795
+            },
+            {
+              "log_asset_margin": 0.0001,
+              "equity": 3.4610906799616725e-06,
+              "credit_shortfall": 18.742842092674827
+            },
+            {
+              "log_asset_margin": 0.01,
+              "equity": 0.03433762005746507,
+              "credit_shortfall": 18.14815209218937
+            },
+            {
+              "log_asset_margin": 0.1,
+              "equity": 3.1813457516822137,
+              "credit_shortfall": 12.833062899724524
+            },
+            {
+              "log_asset_margin": 0.35,
+              "equity": 30.962414473502818,
+              "credit_shortfall": 2.735166892253517
+            },
+            {
+              "log_asset_margin": 0.75,
+              "equity": 105.99440033491148,
+              "credit_shortfall": 0.02856918953806087
+            },
+            {
+              "log_asset_margin": 1.0,
+              "equity": 169.38294553057293,
+              "credit_shortfall": 0.00039941075992544484
+            },
+            {
+              "log_asset_margin": 2.0,
+              "equity": 646.0889656665626,
+              "credit_shortfall": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distance": [
+        2,
+        0.36666666666666675
+      ],
+      "parameters": {
+        "r": 0.08,
+        "payout": 0.02,
+        "sigma": 0.23,
+        "maturity": 1.0,
+        "recovery": 0.8,
+        "tax": 0.27,
+        "premium": 0.03
+      },
+      "normalized_solution": {
+        "coupon": 0.10137289828706893,
+        "principal": 0.9893223811602565,
+        "slack": [
+          0.10137289828706893,
+          0.9893223811602565,
+          0.18932238116025646,
+          0.013372898287068918,
+          0.24332459690981678
+        ],
+        "feasible": true,
+        "determinant": -9.21777906434272
+      },
+      "reprice": [
+        {
+          "wall": 0.9999999999999998,
+          "target_B": 1.0,
+          "bond_at_wall": 0.7999999999999998,
+          "repayment_at_wall": 0.7999999999999998,
+          "bond_derivative_fd": 0.8000000002228446,
+          "bond_derivative_closed": 0.8000000000000007,
+          "immediate_recovery_derivative": 0.7999999999999998,
+          "equity_derivative_fd": 1.23955438770444e-09,
+          "prices": [
+            {
+              "log_asset_margin": -0.0001,
+              "equity": 0.0,
+              "credit_shortfall": 0.18234507956151258
+            },
+            {
+              "log_asset_margin": 0.0,
+              "equity": 0.0,
+              "credit_shortfall": 0.18226508356137927
+            },
+            {
+              "log_asset_margin": 0.0001,
+              "equity": 4.5989976631009306e-08,
+              "credit_shortfall": 0.18218509116419368
+            },
+            {
+              "log_asset_margin": 0.01,
+              "equity": 0.00045291683574883536,
+              "credit_shortfall": 0.17434222490184415
+            },
+            {
+              "log_asset_margin": 0.1,
+              "equity": 0.03945838100516187,
+              "credit_shortfall": 0.11088202550393145
+            },
+            {
+              "log_asset_margin": 0.35,
+              "equity": 0.34075938605570605,
+              "credit_shortfall": 0.017698348802404396
+            },
+            {
+              "log_asset_margin": 0.75,
+              "equity": 1.0774590996066087,
+              "credit_shortfall": 0.00011710665762343364
+            },
+            {
+              "log_asset_margin": 1.0,
+              "equity": 1.690902230664073,
+              "credit_shortfall": 1.2321968283490747e-06
+            },
+            {
+              "log_asset_margin": 2.0,
+              "equity": 6.374634755405369,
+              "credit_shortfall": 0.0
+            }
+          ]
+        },
+        {
+          "wall": 67.44151539060361,
+          "target_B": 67.44151539060366,
+          "bond_at_wall": 53.95321231248289,
+          "repayment_at_wall": 53.95321231248289,
+          "bond_derivative_fd": 53.95321232875005,
+          "bond_derivative_closed": 53.953212312483046,
+          "immediate_recovery_derivative": 53.95321231248289,
+          "equity_derivative_fd": 8.677455052572238e-08,
+          "prices": [
+            {
+              "log_asset_margin": -0.0001,
+              "equity": 0.0,
+              "credit_shortfall": 12.297628489648616
+            },
+            {
+              "log_asset_margin": 0.0,
+              "equity": 0.0,
+              "credit_shortfall": 12.292233438174435
+            },
+            {
+              "log_asset_margin": 0.0001,
+              "equity": 3.101633737736196e-06,
+              "credit_shortfall": 12.286838629688503
+            },
+            {
+              "log_asset_margin": 0.01,
+              "equity": 0.030545397748835273,
+              "credit_shortfall": 11.757903843949812
+            },
+            {
+              "log_asset_margin": 0.1,
+              "equity": 2.661133009847953,
+              "credit_shortfall": 7.478051829564706
+            },
+            {
+              "log_asset_margin": 0.35,
+              "equity": 22.981329379168567,
+              "credit_shortfall": 1.1936034631456351
+            },
+            {
+              "log_asset_margin": 0.75,
+              "equity": 72.6654744488651,
+              "credit_shortfall": 0.007897850452451394
+            },
+            {
+              "log_asset_margin": 1.0,
+              "equity": 114.03700881333712,
+              "credit_shortfall": 8.310122134957965e-05
+            },
+            {
+              "log_asset_margin": 2.0,
+              "equity": 429.91502796614805,
+              "credit_shortfall": 0.0
+            }
+          ]
+        },
+        {
+          "wall": 99.99999999999997,
+          "target_B": 100.0,
+          "bond_at_wall": 79.99999999999999,
+          "repayment_at_wall": 79.99999999999999,
+          "bond_derivative_fd": 80.00000002255092,
+          "bond_derivative_closed": 80.00000000000003,
+          "immediate_recovery_derivative": 79.99999999999999,
+          "equity_derivative_fd": 1.1747188834900575e-07,
+          "prices": [
+            {
+              "log_asset_margin": -0.0001,
+              "equity": 0.0,
+              "credit_shortfall": 18.234507956151262
+            },
+            {
+              "log_asset_margin": 0.0,
+              "equity": 0.0,
+              "credit_shortfall": 18.226508356137927
+            },
+            {
+              "log_asset_margin": 0.0001,
+              "equity": 4.598997620444865e-06,
+              "credit_shortfall": 18.21850911641937
+            },
+            {
+              "log_asset_margin": 0.01,
+              "equity": 0.04529168357483921,
+              "credit_shortfall": 17.434222490184396
+            },
+            {
+              "log_asset_margin": 0.1,
+              "equity": 3.945838100516158,
+              "credit_shortfall": 11.088202550393149
+            },
+            {
+              "log_asset_margin": 0.35,
+              "equity": 34.07593860557053,
+              "credit_shortfall": 1.7698348802404524
+            },
+            {
+              "log_asset_margin": 0.75,
+              "equity": 107.74590996066082,
+              "credit_shortfall": 0.011710665762350914
+            },
+            {
+              "log_asset_margin": 1.0,
+              "equity": 169.0902230664072,
+              "credit_shortfall": 0.0001232196828340193
+            },
+            {
+              "log_asset_margin": 2.0,
+              "equity": 637.4634755405369,
+              "credit_shortfall": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distance": [
+        2,
+        0.46111111111111114
+      ],
+      "parameters": {
+        "r": 0.08,
+        "payout": 0.02,
+        "sigma": 0.23,
+        "maturity": 0.25,
+        "recovery": 0.6,
+        "tax": 0.27,
+        "premium": 0.08
+      },
+      "normalized_solution": {
+        "coupon": 0.10013868636839571,
+        "principal": 0.6802364178719421,
+        "slack": [
+          0.10013868636839571,
+          0.6802364178719421,
+          0.08023641787194213,
+          0.004138686368395705,
+          0.3740469125366974
+        ],
+        "feasible": true,
+        "determinant": -9.442331922811347
+      },
+      "reprice": [
+        {
+          "wall": 0.999999999999998,
+          "target_B": 1.0,
+          "bond_at_wall": 2.399999999999995,
+          "repayment_at_wall": 2.399999999999995,
+          "bond_derivative_fd": 2.400000005109426,
+          "bond_derivative_closed": 2.4000000000000394,
+          "immediate_recovery_derivative": 2.399999999999995,
+          "equity_derivative_fd": 3.736935177929367e-09,
+          "prices": [
+            {
+              "log_asset_margin": -0.0001,
+              "equity": 0.0,
+              "credit_shortfall": 0.31265820504943953
+            },
+            {
+              "log_asset_margin": 0.0,
+              "equity": 0.0,
+              "credit_shortfall": 0.3124182170490397
+            },
+            {
+              "log_asset_margin": 0.0001,
+              "equity": 7.069006444826446e-08,
+              "credit_shortfall": 0.3121782354249456
+            },
+            {
+              "log_asset_margin": 0.01,
+              "equity": 0.0006889817879995217,
+              "credit_shortfall": 0.28862682651549143
+            },
+            {
+              "log_asset_margin": 0.1,
+              "equity": 0.0541672604874717,
+              "credit_shortfall": 0.11190277357896372
+            },
+            {
+              "log_asset_margin": 0.35,
+              "equity": 0.37442197232691005,
+              "credit_shortfall": 0.0005773767466710211
+            },
+            {
+              "log_asset_margin": 0.75,
+              "equity": 1.0876463655780355,
+              "credit_shortfall": 1.3291590050812374e-11
+            },
+            {
+              "log_asset_margin": 1.0,
+              "equity": 1.6930908493685586,
+              "credit_shortfall": 0.0
+            },
+            {
+              "log_asset_margin": 2.0,
+              "equity": 6.368294904789731,
+              "credit_shortfall": 0.0
+            }
+          ]
+        },
+        {
+          "wall": 67.44151539060354,
+          "target_B": 67.44151539060366,
+          "bond_at_wall": 161.8596369374485,
+          "repayment_at_wall": 161.8596369374485,
+          "bond_derivative_fd": 161.85963727792796,
+          "bond_derivative_closed": 161.8596369374509,
+          "immediate_recovery_derivative": 161.8596369374485,
+          "equity_derivative_fd": 2.4248629696522417e-07,
+          "prices": [
+            {
+              "log_asset_margin": -0.0001,
+              "equity": 0.0,
+              "credit_shortfall": 21.086143147840232
+            },
+            {
+              "log_asset_margin": 0.0,
+              "equity": 0.0,
+              "credit_shortfall": 21.069957993417688
+            },
+            {
+              "log_asset_margin": 0.0001,
+              "equity": 4.767445006382032e-06,
+              "credit_shortfall": 21.053773269022884
+            },
+            {
+              "log_asset_margin": 0.01,
+              "equity": 0.046465975859142944,
+              "credit_shortfall": 19.465430562585567
+            },
+            {
+              "log_asset_margin": 0.1,
+              "equity": 3.6531221318325775,
+              "credit_shortfall": 7.546892626576891
+            },
+            {
+              "log_asset_margin": 0.35,
+              "equity": 25.25158520926537,
+              "credit_shortfall": 0.03893916274680009
+            },
+            {
+              "log_asset_margin": 0.75,
+              "equity": 73.35251910366505,
+              "credit_shortfall": 8.96392293725512e-10
+            },
+            {
+              "log_asset_margin": 1.0,
+              "equity": 114.18461257537973,
+              "credit_shortfall": 0.0
+            },
+            {
+              "log_asset_margin": 2.0,
+              "equity": 429.48745883327945,
+              "credit_shortfall": 0.0
+            }
+          ]
+        },
+        {
+          "wall": 99.99999999999991,
+          "target_B": 100.0,
+          "bond_at_wall": 239.99999999999977,
+          "repayment_at_wall": 239.99999999999977,
+          "bond_derivative_fd": 240.00000050818923,
+          "bond_derivative_closed": 240.0000000000017,
+          "immediate_recovery_derivative": 239.99999999999977,
+          "equity_derivative_fd": 4.106458036631651e-07,
+          "prices": [
+            {
+              "log_asset_margin": -0.0001,
+              "equity": 0.0,
+              "credit_shortfall": 31.26582050494366
+            },
+            {
+              "log_asset_margin": 0.0,
+              "equity": 0.0,
+              "credit_shortfall": 31.241821704903657
+            },
+            {
+              "log_asset_margin": 0.0001,
+              "equity": 7.069006683855418e-06,
+              "credit_shortfall": 31.217823542494273
+            },
+            {
+              "log_asset_margin": 0.01,
+              "equity": 0.06889817880019007,
+              "credit_shortfall": 28.86268265154888
+            },
+            {
+              "log_asset_margin": 0.1,
+              "equity": 5.41672604874739,
+              "credit_shortfall": 11.190277357896264
+            },
+            {
+              "log_asset_margin": 0.35,
+              "equity": 37.44219723269117,
+              "credit_shortfall": 0.05773767466712343
+            },
+            {
+              "log_asset_margin": 0.75,
+              "equity": 108.76463655780368,
+              "credit_shortfall": 1.3291696632222738e-09
+            },
+            {
+              "log_asset_margin": 1.0,
+              "equity": 169.3090849368561,
+              "credit_shortfall": 0.0
+            },
+            {
+              "log_asset_margin": 2.0,
+              "equity": 636.829490478974,
+              "credit_shortfall": 0.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "distance": [
+        2,
+        0.5166666666666666
+      ],
+      "parameters": {
+        "r": 0.08,
+        "payout": 0.02,
+        "sigma": 0.23,
+        "maturity": 1.0,
+        "recovery": 0.95,
+        "tax": 0.27,
+        "premium": 0.0
+      },
+      "normalized_solution": {
+        "coupon": 0.08022771733586255,
+        "principal": 1.1903977916469044,
+        "slack": [
+          0.08022771733586255,
+          1.1903977916469044,
+          0.24039779164690445,
+          0.004227717335862552,
+          0.2789640253020841
+        ],
+        "feasible": true,
+        "determinant": -7.992635450673855
+      },
+      "reprice": [
+        {
+          "wall": 0.9999999999999997,
+          "target_B": 1.0,
+          "bond_at_wall": 0.9499999999999996,
+          "repayment_at_wall": 0.9499999999999996,
+          "bond_derivative_fd": 0.9500000004158958,
+          "bond_derivative_closed": 0.9500000000000015,
+          "immediate_recovery_derivative": 0.9499999999999996,
+          "equity_derivative_fd": 1.901419190618951e-09,
+          "prices": [
+            {
+              "log_asset_margin": -0.0001,
+              "equity": 0.0,
+              "credit_shortfall": 0.22607315579498566
+            },
+            {
+              "log_asset_margin": 0.0,
+              "equity": 0.0,
+              "credit_shortfall": 0.22597816054482733
+            },
+            {
+              "log_asset_margin": 0.0001,
+              "equity": 5.272588080714958e-08,
+              "credit_shortfall": 0.22588316737105862
+            },
+            {
+              "log_asset_margin": 0.01,
+              "equity": 0.0005190614078782708,
+              "credit_shortfall": 0.21654838262474785
+            },
+            {
+              "log_asset_margin": 0.1,
+              "equity": 0.04500948393978978,
+              "credit_shortfall": 0.13960519539118588
+            },
+            {
+              "log_asset_margin": 0.35,
+              "equity": 0.3801533006544738,
+              "credit_shortfall": 0.022740852952825907
+            },
+            {
+              "log_asset_margin": 0.75,
+              "equity": 1.154963353192993,
+              "credit_shortfall": 0.0001521376101583094
+            },
+            {
+              "log_asset_margin": 1.0,
+              "equity": 1.7792405510138927,
+              "credit_shortfall": 1.6049504591997277e-06
+            },
+            {
+              "log_asset_margin": 2.0,
+              "equity": 6.474507330699829,
+              "credit_shortfall": 0.0
+            }
+          ]
+        },
+        {
+          "wall": 67.44151539060358,
+          "target_B": 67.44151539060366,
+          "bond_at_wall": 64.0694396210734,
+          "repayment_at_wall": 64.0694396210734,
+          "bond_derivative_fd": 64.06943964663014,
+          "bond_derivative_closed": 64.06943962107377,
+          "immediate_recovery_derivative": 64.0694396210734,
+          "equity_derivative_fd": 1.1098269141937052e-07,
+          "prices": [
+            {
+              "log_asset_margin": -0.0001,
+              "equity": 0.0,
+              "credit_shortfall": 15.246716215949917
+            },
+            {
+              "log_asset_margin": 0.0,
+              "equity": 0.0,
+              "credit_shortfall": 15.240309592324323
+            },
+            {
+              "log_asset_margin": 0.0001,
+              "equity": 3.5559131773678016e-06,
+              "credit_shortfall": 15.2339031087336
+            },
+            {
+              "log_asset_margin": 0.01,
+              "equity": 0.035006287927985574,
+              "credit_shortfall": 14.604351079597308
+            },
+            {
+              "log_asset_margin": 0.1,
+              "equity": 3.035507803848345,
+              "credit_shortfall": 9.415185933582919
+            },
+            {
+              "log_asset_margin": 0.35,
+              "equity": 25.638114676877354,
+              "credit_shortfall": 1.533677584413482
+            },
+            {
+              "log_asset_margin": 0.75,
+              "equity": 77.89247875994833,
+              "credit_shortfall": 0.01026039097696696
+            },
+            {
+              "log_asset_margin": 1.0,
+              "equity": 119.99467900478943,
+              "credit_shortfall": 0.00010824029109812727
+            },
+            {
+              "log_asset_margin": 2.0,
+              "equity": 436.65058578996843,
+              "credit_shortfall": 0.0
+            }
+          ]
+        },
+        {
+          "wall": 99.9999999999999,
+          "target_B": 100.0,
+          "bond_at_wall": 94.9999999999999,
+          "repayment_at_wall": 94.9999999999999,
+          "bond_derivative_fd": 95.00000003939134,
+          "bond_derivative_closed": 95.00000000000044,
+          "immediate_recovery_derivative": 94.9999999999999,
+          "equity_derivative_fd": 1.6830614990029764e-07,
+          "prices": [
+            {
+              "log_asset_margin": -0.0001,
+              "equity": 0.0,
+              "credit_shortfall": 22.607315579498632
+            },
+            {
+              "log_asset_margin": 0.0,
+              "equity": 0.0,
+              "credit_shortfall": 22.597816054482806
+            },
+            {
+              "log_asset_margin": 0.0001,
+              "equity": 5.272587918360894e-06,
+              "credit_shortfall": 22.58831673710594
+            },
+            {
+              "log_asset_margin": 0.01,
+              "equity": 0.05190614078768092,
+              "credit_shortfall": 21.654838262474854
+            },
+            {
+              "log_asset_margin": 0.1,
+              "equity": 4.500948393978825,
+              "credit_shortfall": 13.96051953911865
+            },
+            {
+              "log_asset_margin": 0.35,
+              "equity": 38.01533006544721,
+              "credit_shortfall": 2.274085295282603
+            },
+            {
+              "log_asset_margin": 0.75,
+              "equity": 115.49633531929916,
+              "credit_shortfall": 0.015213761015829164
+            },
+            {
+              "log_asset_margin": 1.0,
+              "equity": 177.9240551013891,
+              "credit_shortfall": 0.00016049504593240727
+            },
+            {
+              "log_asset_margin": 2.0,
+              "equity": 647.4507330699823,
+              "credit_shortfall": 0.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

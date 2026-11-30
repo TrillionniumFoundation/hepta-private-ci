@@ -20,8 +20,9 @@ def first_derivative(q,discount):
         total-=b*ndtr(k)+np.exp(-.5*k*k)/(np.sqrt(2*np.pi)*q.width)
     return total
 
-def compatibility(engine):
-    p=engine.Contract();q=engine.Prices(p);B=q.boundary
+def compatibility(engine,policy=None):
+    p=engine.Contract() if policy is None else policy
+    q=engine.Prices(p);B=q.boundary
     bc=engine.Prices(replace(p,coupon=p.coupon+1)).boundary-B
     bd=engine.Prices(replace(p,principal=p.principal+1)).boundary-B
     f,g=first_derivative(q,0.),first_derivative(q,q.q)
@@ -39,19 +40,19 @@ def compatibility(engine):
                 joint_pasting_linear_system=matrix,unique_solution=dict(coupon_over_wall=cp,principal_over_wall=dp),
                 matrix_determinant=np.linalg.det(matrix),wall_loss_in_units_of_B=q.credit_loss(0.)/B)
 
-def make(engine):
-    q=engine.Prices(engine.Contract());B=q.boundary
+def make(engine,policy=None):
+    q=engine.Prices(engine.Contract() if policy is None else policy);B=q.boundary
     x=np.linspace(0,3,769)
     y=np.log1p(x);E=np.array([q.equity(t)/B for t in y]);L=np.array([q.credit_loss(t)/B for t in y])
     def slope(f):
         eps=2e-5
         return [(f(xi+eps)-f(xi-eps))/(2*eps) for xi in x[1:]]
-    lc=compatibility(engine)
+    lc=compatibility(engine,q.p)
     ep=[0.]+slope(lambda u:q.equity(np.log1p(u))/B)
     lp=[lc['normalized_loss_right_derivative']]+slope(lambda u:q.credit_loss(np.log1p(u))/B)
     assert np.min(E)>-1e-12 and np.min(L)>-1e-12 and np.max(np.diff(L))<1e-10
     return dict(knots=x.tolist(),equity=E.tolist(),equity_slope=ep,credit=L.tolist(),credit_slope=lp,
-                wall=B,gamma=q.gamma,same_wall_multiplier=1/(q.gamma*L[0]),compatibility=lc)
+                wall=B,boundary=B,gamma=q.gamma,policy=vars(q.p),same_wall_multiplier=1/(q.gamma*L[0]),compatibility=lc)
 
 class NativeReceiver:
     def __init__(self,table,style):
@@ -93,7 +94,7 @@ def backward(cell,n,steps):
                 max_error_per_channel=abs(values-direct).max(0).tolist())
 
 def validate(engine,table):
-    q=engine.Prices(engine.Contract());B=q.boundary
+    q=engine.Prices(engine.Contract(**table['policy']));B=q.boundary
     results={}
     for style in ('native','native_normalized'):
         cell=NativeReceiver(table,style)
@@ -108,6 +109,15 @@ def validate(engine,table):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     for a in ['pricing','table','result']:p.add_argument(a,type=Path)
-    args=p.parse_args();eg=load_engine(args.pricing);t=make(eg)
+    p.add_argument('--simultaneous',action='store_true',help='Use the closest strictly feasible simultaneous-pasting contract in the registered grid.')
+    args=p.parse_args();eg=load_engine(args.pricing);policy=eg.Contract()
+    if args.simultaneous:
+        from dual_search import solve_contract
+        wall=eg.Prices(policy).boundary
+        policy=replace(policy,premium=.08)
+        ratios=solve_contract(eg,policy)
+        if not ratios['feasible']:raise ValueError('inadmissible simultaneous-pasting contract')
+        policy=replace(policy,coupon=wall*ratios['coupon'],principal=wall*ratios['principal'])
+    t=make(eg,policy)
     args.table.write_text(json.dumps(t,separators=(',',':'))+'\n')
     args.result.write_text(json.dumps(validate(eg,t),indent=2)+'\n')

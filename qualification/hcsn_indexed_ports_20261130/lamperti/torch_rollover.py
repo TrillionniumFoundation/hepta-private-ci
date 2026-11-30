@@ -9,7 +9,12 @@ class RolloverCountCell(nn.Module):
     def __init__(self,table,quadrature=32):
         super().__init__()
         for name in ('knots','equity','slope'):
-            self.register_buffer(name,torch.tensor(table[name],dtype=torch.float64))
+            key='equity_slope' if name=='slope' and 'slope' not in table else name
+            self.register_buffer(name,torch.tensor(table[key],dtype=torch.float64))
+        if ('credit' in table)!=('credit_slope' in table):
+            raise ValueError('finite-bond credit needs both values and derivatives')
+        for name in ('credit','credit_slope'):
+            self.register_buffer(name,torch.tensor(table[name],dtype=torch.float64) if name in table else None)
         self.gamma=float(table['gamma'])
         nodes,weights=np.polynomial.legendre.leggauss(quadrature)
         self.register_buffer('u',torch.tensor((nodes+1)/2,dtype=torch.float64))
@@ -21,11 +26,16 @@ class RolloverCountCell(nn.Module):
         left=(torch.searchsorted(self.knots,x.contiguous(),right=True)-1).clamp(0,len(self.knots)-2)
         dx=self.knots[left+1]-self.knots[left]
         t=(x-self.knots[left])/dx
-        a,b=self.equity[left],self.equity[left+1]
-        c,d=dx*self.slope[left],dx*self.slope[left+1]
-        equity=(2*t**3-3*t*t+1)*a+(t**3-2*t*t+t)*c+(-2*t**3+3*t*t)*b+(t**3-t*t)*d
-        put=torch.exp(-self.gamma*torch.log1p(x))/self.gamma
-        return equity,put
+        h00=2*t**3-3*t*t+1
+        h10=dx*(t**3-2*t*t+t)
+        h01=-2*t**3+3*t*t
+        h11=dx*(t**3-t*t)
+        def interpolate(value,slope):
+            return h00*value[left]+h10*slope[left]+h01*value[left+1]+h11*slope[left+1]
+        equity=interpolate(self.equity,self.slope)
+        protection=(torch.exp(-self.gamma*torch.log1p(x))/self.gamma if self.credit is None
+                    else interpolate(self.credit,self.credit_slope))
+        return equity,protection
 
     def coordinate(self,x,noise,ke,kp):
         if torch.any(x<0) or torch.any(x>self.knots[-1]):
