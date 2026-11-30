@@ -1,0 +1,5 @@
+第 70 轮完成。隔离试验验证了一个新的恢复边界：原生 `Acknowledged` 检查点一旦持久化，独立消费者可以在确认回执尚未传出、写者仍持锁时恢复模型。配对组只停在 `WitnessDurable`，登记、见证、选择和模型字节完全相同，冷消费输出 **0 字节**。 [报告](/Volumes/T5/Legacy-App-Archives/hcsn-original-research-workspace-38f92/rounds/0070/work/REPORT.zh.md) · [证明](/Volumes/T5/Legacy-App-Archives/hcsn-original-research-workspace-38f92/rounds/0070/work/PROOF.zh.md)
+
+首个 BP 候选使留出损失从 **6.93394** 降至 **0.04340**，获研究夹具采用。第二个候选改善 **9.42×10⁻⁸**，触发 `NoUpdate`。6 次冷恢复各复现 **96 帧**，逐字节一致。16 次拒绝均输出零字节，离线复跑逐字节重现 **158 件证据**。 [核验结果](/Volumes/T5/Legacy-App-Archives/hcsn-original-research-workspace-38f92/rounds/0070/work/evidence/VERIFIED.json) · [复跑脚本](/Volumes/T5/Legacy-App-Archives/hcsn-original-research-workspace-38f92/rounds/0070/work/replay.sh)
+
+冻结主线的 Shared Replay 接口接受终值表格策略，具名 HCSN 发布入口要求绑定原作业的任务损失 BP 交接。完整默认 daemon 本轮仅做源码核查。最新见证过期后，隔离宿主仍能查到原操作，但未产生完成或终止回执。下一问是默认 daemon 能否为该原操作持久记录可独立验证的终止结果，并在有效后继视图中完成首次 `NoUpdate` 冷消费。 [接纳条件](/Volumes/T5/Legacy-App-Archives/hcsn-original-research-workspace-38f92/rounds/0070/work/SOURCES.zh.md)
