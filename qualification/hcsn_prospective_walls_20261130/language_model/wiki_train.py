@@ -181,9 +181,19 @@ if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("dir",type=Path);p.add_argument("table",type=Path)
     p.add_argument("arm",choices=("physical","lif","reference","transformer","hybrid"));p.add_argument("seed",type=int);p.add_argument("out",type=Path)
     a=p.parse_args();torch.set_num_threads(1);torch.set_num_interop_threads(1)
-    r=run(a.dir,table_tensor(json.loads(a.table.read_text())),a.arm,a.seed,a.out)
-    receipt_dir=Path(os.environ.get("TMPDIR","/tmp"))/"037661-editing-runtime"/"wiki-receipts"
-    receipt_dir.mkdir(parents=True,exist_ok=True)
-    receipt=receipt_dir/a.out.name
-    tmp=receipt.with_suffix(".tmp");tmp.write_text(json.dumps(r,separators=(",",":"),allow_nan=False)+"\n");tmp.replace(receipt)
-    link=a.out.with_suffix(".pending");link.symlink_to(receipt);link.replace(a.out)
+    import fcntl
+    lock_dir=a.out.parent/"worker_locks";lock_dir.mkdir(exist_ok=True)
+    with (lock_dir/(a.out.stem+".lock")).open("a") as guard:
+        fcntl.flock(guard,fcntl.LOCK_EX)
+        if a.out.is_file():
+            present=json.loads(a.out.read_text())
+            assert present["arm"]==a.arm and present["seed"]==a.seed and "full_test" in present["marks"]["8M"]
+        else:
+            r=run(a.dir,table_tensor(json.loads(a.table.read_text())),a.arm,a.seed,a.out)
+            receipt_dir=Path(os.environ.get("TMPDIR","/tmp"))/"037661-editing-runtime"/"wiki-receipts"
+            receipt_dir.mkdir(parents=True,exist_ok=True)
+            receipt=receipt_dir/a.out.name
+            tmp=receipt.with_suffix(".tmp");tmp.write_text(json.dumps(r,separators=(",",":"),allow_nan=False)+"\n");tmp.replace(receipt)
+            link=a.out.with_suffix(".pending")
+            if link.is_symlink():link.unlink()
+            link.symlink_to(receipt);link.replace(a.out)
