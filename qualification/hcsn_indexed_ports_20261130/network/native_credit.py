@@ -60,7 +60,7 @@ class NativeReceiver:
         self.factor=table['same_wall_multiplier'] if style=='native_normalized' else 1.
         self.e=CubicHermiteSpline(table['knots'],table['equity'],table['equity_slope'],extrapolate=False)
         self.l=CubicHermiteSpline(table['knots'],table['credit'],table['credit_slope'],extrapolate=False)
-        x=np.linspace(0.,3.,24577)
+        limit=float(table['knots'][-1]);x=np.linspace(0.,limit,int(round(8192*limit))+1)
         self.z=PchipInterpolator(x,cumulative_simpson(1/np.sqrt(self.fields(x)[0]),x=x,initial=0.),extrapolate=False)
     def fields(self,x):
         v=.22**2+4*(.025*self.e(x)+.018*self.factor*self.l(x))

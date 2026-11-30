@@ -18,7 +18,7 @@ from native_credit import NativeReceiver
 class Race:
     def __init__(self,tab,order=192):
         self.cell=NativeReceiver(tab,'native');self.V=1.38*tab['boundary']
-        x=np.linspace(0.,3.,24577)
+        limit=float(tab['knots'][-1]);x=np.linspace(0.,limit,int(round(8192*limit))+1)
         self.inverse_z=PchipInterpolator(self.cell.z(x),x,extrapolate=False)
         self.nodes,self.weights=leggauss(order)
 
