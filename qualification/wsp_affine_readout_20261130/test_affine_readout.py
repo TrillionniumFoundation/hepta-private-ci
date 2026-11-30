@@ -62,5 +62,12 @@ class AffineReadoutControls(unittest.TestCase):
                         np.linalg.norm(bank["RANDOM_" + str(seed)][key][view] - original[view]),
                         np.linalg.norm(bank["JOINT"][key][view] - original[view]), rtol=2e-6, atol=1e-6)
         self.assertEqual(before, [x.tobytes() for x in [*z, c, a]])
+        balanced = np.concatenate([np.eye(3), -np.eye(3)]).astype(np.float32)
+        zero_center = np.zeros((3, 3), dtype=np.float32)
+        zero_center[0, 0] = -0.0
+        head = np.tile(np.eye(2, 3), (3, 1, 1)).astype(np.float32)
+        _, sign_meta = R.candidates([balanced] * 3, zero_center, head)
+        self.assertEqual(sign_meta["deltas"]["KEEP"]["changed_center_words"], 0)
+        self.assertEqual(sign_meta["deltas"]["CENTER"]["changed_center_words"], 1)
         with self.assertRaisesRegex(ValueError, "finite"):
             R.candidates([z[0] * np.nan, *z[1:]], c, a)

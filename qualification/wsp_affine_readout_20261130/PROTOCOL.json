@@ -3,8 +3,8 @@
   "status": "DRAFT_NO_MODEL_OR_CLOUD_EXECUTION",
   "purpose": "Separate mean/bias mismatch, shared latent readout mismatch, and numerical gauge choices on a frozen encoder.",
   "candidate_sources": {
-    "affine_readout.py": "64df795afd449cd1244070cad499c3b773008dabf4c8184489200c631104b97d",
-    "test_affine_readout.py": "9aa7c60d7dd566d4f15c1f2294390c9c250d796a35be8ee00ee8e42bb0288758"
+    "affine_readout.py": "bf797f453225161d214fa445a79b6ed8a248cffe40266d02902ccc75e1334b3d",
+    "test_affine_readout.py": "d94632c886f643a493169445f2437a1aa8562acd325d1ff40362baff0fccbc61"
   },
   "original_model_and_data_binding": null,
   "owned_executor_binding": null,
@@ -56,7 +56,7 @@
     "original_torch_recipe_bitwise_reproduction": false
   },
   "planned_training_comparison": {
-    "status": "NOT_IMPLEMENTED_OR_RUN_IN_THIS_STAGE",
+    "status": "IMPLEMENTED_NOT_EXECUTED",
     "train_information": "same 2048 paired frozen features",
     "parameter_groups": [
       "centers_only",
@@ -77,7 +77,21 @@
       512
     ],
     "objective": "same six directional normalized cross-entropy terms; original temperature",
-    "scope": "A frozen-encoder readout comparison. Full-network training and trading/NDU value improvement remain separate questions."
+    "scope": "A frozen-encoder readout comparison. Full-network training and trading/NDU value improvement remain separate questions.",
+    "device": "cpu",
+    "threads": 1,
+    "batch_size": 64,
+    "learning_rate": 0.002,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-8,
+    "weight_decay": 0.01,
+    "gradient_norm_clip": 1,
+    "temperature": 0.15,
+    "batch_difference_from_original_training": "This baseline uses64 paired frozen-feature rows; it is not the original full-model24-image training trajectory.",
+    "torch_runtime_binding": null
   },
   "actual_evaluation_gates": [
     "Source-bound private checkpoint/data/split",
@@ -94,8 +108,21 @@
     "No claim that a real-arithmetic gauge is bitwise invariant in float32"
   ],
   "controls": {
-    "status": "NOT_RUN",
+    "status": "FIRST_SOURCE_THREE_PASS_REVISION_PENDING",
     "count": 3,
-    "scope": "public manufactured algebra, paired/shuffled signal, parameter-move geometry and isolated factorial semantics"
+    "first_source": {
+      "commit": "42ba3e11967d549f6fcd7290819c617bad9aee00",
+      "run": 46365972480,
+      "job": 141671645306,
+      "passed": 3,
+      "unittest_seconds": 0.101,
+      "complete_job_log_bytes": 20180,
+      "complete_job_log_sha256": "fc714cb9e832b60f911e8bf0474691b3e96b29f48d2439c9ec81bc1c04eb71e6"
+    },
+    "reason_for_revision": "Independent review found numerical != did not count signed-zero bit changes. Count stored uint32 words and add a signed-zero assertion to the existing factorial control.",
+    "scope": "Manufactured direct-kernel algebra only. Baseline source is authenticated and compiled; no PyTorch training control or real model result is claimed."
+  },
+  "compile_only_sources": {
+    "gradient_baseline.py": "635d1fcde3189c33e1622d8ce541ef80807812c3cbf747e9271cd48283644187"
   }
 }

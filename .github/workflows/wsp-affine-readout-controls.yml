@@ -32,7 +32,7 @@ jobs:
           import hashlib,json
           from pathlib import Path
           p=json.loads(Path("PROTOCOL.json").read_bytes())
-          for name,expected in p["candidate_sources"].items():
+          for name,expected in {**p["candidate_sources"],**p.get("compile_only_sources",{})}.items():
               raw=Path(name).read_bytes()
               assert hashlib.sha256(raw).hexdigest()==expected
               compile(raw,name,"exec")

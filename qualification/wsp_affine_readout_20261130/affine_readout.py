@@ -111,8 +111,8 @@ def candidates(features, centers, heads):
     metadata["deltas"] = {
         name: dict(center_norm=float(np.linalg.norm(x["centers"].astype(float) - old_c)),
                    head_norm=float(np.linalg.norm(x["heads"].astype(float) - old_a)),
-                   changed_center_words=int(np.count_nonzero(x["centers"] != old_c)),
-                   changed_head_words=int(np.count_nonzero(x["heads"] != old_a)))
+                   changed_center_words=int(np.count_nonzero(x["centers"].view("<u4") != old_c.astype("<f4").view("<u4"))),
+                   changed_head_words=int(np.count_nonzero(x["heads"].view("<u4") != old_a.astype("<f4").view("<u4"))))
         for name, x in bank.items()}
     return bank, metadata
 

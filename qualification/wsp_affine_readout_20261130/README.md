@@ -1,6 +1,6 @@
 # Frozen-encoder affine readout experiment
 
-This stage provides a small, train-feature-only candidate generator and three manufactured controls. It does not open a checkpoint, start cloud compute, perform a model forward, evaluate private data or select a repair. The actual binding and training comparison remain explicit gates in PROTOCOL.json.
+This stage provides a small, train-feature-only candidate generator, an isolated gradient baseline implementation and three manufactured direct-kernel controls. It does not open a checkpoint, start cloud compute, perform a model forward, evaluate private data or select a repair. The actual binding and execution of the training comparison remain explicit gates in PROTOCOL.json.
 
 ## Question and prespecified comparisons
 
@@ -35,7 +35,7 @@ JOINT_MINIMUM_GAUGE applies that common rotation and minimum center changes. It 
 
 Before actual execution, bind the original complete checkpoint, exact data decoding and normalization, fixed training/DEV/held indices, numerical profile and an owned resource request. Extract each frozen-encoder feature once and share those exact bytes among all arms. Verify stock forward versus cached readout before editing. Preserve full originals and restore every tensor byte after each candidate.
 
-Compare direct arms with gradient-based centers-only, heads-only and joint AdamW on the same feature cache, using fixed seeds 0/1/2 and 512 updates, with DEV-only selection among steps 0/32/128/512. That baseline is a later explicit stage and has not run. Report all fixed direct arms without selecting on held results. A historical held split is not a new independent test set.
+Compare direct arms with gradient-based centers-only, heads-only and joint AdamW on the same feature cache, using fixed seeds 0/1/2 and 512 updates, with DEV-only selection among steps 0/32/128/512. The isolated gradient_baseline.py implements this later stage but has not run. It uses one CPU thread, 64 pairs per batch, the six directional cross-entropies at temperature0.15, AdamW(lr0.002, betas0.9/0.999, eps1e-8, weight_decay0.01), and gradient norm clipping at1. The batch differs from the original full-model training trajectory; this is a same-feature-information comparison. Its Torch version and actual resource must still be bound. The direct kernel never imports the gradient module. Report all fixed direct arms without selecting on held results. A historical held split is not a new independent test set.
 
 All feature extraction, data transfers, cache storage/readback, solver work, gradient steps, validation and failure costs must be retained. Report both amortized readout fitting and the complete cost including shared features. This study does not substitute for fresh-world NDU control evaluation or a comparison with encoder training.
 
@@ -46,3 +46,7 @@ All feature extraction, data transfers, cache storage/readback, solver work, gra
 3. Check isolated factorial blocks, stored random-control norms, unchanged inputs and rejection of invalid numeric data.
 
 These controls qualify the arithmetic implementation only. They provide no result about a real model.
+
+## Review correction retained
+
+The first three direct-kernel controls passed on 42ba3e11967d549f6fcd7290819c617bad9aee00 (run46365972480/job141671645306;0.101s). Independent review then found that numerical inequality misses a stored +0/-0 word change. The revised metric compares uint32 views of the original float32 words and adds a signed-zero assertion to the existing factorial control. That change requires one revised control run; the earlier result remains historical. No model was evaluated by either control scope.
