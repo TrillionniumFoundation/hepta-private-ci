@@ -3,6 +3,7 @@
 use super::*;
 use crate::CellDefinitionV1;
 use crate::CellHeadFitSampleV1;
+use crate::CellHeadRetentionAnchorV1;
 use crate::CellHeadRidgePlanV1;
 use crate::MAX_CELL_HEAD_Q24_V1;
 use crate::SharedFeatureBatchV1;
@@ -26,11 +27,21 @@ pub struct CellHeadUpdateDatasetV1 {
     pub source_receipt_digest: Digest32,
     pub credit_profile_digest: Digest32,
     pub training: Vec<CellHeadFitSampleV1>,
+    /// Optimization inputs; never eligible as retention holdout rows.
+    pub anchors: Vec<CellHeadRetentionAnchorV1>,
     pub retention: Vec<CellHeadRetentionSampleV1>,
+}
+
+/// Selects the bounded objective; neither choice confers adoption authority.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum CellHeadUpdateObjectiveV1 {
+    Ridge,
+    ParentOutputAnchors { anchor_weight: f64 },
 }
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct CellHeadUpdatePlanV1 {
+    pub objective: CellHeadUpdateObjectiveV1,
     pub ridge: CellHeadRidgePlanV1,
     /// Sum over this declared retention set; does not cover unknown tasks.
     /// Originally correct canonical action choices must also remain correct.
@@ -90,6 +101,47 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
             return Err(CellExecutionError::InvalidInput);
         }
         validate_samples(head, &data.training).map_err(|_| CellExecutionError::InvalidInput)?;
+        match plan.objective {
+            CellHeadUpdateObjectiveV1::Ridge => {
+                if !data.anchors.is_empty() {
+                    return Err(CellExecutionError::InvalidInput);
+                }
+            }
+            CellHeadUpdateObjectiveV1::ParentOutputAnchors { anchor_weight } => {
+                if !anchor_weight.is_finite()
+                    || !(1e-6..=1e6).contains(&anchor_weight)
+                    || data.anchors.is_empty()
+                    || data.anchors.len() > 256 - data.training.len()
+                {
+                    return Err(CellExecutionError::InvalidInput);
+                }
+            }
+        }
+        for (index, anchor) in data.anchors.iter().enumerate() {
+            let features = &anchor.features;
+            if anchor.row_id.is_zero()
+                || anchor.source_digest.is_zero()
+                || features.encoder_digest() != head.encoder_digest()
+                || features.generation() != head.generation()
+                || features
+                    .features_for_cell(head.cell_id())
+                    .is_none_or(|values| values.len() != head.input_width())
+                || data.training.iter().any(|row| {
+                    row.row_id == anchor.row_id
+                        || row.features.input_digest() == features.input_digest()
+                })
+                || data.anchors[..index].iter().any(|row| {
+                    row.row_id == anchor.row_id
+                        || row.features.input_digest() == features.input_digest()
+                })
+                || data.retention.iter().any(|row| {
+                    row.row_id == anchor.row_id
+                        || row.parent_features.input_digest() == features.input_digest()
+                })
+            {
+                return Err(CellExecutionError::InvalidInput);
+            }
+        }
         for (index, row) in data.retention.iter().enumerate() {
             let before = &row.parent_features;
             let after = &row.candidate_features;
@@ -176,7 +228,22 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
                 )
             })
             .collect();
-        let bytes = serde_json::to_vec(&(
+        let anchors: Vec<_> = data
+            .anchors
+            .iter()
+            .map(|row| {
+                (
+                    row.row_id.into_array(),
+                    row.source_digest.into_array(),
+                    row.features.encoder_digest().into_array(),
+                    row.features.generation().get(),
+                    row.features.input_digest().into_array(),
+                    row.features.feature_digest().into_array(),
+                    row.features.feature_vector_q24(),
+                )
+            })
+            .collect();
+        let binding = (
             "hepta.cell.dense-head.update-dataset.v1",
             definition_digest.into_array(),
             Digest32::of_bytes(&parent_bytes).into_array(),
@@ -194,13 +261,29 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
             ),
             training,
             retention,
-        ))
+        );
+        let bytes = match plan.objective {
+            // Preserve the existing identity when there are no optimization anchors.
+            CellHeadUpdateObjectiveV1::Ridge => serde_json::to_vec(&binding),
+            CellHeadUpdateObjectiveV1::ParentOutputAnchors { anchor_weight } => {
+                serde_json::to_vec(&(
+                    "hepta.cell.dense-head.update-parent-anchors.v1",
+                    binding,
+                    crate::cell_head_retention::CELL_HEAD_RETENTION_PROFILE_V1,
+                    anchor_weight.to_bits(),
+                    anchors,
+                ))
+            }
+        }
         .map_err(|_| CellExecutionError::InvalidInput)?;
         if bytes.len() > 1_048_576 {
             return Err(CellExecutionError::CapacityExceeded);
         }
         let solver_payload = 8 * (2 * p * p + 2 * k * p + 4 * p);
-        let solver_terms = data.training.len() as u64 * p * (p + k)
+        let anchor_rows = data.anchors.len() as u64;
+        let combined_rows = data.training.len() as u64 + anchor_rows;
+        let solver_terms = combined_rows * p * (p + k)
+            + anchor_rows * p * (p + k)
             + k * p
             + (p * p * p - p) / 6
             + (p + k) * p * (2 * p - 1);
@@ -209,6 +292,16 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
         {
             return Err(CellExecutionError::CapacityExceeded);
         }
+        // Retained fitting owns a combined row vector and copied targets. Vec
+        // growth can reserve up to twice the combined row/target count. Shared
+        // feature words remain borrowed through Arc. Row layout is local to
+        // this platform; allocator/RSS and caller-owned inputs are excluded.
+        let anchor_payload = if anchor_rows == 0 {
+            0
+        } else {
+            2 * combined_rows * (std::mem::size_of::<CellHeadFitSampleV1>() as u64 + 8 * k)
+                + 4 * (k + 1) * 8
+        };
         Ok(Self {
             parent,
             data,
@@ -217,8 +310,11 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
             dataset_digest: Digest32::of_bytes(&bytes),
             dataset_bytes: bytes.len() as u64,
             parameters,
-            steps: solver_terms + 2 * data.retention.len() as u64 * (k + 1) * d,
-            working_bytes: 524_288 + solver_payload,
+            // Count every action/value/uncertainty dot-product term in the
+            // anchor parent forwards and both retention forwards. This metric
+            // excludes hashing/validation and is not total FLOPs or CPU time.
+            steps: solver_terms + (anchor_rows + 2 * data.retention.len() as u64) * (k + 1) * d,
+            working_bytes: 524_288 + solver_payload + anchor_payload,
             decision: None,
             artifact: None,
         })
