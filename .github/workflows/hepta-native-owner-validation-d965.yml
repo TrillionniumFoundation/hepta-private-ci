@@ -21,7 +21,6 @@ jobs:
     env:
       EXPECTED_SOURCE: a8e9eebbdf37ce9c2d6f0edd4b23f7f536f395b9
       WORKFLOW_HEAD: ${{ github.event.pull_request.head.sha }}
-      CARGO_TARGET_DIR: ${{ runner.temp }}/hepta-native-owner-target
       CARGO_BUILD_JOBS: "2"
       CARGO_INCREMENTAL: "0"
       CARGO_PROFILE_DEV_DEBUG: "0"
@@ -40,6 +39,8 @@ jobs:
         with:
           tool: just@1.59.0,nextest@0.9.152
       - name: Execute original tests, scoped fix and final formatting
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/hepta-native-owner-target
         shell: bash
         run: |
           set -euo pipefail
