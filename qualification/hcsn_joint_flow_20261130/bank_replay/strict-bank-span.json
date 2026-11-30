@@ -1,0 +1,600 @@
+{
+  "bank_sha256": "15fba20fb53751a5b86116f8118cd8036b05d656ae8ef89783c7e30892186533",
+  "boundary": 1.7337722082691311,
+  "cases": {
+    "equity": {
+      "affine_replacement_one_step_bounds": {
+        "max_absolute_difference_before_feedback_linear_map": 0.003321696912860261,
+        "max_absolute_difference_direct_price_drift_term": 0.0012401001808011647,
+        "same_state_only": true,
+        "specification": "Propagate same live measure and bounded mark; replace only this one payoff with its clipped affine projection using mass, mean and opposite payoff."
+      },
+      "mean": {
+        "chebyshev_intercept_and_condition_coefficients": [
+          -0.4508504201312149,
+          3.23523646649117
+        ],
+        "drift_difference": -0.0018465195961575587,
+        "dual_upper_bound": 0.602283141773094,
+        "feedback_difference": 0.009915447679223852,
+        "fraction_of_full_range": 0.16923960104791463,
+        "max_difference": 0.6022831417730937,
+        "negative_state": {
+          "equity": 1.027388065552382,
+          "input_to_feedback_before_linear": -0.05891766222759985,
+          "mean": 0.5500000000000002,
+          "price_term_in_drift": -0.11462456964795488,
+          "put": 1.172606460501556
+        },
+        "negative_witness": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0000000000000002,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "positive_state": {
+          "equity": 1.6296712073254758,
+          "input_to_feedback_before_linear": -0.049002214548376,
+          "mean": 0.55,
+          "price_term_in_drift": -0.11647108924411244,
+          "put": 1.3139762752683035
+        },
+        "positive_witness": [
+          0.5454545454545454,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.45454545454545453
+        ],
+        "primal_dual_gap": 3.3306690738754696e-16,
+        "uniform_per_atom_approximation_error": 0.301141570886547
+      },
+      "mean_and_other_channel": {
+        "chebyshev_intercept_and_condition_coefficients": [
+          -8.473877778534417,
+          7.83593149109101,
+          4.410798524151898
+        ],
+        "drift_difference": -0.000119761678146868,
+        "dual_upper_bound": 0.041754899212508745,
+        "feedback_difference": 0.0006097317687211723,
+        "fraction_of_full_range": 0.011732990672321175,
+        "max_difference": 0.04175489921250364,
+        "negative_state": {
+          "equity": 2.184204596824385,
+          "input_to_feedback_before_linear": -0.020035572724165493,
+          "mean": 0.8182818544891024,
+          "price_term_in_drift": -0.12896744629799625,
+          "put": 0.967389294573595
+        },
+        "negative_witness": [
+          0.14635349501210995,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.8536465049878914,
+          0.0,
+          0.0
+        ],
+        "positive_state": {
+          "equity": 2.2259594960368885,
+          "input_to_feedback_before_linear": -0.01942584095544432,
+          "mean": 0.8182818544891015,
+          "price_term_in_drift": -0.12908720797614312,
+          "put": 0.9673892945735938
+        },
+        "positive_witness": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.47388306501557,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5261169349844304
+        ],
+        "primal_dual_gap": 5.10702591327572e-15,
+        "uniform_per_atom_approximation_error": 0.020877449606254372
+      },
+      "mean_other_and_nominal_hit": {
+        "chebyshev_intercept_and_condition_coefficients": [
+          -8.742486182348939,
+          7.973481125414349,
+          4.576285429948375,
+          -0.11651186753025303
+        ],
+        "drift_difference": -0.00010152136347804652,
+        "dual_upper_bound": 0.036558676968617365,
+        "feedback_difference": 0.0006104350962962551,
+        "fraction_of_full_range": 0.010272869146691822,
+        "max_difference": 0.036558676966756354,
+        "negative_state": {
+          "equity": 1.979013623054842,
+          "input_to_feedback_before_linear": -0.026646271250530276,
+          "mean": 0.7618309508680993,
+          "price_term_in_drift": -0.12586692243212763,
+          "put": 1.0209211291301659
+        },
+        "negative_witness": [
+          0.0,
+          0.2352113114148749,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.7647886885851242,
+          0.0,
+          0.0
+        ],
+        "positive_state": {
+          "equity": 2.0155723000215984,
+          "input_to_feedback_before_linear": -0.02603583615423402,
+          "mean": 0.7618309508680997,
+          "price_term_in_drift": -0.12596844379560568,
+          "put": 1.0209211291301665
+        },
+        "positive_witness": [
+          0.08171088876080691,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.4971451191583539,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.42114399208083875
+        ],
+        "primal_dual_gap": 1.8610113450279187e-12,
+        "uniform_per_atom_approximation_error": 0.018279338484308683
+      },
+      "mean_other_and_variance": {
+        "chebyshev_intercept_and_condition_coefficients": [
+          -3.5138897500499127,
+          3.7480955658695985,
+          1.806890935462477,
+          1.156144349743493
+        ],
+        "drift_difference": -8.109538125924964e-06,
+        "dual_upper_bound": 0.022639208463218985,
+        "feedback_difference": 0.0007749425085227524,
+        "fraction_of_full_range": 0.006361543836468367,
+        "max_difference": 0.022639208463217063,
+        "negative_state": {
+          "equity": 1.0820593611129088,
+          "input_to_feedback_before_linear": -0.06503827316431446,
+          "mean": 0.4696213058630782,
+          "price_term_in_drift": -0.11246111473759263,
+          "put": 1.3363223437996423
+        },
+        "negative_witness": [
+          0.0,
+          0.6004733676711509,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.39952663232884794,
+          0.0,
+          0.0
+        ],
+        "positive_state": {
+          "equity": 1.104698569576126,
+          "input_to_feedback_before_linear": -0.0642633306557917,
+          "mean": 0.46962130586307904,
+          "price_term_in_drift": -0.11246922427571855,
+          "put": 1.3363223437996439
+        },
+        "positive_witness": [
+          0.37859493905845976,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.43987376862102673,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.1815312923205142
+        ],
+        "primal_dual_gap": 1.9220736113823023e-15,
+        "uniform_per_atom_approximation_error": 0.011319604231609492
+      },
+      "mean_other_variance_and_nominal_hit": {
+        "chebyshev_intercept_and_condition_coefficients": [
+          4.0695569285462,
+          -2.3442565074366075,
+          -2.219144804686432,
+          2.8051958264046744,
+          0.19692087028757857
+        ],
+        "drift_difference": -1.271109846924523e-05,
+        "dual_upper_bound": 0.005827417813467323,
+        "feedback_difference": 0.0001318535936726123,
+        "fraction_of_full_range": 0.0016374853970534866,
+        "max_difference": 0.005827417716883635,
+        "negative_state": {
+          "equity": 1.5718536636814533,
+          "input_to_feedback_before_linear": -0.04243626579084524,
+          "mean": 0.630755859332333,
+          "price_term_in_drift": -0.11929336276149732,
+          "put": 1.1572659690046465
+        },
+        "negative_witness": [
+          0.10739981803922012,
+          0.0,
+          0.0,
+          0.44549188946920976,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.44710829249157,
+          0.0
+        ],
+        "positive_state": {
+          "equity": 1.5776810813983368,
+          "input_to_feedback_before_linear": -0.042304412197172625,
+          "mean": 0.6307558593323294,
+          "price_term_in_drift": -0.11930607385996657,
+          "put": 1.1572659690046387
+        },
+        "positive_witness": [
+          0.0,
+          0.3198352033576656,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.3988178746199957,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.2813469220223324
+        ],
+        "primal_dual_gap": 9.658368809589701e-11,
+        "uniform_per_atom_approximation_error": 0.0029137089067336613
+      }
+    },
+    "put": {
+      "affine_replacement_one_step_bounds": {
+        "max_absolute_difference_before_feedback_linear_map": 0.0004237745602617786,
+        "max_absolute_difference_direct_price_drift_term": 0.00020790875007033896,
+        "same_state_only": true,
+        "specification": "Propagate same live measure and bounded mark; replace only this one payoff with its clipped affine projection using mass, mean and opposite payoff."
+      },
+      "mean": {
+        "chebyshev_intercept_and_condition_coefficients": [
+          1.8217035758256035,
+          -1.0516585598921344
+        ],
+        "drift_difference": -0.0018465195961575726,
+        "dual_upper_bound": 0.14136981476674837,
+        "feedback_difference": 0.00991544767922381,
+        "fraction_of_full_range": 0.12220507522659999,
+        "max_difference": 0.1413698147667477,
+        "negative_state": {
+          "equity": 1.0273880655523817,
+          "input_to_feedback_before_linear": -0.05891766222759981,
+          "mean": 0.55,
+          "price_term_in_drift": -0.11462456964795487,
+          "put": 1.1726064605015558
+        },
+        "negative_witness": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "positive_state": {
+          "equity": 1.6296712073254758,
+          "input_to_feedback_before_linear": -0.049002214548376,
+          "mean": 0.55,
+          "price_term_in_drift": -0.11647108924411244,
+          "put": 1.3139762752683035
+        },
+        "positive_witness": [
+          0.5454545454545454,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.45454545454545453
+        ],
+        "primal_dual_gap": 6.661338147750939e-16,
+        "uniform_per_atom_approximation_error": 0.07068490738337418
+      },
+      "mean_and_other_channel": {
+        "chebyshev_intercept_and_condition_coefficients": [
+          1.9211663675261053,
+          -1.776533534276009,
+          0.22671631781056636
+        ],
+        "drift_difference": -9.366284367498534e-05,
+        "dual_upper_bound": 0.00946651700002299,
+        "feedback_difference": -0.0005908915612527765,
+        "fraction_of_full_range": 0.008183192600409088,
+        "max_difference": 0.009466517000012812,
+        "negative_state": {
+          "equity": 2.0879856834679873,
+          "input_to_feedback_before_linear": -0.023360476264002755,
+          "mean": 0.7842495869363527,
+          "price_term_in_drift": -0.12713737573334175,
+          "put": 0.9965678443885966
+        },
+        "negative_witness": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5225005900909232,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.47749940990907586
+        ],
+        "positive_state": {
+          "equity": 2.087985683467988,
+          "input_to_feedback_before_linear": -0.023951367825255532,
+          "mean": 0.7842495869363534,
+          "price_term_in_drift": -0.12723103857701673,
+          "put": 1.0060343613886094
+        },
+        "positive_witness": [
+          0.1841671256262746,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.8158328743737259,
+          0.0,
+          0.0
+        ],
+        "primal_dual_gap": 1.0177622633555927e-14,
+        "uniform_per_atom_approximation_error": 0.004733258500011495
+      },
+      "mean_other_and_nominal_hit": {
+        "chebyshev_intercept_and_condition_coefficients": [
+          1.910389182706395,
+          -1.7423478599559652,
+          0.21851783838845143,
+          0.02545992144168036
+        ],
+        "drift_difference": -6.954081261510703e-05,
+        "dual_upper_bound": 0.007988723067990033,
+        "feedback_difference": -0.0004642499296787783,
+        "fraction_of_full_range": 0.006905735179337595,
+        "max_difference": 0.007988723065068488,
+        "negative_state": {
+          "equity": 1.8163687621938915,
+          "input_to_feedback_before_linear": -0.032494367614907135,
+          "mean": 0.7088445288501322,
+          "price_term_in_drift": -0.12309966542191195,
+          "put": 1.0701241591475679
+        },
+        "negative_witness": [
+          0.10472161368578783,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5432694934925005,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.35200889282171083
+        ],
+        "positive_state": {
+          "equity": 1.8163687621938591,
+          "input_to_feedback_before_linear": -0.032958617544585914,
+          "mean": 0.708844528850118,
+          "price_term_in_drift": -0.12316920623452705,
+          "put": 1.0781128822126365
+        },
+        "positive_witness": [
+          0.0,
+          0.3014443389373134,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.6985556610626535,
+          0.0,
+          0.0
+        ],
+        "primal_dual_gap": 2.9215449504071955e-12,
+        "uniform_per_atom_approximation_error": 0.003994361533995017
+      },
+      "mean_other_and_variance": {
+        "chebyshev_intercept_and_condition_coefficients": [
+          1.9221137571419569,
+          -1.7991726771994285,
+          0.2556512098650625,
+          -0.05916803807776361
+        ],
+        "drift_difference": -9.501948113416203e-05,
+        "dual_upper_bound": 0.009433989243171625,
+        "feedback_difference": -0.0005946531423643292,
+        "fraction_of_full_range": 0.008155074455262075,
+        "max_difference": 0.00943398924317745,
+        "negative_state": {
+          "equity": 2.112352106642033,
+          "input_to_feedback_before_linear": -0.022365461363150638,
+          "mean": 0.7928678991146578,
+          "price_term_in_drift": -0.12757489567923835,
+          "put": 0.986813917292047
+        },
+        "negative_witness": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.4284638659962296,
+          0.09534565781329257,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.4761904761904726
+        ],
+        "positive_state": {
+          "equity": 2.1123521066420365,
+          "input_to_feedback_before_linear": -0.022960114505514967,
+          "mean": 0.7928678991146584,
+          "price_term_in_drift": -0.12766991516037252,
+          "put": 0.9962479065352245
+        },
+        "positive_witness": [
+          0.17459122320593523,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.8254087767940648,
+          0.0,
+          0.0
+        ],
+        "primal_dual_gap": -5.825201432330118e-15,
+        "uniform_per_atom_approximation_error": 0.004716994621585813
+      },
+      "mean_other_variance_and_nominal_hit": {
+        "chebyshev_intercept_and_condition_coefficients": [
+          1.8412468752279945,
+          -1.115630568219794,
+          -0.39767210103959433,
+          1.1678112136208958,
+          0.08183106335004851
+        ],
+        "drift_difference": -1.3386566061812655e-05,
+        "dual_upper_bound": 0.002601218253067028,
+        "feedback_difference": -0.00011040033546486083,
+        "fraction_of_full_range": 0.0022485851895091384,
+        "max_difference": 0.002601218248413359,
+        "negative_state": {
+          "equity": 0.643359587352732,
+          "input_to_feedback_before_linear": -0.08821420162250093,
+          "mean": 0.36051571818064465,
+          "price_term_in_drift": -0.10933227586125706,
+          "put": 1.4257188936534109
+        },
+        "negative_witness": [
+          0.2040871726652966,
+          0.0,
+          0.0,
+          0.6934244416486817,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.10248838568603921,
+          0.0
+        ],
+        "positive_state": {
+          "equity": 0.6433595873527409,
+          "input_to_feedback_before_linear": -0.08832460195796579,
+          "mean": 0.3605157181806467,
+          "price_term_in_drift": -0.10934566242731887,
+          "put": 1.4283201119018243
+        },
+        "positive_witness": [
+          0.0,
+          0.6040871726653002,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.2703197822018207,
+          0.125593045132891,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "primal_dual_gap": 4.653668943255251e-12,
+        "uniform_per_atom_approximation_error": 0.001300609126533514
+      }
+    }
+  },
+  "channel_order": [
+    "equity",
+    "put"
+  ],
+  "correlation_of_channel_residuals_after_linear_mean": 0.9976691190734529,
+  "grid_centered_standardized_singular_values": [
+    5.9482811172744245,
+    0.7859530271694248,
+    0.015152193232445873
+  ],
+  "nuisance_hit_drift": -0.025,
+  "population_condition": "unit active mass, equal log-wall mark zero, zero refractory"
+}

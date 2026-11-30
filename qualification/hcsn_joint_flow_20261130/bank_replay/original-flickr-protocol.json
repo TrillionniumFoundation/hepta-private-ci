@@ -1,0 +1,58 @@
+{
+  "sha256s": {
+    "original_staged_source": "1a3e7b76585206637fb3137ab241acb218bd2edac90a32a9f0f0f72ae78f0b32",
+    "driver_panel": "96d340a96aa7d0597490cf38f17d4bd16b8831837fbe745c6058b1e03264d169",
+    "training_driver": "c5b3c8177b3aa9eb7d6e3bd8cf6993fdb19bfedc86a89896dfcbea90c39e0bc7",
+    "study": "ffcb91d85120d08cc0ee223c45fd08052e48ce0f92a3e3b1cf6808294b1df8d0"
+  },
+  "operator": {
+    "width": 346,
+    "mixers_per_encoder": 2,
+    "input_channel_widths": [
+      48,
+      48,
+      7
+    ],
+    "time_positions": 8,
+    "retrieval_embedding_dim": 16,
+    "parameters_each": 1000244,
+    "latent_projection_dim": 64,
+    "attention_heads": 2,
+    "attention": "torch.nn.functional.scaled_dot_product_attention",
+    "hcsn": "12-point conditional killed-Gaussian grid, explicit pairwise transition + einsum, dynamic log-wall mark, strict restoring/panic value features",
+    "full_library": "Torch reference implementation, owner panel sets fused=False on ROCm",
+    "noprice": "same transport/mark recurrence with both financial equity and put buffers zeroed",
+    "lif": "hard 0/1 forward with logistic STE; reset by 1-pulse",
+    "wall_transmission": "mark=.085*tanh(signal); fire feeds the recurrence. Output is the log-wall mark, not the proposed finite-horizon count law."
+  },
+  "training": {
+    "seeds": [
+      1543,
+      1559,
+      1571
+    ],
+    "train_photos": 6000,
+    "captions_per_photo": 5,
+    "batch_size": 24,
+    "microbatch": 8,
+    "optimizer": "AdamW",
+    "lr": 0.002,
+    "weight_decay": 0.01,
+    "clip_norm": 1,
+    "initial_readout": "fit ridge-CCA readout on train-only features",
+    "active_seconds": "starts before sample schedule, backward, clipping and optimizer; CCA setup/checkpoint writing outside the clock",
+    "budgets": [
+      60,
+      240,
+      960,
+      3840,
+      6120
+    ],
+    "matched_update_checks": [
+      16,
+      64,
+      256
+    ]
+  },
+  "interpretation": "Observed throughput is specific to this Radeon device, short sequence, unequal maturity of kernel implementations, and matched trainable parameter budget; shared data, clock and initialization procedure do not measure proprietary or foundation-model training."
+}
