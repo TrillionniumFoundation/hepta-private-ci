@@ -1,0 +1,128 @@
+{
+  "base_commit": "a381f6baab6dc0eb969acd36ace17755daa02cc7",
+  "source_delta": {
+    "path": "codex-rs/hepta-learning-artifacts/src/owner_revocation_test_support.rs",
+    "only_change": "Add #[cfg(test)] to the existing test-only Case impl.",
+    "before_git_blob": "4289f672d9e53d36bf8920dec967621b25117ed5",
+    "after_git_blob": "112e0c8f8abca6dd9dcd2c70e068a8b24b63a17a",
+    "after_sha256": "5cbecb7bd0f49b1fdc777889af255ef10d52dbbdde8f3afb7165ef01fce2314d"
+  },
+  "guard": {
+    "before_exit": 1,
+    "after_exit": 0,
+    "rust_files_scanned": 6280,
+    "boundaries": 47,
+    "authority_granted": false,
+    "scanner_and_callers_unchanged": true
+  },
+  "native": {
+    "command": [
+      "just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-learning-artifacts",
+      "--retries",
+      "0"
+    ],
+    "passed": 130,
+    "failed": 0,
+    "original_ignored_worker": 1,
+    "nextest_seconds": 4.279,
+    "wall_seconds": 20.18678809600533,
+    "profile_overrides": null
+  },
+  "finalization": {
+    "just_fmt_exit": 0,
+    "just_fmt_check_exit": 0,
+    "source_sha_unchanged_by_formatting": true,
+    "no_tests_after_formatting": true
+  },
+  "archive": {
+    "file": "observations.tar.xz",
+    "bytes": 72592,
+    "sha256": "77a86b0dd3365bcefd83fa0671d79c3f9cf29d700a94f6589927e828a2d65046",
+    "members": [
+      {
+        "path": "CALLERS.toml",
+        "bytes": 27304,
+        "sha256": "94eebe210c5a919a7c09bd25ee001e59d5ca07dd49cbd65d802d3d80bdc5f5d8"
+      },
+      {
+        "path": "artifact-test-explicit-cfg-ci-fix.json",
+        "bytes": 2707,
+        "sha256": "7135e3d8ddce71c7428650ca081975e72aa8c7574afa9ba3673179f1a282f387"
+      },
+      {
+        "path": "artifact-test-explicit-cfg-ci-fix.log",
+        "bytes": 32377,
+        "sha256": "a936203dd0a9cd2d7df91fb7835ba1e8b7d6d47c0d623f81510b0b358cce8767"
+      },
+      {
+        "path": "artifact-test-explicit-cfg-ci-fix.source.json",
+        "bytes": 55899,
+        "sha256": "72bbc0448c3fc36caa6101754fcde2d88bc6f4bf29c8fbc2ed98c109265c2f12"
+      },
+      {
+        "path": "ci-job-141763238489.log",
+        "bytes": 53819,
+        "sha256": "043e41d820b4c889e91da20f562756b521f1946218ee7b2b1e9e23b87a9b71c7"
+      },
+      {
+        "path": "ci-job-141763239178.log",
+        "bytes": 325565,
+        "sha256": "3e5aa0ced0f6a66ea1d2cea419ed9dac56eeacef28db79d27ba93691954d5e4a"
+      },
+      {
+        "path": "fixture-after.rs",
+        "bytes": 8529,
+        "sha256": "5cbecb7bd0f49b1fdc777889af255ef10d52dbbdde8f3afb7165ef01fce2314d"
+      },
+      {
+        "path": "fixture-before.rs",
+        "bytes": 8516,
+        "sha256": "6c374f7deae6acbdaee9f02f1cdd11e924d9ab308c346f7230e2def7b5b2f310"
+      },
+      {
+        "path": "fmt-check.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "fmt.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "guard-after.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "guard-after.stdout",
+        "bytes": 16853,
+        "sha256": "6baf2a7e72f09f90cd1bbf72140dea28f593e238d4cd52f9317a234682ee5653"
+      },
+      {
+        "path": "guard-before.stderr",
+        "bytes": 179,
+        "sha256": "5648b84987919ca13cb7ee4d4bcbea3ad331628472dc9e58cd04ff0527c58fe4"
+      },
+      {
+        "path": "guard-before.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "scripts/hepta_typed_callers.py",
+        "bytes": 6893,
+        "sha256": "a0c5a77a7579e6cb72b8b22039f16c99796dcc95d79f439f1174ccffb87f82a3"
+      },
+      {
+        "path": "scripts/verify_hepta_callers.py",
+        "bytes": 26292,
+        "sha256": "e42fb09f4165067053852821a4b901e21c4a521468a01d11150feb605bf7e21b"
+      }
+    ]
+  }
+}

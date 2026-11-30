@@ -23,6 +23,7 @@ pub(super) struct Case {
     pub now: u64,
 }
 
+#[cfg(test)]
 impl Case {
     pub fn new(actor: &str) -> (Self, LearningArtifactOwnerHost) {
         let root = TestDir::new();
