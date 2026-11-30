@@ -1,0 +1,159 @@
+{
+  "actual": {
+    "gpu_allocations": 0,
+    "private_checkpoint_prepares": 0,
+    "production_adoption": false,
+    "quality_improvement_measured": false,
+    "scientific_phase_a_jobs": 0,
+    "scientific_phase_b_jobs": 0
+  },
+  "all_source_and_control_readback_complete": false,
+  "external_runtime_qualification": null,
+  "open_qualifications": [
+    "complete public source and evidence Git readback",
+    "actual whole-input runtime smoke",
+    "actual fixed GPU numerical profile smoke",
+    "external owner terminal/cleanup/cost/fetch admission for both Phase A runs",
+    "whole private inputs staged through qualified runtime",
+    "complete actual Phase A and Phase B executions",
+    "complete actual historical paired report",
+    "future fresh confirmation distinct from historical HELD"
+  ],
+  "permissions": {
+    "cancel_foreign_jobs": false,
+    "deploy": false,
+    "production_adoption": false,
+    "provider_authority_established_by_inner_json": false
+  },
+  "phase_limits": {
+    "required_outer_hard_wall_seconds": 3300,
+    "required_outer_job_seconds": 3600,
+    "soft_cpu_seconds": 3000,
+    "soft_wall_seconds": 3000
+  },
+  "public_controls": {
+    "driver": {
+      "count": 9,
+      "log": "evidence/driver/LOCAL_CONTROLS_FINAL.log",
+      "record": "evidence/driver/LOCAL_CONTROL_RESULT.json",
+      "status": "PASS"
+    },
+    "paired": {
+      "count": 3,
+      "log": "evidence/paired/CONTROL_ATTEMPT_1.log",
+      "record": "evidence/paired/CONTROL_ATTEMPT_1.json",
+      "status": "PASS"
+    }
+  },
+  "schema": "hepta-current-scalenet-owned-study-v1",
+  "science_profile": null,
+  "source_files": {
+    "entry.py": {
+      "bytes": 7668,
+      "sha256": "e15ea57748e3df61eda53a41e62a8b3995c7293c1d3d0fe4cc4bf7d74d186fb0"
+    },
+    "owned_io.py": {
+      "bytes": 20297,
+      "sha256": "2be6401fbbb3e23736ab503e3913863fbc7ada4e3f28945ad7d4db13efd62254"
+    },
+    "paired_report.py": {
+      "bytes": 16714,
+      "sha256": "90ccb74bb6ded8b7a42cd91879999505b6e9ff6b35512b15733894c668b77331"
+    },
+    "panels.py": {
+      "bytes": 1984,
+      "sha256": "183eb0c455c43bc66425556a21cdefb76b2409402ae828debc82b7121177f49d"
+    },
+    "science_profile.py": {
+      "bytes": 2466,
+      "sha256": "54581fc7b54b6ebb1135921ecf6b258ea68785cb6cec80b4e5c02200dade659b"
+    },
+    "selection.py": {
+      "bytes": 5323,
+      "sha256": "3baf554fc0d5b2fe1884852451bab3fab075b76018e9014444e7decdab135051"
+    },
+    "study.py": {
+      "bytes": 25682,
+      "sha256": "e8e68032d562a6921f0534cd71e2b7dafa710546ba91fb9b28d9b1dc71a14055"
+    },
+    "vendor/affine_readout.py": {
+      "bytes": 6646,
+      "sha256": "bf797f453225161d214fa445a79b6ed8a248cffe40266d02902ccc75e1334b3d"
+    },
+    "vendor/causal_probe.py": {
+      "bytes": 12568,
+      "sha256": "b7e288fe44b8ec05f550aa5cd459e36d5cff2d8be3cf653cbef381c6ad572c59"
+    },
+    "vendor/controlled_head_training.py": {
+      "bytes": 6676,
+      "sha256": "7c1d874d4b6e797e64d6436a6fc93416dee2d6bf4413024b7f6a2734e6a21554"
+    },
+    "vendor/feature_cache.py": {
+      "bytes": 11491,
+      "sha256": "3d1108d6041c0957e3bd5595557fc3dcfee460cf0261fcc40993da9de0393bcc"
+    },
+    "vendor/full_bp.py": {
+      "bytes": 13981,
+      "sha256": "e4d7db9ef3632244ecb4655c55d810f9f9239b76cc59d21ba135643952402a60"
+    },
+    "vendor/head_evaluation.py": {
+      "bytes": 17456,
+      "sha256": "e32b990a4989711340f811fa182211ca41a6d481fe2364a0983067fb2ce3ef5c"
+    },
+    "vendor/model_assets.py": {
+      "bytes": 13473,
+      "sha256": "248b1497300843e467fb2fd3b675849fdaccb7514a639d8ff6df840b50b03ede"
+    },
+    "vendor/model_source.py": {
+      "bytes": 9705,
+      "sha256": "f3389f55e2328050f5f2de66b5834944417c8dee058a2ec32b8a3e5ee27fb152"
+    },
+    "vendor/owned_metrics.py": {
+      "bytes": 11261,
+      "sha256": "40828c84b38eeca98977301dd970c805d7594c85232a90487ff75c8ad7e1e1ab"
+    }
+  },
+  "status": "DRAFT",
+  "study": {
+    "call_put_same_parent_factorial_completed": false,
+    "dev_rows_per_view": 1000,
+    "equal_compute_claim": false,
+    "fresh_independent_confirmation": false,
+    "full_steps": [
+      0,
+      32,
+      128
+    ],
+    "head_steps": [
+      0,
+      32,
+      128,
+      512
+    ],
+    "held_rows_by_view": [
+      1000,
+      5000,
+      5000
+    ],
+    "historical_held": true,
+    "parents": [
+      "full",
+      "noprice"
+    ],
+    "phase_order": "both original Phase A owner chains complete before either Phase B",
+    "primary_direct": "DIRECT/JOINT",
+    "primary_head_group": "centers_and_heads",
+    "records_per_parent": {
+      "DEV": 56,
+      "HELD": 23
+    },
+    "retrieval_model_is_renewal_ndu_model": false,
+    "selection": "max original DEV mean_r10 within each fixed training family and seed; earliest step on exact tie",
+    "train_rows_per_view": 2048,
+    "training_seeds": [
+      0,
+      1,
+      2
+    ]
+  }
+}

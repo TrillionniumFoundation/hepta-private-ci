@@ -1,0 +1,130 @@
+{
+  "aggregation": "Average all three baseline seed rows, subtract from JOINT per direction and image, then average the six directional differences per image. Preserve original six mean_r10 and its difference separately; do not assert bit identity between reduction orders.",
+  "api": "paired_report.evaluate(inputs, work, budget=lambda: None)",
+  "bootstrap": {
+    "generator": "PCG64",
+    "indices_per_replicate": 1000,
+    "percentiles": [
+      0.025,
+      0.975
+    ],
+    "quantile_method": "linear",
+    "replicates": 2000,
+    "scope": "Historical gallery conditional description. Fixed gallery, candidates and training seeds. No fresh pvalue, statistical significance or confidence coverage claim.",
+    "seed": 20261130,
+    "shared_indices_for_all_six_comparisons": true
+  },
+  "comparisons": [
+    "JOINT minus KEEP",
+    "JOINT minus arithmetic mean of centers_and_heads seeds 0,1,2",
+    "JOINT minus arithmetic mean of FULL seeds 0,1,2"
+  ],
+  "controls": {
+    "attempt": 1,
+    "count": 3,
+    "kind": "manufactured whole packs with original Store/Pack and selection/panels sources",
+    "log": {
+      "bytes": 599,
+      "sha256": "892410135dc1cd5dd628316f5224c61370a9f7ea58114174dba263fa0b967e13"
+    },
+    "old_controls_rerun": false,
+    "private_science_calls": 0,
+    "status": "PASS"
+  },
+  "costs": {
+    "both_phase_b_copies_must_be_byte_identical": true,
+    "entry_through_packaging_and_leaf_costs_separate": true,
+    "inclusive_stages_not_summed": true,
+    "leaf_cost_not_added_to_entry_cost": true,
+    "outer_owner_cleanup_fetch_release_status": "NOT_AUTHENTICATED_HERE; numeric cost null until original controller receipts exist.",
+    "phase_a_counted_once": true,
+    "phase_a_original_bytes_paths": [
+      "parents/full/RESULT.json",
+      "parents/full/PACKS.json",
+      "parents/full/PROVENANCE.json",
+      "parents/noprice/RESULT.json",
+      "parents/noprice/PACKS.json",
+      "parents/noprice/PROVENANCE.json"
+    ]
+  },
+  "counts": "Exact numeric positive/negative/zero paired differences; no rounding tolerance.",
+  "direction_order": [
+    "it",
+    "ti",
+    "ia",
+    "ai",
+    "at",
+    "ta"
+  ],
+  "exact_held_labels_per_parent": 23,
+  "failure_scope": "Read-only originals remain preserved. Caller-owned work contains attempted/completed prefixes; completed false until both inputs, all six comparisons and all 2000 replications finish and final budget returns. Caller supplies full process accounting and durable result/failure storage.",
+  "image_order": {
+    "caption_indices_inclusive": [
+      35000,
+      39999
+    ],
+    "caption_views": 2,
+    "image_indices_inclusive": [
+      7000,
+      7999
+    ]
+  },
+  "input_keys": {
+    "full": [
+      "observations_path",
+      "observations_pin",
+      "completion_path",
+      "completion_pin"
+    ],
+    "noprice": [
+      "observations_path",
+      "observations_pin",
+      "completion_path",
+      "completion_pin"
+    ]
+  },
+  "input_scope": "Two complete original Phase B OBSERVATIONS.zip files and their external PACKS.json receipts, all with whole byte count and SHA256 commitments.",
+  "original_rank_shape": [
+    1000,
+    4
+  ],
+  "permissions": {
+    "filesystem_writes": false,
+    "model_calls": false,
+    "network_calls": false,
+    "production_adoption": false,
+    "selection": false,
+    "source_profile_and_provider_authority_established": false
+  },
+  "rank_dtype": "<f8",
+  "recall10_column": 1,
+  "runtime": {
+    "numpy": "2.3.5",
+    "torch_required": false
+  },
+  "schema": "hepta-scalenet-paired-report-source-protocol-v1",
+  "source_files": {
+    "owned_io.py": {
+      "bytes": 20297,
+      "sha256": "2be6401fbbb3e23736ab503e3913863fbc7ada4e3f28945ad7d4db13efd62254"
+    },
+    "paired_report.py": {
+      "bytes": 16714,
+      "sha256": "90ccb74bb6ded8b7a42cd91879999505b6e9ff6b35512b15733894c668b77331"
+    },
+    "panels.py": {
+      "bytes": 1984,
+      "sha256": "183eb0c455c43bc66425556a21cdefb76b2409402ae828debc82b7121177f49d"
+    },
+    "selection.py": {
+      "bytes": 5323,
+      "sha256": "3baf554fc0d5b2fe1884852451bab3fab075b76018e9014444e7decdab135051"
+    },
+    "test_paired_report.py": {
+      "bytes": 9382,
+      "sha256": "bc6ef648aca060067761cf97605a477ced0ab5e891ad5a3197fc9bf360e1b976"
+    }
+  },
+  "status": "PURE_SOURCE_QUALIFIED_NOT_ACTUAL_DATA",
+  "time_scope": "body_cpu_seconds/body_wall_seconds are the function prefix before its final budget callback and exclude import; they are not complete owner costs."
+}
