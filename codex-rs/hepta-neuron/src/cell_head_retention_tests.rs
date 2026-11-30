@@ -101,8 +101,8 @@ fn retained_objective_solves_known_tradeoff_and_preserves_native_uncertainty() -
         [(2.0_f64 / 203.0 * Q as f64).round() as i64, 0, Q / 2].as_slice()
     );
     assert!(loaded.bias_q24()[0].abs() * 20 < plain.artifact().head().bias_q24()[0].abs());
-    let output = loaded
-        .evaluate(&sample(&loaded, "new-inference", /*x*/ Q, /*target*/ 0)?.features)?;
+    let output =
+        loaded.evaluate(&sample(&loaded, "new-inference", /*x*/ Q, /*target*/ 0)?.features)?;
     assert!(output.action_logits_q24[0] > Q);
     assert_eq!(
         (
@@ -136,7 +136,10 @@ fn unit_anchor_weight_matches_explicit_parent_targets_but_has_distinct_plan() ->
         retained.receipt().training_digest,
         ordinary.receipt().training_digest
     );
-    assert_ne!(retained.receipt().plan_digest, ordinary.receipt().plan_digest);
+    assert_ne!(
+        retained.receipt().plan_digest,
+        ordinary.receipt().plan_digest
+    );
     assert!(retained.receipt().solver_multiply_adds > ordinary.receipt().solver_multiply_adds);
     Ok(())
 }
@@ -157,11 +160,8 @@ fn anchors_are_training_data_and_cannot_reappear_as_holdout() -> TestResult {
         );
     }
     assert!(
-        fit.evaluate_holdout(
-            head,
-            &[sample(head, "unseen", /*x*/ Q / 2, /*target*/ Q)?]
-        )
-        .is_ok()
+        fit.evaluate_holdout(head, &[sample(head, "unseen", /*x*/ Q / 2, /*target*/ Q)?])
+            .is_ok()
     );
     Ok(())
 }
@@ -175,12 +175,17 @@ fn anchor_weight_provenance_and_actual_compute_are_bound() -> TestResult {
     old[0].source_digest = Digest32::of_bytes(b"different-source-assertion");
     let second = fit_cell_head_ridge_retained(&parent, &plan(), &rows, &old)?;
     assert_eq!(first.artifact(), second.artifact());
-    assert_ne!(first.receipt().training_digest, second.receipt().training_digest);
+    assert_ne!(
+        first.receipt().training_digest,
+        second.receipt().training_digest
+    );
     let mut changed = plan();
     changed.anchor_weight = 10.0;
     assert_ne!(
         first.receipt().plan_digest,
-        fit_cell_head_ridge_retained(&parent, &changed, &rows, &old)?.receipt().plan_digest
+        fit_cell_head_ridge_retained(&parent, &changed, &rows, &old)?
+            .receipt()
+            .plan_digest
     );
     changed = plan();
     changed.ridge.maximum_solver_multiply_adds = first.receipt().solver_multiply_adds;
@@ -216,7 +221,7 @@ fn invalid_or_relabelled_anchors_fail_without_mutating_parent() -> TestResult {
             Err(CellHeadRidgeError::Samples)
         );
     }
-    let mut duplicate = old.clone();
+    let mut duplicate = old;
     duplicate[0].row_id = rows[0].row_id;
     assert_eq!(
         fit_cell_head_ridge_retained(&parent, &plan(), &rows, &duplicate).map(|_| ()),
