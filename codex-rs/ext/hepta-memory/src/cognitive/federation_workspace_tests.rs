@@ -41,6 +41,24 @@ const THREAD_ID: &str = "00000000-0000-4000-8000-000000000721";
 const OWNER_ID: &str = "00000000-0000-4000-8000-000000000722";
 const CONSUMER_ID: &str = "00000000-0000-4000-8000-000000000723";
 
+type TestResult<T> = Result<T, String>;
+
+trait TestContext<T> {
+    fn checked(self, context: &str) -> TestResult<T>;
+}
+
+impl<T, E: std::fmt::Debug> TestContext<T> for Result<T, E> {
+    fn checked(self, context: &str) -> TestResult<T> {
+        self.map_err(|error| format!("{context}: {error:?}"))
+    }
+}
+
+impl<T> TestContext<T> for Option<T> {
+    fn checked(self, context: &str) -> TestResult<T> {
+        self.ok_or_else(|| context.to_string())
+    }
+}
+
 struct Fixture {
     temp: tempfile::TempDir,
     workspace: PathBuf,
@@ -51,23 +69,23 @@ struct Fixture {
 }
 
 impl Fixture {
-    async fn new() -> Self {
-        let temp = tempfile::tempdir().expect("tempdir");
-        let root = temp.path().canonicalize().expect("canonical root");
+    async fn new() -> TestResult<Self> {
+        let temp = tempfile::tempdir().checked("tempdir")?;
+        let root = temp.path().canonicalize().checked("canonical root")?;
         let fleet_root = root.join("fleet");
-        std::fs::create_dir_all(&fleet_root).expect("fleet root");
-        let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet").layout();
-        let owner_id = AgentId::parse(OWNER_ID).expect("owner id");
-        let consumer_id = AgentId::parse(CONSUMER_ID).expect("consumer id");
+        std::fs::create_dir_all(&fleet_root).checked("fleet root")?;
+        let fleet = HeptaFleetRoot::parse(fleet_root).checked("fleet")?.layout();
+        let owner_id = AgentId::parse(OWNER_ID).checked("owner id")?;
+        let consumer_id = AgentId::parse(CONSUMER_ID).checked("consumer id")?;
         let owner_layout = fleet.agent(&owner_id);
         let owner = CognitiveStore::open(&owner_layout)
             .await
-            .expect("owner store");
+            .checked("owner store")?;
         let consumer = CognitiveStore::open(&fleet.agent(&consumer_id))
             .await
-            .expect("consumer store");
+            .checked("consumer store")?;
         let owner_access = CognitiveAccess::agent_private(owner_id);
-        let now = now_unix_seconds().expect("time");
+        let now = now_unix_seconds().checked("time")?;
         let citation = owner
             .append_source(
                 &owner_access,
@@ -80,7 +98,7 @@ impl Fixture {
                 },
             )
             .await
-            .expect("source");
+            .checked("source")?;
         owner
             .remember_memory(
                 &owner_access,
@@ -99,24 +117,24 @@ impl Fixture {
                 },
             )
             .await
-            .expect("memory");
+            .checked("memory")?;
         let workspace = root.join("consumer-workspace");
-        std::fs::create_dir_all(&workspace).expect("workspace");
-        let workspace = workspace.canonicalize().expect("canonical workspace");
+        std::fs::create_dir_all(&workspace).checked("workspace")?;
+        let workspace = workspace.canonicalize().checked("canonical workspace")?;
         let runtime = CognitiveRuntime::from_open_result(Ok(consumer))
             .with_federation_sources(consumer_id.clone(), vec![owner_layout]);
-        Self {
+        Ok(Self {
             temp,
             workspace,
             owner,
             owner_access,
             consumer_id,
             runtime,
-        }
+        })
     }
 
-    async fn grant(&self, workspace: &Path) {
-        let now = now_unix_seconds().expect("time");
+    async fn grant(&self, workspace: &Path) -> TestResult<()> {
+        let now = now_unix_seconds().checked("time")?;
         self.owner
             .grant_federated_recall(
                 &self.owner_access,
@@ -131,10 +149,11 @@ impl Fixture {
                 },
             )
             .await
-            .expect("grant");
+            .checked("grant")?;
+        Ok(())
     }
 
-    async fn prepare(&self) -> Prepared {
+    async fn prepare(&self) -> TestResult<Prepared> {
         let extension = FederatedCognitiveExtension::from_runtime(self.runtime.clone());
         let session = ExtensionData::new("workspace-identity-session");
         let thread = ExtensionData::new(THREAD_ID);
@@ -151,7 +170,8 @@ impl Fixture {
                 }],
                 environments: vec![TurnInputEnvironment {
                     environment_id: "primary".to_string(),
-                    cwd: PathUri::from_host_native_path(&self.workspace).expect("workspace uri"),
+                    cwd: PathUri::from_host_native_path(&self.workspace)
+                        .checked("workspace uri")?,
                     is_primary: true,
                 }],
             },
@@ -163,12 +183,12 @@ impl Fixture {
         )
         .await;
         assert!(fragments.is_empty());
-        Prepared {
+        Ok(Prepared {
             extension,
             session,
             thread,
             turn,
-        }
+        })
     }
 }
 
@@ -184,8 +204,8 @@ impl Prepared {
         EphemeralModelInputContributor::is_active(&self.extension, &self.thread, &self.turn)
     }
 
-    async fn proposal(&self, cwd: &Path) -> Option<EphemeralModelInputProposal> {
-        let base = ModelProviderSha256Digest::parse("3".repeat(64)).expect("base digest");
+    async fn proposal(&self, cwd: &Path) -> TestResult<Option<EphemeralModelInputProposal>> {
+        let base = ModelProviderSha256Digest::parse("3".repeat(64)).checked("base digest")?;
         EphemeralModelInputContributor::contribute(
             &self.extension,
             EphemeralModelInputContext {
@@ -209,107 +229,123 @@ impl Prepared {
             },
         )
         .await
-        .expect("contributor")
+        .checked("contributor")
     }
 }
 
-fn junction(link: &Path, target: &Path) {
+fn junction(link: &Path, target: &Path) -> TestResult<()> {
     let link = PathUri::from_host_native_path(link)
-        .expect("junction link uri")
+        .checked("junction link uri")?
         .to_path_buf();
     let target = PathUri::from_host_native_path(target)
-        .expect("junction target uri")
+        .checked("junction target uri")?
         .to_path_buf();
     let output = std::process::Command::new("cmd.exe")
         .args(["/C", "mklink", "/J"])
         .arg(link)
         .arg(target)
         .output()
-        .expect("create junction command");
+        .checked("create junction command")?;
     assert!(output.status.success(), "{output:?}");
+    Ok(())
 }
 
 #[test]
-fn canonical_workspace_restores_transport_without_equating_v1_digests() {
-    let temp = tempfile::tempdir().expect("tempdir");
-    let canonical = temp.path().canonicalize().expect("canonical workspace");
+fn canonical_workspace_restores_transport_without_equating_v1_digests() -> TestResult<()> {
+    let temp = tempfile::tempdir().checked("tempdir")?;
+    let canonical = temp.path().canonicalize().checked("canonical workspace")?;
     let logical = PathUri::from_host_native_path(&canonical)
-        .expect("workspace uri")
+        .checked("workspace uri")?
         .to_path_buf();
     assert_ne!(canonical, logical);
     assert_ne!(workspace_digest(&canonical), workspace_digest(&logical));
     assert_eq!(
-        from_transport(&canonical).expect("canonical identity"),
+        from_transport(&canonical).checked("canonical identity")?,
         canonical
     );
     assert_eq!(
-        from_transport(&logical).expect("transport identity"),
+        from_transport(&logical).checked("transport identity")?,
         canonical
     );
+    Ok(())
 }
 
 #[test]
-fn canonical_workspace_rejects_symlink_alias_and_preserves_missing_error() {
-    let temp = tempfile::tempdir().expect("tempdir");
-    let root = temp.path().canonicalize().expect("canonical root");
+fn canonical_workspace_rejects_symlink_alias_and_preserves_missing_error() -> TestResult<()> {
+    let temp = tempfile::tempdir().checked("tempdir")?;
+    let root = temp.path().canonicalize().checked("canonical root")?;
     let target = root.join("target");
-    std::fs::create_dir(&target).expect("target");
+    std::fs::create_dir(&target).checked("target")?;
     let alias = root.join("alias");
-    junction(&alias, &target);
+    junction(&alias, &target)?;
     assert_eq!(
-        from_transport(&alias).expect_err("alias rejected").kind(),
+        from_transport(&alias)
+            .err()
+            .checked("alias rejected: unexpectedly succeeded")?
+            .kind(),
         std::io::ErrorKind::InvalidInput
     );
-    std::fs::remove_dir(&alias).expect("remove junction");
+    std::fs::remove_dir(&alias).checked("remove junction")?;
     let missing = root.join("missing");
-    let native = missing.canonicalize().expect_err("missing path");
-    let actual = from_transport(&missing).expect_err("missing path rejected");
+    let native = missing
+        .canonicalize()
+        .err()
+        .checked("missing path: unexpectedly succeeded")?;
+    let actual = from_transport(&missing)
+        .err()
+        .checked("missing path rejected: unexpectedly succeeded")?;
     assert_eq!(actual.kind(), native.kind());
     assert_eq!(actual.raw_os_error(), native.raw_os_error());
     let file = root.join("file");
-    std::fs::write(&file, b"file").expect("file");
+    std::fs::write(&file, b"file").checked("file")?;
     assert_eq!(
-        from_transport(&file).expect_err("file rejected").kind(),
+        from_transport(&file)
+            .err()
+            .checked("file rejected: unexpectedly succeeded")?
+            .kind(),
         std::io::ErrorKind::InvalidInput
     );
+    Ok(())
 }
 
 #[tokio::test]
-async fn normalized_byte_grant_does_not_authorize_canonical_workspace() {
-    let fixture = Fixture::new().await;
+async fn normalized_byte_grant_does_not_authorize_canonical_workspace() -> TestResult<()> {
+    let fixture = Fixture::new().await?;
     let logical = PathUri::from_host_native_path(&fixture.workspace)
-        .expect("workspace uri")
+        .checked("workspace uri")?
         .to_path_buf();
     assert_ne!(
         workspace_digest(&logical),
         workspace_digest(&fixture.workspace)
     );
-    fixture.grant(&logical).await;
-    let rejected = fixture.prepare().await;
+    fixture.grant(&logical).await?;
+    let rejected = fixture.prepare().await?;
     assert!(!rejected.is_active());
-    assert!(rejected.proposal(&fixture.workspace).await.is_none());
-    fixture.grant(&fixture.workspace).await;
-    let accepted = fixture.prepare().await;
+    assert!(rejected.proposal(&fixture.workspace).await?.is_none());
+    fixture.grant(&fixture.workspace).await?;
+    let accepted = fixture.prepare().await?;
     assert!(accepted.is_active());
-    assert!(accepted.proposal(&fixture.workspace).await.is_some());
+    assert!(accepted.proposal(&fixture.workspace).await?.is_some());
+    Ok(())
 }
 
 #[tokio::test]
-async fn physical_send_rejects_other_moved_and_retargeted_workspace() {
-    let fixture = Fixture::new().await;
-    fixture.grant(&fixture.workspace).await;
-    let prepared = fixture.prepare().await;
+async fn physical_send_rejects_other_moved_and_retargeted_workspace() -> TestResult<()> {
+    let fixture = Fixture::new().await?;
+    fixture.grant(&fixture.workspace).await?;
+    let prepared = fixture.prepare().await?;
     assert!(prepared.is_active());
-    assert!(prepared.proposal(&fixture.workspace).await.is_some());
+    assert!(prepared.proposal(&fixture.workspace).await?.is_some());
     let other = fixture.temp.path().join("other-workspace");
-    std::fs::create_dir(&other).expect("other workspace");
-    let other = other.canonicalize().expect("canonical other workspace");
-    assert!(prepared.proposal(&other).await.is_none());
+    std::fs::create_dir(&other).checked("other workspace")?;
+    let other = other.canonicalize().checked("canonical other workspace")?;
+    assert!(prepared.proposal(&other).await?.is_none());
     let moved = fixture.temp.path().join("moved-workspace");
-    std::fs::rename(&fixture.workspace, &moved).expect("move workspace");
-    assert!(prepared.proposal(&fixture.workspace).await.is_none());
-    assert!(prepared.proposal(&moved).await.is_none());
-    junction(&fixture.workspace, &other);
-    assert!(prepared.proposal(&fixture.workspace).await.is_none());
-    std::fs::remove_dir(&fixture.workspace).expect("remove junction");
+    std::fs::rename(&fixture.workspace, &moved).checked("move workspace")?;
+    assert!(prepared.proposal(&fixture.workspace).await?.is_none());
+    assert!(prepared.proposal(&moved).await?.is_none());
+    junction(&fixture.workspace, &other)?;
+    assert!(prepared.proposal(&fixture.workspace).await?.is_none());
+    std::fs::remove_dir(&fixture.workspace).checked("remove junction")?;
+    Ok(())
 }
