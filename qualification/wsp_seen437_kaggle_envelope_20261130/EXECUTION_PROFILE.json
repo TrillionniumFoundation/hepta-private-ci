@@ -139,8 +139,10 @@
     "whole_raw_objects_required": true,
     "source_version_private_owner_and_fullHTTP_SHA_required": true,
     "no_retry_after_unknown": true,
-    "provider_timeout_seconds": 180,
-    "formal_complete_and_console_ACK_required": true
+    "formal_complete_and_console_ACK_required": true,
+    "provider_observation_budget_seconds": 180,
+    "server_side_runtime_limit_configured": false,
+    "observation_scope": "No 180-second server-side limit is submitted. Source child and owner supervision use the declared135/150/165 cutoffs; provider terminal and any cleanup are observed separately."
   },
   "numeric": {
     "python": "CPython3.13.x",
@@ -276,6 +278,7 @@
     "original_private_input_assembly_still_required": true,
     "actual_provider_submission_still_required": true,
     "parent_authorized_after_profile_and_actual_code_size_readback": true,
-    "old_request_not_replayed": true
+    "old_request_not_replayed": true,
+    "metadata_clarification": "Rename the previously ambiguous provider_timeout_seconds field; source and all3 control results unchanged, no actual private assembly or provider attempt has occurred."
   }
 }
