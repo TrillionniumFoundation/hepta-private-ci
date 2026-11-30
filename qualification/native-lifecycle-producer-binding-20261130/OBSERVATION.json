@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.native-lifecycle-producer-binding.local-observation.v1",
+  "created_at_utc": "2026-11-30T05:06:50.102807+00:00",
+  "parent": "75236508fa34c07c973eb9c9cc82bb0f450d4977",
+  "parent_tree": "941b05333f1d6f1a287c49e59ca0caadb3f98b02",
+  "main_fix": "141acda92e300fc0daac12e00334a17b057e02ae",
+  "preimage_git_blob": "afa6ee9f052def7d17e291bf0fcd4e483bf4e08f",
+  "production_and_tests_byte_identical_to_main_fix": true,
+  "preimage_conflicts": [],
+  "baseline": {
+    "tests_run": 3,
+    "passed": 1,
+    "failed": 2,
+    "filtered": 117,
+    "retries": 0,
+    "exit_code": 100
+  },
+  "fixed": {
+    "tests_run": 119,
+    "passed": 119,
+    "failed": 0,
+    "existing_ignored_worker": 1,
+    "retries": 0,
+    "exit_code": 0,
+    "worker": "owner_host::tests::owner_host_process_fault_worker",
+    "passing_worker_driver": "owner_host::tests::owner_host_process_kill_reopen_matrix"
+  },
+  "strict_clippy_exit_code": 0,
+  "final_fix_exit_code": 0,
+  "final_fmt_exit_code": 0,
+  "final_scoped_fmt_check_exit_code": 0,
+  "no_tests_after_fix_or_fmt": true,
+  "separate_target_directories": true,
+  "separate_test_binary_sha256": true,
+  "selected_locked_packages": 41,
+  "selected_dependency_version_source_checksum_drift": false,
+  "authority_granted": false,
+  "scope": "Artifact producer origin consistency; no new selection or payment authority. Local Linux component run, not native branch CI or downstream integration qualification.",
+  "toolchain": {
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2",
+    "just": "just 1.59.0",
+    "nextest": "cargo-nextest 0.9.152 (26ebeda79 2026-11-13)\nrelease: 0.9.152\ncommit-hash: 26ebeda79b9ae1d008cf64ddb01984bcaa6e1239\ncommit-date: 2026-11-13\nhost: x86_64-unknown-linux-gnu"
+  }
+}
