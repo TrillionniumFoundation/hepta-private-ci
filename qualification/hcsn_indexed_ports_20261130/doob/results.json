@@ -1,0 +1,94 @@
+{
+  "parameters": {
+    "x": 0.35,
+    "reset": 0.24,
+    "dead": 0.08,
+    "a": 0.45,
+    "eta": 3.0,
+    "time": 1.0
+  },
+  "financial": {
+    "rate": 0.08,
+    "vol": 0.3,
+    "payout": 0.07,
+    "coupon": 0.16,
+    "boundary": 1,
+    "put_strike": 2
+  },
+  "unstable_margin": 0.6931471805599453,
+  "probability_ever_fires": 0.831427603231646,
+  "cdf_limits_eta_0_infty": [
+    0.3932504564519177,
+    0.5925798139229836
+  ],
+  "tails": [
+    {
+      "n": 1,
+      "p": 0.4926872144134411,
+      "d_eta": 0.016610692918159555,
+      "d_eta_difference": 4.365594691302377e-12
+    },
+    {
+      "n": 2,
+      "p": 0.2162328198803305,
+      "d_eta": 0.012034256015260031,
+      "d_eta_difference": 2.8296861381837957e-12
+    },
+    {
+      "n": 3,
+      "p": 0.06264995780137718,
+      "d_eta": 0.004861250877132741,
+      "d_eta_difference": 8.888428187914243e-13
+    },
+    {
+      "n": 4,
+      "p": 0.010242761109975495,
+      "d_eta": 0.0010194980896170733,
+      "d_eta_difference": 1.6035588655538557e-13
+    },
+    {
+      "n": 5,
+      "p": 0.0007564685774494199,
+      "d_eta": 9.189066111407026e-05,
+      "d_eta_difference": 1.1642799896925682e-14
+    }
+  ],
+  "independent_single_cdf": {
+    "mixture": 0.49268721441344104,
+    "integrated_flux": 0.49268721441346996,
+    "complement_of_survivors": 0.4926872144134411
+  },
+  "exact_edit": 2.9999999999999982,
+  "frequency_edit": {
+    "200": {
+      "independent_datasets": 20000,
+      "estimated_at_zero": 0.00205,
+      "unbounded": 0.0021,
+      "finite_fit_median": 2.842461763807468,
+      "finite_95_percent_interval": [
+        0.5709832860475668,
+        15.424946548972734
+      ]
+    },
+    "2000": {
+      "independent_datasets": 20000,
+      "estimated_at_zero": 0.0,
+      "unbounded": 0.0,
+      "finite_fit_median": 2.988750366916392,
+      "finite_95_percent_interval": [
+        1.9070394485182027,
+        4.680033439987847
+      ]
+    },
+    "20000": {
+      "independent_datasets": 20000,
+      "estimated_at_zero": 0.0,
+      "unbounded": 0.0,
+      "finite_fit_median": 3.000769818772834,
+      "finite_95_percent_interval": [
+        2.6121176577846934,
+        3.4471054660505707
+      ]
+    }
+  }
+}
