@@ -11,6 +11,7 @@ import sys
 
 REQUEST='hcsn-037661-kaggle-long-wall-3seed-v1'
 DATASET='rohitgr/wikitext'
+GPU_IMAGE='gcr.io/kaggle-gpu-images/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01'
 GATE='# hepta-wikitext-input-v1 '
 PARTS={'train':'57f3eb280cfe78d8cebe3aa76d7416607845416e22464dd9709ccb487f8d7b92',
        'valid':'fbf387067edf87fc0f11e8cc1708be8ff6c944f6eeb98c1e34140c8a95629a00',
@@ -60,7 +61,8 @@ def verify_body(source,expected):
 def native_intent(record):
     return {'source_sha256':record['execution_source']['sha256'],'timeout_seconds':record['intent']['timeout'],
             'accelerator':'NvidiaTeslaT4','internet':False,'kernel_type':'script','language':'python','is_private':True,
-            'dataset_sources':[DATASET],'kernel_sources':[],'model_sources':[],'competition_sources':[]}
+            'dataset_sources':[DATASET],'kernel_sources':[],'model_sources':[],'competition_sources':[],
+            'docker_image':GPU_IMAGE,'docker_image_pinning_type':'original'}
 
 def make_router(stock,router_error,expected,account):
     class WikiRouter(stock):

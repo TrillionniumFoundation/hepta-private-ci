@@ -24,7 +24,8 @@ class Provider:
             key=opt('--request-id');self.sent.append((key,list(args)))
             intent={'source_sha256':route.sha(Path(opt('--source')).read_bytes()),'timeout_seconds':int(opt('--timeout')),'accelerator':opt('--accelerator'),
                     'internet':False,'kernel_type':'script','language':'python','is_private':True,'dataset_sources':([opt('--dataset-source')] if '--dataset-source' in args else []),
-                    'kernel_sources':[],'model_sources':[],'competition_sources':[]}
+                    'kernel_sources':[],'model_sources':[],'competition_sources':[],
+                    'docker_image':route.GPU_IMAGE,'docker_image_pinning_type':'original'}
             if self.wrong:intent['dataset_sources']=[]
             self.replies[key]={'request_id':key,'intent':intent,'input_digest':route.sha(route.canon(intent)),'submission_state':'ACCEPTED','remote_submission_state':'SENT',
                 'identity_verified':True,'remote_effect_unknown':False,'notebook_ref':account+'/offline-model','notebook_version':1,'kernel_id':44,'kernel_session_id':55}
@@ -49,7 +50,9 @@ def main(release):
     anchor=json.loads((release/'runtime-files.json').read_bytes());assert route.sha((release/'runtime-files.json').read_bytes())=='e78c3ebd33ca2068d90da4edf70f2fc6b40154c4e8dfd74eb09f93204c8fe88c'
     for name in ('hepta_compute_base.py','hepta_compute_adoption.py','adoption_controller.py','adoption_security.py'):
         assert route.sha((release/name).read_bytes())==anchor['files'][name]
-    assert route.sha((release/'native/kaggle_jobs.py').read_bytes())==NATIVE_HASH
+    native_file=release/'native/kaggle_jobs.py'
+    if not native_file.is_file():native_file=Path('/home/qian-qi/.local/share/hepta-kaggle/releases/batch-0.1.14-reservation-retirement-6462/kaggle_jobs.py')
+    assert route.sha(native_file.read_bytes())==NATIVE_HASH
     out={};user=b'print("A finite training fixture")\n';payload=route.wrap(user);h=route.sha(payload);e=official.base.RouterError
     meta=route.verify_body(payload,h);out['canonical_binding']=meta
     out['changed_source']=want_error(lambda:route.verify_body(payload+b'\n',h),'WORKLOAD_SOURCE_HASH_MISMATCH')
