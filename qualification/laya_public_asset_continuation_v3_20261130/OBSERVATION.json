@@ -1,0 +1,53 @@
+{
+  "schema": "hepta-public-laya-asset-transfer-v3-observation-v1",
+  "original_result": {
+    "bytes": 127570,
+    "sha256": "a84e137192b120354b88e7c3b3ee3914910d59c313763489b7fc4fa772c6b4e7"
+  },
+  "formal_exit_code": 1,
+  "cost": {
+    "cpu_prefix_seconds": 10.429203888,
+    "wall_prefix_seconds": 1973.294254679,
+    "unmeasured_tail": "Final result fsync, console and interpreter exit; transfer is not scientific computation"
+  },
+  "whole_tokenizer": {
+    "bytes": 34363188,
+    "sha256": "609d8f4c067cd3950f88594c5a802616cea245823836ef5848ee4fc40aab5b6f"
+  },
+  "model_retained_segments": 267,
+  "model_retained_bytes": 586748734,
+  "only_missing_interval": {
+    "start_inclusive": 586748734,
+    "end_exclusive": 643835514,
+    "bytes": 57086780
+  },
+  "completed_ranges": 270,
+  "failed_ranges": 2,
+  "not_attempted_ranges": 26,
+  "observed_first_failure": {
+    "name": "model_271.bin",
+    "type": "URLError",
+    "bytes": 0,
+    "http_status": null,
+    "reason": "NOT_RECORDED_BY_V3_SOURCE; DNS/TLS/connection cause cannot be determined from these receipts."
+  },
+  "observed_peer_failure": {
+    "name": "model_270.bin",
+    "type": "RuntimeError",
+    "bytes": 589824,
+    "prefix_sha256": "8e7ab91f52251daf173661d991326d86f5c92c6c42b21fb64f2aea3607dbe585",
+    "inference": "Ledger records 271 failure before 270 failure. The reviewed source's explicit RuntimeError is PEER_RANGE_FAILED. The exact message was not retained, so this remains an inference."
+  },
+  "original_progress": {
+    "bytes": 276640,
+    "sha256": "eb45aff88a875813db7999b170879f2beed73bec7481a3050fccbc36aaf592b1"
+  },
+  "original_progress_tail": {
+    "offset": 260256,
+    "bytes": 16384,
+    "sha256": "e3540cfa1a03033b4a183b5cbc750720c54a4136b5973d77833a0da7b6836163"
+  },
+  "new_scientific_calls": 0,
+  "new_model_calls": 0,
+  "provider_mutations": 0
+}
