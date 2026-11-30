@@ -45,14 +45,14 @@ def program(model,code):
 
 
 @torch.no_grad()
-def run(raw,table,arm,seed,checkpoint):
+def run(raw,table,arm,seed,checkpoint,prepared=None,batch_count=None,return_fit=False):
     started=time.perf_counter()
-    (data,val,test),src=split(raw)
+    (data,val,test),src=prepared if prepared is not None else split(raw)
     V=len(src["vocab"])
     torch.manual_seed(seed);model=Model("hepta",table,V);model.requires_grad_(False);model.eval()
     original={k:v.clone() for k,v in model.blocks[1].sender.drive.state_dict().items()}
     feed=stream_ids(len(data),32,seed)
-    n=len(data)//32;part=(n//3,(n-n//3)//2,n-n//3-(n-n//3)//2)
+    n=len(data)//32 if batch_count is None else batch_count;part=(n//3,(n-n//3)//2,n-n//3-(n-n//3)//2)
     count=torch.zeros(V,V,dtype=torch.float64)
     begin=time.perf_counter()
     for _ in range(part[0]):
@@ -91,6 +91,8 @@ def run(raw,table,arm,seed,checkpoint):
         nclass+=y.bincount(minlength=V);sums.index_add_(0,y,z);S2.addmm_(z.T,z)
     lda_head(model.head,nclass,sums,S2)
     last_elapsed=time.perf_counter()-last;fit_seconds=time.perf_counter()-begin
+    if return_fit:
+        return model,fit_seconds
     if checkpoint:
         torch.save({"arm":"hepta","weights":model.state_dict(),"vocab":src["vocab"],"training":"layer_write",
                     "seed":seed,"tokens":n*32*T},checkpoint)
