@@ -1,0 +1,192 @@
+{
+  "body_cpu_seconds": 0.13403779999999998,
+  "body_wall_seconds": 0.059182460005104076,
+  "cell_model_material_bytes_unchanged": true,
+  "development_predictions": {
+    "predict_append": [
+      {
+        "answer": "1",
+        "input": "train",
+        "success": true
+      },
+      {
+        "answer": "0",
+        "input": "keep",
+        "success": false
+      },
+      {
+        "answer": "1",
+        "input": "later",
+        "success": true
+      }
+    ],
+    "predict_merge": [
+      {
+        "answer": "1",
+        "input": "train",
+        "success": true
+      },
+      {
+        "answer": "0",
+        "input": "keep",
+        "success": false
+      },
+      {
+        "answer": "1",
+        "input": "later",
+        "success": true
+      }
+    ]
+  },
+  "holdout_samples": 0,
+  "independent_oracle": "SVD augmented least squares from actual retained search outcomes",
+  "merge_model_loads": 0,
+  "merge_prior_generations": 0,
+  "model_loads": 10,
+  "model_parameter_elements": {
+    "reader": 1224,
+    "source": 1224
+  },
+  "neural_generations": 24,
+  "numerical_results": {
+    "append": {
+      "gram_max_absolute_error": 0.0,
+      "rhs_max_absolute_error": 0.0,
+      "router_parameters": 18,
+      "rows": 3,
+      "weight_max_absolute_error": 1.6653345369377348e-16,
+      "yty_max_absolute_error": 0.0
+    },
+    "merge": {
+      "gram_max_absolute_error": 0.0,
+      "rhs_max_absolute_error": 0.0,
+      "router_parameters": 18,
+      "rows": 2,
+      "weight_max_absolute_error": 2.7755575615628914e-16,
+      "yty_max_absolute_error": 0.0
+    }
+  },
+  "scientific_qualification": false,
+  "scope": "known synthetic inputs; exact same model files, fixed lexical features and graph inventory; no generalized learning or BP time advantage",
+  "status": "ENGINEERING_PASS",
+  "base_commit": "7c85a33292d97e74d63d0490f4a32bc4641e1263",
+  "implementation_parent_commit": "a714af6971c757cb56e0dfbcb0922e9019655b2b",
+  "wrapper": {
+    "child_cpu_seconds": 88.307828,
+    "scientific_qualification": false,
+    "stages": [
+      {
+        "exit_code": 0,
+        "stage": "shard_a",
+        "subprocess_wall_seconds_observed_on_join": 13.174265074005234
+      },
+      {
+        "exit_code": 0,
+        "stage": "shard_b",
+        "subprocess_wall_seconds_observed_on_join": 13.448924911994254
+      },
+      {
+        "exit_code": 0,
+        "stage": "merge",
+        "subprocess_wall_seconds_observed_on_join": 15.105650543002412
+      },
+      {
+        "exit_code": 0,
+        "stage": "append",
+        "subprocess_wall_seconds_observed_on_join": 17.546841028000927
+      },
+      {
+        "exit_code": 0,
+        "stage": "predict_merge",
+        "subprocess_wall_seconds_observed_on_join": 17.546327616997587
+      },
+      {
+        "exit_code": 0,
+        "stage": "predict_append",
+        "subprocess_wall_seconds_observed_on_join": 13.788336796002113
+      }
+    ],
+    "timing_scope": "cold child process startups, imports, runtime verification, real model loads/generations, fitting, merge and prediction; excludes preparation, diagnostic run and later independent oracle",
+    "total_wall_seconds": 59.89378437599953
+  },
+  "bundle_merge": {
+    "body_cpu_seconds": 14.803118425,
+    "body_wall_seconds": 14.842578325995419,
+    "bundle_digest": "db286b8d4e2e3221619f0059eac4bb74ecf1bd193105d66a8cbe8f34a152ce66",
+    "cost_scope": "local pinned-file reads, artifact verification, router merge and bundle/state writes; caller measures transport, final report and return",
+    "cumulative_rows": 2,
+    "cumulative_search_cost": {
+      "search_input_tokens": 16,
+      "search_model_calls": 8,
+      "search_output_tokens": 8,
+      "search_verifier_calls": 4
+    },
+    "full_system_cost_known": false,
+    "marginal_search_cost": {
+      "search_input_tokens": 0,
+      "search_model_calls": 0,
+      "search_output_tokens": 0,
+      "search_verifier_calls": 0
+    },
+    "plan_digest": "bb593f1242ffc506a02ac3b166f218876065f1d3903543e9261f5c7c55e9b697",
+    "prior_rows_regenerated": 0,
+    "schema": "hepta.circuit-bundle-merge-result.v1",
+    "scientific_qualification": false,
+    "scope": "same fixed Cell models and runtime; no model loading, forward calls, source authorization, privacy, Byzantine, adoption or reward claim",
+    "serialized_input_bytes": 8370844,
+    "source_authority_reverified": false,
+    "source_state_count": 2,
+    "state_digest": "a9edfcac1e19d89bb2aa6a37184e69fb0b6c2330cc3cde00cda2728ee005e023",
+    "status": "COMPLETE"
+  },
+  "router_merge": {
+    "body_cpu_seconds": 0.002383167000001407,
+    "body_wall_seconds": 0.0023854450046201237,
+    "cost_scope": "input validation, merge, solve, cold-restore gate and state/router writes; caller measures transport and final report publication",
+    "cumulative_rows": 2,
+    "cumulative_search_cost": {
+      "search_input_tokens": 16,
+      "search_model_calls": 8,
+      "search_output_tokens": 8,
+      "search_verifier_calls": 4
+    },
+    "full_system_cost_complete": false,
+    "full_system_cost_known": false,
+    "marginal_search_cost": {
+      "search_input_tokens": 0,
+      "search_model_calls": 0,
+      "search_output_tokens": 0,
+      "search_verifier_calls": 0
+    },
+    "parent_state_digests": [
+      "386353f8af0b8993b6a40e4531277ecaec9508f9bed00710e01057a021a47c1e",
+      "74d87d1262888b94a34ab52dc6a651b273863b3b0f1ab53c6d4baaa30e4f2758"
+    ],
+    "plan_digest": "0a829781251d207be764a51e108944a125e359ff9953c4617c2b71ef8877d374",
+    "prior_rows_regenerated": 0,
+    "router_digest": "551817d4a52f05eb3d0c400f2e345f5143470c85565d0aae8bc11b771eba43b7",
+    "schema": "hepta.router-merge-result.v1",
+    "scientific_qualification": false,
+    "scope": "same fixed graph and Cells; disjoint pinned router statistics only; no privacy, Byzantine robustness, Cell-weight learning, adoption or reward claim",
+    "serialized_input_bytes": 6884,
+    "source_authority_reverified": false,
+    "source_state_count": 2,
+    "state_digest": "a6578330bc07a9680c1dd2016dabc42545dc693272c30c3d9bb966049c35493b",
+    "state_validation_wall_seconds": 0.0011594130046432838,
+    "statistics_merge_cpu_seconds": 0.00025946599999926434,
+    "statistics_merge_wall_seconds": 0.0002598509963718243,
+    "status": "COMPLETE"
+  },
+  "runtime_files": 17923,
+  "runtime_bytes": 866088936,
+  "archive_sha256": "fe778328f5ac9125f00e3f8211f29286d504070d8fa7a01398b68ca87a2d24fd",
+  "archive_bytes": 8211256,
+  "archive_members": 104,
+  "archive_uncompressed_member_bytes": 37940744,
+  "prior_diagnostic_generations": 10,
+  "prior_diagnostic_hidden_forwards": 10,
+  "shared_root_setup_failed_before_training": true,
+  "full_research_cost_known": false,
+  "bp_comparison_performed": false,
+  "runtime_closure_complete": false
+}
