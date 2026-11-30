@@ -118,7 +118,13 @@ def exact_mean_bridge(exact_gap, envelopes):
     """
     if not isinstance(exact_gap, Fraction) or exact_gap < 0 or not envelopes:
         raise ValueError("exact nonnegative original certificate gap required")
-    error = guarded(sum((e["initial_error"] for e in envelopes), Fraction(0)) / len(envelopes))
+    checked = []
+    for entry in envelopes:
+        if (not isinstance(entry, dict) or not isinstance(entry.get("initial_error"), Fraction)
+                or entry["initial_error"] < 0):
+            raise ValueError("nonnegative exact initial error required")
+        checked.append(guarded(entry["initial_error"]))
+    error = guarded(sum(checked, Fraction(0)) / len(checked))
     lower = guarded(exact_gap - 2 * error)
     return dict(exact_mean_error=error, binary64_utility_mean_gap_lower=lower,
         strictly_positive=lower > 0, numpy_mean_reduction_certified=False,

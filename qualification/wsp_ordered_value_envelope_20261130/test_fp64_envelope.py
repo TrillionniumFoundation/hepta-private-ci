@@ -74,6 +74,9 @@ class EnclosureControls(unittest.TestCase):
         self.assertFalse(result["numpy_mean_reduction_certified"])
         self.assertFalse(result["original_gap_binding_authenticated"])
         self.assertFalse(exact_mean_bridge(Fraction(0), [e])["strictly_positive"])
+        for invalid in (Fraction(-1), 0.0, "not_an_error"):
+            with self.assertRaises(ValueError):
+                exact_mean_bridge(Fraction(1, 8), [{"initial_error": invalid}])
 
     def test_malformed_graph_possible_overflow_and_budget_stop_before_certificate(self):
         variants = []
