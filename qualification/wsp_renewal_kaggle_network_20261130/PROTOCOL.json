@@ -22,6 +22,17 @@
     "wall_seconds": 0.16805348701018374
   },
   "entropy": 0,
+  "execution_count_authorized": 1,
+  "freeze": {
+    "controls_repeated_after_freeze": false,
+    "prior_draft": {
+      "bytes": 3383,
+      "sha256": "9b469cb1252698bdec5e878d32b66e0171a1a9708762490166cace8176024e37"
+    },
+    "root_review": "Complete network_probe/assemble_probe/protocol read; no execution blocker; zero reviewer executions",
+    "source_and_submitted_code_unchanged": true,
+    "source_commit": "8ec64349c5307fdb5e1b7ca1bc8ff8ff6852bfce"
+  },
   "internet_requested": true,
   "model_calls": 0,
   "network_observation_not_a_model_or_provider_capacity_claim": true,
@@ -35,13 +46,14 @@
       "safetensors",
       "huggingface_hub"
     ],
+    "dns_scope": "Two explicit getaddrinfo calls and two HEAD operations; HEAD itself may resolve DNS. Underlying DNS packets/retries are not counted or controlled by this program.",
     "execution_manifest": "KAGGLE_MANIFEST.json",
     "getaddrinfo_runtime_caveat": "DNS C-library may defer Python alarm; external pidfd timeout bounds child lifetime",
     "manifest_reserved_bytes": 65536,
     "maximum_files_excluding_manifest": 16,
-    "maximum_requests": 4,
     "network": "exactly one DNS and one HEAD per two original HTTPS URLs; no redirect, body read, retry, IP/DNS/proxy alteration",
-    "output_total_bytes": 2097152
+    "output_total_bytes": 2097152,
+    "planned_observation_operations": 4
   },
   "old_scientific_code_modified": false,
   "original_scientific_retry": false,
@@ -86,7 +98,7 @@
       "sha256": "8102778fc859bd1e1c37213399f4b2a99d6c9c4376fd92766e6b3fba6568a5fa"
     }
   },
-  "status": "DRAFT_FOR_ONE_ENVIRONMENT_OBSERVATION",
+  "status": "FROZEN_FOR_ONE_ENVIRONMENT_OBSERVATION",
   "targetless_private_new_v1": true,
   "timeout_seconds": 60,
   "worlds": 0
