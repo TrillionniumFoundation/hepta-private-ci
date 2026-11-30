@@ -1,0 +1,36 @@
+{
+  "boundaries": [
+    "Requires original norm-gate F64 enclosure premises; input Fractions alone are not a source certificate.",
+    "Only last rank-one A/B with declared Bmin/Bmax/Amax; frozen scorer.1, cached singleton G and common base(G) path.",
+    "No arbitrary gauge or other-layer edits; no hardware trace/TF32/approximate-kernel qualification.",
+    "Nonpositive bound is inconclusive. Positive gaps only cover the supplied rows and separately named balls."
+  ],
+  "checks": [
+    "Candidate B stays normal in the fixed box. DAZ product loss from candidate A is bounded by Bmax*tau; all rounding and FTZ fit the stated eta_mul.",
+    "The explicit A/B box excludes product overflow before preliminary reconstruction inversion. The preliminary A bound is established independently of the later sharpened displacement.",
+    "M/2 dot/final-add absolute bounds leave room for K=1536 relative and absolute accumulation error while operands remain below M; eta=4*M*tau covers DAZ/FMA losses.",
+    "Parent and current factor products retain their signs; all range/error quantities correctly use absolute B. The candidate and incumbent low-rank constants are distinct.",
+    "Saved-gap transfer includes incumbent and candidate forward errors, both final additions, the exact parent/current center shift and the rounded-weight-gate displacement ball."
+  ],
+  "conclusion": "NO_P0_P1_WITH_EXPLICIT_CONDITIONAL_ARITHMETIC_SCOPE",
+  "controls_executed": 0,
+  "model_calls": 0,
+  "original_arrays_read": 0,
+  "reviewer": "runtime_wsp",
+  "schema": "hepta.joint-factor.static-peer-review.v1",
+  "source": {
+    "THEORY.md": {
+      "bytes": 4063,
+      "sha256": "4f9f5eeae4f2e01f426ce23ec242307d26cc76852b643b30078c8495ff98188a"
+    },
+    "joint_factor_bound.py": {
+      "bytes": 5063,
+      "sha256": "f854b0a1f35a4dec70095ac0ac8aedd2b2eacf89cbbc67945dc597932dbe5586"
+    },
+    "last_row_bound.py": {
+      "bytes": 6884,
+      "sha256": "33f04c8f08bb610cd5a6d310454ac91652a3e8d3b4b184869898861070c792ff"
+    }
+  },
+  "source_files_modified": false
+}

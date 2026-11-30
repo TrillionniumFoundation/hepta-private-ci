@@ -1,0 +1,92 @@
+{
+  "arbitrary_gauge_certified": false,
+  "arithmetic_premises": [
+    "The candidate last-row factors A and B both vary inside the explicit factor box; scorer.1, G, pretrained row and all other parameters/layouts remain fixed.",
+    "base(g) computes the identical incumbent F32 intermediate for each stored singleton input.",
+    "F32 dot uses each product once and at most1536 standard binary32 mul/add/FMA roundings; no reduced precision.",
+    "Any IEEE rounding direction and gradual/FTZ/DAZ are enclosed only after all operands and absolute partial sums pass the stated finite bounds.",
+    "F64 norm subtraction/square/sum/division obey IEEE and sqrt is faithful; 2^21 operation allowance."
+  ],
+  "balls": [
+    "ORIGINAL_LAYER_BALL",
+    "GLOBAL_ONLY_COUNTERFACTUAL"
+  ],
+  "budgets": {
+    "archive_decoded_bytes_cap": 33554432,
+    "cooperative_body_cpu_seconds": 60,
+    "cooperative_body_wall_seconds": 90,
+    "output_json_bytes_cap": 16777216
+  },
+  "expected_pair_comparisons": 1008,
+  "expected_rows": 84,
+  "factor_box": {
+    "arbitrary_gauge_certified": false,
+    "max_abs_candidate_B_exact": "65536",
+    "max_candidate_A_l2_exact": "4294967296",
+    "min_abs_candidate_B_exact": "1/65536",
+    "zero_or_subnormal_B_included": false
+  },
+  "full_merged_weight_forward_equivalence_claimed": false,
+  "gradients": 0,
+  "hardware_profile_trace_provided": false,
+  "head_forwards": 0,
+  "inputs": {
+    "archive": {
+      "bytes": 8273897,
+      "sha256": "d3ba1b0d2efec6c77a1f8c00fe2765ca3d0ff234e57b23908d5485831bc75432"
+    },
+    "parent": {
+      "bytes": 9572,
+      "sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73"
+    }
+  },
+  "model_forwards": 0,
+  "new_candidates": 0,
+  "new_controls": {
+    "count": 3,
+    "result": {
+      "exit_code": 0,
+      "inclusive_cpu_seconds": 0.08224399999999998,
+      "model_forwards": 0,
+      "original_reads": 0,
+      "protocol_sha256": "d61b6f057deabec5730b0364fcdc0a5cc9aa876844b2f82e4319b532a2e322ca",
+      "reaped": true,
+      "status": "PASS",
+      "timed_out": false,
+      "wall_seconds": 0.0829319970071083
+    }
+  },
+  "original_study_source": "c3810e0af47a70f5fdccf5695e287d4b3017c698",
+  "other_layer_directions_excluded": false,
+  "predecessor_protocol_sha256": "9dedd874e5c746bf75227b0b51c70b20177cbbd7aa2511ca5941f7ae34308788",
+  "prospective_rows": 0,
+  "renderers": [
+    "LEGACY_RAW_CAUSAL_QUOTES_V1",
+    "COMPACT_CAUSAL_FINANCIAL_FEATURES10_V1"
+  ],
+  "schema": "hepta-laya-joint-factor-certificate-protocol-v1",
+  "solvers": 0,
+  "source_files": {
+    "THEORY.md": {
+      "bytes": 4063,
+      "sha256": "4f9f5eeae4f2e01f426ce23ec242307d26cc76852b643b30078c8495ff98188a"
+    },
+    "joint_factor_bound.py": {
+      "bytes": 5063,
+      "sha256": "f854b0a1f35a4dec70095ac0ac8aedd2b2eacf89cbbc67945dc597932dbe5586"
+    },
+    "last_row_bound.py": {
+      "bytes": 6884,
+      "sha256": "33f04c8f08bb610cd5a6d310454ac91652a3e8d3b4b184869898861070c792ff"
+    },
+    "run_joint_saved.py": {
+      "bytes": 9686,
+      "sha256": "3a37bbd94bc22f325c625bd0912c882974a5241cd46f2c3b2e2c420b82e2e5e8"
+    },
+    "test_joint_factor.py": {
+      "bytes": 2462,
+      "sha256": "f53cc66ecad2c25bb3c99b3774eea1f742c3f66a030000ae6135204e8c502e48"
+    }
+  },
+  "status": "FROZEN_FOR_ONE_SAVED_ANALYSIS"
+}
