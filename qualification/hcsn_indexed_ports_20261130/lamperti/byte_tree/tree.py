@@ -78,8 +78,12 @@ def decode(left):
 class Port:
     def __init__(self,table):
         grid=np.linspace(0,2,32769)
-        equity=CubicHermiteSpline(table['knots'],table['equity'],table['slope'])(grid)
-        put=(1+grid)**(-table['gamma'])/table['gamma']
+        slope=table['equity_slope'] if 'equity_slope' in table else table['slope']
+        equity=CubicHermiteSpline(table['knots'],table['equity'],slope)(grid)
+        if 'credit' in table:
+            put=CubicHermiteSpline(table['knots'],table['credit'],table['credit_slope'])(grid)
+        else:
+            put=(1+grid)**(-table['gamma'])/table['gamma']
         v=.22**2+4*(.025*equity+.018*put)
         self.distance=PchipInterpolator(grid,cumulative_simpson(1/np.sqrt(v),x=grid,initial=0))
         f=self.prob(1/(1+grid))
