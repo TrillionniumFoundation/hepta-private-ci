@@ -517,7 +517,8 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     })?
     .with_turn_start_authorizer(Arc::new(authorizer));
     let journal = temporary.path().join("journal");
-    let mut durable = DurableInferenceControl::open(&journal, 8)?;
+    let mut durable = DurableInferenceControl::open(&journal, 8)
+        .map_err(|error| format!("open physical worker journal: {error}"))?;
 
     let accepted = driver
         .run(
@@ -682,7 +683,8 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     );
 
     drop(durable);
-    let reopened = DurableInferenceControl::open(&journal, 8)?;
+    let reopened = DurableInferenceControl::open(&journal, 8)
+        .map_err(|error| format!("reopen journal after physical worker checks: {error}"))?;
     assert_eq!(
         reopened.native_record(ACCEPT_REQUEST_ID),
         Some(&accepted_record)

@@ -666,6 +666,14 @@ fn query_agent_drain_once(
         }
         Err(error) => return Err(error.into()),
     };
+    parse_agent_drain_response(identity, request_id, &response_bytes)
+}
+
+fn parse_agent_drain_response(
+    identity: &AgentHealthProbeIdentity,
+    request_id: u64,
+    response_bytes: &[u8],
+) -> Result<bool, ProcessDriverError> {
     if response_bytes.is_empty() {
         return Ok(false);
     }
@@ -674,7 +682,7 @@ fn query_agent_drain_once(
             "Agentd drain response was not a bounded complete frame",
         ));
     }
-    let response: AgentdResponse = serde_json::from_slice(&response_bytes)?;
+    let response: AgentdResponse = serde_json::from_slice(response_bytes)?;
     let exact_envelope = response.schema_version == AGENTD_CONTROL_SCHEMA_VERSION
         && response.request_id == request_id
         && response.agent_id == identity.agent_id

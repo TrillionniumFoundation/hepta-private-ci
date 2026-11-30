@@ -868,7 +868,12 @@ async fn sync_echo_after_retry_claim_uses_prior_entered_proof() -> TestResult {
     // A retry owner has claimed attempt two, but has not obtained authority or
     // entered the adapter. The delayed server echo still belongs to the stable
     // transaction and must be qualified by attempt one's entered-use proof.
-    let retry_claim = store.claim_outbox(100, config.lease_ms, 1).await?;
+    let retry_at = store
+        .outbox_for_txn(&original.stable_txn_id)
+        .await?
+        .ok_or("scheduled retry disappeared")?
+        .next_attempt_at_ms;
+    let retry_claim = store.claim_outbox(retry_at, config.lease_ms, 1).await?;
     assert_eq!(retry_claim.len(), 1);
     assert_eq!(retry_claim[0].stable_txn_id, original.stable_txn_id);
     assert_eq!(retry_claim[0].attempts, 2);
@@ -885,7 +890,7 @@ async fn sync_echo_after_retry_claim_uses_prior_entered_proof() -> TestResult {
         &store,
         original.stable_txn_id.clone(),
         terminal_event.clone(),
-        101,
+        retry_at.checked_add(1).ok_or("observation time overflow")?,
     )
     .await?;
     assert_eq!(
