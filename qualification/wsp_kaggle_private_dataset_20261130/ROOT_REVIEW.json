@@ -1,0 +1,56 @@
+{
+  "schema": "hepta-private-dataset-independent-static-review.v1",
+  "reviewer": "root",
+  "reviewed_ref": "0f225c09b6b293e8282c3e71caaf9cfc5c8cdb2f",
+  "execution_source_ref": "87fc7a7e7370e8cbfb78880dfab5badfdbbe87ce",
+  "method": "Complete original GitHub source GETs, UTF-8 byte counts and whole SHA256; static control-flow review plus readback of the one existing R3 control log. No control was executed again.",
+  "source_readbacks": {
+    "private_dataset.py": {
+      "bytes": 19453,
+      "sha256": "1f9c00434727ca181c95717c7f7cdd9ff3002246467f7689db0f48342bd88739",
+      "matches_protocol": true
+    },
+    "dataset_transport.py": {
+      "bytes": 9349,
+      "sha256": "66c515b1453ec4df1cd15ee07e19bcf432ba2cf42f95b19c5c15d5ebeba8931a",
+      "matches_protocol": true
+    },
+    "account_mode.py": {
+      "bytes": 4887,
+      "sha256": "57b79d78e4db22e91615559a27cb1d73f611c17050c65dfd29abbb71481367c2",
+      "matches_protocol": true
+    },
+    "kernel_metadata.py": {
+      "bytes": 3675,
+      "sha256": "360e7dce125629b707735bd73fe71621b7647312a798b237ab7c531c00f02939",
+      "matches_protocol": true
+    }
+  },
+  "retained_control_log": {
+    "bytes": 20851,
+    "sha256": "ea6577a88a61c881dbe7bea26cf2c0ed850712b541a7ab8f9ed02dcbe6124177",
+    "workflow_run_id": 46475255849,
+    "job_id": 142047565661,
+    "observed_tests_passed": 12,
+    "test_wall_seconds": 0.83,
+    "new_review_execution": false
+  },
+  "blocking_findings": [],
+  "observations": [
+    "Dataset root parent is synchronized on every admission, including an existing root left by an earlier failed fsync; claim directory is synchronized before mutating provider RPC.",
+    "HTTPError.read IncompleteRead retains the observed prefix and complete=false; the original HTTP error remains authoritative.",
+    "Private create is explicit, owner comes from the existing isolated account selection, unknown writes cannot acquire a replacement slug or retry Create.",
+    "The 192 MiB private journal reserve exceeds the declared 187826218-byte aggregate bound; original whole-file inputs and readbacks remain separate budget items.",
+    "The account protocol remains DRAFT_NOT_INSTALLED; a passing manufactured control does not authenticate an account, create a Dataset, mount data, or qualify numerical execution."
+  ],
+  "nonblocking_limitations": [
+    "The read-only kernel metadata helper synchronizes its parent entry only when that parent is newly created. Reconciliation after a prior parent-fsync failure should re-establish that entry before relying on crash-durable metadata; this does not affect Dataset write admission.",
+    "The cooperative same-UID filesystem model is not an adversarial same-UID security boundary.",
+    "This review does not replace official SDK source qualification, final release/source binding, provider privacy/version/file-list readback or whole-file SHA verification."
+  ],
+  "new_provider_calls": 0,
+  "new_authentication_calls": 0,
+  "new_model_calls": 0,
+  "new_tests": 0,
+  "disposition": "NO_BLOCKING_STATIC_FINDING_FOR_THE_SCOPED_DATASET_TRANSACTION; INSTALLATION_AND_PROVIDER_GATES_REMAIN_OPEN"
+}

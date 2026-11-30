@@ -1,6 +1,6 @@
 {
   "schema": "hepta-private-dataset-release.v1",
-  "status": "DRAFT_NOT_INSTALLED",
+  "status": "FROZEN_FOR_ONE_PRIVATE_DATASET_RELEASE",
   "source_sha256": {
     "account_mode.py": {
       "bytes": 4887,
@@ -195,7 +195,7 @@
   "actual_provider_mutations": 0,
   "actual_installed": false,
   "limitations": [
-    "Draft does not qualify execution or installation.",
+    "Source and manufactured controls are qualified. Actual installation, account admission, provider acceptance and whole mounted-input readback remain separate evidence.",
     "Provider observation may reject missing/raw metadata fields instead of assuming defaults.",
     "This cooperative account process does not claim adversarial same-UID containment.",
     "No Dataset delete or new-version API is provided."
@@ -223,5 +223,18 @@
     "anonymous_put_unchanged": true,
     "actual_provider_calls": 0,
     "actual_installed": false
+  },
+  "final_freeze": {
+    "metadata_only": true,
+    "source_commit": "87fc7a7e7370e8cbfb78880dfab5badfdbbe87ce",
+    "prior_evidence_commit": "0f225c09b6b293e8282c3e71caaf9cfc5c8cdb2f",
+    "root_review": {
+      "bytes": 3130,
+      "sha256": "7ca78acf13ce779b8eb0b34b14504729fb67668251067a078f0fc4a9d92d9e1e",
+      "blob": "30732dcbe765b85ea54c750aa4ccd8fa90ad9a44"
+    },
+    "all_provider_calls": 0,
+    "all_installs": 0,
+    "no_controls_repeated": true
   }
 }
