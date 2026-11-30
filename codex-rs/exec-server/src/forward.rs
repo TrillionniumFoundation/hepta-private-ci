@@ -42,12 +42,14 @@ where
     while !payload.is_empty() {
         let chunk = payload.split_to(payload.len().min(WEBSOCKET_FRAGMENT_LEN));
         let is_final = payload.is_empty();
+        // Feed respects sink backpressure without forcing a flush after every
+        // fragment. Flush once the complete WebSocket message has been queued.
         websocket
-            .send(Message::Frame(Frame::message(chunk, opcode, is_final)))
+            .feed(Message::Frame(Frame::message(chunk, opcode, is_final)))
             .await?;
         opcode = OpCode::Data(Data::Continue);
     }
-    Ok(())
+    websocket.flush().await
 }
 
 /// Copies authenticated remote messages to an independently owned executor.

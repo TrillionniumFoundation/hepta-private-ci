@@ -19,6 +19,8 @@ use tokio_tungstenite::tungstenite::protocol::CloseFrame;
 use tokio_tungstenite::tungstenite::protocol::frame::coding::CloseCode;
 
 use super::Forwarder;
+use super::WEBSOCKET_FRAGMENT_LEN;
+use super::send_websocket_message;
 use crate::ExecServerTelemetry;
 use crate::noise_relay::stream_handler::NoiseStreamConnection;
 
@@ -83,5 +85,84 @@ async fn destination_close_is_acknowledged() -> Result<()> {
     timeout(deadline, task).await??;
     assert_eq!(outgoing.recv().await, Some(response));
     assert_eq!(outgoing.recv().await, None);
+    Ok(())
+}
+
+#[derive(Default)]
+struct RecordingMessageSink {
+    messages: Vec<Message>,
+    flushes: usize,
+}
+
+impl futures::Sink<Message> for RecordingMessageSink {
+    type Error = std::convert::Infallible;
+
+    fn poll_ready(
+        self: std::pin::Pin<&mut Self>,
+        _cx: &mut std::task::Context<'_>,
+    ) -> std::task::Poll<Result<(), Self::Error>> {
+        std::task::Poll::Ready(Ok(()))
+    }
+
+    fn start_send(mut self: std::pin::Pin<&mut Self>, item: Message) -> Result<(), Self::Error> {
+        self.messages.push(item);
+        Ok(())
+    }
+
+    fn poll_flush(
+        mut self: std::pin::Pin<&mut Self>,
+        _cx: &mut std::task::Context<'_>,
+    ) -> std::task::Poll<Result<(), Self::Error>> {
+        self.flushes += 1;
+        std::task::Poll::Ready(Ok(()))
+    }
+
+    fn poll_close(
+        self: std::pin::Pin<&mut Self>,
+        cx: &mut std::task::Context<'_>,
+    ) -> std::task::Poll<Result<(), Self::Error>> {
+        self.poll_flush(cx)
+    }
+}
+
+#[tokio::test]
+async fn fragmented_forward_flushes_once_and_preserves_frame_boundaries() -> Result<()> {
+    use tokio_tungstenite::tungstenite::protocol::frame::Frame;
+    use tokio_tungstenite::tungstenite::protocol::frame::coding::Data;
+    use tokio_tungstenite::tungstenite::protocol::frame::coding::OpCode;
+
+    let small = Bytes::from_static(b"small message");
+    let mut sink = RecordingMessageSink::default();
+    send_websocket_message(&mut sink, small.clone()).await?;
+    assert_eq!(sink.messages, vec![Message::Binary(small)]);
+    assert_eq!(sink.flushes, 1);
+
+    let mut data = vec![0x5a; 2 * WEBSOCKET_FRAGMENT_LEN + 1];
+    data[WEBSOCKET_FRAGMENT_LEN] = 0x6b;
+    data[2 * WEBSOCKET_FRAGMENT_LEN] = 0x7c;
+    let data = Bytes::from(data);
+    let mut sink = RecordingMessageSink::default();
+    send_websocket_message(&mut sink, data.clone()).await?;
+    assert_eq!(
+        sink.messages,
+        vec![
+            Message::Frame(Frame::message(
+                data.slice(..WEBSOCKET_FRAGMENT_LEN),
+                OpCode::Data(Data::Binary),
+                false,
+            )),
+            Message::Frame(Frame::message(
+                data.slice(WEBSOCKET_FRAGMENT_LEN..2 * WEBSOCKET_FRAGMENT_LEN),
+                OpCode::Data(Data::Continue),
+                false,
+            )),
+            Message::Frame(Frame::message(
+                data.slice(2 * WEBSOCKET_FRAGMENT_LEN..),
+                OpCode::Data(Data::Continue),
+                true,
+            )),
+        ],
+    );
+    assert_eq!(sink.flushes, 1);
     Ok(())
 }
