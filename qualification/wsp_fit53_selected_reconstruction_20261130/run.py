@@ -11,6 +11,28 @@ import time
 import traceback
 
 
+def load_original_writer(source, pins):
+    """Bind the original gzip module and its same-version private dependency."""
+    for name in ("_compression", "original_gzip312"):
+        if name in sys.modules:
+            raise ValueError("foreign preloaded original writer module")
+        path = source/(name+".py")
+        body = path.read_bytes()
+        if path.is_symlink() or dict(bytes=len(body), sha256=hashlib.sha256(body).hexdigest()) != pins[name+".py"]:
+            raise ValueError("original writer complete dependency source")
+    saved_path = list(sys.path)
+    sys.path.insert(0, str(source))
+    try:
+        import _compression
+        import original_gzip312
+        for module in (_compression, original_gzip312):
+            if Path(module.__file__).resolve() != source/(module.__name__+".py"):
+                raise ValueError("original writer dependency import origin")
+        return original_gzip312
+    finally:
+        sys.path[:] = saved_path
+
+
 def main():
     begun = time.monotonic()
     protocol_path, protocol_sha, inputs_path, output_path = sys.argv[1:]
@@ -47,7 +69,7 @@ def main():
                 raise ValueError("whole source changed")
         names = ("rebuild", "rebuild_inputs", "records", "calibration", "ball_quadratic",
                  "ray_interval", "fixed_b_targets", "exact_dag_certificate", "data_contract",
-                 "value_graph", "fresh_io", "original_gzip312", "numpy")
+                 "value_graph", "fresh_io", "_compression", "original_gzip312", "numpy")
         if any(name in sys.modules for name in names):
             raise ValueError("foreign preloaded scientific module")
         if (not sys.dont_write_bytecode or sys.byteorder != "little"
@@ -55,6 +77,7 @@ def main():
                 or any(os.environ.get(k) != "1" for k in p["threadpool_variables"])):
             raise ValueError("owned -B / little endian / single CPU / four pool contract")
         sys.path.insert(0, str(source))
+        original_gzip312 = load_original_writer(source, p["source_files"])
         import numpy as np
         import numpy.linalg._umath_linalg as linalg_extension
         import records
@@ -68,7 +91,6 @@ def main():
         import data_contract as dc
         import value_graph as vg
         import fresh_io
-        import original_gzip312
         for name in names[:-1]:
             module = sys.modules[name]
             if Path(module.__file__).resolve() != source/(name+".py"):

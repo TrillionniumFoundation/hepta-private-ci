@@ -11,16 +11,14 @@ jobs:
   controls:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
-    env:
-      OPENBLAS_NUM_THREADS: '1'
-      OMP_NUM_THREADS: '1'
-      MKL_NUM_THREADS: '1'
-      NUMEXPR_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
-      - name: Verify original passed controls without repeating numerical work
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.14.4'
+      - name: One actual 3.14 original-writer dependency interface control
         working-directory: qualification/wsp_fit53_selected_reconstruction_20261130
         run: |
-          python3 -B run_controls.py --verify-existing
+          python -B test_writer314.py

@@ -1,6 +1,6 @@
 {
   "schema": "hepta-fit53-selected-reconstruction-study-v1",
-  "status": "FROZEN_FOR_ONE_LOCAL_STUDY",
+  "status": "DRAFT",
   "maximum_scientific_attempts": 1,
   "fit": 53,
   "worlds": 32,
@@ -15,8 +15,8 @@
       "sha256": "2ea7fe8b2281ccb8534ebd2a73c49690aae5d7bd0ae8cbfa6f09ec6a714e6747"
     },
     "run.py": {
-      "bytes": 9353,
-      "sha256": "cf03aca07378fea98eb66e913c402da7cb00af9a3cba9a493a4c10161e4ecfb4"
+      "bytes": 10383,
+      "sha256": "d80536435930108f3880913a942a6fb5cd41498833ba4715d09d7ad548409807"
     },
     "records.py": {
       "bytes": 7201,
@@ -61,6 +61,10 @@
     "original_gzip312.py": {
       "bytes": 25402,
       "sha256": "ea6e194b9df26398bf0d5215e63320c7b9d801b2d8b723fb9c80619df48076e9"
+    },
+    "_compression.py": {
+      "bytes": 5681,
+      "sha256": "3ad5d60627477a60939ee44fc1bb3a05dbe8fb52f0f75039b8f5d8f1a278b981"
     }
   },
   "objects": {
@@ -311,11 +315,53 @@
     "original_R1_job_failure_preserved": true
   },
   "freeze": {
-    "metadata_only": true,
-    "scientific_sources_and_test_unchanged_from": "854ec20701d9ce5c51472bbc51f4b095bceac043",
-    "actual_execution_at_freeze": "NOT_STARTED",
-    "authorized_scope": "One original fit53 deterministic reconstruction under this one numerical profile and owner. No alternate candidate, profile, tolerance or retry.",
-    "full_original_173_members_plus_fit53_hidden_required": true,
-    "original_owner_and_external_terminal_still_required": true
+    "status": "NEW_COMPATIBILITY_REVISION_NOT_YET_FROZEN",
+    "original_v1_freeze_retained": true
+  },
+  "compatibility_revision": {
+    "prior_frozen_commit": "1586acd4d3919ad676718ab2bb1bfa159dc09642",
+    "prior_protocol": {
+      "bytes": 11815,
+      "sha256": "63951b83d94c2708a4b472ad9946f39d72fb3c124f5b584f07a61bf7c6511566"
+    },
+    "prior_actual_outcome": "FAILED_PRE_INPUT_OR_SCIENCE",
+    "prior_error": "ModuleNotFoundError: No module named '_compression'",
+    "prior_scientific_counts": {
+      "input_objects_read": 0,
+      "strict_scores": 0,
+      "teacher_DPs": 0,
+      "solvers": 0,
+      "compressions": 0
+    },
+    "prior_result": {
+      "bytes": 1393,
+      "sha256": "4a098fb5f4c523fe66a9d51d655ba4f6a6650c377461871aa437731e512d7cf7"
+    },
+    "original_gzip_source_unchanged": true,
+    "mathematical_sources_unchanged": true,
+    "repair": "Original same-tag Lib/_compression.py complete source with source hash, preloaded-module refusal, and exact import-origin check.",
+    "upstream_dependency": {
+      "repository": "python/cpython",
+      "ref": "v3.12.14",
+      "path": "Lib/_compression.py",
+      "bytes": 5681,
+      "sha256": "3ad5d60627477a60939ee44fc1bb3a05dbe8fb52f0f75039b8f5d8f1a278b981"
+    },
+    "new_identity_required": true,
+    "old_request_not_replayed": true,
+    "second_attempt_authorized_by_parent_after_pre_input_refusal": true,
+    "current_writer_interface_control_pending": true,
+    "prior_archive": {
+      "bytes": 1034,
+      "sha256": "7ba7cdd08e8ed1a168437a2da18133bb2714a7fd09b6fd9487fd62660da529ac"
+    },
+    "prior_external_cost": {
+      "cpu_seconds": 0.17696,
+      "wall_seconds": 0.195049052
+    },
+    "prior_source_stage_cost": {
+      "cpu_seconds": 0.041684129,
+      "wall_seconds": 0.057852065
+    }
   }
 }

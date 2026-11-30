@@ -51,5 +51,13 @@
     "actual_started": false,
     "actual_control_scope": "Whole synthetic173 input layout; original zero-radius target/direct/affine/writer chain, first-target deadline retention, final HEAD mismatch refusal."
   },
-  "original_negative_or_incomplete_evidence_preserved": true
+  "original_negative_or_incomplete_evidence_preserved": true,
+  "original_gzip_dependency": {
+    "repository": "python/cpython",
+    "ref": "v3.12.14",
+    "path": "Lib/_compression.py",
+    "bytes": 5681,
+    "sha256": "3ad5d60627477a60939ee44fc1bb3a05dbe8fb52f0f75039b8f5d8f1a278b981"
+  },
+  "compatibility_failure_retained": "First original attempt failed importing absent _compression under Python3.14 before scientific inputs. New original dependency closure and one Python3.14 writer control are required; no old numeric tests repeated."
 }
