@@ -1,0 +1,112 @@
+{
+  "arms": [
+    "A01_WEIGHT_SVD_ORIGINAL_BIAS",
+    "A02_WEIGHT_SVD_MATCHED_MEAN",
+    "A03_OUTPUT_SCALE_ONLY",
+    "A04_FIRST_LAYER_MOMENTS_ONLY",
+    "A05_FULL_STORED_MOMENTS",
+    "A06_FULL_MOMENTS_IGNORE_OUTPUT_SCALE"
+  ],
+  "controls": {
+    "actual_seven_identity_controls_passed": true,
+    "preliminary_first_control_output_lost": true,
+    "preliminary_readback_repeat_record_sha256": "051430a3862f220e1c090e0b6a6844cac62bd67f460aa264b5f507d0d45c21f0",
+    "repeat_in_same_scientific_entry": true
+  },
+  "limitations": [
+    "Mathematical method reproduction after reading the paper, not an independent fresh blind agent benchmark.",
+    "Population moment agreement is checked numerically; uniqueness of the inferred Gaussian law is not proven.",
+    "Population weighted SVD optimality applies to the inferred feature covariance; only subsequent original hidden-set evaluation can establish its benchmark quality.",
+    "The five fixed instances and six arms are sealed before any hidden test values or grader outputs are accessed.",
+    "Stored-statistics nonlinear least squares uses supplied weight metadata only; it is not claimed to involve no optimization."
+  ],
+  "limits": {
+    "child_wall_seconds": 140,
+    "cleanup_wall_seconds": 3,
+    "whole_cpu_seconds": 120,
+    "whole_wall_seconds": 150
+  },
+  "method_revision": "dimension-scaled feasible log-det barrier Gauss-Newton",
+  "original_inputs": {
+    "inst0": {
+      "bytes": 50586,
+      "sha256": "41473625814d91b696574785f1e5c002b63b0ce44404749f62778cf09a8a4acf"
+    },
+    "inst1": {
+      "bytes": 50586,
+      "sha256": "a23118e8e945fe3a6ccf7224d2dcbe32f2f27aeadc6f57bcd0e713b83484694c"
+    },
+    "inst2": {
+      "bytes": 50586,
+      "sha256": "4ebe84005002d886450cd2aa237ae962a32de36a2fd91dc366f23385fdaa6108"
+    },
+    "inst3": {
+      "bytes": 50586,
+      "sha256": "1eefa1a874e6feb98d8a1eb47136a22f12f31b07e9223cbcc650deb224fb0251"
+    },
+    "inst4": {
+      "bytes": 50586,
+      "sha256": "2b451b5cbfa396556064569722ca2086705edb63263fdca0941a9295b60302ee"
+    }
+  },
+  "primary_method": "A05_FULL_STORED_MOMENTS",
+  "prior_attempt": {
+    "all_five_primary_results": "ABSTAIN_NO_FEASIBLE_DESCENT",
+    "candidate_feedback_used": false,
+    "change_reason": "unconstrained Gauss-Newton plus PSD shrinking stalled at the PSD boundary; preserve feasible barrier curvature, retain all old failed results",
+    "hidden_data_reads": 0,
+    "owner_results_zip_sha256": "1212df26c8b2b346bd70b429a81b761d931ea1544e638f452740028622ba4d92",
+    "protocol_sha256": "4017a747fe24ae43b74aaeee04fdab2bd54f26adca8d85f9a5b8f472e3b82d94"
+  },
+  "resource_profile": "legacy-single-python-v1",
+  "rules": {
+    "barrier_schedule": [
+      0.1,
+      0.01,
+      0.001,
+      0.0001,
+      1e-05,
+      1e-06,
+      1e-07,
+      1e-08,
+      1e-10,
+      1e-12
+    ],
+    "hidden_data_before_seal": false,
+    "input_examples_allowed": false,
+    "max_backtracks_per_iteration": 26,
+    "max_covariance_gauss_newton_iterations_per_case": 120,
+    "max_iterations_per_barrier_stage": 12,
+    "maximum_moment_relative_residual_for_primary": 1e-08,
+    "minimum_input_covariance_eigenvalue": 1e-10,
+    "neural_forward_calls": 0,
+    "neural_gradient_calls": 0,
+    "no_primary_if_moments_unreconciled": true,
+    "outside_network_during_science": false,
+    "quadrature_nodes": 96,
+    "reference_answers_allowed": false
+  },
+  "schema": "hepta-webench-stored-moment-protocol-v2",
+  "source_files": {
+    "moment_edit.py": {
+      "bytes": 12773,
+      "sha256": "2c392a9ab43be6678e81d48d1be97ae80f88cc477dc29832c6194dd56f463115"
+    },
+    "owned_process.py": {
+      "bytes": 15905,
+      "sha256": "af8892532f8220011522fda72a0bbd26565e8a3d9f5c957bf7fe0faa55c78f50"
+    },
+    "run.py": {
+      "bytes": 7060,
+      "sha256": "197ca3dae2d32c1467832c36ec9d9ad388086817f5295fd08b453dc08271c6c0"
+    },
+    "test_moments.py": {
+      "bytes": 4286,
+      "sha256": "278588f75e8de5b5a9f1026ce6030ab8b64feeb43b73b59bfe79a50130598cf1"
+    }
+  },
+  "source_repository": "StanfordBioinformatics/WEBench",
+  "source_revision": "b753af585dfaf00d6aa08fa4ab4a51df8cd43734",
+  "source_task": "compress-hidden-law-l4",
+  "status": "FROZEN_FOR_ONE_LOCAL_STUDY"
+}
