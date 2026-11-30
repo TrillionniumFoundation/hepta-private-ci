@@ -1,0 +1,165 @@
+{
+  "subjects": [
+    "319194426",
+    "477490370",
+    "478728073",
+    "480151881",
+    "485955784",
+    "490257170",
+    "503871551",
+    "515046852",
+    "517983361",
+    "569393655",
+    "575905341",
+    "575905553"
+  ],
+  "data_sha256": "0355cf95ec5be9b6186d231fb8bb8dcd4f7bf197b215b8b32df686e54421afa2",
+  "training": {
+    "excitable": {
+      "scores": {
+        "n": 833,
+        "hits": 29,
+        "expected_hits": 25.747029869666527,
+        "NLL": 0.1347006571668887,
+        "event_NLL": 0.08306195084080853,
+        "conditional_time_NLL": 1.48327732309051
+      },
+      "objective": 0.13531199044917738,
+      "three_fits": [
+        {
+          "success": true,
+          "objective": 0.13531199044967057,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 0.1353119904499616,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 0.13531199044917738,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        }
+      ]
+    },
+    "stable_OU": {
+      "scores": {
+        "n": 833,
+        "hits": 29,
+        "expected_hits": 8.823991332593607,
+        "NLL": 0.20296118480587846,
+        "event_NLL": 0.10748888568793694,
+        "conditional_time_NLL": 2.742359488456733
+      },
+      "objective": 0.2033886006324575,
+      "three_fits": [
+        {
+          "success": true,
+          "objective": 0.203388600672798,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 0.2033886006324575,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 0.20338860066452177,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        }
+      ]
+    },
+    "constant": {
+      "scores": {
+        "n": 833,
+        "hits": 29,
+        "expected_hits": 29.189556311412012,
+        "NLL": 0.13726852244808999,
+        "event_NLL": 0.08427923817229674,
+        "conditional_time_NLL": 1.522071510404683
+      },
+      "objective": 0.13789055658027213,
+      "three_fits": [
+        {
+          "success": true,
+          "objective": 0.13789055757508162,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 0.13789055891403132,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 0.13789055658027213,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        }
+      ]
+    },
+    "flat_excitable": {
+      "scores": {
+        "n": 833,
+        "hits": 29,
+        "expected_hits": 25.697810891788727,
+        "NLL": 0.13445724849723378,
+        "event_NLL": 0.08284375331159606,
+        "conditional_time_NLL": 1.4825531548150428
+      },
+      "objective": 0.13527825493682213,
+      "three_fits": [
+        {
+          "success": true,
+          "objective": 0.13527843452862395,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 0.13527865402332878,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        },
+        {
+          "success": true,
+          "objective": 0.13527825493682213,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+        }
+      ]
+    },
+    "hazard": {
+      "scores": {
+        "n": 833,
+        "hits": 29,
+        "expected_hits": 31.152275017875837,
+        "NLL": 0.1305001766522099,
+        "event_NLL": 0.07831289318467001,
+        "conditional_time_NLL": 1.499034728567612
+      },
+      "objective": 0.1345680315486143,
+      "three_fits": [
+        {
+          "success": true,
+          "objective": 0.1345680315486143,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "success": true,
+          "objective": 0.1345680315486143,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        },
+        {
+          "success": true,
+          "objective": 0.1345680315486143,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+        }
+      ]
+    }
+  },
+  "weights_sha256": "88ab373da2c11d1d27209d27037ab0835a751f6bce4eeeae725d00aede79af40",
+  "coarse_grid_error": {
+    "excitable": 0.0002822399280737464,
+    "stable_OU": 0.0008654387042634215,
+    "constant": 0.00016400734509286474
+  }
+}
