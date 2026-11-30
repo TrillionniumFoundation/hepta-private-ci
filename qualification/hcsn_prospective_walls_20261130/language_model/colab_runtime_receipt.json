@@ -1,0 +1,42 @@
+{
+  "request_id": "hcsn-037661-autoregressive-charlm",
+  "provider": "colab",
+  "state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "T4",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "source_sha256": "806dd9568aa8d9e1dabae85abf5a2fb1f5ec6c15daccc9d0f8fe13f61c55f47d",
+  "accelerator_requested": "T4",
+  "observed_runtime_family": {
+    "accelerator": "T4",
+    "shape": "STANDARD",
+    "variant": "GPU"
+  },
+  "remote_script_state": "succeeded",
+  "output": [
+    {
+      "name": "result.json",
+      "bytes": 45503,
+      "sha256": "f788fceb8d017a648f0b6dcc9ccadf8fbf03a37f238507d0b0f050fb5b73b361"
+    }
+  ],
+  "missing_expected_artifacts": [],
+  "release": {
+    "phase": "released",
+    "owned_runtime": true,
+    "owned_kernel": true
+  },
+  "model_result": {
+    "device": "Tesla T4",
+    "compute_capability": [
+      7,
+      5
+    ],
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0"
+  },
+  "observation_utc": "2026-11-30T05:19:32.000367+00:00"
+}
