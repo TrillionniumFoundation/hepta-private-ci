@@ -1,6 +1,6 @@
 mod common;
 
-#[path = "support/session_resume.rs"]
+#[path = "common/session_resume.rs"]
 mod session_resume;
 
 use std::collections::HashMap;
