@@ -8,6 +8,7 @@ use anyhow::anyhow;
 use codex_exec_server_protocol::JSONRPCMessage;
 use codex_exec_server_protocol::JSONRPCNotification;
 use codex_exec_server_protocol::JSONRPCRequest;
+use codex_exec_server_protocol::JSONRPCResponse;
 use codex_exec_server_protocol::RequestId;
 use futures::SinkExt;
 use futures::StreamExt;
@@ -205,6 +206,26 @@ impl ExecServerHarness {
 
     pub(crate) async fn next_event(&mut self) -> anyhow::Result<JSONRPCMessage> {
         self.next_event_with_timeout(EVENT_TIMEOUT).await
+    }
+
+    pub(crate) async fn wait_for_response(
+        &mut self,
+        id: &RequestId,
+    ) -> anyhow::Result<JSONRPCResponse> {
+        match self
+            .wait_for_event(|event| match event {
+                JSONRPCMessage::Response(response) => &response.id == id,
+                JSONRPCMessage::Error(response) => &response.id == id,
+                _ => false,
+            })
+            .await?
+        {
+            JSONRPCMessage::Response(response) => Ok(response),
+            JSONRPCMessage::Error(response) => {
+                anyhow::bail!("exec-server rejected request {id:?}: {:?}", response.error)
+            }
+            _ => unreachable!("wait only accepts responses for the requested ID"),
+        }
     }
 
     pub(crate) async fn wait_for_event<F>(
