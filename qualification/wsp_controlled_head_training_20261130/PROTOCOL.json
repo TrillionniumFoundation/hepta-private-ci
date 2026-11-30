@@ -1,0 +1,88 @@
+{
+  "schema": "hepta-source-loss-head-training-v1",
+  "status": "DRAFT_NO_PRIVATE_CHECKPOINT_TRAINING",
+  "source_files": {
+    "controlled_head_training.py": "7c1d874d4b6e797e64d6436a6fc93416dee2d6bf4413024b7f6a2734e6a21554",
+    "test_controlled_head_training.py": "31ad7f3d072eb57a9b816716191df99fc05845c54fb04a7037c201fb92b03134",
+    "OBJECTIVE_EXCERPT.py": "abe692a93884740bd56018b3dd3371c173c43b402a41ef6b7e5c3b017f754566"
+  },
+  "dependencies": {
+    "model_source": {
+      "commit": "021160188619a37c7dc1122b1e59bcb76655462c",
+      "path": "qualification/wsp_model_source_loader_20261130/model_source.py",
+      "sha256": "f3389f55e2328050f5f2de66b5834944417c8dee058a2ec32b8a3e5ee27fb152"
+    },
+    "affine_readout": {
+      "commit": "581f01e043bc80cf44f968673ab118af2a419f1d",
+      "path": "qualification/wsp_affine_readout_20261130/affine_readout.py",
+      "sha256": "bf797f453225161d214fa445a79b6ed8a248cffe40266d02902ccc75e1334b3d"
+    }
+  },
+  "objective_ast_segment": {
+    "bytes": 192,
+    "sha256": "3bef856170ed2f91412303308224a9a0e0d000f753a7291f09d3d1f54328e098"
+  },
+  "recipe": {
+    "device": "cpu",
+    "threads": 1,
+    "feature_rows_per_view": 2048,
+    "feature_width": 64,
+    "output_width": 16,
+    "groups": [
+      "centers_only",
+      "heads_only",
+      "centers_and_heads"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "updates": 512,
+    "batch": 64,
+    "snapshots": [
+      0,
+      32,
+      128,
+      512
+    ],
+    "epoch_permutations": "NumPy default_rng(seed), fresh permutation each32 updates",
+    "optimizer": {
+      "name": "AdamW",
+      "lr": 0.002,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "epsilon": 1e-8,
+      "weight_decay": 0.01,
+      "foreach": false
+    },
+    "gradient_clip": {
+      "max_norm": 1,
+      "error_if_nonfinite": true,
+      "foreach": false
+    },
+    "head_expression": "F.normalize(F.linear(x-c,a),dim=1,eps=1e-7)",
+    "loss": "Original objective.__code__, shallow copied original globals with only dev=CPU override"
+  },
+  "selection": "Outer-owned DEV only; every fixed snapshot is emitted before advancing, failed prefixes retained.",
+  "controls": {
+    "expected": 3,
+    "actual": 0,
+    "manufactured_torch_training": true,
+    "private_models": false
+  },
+  "changes_from_unexecuted_7574_baseline": [
+    "Original loss sum(pair losses)/6 code instead of a stack.mean rewrite.",
+    "F.linear instead of a manual matrix multiply for the stock readout path.",
+    "Explicit foreachFalse clipping; synchronized no-grad snapshot sink and global CPU RNG restoration."
+  ],
+  "original_training_trajectory_reproduced": false,
+  "actual_private_source_or_cache_binding": null,
+  "actual_executor_profile": null,
+  "actual_checkpoint_training_trials": 0,
+  "original_source_authority_established_here": false,
+  "quality_or_NDU_improvement_proven": false,
+  "production_adoption": false
+}

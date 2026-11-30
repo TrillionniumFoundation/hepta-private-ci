@@ -1,0 +1,59 @@
+name: WSP source-loss head training controls
+on:
+  pull_request:
+    paths:
+      - 'qualification/wsp_controlled_head_training_20261130/**'
+      - '.github/workflows/wsp-controlled-head-training.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: qualification/wsp_controlled_head_training_20261130
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: '${{ github.event.pull_request.head.sha || github.sha }}'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install fixed CPU-only control dependencies
+        run: |
+          python -m pip install --no-cache-dir --retries 0 numpy==2.3.5
+          python -m pip install --no-cache-dir --retries 0 torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Authenticate complete source and dependencies
+        run: |
+          set -euo pipefail
+          python -B - <<'PY'
+          import hashlib,json,urllib.request
+          from pathlib import Path
+          p=json.loads(Path("PROTOCOL.json").read_bytes())
+          for name,pin in p["source_files"].items():
+              assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==pin
+          for name,item in p["dependencies"].items():
+              url="https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/"+item["commit"]+"/"+item["path"]
+              with urllib.request.urlopen(url,timeout=20) as response:
+                  raw=response.read(65537)
+              assert len(raw)<=65536 and hashlib.sha256(raw).hexdigest()==item["sha256"]
+              Path(name+".py").write_bytes(raw)
+          PY
+      - name: Execute three genuine manufactured gradient controls
+        run: |
+          set -euo pipefail
+          python -B -m unittest -v test_controlled_head_training.py 2>&1 | tee CONTROL.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-loss-head-training-controls
+          path: qualification/wsp_controlled_head_training_20261130/CONTROL.log
+          retention-days: 30
