@@ -1,0 +1,68 @@
+{
+  "schema": "hepta-seen437-numpy213-failure-audit-control-verification-v1",
+  "status": "PASS_NEW_FAILURE_AUDIT_CONTROL_ONLY",
+  "source_commit": "50a365511a8fb1bcb5b00d8648ea95ccc2127b23",
+  "run_id": 46474429303,
+  "job_id": 142044635119,
+  "run_attempt": 1,
+  "tests_run": 1,
+  "prior_three_controls_not_repeated": true,
+  "prior_three_source": "9b4a7b5e6b44bff40167f73e755f6e9603fa49e1",
+  "source_change": {
+    "path": "seen_run.py",
+    "bytes": 7668,
+    "sha256": "38308fe92144a07fb83347481d24b279b4bbc3bafdc1812211e16aefc6af5243",
+    "description": "Initialize unknown context/audit as None; on failure retain current original arithmetic_audit if context exists; preserve original exception and completed work."
+  },
+  "unchanged_numerical_sources": {
+    "seen_inputs": "507d32a9d063e01e10e3a5adc09550953c62d5ee6db64f28f7bdb5c42bfd5db5",
+    "seen_replay": "8c9c81d98491857c5cb2d1c83964a45e98175b0c21c5145ad688120108043017"
+  },
+  "original_job_log": {
+    "bytes": 21436,
+    "sha256": "1c596d07e8c78714b7d6e847c5fa596767623f82d49e76e6acf2374a94a0bedf"
+  },
+  "machine_receipt": {
+    "bytes": 3234,
+    "sha256": "489a9f488285097500e52fb57e8f00761c9389155ef9620ec851cb12aa2f08ec",
+    "extraction": "Original full JSON log line with timestamp removed, original terminal LF retained; no JSON reserialization"
+  },
+  "cost": {
+    "self_cpu_cumulative_seconds": 0.20569518,
+    "wall_tests_seconds": 0.0843346410000052
+  },
+  "scope": "Test interpreter cumulative SELF CPU includes imports, wall begins after imports; CI setup/pip/final tail CPU unknown.",
+  "control": {
+    "real_entry_exception_path": true,
+    "real_original_six_source_AST_context": true,
+    "real_checked_mm_calls": 1,
+    "controlled_seams": [
+      "Manufactured three-state46-member archives replace original-data pins",
+      "Protocol freeze and Python-minor admission are explicitly injected to reach the real entry exception branch on the3.12.3 control runner"
+    ],
+    "failing_call_new_H": 0,
+    "failing_call_new_head": 0,
+    "failing_call_new_DP": 0,
+    "fixture_preparation_H": 1,
+    "fixture_preparation_head": 3,
+    "fixture_preparation_F64_DP": 3,
+    "fixture_preparation_exact_certificates": 2,
+    "fixture_preparation_exact_DP": 4,
+    "not_provider_or_source_authority_proof": true
+  },
+  "environment": {
+    "numpy": "2.1.3",
+    "python": "3.12.3"
+  },
+  "actual_seen437": 0,
+  "actual_private_checkpoints": 0,
+  "provider_calls": 0,
+  "entropy_draws": 0,
+  "actual_new_numeric_capsule": null,
+  "production_adoption": false,
+  "static_review": {
+    "bytes": 3129,
+    "sha256": "03f4ab426b434acce54776b45e0a3c8ac4cc538096a3c4e44990876142d3831c",
+    "source_scope_only": true
+  }
+}
