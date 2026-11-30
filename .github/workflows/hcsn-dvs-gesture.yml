@@ -1,0 +1,105 @@
+name: HCSN on untouched-subject DVS gesture clips
+on:
+  push:
+    branches: ['research/hcsn-functional-metric-20261129']
+    paths:
+      - '.github/workflows/hcsn-dvs-gesture.yml'
+      - 'qualification/hcsn_dvs_gesture_20261129/prepare.py'
+      - 'qualification/hcsn_dvs_gesture_20261129/study.py'
+      - 'qualification/hcsn_dvs_gesture_20261129/setup.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+jobs:
+  training-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load frozen train preprocessing and check event release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/${GITHUB_REPOSITORY}/contents/qualification/hcsn_dvs_gesture_20261129/prepare.py?ref=$GITHUB_SHA" > prepare.py
+          python -m pip install -q numpy==2.2.6
+          /usr/bin/time -f '%e %U %S %M' -o train-time.txt python prepare.py --split train --directory data
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hcsn-dvs-train-features
+          path: |
+            data/train.npz
+            data/train.json
+          if-no-files-found: error
+  fit:
+    needs: training-data
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [71, 137, 263]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load fixed reference, experiment and CPU libraries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/${GITHUB_REPOSITORY}/contents/qualification/hcsn_dvs_gesture_20261129/setup.sh?ref=$GITHUB_SHA" > setup.sh
+          bash setup.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: hcsn-dvs-train-features
+          path: data
+      - name: Train all five neural models and seal the strong direct readout
+        run: |
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/work" /usr/bin/time -o fit-time.txt -f '%e %U %S %M' python work/study.py fit --train data --seed ${{ matrix.seed }} --out models
+          cp fit-time.txt models/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hcsn-dvs-fit-${{ matrix.seed }}
+          path: models/
+          if-no-files-found: error
+  score:
+    needs: fit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load the same pinned compiled stack and evaluation code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/${GITHUB_REPOSITORY}/contents/qualification/hcsn_dvs_gesture_20261129/setup.sh?ref=$GITHUB_SHA" > setup.sh
+          bash setup.sh
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hcsn-dvs-fit-*
+          path: checkpoints
+      - name: Open all held clips and score sealed predictions
+        run: |
+          set -eu
+          mkdir fits
+          for seed in 71 137 263; do
+            mv "checkpoints/hcsn-dvs-fit-$seed" "fits/$seed"
+          done
+          /usr/bin/time -o held-binning-time.txt -f '%e %U %S %M' python work/prepare.py --split test --directory held
+          PYTHONPATH="$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/work" /usr/bin/time -o scoring-time.txt -f '%e %U %S %M' python work/study.py evaluate --test held --fits fits --out result
+          cp held/test.json held-binning-time.txt scoring-time.txt result/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hcsn-dvs-sealed-scores
+          path: result/
+          if-no-files-found: error
