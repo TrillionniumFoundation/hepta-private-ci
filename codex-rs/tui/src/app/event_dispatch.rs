@@ -691,8 +691,34 @@ impl App {
                                 .send(AppEvent::Exit(ExitMode::ShutdownFirst));
                         }
                         Err(error) => {
-                            self.chat_widget
-                                .add_error_message(format!("Failed to interrupt task: {error}"));
+                            // The task can finish while the exit menu is open. A rejected
+                            // interrupt is not itself an acknowledgement: reconcile the
+                            // same thread with the server before accepting an idle exit.
+                            let no_active_turn = matches!(
+                                &error,
+                                TypedRequestError::Server { method, source }
+                                    if method == "turn/interrupt"
+                                        && source.code == -32600
+                                        && source.message == "no active turn to interrupt"
+                            );
+                            if no_active_turn
+                                && app_server
+                                    .thread_read(thread_id, /*include_turns*/ false)
+                                    .await
+                                    .is_ok_and(|thread| {
+                                        thread.id == thread_id.to_string()
+                                            && matches!(
+                                                thread.status,
+                                                codex_app_server_protocol::ThreadStatus::Idle
+                                            )
+                                    })
+                            {
+                                self.app_event_tx
+                                    .send(AppEvent::Exit(ExitMode::ShutdownFirst));
+                            } else {
+                                self.chat_widget
+                                    .add_error_message(format!("Failed to interrupt task: {error}"));
+                            }
                         }
                     }
                 }

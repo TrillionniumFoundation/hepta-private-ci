@@ -230,6 +230,78 @@ async fn exit_interrupts_before_requesting_shutdown() -> Result<()> {
         app_event_rx.try_recv(),
         Ok(AppEvent::Exit(ExitMode::ShutdownFirst))
     );
+    // An exit event alone must not count as a successful active interruption.
+    // Require the original server's terminal event for this exact turn.
+    let completed = time::timeout(Duration::from_secs(/*secs*/ 5), async {
+        loop {
+            let event = app_server
+                .next_event()
+                .await
+                .expect("app-server event stream should remain open");
+            if let codex_app_server_client::AppServerEvent::ServerNotification(notification) = event
+                && let ServerNotification::TurnCompleted(notification) = notification.as_ref()
+                && notification.thread_id == thread_id.to_string()
+                && notification.turn.id == turn_id
+            {
+                break notification.turn.status.clone();
+            }
+        }
+    })
+    .await
+    .expect("app-server should emit the interrupted turn's terminal event");
+    assert_eq!(completed, TurnStatus::Interrupted);
+    Ok(())
+}
+
+#[tokio::test]
+async fn exit_reconciles_stale_running_view_with_idle_server() -> Result<()> {
+    let (mut app, mut app_event_rx, mut op_rx) = make_test_app_with_channels().await;
+    prepare_running_local_daemon(&mut app)?;
+    let (mut app_server, mut tui) =
+        prepare_background_exit_test(&app, &mut app_event_rx, &mut op_rx).await?;
+    let started = app_server
+        .start_thread(app.chat_widget.config_ref())
+        .await?;
+    let thread_id = started.session.thread_id;
+    let actual = app_server
+        .thread_read(thread_id, /*include_turns*/ false)
+        .await?;
+    assert_matches!(actual.status, codex_app_server_protocol::ThreadStatus::Idle);
+
+    // The stale UI cache is intentional; the server is a real, loaded idle thread.
+    app.active_thread_id = Some(thread_id);
+    app.chat_widget
+        .handle_thread_session(started.session.clone());
+    app.thread_event_channels.insert(
+        thread_id,
+        ThreadEventChannel::new_with_session(
+            THREAD_EVENT_CHANNEL_CAPACITY,
+            started.session,
+            vec![test_turn("stale-turn", TurnStatus::InProgress, Vec::new())],
+        ),
+    );
+    app.chat_widget.handle_server_notification(
+        turn_started_notification(thread_id, "stale-turn"),
+        /*replay_kind*/ None,
+    );
+    while app_event_rx.try_recv().is_ok() {}
+    while op_rx.try_recv().is_ok() {}
+    let control = app
+        .handle_event(
+            &mut tui,
+            &mut app_server,
+            AppEvent::RunningTaskExit {
+                action: RunningTaskExitAction::Exit,
+                thread_id,
+            },
+        )
+        .await?;
+    assert_matches!(control, AppRunControl::Continue);
+    assert!(op_rx.try_recv().is_err());
+    assert_matches!(
+        app_event_rx.try_recv(),
+        Ok(AppEvent::Exit(ExitMode::ShutdownFirst))
+    );
     Ok(())
 }
 
