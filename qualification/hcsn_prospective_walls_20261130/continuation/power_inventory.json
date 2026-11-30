@@ -1,0 +1,91 @@
+{
+  "utc": "2026-11-30T06:05:03Z",
+  "hwmon": [
+    {
+      "node": "hwmon12",
+      "name": "amdgpu",
+      "fields": {
+        "in1_label": "vddnb",
+        "in0_input": "0",
+        "power1_label": "PPT",
+        "in1_input": "0",
+        "power1_average": "82585000",
+        "power1_input": "82585000",
+        "in0_label": "vddgfx"
+      },
+      "driver": [
+        "DRIVER=amdgpu",
+        "PCI_ID=1002:1586"
+      ]
+    },
+    {
+      "node": "hwmon3",
+      "name": "BAT0",
+      "fields": {
+        "in0_input": "17420",
+        "power1_input": "0"
+      },
+      "driver": []
+    },
+    {
+      "node": "hwmon6",
+      "name": "ucsi_source_psy_USBC000:001",
+      "fields": {
+        "in0_input": "0",
+        "curr1_input": "3000"
+      },
+      "driver": []
+    },
+    {
+      "node": "hwmon7",
+      "name": "ucsi_source_psy_USBC000:002",
+      "fields": {
+        "in0_input": "0",
+        "curr1_input": "0"
+      },
+      "driver": []
+    },
+    {
+      "node": "hwmon8",
+      "name": "k10temp",
+      "fields": {},
+      "driver": [
+        "DRIVER=k10temp",
+        "PCI_ID=1022:12BB"
+      ]
+    }
+  ],
+  "powercap": [
+    {
+      "node": "intel-rapl:0:0",
+      "name": "core",
+      "energy": "unreadable:13",
+      "range": "65532610987"
+    },
+    {
+      "node": "intel-rapl",
+      "name": "unreadable:2",
+      "energy": "unreadable:2",
+      "range": "unreadable:2"
+    },
+    {
+      "node": "intel-rapl:0",
+      "name": "package-0",
+      "energy": "unreadable:13",
+      "range": "65532610987"
+    }
+  ],
+  "drm": [
+    {
+      "card": "card1",
+      "driver": [
+        "DRIVER=amdgpu",
+        "PCI_ID=1002:1586"
+      ],
+      "gpu_busy": "76",
+      "metrics": true,
+      "drm_holders_available": true
+    }
+  ],
+  "kfd_proc_exists": true
+}
