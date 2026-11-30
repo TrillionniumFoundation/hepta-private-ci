@@ -18,6 +18,7 @@ def main():
     for k in ['candidates','cache','out','manifest']:ap.add_argument('--'+k,type=Path,required=True)
     ap.add_argument('--start',type=int,default=0)
     ap.add_argument('--limit',type=int,default=24)
+    ap.add_argument('--history',action='store_true')
     a=ap.parse_args();a.cache.mkdir(exist_ok=True)
     ordered=json.loads(a.candidates.read_text())['ordered'][a.start:]
     def obtain(item):
@@ -39,7 +40,7 @@ def main():
                         with h5py.File(dest) as h:
                             ver=pipeline_version(h)
                             for s in meta['sweeps']:
-                                rr,ff=scan(h,s,ver);rows.extend(rr);freq+=ff
+                                rr,ff=scan(h,s,ver,history=a.history);rows.extend(rr);freq+=ff
                         if rows:
                             output=dict(specimen=spec,nwb_sha256=rec['sha256'],rows=rows,prefix_hits=freq.tolist())
                         else:rec.update(eligible=False,reason='no eligible causal landmark')

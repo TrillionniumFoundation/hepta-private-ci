@@ -106,7 +106,7 @@ def score_phys(q,g):
 
 
 def fit_base(g):
-    hazard=optimize(dict(g,design=g['design6']),np.r_[-5.,np.zeros(5)],True)
+    hazard=optimize(dict(g,design=g['design6']),np.r_[-5.,np.zeros(g['design6'].shape[1]-1)],True)
     alive=~g['event'];P=g['design6'][alive];y=np.log(g['y'][alive]/g['x'][alive]);w=g['weights'][alive]
     w=w/w.sum();b=np.linalg.solve(P.T@(w[:,None]*P),P.T@(w*y))
     sd=np.sqrt(w@((y-P@b)**2));assert sd>0

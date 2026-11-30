@@ -11,7 +11,7 @@ import numpy as np
 from force_acquire import pipeline_version
 
 
-def scan(h,sw,ver):
+def scan(h,sw,ver,history=False):
     key='Sweep_'+str(sw['sweep']);g=h['acquisition/timeseries'][key]
     fs=float(g['starting_time'].attrs['rate']);assert fs==sw['rate_hz']
     v=np.asarray(g['data'],float)*1000*(float(g['data'].attrs['conversion']) if ver>=(1,1) else 1.)
@@ -36,13 +36,22 @@ def scan(h,sw,ver):
             prefix+=(t<=np.array([1.,5.,20.])+1e-9)
         y=0. if ev else (-40.-path[-1])/20
         assert ev or y>0
-        out.append([(-40.-path[0])/20,i,-1+(pc+.5)/2,t,int(ev),y,int(sw['sweep'])])
+        row=[(-40.-path[0])/20,i,-1+(pc+.5)/2,t,int(ev),y,int(sw['sweep'])]
+        if history:
+            level=v[start-smooth+1:start+1].mean()
+            for ms in (2,8):
+                old=start-round(ms*.001*fs)
+                prior=v[old-smooth+1:old+1].mean()
+                if not np.isfinite(prior):raise ValueError('missing causal voltage')
+                row.append(float(np.arcsinh((level-prior)/ms)))
+        out.append(row)
     return out,prefix
 
 
 def main():
     ap=argparse.ArgumentParser()
     for k in ['manifest','role','output']:ap.add_argument('--'+k,required=True)
+    ap.add_argument('--history',action='store_true')
     a=ap.parse_args();catalog=json.loads(Path(a.manifest).read_text())['records']
     def recover(s):
         with TemporaryDirectory() as tmp:
@@ -58,7 +67,7 @@ def main():
             with h5py.File(p) as h:
                 ver=pipeline_version(h);rows=[];freq=np.zeros(3,int)
                 for sw in s['sweeps']:
-                    data,prefix=scan(h,sw,ver);rows.extend(data);freq+=prefix
+                    data,prefix=scan(h,sw,ver,history=a.history);rows.extend(data);freq+=prefix
         return str(s['donor']),dict(specimen=s['specimen'],nwb_sha256=s['sha256'],rows=rows,prefix_hits=freq.tolist())
     targets=[s for s in catalog if s['selected'] and s['role']==a.role]
     with ThreadPoolExecutor(3) as workers:out=dict(workers.map(recover,targets))
