@@ -1,0 +1,65 @@
+{
+  "schema": "hepta-fixed-upper-schedule-pure-contract-v1",
+  "status": "PURE_CONTROLS_NO_ENTROPY",
+  "source_sha256": {
+    "upper_schedule.py": "58e6e6c9340fea0b0cf288cee9834d5c6be73c99a1608b8bd4ba3f329a1b303f",
+    "test_upper_schedule.py": "dad04ae44ef07445bdd7ab6fa1cf8339865f12dfd584d5893bafb83edf76ba86",
+    "upper_cohort.py": "f466536d075ab6ab6f82b4a6ad7071cfc1bafb807aaa1d6cd5d1d1e55dde1615"
+  },
+  "research_dependency_sha256": {
+    "qualification/wsp_renewal_upper_paired_20261129/paired_world.py": "79e06d5f109364f81dbd0a1de4d574aadf14e3e71717616efbce248c02f8752e",
+    "qualification/wsp_renewal_upper_paired_20261129/paired_retention.py": "34ae5ce20b293615f4e4320e990a716018b2924aabae6d24546f3ac479383aa0"
+  },
+  "original_commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+  "original_sources": [
+    {
+      "path": "tools/hcsn/wsp_20261122_next/vendor/public_sampling.py",
+      "sha256": "ba9a39e0581bbbbae41c4bf4b30b4acd14553c932752afb385851905b4fc2de7"
+    },
+    {
+      "path": "tools/hcsn/wsp_20261122_next/vendor/data_contract.py",
+      "sha256": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+    }
+  ],
+  "design_commit": "e5c34f79db569c32d617c844117a14756b0e8c11",
+  "design_sha256": "64fed3780f7f30e2dd70fab220858f748e9b7b7ecf9538c5499aa4a25220b1d4",
+  "strata": [
+    {
+      "fit": 11,
+      "domain": "IID",
+      "n": 512
+    },
+    {
+      "fit": 11,
+      "domain": "OOD",
+      "n": 512
+    },
+    {
+      "fit": 23,
+      "domain": "IID",
+      "n": 512
+    },
+    {
+      "fit": 23,
+      "domain": "OOD",
+      "n": 512
+    }
+  ],
+  "supplied_seed_bytes": 65536,
+  "per_world_seed_bytes": 32,
+  "whole_schedule_bytes_cap": 4194304,
+  "history_count": 4276,
+  "schedule_fields": "Supplied by the outer only from authenticated original adca7eed protocol; no guessed list in this component.",
+  "seed_rule": "Fixed disjoint block -> little-endian integer -> new NumPy2.3.5 PCG64 -> original public_world, without seed_for or master stream.",
+  "collision": "Abort whole fixed draw and retain rejected caller-owned row; no replacement, retry or inferential claim.",
+  "prefix": "Every returned public schedule is appended before validation and budget; incomplete tables cannot be resumed.",
+  "api": "build_table(entropy,history_raw,history_pin,cohort_sha256,schedule_fields,rows,work,budget)",
+  "new_controls": 4,
+  "manufactured_seed_blocks": "Integers1..2048 encoded in32 little-endian bytes, never OS entropy.",
+  "actual_fresh_entropy_draws": 0,
+  "actual_graph_builds": 0,
+  "actual_model_calls": 0,
+  "actual_fresh_scientific_worlds": 0,
+  "authority": "Source/cohort/history/entropy freshness, durable sealing and statistical eligibility are all false until separately qualified by the complete real outer.",
+  "old_paired_and_cohort_controls_rerun": false
+}

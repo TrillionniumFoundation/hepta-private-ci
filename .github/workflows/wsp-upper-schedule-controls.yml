@@ -1,0 +1,53 @@
+name: WSP complete seed-table schedule controls
+on:
+  push:
+    branches: [research/wsp-renewal-upper-schedule-controls-20261130]
+    paths:
+      - 'qualification/wsp_renewal_upper_cohort_20261129/**'
+      - '.github/workflows/wsp-upper-schedule-controls.yml'
+permissions:
+  contents: read
+jobs:
+  schedule-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Authenticate original sampler and run only four new manufactured controls
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          python -B - <<'PY'
+          import ast,hashlib,json,os,pathlib,subprocess,sys,urllib.request
+          root=pathlib.Path("qualification/wsp_renewal_upper_cohort_20261129")
+          p=json.loads((root/"SCHEDULE_PROTOCOL.json").read_text())
+          assert p["status"]=="PURE_CONTROLS_NO_ENTROPY"
+          for name,expected in p["source_sha256"].items():
+              raw=(root/name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==expected
+              ast.parse(raw,filename=name)
+          for name,expected in p["research_dependency_sha256"].items():
+              assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==expected
+          vendor=pathlib.Path(os.environ["RUNNER_TEMP"])/"schedule-original-source"
+          vendor.mkdir(exist_ok=False)
+          for row in p["original_sources"]:
+              url="https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/"+p["original_commit"]+"/"+row["path"]
+              with urllib.request.urlopen(url,timeout=30) as response:
+                  raw=response.read(65537)
+              assert len(raw)<=65536 and hashlib.sha256(raw).hexdigest()==row["sha256"]
+              (vendor/pathlib.Path(row["path"]).name).write_bytes(raw)
+          paired=pathlib.Path("qualification/wsp_renewal_upper_paired_20261129")
+          env=dict(os.environ,PYTHONPATH=os.pathsep.join((str(root),str(paired),str(vendor))))
+          subprocess.run([sys.executable,"-B","-m","unittest","discover","-s",str(root),"-p","test_upper_schedule.py","-v"],check=True,env=env)
+          print("manufactured_seed_blocks_only actual_entropy=0 graph_builds=0 model_calls=0 old_controls_not_rerun=true")
+          PY
+          git diff --check
+          git diff --exit-code
