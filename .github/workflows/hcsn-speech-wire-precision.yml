@@ -1,0 +1,55 @@
+name: HCSN speech boundary precision
+on:
+  push:
+    branches: ['research/hcsn-prospective-walls-037661']
+    paths:
+      - 'qualification/hcsn_prospective_walls_20261130/speech/precision.py'
+      - '.github/workflows/hcsn-speech-wire-precision.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load original reference, speech encoder and three sealed readouts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p hepta_spiking
+          fetch() {
+            gh api --method GET -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/$1" -f ref="$2" > "$3"
+          }
+          snap=ba9be465beb70fe5e3887157aa48d571ab5d6123
+          for name in __init__.py pricing.py network.py; do
+            fetch "qualification/hcsn-reference/hepta_spiking/$name" 896a2432ce7170cdd6ee2c39be4b830d3f83ae61 "hepta_spiking/$name"
+          done
+          fetch qualification/hcsn_time_consistency_20261129/torch_fv.py 2715eca9c45f9f53c4e8b17c0fb07d55fbc29dff torch_fv.py
+          fetch qualification/hcsn_spoken_arabic_20261129/study.py "$snap" study.py
+          prefix=qualification/hcsn_boundary_stream_20261129
+          fetch "$prefix/stream.py" "$snap" stream.py
+          fetch qualification/hcsn_prospective_walls_20261130/speech/precision.py "$GITHUB_SHA" precision.py
+          for pair in '71 15336825589' '137 15336044941' '263 15336582306'; do
+            read -r seed artifact <<< "$pair"
+            gh api "repos/$GITHUB_REPOSITORY/contents/$prefix/input/$seed/original.pt?ref=$snap" --jq .content | base64 -d > "parent$seed.pt"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "stream$seed.zip"
+          done
+      - name: Install original CPU stack
+        run: |
+          python -m pip install -q numpy==2.2.6 scipy==1.15.3
+          python -m pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Compare four terminal wire precisions
+        run: python precision.py .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hcsn-speech-wire-precision
+          path: precision.json
