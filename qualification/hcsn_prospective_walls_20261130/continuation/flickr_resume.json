@@ -1,0 +1,93 @@
+{
+  "scope": "Re-entry of the existing 1,000,244 parameter, three-seed, four-arm Flickr8k experiment. Checkpoint-only evidence of new optimization. The original budget is 73,440 synchronized optimizer seconds before held-out evaluation.",
+  "run_identity": {
+    "input_sha256": "1a3e7b76585206637fb3137ab241acb218bd2edac90a32a9f0f0f72ae78f0b32",
+    "bundle_sha256": "6f552a1004fb5939d97fbc5da700bd8e503457823081814d5b9fcda0f81917e1",
+    "existing_owner_bridge_sha256": "f5e4c656964724beb69a81f28ad6b5664e513a1afbc7d702985b1d77ff54fee0",
+    "reentered_utc": "2026-11-30T04:40:28Z",
+    "device": "AMD Radeon 8060S Graphics",
+    "hip": "7.15.26333",
+    "original_owner": {
+      "pid": 3598659,
+      "process_start_ticks": 4893859,
+      "lock_inode": 36591063
+    },
+    "numerical_flock": {
+      "pid": 37968,
+      "lock_inode": 40376791
+    },
+    "gpu_worker_pid": 37969,
+    "retained_terminal_running_at_observation": true,
+    "confirmed_previous_bridge_terminal_exit": 0
+  },
+  "restored_seed_1543": [
+    {
+      "arm": "full",
+      "step": 70,
+      "active_s": 60.40458960298565,
+      "s60_sha256": "feb2bf51f2ea96a10574d2c399a6014c7c8247d487309d8943c03e48214d1114"
+    },
+    {
+      "arm": "noprice",
+      "step": 124,
+      "active_s": 60.32262571899628,
+      "s60_sha256": "9d459f053ece074390d15cf86bcb6dada3f2c342008e3020ef003ac5fbb3eb82"
+    },
+    {
+      "arm": "lif",
+      "step": 534,
+      "active_s": 60.03819905393175,
+      "s60_sha256": "06b55bc181d478e3591f99bebd3d68ea3f85fa46e19d0454ef0036cac4b91bf0"
+    },
+    {
+      "arm": "attention",
+      "step": 930,
+      "active_s": 60.02784076902026,
+      "s60_sha256": "ca95da5cd97eb82728c2dd8fda47cccd55a8148214565373f5889d151ae9dc81"
+    }
+  ],
+  "new_work": {
+    "seed": 1559,
+    "arm": "noprice",
+    "before": {
+      "utc": "2026-11-30T03:44:17Z",
+      "step": 0,
+      "active_s": 0,
+      "progress_json_sha256": "d16841da9c3deb51c9493558c465c024801f572127bce2bfb0eb6d7641400210"
+    },
+    "after": [
+      {
+        "utc": "2026-11-30T04:41:02Z",
+        "step": 64,
+        "active_s": 31.12294300798385,
+        "last_loss": 3.152070999145508,
+        "progress_json_sha256": "41b94f532b84a4ec8719e18971ec3f8ccb28871391dde878d633ffb0e9109766",
+        "points": {
+          "direct": {
+            "sha256": "b8ad355832f018e8275d5e1ccd3ffc5fcd81e8a39d7064c5aa14b83d7e59b88a",
+            "step": 0,
+            "active_s": 0
+          },
+          "u16": {
+            "sha256": "18921369e25b0b26065102fdd14d849358c6d932b3a7c9ad2b4f35937ac6a4dc",
+            "active_s": 10.327497294987552,
+            "step": 16
+          },
+          "u64": {
+            "sha256": "966c34aac798b7ae66280250c2a9d0da417fd162b62b1b296288dad9d19f1b07",
+            "active_s": 31.12294300798385,
+            "step": 64
+          }
+        },
+        "physical_weight_check": {
+          "name": "u64.pt",
+          "sha256": "966c34aac798b7ae66280250c2a9d0da417fd162b62b1b296288dad9d19f1b07",
+          "size_bytes": 4199097,
+          "mtime_unix_ns": "1796013662812468975"
+        }
+      }
+    ]
+  },
+  "scheduling": "The original owner identity is pinned. The helper acquires the existing exclusive numerical lease and launches the hash-pinned original guard/worker. It yields when the pre-existing short workspace appears, the original owner changes, or the genuine reconciliation release exists. A retained monitor reconciles the same original registration, including after cooperative pauses. Missing short directory or short terminal identity did not establish short successful completion.",
+  "endpoint": "No held-out metrics have been claimed from these partial checkpoints."
+}
