@@ -1,0 +1,606 @@
+{
+  "pricing_sha256": {
+    "pricing.py": "fd5b687c3fc28cdd1451260d1f31cacf2b77e474e672466d47d2c06f300a1c35",
+    "put_pricing.py": "f95f801fb0f80933bd3058ced4f40f1aafe9c8f9e5a0b0daabd843d53960c7ac"
+  },
+  "contract": {
+    "r": 0.08,
+    "payout": 0.02,
+    "sigma": 0.23,
+    "tax": 0.27,
+    "recovery": 0.6,
+    "coupon": 6.39,
+    "principal": 61.68,
+    "maturity": 1.0,
+    "premium": 0.01
+  },
+  "pricing_checks": {
+    "B": 67.44151539060366,
+    "gamma": 2.485378370826242,
+    "K": 94.57682652964094,
+    "max_interpolation_abs_equity": 3.820122509068293e-10,
+    "max_interpolation_abs_credit": 5.954364779015009e-11,
+    "wall_equity": 0.0,
+    "wall_equity_right_derivative": 0.0,
+    "wall_credit_right_derivative": -1.6086887904145089,
+    "wall_credit_left_derivative": -0.6476233913480501,
+    "wall_normalized_put_derivative": -0.7130871045822952,
+    "finite_put_fd_max_abs": 1.0983815246223827e-10,
+    "finite_put_tail_and_grid_error": 3.376234292140623e-10,
+    "finite_credit_fd_max_abs": 9.116373628215158e-11,
+    "finite_credit_tail_and_grid_error": 3.68910180181814e-10
+  },
+  "runs": [
+    {
+      "task": "digits",
+      "seed": 1,
+      "models": {
+        "finite_put": {
+          "train_s": 1.045515277000959,
+          "pre_test": [
+            0.9475,
+            0.12
+          ],
+          "pre_val": [
+            0.96,
+            0.11
+          ],
+          "parameters": 2190,
+          "edit_test": [
+            0.9475,
+            0.62
+          ]
+        },
+        "finite_credit": {
+          "train_s": 1.498598136997316,
+          "pre_test": [
+            0.9425,
+            0.1125
+          ],
+          "pre_val": [
+            0.965,
+            0.11
+          ],
+          "parameters": 2190,
+          "edit_test": [
+            0.9425,
+            0.63
+          ]
+        }
+      }
+    },
+    {
+      "task": "digits",
+      "seed": 2,
+      "models": {
+        "finite_put": {
+          "train_s": 0.8914384960007737,
+          "pre_test": [
+            0.9525,
+            0.0875
+          ],
+          "pre_val": [
+            0.935,
+            0.09
+          ],
+          "parameters": 2190,
+          "edit_test": [
+            0.945,
+            0.63
+          ]
+        },
+        "finite_credit": {
+          "train_s": 1.2479136680049123,
+          "pre_test": [
+            0.955,
+            0.0925
+          ],
+          "pre_val": [
+            0.92,
+            0.09
+          ],
+          "parameters": 2190,
+          "edit_test": [
+            0.9425,
+            0.6275
+          ]
+        }
+      }
+    },
+    {
+      "task": "digits",
+      "seed": 3,
+      "models": {
+        "finite_put": {
+          "train_s": 0.8357717289982247,
+          "pre_test": [
+            0.9725,
+            0.15
+          ],
+          "pre_val": [
+            0.98,
+            0.16
+          ],
+          "parameters": 2190,
+          "edit_test": [
+            0.95,
+            0.6775
+          ]
+        },
+        "finite_credit": {
+          "train_s": 1.2434819959962624,
+          "pre_test": [
+            0.97,
+            0.145
+          ],
+          "pre_val": [
+            0.98,
+            0.15
+          ],
+          "parameters": 2190,
+          "edit_test": [
+            0.945,
+            0.675
+          ]
+        }
+      }
+    },
+    {
+      "task": "digits",
+      "seed": 4,
+      "models": {
+        "finite_put": {
+          "train_s": 0.8223653439999907,
+          "pre_test": [
+            0.9725,
+            0.1125
+          ],
+          "pre_val": [
+            0.95,
+            0.12
+          ],
+          "parameters": 2190,
+          "edit_test": [
+            0.9625,
+            0.7375
+          ]
+        },
+        "finite_credit": {
+          "train_s": 1.2696865300022182,
+          "pre_test": [
+            0.9725,
+            0.1075
+          ],
+          "pre_val": [
+            0.95,
+            0.105
+          ],
+          "parameters": 2190,
+          "edit_test": [
+            0.9525,
+            0.73
+          ]
+        }
+      }
+    },
+    {
+      "task": "digits",
+      "seed": 5,
+      "models": {
+        "finite_put": {
+          "train_s": 0.9289187209942611,
+          "pre_test": [
+            0.9475,
+            0.0975
+          ],
+          "pre_val": [
+            0.955,
+            0.1
+          ],
+          "parameters": 2190,
+          "edit_test": [
+            0.935,
+            0.595
+          ]
+        },
+        "finite_credit": {
+          "train_s": 1.437870866000594,
+          "pre_test": [
+            0.94,
+            0.095
+          ],
+          "pre_val": [
+            0.955,
+            0.105
+          ],
+          "parameters": 2190,
+          "edit_test": [
+            0.9425,
+            0.595
+          ]
+        }
+      }
+    },
+    {
+      "task": "events",
+      "seed": 1,
+      "models": {
+        "finite_put": {
+          "train_s": 2.8143570899992483,
+          "pre_test": [
+            0.9825,
+            0.31125
+          ],
+          "pre_val": [
+            0.9735576923076923,
+            0.3605769230769231
+          ],
+          "parameters": 982,
+          "edit_test": [
+            0.905,
+            0.6
+          ]
+        },
+        "finite_credit": {
+          "train_s": 3.3862869369986583,
+          "pre_test": [
+            0.98125,
+            0.3275
+          ],
+          "pre_val": [
+            0.9759615384615384,
+            0.3581730769230769
+          ],
+          "parameters": 982,
+          "edit_test": [
+            0.905,
+            0.59625
+          ]
+        }
+      }
+    },
+    {
+      "task": "events",
+      "seed": 2,
+      "models": {
+        "finite_put": {
+          "train_s": 2.034289507995709,
+          "pre_test": [
+            0.9775,
+            0.38125
+          ],
+          "pre_val": [
+            0.96875,
+            0.3605769230769231
+          ],
+          "parameters": 982,
+          "edit_test": [
+            0.88375,
+            0.59875
+          ]
+        },
+        "finite_credit": {
+          "train_s": 3.14002751299995,
+          "pre_test": [
+            0.97375,
+            0.3875
+          ],
+          "pre_val": [
+            0.9783653846153846,
+            0.3557692307692308
+          ],
+          "parameters": 982,
+          "edit_test": [
+            0.88875,
+            0.5425
+          ]
+        }
+      }
+    },
+    {
+      "task": "events",
+      "seed": 3,
+      "models": {
+        "finite_put": {
+          "train_s": 1.9735554950020742,
+          "pre_test": [
+            0.97375,
+            0.36
+          ],
+          "pre_val": [
+            0.9711538461538461,
+            0.33653846153846156
+          ],
+          "parameters": 982,
+          "edit_test": [
+            0.915,
+            0.58625
+          ]
+        },
+        "finite_credit": {
+          "train_s": 2.9267104230020777,
+          "pre_test": [
+            0.96875,
+            0.32
+          ],
+          "pre_val": [
+            0.96875,
+            0.31490384615384615
+          ],
+          "parameters": 982,
+          "edit_test": [
+            0.88875,
+            0.585
+          ]
+        }
+      }
+    },
+    {
+      "task": "events",
+      "seed": 4,
+      "models": {
+        "finite_put": {
+          "train_s": 1.7929475299970363,
+          "pre_test": [
+            0.96875,
+            0.3425
+          ],
+          "pre_val": [
+            0.9639423076923077,
+            0.3269230769230769
+          ],
+          "parameters": 982,
+          "edit_test": [
+            0.86,
+            0.61
+          ]
+        },
+        "finite_credit": {
+          "train_s": 2.7526075869973283,
+          "pre_test": [
+            0.975,
+            0.34125
+          ],
+          "pre_val": [
+            0.9807692307692307,
+            0.3317307692307692
+          ],
+          "parameters": 982,
+          "edit_test": [
+            0.915,
+            0.60125
+          ]
+        }
+      }
+    },
+    {
+      "task": "events",
+      "seed": 5,
+      "models": {
+        "finite_put": {
+          "train_s": 1.7957459940007539,
+          "pre_test": [
+            0.97875,
+            0.33375
+          ],
+          "pre_val": [
+            0.9831730769230769,
+            0.3173076923076923
+          ],
+          "parameters": 982,
+          "edit_test": [
+            0.91625,
+            0.60875
+          ]
+        },
+        "finite_credit": {
+          "train_s": 2.9657920399986324,
+          "pre_test": [
+            0.975,
+            0.345
+          ],
+          "pre_val": [
+            0.9759615384615384,
+            0.31971153846153844
+          ],
+          "parameters": 982,
+          "edit_test": [
+            0.88875,
+            0.63125
+          ]
+        }
+      }
+    },
+    {
+      "task": "speech",
+      "seed": 1,
+      "models": {
+        "finite_put": {
+          "train_s": 0.8748327139983303,
+          "pre_test": [
+            0.7083333333333334,
+            0.25
+          ],
+          "pre_val": [
+            0.6333333333333333,
+            0.25
+          ],
+          "parameters": 1944,
+          "edit_test": [
+            0.4358974358974359,
+            0.34615384615384615
+          ]
+        },
+        "finite_credit": {
+          "train_s": 1.2489327129951562,
+          "pre_test": [
+            0.6987179487179487,
+            0.25
+          ],
+          "pre_val": [
+            0.6,
+            0.25
+          ],
+          "parameters": 1944,
+          "edit_test": [
+            0.4583333333333333,
+            0.358974358974359
+          ]
+        }
+      }
+    },
+    {
+      "task": "speech",
+      "seed": 2,
+      "models": {
+        "finite_put": {
+          "train_s": 0.8512336739950115,
+          "pre_test": [
+            0.7115384615384616,
+            0.2532051282051282
+          ],
+          "pre_val": [
+            0.6833333333333333,
+            0.25
+          ],
+          "parameters": 1944,
+          "edit_test": [
+            0.4358974358974359,
+            0.266025641025641
+          ]
+        },
+        "finite_credit": {
+          "train_s": 1.1539515440017567,
+          "pre_test": [
+            0.7083333333333334,
+            0.2724358974358974
+          ],
+          "pre_val": [
+            0.7,
+            0.26666666666666666
+          ],
+          "parameters": 1944,
+          "edit_test": [
+            0.42948717948717946,
+            0.2724358974358974
+          ]
+        }
+      }
+    },
+    {
+      "task": "speech",
+      "seed": 3,
+      "models": {
+        "finite_put": {
+          "train_s": 0.8444233600021107,
+          "pre_test": [
+            0.7147435897435898,
+            0.2403846153846154
+          ],
+          "pre_val": [
+            0.7166666666666667,
+            0.23333333333333334
+          ],
+          "parameters": 1944,
+          "edit_test": [
+            0.375,
+            0.2403846153846154
+          ]
+        },
+        "finite_credit": {
+          "train_s": 1.2658432979951613,
+          "pre_test": [
+            0.7211538461538461,
+            0.2403846153846154
+          ],
+          "pre_val": [
+            0.7333333333333333,
+            0.16666666666666666
+          ],
+          "parameters": 1944,
+          "edit_test": [
+            0.3717948717948718,
+            0.25961538461538464
+          ]
+        }
+      }
+    },
+    {
+      "task": "speech",
+      "seed": 4,
+      "models": {
+        "finite_put": {
+          "train_s": 0.7958834649980417,
+          "pre_test": [
+            0.6089743589743589,
+            0.25
+          ],
+          "pre_val": [
+            0.6666666666666666,
+            0.25
+          ],
+          "parameters": 1944,
+          "edit_test": [
+            0.36538461538461536,
+            0.358974358974359
+          ]
+        },
+        "finite_credit": {
+          "train_s": 1.2655592649971368,
+          "pre_test": [
+            0.6282051282051282,
+            0.25
+          ],
+          "pre_val": [
+            0.6333333333333333,
+            0.25
+          ],
+          "parameters": 1944,
+          "edit_test": [
+            0.3301282051282051,
+            0.3685897435897436
+          ]
+        }
+      }
+    },
+    {
+      "task": "speech",
+      "seed": 5,
+      "models": {
+        "finite_put": {
+          "train_s": 0.7598543560015969,
+          "pre_test": [
+            0.7628205128205128,
+            0.2467948717948718
+          ],
+          "pre_val": [
+            0.7666666666666667,
+            0.25
+          ],
+          "parameters": 1944,
+          "edit_test": [
+            0.4230769230769231,
+            0.3685897435897436
+          ]
+        },
+        "finite_credit": {
+          "train_s": 1.338194250005472,
+          "pre_test": [
+            0.7628205128205128,
+            0.2564102564102564
+          ],
+          "pre_val": [
+            0.7833333333333333,
+            0.21666666666666667
+          ],
+          "parameters": 1944,
+          "edit_test": [
+            0.4519230769230769,
+            0.3782051282051282
+          ]
+        }
+      }
+    }
+  ],
+  "reference_sha256": "a39c006d4d3da24aa85759f95d5a99ad238f1c1dc5cc49ddfeebe79a72fc1ff2"
+}
