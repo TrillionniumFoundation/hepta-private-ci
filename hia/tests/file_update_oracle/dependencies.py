@@ -96,6 +96,23 @@ def admit_workspace_sources(repo, originals):
                 observed.append({"name": "external-agent-time-source", "from": "external-time",
                                  "to": "otel-time", "complete_package_inverses": 1,
                                  "restored_files": external["predecessor_files"]})
+            if "windows_fleet_source_history" in outer:
+                fleet = outer["windows_fleet_source_history"]
+                observed.append({"name": "windows-fleet-source", "from": "windows-fleet",
+                                 "to": "otel-time", "complete_package_inverses": 1,
+                                 "restored_files": fleet["predecessor_files"]})
+            if "combined_source_history" in outer:
+                combined = outer["combined_source_history"]
+                if "dalek5_source_history" in combined:
+                    projection = combined["dalek5_source_history"]
+                    observed.append({"name": "dalek5-source", "from": "dalek5-external-and-windows-fleet",
+                                     "to": "external-and-windows-fleet",
+                                     "complete_package_inverses": projection["package_inverses"],
+                                     "restored_files": combined["projected_combined_files"]})
+                observed.append({"name": "external-and-windows-fleet-source",
+                                 "from": "external-and-windows-fleet", "to": "otel-time",
+                                 "complete_package_inverses": 2,
+                                 "restored_files": combined["predecessor_files"]})
             observed.append({"name": "otel-time-source", "from": "otel-time",
                              "to": "oauth2-epoch", "complete_package_inverses": 1,
                              "restored_files": outer["predecessor_files"]})

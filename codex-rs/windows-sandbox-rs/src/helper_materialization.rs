@@ -209,12 +209,29 @@ pub(crate) fn bundled_executable_path_for_exe(exe: &Path, file_name: &str) -> Op
         }
 
         let resource_candidate = dir.join(RESOURCES_DIRNAME).join(file_name);
-        resource_candidate.is_file().then_some(resource_candidate)
+        if resource_candidate.is_file() {
+            return Some(resource_candidate);
+        }
+
+        // Cargo puts test executables in deps and their original helper binaries
+        // in the enclosing profile. Keep this fallback limited to development
+        // builds, after the existing package and sibling lookup rules.
+        if env!("CARGO_PKG_VERSION") == DEV_BUILD_VERSION_SENTINEL
+            && dir.file_name() == Some(OsStr::new("deps"))
+        {
+            let cargo_helper = dir.parent()?.join(file_name);
+            return cargo_helper.is_file().then_some(cargo_helper);
+        }
+        None
     };
 
     // Installer bin directories can be junctions, so retry beside the real executable once.
     find(exe).or_else(|| find(&dunce::canonicalize(exe).ok()?))
 }
+
+#[cfg(test)]
+#[path = "helper_cargo_layout_tests.rs"]
+mod cargo_layout_tests;
 
 fn helper_destination_for_source(
     kind: HelperExecutable,

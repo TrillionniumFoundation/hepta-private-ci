@@ -1,0 +1,30 @@
+name: HIA Dalek successor source projection
+on:
+  push:
+    branches: [codex/hia-dalek-5-1-source-admission-20261129-57e0]
+permissions:
+  contents: read
+jobs:
+  projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          fetch-depth: 1
+      - name: Verify actual successor and exact predecessor
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin e0681c297e258796fe477e764c37828f3e494ea7
+          test "$(git rev-parse FETCH_HEAD)" = "e0681c297e258796fe477e764c37828f3e494ea7"
+          test "$(git rev-parse HEAD:codex-rs/Cargo.toml)" = "7e000ef098144c809c83c8d679d24ab775bc84e5"
+          test "$(git rev-parse HEAD:codex-rs/Cargo.lock)" = "0aef79de410ae57d5bfc09cb5bcf862ed0fe8e69"
+          test "$(git rev-parse HEAD:MODULE.bazel.lock)" = "4899bd340cb4dfa1a0d4af05a687fa59e24770ba"
+          python3 hia/tests/test_dalek5_source_history.py --repo "$PWD" --report "$RUNNER_TEMP/dalek5-projection.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dalek5-exact-source-projection
+          path: ${{ runner.temp }}/dalek5-projection.json
+          if-no-files-found: error

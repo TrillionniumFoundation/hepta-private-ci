@@ -82,7 +82,8 @@ def qualify(args, report):
         require(archive['sha256'] == native['codex_link_abi']['archive_sha256'] == frozen['archive_sha256'],
                 "qualified clock archive differs: " + name)
         archives.append(archive)
-    inventory, sources, protocol = source_custody(args.original_repo)
+    platform_sources = []
+    inventory, sources, protocol = source_custody(args.original_repo, platform_report=platform_sources)
     require(len(inventory) == contract['complete_original_rust_files']
             and inventory_sha256(inventory) == contract['source_inventory_sha256'],
             "complete original/current app-server source differs")
@@ -90,6 +91,8 @@ def qualify(args, report):
         require(binding(ROOT / PROTOCOL)[key] == contract['protocol'][key], "original clock response type differs")
     inventory_path = args.output / 'app-server-source-inventory.json'
     inventory_path.write_text(json.dumps(inventory, indent=2) + '\n')
+    platform_path = args.output / 'app-server-platform-source-inventory.json'
+    platform_path.write_text(json.dumps(platform_sources, indent=2) + '\n')
     controls_path = args.output / 'source-controls.json'
     controls_path.write_text(json.dumps(source_controls(args.original_repo), indent=2) + '\n')
     generated, fragments = generate(sources, protocol)
@@ -102,7 +105,8 @@ def qualify(args, report):
     for name, actual in [('transport', transport), ('harness', harness)]:
         require(all(actual[key] == contract[name][key] for key in ('bytes', 'sha256')), "clock transport or replay differs")
     report.update(producer=producer, contract=binding(contract_path), native_build=binding(build_path),
-                  linked_native=archives, source_inventory=binding(inventory_path), methods=binding(methods),
+                  linked_native=archives, source_inventory=binding(inventory_path),
+                  platform_source_inventory=binding(platform_path), methods=binding(methods),
                   source_controls=binding(controls_path),
                   transport=transport, harness=harness, error_backtrace_observer_environment={
                       'RUST_BACKTRACE': '0', 'RUST_LIB_BACKTRACE': '0'})
@@ -176,7 +180,10 @@ def qualify(args, report):
         require(item['trace']['raw_bytes'] == contract['trace_raw_bytes']
                 and item['trace']['raw_sha256'] == contract['trace_raw_sha256'], "complete clock transcript differs")
         item.update(observations=observed, independently_decoded_comparisons=comparisons)
-    require(identity() == producer and source_custody(args.original_repo)[0] == inventory
+    terminal_platform = []
+    require(identity() == producer
+            and source_custody(args.original_repo, platform_report=terminal_platform)[0] == inventory
+            and terminal_platform == platform_sources
             and all(binding(Path(row['path'])) == row for row in [*archives, *libraries.values()]),
             "clock production source or a linked implementation changed")
     report['passed'] = True
