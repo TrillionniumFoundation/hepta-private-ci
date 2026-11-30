@@ -1,0 +1,102 @@
+{
+  "schema": "hepta-kaggle-collector-budget-control-v1",
+  "status": "PASS_NARROW_BOUNDARY_ONLY",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "8bfc77170a528c5a620416b2f8a9c535121e7347",
+  "run_id": 46460053855,
+  "job_id": 141993488762,
+  "run_attempt": 1,
+  "conclusion": "success",
+  "full_decoded_job_log": {
+    "bytes": 16115,
+    "sha256": "e6b56360c07d2fa4bf25ee59fe3c371461a1f25fa6d838c61ce2960f6b0f0222"
+  },
+  "source_readback": [
+    {
+      "file": "kaggle_receipts.py",
+      "equal": true,
+      "bytes": 9284,
+      "sha256": "c9991f533857154234a35c85cc07ae418f640f784044c957dde8bb10ec3e253f",
+      "isError": false
+    },
+    {
+      "file": "kaggle_collection.py",
+      "equal": true,
+      "bytes": 11812,
+      "sha256": "ffa9a2b66a6697a68a273762cceaf104248ee7fa583ff08be828292e5f1a251c",
+      "isError": false
+    },
+    {
+      "file": "history/kaggle_collection_pre_budget_ack.py",
+      "equal": true,
+      "bytes": 11772,
+      "sha256": "c156d6d456653f4e93116f3b4353f10c94c3724c3c8c7985417d4928f0c0ca99",
+      "isError": false
+    },
+    {
+      "file": "reference/cloud_collection.py",
+      "equal": true,
+      "bytes": 9463,
+      "sha256": "9a8c57d1b0c4eac77fa29f86d2e8bb94e09b72df3c23d7dd5c05fca6fc6f9496",
+      "isError": false
+    },
+    {
+      "file": "test_posthash_budget.py",
+      "equal": true,
+      "bytes": 3580,
+      "sha256": "0fc2d55593ed83e43fadb3e647a7866a883e7d8ea15458d3a9c5f90f96e688e4",
+      "isError": false
+    },
+    {
+      "file": "README.md",
+      "equal": true,
+      "bytes": 3316,
+      "sha256": "904292554e572050bd60dd52aca0804a0fbdac6cd03da2a3db2b836e5bb34126",
+      "isError": false
+    },
+    {
+      "file": "PROTOCOL.json",
+      "equal": true,
+      "bytes": 1865,
+      "sha256": "5a812210782b98b34a8a8066b01ad119f89506e4b2c022ed775b43edc41244ee",
+      "isError": false
+    },
+    {
+      "file": "SOURCE_HISTORY.json",
+      "equal": true,
+      "bytes": 1669,
+      "sha256": "9caa5011faa84440cd43a82ef2a4df0bcd549a2f72e07350e86e33e77c70b6ba",
+      "isError": false
+    },
+    {
+      "file": "POST_HASH_BUDGET.patch",
+      "equal": true,
+      "bytes": 485,
+      "sha256": "490c841353970aeb8d66eaeea890370c49f68f134f82b196d71dbeb07d72b558",
+      "isError": false
+    },
+    {
+      "file": "WORKFLOW",
+      "equal": true,
+      "bytes": 900,
+      "sha256": "5d988daee77c76871015488f7896fe96d1b50c79b766b4a65a49b0b4f661183c",
+      "isError": false
+    }
+  ],
+  "actual_control_count": 1,
+  "unittest_reported_seconds": 0.006,
+  "execution_scope": "Actual nested collector read AST plus exact original cloud_collection.read_entry; manufactured complete file only.",
+  "assertions": [
+    "Whole completed read and SHA remain acknowledged when the following budget check raises.",
+    "Budget refusal before the read leaves no read count and no verified file even when the path is missing."
+  ],
+  "original_four_interface_controls_rerun": false,
+  "local_postfix_control_relabelled": false,
+  "provider_calls": 0,
+  "scientific_callbacks": 0,
+  "model_calls": 0,
+  "scientific_DP_calls": 0,
+  "provider_provenance_authenticated": false,
+  "semantic_512_qualified": false,
+  "owned_reader_qualified": false
+}
