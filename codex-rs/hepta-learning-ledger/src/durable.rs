@@ -155,7 +155,7 @@ impl DurableLedger {
         })
     }
 
-    #[cfg(all(test, feature = "qualification-ack-only-recovery"))]
+    #[cfg(test)]
     pub(crate) fn bytes_for_test(&mut self) -> std::io::Result<Vec<u8>> {
         self.file.bytes_for_test()
     }

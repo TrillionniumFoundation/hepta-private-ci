@@ -1,0 +1,181 @@
+--- a/codex-rs/hepta-learning-ledger/src/durable.rs
++++ b/codex-rs/hepta-learning-ledger/src/durable.rs
+@@ -155,7 +155,7 @@
+         })
+     }
+ 
+-    #[cfg(all(test, feature = "qualification-ack-only-recovery"))]
++    #[cfg(test)]
+     pub(crate) fn bytes_for_test(&mut self) -> std::io::Result<Vec<u8>> {
+         self.file.bytes_for_test()
+     }
+--- a/codex-rs/hepta-learning-ledger/src/witness.rs
++++ b/codex-rs/hepta-learning-ledger/src/witness.rs
+@@ -135,7 +135,7 @@
+         }
+     }
+ 
+-    #[cfg(all(test, feature = "qualification-ack-only-recovery"))]
++    #[cfg(test)]
+     pub(crate) fn bytes_for_test(&mut self) -> std::io::Result<Vec<u8>> {
+         self.file.bytes_for_test()
+     }
+--- a/codex-rs/hepta-learning-ledger/src/durable_lock.rs
++++ b/codex-rs/hepta-learning-ledger/src/durable_lock.rs
+@@ -23,7 +23,7 @@
+         }
+     }
+ 
+-    #[cfg(all(test, feature = "qualification-ack-only-recovery"))]
++    #[cfg(test)]
+     pub(crate) fn bytes_for_test(&mut self) -> std::io::Result<Vec<u8>> {
+         use std::io::Read;
+         use std::io::Seek;
+--- a/codex-rs/hepta-learning-ledger/src/historical_append_tests.rs
++++ b/codex-rs/hepta-learning-ledger/src/historical_append_tests.rs
+@@ -81,10 +81,17 @@
+     Result<LedgerWitnessFrontier, DurableLedgerError>,
+ );
+ 
+-fn persistent_state(fixture: &Fixture, writer: &LedgerWriter) -> PersistentState {
++fn persistent_state(writer: &mut LedgerWriter) -> PersistentState {
++    // Inspect through the original locked handles. Windows excludes a second
++    // open handle from these bytes even within this same test process.
++    let ledger = match &mut writer.backend {
++        LedgerBackend::Durable(ledger) => must(ledger.bytes_for_test()),
++        LedgerBackend::Segmented(_) => panic!("durable fixture expected"),
++    };
++    let witness = must(writer.witness.bytes_for_test());
+     (
+-        must(fs::read(fixture.root.join("ledger"))),
+-        must(fs::read(fixture.root.join("witness"))),
++        ledger,
++        witness,
+         must(writer.snapshot()),
+         writer.witness.frontier(),
+     )
+@@ -110,7 +117,7 @@
+     let fixture = Fixture::new();
+     let mut writer = fixture.writer();
+     let episode = append_episode(&mut writer);
+-    let before = persistent_state(&fixture, &writer);
++    let before = persistent_state(&mut writer);
+     let retry = must(writer.append_decision(
+         Digest32::ZERO,
+         episode.decision.clone(),
+@@ -118,7 +125,7 @@
+         50,
+     ));
+     assert_eq!(retry.disposition, AppendDisposition::IdempotentReplay);
+-    assert_eq!(persistent_state(&fixture, &writer), before);
++    assert_eq!(persistent_state(&mut writer), before);
+     // The normal append remains current-authority admission. Its expired retry
+     // cannot reach the backend's idempotency branch.
+     assert!(matches!(
+@@ -163,10 +170,10 @@
+             HistoricalAppendStateV1::WitnessAcknowledged
+         ))
+     );
+-    assert_eq!(persistent_state(&fixture, &writer), before);
++    assert_eq!(persistent_state(&mut writer), before);
+     drop(writer);
+-    let writer = reopen(&fixture, false);
+-    assert_eq!(persistent_state(&fixture, &writer), before);
++    let mut writer = reopen(&fixture, false);
++    assert_eq!(persistent_state(&mut writer), before);
+     for _ in 0..3 {
+         assert_eq!(
+             must(writer.historical_decision_receipt(
+@@ -193,7 +200,7 @@
+             ))
+         );
+     }
+-    assert_eq!(persistent_state(&fixture, &writer), before);
++    assert_eq!(persistent_state(&mut writer), before);
+ }
+ 
+ #[test]
+@@ -201,7 +208,7 @@
+     let fixture = Fixture::new();
+     let mut writer = fixture.writer();
+     let episode = append_episode(&mut writer);
+-    let before = persistent_state(&fixture, &writer);
++    let before = persistent_state(&mut writer);
+     let mut absent = episode.decision.clone();
+     absent.record_id = id("not-committed");
+     assert_eq!(
+@@ -293,7 +300,7 @@
+             .historical_outcome_receipt(Digest32::ZERO, &wrong_type, &episode.outcome_evidence)
+             .is_err()
+     );
+-    assert_eq!(persistent_state(&fixture, &writer), before);
++    assert_eq!(persistent_state(&mut writer), before);
+ }
+ 
+ #[test]
+@@ -301,7 +308,7 @@
+     let fixture = Fixture::new();
+     let mut writer = fixture.writer();
+     let episode = append_episode(&mut writer);
+-    let before = persistent_state(&fixture, &writer);
++    let before = persistent_state(&mut writer);
+     let edits: &[fn(&mut SignedLearningEvidenceV1)] = &[
+         |e| e.evidence_id = id("different-evidence"),
+         |e| e.principal_id = id("different-principal"),
+@@ -351,7 +358,7 @@
+             .historical_decision_receipt(Digest32::ZERO, &episode.decision, &resigned)
+             .is_err()
+     );
+-    assert_eq!(persistent_state(&fixture, &writer), before);
++    assert_eq!(persistent_state(&mut writer), before);
+ }
+ 
+ #[cfg(unix)]
+@@ -391,7 +398,7 @@
+         Err(ProductionLedgerError::IndeterminateAfterLedgerCommit { receipt, .. }) => receipt,
+         other => panic!("readonly witness must fail after ledger commit: {other:?}"),
+     };
+-    let poisoned = persistent_state(&fixture, &writer);
++    let poisoned = persistent_state(&mut writer);
+     assert_eq!(poisoned.3, Err(DurableLedgerError::Poisoned));
+     assert!(matches!(
+         writer.historical_outcome_receipt(acknowledged.chain_digest, &outcome, &outcome_evidence),
+@@ -401,10 +408,10 @@
+         writer.historical_decision_receipt(Digest32::ZERO, &decision, &evidence),
+         Err(ProductionLedgerError::Durable(DurableLedgerError::Poisoned))
+     ));
+-    assert_eq!(persistent_state(&fixture, &writer), poisoned);
++    assert_eq!(persistent_state(&mut writer), poisoned);
+     drop(writer);
+     let mut writer = reopen(&fixture, false);
+-    let before = persistent_state(&fixture, &writer);
++    let before = persistent_state(&mut writer);
+     assert_eq!(must(writer.witness_frontier()).anchor.sequence, 1);
+     assert_eq!(must(writer.snapshot()).records().len(), 2);
+     assert_eq!(
+@@ -431,7 +438,7 @@
+         writer.append_outcome(acknowledged.chain_digest, outcome, &outcome_evidence, 91),
+         Err(ProductionLedgerError::Evidence(_))
+     ));
+-    assert_eq!(persistent_state(&fixture, &writer), before);
++    assert_eq!(persistent_state(&mut writer), before);
+     assert_eq!(before.0, poisoned.0);
+     assert_eq!(before.1, poisoned.1);
+ }
+@@ -523,7 +530,7 @@
+             SignedEvidenceError::Revoked
+         ))
+     ));
+-    let before = persistent_state(&fixture, &writer);
++    let before = persistent_state(&mut writer);
+     assert_eq!(
+         must(writer.historical_decision_receipt(
+             Digest32::ZERO,
+@@ -554,5 +561,5 @@
+             .is_err()
+     );
+     assert!(writer.read_dataset_records(&dataset, 75).is_err());
+-    assert_eq!(persistent_state(&fixture, &writer), before);
+-}
++    assert_eq!(persistent_state(&mut writer), before);
++}
