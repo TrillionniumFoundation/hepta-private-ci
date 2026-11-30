@@ -96,8 +96,14 @@ class DatasetTransport(KaggleTransport):
                 return result
         except urllib.error.HTTPError as exc:
             try:
-                body=exc.read(MAX_ERROR_BYTES+1);self.last_response_bytes=body
-                self.last_response_complete=len(body)<=MAX_ERROR_BYTES
+                try:
+                    body=exc.read(MAX_ERROR_BYTES+1)
+                    complete=len(body)<=MAX_ERROR_BYTES
+                except http.client.IncompleteRead as partial:
+                    body=partial.partial[:MAX_ERROR_BYTES+1]
+                    complete=False
+                self.last_response_bytes=body
+                self.last_response_complete=complete
                 proxy=urllib.error.HTTPError(exc.url,exc.code,exc.msg,exc.headers,io.BytesIO(body))
                 diagnostics=safe_http_error_diagnostics(proxy, action)
             except Exception:diagnostics={'rpc_action':action}

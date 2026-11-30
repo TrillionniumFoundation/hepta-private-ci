@@ -192,7 +192,37 @@ class Controls(unittest.TestCase):
         with mock.patch.object(P,'sync_directory',side_effect=OSError('manufactured directory fsync failure')):
             with self.assertRaises(OSError):DatasetManager(self.t,self.root/'failed_state',source_sha256='a'*64)
         self.assertEqual(len(self.t.calls),before)
+        # The failed first admission leaves a directory. Resuming it must still
+        # sync the parent before the first provider RPC, not infer durability.
+        self.assertTrue((self.root/'failed_state').is_dir())
+        events.clear();resumed=FakeTransport(self.contents);resumed_original=resumed.call
+        def resumed_call(*args,**kwargs):
+            events.append(('rpc',args[0]));return resumed_original(*args,**kwargs)
+        with mock.patch.object(P,'sync_directory',side_effect=sync),mock.patch.object(resumed,'call',side_effect=resumed_call):
+            manager=DatasetManager(resumed,self.root/'failed_state',source_sha256='a'*64)
+            with manager.locked():manager.create('after-failed-parent-sync',self.raw)
+        first=next(i for i,e in enumerate(events) if e[0]=='rpc')
+        self.assertIn(('fsync_directory',self.root),events[:first])
+        before=len(resumed.calls)
+        with mock.patch.object(P,'sync_directory',side_effect=OSError('manufactured repeated parent fsync failure')):
+            with self.assertRaises(OSError):DatasetManager(resumed,self.root/'failed_state',source_sha256='a'*64)
+        self.assertEqual(len(resumed.calls),before)
     def test_bounded_error_prefix_tokens_and_no_create_observation_are_retained(self):
+        # An HTTPError body can itself fail while reading. Exercise the actual
+        # transport catch nesting without opening any network connection.
+        partial=b'{"observed_prefix":'
+        class IncompleteHttpError(urllib.error.HTTPError):
+            def read(self,n=-1):raise T.http.client.IncompleteRead(partial,7)
+        class NoNetwork:
+            def open(self,request,timeout):
+                raise IncompleteHttpError(request.full_url,503,'manufactured',{},None)
+        transport=T.DatasetTransport(timeout=5,expected_username='owned-user')
+        transport.token='manufactured-private-token';transport.opener=NoNetwork()
+        with self.assertRaises(RemoteError) as caught:
+            transport._request('dataset_get',dict(owner_slug='owned-user',dataset_slug='manufactured'))
+        self.assertEqual(caught.exception.status,503)
+        self.assertEqual(transport.last_response_bytes,partial)
+        self.assertIs(transport.last_response_complete,False)
         class Reject(FakeTransport):
             def call(self,action,values,mutation=False):
                 if action=='blob_start':

@@ -102,13 +102,14 @@ def validate_manifest(raw):
 class DatasetManager:
     def __init__(self, transport, state_dir, *, source_sha256):
         self.transport=transport;self.root=Path(state_dir);self.source_sha256=source_sha256
-        created=False
-        try:self.root.mkdir(mode=0o700,exist_ok=False);created=True
+        try:self.root.mkdir(mode=0o700,exist_ok=False)
         except FileExistsError:pass
         st=self.root.lstat()
         if not stat.S_ISDIR(st.st_mode) or stat.S_ISLNK(st.st_mode) or st.st_uid!=os.getuid() or st.st_mode&0o077:
             raise AdapterError('PRIVATE_STATE','Dataset state must be a private owned directory.')
-        if created:sync_directory(self.root.parent)
+        # A prior parent-fsync failure can leave an existing but unacknowledged entry.
+        # Re-establish durability on every admission before a provider operation.
+        sync_directory(self.root.parent)
         self.r=None;self.path=None
 
     @contextlib.contextmanager

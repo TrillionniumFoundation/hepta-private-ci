@@ -23,3 +23,9 @@ The twelve controls use manufactured files/responses, the pinned official SDK se
 ## Revision 2 audit correction
 
 The original ten controls passed against revision 1; they did not test durable parent directory entries or the full journal bound. Independent review identified both gaps before any install or provider call. Revision 2 fsyncs each new state/claim parent entry before dispatch, retains bounded observed error bodies, and caps tokens, URLs, requests, state, events and observations. Its conservative journal bound is 187,826,218 bytes, below the separate 192 MiB reserve. Repeated observation of a transaction with no Create dispatch adds no event. Two new controls cover these boundaries; the prior original log is retained unchanged.
+
+## Residual recovery branches (revision 3)
+
+A failed parent-directory fsync can leave the new private state directory visible. Every later admission now synchronizes the legal root in its parent, including this existing-directory case, before a provider operation. A nested incomplete HTTP error body retains its available bounded prefix and marks it incomplete; the original HTTP error remains a failure.
+
+The same two existing controls include these branches. The twelve revision-2 controls passed at source `4726cc47d7d3ee3ab8078b0b58c564b3b60e793f`; their original full log is retained. Revision-3 source and the extended controls remain pending qualification until their own run completes. No original account/OAuth behavior, anonymous whole-file PUT, provider call, installation, or scientific operation changes in this revision.

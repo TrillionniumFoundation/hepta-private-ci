@@ -7,12 +7,12 @@
       "sha256": "57b79d78e4db22e91615559a27cb1d73f611c17050c65dfd29abbb71481367c2"
     },
     "private_dataset.py": {
-      "bytes": 19330,
-      "sha256": "f39af42826883bc057a94acb217e551ea1d1e62a2e0ecf9f994273a924dd9288"
+      "bytes": 19453,
+      "sha256": "1f9c00434727ca181c95717c7f7cdd9ff3002246467f7689db0f48342bd88739"
     },
     "dataset_transport.py": {
-      "bytes": 9112,
-      "sha256": "ae0d05f96f4800b554ca21a77338f71469e6421f56b42b513df5b627dd247bd7"
+      "bytes": 9349,
+      "sha256": "66c515b1453ec4df1cd15ee07e19bcf432ba2cf42f95b19c5c15d5ebeba8931a"
     },
     "kernel_metadata.py": {
       "bytes": 3675,
@@ -142,12 +142,12 @@
     "does_not_prove_dns": true
   },
   "controls": {
-    "status": "R1_TEN_PASS_REVISION2_PENDING",
+    "status": "R2_TWELVE_PASS_REVISION3_PENDING",
     "count": 12,
     "source_sha256": {
       "test_private_dataset.py": {
-        "bytes": 15929,
-        "sha256": "42a4d3be74cc22e5783de54efe4a3e870c97ec0dd59958a9f1659742da4f4396"
+        "bytes": 18105,
+        "sha256": "920e0446fc334a731eca0dfb6d173f88136d772ae6a8fe78cca1c26940bc8639"
       },
       "original_guard_reference.py": {
         "bytes": 3301,
@@ -166,7 +166,19 @@
         "sha256": "7bc53e3731820711c76755cbb62aee6094df0f3ccd6ae4f5e8227405c773a9e8"
       }
     },
-    "scope": "Manufactured source/API/whole-byte controls only. Two new cases cover durable directory entries and bounded failure prefix/token/observation behavior. No provider/account/model/original-data action."
+    "scope": "Manufactured source/API/whole-byte controls only. The existing directory and response-prefix controls now also cover an existing root left by failed parent fsync and an HTTPError body that raises IncompleteRead. No provider/account/model/original-data action.",
+    "revision2_prior": {
+      "source_commit": "4726cc47d7d3ee3ab8078b0b58c564b3b60e793f",
+      "workflow_run_id": 46472683190,
+      "job_id": 142038474975,
+      "count": 12,
+      "seconds": 0.422,
+      "conclusion": "success",
+      "whole_log": {
+        "bytes": 20852,
+        "sha256": "c64dba9c4fa789e70d2d4b6db54cb12444777c61f1fbc9cd3d51e748909a9a95"
+      }
+    }
   },
   "actual_provider_mutations": 0,
   "actual_installed": false,
@@ -186,5 +198,18 @@
     ],
     "prior_actual_provider_calls": 0,
     "prior_installed": false
+  },
+  "revision3_narrow_corrections": {
+    "prior_source": "4726cc47d7d3ee3ab8078b0b58c564b3b60e793f",
+    "reviewer_and_implementer": "runtime_wsp",
+    "changes": [
+      "Synchronize a legal existing Dataset root in its parent as well as a newly created root, so a previous failed fsync cannot bypass the durable claim prerequisite.",
+      "Retain bounded IncompleteRead.partial bytes when HTTPError.read itself fails; retain the original HTTP error and complete=false.",
+      "Extend the same two existing controls to cover these branches; do not repeat provider or scientific calls."
+    ],
+    "original_account_oauth_unchanged": true,
+    "anonymous_put_unchanged": true,
+    "actual_provider_calls": 0,
+    "actual_installed": false
   }
 }
