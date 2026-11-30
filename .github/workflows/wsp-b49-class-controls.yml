@@ -1,0 +1,51 @@
+name: WSP B49 fixed-class proposal controls
+on:
+  push:
+    branches: [research/wsp-b49-fixed-class-20261130-4cbd]
+    paths:
+      - qualification/wsp_renewal_b49_class_20261130/belief_cell.py
+      - qualification/wsp_renewal_b49_class_20261130/test_belief_cell.py
+      - .github/workflows/wsp-b49-class-controls.yml
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --no-cache-dir --retries 0 numpy==2.3.5
+      - name: Verify complete sources and run eleven controls
+        working-directory: qualification/wsp_renewal_b49_class_20261130
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B - <<'PY'
+          import hashlib,json,urllib.request
+          from pathlib import Path
+          p=json.loads(Path('CORE_PROTOCOL.json').read_bytes())
+          for name,pin in p['local_sources'].items():
+              raw=Path(name).read_bytes()
+              assert len(raw)==pin['bytes'] and hashlib.sha256(raw).hexdigest()==pin['sha256']
+          for name,pin in p['dependencies'].items():
+              url='https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/'+pin['commit']+'/'+pin['path']
+              with urllib.request.urlopen(url,timeout=30) as response:raw=response.read(pin['bytes']+1)
+              assert len(raw)==pin['bytes'] and hashlib.sha256(raw).hexdigest()==pin['sha256']
+              target=Path(name);target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
+          PY
+          python -B -m unittest -v test_belief_cell.py 2>&1 | tee FULL_CONTROLS.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b49-fixed-class-controls
+          path: qualification/wsp_renewal_b49_class_20261130/FULL_CONTROLS.log
+          retention-days: 30

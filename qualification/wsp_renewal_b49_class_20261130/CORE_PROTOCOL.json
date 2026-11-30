@@ -1,0 +1,56 @@
+{
+  "actual_invocations": 0,
+  "controls": {
+    "expected_tests": 11,
+    "old_owner_process_controls_repeated": false,
+    "scope": "manufactured arrays plus original numerical solver, zero original models/worlds"
+  },
+  "dependencies": {
+    "reference/active_projection.py": {
+      "bytes": 10006,
+      "commit": "d5ac23486df84994db2f779a95e54da0455dc0fe",
+      "path": "qualification/wsp_renewal_safe_q_active_20261129/active_projection.py",
+      "sha256": "0cb26c08a032eb1a254c07dff464e3326b3c3174edb0de918c624bdf65c7d9de"
+    }
+  },
+  "family": "B49 only; original Q147 and all non-head fields protected",
+  "floating_scope": "Recorded affine proxy only; original strict_scores, argmax, terminal payoff, exact radius and model roundtrip are mandatory actual gates",
+  "local_sources": {
+    "THEORY.md": {
+      "bytes": 5943,
+      "sha256": "9d003a98c5151b3df21b0ab6d506753d1a83e6258d496d6a6844541c9d6f7eab"
+    },
+    "belief_cell.py": {
+      "bytes": 7952,
+      "sha256": "71aff7de7227010bb1e45a530f8f2587dfae60473b3416d8d213cf420a9ff4a4"
+    },
+    "test_belief_cell.py": {
+      "bytes": 3954,
+      "sha256": "216917990f72fe7eadf9b8b37e963f4d3862a6286f03d3206745547a5bb9b2ac"
+    }
+  },
+  "margin": 1e-08,
+  "original_data_contract": {
+    "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+    "path": "tools/hcsn/wsp_20261122_next/vendor/data_contract.py",
+    "sha256": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+  },
+  "original_score_and_DP_source": {
+    "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+    "path": "tools/hcsn/wsp_20261122_next/vendor/value_graph.py",
+    "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+  },
+  "prior_factorial": {
+    "results_commit": "8036d6cafafe86ce1dd02b1698c6ccc41b0e4fc0",
+    "source_commit": "96e53ada1681d19e55032db6b76f63741b1528cf",
+    "whole_archive": {
+      "bytes": 10977445,
+      "sha256": "86bac9f8ef2ef4640d7fbca7b7cf6e046250da746df114c0fc36eb6a2674d046"
+    }
+  },
+  "radius": "4*exact represented delta_B squared <= exact original Q147 squared",
+  "schema": "hepta-b49-fixed-policy-class-core-v1",
+  "solve": "at most one cold original active_projection call per parent; no margin/tolerance/radius search",
+  "source_or_input_authority_checked_by_core": false,
+  "status": "PURE_CORE_ONLY_ACTUAL_ADAPTER_NOT_FROZEN"
+}
