@@ -545,6 +545,37 @@ mod tests {
     }
 
     #[test]
+    fn logical_cell_scale_accounts_for_one_encoder_and_each_head() {
+        for count in [8, 64, 256, 1024] {
+            let key = key("cuda-0");
+            let mut pool = SharedEncoderPool::new(1, count).expect("pool");
+            let cell_ids: Vec<_> = (0..count).map(|index| format!("cell-{index}")).collect();
+
+            for (index, cell_id) in cell_ids.iter().enumerate() {
+                let receipt = pool
+                    .attach_cell(key.clone(), head(cell_id, 20), 100)
+                    .expect("attach");
+                assert_eq!(receipt.encoder_loaded, index == 0);
+            }
+            let fanout = pool.fanout(&key, &cell_ids).expect("fanout");
+            let head_bytes = 20 * u64::try_from(count).expect("head count");
+            assert_eq!(fanout.shared_memory_bytes, 100);
+            assert_eq!(fanout.private_head_memory_bytes, head_bytes);
+            assert_eq!(pool.total_resident_memory_bytes(), Ok(100 + head_bytes));
+
+            let (last, rest) = cell_ids.split_last().expect("nonempty Cell set");
+            for cell_id in rest {
+                let receipt = pool.detach_cell(cell_id).expect("detach");
+                assert_eq!(receipt.resident_encoders, 1);
+            }
+            let receipt = pool.detach_cell(last).expect("last detach");
+            assert_eq!(receipt.active_cells, 0);
+            assert_eq!(receipt.resident_encoders, 0);
+            assert_eq!(pool.total_resident_memory_bytes(), Ok(0));
+        }
+    }
+
+    #[test]
     fn encoder_identity_includes_runtime_and_device() {
         let mut pool = SharedEncoderPool::new(2, 8).expect("pool");
         pool.attach_cell(key("cuda-0"), head("cell-a", 20), 100)

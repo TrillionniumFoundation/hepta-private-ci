@@ -677,6 +677,17 @@ pub struct TaskFlowCommandResult {
 }
 
 impl AutomationStore {
+    /// Reserve the writer before reading a snapshot that will be used to
+    /// append events. SQLite cannot wait to upgrade a stale read snapshot.
+    pub(crate) async fn begin_taskflow_write(
+        &self,
+    ) -> Result<Transaction<'_, Sqlite>, TaskFlowError> {
+        self.taskflow_pool()
+            .begin_with("BEGIN IMMEDIATE")
+            .await
+            .map_err(|_| TaskFlowError::Unavailable)
+    }
+
     /// Registers an immutable versioned definition.  A same-version exact
     /// replay is idempotent; a changed digest or a non-monotonic generation is
     /// rejected before any row is written.
@@ -689,11 +700,7 @@ impl AutomationStore {
         definition.validate()?;
         self.validate_taskflow_fence(fence)?;
         let json = definition.canonical_json()?;
-        let mut tx = self
-            .taskflow_pool()
-            .begin()
-            .await
-            .map_err(|_| TaskFlowError::Unavailable)?;
+        let mut tx = self.begin_taskflow_write().await?;
         let existing = sqlx::query(
             "SELECT definition_digest, definition_json, registered_generation
              FROM taskflow_definitions
@@ -820,11 +827,7 @@ impl AutomationStore {
         validate_text(workflow_id, "workflow_id", MAX_ID_BYTES)?;
         validate_text(&thread_id, "thread_id", MAX_ID_BYTES)?;
         validate_digest(definition_digest, "definition digest")?;
-        let mut tx = self
-            .taskflow_pool()
-            .begin()
-            .await
-            .map_err(|_| TaskFlowError::Unavailable)?;
+        let mut tx = self.begin_taskflow_write().await?;
         let definition_row = sqlx::query(
             "SELECT definition_json, definition_digest FROM taskflow_definitions
              WHERE owner_agent_id = ? AND workflow_id = ? AND version = ?
@@ -976,11 +979,7 @@ impl AutomationStore {
         let expires = now_ms
             .checked_add(lease_duration_ms)
             .ok_or_else(|| invalid("lease duration overflows timestamp"))?;
-        let mut tx = self
-            .taskflow_pool()
-            .begin()
-            .await
-            .map_err(|_| TaskFlowError::Unavailable)?;
+        let mut tx = self.begin_taskflow_write().await?;
         let row =
             sqlx::query("SELECT * FROM taskflow_runs WHERE owner_agent_id = ? AND run_id = ?")
                 .bind(self.taskflow_owner_agent_id().as_str())
@@ -1174,11 +1173,7 @@ impl AutomationStore {
         validate_text(&command.command_id, "command_id", MAX_ID_BYTES)?;
         self.validate_taskflow_fence(&command.fence)?;
         let command_digest = command.digest()?;
-        let mut tx = self
-            .taskflow_pool()
-            .begin()
-            .await
-            .map_err(|_| TaskFlowError::Unavailable)?;
+        let mut tx = self.begin_taskflow_write().await?;
         let row =
             sqlx::query("SELECT * FROM taskflow_runs WHERE owner_agent_id = ? AND run_id = ?")
                 .bind(self.taskflow_owner_agent_id().as_str())

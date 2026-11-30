@@ -9,7 +9,9 @@
 // otherwise depend on which test file compiled the module.
 #![allow(dead_code)]
 
-use std::net::TcpListener;
+use std::io::ErrorKind;
+use std::net::SocketAddr;
+use std::path::Path;
 use std::path::PathBuf;
 use std::process::Stdio;
 use std::sync::Arc;
@@ -42,7 +44,6 @@ use serde_json::json;
 use tempfile::TempDir;
 use tokio::io::AsyncBufReadExt;
 use tokio::io::BufReader;
-use tokio::net::TcpStream;
 use tokio::process::Child;
 use tokio::process::Command;
 use tokio::time::sleep;
@@ -303,19 +304,16 @@ pub(crate) async fn arm_initialize_post_json_rpc_failure(
 }
 
 pub(crate) async fn spawn_streamable_http_server() -> anyhow::Result<(Child, String)> {
-    let listener = TcpListener::bind("127.0.0.1:0")?;
-    let port = listener.local_addr()?.port();
-    drop(listener);
-
-    let bind_addr = format!("127.0.0.1:{port}");
-    let base_url = format!("http://{bind_addr}");
+    let readiness_dir = TempDir::new()?;
+    let bound_addr_file = readiness_dir.path().join("bound-address");
     let mut child = Command::new(streamable_http_server_bin()?)
         .kill_on_drop(true)
-        .env("MCP_STREAMABLE_HTTP_BIND_ADDR", &bind_addr)
+        .env("MCP_STREAMABLE_HTTP_BIND_ADDR", "127.0.0.1:0")
+        .env("MCP_STREAMABLE_HTTP_BOUND_ADDR_FILE", &bound_addr_file)
         .spawn()?;
 
-    wait_for_streamable_http_server(&mut child, &bind_addr, Duration::from_secs(5)).await?;
-    Ok((child, base_url))
+    let bound_addr = wait_for_streamable_http_server(&mut child, &bound_addr_file).await?;
+    Ok((child, format!("http://{bound_addr}")))
 }
 
 /// Owns the exec-server process used by the remote-client integration test.
@@ -387,41 +385,31 @@ async fn read_exec_server_listen_url(child: &mut Child) -> anyhow::Result<String
 
 async fn wait_for_streamable_http_server(
     server_child: &mut Child,
-    address: &str,
-    timeout: Duration,
-) -> anyhow::Result<()> {
-    let deadline = Instant::now() + timeout;
-
+    bound_addr_file: &Path,
+) -> anyhow::Result<SocketAddr> {
+    let deadline = Instant::now() + Duration::from_secs(5);
     loop {
         if let Some(status) = server_child.try_wait()? {
-            return Err(anyhow::anyhow!(
-                "streamable HTTP server exited early with status {status}"
-            ));
+            anyhow::bail!("streamable HTTP server exited early with status {status}");
         }
-
-        let remaining = deadline.saturating_duration_since(Instant::now());
-        if remaining.is_zero() {
-            return Err(anyhow::anyhow!(
-                "timed out waiting for streamable HTTP server at {address}: deadline reached"
-            ));
-        }
-
-        match tokio::time::timeout(remaining, TcpStream::connect(address)).await {
-            Ok(Ok(_)) => return Ok(()),
-            Ok(Err(error)) => {
-                if Instant::now() >= deadline {
-                    return Err(anyhow::anyhow!(
-                        "timed out waiting for streamable HTTP server at {address}: {error}"
-                    ));
-                }
+        match tokio::fs::read_to_string(bound_addr_file).await {
+            Ok(value) => {
+                let bound_addr: SocketAddr = value
+                    .trim()
+                    .parse()
+                    .context("parse child HTTP listener address")?;
+                anyhow::ensure!(
+                    bound_addr.ip().is_loopback() && bound_addr.port() != 0,
+                    "child HTTP listener did not report a bound loopback address"
+                );
+                return Ok(bound_addr);
             }
-            Err(_) => {
-                return Err(anyhow::anyhow!(
-                    "timed out waiting for streamable HTTP server at {address}: connect call timed out"
-                ));
-            }
+            Err(error) if error.kind() == ErrorKind::NotFound => {}
+            Err(error) => return Err(error).context("read child HTTP listener address"),
         }
-
+        if Instant::now() >= deadline {
+            anyhow::bail!("timed out waiting for the child HTTP listener address");
+        }
         sleep(Duration::from_millis(50)).await;
     }
 }

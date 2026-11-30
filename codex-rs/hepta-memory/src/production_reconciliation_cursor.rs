@@ -169,3 +169,142 @@ impl ReconciliationCursor {
         Ok(None)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use std::io;
+    use std::path::PathBuf;
+    use std::sync::Arc;
+    use std::sync::Barrier;
+    use std::thread;
+
+    use super::DurableWriterLock;
+    use super::ReconciliationCursor;
+    use super::Scope;
+
+    type TestResult<T> = Result<T, Box<dyn std::error::Error>>;
+
+    fn identity_fixture() -> io::Result<Arc<DurableWriterLock>> {
+        // Distinct cursor identities only; neither file grants a writer fence.
+        Ok(Arc::new(DurableWriterLock {
+            _file: tempfile::tempfile()?,
+            _path: PathBuf::from("cursor-identity-fixture"),
+        }))
+    }
+
+    fn scope(owner: &Arc<DurableWriterLock>, destination: &str) -> Scope {
+        Scope {
+            writer: Arc::downgrade(owner),
+            destination: destination.to_string(),
+            cycle: None,
+        }
+    }
+
+    #[test]
+    fn concurrent_snapshot_has_exactly_one_reservation() -> TestResult<()> {
+        let cursor = ReconciliationCursor::default();
+        let original = cursor.snapshot()?;
+        let owner = identity_fixture()?;
+        let barrier = Barrier::new(/*n*/ 2);
+        let publish = || {
+            barrier.wait();
+            cursor.publish(
+                &original,
+                scope(&owner, "destination"),
+                Some("operation".to_string()),
+            )
+        };
+        let [left, right] = thread::scope(|threads| {
+            let left = threads.spawn(publish);
+            let right = threads.spawn(publish);
+            [left.join(), right.join()]
+        });
+        let left = left.map_err(|_| io::Error::other("first reservation panicked"))??;
+        let right = right.map_err(|_| io::Error::other("second reservation panicked"))??;
+        assert_ne!(left.is_some(), right.is_some());
+
+        let current = cursor.snapshot()?;
+        assert!(!Arc::ptr_eq(&original, &current));
+        assert_eq!(
+            cursor.publish(
+                &current,
+                scope(&owner, "destination"),
+                Some("next".to_string())
+            )?,
+            Some("next".to_string())
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn stale_scope_cannot_overwrite_empty_discovery_or_wrap() -> TestResult<()> {
+        let cursor = ReconciliationCursor::default();
+        let first = identity_fixture()?;
+        let second = identity_fixture()?;
+
+        let initial = cursor.snapshot()?;
+        assert_eq!(
+            cursor.publish(
+                &initial,
+                scope(&first, "first"),
+                Some("first-op".to_string())
+            )?,
+            Some("first-op".to_string())
+        );
+        let stale = cursor.snapshot()?;
+        assert_eq!(
+            cursor.publish(&stale, scope(&second, "second"), None)?,
+            None
+        );
+        assert_eq!(
+            cursor.publish(&stale, scope(&first, "first"), Some("stale-op".to_string()))?,
+            None
+        );
+
+        let before_wrap = cursor.snapshot()?;
+        let retained = before_wrap
+            .as_ref()
+            .as_ref()
+            .ok_or_else(|| io::Error::other("scope was not retained after empty discovery"))?;
+        assert_eq!(retained.destination, "second");
+        assert!(retained.writer.ptr_eq(&Arc::downgrade(&second)));
+        assert_eq!(
+            cursor.publish(&before_wrap, scope(&second, "second"), None)?,
+            None
+        );
+        assert_eq!(
+            cursor.publish(
+                &before_wrap,
+                scope(&second, "second"),
+                Some("stale-cycle-op".to_string())
+            )?,
+            None
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn poisoned_cursor_rejects_snapshot_and_publication() -> TestResult<()> {
+        let cursor = ReconciliationCursor::default();
+        let initial = cursor.snapshot()?;
+        let joined = thread::scope(|threads| {
+            threads
+                .spawn(|| -> io::Result<()> {
+                    let _guard = cursor
+                        .scope
+                        .lock()
+                        .map_err(|_| io::Error::other("fixture began with a poisoned cursor"))?;
+                    panic!("controlled cursor poison");
+                })
+                .join()
+        });
+        assert!(joined.is_err());
+        assert!(cursor.snapshot().is_err());
+        assert!(
+            cursor
+                .publish(&initial, scope(&identity_fixture()?, "destination"), None)
+                .is_err()
+        );
+        Ok(())
+    }
+}

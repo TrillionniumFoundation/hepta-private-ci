@@ -976,3 +976,6 @@ fn product_writer_history_growth_keeps_exact_retry_and_witness_after_reopen() {
 
 #[path = "production_growth_tests.rs"]
 mod growth;
+
+#[path = "historical_append_tests.rs"]
+mod historical_append_tests;

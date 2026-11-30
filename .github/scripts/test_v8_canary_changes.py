@@ -1,4 +1,5 @@
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -92,6 +93,76 @@ version = "149.2.0"
                 {"feature-only.txt"},
             )
             self.assertEqual(merge_base(base, head, root=root), common)
+
+    def test_unusable_historical_lock_requires_both_matrices(self) -> None:
+        for lock in (None, "[not valid", 'package = "not a package list"'):
+            with self.subTest(lock=lock), tempfile.TemporaryDirectory() as temp_dir:
+                root = Path(temp_dir)
+                self.init_detector_repo(root)
+                if lock is None:
+                    self.write_and_commit(root, "initial", "initial.txt")
+                else:
+                    self.write_and_commit(root, lock, "codex-rs/Cargo.lock")
+                base = self.run_git(root, "rev-parse", "HEAD")
+
+                self.write_and_commit(
+                    root,
+                    '[[package]]\nname = "v8"\nversion = "149.2.0"\n',
+                    "codex-rs/Cargo.lock",
+                )
+                result = self.run_detector(root, base, "HEAD")
+
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("canary_required=true", result.stdout.splitlines())
+                self.assertIn(
+                    "windows_source_required=true", result.stdout.splitlines()
+                )
+
+    def test_invalid_head_lock_fails_without_workflow_outputs(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            self.init_detector_repo(root)
+            self.write_and_commit(root, "[invalid history", "codex-rs/Cargo.lock")
+            base = self.run_git(root, "rev-parse", "HEAD")
+            self.write_and_commit(
+                root,
+                '[[package]]\nname = "v8"\nversion = false\n',
+                "codex-rs/Cargo.lock",
+            )
+
+            result = self.run_detector(root, base, "HEAD")
+
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(result.stdout, "")
+            self.assertIn("invalid v8 version", result.stderr)
+
+    def init_detector_repo(self, root: Path) -> None:
+        self.run_git(root, "init", "--initial-branch=main")
+        self.run_git(root, "config", "user.name", "Test User")
+        self.run_git(root, "config", "user.email", "test@example.com")
+        (root / "codex-rs").mkdir()
+        scripts = root / ".github" / "scripts"
+        scripts.mkdir(parents=True)
+        source = Path(__file__).with_name("v8_canary_changes.py")
+        (scripts / source.name).write_bytes(source.read_bytes())
+
+    def run_detector(
+        self, root: Path, base: str, head: str
+    ) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [
+                sys.executable,
+                ".github/scripts/v8_canary_changes.py",
+                "--base",
+                base,
+                "--head",
+                head,
+            ],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
 
     def write_and_commit(self, root: Path, contents: str, path: str) -> None:
         (root / path).write_text(contents)

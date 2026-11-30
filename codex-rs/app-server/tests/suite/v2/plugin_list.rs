@@ -3603,6 +3603,7 @@ async fn plugin_installed_hook_trust_write_failure_stays_untrusted() -> Result<(
 #[tokio::test]
 async fn plugin_list_fetches_workspace_directory_kind_when_remote_plugin_disabled() -> Result<()> {
     let codex_home = TempDir::new()?;
+    app_test_support::write_models_cache(codex_home.path())?;
     let server = MockServer::start().await;
     write_remote_plugins_disabled_config_with_base_url(
         codex_home.path(),
@@ -4630,17 +4631,22 @@ async fn wait_for_cached_remote_catalog_plugin_ids(
         .map(str::to_string)
         .collect::<Vec<_>>();
     expected_plugin_ids.sort();
+    let mut observed_plugin_ids = Vec::new();
     timeout(DEFAULT_TIMEOUT, async {
         loop {
-            let plugin_ids = cached_remote_catalog_plugin_ids(codex_home)?;
-            if plugin_ids == expected_plugin_ids {
+            observed_plugin_ids = cached_remote_catalog_plugin_ids(codex_home)?;
+            if observed_plugin_ids == expected_plugin_ids {
                 return Ok::<(), anyhow::Error>(());
             }
             tokio::time::sleep(Duration::from_millis(10)).await;
         }
     })
     .await
-    .with_context(|| format!("waiting for catalog cache plugin IDs {expected_plugin_ids:?}"))??;
+    .with_context(|| {
+        format!(
+            "waiting for catalog cache plugin IDs {expected_plugin_ids:?}; last observed {observed_plugin_ids:?}"
+        )
+    })??;
     Ok(())
 }
 

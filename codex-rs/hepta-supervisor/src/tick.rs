@@ -165,6 +165,10 @@ impl<D: ProcessDriver> Supervisor<D> {
             .poll(self.config.driver_poll_batch)
             .map_err(|error| driver_error(agent_id, error))?;
         self.push_logs(slot, observation.logs);
+        if matches!(&observation.state, ProcessState::ExitedPendingLogs(_)) {
+            runtime.healthy = false;
+            return Ok(RuntimeTickOutcome::Keep);
+        }
         if let ProcessState::Exited(exit) = observation.state {
             // Persist the automatic-restart claim before the lifecycle/lease
             // exit finalization. If supervisord crashes between these durable

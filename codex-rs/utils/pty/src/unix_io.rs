@@ -99,14 +99,17 @@ impl PtyIo {
 
 async fn write_all(fd: &AsyncFd<File>, mut bytes: &[u8]) -> io::Result<()> {
     while !bytes.is_empty() {
-        match fd
-            .async_io(Interest::WRITABLE, |mut file| file.write(bytes))
-            .await
-        {
-            Ok(0) => return Err(io::ErrorKind::WriteZero.into()),
-            Ok(count) => bytes = &bytes[count..],
-            Err(err) if err.kind() == io::ErrorKind::Interrupted => continue,
-            Err(err) => return Err(err),
+        let write = fd
+            .writable()
+            .await?
+            .try_io(|inner| inner.get_ref().write(bytes));
+        match write {
+            Ok(Ok(0)) => return Err(io::ErrorKind::WriteZero.into()),
+            Ok(Ok(count)) => bytes = &bytes[count..],
+            Ok(Err(err)) if err.kind() != io::ErrorKind::Interrupted => return Err(err),
+            // A hung-up PTY can report writable continuously while write returns EAGAIN.
+            // Yield between retries so dropping the process can abort this task.
+            _ => tokio::task::yield_now().await,
         }
     }
     Ok(())
