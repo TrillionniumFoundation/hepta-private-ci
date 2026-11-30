@@ -34,18 +34,19 @@ def prepare(root):
             labels=f['labels'][:];speakers=f['extra/speaker'][:]
             ids=np.arange(len(labels)) if part=='test' else np.sort(np.concatenate([
                 np.flatnonzero((speakers==s)&(labels==c))[::4] for s in np.unique(speakers) for c in np.unique(labels)]))
-            populations=[];overflow=0;total=0;maxt=0.
+            populations=[];overflow=0;total=0;maxt=0.;previous_bin_changes=0
             for i in ids:
                 time=f['spikes/times'][i];units=f['spikes/units'][i].astype(int)
                 assert time.min()>=0 and units.min()>=0 and units.max()<700
-                t=np.minimum((time/.025).astype(int),47)
+                t=np.minimum((time.astype(np.float64)*40).astype(int),47)
+                previous_bin_changes+=int(np.sum(t!=np.minimum((time/.025).astype(int),47)))
                 counts=np.bincount(20*t+units//35,minlength=960).reshape(48,20)
                 assert counts.max()<65536
                 populations.append(counts.astype(np.uint16))
                 overflow+=int(np.sum(time>=1.2));total+=len(time);maxt=max(maxt,float(time.max()))
             for key,array in [('counts',populations),('label',labels[ids]),('speaker',speakers[ids]),('ids',ids)]:
                 panels[part+'_'+key]=np.asarray(array)
-            meta[part]={'n':len(ids),'spikes':total,'spikes_at_or_above_1_2_sec':overflow,'max_event_time':maxt,
+            meta[part]={'n':len(ids),'spikes':total,'spikes_at_or_above_1_2_sec':overflow,'previous_fp16_bin_changes':previous_bin_changes,'max_event_time':maxt,
                         'archive_sha256':filehash(gz),'authors_md5':expected,
                         'speakers':{str(s):int(np.sum(speakers[ids]==s)) for s in np.unique(speakers[ids])}}
     np.savez_compressed(root/'panels.npz',**panels)
