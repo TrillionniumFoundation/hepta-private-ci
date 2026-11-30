@@ -1,0 +1,190 @@
+{
+  "schema": "hepta-public-kaggle-environment-actual-readback-v1",
+  "source_commit": "264f008ba5949e6e56c63a183faf74810f2195e3",
+  "protocol": {
+    "bytes": 4047,
+    "sha256": "b1e43a0e58b784e0954d0502adbd58cee497a054345901c1a24e96d45ecceb99"
+  },
+  "submitted_code": {
+    "bytes": 13064,
+    "sha256": "5f8e445d17acfdb62f9e71bce903b60be28c30581a0356f31b4897afc39416b2"
+  },
+  "provider": {
+    "formal_state": "COMPLETE",
+    "identity_verified": true,
+    "private": true,
+    "version": 1,
+    "internet_requested": true,
+    "actual_network_permission_proved": false,
+    "source_identity_verified": true,
+    "account_casefold_sha256": "3705b26e0b5193d64e4aed76728fef8d6a6a806780700f8d19891f181cb7370e",
+    "original_submit_stdout": {
+      "bytes": 1241,
+      "sha256": "129352022ce82d0de8874920013bd209d21a097d98b98583260b9ec19c0da17f"
+    },
+    "original_status_stdout": {
+      "bytes": 1249,
+      "sha256": "9c01e2161573d6d461e739c618bda0b943856bc0f9186d7a5869d71790d5d3b8"
+    },
+    "original_download_stdout": {
+      "bytes": 4436,
+      "sha256": "e54fac822dc519b1f723d6888c1261b07b69ec4b197c516f1b330b8cd1e9bd9a"
+    },
+    "console_log_collection": "Existing original read-only command outcome UNKNOWN; not required to infer success because diagnostic is explicitly incomplete"
+  },
+  "observed": {
+    "status": "INCOMPLETE",
+    "planned_operations": 4,
+    "attempted_operations": 1,
+    "failed_operations": 1,
+    "unattempted_operations": 3,
+    "first_operation": {
+      "body_bytes_read": 0,
+      "hostname": "raw.githubusercontent.com",
+      "index": 0,
+      "label": "original_public_source_bundle",
+      "operation": "DNS",
+      "retries": 0,
+      "status": "FAILED",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/0dd796093e677ca1d522705def844c51f1bbcc1b/qualification/wsp_renewal_upper_cloud_20261130/SOURCE_BUNDLE.json",
+      "wall_seconds": 32.04900117700004
+    },
+    "error": {
+      "message": "fixed environment phase deadline",
+      "type": "TimeoutError"
+    },
+    "interpretation": "A bounded DNS observation for the first original hostname failed. HEAD and the second hostname were not observed. This does not identify the earlier job's networking policy."
+  },
+  "numerical_packages": {
+    "byteorder": "little",
+    "cache_tag": "cpython-313",
+    "executable_basename": "python3",
+    "implementation": "cpython",
+    "inspected_packages_imported": {
+      "huggingface_hub": false,
+      "numpy": false,
+      "safetensors": false,
+      "scipy": false,
+      "tokenizers": false,
+      "torch": false,
+      "transformers": false
+    },
+    "libc": [
+      "glibc",
+      "2.39"
+    ],
+    "machine": "x86_64",
+    "numpy_distribution": "2.1.3",
+    "numpy_imported": false,
+    "package_versions": {
+      "huggingface_hub": "1.33.0",
+      "numpy": "2.1.3",
+      "safetensors": "0.8.0",
+      "scipy": "1.16.3",
+      "tokenizers": "0.23.3",
+      "torch": "2.11.0+cpu",
+      "transformers": "5.20.2"
+    },
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "soabi": "cpython-313-x86_64-linux-gnu"
+  },
+  "process": {
+    "child_started": true,
+    "child_exit_code": 0,
+    "child_reaped": true,
+    "cleanup_certain": true,
+    "supervision_errors": [],
+    "complete_waited_cpu_seconds": 0.508772,
+    "wall_before_receipt": 32.382773025000006,
+    "environment_complete": false,
+    "cost_tail": "Manifest, final console and interpreter exit remain a prefix"
+  },
+  "work": {
+    "model_calls": 0,
+    "worlds": 0,
+    "entropy": 0,
+    "private_inputs": 0,
+    "package_imports": 0,
+    "payload_downloads": 0,
+    "scientific_qualification": false
+  },
+  "readback": {
+    "files": {
+      "KAGGLE_MANIFEST.json": {
+        "bytes": 960,
+        "sha256": "9f5e928c74113a08b43e7abc7d0a02e860bb889d146cfa4d0fc87b021730bfa4"
+      },
+      "BOOTSTRAP_OWNER.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "BOOTSTRAP_OWNER.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ENVIRONMENT_IDENTITY.json": {
+        "bytes": 632,
+        "sha256": "614cf7ae9f35e4cbe1e1da818d7c15b11cfe90f3ab6d4257a148bd5a0f2e785c"
+      },
+      "ENVIRONMENT_OWNER.json": {
+        "bytes": 2392,
+        "sha256": "1619577ff3b7131828d4526859dc53eaf5ab482db4750a7dec7df13c62a0120c"
+      },
+      "ENVIRONMENT_RESULT.json": {
+        "bytes": 1591,
+        "sha256": "aaf20779e644cda099864d44302a7104af4df40c273b3a603076aca7071d0f2e"
+      },
+      "PHASE_00_RESULT.json": {
+        "bytes": 381,
+        "sha256": "227d4fa8bfad64d28059d21f1b8c65f016a0466933d0fdcbc5ec88bf4ef17605"
+      },
+      "PHASE_00_STARTED.json": {
+        "bytes": 349,
+        "sha256": "b3f56f883c71100a4a864a1e4709fcb80462fa60bb36fa5cde3ee578e2d17ec0"
+      }
+    },
+    "file_count": 8,
+    "total_bytes": 6305,
+    "original_manifest_complete": true,
+    "all_whole_sha256": true,
+    "all_http_content_lengths_verified": true,
+    "provider_display_sizes_conflict": true,
+    "verification_authority": "Pinned version, full paths, HTTP content length, original execution-manifest and all whole SHA256"
+  },
+  "local_command_costs": {
+    "submit": {
+      "waited_child_cpu_seconds": 0.242325,
+      "owner_cpu_prefix_seconds": 0.044552,
+      "wall_prefix_seconds": 13.292596981002134
+    },
+    "status": {
+      "waited_child_cpu_seconds": 0.21195899999999998,
+      "owner_cpu_prefix_seconds": 0.032676,
+      "wall_prefix_seconds": 6.731479549998767
+    },
+    "artifacts": {
+      "waited_child_cpu_seconds": 0.26477999999999996,
+      "owner_cpu_prefix_seconds": 0.059406999999999995,
+      "wall_prefix_seconds": 41.43947983800899
+    },
+    "excluded": "Final command receipt/console/interpreter tails and failed transport costs are not measured; no zero-cost inference. These are not provider billing."
+  },
+  "original_identity_history": {
+    "request": {
+      "bytes": 6758,
+      "sha256": "a0040432dc1f7365a99fc8723a13233af568255c50f69f10ed5c00f811c4e6bf"
+    },
+    "first_start": "ACK outcome UNKNOWN",
+    "first_read": "All configured endpoints failed",
+    "new_evidence": "Official host_health healthy/authenticated/reachable,463.394542ms",
+    "second_read": "unknown terminal identity",
+    "recovery": "Exact original payload/key; same terminal identity; eventual exit0",
+    "new_provider_identity": false
+  },
+  "storage": {
+    "full_private_transport_receipts": "Retained in original owned host paths and current tool store; local Library persistence blocked by unavailable primary environment",
+    "original_public_probe_outputs": "Exact safe original bytes stored in this directory"
+  },
+  "old_science_not_replayed": true,
+  "next_three_scientific_batches_submitted": false
+}
