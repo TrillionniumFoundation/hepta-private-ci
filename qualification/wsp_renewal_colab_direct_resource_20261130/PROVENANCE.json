@@ -53,9 +53,16 @@
     "wall_after_imports": 20.888182666007197
   },
   "limits": {
-    "whole_program_cpu_seconds": 30,
-    "whole_program_wall_seconds": 60,
-    "scope": "Program self cumulative CPU and actually waited official children are reported; wall starts after bootstrap imports, unmeasured surrounding transport/tail is not zero."
+    "self_rlimit_cpu_seconds": [
+      30,
+      35
+    ],
+    "program_alarm_seconds": 110,
+    "per_official_command_wait_seconds": 40,
+    "kill_then_wait_seconds": 5,
+    "address_space_bytes": 805306368,
+    "file_bytes": 1048576,
+    "scope": "Actual program self cumulative CPU and waited official children are reported separately. Wall starts after bootstrap imports; unmeasured surrounding transport/tail is not zero. The self RLIMIT is not a whole descendant CPU cap."
   },
   "pre_entropy_scope": {
     "entropy_draws": 0,
