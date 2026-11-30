@@ -1,0 +1,67 @@
+{
+  "hosts": [
+    "ai395",
+    "rog"
+  ],
+  "observed": [
+    {
+      "boot_sha": "6c9d45a444e78fad",
+      "machine_sha": "5ab6247f968a79d0",
+      "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+      "logical": 32,
+      "load": [
+        2.00927734375,
+        1.62939453125,
+        1.40087890625
+      ],
+      "cpu_busy_1s": 0.03475266123982468,
+      "mem_total_gib": 122.69111251831055,
+      "mem_avail_gib": 58.160369873046875,
+      "gpu": [],
+      "amd_busy_pct": [
+        [
+          "card0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "boot_sha": "241a1c04c80707e3",
+      "machine_sha": "4b27935315b59cc1",
+      "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+      "logical": 32,
+      "load": [
+        3.52099609375,
+        6.1298828125,
+        8.146484375
+      ],
+      "cpu_busy_1s": 0.10860719874804381,
+      "mem_total_gib": 122.69145965576172,
+      "mem_avail_gib": 101.35416030883789,
+      "gpu": [],
+      "amd_busy_pct": [
+        [
+          "card1",
+          "64"
+        ]
+      ]
+    }
+  ],
+  "workspace": "/home/qq/hepta-wikiscale-037661-seed73",
+  "provider_job_requested": false,
+  "used_local_cpu_only": true,
+  "runtime": "ai395 existing torch 2.6.0+cpu, numpy 2.2.6, pyarrow 22.0.0",
+  "remote_arms": [
+    "physical-73",
+    "lif-73",
+    "transformer-73",
+    "hybrid-73"
+  ],
+  "remaining_local_73": [
+    "ngram-73 already finished",
+    "reference-73 has original earlier wall snapshot, recover locally"
+  ],
+  "rog_prior": "hcsn-38f92-long-gpu/study/launch.py and hcsn-38f92-guarded-curve-325b6aab.py observed, no change made",
+  "source_zip_sha256": "68d0609a90d773f5b4f4d5a8d8459eadef4f2404b1b83bf4244ff1e708eff861",
+  "source_zip_bytes": 25505
+}

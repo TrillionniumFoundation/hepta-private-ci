@@ -9,6 +9,10 @@ if __name__=="__main__":
     import sys
     from wiki_slots import lease,key_lease
     _path=Path(sys.argv[-1])
+    owner_file=_path.parent/"externally-owned"/_path.name
+    if owner_file.exists():
+        print("Fit delegated to a different declared host; no local model trained:",owner_file.read_text().strip(),flush=True)
+        raise SystemExit(0)
     _guard=key_lease(_path)
     if _path.is_file():
         _done=json.loads(_path.read_text())
