@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.laya-real-margin-and-factor-semantics-control.v1",
+  "status": "FROZEN_FOR_ONE_IN_PROCESS_MANUFACTURED_CONTROL",
+  "source_files": {
+    "exact_margin.mjs": {
+      "bytes": 6933,
+      "sha256": "5561d58e2fdee6963b6cc9e340fa303b13d2a3210de138b918ef39486624a032"
+    },
+    "test_exact_margin.mjs": {
+      "bytes": 2882,
+      "sha256": "55394ca777ef4fd5ef166efb85db11a02875d900ce353df21c9f9186f60f7cdf"
+    },
+    "THEORY.md": {
+      "bytes": 9282,
+      "sha256": "e0286e5ffd44da5b4f63dd655ef5455a72527b923588de90d14d83c3379af8fd"
+    }
+  },
+  "tests": 6,
+  "execution": {
+    "host": "functions V8 isolate",
+    "code_transform": "remove ES export keywords and the single import declaration; same definitions, then invoke runControls once",
+    "wall_clock": "Date.now around parse and test invocation; integer millisecond resolution",
+    "CPU_measurement": "unavailable; no CPU cost or GPU speed claim",
+    "input_files": 0,
+    "external_libraries": 0,
+    "network_calls": 0,
+    "original_checkpoint_calls": 0,
+    "neural_gradients": 0
+  },
+  "limits": {
+    "maximum_matrix_entries": 1048576,
+    "maximum_vector_length": 4096,
+    "control_input_rows_maximum": 2,
+    "control_input_columns_maximum": 2
+  },
+  "actual_feature_study": "DRAFT_NOT_IMPLEMENTED_OR_EXECUTED",
+  "production_adoption": false
+}
