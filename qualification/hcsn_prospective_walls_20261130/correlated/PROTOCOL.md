@@ -1,0 +1,5 @@
+# Correlated pairs with unequal margins and unequal finite drifts
+
+Parent: hepta-private-ci PR #7512, 8e5a408b432afbe3ad7b835d36ebf7412d124ea5. Its paired_passage.py treats a shared initial margin, permits constant drift for independent replicas, and has a correlated near-wall value reference for zero drift. This extension permits unequal margins and independently specified constant drifts, with fixed Gaussian correlation.
+
+Check the probability and each of four first derivatives against independent one-dimensional formulas and a finite signed-image representation at wedge angles π/3 and π/4. Test a composition of two ports, the backward PDE, and the contact exponent along a joint ray with nonzero drift. Check three positive correlations against 100,000 correlated Gaussian paths per case, 64 observation intervals, seeds 9137–9139, and conditional marginal Brownian bridge bounds. Use a simultaneous 99% Hoeffding interval over three lower and three upper bounds. All comparisons qualify a finite-window event operator. Quantitative accuracy gains on recognition tasks, GPU performance and biological fidelity require separate measurements.
