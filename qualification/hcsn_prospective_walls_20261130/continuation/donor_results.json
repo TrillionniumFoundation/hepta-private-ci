@@ -1,0 +1,743 @@
+{
+  "input_digests": {
+    "ephys/PROTOCOL.md": "ec98696c26b11c111294adb90ba9687f1adf19b9a211c62bc0427a678d5da56a",
+    "ephys/data/cohort.json": "f0996854d02b6f77aa8ec57a53e118bb6ea62bcd39494b6741f084f25532ed50",
+    "ephys/results/held.json": "a9cf232ce08a05f11ded5ada4360c6d5065af6504b3bb74bdff225d1c0afda38",
+    "ephys/results/conventional-held.json": "7f4081ece9d32be8c89662eccc22d46ec2a2237369e1d73368ee0deb0b59dd5b",
+    "ephys-replay/results/held.json": "1e9f7f91c0d250689cd6112a3ee2b12f5569d940aeb8386a3e457be4ba2cf89c",
+    "ephys-followup/PROTOCOL.md": "834eda26cbef475627de2f49aba42fcf8972fc2287139ba62e454771067ca80e",
+    "ephys-followup/results/native-held.json": "e749f8fec8d0e5d336cf986921e4c1ba69c0eb04353ff467ce9331835bbf8663",
+    "ephys-followup/results/decision-held.json": "c67bfec3702f1d78d0d7c44a5488b640d2df5fedef93172ed992f59baaf4568f",
+    "ephys-followup/results/thresholds.json": "2075cb1deb538f1c9d61a3f37ac5da8714586424f03676369d7c788d83e39a2e",
+    "ephys-followup/native-verification.json": "de4020f8235a2bc6c032243d0b2887581368fd3c8f296750c53bb9793a3eabb9",
+    "ephys-followup/results/leakage.json": "a10a824faedbd2e9e4e1ee9bdb6d21316887821a4fdd6bea64b6d864929c81c0",
+    "ephys-followup/results/verified-decisions.json": "6289d7285142511a7b6ef092b4041ef595b8a041911fa886bca45ea153b42249",
+    "ephys/results/held-predictions.npz": "19df4384a841d2d630203ac79656ba7ae261e7c2431fed6ab645fc88c6d69f27",
+    "ephys-followup/results/native-held.npz": "7e9190c5dc4daa5fb2f5e6f238f275c23ca52a5fe087276d52ff0ee59d8f3b78"
+  },
+  "allen_sources": [
+    {
+      "donor": 518641172,
+      "specimen": 519849529,
+      "nwb_file_id": 723187268,
+      "nwb_sha256": "237146c6e5ba75c623e1624b555630af859ad51ec6d7d5bea967f6f86536f731",
+      "nwb_bytes": 8480896,
+      "split": "train"
+    },
+    {
+      "donor": 636948822,
+      "specimen": 637038252,
+      "nwb_file_id": 742807027,
+      "nwb_sha256": "f694401908ca0576ad8b6e12b12e5d7e9d1a1e88940a9591fc9bac04f5a2238e",
+      "nwb_bytes": 7519088,
+      "split": "train"
+    },
+    {
+      "donor": 601901227,
+      "specimen": 601927090,
+      "nwb_file_id": 668339231,
+      "nwb_sha256": "bf2e59f317526436c8f9c601c3ffcf84cf2896e9539242a86d96c398bee9ce7d",
+      "nwb_bytes": 8648157,
+      "split": "train"
+    },
+    {
+      "donor": 557958365,
+      "specimen": 558159992,
+      "nwb_file_id": 616987874,
+      "nwb_sha256": "2c9f595db9d9e0363d9ede2ca7be95c14faaa087221e5577b80eeb30b8105005",
+      "nwb_bytes": 61731911,
+      "split": "train"
+    },
+    {
+      "donor": 528574320,
+      "specimen": 528605746,
+      "nwb_file_id": 618202594,
+      "nwb_sha256": "9402f90cfbafb705182f2c31fcdb4ce24b9560ab67f387f2e71f1e6ddb948b37",
+      "nwb_bytes": 15798926,
+      "split": "train"
+    },
+    {
+      "donor": 504921484,
+      "specimen": 508279351,
+      "nwb_file_id": 616978710,
+      "nwb_sha256": "862cd93696fbfd36a81a5cba14afa8615e133150699f2191e8c78bb8d2408000",
+      "nwb_bytes": 20503241,
+      "split": "train"
+    },
+    {
+      "donor": 548298531,
+      "specimen": 548408551,
+      "nwb_file_id": 616987825,
+      "nwb_sha256": "63b602aca452f33802d57303b5a290c55d6621a66be12d5e326f224adeaec4c3",
+      "nwb_bytes": 39389738,
+      "split": "train"
+    },
+    {
+      "donor": 595536280,
+      "specimen": 595562635,
+      "nwb_file_id": 616988360,
+      "nwb_sha256": "6e06838009439ab7b343fcdd602ce36e002feabe1b27415d032c1df31fa5584f",
+      "nwb_bytes": 17937575,
+      "split": "train"
+    },
+    {
+      "donor": 527747035,
+      "specimen": 527890048,
+      "nwb_file_id": 618208964,
+      "nwb_sha256": "69bf8e9d2fc0c65e319df68ff8f2d15322c37d9bbb7f84b90649926c5cdf64fa",
+      "nwb_bytes": 33079581,
+      "split": "train"
+    },
+    {
+      "donor": 576060516,
+      "specimen": 576084692,
+      "nwb_file_id": 618227168,
+      "nwb_sha256": "44baa563c779ed7067b642259355b023416562873a85da0d9b0ba422cd44977c",
+      "nwb_bytes": 27272305,
+      "split": "train"
+    },
+    {
+      "donor": 526633593,
+      "specimen": 526714733,
+      "nwb_file_id": 743068262,
+      "nwb_sha256": "1e52cb2118d411ab6fe2850ac5339357757df78f0664deed754094288065f7d5",
+      "nwb_bytes": 26150724,
+      "split": "train"
+    },
+    {
+      "donor": 643488707,
+      "specimen": 643572206,
+      "nwb_file_id": 742807052,
+      "nwb_sha256": "162cfd5fe49b9381aadfdb9c6c9057d3a524bfbdfa95b625e46910d271d67f12",
+      "nwb_bytes": 11638549,
+      "split": "train"
+    },
+    {
+      "donor": 541516760,
+      "specimen": 541536216,
+      "nwb_file_id": 618096022,
+      "nwb_sha256": "3568b29bc822a763e194b5f009de4f9cb80f8e086687a46809c336995cd5bb58",
+      "nwb_bytes": 38813025,
+      "split": "dev"
+    },
+    {
+      "donor": 487505044,
+      "specimen": 488701127,
+      "nwb_file_id": 616978650,
+      "nwb_sha256": "26afaad442368ebe6778a2beb8957e758cd6c39698142bd2d904cd0b9a560242",
+      "nwb_bytes": 27559872,
+      "split": "dev"
+    },
+    {
+      "donor": 545106104,
+      "specimen": 545152345,
+      "nwb_file_id": 616987534,
+      "nwb_sha256": "d653a549f02d39c12f573a38c0446880f5102c18c6d5133a63ecb98d3a41044a",
+      "nwb_bytes": 10103545,
+      "split": "dev"
+    },
+    {
+      "donor": 614077275,
+      "specimen": 614230805,
+      "nwb_file_id": 668339463,
+      "nwb_sha256": "0564e8b9d53016e7023d2bdf4518824ab7f9778f45ac9a22de60fdaf78a37b2c",
+      "nwb_bytes": 21110621,
+      "split": "dev"
+    },
+    {
+      "donor": 518229880,
+      "specimen": 531517732,
+      "nwb_file_id": 618104648,
+      "nwb_sha256": "9a2d03ff7d6eb178453e3c05b142e1087f121d58db6eed696e84aaa9eb9871ad",
+      "nwb_bytes": 16224788,
+      "split": "held"
+    },
+    {
+      "donor": 520276747,
+      "specimen": 520454345,
+      "nwb_file_id": 618213499,
+      "nwb_sha256": "f7c9df5a7e18b961d703c91c01031352677c4c8c0a59c3c52abede50f195b351",
+      "nwb_bytes": 38963252,
+      "split": "held"
+    },
+    {
+      "donor": 504919864,
+      "specimen": 505689242,
+      "nwb_file_id": 668459240,
+      "nwb_sha256": "5e5b6ead63b519dc22ef9675ca853919bf9a537c9bf8de193ae79f67da3a2b34",
+      "nwb_bytes": 27545972,
+      "split": "held"
+    },
+    {
+      "donor": 571364629,
+      "specimen": 571426284,
+      "nwb_file_id": 616988105,
+      "nwb_sha256": "3ba814655767a1984f98b6a6403a0c3cf1e0621090c4b47f3240d12b1c5084e0",
+      "nwb_bytes": 21253142,
+      "split": "held"
+    },
+    {
+      "donor": 529678110,
+      "specimen": 529807751,
+      "nwb_file_id": 616980851,
+      "nwb_sha256": "a0eacb40bc12587d451b6983d754db9f2eac05e3fea25adaad547d2600d9be64",
+      "nwb_bytes": 21285813,
+      "split": "held"
+    },
+    {
+      "donor": 524848408,
+      "specimen": 525007375,
+      "nwb_file_id": 723187538,
+      "nwb_sha256": "9f7a936c144497cd2434be6da3748571a2a5baf6fdcd98432d84cbcedf5ace9b",
+      "nwb_bytes": 15493658,
+      "split": "held"
+    },
+    {
+      "donor": 541755848,
+      "specimen": 542086000,
+      "nwb_file_id": 616987482,
+      "nwb_sha256": "3615517be9f17535cc3f51d8a7d42e194242e5057bb40cfeb48ef137f8ce6c68",
+      "nwb_bytes": 13142539,
+      "split": "held"
+    },
+    {
+      "donor": 517325289,
+      "specimen": 517673596,
+      "nwb_file_id": 743068158,
+      "nwb_sha256": "833416ca1b28db815a8d75efe5f8b761e7ac2753afc495564cdba4aa064bd02a",
+      "nwb_bytes": 45179401,
+      "split": "held"
+    }
+  ],
+  "checked_held_bins": 214692,
+  "checked_donor_stimulus_nlls": 288,
+  "max_replayed_nll_error": 0,
+  "held_donor_order": [
+    504919864,
+    517325289,
+    518229880,
+    520276747,
+    524848408,
+    529678110,
+    541755848,
+    571364629
+  ],
+  "nll_by_donor": {
+    "logistic": [
+      7.254131826005064,
+      5.428528608405883,
+      3.897408507016705,
+      2.1122616010080777,
+      7.176010866817084,
+      9.734709824095697,
+      1.798793815409948,
+      6.074760623200774
+    ],
+    "single": [
+      6.987091679660128,
+      5.087112436574666,
+      3.8227084098193203,
+      2.048581158063563,
+      6.980893301362554,
+      9.495630510664148,
+      1.7510200074535645,
+      5.972881249780345
+    ],
+    "independent": [
+      7.072468585678409,
+      5.178339255653961,
+      3.870597480636672,
+      2.0560277941995384,
+      7.0074421189168605,
+      9.52938662836839,
+      1.752429323953119,
+      5.988658913354127
+    ],
+    "positive": [
+      7.03045957038108,
+      5.13198853841662,
+      3.847793043768598,
+      2.052407035848044,
+      6.993782284087735,
+      9.511204448647728,
+      1.7516229584195544,
+      5.980991791384367
+    ],
+    "probit": [
+      7.067483142015078,
+      5.1708847590020595,
+      3.8435774605135973,
+      2.055943555796065,
+      7.001421006247529,
+      9.536885864170209,
+      1.7458509499421249,
+      5.984244677073915
+    ],
+    "cloglog": [
+      7.815469216305202,
+      6.096601337918717,
+      4.0925852757070444,
+      2.1231928450745032,
+      7.2470505128327245,
+      9.883012163266834,
+      1.8045171326014346,
+      6.118231378277888
+    ],
+    "american_put_alone": [
+      8.462590270612786,
+      6.047251533528519,
+      4.451572825234795,
+      2.444763353278402,
+      8.159777301855382,
+      18.985174598593577,
+      2.697825689358352,
+      6.909511843676568
+    ],
+    "american_put_augment": [
+      6.808507110324256,
+      5.253025280950913,
+      3.764626640706069,
+      2.0896075759214066,
+      6.681479343262793,
+      10.003936876632594,
+      1.742588073704554,
+      5.7458715446111395
+    ],
+    "off_alone": [
+      8.493663068356714,
+      6.109217015220526,
+      4.502353741985803,
+      2.487259265415436,
+      8.221796515493011,
+      19.571399697399272,
+      2.782422418945433,
+      6.956899362807073
+    ],
+    "off_augment": [
+      6.895108389130089,
+      5.63062024460518,
+      4.070383673877248,
+      2.066684019418833,
+      6.700860251224063,
+      10.031417424371757,
+      1.7486074811341807,
+      5.752553659568411
+    ],
+    "no_put_force_alone": [
+      8.438420798671482,
+      6.097783901528301,
+      4.501954306521259,
+      2.4489829017051905,
+      8.147761687152977,
+      20.236163696841043,
+      2.75645999008092,
+      6.882247564242452
+    ],
+    "no_put_force_augment": [
+      6.866009115813355,
+      5.5445391372321735,
+      3.9975416955000584,
+      2.071180496307043,
+      6.688567702805427,
+      10.147576308446848,
+      1.7472017873152457,
+      5.738388611313219
+    ],
+    "tanh_alone": [
+      8.814908066989197,
+      6.014145590163134,
+      4.410143224644391,
+      2.9418144489223583,
+      8.720234862241833,
+      15.995920203937535,
+      2.9801288803835635,
+      7.457641262199532
+    ],
+    "tanh_augment": [
+      7.058436386808338,
+      6.500917034277463,
+      4.55256040536004,
+      2.0222858539891164,
+      6.710813415342772,
+      11.624700535276414,
+      1.7258323138858764,
+      5.696067818692198
+    ]
+  },
+  "f1_by_donor": {
+    "logistic": [
+      0.30210325047801145,
+      0.30364372469635625,
+      0.24390243902439024,
+      0.0,
+      0.25225225225225223,
+      0.6468032278088144,
+      0.0392156862745098,
+      0.17337461300309598
+    ],
+    "single": [
+      0.3106457242582897,
+      0.3065134099616858,
+      0.2558139534883721,
+      0.028169014084507043,
+      0.27071823204419887,
+      0.6583850931677019,
+      0.11267605633802817,
+      0.19540229885057472
+    ],
+    "independent": [
+      0.3112701252236136,
+      0.30495049504950494,
+      0.23668639053254437,
+      0.028985507246376812,
+      0.2824858757062147,
+      0.6542056074766355,
+      0.06451612903225806,
+      0.19298245614035087
+    ],
+    "positive": [
+      0.3096085409252669,
+      0.3058823529411765,
+      0.24561403508771928,
+      0.02857142857142857,
+      0.27932960893854747,
+      0.657125077784692,
+      0.11594202898550725,
+      0.19186046511627908
+    ],
+    "probit": [
+      0.30935251798561153,
+      0.3092369477911647,
+      0.23668639053254437,
+      0.029850746268656716,
+      0.2727272727272727,
+      0.6520924422236103,
+      0.06666666666666667,
+      0.1887905604719764
+    ],
+    "cloglog": [
+      0.30078125,
+      0.29568788501026694,
+      0.21818181818181817,
+      0.0,
+      0.24316109422492402,
+      0.6426389737324374,
+      0.0,
+      0.1829652996845426
+    ],
+    "american_put_alone": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.014705882352941176,
+      0.0,
+      0.0
+    ],
+    "american_put_augment": [
+      0.38266068759342303,
+      0.28391167192429023,
+      0.2318840579710145,
+      0.024096385542168676,
+      0.3224181360201511,
+      0.6023271731690623,
+      0.09090909090909091,
+      0.2871287128712871
+    ],
+    "off_alone": [
+      0.0,
+      0.0,
+      0.0,
+      0.11538461538461539,
+      0.017241379310344827,
+      0.030683403068340307,
+      0.0,
+      0.0
+    ],
+    "off_augment": [
+      0.38509316770186336,
+      0.2861635220125786,
+      0.23809523809523808,
+      0.02531645569620253,
+      0.31382978723404253,
+      0.5921787709497207,
+      0.09523809523809523,
+      0.26881720430107525
+    ],
+    "no_put_force_alone": [
+      0.0,
+      0.0,
+      0.0,
+      0.10619469026548672,
+      0.01762114537444934,
+      0.028530670470756064,
+      0.0,
+      0.0
+    ],
+    "no_put_force_augment": [
+      0.35947712418300654,
+      0.29411764705882354,
+      0.24242424242424243,
+      0.02857142857142857,
+      0.3,
+      0.5741279069767442,
+      0.09836065573770492,
+      0.25936599423631124
+    ],
+    "tanh_alone": [
+      0.0,
+      0.0,
+      0.0,
+      0.11764705882352941,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "tanh_augment": [
+      0.41883116883116883,
+      0.29329173166926675,
+      0.2561576354679803,
+      0.029411764705882353,
+      0.3333333333333333,
+      0.6228123114061557,
+      0.11538461538461539,
+      0.28486646884273
+    ]
+  },
+  "new_paired_checks": {
+    "single minus logistic": {
+      "nll": {
+        "mean_delta": -0.1663358648226181,
+        "negative": 8,
+        "positive": 0,
+        "exact_two_sided_sign_p": 0.0078125,
+        "two_sided_signed_mean_flip_p": 0.0078125,
+        "delete_one_donor_mean_range": [
+          -0.18327330151779447,
+          -0.14132439239281822
+        ]
+      },
+      "f1": {
+        "mean_delta": 0.022128573581990996,
+        "negative": 0,
+        "positive": 8,
+        "exact_two_sided_sign_p": 0.0078125,
+        "two_sided_signed_mean_flip_p": 0.0078125,
+        "delete_one_donor_mean_range": [
+          0.014795459798915656,
+          0.02487984334151406
+        ]
+      }
+    },
+    "single minus probit": {
+      "nll": {
+        "mean_delta": -0.03254658267278626,
+        "negative": 7,
+        "positive": 1,
+        "exact_two_sided_sign_p": 0.0703125,
+        "two_sided_signed_mean_flip_p": 0.015625,
+        "delete_one_donor_mean_range": [
+          -0.03793453127053281,
+          -0.025228619850699463
+        ]
+      },
+      "f1": {
+        "mean_delta": 0.009115029690731866,
+        "negative": 3,
+        "positive": 5,
+        "exact_two_sided_sign_p": 0.7265625,
+        "two_sided_signed_mean_flip_p": 0.125,
+        "delete_one_donor_mean_range": [
+          0.0038444068363562033,
+          0.010806253622190542
+        ]
+      }
+    },
+    "independent minus single": {
+      "nll": {
+        "mean_delta": 0.038678918422848735,
+        "negative": 0,
+        "positive": 8,
+        "exact_two_sided_sign_p": 0.0078125,
+        "two_sided_signed_mean_flip_p": 0.0078125,
+        "delete_one_donor_mean_range": [
+          0.031172075471927733,
+          0.044003147269033614
+        ]
+      },
+      "f1": {
+        "mean_delta": -0.007780149473232434,
+        "negative": 5,
+        "positive": 3,
+        "exact_two_sided_sign_p": 0.7265625,
+        "two_sided_signed_mean_flip_p": 0.28125,
+        "delete_one_donor_mean_range": [
+          -0.010572691349696472,
+          -0.0020116097828699092
+        ]
+      }
+    },
+    "positive minus single": {
+      "nll": {
+        "mean_delta": 0.019291364696929963,
+        "negative": 0,
+        "positive": 8,
+        "exact_two_sided_sign_p": 0.0078125,
+        "two_sided_signed_mean_flip_p": 0.0078125,
+        "delete_one_donor_mean_range": [
+          0.015636402247640704,
+          0.021961138087064253
+        ]
+      },
+      "f1": {
+        "mean_delta": -0.0005487804803426559,
+        "negative": 5,
+        "positive": 3,
+        "exact_two_sided_sign_p": 0.7265625,
+        "two_sided_signed_mean_flip_p": 0.734375,
+        "delete_one_donor_mean_range": [
+          -0.0018573743910128351,
+          0.0008299535082730817
+        ]
+      }
+    },
+    "american_put_augment minus no_put_force_augment": {
+      "nll": {
+        "mean_delta": -0.08892030107745566,
+        "negative": 6,
+        "positive": 2,
+        "exact_two_sided_sign_p": 0.2890625,
+        "two_sided_signed_mean_flip_p": 0.09375,
+        "delete_one_donor_mean_range": [
+          -0.10425564117628697,
+          -0.05997836461976929
+        ]
+      },
+      "f1": {
+        "mean_delta": 0.008611364601528301,
+        "negative": 4,
+        "positive": 4,
+        "exact_two_sided_sign_p": 1,
+        "two_sided_signed_mean_flip_p": 0.203125,
+        "delete_one_donor_mean_range": [
+          0.005813092945701194,
+          0.011347300180779191
+        ]
+      }
+    },
+    "american_put_augment minus off_augment": {
+      "nll": {
+        "mean_delta": -0.10082408715200464,
+        "negative": 7,
+        "positive": 1,
+        "exact_two_sided_sign_p": 0.0703125,
+        "two_sided_signed_mean_flip_p": 0.046875,
+        "delete_one_donor_mean_range": [
+          -0.1185023219598015,
+          -0.061285390508824325
+        ]
+      },
+      "f1": {
+        "mean_delta": 0.0025754593464589405,
+        "negative": 5,
+        "positive": 3,
+        "exact_two_sided_sign_p": 0.7265625,
+        "two_sided_signed_mean_flip_p": 0.453125,
+        "delete_one_donor_mean_range": [
+          0.0003274523144942386,
+          0.003830693556556444
+        ]
+      }
+    },
+    "american_put_augment minus single": {
+      "nll": {
+        "mean_delta": -0.007034538408070334,
+        "negative": 5,
+        "positive": 3,
+        "exact_two_sided_sign_p": 0.7265625,
+        "two_sided_signed_mean_flip_p": 0.9296875,
+        "delete_one_donor_mean_range": [
+          -0.08065466760471551,
+          0.03473395011931402
+        ]
+      },
+      "f1": {
+        "mean_delta": 0.010876516725891195,
+        "negative": 5,
+        "positive": 3,
+        "exact_two_sided_sign_p": 0.7265625,
+        "two_sided_signed_mean_flip_p": 0.5859375,
+        "delete_one_donor_mean_range": [
+          -0.0006734686019404028,
+          0.020438579115109885
+        ]
+      }
+    },
+    "american_put_augment minus probit": {
+      "nll": {
+        "mean_delta": -0.039581121080856596,
+        "negative": 5,
+        "positive": 3,
+        "exact_two_sided_sign_p": 0.7265625,
+        "two_sided_signed_mean_flip_p": 0.671875,
+        "delete_one_donor_mean_range": [
+          -0.11195714015846248,
+          0.000470384905411958
+        ]
+      },
+      "f1": {
+        "mean_delta": 0.01999154641662306,
+        "negative": 4,
+        "positive": 4,
+        "exact_two_sided_sign_p": 1,
+        "two_sided_signed_mean_flip_p": 0.34375,
+        "delete_one_donor_mean_range": [
+          0.008799174133381969,
+          0.029956805769647505
+        ]
+      }
+    },
+    "american_put_augment minus tanh_augment": {
+      "nll": {
+        "mean_delta": -0.4752464146898116,
+        "negative": 5,
+        "positive": 3,
+        "exact_two_sided_sign_p": 0.7265625,
+        "two_sided_signed_mean_flip_p": 0.109375,
+        "delete_one_donor_mean_range": [
+          -0.552756148492969,
+          -0.3116010941249532
+        ]
+      },
+      "f1": {
+        "mean_delta": -0.0160941392050806,
+        "negative": 7,
+        "positive": 1,
+        "exact_two_sided_sign_p": 0.0703125,
+        "two_sided_signed_mean_flip_p": 0.015625,
+        "delete_one_donor_mean_range": [
+          -0.018716479667028846,
+          -0.013226090343271284
+        ]
+      }
+    }
+  },
+  "alarm_rate": {
+    "logistic": 0.9723549073582923,
+    "single": 1.088264301398418,
+    "independent": 1.0414140533443133,
+    "positive": 1.0609586022246793,
+    "probit": 1.0279805356165173,
+    "cloglog": 0.9732385156158556,
+    "american_put_alone": 0.3652955040502598,
+    "american_put_augment": 1.274861051677497,
+    "off_alone": 0.4914886878989652,
+    "off_augment": 1.2068513938233663,
+    "no_put_force_alone": 0.49079072184708467,
+    "no_put_force_augment": 1.096481554997188,
+    "tanh_alone": 0.1709816502739182,
+    "tanh_augment": 1.1934779623148724
+  }
+}
