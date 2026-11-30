@@ -20,5 +20,34 @@
       ]
     }
   },
-  "gpu_acquired_for_new_experiments": false
+  "gpu_acquired_for_new_experiments": false,
+  "resolution": "Existing resource identities were inspected without cancellation or transfer.",
+  "linked_original_jobs": [
+    {
+      "provider": "colab",
+      "request": "hcsn-9de7-first-passage-observability-v1",
+      "status": "ALLOCATION_NOT_CONFIRMED",
+      "manifest_recovered": false
+    },
+    {
+      "provider": "kaggle",
+      "request": "hcsn-approved-nonlexical-million-flickr-20261129",
+      "status": "TRANSPORT_ERROR",
+      "query": "HTTP_ERROR",
+      "manifest_recovered": false
+    }
+  ],
+  "separate_historical_amd_panel": {
+    "archive_identity": "gpu_equal/public/runs/identity.json",
+    "binding_code_sha": "46e822214f4e8b8cdf10f82d434e349b120d8ecebb4dbc159e0c440bb5bcc442",
+    "latest_archived_utc": "2026-11-29T14:12:56Z",
+    "archived_completed": 4,
+    "target": 32,
+    "archived_optimizer_seconds": 9688.7,
+    "archived_updates": 80075,
+    "owner_session_matched": true,
+    "latest_owner_read_date_ny": "2026-11-29",
+    "read_status": "remote host unreachable across all three configured transports",
+    "new_progress_verified": false
+  }
 }
