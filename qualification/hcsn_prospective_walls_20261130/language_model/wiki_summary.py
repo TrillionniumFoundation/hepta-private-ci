@@ -54,7 +54,18 @@ def run(root):
             if a=="ngram":res[a]["nonzero_counts"]=[p["sparse_counts"] for p in points]
         diffs={a:cluster_interval((tracks["physical"]-q).mean(0),pos) for a,q in tracks.items() if a!="physical"}
         summs[tag]=res;pairwise[tag]=diffs
-    return {"metrics":summs,"paired_conditional_deltas":pairwise,"parameters":{a:[groups[a][0]["params"],groups[a][0]["block_params"]] for a in arms[:-1]},
+    host_for={a:{str(seed):("ai395" if seed==73 and a in ("physical","hybrid","lif","transformer") else "original_xeon") for seed in seeds} for a in arms}
+    matched={}
+    for mark,records in summs.items():
+        groups_at_mark={}
+        for arm,record in records.items():
+            if "test_bpb" not in record:continue
+            common=[i for i,seed in enumerate(seeds) if host_for["physical"][str(seed)]==host_for[arm][str(seed)]]
+            groups_at_mark[arm]={"same_machine_seeds":[seeds[i] for i in common],
+                "physical_minus_arm_test_bpb":[records["physical"]["test_bpb"][i]-record["test_bpb"][i] for i in common]}
+        matched[mark]=groups_at_mark
+    return {"metrics":summs,"paired_conditional_deltas":pairwise,"execution_host_by_arm_seed":host_for,
+            "same_machine_differences":matched,"parameters":{a:[groups[a][0]["params"],groups[a][0]["block_params"]] for a in arms[:-1]},
             "files_sha256":{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (root/f"{a}-{s}.json" for a in arms for s in seeds)}}
 
 
