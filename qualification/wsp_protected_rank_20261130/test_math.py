@@ -1,4 +1,3 @@
-import math
 import struct
 import unittest
 import numpy as np
@@ -91,6 +90,16 @@ class ProtectedFisherControls(unittest.TestCase):
             protected_direction(np.diag([1., -1.]), np.ones(2), np.empty((2, 0)))
         with self.assertRaises(ValueError):
             protected_direction(np.array([[1., 1.], [0., 1.]]), np.ones(2), np.empty((2, 0)))
+
+    def test_matrix_contrast_is_not_silently_another_api(self):
+        with self.assertRaisesRegex(ValueError, "one contrast"):
+            protected_direction(np.eye(2), np.ones((2, 1)), np.empty((2, 0)))
+
+    def test_finite_spd_inputs_can_overflow_and_must_reject(self):
+        with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
+            with self.assertRaises(ArithmeticError):
+                protected_direction(np.array([[float.fromhex("0x0.0000000000001p-1022")]]),
+                                    np.ones(1), np.empty((1, 0)))
 
     def test_centroid_protection_does_not_preserve_individual_policy_actions(self):
         states = np.array([[1., 1.], [1., -1.]])

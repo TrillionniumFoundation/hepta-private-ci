@@ -3,8 +3,8 @@
   "status": "DRAFT_NO_PRIVATE_EXECUTION",
   "source_sha256": {
     "rank_witness.py": "ce4bcbbee1931174bc71e38e824c245974cefaf9c6b2409f8c33758658444dfc",
-    "protected_fisher.py": "438ab1e14f889050e59e2d04b4a597f51adb0f9a63858c83c3b057c5f813dba4",
-    "test_math.py": "ce0c1ad228adfe7e521683b60ad52eb976323f4c61ca7a04008e239f923ee3d9",
+    "protected_fisher.py": "fb2d3a3069eafe1e16dc3c7a5415c6fc8be61928183cce346e3b5ac48f7f7314",
+    "test_math.py": "53586f6f4f84cad799fcf5b328fc2d8eb0d475689b1bca28ef41fb8a582491af",
     "README.md": "5ca0c7e9edbf9d049ad5f2004f6b8e6dd19b68d84e23f45d0fdb5770a779331a"
   },
   "source_semantics_commit": "def96748960a30eaf917bd43a368cfddddfd547f",
@@ -56,7 +56,7 @@
     }
   ],
   "controls": {
-    "new_public_tests": 9,
+    "new_public_tests": 11,
     "private_model_calls": 0,
     "actual_executed": false
   },
@@ -73,5 +73,11 @@
   "theorem_scope": "Exact dyadic/real affine equality. Neither rounded-output uniqueness nor impossibility of a policy-preserving edit.",
   "nonfull_modular_result": "INCONCLUSIVE; never a real rank-deficiency assertion",
   "private_witness": "Exact selected input row bytes remain private; only scalar/hash summary may be public.",
-  "owner_stage": "Separate reviewed existing generic owned launcher before any private execution."
+  "owner_stage": "Separate reviewed existing generic owned launcher before any private execution.",
+  "review_revision": {
+    "initial_source": "b19c9d2f65b84d921e7c95e1f02f830a0d5e098b",
+    "reason": "Peer review identified matrix-valued contrast acceptance and finite-input solve overflow in the auxiliary Fisher helper.",
+    "rank_source_changed": false,
+    "private_calls": 0
+  }
 }
