@@ -29,7 +29,7 @@ class PricedCell(nn.Module):
     def __init__(self,width,cut,quotes):
         super().__init__();self.cut=cut
         self.recurrence=nn.Linear(width,width,bias=False)
-        self.gains=nn.Parameter(torch.full((2,width),-1.5));self.mix=nn.Parameter(torch.tensor([1.,.4,.15,-.15])[:,None].repeat(1,width))
+        self.gains=nn.Parameter(torch.full((2,width),-1.5),requires_grad=not cut);self.mix=nn.Parameter(torch.tensor([1.,.4,.15,-.15])[:,None].repeat(1,width))
         self.register_buffer('grid',torch.tensor(GRID,dtype=torch.float32));self.register_buffer('reset',torch.tensor(RESET,dtype=torch.float32))
         self.register_buffer('kernel',torch.tensor(transport_spline(),dtype=torch.float32)); self.register_buffer('quotes',torch.tensor(quotes,dtype=torch.float32))
 
@@ -82,7 +82,8 @@ class Tower(nn.Module):
         mask=torch.ones(x.shape[:2],dtype=torch.bool,device=x.device) if self.image else x!=0
         h=self.norm(self.encode(x)+self.pos)
         if self.arm=='transformer':
-            z=self.body(h,src_key_padding_mask=~mask);z=(z*mask[:,:,None]).sum(1)/mask.sum(1,keepdim=True).clamp_min(1)
+            safe_mask=mask.clone();safe_mask[:,0]|=~mask.any(1)
+            z=self.body(h,src_key_padding_mask=~safe_mask);z=(z*mask[:,:,None]).sum(1)/mask.sum(1,keepdim=True).clamp_min(1)
         else:z=self.body(h,mask)
         return torch.nn.functional.normalize(self.readout(z),dim=-1)
 

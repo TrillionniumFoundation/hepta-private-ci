@@ -4,6 +4,9 @@ import hashlib
 import json
 from pathlib import Path
 import time
+import os
+
+MODULE_START=time.perf_counter()
 
 import numpy as np
 import torch
@@ -23,6 +26,7 @@ def collate(dataset,device):
 
 def scores(a,b,owner):
     sim=a@b.T; n=len(a); ks=(1,5,10)
+    if not np.isfinite(sim).all():raise ValueError('nonfinite retrieval similarities')
     boundaries=np.asarray([sim[i,owner==i].max() for i in range(n)])
     # If positive scores tie, give the mean inclusion probability under uniform tie order.
     image_scores=[];text_scores=[];caption_scores=[]
@@ -62,12 +66,16 @@ def train(arm,seed,data_dir,output,device):
     if len(data['images'])!=2304 or (owners>=2304).any():raise ValueError('training input contains held owners')
     images,caps,owners=collate(data,device)
     pool=[np.flatnonzero(owners==i) for i in range(2048)];rng=np.random.default_rng(seed);torch.manual_seed(seed);model=Pair(arm,vocab,quotes).to(device)
-    opt=torch.optim.AdamW(model.parameters(),lr=.002,weight_decay=.001);state=dict(arm=arm,seed=seed,binding=identity,parameters=sum(p.numel() for p in model.parameters()),torch=torch.__version__,device=str(device),curves=[],steps=0,batch=32)
+    opt=torch.optim.AdamW(model.parameters(),lr=.002,weight_decay=.001);state=dict(arm=arm,seed=seed,binding=identity,parameters=sum(p.numel() for p in model.parameters()),trainable_parameters=sum(p.numel() for p in model.parameters() if p.requires_grad),torch=torch.__version__,device=str(device),curves=[],steps=0,batch=32)
     start=time.perf_counter();optimizer_seconds=0.;slabs=[];best=-1.
     for j in range(1,257):
         ids=rng.choice(2048,size=32,replace=False);choice=[rng.choice(pool[i]) for i in ids];model.train();timer=time.perf_counter()
         a=model.img(images[ids]);b=model.txt(caps[choice]);logits=a@b.T/.10;target=torch.arange(len(a),device=device);loss=(F.cross_entropy(logits,target)+F.cross_entropy(logits.T,target))/2
-        opt.zero_grad();loss.backward();opt.step();
+        if not torch.isfinite(loss):raise FloatingPointError('nonfinite training loss')
+        opt.zero_grad();loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(),float('inf'),error_if_nonfinite=True)
+        opt.step()
+        if j in (1,256):state.setdefault('parameters_with_gradient_tensor',{})[j]=sum(p.numel() for p in model.parameters() if p.grad is not None)
         if device.type=='cuda':torch.cuda.synchronize()
         optimizer_seconds+=time.perf_counter()-timer;slabs.append(loss.detach().item());state['steps']=j
         if j in POINTS:
@@ -78,6 +86,10 @@ def train(arm,seed,data_dir,output,device):
             else:temp.unlink()
             state['curves'].append(record);slabs=[];print(arm,seed,j,key,flush=True)
         if j%16==0:(output/'progress.json').write_text(json.dumps({'step':j,'mean_loss':float(loss.detach()),'seconds':optimizer_seconds})+'\n')
+    if Path('/proc/self/stat').is_file() and hasattr(time,'CLOCK_BOOTTIME'):
+        start_ticks=int(Path('/proc/self/stat').read_text().rsplit(')',1)[1].split()[19])
+        state['cold_process_to_seal_seconds']=time.clock_gettime(time.CLOCK_BOOTTIME)-start_ticks/os.sysconf('SC_CLK_TCK')
+    state['module_import_to_seal_seconds']=time.perf_counter()-MODULE_START
     state.update(optimizer_seconds=optimizer_seconds,fit_plus_development_seconds=time.perf_counter()-start,selected_sha256=hashlib.sha256((output/'selected.pt').read_bytes()).hexdigest());(output/'seal.json').write_text(json.dumps(state,indent=2)+'\n')
 
 

@@ -29,7 +29,9 @@ def one(line):
             validate(path,arm,seed,expected);continue
         cmd=[sys.executable,str(ROOT/'fit.py'),arm,str(seed)];
         if sys.platform.startswith('linux'):cmd=['taskset','-c',str(cpu),*cmd]
+        started=time.perf_counter()
         with (path/'train.log').open('ab') as log:subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,env=env,check=True)
+        (path/'cold_time.json').write_text(json.dumps(dict(full_fit_process_seconds=time.perf_counter()-started,cpu=cpu))+'\n')
         print('sealed',arm,seed,flush=True)
 
 cpus=sorted(os.sched_getaffinity(0)) if hasattr(os,'sched_getaffinity') else [0,1,2];cpus=cpus[-3:]

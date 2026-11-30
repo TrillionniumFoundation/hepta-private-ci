@@ -1,6 +1,7 @@
 """Bind selected checkpoints to fixed cohort, sources, code, budget and development score."""
 import hashlib
 import json
+import math
 from pathlib import Path
 
 ROOT=Path(__file__).parent
@@ -28,8 +29,15 @@ def selected_step(record):
     curves=record['curves']
     if [x['step'] for x in curves]!=list(POINTS):raise ValueError('wrong validation schedule')
     for row in curves:
-        left=row['dev']['image_to_text'][1];right=row['dev']['text_to_image'][1]
-        if abs((left+right)/2-row['dev']['mean'][1])>1e-10:raise ValueError('inconsistent bidirectional R@5')
+        dev=row['dev']
+        for key in ('image_to_text','text_to_image','text_to_image_caption_weighted','mean'):
+            values=dev[key]
+            if len(values)!=3 or any(not math.isfinite(x) or not 0<=x<=1 for x in values):
+                raise ValueError('invalid development recall')
+            if any(prev>current+1e-12 for prev,current in zip(values,values[1:])):
+                raise ValueError('recall decreases with rank')
+        for left,right,mean in zip(dev['image_to_text'],dev['text_to_image'],dev['mean']):
+            if abs((left+right)/2-mean)>1e-10:raise ValueError('inconsistent bidirectional recall')
     return max(curves,key=lambda x:x['dev']['mean'][1])['step']
 
 
