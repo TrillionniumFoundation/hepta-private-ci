@@ -35,7 +35,9 @@ def save(path,obj):
 def input_bytes(archive,out,split):
     file_name='valid' if split=='validation' else split
     with zipfile.ZipFile(archive) as z:
-        raw=z.read('wikitext-2-raw-v1/wiki.'+file_name+'.raw')
+        names=[entry for entry in z.namelist() if entry.endswith('/wiki.'+file_name+'.raw')]
+        if len(names)!=1:raise ValueError(('ambiguous WikiText split',names))
+        raw=z.read(names[0])
     data=b''.join(line if line.strip() else b'\n' for line in raw.splitlines(keepends=True))
     assert sha(data)==PANELS[split]
     file=out/(split+'.bin');file.write_bytes(data)
@@ -92,7 +94,7 @@ def train(out,archive,exe,seed):
             rows.append(dict(smoothing=form,strength=alpha,full_validation_bpb=loss,seconds=time.perf_counter()-t))
     best=min(rows,key=lambda r:r['full_validation_bpb'])
     # Sufficient statistics can be serialized/recovered without the physical table.
-    nz,val=np.nonzero(counts),None
+    nz=np.nonzero(counts)
     np.savez_compressed(prefix.with_suffix('.npz'),levels=keys[:,0].astype('u1'),keys=keys[:,1],
                         parents=parents.astype('<u4'),indices=(nz[0]*256+nz[1]).astype('<u4'),counts=counts[nz])
     report=dict(seed=seed,stream_sha256=digest,exposures=int(counts[0].sum()),unique_train_windows=int(np.count_nonzero(freq)),

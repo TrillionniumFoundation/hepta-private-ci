@@ -1,0 +1,83 @@
+{
+  "seed": 38071,
+  "stream_sha256": "479973ece68e6c4dae43fac92ccff130cda8397969912023a394e70322421fba",
+  "exposures": 16777152,
+  "unique_train_windows": 408307,
+  "validation_targets": 1145529,
+  "context_count": 38336,
+  "wall_count": 9775680,
+  "nonzero_counts": 455607,
+  "keys_per_level": [
+    1,
+    192,
+    1536,
+    4096,
+    7168,
+    8192,
+    8192,
+    8959
+  ],
+  "train_input_and_index_stream_seconds": 0.23635979399841744,
+  "count_seconds": 4.727481740999792,
+  "validation_index_seconds": 0.08822646200133022,
+  "all": [
+    {
+      "smoothing": "constant",
+      "strength": 1,
+      "full_validation_bpb": 2.411415878044895,
+      "seconds": 0.16718679400219116
+    },
+    {
+      "smoothing": "constant",
+      "strength": 4,
+      "full_validation_bpb": 2.381089263228036,
+      "seconds": 0.13901726299809525
+    },
+    {
+      "smoothing": "constant",
+      "strength": 16,
+      "full_validation_bpb": 2.3510900549032963,
+      "seconds": 0.13625408199732192
+    },
+    {
+      "smoothing": "constant",
+      "strength": 64,
+      "full_validation_bpb": 2.3241468018723324,
+      "seconds": 0.1380688220015145
+    },
+    {
+      "smoothing": "distinct",
+      "strength": 0.5,
+      "full_validation_bpb": 2.359935334163996,
+      "seconds": 0.14790204699966125
+    },
+    {
+      "smoothing": "distinct",
+      "strength": 1,
+      "full_validation_bpb": 2.3446360070535506,
+      "seconds": 0.14866189700114774
+    },
+    {
+      "smoothing": "distinct",
+      "strength": 2,
+      "full_validation_bpb": 2.329572757015785,
+      "seconds": 0.14582761499332264
+    },
+    {
+      "smoothing": "distinct",
+      "strength": 4,
+      "full_validation_bpb": 2.3153689249763705,
+      "seconds": 0.1207920649976586
+    }
+  ],
+  "selected": {
+    "smoothing": "distinct",
+    "strength": 4,
+    "full_validation_bpb": 2.3153689249763705,
+    "seconds": 0.1207920649976586
+  },
+  "elapsed_train_selection_and_serialization_s": 6.720407829998294,
+  "host": "x86_64",
+  "checkpoint_sha256": "ca0a275ad6aa07b236c86de1937f2e355c0666ab3b029d2eb50bba4fc3ed0d3b",
+  "checkpoint_bytes": 1379453
+}
