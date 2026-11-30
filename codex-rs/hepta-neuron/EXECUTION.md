@@ -65,3 +65,11 @@ removes the additive export; the old API and callers remain unchanged.
 The durable V1 `SparseConfig` format remains single-population and same-width so old journal replay bytes never change meaning. `PopulationSparseConfigV2` / `population_sparse_tick_v2` are a separate pure mechanism profile: temporal state is bounded independently from activation state, temporal-to-activation projection is explicit, populations form one complete non-overlapping activation partition, each population performs deterministic local top-k, and a bounded global top-k is applied only to those local candidates. V2 emits no authority and still requires independent calibration.
 
 This V2 source implementation closes the mechanism-shape gap in the readiness target; it does not silently make the V1 journal capable of replaying V2 state. A production promotion to V2 requires a separately versioned durable encoding, owner migration/recovery tests, exact product composition, and target-host qualification.
+
+V2 configuration identity now uses the explicit
+`hepta.neuron.population-sparse-config.q24.v2.length-framed.v1` domain and binds
+the three table lengths before projection, inhibition, and population entries.
+The former unframed encoding could assign the same identity to different
+projection/inhibition laws. Old unframed V2 checkpoints are rejected as
+`ConfigDrift`; they require an explicit owner migration or a fresh state, with
+no implicit fallback. Numerical rules and the durable V1 profile remain intact.
