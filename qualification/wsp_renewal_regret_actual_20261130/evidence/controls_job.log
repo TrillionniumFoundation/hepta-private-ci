@@ -1,0 +1,248 @@
+﻿2026-11-30T06:02:23.7761322Z Current runner version: '2.338.2'
+2026-11-30T06:02:23.7777832Z ##[group]Runner Image Provisioner
+2026-11-30T06:02:23.7778411Z Hosted Compute Agent
+2026-11-30T06:02:23.7778753Z Version: 20261111.635
+2026-11-30T06:02:23.7779202Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T06:02:23.7779615Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T06:02:23.7779993Z Worker ID: {08d9404b-d6b0-4445-b73f-3656cb9f5bf7}
+2026-11-30T06:02:23.7780435Z Region: westus3
+2026-11-30T06:02:23.7780751Z Cloud: Azure
+2026-11-30T06:02:23.7781084Z ##[endgroup]
+2026-11-30T06:02:23.7781834Z ##[group]Operating System
+2026-11-30T06:02:23.7782176Z Ubuntu
+2026-11-30T06:02:23.7782532Z 26.04.1
+2026-11-30T06:02:23.7782829Z LTS
+2026-11-30T06:02:23.7783484Z ##[endgroup]
+2026-11-30T06:02:23.7783811Z ##[group]Runner Image
+2026-11-30T06:02:23.7784156Z Image: ubuntu-26.04
+2026-11-30T06:02:23.7784515Z Version: 20261122.9.1
+2026-11-30T06:02:23.7785230Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-30T06:02:23.7786098Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-30T06:02:23.7786621Z ##[endgroup]
+2026-11-30T06:02:23.7787418Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T06:02:23.7788592Z Contents: read
+2026-11-30T06:02:23.7788976Z Metadata: read
+2026-11-30T06:02:23.7789296Z ##[endgroup]
+2026-11-30T06:02:23.7791655Z Secret source: Actions
+2026-11-30T06:02:23.7792326Z Cache mode: write
+2026-11-30T06:02:23.7792764Z Prepare workflow directory
+2026-11-30T06:02:23.8059919Z Prepare all required actions
+2026-11-30T06:02:23.8102453Z Getting action download info
+2026-11-30T06:02:24.0964734Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-30T06:02:24.1754627Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-30T06:02:24.2691513Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-30T06:02:24.4514881Z Complete job name: controls
+2026-11-30T06:02:24.5052711Z ##[group]Run actions/checkout@v4
+2026-11-30T06:02:24.5053129Z with:
+2026-11-30T06:02:24.5053403Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-11-30T06:02:24.5055394Z   token: ***
+2026-11-30T06:02:24.5055622Z   ssh-strict: true
+2026-11-30T06:02:24.5055854Z   ssh-user: git
+2026-11-30T06:02:24.5056093Z   persist-credentials: true
+2026-11-30T06:02:24.5056354Z   clean: true
+2026-11-30T06:02:24.5056598Z   sparse-checkout-cone-mode: true
+2026-11-30T06:02:24.5056878Z   fetch-depth: 1
+2026-11-30T06:02:24.5057229Z   fetch-tags: false
+2026-11-30T06:02:24.5057463Z   show-progress: true
+2026-11-30T06:02:24.5057703Z   lfs: false
+2026-11-30T06:02:24.5057924Z   submodules: false
+2026-11-30T06:02:24.5058163Z   set-safe-directory: true
+2026-11-30T06:02:24.5058429Z   allow-unsafe-pr-checkout: false
+2026-11-30T06:02:24.5058776Z env:
+2026-11-30T06:02:24.5059005Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:02:24.5059889Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:02:24.5060244Z   OMP_NUM_THREADS: 1
+2026-11-30T06:02:24.5060488Z   MKL_NUM_THREADS: 1
+2026-11-30T06:02:24.5060725Z ##[endgroup]
+2026-11-30T06:02:24.7631427Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-11-30T06:02:24.7633194Z ##[group]Getting Git version info
+2026-11-30T06:02:24.7633882Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-11-30T06:02:24.7635231Z [command]/usr/bin/git version
+2026-11-30T06:02:24.7645881Z git version 2.56.1
+2026-11-30T06:02:24.7657069Z ##[endgroup]
+2026-11-30T06:02:24.7671955Z Temporarily overriding HOME='/home/runner/work/_temp/9fb1ff92-886f-4df4-ac88-a7b5ea2be213' before making global git config changes
+2026-11-30T06:02:24.7673161Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T06:02:24.7675221Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-11-30T06:02:24.7742276Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-11-30T06:02:24.7744302Z ##[group]Initializing the repository
+2026-11-30T06:02:24.7747382Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-11-30T06:02:24.7863622Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T06:02:24.7865195Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T06:02:24.7866163Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T06:02:24.7866870Z hint: call:
+2026-11-30T06:02:24.7867318Z hint:
+2026-11-30T06:02:24.7867753Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T06:02:24.7868259Z hint:
+2026-11-30T06:02:24.7868728Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T06:02:24.7869504Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T06:02:24.7870143Z hint:
+2026-11-30T06:02:24.7870533Z hint: 	git branch -m <name>
+2026-11-30T06:02:24.7870945Z hint:
+2026-11-30T06:02:24.7871446Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T06:02:24.7894048Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2026-11-30T06:02:24.7907177Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-11-30T06:02:24.7965384Z ##[endgroup]
+2026-11-30T06:02:24.7967513Z ##[group]Disabling automatic garbage collection
+2026-11-30T06:02:24.7969784Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T06:02:24.8001005Z ##[endgroup]
+2026-11-30T06:02:24.8002070Z ##[group]Setting up auth
+2026-11-30T06:02:24.8005429Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:02:24.8030951Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:02:24.8505517Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:02:24.8523447Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:02:24.8799937Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:02:24.8829097Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:02:24.9058240Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T06:02:24.9100311Z ##[endgroup]
+2026-11-30T06:02:24.9100935Z ##[group]Fetching the repository
+2026-11-30T06:02:24.9107092Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8115afcbcd3e5d7853149f355bc99a23434ee970:refs/remotes/origin/research/wsp-regret-actual-20261130-71c4
+2026-11-30T06:02:29.6842981Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-11-30T06:02:29.6843966Z  * [new ref]         8115afcbcd3e5d7853149f355bc99a23434ee970 -> origin/research/wsp-regret-actual-20261130-71c4
+2026-11-30T06:02:29.6845657Z ##[endgroup]
+2026-11-30T06:02:29.6846164Z ##[group]Determining the checkout info
+2026-11-30T06:02:29.6847301Z ##[endgroup]
+2026-11-30T06:02:29.6853698Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T06:02:29.6910843Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T06:02:29.6948214Z ##[group]Checking out the ref
+2026-11-30T06:02:29.6951768Z [command]/usr/bin/git checkout --progress --force -B research/wsp-regret-actual-20261130-71c4 refs/remotes/origin/research/wsp-regret-actual-20261130-71c4
+2026-11-30T06:02:30.1967404Z Switched to a new branch 'research/wsp-regret-actual-20261130-71c4'
+2026-11-30T06:02:30.1971830Z branch 'research/wsp-regret-actual-20261130-71c4' set up to track 'origin/research/wsp-regret-actual-20261130-71c4'.
+2026-11-30T06:02:30.1989637Z ##[endgroup]
+2026-11-30T06:02:30.2042958Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T06:02:30.2073016Z 8115afcbcd3e5d7853149f355bc99a23434ee970
+2026-11-30T06:02:30.2290029Z ##[group]Run actions/setup-python@v5
+2026-11-30T06:02:30.2290256Z with:
+2026-11-30T06:02:30.2290404Z   python-version: 3.12
+2026-11-30T06:02:30.2290565Z   check-latest: false
+2026-11-30T06:02:30.2291962Z   token: ***
+2026-11-30T06:02:30.2292124Z   update-environment: true
+2026-11-30T06:02:30.2292300Z   allow-prereleases: false
+2026-11-30T06:02:30.2292464Z   freethreaded: false
+2026-11-30T06:02:30.2292619Z env:
+2026-11-30T06:02:30.2292771Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:02:30.2292942Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:02:30.2293102Z   OMP_NUM_THREADS: 1
+2026-11-30T06:02:30.2293251Z   MKL_NUM_THREADS: 1
+2026-11-30T06:02:30.2293400Z ##[endgroup]
+2026-11-30T06:02:30.3388041Z ##[group]Installed versions
+2026-11-30T06:02:30.3490177Z (node:2196) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T06:02:30.3490703Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T06:02:30.3491227Z Successfully set up CPython (3.12.16)
+2026-11-30T06:02:30.3491712Z ##[endgroup]
+2026-11-30T06:02:30.3633278Z ##[group]Run python -m pip install --no-cache-dir --retries 0 numpy==2.3.5
+2026-11-30T06:02:30.3633865Z [36;1mpython -m pip install --no-cache-dir --retries 0 numpy==2.3.5[0m
+2026-11-30T06:02:30.3685245Z shell: /usr/bin/bash -e {0}
+2026-11-30T06:02:30.3685562Z env:
+2026-11-30T06:02:30.3685810Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:02:30.3686083Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:02:30.3686331Z   OMP_NUM_THREADS: 1
+2026-11-30T06:02:30.3686567Z   MKL_NUM_THREADS: 1
+2026-11-30T06:02:30.3686855Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:02:30.3687439Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T06:02:30.3687857Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:02:30.3688237Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:02:30.3688618Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:02:30.3689048Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T06:02:30.3689387Z ##[endgroup]
+2026-11-30T06:02:31.1898323Z Collecting numpy==2.3.5
+2026-11-30T06:02:31.2410261Z   Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-11-30T06:02:31.2675526Z Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+2026-11-30T06:02:31.3560832Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 217.8 MB/s  0:00:00
+2026-11-30T06:02:31.4227564Z Installing collected packages: numpy
+2026-11-30T06:02:32.8964475Z Successfully installed numpy-2.3.5
+2026-11-30T06:02:32.9406881Z ##[group]Run set -euo pipefail
+2026-11-30T06:02:32.9407424Z [36;1mset -euo pipefail[0m
+2026-11-30T06:02:32.9407568Z [36;1mpython -B - <<'PY'[0m
+2026-11-30T06:02:32.9407729Z [36;1mimport hashlib,json,urllib.request[0m
+2026-11-30T06:02:32.9407903Z [36;1mfrom pathlib import Path[0m
+2026-11-30T06:02:32.9408111Z [36;1mp=json.loads(Path("DRIVER_PROTOCOL.json").read_bytes())[0m
+2026-11-30T06:02:32.9408329Z [36;1mfor row in p["local_sources"].values():[0m
+2026-11-30T06:02:32.9408578Z [36;1m    assert hashlib.sha256(Path(row["path"]).read_bytes()).hexdigest()==row["sha256"][0m
+2026-11-30T06:02:32.9408864Z [36;1mtarget=Path("control_dependencies");target.mkdir()[0m
+2026-11-30T06:02:32.9409097Z [36;1mfor name,row in p["control_dependencies"].items():[0m
+2026-11-30T06:02:32.9409432Z [36;1m    url="https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/"+row["commit"]+"/"+row["path"][0m
+2026-11-30T06:02:32.9409840Z [36;1m    with urllib.request.urlopen(url,timeout=30) as response:raw=response.read(262145)[0m
+2026-11-30T06:02:32.9410295Z [36;1m    assert len(raw)<=262144 and hashlib.sha256(raw).hexdigest()==row["sha256"][0m
+2026-11-30T06:02:32.9410521Z [36;1m    (target/(name+".py")).write_bytes(raw)[0m
+2026-11-30T06:02:32.9410754Z [36;1mfor name in ("regret_saved.py","run_saved_regret.py","test_saved_regret.py"):[0m
+2026-11-30T06:02:32.9410992Z [36;1m    compile(Path(name).read_bytes(),name,"exec")[0m
+2026-11-30T06:02:32.9411159Z [36;1mPY[0m
+2026-11-30T06:02:32.9411343Z [36;1mpython -B -m unittest -v test_saved_regret.py 2>&1 | tee CONTROL.log[0m
+2026-11-30T06:02:32.9441553Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T06:02:32.9441763Z env:
+2026-11-30T06:02:32.9441907Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:02:32.9442056Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:02:32.9442190Z   OMP_NUM_THREADS: 1
+2026-11-30T06:02:32.9442344Z   MKL_NUM_THREADS: 1
+2026-11-30T06:02:32.9442539Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:02:32.9442785Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T06:02:32.9443016Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:02:32.9443243Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:02:32.9443457Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:02:32.9443669Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T06:02:32.9443861Z   PYTHONPATH: control_dependencies
+2026-11-30T06:02:32.9444011Z ##[endgroup]
+2026-11-30T06:02:36.1225332Z test_draft_refuses_before_import_or_original_input (test_saved_regret.SavedRegretControls.test_draft_refuses_before_import_or_original_input) ... ok
+2026-11-30T06:02:36.1368084Z test_frozen_parent_and_once_only_guard (test_saved_regret.SavedRegretControls.test_frozen_parent_and_once_only_guard) ... ok
+2026-11-30T06:02:36.1451611Z test_original_fraction_corruption_precedes_any_quantitative_work (test_saved_regret.SavedRegretControls.test_original_fraction_corruption_precedes_any_quantitative_work) ... ok
+2026-11-30T06:02:36.1590937Z test_original_record_to_constrained_exact_value (test_saved_regret.SavedRegretControls.test_original_record_to_constrained_exact_value) ... ok
+2026-11-30T06:02:36.1716804Z test_same_H_with_different_reward_does_not_inherit_the_original_family (test_saved_regret.SavedRegretControls.test_same_H_with_different_reward_does_not_inherit_the_original_family) ... ok
+2026-11-30T06:02:36.1717715Z 
+2026-11-30T06:02:36.1717875Z ----------------------------------------------------------------------
+2026-11-30T06:02:36.1718184Z Ran 5 tests in 0.050s
+2026-11-30T06:02:36.1718379Z 
+2026-11-30T06:02:36.1718455Z OK
+2026-11-30T06:02:36.1964849Z ##[group]Run actions/upload-artifact@v4
+2026-11-30T06:02:36.1965020Z with:
+2026-11-30T06:02:36.1965155Z   name: saved-quantitative-regret-controls
+2026-11-30T06:02:36.1965361Z   path: qualification/wsp_renewal_regret_actual_20261130/CONTROL.log
+2026-11-30T06:02:36.1965567Z   retention-days: 30
+2026-11-30T06:02:36.1965696Z   if-no-files-found: warn
+2026-11-30T06:02:36.1965827Z   compression-level: 6
+2026-11-30T06:02:36.1965949Z   overwrite: false
+2026-11-30T06:02:36.1966072Z   include-hidden-files: false
+2026-11-30T06:02:36.1966208Z env:
+2026-11-30T06:02:36.1966328Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T06:02:36.1966474Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T06:02:36.1966600Z   OMP_NUM_THREADS: 1
+2026-11-30T06:02:36.1966718Z   MKL_NUM_THREADS: 1
+2026-11-30T06:02:36.1966875Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:02:36.1967263Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T06:02:36.1967513Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:02:36.1967718Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:02:36.1967923Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T06:02:36.1968129Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T06:02:36.1968620Z ##[endgroup]
+2026-11-30T06:02:36.3303325Z (node:2234) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T06:02:36.3303982Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T06:02:36.3361576Z With the provided path, there will be 1 file uploaded
+2026-11-30T06:02:36.3367307Z Artifact name is valid!
+2026-11-30T06:02:36.3379041Z Root directory input is valid!
+2026-11-30T06:02:36.6875729Z Beginning upload of artifact content to blob storage
+2026-11-30T06:02:36.6998780Z (node:2234) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-30T06:02:36.9420116Z Uploaded bytes 394
+2026-11-30T06:02:37.0068054Z Finished uploading artifact content to blob storage!
+2026-11-30T06:02:37.0068664Z SHA256 digest of uploaded artifact zip is bd7d9d6f55db6c8773b8dea95af42578267fa846ac706d2072b33a15c9fd04fc
+2026-11-30T06:02:37.0069243Z Finalizing artifact upload
+2026-11-30T06:02:37.3817840Z Artifact saved-quantitative-regret-controls.zip successfully finalized. Artifact ID 15350864583
+2026-11-30T06:02:37.3818590Z Artifact saved-quantitative-regret-controls has been successfully uploaded! Final size is 394 bytes. Artifact ID is 15350864583
+2026-11-30T06:02:37.3819385Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46362909994/artifacts/15350864583
+2026-11-30T06:02:37.3974089Z Post job cleanup.
+2026-11-30T06:02:37.4848270Z (node:2247) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T06:02:37.4848825Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T06:02:37.4962340Z Post job cleanup.
+2026-11-30T06:02:37.5653197Z [command]/usr/bin/git version
+2026-11-30T06:02:37.5693449Z git version 2.56.1
+2026-11-30T06:02:37.5728727Z Temporarily overriding HOME='/home/runner/work/_temp/790f64dd-63f0-47c7-ace5-f1b559efaa24' before making global git config changes
+2026-11-30T06:02:37.5729689Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T06:02:37.5735582Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-11-30T06:02:37.5772002Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T06:02:37.5809296Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T06:02:37.6210472Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T06:02:37.6256056Z http.https://github.com/.extraheader
+2026-11-30T06:02:37.6269546Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T06:02:37.6311324Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T06:02:37.6629579Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T06:02:37.6670938Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T06:02:37.7075317Z Cleaning up orphan processes
+2026-11-30T06:02:37.7332211Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -31,3 +31,7 @@ hash is deliberately preserved for compatibility with the authenticated owner.
 
 Only generic code and byte commitments are published here. Private scientific
 arrays and raw model artifacts remain in the original research environment.
+
+## Executable freeze
+
+The five manufactured pipeline controls passed on source `8115afcbcd3e5d7853149f355bc99a23434ee970` in original workflow run 46362909994, job 141661892021 (0.050 s unittest time). The full original log is retained. An independent source review found no P0/P1 issue. This metadata-only freeze authorizes one original fit53 owned diagnostic under the unchanged 120 CPU-second / 150 wall-second whole-phase limits. No original run, value gap or model improvement is claimed by these controls; the old eight pure-kernel controls were not rerun. The artifact ZIP has not been independently read back; its reported digest is identified as reported.
