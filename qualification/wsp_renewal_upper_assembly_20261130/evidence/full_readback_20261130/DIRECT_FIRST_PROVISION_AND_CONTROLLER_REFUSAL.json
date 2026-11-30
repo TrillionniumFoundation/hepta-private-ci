@@ -1,0 +1,86 @@
+{
+  "schema": "hepta-upper-direct-controller-progress-v1",
+  "ordinal": 0,
+  "fit": 11,
+  "domain": "IID",
+  "dispatch": {
+    "bytes": 11519,
+    "sha256": "95367f2d2f9c58bf33d5119c1513d35a93fc0c8065ffda008cdea1dd8c4f8d83"
+  },
+  "current_precreate": {
+    "bytes": 1522,
+    "sha256": "43943910ebd0c688389c57893d436fd2d4109e310e09fe101d8f6249e20c1587"
+  },
+  "precreate_inventory_observed_at": "2026-11-30T11:00:58.475955+00:00",
+  "create": {
+    "bytes": 935,
+    "sha256": "c66d26799b5ab21820e96de90f21aa9ad5fe4e28936e7c054c7ab8a23df9b877"
+  },
+  "bind": {
+    "bytes": 1491,
+    "sha256": "76ad4536da09bc5406ad28109a25b8af85d993ee5bca0fd4b1b4b0a66b431194"
+  },
+  "submit": {
+    "bytes": 733,
+    "sha256": "f4f939792362ab2850c6c8b9d6122f47ec8fcc0e495a7c17871c05cadf473f0b"
+  },
+  "code": {
+    "bytes": 261650,
+    "sha256": "ad6e1f08f28c4b11feaa8919842eaaa79110cefbf8e4493cb3825d8f5e9017fa"
+  },
+  "owned_runtime": true,
+  "owned_kernel": true,
+  "runtime_submit_attempts": 1,
+  "kernel_submit_attempts": 1,
+  "submission_state": "queued",
+  "scientific_dispatch_attempts": 0,
+  "inspect_key": {
+    "official_process_exit_code": 0,
+    "output_complete": true,
+    "receipt": {
+      "bytes": 2185,
+      "sha256": "d7596837a85e964c6a6c3731dccad9ead3195a30db01282d7ec8d5c377147cf0"
+    },
+    "full_receipt_readback": "BLOCKED"
+  },
+  "read_refusal": {
+    "error": "McpServerError: request audit unavailable; dispatch refused",
+    "error_code": "UNAVAILABLE",
+    "error_data": {
+      "type": "json_rpc_error",
+      "code": -32603,
+      "message": "request audit unavailable; dispatch refused"
+    }
+  },
+  "interpretation": "The file-read request was refused before dispatch. This does not undo the completed original create/bind/submit/inspect-key commands. Scientific run has not been requested.",
+  "automatic_retry": false,
+  "altered_route": false,
+  "new_entropy_calls": 0,
+  "recorded_at_utc": "2026-11-30 11:12:27 UTC",
+  "costs": {
+    "precreate": {
+      "waited_child_cpu_seconds": 2.44994,
+      "owner_cpu_cumulative_seconds": 0.070862,
+      "wall_seconds": 25.129573191996315
+    },
+    "create": {
+      "waited_child_cpu_seconds": 1.359062,
+      "owner_cpu_cumulative_seconds": 0.054238,
+      "wall_seconds_before_receipt": 21.64318029199785
+    },
+    "bind": {
+      "waited_child_cpu_seconds": 1.316867,
+      "owner_cpu_cumulative_seconds": 0.032813999999999996,
+      "wall_seconds_before_receipt": 18.400994962998084
+    },
+    "submit": {
+      "waited_child_cpu_seconds": 0.980891,
+      "owner_cpu_cumulative_seconds": 0.023188,
+      "wall_seconds_before_receipt": 1.169449307009927
+    },
+    "inspect_command_cost": "not yet recovered; unknown rather than zero",
+    "controller_read_cost": "not measured"
+  },
+  "last_completed_semantic_stage": "original submission queued",
+  "scientific_quality_claim": false
+}
