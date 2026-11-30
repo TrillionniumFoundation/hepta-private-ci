@@ -1,0 +1,70 @@
+{
+  "schema": "selector-affine-manufactured-preregistration-v1",
+  "status": "FROZEN_BEFORE_FIRST_COMPILE_OR_EXECUTION",
+  "family": "existing projection plus three heads and centers; algebraic coefficient compilation only",
+  "files": {
+    "Cargo.toml": {
+      "bytes": 115,
+      "sha256": "69348278d86e3da21dc98f902dbd6ebcc4fed59c4683b67a789f314b8a6eeb92"
+    },
+    "src/lib.rs": {
+      "bytes": 5191,
+      "sha256": "8420df8ec837d7c1f8acbc2347696572c38e2ed07338b614f8276998a93560d5"
+    },
+    "src/main.rs": {
+      "bytes": 1256,
+      "sha256": "c19a90b889cdd398ba497360b0b4218be8c57903359b0f8959e0b7bedd838624"
+    },
+    "controls.py": {
+      "bytes": 6424,
+      "sha256": "d40482cfb5e9b2b171f33152702a937b2ba851dc6465940862a5b6811bd26948"
+    },
+    "ci_owner.py": {
+      "bytes": 4735,
+      "sha256": "89acf4f8f9837f3300f5bb133f1916b44d1546719568b3720ea1bd9212d32b96"
+    },
+    "PROOF.md": {
+      "bytes": 13078,
+      "sha256": "5739534aeafc8b3b1388c8267901710bca2b60a79e5a5fd59cd3699b8b795330"
+    }
+  },
+  "source_authority": {
+    "original_class_bytes": 1510,
+    "original_class_sha256": "440e86468adbb9c2fcd924ef360459e09b97abe66817e5df0bafc09f2e11079c",
+    "actual_inputs_in_package": false
+  },
+  "qualification": {
+    "rust_toolchain": "1.95.0",
+    "rust_unit_groups": 3,
+    "independent_python_groups": 3,
+    "native_positive_calls": 2,
+    "native_negative_calls": 6,
+    "exact_affine_coordinate_checks": 192,
+    "actual_checkpoints": 0,
+    "actual_pooled_rows": 0,
+    "actual_model_forwards": 0,
+    "new_entropy": 0
+  },
+  "budget": {
+    "complete_child_tree_cpu_seconds": 90,
+    "observed_wall_seconds": 120,
+    "per_process_CPU_soft_seconds": 60,
+    "per_process_CPU_hard_seconds": 65,
+    "per_process_address_space_bytes": 2147483648,
+    "toolchain_installation_included": false
+  },
+  "claims": [
+    "word placement and KEEP copy",
+    "exact real affine identity for fixed manufactured inputs",
+    "wire and finite-word admission",
+    "explicit counterexamples to finite-inference and signed-zero preservation"
+  ],
+  "unqualified": [
+    "actual pooled cache",
+    "actual target generation",
+    "actual matrix kernel/normalization parity",
+    "quality improvement",
+    "Runtime transaction integration"
+  ],
+  "automatic_retry": false
+}
