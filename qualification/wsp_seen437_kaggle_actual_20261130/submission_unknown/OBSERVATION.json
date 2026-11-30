@@ -1,0 +1,129 @@
+{
+  "schema": "hepta-seen437-kaggle-submission-observation-v1",
+  "record_kind": "immutable_unknown_prefix",
+  "request_id": "wsp-20261130-seen437-numpy213-4cbd-kaggle-v1",
+  "source": {
+    "bytes": 1427065,
+    "sha256": "f97ace47c9ba4f247e660dd6ccd04e43d75f7fd581822227d188114db47a14a7"
+  },
+  "execution_profile_sha256": "67b02122716383d254e344805d83b4b06ec699bb31220c1188e7e74ee16c59d3",
+  "scientific_protocol_sha256": "c48e5e99cd3f3498d6122993e77d5fa5b7f5f21a9cdd3eff82934e1ed3418972",
+  "created_at": "2026-11-30T17:59:18.110883+00:00",
+  "last_ledger_update": "2026-11-30T17:59:29.626121+00:00",
+  "submission_attempts": 1,
+  "automatic_submission_replays": 0,
+  "provider_state": "UNKNOWN",
+  "scientific_execution_observed": false,
+  "scientific_work_counts": null,
+  "scientific_failure_claimed": false,
+  "formal_status_observed_remote": false,
+  "submission_state": "UNKNOWN",
+  "remote_submission_state": "MAY_HAVE_BEEN_SENT",
+  "remote_effect_unknown": true,
+  "provider_reference_utf8_sha256": "e12bd3c85f50ffeb8ddcefccbd2cee2c885925dbc71d035b1a09b30eb70eb77c",
+  "intent": {
+    "accelerator": "cpu",
+    "competition_sources": [],
+    "dataset_sources": [],
+    "internet": false,
+    "is_private": true,
+    "kernel_sources": [],
+    "kernel_type": "script",
+    "language": "python",
+    "model_sources": [],
+    "source_sha256": "f97ace47c9ba4f247e660dd6ccd04e43d75f7fd581822227d188114db47a14a7",
+    "timeout_seconds": 300
+  },
+  "requested_session_timeout_seconds": 300,
+  "server_timeout_enforcement": "UNKNOWN",
+  "profile_180_seconds": "observation_budget_only",
+  "source_bootstrap_deadline_seconds": 165,
+  "full_private_originals_preserved": true,
+  "stages": [
+    {
+      "name": "submit",
+      "files": {
+        "REQUEST.json": {
+          "bytes": 1092,
+          "sha256": "fd2e19baa731d34cd44c32edd35d8fefc83570948e318e6082055486084146f7"
+        },
+        "STDOUT.json": {
+          "bytes": 183,
+          "sha256": "28790af7875deba31a6adf2efb4a1716efccfbdcf05cb854b4cb81583658b069"
+        },
+        "STDERR.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "RESULT.json": {
+          "bytes": 825,
+          "sha256": "9635d8087ef72169c93247c880a3075ecaae853d0c6d83ba8908eee454d8c4ac"
+        }
+      },
+      "client_returncode": 1,
+      "client_leader_reaped": true,
+      "client_group_dead": true,
+      "waited_client_cpu_seconds": 0.198232,
+      "owner_cpu_prefix_seconds": 0.023520116,
+      "wall_prefix_seconds": 13.675372940997477,
+      "unmeasured_tail": "receipt fsync and outer interpreter exit"
+    },
+    {
+      "name": "inspect",
+      "files": {
+        "REQUEST.json": {
+          "bytes": 963,
+          "sha256": "da376a165a7023be3947f1ec80cba2c83afc54b648848947589fd0eae5c12539"
+        },
+        "STDOUT.json": {
+          "bytes": 1441,
+          "sha256": "ded41181982e1aa1b51416211350fda0c4f8986767fac4aefb594b66dcf96bbc"
+        },
+        "STDERR.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "RESULT.json": {
+          "bytes": 826,
+          "sha256": "480b530020bc96c96e53293106f287d68e3e1fa1054a3c7145136f56718e66dc"
+        }
+      },
+      "client_returncode": 0,
+      "client_leader_reaped": true,
+      "client_group_dead": true,
+      "waited_client_cpu_seconds": 0.070127,
+      "owner_cpu_prefix_seconds": 0.024193967,
+      "wall_prefix_seconds": 0.08977879000303801,
+      "unmeasured_tail": "receipt fsync and outer interpreter exit"
+    },
+    {
+      "name": "status",
+      "files": {
+        "REQUEST.json": {
+          "bytes": 960,
+          "sha256": "d1c50b9c3a0b007d184305e1ecea6d9d6ae405c8f3390635969926e0aa2c256d"
+        },
+        "STDOUT.json": {
+          "bytes": 1431,
+          "sha256": "2e46075f80f5bf413cdf24f533f0f8c542f0053c8efc3b28ce38d3586cbd6699"
+        },
+        "STDERR.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "RESULT.json": {
+          "bytes": 836,
+          "sha256": "7c350a79fdbd144bf7ab7a96b6f656d81f46014660abf18fc95f0b0368aba4f5"
+        }
+      },
+      "client_returncode": 0,
+      "client_leader_reaped": true,
+      "client_group_dead": true,
+      "waited_client_cpu_seconds": 0.17555500000000002,
+      "owner_cpu_prefix_seconds": 0.021625563,
+      "wall_prefix_seconds": 1.7004229779995512,
+      "unmeasured_tail": "receipt fsync and outer interpreter exit"
+    }
+  ],
+  "next_allowed": "Read-only reconciliation of the same owned provider reference; never resubmit this request."
+}
