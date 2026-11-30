@@ -1,6 +1,6 @@
 # WikiText-2 byte prediction with matched attention and spiking controls
 
-Each new arm used the identical three 384-update minibatch index streams and hashed validation/test panels as the original transport language experiment. The model fit used 196,608 byte targets per seed. The results are on 128 separately drawn test windows; window intervals below condition on the three observed training seeds. See PROTOCOL.md and compare_lm.py for the reproducible procedure. CPU and native ROCm were evaluated separately; reported times include fitting alone.
+Each new arm used the identical three 384-update minibatch index streams and hashed validation/test panels as the original transport language experiment. The model fit used 196,608 byte targets per seed. The results are on 512 held-out test windows; window intervals below condition on the three observed training seeds. See PROTOCOL.md and compare_lm.py for the reproducible procedure. CPU and native ROCm were evaluated separately; reported times include fitting alone.
 
 |Arm|Parameters|CPU test bits/byte|ROCm test bits/byte|CPU fit seconds|ROCm fit seconds|
 |---|---:|---:|---:|---:|---:|
