@@ -1,5 +1,8 @@
 mod common;
 
+#[path = "support/session_resume.rs"]
+mod session_resume;
+
 use std::collections::HashMap;
 
 use anyhow::Context;
@@ -755,20 +758,15 @@ async fn exec_server_resumes_detached_session_without_killing_processes() -> any
     server.disconnect_websocket().await?;
     server.reconnect_websocket().await?;
 
-    let resume_initialize_id = server
-        .send_request(
-            "initialize",
-            serde_json::to_value(InitializeParams {
-                client_name: "exec-server-test".to_string(),
-                resume_session_id: Some(initialize_response.session_id.clone()),
-            })?,
-        )
-        .await?;
-    let resume = server
-        .wait_for_response(&resume_initialize_id)
-        .await
-        .context("reattach to original session")?;
-    let resumed_response: InitializeResponse = serde_json::from_value(resume.result)?;
+    let resumed_response = session_resume::resume_session(
+        &mut server,
+        InitializeParams {
+            client_name: "exec-server-test".to_string(),
+            resume_session_id: Some(initialize_response.session_id.clone()),
+        },
+    )
+    .await
+    .context("reattach to original session")?;
     assert_eq!(resumed_response, initialize_response);
 
     server

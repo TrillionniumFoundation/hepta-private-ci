@@ -242,7 +242,7 @@ impl SupervisordClient {
         timeout(self.timeout, writer.write_all(&bytes))
             .await
             .map_err(|_| SupervisorError::Invalid("supervisord write timed out".to_string()))??;
-        writer.shutdown().await?;
+        crate::control_io::finish_write_shutdown(writer.shutdown().await)?;
         let mut reader = BufReader::new(reader).take(MAX_SUPERVISORD_CONTROL_FRAME_BYTES + 1);
         let mut response_bytes = Vec::new();
         let count = timeout(self.timeout, reader.read_until(b'\n', &mut response_bytes))

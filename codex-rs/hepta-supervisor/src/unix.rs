@@ -491,7 +491,7 @@ fn query_agent_health_once(
     stream.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     stream.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     stream.write_all(&bytes)?;
-    stream.shutdown(Shutdown::Write)?;
+    crate::control_io::finish_write_shutdown(stream.shutdown(Shutdown::Write))?;
 
     let mut reader = BufReader::new(stream).take(MAX_CONTROL_FRAME_BYTES + 1);
     let mut response_bytes = Vec::new();
@@ -551,7 +551,7 @@ fn read_agent_drain_frame(
     stream.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     stream.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     stream.write_all(request)?;
-    stream.shutdown(Shutdown::Write)?;
+    crate::control_io::finish_write_shutdown(stream.shutdown(Shutdown::Write))?;
     let mut reader = BufReader::new(stream).take(MAX_CONTROL_FRAME_BYTES + 1);
     let mut response = Vec::new();
     reader.read_until(b'\n', &mut response)?;
@@ -652,7 +652,7 @@ fn query_matrix_health_once(
     stream.set_read_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     stream.set_write_timeout(Some(HEALTH_PROBE_IO_TIMEOUT))?;
     stream.write_all(&bytes)?;
-    stream.shutdown(Shutdown::Write)?;
+    crate::control_io::finish_write_shutdown(stream.shutdown(Shutdown::Write))?;
 
     let mut reader = BufReader::new(stream).take(MAX_MATRIXD_CONTROL_FRAME_BYTES + 1);
     let mut response_bytes = Vec::new();
