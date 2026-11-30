@@ -21,8 +21,9 @@ original parent-centered ball remain protected.
 The old endpoint and Gram/cross hashes are reported as diagnostics. The selected
 1568-byte HEAD must equal 38f5053e... before any model compression. The original
 parent plus that head is serialized with the unchanged canonical JSON/LF writer.
-The full CPython 3.12.14 gzip.py file is vendored unchanged under a different
-module name and called once with mtime=0. Its original branch uses zlib gzip
+The full CPython 3.12.14 gzip.py file and its same-tag _compression.py dependency
+are vendored unchanged. The gzip module has a different import name and is
+called once with mtime=0. Its original branch uses zlib gzip
 compression; no header byte is patched. This original writer source runs under
 the declared current Python 3.14.4 and zlib capsule. It is not the old Python 3.12
 environment. The complete 162370-byte model must equal 1263fca2... as a second
@@ -53,9 +54,27 @@ binary, dispatch, MXCSR, affinity, four pool settings, BLAS/linalg library and
 zlib identities. Old extension ba964... and current ed492... differ, so byte
 recovery is a hypothesis checked by the final hashes, not a promised outcome.
 
-The three new controls exercise the actual 173-member input interface, all 32
+The three original interface controls at commit854ec207 exercise the actual 173-member input interface, all 32
 manufactured graphs and the original target/solver/affine/writer path, a deadline
 after the first returned target, and a wrong final HEAD pin. They use synthetic
 zero-radius parents with a known exact answer; the old nonzero secular solver
 and owner controls are not rerun or attributed to this source revision. These
 controls do not certify the ROG environment or any original private bytes.
+
+## Compatibility revision and retained failed attempt
+
+The first original execution of frozen1586acd4 failed before reading input
+objects: the current Python3.14 environment did not provide _compression.
+Its request, failure archive, zero scientific work and complete cost remain
+preserved. This is a new authorized identity after a source dependency repair,
+not a replay or a successful relabelling of that request.
+
+The actual entry now authenticates and imports the two original writer files
+before NumPy, rejects foreign preloaded modules and checks import origins. The
+one new Python3.14.4 control at0f600035 calls this exact helper, rejects a foreign
+dependency and performs one public compression with two roundtrip checks.
+It passed without NumPy, private inputs or repeating the original three
+numerical controls. Exact original logs and receipt are under evidence/R3_*.
+The current fifteen-file closure is covered by the unchanged mathematical
+controls plus this narrow revised-interface control and independent review;
+no original control is attributed to a different source revision.
