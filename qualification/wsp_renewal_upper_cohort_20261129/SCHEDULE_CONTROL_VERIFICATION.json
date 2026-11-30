@@ -1,0 +1,28 @@
+{
+  "schema": "hepta-upper-schedule-manufactured-controls-v1",
+  "source_commit": "5ba8ccd6efb8db8a65009d8c6edb45aec70de12f",
+  "protocol_sha256": "526802bb08f70905d0e60db600ad792dc1a626f322c8964e799fd5368df309de",
+  "run_id": 46346116919,
+  "job_id": 141608680365,
+  "conclusion": "success",
+  "tests": 4,
+  "test_seconds": 0.554,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "full_decoded_utf8_log": {
+    "bytes": 18702,
+    "sha256": "3743f5746f71f07beaa284fee71636d49a523b7bf05801eb25eac79c94e73ace"
+  },
+  "scope": "Predetermined integer seed blocks only; no fresh scientific entropy table, real checkpoint, graph or model evaluation. No process-wide claim about library-internal randomness.",
+  "controls": [
+    "Full2048 table and4 independent original per-block replays",
+    "Within-draw collision retains rejected row without replacement",
+    "Historical collision and bad complete-input refusal",
+    "Three-row budget prefix with no table completion/resume"
+  ],
+  "previous_paired_and_cohort_tests_rerun": false,
+  "actual_fresh_scientific_entropy": 0,
+  "actual_graphs": 0,
+  "actual_model_calls": 0,
+  "authority_and_actual_run_qualified": false
+}
