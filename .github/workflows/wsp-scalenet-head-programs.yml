@@ -1,0 +1,52 @@
+name: WSP finite head-program source and qualification pins
+on:
+  pull_request:
+    paths:
+      - 'qualification/wsp_scalenet_head_programs_20261130/**'
+      - '.github/workflows/wsp-scalenet-head-programs.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          ref: '${{ github.event.pull_request.head.sha || github.sha }}'
+      - name: Required repository formatting dispatcher
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --output "$RUNNER_TEMP/just.tar.gz" https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64-unknown-linux-musl.tar.gz
+          printf '%s  %s\n' 409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e "$RUNNER_TEMP/just.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/head-program-tools"
+          tar -xzf "$RUNNER_TEMP/just.tar.gz" -C "$RUNNER_TEMP/head-program-tools" just
+          git fetch --no-tags --depth=1 origin d28e19fb275915ec6336ca8c0e2a4d87ad871975
+          cd codex-rs
+          "$RUNNER_TEMP/head-program-tools/just" fmt --base d28e19fb275915ec6336ca8c0e2a4d87ad871975
+          git diff --exit-code
+      - name: Verify completed array qualification without repeating controls
+        run: |
+          python3 -B - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          r=Path("qualification/wsp_scalenet_head_programs_20261130")
+          pr=(r/"PROTOCOL.json").read_bytes();p=json.loads(pr)
+          for name,expected in p["files"].items():
+              raw=(r/name).read_bytes()
+              assert {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}==expected
+              if name.endswith(".py"):compile(raw,str(r/name),"exec")
+          v=json.loads((r/"ACTUAL_VALIDATION.json").read_bytes())
+          for key in ("result","owner"):
+              raw=v[key]["raw"].encode()
+              assert {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}==v[key]["pin"]
+              assert json.loads(raw)==v[key]["document"]
+          assert hashlib.sha256(pr).hexdigest()==v["owner"]["document"]["protocol_sha256"]
+          assert v["result"]["document"]["status"]=="PASS"
+          assert v["result"]["document"]["tests_run"]==3
+          assert v["owner"]["document"]["status"]=="QUALIFIED"
+          assert v["owner"]["document"]["result"]==v["result"]["pin"]
+          print("SOURCE_PIN_SYNTAX_AND_FORMAT_ONLY; no repeated controls or model work")
+          PY

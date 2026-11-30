@@ -1,0 +1,85 @@
+{
+  "schema": "hepta-scalenet-finite-head-programs-manufactured-protocol-v1",
+  "status": "FROZEN_BEFORE_FIRST_THREE_CONTROL_GROUPS",
+  "files": {
+    "head_programs.py": {
+      "bytes": 9069,
+      "sha256": "7071d6d8f992bd57e3f8021cbf2399f8413a6bf4c84f2782d095c9d3a81bdbc2"
+    },
+    "test_head_programs.py": {
+      "bytes": 6620,
+      "sha256": "c0146f7ffd2e1fd6d12bc7f2ca87fb5a9bae7fec3bb57cd0fcb8c8aec2a8dc5d"
+    },
+    "PROOF.md": {
+      "bytes": 6149,
+      "sha256": "939acbe3262d5b469ef16728477984e4e5996b9c43cabf1a254c8004ecfed991"
+    },
+    "owner.py": {
+      "bytes": 5653,
+      "sha256": "84b115b02484fa4a12aa89b6ad7c5ae033ac438c5605df2c51e0f892b0d4d2c5"
+    }
+  },
+  "method": {
+    "alpha": [
+      -0.5,
+      0,
+      0.25,
+      0.5,
+      1
+    ],
+    "beta": [
+      0,
+      0.0625,
+      0.125,
+      0.25,
+      0.5,
+      1
+    ],
+    "count": 30,
+    "keep_index": 6,
+    "data_shape": [
+      3,
+      2048,
+      16
+    ],
+    "head_shape": [
+      3,
+      16,
+      64
+    ],
+    "center_shape": [
+      3,
+      64
+    ],
+    "svd": "exactly one np.linalg.svd(F64 sum C.T@O,full_matrices=False); use one returned U@Vh, no retries/basis choice",
+    "target": "F32(R.T@CCA_head) then per-view positive weight-Frobenius scaling computed F64 then materialized F32",
+    "interpolation": "separate F64(1-t)*old + F64(t)*target then F32; endpoints direct-copy words",
+    "selection": "outer only: all30 finite full-TRAIN objective losses; exact ties KEEP then fixed index; DEV only gates single winner; held descriptive"
+  },
+  "profile": {
+    "python": "3.14.4",
+    "numpy": "2.4.1",
+    "torch_distribution": "2.11.0+rocm7.13.0",
+    "torch_imported": false
+  },
+  "controls": [
+    "common_permutation_orientation_weight_scale_all30_endpoints_signed_zero_no_input_mutation",
+    "ideal_shared_rotation_including_eps_and_scale_independent_rotation_counterexamples",
+    "invalid_inputs_forced_SVD_failure_scaled_F32_overflow_refused_before_selection"
+  ],
+  "expected_work": {
+    "groups": 3,
+    "svd_attempts": 3,
+    "svd_completions": 2,
+    "manufactured_candidates": 30,
+    "actual_forward": 0,
+    "gpu_calls": 0,
+    "loss_evaluations": 0
+  },
+  "budget": {
+    "full_child_cpu_seconds": 20,
+    "wall_seconds": 30,
+    "hard_cpu_seconds": 21
+  },
+  "scope": "Manufactured deterministic arrays only; no actual checkpoint, dataset, encoder, original CCA refit, gradient, objective or quality result. Existing qualifications not repeated."
+}
