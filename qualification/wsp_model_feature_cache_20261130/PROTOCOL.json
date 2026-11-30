@@ -1,0 +1,39 @@
+{
+  "schema": "hepta-original-scalenet-feature-cache-v1",
+  "status": "DRAFT_NO_ORIGINAL_CHECKPOINT_EXECUTION",
+  "source_files": {
+    "feature_cache.py": "754a35f7efcb3b8d602ba45b319b8c9b8baca1aa256ea35f97c0f3ce020332c7",
+    "test_feature_cache.py": "f1f59d7b8710ac3d3f9aa54ea51c760e403dade47057b02e0456920c8606f279"
+  },
+  "original_model_source_loader": {
+    "commit": "021160188619a37c7dc1122b1e59bcb76655462c",
+    "path": "qualification/wsp_model_source_loader_20261130/model_source.py",
+    "bytes": 9705,
+    "sha256": "f3389f55e2328050f5f2de66b5834944417c8dee058a2ec32b8a3e5ee27fb152"
+  },
+  "public_class_excerpt": {
+    "commit": "2276725fe26a443ccc592c04f1f5c448228f0173",
+    "path": "qualification/wsp_pocket4_current_scalenet_20261130/ARCHITECTURE_EXCERPT.py",
+    "bytes": 5293,
+    "sha256": "ea507144a8a10db71fe2692d9845c966a297f8ff6cff0801dc450a226f0faec6"
+  },
+  "collect_API": "Original @torch.no_grad collect(net,sets,use_head), three index tensors, chunks32, list of three concatenated tensors. The manufactured control callback has this supplied API; actual full original source binding remains outer authority.",
+  "shape": {
+    "views": 3,
+    "feature_width": 64,
+    "output_width": 16,
+    "chunk_rows": 32
+  },
+  "environment": "Caller-authenticated original eval/no-grad and backend/profile. The cache does not change training/gradient/autocast modes.",
+  "work": "One actual encoder pass and one stock head pass, then one additional readout-only replay through original forward. Every attempted/completed call/row, cache byte copy, sink prefix and observed body cost is retained.",
+  "persistence": "Synchronous trusted emit plus caller-owned prefix; callback success is not durable or external-owned proof. Actual serialization, source/parent/input hashes and whole-process costs belong to the future owned driver.",
+  "original_checkpoint_bindings": null,
+  "original_data_bindings": null,
+  "actual_numeric_profile": null,
+  "actual_owned_runtime": null,
+  "manufactured_controls": 5,
+  "actual_original_checkpoint_calls": 0,
+  "actual_optimizer_updates": 0,
+  "quality_improvement_proven": false,
+  "production_adoptions": 0
+}
