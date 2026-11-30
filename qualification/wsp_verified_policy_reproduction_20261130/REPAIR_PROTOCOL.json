@@ -1,0 +1,93 @@
+{
+  "author_commit": "4788369830edb55a2bed65ca9126dab53d3b4139",
+  "baseline_graph": "evidence/original_replay/ORIGINAL_ATTEMPT_1/wsp_step2.json.result.json",
+  "baseline_probability": {
+    "denominator": "1",
+    "numerator": "0"
+  },
+  "budget": {
+    "body_cpu_seconds": 120,
+    "body_wall_seconds": 140,
+    "maximum_graph_states": 20000,
+    "maximum_network_calls": 20000,
+    "outer_address_space_bytes": 1073741824,
+    "outer_cpu_hard_seconds": 130,
+    "outer_cpu_soft_seconds": 125,
+    "outer_file_size_bytes": 16777216,
+    "outer_wall_seconds": 150
+  },
+  "candidate_count": 1,
+  "case": "rq3_transporter_safety_deepseek-v4-pro_s2/wsp_step2.json",
+  "chosen_before_candidate_verification": true,
+  "controls": "Two manufactured controls; 550 subcircuit integer identities, changed-word/inverse and unknown-state refusal. No author network evaluation in controls.",
+  "controls_source": {
+    "bytes": 2450,
+    "sha256": "45070709c530607f925cfdb050576d6954a024e457be54d3e4a8257d0a8a4f2b"
+  },
+  "edit": {
+    "bias": 26,
+    "flat_word": 1402,
+    "layer": 1,
+    "new": -1,
+    "old": -2
+  },
+  "failure_retention": "Retain request, stdout/stderr, original observed cost, completed candidate graph and work prefix. A failed in-progress graph is not claimed complete. No adaptive second candidate in this protocol.",
+  "inputs": {
+    "PROTOCOL.json": {
+      "bytes": 4841,
+      "sha256": "baa083367e1dd82f2a26b24d0eebb48a5a77fab42a4338df73c986dbf74d1907"
+    },
+    "evidence/original_replay/ORIGINAL_ATTEMPT_1/RESULT.json": {
+      "bytes": 3480,
+      "sha256": "ecf1aa360326f7a64e739104a9f0b8e29d4f06459e6d65094effce7e57d23edd"
+    },
+    "evidence/original_replay/ORIGINAL_ATTEMPT_1/wsp_step2.json.result.json": {
+      "bytes": 35226,
+      "sha256": "4b1bc81a86bbfedaca30a6934ab241c5fb1b27f6527ad3846eb4fdcb38a8a895"
+    },
+    "evidence/original_replay/OWNER_ORIGINAL_ATTEMPT_1.json": {
+      "bytes": 852,
+      "sha256": "56f59a66fac382d675584d5bfd1ed06252039c49894dc1dd74a716a6c3a70da4"
+    },
+    "reproduce.py": {
+      "bytes": 19350,
+      "sha256": "7a2daadfe38bf75206a6472f05da9c9636dc13831f35071ce63a1bfad3745fac"
+    },
+    "vendor/prism_files/transporter.prism": {
+      "bytes": 11431,
+      "sha256": "ae8b52ba2929b5d0f5498f65d01e86c9d8740b49f7205f44f2e81a7de00827c6"
+    },
+    "vendor/wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s2/wsp_step2.json": {
+      "bytes": 17521,
+      "sha256": "f0a5e0e9a923ae60011d69f1849bdd933b8638ff8cad1ce7e45f5322dea1eedd"
+    }
+  },
+  "minimality_scope": "Only this fixed bias family and the retained critical decision in real arithmetic; no globally minimal all-parameter repair claim.",
+  "negative_control": "Bias -3 proven equivalent on all legal inputs; proof-only ablation, zero additional whole-network calls.",
+  "original_weights": "vendor/wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s2/wsp_step2.json",
+  "paper": "https://arxiv.org/html/2611.11604v1",
+  "parent_replay_commit": "a7b31de83ea704828507cf80aeebeb511b05bdc3",
+  "proof": "On legal integer inputs original hidden preactivation is I[x=1]-I[y>=2]-I[fuel>=8]-passenger-1 <= 0. Adding one to this bias creates exactly I[x=1,y<=1,fuel<=7,passenger=0]. Its only outgoing nonzero is NORTH weight ten.",
+  "repair_source": {
+    "bytes": 11447,
+    "sha256": "b5eb9cc64ec2b0bb50aa869668d8dc3858c5706b8a4c4499a534df28c42551e3"
+  },
+  "rollback": "Always inverse the owned active clone after verification or caught failure; check all 1606 words equal original. Original author file never opened for write. Retain separate local candidate bytes; do not republish author weight arrays.",
+  "schema": "hepta-public-single-bias-repair-protocol-v1",
+  "scope": {
+    "Hepta_model_quality": false,
+    "dataset_accuracy": false,
+    "external_LLM_API_calls": 0,
+    "gradient_calls": 0,
+    "new_GPT_assistant_diagnosis": true,
+    "production_adoption": false,
+    "training_comparison": false,
+    "unbiased_success_rate": false
+  },
+  "status": "FROZEN_SINGLE_BIAS_REPAIR",
+  "target_probability": {
+    "denominator": "1",
+    "numerator": "1"
+  },
+  "verification": "Read all 1606 stored candidate words, certify ordinary F32 arithmetic and enumerate the complete induced positive-probability graph under the unchanged original property."
+}

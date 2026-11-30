@@ -1,6 +1,6 @@
 # Independent replay of the released verification-repair counterexample
 
-This bounded reproduction targets Dennis Gross's *Weight-Space Programming of Policies and Their Verification via Model Checking*, [arXiv:2611.11604v1](https://arxiv.org/html/2611.11604v1), using the author's [immutable source commit](https://github.com/LAVA-LAB/COOL-MC/tree/4788369830edb55a2bed65ca9126dab53d3b4139). It replays the three released networks from the Transporter safety task, DeepSeek seed 2. The paper reports that action-dataset repair raised accuracy while breaking the sequential property, and that model-checking feedback repaired the property. Those are author-reported outcomes until the local replay completes.
+This bounded reproduction targets Dennis Gross's *Weight-Space Programming of Policies and Their Verification via Model Checking*, [arXiv:2611.11604v1](https://arxiv.org/html/2611.11604v1), using the author's [immutable source commit](https://github.com/LAVA-LAB/COOL-MC/tree/4788369830edb55a2bed65ca9126dab53d3b4139). It replays the three released networks from the Transporter safety task, DeepSeek seed 2. The paper reports that action-dataset repair raised accuracy while breaking the sequential property, and that model-checking feedback repaired the property. The independent original replay has now completed: the exact probabilities were one, zero and one, respectively. Dataset accuracy remains author-reported and was not recomputed.
 
 The case and all three stages are fixed before execution: `wsp_step1.json`, `wsp_step2.json`, and `wsp_best.json`. This is an independent check of saved policies, not a new LLM generation run, a new training run, or a claim about Hepta model quality. The selected case is the paper's published counterexample; it was not sampled as an unbiased estimate of the method's success rate. Dataset accuracy is not recomputed here.
 
@@ -25,3 +25,13 @@ python -B reproduce.py vendor PROTOCOL.json ORIGINAL_ATTEMPT_OUTPUT
 ```
 
 No output directory may already exist. A failed attempt remains a failed attempt. An independently checked property on this finite public model is not evidence that a real-world model or a Hepta checkpoint improved. Its relevance to Hepta's NDU work is methodological: evaluate the induced decision process and preserve failing counterexamples, because aggregate local prediction accuracy alone cannot certify the global objective.
+
+## Actual original replay
+
+The one original attempt exited zero and the known child was reaped. It enumerated 660 states and made 628 complete network calls across the three released policies, with 1,884 affine-layer checks. The initial and final policies each had exact probability one (252 states, 236 evaluations each). The intervening policy had exact probability zero (156 states/evaluations) and sixteen closed fuel-exhausted states. Complete graphs and original stdout/stderr are retained under `evidence/original_replay/`. The scientific body used 0.202304568 CPU seconds; the enclosing process recorded 0.28842 waited-child CPU seconds and 0.3055497899913462 wall seconds through reaping and input recheck. These intervals overlap and must not be added. All eighteen original inputs remained byte-identical. There was no GPU allocation, gradient, or LLM API call.
+
+## Prespecified one-bias follow-up
+
+`repair_dead_unit.py` is a new, separate experiment on the already published failing policy. The GPT assistant derived one bias edit from the complete counterexample graph and exact coefficient rows: second hidden layer unit 26, bias -2 to -1. `REPAIR_THEORY.md` gives the algebra and its deliberately narrow minimality claim. `REPAIR_PROTOCOL.json` freezes this single candidate before full candidate verification. The original three-policy replay is not repeated.
+
+The follow-up reconstructs the network from all 1,606 actual candidate F32 words, verifies the original finite-state property, and applies the inverse to an owned local clone even after a successful verification. The candidate arrays remain local; published evidence contains the delta, complete hashes and independently derived verification graph. No current Hepta checkpoint or traditional-training baseline is involved. At this source-freeze revision the candidate has not yet been evaluated; later actual evidence must establish its result.
