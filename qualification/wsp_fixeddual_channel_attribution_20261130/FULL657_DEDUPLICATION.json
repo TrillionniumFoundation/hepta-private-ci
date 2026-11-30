@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.fixed657-existing-evidence-dedup.v1",
+  "observation": "Existing artifact/source inspection only; no new feasibility computation.",
+  "original_archive": {
+    "bytes": 723238,
+    "sha256": "285c15756af6ac016aeaac43b218f99316672cfacad66d3229c5be1db46ac88a"
+  },
+  "original_result": {
+    "member": "53/RESULT.json",
+    "bytes": 21875,
+    "sha256": "46ded6bcb2f0c229356110d8261d110facbbaa6e09970fc1298b0c35e15f83df"
+  },
+  "returned_vectors": {
+    "member": "53/INNER_RETURNED_VECTORS.npz",
+    "bytes": 2076,
+    "sha256": "f08e7900588028c936539c6389eb5fd2e03be2f0369c62e746a5a8e7a3cc1833",
+    "point_shape": [
+      147
+    ],
+    "multiplier_shape": [
+      657
+    ]
+  },
+  "actual_old_state": {
+    "status": "EXACT_OUTER_CELL_EXCLUDED",
+    "stage": "INNER_NUMERICAL_SOLVE",
+    "candidate_created": false,
+    "numerical_converged": true,
+    "numerical_optimality_scope": "numerical unchanged affine QP; exact policy gate is separate",
+    "last_solver_trace": {
+      "active": 48,
+      "dual": 0.29495364146230524,
+      "gap": 4.3298697960381105e-15,
+      "maximum_violation": 1.1018963519404679e-14,
+      "primal": 0.29495364146230957,
+      "scan": 64
+    }
+  },
+  "original_sources": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "d5ac23486df84994db2f779a95e54da0455dc0fe",
+    "cell_parent": {
+      "path": "qualification/wsp_renewal_fixed_b_cell_20261129/cell_parent.py",
+      "sha256": "aa3375a0e689c6b2e6af1440855cb52edb3f9a1416f86068794f8f2cc631215a"
+    },
+    "cell_solve": {
+      "path": "qualification/wsp_renewal_fixed_b_cell_20261129/cell_solve.py",
+      "sha256": "cf4e824c93685974f3f0ba044e674353d569214430c9910d2c44bf06735e98f3"
+    }
+  },
+  "source_conclusion": "The original phase seals both returned vectors, evaluates the multiplier against OUTER, then returns immediately on exact original-ball exclusion. It does not reach represented-candidate validation for fit53.",
+  "established": [
+    "Original ball excluded by an exact nonnegative-multiplier bound.",
+    "Later source-specific enclosure proof excludes 57/50 of the original radius and gives a conditional continuous necessary radius ratio.",
+    "The later 46-row subset has a separate exact primal; it is not a full657 feasibility certificate."
+  ],
+  "not_established_in_reviewed_chain": [
+    "Exact primal feasibility for all657 INNER rows at any radius <=B0.",
+    "An unrestricted full657 Farkas certificate.",
+    "Quality or serialized-head realization from the old numerical convergence flag."
+  ],
+  "minimal_next_question": "If separately authorized, first check the already returned original147 point against every authenticated INNER row and the B0 domain using exact arithmetic. No new QP is needed to inspect that existing witness. Negative exact slack would leave this witness unqualified, not prove infeasibility.",
+  "work": {
+    "new_solver_calls": 0,
+    "new_DP": 0,
+    "new_head_calls": 0,
+    "new_H": 0,
+    "new_constraint_systems": 0,
+    "private_array_values_published": false
+  },
+  "attribution_scope_unchanged": true,
+  "observation_source": "Whole cached ZIP plus original immutable source; no new remote original read.",
+  "peer_scope": "The independent prior owner of necessary/cone/46-row work reports no held full657 expanded-radius primal or unrestricted Farkas receipt. This is not an exhaustive all-history nonexistence claim."
+}

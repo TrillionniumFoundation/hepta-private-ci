@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.fixeddual-channel-attribution.static-review.v1",
+  "source_commit": "31e024d5bfad6236e49a5bf4de366417d95773cc",
+  "reviewed_sources": {
+    "channel_attribution.py": {
+      "bytes": 5364,
+      "sha256": "34e2d67163f45e0e778f76ad75dd6ee09d7e2f63da563f1901efc9fd1b7e3428"
+    },
+    "read_inputs.py": {
+      "bytes": 5890,
+      "sha256": "1099942492d910c1b02705dccdcad2b99f678064150ff88f19b7d60a4d025f9d"
+    }
+  },
+  "verdict": "NO_P0_P1_FOUND_IN_REVIEWED_TWO_SOURCE_SCOPE",
+  "findings": [
+    "All six source objects are whole-byte bound before parsing; exact NPZ member set/count, CRC through read, v1 little-endian F64 header/shape/extent and payload hashes are checked.",
+    "Original657x147 matrix, original outer RHS, unchanged nonnegative multiplier words and original positive support bind to the necessity/filtration receipts; no new matrix, dual direction, model or DP is constructed.",
+    "Exact g=A^T lambda and alpha=lambda^T b are reconstructed; three disjoint49-coordinate squared norms sum exactly to beta; their normalized shares sum exactly to1; L=alpha-beta/2.",
+    "same_old_certificate compares exact reduced canonical alpha/beta/L; the outer driver must call it before successful publication."
+  ],
+  "limits": [
+    "This is attribution of one unchanged full dual vector, not an independent exclusion certificate per channel or an optimized allocation.",
+    "Bounded8192-bit rationals are checked after operations; temporary arithmetic is not asserted to be at most8192bits.",
+    "Progress lists/counters and all_positive_rows_completed may exist before a later budget error; only a returned validated result can support success.",
+    "No review of unprovided original private bytes, process owner or caller source closure; no execution or extra controls."
+  ],
+  "work": {
+    "tests": 0,
+    "original_array_reads": 0,
+    "models": 0,
+    "heads": 0,
+    "DP": 0,
+    "solvers": 0,
+    "provider_calls": 0
+  }
+}
