@@ -28,6 +28,7 @@ def trust_region_ridge(design, target, radius, *, ridge=RIDGE):
     The one SVD and scalar secular equation solve a strictly convex quadratic
     in ideal arithmetic. Report numerical KKT residuals; never claim an exact
     F32 or global neural optimum. The zero radius has its own singleton case.
+    Exhausting the fixed scalar budget does not waive active-constraint checks.
     """
     started, cpu = time.monotonic(), time.process_time()
     d, r = finite_array(design, 2), finite_array(target, 1)
@@ -35,56 +36,88 @@ def trust_region_ridge(design, target, radius, *, ridge=RIDGE):
         raise ValueError("fixed design shape bounds")
     if not math.isfinite(radius) or radius < 0 or not math.isfinite(ridge) or ridge <= 0:
         raise ValueError("positive ridge and nonnegative finite radius")
+
+    def checked(value):
+        if not np.isfinite(value).all():
+            raise ArithmeticError("nonfinite numerical evidence")
+        return value
+
+    def checked_norm(value):
+        return float(checked(np.linalg.norm(value)))
+
     if radius == 0:
         delta = np.zeros(d.shape[1], dtype=np.float64)
+        residual_squared = float(checked(r @ r))
         return delta, dict(status="SINGLETON_ZERO_RADIUS", svd_calls=0,
             scalar_bracket_steps=0, scalar_bisection_steps=0,
             radius=radius, ridge=ridge, displacement_norm=0.0,
-            residual_squared=float(r @ r), multiplier=None,
+            residual_squared=residual_squared, multiplier=None,
             neural_derivatives=0, optimizer_steps=0,
             cpu_seconds=time.process_time()-cpu, wall_seconds=time.monotonic()-started)
     u, s, vt = np.linalg.svd(d, full_matrices=False)
-    if not (np.isfinite(u).all() and np.isfinite(s).all() and np.isfinite(vt).all()):
-        raise ArithmeticError("nonfinite SVD")
-    cross = u.T @ r
+    checked(u); checked(s); checked(vt)
+    cross = checked(u.T @ r)
+    numerator = checked(s * cross)
+    diagonal = checked(s*s + ridge)
+    rhs_norm = checked_norm(checked(d.T @ r))
+
     def point(lam):
-        return vt.T @ ((s * cross) / (s*s + ridge + lam))
-    delta = point(0.0); norm = float(np.linalg.norm(delta))
+        denominator = checked(diagonal + lam)
+        return checked(vt.T @ checked(numerator / denominator))
+
+    delta = point(0.0); norm = checked_norm(delta)
     bracket = bisect = 0
     lower = upper = 0.0
     if norm > radius:
-        upper = max(ridge, float(np.linalg.norm(d.T @ r))/radius)
-        if not math.isfinite(upper) or upper <= 0:
+        upper = max(ridge, float(checked(rhs_norm/radius)))
+        if upper <= 0:
             raise ArithmeticError("finite secular upper bracket")
-        while float(np.linalg.norm(point(upper))) > radius:
+        while checked_norm(point(upper)) > radius:
             upper *= 2; bracket += 1
             if bracket > MAX_BRACKET_STEPS or not math.isfinite(upper):
                 raise ArithmeticError("secular bracket bound")
         for _ in range(BISECTION_STEPS):
-            middle = lower + (upper-lower)/2
+            middle = float(checked(lower + (upper-lower)/2))
             if middle in (lower, upper):
                 break
-            if float(np.linalg.norm(point(middle))) > radius:
+            if checked_norm(point(middle)) > radius:
                 lower = middle
             else:
                 upper = middle
             bisect += 1
         delta = point(upper)
     lam = upper
-    norm = float(np.linalg.norm(delta))
-    residual = d @ delta-r
-    stationarity = d.T @ residual+(ridge+lam)*delta
-    scale = max(1.0, float(np.linalg.norm(d.T @ r)), (ridge+lam)*norm)
-    kkt = float(np.linalg.norm(stationarity))/scale
-    if not np.isfinite(delta).all() or norm > radius*(1+2e-12) or kkt > 2e-8:
+    norm = checked_norm(delta)
+    residual = checked(d @ delta-r)
+    regularizer = float(checked(ridge+lam))
+    stationarity = checked(d.T @ residual+regularizer*delta)
+    scale = max(1.0, rhs_norm, float(checked(regularizer*norm)))
+    kkt = float(checked(checked_norm(stationarity)/scale))
+    displacement_squared = float(checked(delta @ delta))
+    radius_squared = float(checked(radius*radius))
+    residual_squared = float(checked(residual @ residual))
+    objective = float(checked((residual_squared+ridge*displacement_squared)/2))
+    complementarity = float(checked(abs(lam*(displacement_squared-radius_squared))))
+    active_error = complementarity_relative = 0.0
+    if lam > 0:
+        active_error = float(checked(abs(norm/radius-1.0)))
+        complementarity_scale = float(checked(lam*radius_squared))
+        if complementarity_scale <= 0:
+            raise ArithmeticError("unrepresentable active complementarity evidence")
+        complementarity_relative = float(checked(complementarity/complementarity_scale))
+        if active_error > 2e-8 or complementarity_relative > 2e-8:
+            raise ArithmeticError("active sphere or complementarity validation failed")
+    if norm > radius*(1+2e-12) or kkt > 2e-8:
         raise ArithmeticError("numerical KKT or primal validation failed")
     return delta, dict(status="NUMERICAL_KKT_CHECKED_NOT_EXACT_F32", svd_calls=1,
         scalar_bracket_steps=bracket, scalar_bisection_steps=bisect,
         radius=radius, ridge=ridge, displacement_norm=norm,
-        residual_squared=float(residual @ residual),
-        regularized_objective=float((residual @ residual+ridge*(delta @ delta))/2),
+        residual_squared=residual_squared, regularized_objective=objective,
         multiplier=lam, stationarity_relative_l2=kkt,
-        complementarity_abs=abs(lam*(float(delta @ delta)-radius*radius)),
+        complementarity_abs=complementarity,
+        complementarity_relative=complementarity_relative,
+        active_constraint_checked=lam > 0,
+        active_radius_relative_error=active_error,
         neural_derivatives=0, optimizer_steps=0,
         cpu_seconds=time.process_time()-cpu, wall_seconds=time.monotonic()-started)
 

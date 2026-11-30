@@ -97,3 +97,14 @@ validation, serialization and rollback costs separately. Shared frozen-feature
 costs are charged once and shown separately from per-arm incremental costs.
 Do not report matched compute merely because each arm has the same checkpoint.
 No production model, service, source hold or trading permission is changed.
+
+## Finite numerical evidence and active-constraint failure
+
+A finite input does not imply finite intermediate or certificate quantities. The
+numerical proposal rejects any nonfinite SVD product, secular point, norm,
+residual, stationarity, objective or complementarity quantity. If its multiplier
+is positive, it also requires relative active-radius error and normalized
+complementarity at most 2e-8. The fixed 80-step bisection budget is unchanged;
+exhaustion with an unresolved active sphere is an abstention, never a qualified
+optimum. Two manufactured adversarial tests cover overflow and an extreme
+spectral range. These checks provide numerical evidence, not an exact F32 proof.

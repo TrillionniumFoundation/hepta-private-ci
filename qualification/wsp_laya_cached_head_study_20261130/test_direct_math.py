@@ -52,6 +52,22 @@ class Controls(unittest.TestCase):
         np.testing.assert_allclose(d.reshape(32,7,768).sum(1),0,atol=1e-13)
         with self.assertRaises(ValueError):M.label_design(g,y.astype(np.float64),parent)
 
+
+    def test_nonfinite_intermediates_cannot_be_checked_evidence(self):
+        # Finite input and a finite returned delta do not imply finite KKT data.
+        with np.errstate(over="ignore", invalid="ignore"):
+            with self.assertRaisesRegex(ArithmeticError,"nonfinite"):
+                M.trust_region_ridge([[1e200]],[1.],1.)
+            with self.assertRaisesRegex(ArithmeticError,"nonfinite"):
+                M.trust_region_ridge([[1.]],[1e200],0.)
+
+    def test_fixed_budget_must_reject_an_unlocalized_active_multiplier(self):
+        # Eighty bisections cannot shrink this bracket down to the active root.
+        # A small scaled stationarity residual alone used to admit this point.
+        self.assertEqual(M.BISECTION_STEPS,80)
+        with self.assertRaisesRegex(ArithmeticError,"active sphere or complementarity"):
+            M.trust_region_ridge(np.diag([1e150,1e-10]),[1.,1e10],1.)
+
 if __name__=="__main__":
     started=time.monotonic();cpu=time.process_time()
     suite=unittest.defaultTestLoader.loadTestsFromTestCase(Controls)

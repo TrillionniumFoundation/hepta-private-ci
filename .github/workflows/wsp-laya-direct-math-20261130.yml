@@ -31,7 +31,7 @@ jobs:
           python - <<'PY'
           import hashlib,json,pathlib
           p=json.loads(pathlib.Path('CONTROL_PROFILE.json').read_bytes())
-          assert p['status']=='FROZEN_FOR_FIVE_MANUFACTURED_CONTROLS_ONLY'
+          assert p['status']=='FROZEN_FOR_SEVEN_MANUFACTURED_CONTROLS_ONLY'
           for name,pin in p['source_files'].items():
               b=pathlib.Path(name).read_bytes()
               assert len(b)==pin['bytes'] and hashlib.sha256(b).hexdigest()==pin['sha256'],name
