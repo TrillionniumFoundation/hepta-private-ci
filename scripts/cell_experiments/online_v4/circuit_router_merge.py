@@ -135,7 +135,7 @@ def merge_router_states(
         "prior_generation_reexecution": False,
     }
     state = {
-        "schema": online.SCHEMA,
+        "schema": online.state_schema(plan),
         "binding": binding,
         "parent_state_digest": None,
         "merge_parent_state_digests": parent_digests,
@@ -157,7 +157,7 @@ def merge_router_states(
     # Apply the original cold-restore gate before publishing a usable state.
     online._restore(state, state_digest, binding, width, outputs)
     router_record = {
-        "schema": "hepta.prompt-graph-router.v4",
+        "schema": batch.router_schema(plan),
         "plan": asdict(plan),
         "graphs": [asdict(graph) for graph in graphs],
         "weights": weights.tolist(),
@@ -168,7 +168,7 @@ def merge_router_states(
         "training_plan_digest": digest(merge_plan),
         "training_record_digests": [row["record_digest"] for row in rows],
         "training_task_ids": [row["task_id"] for row in rows],
-        "feature_spec": "signed SHA256 lexical hashes of original prompt; L2 normalize; bias=1",
+        "feature_spec": batch.feature_spec(plan),
         "training_only": "A",
         "frozen": True,
         "incremental_state_digest": state_digest,

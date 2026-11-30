@@ -17,12 +17,19 @@ from .circuit_contract import digest, is_sha, require, validate, write_new
 
 
 SCHEMA = "hepta.online-router-state.v1"
+HISTORY_SCHEMA = "hepta.online-router-history-state.v1"
 COUNTERS = (
     "search_model_calls",
     "search_verifier_calls",
     "search_input_tokens",
     "search_output_tokens",
 )
+
+
+def state_schema(plan):
+    return (
+        HISTORY_SCHEMA if isinstance(plan, batch.VisibleHistoryRouterPlan) else SCHEMA
+    )
 
 
 def _binding(plan, graphs, cells, budget, execution_profile):
@@ -53,7 +60,11 @@ def _binding(plan, graphs, cells, budget, execution_profile):
             for path in (Path(batch.__file__), Path(__file__))
         },
         "objective": "sum squared per-task graph utility error + ridge * all coefficients squared",
-        "features": "fixed per-prompt lexical hashes; per-row L2 normalization; regularized unit bias",
+        "features": (
+            batch.feature_spec(plan)
+            if isinstance(plan, batch.VisibleHistoryRouterPlan)
+            else "fixed per-prompt lexical hashes; per-row L2 normalization; regularized unit bias"
+        ),
     }
 
 
@@ -150,7 +161,7 @@ def _restore(previous_state, expected_digest, binding, width, outputs):
     )
     state = copy.deepcopy(previous_state)
     require(
-        state.get("schema") == SCHEMA
+        state.get("schema") == state_schema(batch.restore_plan(binding["plan"]))
         and digest(state.get("binding")) == digest(binding),
         "router model, graph, objective, runtime or feature binding changed",
     )
@@ -340,7 +351,7 @@ def fit_incremental_router(
     inverse, weights = state["inverse"], state["weights"]
     recursive_valid = True
     for record in records:
-        x, _ = batch.prompt_features(record, plan.feature_dimensions)
+        x, _ = batch.router_features(record, plan)
         y = np.asarray(
             [observations[(record["task_id"], g.graph_id)]["utility"] for g in graphs]
         )
@@ -378,7 +389,7 @@ def fit_incremental_router(
         }
     ]
     cumulative = {
-        "schema": SCHEMA,
+        "schema": state_schema(plan),
         "binding": binding,
         "parent_state_digest": expected_state_digest,
         "rows": all_rows,

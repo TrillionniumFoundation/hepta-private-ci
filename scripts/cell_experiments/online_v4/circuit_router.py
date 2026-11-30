@@ -32,6 +32,38 @@ class RouterPlan:
     model_call_penalty: float = 0.0
 
 
+@dataclass(frozen=True)
+class VisibleHistoryRouterPlan(RouterPlan):
+    """Opt-in coordinates for already visible roles and message recency."""
+
+    feature_profile: str = "visible_history_role_recency_v1"
+
+
+PROMPT_SCHEMA = "hepta.prompt-graph-router.v4"
+HISTORY_SCHEMA = "hepta.visible-history-graph-router.v1"
+
+
+def restore_plan(value):
+    """Preserve the legacy plan fields; the new profile is explicit on the wire."""
+    return (
+        VisibleHistoryRouterPlan(**value)
+        if "feature_profile" in value
+        else RouterPlan(**value)
+    )
+
+
+def router_schema(plan):
+    return (
+        HISTORY_SCHEMA if isinstance(plan, VisibleHistoryRouterPlan) else PROMPT_SCHEMA
+    )
+
+
+def feature_spec(plan):
+    if isinstance(plan, VisibleHistoryRouterPlan):
+        return "signed SHA256 role/NUL/lexical hashes of visible messages; weight=2**(-message age); L2 normalize; bias=1"
+    return "signed SHA256 lexical hashes of original prompt; L2 normalize; bias=1"
+
+
 def prompt_features(record, dimensions):
     """Only original visible prompt text is read; no IDs, targets or outcomes."""
     prompt = visible_request(record)["task"]["input"]
@@ -53,10 +85,43 @@ def prompt_features(record, dimensions):
     return values, {"prompt_bytes": len(prompt.encode()), "lexical_hashes": len(tokens)}
 
 
+def router_features(record, plan):
+    if not isinstance(plan, VisibleHistoryRouterPlan):
+        return prompt_features(record, plan.feature_dimensions)
+    visible = visible_request(record)["task"]
+    messages = visible["messages"]
+    values = np.zeros(plan.feature_dimensions + 1, dtype=np.float64)
+    hashes = 0
+    for age, message in enumerate(reversed(messages)):
+        tokens = re.findall(r"[a-z_]+|\d+|[^\s]", message["content"].lower())
+        hashes += len(tokens)
+        for token in tokens:
+            hashed = hashlib.sha256((message["role"] + "\0" + token).encode()).digest()
+            values[int.from_bytes(hashed[:4], "big") % plan.feature_dimensions] += (
+                1 if hashed[4] & 1 else -1
+            ) * math.ldexp(1.0, -age)
+    norm = float(np.linalg.norm(values[:-1]))
+    if norm:
+        values[:-1] /= norm
+    values[-1] = 1.0
+    return values, {
+        "prompt_bytes": len(visible["input"].encode()),
+        "lexical_hashes": hashes,
+        "history_bytes": sum(len(message["content"].encode()) for message in messages),
+        "history_messages": len(messages),
+    }
+
+
 def _validate_plan(plan):
     require(
-        isinstance(plan, RouterPlan) and is_sha(plan.execution_binding_digest),
+        type(plan) in (RouterPlan, VisibleHistoryRouterPlan)
+        and is_sha(plan.execution_binding_digest),
         "frozen callback/runtime binding required",
+    )
+    require(
+        not isinstance(plan, VisibleHistoryRouterPlan)
+        or plan.feature_profile == "visible_history_role_recency_v1",
+        "unknown visible-history feature profile",
     )
     require(
         type(plan.feature_dimensions) is int
@@ -81,7 +146,7 @@ class FrozenRouter:
             "frozen router identity differs",
         )
         require(
-            record.get("schema") == "hepta.prompt-graph-router.v4",
+            record.get("schema") in (PROMPT_SCHEMA, HISTORY_SCHEMA),
             "unknown router schema",
         )
         require(
@@ -90,8 +155,12 @@ class FrozenRouter:
             "frozen Cell and budget identities required",
         )
         self.record, self.expected_digest = copy.deepcopy(record), expected_digest
-        plan = RouterPlan(**record["plan"])
+        plan = restore_plan(record["plan"])
         _validate_plan(plan)
+        require(
+            record["schema"] == router_schema(plan),
+            "router feature profile/schema differ",
+        )
         require(
             isinstance(record["graphs"], list) and 1 <= len(record["graphs"]) <= 32,
             "bounded graph inventory required",
@@ -100,7 +169,22 @@ class FrozenRouter:
             len({row["graph_id"] for row in record["graphs"]}) == len(record["graphs"]),
             "duplicate frozen graph IDs",
         )
-        weights = np.asarray(record["weights"], dtype=np.float64)
+        raw_weights = record.get("weights")
+        require(
+            isinstance(raw_weights, list)
+            and len(raw_weights) == len(record["graphs"])
+            and all(
+                isinstance(row, list)
+                and len(row) == plan.feature_dimensions + 1
+                and all(type(value) in (int, float) for value in row)
+                for row in raw_weights
+            ),
+            "invalid frozen router parameters",
+        )
+        try:
+            weights = np.asarray(raw_weights, dtype=np.float64)
+        except (OverflowError, TypeError, ValueError) as error:
+            raise ValueError("invalid frozen router parameters") from error
         require(
             weights.shape == (len(record["graphs"]), plan.feature_dimensions + 1)
             and np.isfinite(weights).all(),
@@ -112,10 +196,13 @@ class FrozenRouter:
             digest(self.record) == self.expected_digest, "router changed after freeze"
         )
         tick, cpu = time.perf_counter(), time.process_time()
-        features, feature_cost = prompt_features(
-            record, self.record["plan"]["feature_dimensions"]
-        )
-        scores = np.asarray(self.record["weights"]) @ features
+        plan = restore_plan(self.record["plan"])
+        features, feature_cost = router_features(record, plan)
+        # Finite coefficients can still overflow on a new prompt. Refuse the
+        # route before selecting a graph or dispatching any downstream Cell.
+        with np.errstate(over="ignore", invalid="ignore"):
+            scores = np.asarray(self.record["weights"], dtype=np.float64) @ features
+        require(np.isfinite(scores).all(), "nonfinite router scores")
         index = min(
             range(len(scores)),
             key=lambda i: (-float(scores[i]), self.record["graphs"][i]["graph_id"]),
@@ -129,7 +216,11 @@ class FrozenRouter:
             "graph_id": graph.graph_id,
             "scores": scores.tolist(),
             "features_digest": digest(features.tolist()),
-            "reads": "original visible task input only; no final outcome or reference",
+            "reads": (
+                "current observed visible task messages only; no final outcome or reference"
+                if isinstance(plan, VisibleHistoryRouterPlan)
+                else "original visible task input only; no final outcome or reference"
+            ),
             "cost": {
                 **feature_cost,
                 "wall_seconds": time.perf_counter() - tick,
@@ -198,7 +289,7 @@ def fit_router(
         "planned_model_call_opportunities": len(records)
         * len(graphs)
         * budget.model_calls,
-        "feature_spec": "signed SHA256 lexical hashes of original prompt; L2 normalize; bias=1",
+        "feature_spec": feature_spec(plan),
         "utility": "final business success - output_token_penalty*(tokens/declared token cap) - model_call_penalty*(calls/call cap)",
     }
     if execution_profile == "local_last_answer_v1":
@@ -214,7 +305,7 @@ def fit_router(
     x, feature_costs, observations = [], [], []
     y = np.zeros((len(records), len(graphs)), dtype=np.float64)
     for row_index, record in enumerate(records):
-        vector, cost = prompt_features(record, plan.feature_dimensions)
+        vector, cost = router_features(record, plan)
         x.append(vector)
         feature_costs.append(cost)
         for graph_index, graph in enumerate(graphs):
@@ -251,7 +342,7 @@ def fit_router(
     weights = np.linalg.solve(x.T @ x + plan.ridge * np.eye(x.shape[1]), x.T @ y).T
     require(np.isfinite(weights).all(), "nonfinite fitted router")
     record = {
-        "schema": "hepta.prompt-graph-router.v4",
+        "schema": router_schema(plan),
         "plan": asdict(plan),
         "graphs": [asdict(graph) for graph in graphs],
         "weights": weights.tolist(),
