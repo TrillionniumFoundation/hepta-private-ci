@@ -15,7 +15,13 @@ def lease(group,capacity):
             except BlockingIOError:continue
             for item in handles:
                 if item!=h:item.close()
-            return h
+            # The original shared Xeon host recorded repeated SIGKILL even with one
+            # main fit plus one auxiliary. A single large runtime prevents overlap.
+            # The ai395 jobs used the frozen two-lane deployment source recorded in
+            # wikiscale_ai395_decision.json, prior to this local recovery refinement.
+            common=(root/"shared-host-full-tensor-runtime").open("a")
+            fcntl.flock(common,fcntl.LOCK_EX)
+            return h,common
         time.sleep(1)
 
 
