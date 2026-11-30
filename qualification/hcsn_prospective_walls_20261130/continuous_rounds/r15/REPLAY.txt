@@ -1,0 +1,24 @@
+Python 3.14.3, Darwin arm64.
+
+python3 -S -B verify.py
+480-bit verification passed. Replay in a clean directory was byte-identical.
+CERTIFICATE-480.json SHA-256 257ff1cc55c561e9e3a2a6a7cc3aa8cd8e95f5be1728e9b096d4a6ea067bd557
+
+python3 -B verify.py --bits 544
+544-bit verification passed. 72 exact cross-precision comparisons passed.
+Comparisons covered the certified mass bounds, binary64 residuals, prefix lengths, wall gaps, firing gaps, mismatches and wall codes.
+CERTIFICATE-544.json SHA-256 6910463bf0ccd6b9ccf0adad3901b5c65afac81c8d9b338581263f7523ac56c9
+
+python3 -S -B tail_verify.py --progress
+672-bit verification passed in a clean directory with only the bundled source and witness files.
+The common 208-frame prefix passed, both trajectories entered the invariant box, and invariant same-code rounding passed.
+The 672-bit root box is strictly inside both finite-check root boxes by exact Fraction arithmetic.
+The first 32 common wall codes and the displayed state gap agree across all three precisions.
+TAIL-CERTIFICATE.json SHA-256 403c74d6ec47e8d7972a2846e1e6db5644e3e21fc353fbe68927e95edab88e49
+
+15,000 comparisons of the optimized multiplication and division against the full integer endpoint-extrema formulas passed at 32, 480 and 672 bits.
+The 256/320-bit exploratory runs rejected overly wide transport enclosures.
+The 672-bit run with a 1e-176 root radius rejected the self-map bound. The retained 1e-158 radius passed.
+FP64 search.py and tail_candidate.py each reproduced their saved candidate files byte for byte.
+All retained Python and JSON parsed, and local proof/report links resolved.
+Largest retained file: SEARCH.json, 130025 bytes.
