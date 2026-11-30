@@ -1,0 +1,47 @@
+name: WSP source structural totality
+on:
+  pull_request:
+    paths:
+      - 'qualification/wsp_source_structural_totality_20261130/**'
+      - '.github/workflows/wsp-source-structural-totality.yml'
+permissions:
+  contents: read
+jobs:
+  structural-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: '${{ github.event.pull_request.head.sha || github.sha }}'
+          fetch-depth: 2
+      - name: Run required repository formatting dispatcher
+        run: |
+          set -euo pipefail
+          if ! command -v just >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y just
+          fi
+          cd codex-rs
+          just fmt --base d28e19fb275915ec6336ca8c0e2a4d87ad871975
+      - name: Prepare fixed NumPy for deterministic source controls
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/structural-env"
+          "$RUNNER_TEMP/structural-env/bin/python" -m pip install --disable-pip-version-check numpy==2.3.5
+      - name: Execute original pure structural functions once
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/structural-env/bin/python" -B qualification/wsp_source_structural_totality_20261130/ci_runner.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-structural-totality-public
+          path: |
+            qualification/wsp_source_structural_totality_20261130/PUBLIC_CI_RECEIPT.json
+            qualification/wsp_source_structural_totality_20261130/PUBLIC_SOURCE_READBACKS.json
+            qualification/wsp_source_structural_totality_20261130/CONTROL_*.log
+            qualification/wsp_source_structural_totality_20261130/control_execution_v1/PUBLIC_RESULT.json
+            qualification/wsp_source_structural_totality_20261130/control_execution_v1/ABSTRACT_ONE_STEP_CASES.json
+          retention-days: 30
