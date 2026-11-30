@@ -1,0 +1,85 @@
+{
+  "input_shape": [
+    5,
+    3
+  ],
+  "wall_trace_shape": [
+    5,
+    3,
+    4
+  ],
+  "real_training_utterances": 32,
+  "loss_before": 1.993173061077484,
+  "loss_after": 1.69590957483075,
+  "depth": 3,
+  "independent_batch_error": 2.7755575615628914e-17,
+  "all_parameter_gradients": {
+    "raw_equity": {
+      "autograd": -0.0016361599667831248,
+      "finite_difference": -0.0016361599675801528
+    },
+    "raw_put": {
+      "autograd": 0.0029272066868478693,
+      "finite_difference": 0.002927206687458605
+    },
+    "entry.weight": {
+      "autograd": 0.00013430650068617752,
+      "finite_difference": 0.00013430650151052825
+    },
+    "entry.bias": {
+      "autograd": -6.144417187285218e-05,
+      "finite_difference": -6.144417145220737e-05
+    },
+    "links.0.weight": {
+      "autograd": -0.000191218485266449,
+      "finite_difference": -0.00019121848531672422
+    },
+    "links.0.bias": {
+      "autograd": 0.0008889670721628532,
+      "finite_difference": 0.0008889670732176168
+    },
+    "links.1.weight": {
+      "autograd": 3.856486716775074e-05,
+      "finite_difference": 3.856486657793923e-05
+    },
+    "links.1.bias": {
+      "autograd": -0.0015783853132370733,
+      "finite_difference": -0.001578385312554775
+    },
+    "readout.weight": {
+      "autograd": 0.01877761095689847,
+      "finite_difference": 0.01877761095694236
+    },
+    "readout.bias": {
+      "autograd": 0.25888083292517494,
+      "finite_difference": 0.2588808329253775
+    }
+  },
+  "max_parameter_direction_error": 1.0547635898375263e-12,
+  "finite_starting_walls": [
+    [
+      69.44616259296014,
+      68.07149325316661,
+      62.74877990183332,
+      66.68622975847562
+    ],
+    [
+      61.14247155033852,
+      69.21006375850912,
+      67.34711276751169,
+      64.73660086474561
+    ],
+    [
+      71.06231747174988,
+      63.311086006751964,
+      62.10794131504574,
+      68.2031841063086
+    ]
+  ],
+  "pre_crossed_one": 1.0,
+  "pre_crossed_two_range": [
+    0.5370524068985277,
+    0.5370524068985277
+  ],
+  "restart_bitwise_equal": true
+}

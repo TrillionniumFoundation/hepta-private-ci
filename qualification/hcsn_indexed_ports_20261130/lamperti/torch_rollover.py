@@ -28,6 +28,8 @@ class RolloverCountCell(nn.Module):
         return equity,put
 
     def coordinate(self,x,noise,ke,kp):
+        if torch.any(x<0) or torch.any(x>self.knots[-1]):
+            raise ValueError('asset margin is outside the frozen financial domain')
         e,p=self.quotes(x.unsqueeze(-1)*self.u)
         spatial_variance=noise.square().unsqueeze(-1)+4*(ke.unsqueeze(-1)*e+kp.unsqueeze(-1)*p)
         return x*(self.w/torch.sqrt(spatial_variance)).sum(-1)
