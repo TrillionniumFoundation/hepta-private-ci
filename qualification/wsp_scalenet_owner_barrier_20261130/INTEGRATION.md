@@ -220,3 +220,22 @@ cd820ba022a651ec224d747c4e5d235eef80fc9dab85cbc6373c420be3075258.
 Complete child results are in LINUX_CONTROL_VERIFICATION.json. This is still
 not a GPU/provider smoke. The original local refusal, capability observation
 and pure-control revisions remain losslessly preserved in the Git history.
+
+The exact integration patch was then applied by the root study owner to the
+actual Study source (27801 bytes, SHA256
+55aac046b370a4b2731aaf300a1cd4effa1938d688490408311ecac35e73758c).
+The separate two-control integration suite calls its real `Study.phase_b()` and
+`admit_parents()` methods with manufactured original-response bodies. Missing
+canonical admission, a wrong committed SHA, and an original formal exit1 each
+refuse before any parent Pack, model preparation or HELD cache access. The
+exit1 case retains successful inner-owner claims to verify that the outer
+failure takes precedence. PA.admit and the production gate are not replaced.
+
+Both controls passed once in0.085seconds. Their complete2161-byte log has SHA256
+7fe835f9b7a406e1f1abded59ce12e5f431449bee666f1e88106bf874bee9f2a.
+STUDY_GATE_VERIFICATION.json retains every source pin and measured prefix;
+the0.501290528CPU timed interval includes NumPy/source import and is not the
+entire process CPU (the separately recorded cumulative prefix is0.593423506).
+No Torch, parent pack, provider or model was used, and the original four Linux
+controls were not rerun. These controls establish failure ordering in the
+actual study integration, not provider authority or GPU qualification.
