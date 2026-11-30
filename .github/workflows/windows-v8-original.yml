@@ -6,6 +6,7 @@ on:
       - .github/workflows/windows-v8-original.yml
       - codex-rs/v8-poc/**
       - codex-rs/code-mode-runtime/**
+      - codex-rs/code-mode-host/**
       - third_party/v8/**
       - MODULE.bazel
 
@@ -56,7 +57,7 @@ jobs:
         with:
           target: x86_64-pc-windows-msvc
           cache-scope: bazel-test
-      - name: Run both complete original V8 owners
+      - name: Run all three complete original V8 owners
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
         shell: bash
@@ -79,6 +80,7 @@ jobs:
             -- \
             //codex-rs/v8-poc:all \
             //codex-rs/code-mode-runtime:all \
+            //codex-rs/code-mode-host:all \
             2>&1 | tee "$RUNNER_TEMP/windows-v8-original/bazel.log"
       - name: Retain all original target logs and verify source invariance
         if: always()
@@ -88,7 +90,7 @@ jobs:
           import hashlib, json, os, pathlib, shutil, subprocess
           out = pathlib.Path(os.environ['RUNNER_TEMP']) / 'windows-v8-original'
           before = json.loads((out / 'source-before.json').read_bytes())
-          for owner in ('v8-poc', 'code-mode-runtime'):
+          for owner in ('v8-poc', 'code-mode-runtime', 'code-mode-host'):
               source = pathlib.Path('bazel-testlogs/codex-rs') / owner
               if source.exists():
                   for path in sorted(source.rglob('*')):
@@ -108,7 +110,7 @@ jobs:
           (out / 'source-after.json').write_text(json.dumps(after, indent=2) + '\n')
           assert after == before
           subprocess.run(['git', 'diff', '--exit-code'], check=True)
-          for owner in ('v8-poc', 'code-mode-runtime'):
+          for owner in ('v8-poc', 'code-mode-runtime', 'code-mode-host'):
               logs = list((out / 'testlogs' / owner).rglob('test.log'))
               assert logs, f'missing complete original {owner} test output'
               for path in logs:
