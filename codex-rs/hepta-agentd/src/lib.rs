@@ -52,6 +52,8 @@ mod state;
 pub use shared_dense_cell::AgentdSharedDenseReplayHostV1;
 pub use shared_dense_cell::SharedDenseCandidateV1;
 pub use shared_dense_cell::SharedDenseCellError;
+pub use shared_dense_cell::SharedDenseModelV1;
+pub use shared_dense_cell::SharedDensePredictionV1;
 pub use shared_dense_cell::SharedDenseTrainingSessionV1;
 pub use shared_dense_cell::SharedDenseUpdateAdmissionV1;
 pub use shared_dense_cell::shared_dense_parameter_scope_v1;
