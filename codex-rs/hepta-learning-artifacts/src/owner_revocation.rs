@@ -190,3 +190,7 @@ impl LearningArtifactOwnerHost {
         checkpoint.persist(&self.root)
     }
 }
+
+#[cfg(test)]
+#[path = "owner_revocation_tests.rs"]
+mod tests;
