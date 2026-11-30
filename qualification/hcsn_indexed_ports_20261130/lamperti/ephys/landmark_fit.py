@@ -123,6 +123,7 @@ def main():
     for k in ['pricing','pde-component','prices','membrane','data','output']:
         ap.add_argument('--'+k,type=Path,required=True)
     ap.add_argument('--frozen',type=Path)
+    ap.add_argument('--target',choices=['crossing','official'],default='crossing')
     a=ap.parse_args()
     pde=module('full_contract_landmark',a.pde_component);price=pde.reference(a.pricing)
     pris=json.loads(a.prices.read_text())['1']['arms']
@@ -130,18 +131,24 @@ def main():
     records=json.loads(a.data.read_text())
     if a.frozen:params=json.loads(a.frozen.read_text())
     out={}
-    for threshold in [40,45]:
+    for threshold in ([40] if a.target=='official' else [40,45]):
         tag=str(threshold)
         arms={}
-        for key in [*ARMS,'glm']:
-            is_glm=key=='glm'
+        for key in [*ARMS,'glm']+(['glm4'] if a.target=='official' else []):
+            is_glm=key.startswith('glm')
             m=None if is_glm else pris[key]
             coords=None if is_glm else curve(pde,price,threshold,m)
             dd={d:cell(r['rows'][tag],threshold,m,coords,is_glm) for d,r in records.items() if r['rows'][tag]}
+            if a.target=='official':
+                for g0,raw in [(dd[d],records[d]['rows'][tag]) for d in dd]:
+                    first=np.asarray(raw,float)[:,5]
+                    g0['event']=first>0
+                    g0['t']=np.where(g0['event'],first,PERIOD)
+                    if key=='glm4':g0['design']=g0['design'][:,:4]
             if not a.frozen:
                 g=pooled(dd)
                 if is_glm:
-                    start=np.zeros(6);start[0]=np.log((g['weights']@g['event'])/(g['weights']@g['t']))
+                    start=np.zeros(g['design'].shape[1]);start[0]=np.log((g['weights']@g['event'])/(g['weights']@g['t']))
                 else:start=m['drift']
                 fit=optimize(g,start,is_glm)
                 fit['donors']=list(dd)
@@ -166,7 +173,9 @@ def main():
             aa=arms['full']['event_newton'];base=arms['glm']['event_newton']
             draws=np.random.default_rng(813087).integers(0,len(aa),(4000,len(aa)))
             paired={}
-            for comp,other in [('glm',base),('drop_E',arms['drop_E']['event_newton']),('drop_P',arms['drop_P']['event_newton'])]:
+            comparisons=[('glm',base),('drop_E',arms['drop_E']['event_newton']),('drop_P',arms['drop_P']['event_newton'])]
+            if a.target=='official':comparisons.append(('glm4',arms['glm4']['event_newton']))
+            for comp,other in comparisons:
                 paired[comp]={}
                 for q in ['joint_nll','binary_nll','brier']:
                     v=np.array([r[q]-other[d][q] for d,r in aa.items()])
