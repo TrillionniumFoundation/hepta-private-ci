@@ -1,0 +1,59 @@
+{
+  "schema": "hepta-append-world-frame-controls-v1",
+  "status": "PHYSICAL_SCHEMA_CONTROLS_ONLY",
+  "supersedes_physical_schema_only": "hepta-world-groups-v1 ZIP replacement remains historical; this schema is hepta-append-world-groups-v1 with GROUP_nn.frames and LEDGER.jsonl.",
+  "source_sha256": {
+    "frame_groups.py": "5485ee8a981d381d583e473e3d15e3a1a97254b6e9013856dfd84125b53b0afc",
+    "test_frame_groups.py": "4a9194639902d1b439f83dbc90357e01af616f45fd5ee32816d65b664c97aa32",
+    "FRAME_LEDGER_BOUND.json": "338c211e9b1b81a836998dd8fed2ebe91b40423c894b2bab4150c704cd7a3a34"
+  },
+  "reused_source_sha256": {
+    "world_journal.py": "00e16e58fd42725b581ad0e1ff93de7f96d88bf137ce7acdc97ec2fe579694d9",
+    "world_groups.py": "59fb2b799e2b01d193770bb83e566dbedc8efbe6ffed661713f2f1dfe21d4741",
+    "test_world_groups.py": "2a9fe1fe914f64e253f818fba746ca9afb4d97b8805491acc90ab281eac687f5"
+  },
+  "limits": {
+    "whole_world_uncompressed_bytes": 33554432,
+    "group_file_bytes": 67108864,
+    "aggregate_group_bytes": 469762048,
+    "groups": 29,
+    "ledger_bytes": 4194304,
+    "manifest_bytes": 4194304,
+    "declared_artifacts": 32
+  },
+  "format": {
+    "magic": "HEPTA-GROUP-FRAME-1\\n",
+    "frame_header": "<4sIQQB7x32s32s",
+    "frame_tag": "WF01",
+    "whole_world_compression": "zlib level6 iff strictly smaller; otherwise original raw bytes",
+    "whole_frame_overhead_bytes": 128,
+    "source_world_hash": "full unchanged CURRENT bytes",
+    "stored_hash": "exact stored payload",
+    "frame_hash": "header plus payload",
+    "no_splitting": true
+  },
+  "commit_order": [
+    "Verify a completed clean original CURRENT; encode one whole lossless world frame.",
+    "Fsync WORLD_APPEND_STARTED; append and fsync only this frame; read back and decode only this new frame.",
+    "Atomically save and directory-fsync manifest committed_end and incremental prefix SHA; fsync WORLD_GROUPED.",
+    "Only then truncate and fsync CURRENT. Every uncertain acknowledgement stops and preserves evidence.",
+    "After all512, read and verify each entire group once. Final original-owner and collection gates remain external."
+  ],
+  "recovery": "Read-only committed prefix and opaque failed tail. No scientific resume or replacement, even when an uncommitted tail is a complete valid frame.",
+  "controls": {
+    "new_tests": 6,
+    "full_512_fixture": "manufactured complete byte files only, no model or mathematical DP",
+    "old_suites_rerun": false,
+    "local_execution": "UNAVAILABLE; code not executed locally"
+  },
+  "authority": {
+    "source": false,
+    "actual_cohort": false,
+    "numeric": false,
+    "cloud_profile": false,
+    "statistical_eligibility": false
+  },
+  "scientific_calls": 0,
+  "entropy_draws": 0,
+  "production_adoptions": 0
+}
