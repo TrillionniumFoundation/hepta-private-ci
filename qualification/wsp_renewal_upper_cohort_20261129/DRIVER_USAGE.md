@@ -1,0 +1,13 @@
+# Owned preparation of the fixed upper-bound cohort
+
+This entry joins the reviewed pure cohort/history checks to the already qualified owned CPU launcher. It remains DRAFT until the code, four manufactured controls and sole-owner source delivery are reviewed. It neither draws scientific entropy nor imports the schedule sampler for execution.
+
+Use the existing pinned generic `scientific_entry.py` three-argument driver API with `run_upper_cohort.py`. The private request supplies the original six `baseline` artifact paths, `bp_result`, `bp_models` keyed by 11 and 23, `history`, `old_worlds`, and the existing source/profile paths. The generic entry stages all178 original input members from the same six complete objects before this driver; that entire work is included in the narrow120CPU/150wall scientific limit. The copied INPUT_MEMBERS.json is byte-identical to the original c1914a77 manifest, with no changed inputs.
+
+The successful output contains the unchanged original parents, a fixed-order9408-byte little-endian F64 head payload (fit11 then23, and each KEEP/direct/raw-BP), the complete4276-fingerprint history and COHORT_SEAL.json. SHA/offset records identify every head. The source-pinned direct heads must match the original exact-upper-attainment receipt; BP heads remain the original rejected raw candidates with adoption route KEEP. The original whole-five-parent Q owner cost and BP construction costs stay separate from this preparation cost.
+
+The pure helpers retain their conditional authority flags. The outer seal binds actual original source/owner artifacts and original construction records; JSON consistency is not host authentication. Final qualification still requires the sole owner to retrieve the original successful terminal, complete cleanup and artifacts, and independently check its externally observed whole scientific cost<=120CPU/150wall. Generic480/540 success alone does not qualify. Owner prefix/cleanup and unmeasured transport tails are separate costs.
+
+This is an immutable metadata prerequisite, not the fresh trial. No new permission to draw entropy follows merely from producing this seal. The all2048 schedule, paired evaluator, durable CURRENT/world-group retention, four-batch resource contracts and exact family statistics must be integrated and frozen before the one draw. A failure preserves its prefix and has no automatic retry.
+
+The four controls use public manufactured owner artifacts, six manufactured gzip models, synthetic old-history manifests and real artifact packaging. They run only the new wiring tests; the five historical pure cohort controls and earlier scientific trials are not rerun.

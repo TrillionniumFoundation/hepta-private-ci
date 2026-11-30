@@ -1,0 +1,51 @@
+name: WSP owned cohort preparation controls
+on:
+  push:
+    branches: [research/wsp-renewal-upper-owned-cohort-20261130]
+    paths:
+      - 'qualification/wsp_renewal_upper_cohort_20261129/**'
+      - '.github/workflows/wsp-upper-owned-cohort-controls.yml'
+permissions:
+  contents: read
+jobs:
+  owned-cohort-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Verify source closure for four new manufactured entry controls
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          python -B - <<'PY'
+          import ast,hashlib,json,os,pathlib,subprocess,sys,urllib.request
+          root=pathlib.Path("qualification/wsp_renewal_upper_cohort_20261129")
+          p=json.loads((root/"DRIVER_PROTOCOL.json").read_text())
+          assert p["status"]=="DRAFT_NOT_EXECUTABLE"
+          for item in p["local_sources"].values():
+              raw=(root/item["path"]).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==item["sha256"]
+              if item["path"].endswith(".py"): ast.parse(raw,filename=item["path"])
+          for name,expected in p["control_sources"].items():
+              assert hashlib.sha256((root/name).read_bytes()).hexdigest()==expected
+          vendor=pathlib.Path(os.environ["RUNNER_TEMP"])/"cohort-owned-control-source"
+          vendor.mkdir(exist_ok=False)
+          for item in p["control_dependency_sources"]:
+              url="https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/"+item["commit"]+"/"+item["path"]
+              with urllib.request.urlopen(url,timeout=30) as response: raw=response.read(131073)
+              assert len(raw)<=131072 and hashlib.sha256(raw).hexdigest()==item["sha256"]
+              (vendor/pathlib.Path(item["path"]).name).write_bytes(raw)
+          env=dict(os.environ,PYTHONPATH=os.pathsep.join((str(root),str(vendor))))
+          subprocess.run([sys.executable,"-B","-m","unittest","discover","-s",str(root),"-p","test_owned_cohort.py","-v"],check=True,env=env)
+          print("four_manufactured_entry_controls actual_checkpoint_reads=0 actual_entropy=0 model_calls=0 historical_controls_not_rerun=true")
+          PY
+          git diff --check
+          git diff --exit-code
