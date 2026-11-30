@@ -3,6 +3,7 @@ import io
 import json
 from pathlib import Path
 import sys
+from time import perf_counter
 from zipfile import ZipFile
 import numpy as np
 import torch
@@ -13,16 +14,27 @@ sys.path.insert(0,str(ROOT/'independent'))
 from rank_reference import independent_scores
 from model import Pair
 
-def metrics(net,img,tokens):
-    return [torch.cat([tower(x) for x in inp.split(64)]).numpy() for tower,inp in ((net.img,img),(net.txt,tokens))]
+def metrics(net,img,tokens,clocks=None):
+    output=[]
+    for key,tower,inp in (('image',net.img,img),('caption',net.txt,tokens)):
+        start=perf_counter()
+        output.append(torch.cat([tower(x) for x in inp.split(64)]).numpy())
+        if clocks is not None:clocks[key]=perf_counter()-start
+    return output
 
 
-def raw(ws,images,tokens):
+def raw(ws,images,tokens,clocks=None):
     def norm(x):return x/np.maximum(np.linalg.norm(x,axis=1,keepdims=True),1e-12)
+    start=perf_counter()
     vi=images.flatten(1).double().numpy()@ws['image.weight'].numpy().T+ws['image.bias'].numpy()
+    vi=norm(vi)
+    if clocks is not None:clocks['image']=perf_counter()-start
+    start=perf_counter()
     tok=tokens.numpy();tbl=ws['tokens.weight'].numpy();b=ws['text_bias'].numpy()
     vt=np.stack([tbl[idx[idx!=0]].mean(0) if np.any(idx) else np.zeros(32) for idx in tok])+b
-    return norm(vi),norm(vt)
+    vt=norm(vt)
+    if clocks is not None:clocks['caption']=perf_counter()-start
+    return vi,vt
 
 
 @torch.inference_mode()
@@ -49,18 +61,23 @@ def main():
         def record(name,arrays):
             report,vec=independent_scores(*arrays,own)
             table[name]={k:v.tolist() for k,v in report.items()};per[name]=vec
-        record('cca',raw(raw_weights,img,tok))
+        timings={}
+        def timing(name):
+            if tag!='third':return None
+            timings[name]={}
+            return timings[name]
+        record('cca',raw(raw_weights,img,tok,timing('cca')))
         for seed in SEEDS:
             for arm in MODES:
                 name=f'{arm}-{seed}'
                 m=load_state(WallPair(arm,2048,quote),name,sel[name]).eval()
-                record(name,metrics(m,img,tok))
+                record(name,metrics(m,img,tok,timing(name)))
             for arm in ('price','lif','transformer'):
                 name=f'{arm}-{seed}';pred=Pair(arm,2048,quote).eval()
                 rec=packed['selected'][name]
                 assert rec['raw_weights_sha256']==prior[name]['selected_sha256'] and rec['step']==prior[name]['selected']
                 state=packed['weights'][name];shared={k:packed['shared'][k] for k in dict(pred.named_buffers())}
-                pred.load_state_dict({**state,**shared}); record('legacy-'+name,metrics(pred,img,tok))
+                pred.load_state_dict({**state,**shared}); record('legacy-'+name,metrics(pred,img,tok,timing('legacy-'+name)))
         # Confirm every overlapping pre-existing archived control and panel as an invariant.
         if tag=='first':
             earlier=read(ROOT/'results.json')
@@ -81,9 +98,10 @@ def main():
             diff=np.mean([per[f'full-{seed}']-per['cca' if cmp=='cca' else f'{cmp}-{seed}'] for seed in SEEDS],axis=0)
             cc[cmp]=dict(mean=diff.mean(0).tolist(),interval=np.quantile(diff[idx].mean(1),[.025,.975],axis=0).T.tolist())
         gates[tag]=table;contrasts[tag]=cc
+        if tag=='third':stats=timings
         np.savez_compressed(HERE/f'{tag}-per-image.npz',**per)
         print(tag,counts[tag],'full R5',[table[f'full-{s}']['mean'][1] for s in SEEDS],flush=True)
-    result={'gallery_counts':counts,'rows':gates,'paired':contrasts,'training_seal_sha':sha(HERE/'training-seal.json'),
+    result={'third_cpu_encoder_seconds':stats,'gallery_counts':counts,'rows':gates,'paired':contrasts,'training_seal_sha':sha(HERE/'training-seal.json'),
             'third_sha':sha(path),'source_sha':sha(HERE/'external_source.json'),
             'per_sha':{k:sha(HERE/f'{k}-per-image.npz') for k in counts},'evaluation_source_sha':sha(Path(__file__))}
     (HERE/'results.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
