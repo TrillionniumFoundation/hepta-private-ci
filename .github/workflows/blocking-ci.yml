@@ -31,10 +31,46 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          fetch-depth: 0
+          fetch-depth: 1
+          path: scope-candidate
           persist-credentials: false
 
+      - name: Checkout exact comparison base
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 1
+          path: scope-base
+          persist-credentials: false
+
+      - name: Admit complete exact snapshot objects
+        working-directory: scope-candidate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          GIT_NO_LAZY_FETCH: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git --no-replace-objects rev-parse HEAD)" = "$HEAD_SHA"
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+            test "$(git -C ../scope-base --no-replace-objects rev-parse HEAD)" = "$BASE_SHA"
+            git -C ../scope-base --no-replace-objects rev-list --objects --missing=error "$BASE_SHA" >/dev/null
+            git --no-replace-objects fetch --no-tags --update-shallow ../scope-base "$BASE_SHA"
+            test "$(git --no-replace-objects rev-parse --verify FETCH_HEAD)" = "$BASE_SHA"
+            git --no-replace-objects rev-list --objects --missing=error "$HEAD_SHA" "$BASE_SHA" >/dev/null
+          else
+            git --no-replace-objects rev-list --objects --missing=error "$HEAD_SHA" >/dev/null
+          fi
+          test "$(git --no-replace-objects rev-parse HEAD)" = "$HEAD_SHA"
+          git --no-replace-objects diff --quiet HEAD --
+
       - name: Select dependency impact
+        working-directory: scope-candidate
         id: scope
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -54,6 +90,7 @@ jobs:
           python3 scripts/hepta_ci_scope.py "${args[@]}"
 
       - name: Regression-test scoped fan-in policy
+        working-directory: scope-candidate
         shell: bash
         run: |
           set -euo pipefail
