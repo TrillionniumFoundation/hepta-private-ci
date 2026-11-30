@@ -1,0 +1,106 @@
+{
+  "schema": "hepta-fit53-runtime-qualification-provenance-v1",
+  "source_commit": "db31965b6335357436374d80fe24613e2ba9dae5",
+  "source_directory": "qualification/wsp_fit53_selected_reconstruction_20261130",
+  "protocol": {
+    "bytes": 19260,
+    "sha256": "02eef711d4d2b5cf1c31a3fb81f37ee541a90f73469d8714bff51cdb33053d6f",
+    "status_at_observation": "DRAFT"
+  },
+  "delivery": {
+    "bytes": 170596,
+    "sha256": "8e31fa1d01d3552f17c7d39514ef214674a6005c7880fddb0881ad7520876b2e"
+  },
+  "supervisor": {
+    "bytes": 11037,
+    "sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214"
+  },
+  "readonly_owner": {
+    "bytes": 3670,
+    "sha256": "63243ebf0cf00971028932d60f32a0d1ba960dae15d98b29315d157c5bf0da1c"
+  },
+  "original_request": {
+    "bytes": 594,
+    "sha256": "2a718f48f84446f267777eb1b2621f324baa29fd5d84f1649ca2e6637617a4d0"
+  },
+  "original_files": {
+    "REQUEST.json": {
+      "bytes": 594,
+      "sha256": "2a718f48f84446f267777eb1b2621f324baa29fd5d84f1649ca2e6637617a4d0"
+    },
+    "STAGING_RESULT.json": {
+      "bytes": 3279,
+      "sha256": "d57d7b7db442aa5ae5baee5d1fa5272a4887e9fd8456440e3a11d7b94956ed90"
+    },
+    "EXTERNAL_REQUEST.json": {
+      "bytes": 984,
+      "sha256": "47f3ea3a9d0ee4971082c4d963a80369079186a5130a87d6b4fef8609dcc8807"
+    },
+    "EXTERNAL_RESULT.json": {
+      "bytes": 932,
+      "sha256": "5ede8107b5c9f9129d911367804df2cbe26b7798775b484456161815e9f3e904"
+    },
+    "EXTERNAL_STDOUT.log": {
+      "bytes": 1672,
+      "sha256": "be3d5e4c004f56c4754187a7a872487f3578c9eefa417748845317c597700d39"
+    },
+    "EXTERNAL_STDERR.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "owner/PROCESS_RESULT.json": {
+      "bytes": 469,
+      "sha256": "a90c2539b4eca9f55c568730f2349bebd5340d099af96b4034fa140540a46a1f"
+    },
+    "owner/OWNED_FINAL.json": {
+      "bytes": 1584,
+      "sha256": "c928429d605984d64f4715903028ccfd3807ecefb530edef2d641c31d3ed0979"
+    },
+    "owner/metadata/RESULT.json": {
+      "bytes": 13737,
+      "sha256": "8ccf7256548300a504ed72dfeeaf8ee515dfddae9e6e40baa5b46145f347aea9"
+    },
+    "owner/STDOUT.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "owner/STDERR.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "capsule_commitment": {
+    "bytes": 9612,
+    "sha256": "a9cc026776c8583f3ec879b2251170213a9b663ee0f0fa0e27a69376e614fde0"
+  },
+  "commitment_origin": "The original Python runtime_capsule.commitment() function on the actual complete capsule; no JS recanonicalization.",
+  "formal_same_owner_exit_code": 0,
+  "source_work": {
+    "complete_policy_DPs": 0,
+    "hidden_forward_calls": 0,
+    "hidden_forward_rows": 0,
+    "own_graphs": 0,
+    "own_optimal_DPs": 0,
+    "readout_forward_calls": 0,
+    "readout_forward_rows": 0,
+    "semantic_complete_rows": 0,
+    "semantic_physical_calls": 0
+  },
+  "cost": {
+    "staging_cpu_prefix": 0.031412641,
+    "staging_wall_prefix": 0.03717774599499535,
+    "qualifier_self_cpu_cumulative": 0.18679369,
+    "qualifier_main_wall": 0.24594533300842158,
+    "external_waited_owner_and_reaped_child_cpu": 0.245564,
+    "external_wall_prefix": 0.3372351290017832,
+    "external_observer_cpu_prefix": 0.016560643,
+    "accounting": "Qualifier/owner CPU are contained in external wait4 CPU; do not add these nested measurements.",
+    "unmeasured_tail": "External final receipt write/fsync and interpreter exit."
+  },
+  "new_scientific_attempt_authorized_by_this_observation": false,
+  "limitations": [
+    "This is runtime qualification only; original HEAD/MODEL have not been reconstructed.",
+    "The prior v1/v2 scientific-prefix failures remain preserved and are not retried under their identities.",
+    "Full original capsule and operational paths remain private."
+  ]
+}

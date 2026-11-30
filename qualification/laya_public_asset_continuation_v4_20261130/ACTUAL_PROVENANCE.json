@@ -1,0 +1,50 @@
+{
+  "schema": "hepta-laya-public-transfer-complete-provenance-v1",
+  "status": "COMPLETE_WHOLE_ORIGINALS",
+  "source": {
+    "bytes": 15255,
+    "sha256": "6cb5bb8ecd00ff541cf54b9c575433623ec7c93d2cd66a09e0d92a93eba7a80b"
+  },
+  "private_profile": {
+    "bytes": 95615,
+    "sha256": "c846dae8e659fce948afe432a676d1dd9499833bf0dd15fb22a918853c6bf7bf"
+  },
+  "request": {
+    "bytes": 740,
+    "sha256": "52e43a61581679ed1431706596d117fa0f504094197dc88f4b85a8ca54370048"
+  },
+  "original_result": {
+    "bytes": 13521,
+    "sha256": "abc4f6789443fcb2d0436346e0b763b0d258a2ae7541c24f28920c7489032fae"
+  },
+  "request_id": "wsp-20261130-laya-public-missing-ranges-4cbd-v4",
+  "original_frozen_source_commit": "b9d7b20a48438f44a85f35990287b336753f3ce1",
+  "older_failed_results_preserved": true,
+  "retained_model_prefix_bytes": 586748734,
+  "new_ranges": 28,
+  "new_model_bytes": 57086780,
+  "range_failures": 0,
+  "automatic_retries": 0,
+  "whole_assets": {
+    "model": {
+      "bytes": 643835514,
+      "sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204"
+    },
+    "tokenizer_previously_completed": {
+      "bytes": 34363188,
+      "sha256": "609d8f4c067cd3950f88594c5a802616cea245823836ef5848ee4fc40aab5b6f"
+    }
+  },
+  "cost": {
+    "self_cpu_prefix_seconds": 3.341362775,
+    "wall_prefix_seconds": 289.019186755002,
+    "unmeasured_tail": "Final result fsync, console and interpreter exit; transfer is not scientific computation."
+  },
+  "scientific_calls": 0,
+  "notes": [
+    "All 267 retained segments were authenticated before the first new network request.",
+    "All 28 new ranges returned HTTP206 with matching inclusive Content-Range and Content-Length.",
+    "The resulting whole model SHA equals the original author commitment; the independent file_info agrees.",
+    "Asset transfer and wait time are not scientific computation or model quality evidence."
+  ]
+}

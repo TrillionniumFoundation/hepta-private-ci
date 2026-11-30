@@ -1,0 +1,203 @@
+{
+  "schema": "hepta-fit53-runtime-qualification-safe-projection-v1",
+  "projection": true,
+  "original_complete_result": {
+    "bytes": 13737,
+    "sha256": "8ccf7256548300a504ed72dfeeaf8ee515dfddae9e6e40baa5b46145f347aea9"
+  },
+  "status": "COMPLETE",
+  "protocol_sha256": "02eef711d4d2b5cf1c31a3fb81f37ee541a90f73469d8714bff51cdb33053d6f",
+  "capsule_commitment": {
+    "bytes": 9612,
+    "sha256": "a9cc026776c8583f3ec879b2251170213a9b663ee0f0fa0e27a69376e614fde0"
+  },
+  "zlib_provenance": {
+    "builtin_name_present": true,
+    "extension_file": null,
+    "kind": "BUILTIN",
+    "linked_python_and_zlib_files": {
+      "libz.so.1.3.1": {
+        "bytes": 121272,
+        "sha256": "27fa6c6cb94fb5b099ead61758a300dbc392d1dbf307fff6c16a9b8e57fdc9de"
+      }
+    },
+    "loader": "BuiltinImporter",
+    "module": "zlib",
+    "python_executable": {
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "scope": "Built-in module tied to this interpreter and all actual mapped files; no invented extension pathname or unobserved static-link claim.",
+    "spec_origin": "built-in",
+    "standalone_libz_mapping_observed": true
+  },
+  "zlib_compile_version": "1.3.1",
+  "zlib_runtime_version": "1.3.1",
+  "numeric": {
+    "cpu_affinity": [
+      0
+    ],
+    "denormals_are_zero": false,
+    "dispatch": {
+      "add": {
+        "ddd": {
+          "available": "AVX2 baseline(SSE SSE2 SSE3)",
+          "current": "AVX2"
+        }
+      },
+      "divide": {
+        "ddd": {
+          "available": "AVX2 baseline(SSE SSE2 SSE3)",
+          "current": "AVX2"
+        }
+      },
+      "exp": {
+        "dd": {
+          "available": "AVX512_SKX AVX512F AVX2 baseline(SSE SSE2 SSE3)",
+          "current": "AVX512_SKX"
+        }
+      },
+      "multiply": {
+        "ddd": {
+          "available": "AVX2 baseline(SSE SSE2 SSE3)",
+          "current": "AVX2"
+        }
+      },
+      "subtract": {
+        "ddd": {
+          "available": "AVX2 baseline(SSE SSE2 SSE3)",
+          "current": "AVX2"
+        }
+      }
+    },
+    "flush_to_zero": false,
+    "mxcsr_hex": "0x1fa2",
+    "mxcsr_mode_bits": 0,
+    "numeric_reader_sha256": "1d1a3b0b1f702e2959483055e4a91ec4c52a401a2a59ceebb00a9d5afce364ec",
+    "numpy_extension_sha256": "ed49278029e17db9fc349d4181a2ee5a064a86bbb1241141592b8653824fd102",
+    "numpy_version": "2.3.5",
+    "python": "3.14.4",
+    "python_executable_sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "round_to_nearest": true,
+    "scope": "Observed current interpreter/NumPy/dispatch/MXCSR; not the original CPU7 numeric-admission capsule."
+  },
+  "mapped_file_count": 31,
+  "source_files": {
+    "_compression.py": {
+      "bytes": 5681,
+      "sha256": "3ad5d60627477a60939ee44fc1bb3a05dbe8fb52f0f75039b8f5d8f1a278b981"
+    },
+    "ball_quadratic.py": {
+      "bytes": 11516,
+      "sha256": "2f35be10bd4310c79296b2aba1e8e2f353b0a8ed06abf7c86384740d05df615b"
+    },
+    "calibration.py": {
+      "bytes": 4767,
+      "sha256": "67e5808b89da247828978110aeb5cf15e2106b7a1280674fe9c694e57951c768"
+    },
+    "data_contract.py": {
+      "bytes": 6542,
+      "sha256": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+    },
+    "exact_dag_certificate.py": {
+      "bytes": 9991,
+      "sha256": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458"
+    },
+    "fixed_b_targets.py": {
+      "bytes": 2749,
+      "sha256": "7b73e1366bbb4d219c812a676bfe835010e752e00b9fbf1c65f506ae859b07ac"
+    },
+    "fresh_io.py": {
+      "bytes": 2117,
+      "sha256": "96520388e7712c8a8e52626e4493147f24f0f6e3f0bbc8c930728ba56151c759"
+    },
+    "original_gzip312.py": {
+      "bytes": 25402,
+      "sha256": "ea6e194b9df26398bf0d5215e63320c7b9d801b2d8b723fb9c80619df48076e9"
+    },
+    "owned_process.py": {
+      "bytes": 11037,
+      "sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214"
+    },
+    "ray_interval.py": {
+      "bytes": 7855,
+      "sha256": "da7d0045e4f7aaae474e01ca3493fa05bd0f6f04eb6682895577f50d9093551f"
+    },
+    "rebuild.py": {
+      "bytes": 7246,
+      "sha256": "2ea7fe8b2281ccb8534ebd2a73c49690aae5d7bd0ae8cbfa6f09ec6a714e6747"
+    },
+    "rebuild_inputs.py": {
+      "bytes": 6663,
+      "sha256": "2f370f5f0e0b2e0f866ae21a75260e48e284c546e2b44499d6221a5ecf71b9a5"
+    },
+    "records.py": {
+      "bytes": 7201,
+      "sha256": "49d3810682a113e61f47d956fccc9f8c96482d35b88487480eecb7e23e86e5d6"
+    },
+    "run.py": {
+      "bytes": 9682,
+      "sha256": "aa1e8f129084bc0af7157ade2169b20f71473e47e40b1ea80dc7b60a64d7546a"
+    },
+    "runtime_capsule.py": {
+      "bytes": 4853,
+      "sha256": "ed38cc984d6ad8ed68ada05152b9127cadc572640358fc81c722eb4310b3fc63"
+    },
+    "value_graph.py": {
+      "bytes": 11788,
+      "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+    }
+  },
+  "original_work_before": {
+    "complete_policy_DPs": 0,
+    "hidden_forward_calls": 0,
+    "hidden_forward_rows": 0,
+    "own_graphs": 0,
+    "own_optimal_DPs": 0,
+    "readout_forward_calls": 0,
+    "readout_forward_rows": 0,
+    "semantic_complete_rows": 0,
+    "semantic_physical_calls": 0
+  },
+  "original_work_after": {
+    "complete_policy_DPs": 0,
+    "hidden_forward_calls": 0,
+    "hidden_forward_rows": 0,
+    "own_graphs": 0,
+    "own_optimal_DPs": 0,
+    "readout_forward_calls": 0,
+    "readout_forward_rows": 0,
+    "semantic_complete_rows": 0,
+    "semantic_physical_calls": 0
+  },
+  "source_work": {
+    "complete_policy_DPs": 0,
+    "hidden_forward_calls": 0,
+    "hidden_forward_rows": 0,
+    "own_graphs": 0,
+    "own_optimal_DPs": 0,
+    "readout_forward_calls": 0,
+    "readout_forward_rows": 0,
+    "semantic_complete_rows": 0,
+    "semantic_physical_calls": 0
+  },
+  "counts": {
+    "capsules_attempted": 1,
+    "capsules_completed": 1,
+    "model_calls": 0,
+    "hidden_forwards": 0,
+    "readouts": 0,
+    "DP_calls": 0,
+    "solver_calls": 0,
+    "compress_calls": 0,
+    "input_objects_read": 0,
+    "entropy_calls": 0
+  },
+  "cost": {
+    "self_cpu_cumulative": 0.18679369,
+    "unmeasured_tail": "This final receipt write/fsync and interpreter exit; external terminal/wait cost is separate.",
+    "wall_from_main": 0.24594533300842158
+  },
+  "scope": "Read-only current runtime qualification, zero scientific input decode, readout, DP, solver or compression. Does not recover HEAD/MODEL or replace actual owner/exit.",
+  "complete_capsule_private": true
+}
