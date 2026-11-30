@@ -1,0 +1,351 @@
+{
+  "train_n": 892309,
+  "test_n": 223073,
+  "train_contexts": 59,
+  "test_contexts": 56,
+  "corpus_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "reference_bpc": 3.6949821701510874,
+  "marginal_bpc": 3.9758460286461195,
+  "arms": {
+    "full_0.5": {
+      "max_gain": 31.692405229092977,
+      "min_gain": 7.273581465197521e-06,
+      "weakest_mask": 49,
+      "condition_nonconstant": 4357193.960187856,
+      "degree_test_bpc": [
+        4.132979038481889,
+        3.8652687380364954,
+        3.8061350548747814,
+        3.759297434026332,
+        3.734214223051745,
+        3.700078257336829,
+        3.694982170151357
+      ],
+      "energy_by_degree": [
+        0.9994581319594912,
+        0.0005336476197818731,
+        7.771561989742138e-06,
+        4.1839538491937536e-07,
+        3.012305685748581e-08,
+        3.4029561355764885e-10
+      ],
+      "precision": {
+        "f64_ideal": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.694982170151357,
+          "max_logit_error": 1.6068812946912203e-10,
+          "max_target_error": 9.340528350776367e-12,
+          "max_old_context_shift": 1.5299272265734132e-11,
+          "exact_at_1e_3": 64
+        },
+        "f64_matched": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.694982170151357,
+          "max_logit_error": 1.6068812946912203e-10,
+          "max_target_error": 9.340528350776367e-12,
+          "max_old_context_shift": 1.5299272265734132e-11,
+          "exact_at_1e_3": 64
+        },
+        "f32_ideal": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.694933438918219,
+          "max_logit_error": 0.057733252902245624,
+          "max_target_error": 0.0047002434730529785,
+          "max_old_context_shift": 0.007086982950568199,
+          "exact_at_1e_3": 0
+        },
+        "f32_matched": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.6949547423686306,
+          "max_logit_error": 0.06046467274564016,
+          "max_target_error": 0.004482090473175049,
+          "max_old_context_shift": 0.006809331476688385,
+          "exact_at_1e_3": 0
+        },
+        "f16_store_ideal": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 34.05068567655431,
+          "max_logit_error": 37.8374812937019,
+          "max_target_error": 2.09228515625,
+          "max_old_context_shift": 3.97021484375,
+          "exact_at_1e_3": 0
+        },
+        "f16_store_matched": {
+          "nonconstant_modes_compilable": 61,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.91920256922346,
+          "max_logit_error": 1.0756211533491378,
+          "max_target_error": 0.085479736328125,
+          "max_old_context_shift": 0.08721923828125,
+          "exact_at_1e_3": 0
+        }
+      }
+    },
+    "full_0.9": {
+      "max_gain": 57.046329412367356,
+      "min_gain": 4.2419527105031946e-05,
+      "weakest_mask": 49,
+      "condition_nonconstant": 1344812.9506752642,
+      "degree_test_bpc": [
+        4.132979038481889,
+        3.8652687380364847,
+        3.8061350548747876,
+        3.75929743402582,
+        3.7342142230509623,
+        3.700078257336434,
+        3.6949821701509626
+      ],
+      "energy_by_degree": [
+        0.9981740762315308,
+        0.0017267969285729647,
+        8.147793555204117e-05,
+        1.421227481667653e-05,
+        3.3152841931290573e-06,
+        1.2134533436026873e-07
+      ],
+      "precision": {
+        "f64_ideal": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.6949821701509626,
+          "max_logit_error": 3.808198201227242e-11,
+          "max_target_error": 2.2852830738884222e-12,
+          "max_old_context_shift": 4.298030681360032e-12,
+          "exact_at_1e_3": 64
+        },
+        "f64_matched": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.6949821701509626,
+          "max_logit_error": 3.808198201227242e-11,
+          "max_target_error": 2.2852830738884222e-12,
+          "max_old_context_shift": 4.298030681360032e-12,
+          "exact_at_1e_3": 64
+        },
+        "f32_ideal": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.6949383469677475,
+          "max_logit_error": 0.019527212198392263,
+          "max_target_error": 0.001111149787902832,
+          "max_old_context_shift": 0.0021934909746050835,
+          "exact_at_1e_3": 0
+        },
+        "f32_matched": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.6949763097274846,
+          "max_logit_error": 0.016441552478500654,
+          "max_target_error": 0.0013289451599121094,
+          "max_old_context_shift": 0.00270856823772192,
+          "exact_at_1e_3": 0
+        },
+        "f16_store_ideal": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 12.026089152709634,
+          "max_logit_error": 12.966909298073173,
+          "max_target_error": 0.9375,
+          "max_old_context_shift": 1.46337890625,
+          "exact_at_1e_3": 0
+        },
+        "f16_store_matched": {
+          "nonconstant_modes_compilable": 62,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.7063859738873246,
+          "max_logit_error": 0.3122364942841336,
+          "max_target_error": 0.008467674255371094,
+          "max_old_context_shift": 0.02309894561767578,
+          "exact_at_1e_3": 0
+        }
+      }
+    },
+    "off_0.5": {
+      "max_gain": 31.734137129538034,
+      "min_gain": 0.00027675195235956143,
+      "weakest_mask": 63,
+      "condition_nonconstant": 114666.35324150644,
+      "degree_test_bpc": [
+        4.132979038481889,
+        3.8652687380364923,
+        3.80613505487479,
+        3.759297434025888,
+        3.7342142230511293,
+        3.7000782573364517,
+        3.6949821701510874
+      ],
+      "energy_by_degree": [
+        0.999510636272786,
+        0.00048275592399149586,
+        6.216667690932781e-06,
+        3.707001590587264e-07,
+        2.0360593391765065e-08,
+        7.477925854268354e-11
+      ],
+      "precision": {
+        "f64_ideal": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.6949821701510874,
+          "max_logit_error": 2.046474101291551e-12,
+          "max_target_error": 1.3322676295501878e-13,
+          "max_old_context_shift": 3.2168365193818715e-13,
+          "exact_at_1e_3": 64
+        },
+        "f64_matched": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.6949821701510874,
+          "max_logit_error": 2.046474101291551e-12,
+          "max_target_error": 1.3322676295501878e-13,
+          "max_old_context_shift": 3.2168365193818715e-13,
+          "exact_at_1e_3": 64
+        },
+        "f32_ideal": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.6949779350631737,
+          "max_logit_error": 0.0012319766880386496,
+          "max_target_error": 9.739398956298828e-05,
+          "max_old_context_shift": 0.00016250181943178177,
+          "exact_at_1e_3": 64
+        },
+        "f32_matched": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.694981340289878,
+          "max_logit_error": 0.0008149958869920759,
+          "max_target_error": 7.152557373046875e-05,
+          "max_old_context_shift": 0.00010700337588787079,
+          "exact_at_1e_3": 64
+        },
+        "f16_store_ideal": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.968954667026266,
+          "max_logit_error": 4.02805986413561,
+          "max_target_error": 0.008235931396484375,
+          "max_old_context_shift": 0.19952392578125,
+          "exact_at_1e_3": 0
+        },
+        "f16_store_matched": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.8880602172571437,
+          "max_logit_error": 1.337658257644943,
+          "max_target_error": 0.054962158203125,
+          "max_old_context_shift": 0.07105255126953125,
+          "exact_at_1e_3": 0
+        }
+      }
+    },
+    "off_0.9": {
+      "max_gain": 57.12144683316846,
+      "min_gain": 0.0022573848148521028,
+      "weakest_mask": 11,
+      "condition_nonconstant": 25304.25758928962,
+      "degree_test_bpc": [
+        4.132979038481889,
+        3.865268738036476,
+        3.80613505487479,
+        3.7592974340258976,
+        3.7342142230511324,
+        3.7000782573364526,
+        3.6949821701510848
+      ],
+      "energy_by_degree": [
+        0.998357628731293,
+        0.0015623248579997445,
+        6.518480853515363e-05,
+        1.2593792221659113e-05,
+        2.241141061311626e-06,
+        2.6668889170392373e-08
+      ],
+      "precision": {
+        "f64_ideal": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.6949821701510848,
+          "max_logit_error": 8.664180484174722e-13,
+          "max_target_error": 4.0745185003743245e-14,
+          "max_old_context_shift": 7.745193375541248e-14,
+          "exact_at_1e_3": 64
+        },
+        "f64_matched": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.6949821701510848,
+          "max_logit_error": 8.664180484174722e-13,
+          "max_target_error": 4.0745185003743245e-14,
+          "max_old_context_shift": 7.745193375541248e-14,
+          "exact_at_1e_3": 64
+        },
+        "f32_ideal": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.694982273997012,
+          "max_logit_error": 0.0002913217616731245,
+          "max_target_error": 2.2292137145996094e-05,
+          "max_old_context_shift": 4.447437822818756e-05,
+          "exact_at_1e_3": 64
+        },
+        "f32_matched": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.6949824054459013,
+          "max_logit_error": 0.0002896487712868989,
+          "max_target_error": 2.5391578674316406e-05,
+          "max_old_context_shift": 3.566965460777283e-05,
+          "exact_at_1e_3": 64
+        },
+        "f16_store_ideal": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.707079161967456,
+          "max_logit_error": 0.483793058896012,
+          "max_target_error": 0.00774383544921875,
+          "max_old_context_shift": 0.05075836181640625,
+          "exact_at_1e_3": 0
+        },
+        "f16_store_matched": {
+          "nonconstant_modes_compilable": 63,
+          "finite_corpus_output": true,
+          "finite_edits": true,
+          "held_bpc": 3.760429326671752,
+          "max_logit_error": 1.162657862766483,
+          "max_target_error": 0.02211761474609375,
+          "max_old_context_shift": 0.0256195068359375,
+          "exact_at_1e_3": 0
+        }
+      }
+    }
+  }
+}
