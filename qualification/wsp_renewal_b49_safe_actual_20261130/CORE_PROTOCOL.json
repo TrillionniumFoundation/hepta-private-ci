@@ -1,0 +1,67 @@
+{
+  "acceptance": "all protected Q/nonhead words; same class and continuation actions; all terminal payoffs nondecreasing; selected class correct; original occupancy/expense bytes and every stored F64 value nondecreasing",
+  "actual_adapter": "not yet frozen or executed",
+  "controls": {
+    "manufactured_LP_calls": 2,
+    "original_calls": 0,
+    "passed": 6,
+    "source": "CONTROL_RESULT.json",
+    "tests": 6
+  },
+  "entropy": 0,
+  "fixed_parents": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "infeasibility_of_full_family_not_claimed": true,
+  "maximum_solver_calls_per_parent": 1,
+  "new_hidden_calls": 0,
+  "new_worlds": 0,
+  "proxy_margin": 1e-08,
+  "schema": "hepta-b49-single-safe-sign-cell-core-v1",
+  "shared_ball": "original196-word radius derived from original Q147, checked exactly after complete model serialization",
+  "solver": "one49delta+epigraph min-L-infinity HiGHS dual-simplex, no R/7 inner box, no rescale or retry",
+  "solver_identity": {
+    "highs": "1.8.0",
+    "native_sha256": "7661f5a0433c6ab11b6612393f2e8100c7e9e4a05baf724aa861ff051343eb5e",
+    "scipy": "1.17.0"
+  },
+  "solver_options": {
+    "dual_feasibility_tolerance": 1e-09,
+    "maxiter": 10000,
+    "parallel": false,
+    "presolve": true,
+    "primal_feasibility_tolerance": 1e-09,
+    "random_seed": 0,
+    "simplex_dual_edge_weight_strategy": "dantzig",
+    "threads": 1,
+    "time_limit": 10.0
+  },
+  "source_files": {
+    "THEORY.md": {
+      "bytes": 5755,
+      "sha256": "70d47d98c140f250864081418ca55ac9760078b95fad214b95766545c3522c18"
+    },
+    "min_linf.py": {
+      "bytes": 5075,
+      "sha256": "b9a30280b64d7698519869724dc66dffc7b8f032c8cf3bc978ece582d7c1f282"
+    },
+    "reference/original_belief_cell.py": {
+      "bytes": 7952,
+      "sha256": "71aff7de7227010bb1e45a530f8f2587dfae60473b3416d8d213cf420a9ff4a4"
+    },
+    "safe_belief_cell.py": {
+      "bytes": 9114,
+      "sha256": "823a217cb1a585bd3da27ea123660768b90e786d048b71e837b767bf57c751aa"
+    },
+    "test_safe_cell.py": {
+      "bytes": 4984,
+      "sha256": "c2611101facc345fe74cd52178a793cda269828d44efe17b26029e2647a860a1"
+    }
+  },
+  "status": "DRAFT_NOT_AUTHORIZED_FOR_ORIGINAL_EXECUTION",
+  "target_rule": "first original GEN world then state row with positive old occupancy and negative old submit true payoff; exact49-word class all wrong submits corrected; no alternative target"
+}

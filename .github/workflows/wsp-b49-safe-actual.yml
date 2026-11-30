@@ -1,0 +1,45 @@
+name: WSP B49 single safe class original adapter controls
+on:
+  push:
+    branches: [research/wsp-b49-safe-cell-actual-20261130-4cbd]
+    paths:
+      - qualification/wsp_renewal_b49_safe_actual_20261130/**
+      - .github/workflows/wsp-b49-safe-actual.yml
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      NUMEXPR_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --no-cache-dir --retries 0 numpy==2.3.5
+      - name: Authenticate complete original interfaces and run six new adapter controls
+        working-directory: qualification/wsp_renewal_b49_safe_actual_20261130
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          p=json.loads(Path('PROTOCOL.json').read_bytes())
+          for name,pin in p['source_files'].items():
+              raw=Path(name).read_bytes()
+              assert {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}==pin,name
+          print(json.dumps({'authenticated_source_files':len(p['source_files']),'original_inputs':0,'original_model_calls':0,'native_LP_calls':0}))
+          PY
+          PYTHONPATH=.:reference python -B -m unittest -v test_actual_adapter 2>&1 | tee CONTROL.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wsp-b49-safe-adapter-controls
+          path: qualification/wsp_renewal_b49_safe_actual_20261130/CONTROL.log
