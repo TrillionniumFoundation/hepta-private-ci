@@ -1,0 +1,42 @@
+name: WSP ordered value enclosure controls
+on:
+  pull_request:
+    paths:
+      - 'qualification/wsp_ordered_value_envelope_20261130/**'
+      - '.github/workflows/wsp-ordered-value-enclosure.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    defaults:
+      run:
+        working-directory: qualification/wsp_ordered_value_envelope_20261130
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: '${{ github.event.pull_request.head.sha || github.sha }}'
+      - name: Authenticate source and execute four manufactured controls
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          p=json.loads(Path("PROTOCOL.json").read_bytes())
+          for name,expected in p["candidate_sources"].items():
+              raw=Path(name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==expected
+          print(sys.version)
+          PY
+          python3 -B -m unittest -v test_fp64_envelope.py 2>&1 | tee CONTROL.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ordered-value-enclosure-controls
+          path: qualification/wsp_ordered_value_envelope_20261130/CONTROL.log
+          retention-days: 30
