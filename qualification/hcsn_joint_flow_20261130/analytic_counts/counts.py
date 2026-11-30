@@ -182,6 +182,14 @@ def main():
         seal_path.write_text(json.dumps(seal,indent=2)+"\n")
         return
     seal=json.loads(seal_path.read_text())
+    expected_sources = {
+        "protocol_sha256": PROTOCOL,
+        "paths_sha256": digest(parent/"history_hit/paths.py"),
+        "development_sha256": digest(parent/"forces/adaptation/dev-plateaus.json"),
+        "donor_split_sha256": digest(parent/"forces/adaptation/donor-split.json"),
+    }
+    if any(seal.get(key) != value for key, value in expected_sources.items()):
+        raise ValueError("Source records differ from the fitted choices")
     if args.stage=="verify":
         (HERE/"checks.json").write_text(json.dumps(verify(train,seal["models"]["boundary"]["mixture"]),indent=2)+"\n")
         return
@@ -200,7 +208,9 @@ def main():
                 m[family+"_"+arm]=summarize(test,prob)
         rate=test.duration/np.maximum(test.prefix[:,-1],.0025)
         m["poisson_last"]=summarize(test,poisson.sf(RANK[None,:]-1,rate[:,None]))
-        m["periodic_last"]=summarize(test,(RANK[None,:] <= rate[:,None]).astype(float))
+        period = np.maximum(test.prefix[:, -1], .0025)
+        before_stop = RANK[None, :] * period[:, None] < test.duration[:, None] - 1e-12
+        m["periodic_last"]=summarize(test,before_stop.astype(float))
         report["horizons"][str(h)]={"sweeps":len(rows),"donors":len(set(test.donors)),"sum_actual":int(test.counts.sum()),
             "max_actual":int(test.counts.max()),"zero":int((test.counts==0).sum()),"actual_over_cap":int((test.counts>CAP).sum()),
             "results":m,"paired":{k:paired(m["boundary_mixture"],v) for k,v in m.items() if k!="boundary_mixture"}}
