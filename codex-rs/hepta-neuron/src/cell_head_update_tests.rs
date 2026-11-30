@@ -460,11 +460,17 @@ fn anchored_owner_uses_retained_fit_cold_bytes_and_exact_replay() -> TestResult 
     let CellUpdateOutcomeV1::Candidate(candidate) = &outcome else {
         panic!("expected a retained native candidate")
     };
-    let bytes = learner.candidate_artifact().ok_or("missing artifact")?.to_bytes()?;
+    let bytes = learner
+        .candidate_artifact()
+        .ok_or("missing artifact")?
+        .to_bytes()?;
     let loaded = CellHeadArtifactV1::from_bytes(&bytes)?;
     assert_eq!(bytes, expected.artifact().to_bytes()?);
     assert_ne!(bytes, ordinary.artifact().to_bytes()?);
-    assert_eq!(candidate.candidate_artifact_digest, Digest32::of_bytes(&bytes));
+    assert_eq!(
+        candidate.candidate_artifact_digest,
+        Digest32::of_bytes(&bytes)
+    );
     assert_eq!(candidate.authority, AuthorityPosture::DENY_ALL);
     for row in &f.data.retention {
         let output = loaded.head().evaluate(&row.candidate_features)?;
@@ -518,11 +524,8 @@ fn anchor_identities_and_inputs_are_excluded_from_the_retention_holdout() -> Tes
                 )?;
             }
             Attack::WrongFeatureWidth => {
-                f.data.anchors[0].features = features(
-                    f.parent.head(),
-                    f.parent.head().generation(),
-                    vec![Q / 7],
-                )?;
+                f.data.anchors[0].features =
+                    features(f.parent.head(), f.parent.head().generation(), vec![Q / 7])?;
             }
             Attack::WrongTargetWidth => f.data.training[0].targets_q24.push(0),
         }
@@ -548,8 +551,12 @@ fn anchor_objective_weight_and_source_are_bound_before_proposal() -> TestResult 
     assert_ne!(f.learner()?.dataset_digest(), anchored_digest);
     for objective in [
         CellHeadUpdateObjectiveV1::Ridge,
-        CellHeadUpdateObjectiveV1::ParentOutputAnchors { anchor_weight: f64::NAN },
-        CellHeadUpdateObjectiveV1::ParentOutputAnchors { anchor_weight: f64::INFINITY },
+        CellHeadUpdateObjectiveV1::ParentOutputAnchors {
+            anchor_weight: f64::NAN,
+        },
+        CellHeadUpdateObjectiveV1::ParentOutputAnchors {
+            anchor_weight: f64::INFINITY,
+        },
         CellHeadUpdateObjectiveV1::ParentOutputAnchors { anchor_weight: 0.0 },
     ] {
         f.plan.objective = objective;
@@ -574,7 +581,10 @@ fn anchored_admission_charges_weighted_solver_parent_forward_and_owned_payload()
     f.enable_anchors(/*anchor_weight*/ 4.0)?;
     let fitted = fit_cell_head_ridge_retained(
         f.parent.head(),
-        &CellHeadRetentionPlanV1 { ridge: f.plan.ridge.clone(), anchor_weight: 4.0 },
+        &CellHeadRetentionPlanV1 {
+            ridge: f.plan.ridge.clone(),
+            anchor_weight: 4.0,
+        },
         &f.data.training,
         &f.data.anchors,
     )?;
@@ -591,14 +601,23 @@ fn anchored_admission_charges_weighted_solver_parent_forward_and_owned_payload()
         * (f.parent.head().action_width() as u64 + 2)
         * f.parent.head().input_width() as u64;
     request.budget.maximum_steps -= anchor_terms;
-    assert_eq!(CellUpdatePortV1::propose(&mut learner, &request), Err(CellExecutionError::InvalidInput));
+    assert_eq!(
+        CellUpdatePortV1::propose(&mut learner, &request),
+        Err(CellExecutionError::InvalidInput)
+    );
     assert!(learner.candidate_artifact().is_none());
     request.budget.maximum_steps = learner.steps_bound();
     request.budget.maximum_working_bytes = ordinary_working_bytes;
-    assert_eq!(CellUpdatePortV1::propose(&mut learner, &request), Err(CellExecutionError::InvalidInput));
+    assert_eq!(
+        CellUpdatePortV1::propose(&mut learner, &request),
+        Err(CellExecutionError::InvalidInput)
+    );
     assert!(learner.candidate_artifact().is_none());
     request.budget.maximum_working_bytes = learner.working_bytes_bound();
-    assert!(matches!(CellUpdatePortV1::propose(&mut learner, &request)?, CellUpdateOutcomeV1::Candidate(_)));
+    assert!(matches!(
+        CellUpdatePortV1::propose(&mut learner, &request)?,
+        CellUpdateOutcomeV1::Candidate(_)
+    ));
     Ok(())
 }
 
@@ -611,8 +630,14 @@ fn anchored_fit_still_refuses_retention_regression_and_replays_without_weights()
     }
     let mut learner = f.learner()?;
     let request = f.request(&learner)?;
-    assert_eq!(CellUpdatePortV1::propose(&mut learner, &request), Err(CellExecutionError::InvalidInput));
-    assert_eq!(CellUpdatePortV1::propose(&mut learner, &request), Err(CellExecutionError::InvalidInput));
+    assert_eq!(
+        CellUpdatePortV1::propose(&mut learner, &request),
+        Err(CellExecutionError::InvalidInput)
+    );
+    assert_eq!(
+        CellUpdatePortV1::propose(&mut learner, &request),
+        Err(CellExecutionError::InvalidInput)
+    );
     assert!(learner.candidate_artifact().is_none());
     Ok(())
 }

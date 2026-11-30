@@ -299,8 +299,7 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
         let anchor_payload = if anchor_rows == 0 {
             0
         } else {
-            2 * combined_rows
-                * (std::mem::size_of::<CellHeadFitSampleV1>() as u64 + 8 * k)
+            2 * combined_rows * (std::mem::size_of::<CellHeadFitSampleV1>() as u64 + 8 * k)
                 + 4 * (k + 1) * 8
         };
         Ok(Self {
@@ -314,8 +313,7 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
             // Count every action/value/uncertainty dot-product term in the
             // anchor parent forwards and both retention forwards. This metric
             // excludes hashing/validation and is not total FLOPs or CPU time.
-            steps: solver_terms
-                + (anchor_rows + 2 * data.retention.len() as u64) * (k + 1) * d,
+            steps: solver_terms + (anchor_rows + 2 * data.retention.len() as u64) * (k + 1) * d,
             working_bytes: 524_288 + solver_payload + anchor_payload,
             decision: None,
             artifact: None,
