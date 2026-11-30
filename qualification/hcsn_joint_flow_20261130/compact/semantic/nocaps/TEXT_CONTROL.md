@@ -1,0 +1,3 @@
+# Additional baseline fixed before noCaps decoding
+
+Use the supplied caption as a direct query to the frozen COCO TF-IDF dictionary. Retrieve nearest caption candidates by cosine, remove exactly the supplied candidate from evaluation, and score the same 128 × 9 hidden positives. This ordinary baseline can answer only the 128 enrolled requests after their identity is known. It has no visual ranking on unrequested images and gives no reverse protection. Report tie-aware R@1,5,10; it distinguishes evidence for reusable sentence similarity from evidence for an advantage of a visual retrieval architecture. Keep the primary experiment unchanged.

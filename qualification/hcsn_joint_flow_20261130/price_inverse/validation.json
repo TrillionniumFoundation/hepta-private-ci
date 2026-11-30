@@ -1,0 +1,237 @@
+{
+  "true": {
+    "a": 0.6342155009451795,
+    "v": 0.0529,
+    "gamma": 2.485378370826242,
+    "rT": 0.08,
+    "deltaT": 0.02,
+    "wall": 67.44151539060366
+  },
+  "native_group_and_cdf_checks": {
+    "native_wall": 0.0,
+    "native_equity": 0.0,
+    "native_tranche": 0.0,
+    "native_loss": 0.0,
+    "native_put": 0.0,
+    "native_strike": 0.0,
+    "native_any_hit": 0.0,
+    "native_discounted_hit": 0.0,
+    "fractional_maturity_tranche": 0.0,
+    "debt_integral": 0.0,
+    "supplementary_nonbinary_group": 3.016161648202014e-13,
+    "supplementary_nonbinary_aggregate": 8.375239088433807e-16,
+    "cdf_derivative_absolute": 1.2470219301619068e-11
+  },
+  "arbitrary_tranche_oracle_vs_native_at_m_max_abs": 7.105427357601002e-15,
+  "normalized_quote_singular_values": [
+    2.404612273968402,
+    1.0519261470394448,
+    0.4020059012655926,
+    0.04576973438329201,
+    0.004856996634387489,
+    1.3100731595825723e-10,
+    7.892889540984519e-11
+  ],
+  "normalized_jacobian_gauge_residuals": [
+    1.0547118733938987e-10,
+    2.525757172855414e-10
+  ],
+  "raw_Euler_relative_residuals": [
+    3.482015242750353e-09,
+    2.373932377621496e-09
+  ],
+  "inverse_sensitivity": {
+    "spread": {
+      "vandermonde_condition": 77.05734769517665,
+      "log_data_to_a_row_l2": 19.819059990042142,
+      "log_data_to_v_row_l2": 0.21464894947296542,
+      "log_quotes_to_gamma_row_l2": 3.5355339059327378,
+      "jacobian_relative_scaled_error": 5.484770659153023e-09,
+      "inverse_recovery_max_abs": 8.881784197001252e-16
+    },
+    "tight": {
+      "vandermonde_condition": 24019.220636503098,
+      "log_data_to_a_row_l2": 5634.270139068433,
+      "log_data_to_v_row_l2": 68.54676591101678,
+      "log_quotes_to_gamma_row_l2": 70.7106781186548,
+      "jacobian_relative_scaled_error": 5.958305430741505e-09,
+      "inverse_recovery_max_abs": 1.5409895581797173e-13
+    }
+  },
+  "event_only_exact_counterexample": {
+    "first_passage_cdf_max_difference": 1.1102230246251565e-16,
+    "r_pair": [
+      0.08,
+      0.10500000000000001
+    ],
+    "delta_pair": [
+      0.02,
+      0.045
+    ],
+    "gamma_pair": [
+      2.485378370826242,
+      2.725144374663096
+    ],
+    "wall_pair": [
+      67.44151539060366,
+      66.37288180411782
+    ]
+  },
+  "population_bin_interpolation": [
+    {
+      "status": "valid",
+      "a": 0.6379165547345453,
+      "v": 0.05287022460895753,
+      "log_intercept_mismatch": 0.0016036035848582264,
+      "width": 0.1,
+      "prob_center": [
+        0.010987752230858239,
+        0.02070462137508655,
+        0.009778047531365103
+      ]
+    },
+    {
+      "status": "valid",
+      "a": 0.668703171887433,
+      "v": 0.05264019577940506,
+      "log_intercept_mismatch": 0.014764601429235413,
+      "width": 0.3,
+      "prob_center": [
+        0.03336025234428952,
+        0.062429089530606746,
+        0.02914262507204944
+      ]
+    },
+    {
+      "status": "valid",
+      "a": 0.7898861203668137,
+      "v": 0.05198492126801001,
+      "log_intercept_mismatch": 0.06408650260387949,
+      "width": 0.6,
+      "prob_center": [
+        0.06958716080976901,
+        0.126990214404482,
+        0.056953764257165175
+      ]
+    }
+  ],
+  "fisher": [
+    {
+      "width": 0.1,
+      "three_categories": false,
+      "information_per_one_path_per_margin": [
+        [
+          0.0037091380747189245,
+          -0.005078967062562982
+        ],
+        [
+          -0.005078967062562982,
+          0.01753299002740482
+        ]
+      ],
+      "condition": 9.39379396148072,
+      "standard_errors_at_n4096": [
+        0.33029620485824174,
+        0.15191899928661698
+      ]
+    },
+    {
+      "width": 0.1,
+      "three_categories": true,
+      "information_per_one_path_per_margin": [
+        [
+          0.051816094132614565,
+          -0.1516813246729118
+        ],
+        [
+          -0.1516813246729118,
+          0.5135791784167623
+        ]
+      ],
+      "condition": 86.67673789405274,
+      "standard_errors_at_n4096": [
+        0.18651109044000064,
+        0.05924248859512739
+      ]
+    },
+    {
+      "width": 0.3,
+      "three_categories": false,
+      "information_per_one_path_per_margin": [
+        [
+          0.011435328848446375,
+          -0.015650796291001367
+        ],
+        [
+          -0.015650796291001367,
+          0.054074038635822386
+        ]
+      ],
+      "condition": 9.386221706211668,
+      "standard_errors_at_n4096": [
+        0.1880282950616677,
+        0.08646754602274435
+      ]
+    },
+    {
+      "width": 0.3,
+      "three_categories": true,
+      "information_per_one_path_per_margin": [
+        [
+          0.057812171592306914,
+          -0.1584672123379377
+        ],
+        [
+          -0.1584672123379377,
+          0.5540546155773988
+        ]
+      ],
+      "condition": 52.08801528778689,
+      "standard_errors_at_n4096": [
+        0.13981926643309356,
+        0.045164829200889545
+      ]
+    },
+    {
+      "width": 0.6,
+      "three_categories": false,
+      "information_per_one_path_per_margin": [
+        [
+          0.023798877240812626,
+          -0.03301900415010583
+        ],
+        [
+          -0.03301900415010583,
+          0.11396149940180912
+        ]
+      ],
+      "condition": 9.596833870095136,
+      "standard_errors_at_n4096": [
+        0.13097455128820723,
+        0.059853021085830786
+      ]
+    },
+    {
+      "width": 0.6,
+      "three_categories": true,
+      "information_per_one_path_per_margin": [
+        [
+          0.06676897017210412,
+          -0.16730128158948956
+        ],
+        [
+          -0.16730128158948956,
+          0.6093346153796226
+        ]
+      ],
+      "condition": 33.97834619253973,
+      "standard_errors_at_n4096": [
+        0.10825123642115145,
+        0.035833751627675554
+      ]
+    }
+  ],
+  "three_exact_density_intercept_error": -3.3306690738754696e-16,
+  "hitting_density_vs_cdf_derivative": 3.2363556279335626e-12,
+  "native_cdf_vs_dimensionless_formula_max_abs": 5.551115123125783e-17
+}

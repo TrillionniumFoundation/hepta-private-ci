@@ -1,0 +1,3 @@
+# Four-reference sensitivity
+
+Decided after the direct TF-IDF baseline and dataset sizes were known, before opening the neural reranker score results. Keep all 5,120 candidates and all score vectors unchanged, retain exactly the first four of the nine nonsupplied official references for each enrolled image ordered by official annotation ID, and count only those four as positives. Report unadjusted paired R@5 vs bilateral with all 128 images. The other five remain distractors and rank competition remains identical. Include the known-request lexical TF-IDF baseline. This is a secondary annotation-budget sensitivity, motivated by the previous COCO sets usually having four nonsupplied references.
