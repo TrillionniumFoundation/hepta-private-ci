@@ -125,7 +125,12 @@ def run(directory,table,arm,seed,out):
     assert 500000<=params<=1000000
     optimizer=torch.optim.AdamW(model.parameters(),lr=.002,weight_decay=.01,foreach=False)
     feed=stream_ids(len(rows),16,seed)
-    state_dir=out.parent/(out.stem+"-states");state_dir.mkdir(exist_ok=True)
+    selected=seed==17 and arm in ("physical","hybrid")
+    if selected:
+        state_dir=out.parent/(out.stem+"-states")
+    else:
+        state_dir=Path(os.environ.get("TMPDIR","/tmp"))/"037661-editing-runtime"/"wiki-states"/out.stem
+    state_dir.mkdir(parents=True,exist_ok=True)
     marks={};initial=time.perf_counter()-start;phase=None
     fit_clock=time.perf_counter();j=0;io_time=0.
     def snapshot(tag,n,elapsed):
@@ -177,4 +182,8 @@ if __name__=="__main__":
     p.add_argument("arm",choices=("physical","lif","reference","transformer","hybrid"));p.add_argument("seed",type=int);p.add_argument("out",type=Path)
     a=p.parse_args();torch.set_num_threads(1);torch.set_num_interop_threads(1)
     r=run(a.dir,table_tensor(json.loads(a.table.read_text())),a.arm,a.seed,a.out)
-    tmp=a.out.with_suffix(".tmp");tmp.write_text(json.dumps(r,separators=(",",":"),allow_nan=False)+"\n");tmp.replace(a.out)
+    receipt_dir=Path(os.environ.get("TMPDIR","/tmp"))/"037661-editing-runtime"/"wiki-receipts"
+    receipt_dir.mkdir(parents=True,exist_ok=True)
+    receipt=receipt_dir/a.out.name
+    tmp=receipt.with_suffix(".tmp");tmp.write_text(json.dumps(r,separators=(",",":"),allow_nan=False)+"\n");tmp.replace(receipt)
+    link=a.out.with_suffix(".pending");link.symlink_to(receipt);link.replace(a.out)
