@@ -1,0 +1,91 @@
+{
+  "z": 1.2157297154140463,
+  "base": 0.29814456897839464,
+  "analytic_two_slot_gradient": [
+    -0.205086627870115,
+    -0.11356791316634866
+  ],
+  "fd_gradient": [
+    -0.205086627869111,
+    -0.11356791316807778
+  ],
+  "controlled": [
+    {
+      "u": -0.75,
+      "v": 0.75,
+      "first": 0.24245538039042613,
+      "both": 0.3896075511676971,
+      "independent_quadrature": 0.38960755116769474,
+      "bridge": {
+        "n": 1048576,
+        "rate": 0.38973346095202877,
+        "standard_error": 0.00041603121101550013
+      }
+    },
+    {
+      "u": 0,
+      "v": 0,
+      "first": 0.11468556029786478,
+      "both": 0.2981445689783968,
+      "independent_quadrature": 0.2981445689783946,
+      "bridge": {
+        "n": 1048576,
+        "rate": 0.2983875286943828,
+        "standard_error": 0.0003941092608400505
+      }
+    },
+    {
+      "u": 0.75,
+      "v": -0.75,
+      "first": 0.04459401957578295,
+      "both": 0.24757140085489826,
+      "independent_quadrature": 0.2475714008548967,
+      "bridge": {
+        "n": 1048576,
+        "rate": 0.24789246062730255,
+        "standard_error": 0.0003797220678295668
+      }
+    }
+  ],
+  "real": {
+    "held_inputs": 686,
+    "wave_range": [
+      -0.4657633523808339,
+      0.48551441679459395
+    ],
+    "reset_law": "fixed initial coordinate, first hit in two temporal bins",
+    "exact_recovery_max_error": 4.903855099769316e-13,
+    "same_integral_time_reversal_abs_probability_change_avg": 0.007988840757336841,
+    "same_integral_time_reversal_abs_probability_change_max": 0.05234673769331849,
+    "constant_average_drive_MAE": 0.004032603720231971,
+    "constant_average_drive_max": 0.029070537239448413,
+    "functional_linear_MAE": 0.002597399093959396,
+    "functional_linear_max": 0.016838223939708907,
+    "largest_remainder_bound": 0.06023356789537411,
+    "max_observed_fraction_of_pointwise_bound": 0.29051071520069993,
+    "larger_spatial_rule_disagreement": 1.2656542480726785e-14
+  },
+  "finite_counts": {
+    "64": {
+      "cases": 1024,
+      "unconstrained_MLE_needs_infinite_force": 0.0009765625,
+      "early_drive_MAE": 0.24898949811303792,
+      "late_drive_MAE": 0.41625939245097987,
+      "required_hit_curve_max_fit_error": 7.310818617156656e-14
+    },
+    "512": {
+      "cases": 1024,
+      "unconstrained_MLE_needs_infinite_force": 0,
+      "early_drive_MAE": 0.08595573385608565,
+      "late_drive_MAE": 0.14514634147076105,
+      "required_hit_curve_max_fit_error": 7.432943149865423e-14
+    },
+    "4096": {
+      "cases": 1024,
+      "unconstrained_MLE_needs_infinite_force": 0,
+      "early_drive_MAE": 0.030135992509078807,
+      "late_drive_MAE": 0.05226618204014043,
+      "required_hit_curve_max_fit_error": 7.51620987671231e-14
+    }
+  }
+}
