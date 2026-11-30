@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import time
 from kaggle_transport import AdapterError
-from private_dataset import KEY, canonical, create_bytes, digest
+from private_dataset import KEY, canonical, create_bytes, digest, sync_directory
 
 def observe_kernel(transport, state_root, key, ref, version, source_sha256, release_sha256):
     if not KEY.fullmatch(key) or type(version) is not int or version<1 or not re.fullmatch('[0-9a-f]{64}',source_sha256):
@@ -14,8 +14,10 @@ def observe_kernel(transport, state_root, key, ref, version, source_sha256, rele
     account=transport.account()
     if len(parts)!=2 or parts[0]!=account['username'] or not re.fullmatch('[a-z0-9][a-z0-9-]{0,100}',parts[1]):
         raise AdapterError('AUTH_ACCOUNT_MISMATCH','Metadata observation must belong to the configured original account.')
-    root=Path(state_root)/'kernel_metadata'/key
-    root.mkdir(mode=0o700,parents=True,exist_ok=False)
+    parent=Path(state_root)/'kernel_metadata'
+    try:parent.mkdir(mode=0o700,exist_ok=False);sync_directory(Path(state_root))
+    except FileExistsError:pass
+    root=parent/key;root.mkdir(mode=0o700,exist_ok=False);sync_directory(parent)
     request=dict(schema='hepta-kaggle-kernel-metadata-request-v1',key=key,ref=ref,version=version,
                  source_sha256=source_sha256,release_sha256=release_sha256)
     create_bytes(root/'REQUEST.json',canonical(request)+b'\n')

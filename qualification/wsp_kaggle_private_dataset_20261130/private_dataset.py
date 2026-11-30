@@ -16,8 +16,16 @@ PROFILES = {
     'laya-whole-input-1g-2g-v1': {'max_file_bytes':1<<30,'max_total_bytes':2<<30},
 }
 MAX_FILES = 8
-READBACK_JOURNAL_RESERVE = 160 << 20
+READBACK_JOURNAL_RESERVE = 192 << 20
 MAX_RECORD = 1 << 20
+MAX_SAVED_REQUEST = 2 << 20
+MAX_RPC_REQUEST = 64 << 10
+MAX_RESPONSE_PREFIX = (4 << 20) + 1
+MAX_STATE = 1 << 20
+MAX_EVENT = 16 << 10
+MAX_EVENTS = 256
+MAX_TOKEN = 4096
+MAX_URL = 16384
 NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,127}\Z')
 KEY = re.compile(r'[a-z0-9][a-z0-9_-]{0,159}\Z')
 
@@ -27,13 +35,16 @@ def canonical(value):
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
+def sync_directory(path):
+    dfd=os.open(path,os.O_RDONLY|os.O_DIRECTORY)
+    try:os.fsync(dfd)
+    finally:os.close(dfd)
+
 def create_bytes(path, raw):
     fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
     with os.fdopen(fd,'wb') as f:
         f.write(raw);f.flush();os.fsync(f.fileno())
-    dfd=os.open(Path(path).parent,os.O_RDONLY|os.O_DIRECTORY)
-    try:os.fsync(dfd)
-    finally:os.close(dfd)
+    sync_directory(Path(path).parent)
 
 def read_input(path, size, sha):
     p=Path(path)
@@ -91,10 +102,13 @@ def validate_manifest(raw):
 class DatasetManager:
     def __init__(self, transport, state_dir, *, source_sha256):
         self.transport=transport;self.root=Path(state_dir);self.source_sha256=source_sha256
-        self.root.mkdir(mode=0o700,parents=True,exist_ok=True)
+        created=False
+        try:self.root.mkdir(mode=0o700,exist_ok=False);created=True
+        except FileExistsError:pass
         st=self.root.lstat()
         if not stat.S_ISDIR(st.st_mode) or stat.S_ISLNK(st.st_mode) or st.st_uid!=os.getuid() or st.st_mode&0o077:
             raise AdapterError('PRIVATE_STATE','Dataset state must be a private owned directory.')
+        if created:sync_directory(self.root.parent)
         self.r=None;self.path=None
 
     @contextlib.contextmanager
@@ -107,32 +121,49 @@ class DatasetManager:
         finally:fcntl.flock(fd,fcntl.LOCK_UN);os.close(fd)
 
     def _save(self):
+        raw=(json.dumps(self.r,ensure_ascii=False,sort_keys=True,indent=2,allow_nan=False)+'\n').encode()
+        if len(raw)>MAX_STATE:raise AdapterError('STATE_LIMIT','Private transaction state exceeds its fixed byte cap.')
         atomic_json(self.path/'STATE.json',self.r)
 
     def _stage(self,name,fields=None):
-        self.r['events'].append(dict(stage=name,unix_time=time.time(),**(fields or {})))
+        row=dict(stage=name,unix_time=time.time(),**(fields or {}))
+        if len(self.r['events'])>=MAX_EVENTS or len(canonical(row))>MAX_EVENT:
+            raise AdapterError('EVENT_LIMIT','Private transaction event bound reached.')
+        self.r['events'].append(row)
         self.r['status']=name;self._save()
 
     def _rpc(self,label,action,values,mutation=False):
         count=sum(e['stage'].startswith('VERIFY_') and e['stage'].endswith('_DISPATCHED') for e in self.r['events'])
         if label.startswith('VERIFY_') and count>=32:
             raise AdapterError('OBSERVATION_LIMIT','At most 32 original read-only Dataset RPCs are allowed.')
-        create_bytes(self.path/(label+'.request.json'),canonical(values)+b'\n')
+        request=canonical(values)+b'\n'
+        if len(request)>MAX_RPC_REQUEST:raise AdapterError('RPC_REQUEST_LIMIT','Complete RPC request exceeds 64 KiB.')
+        create_bytes(self.path/(label+'.request.json'),request)
         self._stage(label+'_DISPATCHED',{'mutation':mutation})
-        started=time.monotonic();cpu=time.process_time()
+        started=time.monotonic();cpu=time.process_time();response_written=False
+        self.transport.last_response_bytes=None;self.transport.last_response_complete=None
         try:
             result=self.transport.call(action,values,mutation=mutation)
             raw=getattr(self.transport,'last_response_bytes',None)
             if not isinstance(raw,bytes):
                 raise AdapterError('RAW_RESPONSE_REQUIRED','An original complete provider JSON response is required.')
-            create_bytes(self.path/(label+'.response.json'),raw)
+            if len(raw)>MAX_RESPONSE_PREFIX:raise AdapterError('RAW_RESPONSE_LIMIT','Original provider response exceeds the bounded prefix cap.')
+            create_bytes(self.path/(label+'.response.json'),raw);response_written=True
             if json.loads(raw)!=result:raise AdapterError('RAW_RESPONSE_MISMATCH','Provider object differs from its retained original JSON.')
             self._stage(label+'_ACK',{'response_bytes':len(raw),'response_sha256':digest(raw),
                 'local_cpu_prefix_seconds':time.process_time()-cpu,'wall_prefix_seconds':time.monotonic()-started})
             return result
         except Exception as exc:
             error=exc.as_dict() if isinstance(exc,AdapterError) else {'code':'LOCAL_EXCEPTION','type':type(exc).__name__}
-            self._stage(label+'_UNKNOWN',{'error':error,'local_cpu_prefix_seconds':time.process_time()-cpu,
+            observed={'observed':False,'complete':None}
+            raw=getattr(self.transport,'last_response_bytes',None)
+            if isinstance(raw,bytes):
+                prefix=raw[:MAX_RESPONSE_PREFIX]
+                if not response_written:create_bytes(self.path/(label+'.error_response.bin'),prefix)
+                observed=dict(observed=True,bytes=len(prefix),sha256=digest(prefix),
+                    complete=getattr(self.transport,'last_response_complete',None) if len(raw)<=MAX_RESPONSE_PREFIX else False,
+                    path=label+('.response.json' if response_written else '.error_response.bin'))
+            self._stage(label+'_UNKNOWN',{'error':error,'response':observed,'local_cpu_prefix_seconds':time.process_time()-cpu,
                                          'wall_prefix_seconds':time.monotonic()-started})
             raise
 
@@ -150,9 +181,11 @@ class DatasetManager:
     def _load(self,key):
         if not KEY.fullmatch(key):raise AdapterError('REQUEST_ID','Invalid Dataset request identity.')
         self.path=self.root/key
-        raw=(self.path/'REQUEST.json').read_bytes()
-        if len(raw)>MAX_RECORD:raise AdapterError('REQUEST_LIMIT','Saved Dataset request exceeds its bound.')
-        request=json.loads(raw);self.r=json.loads((self.path/'STATE.json').read_bytes())
+        with (self.path/'REQUEST.json').open('rb') as f:raw=f.read(MAX_SAVED_REQUEST+1)
+        if len(raw)>MAX_SAVED_REQUEST:raise AdapterError('REQUEST_LIMIT','Saved Dataset request exceeds its bound.')
+        with (self.path/'STATE.json').open('rb') as f:state_raw=f.read(MAX_STATE+1)
+        if len(state_raw)>MAX_STATE:raise AdapterError('STATE_LIMIT','Saved Dataset state exceeds its bound.')
+        request=json.loads(raw);self.r=json.loads(state_raw)
         if self.r['request_sha256']!=digest(raw) or request['source_sha256']!=self.source_sha256:
             raise AdapterError('SOURCE_IDENTITY','Original Dataset source/request identity differs.')
         account=self.transport.account()
@@ -178,8 +211,10 @@ class DatasetManager:
         required=sum(f['bytes'] for f in m['files'])+READBACK_JOURNAL_RESERVE
         if free.f_bavail*free.f_frsize<required:
             raise AdapterError('READBACK_SPACE','Full private readback plus the bounded journal must fit before any upload.')
-        self.path.mkdir(mode=0o700)
-        raw=canonical(intent)+b'\n';create_bytes(self.path/'REQUEST.json',raw)
+        self.path.mkdir(mode=0o700);sync_directory(self.root)
+        raw=canonical(intent)+b'\n'
+        if len(raw)>MAX_SAVED_REQUEST:raise AdapterError('REQUEST_LIMIT','Complete Dataset request exceeds 2 MiB.')
+        create_bytes(self.path/'REQUEST.json',raw)
         create_bytes(self.path/'INPUT_MANIFEST.original.json',manifest_raw)
         self.r=dict(schema='hepta-private-dataset-journal-v1',request_id=key,account=account,
             request_sha256=digest(raw),manifest_sha256=digest(manifest_raw),source_sha256=self.source_sha256,
@@ -200,7 +235,7 @@ class DatasetManager:
                 response=self._rpc(label,'blob_start',dict(type='DATASET',name=f['name'],
                     content_type='application/octet-stream',content_length=f['bytes']),True)
                 token=response.get('token');url=response.get('createUrl')
-                if not isinstance(token,str) or not token or not isinstance(url,str) or not url:
+                if not isinstance(token,str) or not 1<=len(token.encode())<=MAX_TOKEN or not isinstance(url,str) or not 1<=len(url.encode())<=MAX_URL:
                     raise AdapterError('BLOB_RESPONSE','Original upload token and URL are required.')
                 remember_secret(token);remember_secret(url)
                 self._stage(label+'_PUT_DISPATCHED',{'bytes':f['bytes'],'sha256':f['sha256']})
@@ -222,7 +257,7 @@ class DatasetManager:
     def observe(self,key):
         request=self._load(key)
         if not self.r.get('create_attempted'):
-            self._stage('NO_CREATE_ATTEMPT_OBSERVED');return self._public()
+            return self._public()
         self.r['whole_inputs_verified']=False;self._save()
         m=request['manifest'];owner=request['account']['username'];slug=self.r['slug']
         ordinal=sum(e['stage'].startswith('VERIFY_') and e['stage'].endswith('_DISPATCHED') for e in self.r['events'])
@@ -251,12 +286,13 @@ class DatasetManager:
                 response=self._rpc(prefix+'_DOWNLOAD_%02d'%i,'dataset_download',dict(owner_slug=owner,dataset_slug=slug,
                     file_name=f['name'],dataset_version_number=1,raw=True))
                 u=response.get('request',{}).get('url')
-                if not isinstance(u,str) or not u:raise AdapterError('DOWNLOAD_URL','Provider did not give a versioned raw download.')
+                if not isinstance(u,str) or not 1<=len(u.encode())<=MAX_URL:raise AdapterError('DOWNLOAD_URL','Provider did not give a bounded versioned raw download.')
                 remember_secret(u)
                 got=self.transport.download(u,target,expected_size=f['bytes'],max_bytes=f['bytes'],require_content_length=True)
                 if got['sha256']!=f['sha256']:raise AdapterError('DOWNLOAD_SHA','Provider raw file differs from its original whole input.')
                 checked.append(dict(name=f['name'],**got))
                 create_bytes(self.path/(prefix+'_DOWNLOAD_%02d.complete.json'%i),canonical(checked[-1])+b'\n')
+            sync_directory(saved);sync_directory(self.path)
             self.r['whole_inputs_verified']=True;self.r['verified_files']=checked
             self._stage('PRIVATE_VERSION_1_WHOLE_INPUTS_VERIFIED')
             return self._public()

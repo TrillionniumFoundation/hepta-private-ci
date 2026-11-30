@@ -2,6 +2,8 @@
 from __future__ import annotations
 import contextlib
 import hashlib
+import http.client
+import io
 import importlib
 import json
 import os
@@ -68,6 +70,7 @@ class DatasetTransport(KaggleTransport):
         if action not in RPC:
             return super()._request(action, values, mutation=mutation)
         self.last_response_bytes = None
+        self.last_response_complete = None
         service, method, _, _ = RPC[action]
         payload = sdk_payload(action, values)
         if not self.token or self.basic:
@@ -81,6 +84,7 @@ class DatasetTransport(KaggleTransport):
             with self.opener.open(req, timeout=self.timeout) as response:
                 body = response.read(MAX_DATASET_RESPONSE_BYTES+1)
                 self.last_response_bytes = body
+                self.last_response_complete = len(body)<=MAX_DATASET_RESPONSE_BYTES
                 if len(body)>MAX_DATASET_RESPONSE_BYTES or 'application/json' not in response.headers.get('Content-Type','').lower():
                     raise RemoteError('INVALID_DATASET_RESPONSE','Dataset response type or size failed.',ambiguous=mutation)
                 result = json.loads(body)
@@ -91,9 +95,20 @@ class DatasetTransport(KaggleTransport):
                     raise RemoteError('REMOTE_REJECTED','Dataset RPC rejected.',status=code,ambiguous=mutation)
                 return result
         except urllib.error.HTTPError as exc:
-            diagnostics=safe_http_error_diagnostics(exc, action)
+            try:
+                body=exc.read(MAX_ERROR_BYTES+1);self.last_response_bytes=body
+                self.last_response_complete=len(body)<=MAX_ERROR_BYTES
+                proxy=urllib.error.HTTPError(exc.url,exc.code,exc.msg,exc.headers,io.BytesIO(body))
+                diagnostics=safe_http_error_diagnostics(proxy, action)
+            except Exception:diagnostics={'rpc_action':action}
+            finally:
+                with contextlib.suppress(Exception):exc.close()
             raise RemoteError('HTTP_ERROR','Dataset HTTP request failed.',status=exc.code,
                               ambiguous=mutation,diagnostics=diagnostics) from None
+        except http.client.IncompleteRead as exc:
+            self.last_response_bytes=exc.partial[:MAX_DATASET_RESPONSE_BYTES+1]
+            self.last_response_complete=False
+            raise RemoteError('INCOMPLETE_DATASET_RESPONSE','Original response prefix was retained.',ambiguous=mutation) from None
         except (urllib.error.URLError,TimeoutError,OSError,json.JSONDecodeError):
             raise RemoteError('TRANSPORT_ERROR','Dataset transport did not yield a complete response.',ambiguous=mutation) from None
 

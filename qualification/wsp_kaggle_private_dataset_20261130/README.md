@@ -8,7 +8,7 @@ A durable claim precedes the first blob operation. Blob-token acquisition, anony
 
 ## Whole inputs and resources
 
-The manifest must name one fixed profile: Renewal permits eight files of at most 128 MiB each and 256 MiB total; the independent Laya profile permits eight complete files of at most 1 GiB each and 2 GiB total. The selected profile is in the immutable manifest and semantic identity. No original model, NumPy wheel or source object is split to evade a cap. Inputs are verified before provider use; space for the full readback plus 160 MiB of bounded journal is checked before upload.
+The manifest must name one fixed profile: Renewal permits eight files of at most 128 MiB each and 256 MiB total; the independent Laya profile permits eight complete files of at most 1 GiB each and 2 GiB total. The selected profile is in the immutable manifest and semantic identity. No original model, NumPy wheel or source object is split to evade a cap. Inputs are verified before provider use; space for the full readback plus 192 MiB of bounded journal is checked before upload.
 
 The manifest preserves mounted flat name, original logical name, complete byte count and SHA. A renamed .bin remains the same complete input object. Raw versioned download, explicit HTTP Content-Length and whole SHA must pass. The later kernel must independently verify mounted complete files; Dataset creation is not evidence of model execution or numeric qualification.
 
@@ -18,4 +18,8 @@ The aggregate license is explicit and must fit the actual components. Public sou
 
 The read-only kernel command checks the exact original ref, version and complete source before reporting the raw presence/type/value of enableInternet. This is a provider configuration observation, not proof of DNS or successful outbound traffic.
 
-The ten controls use manufactured files/responses, the pinned official SDK serialization, and the exact original pure guard functions. They make zero provider calls. The original guard reference is a control input only. The protocol remains DRAFT until those controls and independent source review complete. No installation or provider mutation is authorized by this draft itself.
+The twelve controls use manufactured files/responses, the pinned official SDK serialization, and the exact original pure guard functions. They make zero provider calls. The original guard reference is a control input only. The protocol remains DRAFT until those controls and independent source review complete. No installation or provider mutation is authorized by this draft itself.
+
+## Revision 2 audit correction
+
+The original ten controls passed against revision 1; they did not test durable parent directory entries or the full journal bound. Independent review identified both gaps before any install or provider call. Revision 2 fsyncs each new state/claim parent entry before dispatch, retains bounded observed error bodies, and caps tokens, URLs, requests, state, events and observations. Its conservative journal bound is 187,826,218 bytes, below the separate 192 MiB reserve. Repeated observation of a transaction with no Create dispatch adds no event. Two new controls cover these boundaries; the prior original log is retained unchanged.

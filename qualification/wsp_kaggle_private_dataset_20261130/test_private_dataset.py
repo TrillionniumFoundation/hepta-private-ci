@@ -14,6 +14,7 @@ from kaggle_transport import AdapterError,RemoteError
 from private_dataset import DatasetManager,canonical,validate_manifest,PROFILES
 from kernel_metadata import observe_kernel
 import original_guard_reference as G
+import private_dataset as P
 
 class FakeTransport:
     def __init__(self, files):
@@ -174,5 +175,51 @@ class Controls(unittest.TestCase):
         self.assertEqual(out['status'],'ORIGINAL_VERSION_SOURCE_METADATA_VERIFIED')
         self.assertEqual(out['enable_internet'],{'present':False,'value':None,'typed':False})
         self.assertEqual([x[0] for x in t.calls],['kernel_get']);self.assertFalse(t.calls[0][2])
+
+    def test_new_directory_entries_are_synced_before_first_provider_dispatch(self):
+        events=[];real=P.sync_directory
+        def sync(path):events.append(('fsync_directory',Path(path)));return real(path)
+        original=self.t.call
+        def call(*args,**kwargs):
+            events.append(('rpc',args[0]));return original(*args,**kwargs)
+        with mock.patch.object(P,'sync_directory',side_effect=sync),mock.patch.object(self.t,'call',side_effect=call):
+            manager=DatasetManager(self.t,self.root/'new_state',source_sha256='a'*64)
+            with manager.locked():manager.create('durable',self.raw)
+        first=next(i for i,e in enumerate(events) if e[0]=='rpc')
+        self.assertIn(('fsync_directory',self.root),events[:first])
+        self.assertIn(('fsync_directory',self.root/'new_state'),events[:first])
+        before=len(self.t.calls)
+        with mock.patch.object(P,'sync_directory',side_effect=OSError('manufactured directory fsync failure')):
+            with self.assertRaises(OSError):DatasetManager(self.t,self.root/'failed_state',source_sha256='a'*64)
+        self.assertEqual(len(self.t.calls),before)
+    def test_bounded_error_prefix_tokens_and_no_create_observation_are_retained(self):
+        class Reject(FakeTransport):
+            def call(self,action,values,mutation=False):
+                if action=='blob_start':
+                    self.last_response_bytes=b'[1,2,3]';self.last_response_complete=True
+                    raise RemoteError('INVALID_DATASET_RESPONSE','manufactured nonobject response',ambiguous=True)
+                return super().call(action,values,mutation)
+        t=Reject(self.contents);m=DatasetManager(t,self.root/'prefix_state',source_sha256='a'*64)
+        with m.locked():out=m.create('prefix',self.raw)
+        self.assertEqual((m.path/'BLOB_00.error_response.bin').read_bytes(),b'[1,2,3]')
+        observed=next(x['response'] for x in out['events'] if x['stage']=='BLOB_00_UNKNOWN')
+        self.assertIs(observed['complete'],True);self.assertTrue(observed['observed'])
+        before=(len(t.calls),len(m.r['events']))
+        with m.locked():m.observe('prefix')
+        self.assertEqual((len(t.calls),len(m.r['events'])),before)
+        class BigToken(FakeTransport):
+            def call(self,action,values,mutation=False):
+                result=super().call(action,values,mutation)
+                if action=='blob_start':result['token']='x'*4097;self.last_response_bytes=canonical(result)
+                return result
+        t=BigToken(self.contents);m=DatasetManager(t,self.root/'token_state',source_sha256='a'*64)
+        with m.locked():out=m.create('token',self.raw)
+        self.assertFalse(out['create_attempted']);self.assertNotIn('put',[x[0] for x in t.calls])
+        m.r['events']=[{'stage':'VERIFY_%02d_DISPATCHED'%i} for i in range(32)]
+        before=len(t.calls)
+        with self.assertRaises(AdapterError):m._rpc('VERIFY_32','dataset_get',{})
+        self.assertEqual(len(t.calls),before)
+        with self.assertRaises(AdapterError):m._rpc('TOO_BIG','dataset_create',{'body':'x'*65536},True)
+        self.assertEqual(len(t.calls),before)
 
 if __name__=='__main__':unittest.main()
