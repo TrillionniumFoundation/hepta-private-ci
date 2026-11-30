@@ -25,6 +25,11 @@ def scaled_laplace(x,time,a):
 
 
 def count(x,reset,dead,eta,time,a,n):
+    if not isinstance(n,int) or n<1 or reset<=0 or dead<0 or eta<0 or time<0 or a<=0:
+        raise ValueError('invalid firing index, reset, duration, gain, or noise')
+    if x<=0 and n==1:
+        return 1.,0.
+    x=max(x,0.)
     live=time-(n-1)*dead
     distance=x+(n-1)*reset
     if live<=0:

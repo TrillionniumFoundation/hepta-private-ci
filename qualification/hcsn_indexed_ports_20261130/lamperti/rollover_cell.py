@@ -19,6 +19,8 @@ def load_pricer(path):
 
 class RolloverCell:
     def __init__(self,pricer,noise=.22,equity_gain=.025,put_gain=.018,drift=-.25):
+        if noise<=0 or equity_gain<0 or put_gain<0:
+            raise ValueError('requires positive base noise and nonnegative gains')
         self.pricer=pricer
         self.noise,self.equity_gain,self.put_gain,self.drift=noise,equity_gain,put_gain,drift
 
@@ -39,6 +41,11 @@ class RolloverCell:
         return quad(lambda u:-2*self.price(u)[which]/self.variance(u)**1.5,0,x,epsabs=2.e-13,epsrel=2.e-13)[0]
 
     def count(self,x,d,dead,horizon,n):
+        if not isinstance(n,int) or n<1 or d<=0 or dead<0 or horizon<0:
+            raise ValueError('invalid firing index, reset, refractory duration or horizon')
+        if x<=0 and n==1:
+            return np.array([1.,0.,0.])
+        x=max(x,0.)
         active=horizon-(n-1)*dead
         if active<=0:return np.zeros(3)
         z=self.coordinate(x)+(n-1)*self.coordinate(d)
