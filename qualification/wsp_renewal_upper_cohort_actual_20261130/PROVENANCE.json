@@ -1,0 +1,139 @@
+{
+  "schema": "hepta-fixed-upper-cohort-actual-provenance-v1",
+  "science_source_commit": "092b40db15f871ce0a230f85de01aa6fa99797d8",
+  "protocol_sha256": "c38ff75e5fc52ca2ff5f203ce6b93c0cd92954835aa51a0f65e045c6d0daf28b",
+  "original_request": {
+    "bytes": 3259,
+    "sha256": "4ab8671daa5bec59d95383b15cfe7253b141764ff24f71415689602ff13a555d"
+  },
+  "original_owned_launch": {
+    "bytes": 853,
+    "sha256": "8a0a62a90f8ba85b3759ae45037296a41fb7ddd7e1e735040d0865aa5624a676"
+  },
+  "original_owned_final": {
+    "bytes": 1879,
+    "sha256": "e12f2b21bf517f966d65b065cb3c0c8b3a984734b056fd1a2522b395ffc46398"
+  },
+  "original_official_terminal": {
+    "exit_code": 0,
+    "output_complete": true,
+    "capture_error": null,
+    "same_identity_and_boot_verified": true
+  },
+  "scientific_artifacts": {
+    "ATTEMPT_LEDGER.json": {
+      "bytes": 182,
+      "sha256": "c16e0f8b3aed7cba5969dae97dbc9dda6ad871b9ce78309f4d534334197d2217"
+    },
+    "JOB_RECEIPT.json": {
+      "bytes": 29932,
+      "sha256": "6fe8deecb9860a452d3e0e669259ede697ac54d475f2a3894573308a6eb3dd8c"
+    },
+    "RESULTS.zip": {
+      "bytes": 528839,
+      "sha256": "7e6c4f5589d204f827b35994359b78ef6a89bd156ca1ac9818b4f948bd6543ef"
+    },
+    "SUMMARY.json": {
+      "bytes": 1168,
+      "sha256": "aaa3641131c7f268a093484067cec97d79ee4d99c568e8e7d6a6fc46dd603164"
+    }
+  },
+  "complete_cost": {
+    "cpu_seconds": 0.8587429999999999,
+    "wall_seconds": 1.3207719840065693,
+    "max_rss_kib": 67132,
+    "within_120_cpu_150_wall": true,
+    "all_staging_and_packaging_included": true
+  },
+  "outer_self_cpu_cumulative": 0.08094199999999999,
+  "owner_after_final_tail": "NOT_SEPARATELY_MEASURED",
+  "terminal": "SUCCEEDED",
+  "child_reaped": true,
+  "group_terminated": true,
+  "cleanup_certain": true,
+  "cost_complete": true,
+  "preparation_history": [
+    {
+      "status": "FAILED_PREPARATION",
+      "reason": "Conservative directory-count cap reached while locating an already pinned history file; no request or science entry created",
+      "receipt": {
+        "bytes": 3843,
+        "sha256": "7f34a7058ff89933419e132c00da42af3682f2864cfd3625f7765e568ff4ecea"
+      },
+      "self_cpu_cumulative": 0.032382,
+      "wall_after_imports": 0.025686957997095305,
+      "source_files_saved": 13,
+      "source_bytes": 119636,
+      "prior_bytes_hashed": 1835809,
+      "scientific_calls": 0
+    },
+    {
+      "status": "PREPARED_NOT_EXECUTED",
+      "reason": "A separate narrower breadth-first lookup found the identical whole-hash-pinned original file at shallow depth; no search cap increase and no history reconstruction",
+      "receipt": {
+        "bytes": 789,
+        "sha256": "2c9c3c4495729316ae3563ee6f241412a533a4531d41d7a94a4ee1b3df3e9d5d"
+      },
+      "self_cpu_cumulative": 0.024947999999999998,
+      "wall_after_imports": 0.005872152003576048,
+      "directories": 2,
+      "entries": 13,
+      "scientific_calls": 0
+    }
+  ],
+  "transport_history": "Source preparation first acknowledgment UNKNOWN; only identical-key coordination after new authenticated health. Original failure and subsequent shallow-lookup stage retained. Scientific seal was a single separate original request with observed exit0. Unmeasured remote delivery costs remain unknown.",
+  "independent_byte_readback": {
+    "archive_bytes": 528839,
+    "archive_sha256": "7e6c4f5589d204f827b35994359b78ef6a89bd156ca1ac9818b4f948bd6543ef",
+    "immutable_version_bound_chunks": 9,
+    "members": 9,
+    "all_crc_verified": true,
+    "all_sizes_and_full_hashes_verified": true,
+    "three_json_members_byte_identical_to_original_independent_reads": true,
+    "head_slices_verified": 6,
+    "combined_history_fingerprints": 4276,
+    "new_forwards": 0,
+    "new_entropy": 0
+  },
+  "private_members": {
+    "ATTEMPT_LEDGER.json": {
+      "bytes": 182,
+      "sha256": "c16e0f8b3aed7cba5969dae97dbc9dda6ad871b9ce78309f4d534334197d2217"
+    },
+    "COHORT_SEAL.json": {
+      "bytes": 25389,
+      "sha256": "5f6527b7d9f2b3ebd7cccd94c402dc8cc6b9e2079873b87944663589f6e83f7e"
+    },
+    "HEADS.f64": {
+      "bytes": 9408,
+      "sha256": "ec7a3ade5d0b2a790597f1f5375c9b3972b2ca0eadae936ebb09fd30f4bc2807"
+    },
+    "HISTORY_UNION.json": {
+      "bytes": 286494,
+      "sha256": "d78d64f49b8706f17e136566066bf7996b892a574038584fb2bceeb660110c44"
+    },
+    "JOB_RECEIPT.json": {
+      "bytes": 29932,
+      "sha256": "6fe8deecb9860a452d3e0e669259ede697ac54d475f2a3894573308a6eb3dd8c"
+    },
+    "PARENT_11.model.json.gz": {
+      "bytes": 172526,
+      "sha256": "fd4e8104066879320811d8276eb96ff524fcb224f80aab4dd20dacb4a9d628e9"
+    },
+    "PARENT_23.model.json.gz": {
+      "bytes": 172558,
+      "sha256": "2037bf93f45bf19cd27f73201e57bedc41ddea08243728eaa466d8f7e3555693"
+    },
+    "STAGING_RECEIPT.json": {
+      "bytes": 309,
+      "sha256": "925f6e8acd0c61e4fd57e805d580c3c43421cf098a795b9d48e148bddc973684"
+    },
+    "ARTIFACT_MEMBERS.json": {
+      "bytes": 1010,
+      "sha256": "6a146372ac5c088e871fb8f44a6ea7578d1b7051d6aac8150af4a758135ca97a"
+    }
+  },
+  "fresh_worlds": 0,
+  "entropy_draws": 0,
+  "production_promotions": 0
+}
