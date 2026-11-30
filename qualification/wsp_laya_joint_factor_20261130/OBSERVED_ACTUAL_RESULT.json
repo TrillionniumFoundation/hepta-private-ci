@@ -1,0 +1,92 @@
+{
+  "schema": "hepta-laya-joint-factor-observed-result-recovery-v1",
+  "status": "OBSERVED_COMPLETE_SAVED_ANALYSIS",
+  "observed_actual_tool_completion": {
+    "exit_code": 0,
+    "reaped": true,
+    "timed_out": false,
+    "inclusive_cpu_seconds": 6.023749,
+    "wall_seconds": 6.040400966012385
+  },
+  "source_commit": "8e5e9c73c9d8d8d69ef5b8d47ecf96baf0e4a5a0",
+  "protocol_sha256": "89b8a0f8db377f3374ae4993ca266cc2b5716292db74175986e6dbfe91b6cfcb",
+  "result": {
+    "bytes": 972153,
+    "sha256": "1c5662422bf63890071bc627ef7ef7ea084f0b3f2be29058077794cd3670d508"
+  },
+  "original_rows": 84,
+  "pair_comparisons": 1008,
+  "positive_pairs": 1008,
+  "factor_box": {
+    "min_abs_B": "1/65536",
+    "max_abs_B": "65536",
+    "max_A_l2": "4294967296",
+    "zero_subnormal_or_arbitrary_B_gauge_included": false
+  },
+  "groups": [
+    {
+      "renderer": "COMPACT",
+      "ball": "ORIGINAL_LAYER_BALL",
+      "certified_rows": 42,
+      "total_rows": 42,
+      "positive_pairs": 252,
+      "min_gap_float": 0.03510245886917961,
+      "min_gap_exact": [
+        "1246718977669768416925137662625064936208364591018035016194597391059432507430514102437",
+        "35516571141527720270037566093512048965519817080573744390832587931521670878255499968512"
+      ]
+    },
+    {
+      "renderer": "COMPACT",
+      "ball": "GLOBAL_ONLY_COUNTERFACTUAL",
+      "certified_rows": 42,
+      "total_rows": 42,
+      "positive_pairs": 252,
+      "min_gap_float": 0.014088002008749595,
+      "min_gap_exact": [
+        "500357525585740427520163426401574503258244597567099268955900005648479070971990282405",
+        "35516571141527720270037566093512048965519817080573744390832587931521670878255499968512"
+      ]
+    },
+    {
+      "renderer": "RAW",
+      "ball": "ORIGINAL_LAYER_BALL",
+      "certified_rows": 42,
+      "total_rows": 42,
+      "positive_pairs": 252,
+      "min_gap_float": 0.009624911363053566,
+      "min_gap_exact": [
+        "21365240572299408355020544460746307111750067019621851085335457018845715323250262985",
+        "2219785696345482516877347880844503060344988567535859024427036745720104429890968748032"
+      ]
+    },
+    {
+      "renderer": "RAW",
+      "ball": "GLOBAL_ONLY_COUNTERFACTUAL",
+      "certified_rows": 42,
+      "total_rows": 42,
+      "positive_pairs": 252,
+      "min_gap_float": 0.0035671883614901037,
+      "min_gap_exact": [
+        "7918393701005810836991144628720303582124066219585878921151843198810804652120458185",
+        "2219785696345482516877347880844503060344988567535859024427036745720104429890968748032"
+      ]
+    }
+  ],
+  "model_forwards": 0,
+  "head_forwards": 0,
+  "gradient_calls": 0,
+  "solver_calls": 0,
+  "parameter_writes": 0,
+  "qualification": {
+    "conditional_ordinary_f32": true,
+    "conditional_predecessor_f64_norm_enclosure": true,
+    "frozen_earlier_layers_G_and_common_base_output": true,
+    "hardware_trace_proved": false,
+    "prospective_quality": false,
+    "financial_NDU": false,
+    "ACT": false
+  },
+  "provenance": "Reconstructed from the fully returned successful external wait4 receipt and fully returned aggregate result command. This is a new public observation receipt, not a claimed byte copy of the unavailable local PUBLIC_SUMMARY.json.",
+  "interruption": "Primary environment became unavailable after the complete actual result and aggregate returned. Independent ledger readback has not returned a result and is UNKNOWN. The full private row result has not yet been newly archived durably; predecessor input archives and source are already durable. Do not relaunch the actual computation."
+}
