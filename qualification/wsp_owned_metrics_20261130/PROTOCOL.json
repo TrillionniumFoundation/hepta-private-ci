@@ -1,0 +1,22 @@
+{
+  "schema": "hepta-owned-metric-retention-controls-v1",
+  "status": "SOURCE_AND_MANUFACTURED_CONTROLS_ONLY",
+  "actual_source_checkpoint_and_provider_authority": false,
+  "source_files": {"test_owned_metrics.py":"f7364fce9023de9923952553d745f5213700123d70b51c4f9994332e34701f54","owned_metrics.py":"40828c84b38eeca98977301dd970c805d7594c85232a90487ff75c8ad7e1e1ab"},
+  "external_control_sources": {"head_evaluation.py":{"commit":"051043c6be1bf5b3f52c779f5ce58875eabd2d7a","path":"qualification/wsp_head_evaluation_20261130/head_evaluation.py","bytes":17456,"sha256":"e32b990a4989711340f811fa182211ca41a6d481fe2364a0983067fb2ce3ef5c"},"test_head_evaluation.py":{"commit":"051043c6be1bf5b3f52c779f5ce58875eabd2d7a","path":"qualification/wsp_head_evaluation_20261130/test_head_evaluation.py","bytes":8689,"sha256":"31b6b95860239e286e1f85485b938c752063a0a6a6990d35e11ce3ba3006129b"},"CLASS_EXCERPT.control.py":{"commit":"2276725fe26a443ccc592c04f1f5c448228f0173","path":"qualification/wsp_pocket4_current_scalenet_20261130/ARCHITECTURE_EXCERPT.py","bytes":5293,"sha256":"ea507144a8a10db71fe2692d9845c966a297f8ff6cff0801dc450a226f0faec6"}},
+  "control_count": 3,
+  "libraries": {"torch":"2.6.0+cpu","numpy":"2.3.5","threads":1},
+  "interfaces": ["retain_outputs(namespace, work, emit, budget)","evaluate_full(net, namespace, sets, work, emit, budget)"],
+  "raw_prefix": "Three F32 embedding arrays after collect and each original F64[n,4] rank array; nonfinite raw retained before rejection.",
+  "original_return_identity": "Return exact original collect/rank/metrics/directions objects; wrappers use functools.wraps and inspect.unwrap.",
+  "cost": "Attempted/returned/completed/opaque rank calls and requested/completed matrix entries; full evaluation separately counts original encoder and head calls/rows.",
+  "nested_control": "Invoke final head_evaluation.evaluate with original public class and manufactured cache/rank. Third rank fails; retain three embeddings and two rank arrays; restore all30 model tensors and namespace.",
+  "full_evaluation_control": "Manufactured encoder returns; original public ScaleNet.forward and supplied collect/six. Unequal NumPy index views preserve original32 blocks and suspended caller hook accounting.",
+  "failure_control": "Lost sink acknowledgment, post-ack budget failure, nonfinite raw retention, and duplicate managed wrapper rejection before source calls.",
+  "outer_obligations": "Authenticate source/data/profile and sink, whole30-state transaction, synchronous raw-file durability, total resource cost, global both-parent all-DEV-before-HELD gate.",
+  "sink_ack_is_durability_proof": false,
+  "context_completed_is_evaluator_qualification": false,
+  "original_test_suite_reexecuted": false,
+  "private_checkpoints_or_datasets": 0,
+  "production_adoption": false
+}
