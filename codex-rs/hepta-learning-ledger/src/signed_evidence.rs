@@ -137,6 +137,46 @@ impl VerifiedLearningEvidenceV1 {
     pub fn objective_digest(&self) -> Digest32 {
         self.objective_digest
     }
+
+    /// Recheck an already verified payload against the caller's current,
+    /// host-owned trust snapshot and clock. This performs no signing, renewal,
+    /// persistence or authority upgrade, and never accepts raw evidence in place
+    /// of this opaque value. The original signature validity window still applies.
+    pub fn revalidate_current(
+        &self,
+        verifier: &LearningEvidenceVerifierV1,
+        now: u64,
+    ) -> Result<(), SignedEvidenceError> {
+        let signer = verifier
+            .signers
+            .get(&self.principal.principal_id)
+            .ok_or(SignedEvidenceError::UnknownSigner)?;
+        if self.trust_digest != verifier.trust_digest
+            || self.objective_digest != verifier.objective_digest
+            || self.principal.scope_digest != verifier.scope_digest
+            || self.principal.authority_epoch != verifier.authority_epoch
+            || signer.principal != self.principal
+            || signer.controller_id != self.controller_id
+            || Digest32::of_bytes(&signer.verifying_key) != self.principal.signing_key_digest
+        {
+            return Err(SignedEvidenceError::ContextMismatch);
+        }
+        signer.principal.validate(now)?;
+        if !signer.roles.contains(&self.role) {
+            return Err(SignedEvidenceError::RoleMismatch);
+        }
+        if signer.revoked_at.is_some_and(|at| now >= at) {
+            return Err(SignedEvidenceError::Revoked);
+        }
+        if now < self.issued_at
+            || now > self.expires_at
+            || self.issued_at < signer.principal.authenticated_at
+            || self.expires_at > signer.principal.expires_at
+        {
+            return Err(SignedEvidenceError::ValidityWindow);
+        }
+        Ok(())
+    }
 }
 
 #[derive(Clone, Debug)]
