@@ -1,0 +1,49 @@
+{
+  "project": "hcsn-38f92-long-gpu",
+  "host": "rog",
+  "first_original_audit_pty": "dpty-efcd777bd055a70e438a330b35c212ca9b7c0f4d90e4d95dd7dd18d7e4c108dd",
+  "completed_180s_identity_diagnostic_pty": "dpty-a5b0fea4a2be81b42fb61f195e6dfe8f6ae06bce2a7ba665df1aa5ba4ee9b24f",
+  "long_original_job_id": "1a22a7d70cc-ffbe-62aa",
+  "original_owner_pid": 3598659,
+  "original_owner_start_ticks": 4893859,
+  "control_offset_2026_11_30_0458_utc": 5760,
+  "published_60s_panel": "66afb19d6b5082c41a32125c2dd544074a8cef57",
+  "lease_observation": "At 04:53:13, 04:54:35 and 04:54:39 UTC the numerical helper yielded. Same existing owner recovered within 3 seconds; seed1559/lif subsequently reached 2630 steps and 240.01625920103834 synchronized seconds at 04:57:44. No affirmative evidence for which of the guard's three predicates caused the earlier pauses. During the separate 1200-sample identity diagnostic at 0.15s polling, all 1200 observations matched original owner by global FLOCK and owner-specific FD FLOCK, with both the short workspace and release absent.",
+  "active_controller_pty": "dpty-ac490e13dfafb1bec8902c88cd456f8f1fcf2b82595af1d7949334ed39b202a3",
+  "original_controller_pty": "dpty-1e3fc1671d7f42101809ec36f93565e1f2d68f5f1f752afef336489f41c2d653",
+  "scope": "Existing original study, same source, owner, payload, output and scientific stopping criterion.",
+  "kernel_event_watch": {
+    "program_sha256": "c97d8768a191f42348f80c4746b507263d3e3fa35861553c1cced399b232fa39",
+    "start_utc": "2026-11-30T05:11:39Z",
+    "yield_utc": "2026-11-30T05:15:58Z",
+    "inotify_priority_directory_or_release_events": 0,
+    "inotify_overflows": 0,
+    "fdinfo_write_flock_at_start_and_yield": true,
+    "scientific_owner_start_ticks_at_start_and_yield": 4893859,
+    "short_or_release_at_start_and_yield": false
+  },
+  "stable_controller": {
+    "source_sha256": "295cce6a068f9d04ef2ccf3370517b58c54cd4994dc94f8475b515c5ed6853a1",
+    "original_bridge_sha256": "f5e4c656964724beb69a81f28ad6b5664e513a1afbc7d702985b1d77ff54fee0",
+    "old_monitor_pid": 37966,
+    "old_monitor_start_ticks": 5337266,
+    "old_monitor_command_sha256": "30d751374e772944ae3c77f7ca1700bca87c72bb62ff34abf4e7ceeb7617d4fa",
+    "entered_wait_utc": "2026-11-30T05:21:25Z",
+    "handoff_utc": "2026-11-30T05:24:33Z",
+    "new_worker_pid": 220864,
+    "old_monitor_after_handoff": "T (stopped)",
+    "new_worker_device": "AMD Radeon 8060S Graphics",
+    "hip": "7.15.26333",
+    "first_observed_exclusive_fd_verification_after_global_miss_utc": "2026-11-30T05:26:03Z",
+    "isolated_native_negative_control": "The exact synthetic owner was accepted while holding the registered flock and rejected after unlocking the same still-open inode. A separate self-created idle process was paused and resumed. Exit zero.",
+    "priority": "Physical presence of the registered short workspace or genuine original release still yields via the original bridge. Using the dedicated owner FD only resolves an absent global /proc/locks lookup against exact process start, launcher command, file device/inode and the kernel-reported exclusive whole-file write lock."
+  },
+  "confirmed_post_handoff_progress": {
+    "seed": 1543,
+    "arm": "full",
+    "step": 450,
+    "active_s": 240.30174755595363,
+    "updated_utc": "2026-11-30T05:26:01Z",
+    "progress_file_sha256": "096dca5c8b28216d04125afa2f2a34436e0ad7e94f1bff480801efc06065e86b"
+  }
+}
