@@ -1,0 +1,27 @@
+# Fixed three-arm financial risk-channel comparison on spoken Arabic digits
+
+Freeze before scoring any of the three-arm models. The UCI official 2,200-item test set is historical in this research line and has already been scored in [the seven-arm study](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46325447697). This experiment isolates a specified change in a small fixed encoder. Test records and choices are otherwise exactly those of the earlier fixed study. No test-set tuning or model selection.
+
+## Intervention
+
+Use the finite-volume HCSN with the same finite grid, explicit delay, endogenous He–Xiong wall and money-valued equity channel. Two layers, six units each, four grid atoms, dt=.25 and original financial defaults. Three arms differ only in the frozen second price table.
+
+- **credit_loss** uses original default-free bond price less the risky bond price at the same liquidity discount, as in the initial FV arm.
+- **american_put** uses a perpetual American put on the actual latent asset V=b(P)exp(x). For each selected principal P its strike is fixed as K(P)=b(P)(1+1/γ), where −γ is the negative root of the perpetual characteristic equation at the same r, payout and volatility. Its exercise wall equals the contemporaneous stationary HX wall by construction. The price is K−V below the wall, and (b/γ)(V/b)^(-γ) above it. The lookup is a family of newly indexed contracts at each frame. Fixed-margin endpoint interpolation is exact for these analytic values because b is affine in P. The scales are kept in their original monetary units.
+- **off** sets the entire second price table to zero. This jointly removes its inward-force input and its final head feature, while retaining equity feedback, first passage, reset, boundary estimation, and the actual boundary wire.
+
+All models copy the same named trainable weights from the initialized credit model while preserving their deterministic channel buffers. The older FV model at identical seed provides a frozen input-output and parameter initialization compatibility check. Trace per-layer table magnitudes and the realized final second-channel values, with no rescaling or separate temperature. This three-arm experiment cannot separate the readout effect from dynamical feedback or price-law shape from price scale.
+
+## Sample and optimization
+
+Use the same official original UCI ZIP and file SHA-256s as the seven-arm study. Preserve its preprocessing, 8 interpolated positions × 13 standardized MFCCs, original digit labels and official 6,600/2,200 split. Use seeds 71, 137, 263 and exactly the 48×24 training indices sampled with replacement by NumPy PCG64(seed+10000). Fixed final optimization step, FP32 parameters, deterministic single-threaded CPU, Adam learning rate .01 with the earlier defaults, no dropout, clipping, early stopping, development tuning or post-test selection. Use original study.py training code and a final cross-entropy head. Every endpoint receives 1,152 label exposures. Seal weights before evaluating any new model on the official test split.
+
+The training budget, width and number of atoms deliberately match the earlier small network. Recompute the credit arm and compare its emitted original test logits and trainable start to existing FV records by hash or numerical check. Retain any discrepancy as observed. Use the unchanged prior per-seed MFCC+ridge, attention and GRU endpoints on identical samples as descriptive context; charge no new fitting to them and make no matched-time claim against these cached comparators.
+
+## Metrics and costs
+
+Primary comparison is paired official-test top-1. Report each seed's three sets of accuracy, number correct and NLL, per-digit correct counts, and paired differences with counts in each direction. Treat a literal-put improvement as consistent on this panel only if it strictly improves top-1 over both original credit and off in all three seeds, with no higher NLL against either baseline in any seed. Failure to meet that rule still yields paired outcomes. The conditional scientific scope is these three initializations and this known evaluation set; utterance-resampled or speaker-level confidence intervals are not prescribed.
+
+As descriptive representation measures, capture the 24 final features before the classification head, directly from its actual input on the same held forward. Normalize features independently per endpoint using means and population standard deviations on the 1,152 training exposures, with floor 1e−6; keep zero channels. Report covariance participation ratio (sum of eigenvalues squared divided by sum of squared eigenvalues) and the fraction of centered squared variation explained by the ten digit means. Record unnormalized final-channel mean, root mean square and peak magnitude. Compare paired classification gaps to the prior flattened MFCC ridge on the same ID order. The descriptive geometry cannot identify a unique cause of performance differences.
+
+Record same-weight/same-index evidence, exact labels and all logits, features, optimizer traces, weight files, phase and full process times, dependency identities, UCI archive/member hashes and per-arm construction/fit/feature-capture/held clocks. Preserve unsuccessful arms or compatibility checks; never retune the stated budget in response to these held outcomes. Use the authors' official speaker-disjoint split while recognizing that row-level subject identities are unavailable.
