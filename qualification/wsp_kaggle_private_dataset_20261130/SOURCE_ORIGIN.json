@@ -1,0 +1,42 @@
+{
+  "schema": "hepta-private-dataset-source-origin.v1",
+  "original_account": {
+    "bytes": 6455,
+    "sha256": "0b1b3c0650b81f33cc0ddcb0ea7f232e0e2004ee87ce49672b94b0ee138f8c70",
+    "inspection": "Actual installed complete source, independently read; exact two guard functions retained only for controls."
+  },
+  "official_sdk": {
+    "repository": "Kaggle/kaggle-sdk-python",
+    "commit": "46efde203816039e34205bb6cd62ad57d946c25a",
+    "files": {
+      "kagglesdk.blobs.types.blob_api_service": {
+        "bytes": 5048,
+        "sha256": "ea20336575b7a344c065a905aaa97d1ff3898b17442c1a52dabd85c3775fe337"
+      },
+      "kagglesdk.datasets.types.dataset_api_service": {
+        "bytes": 89971,
+        "sha256": "0ecb08b2f5b9257c4e5e09213b23990cb810079200840d553719ade3ea0eb675"
+      },
+      "kagglesdk.kernels.types.kernels_api_service": {
+        "bytes": 90836,
+        "sha256": "a7dd65206e7fc27950385e7b163cda48a40766eb8ff7f89d7a334b9bfb151b5c"
+      }
+    }
+  },
+  "official_cli": {
+    "repository": "Kaggle/kaggle-cli",
+    "commit": "5da4593737d65353ff35ce402ff2e918c2c780f3",
+    "path": "src/kaggle/api/kaggle_api_extended.py",
+    "bytes": 487982,
+    "sha256": "87fac121033a45f689803b62ae5bdfe879b094ae540a55902a46bb6cd5359b4d",
+    "not_reused": "Its retrying create and blob upload wrappers are not this once-only implementation."
+  },
+  "original_transport": {
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "commit": "df6427e78b3205b0509adc7c4ed7c6d68e7ff46a",
+    "path": "tools/cloud-compute/kaggle/kaggle_transport.py",
+    "bytes": 23691,
+    "sha256": "99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c"
+  },
+  "private_original_inputs_in_repo": false
+}

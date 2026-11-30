@@ -1,0 +1,144 @@
+{
+  "schema": "hepta-private-dataset-release.v1",
+  "status": "DRAFT_NOT_INSTALLED",
+  "source_sha256": {
+    "account_mode.py": {
+      "bytes": 4887,
+      "sha256": "57b79d78e4db22e91615559a27cb1d73f611c17050c65dfd29abbb71481367c2"
+    },
+    "private_dataset.py": {
+      "bytes": 17038,
+      "sha256": "27eb94368f0b03fe27b45f6a124837a64377fbcb22d67aad941a3b6b494ad0ce"
+    },
+    "dataset_transport.py": {
+      "bytes": 8228,
+      "sha256": "ffde74761461d78f240d80a935068ec8b4e4007877943ad1cce54fd1d4cfedd2"
+    },
+    "kernel_metadata.py": {
+      "bytes": 3522,
+      "sha256": "300262bc97df577dc57fa3a7c9fa3490678f03eb5129e90c9565003f91ab59b0"
+    },
+    "kaggle_transport.py": {
+      "bytes": 23691,
+      "sha256": "99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c"
+    }
+  },
+  "original_account_sha256": "0b1b3c0650b81f33cc0ddcb0ea7f232e0e2004ee87ce49672b94b0ee138f8c70",
+  "original_transport": {
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "commit": "df6427e78b3205b0509adc7c4ed7c6d68e7ff46a",
+    "path": "tools/cloud-compute/kaggle/kaggle_transport.py",
+    "bytes": 23691,
+    "sha256": "99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c"
+  },
+  "official_sdk": {
+    "repository": "Kaggle/kaggle-sdk-python",
+    "commit": "46efde203816039e34205bb6cd62ad57d946c25a",
+    "files": {
+      "kagglesdk.blobs.types.blob_api_service": {
+        "bytes": 5048,
+        "sha256": "ea20336575b7a344c065a905aaa97d1ff3898b17442c1a52dabd85c3775fe337"
+      },
+      "kagglesdk.datasets.types.dataset_api_service": {
+        "bytes": 89971,
+        "sha256": "0ecb08b2f5b9257c4e5e09213b23990cb810079200840d553719ade3ea0eb675"
+      },
+      "kagglesdk.kernels.types.kernels_api_service": {
+        "bytes": 90836,
+        "sha256": "a7dd65206e7fc27950385e7b163cda48a40766eb8ff7f89d7a334b9bfb151b5c"
+      }
+    }
+  },
+  "authority": "Existing host-local account selection, isolated OAuth refresh lock and expected username are loaded from the complete SHA-pinned installed account launcher; no authentication material is copied or accepted from the caller.",
+  "routes": {
+    "new_formal_mode": "Separate versioned private Dataset account mode",
+    "original_batch": "unchanged",
+    "original_router": "unchanged",
+    "original_unknown_jobs": "untouched"
+  },
+  "profiles": {
+    "renewal-whole-input-128m-256m-v1": {
+      "max_file_bytes": 134217728,
+      "max_total_bytes": 268435456,
+      "max_files": 8
+    },
+    "laya-whole-input-1g-2g-v1": {
+      "max_file_bytes": 1073741824,
+      "max_total_bytes": 2147483648,
+      "max_files": 8
+    }
+  },
+  "journal": {
+    "manifest_max_bytes": 1048576,
+    "response_max_bytes": 4194304,
+    "max_verify_rpc_dispatches": 32,
+    "whole_readback_additional_reserve_bytes": 167772160,
+    "capability_and_token_storage": "Private journal only; no public stdout/Git",
+    "immutable_claim_before_upload": true,
+    "create_max_attempts": 1,
+    "same_key_write_replay": false,
+    "unknown": "No replacement slug, upload token, Create or version write. Only original identity readback."
+  },
+  "transfer": {
+    "whole_files_only": true,
+    "anonymous_signed_put": true,
+    "put_accepted_http_status": [
+      200,
+      201
+    ],
+    "put_automatic_retries": 0,
+    "put_redirects": 0,
+    "no_api_authorization_on_storage": true,
+    "raw_download_redirect_bound": 6,
+    "download_automatic_retries": 0,
+    "download_exact_version": 1,
+    "download_http_content_length_required": true,
+    "download_full_sha_required": true
+  },
+  "provider_admission": {
+    "explicit_private": true,
+    "owner_derived_from_account": true,
+    "only_exact_http_404_is_absent": true,
+    "create_ack_is_not_version_qualification": true,
+    "required_get": [
+      "id",
+      "ref",
+      "ownerRef",
+      "isPrivate",
+      "currentVersionNumber"
+    ],
+    "version": 1,
+    "file_list": "One complete fixed-version page, exact unique original filename set.",
+    "mount": "Later kernel source must bind owner/slug/1 and verify every complete mounted input SHA; source staging is not scientific qualification."
+  },
+  "licensing": "Manifest explicitly declares an applicable aggregate provider license identifier and retains each component license. No CC0 default and no assertion of provider acceptance before the actual ACK.",
+  "metadata_only_command": {
+    "action": "GetKernel",
+    "source_and_version_pinned": true,
+    "enableInternet_missing": "UNKNOWN",
+    "does_not_prove_dns": true
+  },
+  "controls": {
+    "status": "NOT_RUN",
+    "count": 10,
+    "source_sha256": {
+      "test_private_dataset.py": {
+        "bytes": 12754,
+        "sha256": "db6e0f608ca14c9e970fdc00073e68c010b4412bfef3cbe2cef9ef8177e96086"
+      },
+      "original_guard_reference.py": {
+        "bytes": 3301,
+        "sha256": "c107d54dc216fbcc4c32742315132c52e640d744042a1b6676729fafb9149cfd"
+      }
+    },
+    "scope": "Manufactured whole files and responses, original SDK request serialization and original OAuth/override guard functions. No provider call, account credential, model or original data."
+  },
+  "actual_provider_mutations": 0,
+  "actual_installed": false,
+  "limitations": [
+    "Draft does not qualify execution or installation.",
+    "Provider observation may reject missing/raw metadata fields instead of assuming defaults.",
+    "This cooperative account process does not claim adversarial same-UID containment.",
+    "No Dataset delete or new-version API is provided."
+  ]
+}

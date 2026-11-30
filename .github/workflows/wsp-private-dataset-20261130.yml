@@ -1,0 +1,35 @@
+name: WSP private Dataset source controls
+on:
+  push:
+    branches: [research/wsp-kaggle-private-dataset-20261130-4cbd]
+    paths:
+      - 'qualification/wsp_kaggle_private_dataset_20261130/**'
+      - '.github/workflows/wsp-private-dataset-20261130.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  private-dataset-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the exact official public SDK
+        run: python -m pip install 'git+https://github.com/Kaggle/kaggle-sdk-python.git@46efde203816039e34205bb6cd62ad57d946c25a'
+      - name: Verify and run ten manufactured controls
+        working-directory: qualification/wsp_kaggle_private_dataset_20261130
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib
+          p=json.loads(pathlib.Path('PROTOCOL.json').read_bytes())
+          for name,pin in p['source_sha256'].items():
+              raw=pathlib.Path(name).read_bytes()
+              assert len(raw)==pin['bytes'] and hashlib.sha256(raw).hexdigest()==pin['sha256'], name
+          for name,pin in p['controls']['source_sha256'].items():
+              raw=pathlib.Path(name).read_bytes()
+              assert len(raw)==pin['bytes'] and hashlib.sha256(raw).hexdigest()==pin['sha256'], name
+          PY
+          python -B -m unittest -v test_private_dataset.py
