@@ -1,0 +1,112 @@
+{
+  "elapsed_seconds_including_smoke": 27.466959533281624,
+  "run": {
+    "gates": {
+      "71": {
+        "credit_loss": {
+          "pca_credit_loss_physical_all": true,
+          "random_credit_loss_physical_all": true,
+          "teacher": true
+        },
+        "american_put": {
+          "pca_american_put_physical_all": true,
+          "random_american_put_physical_all": true,
+          "teacher": true
+        }
+      },
+      "137": {
+        "credit_loss": {
+          "pca_credit_loss_physical_all": true,
+          "random_credit_loss_physical_all": true,
+          "teacher": false
+        },
+        "american_put": {
+          "pca_american_put_physical_all": true,
+          "random_american_put_physical_all": true,
+          "teacher": false
+        }
+      },
+      "263": {
+        "credit_loss": {
+          "pca_credit_loss_physical_all": true,
+          "random_credit_loss_physical_all": true,
+          "teacher": true
+        },
+        "american_put": {
+          "pca_american_put_physical_all": true,
+          "random_american_put_physical_all": true,
+          "teacher": true
+        }
+      }
+    },
+    "environment": {
+      "device": "cuda:0",
+      "requested": "hip",
+      "hip_runtime": "7.15.26333",
+      "torch": "2.13.0+rocm10.0.0",
+      "python": "3.14.4",
+      "system": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "device_name": "AMD Radeon 8060S Graphics",
+      "transport": "torch.linalg.matrix_exp of native float64 FV generator",
+      "ridge_and_svd_device": "cpu float64",
+      "native_neuron_precision": "float32",
+      "inference_readout_precision": "float64",
+      "cpu_fallback": false,
+      "physical_batch_size": 128,
+      "torch_train_grad_enabled": false
+    },
+    "dataset": {
+      "source": "https://archive.ics.uci.edu/static/public/195/spoken%2Barabic%2Bdigit.zip",
+      "archive_sha256": "3c8c83404289c49631605421830872be337d92d887e61798385aacbe9423010d",
+      "files": {
+        "Train_Arabic_Digit.txt": {
+          "sha256": "cecd3ee9951658e5391f0342e9b6467ba7c0e7ecff5c9012b9c1ed9f81b97bc6",
+          "rows": 6600,
+          "min_frames": 4,
+          "max_frames": 93
+        },
+        "Test_Arabic_Digit.txt": {
+          "sha256": "de40eac66ce18fca8924bad592002ee7ef646fc84d48b065ce21ac9f88946922",
+          "rows": 2200,
+          "min_frames": 7,
+          "max_frames": 83
+        }
+      },
+      "corpus_seconds": 7.762488393113017,
+      "normalization_mean": [
+        1.6988107095947511,
+        -3.127260018971466,
+        -0.2763884729014892,
+        -1.0947560662421367,
+        -0.5940317417043145,
+        -0.5628392083132747,
+        -0.23927946946782389,
+        -0.4195395305297754,
+        -0.09481223857038155,
+        -0.3596510846912042,
+        -0.24278164122144053,
+        -0.14117027376179708,
+        -0.11850916394722827
+      ],
+      "normalization_scale": [
+        2.646053950092969,
+        2.0781185326023457,
+        1.6710107660004776,
+        1.2526325929872764,
+        1.046569813664822,
+        0.848766303945158,
+        0.7019608834972234,
+        0.8248398111301343,
+        0.6205616840410381,
+        0.6173948252447351,
+        0.6075134574730345,
+        0.573587648317798,
+        0.5245004172100124
+      ],
+      "actor_ids": "split documented disjoint; row-level speaker IDs unavailable"
+    },
+    "duration_including_shared_corpus_seconds": 22.43420715816319,
+    "elapsed_since_python_entry_seconds": 23.516141443047673
+  },
+  "audit_sha256": "7a6f3e7e4084af49c225de9789f853ed2d5856fd0ee06fcfe8d6109e35c0466d"
+}

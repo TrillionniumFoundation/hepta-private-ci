@@ -1,0 +1,476 @@
+{
+  "71": {
+    "seed": 71,
+    "scores": {
+      "teacher": {
+        "correct": 2014,
+        "accuracy": 0.9154545454545454,
+        "nll": 1.725026258656061
+      },
+      "supervised_linear": {
+        "correct": 1988,
+        "accuracy": 0.9036363636363637,
+        "nll": 1.7552688214648258
+      },
+      "pca_linear": {
+        "correct": 1942,
+        "accuracy": 0.8827272727272727,
+        "nll": 1.786945825462058
+      },
+      "random_linear": {
+        "correct": 1851,
+        "accuracy": 0.8413636363636363,
+        "nll": 1.863116799876897
+      },
+      "supervised_credit_loss_physical_all": {
+        "correct": 2019,
+        "accuracy": 0.9177272727272727,
+        "nll": 1.6662900689126967
+      },
+      "supervised_credit_loss_boundary_last": {
+        "correct": 642,
+        "accuracy": 0.2918181818181818,
+        "nll": 2.2194994941874167
+      },
+      "supervised_american_put_physical_all": {
+        "correct": 2024,
+        "accuracy": 0.92,
+        "nll": 1.6678686962048566
+      },
+      "supervised_american_put_boundary_last": {
+        "correct": 642,
+        "accuracy": 0.2918181818181818,
+        "nll": 2.2190837523888067
+      },
+      "pca_credit_loss_physical_all": {
+        "correct": 1992,
+        "accuracy": 0.9054545454545454,
+        "nll": 1.7021771698843002
+      },
+      "pca_credit_loss_boundary_last": {
+        "correct": 616,
+        "accuracy": 0.28,
+        "nll": 2.23782494967181
+      },
+      "pca_american_put_physical_all": {
+        "correct": 1992,
+        "accuracy": 0.9054545454545454,
+        "nll": 1.7017771627379634
+      },
+      "pca_american_put_boundary_last": {
+        "correct": 619,
+        "accuracy": 0.28136363636363637,
+        "nll": 2.2374993138110733
+      },
+      "random_credit_loss_physical_all": {
+        "correct": 1887,
+        "accuracy": 0.8577272727272728,
+        "nll": 1.7765042790317078
+      },
+      "random_credit_loss_boundary_last": {
+        "correct": 576,
+        "accuracy": 0.26181818181818184,
+        "nll": 2.2435456510146814
+      },
+      "random_american_put_physical_all": {
+        "correct": 1908,
+        "accuracy": 0.8672727272727273,
+        "nll": 1.7750508835556675
+      },
+      "random_american_put_boundary_last": {
+        "correct": 579,
+        "accuracy": 0.2631818181818182,
+        "nll": 2.2434283051557458
+      }
+    },
+    "supervised_comparisons": {
+      "credit_loss": {
+        "pca_credit_loss_physical_all": {
+          "correct_difference": 27,
+          "nll_difference": -0.035887100971603525,
+          "passes": true
+        },
+        "random_credit_loss_physical_all": {
+          "correct_difference": 132,
+          "nll_difference": -0.11021421011901111,
+          "passes": true
+        },
+        "teacher": {
+          "correct_difference": 5,
+          "nll_difference": -0.05873618974336425,
+          "passes": true
+        },
+        "supervised_linear": {
+          "correct_difference": 31,
+          "nll_difference": -0.08897875255212906,
+          "passes": true
+        },
+        "supervised_credit_loss_boundary_last": {
+          "correct_difference": 1377,
+          "nll_difference": -0.55320942527472,
+          "passes": true
+        }
+      },
+      "american_put": {
+        "pca_american_put_physical_all": {
+          "correct_difference": 32,
+          "nll_difference": -0.03390846653310686,
+          "passes": true
+        },
+        "random_american_put_physical_all": {
+          "correct_difference": 116,
+          "nll_difference": -0.10718218735081098,
+          "passes": true
+        },
+        "teacher": {
+          "correct_difference": 10,
+          "nll_difference": -0.0571575624512044,
+          "passes": true
+        },
+        "supervised_linear": {
+          "correct_difference": 36,
+          "nll_difference": -0.08740012525996921,
+          "passes": true
+        },
+        "supervised_american_put_boundary_last": {
+          "correct_difference": 1382,
+          "nll_difference": -0.5512150561839502,
+          "passes": true
+        }
+      }
+    },
+    "device": {
+      "device": "cuda:0",
+      "requested": "hip",
+      "hip_runtime": "7.15.26333",
+      "torch": "2.13.0+rocm10.0.0",
+      "python": "3.14.4",
+      "system": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "device_name": "AMD Radeon 8060S Graphics",
+      "transport": "torch.linalg.matrix_exp of native float64 FV generator",
+      "ridge_and_svd_device": "cpu float64",
+      "native_neuron_precision": "float32",
+      "inference_readout_precision": "float64",
+      "cpu_fallback": false,
+      "physical_batch_size": 128,
+      "torch_train_grad_enabled": false
+    },
+    "runtime_seconds": 5.373037515673786
+  },
+  "137": {
+    "seed": 137,
+    "scores": {
+      "teacher": {
+        "correct": 2045,
+        "accuracy": 0.9295454545454546,
+        "nll": 1.7172387359198245
+      },
+      "supervised_linear": {
+        "correct": 2018,
+        "accuracy": 0.9172727272727272,
+        "nll": 1.7562121615905666
+      },
+      "pca_linear": {
+        "correct": 1966,
+        "accuracy": 0.8936363636363637,
+        "nll": 1.79062156904363
+      },
+      "random_linear": {
+        "correct": 1937,
+        "accuracy": 0.8804545454545455,
+        "nll": 1.812552105885362
+      },
+      "supervised_credit_loss_physical_all": {
+        "correct": 2030,
+        "accuracy": 0.9227272727272727,
+        "nll": 1.6675303768073921
+      },
+      "supervised_credit_loss_boundary_last": {
+        "correct": 714,
+        "accuracy": 0.3245454545454545,
+        "nll": 2.2177588107384407
+      },
+      "supervised_american_put_physical_all": {
+        "correct": 2033,
+        "accuracy": 0.9240909090909091,
+        "nll": 1.669112658874716
+      },
+      "supervised_american_put_boundary_last": {
+        "correct": 717,
+        "accuracy": 0.3259090909090909,
+        "nll": 2.2174048394526844
+      },
+      "pca_credit_loss_physical_all": {
+        "correct": 2007,
+        "accuracy": 0.9122727272727272,
+        "nll": 1.7047738868945568
+      },
+      "pca_credit_loss_boundary_last": {
+        "correct": 624,
+        "accuracy": 0.28363636363636363,
+        "nll": 2.2392316501403116
+      },
+      "pca_american_put_physical_all": {
+        "correct": 2009,
+        "accuracy": 0.9131818181818182,
+        "nll": 1.706543182030057
+      },
+      "pca_american_put_boundary_last": {
+        "correct": 633,
+        "accuracy": 0.2877272727272727,
+        "nll": 2.238930493824686
+      },
+      "random_credit_loss_physical_all": {
+        "correct": 1983,
+        "accuracy": 0.9013636363636364,
+        "nll": 1.723162124362038
+      },
+      "random_credit_loss_boundary_last": {
+        "correct": 617,
+        "accuracy": 0.28045454545454546,
+        "nll": 2.240172532425901
+      },
+      "random_american_put_physical_all": {
+        "correct": 1979,
+        "accuracy": 0.8995454545454545,
+        "nll": 1.724626854327114
+      },
+      "random_american_put_boundary_last": {
+        "correct": 615,
+        "accuracy": 0.27954545454545454,
+        "nll": 2.2400439391024154
+      }
+    },
+    "supervised_comparisons": {
+      "credit_loss": {
+        "pca_credit_loss_physical_all": {
+          "correct_difference": 23,
+          "nll_difference": -0.037243510087164644,
+          "passes": true
+        },
+        "random_credit_loss_physical_all": {
+          "correct_difference": 47,
+          "nll_difference": -0.05563174755464595,
+          "passes": true
+        },
+        "teacher": {
+          "correct_difference": -15,
+          "nll_difference": -0.04970835911243232,
+          "passes": false
+        },
+        "supervised_linear": {
+          "correct_difference": 12,
+          "nll_difference": -0.08868178478317446,
+          "passes": true
+        },
+        "supervised_credit_loss_boundary_last": {
+          "correct_difference": 1316,
+          "nll_difference": -0.5502284339310486,
+          "passes": true
+        }
+      },
+      "american_put": {
+        "pca_american_put_physical_all": {
+          "correct_difference": 24,
+          "nll_difference": -0.0374305231553409,
+          "passes": true
+        },
+        "random_american_put_physical_all": {
+          "correct_difference": 54,
+          "nll_difference": -0.055514195452397885,
+          "passes": true
+        },
+        "teacher": {
+          "correct_difference": -12,
+          "nll_difference": -0.048126077045108406,
+          "passes": false
+        },
+        "supervised_linear": {
+          "correct_difference": 15,
+          "nll_difference": -0.08709950271585054,
+          "passes": true
+        },
+        "supervised_american_put_boundary_last": {
+          "correct_difference": 1316,
+          "nll_difference": -0.5482921805779684,
+          "passes": true
+        }
+      }
+    },
+    "device": {
+      "device": "cuda:0",
+      "requested": "hip",
+      "hip_runtime": "7.15.26333",
+      "torch": "2.13.0+rocm10.0.0",
+      "python": "3.14.4",
+      "system": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "device_name": "AMD Radeon 8060S Graphics",
+      "transport": "torch.linalg.matrix_exp of native float64 FV generator",
+      "ridge_and_svd_device": "cpu float64",
+      "native_neuron_precision": "float32",
+      "inference_readout_precision": "float64",
+      "cpu_fallback": false,
+      "physical_batch_size": 128,
+      "torch_train_grad_enabled": false
+    },
+    "runtime_seconds": 4.681346483062953
+  },
+  "263": {
+    "seed": 263,
+    "scores": {
+      "teacher": {
+        "correct": 2031,
+        "accuracy": 0.9231818181818182,
+        "nll": 1.7271683965903601
+      },
+      "supervised_linear": {
+        "correct": 1997,
+        "accuracy": 0.9077272727272727,
+        "nll": 1.7656265181590607
+      },
+      "pca_linear": {
+        "correct": 1935,
+        "accuracy": 0.8795454545454545,
+        "nll": 1.7896219033433058
+      },
+      "random_linear": {
+        "correct": 1773,
+        "accuracy": 0.8059090909090909,
+        "nll": 1.8905211234215973
+      },
+      "supervised_credit_loss_physical_all": {
+        "correct": 2045,
+        "accuracy": 0.9295454545454546,
+        "nll": 1.671693960138244
+      },
+      "supervised_credit_loss_boundary_last": {
+        "correct": 693,
+        "accuracy": 0.315,
+        "nll": 2.2235246659134935
+      },
+      "supervised_american_put_physical_all": {
+        "correct": 2039,
+        "accuracy": 0.9268181818181818,
+        "nll": 1.6741242010262418
+      },
+      "supervised_american_put_boundary_last": {
+        "correct": 696,
+        "accuracy": 0.31636363636363635,
+        "nll": 2.223107824666336
+      },
+      "pca_credit_loss_physical_all": {
+        "correct": 1997,
+        "accuracy": 0.9077272727272727,
+        "nll": 1.7041187701777905
+      },
+      "pca_credit_loss_boundary_last": {
+        "correct": 630,
+        "accuracy": 0.2863636363636364,
+        "nll": 2.2393635674975534
+      },
+      "pca_american_put_physical_all": {
+        "correct": 2006,
+        "accuracy": 0.9118181818181819,
+        "nll": 1.7038544282891814
+      },
+      "pca_american_put_boundary_last": {
+        "correct": 629,
+        "accuracy": 0.2859090909090909,
+        "nll": 2.2391026760351136
+      },
+      "random_credit_loss_physical_all": {
+        "correct": 1831,
+        "accuracy": 0.8322727272727273,
+        "nll": 1.8106146168026163
+      },
+      "random_credit_loss_boundary_last": {
+        "correct": 525,
+        "accuracy": 0.23863636363636365,
+        "nll": 2.2691846132364186
+      },
+      "random_american_put_physical_all": {
+        "correct": 1831,
+        "accuracy": 0.8322727272727273,
+        "nll": 1.8098055157893478
+      },
+      "random_american_put_boundary_last": {
+        "correct": 524,
+        "accuracy": 0.2381818181818182,
+        "nll": 2.269008841705006
+      }
+    },
+    "supervised_comparisons": {
+      "credit_loss": {
+        "pca_credit_loss_physical_all": {
+          "correct_difference": 48,
+          "nll_difference": -0.03242481003954656,
+          "passes": true
+        },
+        "random_credit_loss_physical_all": {
+          "correct_difference": 214,
+          "nll_difference": -0.13892065666437237,
+          "passes": true
+        },
+        "teacher": {
+          "correct_difference": 14,
+          "nll_difference": -0.05547443645211625,
+          "passes": true
+        },
+        "supervised_linear": {
+          "correct_difference": 48,
+          "nll_difference": -0.09393255802081679,
+          "passes": true
+        },
+        "supervised_credit_loss_boundary_last": {
+          "correct_difference": 1352,
+          "nll_difference": -0.5518307057752496,
+          "passes": true
+        }
+      },
+      "american_put": {
+        "pca_american_put_physical_all": {
+          "correct_difference": 33,
+          "nll_difference": -0.029730227262939612,
+          "passes": true
+        },
+        "random_american_put_physical_all": {
+          "correct_difference": 208,
+          "nll_difference": -0.13568131476310596,
+          "passes": true
+        },
+        "teacher": {
+          "correct_difference": 8,
+          "nll_difference": -0.053044195564118324,
+          "passes": true
+        },
+        "supervised_linear": {
+          "correct_difference": 42,
+          "nll_difference": -0.09150231713281887,
+          "passes": true
+        },
+        "supervised_american_put_boundary_last": {
+          "correct_difference": 1343,
+          "nll_difference": -0.548983623640094,
+          "passes": true
+        }
+      }
+    },
+    "device": {
+      "device": "cuda:0",
+      "requested": "hip",
+      "hip_runtime": "7.15.26333",
+      "torch": "2.13.0+rocm10.0.0",
+      "python": "3.14.4",
+      "system": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "device_name": "AMD Radeon 8060S Graphics",
+      "transport": "torch.linalg.matrix_exp of native float64 FV generator",
+      "ridge_and_svd_device": "cpu float64",
+      "native_neuron_precision": "float32",
+      "inference_readout_precision": "float64",
+      "cpu_fallback": false,
+      "physical_batch_size": 128,
+      "torch_train_grad_enabled": false
+    },
+    "runtime_seconds": 4.613481588661671
+  }
+}
