@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "canonical_parent": "45ca5dfb5bf44239a00b2078c8f05df5332578b8",
+  "tested_checkpoint": "bf6fa27c7947d7da25666186a6d475d391e2eb36",
+  "final_local_checkpoint": "e525aae0e95c80c21bbf6833c99f8c47e628bccb",
+  "final_local_tree": "396f533abb5a00ccb4f051dffe3c7006dbcd56da",
+  "sources": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+      "sha256": "1a742055dbbc56e3818c1a2cf68cfe4a0e897b6b837e08dfc75959e28181a89a",
+      "git_blob": "01f5f2095c414e8f56b011d017ba0af92b96394b",
+      "bytes": 15134,
+      "base_git_blob": "a0b1b30ec0ef8872d44ac6e08507fe6b71d11862"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "sha256": "edd804d1dd8c6b7b8b1854b78736a7553b00f6816340df206c59e18501c869ec",
+      "git_blob": "92acc944eb1d2f421bc73428963eb9d57337a9cd",
+      "bytes": 64017,
+      "base_git_blob": "4a0aadbfb5f483f29df1e74959c38662635012b0"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_wire.rs",
+      "sha256": "432c8dc612ffc0f93ad46d7e1ac1c37bec184ab60472f7e683d108804d00acb2",
+      "git_blob": "fca0482148b41d9d6ed9d580578c7b12312b55d3",
+      "bytes": 5489,
+      "base_git_blob": null
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_transport.rs",
+      "sha256": "7369f9e9145f12cee81f586c798731138cb0bb1f6f7846f3f0dd60487d84fb36",
+      "git_blob": "df8ca60a751af7112044f2049ff8a23a9eb11884",
+      "bytes": 8608,
+      "base_git_blob": null
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "sha256": "e4a74934c3e346ed380273f4594f11651f9e718b3a075e98f133eb8df078af23",
+      "git_blob": "53336447ef0547710f0dcde66e888f95e2b49f1e",
+      "bytes": 21167,
+      "base_git_blob": null
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+      "sha256": "a3cbc9473951eb5b47617e809880bac9101bc67c315e155bf4df995130d59e2b",
+      "git_blob": "c8ffb1140aa5a62f709c35b8a0d2c1c8badb2b4e",
+      "bytes": 16534,
+      "base_git_blob": null
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_capture_observer_endpoint.rs",
+      "sha256": "c38115d60728caeaf1697dab30c1989894360568fef8849a415e0609bed568c2",
+      "git_blob": "c9b511aa0208047a4d5e5bec6e4121ab6bd6ee5e",
+      "bytes": 8382,
+      "base_git_blob": null
+    }
+  ],
+  "change_size": {
+    "production_add": 888,
+    "production_remove": 1,
+    "fixture_test_add": 627,
+    "source_paths": 7
+  },
+  "tests": {
+    "argv": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--test",
+      "native_terminal_capture_driver",
+      "--test",
+      "native_terminal_capture_durable_driver",
+      "--locked",
+      "--offline"
+    ],
+    "cwd": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/capture-journal-repo/codex-rs",
+    "environment": {
+      "CARGO_HOME": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/cargo-home",
+      "CARGO_TARGET_DIR": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/journal-core-target",
+      "CARGO_BUILD_JOBS": "2",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "RUSTY_V8_ARCHIVE": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-v8-assets/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+      "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-v8-assets/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs",
+      "TMPDIR": "/tmp/hf3346v2",
+      "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-target/debug/codex"
+    },
+    "started_unix": 1796023977.5401235,
+    "checkpoint": {
+      "parent": "2e7ca740d1098bb2355ecadf4d967d4a397d75e6",
+      "head": "bf6fa27c7947d7da25666186a6d475d391e2eb36",
+      "tree": "97afdd1296aa21d90b31f814d4e1aea029ca42fa",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-agentd/src/native_terminal_capture_wire.rs",
+          "sha256": "aca6f707caa61692db4863c72f975a7fbba9fe7e7bc896e4eea2c3da018f99e6",
+          "git_blob": "cf976e4c33659f5b0ebee9b3abb7202baa2736b8",
+          "bytes": 14939
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/native_terminal_capture.rs",
+          "sha256": "98a40cc3fbbaca0826c8fa8445796e44aeb8eab386a877f35521b5601f2a7779",
+          "git_blob": "ddb47127755547b6f964e838f5a37ce503bf690a",
+          "bytes": 9475
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/native_terminal_capture_protocol.rs",
+          "sha256": "e87743fe8484342beb620c694b3f77b98470f38d9b30b9c822fba87202a1a806",
+          "git_blob": "1ba49ba3a0a7cf900d2cd43cdfd460a2e131b3e4",
+          "bytes": 11574
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/native_terminal_capture_tests.rs",
+          "sha256": "839dbf770043cc59fb2680ebbe03e682a4044ed6485ae4982805f4ad2e0f644a",
+          "git_blob": "c839a433a43ba194f40d1001de87e94f75462e4a",
+          "bytes": 12763
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/lib.rs",
+          "sha256": "a315f7b20965b3e773ee0351f18882559350022982aff0c521e662d4ad5a9f6c",
+          "git_blob": "a0d0cd9253636a98a6cd105820b2e83889b9650c",
+          "bytes": 14906
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_wire.rs",
+          "sha256": "432c8dc612ffc0f93ad46d7e1ac1c37bec184ab60472f7e683d108804d00acb2",
+          "git_blob": "fca0482148b41d9d6ed9d580578c7b12312b55d3",
+          "bytes": 5489
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_transport.rs",
+          "sha256": "7369f9e9145f12cee81f586c798731138cb0bb1f6f7846f3f0dd60487d84fb36",
+          "git_blob": "df8ca60a751af7112044f2049ff8a23a9eb11884",
+          "bytes": 8608
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+          "sha256": "e4a74934c3e346ed380273f4594f11651f9e718b3a075e98f133eb8df078af23",
+          "git_blob": "53336447ef0547710f0dcde66e888f95e2b49f1e",
+          "bytes": 21167
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+          "sha256": "1a742055dbbc56e3818c1a2cf68cfe4a0e897b6b837e08dfc75959e28181a89a",
+          "git_blob": "01f5f2095c414e8f56b011d017ba0af92b96394b",
+          "bytes": 15134
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+          "sha256": "edd804d1dd8c6b7b8b1854b78736a7553b00f6816340df206c59e18501c869ec",
+          "git_blob": "92acc944eb1d2f421bc73428963eb9d57337a9cd",
+          "bytes": 64017
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+          "sha256": "af78a7f64c1578bde04b251679f8761c4e6cc23713a21687db9f4b873f992d5b",
+          "git_blob": "b7e5eae4da0811e6b52d88c56ca8be4d9224c801",
+          "bytes": 16218
+        },
+        {
+          "path": "codex-rs/hepta-agentd/tests/support/native_capture_observer_endpoint.rs",
+          "sha256": "c38115d60728caeaf1697dab30c1989894360568fef8849a415e0609bed568c2",
+          "git_blob": "c9b511aa0208047a4d5e5bec6e4121ab6bd6ee5e",
+          "bytes": 8382
+        },
+        {
+          "path": "codex-rs/hepta-infer-core/src/native_capture_journal.rs",
+          "sha256": "ff1b964d6399d6fcfc724e06fd338af6063ba66044a71c5f71a5c81f5491e05c",
+          "git_blob": "cba536846c5b9727bb395cd11335730a67d2bc47",
+          "bytes": 14358
+        },
+        {
+          "path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+          "sha256": "5033bdf655dcb0b50cf07ae16d8846e83ebbc547fa275685c6a55aa8ebcf724f",
+          "git_blob": "f3e0512d08ac25a6872f0707644bed3f22d4b4f8",
+          "bytes": 30064
+        },
+        {
+          "path": "codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs",
+          "sha256": "8ae00c45716bea637cb577046e90cf4b6e8ce6c6a1fc7768bd802757292c43b6",
+          "git_blob": "6ef26fc1a5f145aa79b83d06ec4cf5d009200188",
+          "bytes": 13258
+        }
+      ],
+      "reason": "HistoricalOutcome alone does not attest the separately supplied relation or original capture admission"
+    },
+    "scope": "two public driver integration targets; added real generic-Outcome ACK plus actually invalid relation control",
+    "exit_code": 0,
+    "elapsed_seconds": 22.39859175682068,
+    "after": [
+      {
+        "path": "codex-rs/hepta-agentd/src/native_terminal_capture_wire.rs",
+        "sha256": "aca6f707caa61692db4863c72f975a7fbba9fe7e7bc896e4eea2c3da018f99e6",
+        "git_blob": "cf976e4c33659f5b0ebee9b3abb7202baa2736b8"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/native_terminal_capture.rs",
+        "sha256": "98a40cc3fbbaca0826c8fa8445796e44aeb8eab386a877f35521b5601f2a7779",
+        "git_blob": "ddb47127755547b6f964e838f5a37ce503bf690a"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/native_terminal_capture_protocol.rs",
+        "sha256": "e87743fe8484342beb620c694b3f77b98470f38d9b30b9c822fba87202a1a806",
+        "git_blob": "1ba49ba3a0a7cf900d2cd43cdfd460a2e131b3e4"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/native_terminal_capture_tests.rs",
+        "sha256": "839dbf770043cc59fb2680ebbe03e682a4044ed6485ae4982805f4ad2e0f644a",
+        "git_blob": "c839a433a43ba194f40d1001de87e94f75462e4a"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/lib.rs",
+        "sha256": "a315f7b20965b3e773ee0351f18882559350022982aff0c521e662d4ad5a9f6c",
+        "git_blob": "a0d0cd9253636a98a6cd105820b2e83889b9650c"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_wire.rs",
+        "sha256": "432c8dc612ffc0f93ad46d7e1ac1c37bec184ab60472f7e683d108804d00acb2",
+        "git_blob": "fca0482148b41d9d6ed9d580578c7b12312b55d3"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_transport.rs",
+        "sha256": "7369f9e9145f12cee81f586c798731138cb0bb1f6f7846f3f0dd60487d84fb36",
+        "git_blob": "df8ca60a751af7112044f2049ff8a23a9eb11884"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+        "sha256": "e4a74934c3e346ed380273f4594f11651f9e718b3a075e98f133eb8df078af23",
+        "git_blob": "53336447ef0547710f0dcde66e888f95e2b49f1e"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+        "sha256": "1a742055dbbc56e3818c1a2cf68cfe4a0e897b6b837e08dfc75959e28181a89a",
+        "git_blob": "01f5f2095c414e8f56b011d017ba0af92b96394b"
+      },
+      {
+        "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+        "sha256": "edd804d1dd8c6b7b8b1854b78736a7553b00f6816340df206c59e18501c869ec",
+        "git_blob": "92acc944eb1d2f421bc73428963eb9d57337a9cd"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs",
+        "sha256": "af78a7f64c1578bde04b251679f8761c4e6cc23713a21687db9f4b873f992d5b",
+        "git_blob": "b7e5eae4da0811e6b52d88c56ca8be4d9224c801"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/tests/support/native_capture_observer_endpoint.rs",
+        "sha256": "c38115d60728caeaf1697dab30c1989894360568fef8849a415e0609bed568c2",
+        "git_blob": "c9b511aa0208047a4d5e5bec6e4121ab6bd6ee5e"
+      },
+      {
+        "path": "codex-rs/hepta-infer-core/src/native_capture_journal.rs",
+        "sha256": "ff1b964d6399d6fcfc724e06fd338af6063ba66044a71c5f71a5c81f5491e05c",
+        "git_blob": "cba536846c5b9727bb395cd11335730a67d2bc47"
+      },
+      {
+        "path": "codex-rs/hepta-infer-core/src/durable_control.rs",
+        "sha256": "5033bdf655dcb0b50cf07ae16d8846e83ebbc547fa275685c6a55aa8ebcf724f",
+        "git_blob": "f3e0512d08ac25a6872f0707644bed3f22d4b4f8"
+      },
+      {
+        "path": "codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs",
+        "sha256": "8ae00c45716bea637cb577046e90cf4b6e8ce6c6a1fc7768bd802757292c43b6",
+        "git_blob": "6ef26fc1a5f145aa79b83d06ec4cf5d009200188"
+      }
+    ],
+    "source_unchanged": true,
+    "log_sha256": "ebfeb2b1411902f6226419391ea835fb4a2de4083548acae89c33fdd7036087c"
+  },
+  "finishing": {
+    "fix": {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-agentd",
+        "-p",
+        "codex-hepta-infer-worker-host",
+        "--all-targets",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "clippy::await-holding-invalid-type",
+        "-D",
+        "unused-imports"
+      ],
+      "cwd": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/capture-journal-repo/codex-rs",
+      "tested_head": "bf6fa27c7947d7da25666186a6d475d391e2eb36",
+      "environment": {
+        "CARGO_HOME": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/cargo-home",
+        "CARGO_TARGET_DIR": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/journal-core-target",
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "RUSTY_V8_ARCHIVE": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-v8-assets/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+        "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-v8-assets/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs",
+        "TMPDIR": "/tmp/hf3346v2",
+        "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-target/debug/codex"
+      },
+      "source_before": {
+        "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs": "e4a74934c3e346ed380273f4594f11651f9e718b3a075e98f133eb8df078af23",
+        "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs": "af78a7f64c1578bde04b251679f8761c4e6cc23713a21687db9f4b873f992d5b"
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 30.33088755607605,
+      "source_after": {
+        "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs": "e4a74934c3e346ed380273f4594f11651f9e718b3a075e98f133eb8df078af23",
+        "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs": "af78a7f64c1578bde04b251679f8761c4e6cc23713a21687db9f4b873f992d5b"
+      },
+      "restored_unrelated": [
+        "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_context.rs",
+        "codex-rs/hepta-infer-worker-host/src/runtime_codex_quarantine.rs"
+      ],
+      "log_sha256": "c54de7046cede8413478579e5212d425810ad2d4632c80bde6dc8a731e90bea6"
+    },
+    "fmt": {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt",
+        "--base",
+        "2e7ca740d1098bb2355ecadf4d967d4a397d75e6"
+      ],
+      "cwd": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/capture-journal-repo/codex-rs",
+      "tested_head": "bf6fa27c7947d7da25666186a6d475d391e2eb36",
+      "environment": {
+        "CARGO_HOME": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/cargo-home",
+        "CARGO_TARGET_DIR": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/journal-core-target",
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_PROFILE_TEST_DEBUG": "0",
+        "RUSTY_V8_ARCHIVE": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-v8-assets/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+        "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-v8-assets/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs",
+        "TMPDIR": "/tmp/hf3346v2",
+        "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-target/debug/codex"
+      },
+      "source_before": {
+        "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs": "e4a74934c3e346ed380273f4594f11651f9e718b3a075e98f133eb8df078af23",
+        "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs": "af78a7f64c1578bde04b251679f8761c4e6cc23713a21687db9f4b873f992d5b"
+      },
+      "formatter_groups": [
+        {
+          "name": "Rust",
+          "commands": [
+            {
+              "argv": [
+                "rustfmt",
+                "--edition",
+                "2024",
+                "--config",
+                "imports_granularity=Item,skip_children=true",
+                "--",
+                "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/capture-journal-repo/codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs"
+              ],
+              "cwd": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/capture-journal-repo/codex-rs/hepta-agentd"
+            },
+            {
+              "argv": [
+                "rustfmt",
+                "--edition",
+                "2024",
+                "--config",
+                "imports_granularity=Item,skip_children=true",
+                "--",
+                "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/capture-journal-repo/codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs"
+              ],
+              "cwd": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/capture-journal-repo/codex-rs/hepta-infer-worker-host"
+            }
+          ]
+        }
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.1425495147705078,
+      "source_after": {
+        "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs": "e4a74934c3e346ed380273f4594f11651f9e718b3a075e98f133eb8df078af23",
+        "codex-rs/hepta-agentd/tests/native_terminal_capture_durable_driver.rs": "a3cbc9473951eb5b47617e809880bac9101bc67c315e155bf4df995130d59e2b"
+      },
+      "restored_unrelated": [],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tests_rerun_after_fmt": false
+  },
+  "inherited_context": {
+    "commit": "45ca5dfb5bf44239a00b2078c8f05df5332578b8",
+    "path": "qualification/native-capture-wire-owner-20261130/caller-context-evidence.tar.gz",
+    "sha256": "1cf382eca5f0eabd600de9ab9d128334bf18158f15f5b1b0f78fabf3c895671b",
+    "git_blob": "dae80542e4e02c7c267052073c56777b8235938e"
+  },
+  "limitations": [
+    "HistoricalOutcomeReceipt does not prove the separate Capture relation or complete historical admission",
+    "Censored Outcome value remains None",
+    "No real-user grant or independently measured usefulness",
+    "Earlier exact Capture CLI used; no fresh CLI build in this epoch",
+    "No full Agentd process restart in these tests",
+    "No Bazel or cross-platform execution claimed",
+    "Final formatting only; tested and final identities separately retained"
+  ]
+}

@@ -83,6 +83,26 @@ pub use learning::NativeLearningCaptureV1;
 pub use learning::NativeLearningRunOutputV1;
 pub use learning::NativeTerminalLearningV1;
 pub use learning::NativeTerminalObserverV1;
+#[path = "native_terminal_observer_wire.rs"]
+mod observer_wire;
+pub use observer_wire::NATIVE_OBSERVER_SCHEMA_V1;
+pub use observer_wire::NativeObserverOperationV1;
+pub use observer_wire::NativeObserverPayloadV1;
+pub use observer_wire::NativeObserverRequestV1;
+pub use observer_wire::NativeObserverResponseStateV1;
+pub use observer_wire::NativeObserverResponseV1;
+
+#[path = "native_terminal_observer_transport.rs"]
+mod observer_transport;
+pub use observer_transport::UnixNativeObserverConfigV1;
+pub use observer_transport::UnixNativeTerminalObserverV1;
+
+#[path = "native_terminal_durable_learning.rs"]
+mod durable_learning;
+pub use durable_learning::NativeDurableCaptureV1;
+pub use durable_learning::NativeDurableLearningRunOutputV1;
+pub use durable_learning::NativeDurableTerminalLearningV1;
+
 use tokio::time::Instant;
 use tokio::time::timeout;
 use tokio::time::timeout_at;

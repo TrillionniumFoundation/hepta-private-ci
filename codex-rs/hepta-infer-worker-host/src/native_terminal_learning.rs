@@ -282,7 +282,7 @@ impl AppServerModelDriver {
         }
     }
 
-    fn capture_observation(
+    pub(super) fn capture_observation(
         &self,
         control: &DurableInferenceControl,
         request_id: &str,
