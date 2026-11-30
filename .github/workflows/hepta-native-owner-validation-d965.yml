@@ -1,4 +1,4 @@
-name: Native Cell owner validation evidence
+name: Dense Agentd source owner validation evidence
 
 # Isolated diagnostic branch only. The tested production source is pinned below.
 # This job never replaces blocking-ci, native platform gates or adoption review.
@@ -17,9 +17,9 @@ concurrency:
 jobs:
   native-owner:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 60
     env:
-      EXPECTED_SOURCE: a8e9eebbdf37ce9c2d6f0edd4b23f7f536f395b9
+      EXPECTED_SOURCE: a5047146488d9ea69fe08189c75d1f9e3c77e53b
       WORKFLOW_HEAD: ${{ github.event.pull_request.head.sha }}
       CARGO_BUILD_JOBS: "2"
       CARGO_INCREMENTAL: "0"
@@ -39,9 +39,9 @@ jobs:
       - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
           tool: just@1.59.0,nextest@0.9.152
-      - name: Recover formatting for committed production files
+      - name: Execute original tests, scoped fix and final formatting
         env:
-          CARGO_TARGET_DIR: ${{ runner.temp }}/hepta-native-owner-target
+          CARGO_TARGET_DIR: ${{ runner.temp }}/hepta-dense-agentd-source-target
         shell: bash
         run: |
           set -euo pipefail
@@ -57,7 +57,7 @@ jobs:
           import time
           
           repo = Path.cwd()
-          output = Path(os.environ["RUNNER_TEMP"]) / "hepta-native-owner-validation"
+          output = Path(os.environ["RUNNER_TEMP"]) / "hepta-dense-agentd-source-validation"
           output.mkdir(exist_ok=False)
           logs = output / "logs"
           logs.mkdir()
@@ -69,7 +69,7 @@ jobs:
           subprocess.run(["git", "diff", "--exit-code"], check=True)
           subprocess.run(["git", "diff", "--cached", "--exit-code"], check=True)
           paths = subprocess.check_output(
-              ["git", "ls-files", "codex-rs/hepta-neuron", "codex-rs/Cargo.toml",
+              ["git", "ls-files", "codex-rs/hepta-agentd", "codex-rs/Cargo.toml",
                "codex-rs/Cargo.lock", "justfile", "codex-rs/rust-toolchain.toml",
                "codex-rs/rustfmt.toml"], text=True).splitlines()
           
@@ -112,13 +112,15 @@ jobs:
                   raise RuntimeError("command failed: " + name)
           
           try:
-              # The original source already passed 244 tests and scoped fix in
-              # run 46533419788, job 142253003157. Recover committed-file formatting
-              # with the repository's explicit base selector; do not rerun tests.
               command("rustc-version", ["rustc", "--version", "--verbose"], repo / "codex-rs")
-              command("committed-source-fmt", [
-                  "just", "fmt", "--base", "34b51ed2ffc3bed04dc03c52c9259c1f27640ab9"
-              ], repo / "codex-rs")
+              command("native-tests", ["just", "test", "--locked", "-p", "codex-hepta-agentd",
+                                      "--test", "shared_dense_source", "--retries", "0"], repo / "codex-rs")
+              save(output / "TESTED_FILES.json", manifest())
+              command("scoped-fix", ["just", "fix", "-p", "codex-hepta-agentd", "--locked"],
+                      repo / "codex-rs")
+              (output / "FIX.patch").write_bytes(subprocess.check_output(["git", "diff", "--binary"]))
+              save(output / "AFTER_FIX_FILES.json", manifest())
+              command("final-fmt", ["just", "fmt", "--base", "83884a2ece451ec8ada0f2bae952a1b91dfd7467"], repo / "codex-rs")
               command("diff-check", ["git", "diff", "--check"], repo)
               status = "completed"
           finally:
@@ -126,23 +128,23 @@ jobs:
               after = manifest()
               save(output / "AFTER_FILES.json", after)
               for name in paths:
-                  if name.startswith("codex-rs/hepta-neuron/") and name.endswith(".rs"):
+                  if name.startswith("codex-rs/hepta-agentd/") and name.endswith(".rs"):
                       dest = format_sources / name
                       dest.parent.mkdir(parents=True, exist_ok=True)
                       shutil.copyfile(repo / name, dest)
-              for name in [
-                  "cell_head_update.rs", "cell_head_update_data.rs", "cell_head_update_tests.rs",
-                  "lib.rs", "cell_head_retention.rs", "cell_head_ridge.rs", "cell_head_retention_tests.rs",
+              for path in [
+                  "codex-rs/hepta-agentd/src/shared_dense_source.rs",
+                  "codex-rs/hepta-agentd/src/shared_dense_source_wire.rs",
+                  "codex-rs/hepta-agentd/src/lib.rs",
+                  "codex-rs/hepta-agentd/tests/shared_dense_source.rs",
               ]:
-                  path = "codex-rs/hepta-neuron/src/" + name
                   raw = (repo / path).read_bytes()
                   print("FORMAT_SOURCE " + json.dumps(dict(path=path, content=raw.decode(), **hashes(raw))),
                         flush=True)
               save(output / "EXECUTION.json", {"status": status, "source_sha": source_sha,
                    "workflow_head_sha": os.environ["WORKFLOW_HEAD"], "commands": commands,
                    "wall_seconds": time.perf_counter() - started,
-                   "prior_test_run": "46533419788", "prior_test_job": "142253003157",
-                   "test_commands_in_this_job": 0,
+                   "test_results_apply_to_original_source": True,
                    "post_fix_or_fmt_tests_run": False})
               save(output / "MANIFEST.json", {str(p.relative_to(output)): hashes(p.read_bytes())
                    for p in sorted(output.rglob("*")) if p.is_file()})
@@ -152,7 +154,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: hepta-native-owner-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/hepta-native-owner-validation/
+          name: hepta-dense-agentd-source-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-dense-agentd-source-validation/
           if-no-files-found: error
           retention-days: 30
