@@ -1,0 +1,285 @@
+{
+  "full_log": {
+    "bytes": 24891,
+    "sha256": "231955b176184691848ffba7e16263b6b0b3a5fbb71771ac93170f26065d9bb1"
+  },
+  "job_id": 142175051888,
+  "old_suites_reexecuted": false,
+  "original_control_result": {
+    "observations": [
+      {
+        "DP_calls": 0,
+        "control": "failed_external_owner_before_archive",
+        "model_calls": 0
+      },
+      {
+        "control": "manufactured_once_draw",
+        "entropy_provider": "deterministic manufactured bytes; no real OS entropy",
+        "saved_files": 261,
+        "successful": true,
+        "work": {
+          "archive_bytes_authenticated": 812533,
+          "archive_members_authenticated": 3,
+          "entropy_bytes_returned": 262144,
+          "entropy_calls_attempted": 1,
+          "entropy_calls_completed": 1,
+          "old_schedule_fingerprints_checked": 2048
+        }
+      },
+      {
+        "control": "manufactured_once_draw",
+        "entropy_provider": "deterministic manufactured bytes; no real OS entropy",
+        "saved_files": 3,
+        "successful": false,
+        "work": {
+          "archive_bytes_authenticated": 812533,
+          "archive_members_authenticated": 3,
+          "entropy_bytes_returned": 262144,
+          "entropy_calls_attempted": 1,
+          "entropy_calls_completed": 1,
+          "old_schedule_fingerprints_checked": 2048
+        }
+      },
+      {
+        "control": "new_reader_one_manufactured_world",
+        "original_counters": {
+          "complete_policy_DPs": 4,
+          "hidden_forward_calls": 1,
+          "hidden_forward_rows": 3,
+          "own_graphs": 1,
+          "own_optimal_DPs": 1,
+          "readout_forward_calls": 4,
+          "readout_forward_rows": 12,
+          "semantic_complete_rows": 3,
+          "semantic_physical_calls": 2
+        },
+        "readback_work": {
+          "journal_frames_read_attempted": 82,
+          "journal_frames_read_completed": 82,
+          "original_utility_words_retained": 4,
+          "retained_arm_checks_attempted": 4,
+          "retained_arm_checks_completed": 4,
+          "retained_array_bytes_verified": 1440,
+          "retained_rational_identity_checks": 4,
+          "saved_score_argmax_rows_attempted": 12,
+          "saved_score_argmax_rows_completed": 12,
+          "scientific_world_readbacks_attempted": 1,
+          "scientific_world_readbacks_completed": 1
+        },
+        "work": {
+          "batch_radius_checks_attempted": 4,
+          "batch_radius_checks_completed": 4,
+          "complete_states_constructed": 3,
+          "exact_certificates_attempted": 3,
+          "exact_certificates_completed": 3,
+          "exact_occupancy_completed": 3,
+          "exact_occupancy_started_upper": 3,
+          "exact_policy_DP_started_upper": 6,
+          "exact_policy_DPs_completed": 6,
+          "frame_append_bytes_verified": 18288,
+          "frame_commits_attempted": 1,
+          "frame_commits_completed": 1,
+          "frame_current_bytes_read": 355318,
+          "frame_group_bytes_written": 18868,
+          "frame_ledger_bytes_written": 9221,
+          "frame_manifest_bytes_written": 7476,
+          "graph_builds_attempted": 1,
+          "graph_builds_completed": 1,
+          "graph_normalization_bytes": 2749,
+          "hard_policy_DPs_attempted": 4,
+          "hard_policy_DPs_completed": 4,
+          "head_calls_attempted": 4,
+          "head_calls_completed": 4,
+          "head_rows_attempted": 12,
+          "head_rows_completed": 12,
+          "hidden_calls_attempted": 1,
+          "hidden_calls_completed": 1,
+          "journal_blob_bytes_hashed": 116867,
+          "journal_bytes_written": 355318,
+          "journal_checkpoints_attempted": 36,
+          "journal_checkpoints_completed": 36,
+          "journal_distinct_blobs": 46,
+          "journal_frames_read_attempted": 82,
+          "journal_frames_read_completed": 82,
+          "journal_fsync_attempted": 36,
+          "journal_fsync_completed": 36,
+          "journal_write_calls_attempted": 83,
+          "journal_write_calls_completed": 83,
+          "model_context_initializations_attempted": 1,
+          "model_context_initializations_completed": 1,
+          "paired_kernel_completed": 1,
+          "paired_worlds_attempted": 1,
+          "preflight_graph_validations_attempted": 1,
+          "preflight_graph_validations_completed": 1,
+          "retention_checkpoints_attempted": 28,
+          "retention_checkpoints_returned": 28,
+          "semantic_inputs_attempted": 1,
+          "semantic_inputs_completed": 1,
+          "stored_world_payload_bytes": 18160,
+          "uncompressed_world_bytes": 355318,
+          "whole_world_compressions_attempted": 1,
+          "whole_world_compressions_completed": 1,
+          "whole_world_decodes_attempted": 1,
+          "whole_world_decodes_completed": 1,
+          "whole_worlds_grouped": 1
+        }
+      },
+      {
+        "control": "preentropy_plan_and_duplicate_release",
+        "fake_library_reply_only": true,
+        "original_science_files_deleted": 0,
+        "provider_calls": 0,
+        "real_entropy_calls": 0
+      }
+    ],
+    "private_model_calls": 0,
+    "provider_calls": 0,
+    "real_entropy_calls": 0,
+    "schema": "hepta-fit53-primary64-glue-controls-v1",
+    "self_cpu_cumulative_seconds": 0.62019136,
+    "successful": true,
+    "tests_run": 4,
+    "wall_tests_seconds": 0.34529753700000043
+  },
+  "raw_log_complete": true,
+  "run_id": 46511311060,
+  "schema": "hepta-fit53-primary64-final-glue-qualification-v1",
+  "source_commit": "2a554dc8d01987164e2b4131e4188a44ad886656",
+  "source_files": {
+    "controller.py": {
+      "bytes": 18670,
+      "sha256": "a8700cab54dca58b154e9329ec259b4ece4726bf1a47dd83fa488387600191a3"
+    },
+    "draw_schedule.py": {
+      "bytes": 5313,
+      "sha256": "aaa2ebd6ea1dd980c67e44b68ccf2e52b0a4c5f78ecc4ab8f1914bd5074b40a6"
+    },
+    "family.py": {
+      "bytes": 4559,
+      "sha256": "686699f1649e2a902557277cf50e3a21d906929664a6499da23708cd5c778a27"
+    },
+    "fixed_statistics.py": {
+      "bytes": 9646,
+      "sha256": "6439a6314ab3b176649e48a019ba9b7ae392789a28fdca9fd7da8bd7689a9eb7"
+    },
+    "fixture_four_arm.py": {
+      "bytes": 11924,
+      "sha256": "4786387a6f1ea3cfeaae5a2ac5b26af3217da97425c318ebb0eca9b96e000b8c"
+    },
+    "frame_groups.py": {
+      "bytes": 11996,
+      "sha256": "9d37c1c7abc399a3e2139b3632bc4f870a2845e5d56f0f9ac0c927c967d5aefb"
+    },
+    "fresh_schedule.py": {
+      "bytes": 3532,
+      "sha256": "222e35a06531b3263b7c0f8203f888f6ed1626c2eab9793525bf6fc1ae04694d"
+    },
+    "owned_process.py": {
+      "bytes": 11042,
+      "sha256": "e8bcb354558731e64adfd8d263f95aaaa1097880978cf89bd959ecb83d8e1d60"
+    },
+    "paired_retention.py": {
+      "bytes": 2971,
+      "sha256": "34ae5ce20b293615f4e4320e990a716018b2924aabae6d24546f3ac479383aa0"
+    },
+    "paired_world.py": {
+      "bytes": 12411,
+      "sha256": "5dff2c9c6519a070291c5daee8c30cfbfcaa6b045a3b19d33dda8c47acfb43e1"
+    },
+    "primary_inputs.py": {
+      "bytes": 5674,
+      "sha256": "9fa6c28ec14b36024dd4b1e2546bf713db953d25c807d1b782d72b32b5d6c967"
+    },
+    "reference/data_contract.py": {
+      "bytes": 6542,
+      "sha256": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+    },
+    "reference/exact_confirmation.py": {
+      "bytes": 7242,
+      "sha256": "f7aa11607aed2eff12996c0a6356279d177b610b36ab8523c5c5c9f97529c695"
+    },
+    "reference/exact_dag_certificate.py": {
+      "bytes": 9991,
+      "sha256": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458"
+    },
+    "reference/fresh_io.py": {
+      "bytes": 2117,
+      "sha256": "96520388e7712c8a8e52626e4493147f24f0f6e3f0bbc8c930728ba56151c759"
+    },
+    "reference/own_context.py": {
+      "bytes": 3207,
+      "sha256": "0832db7699646a8ff7cf5daff4696972884a82f0ec89c2b29f8d5f435ca5d64a"
+    },
+    "reference/preflight_inputs.py": {
+      "bytes": 6358,
+      "sha256": "5c55133e4c4f32c7f4e8380150e90f2305eca87231ece9a03c04ec35329ff3df"
+    },
+    "reference/public_sampling.py": {
+      "bytes": 1301,
+      "sha256": "ba9a39e0581bbbbae41c4bf4b30b4acd14553c932752afb385851905b4fc2de7"
+    },
+    "reference/value_graph.py": {
+      "bytes": 11788,
+      "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+    },
+    "retained_batch.py": {
+      "bytes": 9974,
+      "sha256": "851a70f5d47a831fef0f561f4e18e0b1830d2ea354f2c998273d2c05255d14fc"
+    },
+    "retained_world.py": {
+      "bytes": 8551,
+      "sha256": "c13cc519dfc23e8019a5e92dc15141ef97d2d58c7f517a6e13320d654bc103ee"
+    },
+    "run.py": {
+      "bytes": 6499,
+      "sha256": "3607901b31d997636cd45de93d7494852494530939506539ed4e38e58db07149"
+    },
+    "run_batch.py": {
+      "bytes": 7531,
+      "sha256": "1ef3f268670d2df2f4f1af77c03a7124309a7a8acb4aa656e432c4ca937e72a0"
+    },
+    "semantic/checked_replay.py": {
+      "bytes": 2614,
+      "sha256": "d0922ab0c458d9d382e1f9c851c52731c4a71256870000862dbebf5d38366b24"
+    },
+    "semantic/joint_deploy.py": {
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "semantic/joint_task.py": {
+      "bytes": 12845,
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    "semantic/legacy_task.py": {
+      "bytes": 12163,
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    },
+    "semantic/planning.py": {
+      "bytes": 12785,
+      "sha256": "2fbd9b00861d3ff932c81b975b60e39dc9d4e9138e160a99222e6fdc6eb0a687"
+    },
+    "semantic/run_head_edit.py": {
+      "bytes": 18348,
+      "sha256": "fe0681ef732b660db0b195bda21cf9ab40b0d6cd8b7fe0c69ade7b9e67198b6f"
+    },
+    "test_glue.py": {
+      "bytes": 12993,
+      "sha256": "651a7ce482719717909a817fe56ca1b800dfc4b75e2fdf5bc3681faddb13397a"
+    },
+    "test_owner_profile.py": {
+      "bytes": 3957,
+      "sha256": "82f19ba3428d0690aece553b542fd79f1b1797a6147dcb273f88d5e55dee53e0"
+    },
+    "test_statistics.py": {
+      "bytes": 3805,
+      "sha256": "6e57166ad0655712ce33b163c657326a5a5461a3e98264b5da6393e5e60950a4"
+    },
+    "world_journal.py": {
+      "bytes": 9278,
+      "sha256": "00e16e58fd42725b581ad0e1ff93de7f96d88bf137ce7acdc97ec2fe579694d9"
+    }
+  },
+  "status": "PASS",
+  "tests_run": 4,
+  "unchanged_statistics_and_owner_controls_reexecuted": false
+}
