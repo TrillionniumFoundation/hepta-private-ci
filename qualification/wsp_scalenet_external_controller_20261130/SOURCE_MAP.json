@@ -1,0 +1,179 @@
+{
+  "commit": "a12c1cfda93278ddc17638e55e3d022f3d59f655",
+  "field_sources": {
+    "bound_profile_identity": "Manager.bind profile_hash = Profile.fingerprint; separate bound_resource_contract_sha256",
+    "fetch_raw_response": "Engine.fetch returns job_id/artifact/path/sha256/size/verified, optional retained_verified_artifact source",
+    "five_part_job_identity": "hepta_colab.identity/public_job and remote_runner identity",
+    "input_payload": "whole_inputs.prepare/stage and Ledger.submit adapter_schema=2 sorted complete files",
+    "input_receipt": "remote_runner._hepta_install_inputs: schema hepta-whole-inputs-v1, files, before_user_child, complete, user_code_started",
+    "nine_complete_files": "Six declared study/owner files plus Engine.submit auto INPUT_RECEIPT.json plus remote_runner stdout/stderr",
+    "release": "Unscoped Manager.release fixed account ledger and task-owned allocation; never infer release from scientific success",
+    "terminal_and_manifest": "Engine._refresh checks original identity, stopped/dead group, manifest bytes/SHA and per-entry shape; remote_runner emits entries/errors"
+  },
+  "files": {
+    "tools/cloud-compute/colab/account_launcher.py": {
+      "bytes": 9050,
+      "locations": {
+        "PROVISION_KEY_REQUIRES_BIND_OR_RUN": [
+          50,
+          62
+        ],
+        "def scoped_profile": [
+          34
+        ],
+        "resources.verify_profile": [
+          97
+        ],
+        "runpy.run_path": [
+          181
+        ]
+      },
+      "sha256": "55a3cc7a5dced8da73b6047b360d0aafe45b3eb4add5784b2191eb54fc6478ce"
+    },
+    "tools/cloud-compute/colab/hepta_colab.py": {
+      "bytes": 51625,
+      "locations": {
+        "--input-manifest": [
+          1015
+        ],
+        "def _refresh": [
+          511
+        ],
+        "def canonical(value)": [
+          54
+        ],
+        "def fetch(": [
+          666
+        ],
+        "def inspect_submission_key": [
+          404
+        ],
+        "def public_job": [
+          334
+        ],
+        "def submit(": [
+          195,
+          446
+        ],
+        "input_snapshot_prepared": [
+          461
+        ]
+      },
+      "sha256": "00a3d16a82e45a1045714d1a595a22f7b6ce78027d9022e810e0028d2f2d10c7"
+    },
+    "tools/cloud-compute/colab/manage_colab.py": {
+      "bytes": 44728,
+      "locations": {
+        "Profile(": [
+          662
+        ],
+        "RELEASE_BLOCKED_BY_ACTIVE_OR_UNKNOWN_JOB": [
+          719
+        ],
+        "def bind(self": [
+          596
+        ],
+        "def public_record": [
+          413
+        ],
+        "def reconcile(self": [
+          528
+        ],
+        "def release(self": [
+          674
+        ],
+        "profile_hash=profile.fingerprint": [
+          669
+        ]
+      },
+      "sha256": "d3b3c1b2d4c9b97c91fdea34597cf097cad71b353f239071f12f3ca200af2e46"
+    },
+    "tools/cloud-compute/colab/remote_runner.py": {
+      "bytes": 16121,
+      "locations": {
+        "artifact_manifest_sha256": [
+          339
+        ],
+        "def _hepta_install_inputs": [
+          49
+        ],
+        "def _hepta_validate_resources": [
+          8
+        ],
+        "def atomic_json": [
+          147
+        ],
+        "manifest =": [
+          332
+        ],
+        "receipt.update(schema": [
+          62
+        ],
+        "start_new_session=True": [
+          238
+        ]
+      },
+      "sha256": "5a82428f819785b007b83216b56f4f65ff24cd75d28d66a1fdf94e05122a3a9c"
+    },
+    "tools/cloud-compute/colab/whole_inputs.py": {
+      "bytes": 8372,
+      "locations": {
+        "MAX_FILE =": [
+          15
+        ],
+        "def load_manifest": [
+          169
+        ],
+        "def prepare": [
+          85
+        ],
+        "def stage": [
+          113
+        ],
+        "def validate": [
+          31
+        ],
+        "input_original_dispatch_claim_required": [
+          125
+        ]
+      },
+      "sha256": "4b816eb52cabe2d8492ec4f474b20192f011c61f8c35b5cbee81228c431d3d63"
+    }
+  },
+  "installed_runtime244_authenticated": false,
+  "local_science_source": {
+    "commit": "e4f71f4971ed347fbe46f8ea9aa862f707142403",
+    "protocol": {
+      "bytes": 6012,
+      "sha256": "0e2cee2653e6b6871af34bc12bbf75cdf0f6e906eb49f5d2c9937a2647544e32"
+    },
+    "source_files": {
+      "entry.py": {
+        "bytes": 7668,
+        "sha256": "e15ea57748e3df61eda53a41e62a8b3995c7293c1d3d0fe4cc4bf7d74d186fb0"
+      },
+      "gpu_supervisor.py": {
+        "bytes": 15415,
+        "sha256": "79986eef5c1eb447b8b445ccd70290c1df076ffa63e3facae77b75f0a4af3e54"
+      },
+      "owned_io.py": {
+        "bytes": 20297,
+        "sha256": "2be6401fbbb3e23736ab503e3913863fbc7ada4e3f28945ad7d4db13efd62254"
+      },
+      "parent_admission.py": {
+        "bytes": 11744,
+        "sha256": "fcf35482bf7d75adc12e874e878e6c0ffd4d43ab4b0344e0098c9e11edd570c3"
+      },
+      "selection.py": {
+        "bytes": 5323,
+        "sha256": "3baf554fc0d5b2fe1884852451bab3fab075b76018e9014444e7decdab135051"
+      },
+      "study.py": {
+        "bytes": 27801,
+        "sha256": "55aac046b370a4b2731aaf300a1cd4effa1938d688490408311ecac35e73758c"
+      }
+    }
+  },
+  "repository": "TrillionniumFoundation/hepta-runtime",
+  "source_only_verified": true
+}

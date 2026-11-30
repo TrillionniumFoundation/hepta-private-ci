@@ -1,0 +1,37 @@
+test_actual_bootstrap_preserves_config_and_B_flag (__main__.SourceControls.test_actual_bootstrap_preserves_config_and_B_flag) ... ok
+test_current_draft_rejects_before_helper_or_provider (__main__.SourceControls.test_current_draft_rejects_before_helper_or_provider) ... ok
+test_exact_manifest_encoding_and_outer_failure (__main__.SourceControls.test_exact_manifest_encoding_and_outer_failure) ... ERROR
+test_runtime244_actual_payload_validator (__main__.SourceControls.test_runtime244_actual_payload_validator) ... ERROR
+
+======================================================================
+ERROR: test_exact_manifest_encoding_and_outer_failure (__main__.SourceControls.test_exact_manifest_encoding_and_outer_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/4cbd279448f3/neuron_audit/scalenet_controller/test_controller_source.py", line 121, in test_exact_manifest_encoding_and_outer_failure
+    canonical=original_function('hepta_colab.py','canonical',dict(bytes=51625,sha256=K.ADAPTER))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4cbd279448f3/neuron_audit/scalenet_controller/test_controller_source.py", line 31, in original_function
+    raw=C.read(RUNTIME/filename,expected,2<<20)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4cbd279448f3/neuron_audit/scalenet_controller/controller_io.py", line 63, in read
+    raise ValueError('complete immutable controller input differs')
+ValueError: complete immutable controller input differs
+
+======================================================================
+ERROR: test_runtime244_actual_payload_validator (__main__.SourceControls.test_runtime244_actual_payload_validator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/4cbd279448f3/neuron_audit/scalenet_controller/test_controller_source.py", line 102, in test_runtime244_actual_payload_validator
+    validate=original_function('remote_runner.py','_hepta_validate_resources',
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4cbd279448f3/neuron_audit/scalenet_controller/test_controller_source.py", line 31, in original_function
+    raw=C.read(RUNTIME/filename,expected,2<<20)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/4cbd279448f3/neuron_audit/scalenet_controller/controller_io.py", line 63, in read
+    raise ValueError('complete immutable controller input differs')
+ValueError: complete immutable controller input differs
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.006s
+
+FAILED (errors=2)
