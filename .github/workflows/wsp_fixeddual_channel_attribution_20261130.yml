@@ -1,0 +1,32 @@
+name: Fixed dual channel attribution controls
+on:
+  push:
+    branches:
+      - research/wsp-fixed-dual-channel-attribution-20261130-4cbd
+    paths:
+      - qualification/wsp_fixeddual_channel_attribution_20261130/*.py
+      - .github/workflows/wsp_fixeddual_channel_attribution_20261130.yml
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Three manufactured controls only
+        run: |
+          python3 -B - <<'PY'
+          import json, sys, time, unittest
+          sys.path.insert(0, "qualification/wsp_fixeddual_channel_attribution_20261130")
+          start_cpu, start_wall = time.process_time(), time.monotonic()
+          suite = unittest.defaultTestLoader.loadTestsFromName("test_channel_attribution")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          print(json.dumps({"schema":"hepta.fixed-dual-channel-controls.v1",
+              "tests":result.testsRun, "errors":len(result.errors), "failures":len(result.failures),
+              "success":result.wasSuccessful(), "self_cpu_seconds":time.process_time()-start_cpu,
+              "wall_seconds":time.monotonic()-start_wall, "python":sys.version,
+              "private_inputs":0, "model_forwards":0, "DPs":0, "optimizers":0,
+              "old_controls_rerun":False}, sort_keys=True))
+          raise SystemExit(0 if result.wasSuccessful() and result.testsRun == 3 else 1)
+          PY
