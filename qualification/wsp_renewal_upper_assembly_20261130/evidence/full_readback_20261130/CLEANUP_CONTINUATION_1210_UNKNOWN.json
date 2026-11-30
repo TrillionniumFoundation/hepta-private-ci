@@ -1,0 +1,49 @@
+{
+  "schema": "hepta-original-colab-cleanup-continuation-v1",
+  "compiled_utc": "2026-11-30 12:49:46 UTC",
+  "new_provider_calls_at_compilation": 0,
+  "original_study": "four frozen 512-world strata; first stratum owned CPU allocation and queued job",
+  "scientific_run_calls_issued": 0,
+  "scientific_attempt_started": 0,
+  "last_confirmed_job_state": "QUEUED",
+  "current_job_state": "UNKNOWN",
+  "cancel_state": "UNKNOWN: original cancel tool call had no confirmed session or effect",
+  "release_calls_issued": 0,
+  "foreign_runtime_claimed_or_released": false,
+  "billing_cost": "UNKNOWN; creation was acknowledged but cancellation/release has not been confirmed",
+  "observations": [
+    {
+      "kind": "original four-file cancel readback, original route and paths",
+      "observed_utc": "2026-11-30 12:10:31 UTC",
+      "error_code": "INVALID_ARGUMENT",
+      "message": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets",
+      "effect_inference": "No file content returned. Does not prove absence or cancelled state.",
+      "raw_result": {
+        "bytes": 231,
+        "sha256": "896b8f6f8063cd07bfb71e8370753057eb754e77ea323c7812c44acb8512406a"
+      }
+    },
+    {
+      "kind": "one formally scoped readonly job status operation",
+      "observed_utc": null,
+      "request": {
+        "bytes": 3979,
+        "sha256": "fb6dd99b0a59115d09fd7f8e478ce871ae2fbe2d367be90a98e3b9b831bded7d"
+      },
+      "local_json_file_including_LF": {
+        "bytes": 3980,
+        "sha256": "7a63a3f1d8d285f6e69cbe1d9f2d2c66b2e97fba97619927348d04e828b6dccb"
+      },
+      "error_code": -32603,
+      "message": "MCP request timed out",
+      "session_acknowledged": false,
+      "execution_or_effect": "UNKNOWN; no status content",
+      "raw_result": {
+        "bytes": 177,
+        "sha256": "49cafa3c5e8276563defef838ef18baf1286c311814437708a86d7a26790cace"
+      }
+    }
+  ],
+  "policy": "Keep original scientific samples and identities. No repeated cancel, no scientific run, no release while cleanup is unconfirmed. No alternate route or credentials.",
+  "unknown_costs_reported_as_zero": false
+}
