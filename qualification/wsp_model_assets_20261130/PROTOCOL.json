@@ -2,8 +2,9 @@
   "schema": "hepta-current-scalenet-assets-v1",
   "status": "DRAFT_NO_PRIVATE_ASSET_EXECUTION",
   "source_files": {
-    "model_assets.py": "2a09063449815ac75ef9a9838194ea56f6348641c74edf30783e4e69f08a8597",
-    "test_model_assets.py": "4fd9e8b3cf0d4ae5fffd676b89b4ca4b9923af85b047490f88ce544a50551547"
+    "model_assets.py": "48611201b7ae54dcb0c2fa297c37746ef04b3f571bdd3272d80693a9835d383c",
+    "test_model_assets.py": "d4bc4c60dd3e73a18555de843d7b71b7ed4c91ed1537ca158fb6306c1336e6c1",
+    "STRICT_FUNCTION_EXCERPT.py": "2921ccda22644e4ee551de76b450d471aed5e1c253ead6ea559df6dceb20f39f"
   },
   "original_source": {
     "bytes": 1401539,
@@ -32,12 +33,13 @@
     "sha256": "ea507144a8a10db71fe2692d9845c966a297f8ff6cff0801dc450a226f0faec6"
   },
   "controls": {
-    "expected": 3,
+    "expected": 4,
     "actual": 0,
     "torch": "2.6.0+cpu",
     "numpy": "2.3.5",
     "original_source_or_checkpoint_used": false,
-    "original_financial_solver_executed": false
+    "original_financial_solver_executed": false,
+    "scope": "Three manufactured state controls plus one exact original strict-function definition-only control; no financial-function call or actual private data/model."
   },
   "private_inputs_transported": false,
   "actual_gpu_profile": null,
@@ -48,5 +50,23 @@
   "original_f64_bank_regeneration_qualified": false,
   "original_data_decoding_qualified": false,
   "full_tensor_word_parity_qualified": false,
-  "production_adoption": false
+  "production_adoption": false,
+  "original_strict_definition_segment": {
+    "bytes": 1667,
+    "sha256": "6aeecf6d2687b665bd7b1b2473942ce39d01ab1f9cd7c348047b4d37a394e60a"
+  },
+  "preserved_first_source": {
+    "commit": "48bdb2df00942c04c844f06b4705e6a7f2ae5311",
+    "controls_passed": 3,
+    "unittest_seconds": 0.099,
+    "run_id": 46383902082,
+    "job_id": 141729350454,
+    "full_job_log": {
+      "bytes": 32220,
+      "sha256": "7e8b1434425a6d9fd7bc3acae90b1baed509ff60e2b888d75b8aa6c588b637c7"
+    },
+    "static_preflight_defect": "The original STRICT constant had a 65-hex typo and incorrectly compared the full text including final LF to an AST source segment excluding that LF. The three manufactured state controls did not exercise this private-source path.",
+    "original_private_executions": 0,
+    "financial_solver_calls": 0
+  }
 }

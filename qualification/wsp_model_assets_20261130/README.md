@@ -48,3 +48,11 @@ The original complete private source preprocessing, financial bank regeneration,
 GPU transfer and two checkpoint loads remain unexecuted. The helper must be
 qualified on those actual inputs before any downstream direct-edit versus
 training comparison can be claimed.
+
+The first source passed its three manufactured state controls but contained a
+strict-function preflight pin error: full text versus AST segment final-LF
+handling, and a65-hex transcription typo. The corrected source compares the
+exact1667-byte AST segment. A fourth control defines the authentic1668-byte
+function excerpt without invoking it or its financial/data globals. The old
+source and complete original control log are retained; no original private
+asset execution or financial-call qualification is inferred from these tests.

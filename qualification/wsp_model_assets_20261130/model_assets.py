@@ -19,7 +19,7 @@ import model_source
 
 SOURCE = dict(bytes=1401539, sha256="434c0cab40491d6049b44ee74d3b7ab57b07bd2676d2a6e365a7f2caf96ae3bb")
 FINANCIAL = dict(bytes=2614, sha256="2e3321948f99e6dfebd65d8ea11ab007ba5fca082fe8a6bc34a649a0330f5b28")
-STRICT = dict(bytes=1668, sha256="2921ccda22644e4ee551de76b450d471aed5e1c253ead6ea559df6dceb20f39f5")
+STRICT = dict(bytes=1667, sha256="6aeecf6d2687b665bd7b1b2473942ce39d01ab1f9cd7c348047b4d37a394e60a")
 DATA_SHA = "612f98bcaf3a61ade11e2504cd0da1620e254e5ad7006d791cd153c37944a65d"
 CHECKPOINTS = {
     "full": dict(bytes=4200045, sha256="79afa01977a492080f97022849071cdb5af9e29abea5445a7a51301a3de1fdd3"),

@@ -31,6 +31,18 @@ def fixture(arm="full"):
 
 
 class Controls(unittest.TestCase):
+    def test_original_strict_function_ast_segment_excludes_only_final_lf(self):
+        raw = Path("STRICT_FUNCTION_EXCERPT.py").read_bytes()
+        full = dict(bytes=1668, sha256="2921ccda22644e4ee551de76b450d471aed5e1c253ead6ea559df6dceb20f39f")
+        namespace = {}
+        receipt = model_source.execute_definitions(raw, full, namespace,
+            names=("strict_same_wall_option",))
+        self.assertEqual(receipt["definitions"][0]["definition_segment"], A.STRICT)
+        self.assertEqual(set(namespace), {"__builtins__", "strict_same_wall_option"})
+        self.assertFalse(receipt["original_top_level_executed"])
+        self.assertNotIn("report", namespace)
+        self.assertNotIn("fin", namespace)
+
     def test_whole30_tensor_torch_state_load_and_constructor_restore_rng(self):
         for arm in ("full", "noprice"):
             ns, state = fixture(arm)
