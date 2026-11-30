@@ -170,7 +170,8 @@ impl Fixture {
                 }],
                 environments: vec![TurnInputEnvironment {
                     environment_id: "primary".to_string(),
-                    cwd: PathUri::from_host_native_path(&self.workspace).checked("workspace uri")?,
+                    cwd: PathUri::from_host_native_path(&self.workspace)
+                        .checked("workspace uri")?,
                     is_primary: true,
                 }],
             },
