@@ -64,5 +64,12 @@ def main():
         group=get(result['third_cpu_encoder_seconds'],key)
         ti=np.mean([v['image'] for v in group]);tc=np.mean([v['caption'] for v in group])
         text.append(f"|{nm}|{ti:.4f}|{tc:.4f}|{512/ti:.1f}|{source['captions']/tc:.1f}|")
+    text[2:2]=[f"三个种子均完成 256 步 BP，纯边界双价网络在新图库上的图均衡双向 R@5 为 {pct(score('third','full'))}%。单独关闭看跌反馈力得到 {pct(score('third','no_put'))}%，将两个价格冻结为初始参考值得到 {pct(score('third','constant'))}%。完整网络确实能训练，两项预注册配对区间均未给出动态双价带来正向净增益的证据。直接 CCA 得到 {pct(score('third','cca'))}%，在本图库上明显高于完整网络。",'']
+    replay=HERE/'third-replay.json'
+    if replay.is_file():
+        verification=read(replay)
+        agg=max(v['aggregate'] for v in verification['errors'].values());per=max(v['per_image'] for v in verification['errors'].values())
+        text+=['','## 独立部署重放','',
+               f"从压缩归档重建全部 {verification['portable_models']} 个网络，并从训练封存的张量摘要验证身份。使用另一套多正例与并列处理实现重算新图库，聚合指标最大绝对差 {agg:.3g}，逐图最大差 {per:.3g}。用查询计数矩阵独立重算两个主要配对区间，最大误差 {verification['independent_signed_pair_bootstrap_error']:.3g}。完整数字保存在 third-replay.json。"]
     (HERE/'REPORT.zh.md').write_text('\n'.join(text)+'\n')
 if __name__=='__main__':main()
