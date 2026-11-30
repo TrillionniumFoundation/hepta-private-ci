@@ -17,21 +17,47 @@ use codex_code_mode::RuntimeResponse;
 use codex_code_mode::ToolInvocationFuture;
 use codex_code_mode::WaitOutcome;
 use codex_code_mode::WaitRequest;
+use codex_code_mode_host::GrpcCodeModeHost;
+use codex_code_mode_protocol::grpc::code_mode_host_server::CodeModeHostServer;
+use codex_code_mode_protocol::host::MAX_FRAME_BYTES;
 use pretty_assertions::assert_eq;
+use tokio::net::TcpListener;
 use tokio::sync::Semaphore;
 use tokio::time::timeout;
 use tokio_util::sync::CancellationToken;
+use tokio_util::task::AbortOnDropHandle;
+use tonic::transport::Server;
+use tonic::transport::server::TcpIncoming;
 
-#[path = "support/host.rs"]
-mod host;
 #[path = "support/recording_delegate.rs"]
 mod recording_delegate;
 
-use host::HostHarness;
 use recording_delegate::RecordingDelegate;
 use recording_delegate::cell_id;
 
 const TEST_TIMEOUT: Duration = Duration::from_secs(20);
+
+// These tests cover notification ordering over gRPC. grpc_tcp exercises the
+// executable's startup and output contract separately.
+async fn start_notification_host() -> Result<(
+    GrpcCodeModeSessionProvider,
+    AbortOnDropHandle<Result<(), tonic::transport::Error>>,
+)> {
+    let listener = TcpListener::bind("127.0.0.1:0")
+        .await
+        .context("bind notification test host")?;
+    let endpoint = format!("http://{}", listener.local_addr()?);
+    let incoming = TcpIncoming::from(listener).with_nodelay(Some(true));
+    let service = CodeModeHostServer::new(GrpcCodeModeHost::new())
+        .max_decoding_message_size(MAX_FRAME_BYTES)
+        .max_encoding_message_size(MAX_FRAME_BYTES);
+    let server = AbortOnDropHandle::new(tokio::spawn(
+        Server::builder()
+            .add_service(service)
+            .serve_with_incoming(incoming),
+    ));
+    Ok((GrpcCodeModeSessionProvider::new(endpoint), server))
+}
 
 struct BlockingNotificationDelegate {
     started: Semaphore,
@@ -131,8 +157,7 @@ async fn execute(
 
 #[tokio::test]
 async fn completed_cells_drain_pending_notifications_before_completion() -> Result<()> {
-    let host = HostHarness::start("grpc://127.0.0.1:0").await?;
-    let provider = GrpcCodeModeSessionProvider::new(host.endpoint);
+    let (provider, _server) = start_notification_host().await?;
     let delegate = Arc::new(BlockingNotificationDelegate::new());
     let session = provider
         .create_session(delegate.clone())
@@ -176,8 +201,7 @@ async fn completed_cells_drain_pending_notifications_before_completion() -> Resu
 
 #[tokio::test]
 async fn completed_waits_drain_pending_notifications_before_returning() -> Result<()> {
-    let host = HostHarness::start("grpc://127.0.0.1:0").await?;
-    let provider = GrpcCodeModeSessionProvider::new(host.endpoint);
+    let (provider, _server) = start_notification_host().await?;
     let delegate = Arc::new(BlockingNotificationDelegate::new());
     let session = provider
         .create_session(delegate.clone())
@@ -227,8 +251,7 @@ async fn completed_waits_drain_pending_notifications_before_returning() -> Resul
 
 #[tokio::test]
 async fn termination_cancels_pending_notifications() -> Result<()> {
-    let host = HostHarness::start("grpc://127.0.0.1:0").await?;
-    let provider = GrpcCodeModeSessionProvider::new(host.endpoint);
+    let (provider, _server) = start_notification_host().await?;
     let delegate = Arc::new(BlockingNotificationDelegate::new());
     let session = provider
         .create_session(delegate.clone())
@@ -274,8 +297,7 @@ async fn termination_cancels_pending_notifications() -> Result<()> {
 
 #[tokio::test]
 async fn oversized_notification_text_is_delivered_unchanged() -> Result<()> {
-    let host = HostHarness::start("grpc://127.0.0.1:0").await?;
-    let provider = GrpcCodeModeSessionProvider::new(host.endpoint);
+    let (provider, _server) = start_notification_host().await?;
     let delegate = Arc::new(RecordingDelegate::default());
     let session = provider
         .create_session(delegate.clone())

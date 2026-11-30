@@ -31,6 +31,8 @@ required_boundary_ids = [
   "final_use_approval_trust",
   "final_use_approval_verify",
   "final_use_revocation_feed_trust",
+  "final_use_revocation_feed_open_authority",
+  "final_use_revocation_feed_refresh_authority",
   "final_use_revocation_feed_apply",
   "final_use_revocation_convergence_trust",
   "final_use_revocation_convergence_verify",
@@ -150,7 +152,7 @@ id = "final_use_open_state"
 symbol = "FinalUseAuthority::open_state_dir"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn open_state_dir(", "pub fn open_state_dir_with_issuer_keys(", "InvalidTrust", "Store::open"]
-product_callers = ["codex-rs/hepta-agentd/src/automation_effect_host.rs", "codex-rs/hepta-agentd/src/bin/hepta-agentd-browser.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"]
+product_callers = ["codex-rs/hepta-agentd/src/automation_effect_host.rs", "codex-rs/hepta-agentd/src/bin/hepta-agentd-browser.rs", "codex-rs/hepta-contracts/src/final_use_control.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"]
 caller_markers = ["FinalUseAuthority", "verifying_key"]
 
 [[boundary]]
@@ -252,8 +254,26 @@ id = "final_use_revocation_feed_trust"
 symbol = "FinalUseRevocationFeedVerifier::new"
 definition_path = "codex-rs/hepta-contracts/src/final_use_control.rs"
 definition_markers = ["impl FinalUseRevocationFeedVerifier", "pub fn new(", "InvalidTrust"]
-product_callers = []
-caller_markers = []
+product_callers = ["codex-rs/hepta-matrixd/src/final_use.rs"]
+caller_markers = ["FinalUseRevocationFeedVerifier::new", "revocation_distributor_id", "revocation_verifying_key"]
+
+[[boundary]]
+id = "final_use_revocation_feed_open_authority"
+symbol = "FinalUseRevocationFeedVerifier::open_authority_from_feed"
+call_pattern = "revocation_verifier\\s*\\.\\s*open_authority_from_feed\\s*\\("
+definition_path = "codex-rs/hepta-contracts/src/final_use_control.rs"
+definition_markers = ["pub fn open_authority_from_feed(", "authenticated_receipt", "StaleRevocationHead"]
+product_callers = ["codex-rs/hepta-matrixd/src/final_use.rs"]
+caller_markers = ["revocation_verifier", "open_authority_from_feed", "RevocationFeed::open"]
+
+[[boundary]]
+id = "final_use_revocation_feed_refresh_authority"
+symbol = "FinalUseRevocationFeedVerifier::refresh_authority_from_feed"
+call_pattern = "revocation_verifier\\s*\\.\\s*refresh_authority_from_feed\\s*\\("
+definition_path = "codex-rs/hepta-contracts/src/final_use_control.rs"
+definition_markers = ["pub fn refresh_authority_from_feed(", "authenticated_receipt", "update_revocations"]
+product_callers = ["codex-rs/hepta-matrixd/src/final_use.rs"]
+caller_markers = ["revocation_verifier", "refresh_authority_from_feed", "valid_until_unix_ms"]
 
 [[boundary]]
 id = "final_use_revocation_feed_apply"

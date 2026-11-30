@@ -1123,7 +1123,8 @@ print('__complete__', flush=True)
     drop(writer);
     session.close_stdin();
 
-    let (output, code) = collect_output_until_exit(output_rx, exit_rx, /*timeout_ms*/ 5_000).await;
+    // Let the child's ten-second alarm report a stuck transfer before the harness times out.
+    let (output, code) = collect_output_until_exit(output_rx, exit_rx, /*timeout_ms*/ 12_000).await;
     assert_eq!(
         (code, String::from_utf8_lossy(&output).trim()),
         (0, "__complete__")

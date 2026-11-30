@@ -761,7 +761,15 @@ async fn concurrent_large_delegate_results_do_not_disconnect_a_backpressured_bul
         }
     })
     .await
-    .expect("concurrent large results should queue behind the blocked bulk writer");
+    .unwrap_or_else(|error| {
+        panic!(
+            "concurrent large results should queue behind the blocked bulk writer: {error:?}; queued_bulk_frames={}; started_delegates={}; connection_alive={}; driver_finished={}",
+            bulk_rx.len(),
+            delegate.started.load(Ordering::Acquire),
+            harness.alive.load(Ordering::Acquire),
+            harness.driver_task.is_finished(),
+        );
+    });
 
     let _unrelated = harness.start_cell(session, /*request_id*/ 3, "2").await;
     assert!(harness.alive.load(Ordering::Acquire));

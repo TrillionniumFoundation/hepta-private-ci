@@ -16,6 +16,9 @@ pub mod model_worker;
 pub mod final_use_authorizer;
 pub mod native_app_server;
 pub mod neuron_microbatch;
+pub mod runtime_codex_attempt;
+pub mod runtime_codex_quarantine;
+pub mod runtime_codex_thread_lifecycle;
 
 use std::error::Error as StdError;
 use std::fmt;

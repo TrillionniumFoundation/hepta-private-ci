@@ -90,7 +90,8 @@ fn codex_home_for_windows_sandbox_test(name: &str) -> anyhow::Result<TestCodexHo
 
 // Bazel shards are separate processes, so serial(codex_home) alone cannot
 // prevent simultaneous tests from reprovisioning the same machine-local users.
-fn lock_elevated_sandbox_test_accounts() -> anyhow::Result<File> {
+// Keep the path shared with the exec-server and windows-sandbox test fixtures.
+pub(super) fn lock_elevated_sandbox_test_accounts() -> anyhow::Result<File> {
     let app_data = dirs::data_local_dir().context("resolve Windows local application data")?;
     let file = OpenOptions::new()
         .read(true)

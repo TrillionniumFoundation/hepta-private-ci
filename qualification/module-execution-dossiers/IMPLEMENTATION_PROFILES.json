@@ -851,21 +851,21 @@
             "symbol": "recover_pending"
           },
           {
-            "path": "codex-rs/hepta-matrixd/src/send_observer.rs",
-            "symbol": "observe_send"
+            "path": "codex-rs/hepta-matrix-sdk/src/sync.rs",
+            "symbol": "commit_response"
           }
         ],
-        "stateAndRecovery": "MatrixRuntime uses MatrixDurableStore for inbox/thread/outbox recovery. The send-observer BTreeMap separately binds operation/transaction/server/session and keeps unknown sends indeterminate; its state is not a replacement durable sender.",
+        "stateAndRecovery": "MatrixRuntime uses MatrixDurableStore for durable inbox, thread, and outbox recovery. The SDK pins the send identity before transport and commits authoritative sync observations to the same store; transport acceptance alone does not settle delivery.",
         "testFiles": [
           "codex-rs/hepta-matrixd/src/runtime/tests.rs",
-          "codex-rs/hepta-matrixd/src/send_observer_tests.rs"
+          "codex-rs/hepta-matrix-sdk/tests/final_poll_regressions.rs"
         ],
         "runtimeDocuments": [
           "docs/modules/channel.matrix/IMPLEMENTATION_MAP.json",
           "docs/readiness/LANE_B_RUNTIME_COMPOSITION.md"
         ],
         "remainingWork": [
-          "Integrate send-observer state with the canonical durable transaction identity, then qualify enrolled homeserver/device transport, encryption, reconnect/redaction and restore."
+          "Qualify enrolled homeserver/device transport, encryption, reconnect/redaction and restore independently; the source mapping does not claim deployment acceptance."
         ]
       }
     },

@@ -1,6 +1,9 @@
 mod common;
+#[path = "environment/proxy_tests.rs"]
+mod proxy_tests;
 
 use std::collections::HashMap;
+use std::io::ErrorKind;
 use std::sync::Arc;
 use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
@@ -31,7 +34,9 @@ use tokio::time::sleep;
 use tokio::time::timeout;
 use tokio_tungstenite::accept_async;
 use tokio_tungstenite::connect_async;
+use tokio_tungstenite::tungstenite::Error as WebSocketError;
 use tokio_tungstenite::tungstenite::Message;
+use tokio_tungstenite::tungstenite::error::ProtocolError;
 use tokio_util::task::AbortOnDropHandle;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
@@ -176,29 +181,29 @@ async fn selected_capability_inspection_tracks_connection_recovery() -> anyhow::
     Ok(())
 }
 
-#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-#[serial_test::serial(remote_exec_server)]
-async fn capability_discovery_retries_executor_disconnect_within_same_request() -> anyhow::Result<()>
-{
-    let server = exec_server().await?;
-    let proxy_listener = TcpListener::bind("127.0.0.1:0").await?;
-    let proxy_websocket_url = format!("ws://{}", proxy_listener.local_addr()?);
-    let upstream_websocket_url = server.websocket_url().to_string();
-    let discovery_attempts = Arc::new(AtomicUsize::new(0));
-    let proxy_discovery_attempts = Arc::clone(&discovery_attempts);
-    let _proxy_task = AbortOnDropHandle::new(tokio::spawn(async move {
-        while let Ok((downstream, _)) = proxy_listener.accept().await {
-            let mut downstream = accept_async(downstream).await?;
-            let (mut upstream, _) = connect_async(&upstream_websocket_url).await?;
+async fn run_capability_discovery_proxy(
+    proxy_listener: TcpListener,
+    upstream_websocket_url: String,
+    proxy_discovery_attempts: Arc<AtomicUsize>,
+) -> anyhow::Result<()> {
+    while let Ok((downstream, _)) = proxy_listener.accept().await {
+        let mut downstream = accept_async(downstream)
+            .await
+            .context("capability proxy downstream handshake")?;
+        let (mut upstream, _) = connect_async(&upstream_websocket_url)
+            .await
+            .context("capability proxy upstream connection")?;
 
+        let connection_result: anyhow::Result<()> = async {
             loop {
                 tokio::select! {
                     message = downstream.next() => {
-                        let Some(message) = message.transpose()? else {
+                        let Some(message) = message.transpose().context("capability proxy downstream read")? else {
                             break;
                         };
                         if let Message::Text(message_text) = &message {
-                            let request = serde_json::from_str::<serde_json::Value>(message_text.as_ref())?;
+                            let request = serde_json::from_str::<serde_json::Value>(message_text.as_ref())
+                                .context("capability proxy downstream JSON")?;
                             if request.get("method").and_then(serde_json::Value::as_str)
                                 == Some(CAPABILITY_ROOTS_DISCOVER_METHOD)
                             {
@@ -209,19 +214,66 @@ async fn capability_discovery_retries_executor_disconnect_within_same_request() 
                                 sleep(Duration::from_secs(9)).await;
                             }
                         }
-                        upstream.send(message).await?;
+                        upstream.send(message).await.context("capability proxy forward upstream")?;
                     }
                     message = upstream.next() => {
-                        let Some(message) = message.transpose()? else {
+                        let Some(message) = message.transpose().context("capability proxy upstream read")? else {
                             break;
                         };
-                        downstream.send(message).await?;
+                        downstream.send(message).await.context("capability proxy forward downstream")?;
                     }
                 }
             }
+            Ok(())
         }
-        Ok::<(), anyhow::Error>(())
-    }));
+        .await;
+        if let Err(error) = connection_result {
+            if error
+                .downcast_ref::<WebSocketError>()
+                .is_some_and(is_proxy_connection_termination)
+            {
+                eprintln!("capability proxy connection ended: {error:#}");
+                continue;
+            }
+            return Err(error);
+        }
+    }
+    Ok::<(), anyhow::Error>(())
+}
+
+fn is_proxy_connection_termination(error: &WebSocketError) -> bool {
+    matches!(
+        error,
+        WebSocketError::ConnectionClosed
+            | WebSocketError::Protocol(ProtocolError::ResetWithoutClosingHandshake)
+    ) || matches!(
+        error,
+        WebSocketError::Io(error)
+            if matches!(
+                error.kind(),
+                ErrorKind::ConnectionReset
+                    | ErrorKind::ConnectionAborted
+                    | ErrorKind::BrokenPipe
+                    | ErrorKind::UnexpectedEof
+            )
+    )
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[serial_test::serial(remote_exec_server)]
+async fn capability_discovery_retries_executor_disconnect_within_same_request() -> anyhow::Result<()>
+{
+    let server = exec_server().await?;
+    let proxy_listener = TcpListener::bind("127.0.0.1:0").await?;
+    let proxy_websocket_url = format!("ws://{}", proxy_listener.local_addr()?);
+    let upstream_websocket_url = server.websocket_url().to_string();
+    let discovery_attempts = Arc::new(AtomicUsize::new(0));
+    let proxy_discovery_attempts = Arc::clone(&discovery_attempts);
+    let mut proxy_task = AbortOnDropHandle::new(tokio::spawn(run_capability_discovery_proxy(
+        proxy_listener,
+        upstream_websocket_url,
+        proxy_discovery_attempts,
+    )));
     let manager = Arc::new(
         EnvironmentManager::create_for_tests(
             Some(proxy_websocket_url),
@@ -233,7 +285,8 @@ async fn capability_discovery_retries_executor_disconnect_within_same_request() 
         .default_environment()
         .context("remote environment")?
         .info()
-        .await?;
+        .await
+        .context("initialize environment before discovery disconnect injection")?;
 
     let cache = Arc::new(ExecutorCapabilityDiscoveryCache::new(Arc::clone(&manager)));
     let skill_root = tempfile::tempdir()?;
@@ -245,16 +298,47 @@ async fn capability_discovery_retries_executor_disconnect_within_same_request() 
         },
     }];
 
-    let snapshot = timeout(
-        Duration::from_secs(12),
-        cache.snapshot(&selected_roots, &HashMap::new()),
-    )
+    let snapshot = timeout(Duration::from_secs(12), async {
+        let sandbox_contexts = HashMap::new();
+        tokio::select! {
+            snapshot = cache.snapshot(&selected_roots, &sandbox_contexts) => {
+                // Do not lose an already available proxy failure if both futures complete.
+                if proxy_task.is_finished() {
+                    (&mut proxy_task)
+                        .await
+                        .context("capability discovery proxy task failed")?
+                        .context("capability discovery proxy failed")?;
+                    anyhow::bail!("capability discovery proxy stopped during discovery");
+                }
+                Ok::<_, anyhow::Error>(snapshot)
+            }
+            result = &mut proxy_task => {
+                result
+                    .context("capability discovery proxy task failed")?
+                    .context("capability discovery proxy failed")?;
+                anyhow::bail!("capability discovery proxy stopped during discovery");
+            }
+        }
+    })
     .await
-    .context("capability discovery did not retry within the same request")?;
+    .context("capability discovery did not retry within the same request")?
+    .with_context(|| {
+        format!(
+            "capability discovery failed after {} discovery RPCs",
+            discovery_attempts.load(Ordering::SeqCst)
+        )
+    })?;
     let discovery = snapshot.roots()[0]
         .result
         .as_ref()
-        .map_err(|error| anyhow::anyhow!("{error}"))?;
+        .map_err(|error| anyhow::anyhow!("{error}"))
+        .with_context(|| {
+            format!(
+                "capability discovery failed after {} discovery RPCs; proxy finished: {}",
+                discovery_attempts.load(Ordering::SeqCst),
+                proxy_task.is_finished()
+            )
+        })?;
 
     assert_eq!(discovery.id, "recovering-skill");
     assert_eq!(

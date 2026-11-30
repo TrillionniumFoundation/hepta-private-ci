@@ -1710,7 +1710,9 @@ async fn guardian_receives_exact_trigger_for_single_network_request() -> Result<
 
     assert_eq!(
         guardian_network_triggers(&[&responses])?,
-        vec![("exec-network-single".to_string(), command)]
+        vec![("exec-network-single".to_string(), command)],
+        "captured exec-network-single output: {:?}",
+        responses.function_call_output_text("exec-network-single")
     );
 
     Ok(())

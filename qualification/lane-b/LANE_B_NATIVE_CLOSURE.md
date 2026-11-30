@@ -193,8 +193,8 @@ A homeserver event observation settles send terminality; App Server turn complet
 | Operation | Class | Owner entrypoint |
 |---|---|---|
 | `admit_event` | `owner_native` | `codex-rs/hepta-matrixd/src/runtime.rs` — `pub async fn process_event(` |
-| `prepare_send` | `owner_native` | `codex-rs/hepta-matrixd/src/send_observer.rs` — `pub fn prepare_send(` |
-| `observe_send` | `owner_native` | `codex-rs/hepta-matrixd/src/send_observer.rs` — `pub fn observe_send(` |
+| `prepare_send` | `owner_native` | `codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs` — `pub async fn dispatch_outbox_once<` |
+| `observe_send` | `owner_native` | `codex-rs/hepta-matrix-sdk/src/sync.rs` — `pub async fn commit_response(` |
 
 Remaining repository implementation gaps:
 

@@ -92,6 +92,8 @@ Adapters translate one registered contract, verify final payload and grant immed
 
 Configuration is immutable for one process generation. Changes affecting authority, schema, compatibility, model identity, objective semantics or resource policy create a new revision or generation. Hidden mutable singletons, unbounded queues and implicit store fallback are prohibited.
 
+Matrixd runs its inbound sync and local projection without an outbound authority configuration. Outbox delivery requires a private `final-use.json` (schema 2) in the agent's Matrix secrets directory, with the grant issuer's public key and Unix broker socket plus a distinct revocation distributor identity and public key. The distributor publishes a signed `final-use-revocations.json` by atomic replacement before expiry. An invalid, stale or rolled-back publication cannot authorize delivery; existing queued rows are not treated as sent. An unsigned schema-1 feed must be migrated to a signed feed before enabling the sender.
+
 ## 5. Contracts, ports and compatibility
 
 Produced contracts:
@@ -262,8 +264,8 @@ This receipt records repository source bindings for the current documentation ca
 | Operation | Native symbol | Source path | Tests |
 |---|---|---|---|
 | `admit_event` | `pub async fn process_event(` | `codex-rs/hepta-matrixd/src/runtime.rs` | `codex-rs/hepta-matrixd/src/tests.rs` |
-| `prepare_send` | `pub fn prepare_send(` | `codex-rs/hepta-matrixd/src/send_observer.rs` | `codex-rs/hepta-matrixd/src/send_observer_tests.rs` |
-| `observe_send` | `pub fn observe_send(` | `codex-rs/hepta-matrixd/src/send_observer.rs` | `codex-rs/hepta-matrixd/src/send_observer_tests.rs` |
+| `prepare_send` | `pub async fn dispatch_outbox_once<` | `codex-rs/hepta-matrix-sdk/src/outbound_v2/mod.rs` | `codex-rs/hepta-matrix-sdk/tests/final_poll_regressions.rs` |
+| `observe_send` | `pub async fn commit_response(` | `codex-rs/hepta-matrix-sdk/src/sync.rs` | `codex-rs/hepta-matrix-sdk/tests/final_poll_regressions.rs` |
 
 - Source identity: `sourceBase` is recorded in `IMPLEMENTATION_MAP.json`.
 - Consumer callsites and durable owner stores remain an explicit follow-up when not listed above.
