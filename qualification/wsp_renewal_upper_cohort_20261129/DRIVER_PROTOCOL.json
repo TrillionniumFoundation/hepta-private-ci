@@ -1,6 +1,6 @@
 {
   "schema": "hepta-fixed-upper-owned-cohort-protocol-v1",
-  "status": "DRAFT_NOT_EXECUTABLE",
+  "status": "FROZEN_FOR_ONE_STUDY",
   "scope": "One owned metadata preparation of the already selected fits11/23 and exact4276 seen-history union. No entropy, schedule sampling, graph, model, training or candidate selection.",
   "local_sources": {"upper_cohort":{"path":"upper_cohort.py","sha256":"f466536d075ab6ab6f82b4a6ad7071cfc1bafb807aaa1d6cd5d1d1e55dde1615"},"_entry":{"path":"run_upper_cohort.py","sha256":"096f6b7b3be3dc90bacb42fa5e833deff25348b73b3009bb75cdb40d55d148cd"},"_cohort_contract":{"path":"PROTOCOL.json","sha256":"4acc44252e450e1b560e374a042dbdba56260cd739c54992e23c1b20f5d354d5"},"_input_members":{"path":"INPUT_MEMBERS.json","sha256":"c1914a77a8aa8312ee65ef8249c70b941c490cc7e2547e0e013678d0455818c5"}},
   "original_source_commit": "def96748960a30eaf917bd43a368cfddddfd547f",
@@ -26,7 +26,10 @@
   "control_sources": {"test_owned_cohort.py":"215ca1186145f6da9554766c031d7075aeda495a47310a39e1ae75b3f1055392","test_upper_cohort.py":"8ffd053bba1d51aa722b369be04f63c1197c1df939e2a141c07b665a5ded2c46"},
   "control_dependency_sources": [{"commit":"def96748960a30eaf917bd43a368cfddddfd547f","path":"tools/hcsn/wsp_20261122_next/vendor/data_contract.py","sha256":"d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"},{"commit":"d5ac23486df84994db2f779a95e54da0455dc0fe","path":"qualification/wsp_renewal_fixed_b_cell_20261129/cell_archive.py","sha256":"6f1b4e80ec84c3617a9982e45fd3039aeef616be2f75b39ef17764b8778cf4e5"},{"commit":"d5ac23486df84994db2f779a95e54da0455dc0fe","path":"qualification/wsp_renewal_fixed_b_cell_20261129/cell_owned_prior.py","sha256":"5ad90a1b437e724a6c5215e0fc3061dc5464e815e1998e5af8079abc0ead3c4b"},{"commit":"d5ac23486df84994db2f779a95e54da0455dc0fe","path":"qualification/wsp_renewal_fixed_b_cell_20261129/cell_admission.py","sha256":"805f3595262e4b113a6daff5cafb2b299d3aafdc50dc067cbeeffbcf0815468c"},{"commit":"d5ac23486df84994db2f779a95e54da0455dc0fe","path":"qualification/wsp_renewal_fixed_b_cell_20261129/test_cell_owned_prior.py","sha256":"0c882fa9ac403faf45cc52a900fdc3dee76250e643ee4ac4b8c6a7d04e195257"}],
   "actual_entropy": 0,
-  "actual_private_input_reads": 0,
+  "actual_private_input_reads": 2,
   "actual_models": 0,
-  "production_promotions": 0
+  "production_promotions": 0,
+  "pre_execution_field_verification": {"artifact":"BP_FIELD_VERIFICATION.json","sha256":"16ff56a6bb4cb509c7c2a7a19b8e1d6880c741e5fd4e54737a7c7ef537eee739","original_result_complete_bytes":192770,"all_original_driver_fields_verified":true,"new_scientific_calls":0},
+  "historical_controls": {"source_commit":"607d68f803ee0e79b8bacb8ad51f54e87d7e0a73","run_id":46347957940,"job_id":141614640164,"tests":4,"conclusion":"PASS","source_status_then":"DRAFT_NOT_EXECUTABLE","rerun_after_metadata_freeze":false},
+  "private_input_read_scope": "Only original BP result and pinned public summary metadata were compared before freezing. No model decode or scientific call."
 }
