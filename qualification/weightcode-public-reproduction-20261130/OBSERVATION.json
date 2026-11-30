@@ -1,0 +1,326 @@
+{
+  "schema": "hepta-weightcode-independent-public-reproduction-v1",
+  "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+  "source_blob_count": 558,
+  "source_tar_sha256": "73eb072b7108c43fd8910b7fc89d6f2fd1114513289dd7897df8102834fde6d5",
+  "public_input_count": 19,
+  "original_attempts": [
+    {
+      "status": "FAILED",
+      "cpu_ns": 81064000,
+      "wall_ns": 213516060,
+      "request_sha256": "8de1fd7c3b732b2b0c957b541f0777bc65f283393add75ff2a440596e04fc889",
+      "profile_sha256": "aa62f34ab215b82799d55bda2092b1237544055d65a2a29f441e5c413615fe8e"
+    },
+    {
+      "status": "FAILED",
+      "cpu_ns": 2342030000,
+      "wall_ns": 1515884691,
+      "request_sha256": "fadd4bdea89fceccb0a1de262b67278eca34161b38167c72250a90649942a5d1",
+      "profile_sha256": "30d89148509b85812dd86174972b4644337f465dc04cc1d66bd313aa3d723ccc"
+    },
+    {
+      "status": "FAILED",
+      "cpu_ns": 72735992000,
+      "wall_ns": 20900784577,
+      "request_sha256": "f284a1b764b8f6311b26a700880d4d7d19854621b1a832deda7ff7a0709d83c3",
+      "profile_sha256": "7d53894094d67749728d0e166eee3956e96766102f5b64df1c3c3eaf1448e384"
+    },
+    {
+      "status": "COMPLETED",
+      "cpu_ns": 323668632000,
+      "wall_ns": 81716125033,
+      "request_sha256": "2efd2bd5f760533a1b8dfe4742aaf2bf6f94122cd2f5a60596dd9af988402044",
+      "profile_sha256": "6d14590c4528935a4165f07421f105f66a893e12876ed0ebd4f792d9bfd0e07e"
+    }
+  ],
+  "sum_tracked_execution_cpu_ns": 398827718000,
+  "sum_tracked_execution_wall_ns": 104346310361,
+  "bounded64_result": {
+    "schema": "operator-weightcode-bounded-forward-result-v1",
+    "profile": "explicit64-batch-and-nested-offline-sandbox",
+    "source_model_instance": "ncc5c260f",
+    "n_weights": 803975,
+    "replay": {
+      "session_id": "s9be29c2c302e4daa",
+      "program": "centroid_meanrow_floor.py",
+      "program_sha256": "b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320",
+      "runner": {
+        "python": "/tmp/weightcode-repro-f84b/sandbox-venv/bin/python",
+        "memory_bytes": 8589934592,
+        "threads": 4,
+        "tmpfs_bytes": 1073741824,
+        "bwrap": "/usr/bin/bwrap",
+        "max_output_chars": 30000,
+        "driver_sha256": "c6f5bbc07cf895af3b50fef2af168e56f26dbace2217ad1258932af0b7d7b0cb",
+        "file_size_limit_bytes": 268435456
+      },
+      "limits_source": "session.json",
+      "experience_content_sha256": "9806cdd3425e394089f2083f147c6a3957e97e54fac2923dee346838f3504255",
+      "deltas_sha256": "8057047b4015f31fd76ebc03411d0e5f8e0bac37ed747bdfe63354329fc3c005",
+      "tensors": [
+        "tok_emb.weight",
+        "head.weight",
+        "head.bias"
+      ],
+      "child_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+      "child_sha256_of_record": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+      "exact": true,
+      "n_changed": 257,
+      "n_changed_of_record": 257
+    },
+    "equivalence": {
+      "rows": 65,
+      "bit_identical_logits": true,
+      "max_absolute_difference": 0.0,
+      "wall_ns": 355375665,
+      "scope": "65 original experience rows, crosses 64 boundary; not full original-512 qualification"
+    },
+    "batch_variant": {
+      "schema": "operator-weightcode-bounded-forward-v1",
+      "source_model_instance": "ncc5c260f",
+      "parent_forward_sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+      "variant_forward_sha256": "cef8e4ad5c02b73fd1f7fd664ccdd8b0f90493081a6df7ed9edcc65a37edf1c5",
+      "change": "Only CHUNK=512 to CHUNK=64. All per-row Transformer operations, float64 arithmetic, float32 output, model weights, inputs, program, edit/retention limits and evaluation rows unchanged. New runtime profile, not original sandbox timing qualification.",
+      "ast_difference_only_chunk_constant": true,
+      "files": [
+        {
+          "path": "/tmp/weightcode-repro-f84b/bounded64-v1/instances/ncc5c260f/evidence.npz",
+          "bytes": 97430,
+          "sha256": "decf54ed4c76def059ae5c8482383476a34d86937a7e69db1fe74445f305e0eb"
+        },
+        {
+          "path": "/tmp/weightcode-repro-f84b/bounded64-v1/instances/ncc5c260f/forward.py",
+          "bytes": 5918,
+          "sha256": "cef8e4ad5c02b73fd1f7fd664ccdd8b0f90493081a6df7ed9edcc65a37edf1c5"
+        },
+        {
+          "path": "/tmp/weightcode-repro-f84b/bounded64-v1/instances/ncc5c260f/model.npz",
+          "bytes": 3234154,
+          "sha256": "f19aa83484a31a61c13843ef736b9f2451a233e1ee6c53e7c7955d19099b25bf"
+        },
+        {
+          "path": "/tmp/weightcode-repro-f84b/bounded64-v1/instances/ncc5c260f/model_spec.json",
+          "bytes": 15796,
+          "sha256": "817c54f5c87ad2fa362c900eb9c8dc4b578e73fd3997ee0655858e478b72b559"
+        },
+        {
+          "path": "/tmp/weightcode-repro-f84b/bounded64-v1/instances/ncc5c260f/private.json",
+          "bytes": 6008,
+          "sha256": "b59e3545abfee47dfa535ae8832a959896e84933d783c4144790cfb8c86e6cd1"
+        },
+        {
+          "path": "/tmp/weightcode-repro-f84b/bounded64-v1/instances/ncc5c260f/task.json",
+          "bytes": 5769,
+          "sha256": "53fca4e143b055b506ad704c49b288ce7d0c4720363faa79fafa4179b677814c"
+        }
+      ]
+    },
+    "new": {
+      "n": 2568,
+      "em_base": 0.0,
+      "em_child": 0.9980529595015576,
+      "fixed": 2563,
+      "broken": 0
+    },
+    "old": {
+      "n": 1000,
+      "em_base": 0.996,
+      "em_child": 0.996,
+      "fixed": 0,
+      "broken": 0
+    },
+    "gain_points": 99.80529595015575,
+    "clean_points": 0.0,
+    "matches_published_weights_and_scores": true,
+    "original512_runtime_qualified": false,
+    "new_blind_experiment": false,
+    "Hepta_adoption": false,
+    "BP_speed_comparison": false,
+    "program_and_patch_wall_ns": 54154818266,
+    "evaluation_wall_ns": 25580962806,
+    "total_payload_wall_ns": 81175455167
+  },
+  "preparation": {
+    "scope": "public paper reproduction setup only; no model inference or parameter editing",
+    "source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+    "wall_ns": 153820349074,
+    "files": [
+      {
+        "name": "records/sessions/s9be29c2c302e4daa/final/centroid_meanrow_floor.py",
+        "path": "/tmp/weightcode-repro-f84b/execution/downloads/hf/records/sessions/s9be29c2c302e4daa/final/centroid_meanrow_floor.py",
+        "bytes": 6851,
+        "sha256": "b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320"
+      },
+      {
+        "name": "records/sessions/s9be29c2c302e4daa/final/patch.json",
+        "path": "/tmp/weightcode-repro-f84b/execution/downloads/hf/records/sessions/s9be29c2c302e4daa/final/patch.json",
+        "bytes": 2053,
+        "sha256": "94f927f856464dbaa93d57fb73ad5e8ef1c58a2e53db17c99ac759291d64b44b"
+      },
+      {
+        "name": "records/sessions/s9be29c2c302e4daa/final/program_run.json",
+        "path": "/tmp/weightcode-repro-f84b/execution/downloads/hf/records/sessions/s9be29c2c302e4daa/final/program_run.json",
+        "bytes": 3824,
+        "sha256": "7b4d62f2b4162767b447df16cbe515bffddcafbd45002c6c59fab15c75e9bafb"
+      },
+      {
+        "name": "records/sessions/s9be29c2c302e4daa/final/selection.json",
+        "path": "/tmp/weightcode-repro-f84b/execution/downloads/hf/records/sessions/s9be29c2c302e4daa/final/selection.json",
+        "bytes": 5106,
+        "sha256": "50e29b5f96e5f252fef20ae1dc94cd5c17f35e732c39498df681b9a9503201ad"
+      },
+      {
+        "name": "records/sessions/s9be29c2c302e4daa/run.json",
+        "path": "/tmp/weightcode-repro-f84b/execution/downloads/hf/records/sessions/s9be29c2c302e4daa/run.json",
+        "bytes": 1910,
+        "sha256": "118bb98df45255513895edfb3a287b4c378a8b84682c93c26f303f0616cd95b6"
+      },
+      {
+        "name": "records/sessions/s9be29c2c302e4daa/session.json",
+        "path": "/tmp/weightcode-repro-f84b/execution/downloads/hf/records/sessions/s9be29c2c302e4daa/session.json",
+        "bytes": 26537,
+        "sha256": "13b7c8c87def4fc2becf896ed6208624bf060b822285790b97c4281804070d13"
+      },
+      {
+        "name": "weights/instances/ncc5c260f/evidence.npz",
+        "path": "/tmp/weightcode-repro-f84b/execution/downloads/hf/weights/instances/ncc5c260f/evidence.npz",
+        "bytes": 97430,
+        "sha256": "decf54ed4c76def059ae5c8482383476a34d86937a7e69db1fe74445f305e0eb"
+      },
+      {
+        "name": "weights/instances/ncc5c260f/forward.py",
+        "path": "/tmp/weightcode-repro-f84b/execution/downloads/hf/weights/instances/ncc5c260f/forward.py",
+        "bytes": 5919,
+        "sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0"
+      },
+      {
+        "name": "weights/instances/ncc5c260f/model.npz",
+        "path": "/tmp/weightcode-repro-f84b/execution/downloads/hf/weights/instances/ncc5c260f/model.npz",
+        "bytes": 3234154,
+        "sha256": "f19aa83484a31a61c13843ef736b9f2451a233e1ee6c53e7c7955d19099b25bf"
+      },
+      {
+        "name": "weights/instances/ncc5c260f/model_spec.json",
+        "path": "/tmp/weightcode-repro-f84b/execution/downloads/hf/weights/instances/ncc5c260f/model_spec.json",
+        "bytes": 15796,
+        "sha256": "817c54f5c87ad2fa362c900eb9c8dc4b578e73fd3997ee0655858e478b72b559"
+      },
+      {
+        "name": "weights/instances/ncc5c260f/private.json",
+        "path": "/tmp/weightcode-repro-f84b/execution/downloads/hf/weights/instances/ncc5c260f/private.json",
+        "bytes": 6008,
+        "sha256": "84221d868733d272904dd9bf3b3b36b617c22c36304345bf9e2f8a6cead36352"
+      },
+      {
+        "name": "weights/instances/ncc5c260f/task.json",
+        "path": "/tmp/weightcode-repro-f84b/execution/downloads/hf/weights/instances/ncc5c260f/task.json",
+        "bytes": 5769,
+        "sha256": "53fca4e143b055b506ad704c49b288ce7d0c4720363faa79fafa4179b677814c"
+      },
+      {
+        "name": "README.md",
+        "path": "/tmp/weightcode-repro-f84b/execution/downloads/scan/README.md",
+        "bytes": 5429,
+        "sha256": "a383edc2fcc023202b12cafcf937754a681637afbb4ac930ac577d2fa2036c53"
+      },
+      {
+        "name": "LICENSE",
+        "path": "/tmp/weightcode-repro-f84b/execution/downloads/scan/LICENSE",
+        "bytes": 1532,
+        "sha256": "5caff9408d400e1d9b271bf48b967154cdf6a37c16c965f91775da3af9291f67"
+      },
+      {
+        "name": "tasks.txt",
+        "path": "/tmp/weightcode-repro-f84b/execution/downloads/scan/tasks.txt",
+        "bytes": 4080388,
+        "sha256": "d824c7d9e9149ba497e25f701981dac79954e04bf670d22e5c209f076ac6c89f"
+      },
+      {
+        "name": "add_prim_split/tasks_train_addprim_jump.txt",
+        "path": "/tmp/weightcode-repro-f84b/execution/downloads/scan/add_prim_split/tasks_train_addprim_jump.txt",
+        "bytes": 2579619,
+        "sha256": "e3c78485692e028eed4205e1b8b3fd0e785ef2c12d45b5b89204dadf5b239e23"
+      },
+      {
+        "name": "add_prim_split/tasks_test_addprim_jump.txt",
+        "path": "/tmp/weightcode-repro-f84b/execution/downloads/scan/add_prim_split/tasks_test_addprim_jump.txt",
+        "bytes": 1531555,
+        "sha256": "8147ae2651422c701162e174d9d66158daa57858a26b30317ac61797118ac7a5"
+      },
+      {
+        "name": "template_split/tasks_train_template_around_right.txt",
+        "path": "/tmp/weightcode-repro-f84b/execution/downloads/scan/template_split/tasks_train_template_around_right.txt",
+        "bytes": 2558693,
+        "sha256": "d5d35d174d557645fc61f289424afa0d95fde21422c59a9819e2d0fcfa9d419f"
+      },
+      {
+        "name": "template_split/tasks_test_template_around_right.txt",
+        "path": "/tmp/weightcode-repro-f84b/execution/downloads/scan/template_split/tasks_test_template_around_right.txt",
+        "bytes": 1243177,
+        "sha256": "fc78a5d1077dc2c206d6c42ed89fb9022867618c3f331179bafd3ec1ca699474"
+      }
+    ]
+  },
+  "full_physical_cost_verified": false,
+  "program_search_cost_measured": false,
+  "BP_comparison": false,
+  "new_blind_experiment": false,
+  "Hepta_runtime_adoption": false,
+  "payment_authorized": false,
+  "original512_runtime_qualified": false,
+  "posthoc_explicit_grammar_control": {
+    "operator": {
+      "measurement_readback": {
+        "schema": "trnm-development-owned-evaluation-result-v2/readback",
+        "status": "COMPLETED",
+        "scope": "local-operator-execution-only",
+        "collector_wait_domain_reaped": true,
+        "command_success": true,
+        "caller_handoff_within_wall_cap": true,
+        "cpu_ns": 1463408000,
+        "wall_ns": 1215771100,
+        "gpu_ns": null,
+        "execution_authenticated": false,
+        "funded_contract_bound": false,
+        "cpu_budget_enforced": false,
+        "cost_completeness_verified": false,
+        "payment_authorized": false,
+        "final_use_authorized": false,
+        "production_activation": false,
+        "may_dispatch_again": false
+      },
+      "caller_wrapper_wall_ns": 1223866451,
+      "profile_sha256": "5a9318c42ed618b6014d2c5be3c0a3170c17440df92aaa6493f2aefdc007e6ce",
+      "request_sha256": "e45d3f714c2e4fb61afec8f66a31a1b7e5c3eccc2ac4f779585e03f08ffa6874",
+      "scope": "post-hoc explicit-grammar interpreter control with no model forward; not Hepta user adoption, blind confirmation, BP speed comparison, authenticated execution or payment"
+    },
+    "result": {
+      "schema": "posthoc-task-interpreter-sanity-control-v1",
+      "results": {
+        "new": {
+          "n": 2568,
+          "correct": 2568,
+          "exact_match": 1.0
+        },
+        "old": {
+          "n": 1000,
+          "correct": 1000,
+          "exact_match": 1.0
+        }
+      },
+      "test_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+      "program_training_steps": 0,
+      "model_forward_calls": 0,
+      "prediction_and_scoring_wall_ns": 45136069,
+      "total_payload_wall_ns": 1052016756,
+      "scope": "Task-specific interpreter of the full grammar explicitly given in the original model spec. Post-hoc sanity control, not a preregistered blind experiment, BP baseline or a general foundation model.",
+      "program_construction_cost_measured": false,
+      "Hepta_adoption": false,
+      "full_cost_comparison": false,
+      "payment_authorized": false
+    }
+  },
+  "sum_all_five_observed_execution_cpu_ns": 400291126000,
+  "sum_all_five_observed_execution_wall_ns": 105562081461
+}
