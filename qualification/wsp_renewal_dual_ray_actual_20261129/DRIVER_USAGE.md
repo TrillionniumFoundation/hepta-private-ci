@@ -1,6 +1,6 @@
 # Original saved necessary-ray owned execution
 
-This entry remains DRAFT until its exact source, protocol and original evidence pins are frozen. It accepts the same three-argument API as the already qualified owned scientific entry: `execute(config, origin, protocol_sha256)`. No new owner framework or numerical profile is introduced.
+This entry is FROZEN_FOR_ONE_STUDY after independent source review and the three manufactured owned controls. The only post-control change is metadata; the historical DRAFT refusal test remains evidence for its exact preceding source and protocol. It accepts the same three-argument API as the already qualified owned scientific entry: `execute(config, origin, protocol_sha256)`. No new owner framework or numerical profile is introduced.
 
 The generic entry stages the same six complete objects and all 178 original files before this driver. That cost, original artifact reads, model/H/graph loading, row reconstruction, exact arithmetic and packaging count toward the narrower **120 CPU seconds /150 wall seconds**. The original outer owner must separately attest complete waited scientific cost within both limits; its generic480/540 success alone is insufficient. Owner prefix and unmeasured transport/final tail stay separately recorded. There is one job, no continuation and no retries.
 
