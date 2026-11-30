@@ -1,0 +1,60 @@
+{
+  "schema": "hepta-upper-current-journal-contract-v1",
+  "status": "MANUFACTURED_FILE_CONTROLS_ONLY",
+  "base_commit": "dbca1adc0b171d23a39621630e3528f6bd21e349",
+  "source_sha256": {
+    "world_journal.py": "00e16e58fd42725b581ad0e1ff93de7f96d88bf137ce7acdc97ec2fe579694d9",
+    "test_world_journal.py": "c5e1f6df1602d568a0119284024c10944b5bfbf1042b036d4286744c8120e4d1"
+  },
+  "paired_dependencies": {
+    "qualification/wsp_renewal_upper_paired_20261129/paired_world.py": "79e06d5f109364f81dbd0a1de4d574aadf14e3e71717616efbce248c02f8752e",
+    "qualification/wsp_renewal_upper_paired_20261129/paired_retention.py": "34ae5ce20b293615f4e4320e990a716018b2924aabae6d24546f3ac479383aa0",
+    "qualification/wsp_renewal_upper_paired_20261129/test_paired_world.py": "c059f3f05b1fb3a7fb0be626bdbeba6947ad08db4ebc632eac7b89fae904df31"
+  },
+  "original_sources": [
+    {
+      "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+      "path": "tools/hcsn/wsp_20261122_next/vendor/data_contract.py",
+      "sha256": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+    },
+    {
+      "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+      "path": "tools/hcsn/wsp_20261122_next/vendor/own_context.py",
+      "sha256": "0832db7699646a8ff7cf5daff4696972884a82f0ec89c2b29f8d5f435ca5d64a"
+    },
+    {
+      "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+      "path": "tools/hcsn/wsp_20261122_next/vendor/value_graph.py",
+      "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+    },
+    {
+      "commit": "d5ac23486df84994db2f779a95e54da0455dc0fe",
+      "path": "qualification/wsp_renewal_exact_certificate_20261129/exact_dag_certificate.py",
+      "sha256": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458"
+    }
+  ],
+  "file_cap_bytes": 33554432,
+  "api": [
+    "Journal(path,index,public,work,budget)",
+    "register(name,value); checkpoint(stage,prefix_or_None)",
+    "Journal(prefix) synchronous paired sink",
+    "recover(complete_bytes,work,budget)"
+  ],
+  "serialization": "Fixed magic then (kind:u8,length:u64le,sha256(header+payload),payload) frames. B frames store content-addressed payload; C frames name the complete available state. F64 scalars are exact words, arrays carry actual dtype/shape/bytes, JSON references are resolved without pickle.",
+  "durability": "A callback returns only after an actual fsync of CURRENT. A failed/unknown fsync is not retried; outer qualification must treat it as failure. Hard exit may leave incomplete/uncommitted tail; reader reports it and keeps the last complete checkpoint, without authorizing resume or sample replacement.",
+  "caller_contract": "Single owner/caller; registered construction objects immutable; source/numeric/head authority belongs to the frozen outer. Register and checkpoint each returned construction result before any subsequent scientific call. Only a complete final WORLD_COMPLETED checkpoint with no invalid/uncommitted tail can be grouped.",
+  "cost": "All append attempts/completions/bytes, blob hash bytes, frames, fsyncs and checkpoints are counted. Stored work snapshot precedes its own fsync/return; outer final ledger must retain live counts and whole CPU/wall. Actual model cost is unchanged, but persistence is not free.",
+  "new_controls": [
+    "complete original-fixture arrays and X/H retention",
+    "third-arm failure plus incomplete-tail recovery",
+    "real child hard exit before third policy DP",
+    "actual fsync then lost acknowledgement without retry",
+    "signed zero/nonfinite returned words plus cap/budget refusal"
+  ],
+  "actual_checkpoint_inputs": 0,
+  "actual_fresh_entropy": 0,
+  "actual_new_worlds": 0,
+  "source_authority_authenticated": false,
+  "production_adoption": false,
+  "still_required": "Group atomic writer, full512-world run_batch/source/4-job owner integration and final resource/source freeze. This stage never authorizes the scientific entropy draw."
+}
