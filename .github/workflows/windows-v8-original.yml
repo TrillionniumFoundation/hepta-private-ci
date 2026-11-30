@@ -110,13 +110,43 @@ jobs:
           (out / 'source-after.json').write_text(json.dumps(after, indent=2) + '\n')
           assert after == before
           subprocess.run(['git', 'diff', '--exit-code'], check=True)
+          import re
+          rust_targets = {
+              'v8-poc:v8-poc-unit-tests',
+              'code-mode-runtime:code-mode-runtime-jit-test',
+              'code-mode-runtime:code-mode-runtime-unit-tests',
+              'code-mode-host:code-mode-host-grpc-test',
+              'code-mode-host:code-mode-host-grpc_notifications-test',
+              'code-mode-host:code-mode-host-grpc_tcp-test',
+              'code-mode-host:code-mode-host-stdio-test',
+              'code-mode-host:code-mode-host-unit-tests',
+              'code-mode-host:code-mode-host-websocket-test',
+          }
+          # main.rs has no libtest cases; Bazel still executes its binary test target.
+          binary_target = 'code-mode-host:codex-code-mode-host-bin-unit-tests'
+          passed_targets = rust_targets | {binary_target}
+          skipped_targets = {target + '-windows-cross' for target in rust_targets
+                             if target.endswith('-test')}
+          expected = {target: 'PASSED' for target in passed_targets}
+          expected.update({target: 'SKIPPED' for target in skipped_targets})
+          summary = re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]', '', (out / 'bazel.log').read_text(encoding='utf-8'))
+          rows = re.findall(r'^//codex-rs/([^:\s]+:[^\s]+)\s+(PASSED|SKIPPED|FAILED|TIMEOUT|FLAKY|NO STATUS|INCOMPLETE|FAILED TO BUILD)\b',
+                            summary, re.MULTILINE)
+          assert len(rows) == len(expected) and dict(rows) == expected, (rows, expected)
+          seen = set()
           for owner in ('v8-poc', 'code-mode-runtime', 'code-mode-host'):
               logs = list((out / 'testlogs' / owner).rglob('test.log'))
               assert logs, f'missing complete original {owner} test output'
               for path in logs:
-                  log = path.read_text()
-                  assert '[FATAL:' not in log
-                  assert 'test result: ok.' in log
+                  target = owner + ':' + path.relative_to(out / 'testlogs' / owner).parts[0]
+                  assert target in expected, f'unexpected test log {path}'
+                  log = path.read_text(encoding='utf-8')
+                  assert '[FATAL:' not in log and 'test result: FAILED' not in log, path
+                  if target != binary_target:
+                      assert 'test result: ok.' in log, path
+                  seen.add(target)
+          assert passed_targets <= seen, passed_targets - seen
+          (out / 'target-status.json').write_text(json.dumps(dict(rows), indent=2) + '\n')
           PY
       - name: Preserve all original V8 owner observations
         if: always()
