@@ -1,0 +1,109 @@
+{
+ "schema": "hepta-upper-whole-world-batch-contract-v1",
+ "status": "MANUFACTURED_INTEGRATION_ONLY",
+ "base_commit": "c1346f2dc85a0e53775f7795791841f2377ba396",
+ "source_sha256": {
+  "world_groups.py": "59fb2b799e2b01d193770bb83e566dbedc8efbe6ffed661713f2f1dfe21d4741",
+  "run_batch.py": "e6148ed1c6238692f4f918eba44e8c461f61e4bc1f97aec95e83950490b2ce66",
+  "test_world_groups.py": "2a9fe1fe914f64e253f818fba746ca9afb4d97b8805491acc90ab281eac687f5",
+  "test_run_batch.py": "b538cca2c9c8de48dfb67b48bc6b9b38dac5b5d5aa1beb0db485738390c42bfc"
+ },
+ "dependencies": {
+  "qualification/wsp_renewal_upper_batch_20261130/world_journal.py": "00e16e58fd42725b581ad0e1ff93de7f96d88bf137ce7acdc97ec2fe579694d9",
+  "qualification/wsp_renewal_upper_paired_20261129/paired_world.py": "79e06d5f109364f81dbd0a1de4d574aadf14e3e71717616efbce248c02f8752e",
+  "qualification/wsp_renewal_upper_paired_20261129/paired_retention.py": "34ae5ce20b293615f4e4320e990a716018b2924aabae6d24546f3ac479383aa0",
+  "qualification/wsp_renewal_upper_paired_20261129/test_paired_world.py": "c059f3f05b1fb3a7fb0be626bdbeba6947ad08db4ebc632eac7b89fae904df31",
+  "qualification/wsp_renewal_upper_cohort_20261129/upper_schedule.py": "58e6e6c9340fea0b0cf288cee9834d5c6be73c99a1608b8bd4ba3f329a1b303f",
+  "qualification/wsp_renewal_upper_cohort_20261129/upper_cohort.py": "f466536d075ab6ab6f82b4a6ad7071cfc1bafb807aaa1d6cd5d1d1e55dde1615"
+ },
+ "original_sources": [
+  {
+   "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+   "path": "tools/hcsn/wsp_20261122_next/vendor/data_contract.py",
+   "sha256": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+  },
+  {
+   "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+   "path": "tools/hcsn/wsp_20261122_next/vendor/own_context.py",
+   "sha256": "0832db7699646a8ff7cf5daff4696972884a82f0ec89c2b29f8d5f435ca5d64a"
+  },
+  {
+   "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+   "path": "tools/hcsn/wsp_20261122_next/vendor/value_graph.py",
+   "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+  },
+  {
+   "commit": "d5ac23486df84994db2f779a95e54da0455dc0fe",
+   "path": "qualification/wsp_renewal_exact_certificate_20261129/exact_dag_certificate.py",
+   "sha256": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458"
+  },
+  {
+   "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+   "path": "tools/hcsn/wsp_20261122_next/vendor/public_sampling.py",
+   "sha256": "ba9a39e0581bbbbae41c4bf4b30b4acd14553c932752afb385851905b4fc2de7"
+  }
+ ],
+ "fixed_batch": {
+  "worlds": 512,
+  "states": 312500,
+  "strata": [
+   [
+    11,
+    "IID"
+   ],
+   [
+    11,
+    "OOD"
+   ],
+   [
+    23,
+    "IID"
+   ],
+   [
+    23,
+    "OOD"
+   ]
+  ],
+  "seed_bytes": 16384,
+  "entropy_draws": 0,
+  "arms": [
+   "KEEP",
+   "SEALED_DIRECT",
+   "SEALED_BP_RAW_DESCRIPTIVE"
+  ],
+  "world_state_cap": "Original authenticated protocol value; bounded by remaining stratum state allowance. Never a result-dependent replacement."
+ },
+ "retention": {
+  "artifacts": 32,
+  "group_slots": 29,
+  "group_file_bytes": 67108864,
+  "all_group_bytes": 469762048,
+  "current_world_bytes": 33554432,
+  "manifest_bytes": 4194304,
+  "ledger_bytes": 4194304,
+  "scientific_output_bytes": 511705088,
+  "scientific_plus_logs_controller_bytes": 536870912,
+  "temporary_group_bytes": 67108864,
+  "temporary_metadata_bytes": 4194304,
+  "working_peak_including_log_reservation_bytes": 608174080,
+  "minimum_workspace_bytes": 671088640
+ },
+ "order": "Replay all512 from supplied presealed seed partition and compare full schedule-table bytes/SHA before graph; fixed heads and ball; construct original graph once and retain return; original data_contract serializable/canonical JSON roundtrip; original features and hidden once; original paired three arms; verify complete CURRENT; rewrite/verify/fsync complete whole-world group; replace/fsync directory; manifest+ledger fsync; only then clear CURRENT.",
+ "failure": "No retry, continuation, replacement, re-selection or more entropy. A group/metadata acknowledgement can be unknown after its actual effect; CURRENT stays until the durable group/manifest/ledger sequence has returned. Partial graph/phase may have only its started record and actual live work prefix. Final original owner/collection decides completeness.",
+ "cost": "Every original call, returned phase, replay, state, exact radius, journal operation, group member verification and bytes is counted; whole CPU/wall supplied by the fixed outer includes all copying/hash/serialization/fsync/failed work. Group rewriting is not free. An in-flight operation after hard termination is unknown, not zero.",
+ "scope": "Executable scientific loop and file retention, conditional on the outer source/cohort/all-schedule/numeric/resource/original-owner authentication. Source flags remain false; no production claim or study authorization.",
+ "controls": [
+  "complete whole-file grouping and greedy cap",
+  "group rename acknowledgement loss",
+  "manifest/ledger acknowledgement loss before CURRENT clear",
+  "incomplete world and retention refusal",
+  "full512 manufactured original hidden/head/F64+exactDP and byte archives",
+  "second graph failure after complete first world",
+  "third arm failure preserving two arms",
+  "presealed schedule mismatch before any graph"
+ ],
+ "actual_checkpoints": 0,
+ "actual_scientific_entropy": 0,
+ "actual_new_worlds": 0,
+ "required_next": "Frozen source/cohort/history/all2048 schedules and complete four-job official owner/collection glue; full input/source authority and actual state cap. Never start scientific graphs from this conditional module alone."
+}
