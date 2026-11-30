@@ -1,0 +1,30 @@
+name: WSP selected fit53 reconstruction interface controls
+on:
+  push:
+    branches: [research/wsp-fit53-selected-rebuild-20261130-4cbd]
+    paths:
+      - qualification/wsp_fit53_selected_reconstruction_20261130/*.py
+      - .github/workflows/wsp-fit53-selected-rebuild.yml
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Public manufactured NumPy environment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/rebuild53"
+          "$RUNNER_TEMP/rebuild53/bin/python" -m pip install --disable-pip-version-check numpy==2.3.5
+      - name: Exact source admission and three new interface controls
+        working-directory: qualification/wsp_fit53_selected_reconstruction_20261130
+        run: |
+          "$RUNNER_TEMP/rebuild53/bin/python" -B run_controls.py
