@@ -42,7 +42,7 @@ def main():
     torch.set_num_threads(1);torch.set_num_interop_threads(1)
     train,dev,_=fit.transfer.data(a,False);x,y=fit.transfer.data(a,True)
     seal=load_json(a.out/'seal.json');clocks=load_json(a.out/'score-clocks.json')
-    rows=[];forces=[];pred={};nll={};quant={}
+    rows=[];forces=[];pred={};nll={}
     for row in seal:
         a.seed=row['seed'];a.arm=row['arm'];nm=f'{a.seed}-{a.arm}'
         weight=a.out/(nm+'.pt');assert fit.transfer.digest(weight)==row['sha256']
@@ -68,7 +68,6 @@ def main():
                 if kind=='a2':assert m['logits']==actual['logits']
                 dz=np.abs(np.array(m['logits'])-zv).max()
                 m.pop('logits');m.pop('labels')
-                if 'layer_distributions' in m:quant[a.seed,kind]=m['layer_distributions']
                 forces.append(dict(seed=a.seed,new_kind=kind,max_abs_logit_change=float(dz),
                     changed_decisions=int(np.sum(np.argmax(diag_logits(net,x),axis=1)!=pred[a.seed,a.arm])),**m))
     rng=np.random.default_rng(21239)

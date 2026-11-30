@@ -1,0 +1,33 @@
+{
+  "device": "cpu",
+  "torch": "2.6.0+cpu",
+  "cuda_version": null,
+  "device_name": "cpu",
+  "checkpoint_sha256": "b7749abac79d5171d47bdceb9ef007367db552854abc89b138f54636a0f58106",
+  "batch": 8,
+  "frames": 30,
+  "native_cpu_loss": 0.7796355655745628,
+  "native_cpu_step_seconds": 0.11330311800338677,
+  "records": [
+    {
+      "parameter_dtype": "torch.float64",
+      "transport_matrix_exponential_dtype": "float64",
+      "loss": 0.7796355655745631,
+      "full_step_forward_backward_seconds": 0.41556531300011557,
+      "max_abs_frame_logit_error": 5.062616992290714e-14,
+      "max_abs_gradient_error": 4.884981308350689e-15,
+      "relative_gradient_l2_error": 1.7170598253795935e-15,
+      "held_constant_parameter_count": 172
+    },
+    {
+      "parameter_dtype": "torch.float32",
+      "transport_matrix_exponential_dtype": "float64",
+      "loss": 0.7796356678009033,
+      "full_step_forward_backward_seconds": 0.3602011090006272,
+      "max_abs_frame_logit_error": 3.959068433090351e-06,
+      "max_abs_gradient_error": 6.222779194153816e-07,
+      "relative_gradient_l2_error": 1.5949560441097671e-07,
+      "held_constant_parameter_count": 172
+    }
+  ]
+}
