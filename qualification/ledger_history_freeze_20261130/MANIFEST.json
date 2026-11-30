@@ -1,0 +1,242 @@
+{
+  "schema": "historical-freeze-qualification-v1",
+  "base": "d28e19fb275915ec6336ca8c0e2a4d87ad871975",
+  "scope": "Native ledger package on d28; no later stacked branch or Agentd integration execution claimed.",
+  "archive": {
+    "path": "qualification/ledger_history_freeze_20261130/observations.tar.xz",
+    "bytes": 117056,
+    "sha256": "69ea263f9e0c6a2ca0632776eda3879983b03b19675244e34d7331de2ee5a22c"
+  },
+  "archive_member_count": 38,
+  "readme": {
+    "path": "qualification/ledger_history_freeze_20261130/README.md",
+    "bytes": 6126,
+    "sha256": "3ecdee86fd76528131df97eba046f57a83931a925df271d6cf396d6abd7fee17"
+  },
+  "source": [
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+      "tested_sha256": "32d7725f78b6fbfda65e4d01cbdad099615519834cc6d96b3b8fdf868c0870f2",
+      "final_sha256": "32d7725f78b6fbfda65e4d01cbdad099615519834cc6d96b3b8fdf868c0870f2",
+      "final_bytes": 48356,
+      "final_lines": 1250,
+      "tested_formatted_equals_final": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production_history.rs",
+      "tested_sha256": "3a62f1b017ba7ab760ac979a3517b15a9cf018280e28bbfda85f6d0bcd8b67e7",
+      "final_sha256": "0c989df8f9d34a9639eaf8a44863d39fed1bcc441f69c204f0512e41ef98c4f7",
+      "final_bytes": 4927,
+      "final_lines": 113,
+      "tested_formatted_equals_final": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production_history_tests.rs",
+      "tested_sha256": "d35a2d78d274031470bb58b62e71abe0e5acef9dd1e77fadb861266e9639f36f",
+      "final_sha256": "cf8c5311ac50d41ece4f26a4030885210833e82679b3826ce1f3684264e02fa8",
+      "final_bytes": 18730,
+      "final_lines": 554,
+      "tested_formatted_equals_final": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/dataset_ledger_binding_tests.rs",
+      "tested_sha256": "58044f22b5a89a3e2dc5cde70a9d4c14cbf77554e81316f9169b026012ce9788",
+      "final_sha256": "58044f22b5a89a3e2dc5cde70a9d4c14cbf77554e81316f9169b026012ce9788",
+      "final_bytes": 11384,
+      "final_lines": 305,
+      "tested_formatted_equals_final": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/lib.rs",
+      "tested_sha256": "f4517a2be8b68f7acdd2bea57f8a57245bf06cc95761305e55706adc05f5f516",
+      "final_sha256": "f4517a2be8b68f7acdd2bea57f8a57245bf06cc95761305e55706adc05f5f516",
+      "final_bytes": 8324,
+      "final_lines": 202,
+      "tested_formatted_equals_final": true
+    }
+  ],
+  "source_line_delta": {
+    "added": 675,
+    "removed": 0
+  },
+  "test_result": {
+    "passed": 131,
+    "failed": 0,
+    "new_method_count": 7,
+    "original_ignored": [
+      {
+        "name": "production::tests::growth::signed_product_history_curve_append_lookup_reopen_and_exact_retry",
+        "reason": "target-host signed writer growth curve; execute explicitly with --ignored",
+        "source": "codex-rs/hepta-learning-ledger/src/production_growth_tests.rs"
+      }
+    ],
+    "linux_only_added_method": "production::tests::dataset_ledger_binding_tests::history::historical_freeze_refuses_real_io_poison_and_unwitnessed_commit_until_owner_retry",
+    "profile": "unchanged Cargo default test; nextest local; default features; --retries 0"
+  },
+  "runs": [
+    {
+      "name": "native-attempt1",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-learning-ledger",
+        "--retries",
+        "0"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 33.270489861002716,
+      "child_cpu_seconds": 37.231207,
+      "max_rss_kib": 349276,
+      "source_changed": false
+    },
+    {
+      "name": "native-final",
+      "command": [
+        "just",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-learning-ledger",
+        "--retries",
+        "0"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 6.12822560800123,
+      "child_cpu_seconds": 11.671382999999999,
+      "max_rss_kib": 288864,
+      "source_changed": false
+    },
+    {
+      "name": "fix-final",
+      "command": [
+        "just",
+        "fix",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-learning-ledger"
+      ],
+      "exit_code": 101,
+      "wall_seconds": 10.995336644999043,
+      "child_cpu_seconds": 10.394784999999999,
+      "max_rss_kib": 246188,
+      "source_changed": false
+    },
+    {
+      "name": "fix-retry-original-profile",
+      "command": [
+        "just",
+        "fix",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-learning-ledger"
+      ],
+      "exit_code": 101,
+      "wall_seconds": 3.9555639250029344,
+      "child_cpu_seconds": 3.532744,
+      "max_rss_kib": 247220,
+      "source_changed": false
+    },
+    {
+      "name": "fix-after-migration",
+      "command": [
+        "just",
+        "fix",
+        "--locked",
+        "--offline",
+        "-p",
+        "codex-hepta-learning-ledger"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.917788885009941,
+      "child_cpu_seconds": 4.458973,
+      "max_rss_kib": 308852,
+      "source_changed": false
+    },
+    {
+      "name": "fmt-final",
+      "command": ["just", "fmt"],
+      "exit_code": 0,
+      "wall_seconds": 0.34359233899158426,
+      "child_cpu_seconds": 0.34679099999999996,
+      "max_rss_kib": 39976,
+      "source_changed": true
+    },
+    {
+      "name": "fmt-check-final",
+      "command": ["just", "fmt", "--check"],
+      "exit_code": 0,
+      "wall_seconds": 0.1817037479922874,
+      "child_cpu_seconds": 0.18309599999999998,
+      "max_rss_kib": 40680,
+      "source_changed": false
+    }
+  ],
+  "failed_fix_diagnosis": "Child signal 9, no Rust source error; kernel OOM cause not established.",
+  "successful_fix_changed_source": false,
+  "tests_rerun_after_fix_or_fmt": false,
+  "test_elf_retained_locally": [
+    {
+      "path": "/dev/shm/hepta-ledger-history-target-6b5e/debug/deps/codex_hepta_learning_ledger-1236c68d9d7ac1eb",
+      "sha256": "979ec57674aaa671450ad407e42047cfdaadf5e5d939a5151729bb12e517a77f",
+      "bytes": 26962168
+    }
+  ],
+  "compatibility": {
+    "codex-rs/hepta-learning-ledger/src/production.rs": {
+      "only_declared_module_or_export_added": true,
+      "original_sha256": "182ebc861129278f517278cefe66df3fb369c3b892ae3d73046ebd8be6341f7c"
+    },
+    "codex-rs/hepta-learning-ledger/src/dataset_ledger_binding_tests.rs": {
+      "only_declared_module_or_export_added": true,
+      "original_sha256": "b55a88b6f1201d1bf249b5031c56bc9e7831d93c09b01d64ff2ef8ad7041899f"
+    },
+    "codex-rs/hepta-learning-ledger/src/lib.rs": {
+      "only_declared_module_or_export_added": true,
+      "original_sha256": "1fd3d79cc128368c4201bac85b5e5f09d69918bca8fbc520f4b900ae731d1d86"
+    },
+    "codex-rs/hepta-learning-ledger/src/ledger.rs": {
+      "whole_file_unchanged": true,
+      "sha256": "391374c52e45a583347225ac2aa690d4a6f99f90e158f7c71a0f2e0b0c13410f"
+    },
+    "codex-rs/hepta-learning-ledger/src/signed_evidence.rs": {
+      "whole_file_unchanged": true,
+      "sha256": "9e79ac130de5f1aaec640448ed700eb9d5b5ae3d8a708c0163f7f414b55a25b2"
+    },
+    "codex-rs/hepta-learning-ledger/src/dataset_receipt_v3.rs": {
+      "whole_file_unchanged": true,
+      "sha256": "534799c43eb6cab7ede909139338efdd38fc024611284160b2959f9342980c78"
+    },
+    "codex-rs/hepta-learning-ledger/src/durable.rs": {
+      "whole_file_unchanged": true,
+      "sha256": "c11b2d6543370cc327e603d8ece7824f40153c06b3d6f3093263e3ebbde557e7"
+    },
+    "codex-rs/hepta-learning-ledger/src/segments.rs": {
+      "whole_file_unchanged": true,
+      "sha256": "756fc272a66e012c1dbe576210467be0ca88f24b56955283d433ff181653a7c7"
+    },
+    "codex-rs/hepta-learning-ledger/src/witness.rs": {
+      "whole_file_unchanged": true,
+      "sha256": "14cc698bf1cdf6f42e1162e80ddc8cbbdda44760af330a8a90cca169254134be"
+    },
+    "codex-rs/hepta-learning-ledger/src/production_tests.rs": {
+      "whole_file_unchanged": true,
+      "sha256": "d683e08989e859ffb499d89a79567530f7c3aab4f4cc188f118956ee3ee76886"
+    },
+    "codex-rs/hepta-learning-ledger/src/production_growth_tests.rs": {
+      "whole_file_unchanged": true,
+      "sha256": "87499f3ad6f7400d80be0bb198367bd39cc799b39ae723c025e4f3440447a38f"
+    }
+  },
+  "replay_limits": {
+    "prefix_records_max": 4096,
+    "canonical_frame_bytes_max": 8388608,
+    "not_rss_or_total_cpu_bound": true,
+    "every_prefix_record_counted_before_clone": true
+  }
+}
