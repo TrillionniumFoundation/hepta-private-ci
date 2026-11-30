@@ -1,0 +1,96 @@
+{
+  "dataset": "PickupGestureWiimoteZ",
+  "train": 50,
+  "test": 50,
+  "classes": [
+    "1",
+    "10",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "source_sha256": {
+    "PickupGestureWiimoteZ_TRAIN.ts": "4d303d9990df621c066fc454d62626e3721aed008462103500b86b1ac1ca92c8",
+    "PickupGestureWiimoteZ_TEST.ts": "a9109bce918e48ee0e924e9cf2fdfdc4de364a3d88ec5e8aa44399ff08b11361"
+  },
+  "weights_sha256": "25c86236216f6c2a6e0f878a59475b15a00244358ce71b5400748738a69015cc",
+  "variants": {
+    "native": {
+      "correct": 26,
+      "total": 50,
+      "ce": 1.5800926931314103,
+      "balanced_accuracy": 0.52,
+      "inverse_temperature": 11.137469257441099,
+      "prediction_sha256": "dacfd3bcb964e038ac0250f6a6bc8e642366684cd03e5df2767a7c707f0ca394",
+      "first_trajectory_dense_error": 1.9984014443252818e-15,
+      "source_checks": {
+        "mass": 4.107825191113079e-15,
+        "clipped_negative": 0.0
+      },
+      "held_checks": {
+        "mass": 3.885780586188048e-15,
+        "clipped_negative": 0.0
+      },
+      "train_feature_minmax": [
+        0.0026621046151311853,
+        0.8175041613080662
+      ],
+      "source_encode_s": 0.052636647000326775,
+      "held_encode_s": 0.0498585959940101,
+      "train_head_s": 0.002234794999822043
+    },
+    "half_wide": {
+      "correct": 27,
+      "total": 50,
+      "ce": 1.572978687976062,
+      "balanced_accuracy": 0.54,
+      "inverse_temperature": 10.54593146549516,
+      "prediction_sha256": "68914e9da2dcb1b774a8bd8b682a367ab70cd4fd9a5da0fe045faa8707b411db",
+      "first_trajectory_dense_error": 3.1086244689504383e-15,
+      "source_checks": {
+        "mass": 6.106226635438361e-15,
+        "clipped_negative": 2.2740383732693032e-17
+      },
+      "held_checks": {
+        "mass": 6.106226635438361e-15,
+        "clipped_negative": 2.2740383732693032e-17
+      },
+      "train_feature_minmax": [
+        0.0015739825327395294,
+        1.148052677394619
+      ],
+      "source_encode_s": 0.073932829000114,
+      "held_encode_s": 0.09419609999895329,
+      "train_head_s": 0.0012093300028936937
+    },
+    "quarter_wide": {
+      "correct": 27,
+      "total": 50,
+      "ce": 1.5732886909094088,
+      "balanced_accuracy": 0.54,
+      "inverse_temperature": 10.510990997205402,
+      "prediction_sha256": "68914e9da2dcb1b774a8bd8b682a367ab70cd4fd9a5da0fe045faa8707b411db",
+      "first_trajectory_dense_error": 1.7763568394002505e-15,
+      "source_checks": {
+        "mass": 3.774758283725532e-15,
+        "clipped_negative": 2.202761301749132e-17
+      },
+      "held_checks": {
+        "mass": 3.774758283725532e-15,
+        "clipped_negative": 2.202761301749132e-17
+      },
+      "train_feature_minmax": [
+        0.0015397335218042367,
+        1.1581540568413846
+      ],
+      "source_encode_s": 0.21396119100245414,
+      "held_encode_s": 0.1842485579982167,
+      "train_head_s": 0.0014860820010653697
+    }
+  }
+}

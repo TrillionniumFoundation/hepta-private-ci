@@ -1,0 +1,90 @@
+{
+  "dataset": "BasicMotions",
+  "train": 40,
+  "test": 40,
+  "classes": [
+    "Badminton",
+    "Running",
+    "Standing",
+    "Walking"
+  ],
+  "source_sha256": {
+    "BasicMotions_TRAIN.ts": "8dc43cc6306cb679c888c01e26f91772ac4441a916da43bac8b79734a538b9d6",
+    "BasicMotions_TEST.ts": "79213102bc6fca1a398ad98ce1185dff0208fa3d1465e687f48288946b0ff8dc"
+  },
+  "weights_sha256": "14be450d8d3445b4386c26984e39df34545ac24ce2c1be74143445a6b8fada50",
+  "variants": {
+    "native": {
+      "correct": 32,
+      "total": 40,
+      "ce": 0.47302337587744664,
+      "balanced_accuracy": 0.7999999999999999,
+      "inverse_temperature": 8.653325955649889,
+      "prediction_sha256": "4e1a619ea451cdaf0570bb12513ea4bddf85be57531ed208496de7ba65f139bb",
+      "first_trajectory_dense_error": 1.887379141862766e-15,
+      "source_checks": {
+        "mass": 4.6629367034256575e-15,
+        "clipped_negative": 0.0
+      },
+      "held_checks": {
+        "mass": 4.773959005888173e-15,
+        "clipped_negative": 0.0
+      },
+      "train_feature_minmax": [
+        0.005903251850282577,
+        0.7408339334956529
+      ],
+      "source_encode_s": 0.12854623600287596,
+      "held_encode_s": 0.1343820960028097,
+      "train_head_s": 0.002734376997977961
+    },
+    "half_wide": {
+      "correct": 31,
+      "total": 40,
+      "ce": 0.497728023160077,
+      "balanced_accuracy": 0.7749999999999999,
+      "inverse_temperature": 9.924433051439948,
+      "prediction_sha256": "ca4a0a901eea3043bf1801f45fdacc7ca60fa51214e7553b684179ad7d694dac",
+      "first_trajectory_dense_error": 2.609024107869118e-15,
+      "source_checks": {
+        "mass": 7.327471962526033e-15,
+        "clipped_negative": 2.846400306477419e-17
+      },
+      "held_checks": {
+        "mass": 7.438494264988549e-15,
+        "clipped_negative": 2.85304423616018e-17
+      },
+      "train_feature_minmax": [
+        0.004872331893866845,
+        1.1037647191222084
+      ],
+      "source_encode_s": 0.2628917920010281,
+      "held_encode_s": 0.2582336670020595,
+      "train_head_s": 0.0017034370030160062
+    },
+    "quarter_wide": {
+      "correct": 31,
+      "total": 40,
+      "ce": 0.504032741859616,
+      "balanced_accuracy": 0.7749999999999999,
+      "inverse_temperature": 9.881507894813968,
+      "prediction_sha256": "ca4a0a901eea3043bf1801f45fdacc7ca60fa51214e7553b684179ad7d694dac",
+      "first_trajectory_dense_error": 2.220446049250313e-15,
+      "source_checks": {
+        "mass": 6.8833827526759706e-15,
+        "clipped_negative": 2.9267830593747976e-17
+      },
+      "held_checks": {
+        "mass": 6.661338147750939e-15,
+        "clipped_negative": 2.8651242371271396e-17
+      },
+      "train_feature_minmax": [
+        0.004791467874092145,
+        1.1138327993703176
+      ],
+      "source_encode_s": 0.5234537379947142,
+      "held_encode_s": 0.5590576370013878,
+      "train_head_s": 0.0012519049996626563
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "dataset": "ItalyPowerDemand",
+  "train": 67,
+  "test": 1029,
+  "classes": [
+    "1",
+    "2"
+  ],
+  "source_sha256": {
+    "ItalyPowerDemand_TRAIN.ts": "341269cb7e6cef96846b30e774580beec79addb93848ba360145219115a74b7c",
+    "ItalyPowerDemand_TEST.ts": "26122451f87dd0387ef90b18bc8a86c041371b8a1c068004922b939971247144"
+  },
+  "weights_sha256": "ea6c324aaeb80bde7d695afe95b2d9989dcfba4d03bf030a0e8a8a4e3840b86f",
+  "variants": {
+    "native": {
+      "correct": 936,
+      "total": 1029,
+      "ce": 0.24712182570778493,
+      "balanced_accuracy": 0.9098270547168956,
+      "inverse_temperature": 23.570842976065016,
+      "prediction_sha256": "86e392da7f536a35a665927fc14086123cbff4be4d61fdfbc27d48ea8ef55dcc",
+      "first_trajectory_dense_error": 1.887379141862766e-15,
+      "source_checks": {
+        "mass": 3.6637359812630166e-15,
+        "clipped_negative": 0.0
+      },
+      "held_checks": {
+        "mass": 4.107825191113079e-15,
+        "clipped_negative": 0.0
+      },
+      "train_feature_minmax": [
+        0.006843711227389343,
+        0.7641337386905824
+      ],
+      "source_encode_s": 0.08761621399753494,
+      "held_encode_s": 0.8059380419945228,
+      "train_head_s": 0.002161841999622993
+    },
+    "half_wide": {
+      "correct": 932,
+      "total": 1029,
+      "ce": 0.24296581414418023,
+      "balanced_accuracy": 0.9059454191033138,
+      "inverse_temperature": 21.96506920855814,
+      "prediction_sha256": "18b7402e24599c774dfc873affec751393488d281f97d4f9afadd3562c56a08a",
+      "first_trajectory_dense_error": 3.552713678800501e-15,
+      "source_checks": {
+        "mass": 5.88418203051333e-15,
+        "clipped_negative": 2.3595927435904152e-17
+      },
+      "held_checks": {
+        "mass": 6.772360450213455e-15,
+        "clipped_negative": 2.593358952501822e-17
+      },
+      "train_feature_minmax": [
+        0.0058672442206720524,
+        0.9119053650318779
+      ],
+      "source_encode_s": 0.10013066099782009,
+      "held_encode_s": 1.4127947899978608,
+      "train_head_s": 0.001746005000313744
+    },
+    "quarter_wide": {
+      "correct": 932,
+      "total": 1029,
+      "ce": 0.24340989117289213,
+      "balanced_accuracy": 0.9059454191033138,
+      "inverse_temperature": 21.85207931953632,
+      "prediction_sha256": "18b7402e24599c774dfc873affec751393488d281f97d4f9afadd3562c56a08a",
+      "first_trajectory_dense_error": 2.1094237467877974e-15,
+      "source_checks": {
+        "mass": 3.9968028886505635e-15,
+        "clipped_negative": 2.477928853764029e-17
+      },
+      "held_checks": {
+        "mass": 4.218847493575595e-15,
+        "clipped_negative": 2.715071607470253e-17
+      },
+      "train_feature_minmax": [
+        0.005750551009509744,
+        0.912753646536061
+      ],
+      "source_encode_s": 0.23993205599981593,
+      "held_encode_s": 3.9860725280013867,
+      "train_head_s": 0.0014459969970630482
+    }
+  }
+}

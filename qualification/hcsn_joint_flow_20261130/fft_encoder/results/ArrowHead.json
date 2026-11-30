@@ -1,0 +1,89 @@
+{
+  "dataset": "ArrowHead",
+  "train": 36,
+  "test": 175,
+  "classes": [
+    "0",
+    "1",
+    "2"
+  ],
+  "source_sha256": {
+    "ArrowHead_TRAIN.ts": "a83c470aaf611a5f5284377cce27a5fc9f6292bc3d110257b0fd4905ced5ee72",
+    "ArrowHead_TEST.ts": "5417dab42626d41df5e435bb22458c2df40dfad4bcd3b59559bbe72e20e84904"
+  },
+  "weights_sha256": "b47dde7e13ee002c7fbd07a4a8f0c2b2aa039696dbce85919174c65fbc2f062a",
+  "variants": {
+    "native": {
+      "correct": 110,
+      "total": 175,
+      "ce": 1.0986122750302243,
+      "balanced_accuracy": 0.6189043842858445,
+      "inverse_temperature": 1e-06,
+      "prediction_sha256": "b47ba76f06678e7f0f83534cc50caa477f69753393c433e9afc1c4288d401e47",
+      "first_trajectory_dense_error": 2.3314683517128287e-15,
+      "source_checks": {
+        "mass": 3.9968028886505635e-15,
+        "clipped_negative": 0.0
+      },
+      "held_checks": {
+        "mass": 3.774758283725532e-15,
+        "clipped_negative": 0.0
+      },
+      "train_feature_minmax": [
+        0.012104373961982101,
+        0.715783409149317
+      ],
+      "source_encode_s": 0.07670102099655196,
+      "held_encode_s": 0.16584225399856223,
+      "train_head_s": 0.0017411079970770516
+    },
+    "half_wide": {
+      "correct": 97,
+      "total": 175,
+      "ce": 1.098612271983983,
+      "balanced_accuracy": 0.5386017682982408,
+      "inverse_temperature": 1e-06,
+      "prediction_sha256": "8754eb6f2a11ba8897efada08aa489e031e234335f2ca105e4c4e1c26ddb8f59",
+      "first_trajectory_dense_error": 3.774758283725532e-15,
+      "source_checks": {
+        "mass": 6.217248937900877e-15,
+        "clipped_negative": 2.3358555519249957e-17
+      },
+      "held_checks": {
+        "mass": 6.439293542825908e-15,
+        "clipped_negative": 3.1053332778626576e-17
+      },
+      "train_feature_minmax": [
+        0.008072380972708857,
+        0.9134248070105911
+      ],
+      "source_encode_s": 0.07891144000313943,
+      "held_encode_s": 0.2738825310007087,
+      "train_head_s": 0.0008975149976322427
+    },
+    "quarter_wide": {
+      "correct": 98,
+      "total": 175,
+      "ce": 1.0986122719643263,
+      "balanced_accuracy": 0.5448910764743414,
+      "inverse_temperature": 1e-06,
+      "prediction_sha256": "e3501bfa22a9694df3ca2bf8a9deb80a2f6fecd85a2c8335585fd39b3ecccd64",
+      "first_trajectory_dense_error": 1.609823385706477e-15,
+      "source_checks": {
+        "mass": 3.774758283725532e-15,
+        "clipped_negative": 2.344146071385258e-17
+      },
+      "held_checks": {
+        "mass": 3.9968028886505635e-15,
+        "clipped_negative": 2.579874052343103e-17
+      },
+      "train_feature_minmax": [
+        0.008028732495953577,
+        0.9139686976986813
+      ],
+      "source_encode_s": 0.1559753930050647,
+      "held_encode_s": 0.578584700000647,
+      "train_head_s": 0.0008648139992146753
+    }
+  }
+}

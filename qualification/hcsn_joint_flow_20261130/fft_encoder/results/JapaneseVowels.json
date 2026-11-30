@@ -1,0 +1,95 @@
+{
+  "dataset": "JapaneseVowels",
+  "train": 270,
+  "test": 370,
+  "classes": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "source_sha256": {
+    "JapaneseVowels_TRAIN.ts": "68a430eabd919cc77f40b1f5f3bc0dcafacc1486bca9260785aeb7d262cc78cd",
+    "JapaneseVowels_TEST.ts": "b3d41d6a0ca3bcad3afb9ca7d4365382aa51341e2e58bae2a574babdda5b9462"
+  },
+  "weights_sha256": "f0a6e16a811d2e7215f2f2cafe4e747ba4e95ee74f18490c632af3bcf4adade3",
+  "variants": {
+    "native": {
+      "correct": 359,
+      "total": 370,
+      "ce": 0.07100529004147889,
+      "balanced_accuracy": 0.9699813645753578,
+      "inverse_temperature": 14.214826866837848,
+      "prediction_sha256": "164351edc46cf302bfb1fa598a93ce33855924095bbdc9c71ed83856a9fc1164",
+      "first_trajectory_dense_error": 1.3322676295501878e-15,
+      "source_checks": {
+        "mass": 4.884981308350689e-15,
+        "clipped_negative": 0.0
+      },
+      "held_checks": {
+        "mass": 4.884981308350689e-15,
+        "clipped_negative": 0.0
+      },
+      "train_feature_minmax": [
+        0.0022733451541298933,
+        0.8539915902220685
+      ],
+      "source_encode_s": 0.9039227469984326,
+      "held_encode_s": 1.071291800995823,
+      "train_head_s": 0.006047943003068212
+    },
+    "half_wide": {
+      "correct": 359,
+      "total": 370,
+      "ce": 0.07038044088570805,
+      "balanced_accuracy": 0.9699813645753578,
+      "inverse_temperature": 13.628155398063448,
+      "prediction_sha256": "4f9ff45fa02bd92f5e9e010c70aefb5645cf00239acd52abbbded650bfabe558",
+      "first_trajectory_dense_error": 3.774758283725532e-15,
+      "source_checks": {
+        "mass": 6.5503158452884236e-15,
+        "clipped_negative": 3.3985800915657375e-17
+      },
+      "held_checks": {
+        "mass": 6.5503158452884236e-15,
+        "clipped_negative": 3.426560554348993e-17
+      },
+      "train_feature_minmax": [
+        0.0013496601619847168,
+        1.2602746039672201
+      ],
+      "source_encode_s": 4.258428911998635,
+      "held_encode_s": 5.148912926997582,
+      "train_head_s": 0.006366747998981737
+    },
+    "quarter_wide": {
+      "correct": 359,
+      "total": 370,
+      "ce": 0.07078206293700018,
+      "balanced_accuracy": 0.9699813645753578,
+      "inverse_temperature": 13.563728376824953,
+      "prediction_sha256": "4f9ff45fa02bd92f5e9e010c70aefb5645cf00239acd52abbbded650bfabe558",
+      "first_trajectory_dense_error": 1.9984014443252818e-15,
+      "source_checks": {
+        "mass": 5.329070518200751e-15,
+        "clipped_negative": 2.960938908956428e-17
+      },
+      "held_checks": {
+        "mass": 5.995204332975845e-15,
+        "clipped_negative": 3.041548494546002e-17
+      },
+      "train_feature_minmax": [
+        0.0013182536887940783,
+        1.2903574812707208
+      ],
+      "source_encode_s": 6.352836728001421,
+      "held_encode_s": 10.769915360993764,
+      "train_head_s": 0.013587785004347097
+    }
+  }
+}

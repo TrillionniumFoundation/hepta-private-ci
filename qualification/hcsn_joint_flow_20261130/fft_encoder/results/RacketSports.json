@@ -1,0 +1,90 @@
+{
+  "dataset": "RacketSports",
+  "train": 151,
+  "test": 152,
+  "classes": [
+    "Badminton_Clear",
+    "Badminton_Smash",
+    "Squash_BackhandBoast",
+    "Squash_ForehandBoast"
+  ],
+  "source_sha256": {
+    "RacketSports_TRAIN.ts": "f5374faaaf6a1aad9ca2ec26d0e39ba61f26b8a6d6bf1766a691027c1ca6f023",
+    "RacketSports_TEST.ts": "c8179bbde0e45f41218ce4a46258524ae7abca7d0e7e45f4424a23d1b1d98d8d"
+  },
+  "weights_sha256": "d685860da49e14ab3e467bef8058bc01f48f8658e7e816bc496fe0a0dacec34c",
+  "variants": {
+    "native": {
+      "correct": 122,
+      "total": 152,
+      "ce": 0.45451619253507536,
+      "balanced_accuracy": 0.8190406976744187,
+      "inverse_temperature": 8.480514872624969,
+      "prediction_sha256": "dfc6acbe7ef0f025f0206306ade7c85cd333f1a80b39f9a86a058781b970d260",
+      "first_trajectory_dense_error": 1.887379141862766e-15,
+      "source_checks": {
+        "mass": 4.551914400963142e-15,
+        "clipped_negative": 0.0
+      },
+      "held_checks": {
+        "mass": 4.440892098500626e-15,
+        "clipped_negative": 0.0
+      },
+      "train_feature_minmax": [
+        0.002176661233148979,
+        0.8083692595339874
+      ],
+      "source_encode_s": 0.3385003079965827,
+      "held_encode_s": 0.32990928099752637,
+      "train_head_s": 0.00330987099732738
+    },
+    "half_wide": {
+      "correct": 124,
+      "total": 152,
+      "ce": 0.4573514956378547,
+      "balanced_accuracy": 0.8315406976744186,
+      "inverse_temperature": 7.805487986056953,
+      "prediction_sha256": "db9ffa387b75e23042aa031c5c2e1b468dc4642ccfdb3e660c31d94775d31056",
+      "first_trajectory_dense_error": 2.3314683517128287e-15,
+      "source_checks": {
+        "mass": 6.8833827526759706e-15,
+        "clipped_negative": 4.22416632927401e-17
+      },
+      "held_checks": {
+        "mass": 6.661338147750939e-15,
+        "clipped_negative": 2.9154497910009026e-17
+      },
+      "train_feature_minmax": [
+        0.0015717669245433222,
+        1.153349837734537
+      ],
+      "source_encode_s": 0.8534388920015772,
+      "held_encode_s": 0.8626263740006834,
+      "train_head_s": 0.0021765650017187
+    },
+    "quarter_wide": {
+      "correct": 124,
+      "total": 152,
+      "ce": 0.4567351331901212,
+      "balanced_accuracy": 0.8315406976744186,
+      "inverse_temperature": 7.792578227066154,
+      "prediction_sha256": "db9ffa387b75e23042aa031c5c2e1b468dc4642ccfdb3e660c31d94775d31056",
+      "first_trajectory_dense_error": 2.3314683517128287e-15,
+      "source_checks": {
+        "mass": 5.329070518200751e-15,
+        "clipped_negative": 2.7178385821910325e-17
+      },
+      "held_checks": {
+        "mass": 5.329070518200751e-15,
+        "clipped_negative": 2.7075753236851738e-17
+      },
+      "train_feature_minmax": [
+        0.0015337638058487153,
+        1.1637790913402117
+      ],
+      "source_encode_s": 3.3287465690009412,
+      "held_encode_s": 3.163006217997463,
+      "train_head_s": 0.014627173004555516
+    }
+  }
+}
