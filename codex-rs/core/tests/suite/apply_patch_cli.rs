@@ -2102,6 +2102,174 @@ index 0000000000000000000000000000000000000000..ce013625030ba8dba906f756967f9e9c
     Ok(())
 }
 
+// These cases require a Windows executor and a POSIX controller. A local
+// Windows path would not exercise the foreign PathUri permission projection.
+#[cfg(unix)]
+#[derive(Clone, Copy, Debug)]
+enum ForeignPatchCase {
+    ReadOnlyNever,
+    ReadOnlyApproved,
+    ReadOnlyDenied,
+    WorkspaceWrite,
+}
+
+#[cfg(unix)]
+#[test_case(ForeignPatchCase::ReadOnlyNever; "read_only_never")]
+#[test_case(ForeignPatchCase::ReadOnlyApproved; "read_only_approved")]
+#[test_case(ForeignPatchCase::ReadOnlyDenied; "read_only_denied")]
+#[test_case(ForeignPatchCase::WorkspaceWrite; "workspace_write")]
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn apply_patch_foreign_windows_permissions(case: ForeignPatchCase) -> Result<()> {
+    skip_if_no_network!(Ok(()));
+    skip_if_no_remote_env!(Ok(()));
+    if !core_test_support::is_wine_exec_test_environment() {
+        eprintln!("foreign Windows permission test requires the Wine executor");
+        return Ok(());
+    }
+
+    let harness = apply_patch_harness_with(|builder| {
+        builder.with_model("gpt-5.4").with_config(|config| {
+            config.approvals_reviewer = ApprovalsReviewer::User;
+        })
+    })
+    .await?;
+    let test = harness.test();
+    let cwd = &test.executor_environment().selection().cwd;
+    assert!(cwd.to_abs_path().is_err(), "expected a foreign Windows cwd");
+    assert!(cwd.join("foreign.txt")?.to_abs_path().is_err());
+
+    harness.write_file("foreign.txt", "before\n").await?;
+    let call_id = "foreign-patch-permissions";
+    let patch = "*** Begin Patch\n*** Update File: foreign.txt\n@@\n-before\n+after\n*** End Patch";
+    mount_apply_patch(&harness, call_id, patch, "done").await;
+
+    let (policy, profile) = match case {
+        ForeignPatchCase::ReadOnlyNever => (AskForApproval::Never, PermissionProfile::read_only()),
+        ForeignPatchCase::ReadOnlyApproved | ForeignPatchCase::ReadOnlyDenied => {
+            (AskForApproval::OnRequest, PermissionProfile::read_only())
+        }
+        ForeignPatchCase::WorkspaceWrite => {
+            (AskForApproval::Never, restrictive_workspace_write_profile())
+        }
+    };
+    let (sandbox_policy, permission_profile) =
+        turn_permission_fields(profile, test.config.cwd.as_path());
+    test.codex
+        .start_or_steer_turn(
+            TurnInputRequest::user_input(vec![UserInput::Text {
+                text: "apply the patch in the remote workspace".to_string(),
+                text_elements: Vec::new(),
+            }])
+            .with_thread_settings(ThreadSettingsOverrides {
+                approval_policy: Some(policy),
+                approvals_reviewer: Some(ApprovalsReviewer::User),
+                sandbox_policy: Some(sandbox_policy),
+                permission_profile,
+                ..Default::default()
+            }),
+        )
+        .await?;
+
+    let mut auto_approved = None;
+    let mut approval_seen = false;
+    let mut patch_success = None;
+    loop {
+        let event = wait_for_event(&test.codex, |event| {
+            matches!(
+                event,
+                EventMsg::PatchApplyBegin(_)
+                    | EventMsg::ApplyPatchApprovalRequest(_)
+                    | EventMsg::PatchApplyEnd(_)
+                    | EventMsg::TurnComplete(_)
+            )
+        })
+        .await;
+        match event {
+            EventMsg::PatchApplyBegin(begin) => {
+                assert_eq!(begin.call_id, call_id);
+                assert_eq!(auto_approved.replace(begin.auto_approved), None);
+            }
+            EventMsg::ApplyPatchApprovalRequest(approval) => {
+                assert_eq!(approval.call_id, call_id);
+                assert!(!approval_seen, "duplicate approval request");
+                assert_eq!(harness.read_file_text("foreign.txt").await?, "before\n");
+                let decision = match case {
+                    ForeignPatchCase::ReadOnlyApproved => ReviewDecision::Approved,
+                    ForeignPatchCase::ReadOnlyDenied => ReviewDecision::Denied {
+                        rejection: "test user denied the patch".to_string(),
+                    },
+                    _ => anyhow::bail!("unexpected approval request for {case:?}"),
+                };
+                approval_seen = true;
+                test.codex
+                    .submit(Op::PatchApproval {
+                        id: approval.call_id,
+                        decision,
+                    })
+                    .await?;
+            }
+            EventMsg::PatchApplyEnd(end) => {
+                assert_eq!(end.call_id, call_id);
+                assert_eq!(patch_success.replace(end.success), None);
+            }
+            EventMsg::TurnComplete(_) => break,
+            _ => anyhow::bail!("unexpected event returned by the patch event filter"),
+        }
+    }
+
+    let output = harness.apply_patch_output(call_id).await;
+    let contents = harness.read_file_text("foreign.txt").await?;
+    match case {
+        ForeignPatchCase::ReadOnlyNever => {
+            assert_eq!(
+                (auto_approved, approval_seen, patch_success),
+                (None, false, None)
+            );
+            assert!(
+                output.contains("patch rejected: writing outside of the project"),
+                "{output}"
+            );
+            assert_eq!(contents, "before\n");
+        }
+        ForeignPatchCase::ReadOnlyApproved => {
+            assert_eq!(
+                (auto_approved, approval_seen, patch_success),
+                (Some(false), true, Some(true))
+            );
+            assert!(
+                output.contains("Success. Updated the following files:"),
+                "{output}"
+            );
+            assert_eq!(contents, "after\n");
+        }
+        ForeignPatchCase::ReadOnlyDenied => {
+            assert_eq!(
+                (auto_approved, approval_seen, patch_success),
+                (Some(false), true, Some(false))
+            );
+            assert!(
+                !output.contains("Success. Updated the following files:"),
+                "{output}"
+            );
+            assert_eq!(contents, "before\n");
+        }
+        ForeignPatchCase::WorkspaceWrite => {
+            assert_eq!(
+                (auto_approved, approval_seen, patch_success),
+                (Some(true), false, Some(true))
+            );
+            assert!(
+                output.contains("Success. Updated the following files:"),
+                "{output}"
+            );
+            assert_eq!(contents, "after\n");
+        }
+    }
+    test.codex.shutdown_and_wait().await?;
+    eprintln!("HIA_FOREIGN_PATCH_ACTUAL_PASS {case:?}");
+    Ok(())
+}
+
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn apply_patch_turn_diff_tracks_local_and_remote_environment_paths() -> Result<()> {
     // TODO(anp): Remove after shared-cwd helpers use target-native paths.
