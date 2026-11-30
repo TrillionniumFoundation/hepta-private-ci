@@ -1,6 +1,6 @@
 {
   "schema": "hepta-seen437-numpy213-protocol-v1",
-  "status": "DRAFT_FOR_ONE_SEEN437_NUMPY213_PREFLIGHT",
+  "status": "FROZEN_FOR_ONE_SEEN437_NUMPY213_PREFLIGHT",
   "entry": "seen_run.run(config,out,budget,numeric_capsule)",
   "scope": "One new explicitly declared numerical-profile diagnostic on the complete already-seen fit11/world62/437-state case. No graph generation, target reconstruction, candidate construction or entropy.",
   "source_files": {
@@ -217,7 +217,32 @@
     "actual_source_loader_six_pin_contract": true,
     "numeric_library": "2.1.3",
     "actual_provider_profile_not_proven": true,
-    "results": null,
+    "results": {
+      "revision1": {
+        "source_commit": "9b4a7b5e6b44bff40167f73e755f6e9603fa49e1",
+        "run_id": 46473419044,
+        "job_id": 142041064891,
+        "tests": 3,
+        "result": "PASS",
+        "log": {
+          "bytes": 27869,
+          "sha256": "b1606c2ec77f5c995f03f854af05695282a766441e63b9544e8af88d900eb3b9"
+        },
+        "numeric_fixture_environment": "NumPy2.1.3/Python3.12.3"
+      },
+      "revision2": {
+        "source_commit": "50a365511a8fb1bcb5b00d8648ea95ccc2127b23",
+        "run_id": 46474429303,
+        "job_id": 142044635119,
+        "tests": 1,
+        "result": "PASS_NEW_FAILURE_AUDIT_ONLY",
+        "log": {
+          "bytes": 21436,
+          "sha256": "1c596d07e8c78714b7d6e847c5fa596767623f82d49e76e6acf2374a94a0bedf"
+        },
+        "old_three_controls_rerun": false
+      }
+    },
     "revision2_run_only_new_failure_audit_case": true
   },
   "actual_provider_profile": null,
@@ -274,7 +299,44 @@
         "seen_run.py"
       ],
       "old_three_controls_not_rerun": true,
-      "results": null
+      "results": {
+        "source_commit": "50a365511a8fb1bcb5b00d8648ea95ccc2127b23",
+        "run_id": 46474429303,
+        "job_id": 142044635119,
+        "tests": 1,
+        "result": "PASS_NEW_FAILURE_AUDIT_ONLY",
+        "log": {
+          "bytes": 21436,
+          "sha256": "1c596d07e8c78714b7d6e847c5fa596767623f82d49e76e6acf2374a94a0bedf"
+        },
+        "old_three_controls_rerun": false
+      }
     }
+  },
+  "independent_static_review": {
+    "reviewer": "runtime_wsp",
+    "schema": "hepta.seen437.numpy213.static-review.v1",
+    "source_commit": "50a365511a8fb1bcb5b00d8648ea95ccc2127b23",
+    "bytes": 3129,
+    "sha256": "03f4ab426b434acce54776b45e0a3c8ac4cc538096a3c4e44990876142d3831c",
+    "result": "NO_P0_P1_IDENTIFIED_IN_DECLARED_SCOPE_AFTER_CORRECTION",
+    "actual_tests_by_reviewer": 0
+  },
+  "freeze": {
+    "source_commit": "50a365511a8fb1bcb5b00d8648ea95ccc2127b23",
+    "metadata_only": true,
+    "scope": "Scientific source, exact original inputs, single seen case, numerical work and failure retention only. The separate new provider/entry/owner source and actual capsule must be qualified before the one execution.",
+    "control_tests_belong_to_original_DRAFT_phase": true,
+    "standalone_launch_authority": false,
+    "provider_authority_created_by_this_file": false,
+    "one_new_diagnostic_not_replay_of_old_failed_request": true,
+    "requirements": [
+      "Original source closure authenticated before imports",
+      "New CPython3.13/NumPy2.1.3 RN/gradual/affinity/thread/ELF capsule before scientific entry and after return",
+      "Same setup origin110CPU/135wall callback",
+      "New owner limits and original group/terminal/reap/cleanup result",
+      "Complete original output collection and final ACK/cost gate",
+      "No alternate inputs, profiles, worlds, heads, retries or entropy"
+    ]
   }
 }
