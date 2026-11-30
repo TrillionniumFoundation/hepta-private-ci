@@ -4,7 +4,7 @@
 
 ## 图和输入
 
-使用 #7284 原始壁传播、递归反馈、内生违约壁、权益、双格点复位以及真实 #7500 有限体积单元。两个隐藏层各4个单元和12个空间格，每步0.1秒，按原参数插值两个端点的权益；另一条通道用相同壁及 (K=B(1+1/\gamma)) 的永续美式看跌。两臂都使用这份价格表。下层发往上层的只有原来的对数壁，单元内部按上一拍群体质量、价格和发火反馈演化。顶层对原有四个物理读数产生每拍分数，再平均100拍分数预测活动类别。精确参照使用仓内原生带状 Poisson 数值解；实验臂仅替换有限体积输运及其导数为正的 C¹ B 样条表（格距 .05），不截断时间梯度。每臂优化24次 Adam。数据为六个真实手表轴，官方40段训练录制中按类分32段拟合、8段开发，40段官方留出。三组留出是同一批录制，参与者共4人，不构成120名独立对象。[原图](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/896a2432ce7170cdd6ee2c39be4b830d3f83ae61/qualification/hcsn-reference/hepta_spiking/network.py) · [数据说明](https://www.timeseriesclassification.com/description.php?Dataset=BasicMotions) · [事前协议](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/cae7d6d4c291f9e3415ff4e1fd5f96ca44b71911/qualification/hcsn_prospective_walls_20261130/spline_transport/training/PROTOCOL.md)
+使用 #7284 原始壁传播、递归反馈、内生违约壁、权益、双格点复位以及真实 #7500 有限体积单元。两个隐藏层各4个单元和12个空间格，每步0.1秒，按原参数插值两个端点的权益；另一条通道用相同壁及 $K=B(1+1/\gamma)$ 的永续美式看跌。两臂都使用这份价格表。下层发往上层的只有原来的对数壁，单元内部按上一拍群体质量、价格和发火反馈演化。顶层对原有四个物理读数产生每拍分数，再平均100拍分数预测活动类别。精确参照使用仓内原生带状 Poisson 数值解；实验臂仅替换有限体积输运及其导数为正的 C¹ B 样条表（格距 .05），不截断时间梯度。每臂优化24次 Adam。数据为六个真实手表轴，官方40段训练录制中按类分32段拟合、8段开发，40段官方留出。三组留出是同一批录制，参与者共4人，不构成120名独立对象。[原图](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/896a2432ce7170cdd6ee2c39be4b830d3f83ae61/qualification/hcsn-reference/hepta_spiking/network.py) · [数据说明](https://www.timeseriesclassification.com/description.php?Dataset=BasicMotions) · [事前协议](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/cae7d6d4c291f9e3415ff4e1fd5f96ca44b71911/qualification/hcsn_prospective_walls_20261130/spline_transport/training/PROTOCOL.md)
 
 ## 首轮真实训练与同权重动力学
 
@@ -16,7 +16,7 @@
 
 冷进程包括 Python/Torch 导入、创建模型、编译底层 C、缓存臂的405结点制表、全层 BP、拟合/开发/测试评分、权重及日志写盘和退出。FP64 单 CPU 线程。每次重新建表约23–25毫秒，每表547,560字节。不同的实验环境或同一主机上的负载会改变时钟。
 
-单独锁定每个已训练的原生检查点，在两种输运下逐拍运行同一输入，对两层与全部40段测试录制比较状态。三种子合并的最大活跃质量 (L^1) 差为 .001139，权益价格最大绝对差 .05033，看跌价格最大差 .00666，逐拍类别分数最大差 .000799。输出分类均无改变。首轮六份已存权重冷加载后对全部留出 logits 逐元素完全复现；以 SciPy 从归档 logits 独立重算所有集合 NLL 的最大绝对差为 (4.45\times10^{-16})。本图实际观察到的漂移范围超过 [−6,6]，事前建立的 [−10,10] 表覆盖全部已测输入。先前外给漂移的核级时钟不能代替此处的全训练冷时钟。
+单独锁定每个已训练的原生检查点，在两种输运下逐拍运行同一输入，对两层与全部40段测试录制比较状态。三种子合并的最大活跃质量 $L^1$ 差为 .001139，权益价格最大绝对差 .05033，看跌价格最大差 .00666，逐拍类别分数最大差 .000799。输出分类均无改变。首轮六份已存权重冷加载后对全部留出 logits 逐元素完全复现；以 SciPy 从归档 logits 独立重算所有集合 NLL 的最大绝对差为 $4.45\times10^{-16}$。本图实际观察到的漂移范围超过 [−6,6]，事前建立的 [−10,10] 表覆盖全部已测输入。先前外给漂移的核级时钟不能代替此处的全训练冷时钟。
 
 ## 九对额外独立进程
 
