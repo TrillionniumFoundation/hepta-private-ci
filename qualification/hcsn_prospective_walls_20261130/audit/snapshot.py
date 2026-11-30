@@ -1,4 +1,4 @@
-"""Re-read one immutable main archive, its Git tree, and the current advertised refs."""
+"""Read one immutable shallow Git snapshot and enumerate its live remote references."""
 import collections
 import datetime
 import hashlib
@@ -6,53 +6,57 @@ import json
 import os
 import re
 import subprocess
-import sys
-import tarfile
-import urllib.request
+import tempfile
 
-REPO = 'TrillionniumFoundation/hepta-private-ci'
-MAIN = '67303c23bf170fc0d9193865455efd0d262e9e1b'
-def download(url):
-    return urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'hcsn-scientific-recheck'}),timeout=180)
-def main():
-    with download('https://api.github.com/repos/'+REPO+'/git/trees/'+MAIN+'?recursive=1') as stream:
-        tree=json.load(stream)
-    assert tree['truncated'] is False
-    paths={r['path']:r for r in tree['tree'] if r['type']=='blob'}
-    seen=set()
-    unique={}
-    matches=[]
-    term=re.compile(rb'hcsn|hepta continuous spiking|he[-_ ]xiong|continuous[-_ ]free[-_ ]boundary|rollover risk and credit risk',re.I)
-    with download('https://codeload.github.com/'+REPO+'/tar.gz/'+MAIN) as raw:
-        with tarfile.open(fileobj=raw,mode='r|gz') as archive:
-            for member in archive:
-                if member.isdir(): continue
-                name=member.name.partition('/')[2]
-                if name not in paths or name in seen: raise ValueError(name)
-                if member.issym():
-                    data=os.fsencode(member.linkname)
-                elif member.isfile():
-                    data=archive.extractfile(member).read()
-                else: raise ValueError((name,member.type))
-                oid=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
-                assert oid==paths[name]['sha'] and len(data)==paths[name]['size'],name
-                unique[oid]=(len(data),hashlib.sha256(data).hexdigest())
-                seen.add(name)
-                if b'\0' not in data and term.search(data): matches.append(name)
-    if set(paths)!=seen: raise RuntimeError(sorted(set(paths)-seen)[:25])
-    ident=hashlib.sha256(''.join('%s\t%s\t%s\n'%(oid,*unique[oid]) for oid in sorted(unique)).encode()).hexdigest()
-    refs=subprocess.run(['git','ls-remote','https://github.com/'+REPO+'.git'],capture_output=True,check=True,timeout=180).stdout
-    pairs=[s.decode().split('\t') for s in refs.splitlines()]
+REPO = "https://github.com/TrillionniumFoundation/hepta-private-ci.git"
+MAIN = "67303c23bf170fc0d9193865455efd0d262e9e1b"
+TERM = re.compile(rb"hcsn|hepta continuous spiking|he[-_ ]xiong|continuous[-_ ]free[-_ ]boundary|rollover risk and credit risk",re.I)
+def snapshot():
+    with tempfile.TemporaryDirectory(prefix="hcsn-snapshot-") as directory:
+        def git(*args):
+            return subprocess.check_output(["git","-C",directory,*args],timeout=550)
+        git("init","--bare","--quiet")
+        git("-c","protocol.version=2","fetch","--depth=1","--no-tags",REPO,MAIN)
+        records=[entry.split(b"\t",1) for entry in git("ls-tree","-rlz",MAIN).rstrip(b"\0").split(b"\0")]
+        mapping=collections.defaultdict(list)
+        for meta,path in records:
+            mode,kind,oid,size=meta.split()
+            assert kind==b'blob'
+            mapping[oid.decode()].append((os.fsdecode(path),int(size)))
+        rows=[]
+        matches=[]
+        with tempfile.TemporaryFile() as names:
+            for oid in sorted(mapping):
+                names.write((oid+"\n").encode())
+            names.seek(0)
+            child=subprocess.Popen(['git','-C',directory,'cat-file','--batch'],stdin=names,stdout=subprocess.PIPE)
+            for oid in sorted(mapping):
+                header=child.stdout.readline().strip().split()
+                assert header[:2]==[oid.encode(),b'blob']
+                size=int(header[2])
+                assert all(n==size for _,n in mapping[oid])
+                raw=child.stdout.read(size)
+                assert child.stdout.read(1)==b'\n'
+                assert hashlib.sha1(b'blob '+str(size).encode()+b'\0'+raw).hexdigest()==oid
+                rows.append((oid,size,hashlib.sha256(raw).hexdigest()))
+                if b'\0' not in raw and TERM.search(raw): matches.extend(p for p,_ in mapping[oid])
+            assert child.wait()==0
+        refs=git('ls-remote',REPO)
     count=collections.Counter()
-    for oid,name in pairs:
-        if name.endswith('^{}'): count['peeled']+=1
-        elif name.startswith('refs/heads/'): count['branches']+=1
-        elif name.startswith('refs/tags/'): count['tags']+=1
-        elif name.startswith('refs/pull/'): count['pr_'+name.split('/')[-1]]+=1
+    advertised_main=None
+    for line in refs.splitlines():
+        oid,n=line.decode().split('\t')
+        if n=='refs/heads/main': advertised_main=oid
+        if n.endswith('^{}'): count['peeled']+=1
+        elif n.startswith('refs/heads/'): count['branches']+=1
+        elif n.startswith('refs/tags/'): count['tags']+=1
+        elif n.startswith('refs/pull/'): count['pr_'+n.split('/')[-1]]+=1
         else: count['other']+=1
-    now=datetime.datetime.now(datetime.timezone.utc).isoformat()
-    print(json.dumps(dict(utc=now,main=MAIN,advertised_main=next(oid for oid,name in pairs if name=='refs/heads/main'),
-                          paths=len(seen),distinct_blobs=len(unique),distinct_bytes=sum(a for a,_ in unique.values()),
-                          sorted_oid_size_sha256_ledger_sha256=ident,marker_paths=sorted(matches),ref_counts=count,
-                          advertisement_lines=len(pairs),advertisement_sha256=hashlib.sha256(refs).hexdigest()),sort_keys=True))
-if __name__=='__main__': main()
+    digest=hashlib.sha256(''.join('%s\t%s\t%s\n'%row for row in rows).encode()).hexdigest()
+    return dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),main=MAIN,
+                advertised_main=advertised_main,paths=len(records),distinct_blobs=len(rows),
+                distinct_bytes=sum(size for _,size,_ in rows),sorted_oid_size_sha256_ledger_sha256=digest,
+                marker_paths=sorted(matches),ref_counts=count,advertisement_lines=len(refs.splitlines()),
+                advertisement_sha256=hashlib.sha256(refs).hexdigest())
+if __name__=='__main__':
+    print(json.dumps(snapshot(),sort_keys=True))
