@@ -1,0 +1,41 @@
+{
+  "schema": "hepta-sign-confidence-core-protocol-v1",
+  "status": "PURE_KERNEL_ONLY_NO_ACTUAL_STUDY",
+  "source_authority": false,
+  "local_sources": {
+    "score_decomposition.py": "b4ef3ca152a60db852f86ba8631245aff54009a9d941765ea9cf9dd3d8dcb188",
+    "test_score_decomposition.py": "4a48c5a56e6402851597c7da01530da6a17d786c7410cfe60899e0467b6908e2"
+  },
+  "control_dependencies": {
+    "vendor/value_graph.py": {
+      "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+      "path": "tools/hcsn/wsp_20261122_next/vendor/value_graph.py",
+      "bytes": 11788,
+      "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+    },
+    "vendor/data_contract.py": {
+      "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+      "path": "tools/hcsn/wsp_20261122_next/vendor/data_contract.py",
+      "bytes": 6542,
+      "sha256": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+    },
+    "exact/exact_dag_certificate.py": {
+      "commit": "ea24e5d88275f33cb9e593c91d267b072e5a0c41",
+      "path": "qualification/wsp_renewal_exact_certificate_20261129/exact_dag_certificate.py",
+      "bytes": 9991,
+      "sha256": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458"
+    }
+  },
+  "maximum_states": 20000,
+  "per_complete_graph": {"new_F64_policy_DPs": 2, "new_occupancies": 2,
+    "exact_graph_validations": 1, "exact_policy_DPs": 0, "new_forwards": 0},
+  "actual_binding_required": ["original_full_bank_result", "whole_score_archive",
+    "whole_action_occupancy_archive", "whole_world_reports", "original_graphs",
+    "source_closure", "numeric_profile", "once_only_owner_protocol"],
+  "actual_binding": null,
+  "original_bank_result_sha256": "61c3fb66b334f468db1176038114487e254ba9858d764db02973facdd9fbc5d2",
+  "original_bank_source": "5ed3e74705970a377bb77a0d4b322ee665dca971",
+  "repeat_original_KEEP_FULL_DP": false,
+  "relax_bank_true_terminal_alignment": false,
+  "synthetic_controls": 6
+}
