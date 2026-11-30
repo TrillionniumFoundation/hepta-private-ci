@@ -1,0 +1,80 @@
+{
+  "seed": 38287,
+  "stage": "test",
+  "directions_sha256": "3e0284cf6ca13b4f72f6efe1d5e786b2c76e0454bc61a3d00ee1a866c688fe73",
+  "families": {
+    "finance": {
+      "candidates": [
+        {
+          "width": 1536,
+          "lambda": 1000,
+          "mae": 1.2626403054409865
+        }
+      ],
+      "selected": {
+        "width": 1536,
+        "lambda": 1000,
+        "mae": 1.2626403054409865
+      },
+      "wide_interpolation": {
+        "rank_including_intercept": 1283,
+        "training_n": 1283,
+        "smallest_retained": 1.3228984252485354,
+        "condition": 234.60243286407717,
+        "training_mean_absolute_error": 1.5612413933759877e-14,
+        "held_unregularized_MAE": 2.339394290057124
+      },
+      "seconds": 2.161729255996761
+    },
+    "brownian": {
+      "candidates": [
+        {
+          "width": 1536,
+          "lambda": 1000,
+          "mae": 1.2642178033989782
+        }
+      ],
+      "selected": {
+        "width": 1536,
+        "lambda": 1000,
+        "mae": 1.2642178033989782
+      },
+      "wide_interpolation": {
+        "rank_including_intercept": 1283,
+        "training_n": 1283,
+        "smallest_retained": 1.3527945256275484,
+        "condition": 229.07422324476474,
+        "training_mean_absolute_error": 8.722259945567389e-15,
+        "held_unregularized_MAE": 2.2961726363039414
+      },
+      "seconds": 1.8415082260034978
+    },
+    "tanh": {
+      "candidates": [
+        {
+          "width": 1024,
+          "lambda": 1000,
+          "mae": 1.2557219419073677
+        }
+      ],
+      "selected": {
+        "width": 1024,
+        "lambda": 1000,
+        "mae": 1.2557219419073677
+      },
+      "wide_interpolation": {
+        "rank_including_intercept": 1283,
+        "training_n": 1283,
+        "smallest_retained": 1.064771992944943,
+        "condition": 299.1527683398405,
+        "training_mean_absolute_error": 1.071287338738166e-14,
+        "held_unregularized_MAE": 2.2260729824384744
+      },
+      "seconds": 2.2663247890013736
+    }
+  },
+  "elapsed_s": 7.084431026996754,
+  "targets": 1283,
+  "held": 686,
+  "all_training_rows_distinct": true
+}
