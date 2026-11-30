@@ -1,0 +1,122 @@
+{
+  "observed_at": "2026-11-30T07:12:10.174118+00:00",
+  "version": "0.1.6-live-capacity+adoption-v1",
+  "selected_accelerator": "T4",
+  "requested_timeout": 600,
+  "candidates": [
+    {
+      "provider": "kaggle",
+      "account_alias_index": 1,
+      "ready": true,
+      "blockers": [],
+      "resource": {
+        "accelerator": "T4",
+        "eligible": true,
+        "remaining_seconds": 107812.26
+      },
+      "submission_route": "SaveKernel.targetless-new-title.v1"
+    },
+    {
+      "provider": "kaggle",
+      "account_alias_index": 2,
+      "ready": true,
+      "blockers": [],
+      "resource": {
+        "accelerator": "T4",
+        "eligible": true,
+        "remaining_seconds": 108000
+      },
+      "submission_route": "SaveKernel.targetless-new-title.v1"
+    },
+    {
+      "provider": "kaggle",
+      "account_alias_index": 3,
+      "ready": true,
+      "blockers": [],
+      "resource": {
+        "accelerator": "T4",
+        "eligible": true,
+        "remaining_seconds": 108000
+      },
+      "submission_route": "SaveKernel.targetless-new-title.v1"
+    },
+    {
+      "provider": "colab",
+      "account_alias_index": 1,
+      "ready": false,
+      "blockers": [
+        "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+      ],
+      "resource": {
+        "accelerator": "T4",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      },
+      "active_runtime_count": 1
+    },
+    {
+      "provider": "colab",
+      "account_alias_index": 2,
+      "ready": false,
+      "blockers": [
+        "ALLOCATION_ADAPTER_NOT_READY"
+      ],
+      "resource": {
+        "accelerator": "T4",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      },
+      "active_runtime_count": 0
+    },
+    {
+      "provider": "colab",
+      "account_alias_index": 3,
+      "ready": true,
+      "blockers": [],
+      "resource": {
+        "accelerator": "T4",
+        "eligibility_evidence": "public_runtime_specs_eligible_true",
+        "eligible": true
+      },
+      "active_runtime_count": 0
+    }
+  ],
+  "source_limits": {
+    "colab": {
+      "wall_seconds": 600,
+      "source_bytes": 262144,
+      "max_artifacts": 32,
+      "observed_fsize": 33554432
+    },
+    "kaggle": {
+      "wall_seconds": 43200,
+      "max_source": 2097152,
+      "unified_input_attachments": false,
+      "unified_internet": false
+    },
+    "router_max_collect_bytes": 1073741824
+  },
+  "measured_normalized_bytes": {
+    "train": {
+      "uncompressed": 10927796,
+      "gzip6": 3875227,
+      "lzma2": 3527340
+    },
+    "validation": {
+      "uncompressed": 1145547,
+      "gzip6": 402366,
+      "lzma2": 373880
+    },
+    "test": {
+      "uncompressed": 1289123,
+      "gzip6": 446218,
+      "lzma2": 415372
+    }
+  },
+  "installed_source_sha256": {
+    "hepta_compute_base": "b689d8888c2eea536d8aa28a5c5bac86869f4dfed4c1996121cdb607ac9f47e8",
+    "colab_task_source": "15975a4017236858b1cdea312d5354acd2d20ba193605c319606d7cb43207409",
+    "adoption_release_kaggle_jobs": "b3611eeef6624952ac0ec6b655e08dcb2ef9b757f12229dc16e060dcd4a14931"
+  },
+  "new_long_request_started": false
+}
