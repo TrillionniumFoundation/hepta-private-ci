@@ -1,0 +1,66 @@
+{
+  "arbitrary_gauge_certified": false,
+  "arithmetic_premises": [
+    "Original scalar B and all other parameters and input layouts are fixed.",
+    "base(g) computes the identical incumbent F32 intermediate for each stored singleton input.",
+    "F32 dot uses each product once and at most1536 standard binary32 mul/add/FMA roundings; no reduced precision.",
+    "Any IEEE rounding direction and gradual/FTZ/DAZ are enclosed only after all operands and absolute partial sums pass the stated finite bounds.",
+    "F64 norm subtraction/square/sum/division obey IEEE and sqrt is faithful; 2^21 operation allowance."
+  ],
+  "balls": [
+    "ORIGINAL_LAYER_BALL",
+    "GLOBAL_ONLY_COUNTERFACTUAL"
+  ],
+  "budgets": {
+    "archive_decoded_bytes_cap": 33554432,
+    "cooperative_body_cpu_seconds": 60,
+    "cooperative_body_wall_seconds": 90,
+    "output_json_bytes_cap": 16777216
+  },
+  "expected_pair_comparisons": 1008,
+  "expected_rows": 84,
+  "full_merged_weight_forward_equivalence_claimed": false,
+  "gradients": 0,
+  "hardware_profile_trace_provided": false,
+  "head_forwards": 0,
+  "inputs": {
+    "archive": {
+      "bytes": 8273897,
+      "sha256": "d3ba1b0d2efec6c77a1f8c00fe2765ca3d0ff234e57b23908d5485831bc75432"
+    },
+    "parent": {
+      "bytes": 9572,
+      "sha256": "52adec4b889f2898d554877e3534f3121503f88850920868e9adc5b6547a7a73"
+    }
+  },
+  "model_forwards": 0,
+  "new_candidates": 0,
+  "original_study_source": "c3810e0af47a70f5fdccf5695e287d4b3017c698",
+  "other_layer_directions_excluded": false,
+  "prospective_rows": 0,
+  "renderers": [
+    "LEGACY_RAW_CAUSAL_QUOTES_V1",
+    "COMPACT_CAUSAL_FINANCIAL_FEATURES10_V1"
+  ],
+  "schema": "hepta-laya-last-row-certificate-protocol-v1",
+  "solvers": 0,
+  "source_files": {
+    "THEORY.md": {
+      "bytes": 5728,
+      "sha256": "e32b9c5a2c327e98d5434884648faa004b2465457909c0e67d2b979158f10134"
+    },
+    "last_row_bound.py": {
+      "bytes": 6884,
+      "sha256": "33f04c8f08bb610cd5a6d310454ac91652a3e8d3b4b184869898861070c792ff"
+    },
+    "run_saved.py": {
+      "bytes": 9508,
+      "sha256": "fc595b211d76594033ee139e7f54cfed0c2ca32483390895c75611cc7e70f9d3"
+    },
+    "test_last_row_bound.py": {
+      "bytes": 2004,
+      "sha256": "1b11396272b3e5ef1f0a169fdb197aa2d8af936ca49461e627281217df50cdd5"
+    }
+  },
+  "status": "FROZEN_FOR_ONE_SAVED_ANALYSIS"
+}
