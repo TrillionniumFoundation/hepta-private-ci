@@ -1,0 +1,637 @@
+{
+  "source_sha256": "9cd52f7c3fb1c5a0b793ec2a29dfe10c720f73adc1e094cbf8d10655cf0caeaf",
+  "kernel_sha256": "76fa8baa3cc20b96d8050581d9698596f74962ab9157e69b3ff87b35832adae8",
+  "loader_sha256": "c471420dc08c526e66df1d6ca780bb8b18830e80b661abc4c785418486e99521",
+  "replicates_per_null": 19999,
+  "window_ms": 50,
+  "seed": 20261130,
+  "donors": 15,
+  "trials": 110,
+  "predicted": 1174,
+  "observed": 2059,
+  "fixed_shift_100ms_matches_10ms": 163,
+  "source_hashes": {
+    "allen_drive/seal.json": "2cdd6ef7fdaae520d1a3faa3d5b414f8164b047aba51e61c3258601c4de4eec4",
+    "allen_drive/external-sources.json": "175b08ccb48c42adcacf8a96b119b2142da0efbf19b42353c835426c3353855c",
+    "allen_drive/exact-spikes.json": "61f719b19396704849dafe647d7fc35eb2ad649cca9b5e9b0d118974448f3aa2",
+    "allen_drive/exact_spikes.py": "5ef82dbcbd2cf72de27fbf428aaf12275efe287b9efb36def53a20017021ae43",
+    "allen_drive/crossing.cpp": "c02832ad6148ad764b466242c9256cf37079ca4458aed923d9b423280873f31b",
+    "allen_drive/convergence.py": "f76214b5a7b206c3adc02a14e95b51be06dcd66fe8998e69c583a94d7acf0e17",
+    "allen_drive/rk4-results.json": "f518a701c2c1bc7d37faf154975403145d6f6d7297b35b2278c1038beb66a1c5",
+    "allen_drive/working/times-rk4-full.json": "ac2b9a0f951e82c65feb5032aac3a6c36ad4df688824a2e051485ddaca216fc6"
+  },
+  "results_by_refractory_ms": {
+    "2": {
+      "draws_accepted": 2199890,
+      "sweep_proposals": 2233530,
+      "tolerances_ms": {
+        "2": {
+          "observed_matches": 35,
+          "jitter_mean_matches": 35.314515725786286,
+          "jitter_count_95_range": [
+            25.0,
+            46.0
+          ],
+          "pooled_upper_p": 0.5506,
+          "observed_donor_mean_F1": 0.01398467836870971,
+          "jitter_donor_mean_F1": 0.020117216044211,
+          "donor_mean_excess_F1": -0.0061325376755017365,
+          "excess_donor_bootstrap_95ci": [
+            -0.014365930005919349,
+            0.001557622954111673
+          ],
+          "excess_leave_one_donor_out_range": [
+            -0.007788561792210215,
+            -0.0035025655375100573
+          ],
+          "donors_positive": 3,
+          "donors_negative": 10,
+          "upper_p_donor_equal": 0.91115,
+          "upper_p_maxT_5_tolerances": 0.9995,
+          "per_donor": {
+            "487502058": {
+              "actual": 0,
+              "jitter_mean": 0.15500775038751938,
+              "excess_F1": -0.0011698698142454853,
+              "F1_denominator": 265
+            },
+            "488771222": {
+              "actual": 12,
+              "jitter_mean": 7.950197509875494,
+              "excess_F1": 0.017051799958416963,
+              "F1_denominator": 475
+            },
+            "500830126": {
+              "actual": 1,
+              "jitter_mean": 2.214060703035152,
+              "excess_F1": -0.012984606449573567,
+              "F1_denominator": 187
+            },
+            "536912860": {
+              "actual": 0,
+              "jitter_mean": 0.0,
+              "excess_F1": 0.0,
+              "F1_denominator": 204
+            },
+            "539522943": {
+              "actual": 0,
+              "jitter_mean": 0.0,
+              "excess_F1": 0.0,
+              "F1_denominator": 208
+            },
+            "545510854": {
+              "actual": 1,
+              "jitter_mean": 3.014800740037002,
+              "excess_F1": -0.017294426953110082,
+              "F1_denominator": 233
+            },
+            "561414332": {
+              "actual": 14,
+              "jitter_mean": 10.28156407820391,
+              "excess_F1": 0.012690907582923898,
+              "F1_denominator": 586
+            },
+            "567704703": {
+              "actual": 1,
+              "jitter_mean": 2.3352667633381667,
+              "excess_F1": -0.009571804755112679,
+              "F1_denominator": 279
+            },
+            "569008241": {
+              "actual": 0,
+              "jitter_mean": 0.5583779188959448,
+              "excess_F1": -0.04295214760738525,
+              "F1_denominator": 26
+            },
+            "569800644": {
+              "actual": 0,
+              "jitter_mean": 0.14140707035351768,
+              "excess_F1": -0.004221106577716785,
+              "F1_denominator": 67
+            },
+            "571458187": {
+              "actual": 0,
+              "jitter_mean": 0.08055402770138508,
+              "excess_F1": -0.002441031142466272,
+              "F1_denominator": 66
+            },
+            "587641390": {
+              "actual": 0,
+              "jitter_mean": 0.23621181059052954,
+              "excess_F1": -0.0024734221004244538,
+              "F1_denominator": 191
+            },
+            "595954915": {
+              "actual": 1,
+              "jitter_mean": 3.2844642232111605,
+              "excess_F1": -0.030459522976141996,
+              "F1_denominator": 150
+            },
+            "596832620": {
+              "actual": 1,
+              "jitter_mean": 2.1555577778888946,
+              "excess_F1": -0.014354755004829009,
+              "F1_denominator": 161
+            },
+            "611526465": {
+              "actual": 4,
+              "jitter_mean": 2.9070453522676134,
+              "excess_F1": 0.016191920707138673,
+              "F1_denominator": 135
+            }
+          }
+        },
+        "5": {
+          "observed_matches": 89,
+          "jitter_mean_matches": 84.87399369968499,
+          "jitter_count_95_range": [
+            70.0,
+            100.04999999999927
+          ],
+          "pooled_upper_p": 0.32165,
+          "observed_donor_mean_F1": 0.04330318473691487,
+          "jitter_donor_mean_F1": 0.04821395960460517,
+          "donor_mean_excess_F1": -0.004910774867690975,
+          "excess_donor_bootstrap_95ci": [
+            -0.021940238655738055,
+            0.007232964177864509
+          ],
+          "excess_leave_one_donor_out_range": [
+            -0.007970198452311736,
+            0.002256963292425078
+          ],
+          "donors_positive": 6,
+          "donors_negative": 7,
+          "upper_p_donor_equal": 0.75165,
+          "upper_p_maxT_5_tolerances": 0.99205,
+          "per_donor": {
+            "487502058": {
+              "actual": 0,
+              "jitter_mean": 0.3984199209960498,
+              "excess_F1": -0.003006942799969823,
+              "F1_denominator": 265
+            },
+            "488771222": {
+              "actual": 22,
+              "jitter_mean": 19.246262313115654,
+              "excess_F1": 0.01159468499741119,
+              "F1_denominator": 475
+            },
+            "500830126": {
+              "actual": 5,
+              "jitter_mean": 5.370768538426922,
+              "excess_F1": -0.003965438913651705,
+              "F1_denominator": 187
+            },
+            "536912860": {
+              "actual": 0,
+              "jitter_mean": 0.0,
+              "excess_F1": 0.0,
+              "F1_denominator": 204
+            },
+            "539522943": {
+              "actual": 0,
+              "jitter_mean": 0.0,
+              "excess_F1": 0.0,
+              "F1_denominator": 208
+            },
+            "545510854": {
+              "actual": 8,
+              "jitter_mean": 7.580879043952198,
+              "excess_F1": 0.0035976047729417843,
+              "F1_denominator": 233
+            },
+            "561414332": {
+              "actual": 26,
+              "jitter_mean": 24.63353167658383,
+              "excess_F1": 0.004663714414391257,
+              "F1_denominator": 586
+            },
+            "567704703": {
+              "actual": 6,
+              "jitter_mean": 5.8108905445272265,
+              "excess_F1": 0.0013556233367213524,
+              "F1_denominator": 279
+            },
+            "569008241": {
+              "actual": 0,
+              "jitter_mean": 1.368368418420921,
+              "excess_F1": -0.10525910910931571,
+              "F1_denominator": 26
+            },
+            "569800644": {
+              "actual": 0,
+              "jitter_mean": 0.37531876593829694,
+              "excess_F1": -0.011203545251889708,
+              "F1_denominator": 67
+            },
+            "571458187": {
+              "actual": 0,
+              "jitter_mean": 0.1985099254962748,
+              "excess_F1": -0.006015452287766062,
+              "F1_denominator": 66
+            },
+            "587641390": {
+              "actual": 0,
+              "jitter_mean": 0.5977798889944497,
+              "excess_F1": -0.006259475277428133,
+              "F1_denominator": 191
+            },
+            "595954915": {
+              "actual": 9,
+              "jitter_mean": 7.804840242012101,
+              "excess_F1": 0.015935463439858993,
+              "F1_denominator": 150
+            },
+            "596832620": {
+              "actual": 4,
+              "jitter_mean": 5.048102405120256,
+              "excess_F1": -0.013019905653667715,
+              "F1_denominator": 161
+            },
+            "611526465": {
+              "actual": 9,
+              "jitter_mean": 6.440322016100805,
+              "excess_F1": 0.037921155316999675,
+              "F1_denominator": 135
+            }
+          }
+        },
+        "10": {
+          "observed_matches": 170,
+          "jitter_mean_matches": 159.0633531676584,
+          "jitter_count_95_range": [
+            141.0,
+            178.0
+          ],
+          "pooled_upper_p": 0.13065,
+          "observed_donor_mean_F1": 0.09358087391102927,
+          "jitter_donor_mean_F1": 0.09020299518062738,
+          "donor_mean_excess_F1": 0.003377878730408483,
+          "excess_donor_bootstrap_95ci": [
+            -0.020173855181140336,
+            0.023252302107446873
+          ],
+          "excess_leave_one_donor_out_range": [
+            -0.0012803272868150714,
+            0.012426189540860434
+          ],
+          "donors_positive": 9,
+          "donors_negative": 4,
+          "upper_p_donor_equal": 0.33405,
+          "upper_p_maxT_5_tolerances": 0.76805,
+          "per_donor": {
+            "487502058": {
+              "actual": 2,
+              "jitter_mean": 0.8061903095154758,
+              "excess_F1": 0.009009884456488433,
+              "F1_denominator": 265
+            },
+            "488771222": {
+              "actual": 31,
+              "jitter_mean": 36.518925946297315,
+              "excess_F1": -0.02323758293178288,
+              "F1_denominator": 475
+            },
+            "500830126": {
+              "actual": 12,
+              "jitter_mean": 10.815690784539226,
+              "excess_F1": 0.01266640872152304,
+              "F1_denominator": 187
+            },
+            "536912860": {
+              "actual": 0,
+              "jitter_mean": 0.0,
+              "excess_F1": 0.0,
+              "F1_denominator": 204
+            },
+            "539522943": {
+              "actual": 0,
+              "jitter_mean": 0.0,
+              "excess_F1": 0.0,
+              "F1_denominator": 208
+            },
+            "545510854": {
+              "actual": 22,
+              "jitter_mean": 15.090454522726136,
+              "excess_F1": 0.059309403238405944,
+              "F1_denominator": 233
+            },
+            "561414332": {
+              "actual": 47,
+              "jitter_mean": 45.44617230861543,
+              "excess_F1": 0.005303166182206165,
+              "F1_denominator": 586
+            },
+            "567704703": {
+              "actual": 8,
+              "jitter_mean": 11.11855592779639,
+              "excess_F1": -0.02235523962578309,
+              "F1_denominator": 279
+            },
+            "569008241": {
+              "actual": 1,
+              "jitter_mean": 2.6028801440072002,
+              "excess_F1": -0.12329847261591884,
+              "F1_denominator": 26
+            },
+            "569800644": {
+              "actual": 1,
+              "jitter_mean": 0.8763938196909845,
+              "excess_F1": 0.0036897367256395405,
+              "F1_denominator": 67
+            },
+            "571458187": {
+              "actual": 0,
+              "jitter_mean": 0.3984199209960498,
+              "excess_F1": -0.012073330939274566,
+              "F1_denominator": 66
+            },
+            "587641390": {
+              "actual": 3,
+              "jitter_mean": 1.2454122706135307,
+              "excess_F1": 0.018372646381009775,
+              "F1_denominator": 191
+            },
+            "595954915": {
+              "actual": 19,
+              "jitter_mean": 13.855542777138856,
+              "excess_F1": 0.06859276297153824,
+              "F1_denominator": 150
+            },
+            "596832620": {
+              "actual": 10,
+              "jitter_mean": 9.87744387219361,
+              "excess_F1": 0.001522436370261837,
+              "F1_denominator": 161
+            },
+            "611526465": {
+              "actual": 14,
+              "jitter_mean": 10.411270563528177,
+              "excess_F1": 0.05316636202181363,
+              "F1_denominator": 135
+            }
+          }
+        },
+        "20": {
+          "observed_matches": 294,
+          "jitter_mean_matches": 280.9940997049853,
+          "jitter_count_95_range": [
+            263.0,
+            299.0
+          ],
+          "pooled_upper_p": 0.0854,
+          "observed_donor_mean_F1": 0.17340575641724232,
+          "jitter_donor_mean_F1": 0.1595910678245849,
+          "donor_mean_excess_F1": 0.013814688592663247,
+          "excess_donor_bootstrap_95ci": [
+            -0.0024865414406740056,
+            0.033645987990481394
+          ],
+          "excess_leave_one_donor_out_range": [
+            0.006655440367376532,
+            0.017104051665597652
+          ],
+          "donors_positive": 8,
+          "donors_negative": 7,
+          "upper_p_donor_equal": 0.0278,
+          "upper_p_maxT_5_tolerances": 0.1477,
+          "per_donor": {
+            "487502058": {
+              "actual": 2,
+              "jitter_mean": 2.019150957547877,
+              "excess_F1": -0.00014453552866129475,
+              "F1_denominator": 265
+            },
+            "488771222": {
+              "actual": 63,
+              "jitter_mean": 66.4481224061203,
+              "excess_F1": -0.014518410131038217,
+              "F1_denominator": 475
+            },
+            "500830126": {
+              "actual": 21,
+              "jitter_mean": 20.858092904645233,
+              "excess_F1": 0.001517722945036576,
+              "F1_denominator": 187
+            },
+            "536912860": {
+              "actual": 0,
+              "jitter_mean": 0.815890794539727,
+              "excess_F1": -0.007998929358232949,
+              "F1_denominator": 204
+            },
+            "539522943": {
+              "actual": 0,
+              "jitter_mean": 0.37081854092704636,
+              "excess_F1": -0.0035655628935295277,
+              "F1_denominator": 208
+            },
+            "545510854": {
+              "actual": 35,
+              "jitter_mean": 28.43607180359018,
+              "excess_F1": 0.05634273129965686,
+              "F1_denominator": 233
+            },
+            "561414332": {
+              "actual": 81,
+              "jitter_mean": 75.06580329016451,
+              "excess_F1": 0.02025323109158028,
+              "F1_denominator": 586
+            },
+            "567704703": {
+              "actual": 22,
+              "jitter_mean": 21.232261613080652,
+              "excess_F1": 0.005503500981495185,
+              "F1_denominator": 279
+            },
+            "569008241": {
+              "actual": 6,
+              "jitter_mean": 4.517425871293565,
+              "excess_F1": 0.11404416374667725,
+              "F1_denominator": 26
+            },
+            "569800644": {
+              "actual": 2,
+              "jitter_mean": 2.150307515375769,
+              "excess_F1": -0.00448679150374575,
+              "F1_denominator": 67
+            },
+            "571458187": {
+              "actual": 1,
+              "jitter_mean": 1.0748537426871343,
+              "excess_F1": -0.0022682952329310183,
+              "F1_denominator": 66
+            },
+            "587641390": {
+              "actual": 3,
+              "jitter_mean": 2.88014400720036,
+              "excess_F1": 0.0012550365738141223,
+              "F1_denominator": 191
+            },
+            "595954915": {
+              "actual": 27,
+              "jitter_mean": 21.92919645982299,
+              "excess_F1": 0.0676107138690567,
+              "F1_denominator": 150
+            },
+            "596832620": {
+              "actual": 17,
+              "jitter_mean": 19.595029751487573,
+              "excess_F1": -0.03223639442841841,
+              "F1_denominator": 161
+            },
+            "611526465": {
+              "actual": 14,
+              "jitter_mean": 13.600930046502326,
+              "excess_F1": 0.005912147459188888,
+              "F1_denominator": 135
+            }
+          }
+        },
+        "50": {
+          "observed_matches": 493,
+          "jitter_mean_matches": 487.29581479073954,
+          "jitter_count_95_range": [
+            477.0,
+            498.0
+          ],
+          "pooled_upper_p": 0.16555,
+          "observed_donor_mean_F1": 0.2694383916523268,
+          "jitter_donor_mean_F1": 0.2722147131137641,
+          "donor_mean_excess_F1": -0.002776321461417551,
+          "excess_donor_bootstrap_95ci": [
+            -0.0106214589426524,
+            0.0044198596592553265
+          ],
+          "excess_leave_one_donor_out_range": [
+            -0.004708310806229297,
+            -5.6787016930210316e-05
+          ],
+          "donors_positive": 7,
+          "donors_negative": 8,
+          "upper_p_donor_equal": 0.78415,
+          "upper_p_maxT_5_tolerances": 0.9941,
+          "per_donor": {
+            "487502058": {
+              "actual": 5,
+              "jitter_mean": 4.52137606880344,
+              "excess_F1": 0.0036122560845010115,
+              "F1_denominator": 265
+            },
+            "488771222": {
+              "actual": 129,
+              "jitter_mean": 123.23551177558878,
+              "excess_F1": 0.024271529365946898,
+              "F1_denominator": 475
+            },
+            "500830126": {
+              "actual": 40,
+              "jitter_mean": 41.82209110455523,
+              "excess_F1": -0.019487605396111607,
+              "F1_denominator": 187
+            },
+            "536912860": {
+              "actual": 3,
+              "jitter_mean": 3.5384269213460673,
+              "excess_F1": -0.005278695307306812,
+              "F1_denominator": 204
+            },
+            "539522943": {
+              "actual": 3,
+              "jitter_mean": 4.426471323566179,
+              "excess_F1": -0.013716070418902708,
+              "F1_denominator": 208
+            },
+            "545510854": {
+              "actual": 54,
+              "jitter_mean": 54.208010400520024,
+              "excess_F1": -0.0017854970001596193,
+              "F1_denominator": 233
+            },
+            "561414332": {
+              "actual": 114,
+              "jitter_mean": 108.5972798639932,
+              "excess_F1": 0.018439317870306116,
+              "F1_denominator": 586
+            },
+            "567704703": {
+              "actual": 45,
+              "jitter_mean": 45.13870693534677,
+              "excess_F1": -0.0009943149487314784,
+              "F1_denominator": 279
+            },
+            "569008241": {
+              "actual": 6,
+              "jitter_mean": 6.0,
+              "excess_F1": 5.81756864903582e-14,
+              "F1_denominator": 26
+            },
+            "569800644": {
+              "actual": 5,
+              "jitter_mean": 6.368468423421171,
+              "excess_F1": -0.04084980368424032,
+              "F1_denominator": 67
+            },
+            "571458187": {
+              "actual": 2,
+              "jitter_mean": 1.959997999899995,
+              "excess_F1": 0.0012121818212422683,
+              "F1_denominator": 66
+            },
+            "587641390": {
+              "actual": 6,
+              "jitter_mean": 5.430121506075304,
+              "excess_F1": 0.0059673140725019225,
+              "F1_denominator": 191
+            },
+            "595954915": {
+              "actual": 28,
+              "jitter_mean": 28.0,
+              "excess_F1": 1.368904989362818e-13,
+              "F1_denominator": 150
+            },
+            "596832620": {
+              "actual": 39,
+              "jitter_mean": 40.04935246762338,
+              "excess_F1": -0.013035434380435751,
+              "F1_denominator": 161
+            },
+            "611526465": {
+              "actual": 14,
+              "jitter_mean": 14.0,
+              "excess_F1": -6.82509604388315e-14,
+              "F1_denominator": 135
+            }
+          }
+        }
+      },
+      "descriptive_by_stimulus_at_10ms": {
+        "Long Square": {
+          "actual_matches": 71,
+          "jitter_mean": 62.85699284964248,
+          "jitter_95_range": [
+            52.0,
+            74.0
+          ]
+        },
+        "Noise 1": {
+          "actual_matches": 52,
+          "jitter_mean": 48.56552827641382,
+          "jitter_95_range": [
+            38.0,
+            59.0
+          ]
+        },
+        "Noise 2": {
+          "actual_matches": 47,
+          "jitter_mean": 47.64083204160208,
+          "jitter_95_range": [
+            38.0,
+            58.0
+          ]
+        }
+      }
+    }
+  }
+}
