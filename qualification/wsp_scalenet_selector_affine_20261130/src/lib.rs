@@ -80,14 +80,17 @@ pub fn compile_affine(a_matrix: &[u32], a_bias: &[u32]) -> Result<Buffers, Error
         for k in 0..OUTPUT {
             let lane = j * OUTPUT + k;
             for i in 0..INPUT {
-                projection[i * HIDDEN + lane] =
-                    a_matrix[(j * OUTPUT + k) * INPUT + i];
+                projection[i * HIDDEN + lane] = a_matrix[(j * OUTPUT + k) * INPUT + i];
             }
             heads[(j * OUTPUT + k) * HIDDEN + lane] = ONE;
             centers[j * HIDDEN + lane] = a_bias[j * OUTPUT + k] ^ SIGN;
         }
     }
-    Ok(Buffers { projection, heads, centers })
+    Ok(Buffers {
+        projection,
+        heads,
+        centers,
+    })
 }
 
 #[cfg(test)]
@@ -133,7 +136,10 @@ mod tests {
     fn shape_and_nonfinite_refuse_before_materialization() {
         let mut a = vec![0u32; TARGET_WORDS];
         let mut b = vec![0u32; BIAS_WORDS];
-        assert_eq!(compile_affine(&a[..TARGET_WORDS - 1], &b), Err(Error::Shape));
+        assert_eq!(
+            compile_affine(&a[..TARGET_WORDS - 1], &b),
+            Err(Error::Shape)
+        );
         a[19] = 0x7f800000;
         assert_eq!(compile_affine(&a, &b), Err(Error::NonFinite));
         a[19] = 0;
