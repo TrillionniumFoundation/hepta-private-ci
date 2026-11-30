@@ -1,0 +1,13 @@
+# Same-alpha rival feasibility: completed four-ray bounds
+
+All 20 original inclusive binary64 intervals were retained. The new necessary candidate window intersects every legal rival inequality at the same alpha, including strict lower-index ties. Nonempty windows do not establish feasibility. The original ordered Bellman upper operator is unchanged; complete unchanged world masks reuse their authenticated old value arrays.
+
+The original witness remains 0.23065749044398426. The previous correlated-score upper 0.2534218023212183 is reduced to 0.24812175997306318; the residual gap is 0.017464269529078928. Relative to the original 0.3019491337045922 bound, 75.50306216783648% of the bound gap has been removed. This improves a certificate, not model quality. There is no four-ray or unrestricted147 optimality claim.
+
+The four repaired owners completed all intervals in 13.265671 inclusive CPU seconds. Their first source packages omitted the unchanged transitive import exact_dag_certificate.py; all four exited before reading original inputs. These failed attempts remain in the record and cost 0.746261 inclusive CPU seconds. The dependency repair did not change the mathematics, numerical source or original data. Its import-only gate cost 0.091402 CPU seconds; the four mathematical controls were not repeated.
+
+The complete readback independently authenticated eight whole owners and archives, all source identities, 100 array payloads, all unchanged original covers, prior retained coefficient/value artifacts, all17 existing witness guards and exact means from saved binary64 words. It ran no DP, forward, optimizer or new parameter evaluation. Readback cost was 10.039830424 process CPU seconds and 10.085825138012297 wall seconds. Earlier correlated-score work retains its full326.113757 inclusive CPU cost, including its two budget failures; these scopes must not be added twice.
+
+A total1303 candidate actions were removed; 338 changed world masks required the original DP and302 unchanged masks reused existing values. Only four intervals remain undominated, one per ray. Their necessary-window event partitions contain315,991,315,958 cells, respectively. This census is not a completed global-alpha sweep. All conclusions remain conditional on the pinned literal49 round-to-nearest, gradual-underflow scoring and original finite ordered-DP premises. There were zero new candidates, hidden/head forwards, neural gradients, parameter writes, fresh-world draws or production adoptions.
+
+Private inputs and payloads remain outside this public repository. The additional private package contains all failed/repaired owner evidence and links by whole-byte hash to the already-preserved complete predecessor package.
