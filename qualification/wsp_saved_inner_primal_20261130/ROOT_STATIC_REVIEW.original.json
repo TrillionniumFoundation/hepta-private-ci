@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.saved-inner-primal.independent-root-static-review.v1",
+  "reviewer": "root",
+  "date": "2026-11-30",
+  "source_commit": "5fdb360f360c35ab1bd95d7e025675a65795dcef",
+  "status": "PASS_STATIC_CONDITIONAL_SCOPE_ONLY",
+  "reviewed": {
+    "inner_primal.py": {
+      "bytes": 9984,
+      "sha256": "41f2901e905fc43c28670dcce2c750fee21df89fa045277045d496ea21ff15a8"
+    },
+    "input_binding.py": {
+      "bytes": 4588,
+      "sha256": "461860175a0465a1b0ad1d622fedc968d24525799d240175d6430bdaacd84b0a"
+    },
+    "THEORY.md": {
+      "bytes": 5647,
+      "sha256": "d166bdae09897fbebcb14468c9c5b41633db6d8e8f5c6de83c4e620afa92fb93"
+    },
+    "PROTOCOL.json": {
+      "bytes": 6497,
+      "sha256": "56790f74adf1865e51eb8c8345fca01ef27b98150e6be51f3132644439e4935b"
+    },
+    "test_inner_primal.py": {
+      "bytes": 8480,
+      "sha256": "a164ef5b85c54069ba6e149bf0dd06c55be30c1fbf740d864c4fd0168407b096"
+    }
+  },
+  "original_sources": {
+    "policy_cell.py": {
+      "commit": "d5ac23486df84994db2f779a95e54da0455dc0fe",
+      "sha256": "ff008d33b9395110abc0178096f11bd77cd723b15e1889db7a7cce2e85ba02fe"
+    },
+    "cell_validate.py": {
+      "commit": "d5ac23486df84994db2f779a95e54da0455dc0fe",
+      "sha256": "4c57a7f00a14bd53a860ec07e1f627fe9686fdd49c7aab7502d5bccb92beb707"
+    },
+    "cell_solve.py": {
+      "commit": "d5ac23486df84994db2f779a95e54da0455dc0fe",
+      "sha256": "cf4e824c93685974f3f0ba044e674353d569214430c9910d2c44bf06735e98f3"
+    }
+  },
+  "findings": [
+    "No P0/P1 found within the explicit conditional recorded-system audit.",
+    "Original cell_validate proves the numerical point is additive p; original policy_cell binds final represented difference. The checker independently forms RN64(q0+p) by integer nearest-even arithmetic and evaluates both p and d# against unchanged original RHS words.",
+    "Integer rounding handles normal/subnormal carries, halfway even mantissas, negative underflow zero, exact cancellation, -0+-0 and finite overflow refusal. This is not host floating-mode attestation.",
+    "R0 squared equals exact sum(q0 squared)/4. B0 equals exact sum(abs(q0))/2. Original row_enclosures uses B0 in its total magnitude bound. Coordinate box, B0 L2 ball and original L2 ball are correctly reported separately.",
+    "All 657 original row identities and both original RHS payloads are pinned by the five-object reader. Every NPZ member including unused multipliers is CRC/payload checked; dense matrix source cannot be replaced by a hash-only assertion.",
+    "A nonnegative recorded INNER slack already includes the original upward-rounded error and positive binary64 1e-8 margin for higher-index ties. No epsilon is used to forgive violations.",
+    "The audit records 147 derived Q words, two systems and all exact product prefixes, while full checkpoint construction, parameter application, forward/DP, new optimization and point repair remain zero.",
+    "Input/budget/arithmetic failure yields a retained FAILED_PREFIX. A complete normal return is required, and a failed witness is never relabelled global infeasibility."
+  ],
+  "actual_controls_readback": {
+    "run_id": 46535933915,
+    "job_id": 142261764446,
+    "log_bytes": 12696,
+    "log_sha256": "15d13cf3f9655b46c1e0a62f80bf9e40fa01ed8a83620f8ec67b023a6ba1fdc5",
+    "four_manufactured_tests_pass": true,
+    "reviewer_reexecuted_tests": false
+  },
+  "limitations": [
+    "Original private matrix bytes are not currently available to this reviewer. No original primal was evaluated.",
+    "Future actual execution requires its own authenticated protocol/source/input closure and whole-owner limits; DRAFT is not admission.",
+    "A represented INNER/B0 pass is conditional recorded-cell feasibility, not actual checkpoint actions, NDU attainment, global optimum, generalization or adoption.",
+    "8192 bits bounds retained rational objects, not all temporary allocation or an external parser.",
+    "No original numeric/hidden/terminal finite-range premise is requalified here."
+  ],
+  "work": {
+    "source_reads_only": true,
+    "original_inputs": 0,
+    "tests_reexecuted": 0,
+    "model_forwards": 0,
+    "DP_calls": 0,
+    "solver_calls": 0,
+    "parameter_writes": 0
+  }
+}

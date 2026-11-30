@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.saved-inner-primal.static-review.v1",
+  "reviewer": "runtime_wsp",
+  "reviewed_commit": "5fdb360f360c35ab1bd95d7e025675a65795dcef",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "files": {
+    "qualification/wsp_saved_inner_primal_20261130/inner_primal.py": {
+      "bytes": 9984,
+      "sha256": "41f2901e905fc43c28670dcce2c750fee21df89fa045277045d496ea21ff15a8"
+    },
+    "qualification/wsp_saved_inner_primal_20261130/THEORY.md": {
+      "bytes": 5647,
+      "sha256": "d166bdae09897fbebcb14468c9c5b41633db6d8e8f5c6de83c4e620afa92fb93"
+    }
+  },
+  "independently_read_original": {
+    "commit": "d5ac23486df84994db2f779a95e54da0455dc0fe",
+    "path": "qualification/wsp_renewal_fixed_b_cell_20261129/policy_cell.py",
+    "bytes": 6894,
+    "sha256": "ff008d33b9395110abc0178096f11bd77cd723b15e1889db7a7cce2e85ba02fe"
+  },
+  "conclusion": "NO_P0_P1_FOUND_STATIC_CONDITIONAL_SCOPE_ONLY",
+  "checked": [
+    "Integer floor-log2 and mantissa quantization implement RN ties-to-even across normal/subnormal boundary; rounded overflow rejects rather than saturates.",
+    "Negative nonzero values that round to zero preserve their sign. Exact RN addition cancellation returns +0 except -0 plus -0. The source sum and represented difference remain distinct exact dyadics.",
+    "Raw p and represented d# are checked separately against every supplied A/b row; exact nonnegative slack, not solver status or tolerance, controls each recorded predicate.",
+    "The original row_enclosures total is sum(abs(q0_j*h_j))+B0*sum(abs(h_j)). Thus max(abs(d#))<=B0 preserves that bound, subject to the original finite-range/RN/gradual/source premises. This coordinate domain is correctly distinct from the stronger B0-L2 and original-R0 domains.",
+    "Original higher-index tie margin is the exact binary64 1e-8 already included in the directed inner RHS. No second rounding or stricter real-1e-8 substitution occurs here.",
+    "All 147 represented word derivations are counted. Product attempts/completions and row/slack prefixes survive later budget failure; only normal return is RETURNED."
+  ],
+  "limitations": [
+    "The pure core accepts supplied raw matrix/RHS/Q/point bytes; original full657 and source authority require the separately bound adapter. This review does not authenticate that adapter or original input contents.",
+    "The 8192-bit check bounds retained rationals, not every temporary integer product/shift or complete process memory.",
+    "This is a certificate for one recorded represented vector under original enclosure premises. Rejection is not infeasibility. No original numeric runtime, full model serialization, B49/nonhead file protection, action/value/quality or owner qualification is established.",
+    "No tests, primitive evaluations, original arrays, solver, head/hidden forwards or DP were executed for this review."
+  ],
+  "executed": {
+    "controls": 0,
+    "original_arrays": 0,
+    "primitive_calls": 0,
+    "head_or_hidden_calls": 0,
+    "DP": 0,
+    "solver": 0
+  }
+}
