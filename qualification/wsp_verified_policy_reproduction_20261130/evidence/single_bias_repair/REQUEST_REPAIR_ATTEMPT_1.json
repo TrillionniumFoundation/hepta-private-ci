@@ -1,0 +1,79 @@
+{
+  "GPU_allocations": 0,
+  "assistant_inference_cost": null,
+  "budgets": {
+    "body_cpu_seconds": 120,
+    "body_wall_seconds": 140,
+    "maximum_graph_states": 20000,
+    "maximum_network_calls": 20000,
+    "outer_address_space_bytes": 1073741824,
+    "outer_cpu_hard_seconds": 130,
+    "outer_cpu_soft_seconds": 125,
+    "outer_file_size_bytes": 16777216,
+    "outer_wall_seconds": 150
+  },
+  "candidate_count": 1,
+  "command": [
+    "python",
+    "-B",
+    "repair_dead_unit.py",
+    ".",
+    "REPAIR_PROTOCOL.json",
+    "REPAIR_ATTEMPT_1"
+  ],
+  "created_at": "2026-11-30T11:17:27.701549+00:00",
+  "external_LLM_API_calls": 0,
+  "frozen_source_commit": "5d2b068ab94563597c9cbf37256e8feaa29a08dd",
+  "git_complete_readback_files": 15,
+  "gradient_calls": 0,
+  "idempotency_key": "gross-rq3-deepseek-s2-single-bias-repair-20261130-4cbd-v1",
+  "inputs": {
+    "PROTOCOL.json": {
+      "bytes": 4841,
+      "sha256": "baa083367e1dd82f2a26b24d0eebb48a5a77fab42a4338df73c986dbf74d1907"
+    },
+    "evidence/original_replay/ORIGINAL_ATTEMPT_1/RESULT.json": {
+      "bytes": 3480,
+      "sha256": "ecf1aa360326f7a64e739104a9f0b8e29d4f06459e6d65094effce7e57d23edd"
+    },
+    "evidence/original_replay/ORIGINAL_ATTEMPT_1/wsp_step2.json.result.json": {
+      "bytes": 35226,
+      "sha256": "4b1bc81a86bbfedaca30a6934ab241c5fb1b27f6527ad3846eb4fdcb38a8a895"
+    },
+    "evidence/original_replay/OWNER_ORIGINAL_ATTEMPT_1.json": {
+      "bytes": 852,
+      "sha256": "56f59a66fac382d675584d5bfd1ed06252039c49894dc1dd74a716a6c3a70da4"
+    },
+    "reproduce.py": {
+      "bytes": 19350,
+      "sha256": "7a2daadfe38bf75206a6472f05da9c9636dc13831f35071ce63a1bfad3745fac"
+    },
+    "vendor/prism_files/transporter.prism": {
+      "bytes": 11431,
+      "sha256": "ae8b52ba2929b5d0f5498f65d01e86c9d8740b49f7205f44f2e81a7de00827c6"
+    },
+    "vendor/wsp_experiments/runs/rq3_transporter_safety_deepseek-v4-pro_s2/wsp_step2.json": {
+      "bytes": 17521,
+      "sha256": "f0a5e0e9a923ae60011d69f1849bdd933b8638ff8cad1ce7e45f5322dea1eedd"
+    }
+  },
+  "private_models": 0,
+  "protocol": {
+    "bytes": 4310,
+    "sha256": "9b64676fd952a18a9150f0ff1508888c85ea598e4a0248f6b347970b360c57c3"
+  },
+  "schema": "hepta-local-single-repair-request-v1",
+  "scope": "one public fixed candidate; no training comparison, dataset accuracy or Hepta gain",
+  "source": {
+    "bytes": 11447,
+    "sha256": "b5eb9cc64ec2b0bb50aa869668d8dc3858c5706b8a4c4499a534df28c42551e3"
+  },
+  "source_controls_completed": true,
+  "static_independent_agent_review": "No P0/P1 found; no model execution. Conditional rollback requires alive process; original input remains untouched.",
+  "thread_environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  }
+}
