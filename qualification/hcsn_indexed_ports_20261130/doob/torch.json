@@ -1,0 +1,98 @@
+{
+  "torch": "2.13.0+rocm10.0.0",
+  "gpu": "AMD Radeon 8060S Graphics",
+  "devices": [
+    {
+      "device": "cpu",
+      "gradient_of_prices_drift_error": 4.163336342344337e-17,
+      "tails_and_eta_derivatives": [
+        [
+          0.49268721441344104,
+          0.01661069291815953
+        ],
+        [
+          0.2162328198803304,
+          0.012034256015260023
+        ],
+        [
+          0.06264995780137718,
+          0.004861250877132739
+        ]
+      ],
+      "transmitted_log_wall": [
+        0.13433983286888176,
+        -0.01702251740149082,
+        0.06972582871972606,
+        -0.18672206687709839
+      ],
+      "end_to_end_checks": {
+        "sender_margin": {
+          "autograd": -0.6696968058234498,
+          "central_difference": -0.6696968058300667,
+          "abs_difference": 6.616929226765933e-12
+        },
+        "first_eta": {
+          "autograd": 0.011601176512224204,
+          "central_difference": 0.011601176511111254,
+          "abs_difference": 1.112950009929392e-12
+        },
+        "receiver_eta": {
+          "autograd": 0.024010923781386827,
+          "central_difference": 0.024010923788120305,
+          "abs_difference": 6.733478358222911e-12
+        },
+        "wall_weight": {
+          "autograd": 0.24517534470455518,
+          "central_difference": 0.2451753447013649,
+          "abs_difference": 3.1902813724116186e-12
+        }
+      }
+    },
+    {
+      "device": "cuda",
+      "gradient_of_prices_drift_error": 4.163336342344337e-17,
+      "tails_and_eta_derivatives": [
+        [
+          0.49268721441344115,
+          0.016610692918159545
+        ],
+        [
+          0.2162328198803304,
+          0.012034256015260023
+        ],
+        [
+          0.06264995780137718,
+          0.004861250877132739
+        ]
+      ],
+      "transmitted_log_wall": [
+        0.1343398328688817,
+        -0.017022517401490755,
+        0.06972582871972612,
+        -0.1867220668770984
+      ],
+      "end_to_end_checks": {
+        "sender_margin": {
+          "autograd": -0.6696968058234499,
+          "central_difference": -0.6696968058356179,
+          "abs_difference": 1.2167933327589253e-11
+        },
+        "first_eta": {
+          "autograd": 0.011601176512224204,
+          "central_difference": 0.011601176519437926,
+          "abs_difference": 7.213722674759282e-12
+        },
+        "receiver_eta": {
+          "autograd": 0.024010923781386827,
+          "central_difference": 0.02401092379367142,
+          "abs_difference": 1.2284593481348693e-11
+        },
+        "wall_weight": {
+          "autograd": 0.2451753447045552,
+          "central_difference": 0.24517534469858934,
+          "abs_difference": 5.9658666895501256e-12
+        }
+      }
+    }
+  ]
+}
