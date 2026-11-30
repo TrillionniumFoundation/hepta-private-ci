@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.numpy49.bound-binary-static-review.v1",
+  "status": "PASS_FIXED_FUNCTION_WINDOW_STATIC_SCOPE_ONLY",
+  "elf": {
+    "bytes": 10808937,
+    "sha256": "ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd"
+  },
+  "functions": [
+    {
+      "name": "DOUBLE_add",
+      "virtual_address_hex": "0x304ea0",
+      "section_index": 8,
+      "file_offset": 3165856,
+      "function_bytes": 1005,
+      "function_sha256": "b721531ebd4aa97fa0570a9fb27895abfc14f3032fd7a8d253cd4a2abe9c8e67",
+      "disassembly_bytes": 14061,
+      "disassembly_sha256": "5c782b3b12fd906094e246335680461f31a644ddc43d0c5009fe4c54e5990492"
+    },
+    {
+      "name": "DOUBLE_add_AVX2",
+      "virtual_address_hex": "0x614760",
+      "section_index": 8,
+      "file_offset": 6375264,
+      "function_bytes": 1251,
+      "function_sha256": "047c118be740e668fdb39ef47f503b1a72dac0db1e329b3ec65441401ac04218",
+      "disassembly_bytes": 17054,
+      "disassembly_sha256": "ac1f802173d889cca1b09e88dbb01db392edbae2c8a0c44978faaca15f00b1bd"
+    },
+    {
+      "name": "DOUBLE_pairwise_sum_base",
+      "virtual_address_hex": "0x302e70",
+      "section_index": 8,
+      "file_offset": 3157616,
+      "function_bytes": 1389,
+      "function_sha256": "a21b1b38fcd37b17ca4f65c6bf3234937522137446372c7afbaa95986baedfe0",
+      "disassembly_bytes": 18450,
+      "disassembly_sha256": "9faf49bad3ecf18441358275e5cb12a0b4f0c8bf5d0386a9e32ed495f684b89d"
+    },
+    {
+      "name": "DOUBLE_pairwise_sum_AVX2",
+      "virtual_address_hex": "0x6128a0",
+      "section_index": 8,
+      "file_offset": 6367392,
+      "function_bytes": 1333,
+      "function_sha256": "6f0cd0f0052aa489aaa7b16d49904c93da3f2b36e9c12f259a45847f58aeaa51",
+      "disassembly_bytes": 18336,
+      "disassembly_sha256": "6aeaef98ff7cde94f685db33cdfddbd2c5592c054d5ef050f26f60bef1d52f44"
+    }
+  ],
+  "symbol_inventory": {
+    "bytes": 1003844,
+    "sha256": "13f5887cfefb19a8b232bf3b8ccb6a1dd46c69785115cd5b75a010d186be3a5a"
+  },
+  "observations": [
+    "Both non-indexed F64 add variants contain the zero-stride same-accumulator reduction branch",
+    "For n49 each branch calls its separately bound pairwise helper then adds the original accumulator once",
+    "Both helper n49 paths initialize8 lanes, perform five8-lane rounds, seven fixed tree additions, then add word48",
+    "No multiply/FMA or data-dependent summation reordering occurs on these n49 paths",
+    "Lane2/3 operand exchange is word-equivalent for finite RN additions including signed zeros"
+  ],
+  "remaining_call_premises": [
+    "Authenticated original strict_scores uses materialized F64 products and sum along contiguous width49 with stride8",
+    "NumPy iterator dispatch provides a single n49 reduction chunk and alias/zero-stride accumulator convention",
+    "Reduction identity is initial positive zero",
+    "RN/gradual floating control, finite intermediate values and exact extension identity hold in actual scientific process"
+  ],
+  "whole_runtime_call_path_authenticated": false,
+  "actual_dispatch_observed": false,
+  "numpy_imports": 0,
+  "numeric_primitive_calls": 0,
+  "model_forwards": 0,
+  "test_runs": 0,
+  "cpu_wall_for_prior_static_commands_not_measured": true
+}

@@ -1,0 +1,59 @@
+[Path-redacted rendering; complete original byte hash retained in REDACTION.json.]
+test_numeric_midpoint_complete_cover_and_adjacent_terminal_words (test_actual.Controls.test_numeric_midpoint_complete_cover_and_adjacent_terminal_words) ... ok
+test_original_materialized_sum_observation_and_complete_serialized_search (test_actual.Controls.test_original_materialized_sum_observation_and_complete_serialized_search) ... ERROR
+test_prior_external_failure_rejects_before_archive_or_array_decode (test_actual.Controls.test_prior_external_failure_rejects_before_archive_or_array_decode) ... ok
+test_third_world_failure_preserves_prior_returned_prefix_and_original_best (test_actual.Controls.test_third_world_failure_preserves_prior_returned_prefix_and_original_best) ... ERROR
+
+======================================================================
+ERROR: test_original_materialized_sum_observation_and_complete_serialized_search (test_actual.Controls.test_original_materialized_sum_observation_and_complete_serialized_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<STUDY_SOURCE>/test_actual.py", line 55, in test_original_materialized_sum_observation_and_complete_serialized_search
+    result=bound(head,h)
+           ^^^^^^^^^^^^^
+  File "<STUDY_SOURCE>/numeric_contract.py", line 60, in __call__
+    result=self.vg.strict_scores(head,hidden)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<STUDY_SOURCE>/reference/value_graph.py", line 33, in strict_scores
+    logits[lo:lo + 256] = (H[lo:lo + 256, None, :] * rows[None, :, :]).sum(-1)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<NUMPY_SOURCE>", line 49, in _sum
+    def _sum(a, axis=None, dtype=None, out=None, keepdims=False,
+    
+  File "<STUDY_SOURCE>/numeric_contract.py", line 56, in observe
+    raise ValueError('actual original sum did not enter reviewed width49 path')
+ValueError: actual original sum did not enter reviewed width49 path
+
+======================================================================
+ERROR: test_third_world_failure_preserves_prior_returned_prefix_and_original_best (test_actual.Controls.test_third_world_failure_preserves_prior_returned_prefix_and_original_best)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<STUDY_SOURCE>/test_actual.py", line 78, in test_third_world_failure_preserves_prior_returned_prefix_and_original_best
+    problem=ActualProblem(11,base,ends,worlds,(dc,vg,exact),store,work,lambda:None,StrictCall(vg,work,lambda:None))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<STUDY_SOURCE>/ray_trial.py", line 50, in __init__
+    score,belief,logits=store.call('baseline_original_strict',lambda:strict_call(dc.head(saved),h),
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<STUDY_SOURCE>/ray_records.py", line 78, in call
+    self.budget();value=fn()
+                        ^^^^
+  File "<STUDY_SOURCE>/ray_trial.py", line 50, in <lambda>
+    score,belief,logits=store.call('baseline_original_strict',lambda:strict_call(dc.head(saved),h),
+                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<STUDY_SOURCE>/numeric_contract.py", line 60, in __call__
+    result=self.vg.strict_scores(head,hidden)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<STUDY_SOURCE>/reference/value_graph.py", line 33, in strict_scores
+    logits[lo:lo + 256] = (H[lo:lo + 256, None, :] * rows[None, :, :]).sum(-1)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<NUMPY_SOURCE>", line 49, in _sum
+    def _sum(a, axis=None, dtype=None, out=None, keepdims=False,
+    
+  File "<STUDY_SOURCE>/numeric_contract.py", line 56, in observe
+    raise ValueError('actual original sum did not enter reviewed width49 path')
+ValueError: actual original sum did not enter reviewed width49 path
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.007s
+
+FAILED (errors=2)
