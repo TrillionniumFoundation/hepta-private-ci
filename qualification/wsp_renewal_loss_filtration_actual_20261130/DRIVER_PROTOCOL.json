@@ -425,7 +425,7 @@
   },
   "necessity_summary_sha256": "e9a5e539caafab7b04aa5a860d25fdef8f7fa09f0288c7df2a4cd3b5dea63f11",
   "schema": "hepta-original-saved-loss-filtration-protocol-v1",
-  "status": "DRAFT_PENDING_OWNED_ADAPTER_CONTROLS",
+  "status": "FROZEN_FOR_ONE_STUDY",
   "scope": "One separately identified fit53 exact loss-threshold/ray-scaling diagnosis; unchanged original stored DAG objective, constraints and radius. No new model, graph DP or numerical optimizer.",
   "local_sources": {
     "loss_saved": {
@@ -439,6 +439,10 @@
     "_tests": {
       "path": "test_saved_filtration.py",
       "sha256": "113b2f588bf238e1aa288acd7d0abcfef2e32b9c1480dbfe997d06ebe21d50c0"
+    },
+    "_input_members": {
+      "path": "INPUT_MEMBERS.json",
+      "sha256": "c1914a77a8aa8312ee65ef8249c70b941c490cc7e2547e0e013678d0455818c5"
     }
   },
   "limits": {
@@ -577,8 +581,16 @@
       }
     },
     "adapter": {
-      "expected": 4,
-      "actual": 0
+      "source_commit": "28f0d08fc7b1e404478feb54cddc7ae18bdd0e16",
+      "passed": 4,
+      "run_id": 46381670152,
+      "job_id": 141721993615,
+      "unittest_seconds": 0.154,
+      "full_job_log": {
+        "bytes": 20360,
+        "sha256": "e15b499f27f23d882ff25a98a9c9789340aeab859b5933d485c7116786ac5642"
+      },
+      "full_source_get_readback": true
     }
   },
   "authority": {
@@ -634,5 +646,11 @@
   "quantitative_fit": {
     "bytes": 40274,
     "sha256": "80511833db35c11579f275b59e8cd5991976cfa8cd8214952330e54dff10f269"
+  },
+  "independent_static_review": {
+    "core_source": "c6c69a6ff3304e223e608cb67e5b74df033ef088",
+    "adapter_source": "28f0d08fc7b1e404478feb54cddc7ae18bdd0e16",
+    "scope": "Complete pure core/proof and saved-data adapter plus owned entry reviewed; no P0/P1. Original source, runtime and whole execution chain remain required at actual launch.",
+    "actual_original_runs": 0
   }
 }
