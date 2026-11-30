@@ -1,4 +1,10 @@
 {
+  "admission_revision": {
+    "earlier_owner_exit_code": 1,
+    "earlier_scientific_child_entered": false,
+    "previous_protocol_sha256": "4f2e11efbf5454864327f9f41f0ed8dd6d51429831d253666d471c88890637a8",
+    "reason": "Correct exact unchanged-owner limit keys after rejection before supervise; scientific code and fixed candidate unchanged"
+  },
   "candidate": {
     "bytes": 162563,
     "sha256": "d4918d792a0859f8d2fef13e562303aaa6be2dae419f991fdd06712be58f0b60"
@@ -6,10 +12,10 @@
   "fresh_world_claim": false,
   "independent_review": "Runtime agent full static review of new entry, original APIs and scope; no original execution. Final budget check added before freezing.",
   "limits": {
-    "body_cpu_seconds": 90,
-    "body_wall_seconds": 110,
-    "original_owner_cpu_seconds": 120,
-    "original_owner_wall_seconds": 150
+    "child_wall_seconds": 140,
+    "cleanup_wall_seconds": 3,
+    "whole_cpu_seconds": 120,
+    "whole_wall_seconds": 150
   },
   "maximum_work": {
     "exact_candidate_occupancy_passes": 1,
@@ -63,6 +69,10 @@
   },
   "production_adoption": false,
   "schema": "hepta.native-candidate-original-task-verification.protocol.v1",
+  "scientific_body_limits": {
+    "cpu_seconds": 90,
+    "wall_seconds": 110
+  },
   "selection": "Only frozen native fit53 GEN ordinal0/world48 candidate; no alternative, retries or search",
   "source_files": {
     "data_contract.py": {
