@@ -62,6 +62,12 @@ pub struct RuntimeModuleAbiV1 {
 }
 
 impl RuntimeModuleAbiV1 {
+    fn requires_writer_handoff(&self) -> bool {
+        self.state_class != RuntimeModuleStateClassV1::Stateless
+            || !self.authoritative_domains.is_empty()
+            || !self.effect_scope.is_empty()
+    }
+
     pub fn validate(&self) -> Result<(), RuntimeModuleRegistryError> {
         if self.implementation_digest.is_zero() {
             return Err(RuntimeModuleRegistryError::EmptyImplementationDigest);
@@ -117,11 +123,7 @@ impl RuntimeModulePromotionWitnessV1 {
         if self.selection_digest.is_zero() || self.canary_digest.is_zero() {
             return Err(RuntimeModuleRegistryError::MissingPromotionEvidence);
         }
-        if (abi.state_class != RuntimeModuleStateClassV1::Stateless
-            || !abi.authoritative_domains.is_empty()
-            || !abi.effect_scope.is_empty())
-            && self.handoff_digest.is_zero()
-        {
+        if abi.requires_writer_handoff() && self.handoff_digest.is_zero() {
             return Err(RuntimeModuleRegistryError::MissingWriterHandoff);
         }
         Ok(())
@@ -435,8 +437,8 @@ impl RuntimeModuleRegistryV1 {
         Ok(self.snapshot())
     }
 
-    /// Restore predecessor content under a fresh generation. Old generations
-    /// are never resurrected.
+    /// Restore stateless predecessor content under a fresh generation.
+    /// Regression evidence does not prove either generation completed a writer handoff.
     pub fn rollback_active_to_predecessor_content(
         &mut self,
         module_id: &StableId,
@@ -469,6 +471,11 @@ impl RuntimeModuleRegistryV1 {
             .ok_or(RuntimeModuleRegistryError::UnknownPredecessor)?
             .clone();
 
+        if active_record.abi.requires_writer_handoff() || predecessor.abi.requires_writer_handoff()
+        {
+            return Err(RuntimeModuleRegistryError::MissingWriterHandoff);
+        }
+
         let rollback_abi = RuntimeModuleAbiV1 {
             module_id: module_id.clone(),
             owner_id: predecessor.abi.owner_id,
@@ -498,7 +505,7 @@ impl RuntimeModuleRegistryV1 {
             RuntimeModulePromotionWitnessV1 {
                 selection_digest: evidence_digest,
                 canary_digest: evidence_digest,
-                handoff_digest: evidence_digest,
+                handoff_digest: Digest32::ZERO,
             },
         )?;
         *self = staged;
@@ -783,11 +790,15 @@ mod tests {
     #[test]
     fn rollback_uses_fresh_generation_instead_of_resurrection() {
         let mut registry = RuntimeModuleRegistryV1::new();
-        registry.register_candidate(abi(1, "v1", None)).expect("v1");
+        let mut first = abi(1, "v1", None);
+        first.state_class = RuntimeModuleStateClassV1::Stateless;
+        first.authoritative_domains.clear();
+        let mut second = abi(2, "v2", Some((1, "v1")));
+        second.state_class = RuntimeModuleStateClassV1::Stateless;
+        second.authoritative_domains.clear();
+        registry.register_candidate(first).expect("v1");
         promote(&mut registry, 1);
-        registry
-            .register_candidate(abi(2, "v2", Some((1, "v1"))))
-            .expect("v2");
+        registry.register_candidate(second).expect("v2");
         promote(&mut registry, 2);
 
         let snapshot = registry
@@ -800,6 +811,10 @@ mod tests {
             .expect("rollback");
         assert_eq!(snapshot.active[0].generation.get(), 3);
         assert_eq!(snapshot.active[0].implementation_digest, digest("v1"));
+        let record = registry
+            .record(&id("memory.retrieval"), Generation::new(3).unwrap())
+            .expect("new rollback record");
+        assert!(record.handoff_digest.is_none());
     }
 
     #[test]
