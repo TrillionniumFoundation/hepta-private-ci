@@ -42,8 +42,10 @@ jobs:
           prefix=qualification/hcsn_boundary_stream_20261129
           fetch "$prefix/stream.py" "$GITHUB_SHA" work/stream.py
           fetch "$prefix/PROTOCOL.md" "$GITHUB_SHA" work/STREAM_PROTOCOL.md
-          fetch "$prefix/input/${{ matrix.seed }}/original.pt" "$GITHUB_SHA" work/original.pt
-          fetch "$prefix/input/${{ matrix.seed }}/training_ids.npy" "$GITHUB_SHA" work/training_ids.npy
+          for item in original.pt training_ids.npy; do
+            api_path="repos/${GITHUB_REPOSITORY}/contents/$prefix/input/${{ matrix.seed }}/$item?ref=$GITHUB_SHA"
+            gh api "$api_path" --jq .content | base64 -d > "work/$item"
+          done
       - name: Install the original single-thread CPU stack
         run: |
           python -m pip install -q numpy==2.2.6 scipy==1.15.3
