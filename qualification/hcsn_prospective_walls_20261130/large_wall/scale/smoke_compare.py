@@ -7,6 +7,7 @@ from data import corpus,Stream
 from scale_model import model_for,written,update
 from run import optimize,SRC
 from study import fingerprint
+from verify import check
 
 
 if __name__=="__main__":
@@ -32,4 +33,5 @@ if __name__=="__main__":
         "cold_fp16_test_bpb":state["deploy"]["cold_test_bpb"],"actual_master_test_bpb":state["points"]["2"]["test"]["bpb"],
         "clamp":state["points"]["2"]["structure"],"binary_activity":state["points"]["2"]["validation"].get("binary_activity"),
         "direct":state["training_metadata"].get("direct")}
+    transcript["public_archive_verification"]=check(a.result.parent,True)
     a.out.write_text(json.dumps(transcript,indent=2,allow_nan=False)+"\n")

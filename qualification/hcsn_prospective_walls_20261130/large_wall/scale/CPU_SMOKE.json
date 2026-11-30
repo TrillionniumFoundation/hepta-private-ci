@@ -1,0 +1,95 @@
+{
+  "deployment_sha256": "ec58b26db07477ca6269000aad82068e77f0bf4c32b75edcd81053605af776cb",
+  "all_evidence_zip_sha256": "07d4a8d2ae6204632e3e9a0145bdce7fe2c352c94c21fad19556087cfb749357",
+  "machine": "ai395 private CPU, one pinned core 6",
+  "known_verified_torch": "2.6.0+cpu",
+  "cpu_short_test": true,
+  "full_size_real_graph": true,
+  "seed": 38071,
+  "targets_per_arm": 1344,
+  "panels": 4,
+  "full_test_smoke_windows": 32,
+  "superseded_workspace_note": "Initial Xeon partial receipt used a previous engineering build. A separate attempt with final source received SIGKILL before completing first endpoint. Neither provided a final smoke result.",
+  "results": {
+    "full": {
+      "parameters": 9897792,
+      "trunk_parameters": 9657856,
+      "equal_sha256": "f255897aec68eae6c1cb3d0e8d785f4afc2e86d28e29119ce0803330b4112df1",
+      "master_test_bpb": 5.589651802906163,
+      "fp16_delta": 0.0001610658473572002,
+      "changed_tensors": 54,
+      "all_tensors": 54,
+      "code_sha256": "f097b5cc6a7a89fb1310b6761953a8912d14d2a55622ef8cc586b3e48226cfac",
+      "same_index_sha256": "0c8efa2e67f751ac5108a69b493f790cc8e1d3aa1e1c43dc37adcfe16f69467a",
+      "direct": null
+    },
+    "hybrid": {
+      "parameters": 9897792,
+      "trunk_parameters": 9657856,
+      "equal_sha256": "c93fcc379d138cde7da50d23cba3cd3e7424a2f2ea311f89e8b10641cbba471c",
+      "master_test_bpb": 6.781011369416369,
+      "fp16_delta": 0.0008803457913497681,
+      "changed_tensors": 38,
+      "all_tensors": 54,
+      "code_sha256": "f097b5cc6a7a89fb1310b6761953a8912d14d2a55622ef8cc586b3e48226cfac",
+      "same_index_sha256": "0c8efa2e67f751ac5108a69b493f790cc8e1d3aa1e1c43dc37adcfe16f69467a",
+      "direct": {
+        "statistic_seconds": 0.00015042489394545555,
+        "compilation_seconds": 0.030326856300234795,
+        "samples": 672,
+        "nonzero_counts": 254,
+        "index_sha256": "7771ca484bed174061a959d918b4cbf08f223ff944a20cf45af96ea6bd3c6907",
+        "backward_steps": 0,
+        "native_fp32_logp_max_error": 9.702937033395642e-06
+      }
+    },
+    "lif": {
+      "parameters": 9895232,
+      "trunk_parameters": 9655296,
+      "equal_sha256": "0fd7015869c83e4185058cc9d21a1ebb0390e9070629cbb7d5accfb80de66e2b",
+      "master_test_bpb": 6.054316314351008,
+      "fp16_delta": 0.037991463049420915,
+      "changed_tensors": 54,
+      "all_tensors": 54,
+      "code_sha256": "f097b5cc6a7a89fb1310b6761953a8912d14d2a55622ef8cc586b3e48226cfac",
+      "same_index_sha256": "0c8efa2e67f751ac5108a69b493f790cc8e1d3aa1e1c43dc37adcfe16f69467a",
+      "direct": null
+    },
+    "lif_residual": {
+      "parameters": 9895232,
+      "trunk_parameters": 9655296,
+      "equal_sha256": "9503c7541971abe63243318f6675efd84e505d330358861c2cde3f7fe2aecc8b",
+      "master_test_bpb": 5.86966693446349,
+      "fp16_delta": 0.0020315665611478906,
+      "changed_tensors": 54,
+      "all_tensors": 54,
+      "code_sha256": "f097b5cc6a7a89fb1310b6761953a8912d14d2a55622ef8cc586b3e48226cfac",
+      "same_index_sha256": "0c8efa2e67f751ac5108a69b493f790cc8e1d3aa1e1c43dc37adcfe16f69467a",
+      "direct": null
+    },
+    "off": {
+      "parameters": 9897792,
+      "trunk_parameters": 9657856,
+      "equal_sha256": "703b73af1d287d635e8e320828139f7f712dde5b018c5f5b7a18b08bccf50e38",
+      "master_test_bpb": 5.58019816637256,
+      "fp16_delta": 0.0002678384097682951,
+      "changed_tensors": 54,
+      "all_tensors": 54,
+      "code_sha256": "f097b5cc6a7a89fb1310b6761953a8912d14d2a55622ef8cc586b3e48226cfac",
+      "same_index_sha256": "0c8efa2e67f751ac5108a69b493f790cc8e1d3aa1e1c43dc37adcfe16f69467a",
+      "direct": null
+    },
+    "transformer": {
+      "parameters": 9897024,
+      "trunk_parameters": 9657088,
+      "equal_sha256": "489b224a3e0d27651543726c9a7abe16e57090f2aca12a8598d41bff49e089b8",
+      "master_test_bpb": 5.309269485318124,
+      "fp16_delta": 0.00010940758231292591,
+      "changed_tensors": 54,
+      "all_tensors": 54,
+      "code_sha256": "f097b5cc6a7a89fb1310b6761953a8912d14d2a55622ef8cc586b3e48226cfac",
+      "same_index_sha256": "0c8efa2e67f751ac5108a69b493f790cc8e1d3aa1e1c43dc37adcfe16f69467a",
+      "direct": null
+    }
+  }
+}
