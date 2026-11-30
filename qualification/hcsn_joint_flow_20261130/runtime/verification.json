@@ -1,0 +1,164 @@
+{
+  "python": "3.12.14",
+  "torch": "2.6.0+cpu",
+  "scipy": "1.17.0",
+  "numpy": "2.3.5",
+  "wheel_version": "0.1.0",
+  "isolated_interpreter": true,
+  "loaded_from_venv": true,
+  "seed": 4572,
+  "device": "cpu",
+  "torch_threads": 1,
+  "geometry": {
+    "time": 11,
+    "batch": 6,
+    "inputs": 3,
+    "width": 3,
+    "outputs": 2,
+    "layers": 2,
+    "atoms": 6
+  },
+  "float64": {
+    "native_logits_max_abs": 0.0,
+    "native_state_max_abs": 0.0,
+    "stream_logits_max_abs": 0.0,
+    "stream_gradient_max_abs": 0.0,
+    "native_head_feature_max_abs": 0.0,
+    "finite_differences": {
+      "inputs": {
+        "autograd": -0.022005351343915888,
+        "central_in_model_dtype": -0.022005351338316912,
+        "central_fp64": -0.022005351338316912
+      },
+      "force0_0": {
+        "autograd": -0.00011081742244496365,
+        "central_in_model_dtype": -0.00011081742884494956,
+        "central_fp64": -0.00011081742884494956
+      },
+      "force0_1": {
+        "autograd": -0.0002492906683394679,
+        "central_in_model_dtype": -0.00024929070474690937,
+        "central_fp64": -0.00024929070474690937
+      },
+      "input_projection0": {
+        "autograd": -0.046269704783405696,
+        "central_in_model_dtype": -0.04626970470373672,
+        "central_fp64": -0.04626970470373672
+      },
+      "force1_0": {
+        "autograd": 0.0018247184415013777,
+        "central_in_model_dtype": 0.001824718506857037,
+        "central_fp64": 0.001824718506857037
+      },
+      "force1_1": {
+        "autograd": -0.061137425807733244,
+        "central_in_model_dtype": -0.06113742574170923,
+        "central_fp64": -0.06113742574170923
+      },
+      "input_projection1": {
+        "autograd": -0.07718655118713812,
+        "central_in_model_dtype": -0.07718655119781963,
+        "central_fp64": -0.07718655119781963
+      }
+    },
+    "wall_gradient_l1_range": [
+      0.00881573319802665,
+      0.9390341610744861
+    ],
+    "target_max_abs": 2.220446049250313e-16,
+    "protected_max_abs": 6.106226635438361e-16,
+    "minimum_norm_oracle_max_abs": 1.0969003483296547e-13,
+    "rejections": {
+      "overlap": "Edit targets are inconsistent, unresolved or above deployed tolerance",
+      "contradiction": "Edit targets are inconsistent, unresolved or above deployed tolerance",
+      "norm_budget": "Required readout update exceeds the finite norm budget",
+      "near_protected": "Edit targets are inconsistent, unresolved or above deployed tolerance",
+      "fully_protected": "Edit targets are inconsistent, unresolved or above deployed tolerance"
+    },
+    "untargeted_heldout_logit_change": 0.02466492636676776
+  },
+  "float32": {
+    "native_logits_max_abs": 0.0,
+    "native_state_max_abs": 0.0,
+    "stream_logits_max_abs": 0.0,
+    "stream_gradient_max_abs": 0.0,
+    "native_head_feature_max_abs": 0.0,
+    "finite_differences": {
+      "inputs": {
+        "autograd": -0.013278310187160969,
+        "central_in_model_dtype": -0.013279927520682832,
+        "central_fp64": -0.013278310351310585
+      },
+      "force0_0": {
+        "autograd": -0.000687495747115463,
+        "central_in_model_dtype": -0.0006854540686169325,
+        "central_fp64": -0.0006874955715861144
+      },
+      "force0_1": {
+        "autograd": 0.0016503282822668552,
+        "central_in_model_dtype": 0.0016510502348425244,
+        "central_fp64": 0.001650327863263762
+      },
+      "input_projection0": {
+        "autograd": 0.09227804094552994,
+        "central_in_model_dtype": 0.09226198015464417,
+        "central_fp64": 0.09227797433943516
+      },
+      "force1_0": {
+        "autograd": -0.43493759632110596,
+        "central_in_model_dtype": -0.4349355077128484,
+        "central_fp64": -0.43493758000921245
+      },
+      "force1_1": {
+        "autograd": -0.283970445394516,
+        "central_in_model_dtype": -0.2839866008630761,
+        "central_fp64": -0.2839703834313801
+      },
+      "input_projection1": {
+        "autograd": 0.40418893098831177,
+        "central_in_model_dtype": 0.404178879403477,
+        "central_fp64": 0.40418880728991347
+      }
+    },
+    "wall_gradient_l1_range": [
+      3.868164539337158,
+      5.7077131271362305
+    ],
+    "target_max_abs": 7.450580596923828e-09,
+    "protected_max_abs": 1.1920928955078125e-07,
+    "minimum_norm_oracle_max_abs": 1.2406191074454398e-08,
+    "rejections": {
+      "overlap": "Edit targets are inconsistent, unresolved or above deployed tolerance",
+      "contradiction": "Edit targets are inconsistent, unresolved or above deployed tolerance",
+      "norm_budget": "Required readout update exceeds the finite norm budget",
+      "near_protected": "Edit targets are inconsistent, unresolved or above deployed tolerance",
+      "fully_protected": "Edit targets are inconsistent, unresolved or above deployed tolerance"
+    },
+    "untargeted_heldout_logit_change": 0.01704549789428711
+  },
+  "install": {
+    "source_checkout_on_module_search_path": false,
+    "system_site_packages": false,
+    "python_isolated_flag": true,
+    "network_index": false,
+    "preprovisioned_local_dependencies": {
+      "scipy": "1.17.0",
+      "numpy": "2.3.5",
+      "torch": "2.6.0+cpu",
+      "sympy": "1.13.1",
+      "mpmath": "1.3.0",
+      "setuptools": "84.2.1",
+      "fsspec": "2026.9.0",
+      "jinja2": "3.1.6",
+      "markupsafe": "3.0.4",
+      "networkx": "3.7",
+      "typing_extensions": "4.16.0",
+      "filelock": "4.3.2"
+    },
+    "installed_wheel": "hepta_continuous_spiking-0.1.0-py3-none-any.whl",
+    "wheel_sha256": "e7b726d3282d738f8a8033a2279be4eb5e066694a5854fe3f9a206aff179c3cd",
+    "pip_success": true,
+    "pip_check": "No broken requirements found.",
+    "byte_identical_two_rebuilds": true
+  }
+}
