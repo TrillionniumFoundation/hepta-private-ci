@@ -1,0 +1,55 @@
+{
+  "schema": "hepta-capacity-failed-job-safe-projection-v1",
+  "projection_is_original_receipt": false,
+  "original_job_receipt": {
+    "bytes": 5246,
+    "sha256": "9f883f894fbf82dc81cfa002540a849f1f72526c79d6cf90923484aa60722656"
+  },
+  "status": "FAILED_OR_UNKNOWN",
+  "stage": "ORIGINAL_FIXED_GRAPH_AND_CACHE",
+  "protocol_sha256": "db2e4b6659deb11b0346e16c5f1eb50657995b70b8af5c38a5027d420dc00afd",
+  "study_identity": "b5fe69d72fbeae43e3b3647d19f596501493dd8186543398360fa431f966748f",
+  "error": {
+    "type": "ValueError",
+    "message": "fixed original schedule outside or ambiguous source support; no replacement",
+    "complete_private_error_sha256": "fe964f6d643af30a12ad67ab18aed2a8b58e4351faf882aaf150614e6f392c32"
+  },
+  "work": {
+    "model": {
+      "gzip_model_decodes_attempted": 1,
+      "gzip_model_decodes_completed": 1,
+      "input_bytes_verified": 172526,
+      "input_objects_attempted": 1
+    },
+    "staged_input_bytes_read": 9988732
+  },
+  "original_work": {
+    "complete_policy_DPs": 0,
+    "hidden_forward_calls": 0,
+    "hidden_forward_rows": 0,
+    "own_graphs": 0,
+    "own_optimal_DPs": 0,
+    "readout_forward_calls": 0,
+    "readout_forward_rows": 0,
+    "semantic_complete_rows": 0,
+    "semantic_physical_calls": 0
+  },
+  "original_arithmetic_audit": null,
+  "result": null,
+  "cost_before_packaging": {
+    "cpu": 0.406234,
+    "wall": 1.249571010004729
+  },
+  "expected_calls_not_actual": {
+    "hidden": 1,
+    "head": 3
+  },
+  "source_bound_completed_decode_observation": {
+    "whole_original_model_gzip_decodes": 1,
+    "cached_hidden_npz_open_and_decode": 1,
+    "explanation": "The original failure is after the cache slice load and before semantic context creation or capacity.measure. This is a source-order observation, not a new forward."
+  },
+  "entropy_draws": 0,
+  "new_worlds": 0,
+  "production_promotions": 0
+}

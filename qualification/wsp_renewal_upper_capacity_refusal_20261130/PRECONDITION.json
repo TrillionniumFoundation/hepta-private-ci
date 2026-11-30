@@ -1,0 +1,57 @@
+{
+  "schema": "hepta-fixed-seen-capacity-precondition-diagnosis-v1",
+  "graph_gzip_sha256": "bd762cfa909cdc42157185435caee15acb998b5421ac062305907e193e34ae09",
+  "graph_json_bytes": 396118,
+  "graph_json_sha256": "5490480b4b2beba06fd721c03b39626828af8e94d44749571ae3a10d6902a7f3",
+  "source_public_keys": [
+    "deadline",
+    "drive",
+    "duration",
+    "failure_probability",
+    "id",
+    "initial_budget",
+    "latency_price",
+    "packet_sha256",
+    "packets",
+    "prior_distance",
+    "read_delay",
+    "read_price",
+    "reliability",
+    "repair_price",
+    "schema",
+    "target_tick"
+  ],
+  "schema_matches": true,
+  "scalar_identity": [
+    6,
+    3,
+    6,
+    0.375
+  ],
+  "supports": {
+    "IID": {
+      "numeric_support_matches": true,
+      "mismatching_fields": []
+    },
+    "OOD": {
+      "numeric_support_matches": false,
+      "mismatching_fields": [
+        "duration",
+        "reliability",
+        "read_price",
+        "latency_price",
+        "repair_price",
+        "failure_probability"
+      ]
+    }
+  },
+  "packet_metadata": {
+    "actual_count": 6,
+    "actual_digest_count": 6,
+    "required_placeholder_names_match": false,
+    "required_zero_digests_match": false,
+    "actual_names_sha256": "cb9ff500b2362ad3dc23ff47e2e7d5d85a80fea6be59842562732ac72dcf2245",
+    "actual_digest_vector_sha256": "bbd457379d230fa1e80143e8f40794a8e6f02286e2eae51e1cbc9c77d1871e9c"
+  },
+  "extra_scientific_calls": 0
+}

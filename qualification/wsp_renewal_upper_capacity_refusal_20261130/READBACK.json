@@ -1,0 +1,128 @@
+{
+  "schema": "hepta-capacity-refusal-readback-v1",
+  "source_commit": "a16ed917422d316c3ff018b12aa50a11c670a995",
+  "protocol_sha256": "db2e4b6659deb11b0346e16c5f1eb50657995b70b8af5c38a5027d420dc00afd",
+  "original_request": {
+    "bytes": 2726,
+    "sha256": "35f303a9b2d630e8f5f09fbec2bd2ecae6ba60b6fcd59143614e5d0b32aad56b"
+  },
+  "source_preparation": {
+    "bootstrap_sha256": "cbad30801c370eb7c727af163f3c78781afb69edb4a325f65f660c27c89f70db",
+    "payload_sha256": "27ff935c26f7cbbd90d03aff71db9a3e3bd51271a9c87efa13787f0923fe627d",
+    "original_result": {
+      "bytes": 618,
+      "sha256": "faf0a1360b8e302f9af3ec8f9e52cf084d6bcf644b2cf347344c5050a088d695"
+    },
+    "complete": {
+      "cost": {
+        "self_cpu_cumulative": 0.07778199999999999,
+        "wall_after_imports": 0.5071154350007419
+      },
+      "protocol_sha256": "db2e4b6659deb11b0346e16c5f1eb50657995b70b8af5c38a5027d420dc00afd",
+      "request": {
+        "bytes": 2726,
+        "sha256": "35f303a9b2d630e8f5f09fbec2bd2ecae6ba60b6fcd59143614e5d0b32aad56b"
+      },
+      "schema": "hepta-capacity-source-preparation-v1",
+      "source_bundle": {
+        "bytes": 236844,
+        "sha256": "ef7236f815b8334dc7c1f648abf7db9a62d750fd304cea17c2d0be06a09e6ada"
+      },
+      "status": "PREPARED",
+      "work": {
+        "array_decodes": 0,
+        "prior_bytes_hashed": 590514,
+        "prior_files_hashed": 10,
+        "scientific_entry_calls": 0,
+        "source_bytes_written": 244556,
+        "source_files_written": 27
+      }
+    }
+  },
+  "actual_science_bootstrap": {
+    "sha256": "928d28fb1cd6f8862cfb21f5f35f36986ca2145d428493ffbec2b5b5e28ae3c1",
+    "request_payload_sha256": "6bd0cfcdc759462ca40955d6ee6d68933ef3075daa39ad6a7e54acad72108675"
+  },
+  "official_terminal": {
+    "exit_code": 1,
+    "output_complete": true,
+    "capture_error": null,
+    "original_owned_identity": true
+  },
+  "owner": {
+    "terminal": "FAILED",
+    "child_exit_code": 1,
+    "child_signal": null,
+    "child_reaped": true,
+    "group_confirmed": true,
+    "process_group_terminated": true,
+    "cleanup_certain": true,
+    "scientific_cost_complete": true,
+    "scientific_cpu_seconds": 0.555574,
+    "scientific_wall_seconds": 1.4603353649945348,
+    "outer_self_cpu_cumulative": 0.072824,
+    "max_rss_kib": 72552,
+    "unmeasured_outer_tail_is_unknown": true
+  },
+  "artifacts": {
+    "OWNED_LAUNCH.json": {
+      "bytes": 853,
+      "sha256": "c705c1b81c201f01bd0bc1acc523fc99f7ede3124c3e70a0f16db70efbbceab7"
+    },
+    "OWNED_FINAL.json": {
+      "bytes": 1399,
+      "sha256": "dd59f6f10e8add579dbc80f84f53b0f00b92a3f7598f724e6ac2b1302982504d"
+    },
+    "PROCESS_RESULT.json": {
+      "bytes": 906,
+      "sha256": "7c8c25a0e3be66f13a97f44650a546a146ea7858d002eecd02beb42119aa12c3"
+    },
+    "STDERR.log": {
+      "bytes": 1320,
+      "sha256": "644a43e1c6b0865e8b216f08c0681caaa8e8e71e4d87eb6a3fce193453874a03"
+    },
+    "STDOUT.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "SOURCE_PREPARATION.json": {
+      "bytes": 618,
+      "sha256": "faf0a1360b8e302f9af3ec8f9e52cf084d6bcf644b2cf347344c5050a088d695"
+    },
+    "JOB_RECEIPT.json": {
+      "bytes": 5246,
+      "sha256": "9f883f894fbf82dc81cfa002540a849f1f72526c79d6cf90923484aa60722656"
+    },
+    "SUMMARY.json": {
+      "bytes": 1172,
+      "sha256": "dc82ff1ca9964dc3f87136a33ae7d0f4c0f5343eb644d75aff6e705698c2f7ad"
+    },
+    "ATTEMPT_LEDGER.json": {
+      "bytes": 186,
+      "sha256": "c6e7d60e1309633cd6a7128a46e92ed0b3f8cfb1208fa06cc31213259f13ed19"
+    },
+    "RESULTS.zip": {
+      "bytes": 3759,
+      "sha256": "13cbebdc43c87984f8bda6bbdbcdd0c28fb89f129e732cd04fcc70e87e493cc4"
+    }
+  },
+  "independent_whole_zip_readback": {
+    "bytes": 3759,
+    "sha256": "13cbebdc43c87984f8bda6bbdbcdd0c28fb89f129e732cd04fcc70e87e493cc4",
+    "members": 4,
+    "all_crc_size_sha256_verified": true,
+    "complete_manifest_verified": true,
+    "original_receipt_and_ledger_byte_equal": true,
+    "private_arrays_published": false
+  },
+  "post_failure_actions": {
+    "restarts": 0,
+    "new_scientific_requests": 0,
+    "original_fixed_graph_complete_read_only": true,
+    "semantic_calls": 0,
+    "model_forward_calls": 0,
+    "DP_calls": 0,
+    "entropy_draws": 0
+  },
+  "scope": "This fixed attempt is failed. An independently reviewed source revision is required before any further physical-capacity work; the original frozen attempt is not replayed."
+}
