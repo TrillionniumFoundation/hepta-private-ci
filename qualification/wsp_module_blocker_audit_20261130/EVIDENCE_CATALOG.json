@@ -1,0 +1,462 @@
+{
+  "schema": "hepta-module-blocker-evidence-audit-v1",
+  "date": "2026-11-30",
+  "author_scope": "independent source and existing evidence review",
+  "report": {
+    "path": "BLOCKER_MATRIX.md",
+    "bytes": 44938,
+    "sha256": "5f21b2b384881fd0358cc455ab1bff78512b407e310562b0fe9448041617f7ed"
+  },
+  "work": {
+    "original_input_reads": 0,
+    "primary_execution_probes": 0,
+    "h_calls": 0,
+    "fresh_quality_reads": 0,
+    "model_calls": 0,
+    "DP_calls": 0,
+    "optimizers": 0,
+    "entropy_calls": 0
+  },
+  "production_adoption": false,
+  "fresh_state": {
+    "last_reconciled_saved_batches": 103,
+    "last_reconciled_worlds": 6592,
+    "suffix_status": "UNKNOWN",
+    "source": "E20",
+    "quality_inspected": false,
+    "family_statistics_executed": false
+  },
+  "git_evidence": [
+    {
+      "id": "E01",
+      "title": "Renewal原五checkpoint事件语义实际结果",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5669aa349fde9eb0b6692dbfaa55a1b9897f6e69",
+      "path": "tools/hcsn/wsp_event_semantics_20261105/execution_r1/run/RESULTS.json",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5669aa349fde9eb0b6692dbfaa55a1b9897f6e69/tools/hcsn/wsp_event_semantics_20261105/execution_r1/run/RESULTS.json",
+      "bytes": 44453,
+      "sha256": "afeef1c538c358a14afab2294951e7e5c833798270a9dd2d24e6bd1b14701a91",
+      "evidence_level": "actual_checkpoint_diagnostic",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E02",
+      "title": "事件语义独立复核r3",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5669aa349fde9eb0b6692dbfaa55a1b9897f6e69",
+      "path": "tools/hcsn/wsp_event_semantics_20261105/independent_semantic_review_r3/REVIEW.md",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5669aa349fde9eb0b6692dbfaa55a1b9897f6e69/tools/hcsn/wsp_event_semantics_20261105/independent_semantic_review_r3/REVIEW.md",
+      "bytes": 11532,
+      "sha256": "060ab2d943d9e9781dec4b79b3b98926e0fd3b2efd7bd11ee063eac218b0560a",
+      "evidence_level": "independent_numerical_diagnostic_review",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E03",
+      "title": "历史reset别名错误与修复资格",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "b5bed98f9db33eede1afe065e2812bffd462ca09",
+      "path": "qualification/hcsn_research_review_20261119/README.md",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/b5bed98f9db33eede1afe065e2812bffd462ca09/qualification/hcsn_research_review_20261119/README.md",
+      "bytes": 42793,
+      "sha256": "bcc27020de56bf4e8c65ace4a2d20a034ba388add64e6ee2b3e7b3cb66433074",
+      "evidence_level": "actual_operator_repair_and_historical_experiments",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E04",
+      "title": "HX Call/First-Passage特征固定时间比较",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "4939bf7cbefaae9f9f71533b36580c6b81327e45",
+      "path": "qualification/hcsn/campaign_audits/hx-wall-20261119/README.md",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4939bf7cbefaae9f9f71533b36580c6b81327e45/qualification/hcsn/campaign_audits/hx-wall-20261119/README.md",
+      "bytes": 9075,
+      "sha256": "cbf78b7a4658b162e2f0dcae3c09ae5c4e0aa2675523ad387a6222bea325768b",
+      "evidence_level": "actual_distinct_historical_training",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E05",
+      "title": "真实传感器flow/value-risk消融",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "0307d62f4d4226a979692cb4420746e8c84af0d4",
+      "path": "qualification/hcsn_flow_integration_v1/RESULTS.md",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0307d62f4d4226a979692cb4420746e8c84af0d4/qualification/hcsn_flow_integration_v1/RESULTS.md",
+      "bytes": 18211,
+      "sha256": "3a826536174ff943302757d019423fee9be29f05699130e2bfa661187241d6a2",
+      "evidence_level": "actual_distinct_historical_training",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E06",
+      "title": "Call/Panic漂移项历史训练消融",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "3492e35a40737512760409452ac461de5d84465b",
+      "path": "qualification/hcsn_closure_20261124/RESULTS_CLOSURE_ZH.md",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3492e35a40737512760409452ac461de5d84465b/qualification/hcsn_closure_20261124/RESULTS_CLOSURE_ZH.md",
+      "bytes": 26842,
+      "sha256": "ebbbd45b46ebc92478e87409be163428bdae9ed7fdf1419550df875a134b2dfe",
+      "evidence_level": "actual_distinct_historical_training",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E07",
+      "title": "当前ScaleNet两原checkpoint字节审计",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "6891c810e221202ab43106873e1b6537e142f80a",
+      "path": "qualification/wsp_scalenet_original_audit_20261130/PUBLIC_SUMMARY.json",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6891c810e221202ab43106873e1b6537e142f80a/qualification/wsp_scalenet_original_audit_20261130/PUBLIC_SUMMARY.json",
+      "bytes": 8718,
+      "sha256": "ecde3d8807264e6d2d42fe13ce698b99d38b33ffcc8273161118ea6b2d21fb2d",
+      "evidence_level": "actual_checkpoint_byte_audit",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E08",
+      "title": "ScaleNet时序/可编辑族/算子边界",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "8d5d2f98522dc714db70d47c9dab848aa1a84fcd",
+      "path": "qualification/wsp_scalenet_repair_boundaries_20261130/PROOF.md",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8d5d2f98522dc714db70d47c9dab848aa1a84fcd/qualification/wsp_scalenet_repair_boundaries_20261130/PROOF.md",
+      "bytes": 26115,
+      "sha256": "ee76115508311e7426b89104eae37a8e0e74b8763fd174e8c3ac285ca81827bb",
+      "evidence_level": "source_mathematical_scope",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E09",
+      "title": "ScaleNet36梯度trial与60有限grid实际比较",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "c98dcf4d116ef5a06cb82c3d2bf32579c2b44f35",
+      "path": "research/scalenet-complete-comparison-20261130-v1/README.md",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c98dcf4d116ef5a06cb82c3d2bf32579c2b44f35/research/scalenet-complete-comparison-20261130-v1/README.md",
+      "bytes": 12335,
+      "sha256": "2ab4080824ab3db27f81a9ce663e682fb003ebca23c6a960a2b9165b4780208d",
+      "evidence_level": "completed_actual_report_with_whole_result_commitments",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E10",
+      "title": "ScaleNet47552-word仿射族实际比较",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "2d34c37aead2a9aa2a97ac462a74f1c4820ea4a6",
+      "path": "research/scalenet-affine47552-20261130-v1/REPORT.md",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2d34c37aead2a9aa2a97ac462a74f1c4820ea4a6/research/scalenet-affine47552-20261130-v1/REPORT.md",
+      "bytes": 14232,
+      "sha256": "c294d4ef1aa4899e8055f0133a8d684df8d217597e96246135bfbff5ad46cec3",
+      "evidence_level": "completed_actual_report_with_source_and_result_commitments",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E11",
+      "title": "ScaleNet47552实际原件/source锚点",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "2d34c37aead2a9aa2a97ac462a74f1c4820ea4a6",
+      "path": "research/scalenet-affine47552-20261130-v1/PUBLIC_EVIDENCE.json",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2d34c37aead2a9aa2a97ac462a74f1c4820ea4a6/research/scalenet-affine47552-20261130-v1/PUBLIC_EVIDENCE.json",
+      "bytes": 5863,
+      "sha256": "808524c5742969c069f6d47c345250c4a581559082f8853e9442e062af4d135e",
+      "evidence_level": "actual_source_and_result_metadata",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E12",
+      "title": "Renewal SIGN/CONF实际160世界",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "8036d6cafafe86ce1dd02b1698c6ccc41b0e4fc0",
+      "path": "qualification/wsp_renewal_posterior_factorial_20261130/evidence/actual_20261130/ACTUAL_SUMMARY.json",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8036d6cafafe86ce1dd02b1698c6ccc41b0e4fc0/qualification/wsp_renewal_posterior_factorial_20261130/evidence/actual_20261130/ACTUAL_SUMMARY.json",
+      "bytes": 18869,
+      "sha256": "5c8dba8adbf93d21bfdec22bc673131f3353386d6e0c870f224d7c9d10c99453",
+      "evidence_level": "completed_actual_checkpoint_diagnostic",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E13",
+      "title": "Renewal全417-byte键alias实际审计",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "8337fc87326f5024dd2e2f5ecf871b17a405bcfc",
+      "path": "qualification/wsp_recorded_oracle_full_alias_20261130/evidence/actual_20261130/RESULT.original.json",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/8337fc87326f5024dd2e2f5ecf871b17a405bcfc/qualification/wsp_recorded_oracle_full_alias_20261130/evidence/actual_20261130/RESULT.original.json",
+      "bytes": 8938,
+      "sha256": "bdb75571cd4bb1c6650803e3b23772274ab21fe0a6dbe094c6f2b757927dfe76",
+      "evidence_level": "completed_actual_saved_data_analysis",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E14",
+      "title": "B49五父强充分cell实际弃权",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "5598c8ebd6adaa8c6b535d537626d69d2ea649b6",
+      "path": "qualification/wsp_renewal_b49_actual_results_20261130/SAFE_AGGREGATE.json",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5598c8ebd6adaa8c6b535d537626d69d2ea649b6/qualification/wsp_renewal_b49_actual_results_20261130/SAFE_AGGREGATE.json",
+      "bytes": 15969,
+      "sha256": "7416a7ca9886176437cee6c564f2b01eeb084f2078ea267ed4501a24e5c1dfc7",
+      "evidence_level": "completed_actual_solver_abstention",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E15",
+      "title": "fixed-B同目标DIRECT/GD校准实际结果",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "db34f49060ff7553106bfb6a3e309857d9f31a01",
+      "path": "qualification/wsp_renewal_fixed_b_calibration_results_20261130/README.md",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/db34f49060ff7553106bfb6a3e309857d9f31a01/qualification/wsp_renewal_fixed_b_calibration_results_20261130/README.md",
+      "bytes": 6277,
+      "sha256": "612669c945c28a09b153e3968a5361c9a29d96851f40b20e93fba94e7594eac3",
+      "evidence_level": "completed_actual_quality_comparison",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E16",
+      "title": "五父四ray实际结果",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "e39e80efe94ef5eb1f446ada35c5bde4e2f422dd",
+      "path": "qualification/wsp_renewal_f64_rays_results_20261130/README.md",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e39e80efe94ef5eb1f446ada35c5bde4e2f422dd/qualification/wsp_renewal_f64_rays_results_20261130/README.md",
+      "bytes": 7819,
+      "sha256": "c7edec45c8c7f248bdcb01a6fed051fc69fcfee2919d43cefc21524050fba87d",
+      "evidence_level": "completed_actual_historical_GEN_search",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E17",
+      "title": "非舍入的reached负advantage与补偿",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "e39e80efe94ef5eb1f446ada35c5bde4e2f422dd",
+      "path": "qualification/wsp_renewal_f64_rays_results_20261130/NEGATIVE_ADVANTAGE.json",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e39e80efe94ef5eb1f446ada35c5bde4e2f422dd/qualification/wsp_renewal_f64_rays_results_20261130/NEGATIVE_ADVANTAGE.json",
+      "bytes": 6270,
+      "sha256": "53abb14a5d6306d3ee45581d7ef9a87a33f17fc8a69478c32e3357fafefe01dc",
+      "evidence_level": "completed_saved_exact_algebra",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E18",
+      "title": "fit53四ray全有限alpha条件最优证明",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "4e1ed7fdc25bb0df2ac71bab6a600c4b89da4449",
+      "path": "qualification/wsp_affine_ray_bound_20261130/event_sweep_v4/evidence/README.md",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4e1ed7fdc25bb0df2ac71bab6a600c4b89da4449/qualification/wsp_affine_ray_bound_20261130/event_sweep_v4/evidence/README.md",
+      "bytes": 4684,
+      "sha256": "e0b950f488802ecf2cccbd32a626cbf663a8db3e6ba2152d223bcc3c8d3035d6",
+      "evidence_level": "completed_actual_saved_bound_refinement",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E19",
+      "title": "原生fixed-B147注册MCP实际链",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "f4a2e77f0883aa90f1705994541ca83ce065ac1f",
+      "path": "qualification/wsp_registered_fixed_b_actual_20261130/RESULT.original.json",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f4a2e77f0883aa90f1705994541ca83ce065ac1f/qualification/wsp_registered_fixed_b_actual_20261130/RESULT.original.json",
+      "bytes": 9983,
+      "sha256": "aad37b9731d29d5b8d35958a18112b1ebcdfee6f64aca3d16852e93b5a12e4f3",
+      "evidence_level": "completed_actual_native_one_graph_transaction",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E20",
+      "title": "fresh四臂103批后UNKNOWN",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "6b6984ef3a8bcc0a3d7e041ce12bc833cdcd56bb",
+      "path": "qualification/wsp_fit53_primary64_confirmation_20261130/evidence/resource_pause_and_storage_v1/PUBLIC_STATUS.json",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6b6984ef3a8bcc0a3d7e041ce12bc833cdcd56bb/qualification/wsp_fit53_primary64_confirmation_20261130/evidence/resource_pause_and_storage_v1/PUBLIC_STATUS.json",
+      "bytes": 3759,
+      "sha256": "9c639ce35d26c24ccf89d12652afa7a18fab22bf287ed81f36ebb977260e7e4f",
+      "evidence_level": "partial_actual_lifecycle_only_quality_unopened",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E21",
+      "title": "Laya原真实权重与数据时序审计",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "576c34307f0b8adad2e12fe01b5da7f99132444c",
+      "path": "qualification/wsp_laya_actual_low_rank_audit_20261130/README.md",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/576c34307f0b8adad2e12fe01b5da7f99132444c/qualification/wsp_laya_actual_low_rank_audit_20261130/README.md",
+      "bytes": 11156,
+      "sha256": "1dfddd032911bece2fa1a4c56a2f2c1e0570678399755eb5b93c6cde8eb99151",
+      "evidence_level": "actual_checkpoint_and_saved_data_audit",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E22",
+      "title": "Laya84行last-row不翻类证书及原12arm锚点",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "11f12ddd7beccd23ef5aae070025ea5abd2de1ef",
+      "path": "qualification/wsp_laya_last_row_certificate_20261130/PUBLIC_SUMMARY.json",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/11f12ddd7beccd23ef5aae070025ea5abd2de1ef/qualification/wsp_laya_last_row_certificate_20261130/PUBLIC_SUMMARY.json",
+      "bytes": 6666,
+      "sha256": "5a0166b765c2d715590920cf288c4127cc0c0ee8428791396960cc591a5ea7f2",
+      "evidence_level": "completed_saved_data_conditional_certificate",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E23",
+      "title": "Laya共同A/B扩大族证书已观察结果",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "11f12ddd7beccd23ef5aae070025ea5abd2de1ef",
+      "path": "qualification/wsp_laya_joint_factor_20261130/OBSERVED_RESULT.md",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/11f12ddd7beccd23ef5aae070025ea5abd2de1ef/qualification/wsp_laya_joint_factor_20261130/OBSERVED_RESULT.md",
+      "bytes": 1881,
+      "sha256": "db43b86dbb9ed31fae61eccfc6dc1a0135b536dcc8838cc8bf23d2ff2b5601dc",
+      "evidence_level": "actual_result_observed_independent_readback_unknown",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E24",
+      "title": "Renewal85输入和4x49头原接口",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+      "path": "tools/hcsn/wsp_20261122_next/semantic/joint_deploy.py",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/def96748960a30eaf917bd43a368cfddddfd547f/tools/hcsn/wsp_20261122_next/semantic/joint_deploy.py",
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26",
+      "evidence_level": "original_source",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E25",
+      "title": "Renewal31+2 CTMC与reset原构造器",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "36e9ddd099e09688593bccf2c32d1dfabc39ac99",
+      "path": "tools/hcsn/digital_joint_20261102/joint_law.py",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/36e9ddd099e09688593bccf2c32d1dfabc39ac99/tools/hcsn/digital_joint_20261102/joint_law.py",
+      "bytes": 4396,
+      "sha256": "2e7f19a2534567e31370eea24dec096a309e4db4aa42770efbf544bed84bcf65",
+      "evidence_level": "original_source",
+      "review_access": "full_published_file_retrieved; read scope recorded in report; no original scientific replay"
+    },
+    {
+      "id": "E26",
+      "title": "fit53完整657行必要约束证明审计",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "da594f3fd431b338c8a1ffde101d35d6e845e345",
+      "path": "qualification/wsp_fit53_full657_proof_audit_20261130/ARITHMETIC_READBACK.json",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/da594f3fd431b338c8a1ffde101d35d6e845e345/qualification/wsp_fit53_full657_proof_audit_20261130/ARITHMETIC_READBACK.json",
+      "bytes": 7974,
+      "sha256": "97256fb851d9786c41ad77ecf39c77779566b5ee0848172bb1c61fc66a4c0784",
+      "evidence_level": "completed_saved_exact_proof_audit",
+      "review_access": "full safe result read; no mathematical or scientific replay"
+    },
+    {
+      "id": "E27",
+      "title": "fit53固定1.14R扩大球有效域证书",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "54e3014a29d1d308ba4ea90478b8ec6a4b3d271e",
+      "path": "qualification/wsp_fit53_expanded_radius_20261130/evidence/actual_20261130/RESULT.original.json",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/54e3014a29d1d308ba4ea90478b8ec6a4b3d271e/qualification/wsp_fit53_expanded_radius_20261130/evidence/actual_20261130/RESULT.original.json",
+      "bytes": 7700,
+      "sha256": "d803c314863af24dd2d45564c8a9fa79161f907ad244bed2d5f4591a52ee9df6",
+      "evidence_level": "completed_saved_exact_domain_certificate",
+      "review_access": "full safe result read; no mathematical or scientific replay"
+    },
+    {
+      "id": "E28",
+      "title": "当前ScaleNet三种causal干预制造资格及未绑定实际",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "fcc92e73c7162bd56c60ee91850d0a01206c58ac",
+      "path": "qualification/wsp_model_causal_probe_20261130/PROTOCOL.json",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fcc92e73c7162bd56c60ee91850d0a01206c58ac/qualification/wsp_model_causal_probe_20261130/PROTOCOL.json",
+      "bytes": 4033,
+      "sha256": "56391832abf84ac982b1cd5a0738896122a0a3cc09de4b1a2fba381f86dfa04b",
+      "evidence_level": "source_and_manufactured_qualification_actual_unbound",
+      "review_access": "full public protocol read; no original execution"
+    },
+    {
+      "id": "E29",
+      "title": "当前独立ScaleNet两阶段owned-study DRAFT",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "e4f71f4971ed347fbe46f8ea9aa862f707142403",
+      "path": "qualification/wsp_scalenet_owned_study_20261130/PROTOCOL.json",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e4f71f4971ed347fbe46f8ea9aa862f707142403/qualification/wsp_scalenet_owned_study_20261130/PROTOCOL.json",
+      "bytes": 6012,
+      "sha256": "0e2cee2653e6b6871af34bc12bbf75cdf0f6e906eb49f5d2c9937a2647544e32",
+      "evidence_level": "source_and_manufactured_qualification_actual_unbound",
+      "review_access": "full public protocol read; no original execution"
+    }
+  ],
+  "other_persistent_anchors": [
+    {
+      "kind": "private_archive_public_commitment",
+      "id": "L01",
+      "title": "Laya12臂完整私有外包",
+      "bytes": 8413471,
+      "sha256": null,
+      "sha256_unknown_in_this_review": true,
+      "review_access": "Root reported original full saved closure; public E22 binds the inner archive and result; this audit did not download private payload",
+      "public_inner_binding": "E22",
+      "inner_archive": {
+        "bytes": 8273897,
+        "sha256": "d3ba1b0d2efec6c77a1f8c00fe2765ca3d0ff234e57b23908d5485831bc75432",
+        "members": 196
+      },
+      "inner_result": {
+        "bytes": 633155,
+        "sha256": "8af319ba1edfeec7ddc51482b9744e5a8c68af02837d33351e37b6ec71b4564d"
+      }
+    },
+    {
+      "kind": "private_archive_public_commitment",
+      "id": "L02",
+      "title": "保存的真实Laya/live身份",
+      "bytes": 198824,
+      "sha256": "81cda41a0781edc507700553ae6183b7225896418e96938bf921a74b30c4ca35",
+      "review_access": "Root verified stored archive; public aggregate/hash only; no host locator, live probe or private storage identifier is included",
+      "manifest": {
+        "bytes": 219353,
+        "sha256": "4e394fc98e2cce78629ca38f024b403f9fbcf236f5c521167a1dd6861e0ca6a9"
+      },
+      "observed": {
+        "running": 0,
+        "admitted": 0,
+        "completed": 114,
+        "failed": 2,
+        "mem_available_bytes": 7723470848,
+        "required_mem_bytes": 8589934592,
+        "usable_quotes": 0,
+        "total_quotes": 24,
+        "quote_age_days_approx": 26.7
+      }
+    }
+  ],
+  "additional_source_packet_bindings": [
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "blob": "ed3d492f1aefa925885416bd08462a65f560b5bc",
+      "role": "affine47552 mathematical source packet",
+      "whole_packet_readback": true,
+      "member_hashes_match": "E11"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "blob": "a74bfc068c12983a4a39f6fffab178af85632d48",
+      "role": "affine47552 actual owner packet",
+      "whole_packet_readback": true,
+      "member_hashes_match": "E11"
+    }
+  ],
+  "peer_review": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "blob": "c317308383acec057ff51337c4a1f4ae47f595cd",
+    "bytes": 4688,
+    "sha256": "05f4c68ac9dbc59a000213602961f53d0fa1ecf23ba25931e58840aa46efefd6",
+    "target_repository": "TrillionniumFoundation/hepta-runtime",
+    "target_commit": "525c623c656e57be6f521e842e3ec8f87579df31",
+    "scope": "native incremental DP source/static review only; zero tests or originals"
+  },
+  "interpretation_rules": [
+    "Read-only reaggregation and original whole-source pins do not re-execute a scientific study.",
+    "Actual reports, manufactured controls, operator proofs, historical GEN, fresh confirmation, native transactions and live deployment are separate evidence levels.",
+    "Original integer/hash/word identities are preserved; private arrays, host locators, account credentials and tokens are not included.",
+    "Scope-limited positive or negative results do not establish an unrestricted representation or economic theorem.",
+    "Costs must remain attached to their stated inclusive/exclusive scopes; no waiting-time or duplicate-stage inflation into a 20-hour claim."
+  ],
+  "publication_scope": {
+    "private_storage_ids_included": false,
+    "private_storage_urls_included": false,
+    "private_host_locators_included": false,
+    "private_absolute_paths_included": false,
+    "private_payloads_included": false
+  }
+}
