@@ -1,0 +1,45 @@
+name: WSP affine readout controls
+on:
+  pull_request:
+    paths:
+      - 'qualification/wsp_affine_readout_20261130/**'
+      - '.github/workflows/wsp-affine-readout-controls.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    defaults:
+      run:
+        working-directory: qualification/wsp_affine_readout_20261130
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --no-cache-dir --retries 0 numpy==2.3.5
+      - name: Authenticate candidate source and run three manufactured controls
+        run: |
+          set -euo pipefail
+          python -B - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          p=json.loads(Path("PROTOCOL.json").read_bytes())
+          for name,expected in p["candidate_sources"].items():
+              raw=Path(name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==expected
+              compile(raw,name,"exec")
+          PY
+          python -B -m unittest -v test_affine_readout.py 2>&1 | tee CONTROL.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: affine-readout-controls
+          path: qualification/wsp_affine_readout_20261130/CONTROL.log
+          retention-days: 30

@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.affine-readout-diagnostic.v1",
+  "status": "DRAFT_NO_MODEL_OR_CLOUD_EXECUTION",
+  "purpose": "Separate mean/bias mismatch, shared latent readout mismatch, and numerical gauge choices on a frozen encoder.",
+  "candidate_sources": {
+    "affine_readout.py": "64df795afd449cd1244070cad499c3b773008dabf4c8184489200c631104b97d",
+    "test_affine_readout.py": "9aa7c60d7dd566d4f15c1f2294390c9c250d796a35be8ee00ee8e42bb0288758"
+  },
+  "original_model_and_data_binding": null,
+  "owned_executor_binding": null,
+  "actual_checkpoint_runs": 0,
+  "primary_inputs": {
+    "views": 3,
+    "train_pairs": 2048,
+    "feature_width": 64,
+    "output_width": 16,
+    "stored_dtype": "float32",
+    "train_rows_frozen_before_first_feature_call": true,
+    "dev_labels_used_for_fitting": false,
+    "held_labels_used_for_fitting_or_selection": false
+  },
+  "primary_factorial": [
+    "KEEP",
+    "CENTER",
+    "HEAD",
+    "JOINT"
+  ],
+  "explanatory_control": [
+    "JOINT_MINIMUM_GAUGE"
+  ],
+  "negative_controls": [
+    "SHUFFLE_0",
+    "SHUFFLE_1",
+    "SHUFFLE_2",
+    "RANDOM_0",
+    "RANDOM_1",
+    "RANDOM_2"
+  ],
+  "selection": {
+    "direct_primary": "JOINT",
+    "gauge": "Diagnostic equivalence/parameter-distance audit only, not an extra selected candidate.",
+    "held": "Report all prespecified arms. No held-based selection or fresh-held claim."
+  },
+  "fixed_math": {
+    "ridge": "max(1e-8,0.1*mean(covariance_eigenvalues))",
+    "cca_precision": "float64",
+    "storage_precision": "float32",
+    "SVD_rank_threshold": "float64_epsilon * max(head_shape) * largest_singular_value",
+    "normalize_epsilon": 1e-7,
+    "random_seeds": [
+      0,
+      1,
+      2
+    ],
+    "same_norm_claim": "Before storage rounding, per-view center and head Frobenius norms match JOINT; stored deltas reported separately.",
+    "original_torch_recipe_bitwise_reproduction": false
+  },
+  "planned_training_comparison": {
+    "status": "NOT_IMPLEMENTED_OR_RUN_IN_THIS_STAGE",
+    "train_information": "same 2048 paired frozen features",
+    "parameter_groups": [
+      "centers_only",
+      "heads_only",
+      "centers_and_heads"
+    ],
+    "optimizer": "original AdamW recipe after source binding",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "updates": 512,
+    "selection_steps": [
+      0,
+      32,
+      128,
+      512
+    ],
+    "objective": "same six directional normalized cross-entropy terms; original temperature",
+    "scope": "A frozen-encoder readout comparison. Full-network training and trading/NDU value improvement remain separate questions."
+  },
+  "actual_evaluation_gates": [
+    "Source-bound private checkpoint/data/split",
+    "Unmodified stock-forward cache/readout parity",
+    "Same complete cached feature bytes for every direct and head-training arm",
+    "Full tensor byte restoration after each real model transplant",
+    "Directional and per-query metrics with image-cluster paired uncertainty; historical held status explicit",
+    "Feature extraction, discovery, fitting, training, validation, transfer and failed work costs recorded"
+  ],
+  "nonclaims": [
+    "No learned circuit diagnosis from metadata alone",
+    "No proof of end-to-end model quality from a spectral objective",
+    "No production writes or trading authority",
+    "No claim that a real-arithmetic gauge is bitwise invariant in float32"
+  ],
+  "controls": {
+    "status": "NOT_RUN",
+    "count": 3,
+    "scope": "public manufactured algebra, paired/shuffled signal, parameter-move geometry and isolated factorial semantics"
+  }
+}
