@@ -263,12 +263,15 @@ async fn exit_reconciles_stale_running_view_with_idle_server() -> Result<()> {
         .start_thread(app.chat_widget.config_ref())
         .await?;
     let thread_id = started.session.thread_id;
-    let actual = app_server.thread_read(thread_id, /*include_turns*/ false).await?;
+    let actual = app_server
+        .thread_read(thread_id, /*include_turns*/ false)
+        .await?;
     assert_matches!(actual.status, codex_app_server_protocol::ThreadStatus::Idle);
 
     // The stale UI cache is intentional; the server is a real, loaded idle thread.
     app.active_thread_id = Some(thread_id);
-    app.chat_widget.handle_thread_session(started.session.clone());
+    app.chat_widget
+        .handle_thread_session(started.session.clone());
     app.thread_event_channels.insert(
         thread_id,
         ThreadEventChannel::new_with_session(
