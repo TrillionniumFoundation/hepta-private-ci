@@ -1,0 +1,287 @@
+{
+  "actual_result": null,
+  "arms": [
+    "KEEP",
+    "EDIT",
+    "GD128_FULL",
+    "GD128_EIGHTH"
+  ],
+  "cohort_seal": {
+    "bytes": 13992,
+    "sha256": "571395d255d1814452ffac661ced8dbbb856177afb500a8bf16c97d4212bad35"
+  },
+  "expected_actual_work": {
+    "F64_policy_DPs": 4,
+    "checkpoints": 36,
+    "exact_ball_checks": 4,
+    "exact_certificates": 3,
+    "exact_occupancy_passes": 3,
+    "exact_policy_DPs": 6,
+    "graph_builds": 1,
+    "head_calls": 4,
+    "head_rows": 1224,
+    "hidden_calls": 1,
+    "hidden_rows": 306,
+    "model_decodes": 4,
+    "own_optimal_DPs": 1,
+    "semantic_calls": 1
+  },
+  "expected_numeric": {
+    "cpu_affinity": [
+      0
+    ],
+    "denormals_are_zero": false,
+    "dispatch": {
+      "add": {
+        "ddd": {
+          "available": "AVX2 baseline(SSE SSE2 SSE3)",
+          "current": "AVX2"
+        }
+      },
+      "divide": {
+        "ddd": {
+          "available": "AVX2 baseline(SSE SSE2 SSE3)",
+          "current": "AVX2"
+        }
+      },
+      "exp": {
+        "dd": {
+          "available": "AVX512_SKX AVX512F AVX2 baseline(SSE SSE2 SSE3)",
+          "current": "AVX512_SKX"
+        }
+      },
+      "multiply": {
+        "ddd": {
+          "available": "AVX2 baseline(SSE SSE2 SSE3)",
+          "current": "AVX2"
+        }
+      },
+      "subtract": {
+        "ddd": {
+          "available": "AVX2 baseline(SSE SSE2 SSE3)",
+          "current": "AVX2"
+        }
+      }
+    },
+    "flush_to_zero": false,
+    "mxcsr_hex": "0x1fa2",
+    "mxcsr_mode_bits": 0,
+    "numeric_reader_sha256": "1d1a3b0b1f702e2959483055e4a91ec4c52a401a2a59ceebb00a9d5afce364ec",
+    "numpy_extension_sha256": "ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd",
+    "numpy_version": "2.3.5",
+    "python": "3.12.14",
+    "python_executable_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+    "round_to_nearest": true,
+    "scope": "Observed current interpreter/NumPy/dispatch/MXCSR; not the original CPU7 numeric-admission capsule."
+  },
+  "input_pins": {
+    "cohort_archive": {
+      "bytes": 699470,
+      "sha256": "cde2657e07e0d816ab509b719bfc1a7dd29e52e4b3446f06fded27ea14c0b86c"
+    },
+    "graph": {
+      "bytes": 11560,
+      "sha256": "34a32e555b406c9125bd274a969af280a4039744b86a177687c078bb909665a4"
+    },
+    "hidden": {
+      "bytes": 9328355,
+      "sha256": "fcc8f34c88e4e3a9dd60b8eb328160ddcfd3d68005921eaf16cd38f35775c5af"
+    },
+    "numeric_reader": {
+      "bytes": 15024,
+      "sha256": "1d1a3b0b1f702e2959483055e4a91ec4c52a401a2a59ceebb00a9d5afce364ec"
+    },
+    "original_protocol": {
+      "bytes": 412929,
+      "sha256": "adca7eed0c7dc63a5d884fc44f8e8431d7dae56eb44d0566d522eb8dae405d10"
+    }
+  },
+  "limits": {
+    "child_wall_seconds": 140,
+    "cleanup_wall_seconds": 3,
+    "whole_cpu_seconds": 120,
+    "whole_wall_seconds": 150
+  },
+  "original_cohort": {
+    "commit": "f29b2463dcc98e81a1b7229ec45d7ee15cf570d6",
+    "path": "qualification/wsp_fit53_four_head_cohort_20261130/COHORT_SEAL.json"
+  },
+  "original_qualified_body": {
+    "commit": "55113d84505f8332353220e7cebfda9e53d80538",
+    "controls_repeated": false,
+    "controls_run": 46468959790,
+    "path": "qualification/wsp_fit53_four_arm_driver_20261130"
+  },
+  "reference_modules": [
+    "data_contract",
+    "value_graph",
+    "exact_dag_certificate",
+    "own_context",
+    "fresh_io"
+  ],
+  "schema": "hepta-fit53-four-arm-seen-preflight-v1",
+  "science_limits": {
+    "cpu_seconds": 110,
+    "output_bytes": 33554432,
+    "wall_seconds": 135
+  },
+  "scope": {
+    "all_four_arms_once": true,
+    "choose_or_tune_heads": false,
+    "compression_statistics_nonadditive": true,
+    "first_seen_GD_eighth_quality_is_byproduct": true,
+    "fresh_worlds": 0,
+    "new_entropy": 0,
+    "no_claim_all64_fit_or_CPU_guarantee": true,
+    "predeclared_old_world": true,
+    "production_adoption": false,
+    "retained_groups_complete": false,
+    "solver_calls": 0,
+    "training_steps": 0
+  },
+  "semantic_sources": {
+    "checked_replay": {
+      "bytes": 2614,
+      "path": "semantic/checked_replay.py",
+      "sha256": "d0922ab0c458d9d382e1f9c851c52731c4a71256870000862dbebf5d38366b24"
+    },
+    "joint_deploy": {
+      "bytes": 4445,
+      "path": "semantic/joint_deploy.py",
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "joint_task": {
+      "bytes": 12845,
+      "path": "semantic/joint_task.py",
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    "legacy_task": {
+      "bytes": 12163,
+      "path": "semantic/legacy_task.py",
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    },
+    "planning": {
+      "bytes": 12785,
+      "path": "semantic/planning.py",
+      "sha256": "2fbd9b00861d3ff932c81b975b60e39dc9d4e9138e160a99222e6fdc6eb0a687"
+    },
+    "run_head_edit": {
+      "bytes": 18348,
+      "path": "semantic/run_head_edit.py",
+      "sha256": "fe0681ef732b660db0b195bda21cf9ab40b0d6cd8b7fe0c69ade7b9e67198b6f"
+    }
+  },
+  "source_admission": "Complete pinned source and origin before graph calls; original semantic pins include bytes and SHA.",
+  "source_files": {
+    "frame_groups.py": {
+      "bytes": 11996,
+      "sha256": "9d37c1c7abc399a3e2139b3632bc4f870a2845e5d56f0f9ac0c927c967d5aefb"
+    },
+    "measure_world.py": {
+      "bytes": 9059,
+      "sha256": "a4b3e3720044b0c2b5557fa5b430cbf880b6d547b90a920a0d2827e0e9b2a6b4"
+    },
+    "owned_process.py": {
+      "bytes": 11037,
+      "sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214"
+    },
+    "paired_retention.py": {
+      "bytes": 2971,
+      "sha256": "34ae5ce20b293615f4e4320e990a716018b2924aabae6d24546f3ac479383aa0"
+    },
+    "paired_world.py": {
+      "bytes": 12411,
+      "sha256": "5dff2c9c6519a070291c5daee8c30cfbfcaa6b045a3b19d33dda8c47acfb43e1"
+    },
+    "preflight_inputs.py": {
+      "bytes": 6358,
+      "sha256": "5c55133e4c4f32c7f4e8380150e90f2305eca87231ece9a03c04ec35329ff3df"
+    },
+    "reference/data_contract.py": {
+      "bytes": 6542,
+      "sha256": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+    },
+    "reference/exact_dag_certificate.py": {
+      "bytes": 9991,
+      "sha256": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458"
+    },
+    "reference/fresh_io.py": {
+      "bytes": 2117,
+      "sha256": "96520388e7712c8a8e52626e4493147f24f0f6e3f0bbc8c930728ba56151c759"
+    },
+    "reference/own_context.py": {
+      "bytes": 3207,
+      "sha256": "0832db7699646a8ff7cf5daff4696972884a82f0ec89c2b29f8d5f435ca5d64a"
+    },
+    "reference/value_graph.py": {
+      "bytes": 11788,
+      "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+    },
+    "run.py": {
+      "bytes": 6251,
+      "sha256": "a2c69ce0e40ad0c96555730998bf48e0eadb318e2d870a7b166ff0d78f4477b5"
+    },
+    "semantic/checked_replay.py": {
+      "bytes": 2614,
+      "sha256": "d0922ab0c458d9d382e1f9c851c52731c4a71256870000862dbebf5d38366b24"
+    },
+    "semantic/joint_deploy.py": {
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "semantic/joint_task.py": {
+      "bytes": 12845,
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    "semantic/legacy_task.py": {
+      "bytes": 12163,
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    },
+    "semantic/planning.py": {
+      "bytes": 12785,
+      "sha256": "2fbd9b00861d3ff932c81b975b60e39dc9d4e9138e160a99222e6fdc6eb0a687"
+    },
+    "semantic/run_head_edit.py": {
+      "bytes": 18348,
+      "sha256": "fe0681ef732b660db0b195bda21cf9ab40b0d6cd8b7fe0c69ade7b9e67198b6f"
+    },
+    "world_journal.py": {
+      "bytes": 9278,
+      "sha256": "00e16e58fd42725b581ad0e1ff93de7f96d88bf137ce7acdc97ec2fe579694d9"
+    }
+  },
+  "status": "DRAFT_NO_ACTUAL_EXECUTION",
+  "world": {
+    "canonical_graph": {
+      "bytes": 266480,
+      "sha256": "d678745b1466ff5e74e2054f2457c88c70dc6764e0bfc90362318550a6949e9c"
+    },
+    "canonical_public": {
+      "bytes": 937,
+      "sha256": "30278de019c3713afa14669099adab401ab918d181fb6a1e04fbe47e5931331b"
+    },
+    "complete_hidden_shape": [
+      29215,
+      49
+    ],
+    "domain": "IID",
+    "fit": 53,
+    "hidden_slice": {
+      "bytes": 119952,
+      "sha256": "75e34836719f4ee5f7f223c28917491db77fb0e749a1d83e879ffa5e8f123ca9"
+    },
+    "original_graph_json": {
+      "bytes": 266481,
+      "sha256": "c06f9b946bf102156a42d79c6e3f76d42d87a4606e1f12bd5ecc62b0b98c6eb8"
+    },
+    "original_index": {
+      "row_end": 22142,
+      "row_start": 21836,
+      "state_order_sha256": "40db89decaa076a79606477143aab60e179e508c77b2435d4fe5b92692d7d408",
+      "world_index": 48
+    },
+    "state_cap": 20000,
+    "states": 306,
+    "world_index": 48
+  }
+}

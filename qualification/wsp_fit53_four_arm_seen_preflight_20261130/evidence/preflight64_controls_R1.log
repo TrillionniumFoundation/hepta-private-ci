@@ -1,0 +1,37 @@
+test_changed_whole_cohort_refuses_before_JSON_or_numerical_inputs (__main__.PreflightTests.test_changed_whole_cohort_refuses_before_JSON_or_numerical_inputs) ... ok
+test_one_old_world_original_four_arm_API_and36_durable_checkpoints (__main__.PreflightTests.test_one_old_world_original_four_arm_API_and36_durable_checkpoints) ... ERROR
+test_original_H_mismatch_preserves_build_and_hidden_before_any_head (__main__.PreflightTests.test_original_H_mismatch_preserves_build_and_hidden_before_any_head) ... FAIL
+
+======================================================================
+ERROR: test_one_old_world_original_four_arm_API_and36_durable_checkpoints (__main__.PreflightTests.test_one_old_world_original_four_arm_API_and36_durable_checkpoints)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<local-control-source>/test_preflight.py", line 47, in test_one_old_world_original_four_arm_API_and36_durable_checkpoints
+    root = Path(directory); result = self.run_measure(root)
+                                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "<local-control-source>/test_preflight.py", line 42, in run_measure
+    return M.measure(root, graph, H, base, heads, pins, 20000, "IID", F.context(),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<local-control-source>/measure_world.py", line 52, in measure
+    if domains != [domain]: raise ValueError("fixed original world must have the declared numeric support")
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: fixed original world must have the declared numeric support
+
+======================================================================
+FAIL: test_original_H_mismatch_preserves_build_and_hidden_before_any_head (__main__.PreflightTests.test_original_H_mismatch_preserves_build_and_hidden_before_any_head)
+----------------------------------------------------------------------
+ValueError: fixed original world must have the declared numeric support
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<local-control-source>/test_preflight.py", line 62, in test_original_H_mismatch_preserves_build_and_hidden_before_any_head
+    with self.assertRaisesRegex(ValueError, "hidden words differ"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "hidden words differ" does not match "fixed original world must have the declared numeric support"
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.010s
+
+FAILED (failures=1, errors=1)
+CONTROL_RECORDS={"errors": 1, "failures": 1, "records": [{"adapter_work": {"input_bytes_authenticated": 94, "input_files_authenticated": 4}, "cpu_seconds": 0.0006135040000000147, "original_checkpoints": 0, "original_work": {"complete_policy_DPs": 0, "hidden_forward_calls": 0, "hidden_forward_rows": 0, "own_graphs": 0, "own_optimal_DPs": 0, "readout_forward_calls": 0, "readout_forward_rows": 0, "semantic_complete_rows": 0, "semantic_physical_calls": 0}, "provider_calls": 0, "test": "__main__.PreflightTests.test_changed_whole_cohort_refuses_before_JSON_or_numerical_inputs"}, {"adapter_work": {}, "cpu_seconds": 0.003438488999999989, "original_checkpoints": 0, "original_work": {"complete_policy_DPs": 0, "hidden_forward_calls": 0, "hidden_forward_rows": 0, "own_graphs": 0, "own_optimal_DPs": 0, "readout_forward_calls": 0, "readout_forward_rows": 0, "semantic_complete_rows": 0, "semantic_physical_calls": 0}, "provider_calls": 0, "test": "__main__.PreflightTests.test_one_old_world_original_four_arm_API_and36_durable_checkpoints"}, {"adapter_work": {}, "cpu_seconds": 0.001577698999999988, "original_checkpoints": 0, "original_work": {"complete_policy_DPs": 0, "hidden_forward_calls": 0, "hidden_forward_rows": 0, "own_graphs": 0, "own_optimal_DPs": 0, "readout_forward_calls": 0, "readout_forward_rows": 0, "semantic_complete_rows": 0, "semantic_physical_calls": 0}, "provider_calls": 0, "test": "__main__.PreflightTests.test_original_H_mismatch_preserves_build_and_hidden_before_any_head"}], "tests_run": 3, "wall_seconds": 0.010007723001763225}
