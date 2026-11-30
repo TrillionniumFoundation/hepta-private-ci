@@ -66,6 +66,9 @@ use codex_protocol::protocol::TurnCompleteEvent;
 use codex_protocol::user_input::UserInput;
 use codex_state::DirectionalThreadSpawnEdgeStatus;
 use core_test_support::TempDirExt;
+use core_test_support::responses::mount_sse_once;
+use core_test_support::responses::sse_completed;
+use core_test_support::responses::start_mock_server;
 use pretty_assertions::assert_eq;
 use serde::Deserialize;
 use serde_json::json;
@@ -133,6 +136,26 @@ fn thread_manager() -> ThreadManager {
         CodexAuth::from_api_key("dummy"),
         built_in_model_providers(/* openai_base_url */ /*openai_base_url*/ None)["openai"].clone(),
     )
+}
+
+async fn start_send_input_thread(
+    turn: &TurnContext,
+    server: &wiremock::MockServer,
+) -> (ThreadManager, crate::NewThread) {
+    let mut config = turn.config.as_ref().clone();
+    // The local input event should not wait for a real model connection to prewarm.
+    config.model_provider.base_url = Some(format!("{}/v1", server.uri()));
+    config.model_provider.supports_websockets = false;
+    let _ = mount_sse_once(server, sse_completed("send-input-fixture")).await;
+    let manager = ThreadManager::with_models_provider_for_tests(
+        CodexAuth::from_api_key("dummy"),
+        config.model_provider.clone(),
+    );
+    let thread = manager
+        .start_thread(StartThreadOptions::new(config))
+        .await
+        .expect("start thread");
+    (manager, thread)
 }
 
 async fn install_role_with_model_override(turn: &mut TurnContext) -> String {
@@ -2606,13 +2629,9 @@ async fn send_input_reports_missing_agent() {
 #[tokio::test]
 async fn send_input_interrupts_before_prompt() {
     let (mut session, turn) = make_session_and_context().await;
-    let manager = thread_manager();
+    let server = start_mock_server().await;
+    let (manager, thread) = start_send_input_thread(&turn, &server).await;
     session.services.agent_control = manager.agent_control();
-    let config = turn.config.as_ref().clone();
-    let thread = manager
-        .start_thread(StartThreadOptions::new(config.clone()))
-        .await
-        .expect("start thread");
     let agent_id = thread.thread_id;
     let invocation = invocation(
         Arc::new(session),
@@ -2655,13 +2674,9 @@ async fn send_input_interrupts_before_prompt() {
 #[tokio::test]
 async fn send_input_accepts_structured_items() {
     let (mut session, turn) = make_session_and_context().await;
-    let manager = thread_manager();
+    let server = start_mock_server().await;
+    let (manager, thread) = start_send_input_thread(&turn, &server).await;
     session.services.agent_control = manager.agent_control();
-    let config = turn.config.as_ref().clone();
-    let thread = manager
-        .start_thread(StartThreadOptions::new(config.clone()))
-        .await
-        .expect("start thread");
     let agent_id = thread.thread_id;
     let invocation = invocation(
         Arc::new(session),
