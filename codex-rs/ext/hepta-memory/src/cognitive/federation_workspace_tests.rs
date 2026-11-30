@@ -43,6 +43,9 @@ const CONSUMER_ID: &str = "00000000-0000-4000-8000-000000000723";
 
 type TestResult<T> = Result<T, String>;
 
+/// Converts fallible test setup and operations into contextual test errors.
+/// Implementations preserve successful values and report the supplied context on
+/// failure, retaining the underlying debug error for `Result` when available.
 trait TestContext<T> {
     fn checked(self, context: &str) -> TestResult<T>;
 }
