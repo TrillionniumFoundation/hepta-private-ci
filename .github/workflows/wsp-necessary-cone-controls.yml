@@ -1,0 +1,56 @@
+name: WSP necessary-cone direction controls
+on:
+  push:
+    branches: [research/wsp-necessary-cone-20261130-71c4]
+    paths:
+      - qualification/wsp_renewal_necessary_cone_20261130/cone_direction.py
+      - qualification/wsp_renewal_necessary_cone_20261130/cone_saved.py
+      - qualification/wsp_renewal_necessary_cone_20261130/run_saved_cone.py
+      - qualification/wsp_renewal_necessary_cone_20261130/test_cone.py
+      - .github/workflows/wsp-necessary-cone-controls.yml
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --no-cache-dir --retries 0 numpy==2.3.5
+      - name: Authenticate unchanged kernels and run four analytic controls
+        working-directory: qualification/wsp_renewal_necessary_cone_20261130
+        env:
+          PYTHONPATH: control_dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B - <<'PY'
+          import hashlib,json,urllib.request
+          from pathlib import Path
+          p=json.loads(Path("DRIVER_PROTOCOL.json").read_bytes())
+          for row in p["local_sources"].values():
+              assert hashlib.sha256(Path(row["path"]).read_bytes()).hexdigest()==row["sha256"]
+          target=Path("control_dependencies");target.mkdir()
+          for name,row in p["control_dependencies"].items():
+              url="https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/"+row["commit"]+"/"+row["path"]
+              with urllib.request.urlopen(url,timeout=30) as response:raw=response.read(262145)
+              assert len(raw)<=262144 and hashlib.sha256(raw).hexdigest()==row["sha256"]
+              (target/(name+".py")).write_bytes(raw)
+          for name in ("cone_direction.py","cone_saved.py","run_saved_cone.py"):
+              compile(Path(name).read_bytes(),name,"exec")
+          PY
+          python -B -m unittest -v test_cone.py 2>&1 | tee CONTROL.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: necessary-cone-direction-controls
+          path: qualification/wsp_renewal_necessary_cone_20261130/CONTROL.log
+          retention-days: 30
