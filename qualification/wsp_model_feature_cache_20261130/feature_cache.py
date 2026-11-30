@@ -33,6 +33,15 @@ def identity(array):
                 sha256=hashlib.sha256(raw).hexdigest())
 
 
+
+def index_view(value, torch):
+    if isinstance(value,np.ndarray) and value.dtype==np.dtype("<i8") and value.ndim==1:
+        return np.ascontiguousarray(value)
+    if isinstance(value,torch.Tensor) and value.dtype==torch.int64 and value.ndim==1:
+        return value.detach().cpu().contiguous().numpy()
+    raise ValueError("original NumPy <i8 array or Torch int64 index vector")
+
+
 def cache_and_replay(model, sets, collect, *, work, prefix, emit, budget):
     """Call the original collect(net, sets, True) exactly twice.
 
@@ -47,16 +56,15 @@ def cache_and_replay(model, sets, collect, *, work, prefix, emit, budget):
         raise ValueError("fresh cache phase; no hidden continuation")
     if model.training or torch.is_grad_enabled():
         raise ValueError("outer-owned eval/no-grad environment required")
-    if len(sets) != 3 or any(not isinstance(x, torch.Tensor) or x.dtype != torch.int64
-                            or x.ndim != 1 for x in sets):
-        raise ValueError("three original one-dimensional int64 index tensors")
+    if len(sets) != 3:
+        raise ValueError("three original one-dimensional int64 index sets")
+    expected = [index_view(x,torch).copy() for x in sets]
     lengths = [len(x) for x in sets]
     if any(not 1 <= n <= 65536 for n in lengths):
         raise ValueError("three independently bounded original view index sets")
     if (tuple(model.center.shape) != (3, 64) or model.center.dtype != torch.float32 or len(model.head) != 3
             or any(tuple(h.weight.shape) != (16, 64) or h.weight.dtype != torch.float32 for h in model.head)):
         raise ValueError("original three-view 64-to-16 model")
-    expected = [x.detach().cpu().contiguous().numpy().copy() for x in sets]
     index_pins = [identity(x) for x in expected]
     captured = [[] for _ in range(3)]
     embedded = [[] for _ in range(3)]
@@ -131,11 +139,11 @@ def cache_and_replay(model, sets, collect, *, work, prefix, emit, budget):
             budget()
             if type(j) is not int or not 0 <= j < 3 or active is not None:
                 raise ValueError("original nonrecursive view call")
-            if not isinstance(idx, torch.Tensor) or idx.dtype != torch.int64 or idx.ndim != 1:
-                raise ValueError("original index chunk type")
+            if isinstance(idx,np.ndarray) != isinstance(sets[j],np.ndarray):
+                raise ValueError("original index container type changed")
             offset = offsets[j]
             count = min(32, lengths[j]-offset)
-            got = idx.detach().cpu().contiguous().numpy()
+            got = index_view(idx,torch)
             if count <= 0 or len(idx) != count or got.tobytes() != expected[j][offset:offset+count].tobytes():
                 raise ValueError("original ordered32 chunk differs")
             active = dict(view=j, offset=offset, chunk=offset//32, feat_seen=False)
@@ -178,7 +186,7 @@ def cache_and_replay(model, sets, collect, *, work, prefix, emit, budget):
                     raise ValueError("original collect concatenation changed words")
             budget()
         for x, old in zip(sets, index_pins):
-            if identity(x.detach().cpu().contiguous().numpy()) != old:
+            if identity(index_view(x,torch)) != old:
                 raise ValueError("original indices mutated during cache")
         features = [np.concatenate([x["array"] for x in view], axis=0) for view in captured]
         embeddings = [np.concatenate(view, axis=0) for view in embedded]

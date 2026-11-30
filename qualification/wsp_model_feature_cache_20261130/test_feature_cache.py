@@ -42,13 +42,13 @@ class CacheControls(unittest.TestCase):
                 self.register_buffer("center",torch.arange(192,dtype=torch.float32).reshape(3,64)/100)
                 self.features = [torch.sin(torch.arange(n*64,dtype=torch.float32).reshape(n,64)/97+j) for j in range(3)]
                 self.features[0][0,0] = -0.0
-                self.feature_invocations = 0
+                self.feature_invocations = 0;self.index_kinds=[]
                 with torch.no_grad():
                     for j,h in enumerate(self.head):
                         h.weight.copy_(torch.cos(torch.arange(1024,dtype=torch.float32).reshape(16,64)/17+j))
                     self.head[0].weight[0].zero_()
             def feat(self,j,idx):
-                self.feature_invocations += 1
+                self.feature_invocations += 1;self.index_kinds.append(type(idx))
                 return self.features[j][idx]
         m=Manufactured().eval()
         return m,[torch.arange(n) for _ in range(3)]
@@ -80,12 +80,13 @@ class CacheControls(unittest.TestCase):
 
     def test_unequal_held_views_use_their_original_lengths_without_replication(self):
         m,_=self.model(175)
-        sets=[torch.arange(n) for n in (35,175,175)]
+        sets=[np.arange(n,dtype="<i8") for n in (35,175,175)]
         result=self.run_cache(m,sets)
         self.assertEqual(result["view_rows"],[35,175,175])
         self.assertEqual([len(x) for x in result["features"]],[35,175,175])
         self.assertEqual([len(x) for x in result["embeddings"]],[35,175,175])
         self.assertEqual(m.feature_invocations,14)
+        self.assertEqual(m.index_kinds,[np.ndarray]*14)
         self.assertEqual((self.work["feature_rows_completed"],self.work["stock_head_rows_completed"],
                           self.work["replay_head_rows_completed"]),(385,385,385))
         for j,indices in enumerate(sets):

@@ -2,8 +2,8 @@
   "schema": "hepta-original-scalenet-feature-cache-v1",
   "status": "DRAFT_NO_ORIGINAL_CHECKPOINT_EXECUTION",
   "source_files": {
-    "feature_cache.py": "aa9194f4cba10489882cc42021edac4a60fd2302a41f9e1523eba4bbe20a6b9d",
-    "test_feature_cache.py": "1a5aede36c4fff0074e6231cf61ff1c2aebafd2873ecab05758a6dac4e428203"
+    "feature_cache.py": "3d1108d6041c0957e3bd5595557fc3dcfee460cf0261fcc40993da9de0393bcc",
+    "test_feature_cache.py": "cd2beca0eb9bd1d0e82e69ee3c342a0e9eed0d3e241d9b705e77db5cf3666f8b"
   },
   "original_model_source_loader": {
     "commit": "021160188619a37c7dc1122b1e59bcb76655462c",
@@ -42,5 +42,11 @@
     "old_control_run": 46382510458,
     "actual_original_checkpoint_calls_before_amendment": 0,
     "change": "Replace universal equal-length assumption by each original view length. Never repeat image rows to match caption counts. Add35/175/175 held-view control; no numerical expression, model parameter or original data change."
+  },
+  "index_container_contract": "Original one-dimensional NumPy <i8 arrays and Torch int64 tensors are accepted. CPU views are only for validation; original collect/feat receive the caller's original container slices without conversion.",
+  "pre_execution_index_revision": {
+    "prior_source_commit": "2dbf6b36bbc5e75fde1e95e91738423046417bb2",
+    "reason": "The authenticated original panel uses NumPy <i8 index arrays. Preserve that actual container while retaining Torch compatibility.",
+    "actual_original_checkpoint_calls_before_revision": 0
   }
 }

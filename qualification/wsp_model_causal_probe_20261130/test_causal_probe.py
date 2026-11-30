@@ -58,6 +58,7 @@ class CausalControls(unittest.TestCase):
 
     def test_original_series_three_fixed_probes_and_complete_model_restore(self):
         m,sets=self.model();before=self.snapshot(m)
+        sets=[np.arange(32,dtype="<i8") for _ in range(3)]
         result=self.run_probe(m,sets)
         self.assertEqual(len(result["reports"]),18)
         self.assertTrue(all(x["required_prefix_unchanged"] for x in result["reports"]))

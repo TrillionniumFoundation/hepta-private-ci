@@ -34,8 +34,11 @@ def causal_probe(model,sets,*,work,prefix,emit,budget):
     import torch
     if work or prefix:raise ValueError("fresh fixed causal phase")
     if model.training or torch.is_grad_enabled():raise ValueError("outer eval/no-grad required")
-    if len(sets)!=3 or any(not isinstance(x,torch.Tensor) or x.dtype!=torch.int64 or x.shape!=(32,) for x in sets):
-        raise ValueError("three fixed original train-index tensors of32 rows")
+    def valid_indices(x):
+        return (isinstance(x,np.ndarray) and x.dtype==np.dtype("<i8") and x.shape==(32,)) or (
+            isinstance(x,torch.Tensor) and x.dtype==torch.int64 and x.shape==(32,))
+    if len(sets)!=3 or any(not valid_indices(x) for x in sets):
+        raise ValueError("three fixed original NumPy/Torch int64 index sets of32 rows")
     cells=list(model.cells)
     if len(cells)!=2 or any(c.kind!="full" or c.use_fused is not False or c.inp._forward_hooks or c.inp._forward_pre_hooks for c in cells):
         raise ValueError("two original full/unfused cells")

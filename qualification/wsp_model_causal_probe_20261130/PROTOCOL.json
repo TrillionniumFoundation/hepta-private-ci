@@ -2,8 +2,8 @@
   "schema": "hepta-scalenet-fixed-causal-probe-v1",
   "status": "DRAFT_NO_ORIGINAL_CHECKPOINT_EXECUTION",
   "source_files": {
-    "causal_probe.py": "feac9a3506494d17f4e5ba5d8185c41c6219a1872e35368f69274f01900f4649",
-    "test_causal_probe.py": "6313b7fa623fac322016a89029dbcadc0a2ee856b9754b56135c3fdf90ca7374"
+    "causal_probe.py": "b7e288fe44b8ec05f550aa5cd459e36d5cff2d8be3cf653cbef381c6ad572c59",
+    "test_causal_probe.py": "7089578634b9cf7fb5b6e8a5d9dd29d0f37d5c03ddaad559371d78c15ebea049"
   },
   "original_model_source_loader": {
     "commit": "021160188619a37c7dc1122b1e59bcb76655462c",
@@ -50,6 +50,12 @@
   "pre_execution_revision": {
     "prior_source_commit": "ee50ac2e8f3faf29a07d470769df2598d24f4a0a",
     "reason": "Restore each saved training mode after recording whether it changed; add a mode-only failure subcase to the existing mutation control.",
+    "actual_original_checkpoint_calls_before_revision": 0
+  },
+  "index_container_contract": "Accept original NumPy <i8 vectors or Torch int64 vectors. The exact caller-supplied index container is passed to original feat; no conversion is inserted in the scientific call.",
+  "pre_execution_index_revision": {
+    "prior_source_commit": "eeef1b842be43e0ae086402ed5b5c7f43ce673f8",
+    "reason": "Authenticate original NumPy panel index container; success control now uses three original-form NumPy <i8 arrays.",
     "actual_original_checkpoint_calls_before_revision": 0
   }
 }
