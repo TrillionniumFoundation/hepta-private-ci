@@ -1,0 +1,45 @@
+name: Protected readout mathematics controls
+on:
+  push:
+    branches: [research/wsp-protected-rank-20261130-71c4]
+    paths:
+      - qualification/wsp_protected_rank_20261130/**
+      - .github/workflows/wsp-protected-rank-controls.yml
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --no-cache-dir --retries 0 numpy==2.3.5
+      - name: Authenticate sources and run eleven public mathematical controls
+        shell: bash
+        run: |
+          set -o pipefail
+          cd qualification/wsp_protected_rank_20261130
+          python - <<'PY'
+          import hashlib,json,pathlib
+          p=json.loads(pathlib.Path("PROTOCOL_DRAFT.json").read_bytes())
+          for name,expected in p["source_sha256"].items():
+              assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==expected, name
+          PY
+          python -B -m unittest -v test_math.py 2>&1 | tee CONTROL.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: protected-readout-mathematics-controls
+          path: qualification/wsp_protected_rank_20261130/CONTROL.log
+          if-no-files-found: warn
+          retention-days: 30
