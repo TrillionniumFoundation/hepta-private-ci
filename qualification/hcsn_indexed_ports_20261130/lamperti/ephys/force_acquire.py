@@ -48,7 +48,7 @@ def span(mask):
     return int(a[best]),int(b[best])
 
 
-def bin_scan(h,sw,ver):
+def bin_scan(h,sw,ver,continuous=False):
     key,number,amp=sw
     ing=h['stimulus/presentation'][key]
     out=h['acquisition/timeseries'][key]
@@ -96,7 +96,10 @@ def bin_scan(h,sw,ver):
         xi=np.clip(np.floor((x-.25)/.025).astype(int),0,79)
         ii=round(iamp/10.)
         si=np.clip(((first-a)/(b-a)*4).astype(int),0,3)
-        arrays[lag]=np.c_[xi,np.full(len(xi),ii),si,y]
+        if continuous:
+            arrays[lag]=np.c_[x,(-40.-v1)/20.,np.full(len(xi),ii),si]
+        else:
+            arrays[lag]=np.c_[xi,np.full(len(xi),ii),si,y]
     meta=dict(sweep=number,nominal_pA=amp,measured_pA=iamp,rate_hz=fs,raw_samples=len(v),
               steady_start_rel_s=a/fs,steady_end_rel_s=b/fs,spikes_sweep=len(spikes),
               retained={str(k):len(rows) for k,rows in arrays.items()},
