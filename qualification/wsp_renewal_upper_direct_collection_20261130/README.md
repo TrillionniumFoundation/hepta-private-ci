@@ -1,0 +1,9 @@
+# Direct official account collection
+
+The original Colab account launcher is a documented execution route. This layer consumes its actual original provisioning, scoped profile, job, terminal, fetch and release replies. It does not convert these replies into a router record or alter the existing router installation. The original router-only reader and its controls remain separate historical evidence.
+
+Each of four jobs is fixed to one account and processed serially. The controller must authenticate installed sources, readiness and empty inventory before effects, require a newly task-owned runtime with one allocation attempt, and bind the original immutable profile. The scientific job retains its source/runner/payload/key identity and one submission. The stopped original cloud receipt and all32 declared artifacts plus2 full logs are mandatory. Official `run fetch --artifact stdout` and `stderr` already use the complete source-verified artifact path; they are logs, not additional declared artifacts. Complete bytes are verified and retained before release and before the next job.
+
+The original command replies and destinations are private. Public evidence contains scalar/hash summaries only. `expected` must come from the sole original owner; a caller JSON/hash is not a provider signature. Recovered original observations keep their refresh error/status. Every failed or unknown command and all setup, science, collection and release costs remain in the outer controller ledger; this successful-receipt subset does not erase them.
+
+This reader supplies a common whole-file callback to the independent512-world retained reader. The postcollection240CPU/300wall budget is additional and separately reported; the original scientific480CPU/540wall gate stays fixed. No alternate account, replacement world, resubmission or automatic retry is authorized.
