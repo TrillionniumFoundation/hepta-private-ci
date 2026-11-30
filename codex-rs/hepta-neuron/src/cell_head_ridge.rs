@@ -291,7 +291,7 @@ pub fn fit_cell_head_ridge(
     })
 }
 
-fn validate_samples(
+pub(crate) fn validate_samples(
     head: &CellHeadV1,
     samples: &[CellHeadFitSampleV1],
 ) -> Result<(), CellHeadRidgeError> {
