@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.research.chain-hia-source-inventory-readback.v1",
+  "inspected_utc": "2026-11-30T23:12:39.553Z",
+  "head": "9f76ac1aa29e9e9cb98a08108c64ec020203782e",
+  "inventory_blob": "d65f957f767040c75d4affce608e7378218f36e2",
+  "kernels": 374,
+  "foundations": 99,
+  "declared_sources": 682,
+  "unique_sources": 682,
+  "packages": 26,
+  "states": {
+    "partially-ported": 26
+  },
+  "open_gates": [
+    "system-io",
+    "persistent-node",
+    "cryptography",
+    "node-integration",
+    "service-budget",
+    "cross-target",
+    "model-loop",
+    "consensus-research",
+    "retirement"
+  ],
+  "flags": {
+    "historical_failures_preserved": true,
+    "old_stack_can_be_removed": false,
+    "production_activation": false,
+    "status": "IN_PROGRESS",
+    "whole_chain_native": false
+  },
+  "all_components_node_incomplete": true,
+  "all_foundations_node_incomplete": true,
+  "subtrees": {
+    "src": {
+      "sha": "8591a125c57c340fab481c79cb99eb04643b28b3",
+      "entries": 709,
+      "hepta_files": 432
+    },
+    "platform": {
+      "sha": "41a037091fe159f6e348fe351a216d11db7c4487",
+      "entries": 864,
+      "hepta_files": 247
+    },
+    "storage": {
+      "sha": "4e0b77db8dda753feee94b4b92b9b5ffab91def3",
+      "entries": 9,
+      "hepta_files": 3
+    },
+    "tests": {
+      "sha": "653e942f71bf48157d161b138463c9a02f84311a",
+      "entries": 780,
+      "hepta_files": 0
+    },
+    "tools": {
+      "sha": "43febab8263f47341af9631ac1b5b26137df6846",
+      "entries": 42,
+      "hepta_files": 0
+    },
+    "qualification": {
+      "sha": "dca5389e0293a0a20a7df06cb18d09528fd1c1e1",
+      "entries": 293,
+      "hepta_files": 0
+    }
+  },
+  "test_references": 1151,
+  "unique_test_references": 848,
+  "checks": {
+    "all_declared_sources_unique": true,
+    "all_component_ids_unique": true,
+    "missing_declarations": [],
+    "unlisted_actual_sources": [],
+    "missing_test_references": [],
+    "symlink_source_or_test_references": [],
+    "invalid_package_components": []
+  },
+  "native_execution": false,
+  "scope": "Complete current candidate HIA path inventory and declared-source/test relationships from nontruncated GitHub trees; not a fresh native kernel qualification or whole-chain completion.",
+  "source_urls": [
+    "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9f76ac1aa29e9e9cb98a08108c64ec020203782e/config/hia-migration-v1.json",
+    "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/9f76ac1aa29e9e9cb98a08108c64ec020203782e/hia/tools/check_migration.py"
+  ]
+}

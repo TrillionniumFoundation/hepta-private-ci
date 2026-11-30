@@ -1,5 +1,12 @@
 # Q24 Cell-head rows executed as native HIA scalars
 
+## Generation-domain correction (independent follow-up)
+
+The original research compiler admitted generation zero; the pinned Rust `Generation::new` rejects zero. Both original fixtures use generation 7, so their recorded 51 exact scalar returns, seven native traps and 11 preexecution refusals are unchanged. The files included in the original execution manifest remain byte-for-byte intact.
+
+Use [generation-domain-v2/compile_cell_head_hia.py](generation-domain-v2/compile_cell_head_hia.py) for subsequent research. Its only code difference is the generation lower bound 0 to 1. The [follow-up report](generation-domain-v2/RESULT.json) records eight actual checks, including the recomputed-digest zero regression, valid boundaries, exact generated Core/binding identity for both original fixtures, and complete readback of all 51 archived observations. These checks make **zero new native calls** and do not execute the Rust crate. See [the follow-up protocol](generation-domain-v2/PROTOCOL.json) and [reproduction notes](generation-domain-v2/README.md).
+
+
 ## Result and scope
 
 The fixed research protocol completed on 2026-11-30 using the actual direct
