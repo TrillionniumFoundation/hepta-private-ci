@@ -36,3 +36,5 @@ r_\delta(q)=\min_{a,c}
 三通道也有可验证的能力上限。在 88 个域内问题中，对于无噪声实数包的上述精确定理，最差查询的最优半径分别为 .23630、.18758、.05919、.05353、.05876。对于最后两种表征，±0.9 的外推半径升至 .11984、.13825。对偶见证允许任意合法初始群体，其极端状态并未被假设为由这批受试者产生。把接收端可询问的未来控制纳入消息设计，能降低某些查询的不可恢复误差。即便保留了可供 BP 使用的连续坐标，人口级精确传输、下游识别质量和量化后的梯度依然是三个不同的问题。
 
 复算使用分支中 qualification/hcsn_joint_flow_20261130/runtime/dist 下的 0.1.0 wheel，以及 qualification/hcsn_prospective_walls_20261130/paired_inertial/prepare.py 从 UCI HAR 原 ZIP 生成的 cohort.npz。安装 wheel、NumPy、SciPy、scikit-learn 及 PyTorch，再运行本目录的 replay.py。原生 wheel 的 SHA-256 为 e7b726d3282d738f8a8033a2279be4eb5e066694a5854fe3f9a206aff179c3cd。
+
+ROG 从经逐文件核验的数据重建 cohort 后，所得 NPZ 与原 SHA-256 完全一致（b06df126f700ed3418a95bff6b334be3941dfa090cddd3515612fe3093ab5e36）。在该机重跑已发布 wheel 和 replay.py，三个种子的上表所有聚合数均在显示精度内复现。直接原始时序统计岭回归在 9 名留出受试者上得到 50.00%。两个扰动区间独立差分最大误差为 4.0142e−10、4.4828e−10。[全精度逐种子输出及对偶见证](results.json)
