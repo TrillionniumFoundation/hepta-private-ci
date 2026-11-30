@@ -1,0 +1,138 @@
+{
+  "A_nonzero_block": [
+    [
+      {
+        "denominator": "1",
+        "numerator": "4294967296",
+        "word": "4f800000"
+      },
+      {
+        "denominator": "1",
+        "numerator": "4294967296",
+        "word": "4f800000"
+      }
+    ],
+    [
+      {
+        "denominator": "1",
+        "numerator": "12884901888",
+        "word": "50400000"
+      },
+      {
+        "denominator": "1",
+        "numerator": "12884901888",
+        "word": "50400000"
+      }
+    ]
+  ],
+  "B_nonzero_row": [
+    {
+      "denominator": "1",
+      "numerator": "3",
+      "word": "40400000"
+    },
+    {
+      "denominator": "1",
+      "numerator": "-1",
+      "word": "bf800000"
+    }
+  ],
+  "CPU_seconds": 0.05360960000000001,
+  "Torch_imports": 0,
+  "accelerator_calls": 0,
+  "actual_model_calls": 0,
+  "actual_model_weights_read": 0,
+  "actual_reachable_activation_claim": false,
+  "embedded_layout": {
+    "A": [
+      2,
+      768
+    ],
+    "B": [
+      4,
+      2
+    ],
+    "all_other_words_zero": true,
+    "selected_output_row": 0
+  },
+  "embedding_rounded_outputs_checked": true,
+  "exact_materialized_squared_norm": "0",
+  "exact_real_BA_zero": true,
+  "generic_rounding_boundary_controls": 6,
+  "hidden_exact_sums": [
+    {
+      "denominator": "1",
+      "numerator": "4294967552"
+    },
+    {
+      "denominator": "1",
+      "numerator": "12884902656"
+    }
+  ],
+  "hidden_stored": [
+    {
+      "denominator": "1",
+      "numerator": "4294967296",
+      "word": "4f800000"
+    },
+    {
+      "denominator": "1",
+      "numerator": "12884902912",
+      "word": "50400001"
+    }
+  ],
+  "independent_rounding_neighbor_checks": true,
+  "input": [
+    {
+      "denominator": "1",
+      "numerator": "1",
+      "word": "3f800000"
+    },
+    {
+      "denominator": "16777216",
+      "numerator": "1",
+      "word": "33800000"
+    }
+  ],
+  "materialized_BA": [
+    {
+      "denominator": "1",
+      "numerator": "0",
+      "word": "00000000"
+    },
+    {
+      "denominator": "1",
+      "numerator": "0",
+      "word": "00000000"
+    }
+  ],
+  "materialized_F32_BA_zero": true,
+  "materialized_forward": {
+    "denominator": "1",
+    "numerator": "0",
+    "word": "00000000"
+  },
+  "production_edits": 0,
+  "s": {
+    "denominator": "1",
+    "numerator": "4294967296",
+    "word": "4f800000"
+  },
+  "schema": "hepta-rowlora-factor-cancellation-exact-manufactured-v1",
+  "semantics": "Each multiply and addition rounded to binary32 nearest, ties to even; finite values, gradual underflow. No claim of actual HIP primitive execution.",
+  "separate_forward_error": "-1024",
+  "source_profile_attested_by_this_math_program": false,
+  "source_sha256": "b8e22d282b73b1d84003d74c63ee63fcf1be8803c732e6eea3c1e4c6d6c45457",
+  "status": "PASS_EXACT_FRACTION_RNE_COUNTEREXAMPLE",
+  "three_s": {
+    "denominator": "1",
+    "numerator": "12884901888",
+    "word": "50400000"
+  },
+  "two_linear_forward": {
+    "denominator": "1",
+    "numerator": "-1024",
+    "word": "c4800000"
+  },
+  "wall_seconds": 0.053919452999252826
+}

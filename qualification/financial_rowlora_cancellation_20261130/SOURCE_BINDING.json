@@ -1,0 +1,89 @@
+{
+  "CPU_seconds": 0.0030634129999999975,
+  "GPU_calls": 0,
+  "Torch_imports": 0,
+  "actual_HIP_contract_verified_here": false,
+  "actual_model_calls": 0,
+  "actual_reachable_activation_claim": false,
+  "actual_source": {
+    "bytes": 11087,
+    "sha256": "64bfa801f4d98c795f64d76fedea70c377b5b9225a26d73c426893e5338be29d"
+  },
+  "actual_weights_loaded": 0,
+  "manufactured_positive_base": {
+    "actual_norm_method_invoked": false,
+    "base_output": "0",
+    "base_squared": "1",
+    "bias": "0",
+    "derived_relative_layer_norm": "0",
+    "input_at_column2": "0",
+    "materialized_delta_squared": "0",
+    "shape": [
+      768,
+      768
+    ],
+    "single_nonzero_weight": {
+      "column": 2,
+      "row": 0,
+      "value": "1"
+    },
+    "two_linear_forward_increment": "-1024"
+  },
+  "math_certificate_sha256": "27c82f9a600853dceaa0b33e5116399aa170fd0ec142969831a143668e3b633d",
+  "no_source_factor_product_cap_in_norm_report": true,
+  "production_edits": 0,
+  "schema": "hepta-rowlora-actual-source-and-positive-base-binding-v1",
+  "selected_PROFILE": {
+    "dtype": "float32",
+    "global_relative_limit": 0.0025,
+    "per_layer_relative_limit": 0.005,
+    "precision_policy": "EXPLICIT_FP32_RUNTIME_PROFILE",
+    "targets": {
+      "scorer.1": {
+        "rank": 2,
+        "rows": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "scorer.3": {
+        "rank": 1,
+        "rows": [
+          0
+        ]
+      }
+    }
+  },
+  "selected_functions": {
+    "RowLoRALinear.effective_rows": {
+      "ast_sha256": "f5c1051f482b104b568f470e30f1ff5b7dca70678cfea61d8fb980ad820daca0",
+      "source": "def effective_rows(self):return self.base.weight[self.row_index]+self.B@self.A",
+      "source_sha256": "e984a28f233e1a45b2d54a76f47ae9ad9a798461ff92661d5d0f69be047c299d"
+    },
+    "RowLoRALinear.forward": {
+      "ast_sha256": "8dd8dcc1ee0a05cb84e7c34e80a2a515f9f8c39a05f2bf728d49939959f03c23",
+      "source": "def forward(self,x):return self.base(x).index_add(-1,self.row_index,F.linear(F.linear(x,self.A),self.B))",
+      "source_sha256": "841f37be6e621cd37a694e36e2caa60baba97bd5cdc759febf371d1de13a124b"
+    },
+    "RowLoRALinear.full_effective_weight": {
+      "ast_sha256": "38f7aee622fea32863f8a6f4c28f7aff069705b17fc4b51cc8b7bd19fa9121b0",
+      "source": "def full_effective_weight(self):return self.base.weight.index_add(0,self.row_index,self.B@self.A)",
+      "source_sha256": "fb1f0e5e7f5e9d189868fee05a213798f3490afb1998f225ee446d4c6a0df243"
+    },
+    "TradingDecisionCell.norm_report": {
+      "ast_sha256": "dc6f09a9c6c31e12fcf04b31f803925fe5ae684861fd3df2ebee9039ad79208a",
+      "source": "def norm_report(self):\n  num=den=0.;layers={}\n  for name,a in self.adapters.items():\n   reference=self.parent_effective[name].double();delta=a.full_effective_weight().double()-reference\n   n,d=float(delta.square().sum().detach()),float(reference.square().sum())\n   if not d>0:raise ContractError('ZERO_PRETRAINED_NORM')\n   layers[name]={'delta_squared':n,'base_squared':d,'relative_l2':(n/d)**.5};num+=n;den+=d\n  relative=(num/den)**.5\n  return {'layers':layers,'global_relative_l2':relative,'within_profile':relative<=PROFILE['global_relative_limit'] and all(x['relative_l2']<=PROFILE['per_layer_relative_limit'] for x in layers.values()),'basis':'EFFECTIVE_PRETRAINED_WEIGHT_NOT_LORA_FACTOR_NORM'}",
+      "source_sha256": "0c15345d541651852958b1765760be0063862ee040c9770dae80647e2a77c3e8"
+    },
+    "TradingDecisionCell.restore_trainable": {
+      "ast_sha256": "596fbc6435cb25170e63675c673042db6a51f175b1eb7ec44d2f4787a8360a3e",
+      "source": "def restore_trainable(self,state:Mapping[str,torch.Tensor]):\n  parameters={n:p for n,p in self.named_parameters() if p.requires_grad}\n  if set(parameters)!=set(state):raise ContractError('ADAPTER_TENSOR_MASK_CHANGED')\n  with torch.no_grad():\n   for n,p in parameters.items():\n    v=state[n]\n    if v.shape!=p.shape or not torch.isfinite(v).all():raise ContractError('ADAPTER_TENSOR_SHAPE_OR_NUMBER')\n    p.copy_(v)",
+      "source_sha256": "a4268ded94526e96230a8320dfddf54f8399c9eaf36418e0ab814eec2f1fdbb1"
+    }
+  },
+  "source_forward_and_materialized_AST_exact": true,
+  "status": "PASS_STATIC_SOURCE_BINDING_AND_EXACT_EXTENSION",
+  "wall_seconds": 0.0032544269924983382
+}
