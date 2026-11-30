@@ -70,8 +70,27 @@ class ResearchFixture(unittest.TestCase):
             for name,data in sr.evidence(self.root,self.base):
                 self.assertEqual(z.read(name),data)
         self.assertGreater(len(first),3)
+        self.assertTrue(all(len(blob)<=512000 for blob in first.values()))
         (a/"reproduction.zip.part001").write_bytes(b"changed")
         with self.assertRaises(ValueError):sr.repository_payload(a)
+
+    def test_full_long_conclusion_and_large_manifest(self):
+        folder=self.root/"rounds/0001"
+        huge=b"test material\n"*41000
+        (folder/"conclusion.md").write_bytes(huge)
+        self.base["summary_sha256"]=sr.sha(huge)
+        bundle=sr.snapshot_for_round(self.root,self.base,self.root/"big",1100,self.prefix)
+        meta=json.loads((bundle/"manifest.json").read_text())
+        meta["fixture_additional_metadata"]="x"*520000
+        original_manifest=sr.wire_json(meta)
+        (bundle/"manifest.json").write_bytes(original_manifest)
+        shipped=sr.repository_payload(bundle)
+        self.assertTrue(all(len(value)<=512000 for value in shipped.values()))
+        index=json.loads(shipped["manifest.json"])
+        self.assertEqual(b"".join(shipped[x["path"]] for x in index["manifest_parts"]),original_manifest)
+        packed=b"".join(shipped[x["path"]] for x in meta["capsule_parts"])
+        with zipfile.ZipFile(io.BytesIO(packed)) as z:
+            self.assertEqual(z.read("conclusion.md"),huge)
 
     def handoff(self, expect):
         script=self.root/"supervise.py"

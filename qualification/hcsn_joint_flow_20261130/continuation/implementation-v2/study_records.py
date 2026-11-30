@@ -15,7 +15,8 @@ ORIGINAL_MS = 72_900_000
 NEW_MS = 72_900_000
 FINAL_MS = BASE_MS + NEW_MS
 SUPERVISOR_SHA = "924366d2a341f9577baec0fb97d62a1ad4143e0cf130c000d111488262d3da17"
-CHUNK = 720 * 1024
+CHUNK = 448 * 1024
+REPOSITORY_BLOB_LIMIT = 512_000
 
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -123,6 +124,7 @@ def snapshot_for_round(root, row, parent, elapsed, prefix_sha):
                 included = suffix in {".md",".py",".r",".rs",".cpp",".cc",".c",".h",".hpp",".jl",
                                       ".m",".sh",".toml",".yaml",".yml",".json",".csv",".tsv",".txt",
                                       ".svg",".png",".npz",".npy"} and len(body) <= 2_000_000
+                included = included or name == "conclusion.md"
                 if included:
                     share.writestr(info,body)
                 if name == "conclusion.md":
@@ -173,4 +175,17 @@ def repository_payload(bundle):
         overall.update(body);data[key]=body
     if overall.hexdigest()!=manifest["capsule_sha256"]:
         raise ValueError("changed publication capsule")
+    if len(conclusion)>REPOSITORY_BLOB_LIMIT:
+        head=conclusion[:4096].decode("utf-8",errors="replace")
+        data["conclusion.md"]=(head+"\n\nComplete original conclusion and its SHA-256 are in the reproduction capsule and manifest.\n").encode()
+    if len(manifest_body)>REPOSITORY_BLOB_LIMIT:
+        chunks=[]
+        for i,offset in enumerate(range(0,len(manifest_body),CHUNK),start=1):
+            name="manifest.json.part"+str(i).zfill(3)
+            part=manifest_body[offset:offset+CHUNK]
+            data[name]=part;chunks.append(dict(path=name,bytes=len(part),sha256=sha(part)))
+        data["manifest.json"]=wire_json(dict(round=manifest["round"],index_prefix_sha256=manifest["index_prefix_sha256"],
+            full_manifest_sha256=sha(manifest_body),full_manifest_bytes=len(manifest_body),manifest_parts=chunks))
+    if any(len(body)>REPOSITORY_BLOB_LIMIT for body in data.values()):
+        raise ValueError("research archive payload exceeds the repository blob budget")
     return data

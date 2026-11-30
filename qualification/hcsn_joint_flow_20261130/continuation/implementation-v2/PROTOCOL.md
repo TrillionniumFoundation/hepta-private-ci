@@ -11,3 +11,5 @@ The Git writer makes ordinary non-forced fast-forward updates at a named round-s
 This version wraps macOS kqueue descriptors with contextlib.closing. The original implementation lacked that wrapper. The macOS-only regression uses actual process and vnode kernel notifications.
 
 The bundled fixture suite tests partial journal writes, both threshold crossings, exclusive sequential handoff, tampered round files and local chunks, reconstruction, unfulfilled prior gates, collisions and non-fast-forward contention. It uses synthetic data and does not count toward either milestone.
+
+Each Git blob is limited to 512,000 bytes. Capsule parts are at most 448 KiB. Larger manifests are split into hash-bound parts. Larger conclusions retain their full bytes in the capsule and a directly readable excerpt in Git.
