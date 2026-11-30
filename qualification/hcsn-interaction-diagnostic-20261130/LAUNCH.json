@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/tmp/hcsn-diagnostics-d965/run_diagnostic.py",
+    "--input-root",
+    "/tmp/pft-cross-repo-d965",
+    "--output",
+    "/tmp/hcsn-diagnostics-d965/run-v1"
+  ],
+  "source_sha256": "c5e692a75e36dc3b0eceac68b10fc2473ee5c7b782330c7e84e5556d4ae1d059",
+  "protocol_sha256": "94d5fe30d74ba4c4cdb852bcb19a82aa871021906b2413776cb0da7ac134bdf1",
+  "environment_overrides": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  }
+}
