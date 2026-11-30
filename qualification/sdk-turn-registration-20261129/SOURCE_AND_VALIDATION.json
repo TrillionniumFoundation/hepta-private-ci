@@ -1,0 +1,83 @@
+{
+  "upstream_commit": "5a56dcd08da438ee17a79e60ba2001e04d3f7db6",
+  "projection_head": "dcd5ec9e5dd23ca7ae5eaf64e86b5e2868dfcc6f",
+  "files": [
+    {
+      "path": "sdk/python/src/openai_codex/_message_router.py",
+      "base_sha256": "69a3cca523c833c92bc9c99337399f6f450e45f41822ef3f051c15e0fb9fe7be",
+      "base_blob": "c979c8c8ddb07e924654748c8cebac43590cf62e",
+      "final_sha256": "2957095f3af39e882330067497573ff163c5441aafb9a9a20fa788889e807cc1",
+      "final_bytes": 15464
+    },
+    {
+      "path": "sdk/python/src/openai_codex/client.py",
+      "base_sha256": "76bdb1e63c62987c3530ea763e9655a06b308cbc4e18cb51958e85b6c23aec3b",
+      "base_blob": "ab5390ae52bbdf203cf6a7e66d2be9d41f4eb67c",
+      "final_sha256": "042e50b70c599e87233783b339b35712b17c4767ae6b8e9a2fd8bf5643e0794a",
+      "final_bytes": 31652
+    },
+    {
+      "path": "sdk/python/src/openai_codex/async_client.py",
+      "base_sha256": "03ff8ce0f6de0b838ab4c48da90734e616e9acba037b4786a400d74837bad964",
+      "base_blob": "07e7d0d4053428af3255bec267ab5fa0ecc70407",
+      "final_sha256": "4822e799bca8bf7e057cd277f7171a068758082b8067d8f06ede530026a4aa38",
+      "final_bytes": 16055
+    },
+    {
+      "path": "sdk/python/tests/test_turn_start_notifications.py",
+      "base_sha256": null,
+      "base_blob": null,
+      "final_sha256": "e0bf77ca9a0e8174a0f29910a4fbe8a8ff2ab0541ed21ca6c96bcdcca715630c",
+      "final_bytes": 13953
+    }
+  ],
+  "tests": "39 passed; 27 unchanged original + 12 regressions; zero deselection",
+  "ast_unchanged_by_format": true,
+  "commands": [
+    {
+      "cmd": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "/dev/shm/sdk-turn-router-fix-3346/repo/codex-rs",
+      "exit_code": 0
+    },
+    {
+      "cmd": [
+        "/dev/shm/sdk-turn-router-fix-3346/format-env/bin/ruff",
+        "check",
+        "sdk/python/src/openai_codex/_message_router.py",
+        "sdk/python/src/openai_codex/client.py",
+        "sdk/python/src/openai_codex/async_client.py",
+        "sdk/python/tests/test_turn_start_notifications.py"
+      ],
+      "cwd": "/dev/shm/sdk-turn-router-fix-3346/repo",
+      "exit_code": 0
+    },
+    {
+      "cmd": [
+        "/dev/shm/sdk-turn-router-fix-3346/format-env/bin/ruff",
+        "format",
+        "--check",
+        "sdk/python/src/openai_codex/_message_router.py",
+        "sdk/python/src/openai_codex/client.py",
+        "sdk/python/src/openai_codex/async_client.py",
+        "sdk/python/tests/test_turn_start_notifications.py"
+      ],
+      "cwd": "/dev/shm/sdk-turn-router-fix-3346/repo",
+      "exit_code": 0
+    },
+    {
+      "cmd": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/dev/shm/sdk-turn-router-fix-3346/repo",
+      "exit_code": 0
+    }
+  ],
+  "patch_sha256": "533bacade71ab5deff43922dd022edd6ca2a989ac4383ecc5a00d4dd2f106dad",
+  "patch_bytes": 25608,
+  "no_upstream_write": true
+}
