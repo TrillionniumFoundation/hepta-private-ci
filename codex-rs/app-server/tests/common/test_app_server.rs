@@ -1759,6 +1759,18 @@ impl TestAppServer {
         self.read_stream_until_message(|_| true).await
     }
 
+    /// Reads the next message relevant to lifecycle ordering while retaining global
+    /// skills watcher notifications for later inspection. All other messages,
+    /// including lifecycle notifications, retain their original order.
+    pub async fn read_next_message_except_skills_changed(
+        &mut self,
+    ) -> anyhow::Result<JSONRPCMessage> {
+        self.read_stream_until_message(|message| {
+            !matches!(message, JSONRPCMessage::Notification(notification) if notification.method == "skills/changed")
+        })
+        .await
+    }
+
     /// Clears any buffered messages so future reads only consider new stream items.
     ///
     /// We call this when e.g. we want to validate against the next turn and no longer care about

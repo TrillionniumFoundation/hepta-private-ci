@@ -877,7 +877,9 @@ async fn assigned_forks_inherit_projects_for_persistent_and_ephemeral_children()
             ..Default::default()
         })
         .await?;
-    let JSONRPCMessage::Response(response) = server.read_next_message().await? else {
+    let JSONRPCMessage::Response(response) =
+        server.read_next_message_except_skills_changed().await?
+    else {
         panic!("thread/fork must respond before lifecycle notifications");
     };
     assert_eq!(response.id, RequestId::Integer(fork_id));
@@ -893,7 +895,9 @@ async fn assigned_forks_inherit_projects_for_persistent_and_ephemeral_children()
             ..Default::default()
         })
         .await?;
-    let JSONRPCMessage::Response(response) = server.read_next_message().await? else {
+    let JSONRPCMessage::Response(response) =
+        server.read_next_message_except_skills_changed().await?
+    else {
         panic!("ephemeral thread/fork must respond before lifecycle notifications");
     };
     assert_eq!(response.id, RequestId::Integer(ephemeral_id));
