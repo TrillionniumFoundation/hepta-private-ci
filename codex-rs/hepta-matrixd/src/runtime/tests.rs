@@ -290,6 +290,12 @@ fn completed_event() -> AppServerEvent {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::Result<()> {
+    // Recovery adds real storage/gate elapsed time to each supplied timestamp.
+    // Share that monotonic clock so a later pass cannot move durable time back.
+    let clock = tokio::time::Instant::now();
+    let now_ms = |logical_ms: u64| {
+        logical_ms.saturating_add(u64::try_from(clock.elapsed().as_millis()).unwrap_or(u64::MAX))
+    };
     let temp = TempDir::new()?;
     let agent_id = agent_id();
     let layout = layout(&temp, &agent_id);
@@ -304,10 +310,12 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
         store.ingest_inbox(&draft).await?,
         InboxDisposition::Accepted(_)
     ));
-    let resume_cursor = store.snapshot(12, 10).await?.cursor;
+    let resume_cursor = store.snapshot(now_ms(/*logical_ms*/ 12), 10).await?.cursor;
     let first_runtime = MatrixRuntime::new(store, fake.clone());
     assert!(matches!(
-        first_runtime.process_event(&event_id, 20).await?,
+        first_runtime
+            .process_event(&event_id, now_ms(/*logical_ms*/ 20))
+            .await?,
         MatrixDispatchOutcome::Queued { .. }
     ));
     assert_eq!(fake.admissions(), 1);
@@ -317,7 +325,9 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
 
     let reopened = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
     let restarted = MatrixRuntime::new(reopened, fake.clone());
-    let queued_recovery = restarted.recover_pending(10, 30).await?;
+    let queued_recovery = restarted
+        .recover_pending(10, now_ms(/*logical_ms*/ 30))
+        .await?;
     assert!(matches!(
         queued_recovery.outcomes.as_slice(),
         [MatrixDispatchOutcome::Queued { .. }]
@@ -327,7 +337,9 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
 
     let client_id = client_user_message_id(&agent_id, &room_id(), &event_id);
     fake.admit(&client_id, "turn-1");
-    let admitted_recovery = restarted.recover_pending(10, 40).await?;
+    let admitted_recovery = restarted
+        .recover_pending(10, now_ms(/*logical_ms*/ 40))
+        .await?;
     assert!(matches!(
         admitted_recovery.outcomes.as_slice(),
         [MatrixDispatchOutcome::Admitted { .. }]
@@ -340,7 +352,7 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
 
     assert!(matches!(
         restarted
-            .project_app_server_event(&delta_event("hello "), 50)
+            .project_app_server_event(&delta_event("hello "), now_ms(/*logical_ms*/ 50))
             .await?,
         MatrixEventProjection::Stored {
             kind: OutboxKind::TextDelta,
@@ -349,7 +361,7 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
     ));
     assert!(matches!(
         restarted
-            .project_app_server_event(&delta_event("world"), 60)
+            .project_app_server_event(&delta_event("world"), now_ms(/*logical_ms*/ 60))
             .await?,
         MatrixEventProjection::Stored {
             kind: OutboxKind::TextDelta,
@@ -358,7 +370,7 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
     ));
     assert!(matches!(
         restarted
-            .project_app_server_event(&final_event("hello world"), 70)
+            .project_app_server_event(&final_event("hello world"), now_ms(/*logical_ms*/ 70))
             .await?,
         MatrixEventProjection::Stored {
             kind: OutboxKind::Final,
@@ -366,14 +378,16 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
         }
     ));
     let completed = restarted
-        .project_app_server_event(&completed_event(), 80)
+        .project_app_server_event(&completed_event(), now_ms(/*logical_ms*/ 80))
         .await?;
     assert!(matches!(
         completed,
         MatrixEventProjection::TurnCompleted { .. }
     ));
     assert!(matches!(
-        restarted.process_event(&event_id, 90).await?,
+        restarted
+            .process_event(&event_id, now_ms(/*logical_ms*/ 90))
+            .await?,
         MatrixDispatchOutcome::Completed { .. }
     ));
     assert_eq!(fake.admissions(), 1);
@@ -393,7 +407,7 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
 
     assert!(matches!(
         restarted
-            .project_app_server_event(&final_event("hello world"), 100)
+            .project_app_server_event(&final_event("hello world"), now_ms(/*logical_ms*/ 100))
             .await?,
         MatrixEventProjection::Stored {
             disposition: OutboxDisposition::Duplicate(_),
@@ -402,7 +416,10 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
     ));
     assert_eq!(restarted.store().pending_outbox(10).await?.len(), 2);
 
-    let claimed_root = restarted.store().claim_outbox(101, 30, 1).await?;
+    let claimed_root = restarted
+        .store()
+        .claim_outbox(now_ms(/*logical_ms*/ 101), 30, 1)
+        .await?;
     assert_eq!(claimed_root.len(), 1);
     assert_eq!(claimed_root[0].kind, OutboxKind::Final);
     let root_event_id = MatrixEventId::parse("$matrix-agent-message-root").expect("root event id");
@@ -412,20 +429,26 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
             &claimed_root[0].stable_txn_id,
             claimed_root[0].attempts,
             &root_event_id,
-            102,
+            now_ms(/*logical_ms*/ 102),
         )
         .await?;
 
     assert!(matches!(
         restarted
-            .project_app_server_event(&final_event("hello corrected world"), 103)
+            .project_app_server_event(
+                &final_event("hello corrected world"),
+                now_ms(/*logical_ms*/ 103)
+            )
             .await?,
         MatrixEventProjection::Stored {
             kind: OutboxKind::Final,
             disposition: OutboxDisposition::Enqueued(_),
         }
     ));
-    let claimed_after_edit = restarted.store().claim_outbox(103, 30, 10).await?;
+    let claimed_after_edit = restarted
+        .store()
+        .claim_outbox(now_ms(/*logical_ms*/ 103), 30, 10)
+        .await?;
     let corrected = claimed_after_edit
         .iter()
         .find(|record| record.kind == OutboxKind::Final)
@@ -444,7 +467,7 @@ async fn crash_restart_and_duplicate_event_admit_core_exactly_once() -> anyhow::
 
     assert!(matches!(
         restarted
-            .project_app_server_event(&completed_event(), 110)
+            .project_app_server_event(&completed_event(), now_ms(/*logical_ms*/ 110))
             .await?,
         MatrixEventProjection::TurnCompleted {
             disposition: OutboxDisposition::Duplicate(_),
@@ -634,3 +657,6 @@ async fn queued_recovery_never_recreates_a_missing_core_record() -> anyhow::Resu
 
 #[path = "recovery_tests.rs"]
 mod recovery_tests;
+
+#[path = "recovery_clock_tests.rs"]
+mod recovery_clock_tests;
