@@ -215,8 +215,8 @@ fn connected_issuer_peer_uid_must_match_configured_owner() {
 }
 
 #[cfg(target_os = "linux")]
-fn current_process_identity() -> Result<IssuerProcessIdentityConfig> {
-    let snapshot = capture_issuer_process_identity(std::process::id())?;
+fn process_identity(pid: u32) -> Result<IssuerProcessIdentityConfig> {
+    let snapshot = capture_issuer_process_identity(pid)?;
     Ok(IssuerProcessIdentityConfig {
         executable_sha256: snapshot.executable_sha256,
         cgroup_sha256: snapshot.cgroup_sha256,
@@ -257,33 +257,107 @@ fn linux_issuer_process_pin_checks_each_field() -> Result<()> {
 #[tokio::test]
 async fn linux_connected_peer_is_bound_before_and_after_grant_exchange() -> Result<()> {
     let directory = tempfile::tempdir()?;
-    let (listener, socket) = listener(directory.path(), "process-bound.sock").await?;
+    std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))?;
+    let socket = directory.path().join("process-bound.sock");
     let signer = SigningKey::from_bytes(&[45; 32]);
-    let mut authorizer_config = config(directory.path(), socket, signer.verifying_key().to_bytes());
-    // Nextest's test binary is much larger than the independent issuer.
-    // Keep the complete pre/post hashing checks within the maximum production budget.
-    authorizer_config.issuer_timeout_ms = u64::try_from(MAX_ISSUER_TIMEOUT.as_millis())?;
-    authorizer_config.issuer_process_identity = Some(current_process_identity()?);
-    let authorizer = UnixFinalUseAuthorizer::from_config(authorizer_config)?;
-    let server_signer = signer.clone();
-    let server = tokio::spawn(async move {
-        serve_once(
-            &listener,
-            Some(&server_signer),
-            revocations(1, &[]),
-            11,
-            None,
-        )
-        .await
-    });
-
     let expected = binding(41);
+    let now = u64::try_from(SystemTime::now().duration_since(UNIX_EPOCH)?.as_millis())?;
+    let grant = FinalUseGrant {
+        schema_version: 1,
+        signer_id: "authority-owner".to_string(),
+        authority_epoch: 9,
+        grant_id: "grant-11".to_string(),
+        nonce: [11; 32],
+        binding: expected.clone(),
+        not_before_unix_ms: now.saturating_sub(1_000),
+        expires_at_unix_ms: now.checked_add(60_000).ok_or("test expiry overflow")?,
+    };
+    let signature = signer.sign(&grant.signing_bytes()?).to_bytes().to_vec();
+    let request = serde_json::to_vec(&IssuerRequest {
+        schema_version: AUTHORITY_PORT_SCHEMA_VERSION,
+        operation: AUTHORITY_PORT_OPERATION.to_string(),
+        binding: expected.clone(),
+    })?;
+    let response = serde_json::to_vec(&IssuerResponse {
+        schema_version: AUTHORITY_PORT_SCHEMA_VERSION,
+        revocations: revocations(1, &[]),
+        grant: Some(SignedFinalUseGrant { grant, signature }),
+        denial_reason: None,
+    })?;
+    let mut issuer = start_process_fixture(directory.path(), &socket, &request, &response).await?;
+    let mut authorizer_config = config(directory.path(), socket, signer.verifying_key().to_bytes());
+    // Keep the original complete pre/post checks and the original maximum
+    // budget. Hash a real, small issuer instead of the unrelated test program.
+    authorizer_config.issuer_timeout_ms = u64::try_from(MAX_ISSUER_TIMEOUT.as_millis())?;
+    authorizer_config.issuer_process_identity = Some(process_identity(
+        issuer.id().ok_or("fixture process identity unavailable")?,
+    )?);
+    let authorizer = UnixFinalUseAuthorizer::from_config(authorizer_config)?;
     let token = authorizer.claim(expected.clone()).await?;
     if !token.enter(&expected)?.matches(&expected) {
         return Err("process-bound token lost its exact binding".into());
     }
-    server.await??;
+    if issuer.try_wait()?.is_some() {
+        return Err("issuer exited before the complete post-check and token entry".into());
+    }
+    issuer
+        .stdin
+        .as_mut()
+        .ok_or("fixture release pipe")?
+        .write_all(b"x")
+        .await?;
+    let status = timeout(Duration::from_secs(2), issuer.wait()).await??;
+    if !status.success() {
+        return Err(format!("fixture exited with {status}").into());
+    }
     Ok(())
+}
+
+#[cfg(target_os = "linux")]
+async fn start_process_fixture(
+    root: &Path,
+    socket: &Path,
+    request: &[u8],
+    response: &[u8],
+) -> Result<tokio::process::Child> {
+    let executable = if let Some(path) = std::env::var_os("HEPTA_TEST_FINAL_USE_ISSUER_EXE") {
+        PathBuf::from(path)
+    } else if codex_utils_cargo_bin::runfiles_available() {
+        codex_utils_cargo_bin::resolve_bazel_runfile(
+            Some("codex-rs/hepta-infer-worker-host"),
+            Path::new("final-use-issuer-fixture"),
+        )?
+    } else {
+        let current = std::env::current_exe()?;
+        let profile = current
+            .parent()
+            .and_then(Path::parent)
+            .ok_or("Cargo test executable has no profile directory")?;
+        profile.join("examples/hepta-final-use-issuer-fixture")
+    };
+    if !executable.is_absolute() || !executable.is_file() {
+        return Err("build the hepta-final-use-issuer-fixture example or set HEPTA_TEST_FINAL_USE_ISSUER_EXE".into());
+    }
+    let request_path = root.join("fixture-request.json");
+    let response_path = root.join("fixture-response.json");
+    std::fs::write(&request_path, request)?;
+    std::fs::write(&response_path, response)?;
+    let mut child = tokio::process::Command::new(executable)
+        .arg(socket)
+        .arg(request_path)
+        .arg(response_path)
+        .stdin(std::process::Stdio::piped())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::inherit())
+        .kill_on_drop(true)
+        .spawn()?;
+    let mut stdout = child.stdout.take().ok_or("fixture ready pipe")?;
+    let mut ready = [0_u8; 6];
+    timeout(Duration::from_secs(5), stdout.read_exact(&mut ready)).await??;
+    if ready != *b"ready\n" {
+        return Err("invalid fixture readiness".into());
+    }
+    Ok(child)
 }
 
 #[cfg(target_os = "linux")]

@@ -1,0 +1,307 @@
+{
+  "schema": "hepta.final-use.small-issuer.validation.v1",
+  "canonical_parent": "c3b6289468df220f76e9f46b3b66959f4eacbc09",
+  "tested_checkpoint": "8c240e65dcd535f3e5e60ace99262da45de824fc",
+  "final_checkpoint": "45f44398b533f4c757971abde1ddcd4ef5c04f1a",
+  "source_sha256": {
+    "codex-rs/hepta-infer-worker-host/tests/support/final_use_issuer_fixture.rs": "038e8ae1463f144e4d9706c3bd71cf06622a7d9aadad300ca601757323cb1632",
+    "codex-rs/hepta-infer-worker-host/src/final_use_authorizer_tests.rs": "6a943bbf1508b7ddb48cbda1351f21ae6c92fe6dfab697a91c33b0441ec088cf",
+    "codex-rs/hepta-infer-worker-host/Cargo.toml": "7216bc28651a3f371cddbdd985f07782a9bd4874b6352d021cd552add9356fff",
+    "codex-rs/hepta-infer-worker-host/BUILD.bazel": "b16da5d0d278e74ceff8fd6879ddc02531cec17eb38742ede509c00f937d085e"
+  },
+  "source_git_blob": {
+    "codex-rs/hepta-infer-worker-host/tests/support/final_use_issuer_fixture.rs": "b27b5a21a9fc56df548a5ad72a0a2b6536aa154d",
+    "codex-rs/hepta-infer-worker-host/src/final_use_authorizer_tests.rs": "1a03419c73486de878e36711b35bdcbf4c822314",
+    "codex-rs/hepta-infer-worker-host/Cargo.toml": "d43cd63dfca203918769cb1e1c9e06aec96ef5e8",
+    "codex-rs/hepta-infer-worker-host/BUILD.bazel": "0b6265ac233bd7ad68d9c82c4ab403bb5fb1043f"
+  },
+  "post_format_tests_rerun": false,
+  "production_authorizer_unchanged": true,
+  "cargo_lock_unchanged": true,
+  "tree": "050af15f995a7f8b55759839c45b775c3c34df77",
+  "post_freeze_change": "BUILD.bazel only: portable std fixture in an ordinary test_data_extra list; no new Rust bytes",
+  "native_bazel_run": false,
+  "rust_dependencies_changed": false,
+  "bazel_lock_update_applicable": false,
+  "source_files": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/tests/support/final_use_issuer_fixture.rs",
+      "sha256": "038e8ae1463f144e4d9706c3bd71cf06622a7d9aadad300ca601757323cb1632",
+      "git_blob": "b27b5a21a9fc56df548a5ad72a0a2b6536aa154d",
+      "bytes": 2464,
+      "base_git_blob": null
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_authorizer_tests.rs",
+      "sha256": "6a943bbf1508b7ddb48cbda1351f21ae6c92fe6dfab697a91c33b0441ec088cf",
+      "git_blob": "1a03419c73486de878e36711b35bdcbf4c822314",
+      "bytes": 15572,
+      "base_git_blob": "f3a6efe8e3f542945040329e8b8953aef826652d"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "sha256": "7216bc28651a3f371cddbdd985f07782a9bd4874b6352d021cd552add9356fff",
+      "git_blob": "d43cd63dfca203918769cb1e1c9e06aec96ef5e8",
+      "bytes": 1571,
+      "base_git_blob": "e992155e5e12d9cf33224914c5cd3c01427f2bcd"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/BUILD.bazel",
+      "sha256": "b16da5d0d278e74ceff8fd6879ddc02531cec17eb38742ede509c00f937d085e",
+      "git_blob": "0b6265ac233bd7ad68d9c82c4ab403bb5fb1043f",
+      "bytes": 802,
+      "base_git_blob": "7112dfe2b2247934f4a6379a6c9ca37fa6c64f03"
+    }
+  ],
+  "test": {
+    "idempotency_key": "ci-final-use-small-issuer-original-tests-v2-short-protected-temp-20261130",
+    "command": [
+      "/home/qian-qi/.cargo/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-infer-worker-host",
+      "--lib",
+      "--locked",
+      "--offline"
+    ],
+    "cwd": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/final-use-process-fixture-repo/codex-rs",
+    "git_head": "8c240e65dcd535f3e5e60ace99262da45de824fc",
+    "env": {
+      "CARGO_HOME": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/cargo-home",
+      "CARGO_TARGET_DIR": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-target",
+      "CARGO_BUILD_JOBS": "2",
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "TMPDIR": "/tmp/hf3346v2",
+      "RUSTY_V8_ARCHIVE": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-v8-assets/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+      "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-v8-assets/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs",
+      "PATH": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/work/ci-learning-20261129-3346e6a80478/tools:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+      "CLIPPY_CONF_DIR": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/final-use-process-fixture-repo/codex-rs",
+      "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-target/debug/codex",
+      "HEPTA_TEST_FINAL_USE_ISSUER_EXE": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-target/debug/examples/hepta-final-use-issuer-fixture"
+    },
+    "source_before": {
+      "codex-rs/hepta-infer-worker-host/tests/support/final_use_issuer_fixture.rs": "46779d1f3471f043f0d5e0bb63715867ede7a8fc4e5d17e66201037c5d97138c",
+      "codex-rs/hepta-infer-worker-host/src/final_use_authorizer_tests.rs": "1d996658048e1b5e422ce3eb56b4247c7c498f6c2c130a2889dab9f1d1643e42",
+      "codex-rs/hepta-infer-worker-host/Cargo.toml": "7216bc28651a3f371cddbdd985f07782a9bd4874b6352d021cd552add9356fff",
+      "codex-rs/hepta-infer-worker-host/BUILD.bazel": "9f14ce072a5a9ddaab3c9a5ca692df49d49bcb3abaaca91671d7b1322dc70f07"
+    },
+    "old_tmp_ancestors": [
+      {
+        "path": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/tmp",
+        "mode": "0o700",
+        "uid": 1000
+      },
+      {
+        "path": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478",
+        "mode": "0o700",
+        "uid": 1000
+      },
+      {
+        "path": "/home/qian-qi/work",
+        "mode": "0o775",
+        "uid": 1000
+      },
+      {
+        "path": "/home/qian-qi",
+        "mode": "0o755",
+        "uid": 1000
+      },
+      {
+        "path": "/home",
+        "mode": "0o755",
+        "uid": 0
+      },
+      {
+        "path": "/",
+        "mode": "0o755",
+        "uid": 0
+      }
+    ],
+    "test_tmp_ancestors": [
+      {
+        "path": "/tmp/hf3346v2",
+        "mode": "0o700",
+        "uid": 1000
+      },
+      {
+        "path": "/tmp",
+        "mode": "0o1777",
+        "uid": 0
+      },
+      {
+        "path": "/",
+        "mode": "0o755",
+        "uid": 0
+      }
+    ],
+    "reason": "Prior actual run rejected unprotected ancestors and overlong UDS; change only isolated test TMPDIR, preserve production checks and budgets",
+    "started_unix": 1796018097.8067224,
+    "returncode": 0,
+    "ended_unix": 1796018102.3289864,
+    "source_after": {
+      "codex-rs/hepta-infer-worker-host/tests/support/final_use_issuer_fixture.rs": "46779d1f3471f043f0d5e0bb63715867ede7a8fc4e5d17e66201037c5d97138c",
+      "codex-rs/hepta-infer-worker-host/src/final_use_authorizer_tests.rs": "1d996658048e1b5e422ce3eb56b4247c7c498f6c2c130a2889dab9f1d1643e42",
+      "codex-rs/hepta-infer-worker-host/Cargo.toml": "7216bc28651a3f371cddbdd985f07782a9bd4874b6352d021cd552add9356fff",
+      "codex-rs/hepta-infer-worker-host/BUILD.bazel": "9f14ce072a5a9ddaab3c9a5ca692df49d49bcb3abaaca91671d7b1322dc70f07"
+    },
+    "source_unchanged": true,
+    "log_sha256": "814f5a5f19bf4417c9ee3fb6046a2f5961cccaa34d92e05c1135c2385c2e33ef"
+  },
+  "test_summary": {
+    "passed": 98,
+    "skipped": 0,
+    "log_sha256": "814f5a5f19bf4417c9ee3fb6046a2f5961cccaa34d92e05c1135c2385c2e33ef"
+  },
+  "fix": {
+    "command": [
+      "/home/qian-qi/.cargo/bin/just",
+      "fix",
+      "-p",
+      "codex-hepta-infer-worker-host",
+      "--locked",
+      "--offline",
+      "--",
+      "-D",
+      "clippy::await-holding-invalid-type"
+    ],
+    "cwd": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/final-use-process-fixture-repo/codex-rs",
+    "git_head": "8c240e65dcd535f3e5e60ace99262da45de824fc",
+    "env": {
+      "CARGO_HOME": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/cargo-home",
+      "CARGO_TARGET_DIR": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-target",
+      "CARGO_BUILD_JOBS": "2",
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "TMPDIR": "/tmp/hf3346v2",
+      "RUSTY_V8_ARCHIVE": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-v8-assets/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+      "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-v8-assets/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs",
+      "PATH": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/dotslash-install-v3/bin:/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/work/ci-learning-20261129-3346e6a80478/tools:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+      "CLIPPY_CONF_DIR": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/final-use-process-fixture-repo/codex-rs",
+      "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-target/debug/codex",
+      "HEPTA_TEST_FINAL_USE_ISSUER_EXE": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-target/debug/examples/hepta-final-use-issuer-fixture"
+    },
+    "source_before": {
+      "codex-rs/hepta-infer-worker-host/tests/support/final_use_issuer_fixture.rs": "46779d1f3471f043f0d5e0bb63715867ede7a8fc4e5d17e66201037c5d97138c",
+      "codex-rs/hepta-infer-worker-host/src/final_use_authorizer_tests.rs": "1d996658048e1b5e422ce3eb56b4247c7c498f6c2c130a2889dab9f1d1643e42",
+      "codex-rs/hepta-infer-worker-host/Cargo.toml": "7216bc28651a3f371cddbdd985f07782a9bd4874b6352d021cd552add9356fff",
+      "codex-rs/hepta-infer-worker-host/BUILD.bazel": "9f14ce072a5a9ddaab3c9a5ca692df49d49bcb3abaaca91671d7b1322dc70f07"
+    },
+    "started_unix": 1796022277.0721986,
+    "tested_checkpoint": "8c240e65dcd535f3e5e60ace99262da45de824fc",
+    "returncode": 0,
+    "ended_unix": 1796022391.454952,
+    "source_after": {
+      "codex-rs/hepta-infer-worker-host/tests/support/final_use_issuer_fixture.rs": "46779d1f3471f043f0d5e0bb63715867ede7a8fc4e5d17e66201037c5d97138c",
+      "codex-rs/hepta-infer-worker-host/src/final_use_authorizer_tests.rs": "1d996658048e1b5e422ce3eb56b4247c7c498f6c2c130a2889dab9f1d1643e42",
+      "codex-rs/hepta-infer-worker-host/Cargo.toml": "7216bc28651a3f371cddbdd985f07782a9bd4874b6352d021cd552add9356fff",
+      "codex-rs/hepta-infer-worker-host/BUILD.bazel": "9f14ce072a5a9ddaab3c9a5ca692df49d49bcb3abaaca91671d7b1322dc70f07"
+    },
+    "restored_unrelated": [
+      "codex-rs/hepta-infer-worker-host/src/runtime_codex_quarantine.rs"
+    ],
+    "log_sha256": "26103f9a29d37754e31e1596a92d6ea4caa4d4b073b6edee7c5b6740198fc3b5"
+  },
+  "fmt": {
+    "command": [
+      "/home/qian-qi/.cargo/bin/just",
+      "fmt",
+      "--base",
+      "fde442b6b89678016ad5068b28fc6f63135095fd"
+    ],
+    "cwd": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/final-use-process-fixture-repo/codex-rs",
+    "git_head": "8c240e65dcd535f3e5e60ace99262da45de824fc",
+    "env": {
+      "CARGO_HOME": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/cargo-home",
+      "CARGO_TARGET_DIR": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-target",
+      "CARGO_BUILD_JOBS": "2",
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_PROFILE_TEST_DEBUG": "0",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "TMPDIR": "/tmp/hf3346v2",
+      "RUSTY_V8_ARCHIVE": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-v8-assets/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz",
+      "RUSTY_V8_SRC_BINDING_PATH": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-v8-assets/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs",
+      "PATH": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/dotslash-install-v3/bin:/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/work/ci-learning-20261129-3346e6a80478/tools:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+      "CLIPPY_CONF_DIR": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/final-use-process-fixture-repo/codex-rs",
+      "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-target/debug/codex",
+      "HEPTA_TEST_FINAL_USE_ISSUER_EXE": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/native-target/debug/examples/hepta-final-use-issuer-fixture"
+    },
+    "source_before": {
+      "codex-rs/hepta-infer-worker-host/tests/support/final_use_issuer_fixture.rs": "46779d1f3471f043f0d5e0bb63715867ede7a8fc4e5d17e66201037c5d97138c",
+      "codex-rs/hepta-infer-worker-host/src/final_use_authorizer_tests.rs": "1d996658048e1b5e422ce3eb56b4247c7c498f6c2c130a2889dab9f1d1643e42",
+      "codex-rs/hepta-infer-worker-host/Cargo.toml": "7216bc28651a3f371cddbdd985f07782a9bd4874b6352d021cd552add9356fff",
+      "codex-rs/hepta-infer-worker-host/BUILD.bazel": "9f14ce072a5a9ddaab3c9a5ca692df49d49bcb3abaaca91671d7b1322dc70f07"
+    },
+    "started_unix": 1796022391.4570594,
+    "tested_checkpoint": "8c240e65dcd535f3e5e60ace99262da45de824fc",
+    "formatter_groups": [
+      {
+        "name": "Rust",
+        "commands": [
+          {
+            "argv": [
+              "rustfmt",
+              "--edition",
+              "2024",
+              "--config",
+              "imports_granularity=Item,skip_children=true",
+              "--",
+              "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/final-use-process-fixture-repo/codex-rs/hepta-infer-worker-host/src/final_use_authorizer_tests.rs"
+            ],
+            "cwd": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/final-use-process-fixture-repo/codex-rs/hepta-infer-worker-host"
+          },
+          {
+            "argv": [
+              "rustfmt",
+              "--edition",
+              "2024",
+              "--config",
+              "imports_granularity=Item,skip_children=true",
+              "--",
+              "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/final-use-process-fixture-repo/codex-rs/hepta-infer-worker-host/tests/support/final_use_issuer_fixture.rs"
+            ],
+            "cwd": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/final-use-process-fixture-repo/codex-rs/hepta-infer-worker-host"
+          }
+        ]
+      },
+      {
+        "name": "Bazel/Starlark",
+        "commands": [
+          {
+            "argv": [
+              "dotslash",
+              "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/final-use-process-fixture-repo/tools/buildifier",
+              "-mode=fix",
+              "-lint=off",
+              "codex-rs/hepta-infer-worker-host/BUILD.bazel"
+            ],
+            "cwd": "/home/qian-qi/work/ci-learning-20261129-3346e6a80478/final-use-process-fixture-repo"
+          }
+        ]
+      }
+    ],
+    "returncode": 0,
+    "ended_unix": 1796022391.6141949,
+    "source_after": {
+      "codex-rs/hepta-infer-worker-host/tests/support/final_use_issuer_fixture.rs": "038e8ae1463f144e4d9706c3bd71cf06622a7d9aadad300ca601757323cb1632",
+      "codex-rs/hepta-infer-worker-host/src/final_use_authorizer_tests.rs": "6a943bbf1508b7ddb48cbda1351f21ae6c92fe6dfab697a91c33b0441ec088cf",
+      "codex-rs/hepta-infer-worker-host/Cargo.toml": "7216bc28651a3f371cddbdd985f07782a9bd4874b6352d021cd552add9356fff",
+      "codex-rs/hepta-infer-worker-host/BUILD.bazel": "9f14ce072a5a9ddaab3c9a5ca692df49d49bcb3abaaca91671d7b1322dc70f07"
+    },
+    "restored_unrelated": [],
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scope": {
+    "test_fixture_only": true,
+    "production_authorizer_unchanged": true,
+    "native_bazel_executed": false,
+    "real_final_use_claim": false
+  },
+  "archive": {
+    "sha256": "65e0addccefa9c10f1879c29b83d32cc37049c5e76011bc23990677955841b65",
+    "bytes": 45498,
+    "git_blob": "fdec0cade7451fbebc021b58e7edef5528b3df0c"
+  }
+}

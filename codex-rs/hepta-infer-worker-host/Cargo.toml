@@ -34,7 +34,14 @@ codex-hepta-infer-core = { path = "../hepta-infer-core" }
 sha2 = { workspace = true }
 
 [dev-dependencies]
+tokio = { workspace = true, features = ["process"] }
 codex-utils-cargo-bin = { workspace = true }
 core_test_support = { workspace = true }
 
 codex-app-server-client = { workspace = true, features = ["test-support"] }
+
+# Small standalone test issuer; never linked to the worker or its large dependencies.
+[[example]]
+name = "hepta-final-use-issuer-fixture"
+path = "tests/support/final_use_issuer_fixture.rs"
+test = false

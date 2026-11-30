@@ -1,11 +1,24 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary")
 load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
     name = "hepta-infer-worker-host",
     crate_name = "codex_hepta_infer_worker_host",
-    test_data_extra = ["//codex-rs/cli:codex"],
+    test_data_extra = [
+        "//codex-rs/cli:codex",
+        ":final-use-issuer-fixture",
+    ],
     unit_test_dependency_replacements = {
         "//codex-rs/app-server-client": "//codex-rs/app-server-client:app-server-client-test-lib",
         "//codex-rs/hepta-codex-adapter": "//codex-rs/hepta-codex-adapter:hepta-codex-adapter-test-lib",
     },
+)
+
+rust_binary(
+    name = "final-use-issuer-fixture",
+    testonly = True,
+    srcs = ["tests/support/final_use_issuer_fixture.rs"],
+    crate_name = "hepta_final_use_issuer_fixture",
+    edition = "2024",
+    visibility = ["//visibility:private"],
 )
