@@ -280,6 +280,45 @@ impl SparseCheckpoint {
     }
 }
 
+/// Check the existing checkpoint binding and successor order without model
+/// outputs. Hosts can reject impossible work before encoding or dispatch; the
+/// numerical kernel repeats the same check before constructing a successor.
+pub(crate) fn validate_sparse_frontier(
+    config_digest: Digest32,
+    scope_digest: Digest32,
+    objective_digest: Digest32,
+    body_digest: Digest32,
+    sequence: u64,
+    monotonic_micros: u64,
+    previous: Option<&SparseCheckpoint>,
+) -> Result<(), SparseError> {
+    if let Some(prior) = previous {
+        if prior.calculate_digest() != prior.digest {
+            return Err(SparseError::InvalidCheckpoint);
+        }
+        if prior.config != config_digest {
+            return Err(SparseError::ConfigDrift);
+        }
+        if prior.scope != scope_digest
+            || prior.objective != objective_digest
+            || prior.body != body_digest
+        {
+            return Err(SparseError::ScopeDrift);
+        }
+        if prior.sequence.checked_add(1) != Some(sequence) {
+            return Err(SparseError::Sequence);
+        }
+        if monotonic_micros <= prior.monotonic_micros {
+            return Err(SparseError::Clock);
+        }
+    } else if sequence != 1 {
+        return Err(SparseError::Sequence);
+    } else if monotonic_micros == 0 {
+        return Err(SparseError::Clock);
+    }
+    Ok(())
+}
+
 /// Compute a complete successor without mutating the selected config or prior state.
 /// The caller must CAS-publish state and receipt together; success here is not a commit.
 pub fn sparse_tick(
@@ -321,30 +360,15 @@ pub fn sparse_tick(
         binding.extend_from_slice(&value.to_be_bytes());
     }
     let before = previous.map_or(Digest32::ZERO, SparseCheckpoint::digest);
-    if let Some(prior) = previous {
-        if prior.calculate_digest() != prior.digest {
-            return Err(SparseError::InvalidCheckpoint);
-        }
-        if prior.config != config_digest {
-            return Err(SparseError::ConfigDrift);
-        }
-        if prior.scope != input.scope_digest
-            || prior.objective != input.objective_digest
-            || prior.body != input.body_digest
-        {
-            return Err(SparseError::ScopeDrift);
-        }
-        if prior.sequence.checked_add(1) != Some(input.sequence) {
-            return Err(SparseError::Sequence);
-        }
-        if input.monotonic_micros <= prior.monotonic_micros {
-            return Err(SparseError::Clock);
-        }
-    } else if input.sequence != 1 {
-        return Err(SparseError::Sequence);
-    } else if input.monotonic_micros == 0 {
-        return Err(SparseError::Clock);
-    }
+    validate_sparse_frontier(
+        config_digest,
+        input.scope_digest,
+        input.objective_digest,
+        input.body_digest,
+        input.sequence,
+        input.monotonic_micros,
+        previous,
+    )?;
     let mut next = SparseCheckpoint {
         config: config_digest,
         scope: input.scope_digest,
@@ -464,3 +488,7 @@ mod tests;
 #[cfg(test)]
 #[path = "sparse_body_scope_tests.rs"]
 mod body_scope_tests;
+
+#[cfg(test)]
+#[path = "cell_preflight_tests.rs"]
+mod cell_preflight_tests;
