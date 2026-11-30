@@ -5,6 +5,7 @@ import gzip
 import os
 from pathlib import Path
 import sys
+import struct
 import tempfile
 import time
 from types import SimpleNamespace as NS
@@ -157,6 +158,9 @@ class OwnedRetainedControls(unittest.TestCase):
             self.assertEqual(receipt["work"]["collection"]["retained_file_reads_completed"],34)
             self.assertEqual(receipt["work"]["readback"]["retained_strata_completed"],1)
             self.assertTrue((work/"attempt/RETAINED_SEAL.json").is_file())
+            saved=U.decode((work/"attempt/STRATUM.json").read_bytes())
+            self.assertEqual(saved["world_readbacks"][0]["utility_f64_le_hex"],
+                {a:struct.pack("<d",v).hex() for a,v in zip(A.ARMS,(.25,.375,.125))})
     def test_original_uncertain_owner_precedes_collected_file_reads(self):
         with tempfile.TemporaryDirectory() as tmp:
             result,_,work,_=exercise(Path(tmp),self.parts,bad_prior=True);self.assertIsNone(result)

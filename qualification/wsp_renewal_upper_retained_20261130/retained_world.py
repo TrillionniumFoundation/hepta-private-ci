@@ -124,7 +124,9 @@ def verify_world(raw,row,head_pins,work,budget=lambda:None):
         hidden_forward_calls=0,hidden_forward_rows=0,own_graphs=0,own_optimal_DPs=0)
     if any(type(original[k]) is not int or original[k]!=v for k,v in required.items()):
         raise ValueError("original per-world scientific call accounting")
+    tick(work,budget,"original_utility_words_retained",3)
     tick(work,budget,"scientific_world_readbacks_completed")
     return dict(index=row["index"],states=n,world_sha256=J.digest(raw),
         graph_sha256=result["graph_canonical_sha256"],hidden_sha256=result["hidden_f64_sha256"],
+        utility_f64_le_hex={a:scalar(v) for a,v in utilities.items()},
         differences_f64_le_hex=differences,exact_certificates_sha256=J.digest(J.canonical(result["exact_certificates"])))
