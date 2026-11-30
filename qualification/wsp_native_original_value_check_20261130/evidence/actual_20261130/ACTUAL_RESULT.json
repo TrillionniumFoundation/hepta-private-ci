@@ -1,0 +1,318 @@
+{
+  "arithmetic_comparison": {
+    "candidate_action_differences_original_H_vs_native_H": 0,
+    "native_candidate_complete_quality_DP_performed": false,
+    "original_hidden_vs_native_hidden": {
+      "differing_words": 5937,
+      "left_sha256": "75e34836719f4ee5f7f223c28917491db77fb0e749a1d83e879ffa5e8f123ca9",
+      "maximum_absolute_difference": 2.220446049250313e-16,
+      "right_sha256": "f8c6760aad34f6bce9596a405754f58812df6fd0c38f4bb29d5f60c2e3a275ba",
+      "total_words": 14994
+    },
+    "original_parent_scores_vs_native_saved": {
+      "differing_words": 579,
+      "left_sha256": "69895316371016262feb861c458121db4bda0d2158e264b6781d667275879331",
+      "maximum_absolute_difference": 2.220446049250313e-16,
+      "right_sha256": "870e35e275263e5d5aa6ff76f988aeb1f48817b44a1a9f6b4f26bfda87ca956e",
+      "total_words": 1836
+    },
+    "parent_action_differences_original_vs_native_saved": 0,
+    "parent_action_differences_python_native_H_vs_native_saved": 0,
+    "python_on_native_hidden_vs_native_saved": {
+      "differing_words": 14,
+      "left_sha256": "ee69f6152ae042e2d0e363ed0ff1e565b79321509b8c1ccc3da0498b13a61c9a",
+      "maximum_absolute_difference": 2.220446049250313e-16,
+      "right_sha256": "870e35e275263e5d5aa6ff76f988aeb1f48817b44a1a9f6b4f26bfda87ca956e",
+      "total_words": 1836
+    }
+  },
+  "arrays": {
+    "bytes": 246503,
+    "sha256": "f52f887fea1427a32c2bb11748ae81243e3a1b62f367a88d88acd806093cbaae"
+  },
+  "body_cost_excludes_initial_imports_and_final_write": true,
+  "body_cpu_seconds": 0.516031828,
+  "body_wall_seconds": 0.5202937700087205,
+  "candidate": {
+    "bytes": 162563,
+    "sha256": "d4918d792a0859f8d2fef13e562303aaa6be2dae419f991fdd06712be58f0b60"
+  },
+  "candidate_head_sha256": "1745d393ca897467fb5e07ed337f0b0c0065a70ebd7319c985cc2a86c79c3eec",
+  "generalization_qualified": false,
+  "graph_correspondence": {
+    "all_legal_masks_equal": true,
+    "all_ordered_positive_edge_words_equal": true,
+    "all_terminal_words_equal": true,
+    "exact_state_correspondence": true,
+    "native_states": 306,
+    "original_states": 306
+  },
+  "hidden_forward_calls": 0,
+  "native_candidate_selected_again": false,
+  "neural_gradients": 0,
+  "new_worlds": 0,
+  "numerical_after": {
+    "cpu_affinity": [
+      0
+    ],
+    "denormals_are_zero": false,
+    "dispatch": {
+      "add": {
+        "ddd": {
+          "available": "AVX2 baseline(SSE SSE2 SSE3)",
+          "current": "AVX2"
+        }
+      },
+      "divide": {
+        "ddd": {
+          "available": "AVX2 baseline(SSE SSE2 SSE3)",
+          "current": "AVX2"
+        }
+      },
+      "exp": {
+        "dd": {
+          "available": "AVX512_SKX AVX512F AVX2 baseline(SSE SSE2 SSE3)",
+          "current": "AVX512_SKX"
+        }
+      },
+      "multiply": {
+        "ddd": {
+          "available": "AVX2 baseline(SSE SSE2 SSE3)",
+          "current": "AVX2"
+        }
+      },
+      "subtract": {
+        "ddd": {
+          "available": "AVX2 baseline(SSE SSE2 SSE3)",
+          "current": "AVX2"
+        }
+      }
+    },
+    "flush_to_zero": false,
+    "mxcsr_hex": "0x1fa2",
+    "mxcsr_mode_bits": 0,
+    "numeric_reader_sha256": "1d1a3b0b1f702e2959483055e4a91ec4c52a401a2a59ceebb00a9d5afce364ec",
+    "numpy_extension_sha256": "ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd",
+    "numpy_version": "2.3.5",
+    "python": "3.12.14",
+    "python_executable_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+    "round_to_nearest": true,
+    "scope": "Observed current interpreter/NumPy/dispatch/MXCSR; not the original CPU7 numeric-admission capsule."
+  },
+  "numerical_before": {
+    "cpu_affinity": [
+      0
+    ],
+    "denormals_are_zero": false,
+    "dispatch": {
+      "add": {
+        "ddd": {
+          "available": "AVX2 baseline(SSE SSE2 SSE3)",
+          "current": "AVX2"
+        }
+      },
+      "divide": {
+        "ddd": {
+          "available": "AVX2 baseline(SSE SSE2 SSE3)",
+          "current": "AVX2"
+        }
+      },
+      "exp": {
+        "dd": {
+          "available": "AVX512_SKX AVX512F AVX2 baseline(SSE SSE2 SSE3)",
+          "current": "AVX512_SKX"
+        }
+      },
+      "multiply": {
+        "ddd": {
+          "available": "AVX2 baseline(SSE SSE2 SSE3)",
+          "current": "AVX2"
+        }
+      },
+      "subtract": {
+        "ddd": {
+          "available": "AVX2 baseline(SSE SSE2 SSE3)",
+          "current": "AVX2"
+        }
+      }
+    },
+    "flush_to_zero": false,
+    "mxcsr_hex": "0x1fa2",
+    "mxcsr_mode_bits": 0,
+    "numeric_reader_sha256": "1d1a3b0b1f702e2959483055e4a91ec4c52a401a2a59ceebb00a9d5afce364ec",
+    "numpy_extension_sha256": "ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd",
+    "numpy_version": "2.3.5",
+    "python": "3.12.14",
+    "python_executable_sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7",
+    "round_to_nearest": true,
+    "scope": "Observed current interpreter/NumPy/dispatch/MXCSR; not the original CPU7 numeric-admission capsule."
+  },
+  "optimizer_calls": 0,
+  "original_five_parent_parity_qualification": "UNCHANGED_0_OF_5",
+  "original_module_work": {
+    "complete_policy_DPs": 2,
+    "hidden_forward_calls": 0,
+    "hidden_forward_rows": 0,
+    "own_graphs": 0,
+    "own_optimal_DPs": 0,
+    "readout_forward_calls": 4,
+    "readout_forward_rows": 1224,
+    "semantic_complete_rows": 0,
+    "semantic_physical_calls": 0
+  },
+  "original_task": {
+    "candidate": {
+      "PDI_residual": 0.0,
+      "PDI_tolerance": 1.5580815817711132e-10,
+      "action_sha256": "a52f7113c291a5cb29fc006b231c4ed685e25ce854f3b00b8bfc8ccce996d81b",
+      "belief_diagnostics": {
+        "candidate_full_decision_occupancy_normalizer": 5.129144288873079,
+        "original_full_decision_occupancy_normalizer": 6.576936880203041,
+        "own_posterior_MSE_candidate_occupancy": 0.00019946258005197157,
+        "own_posterior_MSE_original_occupancy": 0.0001314027634115338,
+        "probability_source": "(existing_score_for_action5+1)/2; no extra forward",
+        "same_weights_across_candidates": "original occupancy only",
+        "selection_criterion": false,
+        "terminal_rank_own_gap_candidate_occupancy": 0.0,
+        "terminal_rank_own_gap_full_state_max": 0.012136048559615809,
+        "terminal_rank_own_gap_original_occupancy": 0.0
+      },
+      "complete_state_count": 306,
+      "continuation_gap_contribution": 0.0,
+      "expected_decisions": 5.129144288873079,
+      "expected_expense": 0.1447058091378406,
+      "expected_terminal_reward": 0.4237466000233971,
+      "occupancy_sha256": "59c200aa69ca12a35bc5b9ee157c9940709605d7c6ad831f231aa19933132ecf",
+      "optimal_regret": 0.0,
+      "optimal_utility": 0.2790407908855565,
+      "raw_minimum_gap": 0.0,
+      "reached_state_count": 14,
+      "terminal_gap_contribution": 0.0,
+      "terminal_mass": 1.0000000000000127,
+      "utility": 0.2790407908855565
+    },
+    "delta_utility": 0.1081680042139175,
+    "exact_stored_graph": {
+      "action_binding": "Action bytes checked by CLI; actual serialized head-to-action forward remains caller responsibility.",
+      "all_graph_selected_advantages_nonnegative": false,
+      "all_state_values_nondecreasing": true,
+      "conditional_monotone_policy_theorem_applies": false,
+      "cpu_seconds": 0.008002491,
+      "edge_count": 318,
+      "exact_PDI_residual": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "exact_candidate_occupancy_passes": 1,
+      "exact_policy_DPs": 2,
+      "expected_expense": {
+        "denominator": "93536104789177786765035829293842113257979682750464",
+        "numerator": "13535217727119816229919022575651716127148949488145"
+      },
+      "expected_reward": {
+        "denominator": "46768052394588893382517914646921056628989841375232",
+        "numerator": "19817803191923137914816549408918325967320310046911"
+      },
+      "full_model_forwards": 0,
+      "incumbent_advantage_sum": {
+        "denominator": "93536104789177786765035829293842113257979682750464",
+        "numerator": "10117613776989212378282551814910119032248387369501"
+      },
+      "initial": 0,
+      "initial_delta": {
+        "denominator": "93536104789177786765035829293842113257979682750464",
+        "numerator": "10117613776989212378282551814910119032248387369501"
+      },
+      "initial_value_strictly_increases": true,
+      "law_scope": "Nonnegative weighted finite DAG; physical law and graph completeness remain source-contract assumptions.",
+      "maximum_exact_outgoing_normalization_error": {
+        "denominator": "72057594037927936",
+        "numerator": "1719"
+      },
+      "minimum_selected_advantage": {
+        "denominator": "2596148429267413814265248164610048",
+        "numerator": "-766332512593363571"
+      },
+      "minimum_state_value_delta": {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      "negative_advantage_nodes": 1,
+      "negative_advantage_nodes_first32": [
+        2
+      ],
+      "neural_derivatives": 0,
+      "new_initial_value": {
+        "denominator": "93536104789177786765035829293842113257979682750464",
+        "numerator": "26100388656726459599714076242184935807491670605677"
+      },
+      "numeric_scope": "Exact rational operations on stored JSON binary64 values; no renormalization.",
+      "old_initial_value": {
+        "denominator": "5846006549323611672814739330865132078623730171904",
+        "numerator": "998923429983577951339470276704676048452705202261"
+      },
+      "optimizer_steps": 0,
+      "positive_advantage_reached_nodes": 5,
+      "reached_negative_advantage_nodes": 0,
+      "schema": "hepta-exact-dyadic-policy-certificate-v1",
+      "state_count": 306,
+      "status": "EXACT_STORED_GRAPH_ALGEBRA_COMPLETED",
+      "terminal_mass": {
+        "denominator": "5192296858534827628530496329220096",
+        "numerator": "5192296858534893243824504461525429"
+      }
+    },
+    "original_state_action_changes": 45,
+    "parent": {
+      "PDI_residual": 0.0,
+      "PDI_tolerance": 1.5580815817711132e-10,
+      "action_sha256": "91e6b9340a25df8cbf9f2102807c1df8374ca0e79401a2bdf9a446af8864ab7a",
+      "belief_diagnostics": {
+        "candidate_full_decision_occupancy_normalizer": 6.576936880203041,
+        "original_full_decision_occupancy_normalizer": 6.576936880203041,
+        "own_posterior_MSE_candidate_occupancy": 0.0001314027634115338,
+        "own_posterior_MSE_original_occupancy": 0.0001314027634115338,
+        "probability_source": "(existing_score_for_action5+1)/2; no extra forward",
+        "same_weights_across_candidates": "original occupancy only",
+        "selection_criterion": false,
+        "terminal_rank_own_gap_candidate_occupancy": 0.0,
+        "terminal_rank_own_gap_full_state_max": 0.012136048559615809,
+        "terminal_rank_own_gap_original_occupancy": 0.0
+      },
+      "complete_state_count": 306,
+      "continuation_gap_contribution": 0.1081680042139175,
+      "expected_decisions": 6.576936880203041,
+      "expected_expense": 0.1422916444829564,
+      "expected_terminal_reward": 0.31316443115459536,
+      "occupancy_sha256": "d0ca3dd21d5b481714ecdb228f3630d75984092b0e6ec8a176c81d6f5168edea",
+      "optimal_regret": 0.1081680042139175,
+      "optimal_utility": 0.2790407908855565,
+      "raw_minimum_gap": 0.0,
+      "reached_state_count": 15,
+      "terminal_gap_contribution": 0.0,
+      "terminal_mass": 1.0000000000000118,
+      "utility": 0.170872786671639
+    },
+    "scope": "One historical GEN task, original cached H and original ordered Python scores/DP; no fresh-world or five-parent qualification."
+  },
+  "production_adoption": false,
+  "protocol_sha256": "6d9c1304a0d0f459d4daeac57e1b976dbf2f911c9de4742ba019d125fc6bd65b",
+  "schema": "hepta.native-candidate-original-task-verification.v1",
+  "source_model_writes": 0,
+  "status": "COMPLETE",
+  "weight_gate": {
+    "anchor_q147_squared_units_hex": "1cdcfc8933c6fcb27978871659e9eb8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "delta_squared_units_hex": "5dacea9ba3d72d4eec14f54669bd6000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "numeric_delta_norm": 0.1512282516271739,
+    "numeric_radius": 0.6715563592406009,
+    "radius_squared": {
+      "denominator": "664613997892457936451903530140172288",
+      "numerator": "299732900221546776066747731729961943"
+    },
+    "within_shared_ball": true
+  },
+  "whole_original_and_native_inputs_unchanged": true,
+  "work": {
+    "native_archive_members_verified": 28
+  }
+}
