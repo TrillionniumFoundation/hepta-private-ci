@@ -12,7 +12,7 @@ from force_epfl import locate
 HASH='5620feec68952003e8e9ea7358241f8f865ddad9627ce896fe954f9fcd6b8946'
 
 
-def analyze(tab,num):
+def analyze(tab,num,history=False):
     t,i,v=tab.T;fs=round(1/np.median(np.diff(t)))
     assert np.max(abs(np.diff(t)-1/fs))<1e-7
     region=locate(i,fs)
@@ -34,13 +34,21 @@ def analyze(tab,num):
         if ev:
             ind=crosses[0];dt=1000/fs*(ind+(-40-seg[ind])/(seg[ind+1]-seg[ind]))
             end=0.;prefix+=(dt<=np.array([1.,5.,20.])+1e-9)
-        rows.append([(-40-seg[0])/20,round(p/10)/10,-1+(phase+.5)/2,dt,int(ev),end,num])
+        row=[(-40-seg[0])/20,round(p/10)/10,-1+(phase+.5)/2,dt,int(ev),end,num]
+        if history:
+            level=v[j-smooth+1:j+1].mean()
+            for ms in (2,8):
+                old=j-round(ms*.001*fs)
+                prior=v[old-smooth+1:old+1].mean()
+                if not np.isfinite(prior):raise ValueError('missing causal voltage')
+                row.append(float(np.arcsinh((level-prior)/ms)))
+        rows.append(row)
     return rows,prefix,dict(current_pA=p,current_sd_pA=sd,rate_hz=fs,interval_seconds=[lo/fs,hi/fs])
 
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--archive',type=Path,required=True);ap.add_argument('--out',type=Path,required=True)
-    a=ap.parse_args()
+    ap.add_argument('--history',action='store_true');a=ap.parse_args()
     with a.archive.open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==HASH
     out={}
     with zipfile.ZipFile(a.archive) as z:
@@ -48,7 +56,7 @@ def main():
         for cell in sorted(set(s.split('/')[1] for s in names)):
             rows=[];freq=np.zeros(3,int);receipt=[]
             for n,s in enumerate(t for t in names if t.split('/')[1]==cell):
-                r=analyze(np.loadtxt(io.BytesIO(z.read(s)),skiprows=3),n)
+                r=analyze(np.loadtxt(io.BytesIO(z.read(s)),skiprows=3),n,a.history)
                 if r is None:continue
                 rr,pc,meta=r;rows.extend(rr);freq+=pc;receipt.append(dict(meta,file=s))
             out[cell]=dict(rows=rows,prefix_hits=freq.tolist(),traces=receipt,archive_sha256=HASH)
