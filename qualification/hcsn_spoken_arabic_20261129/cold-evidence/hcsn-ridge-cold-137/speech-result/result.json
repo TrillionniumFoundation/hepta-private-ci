@@ -1,0 +1,396 @@
+{
+  "seed": 137,
+  "controller_corpus_download_verify_seconds": 0.6594752560000003,
+  "cold_processes": 6,
+  "trials": [
+    {
+      "seed": 137,
+      "rep": 1,
+      "order": [
+        "lbfgs",
+        "direct"
+      ],
+      "arm": "lbfgs",
+      "outer_seconds": 4.978341929999999,
+      "exit": 0,
+      "summary": {
+        "encoder": "0f14c0164db24add4afde9ec45c6c33ae3921deb6bcadef681cdebd9dd4f2ae5",
+        "head": "7d201418d90eea665e6b7ff823bc31ee2c280bbe93630b44655991a2d489335d",
+        "indices_sha256": "fab74b9841fb45dd2ed232461cd36cf24b6292cb5e3bfd6f2de9469b73c8ca1b",
+        "training_features_sha256": "f9c7775373dae55d6f54f0625a8116c645dfdb9088bb8a06ab0bf006b3a99291",
+        "objective": 0.6494529073107749,
+        "max_abs_full_gradient": 2.1597717796487115e-08,
+        "solver": {
+          "success": true,
+          "method": "L-BFGS-B",
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "status": 0,
+          "iterations": 223,
+          "function_calls": 243
+        },
+        "seed": 137,
+        "arm": "lbfgs",
+        "correct": 1288,
+        "accuracy": 0.5854545454545454,
+        "nll": 2.0703906156483534,
+        "unique_train_utterances": 1068,
+        "held_features_sha256": "bbbd611f373b7c0b7e22f99a686f6374697b411cbecee0567dd4cd6fc9fe133f",
+        "predicted_labels_sha256": "469edb87ccc8549d602104351cd3201d4c7d2a554488dd6815809ccb16f791c2",
+        "held_sha256": "de42c694e98783eb7b94b2c1c89387ee45d867f9dcfff3f81a8fb31b7e8e1403",
+        "stage_seconds": {
+          "imports_and_local_identity": 1.624769704000002,
+          "corpus_full_preprocessing_and_hashes": 1.9256199269999996,
+          "build_encoder_and_training_features": 0.34320313399999947,
+          "form_common_sufficient_statistics": 0.0002929550000061454,
+          "solve": 0.012819038000003502,
+          "full_row_check_seal_serialize_and_reload": 0.0070076020000016115,
+          "complete_held_features_scores_serialization": 0.6948361619999943
+        },
+        "environment": {
+          "python": "3.12.16",
+          "numpy": "2.2.6",
+          "torch": "2.6.0+cpu",
+          "scipy": "1.15.3",
+          "threads": 1
+        },
+        "source": {
+          "study.py": "e3e09d612562cabdfa08a893d34d3479b1c1e736864a9401dc139ebeb3b8519a",
+          "COLD_PROTOCOL.md": "47f910780b2df4fb3e35458183b2848de6023d0bd507769325bc35d95594bff7",
+          "cold_study.py": "f4858fca02bab70f23908bf2a12c7d3d99d56e69c3dd63ddcc336200f3859531",
+          "official_archive": "3c8c83404289c49631605421830872be337d92d887e61798385aacbe9423010d"
+        }
+      }
+    },
+    {
+      "seed": 137,
+      "rep": 1,
+      "order": [
+        "lbfgs",
+        "direct"
+      ],
+      "arm": "direct",
+      "outer_seconds": 4.424750093999997,
+      "exit": 0,
+      "summary": {
+        "encoder": "0f14c0164db24add4afde9ec45c6c33ae3921deb6bcadef681cdebd9dd4f2ae5",
+        "head": "19d29ebc9907d8b58ef21267b95a9169eacd5bf7f17a0ac86c513662d78c9091",
+        "indices_sha256": "fab74b9841fb45dd2ed232461cd36cf24b6292cb5e3bfd6f2de9469b73c8ca1b",
+        "training_features_sha256": "f9c7775373dae55d6f54f0625a8116c645dfdb9088bb8a06ab0bf006b3a99291",
+        "objective": 0.6494529073107651,
+        "max_abs_full_gradient": 8.075137780672037e-16,
+        "solver": {
+          "success": true,
+          "method": "scipy.linalg.solve assume_a=pos",
+          "message": "successful Cholesky solve"
+        },
+        "seed": 137,
+        "arm": "direct",
+        "correct": 1288,
+        "accuracy": 0.5854545454545454,
+        "nll": 2.070390617731284,
+        "unique_train_utterances": 1068,
+        "held_features_sha256": "bbbd611f373b7c0b7e22f99a686f6374697b411cbecee0567dd4cd6fc9fe133f",
+        "predicted_labels_sha256": "469edb87ccc8549d602104351cd3201d4c7d2a554488dd6815809ccb16f791c2",
+        "held_sha256": "262b763293fbfc768d16dddc8b9d500e8dd9cd3461d3c0046f842207dd64e7e0",
+        "stage_seconds": {
+          "imports_and_local_identity": 1.1028830250000041,
+          "corpus_full_preprocessing_and_hashes": 1.8942179650000028,
+          "build_encoder_and_training_features": 0.34174091399999895,
+          "form_common_sufficient_statistics": 0.0002969309999940606,
+          "solve": 0.0002789939999985336,
+          "full_row_check_seal_serialize_and_reload": 0.006214614999997536,
+          "complete_held_features_scores_serialization": 0.6894134420000029
+        },
+        "environment": {
+          "python": "3.12.16",
+          "numpy": "2.2.6",
+          "torch": "2.6.0+cpu",
+          "scipy": "1.15.3",
+          "threads": 1
+        },
+        "source": {
+          "study.py": "e3e09d612562cabdfa08a893d34d3479b1c1e736864a9401dc139ebeb3b8519a",
+          "COLD_PROTOCOL.md": "47f910780b2df4fb3e35458183b2848de6023d0bd507769325bc35d95594bff7",
+          "cold_study.py": "f4858fca02bab70f23908bf2a12c7d3d99d56e69c3dd63ddcc336200f3859531",
+          "official_archive": "3c8c83404289c49631605421830872be337d92d887e61798385aacbe9423010d"
+        }
+      }
+    },
+    {
+      "seed": 137,
+      "rep": 2,
+      "order": [
+        "direct",
+        "lbfgs"
+      ],
+      "arm": "direct",
+      "outer_seconds": 4.4173988940000015,
+      "exit": 0,
+      "summary": {
+        "encoder": "0f14c0164db24add4afde9ec45c6c33ae3921deb6bcadef681cdebd9dd4f2ae5",
+        "head": "19d29ebc9907d8b58ef21267b95a9169eacd5bf7f17a0ac86c513662d78c9091",
+        "indices_sha256": "fab74b9841fb45dd2ed232461cd36cf24b6292cb5e3bfd6f2de9469b73c8ca1b",
+        "training_features_sha256": "f9c7775373dae55d6f54f0625a8116c645dfdb9088bb8a06ab0bf006b3a99291",
+        "objective": 0.6494529073107651,
+        "max_abs_full_gradient": 8.075137780672037e-16,
+        "solver": {
+          "success": true,
+          "method": "scipy.linalg.solve assume_a=pos",
+          "message": "successful Cholesky solve"
+        },
+        "seed": 137,
+        "arm": "direct",
+        "correct": 1288,
+        "accuracy": 0.5854545454545454,
+        "nll": 2.070390617731284,
+        "unique_train_utterances": 1068,
+        "held_features_sha256": "bbbd611f373b7c0b7e22f99a686f6374697b411cbecee0567dd4cd6fc9fe133f",
+        "predicted_labels_sha256": "469edb87ccc8549d602104351cd3201d4c7d2a554488dd6815809ccb16f791c2",
+        "held_sha256": "262b763293fbfc768d16dddc8b9d500e8dd9cd3461d3c0046f842207dd64e7e0",
+        "stage_seconds": {
+          "imports_and_local_identity": 1.1147545709999989,
+          "corpus_full_preprocessing_and_hashes": 1.893944794999996,
+          "build_encoder_and_training_features": 0.3425798190000009,
+          "form_common_sufficient_statistics": 0.0003153039999972407,
+          "solve": 0.0002601710000007529,
+          "full_row_check_seal_serialize_and_reload": 0.005972022999998217,
+          "complete_held_features_scores_serialization": 0.6914437209999988
+        },
+        "environment": {
+          "python": "3.12.16",
+          "numpy": "2.2.6",
+          "torch": "2.6.0+cpu",
+          "scipy": "1.15.3",
+          "threads": 1
+        },
+        "source": {
+          "study.py": "e3e09d612562cabdfa08a893d34d3479b1c1e736864a9401dc139ebeb3b8519a",
+          "COLD_PROTOCOL.md": "47f910780b2df4fb3e35458183b2848de6023d0bd507769325bc35d95594bff7",
+          "cold_study.py": "f4858fca02bab70f23908bf2a12c7d3d99d56e69c3dd63ddcc336200f3859531",
+          "official_archive": "3c8c83404289c49631605421830872be337d92d887e61798385aacbe9423010d"
+        }
+      }
+    },
+    {
+      "seed": 137,
+      "rep": 2,
+      "order": [
+        "direct",
+        "lbfgs"
+      ],
+      "arm": "lbfgs",
+      "outer_seconds": 4.339512101000004,
+      "exit": 0,
+      "summary": {
+        "encoder": "0f14c0164db24add4afde9ec45c6c33ae3921deb6bcadef681cdebd9dd4f2ae5",
+        "head": "7d201418d90eea665e6b7ff823bc31ee2c280bbe93630b44655991a2d489335d",
+        "indices_sha256": "fab74b9841fb45dd2ed232461cd36cf24b6292cb5e3bfd6f2de9469b73c8ca1b",
+        "training_features_sha256": "f9c7775373dae55d6f54f0625a8116c645dfdb9088bb8a06ab0bf006b3a99291",
+        "objective": 0.6494529073107749,
+        "max_abs_full_gradient": 2.1597717796487115e-08,
+        "solver": {
+          "success": true,
+          "method": "L-BFGS-B",
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "status": 0,
+          "iterations": 223,
+          "function_calls": 243
+        },
+        "seed": 137,
+        "arm": "lbfgs",
+        "correct": 1288,
+        "accuracy": 0.5854545454545454,
+        "nll": 2.0703906156483534,
+        "unique_train_utterances": 1068,
+        "held_features_sha256": "bbbd611f373b7c0b7e22f99a686f6374697b411cbecee0567dd4cd6fc9fe133f",
+        "predicted_labels_sha256": "469edb87ccc8549d602104351cd3201d4c7d2a554488dd6815809ccb16f791c2",
+        "held_sha256": "de42c694e98783eb7b94b2c1c89387ee45d867f9dcfff3f81a8fb31b7e8e1403",
+        "stage_seconds": {
+          "imports_and_local_identity": 1.048518640999994,
+          "corpus_full_preprocessing_and_hashes": 1.8878089120000041,
+          "build_encoder_and_training_features": 0.34398929699999314,
+          "form_common_sufficient_statistics": 0.0002862099999987322,
+          "solve": 0.012770998999997119,
+          "full_row_check_seal_serialize_and_reload": 0.006093296000003079,
+          "complete_held_features_scores_serialization": 0.6909149960000036
+        },
+        "environment": {
+          "python": "3.12.16",
+          "numpy": "2.2.6",
+          "torch": "2.6.0+cpu",
+          "scipy": "1.15.3",
+          "threads": 1
+        },
+        "source": {
+          "study.py": "e3e09d612562cabdfa08a893d34d3479b1c1e736864a9401dc139ebeb3b8519a",
+          "COLD_PROTOCOL.md": "47f910780b2df4fb3e35458183b2848de6023d0bd507769325bc35d95594bff7",
+          "cold_study.py": "f4858fca02bab70f23908bf2a12c7d3d99d56e69c3dd63ddcc336200f3859531",
+          "official_archive": "3c8c83404289c49631605421830872be337d92d887e61798385aacbe9423010d"
+        }
+      }
+    },
+    {
+      "seed": 137,
+      "rep": 3,
+      "order": [
+        "lbfgs",
+        "direct"
+      ],
+      "arm": "lbfgs",
+      "outer_seconds": 4.409684277999986,
+      "exit": 0,
+      "summary": {
+        "encoder": "0f14c0164db24add4afde9ec45c6c33ae3921deb6bcadef681cdebd9dd4f2ae5",
+        "head": "7d201418d90eea665e6b7ff823bc31ee2c280bbe93630b44655991a2d489335d",
+        "indices_sha256": "fab74b9841fb45dd2ed232461cd36cf24b6292cb5e3bfd6f2de9469b73c8ca1b",
+        "training_features_sha256": "f9c7775373dae55d6f54f0625a8116c645dfdb9088bb8a06ab0bf006b3a99291",
+        "objective": 0.6494529073107749,
+        "max_abs_full_gradient": 2.1597717796487115e-08,
+        "solver": {
+          "success": true,
+          "method": "L-BFGS-B",
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "status": 0,
+          "iterations": 223,
+          "function_calls": 243
+        },
+        "seed": 137,
+        "arm": "lbfgs",
+        "correct": 1288,
+        "accuracy": 0.5854545454545454,
+        "nll": 2.0703906156483534,
+        "unique_train_utterances": 1068,
+        "held_features_sha256": "bbbd611f373b7c0b7e22f99a686f6374697b411cbecee0567dd4cd6fc9fe133f",
+        "predicted_labels_sha256": "469edb87ccc8549d602104351cd3201d4c7d2a554488dd6815809ccb16f791c2",
+        "held_sha256": "de42c694e98783eb7b94b2c1c89387ee45d867f9dcfff3f81a8fb31b7e8e1403",
+        "stage_seconds": {
+          "imports_and_local_identity": 1.0682720160000088,
+          "corpus_full_preprocessing_and_hashes": 1.9125767709999906,
+          "build_encoder_and_training_features": 0.34026797699999634,
+          "form_common_sufficient_statistics": 0.00028658099999745446,
+          "solve": 0.012944645000004584,
+          "full_row_check_seal_serialize_and_reload": 0.005922014999995895,
+          "complete_held_features_scores_serialization": 0.6875936020000069
+        },
+        "environment": {
+          "python": "3.12.16",
+          "numpy": "2.2.6",
+          "torch": "2.6.0+cpu",
+          "scipy": "1.15.3",
+          "threads": 1
+        },
+        "source": {
+          "study.py": "e3e09d612562cabdfa08a893d34d3479b1c1e736864a9401dc139ebeb3b8519a",
+          "COLD_PROTOCOL.md": "47f910780b2df4fb3e35458183b2848de6023d0bd507769325bc35d95594bff7",
+          "cold_study.py": "f4858fca02bab70f23908bf2a12c7d3d99d56e69c3dd63ddcc336200f3859531",
+          "official_archive": "3c8c83404289c49631605421830872be337d92d887e61798385aacbe9423010d"
+        }
+      }
+    },
+    {
+      "seed": 137,
+      "rep": 3,
+      "order": [
+        "lbfgs",
+        "direct"
+      ],
+      "arm": "direct",
+      "outer_seconds": 4.40268116,
+      "exit": 0,
+      "summary": {
+        "encoder": "0f14c0164db24add4afde9ec45c6c33ae3921deb6bcadef681cdebd9dd4f2ae5",
+        "head": "19d29ebc9907d8b58ef21267b95a9169eacd5bf7f17a0ac86c513662d78c9091",
+        "indices_sha256": "fab74b9841fb45dd2ed232461cd36cf24b6292cb5e3bfd6f2de9469b73c8ca1b",
+        "training_features_sha256": "f9c7775373dae55d6f54f0625a8116c645dfdb9088bb8a06ab0bf006b3a99291",
+        "objective": 0.6494529073107651,
+        "max_abs_full_gradient": 8.075137780672037e-16,
+        "solver": {
+          "success": true,
+          "method": "scipy.linalg.solve assume_a=pos",
+          "message": "successful Cholesky solve"
+        },
+        "seed": 137,
+        "arm": "direct",
+        "correct": 1288,
+        "accuracy": 0.5854545454545454,
+        "nll": 2.070390617731284,
+        "unique_train_utterances": 1068,
+        "held_features_sha256": "bbbd611f373b7c0b7e22f99a686f6374697b411cbecee0567dd4cd6fc9fe133f",
+        "predicted_labels_sha256": "469edb87ccc8549d602104351cd3201d4c7d2a554488dd6815809ccb16f791c2",
+        "held_sha256": "262b763293fbfc768d16dddc8b9d500e8dd9cd3461d3c0046f842207dd64e7e0",
+        "stage_seconds": {
+          "imports_and_local_identity": 1.0772973889999946,
+          "corpus_full_preprocessing_and_hashes": 1.9249790590000089,
+          "build_encoder_and_training_features": 0.341292095,
+          "form_common_sufficient_statistics": 0.00030391800000018065,
+          "solve": 0.000282065000007492,
+          "full_row_check_seal_serialize_and_reload": 0.005996924999990938,
+          "complete_held_features_scores_serialization": 0.6949117879999989
+        },
+        "environment": {
+          "python": "3.12.16",
+          "numpy": "2.2.6",
+          "torch": "2.6.0+cpu",
+          "scipy": "1.15.3",
+          "threads": 1
+        },
+        "source": {
+          "study.py": "e3e09d612562cabdfa08a893d34d3479b1c1e736864a9401dc139ebeb3b8519a",
+          "COLD_PROTOCOL.md": "47f910780b2df4fb3e35458183b2848de6023d0bd507769325bc35d95594bff7",
+          "cold_study.py": "f4858fca02bab70f23908bf2a12c7d3d99d56e69c3dd63ddcc336200f3859531",
+          "official_archive": "3c8c83404289c49631605421830872be337d92d887e61798385aacbe9423010d"
+        }
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "seed": 137,
+      "rep": 1,
+      "quality_pass": true,
+      "order": [
+        "lbfgs",
+        "direct"
+      ],
+      "lbfgs_minus_direct_seconds": 0.5535918360000025,
+      "lbfgs_over_direct_wall": 1.1251125655097851,
+      "objective_absolute_gap": 9.769962616701378e-15,
+      "nll_absolute_gap": 2.0829307167957722e-09,
+      "same_prediction_and_feature_hashes": true,
+      "direct_accuracy": 0.5854545454545454,
+      "lbfgs_accuracy": 0.5854545454545454
+    },
+    {
+      "seed": 137,
+      "rep": 2,
+      "quality_pass": true,
+      "order": [
+        "direct",
+        "lbfgs"
+      ],
+      "lbfgs_minus_direct_seconds": -0.07788679299999757,
+      "lbfgs_over_direct_wall": 0.9823681775476993,
+      "objective_absolute_gap": 9.769962616701378e-15,
+      "nll_absolute_gap": 2.0829307167957722e-09,
+      "same_prediction_and_feature_hashes": true,
+      "direct_accuracy": 0.5854545454545454,
+      "lbfgs_accuracy": 0.5854545454545454
+    },
+    {
+      "seed": 137,
+      "rep": 3,
+      "quality_pass": true,
+      "order": [
+        "lbfgs",
+        "direct"
+      ],
+      "lbfgs_minus_direct_seconds": 0.007003117999985875,
+      "lbfgs_over_direct_wall": 1.0015906484584012,
+      "objective_absolute_gap": 9.769962616701378e-15,
+      "nll_absolute_gap": 2.0829307167957722e-09,
+      "same_prediction_and_feature_hashes": true,
+      "direct_accuracy": 0.5854545454545454,
+      "lbfgs_accuracy": 0.5854545454545454
+    }
+  ]
+}
