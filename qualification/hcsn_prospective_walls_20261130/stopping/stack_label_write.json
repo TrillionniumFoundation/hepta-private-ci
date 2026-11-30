@@ -1,0 +1,603 @@
+{
+  "held_source_subjects": 9,
+  "held_samples": 2947,
+  "training_subjects": 21,
+  "source_pricer_sha256": "fd5b687c3fc28cdd1451260d1f31cacf2b77e474e672466d47d2c06f300a1c35",
+  "price_table": {
+    "grid_points": 8193,
+    "checked_midpoints": 8192,
+    "maximum_midpoint_absolute_error": 5.186226990741716e-09,
+    "boundary": 67.44151539060366,
+    "put_downward_exponent": 2.485378370826242,
+    "put_strike_over_wall": 1.4023532238544263
+  },
+  "price_table_validation_s": 0.5347144180013856,
+  "contour_setup_s": 0.1806370699996478,
+  "first_stage": {
+    "true": {
+      "fold_and_full_graphs": [
+        {
+          "graphs": 376,
+          "logits": 6016,
+          "scale": 0.00390625,
+          "earlier_rejections": [],
+          "minimum_probability": 0.12999814907682403,
+          "maximum_transfer_change_error": 6.517557240431904e-11,
+          "max_logit_change": 0.042431831363213046,
+          "ridge_score_difference": 1.9946386098368407e-08,
+          "fit_subjects": 14,
+          "predictions": 2553,
+          "fold": 0
+        },
+        {
+          "graphs": 376,
+          "logits": 6016,
+          "scale": 0.00390625,
+          "earlier_rejections": [],
+          "minimum_probability": 0.12942692546373022,
+          "maximum_transfer_change_error": 9.459186559035437e-11,
+          "max_logit_change": 0.05114333217593492,
+          "ridge_score_difference": 1.9632720782425395e-08,
+          "fit_subjects": 14,
+          "predictions": 2397,
+          "fold": 1
+        },
+        {
+          "graphs": 376,
+          "logits": 6016,
+          "scale": 0.00390625,
+          "earlier_rejections": [],
+          "minimum_probability": 0.12900653828746417,
+          "maximum_transfer_change_error": 8.031691631216198e-11,
+          "max_logit_change": 0.04799437424204589,
+          "ridge_score_difference": 2.205330873472633e-08,
+          "fit_subjects": 14,
+          "predictions": 2402,
+          "fold": 2
+        },
+        {
+          "graphs": 376,
+          "logits": 6016,
+          "scale": 0.00390625,
+          "earlier_rejections": [],
+          "minimum_probability": 0.12865940193164324,
+          "maximum_transfer_change_error": 1.0950321552294362e-10,
+          "max_logit_change": 0.05539950474233546,
+          "ridge_score_difference": 2.1431092678270147e-08,
+          "fit_subjects": 21,
+          "predictions": 2947,
+          "fold": null
+        }
+      ],
+      "ridge_fit_s": 0.39401456600171514,
+      "compile_and_check_s": 0.3638787780000712,
+      "physical_inference_s": 0.07405596500029787,
+      "total_s": 0.853544248999242
+    },
+    "permuted": {
+      "fold_and_full_graphs": [
+        {
+          "graphs": 376,
+          "logits": 6016,
+          "scale": 0.00390625,
+          "earlier_rejections": [],
+          "minimum_probability": 0.13046595885297158,
+          "maximum_transfer_change_error": 4.371580788337104e-11,
+          "max_logit_change": 0.0343221239175826,
+          "ridge_score_difference": 1.2603198928928805e-08,
+          "fit_subjects": 14,
+          "predictions": 2553,
+          "fold": 0
+        },
+        {
+          "graphs": 376,
+          "logits": 6016,
+          "scale": 0.00390625,
+          "earlier_rejections": [],
+          "minimum_probability": 0.13085598505054147,
+          "maximum_transfer_change_error": 3.1037580925513675e-11,
+          "max_logit_change": 0.03095494682091582,
+          "ridge_score_difference": 8.445596000328237e-09,
+          "fit_subjects": 14,
+          "predictions": 2397,
+          "fold": 1
+        },
+        {
+          "graphs": 376,
+          "logits": 6016,
+          "scale": 0.00390625,
+          "earlier_rejections": [],
+          "minimum_probability": 0.13070718248002214,
+          "maximum_transfer_change_error": 5.897529426618364e-11,
+          "max_logit_change": 0.042529028935852864,
+          "ridge_score_difference": 2.5418773752505786e-08,
+          "fit_subjects": 14,
+          "predictions": 2402,
+          "fold": 2
+        },
+        {
+          "graphs": 376,
+          "logits": 6016,
+          "scale": 0.00390625,
+          "earlier_rejections": [],
+          "minimum_probability": 0.13049327558756973,
+          "maximum_transfer_change_error": 3.226900907940533e-11,
+          "max_logit_change": 0.031495496227626596,
+          "ridge_score_difference": 7.64362484417802e-09,
+          "fit_subjects": 21,
+          "predictions": 2947,
+          "fold": null
+        }
+      ],
+      "ridge_fit_s": 0.17153257699828828,
+      "compile_and_check_s": 0.26622971500182757,
+      "physical_inference_s": 0.03123422099452,
+      "total_s": 0.48381134400187875
+    }
+  },
+  "second_stage": {
+    "affine": {
+      "first_layer_labels_shuffled": false,
+      "second_layer": {
+        "graphs": 6,
+        "logits": 96,
+        "scale": 0.00390625,
+        "earlier_rejections": [],
+        "minimum_probability": 0.1294085636459068,
+        "maximum_transfer_change_error": 3.748464429478848e-11,
+        "max_logit_change": 0.025782535503585446
+      },
+      "second_input_columns": 6,
+      "channel_construction_s": 1.7080019460991025e-06,
+      "second_stage_ridge_fit_s": 0.0010651430020516273,
+      "second_stage_physical_compile_s": 0.003965846000937745,
+      "held_graph_inference_s": 0.0007765049995214213,
+      "largest_dense_graph_score_gap": 1.5647958484521496e-08,
+      "dense_graph_prediction_differences": 0
+    },
+    "equity": {
+      "first_layer_labels_shuffled": false,
+      "second_layer": {
+        "graphs": 26,
+        "logits": 416,
+        "scale": 0.00390625,
+        "earlier_rejections": [],
+        "minimum_probability": 0.10572121722790118,
+        "maximum_transfer_change_error": 2.371786031463152e-10,
+        "max_logit_change": 0.3120756267403024
+      },
+      "second_input_columns": 36,
+      "channel_construction_s": 0.019350394999491982,
+      "second_stage_ridge_fit_s": 0.0034225810013595037,
+      "second_stage_physical_compile_s": 0.0069665739974880125,
+      "held_graph_inference_s": 0.0012074939986632671,
+      "largest_dense_graph_score_gap": 1.4365977074604075e-08,
+      "dense_graph_prediction_differences": 0
+    },
+    "put": {
+      "first_layer_labels_shuffled": false,
+      "second_layer": {
+        "graphs": 26,
+        "logits": 416,
+        "scale": 0.00390625,
+        "earlier_rejections": [],
+        "minimum_probability": 0.07931457914299223,
+        "maximum_transfer_change_error": 4.772492817606278e-10,
+        "max_logit_change": 0.5994592704058661
+      },
+      "second_input_columns": 36,
+      "channel_construction_s": 0.0036265149974497035,
+      "second_stage_ridge_fit_s": 0.0028832880016125273,
+      "second_stage_physical_compile_s": 0.006944917000510031,
+      "held_graph_inference_s": 0.0012003969968645833,
+      "largest_dense_graph_score_gap": 1.4221333222153021e-08,
+      "dense_graph_prediction_differences": 0
+    },
+    "dual": {
+      "first_layer_labels_shuffled": false,
+      "second_layer": {
+        "graphs": 46,
+        "logits": 736,
+        "scale": 0.00390625,
+        "earlier_rejections": [],
+        "minimum_probability": 0.10795514984281529,
+        "maximum_transfer_change_error": 2.4350015059848573e-10,
+        "max_logit_change": 0.31292966440982184
+      },
+      "second_input_columns": 66,
+      "channel_construction_s": 0.02090162400054396,
+      "second_stage_ridge_fit_s": 0.005120432000694564,
+      "second_stage_physical_compile_s": 0.010499165000510402,
+      "held_graph_inference_s": 0.0012505710001278203,
+      "largest_dense_graph_score_gap": 1.326734322404377e-08,
+      "dense_graph_prediction_differences": 0
+    },
+    "hinge": {
+      "first_layer_labels_shuffled": false,
+      "second_layer": {
+        "graphs": 46,
+        "logits": 736,
+        "scale": 0.0009765625,
+        "earlier_rejections": [
+          [
+            8,
+            "branch coverage or realness failure"
+          ]
+        ],
+        "minimum_probability": 0.11119838047801485,
+        "maximum_transfer_change_error": 2.7388748213841296e-10,
+        "max_logit_change": 0.2733589256242763
+      },
+      "second_input_columns": 66,
+      "channel_construction_s": 0.0036074189993087202,
+      "second_stage_ridge_fit_s": 0.005975824002234731,
+      "second_stage_physical_compile_s": 0.022254159997828538,
+      "held_graph_inference_s": 0.0012503580001066439,
+      "largest_dense_graph_score_gap": 1.3533210552196806e-08,
+      "dense_graph_prediction_differences": 0
+    },
+    "spline": {
+      "first_layer_labels_shuffled": false,
+      "second_layer": {
+        "graphs": 96,
+        "logits": 1536,
+        "scale": 0.00390625,
+        "earlier_rejections": [],
+        "minimum_probability": 0.11994685586604609,
+        "maximum_transfer_change_error": 1.2816514863289719e-10,
+        "max_logit_change": 0.18583245320153363
+      },
+      "second_input_columns": 141,
+      "channel_construction_s": 0.0246185809992312,
+      "second_stage_ridge_fit_s": 0.014006999997945968,
+      "second_stage_physical_compile_s": 0.019631172999652335,
+      "held_graph_inference_s": 0.0020628419988497626,
+      "largest_dense_graph_score_gap": 1.3229744411091815e-08,
+      "dense_graph_prediction_differences": 0
+    },
+    "permuted_dual": {
+      "first_layer_labels_shuffled": true,
+      "second_layer": {
+        "graphs": 46,
+        "logits": 736,
+        "scale": 0.000244140625,
+        "earlier_rejections": [
+          [
+            8,
+            "branch coverage or realness failure"
+          ],
+          [
+            10,
+            "forward error"
+          ]
+        ],
+        "minimum_probability": 0.13139265595986724,
+        "maximum_transfer_change_error": 9.941591820605833e-11,
+        "max_logit_change": 0.1096084306736207
+      },
+      "second_input_columns": 66,
+      "channel_construction_s": 0.021010602002206724,
+      "second_stage_ridge_fit_s": 0.005133912000019336,
+      "second_stage_physical_compile_s": 0.03069344799951068,
+      "held_graph_inference_s": 0.0015313859985326417,
+      "largest_dense_graph_score_gap": 1.2297004303718495e-08,
+      "dense_graph_prediction_differences": 0
+    }
+  },
+  "held": {
+    "first": {
+      "samples": 2947,
+      "correct": 2820,
+      "accuracy": 0.9569053274516457,
+      "subjects": 9,
+      "subject_macro_accuracy": 0.9540490621641654,
+      "per_subject_accuracy": [
+        0.9801324503311258,
+        0.9747634069400631,
+        0.9201388888888888,
+        0.8163265306122449,
+        0.965625,
+        0.9938837920489296,
+        0.9807692307692307,
+        0.9548022598870056,
+        1.0
+      ],
+      "mean_squared_one_hot_error": 0.03259595747816352
+    },
+    "affine": {
+      "samples": 2947,
+      "correct": 2838,
+      "accuracy": 0.9630132337970818,
+      "subjects": 9,
+      "subject_macro_accuracy": 0.9605728526165124,
+      "per_subject_accuracy": [
+        0.9834437086092715,
+        0.9716088328075709,
+        0.90625,
+        0.8775510204081632,
+        0.965625,
+        0.9938837920489296,
+        0.9835164835164835,
+        0.963276836158192,
+        1.0
+      ],
+      "mean_squared_one_hot_error": 0.02983130453248771
+    },
+    "equity": {
+      "samples": 2947,
+      "correct": 2835,
+      "accuracy": 0.9619952494061758,
+      "subjects": 9,
+      "subject_macro_accuracy": 0.9590169831628688,
+      "per_subject_accuracy": [
+        0.9867549668874173,
+        0.9716088328075709,
+        0.8645833333333334,
+        0.8843537414965986,
+        0.971875,
+        0.9969418960244648,
+        0.9917582417582418,
+        0.963276836158192,
+        1.0
+      ],
+      "mean_squared_one_hot_error": 0.012564695177987452
+    },
+    "put": {
+      "samples": 2947,
+      "correct": 2837,
+      "accuracy": 0.9626739056667798,
+      "subjects": 9,
+      "subject_macro_accuracy": 0.9595885473189768,
+      "per_subject_accuracy": [
+        0.9867549668874173,
+        0.9716088328075709,
+        0.8680555555555556,
+        0.8775510204081632,
+        0.971875,
+        0.9969418960244648,
+        0.9917582417582418,
+        0.9717514124293786,
+        1.0
+      ],
+      "mean_squared_one_hot_error": 0.013266134844655936
+    },
+    "dual": {
+      "samples": 2947,
+      "correct": 2835,
+      "accuracy": 0.9619952494061758,
+      "subjects": 9,
+      "subject_macro_accuracy": 0.9591328295589465,
+      "per_subject_accuracy": [
+        0.9867549668874173,
+        0.9684542586750788,
+        0.8715277777777778,
+        0.8843537414965986,
+        0.971875,
+        0.9969418960244648,
+        0.989010989010989,
+        0.963276836158192,
+        1.0
+      ],
+      "mean_squared_one_hot_error": 0.012072873425043996
+    },
+    "hinge": {
+      "samples": 2947,
+      "correct": 2830,
+      "accuracy": 0.9602986087546658,
+      "subjects": 9,
+      "subject_macro_accuracy": 0.9571650455427382,
+      "per_subject_accuracy": [
+        0.9900662251655629,
+        0.9716088328075709,
+        0.8611111111111112,
+        0.8673469387755102,
+        0.975,
+        0.9969418960244648,
+        0.9917582417582418,
+        0.963276836158192,
+        0.9973753280839895
+      ],
+      "mean_squared_one_hot_error": 0.012443360825461875
+    },
+    "spline": {
+      "samples": 2947,
+      "correct": 2831,
+      "accuracy": 0.9606379368849678,
+      "subjects": 9,
+      "subject_macro_accuracy": 0.9579387502323006,
+      "per_subject_accuracy": [
+        0.9867549668874173,
+        0.9684542586750788,
+        0.8715277777777778,
+        0.891156462585034,
+        0.965625,
+        0.9969418960244648,
+        0.989010989010989,
+        0.9519774011299436,
+        1.0
+      ],
+      "mean_squared_one_hot_error": 0.011233303811007811
+    },
+    "permuted_first": {
+      "samples": 2947,
+      "correct": 559,
+      "accuracy": 0.18968442483881914,
+      "subjects": 9,
+      "subject_macro_accuracy": 0.19033896531063232,
+      "per_subject_accuracy": [
+        0.2251655629139073,
+        0.17665615141955837,
+        0.1597222222222222,
+        0.17346938775510204,
+        0.234375,
+        0.19877675840978593,
+        0.24175824175824176,
+        0.2033898305084746,
+        0.09973753280839895
+      ],
+      "mean_squared_one_hot_error": 0.146155970943202
+    },
+    "permuted_dual": {
+      "samples": 2947,
+      "correct": 781,
+      "accuracy": 0.2650152697658636,
+      "subjects": 9,
+      "subject_macro_accuracy": 0.2645106826604955,
+      "per_subject_accuracy": [
+        0.28807947019867547,
+        0.19558359621451105,
+        0.2326388888888889,
+        0.30272108843537415,
+        0.25625,
+        0.26605504587155965,
+        0.2032967032967033,
+        0.3446327683615819,
+        0.29133858267716534
+      ],
+      "mean_squared_one_hot_error": 0.13391600556079675
+    }
+  },
+  "paired": {
+    "first": {
+      "dual_minus_other_subject_mean": 0.005083767394781089,
+      "subject_differences": [
+        0.0066225165562914245,
+        -0.006309148264984299,
+        -0.04861111111111105,
+        0.0680272108843537,
+        0.006250000000000089,
+        0.003058103975535187,
+        0.008241758241758323,
+        0.008474576271186418,
+        0.0
+      ],
+      "exact_paired_two_sided_sign_flip": 0.53125,
+      "positive": 6,
+      "zero": 1,
+      "negative": 2,
+      "dual_correct_other_wrong": 40,
+      "other_correct_dual_wrong": 25
+    },
+    "affine": {
+      "dual_minus_other_subject_mean": -0.0014400230575658164,
+      "subject_differences": [
+        0.0033112582781457123,
+        -0.003154574132492094,
+        -0.03472222222222221,
+        0.006802721088435382,
+        0.006250000000000089,
+        0.003058103975535187,
+        0.005494505494505586,
+        0.0,
+        0.0
+      ],
+      "exact_paired_two_sided_sign_flip": 0.96875,
+      "positive": 5,
+      "zero": 2,
+      "negative": 2,
+      "dual_correct_other_wrong": 17,
+      "other_correct_dual_wrong": 20
+    },
+    "equity": {
+      "dual_minus_other_subject_mean": 0.00011584639607773204,
+      "subject_differences": [
+        0.0,
+        -0.003154574132492094,
+        0.00694444444444442,
+        0.0,
+        0.0,
+        0.0,
+        -0.0027472527472527375,
+        0.0,
+        0.0
+      ],
+      "exact_paired_two_sided_sign_flip": 1.0,
+      "positive": 1,
+      "zero": 6,
+      "negative": 2,
+      "dual_correct_other_wrong": 4,
+      "other_correct_dual_wrong": 4
+    },
+    "put": {
+      "dual_minus_other_subject_mean": -0.00045571776003041877,
+      "subject_differences": [
+        0.0,
+        -0.003154574132492094,
+        0.00347222222222221,
+        0.006802721088435382,
+        0.0,
+        0.0,
+        -0.0027472527472527375,
+        -0.008474576271186529,
+        0.0
+      ],
+      "exact_paired_two_sided_sign_flip": 0.8125,
+      "positive": 2,
+      "zero": 4,
+      "negative": 3,
+      "dual_correct_other_wrong": 4,
+      "other_correct_dual_wrong": 6
+    },
+    "hinge": {
+      "dual_minus_other_subject_mean": 0.0019677840162083526,
+      "subject_differences": [
+        -0.0033112582781456013,
+        -0.003154574132492094,
+        0.01041666666666663,
+        0.017006802721088454,
+        -0.0031249999999999334,
+        0.0,
+        -0.0027472527472527375,
+        0.0,
+        0.002624671916010457
+      ],
+      "exact_paired_two_sided_sign_flip": 0.5,
+      "positive": 3,
+      "zero": 2,
+      "negative": 4,
+      "dual_correct_other_wrong": 11,
+      "other_correct_dual_wrong": 6
+    },
+    "spline": {
+      "dual_minus_other_subject_mean": 0.00119407932664591,
+      "subject_differences": [
+        0.0,
+        0.0,
+        0.0,
+        -0.006802721088435382,
+        0.006250000000000089,
+        0.0,
+        0.0,
+        0.011299435028248483,
+        0.0
+      ],
+      "exact_paired_two_sided_sign_flip": 0.75,
+      "positive": 2,
+      "zero": 6,
+      "negative": 1,
+      "dual_correct_other_wrong": 12,
+      "other_correct_dual_wrong": 8
+    },
+    "permuted_dual": {
+      "dual_minus_other_subject_mean": 0.694622146898451,
+      "subject_differences": [
+        0.6986754966887418,
+        0.7728706624605678,
+        0.6388888888888888,
+        0.5816326530612245,
+        0.7156250000000001,
+        0.7308868501529051,
+        0.7857142857142858,
+        0.6186440677966101,
+        0.7086614173228347
+      ],
+      "exact_paired_two_sided_sign_flip": 0.00390625,
+      "positive": 9,
+      "zero": 0,
+      "negative": 0,
+      "dual_correct_other_wrong": 2086,
+      "other_correct_dual_wrong": 32
+    }
+  },
+  "shared_original_test_cohort": true
+}
