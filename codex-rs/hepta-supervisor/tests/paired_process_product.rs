@@ -154,6 +154,12 @@ fn five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash() -> Resu
         .map(|agent_id| fixture.pids(agent_id))
         .collect::<Result<_>>()?;
 
+    // A disconnected probe is a property of one connection, not a signal
+    // to exit either child before the new supervisor verifies its identity.
+    let sockets = fixture.registry.layout().agent(&fixture.agents[3]);
+    drop(UnixStream::connect(sockets.agentd_control_socket())?);
+    drop(UnixStream::connect(sockets.matrixd_control_socket())?);
+
     let old = fixture.supervisor.take().context("supervisor")?;
     drop(old);
     let (recovered, report) = Supervisor::recover(
@@ -539,10 +545,9 @@ fn run_agent_child() -> Result<()> {
     let listener = UnixListener::bind(&socket)?;
     let mut admission_closed = false;
     for stream in listener.incoming() {
-        let mut reader = BufReader::new(stream?);
-        let mut bytes = Vec::new();
-        reader.read_until(b'\n', &mut bytes)?;
-        let request: AgentdRequest = serde_json::from_slice(&bytes)?;
+        let Some((stream, request)) = read_fixture_request::<AgentdRequest>(stream?)? else {
+            continue;
+        };
         let run_root = PathBuf::from(
             std::env::var_os("HEPTA_AGENT_RUN_ROOT").context("HEPTA_AGENT_RUN_ROOT")?,
         );
@@ -598,7 +603,7 @@ fn run_agent_child() -> Result<()> {
             current_generation: lifecycle.generation,
             payload,
         };
-        write_fixture_response(reader.into_inner(), &response)?;
+        write_fixture_response(stream, &response)?;
     }
     Ok(())
 }
@@ -645,10 +650,9 @@ fn run_matrix_child() -> Result<()> {
     prepare_fixture_socket(&socket)?;
     let listener = UnixListener::bind(&socket)?;
     for stream in listener.incoming() {
-        let mut reader = BufReader::new(stream?);
-        let mut bytes = Vec::new();
-        reader.read_until(b'\n', &mut bytes)?;
-        let request: MatrixdRequest = serde_json::from_slice(&bytes)?;
+        let Some((stream, request)) = read_fixture_request::<MatrixdRequest>(stream?)? else {
+            continue;
+        };
         let response = MatrixdResponse {
             schema_version: MATRIXD_CONTROL_SCHEMA_VERSION,
             request_id: request.request_id,
@@ -667,9 +671,23 @@ fn run_matrix_child() -> Result<()> {
                 fenced: false,
             }),
         };
-        write_fixture_response(reader.into_inner(), &response)?;
+        write_fixture_response(stream, &response)?;
     }
     Ok(())
+}
+
+fn read_fixture_request<T: serde::de::DeserializeOwned>(
+    stream: UnixStream,
+) -> Result<Option<(UnixStream, T)>> {
+    let mut reader = BufReader::new(stream);
+    let mut frame = Vec::new();
+    match reader.read_until(b'\n', &mut frame) {
+        // An earlier probe can disconnect before delivering a full frame.
+        Ok(_) if !frame.ends_with(b"\n") => Ok(None),
+        Ok(_) => Ok(Some((reader.into_inner(), serde_json::from_slice(&frame)?))),
+        Err(error) if error.kind() == std::io::ErrorKind::ConnectionReset => Ok(None),
+        Err(error) => Err(error.into()),
+    }
 }
 
 fn write_fixture_response(mut stream: UnixStream, response: &impl serde::Serialize) -> Result<()> {
@@ -690,6 +708,12 @@ fn write_fixture_response(mut stream: UnixStream, response: &impl serde::Seriali
 
 #[test]
 fn paired_fixture_survives_a_closed_probe() -> Result<()> {
+    for frame in [b"".as_slice(), b"{\"partial\"".as_slice()] {
+        let (stream, mut client) = UnixStream::pair()?;
+        client.write_all(frame)?;
+        drop(client);
+        assert!(read_fixture_request::<serde_json::Value>(stream)?.is_none());
+    }
     let response = serde_json::json!({"ready": true});
     let (stream, client) = UnixStream::pair()?;
     drop(client);
