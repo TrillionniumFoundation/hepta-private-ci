@@ -1,0 +1,80 @@
+{
+  "scope": "Controlled single-owner handoff, one real restart before the tree stage, and a subsequent normal fast-forward to the original archive branch.",
+  "handoff": [
+    {
+      "event": "confirmed_safe_retry_wait",
+      "at": "2026-11-30T14:42:52.612151+00:00",
+      "no_running_transport_child": true,
+      "old_process_owns_sole_lock": true,
+      "original_source_preserved": true,
+      "round": 46,
+      "recovery": "exec_exact_original_source"
+    },
+    {
+      "event": "old_archive_lock_released",
+      "at": "2026-11-30T14:42:52.617481+00:00"
+    }
+  ],
+  "original_publisher_sha256": "64303c005f5261382107ec56ecccec111a1d1bbf9e12f2e2cd574c035003e9cc",
+  "verified_resume_adapter_sha256": "5649f5ee998fee0a719d265d96ac9cbe2909d8d15e15d9845a71ffeb605eb1be",
+  "snapshot_repair_sha256": "82805ba8208aef19e4e75c2f327923f4fe2f76b05bfa17bd583a11d8ab3e3c24",
+  "generation_events": [
+    {
+      "at": "2026-11-30T14:42:52.653115+00:00",
+      "event": "start_original_writer_generation",
+      "generation": "725ee3cdccff4f4ebf7d8b2df88c08a4",
+      "publisher_sha256": "64303c005f5261382107ec56ecccec111a1d1bbf9e12f2e2cd574c035003e9cc"
+    },
+    {
+      "at": "2026-11-30T15:33:58.724139+00:00",
+      "event": "safe_blob_boundary_restart",
+      "generation": "725ee3cdccff4f4ebf7d8b2df88c08a4"
+    },
+    {
+      "at": "2026-11-30T15:33:58.767233+00:00",
+      "event": "start_original_writer_generation",
+      "generation": "5076fa11fdd545778e6089ca64ed71e2",
+      "publisher_sha256": "64303c005f5261382107ec56ecccec111a1d1bbf9e12f2e2cd574c035003e9cc"
+    },
+    {
+      "accepted_generation": "725ee3cdccff4f4ebf7d8b2df88c08a4",
+      "at": "2026-11-30T15:34:00.136576+00:00",
+      "event": "reused_remote_acceptance",
+      "generation": "5076fa11fdd545778e6089ca64ed71e2",
+      "sha": "2f35b3d393753879dc8dff870df6d38aafc9f8de"
+    },
+    {
+      "accepted_generation": "725ee3cdccff4f4ebf7d8b2df88c08a4",
+      "at": "2026-11-30T15:34:00.139935+00:00",
+      "event": "reused_remote_acceptance",
+      "generation": "5076fa11fdd545778e6089ca64ed71e2",
+      "sha": "74bc1cecff8d9b07eadcfdec2838814c16a1c7db"
+    },
+    {
+      "accepted_generation": "725ee3cdccff4f4ebf7d8b2df88c08a4",
+      "at": "2026-11-30T15:34:00.142691+00:00",
+      "event": "reused_remote_acceptance",
+      "generation": "5076fa11fdd545778e6089ca64ed71e2",
+      "sha": "e3a69848fc64c22b1fa41598aad60dcbb569bab7"
+    }
+  ],
+  "existing_writer_remote_marker": {
+    "at": "2026-11-30T15:39:03.611773+00:00",
+    "commit": "6164e212e618c92c4539b283b84175d1f0392ce8",
+    "marker_blob": "74bc1cecff8d9b07eadcfdec2838814c16a1c7db",
+    "path": "qualification/hcsn_joint_flow_20261130/continuation/rounds/0046/manifest.json",
+    "status": "created_and_read_back"
+  },
+  "independent_git_parent_and_tree": {
+    "sha": "6164e212e618c92c4539b283b84175d1f0392ce8",
+    "parents": [
+      "9914b767bb524318ae7b89675b780be53ac0d12f"
+    ],
+    "message": "Archive verified HCSN rounds/0046",
+    "at": "2026-11-30T15:38:56Z",
+    "files": 29,
+    "file_bytes": 12086842,
+    "parts": 27,
+    "manifest_blob": "74bc1cecff8d9b07eadcfdec2838814c16a1c7db"
+  }
+}
