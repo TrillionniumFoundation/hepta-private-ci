@@ -1,0 +1,88 @@
+{
+  "dataset": "ArrowHead",
+  "source": 36,
+  "held": 175,
+  "channels": 1,
+  "distinct_gain_parity": 2.886579864025407e-15,
+  "source_sha256": {
+    "ArrowHead_TRAIN.ts": "a83c470aaf611a5f5284377cce27a5fc9f6292bc3d110257b0fd4905ced5ee72",
+    "ArrowHead_TEST.ts": "5417dab42626d41df5e435bb22458c2df40dfad4bcd3b59559bbe72e20e84904"
+  },
+  "so_sha256": "5aeb1a444271f8d328e18f7d0dc5c912d3d66c5933f3e2b72584f074145293a5",
+  "weights_sha256": "cedab490fa7285fb7e8326e4bc4884021fa4e5842349fc9a595d6bb07344fea7",
+  "runs": [
+    {
+      "native": {
+        "total_seconds": 2.034785131996614,
+        "source_initial_s": 0.1347878899978241,
+        "held_initial_s": 0.6782285379958921,
+        "ridge_calibration_s": 0.0012323030023253523,
+        "physical_probe_fisher_s": 0.41584018299909076,
+        "line_search_s": 0.14058677000139141,
+        "held_after_s": 0.6641094480000902,
+        "source_encoder_calls": 5,
+        "held_encoder_calls": 2,
+        "gain": [
+          0.2000001274389465,
+          0.13999995968285192,
+          0.14000002741232684
+        ],
+        "gradient": [
+          -6.371947323828754e-09,
+          2.0158574043869595e-09,
+          -1.3706163411014212e-09
+        ],
+        "step": 1.0,
+        "source_ce": [
+          1.0986122681501747,
+          1.0986122681501738
+        ],
+        "held_ce": [
+          1.0986122719643263,
+          1.0986122719643274
+        ],
+        "held_correct": [
+          98,
+          98
+        ]
+      },
+      "python": {
+        "total_seconds": 2.8307211530045606,
+        "source_initial_s": 0.29416185800073436,
+        "held_initial_s": 1.0567796920004184,
+        "ridge_calibration_s": 0.0007957150010042824,
+        "physical_probe_fisher_s": 0.6071680629975162,
+        "line_search_s": 0.17073820600489853,
+        "held_after_s": 0.7010776189999888,
+        "source_encoder_calls": 5,
+        "held_encoder_calls": 2,
+        "gain": [
+          0.2000001274389465,
+          0.13999995968285192,
+          0.14000002741232684
+        ],
+        "gradient": [
+          -6.3719473241310866e-09,
+          2.015857404398063e-09,
+          -1.370616341318138e-09
+        ],
+        "step": 1.0,
+        "source_ce": [
+          1.0986122681501747,
+          1.0986122681501738
+        ],
+        "held_ce": [
+          1.0986122719643263,
+          1.0986122719643274
+        ],
+        "held_correct": [
+          98,
+          98
+        ]
+      },
+      "initial_feature_max_difference": 3.4416913763379853e-15,
+      "updated_feature_max_difference": 3.774758283725532e-15,
+      "identical_prediction": true
+    }
+  ]
+}

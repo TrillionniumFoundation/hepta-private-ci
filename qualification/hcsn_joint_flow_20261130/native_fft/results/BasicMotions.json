@@ -1,0 +1,88 @@
+{
+  "dataset": "BasicMotions",
+  "source": 40,
+  "held": 40,
+  "channels": 6,
+  "distinct_gain_parity": 2.942091015256665e-15,
+  "source_sha256": {
+    "BasicMotions_TRAIN.ts": "8dc43cc6306cb679c888c01e26f91772ac4441a916da43bac8b79734a538b9d6",
+    "BasicMotions_TEST.ts": "79213102bc6fca1a398ad98ce1185dff0208fa3d1465e687f48288946b0ff8dc"
+  },
+  "so_sha256": "5aeb1a444271f8d328e18f7d0dc5c912d3d66c5933f3e2b72584f074145293a5",
+  "weights_sha256": "361a0a1f4f0f783d910d55c869fcd2de3f93cd9f3df673ce13bfd32f906c343e",
+  "runs": [
+    {
+      "native": {
+        "total_seconds": 4.520244473002094,
+        "source_initial_s": 0.6296233760003815,
+        "held_initial_s": 0.8507211699979962,
+        "ridge_calibration_s": 0.0026530570030445233,
+        "physical_probe_fisher_s": 1.8486317279966897,
+        "line_search_s": 0.6189864110056078,
+        "held_after_s": 0.5696287309983745,
+        "source_encoder_calls": 5,
+        "held_encoder_calls": 2,
+        "gain": [
+          0.23677093645091907,
+          0.11174781920630178,
+          0.02932158063595841
+        ],
+        "gradient": [
+          -0.037351962336916865,
+          -0.09142083298719197,
+          0.0671570038666981
+        ],
+        "step": 1.0,
+        "source_ce": [
+          0.30739750222971074,
+          0.30305599015802137
+        ],
+        "held_ce": [
+          0.5040327418596158,
+          0.506529508757402
+        ],
+        "held_correct": [
+          31,
+          31
+        ]
+      },
+      "python": {
+        "total_seconds": 5.248246879004,
+        "source_initial_s": 0.681001766002737,
+        "held_initial_s": 0.7218232349987375,
+        "ridge_calibration_s": 0.00306141100008972,
+        "physical_probe_fisher_s": 2.4314996510001947,
+        "line_search_s": 0.6973202650042367,
+        "held_after_s": 0.7135405509980046,
+        "source_encoder_calls": 5,
+        "held_encoder_calls": 2,
+        "gain": [
+          0.2367709364469789,
+          0.11174781920320451,
+          0.029321580635440006
+        ],
+        "gradient": [
+          -0.03735196233019601,
+          -0.09142083297974768,
+          0.06715700386379898
+        ],
+        "step": 1.0,
+        "source_ce": [
+          0.3073975022297086,
+          0.3030559901581239
+        ],
+        "held_ce": [
+          0.5040327418596166,
+          0.506529508755152
+        ],
+        "held_correct": [
+          31,
+          31
+        ]
+      },
+      "initial_feature_max_difference": 4.6629367034256575e-15,
+      "updated_feature_max_difference": 4.038325229771544e-12,
+      "identical_prediction": true
+    }
+  ]
+}

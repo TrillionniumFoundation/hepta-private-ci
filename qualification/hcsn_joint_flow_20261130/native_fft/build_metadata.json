@@ -1,0 +1,9 @@
+{
+  "architecture": "x86_64",
+  "system": "linux",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "fftw_runtime": "libfftw3.so.3",
+  "native_source_sha256": "f075cbc3322c325120d51e07143a6d144dd5fed94637adb5818326a33d5f9690",
+  "tested_binary_sha256": "5aeb1a444271f8d328e18f7d0dc5c912d3d66c5933f3e2b72584f074145293a5",
+  "command": "g++ -std=c++17 -O3 -fPIC -shared native.cpp -Wl,-l:libfftw3.so.3 -o /tmp/libhepta_research_fft.so"
+}

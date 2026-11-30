@@ -1,0 +1,88 @@
+{
+  "dataset": "GesturePebbleZ2",
+  "source": 146,
+  "held": 158,
+  "channels": 1,
+  "distinct_gain_parity": 1.4988010832439613e-15,
+  "source_sha256": {
+    "GesturePebbleZ2_TRAIN.ts": "4bfba159664e92afc48f53143b4f5e5f188408da695995fafdd5b15123dc7d5a",
+    "GesturePebbleZ2_TEST.ts": "19b5217842d8e013c3fae5eb630e55f4a8255c979ac31d13fa652d8827fb8b95"
+  },
+  "so_sha256": "5aeb1a444271f8d328e18f7d0dc5c912d3d66c5933f3e2b72584f074145293a5",
+  "weights_sha256": "cbba6bb55902bcb39223420003e2f5bb3f84e549ed6dc1322f11c5ed407dd27c",
+  "runs": [
+    {
+      "native": {
+        "total_seconds": 4.115545962995384,
+        "source_initial_s": 0.6339327730020159,
+        "held_initial_s": 0.5878629989965702,
+        "ridge_calibration_s": 0.006598068997845985,
+        "physical_probe_fisher_s": 1.7469405320007354,
+        "line_search_s": 0.5354293519994826,
+        "held_after_s": 0.6047822379987338,
+        "source_encoder_calls": 5,
+        "held_encoder_calls": 2,
+        "gain": [
+          0.19177109503067202,
+          0.13314370350508586,
+          0.02047897121686247
+        ],
+        "gradient": [
+          0.07971805986207348,
+          -0.8454324017301843,
+          0.46118984112483424
+        ],
+        "step": 1.0,
+        "source_ce": [
+          0.4683786280766336,
+          0.43553152424161345
+        ],
+        "held_ce": [
+          0.5862787072373824,
+          0.5434563259985504
+        ],
+        "held_correct": [
+          108,
+          109
+        ]
+      },
+      "python": {
+        "total_seconds": 2.6492202630033717,
+        "source_initial_s": 0.387867217999883,
+        "held_initial_s": 0.3754416629963089,
+        "ridge_calibration_s": 0.002973663002194371,
+        "physical_probe_fisher_s": 1.2181928450008854,
+        "line_search_s": 0.3281909520010231,
+        "held_after_s": 0.3365539220030769,
+        "source_encoder_calls": 5,
+        "held_encoder_calls": 2,
+        "gain": [
+          0.19177109504140796,
+          0.13314370353829583,
+          0.02047897121421821
+        ],
+        "gradient": [
+          0.07971805986005379,
+          -0.845432401734754,
+          0.4611898411162717
+        ],
+        "step": 1.0,
+        "source_ce": [
+          0.4683786280766338,
+          0.43553152423193764
+        ],
+        "held_ce": [
+          0.5862787072373823,
+          0.5434563259862147
+        ],
+        "held_correct": [
+          108,
+          109
+        ]
+      },
+      "initial_feature_max_difference": 3.6637359812630166e-15,
+      "updated_feature_max_difference": 3.769939915798659e-11,
+      "identical_prediction": true
+    }
+  ]
+}
