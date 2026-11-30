@@ -1,0 +1,5 @@
+第 47 轮完成。在移动墙和固定物理不应期下，推导并实现了有限体积后验误差界，覆盖活跃与不应期质量、墙扰动、方向导数、逐窗及累计放电。[中文报告](/Volumes/T5/Legacy-App-Archives/hcsn-original-research-workspace-38f92/rounds/0047/work/REPORT.zh.md) · [证明](/Volumes/T5/Legacy-App-Archives/hcsn-original-research-workspace-38f92/rounds/0047/work/PROOF.zh.md)
+
+**新反例。** 二次保重心回注消除了单个格网上的停留折角，但在 23／24 格对照中，半格错位造成的累计放电右导数差从约 **0.00757** 增至 **0.03303**，严格超过四倍。加密到 92／93 格后，二次回注的相位差缩至约 **0.000970**。独立求解器复核了 16 个模型，前向和导数的最大逐分量差分别为 \(7.01\times10^{-10}\) 和 \(1.21\times10^{-6}\)。空目录复跑逐字节重现了 14 份输出。[数值结果](/Volumes/T5/Legacy-App-Archives/hcsn-original-research-workspace-38f92/rounds/0047/work/RESULTS.json) · [复跑记录](/Volumes/T5/Legacy-App-Archives/hcsn-original-research-workspace-38f92/rounds/0047/work/REPLAY.txt)
+
+结论限于单细胞六帧试验和所测格网。下一步最值得验证的是，复位点与吸收壁保持固定正距离时，能否证明对任意网格相位都成立的伴随曲率界，并据此给出闭环放电梯度的空间收敛率。
