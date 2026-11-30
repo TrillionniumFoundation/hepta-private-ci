@@ -395,6 +395,9 @@ mod windows_impl {
     use windows_sys::Win32::Foundation::HANDLE;
     use windows_sys::Win32::Foundation::HANDLE_FLAG_INHERIT;
     use windows_sys::Win32::Foundation::SetHandleInformation;
+    use windows_sys::Win32::Foundation::WAIT_FAILED;
+    use windows_sys::Win32::Foundation::WAIT_OBJECT_0;
+    use windows_sys::Win32::Foundation::WAIT_TIMEOUT;
     use windows_sys::Win32::System::Pipes::CreatePipe;
     use windows_sys::Win32::System::Threading::GetExitCodeProcess;
     use windows_sys::Win32::System::Threading::INFINITE;
@@ -408,41 +411,48 @@ mod windows_impl {
         Cancelled,
     }
 
+    fn classify_process_wait(result: u32) -> io::Result<WaitOutcome> {
+        match result {
+            WAIT_OBJECT_0 => Ok(WaitOutcome::Exited),
+            WAIT_TIMEOUT => Ok(WaitOutcome::TimedOut),
+            WAIT_FAILED => Err(io::Error::last_os_error()),
+            _ => Err(io::Error::other(format!(
+                "unexpected process wait result {result:#x}"
+            ))),
+        }
+    }
+
     fn wait_for_process(
         process: HANDLE,
         timeout_ms: Option<u64>,
         cancellation: Option<&WindowsSandboxCancellationToken>,
-    ) -> WaitOutcome {
+    ) -> io::Result<WaitOutcome> {
         let Some(cancellation) = cancellation else {
             let timeout = timeout_ms.map(|ms| ms as u32).unwrap_or(INFINITE);
             let res = unsafe { WaitForSingleObject(process, timeout) };
-            return if res == 0x0000_0102 {
-                WaitOutcome::TimedOut
-            } else {
-                WaitOutcome::Exited
-            };
+            return classify_process_wait(res);
         };
 
         let deadline = timeout_ms.map(|ms| Instant::now() + Duration::from_millis(ms));
         loop {
             if cancellation.is_cancelled() {
-                return WaitOutcome::Cancelled;
+                return Ok(WaitOutcome::Cancelled);
             }
             let wait_ms = match deadline {
                 Some(deadline) => {
                     let remaining = deadline.saturating_duration_since(Instant::now());
                     if remaining.is_zero() {
-                        return WaitOutcome::TimedOut;
+                        return Ok(WaitOutcome::TimedOut);
                     }
                     remaining.min(Duration::from_millis(50)).as_millis() as u32
                 }
                 None => 50,
             };
             let res = unsafe { WaitForSingleObject(process, wait_ms) };
-            if res == 0x0000_0102 {
-                continue;
+            match classify_process_wait(res)? {
+                WaitOutcome::TimedOut => continue,
+                outcome => return Ok(outcome),
             }
-            return WaitOutcome::Exited;
         }
     }
 
@@ -670,15 +680,23 @@ mod windows_impl {
         });
 
         let wait_outcome = wait_for_process(pi.hProcess, timeout_ms, cancellation.as_ref());
-        let timed_out = matches!(wait_outcome, WaitOutcome::TimedOut);
-        let cancelled = matches!(wait_outcome, WaitOutcome::Cancelled);
+        let (timed_out, cancelled, mut wait_error) = match wait_outcome {
+            Ok(WaitOutcome::Exited) => (false, false, None),
+            Ok(WaitOutcome::TimedOut) => (true, false, None),
+            Ok(WaitOutcome::Cancelled) => (false, true, None),
+            Err(err) => (false, false, Some(err)),
+        };
         let mut exit_code_u32: u32 = 1;
-        if !timed_out && !cancelled {
-            unsafe {
-                GetExitCodeProcess(pi.hProcess, &mut exit_code_u32);
-            }
+        if !timed_out
+            && !cancelled
+            && wait_error.is_none()
+            && unsafe { GetExitCodeProcess(pi.hProcess, &mut exit_code_u32) } == 0
+        {
+            wait_error = Some(io::Error::last_os_error());
         }
-        if timed_out || cancelled {
+        // A failed wait is not evidence of a normal process exit. Do not
+        // preserve descendants on this path.
+        if timed_out || cancelled || wait_error.is_some() {
             if let Err(job_err) = job.terminate() {
                 log_note(
                     &format!("capture failed to terminate process tree: {job_err}"),
@@ -714,8 +732,20 @@ mod windows_impl {
         }
         let _ = t_out.join();
         let _ = t_err.join();
+        unsafe {
+            CloseHandle(out_r);
+            CloseHandle(err_r);
+        }
         let stdout = rx_out.recv().unwrap_or_default();
         let stderr = rx_err.recv().unwrap_or_default();
+        if let Some(err) = wait_error {
+            log_failure(
+                &command,
+                &format!("capture process wait failed: {err}"),
+                logs_base_dir,
+            );
+            return Err(err.into());
+        }
         let exit_code = if timed_out {
             128 + 64
         } else {
@@ -777,6 +807,9 @@ mod windows_impl {
 
     #[cfg(test)]
     mod tests {
+        use super::WaitOutcome;
+        use super::WindowsSandboxCancellationToken;
+        use super::wait_for_process;
         use crate::resolved_permissions::ResolvedWindowsSandboxPermissions;
         use codex_protocol::models::PermissionProfile;
         use codex_protocol::permissions::NetworkSandboxPolicy;
@@ -799,6 +832,34 @@ mod windows_impl {
             )
             .expect("managed permissions")
             .should_apply_network_block()
+        }
+
+        #[test]
+        fn capture_wait_rejects_invalid_handle_with_and_without_cancellation() {
+            let cancellation = WindowsSandboxCancellationToken::new(|| false);
+            for token in [None, Some(&cancellation)] {
+                let error = wait_for_process(0, None, token)
+                    .err()
+                    .expect("invalid handle must not be classified as exit");
+                assert_eq!(
+                    error.raw_os_error(),
+                    Some(windows_sys::Win32::Foundation::ERROR_INVALID_HANDLE as i32)
+                );
+            }
+        }
+
+        #[test]
+        fn capture_wait_preserves_timeout_and_pre_cancelled_outcomes() {
+            let process = unsafe { windows_sys::Win32::System::Threading::GetCurrentProcess() };
+            assert!(matches!(
+                wait_for_process(process, Some(0), None),
+                Ok(WaitOutcome::TimedOut)
+            ));
+            let cancellation = WindowsSandboxCancellationToken::new(|| true);
+            assert!(matches!(
+                wait_for_process(process, Some(0), Some(&cancellation)),
+                Ok(WaitOutcome::Cancelled)
+            ));
         }
 
         #[test]

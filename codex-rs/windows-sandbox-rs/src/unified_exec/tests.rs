@@ -862,7 +862,16 @@ fn legacy_capture_cancellation_terminates_descendants_without_timeout() {
         .lock()
         .expect("descendant process lock poisoned")
         .take()
-        .expect("cancellation did not capture descendant process");
+        .unwrap_or_else(|| {
+            panic!(
+                "cancellation did not capture descendant process: exit_code={}, timed_out={}, stdout={:?}, stderr={:?}\n{}",
+                result.exit_code,
+                result.timed_out,
+                String::from_utf8_lossy(&result.stdout),
+                String::from_utf8_lossy(&result.stderr),
+                sandbox_log(codex_home.path())
+            )
+        });
     wait_for_process_exit(&descendant_process, Duration::from_secs(10))
         .expect("sandbox descendant did not exit after cancellation");
     assert!(
