@@ -2,8 +2,8 @@
   "schema": "hepta-original-scalenet-feature-cache-v1",
   "status": "DRAFT_NO_ORIGINAL_CHECKPOINT_EXECUTION",
   "source_files": {
-    "feature_cache.py": "754a35f7efcb3b8d602ba45b319b8c9b8baca1aa256ea35f97c0f3ce020332c7",
-    "test_feature_cache.py": "f1f59d7b8710ac3d3f9aa54ea51c760e403dade47057b02e0456920c8606f279"
+    "feature_cache.py": "aa9194f4cba10489882cc42021edac4a60fd2302a41f9e1523eba4bbe20a6b9d",
+    "test_feature_cache.py": "1a5aede36c4fff0074e6231cf61ff1c2aebafd2873ecab05758a6dac4e428203"
   },
   "original_model_source_loader": {
     "commit": "021160188619a37c7dc1122b1e59bcb76655462c",
@@ -17,12 +17,13 @@
     "bytes": 5293,
     "sha256": "ea507144a8a10db71fe2692d9845c966a297f8ff6cff0801dc450a226f0faec6"
   },
-  "collect_API": "Original @torch.no_grad collect(net,sets,use_head), three index tensors, chunks32, list of three concatenated tensors. The manufactured control callback has this supplied API; actual full original source binding remains outer authority.",
+  "collect_API": "Original @torch.no_grad collect(net,sets,use_head), three original index tensors, allowing distinct held view lengths, chunks32, list of three concatenated tensors. The manufactured control callback has this supplied API; actual full original source binding remains outer authority.",
   "shape": {
     "views": 3,
     "feature_width": 64,
     "output_width": 16,
-    "chunk_rows": 32
+    "chunk_rows": 32,
+    "view_rows": "Each original view independently1..65536; TRAIN/DEV may be paired, held need not have equal lengths"
   },
   "environment": "Caller-authenticated original eval/no-grad and backend/profile. The cache does not change training/gradient/autocast modes.",
   "work": "One actual encoder pass and one stock head pass, then one additional readout-only replay through original forward. Every attempted/completed call/row, cache byte copy, sink prefix and observed body cost is retained.",
@@ -31,9 +32,15 @@
   "original_data_bindings": null,
   "actual_numeric_profile": null,
   "actual_owned_runtime": null,
-  "manufactured_controls": 5,
+  "manufactured_controls": 6,
   "actual_original_checkpoint_calls": 0,
   "actual_optimizer_updates": 0,
   "quality_improvement_proven": false,
-  "production_adoptions": 0
+  "production_adoptions": 0,
+  "pre_execution_amendment": {
+    "old_source": "bc80bd25760a0bd585649797279f1c1aa60d4459",
+    "old_control_run": 46382510458,
+    "actual_original_checkpoint_calls_before_amendment": 0,
+    "change": "Replace universal equal-length assumption by each original view length. Never repeat image rows to match caption counts. Add35/175/175 held-view control; no numerical expression, model parameter or original data change."
+  }
 }

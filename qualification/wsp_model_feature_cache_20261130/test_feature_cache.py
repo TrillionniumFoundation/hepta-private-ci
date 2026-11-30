@@ -78,6 +78,19 @@ class CacheControls(unittest.TestCase):
         self.assertTrue(self.work["complete"])
         self.assertFalse(result["source_and_checkpoint_authenticated_here"])
 
+    def test_unequal_held_views_use_their_original_lengths_without_replication(self):
+        m,_=self.model(175)
+        sets=[torch.arange(n) for n in (35,175,175)]
+        result=self.run_cache(m,sets)
+        self.assertEqual(result["view_rows"],[35,175,175])
+        self.assertEqual([len(x) for x in result["features"]],[35,175,175])
+        self.assertEqual([len(x) for x in result["embeddings"]],[35,175,175])
+        self.assertEqual(m.feature_invocations,14)
+        self.assertEqual((self.work["feature_rows_completed"],self.work["stock_head_rows_completed"],
+                          self.work["replay_head_rows_completed"]),(385,385,385))
+        for j,indices in enumerate(sets):
+            self.assertEqual(result["features"][j].tobytes(),m.features[j][indices].numpy().tobytes())
+
     def test_third_view_head_failure_retains_two_embeddings_and_third_feature(self):
         m,sets=self.model(32)
         def fail(_x):raise RuntimeError("manufactured third-view head failure")

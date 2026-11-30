@@ -50,9 +50,9 @@ def cache_and_replay(model, sets, collect, *, work, prefix, emit, budget):
     if len(sets) != 3 or any(not isinstance(x, torch.Tensor) or x.dtype != torch.int64
                             or x.ndim != 1 for x in sets):
         raise ValueError("three original one-dimensional int64 index tensors")
-    n = len(sets[0])
-    if not 1 <= n <= 65536 or any(len(x) != n for x in sets):
-        raise ValueError("three bounded paired index sets")
+    lengths = [len(x) for x in sets]
+    if any(not 1 <= n <= 65536 for n in lengths):
+        raise ValueError("three independently bounded original view index sets")
     if (tuple(model.center.shape) != (3, 64) or model.center.dtype != torch.float32 or len(model.head) != 3
             or any(tuple(h.weight.shape) != (16, 64) or h.weight.dtype != torch.float32 for h in model.head)):
         raise ValueError("original three-view 64-to-16 model")
@@ -134,7 +134,7 @@ def cache_and_replay(model, sets, collect, *, work, prefix, emit, budget):
             if not isinstance(idx, torch.Tensor) or idx.dtype != torch.int64 or idx.ndim != 1:
                 raise ValueError("original index chunk type")
             offset = offsets[j]
-            count = min(32, n-offset)
+            count = min(32, lengths[j]-offset)
             got = idx.detach().cpu().contiguous().numpy()
             if count <= 0 or len(idx) != count or got.tobytes() != expected[j][offset:offset+count].tobytes():
                 raise ValueError("original ordered32 chunk differs")
@@ -169,12 +169,12 @@ def cache_and_replay(model, sets, collect, *, work, prefix, emit, budget):
             charge(work, "original_collect_calls_attempted")
             output = collect(OriginalCalls(), sets, True)
             charge(work, "original_collect_calls_completed")
-            if offsets != [n, n, n] or not isinstance(output, (list, tuple)) or len(output) != 3:
+            if offsets != lengths or not isinstance(output, (list, tuple)) or len(output) != 3:
                 raise ValueError("complete original collect result")
             for j, result in enumerate(output):
                 array = words(result, torch, work)
                 expected_words = np.concatenate(embedded[j], axis=0)
-                if array.shape != (n, 16) or array.tobytes() != expected_words.tobytes():
+                if array.shape != (lengths[j], 16) or array.tobytes() != expected_words.tobytes():
                     raise ValueError("original collect concatenation changed words")
             budget()
         for x, old in zip(sets, index_pins):
@@ -207,7 +207,7 @@ def cache_and_replay(model, sets, collect, *, work, prefix, emit, budget):
         raise ValueError("original feat attribute restoration")
     budget()
     work["complete"] = True
-    return dict(features=features, embeddings=embeddings, indices=index_pins,
+    return dict(features=features, embeddings=embeddings, indices=index_pins, view_rows=lengths,
                 features_pins=features_pins, embeddings_pins=embeddings_pins,
                 same_chunk32_original_head_bit_parity=True,
                 source_and_checkpoint_authenticated_here=False,

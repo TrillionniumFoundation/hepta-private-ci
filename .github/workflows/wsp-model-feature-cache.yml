@@ -51,7 +51,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/feature-cache-env"
           "$RUNNER_TEMP/feature-cache-env/bin/python" -m pip install --disable-pip-version-check numpy==2.3.5
           "$RUNNER_TEMP/feature-cache-env/bin/python" -m pip install --disable-pip-version-check --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
-      - name: Execute five manufactured tensor controls with no original checkpoint
+      - name: Execute six manufactured tensor controls with no original checkpoint
         run: |
           set -euo pipefail
           "$RUNNER_TEMP/feature-cache-env/bin/python" -B -m unittest -v test_feature_cache.py 2>&1 | tee CONTROL.log
