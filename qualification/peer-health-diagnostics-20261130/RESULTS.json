@@ -1,0 +1,275 @@
+{
+  "executions": {
+    "build-cli-v1": {
+      "argv": [
+        "/usr/bin/systemd-run",
+        "--user",
+        "--scope",
+        "--quiet",
+        "--property=MemoryMax=16G",
+        "--property=CPUQuota=200%",
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "cargo",
+        "build",
+        "-p",
+        "codex-cli",
+        "--bin",
+        "codex",
+        "-p",
+        "codex-hepta-agentd",
+        "--bin",
+        "codex-hepta-agentd",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/home/qian-qi/work/peer-health-diagnostics-3346/repo/codex-rs",
+      "ended_unix": 1796012325.9001424,
+      "exit_code": 0,
+      "source": [
+        {
+          "bytes": 26661,
+          "git_blob": "84303f55a7b144115e5e247ab8cccb9b8380de4c",
+          "path": "codex-rs/hepta-agentd/tests/supervisord_product_e2e.rs",
+          "sha256": "886c439da9745dc3bc5dab1eb6907f47c4eaf12321829b523018160105c1e36f"
+        },
+        {
+          "bytes": 2395,
+          "git_blob": "55ffa8bde8e8bddca5fa7947b03262fb40049125",
+          "path": "codex-rs/hepta-agentd/tests/support/supervisord_health_diagnostics.rs",
+          "sha256": "b5942b91f70aae56efa69603a55347a3115918cbb8376c176c225a22a9e0af29"
+        }
+      ],
+      "source_unchanged": true,
+      "started_unix": 1796011829.1841629,
+      "stderr": {
+        "bytes": 92603,
+        "path": "build-cli-v1.stderr",
+        "sha256": "d92897659957cd647252ec354af56b239ef4abd85166e913db7334c1ed9d119d"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "build-cli-v1.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tail": [
+        "32 |     pub(crate) async fn submit_parameter(",
+        "   |                         ^^^^^^^^^^^^^^^^",
+        "...",
+        "40 |     pub(crate) async fn submit_topology(",
+        "   |                         ^^^^^^^^^^^^^^^",
+        "",
+        "warning: methods `submit_parameter_plasticity_v1` and `submit_topology_plasticity_v1` are never used",
+        "   --> hepta-agentd/src/state.rs:193:25",
+        "    |",
+        " 77 | impl AgentdState {",
+        "    | ---------------- methods in this implementation",
+        "...",
+        "193 |     pub(crate) async fn submit_parameter_plasticity_v1(",
+        "    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "...",
+        "210 |     pub(crate) async fn submit_topology_plasticity_v1(",
+        "    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "",
+        "warning: `codex-hepta-agentd` (lib) generated 5 warnings",
+        "    Finished `dev` profile [unoptimized] target(s) in 8m 16s"
+      ],
+      "timed_out": false,
+      "timeout_seconds": 2400
+    },
+    "fix-peer-v1": {
+      "argv": [
+        "/usr/bin/systemd-run",
+        "--user",
+        "--scope",
+        "--quiet",
+        "--property=MemoryMax=16G",
+        "--property=CPUQuota=200%",
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "supervisord_product_e2e",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/home/qian-qi/work/peer-health-diagnostics-3346/repo/codex-rs",
+      "ended_unix": 1796014005.5780754,
+      "exit_code": 0,
+      "git_status_after": " M codex-rs/hepta-agentd/src/cell_split_owner_tests.rs\n M codex-rs/hepta-agentd/src/cognitive_context.rs\n M codex-rs/hepta-agentd/tests/supervisord_product_e2e.rs\n",
+      "git_status_before": " M codex-rs/hepta-agentd/tests/supervisord_product_e2e.rs\n",
+      "source_after": {
+        "codex-rs/hepta-agentd/tests/supervisord_product_e2e.rs": "886c439da9745dc3bc5dab1eb6907f47c4eaf12321829b523018160105c1e36f",
+        "codex-rs/hepta-agentd/tests/support/supervisord_health_diagnostics.rs": "b5942b91f70aae56efa69603a55347a3115918cbb8376c176c225a22a9e0af29"
+      },
+      "source_before": {
+        "codex-rs/hepta-agentd/tests/supervisord_product_e2e.rs": "886c439da9745dc3bc5dab1eb6907f47c4eaf12321829b523018160105c1e36f",
+        "codex-rs/hepta-agentd/tests/support/supervisord_health_diagnostics.rs": "b5942b91f70aae56efa69603a55347a3115918cbb8376c176c225a22a9e0af29"
+      },
+      "stage": "fix-peer-v1",
+      "started_unix": 1796013783.878691,
+      "stderr": {
+        "bytes": 98855,
+        "path": "fix-peer-v1.stderr",
+        "sha256": "d4202ce7a93903b4e5264397dba3a0bb096039838a63304814dfc0b899209e8e"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "fix-peer-v1.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tail": [
+        "317 +                 let loaded=persist_reload(&fixture.root,&mut registry,&trained,None);",
+        "318 +                 assert!(loaded.predict(&id(\"single-approved-state\"),&id(\"read\")).is_ok());",
+        "319 +                 let fit_and_reload_us=t.elapsed().as_micros();",
+        "320 +                 let cut=writer.witness_frontier().unwrap();drop(writer);",
+        "321 +                 let bytes=std::fs::metadata(fixture.root.join(\"ledger\")).unwrap().len();",
+        "322 +                 let t=Instant::now();let recovered=fixture.recover_writer(4096,cut);let recovery_us=t.elapsed().as_micros();",
+        "323 +                 assert_eq!(recovered.witness_frontier().unwrap().anchor.sequence, (pairs*2) as u64);",
+        "324 +                 let t=Instant::now();assert_eq!(recovered.read_dataset_records(&data,50).unwrap().len(),pairs*2);let page_us=t.elapsed().as_micros();",
+        "325 +                 append_latencies.sort_unstable();",
+        "326 +                 format!(\"OWNER_HISTORY_PROFILE agents={agents} agent={agent} records={} ledger_bytes={bytes} decision_outcome_p50_us={} p95_us={} p99_us={} fit_registry_reload_us={fit_and_reload_us} full_recovery_us={recovery_us} indexed_dataset_read_us={page_us} recovery_profile=complete_authenticated_history not_cold_compaction=true\",pairs*2,append_latencies[pairs/2],append_latencies[(pairs*95/100).min(pairs-1)],append_latencies[(pairs*99/100).min(pairs-1)])",
+        "327 +             }))",
+        "    |",
+        "",
+        "warning: `codex-hepta-agentd` (test \"terminal_cell_owner\") generated 1 warning",
+        "    Finished `dev` profile [unoptimized] target(s) in 3m 41s"
+      ],
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    "fmt-peer-v1": {
+      "argv": [
+        "/usr/bin/systemd-run",
+        "--user",
+        "--scope",
+        "--quiet",
+        "--property=MemoryMax=16G",
+        "--property=CPUQuota=200%",
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/work/peer-health-diagnostics-3346/repo/codex-rs",
+      "ended_unix": 1796014005.7546813,
+      "exit_code": 0,
+      "git_status_after": " M codex-rs/hepta-agentd/src/cell_split_owner_tests.rs\n M codex-rs/hepta-agentd/src/cognitive_context.rs\n M codex-rs/hepta-agentd/tests/supervisord_product_e2e.rs\n",
+      "git_status_before": " M codex-rs/hepta-agentd/src/cell_split_owner_tests.rs\n M codex-rs/hepta-agentd/src/cognitive_context.rs\n M codex-rs/hepta-agentd/tests/supervisord_product_e2e.rs\n",
+      "source_after": {
+        "codex-rs/hepta-agentd/tests/supervisord_product_e2e.rs": "886c439da9745dc3bc5dab1eb6907f47c4eaf12321829b523018160105c1e36f",
+        "codex-rs/hepta-agentd/tests/support/supervisord_health_diagnostics.rs": "b5942b91f70aae56efa69603a55347a3115918cbb8376c176c225a22a9e0af29"
+      },
+      "source_before": {
+        "codex-rs/hepta-agentd/tests/supervisord_product_e2e.rs": "886c439da9745dc3bc5dab1eb6907f47c4eaf12321829b523018160105c1e36f",
+        "codex-rs/hepta-agentd/tests/support/supervisord_health_diagnostics.rs": "b5942b91f70aae56efa69603a55347a3115918cbb8376c176c225a22a9e0af29"
+      },
+      "stage": "fmt-peer-v1",
+      "started_unix": 1796014005.5852196,
+      "stderr": {
+        "bytes": 0,
+        "path": "fmt-peer-v1.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "fmt-peer-v1.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tail": [],
+      "timed_out": false,
+      "timeout_seconds": 1800
+    },
+    "test-peer-v1": {
+      "argv": [
+        "/usr/bin/systemd-run",
+        "--user",
+        "--scope",
+        "--quiet",
+        "--property=MemoryMax=16G",
+        "--property=CPUQuota=200%",
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "supervisord_product_e2e",
+        "--locked",
+        "--offline"
+      ],
+      "cwd": "/home/qian-qi/work/peer-health-diagnostics-3346/repo/codex-rs",
+      "ended_unix": 1796012646.177243,
+      "exit_code": 0,
+      "source": [
+        {
+          "bytes": 26661,
+          "git_blob": "84303f55a7b144115e5e247ab8cccb9b8380de4c",
+          "path": "codex-rs/hepta-agentd/tests/supervisord_product_e2e.rs",
+          "sha256": "886c439da9745dc3bc5dab1eb6907f47c4eaf12321829b523018160105c1e36f"
+        },
+        {
+          "bytes": 2395,
+          "git_blob": "55ffa8bde8e8bddca5fa7947b03262fb40049125",
+          "path": "codex-rs/hepta-agentd/tests/support/supervisord_health_diagnostics.rs",
+          "sha256": "b5942b91f70aae56efa69603a55347a3115918cbb8376c176c225a22a9e0af29"
+        }
+      ],
+      "source_unchanged": true,
+      "started_unix": 1796012325.9015572,
+      "stderr": {
+        "bytes": 78942,
+        "path": "test-peer-v1.stderr",
+        "sha256": "337e8cba2abc5b0396abfbca1d34db34a6f96960330dd38f1cc238e663682cda"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "test-peer-v1.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tail": [
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#getrandom@0.4.3` which wasn't produced by cargo metadata",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#rustix@1.1.6` which wasn't produced by cargo metadata",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#object@0.37.3` which wasn't produced by cargo metadata",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#nix@0.31.3` which wasn't produced by cargo metadata",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#findshlibs@0.10.2` which wasn't produced by cargo metadata",
+        "warning: warning: saw package ID `path+file:///home/qian-qi/work/peer-health-diagnostics-3346/repo/codex-rs/third_party/rmcp-3.9.0-time#rmcp@3.9.0` which wasn't produced by cargo metadata",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#sentry-contexts@0.46.1` which wasn't produced by cargo metadata",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#assert_cmd@2.1.2` which wasn't produced by cargo metadata",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#bzip2-sys@0.1.13+1.0.8` which wasn't produced by cargo metadata",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#constant_time_eq@0.6.1` which wasn't produced by cargo metadata",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#pulldown-cmark@0.10.3` which wasn't produced by cargo metadata",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#stop-words@0.9.0` which wasn't produced by cargo metadata",
+        "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#owo-colors@4.3.0` which wasn't produced by cargo metadata",
+        "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        " Nextest run ID 35dcf95e-a359-483e-bd72-61be3de7e438 with nextest profile: local",
+        "    Starting 2 tests across 1 binary",
+        "        PASS [   0.003s] codex-hepta-agentd::supervisord_product_e2e supervisord_child_entry",
+        "        PASS [  12.583s] codex-hepta-agentd::supervisord_product_e2e five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_changes",
+        "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "     Summary [  12.584s] 2 tests run: 2 passed, 0 skipped"
+      ],
+      "timed_out": false,
+      "timeout_seconds": 2400
+    }
+  },
+  "launch_provenance": {
+    "exact_fix_fmt_script_sha256": "17cb02c40fc50d842c35f1749323100ca10a0878d6898d6d74e888f25cb5778e",
+    "fix_fmt_idempotency_key": "root-peer-health-diagnostics-fix-fmt-3346-v1",
+    "fix_fmt_original_start_ack": "unknown at caller due transport interruption; exact original request reconciled later",
+    "fix_fmt_reconciliation": "reused=true; exited=0; output_complete=true",
+    "fix_fmt_session": "dpty-16b0716935f185c6a1d99b6cfdd97b66c0e8bfc97fb52d3350365e4bea20a482",
+    "native_session": "dpty-27a6fb170c2891f2570e097e64511c38107f131c0e51841d974623b9172039fc",
+    "tests_after_fix_fmt": false
+  },
+  "schema": "hepta-peer-health-diagnostics-native-v1",
+  "tests_after_fix_fmt": false
+}
