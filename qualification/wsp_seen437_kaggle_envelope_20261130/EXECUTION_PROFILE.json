@@ -1,6 +1,6 @@
 {
   "schema": "hepta-seen437-kaggle-execution-profile-v1",
-  "status": "DRAFT",
+  "status": "FROZEN_FOR_ONE_SEEN437_KAGGLE_PREFLIGHT",
   "execution_scope": "One fixed old fit11 GEN0/world62, independent CPython3.13/NumPy2.1.3 diagnostic; no new seed or graph",
   "source_files": {
     "bootstrap.py": {
@@ -227,9 +227,23 @@
     "new_tests": 3,
     "manufactured_only": true,
     "real_original_group_and_real_new_numeric_compile": true,
-    "whole_fixture_private_source_bytes_actual": null,
+    "whole_fixture_private_source_bytes_actual": [
+      1199976,
+      1200029
+    ],
     "old_group_and_bootstrap_seven_controls_not_repeated": true,
-    "actual_results": null,
+    "actual_results": {
+      "source_commit": "be790887aa8bf3cb0e9d22640bfd974c62a50028",
+      "workflow_run": 46476306679,
+      "job_id": 142051293711,
+      "tests": 3,
+      "seconds": 0.849,
+      "conclusion": "success",
+      "whole_log": {
+        "bytes": 20217,
+        "sha256": "4dcb1a88a3c2c2ff2e91391035a4451e68bbf629c9bd453a2c7fed17ab4e28ff"
+      }
+    },
     "original_models": 0,
     "original_worlds": 0,
     "provider_calls": 0,
@@ -237,5 +251,31 @@
   },
   "actual_private_code_pin": null,
   "actual_provider_identity": null,
-  "peer_review": null
+  "peer_review": {
+    "runtime": {
+      "reviewed_source": "be790887aa8bf3cb0e9d22640bfd974c62a50028",
+      "whole_review": {
+        "bytes": 3848,
+        "sha256": "1895aa5a387bdc52c48b3fd83f8804ea834871a757ac5c37f68252d33a28a280"
+      },
+      "blocking_findings": 0
+    },
+    "neuron": {
+      "reviewed_source": "be790887aa8bf3cb0e9d22640bfd974c62a50028",
+      "scientific_ref": "93059ce04db12bb01d577390318f7fd7f1ffe13b",
+      "scope": "Exact real four-argument API, sixteen source entries, complete two archives, new numerical admission and final recheck, completion versus old word parity.",
+      "blocking_findings": 0,
+      "new_tests": 0,
+      "original_model_calls": 0
+    }
+  },
+  "freeze": {
+    "metadata_only": true,
+    "scientific_source_unchanged": true,
+    "envelope_source_unchanged": true,
+    "original_private_input_assembly_still_required": true,
+    "actual_provider_submission_still_required": true,
+    "parent_authorized_after_profile_and_actual_code_size_readback": true,
+    "old_request_not_replayed": true
+  }
 }
