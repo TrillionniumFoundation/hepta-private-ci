@@ -10,6 +10,7 @@ import json
 import math
 import struct
 import numpy as np
+from paired_retention import Prefix
 
 ARMS = ("KEEP", "SEALED_DIRECT", "SEALED_BP_RAW_DESCRIPTIVE")
 DOMAINS = {
@@ -107,7 +108,22 @@ def pair_fraction(value):
     return Fraction(int(value["numerator"]),int(value["denominator"]))
 
 
-def evaluate_world(graph,H,heads,head_pins,domain,vg,exact,work,budget=lambda:None):
+def evaluate_world(graph,H,heads,head_pins,domain,vg,exact,work,budget=lambda:None,
+                   *,prefix=None,sink=None):
+    """Optionally checkpoint to a synchronous sink; no implicit retry or file I/O."""
+    retained=Prefix(prefix,sink,graph,H,head_pins,work,vg)
+    try:
+        retained.emit("WORLD_STARTED")
+        result,raw=_evaluate_world(graph,H,heads,head_pins,domain,vg,exact,work,budget,retained)
+        retained.data["result"]=result
+        retained.emit("WORLD_COMPLETED")
+        return result,raw
+    except BaseException as error:
+        retained.failed(error)
+        raise
+
+
+def _evaluate_world(graph,H,heads,head_pins,domain,vg,exact,work,budget,retained):
     """Original F64 decisions plus independent exact PDI, without authority flags."""
     charge(work,budget,"paired_worlds_attempted")
     if (type(heads) is not dict or type(head_pins) is not dict
@@ -130,38 +146,47 @@ def evaluate_world(graph,H,heads,head_pins,domain,vg,exact,work,budget=lambda:No
             raise ValueError("fixed represented head bytes changed: "+name)
         if rows[3].tobytes()!=original[3].tobytes():
             raise ValueError("all arms must preserve the original Belief49 bytes")
-    reports,raw,certificates,differences={},{},{},{}
+    reports,raw=retained.data["reports"],retained.data["raw"]
+    certificates,differences=retained.data["exact_certificates"],retained.data["differences"]
     for name in ARMS:
         charge(work,budget,"head_calls_attempted")
         work["head_rows_attempted"]=work.get("head_rows_attempted",0)+len(H)
+        retained.emit("HEAD_STARTED",name)
         scores,_,_=vg.strict_scores(heads[name],H)
         work["head_calls_completed"]=work.get("head_calls_completed",0)+1
         work["head_rows_completed"]=work.get("head_rows_completed",0)+len(H)
+        raw[name]=dict(scores=scores)
+        retained.emit("HEAD_COMPLETED",name)
         charge(work,budget,"hard_policy_DPs_attempted")
         occupancy=None if name=="KEEP" else raw["KEEP"]["occupancy"]
+        retained.emit("POLICY_STARTED",name)
         report,arrays=vg.evaluate(graph,scores,occupancy)
         work["hard_policy_DPs_completed"]=work.get("hard_policy_DPs_completed",0)+1
+        reports[name],raw[name]=report,arrays
+        retained.emit("POLICY_COMPLETED",name)
         utility=report["utility"]
         if type(utility) is not float or not math.isfinite(utility) or not -3<=utility<=2:
             raise ArithmeticError("uniform F64 utility bound failed; no clipping")
-        reports[name],raw[name]=report,arrays
         if name!="KEEP":
             charge(work,budget,"exact_certificates_attempted")
             work["exact_policy_DP_started_upper"]=work.get("exact_policy_DP_started_upper",0)+2
             work["exact_occupancy_started_upper"]=work.get("exact_occupancy_started_upper",0)+1
+            retained.emit("CERTIFICATE_STARTED",name)
             certificate=exact.certify(graph,raw["KEEP"]["actions"].tolist(),arrays["actions"].tolist())
             work["exact_certificates_completed"]=work.get("exact_certificates_completed",0)+1
             work["exact_policy_DPs_completed"]=work.get("exact_policy_DPs_completed",0)+2
             work["exact_occupancy_completed"]=work.get("exact_occupancy_completed",0)+1
+            certificates[name]=certificate
+            retained.emit("CERTIFICATE_COMPLETED",name)
             # This precise F64 subtraction, not the exact-DAG difference, is the test observation.
             delta=utility-reports["KEEP"]["utility"]
             if not math.isfinite(delta) or not -5<=delta<=5:
                 raise ArithmeticError("fixed paired bound failed")
-            certificates[name]=certificate
             differences[name]=dict(value=delta,f64_le_hex=struct.pack("<d",delta).hex(),
                 exact_initial_delta=certificate["initial_delta"],
                 f64_minus_exact_delta=exact.pair(Fraction.from_float(delta)-
                     pair_fraction(certificate["initial_delta"])))
+        retained.emit("ARM_COMPLETED",name)
     if array_hash(H)!=H_sha or any(array_hash(heads[a])!=head_pins[a] for a in ARMS):
         raise ArithmeticError("immutable input changed during evaluation")
     after=dict(vg.WORK)

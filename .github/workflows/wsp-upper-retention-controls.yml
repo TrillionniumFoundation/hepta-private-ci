@@ -1,0 +1,55 @@
+name: WSP paired completed-prefix retention controls
+on:
+  push:
+    branches: [research/wsp-renewal-upper-retention-controls-20261130]
+    paths:
+      - 'qualification/wsp_renewal_upper_paired_20261129/**'
+      - '.github/workflows/wsp-upper-retention-controls.yml'
+permissions:
+  contents: read
+jobs:
+  retention-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Verify sources and run only four new manufactured retention controls
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          python -B - <<'PY'
+          import ast,hashlib,json,os,pathlib,subprocess,sys,urllib.request
+          root=pathlib.Path("qualification/wsp_renewal_upper_paired_20261129")
+          p=json.loads((root/"RETENTION_PROTOCOL.json").read_text())
+          assert p["status"]=="PURE_CONTROLS_NO_FRESH_EXECUTION"
+          for name,expected in p["source_sha256"].items():
+              raw=(root/name).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==expected
+              ast.parse(raw,filename=name)
+          legacy=(root/"PROTOCOL.json").read_bytes()
+          assert hashlib.sha256(legacy).hexdigest()==p["legacy_protocol_sha256"]
+          old=json.loads(legacy)
+          vendor=pathlib.Path(os.environ["RUNNER_TEMP"])/"retention-original-source"
+          vendor.mkdir(exist_ok=False)
+          for row in old["original_sources"]:
+              url="https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/"+old["original_commit"]+"/"+row["path"]
+              with urllib.request.urlopen(url,timeout=30) as response:
+                  raw=response.read(65537)
+              assert len(raw)<=65536 and hashlib.sha256(raw).hexdigest()==row["sha256"]
+              (vendor/pathlib.Path(row["path"]).name).write_bytes(raw)
+          exact=old["exact_checker"]
+          assert hashlib.sha256(pathlib.Path(exact["path"]).read_bytes()).hexdigest()==exact["sha256"]
+          env=dict(os.environ,PYTHONPATH=os.pathsep.join((str(root),str(vendor),str(pathlib.Path(exact["path"]).parent))))
+          subprocess.run([sys.executable,"-B","-m","unittest","discover","-s",str(root),"-p","test_paired_retention.py","-v"],check=True,env=env)
+          print("four_new_manufactured_controls actual_checkpoints=0 entropy=0 fresh_worlds=0 old_six_tests_not_rerun=true")
+          PY
+          git diff --check
+          git diff --exit-code

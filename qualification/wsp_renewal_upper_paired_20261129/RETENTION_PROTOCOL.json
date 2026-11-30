@@ -1,0 +1,57 @@
+{
+  "schema": "hepta-paired-world-retention-contract-v1",
+  "status": "PURE_CONTROLS_NO_FRESH_EXECUTION",
+  "base_commit": "4c352f3300fb9eb144cf18491cab3add705999f7",
+  "source_sha256": {
+    "paired_world.py": "79e06d5f109364f81dbd0a1de4d574aadf14e3e71717616efbce248c02f8752e",
+    "paired_retention.py": "34ae5ce20b293615f4e4320e990a716018b2924aabae6d24546f3ac479383aa0",
+    "test_paired_retention.py": "0f108fe6f0b3fb72d064c574a439457b4fe49d7f800189d3c5ea499e8af03b6c",
+    "test_paired_world.py": "c059f3f05b1fb3a7fb0be626bdbeba6947ad08db4ebc632eac7b89fae904df31"
+  },
+  "legacy_protocol_sha256": "1436ce4e6986690d07a209df16a0d6c485ffec053c10e58d22d40eabbf7a83b5",
+  "legacy_evidence": {
+    "source_sha256": "2b574d071a901b8032dc97261784c8d0d4d4ff5890625d1ca626853407e8944e",
+    "run_id": 46316359541,
+    "job_id": 141514028901,
+    "tests": 6,
+    "conclusion": "success",
+    "log": {
+      "bytes": 18925,
+      "sha256": "72d9a993de45d8cd7bcbfc5ac085e6066afe6aac8ce3ae2f02d621e6d123e0da"
+    },
+    "scope": "Prior immutable source only; no old control rerun by this revision."
+  },
+  "api": "evaluate_world(...,budget,*,prefix={},sink=callback); optional legacy None/None remains conditional pure evaluation.",
+  "checkpoint_phases": [
+    "WORLD_STARTED",
+    "HEAD_STARTED",
+    "HEAD_COMPLETED",
+    "POLICY_STARTED",
+    "POLICY_COMPLETED",
+    "CERTIFICATE_STARTED",
+    "CERTIFICATE_COMPLETED",
+    "ARM_COMPLETED",
+    "WORLD_COMPLETED",
+    "WORLD_FAILED"
+  ],
+  "callback": "Synchronous trusted read-only callback. Qualified outer writes/fsyncs complete available prefix before return. Unknown acknowledgement is never retried here.",
+  "failure": "Completed earlier arms and returned current-phase output remain caller-owned. Hard exits leave durable prior checkpoint plus unresolved started work; no implicit retry or zero cost.",
+  "successful_scientific_calls": {
+    "cached_head_calls": 3,
+    "original_policy_DPs": 3,
+    "exact_certificates": 2,
+    "exact_policy_DPs": 4,
+    "exact_occupancies": 2
+  },
+  "additional_cost": "All checkpoint attempts, returns, failed writes, bytes, CPU and wall must be counted by the actual outer; snapshot counts exclude its own pending callback return.",
+  "new_controls": [
+    "third_policy_failure_retains_two_arms_and_third_scores",
+    "owned_hard_exit_without_python_return",
+    "committed_callback_lost_ack_no_retry",
+    "complete_arrays_and_unchanged_three_head_cost"
+  ],
+  "actual_checkpoints": 0,
+  "actual_fresh_entropy": 0,
+  "actual_fresh_worlds": 0,
+  "source_durability_and_adoption_authenticated": false
+}

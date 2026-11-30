@@ -1,0 +1,21 @@
+# Completed-prefix retention contract
+
+The original paired evaluator kept work counters after an exception, but its raw arrays, reports and certificates were local variables. A later arm failure could therefore lose earlier completed evidence. The optional `prefix={}`, `sink=callback` arguments now expose and checkpoint that evidence without adding an inference or policy evaluation.
+
+The caller owns an initially empty dictionary. The kernel fills it with the complete graph and H references, head identities, available raw arrays, reports, exact certificates, differences, work snapshots and current phase. The callback is synchronous and trusted to read without mutating these inputs. A qualified caller must persist each completed phase and its ledger, flush and fsync the files and containing directory before returning. The callback may append new phase records instead of rewriting every earlier array. This pure module does not authenticate callback durability or source authority.
+
+For each arm the order is HEAD_STARTED, HEAD_COMPLETED, POLICY_STARTED, POLICY_COMPLETED, optional CERTIFICATE_STARTED and CERTIFICATE_COMPLETED, then ARM_COMPLETED. Returned scores are exposed before policy evaluation. Returned policy arrays and reports are exposed before utility validation. Returned exact certificates are exposed before difference validation. The first two completed arms therefore remain available when the third operation fails. No hidden features, graphs, optimizer, sampler, new head or replacement world are constructed here.
+
+On a scientific exception, one WORLD_FAILED checkpoint records the current prefix. If that callback also fails, the original scientific exception remains primary and the live prefix records the secondary failure. If any callback itself raises, acknowledgement is unknown: the kernel does not retry it or overwrite its potentially committed record with another failure checkpoint. The outer owner must recover the actual files and retain both failures.
+
+A hard process exit does not run a Python exception handler. The last completed checkpoint and any in-flight artifact remain the evidence. STARTED is an attempted phase, not a claim that all its internal operations completed; exact-checker internals have only the existing conservative started bounds until the call returns. No unknown work is reported as zero or silently retried. The API cannot make a crash in the interval before a checkpoint atomic with the scientific operation.
+
+Each checkpoint records work immediately before invoking its sink, so its count of returned callbacks excludes that in-flight write. The caller-owned work and live prefix are updated after a normal return. WORLD_COMPLETED contains the completed mathematical result, but an outer successful process, complete costs, identities and artifacts are still required. `raw_arrays_durably_retained` and all other authority/adoption fields in the pure result remain false.
+
+The ordinary successful path still makes exactly three cached-head calls, three original F64 policy DPs and two exact certificates (four exact policy DPs and two exact occupancies). Callback attempts, returned callbacks, failures and their actual I/O time are additional accounted work. Whole-job cost starts before input construction and includes this retention; no claim of zero total inference or free checkpointing is made.
+
+## Manufactured verification and history
+
+The four new controls use the existing three-state public fixture and original pinned numerical functions. They cover third-arm policy failure, a real owned child hard exit, a committed sink write with lost acknowledgement, and successful byte-for-byte raw-array retention with unchanged inference counts. They do not open actual checkpoints, sample worlds or draw entropy.
+
+The earlier six controls remain evidence only for source `2b574d071a901b8032dc97261784c8d0d4d4ff5890625d1ca626853407e8944e` at the original PR7488 revision. Its `PROTOCOL.json` is preserved as a historical artifact. `RETENTION_PROTOCOL.json` binds this extension and its new control file; the new workflow runs only those four controls. The future scientific driver must require a qualified sink before any fresh evaluation. This extension alone does not authorize a fresh job.
