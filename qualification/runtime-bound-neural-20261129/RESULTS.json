@@ -1,0 +1,385 @@
+{
+  "actual_generation_calls": 12,
+  "actual_model_loads": 6,
+  "candidate_commit": "7c85a33292d97e74d63d0490f4a32bc4641e1263",
+  "children": {
+    "append-1": {
+      "body_cpu_seconds": 14.097911817,
+      "body_wall_seconds": 14.333076151997375,
+      "bundle_digest": "fd18edd70f64eb5fd6a04d9fc9d2c7614071b410224472846dd787b2d03a5c15",
+      "complete_body_cpu_seconds": 14.282376961,
+      "complete_body_wall_seconds": 14.516560819000006,
+      "cumulative_record_count": 1,
+      "executable": "/home/qian-qi/work/cell-router-481716a03823/env/bin/python",
+      "generation_calls": 4,
+      "model_loads": 2,
+      "models_verified_after": true,
+      "old_rows_regenerated": 0,
+      "pid": 2573252,
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "runtime_closure_complete": false,
+      "scientific_qualification": false,
+      "source_files_verified": 37,
+      "source_manifest_sha256": "fffaecb619f249af643b137619d45a583277e77968d4e5b6ad839a1fc1b8ee37",
+      "state_bytes": 3999562,
+      "state_digest": "c0db7ff7b0aa3cc98d4f2087c85fdb92ea739a24710f1d8dff9c56eff4c27e67"
+    },
+    "append-2": {
+      "body_cpu_seconds": 17.792960118,
+      "body_wall_seconds": 17.908012834006513,
+      "bundle_digest": "a37b9dafa7bd2a14a3d97da4481d41b8e2eae276740b83abe7b1ad13476cd392",
+      "complete_body_cpu_seconds": 18.030528948,
+      "complete_body_wall_seconds": 18.144627789995866,
+      "cumulative_record_count": 2,
+      "executable": "/home/qian-qi/work/cell-router-481716a03823/env/bin/python",
+      "generation_calls": 4,
+      "model_loads": 2,
+      "models_verified_after": true,
+      "old_rows_regenerated": 0,
+      "pid": 2574429,
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "runtime_closure_complete": false,
+      "scientific_qualification": false,
+      "source_files_verified": 37,
+      "source_manifest_sha256": "fffaecb619f249af643b137619d45a583277e77968d4e5b6ad839a1fc1b8ee37",
+      "state_bytes": 4000539,
+      "state_digest": "fac385ac2fb09c3263595689a6a1fe54d16734f191281ca4133cb868892ba21d"
+    },
+    "predict": {
+      "body_cpu_seconds": 11.283169166999999,
+      "body_wall_seconds": 11.477668391999032,
+      "bundle_digest": "a37b9dafa7bd2a14a3d97da4481d41b8e2eae276740b83abe7b1ad13476cd392",
+      "cold_load_wall_seconds": 10.834364688002097,
+      "complete_body_cpu_seconds": 11.495754173,
+      "complete_body_wall_seconds": 11.703068065995467,
+      "executable": "/home/qian-qi/work/cell-router-481716a03823/env/bin/python",
+      "generation_calls": 4,
+      "model_loads": 2,
+      "models_verified_after": true,
+      "pid": 2577197,
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "quality": [
+        {
+          "answer": "1",
+          "record_id": "test-1401",
+          "success": true
+        },
+        {
+          "answer": "0",
+          "record_id": "test-1402",
+          "success": false
+        }
+      ],
+      "runtime_closure_complete": false,
+      "scientific_qualification": false,
+      "source_files_verified": 37,
+      "source_manifest_sha256": "fffaecb619f249af643b137619d45a583277e77968d4e5b6ad839a1fc1b8ee37"
+    }
+  },
+  "closed_scope": "real six-distribution inventory and original-neural-load engineering qualification of the explicit append_runtime_bound profile",
+  "completed_utc": "2026-11-30T00:04:52.170015+00:00",
+  "execution": {
+    "children": [
+      {
+        "argv": [
+          "/home/qian-qi/work/cell-router-481716a03823/env/bin/python",
+          "-B",
+          "/dev/shm/hepta-runtime-bound-3346e6a80478/qualify_runtime.py",
+          "inventory"
+        ],
+        "child_cpu_seconds": 5.9089480000000005,
+        "mode": "inventory",
+        "outer_wall_seconds": 11.501519303994428,
+        "pid": 2572671,
+        "returncode": 0,
+        "started_ns": 1795997029589623862
+      },
+      {
+        "argv": [
+          "/home/qian-qi/work/cell-router-481716a03823/env/bin/python",
+          "-B",
+          "/dev/shm/hepta-runtime-bound-3346e6a80478/qualify_runtime.py",
+          "append-1",
+          "--manifest-sha",
+          "19fa03750e06afb4a42df9382b79c4909330ef278857a5a735b46bf356a79313",
+          "--inputs-sha",
+          "2d40c5ef27e13478d26babaef1a586e30df03923e6b790b6c65a79891c2ab000"
+        ],
+        "child_cpu_seconds": 16.316817,
+        "mode": "append-1",
+        "outer_wall_seconds": 16.583791899996868,
+        "pid": 2573252,
+        "returncode": 0,
+        "started_ns": 1795997041091583631
+      },
+      {
+        "argv": [
+          "/home/qian-qi/work/cell-router-481716a03823/env/bin/python",
+          "-B",
+          "/dev/shm/hepta-runtime-bound-3346e6a80478/qualify_runtime.py",
+          "append-2",
+          "--manifest-sha",
+          "19fa03750e06afb4a42df9382b79c4909330ef278857a5a735b46bf356a79313",
+          "--inputs-sha",
+          "2d40c5ef27e13478d26babaef1a586e30df03923e6b790b6c65a79891c2ab000",
+          "--state-sha",
+          "c0db7ff7b0aa3cc98d4f2087c85fdb92ea739a24710f1d8dff9c56eff4c27e67"
+        ],
+        "child_cpu_seconds": 20.327668,
+        "mode": "append-2",
+        "outer_wall_seconds": 20.454503199005558,
+        "pid": 2574429,
+        "returncode": 0,
+        "started_ns": 1795997057675692463
+      },
+      {
+        "argv": [
+          "/home/qian-qi/work/cell-router-481716a03823/env/bin/python",
+          "-B",
+          "/dev/shm/hepta-runtime-bound-3346e6a80478/qualify_runtime.py",
+          "predict",
+          "--manifest-sha",
+          "19fa03750e06afb4a42df9382b79c4909330ef278857a5a735b46bf356a79313",
+          "--inputs-sha",
+          "2d40c5ef27e13478d26babaef1a586e30df03923e6b790b6c65a79891c2ab000",
+          "--bundle-sha",
+          "a37b9dafa7bd2a14a3d97da4481d41b8e2eae276740b83abe7b1ad13476cd392"
+        ],
+        "child_cpu_seconds": 13.751291000000002,
+        "mode": "predict",
+        "outer_wall_seconds": 14.039116543004639,
+        "pid": 2577197,
+        "returncode": 0,
+        "started_ns": 1795997078130471699
+      }
+    ],
+    "completed_ns": 1795997092170014720,
+    "load_average": [
+      11.86328125,
+      12.525390625,
+      10.556640625
+    ],
+    "no_speedup_claim": true,
+    "outer_wall_seconds": 62.58091930599767,
+    "pins": {
+      "bundle": "a37b9dafa7bd2a14a3d97da4481d41b8e2eae276740b83abe7b1ad13476cd392",
+      "inputs": "2d40c5ef27e13478d26babaef1a586e30df03923e6b790b6c65a79891c2ab000",
+      "manifest": "19fa03750e06afb4a42df9382b79c4909330ef278857a5a735b46bf356a79313",
+      "state": "fac385ac2fb09c3263595689a6a1fe54d16734f191281ca4133cb868892ba21d"
+    },
+    "runtime_closure_complete": false,
+    "schema": "hepta.runtime-bound-engineering.v1",
+    "scientific_qualification": false,
+    "source_files_verified_after": 37,
+    "status": "ENGINEERING_RUNTIME_BOUND_PATH_VERIFIED"
+  },
+  "independent_audit": {
+    "actual_retained_neural_generation_calls": 12,
+    "all_loaded_models_cpu_with_1224_parameters": true,
+    "declared_runtime_bytes": 1342848370,
+    "execution_binding_reconstructed_from_source_and_runtime": true,
+    "implementation_imported": false,
+    "independent_holdout_rows": 0,
+    "indexed_original_evidence_files": 76,
+    "loaded_parameter_hashes_stable_across_three_processes": true,
+    "max_coefficient_difference_from_independent_augmented_lstsq": 2.220446049250313e-16,
+    "model_material_files_equal_original_archive": 14,
+    "new_neural_generations": 0,
+    "numpy_version": "2.3.5",
+    "old_training_rows_regenerated": 0,
+    "original_loader_calls": 6,
+    "outer_wall_seconds": 62.58091930599767,
+    "quality": [
+      {
+        "answer": "1",
+        "record_id": "test-1401",
+        "success": true
+      },
+      {
+        "answer": "0",
+        "record_id": "test-1402",
+        "success": false
+      }
+    ],
+    "reconstructed_graph_outcomes": [
+      {
+        "answer": "1",
+        "graph_id": "connected",
+        "record_id": "test-1401",
+        "success": true,
+        "utility": 0.625
+      },
+      {
+        "answer": "0",
+        "graph_id": "disconnected",
+        "record_id": "test-1401",
+        "success": false,
+        "utility": -0.375
+      },
+      {
+        "answer": "0",
+        "graph_id": "connected",
+        "record_id": "test-1402",
+        "success": false,
+        "utility": -0.375
+      },
+      {
+        "answer": "0",
+        "graph_id": "disconnected",
+        "record_id": "test-1402",
+        "success": false,
+        "utility": -0.375
+      }
+    ],
+    "runtime_closure_complete": false,
+    "runtime_inventory_files": 19962,
+    "runtime_manifest_bytes": 3990447,
+    "runtime_manifest_sha256": "19fa03750e06afb4a42df9382b79c4909330ef278857a5a735b46bf356a79313",
+    "schema": "hepta.runtime-bound-independent-evidence-audit.v1",
+    "scientific_qualification": false,
+    "source_files_matching_published_candidate": 37,
+    "speedup_claim": false,
+    "state_chain_and_independent_pins_valid": true,
+    "status": "PASS",
+    "sum_child_cpu_seconds": 56.304724
+  },
+  "independent_heldout_rows": 0,
+  "legacy_unbound_append_closed": false,
+  "model_parameters_per_cell": 1224,
+  "neural_weight_updates": 0,
+  "original_model_files_unchanged": 14,
+  "packaging": {
+    "archive_bytes": 891292,
+    "archive_sha256": "ef5ac75ca937c8a2f0d0af1f6f479122b70ed3de91c4ecfb642b1ad7d0685525",
+    "index_sha256": "b504320f5b6755127183f4fc90d7efc772f823505adf56377f5dea0fd662947d",
+    "indexed_bytes": 20113237,
+    "indexed_files": 76,
+    "pack_cpu_seconds": 4.913713228,
+    "pack_wall_seconds": 4.922291053997469,
+    "parts": [
+      {
+        "bytes": 400000,
+        "path": "raw-evidence.tar.xz.part00",
+        "sha256": "9fd0269d272db07eb6d409e4d79d7e7635b9862c59c3bc445bc438c47212115f"
+      },
+      {
+        "bytes": 400000,
+        "path": "raw-evidence.tar.xz.part01",
+        "sha256": "bde9a817a12be70d0e771f82e9bd10c2258f07c49f988412588e6757b942a6d1"
+      },
+      {
+        "bytes": 91292,
+        "path": "raw-evidence.tar.xz.part02",
+        "sha256": "2e41bcdba4a187cc484f1f243d352ddd50c7428fa9cac0873f8791d3ed2cee25"
+      }
+    ],
+    "post_run_check": {
+      "body_cpu_seconds": 2.9716873120000002,
+      "body_wall_seconds": 2.98422798399406,
+      "neural_generation_calls": 0,
+      "original_model_files_unchanged": 14,
+      "runtime_binding_digest": "22f4fc758e171725345702d31550d9e091364d901b642bf6594ef8db96d7fefb",
+      "runtime_checked_after_all_generation": true,
+      "runtime_closure_complete": false,
+      "runtime_manifest_sha256": "19fa03750e06afb4a42df9382b79c4909330ef278857a5a735b46bf356a79313",
+      "scientific_qualification": false,
+      "status": "POST_RUN_RUNTIME_AND_MODEL_BYTES_VERIFIED"
+    },
+    "status": "PACKAGED_ORIGINAL_BYTES"
+  },
+  "remaining_boundaries": [
+    "full transitive import/native-loader/driver closure",
+    "change-and-restore races and immutable storage",
+    "independent human trajectories and heldout scientific performance",
+    "Cell weight learning and equal-budget BP comparison",
+    "useful-work rewards and foundation model qualification"
+  ],
+  "router_coefficients": 18,
+  "runtime": {
+    "complete_body_cpu_seconds": 5.850368348,
+    "complete_body_wall_seconds": 11.439227596994897,
+    "declared_runtime_bytes": 1342848370,
+    "executable": "/home/qian-qi/work/cell-router-481716a03823/env/bin/python",
+    "generation_calls": 0,
+    "inputs_sha256": "2d40c5ef27e13478d26babaef1a586e30df03923e6b790b6c65a79891c2ab000",
+    "installed_coverage_cost": {
+      "cpu_seconds": 2.6837140470000005,
+      "wall_seconds": 2.743438708996109
+    },
+    "inventory_files": 19962,
+    "manifest_bytes": 3990447,
+    "manifest_sha256": "19fa03750e06afb4a42df9382b79c4909330ef278857a5a735b46bf356a79313",
+    "packages": {
+      "numpy": {
+        "metadata_path": "/home/qian-qi/.venvs/rocm10/lib/python3.14/site-packages/numpy-2.5.2.dist-info",
+        "recorded_files": 1062,
+        "version": "2.5.2"
+      },
+      "peft": {
+        "metadata_path": "/home/qian-qi/work/cell-router-481716a03823/env/lib/python3.14/site-packages/peft-0.18.0.dist-info",
+        "recorded_files": 374,
+        "version": "0.18.0"
+      },
+      "safetensors": {
+        "metadata_path": "/home/qian-qi/work/cell-router-481716a03823/env/lib/python3.14/site-packages/safetensors-0.8.0.dist-info",
+        "recorded_files": 24,
+        "version": "0.8.0"
+      },
+      "tokenizers": {
+        "metadata_path": "/home/qian-qi/work/cell-router-481716a03823/env/lib/python3.14/site-packages/tokenizers-0.22.2.dist-info",
+        "recorded_files": 47,
+        "version": "0.22.2"
+      },
+      "torch": {
+        "metadata_path": "/home/qian-qi/.venvs/rocm10/lib/python3.14/site-packages/torch-2.13.0+rocm10.0.0.dist-info",
+        "recorded_files": 13982,
+        "version": "2.13.0+rocm10.0.0"
+      },
+      "transformers": {
+        "metadata_path": "/home/qian-qi/work/cell-router-481716a03823/env/lib/python3.14/site-packages/transformers-4.57.3.dist-info",
+        "recorded_files": 4464,
+        "version": "4.57.3"
+      }
+    },
+    "pid": 2572671,
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "roots": [
+      ".venvs/rocm10/bin/f2py",
+      ".venvs/rocm10/bin/numpy-config",
+      ".venvs/rocm10/bin/torchfrtrace",
+      ".venvs/rocm10/bin/torchrun",
+      ".venvs/rocm10/lib/python3.14/site-packages/functorch",
+      ".venvs/rocm10/lib/python3.14/site-packages/numpy",
+      ".venvs/rocm10/lib/python3.14/site-packages/numpy-2.5.2.dist-info",
+      ".venvs/rocm10/lib/python3.14/site-packages/numpy.libs",
+      ".venvs/rocm10/lib/python3.14/site-packages/torch",
+      ".venvs/rocm10/lib/python3.14/site-packages/torch-2.13.0+rocm10.0.0.dist-info",
+      ".venvs/rocm10/lib/python3.14/site-packages/torchgen",
+      "work/cell-router-481716a03823/env/bin/transformers",
+      "work/cell-router-481716a03823/env/bin/transformers-cli",
+      "work/cell-router-481716a03823/env/lib/python3.14/site-packages/peft",
+      "work/cell-router-481716a03823/env/lib/python3.14/site-packages/peft-0.18.0.dist-info",
+      "work/cell-router-481716a03823/env/lib/python3.14/site-packages/safetensors",
+      "work/cell-router-481716a03823/env/lib/python3.14/site-packages/safetensors-0.8.0.dist-info",
+      "work/cell-router-481716a03823/env/lib/python3.14/site-packages/tokenizers",
+      "work/cell-router-481716a03823/env/lib/python3.14/site-packages/tokenizers-0.22.2.dist-info",
+      "work/cell-router-481716a03823/env/lib/python3.14/site-packages/transformers",
+      "work/cell-router-481716a03823/env/lib/python3.14/site-packages/transformers-4.57.3.dist-info"
+    ],
+    "runtime_closure_complete": false,
+    "scientific_qualification": false,
+    "snapshot_cost": {
+      "cpu_seconds": 1.7584364689999998,
+      "wall_seconds": 7.246802060995833
+    },
+    "source_files_verified": 37,
+    "source_manifest_sha256": "fffaecb619f249af643b137619d45a583277e77968d4e5b6ad839a1fc1b8ee37"
+  },
+  "runtime_closure_complete": false,
+  "schema": "hepta.runtime-bound-neural-qualification.v1",
+  "scientific_qualification": false,
+  "source_manifest_sha256": "fffaecb619f249af643b137619d45a583277e77968d4e5b6ad839a1fc1b8ee37",
+  "speedup_claim": false,
+  "started_utc": "2026-11-30T00:03:49.588952+00:00",
+  "status": "ACTUAL_SIX_PACKAGE_BOUND_APPEND_AND_COLD_PREDICTOR_VERIFIED"
+}
