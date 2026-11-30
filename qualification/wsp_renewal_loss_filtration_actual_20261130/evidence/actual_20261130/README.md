@@ -1,0 +1,9 @@
+# Fixed loss-cutoff family: original fit 53 result
+
+The one authorized original-data invocation completed with all source and prior-record bindings, full group cleanup, and the original 120 CPU-second / 150 wall-second qualification. All 32 distinct positive weighted-loss cutoffs were examined. Only the original smallest cutoff yields an exact original-ball exclusion. The 31 stricter cutoffs fail even at their analytic optimal nonnegative scale. The exact value gap remains 5764607523034235 / 166153499473114484112975882535043072; it was not improved.
+
+The first stricter cutoff reduces 45 retained decisions to 43 and loses the exclusion. All ray linear terms are positive, so the failed stronger bounds are not explained by a nonpositive optimal-scale numerator. This conclusion is limited to the frozen finite nested family, original radius and original outer enclosure. It proves neither feasibility of the remaining systems nor impossibility of a stronger certificate from a different direction. It is not an ordered-binary64 evaluation guarantee, attained optimum, fresh-world result or model-quality gain.
+
+The unchanged pure arithmetic objects deliberately retain their unauthenticated flags. Original-source authority is supplied by the owned wrapper's complete byte bindings and numerical capsule. The original five-member archive, all six exterior artifacts, and exact original receipt/ledger bytes were read back. Local closure used 0.004021666 CPU seconds / 0.004028671988635324 wall seconds and performed no new forward or DP. Scientific execution used 0.963705 CPU seconds / 1.6455236180045176 wall seconds; source delivery and outer process prefixes remain separately recorded. Unmeasured final wrapper overhead is not reported as zero.
+
+Public files contain only scalar results, exact rational certificates and byte commitments. Original model/hidden/constraint arrays and operational paths remain in the private original evidence.
