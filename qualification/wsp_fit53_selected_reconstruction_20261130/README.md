@@ -84,16 +84,18 @@ no original control is attributed to a different source revision.
 A second owned attempt authenticated both original inputs and all173 members,
 then stopped before scientific operations because zlib had no __file__.
 Its full FAILED record and input-authentication costs remain preserved.
-The current DRAFT extracts the complete actual runtime capsule into one shared
+The final runtime revision extracts the complete actual runtime capsule into one shared
 helper used by both the scientific entry and a read-only qualification script.
 The script calls the same authenticated imports and same complete capsule,
 not a fabricated module fixture. Built-in provenance must be observed and
 validated, not inferred solely from the missing attribute. No weight result
 has yet been obtained from either retained environment refusal.
 
-This revision is blocked on one actual current-ROG metadata qualification and
-independent source review. Only its complete normalized capsule byte commitment
-will be public; full runtime paths/configuration remain private. The current
-focused CI step only parses/compiles sources without executing them and is
-explicitly not this required actual runtime qualification. Original numerical
+The one actual current-ROG metadata qualification and independent source review
+have now passed at source db31965b. Original exit0, complete reap/ECHILD/cleanup,
+zero scientific calls and the full private capsule are retained in the separate
+runtime qualification evidence. Its canonical9612-byte SHAa9cc0267... is now
+frozen and must match both scientific before/after observations. Full runtime
+paths/configuration remain private. The source-preparation CI only parsed and
+compiled code; it is not used as a substitute for this actual qualification. Original numerical
 and compression controls remain attached to their exact older revisions.

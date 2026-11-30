@@ -38,3 +38,10 @@ sealed fresh cohort, recover missing full-GD bytes, or qualify a new provider.
 
 All input paths, request paths and raw numerical arrays remain private. Public
 evidence should contain only scalar counts, costs, safe errors and byte hashes.
+
+This revision additionally requires the full runtime capsule commitment
+9612B/a9cc026776c8583f3ec879b2251170213a9b663ee0f0fa0e27a69376e614fde0,
+observed by the original read-only ROG request at source db31965b. The same
+capture and canonicalization functions are used before and after science.
+Do not rerun qualify_capsule.py against this FROZEN protocol or replay either
+prior failed scientific request. This is one separately authorized new identity.

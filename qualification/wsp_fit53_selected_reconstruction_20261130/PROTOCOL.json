@@ -1,6 +1,6 @@
 {
   "schema": "hepta-fit53-selected-reconstruction-study-v1",
-  "status": "DRAFT",
+  "status": "FROZEN_FOR_ONE_LOCAL_STUDY",
   "maximum_scientific_attempts": 1,
   "fit": 53,
   "worlds": 32,
@@ -283,7 +283,8 @@
     "original_qualified_controls": 7,
     "controls_repeated_here": false,
     "original_v1_owner_staging_observed": true,
-    "current_source_revision_staging_observed": false
+    "current_scientific_request_staging_observed": false,
+    "operational_sources_seen_in_runtime_qualification": true
   },
   "scope": {
     "restoration_attempt_not_new_quality_claim": true,
@@ -358,13 +359,72 @@
       "scope": "Real current 3.14.4 interface and original source only; not the ROG numeric capsule or original candidate recovery"
     },
     "original_actual_attempts": 2,
-    "current_revision_actual_started": false
+    "current_revision_actual_started": false,
+    "current_runtime_qualification": {
+      "evidence": {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "commit": "43d773ba8f8ba8b85f96f9a6db5efeb5f30e864f",
+        "directory": "qualification/wsp_fit53_current_runtime_qualification_20261130"
+      },
+      "provenance": {
+        "bytes": 3948,
+        "sha256": "09fb680245d5882e5ac726d7376b757327725295301bee89bb0bac9f3d5d0922"
+      },
+      "source_review": {
+        "bytes": 2772,
+        "sha256": "c127d026f110c5d3f9859f022de46891a403591f3985b02b0b527854364a3b96"
+      },
+      "original_result": {
+        "bytes": 13737,
+        "sha256": "8ccf7256548300a504ed72dfeeaf8ee515dfddae9e6e40baa5b46145f347aea9"
+      },
+      "canonical_capsule": {
+        "bytes": 9612,
+        "sha256": "a9cc026776c8583f3ec879b2251170213a9b663ee0f0fa0e27a69376e614fde0"
+      },
+      "request": {
+        "bytes": 594,
+        "sha256": "2a718f48f84446f267777eb1b2621f324baa29fd5d84f1649ca2e6637617a4d0"
+      },
+      "original_process": {
+        "bytes": 469,
+        "sha256": "a90c2539b4eca9f55c568730f2349bebd5340d099af96b4034fa140540a46a1f"
+      },
+      "original_final": {
+        "bytes": 1584,
+        "sha256": "c928429d605984d64f4715903028ccfd3807ecefb530edef2d641c31d3ed0979"
+      },
+      "original_external": {
+        "bytes": 932,
+        "sha256": "5ede8107b5c9f9129d911367804df2cbe26b7798775b484456161815e9f3e904"
+      },
+      "actual_exit_code": 0,
+      "child_reaped": true,
+      "all_children_absent_echild": true,
+      "cleanup_certain": true,
+      "cost": {
+        "staging_cpu_prefix": 0.031412641,
+        "staging_wall_prefix": 0.03717774599499535,
+        "qualifier_self_cpu_cumulative": 0.18679369,
+        "qualifier_main_wall": 0.24594533300842158,
+        "external_waited_owner_and_reaped_child_cpu": 0.245564,
+        "external_wall_prefix": 0.3372351290017832,
+        "external_observer_cpu_prefix": 0.016560643,
+        "accounting": "Qualifier/owner CPU are contained in external wait4 CPU; do not add these nested measurements.",
+        "unmeasured_tail": "External final receipt write/fsync and interpreter exit."
+      },
+      "model_readout_DP_solver_compress": 0
+    }
   },
   "freeze": {
-    "status": "NEW_RUNTIME_PROVENANCE_REVISION_NOT_YET_FROZEN",
-    "previous_v1_and_v2_frozen_history_retained": true,
-    "metadata_qualification_required": true,
-    "new_scientific_identity_required": true
+    "status": "FROZEN_AFTER_COMPLETE_CURRENT_RUNTIME_QUALIFICATION",
+    "source_commit": "db31965b6335357436374d80fe24613e2ba9dae5",
+    "metadata_only": true,
+    "all_sixteen_executable_sources_unchanged": true,
+    "prior_two_failed_scientific_identities_retained": true,
+    "maximum_requests_for_this_revision": 1,
+    "new_owned_identity_required": true,
+    "not_a_numerical_or_BLAS_retry": true
   },
   "compatibility_revision": {
     "prior_frozen_commit": "1586acd4d3919ad676718ab2bb1bfa159dc09642",
@@ -433,14 +493,17 @@
       "sha256": "11a4ca464442ac6fbe225f14586c7e7c146e1d9e52e5760e703329ff43acba1c"
     }
   },
-  "qualified_runtime_capsule": null,
+  "qualified_runtime_capsule": {
+    "bytes": 9612,
+    "sha256": "a9cc026776c8583f3ec879b2251170213a9b663ee0f0fa0e27a69376e614fde0"
+  },
   "read_only_probe": {
     "filename": "qualify_capsule.py",
     "source": {
       "bytes": 6437,
       "sha256": "a6abb0b4fee5969b83aa119348b9499b46ceea9ba7bc27d318ba095e7b6866eb"
     },
-    "status": "NOT_YET_EXECUTED",
+    "status": "ACTUAL_COMPLETE_EXIT0_CLEANUP_CERTAIN",
     "calls": 1,
     "metadata_body_cpu_seconds": 10,
     "metadata_body_wall_seconds": 12,
@@ -455,8 +518,31 @@
     "source_identity_and_same_complete_scientific_import_and_capsule_functions": true,
     "full_capsule_bytes_private_only": true,
     "public_commitment_in_final_protocol": true,
-    "source_preparation_control_pending": true,
-    "common_runtime_imports_include_resource": true
+    "source_preparation_control_pending": false,
+    "common_runtime_imports_include_resource": true,
+    "source_commit": "db31965b6335357436374d80fe24613e2ba9dae5",
+    "observed_protocol": {
+      "bytes": 19260,
+      "sha256": "02eef711d4d2b5cf1c31a3fb81f37ee541a90f73469d8714bff51cdb33053d6f",
+      "status_at_observation": "DRAFT"
+    },
+    "original_result": {
+      "bytes": 13737,
+      "sha256": "8ccf7256548300a504ed72dfeeaf8ee515dfddae9e6e40baa5b46145f347aea9"
+    },
+    "original_request": {
+      "bytes": 594,
+      "sha256": "2a718f48f84446f267777eb1b2621f324baa29fd5d84f1649ca2e6637617a4d0"
+    },
+    "canonical_capsule": {
+      "bytes": 9612,
+      "sha256": "a9cc026776c8583f3ec879b2251170213a9b663ee0f0fa0e27a69376e614fde0"
+    },
+    "evidence": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "43d773ba8f8ba8b85f96f9a6db5efeb5f30e864f",
+      "directory": "qualification/wsp_fit53_current_runtime_qualification_20261130"
+    }
   },
   "runtime_provenance_revision": {
     "prior_frozen_commit": "b7fb353718beb684e7d7b0a1c518568c695d9249",

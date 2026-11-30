@@ -1,0 +1,58 @@
+{
+  "schema": "hepta-fit53-shared-runtime-capsule-static-review-v1",
+  "reviewer": "wsp_literature",
+  "source_commit": "db31965b6335357436374d80fe24613e2ba9dae5",
+  "scope": "Original source-only review; no new model, numeric control, metadata capture or solver run by this review.",
+  "sources": {
+    "run.py": {
+      "bytes": 9682,
+      "sha256": "aa1e8f129084bc0af7157ade2169b20f71473e47e40b1ea80dc7b60a64d7546a"
+    },
+    "runtime_capsule.py": {
+      "bytes": 4853,
+      "sha256": "ed38cc984d6ad8ed68ada05152b9127cadc572640358fc81c722eb4310b3fc63"
+    },
+    "qualify_capsule.py": {
+      "bytes": 6437,
+      "sha256": "a6abb0b4fee5969b83aa119348b9499b46ceea9ba7bc27d318ba095e7b6866eb"
+    },
+    "PROTOCOL.json": {
+      "bytes": 19260,
+      "sha256": "02eef711d4d2b5cf1c31a3fb81f37ee541a90f73469d8714bff51cdb33053d6f"
+    }
+  },
+  "findings": {
+    "real_shared_load_and_capture_functions": true,
+    "original_import_order_preserved": true,
+    "builtin_zlib_requires_origin_loader_builtin_name_and_python_elf": true,
+    "dynamic_zlib_requires_real_full_extension": true,
+    "actual_mapped_library_whole_pins": true,
+    "no_invented_zlib_file": true,
+    "ambiguous_or_deleted_mappings_rejected": true,
+    "only_mxcsr_status_word_removed_from_canonical_commitment": true,
+    "model_inputs_expected_head_model_and_math_unchanged": true,
+    "prior_numeric_gate_unchanged": true,
+    "all_original_process_budgets_unchanged": true,
+    "shared_explicit_resource_import_closes_observed_source_asymmetry": true
+  },
+  "resolved_review_item": "Previous qualifier alone imported resource. Final shared runtime module explicitly imports it before capture in both metadata and science; no assumption that resource is built in.",
+  "actual_readonly_requirements": "New original identity, exact DRAFT protocol and source closure, original v2 MXCSR reader wholeSHA, four threadpool variables=1, CPU0, formal exit0, actual source work all0, full private capsule/normalized commitment and inclusive external costs.",
+  "limitations": [
+    "Public source compilation is not actual ROG numeric qualification.",
+    "Missing zlib.__file__ alone did not prove built-in provenance; the actual qualifier must establish it.",
+    "Any mismatch or metadata failure remains a retained failed observation, not permission to change the numeric target or retry a scientific identity."
+  ],
+  "blocking_findings": [],
+  "source_preparation": {
+    "run_id": 46488439763,
+    "job_id": 142094186094,
+    "whole_log": {
+      "bytes": 23609,
+      "sha256": "486941e4e73a4deef27ec733703477781ec0f02a7457a314d3d12a0aea7f3532"
+    },
+    "source_compilations": 17,
+    "source_executions": 0,
+    "new_tests_run_by_reviewer": 0
+  },
+  "science_authorized_by_this_review": false
+}

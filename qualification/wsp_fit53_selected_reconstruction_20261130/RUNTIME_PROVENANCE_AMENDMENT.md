@@ -57,3 +57,16 @@ The shared capsule explicitly imports resource, which the metadata entry also
 uses for its limits. Thus a dynamic resource extension is part of both actual
 module closures before the full mapping commitment, not a probe-only mapping.
 This was found by independent static review before the metadata process ran.
+
+## Completed observation and new scientific freeze
+
+The one metadata execution at db31965b completed with original external exit0,
+complete reap/ECHILD/cleanup and zero scientific calls. Original RESULT13737B/
+8ccf7256548300a504ed72dfeeaf8ee515dfddae9e6e40baa5b46145f347aea9 is private.
+Its same-function canonical commitment is9612B/
+a9cc026776c8583f3ec879b2251170213a9b663ee0f0fa0e27a69376e614fde0.
+Actual zlib builtin provenance and31 file-backed mappings were observed; the
+original numeric gate passed unchanged. Public safe evidence is at43d773ba in
+qualification/wsp_fit53_current_runtime_qualification_20261130.
+All16 operational source files are unchanged after this observation. The final
+protocol alone now binds the capsule commitment for one new scientific request.
