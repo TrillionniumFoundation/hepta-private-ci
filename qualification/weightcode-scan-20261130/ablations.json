@@ -1,0 +1,104 @@
+{
+  "repository_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+  "parent_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+  "published_child_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+  "test_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+  "gradient_updates": 0,
+  "additional_llm_calls": 0,
+  "selection_on_test": false,
+  "permutation_note": "Shuffle changed coordinate values separately within each edited tensor; the single bias coordinate is unchanged. Same support and near-identical delta norm after FP32 rounding.",
+  "arms": {
+    "base": {
+      "params_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+      "n_changed": 0,
+      "delta_l2": 0.0,
+      "new": {
+        "n": 2568,
+        "correct": 0,
+        "exact_match": 0.0,
+        "token_accuracy": 0.8759410695742471
+      },
+      "old": {
+        "n": 1000,
+        "correct": 996,
+        "exact_match": 0.996,
+        "token_accuracy": 0.999875
+      },
+      "evaluation_seconds": 11.760311570003978
+    },
+    "published_combined_edit": {
+      "params_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+      "n_changed": 257,
+      "delta_l2": 9.739601717524716,
+      "new": {
+        "n": 2568,
+        "correct": 2563,
+        "exact_match": 0.9980529595015576,
+        "token_accuracy": 0.9999350986500519
+      },
+      "old": {
+        "n": 1000,
+        "correct": 996,
+        "exact_match": 0.996,
+        "token_accuracy": 0.999875
+      },
+      "evaluation_seconds": 11.930069264999474
+    },
+    "embedding_only": {
+      "params_sha256": "9ebb60fa5b49822018bf173fec8fecfe1db2d9c83e62fc3ef27862230fae371d",
+      "n_changed": 128,
+      "delta_l2": 1.0678507004526263,
+      "new": {
+        "n": 2568,
+        "correct": 0,
+        "exact_match": 0.0,
+        "token_accuracy": 0.9136406412253375
+      },
+      "old": {
+        "n": 1000,
+        "correct": 996,
+        "exact_match": 0.996,
+        "token_accuracy": 0.999875
+      },
+      "evaluation_seconds": 11.603991689000395
+    },
+    "head_only": {
+      "params_sha256": "55dd4bf7854be5438f932a1b58db9e67f40e94a60a9bd5af9c9189cd4dd70b04",
+      "n_changed": 129,
+      "delta_l2": 9.680885109201185,
+      "new": {
+        "n": 2568,
+        "correct": 683,
+        "exact_match": 0.2659657320872274,
+        "token_accuracy": 0.9282272196261683
+      },
+      "old": {
+        "n": 1000,
+        "correct": 996,
+        "exact_match": 0.996,
+        "token_accuracy": 0.999875
+      },
+      "evaluation_seconds": 11.701940871003899
+    },
+    "permuted_delta_same_support_seed_20261130": {
+      "params_sha256": "5f7bfcdf7b074c9e3df64cb14ab0e80250f3ea6dd39c5306fd3e552a9b752e51",
+      "n_changed": 257,
+      "delta_l2": 9.739601708536888,
+      "new": {
+        "n": 2568,
+        "correct": 0,
+        "exact_match": 0.0,
+        "token_accuracy": 0.8982346832814122
+      },
+      "old": {
+        "n": 1000,
+        "correct": 996,
+        "exact_match": 0.996,
+        "token_accuracy": 0.999875
+      },
+      "evaluation_seconds": 12.059776823007269
+    }
+  },
+  "elapsed_seconds": 59.66659328699461,
+  "completed_at_utc": "2026-11-30T21:57:35Z"
+}
