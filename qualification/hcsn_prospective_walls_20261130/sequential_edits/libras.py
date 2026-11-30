@@ -101,7 +101,7 @@ def metrics(counts,f,h):
     n=counts.sum(0)
     logits=f @ h
     sq=logits.square().sum(1,keepdim=True)+1-2*logits
-    correct=torch.nn.functional.one_hot(logits.argmax(1),K).double()
+    correct=torch.nn.functional.one_hot(logits.argmax(1),counts.shape[1]).double()
     obj=(sq*counts).sum()/n.sum()+.001*h[1:].square().sum()
     nll=-logits.log_softmax(1)
     return {"n":int(round(n.sum().item())),"accuracy":float((correct*counts).sum()/n.sum()),
@@ -116,14 +116,15 @@ def classes_only(counts,classes):
 
 
 @torch.no_grad()
-def trial(seed,moving,train,test,f):
+def trial(seed,moving,train,test,f,group_size=3):
     x,y,keys=train;test_x,test_y=test
     bits,indices,reg=constants(x,f)
     labels=y.argmax(1);tl=test_y.argmax(1)
-    order=list(range(K));random.Random(41000+seed).shuffle(order)
-    groups=[order[i:i+3] for i in range(0,K,3)]
+    class_count=y.shape[1]
+    order=list(range(class_count));random.Random(41000+seed).shuffle(order)
+    groups=[order[i:i+group_size] for i in range(0,class_count,group_size)]
     w=packet.initial_sender(x.shape[-1],seed,x)
-    stale=x.new_zeros(64,K); history={}; prev_prox=None
+    stale=x.new_zeros(64,class_count); history={}; prev_prox=None
     seen=[]; stages=[]
     for phase,g in enumerate(groups):
         old=list(seen);seen+=g
