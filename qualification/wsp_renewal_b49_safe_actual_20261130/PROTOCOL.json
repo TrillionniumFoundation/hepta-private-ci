@@ -227,7 +227,7 @@
       "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
     }
   },
-  "status": "DRAFT_NOT_AUTHORIZED_FOR_ORIGINAL_EXECUTION",
+  "status": "FROZEN_FOR_ONE_LOCAL_STUDY",
   "target": "Original stored graph terminal/posterior, same own-law target as the completed new factorial; no Bank83 historical replay claim",
   "threadpool_variables": [
     "OPENBLAS_NUM_THREADS",
@@ -264,13 +264,33 @@
       "root_review": "Complete core/theory/LP review: no P0/P1"
     },
     "adapter": {
-      "status": "NEW_SOURCE_AWAITING_CONTROLS_AND_REVIEW",
-      "original_calls": 0
+      "status": "SIX_NEW_MANUFACTURED_CONTROLS_PASSED",
+      "source_commit": "fdbdbcde4e4b02be20405af3f821307d6888707a",
+      "run_id": 46459827548,
+      "job_id": 141992671855,
+      "controls_passed": 6,
+      "test_seconds": 0.365,
+      "complete_original_log": {
+        "bytes": 20294,
+        "sha256": "68643a3402dbce120b3c37c0878de0b2db6cf3dbaa3005082a33e016d10369c7"
+      },
+      "original_calls": 0,
+      "native_LP_calls": 0
     },
     "owner": {
       "sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214",
       "unchanged_original_process_controls": true,
       "repeated_controls": 0
+    },
+    "freeze": {
+      "utc": "2026-11-30 16:22:49 UTC",
+      "method_changes": false,
+      "source_files_unchanged": true,
+      "source_commit": "fdbdbcde4e4b02be20405af3f821307d6888707a",
+      "root_review": "Full current run/parent/candidate/protocol, original baseline and complete value_graph DP/occupancy read; no P0/P1; zero re-execution",
+      "actual_execution": 0,
+      "current_execution_environment_not_yet_admitted": true,
+      "required_environment": "Exact existing Python/NumPy capsule and all three local SciPy/HiGHS file pins must pass at actual entry; no alternate-wheel exception"
     }
   },
   "expected_solver_identity": {
