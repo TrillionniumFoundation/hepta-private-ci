@@ -1,0 +1,226 @@
+//! Immutable input and plan binding for the dense Cell update adapter.
+
+use super::*;
+use crate::CellDefinitionV1;
+use crate::CellHeadFitSampleV1;
+use crate::CellHeadRidgePlanV1;
+use crate::MAX_CELL_HEAD_Q24_V1;
+use crate::SharedFeatureBatchV1;
+use crate::cell_head_ridge::validate_samples;
+
+/// Both batches must be produced by their actual shared Encoder owners. They
+/// carry equal inputs/features and adjacent generations; no batch is relabeled.
+#[derive(Clone, Debug)]
+pub struct CellHeadRetentionSampleV1 {
+    pub row_id: Digest32,
+    pub source_digest: Digest32,
+    pub parent_features: SharedFeatureBatchV1,
+    pub candidate_features: SharedFeatureBatchV1,
+    pub targets_q24: Vec<i64>,
+}
+
+#[derive(Clone, Debug)]
+pub struct CellHeadUpdateDatasetV1 {
+    pub scope: CellScopeV1,
+    pub source_frontier: Digest32,
+    pub source_receipt_digest: Digest32,
+    pub credit_profile_digest: Digest32,
+    pub training: Vec<CellHeadFitSampleV1>,
+    pub retention: Vec<CellHeadRetentionSampleV1>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct CellHeadUpdatePlanV1 {
+    pub ridge: CellHeadRidgePlanV1,
+    /// Sum over this declared retention set; does not cover unknown tasks.
+    /// Originally correct canonical action choices must also remain correct.
+    pub maximum_retention_error_increase_q48: u128,
+    pub maximum_retention_output_delta_q24: u64,
+}
+
+impl<'a> CellHeadUpdateLearnerV1<'a> {
+    /// Construction validates/hashes borrowed input before proposal timing. The
+    /// host must budget this work and its immutable input storage separately.
+    pub fn new(
+        definition: &CellDefinitionV1,
+        parent: &'a CellHeadArtifactV1,
+        data: &'a CellHeadUpdateDatasetV1,
+        plan: &'a CellHeadUpdatePlanV1,
+    ) -> Result<Self, CellExecutionError> {
+        let definition_digest = definition.semantic_digest()?;
+        let head = parent.head();
+        let next = head
+            .generation()
+            .next()
+            .map_err(|_| CellExecutionError::InvalidInput)?;
+        let runtime = &definition.runtime;
+        let parent_bytes = parent
+            .to_bytes()
+            .map_err(|_| CellExecutionError::InvalidInput)?;
+        if definition.cell_id != *head.cell_id()
+            || runtime.head_digest != head.head_digest()
+            || runtime.weights_digest != Digest32::of_bytes(&parent_bytes)
+            || runtime.encoder_digest != head.encoder_digest()
+            || runtime.generation != head.generation()
+            || runtime.input_feature_dimension != head.input_width()
+        {
+            return Err(CellExecutionError::IncompatibleBundle);
+        }
+        let ridge = &plan.ridge;
+        if head.input_width() > 64
+            || !ridge.ridge.is_finite()
+            || ridge.ridge <= 0.0
+            || ridge.ridge > 1e6
+            || !(0..=2 * MAX_CELL_HEAD_Q24_V1).contains(&ridge.maximum_parameter_delta_q24)
+            || ridge.maximum_solver_payload_bytes == 0
+            || ridge.maximum_solver_multiply_adds == 0
+            || plan.maximum_retention_output_delta_q24 > 2 * MAX_CELL_HEAD_Q24_V1 as u64
+            || data.scope.cell_id != *head.cell_id()
+            || data.scope.principal_digest.is_zero()
+            || [
+                data.source_frontier,
+                data.source_receipt_digest,
+                data.credit_profile_digest,
+            ]
+            .into_iter()
+            .any(Digest32::is_zero)
+            || data.retention.is_empty()
+            || data.retention.len() > 256
+        {
+            return Err(CellExecutionError::InvalidInput);
+        }
+        validate_samples(head, &data.training).map_err(|_| CellExecutionError::InvalidInput)?;
+        for (index, row) in data.retention.iter().enumerate() {
+            let before = &row.parent_features;
+            let after = &row.candidate_features;
+            if row.row_id.is_zero()
+                || row.source_digest.is_zero()
+                || before.encoder_digest() != head.encoder_digest()
+                || after.encoder_digest() != head.encoder_digest()
+                || before.generation() != head.generation()
+                || after.generation() != next
+                || before.features_for_cell(head.cell_id()).is_none()
+                || after.features_for_cell(head.cell_id()).is_none()
+                || before.feature_vector_q24().len() != head.input_width()
+                || before.input_digest() != after.input_digest()
+                || before.feature_digest() != after.feature_digest()
+                || before.feature_vector_q24() != after.feature_vector_q24()
+                || row.targets_q24.len() != head.action_width() + 1
+                || row
+                    .targets_q24
+                    .iter()
+                    .any(|v| !(-MAX_CELL_HEAD_Q24_V1..=MAX_CELL_HEAD_Q24_V1).contains(v))
+                || data.training.iter().any(|s| {
+                    s.row_id == row.row_id || s.features.input_digest() == before.input_digest()
+                })
+                || data.retention[..index].iter().any(|s| {
+                    s.row_id == row.row_id
+                        || s.parent_features.input_digest() == before.input_digest()
+                })
+            {
+                return Err(CellExecutionError::InvalidInput);
+            }
+        }
+        let d = head.input_width() as u64;
+        let p = d + 1;
+        let k = head.action_width() as u64 + 1;
+        // Keep the existing CellUpdatePort scalar-parameter limit intact.
+        if p * k > 1024 {
+            return Err(CellExecutionError::CapacityExceeded);
+        }
+        let mut parameters = Vec::new();
+        for row in 0..k {
+            for column in 0..d {
+                parameters.push(
+                    StableId::new(format!("head:row:{row}:weight:{column}"))
+                        .map_err(|_| CellExecutionError::InvalidInput)?,
+                );
+            }
+            parameters.push(
+                StableId::new(format!("head:row:{row}:bias"))
+                    .map_err(|_| CellExecutionError::InvalidInput)?,
+            );
+        }
+        let training: Vec<_> = data
+            .training
+            .iter()
+            .map(|s| {
+                (
+                    s.row_id.into_array(),
+                    s.source_digest.into_array(),
+                    s.features.encoder_digest().into_array(),
+                    s.features.generation().get(),
+                    s.features.input_digest().into_array(),
+                    s.features.feature_digest().into_array(),
+                    s.features.feature_vector_q24(),
+                    &s.targets_q24,
+                )
+            })
+            .collect();
+        let retention: Vec<_> = data
+            .retention
+            .iter()
+            .map(|s| {
+                (
+                    s.row_id.into_array(),
+                    s.source_digest.into_array(),
+                    s.parent_features.encoder_digest().into_array(),
+                    [
+                        s.parent_features.generation().get(),
+                        s.candidate_features.generation().get(),
+                    ],
+                    s.parent_features.input_digest().into_array(),
+                    s.parent_features.feature_digest().into_array(),
+                    s.parent_features.feature_vector_q24(),
+                    &s.targets_q24,
+                )
+            })
+            .collect();
+        let bytes = serde_json::to_vec(&(
+            "hepta.cell.dense-head.update-dataset.v1",
+            definition_digest.into_array(),
+            Digest32::of_bytes(&parent_bytes).into_array(),
+            data.scope.digest().into_array(),
+            data.source_frontier.into_array(),
+            data.source_receipt_digest.into_array(),
+            data.credit_profile_digest.into_array(),
+            (
+                ridge.ridge.to_bits(),
+                ridge.maximum_parameter_delta_q24,
+                ridge.maximum_solver_payload_bytes,
+                ridge.maximum_solver_multiply_adds,
+                plan.maximum_retention_error_increase_q48,
+                plan.maximum_retention_output_delta_q24,
+            ),
+            training,
+            retention,
+        ))
+        .map_err(|_| CellExecutionError::InvalidInput)?;
+        if bytes.len() > 1_048_576 {
+            return Err(CellExecutionError::CapacityExceeded);
+        }
+        let solver_payload = 8 * (2 * p * p + 2 * k * p + 4 * p);
+        let solver_terms = data.training.len() as u64 * p * (p + k)
+            + k * p
+            + (p * p * p - p) / 6
+            + (p + k) * p * (2 * p - 1);
+        if solver_payload > ridge.maximum_solver_payload_bytes
+            || solver_terms > ridge.maximum_solver_multiply_adds
+        {
+            return Err(CellExecutionError::CapacityExceeded);
+        }
+        Ok(Self {
+            parent,
+            data,
+            plan,
+            bundle: definition.bundle_digest,
+            dataset_digest: Digest32::of_bytes(&bytes),
+            dataset_bytes: bytes.len() as u64,
+            parameters,
+            steps: solver_terms + 2 * data.retention.len() as u64 * (k + 1) * d,
+            working_bytes: 524_288 + solver_payload,
+            decision: None,
+            artifact: None,
+        })
+    }
+}
