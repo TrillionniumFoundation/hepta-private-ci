@@ -37,11 +37,13 @@ def groups(lengths):
     return out
 
 
-def anchors(lex,raw,ids,codes):
+def anchors(lex,raw,ids,codes,partition=None):
     a=groups(lex);b=groups(raw);observed=collections.defaultdict(set)
     for sig,ss in a.items():
         tt=b.get(sig,[])
         if len(ss)!=1 or len(tt)!=1:continue
+        if partition is not None and hashlib.sha256(bytes(sig)).digest()[0]%2!=partition:
+            continue
         i,j=ss[0],tt[0]
         for k in range(5):
             options=np.flatnonzero(raw[j]==lex[i,k])
@@ -71,9 +73,9 @@ def align_block(ids,lens,raw,codes,table,offset):
     return [(i+offset,j+offset,unique_pairs[(i,j)]) for i,j in relations.items() if reverse[j]==1]
 
 
-def restore(root,tokenizer):
+def restore(root,tokenizer,partition=None):
     names,cap,ids,lens,raw,codes,book=load(root,tokenizer);table=np.full(len(book)+1,-1,dtype='i4')
-    first=anchors(lens,raw,ids,codes)
+    first=anchors(lens,raw,ids,codes,partition)
     for idx,code in first.items():table[idx]=code
     steps=[]
     for itr in range(12):
@@ -121,5 +123,5 @@ def restore(root,tokenizer):
     print('final',obj['matched_per_split'],len(records),len(first),flush=True)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('root',type=Path);p.add_argument('--tokenizer',default='[a-z0-9]+');a=p.parse_args()
-    restore(a.root,a.tokenizer)
+    p=argparse.ArgumentParser();p.add_argument('root',type=Path);p.add_argument('--tokenizer',default='[a-z0-9]+');p.add_argument('--seed-partition',type=int,choices=[0,1]);a=p.parse_args()
+    restore(a.root,a.tokenizer,a.seed_partition)
