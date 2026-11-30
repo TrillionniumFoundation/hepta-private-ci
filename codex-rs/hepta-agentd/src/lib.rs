@@ -46,11 +46,15 @@ mod qualification_writer;
 mod runtime;
 mod runtime_tasks;
 mod shared_terminal_cell;
+mod shared_terminal_publication;
 mod state;
 pub use shared_terminal_cell::AgentdSharedReplayHostV1;
+pub use shared_terminal_cell::PublishedSharedTerminalCandidateV1;
+pub use shared_terminal_cell::PublishedSharedTerminalModelV1;
 pub use shared_terminal_cell::SharedTerminalCandidateV1;
 pub use shared_terminal_cell::SharedTerminalCellError;
 pub use shared_terminal_cell::SharedTerminalModelV1;
+pub use shared_terminal_publication::SharedTerminalPublicationErrorV1;
 #[doc(hidden)]
 pub mod test_support;
 mod topology_plasticity_host;
