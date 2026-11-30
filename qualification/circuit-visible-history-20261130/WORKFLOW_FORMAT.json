@@ -1,0 +1,72 @@
+{
+  "source_commit": "48ad021075fbd44663a8166468a151fc28359ed3",
+  "prettier_version": "3.5.3",
+  "results": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/tmp/hepta-prettier-6b5e/package/bin/prettier.cjs",
+        "--check",
+        ".github/workflows/hepta-chain-identity-contract.yml",
+        ".github/workflows/hepta-consumer-owner-20261123.yml",
+        ".github/workflows/hepta-paired-integrated-originals.yml",
+        ".github/workflows/optin-circuit-integration.yml",
+        ".github/workflows/paired-artifact-contract.yml",
+        ".github/workflows/paired-router-source.yml",
+        ".github/workflows/qualify-optin-originals.yml"
+      ],
+      "exit_code": 1,
+      "output": "Checking formatting...\n[warn] .github/workflows/hepta-chain-identity-contract.yml\n[warn] .github/workflows/hepta-consumer-owner-20261123.yml\n[warn] .github/workflows/hepta-paired-integrated-originals.yml\n[warn] .github/workflows/optin-circuit-integration.yml\n[warn] .github/workflows/paired-artifact-contract.yml\n[warn] .github/workflows/paired-router-source.yml\n[warn] .github/workflows/qualify-optin-originals.yml\n[warn] Code style issues found in 7 files. Run Prettier with --write to fix.\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/tmp/hepta-prettier-6b5e/package/bin/prettier.cjs",
+        "--write",
+        ".github/workflows/hepta-chain-identity-contract.yml",
+        ".github/workflows/hepta-consumer-owner-20261123.yml",
+        ".github/workflows/hepta-paired-integrated-originals.yml",
+        ".github/workflows/optin-circuit-integration.yml",
+        ".github/workflows/paired-artifact-contract.yml",
+        ".github/workflows/paired-router-source.yml",
+        ".github/workflows/qualify-optin-originals.yml"
+      ],
+      "exit_code": 0,
+      "output": ".github/workflows/hepta-chain-identity-contract.yml 21ms\n.github/workflows/hepta-consumer-owner-20261123.yml 9ms\n.github/workflows/hepta-paired-integrated-originals.yml 4ms\n.github/workflows/optin-circuit-integration.yml 4ms\n.github/workflows/paired-artifact-contract.yml 2ms\n.github/workflows/paired-router-source.yml 5ms\n.github/workflows/qualify-optin-originals.yml 2ms\n"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/tmp/hepta-prettier-6b5e/package/bin/prettier.cjs",
+        "--check",
+        ".github/workflows/hepta-chain-identity-contract.yml",
+        ".github/workflows/hepta-consumer-owner-20261123.yml",
+        ".github/workflows/hepta-paired-integrated-originals.yml",
+        ".github/workflows/optin-circuit-integration.yml",
+        ".github/workflows/paired-artifact-contract.yml",
+        ".github/workflows/paired-router-source.yml",
+        ".github/workflows/qualify-optin-originals.yml"
+      ],
+      "exit_code": 0,
+      "output": "Checking formatting...\nAll matched files use Prettier code style!\n"
+    }
+  ],
+  "yaml_semantics_equal": {
+    ".github/workflows/hepta-chain-identity-contract.yml": true,
+    ".github/workflows/hepta-consumer-owner-20261123.yml": true,
+    ".github/workflows/hepta-paired-integrated-originals.yml": true,
+    ".github/workflows/optin-circuit-integration.yml": true,
+    ".github/workflows/paired-artifact-contract.yml": true,
+    ".github/workflows/paired-router-source.yml": true,
+    ".github/workflows/qualify-optin-originals.yml": true
+  },
+  "after": {
+    ".github/workflows/hepta-chain-identity-contract.yml": "a209acbb0171ea948523ee4f9c922a67a4b801a74a4b777b14b68dfc835fa228",
+    ".github/workflows/hepta-consumer-owner-20261123.yml": "108b892d6174b421c605c22f3073c1de5a796cf422552909a33539ecff4b06bb",
+    ".github/workflows/hepta-paired-integrated-originals.yml": "c57341fb0c76c05caf1955b0c9c97447462ce9b5863dea1a836f2ed9de8db60a",
+    ".github/workflows/optin-circuit-integration.yml": "55a43a3b25d4d777c6b9e0b75c0ab10954c639b155e7b297d2927b2dbd3d8f93",
+    ".github/workflows/paired-artifact-contract.yml": "e3c25df967904ac009566070f15ddfb2e1a910d17fa4ac27ab15dd941455b579",
+    ".github/workflows/paired-router-source.yml": "4169d6c39793b5b2eaabf5db884b54ff0f05facdb6c0df15cfcb37b488b71d10",
+    ".github/workflows/qualify-optin-originals.yml": "4b0ff1ea3449adac4b3255063bd1a1b62cc12d7586fe82a5659da5c57d211ece"
+  }
+}
