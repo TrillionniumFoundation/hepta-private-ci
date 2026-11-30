@@ -808,23 +808,24 @@ impl RemoteControlWebsocket {
                         }
                         reconnect_delay
                     };
-                    tokio::select! {
-                        _ = shutdown_token.cancelled() => return ConnectOutcome::Shutdown,
-                        changed = self.desired_state_rx.wait_for(|state| !state.is_enabled()) => {
-                            if changed.is_err() {
-                                return ConnectOutcome::Shutdown;
-                            }
-                            return ConnectOutcome::Disabled;
-                        }
-                        changed = self.auth_change_rx.changed() => {
-                            if changed.is_err() {
-                                return ConnectOutcome::Shutdown;
-                            }
+                    match wait_for_reconnect(
+                        shutdown_token,
+                        &mut self.desired_state_rx,
+                        &mut self.auth_change_rx,
+                        reconnect_delay,
+                    )
+                    .await
+                    {
+                        ReconnectTrigger::Shutdown => return ConnectOutcome::Shutdown,
+                        ReconnectTrigger::Disabled => return ConnectOutcome::Disabled,
+                        ReconnectTrigger::AuthChanged => {
                             self.auth_recovery = self.auth_manager.unauthorized_recovery();
                             self.reconnect_attempt = 0;
-                            info!("retrying app-server remote control websocket after auth changed");
+                            info!(
+                                "retrying app-server remote control websocket after auth changed"
+                            );
                         }
-                        _ = tokio::time::sleep(reconnect_delay) => {}
+                        ReconnectTrigger::DelayElapsed => {}
                     }
                 }
             }
@@ -1307,6 +1308,33 @@ async fn build_remote_control_websocket_request(
         )?;
     }
     Ok(request)
+}
+
+enum ReconnectTrigger {
+    Shutdown,
+    Disabled,
+    AuthChanged,
+    DelayElapsed,
+}
+
+async fn wait_for_reconnect(
+    shutdown_token: &CancellationToken,
+    desired_state_rx: &mut watch::Receiver<RemoteControlDesiredState>,
+    auth_change_rx: &mut watch::Receiver<u64>,
+    reconnect_delay: std::time::Duration,
+) -> ReconnectTrigger {
+    tokio::select! {
+        _ = shutdown_token.cancelled() => ReconnectTrigger::Shutdown,
+        changed = desired_state_rx.wait_for(|state| !state.is_enabled()) => match changed {
+            Ok(_) => ReconnectTrigger::Disabled,
+            Err(_) => ReconnectTrigger::Shutdown,
+        },
+        changed = auth_change_rx.changed() => match changed {
+            Ok(()) => ReconnectTrigger::AuthChanged,
+            Err(_) => ReconnectTrigger::Shutdown,
+        },
+        _ = tokio::time::sleep(reconnect_delay) => ReconnectTrigger::DelayElapsed,
+    }
 }
 
 fn next_reconnect_delay(reconnect_attempt: &mut u64) -> (std::time::Duration, bool) {
@@ -1970,6 +1998,27 @@ mod tests {
             persistence_preference: None,
         })
         .0
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn auth_change_wakes_pending_reconnect_without_waiting_for_retry_timer() {
+        let shutdown_token = CancellationToken::new();
+        let desired_state_tx = enabled_desired_state_sender();
+        let mut desired_state_rx = desired_state_tx.subscribe();
+        let (auth_change_tx, mut auth_change_rx) = watch::channel(0);
+        let mut retry = std::pin::pin!(wait_for_reconnect(
+            &shutdown_token,
+            &mut desired_state_rx,
+            &mut auth_change_rx,
+            REMOTE_CONTROL_ACCOUNT_ID_RETRY_INTERVAL,
+        ));
+
+        assert!(futures::poll!(&mut retry).is_pending());
+        auth_change_tx.send_replace(1);
+        assert!(matches!(
+            futures::poll!(&mut retry),
+            std::task::Poll::Ready(ReconnectTrigger::AuthChanged)
+        ));
     }
 
     #[test]

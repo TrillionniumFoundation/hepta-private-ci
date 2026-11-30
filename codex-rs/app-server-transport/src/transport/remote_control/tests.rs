@@ -1930,7 +1930,6 @@ async fn remote_control_waits_for_account_id_before_enrolling() {
     let (transport_event_tx, _transport_event_rx) =
         mpsc::channel::<TransportEvent>(CHANNEL_CAPACITY);
     let shutdown_token = CancellationToken::new();
-    let started_at = tokio::time::Instant::now();
     let (remote_task, _remote_handle) = start_remote_control(
         RemoteControlStartConfig {
             remote_control_url,
@@ -1960,14 +1959,7 @@ async fn remote_control_waits_for_account_id_before_enrolling() {
     .expect("auth with account id should save");
     auth_manager.reload().await;
 
-    // Measure from before the worker starts, so no one-second polling retry
-    // could have fired by the time this real loopback request arrives.
-    let enroll_request = tokio::time::timeout_at(
-        started_at + Duration::from_millis(900),
-        accept_http_request(&listener),
-    )
-    .await
-    .expect("auth change should wake remote control before the retry delay");
+    let enroll_request = accept_http_request(&listener).await;
     assert_eq!(
         enroll_request.request_line,
         "POST /backend-api/wham/remote/control/server/enroll HTTP/1.1"
