@@ -145,7 +145,22 @@ pub fn fit_cell_head_ridge(
     plan: &CellHeadRidgePlanV1,
     samples: &[CellHeadFitSampleV1],
 ) -> Result<CellHeadFitV1, CellHeadRidgeError> {
-    let started = Instant::now();
+    fit_with_objective(parent, plan, samples, FitObjective::Parent, Instant::now())
+}
+
+#[derive(Clone, Copy)]
+pub(crate) enum FitObjective {
+    Parent,
+    Retained {
+        training_rows: usize,
+        anchor_weight: f64,
+    },
+}
+
+pub(crate) fn validate_plan(
+    parent: &CellHeadV1,
+    plan: &CellHeadRidgePlanV1,
+) -> Result<(), CellHeadRidgeError> {
     if parent.input_width() > 64
         || !plan.ridge.is_finite()
         || plan.ridge <= 0.0
@@ -154,6 +169,17 @@ pub fn fit_cell_head_ridge(
     {
         return Err(CellHeadRidgeError::Plan);
     }
+    Ok(())
+}
+
+pub(crate) fn fit_with_objective(
+    parent: &CellHeadV1,
+    plan: &CellHeadRidgePlanV1,
+    samples: &[CellHeadFitSampleV1],
+    objective: FitObjective,
+    started: Instant,
+) -> Result<CellHeadFitV1, CellHeadRidgeError> {
+    validate_plan(parent, plan)?;
     validate_samples(parent, samples)?;
     let d = parent.input_width();
     let p = d + 1;
@@ -164,14 +190,25 @@ pub fn fit_cell_head_ridge(
     let payload = 8 * (2 * pu * pu + 2 * ku * pu + 4 * pu);
     // Full Gram/RHS + prior, Cholesky inner products, p inverse-column and k
     // RHS triangular solves, and their full p-by-p residual products.
-    let terms =
+    let mut terms =
         n * pu * (pu + ku) + ku * pu + (pu * pu * pu - pu) / 6 + (pu + ku) * pu * (2 * pu - 1);
+    if let FitObjective::Retained { training_rows, .. } = objective {
+        // Each retained product also multiplies by its objective weight.
+        terms += (samples.len() - training_rows) as u64 * pu * (pu + ku);
+    }
     if payload > plan.maximum_solver_payload_bytes || terms > plan.maximum_solver_multiply_adds {
         return Err(CellHeadRidgeError::Budget);
     }
     let mut gram = vec![0.0; p * p];
     let mut rhs = vec![0.0; k * p];
-    for sample in samples {
+    for (index, sample) in samples.iter().enumerate() {
+        let weight = match objective {
+            FitObjective::Retained {
+                training_rows,
+                anchor_weight,
+            } if index >= training_rows => anchor_weight,
+            FitObjective::Parent | FitObjective::Retained { .. } => 1.0,
+        };
         let mut z: Vec<f64> = sample
             .features
             .feature_vector_q24()
@@ -181,12 +218,12 @@ pub fn fit_cell_head_ridge(
         z.push(1.0);
         for i in 0..p {
             for j in 0..p {
-                gram[i * p + j] += z[i] * z[j];
+                gram[i * p + j] += weight * z[i] * z[j];
             }
         }
         for (row, target) in sample.targets_q24.iter().enumerate() {
             for j in 0..p {
-                rhs[row * p + j] += z[j] * (*target as f64 / Q24);
+                rhs[row * p + j] += weight * z[j] * (*target as f64 / Q24);
             }
         }
     }
@@ -258,13 +295,25 @@ pub fn fit_cell_head_ridge(
     let artifact = CellHeadArtifactV1::from_head(head);
     let freeze_elapsed_nanos = freeze_started.elapsed().as_nanos();
     let training_digest = samples_digest(samples);
-    let plan_digest = Digest32::of_parts(&[
+    let base_plan_digest = Digest32::of_parts(&[
         CELL_HEAD_RIDGE_PROFILE_V1.as_bytes(),
         &plan.ridge.to_bits().to_be_bytes(),
         &plan.maximum_parameter_delta_q24.to_be_bytes(),
         &plan.maximum_solver_payload_bytes.to_be_bytes(),
         &plan.maximum_solver_multiply_adds.to_be_bytes(),
     ]);
+    let plan_digest = match objective {
+        FitObjective::Parent => base_plan_digest,
+        FitObjective::Retained {
+            training_rows,
+            anchor_weight,
+        } => Digest32::of_parts(&[
+            crate::cell_head_retention::CELL_HEAD_RETENTION_PROFILE_V1.as_bytes(),
+            base_plan_digest.as_array(),
+            &(training_rows as u64).to_be_bytes(),
+            &anchor_weight.to_bits().to_be_bytes(),
+        ]),
+    };
     let training_ids = samples.iter().map(|s| s.row_id).collect();
     let training_inputs = samples.iter().map(|s| s.features.input_digest()).collect();
     let receipt = CellHeadFitReceiptV1 {
