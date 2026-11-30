@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.decentralized-training.audit-evidence.v1",
+  "checkpoint_utc": "2026-11-30T23:55:09Z",
+  "executions": [
+    {
+      "id": "native-retention-research-success",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "source_commit": "3d33174a7d2d50c80b666f86000c10c3aec736f3",
+      "workflow_run_id": 46534932207,
+      "job_id": 142258238250,
+      "native_tests": {
+        "passed": 239,
+        "skipped": 0
+      },
+      "release_examples": 3,
+      "v1_candidates": 7,
+      "v1_eligible": 0,
+      "v2_candidates": 16,
+      "v2_eligible": 0,
+      "final_unscored": true,
+      "adoption": false,
+      "reward": false,
+      "archive": "EXECUTION_NATIVE_RETENTION_46534932207.zip",
+      "archive_bytes": 601200,
+      "archive_sha256": "b3a48c084ab9bd2e196d20141fddd9328c7d7bb826664edd8636344baab08d58",
+      "archive_git_blob": "70fed9882d7f826590cc7ab2eb7924a457d8fed8",
+      "members": 320,
+      "manifest_entries_verified": 319,
+      "readback_host": "ai395",
+      "readback_job": "1a22ec95474-4d5a-220",
+      "readback_exit_code": 0
+    },
+    {
+      "id": "skills-corrected-source-success",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "source_commit": "d95340d481ce0afb8e71301b549912d09b1f63c2",
+      "workflow_run_id": 46538001440,
+      "job_id": 142268957012,
+      "passed": 175,
+      "skipped": 0,
+      "baseline_expected_failure": true,
+      "production_changed": false,
+      "tests_after_fix_or_format": false,
+      "formatted_source_commit": "e4897f46c88b9557cd6d4431a8d751d940dd248c",
+      "archive_sha256": "6e82821b2f1ff0fc52bc66ef6d6cbf74979e8e5c680c03ff435857c8559de650",
+      "archive_bytes": 56734,
+      "manifest_entries_verified": 14,
+      "members": 15,
+      "evidence_pr": 7712
+    },
+    {
+      "id": "original-rust-hia-small-fixture",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "source_commit": "115d42f85b4a8f9d5ad4312446ebf2c6fe18e2dd",
+      "workflow_run_id": 46537566144,
+      "original_rust_executed": true,
+      "native_tests": {
+        "passed": 244,
+        "skipped": 0
+      },
+      "exact_scalars": 51,
+      "warm_calls": 255,
+      "traps": 7,
+      "binding_refusals": 4,
+      "codec_refusals": 4,
+      "result_pr": 7722,
+      "result_commit": "24b2c4df3060b67b49a19a28941a29a1439bd37c",
+      "not_a_training_speed_comparison": true
+    }
+  ],
+  "scope_limit": "Counts are per exact source and execution; overlapping tests across runs are not independent tests and are not summed into a larger qualification count."
+}
