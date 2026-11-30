@@ -1,0 +1,56 @@
+{
+  "schema": "hepta-capacity-loader-failure-safe-projection-v1",
+  "projection_of_complete_original": {
+    "bytes": 5764,
+    "sha256": "4a4954191af54878869b6d51e1f18a23efb7bc5fb26ead6c5285009a82f34dfb"
+  },
+  "not_original_receipt_bytes": true,
+  "protocol_sha256": "d02755b11b332e2eeab15604c295960bf5ed0083daa6822b24580fa8ba9eb963",
+  "completion": "FAILED_OR_UNKNOWN",
+  "stage": "ORIGINAL_FIXED_GRAPH_AND_CACHE",
+  "result": null,
+  "original_work": {
+    "complete_policy_DPs": 0,
+    "hidden_forward_calls": 0,
+    "hidden_forward_rows": 0,
+    "own_graphs": 0,
+    "own_optimal_DPs": 0,
+    "readout_forward_calls": 0,
+    "readout_forward_rows": 0,
+    "semantic_complete_rows": 0,
+    "semantic_physical_calls": 0
+  },
+  "original_arithmetic_audit": null,
+  "work": {
+    "model": {
+      "gzip_model_decodes_attempted": 1,
+      "gzip_model_decodes_completed": 1,
+      "input_bytes_verified": 172526,
+      "input_objects_attempted": 1
+    },
+    "original_seen_public_pin_checks": 1,
+    "seen_support_classifications_attempted": 2,
+    "staged_input_bytes_read": 9988732
+  },
+  "expected_head_calls": 3,
+  "expected_hidden_calls": 1,
+  "expected_calls_are_not_completed_calls": true,
+  "entropy_draws": 0,
+  "new_worlds": 0,
+  "production_promotions": 0,
+  "cost_before_packaging": {
+    "cpu": 0.769539,
+    "wall": 1.373570962001395
+  },
+  "error": {
+    "type": "KeyError",
+    "missing_key": "bytes",
+    "source_call_chain": [
+      "run_capacity.execute",
+      "own_context.load",
+      "data_contract.verify"
+    ],
+    "private_complete_error_sha256": "9f790701506b9a9f8d7adb76da1224aee79b6760dda067f1ef410eb3ff9e68f7",
+    "scope": "The semantic input mapping omitted the already pinned byte count before the original loader could construct a context."
+  }
+}

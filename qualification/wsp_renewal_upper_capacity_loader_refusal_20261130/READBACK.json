@@ -1,0 +1,128 @@
+{
+  "schema": "hepta-capacity-loader-failure-readback-v1",
+  "status": "ACTUAL_FAILURE_BEFORE_NUMERICAL_EVALUATION",
+  "execution_source": "4f7094a7814103997205a0e1809b00efd3434ca3",
+  "execution_protocol": {
+    "bytes": 24019,
+    "sha256": "d02755b11b332e2eeab15604c295960bf5ed0083daa6822b24580fa8ba9eb963"
+  },
+  "request": {
+    "bytes": 2726,
+    "sha256": "f2c30d500a08f0d096c62943e9da2262e90b2ab7c9310508262f7db043f3ee77"
+  },
+  "prior_failed_request": {
+    "bytes": 2726,
+    "sha256": "35f303a9b2d630e8f5f09fbec2bd2ecae6ba60b6fcd59143614e5d0b32aad56b",
+    "public_evidence_commit": "fbfb249fd8266fa2d87bd33f407990e261cde6c6"
+  },
+  "official_terminal": {
+    "state": "exited",
+    "exit_code": 1,
+    "capture_error": null,
+    "output_complete": true,
+    "new_identity_for_reviewed_seen_public_amendment": true,
+    "original_request_replayed": false
+  },
+  "owned_terminal": {
+    "terminal": "FAILED",
+    "child_exit_code": 1,
+    "child_signal": null,
+    "child_reaped": true,
+    "process_group_terminated": true,
+    "cleanup_certain": true,
+    "scientific_cost_complete": true
+  },
+  "artifacts": {
+    "launch": {
+      "bytes": 854,
+      "sha256": "e89181e87d569eed611f65fc6b19b7d0860517ed6f15766074900943fde66ea6"
+    },
+    "status": {
+      "bytes": 1430,
+      "sha256": "853fffeba33571d1b86a9c435301772f48ec0187a7dd81831828ccc9a63e1df8"
+    },
+    "summary": {
+      "bytes": 1162,
+      "sha256": "38881d2c6969869e55d9bf3c1f8003ea5756e5bee3fc8671a803065a9a4fda11"
+    },
+    "ledger": {
+      "bytes": 186,
+      "sha256": "4811618c2b24545f3140d24c3e02042aa8b22bdd9b5428a2b72ba85bab8e200d"
+    },
+    "receipt": {
+      "bytes": 5764,
+      "sha256": "4a4954191af54878869b6d51e1f18a23efb7bc5fb26ead6c5285009a82f34dfb"
+    },
+    "archive": {
+      "bytes": 3906,
+      "sha256": "c41e9b723fd213731f8cbba08dfa9614689a533a2a5fde562992607fdf9ab53a"
+    },
+    "process": {
+      "bytes": 937,
+      "sha256": "e4a8099e2b148e32f3870c579fd60d5b6e86ec1e17ea0fde0ecf653290bf25be"
+    },
+    "stderr": {
+      "bytes": 1320,
+      "sha256": "2f948374149e63f1d227751484b3ee17c25f8f5f29e52d9fa57b96075193e43a"
+    },
+    "source_preparation": {
+      "bytes": 607,
+      "sha256": "ac339a210b93d07593f1fadc7a4b91cf790873348abe31ef72f9eb8f3d249eed"
+    },
+    "member_manifest": {
+      "bytes": 408,
+      "sha256": "a18deb341c0b3c84c3fd8cbc431f78b27ca39ab5aa38c0b7b803706377620a8d"
+    }
+  },
+  "whole_archive_readback": {
+    "complete_zip_bytes_verified": true,
+    "members": 4,
+    "all_member_crc_size_sha_verified": true,
+    "external_receipt_and_ledger_byte_equal": true,
+    "unconfirmed_directories_excluded": [],
+    "new_scientific_calls": 0
+  },
+  "actual_cost": {
+    "science_waited_cpu_seconds": 0.9542279999999999,
+    "science_wall_seconds": 1.6543683709969628,
+    "outer_self_cpu_cumulative": 0.06974,
+    "wall_before_outer_receipt": 1.6641242309997324,
+    "outer_post_receipt_tail_cpu": null,
+    "outer_post_receipt_tail_wall": null,
+    "source_preparation": {
+      "self_cpu_cumulative": 0.040758,
+      "wall_after_imports": 1.3090340810013004
+    },
+    "source_preparation_scope": "Self cumulative CPU; wall begins after standard-library imports. Transport/controller overhead is not inferred as zero."
+  },
+  "fixed_case": {
+    "fit": 11,
+    "world_index": 62,
+    "states": 437,
+    "full_original_public_canonical_bytes": 934,
+    "full_original_public_canonical_sha256": "71ae9b8de486525d7f1a0137615a4486f92905f3a799912a6ce48b5036e0be7a",
+    "original_public_pin_passed": true,
+    "numeric_schedule_classification": "IID",
+    "original_graph_bytes_unchanged": true,
+    "original_packets_not_opened": true
+  },
+  "outcome": {
+    "capacity_measurement_completed": false,
+    "semantic_calls": 0,
+    "hidden_calls": 0,
+    "head_calls": 0,
+    "policy_dps": 0,
+    "exact_certificates": 0,
+    "new_worlds": 0,
+    "entropy_draws": 0,
+    "model_decodes": 1,
+    "existing_hidden_cache_loaded": true
+  },
+  "followup": {
+    "not_an_execution_authorization": true,
+    "minimum_fix": "Pass the frozen bytes field together with path and sha256 to the actual original six-source loader.",
+    "require_real_original_loader_control": true,
+    "fresh_cloud_entry_already_passes_bytes": true,
+    "old_attempts_unchanged": true
+  }
+}
