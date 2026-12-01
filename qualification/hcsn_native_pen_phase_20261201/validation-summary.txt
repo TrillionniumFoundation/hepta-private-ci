@@ -1,0 +1,28 @@
+{"phase": "complete", "command": ["just", "clippy", "-p", "codex-hepta-agentd", "--offline", "--lib"], "exit_code": 0, "elapsed_seconds": 13.091291848017136}
+ Nextest run ID f31c774c-7045-4f41-a43d-691602d5ae1f with nextest profile: local
+        PASS [   0.120s] codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::native_preserves_committed_but_unacknowledged_receipt_on_real_witness_failure
+        PASS [   0.126s] codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::native_readiness_and_actual_fleet_generation_fence_every_request
+        PASS [   0.131s] codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::native_queue_is_bounded_and_cancelling_a_waiter_preserves_admitted_work
+        PASS [   0.132s] codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::native_reads_the_existing_product_sink_and_appends_ms_signed_outcome
+        PASS [   0.135s] codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::native_config_rejects_a_different_writer_with_identical_trust
+        PASS [   0.173s] codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::native_queued_signature_expiry_is_checked_at_owner_use
+        PASS [   0.211s] codex-hepta-agentd shared_terminal_runtime::pen_tests::rejection::pen_loaded_adapter_rechecks_owner_dataset_withdrawal_and_permanently_closes
+        PASS [   0.237s] codex-hepta-agentd shared_terminal_runtime::pen_tests::rejection::pen_registered_finite_overflow_emits_no_logits_and_destroys_handle
+        PASS [   0.240s] codex-hepta-agentd shared_terminal_runtime::pen_tests::pen_current_registry_corruption_never_falls_back_to_cached_bytes
+        PASS [   0.367s] codex-hepta-agentd shared_terminal_runtime::pen_tests::pen_signed_cold_load_executes_raw_cells_and_source_revocation_destroys_handle
+    native owner raw rows=8 max_scalar_logit_abs=0
+        PASS [   0.403s] codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::training::native_original_sink_to_bound_training_publication_load_and_current_use
+        PASS [   0.826s] codex-hepta-agentd shared_terminal_runtime::pen_tests::rejection::pen_rejects_signed_wrong_family_source_normalization_and_nonfinite_payload
+        PASS [   1.157s] codex-hepta-agentd shared_terminal_runtime::pen_tests::pen_manifest_queue_and_shared_resident_capacity_are_bounded
+        PASS [   2.125s] codex-hepta-agentd intuition_policy::shared_terminal_runtime_tests::historical::native_lost_reply_remains_exactly_queryable_after_original_evidence_expires
+        PASS [   3.151s] codex-hepta-agentd shared_terminal_runtime::pen_tests::rejection::pen_manifest_expiry_after_load_closes_the_live_runtime_handle
+     Summary [   3.153s] 15 tests run: 15 passed, 219 skipped
+{"phase": "complete", "command": ["just", "test", "-p", "codex-hepta-agentd", "--lib", "--offline", "-E", "test(shared_terminal_runtime)", "--success-output", "immediate"], "exit_code": 0, "elapsed_seconds": 411.31406254001195}
+ Nextest run ID a5b0e1b1-2d85-4aa1-9b51-e95613b491c7 with nextest profile: local
+        PASS [   0.003s] codex-hepta-neuron::hcsn_pen_phase constant_drive_matches_independent_analytic_hit_and_reset_solution
+        PASS [   0.003s] codex-hepta-neuron::hcsn_pen_phase rejects_bad_raw_coordinates_and_finite_arithmetic_overflow
+        PASS [   0.003s] codex-hepta-neuron::hcsn_pen_phase evaluates_real_raw_traces_against_frozen_scalar_outputs
+    frozen raw rows=8 scalar max_logit_abs=0
+        PASS [   0.006s] codex-hepta-neuron::hcsn_pen_phase rejects_mismatched_identity_layout_and_invalid_model_fields
+     Summary [   0.006s] 4 tests run: 4 passed, 0 skipped
+{"phase": "complete", "command": ["just", "test", "-p", "codex-hepta-neuron", "--test", "hcsn_pen_phase", "--offline", "--success-output", "immediate"], "exit_code": 0, "elapsed_seconds": 6.261613659997238}

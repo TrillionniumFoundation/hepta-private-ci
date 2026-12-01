@@ -1,0 +1,10 @@
+{"phase": "complete", "command": ["nice", "-n", "10", "just", "fix", "-p", "codex-hepta-agentd", "--offline", "--lib"], "exit_code": 0, "elapsed_seconds": 128.3909536949941}
+{"phase": "complete", "command": ["just", "fmt"], "exit_code": 0, "elapsed_seconds": 1.3110512949933764}
+{"phase": "complete", "command": ["git", "diff", "--check"], "exit_code": 0, "elapsed_seconds": 0.046319978981046006}
+{"phase": "complete", "command": ["nice", "-n", "10", "just", "clippy", "-p", "codex-hepta-agentd", "--offline", "--lib"], "exit_code": 0, "elapsed_seconds": 131.03595079798833}
+{"phase": "complete", "command": ["just", "fmt"], "exit_code": 0, "elapsed_seconds": 0.3950087270059157}
+{"phase": "complete", "command": ["git", "diff", "--check"], "exit_code": 0, "elapsed_seconds": 0.005231624003499746}
+Original fix restored two unrelated lint suggestions before formatting.
+The follow-up restricts only a cfg(test) field; all 19 final source pins were verified remotely.
+The introduced private_interfaces warning is absent from the final Clippy log.
+Behavior tests were not rerun after fix/fmt.

@@ -1,0 +1,382 @@
+{
+  "schema": "hepta.hcsn.native-pen-owner-verification.v1",
+  "base_commit": "a50fce5fce9a09bfc276b37dcb9f56bd179d8ab4",
+  "base_tree": "955e4078c7b73c7963d1ca24f262e8cd2d3b8e81",
+  "scope": "Existing frozen 610-parameter 24-cell HCSNPD01 model in the real configured Agentd terminal owner. No new trainer, receipt, live adoption, or smooth-circle quality claim.",
+  "source_files_tested": [
+    {
+      "path": "codex-rs/hepta-agentd/BUILD.bazel",
+      "sha256": "5737b15cb978ebcd24450ce0fb87767c473b69d1582a7c531bcdd0ba8548392d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/hcsn_pen_model.rs",
+      "sha256": "d737960de72f63a7f10e5a33feab688938b0135b334dc6731af0830b840ba8c4"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/hcsn_pen_runtime_rejection_tests.rs",
+      "sha256": "cae588979ae744da1649c1aeae84c61b4a7923c1da60a8e01e53dcc68cfa5261"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/hcsn_pen_runtime_test_support.rs",
+      "sha256": "442fe439c5a4a9317e7119d5af993d8baf5299e66d534ec67bc83c3aad618a39"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/hcsn_pen_runtime_tests.rs",
+      "sha256": "5e640c9beb60d6d9fcf3235d0af40874fe15a18da51afea9046b52f2d5f8bbb3"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "sha256": "08196b94021d9da054c8db4459c49e4a3a364300e9ce214f0610031678295863"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "bfc12c4027af0d0510597349dd417e59d909550cfee509110d4ea222836193e1"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_pen_runtime.rs",
+      "sha256": "51ca7d5c7bed48e848e8a5311e0a174037c25566db549626fb5433187ee205ef"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "sha256": "6c92a2818c2180d339392ed5873bce1445466f61ae843b72b7c3fe459c2641aa"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "sha256": "4b5b4e66d0393f46c0ed87d21ba9c1b855e44cc0204fea9568c745992e923067"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "sha256": "f9971aa98ace416df0dca4036afc85821b293950131779469358959c2945e3ed"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "sha256": "8f65a85e8a5a855458eaf18de101837d76dd9a41d615e78f79a2a3f3a520e1ff"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/BUILD.bazel",
+      "sha256": "3153878dfe67ff91f07f65bc0437a3a631df088f12432b2c1324e60ccaff4e16"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1-rows.bin",
+      "sha256": "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin",
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.md",
+      "sha256": "210a5e65fd28ad203ed53f654fbc3c20f436046a25a44540c8f494c49c930c58"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+      "sha256": "3cefcb09577644c478134de35900db6a9030b2da1b0513a17fa40a4674d14c69"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "9cbfbcd3ce4c01a7c36798fa78ced9fc108cd668242f7b2ce5410971f21bbb54"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/hcsn_pen_phase.rs",
+      "sha256": "dd1d0a27a133abcf8cb422f6219ab58d9d142b28dcf377eea66f7fcb86dbede8"
+    }
+  ],
+  "validation": [
+    {
+      "command": [
+        "just",
+        "clippy",
+        "-p",
+        "codex-hepta-agentd",
+        "--offline",
+        "--lib"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 13.091291848017136
+    },
+    {
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "--offline",
+        "-E",
+        "test(shared_terminal_runtime)",
+        "--success-output",
+        "immediate"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 411.31406254001195,
+      "test_seconds": 3.153,
+      "passed": 15,
+      "failed": 0,
+      "filtered_out": 219,
+      "new_tests": 7,
+      "existing_tests": 8,
+      "run_id": "f31c774c-7045-4f41-a43d-691602d5ae1f"
+    },
+    {
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--test",
+        "hcsn_pen_phase",
+        "--offline",
+        "--success-output",
+        "immediate"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.261613659997238,
+      "test_seconds": 0.006,
+      "passed": 4,
+      "failed": 0,
+      "filtered_out": 0,
+      "run_id": "a5b0e1b1-2d85-4aa1-9b51-e95613b491c7"
+    }
+  ],
+  "fixture": {
+    "model_bytes": 10664,
+    "model_sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+    "raw_rows_bytes": 500,
+    "raw_rows_sha256": "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10",
+    "raw_indices": [
+      0,
+      1,
+      24,
+      512,
+      1313,
+      1790,
+      2048,
+      3497
+    ],
+    "raw_coordinates_per_row": 16,
+    "observed_maximum_scalar_logit_difference": 0.0,
+    "class_and_spike_count_match": true
+  },
+  "log": {
+    "raw_bytes": 426873,
+    "raw_sha256": "592a18d40de024152e633ae3184dd1b60b810fca6c6fd5ea796575f49646b3ca",
+    "gzip_bytes": 42254,
+    "gzip_sha256": "cf441d66f57da658913821d971f8f1f3d8f09efd9a6072277d7d58b8497e06ee",
+    "compression": "lossless gzip, mtime=0; CR and ANSI bytes preserved",
+    "session_id": "dpty-698536060ad4ba722d4d58be91850fe8adcd1cae5c292c07ce454213e9c99641",
+    "archive_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/terminals/dpty-698536060ad4ba722d4d58be91850fe8adcd1cae5c292c07ce454213e9c99641/output.log"
+  },
+  "final_formatting": {
+    "status": "passed",
+    "original_session_id": "dpty-17ef81f92ba75acd69ea1763f8c5bea4718cfbfb791136ac0a07ca4b3978f615",
+    "original_exit_code": 0,
+    "original_output_complete": true,
+    "original_commands": [
+      {
+        "phase": "complete",
+        "command": [
+          "nice",
+          "-n",
+          "10",
+          "just",
+          "fix",
+          "-p",
+          "codex-hepta-agentd",
+          "--offline",
+          "--lib"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 128.3909536949941
+      },
+      {
+        "phase": "complete",
+        "command": [
+          "just",
+          "fmt"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 1.3110512949933764
+      },
+      {
+        "phase": "complete",
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.046319978981046006
+      }
+    ],
+    "original_log": {
+      "file": "final-format.log.gz",
+      "raw_bytes": 99240,
+      "raw_sha256": "c189b896ef9fa023f790b1bdf84b25ea6e7fdd515c90b3ea3fb19d04f8ef0922",
+      "gzip_bytes": 13834,
+      "gzip_sha256": "caaa4a65ae2cf74de35008eb0ce254d9589545c8c5fad4a89a79aa2b146d3eba"
+    },
+    "unrelated_lint_fixes_restored_before_fmt": [
+      "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs"
+    ],
+    "post_test_change_review": "All 975 lines of the original formatter diff were read: whitespace, trailing commas, import/module sorting, BUILD attribute order and final newline only. Numerical operations, conditions and assertions were retained.",
+    "fixture_visibility_followup": {
+      "session_id": "dpty-c2ed13149e151ebf68c84af0cfa4cf4a0c44099018d969a46af3e7e65a295fa5",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "change": "pub signing: Signing -> pub(super) signing: Signing",
+      "reason": "The shared cfg(test) Fixture became crate-visible; its existing Signing type remains restricted to the original parent test module. New HCSN tests do not use this field. Narrowing the field removes a private_interfaces warning without widening signer access.",
+      "behavior_tests_rerun": false,
+      "exit_code": 0,
+      "output_complete": true,
+      "commands": [
+        {
+          "phase": "complete",
+          "command": [
+            "nice",
+            "-n",
+            "10",
+            "just",
+            "clippy",
+            "-p",
+            "codex-hepta-agentd",
+            "--offline",
+            "--lib"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 131.03595079798833
+        },
+        {
+          "phase": "complete",
+          "command": [
+            "just",
+            "fmt"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.3950087270059157
+        },
+        {
+          "phase": "complete",
+          "command": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.005231624003499746
+        }
+      ],
+      "log": {
+        "file": "visibility-check.log.gz",
+        "raw_bytes": 103884,
+        "raw_sha256": "c70650a5706583570f670d2a38381ce1d17a6c633bb2b3f2a2259149326a670b",
+        "gzip_bytes": 14256,
+        "gzip_sha256": "8c946644a800ad9a0311a153a09097e42f64c7f112bebbba720768bef63ee449"
+      },
+      "private_interfaces_warning_removed": true,
+      "all_nineteen_final_source_pins_verified": true
+    },
+    "tested_to_final_patch": {
+      "file": "formatting-diff.patch.gz",
+      "raw_bytes": 43399,
+      "raw_sha256": "b715cfa408ad4e65e8ad55b76b5841a7e8840621606453b0a84b921c7c6adebc",
+      "gzip_bytes": 8569,
+      "gzip_sha256": "fc188be0228f0c09708b96cbae649a8278f5c864e1792d5441bd82d7b8b01bc2",
+      "scope": "Mechanical formatting plus the one explicitly described cfg(test) visibility restriction. No behavior tests rerun after fix/fmt."
+    }
+  },
+  "limitations": [
+    "No full required GitHub CI or Bazel execution claim.",
+    "Synthetic test signers and frozen model publication do not attest a new training run.",
+    "Dataset withdrawal uses the existing host-owned monotonic installation API; no untrusted update RPC is added.",
+    "Source and signed registry checks are point-in-time reads; numeric advice remains DENY_ALL and supplies no atomic final-use effect boundary.",
+    "The original full scalar-versus-ATen discrepancy is retained: one class disagreement among 3498 inputs; this eight-row migration comparison does not claim ATen equivalence.",
+    "Raw HCSNPD01 input is one bounded eight-point trace with zero initial state; this stage does not add resumable streaming state or a default model selection."
+  ],
+  "toolchain": {
+    "repository_pin": "1.96.0",
+    "pin_path": "codex-rs/rust-toolchain.toml",
+    "pin_sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+    "unchanged_from_base": true,
+    "observed_clippy_diagnostic_version": "rust-1.96.0",
+    "ci_scope_note": "This main checkout uses its own 1.96.0 pin; it is separate from the older research branch Cargo-deny job pinned to Rust 1.95.0.",
+    "observed_rustc_version": "rustc 1.96.0 (ac68faa20 2026-05-25)"
+  },
+  "source_files_final": [
+    {
+      "path": "codex-rs/hepta-agentd/BUILD.bazel",
+      "sha256": "11d02bb69906cef3ec0440aaefa44180f5198c1a328a27da671c37d906237503"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/hcsn_pen_model.rs",
+      "sha256": "7dce795f6054ac0813b7e4ed5e851093f17732ad01da9ad9e423085963d26041"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/hcsn_pen_runtime_rejection_tests.rs",
+      "sha256": "2e0913e16a207910d7c5d5f1a7910a4b8bb6306ec07d2df67b13c4090ab48dbb"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/hcsn_pen_runtime_test_support.rs",
+      "sha256": "2f9df9d4ee3c492e2063afe2172f9dc95fdc5914a51d538ced04f4083c3671cf"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/hcsn_pen_runtime_tests.rs",
+      "sha256": "f252312c743ec149879e4f5848829ee2058472dfb7942033775e4bd6b380dae5"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "sha256": "08196b94021d9da054c8db4459c49e4a3a364300e9ce214f0610031678295863"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "65424513f234755929b0cb10d3b450b8a1effb9c82196a7e940771f65d17dff2"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_pen_runtime.rs",
+      "sha256": "b9afe18aa4c2cbf4551c14a40003d4a1ac2e8cf824b13bf51abe8b5b29cdb59a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "sha256": "61eeefe5f45a82a5ebe13bd1ba64d1c6107ab8f51c4ed8bca29475f26f312b82"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "sha256": "4b5b4e66d0393f46c0ed87d21ba9c1b855e44cc0204fea9568c745992e923067"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "sha256": "6ccfd9b2fdaaf8b7727d99f4c284fc7fabad2e41499a5f8b3595ce104163c3fb"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "sha256": "9e12b386914040ee2d3d51ab21627df336c7d65b0d61dc73b601750036e0ff04"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/BUILD.bazel",
+      "sha256": "3153878dfe67ff91f07f65bc0437a3a631df088f12432b2c1324e60ccaff4e16"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1-rows.bin",
+      "sha256": "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin",
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.md",
+      "sha256": "210a5e65fd28ad203ed53f654fbc3c20f436046a25a44540c8f494c49c930c58"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+      "sha256": "3cefcb09577644c478134de35900db6a9030b2da1b0513a17fa40a4674d14c69"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "9cbfbcd3ce4c01a7c36798fa78ced9fc108cd668242f7b2ce5410971f21bbb54"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/hcsn_pen_phase.rs",
+      "sha256": "dd1d0a27a133abcf8cb422f6219ab58d9d142b28dcf377eea66f7fcb86dbede8"
+    }
+  ]
+}
