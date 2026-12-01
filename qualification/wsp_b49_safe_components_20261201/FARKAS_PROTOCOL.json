@@ -1,0 +1,14 @@
+{
+  "schema":"hepta-B49-fixed-proposal-posthoc-infeasibility-certificate-v1",
+  "status":"FROZEN_AFTER_SINGLE_EDIT_PROPOSAL_FAILED_AND_BEFORE_CERTIFICATE_SOLVE",
+  "original_protocol_commit":"895c87538b0c4d5031b9ac0ea296db1ae196a2cf",
+  "observed_failure":"Exactly one prescribed minimum-L1 edit proposal returned numerical infeasibility, with no checkpoint. No alternate edit target or candidate is generated.",
+  "purpose":"Independently certify the same fixed dyadic linear proposal cells, not search for a new weight edit.",
+  "construction":"One phase-I linear program min tau subject to A beta - tau <= b, tau>=0, with the identical fixed B49 halfspaces. scipy highs-ds, primal/dual tolerances1e-9, time_limit120s. Extract strictly positive -inequality_marginals; solve A_support^T lambda=0 and sum(lambda)=1 by exact Fraction Gaussian elimination. No support threshold, target change, retry, or edited checkpoint.",
+  "acceptance":"All exact lambda>=0, exact sum(lambda)=1, each exact weighted coefficient zero, and exact weighted bound sum<0. If any condition fails, the infeasibility claim remains unproven. The proof alone is sum inequalities: 0 <= negative.",
+  "readback":"Independently reconstruct every witness row from archived X85 and the original checkpoint; recompute original hidden words, actual legal action, exact source-law Q_KEEP, the chosen safe connected component, threshold/pad/outward rule, and exact target constraint. Verify the integer/rational contradiction independently of LP status.",
+  "boundary":"The certificate covers these chosen, dyadic rounded proposal halfspaces. It does not certify infeasibility of disconnected safe action unions, all rounded sigmoid implementations, body edits, other targets, joint B/Q edits, new worlds, market improvement, or arbitrary globally beneficial policies with negative one-step KEEP advantage.",
+  "extra_diagnostic":"If the target row has a positive multiplier, derive an exact bound on the target affine logit implied by the other fixed component constraints. Report whether it excludes merely the chosen2^-20 margin or also crossing zero in the ideal real selector.",
+  "science_seed_draws":0,
+  "edit_candidate_solver_calls_after_failure":0
+}
