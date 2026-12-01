@@ -50,7 +50,11 @@ they are not model-training benchmarks, and nested intervals must not be added.
 
 ## Independent readback
 
-Both original ZIP files and complete original job logs are retained unchanged.
+Both original ZIP files are retained unchanged. Complete original job logs are
+stored in standard lossless gzip containers; exact decompressed lengths and
+SHA-256 values are recorded. Plaintext originals remain reachable at commit
+9313a6013093576c5b639777ccfe78a0f61cd1e9. Actual gzip roundtrips preserve every
+original byte, including timestamp whitespace.
 The read-only inspector verifies every manifest entry, actual Git commit/tree,
 full declared selected-source coverage, original raw test output, required
 control names, original test/fix/format arguments, source continuity and both
