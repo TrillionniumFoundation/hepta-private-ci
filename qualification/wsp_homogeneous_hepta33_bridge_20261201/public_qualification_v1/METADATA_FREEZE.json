@@ -1,0 +1,93 @@
+{
+  "schema": "hepta33-public-metadata-freeze-v1",
+  "draft_commit": "2dfffc042af08e8fa4357a61ce12eb53b83b6c46",
+  "unchanged_executable_sources": {
+    "source/lib.rs": {
+      "bytes": 233,
+      "sha256": "7b8af3ec192adf71532886e0bb2357d635e8031cd75c424cadbb9a12cea31bf6"
+    },
+    "source/law_adapter.rs": {
+      "bytes": 13069,
+      "sha256": "40d7f30c6e8c3805aff3ed203b3e8fcc844034696f080189584df0387099157c"
+    },
+    "source/wide_dyadic.rs": {
+      "bytes": 13026,
+      "sha256": "19d87f70a9148b5b0fb0ed01cd8a5348758aa622fd480c612a325118d7b23aaa"
+    },
+    "source/exact_maps.rs": {
+      "bytes": 14296,
+      "sha256": "e09d93d0a2e1293515ce904462d9b95eb7c0e39e1aa1bdc87cd29e09815c7c29"
+    },
+    "source/public_controls.rs": {
+      "bytes": 14660,
+      "sha256": "22d9190ba306546459e3a3ac87828724dd6467a93ef3beeabdf714025b32b6dc"
+    },
+    "run_official.py": {
+      "bytes": 24132,
+      "sha256": "fc23af3457f5e32c2c3441bf3a09bf63f0d14b0ccb51a06e7728dee15e4c70c2"
+    }
+  },
+  "unchanged_dependency_sources": {},
+  "unchanged_math_commit": "5b84f3e460e8deb3810e4d2e6a9668fcc90cfe55",
+  "changed_fields": {
+    "status": {
+      "before": "DRAFT_NOT_AUTHORIZED_NOT_RUN",
+      "after": "FROZEN_FOR_ONE_PUBLIC_NATIVE_CONTROL_RUN"
+    },
+    "automatic_execution_authorized": {
+      "before": false,
+      "after": true
+    },
+    "owner_source_commit": {
+      "before": null,
+      "after": "2dfffc042af08e8fa4357a61ce12eb53b83b6c46"
+    },
+    "one_execution_authorization": {
+      "before": null,
+      "after": {
+        "review_path": "ROOT_OWNER_REVIEW.json",
+        "bytes": 2181,
+        "sha256": "db3b42a99a9ad74550508f97372a483b389847ad70372d8f1b2b618547ab6550",
+        "source_draft_commit": "2dfffc042af08e8fa4357a61ce12eb53b83b6c46",
+        "maximum_runs": 1,
+        "maximum_attempts": 1,
+        "root_authorized_metadata_and_unique_branch": true,
+        "full_GET_before_activation": true,
+        "automatic_retry": false
+      }
+    },
+    "proposed_workflow.freeze_output_path": {
+      "before": null,
+      "after": "workflow.FROZEN.yml"
+    },
+    "proposed_workflow.requires_final_root_delta_review": {
+      "before": true,
+      "after": false
+    },
+    "proposed_workflow.activation_gate": {
+      "before": null,
+      "after": "Root review recorded; exact immutable metadata and source readback required before creating one fixed execution branch."
+    }
+  },
+  "added_files": {
+    "ROOT_OWNER_REVIEW.json": {
+      "bytes": 2181,
+      "sha256": "db3b42a99a9ad74550508f97372a483b389847ad70372d8f1b2b618547ab6550"
+    },
+    "NATIVE_PROTOCOL.json": {
+      "bytes": 12907,
+      "sha256": "4e5ba1a75212ec81f0c0484adccbea0ef129abc3630ca1a15680298ddfa000a8"
+    },
+    "workflow.FROZEN.yml": {
+      "bytes": 1872,
+      "sha256": "c16aabed5904316be2d25a980e4ddcec0a852ee46635e15a4cdec06b49a42a78"
+    }
+  },
+  "workflow_change": "Exactly one DRAFT_PROTOCOL_SHA_NOT_EXECUTABLE token replaced with the frozen protocol complete SHA; no command/branch/budget changed.",
+  "Rust_changed": false,
+  "runner_changed": false,
+  "new_control_cases": 0,
+  "new_execution_at_freeze": 0,
+  "private_inputs": 0,
+  "trigger_branch_not_yet_created": true
+}
