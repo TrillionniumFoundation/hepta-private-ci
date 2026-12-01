@@ -1,0 +1,206 @@
+{
+  "schema": "hepta.public-ptq-weight-only.protocol.v1",
+  "status": "DRAFT_NOT_EXECUTED",
+  "future_entry_required_status": "FROZEN_FOR_ONE_PUBLIC_WEIGHT_ONLY_AUDIT",
+  "scientific_execution_count": 0,
+  "array_decode_count": 0,
+  "provider_calls": 0,
+  "authority": {
+    "repository": "urbste/weight-space-programming-ptq",
+    "ref": "6d5f1385a22b5f61395f4fe7a9d39f48405a6dd8",
+    "license": "MIT",
+    "paper": "https://arxiv.org/abs/2611.33031v1"
+  },
+  "original_inputs": {
+    "float32_folded.npz": {
+      "bytes": 84126,
+      "sha256": "296deb8edbc5fcc36aa3f01296702b382259c14837b3def6ed392ef7e0fa4e76"
+    },
+    "rtn_int4.npz": {
+      "bytes": 85796,
+      "sha256": "1817cb09157236e919fd024a52b930966722a0e3eb7a19e1a971b4205eb2ce40"
+    },
+    "opus_int4.txt": {
+      "bytes": 25941,
+      "sha256": "9592b96d65c800606ef808cc39f0031ad9e55c1998346a531c28df9afed67023"
+    }
+  },
+  "source_files": {
+    "source/ptq_audit.py": {
+      "bytes": 12732,
+      "sha256": "e46e9c3eb8e2c9074d7da801b164c4d93528b63a1d7317f197ebf74af46302da"
+    },
+    "source/author_subset.py": {
+      "bytes": 2326,
+      "sha256": "59ef5b657ecfb2774d179a60071921e465eeddc2b485a4c0c8ce21f9a65e45c6"
+    },
+    "source/input_reader.py": {
+      "bytes": 2769,
+      "sha256": "40823e843ff38e1f51531f2bd220b766ce3e10b015dbd69c30f317ea0c58df28"
+    },
+    "source/run.py": {
+      "bytes": 12150,
+      "sha256": "d2e70485a3a862374b07e07e8153b0e6af13705181bc266799743d28636d7730"
+    },
+    "author/quant.py": {
+      "bytes": 3409,
+      "sha256": "0d17e88faf172f091dae5e89e8ea6f22adcf65f22f94edd3e1dfc8fe2d0704fc"
+    },
+    "author/eval_llm.py": {
+      "bytes": 5096,
+      "sha256": "02f47052f8e8b832761566ed04246ae12d7e673770644126e3ef0ae320d3c8c1"
+    },
+    "author/eval_layerwise.py": {
+      "bytes": 2469,
+      "sha256": "a6f6d4e8d271d6eade7284ecfad0e7a63fa75b337fa49d7d1e0a1091064c450a"
+    },
+    "author/reference_methods.py": {
+      "bytes": 6892,
+      "sha256": "915c92748655e486048aebbe1c123617aebbd1b2e970dde5b98d6955f2aaeb4b"
+    }
+  },
+  "method": {
+    "bits": 4,
+    "layers": [
+      "conv1",
+      "conv2",
+      "conv3",
+      "conv4",
+      "fc"
+    ],
+    "native_quantized_arms": [
+      "RTN",
+      "P2_STORED",
+      "DET_CONV",
+      "DET_CONV_FC"
+    ],
+    "original_shapes": {
+      "conv1": [
+        8,
+        3,
+        3,
+        3
+      ],
+      "conv2": [
+        16,
+        8,
+        3,
+        3
+      ],
+      "conv3": [
+        32,
+        16,
+        3,
+        3
+      ],
+      "conv4": [
+        48,
+        32,
+        3,
+        3
+      ],
+      "fc": [
+        10,
+        48
+      ]
+    },
+    "RTN": "Unchanged author rtn_quantize source-native F32; whole original q/scale/bias equality required.",
+    "P2": "Last source chunk block per ID; concatenate chunks 1..11 once, unchanged apply_edits, retain invalid-line report, no repair/new writer.",
+    "DET_CONV": "One unchanged author kernel_balance call on all four conv layers.",
+    "DET_CONV_FC": "One unchanged author fc_row_balance call on the already-returned conv endpoint; no repeated conv call.",
+    "post_audit": "Fraction exact ideal q*scale-w and observed native dequantized F32 word minus w for every group/arm; full coefficient arrays, sum/l1/l2 and all-real-h proportionality predicate.",
+    "selection": "No accuracy/metric-driven arm deletion, new patch or alternate method."
+  },
+  "protections": {
+    "all_arms": "All original scales and biases unchanged; codes finite int32 in [-7,7].",
+    "P2_STORED_and_DET_CONV": "All FC code words unchanged.",
+    "originals": "All input arrays unchanged at completion."
+  },
+  "source_derived_complete_census": {
+    "weights": 20280,
+    "conv_groups": 2200,
+    "fc_rows": 10,
+    "native_rtn_calls": 1,
+    "stored_apply_calls": 1,
+    "complete_conv_helper_calls": 1,
+    "complete_fc_helper_calls": 1,
+    "dequant_calls": 4,
+    "exact_group_arm_reports": 8840,
+    "exact_residual_coefficients": 162240,
+    "native_internal_iterations": "Unmeasured; not inferred from helper group counts."
+  },
+  "runtime": {
+    "python_implementation": "CPython",
+    "python_range": ">=3.11,<3.15",
+    "numpy_range": ">=2.0,<3.0",
+    "platform": "Linux x86_64 little-endian",
+    "basis": "Author pyproject requires NumPy>=2.0; this is an API admission range, not the author's exact numeric capsule.",
+    "record_before_after": [
+      "python version/executable wholeSHA",
+      "NumPy version/extension wholeSHA",
+      "NumPy CPU feature report",
+      "error policy",
+      "CPU affinity",
+      "four thread-pool environment variables"
+    ],
+    "author_profile_reproduced": false,
+    "hardware_RN_gradual_certified": false,
+    "threads": 1
+  },
+  "limits": {
+    "body_cpu_seconds": 90,
+    "body_wall_seconds": 120,
+    "child_rlimit_cpu": [
+      90,
+      95
+    ],
+    "child_rlimit_as_bytes": 2147483648,
+    "child_rlimit_fsize_bytes": 67108864,
+    "journal_bytes": 50331648,
+    "result_reserve_bytes": 16777216,
+    "minimum_free_bytes": 201326592
+  },
+  "external_owner_proposal": {
+    "status": "NOT_IMPLEMENTED_OR_AUTHORIZED",
+    "whole_cpu_seconds": 100,
+    "whole_wall_seconds": 150,
+    "ordinary_child_required": true,
+    "terminal": "Same unique request; exact child exit/reap/cleanup, wait4-inclusive whole cost, archive full CRC/SHA after known closure.",
+    "nested_costs": "Do not add child's reported process CPU to waited whole CPU again.",
+    "unmeasured_tail": "Self result write/interpreter tail must be covered by outer wait4, otherwise remain unknown."
+  },
+  "retention": {
+    "journal": "Create-only full original bytes and returned ndarray words/JSON; fsync before callback acknowledgement.",
+    "failure": "Retain last confirmed journal offset/SHA and any unconfirmed tail; no rewrite, retry or alternate identity.",
+    "scope": "Returned whole helper outputs; not an invented trace of internal allocations/iterations before a helper returned.",
+    "complete": "Completed bounded arithmetic and all declared source/protection/census gates; not an accuracy or NDU theorem."
+  },
+  "missing_execution_gates": [
+    "Root/peer source review",
+    "Separately frozen ordinary external owner and original request",
+    "Final existing authorized Kaggle/Colab or other approved execution profile",
+    "Authenticated transport of exactly the three public data files"
+  ],
+  "other_tasks": {
+    "full_CIFAR_five_arm": "Separate DRAFT in REPLAY_PLANS.md; no download or forward authorized.",
+    "restricted_AdaRound": "Separate optional calibrated gradient DRAFT; not part of weight-only execution.",
+    "bundle_controls": "Already completed unrelated public controls; not reused as PTQ qualification."
+  },
+  "forbidden": [
+    "dataset reads",
+    "neural forward",
+    "new LLM/editor",
+    "training",
+    "test-based selection",
+    "private Hepta inputs",
+    "new solver",
+    "automatic retry or fallback"
+  ],
+  "claims": {
+    "new_author_accuracy_reproduction": false,
+    "all_input_classifier_improvement": false,
+    "optimal_rounding": false,
+    "Hepta_Q_NDU_transfer": false,
+    "source_preparation_only": true
+  }
+}
