@@ -1,0 +1,151 @@
+{
+  "budget_profile": {
+    "body_cpu_seconds": 5,
+    "body_wall_seconds": 20,
+    "entry_address_space_bytes": 268435456,
+    "entry_cpu_limits": [
+      8,
+      9
+    ],
+    "entry_file_size_bytes": 4194304,
+    "inherited_bootstrap_cpu": [
+      480,
+      485
+    ],
+    "parent_whole_limits_are_measured_acceptance": true,
+    "reason": "Every one of4590 pair records and fixed metadata is fsynced before core progress; the old core caps were a proposal, not a prior executed profile.",
+    "supersedes_unexecuted_core_proposed_2CPU_5wall": true
+  },
+  "counts": {
+    "actual_executions": 0,
+    "arrays_decoded_planned": 2,
+    "controls_executed": 0,
+    "finite_words_planned": 3672,
+    "model_head_exp_DP_calls": 0,
+    "new_worlds": 0,
+    "pairs_planned": 4590,
+    "planned_pair_records": 4590
+  },
+  "external_observer": {
+    "termination_wait_seconds": 5,
+    "wall_deadline_seconds": 35,
+    "whole_cpu_acceptance_seconds": 10,
+    "whole_wall_acceptance_seconds": 30
+  },
+  "family": {
+    "actions": 6,
+    "array_order": "C",
+    "decode_members": [
+      "scores.npy"
+    ],
+    "dtype": "<f8",
+    "no_extra_private_rows": true,
+    "no_scientific_forward": true,
+    "npz_members": [
+      "scores.npy",
+      "belief.npy",
+      "logits.npy"
+    ],
+    "order": "row/i/j lexicographic; i<j",
+    "pair_records": 4590,
+    "pairs_per_row": 15,
+    "rows": 306,
+    "shape": [
+      306,
+      6
+    ],
+    "total_words": 3672,
+    "words_per_array": 1836
+  },
+  "inputs": {
+    "new": {
+      "bytes": 17401,
+      "sha256": "c438eb3605f7ae8ead15c327ca631211a98ee34df6c24eb878335fa6d8ee5e04"
+    },
+    "old": {
+      "bytes": 17405,
+      "sha256": "b117c70888ff0154dd09775a3c110d22758e1fb9a0f12cfbbb6953791fd3399d"
+    },
+    "prior": {
+      "bytes": 9903,
+      "sha256": "04c07ff650f81ee0ed5fa7cca56f52f6864c7521416cb2fe7e2651d9eda18057"
+    }
+  },
+  "meaning": {
+    "actual_graph_masks_not_examined": true,
+    "all_pair_winners_equal_iff_same_lowest_index_argmax_for_every_common_nonempty_subset": true,
+    "finite_words_only": true,
+    "restricted_mask_family_only_sufficient": true,
+    "signed_zero_numeric_equal": true,
+    "weak_relation_equality_reported_separately": true
+  },
+  "owner_limits": {
+    "child_wall_seconds": 23,
+    "cleanup_wall_seconds": 5,
+    "whole_cpu_seconds": 10,
+    "whole_wall_seconds": 30
+  },
+  "retention": {
+    "all_input_originals_kept_at_frozen_paths": true,
+    "archive_bytes_max": 16777216,
+    "archive_members_max": 32,
+    "archive_only_after_complete_P_ALL_reap": true,
+    "each_pair_emit_fsynced_before_return": true,
+    "failure_result_preserves_core_work_and_current_returned_record": true,
+    "journal_bytes_max": 4194304,
+    "original_observer_unknown_own_stream_snapshot_not_qualification": true,
+    "required_free_bytes": 33554432,
+    "unknown_no_science_traversal": true
+  },
+  "schema": "hepta-saved-score-order-owned-protocol-v1",
+  "scope": [
+    "Original numeric235 exact-word FAILED is unchanged.",
+    "Finite numerical ordering uses only u64 integer keys, signed zero equality, and original score columns.",
+    "Pair winners identical iff all common nonempty subsets select the same lowest-ID argmax; actual masks are not read.",
+    "No claim about full32 worlds, score equality, utility equality, adoption, or market quality.",
+    "The new owner wrapper is source-only DRAFT until separately frozen and authorized; no tests are claimed."
+  ],
+  "selector": {
+    "bytes": 11788,
+    "function": "evaluate",
+    "path": "tools/hcsn/wsp_20261122_next/vendor/value_graph.py",
+    "ref": "def96748960a30eaf917bd43a368cfddddfd547f",
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "rule": "np.where(masks,scores,-np.inf).argmax(axis=1); lowest index on equal maxima",
+    "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+  },
+  "source_files": {
+    "external_wait.py": {
+      "bytes": 6665,
+      "sha256": "99585726e555f45547dea117a58c15b5b48f6a605650996a1a19abdd78420eeb"
+    },
+    "owned_process.py": {
+      "bytes": 12828,
+      "sha256": "1d7f22368b547c8bdf573502e53c019b8f64453de64394904d87de87dbfd9e1a"
+    },
+    "owner.py": {
+      "bytes": 8968,
+      "sha256": "2fa2d990e462aff32f71435ef151c36d4472fce8215b040d597695daee54efc1"
+    },
+    "run.py": {
+      "bytes": 6250,
+      "sha256": "ba04a8d5366fa19ccd9c6792a9fb355f59e2c74a7f6f8056df26cccb89669fe6"
+    },
+    "score_order.py": {
+      "bytes": 10109,
+      "sha256": "9ba0bf0f53c36f1ceff5987d7757b33966b1cf350eb9679ab90d9f7630004977"
+    }
+  },
+  "source_origin": {
+    "P_ALL_source": "Runtime272dd569cc16fd68fe6d6c1fcadc94c7a5d66849",
+    "core_commit": "131432635a6f875ecb78e362de5eee93e669d978",
+    "core_unchanged": true,
+    "original_DRAFT": {
+      "bytes": 2448,
+      "sha256": "2a24df2c6b9ff2eacefda5bae0791c808ac34357888bcc7c96870d0a22e74ad9"
+    },
+    "original_P_ALL_bytes_unchanged": true
+  },
+  "status": "DRAFT_SOURCE_REVIEW_ONLY_NOT_EXECUTABLE",
+  "study_identity": "wsp-saved-score-pair-order-first306-4cbd-v1"
+}
