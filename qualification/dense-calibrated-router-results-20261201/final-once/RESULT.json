@@ -1,0 +1,103 @@
+{
+  "adoption": false,
+  "authority": "DENY_ALL",
+  "candidate": "1/full",
+  "candidate_count": 1,
+  "consumer_use_verified": false,
+  "experiment_completed": true,
+  "final_loaded": true,
+  "final_pool_consumed": true,
+  "final_pool_sha256": "a7229c5b6dc2a0fd6c4c872cd3577f3e5b893f44f5f1fe4336e6a9d692997dd3",
+  "final_scored": true,
+  "foundation_model_claim": false,
+  "native_binary_sha256": "acc69d9d3eef03a0f8150ee3770c4cc0b6a9437ece4bded367d7a2747e455eaa",
+  "native_controls_passed": true,
+  "native_final_input_sha256": "005fbb92f14d97bef379d9c57f45c42e9a1d3b63218b612e10225b2ea268abdf",
+  "native_label_control": {
+    "native_total_nanos": 118773786,
+    "result_path": "evaluations/final-label-control/RESULT.json",
+    "result_sha256": "f4fd3e22d6cad85cbcad50ad71bf349d414f32d6396d86a3b8548aab1f0b5c75",
+    "score": {
+      "eligible": false,
+      "new_correct": 7,
+      "new_rows": 1909,
+      "old_correct": 42,
+      "old_regressions": 179,
+      "old_rows": 1914
+    }
+  },
+  "native_modes": {
+    "cut_child": {
+      "native_total_nanos": 128807788,
+      "result_path": "evaluations/final-cut_child/RESULT.json",
+      "result_sha256": "820993d6ca226bda7c551baaa50dbabff24221d4653d84a3bba41501c0a24e72",
+      "score": {
+        "eligible": false,
+        "new_correct": 0,
+        "new_rows": 1902,
+        "old_correct": 1828,
+        "old_regressions": 0,
+        "old_rows": 1921
+      }
+    },
+    "cut_parent": {
+      "native_total_nanos": 110758333,
+      "result_path": "evaluations/final-cut_parent/RESULT.json",
+      "result_sha256": "520f32eb5caff705b760d9b035e126d6f7883d07c33b656e3363e320a0b8ba9b",
+      "score": {
+        "eligible": false,
+        "new_correct": 1690,
+        "new_rows": 1902,
+        "old_correct": 1759,
+        "old_regressions": 108,
+        "old_rows": 1921
+      }
+    },
+    "intact": {
+      "native_total_nanos": 137339920,
+      "result_path": "evaluations/final-intact/RESULT.json",
+      "result_sha256": "32a3c60bea10430d9dfda8897de475e582cd693e51970ec9b170de248e8e4e45",
+      "score": {
+        "eligible": false,
+        "new_correct": 1564,
+        "new_rows": 1902,
+        "old_correct": 1773,
+        "old_regressions": 61,
+        "old_rows": 1921
+      }
+    },
+    "mismatch": {
+      "native_total_nanos": 130304293,
+      "result_path": "evaluations/final-mismatch/RESULT.json",
+      "result_sha256": "9fef87c1585bd72b49d520ae65d5be674e2d92fb40718f69ba9fe4d6dcb5af2d",
+      "score": {
+        "eligible": false,
+        "new_correct": 899,
+        "new_rows": 1902,
+        "old_correct": 1798,
+        "old_regressions": 53,
+        "old_rows": 1921
+      }
+    }
+  },
+  "post_final_threshold_change": false,
+  "primary": {
+    "eligible": false,
+    "new_correct": 1564,
+    "new_rows": 1902,
+    "old_correct": 1773,
+    "old_regressions": 61,
+    "old_rows": 1921
+  },
+  "primary_gate_passed": false,
+  "proof_of_useful_work_established": false,
+  "refits": 0,
+  "reselection": false,
+  "reward": false,
+  "schema": "hepta.digits-kernel-router.calibrated-final-result.v1",
+  "scope": "A successful primary gate is one fixed public image-domain retention/transfer result. It establishes no real-user learning, multiple-teacher language transfer, learned topology, foundation-model capability or production useful-work reward.",
+  "selected_sha256": "e6dac557c9d1bdc892b512dfe972ba95a754ce2bd006f98ac6de3caffe91992f",
+  "selection_publication_commit": "6b7d2311ebdb9ce29625a193d17c244f01ebac02",
+  "source_commit": "30d4f13e517ffad9e72efd46b8f63c6517e74250",
+  "threshold_q24": -541442
+}
