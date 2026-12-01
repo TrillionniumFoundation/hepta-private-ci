@@ -13,15 +13,32 @@
   "fixed_parent_slot": "server_create_only_v1",
   "http_timeout_seconds": 45,
   "limits": {
+    "child_cpu_hard_seconds": 20,
+    "child_cpu_soft_seconds": 18,
+    "child_file_bytes": 33554432,
     "child_memory_bytes": 536870912,
     "external_wall_seconds": 660,
     "max_verify_rpc": 32,
+    "observed_stream_prefix_bytes": 4194305,
     "put_response_prefix_bytes": 65537,
     "readback_journal_reserve_bytes": 201326592,
-    "source_and_claim_preflight_cpu_seconds": 10,
+    "wall_semantics": "native H hard timeout and process-group termination; independent native terminal required",
+    "whole_cpu_semantics": "post-wait4 child usage plus observer self CPU acceptance gate; not a separate kernel-enforced aggregate CPU limit",
     "whole_parent_and_child_cpu_seconds": 20
   },
   "method": "hepta.dataset.saved-blob-upload-repair.v1",
+  "observation_scope": {
+    "final_receipt_and_console_io_excluded_from_prefix_cost": true,
+    "inherited_native_process_owner": true,
+    "observer_is_not_cleanup_authority": true,
+    "source": "observe_once.py",
+    "unknown_process_or_stream_ack_blocks_complete": true,
+    "wait4_known_child": true
+  },
+  "observation_source": {
+    "bytes": 6082,
+    "sha256": "06a22d6f9385e14257bf535e57835940accf2cf054fbb564de538ce458ab71aa"
+  },
   "original_account_sha256": "0b1b3c0650b81f33cc0ddcb0ea7f232e0e2004ee87ce49672b94b0ee138f8c70",
   "original_journal_pins": {
     "ABSENCE.error_response.bin": {
@@ -80,6 +97,14 @@
   },
   "prior_protocol_sha256": "2f1a89584f5e2b2a2c212fd3c4525a48f89c67c736bb2943663db8edb252e322",
   "public_projection_note": "No account alias, credential, host path, bucket name, session URL or upload token is in this protocol; private original terminal files are independently pinned and staged outside Git.",
+  "qualification": {
+    "bytes": 2118,
+    "path": "qualification/wsp_dataset_saved_blob_upload_repair_20261201/evidence/control_r3_pass/QUALIFICATION.json",
+    "ref": "1477bd96a0165c7c0dc309ac495a8efb6f8e8bbd",
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "scope": "Two manufactured tests passed on third invocation; first two failed fixture runs remain immutable. No provider execution; observer has source review only.",
+    "sha256": "3966d9af9c9f00da9752dbef024a8ed4e3f218db259e8e5a647f14977a3744c5"
+  },
   "schema": "hepta-saved-blob-upload-repair-protocol-v1",
   "scope": {
     "automatic_retries": 0,
@@ -165,5 +190,5 @@
       "repository": "TrillionniumFoundation/hepta-private-ci"
     }
   },
-  "status": "DRAFT_NOT_EXECUTABLE"
+  "status": "FROZEN_FOR_ONE_SAVED_BLOB_UPLOAD_CONTINUATION"
 }
