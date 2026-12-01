@@ -2,6 +2,8 @@
 
 // Inputs are explicitly synthetic records. This suite does not create a live
 // observation or prove external-user permission, teacher truth, Replay or cost.
+#[path = "support/dev_memory_failure_observation.rs"]
+mod failure_observation;
 #[path = "support/dev_memory_owner_fixture.rs"]
 mod owner_fixture;
 #[path = "../src/dev_memory_owner_protocol.rs"]
@@ -197,6 +199,16 @@ async fn dev_native_memory_real_owner_serializes_writes_and_revokes() -> anyhow:
         client.remember_dev_native_record(first.clone()),
         client.remember_dev_native_record(second.clone())
     );
+    if first_result.is_err() || second_result.is_err() {
+        failure_observation::retain(
+            &mut fleet,
+            &agent,
+            &mut owner,
+            [&first_result, &second_result],
+            [&first, &second],
+        )
+        .await;
+    }
     let stored = [first_result?, second_result?];
     let ids = [
         require_stored(&stored[0], &first, &agent.agent_id)?,

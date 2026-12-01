@@ -42,6 +42,8 @@ use codex_hepta_memory::SourceDraft;
 use codex_hepta_memory::StableMemoryId;
 use codex_hepta_supervisor::AgentCommand;
 use codex_hepta_types::Digest32;
+use codex_state::SqliteConfig;
+use codex_utils_absolute_path::AbsolutePathBuf;
 use core_test_support::responses;
 use ed25519_dalek::SigningKey;
 use owner_fixture::OwnerFixture;
@@ -49,9 +51,6 @@ use protocol::Mutation;
 use protocol::Phase;
 use serde_json::Value;
 use serde_json::json;
-use sqlx::Connection;
-use sqlx::SqliteConnection;
-use sqlx::sqlite::SqliteConnectOptions;
 use support::fleet::AgentFixture;
 use support::fleet::FleetHarness;
 use support::fleet::agentd_binary;
@@ -391,17 +390,16 @@ async fn native_worker_live_capture_reaches_separate_dev_owner_and_cold_memory()
         &record_sha256,
     ))?);
     assert_eq!(ack.pending.operation_digest, operation);
-    let options = SqliteConnectOptions::new()
-        .filename(cold.path())
-        .read_only(true)
-        .create_if_missing(false);
-    let mut database = SqliteConnection::connect_with(&options).await?;
+    let sqlite = SqliteConfig::from_sqlite_home(AbsolutePathBuf::from_absolute_path(
+        agent.layout.cognitive_root(),
+    )?);
+    let database = sqlite.open_read_only_pool(cold.path()).await?;
     let rows = sqlx::query_as::<_, (i64, Vec<u8>, String, String, i64)>(
         "SELECT source_revision, content, content_sha256, source_kind, observed_at_unix_seconds
          FROM source_ledger WHERE source_id = ?",
     )
     .bind(citation.source_id.as_str())
-    .fetch_all(&mut database)
+    .fetch_all(&database)
     .await?;
     assert_eq!(
         rows,
@@ -416,15 +414,15 @@ async fn native_worker_live_capture_reaches_separate_dev_owner_and_cold_memory()
     let revisions: i64 =
         sqlx::query_scalar("SELECT COUNT(*) FROM memory_revisions WHERE memory_id = ?")
             .bind(memory_id.as_str())
-            .fetch_one(&mut database)
+            .fetch_one(&database)
             .await?;
     assert_eq!(revisions, 1);
     let kg_rows: (i64, i64) =
         sqlx::query_as("SELECT (SELECT COUNT(*) FROM kg_nodes), (SELECT COUNT(*) FROM kg_edges)")
-            .fetch_one(&mut database)
+            .fetch_one(&database)
             .await?;
     assert_eq!(kg_rows, (0, 0));
-    database.close().await?;
+    database.close().await;
     assert_eq!(cold.recovery_anchor().await?, cold_cut);
     cold.close().await;
     assert_eq!(owner.current().await?, current);
