@@ -1,0 +1,95 @@
+{
+  "archive": {
+    "bytes": 96739,
+    "sha256": "2d34faff89a803db7b9c561e032a53b84df55e2f4e797a9f9068b4061d302c80"
+  },
+  "control_plan_sha256": "8ac1324865afd7061e8c6c5a97e59f5c4ece0b995da6bf458629bdb295e01d54",
+  "controls": [
+    {
+      "control": "finite_primitives_and_boundaries",
+      "fixed_cross_comparisons": 450,
+      "hand_cases": 21,
+      "numpy_calls": 0,
+      "private_inputs": 0,
+      "self_cpu_seconds": 0.0039919360000000015,
+      "status": "PASS",
+      "wall_seconds": 0.004418053998961113
+    },
+    {
+      "analytic_dot_fixtures": 5,
+      "capacity_additions": 200704,
+      "capacity_dots": 4096,
+      "capacity_is_private_worst_case_bound": false,
+      "capacity_multiplications": 200704,
+      "capacity_primitives": 401408,
+      "capacity_self_cpu_seconds": 0.459970069,
+      "capacity_wall_seconds": 0.4573863200021151,
+      "control": "tree_prefix_and_fixed_public_capacity",
+      "numpy_calls": 0,
+      "private_inputs": 0,
+      "self_cpu_seconds": 0.463970187,
+      "status": "PASS",
+      "wall_seconds": 0.46229653599948506
+    }
+  ],
+  "independent_waiter_self_cpu_before_final_write": 0.0011389759999999999,
+  "nested_cpu_values_are_not_added_again": true,
+  "old_four_controls_reexecuted": false,
+  "original_controls_passed": 2,
+  "original_test_processes": 1,
+  "result_pins": {
+    "control_actual_v1/OBSERVER_RESULT.json": {
+      "bytes": 8147,
+      "sha256": "e9516502f8f0e9872136b6f3f191ed81fe5bbd5ebfb64b9526609fceb051c556"
+    },
+    "control_actual_v1/owner/RESULT.json": {
+      "bytes": 4988,
+      "sha256": "3a7fcc094da19e3852f1147af7f2a7c668812125b340e79265981c07c29342f8"
+    },
+    "control_actual_v1/owner/STDERR.log": {
+      "bytes": 322,
+      "sha256": "1e2d94ab48da4d7eb2ce42d5a5139d7b19edf5c4cb87a2cb2a2bd13840f36edb"
+    },
+    "control_actual_v1/owner/STDOUT.log": {
+      "bytes": 698,
+      "sha256": "d43a8cdbfa12606dd751180cc2fa21518a4156c2b17153229942a7985c68fe51"
+    },
+    "external_actual_v1/RESULT.json": {
+      "bytes": 984,
+      "sha256": "9c0795f9caf26ba75d7739303d1e5817c9567ed0e4fd4d3ddc973c3b3b02cda0"
+    }
+  },
+  "runtime": {
+    "affinity": [
+      0
+    ],
+    "implementation": "cpython",
+    "machine": "x86_64",
+    "not_a_private_numeric_profile": true,
+    "platform": "linux",
+    "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "python_executable_pin": {
+      "bytes": 30894944,
+      "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+    },
+    "python_version": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+  },
+  "schema": "hepta-rn49-public-component-evidence-v1",
+  "scope": {
+    "actual_NumPy_calls": 0,
+    "all_Numpy_wheels_or_layouts_certified": false,
+    "finite_word_integer_RNE_source_and_fixed_tests": true,
+    "future_consumer_separate_authorization": true,
+    "models_run": 0,
+    "private_arrays_read": 0,
+    "private_dots_run": 0,
+    "private_workload_budget_guaranteed": false,
+    "provider_calls": 0
+  },
+  "source_commit": "b1db7cbecbb5ca7034587ec9c9e7f8d9037b0e3e",
+  "source_protocol_sha256": "69fb3c15529824cf00cadc828226c65f0b7db49dc34c6fcc8a37eb2df7f479d2",
+  "status": "QUALIFIED_ON_DECLARED_PUBLIC_CONTROLS",
+  "whole_wait4_cpu_seconds": 0.6785129999999999,
+  "whole_wait4_includes_observer_final_tail": true,
+  "whole_wall_seconds_to_terminal": 0.6915143370024452
+}
