@@ -29,7 +29,8 @@ restarts an upload. The old download allowlist remains byte-identical.
 
 Every PUT sends the entire already-open, hashed input with Content-Length and
 the full Content-Range. The consumed byte count and SHA, stable source identity,
-bounded original response and a complete HTTP 200/201 must all pass. A 308,
+bounded original response, valid framing, observed EOF, declared Content-Length
+equality when present, and a complete HTTP 200/201 must all pass. A 308,
 HTTP error, partial response or timeout stops the child. Available original
 response bytes are saved before an ACK is promoted. A later persistence failure
 cannot make the fixed child claim reusable.
@@ -63,7 +64,8 @@ the saved capability, remaining order, one private Create and versioned
 whole-file readback. It also checks byte-unchanged prior journals and rejection
 of a new source version or a Blob zero allocation.
 
-The second covers malformed upload capabilities, 308/partial HTTP error/timeout
+The second covers malformed upload capabilities, a real in-memory stdlib short
+Content-Length response, 308/partial HTTP error/timeout
 prefixes, refusal of any replay, an ineligible prior error and a parent-fsync
 failure that leaves a spent incomplete child. Network and subprocess creation
 inside the test child are forbidden. No old control suite or original Dataset

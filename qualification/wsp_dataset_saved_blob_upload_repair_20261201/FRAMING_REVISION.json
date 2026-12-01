@@ -1,0 +1,13 @@
+{
+  "controls": "same two controls; second includes real in-memory stdlib short Content-Length framing",
+  "new_control_executions": 0,
+  "new_provider_calls": 0,
+  "prior_control_execution_count": 0,
+  "prior_control_plan_commit": "17fd676f3a24a2d8cda4f091c5bec9c0bd751edb",
+  "prior_draft_commit": "5d99c7e942caa497982af0bc9b87c006b3bdb8d7",
+  "prior_plan_status": "SUPERSEDED_BEFORE_EXECUTION",
+  "private_capability_publication": false,
+  "reason": "read(amt) alone can return a truncated Content-Length body without IncompleteRead",
+  "revision": "retain bounded body prefix and framing diagnostics; prove HTTP EOF and declared-length equality before complete ACK",
+  "schema": "hepta-upload-framing-review-correction-v1"
+}

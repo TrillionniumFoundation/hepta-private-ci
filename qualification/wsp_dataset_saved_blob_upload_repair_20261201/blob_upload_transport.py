@@ -82,6 +82,10 @@ class UploadTransport(C.ScopedTransport):
         self.last_put_response_bytes = None
         self.last_put_response_complete = None
         self.last_put_status = None
+        self.last_put_declared_length = None
+        self.last_put_framing = None
+        self.last_put_eof_observed = False
+        self.last_put_transfer_encoding_count = None
         self.last_put_source_bytes_read = 0
 
     def arm_saved_upload(self, files, original_ack):
@@ -123,17 +127,42 @@ class UploadTransport(C.ScopedTransport):
 
     def _capture(self, response):
         self.last_put_status = response.status
-        try:
-            raw = response.read(MAX_PUT_RESPONSE + 1)
-            self.last_put_response_bytes = raw
-            self.last_put_response_complete = len(raw) <= MAX_PUT_RESPONSE
-        except http.client.IncompleteRead as exc:
-            self.last_put_response_bytes = exc.partial[:MAX_PUT_RESPONSE + 1]
-            self.last_put_response_complete = False
-            raise RemoteError('BLOB_PUT_RESPONSE_INCOMPLETE',
-                              'The bounded original PUT response prefix was retained.', ambiguous=True) from None
-        C.require(self.last_put_response_complete is True,
-                  'BLOB_PUT_RESPONSE_LIMIT', 'The complete PUT response exceeds its fixed byte bound.')
+        self.last_put_response_bytes = b''
+        self.last_put_response_complete = False
+        headers = response.headers
+        lengths = headers.get_all('Content-Length', [])
+        transfer = headers.get_all('Transfer-Encoding', [])
+        valid_lengths = (all(isinstance(v, str) and re.fullmatch(r'[0-9]{1,10}', v.strip())
+                             for v in lengths)
+                         and (not lengths or len({int(v.strip()) for v in lengths}) == 1))
+        declared = int(lengths[0].strip()) if lengths and valid_lengths else None
+        self.last_put_declared_length = declared
+        self.last_put_transfer_encoding_count = len(transfer)
+        framing_ok = (valid_lengths and not (lengths and transfer)
+                      and (not transfer or len(transfer) == 1 and transfer[0].strip().lower() == 'chunked'))
+        self.last_put_framing = ('invalid' if not framing_ok else
+            'content-length' if lengths else 'chunked' if transfer else 'connection-close')
+        # read(amt) may return a short Content-Length body without raising.
+        # Retain each observed prefix, prove EOF, and independently check length.
+        while len(self.last_put_response_bytes) <= MAX_PUT_RESPONSE:
+            room = MAX_PUT_RESPONSE + 1 - len(self.last_put_response_bytes)
+            try:
+                block = response.read(room)
+            except http.client.IncompleteRead as exc:
+                self.last_put_response_bytes += exc.partial[:room]
+                raise RemoteError('BLOB_PUT_RESPONSE_INCOMPLETE',
+                                  'The bounded original PUT response prefix was retained.', ambiguous=True) from None
+            if not block:
+                self.last_put_eof_observed = True
+                break
+            self.last_put_response_bytes += block
+        raw = self.last_put_response_bytes
+        C.require(len(raw) <= MAX_PUT_RESPONSE,
+                  'BLOB_PUT_RESPONSE_LIMIT', 'The original PUT response exceeded its fixed byte bound.')
+        C.require(framing_ok and self.last_put_eof_observed
+                  and (declared is None or declared == len(raw)),
+                  'BLOB_PUT_RESPONSE_FRAMING', 'The returned bounded body did not prove complete HTTP framing.')
+        self.last_put_response_complete = True
         return raw
 
     def put_next(self, raw, frozen_file):
@@ -151,6 +180,10 @@ class UploadTransport(C.ScopedTransport):
         self.last_put_response_bytes = None
         self.last_put_response_complete = None
         self.last_put_status = None
+        self.last_put_declared_length = None
+        self.last_put_framing = None
+        self.last_put_eof_observed = False
+        self.last_put_transfer_encoding_count = None
         self.last_put_source_bytes_read = 0
         fd = os.open(f['path'], os.O_RDONLY | os.O_NOFOLLOW)
         try:
@@ -204,6 +237,10 @@ class UploadTransport(C.ScopedTransport):
                       'UPLOAD_INPUT_CHANGED', 'The source changed during the upload; the remote effect is unknown.')
             ack = dict(http_status=self.last_put_status, response_bytes=len(body),
                 response_sha256=P.digest(body), response_complete=True,
+                response_declared_length=self.last_put_declared_length,
+                response_framing=self.last_put_framing,
+                response_eof_observed=self.last_put_eof_observed,
+                response_transfer_encoding_count=self.last_put_transfer_encoding_count,
                 body_bytes_read=self.last_put_source_bytes_read,
                 body_sha256=reader.sha.hexdigest(), bytes_sent_expected=f['bytes'],
                 original_blob_response_sha256=P.digest(raw), api_authorization_sent=False,

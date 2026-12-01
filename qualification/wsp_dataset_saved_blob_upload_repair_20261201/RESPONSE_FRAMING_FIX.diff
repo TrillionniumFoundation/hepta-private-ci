@@ -1,0 +1,176 @@
+--- before/blob_upload_transport.py
++++ after/blob_upload_transport.py
+@@ -82,6 +82,10 @@
+         self.last_put_response_bytes = None
+         self.last_put_response_complete = None
+         self.last_put_status = None
++        self.last_put_declared_length = None
++        self.last_put_framing = None
++        self.last_put_eof_observed = False
++        self.last_put_transfer_encoding_count = None
+         self.last_put_source_bytes_read = 0
+ 
+     def arm_saved_upload(self, files, original_ack):
+@@ -123,17 +127,42 @@
+ 
+     def _capture(self, response):
+         self.last_put_status = response.status
+-        try:
+-            raw = response.read(MAX_PUT_RESPONSE + 1)
+-            self.last_put_response_bytes = raw
+-            self.last_put_response_complete = len(raw) <= MAX_PUT_RESPONSE
+-        except http.client.IncompleteRead as exc:
+-            self.last_put_response_bytes = exc.partial[:MAX_PUT_RESPONSE + 1]
+-            self.last_put_response_complete = False
+-            raise RemoteError('BLOB_PUT_RESPONSE_INCOMPLETE',
+-                              'The bounded original PUT response prefix was retained.', ambiguous=True) from None
+-        C.require(self.last_put_response_complete is True,
+-                  'BLOB_PUT_RESPONSE_LIMIT', 'The complete PUT response exceeds its fixed byte bound.')
++        self.last_put_response_bytes = b''
++        self.last_put_response_complete = False
++        headers = response.headers
++        lengths = headers.get_all('Content-Length', [])
++        transfer = headers.get_all('Transfer-Encoding', [])
++        valid_lengths = (all(isinstance(v, str) and re.fullmatch(r'[0-9]{1,10}', v.strip())
++                             for v in lengths)
++                         and (not lengths or len({int(v.strip()) for v in lengths}) == 1))
++        declared = int(lengths[0].strip()) if lengths and valid_lengths else None
++        self.last_put_declared_length = declared
++        self.last_put_transfer_encoding_count = len(transfer)
++        framing_ok = (valid_lengths and not (lengths and transfer)
++                      and (not transfer or len(transfer) == 1 and transfer[0].strip().lower() == 'chunked'))
++        self.last_put_framing = ('invalid' if not framing_ok else
++            'content-length' if lengths else 'chunked' if transfer else 'connection-close')
++        # read(amt) may return a short Content-Length body without raising.
++        # Retain each observed prefix, prove EOF, and independently check length.
++        while len(self.last_put_response_bytes) <= MAX_PUT_RESPONSE:
++            room = MAX_PUT_RESPONSE + 1 - len(self.last_put_response_bytes)
++            try:
++                block = response.read(room)
++            except http.client.IncompleteRead as exc:
++                self.last_put_response_bytes += exc.partial[:room]
++                raise RemoteError('BLOB_PUT_RESPONSE_INCOMPLETE',
++                                  'The bounded original PUT response prefix was retained.', ambiguous=True) from None
++            if not block:
++                self.last_put_eof_observed = True
++                break
++            self.last_put_response_bytes += block
++        raw = self.last_put_response_bytes
++        C.require(len(raw) <= MAX_PUT_RESPONSE,
++                  'BLOB_PUT_RESPONSE_LIMIT', 'The original PUT response exceeded its fixed byte bound.')
++        C.require(framing_ok and self.last_put_eof_observed
++                  and (declared is None or declared == len(raw)),
++                  'BLOB_PUT_RESPONSE_FRAMING', 'The returned bounded body did not prove complete HTTP framing.')
++        self.last_put_response_complete = True
+         return raw
+ 
+     def put_next(self, raw, frozen_file):
+@@ -151,6 +180,10 @@
+         self.last_put_response_bytes = None
+         self.last_put_response_complete = None
+         self.last_put_status = None
++        self.last_put_declared_length = None
++        self.last_put_framing = None
++        self.last_put_eof_observed = False
++        self.last_put_transfer_encoding_count = None
+         self.last_put_source_bytes_read = 0
+         fd = os.open(f['path'], os.O_RDONLY | os.O_NOFOLLOW)
+         try:
+@@ -204,6 +237,10 @@
+                       'UPLOAD_INPUT_CHANGED', 'The source changed during the upload; the remote effect is unknown.')
+             ack = dict(http_status=self.last_put_status, response_bytes=len(body),
+                 response_sha256=P.digest(body), response_complete=True,
++                response_declared_length=self.last_put_declared_length,
++                response_framing=self.last_put_framing,
++                response_eof_observed=self.last_put_eof_observed,
++                response_transfer_encoding_count=self.last_put_transfer_encoding_count,
+                 body_bytes_read=self.last_put_source_bytes_read,
+                 body_sha256=reader.sha.hexdigest(), bytes_sent_expected=f['bytes'],
+                 original_blob_response_sha256=P.digest(raw), api_authorization_sent=False,
+--- before/blob_upload_repair.py
++++ after/blob_upload_repair.py
+@@ -141,6 +141,10 @@
+         raw = self.transport.last_put_response_bytes
+         observed = dict(observed=isinstance(raw, bytes), complete=self.transport.last_put_response_complete,
+                         http_status=self.transport.last_put_status,
++                        declared_length=self.transport.last_put_declared_length,
++                        framing=self.transport.last_put_framing,
++                        eof_observed=self.transport.last_put_eof_observed,
++                        transfer_encoding_count=self.transport.last_put_transfer_encoding_count,
+                         body_bytes_read=self.transport.last_put_source_bytes_read)
+         if isinstance(raw, bytes):
+             C.require(len(raw) <= U.MAX_PUT_RESPONSE + 1, 'PUT_PREFIX_LIMIT',
+--- before/test_upload_repair.py
++++ after/test_upload_repair.py
+@@ -5,6 +5,7 @@
+ The real new upload Request construction, counted body, guards and journal run.
+ """
+ import copy
++import email.message
+ import http.client
+ import io
+ import json
+@@ -148,14 +149,22 @@
+ 
+ 
+ class Reply:
+-    def __init__(self,status,raw):self.status=status;self.raw=raw
++    def __init__(self,status,raw,declared=None):
++        self.status=status;self.body=io.BytesIO(raw)
++        self.headers=email.message.Message()
++        self.headers['Content-Length']=str(len(raw) if declared is None else declared)
+     def __enter__(self):return self
+     def __exit__(self,*args):return None
+-    def read(self,n):return self.raw[:n]
++    def read(self,n):return self.body.read(n)
+ 
+ 
+ class PartialHTTPError(urllib.error.HTTPError):
+     def read(self,n=-1):raise http.client.IncompleteRead(b'{"error":',32)
++
++
++class MemorySocket:
++    def __init__(self,raw):self.raw=raw
++    def makefile(self,mode):return io.BytesIO(self.raw)
+ 
+ 
+ class Opener:
+@@ -181,9 +190,16 @@
+         COUNTS['mock_whole_put_calls']+=1
+         t.put_urls.append(request.full_url)
+         if t.outcome=='incomplete_http_error':
+-            raise PartialHTTPError(request.full_url,403,'manufactured',{},io.BytesIO(b''))
++            raise PartialHTTPError(request.full_url,403,'manufactured',email.message.Message(),io.BytesIO(b''))
+         if t.outcome=='timeout':raise TimeoutError('manufactured upload timeout')
+         if t.outcome=='308':return Reply(308,b'partial')
++        if t.outcome=='short_content_length':
++            # Real stdlib HTTP framing, in memory: read(amt) returns this short
++            # declared body without necessarily raising IncompleteRead.
++            reply=http.client.HTTPResponse(MemorySocket(
++                b'HTTP/1.1 200 OK\r\nContent-Length: 99\r\n\r\n{"complete":true}'))
++            reply.begin()
++            return reply
+         return Reply(200,b'{"complete":true}')
+ 
+ 
+@@ -233,7 +249,7 @@
+             original['createUrl']+'&upload_id=duplicate',original['createUrl']+'#fragment']
+         for url in bad_urls:
+             with self.assertRaises(AdapterError):U.upload_response(P.canonical(dict(original,createUrl=url)))
+-        for outcome in ('308','incomplete_http_error','timeout'):
++        for outcome in ('308','incomplete_http_error','timeout','short_content_length'):
+             with self.subTest(outcome=outcome),tempfile.TemporaryDirectory() as td, \
+                     mock.patch.object(T,'sdk_payload',wire), \
+                     mock.patch.object(T.DatasetTransport,'_request',fake_rpc), \
+@@ -253,6 +269,11 @@
+                         self.assertEqual((rig.prior/R.CHILD_SLOT/prefix['path']).read_bytes(),b'{"error":')
+                     elif outcome=='timeout':
+                         self.assertFalse(prefix['observed']);self.assertIsNone(prefix['complete'])
++                    elif outcome=='short_content_length':
++                        self.assertEqual(prefix['http_status'],200);self.assertFalse(prefix['complete'])
++                        self.assertEqual(prefix['declared_length'],99)
++                        self.assertTrue(prefix['eof_observed'])
++                        self.assertEqual((rig.prior/R.CHILD_SLOT/prefix['path']).read_bytes(),b'{"complete":true}')
+                     else:
+                         self.assertEqual(prefix['http_status'],308)
+                         self.assertEqual((rig.prior/R.CHILD_SLOT/prefix['path']).read_bytes(),b'partial')

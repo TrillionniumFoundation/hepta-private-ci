@@ -141,6 +141,10 @@ class UploadRepair(C.Continuation):
         raw = self.transport.last_put_response_bytes
         observed = dict(observed=isinstance(raw, bytes), complete=self.transport.last_put_response_complete,
                         http_status=self.transport.last_put_status,
+                        declared_length=self.transport.last_put_declared_length,
+                        framing=self.transport.last_put_framing,
+                        eof_observed=self.transport.last_put_eof_observed,
+                        transfer_encoding_count=self.transport.last_put_transfer_encoding_count,
                         body_bytes_read=self.transport.last_put_source_bytes_read)
         if isinstance(raw, bytes):
             C.require(len(raw) <= U.MAX_PUT_RESPONSE + 1, 'PUT_PREFIX_LIMIT',

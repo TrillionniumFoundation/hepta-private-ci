@@ -5,6 +5,7 @@ is loaded or executed. OAuth, SDK serialization and all remote calls are fake.
 The real new upload Request construction, counted body, guards and journal run.
 """
 import copy
+import email.message
 import http.client
 import io
 import json
@@ -148,14 +149,22 @@ class Transport(U.UploadTransport):
 
 
 class Reply:
-    def __init__(self,status,raw):self.status=status;self.raw=raw
+    def __init__(self,status,raw,declared=None):
+        self.status=status;self.body=io.BytesIO(raw)
+        self.headers=email.message.Message()
+        self.headers['Content-Length']=str(len(raw) if declared is None else declared)
     def __enter__(self):return self
     def __exit__(self,*args):return None
-    def read(self,n):return self.raw[:n]
+    def read(self,n):return self.body.read(n)
 
 
 class PartialHTTPError(urllib.error.HTTPError):
     def read(self,n=-1):raise http.client.IncompleteRead(b'{"error":',32)
+
+
+class MemorySocket:
+    def __init__(self,raw):self.raw=raw
+    def makefile(self,mode):return io.BytesIO(self.raw)
 
 
 class Opener:
@@ -181,9 +190,16 @@ class Opener:
         COUNTS['mock_whole_put_calls']+=1
         t.put_urls.append(request.full_url)
         if t.outcome=='incomplete_http_error':
-            raise PartialHTTPError(request.full_url,403,'manufactured',{},io.BytesIO(b''))
+            raise PartialHTTPError(request.full_url,403,'manufactured',email.message.Message(),io.BytesIO(b''))
         if t.outcome=='timeout':raise TimeoutError('manufactured upload timeout')
         if t.outcome=='308':return Reply(308,b'partial')
+        if t.outcome=='short_content_length':
+            # Real stdlib HTTP framing, in memory: read(amt) returns this short
+            # declared body without necessarily raising IncompleteRead.
+            reply=http.client.HTTPResponse(MemorySocket(
+                b'HTTP/1.1 200 OK\r\nContent-Length: 99\r\n\r\n{"complete":true}'))
+            reply.begin()
+            return reply
         return Reply(200,b'{"complete":true}')
 
 
@@ -233,7 +249,7 @@ class UploadRepairControls(unittest.TestCase):
             original['createUrl']+'&upload_id=duplicate',original['createUrl']+'#fragment']
         for url in bad_urls:
             with self.assertRaises(AdapterError):U.upload_response(P.canonical(dict(original,createUrl=url)))
-        for outcome in ('308','incomplete_http_error','timeout'):
+        for outcome in ('308','incomplete_http_error','timeout','short_content_length'):
             with self.subTest(outcome=outcome),tempfile.TemporaryDirectory() as td, \
                     mock.patch.object(T,'sdk_payload',wire), \
                     mock.patch.object(T.DatasetTransport,'_request',fake_rpc), \
@@ -253,6 +269,11 @@ class UploadRepairControls(unittest.TestCase):
                         self.assertEqual((rig.prior/R.CHILD_SLOT/prefix['path']).read_bytes(),b'{"error":')
                     elif outcome=='timeout':
                         self.assertFalse(prefix['observed']);self.assertIsNone(prefix['complete'])
+                    elif outcome=='short_content_length':
+                        self.assertEqual(prefix['http_status'],200);self.assertFalse(prefix['complete'])
+                        self.assertEqual(prefix['declared_length'],99)
+                        self.assertTrue(prefix['eof_observed'])
+                        self.assertEqual((rig.prior/R.CHILD_SLOT/prefix['path']).read_bytes(),b'{"complete":true}')
                     else:
                         self.assertEqual(prefix['http_status'],308)
                         self.assertEqual((rig.prior/R.CHILD_SLOT/prefix['path']).read_bytes(),b'partial')
