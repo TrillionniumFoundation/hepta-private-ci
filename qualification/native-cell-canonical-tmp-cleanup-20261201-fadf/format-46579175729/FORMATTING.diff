@@ -1,0 +1,112 @@
+diff --git a/.github/workflows/hepta-native-cell-canonical-tmp.yml b/.github/workflows/hepta-native-cell-canonical-tmp.yml
+index d7b79dd7df..68f9025d26 100644
+--- a/.github/workflows/hepta-native-cell-canonical-tmp.yml
++++ b/.github/workflows/hepta-native-cell-canonical-tmp.yml
+@@ -3,8 +3,8 @@ name: Native Cell canonical temporary-root comparison
+ on:
+   pull_request:
+     paths:
+-      - 'qualification/native-cell-canonical-tmp-20261201/**'
+-      - '.github/workflows/hepta-native-cell-canonical-tmp.yml'
++      - "qualification/native-cell-canonical-tmp-20261201/**"
++      - ".github/workflows/hepta-native-cell-canonical-tmp.yml"
+ 
+ permissions:
+   contents: read
+diff --git a/.github/workflows/hepta-native-cell-integration.yml b/.github/workflows/hepta-native-cell-integration.yml
+index 0ec38992b8..27787be5a4 100644
+--- a/.github/workflows/hepta-native-cell-integration.yml
++++ b/.github/workflows/hepta-native-cell-integration.yml
+@@ -3,13 +3,13 @@ name: Native Cell combined-source qualification
+ on:
+   pull_request:
+     paths:
+-      - 'codex-rs/hepta-neuron/**'
+-      - 'codex-rs/hepta-agentd/**'
+-      - 'codex-rs/ext/skills/**'
+-      - 'codex-rs/utils/pty/**'
+-      - 'codex-rs/http-client/**'
+-      - 'qualification/native-cell-integration-20261201/**'
+-      - '.github/workflows/hepta-native-cell-integration.yml'
++      - "codex-rs/hepta-neuron/**"
++      - "codex-rs/hepta-agentd/**"
++      - "codex-rs/ext/skills/**"
++      - "codex-rs/utils/pty/**"
++      - "codex-rs/http-client/**"
++      - "qualification/native-cell-integration-20261201/**"
++      - ".github/workflows/hepta-native-cell-integration.yml"
+ 
+ permissions:
+   contents: read
+diff --git a/.github/workflows/hepta-native-retention-research.yml b/.github/workflows/hepta-native-retention-research.yml
+index 02c54adb20..93bfe6ebfe 100644
+--- a/.github/workflows/hepta-native-retention-research.yml
++++ b/.github/workflows/hepta-native-retention-research.yml
+@@ -3,11 +3,11 @@ name: Hepta native retention research
+ on:
+   pull_request:
+     paths:
+-      - 'codex-rs/hepta-neuron/src/cell_head_retention*'
+-      - 'codex-rs/hepta-neuron/examples/digits_retention.rs'
+-      - 'codex-rs/hepta-neuron/examples/digits_weight_program.rs'
+-      - 'qualification/dense-retention-20261130/**'
+-      - '.github/workflows/hepta-native-retention-research.yml'
++      - "codex-rs/hepta-neuron/src/cell_head_retention*"
++      - "codex-rs/hepta-neuron/examples/digits_retention.rs"
++      - "codex-rs/hepta-neuron/examples/digits_weight_program.rs"
++      - "qualification/dense-retention-20261130/**"
++      - ".github/workflows/hepta-native-retention-research.yml"
+ 
+ permissions:
+   contents: read
+diff --git a/.github/workflows/hepta-native-router-research.yml b/.github/workflows/hepta-native-router-research.yml
+index 7c20ed090a..46d6c57a65 100644
+--- a/.github/workflows/hepta-native-router-research.yml
++++ b/.github/workflows/hepta-native-router-research.yml
+@@ -3,9 +3,9 @@ name: Hepta native input-conditioned router research
+ on:
+   pull_request:
+     paths:
+-      - 'codex-rs/hepta-neuron/examples/digits_router.rs'
+-      - 'qualification/dense-router-20261130/**'
+-      - '.github/workflows/hepta-native-router-research.yml'
++      - "codex-rs/hepta-neuron/examples/digits_router.rs"
++      - "qualification/dense-router-20261130/**"
++      - ".github/workflows/hepta-native-router-research.yml"
+ 
+ permissions:
+   contents: read
+diff --git a/.github/workflows/hepta-tls-fixture-qualification.yml b/.github/workflows/hepta-tls-fixture-qualification.yml
+index d59998c4fc..8757bf115a 100644
+--- a/.github/workflows/hepta-tls-fixture-qualification.yml
++++ b/.github/workflows/hepta-tls-fixture-qualification.yml
+@@ -3,9 +3,9 @@ name: HTTP-client TLS fixture qualification
+ on:
+   pull_request:
+     paths:
+-      - 'codex-rs/http-client/tests/ca_env.rs'
+-      - 'qualification/tls-fixture-20261201/run_ci.py'
+-      - '.github/workflows/hepta-tls-fixture-qualification.yml'
++      - "codex-rs/http-client/tests/ca_env.rs"
++      - "qualification/tls-fixture-20261201/run_ci.py"
++      - ".github/workflows/hepta-tls-fixture-qualification.yml"
+ 
+ permissions:
+   contents: read
+diff --git a/.github/workflows/skills-temp-marker-qualification.yml b/.github/workflows/skills-temp-marker-qualification.yml
+index 87f84fab21..b5ed71463e 100644
+--- a/.github/workflows/skills-temp-marker-qualification.yml
++++ b/.github/workflows/skills-temp-marker-qualification.yml
+@@ -3,9 +3,9 @@ name: Skills temporary ancestor qualification
+ on:
+   pull_request:
+     paths:
+-      - 'codex-rs/ext/skills/src/host_roots_tests.rs'
+-      - 'qualification/skills-temp-marker-20261130/**'
+-      - '.github/workflows/skills-temp-marker-qualification.yml'
++      - "codex-rs/ext/skills/src/host_roots_tests.rs"
++      - "qualification/skills-temp-marker-20261130/**"
++      - ".github/workflows/skills-temp-marker-qualification.yml"
+ 
+ permissions:
+   contents: read
