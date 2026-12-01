@@ -108,5 +108,27 @@
   "new_tests": 0,
   "new_model_or_DP_calls": 0,
   "new_randomness": 0,
-  "new_core_scope": "Generated as text; not imported, compiled, executed or qualified."
+  "new_core_scope": "Generated as text; not imported, compiled, executed or qualified.",
+  "new_control_ownership_origin": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "ref": "b1db7cbecbb5ca7034587ec9c9e7f8d9037b0e3e",
+    "directory": "qualification/wsp_integer_literal49_oracle_20261201",
+    "control_once": {
+      "bytes": 12442,
+      "sha256": "64ad0dd7b807f09ee95f8f77ee41489cfb8b2ae8ede1303fdf33d3f7289a0097"
+    },
+    "observe_once": {
+      "bytes": 14844,
+      "sha256": "2335c532cd6f103ad4b5aed43dd9e55058c7ee8b623f767a96fb366fe830d5ff"
+    },
+    "permitted_source_changes": "schema/test filename/expected receipt names+census; same supervision and limits",
+    "old_controls_rerun": 0
+  },
+  "preparation_failures": [
+    {
+      "stage": "V8 metadata assembly",
+      "error": "ReferenceError: structuredClone is not defined",
+      "effect": "before file map storage/publication; no source execution, tests, original input or provider activity"
+    }
+  ]
 }

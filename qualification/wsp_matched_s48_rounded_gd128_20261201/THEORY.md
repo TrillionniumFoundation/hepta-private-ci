@@ -215,4 +215,7 @@ A checkpoint writer should fsync each complete8-iteration block and the
 currently returned failure prefix, with its own cost inside the envelope.
 A hard kill can leave only the previous durable block; do not report
 unobserved operations as zero or claim incomplete vectors as returned.
-No original execution adapter or owner request is activated in this draft.
+The original adapter source is implemented but remains DRAFT and has no
+frozen input paths, execution profile or owner request. No original execution
+is activated. Prefer the existing authorized Kaggle/Colab delivery; no CPU5
+or ROG host is selected as the final execution location.

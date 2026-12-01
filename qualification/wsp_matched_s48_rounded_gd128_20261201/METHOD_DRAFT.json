@@ -207,25 +207,39 @@
     "address_space_bytes": 536870912,
     "scientific_output_bytes": 25165824,
     "minimum_disk_reserve_bytes": 67108864,
-    "affinity_proposed": 5,
+    "affinity_proposed": null,
     "rational_primitive_attempt_cap": 5000000,
     "rational_retained_bit_cap": 16384,
     "RN_input_bit_cap": 8192,
-    "temporary_integer_conservative_bits": 49160
+    "temporary_integer_conservative_bits": 49160,
+    "execution_location": "UNSELECTED; prefer existing authorized Kaggle/Colab"
   },
   "planned_public_controls": {
     "count": 2,
-    "status": "DESIGNED_NOT_IMPLEMENTED_NOT_RUN",
+    "status": "IMPLEMENTED_DRAFT_NOT_RUN",
     "description_file": "CONTROLS_DRAFT.md",
+    "test_source": "test_matched_gd128.py",
+    "tiny_core_invocations": 3,
+    "complete_endpoint_invocations": 1,
+    "failure_prefix_invocations": 2,
+    "expected_completed_public_primitives": 2906,
+    "expected_attempted_public_primitives": 2907,
     "old_controls_replayed": 0
   },
   "original_adapter": {
-    "status": "NOT_IMPLEMENTED_NOT_DISPATCHED",
+    "status": "DRAFT_IMPLEMENTED_NOT_AUTHORIZED",
     "description_file": "ADAPTER_DRAFT.md",
     "pure_function": "matched_gd128.original_gd",
     "owner_source_sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214",
     "input_paths": null,
-    "request": null
+    "request": null,
+    "source": "run.py",
+    "execution_profile": null,
+    "preferred_providers": [
+      "Kaggle",
+      "Colab"
+    ],
+    "existing_fixed48_dataset_five_inputs_membership": "NOT_YET_ESTABLISHED"
   },
   "source_files": {
     "matched_gd128.py": {
@@ -245,20 +259,40 @@
       "sha256": "67260ae9c25fd56b9d344e393b7e21849e52a80a635a3f321f25f8b2134e5f2e"
     },
     "THEORY.md": {
-      "bytes": 11057,
-      "sha256": "c9b066ae823a7513266574f722f9f5c1364bd16f065e8078751ca57c5d90161e"
+      "bytes": 11265,
+      "sha256": "4b189be73a88cd1ef36eda0c6935137839eb349ff42d7b7006530783d6091552"
     },
     "CONTROLS_DRAFT.md": {
-      "bytes": 1539,
-      "sha256": "17027d0bb79d0755950574ac09dd7803b800af55dcfdc90beabcaad4f8273741"
+      "bytes": 1899,
+      "sha256": "397e0201bdda7d72528e0bdba32a03ceaaa30b13073401452a9872f9a520f101"
     },
     "ADAPTER_DRAFT.md": {
-      "bytes": 2552,
-      "sha256": "6f2886e4deeedee0cb0840ec4cd3474ed9e0ded6b447ac1c62b9749c79096f35"
+      "bytes": 3052,
+      "sha256": "88844cfcbfc1e3debcae445e58cf07bc573868ef992f79dc6394e9ac3abaa88f"
     },
     "SOURCE_AUDIT.json": {
-      "bytes": 4899,
-      "sha256": "a45da7ef5f749281fc8f80468bbe556cb19da6265104b8f0917e18aabb818516"
+      "bytes": 5807,
+      "sha256": "a791396dbd22a28f54bc408cb5d2bf45d8431f099f11e57be55f026f3c92a069"
+    },
+    "run.py": {
+      "bytes": 15013,
+      "sha256": "61975083a55c9309ab82c8782297a05a7a4388b1b46fb4a89aa9c98777757f4a"
+    },
+    "test_matched_gd128.py": {
+      "bytes": 7492,
+      "sha256": "ee1b029a0347d1e34f0f839ba6491b59dd87b1d8fdf00aeec7c771fb3cc137e3"
+    },
+    "control_once.py": {
+      "bytes": 12735,
+      "sha256": "871abf454a752911bba1d236718467b488326a8873c029c4ffc2c221d61533c1"
+    },
+    "observe_once.py": {
+      "bytes": 14868,
+      "sha256": "3d46ca24a3c38139acc7fda765a92edc56644c0e708262c346b26327717c84be"
+    },
+    "CONTROL_EXECUTION.md": {
+      "bytes": 2041,
+      "sha256": "682c350b8167813ffbc7a5051d398729e22d9376a98bb0d5d95f0cb857f7d209"
     }
   },
   "actual": {
