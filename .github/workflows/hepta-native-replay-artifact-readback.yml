@@ -15,7 +15,6 @@ jobs:
     env:
       PYTHONDONTWRITEBYTECODE: "1"
       EXPECTED_READER_SOURCE: ${{ github.sha }}
-      READBACK_OUTPUT: ${{ runner.temp }}/native-replay-artifact-readback
     steps:
       - name: Checkout the exact independent artifact reader
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -26,13 +25,14 @@ jobs:
       - name: Read the fixed original artifact without executing archive contents
         env:
           ARTIFACT_READ_TOKEN: ${{ github.token }}
+          READBACK_OUTPUT: ${{ runner.temp }}/native-replay-artifact-readback
         run: python3 -B qualification/native-replay-artifact-readback-20261201-fadf/read_artifact.py
       - name: Preserve the original ZIP, all snapshots, reader and complete readback
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: native-replay-artifact-readback-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ env.READBACK_OUTPUT }}/
+          path: ${{ runner.temp }}/native-replay-artifact-readback/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30

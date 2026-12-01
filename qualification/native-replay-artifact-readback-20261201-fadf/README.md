@@ -24,3 +24,16 @@ under key native-replay-build-artifact-read-46601937482-fadf-v1 timed out at the
 MCP boundary without a job ID. Its effect remains UNKNOWN; this independent
 observer does not cancel, restart, or settle that operation. It also cannot add
 missing intermediate observations to the earlier failed native run 46597540897.
+
+## Preserved workflow validation failure
+
+Observer source fe6fbf67f21696d14b7c2a92de3faa41854f2f06 produced failed run
+46608575364 with zero jobs and no artifact read. Its original API run metadata
+is retained in FAILED_WORKFLOW_RUN.json. The API returned no diagnostic
+annotation. Source review found runner.temp incorrectly used in job-level env.
+GitHub's documented context-availability table excludes runner at that level
+and includes it for step env and step with. The correction moves the output
+path to those supported step contexts; reader bytes, original artifact pins,
+permissions and the ten-minute bound remain unchanged.
+
+Reference: https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#context-availability
