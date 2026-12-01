@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.native-cell.original-workflow-format.v1",
+  "source": "42c66f44af4d4eaa910faf513de04cd18f8e1382",
+  "original_ci_run": 46584461739,
+  "original_ci_job": 142426965750,
+  "prettier_version": "3.5.3",
+  "commands": [
+    {
+      "name": "prettier-original-check",
+      "argv": [
+        "node",
+        "/tmp/hepta-cleanup-format-fadf/tools/prettier/package/bin/prettier.cjs",
+        "--check",
+        ".github/workflows/hepta-native-cell-integration.yml",
+        ".github/workflows/hepta-native-retention-research.yml",
+        ".github/workflows/hepta-native-router-research.yml",
+        ".github/workflows/hepta-tls-fixture-qualification.yml",
+        ".github/workflows/skills-temp-marker-qualification.yml"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 0.1962900870003068
+    },
+    {
+      "name": "prettier-write",
+      "argv": [
+        "node",
+        "/tmp/hepta-cleanup-format-fadf/tools/prettier/package/bin/prettier.cjs",
+        "--write",
+        ".github/workflows/hepta-native-cell-integration.yml",
+        ".github/workflows/hepta-native-retention-research.yml",
+        ".github/workflows/hepta-native-router-research.yml",
+        ".github/workflows/hepta-tls-fixture-qualification.yml",
+        ".github/workflows/skills-temp-marker-qualification.yml"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.18901252100113197
+    },
+    {
+      "name": "prettier-final-check",
+      "argv": [
+        "node",
+        "/tmp/hepta-cleanup-format-fadf/tools/prettier/package/bin/prettier.cjs",
+        "--check",
+        ".github/workflows/hepta-native-cell-integration.yml",
+        ".github/workflows/hepta-native-retention-research.yml",
+        ".github/workflows/hepta-native-router-research.yml",
+        ".github/workflows/hepta-tls-fixture-qualification.yml",
+        ".github/workflows/skills-temp-marker-qualification.yml"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.17280486100025882
+    },
+    {
+      "name": "prettier-version",
+      "argv": [
+        "node",
+        "/tmp/hepta-cleanup-format-fadf/tools/prettier/package/bin/prettier.cjs",
+        "--version"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.0901884560007602
+    }
+  ],
+  "yaml_semantics_equal": true,
+  "files": [
+    {
+      "path": ".github/workflows/hepta-native-cell-integration.yml",
+      "before_sha256": "ec99da56a6d050e98b90249405f006a0e9f0bffe78dcd8d45c44df8e18c9c96a",
+      "after_sha256": "329123e0044069b6c221394c2346764b47c735d7fd89c9eeee4ea01b2f057fb4",
+      "before_git_blob": "0ec38992b8293412aff704d42a7d2386e3474247",
+      "after_git_blob": "27787be5a427db1767e189a989082ede3d4347d5"
+    },
+    {
+      "path": ".github/workflows/hepta-native-retention-research.yml",
+      "before_sha256": "38b8d3444d307862ad68bbcd890e234ff8b86025e73bdadd65a6eb8da93a65b4",
+      "after_sha256": "8b447991921247673fa5731c30f2f121bc7cc2085f735239c775ff1edd548a10",
+      "before_git_blob": "02c54adb20766f48cc8108b2fbe8221dd9599d5e",
+      "after_git_blob": "93bfe6ebfe8bd22d045d6cfa7104b230817e9857"
+    },
+    {
+      "path": ".github/workflows/hepta-native-router-research.yml",
+      "before_sha256": "45ceb7d201d186e5a2cf5669421a2ca39f17d64faa3f5485f30e30a5f5961f8f",
+      "after_sha256": "838831fe91bffc41afe3615e129d1f880a60e1e8daf3138add5de3948b7ddf7e",
+      "before_git_blob": "7c20ed090a7432149d271f354ab829362b7e0c31",
+      "after_git_blob": "46d6c57a6574cb207bf051ca48a3eb69a5eb6a9e"
+    },
+    {
+      "path": ".github/workflows/hepta-tls-fixture-qualification.yml",
+      "before_sha256": "763a29b88684d025aaeb9da7cb96da760fa1aaceefe1f52df74ad5e6e3d2a8da",
+      "after_sha256": "c0fde2177eadac19ace665ac84cec01994c179fdf7ffd5ea7a62cd252fc9ca69",
+      "before_git_blob": "d59998c4fc419841085f4308e97ddd6314e096e7",
+      "after_git_blob": "8757bf115a4ceb5be3a6937410629efcb35bfa42"
+    },
+    {
+      "path": ".github/workflows/skills-temp-marker-qualification.yml",
+      "before_sha256": "2f6f8ab3cfd12e6e203b6d8a5f740afd88c50f1480f1c6d54a320afc9d74f5da",
+      "after_sha256": "66eed1e924a3db195c97b015b9aa5331c2d420f973e985d76b9ddd5f377943f4",
+      "before_git_blob": "87f84fab2158c656d043b1360802a76890311f1d",
+      "after_git_blob": "b5ed71463ea000f1d1719fbde0ab8ac1cd8251cc"
+    }
+  ],
+  "workflow_semantics_changed": false,
+  "native_tests_executed": false,
+  "prior_mac_failures_closed": false,
+  "original_full_ci_log": {
+    "path": "ORIGINAL_BUILD_TEST.log.gz",
+    "uncompressed_bytes": 122561,
+    "uncompressed_sha256": "9a6df6cc2fee888608b962851e6a7e80dac00b0df829f123ab2dc9f130154281",
+    "gzip_bytes": 21137,
+    "gzip_sha256": "df3edb30427eb6b5e5a054c6e786ff4c4a0e72dac84c57451a8f532d9abf0eff",
+    "decoded_job_log": true
+  }
+}

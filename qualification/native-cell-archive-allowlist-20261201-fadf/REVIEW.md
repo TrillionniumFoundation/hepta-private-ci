@@ -61,3 +61,20 @@ pagination of matching `blob` and `allowlist` branch names, found no existing
 repair for this path. Preparation uses the separate local branch
 `fix/native-cell-retention-archive-allowlist-20261201-fadf`; publication and
 integration remain with the root owner.
+
+## Original workflow formatting follow-up
+
+The exact `42c66f44af4d4eaa910faf513de04cd18f8e1382` publication passed its
+hosted blob-size check, but the repository build check failed on five inherited
+workflow files in [job 142426965750](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46584461739/job/142426965750).
+The full decoded job log and an actual local reproduction are preserved in
+`workflow-format/`. Locked Prettier 3.5.3 changed 21 string-quoting lines; all
+five parsed YAML structures are equal before and after. The workflow triggers,
+jobs, source bindings, test commands and deadlines retain their original values.
+
+This mechanical follow-up does not close the separate original macOS test
+failures in [job 142426966290](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46584461739/job/142426966290):
+three code-mode host endpoint waits timed out, and the positive supervisor drain
+fixture returned false. Those native outcomes remain failures until a separately
+qualified repair addresses them. No native or scientific execution is claimed
+by this local formatting verification.
