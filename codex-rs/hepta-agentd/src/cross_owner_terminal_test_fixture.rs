@@ -123,7 +123,10 @@ fn populate(
 
 impl Fixture {
     pub async fn new() -> Self {
-        let root = tempfile::tempdir().expect("qualification root");
+        let temp_root = std::env::temp_dir()
+            .canonicalize()
+            .expect("canonical temporary root");
+        let root = tempfile::tempdir_in(temp_root).expect("qualification root");
         let fleet = HeptaFleetRoot::parse(root.path().join("fleet")).expect("fleet root");
         let registry = FleetRegistry::initialize(fleet.clone()).expect("Fleet store");
         let source_id = AgentId::parse("00000000-0000-4000-8000-000000000031").expect("source");

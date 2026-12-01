@@ -824,7 +824,11 @@ async fn wait_release(
                 agent.agent_id,
                 report.faults
             );
+            // An already-responsive control socket can precede the supervisor's
+            // observation of the new incarnation's healthy transition.
             if let Some(snapshot) = fleet.supervisor.snapshot(&agent.agent_id)
+                && snapshot.active
+                && snapshot.healthy
                 && snapshot.active_release.as_deref() == Some(release_identity)
                 && !snapshot.release_change_pending
                 && let Some(spawn_generation) = snapshot.spawn_generation

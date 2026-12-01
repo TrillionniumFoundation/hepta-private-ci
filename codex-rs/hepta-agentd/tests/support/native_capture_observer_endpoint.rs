@@ -155,6 +155,15 @@ impl Endpoint {
                         .await?;
                     stream.write_all(&response).await?;
                     stream.flush().await?;
+                    // Keep the fixture connected until the client validates the
+                    // response and its live peer credentials, then drops the stream.
+                    let mut trailing = [0_u8; 1];
+                    if tokio::time::timeout(Duration::from_secs(5), stream.read(&mut trailing))
+                        .await??
+                        != 0
+                    {
+                        return Err("fixture received data after its response".into());
+                    }
                     Ok::<(), Box<dyn std::error::Error + Send + Sync>>(())
                 }
                 .await;

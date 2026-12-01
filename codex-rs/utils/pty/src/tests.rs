@@ -256,7 +256,12 @@ async fn wait_for_marker_pid(
         let remaining = deadline.saturating_duration_since(now);
         let chunk = tokio::time::timeout(remaining, output_rx.recv())
             .await
-            .map_err(|_| anyhow::anyhow!("timeout waiting for PTY output"))??;
+            .map_err(|_| {
+                anyhow::anyhow!(
+                    "timed out waiting for marker {marker:?} in PTY output: {:?}",
+                    String::from_utf8_lossy(&collected)
+                )
+            })??;
         collected.extend_from_slice(&chunk);
 
         let text = String::from_utf8_lossy(&collected);
@@ -852,15 +857,17 @@ fn assert_pty_shutdown_with_detached_child(
     let (session, child_pid) = runtime.block_on(async {
         let marker = "__codex_detached_pid:";
         // The detached child retains the slave descriptors but outlives the
-        // original process group. Its alarm bounds a regressed runtime drop.
+        // original process group. Configure the terminal in its owner before
+        // forking; the detached child only needs to observe input readiness.
+        // Its alarm bounds a regressed runtime drop.
         let script = format!(
             r"import os, select, signal, time, tty
 signal.alarm(10)
+tty.setraw(0)
 if os.fork() == 0:
     os.setsid()
     signal.signal(signal.SIGHUP, signal.SIG_IGN)
     signal.alarm(10)
-    tty.setraw(0)
     print('{marker}' + str(os.getpid()), flush=True)
     select.select([0], [], [])
     print('__codex_input_ready__', flush=True)
@@ -872,7 +879,7 @@ time.sleep(10)
         let env_map: HashMap<String, String> = std::env::vars().collect();
         let spawned = spawn_pty_process(
             &python,
-            &["-c".to_string(), script],
+            &isolated_python_args(["-c".to_string(), script]),
             Path::new("."),
             &env_map,
             &None,
@@ -1362,7 +1369,9 @@ async fn pty_preserving_inherited_fds_keeps_python_repl_running() -> anyhow::Res
         "-i".to_string(),
         "-q".to_string(),
         "-c".to_string(),
-        format!("import os; os.fstat(int(os.environ['PRESERVED_FD'])); print('{ready_marker}')"),
+        format!(
+            "import os; os.fstat(int(os.environ['PRESERVED_FD'])); print('{ready_marker}', flush=True)"
+        ),
     ];
     let spawned = spawn_pty_process(
         &python,
@@ -1385,7 +1394,10 @@ async fn pty_preserving_inherited_fds_keeps_python_repl_running() -> anyhow::Res
     wait_for_python_repl_ready(&mut output_rx, /*timeout_ms*/ 5_000, ready_marker).await?;
     let marker = "__codex_preserved_py_pid:";
     writer
-        .send(format!("import os; print('{marker}' + str(os.getpid())){newline}").into_bytes())
+        .send(
+            format!("import os; print('{marker}' + str(os.getpid()), flush=True){newline}")
+                .into_bytes(),
+        )
         .await?;
 
     let python_pid = match wait_for_marker_pid(&mut output_rx, marker, /*timeout_ms*/ 5_000).await {
