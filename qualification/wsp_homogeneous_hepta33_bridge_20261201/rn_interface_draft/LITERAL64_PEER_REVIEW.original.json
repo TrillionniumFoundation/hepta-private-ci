@@ -1,0 +1,73 @@
+{
+  "schema": "hepta33.literal64.independent-source-review.v1",
+  "reviewer": "wsp_literature",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "ref": "392822f7fec020fd54824076a6c223ec6d63cd3c",
+  "status": "NO_P0_P1_FOUND_IN_REVIEWED_NUMERICAL_SCOPE; TWO_DOCUMENTATION_CORRECTIONS_REQUESTED",
+  "files": {
+    "rn_interface_draft/literal64.rs": {
+      "bytes": 11545,
+      "sha256": "746036a98c2b70be64bcecd65b417ec5d21a058270a19a4ad52bef688e296b8b"
+    },
+    "rn_interface_draft/THEORY.md": {
+      "bytes": 11763,
+      "sha256": "bd18f2103bad56748e1859187677576074a6e5f45231dff948dda9cb0d5942c1"
+    },
+    "source/wide_dyadic.rs": {
+      "bytes": 13026,
+      "sha256": "19d87f70a9148b5b0fb0ed01cd8a5348758aa622fd480c612a325118d7b23aaa"
+    }
+  },
+  "scope": "Complete literal64 and its canonical signed-dyadic dependency; THEORY scalar rounding section. Source-interface33, state reachability, all-model data admission, compiler/machine and original arrays are not qualified by this review.",
+  "findings": [
+    {
+      "topic": "finite domain",
+      "finding": "NaN/Inf inputs and zero denominator refuse; overflow refuses instead of returning a fake finite value. Add/subtract zero cancellation and prescribed signed-zero cases agree with RN-even. Product/quotient zero signs use XOR."
+    },
+    {
+      "topic": "rounding",
+      "finding": "Guard/sticky/odd selection handles normal carry, minnormal/subnormal crossover and half-minsubnormal. leading<-1075 safely returns signed zero; leading=-1075 still examines guard and sticky."
+    },
+    {
+      "topic": "division",
+      "finding": "For nonzero finite significands n,d with bit lengths bn,bd<=53, t=floor(log2(n/d)) is bn-bd or bn-bd-1. Normal shift52-t is nonnegative and the shifted numerator has <=bd+53<=106 bits. In the admitted subnormal branch, a negatively shifted denominator has <=bn+1<=54 bits; the positive-shift numerator is no larger than the normal bound. Twice the remainder fits107 bits. Exact u128 quotient/remainder and tie-even selection therefore fit the checked representation."
+    },
+    {
+      "topic": "private dyadic representation",
+      "finding": "Dyadic sign/magnitude/exponent are private and normalized. Finite-word add/mul exact intermediates fit the actual4096-bit/exponent gate. Literal Work retains attempted operands, phase, returned word or refusal; its counters are work accounting, not instruction counts or an external security boundary."
+    }
+  ],
+  "documentation_corrections": [
+    {
+      "path": "rn_interface_draft/THEORY.md",
+      "old_statement": "exact exponents stay within[-2148,1942]",
+      "counterexample": "Canonical Dyadic normalizes the exact product 2^1023 * 2^1023 to 1 * 2^2046.",
+      "requested": "Use canonical exact exponent upper bound2046 (raw unnormalized significand-product exponent1942 is a different representation).",
+      "effect": "Actual4096 exponent limit remains sufficient; no implementation or new control needed."
+    },
+    {
+      "path": "rn_interface_draft/THEORY.md",
+      "old_statement": "No host division or host float is used.",
+      "requested": "No host floating-point division or host floating arithmetic is used; u128 integer quotient/remainder are explicitly used.",
+      "effect": "Clarify the implemented arithmetic, no source algorithm change."
+    }
+  ],
+  "no_authority_extensions": [
+    "No original NumPy dispatch parity",
+    "No native F64/compiler execution qualification",
+    "No original private33-vector or Bellman run",
+    "No reuse of prior RN49 controls as this module's qualification",
+    "No review of all source_interface semantics"
+  ],
+  "execution": {
+    "Rust_compile": 0,
+    "controls": 0,
+    "private_input_reads": 0,
+    "original_model_calls": 0,
+    "DP": 0,
+    "provider_calls": 0,
+    "numerical_tool_execution": 0
+  },
+  "review_method": "Full Git source retrieval and symbolic reasoning only; no numeric script or test was run.",
+  "source_was_not_modified_by_reviewer": true
+}
