@@ -24,7 +24,15 @@ def collect(work, output, before, host_tools):
     retained_bytes = 0
     report_paths = [output/"outer-code/FILES.json",output/"execution/loaded-code/FILES.json",
                     output/"execution/worker/loaded-code/FILES.json"]
-    reports = {str(path.relative_to(output)):json.loads(path.read_bytes()) for path in report_paths}
+    missing, reports = [], {}
+    for path in report_paths:
+        name = str(path.relative_to(output))
+        try:
+            raw = path.read_bytes()
+        except FileNotFoundError:
+            missing.append(name)
+        else:
+            reports[name] = json.loads(raw)
     all_files = dict(host_tools)
     for report in reports.values():
         for name,pin in report["files"].items():
@@ -59,10 +67,13 @@ def collect(work, output, before, host_tools):
                 retained_bytes += len(raw)
             origin = {"kind":"observed_host_runtime","retained_as":str(target.relative_to(output))}
         records[name] = {**pin,**origin}
-    result = {"status":"OBSERVED_CODE_BYTES_BOUND","installed_payloads_rechecked":len(checked),
+    status = "OBSERVED_CODE_BYTES_PARTIAL" if missing else "OBSERVED_CODE_BYTES_BOUND"
+    result = {"status":status,"required_report_count":len(report_paths),"missing_reports":missing,
+              "installed_payloads_rechecked":len(checked),
               "loaded_reports":{name:{"modules":len(value["modules"]),"files":len(value["files"])}
                                 for name,value in reports.items()},
               "files":records,"retained_runtime_bytes":retained_bytes,
               "scope":"Actual observed files, not attestation of the kernel, host services or all possible code paths"}
     save_json(output/"CODE_CUSTODY.json",result)
-    return {"files":len(records),"retained_runtime_bytes":retained_bytes}
+    return {"status":status,"missing_reports":missing,"files":len(records),
+            "retained_runtime_bytes":retained_bytes}
