@@ -3,8 +3,8 @@ name: Native Cell canonical temporary-root comparison
 on:
   pull_request:
     paths:
-      - 'qualification/native-cell-canonical-tmp-20261201/**'
-      - '.github/workflows/hepta-native-cell-canonical-tmp.yml'
+      - "qualification/native-cell-canonical-tmp-20261201/**"
+      - ".github/workflows/hepta-native-cell-canonical-tmp.yml"
 
 permissions:
   contents: read
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   original-source-with-explicit-temporary-root:
-    if: github.head_ref == 'audit/native-cell-canonical-tmp-20261201-d965'
+    if: github.head_ref == 'audit/native-cell-canonical-tmp-20261201-d965' || github.head_ref == 'fix/native-cell-owned-tmp-cleanup-20261201-fadf'
     strategy:
       fail-fast: false
       matrix:
@@ -53,6 +53,7 @@ jobs:
         with:
           tool: just@1.59.0,nextest@0.9.152
       - name: Exercise actual root ownership and child inheritance controls
+        shell: bash
         working-directory: qualification-tools/qualification/native-cell-canonical-tmp-20261201
         run: python3 -m unittest -v test_short_tmp.py 2>&1 | tee "$RUNNER_TEMP/canonical-tmp-controls.log"
       - name: Run exact 343 original packages with the explicit root
