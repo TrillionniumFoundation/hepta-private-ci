@@ -1,0 +1,65 @@
+name: circuit-completion-replay-qualification
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - codex-rs/hepta-automation/**
+      - qualification/circuit-completion-replay-20261201-fadf/qualify.py
+      - .github/workflows/circuit-completion-replay-qualification.yml
+      - codex-rs/Cargo.lock
+      - codex-rs/Cargo.toml
+      - codex-rs/rust-toolchain.toml
+      - codex-rs/.config/nextest.toml
+      - justfile
+      - scripts/run-nextest.py
+      - scripts/format.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: circuit-completion-replay-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  qualify:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'fix/circuit-completion-replay-20261201-fadf'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ci
+      - name: Install existing Linux test prerequisites
+        run: |
+          sudo apt-get update -y
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential pkg-config libcap-dev bubblewrap
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        with:
+          components: clippy,rustfmt
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532 # v2.62.49
+        with:
+          tool: nextest
+          version: 0.9.103
+      - name: Run baseline red and candidate full-crate qualification
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/circuit-completion-replay-target
+          CARGO_TERM_COLOR: never
+          NEXTEST_STATUS_LEVEL: all
+          NEXTEST_FINAL_STATUS_LEVEL: all
+        run: |
+          python3 qualification/circuit-completion-replay-20261201-fadf/qualify.py \
+            --output "${RUNNER_TEMP}/circuit-completion-replay-evidence"
+      - name: Preserve logs, exact sources and formatter diffs
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: circuit-completion-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/circuit-completion-replay-evidence
+          if-no-files-found: error
+          retention-days: 30

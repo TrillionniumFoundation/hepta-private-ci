@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.circuit-replay.local-attempts.v1",
+  "base": "a50fce5fce9a09bfc276b37dcb9f56bd179d8ab4",
+  "scope": "Original repository build attempts; none produced an observed test result.",
+  "attempts": [
+    {
+      "label": "baseline-regressions",
+      "returncode": 101,
+      "reason": "Offline cache lacked bs58 0.5.1",
+      "tests_executed": false,
+      "log_sha256_recorded_before_loss": "962a7236e8cdf9833a79ca02cb95a5f0f2900a7cd3fd70791300473948656d60"
+    },
+    {
+      "label": "baseline-online-dependencies",
+      "returncode": 101,
+      "reason": "Missing cmake",
+      "wall_seconds": 66.31611022300785,
+      "child_cpu_seconds": 59.458431999999995,
+      "tests_executed": false,
+      "log_sha256_recorded_before_loss": "c03d446ad67394dc361b591df653e23bb7868ebab708deca371b98f6fe16aea7"
+    },
+    {
+      "label": "baseline-regressions-build-tools",
+      "returncode": 101,
+      "reason": "libclang could not locate stddef.h",
+      "wall_seconds": 1.902712431998225,
+      "child_cpu_seconds": 1.8735549999999999,
+      "tests_executed": false,
+      "log_sha256_recorded_before_loss": "876469696c421697f2177a725ced835f8e05296778135fe6978a85655fa67806"
+    },
+    {
+      "label": "baseline-regressions-system-headers",
+      "returncode": null,
+      "state": "UNKNOWN",
+      "reason": "Executor key changed during session recovery; compilation was the last observed stage and no terminal result was recovered",
+      "test_result_observed": false
+    }
+  ],
+  "raw_logs_recoverable": false,
+  "loss": "The executor replacement removed both the old scratch tree and temporary files. Earlier hashes and excerpts remain in the tool record, but complete raw local logs cannot be supplied. No local test pass is claimed.",
+  "replacement_validation": "A new explicitly recorded original-checkout hosted qualification must reproduce the exact baseline failures and run the complete fixed crate. It does not reuse local build credit."
+}

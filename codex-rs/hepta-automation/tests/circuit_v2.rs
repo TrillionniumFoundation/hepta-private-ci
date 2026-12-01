@@ -18,6 +18,7 @@ use codex_hepta_fleet::FleetRegistry;
 use codex_hepta_fleet::ResourceBudget;
 use codex_hepta_fleet::WorkspaceBinding;
 use codex_hepta_paths::HeptaFleetRoot;
+use pretty_assertions::assert_eq;
 
 const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c52";
 
@@ -190,6 +191,219 @@ fn completion(
     }
 }
 
+fn terminal_definition(role: CircuitNodeRoleV2) -> CircuitDefinitionV2 {
+    CircuitDefinitionV2::new(
+        "terminal-replay-circuit",
+        1,
+        None,
+        None,
+        "exit",
+        vec![CircuitNodeV2::new("exit", role)],
+        Vec::new(),
+        Vec::new(),
+        digest("terminal-route-policy"),
+        digest("terminal-parameter-bundle"),
+        digest("terminal-resource-profile"),
+        1,
+        1,
+    )
+    .expect("terminal definition")
+}
+
+#[tokio::test]
+async fn circuit_v2_terminal_completion_replays_after_reopen_without_mutation() {
+    for role in [
+        CircuitNodeRoleV2::ExitSuccess,
+        CircuitNodeRoleV2::ExitFailure,
+        CircuitNodeRoleV2::ExitAbstain,
+        CircuitNodeRoleV2::ExitCancel,
+    ] {
+        for lease_duration_ms in [10, 200_000] {
+            let fixture = Fixture::new();
+            let store = AutomationStore::open(&fixture.layout)
+                .await
+                .expect("automation store");
+            let definition = terminal_definition(role);
+            let lease = fleet_lease(&definition);
+            let owner = fence();
+            store
+                .register_circuit_definition_v2(&definition, 100)
+                .await
+                .expect("register terminal definition");
+            store
+                .start_circuit_run_v2("terminal-run", &definition, &digest("input"), &lease, 101)
+                .await
+                .expect("start terminal run");
+            let activation = store
+                .claim_next_circuit_activation_v2("terminal-run", &owner, 102, lease_duration_ms)
+                .await
+                .expect("claim terminal activation")
+                .expect("terminal activation");
+            let evidence = completion(
+                "terminal-completion",
+                None,
+                role,
+                &definition.route_policy_digest,
+            );
+            let original = store
+                .complete_circuit_activation_v2(
+                    "terminal-run",
+                    activation.activation_id,
+                    &owner,
+                    &evidence,
+                    103,
+                )
+                .await
+                .expect("persist terminal completion");
+            let persisted_run = store.circuit_run_v2("terminal-run").await.expect("read run");
+            store.close().await;
+            let reopened = AutomationStore::open(&fixture.layout)
+                .await
+                .expect("reopen terminal run");
+
+            let mut replay_times = [104, 102 + lease_duration_ms, lease.expires_at_ms];
+            replay_times.sort();
+            for now_ms in replay_times {
+                let replay = reopened
+                    .complete_circuit_activation_v2(
+                        "terminal-run",
+                        activation.activation_id,
+                        &owner,
+                        &evidence,
+                        now_ms,
+                    )
+                    .await
+                    .expect("read back exact completion without extending authority");
+                assert_eq!(replay, original);
+            }
+
+            let mut conflicting = evidence.clone();
+            conflicting.output_digest = digest("different-output");
+            assert!(matches!(
+                reopened
+                    .complete_circuit_activation_v2(
+                        "terminal-run",
+                        activation.activation_id,
+                        &owner,
+                        &conflicting,
+                        lease.expires_at_ms,
+                    )
+                    .await,
+                Err(TaskFlowError::Conflict(_))
+            ));
+            let mut foreign_owners = [
+                owner.clone(),
+                owner.clone(),
+                owner.clone(),
+                owner.clone(),
+                owner.clone(),
+            ];
+            foreign_owners[0].owner_id = "different-owner".to_string();
+            foreign_owners[1].owner_epoch += 1;
+            foreign_owners[2].generation += 1;
+            foreign_owners[3].fencing_token = "different-owner-token".to_string();
+            foreign_owners[4].owner_agent_id =
+                AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c53").expect("other agent id");
+            for foreign_owner in foreign_owners {
+                assert!(matches!(
+                    reopened
+                        .complete_circuit_activation_v2(
+                            "terminal-run",
+                            activation.activation_id,
+                            &foreign_owner,
+                            &evidence,
+                            lease.expires_at_ms,
+                        )
+                        .await,
+                    Err(TaskFlowError::StaleFence)
+                ));
+            }
+            assert_eq!(
+                reopened
+                    .circuit_run_v2("terminal-run")
+                    .await
+                    .expect("run after retries"),
+                persisted_run,
+            );
+            assert_eq!(
+                reopened
+                    .circuit_activation_v2("terminal-run", activation.activation_id)
+                    .await
+                    .expect("activation after retries"),
+                Some(original.completed),
+            );
+            assert_eq!(
+                reopened
+                    .circuit_activation_v2("terminal-run", 2)
+                    .await
+                    .expect("no successor"),
+                None,
+            );
+            reopened.close().await;
+        }
+    }
+}
+
+#[tokio::test]
+async fn circuit_v2_expired_authority_cannot_record_a_new_completion() {
+    for lease_duration_ms in [10, 200_000] {
+        let fixture = Fixture::new();
+        let store = AutomationStore::open(&fixture.layout)
+            .await
+            .expect("automation store");
+        let definition = terminal_definition(CircuitNodeRoleV2::ExitSuccess);
+        let lease = fleet_lease(&definition);
+        let owner = fence();
+        store
+            .register_circuit_definition_v2(&definition, 100)
+            .await
+            .expect("register");
+        store
+            .start_circuit_run_v2("expired-run", &definition, &digest("input"), &lease, 101)
+            .await
+            .expect("start run");
+        let activation = store
+            .claim_next_circuit_activation_v2("expired-run", &owner, 102, lease_duration_ms)
+            .await
+            .expect("claim")
+            .expect("activation");
+        let persisted_run = store.circuit_run_v2("expired-run").await.expect("read run");
+        let evidence = completion(
+            "expired-completion",
+            None,
+            CircuitNodeRoleV2::ExitSuccess,
+            &definition.route_policy_digest,
+        );
+        let now_ms = (102 + lease_duration_ms).min(lease.expires_at_ms);
+        let result = store
+            .complete_circuit_activation_v2(
+                "expired-run",
+                activation.activation_id,
+                &owner,
+                &evidence,
+                now_ms,
+            )
+            .await;
+        if lease_duration_ms == 10 {
+            assert!(matches!(result, Err(TaskFlowError::StaleFence)));
+        } else {
+            assert!(matches!(result, Err(TaskFlowError::Invalid(_))));
+        }
+        assert_eq!(
+            store.circuit_run_v2("expired-run").await.expect("unchanged run"),
+            persisted_run,
+        );
+        assert_eq!(
+            store
+                .circuit_activation_v2("expired-run", activation.activation_id)
+                .await
+                .expect("unchanged activation"),
+            Some(activation),
+        );
+        store.close().await;
+    }
+}
+
 #[tokio::test]
 async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
     let fixture = Fixture::new();
@@ -240,21 +454,48 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
         .expect("claim observe")
         .expect("observe activation");
     assert_eq!(observe.node_id, "observe");
-    store
+    let observe_completion = completion(
+        "observe-complete",
+        Some("e-observe-decide"),
+        CircuitNodeRoleV2::Observe,
+        &definition.route_policy_digest,
+    );
+    let observed = store
         .complete_circuit_activation_v2(
             "circuit-run-1",
             observe.activation_id,
             &owner,
-            &completion(
-                "observe-complete",
-                Some("e-observe-decide"),
-                CircuitNodeRoleV2::Observe,
-                &definition.route_policy_digest,
-            ),
+            &observe_completion,
             103,
         )
         .await
         .expect("complete observe");
+    let run_after_observe = store.circuit_run_v2("circuit-run-1").await.expect("read run");
+    let repeated = store
+        .complete_circuit_activation_v2(
+            "circuit-run-1",
+            observe.activation_id,
+            &owner,
+            &observe_completion,
+            104,
+        )
+        .await
+        .expect("replay nonterminal completion");
+    assert_eq!(repeated.completed, observed.completed);
+    assert_eq!(repeated.next_activation, None);
+    assert_eq!(repeated.run_state, CircuitRunStateV2::Running);
+    assert_eq!(
+        store.circuit_run_v2("circuit-run-1").await.expect("unchanged run"),
+        run_after_observe,
+    );
+    assert_eq!(
+        store.circuit_activation_v2("circuit-run-1", 2).await.expect("same successor"),
+        observed.next_activation,
+    );
+    assert_eq!(
+        store.circuit_activation_v2("circuit-run-1", 3).await.expect("no duplicate successor"),
+        None,
+    );
 
     let decide = store
         .claim_next_circuit_activation_v2("circuit-run-1", &owner, 104, 10_000)
@@ -425,6 +666,34 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
         .await
         .expect("complete exit");
     assert_eq!(terminal.run_state, CircuitRunStateV2::Succeeded);
+    let terminal_run = reopened.circuit_run_v2("circuit-run-1").await.expect("terminal run");
+    let completed_decide = reopened.circuit_activation_v2("circuit-run-1", 2)
+        .await.expect("completed successor");
+    let repeated_observe = reopened
+        .complete_circuit_activation_v2(
+            "circuit-run-1",
+            observe.activation_id,
+            &owner,
+            &observe_completion,
+            lease.expires_at_ms,
+        )
+        .await
+        .expect("replay earlier completion after run terminates");
+    assert_eq!(repeated_observe.completed, observed.completed);
+    assert_eq!(repeated_observe.next_activation, None);
+    assert_eq!(repeated_observe.run_state, CircuitRunStateV2::Succeeded);
+    assert_eq!(
+        reopened.circuit_run_v2("circuit-run-1").await.expect("unchanged terminal run"),
+        terminal_run,
+    );
+    assert_eq!(
+        reopened.circuit_activation_v2("circuit-run-1", 2).await.expect("unchanged successor"),
+        completed_decide,
+    );
+    assert_eq!(
+        reopened.circuit_activation_v2("circuit-run-1", 9).await.expect("no extra activation"),
+        None,
+    );
     assert_eq!(
         reopened
             .circuit_run_v2("circuit-run-1")
