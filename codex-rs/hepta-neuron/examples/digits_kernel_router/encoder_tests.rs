@@ -59,6 +59,20 @@ fn canonical_input_and_center_binding_refuse_substitutions() {
     let mut changed = (*encoder.artifact).clone();
     changed.scale_squared_q48 += 1;
     assert!(Encoder::from_bytes(&serde_json::to_vec(&changed).unwrap()).is_err());
+    let mut profile = (*encoder.artifact).clone();
+    profile.profile.push_str(".unsupported");
+    assert!(Encoder::from_bytes(&serde_json::to_vec(&profile).unwrap()).is_err());
+    let mut center = (*encoder.artifact).clone();
+    center.centers[0].features_q24[0] ^= Q / 16;
+    assert!(Encoder::from_bytes(&serde_json::to_vec(&center).unwrap()).is_err());
+    let mut width = rows.clone();
+    width[0].1.pop();
+    assert!(prepare(&references(&width)).is_err());
+    for pixel in [-1, 17] {
+        let mut invalid = rows.clone();
+        invalid[0].1[0] = pixel;
+        assert!(prepare(&references(&invalid)).is_err());
+    }
     rows.reverse();
     let (reordered, _) = prepare(&references(&rows)).unwrap();
     assert_eq!(&reordered.artifact.centers, &encoder.artifact.centers);
@@ -105,6 +119,16 @@ fn real_shared_owner_binds_immutable_driver_and_counts_all_work() {
             .encode_for_cells(&request, std::slice::from_ref(&cell))
             .is_err()
     );
+    for invalid in [vec![0; D - 1], vec![Q + Q / 16; D]] {
+        request.input_features_q24 = invalid;
+        request.input_digest =
+            canonical_shared_encoder_input_digest_v1(&request.input_features_q24);
+        assert!(
+            owner
+                .encode_for_cells(&request, std::slice::from_ref(&cell))
+                .is_err()
+        );
+    }
     let cost = owner.into_driver().cost();
     assert_eq!(
         (
