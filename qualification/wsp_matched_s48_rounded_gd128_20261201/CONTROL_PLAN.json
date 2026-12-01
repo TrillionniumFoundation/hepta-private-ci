@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.matched-gd128.public-control-plan.v1",
+  "status": "FROZEN_FOR_ONE_PUBLIC_CONTROL_PROCESS",
+  "request_id": "wsp-matched-s48-rounded-gd128-public-controls-20261201-4cbd-v1",
+  "source_directory": "/workspace/scratch/4cbd279448f3/wsp_matched_s48_rounded_gd128_20261201/source",
+  "output_directory": "/workspace/scratch/4cbd279448f3/wsp_matched_s48_rounded_gd128_20261201/public_controls_v1",
+  "source_files": {
+    "matched_gd128.py": {
+      "bytes": 15139,
+      "sha256": "a4f8fd5d70a14954e73356abf9dee352e21c939068f72cae3fbfb7c5f2b5e038"
+    },
+    "inner_primal.py": {
+      "bytes": 9984,
+      "sha256": "41f2901e905fc43c28670dcce2c750fee21df89fa045277045d496ea21ff15a8"
+    },
+    "test_matched_gd128.py": {
+      "bytes": 7492,
+      "sha256": "ee1b029a0347d1e34f0f839ba6491b59dd87b1d8fdf00aeec7c771fb3cc137e3"
+    },
+    "THEORY.md": {
+      "bytes": 11265,
+      "sha256": "4b189be73a88cd1ef36eda0c6935137839eb349ff42d7b7006530783d6091552"
+    },
+    "METHOD_DRAFT.json": {
+      "bytes": 9219,
+      "sha256": "9129add2622d66bedb474dacbecbab4aeb3e258a390aee669b421d5cee7414d0"
+    },
+    "SOURCE_AUDIT.json": {
+      "bytes": 5807,
+      "sha256": "a791396dbd22a28f54bc408cb5d2bf45d8431f099f11e57be55f026f3c92a069"
+    },
+    "control_once.py": {
+      "bytes": 12735,
+      "sha256": "871abf454a752911bba1d236718467b488326a8873c029c4ffc2c221d61533c1"
+    },
+    "observe_once.py": {
+      "bytes": 14868,
+      "sha256": "3d46ca24a3c38139acc7fda765a92edc56644c0e708262c346b26327717c84be"
+    },
+    "CONTROL_EXECUTION.md": {
+      "bytes": 2041,
+      "sha256": "682c350b8167813ffbc7a5051d398729e22d9376a98bb0d5d95f0cb857f7d209"
+    },
+    "ROOT_CONTROL_GO.message.json": {
+      "bytes": 835,
+      "sha256": "9dc0fc942632e723b2bdbafd2eea3963ff5d2043330baa3b06859eb6ae5d94db"
+    }
+  },
+  "controls": [
+    "exact_target_endpoint_and_omitted_constraint",
+    "downward_rate_and_failure_prefixes"
+  ],
+  "test_processes": 1,
+  "automatic_retry": false,
+  "limits": {
+    "child_cpu_soft_seconds": 15,
+    "child_cpu_hard_seconds": 16,
+    "child_wall_seconds": 20,
+    "whole_cpu_seconds": 20,
+    "whole_wall_seconds": 30,
+    "cleanup_reserve_seconds": 2,
+    "cores": 1,
+    "address_space_bytes": 536870912,
+    "whole_output_bytes": 1048576,
+    "child_log_bytes_each": 262144,
+    "supervisor_file_bytes": 65536
+  },
+  "cost": {
+    "whole": "wait4 owner including its waited child plus observer self exactly once",
+    "observer_final_write_tail": "excluded and declared; parent receipt may measure",
+    "unknown_descendant_cost": "never silently zero"
+  },
+  "runtime": {
+    "implementation": "CPython",
+    "version_min_inclusive": [
+      3,
+      11
+    ],
+    "version_max_exclusive": [
+      3,
+      15
+    ],
+    "os": "linux",
+    "pidfd_required": true,
+    "private_numeric_profile": false
+  },
+  "actual": {
+    "status": "NOT_RUN",
+    "controls": 0,
+    "private_inputs": 0,
+    "models": 0,
+    "provider_calls": 0
+  },
+  "execution_requires_root_final_GO": true,
+  "root_final_GO_received": true,
+  "frozen_utc": "2026-12-01 10:53:00 UTC",
+  "reviewed_draft_commit": "e686c392e2391dae9aedecdbff3972870f6bd8cf",
+  "scientific_and_control_executable_bytes_unchanged": true
+}
