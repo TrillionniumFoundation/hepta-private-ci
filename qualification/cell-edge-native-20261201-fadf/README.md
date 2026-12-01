@@ -40,3 +40,14 @@ The original example test harnesses run their authored controls; no example main
 external dataset, consumed final, or study wrapper is run.
 A later fixed-candidate selector requires its own explicit objective, capacity
 accounting, full failed/unselected fit costs and original native controls.
+
+## Independent structure-selection extension
+
+The separate `research/cell-edge-selection-runner-20261201-fadf` source epoch
+adds the fixed selector protocol in `qualification/cell-edge-selection-20261201-fadf/`.
+Its complete suite is declared as 257 cases, including all four prior edge
+controls, three objective controls and four selector controls. Both the library
+and the actually executed kernel-router example-harness ELF are archived and
+checked unchanged across final tooling. The earlier 250-case source and original
+failure/passing artifacts remain unchanged on their original refs. This extension
+does not invoke any example main, old study wrapper or consumed final.

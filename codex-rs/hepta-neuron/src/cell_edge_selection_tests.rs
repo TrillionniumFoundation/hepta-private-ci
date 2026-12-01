@@ -212,3 +212,32 @@ fn missing_source_and_failed_fits_keep_all_attempts_and_never_select_partial_suc
     }
     assert_eq!(calls.load(Ordering::SeqCst), 12);
 }
+
+#[test]
+fn original_row_budget_and_exact_ridge_coefficient_are_checked_before_factory_work() {
+    let calls = Arc::new(AtomicUsize::new(0));
+    let factories = AtomicUsize::new(0);
+    let (parent, source) = models(&calls, Q);
+    let mut mismatched = plan(/*edge_price_q24*/ 0);
+    mismatched.fit.ridge = 2.0;
+    for (rows, plan, expected) in [
+        (
+            vec![rows()[0].clone(); 257],
+            plan(/*edge_price_q24*/ 0),
+            CellEdgeSelectionError::Rows,
+        ),
+        (rows(), mismatched, CellEdgeSelectionError::Plan),
+    ] {
+        let run = select_cell_edge(&parent, &source, &plan, &rows, || {
+            factories.fetch_add(1, Ordering::SeqCst);
+            Ok(base(&calls))
+        });
+        assert_eq!(run.selected, None);
+        for attempt in run.attempts {
+            assert_eq!(attempt.outcome.as_ref().err(), Some(&expected));
+            assert_eq!(attempt.fit_attempts, 0);
+        }
+    }
+    assert_eq!(factories.load(Ordering::SeqCst), 0);
+    assert_eq!(calls.load(Ordering::SeqCst), 0);
+}

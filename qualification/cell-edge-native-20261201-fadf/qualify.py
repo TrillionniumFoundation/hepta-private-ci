@@ -16,11 +16,19 @@ import traceback
 BASE = "30d4f13e517ffad9e72efd46b8f63c6517e74250"
 ROOT = Path(__file__).resolve().parents[2]
 EXPECTED = (
-    "real_cold_upstream_relu_feeds_the_original_downstream_head",
-    "direct_path_does_not_call_the_upstream_that_would_refuse",
-    "absent_mismatched_and_oversized_sources_refuse_before_encoding",
-    "wrong_base_width_and_abstaining_upstream_retain_failed_call_costs",
+    'cell_edge::tests::real_cold_upstream_relu_feeds_the_original_downstream_head',
+    'cell_edge::tests::direct_path_does_not_call_the_upstream_that_would_refuse',
+    'cell_edge::tests::absent_mismatched_and_oversized_sources_refuse_before_encoding',
+    'cell_edge::tests::wrong_base_width_and_abstaining_upstream_retain_failed_call_costs',
+    'cell_edge_objective::tests::exact_objective_uses_declared_sum_units_without_hidden_normalization',
+    'cell_edge_objective::tests::zero_extra_work_and_declared_coefficient_boundaries_are_exact',
+    'cell_edge_objective::tests::unrepresentable_objective_and_out_of_budget_rows_are_refused',
+    'cell_edge::tests::selection::original_ridge_and_integer_heads_choose_both_structures_under_declared_prices',
+    'cell_edge::tests::selection::an_unused_real_edge_is_removed_by_the_declared_exact_tie_rule',
+    'cell_edge::tests::selection::missing_source_and_failed_fits_keep_all_attempts_and_never_select_partial_success',
+    'cell_edge::tests::selection::original_row_budget_and_exact_ridge_coefficient_are_checked_before_factory_work',
 )
+EXPECTED_TEST_COUNT = 257
 PATHS = (
     "codex-rs/hepta-neuron", "codex-rs/hepta-infer-core", "codex-rs/hepta-types",
     "codex-rs/Cargo.toml", "codex-rs/Cargo.lock", "codex-rs/.cargo",
@@ -28,6 +36,7 @@ PATHS = (
     "codex-rs/rustfmt.toml", "justfile", "scripts/run-nextest.py",
     "scripts/format.py", "scripts/just-shell.py", "AGENTS.md",
     "qualification/cell-edge-native-20261201-fadf",
+    "qualification/cell-edge-selection-20261201-fadf",
     ".github/workflows/hepta-cell-edge-native.yml",
 )
 
@@ -39,6 +48,20 @@ def identity(path):
 
 def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
+
+
+def native_elfs():
+    groups = {}
+    for prefix in ("codex_hepta_neuron", "digits_kernel_router"):
+        paths = []
+        for directory in ("deps", "examples"):
+            for path in sorted((ROOT / "codex-rs/target/debug" / directory).glob(prefix + "-*")):
+                if path.is_file():
+                    with path.open("rb") as stream:
+                        if stream.read(4) == b"\x7fELF":
+                            paths.append(path)
+        groups[prefix] = paths
+    return groups
 
 
 def main():
@@ -109,16 +132,19 @@ def main():
         passed = re.findall(
             r"^\s*PASS[^\n]* (codex-hepta-neuron(?:::\S+)?) (\S+)\s*$", plain, re.MULTILINE
         )
-        assert len(passed) == int(summaries[0][0]) and len(set(passed)) == len(passed)
-        assert all(("codex-hepta-neuron", "cell_edge::tests::" + name) in passed for name in EXPECTED)
+        assert len(passed) == int(summaries[0][0]) == EXPECTED_TEST_COUNT
+        assert len(set(passed)) == len(passed)
+        assert all(("codex-hepta-neuron", name) in passed for name in EXPECTED)
+        assert {binary for binary, _ in passed} == {
+            "codex-hepta-neuron", "codex-hepta-neuron::example/digits_kernel_router",
+        }
         report["tests"] = {"passed": len(passed), "skipped": 0, "retries": 0,
                            "required": list(EXPECTED), "actual": passed}
+        executable_groups = native_elfs()
+        assert all(len(paths) == 1 for paths in executable_groups.values()), "ambiguous or missing test ELF"
         report["tested_executables"] = {
-            p.name: identity(p)
-            for p in (ROOT / "codex-rs/target/debug/deps").glob("codex_hepta_neuron-*")
-            if p.is_file() and p.read_bytes()[:4] == b"\x7fELF"
+            p.name: identity(p) for paths in executable_groups.values() for p in paths
         }
-        assert report["tested_executables"], "no original native test ELF retained"
         command("scoped-fix", ["just", "fix", "-p", "codex-hepta-neuron"])
         command("final-fmt", ["just", "fmt", "--base", BASE])
         # No tests or numerical executions follow fix/fmt.
@@ -135,8 +161,8 @@ def main():
         command("final-source-diff", ["git", "diff", "--binary", "HEAD"], required=False)
         snapshot("FINAL_SOURCE")
         binaries = {}
-        for binary in sorted((ROOT / "codex-rs/target/debug/deps").glob("codex_hepta_neuron-*")):
-            if binary.is_file() and binary.read_bytes()[:4] == b"\x7fELF":
+        for paths in native_elfs().values():
+            for binary in paths:
                 target = out / "EXECUTABLES" / binary.name
                 target.parent.mkdir(exist_ok=True)
                 shutil.copyfile(binary, target)
