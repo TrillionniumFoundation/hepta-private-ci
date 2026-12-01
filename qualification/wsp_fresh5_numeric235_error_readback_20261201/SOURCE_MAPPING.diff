@@ -1,0 +1,277 @@
+--- prior/diagnostic_core.py
++++ source/diagnostic_core.py
+@@ -15,19 +15,21 @@
+ import sys
+ import time
+ 
+-LIMIT = 16 << 20
++LIMIT = 72 << 20
+ RESERVE = 64 << 10
+-OLD_PROTOCOL = {"bytes": 2177, "sha256": "5f6b0f06db0f749186ea82cf61b2c39e8e464475dc2cebec211bcf2b6207c002"}
+-OLD_ENTRY = {"bytes": 6704, "sha256": "a19bdbedbe0a204b47051e393dab1f7e147a45a3c8614da951085a21a6a352d8"}
++OLD_PROTOCOL = {"bytes": 2017, "sha256": "2e1af9aab2c0a9e855a11a63aad1c03c09a97d3899b6ce738d20ef59d1401bb3"}
++OLD_ENTRY = {"bytes": 8449, "sha256": "f60c4720b78a1e11912ba7eb66e6c89f42761db09eccd8b3a0a0493139134a4d"}
+ OLD_ACCOUNT = {"bytes": 6455, "sha256": "0b1b3c0650b81f33cc0ddcb0ea7f232e0e2004ee87ce49672b94b0ee138f8c70"}
+-LOG_ACCOUNT = {"bytes": 2286, "sha256": "71fd221d4af08a402550f747d0bacd76827c089c8aa527f019869ded91aba654"}
+-LOG_PROVIDER = {"bytes": 1725, "sha256": "8bdbaf2158e727af37c8ebc47d20aebf42c3c0534aeb2add88cf0471c9d1f4be"}
+-MANIFEST = {"bytes": 1849, "sha256": "cb93ac5cf7f81b39a60f6c40a0010b73139e96ac3e0aa6e7d1dc5de1dcd935aa"}
+-MANIFEST_NAME = "EXECUTION_MANIFEST.json"
+-BUNDLE = {"bytes": 75184, "sha256": "ce5371b90139af78382b9db2c0ebc27c391d6798a0aa1f476ba5ea98117b3f3c"}
+-WORKER_SHA = "8922d09ddc62459cabc451f155c9428eaeec17eca75e2ad06b31ee8e966ceb3b"
++LOG_ACCOUNT = {"bytes": 2865, "sha256": "71c7eaf973d9f239d2b4e2142c247827724693ca3b8ce090a65b854ff367c092"}
++LOG_PROVIDER = {"bytes": 2203, "sha256": "37ef46df983172ad923e10a4915937ef435ba778a4fd7b27d6c6ef93d8092ae1"}
++MANIFEST = None  # Not exposed by the original console; authenticated v1 path plus closure gates below.
++MANIFEST_NAME = "fresh5_numeric235_v1/EXECUTION_MANIFEST.json"
++BUNDLE = {"bytes": 73545, "sha256": "28c954f5c19ac259159afddb372bbb07d037fd292406c9662e582ef42d83ce16"}
++WORKER_SHA = "55838455939a7674e11d9b44757364759a9b4a3e781369bf5ca07456b28e57eb"
++OWNER_REQUEST_SHA = "05e84450de482f9319cbba54bd6f2b7e2acc79bc8617bcc5a48d6bd3d32b9ba3"
++STUDY_ID = "wsp-fresh5-retained32-cp313-numpy235-numeric-4cbd-v1"
+ PRIOR_KEYS = frozenset(("config", "record", "source", "submit_ack", "status",
+-                        "account_log", "provider_log", "artifact_rejection"))
++                        "account_log", "provider_log"))
+ 
+ 
+ class Refusal(Exception):
+@@ -244,7 +246,7 @@
+     result = wrapper["result"]
+     require(result.get("text", "").encode("utf-8") == raw_provider
+             and result.get("eof") is True and result.get("redacted") is False
+-            and result.get("cursor") == "0:0" and result.get("next_cursor") == "0:1725"
++            and result.get("cursor") == "0:0" and result.get("next_cursor") == "0:2203"
+             and result.get("snapshot_bytes") == LOG_PROVIDER["bytes"]
+             and result.get("snapshot_sha256") == LOG_PROVIDER["sha256"]
+             and all(result.get(k) == identity[k] for k in
+@@ -258,24 +260,37 @@
+                 and row.get("stream_name") in {"stdout", "stderr"}, "ORIGINAL_LOG_STREAM")
+         if row["stream_name"] == "stdout":
+             text += row["data"]
+-    receipts = []
++    external, notebooks = [], []
+     for line in text.splitlines():
+         try:
+             value = json.loads(line)
+         except ValueError:
+             continue
+-        if isinstance(value, dict) and value.get("schema") == "hepta-public-icl-payload-final-v1":
+-            receipts.append(value)
+-    require(len(receipts) == 1, "ORIGINAL_FINAL_ACK_COUNT")
+-    ack = receipts[0]
+-    require(ack.get("request_id") == identity["request_id"]
+-            and ack.get("status") == "FAILED"
+-            and ack.get("all_owned_children_absent") is True
+-            and ack.get("manifest") == MANIFEST
+-            and ack.get("source_bundle_sha256") == BUNDLE["sha256"]
+-            and ack.get("worker_protocol_sha256") == WORKER_SHA,
+-            "ORIGINAL_FAILED_ACK_BINDING")
+-    return ack
++        if not isinstance(value, dict):
++            continue
++        if value.get("schema") == "hepta-fresh5-numeric235-external-wait4-v1":
++            external.append(value)
++        if value.get("request_id") == identity["request_id"]:
++            notebooks.append(value)
++    require(len(external) == len(notebooks) == 1, "ORIGINAL_FINAL_ACK_COUNT")
++    ext, final = external[0], notebooks[0]
++    require(ext.get("owner_reaped") is True and ext.get("complete_writer_cleanup") is True
++            and ext.get("whole_cost_complete") is True and ext.get("qualified") is False
++            and ext.get("owner_exit_code") == 1 and ext.get("timed_out") is False
++            and ext.get("automatic_retry") is False
++            and ext.get("request_sha256") == OWNER_REQUEST_SHA,
++            "ORIGINAL_REAPED_FAILED_OWNER_BINDING")
++    expected_pin(ext.get("owner_final"))
++    require(set(ext.get("streams", {})) == {"STDOUT.log", "STDERR.log"},
++            "ORIGINAL_STREAM_SET")
++    for value in ext["streams"].values():
++        expected_pin(value)
++    require(set(final) == {"artifact_manifest", "qualified", "request_id", "status",
++                          "wall_seconds", "whole_cpu_seconds"}
++            and final["artifact_manifest"] == MANIFEST_NAME
++            and final["qualified"] is False and final["status"] == "FAILED",
++            "ORIGINAL_FAILED_NOTEBOOK_BINDING")
++    return {"external": ext, "notebook": final}
+ 
+ 
+ def admit_request(request, entry, protocol, original, modules):
+@@ -321,8 +336,7 @@
+             and record.get("artifacts") is None, "ORIGINAL_ERROR_RECORD")
+     A.create_only_preflight(record)
+     wanted_intent = dict(protocol["remote"])
+-    wanted_intent.update(source_sha256=protocol["payload"]["sha256"], language="python",
+-                         docker_image=protocol["gpu_image"], docker_image_pinning_type="original")
++    wanted_intent.update(source_sha256=protocol["payload"]["sha256"], language="python")
+     require(record.get("intent") == wanted_intent
+             and record.get("input_digest") == J.digest(wanted_intent)
+             and pin(raw["source"]) == protocol["payload"], "ORIGINAL_INTENT_AND_SOURCE")
+@@ -345,9 +359,5 @@
+     require(all(status.get(k) == v for k, v in ident.items())
+             and status.get("remote_state") == "ERROR"
+             and status.get("identity_verified") is True, "ORIGINAL_STATUS_BINDING")
+-    rejected = json.loads(raw["artifact_rejection"])
+-    require(rejected.get("ok") is False
+-            and rejected.get("error", {}).get("code") == "REMOTE_NOT_COMPLETE",
+-            "ORIGINAL_ARTIFACT_REJECTION")
+     payload_ack = decode_logs(raw["account_log"], raw["provider_log"], ident)
+     return account, reqdir, record, raw, payload_ack
+--- prior/error_collect.py
++++ source/error_collect.py
+@@ -7,6 +7,7 @@
+ import types
+ 
+ from diagnostic_core import (BUNDLE, LIMIT, MANIFEST, MANIFEST_NAME, WORKER_SHA,
++                             OWNER_REQUEST_SHA, STUDY_ID,
+                              Refusal, encoded, pin, read_regular, require)
+ 
+ 
+@@ -108,14 +109,14 @@
+         "page_count_per_method": 1,
+     }))
+ 
+-    def download(name, role, wanted=None):
++    def download(name, role, wanted=None, cap=None):
+         evidence.checkpoint()
+         require(evidence.download_attempts < 32, "DOWNLOAD_ATTEMPT_LIMIT")
+         evidence.download_attempts += 1
+         target = evidence.root / "files" / J.safe_name(name)
+         target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+         evidence.event("download_attempt", name=name, role=role, expected=wanted)
+-        budget = evidence.remaining()
++        budget = evidence.remaining() if cap is None else min(cap, evidence.remaining())
+         require(budget > 0 and (wanted is None or wanted["bytes"] <= budget),
+                 "DIAGNOSTIC_RETENTION_LIMIT")
+         info = None
+@@ -151,32 +152,85 @@
+         evidence.checkpoint()
+         return actual
+ 
+-    download(MANIFEST_NAME, "pinned_execution_manifest", MANIFEST)
++    # The original numeric console did not print a manifest hash. Do not invent
++    # one: receive only the authenticated original-v1 full path, then enforce the
++    # original schema and independently logged owner/stream/source commitments.
++    manifest_pin = download(MANIFEST_NAME, "authenticated_v1_execution_manifest",
++                            MANIFEST, cap=65536)
+     folder = evidence.root / "files"
+     declared = J.KaggleAdapter._manifest_entries(folder, record["request_id"], MANIFEST_NAME)
+-    manifest = json.loads(read_regular(folder / MANIFEST_NAME, MANIFEST["bytes"]))
+-    require(MANIFEST_NAME not in declared and 1 <= len(declared) <= 31
+-            and set(declared).issubset(items), "MANIFEST_CATALOG_COVERAGE")
+-    require(manifest.get("worker_protocol_sha256") == WORKER_SHA
+-            and manifest.get("closure") == "all regular working-directory files after proved worker reaping"
+-            and type(manifest.get("whole_payload_bytes")) is int
+-            and manifest["whole_payload_bytes"] == sum(x["bytes"] for x in declared.values())
+-            and declared.get("SOURCE_BUNDLE.zip") == BUNDLE
+-            and "PAYLOAD_RESULT.json" in declared, "MANIFEST_SOURCE_AND_CLOSURE")
++    prefix = "fresh5_numeric235_v1/"
++    allowed = {
++        "SOURCE_BUNDLE.original.zip", "START.json", "MOUNT_METADATA.original.json",
++        "MOUNT_RECHECK.original.json", "MOUNT_BINDING.json", "EXTERNAL_WAIT4.original.json",
++        "OWNER_FINAL.original.json", "RESULTS.original.zip", "EXTERNAL_STDOUT.log",
++        "EXTERNAL_STDERR.log", "NOTEBOOK_FAILURE.txt", "NOTEBOOK_FINAL.json",
++    }
++    require(MANIFEST_NAME not in declared and 1 <= len(declared) <= 16
++            and set(declared).issubset(items)
++            and all(name.startswith(prefix) and name[len(prefix):] in allowed for name in declared),
++            "MANIFEST_CATALOG_COVERAGE")
++    required = {
++        "SOURCE_BUNDLE.original.zip": BUNDLE,
++        "OWNER_FINAL.original.json": payload_ack["external"]["owner_final"],
++        "EXTERNAL_STDOUT.log": payload_ack["external"]["streams"]["STDOUT.log"],
++        "EXTERNAL_STDERR.log": payload_ack["external"]["streams"]["STDERR.log"],
++    }
++    require(all(declared.get(prefix + name) == expected for name, expected in required.items())
++            and prefix + "EXTERNAL_WAIT4.original.json" in declared
++            and prefix + "NOTEBOOK_FINAL.json" in declared
++            and prefix + "START.json" in declared, "MANIFEST_LOGGED_WHOLE_PIN_BINDING")
+     require(sum(x["bytes"] for x in declared.values()) <= evidence.remaining(),
+             "MANIFEST_EXCEEDS_REMAINING_CAP")
+     extra = sorted(set(items) - set(declared) - {MANIFEST_NAME})
+     evidence.write("MEMBERSHIP.private.json", encoded({
+-        "manifest": MANIFEST, "payload_members": declared, "provider_extras": extra,
++        "manifest": manifest_pin, "manifest_pin_previously_known": False,
++        "manifest_authority": "original authenticated version1 Output path, schema, whole logged owner/source/streams",
++        "payload_members": declared, "provider_extras": extra,
+         "provider_extras_are_payload_scientific_evidence": False,
+     }))
+-    for name in sorted(declared):
++    # Download small failure/cost records first. Any later archive/extra failure
++    # retains these exact original bytes and never triggers another collection.
++    order = [prefix + name for name in (
++        "EXTERNAL_WAIT4.original.json", "OWNER_FINAL.original.json",
++        "EXTERNAL_STDOUT.log", "EXTERNAL_STDERR.log", "NOTEBOOK_FINAL.json")]
++    order += sorted(set(declared) - set(order))
++    for name in order:
+         download(name, "payload_member", declared[name])
+-    payload_raw = read_regular(folder / "PAYLOAD_RESULT.json", LIMIT)
+-    payload = json.loads(payload_raw)
+-    expected_payload = {k: v for k, v in payload_ack.items() if k != "manifest"}
+-    require(payload == expected_payload, "PAYLOAD_FAILED_RECEIPT_VS_ORIGINAL_LOG")
+-    # The original exact-coverage verifier sees only manifest+payload files.
++    external = json.loads(read_regular(folder / prefix / "EXTERNAL_WAIT4.original.json", 1 << 20))
++    owner = json.loads(read_regular(folder / prefix / "OWNER_FINAL.original.json", 1 << 20))
++    final = json.loads(read_regular(folder / prefix / "NOTEBOOK_FINAL.json", 1 << 20))
++    start = json.loads(read_regular(folder / prefix / "START.json", 1 << 20))
++    require(external == payload_ack["external"], "EXTERNAL_RECEIPT_VS_ORIGINAL_LOG")
++    require(owner.get("request_sha256") == OWNER_REQUEST_SHA, "OWNER_REQUEST_IDENTITY")
++    if owner.get("archive") is not None:
++        archive = owner["archive"]
++        require(isinstance(archive, dict)
++                and declared.get(prefix + "RESULTS.original.zip") ==
++                    {k: archive.get(k) for k in ("bytes", "sha256")}, "OWNER_ARCHIVE_WHOLE_PIN")
++    else:
++        require(prefix + "RESULTS.original.zip" not in declared, "UNBOUND_SCIENCE_ARCHIVE")
++    require(final.get("schema") == "hepta-fresh5-numeric235-notebook-final-v1"
++            and final.get("request_id") == record["request_id"]
++            and final.get("study_identity") == STUDY_ID
++            and final.get("source_bundle") == BUNDLE
++            and final.get("qualified") is False and final.get("status") == "FAILED"
++            and final.get("complete_writer_cleanup") is True
++            and final.get("no_automatic_retry") is True
++            and final.get("fresh_entropy") == 0 and final.get("provider_writes_by_payload") == 0,
++            "NOTEBOOK_FAILED_SOURCE_AND_CLEANUP")
++    logged = payload_ack["notebook"]
++    require(all(final.get(k) == logged[k] for k in
++                ("request_id", "status", "qualified", "whole_cpu_seconds", "wall_seconds"))
++            and start.get("request_id") == record["request_id"]
++            and start.get("source_bundle") == BUNDLE
++            and start.get("owner_request", {}).get("sha256") == OWNER_REQUEST_SHA,
++            "NOTEBOOK_COST_LOG_AND_START_BINDING")
++    exported = final.get("exports_before_final")
++    require(isinstance(exported, dict)
++            and {prefix + n: p for n, p in exported.items()} ==
++                {n: p for n, p in declared.items() if n != prefix + "NOTEBOOK_FINAL.json"},
++            "NOTEBOOK_EXACT_EXPORT_COVERAGE")
+     scientific_subset = [row for row in evidence.outputs if row["role"] != "provider_extra"]
+     J.KaggleAdapter._verify_manifest(folder, scientific_subset,
+                                     record["request_id"], MANIFEST_NAME)
+--- prior/run_diagnostic.py
++++ source/run_diagnostic.py
+@@ -113,7 +113,8 @@
+               and protocol.get("original_account") == C.OLD_ACCOUNT
+               and protocol.get("original_log_account") == C.LOG_ACCOUNT
+               and protocol.get("original_log_provider") == C.LOG_PROVIDER
+-              and protocol.get("execution_manifest") == C.MANIFEST,
++              and protocol.get("execution_manifest") == C.MANIFEST
++              and protocol.get("manifest_name") == C.MANIFEST_NAME,
+               "PROTOCOL_SCOPE_OR_BUDGET")
+     request_raw = C.read_regular(C.absolute(request_path), 65536)
+     C.require(C.pin(request_raw)["sha256"] == request_sha, "REQUEST_SHA")
+@@ -139,6 +140,11 @@
+         C.require(old != resolved and resolved not in old.parents, "OUTPUT_CONTAINS_PRIOR_INPUT")
+     C.require(output.parent.is_dir() and not output.is_symlink(), "OUTPUT_PARENT_REQUIRED")
+     output.mkdir(mode=0o700)  # Exclusive once claim; never resume or replace.
++    parentfd = os.open(output.parent, os.O_RDONLY | os.O_DIRECTORY)
++    try:
++        os.fsync(parentfd)
++    finally:
++        os.close(parentfd)
+     evidence = C.Evidence(output, protocol_sha, request_sha, started_cpu, started_wall)
+     evidence.interpreter_admitted = True
+     lockfd = None
+@@ -171,7 +177,7 @@
+                   and info.st_nlink == 1, "EXISTING_LEDGER_LOCK_SCOPE")
+         fcntl.flock(lockfd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+         C.require(unchanged(), "ORIGINAL_INPUT_CHANGED_BEFORE_NETWORK")
+-        evidence.event("offline_admission_complete", whole_original_inputs=8,
++        evidence.event("offline_admission_complete", whole_original_inputs=7,
+                        old_journal_created_or_written=False,
+                        original_source_sha256=record["intent"]["source_sha256"])
+         K.collect(account, original, modules, record, payload_ack, evidence)
