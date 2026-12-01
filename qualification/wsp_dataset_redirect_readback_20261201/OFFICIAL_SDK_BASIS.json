@@ -1,0 +1,39 @@
+{
+  "schema": "hepta-official-sdk-redirect-source-basis-v1",
+  "repository": "Kaggle/kaggle-sdk-python",
+  "ref": "46efde203816039e34205bb6cd62ad57d946c25a",
+  "files": [
+    {
+      "path": "kagglesdk/kaggle_http_client.py",
+      "git_blob": "e00344c385f96264e384af3df474808ba99b607b",
+      "bytes": 9264,
+      "sha256": "80e93a26faa3e861bf5a3f41177d730ef3d0795769f152bce62f3d8098c7347a"
+    },
+    {
+      "path": "kagglesdk/common/types/http_redirect.py",
+      "git_blob": "ae0d83bf08cdaf176f5331133ad88ace2b648bb4",
+      "bytes": 3039,
+      "sha256": "4750fa0402ac57ff0d1c3336006827cb3194225bdd381ab9dcf457f229e57aef"
+    },
+    {
+      "path": "kagglesdk/datasets/services/dataset_api_service.py",
+      "git_blob": "09b92ce4d457e7327543f7c8caf3b107abed793b",
+      "bytes": 7894,
+      "sha256": "b65d95985ad5d802e302db5c31cb4052191b17428595996649945009f5ecd6ee"
+    },
+    {
+      "path": "kagglesdk/datasets/types/dataset_api_service.py",
+      "git_blob": "3d4f3a67a8274691a48a1129d9c05df827d6c181",
+      "bytes": 89971,
+      "sha256": "0ecb08b2f5b9257c4e5e09213b23990cb810079200840d553719ade3ea0eb675"
+    }
+  ],
+  "findings": [
+    "DownloadDataset is declared to return HttpRedirect, not an ordinary JSON object.",
+    "HttpRedirect.prepare_from returns the actual HTTP response object.",
+    "KaggleHttpClient.call sets stream=True for HttpRedirect; _prepare_response inspects JSON errors only when content-type is JSON and otherwise passes the actual response onward.",
+    "The official client does not impose the new no-redirect/anonymous-only policy. This implementation deliberately uses a distinct API POST and a fresh anonymous GET.",
+    "No exact original Location was retained by the failed prior adapter. Its authority/path may only be admitted from a new original versioned read-only response, and the conservative host gate can still refuse it."
+  ],
+  "provider_calls": 0
+}
