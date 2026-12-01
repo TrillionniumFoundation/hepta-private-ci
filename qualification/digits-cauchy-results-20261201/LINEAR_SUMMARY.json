@@ -1,0 +1,686 @@
+{
+  "arithmetic_controls": {
+    "direct_integer_comparisons": 48,
+    "engineered_cases": 4,
+    "strict_ties_verified": true
+  },
+  "child_sha256": "b2a34d0f0230c94601a9755a5979e59c11f9d078be176102f917232b453dd3c2",
+  "continuous_threshold_groups": {
+    "0.01/full": {
+      "any_i64_feasible": false,
+      "any_integer_feasible": false,
+      "any_original_range_feasible": false,
+      "feasible_intervals": [],
+      "group": "0.01/full",
+      "harmful_old_count": 9,
+      "interpretation": "no scalar integer threshold can meet the gate for these fixed logged margins and branches",
+      "interval_count": 161,
+      "intervals_achieving_that_maximum": [
+        {
+          "lower": 33399626,
+          "upper": null
+        }
+      ],
+      "margin_max": 33399626,
+      "margin_min": -30939873,
+      "maximum_new_correct_at_zero_old_regressions": 0,
+      "maximum_new_correct_without_retention": 51,
+      "minimum_old_regressions_when_new_reaches_gate": 5,
+      "oracle": {
+        "both_wrong_new_indices": [
+          5,
+          847,
+          1551,
+          27,
+          1748,
+          1265,
+          1553,
+          122,
+          1058
+        ],
+        "child_new_correct": 51,
+        "child_old_correct": 88,
+        "deployable_router": false,
+        "label_aware_posthoc": true,
+        "oracle_new_correct": 51,
+        "oracle_old_correct": 97,
+        "parent_new_correct": 0,
+        "parent_old_correct": 96
+      },
+      "retention_limiting_old_rows": [
+        {
+          "actual": 1,
+          "child": 6,
+          "index": 563,
+          "margin": 33399626,
+          "parent": 1
+        }
+      ],
+      "retention_threshold_lower_bound": 33399626
+    },
+    "0.01/new_only": {
+      "any_i64_feasible": false,
+      "any_integer_feasible": false,
+      "any_original_range_feasible": false,
+      "feasible_intervals": [],
+      "group": "0.01/new_only",
+      "harmful_old_count": 96,
+      "interpretation": "no scalar integer threshold can meet the gate for these fixed logged margins and branches",
+      "interval_count": 161,
+      "intervals_achieving_that_maximum": [
+        {
+          "lower": 33399626,
+          "upper": null
+        }
+      ],
+      "margin_max": 33399626,
+      "margin_min": -30939873,
+      "maximum_new_correct_at_zero_old_regressions": 0,
+      "maximum_new_correct_without_retention": 55,
+      "minimum_old_regressions_when_new_reaches_gate": 20,
+      "oracle": {
+        "both_wrong_new_indices": [
+          5,
+          847,
+          1265,
+          1553,
+          1058
+        ],
+        "child_new_correct": 55,
+        "child_old_correct": 0,
+        "deployable_router": false,
+        "label_aware_posthoc": true,
+        "oracle_new_correct": 55,
+        "oracle_old_correct": 96,
+        "parent_new_correct": 0,
+        "parent_old_correct": 96
+      },
+      "retention_limiting_old_rows": [
+        {
+          "actual": 1,
+          "child": 6,
+          "index": 563,
+          "margin": 33399626,
+          "parent": 1
+        }
+      ],
+      "retention_threshold_lower_bound": 33399626
+    },
+    "0.1/full": {
+      "any_i64_feasible": false,
+      "any_integer_feasible": false,
+      "any_original_range_feasible": false,
+      "feasible_intervals": [],
+      "group": "0.1/full",
+      "harmful_old_count": 9,
+      "interpretation": "no scalar integer threshold can meet the gate for these fixed logged margins and branches",
+      "interval_count": 161,
+      "intervals_achieving_that_maximum": [
+        {
+          "lower": 18371620,
+          "upper": 18488717
+        }
+      ],
+      "margin_max": 21702834,
+      "margin_min": -30858335,
+      "maximum_new_correct_at_zero_old_regressions": 9,
+      "maximum_new_correct_without_retention": 51,
+      "minimum_old_regressions_when_new_reaches_gate": 5,
+      "oracle": {
+        "both_wrong_new_indices": [
+          5,
+          847,
+          1551,
+          27,
+          1748,
+          1265,
+          1553,
+          122,
+          1058
+        ],
+        "child_new_correct": 51,
+        "child_old_correct": 88,
+        "deployable_router": false,
+        "label_aware_posthoc": true,
+        "oracle_new_correct": 51,
+        "oracle_old_correct": 97,
+        "parent_new_correct": 0,
+        "parent_old_correct": 96
+      },
+      "retention_limiting_old_rows": [
+        {
+          "actual": 1,
+          "child": 6,
+          "index": 563,
+          "margin": 18371620,
+          "parent": 1
+        }
+      ],
+      "retention_threshold_lower_bound": 18371620
+    },
+    "0.1/new_only": {
+      "any_i64_feasible": false,
+      "any_integer_feasible": false,
+      "any_original_range_feasible": false,
+      "feasible_intervals": [],
+      "group": "0.1/new_only",
+      "harmful_old_count": 96,
+      "interpretation": "no scalar integer threshold can meet the gate for these fixed logged margins and branches",
+      "interval_count": 161,
+      "intervals_achieving_that_maximum": [
+        {
+          "lower": 18371620,
+          "upper": 18488717
+        }
+      ],
+      "margin_max": 21702834,
+      "margin_min": -30858335,
+      "maximum_new_correct_at_zero_old_regressions": 9,
+      "maximum_new_correct_without_retention": 55,
+      "minimum_old_regressions_when_new_reaches_gate": 10,
+      "oracle": {
+        "both_wrong_new_indices": [
+          5,
+          847,
+          1265,
+          1553,
+          1058
+        ],
+        "child_new_correct": 55,
+        "child_old_correct": 0,
+        "deployable_router": false,
+        "label_aware_posthoc": true,
+        "oracle_new_correct": 55,
+        "oracle_old_correct": 96,
+        "parent_new_correct": 0,
+        "parent_old_correct": 96
+      },
+      "retention_limiting_old_rows": [
+        {
+          "actual": 1,
+          "child": 6,
+          "index": 563,
+          "margin": 18371620,
+          "parent": 1
+        }
+      ],
+      "retention_threshold_lower_bound": 18371620
+    },
+    "1/full": {
+      "any_i64_feasible": false,
+      "any_integer_feasible": false,
+      "any_original_range_feasible": false,
+      "feasible_intervals": [],
+      "group": "1/full",
+      "harmful_old_count": 9,
+      "interpretation": "no scalar integer threshold can meet the gate for these fixed logged margins and branches",
+      "interval_count": 161,
+      "intervals_achieving_that_maximum": [
+        {
+          "lower": 6924523,
+          "upper": 6979361
+        }
+      ],
+      "margin_max": 21198912,
+      "margin_min": -24377192,
+      "maximum_new_correct_at_zero_old_regressions": 36,
+      "maximum_new_correct_without_retention": 51,
+      "minimum_old_regressions_when_new_reaches_gate": 3,
+      "oracle": {
+        "both_wrong_new_indices": [
+          5,
+          847,
+          1551,
+          27,
+          1748,
+          1265,
+          1553,
+          122,
+          1058
+        ],
+        "child_new_correct": 51,
+        "child_old_correct": 88,
+        "deployable_router": false,
+        "label_aware_posthoc": true,
+        "oracle_new_correct": 51,
+        "oracle_old_correct": 97,
+        "parent_new_correct": 0,
+        "parent_old_correct": 96
+      },
+      "retention_limiting_old_rows": [
+        {
+          "actual": 3,
+          "child": 9,
+          "index": 605,
+          "margin": 6924523,
+          "parent": 3
+        }
+      ],
+      "retention_threshold_lower_bound": 6924523
+    },
+    "1/new_only": {
+      "any_i64_feasible": false,
+      "any_integer_feasible": false,
+      "any_original_range_feasible": false,
+      "feasible_intervals": [],
+      "group": "1/new_only",
+      "harmful_old_count": 96,
+      "interpretation": "no scalar integer threshold can meet the gate for these fixed logged margins and branches",
+      "interval_count": 161,
+      "intervals_achieving_that_maximum": [
+        {
+          "lower": 11920242,
+          "upper": 12238067
+        }
+      ],
+      "margin_max": 21198912,
+      "margin_min": -24377192,
+      "maximum_new_correct_at_zero_old_regressions": 18,
+      "maximum_new_correct_without_retention": 55,
+      "minimum_old_regressions_when_new_reaches_gate": 10,
+      "oracle": {
+        "both_wrong_new_indices": [
+          5,
+          847,
+          1265,
+          1553,
+          1058
+        ],
+        "child_new_correct": 55,
+        "child_old_correct": 0,
+        "deployable_router": false,
+        "label_aware_posthoc": true,
+        "oracle_new_correct": 55,
+        "oracle_old_correct": 96,
+        "parent_new_correct": 0,
+        "parent_old_correct": 96
+      },
+      "retention_limiting_old_rows": [
+        {
+          "actual": 3,
+          "child": 9,
+          "index": 1248,
+          "margin": 11920242,
+          "parent": 3
+        }
+      ],
+      "retention_threshold_lower_bound": 11920242
+    },
+    "10/full": {
+      "any_i64_feasible": false,
+      "any_integer_feasible": false,
+      "any_original_range_feasible": false,
+      "feasible_intervals": [],
+      "group": "10/full",
+      "harmful_old_count": 9,
+      "interpretation": "no scalar integer threshold can meet the gate for these fixed logged margins and branches",
+      "interval_count": 161,
+      "intervals_achieving_that_maximum": [
+        {
+          "lower": 3431972,
+          "upper": 3976604
+        }
+      ],
+      "margin_max": 18973111,
+      "margin_min": -18080288,
+      "maximum_new_correct_at_zero_old_regressions": 41,
+      "maximum_new_correct_without_retention": 51,
+      "minimum_old_regressions_when_new_reaches_gate": 3,
+      "oracle": {
+        "both_wrong_new_indices": [
+          5,
+          847,
+          1551,
+          27,
+          1748,
+          1265,
+          1553,
+          122,
+          1058
+        ],
+        "child_new_correct": 51,
+        "child_old_correct": 88,
+        "deployable_router": false,
+        "label_aware_posthoc": true,
+        "oracle_new_correct": 51,
+        "oracle_old_correct": 97,
+        "parent_new_correct": 0,
+        "parent_old_correct": 96
+      },
+      "retention_limiting_old_rows": [
+        {
+          "actual": 3,
+          "child": 9,
+          "index": 605,
+          "margin": 3431972,
+          "parent": 3
+        }
+      ],
+      "retention_threshold_lower_bound": 3431972
+    },
+    "10/new_only": {
+      "any_i64_feasible": false,
+      "any_integer_feasible": false,
+      "any_original_range_feasible": false,
+      "feasible_intervals": [],
+      "group": "10/new_only",
+      "harmful_old_count": 96,
+      "interpretation": "no scalar integer threshold can meet the gate for these fixed logged margins and branches",
+      "interval_count": 161,
+      "intervals_achieving_that_maximum": [
+        {
+          "lower": 6297948,
+          "upper": 6607480
+        }
+      ],
+      "margin_max": 18973111,
+      "margin_min": -18080288,
+      "maximum_new_correct_at_zero_old_regressions": 27,
+      "maximum_new_correct_without_retention": 55,
+      "minimum_old_regressions_when_new_reaches_gate": 8,
+      "oracle": {
+        "both_wrong_new_indices": [
+          5,
+          847,
+          1265,
+          1553,
+          1058
+        ],
+        "child_new_correct": 55,
+        "child_old_correct": 0,
+        "deployable_router": false,
+        "label_aware_posthoc": true,
+        "oracle_new_correct": 55,
+        "oracle_old_correct": 96,
+        "parent_new_correct": 0,
+        "parent_old_correct": 96
+      },
+      "retention_limiting_old_rows": [
+        {
+          "actual": 3,
+          "child": 9,
+          "index": 1248,
+          "margin": 6297948,
+          "parent": 3
+        }
+      ],
+      "retention_threshold_lower_bound": 6297948
+    }
+  },
+  "encoder_refusals_passed": false,
+  "encoder_sha256": null,
+  "execution": {
+    "commands": [
+      {
+        "argv": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-neuron",
+          "--retries",
+          "0"
+        ],
+        "child_cpu_seconds": 20.169546,
+        "cwd": "/tmp/hepta-router-native-b45-d965/source/codex-rs",
+        "exit_code": 0,
+        "name": "native-tests",
+        "wall_seconds": 11.031919186934829
+      },
+      {
+        "argv": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "codex-hepta-neuron",
+          "--example",
+          "digits_head_compare",
+          "--example",
+          "digits_retention",
+          "--example",
+          "digits_router"
+        ],
+        "child_cpu_seconds": 42.922264,
+        "cwd": "/tmp/hepta-router-native-b45-d965/source/codex-rs",
+        "exit_code": 0,
+        "name": "release-build",
+        "wall_seconds": 22.70525643788278
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "/tmp/hepta-router-native-b45-d965/source/qualification/dense-router-20261130/run_router.py",
+          "--compare",
+          "/tmp/hepta-router-native-b45-d965/source/codex-rs/target/release/examples/digits_head_compare",
+          "--retained",
+          "/tmp/hepta-router-native-b45-d965/source/codex-rs/target/release/examples/digits_retention",
+          "--router",
+          "/tmp/hepta-router-native-b45-d965/source/codex-rs/target/release/examples/digits_router",
+          "--source-gzip",
+          "/tmp/hepta-router-native-b45-d965/EXECUTION/inputs/digits.csv.gz",
+          "--output",
+          "/tmp/hepta-router-native-b45-d965/EXECUTION/router-study"
+        ],
+        "child_cpu_seconds": 0.6758470000000036,
+        "cwd": "/tmp/hepta-router-native-b45-d965/source",
+        "exit_code": 0,
+        "name": "router-study",
+        "wall_seconds": 0.9150699279271066
+      },
+      {
+        "argv": [
+          "just",
+          "fix",
+          "-p",
+          "codex-hepta-neuron"
+        ],
+        "child_cpu_seconds": 7.1695400000000005,
+        "cwd": "/tmp/hepta-router-native-b45-d965/source/codex-rs",
+        "exit_code": 0,
+        "name": "scoped-fix",
+        "wall_seconds": 5.874087980948389
+      },
+      {
+        "argv": [
+          "just",
+          "fmt",
+          "--base",
+          "3d33174a7d2d50c80b666f86000c10c3aec736f3"
+        ],
+        "child_cpu_seconds": 0.18260199999999926,
+        "cwd": "/tmp/hepta-router-native-b45-d965/source/codex-rs",
+        "exit_code": 0,
+        "name": "final-format",
+        "wall_seconds": 0.21513605397194624
+      },
+      {
+        "argv": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "child_cpu_seconds": 0.0631579999999996,
+        "cwd": "/tmp/hepta-router-native-b45-d965/source",
+        "exit_code": 0,
+        "name": "diff-check",
+        "wall_seconds": 0.06392541993409395
+      }
+    ],
+    "complete_wall_seconds": 42.49456950509921,
+    "cost_note": "Wrapper CPU for router-study already contains its synchronous native children; do not sum nested levels twice.",
+    "status": "completed",
+    "tests_after_fix_or_format": false
+  },
+  "final_diff_bytes": 9071,
+  "grid": {
+    "best_zero_regression_new_correct": 37,
+    "eligible_count": 0,
+    "minimum_old_regressions_reaching48": 3,
+    "nondominated_points": [
+      {
+        "candidates": [
+          {
+            "eligible": false,
+            "name": "ridge-10-t4194304-full",
+            "new_correct": 37,
+            "new_rows": 60,
+            "old_correct": 96,
+            "old_regressions": 0,
+            "old_rows": 100,
+            "ridge": 10,
+            "threshold_q24": 4194304,
+            "variant": "full"
+          }
+        ],
+        "new_correct": 37,
+        "old_regressions": 0
+      },
+      {
+        "candidates": [
+          {
+            "eligible": false,
+            "name": "ridge-10-t0-full",
+            "new_correct": 47,
+            "new_rows": 60,
+            "old_correct": 95,
+            "old_regressions": 1,
+            "old_rows": 100,
+            "ridge": 10,
+            "threshold_q24": 0,
+            "variant": "full"
+          }
+        ],
+        "new_correct": 47,
+        "old_regressions": 1
+      },
+      {
+        "candidates": [
+          {
+            "eligible": false,
+            "name": "ridge-1-t-4194304-full",
+            "new_correct": 49,
+            "new_rows": 60,
+            "old_correct": 94,
+            "old_regressions": 3,
+            "old_rows": 100,
+            "ridge": 1,
+            "threshold_q24": -4194304,
+            "variant": "full"
+          }
+        ],
+        "new_correct": 49,
+        "old_regressions": 3
+      },
+      {
+        "candidates": [
+          {
+            "eligible": false,
+            "name": "ridge-0p1-t-8388608-full",
+            "new_correct": 51,
+            "new_rows": 60,
+            "old_correct": 91,
+            "old_regressions": 6,
+            "old_rows": 100,
+            "ridge": 0.1,
+            "threshold_q24": -8388608,
+            "variant": "full"
+          },
+          {
+            "eligible": false,
+            "name": "ridge-1-t-8388608-full",
+            "new_correct": 51,
+            "new_rows": 60,
+            "old_correct": 91,
+            "old_regressions": 6,
+            "old_rows": 100,
+            "ridge": 1,
+            "threshold_q24": -8388608,
+            "variant": "full"
+          },
+          {
+            "eligible": false,
+            "name": "ridge-10-t-4194304-full",
+            "new_correct": 51,
+            "new_rows": 60,
+            "old_correct": 91,
+            "old_regressions": 6,
+            "old_rows": 100,
+            "ridge": 10,
+            "threshold_q24": -4194304,
+            "variant": "full"
+          }
+        ],
+        "new_correct": 51,
+        "old_regressions": 6
+      },
+      {
+        "candidates": [
+          {
+            "eligible": false,
+            "name": "ridge-10-t-4194304-new_only",
+            "new_correct": 54,
+            "new_rows": 60,
+            "old_correct": 63,
+            "old_regressions": 33,
+            "old_rows": 100,
+            "ridge": 10,
+            "threshold_q24": -4194304,
+            "variant": "new_only"
+          }
+        ],
+        "new_correct": 54,
+        "old_regressions": 33
+      },
+      {
+        "candidates": [
+          {
+            "eligible": false,
+            "name": "ridge-10-t-8388608-new_only",
+            "new_correct": 55,
+            "new_rows": 60,
+            "old_correct": 43,
+            "old_regressions": 53,
+            "old_rows": 100,
+            "ridge": 10,
+            "threshold_q24": -8388608,
+            "variant": "new_only"
+          }
+        ],
+        "new_correct": 55,
+        "old_regressions": 53
+      }
+    ]
+  },
+  "inventory": {
+    "entries": 1031,
+    "files": 1032,
+    "manifest_sha256": "727f7b37e7ce42897be6a6583006b932c12056d0500c2a484b2d2a7950ffdf72",
+    "raw_bytes": 7690426
+  },
+  "label_controls_passed": true,
+  "native_child_cpu_seconds": 0.5336690000000001,
+  "native_child_wall_seconds": 0.7628636145964265,
+  "native_commands": 233,
+  "nested_cost_scopes_not_added": true,
+  "newly_selected_candidate": null,
+  "outcome": {
+    "adoption": false,
+    "development_gate_passed": false,
+    "eligible_count": 0,
+    "execution_complete": true,
+    "final_scored": false,
+    "reward": false,
+    "scope": "authored topology with trained routing; no sparse-speed or general BP replacement claim",
+    "selected": null
+  },
+  "parent_sha256": "0f818635e2ecdc63f7cdd180564eed7f0d929335a9cba3480d889d031d7ff500",
+  "posthoc_diagnostic": true,
+  "preparations": [],
+  "raw_prediction_rows_verified": 35840,
+  "receipt_relations_passed": true,
+  "source": "b45fc28bf5e6c50aeed01f4c3b23578495ee9957",
+  "source_sha256": "b1dadafca512213d4ac77075717998f511b721fafcf4c82d34434017d001476a",
+  "tree": "b04d2c75dc74e1dcfdc82ca9a734c80864d8122c"
+}

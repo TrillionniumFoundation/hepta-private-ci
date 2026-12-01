@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.router-threshold-posthoc-diagnostic.v1",
+  "created_before_reading_kernel_candidate_predictions": true,
+  "nature": "Post-hoc analysis of frozen already-observed development predictions; no model execution, candidate addition, selection, training, final-data access or gate change.",
+  "sources": {
+    "kernel": {
+      "execution": "/tmp/hepta-kernel-router-native-1f53-d965/EXECUTION",
+      "commit": "1f53dbb7b34b622ea68947f21635201d868cb665",
+      "study": "router-study"
+    },
+    "linear": {
+      "execution": "/tmp/hepta-router-native-b45-d965/EXECUTION",
+      "commit": "b45fc28bf5e6c50aeed01f4c3b23578495ee9957",
+      "study": "router-study"
+    }
+  },
+  "fixed_gate": {
+    "old_originally_correct_regressions": 0,
+    "new_correct_min": 48,
+    "new_rows": 60,
+    "old_rows": 100
+  },
+  "integer_comparison": "Choose child iff logged integer margin > integer threshold. Mathematical threshold domain is all integers; additionally intersect with signed i64 and the original [-Q,Q] range. Current native CLI still accepts only the original seven thresholds.",
+  "retention_bound": "For each old row with parent correct and child wrong, require threshold >= its margin. The exact lower bound is the maximum such margin, or no lower bound when there are no such rows.",
+  "intervals": "Group all equal observed margins. Before crossing m the child is selected; at threshold=m all tied rows switch to parent. Enumerate exact integer intervals with no interpolation. No existing prediction is recomputed from inputs or weights.",
+  "branch_oracle": "Label-aware retrospective upper bound: each row is correct iff either frozen branch predicts it correctly; any parent-correct old row can always choose parent. This is not an available router or a deployable improvement.",
+  "required_readback": [
+    "all original manifest bytes and complete file coverage",
+    "exact original source commit and no final scoring",
+    "239 original and 3 kernel example actual summaries",
+    "final format diff and owned sources",
+    "all 224 modes/160 rows/identities/routing equations and invariant branch logits",
+    "prepare/fit receipt input/ridge/artifact/authority/counts",
+    "all label controls and exact encoder refusals",
+    "continuous-threshold intervals per ridge/variant",
+    "perfect-branch oracle and both-wrong rows",
+    "costs separately at wrapper/owned child scopes"
+  ]
+}

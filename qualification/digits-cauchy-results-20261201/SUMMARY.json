@@ -1,0 +1,75 @@
+{
+  "all_manifest_entries_verified": {
+    "kernel": 1059,
+    "linear": 1031
+  },
+  "all_receipt_relations_verified": true,
+  "analysis_cpu_seconds": 0.28714599999999996,
+  "analysis_wall_seconds": 0.287889467086643,
+  "arithmetic_controls": {
+    "direct_integer_comparisons": 48,
+    "engineered_cases": 4,
+    "strict_ties_verified": true
+  },
+  "exact_interval_rows": 2576,
+  "exact_shared_development_inputs": true,
+  "final_source_read": false,
+  "fixed_candidate_modes_verified": 448,
+  "fresh_models_executed": false,
+  "inference_boundary": "All interval and oracle claims use the already observed development labels. They are post-hoc diagnostics, not new independent evaluation or an added selected candidate.",
+  "native_tests_rerun": false,
+  "newly_selected_candidate": null,
+  "original_grid_unchanged": true,
+  "original_prediction_rows_verified": 71680,
+  "original_studies": [
+    "linear",
+    "kernel"
+  ],
+  "retrospective_fit_variant_groups": 16,
+  "schema": "hepta.router-threshold-posthoc-result.v1",
+  "shared_branch_oracles": {
+    "full": {
+      "both_wrong_new_indices": [
+        5,
+        847,
+        1551,
+        27,
+        1748,
+        1265,
+        1553,
+        122,
+        1058
+      ],
+      "child_new_correct": 51,
+      "child_old_correct": 88,
+      "deployable_router": false,
+      "label_aware_posthoc": true,
+      "oracle_new_correct": 51,
+      "oracle_old_correct": 97,
+      "parent_new_correct": 0,
+      "parent_old_correct": 96
+    },
+    "new_only": {
+      "both_wrong_new_indices": [
+        5,
+        847,
+        1265,
+        1553,
+        1058
+      ],
+      "child_new_correct": 55,
+      "child_old_correct": 0,
+      "deployable_router": false,
+      "label_aware_posthoc": true,
+      "oracle_new_correct": 55,
+      "oracle_old_correct": 96,
+      "parent_new_correct": 0,
+      "parent_old_correct": 96
+    }
+  },
+  "source_commits": {
+    "kernel": "1f53dbb7b34b622ea68947f21635201d868cb665",
+    "linear": "b45fc28bf5e6c50aeed01f4c3b23578495ee9957"
+  },
+  "status": "passed"
+}

@@ -1,0 +1,93 @@
+{
+  "0.1/full": {
+    "original_t0_path": "evaluations/ridge-0p1-t0-full-intact/RESULT.json",
+    "original_t0_sha256": "3f100dec8428f784413cee0e5e6a94f2b6e4a1440f685c9c2fe941bb0aa4e483",
+    "source_rows": 160,
+    "feasible_segments": [
+      {
+        "lower": "1089809",
+        "upper": "2281693",
+        "old_regressions": 0,
+        "new_correct": 49,
+        "old_correct": 96
+      },
+      {
+        "lower": "2281694",
+        "upper": "2468311",
+        "old_regressions": 0,
+        "new_correct": 48,
+        "old_correct": 96
+      }
+    ],
+    "boundary_rows_original_t0_schema": [
+      {
+        "actual": 8,
+        "child": 8,
+        "child_selected": true,
+        "index": 612,
+        "parent": 1,
+        "predicted": 8,
+        "route_margin_q24": "2468312"
+      },
+      {
+        "actual": 1,
+        "child": 6,
+        "child_selected": true,
+        "index": 563,
+        "parent": 1,
+        "predicted": 6,
+        "route_margin_q24": "1089809"
+      }
+    ],
+    "thresholds_are_posthoc_and_unselected": true
+  },
+  "1/full": {
+    "original_t0_path": "evaluations/ridge-1-t0-full-intact/RESULT.json",
+    "original_t0_sha256": "b1e6d1be3ffd87a5a58b59b03940c89eb36a9a92f40b86d6797f34a454937c8b",
+    "source_rows": 160,
+    "feasible_segments": [
+      {
+        "lower": "-611399",
+        "upper": "-477854",
+        "old_regressions": 0,
+        "new_correct": 50,
+        "old_correct": 96
+      },
+      {
+        "lower": "-477853",
+        "upper": "-326063",
+        "old_regressions": 0,
+        "new_correct": 49,
+        "old_correct": 96
+      },
+      {
+        "lower": "-326062",
+        "upper": "-159620",
+        "old_regressions": 0,
+        "new_correct": 48,
+        "old_correct": 96
+      }
+    ],
+    "boundary_rows_original_t0_schema": [
+      {
+        "actual": 8,
+        "child": 8,
+        "child_selected": false,
+        "index": 612,
+        "parent": 1,
+        "predicted": 1,
+        "route_margin_q24": "-159619"
+      },
+      {
+        "actual": 1,
+        "child": 9,
+        "child_selected": false,
+        "index": 151,
+        "parent": 1,
+        "predicted": 1,
+        "route_margin_q24": "-611399"
+      }
+    ],
+    "thresholds_are_posthoc_and_unselected": true
+  }
+}
