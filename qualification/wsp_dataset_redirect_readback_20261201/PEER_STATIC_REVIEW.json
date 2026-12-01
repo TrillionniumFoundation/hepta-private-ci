@@ -1,0 +1,97 @@
+{
+  "schema": "hepta-dataset-redirect-critical-path-peer-review-v1",
+  "reviewer": "wsp_literature",
+  "status": "NO_P0_P1_FOUND_IN_SCOPED_STATIC_REVIEW",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "initial_ref": "12a40e957c85fa19e664d747a4756497745a90d6",
+  "final_ref": "50ac8c1912634f4102f793e2fc1fc284482b99ec",
+  "source_directory": "qualification/wsp_dataset_redirect_readback_20261201",
+  "full_read_new_sources": {
+    "download_redirect.py": {
+      "bytes": 16778,
+      "sha256": "6d30d4dd2cfd2cd02f8e5e919767711874cd9cc052e58c4aaf826f2b18b01e5c",
+      "blob": "374af941b0d9e7e69b7e74358cad2305cd1f53b9"
+    },
+    "redirect_readback.py": {
+      "bytes": 12660,
+      "sha256": "7477d0b12e74b68410309f5f6bd8cdddc44cd6ab7a1fe96e5143c2169c7dbfa7",
+      "blob": "f3d60d9fcb816a406aa38e68c11728da5595c7ee"
+    }
+  },
+  "same_transport_bytes_at_initial_and_final_ref": true,
+  "final_manager_delta": "Process-local observe_started admission added; final manager read in full.",
+  "inherited_source_pins_and_reviewed_boundaries": {
+    "blob_upload_transport.py": {
+      "bytes": 13508,
+      "sha256": "88758b748489d6f8896178ec8e0af9ee03c31a392533836f0071f4132aee76fb",
+      "blob": "f568280ce12b8eafc90a5ecc704868d55c356770",
+      "reviewed_methods": [
+        "UploadTransport.__init__",
+        "UploadTransport._capture"
+      ]
+    },
+    "blob_upload_repair.py": {
+      "bytes": 16277,
+      "sha256": "d687d676af29cb56d4b410aee8322073ed8f8f459f09f7f93b0ab52d01f7bda9",
+      "blob": "39c190d8cbc2262bf1784212f8f84ff4a5208354",
+      "reviewed_methods": [
+        "UploadRepair.__init__",
+        "UploadRepair._prior",
+        "UploadRepair._load",
+        "terminal_admission"
+      ]
+    },
+    "private_dataset.py": {
+      "bytes": 19453,
+      "sha256": "1f9c00434727ca181c95717c7f7cdd9ff3002246467f7689db0f48342bd88739",
+      "blob": "1bf019bc8600ebcea66ec175c54e7899f1e6cce9",
+      "reviewed_methods": [
+        "DatasetManager.observe",
+        "DatasetManager._rpc",
+        "DatasetManager._load",
+        "DatasetManager._public",
+        "DatasetManager._stage",
+        "DatasetManager._save",
+        "create_bytes",
+        "sync_directory",
+        "read_input"
+      ]
+    },
+    "kaggle_transport.py": {
+      "bytes": 23691,
+      "sha256": "99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c",
+      "blob": "4679a262937dd59dc66e5da646101a9c0a65f868",
+      "reviewed_methods": [
+        "KaggleTransport.__init__",
+        "KaggleTransport.account",
+        "KaggleTransport.call",
+        "NoRedirect.redirect_request"
+      ]
+    }
+  },
+  "findings": [
+    "Authenticated OAuth Bearer is attached only to the fixed API_ORIGIN DownloadDataset POST, with actual SDK wire owner/slug/name/version/raw binding.",
+    "API opener has NoRedirect. Only complete HTTP302 plus exactly one admitted Location can produce the pending capability; parsed headers are explicitly not wire bytes or provider JSON.",
+    "Location accepts only an unchanged exact ASCII HTTPS storage.googleapis.com bucket/object capability with the declared path/port guards. It rejects userinfo, fragments, path ambiguity and malformed escapes without reconstructing the URL.",
+    "GET uses a separately built NoRedirect opener and only local User-Agent/Accept-Encoding request headers. No API Bearer, Basic credentials or cookie processor is reused.",
+    "GET is spent before dispatch, must consume the current pending ordinal, and binds exact original name/bytes/SHA. It refuses unknown status, duplicate-conflicting CL, transfer/content encodings, incomplete EOF/count, surplus bytes or whole SHA mismatch.",
+    "Observed and written GET prefix byte counts are separate; normal short reads, IncompleteRead and partial writes preserve available prefix accounting. Success also requires fsync and the installed durable receipt sink.",
+    "The old R2 and completed upload/readback claims are authenticated before a new fixed sidecar. Sidecar mkdir and parent fsync precede new Dataset read dispatch. Original request/state/create ACK/terminal bytes are not overwritten.",
+    "Fresh Get requires the same original dataset ID plus the inherited owner/ref/private/version-one gate. The versioned list must cover the six original names before file reads.",
+    "Current process cannot observe twice; a new process cannot reuse an existing sidecar slot. Unknown/failed observations are not used to replay Start/PUT/Create or redefine an old unknown outcome.",
+    "Public transport request routing admits only introspect/Get/List/Download with mutation false; public PUT and manager write entrypoints explicitly reject."
+  ],
+  "scope_limits": [
+    "The controller, full 39-object source closure, private original receipts and offline fixture outcomes are not qualified by this review; they are reviewed or checked separately by root/runtime.",
+    "storage.googleapis.com is a conservative existing-contract acceptance rule, not a claim that every official Dataset redirect must use that host. Another host remains rejected.",
+    "Receipt/close/storage failures fail the call; complete retained evidence still requires the declared outer terminal and independent readback. This static review is not a guarantee against device loss or process termination.",
+    "The unchanged framing helper retains historical BLOB_PUT_* error names. Such a name in this new read-only route must not be counted as a new PUT.",
+    "No actual signed Location or private ACK was read during this review."
+  ],
+  "new_local_processes": 0,
+  "new_controls": 0,
+  "new_model_calls": 0,
+  "new_h_calls": 0,
+  "new_provider_calls": 0,
+  "review_cpu_wall": "NOT_MEASURED"
+}
