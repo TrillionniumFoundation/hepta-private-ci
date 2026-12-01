@@ -1,0 +1,40 @@
+{
+  "schema": "hepta33-integrated-public-owner-origins-v1",
+  "status": "SOURCE_ONLY_DRAFT_NOT_RUN",
+  "ordinary_skeleton": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "ref": "4789065d795fd38f667d798c03a53732612fd7f3",
+    "path": "qualification/wsp_native_dyadic_endpoint_reserve_20261201/public_qualification_v2/run_official.py",
+    "bytes": 29551,
+    "sha256": "3515d178f0c5f741f49e7bfe25a0e0a2f1b582712ad67dd6936b726f76573491",
+    "full_read": true
+  },
+  "process_cleanup_source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "ref": "28cf00834bce913cb0ee33cd933f84819966f89c",
+    "path": "qualification/wsp_public_adaround4_restricted_20261201/execution/supervisor64.py",
+    "bytes": 13858,
+    "sha256": "5312c16dcac0c1c28439065b047c42c1dc9cfe6d11ee5509468d4a739e095b32",
+    "scope": "source-reviewed only; this newAS/environment/log/profile adaptation is not runtime-qualified"
+  },
+  "new_process_changes": [
+    "Ordinary1GiB AS and caller-pinned perphase file cap; noCUDA profile",
+    "Token-free child environment; one CPU affinity",
+    "Read/write original logFDs for bounded pread snapshots",
+    "Explicit full known-closed streams and owned-child cleanup on compiler failure",
+    "Caller receives closure even if final process-receipt write fails, but command cannotPASS"
+  ],
+  "fixture_source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "ref": "8bce2ec0cc0cc41d7a98560de63905e868df2d0b",
+    "directory": "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_public_qualification_draft",
+    "public_fixture": {
+      "bytes": 7882,
+      "sha256": "a13716de60e20943c548810bcc8fd521ea390e32d9087df835f133be7f998f2c"
+    },
+    "full_read": true,
+    "executed": false
+  },
+  "source_byte_ownership": "This branch changes only the new owner directory. Participant mathematical, serializer, fixture,85/fee and reference modules remain under their owners.",
+  "validation": "V8 source editing and SHA256 only; no Python parsing/import, compile, test, fixture materialization or numerical execution."
+}

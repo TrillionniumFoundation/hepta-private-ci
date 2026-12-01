@@ -1,0 +1,236 @@
+{
+  "schema": "hepta33-integrated-public-owner-protocol-v1",
+  "status": "DRAFT_NOT_AUTHORIZED_NOT_RUN",
+  "request_id": "wsp-hepta33-six-tick-integrated-public-20261201-4cbd-v1",
+  "execution_ref": "refs/heads/research/wsp-hepta33-integrated-public-once-20261201-4cbd",
+  "source_bindings_complete": false,
+  "artifact_capacity_proof_reviewed": false,
+  "source_files": {},
+  "bindings": {
+    "prepare_script": null,
+    "native_main": null,
+    "reference_script": null
+  },
+  "returned_fields": {
+    "preparation": {
+      "status": "COMPLETE"
+    },
+    "native": {
+      "native_complete": true,
+      "independent_reference_accepted": false
+    },
+    "reference": {
+      "status": "COMPLETE"
+    },
+    "wire": {
+      "status": "PASS"
+    }
+  },
+  "python_phase_limits": {
+    "prepare": {
+      "cpu_seconds": 5,
+      "wall_seconds": 15
+    },
+    "reference": {
+      "cpu_seconds": 50,
+      "wall_seconds": 100
+    }
+  },
+  "limits": {
+    "controlled_CPU_seconds": 300,
+    "controlled_wall_seconds": 600,
+    "single_process_address_space_bytes": 1073741824,
+    "artifact_bytes": 268435456,
+    "retained_files_bytes": 251658240,
+    "archive_reserved_CPU_seconds": 20,
+    "archive_reserved_wall_seconds": 40,
+    "minimum_free_bytes": 1073741824
+  },
+  "phase_limits": {
+    "rustc_version": {
+      "CPU": 5,
+      "wall": 10,
+      "FSIZE": 1048576
+    },
+    "prepare_inputs": {
+      "CPU": 5,
+      "wall": 15,
+      "FSIZE": 1048576
+    },
+    "build": {
+      "CPU": 90,
+      "wall": 180,
+      "FSIZE": 16777216
+    },
+    "native_case": {
+      "CPU": 80,
+      "wall": 160,
+      "FSIZE": 67108864
+    },
+    "reference_case": {
+      "CPU": 50,
+      "wall": 100,
+      "FSIZE": 33554432
+    }
+  },
+  "compile_flags": [
+    "--edition=2021",
+    "--target=x86_64-unknown-linux-gnu",
+    "-Copt-level=3",
+    "-Ccodegen-units=1",
+    "-Clto=off",
+    "-Cdebug-assertions=off",
+    "-Coverflow-checks=off",
+    "-Cdebuginfo=0",
+    "-Cpanic=unwind",
+    "--emit=link"
+  ],
+  "rustc": {
+    "path": "/home/runner/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc",
+    "driver": {
+      "bytes": 647568,
+      "sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0"
+    },
+    "version_stdout": {
+      "bytes": 198,
+      "sha256": "be69adad9137eaa0bdac1dd07e2fe286b1831fc8bad193ea27806ca0c7c8e7c6"
+    },
+    "release": "1.100.0",
+    "install": false,
+    "fallback": false
+  },
+  "python": {
+    "literal": "/usr/bin/python3.12",
+    "implementation": "CPython",
+    "major_minor": [
+      3,
+      12
+    ],
+    "system": "Linux",
+    "machine": "x86_64",
+    "setup_python": false,
+    "pip": false,
+    "actual_version_and_ELF_observed_at_future_execution": false,
+    "whole_dependency_closure_qualified": false,
+    "reference85_RN": "Independent reference retains float_info and fegetround before admission; no mode change, FMA or NumPy.",
+    "actual_version_observed_at_future_execution": true,
+    "literal_interpreter_ELF_whole_pin_preknown": false
+  },
+  "planned_calls": {
+    "compiler_version": 1,
+    "standalone_rust_build": 1,
+    "prepare_inputs_process": 1,
+    "public_cases_constructed": 2,
+    "native_case_processes_max": 2,
+    "Bellman_compile_max": 2,
+    "Bellman_evaluate_max": 2,
+    "independent_reference_processes_max": 2,
+    "successful85_max": 6,
+    "expected_typed_or_budget_refusals": 2,
+    "fee_guards_max": 2,
+    "extra_Bellman_for85_or_fee": 0
+  },
+  "retention": {
+    "native_wires_per_case": [
+      "COMPILE_RETURNED.bin",
+      "RETURNED.bin"
+    ],
+    "native_result": "NATIVE_RESULT.json",
+    "references_per_case": [
+      "REFERENCE_RESULT.json",
+      "REFERENCE_JOURNAL.jsonl",
+      "REFERENCE_PREFIX.json",
+      "WIRE_COMPARE.json"
+    ],
+    "native_extra_case_cap": {
+      "files": 32,
+      "bytes": 8388608,
+      "normal_files": 26
+    },
+    "reference_extra_case_cap": {
+      "files": 16,
+      "bytes": 8388608,
+      "normal_files": 8
+    },
+    "extras_both_cases_cap": {
+      "files": 96,
+      "bytes": 33554432,
+      "normal_files": 68
+    },
+    "source_expected_raw_bound": null,
+    "final_archive_bound_proof": "PENDING; proposed256MiB replaces unproved128MiB before freeze; full-source component proof still required",
+    "complete_closed_compile_failure_logs": true,
+    "unknown_stream_snapshot_each_bytes": 65536,
+    "unknown_science_walk": false,
+    "compression_ratio_assumed": false,
+    "archive_method": "ZIP_STORED; no compression ratio or compression success needed for capacity",
+    "maximum_member_path_UTF8_bytes": 512,
+    "raw_and_framing_budget_is_proposal_not_qualification": true,
+    "reference_core_case_proposal": {
+      "returned_node_journal_bytes": 33554432,
+      "wire_comparison_journal_bytes": 12582912,
+      "final_and_failure_prefix_bytes": 4194304,
+      "source_bound_reviewed": false
+    },
+    "maximum_archive_members": 8194,
+    "minimum_free_bytes": 1073741824
+  },
+  "synthetic_scope": {
+    "new_public_fixtures_only": true,
+    "private_arrays": 0,
+    "H": 0,
+    "provider": 0,
+    "original_B49_or_checkpoint_read": 0,
+    "old_control_replays": 0,
+    "original_Runtime1_95_ABI_qualification": false,
+    "original_F64_NDU_equivalence": false,
+    "B_selected_slot_tables_not_original_NumpyPolicy_dt_drive_constructor": true,
+    "production_adoption": false
+  },
+  "workflow": {
+    "inactive_path": "workflow.DRAFT.yml",
+    "pin": {
+      "bytes": 1922,
+      "sha256": "8677e7fe40e2dc35f6c4880af778fcb91fe7cddccd6451afb75b1d9a54722ed0"
+    },
+    "active_path": ".github/workflows/hepta33-integrated-public-once-20261201.yml",
+    "activation_authorized": false,
+    "exact_repository_ref_run_number1_attempt1_required": true
+  },
+  "pending_before_freeze": [
+    "Stable complete participant source closures and native/ref success records",
+    "Source-derived four law wires plus complete Fraction journals/wire compare/extras/ELF/source/log/manifest/framing upper bound",
+    "Parent source review of new ordinary owner and owned-process path",
+    "Full byte GET of final source/protocol/request",
+    "Explicit unique execution GO; none given"
+  ],
+  "actual_counts": {
+    "compiler_observation": 0,
+    "build": 0,
+    "fixture_construction": 0,
+    "Bellman_compile": 0,
+    "Bellman_eval": 0,
+    "reference_operations": 0,
+    "array_decodes": 0,
+    "H": 0,
+    "provider": 0
+  },
+  "cases": [
+    "grid_complete_33",
+    "nongrid_weighted_alias_complete"
+  ],
+  "execution_source_files": {
+    "qualification/wsp_hepta33_integrated_public_20261201/run_official.py": {
+      "bytes": 32043,
+      "sha256": "cd00e40e82012bd01518fcc2a9b13a70c96dff6991ea0988bacfabe8d5b7d17e"
+    },
+    "qualification/wsp_hepta33_integrated_public_20261201/command_process.py": {
+      "bytes": 13689,
+      "sha256": "d15b1e53d5cd297bb2bef10736a795f7aed5328ecf4a79e2fc77b6e0f3a82201"
+    }
+  },
+  "source_map_contract": {
+    "source_files": "bridge-root-relative mathematical/producer closure",
+    "execution_source_files": "repo-root-relative full closure including owner; bridge subset must match exactly"
+  }
+}

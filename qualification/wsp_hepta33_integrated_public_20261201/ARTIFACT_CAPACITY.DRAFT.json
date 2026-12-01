@@ -1,0 +1,90 @@
+{
+  "schema": "hepta33-integrated-artifact-capacity-v1",
+  "status": "INCOMPLETE_SOURCE_BOUND_NOT_REVIEWED",
+  "proposal_archive_bytes": 268435456,
+  "proposal_raw_with_member_manifest_bytes": 251658240,
+  "compression_assumption": false,
+  "components": [
+    {
+      "name": "A compile returned wire",
+      "maximum_bytes": null,
+      "basis": "Needs fixed public coefficient-width and exact schema bound"
+    },
+    {
+      "name": "A full evaluation wire",
+      "maximum_bytes": null,
+      "basis": "Must be counted separately from compile wire"
+    },
+    {
+      "name": "B compile returned wire",
+      "maximum_bytes": null,
+      "basis": "Needs fixed public coefficient-width and exact schema bound"
+    },
+    {
+      "name": "B full evaluation wire",
+      "maximum_bytes": null,
+      "basis": "Must be counted separately from compile wire"
+    },
+    {
+      "name": "Independent exact reference journals and wire comparison for both cases",
+      "maximum_bytes": 100663296,
+      "basis": "Proposed eachcase32MiB returned-node journal+12MiB wire/compare journal+4MiB final/failure prefix; source enforcement and sufficient mathematical bound pending",
+      "proven_from_source": false
+    },
+    {
+      "name": "Native85/fee extras both cases",
+      "maximum_bytes": 16777216,
+      "maximum_files": 64,
+      "normal_files": 52,
+      "basis": "Runtime source contract8MiB/32 percase; not observed"
+    },
+    {
+      "name": "Python85/fee extras both cases",
+      "maximum_bytes": 16777216,
+      "maximum_files": 32,
+      "normal_files": 16,
+      "basis": "Runtime source contract8MiB/16 percase; not observed"
+    },
+    {
+      "name": "Full native ELF",
+      "maximum_bytes": 8388608,
+      "basis": "Owner actual complete ELF gate"
+    },
+    {
+      "name": "Whole source closure",
+      "maximum_bytes": 8388608,
+      "basis": "Owner source-total gate; actual expected bytes stillpending"
+    },
+    {
+      "name": "12 fixture objects and preparation receipt",
+      "maximum_bytes": null,
+      "basis": "52894+272 each plus exact authored JSON extents, no materialization yet"
+    },
+    {
+      "name": "Original stdout/stderr and process/phase records",
+      "maximum_bytes": null,
+      "basis": "Phase-dependent; compilefail stops later native/ref so separatefailure path bound needed"
+    },
+    {
+      "name": "Owner reports and member manifests",
+      "maximum_bytes": null,
+      "basis": "Need exact normal/permitted refusal paths"
+    },
+    {
+      "name": "ZIP_STORED local/central directory framing",
+      "maximum_bytes": 9013422,
+      "basis": "22 + N*(30+46+2*512), N<=8194 (8192 inventoried files plus one final inventory record and one manifest); no comments or extra fields; all extents below ZIP64 threshold"
+    }
+  ],
+  "must_not_claim": "Neither the earlier128MiB proposal nor current256MiB proposal is a proved whole bound until every path/component has a frozen-source upper bound.",
+  "freeze_rule": "Prove every complete/failure retention path <=240MiB raw and its ZIP <=256MiB before authorizing this DRAFT. No runtime truncation or enlargement can turn overflow into acceptance.",
+  "minimum_free_bytes": 1073741824,
+  "earlier_proposal_128MiB_not_frozen": true,
+  "compression_ratio_credit": false,
+  "fixed_archive_method": "ZIP_STORED",
+  "zip_member_path_utf8_bytes_max": 512,
+  "zip_framing_expression": "22 + N*(30+46+2*512), N<=8194 (8192 inventoried files plus one final inventory record and one manifest); no comments or extra fields; all extents below ZIP64 threshold",
+  "zip_framing_bytes_upper": 9013422,
+  "raw_members_plus_framing_upper": 260671662,
+  "proposal_condition": "All component raw bytes must separately be proved <=240MiB. This DRAFT does not assert the condition yet."
+}
