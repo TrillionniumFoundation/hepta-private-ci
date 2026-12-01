@@ -4,7 +4,9 @@ This is a different evaluated law from the represented native weighted DAG.
 The actual neural policy maps and every full State (including charge words and
 ordered successful-observation history) remain fixed. Only the environment law
 used to evaluate those fixed policies changes. No candidate may change T, C,
-the public schedule, or the state encoder in this comparison.
+the public schedule, or the construction of the 43 public, 33 mass and 9 bank
+input features in this comparison. Learned W1/b1 and output-head weights may
+change the fixed policy map; the physical feature program is unchanged.
 
 For each stored transition row T_i, define Tnorm_i = T_i / sum(T_i), with the
 sum and division interpreted in exact real arithmetic of stored F64 words.
@@ -115,3 +117,7 @@ condition passes. Any unresolved value is non-admission.
 
 This document defines the proof obligations and evaluated law. It does not
 claim that a full native normalized-law tool or any new candidate has passed.
+
+The offline kernel may intersect a raw scalar enclosure with the proven raw
+nonnegative half-line. It never imposes a raw upper bound of one. The probability
+upper bound is applied only after the row-normalization factors.

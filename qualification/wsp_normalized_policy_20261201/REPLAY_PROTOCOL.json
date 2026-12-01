@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.normalized-policy-old128-replay-protocol.v1",
+  "frozen_before_compilation_and_model_replay": true,
+  "foundation_commit": "467047e59cd49841b67db6873eb9ddb79c4bc5d0",
+  "source_runtime_commit": "3612799e97e6888ab8bc2172d629bc43c01de6c4",
+  "original_archive_sha256": "5466a067bad6f75bbbf8e877461b56632fbcaffe6fa2af9dd3248842428e2dca",
+  "original_model_json_sha256": "56f1440b6ac62ed8c35edbeabfff7503e8aab4c5d739f9dc1487f6845890e437",
+  "cohort": "all previously disclosed old128, indices0..127; IID64/OOD64; fresh512 prohibited",
+  "arms": [
+    "KEEP",
+    "EDIT",
+    "GD128_FULL",
+    "GD128_EIGHTH",
+    "REPAIR_EDIT",
+    "REPAIR_GD128_EIGHTH",
+    "SIGN_SELECTOR_CONTROL",
+    "RAW_SOURCE_TEACHER_CONTROL"
+  ],
+  "arm_definition": {
+    "network_arms": "Six fixed archived score arrays from authenticated original archive; no new model forward",
+    "sign_selector": "Preserve baseline STOP/continuation. For baseline terminal, choose sign of stored raw posterior unless exactly0.5. This control is not asserted to be normalized-law safe.",
+    "source_teacher": "Original graph qstar float argmax; not asserted exact-optimal or normalized-optimal."
+  },
+  "objective": "Evaluate each fixed policy under exact row-normalized stored T/C; same represented edge fee words; exact public failure f and complement",
+  "normalized_numerical_guards": {
+    "endpoint_absolute_error": "2^-41",
+    "success_branch_absolute_error": "2^-39",
+    "support": "internal role validation + fixed f + positive decoder theorem",
+    "probability_intersection": "Only normalized interval has an upper probability cap; raw positive-program enclosure may use its proved nonnegative half-line."
+  },
+  "certificate": "Coupled full-policy Delta intersect independent Vcandidate-Vbaseline; shared terminal posterior; same-action fee cancellation; all-state lower>=0 required for NI",
+  "comparison": "Separate exact Fraction DP under original represented raw graph law; no equality between laws claimed",
+  "aggregation": "Compute means of interval endpoints as exact Fraction sums, then round outward",
+  "independence": "Research agent separately reconstructs exact normalized law for all415 states of predetermined world112 using original model/source, fixed KEEP/GD128_FULL actions and common-denominator integer arithmetic.",
+  "controls": {
+    "fixed_synthetic_laws": 2,
+    "first": "Bayesian observation gains compensate a negative one-step cost; KEEP exact cancellation; harmful opposite-terminal policy",
+    "second": "Strictly positive tiny exact gain remains unresolved by conservative interval proof",
+    "negative": [
+      "truncated",
+      "trailing",
+      "magic",
+      "nonfinite_transition",
+      "negative_transition",
+      "nonstochastic_transition",
+      "decoder_outside_error_theorem",
+      "invalid_failure_probability",
+      "missing_positive_failure_support",
+      "duplicate_success_symbol_support",
+      "observation_count_budget",
+      "existing_output_preserved",
+      "FTZ",
+      "DAZ",
+      "FTZ_DAZ",
+      "ROUND_UP",
+      "ROUND_DOWN",
+      "ROUND_ZERO"
+    ]
+  },
+  "budgets": {
+    "compile_wall_seconds": 90,
+    "replay_wall_seconds": 600,
+    "replay_cpu_seconds": 180,
+    "native_wall_seconds": 60,
+    "control_wall_seconds": 120,
+    "memory_bytes": 1073741824
+  },
+  "native_input_magic": "HNDPv001",
+  "native_output_magic": "HNDOv001",
+  "scope": "Offline authenticated-input numerical kernel; not native model ownership/provenance or production adoption. No new empirical worlds, forward passes, gradient steps or fresh holdout.",
+  "recovery": "Local draft environment became unavailable before freezing or execution; final sources reconstructed in function store and moved to durable H. No scientific output existed to rerun.",
+  "no_automatic_rerun": true
+}
