@@ -16,7 +16,16 @@ from scipy.special import log_ndtr, logsumexp
 
 
 def event_loss(u, mu, t, sigma):
-    return .5*np.log(2*np.pi*sigma*sigma*t**3) - np.log(u) + (u+mu*t)**2/(2*sigma*sigma*t)
+    u,mu,t,sigma = np.broadcast_arrays(*map(lambda x: np.asarray(x,dtype=float),(u,mu,t,sigma)))
+    if not all(np.all(np.isfinite(x)) for x in (u,mu,t,sigma)) or any(np.any(x <= 0) for x in (u,t,sigma)):
+        raise ValueError('require finite parameters and positive margin, time and noise')
+    with np.errstate(over='ignore',invalid='ignore',divide='ignore'):
+        width=sigma*np.sqrt(t)
+        standardized=(u+mu*t)/width
+        answer=.5*np.log(2*np.pi)+np.log(sigma)+1.5*np.log(t)-np.log(u)+.5*standardized**2
+    if np.any(~np.isfinite(answer)) or np.any(~np.isfinite(width)) or np.any(width <= 0):
+        raise ArithmeticError('event log loss or its scaling is outside finite float64 range')
+    return answer
 
 
 def _high_precision_censor(u, mu, t, sigma):
@@ -81,9 +90,13 @@ def exact_box(u_bounds, mu_bounds, time, sigma, event):
     candidates = [(u,float(np.clip(-u/time,mlo,mhi))) for u in (ulo,uhi)]
     for mu in (mlo,mhi):
         b = mu*time
-        root = np.hypot(b,2*sigma*np.sqrt(time))
+        width = sigma*np.sqrt(time)
+        if not np.isfinite(b) or not np.isfinite(width) or width <= 0:
+            raise ArithmeticError('event minimizer scaling is outside finite float64 range')
+        scale=max(abs(b),width)
+        root = np.hypot(b/scale,2*(width/scale))
         # Avoid loss of significant digits when b is large and positive.
-        optimum = 2*sigma*sigma*time/(root+b) if b >= 0 else .5*(root-b)
+        optimum = width*(2*(width/scale)/(root+b/scale)) if b >= 0 else .5*scale*(root-b/scale)
         candidates.append((float(np.clip(optimum,ulo,uhi)),mu))
     lower = min(event_loss(u,mu,time,sigma) for u,mu in candidates)
     upper = max(event_loss(u,mu,time,sigma) for u,mu in corners)
@@ -131,8 +144,16 @@ def verification():
         error=abs(actual-reference)
         assert error < 5e-10
         edge_cases.append(dict(margin=u,drift=mu,loss=actual,reference=reference,absolute_error=error))
+    event_edges=[]
+    for time,noise in ((1e-300,1.),(1.,1e-200)):
+        optimum=noise*np.sqrt(time)
+        lower,upper=exact_box((.5*optimum,2*optimum),(0.,0.),time,noise,True)
+        reference=.5*np.log(2*np.pi)+np.log(time)+.5
+        assert abs(lower-reference)<5e-13
+        event_edges.append(dict(time=time,noise=noise,minimum=lower,reference=reference,maximum=upper))
     return dict(boxes=256,interior_samples_per_box=129,independent_minimum_error=max_minimum_difference,
-                maximum_enclosure_violation=maximum_enclosure_violation,cancellation_regressions=edge_cases)
+                maximum_enclosure_violation=maximum_enclosure_violation,cancellation_regressions=edge_cases,
+                event_scaling_regressions=event_edges)
 
 
 def representation_experiment():
