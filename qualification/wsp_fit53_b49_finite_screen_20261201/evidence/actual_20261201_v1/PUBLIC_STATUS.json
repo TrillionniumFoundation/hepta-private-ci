@@ -1,0 +1,39 @@
+{
+  "schema": "hepta-fit53-b49-finite-screen-observed-status-v1",
+  "frozen_source_commit": "97848011d68e85cb0f6a672182c50bf3f41a7411",
+  "source_directory": "qualification/wsp_fit53_b49_finite_screen_20261201",
+  "protocol": {
+    "bytes": 6589,
+    "sha256": "11b9cc0b5f21b7c7df50526ee484b70b120e412ea1c325ed3b8b93cbf307f2b1"
+  },
+  "request": {
+    "bytes": 328,
+    "sha256": "b70b5ae4e890fbe568e12e1afeb39c927dd1c5a9efef0da9cbcfbb5fad5dd588"
+  },
+  "input_manifest": {
+    "bytes": 429,
+    "sha256": "b9bf80bec07be0fd2e77e9dec08d6639cb96f1b56ea094f4ecdc8d73d6f39be4"
+  },
+  "public_toy_controls": {
+    "executions": 1,
+    "tests": 2,
+    "passed": 2,
+    "result_sha256": "1a42fa02045d58b75740fc6fec50aa37ee912a7cd4faa56702f5b669f991c4c9"
+  },
+  "original_screen_invocations": 1,
+  "actual_status": "EXTERNAL_EXIT0_OBSERVED_ORIGINAL_RESULTS_NOT_YET_READ",
+  "external_stdout_was_fully_observed": true,
+  "direct_owner_reaped": true,
+  "whole_waited_cpu_seconds": 2.672045,
+  "whole_waited_wall_seconds": 2.677323317000628,
+  "observer_process_cpu_prefix_seconds": 0.047616924,
+  "inner_process_receipt_independently_read": false,
+  "scientific_result_independently_read": false,
+  "archive_independently_read": false,
+  "scientific_exclusion_or_no_exclusion_result": null,
+  "readback_blocker": "The first post-exit read command was rejected before process creation: exec-server transport disconnected and recovery timed out after45s. A subsequent environment event explicitly marked the executor unavailable.",
+  "retry_rule": "Do not repeat the scientific request. Resume only byte readback of existing artifacts after the original environment or an authenticated original-byte channel becomes available.",
+  "unknown_cost": "Source delivery/terminal readback transport and observer final-write/exit tails are not included in whole_waited science-owner cost.",
+  "scientific_claims": false,
+  "no_new_solver_head_H_DP_entropy_by_source": true
+}
