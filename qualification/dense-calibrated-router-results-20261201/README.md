@@ -1,4 +1,50 @@
-# Published continuous-router development selection
+# Published calibration and consumed final evidence
+
+## Current final state and read-only recovery
+
+The one-use final has completed and **failed the primary gate**: 1,564/1,902
+new-class correct, with 61 old-class regressions. The pool is consumed. The
+[final result](FINAL_RESULT.zh-CN.md) and complete original archive include the
+saved final inputs and all five prediction records. The historical development
+publication text below describes the earlier pre-final stage; its future-tense
+instructions do not authorize another final execution.
+
+From any checkout containing this publication, run:
+
+```sh
+python3 -B qualification/dense-calibrated-router-results-20261201/review_final_saved_predictions.py
+```
+
+The standard-library auditor reads the adjacent pinned archive directly into
+memory, verifies all 52 members and 51 manifest entries, and recounts all 19,115
+saved prediction rows. It prints JSON without creating an extracted directory.
+It does not build or execute a model, change the selection, or run the saved
+runner. Use --archive for a different location of the same exact archive and
+--output to create a new report file; an existing output file is not overwritten.
+
+Archive-only recovery reports local_source_checkout_verified=false and leaves
+source_head/source_worktree_clean null. It verifies the original recorded source
+identity and recorded clean result, without pretending to inspect a local source
+checkout. To additionally reproduce the original live Git checkout check on a
+POSIX host with access to this repository, prepare a separate exact worktree:
+
+```sh
+hepta_final_review_root="$(mktemp -d)"
+git fetch origin 30d4f13e517ffad9e72efd46b8f63c6517e74250
+git worktree add --detach "$hepta_final_review_root/source" 30d4f13e517ffad9e72efd46b8f63c6517e74250
+python3 -B qualification/dense-calibrated-router-results-20261201/review_final_saved_predictions.py \
+  --source-checkout "$hepta_final_review_root/source" \
+  --output "$hepta_final_review_root/review.json"
+```
+
+That optional check requires the exact clean qualified source and refuses a
+different or dirty checkout. Run without -O/PYTHONOPTIMIZE; optimized Python
+mode is explicitly refused so verification assertions cannot be disabled.
+Both modes retain primary_gate_passed=false, final_pool_consumed=true and
+DENY_ALL. The original independent v1 report remains unchanged; the portable
+auditor identifies its extended output schema as v2.
+
+## Historical pre-final development publication
 
 This evidence-only package freezes the **unchanged successful development output** from Actions run [46567461580](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46567461580), job [142369921119](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46567461580/job/142369921119), attempt 1. It performs no new calibration, fitting, final evaluation, adoption or reward.
 
