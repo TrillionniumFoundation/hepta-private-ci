@@ -14,7 +14,11 @@ _UNIT_TEST_DEPENDENCIES = {
 codex_rust_crate(
     name = "hepta-agentd",
     crate_name = "codex_hepta_agentd",
-    integration_compile_data_extra = ["src/dev_memory_owner_protocol.rs"],
+    extra_binaries_non_windows = ["//codex-rs/hepta-infer-worker-host:hepta-infer-worker"],
+    integration_compile_data_extra = [
+        "src/dev_memory_owner_protocol.rs",
+        "//codex-rs/hepta-infer-worker-host:src/final_use_issuer_test_support.rs",
+    ],
     integration_test_timeout = "long",
     # Real Agentd tests bind Unix sockets under the launcher's short macOS temp root.
     integration_test_use_workspace_launcher = True,
