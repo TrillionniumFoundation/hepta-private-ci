@@ -25,6 +25,7 @@ use crate::LifecycleSnapshot;
 use crate::SessionIngress;
 use crate::SessionTransport;
 use crate::cognitive_context::CognitiveContextError;
+use crate::dev_native_record_diagnostics::DevNativeRecordStage;
 
 use super::AgentdState;
 use super::poisoned_state;
@@ -107,16 +108,29 @@ impl AgentdState {
                     required_ports_ready,
                     admission_open,
                     fenced,
-                )?;
+                )
+                .map_err(|_| {
+                    AgentdError::Protocol(
+                        DevNativeRecordStage::BeforeBeginControlReady
+                            .public_stage_message()
+                            .to_string(),
+                    )
+                })?;
                 #[cfg(unix)]
                 {
                     let host = self.dev_native_record_host.get().ok_or_else(|| {
                         AgentdError::Protocol(
-                            "dev native record persistence is not configured".to_string(),
+                            DevNativeRecordStage::BeforeBeginHostConfigured
+                                .public_stage_message()
+                                .to_string(),
                         )
                     })?;
-                    return host.remember(self, request_id, record_json).await.map_err(|_| AgentdError::Protocol(
-                        "dev native record persistence did not confirm; do not repeat the write".to_string()));
+                    return host
+                        .remember(self, request_id, record_json)
+                        .await
+                        .map_err(|stage| {
+                            AgentdError::Protocol(stage.public_stage_message().to_string())
+                        });
                 }
                 #[cfg(not(unix))]
                 {

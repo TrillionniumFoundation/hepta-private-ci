@@ -5,6 +5,7 @@ use crate::AgentdError;
 use crate::AgentdMethod;
 use crate::AgentdPayload;
 use crate::AgentdRequest;
+use crate::dev_native_record_diagnostics::DevNativeRecordStage;
 
 use super::AgentdClient;
 
@@ -36,6 +37,21 @@ impl AgentdClient {
         }
         match response.payload {
             AgentdPayload::DevNativeRecordStored { record } => Ok(record),
+            AgentdPayload::Error { code, message } => {
+                // The existing control server serializes AgentdError::Display.
+                // Accept its exact Protocol envelope, then re-create only a
+                // fixed stage. Never expose the received arbitrary message.
+                let message = match (
+                    code.as_str(),
+                    message
+                        .strip_prefix("agentd protocol error: ")
+                        .and_then(DevNativeRecordStage::from_public_stage_message),
+                ) {
+                    ("request_rejected", Some(stage)) => stage.public_stage_message(),
+                    _ => "dev native record response did not confirm the write",
+                };
+                Err(AgentdError::Protocol(message.to_string()))
+            }
             _ => Err(AgentdError::Protocol(
                 "dev native record response did not confirm the write".to_string(),
             )),

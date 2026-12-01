@@ -20,6 +20,8 @@ use codex_hepta_memory::ProductionDurableWriter;
 use codex_hepta_memory::SourceDraft;
 use serde::Serialize;
 
+use crate::dev_native_record_diagnostics::DevNativeRecordStage;
+
 #[path = "dev_native_record_wire.rs"]
 mod wire;
 
@@ -109,26 +111,34 @@ impl PreparedDevNativeRecordV1 {
         writer: &Arc<ProductionDurableWriter>,
         expected_cut: &CognitiveRecoveryAnchor,
         pending_operation_digest: &Sha256Digest,
-    ) -> anyhow::Result<DevNativeRecordStoredV1> {
-        anyhow::ensure!(
-            writer.owner_agent_id() == &self.owner
-                && writer.generation() == self.generation
-                && pending_operation_digest == &self.operation_digest
-                && expected_cut.owner_agent_id == self.owner,
-            "native record writer or pending binding differs"
-        );
-        writer.verify_current_authority().await?;
-        anyhow::ensure!(
-            writer.recovery_anchor().await? == *expected_cut,
-            "native record current Memory cut differs"
-        );
+    ) -> Result<DevNativeRecordStoredV1, DevNativeRecordStage> {
+        if writer.owner_agent_id() != &self.owner
+            || writer.generation() != self.generation
+            || pending_operation_digest != &self.operation_digest
+            || expected_cut.owner_agent_id != self.owner
+        {
+            return Err(DevNativeRecordStage::BeforeMemoryBinding);
+        }
+        writer
+            .verify_current_authority()
+            .await
+            .map_err(|_| DevNativeRecordStage::BeforeMemoryAuthority)?;
+        if writer
+            .recovery_anchor()
+            .await
+            .map_err(|_| DevNativeRecordStage::BeforeMemoryCutRead)?
+            != *expected_cut
+        {
+            return Err(DevNativeRecordStage::BeforeMemoryCutMatch);
+        }
         let facts = KgFactSetDraft::default();
-        let expected_input = Sha256Digest::for_bytes(&serde_json::to_vec(&(
-            "remember",
-            &self.source,
-            (&self.draft, &facts),
-        ))?);
-        let mutation = writer.cognitive_mutation_capability()?;
+        let expected_input = Sha256Digest::for_bytes(
+            &serde_json::to_vec(&("remember", &self.source, (&self.draft, &facts)))
+                .map_err(|_| DevNativeRecordStage::BeforeMemoryInputEncoding)?,
+        );
+        let mutation = writer
+            .cognitive_mutation_capability()
+            .map_err(|_| DevNativeRecordStage::BeforeMemoryCapability)?;
         let receipt = mutation
             .remember_with_kg(
                 &CognitiveAccess::agent_private(self.owner.clone()),
@@ -136,18 +146,28 @@ impl PreparedDevNativeRecordV1 {
                 &self.draft,
                 &facts,
             )
-            .await?;
-        receipt.validate()?;
-        self.require_receipt(writer, &receipt, &expected_input)?;
-        let cut = writer.recovery_anchor().await?;
-        anyhow::ensure!(
-            cut.owner_agent_id == expected_cut.owner_agent_id
-                && cut.profile == expected_cut.profile
-                && cut.schema_digest == expected_cut.schema_digest
-                && cut.state_digest != expected_cut.state_digest,
-            "native record mutation did not produce a new compatible cut"
-        );
-        writer.verify_current_authority().await?;
+            .await
+            .map_err(|_| DevNativeRecordStage::MemoryCall)?;
+        receipt
+            .validate()
+            .map_err(|_| DevNativeRecordStage::AfterMemoryReturnReceiptValidation)?;
+        self.require_receipt(writer, &receipt, &expected_input)
+            .map_err(|_| DevNativeRecordStage::AfterMemoryReturnReceiptBinding)?;
+        let cut = writer
+            .recovery_anchor()
+            .await
+            .map_err(|_| DevNativeRecordStage::AfterMemoryReturnCutRead)?;
+        if cut.owner_agent_id != expected_cut.owner_agent_id
+            || cut.profile != expected_cut.profile
+            || cut.schema_digest != expected_cut.schema_digest
+            || cut.state_digest == expected_cut.state_digest
+        {
+            return Err(DevNativeRecordStage::AfterMemoryReturnCutMatch);
+        }
+        writer
+            .verify_current_authority()
+            .await
+            .map_err(|_| DevNativeRecordStage::AfterMemoryReturnAuthority)?;
         Ok(DevNativeRecordStoredV1 {
             profile: "hepta.dev.owner-approved-native-record.v1",
             observation_digest: self.observation_digest,

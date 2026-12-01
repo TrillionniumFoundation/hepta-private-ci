@@ -5,7 +5,6 @@ use std::sync::Mutex;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
-use anyhow::Context;
 use codex_hepta_agent_protocol::MAX_DEV_NATIVE_RECORD_JSON_STRING_BYTES;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
@@ -22,6 +21,7 @@ use crate::AgentdState;
 use crate::dev_memory_owner::DevMemoryOwnerClientV1;
 use crate::dev_memory_owner::DevMemoryOwnerTicketV1;
 use crate::dev_native_record::PreparedDevNativeRecordV1;
+use crate::dev_native_record_diagnostics::DevNativeRecordStage;
 
 // Includes the two string quotes. The fixed record payload has <=6,265 bytes
 // of non-content metadata including the newline: 36-byte agent id, 64-hex
@@ -126,39 +126,53 @@ impl DevNativeRecordHostV1 {
         state: &AgentdState,
         request_id: u64,
         record_json: String,
-    ) -> anyhow::Result<AgentdResponse> {
-        anyhow::ensure!(
-            serde_json::to_vec(&record_json)?.len() <= MAX_DEV_NATIVE_RECORD_JSON_STRING_BYTES,
-            "native record cannot fit the complete control response"
-        );
-        let saved_at = i64::try_from(SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs())?;
+    ) -> Result<AgentdResponse, DevNativeRecordStage> {
+        let encoded_record_bytes = serde_json::to_vec(&record_json)
+            .map_err(|_| DevNativeRecordStage::BeforeBeginFrame)?
+            .len();
+        if encoded_record_bytes > MAX_DEV_NATIVE_RECORD_JSON_STRING_BYTES {
+            return Err(DevNativeRecordStage::BeforeBeginFrame);
+        }
+        let saved_at = i64::try_from(
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .map_err(|_| DevNativeRecordStage::BeforeBeginClock)?
+                .as_secs(),
+        )
+        .map_err(|_| DevNativeRecordStage::BeforeBeginClock)?;
         let identity = state.identity();
         let prepared = PreparedDevNativeRecordV1::prepare(
             record_json,
             &identity.agent_id,
             identity.spawn_generation,
             saved_at,
-        )?;
+        )
+        .map_err(|_| DevNativeRecordStage::BeforeBeginPrepare)?;
         let operation = prepared.operation_digest().clone();
         let mut unresolved = self.unresolved.lock().await;
-        anyhow::ensure!(
-            matches!(*unresolved, WriteState::Ready),
-            "dev Memory host has an unresolved operation"
-        );
-        state.refresh_generation()?;
+        if !matches!(*unresolved, WriteState::Ready) {
+            return Err(DevNativeRecordStage::BeforeBeginHostState);
+        }
+        state
+            .refresh_generation()
+            .map_err(|_| DevNativeRecordStage::BeforeBeginGeneration)?;
         *unresolved = WriteState::Unknown;
-        let ticket = self.client.begin_record(operation.clone())?;
-        anyhow::ensure!(
-            ticket.authority() == *self.writer.authority(),
-            "dev owner authority changed after bootstrap"
-        );
+        let ticket = self
+            .client
+            .begin_record(operation.clone())
+            .map_err(|_| DevNativeRecordStage::OwnerBegin)?;
+        if ticket.authority() != *self.writer.authority() {
+            return Err(DevNativeRecordStage::AfterBeginAuthority);
+        }
         {
             let mut active = self
                 .active
                 .ticket
                 .lock()
-                .map_err(|_| anyhow::anyhow!("dev active owner lock poisoned"))?;
-            anyhow::ensure!(active.is_none(), "dev owner Pending already attached");
+                .map_err(|_| DevNativeRecordStage::AfterBeginPendingAttach)?;
+            if active.is_some() {
+                return Err(DevNativeRecordStage::AfterBeginPendingAttach);
+            }
             *active = Some(Arc::clone(&ticket));
         }
         let stored = prepared
@@ -166,35 +180,44 @@ impl DevNativeRecordHostV1 {
             .await?;
         let cut = stored.cut.clone();
         let receipt = stored.mutation.receipt_sha256.clone();
-        state.refresh_generation()?;
+        state
+            .refresh_generation()
+            .map_err(|_| DevNativeRecordStage::AfterMemoryReturnGeneration)?;
         let response = AgentdResponse {
             schema_version: crate::AGENTD_CONTROL_SCHEMA_VERSION,
             request_id,
             agent_id: identity.agent_id.clone(),
             spawn_generation: identity.spawn_generation,
-            current_generation: state.current_generation()?,
+            current_generation: state
+                .current_generation()
+                .map_err(|_| DevNativeRecordStage::AfterMemoryReturnGeneration)?,
             payload: AgentdPayload::DevNativeRecordStored {
-                record: serde_json::to_value(stored)?,
+                record: serde_json::to_value(stored)
+                    .map_err(|_| DevNativeRecordStage::AfterMemoryReturnResponse)?,
             },
         };
-        anyhow::ensure!(
-            response.current_generation == identity.spawn_generation,
-            "committed dev record generation changed; keep Pending"
-        );
-        let complete_frame = serde_json::to_vec(&response)?
+        if response.current_generation != identity.spawn_generation {
+            return Err(DevNativeRecordStage::AfterMemoryReturnGeneration);
+        }
+        let complete_frame = serde_json::to_vec(&response)
+            .map_err(|_| DevNativeRecordStage::AfterMemoryReturnFrame)?
             .len()
             .checked_add(1)
-            .context("dev response length overflow")?;
-        anyhow::ensure!(
-            u64::try_from(complete_frame)? <= crate::MAX_CONTROL_FRAME_BYTES,
-            "committed dev record exceeds complete response frame; keep Pending"
-        );
-        ticket.acknowledge(cut, Some(receipt))?;
+            .ok_or(DevNativeRecordStage::AfterMemoryReturnFrame)?;
+        if u64::try_from(complete_frame)
+            .map_err(|_| DevNativeRecordStage::AfterMemoryReturnFrame)?
+            > crate::MAX_CONTROL_FRAME_BYTES
+        {
+            return Err(DevNativeRecordStage::AfterMemoryReturnFrame);
+        }
+        ticket
+            .acknowledge(cut, Some(receipt))
+            .map_err(|_| DevNativeRecordStage::AfterMemoryReturnOwnerAck)?;
         *self
             .active
             .ticket
             .lock()
-            .map_err(|_| anyhow::anyhow!("dev active owner lock poisoned"))? = None;
+            .map_err(|_| DevNativeRecordStage::AfterMemoryReturnPendingDetach)? = None;
         *unresolved = WriteState::Ready;
         Ok(response)
     }
