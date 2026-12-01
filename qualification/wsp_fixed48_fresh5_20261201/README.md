@@ -25,3 +25,9 @@ Before every batch: all64request plans already sealed, prior durable full ACK,
 2GiBfree and numeric capsule. After each: complete byte/word readback and
 durable save before only verified duplicate release. No science retry,
 alternative provider, result-dependent retention or conditioned redraw.
+
+## R2 public interface qualification draft
+
+Valid predeclared invoke admission failures now create a terminal stop receipt before any scientific process, with claim/launch uncertainty explicit. A previous claim cannot be replayed. Already stopped and invalid-name requests are rejected read-only.
+
+The four new public controls exercise only pre-execution stop handling, fixed-stage/cycle admission, oracle guard and failed-statistics prefixes, and real five-arm append-frame retention. Their evaluator callbacks return manufactured arrays; original H/head/DP/solver/sampling functions are never called. Complete test fixture files are retained. The official wrapper and dedicated execution branch remain unexecuted; public qualification does not authorize private inputs, numeric parity, a provider or any scientific draw.

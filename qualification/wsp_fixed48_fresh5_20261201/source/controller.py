@@ -171,43 +171,57 @@ def saved(job):
 def invoke(root,name):
     if (root/'STUDY_STOP.json').exists() or (root/'HARM_STOP.json').exists():
         raise ValueError('whole study stopped; no automatic retry or replacement')
-    method=read(root/'METHOD_PROTOCOL.json');job=root/name
-    if name!='draw':
-        index=int(Path(name).name);plan=read(root/'BATCH_PLAN_SEAL.json')
-        if len(plan['jobs'])!=64 or plan['jobs'][index]['name']!=name:raise ValueError('all64 job plan before graph')
-        saved(root/('draw' if index==0 else f'batches/{index-1:03}'))
-        if index>=8 and index%2==0:
-            cycle_path=root/f'CYCLE_{index-1:03}.json'
-            cycle=read(cycle_path)
-            if (cycle['last_completed_batch']!=index-1 or cycle['complete_batches']!=index
-                    or cycle['method_protocol']!=pin((root/'METHOD_PROTOCOL.json').read_bytes())
-                    or not cycle['decision']['allow_next_complete_cycle']
-                    or cycle['decision']['empirical_qualification_failed']):
-                raise ValueError('predeclared balanced-stage/cycle continuation gate')
-            for j,line in enumerate(cycle['lineage']):
-                if (line['index']!=j or line['readback']!=pin((root/f'batches/{j:03}/READBACK.json').read_bytes())):
-                    raise ValueError('complete cycle observation identity')
-            if len(cycle['lineage'])!=index:raise ValueError('complete cycle lineage')
-        entry=plan['jobs'][index]
-    else:entry=read(root/'PRE_ENTROPY_SEAL.json')['draw']
-    if shutil.disk_usage(root).free<CAP:raise ValueError('disk backpressure; do not start a science process')
-    for file,key in (('REQUEST.json','request'),('INPUTS.json','config'),('source/PROTOCOL.json','protocol')):
-        if pin((job/file).read_bytes())!=entry[key]:raise ValueError('original presealed job changed')
-    source_check(job/'source',method['source_files'])
-    record(job/'PREEXECUTION.json',dict(method_protocol=pin((root/'METHOD_PROTOCOL.json').read_bytes()),
-        request=entry['request'],free_bytes=shutil.disk_usage(root).free,attempt=1,
-        previous_cycle=None if name=='draw' or int(Path(name).name)<8 else
-            pin((root/f'CYCLE_{(int(Path(name).name)//2)*2-1:03}.json').read_bytes())))
+    if name!='draw' and name not in {f'batches/{i:03}' for i in range(64)}:
+        raise ValueError('one exact predeclared job name')
+    phase='PRE_EXECUTION_ADMISSION';claim_written=False;launch_attempted=False
+    preexisting_claim=(root/name/'PREEXECUTION.json').exists()
     try:
+        if preexisting_claim:
+            phase='PREVIOUS_CLAIM_PRESENT'
+            raise ValueError('original preexecution claim already exists; no replay of known or unknown execution')
+        method=read(root/'METHOD_PROTOCOL.json');job=root/name
+        if name!='draw':
+            index=int(Path(name).name);plan=read(root/'BATCH_PLAN_SEAL.json')
+            if len(plan['jobs'])!=64 or plan['jobs'][index]['name']!=name:raise ValueError('all64 job plan before graph')
+            saved(root/('draw' if index==0 else f'batches/{index-1:03}'))
+            if index>=8 and index%2==0:
+                cycle_path=root/f'CYCLE_{index-1:03}.json'
+                cycle=read(cycle_path)
+                if (cycle['last_completed_batch']!=index-1 or cycle['complete_batches']!=index
+                        or cycle['method_protocol']!=pin((root/'METHOD_PROTOCOL.json').read_bytes())
+                        or not cycle['decision']['allow_next_complete_cycle']
+                        or cycle['decision']['empirical_qualification_failed']):
+                    raise ValueError('predeclared balanced-stage/cycle continuation gate')
+                for j,line in enumerate(cycle['lineage']):
+                    if (line['index']!=j or line['readback']!=pin((root/f'batches/{j:03}/READBACK.json').read_bytes())):
+                        raise ValueError('complete cycle observation identity')
+                if len(cycle['lineage'])!=index:raise ValueError('complete cycle lineage')
+            entry=plan['jobs'][index]
+        else:entry=read(root/'PRE_ENTROPY_SEAL.json')['draw']
+        if shutil.disk_usage(root).free<CAP:raise ValueError('disk backpressure; do not start a science process')
+        for file,key in (('REQUEST.json','request'),('INPUTS.json','config'),('source/PROTOCOL.json','protocol')):
+            if pin((job/file).read_bytes())!=entry[key]:raise ValueError('original presealed job changed')
+        source_check(job/'source',method['source_files'])
+        record(job/'PREEXECUTION.json',dict(method_protocol=pin((root/'METHOD_PROTOCOL.json').read_bytes()),
+            request=entry['request'],free_bytes=shutil.disk_usage(root).free,attempt=1,
+            previous_cycle=None if name=='draw' or int(Path(name).name)<8 else
+                pin((root/f'CYCLE_{(int(Path(name).name)//2)*2-1:03}.json').read_bytes())))
+        claim_written=True;phase='SCIENCE_OWNER';launch_attempted=True
         observed([sys.executable,'-B',str(job/'source/owned_process.py'),str(job/'REQUEST.json'),entry['request']['sha256']],
             job,'OUTER',entry['request']['sha256'])
         qualified(job)
+        phase='READBACK'
         observed([sys.executable,'-B',str(job/'source/retained_batch.py'),str(job)],
             job,'READBACK',entry['request']['sha256'],reader=True)
         complete(job)
     except BaseException as error:
-        record(root/'STUDY_STOP.json',dict(job=name,error=dict(type=type(error).__name__,message=str(error)),
-            replacement_worlds=False,automatic_retry=False))
+        record(root/'STUDY_STOP.json',dict(job=name,phase=phase,
+            preexisting_claim=preexisting_claim,preexecution_claim_acknowledged=claim_written,
+            science_owner_launch_attempted=launch_attempted,
+            scientific_execution_may_have_started=launch_attempted or preexisting_claim,
+            error=dict(type=type(error).__name__,message=str(error)[:1024]),
+            replacement_worlds=False,automatic_retry=False,
+            preexecution_admission_rejection_is_terminal_for_this_study=True))
         raise
 
 

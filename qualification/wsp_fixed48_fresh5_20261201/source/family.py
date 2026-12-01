@@ -130,8 +130,8 @@ def evaluate(root,work,budget,progress=None):
         original8192_unknown_suffix_unchanged=True,
         source_sampling_assumptions_not_proved_by_arithmetic=True),words
 
-if __name__=='__main__':
-    started=time.monotonic();work={};progress={};root=Path(sys.argv[1]);error=None
+def main(root):
+    started=time.monotonic();work={};progress={};root=Path(root);error=None
     def budget():
         if time.process_time()>20 or time.monotonic()-started>30:
             raise TimeoutError('statistics20CPU/30wall; no scientific replay')
@@ -150,3 +150,5 @@ if __name__=='__main__':
             self_cpu_before_final=time.process_time(),wall_before_final=time.monotonic()-started,
             positive_confirmation=False,automatic_retry=False,head_or_DP_calls=0))
     if error is not None:raise error
+
+if __name__=='__main__':main(sys.argv[1])

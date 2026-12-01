@@ -4,16 +4,16 @@
   "study_identity": "hepta-fit53-fixed48-five-arm-fresh-4cbd-20261201-v1",
   "source_files": {
     "controller.py": {
-      "bytes": 22563,
-      "sha256": "f7ca71cc9c8de89ab296ff262ec50f2562caddfff9d0be2472d3ed8f6381cada"
+      "bytes": 23588,
+      "sha256": "9cbc9b4baee8190b54985d709d4167a0bf4481d836cafd84877679a68106e11a"
     },
     "draw_schedule.py": {
       "bytes": 8162,
       "sha256": "5d39f4c0cba49e8a6047748326de142aeaa83b7e3a84f990dba1843d8d09653d"
     },
     "family.py": {
-      "bytes": 9301,
-      "sha256": "8f2772f92868f5e73aed42da381668c3e9cd9b6bf825dd0733b9164f7b5cf328"
+      "bytes": 9328,
+      "sha256": "06ddee8d88ffd9d89af5254044d660dcb765dc341f4e79b9e1c3801ad12fc958"
     },
     "fixed_statistics.py": {
       "bytes": 9646,
@@ -353,7 +353,8 @@
     "first_stage": "After all8complete32batches, any FIXED48-KEEP<represented -0.05 fails the predeclared empirical criterion; no long phase.",
     "later": "Check only after complete32IID+32OOD cycles; same criterion, no threshold changes.",
     "positive_confirmation": "Only at1024complete observations/domain and four statistical gates plus empirical criterion; no positive early stop.",
-    "unknown_stops_without_retry": true
+    "unknown_stops_without_retry": true,
+    "preexecution_admission_rejection": "For a valid predeclared job, any failed disk/source/identity/previous-claim gate writes a terminal STUDY_STOP without science retry. Invalid job names and already-stopped invocations are rejected read-only."
   },
   "statistics": {
     "primary_contrast": "FIXED48-KEEP",
@@ -461,11 +462,12 @@
     "guard_extra_calls": 0
   },
   "qualification": {
-    "new_public_controls": "NOT_RUN_AND_SOURCE_NOT_YET_COMPLETE",
+    "new_public_controls": "FOUR_NEW_PUBLIC_CONTROL_SOURCES_READY_NOT_RUN",
     "whole_cohort_metadata_preparation": "NOT_RUN",
-    "source_only_peer_scopes": "A/B core read; final C/controller review pending.",
+    "source_only_peer_scopes": "Root A/B/C source review; terminal pre-execution refusal R2 and four new controls await review. Statistical formula and optional progress independently reviewed.",
     "original_owner_and_numerical_sources_reused_not_retested": true,
-    "old_controls_not_claimed_as_new5arm_qualification": true
+    "old_controls_not_claimed_as_new5arm_qualification": true,
+    "public_control_plan": "PUBLIC_CONTROL_PLAN.json"
   },
   "separation": {
     "production_adoption": false,

@@ -1,0 +1,42 @@
+name: Fresh5 four public interface and retention controls
+on:
+  push:
+    branches:
+      - research/wsp-fixed48-fresh5-controls-20261201-4cbd
+    paths:
+      - qualification/wsp_fixed48_fresh5_20261201/**
+      - .github/workflows/wsp-fixed48-fresh5-public.yml
+permissions:
+  contents: read
+jobs:
+  four-new-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Declared public-only dependency
+        run: python -m pip install numpy==2.3.5
+      - name: Exactly four new controls, private science never loaded
+        working-directory: qualification/wsp_fixed48_fresh5_20261201
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONHASHSEED: '0'
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          NUMEXPR_NUM_THREADS: '1'
+        run: python -B run_public_controls.py
+      - name: Complete original public outputs after actual ECHILD
+        if: always() && hashFiles('qualification/wsp_fixed48_fresh5_20261201/public_control_output/SAFE_TO_PACKAGE.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: fresh5-four-public-controls
+          path: qualification/wsp_fixed48_fresh5_20261201/public_control_output
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
