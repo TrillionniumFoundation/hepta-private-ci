@@ -1,6 +1,6 @@
 {
   "schema": "hepta.saved-inner-primal.actual-protocol.v1",
-  "status": "DRAFT",
+  "status": "FROZEN_FOR_ONE_LOCAL_STUDY",
   "original_input_computation": "NOT_RUN",
   "purpose": "Exactly audit one existing saved INNER point and its represented RN64 displacement against all 657 unchanged rows; diagnostic predicates, no repair or new optimization.",
   "limits": {
@@ -25,14 +25,15 @@
     "new_owner_controls": 0,
     "cooperative_reviewed_science_only": true,
     "source_of_owner": "TrillionniumFoundation/hepta-private-ci@96e53ada1681d19e55032db6b76f63741b1528cf:qualification/wsp_renewal_posterior_factorial_20261130/owned_process.py",
-    "affinity_cpu": 6,
+    "affinity_cpu": 0,
     "required_inherited_hard_cpu_seconds_at_least": 125,
     "child_rlimit_before_entry": [
       120,
       125
     ],
     "archive_cap_bytes": 33554432,
-    "cleanup_success_requires": "leader wait4, pidfd ownership, subreaper drain to ECHILD, no unknown or unexpected child"
+    "cleanup_success_requires": "leader wait4, pidfd ownership, subreaper drain to ECHILD, no unknown or unexpected child",
+    "affinity_policy": "Unchanged 9bc owner pins the science child to the minimum inherited available CPU; preparation observed [0,1,2,3,4,5,6,7,8]."
   },
   "entry": "python -B owned_process.py REQUEST.json REQUEST_SHA; child run.py PROTOCOL.json PROTOCOL_SHA INPUTS.json CREATE_ONLY_SCIENCE",
   "runtime": {
@@ -186,5 +187,47 @@
     "bytes": 123090,
     "sha256": "9253afc84dfe9cf99fde01ff3ae3eb15f8db83c4db89df86b1b39fed18d77f6e"
   },
-  "authority": "DRAFT: prepare/review only. No original arithmetic until parent approves this actual wrapper and a metadata-only frozen protocol is read back. No new solver, alternative point, retry, or budget relaxation."
+  "authority": "Parent root reviewed run.py bc7febb5, this budget contract and unchanged 9bc owner in full, reported no P0/P1, and authorized one new create-only actual after metadata-only freeze and complete source readback. Original arithmetic has not started at this seal. No alternate point, retry, new solver, or budget relaxation.",
+  "actual_entry_review": {
+    "reviewer": "root",
+    "receipt_kind": "received collaboration message recorded by wsp_literature",
+    "source_reviewed": {
+      "bytes": 9892,
+      "sha256": "bc7febb5a7e610ebc795ef2b9182d1fe688b9a0d438a75c32dd812c05dcc5680"
+    },
+    "draft_protocol_reviewed": {
+      "bytes": 7623,
+      "sha256": "273e8cd8b3aaa6f0e490685fadb1f634548c02bdb9680024431f4a7a46da6fc9"
+    },
+    "owner_reviewed": {
+      "bytes": 11037,
+      "sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214"
+    },
+    "result": "NO_P0_P1_REPORTED",
+    "new_controls_required": false,
+    "metadata_correction": "Affinity corrected to actual minimum CPU0; scientific source bytes unchanged.",
+    "authorization": "ONE_NEW_ORIGINAL_AUDIT_AFTER_FREEZE_AND_READBACK"
+  },
+  "prelaunch_observation": {
+    "available_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "minimum_affinity": 0,
+    "python_version": "3.12.14",
+    "cpu_rlimit": [
+      -1,
+      -1
+    ],
+    "free_bytes": 77135872,
+    "actual_arithmetic": 0,
+    "observation_is_not_lifetime_resource_reservation": true
+  }
 }
