@@ -903,3 +903,15 @@ OwnTableLaw指定函数只消费checkpoint自身存表、coordinates、initial m
 公开证据首次写入发生文本编码错误，完整GET在接受前检出；修正后的21件新文件均再次完整GET、逐字匹配原文本。原实验归档和本地保存原件从未被改写，详见[NATIVE_RESERVE_PUBLIC_READBACK.safe.json](NATIVE_RESERVE_PUBLIC_READBACK.safe.json)。
 
 本项闭合的是两个固定公开控制的原生实现资格。使用的是独立Rust1.100.0，尚非Runtime1.95、注册调用路径或原RN49全profile资格；0原私有模型、H、head、DP、梯度训练或新世界。条件证书可以减少为保守验收边界而反复训练，但本次公开执行没有产生新的模型质量比较，也没有将第8.21节的外部数值和已知law前提改成已验证事实。
+
+### 9.10 完整状态与Bellman：源码已接通的部分、费用缓存的条件桥
+
+[43项公开状态接口](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/4d9bcfd385b6891404314386b3843c99fc9e7e5f/qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft)现有独立Rust草案，root与另一代理已分别对照原三项Python来源静审。输出是原36项、六drive与prior，共43项；成功恰为15加可选pending的RN除法。它复制保存的elapsed/charges，保留signed zero，不把另一个history12函数误拼进来。完整输入快照、已返回字段、失败阶段与累计Work均保留；其余33mass与9bank的完整85组装正在独立新源中实现，尚无编译或实际资格。
+
+[完整六tick Bellman函数树](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/c4ca7d90dfcaade7b9fd93ac275a06ec83eb876e/qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_draft)也已完成两方静审。固定初始控制器下至多1317节点、1316边，逐节点保全部合法动作；不同实际chart独立展开，同一activation才共享Tᵀm。观测后的策略可分别优化，所以不必显式列出完整策略的笛卡尔积。源级完整compile与一次root query上界为1415446次wide操作，费用至多5550次RN操作；这不是实际CPU、limb、内存或归档完成保证。新serializer及其执行owner仍单独审查，旧两项公开接口控制不能替代这棵完整树的资格。
+
+新树采用精确质量/观测映射与原顺序RN完整费用前缀，是明确的新混合目标。原Oracle._state(key)从initial重建且不恢复charges，外部Oracle.q(state)则只在当前步使用实际charges、未来回到缓存值；新旧差异不只发生在滤波归一化。原elapsed还有sum(duration[:tick])与逐步累计的来源差别，虽然不进入当前费用式，却会进入神经公开状态。不能将这些差异先藏进“权重缺陷”，再用训练补偿。
+
+新的[费用缓存条件桥](CHARGE_CACHE_BRIDGE_THEORY_ZH.md)给出可先验证的充分条件：所有增量费用位于共同h=2^k网格、k≥−1074，非负累计系数不超过2^53且保持有限，则完整前缀与零前缀的edge_fee逐字相同；这不表示整条费用trace或公开状态相同。条件不足时，可保留实际两条RN费用返回，计算精确δ，并在相同有限图上递推E(s)=max_aΣ_e w_e[δ_e+E(child)]，界定费用差对所有动作与最优值的影响。该界不要求行和为1；原RN DP还需另加局部舍入残差。
+
+目前没有私有费用字通过新网格门，没有新的δ/E数值，也没有证明缓存差异是独立收益失败的原因。[root源码收据](ROOT_HEPTA33_INTERFACE_AND_TREE_REVIEW.safe.json)保留所有固定源与适用范围。显式已知law的Bellman结构可减少无意义训练，但其全局最优性只在声明的有限目标内成立，也不证明旧48-tanh/Q147可表达同一个电路。
