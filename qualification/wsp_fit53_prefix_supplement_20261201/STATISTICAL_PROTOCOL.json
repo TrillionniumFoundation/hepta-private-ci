@@ -1,0 +1,150 @@
+{
+  "schema": "hepta-preunblinding-prefix-supplement-statistical-freeze-v1",
+  "status": "STATISTICAL_SPEC_FROZEN_READER_PENDING_NO_OUTCOMES",
+  "prepared_utc": "2026-12-01T00:29:18Z",
+  "original_study": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "6b6984ef3a8bcc0a3d7e041ce12bc833cdcd56bb",
+    "directory": "qualification/wsp_fit53_primary64_confirmation_20261130",
+    "method": {
+      "bytes": 14039,
+      "sha256": "c2be3206629abd5e8ac239e475a242b38813f1511ac75ef39f56d9b33f579b99"
+    },
+    "unchanged_status": "INCOMPLETE_UNKNOWN_SUFFIX",
+    "original_all128_completion_requirement_retained": true
+  },
+  "retained_prefix": {
+    "batches": [
+      0,
+      102
+    ],
+    "contiguous": true,
+    "worlds_per_batch": 64,
+    "IID": 4096,
+    "OOD": 2496,
+    "total_worlds": 6592,
+    "unknown_suffix": [
+      103,
+      127
+    ],
+    "replacement_executions": 0,
+    "quality_decoded_before_this_freeze": 0
+  },
+  "original_draw_archive": {
+    "bytes": 4508533,
+    "sha256": "b010afe0bf9bab2e198f5e906e79f2ccf65a99cd42fccfa7ec3f0b77bc4df264",
+    "members": 53,
+    "all_crc_sha_verified": true,
+    "quality_outputs": 0
+  },
+  "candidates": {
+    "fit": 53,
+    "arms": [
+      "KEEP",
+      "EDIT",
+      "GD128_FULL",
+      "GD128_EIGHTH"
+    ],
+    "cohort_seal": {
+      "bytes": 13992,
+      "sha256": "571395d255d1814452ffac661ced8dbbb856177afb500a8bf16c97d4212bad35"
+    },
+    "new_candidates": 0,
+    "new_alpha_selection": 0,
+    "GD128_FULL": "descriptive only; not selected after held outcomes"
+  },
+  "contrasts": [
+    "IID/EDIT-KEEP",
+    "IID/EDIT-GD128_EIGHTH",
+    "OOD/EDIT-KEEP",
+    "OOD/EDIT-GD128_EIGHTH"
+  ],
+  "statistic": {
+    "source": "prefix_statistics.py",
+    "mean_null": "exact binary64 1e-8",
+    "bad_event": "D < exact binary64 -0.05",
+    "tail_null": "conditional bad probability >=1/100",
+    "domain_bounds": {
+      "IID": "1263/500",
+      "OOD": "3051/1000"
+    },
+    "mean_rhos": [
+      "1",
+      "1/2",
+      "1/4",
+      "1/8"
+    ],
+    "tail_alternative_probability_ratios": [
+      "0",
+      "1/4",
+      "1/2",
+      "3/4"
+    ],
+    "weights": [
+      "1/2",
+      "1/4",
+      "1/8",
+      "1/8"
+    ],
+    "rejection": "exact integer numerator >160 denominator",
+    "hypotheses": 8,
+    "family_error_upper_bound": "1/20",
+    "validity": "simultaneous over all prefix lengths for each fixed predeclared process, under stated source/sampling assumptions",
+    "new_CI_inversions": 0,
+    "empirical_gate": "no retained primary D below represented -0.05"
+  },
+  "source_files": {
+    "prefix_statistics.py": {
+      "bytes": 6070,
+      "sha256": "11675eaaf9a781f2d6b58fd8f17415ba474bda41908cfd1066a8caf5ce936391"
+    },
+    "test_prefix_statistics.py": {
+      "bytes": 2346,
+      "sha256": "c959edf4189d62ed4e467bf50142bbec6de3d3a7da5f6eb96d1cae79eeb40e63"
+    },
+    "THEORY.md": {
+      "bytes": 4291,
+      "sha256": "bd049e39c5350af9aad58c2e31ef6b0b1b1c3b377a72ea6c8ce2c73ab67dbe4c"
+    },
+    "vendor/fixed_statistics.py": {
+      "bytes": 9646,
+      "sha256": "6439a6314ab3b176649e48a019ba9b7ae392789a28fdca9fd7da8bd7689a9eb7"
+    },
+    "vendor/reference/exact_confirmation.py": {
+      "bytes": 7242,
+      "sha256": "f7aa11607aed2eff12996c0a6356279d177b610b36ab8523c5c5c9f97529c695"
+    }
+  },
+  "no_reuse_of_original_fixed_n_binomial_at_adaptive_n": true,
+  "no_original_full_family_claim": true,
+  "permitted_new_work": "Authenticate and consume retained complete original receipts/paired F64 words once; exact statistics and descriptive summaries only.",
+  "prohibited_new_work": [
+    "entropy",
+    "world generation",
+    "H/head forwards",
+    "DP",
+    "training",
+    "new candidates",
+    "unknown suffix retry",
+    "selecting favorable worlds/arms/prefixes"
+  ],
+  "source_reader_and_execution_protocol": "Must be completed and statically reviewed before decoding batch outcomes.",
+  "storage": "Original containers remain durable; only verified local download duplicates may be released after authenticated selected receipt extraction.",
+  "controls": {
+    "old_controls_repeated": 0,
+    "new_planned": [
+      "tail common-denominator vs rational products and zero factor",
+      "exact finite all-path first-crossing Ville inequality",
+      "non-power-of-two sample count and represented threshold",
+      "incomplete-family and invalid-word rejection"
+    ],
+    "executed": 0
+  },
+  "theory": "THEORY.md",
+  "scope_limits": [
+    "Supplementary salvaged-prefix evidence, not original8192 confirmation.",
+    "Conditional sampling assumptions; no live financial generalization.",
+    "No outcome-dependent process selection; original hypotheses/candidates frozen.",
+    "Collision abort means no claim; no conditional-on-no-collision error guarantee."
+  ]
+}
