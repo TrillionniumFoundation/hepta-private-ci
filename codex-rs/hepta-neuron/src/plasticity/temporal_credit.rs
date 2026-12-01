@@ -257,7 +257,8 @@ pub fn accumulate_temporal_credit_q24(
         }
     }
 
-    let mut groups = parameter_groups.to_vec();
+    // Keep unvalidated projection buffers borrowed while sorting groups.
+    let mut groups: Vec<_> = parameter_groups.iter().collect();
     groups.sort_by(|left, right| left.group_id.cmp(&right.group_id));
     let mut seen_groups = BTreeSet::new();
     for group in &groups {
@@ -271,7 +272,7 @@ pub fn accumulate_temporal_credit_q24(
         return Err(TemporalCreditError::InvalidGroup);
     }
 
-    let mut feedback_sorted = feedback.to_vec();
+    let mut feedback_sorted: Vec<_> = feedback.iter().collect();
     feedback_sorted.sort_by(|a, b| {
         a.action_id
             .cmp(&b.action_id)

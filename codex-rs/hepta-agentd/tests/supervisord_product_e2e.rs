@@ -34,6 +34,9 @@ use codex_hepta_supervisor::SupervisordMutation;
 use codex_hepta_supervisor::SupervisordMutationAccepted;
 use core_test_support::responses;
 
+#[path = "support/supervisord_health_diagnostics.rs"]
+mod health_diagnostics;
+
 const CHILD_MODE_ENV: &str = "HEPTA_TEST_SUPERVISORD_CHILD";
 const CHILD_FLEET_ROOT_ENV: &str = "HEPTA_TEST_SUPERVISORD_FLEET_ROOT";
 const READY_TIMEOUT: Duration = Duration::from_secs(120);
@@ -205,7 +208,8 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
     )?;
     wait_for_release(&client, &agents[3], &release_v1, None, &mut process_guard).await?;
 
-    let mut peer_status_baseline = peer_baseline(&client, &agents[1..]).await?;
+    let mut peer_status_baseline =
+        peer_baseline(&client, &agents[1..], "after peer stop/restart", &log_path).await?;
     let initial_a = client.snapshot(agents[0].agent_id.clone()).await?;
     let initial_a_pid = require_pid(&initial_a)?;
 
@@ -324,7 +328,13 @@ async fn five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_c
         );
     }
     assert_agentd_endpoints(&agents, &before_daemon_restart).await?;
-    peer_status_baseline = peer_baseline(&restarted_client, &agents[1..]).await?;
+    peer_status_baseline = peer_baseline(
+        &restarted_client,
+        &agents[1..],
+        "after daemon restart/adoption",
+        &log_path,
+    )
+    .await?;
 
     let before_rollback = restarted_client
         .snapshot(agents[0].agent_id.clone())
@@ -540,11 +550,15 @@ async fn wait_for_stopped(
 async fn peer_baseline(
     client: &SupervisordClient,
     peers: &[AgentFixture],
+    stage: &str,
+    log_path: &Path,
 ) -> Result<Vec<SupervisordAgentStatus>> {
     let mut baseline = Vec::new();
     for peer in peers {
         let status = client.snapshot(peer.agent_id.clone()).await?;
-        ensure!(status.healthy, "peer {} is not healthy", peer.agent_id);
+        if !status.healthy {
+            bail!(health_diagnostics::unhealthy_peer(peer, &status, stage, log_path).await);
+        }
         baseline.push(status);
     }
     Ok(baseline)

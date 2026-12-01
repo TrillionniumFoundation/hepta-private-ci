@@ -93,7 +93,7 @@ pub fn enforce_process_deadline_v1<P: ManagedProcess>(
     loop {
         if matches!(
             process.poll(policy.max_logs_per_poll)?.state,
-            ProcessState::Exited(_)
+            ProcessState::Exited(_) | ProcessState::ExitedPendingLogs(_)
         ) {
             return Ok(ProcessDeadlineOutcomeV1::Exited);
         }
@@ -129,7 +129,7 @@ pub fn enforce_process_termination_deadline_v1<P: ManagedProcess>(
             loop {
                 if matches!(
                     process.poll(policy.max_logs_per_poll)?.state,
-                    ProcessState::Exited(_)
+                    ProcessState::Exited(_) | ProcessState::ExitedPendingLogs(_)
                 ) {
                     return Ok(ProcessTerminationOutcomeV1::KilledAndReaped);
                 }
@@ -255,3 +255,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "process_deadline_exit_tests.rs"]
+mod exit_tests;

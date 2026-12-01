@@ -1243,6 +1243,28 @@ mod tests {
     }
 
     #[test]
+    fn effect_reconcile_rejects_unsupported_chain_extension() {
+        let wire = r#"{"state":"indeterminate","effect":null}"#;
+        let expected = AutomationEffectReconcileSnapshot {
+            state: AutomationEffectReconcileState::Indeterminate,
+            effect: None,
+        };
+        assert_eq!(
+            serde_json::from_str::<AutomationEffectReconcileSnapshot>(wire)
+                .expect("parse the current reconcile snapshot"),
+            expected,
+        );
+
+        let with_chain = r#"{"state":"indeterminate","effect":null,"chain":null}"#;
+        let error = serde_json::from_str::<AutomationEffectReconcileSnapshot>(with_chain)
+            .expect_err("an unsupported chain field must not be silently ignored");
+        assert!(
+            error.to_string().contains("unknown field `chain`"),
+            "{error}"
+        );
+    }
+
+    #[test]
     fn memory_federation_control_is_typed_strict_and_bounded() {
         let consumer = AgentId::parse("019153a4-3088-7e03-a56a-9b1964f75dd3").expect("consumer id");
         let grant = AgentdRequest::memory_federation_grant(

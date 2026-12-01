@@ -39,6 +39,24 @@ const SQLITE_HOME_POLLUTION_CHILD_ENV: &str = "HEPTA_SUPERVISOR_SQLITE_HOME_POLL
 const POLLUTED_SQLITE_HOME: &str = "/tmp/hepta-polluted-shared-sqlite-home";
 
 #[test]
+fn control_request_keeps_only_a_completed_or_disconnected_shutdown() {
+    use std::io::Error;
+    use std::io::ErrorKind;
+
+    assert!(super::finish_control_request(Ok(())).is_ok());
+    assert!(super::finish_control_request(Err(Error::from(ErrorKind::NotConnected))).is_ok());
+
+    for kind in [ErrorKind::BrokenPipe, ErrorKind::TimedOut] {
+        assert_eq!(
+            super::finish_control_request(Err(Error::from(kind)))
+                .expect_err("unrelated shutdown error must still fail")
+                .kind(),
+            kind
+        );
+    }
+}
+
+#[test]
 fn unix_wrapper_captures_bounded_stdout_and_stderr() {
     let temp = tempfile::tempdir().expect("temporary directory");
     let command = AgentCommand::new(

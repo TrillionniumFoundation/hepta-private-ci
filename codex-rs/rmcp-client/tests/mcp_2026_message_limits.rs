@@ -172,8 +172,10 @@ async fn modern_http_rejects_oversized_json_error_and_sse_bodies() -> anyhow::Re
             assert!(format!("{error:#}").contains("8388608 bytes"));
         } else {
             initialize(&client).await?;
+            // Leave time for the mock to serialize and send more than 8 MiB on a busy worker.
+            // The test still requires the size-limit error for JSON and HTTP error responses.
             let error = client
-                .list_tools(/*params*/ None, Some(Duration::from_secs(5)))
+                .list_tools(/*params*/ None, Some(Duration::from_secs(15)))
                 .await
                 .expect_err("oversized tools response must be rejected");
             let error = format!("{error:#}");

@@ -178,6 +178,15 @@ pub struct DurableInferenceControl {
     poisoned: bool,
 }
 
+#[cfg(unix)]
+impl Drop for DurableInferenceControl {
+    fn drop(&mut self) {
+        // A fork can temporarily retain the open file description. Release
+        // the journal lease when this owner ends, not when the last copy closes.
+        let _ = self.file.unlock();
+    }
+}
+
 impl DurableInferenceControl {
     pub fn open(path: impl AsRef<Path>, capacity: usize) -> Result<Self, Error> {
         if capacity == 0 || capacity > MAX_RECORDS {
@@ -196,7 +205,10 @@ impl DurableInferenceControl {
         }
         let file = options.open(&path)?;
         // Lock before replay: two owners must never admit from the same stale cut.
-        file.try_lock().map_err(|_| Error::WriterUnavailable)?;
+        file.try_lock().map_err(|error| match error {
+            std::fs::TryLockError::WouldBlock => Error::WriterUnavailable,
+            std::fs::TryLockError::Error(error) => Error::from(error),
+        })?;
         let mut records = BTreeMap::new();
         let mut native = native::NativeJournal::default();
         let mut reader = BufReader::new(file.try_clone()?);

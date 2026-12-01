@@ -146,9 +146,18 @@ fn one_writer_is_held_until_owner_drop() {
         DurableInferenceControl::open(&path, 32),
         Err(Error::WriterUnavailable)
     ));
+    // Model a descriptor inherited by a child process: it may stay open
+    // after the logical owner exits, but cannot keep its writer lease.
+    #[cfg(unix)]
+    let inherited_file = control
+        .file
+        .try_clone()
+        .expect("duplicate writer descriptor");
     drop(control);
     let reopened = DurableInferenceControl::open(&path, 32).expect("owner releases on drop");
     drop(reopened);
+    #[cfg(unix)]
+    drop(inherited_file);
     std::fs::remove_file(path).expect("cleanup");
 }
 
