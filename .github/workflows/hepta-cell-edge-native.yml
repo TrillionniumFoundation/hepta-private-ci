@@ -1,4 +1,4 @@
-name: Hepta fixed Cell structure native controls
+name: Hepta feature-matched Cell flat native controls
 
 on:
   pull_request:
@@ -7,6 +7,7 @@ on:
       - "codex-rs/hepta-neuron/src/lib.rs"
       - "qualification/cell-edge-native-20261201-fadf/**"
       - "qualification/cell-edge-selection-20261201-fadf/**"
+      - "qualification/cell-edge-flat-20261201-fadf/**"
       - ".github/workflows/hepta-cell-edge-native.yml"
 
 permissions:
@@ -20,7 +21,7 @@ jobs:
   native-controls:
     if: >-
       github.event.pull_request.head.repo.full_name == github.repository &&
-      github.head_ref == 'research/cell-edge-selection-runner-20261201-fadf'
+      github.head_ref == 'research/cell-edge-flat-native-20261201-fadf'
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     defaults:
@@ -38,7 +39,7 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 8
+          fetch-depth: 12
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
         with:
