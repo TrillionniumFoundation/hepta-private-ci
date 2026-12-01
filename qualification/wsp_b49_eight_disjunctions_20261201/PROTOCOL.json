@@ -28,11 +28,11 @@
   "relaxation": "Unassigned disjunctions use the convex hull of their two unbounded tails, namely all real logits. Each LP minimizes L1 displacement with 49 epigraph variables. Use numerical objective only for deterministic node ordering, never as an L2 infeasibility certificate or pruning rule.",
   "traversal": "Best numerical LP objective first, then creation order. At a feasible relaxation branch on the smallest unassigned global-state id whose exact dyadic affine logit lies in the gap; if none and validation fails, branch on the smallest still-unassigned state. Generate old-left child before reflected-right child. Stop at first independently reloadable accepted checkpoint.",
   "limits": {
-    "maximum_tree_nodes": 511,
+    "maximum_tree_nodes": 510,
     "maximum_leaves": 256,
     "maximum_LP_calls_per_node": 2,
     "LP_time_limit_seconds": 120,
-    "total_CPU_seconds": 240,
+    "total_CPU_seconds": 216,
     "total_wall_seconds": 1500
   },
   "infeasible_node": "A numerical infeasible LP triggers at most one phase-I LP. Reconstruct a nonnegative exact rational dual on its numerical positive support; independently assert all 49 weighted normals are zero and weighted bound is negative. Only such nodes are certified impossible. Root exact infeasibility ends this family immediately without branch enumeration.",
@@ -40,5 +40,14 @@
   "uncertainty": "Exact Farkas proves only the finite stored dyadic logit-cell family, not globally rounded affine/sigmoid execution, other targets, other safe components, joint B/Q/body edits, policies with compensated negative local advantage, or markets. Any missing exact certificate, budget exhaustion, candidate validation failure, or incomplete branch remains explicitly unresolved.",
   "resource": "Use an isolated, bounded H CPU job while the existing Colab kernel is exclusively executing the previously frozen 512 confirmation. H finite LP fallback is authorized after the documented Kaggle and Colab transport attempts; no scientific confirmation world is executed on H.",
   "frozen_before_first_solver": true,
-  "proposal_vs_executed_policy": "LP cells generate proposals. Numerical LP residual is not a certificate. Actual clipped-sigmoid actions and exact A/value acceptance govern deployed endpoint safety; no exact real-logit membership is claimed for a numerically produced candidate."
+  "proposal_vs_executed_policy": "LP cells generate proposals. Numerical LP residual is not a certificate. Actual clipped-sigmoid actions and exact A/value acceptance govern deployed endpoint safety; no exact real-logit membership is claimed for a numerically produced candidate.",
+  "execution_recovery": {
+    "prior_source_commit": "ba19d47f6e13f7780975eddc7e0fbde2af5e895d",
+    "original_H_job": "1a2324f9302-50d7-3ba",
+    "terminal": "cancelled exit -9, timed_out false; no LP result/phase/candidate file",
+    "known": "INPUT_READBACK proves all59256 KEEP score/action words checked before cancellation",
+    "unknown": "Root LP and possibly phase-I may have begun; original solver result unavailable; memory cause not established",
+    "change": "Stream the 128 full graphs one at a time instead of retaining them; same existing target/cells and fixed sources. Deterministic same-root recovery, no new world, parameter, target, or result-informed selection.",
+    "accounting": "Reserve1 old node,2 old LP calls,24 CPU seconds; at most510 further node attempts and216 furtherCPU seconds. Total originaldeclared budget remains511nodes/240CPU. No numerical bound is promoted to proof."
+  }
 }

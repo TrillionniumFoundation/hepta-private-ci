@@ -71,7 +71,7 @@ def run(root, safe_archive, graph_archive, frozen_input):
     out = root/'result'; out.mkdir(mode=0o700, parents=True, exist_ok=False)
 
     def budget():
-        if time.process_time()-cpu > 240 or time.monotonic()-wall > 1500:
+        if time.process_time()-cpu > 216 or time.monotonic()-wall > 1500:
             raise TimeoutError('Frozen total search budget exhausted')
 
     for path, key in ((safe_archive, 'parent_safe_archive_sha256'),
@@ -119,8 +119,7 @@ def run(root, safe_archive, graph_archive, frozen_input):
             executed = vg.strict_scores(base, h)[0]
             assert executed.tobytes() == scores.tobytes(), 'Environment KEEP forward word mismatch'
             assert np.where(graph['masks'], executed, -np.inf).argmax(1).tobytes() == old.tobytes()
-            values = exact_value(graph, old)
-            contexts.append((meta, graph, h, scores, old, values, offset)); offset += len(h)
+            contexts.append(meta); offset += len(h)
     assert offset == 59256
     save(out/'INPUT_READBACK.json', {'status': 'ALL_59256_KEEP_SCORE_WORDS_AND_ACTIONS_MATCH',
         'source_sha256': sha(Path(__file__).read_bytes()),
@@ -196,8 +195,14 @@ def run(root, safe_archive, graph_archive, frozen_input):
         rows = []; all_ni = all_adv = True; target_met = False
         # A failed radius rejects this endpoint only, never the entire component.
         if 0 < delta <= radius:
-            for meta, graph, h, scores, old, baseline, offset in contexts:
-                budget(); new_scores = vg.strict_scores(reloaded, h)[0]
+            for meta in contexts:
+                budget(); prefix = f'repair/confirmation/world_{meta["ordinal"]:03}/'
+                with zipfile.ZipFile(graph_archive) as archive:
+                    graph = json.loads(gzip.decompress(archive.read(prefix+'graph.private.json.gz')))
+                    with np.load(BytesIO(archive.read(prefix+'arrays.private.npz')), allow_pickle=False) as arrays:
+                        h, scores, old = (arrays[k].copy() for k in ('hidden', 'KEEP_scores', 'KEEP_actions'))
+                baseline = exact_value(graph, old)
+                new_scores = vg.strict_scores(reloaded, h)[0]
                 assert new_scores[:, :4].tobytes() == scores[:, :4].tobytes()
                 actions = np.where(graph['masks'], new_scores, -np.inf).argmax(1)
                 values = exact_value(graph, actions)
@@ -218,7 +223,9 @@ def run(root, safe_archive, graph_archive, frozen_input):
 
     def propose(assignment):
         nonlocal counter, lp_calls
-        budget(); assert counter < 511; node = counter; counter += 1
+        budget()
+        if counter >= 510: raise TimeoutError('Frozen combined node-attempt budget exhausted')
+        node = counter; counter += 1
         A, b, up, down = bounds(assignment)
         zeros = sparse.csr_matrix((A.shape[0], 49)); eye = sparse.eye(49, format='csr')
         matrix = sparse.vstack((sparse.hstack((A, zeros)), sparse.hstack((eye, -eye)), sparse.hstack((-eye, -eye))), format='csr')
@@ -260,7 +267,9 @@ def run(root, safe_archive, graph_archive, frozen_input):
         reason = 'FROZEN_RESOURCE_LIMIT_UNRESOLVED'
     result = {'schema': 'hepta-eight-disjunction-calibration-result-v1', 'status': reason,
         'worlds': 128, 'states': 59256, 'new_worlds': 0, 'cloud512_accessed': False,
-        'nodes': counter, 'LP_calls': lp_calls, 'exactly_infeasible_nodes': certified,
+        'nodes': counter, 'LP_calls': lp_calls, 'prior_cancelled_node_attempts_reserved': 1,
+        'prior_cancelled_LP_calls_reserved': 2, 'prior_solver_started': 'UNKNOWN', 'prior_CPU_seconds_reserved': 24,
+        'exactly_infeasible_nodes': certified,
         'unresolved_nodes': unresolved, 'queued_nodes': [v[1] for v in queue], 'candidates': candidates,
         'accepted_checkpoint': accepted, 'all_family_exactly_excluded': reason == 'EIGHT_DISJUNCTION_FAMILY_EXACTLY_EXCLUDED',
         'cpu_seconds': time.process_time()-cpu, 'wall_seconds': time.monotonic()-wall,
