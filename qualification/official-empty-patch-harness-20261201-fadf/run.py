@@ -105,6 +105,11 @@ def main():
             str(output/"command-controls")],root,timeout=30))
         require(controls["status"]=="OWNED_SUBPROCESS_CONTROLS_PASS" and controls["controls_passed"]==6,
                 "all six physical owned-subprocess controls")
+        inventory_controls = json.loads(commands.run("unit-inventory-controls",
+            [sys.executable,"-B",str(ROOT/"unit_inventory_controls.py"),str(output/"unit-inventory-controls.json")],
+            root,timeout=30))
+        require(inventory_controls["status"]=="PURE_UNIT_FILE_INVENTORY_CONTROLS_PASS"
+                and inventory_controls["controls_passed"]==14,"all fourteen pure inventory controls")
         python = prepare(work,output,commands,deadline-120)
         load_inputs(work/"inputs",work/"official-source")
         commands.run("fixed-evaluator",[python,"-B",str(ROOT/"supervisor.py"),str(work/"inputs"),
