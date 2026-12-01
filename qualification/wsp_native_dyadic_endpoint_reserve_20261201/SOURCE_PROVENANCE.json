@@ -1,0 +1,53 @@
+{
+  "schema": "hepta-native-dyadic-endpoint-reserve-source-v1",
+  "status": "DRAFT_NOT_EXECUTED",
+  "runtime_base_commit": "72782bc224f14bf827adf6d6b06ae28bfe91282b",
+  "intended_runtime_directory": "qualification/renewal_dyadic_endpoint_reserve_20261201",
+  "source_theorem_commit": "bb8607ab1243bee61a53fcb27ebd7e16a80b3db3",
+  "actual_python_scalar_evidence_commit": "39d46f4e2d95e74d8f26cdc04819df682c89dea8",
+  "public_aggregate_result": {
+    "bytes": 5300,
+    "sha256": "42ad7eff104a4733bdc7d51da79b5f47b68bea22b1069a7856771c0d4ca888d4"
+  },
+  "original_wide_core": {
+    "commit": "5b84f3e460e8deb3810e4d2e6a9668fcc90cfe55",
+    "bytes": 13026,
+    "sha256": "19d87f70a9148b5b0fb0ed01cd8a5348758aa622fd480c612a325118d7b23aaa",
+    "public_qualification_commit": "4a7420585efa3af39dd226718d7d7d209e59b3e9"
+  },
+  "files": {
+    "src/lib.rs": {
+      "bytes": 1233,
+      "sha256": "fd8dcd80f567482d7b3460b0b5d9881544525f634620004a573a43b437584ba6"
+    },
+    "src/reserve.rs": {
+      "bytes": 7952,
+      "sha256": "51eb1ed90365d392f75077af484a83477f1d45d7da751651b4f5dc7d55e9a985"
+    },
+    "src/wide_dyadic.rs": {
+      "bytes": 13703,
+      "sha256": "b32551ec27d86037f0cfa712fab47dd7673c7dd32b832a05bdaee97f31acd2dd"
+    },
+    "Cargo.toml": {
+      "bytes": 358,
+      "sha256": "296450cb10737624ace5dce9ca3d0a07f7deb5c840c7c5d75f1df0a917ac80e1"
+    },
+    "src/lib_tests.rs": {
+      "bytes": 8738,
+      "sha256": "8900a62736936b45bd85102e3c3e90b14565e9ce66ed22f45ec9561267a75f27"
+    },
+    "README.md": {
+      "bytes": 4655,
+      "sha256": "b9ee0e4405fed91725e8887ec4000bef82f803c08fa823cd414be75bdbd545be"
+    }
+  },
+  "planned_public_tests": [
+    "lib_tests::exact_boundary_domain_and_failure_prefixes",
+    "lib_tests::original_public_aggregate_conditional_crosscheck"
+  ],
+  "private_weight_H_graph_reads": 0,
+  "new_training": 0,
+  "new_model_forwards": 0,
+  "registered_Runtime_callsite_changes": 0,
+  "production_adoption": false
+}
