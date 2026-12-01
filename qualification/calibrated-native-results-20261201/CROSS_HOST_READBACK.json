@@ -1,0 +1,321 @@
+{
+  "schema": "hepta.calibrated-native.cross-host-readback.v1",
+  "status": "passed",
+  "source_commit": "ab5d15b93dc148e6afac88d36c9c52d0d5dca3db",
+  "post_format_commit": "af4784cdbdc057e9664c48dc3033f961f758d154",
+  "desktop": {
+    "manifest_sha256": "a7d2daf39c7ccc6a37cfa1f37cc7fac872174f82616f9c01c49af67ea0476234",
+    "manifest_entries": 25,
+    "commands": [
+      {
+        "argv": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-neuron",
+          "--example",
+          "digits_kernel_router",
+          "--retries",
+          "0"
+        ],
+        "child_cpu_seconds": 30.976853,
+        "cwd": "/tmp/hepta-calibrated-native-desktop-d965/source-direct/codex-rs",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "name": "example-controls",
+        "wall_seconds": 18.328825575998053
+      },
+      {
+        "argv": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-neuron",
+          "--retries",
+          "0"
+        ],
+        "child_cpu_seconds": 19.345586000000004,
+        "cwd": "/tmp/hepta-calibrated-native-desktop-d965/source-direct/codex-rs",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "name": "crate-tests",
+        "wall_seconds": 14.736511329188943
+      },
+      {
+        "argv": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "codex-hepta-neuron",
+          "--example",
+          "digits_kernel_router"
+        ],
+        "child_cpu_seconds": 58.418025,
+        "cwd": "/tmp/hepta-calibrated-native-desktop-d965/source-direct/codex-rs",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "name": "release-build",
+        "wall_seconds": 31.024769405135885
+      },
+      {
+        "argv": [
+          "/tmp/hepta-calibrated-native-desktop-d965/source-direct/codex-rs/target/release/examples/digits_kernel_router",
+          "predict",
+          "missing-data",
+          "missing-parent",
+          "missing-child",
+          "missing-router",
+          "missing-encoder",
+          "full",
+          "-544627",
+          "intact",
+          "/tmp/hepta-calibrated-native-desktop-d965/EXECUTION-v2/old-command-nongrid"
+        ],
+        "child_cpu_seconds": 0.0024300000000057054,
+        "cwd": "/tmp/hepta-calibrated-native-desktop-d965/source-direct",
+        "exit_code": 1,
+        "expected_exit_code": 1,
+        "name": "old-command-nongrid",
+        "wall_seconds": 0.003246289910748601
+      },
+      {
+        "argv": [
+          "/tmp/hepta-calibrated-native-desktop-d965/source-direct/codex-rs/target/release/examples/digits_kernel_router",
+          "predict_calibrated",
+          "missing-data",
+          "missing-parent",
+          "missing-child",
+          "missing-router",
+          "missing-encoder",
+          "full",
+          "16777217",
+          "intact",
+          "/tmp/hepta-calibrated-native-desktop-d965/EXECUTION-v2/new-command-out-of-range"
+        ],
+        "child_cpu_seconds": 0.0018130000000038393,
+        "cwd": "/tmp/hepta-calibrated-native-desktop-d965/source-direct",
+        "exit_code": 1,
+        "expected_exit_code": 1,
+        "name": "new-command-out-of-range",
+        "wall_seconds": 0.0025259179528802633
+      },
+      {
+        "argv": [
+          "just",
+          "fix",
+          "-p",
+          "codex-hepta-neuron"
+        ],
+        "child_cpu_seconds": 16.954922,
+        "cwd": "/tmp/hepta-calibrated-native-desktop-d965/source-direct/codex-rs",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "name": "scoped-fix",
+        "wall_seconds": 13.342617299873382
+      },
+      {
+        "argv": [
+          "just",
+          "fmt",
+          "--base",
+          "97b111fb99570a0beacf8af9677d5db491fb956c"
+        ],
+        "child_cpu_seconds": 0.6165740000000017,
+        "cwd": "/tmp/hepta-calibrated-native-desktop-d965/source-direct/codex-rs",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "name": "final-format",
+        "wall_seconds": 0.6009436959866434
+      },
+      {
+        "argv": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "child_cpu_seconds": 0.23237100000000588,
+        "cwd": "/tmp/hepta-calibrated-native-desktop-d965/source-direct",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "name": "diff-check",
+        "wall_seconds": 0.19477696297690272
+      }
+    ],
+    "wall_seconds": 78.92265282012522,
+    "binary": {
+      "bytes": 4338952,
+      "sha256": "3382f620b623256957e57f592e6d2114a1ae8de136fb43a72b06092dd72cb221"
+    }
+  },
+  "ci": {
+    "manifest_sha256": "d64bf771706156996d6f8d5875943467e7c59d510b10467bbf69bd480f5c40f9",
+    "manifest_entries": 25,
+    "commands": [
+      {
+        "argv": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-neuron",
+          "--example",
+          "digits_kernel_router",
+          "--retries",
+          "0"
+        ],
+        "child_cpu_seconds": 17.617595999999995,
+        "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "name": "example-controls",
+        "wall_seconds": 15.199012283000002
+      },
+      {
+        "argv": [
+          "just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-neuron",
+          "--retries",
+          "0"
+        ],
+        "child_cpu_seconds": 7.388104,
+        "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "name": "crate-tests",
+        "wall_seconds": 4.727947974000003
+      },
+      {
+        "argv": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "-p",
+          "codex-hepta-neuron",
+          "--example",
+          "digits_kernel_router"
+        ],
+        "child_cpu_seconds": 23.643187,
+        "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "name": "release-build",
+        "wall_seconds": 12.289353195000004
+      },
+      {
+        "argv": [
+          "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/target/release/examples/digits_kernel_router",
+          "predict",
+          "missing-data",
+          "missing-parent",
+          "missing-child",
+          "missing-router",
+          "missing-encoder",
+          "full",
+          "-544627",
+          "intact",
+          "/home/runner/work/_temp/hepta-calibrated-native-controls/old-command-nongrid"
+        ],
+        "child_cpu_seconds": 0.0009680000000011901,
+        "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci",
+        "exit_code": 1,
+        "expected_exit_code": 1,
+        "name": "old-command-nongrid",
+        "wall_seconds": 0.001222794000000249
+      },
+      {
+        "argv": [
+          "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/target/release/examples/digits_kernel_router",
+          "predict_calibrated",
+          "missing-data",
+          "missing-parent",
+          "missing-child",
+          "missing-router",
+          "missing-encoder",
+          "full",
+          "16777217",
+          "intact",
+          "/home/runner/work/_temp/hepta-calibrated-native-controls/new-command-out-of-range"
+        ],
+        "child_cpu_seconds": 0.0008070000000026667,
+        "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci",
+        "exit_code": 1,
+        "expected_exit_code": 1,
+        "name": "new-command-out-of-range",
+        "wall_seconds": 0.0010306139999940456
+      },
+      {
+        "argv": [
+          "just",
+          "fix",
+          "-p",
+          "codex-hepta-neuron"
+        ],
+        "child_cpu_seconds": 6.6746209999999975,
+        "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "name": "scoped-fix",
+        "wall_seconds": 5.238968950999997
+      },
+      {
+        "argv": [
+          "just",
+          "fmt",
+          "--base",
+          "97b111fb99570a0beacf8af9677d5db491fb956c"
+        ],
+        "child_cpu_seconds": 0.3434679999999979,
+        "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "name": "final-format",
+        "wall_seconds": 0.3274864109999953
+      },
+      {
+        "argv": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "child_cpu_seconds": 0.19317099999999954,
+        "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "name": "diff-check",
+        "wall_seconds": 0.17627180499999895
+      }
+    ],
+    "wall_seconds": 38.52874792000001,
+    "binary": {
+      "bytes": 4338536,
+      "sha256": "af34846f9de2a6f373f1abe8d34b98dc942a0b188a781a948cf79b52f7b160d9"
+    }
+  },
+  "actual_tests_per_execution": {
+    "example": 7,
+    "crate": 239,
+    "skipped": 0
+  },
+  "post_format_sources_exact": true,
+  "source_files_pinned": 94,
+  "actual_desktop_elf_copied": true,
+  "ci_elf_retained": false,
+  "ci_zip": {
+    "bytes": 38816,
+    "sha256": "1ea812c2d2d25b05093e3d6e1c7082279b93fbcd0c45ab1bc18481f1a30b0582",
+    "members": 26,
+    "artifact_id": 15446336720
+  },
+  "download_wall_seconds": 1.6481048380956054,
+  "public_data_read": false,
+  "final_source_read": false,
+  "native_models_reexecuted": false
+}

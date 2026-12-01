@@ -1,0 +1,30 @@
+{
+  "idempotency_key": "hepta-calibrated-native-archive-verify-20261201-d965-desktop-v1",
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-c",
+      "SOURCE_IN_recover_verify.py",
+      "/tmp/hepta-calibrated-native-evidence-desktop-d965/complete-calibrated-native-evidence.tar.xz",
+      "/tmp/hepta-calibrated-native-evidence-desktop-d965/PACKAGING.json",
+      "/tmp/hepta-calibrated-native-recovered-desktop-d965"
+    ],
+    "idempotency_key": "hepta-calibrated-native-archive-verify-20261201-d965-desktop-v1",
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 1073741824,
+    "nice": 10,
+    "timeout_seconds": 60
+  },
+  "acknowledgement": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.process_start`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "execution_status": "UNKNOWN",
+  "replayed_with_new_key": false
+}
