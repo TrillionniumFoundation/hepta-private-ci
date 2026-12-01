@@ -1,0 +1,250 @@
+{
+  "schema": "hepta33-renewal-represent85-source-draft-v1",
+  "status": "DRAFT_NOT_COMPILED_NOT_EXECUTED",
+  "semantics": "renewal-source-order85-lazy-emission-ordered33-rn64-draft-v1",
+  "entry": {
+    "module": "represent85",
+    "function": "represent85(Input85, &mut literal64::Work, &mut Prefix85)",
+    "standalone_lib": "represent85_lib.rs",
+    "source": "represent85.rs",
+    "source_pin": {
+      "bytes": 28078,
+      "sha256": "8f143270ca36f8593c957159a94d03f0a1e98dfc4a7ecb58a4909c11e4234120"
+    },
+    "entry_pin": {
+      "bytes": 307,
+      "sha256": "ccf0560aa48860157ada02458ace5fe1a8b4eb58444ad0a01317463e033dee57"
+    },
+    "network_or_cli": false
+  },
+  "source_scope": {
+    "renewal_only": true,
+    "n_grid": 31,
+    "public_features": 43,
+    "deployment_mass": 33,
+    "learned_bank": 9,
+    "head_input": 85,
+    "reference_tuple_order": [
+      "mass33",
+      "bank9",
+      "public43"
+    ],
+    "predict_concat_order": [
+      "public43",
+      "mass33",
+      "bank9"
+    ],
+    "stage_order": [
+      "source metadata admission (no RN)",
+      "prior",
+      "history index",
+      "past tick transition then only successful observation noise/emission/product/one sum/division",
+      "public43",
+      "current and future learned bank forecasts",
+      "tuple then85 concatenation"
+    ],
+    "new_lazy_filter_source_identity": true,
+    "old_162a_eager_filter_unchanged_and_not_called": true,
+    "teacher_and_oracle_modes_rejected_by_interface": true,
+    "homogeneous_chart_typed_refusal": true,
+    "all_original_rust_and_bellman_files_unchanged": true
+  },
+  "input_contract": {
+    "type": "one immutable LawCapsule33 reference; no caller-supplied component vectors",
+    "data_original_authentication": "external controller must bind original3 byte identities before capsule use",
+    "source_pins_state_role": "root provenance anchor; not a derived Controller serialization hash",
+    "derived_state_full_controller_retained": true,
+    "derived_action_path_authenticated": false,
+    "copied_input_caps": {
+      "slots": 6,
+      "selected_transition_words": 6534,
+      "coordinate_words": 33,
+      "confusion_words": 4,
+      "history_records": 3,
+      "current_tick_max": 6,
+      "source_f64_words_max": 6599
+    },
+    "public_future_schedule_allowed": true,
+    "hidden_truth_unread_packets_teacher_arrays_accepted": false,
+    "homogeneous_refusal": {
+      "retained_words": 34,
+      "new_RN_calls": 0,
+      "automatic_normalization": false
+    }
+  },
+  "word_semantics": {
+    "representation": "finite binary64 u64 words",
+    "arithmetic": "old literal64 integer-only RN-even add/subtract/multiply/divide; no host floats",
+    "matmul": "new literal ordered33 separate multiply/add branch with +0 accumulator",
+    "emission": "lazy per successful due tick; two1-r calls; full2x2 separate two-product-plus-add",
+    "normalizer": "declared float64 contiguous33 pairwise branch:24 lane adds+7 merge+tail+identity=33 adds; exactly one sum",
+    "observations": "positive finite denominator required; zero/nonfinite/overflow/budget are typed refusals",
+    "mask": "full33 products for each strict threshold; no compressed teacher sum",
+    "signed_zero": "preserved as words; RN arithmetic rules; numeric comparisons identify +/-0",
+    "installed_numpy_dtype_stride_blas_dispatch_verified": false,
+    "table_stochasticity_certified": false,
+    "homogeneous_equivalence_certified": false
+  },
+  "work_contract": {
+    "caller_work_cumulative_never_reset": true,
+    "variables": {
+      "t": "current tick0..6",
+      "k": "successful history count0..3",
+      "p": "pending-present0/1",
+      "f": "4 for t0..3;3 at4;2 at5;1 at6"
+    },
+    "additions": "6536+37*k+99*f",
+    "multiplications": "6534+41*k+99*f",
+    "subtractions": "2*k",
+    "divisions": "33*k+15+p",
+    "successful_RN_total": "13085+113*k+198*f+p",
+    "successful_RN_upper_bound": 14217,
+    "whole_transitions": 6,
+    "emissions": "k (not6)",
+    "normalizers": "k",
+    "forecast_matmuls": "f",
+    "public43_calls": 1,
+    "numeric_predicates": {
+      "constructor_mask": 99,
+      "emission_rows": "33*k"
+    },
+    "success_checks": "all14 high-level attempted/computed/returned counters and Work attempted/returned deltas; 85 copies",
+    "no_timing_measurement": true,
+    "no_cpu_wall_budget_grant": true,
+    "existing_Work_caps": {
+      "operation_limit_max": 1000000,
+      "bit_visits_max": 64000000,
+      "exact_magnitude_bits": 4096,
+      "absolute_exponent": 4096,
+      "exact_operation_attempts": 4000000,
+      "exact_limb_iterations": 64000000
+    },
+    "these_caps_do_not_guarantee_success": true,
+    "runtime_owner_cpu_seconds": null,
+    "runtime_owner_wall_seconds": null,
+    "runtime_owner_RSS_limit": null
+  },
+  "retention": {
+    "kind": "caller-owned bounded in-memory prefix only",
+    "source_snapshot_before_value_admission": true,
+    "source_filter_mass_before_downstream": true,
+    "public43_nested_prefix_preserved": true,
+    "complete_vector_saved_before_return_gates": true,
+    "pending_return_saved_before_capacity_gate": true,
+    "computed_vector_does_not_imply_successful_return": true,
+    "current_scalar_operands_word_or_error": true,
+    "current_accumulator_last_product_and_partial_output": true,
+    "normalizer_eight_lanes_and_nine_merge_returns": true,
+    "maximum_returned_stages": 48,
+    "maximum_words_per_stage": 85,
+    "maximum_current_scratch_words": 17,
+    "structural_success_stages": "11+6*k+f <=33",
+    "structural_returned_stage_words": "401+141*k+3*f <=836",
+    "full85_and_components_retained": true,
+    "full_scalar_product_transcript": false,
+    "reuse_refuses_without_clearing_first_result": true,
+    "allocator_abort_panic_process_failure_not_covered": true,
+    "no_fsync_archive_external_cleanup_or_authority_inherited": true
+  },
+  "evidence": {
+    "bindings_file": "REPRESENT85_BINDINGS.json",
+    "bindings_pin": {
+      "bytes": 44532,
+      "sha256": "43bbb254dd6828f04b7d26ed9c2fdcebb4281ff41a66c9111bca85b0f27aaaca"
+    },
+    "theory_file": "REPRESENT85_THEORY.md",
+    "theory_pin": {
+      "bytes": 17098,
+      "sha256": "fd1386484983080588a74c4e3f16ca25f27921ea590e3d5c2bdeaeb28920d756"
+    },
+    "unchanged_dependencies": [
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "ref": "6d9688c1254af0db757c05ab1837f671c47ce7af",
+        "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/source/wide_dyadic.rs",
+        "origin_ref": "5b84f3e460e8deb3810e4d2e6a9668fcc90cfe55",
+        "git_blob": "35c771399c62579600baf9e62139ce8971d228ff",
+        "bytes": 13026,
+        "sha256": "19d87f70a9148b5b0fb0ed01cd8a5348758aa622fd480c612a325118d7b23aaa",
+        "whole_get_verified": true,
+        "changed_by_this_draft": false
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "ref": "6d9688c1254af0db757c05ab1837f671c47ce7af",
+        "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_draft/law_adapter_tree.rs",
+        "origin_ref": "c4ca7d90dfcaade7b9fd93ac275a06ec83eb876e",
+        "git_blob": "03b2e4c809fcfc81aaeaaa9ff0c4adfaa813b2d6",
+        "bytes": 15480,
+        "sha256": "e876eda8e06b1c45bd5766e457a356ad11d981e4bcbd6e140682e0862bdb8942",
+        "whole_get_verified": true,
+        "changed_by_this_draft": false
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "ref": "6d9688c1254af0db757c05ab1837f671c47ce7af",
+        "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft/literal64.rs",
+        "origin_ref": "162a096d2ebf52eedb8ce16a5036222a9a49d7f5",
+        "git_blob": "c2541dfed58b2e059066ba1d2e999c733885db66",
+        "bytes": 11545,
+        "sha256": "746036a98c2b70be64bcecd65b417ec5d21a058270a19a4ad52bef688e296b8b",
+        "whole_get_verified": true,
+        "changed_by_this_draft": false
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "ref": "6d9688c1254af0db757c05ab1837f671c47ce7af",
+        "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft/source_interface.rs",
+        "origin_ref": "162a096d2ebf52eedb8ce16a5036222a9a49d7f5",
+        "git_blob": "00a97dcfdd28005900e3b6524215fda8102e4789",
+        "bytes": 14415,
+        "sha256": "88fb8f7c03f17e4a0305ad40436cc35623986a8604979d2296ca46d9c12341e8",
+        "whole_get_verified": true,
+        "changed_by_this_draft": false
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "ref": "6d9688c1254af0db757c05ab1837f671c47ce7af",
+        "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft/public_features43.rs",
+        "origin_ref": "0cd5d41d084b1a842d4cd76eabc47348ad2cc61d",
+        "git_blob": "e56d254199626f7f0f0d915ad329a688fb12717d",
+        "bytes": 17696,
+        "sha256": "e0233139e8b1ce175b5153933ba312befe094a1a7ff4d150f2a16595f5a13cbf",
+        "whole_get_verified": true,
+        "changed_by_this_draft": false
+      }
+    ],
+    "public43_peer_receipt": {
+      "file": "reviews/PUBLIC43_STATIC_REVIEW.original.json",
+      "origin_blob": "954e4cd1df18651b99ed88c1fa4df59d1cbf09e4",
+      "bytes": 3458,
+      "sha256": "30660fa61ed3a8522e44477c474524bf4ab12867ee3697baa96ed4b355ce3deb",
+      "scope": "six original public43 files only, not this new85 module"
+    },
+    "source_checks_this_phase": "full source/text review and Git byte identity only"
+  },
+  "activity": {
+    "new_Rust_compile": 0,
+    "new_controls": 0,
+    "Rust_qualification": 0,
+    "Python_numeric_execution": 0,
+    "private_arrays": 0,
+    "model_calls": 0,
+    "H": 0,
+    "exp": 0,
+    "DP": 0,
+    "optimizer": 0,
+    "provider": 0,
+    "fresh_entropy": 0
+  },
+  "explicit_nonclaims": [
+    "compiled Rust correctness",
+    "actual installed NumPy or BLAS parity",
+    "full85 numerical qualification",
+    "derived Controller reachability",
+    "original data authentication",
+    "model inference/terminal qualification",
+    "model quality or production authority",
+    "automatic conversion of exact homogeneous target to source belief"
+  ]
+}

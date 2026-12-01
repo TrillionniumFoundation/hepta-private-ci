@@ -45,3 +45,7 @@ On the path READ/Success0, READ/NoDue, WAIT/Success0, slot1 swaps the sole remai
 Root values and complete Q arrays have not been computed in this design. They will come from the single independent reference invocation for each fixed case and be saved before comparison. The analytic witnesses above are hand derivations, not a claim that any implementation passed. Expected path completeness, literal fee table, branch identities and zero-chart equalities are fixed now and cannot be fitted to returned answers.
 
 The reference's operation budget and failure prefix are part of the upcoming owner contract. Fraction CPU, serialization, parser work, copying and hashing are additional real costs. No private model, old DP graph, provider or prior qualification controls are required.
+
+## Coordinate authority in this draft
+
+The independent reference must hard-code/validate the original stored grid order before constructing its positive mask: interior index i=0..30 has(i-15)/16; index31 is-1 and32 is+1. The positive mask is{16,...,30,32}, not a contiguous suffix17..32. Source-specific grid admission is a required first barrier, not a generic33-dimensional test.

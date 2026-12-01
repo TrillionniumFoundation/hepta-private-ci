@@ -17,7 +17,7 @@
       "submitted": null,
       "history": []
     },
-    "coordinates": "u_i=(i-16)/16, i=0..32; positive means u_i>0, so indices17..32",
+    "coordinates": "u_i=(i-15)/16 for i=0..30, u_31=-1, u_32=+1; original stored order, positive indices16..30 and32 only",
     "prior_distance": "1/8",
     "failure": "1/4",
     "actions": {
@@ -32,7 +32,8 @@
     "synthetic_source_pins": "fixture markers plus complete independent input/source whole hashes; never original checkpoint identity",
     "no_random_draw": true,
     "no_zero_branch_pruning": true,
-    "no_state_merging": true
+    "no_state_merging": true,
+    "original_grid_gate": "compile calls unchanged require_original_grid; index31 is the negative endpoint"
   },
   "cases": [
     {
