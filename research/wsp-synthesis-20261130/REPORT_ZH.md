@@ -954,7 +954,7 @@ Colab的小范围核查只取回一个历史job的原流并检查公开adapter�
 
 | 完整公开case | 节点 | 边 | 比较的合法Q | 初始动作ID | 精确初始值 |
 |---|---:|---:|---:|---:|---|
-| Grid A | 741 | 740 | 2701 | 4（CALL） | 807/2048 |
+| Grid A | 741 | 740 | 2701 | 4（源动作SUBMIT_0；core别名CALL） | 807/2048 |
 | Nongrid weighted B | 510 | 509 | 1931 | 1（WAIT） | 6047313952765/8796093022208 |
 
 两树共43377条完整比较记录全部返回。原生精确wide操作共1363186次，树费用RN操作3845次；独立Fraction参考返回250890次精确操作。六组来源于原返回控制器的85维状态，各85字与原独立CPython有序RN参考逐字相同；六项成功及一个预定预算拒绝合计84047次attempted、84046次returned。预算拒绝保留954/953的原前缀；把齐次chart误送部署Belief接口则在0次RN前返回预定类型拒绝。这些计数不同于模型forward，不能当成新checkpoint评估。
@@ -976,3 +976,42 @@ Colab的小范围核查只取回一个历史job的原流并检查公开adapter�
 相对16:31，已有资源诊断新增`HOST_FULL_MEMORY_PSI_PRESSURE`，full-memory PSI avg10=0.23、avg60=0.21，可用内存15,243,120,640 B、SwapFree2,371,584 B；原文归因仍为NOT_ESTABLISHED且非原子快照。数据源仍0/24可用，最新权威报价仍是11月4日。服务active/running不等于有训练任务运行；22:15只是calendar eligibility，不是准入承诺。[安全状态摘要](CURRENT_TRAINING_OBSERVATION.safe.json)与[原件读回](CURRENT_TRAINING_1920_READBACK.safe.json)已核，16成员67,425 B私有原包完整持久，未扫描市场行或读取/重哈希大权重。
 
 公开AdaRound准备中的作者`val_idx.npy`已从固定Git原件恢复，40,128 B / SHA`5d022908e18a0ded2d83c69668c9801b0b901b91bf5206b6ef16bfefea3ec1d5`，四成员17,509 B证据包已完整保存。[字节保存收据](ADAROUND_PUBLIC_VALIDATION_ORIGINAL.safe.json)只证明原件身份，0数组/头解析、0forward、0训练；原CIFAR五臂UNKNOWN与两个403资源边界不变。原数据集正式投递与当前GPU绑定仍未取得，不能将索引下载写成AdaRound实验完成。
+
+
+### 9.15 真实 checkpoint 到齐次计划的数学桥：证明与接入口分开
+
+[4b3f95a6的完整数学与typed contract](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/4b3f95a603386473e72514805762f5ad6395c12a/qualification/wsp_homogeneous_hepta33_bridge_20261201/deployment_bridge_draft)四件已由root完整逐字读回和审阅。[root审阅收据](ROOT_HEPTA33_DEPLOYMENT_BRIDGE_REVIEW.safe.json)没有增加科学执行或私有数据读取。
+
+设同一完整controller的源公式向量为v=m/b，b>0。原renewal源只在成功观测后归一化；无到期和失败都不归一化。对非负转移和观测系数，NoDue、Failure、Success分别使用(Tᵀm,b)、(fTᵀm,fb)、((1−f)D_yTᵀm,1ᵀ(1−f)D_yTᵀm)，并按各child_b付费。正权分支上child_b=b×原分支权，后验比恢复同一源公式；结合相同末端、动作和合法性，反向归纳得到 **F_c(m,b)=b V_full,c(m/b)**。这个代数桥不要求始终sum(m)=b。
+
+概率解释仍需真实初始质量及精确随机T/C；5e−11行和容差不证明精确随机性。派生零b对应零mass，可做加权零延拓，却不是0/0 posterior。原all-structural图对不可达成功历史可能拒绝，所以正支撑桥不等于旧全图接受门。
+
+这个结论绑定exact-real源公式和已声明的literal费用字。它不证明原NumPy算序：例如源RN64(1−f)与精确1−f可不同，归一化返回字也不强迫其精确和为1。cached-key、第一步actual后续cached、完整路径、原85/H49学习策略均保留为独立reference。费用字相等不能带出elapsed或43维特征相等，更不能自动把逐边收益解释成任意非零前缀下的完整净收益。
+
+**本次还定位了两个已通过公开测试未覆盖的接入关系：** A/B Bellman根都不是原两个各1/2的prior；B允许同一(duration,drive)时隙键选择不同矩阵，而原NumpyPolicy以该键查同一字典。六组85维参考从其自身原prior重建，不能反向认证两树的根。真实adapter必须白名单提取checkpoint/public/initial-state，复用原字典覆盖和全表校验语义，绑定原prior、b=1以及完整路径状态。原planning.load_context bootstrap会读取truth资产，因此不能直接当作无truth提取器。
+
+源任务仍是deadline sign(X6)，REPAIR只修传感器；ever-hit、物理reset或真实金融Call/Put需要独立任务和状态证据。新的完整结构控制器也没有被证明可表示为旧48tanh/Q147权重。16项准入条件明确分开来源、数学、原数值、表示、Runtime授权和质量。下一步最小只读adapter正在实现；本节没有把任何原私有checkpoint标为通过。
+
+### 9.16 Rust cohort preview：实际五文件补丁，尚未编译部署
+
+[1fd8f575源码与接口审查](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/1fd8f57512f0eacdccf9b8d78108407bd3725733/qualification/wsp_runtime_cohort_preview_draft_20261201)提供五文件Runtime补丁，目标为72782bc2研究基线。root逐字认证六件原Runtime源，并用独立diff解释核对全部五文件变换；两个新增模块及完整修改片段已审。当前default d3d75c30没有同一prepare接口，不能直接宣该补丁可用于default。
+
+新Runtime-only weight_cohort_preview沿用严格PatchParams和prepare_with_roots，认证完整来源、expected words、目标字节与实际表示的范数，输出有界安全摘要。它不生成cohort store、journal或发布模型；通用MCP请求审计仍会写元数据。四槽permit由保留任务持有至实际结束，300秒是回复等待界，不是总CPU或内核读取生命周期界。
+
+该输出不暴露路径、张量名和原/新参数字；错误只给固定消息和诊断hash。来源和目标摘要可供Agent审阅具体修改，但objective/training hashes仍只是调用者承诺，不是语义验证。原patch写入路由不依赖此receipt，后续必须独立重新认证。新增父模块声明改变cohort_implementation及original_intent摘要，**没有认证旧journal跨二进制无缝恢复**。
+
+[root审阅](ROOT_RUNTIME_PREVIEW_SOURCE_REVIEW.safe.json)与独立peer均限于源码。六个新合成控制已写入，但当前0编译、0测试执行、0部署。正在准备一项独立公开Rust1.95资格，只选这六项新控制；不会恢复此前已停止的私有中断/恢复harness，也不提交Runtime工作树。
+
+### 9.17 下一轮编辑与训练：共同c64，先解决可回答的问题
+
+[41744c0d方法稿](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/41744c0db1d0c9aeb0390043be463c48cf5b60e0/research/wsp-next-edit-training-20261201)全部七件已由root全文认证和审阅。新主臂拟为KEEP/D64/G64，保留同一父件、A_S、p和一次共同序列化的c64：D64做一次最近p等式投影，G64做固定128步普通F64全批梯度下降，使用相同最终B0/保护门。旧exact-gradient+RN方法不冒作普通F64训练，旧FIXED48/6592只作开发证据。
+
+两构造器都只取唯一端点。已完整关闭的构造或共同门失败按预声明规则冻结为KEEP并保留成本；UNKNOWN或未回收writer不算回退，并阻止新熵。原Fresh5、8192未知后缀与两个403资源不改变。拟定的新1024 IID+1024 OOD全部ID、三臂及证据必须完成才允许正式推断；任意看过输入后缺失的world使研究INCOMPLETE，前缀仅描述性，不能按臂取交集或补seed。
+
+[root初审](ROOT_NEXT_COMPARISON_METHOD_REVIEW.safe.json)指出一个必须显式补入的统计限制。对现有固定线性下注混合，平均D≥μ时由Jensen，
+E_mix≤[1+(平均D−μ)/(B+μ)]^N。
+因此N=1024时越过240必要满足平均D>μ+(B+μ)(240^(1/N)−1)，IID/OOD门槛分别约0.0136/0.0164。约0.0003改善即使所有观察相同也过不了该门；不能只写“power可能不足”。
+
+这也不意味着换一个检验即可免费解决。零均值两点分布可令D=x的概率为B/(B+x)、D=−B的概率为x/(B+x)；它产生N个全x样本的概率为[B/(B+x)]^N。该概率大于α时，分布自由的确定性检验不能仅凭此全正样本拒绝。要回答微小改善，需额外证明更窄的成对支持、改变明确假设/目标，或事前承担相应样本成本；不得看到结果后调整检验追求显著性。
+
+初稿还须精确定义Q-oracle的terminal winner为原合法STOP/SUBMIT0/SUBMIT1中源score的最低ID argmax，以使raw≤Q-fixed-terminal上界有正确前提。这些修订仍在新候选、训练和抽样之前。当前该方法0新数组、0构造、0梯度、0熵、0model/DP；实现、数值环境、容量和原始资源状态仍是开放项。

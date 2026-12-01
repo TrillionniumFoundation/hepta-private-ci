@@ -517,7 +517,7 @@
     "primary_unavailable_interval_utc": "Approximately08:14 through09:14",
     "lost_B49_inner_result_recomputed": false
   },
-  "last_evidence_update_utc": "2026-12-01T19:46:58Z",
+  "last_evidence_update_utc": "2026-12-01T20:17:00Z",
   "current_training_observation": {
     "file": "CURRENT_TRAINING_OBSERVATION.safe.json",
     "evidence_commit": "b4f9e62cdbd12f2a598117f2ffc2551b17753a6d",
@@ -2962,5 +2962,40 @@
     "metadata_applied": true,
     "full_packet_readback": true,
     "source_ref": "6d5f1385a22b5f61395f4fe7a9d39f48405a6dd8"
+  },
+  "hepta33_deployment_bridge": {
+    "commit": "4b3f95a603386473e72514805762f5ad6395c12a",
+    "status": "CONDITIONAL_SOURCE_PROOF_AND_TYPED_CONTRACT",
+    "root_review": "ROOT_HEPTA33_DEPLOYMENT_BRIDGE_REVIEW.safe.json",
+    "original_checkpoint_admitted": false,
+    "public_root_prior_and_table_selection_gap": true,
+    "adapter": "IN_PREPARATION_SOURCE_ONLY"
+  },
+  "runtime_cohort_preview": {
+    "commit": "1fd8f57512f0eacdccf9b8d78108407bd3725733",
+    "base": "72782bc224f14bf827adf6d6b06ae28bfe91282b",
+    "status": "FIVE_FILE_PATCH_ROOT_AND_PEER_SOURCE_REVIEWED",
+    "root_review": "ROOT_RUNTIME_PREVIEW_SOURCE_REVIEW.safe.json",
+    "new_tests": 6,
+    "compiled": false,
+    "tests_run": 0,
+    "deployed": false,
+    "default_direct_applicability": false
+  },
+  "next_common_target_comparison": {
+    "commit": "41744c0db1d0c9aeb0390043be463c48cf5b60e0",
+    "status": "DRAFT_WITH_ROOT_STATISTICAL_LIMIT_CORRECTION_PENDING",
+    "arms": [
+      "KEEP",
+      "D64",
+      "G64"
+    ],
+    "root_review": "ROOT_NEXT_COMPARISON_METHOD_REVIEW.safe.json",
+    "changes_original_fresh5": false,
+    "new_arrays": 0,
+    "new_training_steps": 0,
+    "new_entropy": 0,
+    "new_worlds": 0,
+    "formal_pass_requires_complete_fixed_N": true
   }
 }

@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.runtime.cohort-preview.root-source-review.v1",
+  "status": "SOURCE_PATCH_REVIEWED_NOT_COMPILED_OR_DEPLOYED",
+  "reviewed_utc": "2026-12-01T20:17:00Z",
+  "candidate": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "source_commit": "ebb95ae86f8992ead4c776a3ba873723642db8e7",
+    "final_document_commit": "1fd8f57512f0eacdccf9b8d78108407bd3725733",
+    "directory": "qualification/wsp_runtime_cohort_preview_draft_20261201",
+    "runtime_base": "72782bc224f14bf827adf6d6b06ae28bfe91282b",
+    "observed_default": "d3d75c30719db966b004756f610007a7c723729e",
+    "default_direct_applicability": false
+  },
+  "exact_patch_check": {
+    "files": [
+      {
+        "path": "src/mcp/server.rs",
+        "hunks": 2,
+        "exact_original_to_proposed": true
+      },
+      {
+        "path": "src/mcp/server_tests.rs",
+        "hunks": 1,
+        "exact_original_to_proposed": true
+      },
+      {
+        "path": "src/mcp/weight_artifact_cohort.rs",
+        "hunks": 1,
+        "exact_original_to_proposed": true
+      },
+      {
+        "path": "src/mcp/weight_artifact_cohort_preview.rs",
+        "hunks": 1,
+        "exact_original_to_proposed": true
+      },
+      {
+        "path": "src/mcp/weight_artifact_cohort_preview_tests.rs",
+        "hunks": 1,
+        "exact_original_to_proposed": true
+      }
+    ],
+    "digests": {
+      "old": "9eae2d16e941934bf4b165954d90edf233be6fadf9806c27493ce617be49ef4b",
+      "new": "590765bae4145cdd94fca7efebd4ad0691b8a1d4c013dc4941552b03c0ba28a5",
+      "matches": true
+    }
+  },
+  "reviewed_scope": [
+    "All five changed Rust-file diffs",
+    "Full new preview module and synthetic test source",
+    "Root whole-file source hashes against six immutable Runtime base files",
+    "Relevant prepare_with_roots/retained_transaction/validate/cohort_implementation/publication context",
+    "Runtime-mode route/catalog/credential auditing/read-only metadata"
+  ],
+  "behavior": [
+    "Runtime-only preview accepts the existing strict PatchParams, uses configured allowed roots and the shared existing four-slot gate.",
+    "The retained task owns the permit through actual completion, including response timeout/cancellation. 300 seconds bounds response waiting, not aggregate CPU or kernel-read lifetime.",
+    "It authenticates descriptor/source/expected words and exact represented norm budgets using prepare_with_roots without store/journal/publication arguments, then rechecks metadata after response construction.",
+    "Output is a bounded safe projection of source/request/manifest/target/implementation hashes, exact budgets and ordinals/dtypes. Paths, tensor names and edit values are not output; errors expose a diagnostic digest.",
+    "No cohort store or model publication occurs on this route. Generic MCP request auditing still writes metadata.",
+    "Caller objective/training hashes remain commitments, not semantic evidence. The patch route independently reauthenticates and does not require or consume a preview receipt.",
+    "Adding the parent module bytes changes cohort_implementation and original_intent request digests. Seamless old-journal reconciliation across the binary change is not certified."
+  ],
+  "controls": {
+    "new_tests_in_source": 6,
+    "tests_executed": 0,
+    "production_descriptor_worker_qualified": false,
+    "existing_stopped_private_harness_reopened": false,
+    "new_independent_public_rust195_plan": "PREPARATION_ONLY"
+  },
+  "peer": {
+    "blob": "14db3beb67d7adb866a5c297866a372a6f1757a6",
+    "bytes": 3803,
+    "sha256": "5be06563817744bedc55ae38ae5db3f19b603dd09e65391757e97fc00afb0d3f",
+    "root_full_read": true,
+    "scope": "Narrow source-only no P0/P1"
+  },
+  "runtime_worktree_committed": false,
+  "runtime_default_modified": false,
+  "live_model_modified": false,
+  "all_blockers_closed": false
+}
