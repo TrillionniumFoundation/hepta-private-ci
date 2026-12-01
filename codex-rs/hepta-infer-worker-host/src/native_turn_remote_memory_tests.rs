@@ -157,7 +157,10 @@ async fn exchange(
                 request_id: request.request_id,
                 agent_id: owner,
                 spawn_generation: generation,
-                current_generation: generation,
+                // Stored responses preserve spawn identity and report live Running state.
+                current_generation: generation
+                    .checked_add(1)
+                    .ok_or("mock Running generation overflow")?,
                 payload: AgentdPayload::DevNativeRecordStored { record },
             };
             let mut bytes = serde_json::to_vec(&response)?;
