@@ -58,29 +58,34 @@ class CalibrationControls(unittest.TestCase):
         with self.assertRaises(ValueError):
             support.project(self.rows, True, "intact")
 
-    def test_exact_binary_identity_changes_before_and_during_invocation(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            binary = root / "fixture"
-            binary.write_bytes(b"controlled fixture bytes, never executed")
-            digest = support.binary_identity(binary)
-            binary.write_bytes(b"changed before invocation")
-            with self.assertRaisesRegex(ValueError, "executable changed"):
-                support.binary_identity(binary, digest)
-            binary.write_bytes(b"controlled fixture bytes, never executed")
-            def mutate(*args):
-                binary.write_bytes(b"changed inside controlled child hook")
-                return 0
-            # No program is executed; this injects a precise identity fault.
-            with patch.object(support, "native_child", side_effect=mutate):
-                with self.assertRaisesRegex(ValueError, "executable changed"):
-                    support.invoke(root, "changed", binary, root/"data",
-                        {k:root/k for k in ("parent","child","router","encoder")},
-                        "full", -1, "intact", digest)
-            link = root / "link"
-            link.symlink_to(binary)
-            with self.assertRaisesRegex(ValueError, "regular native"):
-                support.binary_identity(link)
+    def test_binary_model_and_input_changes_before_and_during_invocation(self):
+        for fault in ("before-binary", "during-binary", "before-model", "during-model",
+                      "before-input", "during-input"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                binary, data = root/"fixture", root/"input.json"
+                binary.write_bytes(b"controlled fixture bytes, never executed")
+                digest = support.binary_identity(binary)
+                input_digest = support.save(data, dict(rows=[dict(index=0, label=0, pixels=[0]*64)]))
+                files = {k:root/(k+".json") for k in ("parent","child","router","encoder")}
+                pins = {k:support.save(path, dict(fixture=1)) for k,path in files.items()}
+                target = binary if fault.endswith("binary") else files["parent"] if fault.endswith("model") else data
+                reason = "executable changed" if fault.endswith("binary") else "model artifact changed" if fault.endswith("model") else "native input changed"
+                def mutate(*args):
+                    target.write_bytes(b'{"changed":true}\n')
+                    return 0
+                if fault.startswith("before"):
+                    mutate()
+                # No program is executed: the hook injects a precise identity fault.
+                with patch.object(support, "native_child", side_effect=mutate) as child:
+                    with self.assertRaisesRegex(ValueError, reason):
+                        support.invoke(root, "changed", binary, data, files,
+                            "full", -1, "intact", digest, model_sha256=pins, input_sha256=input_digest)
+                    self.assertEqual(child.call_count, 0 if fault.startswith("before") else 1)
+                link = root/"link"
+                link.symlink_to(binary)
+                with self.assertRaisesRegex(ValueError, "regular native"):
+                    support.binary_identity(link)
 
     def test_manifest_completeness_and_strict_json(self):
         with tempfile.TemporaryDirectory() as directory:
