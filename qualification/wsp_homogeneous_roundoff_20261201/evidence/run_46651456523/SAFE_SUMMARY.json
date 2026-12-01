@@ -1,0 +1,79 @@
+{
+  "schema": "hepta-roundoff-public-native-actual-summary-v1",
+  "status": "OFFICIAL_SETUP_FAILED_CONTROLS_NOT_RUN",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "2ca16cf633f8de664ec6cbba051cdf591c605aaf",
+  "frozen_protocol": {
+    "bytes": 9874,
+    "sha256": "981e1148a5f53792e8d329dbe698d008ec3979fab827d4957505511162ba6d1d"
+  },
+  "run": {
+    "id": 46651456523,
+    "job_id": 142656462708,
+    "run_number": 1,
+    "run_attempt": 1,
+    "official_conclusion": "failure",
+    "main_step_exit_code": 2
+  },
+  "only_started_command": [
+    "rustup",
+    "toolchain",
+    "install",
+    "1.95.0",
+    "--profile",
+    "minimal"
+  ],
+  "only_started_command_exit": 1,
+  "exact_failure_phase": "01_toolchain",
+  "failure_cause_below_rustup": "UNOBSERVED: setup stdout/stderr absent from exported artifact and redirected away from job log",
+  "compile_commands_started": 0,
+  "public_controls_started": 0,
+  "public_controls_planned": 3,
+  "test_ELF": null,
+  "qualification": false,
+  "cumulative_observed_cost": {
+    "controlled_CPU_seconds": 5.749245303,
+    "self_CPU_seconds": 0.006234303,
+    "waited_child_CPU_seconds": 5.743011,
+    "wall_seconds": 5.98526773
+  },
+  "nested_phase_costs": "Included in cumulative observed cost; do not add again",
+  "cleanup": "UNKNOWN_ON_COMMAND_EXCEPTION_NO_TREE_CLEANUP_CLAIM",
+  "P_ALL_cleanup_certification": false,
+  "post_report_write_upload_and_job_exit_cost": "UNKNOWN",
+  "artifact": {
+    "id": 15489404148,
+    "bytes": 2322,
+    "sha256": "705a226defe9e7d9f946c54814f916c2fb7f15731f58fea4a7ddae4f7472ae97",
+    "full_byte_hash_verified": true,
+    "member_count": 1,
+    "all_member_CRC_verified": true
+  },
+  "member": {
+    "name": "ENVELOPE_FAILURE.json",
+    "bytes": 2166,
+    "sha256": "3f133f9ebeba8f65263febb1c12f6513dd746e985b68681aa52c08b49077a925"
+  },
+  "job_log": {
+    "bytes": 15762,
+    "sha256": "2a6b02aafc4723e90d697eb4770a13989aaebaa005a43f2eddf6c92072bb0911"
+  },
+  "independent_readback": {
+    "CPU_seconds": 0.007884074000000005,
+    "wall_seconds": 0.33208285400178283,
+    "new_native_operations": 0,
+    "new_control_calls": 0
+  },
+  "original_source_and_failure_preserved": true,
+  "retry_or_replacement": false,
+  "private_arrays": 0,
+  "models": 0,
+  "old_controls": 0,
+  "old_DP": 0,
+  "training": 0,
+  "provider": 0,
+  "mathematical_review_status": "Source-only reviews remain; no native execution evidence for the new crate",
+  "whole_IEEE_or_H49_qualification": false,
+  "quality_improvement_claim": false,
+  "evidence_gap": "No exported rustup stdout/stderr, installed compiler observation, compiled ELF or control output; do not infer a concrete setup cause."
+}

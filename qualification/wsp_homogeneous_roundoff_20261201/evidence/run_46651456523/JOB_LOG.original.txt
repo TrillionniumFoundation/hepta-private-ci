@@ -1,0 +1,187 @@
+﻿2026-12-01T12:58:33.4434614Z Current runner version: '2.338.2'
+2026-12-01T12:58:33.4450783Z ##[group]Runner Image Provisioner
+2026-12-01T12:58:33.4451296Z Hosted Compute Agent
+2026-12-01T12:58:33.4451687Z Version: 20261111.635
+2026-12-01T12:58:33.4452054Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-01T12:58:33.4452491Z Build Date: 2026-11-11T01:49:01Z
+2026-12-01T12:58:33.4452923Z Worker ID: {b7dfe795-05b9-44e9-a9b9-8b3a1b51006d}
+2026-12-01T12:58:33.4453341Z Region: westus3
+2026-12-01T12:58:33.4453696Z Cloud: Azure
+2026-12-01T12:58:33.4454007Z ##[endgroup]
+2026-12-01T12:58:33.4454970Z ##[group]Operating System
+2026-12-01T12:58:33.4455385Z Ubuntu
+2026-12-01T12:58:33.4455682Z 26.04.1
+2026-12-01T12:58:33.4456005Z LTS
+2026-12-01T12:58:33.4456302Z ##[endgroup]
+2026-12-01T12:58:33.4456664Z ##[group]Runner Image
+2026-12-01T12:58:33.4457037Z Image: ubuntu-26.04
+2026-12-01T12:58:33.4457362Z Version: 20261122.9.1
+2026-12-01T12:58:33.4458101Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-01T12:58:33.4459097Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-01T12:58:33.4459658Z ##[endgroup]
+2026-12-01T12:58:33.4460282Z ##[group]GITHUB_TOKEN Permissions
+2026-12-01T12:58:33.4461594Z Contents: read
+2026-12-01T12:58:33.4461958Z Metadata: read
+2026-12-01T12:58:33.4462314Z ##[endgroup]
+2026-12-01T12:58:33.4463734Z Secret source: Actions
+2026-12-01T12:58:33.4464306Z Cache mode: write
+2026-12-01T12:58:33.4464700Z Prepare workflow directory
+2026-12-01T12:58:33.4657593Z Prepare all required actions
+2026-12-01T12:58:33.4699736Z Getting action download info
+2026-12-01T12:58:33.8943826Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-01T12:58:33.9830702Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-01T12:58:34.1317062Z Complete job name: qualify
+2026-12-01T12:58:34.1808746Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-01T12:58:34.1809302Z with:
+2026-12-01T12:58:34.1809581Z   ref: 2ca16cf633f8de664ec6cbba051cdf591c605aaf
+2026-12-01T12:58:34.1809923Z   fetch-depth: 1
+2026-12-01T12:58:34.1810193Z   persist-credentials: false
+2026-12-01T12:58:34.1810770Z   sparse-checkout: qualification/wsp_homogeneous_roundoff_20261201
+qualification/wsp_homogeneous_belief_circuit_20261201
+
+2026-12-01T12:58:34.1811410Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T12:58:34.1813605Z   token: ***
+2026-12-01T12:58:34.1813853Z   ssh-strict: true
+2026-12-01T12:58:34.1814108Z   ssh-user: git
+2026-12-01T12:58:34.1814362Z   clean: true
+2026-12-01T12:58:34.1814634Z   sparse-checkout-cone-mode: true
+2026-12-01T12:58:34.1814952Z   fetch-tags: false
+2026-12-01T12:58:34.1815212Z   show-progress: true
+2026-12-01T12:58:34.1815471Z   lfs: false
+2026-12-01T12:58:34.1815712Z   submodules: false
+2026-12-01T12:58:34.1816007Z   set-safe-directory: true
+2026-12-01T12:58:34.1816368Z ##[endgroup]
+2026-12-01T12:58:34.3889771Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T12:58:34.3890997Z ##[group]Getting Git version info
+2026-12-01T12:58:34.3891456Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-01T12:58:34.3892348Z [command]/usr/bin/git version
+2026-12-01T12:58:34.3907336Z git version 2.56.1
+2026-12-01T12:58:34.3908608Z ##[endgroup]
+2026-12-01T12:58:34.3912188Z Temporarily overriding HOME='/home/runner/work/_temp/c1ed7e80-9814-4665-991a-8881fbd8c4bd' before making global git config changes
+2026-12-01T12:58:34.3913503Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T12:58:34.3915325Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T12:58:34.3973018Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-01T12:58:34.3976645Z ##[group]Initializing the repository
+2026-12-01T12:58:34.3979267Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T12:58:34.4060348Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T12:58:34.4061429Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T12:58:34.4062443Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T12:58:34.4063275Z hint: call:
+2026-12-01T12:58:34.4063760Z hint:
+2026-12-01T12:58:34.4064384Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T12:58:34.4065076Z hint:
+2026-12-01T12:58:34.4065736Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T12:58:34.4066767Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T12:58:34.4067570Z hint:
+2026-12-01T12:58:34.4068069Z hint: 	git branch -m <name>
+2026-12-01T12:58:34.4068728Z hint:
+2026-12-01T12:58:34.4069462Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T12:58:34.4071347Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2026-12-01T12:58:34.4079500Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T12:58:34.4127063Z ##[endgroup]
+2026-12-01T12:58:34.4127802Z ##[group]Disabling automatic garbage collection
+2026-12-01T12:58:34.4130148Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-01T12:58:34.4155800Z ##[endgroup]
+2026-12-01T12:58:34.4156604Z ##[group]Setting up auth
+2026-12-01T12:58:34.4161637Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T12:58:34.4192330Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T12:58:34.4587553Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T12:58:34.4613160Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T12:58:34.4818554Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T12:58:34.4850009Z ##[endgroup]
+2026-12-01T12:58:34.4855449Z ##[group]Fetching the repository
+2026-12-01T12:58:34.4856383Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 2ca16cf633f8de664ec6cbba051cdf591c605aaf
+2026-12-01T12:58:35.1489929Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T12:58:35.1491581Z  * branch            2ca16cf633f8de664ec6cbba051cdf591c605aaf -> FETCH_HEAD
+2026-12-01T12:58:35.1495184Z ##[endgroup]
+2026-12-01T12:58:35.1496242Z ##[group]Determining the checkout info
+2026-12-01T12:58:35.1497459Z ##[endgroup]
+2026-12-01T12:58:35.1498677Z ##[group]Setting up sparse checkout
+2026-12-01T12:58:35.1503343Z [command]/usr/bin/git sparse-checkout set qualification/wsp_homogeneous_roundoff_20261201 qualification/wsp_homogeneous_belief_circuit_20261201
+2026-12-01T12:58:35.1552107Z ##[endgroup]
+2026-12-01T12:58:35.1553423Z ##[group]Checking out the ref
+2026-12-01T12:58:35.1555027Z [command]/usr/bin/git checkout --progress --force 2ca16cf633f8de664ec6cbba051cdf591c605aaf
+2026-12-01T12:58:36.0127070Z Note: switching to '2ca16cf633f8de664ec6cbba051cdf591c605aaf'.
+2026-12-01T12:58:36.0134736Z 
+2026-12-01T12:58:36.0134921Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-01T12:58:36.0135294Z changes and commit them, and you can discard any commits you make in this
+2026-12-01T12:58:36.0135634Z state without impacting any branches by switching back to a branch.
+2026-12-01T12:58:36.0135808Z 
+2026-12-01T12:58:36.0136011Z If you want to create a new branch to retain commits you create, you may
+2026-12-01T12:58:36.0136547Z do so (now or later) by using -c with the switch command. Example:
+2026-12-01T12:58:36.0136714Z 
+2026-12-01T12:58:36.0136809Z   git switch -c <new-branch-name>
+2026-12-01T12:58:36.0136935Z 
+2026-12-01T12:58:36.0137046Z Or undo this operation with:
+2026-12-01T12:58:36.0137163Z 
+2026-12-01T12:58:36.0137244Z   git switch -
+2026-12-01T12:58:36.0137351Z 
+2026-12-01T12:58:36.0137575Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-01T12:58:36.0137767Z 
+2026-12-01T12:58:36.0137951Z HEAD is now at 2ca16cf Activate frozen one-attempt public roundoff qualification workflow
+2026-12-01T12:58:36.0140843Z ##[endgroup]
+2026-12-01T12:58:36.0184043Z [command]/usr/bin/git log -1 --format=%H
+2026-12-01T12:58:36.0203166Z 2ca16cf633f8de664ec6cbba051cdf591c605aaf
+2026-12-01T12:58:36.0210516Z ##[group]Removing auth
+2026-12-01T12:58:36.0213325Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T12:58:36.0241738Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T12:58:36.0461965Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T12:58:36.0479631Z http.https://github.com/.extraheader
+2026-12-01T12:58:36.0484641Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-01T12:58:36.0509609Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T12:58:36.0718644Z ##[endgroup]
+2026-12-01T12:58:36.0880650Z ##[group]Run python3 -B qualification/wsp_homogeneous_roundoff_20261201/run_official.py \
+2026-12-01T12:58:36.0881137Z [36;1mpython3 -B qualification/wsp_homogeneous_roundoff_20261201/run_official.py \[0m
+2026-12-01T12:58:36.0881545Z [36;1m  qualification/wsp_homogeneous_roundoff_20261201/NATIVE_PROTOCOL.json \[0m
+2026-12-01T12:58:36.0881899Z [36;1m  "$PROTOCOL_SHA" "$RUNNER_TEMP/hepta-homogeneous-roundoff-once"[0m
+2026-12-01T12:58:36.0912533Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T12:58:36.0912792Z env:
+2026-12-01T12:58:36.0913041Z   PROTOCOL_SHA: 981e1148a5f53792e8d329dbe698d008ec3979fab827d4957505511162ba6d1d
+2026-12-01T12:58:36.0913324Z ##[endgroup]
+2026-12-01T12:58:36.1101005Z /home/runner/work/hepta-private-ci/hepta-private-ci/qualification/wsp_homogeneous_roundoff_20261201/run_official.py:386: SyntaxWarning: 'return' in a 'finally' block
+2026-12-01T12:58:36.1101815Z   return 2
+2026-12-01T12:58:36.1102587Z /home/runner/work/hepta-private-ci/hepta-private-ci/qualification/wsp_homogeneous_roundoff_20261201/run_official.py:418: SyntaxWarning: 'return' in a 'finally' block
+2026-12-01T12:58:36.1103342Z   return 2
+2026-12-01T12:58:42.1155702Z ##[error]Process completed with exit code 2.
+2026-12-01T12:58:42.1217778Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-01T12:58:42.1218004Z with:
+2026-12-01T12:58:42.1218143Z   name: homogeneous-roundoff-public-once
+2026-12-01T12:58:42.1219057Z   path: /home/runner/work/_temp/hepta-homogeneous-roundoff-once/RESULTS.zip
+/home/runner/work/_temp/hepta-homogeneous-roundoff-once/FINAL_ACCEPTANCE.json
+/home/runner/work/_temp/hepta-homogeneous-roundoff-once/ENVELOPE_FAILURE.json
+/home/runner/work/_temp/hepta-homogeneous-roundoff-once/ARCHIVE_REFUSAL.json
+
+2026-12-01T12:58:42.1219685Z   if-no-files-found: error
+2026-12-01T12:58:42.1219828Z   compression-level: 0
+2026-12-01T12:58:42.1219953Z   overwrite: false
+2026-12-01T12:58:42.1220069Z   retention-days: 30
+2026-12-01T12:58:42.1220199Z   include-hidden-files: false
+2026-12-01T12:58:42.1220345Z ##[endgroup]
+2026-12-01T12:58:42.2275872Z (node:2234) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T12:58:42.2276596Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T12:58:42.2324979Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-01T12:58:42.2326906Z The least common ancestor is /home/runner/work/_temp/hepta-homogeneous-roundoff-once. This will be the root directory of the artifact
+2026-12-01T12:58:42.2327442Z With the provided path, there will be 1 file uploaded
+2026-12-01T12:58:42.2327846Z Artifact name is valid!
+2026-12-01T12:58:42.2328061Z Root directory input is valid!
+2026-12-01T12:58:42.5980666Z Beginning upload of artifact content to blob storage
+2026-12-01T12:58:42.6084191Z (node:2234) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-01T12:58:42.8474680Z Uploaded bytes 2322
+2026-12-01T12:58:42.9104386Z Finished uploading artifact content to blob storage!
+2026-12-01T12:58:42.9104956Z SHA256 digest of uploaded artifact zip is 705a226defe9e7d9f946c54814f916c2fb7f15731f58fea4a7ddae4f7472ae97
+2026-12-01T12:58:42.9106959Z Finalizing artifact upload
+2026-12-01T12:58:43.2981341Z Artifact homogeneous-roundoff-public-once.zip successfully finalized. Artifact ID 15489404148
+2026-12-01T12:58:43.2981999Z Artifact homogeneous-roundoff-public-once has been successfully uploaded! Final size is 2322 bytes. Artifact ID is 15489404148
+2026-12-01T12:58:43.2985376Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46651456523/artifacts/15489404148
+2026-12-01T12:58:43.3146287Z Post job cleanup.
+2026-12-01T12:58:43.3665083Z [command]/usr/bin/git version
+2026-12-01T12:58:43.3725836Z git version 2.56.1
+2026-12-01T12:58:43.3747532Z Temporarily overriding HOME='/home/runner/work/_temp/c5d90405-3e67-49c8-b8db-40190bab8d42' before making global git config changes
+2026-12-01T12:58:43.3748348Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T12:58:43.3750594Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T12:58:43.3779961Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T12:58:43.3806230Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T12:58:43.4064330Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T12:58:43.4096745Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T12:58:43.4460004Z Cleaning up orphan processes
+2026-12-01T12:58:43.4697253Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

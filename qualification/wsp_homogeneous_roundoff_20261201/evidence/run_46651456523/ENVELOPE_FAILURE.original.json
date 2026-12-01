@@ -1,0 +1,69 @@
+{
+  "archive_readback_not_attempted": true,
+  "controls_complete": false,
+  "prefix_deleted": false,
+  "result": {
+    "GPU": 0,
+    "Hepta_H49_or_ordered_F64_DP_qualification": false,
+    "P_ALL_tree_cleanup_certification": false,
+    "automatic_retry": false,
+    "command_cleanup_scope": "UNKNOWN_ON_COMMAND_EXCEPTION_NO_TREE_CLEANUP_CLAIM",
+    "controls_complete": false,
+    "controls_returned_and_parsed": [],
+    "cost_includes_setup_build_controls": true,
+    "cost_prefix": {
+      "controlled_CPU_seconds": 5.749245303,
+      "self_CPU_seconds": 0.006234303,
+      "waited_child_CPU_seconds": 5.743011,
+      "wall_seconds": 5.98526773
+    },
+    "external_model_or_DAG_source_authority": false,
+    "failure": {
+      "message": "public command failed: 01_toolchain",
+      "type": "RuntimeError"
+    },
+    "model_downloads": 0,
+    "phases": [
+      {
+        "after": {
+          "controlled_CPU_seconds": 5.748953008,
+          "self_CPU_seconds": 0.005942007999999999,
+          "waited_child_CPU_seconds": 5.743011,
+          "wall_seconds": 5.984689848000002
+        },
+        "argv": [
+          "rustup",
+          "toolchain",
+          "install",
+          "1.95.0",
+          "--profile",
+          "minimal"
+        ],
+        "before": {
+          "controlled_CPU_seconds": 0.0020898170000000008,
+          "self_CPU_seconds": 0.0020898170000000008,
+          "waited_child_CPU_seconds": 0.0,
+          "wall_seconds": 0.00933784100000068
+        },
+        "command_CPU_soft_limit": 60,
+        "command_wall_limit": 180,
+        "exit_code": 1,
+        "finished": true,
+        "known_native_leaf": false,
+        "name": "01_toolchain",
+        "single_file_limit_bytes": 1073741824,
+        "started": true
+      }
+    ],
+    "pointwise_observed_binary_residual_scope": true,
+    "private_inputs": 0,
+    "production_adoption": false,
+    "random_draws": 0,
+    "schema": "hepta-homogeneous-roundoff-native-control-result-v1",
+    "tail_after_report_unmeasured": true,
+    "test_ELF": null,
+    "training_calls": 0,
+    "whole_domain_IEEE_or_RNE_word_oracle_certificate": false
+  },
+  "unknown_writer_directory_not_traversed": true
+}
