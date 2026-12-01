@@ -253,16 +253,64 @@ mod timestamp_tests {
 
     #[test]
     fn timestamp_floors_both_sides_of_epoch() {
+        // Duration preserves nanoseconds even when the host SystemTime does not.
         for (offset, expected) in [(0, 0), (1, 0), (999_999, 0), (1_000_000, 1), (1_000_001, 1)] {
+            let elapsed = Duration::from_nanos(offset);
             assert!(matches!(
-                unix_timestamp_millis(UNIX_EPOCH + Duration::from_nanos(offset)),
+                signed_timestamp_millis(elapsed, false),
                 Ok(value) if value == expected
             ));
+            if !cfg!(windows) {
+                assert!(matches!(
+                    unix_timestamp_millis(UNIX_EPOCH + elapsed),
+                    Ok(value) if value == expected
+                ));
+            }
         }
         for (offset, expected) in [(1, -1), (999_999, -1), (1_000_000, -1), (1_000_001, -2)] {
+            let elapsed = Duration::from_nanos(offset);
             assert!(matches!(
-                unix_timestamp_millis(UNIX_EPOCH - Duration::from_nanos(offset)),
+                signed_timestamp_millis(elapsed, true),
                 Ok(value) if value == expected
+            ));
+            if !cfg!(windows) {
+                assert!(matches!(
+                    unix_timestamp_millis(UNIX_EPOCH - elapsed),
+                    Ok(value) if value == expected
+                ));
+            }
+        }
+    }
+
+    #[test]
+    fn system_time_adapter_preserves_representable_instants() {
+        // Windows FILETIME has 100 ns ticks. Exercise the adapter on exact
+        // instants on both sides of each millisecond boundary on every host.
+        for (offset, positive, negative) in [
+            (0, 0, 0),
+            (100, 0, -1),
+            (999_900, 0, -1),
+            (1_000_000, 1, -1),
+            (1_000_100, 1, -2),
+            (1_999_900, 1, -2),
+            (2_000_000, 2, -2),
+        ] {
+            let elapsed = Duration::from_nanos(offset);
+            assert!(matches!(
+                (UNIX_EPOCH + elapsed).duration_since(UNIX_EPOCH),
+                Ok(value) if value == elapsed
+            ));
+            assert!(matches!(
+                UNIX_EPOCH.duration_since(UNIX_EPOCH - elapsed),
+                Ok(value) if value == elapsed
+            ));
+            assert!(matches!(
+                unix_timestamp_millis(UNIX_EPOCH + elapsed),
+                Ok(value) if value == positive
+            ));
+            assert!(matches!(
+                unix_timestamp_millis(UNIX_EPOCH - elapsed),
+                Ok(value) if value == negative
             ));
         }
     }
