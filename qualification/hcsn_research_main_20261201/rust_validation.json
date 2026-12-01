@@ -1,0 +1,195 @@
+{
+  "base": "c04668659c5ec709ccd5d984bcbc51bbb4e52958",
+  "tree": "533c3ca91df64c9ed326befe5ffbf523c684bff1",
+  "host": "rog",
+  "checkout": "/dev/shm/hepta-hcsn-research-c046-20261201",
+  "sparse_paths": [
+    "/codex-rs/",
+    "/scripts/",
+    "/tools/",
+    "/justfile",
+    "/AGENTS.md",
+    "/.gitignore"
+  ],
+  "previous_preparation_exit": 1,
+  "fixture_preparation_retry": "created new allowlisted fixture directory after prior preparation exited before compilation",
+  "previous_failure": "missing unrelated cached blobs and /tmp account quota; no Rust command had run",
+  "commands": [
+    {
+      "args": [
+        "rustc",
+        "--version"
+      ],
+      "exit_code": 0,
+      "seconds": 0.021976947784423828
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "clippy",
+        "-p",
+        "codex-hepta-neuron",
+        "--offline",
+        "--lib"
+      ],
+      "exit_code": 0,
+      "seconds": 4.921494483947754
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--test",
+        "hcsn_shadow_readout",
+        "--test",
+        "hcsn_pen_phase",
+        "--offline",
+        "--success-output",
+        "immediate"
+      ],
+      "exit_code": 0,
+      "seconds": 2.6910512447357178
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--offline",
+        "--lib"
+      ],
+      "exit_code": 0,
+      "seconds": 4.044523000717163
+    },
+    {
+      "args": [
+        "/home/qian-qi/.cargo/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "seconds": 0.19080233573913574
+    },
+    {
+      "args": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.04420614242553711
+    }
+  ],
+  "tested_sources": [
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs",
+      "bytes": 11766,
+      "sha256": "f580062ee509682709c399e2ccdf1b4219e2c55bbbe848a3f4c56677391e0ec6"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "bytes": 12667,
+      "sha256": "d3aa8c578370afe668c1ca9c3a6fa96f8f9b71050a8c2e8ebff4213dbaf79d67"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-artifact.json",
+      "bytes": 590,
+      "sha256": "ab080b25cb96962c175cb94c99458024fdaa42b594510c63f046d38d83b153f4"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-contract.json",
+      "bytes": 5390,
+      "sha256": "3938e14184cc480039927eaaf8f33254b66b54a172be9230da23dfee7119a0da"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-rows.json",
+      "bytes": 9963,
+      "sha256": "8afb1ff7564bbe7fb4a33fabe23adc4cdf4be5009b615cd1ab84e60eec6d54a8"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/hcsn_shadow_readout.rs",
+      "bytes": 9695,
+      "sha256": "36b4f6cfde19a93f5c4a3e28b8abb24a9e365e955ae06be3738ca00ee13d78c3"
+    }
+  ],
+  "formatted_sources": [
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs",
+      "bytes": 11766,
+      "sha256": "f580062ee509682709c399e2ccdf1b4219e2c55bbbe848a3f4c56677391e0ec6"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "bytes": 12667,
+      "sha256": "d3aa8c578370afe668c1ca9c3a6fa96f8f9b71050a8c2e8ebff4213dbaf79d67"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-artifact.json",
+      "bytes": 590,
+      "sha256": "ab080b25cb96962c175cb94c99458024fdaa42b594510c63f046d38d83b153f4"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-contract.json",
+      "bytes": 5390,
+      "sha256": "3938e14184cc480039927eaaf8f33254b66b54a172be9230da23dfee7119a0da"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-rows.json",
+      "bytes": 9963,
+      "sha256": "8afb1ff7564bbe7fb4a33fabe23adc4cdf4be5009b615cd1ab84e60eec6d54a8"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/tests/hcsn_shadow_readout.rs",
+      "bytes": 9695,
+      "sha256": "36b4f6cfde19a93f5c4a3e28b8abb24a9e365e955ae06be3738ca00ee13d78c3"
+    }
+  ],
+  "policy_inputs_before": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "bytes": 422541,
+      "sha256": "152c9a438f8155035c8064be1f6caae86b84fc742d53386d291691aa2f7d5f25"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "bytes": 23461,
+      "sha256": "6c9d56c5fd0d0ad7c332ef88523be2d9a106844650bc9b5be86d78117cd2a2e3"
+    },
+    {
+      "path": "codex-rs/deny.toml",
+      "bytes": 18826,
+      "sha256": "9e9e1044ff6d4abee311462e6a4c53c0e696aedba1e4ba0d273d3b28157aa456"
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+    }
+  ],
+  "policy_inputs_after": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "bytes": 422541,
+      "sha256": "152c9a438f8155035c8064be1f6caae86b84fc742d53386d291691aa2f7d5f25"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "bytes": 23461,
+      "sha256": "6c9d56c5fd0d0ad7c332ef88523be2d9a106844650bc9b5be86d78117cd2a2e3"
+    },
+    {
+      "path": "codex-rs/deny.toml",
+      "bytes": 18826,
+      "sha256": "9e9e1044ff6d4abee311462e6a4c53c0e696aedba1e4ba0d273d3b28157aa456"
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+    }
+  ],
+  "status": "M codex-rs/hepta-neuron/src/lib.rs\n?? codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs\n?? codex-rs/hepta-neuron/tests/fixtures/\n?? codex-rs/hepta-neuron/tests/hcsn_shadow_readout.rs",
+  "tests_after_fix_or_fmt": false
+}

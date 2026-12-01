@@ -1,0 +1,170 @@
+{"command": ["rustc", "--version"], "cwd": "/dev/shm/hepta-hcsn-research-c046-20261201/codex-rs", "started": 1796120865.468114}
+rustc 1.96.0 (ac68faa20 2026-05-25)
+{"args": ["rustc", "--version"], "exit_code": 0, "seconds": 0.021976947784423828}
+{"command": ["/home/qian-qi/.cargo/bin/just", "clippy", "-p", "codex-hepta-neuron", "--offline", "--lib"], "cwd": "/dev/shm/hepta-hcsn-research-c046-20261201", "started": 1796120865.4901888}
+cargo clippy --tests {args}
+warning: patch `imbl v6.1.0 (/dev/shm/hepta-hcsn-research-c046-20261201/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking typenum v1.20.0
+    Checking serde_core v1.0.229
+    Checking generic-array v0.14.7
+    Checking crypto-common v0.1.7
+    Checking block-buffer v0.10.4
+    Checking digest v0.10.7
+    Checking sha2 v0.10.9
+    Checking memchr v2.8.1
+    Checking serde v1.0.229
+    Checking serde_json v1.0.154
+    Checking codex-hepta-types v0.0.0 (/dev/shm/hepta-hcsn-research-c046-20261201/codex-rs/hepta-types)
+    Checking yansi v1.0.1
+    Checking codex-hepta-infer-core v0.0.0 (/dev/shm/hepta-hcsn-research-c046-20261201/codex-rs/hepta-infer-core)
+    Checking diff v0.1.13
+    Checking pretty_assertions v1.4.1
+    Checking codex-hepta-neuron v0.0.0 (/dev/shm/hepta-hcsn-research-c046-20261201/codex-rs/hepta-neuron)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.82s
+{"args": ["/home/qian-qi/.cargo/bin/just", "clippy", "-p", "codex-hepta-neuron", "--offline", "--lib"], "exit_code": 0, "seconds": 4.921494483947754}
+{"command": ["/home/qian-qi/.cargo/bin/just", "test", "-p", "codex-hepta-neuron", "--test", "hcsn_shadow_readout", "--test", "hcsn_pen_phase", "--offline", "--success-output", "immediate"], "cwd": "/dev/shm/hepta-hcsn-research-c046-20261201", "started": 1796120870.4117584}
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/dev/shm/hepta-hcsn-research-c046-20261201/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.154` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+   Compiling codex-hepta-types v0.0.0 (/dev/shm/hepta-hcsn-research-c046-20261201/codex-rs/hepta-types)
+   Compiling codex-hepta-infer-core v0.0.0 (/dev/shm/hepta-hcsn-research-c046-20261201/codex-rs/hepta-infer-core)
+   Compiling codex-hepta-neuron v0.0.0 (/dev/shm/hepta-hcsn-research-c046-20261201/codex-rs/hepta-neuron)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.46s
+────────────
+ Nextest run ID f2d7750a-d5f8-4a36-bc68-48c450874b80 with nextest profile: local
+    Starting 11 tests across 2 binaries
+        PASS [   0.004s] ( 1/11) codex-hepta-neuron::hcsn_pen_phase evaluates_real_raw_traces_against_frozen_scalar_outputs
+  stdout ───
+
+    running 1 test
+    frozen raw rows=8 scalar max_logit_abs=0
+    test evaluates_real_raw_traces_against_frozen_scalar_outputs ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 2/11) codex-hepta-neuron::hcsn_pen_phase rejects_bad_raw_coordinates_and_finite_arithmetic_overflow
+  stdout ───
+
+    running 1 test
+    test rejects_bad_raw_coordinates_and_finite_arithmetic_overflow ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 3/11) codex-hepta-neuron::hcsn_pen_phase constant_drive_matches_independent_analytic_hit_and_reset_solution
+  stdout ───
+
+    running 1 test
+    test constant_drive_matches_independent_analytic_hit_and_reset_solution ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 4/11) codex-hepta-neuron::hcsn_shadow_readout scores_48_real_frozen_rows_against_cold_pytorch
+  stdout ───
+
+    running 1 test
+    held=48 max_abs_py=2.22044604925031308e-16 rust_mse=0.04361951209877474 base_mse=0.02664195492682316
+    test scores_48_real_frozen_rows_against_cold_pytorch ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] ( 5/11) codex-hepta-neuron::hcsn_shadow_readout shared_graph_digest_does_not_make_physical_and_legacy_rows_interchangeable
+  stdout ───
+
+    running 1 test
+    test shared_graph_digest_does_not_make_physical_and_legacy_rows_interchangeable ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] ( 6/11) codex-hepta-neuron::hcsn_shadow_readout rejects_bad_or_absent_pins
+  stdout ───
+
+    running 1 test
+    test rejects_bad_or_absent_pins ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] ( 7/11) codex-hepta-neuron::hcsn_shadow_readout rejects_wrong_row_origin_nonfinite_input_and_overflow
+  stdout ───
+
+    running 1 test
+    test rejects_wrong_row_origin_nonfinite_input_and_overflow ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] ( 8/11) codex-hepta-neuron::hcsn_shadow_readout rejects_changes_to_feature_source_or_training_identity
+  stdout ───
+
+    running 1 test
+    test rejects_changes_to_feature_source_or_training_identity ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+
+        PASS [   0.007s] ( 9/11) codex-hepta-neuron::hcsn_pen_phase rejects_mismatched_identity_layout_and_invalid_model_fields
+  stdout ───
+
+    running 1 test
+    test rejects_mismatched_identity_layout_and_invalid_model_fields ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [   0.009s] (10/11) codex-hepta-neuron::hcsn_shadow_readout rejects_mutated_artifact_even_with_independently_replaced_artifact_pin
+  stdout ───
+
+    running 1 test
+    test rejects_mutated_artifact_even_with_independently_replaced_artifact_pin ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.01s
+
+
+        PASS [   0.016s] (11/11) codex-hepta-neuron::hcsn_shadow_readout rejects_stale_request_digest_and_rehashed_column_permutation
+  stdout ───
+
+    running 1 test
+    test rejects_stale_request_digest_and_rehashed_column_permutation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+
+────────────
+     Summary [   0.016s] 11 tests run: 11 passed, 0 skipped
+{"args": ["/home/qian-qi/.cargo/bin/just", "test", "-p", "codex-hepta-neuron", "--test", "hcsn_shadow_readout", "--test", "hcsn_pen_phase", "--offline", "--success-output", "immediate"], "exit_code": 0, "seconds": 2.6910512447357178}
+{"command": ["/home/qian-qi/.cargo/bin/just", "fix", "-p", "codex-hepta-neuron", "--offline", "--lib"], "cwd": "/dev/shm/hepta-hcsn-research-c046-20261201", "started": 1796120873.1028943}
+cargo clippy --fix --tests --allow-dirty {args}
+warning: patch `imbl v6.1.0 (/dev/shm/hepta-hcsn-research-c046-20261201/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking codex-hepta-types v0.0.0 (/dev/shm/hepta-hcsn-research-c046-20261201/codex-rs/hepta-types)
+    Checking codex-hepta-infer-core v0.0.0 (/dev/shm/hepta-hcsn-research-c046-20261201/codex-rs/hepta-infer-core)
+    Checking codex-hepta-neuron v0.0.0 (/dev/shm/hepta-hcsn-research-c046-20261201/codex-rs/hepta-neuron)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.95s
+{"args": ["/home/qian-qi/.cargo/bin/just", "fix", "-p", "codex-hepta-neuron", "--offline", "--lib"], "exit_code": 0, "seconds": 4.044523000717163}
+{"command": ["/home/qian-qi/.cargo/bin/just", "fmt"], "cwd": "/dev/shm/hepta-hcsn-research-c046-20261201", "started": 1796120877.1474957}
+{"args": ["/home/qian-qi/.cargo/bin/just", "fmt"], "exit_code": 0, "seconds": 0.19080233573913574}
+{"command": ["git", "diff", "--check"], "cwd": "/dev/shm/hepta-hcsn-research-c046-20261201", "started": 1796120877.338377}
+{"args": ["git", "diff", "--check"], "exit_code": 0, "seconds": 0.04420614242553711}
+{"result": "/dev/shm/hepta-hcsn-research-c046-validation-final-20261201.json", "formatted": "/dev/shm/hepta-hcsn-research-c046-formatted-20261201.json", "complete": true}

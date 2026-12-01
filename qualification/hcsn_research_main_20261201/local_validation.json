@@ -1,0 +1,54 @@
+{
+  "source_commit": "21af2a48fa2d5448bc3359d8bd69e22d30c6445d",
+  "candidate_base": "c04668659c5ec709ccd5d984bcbc51bbb4e52958",
+  "commands": [
+    {
+      "args": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_hepta_workflow_references",
+        "test_hepta_cleanup_consumers",
+        "test_hepta_cleanup_history"
+      ],
+      "exit_code": 0,
+      "seconds": 1.0859696865081787,
+      "log": "python_tests.log",
+      "log_bytes": 5461,
+      "log_sha256": "4149fcef6cefcfa0b53d6906bca157f2c69c52fc96dc541378b41425fd6a1e63"
+    },
+    {
+      "args": [
+        "python3",
+        "scripts/hepta-docs.py",
+        "verify",
+        "--profile",
+        "development"
+      ],
+      "exit_code": 0,
+      "seconds": 3.7093141078948975,
+      "log": "development_gate.log",
+      "log_bytes": 683,
+      "log_sha256": "079e958668a861388c9af0daaf22c4b2cc90f112ba6d715178b3d8955aa3e934"
+    },
+    {
+      "args": [
+        "uv",
+        "tool",
+        "run",
+        "--offline",
+        "--from",
+        "codespell==2.4.3",
+        "codespell",
+        "--ignore-words",
+        ".codespellignore"
+      ],
+      "exit_code": 0,
+      "seconds": 9.555996894836426,
+      "log": "codespell.log",
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
