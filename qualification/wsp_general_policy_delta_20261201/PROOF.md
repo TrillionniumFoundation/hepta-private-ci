@@ -1,0 +1,13 @@
+# General policy value differences on the frozen DAG
+
+Let the frozen policy be b and the candidate be n. For a continuation action a, define Q_b(s,a)=sum_j p(s,a,j)[V_b(j)-fee(s,a,j)]. For a terminal action Q_b is its original terminal payoff word. All words denote their exact dyadic real values. The raw row is not renormalized and the fee is not moved outside its weighted sum.
+
+Define A_b(s,a)=Q_b(s,a)-V_b(s). Subtracting the two policy recurrences gives Delta(s)=A_b(s,n(s))+sum_j p(s,n(s),j)Delta(j). The successor term is absent for a terminal action. This identity does not require unit row sums or nonnegative one-step advantages. It requires the two policies to share the same fixed action law and costs.
+
+When n(s)=b(s), A_b is identically zero, so the shared immediate costs and baseline child values cancel algebraically before interval evaluation. For differing actions the verifier encloses A_b using its internally computed baseline value intervals. Backward induction on the strict tick DAG encloses every Delta. Independently enclosing V_n-V_b supplies a second valid interval; their intersection is valid and may tighten the recurrence.
+
+Each nontrivial binary64 addition, subtraction and multiplication is rounded outward by one adjacent float. Exact zero and one identities are handled directly. All endpoints must remain finite, and the runtime checks gradual underflow. No clamp is used to turn a negative lower bound into a proof. Thus zero-crossing intervals remain unresolved. The independent verifier checks these enclosures using exact rational arithmetic over every source float word, without numeric tolerance.
+
+All-state lower bounds at least zero prove nominal own-law noninferiority. A strictly positive root lower bound proves nominal strict improvement. Local A_b>=0 is sufficient but unnecessary: a locally negative action may reach successors whose improved policy more than compensates its initial loss. The exact DAG-optimal control demonstrates this distinction without being represented as a deployable trained or edited model.
+
+This kernel reads an offline graph and actual score words. Its byte-level provenance is an external pinned artifact contract, not a proof that a caller's graph is the true environment or that its scores came from declared model bytes. In particular its F64 terminal payoff semantics do not inherit the runtime's exact stored-transition or analytic-posterior error guarantees. Those are separate typed integration obligations. No future-market, uncertainty-radius or positive-net-compute-profit guarantee follows from this nominal certificate.
