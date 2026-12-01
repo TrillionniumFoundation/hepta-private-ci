@@ -1,0 +1,190 @@
+{
+  "schema": "hepta.saved-inner-primal.actual-protocol.v1",
+  "status": "DRAFT",
+  "original_input_computation": "NOT_RUN",
+  "purpose": "Exactly audit one existing saved INNER point and its represented RN64 displacement against all 657 unchanged rows; diagnostic predicates, no repair or new optimization.",
+  "limits": {
+    "child_wall_seconds": 50,
+    "cleanup_wall_seconds": 3,
+    "whole_cpu_seconds": 30,
+    "whole_wall_seconds": 60
+  },
+  "body_budget": {
+    "cpu_seconds": 20,
+    "wall_seconds": 45
+  },
+  "entry_cpu_rlimit": [
+    25,
+    30
+  ],
+  "minimum_free_bytes": 41943040,
+  "maximum_scientific_output_bytes": 12582912,
+  "owner": {
+    "source_sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214",
+    "qualification_reused": true,
+    "new_owner_controls": 0,
+    "cooperative_reviewed_science_only": true,
+    "source_of_owner": "TrillionniumFoundation/hepta-private-ci@96e53ada1681d19e55032db6b76f63741b1528cf:qualification/wsp_renewal_posterior_factorial_20261130/owned_process.py",
+    "affinity_cpu": 6,
+    "required_inherited_hard_cpu_seconds_at_least": 125,
+    "child_rlimit_before_entry": [
+      120,
+      125
+    ],
+    "archive_cap_bytes": 33554432,
+    "cleanup_success_requires": "leader wait4, pidfd ownership, subreaper drain to ECHILD, no unknown or unexpected child"
+  },
+  "entry": "python -B owned_process.py REQUEST.json REQUEST_SHA; child run.py PROTOCOL.json PROTOCOL_SHA INPUTS.json CREATE_ONLY_SCIENCE",
+  "runtime": {
+    "implementation": "CPython",
+    "python_version": "3.12.14",
+    "numpy_imports": 0,
+    "subprocesses_from_science": 0,
+    "threads_from_science": 0,
+    "source_numeric_enclosure_conditions_requalified": false,
+    "arithmetic": "fractions.Fraction and explicit integer binary64 round-to-nearest-even; no BLAS"
+  },
+  "source_files": {
+    "run.py": {
+      "bytes": 9892,
+      "sha256": "bc7febb5a7e610ebc795ef2b9182d1fe688b9a0d438a75c32dd812c05dcc5680"
+    },
+    "owned_process.py": {
+      "bytes": 11037,
+      "sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214"
+    },
+    "inner_primal.py": {
+      "bytes": 9984,
+      "sha256": "41f2901e905fc43c28670dcce2c750fee21df89fa045277045d496ea21ff15a8"
+    },
+    "input_binding.py": {
+      "bytes": 4588,
+      "sha256": "461860175a0465a1b0ad1d622fedc968d24525799d240175d6430bdaacd84b0a"
+    },
+    "CHECKER_PROTOCOL.json": {
+      "bytes": 7527,
+      "sha256": "67260ae9c25fd56b9d344e393b7e21849e52a80a635a3f321f25f8b2134e5f2e"
+    },
+    "THEORY.md": {
+      "bytes": 5647,
+      "sha256": "d166bdae09897fbebcb14468c9c5b41633db6d8e8f5c6de83c4e620afa92fb93"
+    },
+    "test_inner_primal.py": {
+      "bytes": 8480,
+      "sha256": "a164ef5b85c54069ba6e149bf0dd06c55be30c1fbf740d864c4fd0168407b096"
+    }
+  },
+  "checker_protocol": {
+    "bytes": 7527,
+    "sha256": "67260ae9c25fd56b9d344e393b7e21849e52a80a635a3f321f25f8b2134e5f2e"
+  },
+  "qualified_pure_source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "cf05a4ed8c543e6bd0bd572ee7ed962fa524b9e3",
+    "path": "qualification/wsp_saved_inner_primal_20261130",
+    "operational_commit": "5fdb360f360c35ab1bd95d7e025675a65795dcef",
+    "unchanged": true,
+    "existing_manufactured_controls": 4,
+    "existing_official_job": 142261764446,
+    "existing_control_log": {
+      "bytes": 12696,
+      "sha256": "15d13cf3f9655b46c1e0a62f80bf9e40fa01ed8a83620f8ec67b023a6ba1fdc5"
+    },
+    "rerun_old_controls": false
+  },
+  "input_manifest": {
+    "bytes": 528,
+    "sha256": "85f5fd326fd2cb624b11ab223b3849c39458839c643ff0e0ea3d66f79eb4ca52"
+  },
+  "input_files": {
+    "matrix": {
+      "bytes": 104645,
+      "sha256": "8d5bd38a29fcc63cb55c0d2eefb436e483c0bedf717545a2215196a592c2278a"
+    },
+    "vectors": {
+      "bytes": 2076,
+      "sha256": "f08e7900588028c936539c6389eb5fd2e03be2f0369c62e746a5a8e7a3cc1833"
+    },
+    "rhs": {
+      "bytes": 10434,
+      "sha256": "2292a029ab01772e52f6e38d21d0049e015803f358595267fe538ba26c6732d5"
+    },
+    "system": {
+      "bytes": 66850,
+      "sha256": "28d23a618eccdebbd8143dc64cf78105c3d64ef4dc8e045924e9f48021f9843c"
+    },
+    "original_result": {
+      "bytes": 21875,
+      "sha256": "46ded6bcb2f0c229356110d8261d110facbbaa6e09970fc1298b0c35e15f83df"
+    }
+  },
+  "admission": "whole protocol and seven source objects, unchanged pure protocol and its four source pins, complete five-key private manifest, complete five original files, full NPZ CRC/member/shape/payload and old cell/result/SYSTEM identities before arithmetic",
+  "computation": {
+    "saved_point_changed": false,
+    "raw_system_rows": 657,
+    "represented_system_rows": 657,
+    "matrix_columns": 147,
+    "exact_row_products_on_success": 193158,
+    "representative_Q_words_derived": 147,
+    "representative_RN64_additions": 147,
+    "full_checkpoint_builds": 0,
+    "parameter_applications": 0,
+    "model_forward_calls": 0,
+    "DP_calls": 0,
+    "QP_LP_calls": 0,
+    "rescalings": 0,
+    "repairs": 0,
+    "hidden_calls": 0,
+    "new_worlds": 0
+  },
+  "domains": [
+    "original R0 squared = sum(q0_j squared)/4",
+    "B0 squared L2 ball, B0=sum(abs(q0_j))/2",
+    "B0 coordinate box, max(abs(d_j))<=B0; original row-envelope validity premise"
+  ],
+  "output_contract": {
+    "private": [
+      "PREFIX.json completed exact slacks and work counters",
+      "REPRESENTED_Q.f64: 147 derived words only on returned computation",
+      "WITNESS.json: 147 represented differences and both full657 slack vectors",
+      "RESULT.json: completed predicates or failed prefix"
+    ],
+    "safe": [
+      "whole hashes",
+      "counts",
+      "exact scalar extrema and norm/domain predicates",
+      "cost and cleanup"
+    ],
+    "prefix_every_completed_rows": 64,
+    "retained_rational_bits_cap": 8192,
+    "temporary_integer_bits_not_claimed_capped": true,
+    "science_data_cap_bytes": 11534336,
+    "final_result_reserve_bytes": 1048576,
+    "unknown_writer_archive_forbidden": true
+  },
+  "cost_scope": {
+    "one_new_original_audit": true,
+    "source_and_input_reads_parsing_and_193158_products_in_child_budget": true,
+    "owner_setup_cleanup_hashing_and_archive_in_whole_budget": true,
+    "original_input_recovery_and_Library_transfer_separate": true,
+    "external_waited_terminal_and_CPU_required": true,
+    "internal_final_write_and_interpreter_tail_excluded_from_internal_timer": true
+  },
+  "acceptance": {
+    "diagnostic_complete": "original checker returned, 657 rows in both systems complete, 147 represented words retained, whole output archived and independently byte-read back; negative predicates remain a COMPLETE diagnostic",
+    "owned_pass": "same request official external exit0 plus owner SUCCEEDED/reaped/ECHILD/no unknown cleanup and whole limits",
+    "point_feasible_claim": "only the separately reported raw or represented exact INNER slacks and explicitly named domain predicate; conditional original numeric/source assumptions remain",
+    "forbidden": [
+      "negative witness as global infeasibility",
+      "raw p substituted for represented d#",
+      "coordinate box as L2 ball",
+      "model attainment or quality without original forward",
+      "new checkpoints or source/runtime qualification inferred from these integers"
+    ]
+  },
+  "recovery_package": {
+    "bytes": 123090,
+    "sha256": "9253afc84dfe9cf99fde01ff3ae3eb15f8db83c4db89df86b1b39fed18d77f6e"
+  },
+  "authority": "DRAFT: prepare/review only. No original arithmetic until parent approves this actual wrapper and a metadata-only frozen protocol is read back. No new solver, alternative point, retry, or budget relaxation."
+}
