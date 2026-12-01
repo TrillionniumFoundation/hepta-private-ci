@@ -23,6 +23,7 @@ fn ingress() -> AuthBusObjectiveIngress {
             prompt_registry_digest: digest('4'),
             artifact_set_digest: digest('5'),
             authority_epoch: 7,
+            frozen_credit_v1: None,
         },
     }
 }
@@ -49,11 +50,39 @@ fn objective_start_outcomes_are_strict_wire_types() {
             chain_digest: digest('4'),
             disposition: "compiled".to_string(),
             idempotent: false,
+            frozen_credit_preview_v1: None,
         },
     };
     let bytes = serde_json::to_vec(&outcome).expect("serialize");
     assert_eq!(
         serde_json::from_slice::<ObjectiveStartOutcome>(&bytes).expect("decode"),
         outcome
+    );
+}
+
+#[test]
+fn absent_preview_preserves_the_signed_objective_wire_bytes() {
+    let body = ingress().body;
+    let old = serde_json::to_value(&body).expect("serialize");
+    assert!(old.get("frozen_credit_v1").is_none());
+    assert_eq!(
+        serde_json::from_value::<AuthBusObjectiveBody>(old).expect("legacy body"),
+        body
+    );
+    let mut opted_in = body.clone();
+    opted_in.frozen_credit_v1 = Some(frozen_credit::FrozenCreditBatchV1 {
+        cutoff_sequence: 2,
+        global_training_count: 1,
+        rows: vec![],
+    });
+    let signed_bytes = serde_json::to_vec(&opted_in).expect("serialize opted-in body");
+    assert_ne!(
+        signed_bytes,
+        serde_json::to_vec(&body).expect("serialize legacy body")
+    );
+    assert_eq!(
+        serde_json::from_slice::<AuthBusObjectiveBody>(&signed_bytes)
+            .expect("decode opted-in body"),
+        opted_in
     );
 }

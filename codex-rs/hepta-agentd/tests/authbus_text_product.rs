@@ -408,3 +408,7 @@ fn take_request_id(request_id: &mut i64) -> RequestId {
     *request_id += 1;
     id
 }
+
+#[cfg(feature = "frozen-credit-preview")]
+#[path = "support/frozen_credit_objective.rs"]
+mod frozen_credit_objective;

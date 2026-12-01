@@ -40,6 +40,8 @@ pub struct AuthBusObjectiveBody {
     pub prompt_registry_digest: String,
     pub artifact_set_digest: String,
     pub authority_epoch: u64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub frozen_credit_v1: Option<crate::frozen_credit::FrozenCreditBatchV1>,
 }
 
 /// Signed objective ingress. The signature covers the body plus the
@@ -66,6 +68,8 @@ pub struct ObjectiveRunAdmission {
     pub chain_digest: String,
     pub disposition: String,
     pub idempotent: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub frozen_credit_preview_v1: Option<crate::frozen_credit::FrozenCreditPreviewV1>,
 }
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]

@@ -33,6 +33,8 @@ mod intuition_policy_service;
 mod intuition_policy_serving;
 mod lane_b_runtime;
 mod neuron_runtime;
+#[cfg(feature = "frozen-credit-preview")]
+mod objective_frozen_credit;
 mod objective_runtime;
 mod plasticity_anchor_journal;
 mod plasticity_host;
