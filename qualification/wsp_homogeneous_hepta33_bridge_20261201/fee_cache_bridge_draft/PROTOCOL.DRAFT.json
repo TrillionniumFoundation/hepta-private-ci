@@ -1,0 +1,102 @@
+{
+  "schema": "hepta33-charge-prefix-guard-source-draft-v1",
+  "status": "SOURCE_DRAFT_NO_COMPILATION_OR_CONTROL",
+  "entry": "fee_cache_guard::certify(&LawCapsule33, &mut Budget, &mut Prefix)",
+  "profile": "hepta33-common-grid-charge-prefix-guard-draft-v1",
+  "source_files": {
+    "lib.rs": {
+      "bytes": 225,
+      "sha256": "76ce9b9fd772ec7905076ba1dace83ae1f965218d0bd855f401599a3c3cf4442"
+    },
+    "fee_cache_guard.rs": {
+      "bytes": 12160,
+      "sha256": "7a2432cb4aa871e6cba3f780b79cd82a232d8eb8fd894bfb6e44d3556b3ee956"
+    },
+    "wide_dyadic.rs": {
+      "bytes": 13026,
+      "sha256": "19d87f70a9148b5b0fb0ed01cd8a5348758aa622fd480c612a325118d7b23aaa"
+    },
+    "literal64.rs": {
+      "bytes": 11545,
+      "sha256": "746036a98c2b70be64bcecd65b417ec5d21a058270a19a4ad52bef688e296b8b"
+    },
+    "law_adapter.rs": {
+      "bytes": 15480,
+      "sha256": "e876eda8e06b1c45bd5766e457a356ad11d981e4bcbd6e140682e0862bdb8942"
+    },
+    "source_interface.rs": {
+      "bytes": 14415,
+      "sha256": "88fb8f7c03f17e4a0305ad40436cc35623986a8604979d2296ca46d9c12341e8"
+    }
+  },
+  "reads": "Initial full public controller plus six duration/read-price words and latency/repair words; no table, mass, model network, H, teacher or truth.",
+  "input_authentication": false,
+  "algorithm": [
+    "Require original +0-charge initial controller and bounded public input.",
+    "Produce six literal RN latency*duration words, retaining each before gates.",
+    "Decode 13 cost words: six READ, one REPAIR, six returned latency products.",
+    "Find largest common power-of-two grid by minimum nonzero canonical exponent; all-zero case selects exponent0.",
+    "S=sum_t(L_t+max(read_t,repair)); compare to2^(k+53) and MAX_F64."
+  ],
+  "decision": {
+    "positive": "SufficientForIdenticalEdgeFeeWords under declared same source/RN contract.",
+    "negative": "NotEstablished, not a defect or inequality certificate."
+  },
+  "success_census": {
+    "outer_wide_constructors_or_operations": 36,
+    "literal_multiplications": 6,
+    "outer_wide_breakdown": {
+      "zero_and_repair": 2,
+      "read_and_returned_latency_decodes": 12,
+      "read_repair_comparisons": 6,
+      "slot_and_running_sums": 12,
+      "lattice_and_finite_limits": 2,
+      "final_comparisons": 2
+    },
+    "literal_nested_exact_counters_kept_separate": true,
+    "includes_hidden_model_work": false
+  },
+  "default_budget": {
+    "outer_magnitude_bits": 4096,
+    "outer_absolute_exponent": 4096,
+    "outer_operation_attempts": 64,
+    "outer_limb_iterations": 1000000,
+    "literal_operation_attempts": 6,
+    "literal_bit_visits": 64000,
+    "limits_are_refusal_not_measured_CPU_capacity": true
+  },
+  "retention": {
+    "input_snapshot_before_admission": true,
+    "each_return_before_later_gate": true,
+    "all_prefix_fields_checked_before_reentry": true,
+    "cumulative_Work_not_reset": true,
+    "last_literal_only_when_attempted_this_call": true,
+    "insufficient_certificate_returns_calculation_complete": true,
+    "no_durable_writer_or_owner": true
+  },
+  "scope": {
+    "edge_fee_words_only": true,
+    "full_charge_trace_identity": false,
+    "original_installed_RN_contract": false,
+    "original_source_authenticated": false,
+    "original_policy_or_NDU_identity": false,
+    "full85_or_H_identity": false,
+    "private_fee_grid_result": false,
+    "production": false
+  },
+  "actual": {
+    "compile": 0,
+    "controls": 0,
+    "capsule_decodes": 0,
+    "fee_products": 0,
+    "gate_calls": 0,
+    "H": 0,
+    "head": 0,
+    "Bellman": 0,
+    "training": 0,
+    "provider": 0
+  },
+  "test_cases": null,
+  "execution_identity": null,
+  "automatic_retry": false
+}

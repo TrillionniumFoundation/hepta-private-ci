@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.homogeneous33.fee-cache-boundary-review.v1",
+  "status": "NO_P0_P1_FOUND_SOURCE_ONLY",
+  "reviewer": "neuron_audit",
+  "reviewed": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "blob": "ecae1c30a325f5755ce3dcc54af8f7799b04dbb7",
+    "bytes": 11566,
+    "sha256": "039e416c10a6145a56151679174e691c23bf4152142e8ad7eaed72f13a5b9ac9"
+  },
+  "source_crosscheck": {
+    "commit": "def96748960a30eaf917bd43a368cfddddfd547f",
+    "paths": [
+      "tools/hcsn/wsp_20261122_next/semantic/joint_task.py",
+      "tools/hcsn/wsp_20261122_next/semantic/planning.py"
+    ],
+    "sections": [
+      "successor charge and elapsed operation order",
+      "Oracle.key/_state/_uncached_value/q",
+      "compile_own representative-state Q and residual calculation"
+    ]
+  },
+  "findings": [
+    {
+      "id": "GRID",
+      "conclusion": "The common power-of-two grid condition h=2^k, k>=-1074, nonnegative original fees, initial +0, S/h<=2^53, and finite S suffices for exact per-step sums and edge-fee subtraction on every legal path of at most six ticks. The stated signed-zero treatment is sufficient. This certifies edge_fee words only."
+    },
+    {
+      "id": "THREE_SEMANTICS",
+      "conclusion": "Full-prefix recursion, zero-prefix cached V(key), and external q(state) with a full first step followed by cached values are correctly distinguished. The source cache omits charges and reconstructs elapsed separately; representative-state residual tolerance is not an all-state word-identity proof."
+    },
+    {
+      "id": "ERROR_PROPAGATION",
+      "conclusion": "The actionwise nonnegative-weight finite-DAG recurrence bounds full versus zero-target values and each fixed full-state policy. The 2E(root) policy-transfer loss bound requires the same policy domain, terminal values, legal actions, and edge weights; no stochastic row-sum assumption is used. The external-q comparison correctly omits the shared first-step fee delta."
+    },
+    {
+      "id": "REMAINING_PREMISES",
+      "conclusion": "Actual machine DP requires separately bounded absolute local rounding residuals. Filter/emission/transition changes, unreachable or altered source states, full errors/rejection behavior, model feature differences, and unknown-law truth are outside this fee-only bridge. The draft does not claim these premises passed."
+    }
+  ],
+  "recommendations": [],
+  "execution": {
+    "tools": "Read original source text and hash review metadata only.",
+    "new_controls": 0,
+    "new_compilation": 0,
+    "private_input_decoding": 0,
+    "fee_or_dp_evaluation": 0,
+    "model_or_training": 0
+  },
+  "authority": {
+    "actual_fee_grid_pass": false,
+    "actual_policy_identity": false,
+    "quality_improvement": false,
+    "original_oracle_byte_parity": false
+  }
+}
