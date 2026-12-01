@@ -1,0 +1,10 @@
+{
+  "schema": "hepta-charge-hidden-exact-dyadic-rank-v1",
+  "status": "FROZEN_BEFORE_RANK_EVALUATION",
+  "inputs": "Original captured H48 words and full states from the SHA-authenticated old128 archive; no new samples or changed checkpoints",
+  "difference_rows": "Within each public world, group states by every state field except charges. Restrict to groups with charge range greater than 1e-12, in original world/group/state order. Subtract each non-anchor H48 from the first member using exact binary64 rational values, never a rounded floating subtraction.",
+  "witness_selection": "Incremental exact modular row independence over p=2^61-1; keep the first independent rows and stop once rank48 is certified. No utility outcomes or new holdout are used.",
+  "independent_verification": "Read the chosen actual H words back from their original archive, verify membership, use a second prime 2^31-1 and fraction-free Bareiss determinant after exact per-row power-of-two scaling. Save all exact witness indices and H word pairs privately.",
+  "theorem": "If a 48x48 captured difference minor has nonzero exact determinant, then any affine logit h·w+b that is exactly charge-invariant on those admitted pairs must have w=0. Its bias remains arbitrary. This applies separately to each affine continuation score and the Belief logit, with body/H fixed.",
+  "limits": "The certificate is about exact real affine arithmetic over these captured dyadic H words. Source Belief uses clipped logits and rounded binary64 sigmoid, which is not injective; same rounded probabilities or same argmax do not imply logit equality. This does not prove impossibility of action invariance, of a changed body, of a new architecture, or of useful approximate edits. It does not certify a different Rust/tanh execution's H words without a new identity check."
+}
