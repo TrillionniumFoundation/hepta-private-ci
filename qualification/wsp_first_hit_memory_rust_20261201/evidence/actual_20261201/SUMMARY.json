@@ -1,0 +1,357 @@
+{
+  "artifact": {
+    "API_sha256": "64dde605c4871e0c1105df74983cd178cbb4d2322873402eadd3ea64bbfac100",
+    "bytes": 1225004,
+    "id": 15451857886
+  },
+  "costs": {
+    "do_not_add_nested_costs": true,
+    "external_chain": {
+      "final_write_and_interpreter_tail_unmeasured": true,
+      "wall_seconds": 33.212007411,
+      "whole_waited_cpu_seconds": 1.330283966
+    },
+    "inner_owner": {
+      "child_cpu_seconds": 0.945122,
+      "self_cpu_seconds": 0.27978631800000003,
+      "wall_seconds": 33.151333558999994,
+      "whole_cpu_seconds": 1.224908318
+    },
+    "official_run": {
+      "checkout_upload_CPU_seconds": null,
+      "includes_queue_and_workflow_overhead": true,
+      "observed_run_timestamp_span_seconds": 53,
+      "started_at": "2026-12-01T04:16:08Z",
+      "updated_completed_at": "2026-12-01T04:17:01Z"
+    },
+    "postrun_V8_readback_CPU_seconds": null,
+    "schema": "hepta-first-hit-rust-observed-costs-v1",
+    "scientific_body_is_new_finite_policy_optimization": true,
+    "stages": [
+      {
+        "cleanup_certain": true,
+        "exit_code": 0,
+        "stage": "COMPILER_VERSION",
+        "wait4_inclusive_cpu_seconds": 0.023417,
+        "wall_seconds": 0.153904531000002
+      },
+      {
+        "cleanup_certain": true,
+        "exit_code": 0,
+        "stage": "COMPILE",
+        "wait4_inclusive_cpu_seconds": 0.919464,
+        "wall_seconds": 32.743055149
+      },
+      {
+        "cleanup_certain": true,
+        "exit_code": 0,
+        "stage": "MECHANISM",
+        "wait4_inclusive_cpu_seconds": 0.002241,
+        "wall_seconds": 0.004446962000002941
+      }
+    ]
+  },
+  "independent_archive_readback_complete": false,
+  "information_gap": {
+    "denominator": "32",
+    "numerator": "7"
+  },
+  "inner_archive": {
+    "bytes": 1218614,
+    "sha256": "3e6abed22df8841d1aa9b219dc85f098a2caf4c2cee6922e6fb148099d7d7622"
+  },
+  "official": {
+    "conclusion": "success",
+    "head": "07d7732429b878119355d04bab799d2d10bb2190",
+    "job": 142393497087,
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "run": 46574504731,
+    "run_attempt": 1,
+    "run_number": 1
+  },
+  "original_python_and_SciPy_mechanism_runs": 0,
+  "protocol": {
+    "bytes": 8113,
+    "sha256": "c1eebda39ca6b980bcad520bd014565c8e545405b3f2745847ac979e9e2c201e"
+  },
+  "raw_result": {
+    "bytes": 12271,
+    "sha256": "de9d25b7a6301dbeb3d13f3ffe359069675acf7d9ea249cf9766e1dbe03250fd"
+  },
+  "reset_semantics": {
+    "new_episode_at0": [
+      {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      {
+        "denominator": "1",
+        "numerator": "0"
+      }
+    ],
+    "new_episode_at1": [
+      {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      {
+        "denominator": "1",
+        "numerator": "1"
+      }
+    ],
+    "once_hit_after_interval": [
+      {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      {
+        "denominator": "8",
+        "numerator": "3"
+      },
+      {
+        "denominator": "8",
+        "numerator": "5"
+      }
+    ],
+    "physical_reset_to0": [
+      {
+        "denominator": "1",
+        "numerator": "0"
+      },
+      {
+        "denominator": "1",
+        "numerator": "1"
+      },
+      {
+        "denominator": "1",
+        "numerator": "0"
+      }
+    ],
+    "sensor_broken_after": false,
+    "sensor_repair_event_state": [
+      {
+        "denominator": "25",
+        "numerator": "16"
+      },
+      {
+        "denominator": "25",
+        "numerator": "9"
+      },
+      {
+        "denominator": "1",
+        "numerator": "0"
+      }
+    ],
+    "sensor_repair_is_original_hepta_action": false
+  },
+  "results": [
+    {
+      "arms": [
+        {
+          "READ_gross": {
+            "denominator": "16",
+            "numerator": "7"
+          },
+          "READ_net": {
+            "denominator": "16",
+            "numerator": "5"
+          },
+          "SKIP_gross": {
+            "denominator": "16",
+            "numerator": "7"
+          },
+          "SKIP_net": {
+            "denominator": "16",
+            "numerator": "7"
+          },
+          "arm": "ENDPOINT_READOUT",
+          "selected_action": "SKIP",
+          "selected_value": {
+            "denominator": "16",
+            "numerator": "7"
+          }
+        },
+        {
+          "READ_gross": {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          "READ_net": {
+            "denominator": "8",
+            "numerator": "3"
+          },
+          "SKIP_gross": {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          "SKIP_net": {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          "arm": "COLLAPSED_READOUT_EDIT",
+          "selected_action": "SKIP",
+          "selected_value": {
+            "denominator": "2",
+            "numerator": "1"
+          }
+        },
+        {
+          "READ_gross": {
+            "denominator": "32",
+            "numerator": "23"
+          },
+          "READ_net": {
+            "denominator": "32",
+            "numerator": "19"
+          },
+          "SKIP_gross": {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          "SKIP_net": {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          "arm": "JOINT_EVENT_LINEAR",
+          "selected_action": "READ",
+          "selected_value": {
+            "denominator": "32",
+            "numerator": "19"
+          }
+        }
+      ],
+      "collapsed_information_upper": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "cost": {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      "oracle_early_action": "READ",
+      "oracle_value": {
+        "denominator": "32",
+        "numerator": "19"
+      }
+    },
+    {
+      "arms": [
+        {
+          "READ_gross": {
+            "denominator": "16",
+            "numerator": "7"
+          },
+          "READ_net": {
+            "denominator": "16",
+            "numerator": "3"
+          },
+          "SKIP_gross": {
+            "denominator": "16",
+            "numerator": "7"
+          },
+          "SKIP_net": {
+            "denominator": "16",
+            "numerator": "7"
+          },
+          "arm": "ENDPOINT_READOUT",
+          "selected_action": "SKIP",
+          "selected_value": {
+            "denominator": "16",
+            "numerator": "7"
+          }
+        },
+        {
+          "READ_gross": {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          "READ_net": {
+            "denominator": "4",
+            "numerator": "1"
+          },
+          "SKIP_gross": {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          "SKIP_net": {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          "arm": "COLLAPSED_READOUT_EDIT",
+          "selected_action": "SKIP",
+          "selected_value": {
+            "denominator": "2",
+            "numerator": "1"
+          }
+        },
+        {
+          "READ_gross": {
+            "denominator": "32",
+            "numerator": "23"
+          },
+          "READ_net": {
+            "denominator": "32",
+            "numerator": "15"
+          },
+          "SKIP_gross": {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          "SKIP_net": {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          "arm": "JOINT_EVENT_LINEAR",
+          "selected_action": "SKIP",
+          "selected_value": {
+            "denominator": "2",
+            "numerator": "1"
+          }
+        }
+      ],
+      "collapsed_information_upper": {
+        "denominator": "2",
+        "numerator": "1"
+      },
+      "cost": {
+        "denominator": "4",
+        "numerator": "1"
+      },
+      "oracle_early_action": "SKIP",
+      "oracle_value": {
+        "denominator": "2",
+        "numerator": "1"
+      }
+    }
+  ],
+  "schema": "hepta-first-hit-rust-actual-summary-v1",
+  "scientific_identity": "wsp-first-hit-memory-rust-public-20261201-4cbd-v1",
+  "scope": "Manufactured finite CTMC with a new event-history schema. No real checkpoint defect, fresh efficacy, existing85/H49 weight compatibility, production adoption or global finance claim.",
+  "source_commit": "07d7732429b878119355d04bab799d2d10bb2190",
+  "status": "OFFICIAL_EXECUTION_AND_RAW_LOGS_VERIFIED; INDEPENDENT_WHOLE_ARTIFACT_PENDING",
+  "work": {
+    "declared_cost_option_values": 12,
+    "declared_gross_expectations": 6,
+    "independent_policy_expectations": 40,
+    "joint_observations": 8,
+    "joint_predictions": 5,
+    "neural_gradients": 0,
+    "numerical_reference_calls": 0,
+    "old_python_mechanism_runs": 0,
+    "ordinary_atom_laws": 1,
+    "original_checkpoint_reads": 0,
+    "physical_reset_operations": 1,
+    "public_linear_head_calls": 18,
+    "random_samples": 0,
+    "rational_primitives_individually_counted": false,
+    "sensor_repair_operations": 1
+  }
+}

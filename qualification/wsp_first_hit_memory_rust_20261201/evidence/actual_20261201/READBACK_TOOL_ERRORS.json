@@ -1,0 +1,20 @@
+{
+  "schema": "hepta-first-hit-rust-readback-tool-errors-v1",
+  "scientific_execution_affected": false,
+  "rerun_performed": false,
+  "errors": [
+    {
+      "operation": "raw singleton Actions job metadata GET",
+      "error": {
+        "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "followup": "No retry or alternate endpoint; use already available normalized job status and official run timestamps."
+    },
+    {
+      "operation": "metadata parser following the refused GET",
+      "error": "JSON.parse(undefined) threw; the complete prior tool response was already stored.",
+      "followup": "Parsed the retained error object, no repeated provider call or scientific execution."
+    }
+  ]
+}

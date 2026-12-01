@@ -1,0 +1,47 @@
+{
+  "do_not_add_nested_costs": true,
+  "external_chain": {
+    "final_write_and_interpreter_tail_unmeasured": true,
+    "wall_seconds": 33.212007411,
+    "whole_waited_cpu_seconds": 1.330283966
+  },
+  "inner_owner": {
+    "child_cpu_seconds": 0.945122,
+    "self_cpu_seconds": 0.27978631800000003,
+    "wall_seconds": 33.151333558999994,
+    "whole_cpu_seconds": 1.224908318
+  },
+  "official_run": {
+    "checkout_upload_CPU_seconds": null,
+    "includes_queue_and_workflow_overhead": true,
+    "observed_run_timestamp_span_seconds": 53,
+    "started_at": "2026-12-01T04:16:08Z",
+    "updated_completed_at": "2026-12-01T04:17:01Z"
+  },
+  "postrun_V8_readback_CPU_seconds": null,
+  "schema": "hepta-first-hit-rust-observed-costs-v1",
+  "scientific_body_is_new_finite_policy_optimization": true,
+  "stages": [
+    {
+      "cleanup_certain": true,
+      "exit_code": 0,
+      "stage": "COMPILER_VERSION",
+      "wait4_inclusive_cpu_seconds": 0.023417,
+      "wall_seconds": 0.153904531000002
+    },
+    {
+      "cleanup_certain": true,
+      "exit_code": 0,
+      "stage": "COMPILE",
+      "wait4_inclusive_cpu_seconds": 0.919464,
+      "wall_seconds": 32.743055149
+    },
+    {
+      "cleanup_certain": true,
+      "exit_code": 0,
+      "stage": "MECHANISM",
+      "wait4_inclusive_cpu_seconds": 0.002241,
+      "wall_seconds": 0.004446962000002941
+    }
+  ]
+}
