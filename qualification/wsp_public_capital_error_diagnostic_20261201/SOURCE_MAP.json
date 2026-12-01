@@ -1,0 +1,112 @@
+{
+  "schema": "hepta-error-diagnostic-source-map-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "original_commit": "e44590a7d97abedc92dd6f7adae5a67d30c863c6",
+  "original_directory": "qualification/wsp_public_capital_kaggle_20261201",
+  "original_protocol_pin": {
+    "bytes": 2177,
+    "sha256": "5f6b0f06db0f749186ea82cf61b2c39e8e464475dc2cebec211bcf2b6207c002"
+  },
+  "original_sources": {
+    "account_run.py": {
+      "bytes": 6704,
+      "sha256": "a19bdbedbe0a204b47051e393dab1f7e147a45a3c8614da951085a21a6a352d8"
+    },
+    "kaggle_create_only.py": {
+      "bytes": 20433,
+      "sha256": "f13ec37599606245c8563b1e538f4575ea6299e1d5e081fd7092d59d339434e0"
+    },
+    "kaggle_jobs.py": {
+      "bytes": 66760,
+      "sha256": "5d509f9dff6498aadae56527752f70aeede62388f67b5e43605ede88c5fb85ef"
+    },
+    "kaggle_transport.py": {
+      "bytes": 23691,
+      "sha256": "99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c"
+    }
+  },
+  "used_interfaces": [
+    {
+      "file": "account_run.py",
+      "functions": [
+        "admit",
+        "load_original"
+      ],
+      "purpose": "frozen original entry/payload/source admission and exact installed account module"
+    },
+    {
+      "file": "installed account module (not vendored)",
+      "pin": {
+        "bytes": 6455,
+        "sha256": "0b1b3c0650b81f33cc0ddcb0ea7f232e0e2004ee87ce49672b94b0ee138f8c70"
+      },
+      "functions": [
+        "invocation",
+        "isolated_oauth_load"
+      ],
+      "purpose": "same selected account and same OAuth source; normal refresh explicitly bounded, no credential copies"
+    },
+    {
+      "file": "kaggle_transport.py",
+      "functions": [
+        "KaggleTransport._request",
+        "KaggleTransport.account",
+        "KaggleTransport.download"
+      ],
+      "purpose": "original SDK RPC serialization, original account introspection, restricted anonymous download"
+    },
+    {
+      "file": "kaggle_jobs.py",
+      "functions": [
+        "KaggleAdapter.ref_params",
+        "KaggleAdapter._account_for",
+        "KaggleAdapter._check_source_identity",
+        "KaggleAdapter._bind_explicit_session",
+        "KaggleAdapter._manifest_entries",
+        "KaggleAdapter._verify_manifest",
+        "KaggleAdapter._require_http_length",
+        "safe_name",
+        "hash_file",
+        "status_name",
+        "digest"
+      ],
+      "purpose": "pure checks or auth-only _account_for; record mutations apply only to in-memory copy"
+    },
+    {
+      "file": "kaggle_create_only.py",
+      "functions": [
+        "create_only_preflight",
+        "CreateOnlyKaggleAdapter._artifact_catalog"
+      ],
+      "purpose": "original immutable request-generation identity and one pre-recorded page per catalog method"
+    }
+  ],
+  "forbidden_interfaces": [
+    "Ledger.__init__",
+    "Ledger.directory",
+    "Ledger.locked",
+    "Ledger.save",
+    "Ledger.event",
+    "KaggleAdapter._status",
+    "KaggleAdapter.status",
+    "KaggleAdapter.logs",
+    "KaggleAdapter.artifacts",
+    "KaggleAdapter._pages",
+    "submit",
+    "cancel",
+    "resume",
+    "wait"
+  ],
+  "source_only_observations": {
+    "normal_artifacts_ERROR_rejection": "REMOTE_NOT_COMPLETE, not proof of zero outputs",
+    "original_payload_receipt": "FAILED with manifest pin; diagnosis of worker error awaits files",
+    "original_HTTP_body_bytes": "not exposed by installed transport"
+  },
+  "preparation_execution": {
+    "provider_calls": 0,
+    "diagnostic_runs": 0,
+    "model_calls": 0,
+    "controls": 0,
+    "syntax_parser_only": true
+  }
+}

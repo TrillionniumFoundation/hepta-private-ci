@@ -1,0 +1,124 @@
+{
+  "schema": "hepta-error-only-diagnostic-protocol-v1",
+  "status": "DRAFT_NOT_EXECUTABLE",
+  "scope": "read-only collection of the original terminal ERROR execution; no scientific replay",
+  "private_request_sha256": null,
+  "source_files": {
+    "diagnostic_core.py": {
+      "bytes": 17290,
+      "sha256": "dbdc9dde9a1ec55246bc59af31e386b3550a842f94ee03d23e859cf331c397f6"
+    },
+    "error_collect.py": {
+      "bytes": 10683,
+      "sha256": "3a81b621880a7bd07a8de9fe61f9a3b462212d497ca0c64bd5be1f57b4c80d0d"
+    },
+    "run_diagnostic.py": {
+      "bytes": 8662,
+      "sha256": "71be9bef45d6b72a5ab7f51d779bc9be79d1a27546e532ea31e56e1261a75fa9"
+    }
+  },
+  "prior_source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "e44590a7d97abedc92dd6f7adae5a67d30c863c6",
+    "directory": "qualification/wsp_public_capital_kaggle_20261201",
+    "source_files": {
+      "account_run.py": {
+        "bytes": 6704,
+        "sha256": "a19bdbedbe0a204b47051e393dab1f7e147a45a3c8614da951085a21a6a352d8"
+      },
+      "kaggle_create_only.py": {
+        "bytes": 20433,
+        "sha256": "f13ec37599606245c8563b1e538f4575ea6299e1d5e081fd7092d59d339434e0"
+      },
+      "kaggle_jobs.py": {
+        "bytes": 66760,
+        "sha256": "5d509f9dff6498aadae56527752f70aeede62388f67b5e43605ede88c5fb85ef"
+      },
+      "kaggle_transport.py": {
+        "bytes": 23691,
+        "sha256": "99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c"
+      }
+    },
+    "payload": {
+      "bytes": 109462,
+      "sha256": "357552cb08c6f016965f735692b9a541cc4974d1e7e34f0253954aa0b1bfee97"
+    }
+  },
+  "original_protocol": {
+    "bytes": 2177,
+    "sha256": "5f6b0f06db0f749186ea82cf61b2c39e8e464475dc2cebec211bcf2b6207c002"
+  },
+  "original_account": {
+    "bytes": 6455,
+    "sha256": "0b1b3c0650b81f33cc0ddcb0ea7f232e0e2004ee87ce49672b94b0ee138f8c70"
+  },
+  "original_log_account": {
+    "bytes": 2286,
+    "sha256": "71fd221d4af08a402550f747d0bacd76827c089c8aa527f019869ded91aba654"
+  },
+  "original_log_provider": {
+    "bytes": 1725,
+    "sha256": "8bdbaf2158e727af37c8ebc47d20aebf42c3c0534aeb2add88cf0471c9d1f4be"
+  },
+  "execution_manifest": {
+    "bytes": 1849,
+    "sha256": "cb93ac5cf7f81b39a60f6c40a0010b73139e96ac3e0aa6e7d1dc5de1dcd935aa"
+  },
+  "source_bundle": {
+    "bytes": 75184,
+    "sha256": "ce5371b90139af78382b9db2c0ebc27c391d6798a0aa1f476ba5ea98117b3f3c"
+  },
+  "worker_protocol": {
+    "bytes": 3503,
+    "sha256": "8922d09ddc62459cabc451f155c9428eaeec17eca75e2ad06b31ee8e966ceb3b"
+  },
+  "retention_bytes": 16777216,
+  "retention_scope": "All new retained evidence bytes: original-input copies, parsed RPC serializations, events, downloaded files, and final receipts. Final receipts reserve 65536 within the same cap. This is stricter than the original payload-only cap.",
+  "output_file_limit": 32,
+  "read_rpc_limits": {
+    "get": 1,
+    "status": 1,
+    "files": 1,
+    "output": 1
+  },
+  "auth_rpc_limits": {
+    "refresh": 1,
+    "introspect": 1
+  },
+  "notebook_mutation_RPCs_permitted": [],
+  "page_size": 32,
+  "pagination": "one page per Files/Output; any nonempty next token refuses without another request",
+  "HTTP_timeout_seconds": 45,
+  "cooperative_budget": {
+    "CPU_seconds": 30,
+    "wall_seconds": 600,
+    "checked": "before and after each original operation",
+    "asynchronous_hard_deadline": false
+  },
+  "transport_response_limit_bytes_per_call": 16777216,
+  "transport_body_read_total_measured": false,
+  "network_bytes_cap_is_not_retention_cap": true,
+  "credential_scope": "unchanged installed isolated_oauth_load; selected OAuth only; refresh may create/update its existing credential lock/file, no auth values retained",
+  "original_state_scope": "existing read-only ledger lock, no Ledger constructor/save/event/artifacts methods; original record/source/ACK/config/source bytes checked before and after",
+  "current_state_required": "ERROR",
+  "original_payload_status_required": "FAILED",
+  "manifest_name": "EXECUTION_MANIFEST.json",
+  "manifest_policy": "exact prior console pin; all declared payload files whole-verified; provider extras separately whole-verified and marked outside payload manifest",
+  "success_label": "DIAGNOSTIC_COLLECTION_COMPLETE",
+  "scientific_complete": false,
+  "provider_execution_authority_granted": false,
+  "replay_or_retry_permitted": false,
+  "private_output_policy": "All raw parsed RPCs, request/identity/catalogs, input copies and provider files remain private. Publish only separately reviewed safe summaries/pins.",
+  "evidence_representation": "Original transport exposes complete parsed JSON objects, not raw HTTP body bytes. Saved .parsed.json files are canonical sidecar serializations of the returned objects.",
+  "failure_policy": "Keep all files and partial prefixes, including failed downloads. No cleanup deletion, no automatic retry, no original journal update.",
+  "pre_output_refusal_scope": "DRAFT, source, request, prior-admission or path refusal before exclusive output creation has safe stdout only and no provider call.",
+  "open_gates": [
+    "root source review",
+    "complete private once-request identity and eight exact prior-file pins",
+    "metadata-only freeze and full Git readback",
+    "explicit root GO for one provider diagnostic"
+  ],
+  "controls_executed": 0,
+  "provider_calls_by_preparation": 0,
+  "models_or_training_calls": 0
+}
