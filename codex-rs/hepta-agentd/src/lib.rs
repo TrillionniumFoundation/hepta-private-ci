@@ -21,6 +21,8 @@ mod cognitive_retrieval_context;
 mod cognitive_retrieval_learning;
 mod config;
 mod control;
+#[cfg(unix)]
+mod dev_memory_owner;
 mod error;
 mod event_buffer;
 mod evidence_frontier;
@@ -172,6 +174,12 @@ pub use config::HEPTA_AGENT_HOME_ENV;
 pub use config::HEPTA_AGENT_ID_ENV;
 pub use config::HEPTA_AGENT_RUN_ROOT_ENV;
 pub use config::HEPTA_COGNITIVE_RETRIEVAL_MODE_ENV;
+#[cfg(unix)]
+pub use dev_memory_owner::DevMemoryOwnerStartupV1;
+#[cfg(unix)]
+pub use dev_memory_owner::DevMemoryOwnerStatusV1;
+#[cfg(unix)]
+pub use dev_memory_owner::prepare_dev_memory_current_owner_v1;
 pub use error::AgentdError;
 pub use evidence_frontier::EvidenceRecoveryFrontierV1;
 pub use evidence_frontier::evidence_recovery_frontier_signing_bytes;
