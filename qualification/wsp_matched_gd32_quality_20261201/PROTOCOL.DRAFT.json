@@ -72,6 +72,32 @@
     "whole_CPU_seconds": 100,
     "whole_wall_seconds": 150
   },
+  "runner_contract": {
+    "CLI": "python -I -B -S package/source/run.py REQUEST_PATH REQUEST_SHA256",
+    "all_original_input_bytes_retained_before_decode": true,
+    "body_CPU_seconds": 90,
+    "body_wall_seconds": 120,
+    "child_AS_bytes": 2147483648,
+    "child_FSIZE_bytes": 67108864,
+    "child_cpu": [
+      90,
+      95
+    ],
+    "fixed_outputs": [
+      "RETURNED_ARTIFACTS.jsonl",
+      "RESULT.json",
+      "INPUT_FIXED48.original.zip",
+      "INPUT_GD128.original.zip"
+    ],
+    "journal_bytes": 50331648,
+    "one_affinity_CPU": true,
+    "pending_emit_and_error_details_retained": true,
+    "request_schema": "hepta-fixed-gd32-ordinary-request-v1",
+    "result_bytes_max": 2097152,
+    "science_output": "request output/science",
+    "source_root": "package directory containing PROTOCOL.json and source/",
+    "study_identity": "wsp-fixed-gd32-quality-4cbd-v1"
+  },
   "schema": "hepta.fixed-gd32-quality.semantic-replay.v1",
   "source_files": {
     "source/binary64_literal49.py": {
@@ -85,6 +111,10 @@
     "source/replay.py": {
       "bytes": 16244,
       "sha256": "15df8ac82fdc5f35f606f76f2f40609eaf3b68b34f9c4f1be671c5c993599288"
+    },
+    "source/run.py": {
+      "bytes": 8341,
+      "sha256": "129485ccae2674df6f95c826163a7cb04bc0dcbecd066508c30d872d8e3eda14"
     }
   },
   "status": "DRAFT_NOT_EXECUTABLE",
