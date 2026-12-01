@@ -1,0 +1,16 @@
+{
+  "schema": "hepta-posterior-robust-sign-diagnostic-v1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "data": "The same disclosed 128 worlds and 59256 states; no independent holdout claim",
+  "candidate_domain": "Expanded native terminal control program; no base-checkpoint parameter changes",
+  "posterior_absolute_error_radii": [0, 0.0009765625, 0.00390625, 0.015625, 0.0625, 0.125, 0.25],
+  "transition_total_variation_radii": [0, 0.00390625, 0.0625],
+  "gate": "Expand the original outward posterior interval by the declared error radius, clamp to [0,1], swap original terminal words only on a strict sign disagreement; otherwise KEEP",
+  "quality": "Exact original-graph policy DP for descriptive gains; not used to choose radii or modify the program",
+  "certificate": "Coupled gain DP with identical continuation/stopping; exact rational minimum over each original-support transition TV ball centered at the exact normalized original row",
+  "terminal_reward_rounding_allowance": 8.881784197001252e-16,
+  "uncertainty_scope": "Declared sensitivity sets, not calibrated market or HMM parameter uncertainty; posterior and transition sets are an outer product, allowing inconsistent pairs conservatively",
+  "checks": ["original score words protected except optional terminal permutation", "all continuation decisions and STOP choices unchanged", "every changed terminal action is noninferior throughout its posterior interval", "all-state exact DP noninferiority in original graphs", "exact TV row minimizer cross-check against enumerated rational polytope vertices"],
+  "budgets": {"worlds": 128, "new_training_steps": 0, "new_neural_forwards": 0, "new_llm_api_calls": 0, "max_cpu_seconds": 180},
+  "production_adoption": false
+}
