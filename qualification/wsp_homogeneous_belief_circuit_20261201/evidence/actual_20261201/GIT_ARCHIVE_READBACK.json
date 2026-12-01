@@ -1,0 +1,23 @@
+{
+  "schema": "hepta-homogeneous-native-git-archive-readback-v1",
+  "artifact": {
+    "bytes": 544402,
+    "sha256": "89bd25aeeb5840dd5f766fd11e6a07c72171cc0700fd8ee5507c50c86b0f382f"
+  },
+  "binary_blob_sha": "fc8dc23006ab80cf15618f8b4568f992c6e23b86",
+  "base64_UTF8_blob_sha": "5d8ceb22c80a60341d2fe056acb1b0707de24d86",
+  "base64_UTF8_bytes": 725873,
+  "full_base64_GET_equals_locally_encoded_original": true,
+  "decoder_only_failure_observations": [
+    {
+      "tool": "fetch_blob on binary ZIP",
+      "result": "UnicodeDecodeError; no change to scientific artifact"
+    },
+    {
+      "tool": "github_fetch git/blobs on binary ZIP",
+      "result": "UTF-8-only tool refusal; no change to scientific artifact"
+    }
+  ],
+  "method": "Exact original ZIP bytes saved also as base64 UTF-8 for complete connector readback; original ZIP fully CRC/SHA verified before storage.",
+  "new_scientific_executions": 0
+}

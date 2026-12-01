@@ -1,0 +1,154 @@
+{
+  "schema": "hepta-homogeneous-native-public-actual-summary-v1",
+  "status": "COMPLETE_WITHIN_DECLARED_PUBLIC_SCOPE",
+  "source_commit": "42ff003acdb4a5216e316070e42aa4267b894125",
+  "run_id": 46636919878,
+  "job_id": 142605744892,
+  "run_number": 1,
+  "run_attempt": 1,
+  "official_conclusion": "success",
+  "protocol": {
+    "bytes": 6583,
+    "sha256": "d5361a3f91050046f2b2eb85bea98f86a686e59012858959f0845c64332fac43"
+  },
+  "test_ELF": {
+    "bytes": 1241368,
+    "sha256": "9867723209d91affaed1582c6545b5a218938b212ff695a663158106ec07f7e1"
+  },
+  "toolchain": {
+    "cargo_version": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\n",
+    "rustc": {
+      "bytes": 644784,
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    },
+    "rustc_verbose": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+    "whole_toolchain_dependency_closure_certified": false
+  },
+  "artifact": {
+    "bytes": 544402,
+    "sha256": "89bd25aeeb5840dd5f766fd11e6a07c72171cc0700fd8ee5507c50c86b0f382f"
+  },
+  "inner_archive": {
+    "bytes": 543315,
+    "sha256": "493ce55074b4842ba59b64d30e7e9dcc78ca3123d66edf7dd6dcb3b6d5dbd661"
+  },
+  "archive_validation": {
+    "outer_members": 2,
+    "inner_members": 74,
+    "full_CRC_SHA": true,
+    "retained_source_files_byte_equal": 7
+  },
+  "actual_control_records": [
+    {
+      "control": 2,
+      "status": "PASS",
+      "programs": 2,
+      "circuit_forwards": 4,
+      "complete_policy_evaluations": 135,
+      "intentional_refusals": 5,
+      "private_model_calls": 0
+    },
+    {
+      "control": 1,
+      "status": "PASS",
+      "programs": 1,
+      "circuit_forwards": 7,
+      "complete_policy_evaluations": 198,
+      "private_model_calls": 0
+    }
+  ],
+  "mechanism": {
+    "public_laws": 2,
+    "compiled_programs": 3,
+    "circuit_forwards": 11,
+    "complete_policy_values": 333,
+    "positive_scale_queries_with_all_six_Q_slots_value_action_matched": 10,
+    "zero_cone_query": true,
+    "refusal_prefixes": 5
+  },
+  "examples": [
+    {
+      "law": "one tick symmetric T and e, failure1/4, delayed observation due at next tick",
+      "prior_positive_class": "1/2",
+      "all_action_Q": [
+        "0",
+        "-1/32",
+        "9/32",
+        null,
+        "0",
+        "0"
+      ],
+      "winner_action": 2,
+      "value": "9/32"
+    },
+    {
+      "law": "two ticks, T0 diag(1,1/2), T1 swap; independent b retained",
+      "prior_positive_class": "1/2",
+      "all_action_Q": [
+        "0",
+        "-1/32",
+        "81/128",
+        null,
+        "0",
+        "0"
+      ],
+      "winner_action": 2,
+      "value": "81/128"
+    },
+    {
+      "law": "same two-tick law, broken initial sensor",
+      "prior_positive_class": "1/2",
+      "all_action_Q": [
+        "0",
+        "-1/32",
+        null,
+        "-5/32",
+        "0",
+        "0"
+      ],
+      "winner_action": 0,
+      "value": "0"
+    }
+  ],
+  "refusal_details": {
+    "overflow": "checked i128 multiply refused after one attempt",
+    "compile_budget": "limit4, attempts5, 2 nodes retained, complete=false",
+    "forward_budget": "limit1, attempts2, 1 value retained, complete=false",
+    "negative_map": "refused with empty program",
+    "invalid_cone": "b0 with nonzero mass refused with empty trace"
+  },
+  "cost": {
+    "whole_controlled_including_setup_build_controls_archive_read_hash": {
+      "controlled_CPU_seconds": 8.129251215,
+      "self_CPU_seconds": 0.075904215,
+      "waited_child_CPU_seconds": 8.053347,
+      "wall_seconds": 8.735119891
+    },
+    "native_two_controls_waited_CPU_seconds": 0.00858,
+    "native_phase_wall_seconds": 0.066144209,
+    "independent_readback_prefix": {
+      "self_CPU_seconds": 0.034894992,
+      "wall_seconds": 0.035512793001544196
+    },
+    "tail_after_final_acceptance": "UNKNOWN",
+    "checkout_upload_official_cleanup_CPU": "UNKNOWN",
+    "transport_and_Git_persistence_CPU": "UNKNOWN",
+    "nested_costs_are_not_added_twice": true
+  },
+  "scope": {
+    "exact_checked_i128_rational": true,
+    "reference_enumerates_all_declared_policy_trees": true,
+    "reference_shares_Rat_primitive": true,
+    "original_Hepta_85_H49": false,
+    "Q147_or_B49_repair": false,
+    "hardware_F32_F64_parity": false,
+    "private_checkpoint_calls": 0,
+    "training": 0,
+    "optimizer": 0,
+    "random_draws": 0,
+    "real_world_return_or_generalization": false,
+    "P_ALL_certification": false
+  },
+  "retries": 0,
+  "source_changes_after_execution": 0
+}

@@ -1,0 +1,184 @@
+{
+  "P_ALL_tree_cleanup_certification": false,
+  "automatic_retry": false,
+  "command_cleanup_scope": "SYNCHRONOUS_COMMAND_RETURNED",
+  "complete": true,
+  "cost_includes_toolchain_build_and_controls": true,
+  "cost_prefix": {
+    "controlled_CPU_seconds": 8.077469452,
+    "self_CPU_seconds": 0.024122452000000003,
+    "waited_child_CPU_seconds": 8.053347,
+    "wall_seconds": 8.682632907999999
+  },
+  "failure": null,
+  "hardware_F32_F64_parity_claim": false,
+  "model_downloads": 0,
+  "phases": [
+    {
+      "after": {
+        "controlled_CPU_seconds": 6.572859577,
+        "self_CPU_seconds": 0.009832577000000002,
+        "waited_child_CPU_seconds": 6.563027,
+        "wall_seconds": 7.086693254
+      },
+      "argv": [
+        "rustup",
+        "toolchain",
+        "install",
+        "1.95.0",
+        "--profile",
+        "minimal"
+      ],
+      "before": {
+        "controlled_CPU_seconds": 0.0011337330000000014,
+        "self_CPU_seconds": 0.0011337330000000014,
+        "waited_child_CPU_seconds": 0.0,
+        "wall_seconds": 0.004264073999998175
+      },
+      "exit_code": 0,
+      "finished": true,
+      "name": "01_toolchain",
+      "single_file_limit_bytes": 1073741824,
+      "started": true
+    },
+    {
+      "after": {
+        "controlled_CPU_seconds": 6.586098453,
+        "self_CPU_seconds": 0.011584453000000001,
+        "waited_child_CPU_seconds": 6.574514,
+        "wall_seconds": 7.105111586
+      },
+      "argv": [
+        "rustc",
+        "+1.95.0",
+        "--version",
+        "--verbose"
+      ],
+      "before": {
+        "controlled_CPU_seconds": 6.573263983,
+        "self_CPU_seconds": 0.010236982999999998,
+        "waited_child_CPU_seconds": 6.563027,
+        "wall_seconds": 7.087480554999999
+      },
+      "exit_code": 0,
+      "finished": true,
+      "name": "02_rustc",
+      "single_file_limit_bytes": 134217728,
+      "started": true
+    },
+    {
+      "after": {
+        "controlled_CPU_seconds": 6.596795385999999,
+        "self_CPU_seconds": 0.013265386000000004,
+        "waited_child_CPU_seconds": 6.58353,
+        "wall_seconds": 7.129380071
+      },
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "--version"
+      ],
+      "before": {
+        "controlled_CPU_seconds": 6.5864665659999995,
+        "self_CPU_seconds": 0.011952566000000005,
+        "waited_child_CPU_seconds": 6.574514,
+        "wall_seconds": 7.111731893999998
+      },
+      "exit_code": 0,
+      "finished": true,
+      "name": "03_cargo",
+      "single_file_limit_bytes": 134217728,
+      "started": true
+    },
+    {
+      "after": {
+        "controlled_CPU_seconds": 6.604619584,
+        "self_CPU_seconds": 0.014936584000000003,
+        "waited_child_CPU_seconds": 6.589683,
+        "wall_seconds": 7.139882140000001
+      },
+      "argv": [
+        "rustup",
+        "which",
+        "--toolchain",
+        "1.95.0",
+        "rustc"
+      ],
+      "before": {
+        "controlled_CPU_seconds": 6.597186604,
+        "self_CPU_seconds": 0.013656604000000003,
+        "waited_child_CPU_seconds": 6.58353,
+        "wall_seconds": 7.130162733999999
+      },
+      "exit_code": 0,
+      "finished": true,
+      "name": "03_rustc_path",
+      "single_file_limit_bytes": 134217728,
+      "started": true
+    },
+    {
+      "after": {
+        "controlled_CPU_seconds": 8.063959866,
+        "self_CPU_seconds": 0.019192866000000003,
+        "waited_child_CPU_seconds": 8.044767,
+        "wall_seconds": 8.611122921
+      },
+      "argv": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--release",
+        "--lib",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "before": {
+        "controlled_CPU_seconds": 6.6058235,
+        "self_CPU_seconds": 0.016140500000000002,
+        "waited_child_CPU_seconds": 6.589683,
+        "wall_seconds": 7.141714888999999
+      },
+      "exit_code": 0,
+      "finished": true,
+      "name": "04_build",
+      "single_file_limit_bytes": 134217728,
+      "started": true
+    },
+    {
+      "after": {
+        "controlled_CPU_seconds": 8.076690653,
+        "self_CPU_seconds": 0.023343653,
+        "waited_child_CPU_seconds": 8.053347,
+        "wall_seconds": 8.681449047000001
+      },
+      "argv": [
+        "/home/runner/work/_temp/hepta-homogeneous-native-once/artifact/CONTROL_TEST.elf",
+        "--test-threads=1",
+        "--nocapture"
+      ],
+      "before": {
+        "controlled_CPU_seconds": 8.066569231,
+        "self_CPU_seconds": 0.021802231,
+        "waited_child_CPU_seconds": 8.044767,
+        "wall_seconds": 8.615304838
+      },
+      "exit_code": 0,
+      "finished": true,
+      "name": "05_two_controls",
+      "single_file_limit_bytes": 134217728,
+      "started": true
+    }
+  ],
+  "private_checkpoint_calls": 0,
+  "production_authority": false,
+  "public_mechanism_only": true,
+  "random_draws": 0,
+  "schema": "hepta-homogeneous-public-native-control-result-v1",
+  "tail_after_report_unmeasured": true,
+  "test_ELF": {
+    "bytes": 1241368,
+    "sha256": "9867723209d91affaed1582c6545b5a218938b212ff695a663158106ec07f7e1"
+  },
+  "training_calls": 0
+}

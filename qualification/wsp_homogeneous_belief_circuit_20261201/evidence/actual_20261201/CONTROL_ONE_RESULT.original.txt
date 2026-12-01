@@ -1,0 +1,27 @@
+(
+    "PASS",
+    "exact public circuit, not hardware F32/F64",
+    Work {
+        limit: 1000000,
+        attempts: 12450,
+        counts: {
+            "rational_add_attempts": 4386,
+            "rational_compare_attempts": 192,
+            "rational_divide_attempts": 660,
+            "rational_multiply_attempts": 3954,
+            "rational_negate_attempts": 1854,
+            "reference_complete_policy_evaluations": 198,
+            "reference_controller_step_attempts": 504,
+            "reference_policy_node_evaluations": 702,
+        },
+    },
+    Work {
+        limit: 1000,
+        attempts: 5,
+        counts: {
+            "rational_multiply_attempts": 5,
+        },
+    },
+    7,
+    198,
+)
