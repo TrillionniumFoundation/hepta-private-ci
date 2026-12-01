@@ -151,9 +151,9 @@ def main():
         receipt["tar_total_payload_bytes"]=total
         write(root/"test_batch",test)
         receipt["test_batch"]={**pin(test),"md5":TEST_MD5}
-        # Exclusive hardlink preserves the authenticated full download; never
-        # rename an unknown prior file or remove a failed transfer.
-        os.link(part,root/"cifar-10-python.tar.gz")
+        # Keep the single original file in place, even if a later budget fails.
+        # COMPLETE authenticates all of it; on failure it remains a real prefix.
+        receipt["archive_retained_file"]="cifar-10-python.tar.gz.partial"
         sync_dir(root)
         budget()
         receipt["status"]="COMPLETE"

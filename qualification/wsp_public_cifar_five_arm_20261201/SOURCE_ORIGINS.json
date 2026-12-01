@@ -72,5 +72,48 @@
   ],
   "byte_only_recovery_scope": "Full source packet, archive/member CRC/SHA, original journal record selection and base64 payload hashes; zero ndarray decode or new arithmetic.",
   "scientific_AST_parse_only": true,
-  "scientific_source_execution": false
+  "scientific_source_execution": false,
+  "execution_profile": {
+    "supervisor_parent": {
+      "commit": "2833abd746ee85fedb0506e6064891e22673d7d0",
+      "path": "qualification/wsp_public_ptq_weight_audit_local_20261201/execution/supervisor64.py",
+      "bytes": 11037,
+      "sha256": "1709e1332745efa9df3a700782b6efdef6e3a08b1bd7118d78c77c6175dac31e"
+    },
+    "supervise_algorithm_changes": 0,
+    "science_profile_changes": [
+      "child RLIMIT_AS 2GiB ->8GiB",
+      "child RLIMIT_FSIZE64MiB ->32MiB"
+    ],
+    "transfer_profile_changes": [
+      "child RLIMIT_AS2GiB ->1GiB",
+      "child RLIMIT_FSIZE64MiB ->256MiB"
+    ],
+    "old_profile_qualification_not_claimed": true,
+    "legacy_main_or_inventory_invoked": false
+  },
+  "account_bridge": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "ref": "bf7b4ca2a3811aadab89fe24dfb918e4f67ad4f9",
+    "directory": "qualification/wsp_fresh5_numeric235_20261201/submission",
+    "original_account_run": {
+      "bytes": 8449,
+      "sha256": "f60c4720b78a1e11912ba7eb66e6c89f42761db09eccd8b3a0a0493139134a4d"
+    },
+    "original_three_adapters": {
+      "kaggle_jobs.py": {
+        "bytes": 66760,
+        "sha256": "5d509f9dff6498aadae56527752f70aeede62388f67b5e43605ede88c5fb85ef"
+      },
+      "kaggle_transport.py": {
+        "bytes": 23691,
+        "sha256": "99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c"
+      },
+      "kaggle_create_only.py": {
+        "bytes": 20433,
+        "sha256": "f13ec37599606245c8563b1e538f4575ea6299e1d5e081fd7092d59d339434e0"
+      }
+    },
+    "new_entry_scope": "Same configured-account guard/isolated OAuth/literal venv/once adapter; independent public CPU Internet request, no Dataset sources. No credentials or default alias in public source."
+  }
 }

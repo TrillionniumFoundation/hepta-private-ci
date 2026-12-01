@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.cifar5.supervisor-profile-only-diff.v1",
+  "original": {
+    "bytes": 11037,
+    "sha256": "1709e1332745efa9df3a700782b6efdef6e3a08b1bd7118d78c77c6175dac31e"
+  },
+  "supervise_algorithm_changed": false,
+  "profiles": [
+    {
+      "file": "execution/supervisor_science.py",
+      "changes": [
+        {
+          "line": 67,
+          "old": "        resource.setrlimit(resource.RLIMIT_AS, (2 << 30, 2 << 30))",
+          "new": "        resource.setrlimit(resource.RLIMIT_AS, (8 << 30, 8 << 30))"
+        },
+        {
+          "line": 68,
+          "old": "        resource.setrlimit(resource.RLIMIT_FSIZE, (64 << 20, 64 << 20))",
+          "new": "        resource.setrlimit(resource.RLIMIT_FSIZE, (32 << 20, 32 << 20))"
+        }
+      ]
+    },
+    {
+      "file": "execution/supervisor_transfer.py",
+      "changes": [
+        {
+          "line": 67,
+          "old": "        resource.setrlimit(resource.RLIMIT_AS, (2 << 30, 2 << 30))",
+          "new": "        resource.setrlimit(resource.RLIMIT_AS, (1 << 30, 1 << 30))"
+        },
+        {
+          "line": 68,
+          "old": "        resource.setrlimit(resource.RLIMIT_FSIZE, (64 << 20, 64 << 20))",
+          "new": "        resource.setrlimit(resource.RLIMIT_FSIZE, (256 << 20, 256 << 20))"
+        }
+      ]
+    }
+  ]
+}

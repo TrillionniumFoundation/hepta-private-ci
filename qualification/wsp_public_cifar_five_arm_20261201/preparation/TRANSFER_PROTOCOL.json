@@ -2,8 +2,8 @@
   "schema": "hepta.cifar5.public-data-transfer-plan.v1",
   "status": "DRAFT",
   "source": {
-    "bytes": 9319,
-    "sha256": "fd1ff0fcb18db61e5ae9d91ca0ecbe8194998edce1312f650aebc766336b843a"
+    "bytes": 9356,
+    "sha256": "3d13235b9f2072116d47304bc651eb1398e08d4c9adb50b4cb62b40d45a8e985"
   },
   "url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
   "archive_md5": "c58f30108f718f92721af3b95e74349a",
@@ -50,5 +50,12 @@
   "partial_retained": true,
   "md5_not_misrepresented_as_sha256": true,
   "actual_whole_sha256": null,
-  "actual_whole_bytes": null
+  "actual_whole_bytes": null,
+  "retention": {
+    "archive_file": "cifar-10-python.tar.gz.partial",
+    "one_file_only": true,
+    "complete_receipt_authenticates_whole": true,
+    "failed_prefix_export_cap": 268435456,
+    "unknown_writer_not_read": true
+  }
 }

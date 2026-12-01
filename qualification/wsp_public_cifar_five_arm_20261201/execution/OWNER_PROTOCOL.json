@@ -1,0 +1,167 @@
+{
+  "schema": "hepta.cifar5.ordinary-owner-protocol.v1",
+  "status": "DRAFT",
+  "future_entry_required_status": "FROZEN_FOR_ONE_PUBLIC_CIFAR_ORDINARY_EXECUTION",
+  "request_id": "wsp-public-cifar-five-arm-20261201-4cbd-v1",
+  "scientific_protocol": {
+    "bytes": 9415,
+    "sha256": "98a3f6b0382e35e497d2c5357f265828aa7fc8edad8acb32906a7a273b396030"
+  },
+  "transfer_protocol": {
+    "bytes": 1784,
+    "sha256": "9b58ff8ff23207e348145cb3b56812bbe096fab76e7a217f72e86a005233101c"
+  },
+  "source_files": {
+    "execution/owner.py": {
+      "bytes": 11636,
+      "sha256": "1065422f2022e6b32bf358f9264b13b41bb88e24108a911299764de52a34d741"
+    },
+    "execution/observer.py": {
+      "bytes": 3544,
+      "sha256": "d1c407522afa4c6f33ada753fe53857a87f12579a4326477e875afe6767fcf47"
+    },
+    "execution/supervisor_science.py": {
+      "bytes": 11037,
+      "sha256": "b82685138d7ffa3a0469c67ee45808839afa7926ce887c3c05b96e7725041a81"
+    },
+    "execution/supervisor_transfer.py": {
+      "bytes": 11039,
+      "sha256": "3fbc2fbb670f7bd04ca9b83349b336b89d76ef9cc7deb2e1bfa9bc7ca41402f8"
+    },
+    "preparation/download_data.py": {
+      "bytes": 9356,
+      "sha256": "3d13235b9f2072116d47304bc651eb1398e08d4c9adb50b4cb62b40d45a8e985"
+    }
+  },
+  "limits": {
+    "child_cpu": [
+      480,
+      485
+    ],
+    "child_wall_seconds": 605,
+    "cleanup_seconds": 3,
+    "whole_cpu_seconds": 510,
+    "whole_wall_seconds": 660,
+    "AS_bytes": 8589934592,
+    "FSIZE_bytes": 33554432,
+    "science_bytes": 33554432,
+    "archive_bytes": 33554432,
+    "closed_stream_bytes_each": 1048576
+  },
+  "lineage": {
+    "supervisor_parent": {
+      "commit": "2833abd746ee85fedb0506e6064891e22673d7d0",
+      "path": "qualification/wsp_public_ptq_weight_audit_local_20261201/execution/supervisor64.py",
+      "bytes": 11037,
+      "sha256": "1709e1332745efa9df3a700782b6efdef6e3a08b1bd7118d78c77c6175dac31e"
+    },
+    "supervise_algorithm_changes": 0,
+    "science_profile_changes": [
+      "child RLIMIT_AS 2GiB ->8GiB",
+      "child RLIMIT_FSIZE64MiB ->32MiB"
+    ],
+    "transfer_profile_changes": [
+      "child RLIMIT_AS2GiB ->1GiB",
+      "child RLIMIT_FSIZE64MiB ->256MiB"
+    ],
+    "old_profile_qualification_not_claimed": true,
+    "legacy_main_or_inventory_invoked": false
+  },
+  "data_phase": {
+    "one_sequential_supervised_child": true,
+    "body": {
+      "self_cpu_seconds": 60,
+      "cooperative_wall_seconds": 300,
+      "socket_seconds": 30,
+      "archive_cap_bytes": 268435456,
+      "tar_payload_cap_bytes": 268435456,
+      "test_cap_bytes": 67108864,
+      "free_bytes": 536870912,
+      "read_chunk_bytes": 1048576
+    },
+    "entry_rlimits": {
+      "cpu": [
+        60,
+        65
+      ],
+      "address_space": 1073741824,
+      "file_size": 268435456
+    },
+    "whole": {
+      "cpu": 70,
+      "wall": 330,
+      "required_external_wait4": true
+    },
+    "supervised_wall_seconds": 325,
+    "cleanup_seconds": 3,
+    "claim": "DATA_DISPATCH_CLAIM.json before one GET",
+    "complete_gate": "original waited exit0, cleanup certain, no unexpected descendants, complete receipt, test whole MD5/SHA; all before scientific dispatch"
+  },
+  "scientific_phase": {
+    "one_owner_one_science_child": true,
+    "observer_owner_cpu": [
+      510,
+      515
+    ],
+    "observer_remaining_wall": "655 - (elapsed loader wall minus completed data phase wall)",
+    "science_body_cpu": 480,
+    "science_body_wall": 600,
+    "owner_and_export_whole_cpu": 510,
+    "owner_and_export_whole_wall": 660,
+    "claim": "SCIENCE_DISPATCH_CLAIM.json create-only before scientific dispatch"
+  },
+  "outer_request": {
+    "cpu_soft_hard": [
+      600,
+      605
+    ],
+    "whole_cpu_seconds": 600,
+    "whole_wall_seconds": 1020,
+    "AS_bytes": 8589934592,
+    "FSIZE_bytes": 335544320,
+    "initial_tmp_free_bytes": 1610612736,
+    "initial_output_free_bytes": 335544320,
+    "output_total_cap_bytes": 335544320,
+    "failed_data_prefix_only_cap_bytes": 268435456,
+    "normal_scientific_archive_cap_bytes": 33554432,
+    "separate_final_metadata_reserve_bytes": 2097152,
+    "provider_hard_runtime_verified": false
+  },
+  "paths": {
+    "root": "/tmp/hepta_public_cifar5_20261201_v1",
+    "source": "/tmp/hepta_public_cifar5_20261201_v1/package",
+    "inputs": "/tmp/hepta_public_cifar5_20261201_v1/inputs",
+    "data": "/tmp/hepta_public_cifar5_20261201_v1/data",
+    "owner": "/tmp/hepta_public_cifar5_20261201_v1/owner",
+    "export": "/kaggle/working/hepta_public_cifar5_evidence_v1"
+  },
+  "retention": {
+    "unknown": "Return original process metadata; never traverse unclosed data/science/streams.",
+    "failed_closed": "Retain declared bounded data prefix or scientific journal/result prefix and exact counters. No retry, arm deletion or alternate runtime.",
+    "complete": "Whole science ZIP with every member CRC/bytes/SHA re-read; same-source/version provider terminal separately needed.",
+    "data_success": "Keep whole downloaded original outside output. Export observed full SHA/extent/MD5, fixed-member receipt and complete data wait4; no successful 169MB output copy.",
+    "source_inputs": "All inline files authenticated before preparation or scientific execution."
+  },
+  "cost": {
+    "disjoint": "Request CPU=loader self+data-child wait4+scientific-owner wait4. Scientific owner wait4 already includes its waited science.",
+    "science_ceiling": "Subtract completed data-phase parent self from loader self and exclude data-child wait4; add scientific-owner wait4 once. Subtract completed data-phase elapsed wall. Everything else through export counts to science.",
+    "transfer_ceiling": "Data-phase parent self plus data-child wait4, including returned receipt/stream retention. Bound70CPU/330wall.",
+    "tails": "Final result/manifest writes and notebook/provider exit remain outside the through-export sample, separately reported rather than counted as0."
+  },
+  "completion": {
+    "scientific": "All fixed5arms/100full forwards/50000predictions/protection checks completed, irrespective of accuracy.",
+    "owner": "Waited exit0, known cleanup, complete archive, scientific COMPLETE, whole limits.",
+    "provider": "Original request/source/version terminal plus complete artifacts, no automatic restart."
+  },
+  "controls": {
+    "new": 0,
+    "old_controls_rerun": 0,
+    "source_review_required": true,
+    "not_a_sandbox_for_arbitrary_untrusted_code": true
+  },
+  "actual_dispatches": 0,
+  "review": {
+    "root_scientific": null,
+    "root_envelope": null
+  }
+}

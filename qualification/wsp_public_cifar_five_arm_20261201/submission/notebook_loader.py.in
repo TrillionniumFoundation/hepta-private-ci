@@ -1,0 +1,318 @@
+"""One public Kaggle CPU request: separate data preparation, then five-arm replay.
+DRAFT template. Whole source and saved endpoint ZIPs precede either dispatch.
+No NumPy or model is imported here. Unknown writers are never traversed.
+"""
+import time
+_START_WALL=time.monotonic()
+_START_CPU=time.process_time()
+import base64
+import hashlib
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import resource
+import shutil
+import stat
+import sys
+import traceback
+import zipfile
+
+REQUEST_ID="wsp-public-cifar-five-arm-20261201-4cbd-v1"
+BASE=Path("/tmp/hepta_public_cifar5_20261201_v1")
+PACKAGE=BASE/"package"
+INPUTS=BASE/"inputs"
+DATA=BASE/"data"
+OUTPUT=Path("/kaggle/working/hepta_public_cifar5_evidence_v1")
+SOURCE_B64=__SOURCE_B64_LITERAL__
+INPUT_B64=__INPUT_B64_LITERAL__
+DESCRIPTOR=__DESCRIPTOR_LITERAL__
+
+def pin(raw):
+    return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+
+def write_bytes(path,raw):
+    with path.open("xb") as f:
+        f.write(raw);f.flush();os.fsync(f.fileno())
+    fd=os.open(path.parent,os.O_RDONLY|os.O_DIRECTORY)
+    try: os.fsync(fd)
+    finally: os.close(fd)
+    return pin(raw)
+
+def json_bytes(value):
+    return (json.dumps(value,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
+
+def regular(path,cap):
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
+    try:
+        st=os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode) or st.st_nlink!=1 or st.st_size>cap:
+            raise ValueError("bounded regular export")
+        with os.fdopen(fd,"rb",closefd=False) as f: raw=f.read(cap+1)
+        en=os.fstat(fd)
+        if len(raw)>cap or any(getattr(st,k)!=getattr(en,k) for k in
+            ("st_dev","st_ino","st_size","st_mtime_ns","st_ctime_ns")):
+            raise ValueError("export changed")
+        return raw
+    finally: os.close(fd)
+
+def bundle(encoded,expected,members,with_manifest=True):
+    raw=base64.b64decode(encoded,validate=True)
+    if len(raw)>1048576 or pin(raw)!=expected:
+        raise ValueError("whole inline bundle")
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        infos=z.infolist()
+        extra={"MEMBERS.json"} if with_manifest else set()
+        if (len(infos)!=len(members)+len(extra) or set(z.namelist())!=set(members)|extra
+                or any(x.is_dir() or x.file_size>1048576 or x.flag_bits&1
+                       or stat.S_IFMT(x.external_attr>>16) not in (0,stat.S_IFREG)
+                       for x in infos)
+                or sum(x.file_size for x in infos)>2097152
+                or z.testzip() is not None):
+            raise ValueError("bounded exact inline ZIP")
+        if with_manifest and json.loads(z.read("MEMBERS.json"))!=members:
+            raise ValueError("inline manifest")
+        result={}
+        for name,expected in members.items():
+            if (Path(name).is_absolute() or "\\" in name
+                    or any(p in ("",".","..") for p in name.split("/"))):
+                raise ValueError("fixed relative member")
+            value=z.read(name)
+            if pin(value)!=expected: raise ValueError("inline member SHA")
+            result[name]=value
+    return result
+
+def put_tree(root,files):
+    root.mkdir(mode=0o700)
+    for name,raw in files.items():
+        path=root/name
+        parts=Path(name).parts[:-1]
+        parent=root
+        for part in parts:
+            parent=parent/part
+            if parent.exists():
+                if parent.is_symlink() or not parent.is_dir():raise ValueError("source directory")
+            else:
+                parent.mkdir(mode=0o700)
+        write_bytes(path,raw)
+    fd=os.open(root,os.O_RDONLY|os.O_DIRECTORY)
+    try:os.fsync(fd)
+    finally:os.close(fd)
+
+def main():
+    os.umask(0o077)
+    # The provider script need not itself have a -B argv; every child does.
+    sys.dont_write_bytecode=True
+    # No source/data execution can occur before both whole inline bundles verify.
+    source=bundle(SOURCE_B64,DESCRIPTOR["source_bundle"],DESCRIPTOR["source_members"])
+    inputs=bundle(INPUT_B64,DESCRIPTOR["input_bundle"],DESCRIPTOR["input_members"],False)
+    if set(inputs)!={"ENDPOINTS.json","FP32.record.jsonl","RTN.record.jsonl",
+                     "P2_STORED.record.jsonl","DET_CONV.record.jsonl","DET_CONV_FC.record.jsonl"}:
+        raise ValueError("fixed completed endpoint files")
+    science=json.loads(source["PROTOCOL.json"])
+    owner=json.loads(source["OWNER_PROTOCOL.json"])
+    q=json.loads(source["REQUEST.json"])
+    transfer=json.loads(source["TRANSFER_PROTOCOL.json"])
+    if (science["status"]!="FROZEN_FOR_ONE_PUBLIC_CIFAR_FIVE_ARM_REPLAY"
+            or owner["status"]!="FROZEN_FOR_ONE_PUBLIC_CIFAR_ORDINARY_EXECUTION"
+            or owner["request_id"]!=REQUEST_ID or q["request_id"]!=REQUEST_ID
+            or pin(source["PROTOCOL.json"])!=q["scientific_protocol"]
+            or pin(source["OWNER_PROTOCOL.json"])!=q["owner_protocol"]
+            or pin(source["TRANSFER_PROTOCOL.json"])!=q["transfer_protocol"]
+            or owner["transfer_protocol"]!=q["transfer_protocol"]
+            or transfer["status"]!="FROZEN_FOR_ONE_PUBLIC_CIFAR_TRANSFER"
+            or transfer["source"]!=pin(source["preparation/download_data.py"])
+            or {**science["endpoint_files"],"ENDPOINTS.json":science["endpoints_manifest"]}!=DESCRIPTOR["input_members"]):
+        raise ValueError("frozen bound protocols and inputs")
+    if (sys.platform!="linux" or not hasattr(os,"pidfd_open")
+            or not hasattr(os,"sched_getaffinity")):
+        raise ValueError("ordinary owner platform")
+    cpu_hard=resource.getrlimit(resource.RLIMIT_CPU)[1]
+    as_hard=resource.getrlimit(resource.RLIMIT_AS)[1]
+    fs_hard=resource.getrlimit(resource.RLIMIT_FSIZE)[1]
+    if ((cpu_hard!=resource.RLIM_INFINITY and cpu_hard<605)
+            or (as_hard!=resource.RLIM_INFINITY and as_hard<8589934592)
+            or (fs_hard!=resource.RLIM_INFINITY and fs_hard<335544320)):
+        raise ValueError("inherited ordinary envelope")
+    if shutil.disk_usage("/tmp").free<1610612736 or shutil.disk_usage("/kaggle/working").free<335544320:
+        raise ValueError("fixed free-space admission")
+    # No collision/restart cleanup: original directories are never overwritten.
+    if BASE.exists() or OUTPUT.exists():
+        raise FileExistsError("one create-only CIFAR identity")
+    BASE.mkdir(mode=0o700);OUTPUT.mkdir(mode=0o700)
+    for parent in (BASE.parent,OUTPUT.parent):
+        fd=os.open(parent,os.O_RDONLY|os.O_DIRECTORY)
+        try:os.fsync(fd)
+        finally:os.close(fd)
+    progress={}
+    preparation={}
+    prep_self_cpu=0.0
+    prep_wall=0.0
+    prep_waited=None
+    report={"schema":"hepta.cifar5.outer-loader-result.v1","request_id":REQUEST_ID,
+        "status":"FAILED","qualified":False,"observer_progress":progress,
+        "source_bundle":DESCRIPTOR["source_bundle"],"input_bundle":DESCRIPTOR["input_bundle"],
+        "endpoint_arrays_decoded_by_loader":0,"model_forwards_by_loader":0,
+        "provider_runtime_hard_limit_verified":False,"route":"KAGGLE_CPU_INTERNET",
+        "preparation":preparation}
+    exported={}
+    def export(name,raw):
+        if name in exported or "/" in name or "\\" in name:
+            raise ValueError("unique flat evidence export")
+        if sum(x["bytes"] for x in exported.values())+len(raw)>335544320-2097152:
+            raise ValueError("whole export cap with final reserve")
+        exported[name]=write_bytes(OUTPUT/name,raw)
+    try:
+        put_tree(PACKAGE,source);put_tree(INPUTS,inputs)
+        request_sha=hashlib.sha256(source["REQUEST.json"]).hexdigest()
+        export("REQUEST.original.json",source["REQUEST.json"])
+        export("INPUT_SOURCE_BINDINGS.json",json_bytes(DESCRIPTOR))
+        for k in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS"):
+            os.environ[k]="1"
+        os.environ["PYTHONDONTWRITEBYTECODE"]="1"
+        resource.setrlimit(resource.RLIMIT_CPU,(600,605))
+        resource.setrlimit(resource.RLIMIT_AS,(8589934592,8589934592))
+        resource.setrlimit(resource.RLIMIT_FSIZE,(335544320,335544320))
+        # Complete independent data wait4 before any scientific dispatch.
+        prep_start=time.monotonic()
+        prep_cpu_start=time.process_time()
+        write_bytes(BASE/"DATA_DISPATCH_CLAIM.json",json_bytes({
+            "request_id":REQUEST_ID,"transfer_protocol":q["transfer_protocol"],
+            "status":"CLAIMED_BEFORE_ONE_ANONYMOUS_GET"}))
+        if "cifar_transfer_supervisor" in sys.modules:
+            raise ValueError("unexpected transfer supervisor")
+        spec=importlib.util.spec_from_file_location("cifar_transfer_supervisor",PACKAGE/"execution/supervisor_transfer.py")
+        transfer_supervisor=importlib.util.module_from_spec(spec);spec.loader.exec_module(transfer_supervisor)
+        preparation["dispatch_attempted"]=True
+        transfer_process=transfer_supervisor.supervise([
+            sys.executable,"-B",str(PACKAGE/"preparation/download_data.py"),
+            "--protocol",str(PACKAGE/"TRANSFER_PROTOCOL.json"),
+            "--protocol-sha256",q["transfer_protocol"]["sha256"],"--cache",str(DATA)],
+            BASE/"transfer",325,child_cpu=(60,65),cleanup_seconds=3)
+        preparation["returned_process"]=transfer_process
+        preparation["writer_closed"]=bool(transfer_process["cleanup_certain"] and not transfer_process["unexpected_descendants"])
+        export("TRANSFER_WAIT4.returned.json",json_bytes(transfer_process))
+        if not preparation["writer_closed"]:
+            raise RuntimeError("unknown data writer; no cache or stream traversal")
+        for name in ("PROCESS_RESULT.json","STDOUT.log","STDERR.log"):
+            path=BASE/"transfer"/name
+            if path.exists(): export("transfer_"+name,regular(path,1048576))
+        receipt_path=DATA/"DATA_RECEIPT.json"
+        data_receipt=None
+        if receipt_path.exists():
+            data_raw=regular(receipt_path,262144)
+            export("DATA_RECEIPT.original.json",data_raw)
+            data_receipt=json.loads(data_raw)
+        prep_waited=transfer_process["scientific_cpu_seconds"]
+        preparation["receipt_complete"]=bool(data_receipt and data_receipt.get("status")=="COMPLETE"
+            and data_receipt.get("protocol")==q["transfer_protocol"])
+        if (transfer_process["child_exit_code"]!=0 or not transfer_process["scientific_cost_complete"]
+                or not preparation["receipt_complete"]):
+            # Only this data-only failure has the separate 256MiB prefix reserve.
+            # No scientific body has been dispatched; its cap remains 32MiB.
+            part=DATA/"cifar-10-python.tar.gz.partial"
+            if part.exists(): export("FAILED_DATA_TRANSFER_PREFIX.bin",regular(part,268435456))
+            raise RuntimeError("complete public data preparation required")
+        prep_self_cpu=time.process_time()-prep_cpu_start
+        prep_wall=time.monotonic()-prep_start
+        preparation["waited_cpu_seconds"]=prep_waited
+        preparation["parent_self_cpu_seconds"]=prep_self_cpu
+        preparation["whole_cpu_seconds"]=prep_self_cpu+prep_waited
+        preparation["whole_wall_seconds"]=prep_wall
+        if preparation["whole_cpu_seconds"]>70 or prep_wall>330:
+            raise TimeoutError("separate data preparation whole ceiling")
+        if "cifar_observer" in sys.modules:raise ValueError("unexpected observer module")
+        spec=importlib.util.spec_from_file_location("cifar_observer",PACKAGE/"execution/observer.py")
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        observed=module.run(PACKAGE/"REQUEST.json",request_sha,_START_WALL+prep_wall,progress)
+        report["external_returned"]=True
+        report["qualified_before_export"]=observed["qualified_before_export"]
+    except BaseException:
+        report["error"]=traceback.format_exc(limit=12)
+    # Returned process evidence is held before any later file-read/receipt failure.
+    observed=progress.get("returned_external_wait4")
+    report["writer_closed"]=bool(observed and observed["writer_closed"])
+    try:
+        if observed:
+            export("EXTERNAL_WAIT4.returned.json",json_bytes(observed))
+        if report["writer_closed"]:
+            for folder,names in ((BASE/"external",("PROCESS_RESULT.json","STDOUT.log","STDERR.log")),
+                                 (BASE/"owner",("OWNER_FINAL.json","PROCESS_RESULT.json","STDOUT.log","STDERR.log"))):
+                for name in names:
+                    path=folder/name
+                    if path.exists():
+                        export(folder.name+"_"+name,regular(path,1048576))
+            final=observed.get("owner_final")
+            claimed=final.get("archive") if final else None
+            if claimed:
+                raw=regular(BASE/"owner/RESULTS.zip",33554432)
+                if pin(raw)!={k:claimed[k] for k in ("bytes","sha256")}:
+                    raise ValueError("closed original archive identity")
+                export("RESULTS.zip",raw)
+            else:
+                # Known ECHILD permits preserving fixed incomplete science files.
+                # A partial/absent archive is not promoted to a complete archive.
+                for name,cap in (("RETURNED_ARTIFACTS.jsonl",25165824),("RESULT.json",2097152)):
+                    path=BASE/"owner/science"/name
+                    if path.exists():export("FAILED_PREFIX_"+name,regular(path,cap))
+        else:
+            report["unknown_writer_outputs_not_read"]=bool(progress.get("owner_dispatch_attempted"))
+            report["no_owner_dispatch_attempted"]=not progress.get("owner_dispatch_attempted",False)
+        waited=observed["owner_process"]["scientific_cpu_seconds"] if observed else (0.0 if not progress.get("owner_dispatch_attempted") else None)
+        # Both supervised branches are sequential. Their wait4 CPU includes any
+        # waited descendants; do not add inner science a second time.
+        if preparation.get("dispatch_attempted") and "prep_start" in locals() and not progress.get("owner_dispatch_attempted"):
+            prep_self_cpu=time.process_time()-prep_cpu_start
+            prep_wall=time.monotonic()-prep_start
+            proc=preparation.get("returned_process")
+            prep_waited=proc.get("scientific_cpu_seconds") if proc else None
+            preparation["parent_self_cpu_seconds_through_failure_export"]=prep_self_cpu
+            preparation["whole_wall_seconds_through_failure_export"]=prep_wall
+            preparation["whole_cpu_seconds_through_failure_export"]=(prep_self_cpu+prep_waited) if prep_waited is not None else None
+        elif not preparation.get("dispatch_attempted"):
+            prep_waited=0.0
+        report["outer_self_cpu_seconds_through_export"]=time.process_time()
+        report["outer_cpu_at_loader_entry"]=_START_CPU
+        report["wait4_owner_and_science_cpu_seconds"]=waited
+        report["wait4_data_child_cpu_seconds"]=prep_waited
+        report["science_phase_cpu_seconds_through_export"]=(report["outer_self_cpu_seconds_through_export"]-prep_self_cpu+waited) if waited is not None else None
+        report["science_phase_wall_seconds_through_export"]=time.monotonic()-_START_WALL-prep_wall
+        report["whole_cpu_seconds_through_export"]=(report["outer_self_cpu_seconds_through_export"]+waited+prep_waited) if waited is not None and prep_waited is not None else None
+        report["whole_wall_seconds_through_export"]=time.monotonic()-_START_WALL
+        report["cost_scope"]="Complete loader self plus data-child wait4 plus scientific-owner wait4 once; the latter already includes waited science. Data-phase parent self is subtracted for the scientific ceiling; total includes it once. Final JSON/exit/provider tails remain separately observed, not claimed hard-limited."
+        report["qualified"]=bool(observed and observed["qualified_before_export"]
+            and report["writer_closed"] and preparation.get("writer_closed") and preparation.get("receipt_complete")
+            and "RESULTS.zip" in exported and "error" not in report
+            and report["science_phase_cpu_seconds_through_export"]<=510
+            and report["science_phase_wall_seconds_through_export"]<=660
+            and report["whole_cpu_seconds_through_export"]<=600
+            and report["whole_wall_seconds_through_export"]<=1020)
+        unknown=(progress.get("owner_dispatch_attempted") and not report["writer_closed"]) or (
+            preparation.get("dispatch_attempted") and not preparation.get("writer_closed"))
+        report["status"]=("COMPLETE" if report["qualified"] else "UNKNOWN" if unknown else
+            "FAILED" if progress.get("owner_dispatch_attempted") else "FAILED_PREPARATION")
+    except BaseException:
+        report["export_error"]=traceback.format_exc(limit=12)
+        report["qualified"]=False
+        unknown=(progress.get("owner_dispatch_attempted") and not report["writer_closed"]) or (
+            preparation.get("dispatch_attempted") and not preparation.get("writer_closed"))
+        report["status"]="UNKNOWN" if unknown else "FAILED" if progress.get("owner_dispatch_attempted") else "FAILED_PREPARATION"
+    report["exported_before_final"]=dict(exported)
+    final_raw=json_bytes(report)
+    if len(final_raw)>1048576:raise ValueError("outer final cap")
+    exported["OUTER_RESULT.json"]=write_bytes(OUTPUT/"OUTER_RESULT.json",final_raw)
+    manifest={"schema":"hepta-artifact-manifest-v1","request_id":REQUEST_ID,
+        "files":[{"path":"hepta_public_cifar5_evidence_v1/"+name,**p} for name,p in sorted(exported.items())],
+        "manifest_self_excluded":True,"qualified":report["qualified"]}
+    manifest_raw=json_bytes(manifest)
+    if len(manifest_raw)>1048576:raise ValueError("manifest cap")
+    write_bytes(OUTPUT/"EXECUTION_MANIFEST.json",manifest_raw)
+    print(json.dumps({"status":report["status"],"qualified":report["qualified"],
+        "whole_cpu_seconds":report.get("whole_cpu_seconds_through_export"),
+        "whole_wall_seconds":report.get("whole_wall_seconds_through_export"),
+        "manifest":pin(manifest_raw)},sort_keys=True),flush=True)
+    return 0 if report["qualified"] else 1
+
+if __name__=="__main__":
+    raise SystemExit(main())
