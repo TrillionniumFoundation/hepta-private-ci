@@ -1,0 +1,65 @@
+{
+  "schema": "hepta-homogeneous-setup-scope-review-v1",
+  "new_execution_calls": 0,
+  "official_profile_source": "https://rust-lang.github.io/rustup/concepts/profiles.html",
+  "profile_fact": "minimal installs rustc, rust-std and cargo; it does not omit the compiler and associated compiler libraries",
+  "prior_CI": {
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "run_id": 46560497433,
+    "job_id": 142346427596,
+    "conclusion": "success",
+    "source_commit": "72782bc224f14bf827adf6d6b06ae28bfe91282b",
+    "complete_job_log": {
+      "bytes": 428431,
+      "sha256": "f916acef17ab49a176c56bd15a924a7e802d2b8f94cd52f236d05067f9da5828"
+    },
+    "extracted_command_metadata": {
+      "argv": [
+        "rustup",
+        "toolchain",
+        "install",
+        "1.95.0",
+        "--profile",
+        "minimal"
+      ],
+      "direct_child_reaped": true,
+      "name": "install-toolchain",
+      "pid": 2958,
+      "process_group_alive_after_wait": false,
+      "returncode": 0,
+      "status": "RETURNED",
+      "stderr": {
+        "bytes": 173,
+        "sha256": "96528c1fa344f1d1a69ddba91533e2066a19a665fad8c6afedc22e59c0693dd6"
+      },
+      "stderr_path": "install-toolchain.stderr",
+      "stdout": {
+        "bytes": 84,
+        "sha256": "fcd9045ed92f6159c49adccbca00fc138f21b838994a7eec4bfcacbe47829bc3"
+      },
+      "stdout_path": "install-toolchain.stdout",
+      "timeout_seconds": 240,
+      "waited_child_cpu_seconds": 8.059841000000002,
+      "wall_seconds": 8.134293903
+    }
+  },
+  "observed_compiler": {
+    "rustc": "1.95.0",
+    "commit": "59807616e",
+    "commit_date": "2026-04-14",
+    "LLVM": "22.1.2"
+  },
+  "prior_metadata_does_not_prove_maximum_installed_file_size": true,
+  "prior_success_does_not_prove_new_runner_has_toolchain_preinstalled": true,
+  "decision": {
+    "setup_single_file_bytes": 1073741824,
+    "build_control_single_file_bytes": 134217728,
+    "setup_argv_unchanged": true,
+    "whole_CPU_and_wall_limits_unchanged": true,
+    "rationale": "Pre-execution 1 GiB setup-only allowance avoids relying on an unproved 128 MiB component bound. This is a resource allowance, not a proof every future installer write fits. Setup remains bounded and any failure is retained without retry."
+  },
+  "inaccessible_optional_source": {
+    "url": "https://static.rust-lang.org/dist/channel-rust-1.95.0.toml",
+    "status": "not accessible through web retrieval; not used as evidence"
+  }
+}

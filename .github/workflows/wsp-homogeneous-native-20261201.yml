@@ -32,6 +32,7 @@ jobs:
           name: homogeneous-belief-public-once
           path: |
             ${{ runner.temp }}/hepta-homogeneous-native-once/RESULTS.zip
+            ${{ runner.temp }}/hepta-homogeneous-native-once/FINAL_ACCEPTANCE.json
             ${{ runner.temp }}/hepta-homogeneous-native-once/ENVELOPE_FAILURE.json
             ${{ runner.temp }}/hepta-homogeneous-native-once/ARCHIVE_REFUSAL.json
           if-no-files-found: error

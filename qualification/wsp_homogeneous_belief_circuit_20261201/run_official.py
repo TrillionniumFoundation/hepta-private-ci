@@ -16,6 +16,8 @@ CPU = 150
 WALL = 300
 TOOLCHAIN = "1.95.0"
 MAX_ARCHIVE = 32 << 20
+SETUP_SINGLE_FILE = 1 << 30
+BUILD_CONTROL_SINGLE_FILE = 128 << 20
 
 
 def pin(raw):
@@ -50,7 +52,9 @@ def main():
     if protocol.get("toolchain") != TOOLCHAIN or protocol.get("limits") != {
         "controlled_CPU_seconds": CPU, "controlled_wall_seconds": WALL,
         "single_process_address_space_bytes": 2 << 30,
-        "single_file_bytes": 128 << 20, "artifact_bytes": MAX_ARCHIVE,
+        "setup_single_file_bytes": SETUP_SINGLE_FILE,
+        "build_control_single_file_bytes": BUILD_CONTROL_SINGLE_FILE,
+        "artifact_bytes": MAX_ARCHIVE,
     }:
         raise ValueError("fixed build/control scope")
     required = {"Cargo.toml", "Cargo.lock", "src/lib.rs", "src/rational.rs",
@@ -82,6 +86,8 @@ def main():
     complete = False
     failure = None
     binary = None
+    final_accepted = False
+    final_budget_passed = False
     command_cleanup = "NO_COMMAND_STARTED"
 
     def cost():
@@ -92,7 +98,7 @@ def main():
                 "controlled_CPU_seconds": own + child,
                 "wall_seconds": time.monotonic() - started_wall}
 
-    def phase(name, argv, max_wall, max_cpu):
+    def phase(name, argv, max_wall, max_cpu, file_limit=BUILD_CONTROL_SINGLE_FILE):
         nonlocal command_cleanup
         before = cost()
         remaining_wall = min(max_wall, WALL - before["wall_seconds"])
@@ -100,7 +106,7 @@ def main():
         if remaining_wall <= 0 or remaining_cpu <= 0:
             raise TimeoutError("whole build/control budget")
         row = {"name": name, "argv": argv, "before": before, "exit_code": None,
-               "started": False, "finished": False}
+               "started": False, "finished": False, "single_file_limit_bytes": file_limit}
         phases.append(row)
         write(artifacts / "logs" / (name + ".intent.json"), encoded(row))
 
@@ -108,7 +114,7 @@ def main():
             soft = max(1, math.ceil(remaining_cpu))
             resource.setrlimit(resource.RLIMIT_CPU, (soft, soft + 1))
             resource.setrlimit(resource.RLIMIT_AS, (2 << 30, 2 << 30))
-            resource.setrlimit(resource.RLIMIT_FSIZE, (128 << 20, 128 << 20))
+            resource.setrlimit(resource.RLIMIT_FSIZE, (file_limit, file_limit))
 
         env = dict(os.environ)
         env.update(CARGO_BUILD_JOBS="1", CARGO_NET_OFFLINE="true",
@@ -139,7 +145,8 @@ def main():
             raise TimeoutError("whole budget after returned command")
 
     try:
-        phase("01_toolchain", ["rustup", "toolchain", "install", TOOLCHAIN, "--profile", "minimal"], 150, 60)
+        phase("01_toolchain", ["rustup", "toolchain", "install", TOOLCHAIN, "--profile", "minimal"],
+              150, 60, SETUP_SINGLE_FILE)
         phase("02_rustc", ["rustc", "+" + TOOLCHAIN, "--version", "--verbose"], 10, 5)
         phase("03_cargo", ["cargo", "+" + TOOLCHAIN, "--version"], 10, 5)
         phase("03_rustc_path", ["rustup", "which", "--toolchain", TOOLCHAIN, "rustc"], 10, 5)
@@ -220,9 +227,24 @@ def main():
             for path in members:
                 archive.write(path, path.relative_to(artifacts).as_posix())
         raw_archive = (out / "RESULTS.zip").read_bytes()
-        print(json.dumps({"complete": complete, "archive": pin(raw_archive), "members": len(members),
-                          "cost_after_archive_prefix": cost(), "upload_job_and_final_exit_tail": "UNKNOWN"}, sort_keys=True))
-    return 0 if complete else 1
+        archive_pin = pin(raw_archive)
+        final_cost = cost()
+        final_budget_passed = (final_cost["controlled_CPU_seconds"] <= CPU
+                               and final_cost["wall_seconds"] <= WALL)
+        final_accepted = complete and final_budget_passed
+        final_acceptance = {
+            "schema": "hepta-homogeneous-public-native-final-acceptance-v1",
+            "controls_complete": complete, "observed_budget_passed": final_budget_passed,
+            "controlled_run_accepted": final_accepted, "archive": archive_pin,
+            "members": len(members), "cost_after_archive_read_and_hash": final_cost,
+            "observed_cost_covers": "source admission, setup, build, controls, archive compression, full archive read and SHA256",
+            "original_RESULT_and_archive_unchanged": True,
+            "final_receipt_write_stdout_upload_job_exit_tail": "UNKNOWN",
+            "official_terminal_and_independent_archive_readback_still_required": True,
+        }
+        write(out / "FINAL_ACCEPTANCE.json", encoded(final_acceptance))
+        print(json.dumps(final_acceptance, sort_keys=True))
+    return 0 if final_accepted else (2 if not final_budget_passed else 1)
 
 
 if __name__ == "__main__":
