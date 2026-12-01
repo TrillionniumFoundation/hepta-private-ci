@@ -1,0 +1,100 @@
+{
+  "protocol_sha256": "64775487ad2ca1cacc478d5ad07359601ce99e12d9fd1e147596a81a13c70129",
+  "source_seal_sha256": "7013dd1640e1d417f37758600975f71770cefe8815b9ff341d638368f0ea1521",
+  "train_photo_clusters": 500,
+  "held_photo_clusters": 500,
+  "held_photo_ids_sha256": "a85334799b80e72ac9e194d661dcbfc300095000945188c3b74ec50cabc93ff8",
+  "seed_routes": {
+    "1543": {
+      "training_gaps_pp": {
+        "it": 1.7000000000000002,
+        "ti": 0.30000000000000004,
+        "ia": 0.5,
+        "ai": -0.25999999999999995,
+        "at": -0.28,
+        "ta": -0.13999999999999999
+      },
+      "priced_directions": [
+        "it",
+        "ti",
+        "ia"
+      ],
+      "global_priced": true
+    },
+    "1559": {
+      "training_gaps_pp": {
+        "it": 0.0,
+        "ti": -0.08000000000000018,
+        "ia": 0.4,
+        "ai": -0.17999999999999994,
+        "at": 0.08,
+        "ta": -0.28
+      },
+      "priced_directions": [
+        "ia",
+        "at"
+      ],
+      "global_priced": false
+    },
+    "1571": {
+      "training_gaps_pp": {
+        "it": 0.7000000000000001,
+        "ti": 0.46000000000000024,
+        "ia": 0.5,
+        "ai": -0.12000000000000004,
+        "at": 0.12,
+        "ta": -0.17999999999999994
+      },
+      "priced_directions": [
+        "it",
+        "ti",
+        "ia",
+        "at"
+      ],
+      "global_priced": true
+    }
+  },
+  "held_r10_percent": {
+    "direction_routed": 4.5377777777777775,
+    "always_priced": 4.557777777777778,
+    "always_unpriced": 4.546666666666667,
+    "global_selected": 4.557777777777778
+  },
+  "held_r10_percent_by_seed": {
+    "1543": {
+      "direction_routed": 4.539999999999999,
+      "always_priced": 4.626666666666667,
+      "always_unpriced": 4.206666666666668,
+      "global_selected": 4.626666666666667
+    },
+    "1559": {
+      "direction_routed": 4.766666666666667,
+      "always_priced": 4.779999999999999,
+      "always_unpriced": 4.78,
+      "global_selected": 4.78
+    },
+    "1571": {
+      "direction_routed": 4.306666666666667,
+      "always_priced": 4.266666666666667,
+      "always_unpriced": 4.653333333333333,
+      "global_selected": 4.266666666666667
+    }
+  },
+  "paired_contrasts": {
+    "routed_minus_always_priced": {
+      "gap_pp": -0.019999999999999997,
+      "bonferroni95_pp": [
+        -0.32,
+        0.2778055555555655
+      ]
+    },
+    "routed_minus_always_unpriced": {
+      "gap_pp": -0.00888888888888888,
+      "bonferroni95_pp": [
+        -0.40444444444444405,
+        0.37777777777777777
+      ]
+    }
+  },
+  "superiority_gate": false
+}
