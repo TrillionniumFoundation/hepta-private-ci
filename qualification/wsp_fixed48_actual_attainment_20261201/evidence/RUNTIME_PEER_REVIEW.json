@@ -1,0 +1,97 @@
+{
+  "schema": "hepta-static-attainment-source-review-v1",
+  "reviewer": "runtime_wsp",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "initial_source_commit": "1c02c2106b8e54ba2c69e4bf7b2887771671476e",
+  "reviewed_source_commit": "14719b0b36b7b6de67cabec06d6111e4aef968f7",
+  "source_directory": "qualification/wsp_fixed48_actual_attainment_20261201",
+  "verdict": "PASS_STATIC_CONDITIONAL_SCOPE_ONLY",
+  "files": {
+    "attainment.py": {
+      "bytes": 13417,
+      "sha256": "ea928d4f3f78db6b197870a12c3515bc59ca50879b03bb244460b96d0f815d42"
+    },
+    "attainment_io.py": {
+      "bytes": 4513,
+      "sha256": "6e726eeeba2df64422e62bc9fe28fb7160e8a04e0060cb46d048cc7334f17adf"
+    },
+    "run.py": {
+      "bytes": 12382,
+      "sha256": "9b2a12fa281475726af34cf621378650cda44a7cfb673edec38e0f9a11b8e84d"
+    },
+    "PROTOCOL.json": {
+      "bytes": 12126,
+      "sha256": "c53dfd11a4a7cfb5d18b48947168ee0ff18c8aff2f729b2c1a2984be884e6867"
+    },
+    "THEORY.md": {
+      "bytes": 7934,
+      "sha256": "4b34e3f87f6d8d0da595efde57fe65faa29a309f21dca170417ef1a962f3bc22"
+    }
+  },
+  "original_target_sources": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "aee0c882c52b3a0c178504ab94c6a3a3d25234ea",
+    "directory": "qualification/wsp_fit53_numerical_reconstruction_20261130",
+    "full_git_get_and_sha256_checked": true,
+    "fixed_b_targets.py": {
+      "bytes": 2749,
+      "sha256": "7b73e1366bbb4d219c812a676bfe835010e752e00b9fbf1c65f506ae859b07ac"
+    },
+    "run.py": {
+      "bytes": 11275,
+      "sha256": "4d395fbcc9de62bd8078581a9e57ae64aa9bd5f5486f5ab3b40d9af0e17a1bc6"
+    }
+  },
+  "unchanged_helpers_read": {
+    "data_contract.py": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5",
+    "value_graph.py": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118",
+    "exact_dag_certificate.py": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458",
+    "policy_cell.py": "ff008d33b9395110abc0178096f11bd77cd723b15e1889db7a7cce2e85ba02fe",
+    "numeric.py": "96520388e7712c8a8e52626e4493147f24f0f6e3f0bbc8c930728ba56151c759",
+    "owned_process.py": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214"
+  },
+  "closed_finding": {
+    "severity": "P1",
+    "original_run_sha256": "8a2e446a686a760d22b12f28f2daf1bac2ffbc057cbd0ef180e47b1d750be52a",
+    "issue": "An already returned numeric-before capsule was saved only after comparison against prior identity, affinity and boot. An admission mismatch could therefore discard that specific observation.",
+    "repair": "Move the existing NUMERIC_BEFORE save directly after runtime_record returns and before all prior/affinity/boot comparisons.",
+    "exact_one_statement_move_verified": true,
+    "additional_captures_or_scientific_work": 0,
+    "status": "CLOSED_BY_SOURCE_DELTA"
+  },
+  "mathematical_and_source_checks": [
+    "The preexisting target producer performs an exact nonnegative weighted finite-DAG Bellman recurrence with exactly the terminal action selected by fixed B scores plus legal continuation actions. It stores complete action arrays. The resulting upper target is for that fixed-B policy family, not unrestricted terminal/payoff optimality.",
+    "The present adapter authenticates the complete original protocol, parent, H cache, all32 graph bytes, old70-member owner archive and per-world snapshots before consuming saved target actions; rounded teacher Q arrays are not used to infer the target.",
+    "All original state-order identities and H slices bind each complete world. All32 full-shape KEEP six-score arrays and fixed-terminal winners must match their saved originals before a new checkpoint is written.",
+    "Original positive-support traversal checks all251 selected support nodes, including200 mutable nodes and51 fixed-only nodes; the48-row dual support is not substituted for this full set.",
+    "For a nonnegative weighted DAG, matching the target at every target-positive-support node preserves every reachable action and transition. Initial value equality follows even without exact row-mass normalization; actions outside that support are not constrained by this sufficiency argument.",
+    "The new candidate copies one existing147-word file directly. The independent gzip clone is read back, and all196 words, the exact Q147 source bytes, protected B49 and canonical nonhead fields are compared.",
+    "The original exact R0 gate is called unchanged and must still reject. B0 coordinate-domain membership is a separate exact gate; the B0 L2 predicate is separately reported and is not substituted for the coordinate domain or R0.",
+    "Candidate legal actions use lowest-index argmax of the actual full-shape strict_scores result. Fixed terminal scores retain their exact original words. The unchanged exact checker independently evaluates target and candidate policies, retaining exact PDI/payoff identities.",
+    "This new study performs64 readouts and64 exact policy DPs plus32 occupancies at maximum. It performs no new H, graph construction, optimal-target DP, solver, gradient, rescaling or candidate selection.",
+    "Attainment is the conjunction of all selected-support action matches and all32 exact initial-value equalities. A complete negative diagnostic does not satisfy that conjunction."
+  ],
+  "operational_boundaries": [
+    "The current numeric capsule is captured before and after; CPU5 is checked separately, while Python/NumPy/dispatch and RN/gradual mode must match retained prerequisites. CPU0 history alone does not qualify CPU5.",
+    "The unmodified owner chooses the minimum inherited affinity. The final launcher must actually restrict the inherited affinity to CPU5 and preserve a hard CPU ceiling sufficient for the owner's120/125 child limit before science lowers it to110/115.",
+    "Original source files remain read-only. The complete research checkpoint and bounded private records are written only under a newly created output directory; no Runtime mutation or adoption authority is granted.",
+    "Returned readouts, per-world certificates, checkpoint bytes and final module-work prefixes are retained. An interrupted exact certificate may have only an attempted counter and preceding durable records, not invented partial exact arrays.",
+    "The protocols are still DRAFT; final request, owner launch identity, current numeric observation, controls and actual termination remain separate gates."
+  ],
+  "scope_limits": [
+    "The old target's mathematical optimality and source/custody are authenticated historical premises, not newly reoptimized by this adapter.",
+    "No all-state action equality, original-R0 feasibility, global147 minimum-norm optimum, new-world quality or production adoption follows.",
+    "This review did not execute the two interface controls, read original scientific arrays, or perform numerical work."
+  ],
+  "reviewer_work": {
+    "tests": 0,
+    "model_forwards": 0,
+    "hidden_forwards": 0,
+    "head_forwards": 0,
+    "DPs": 0,
+    "solvers": 0,
+    "original_array_reads": 0,
+    "provider_calls": 0
+  },
+  "unresolved_p0_p1_findings": []
+}
