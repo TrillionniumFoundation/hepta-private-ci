@@ -61,6 +61,17 @@ pub(crate) struct DevNativeRecordHostV1 {
     unresolved: tokio::sync::Mutex<WriteState>,
 }
 
+fn current_ready_running_generation(state: &AgentdState) -> Option<u64> {
+    let expected = state.identity().spawn_generation.checked_add(/*rhs*/ 1)?;
+    // This existing gate checks the complete core readiness tuple; it does
+    // not require an Automation store. Both reads refresh the real registry.
+    if !state.automation_admission_ready().ok()? {
+        return None;
+    }
+    let current = state.current_generation().ok()?;
+    (current == expected).then_some(current)
+}
+
 impl DevNativeRecordHostV1 {
     pub(crate) async fn open(state: &AgentdState, descriptor: &Path) -> anyhow::Result<Self> {
         let identity = state.identity();
@@ -153,9 +164,8 @@ impl DevNativeRecordHostV1 {
         if !matches!(*unresolved, WriteState::Ready) {
             return Err(DevNativeRecordStage::BeforeBeginHostState);
         }
-        state
-            .refresh_generation()
-            .map_err(|_| DevNativeRecordStage::BeforeBeginGeneration)?;
+        let control_generation = current_ready_running_generation(state)
+            .ok_or(DevNativeRecordStage::BeforeBeginGeneration)?;
         *unresolved = WriteState::Unknown;
         let ticket = self
             .client
@@ -180,25 +190,22 @@ impl DevNativeRecordHostV1 {
             .await?;
         let cut = stored.cut.clone();
         let receipt = stored.mutation.receipt_sha256.clone();
-        state
-            .refresh_generation()
-            .map_err(|_| DevNativeRecordStage::AfterMemoryReturnGeneration)?;
+        let current_generation = current_ready_running_generation(state)
+            .ok_or(DevNativeRecordStage::AfterMemoryReturnGeneration)?;
+        if current_generation != control_generation {
+            return Err(DevNativeRecordStage::AfterMemoryReturnGeneration);
+        }
         let response = AgentdResponse {
             schema_version: crate::AGENTD_CONTROL_SCHEMA_VERSION,
             request_id,
             agent_id: identity.agent_id.clone(),
             spawn_generation: identity.spawn_generation,
-            current_generation: state
-                .current_generation()
-                .map_err(|_| DevNativeRecordStage::AfterMemoryReturnGeneration)?,
+            current_generation,
             payload: AgentdPayload::DevNativeRecordStored {
                 record: serde_json::to_value(stored)
                     .map_err(|_| DevNativeRecordStage::AfterMemoryReturnResponse)?,
             },
         };
-        if response.current_generation != identity.spawn_generation {
-            return Err(DevNativeRecordStage::AfterMemoryReturnGeneration);
-        }
         let complete_frame = serde_json::to_vec(&response)
             .map_err(|_| DevNativeRecordStage::AfterMemoryReturnFrame)?
             .len()
@@ -222,3 +229,7 @@ impl DevNativeRecordHostV1 {
         Ok(response)
     }
 }
+
+#[cfg(test)]
+#[path = "dev_native_record_host_tests.rs"]
+mod tests;

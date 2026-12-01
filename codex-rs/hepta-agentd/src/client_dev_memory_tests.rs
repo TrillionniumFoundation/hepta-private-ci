@@ -66,9 +66,10 @@ async fn no_second_connection(listener: &UnixListener) -> anyhow::Result<()> {
 async fn dev_record_client_requires_current_generation_and_exact_payload() -> anyhow::Result<()> {
     let safe_stage = DevNativeRecordStage::MemoryCall.public_stage_message();
     let safe_wire_message = AgentdError::Protocol(safe_stage.to_string()).to_string();
-    for (current_generation, payload, accepted, expected_stage) in [
+    for (spawn_generation, current_generation, payload, accepted, expected_stage) in [
         (
             1,
+            2,
             AgentdPayload::DevNativeRecordStored {
                 record: json!({"synthetic": true}),
             },
@@ -76,6 +77,43 @@ async fn dev_record_client_requires_current_generation_and_exact_payload() -> an
             None,
         ),
         (
+            1,
+            0,
+            AgentdPayload::DevNativeRecordStored {
+                record: json!({"synthetic": true}),
+            },
+            false,
+            None,
+        ),
+        (
+            1,
+            1,
+            AgentdPayload::DevNativeRecordStored {
+                record: json!({"synthetic": true}),
+            },
+            false,
+            None,
+        ),
+        (
+            1,
+            3,
+            AgentdPayload::DevNativeRecordStored {
+                record: json!({"synthetic": true}),
+            },
+            false,
+            None,
+        ),
+        (
+            1,
+            u64::MAX,
+            AgentdPayload::DevNativeRecordStored {
+                record: json!({"synthetic": true}),
+            },
+            false,
+            None,
+        ),
+        (
+            2,
             2,
             AgentdPayload::DevNativeRecordStored {
                 record: json!({"synthetic": true}),
@@ -84,6 +122,7 @@ async fn dev_record_client_requires_current_generation_and_exact_payload() -> an
             None,
         ),
         (
+            1,
             1,
             AgentdPayload::Error {
                 code: "denied".to_string(),
@@ -94,6 +133,7 @@ async fn dev_record_client_requires_current_generation_and_exact_payload() -> an
         ),
         (
             1,
+            1,
             AgentdPayload::Error {
                 code: "request_rejected".to_string(),
                 message: safe_wire_message.clone(),
@@ -102,6 +142,27 @@ async fn dev_record_client_requires_current_generation_and_exact_payload() -> an
             Some(safe_stage),
         ),
         (
+            1,
+            2,
+            AgentdPayload::Error {
+                code: "request_rejected".to_string(),
+                message: safe_wire_message.clone(),
+            },
+            false,
+            Some(safe_stage),
+        ),
+        (
+            2,
+            1,
+            AgentdPayload::Error {
+                code: "request_rejected".to_string(),
+                message: safe_wire_message.clone(),
+            },
+            false,
+            None,
+        ),
+        (
+            1,
             1,
             AgentdPayload::Error {
                 code: "denied".to_string(),
@@ -112,6 +173,7 @@ async fn dev_record_client_requires_current_generation_and_exact_payload() -> an
         ),
         (
             1,
+            1,
             AgentdPayload::Error {
                 code: "request_rejected".to_string(),
                 message: format!("{safe_wire_message}: private fixture body must not leak"),
@@ -120,6 +182,7 @@ async fn dev_record_client_requires_current_generation_and_exact_payload() -> an
             None,
         ),
         (
+            1,
             1,
             AgentdPayload::Error {
                 code: "request_rejected".to_string(),
@@ -136,7 +199,7 @@ async fn dev_record_client_requires_current_generation_and_exact_payload() -> an
                 schema_version: crate::AGENTD_CONTROL_SCHEMA_VERSION,
                 request_id: request.request_id,
                 agent_id: identity()?,
-                spawn_generation: 1,
+                spawn_generation,
                 current_generation,
                 payload,
             };
@@ -149,6 +212,9 @@ async fn dev_record_client_requires_current_generation_and_exact_payload() -> an
             .remember_dev_native_record("synthetic record".to_string())
             .await;
         assert_eq!(result.is_ok(), accepted);
+        if let Ok(record) = &result {
+            assert_eq!(*record, json!({"synthetic": true}));
+        }
         if let Err(error) = result {
             let message = error.to_string();
             assert!(!message.contains("private fixture body"));
@@ -193,6 +259,14 @@ async fn dev_record_client_encoded_bound_precedes_connection() -> anyhow::Result
         .context("expanded record was accepted")?;
     assert!(error.to_string().contains("complete response frame"));
     no_second_connection(&listener).await?;
+    let overflow_client = AgentdClient::new(client.socket_path.clone(), identity()?, u64::MAX)?;
+    let error = overflow_client
+        .remember_dev_native_record("synthetic record".to_string())
+        .await
+        .err()
+        .context("overflowing Running generation was sent")?;
+    assert!(error.to_string().contains("running generation overflow"));
+    no_second_connection(&listener).await?;
     Ok(())
 }
 
@@ -206,7 +280,7 @@ async fn dev_record_client_rejects_oversized_response_without_retry() -> anyhow:
             request_id: request.request_id,
             agent_id: identity()?,
             spawn_generation: 1,
-            current_generation: 1,
+            current_generation: 2,
             payload: AgentdPayload::DevNativeRecordStored {
                 record: json!("x".repeat(65_536)),
             },
