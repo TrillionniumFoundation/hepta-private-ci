@@ -18,7 +18,6 @@ jobs:
       SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
       PYTHONDONTWRITEBYTECODE: "1"
       PYTHONNOUSERSITE: "1"
-      PREPARATION_DIR: ${{ runner.temp }}/official-testspec-preparation-epoch2
     defaults:
       run:
         shell: bash
@@ -27,7 +26,7 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 3
+          fetch-depth: 4
           persist-credentials: false
       - name: Set fixed Python
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
@@ -44,13 +43,13 @@ jobs:
       - name: Prepare fixed official inputs and dependency metadata
         run: |
           set -euo pipefail
-          python qualification/official-testspec-generation-20261201-fadf/preparation/prepare_epoch2.py "$PREPARATION_DIR"
+          python qualification/official-testspec-generation-20261201-fadf/preparation/prepare_epoch2.py "$RUNNER_TEMP/official-testspec-preparation-epoch2"
       - name: Retain complete preparation evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: official-testspec-preparation-epoch2-${{ github.run_id }}
-          path: ${{ env.PREPARATION_DIR }}/evidence
+          path: ${{ runner.temp }}/official-testspec-preparation-epoch2/evidence
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 90
