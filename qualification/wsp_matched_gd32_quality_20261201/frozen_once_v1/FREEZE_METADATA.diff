@@ -1,0 +1,94 @@
+--- PROTOCOL.DRAFT.original.json
++++ package/PROTOCOL.json
+@@ -12,8 +12,55 @@
+     "new_Fresh5_arm": false,
+     "prospective_generalization": false
+   },
+-  "entry_owner_request": null,
+-  "execution_profile": null,
++  "entry_owner_request": {
++    "automatic_retry": false,
++    "canonical_encoding": "UTF-8 json.dumps(sort_keys=True,separators=(comma,colon),allow_nan=False) plus one LF",
++    "external_output_relative": "external",
++    "owner_output_relative": "owner",
++    "owner_source_relative": "owner_source",
++    "schema": "hepta-fixed-gd32-ordinary-request-v1",
++    "source_root_relative": "package",
++    "study_identity": "wsp-fixed-gd32-quality-4cbd-v1"
++  },
++  "execution_profile": {
++    "body_cpu_seconds": 90,
++    "body_wall_seconds": 120,
++    "bootstrap_cpu_limits": [
++      480,
++      485
++    ],
++    "entry_address_space_bytes": 2147483648,
++    "entry_cpu_limits": [
++      90,
++      95
++    ],
++    "entry_file_size_bytes": 67108864,
++    "external_observer": {
++      "termination_wait_seconds": 5,
++      "wall_deadline_seconds": 155,
++      "whole_cpu_acceptance_seconds": 100,
++      "whole_wall_acceptance_seconds": 150
++    },
++    "owner_file_size_bytes": 100663296,
++    "owner_limits": {
++      "child_wall_seconds": 125,
++      "cleanup_wall_seconds": 5,
++      "whole_cpu_seconds": 100,
++      "whole_wall_seconds": 150
++    },
++    "retention": {
++      "archive_bytes": 83886080,
++      "archive_members_max": 12,
++      "process_metadata_bytes": 65536,
++      "process_stream_bytes": 2097152,
++      "required_free_bytes": 268435456,
++      "science_journal_bytes": 50331648,
++      "science_result_bytes": 2097152,
++      "science_total_bytes": 67108864
++    },
++    "scope": "Authenticated cooperative no-spawn science; new independent FSIZE profile, not old byte-identical P_ALL qualification.",
++    "whole_budget_is_measured_acceptance": true
++  },
+   "members": {
+     "GD128_result": {
+       "bytes": 10318,
+@@ -46,6 +93,24 @@
+     "policy": "Finite-word ordering with signed-zero equality, legal mask, lowest action ID ties",
+     "protected": "KEEP six-score columns0/4/5 copied unchanged and word-compared with original FIXED48",
+     "value": "32 exact candidate-only DPs under stored dyadic nonnegative law; compare original saved FIXED48 exact initial values"
++  },
++  "owner_source_files": {
++    "entry.py": {
++      "bytes": 682,
++      "sha256": "c4f91c83cc1d41a8425092d141fbfbe3f23c568ac21953096a7fe8f7193e00b7"
++    },
++    "external_wait.py": {
++      "bytes": 7411,
++      "sha256": "0d403305e1b7fdbaab7a3e5ab23a236acf48a79632de86280b4b5914bc7aa677"
++    },
++    "owned_process.py": {
++      "bytes": 12828,
++      "sha256": "bea542a0c57917be9363efd976acc41846f7be508c2159ba710befac60bc7539"
++    },
++    "owner.py": {
++      "bytes": 11992,
++      "sha256": "d35629fa58364d4344d03590f1b222b48da7e8f80af1dbce9f3cdf2b4ca08bd2"
++    }
+   },
+   "planned_complete_work": {
+     "H_arrays_decoded": 1,
+@@ -117,7 +182,7 @@
+       "sha256": "129485ccae2674df6f95c826163a7cb04bc0dcbecd066508c30d872d8e3eda14"
+     }
+   },
+-  "status": "DRAFT_NOT_EXECUTABLE",
++  "status": "FROZEN_FOR_ONE_FIXED_GD32_QUALITY_REPLAY",
+   "whole_inputs": {
+     "GD128_archive": {
+       "bytes": 355210,
