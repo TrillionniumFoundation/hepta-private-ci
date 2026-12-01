@@ -107,6 +107,8 @@ Consequently parent A computes the predicate x₁≠x₂, while parent B compute
 
 The new requested specification is logits (1-t,t), where t=1[x₁≠x₃]. The permitted edit is only the last 2×6 matrix plus its two biases, equivalently a 2×7 readout with a constant coordinate. Parent A and B require different feature selections. No optimization is needed to construct a solution.
 
+There is also a strict counterfactual test for an editor that ignores the middle layer. With the same readout F, the two representations obey f_B(x)=f_A(Cx). If one unchanged readout met the new target for both parents, it would force t(x)=t(Cx) on all eight inputs. But t(x)=1[x₁≠x₃] and t(Cx)=1[x₂≠x₁] differ, for example at x=(0,1,0). Thus no single readout, even an arbitrary nonlinear one on these same hidden features, can solve both parents. This is an exact design argument, not a new executed truth-table test. It remains valid after applying the same hidden encoding to both parents.
+
 ### 5.2 Sealed encodings
 
 For encoding j, use internal permutations A_j on the three first-layer coordinates and B_j on the six second-layer coordinates. Apply
