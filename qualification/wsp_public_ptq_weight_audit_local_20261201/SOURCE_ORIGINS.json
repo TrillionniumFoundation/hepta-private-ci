@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.ptq.local-source-origins.v1",
+  "scientific_parent": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "ref": "fc8a622d63f010d9a93d0d7c3d66c515b9f1bc45",
+    "directory": "qualification/wsp_public_ptq_weight_audit_20261201",
+    "files": {
+      "source/ptq_audit.py": {
+        "bytes": 12732,
+        "sha256": "e46e9c3eb8e2c9074d7da801b164c4d93528b63a1d7317f197ebf74af46302da"
+      },
+      "source/author_subset.py": {
+        "bytes": 2326,
+        "sha256": "59ef5b657ecfb2774d179a60071921e465eeddc2b485a4c0c8ce21f9a65e45c6"
+      },
+      "source/input_reader.py": {
+        "bytes": 2769,
+        "sha256": "40823e843ff38e1f51531f2bd220b766ce3e10b015dbd69c30f317ea0c58df28"
+      },
+      "source/run.py": {
+        "bytes": 12150,
+        "sha256": "d2e70485a3a862374b07e07e8153b0e6af13705181bc266799743d28636d7730"
+      },
+      "author/quant.py": {
+        "bytes": 3409,
+        "sha256": "0d17e88faf172f091dae5e89e8ea6f22adcf65f22f94edd3e1dfc8fe2d0704fc"
+      },
+      "author/eval_llm.py": {
+        "bytes": 5096,
+        "sha256": "02f47052f8e8b832761566ed04246ae12d7e673770644126e3ef0ae320d3c8c1"
+      },
+      "author/eval_layerwise.py": {
+        "bytes": 2469,
+        "sha256": "a6f6d4e8d271d6eade7284ecfad0e7a63fa75b337fa49d7d1e0a1091064c450a"
+      },
+      "author/reference_methods.py": {
+        "bytes": 6892,
+        "sha256": "915c92748655e486048aebbe1c123617aebbd1b2e970dde5b98d6955f2aaeb4b"
+      }
+    }
+  },
+  "ordinary_parent": {
+    "ref": "f796074dc0f46d8ecfa6bad187165bb3c70a82dd",
+    "directory": "qualification/wsp_public_ptq_weight_audit_20261201",
+    "supervisor64": {
+      "bytes": 11037,
+      "sha256": "1709e1332745efa9df3a700782b6efdef6e3a08b1bd7118d78c77c6175dac31e"
+    },
+    "diff": "execution/LOCAL_ROUTE.diff"
+  },
+  "author": {
+    "repository": "urbste/weight-space-programming-ptq",
+    "ref": "6d5f1385a22b5f61395f4fe7a9d39f48405a6dd8",
+    "license": "MIT",
+    "input_pins": {
+      "float32_folded.npz": {
+        "bytes": 84126,
+        "sha256": "296deb8edbc5fcc36aa3f01296702b382259c14837b3def6ed392ef7e0fa4e76"
+      },
+      "rtn_int4.npz": {
+        "bytes": 85796,
+        "sha256": "1817cb09157236e919fd024a52b930966722a0e3eb7a19e1a971b4205eb2ce40"
+      },
+      "opus_int4.txt": {
+        "bytes": 25941,
+        "sha256": "9592b96d65c800606ef808cc39f0031ad9e55c1998346a531c28df9afed67023"
+      }
+    }
+  },
+  "qualification": {
+    "root_scientific_full_review": true,
+    "root_f796_owner_full_review": true,
+    "root_local_final_whole_review": "PENDING",
+    "scientific_dispatches": 0,
+    "controls": 0,
+    "provider_calls": 0
+  }
+}

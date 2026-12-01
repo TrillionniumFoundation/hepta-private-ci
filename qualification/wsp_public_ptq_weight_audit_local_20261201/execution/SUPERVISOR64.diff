@@ -1,0 +1,5 @@
+--- original owned_process.py (9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214)
++++ PTQ supervisor64.py (new ordinary profile; main and inventory never invoked)
+@@ limits @@
+-        resource.setrlimit(resource.RLIMIT_FSIZE, (32 << 20, 32 << 20))
++        resource.setrlimit(resource.RLIMIT_FSIZE, (64 << 20, 64 << 20))

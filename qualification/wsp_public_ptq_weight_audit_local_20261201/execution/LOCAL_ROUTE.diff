@@ -1,0 +1,88 @@
+--- f796/execution/owner.py
++++ local/execution/owner.py
+@@ -14,8 +14,8 @@
+ import traceback
+ import zipfile
+ 
+-IDENTITY = "wsp-public-ptq-weight-only-4cbd-v1"
+-BASE = Path("/tmp/hepta_public_ptq_weight_only_v1")
++IDENTITY = "wsp-public-ptq-weight-only-local-4cbd-v1"
++BASE = Path("/tmp/hepta_public_ptq_weight_only_local_20261201_v1")
+ SOURCE = BASE/"package"
+ INPUTS = BASE/"inputs"
+ OWNER = BASE/"owner"
+--- f796/execution/observer.py
++++ local/execution/observer.py
+@@ -7,8 +7,8 @@
+ import sys
+ import time
+ 
+-IDENTITY="wsp-public-ptq-weight-only-4cbd-v1"
+-BASE=Path("/tmp/hepta_public_ptq_weight_only_v1")
++IDENTITY="wsp-public-ptq-weight-only-local-4cbd-v1"
++BASE=Path("/tmp/hepta_public_ptq_weight_only_local_20261201_v1")
+ SOURCE=BASE/"package"
+ 
+ def pin(raw):
+--- f796/submission/notebook_loader.py.in
++++ local/submission/notebook_loader.py.in
+@@ -1,6 +1,6 @@
+-"""Standalone public PTQ source/data loader and outer evidence closure.
++"""Standalone local public PTQ source/data loader and outer evidence closure.
+ DRAFT template: exact inline source/input bundles are substituted by the assembler.
+-All caches/source/inputs stay outside /kaggle/working; only bounded evidence exports.
++Fixed source/input and evidence directories are separate under /tmp.
+ """
+ import time
+ _START_WALL=time.monotonic()
+@@ -19,11 +19,11 @@
+ import traceback
+ import zipfile
+ 
+-REQUEST_ID="wsp-public-ptq-weight-only-4cbd-v1"
+-BASE=Path("/tmp/hepta_public_ptq_weight_only_v1")
++REQUEST_ID="wsp-public-ptq-weight-only-local-4cbd-v1"
++BASE=Path("/tmp/hepta_public_ptq_weight_only_local_20261201_v1")
+ PACKAGE=BASE/"package"
+ INPUTS=BASE/"inputs"
+-OUTPUT=Path("/kaggle/working/ptq_weight_only_v1")
++OUTPUT=Path("/tmp/hepta_public_ptq_weight_only_local_evidence_20261201_v1")
+ SOURCE_B64=__SOURCE_B64_LITERAL__
+ INPUT_B64=__INPUT_B64_LITERAL__
+ DESCRIPTOR=__DESCRIPTOR_LITERAL__
+@@ -127,7 +127,7 @@
+             or (as_hard!=resource.RLIM_INFINITY and as_hard<2147483648)
+             or (fs_hard!=resource.RLIM_INFINITY and fs_hard<75497472)):
+         raise ValueError("inherited ordinary envelope")
+-    if shutil.disk_usage("/tmp").free<201326592 or shutil.disk_usage("/kaggle/working").free<75497472:
++    if shutil.disk_usage("/tmp").free<201326592 or shutil.disk_usage("/tmp").free<75497472:
+         raise ValueError("fixed free-space admission")
+     # No collision/restart cleanup: original directories are never overwritten.
+     if BASE.exists() or OUTPUT.exists():
+@@ -142,7 +142,7 @@
+         "status":"FAILED","qualified":False,"observer_progress":progress,
+         "source_bundle":DESCRIPTOR["source_bundle"],"input_bundle":DESCRIPTOR["input_bundle"],
+         "input_npz_arrays_decoded_by_loader":0,"model_forwards":0,
+-        "provider_runtime_hard_limit_verified":False}
++        "provider_runtime_hard_limit_verified":False,"route":"LOCAL_ORDINARY_NO_PROVIDER"}
+     exported={}
+     def export(name,raw):
+         if name in exported or "/" in name or "\\" in name:
+@@ -205,7 +205,7 @@
+         report["wait4_owner_and_science_cpu_seconds"]=waited
+         report["whole_cpu_seconds_through_export"]=(report["outer_self_cpu_seconds_through_export"]+waited) if waited is not None else None
+         report["whole_wall_seconds_through_export"]=time.monotonic()-_START_WALL
+-        report["cost_scope"]="Cumulative loader-process CPU (including pre-entry work), source/input prep + complete waited owner/science + export; nested owner/science times not added again. Wall begins at loader entry. Final two JSON writes, exit and provider tail remain unmeasured."
++        report["cost_scope"]="Cumulative loader-process CPU (including pre-entry work), source/input prep + complete waited owner/science + export; nested owner/science times not added again. Wall begins at loader entry. Final two JSON writes and loader exit are measured separately by local wait4; no provider run."
+         report["qualified"]=bool(observed and observed["qualified_before_export"]
+             and report["writer_closed"] and "RESULTS.zip" in exported and "error" not in report
+             and report["whole_cpu_seconds_through_export"]<=100
+@@ -223,7 +223,7 @@
+     if len(final_raw)>1048576:raise ValueError("outer final cap")
+     exported["OUTER_RESULT.json"]=write_bytes(OUTPUT/"OUTER_RESULT.json",final_raw)
+     manifest={"schema":"hepta-artifact-manifest-v1","request_id":REQUEST_ID,
+-        "files":[{"path":"ptq_weight_only_v1/"+name,**p} for name,p in sorted(exported.items())],
++        "files":[{"path":"hepta_public_ptq_weight_only_local_evidence_20261201_v1/"+name,**p} for name,p in sorted(exported.items())],
+         "manifest_self_excluded":True,"qualified":report["qualified"]}
+     manifest_raw=json_bytes(manifest)
+     if len(manifest_raw)>1048576:raise ValueError("manifest cap")
