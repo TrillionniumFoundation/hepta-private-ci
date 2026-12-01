@@ -84,6 +84,8 @@ use capture::PendingNativeTurn;
 pub use control::NativeAdmission;
 pub use control::NativeIntelligenceRunBinding;
 pub use replay::NativeStoredTurnV1;
+pub use replay::NativeTurnRecordDestinationV1;
+pub use replay::NativeTurnRecordReceiptV1;
 pub use replay::NativeTurnReplayInputV1;
 use tokio::time::Instant;
 use tokio::time::timeout;

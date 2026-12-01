@@ -8,6 +8,9 @@ use codex_hepta_infer_worker_host::final_use_authorizer::UnixFinalUseAuthorizer;
 use codex_hepta_infer_worker_host::native_app_server::AppServerModelDriver;
 use codex_hepta_infer_worker_host::native_app_server::NativeAdmission;
 use codex_hepta_infer_worker_host::native_app_server::NativeIntelligenceRunBinding;
+use codex_hepta_infer_worker_host::native_app_server::NativeTurnCaptureCapacityV1;
+use codex_hepta_infer_worker_host::native_app_server::NativeTurnObservationOwnerV1;
+use codex_hepta_infer_worker_host::native_app_server::NativeTurnRecordDestinationV1;
 use codex_hepta_infer_worker_host::native_app_server::NativeWorkerConfig;
 use tokio::io::AsyncReadExt;
 use tokio_util::sync::CancellationToken;
@@ -27,13 +30,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let mut intelligence_revision = None;
     let mut intelligence_context_digest = None;
     let mut intelligence_envelope_digest = None;
+    let mut capture_record_path = None;
     let mut native_profile_selected = false;
     let mut timeout_ms = 120_000_u64;
     let mut args = std::env::args().skip(1);
     while let Some(flag) = args.next() {
         if flag == "--help" {
             println!(
-                "hepta-infer-worker --profile native-app-server --agentd-socket PATH --agent-id ID --generation N --model MODEL --journal PATH --request-id ID --maximum-in-flight N --final-use-authority-config ABSOLUTE_JSON [--intelligence-run-id ID --intelligence-revision N --intelligence-context-digest HEX --intelligence-envelope-digest HEX] [--context-query TEXT] [--timeout-ms N]\nReads one prompt from stdin; an independent final-use authority must sign the exact turn/start binding before model dispatch."
+                "hepta-infer-worker --profile native-app-server --agentd-socket PATH --agent-id ID --generation N --model MODEL --journal PATH --request-id ID --maximum-in-flight N --final-use-authority-config ABSOLUTE_JSON [--intelligence-run-id ID --intelligence-revision N --intelligence-context-digest HEX --intelligence-envelope-digest HEX] [--context-query TEXT] [--timeout-ms N] [--capture-native-turn-record ABSOLUTE_NEW_FILE]\nReads one prompt from stdin; an independent final-use authority must sign the exact turn/start binding before model dispatch. Capture is opt-in, plain-input only, and requires an existing private canonical parent directory. It exports a record, not Memory, Replay or training permission."
             );
             return Ok(());
         }
@@ -56,6 +60,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
             "--intelligence-revision" => intelligence_revision = Some(value.parse()?),
             "--intelligence-context-digest" => intelligence_context_digest = Some(value),
             "--intelligence-envelope-digest" => intelligence_envelope_digest = Some(value),
+            "--capture-native-turn-record" => {
+                if capture_record_path.replace(PathBuf::from(value)).is_some() {
+                    return Err("capture record destination must be supplied only once".into());
+                }
+            }
             "--timeout-ms" => timeout_ms = value.parse()?,
             _ => return Err(format!("unknown argument: {flag}").into()),
         }
@@ -63,17 +72,50 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     if !native_profile_selected {
         return Err("--profile native-app-server must be selected explicitly".into());
     }
+    if capture_record_path.is_some()
+        && (context_query.is_some()
+            || intelligence_run_id.is_some()
+            || intelligence_revision.is_some()
+            || intelligence_context_digest.is_some()
+            || intelligence_envelope_digest.is_some())
+    {
+        return Err(
+            "native capture export cannot inherit context or intelligence permission".into(),
+        );
+    }
+    let capture_record = capture_record_path
+        .map(NativeTurnRecordDestinationV1::prepare)
+        .transpose()?;
     let final_use_authorizer = UnixFinalUseAuthorizer::open(
         &final_use_authority_config.ok_or("--final-use-authority-config is required")?,
     )?;
-    let driver = AppServerModelDriver::new(NativeWorkerConfig {
+    let config = NativeWorkerConfig {
         agentd_socket: socket.ok_or("--agentd-socket is required")?,
         agent_id: agent_id.ok_or("--agent-id is required")?,
         generation: generation.ok_or("--generation is required")?,
         model: model.ok_or("--model is required")?,
         timeout: Duration::from_millis(timeout_ms),
-    })?
-    .with_turn_start_authorizer(Arc::new(final_use_authorizer));
+    };
+    let capture = capture_record
+        .as_ref()
+        .map(|_| {
+            NativeTurnObservationOwnerV1::new(
+                config.agent_id.clone(),
+                config.generation,
+                config.model.clone(),
+                NativeTurnCaptureCapacityV1 {
+                    maximum_records: 1,
+                    maximum_payload_bytes: 2 * 1024 * 1024,
+                },
+            )
+            .map(Arc::new)
+        })
+        .transpose()?;
+    let mut driver = AppServerModelDriver::new(config)?
+        .with_turn_start_authorizer(Arc::new(final_use_authorizer));
+    if let Some(owner) = &capture {
+        driver = driver.with_observation_owner(Arc::clone(owner))?;
+    }
     let journal = journal.ok_or("--journal is required")?;
     if !journal.is_absolute() {
         return Err("--journal must be absolute".into());
@@ -83,6 +125,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         request_id: request_id.ok_or("--request-id is required")?,
         maximum_in_flight: maximum_in_flight.ok_or("--maximum-in-flight is required")?,
     };
+    let capture_request_id = admission.request_id.clone();
     let mut prompt = String::new();
     tokio::io::stdin()
         .take(32 * 1024 + 1)
@@ -147,6 +190,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     }
     if !output.succeeded() {
         return Err("model run lacks successful completion with verified owner authority".into());
+    }
+    if let Some(destination) = capture_record {
+        let observed = capture
+            .ok_or("capture owner unavailable")?
+            .take(&capture_request_id)?
+            .ok_or("no fresh successful native observation; journal replay is not capture")?;
+        let receipt = destination.publish(&observed)?;
+        eprintln!("{}", serde_json::to_string(&receipt)?);
     }
     Ok(())
 }

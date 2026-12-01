@@ -945,6 +945,9 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
 
 #[path = "native_turn_capture_tests.rs"]
 mod capture_tests;
+#[cfg(unix)]
+#[path = "native_turn_record_tests.rs"]
+mod record_tests;
 #[path = "native_turn_replay_physical_tests.rs"]
 mod replay_physical_tests;
 #[path = "native_turn_replay_tests.rs"]

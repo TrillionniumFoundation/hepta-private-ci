@@ -103,7 +103,7 @@ fn capture_rejects_changed_payload_identity_transport_and_terminal() {
 
 #[test]
 fn unsuccessful_settlement_and_capacity_never_publish_a_success_sample() {
-    for change in 0..4 {
+    for change in 0..5 {
         let owner = owner(1024 * 1024);
         let (pending, mut output) = pending();
         match change {
@@ -114,7 +114,8 @@ fn unsuccessful_settlement_and_capacity_never_publish_a_success_sample() {
                     reason: "revoked".into(),
                 }
             }
-            _ => output.stop_reason = Some("settlement rejected".into()),
+            3 => output.stop_reason = Some("settlement rejected".into()),
+            _ => output.terminal_observed = false,
         }
         owner
             .publish(&config(), "message-a", pending, &output)

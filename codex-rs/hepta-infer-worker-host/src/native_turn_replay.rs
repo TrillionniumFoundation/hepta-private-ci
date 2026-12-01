@@ -26,8 +26,12 @@ use codex_hepta_types::StableId;
 use super::NativeObservedTurnV1;
 use super::Result;
 
+#[path = "native_turn_record.rs"]
+mod record;
 #[path = "native_turn_replay_wire.rs"]
 mod wire;
+pub use record::NativeTurnRecordDestinationV1;
+pub use record::NativeTurnRecordReceiptV1;
 
 /// An exact saved Memory revision together with its private capture provenance.
 /// Plain JSON and a separately authored Memory cannot construct this capability.

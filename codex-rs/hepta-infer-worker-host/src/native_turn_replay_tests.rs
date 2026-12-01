@@ -15,7 +15,7 @@ use codex_hepta_memory::SharedExperienceGrantV1;
 use codex_hepta_memory::SharedExperiencePurposeV1;
 use codex_hepta_paths::HeptaFleetRoot;
 
-enum FixtureInput {
+pub(super) enum FixtureInput {
     Plain,
     AdditionalContext,
     Attachment,
@@ -26,7 +26,7 @@ enum FixtureInput {
     RawByteLimit,
 }
 
-fn fixture_observation(mode: FixtureInput) -> Result<NativeObservedTurnV1> {
+pub(super) fn fixture_observation(mode: FixtureInput) -> Result<NativeObservedTurnV1> {
     let (mut pending, mut output) = capture_tests::pending();
     let mut params: TurnStartParams = serde_json::from_slice(&pending.payload)?;
     params.environments = Some(Vec::new());
