@@ -64,6 +64,7 @@ class LoopObserver:
         self.layer = None
         self.layer_random_returned = self.layer_step_returned = 0
         self.pending_indices = []
+        self.last_returned_unbuffered_indices = None
         self.optimizer = None
         self.counts = {k: 0 for k in (
             "randint_attempted", "randint_returned", "sampled_indices_returned",
@@ -116,7 +117,9 @@ class LoopObserver:
         self.layer_random_returned += 1
         # Preserve actual returned indices, not a reconstructed stream. This copy
         # is observation work, not another RNG call or a model forward.
+        self.last_returned_unbuffered_indices = out
         self.pending_indices.append(out.detach().clone())
+        self.last_returned_unbuffered_indices = None
         return out
 
     def wrap_layer_op(self, original):
@@ -150,6 +153,7 @@ class LoopObserver:
             "random_calls_returned": self.layer_random_returned,
             "steps_returned": self.layer_step_returned,
             "pending_indices": self.torch.stack(self.pending_indices) if self.pending_indices else None,
+            "last_returned_unbuffered_indices": self.last_returned_unbuffered_indices,
             "V": opt.parameter.detach(),
             "optimizer_state_keys": list(state),
             "optimizer": {k: v.detach() if self.torch.is_tensor(v) else v for k, v in state.items()},

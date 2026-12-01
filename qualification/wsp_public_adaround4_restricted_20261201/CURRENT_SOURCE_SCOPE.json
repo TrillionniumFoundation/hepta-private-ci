@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.adaround.source-only-preparation.v2",
+  "status": "DRAFT_NOT_RUN",
+  "base_source_commit": "f79691b63d0da7a990d85329ee81db102320485c",
+  "first_sink_commit": "5b490320b4d1389957fdb59c980fac7f1769100f",
+  "source_only_changes": [
+    "Synchronous typed raw-word sidecars and fsynced prefix journal",
+    "Move Adam state validation after durable actual state",
+    "Retain last returned minibatch if observation clone fails",
+    "Predeclared observed runtime/image policy",
+    "Independent ordinary CUDA owner, external wait4, create-only entry/export"
+  ],
+  "author_function_bodies_unchanged": true,
+  "new_source_AST_or_compile_executed": false,
+  "original_AST_receipt_scope": "SOURCE_PREPARATION.json belongs to earlier f796 source only; it is not validation of these later modules",
+  "actual_counts": {
+    "torch_import": 0,
+    "numpy_import": 0,
+    "input_array_decode": 0,
+    "data_download": 0,
+    "control_process": 0,
+    "optimizer_steps": 0,
+    "model_forward": 0,
+    "provider_call": 0
+  },
+  "checkpoint_artifacts_currently_exist": false,
+  "input_possession": {
+    "float32_and_rtn": "Previously authenticated durable public packet; no new array decode",
+    "val_idx": "Exact whole SHA inherited; byte length/Git blob independently verified in immutable tree, body not downloaded in this phase",
+    "cifar": "Official archive and six members have source-pinned MD5; bodies not materialized in this phase"
+  },
+  "protocol": {
+    "bytes": 10447,
+    "sha256": "eaa701db9dc4cbae65f9d0ad85e9b86cff12c368ce9ae30b2827ce2af65d2756"
+  },
+  "owner_protocol": {
+    "bytes": 4740,
+    "sha256": "33dd31c8d21e0483bdb4a75cbb2954b377e3fc5f4b33dc660d12335fd4cfb9c0"
+  },
+  "request": {
+    "bytes": 660,
+    "sha256": "0d6bac5827b39cfd1b396627738054998134f7e26c4be532e5b4e070354df5d8"
+  },
+  "script_pins": {
+    "source/author_subset.py": {
+      "bytes": 2955,
+      "sha256": "7fe3b376c3e1b7aa8a7d239642b5b8cc7e65ed1efb99699f885e257835b240da"
+    },
+    "source/observed_loop.py": {
+      "bytes": 9560,
+      "sha256": "9cc686a59df8c4a82467ba66ad952ba60f838086df8ff5980159cb1fbaa23126"
+    },
+    "source/restricted_loop.py": {
+      "bytes": 7283,
+      "sha256": "ffa8a500150998a6dab32760a8cf643f8b8256fc970d90ae9aa73ead060726a4"
+    },
+    "source/public_inputs.py": {
+      "bytes": 7444,
+      "sha256": "ef513bd08a8be14a696433534e8109f20ff1e0ae85744df2d084d42f25a719fc"
+    },
+    "source/test_endpoint.py": {
+      "bytes": 3828,
+      "sha256": "b4e12a3cde972a840f9e1005a4313418fd8a8a60e96e2ef9e4a9c0d1a3bcc67d"
+    },
+    "source/retention.py": {
+      "bytes": 14275,
+      "sha256": "9209e35d218a7d8a3e2ec940a76d9a4152bb4f67aa4ea6c7e06d20b65349f822"
+    },
+    "source/runtime_profile.py": {
+      "bytes": 6060,
+      "sha256": "7f7b671b8faf0fdd6557889d773b23bbf604ae286c491beea41b4677cfc6d675"
+    },
+    "source/run.py": {
+      "bytes": 9266,
+      "sha256": "a441e397ccdedb8681d5bd37ca737c958aebab5521d529a224f3b951182d6893"
+    },
+    "execution/supervisor64.py": {
+      "bytes": 8837,
+      "sha256": "89ea5ba419414174481b9b6d97f548731f3ec307121ab03799b0d6473c2b5332"
+    },
+    "execution/owner.py": {
+      "bytes": 13165,
+      "sha256": "5bc4e8336c1795972ae5090d0e6e01be9aa320bb6c0505779a3399ceccf0099a"
+    },
+    "execution/observer.py": {
+      "bytes": 3361,
+      "sha256": "e080836c479d29a63751adf106dff50f975363038ea18b4cce023a49e6a8e2d3"
+    },
+    "execution/entry.py": {
+      "bytes": 6520,
+      "sha256": "2f38d7f3f7e89f2ecd9cfea066e1b4e02d01a87dfcd1ab2a8a2483c155c1143e"
+    }
+  },
+  "permissions": "SOURCE_ONLY; all old UNKNOWN identities preserved; sole-H remains runtime_wsp"
+}

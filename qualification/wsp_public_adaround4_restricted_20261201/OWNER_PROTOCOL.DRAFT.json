@@ -1,0 +1,121 @@
+{
+  "schema": "hepta.adaround.cuda-owner-protocol.v1",
+  "status": "DRAFT_NOT_AUTHORIZED_FOR_EXECUTION",
+  "request_id": "wsp-public-adaround4-20261201-4cbd-v1",
+  "scientific_protocol": {
+    "bytes": 10447,
+    "sha256": "eaa701db9dc4cbae65f9d0ad85e9b86cff12c368ce9ae30b2827ce2af65d2756"
+  },
+  "source_files": {
+    "execution/owner.py": {
+      "bytes": 13165,
+      "sha256": "5bc4e8336c1795972ae5090d0e6e01be9aa320bb6c0505779a3399ceccf0099a"
+    },
+    "execution/observer.py": {
+      "bytes": 3361,
+      "sha256": "e080836c479d29a63751adf106dff50f975363038ea18b4cce023a49e6a8e2d3"
+    },
+    "execution/entry.py": {
+      "bytes": 6520,
+      "sha256": "2f38d7f3f7e89f2ecd9cfea066e1b4e02d01a87dfcd1ab2a8a2483c155c1143e"
+    },
+    "execution/supervisor64.py": {
+      "bytes": 8837,
+      "sha256": "89ea5ba419414174481b9b6d97f548731f3ec307121ab03799b0d6473c2b5332"
+    }
+  },
+  "limits": {
+    "science_cpu": [
+      1800,
+      1805
+    ],
+    "science_wall": 1800,
+    "cleanup": 5,
+    "owner_CPU": 1850,
+    "owner_wall": 1900,
+    "whole_CPU": 1860,
+    "whole_wall": 1920,
+    "AS": "unlimited",
+    "FSIZE": 67108864,
+    "closed_evidence_bytes": 67108864,
+    "archive_bytes": 67108864,
+    "stream_bytes_each": 1048576,
+    "minimum_free_bytes": 536870912
+  },
+  "source_scope": "Ordinary fixed public no-spawn CUDA child; not the private interruption/publication harness; no broker/service side effects",
+  "supervisor": {
+    "origin": "Existing original Qwen ordinary CUDA supervisor; only supervise invoked",
+    "original": {
+      "bytes": 8835,
+      "sha256": "64d25c1a3b1d0dd5775ba201f353854b901f823d6811c8b1ce3a6cdd43573257"
+    },
+    "derived": {
+      "bytes": 8837,
+      "sha256": "89ea5ba419414174481b9b6d97f548731f3ec307121ab03799b0d6473c2b5332"
+    },
+    "fsz_only_diff": true,
+    "legacy_Qwen_model_job_used": false,
+    "legacy_inventory_used": false,
+    "cooperative_fixed_source": true,
+    "hostile_sandbox": false
+  },
+  "provider": {
+    "intended_route": "existing formal Kaggle account selected privately",
+    "image": "gcr.io/kaggle-gpu-images/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+    "accelerator": "one NvidiaTeslaT4",
+    "formal_request_built": false,
+    "provider_calls": 0,
+    "provider_hard_limit_proven": false,
+    "account_alias_in_public_files": false
+  },
+  "paths": {
+    "base": "/tmp/hepta_public_adaround4_20261201_v1",
+    "source": "/tmp/hepta_public_adaround4_20261201_v1/package",
+    "inputs": "/tmp/hepta_public_adaround4_20261201_v1/inputs",
+    "science_output": "/tmp/hepta_public_adaround4_20261201_v1/owner/science",
+    "export": "/kaggle/working/adaround4-evidence"
+  },
+  "invocation": {
+    "entry": [
+      "python",
+      "-B",
+      "PACKAGE/execution/entry.py",
+      "REQUEST.json",
+      "REQUEST_SHA256"
+    ],
+    "requires": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "inherited_hard_CPU_minimum": 1865,
+    "inherited_AS": "unlimited",
+    "CUDA_allocation_not_created_by_code": true
+  },
+  "completion": {
+    "scientific": "COMPLETE means one exact planned endpoint and test returned and retained, not accuracy superiority",
+    "ordinary": "worker exit0 + ECHILD + no unexpected descendant + complete original archive + fixed counts",
+    "outer": "complete waited owner exit0 + actual archive export + whole budget",
+    "unknown": "do not inspect owner/science/streams; preserve outer observation only",
+    "original_CIFAR5_UNKNOWN_unmodified": true,
+    "gpu_scope": "Normal worker records successful cuda.synchronize before completion. Host pidfd/ECHILD cleanup alone is not a GPU-driver preemption or active-kernel-time certificate."
+  },
+  "cost_scope": {
+    "worker": "imports,all input auth/decode,calibration,training,observation,one test; before final retention snapshot",
+    "owner": "self plus waited worker, once, including archive; final write/exit covered by external wait4",
+    "outer": "entry self plus waited owner inclusive, no nested addition, export included before final metadata",
+    "tail": "entry final metadata/manifest and interpreter tail separately unknown unless provider or another outside receipt measures them",
+    "data_delivery": "not performed and not included; future actual receipt must be separate",
+    "GPU_active_time": "unmeasured; wall is not active GPU time"
+  },
+  "no_replay": {
+    "create_only_entry_claim": true,
+    "create_only_science_claim": true,
+    "create_only_output": true,
+    "cross_host_global_once_proven": false,
+    "automatic_retry": false,
+    "alternate_seed_rate_or_device": false
+  }
+}

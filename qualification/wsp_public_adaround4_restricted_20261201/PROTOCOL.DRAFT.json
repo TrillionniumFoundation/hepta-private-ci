@@ -1,7 +1,7 @@
 {
   "schema": "hepta.public-adaround4.restricted-source.protocol.v1",
   "status": "DRAFT_NOT_AUTHORIZED_FOR_EXECUTION",
-  "request_id": null,
+  "request_id": "wsp-public-adaround4-20261201-4cbd-v1",
   "author": {
     "repository": "urbste/weight-space-programming-ptq",
     "ref": "6d5f1385a22b5f61395f4fe7a9d39f48405a6dd8",
@@ -18,8 +18,8 @@
       "sha256": "7fe3b376c3e1b7aa8a7d239642b5b8cc7e65ed1efb99699f885e257835b240da"
     },
     "source/observed_loop.py": {
-      "bytes": 9315,
-      "sha256": "8624048eac11f1a8aec34af2b1a8f4313ed0afe1dd833ef29bf7aac88c9f270a"
+      "bytes": 9560,
+      "sha256": "9cc686a59df8c4a82467ba66ad952ba60f838086df8ff5980159cb1fbaa23126"
     },
     "source/restricted_loop.py": {
       "bytes": 7283,
@@ -50,8 +50,8 @@
       "sha256": "4f0d12a1bfbbac5c109cc08b59402c23ae3d550eeda572cb6a82c5d38451f182"
     },
     "source/retention.py": {
-      "bytes": 14221,
-      "sha256": "cedd3a07c13c7e396f45c915eb8fc8faf7fbc74f7f230b730df456b765d3c933"
+      "bytes": 14275,
+      "sha256": "9209e35d218a7d8a3e2ec940a76d9a4152bb4f67aa4ea6c7e06d20b65349f822"
     },
     "source/runtime_profile.py": {
       "bytes": 6060,
@@ -122,17 +122,23 @@
     "hard_failure": "retain last acknowledged prefix; unreturned/unsaved tail unknown; never retry/continue the optimizer",
     "normal_content_cap_bytes": 62914560,
     "failure_and_final_reserved_bytes": 4194304,
-    "large_targets": "Actual whole-word identities only; full target/prefix arrays not retained"
+    "large_targets": "Actual whole-word identities only; full target/prefix arrays not retained",
+    "actual_status": "IMPLEMENTED_SOURCE_ONLY_NOT_RUN; no new tensors/checkpoints exist",
+    "index_block_word_type": "actual torch.int64 words; 50 disjoint blocks of 1000x64 if COMPLETE",
+    "array_sidecar_bytes_max": 16777216,
+    "journal_bytes_max": 3145728,
+    "identity_only_bytes_max": 134217728
   },
   "runtime": {
-    "status": "DRAFT_NOT_QUALIFIED",
+    "status": "DRAFT_SOURCE_IMPLEMENTED_NO_RUNTIME_EXECUTION",
     "device": "one Tesla T4,cuda:0; no CPU/device fallback",
     "author_runtime_reproduced": false,
     "basis": "Predeclared existing immutable provider image and observed Python/Torch releases; NumPy2 API admission plus actual version and implementation identity recorded before arrays. Not the author's unknown numeric environment.",
     "unresolved": [
-      "Review new retained-word sink and ordinary CUDA owner",
-      "Actual image binding by new formal request; no provider dispatch yet",
-      "Complete data delivery and source-bound execution freeze"
+      "Review complete new sink/runtime/worker/owner code",
+      "Actual formal image/source/once-only provider binding not built or dispatched",
+      "Actual input bodies and data-delivery receipt not yet materialized",
+      "Actual syntax/API/runtime not exercised by this draft"
     ],
     "all_cuda_primitives_counted": false,
     "GPU_active_kernel_time_measured": false,
@@ -151,7 +157,25 @@
       "interop_threads": 1,
       "compile": false,
       "Adam_options": "Original defaults unchanged; actual defaults recorded"
-    }
+    },
+    "ordinary_supervisor": {
+      "original": {
+        "bytes": 8835,
+        "sha256": "64d25c1a3b1d0dd5775ba201f353854b901f823d6811c8b1ce3a6cdd43573257"
+      },
+      "derived": {
+        "bytes": 8837,
+        "sha256": "89ea5ba419414174481b9b6d97f548731f3ec307121ab03799b0d6473c2b5332"
+      },
+      "executable_delta": "FSIZE 1GiB -> 64MiB only",
+      "called_function": "supervise",
+      "legacy_functions_not_called": [
+        "inventory",
+        "model_job"
+      ]
+    },
+    "implementation_identity": "Seven declared Python/extension files are observed and durably recorded before arrays, then required unchanged after; not a prequalified transitive compiler/runtime closure.",
+    "numpy_policy": "Predeclared NumPy major2 on the immutable intended image; actual exact metadata/loaded version retained before arrays. No install or version fallback."
   },
   "limits_proposal": {
     "body_CPU_seconds": 1800,
@@ -160,11 +184,14 @@
     "whole_wall_seconds": 1920,
     "output_bytes": 67108864,
     "includes": "authentication,calibration,50000layer training steps,observation copies/fsync,one native endpoint,and20 CPU test forwards",
-    "data_transfer": "separate finite reviewed bound still required; not an automatic second wall allowance",
+    "data_transfer": "This local-input worker contains no downloader. A separately authorized, source-bound delivery must finish before dispatch; its actual cost is retained separately and never called zero or included in worker CPU.",
     "guaranteed_to_complete": false,
     "required_inherited_RLIMIT_AS": "unlimited, as required by the previously observed CUDA worker profile",
     "host_memory_observation_ceiling_bytes": 12884901888,
-    "host_memory_hard_enforcement": "not yet configured or claimed; final GPU owner/provider profile must specify its actual memory boundary"
+    "host_memory_hard_enforcement": "not yet configured or claimed; final GPU owner/provider profile must specify its actual memory boundary",
+    "owner_CPU_seconds": 1850,
+    "owner_wall_seconds": 1900,
+    "owner_export_includes": "All known-closed sidecar reads/hashes, original source preservation, full ZIP CRC/member readback before owner gate; outer includes owner final write/exit and export before whole gate."
   },
   "relationship_to_CIFAR5": {
     "frozen_source_commit": "63e65d6e51e47357c49cd4f596d09a5d3b8d6d21",
@@ -181,9 +208,24 @@
     "all_inputs_improvement": false
   },
   "dispatch_blockers": [
-    "Root/source review of added sink/runtime/worker and ordinary owner",
-    "Exact val_idx and official archive six members materialized and authenticated",
-    "Complete runtime and once-only entry/request freeze",
-    "Explicit execution GO"
-  ]
+    "Root/source review of complete new DRAFT",
+    "Static syntax parse of newly added modules when lawful execution environment returns; no training or controls implied",
+    "Exact original val_idx and official archive with six member identities materialized via an independently authorized data delivery",
+    "Final formal account/image/source binding with one new request; actual permission is not inferred from old Qwen or CIFAR",
+    "Status/pins freeze plus explicit execution GO"
+  ],
+  "original_inputs": {
+    "float32_folded.npz": {
+      "bytes": 84126,
+      "sha256": "296deb8edbc5fcc36aa3f01296702b382259c14837b3def6ed392ef7e0fa4e76"
+    },
+    "rtn_int4.npz": {
+      "bytes": 85796,
+      "sha256": "1817cb09157236e919fd024a52b930966722a0e3eb7a19e1a971b4205eb2ce40"
+    },
+    "val_idx.npy": {
+      "bytes": 40128,
+      "sha256": "5d022908e18a0ded2d83c69668c9801b0b901b91bf5206b6ef16bfefea3ec1d5"
+    }
+  }
 }

@@ -11,6 +11,7 @@ import math
 import os
 from pathlib import Path
 import re
+import struct
 import sys
 
 TOTAL_CAP = 64 << 20
@@ -156,7 +157,7 @@ class Retention:
         path = self.root / relative
         actual, h, durability = 0, hashlib.sha256(), False
         try:
-            with path.open("xb") as stream:
+            with path.open("xb", buffering=0) as stream:
                 try:
                     for start in range(0, len(view), CHUNK):
                         if not emergency:
@@ -204,7 +205,7 @@ class Retention:
                 raise ValueError("bounded metadata integer")
             return value
         if type(value) is float:
-            return value if math.isfinite(value) else {"nonfinite_python_float_hex": value.hex()}
+            return value if math.isfinite(value) else {"nonfinite_python_float_f64_le_word": struct.pack("<d", value).hex()}
         if type(value) is bytes:
             self._line({"kind": "BYTES_RETURN_OBSERVED", "call": self.call_id,
                         "bytes": len(value)}, emergency)
