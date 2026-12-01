@@ -24,3 +24,5 @@
 | retrieval_audit.json | ac00a2c3f733daf3b7d9e19950b59272125165fd30564a7212e9e3da820b111c |
 
 [预先注册的训练与等时比较](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7ad6810712de35bcfd9519b1f2fd9e0fd90af35/qualification/hcsn_reachable_rate_20261130/long_gpu/PROTOCOL.md) · [预先部署的封存观察程序身份](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7ad6810712de35bcfd9519b1f2fd9e0fd90af35/qualification/hcsn_prospective_walls_20261130/continuation/monitor_identity.json) · [原复核代码](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a7ad6810712de35bcfd9519b1f2fd9e0fd90af35/qualification/hcsn_prospective_walls_20261130/continuation/verify_sealed_retrieval.py)
+
+十二份终态逐照片数组均随本目录保存。在本目录运行 `OPENBLAS_NUM_THREADS=1 python direction_intervals.py .` 可从这些数组直接复算方向差、18 项同时区间及其临界值。
