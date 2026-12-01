@@ -1,5 +1,3 @@
-use std::time::SystemTime;
-use std::time::UNIX_EPOCH;
 use codex_cloud_tasks_client::ApplyOutcome;
 use codex_cloud_tasks_client::ApplyStatus;
 use codex_cloud_tasks_client::AttemptStatus;
@@ -15,6 +13,9 @@ use codex_cloud_tasks_client::TaskStatus;
 use codex_cloud_tasks_client::TaskSummary;
 use codex_cloud_tasks_client::TaskText;
 use codex_cloud_tasks_client::TurnAttempt;
+use std::time::Duration;
+use std::time::SystemTime;
+use std::time::UNIX_EPOCH;
 
 #[derive(Clone, Default)]
 pub struct MockClient;
@@ -156,7 +157,8 @@ impl MockClient {
         best_of_n: usize,
     ) -> Result<CreatedTask> {
         let _ = (env_id, prompt, git_ref, qa_mode, best_of_n);
-        let id = format!("task_local_{}", unix_timestamp_millis(SystemTime::now()));
+        let timestamp = unix_timestamp_millis(SystemTime::now())?;
+        let id = format!("task_local_{timestamp}");
         Ok(CreatedTask { id: TaskId(id) })
     }
 }
@@ -227,17 +229,59 @@ impl CloudBackend for MockClient {
 
 /// Match Chrono's signed millisecond timestamp (flooring sub-millisecond
 /// instants before the Unix epoch), without importing Chrono in this crate.
-fn unix_timestamp_millis(now: SystemTime) -> i64 {
+fn unix_timestamp_millis(now: SystemTime) -> Result<i64> {
     match now.duration_since(UNIX_EPOCH) {
-        Ok(elapsed) => i64::try_from(elapsed.as_millis()).expect("system time fits i64 millis"),
-        Err(error) => {
-            let elapsed = error.duration();
-            let mut millis = elapsed.as_millis();
-            if elapsed.subsec_nanos() % 1_000_000 != 0 {
-                millis += 1;
-            }
-            -i64::try_from(millis).expect("system time fits i64 millis")
+        Ok(elapsed) => signed_timestamp_millis(elapsed, false),
+        Err(error) => signed_timestamp_millis(error.duration(), true),
+    }
+}
+
+fn signed_timestamp_millis(elapsed: Duration, before_epoch: bool) -> Result<i64> {
+    let millis = i128::from(elapsed.as_secs()) * 1_000 + i128::from(elapsed.subsec_millis());
+    let millis = if before_epoch {
+        -millis - i128::from(!elapsed.subsec_nanos().is_multiple_of(1_000_000))
+    } else {
+        millis
+    };
+    i64::try_from(millis)
+        .map_err(|_| CloudTaskError::Msg("system time does not fit i64 millis".to_string()))
+}
+
+#[cfg(test)]
+mod timestamp_tests {
+    use super::*;
+
+    #[test]
+    fn timestamp_floors_both_sides_of_epoch() {
+        for (offset, expected) in [(0, 0), (1, 0), (999_999, 0), (1_000_000, 1), (1_000_001, 1)] {
+            assert!(matches!(
+                unix_timestamp_millis(UNIX_EPOCH + Duration::from_nanos(offset)),
+                Ok(value) if value == expected
+            ));
         }
+        for (offset, expected) in [(1, -1), (999_999, -1), (1_000_000, -1), (1_000_001, -2)] {
+            assert!(matches!(
+                unix_timestamp_millis(UNIX_EPOCH - Duration::from_nanos(offset)),
+                Ok(value) if value == expected
+            ));
+        }
+    }
+
+    #[test]
+    fn timestamp_rejects_overflow_without_wrapping() {
+        let max = (1_u64 << 63) - 1;
+        assert!(matches!(
+            signed_timestamp_millis(Duration::from_millis(max), false),
+            Ok(i64::MAX)
+        ));
+        assert!(matches!(
+            signed_timestamp_millis(Duration::from_millis(max + 1), true),
+            Ok(i64::MIN)
+        ));
+        assert!(signed_timestamp_millis(Duration::from_millis(max + 1), false).is_err());
+        assert!(signed_timestamp_millis(Duration::from_millis(max + 2), true).is_err());
+        assert!(signed_timestamp_millis(Duration::MAX, false).is_err());
+        assert!(signed_timestamp_millis(Duration::MAX, true).is_err());
     }
 }
 
