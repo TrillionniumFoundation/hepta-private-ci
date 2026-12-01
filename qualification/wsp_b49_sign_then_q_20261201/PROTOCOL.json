@@ -1,0 +1,155 @@
+{
+  "schema": "hepta-B49-sign-reachability-before-Q147-compile-v1",
+  "experiment_id": "hepta-B49-two-symbolic-protection-families-20261201-3fa9-v1",
+  "status": "FROZEN_BEFORE_ALL_OPTIMIZATION",
+  "input_pins": {
+    "archive_sha256": "5466a067bad6f75bbbf8e877461b56632fbcaffe6fa2af9dd3248842428e2dca",
+    "archive_bytes": 52410014,
+    "checkpoint_gzip_sha256": "b412cd6743563caaa57d66399c46afdd7394bfd4fe4c964a84e221b3c23ffd24",
+    "source_pins": {
+      "authenticated_v1/044/outer/source/reference/data_contract.py": {
+        "bytes": 6542,
+        "sha256": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+      },
+      "authenticated_v1/044/outer/source/reference/exact_confirmation.py": {
+        "bytes": 7242,
+        "sha256": "f7aa11607aed2eff12996c0a6356279d177b610b36ab8523c5c5c9f97529c695"
+      },
+      "authenticated_v1/044/outer/source/reference/exact_dag_certificate.py": {
+        "bytes": 9991,
+        "sha256": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458"
+      },
+      "authenticated_v1/044/outer/source/reference/fresh_io.py": {
+        "bytes": 2117,
+        "sha256": "96520388e7712c8a8e52626e4493147f24f0f6e3f0bbc8c930728ba56151c759"
+      },
+      "authenticated_v1/044/outer/source/reference/own_context.py": {
+        "bytes": 3207,
+        "sha256": "0832db7699646a8ff7cf5daff4696972884a82f0ec89c2b29f8d5f435ca5d64a"
+      },
+      "authenticated_v1/044/outer/source/reference/preflight_inputs.py": {
+        "bytes": 6358,
+        "sha256": "5c55133e4c4f32c7f4e8380150e90f2305eca87231ece9a03c04ec35329ff3df"
+      },
+      "authenticated_v1/044/outer/source/reference/public_sampling.py": {
+        "bytes": 1301,
+        "sha256": "ba9a39e0581bbbbae41c4bf4b30b4acd14553c932752afb385851905b4fc2de7"
+      },
+      "authenticated_v1/044/outer/source/reference/value_graph.py": {
+        "bytes": 11788,
+        "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+      },
+      "authenticated_v1/044/outer/source/semantic/checked_replay.py": {
+        "bytes": 2614,
+        "sha256": "d0922ab0c458d9d382e1f9c851c52731c4a71256870000862dbebf5d38366b24"
+      },
+      "authenticated_v1/044/outer/source/semantic/joint_deploy.py": {
+        "bytes": 4445,
+        "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+      },
+      "authenticated_v1/044/outer/source/semantic/joint_task.py": {
+        "bytes": 12845,
+        "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+      },
+      "authenticated_v1/044/outer/source/semantic/legacy_task.py": {
+        "bytes": 12163,
+        "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+      },
+      "authenticated_v1/044/outer/source/semantic/planning.py": {
+        "bytes": 12785,
+        "sha256": "2fbd9b00861d3ff932c81b975b60e39dc9d4e9138e160a99222e6fdc6eb0a687"
+      },
+      "authenticated_v1/044/outer/source/semantic/run_head_edit.py": {
+        "bytes": 18348,
+        "sha256": "fe0681ef732b660db0b195bda21cf9ab40b0d6cd8b7fe0c69ade7b9e67198b6f"
+      }
+    }
+  },
+  "domain": {
+    "worlds": 128,
+    "states": 59256,
+    "source": "The original disclosed 64 IID/64 OOD complete-state archive only",
+    "new512_used": false,
+    "new_random_worlds": 0,
+    "hidden": "Original X85->H49 reconstructed from the actual checkpoint, public schedule and completed observations; all words checked."
+  },
+  "fixed_target": {
+    "ordinal": 80,
+    "state": 0,
+    "global_state": 37424,
+    "old_selected_action": 4,
+    "desired_terminal": 5,
+    "selection": "Reuse the same target frozen by the earlier safe-component experiment; no target reselection."
+  },
+  "admitted_analytic_direction": {
+    "feature_index": 83,
+    "posterior_absolute_error": "2^-41",
+    "law": "Raw stored-table exact-arithmetic endpoint program, not normalized-market law or epistemic confidence",
+    "admission": "33-point nonnegative tables with exact row sums in 1±2^-30; 2x2 confusion entries in [1/128,1]; original six-step schedule and no more than three completed observations; same numerical/source contract as the reviewed positive-operator roundoff certificate.",
+    "decision": "Sign is admitted only if Fraction(X83)±2^-41 lies strictly on one side of 1/2 and encloses the saved reference probability. Ambiguous rows are counted, not given an oracle label."
+  },
+  "families": [
+    {
+      "name": "DEADLINE_CORRECT",
+      "protected": "States with no legal continuation action and an old winning terminal channel whose direction is analytically certified correct.",
+      "scope": "The terminal direction at these states is a Q-independent necessary boundary for retaining positive old terminal utility. The additional chosen logit margin is a construction constraint, not necessary by itself."
+    },
+    {
+      "name": "ALL_CORRECT_TERMINAL",
+      "protected": "All states whose old winning terminal channel direction is analytically certified correct, including the deadline set.",
+      "scope": "Protection outside no-continuation states is an extra conservative compiler-family restriction. Infeasibility is not a universal B/Q or 196-parameter impossibility."
+    }
+  ],
+  "B_proposal": {
+    "variables": "49 actual affine belief words beta plus 49 nonnegative absolute-displacement auxiliaries",
+    "objective": "One minimum-L1 displacement proposal from the original B49; L1 is not L2 or NDU optimality.",
+    "protected_constraints": "s_i*H_i dot beta >= mu_i, where mu_i is the largest binary64 <= min(2^-20, max(0,s_i*exact_dot(H_i,B0))/2). Each captured H word is interpreted exactly as a dyadic rational.",
+    "target_constraint": "H_target dot beta >= 2^-19; this construction margin has headroom for numerical proposal error.",
+    "actual_acceptance": "After actual checkpoint serialization/readback, every protected terminal winner must remain the same direction and its signed rounded affine logit must be >=0; target rounded logit >=2^-20 and its actual winning terminal must be5; body and Q147 words unchanged; exact squared B displacement <= original total Q147 radius_squared.",
+    "radius_squared": "sum of exact squares of the original 147 Q words divided by4; match the old candidate seal exactly.",
+    "no_constraint_repair": "Numeric LP residual is recorded, never treated as a proof. No repeated solver, target, padding or margin tuning after outcome.",
+    "solver": {
+      "method": "highs-ds",
+      "primal_feasibility_tolerance": 1e-9,
+      "dual_feasibility_tolerance": 1e-9,
+      "time_limit_seconds": 120,
+      "primary_calls_per_family": 1,
+      "lower_absolute_displacement_bound": 0
+    },
+    "status": "Record optimal/infeasible/unbounded/time-budget/other statuses explicitly. Any finite returned endpoint must pass actual gates; a budget-ended feasible endpoint is not called L1 optimal."
+  },
+  "certificate": {
+    "trigger": "Only numeric infeasible status2, with at most one predeclared phase-I LP per family, for witness extraction only; no weight candidate is taken from that LP.",
+    "phaseI": "Minimize nonnegative uniform slack t subject to A beta - t <= b. Same frozen A,b, method high-ds and120s limit. Reconstruct nonnegative dual support exactly using rational Gaussian elimination and verify A^T lambda=0, sum lambda=1, lambda^T b<0.",
+    "report_variants": [
+      "original adaptive-protected-margin and target2^-19 residual",
+      "protected margins removed, target acceptance margin2^-20 retained",
+      "all margins removed, including target (may have zero rather than strict negative residual)",
+      "target affine upper bound under zero protected margins when target multiplier>0",
+      "roundoff-relaxed necessary inequalities for actual protected signs and actual target logit>=2^-20 within the original radius"
+    ],
+    "roundoff": "Let u=2^-53, eta=2^-1074, gamma100=100/(2^53-100), R_up outward sqrt(radius_squared). Prove gamma100*(sum|B0|+49*R_up)+100*(1+gamma100)*eta <= epsilon=2^-30. Then relax each protected rounded-affine-sign row RHS to+epsilon and target row to-2^-20+epsilon; report exact weighted residual. It excludes only this actual target-margin/logit-sign family within the radius when strictly negative; it does not assume injectivity of executed sigmoid.",
+    "radius_witness": "For any returned nonnegative classification dual weights, exact Cauchy-Schwarz can lower-bound required L2 displacement. Its exact inequalities must be checked; numeric L1 objective alone is no norm certificate.",
+    "no_false_proof": "If exact reconstruction fails, a weighted residual is nonnegative, or a solver stops, report that limit. Do not call LP status itself infeasibility proof."
+  },
+  "continuation_phase_rule": {
+    "when": "Only a serialized B proposal passing all actual sign/margin/norm gates may proceed. Freeze its SHA before the separate Q source/protocol is executed.",
+    "target_policy": "Preserve every original selected continuation action. At an originally terminating state choose the new B-induced winning terminal only if it is the same action or its expected reward improvement is strictly proved by the analytic probability enclosure. Reject an incompatible fixed B rather than silently switching contracts.",
+    "Q": "With that B fixed, all terminal score words are constants, so Q147 margin constraints are affine in actual Q parameters. One predeclared minimum-L1 Q proposal per distinct B checkpoint; identical B hashes are deduplicated.",
+    "gate": "Original joint norm budget applies to B and Q together. Reload the complete checkpoint, reconstruct inputs and all score words, and verify every state with exact policy Delta and positive root improvement. No L1 optimum or sufficient action-preservation contract is called full NDU optimality.",
+    "new_Q_scope_not_executed_here": true,
+    "distinct_families": "Carry both qualified distinct B checkpoints to their predeclared Q stage without picking a winner from B-only gains. Identical checkpoint hashes share one Q solve and retain both family labels."
+  },
+  "resources": {
+    "venue": "One bounded low-CPU H fallback while cloud research owns the existing kernel; no new allocation or unresolved-job resubmission.",
+    "self_cpu_seconds": 300,
+    "wall_seconds": 1500,
+    "supervisor_seconds": 1800,
+    "cpu_quota_percent": 25,
+    "memory_max_bytes": 2147483648,
+    "max_primary_LPs": 2,
+    "max_phaseI_certificate_LPs": 2
+  },
+  "scope": "Two declared B49 sign-protection compiler families on the old disclosed finite domain. Deadline necessity, extra nonterminal protection, real affine geometry, actual floating logit margins and the original joint norm are reported separately. No fresh-holdout, market or universal fixed-architecture claim.",
+  "B_only_ablation": "For every serialized proposal, report complete old128 exact policy values and all-state regressions with Q unchanged. This diagnoses confidence/stopping coupling; it cannot tune the proposal, margins, target, source direction or later preservation rule."
+}
