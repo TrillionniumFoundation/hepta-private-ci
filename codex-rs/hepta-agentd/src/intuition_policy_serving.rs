@@ -144,15 +144,9 @@ pub(crate) fn authenticate_canonical_intuition(
             &policy_prepared.decision().decision.propensities,
         )?;
 
-        // A lease validated at prepare cannot be extended by reusing its time.
-        let commit_now = crate::authbus_ingress::now_ms()?;
+        // The commit samples the owner clock after acquiring the writer.
         let committed = state
-            .commit_intuition_policy_v3(
-                policy_prepared,
-                expected_ledger_head,
-                decision_evidence,
-                commit_now,
-            )
+            .commit_intuition_policy_v3(policy_prepared, expected_ledger_head, decision_evidence)
             .map_err(AgentdError::from)?;
         let final_check = (|| {
             require_outcome_parity(
