@@ -1,0 +1,77 @@
+{
+  "schema": "hepta-native-reserve-public-v2-narrow-peer-review-v1",
+  "status": "NO_P0_P1_FOUND_IN_REVIEWED_DELTA",
+  "reviewer": "neuron_audit",
+  "review_kind": "source_only_no_execution",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "4789065d795fd38f667d798c03a53732612fd7f3",
+  "directory": "qualification/wsp_native_dyadic_endpoint_reserve_20261201",
+  "compared_parent": "dd13e498df216948729691bde488acc81545ac80",
+  "files": {
+    "src/lib_tests.rs": {
+      "bytes": 10188,
+      "sha256": "023323fbb8c5042c85fe9b510ab4f18161646f3d7c576baf9022b34c93c8e494"
+    },
+    "public_qualification_v2/run_official.py": {
+      "bytes": 29551,
+      "sha256": "3515d178f0c5f741f49e7bfe25a0e0a2f1b582712ad67dd6936b726f76573491"
+    },
+    "public_qualification_v2/NATIVE_PROTOCOL.DRAFT.json": {
+      "bytes": 9800,
+      "sha256": "068b13e509b812832e8eed54628daacd803b53cd8e74ad0e8c13214e2fea2e2a"
+    },
+    "public_qualification_v2/workflow.DRAFT.yml": {
+      "bytes": 1850,
+      "sha256": "aaae8d80920030e9d8b881adb9752b4ac531e3f81c34723a4b5196538a700fc2"
+    }
+  },
+  "reviewed_changes": [
+    {
+      "component": "src/lib_tests.rs",
+      "finding": "Exact one-character source correction changes final format-string suffix from {:?}} to {:?}}}. The format placeholder close is followed by the escaped literal closing brace. All fixture arithmetic, twelve API invocations, seven comparisons, two test functions and preassert Result/Work emission order are unchanged."
+    },
+    {
+      "component": "returned_nonzero_stream_prefix",
+      "finding": "The bounded helper reads at most65536 bytes from each original open regular-file descriptor using fstat/pread, retaining before/after sizes, exact prefix byte count/SHA and base64. It opens no new path, performs no directory traversal and explicitly does not certify full stream, immutability or descendant cleanup."
+    },
+    {
+      "component": "phase integration",
+      "finding": "stdout/stderr changes from exclusive write-only xb to exclusive read/write x+b. Prefix collection occurs only after synchronous subprocess.run returns a nonzero code, while the same handles remain open. Exceptions/timeouts do not enter this branch. Non-leaf failure still selects the UNKNOWN no-tree-traversal envelope path."
+    },
+    {
+      "component": "cost and acceptance",
+      "finding": "Prefix copying, SHA and base64 encoding happen before row.after=cost(). Existing report cost is measured again after failed phase handling. Successful source/compiler checks, archive/member collection and whole ZIP hash still precede the original200 CPU/420wall final gate. Prefix collection cannot turn a failed compiler into a complete or accepted run. Final receipt/stdout/upload/job-exit tails remain unobserved."
+    },
+    {
+      "component": "workflow and source identity",
+      "finding": "New protocol/entry/result identity v2 and unique branch remain DRAFT. Exact repository/run_number1/attempt1 and immutable checkout remain; no installation, fallback, retry, new control or budget expansion is introduced."
+    }
+  ],
+  "preserved_failure": {
+    "run": 46695284025,
+    "job": 142813443479,
+    "build_exit_code": 1,
+    "controls": 0,
+    "static_format_defect_is_not_proven_exclusive_observed_exit_cause": true,
+    "original_failure_relabelled": false,
+    "previous_peer_review_retained": true,
+    "earlier_review_missed_format_macro_defect": true
+  },
+  "limitations": [
+    "This is a narrow static delta review, not Rust compilation or actual test qualification.",
+    "The full compiler/sysroot/library closure remains unproven and the compiler is the declared installed1.100 driver, not Runtime1.95 qualification.",
+    "A returned compiler process does not prove every descendant terminated. The new diagnostic is a bounded snapshot of fixed FDs, not full writer cleanup or immutable output.",
+    "The v1 mathematical review and earlier failure-prefix P1 closure are not rewritten by this review."
+  ],
+  "execution": {
+    "local_tools": 0,
+    "compiler": 0,
+    "controls": 0,
+    "private_inputs": 0,
+    "models": 0,
+    "H": 0,
+    "DP": 0,
+    "optimizer": 0,
+    "provider_calls": 0
+  }
+}
