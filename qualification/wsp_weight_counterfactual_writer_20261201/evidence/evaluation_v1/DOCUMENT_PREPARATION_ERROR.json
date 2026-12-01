@@ -1,0 +1,10 @@
+{
+  "schema": "wsp-document-preparation-error-v1",
+  "stage": "Post-result report preparation, after original result was committed and fully read back.",
+  "observed_error": "Error: table cell missing",
+  "cause": "A documentation table-column guard rejected one malformed draft row before metadata files were stored. It did not call the evaluator or change source, raw responses, or original result.",
+  "resolution": "Correct the prose table row and write metadata. No scientific re-execution.",
+  "additional_evaluator_calls": 0,
+  "additional_forwards": 0,
+  "CPU_seconds": null
+}

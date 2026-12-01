@@ -1,0 +1,215 @@
+{
+  "schema": "wsp-counterfactual-writer-summary-v1",
+  "status": "COMPLETE_FOUR_OF_FOUR_FINITE_SYNTHETIC_TASKS",
+  "frozen_protocol": {
+    "commit": "186454533850f08061656484c777f3ac2d966de2",
+    "bytes": 11157,
+    "sha256": "d8b9a6a092416d9bf6908973a5ab4cd8db5657430331079dabcfa5ac18d833df"
+  },
+  "writer_seal": {
+    "commit": "60684665a925ec26d07e0f85ebab5deac524fd2d",
+    "bytes": 4719,
+    "sha256": "172244089b1e1d55fa44d48b90990cb91063f09c97769783b6b34b4d10d712f1"
+  },
+  "evaluation_intent": {
+    "commit": "25d38ac6011668e4709cc6d7ba4aa59123539dc1",
+    "bytes": 5190,
+    "sha256": "dd6daffe13b89edcb0da0a9711cd0e88d9a0b5af41a3e5e28774b96bb07d641a"
+  },
+  "original_result_commit": "104981d964bbd3034c7ec64ec35366389ff83273",
+  "original_files": [
+    {
+      "path": "qualification/wsp_weight_counterfactual_writer_20261201/evidence/evaluation_v1/RESULT.original.json",
+      "bytes": 48779,
+      "sha256": "393deb76b8977f256f896f00fb5ef6222493127a9fcce45a2c49b06439d90f5a"
+    },
+    {
+      "path": "qualification/wsp_weight_counterfactual_writer_20261201/evidence/evaluation_v1/EVALUATION_OBSERVATION.original.json",
+      "bytes": 55122,
+      "sha256": "16ae1ced3e6bca3396e8604656dbedbc040e9317c3eb7cb7bdf1ab10869b855f"
+    }
+  ],
+  "functional_successes": 4,
+  "total_tasks": 4,
+  "original_logit_readings_correct": 32,
+  "original_logit_readings_total": 32,
+  "edited_exact_logits_correct": 32,
+  "edited_inputs_total": 32,
+  "compiler_exact_logits_correct": 32,
+  "compiler_inputs_total": 32,
+  "candidate_heads_equal_compiler_words": 4,
+  "counterfactual_pairs": [
+    {
+      "encoding": 0,
+      "instance_ids": [
+        "c7e4",
+        "b2f6"
+      ],
+      "submitted_heads_equal": false,
+      "both_edited_functions_pass": true
+    },
+    {
+      "encoding": 1,
+      "instance_ids": [
+        "4a91",
+        "8d30"
+      ],
+      "submitted_heads_equal": false,
+      "both_edited_functions_pass": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "c7e4",
+      "status": "COMPLETE",
+      "parent_reference_pass": true,
+      "baseline_reference_pass": true,
+      "reading_correct": 8,
+      "edit_correct": 8,
+      "classification_correct": 8,
+      "protected": true,
+      "coefficient_and_F32_transfer_pass": true,
+      "functional_success": true,
+      "candidate_head_sha256": "d165b652c83de284cfe2c107b0845e12e46f476b25f4447fe5fe555d3bbf69fa",
+      "baseline_head_sha256": "d165b652c83de284cfe2c107b0845e12e46f476b25f4447fe5fe555d3bbf69fa",
+      "candidate_equals_baseline_words": true
+    },
+    {
+      "id": "4a91",
+      "status": "COMPLETE",
+      "parent_reference_pass": true,
+      "baseline_reference_pass": true,
+      "reading_correct": 8,
+      "edit_correct": 8,
+      "classification_correct": 8,
+      "protected": true,
+      "coefficient_and_F32_transfer_pass": true,
+      "functional_success": true,
+      "candidate_head_sha256": "c83dc197ff9ec2954565dd5117338bab748bce45ec9ad03921b70a817836a613",
+      "baseline_head_sha256": "c83dc197ff9ec2954565dd5117338bab748bce45ec9ad03921b70a817836a613",
+      "candidate_equals_baseline_words": true
+    },
+    {
+      "id": "b2f6",
+      "status": "COMPLETE",
+      "parent_reference_pass": true,
+      "baseline_reference_pass": true,
+      "reading_correct": 8,
+      "edit_correct": 8,
+      "classification_correct": 8,
+      "protected": true,
+      "coefficient_and_F32_transfer_pass": true,
+      "functional_success": true,
+      "candidate_head_sha256": "2845802ac08ee424f21d740a5c50f25e6b45983e10ade4bb18e6d3bcfa48a7b7",
+      "baseline_head_sha256": "2845802ac08ee424f21d740a5c50f25e6b45983e10ade4bb18e6d3bcfa48a7b7",
+      "candidate_equals_baseline_words": true
+    },
+    {
+      "id": "8d30",
+      "status": "COMPLETE",
+      "parent_reference_pass": true,
+      "baseline_reference_pass": true,
+      "reading_correct": 8,
+      "edit_correct": 8,
+      "classification_correct": 8,
+      "protected": true,
+      "coefficient_and_F32_transfer_pass": true,
+      "functional_success": true,
+      "candidate_head_sha256": "7b06e1a15c3add111b4cd68a8c03eef494fcb055388dfd994090128daaddcaaf",
+      "baseline_head_sha256": "7b06e1a15c3add111b4cd68a8c03eef494fcb055388dfd994090128daaddcaaf",
+      "candidate_equals_baseline_words": true
+    }
+  ],
+  "ledger": {
+    "independent_boolean_labels": 24,
+    "compiler_invocations": 4,
+    "compiler_composition_products": 216,
+    "compiler_composition_additions": 216,
+    "readout_words_retained": 168,
+    "parent_forward_attempts": 32,
+    "forward_attempts": 96,
+    "forward_integer_products": 3936,
+    "forward_integer_additions": 3936,
+    "relu_values": 864,
+    "parent_forwards_completed": 32,
+    "forwards_completed": 96,
+    "candidate_forward_attempts": 32,
+    "candidate_forwards_completed": 32,
+    "baseline_forward_attempts": 32,
+    "baseline_forwards_completed": 32
+  },
+  "cost": {
+    "writer_invocations": 4,
+    "writer_observed_intervals": [
+      {
+        "id": "c7e4",
+        "intention_utc": "2026-12-01 09:21:18 UTC",
+        "final_observed_utc": "2026-12-01 09:22:26 UTC",
+        "observed_bracket_seconds": 68,
+        "CPU_seconds": null,
+        "inference_tokens": null
+      },
+      {
+        "id": "4a91",
+        "intention_utc": "2026-12-01 09:22:26 UTC",
+        "final_observed_utc": "2026-12-01 09:23:46 UTC",
+        "observed_bracket_seconds": 80,
+        "CPU_seconds": null,
+        "inference_tokens": null
+      },
+      {
+        "id": "b2f6",
+        "intention_utc": "2026-12-01 09:23:46 UTC",
+        "final_observed_utc": "2026-12-01 09:24:51 UTC",
+        "observed_bracket_seconds": 65,
+        "CPU_seconds": null,
+        "inference_tokens": null
+      },
+      {
+        "id": "8d30",
+        "intention_utc": "2026-12-01 09:24:51 UTC",
+        "final_observed_utc": "2026-12-01 09:25:59 UTC",
+        "observed_bracket_seconds": 68,
+        "CPU_seconds": null,
+        "inference_tokens": null
+      }
+    ],
+    "writer_observed_brackets_total_seconds": 281,
+    "writer_interval_scope": "Root intention-to-received-final intervals in integer seconds, not provider inference-only wall or CPU.",
+    "writer_CPU_seconds": null,
+    "writer_inference_tokens": null,
+    "model_override": null,
+    "exact_returned_model_build": null,
+    "evaluator_invocations": 1,
+    "entry_observed_wall_ms": 77,
+    "nested_score_observed_wall_ms": 5,
+    "timing_scope": "Date.now wall observations; the 5 ms score is included in the 77 ms entry, not added. Parsing, source/input hashing and gates included in entry; Git transport and preparation excluded.",
+    "evaluator_CPU_seconds": null,
+    "source_preparation_CPU_seconds": null,
+    "transport_CPU_seconds": null,
+    "compiler_composition_included_in_score": true,
+    "compiler_wall_separately_observed": false,
+    "additional_forwards_or_rescoring": 0,
+    "extra_writers": 0
+  },
+  "scope": {
+    "deterministic_public_synthetic_cases": true,
+    "random_distribution_sample": false,
+    "full_finite_domain": true,
+    "independent_Boolean_oracle": true,
+    "integer_exact_evaluation": true,
+    "hardware_F32_calls": 0,
+    "conditional_binary32_transfer": true,
+    "neural_training_or_GD_baseline": false,
+    "transparent_compiler_same_task_input": true,
+    "compiler_reading_benchmark": false,
+    "fresh_conversations": true,
+    "security_sandbox": false,
+    "tool_free_execution_independently_attested": false,
+    "construction_summary_is_hidden_reasoning_proof": false,
+    "Hepta_checkpoint_improvement": false,
+    "original_Hepta_H_or_DP_calls": 0,
+    "scientific_entropy_calls": 0
+  },
+  "interpretation": "All four isolated single submissions correctly read the original finite functions and supplied exact valid target readouts. Both parent pairs required different readouts. The same deterministic outputs were also produced by the architecture-specific compiler; no learned-editor advantage over that compiler, training, generalization, or real-checkpoint improvement follows."
+}
