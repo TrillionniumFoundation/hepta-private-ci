@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.adaround.existing-transport-source-review.v1",
+  "status": "SOURCE_FACTS_ONLY_NO_PROVIDER_QUALIFICATION",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "ref": "bf7b4ca2a3811aadab89fe24dfb918e4f67ad4f9",
+    "directory": "qualification/wsp_fresh5_numeric235_20261201/submission",
+    "files": {
+      "account_run.py": {
+        "bytes": 8449,
+        "sha256": "f60c4720b78a1e11912ba7eb66e6c89f42761db09eccd8b3a0a0493139134a4d"
+      },
+      "kaggle_jobs.py": {
+        "bytes": 66760,
+        "sha256": "5d509f9dff6498aadae56527752f70aeede62388f67b5e43605ede88c5fb85ef"
+      },
+      "kaggle_create_only.py": {
+        "bytes": 20433,
+        "sha256": "f13ec37599606245c8563b1e538f4575ea6299e1d5e081fd7092d59d339434e0"
+      }
+    }
+  },
+  "actual_reads": "Complete existing source text only; no credentials, H, quota, readiness, provider RPC or input bodies",
+  "supported_submit_arguments": [
+    "request_id",
+    "source",
+    "timeout",
+    "accelerator",
+    "internet",
+    "kernel_type",
+    "dataset_sources",
+    "kernel_sources",
+    "model_sources",
+    "competition_sources"
+  ],
+  "timeout_source_range_seconds": [
+    1,
+    43200
+  ],
+  "save_kernel_fields": [
+    "new_title",
+    "text",
+    "language=python",
+    "kernel_type",
+    "is_private=true",
+    "enable_gpu",
+    "enable_tpu",
+    "enable_internet",
+    "session_timeout_seconds",
+    "kernel_execution_type=SAVE_AND_RUN_ALL",
+    "dataset_data_sources",
+    "kernel_data_sources",
+    "model_data_sources",
+    "competition_data_sources",
+    "machine_shape for nonCPU",
+    "docker_image",
+    "docker_image_pinning_type=original"
+  ],
+  "nonCPU_nonTPU_image": "gcr.io/kaggle-gpu-images/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+  "identity": "Intent/nonce and source SHA persisted before SaveKernel; existing identity is not resubmitted, including UNKNOWN. No provider target ID/slug is reused.",
+  "task_specific_entry_still_required": "The existing account_run is bound to another CPU/Dataset task. It is only a source contract reference, not an AdaRound executable. A new thin entry must bind the existing privately selected account, exact source/image/input/timeout and literal formal venv.",
+  "current_account_or_allocation_proven": false,
+  "image_actual_API_for_AdaRound_proven": false,
+  "server_hardwall_proven": false,
+  "unresolved_originals": [
+    "val_idx exact body not materialized here; its existing authoritative SHA/Git object are pinned",
+    "Official CIFAR archive and six fixed batches have source MD5 identities only; no bodies or independent authoritative SHA/extent held in this preparation",
+    "Two author weight NPZs exist in the prior durable public packet; current local paths not asserted"
+  ],
+  "delivery": "No downloader in this worker. A separate bounded source and delivery receipt plus original whole/member pins are required; delivery consumes time/CPU and must be included in an eventual total provider profile, not silently added to the1920s scientific envelope.",
+  "prior_CIFAR5": "UNKNOWN/MAY_HAVE_BEEN_SENT; 403 boundary preserved; no subsequent resource RPC or alternative submission authorized",
+  "counts": {
+    "H": 0,
+    "provider": 0,
+    "downloads": 0,
+    "array_decodes": 0,
+    "training": 0
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "schema": "hepta.adaround.author-self-audit.v1",
+  "status": "SOURCE_REVISED_DRAFT_NOT_RUN",
+  "reviewer_role": "AUTHOR_SELF_AUDIT_NOT_INDEPENDENT_PEER",
+  "base": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "ref": "bbd6fcc07cdc8875d0891675d1e504ecd9e670a5",
+    "directory": "qualification/wsp_public_adaround4_restricted_20261201"
+  },
+  "findings": [
+    {
+      "severity": "P1",
+      "id": "OUTER_LEADER_ONLY_TIMEOUT",
+      "original": "Outer SIGKILL only targeted owner leader; nested science is a separate session. Old drainage observed live children without killing them. An owner death could leave an active scientific writer.",
+      "revision": "Parent-death SIGKILL race check; unreaped owned-session group plus leader pidfd kill; own direct/adopted pidfd verification and P_ALL wait4/ECHILD using same cleanup deadline.",
+      "status": "SOURCE_FIX_PREPARED_NOT_EXECUTION_PROVEN"
+    },
+    {
+      "severity": "P1",
+      "id": "NO_ENVELOPE_BYTE_RESERVE",
+      "original": "Normal60MiB+emergency4MiB science could fill the full64MiB export/archive allocation before source/log/ZIP metadata.",
+      "revision": "Normal52+emergency4 science; control4; manifest/framing2; external/final2. ZIP_STORED and actual close/fsync/stat; bounded diagnosis if a physical partial write exceeds acknowledged count.",
+      "status": "SOURCE_FIX_PREPARED_NOT_EXECUTION_PROVEN"
+    },
+    {
+      "severity": "RELATED",
+      "id": "CLOSED_FAILURE_AFTER_OWNER_DEATH",
+      "original": "If owner died before archive, an outer closed observation alone did not transport available science prefix.",
+      "revision": "One fixed-path collector only after actual external wait4/P_ALL closure; source reauthentication, no numerical decode; full/prefix flags and no scientific success.",
+      "status": "SOURCE_FIX_PREPARED_NOT_EXECUTION_PROVEN"
+    }
+  ],
+  "retained_boundaries": [
+    "All author numerical function bodies and fixed layer/seed/rate/iterations remain byte-identical.",
+    "Only retention caps change inside the scientific source closure; no tensor, loop, count or algorithm code change.",
+    "ScienceCPU1800/1805,wall1800; owner1850/1900; outer1860/1920; FSIZE64MiB and free512MiB unchanged.",
+    "Outer wait4 includes inner waited child CPU. Adopted children contribute only their own wait4, not a duplicated nested total.",
+    "RUSAGE_SELF includes process native-thread CPU; no cgroup cumulative CPU hard-stop or GPU-kernel hard preemption proof.",
+    "Complete normal checkpoints cuda.synchronize before actual V/Adam/RNG/index saving. Earlier Python returns alone are not full GPU completion.",
+    "50 scheduled state checkpoints precede semantic assertions; no missing states regenerated or optimizer resumed.",
+    "Backwards are source-implied; all CUDA primitive counts and active-kernel time remain unmeasured.",
+    "Complete unknown cleanup means no scientific path traversal. Closed failure remains failure even when all available diagnostic bytes are archived.",
+    "A cleanup/export filesystem/budget failure can prevent later diagnostics; only earlier acknowledged bytes are guaranteed.",
+    "Entry final metadata/exit cost remains outside its own snapshot as declared; no implicit zero cost.",
+    "Input data delivery/formal new provider request remain unimplemented; source-level API support is not resource or permission qualification.",
+    "CIFAR5 UNKNOWN/403 untouched; no retry or resource RPC."
+  ],
+  "source_files": {
+    "source/retention.py": {
+      "original": {
+        "bytes": 14275,
+        "sha256": "9209e35d218a7d8a3e2ec940a76d9a4152bb4f67aa4ea6c7e06d20b65349f822"
+      },
+      "revised": {
+        "bytes": 14275,
+        "sha256": "01e94e48002fc3df113f987e9ac051a1b333ec7ed204047debb000ed32efb12c"
+      },
+      "changed": true
+    },
+    "execution/supervisor64.py": {
+      "original": {
+        "bytes": 8837,
+        "sha256": "89ea5ba419414174481b9b6d97f548731f3ec307121ab03799b0d6473c2b5332"
+      },
+      "revised": {
+        "bytes": 13858,
+        "sha256": "5312c16dcac0c1c28439065b047c42c1dc9cfe6d11ee5509468d4a739e095b32"
+      },
+      "changed": true
+    },
+    "execution/owner.py": {
+      "original": {
+        "bytes": 13165,
+        "sha256": "5bc4e8336c1795972ae5090d0e6e01be9aa320bb6c0505779a3399ceccf0099a"
+      },
+      "revised": {
+        "bytes": 13948,
+        "sha256": "96bd8b0342e86c0f77939db3a46c78937eccb19cc836c3db19868157f938f4d6"
+      },
+      "changed": true
+    },
+    "execution/observer.py": {
+      "original": {
+        "bytes": 3361,
+        "sha256": "e080836c479d29a63751adf106dff50f975363038ea18b4cce023a49e6a8e2d3"
+      },
+      "revised": {
+        "bytes": 3381,
+        "sha256": "f95f133317bd782d422fd788a6dec3659475872d882950853ede3420a7de2200"
+      },
+      "changed": true
+    },
+    "execution/entry.py": {
+      "original": {
+        "bytes": 6520,
+        "sha256": "2f38d7f3f7e89f2ecd9cfea066e1b4e02d01a87dfcd1ab2a8a2483c155c1143e"
+      },
+      "revised": {
+        "bytes": 10026,
+        "sha256": "77b519f9527d671dc81a80b005095f7cdfa14d82603887f6cd44d06e52fe004a"
+      },
+      "changed": true
+    },
+    "execution/closed_prefix.py": {
+      "original": null,
+      "revised": {
+        "bytes": 7958,
+        "sha256": "1c69737898b96f1fc0fda8027335d8172c523e98c382956dad3efc5538387a00"
+      },
+      "changed": true
+    },
+    "source/observed_loop.py": {
+      "original": {
+        "bytes": 9560,
+        "sha256": "9cc686a59df8c4a82467ba66ad952ba60f838086df8ff5980159cb1fbaa23126"
+      },
+      "revised": {
+        "bytes": 9560,
+        "sha256": "9cc686a59df8c4a82467ba66ad952ba60f838086df8ff5980159cb1fbaa23126"
+      },
+      "changed": false
+    },
+    "source/restricted_loop.py": {
+      "original": {
+        "bytes": 7283,
+        "sha256": "ffa8a500150998a6dab32760a8cf643f8b8256fc970d90ae9aa73ead060726a4"
+      },
+      "revised": {
+        "bytes": 7283,
+        "sha256": "ffa8a500150998a6dab32760a8cf643f8b8256fc970d90ae9aa73ead060726a4"
+      },
+      "changed": false
+    },
+    "source/run.py": {
+      "original": {
+        "bytes": 9266,
+        "sha256": "a441e397ccdedb8681d5bd37ca737c958aebab5521d529a224f3b951182d6893"
+      },
+      "revised": {
+        "bytes": 9266,
+        "sha256": "a441e397ccdedb8681d5bd37ca737c958aebab5521d529a224f3b951182d6893"
+      },
+      "changed": false
+    },
+    "source/runtime_profile.py": {
+      "original": {
+        "bytes": 6060,
+        "sha256": "7f7b671b8faf0fdd6557889d773b23bbf604ae286c491beea41b4677cfc6d675"
+      },
+      "revised": {
+        "bytes": 6060,
+        "sha256": "7f7b671b8faf0fdd6557889d773b23bbf604ae286c491beea41b4677cfc6d675"
+      },
+      "changed": false
+    },
+    "source/public_inputs.py": {
+      "original": {
+        "bytes": 7444,
+        "sha256": "ef513bd08a8be14a696433534e8109f20ff1e0ae85744df2d084d42f25a719fc"
+      },
+      "revised": {
+        "bytes": 7444,
+        "sha256": "ef513bd08a8be14a696433534e8109f20ff1e0ae85744df2d084d42f25a719fc"
+      },
+      "changed": false
+    },
+    "source/author_subset.py": {
+      "original": {
+        "bytes": 2955,
+        "sha256": "7fe3b376c3e1b7aa8a7d239642b5b8cc7e65ed1efb99699f885e257835b240da"
+      },
+      "revised": {
+        "bytes": 2955,
+        "sha256": "7fe3b376c3e1b7aa8a7d239642b5b8cc7e65ed1efb99699f885e257835b240da"
+      },
+      "changed": false
+    },
+    "source/test_endpoint.py": {
+      "original": {
+        "bytes": 3828,
+        "sha256": "b4e12a3cde972a840f9e1005a4313418fd8a8a60e96e2ef9e4a9c0d1a3bcc67d"
+      },
+      "revised": {
+        "bytes": 3828,
+        "sha256": "b4e12a3cde972a840f9e1005a4313418fd8a8a60e96e2ef9e4a9c0d1a3bcc67d"
+      },
+      "changed": false
+    }
+  },
+  "new_protocol": {
+    "bytes": 11458,
+    "sha256": "8b6af09fdf5b57ab9b490ca75d958f69047d1dc07866ee87568abefb9c416d30"
+  },
+  "new_owner_protocol": {
+    "bytes": 6891,
+    "sha256": "c266b97f2e46e392d718544b0d099a13edf0e354ae7db88604a8fb40174c648f"
+  },
+  "new_request": {
+    "bytes": 660,
+    "sha256": "4895f4218d4f6f79ca1df767ad32669add56e3ca7b98fb886d34a25fcc8e9b7d"
+  },
+  "source_diff": {
+    "bytes": 31472,
+    "sha256": "ee4ed09c1713b841a85cbc81cccc6f77b10d75f83ab146a4914d29067471c40c"
+  },
+  "transport_source_contract": {
+    "bytes": 3338,
+    "sha256": "704772c4aeabc4fbad406a5459e08d8adf73d3356cacb6c6d041880df2ca7e17"
+  },
+  "actual_counts": {
+    "source_AST_or_compile": 0,
+    "test_or_control_process": 0,
+    "numpy_or_torch_import": 0,
+    "input_array_decode": 0,
+    "download": 0,
+    "calibration_draw": 0,
+    "optimizer_step": 0,
+    "model_forward": 0,
+    "H_call": 0,
+    "provider_call": 0
+  },
+  "preparation_failure": [
+    {
+      "stage": "V8 text preparation",
+      "error": "ReferenceError: structuredClone is not defined",
+      "writes_completed": 0,
+      "scientific_execution": 0
+    }
+  ],
+  "validation": "V8 string edits, original-byte equality and SHA256 only. No Python parsing, imports, scientific arithmetic, tests or runtime claims.",
+  "next_gate": "Parent review of exact revised source and remaining transport/input closure. DRAFT statuses prohibit execution."
+}

@@ -3,25 +3,29 @@
   "status": "DRAFT_NOT_AUTHORIZED_FOR_EXECUTION",
   "request_id": "wsp-public-adaround4-20261201-4cbd-v1",
   "scientific_protocol": {
-    "bytes": 10447,
-    "sha256": "eaa701db9dc4cbae65f9d0ad85e9b86cff12c368ce9ae30b2827ce2af65d2756"
+    "bytes": 11458,
+    "sha256": "8b6af09fdf5b57ab9b490ca75d958f69047d1dc07866ee87568abefb9c416d30"
   },
   "source_files": {
     "execution/owner.py": {
-      "bytes": 13165,
-      "sha256": "5bc4e8336c1795972ae5090d0e6e01be9aa320bb6c0505779a3399ceccf0099a"
+      "bytes": 13948,
+      "sha256": "96bd8b0342e86c0f77939db3a46c78937eccb19cc836c3db19868157f938f4d6"
     },
     "execution/observer.py": {
-      "bytes": 3361,
-      "sha256": "e080836c479d29a63751adf106dff50f975363038ea18b4cce023a49e6a8e2d3"
+      "bytes": 3381,
+      "sha256": "f95f133317bd782d422fd788a6dec3659475872d882950853ede3420a7de2200"
     },
     "execution/entry.py": {
-      "bytes": 6520,
-      "sha256": "2f38d7f3f7e89f2ecd9cfea066e1b4e02d01a87dfcd1ab2a8a2483c155c1143e"
+      "bytes": 10026,
+      "sha256": "77b519f9527d671dc81a80b005095f7cdfa14d82603887f6cd44d06e52fe004a"
     },
     "execution/supervisor64.py": {
-      "bytes": 8837,
-      "sha256": "89ea5ba419414174481b9b6d97f548731f3ec307121ab03799b0d6473c2b5332"
+      "bytes": 13858,
+      "sha256": "5312c16dcac0c1c28439065b047c42c1dc9cfe6d11ee5509468d4a739e095b32"
+    },
+    "execution/closed_prefix.py": {
+      "bytes": 7958,
+      "sha256": "1c69737898b96f1fc0fda8027335d8172c523e98c382956dad3efc5538387a00"
     }
   },
   "limits": {
@@ -37,8 +41,10 @@
     "whole_wall": 1920,
     "AS": "unlimited",
     "FSIZE": 67108864,
-    "closed_evidence_bytes": 67108864,
-    "archive_bytes": 67108864,
+    "science_evidence_bytes": 58720256,
+    "control_evidence_bytes": 4194304,
+    "closed_evidence_bytes": 62914560,
+    "archive_bytes": 65011712,
     "stream_bytes_each": 1048576,
     "minimum_free_bytes": 536870912
   },
@@ -50,14 +56,26 @@
       "sha256": "64d25c1a3b1d0dd5775ba201f353854b901f823d6811c8b1ce3a6cdd43573257"
     },
     "derived": {
-      "bytes": 8837,
-      "sha256": "89ea5ba419414174481b9b6d97f548731f3ec307121ab03799b0d6473c2b5332"
+      "bytes": 13858,
+      "sha256": "5312c16dcac0c1c28439065b047c42c1dc9cfe6d11ee5509468d4a739e095b32"
     },
-    "fsz_only_diff": true,
+    "fsz_only_diff": false,
     "legacy_Qwen_model_job_used": false,
     "legacy_inventory_used": false,
     "cooperative_fixed_source": true,
-    "hostile_sandbox": false
+    "hostile_sandbox": false,
+    "original_bbd6_supervisor": {
+      "bytes": 8837,
+      "sha256": "89ea5ba419414174481b9b6d97f548731f3ec307121ab03799b0d6473c2b5332"
+    },
+    "explicit_source_changes": [
+      "64MiB FSIZE unchanged from bbd6",
+      "PR_SET/GET_PDEATHSIG plus original-parent race check before exec",
+      "SIGKILL owned session group while leader remains unreaped, plus leader pidfd",
+      "Only own /proc child metadata; verified own/adopted pidfd signals, bounded128 live PIDs/256 signal records",
+      "One5s cleanup deadline, P_ALL wait4 until ECHILD; no science walk while closure uncertain"
+    ],
+    "signal_scope": "Child session or verified direct/adopted child identity only; no host inventory, broker, service, arbitrary group, GPU reset or provider cancellation"
   },
   "provider": {
     "intended_route": "existing formal Kaggle account selected privately",
@@ -100,7 +118,10 @@
     "outer": "complete waited owner exit0 + actual archive export + whole budget",
     "unknown": "do not inspect owner/science/streams; preserve outer observation only",
     "original_CIFAR5_UNKNOWN_unmodified": true,
-    "gpu_scope": "Normal worker records successful cuda.synchronize before completion. Host pidfd/ECHILD cleanup alone is not a GPU-driver preemption or active-kernel-time certificate."
+    "gpu_scope": "Normal worker records successful cuda.synchronize before completion. Host pidfd/ECHILD cleanup alone is not a GPU-driver preemption or active-kernel-time certificate.",
+    "closed_failure": "ECHILD plus reaped complete owner and no cleanup error permits fixed-path diagnostic prefix collection. Unexpected descendants still prohibit qualification even if they were subsequently killed/reaped.",
+    "recovery": "At most one closed-prefix collector; no imports of numerical source, no input decode, no resumed optimizer; explicit bounded prefix/full-file flags and never science success.",
+    "archive": "ZIP_STORED,actual close/fsync/stat <=62MiB,full CRC/member SHA; final closed exported directory <=64MiB. Numerical/data source words unchanged."
   },
   "cost_scope": {
     "worker": "imports,all input auth/decode,calibration,training,observation,one test; before final retention snapshot",
@@ -108,7 +129,9 @@
     "outer": "entry self plus waited owner inclusive, no nested addition, export included before final metadata",
     "tail": "entry final metadata/manifest and interpreter tail separately unknown unless provider or another outside receipt measures them",
     "data_delivery": "not performed and not included; future actual receipt must be separate",
-    "GPU_active_time": "unmeasured; wall is not active GPU time"
+    "GPU_active_time": "unmeasured; wall is not active GPU time",
+    "cleanup": "Original5s per-supervisor cleanup is shared by leader death acknowledgement and P_ALL drainage, not doubled. Owner wait4 plus newly adopted waited children added once.",
+    "hardness": "Per-process RLIMIT_CPU, cooperative aggregate checks and host process cleanup do not assert cgroup sum-CPU or synchronous GPU-driver preemption."
   },
   "no_replay": {
     "create_only_entry_claim": true,
@@ -117,5 +140,11 @@
     "cross_host_global_once_proven": false,
     "automatic_retry": false,
     "alternate_seed_rate_or_device": false
+  },
+  "source_only_revision": {
+    "base_commit": "bbd6fcc07cdc8875d0891675d1e504ecd9e670a5",
+    "kind": "AUTHOR_SELF_AUDIT_NOT_INDEPENDENT_REVIEW",
+    "scientific_method_unchanged": true,
+    "executed": false
   }
 }

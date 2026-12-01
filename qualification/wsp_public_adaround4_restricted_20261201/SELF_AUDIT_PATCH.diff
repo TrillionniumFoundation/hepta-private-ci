@@ -1,0 +1,574 @@
+--- bbd6/source/retention.py
++++ self_audit/source/retention.py
+@@ -14,8 +14,8 @@
+ import struct
+ import sys
+ 
+-TOTAL_CAP = 64 << 20
+-NORMAL_CAP = 60 << 20
++TOTAL_CAP = 56 << 20
++NORMAL_CAP = 52 << 20
+ ARRAY_CAP = 16 << 20
+ IDENTITY_CAP = 128 << 20
+ JOURNAL_CAP = 3 << 20
+--- bbd6/execution/supervisor64.py
++++ self_audit/execution/supervisor64.py
+@@ -1,9 +1,9 @@
+-"""Derived public-model GPU worker owner; ordinary bounded evaluation only.
++"""DRAFT ordinary AdaRound CUDA supervisor with owned-process cleanup.
+ 
+-This profile deliberately requires unlimited inherited virtual address space
+-for CUDA and allows the pinned 988 MB public safetensors input file. It is not
+-the earlier 2 GiB-address-space/32 MiB-file qualification and does not exercise
+-private runtime interruption or recovery.
++Only supervise is invoked. Derived from the original ordinary public GPU owner,
++with 64 MiB FSIZE, parent-death binding, and bounded owned-child kill/reap.
++The unused legacy inventory/model_job below are not this profile. This is
++cooperative fixed-source supervision, not a hostile-process or GPU-driver fence.
+ """
+ import ctypes
+ import errno
+@@ -63,12 +63,25 @@
+         raise ValueError("inherited CPU hard limit cannot establish child contract")
+     directory = Path(directory); directory.mkdir(parents=True, exist_ok=False)
+     logs = [None, None]; process = None; pidfd = None
+-    reaped = False; empty = False; timed_out = False; live_seen = False
++    reaped = False; empty = False; timed_out = False; live_seen = False; unexpected_live_seen = False
+     waited = 0.; rows = []; errors = []; child_exit = None; child_signal = None
++    parent_pid = os.getpid()
++    cleanup_deadline = None
++    kill_events = []
++    signalled_children = set()
+     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", OPENBLAS_NUM_THREADS="1",
+                OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1")
+ 
+     def limits():
++        # Close the parent-death race before exec. This is an additional guard;
++        # pidfd/wait4/P_ALL below, not this declaration, establishes cleanup.
++        if libc.prctl(1, signal.SIGKILL, 0, 0, 0) != 0:
++            raise OSError(ctypes.get_errno(), "PR_SET_PDEATHSIG")
++        death_signal = ctypes.c_int()
++        if libc.prctl(2, ctypes.byref(death_signal), 0, 0, 0) != 0 or death_signal.value != signal.SIGKILL:
++            raise RuntimeError("parent-death signal acknowledgement missing")
++        if os.getppid() != parent_pid:
++            os._exit(125)
+         resource.setrlimit(resource.RLIMIT_CPU, child_cpu)
+         if resource.getrlimit(resource.RLIMIT_AS) != (resource.RLIM_INFINITY, resource.RLIM_INFINITY):
+             raise ValueError("public CUDA profile requires unlimited inherited virtual address space")
+@@ -88,6 +101,96 @@
+             child_signal = os.WTERMSIG(status) if os.WIFSIGNALED(status) else None
+             process.returncode = child_exit if child_signal is None else -child_signal
+ 
++    def stop_leader(reason):
++        if process is None or reaped:
++            return
++        if len(kill_events) >= 256:
++            raise RuntimeError("bounded cleanup signal record")
++        event = dict(reason=reason, kind="owned_session_group", leader=process.pid,
++                     group_signal_attempted=True, group_signal_returned=False,
++                     leader_pidfd_signal_returned=False)
++        kill_events.append(event)
++        # The unreaped Popen leader owns this start_new_session group. Do not
++        # signal a numeric group after reaping the leader and permitting reuse.
++        try:
++            os.killpg(process.pid, signal.SIGKILL)
++            event["group_signal_returned"] = True
++        except ProcessLookupError:
++            event["group_already_absent"] = True
++        if pidfd is not None:
++            try:
++                signal.pidfd_send_signal(pidfd, signal.SIGKILL)
++                event["leader_pidfd_signal_returned"] = True
++            except ProcessLookupError:
++                event["leader_already_dead"] = True
++
++    def kill_owned_children():
++        nonlocal unexpected_live_seen
++        # This stdlib owner has one thread. Inspect only its own direct/adopted
++        # children, never a host-wide registry or a scientific output directory.
++        with open("/proc/self/task/%d/children" % os.getpid(), "rb") as stream:
++            raw = stream.read(65537)
++        tokens = raw.split()
++        if len(raw) > 65536 or len(tokens) > 128 or any(not x.isdigit() for x in tokens):
++            raise RuntimeError("bounded owned-child metadata")
++        for token in tokens:
++            if time.monotonic() >= cleanup_deadline:
++                return
++            child = int(token)
++            if child <= 0:
++                raise RuntimeError("owned-child pid")
++            if process is None or child != process.pid:
++                unexpected_live_seen = True
++            if len(kill_events) >= 256:
++                raise RuntimeError("bounded cleanup signal record")
++            fd = None
++            try:
++                fd = os.pidfd_open(child, 0)
++                with open("/proc/%d/stat" % child, "rb") as stream:
++                    raw_stat = stream.read(8193)
++                if len(raw_stat) > 8192 or not raw_stat.startswith(str(child).encode()+b" ("):
++                    raise RuntimeError("bounded owned-child stat")
++                fields = raw_stat.rsplit(b")", 1)[1].split()
++                if len(fields) < 20 or int(fields[1]) != os.getpid():
++                    raise RuntimeError("child ownership changed before signal")
++                identity = (child, int(fields[19]))
++                if identity in signalled_children:
++                    continue
++                # Do not signal an unrelated process group. Escaped sessions
++                # are still killed by their own verified adopted-child pidfd.
++                event = dict(kind="owned_direct_or_adopted_pidfd", pid=child,
++                             starttime_ticks=int(fields[19]), signal_attempted=True,
++                             signal_returned=False)
++                kill_events.append(event)
++                signal.pidfd_send_signal(fd, signal.SIGKILL)
++                event["signal_returned"] = True
++                signalled_children.add(identity)
++            except ProcessLookupError:
++                # The subsequent wait4/P_ALL result remains the authority.
++                pass
++            finally:
++                if fd is not None:
++                    os.close(fd)
++
++    def drain_owned():
++        nonlocal empty, live_seen, unexpected_live_seen
++        while True:
++            state, child = child_snapshot()
++            if state == "ECHILD":
++                empty = True
++                return
++            if state != "WAITABLE":
++                live_seen = True
++                if reaped:
++                    unexpected_live_seen = True
++            if time.monotonic() >= cleanup_deadline:
++                return
++            if state == "WAITABLE":
++                collect(child, process is not None and child == process.pid and not reaped)
++                continue
++            kill_owned_children()
++            time.sleep(min(.01, max(0., cleanup_deadline-time.monotonic())))
++
+     try:
+         logs = [(directory / name).open("xb") for name in ("STDOUT.log", "STDERR.log")]
+         process = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=logs[0], stderr=logs[1],
+@@ -96,33 +199,28 @@
+         while not select.select([pidfd], [], [], .02)[0]:
+             if time.monotonic() - started >= wall_seconds:
+                 timed_out = True
+-                signal.pidfd_send_signal(pidfd, signal.SIGKILL)
+                 break
+-        if select.select([pidfd], [], [], cleanup_seconds)[0]:
++        cleanup_deadline = time.monotonic() + cleanup_seconds
++        if time.monotonic() - started > wall_seconds:
++            timed_out = True
++        if timed_out:
++            stop_leader("wall_deadline")
++        remaining = max(0., cleanup_deadline-time.monotonic())
++        if select.select([pidfd], [], [], remaining)[0]:
+             collect(process.pid, True)
+         else:
+             raise TimeoutError("owned leader death not acknowledged")
+-        until = time.monotonic() + cleanup_seconds
+-        while True:
+-            state, pid = child_snapshot()
+-            if state == "ECHILD":
+-                empty = True; break
+-            if state == "WAITABLE":
+-                collect(pid); continue
+-            live_seen = True
+-            if time.monotonic() >= until:
+-                break
+-            time.sleep(.01)
++        drain_owned()
+     except BaseException:
+         errors.append(traceback.format_exc())
+-        if process is not None and not reaped and pidfd is not None:
+-            try:
+-                signal.pidfd_send_signal(pidfd, signal.SIGKILL)
+-                if select.select([pidfd], [], [], cleanup_seconds)[0]:
+-                    collect(process.pid, True)
+-            except BaseException:
+-                errors.append(traceback.format_exc())
++        if cleanup_deadline is None:
++            cleanup_deadline = time.monotonic() + cleanup_seconds
+         try:
++            stop_leader("supervisor_exception")
++            drain_owned()
++        except BaseException:
++            errors.append(traceback.format_exc())
++        try:
+             empty = child_snapshot()[0] == "ECHILD"
+         except BaseException:
+             errors.append(traceback.format_exc())
+@@ -141,10 +239,13 @@
+     complete = reaped and empty
+     result = dict(schema="hepta-single-science-owner-process-v1", child_reaped=reaped,
+         all_children_absent_echild=empty, live_child_observed=live_seen,
+-        unexpected_descendants=len(rows) > 1 or live_seen, waited=rows,
++        unexpected_descendants=len(rows) > 1 or unexpected_live_seen, waited=rows,
+         waited_cpu_prefix_seconds=waited, scientific_cpu_seconds=waited if complete else None,
+         scientific_cost_complete=complete, child_exit_code=child_exit, child_signal=child_signal,
+         timed_out=timed_out, cleanup_certain=complete and not errors, errors=errors,
++        cleanup_signals=kill_events, cleanup_scope="owned leader session group plus verified adopted-child pidfds; P_ALL ECHILD required",
++        parent_death_binding="child pre-exec PR_SET_PDEATHSIG SIGKILL plus parent identity race check",
++        GPU_driver_completion_proven=False,
+         wall_seconds=time.monotonic() - started)
+     write(directory / "PROCESS_RESULT.json", result)
+     return result
+--- bbd6/execution/owner.py
++++ self_audit/execution/owner.py
+@@ -19,11 +19,12 @@
+ OWNER = BASE/"owner"
+ OWNER_STATUS = "FROZEN_FOR_ONE_PUBLIC_ADAROUND4_CUDA_OWNER"
+ SCIENCE_STATUS = "FROZEN_FOR_ONE_PUBLIC_ADAROUND4_RESTRICTED_EXECUTION"
+-OWNER_FILES = ("execution/owner.py","execution/observer.py","execution/entry.py","execution/supervisor64.py")
++OWNER_FILES = ("execution/owner.py","execution/observer.py","execution/entry.py","execution/supervisor64.py","execution/closed_prefix.py")
+ LIMITS = {"science_cpu":[1800,1805],"science_wall":1800,"cleanup":5,
+           "owner_CPU":1850,"owner_wall":1900,"whole_CPU":1860,"whole_wall":1920,
+-          "AS":"unlimited","FSIZE":67108864,"closed_evidence_bytes":67108864,
+-          "archive_bytes":67108864,"stream_bytes_each":1048576,"minimum_free_bytes":536870912}
++          "AS":"unlimited","FSIZE":67108864,"science_evidence_bytes":58720256,
++          "control_evidence_bytes":4194304,"closed_evidence_bytes":62914560,
++          "archive_bytes":65011712,"stream_bytes_each":1048576,"minimum_free_bytes":536870912}
+ 
+ 
+ def pin(raw):
+@@ -123,7 +124,7 @@
+             time.monotonic()-started>LIMITS["owner_wall"]):
+             raise TimeoutError("owner total CPU/wall including archive")
+     # No recursive read or archive of potentially live scientific writers.
+-    if process["cleanup_certain"] and not process["unexpected_descendants"]:
++    if process["cleanup_certain"]:
+         try:
+             for name,raw in (("REQUEST.original.json",qraw),("SCIENTIFIC_PROTOCOL.original.json",science_raw),
+                              ("OWNER_PROTOCOL.original.json",owner_raw)):
+@@ -159,17 +160,28 @@
+             for name in ("STDOUT.log","STDERR.log","PROCESS_RESULT.json","REQUEST.original.json",
+                          "SCIENTIFIC_PROTOCOL.original.json","OWNER_PROTOCOL.original.json"):
+                 path=OWNER/name;raw_file(path,1048576);paths.append(path)
+-            if len(paths)>2300 or sum(x.stat().st_size for x in paths)>LIMITS["closed_evidence_bytes"]:
+-                raise ValueError("whole closed evidence ceiling")
++            # Child handles are closed. Actual extents include journal/final
++            # metadata, not only tensor payload estimates.
++            science_size=sum(x.stat().st_size for x in paths if x.is_relative_to(sd))
++            control_size=sum(x.stat().st_size for x in paths if not x.is_relative_to(sd))
++            if (len(paths)>2300 or science_size>LIMITS["science_evidence_bytes"] or
++                control_size>LIMITS["control_evidence_bytes"] or
++                science_size+control_size>LIMITS["closed_evidence_bytes"]):
++                raise ValueError("actual closed science/control evidence ceilings")
+             members={}
+             for path in paths:
+                 budget();members[str(path.relative_to(OWNER))]=pin(raw_file(path,16<<20 if path.suffix==".bin" else 3<<20))
+             zpath=OWNER/"RESULTS.zip"
+-            with zipfile.ZipFile(zpath,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
++            member_raw=(json.dumps(members,sort_keys=True,separators=(",",":"))+"\n").encode()
++            if len(member_raw)>1048576:raise ValueError("bounded archive member metadata")
++            with zipfile.ZipFile(zpath,"x",compression=zipfile.ZIP_STORED) as z:
+                 for path in paths:
+                     budget();z.write(path,str(path.relative_to(OWNER)))
+-                z.writestr("ARTIFACT_MEMBERS.json",json.dumps(members,sort_keys=True,separators=(",",":"))+"\n")
++                z.writestr("ARTIFACT_MEMBERS.json",member_raw)
+             with zpath.open("rb") as stream:os.fsync(stream.fileno())
++            directory_fd=os.open(OWNER,os.O_RDONLY|os.O_DIRECTORY)
++            try:os.fsync(directory_fd)
++            finally:os.close(directory_fd)
+             if zpath.stat().st_size>LIMITS["archive_bytes"]:raise ValueError("archive size")
+             with zipfile.ZipFile(zpath) as z:
+                 if (len(z.infolist())!=len(members)+1 or z.testzip() is not None or
+--- bbd6/execution/observer.py
++++ self_audit/execution/observer.py
+@@ -40,7 +40,7 @@
+         BASE/"external",remaining,child_cpu=(1850,1855),cleanup_seconds=5)
+     result={"schema":"hepta.adaround.external-wait4.v1","request_id":IDENTITY,
+             "request_sha256":request_sha,"owner_process":process,
+-            "writer_closed":process["cleanup_certain"] and not process["unexpected_descendants"],
++            "writer_closed":process["cleanup_certain"],
+             "owner_final":None,"owner_final_pin":None,"qualified_before_export":False,
+             "cost_scope":"Wait4 includes the complete owner and its waited science. Never add inner CPU again."}
+     progress["returned_external_wait4"]=result
+@@ -55,6 +55,7 @@
+                 result["owner_final"]=json.loads(body)
+                 result["qualified_before_export"]=bool(
+                     process["child_exit_code"]==0 and not process["timed_out"] and
++                    not process["unexpected_descendants"] and
+                     result["owner_final"]["status"]=="SUCCEEDED" and
+                     result["owner_final"]["process"]["cleanup_certain"] and
+                     not result["owner_final"]["process"]["unexpected_descendants"])
+--- bbd6/execution/entry.py
++++ self_audit/execution/entry.py
+@@ -69,6 +69,43 @@
+             "scientific_state":"NOT_YET_OBSERVED","writer_closed":False,
+             "files":{},"progress":progress,"error":None}
+     external=None
++    def whole_budget():
++        u=resource.getrusage(resource.RUSAGE_SELF)
++        waited=0. if external is None else external["owner_process"]["waited_cpu_prefix_seconds"]
++        if u.ru_utime+u.ru_stime+waited>1860 or time.monotonic()-STARTED>1920:
++            raise TimeoutError("whole entry CPU/wall including closed export")
++    def export_fixed(relative,target,total,expected=None):
++        whole_budget()
++        path=BASE/relative
++        st=path.lstat()
++        if not stat.S_ISREG(st.st_mode) or st.st_nlink!=1 or st.st_size>LIMIT:
++            raise ValueError("fixed closed export")
++        raw=path.read_bytes()
++        if len(raw)!=st.st_size:raise ValueError("export source extent")
++        if expected is not None and pin(raw)!=expected:
++            raise ValueError("closed archive differs from owner whole pin")
++        total+=len(raw)
++        if total>LIMIT-(1<<20):raise ValueError("reserve final export metadata")
++        result["files"][target]=write(EXPORT/target,raw)
++        whole_budget()
++        return total
++    def retain_closed_failure():
++        if progress.get("closed_prefix_collection_attempted"):
++            raise ValueError("one closed-prefix collection; no retry")
++        progress["closed_prefix_collection_attempted"]=True
++        if external is None or not external["writer_closed"]:
++            raise ValueError("known closed writer required for failure archive")
++        if "ada_closed_prefix" in sys.modules:raise ValueError("preloaded recovery collector")
++        spec=importlib.util.spec_from_file_location("ada_closed_prefix",SOURCE/"execution/closed_prefix.py")
++        collector=importlib.util.module_from_spec(spec);spec.loader.exec_module(collector)
++        recovered=collector.recover(BASE,SOURCE,q,qraw,external,whole_budget)
++        result["recovered_closed_prefix"]=recovered
++        total=export_fixed("RECOVERED_CLOSED_PREFIX.zip","RECOVERED_CLOSED_PREFIX.zip",0,
++                           {"bytes":recovered["bytes"],"sha256":recovered["sha256"]})
++        for name in ("EXTERNAL_PROCESS_RETURNED.json","EXTERNAL_WAIT4.json"):
++            if (BASE/name).exists():
++                total=export_fixed(name,name,total)
++        result["status"]="FAILED_CLOSED_PREFIX_RETAINED"
+     try:
+         if "ada_observer" in sys.modules:raise ValueError("preloaded observer")
+         spec=importlib.util.spec_from_file_location("ada_observer",SOURCE/"execution/observer.py")
+@@ -79,28 +116,38 @@
+         # The unknown branch exports only this entry's own diagnosis. It never
+         # opens the owner directory, its streams or scientific partial files.
+         if external["writer_closed"]:
+-            names=("owner/RESULTS.zip","owner/OWNER_FINAL.json","owner/PROCESS_RESULT.json",
+-                   "EXTERNAL_PROCESS_RETURNED.json","EXTERNAL_WAIT4.json")
+-            total=0
+-            for relative in names:
+-                path=BASE/relative
+-                if not path.exists():continue
+-                st=path.lstat()
+-                if not stat.S_ISREG(st.st_mode) or st.st_size>LIMIT:raise ValueError("fixed closed export")
+-                raw=path.read_bytes()
+-                if len(raw)!=st.st_size:raise ValueError("export source extent")
+-                total+=len(raw)
+-                if total>LIMIT-(1<<20):raise ValueError("reserve final export metadata")
+-                target=relative.replace("/","__")
+-                result["files"][target]=write(EXPORT/target,raw)
+             if external["qualified_before_export"]:
++                names=("owner/RESULTS.zip","owner/OWNER_FINAL.json","owner/PROCESS_RESULT.json",
++                       "EXTERNAL_PROCESS_RETURNED.json","EXTERNAL_WAIT4.json")
++                total=0
++                for relative in names:
++                    path=BASE/relative
++                    if not path.exists():raise ValueError("complete owner export missing")
++                    expected=None
++                    if relative=="owner/RESULTS.zip":
++                        a=external["owner_final"]["archive"]
++                        expected={"bytes":a["bytes"],"sha256":a["sha256"]}
++                    total=export_fixed(relative,relative.replace("/","__"),total,expected)
+                 result["status"]="COMPLETE"
++            else:
++                retain_closed_failure()
+         else:
+             result["status"]="UNKNOWN_WRITER_CLEANUP"
+     except BaseException as exc:
+         result["error"]={"type":type(exc).__name__,"message":str(exc),
+                          "traceback":traceback.format_exc(limit=12)}
+-        if progress.get("owner_dispatch_attempted") and external is None:
++        if external is None and progress.get("returned_external_wait4") is not None:
++            external=progress["returned_external_wait4"]
++            result["writer_closed"]=external["writer_closed"]
++        if external is not None and external["writer_closed"]:
++            result["scientific_state"]="KNOWN_CLOSED"
++            # A receipt-write failure after returned wait4 does not erase that
++            # closure proof. Collect once only if no export/recovery has begun.
++            if not result["files"] and not progress.get("closed_prefix_collection_attempted"):
++                try:retain_closed_failure()
++                except BaseException as tail:
++                    result["closed_recovery_error"]={"type":type(tail).__name__,"message":str(tail)}
++        elif progress.get("owner_dispatch_attempted"):
+             result["scientific_state"]="UNKNOWN"
+     usage=resource.getrusage(resource.RUSAGE_SELF)
+     self_cpu=usage.ru_utime+usage.ru_stime
+@@ -119,11 +166,20 @@
+                                         time.monotonic()-STARTED>1920):
+         result["status"]="FAILED"
+         result["final_whole_budget_exceeded"]=True
+-    result["files"]["ENTRY_FINAL.json"]=write(EXPORT/"ENTRY_FINAL.json",encode(result))
++    final_raw=encode(result)
++    if len(final_raw)>1<<19:raise ValueError("reserved entry-final extent")
++    result["files"]["ENTRY_FINAL.json"]=write(EXPORT/"ENTRY_FINAL.json",final_raw)
+     manifest={"schema":"hepta-artifact-manifest-v1","request_id":IDENTITY,
+               "files":[{"path":name,**value} for name,value in sorted(result["files"].items())]}
+-    write(EXPORT/"ARTIFACT_MANIFEST.json",encode(manifest))
++    manifest_raw=encode(manifest)
++    if len(manifest_raw)>1<<19:raise ValueError("reserved export-manifest extent")
++    write(EXPORT/"ARTIFACT_MANIFEST.json",manifest_raw)
++    # Every export is already close/fsynced. This actual final extent gate
++    # includes archive framing and both final metadata files.
++    observed_export_bytes=sum(path.lstat().st_size for path in EXPORT.iterdir())
++    if observed_export_bytes>LIMIT:raise ValueError("actual complete export extent")
+     print(json.dumps({"status":result["status"],"files":len(result["files"]),
++                      "observed_export_bytes":observed_export_bytes,
+                       "cost":result["cost_before_final_metadata"]},sort_keys=True),flush=True)
+     return 0 if result["status"]=="COMPLETE" else 1
+ 
+--- bbd6/execution/closed_prefix.py
++++ self_audit/execution/closed_prefix.py
+@@ -0,0 +1,151 @@
++"""DRAFT fixed AdaRound failure-prefix archive after proven P_ALL closure.
++
++This function never dispatches a process, imports numerical code, reads inputs,
++or traverses a possibly live writer. The frozen entry supplies only the actual
++returned supervisor proof. A recovered archive is diagnostic, never success.
++"""
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++import stat
++import zipfile
++
++SCIENCE_CAP=56<<20
++CONTROL_CAP=4<<20
++ARCHIVE_CAP=62<<20
++MAX_FILES=2300
++
++
++def pin(raw):
++    return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
++
++
++def fsync_directory(path):
++    fd=os.open(path,os.O_RDONLY|os.O_DIRECTORY)
++    try:os.fsync(fd)
++    finally:os.close(fd)
++
++
++def read_prefix(path,cap,budget):
++    budget()
++    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
++    try:
++        before=os.fstat(fd)
++        if not stat.S_ISREG(before.st_mode) or before.st_nlink!=1:
++            raise ValueError("closed regular one-link file required")
++        parts=[];count=0
++        with os.fdopen(fd,"rb",closefd=False) as stream:
++            while count<min(before.st_size,cap):
++                budget()
++                part=stream.read(min(1<<20,min(before.st_size,cap)-count))
++                if not part:raise OSError("short closed prefix")
++                parts.append(part);count+=len(part)
++        after=os.fstat(fd)
++        if any(getattr(before,k)!=getattr(after,k) for k in
++               ("st_dev","st_ino","st_size","st_mtime_ns","st_ctime_ns")):
++            raise ValueError("closed prefix identity changed")
++        raw=b"".join(parts)
++        return raw,{"observed_file_bytes":before.st_size,"retained_bytes":len(raw),
++                    "full_file_retained":len(raw)==before.st_size,
++                    "retained_sha256":hashlib.sha256(raw).hexdigest()}
++    finally:os.close(fd)
++
++
++def recover(base,source,request,request_raw,external,budget):
++    process=external["owner_process"]
++    if not (external["writer_closed"] and process["cleanup_certain"] and
++            process["child_reaped"] and process["all_children_absent_echild"]):
++        raise ValueError("actual external wait4/P_ALL closure required")
++    if (type(request_raw) is not bytes or len(request_raw)>65536 or
++        hashlib.sha256(request_raw).hexdigest()!=external["request_sha256"] or
++        json.loads(request_raw)!=request):
++        raise ValueError("exact original request for recovery")
++    base,source=Path(base),Path(source)
++    owner=base/"owner";science=owner/"science"
++    out=base/"RECOVERED_CLOSED_PREFIX.zip"
++    entries=[]
++    if owner.exists():
++        if owner.is_symlink() or not stat.S_ISDIR(owner.lstat().st_mode):
++            raise ValueError("fixed closed owner directory")
++        if science.exists():
++            if science.is_symlink() or not stat.S_ISDIR(science.lstat().st_mode):
++                raise ValueError("fixed closed scientific directory")
++            if not {p.name for p in science.iterdir()}<={"arrays","EVENTS.jsonl","RETENTION_INDEX.json","RESULT.json"}:
++                raise ValueError("fixed science names")
++            arrays=science/"arrays"
++            if arrays.exists():
++                if arrays.is_symlink() or not stat.S_ISDIR(arrays.lstat().st_mode):
++                    raise ValueError("fixed sidecar directory")
++                for path in sorted(arrays.iterdir()):
++                    if not re.fullmatch(r"[0-9]{6}\.bin",path.name):
++                        raise ValueError("fixed sidecar name")
++                    entries.append(("science/"+str(path.relative_to(science)),path,16<<20,True))
++            for name in ("EVENTS.jsonl","RETENTION_INDEX.json","RESULT.json"):
++                if (science/name).exists():
++                    entries.append(("science/"+name,science/name,3<<20,True))
++        for name in ("STDOUT.log","STDERR.log","PROCESS_RESULT.json","OWNER_FINAL.json",
++                     "REQUEST.original.json","SCIENTIFIC_PROTOCOL.original.json","OWNER_PROTOCOL.original.json"):
++            if (owner/name).exists():
++                entries.append(("owner/"+name,owner/name,1<<20,False))
++    # Preserve exact immutable source, even when the terminated owner never
++    # reached its own source-copy/archive phase. No data/weight file is read.
++    protocol_paths=(("PROTOCOL.json","scientific_protocol"),("OWNER_PROTOCOL.json","owner_protocol"))
++    protocols=[]
++    for name,key in protocol_paths:
++        raw,info=read_prefix(source/name,131072,budget)
++        if not info["full_file_retained"] or pin(raw)!=request[key]:
++            raise ValueError("recovery frozen protocol")
++        protocols.append(json.loads(raw))
++        entries.append(("frozen_source/"+name,source/name,131072,False))
++    expected_sources={**protocols[0]["source_files"],**protocols[1]["source_files"]}
++    for name,expected in expected_sources.items():
++        raw,info=read_prefix(source/name,1048576,budget)
++        if not info["full_file_retained"] or pin(raw)!=expected:
++            raise ValueError("recovery frozen source")
++        entries.append(("frozen_source/"+name,source/name,1048576,False))
++    if len(entries)>MAX_FILES or len({e[0] for e in entries})!=len(entries):
++        raise ValueError("bounded unique recovery inventory")
++    counts={"science_bytes":0,"control_bytes":len(request_raw)}
++    inventory={"REQUEST.original.json":{**pin(request_raw),"observed_file_bytes":len(request_raw),
++               "retained_bytes":len(request_raw),"full_file_retained":True,
++               "retained_sha256":hashlib.sha256(request_raw).hexdigest(),"diagnostic_prefix":True}}
++    budget()
++    with zipfile.ZipFile(out,"x",compression=zipfile.ZIP_STORED) as z:
++        z.writestr("REQUEST.original.json",request_raw)
++        for name,path,cap,is_science in entries:
++            k="science_bytes" if is_science else "control_bytes"
++            remaining=(SCIENCE_CAP if is_science else CONTROL_CAP)-counts[k]
++            if remaining<0:raise ValueError("recovery byte accounting")
++            # A bounded partial physical write can exceed the sink's last
++            # acknowledged count. Preserve the actual available prefix, label
++            # truncation explicitly, and never promote this archive to success.
++            raw,info=read_prefix(path,min(cap,remaining),budget)
++            counts[k]+=len(raw)
++            budget();z.writestr(name,raw)
++            inventory[name]={**pin(raw),**info,"diagnostic_prefix":True}
++        description={"schema":"hepta.adaround.closed-failure-prefix.v1",
++                     "status":"DIAGNOSTIC_ONLY_NOT_SCIENCE_SUCCESS",
++                     "request_sha256":external["request_sha256"],
++                     "writer_closure":process,"entries":inventory,"counts":counts,
++                     "scientific_arrays_decoded":False,"training_reexecuted":False}
++        raw=(json.dumps(description,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
++        if len(raw)>1<<20:raise ValueError("recovery manifest byte reserve")
++        z.writestr("CLOSED_PREFIX_MANIFEST.json",raw)
++    with out.open("rb") as stream:os.fsync(stream.fileno())
++    fsync_directory(base)
++    if out.stat().st_size>ARCHIVE_CAP:raise ValueError("actual closed recovery archive extent")
++    with zipfile.ZipFile(out) as z:
++        if z.testzip() is not None or set(z.namelist())!=set(inventory)|{"CLOSED_PREFIX_MANIFEST.json"}:
++            raise ValueError("recovery archive CRC/inventory")
++        for name,expected in inventory.items():
++            budget()
++            if pin(z.read(name))!={"bytes":expected["bytes"],"sha256":expected["sha256"]}:
++                raise ValueError("recovery member identity")
++    raw,info=read_prefix(out,ARCHIVE_CAP,budget)
++    if not info["full_file_retained"]:raise ValueError("recovery archive full identity")
++    budget()
++    return {"path":str(out),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),
++            "members":len(inventory)+1,"counts":counts,
++            "status":"DIAGNOSTIC_ONLY_NOT_SCIENCE_SUCCESS"}

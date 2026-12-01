@@ -51,7 +51,7 @@
     },
     "source/retention.py": {
       "bytes": 14275,
-      "sha256": "9209e35d218a7d8a3e2ec940a76d9a4152bb4f67aa4ea6c7e06d20b65349f822"
+      "sha256": "01e94e48002fc3df113f987e9ac051a1b333ec7ed204047debb000ed32efb12c"
     },
     "source/runtime_profile.py": {
       "bytes": 6060,
@@ -120,14 +120,17 @@
     "test": "20 complete500x10 logits frames,10000labels/predictions,exact correct counts and perclass",
     "sink": "Implemented source/retention.py DRAFT, not executed or qualified; synchronous raw sidecars and fsynced journal; actual returned state before assertions; bounded partial writes explicit",
     "hard_failure": "retain last acknowledged prefix; unreturned/unsaved tail unknown; never retry/continue the optimizer",
-    "normal_content_cap_bytes": 62914560,
+    "normal_content_cap_bytes": 54525952,
     "failure_and_final_reserved_bytes": 4194304,
     "large_targets": "Actual whole-word identities only; full target/prefix arrays not retained",
     "actual_status": "IMPLEMENTED_SOURCE_ONLY_NOT_RUN; no new tensors/checkpoints exist",
     "index_block_word_type": "actual torch.int64 words; 50 disjoint blocks of 1000x64 if COMPLETE",
     "array_sidecar_bytes_max": 16777216,
     "journal_bytes_max": 3145728,
-    "identity_only_bytes_max": 134217728
+    "identity_only_bytes_max": 134217728,
+    "scientific_files_total_cap_bytes": 58720256,
+    "envelope_reserve_bytes": 8388608,
+    "reserve_scope": "52MiB normal +4MiB emergency/final science; separate4MiB control/source/logs; <=1MiB archive manifest plus <=1MiB ZIP framing reserve; <=1MiB external receipts and <=1MiB final export metadata. Entire exported directory remains <=64MiB after close/fsync/stat."
   },
   "runtime": {
     "status": "DRAFT_SOURCE_IMPLEMENTED_NO_RUNTIME_EXECUTION",
@@ -135,10 +138,10 @@
     "author_runtime_reproduced": false,
     "basis": "Predeclared existing immutable provider image and observed Python/Torch releases; NumPy2 API admission plus actual version and implementation identity recorded before arrays. Not the author's unknown numeric environment.",
     "unresolved": [
-      "Review complete new sink/runtime/worker/owner code",
-      "Actual formal image/source/once-only provider binding not built or dispatched",
-      "Actual input bodies and data-delivery receipt not yet materialized",
-      "Actual syntax/API/runtime not exercised by this draft"
+      "Root review of this author self-audit revision; no independent peer or execution qualification inferred",
+      "Formal new task image/source/once-only provider request and separately bounded input delivery not built",
+      "Exact val_idx and official archive/six member bodies not materialized in this phase",
+      "New source syntax/API/runtime not exercised; no new controls or training authorized"
     ],
     "all_cuda_primitives_counted": false,
     "GPU_active_kernel_time_measured": false,
@@ -164,15 +167,16 @@
         "sha256": "64d25c1a3b1d0dd5775ba201f353854b901f823d6811c8b1ce3a6cdd43573257"
       },
       "derived": {
-        "bytes": 8837,
-        "sha256": "89ea5ba419414174481b9b6d97f548731f3ec307121ab03799b0d6473c2b5332"
+        "bytes": 13858,
+        "sha256": "5312c16dcac0c1c28439065b047c42c1dc9cfe6d11ee5509468d4a739e095b32"
       },
-      "executable_delta": "FSIZE 1GiB -> 64MiB only",
+      "executable_delta": "FSIZE64MiB plus explicit parent-death binding and bounded owned-session/adopted-child kill/reap; bbd6 leader-only cleanup is preserved as superseded source, not run.",
       "called_function": "supervise",
       "legacy_functions_not_called": [
         "inventory",
         "model_job"
-      ]
+      ],
+      "scope": "Cooperative fixed source, not hostile sandbox or GPU-driver kill certificate"
     },
     "implementation_identity": "Seven declared Python/extension files are observed and durably recorded before arrays, then required unchanged after; not a prequalified transitive compiler/runtime closure.",
     "numpy_policy": "Predeclared NumPy major2 on the immutable intended image; actual exact metadata/loaded version retained before arrays. No install or version fallback."
@@ -191,7 +195,10 @@
     "host_memory_hard_enforcement": "not yet configured or claimed; final GPU owner/provider profile must specify its actual memory boundary",
     "owner_CPU_seconds": 1850,
     "owner_wall_seconds": 1900,
-    "owner_export_includes": "All known-closed sidecar reads/hashes, original source preservation, full ZIP CRC/member readback before owner gate; outer includes owner final write/exit and export before whole gate."
+    "owner_export_includes": "All known-closed sidecar reads/hashes, frozen source, uncompressed ZIP close/fsync/stat and complete CRC/member readback. Outer includes owner wait4/P_ALL cleanup and export; failed known-closed owner may use one diagnostic fixed-path prefix collector under the same budget.",
+    "scientific_output_bytes": 58720256,
+    "archive_bytes": 65011712,
+    "fixed_final_export_metadata_reserve_bytes": 1048576
   },
   "relationship_to_CIFAR5": {
     "frozen_source_commit": "63e65d6e51e47357c49cd4f596d09a5d3b8d6d21",
@@ -208,7 +215,7 @@
     "all_inputs_improvement": false
   },
   "dispatch_blockers": [
-    "Root/source review of complete new DRAFT",
+    "Root review of author self-audit envelope changes; original review does not certify new cleanup",
     "Static syntax parse of newly added modules when lawful execution environment returns; no training or controls implied",
     "Exact original val_idx and official archive with six member identities materialized via an independently authorized data delivery",
     "Final formal account/image/source binding with one new request; actual permission is not inferred from old Qwen or CIFAR",

@@ -40,7 +40,7 @@ def run(request_path,request_sha,outer_wall_started,progress):
         BASE/"external",remaining,child_cpu=(1850,1855),cleanup_seconds=5)
     result={"schema":"hepta.adaround.external-wait4.v1","request_id":IDENTITY,
             "request_sha256":request_sha,"owner_process":process,
-            "writer_closed":process["cleanup_certain"] and not process["unexpected_descendants"],
+            "writer_closed":process["cleanup_certain"],
             "owner_final":None,"owner_final_pin":None,"qualified_before_export":False,
             "cost_scope":"Wait4 includes the complete owner and its waited science. Never add inner CPU again."}
     progress["returned_external_wait4"]=result
@@ -55,6 +55,7 @@ def run(request_path,request_sha,outer_wall_started,progress):
                 result["owner_final"]=json.loads(body)
                 result["qualified_before_export"]=bool(
                     process["child_exit_code"]==0 and not process["timed_out"] and
+                    not process["unexpected_descendants"] and
                     result["owner_final"]["status"]=="SUCCEEDED" and
                     result["owner_final"]["process"]["cleanup_certain"] and
                     not result["owner_final"]["process"]["unexpected_descendants"])

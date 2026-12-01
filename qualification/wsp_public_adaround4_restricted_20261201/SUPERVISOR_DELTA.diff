@@ -1,5 +1,210 @@
---- reference/gpu_owner.original.py.txt
+--- original_qwen_gpu_owner.py
 +++ execution/supervisor64.py
-@@
+@@ -1,9 +1,9 @@
+-"""Derived public-model GPU worker owner; ordinary bounded evaluation only.
++"""DRAFT ordinary AdaRound CUDA supervisor with owned-process cleanup.
+ 
+-This profile deliberately requires unlimited inherited virtual address space
+-for CUDA and allows the pinned 988 MB public safetensors input file. It is not
+-the earlier 2 GiB-address-space/32 MiB-file qualification and does not exercise
+-private runtime interruption or recovery.
++Only supervise is invoked. Derived from the original ordinary public GPU owner,
++with 64 MiB FSIZE, parent-death binding, and bounded owned-child kill/reap.
++The unused legacy inventory/model_job below are not this profile. This is
++cooperative fixed-source supervision, not a hostile-process or GPU-driver fence.
+ """
+ import ctypes
+ import errno
+@@ -63,16 +63,29 @@
+         raise ValueError("inherited CPU hard limit cannot establish child contract")
+     directory = Path(directory); directory.mkdir(parents=True, exist_ok=False)
+     logs = [None, None]; process = None; pidfd = None
+-    reaped = False; empty = False; timed_out = False; live_seen = False
++    reaped = False; empty = False; timed_out = False; live_seen = False; unexpected_live_seen = False
+     waited = 0.; rows = []; errors = []; child_exit = None; child_signal = None
++    parent_pid = os.getpid()
++    cleanup_deadline = None
++    kill_events = []
++    signalled_children = set()
+     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", OPENBLAS_NUM_THREADS="1",
+                OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", NUMEXPR_NUM_THREADS="1")
+ 
+     def limits():
++        # Close the parent-death race before exec. This is an additional guard;
++        # pidfd/wait4/P_ALL below, not this declaration, establishes cleanup.
++        if libc.prctl(1, signal.SIGKILL, 0, 0, 0) != 0:
++            raise OSError(ctypes.get_errno(), "PR_SET_PDEATHSIG")
++        death_signal = ctypes.c_int()
++        if libc.prctl(2, ctypes.byref(death_signal), 0, 0, 0) != 0 or death_signal.value != signal.SIGKILL:
++            raise RuntimeError("parent-death signal acknowledgement missing")
++        if os.getppid() != parent_pid:
++            os._exit(125)
+         resource.setrlimit(resource.RLIMIT_CPU, child_cpu)
+         if resource.getrlimit(resource.RLIMIT_AS) != (resource.RLIM_INFINITY, resource.RLIM_INFINITY):
+             raise ValueError("public CUDA profile requires unlimited inherited virtual address space")
 -        resource.setrlimit(resource.RLIMIT_FSIZE, (1 << 30, 1 << 30))
 +        resource.setrlimit(resource.RLIMIT_FSIZE, (64 << 20, 64 << 20))
+         os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+ 
+     def collect(pid, leader=False):
+@@ -88,6 +101,96 @@
+             child_signal = os.WTERMSIG(status) if os.WIFSIGNALED(status) else None
+             process.returncode = child_exit if child_signal is None else -child_signal
+ 
++    def stop_leader(reason):
++        if process is None or reaped:
++            return
++        if len(kill_events) >= 256:
++            raise RuntimeError("bounded cleanup signal record")
++        event = dict(reason=reason, kind="owned_session_group", leader=process.pid,
++                     group_signal_attempted=True, group_signal_returned=False,
++                     leader_pidfd_signal_returned=False)
++        kill_events.append(event)
++        # The unreaped Popen leader owns this start_new_session group. Do not
++        # signal a numeric group after reaping the leader and permitting reuse.
++        try:
++            os.killpg(process.pid, signal.SIGKILL)
++            event["group_signal_returned"] = True
++        except ProcessLookupError:
++            event["group_already_absent"] = True
++        if pidfd is not None:
++            try:
++                signal.pidfd_send_signal(pidfd, signal.SIGKILL)
++                event["leader_pidfd_signal_returned"] = True
++            except ProcessLookupError:
++                event["leader_already_dead"] = True
++
++    def kill_owned_children():
++        nonlocal unexpected_live_seen
++        # This stdlib owner has one thread. Inspect only its own direct/adopted
++        # children, never a host-wide registry or a scientific output directory.
++        with open("/proc/self/task/%d/children" % os.getpid(), "rb") as stream:
++            raw = stream.read(65537)
++        tokens = raw.split()
++        if len(raw) > 65536 or len(tokens) > 128 or any(not x.isdigit() for x in tokens):
++            raise RuntimeError("bounded owned-child metadata")
++        for token in tokens:
++            if time.monotonic() >= cleanup_deadline:
++                return
++            child = int(token)
++            if child <= 0:
++                raise RuntimeError("owned-child pid")
++            if process is None or child != process.pid:
++                unexpected_live_seen = True
++            if len(kill_events) >= 256:
++                raise RuntimeError("bounded cleanup signal record")
++            fd = None
++            try:
++                fd = os.pidfd_open(child, 0)
++                with open("/proc/%d/stat" % child, "rb") as stream:
++                    raw_stat = stream.read(8193)
++                if len(raw_stat) > 8192 or not raw_stat.startswith(str(child).encode()+b" ("):
++                    raise RuntimeError("bounded owned-child stat")
++                fields = raw_stat.rsplit(b")", 1)[1].split()
++                if len(fields) < 20 or int(fields[1]) != os.getpid():
++                    raise RuntimeError("child ownership changed before signal")
++                identity = (child, int(fields[19]))
++                if identity in signalled_children:
++                    continue
++                # Do not signal an unrelated process group. Escaped sessions
++                # are still killed by their own verified adopted-child pidfd.
++                event = dict(kind="owned_direct_or_adopted_pidfd", pid=child,
++                             starttime_ticks=int(fields[19]), signal_attempted=True,
++                             signal_returned=False)
++                kill_events.append(event)
++                signal.pidfd_send_signal(fd, signal.SIGKILL)
++                event["signal_returned"] = True
++                signalled_children.add(identity)
++            except ProcessLookupError:
++                # The subsequent wait4/P_ALL result remains the authority.
++                pass
++            finally:
++                if fd is not None:
++                    os.close(fd)
++
++    def drain_owned():
++        nonlocal empty, live_seen, unexpected_live_seen
++        while True:
++            state, child = child_snapshot()
++            if state == "ECHILD":
++                empty = True
++                return
++            if state != "WAITABLE":
++                live_seen = True
++                if reaped:
++                    unexpected_live_seen = True
++            if time.monotonic() >= cleanup_deadline:
++                return
++            if state == "WAITABLE":
++                collect(child, process is not None and child == process.pid and not reaped)
++                continue
++            kill_owned_children()
++            time.sleep(min(.01, max(0., cleanup_deadline-time.monotonic())))
++
+     try:
+         logs = [(directory / name).open("xb") for name in ("STDOUT.log", "STDERR.log")]
+         process = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=logs[0], stderr=logs[1],
+@@ -96,33 +199,28 @@
+         while not select.select([pidfd], [], [], .02)[0]:
+             if time.monotonic() - started >= wall_seconds:
+                 timed_out = True
+-                signal.pidfd_send_signal(pidfd, signal.SIGKILL)
+                 break
+-        if select.select([pidfd], [], [], cleanup_seconds)[0]:
++        cleanup_deadline = time.monotonic() + cleanup_seconds
++        if time.monotonic() - started > wall_seconds:
++            timed_out = True
++        if timed_out:
++            stop_leader("wall_deadline")
++        remaining = max(0., cleanup_deadline-time.monotonic())
++        if select.select([pidfd], [], [], remaining)[0]:
+             collect(process.pid, True)
+         else:
+             raise TimeoutError("owned leader death not acknowledged")
+-        until = time.monotonic() + cleanup_seconds
+-        while True:
+-            state, pid = child_snapshot()
+-            if state == "ECHILD":
+-                empty = True; break
+-            if state == "WAITABLE":
+-                collect(pid); continue
+-            live_seen = True
+-            if time.monotonic() >= until:
+-                break
+-            time.sleep(.01)
++        drain_owned()
+     except BaseException:
+         errors.append(traceback.format_exc())
+-        if process is not None and not reaped and pidfd is not None:
+-            try:
+-                signal.pidfd_send_signal(pidfd, signal.SIGKILL)
+-                if select.select([pidfd], [], [], cleanup_seconds)[0]:
+-                    collect(process.pid, True)
+-            except BaseException:
+-                errors.append(traceback.format_exc())
++        if cleanup_deadline is None:
++            cleanup_deadline = time.monotonic() + cleanup_seconds
+         try:
++            stop_leader("supervisor_exception")
++            drain_owned()
++        except BaseException:
++            errors.append(traceback.format_exc())
++        try:
+             empty = child_snapshot()[0] == "ECHILD"
+         except BaseException:
+             errors.append(traceback.format_exc())
+@@ -141,10 +239,13 @@
+     complete = reaped and empty
+     result = dict(schema="hepta-single-science-owner-process-v1", child_reaped=reaped,
+         all_children_absent_echild=empty, live_child_observed=live_seen,
+-        unexpected_descendants=len(rows) > 1 or live_seen, waited=rows,
++        unexpected_descendants=len(rows) > 1 or unexpected_live_seen, waited=rows,
+         waited_cpu_prefix_seconds=waited, scientific_cpu_seconds=waited if complete else None,
+         scientific_cost_complete=complete, child_exit_code=child_exit, child_signal=child_signal,
+         timed_out=timed_out, cleanup_certain=complete and not errors, errors=errors,
++        cleanup_signals=kill_events, cleanup_scope="owned leader session group plus verified adopted-child pidfds; P_ALL ECHILD required",
++        parent_death_binding="child pre-exec PR_SET_PDEATHSIG SIGKILL plus parent identity race check",
++        GPU_driver_completion_proven=False,
+         wall_seconds=time.monotonic() - started)
+     write(directory / "PROCESS_RESULT.json", result)
+     return result

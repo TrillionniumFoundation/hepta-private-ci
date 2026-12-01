@@ -19,11 +19,12 @@ INPUTS = BASE/"inputs"
 OWNER = BASE/"owner"
 OWNER_STATUS = "FROZEN_FOR_ONE_PUBLIC_ADAROUND4_CUDA_OWNER"
 SCIENCE_STATUS = "FROZEN_FOR_ONE_PUBLIC_ADAROUND4_RESTRICTED_EXECUTION"
-OWNER_FILES = ("execution/owner.py","execution/observer.py","execution/entry.py","execution/supervisor64.py")
+OWNER_FILES = ("execution/owner.py","execution/observer.py","execution/entry.py","execution/supervisor64.py","execution/closed_prefix.py")
 LIMITS = {"science_cpu":[1800,1805],"science_wall":1800,"cleanup":5,
           "owner_CPU":1850,"owner_wall":1900,"whole_CPU":1860,"whole_wall":1920,
-          "AS":"unlimited","FSIZE":67108864,"closed_evidence_bytes":67108864,
-          "archive_bytes":67108864,"stream_bytes_each":1048576,"minimum_free_bytes":536870912}
+          "AS":"unlimited","FSIZE":67108864,"science_evidence_bytes":58720256,
+          "control_evidence_bytes":4194304,"closed_evidence_bytes":62914560,
+          "archive_bytes":65011712,"stream_bytes_each":1048576,"minimum_free_bytes":536870912}
 
 
 def pin(raw):
@@ -123,7 +124,7 @@ def main():
             time.monotonic()-started>LIMITS["owner_wall"]):
             raise TimeoutError("owner total CPU/wall including archive")
     # No recursive read or archive of potentially live scientific writers.
-    if process["cleanup_certain"] and not process["unexpected_descendants"]:
+    if process["cleanup_certain"]:
         try:
             for name,raw in (("REQUEST.original.json",qraw),("SCIENTIFIC_PROTOCOL.original.json",science_raw),
                              ("OWNER_PROTOCOL.original.json",owner_raw)):
@@ -159,17 +160,28 @@ def main():
             for name in ("STDOUT.log","STDERR.log","PROCESS_RESULT.json","REQUEST.original.json",
                          "SCIENTIFIC_PROTOCOL.original.json","OWNER_PROTOCOL.original.json"):
                 path=OWNER/name;raw_file(path,1048576);paths.append(path)
-            if len(paths)>2300 or sum(x.stat().st_size for x in paths)>LIMITS["closed_evidence_bytes"]:
-                raise ValueError("whole closed evidence ceiling")
+            # Child handles are closed. Actual extents include journal/final
+            # metadata, not only tensor payload estimates.
+            science_size=sum(x.stat().st_size for x in paths if x.is_relative_to(sd))
+            control_size=sum(x.stat().st_size for x in paths if not x.is_relative_to(sd))
+            if (len(paths)>2300 or science_size>LIMITS["science_evidence_bytes"] or
+                control_size>LIMITS["control_evidence_bytes"] or
+                science_size+control_size>LIMITS["closed_evidence_bytes"]):
+                raise ValueError("actual closed science/control evidence ceilings")
             members={}
             for path in paths:
                 budget();members[str(path.relative_to(OWNER))]=pin(raw_file(path,16<<20 if path.suffix==".bin" else 3<<20))
             zpath=OWNER/"RESULTS.zip"
-            with zipfile.ZipFile(zpath,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+            member_raw=(json.dumps(members,sort_keys=True,separators=(",",":"))+"\n").encode()
+            if len(member_raw)>1048576:raise ValueError("bounded archive member metadata")
+            with zipfile.ZipFile(zpath,"x",compression=zipfile.ZIP_STORED) as z:
                 for path in paths:
                     budget();z.write(path,str(path.relative_to(OWNER)))
-                z.writestr("ARTIFACT_MEMBERS.json",json.dumps(members,sort_keys=True,separators=(",",":"))+"\n")
+                z.writestr("ARTIFACT_MEMBERS.json",member_raw)
             with zpath.open("rb") as stream:os.fsync(stream.fileno())
+            directory_fd=os.open(OWNER,os.O_RDONLY|os.O_DIRECTORY)
+            try:os.fsync(directory_fd)
+            finally:os.close(directory_fd)
             if zpath.stat().st_size>LIMITS["archive_bytes"]:raise ValueError("archive size")
             with zipfile.ZipFile(zpath) as z:
                 if (len(z.infolist())!=len(members)+1 or z.testzip() is not None or

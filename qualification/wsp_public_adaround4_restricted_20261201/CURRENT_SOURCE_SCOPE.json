@@ -1,14 +1,13 @@
 {
-  "schema": "hepta.adaround.source-only-preparation.v2",
+  "schema": "hepta.adaround.source-only-preparation.v3",
   "status": "DRAFT_NOT_RUN",
-  "base_source_commit": "f79691b63d0da7a990d85329ee81db102320485c",
+  "base_source_commit": "bbd6fcc07cdc8875d0891675d1e504ecd9e670a5",
   "first_sink_commit": "5b490320b4d1389957fdb59c980fac7f1769100f",
   "source_only_changes": [
-    "Synchronous typed raw-word sidecars and fsynced prefix journal",
-    "Move Adam state validation after durable actual state",
-    "Retain last returned minibatch if observation clone fails",
-    "Predeclared observed runtime/image policy",
-    "Independent ordinary CUDA owner, external wait4, create-only entry/export"
+    "Author self-audit of complete existing draft",
+    "Owned-session/adopted-child kill/reap with parent-death binding",
+    "52+4MiB scientific retention plus explicit source/ZIP/export reserves",
+    "One diagnostic collector only after external actual closure; no numerical decode"
   ],
   "author_function_bodies_unchanged": true,
   "new_source_AST_or_compile_executed": false,
@@ -30,16 +29,16 @@
     "cifar": "Official archive and six members have source-pinned MD5; bodies not materialized in this phase"
   },
   "protocol": {
-    "bytes": 10447,
-    "sha256": "eaa701db9dc4cbae65f9d0ad85e9b86cff12c368ce9ae30b2827ce2af65d2756"
+    "bytes": 11458,
+    "sha256": "8b6af09fdf5b57ab9b490ca75d958f69047d1dc07866ee87568abefb9c416d30"
   },
   "owner_protocol": {
-    "bytes": 4740,
-    "sha256": "33dd31c8d21e0483bdb4a75cbb2954b377e3fc5f4b33dc660d12335fd4cfb9c0"
+    "bytes": 6891,
+    "sha256": "c266b97f2e46e392d718544b0d099a13edf0e354ae7db88604a8fb40174c648f"
   },
   "request": {
     "bytes": 660,
-    "sha256": "0d6bac5827b39cfd1b396627738054998134f7e26c4be532e5b4e070354df5d8"
+    "sha256": "4895f4218d4f6f79ca1df767ad32669add56e3ca7b98fb886d34a25fcc8e9b7d"
   },
   "script_pins": {
     "source/author_subset.py": {
@@ -64,7 +63,7 @@
     },
     "source/retention.py": {
       "bytes": 14275,
-      "sha256": "9209e35d218a7d8a3e2ec940a76d9a4152bb4f67aa4ea6c7e06d20b65349f822"
+      "sha256": "01e94e48002fc3df113f987e9ac051a1b333ec7ed204047debb000ed32efb12c"
     },
     "source/runtime_profile.py": {
       "bytes": 6060,
@@ -75,21 +74,32 @@
       "sha256": "a441e397ccdedb8681d5bd37ca737c958aebab5521d529a224f3b951182d6893"
     },
     "execution/supervisor64.py": {
-      "bytes": 8837,
-      "sha256": "89ea5ba419414174481b9b6d97f548731f3ec307121ab03799b0d6473c2b5332"
+      "bytes": 13858,
+      "sha256": "5312c16dcac0c1c28439065b047c42c1dc9cfe6d11ee5509468d4a739e095b32"
     },
     "execution/owner.py": {
-      "bytes": 13165,
-      "sha256": "5bc4e8336c1795972ae5090d0e6e01be9aa320bb6c0505779a3399ceccf0099a"
+      "bytes": 13948,
+      "sha256": "96bd8b0342e86c0f77939db3a46c78937eccb19cc836c3db19868157f938f4d6"
     },
     "execution/observer.py": {
-      "bytes": 3361,
-      "sha256": "e080836c479d29a63751adf106dff50f975363038ea18b4cce023a49e6a8e2d3"
+      "bytes": 3381,
+      "sha256": "f95f133317bd782d422fd788a6dec3659475872d882950853ede3420a7de2200"
     },
     "execution/entry.py": {
-      "bytes": 6520,
-      "sha256": "2f38d7f3f7e89f2ecd9cfea066e1b4e02d01a87dfcd1ab2a8a2483c155c1143e"
+      "bytes": 10026,
+      "sha256": "77b519f9527d671dc81a80b005095f7cdfa14d82603887f6cd44d06e52fe004a"
+    },
+    "execution/closed_prefix.py": {
+      "bytes": 7958,
+      "sha256": "1c69737898b96f1fc0fda8027335d8172c523e98c382956dad3efc5538387a00"
     }
   },
-  "permissions": "SOURCE_ONLY; all old UNKNOWN identities preserved; sole-H remains runtime_wsp"
+  "permissions": "SOURCE_ONLY; all old UNKNOWN identities preserved; sole-H remains runtime_wsp",
+  "author_self_audit": {
+    "bytes": 9160,
+    "sha256": "92365167d52e61e27ce613ca0a39e13bd53023a7ab6119b4ab7949579512b3fc"
+  },
+  "original_bbd6_preserved": true,
+  "training_methods_and_author_source_unchanged": true,
+  "only_scientific_file_delta": "retention.py TOTAL_CAP64->56MiB; NORMAL_CAP60->52MiB"
 }

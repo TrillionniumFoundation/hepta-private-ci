@@ -98,9 +98,9 @@ before that layer's following budget check. A failure may leave only previously
 acknowledged checkpoints; a hard termination has an unknown unsaved tail.
 No optimizer step is replayed to fill it.
 
-The sink, complete runtime admission and external ordinary GPU owner are not
-yet implemented/frozen here. The modules are source-review candidates, not a
-dispatchable qualification. Their callbacks are explicit dependencies, and a
+The sink, runtime admission and external ordinary GPU owner now have explicit
+source-only DRAFT implementations. The author self-audit revision adds owned-child
+cleanup and output reserves; none has run or become a dispatchable qualification. Their callbacks are explicit dependencies, and a
 successful caller return cannot substitute for later external exit/reap/archive
 evidence.
 

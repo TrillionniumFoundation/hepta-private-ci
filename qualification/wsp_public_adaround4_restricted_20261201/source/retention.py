@@ -14,8 +14,8 @@ import re
 import struct
 import sys
 
-TOTAL_CAP = 64 << 20
-NORMAL_CAP = 60 << 20
+TOTAL_CAP = 56 << 20
+NORMAL_CAP = 52 << 20
 ARRAY_CAP = 16 << 20
 IDENTITY_CAP = 128 << 20
 JOURNAL_CAP = 3 << 20
