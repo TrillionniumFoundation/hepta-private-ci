@@ -1,0 +1,50 @@
+{
+  "schema": "hepta-b49-finite-screen-math-static-review-v1",
+  "reviewer": "wsp_literature",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "3ef8b09341c267ce9892f5919b97e50a10378995",
+  "directory": "qualification/wsp_fit53_b49_finite_screen_20261201",
+  "files": [
+    {
+      "path": "exact_screen.py",
+      "bytes": 11997,
+      "sha256": "d709a335908cad47de58b0d5b958e82849eb13fe8f68adead3fb3946010c2557",
+      "git_blob": "4664fbe5c441f9bcf971a6e9aafa814b9d4e7051",
+      "whole_git_equals_local": true
+    },
+    {
+      "path": "test_screen.py",
+      "bytes": 3767,
+      "sha256": "44b351169c0a0e9eb10eaeb218e55a2e1f8dc85d0f7547b68759ade52e327eea",
+      "git_blob": "9a67c6ee431d04456e2685d7cf58d80457e68c6f",
+      "whole_git_equals_local": true
+    },
+    {
+      "path": "NUMERIC_PROOF.md",
+      "bytes": 4657,
+      "sha256": "76d58c27a8fa51fe6fb9fb3a52714986cff7713dcd1be6d1b2b5cf6f2ba9a7c5",
+      "git_blob": "7fdf866e6d28fbd250f528ab4dbda8b87a9561d6",
+      "source": "complete original Git response at reviewed commit; local document changed concurrently to at-most wording"
+    }
+  ],
+  "complete_sources_read": true,
+  "conclusion": "no P0/P1 in the reviewed mathematical kernel and two toy controls",
+  "reasoning": [
+    "Every finite F64 word is decoded as an integer times 2^-1074, including subnormals and signed zeros. H squares use 2^-2148 and original Q147 radius squared uses Q_units/2^2150.",
+    "For one oriented row with b>0, Cauchy gives b^2/||H||^2 as a necessary squared radius; the integer cross multiplication and strict closed-ball exclusion are exact. b<=0 cannot individually exclude this centered ball.",
+    "Rows with identical complete H bytes and opposite signs cancel with nonnegative lambda=(1,1). Positive saved RHS sum is a Farkas contradiction for this affine proxy. Max-RHS per sign and first original index on ties cover the explicitly fixed extreme-pair family.",
+    "Selecting the first lexicographic extreme pair is not enumerating or optimizing all pairs/multipliers. Different signed-zero H byte representations need not be grouped, consistent with the declared whole-byte family.",
+    "The separate semantic alias concerns both required oracle submit directions under fixed deterministic shared score source, legal terminal actions and nonzero opposite rewards. It does not exclude partial safe improvement; the proxy is not claimed necessary for every good F64 policy.",
+    "Toy support1 geometry, support2 Farkas cancellation and closed-ball equality are correct. The independent support3 linear combination proves NO_EXCLUSION is not a feasibility conclusion.",
+    "All explicit large integer add/product/shift operations use conservative preallocation and result caps; reporting Fraction ratios use already bounded integers. 16384 bits exceeds the analytic comparison bound."
+  ],
+  "nonblocking_documentation_note": "Replace 'fewer than N bits' with 'integer <2^N, hence bit_length <=N' for the listed bounds. The cap and proof margin do not change; no new control is warranted. The author has acknowledged this documentation-only correction; no kernel/test execution is implied.",
+  "scope_limits": [
+    "No original arrays, B49 model, solver, controls, forward or DP was executed.",
+    "Original input authentication, A/rhs/delta provenance, semantic-source contract and owner lifecycle are outside this two-core review and must be admitted separately.",
+    "Caller budget/retention failures remain prefix or outer failure even if some complete inner computation was retained; source_authority=false is appropriate."
+  ],
+  "new_controls": 0,
+  "new_models": 0,
+  "new_solver_or_DP": 0
+}

@@ -1,6 +1,6 @@
 {
   "schema": "hepta-fit53-b49-finite-screen-two-toy-control-plan-v1",
-  "status": "DEFINED_NOT_EXECUTED",
+  "status": "FROZEN_FOR_TWO_PUBLIC_TOY_CONTROLS",
   "required_before_actual": "Root source review, immutable control-source freeze, these two controls once, then actual metadata seal and a unique request.",
   "command": [
     "python",
@@ -36,5 +36,38 @@
     "wall_seconds": 15,
     "stdout_stderr_bytes": 1048576
   },
-  "limitations": "These controls do not authenticate private input archives, prove complete feasibility or execute any original scientific screen."
+  "limitations": "These controls do not authenticate private input archives, prove complete feasibility or execute any original scientific screen.",
+  "source_files": {
+    "exact_screen.py": {
+      "bytes": 11997,
+      "sha256": "d709a335908cad47de58b0d5b958e82849eb13fe8f68adead3fb3946010c2557"
+    },
+    "existing_inputs.py": {
+      "bytes": 18659,
+      "sha256": "3a16a9c91dfa572c1223afa8946d6a9c7d4b5bd009c61ed0a825713d0b711b5d"
+    },
+    "owned_screen.py": {
+      "bytes": 9534,
+      "sha256": "b4b5c3ea47a2e1709012dba34eec045d2495633eaf6c6ea6364a779a65ae6c6c"
+    },
+    "reference/owned_process.py": {
+      "bytes": 12828,
+      "sha256": "1d7f22368b547c8bdf573502e53c019b8f64453de64394904d87de87dbfd9e1a"
+    },
+    "run.py": {
+      "bytes": 8081,
+      "sha256": "da9c0612a809a56643dc517a3d550a6021db758434390b5707c4d7cb5024f29d"
+    },
+    "test_screen.py": {
+      "bytes": 3767,
+      "sha256": "44b351169c0a0e9eb10eaeb218e55a2e1f8dc85d0f7547b68759ade52e327eea"
+    }
+  },
+  "python_executable_pin": {
+    "bytes": 30894944,
+    "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+  },
+  "control_launcher": "qualification/run_two_controls_once.py",
+  "measurement_note": "A single standard-library subprocess launches only the two exact unittest names, with CPU10/12 hard limits, 15wall deadline, one CPU, 2GiB AS and 1MiB stdout/stderr file caps; one direct-child waited cost. This does not requalify the ordinary scientific P_ALL supervisor."
 }
+

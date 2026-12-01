@@ -1,0 +1,70 @@
+{
+  "schema": "hepta-fit53-b49-source-and-original-system-review-v1",
+  "parent_review": "root",
+  "source_reviewed": "3ef8b09341c267ce9892f5919b97e50a10378995",
+  "proof_wording_revision": "14bd60f861108cc5a00feea3b7690bfd06883754",
+  "conclusion": "Parent full-read existing_inputs.py, run.py, owned_screen.py; peer full-read exact kernel/toy definitions. No remaining P0/P1 in those reviewed scopes.",
+  "authorization": "Freeze fixed six-source family and exact existing input locators; two defined public toy controls once; if2/2 and complete original control evidence then one original19060-row screen. Preserve failure/cost, never widen family/cap or retry automatically.",
+  "original_system": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "frozen_actual_source": "0f6146c05933447b62cc83e9686bdec146460a8f",
+    "directory": "qualification/wsp_renewal_b49_class_20261130",
+    "belief_cell": {
+      "bytes": 7952,
+      "sha256": "71aff7de7227010bb1e45a530f8f2587dfae60473b3416d8d213cf420a9ff4a4"
+    },
+    "candidate": {
+      "bytes": 3715,
+      "sha256": "4bfb7bf0d7c27d3071fdc648f1363e4fa8e1a6f7ace7bb3725711cee6466ae24"
+    },
+    "data_contract": {
+      "path": "reference/data_contract.py",
+      "bytes": 6542,
+      "sha256": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+    },
+    "exact_source_relations": [
+      "parent_rational = [Fraction.from_float(float(v)) for v in parent[3]]",
+      "anchor = sum(Fraction.from_float(float(v))*b for v,b in zip(hidden[node],parent_rational))",
+      "rows.append(sign * hidden[node])",
+      "rhs.append(ceil_f64(Fraction.from_float(lower) - sign * anchor))",
+      "answer[3] = np.where(delta == 0, parent[3], parent[3] + delta)",
+      "q_squared = sum(Fraction.from_float(float(v))**2 for v in original[:3].reshape(-1))",
+      "within_shared_ball = (4 * squared <= q_squared), squared=sum((candidate-original)^2) over all196 original head words"
+    ],
+    "consequence": "Stored affine system is A*DeltaB>=rhs, with A=sign*H and original B0 subtracted in RHS. Q147 unchanged, so the shared exact radius is ||DeltaB||^2 <= ||original Q147||^2/4. It is not A*B>=rhs.",
+    "threshold_or_rhs_recomputed": false
+  },
+  "counts_at_review": {
+    "toy_controls": 0,
+    "original_screens": 0,
+    "H_head_DP_solver": 0
+  },
+  "source_files": {
+    "exact_screen.py": {
+      "bytes": 11997,
+      "sha256": "d709a335908cad47de58b0d5b958e82849eb13fe8f68adead3fb3946010c2557"
+    },
+    "existing_inputs.py": {
+      "bytes": 18659,
+      "sha256": "3a16a9c91dfa572c1223afa8946d6a9c7d4b5bd009c61ed0a825713d0b711b5d"
+    },
+    "owned_screen.py": {
+      "bytes": 9534,
+      "sha256": "b4b5c3ea47a2e1709012dba34eec045d2495633eaf6c6ea6364a779a65ae6c6c"
+    },
+    "reference/owned_process.py": {
+      "bytes": 12828,
+      "sha256": "1d7f22368b547c8bdf573502e53c019b8f64453de64394904d87de87dbfd9e1a"
+    },
+    "run.py": {
+      "bytes": 8081,
+      "sha256": "da9c0612a809a56643dc517a3d550a6021db758434390b5707c4d7cb5024f29d"
+    },
+    "test_screen.py": {
+      "bytes": 3767,
+      "sha256": "44b351169c0a0e9eb10eaeb218e55a2e1f8dc85d0f7547b68759ade52e327eea"
+    }
+  },
+  "experimental_scope": "Saved hard-margin proxy and separately authenticated semantic alias; no full-F64 good-policy infeasibility or deployment authority."
+}
+
