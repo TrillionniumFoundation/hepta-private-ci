@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.git-source-persistence-observation.v1",
+  "scope": "Two additional source-only design JSON files",
+  "original_ADAROUND_create_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "ReadTimeout: "
+      }
+    ],
+    "structuredContent": {
+      "error": "ReadTimeout: ",
+      "error_code": "UNKNOWN"
+    },
+    "isError": true
+  },
+  "resolution": {
+    "method": "Compute the Git content-address from the exact same UTF-8 blob body, then read that existing blob; no repeat create_blob.",
+    "git_blob": "fbb5078c4cc068d06a5b85e95a6996e5a2a333d9",
+    "full_readback_byte_equal": true
+  },
+  "followup_argument_failures": {
+    "tree": {
+      "content": [
+        {
+          "type": "text",
+          "text": "GitHub API error 422: {\"message\":\"Must supply either tree.sha or tree.content. Request will be rejected if both are present.\",\"documentation_url\":\"https://docs.github.com/rest/git/trees#create-a-tree\",\"status\":\"422\"}"
+        }
+      ],
+      "structuredContent": {
+        "error": "GitHub API error 422: {\"message\":\"Must supply either tree.sha or tree.content. Request will be rejected if both are present.\",\"documentation_url\":\"https://docs.github.com/rest/git/trees#create-a-tree\",\"status\":\"422\"}",
+        "error_code": "INVALID_ARGUMENT",
+        "error_data": {
+          "message": "Must supply either tree.sha or tree.content. Request will be rejected if both are present.",
+          "documentation_url": "https://docs.github.com/rest/git/trees#create-a-tree",
+          "status": "422"
+        }
+      },
+      "isError": true
+    },
+    "commit": {
+      "content": [
+        {
+          "type": "text",
+          "text": "InvalidActionArgumentsError: Missing required tool arguments: `tree_sha`."
+        }
+      ],
+      "structuredContent": {
+        "error": "InvalidActionArgumentsError: Missing required tool arguments: `tree_sha`.",
+        "error_code": "INVALID_ARGUMENT",
+        "error_data": {
+          "type": "invalid_action_arguments",
+          "code": "invalid_action_arguments",
+          "reason": "missing_required_argument",
+          "failure_stage": "argument_binding"
+        }
+      },
+      "isError": true
+    },
+    "ref": {
+      "content": [
+        {
+          "type": "text",
+          "text": "InvalidActionArgumentsError: Missing required tool arguments: `sha`."
+        }
+      ],
+      "structuredContent": {
+        "error": "InvalidActionArgumentsError: Missing required tool arguments: `sha`.",
+        "error_code": "INVALID_ARGUMENT",
+        "error_data": {
+          "type": "invalid_action_arguments",
+          "code": "invalid_action_arguments",
+          "reason": "missing_required_argument",
+          "failure_stage": "argument_binding"
+        }
+      },
+      "isError": true
+    }
+  },
+  "initial_local_hash_helper_failure": "Uint8Array.concat TypeError before any read or mutation; corrected conversion and verified against the independently acknowledged CIFAR blob.",
+  "scientific_executions": 0,
+  "original_data_reads": 0
+}

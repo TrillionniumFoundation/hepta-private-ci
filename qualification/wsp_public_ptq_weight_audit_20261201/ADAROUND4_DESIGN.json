@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.public-ptq-adaround4-only.design.v1",
+  "status": "OPTIONAL_DRAFT_NOT_EXECUTED",
+  "independent_from_five_arm_replay": true,
+  "author_source": {
+    "bytes": 5264,
+    "sha256": "4f0d12a1bfbbac5c109cc08b59402c23ae3d550eeda572cb6a82c5d38451f182"
+  },
+  "author_ref": "6d5f1385a22b5f61395f4fe7a9d39f48405a6dd8",
+  "import_whole_original_module_forbidden": true,
+  "allowed_definitions": [
+    "T",
+    "layer_op",
+    "post",
+    "float_targets",
+    "adaround_layer"
+  ],
+  "fixed": {
+    "bits": 4,
+    "layers": [
+      "conv1",
+      "conv2",
+      "conv3",
+      "conv4",
+      "fc"
+    ],
+    "calibration_examples": 1024,
+    "numpy_seed": 0,
+    "torch_seed": 0,
+    "iterations_per_layer": 10000,
+    "minibatch": 64,
+    "learning_rate": 0.001,
+    "regularization_lambda": 0.01,
+    "warmup_steps": 2000,
+    "beta_start": 20,
+    "beta_toward": 2,
+    "round_threshold": 0.5,
+    "codes_min": -7,
+    "codes_max": 7
+  },
+  "data": {
+    "training_indices": "setdiff1d(arange(50000), original val_idx)",
+    "one_fixed_selection": "default_rng(0).choice(train_idx,1024,replace=False)",
+    "val_idx": {
+      "bytes": 40128,
+      "sha256": "5d022908e18a0ded2d83c69668c9801b0b901b91bf5206b6ef16bfefea3ec1d5"
+    },
+    "original_five_train_batches_authenticated": false,
+    "no_test_or_label_parameter_selection": true
+  },
+  "objective": {
+    "inputs": "Already-quantized prefix for each successive layer.",
+    "targets": "Original float preactivation outputs on the original float calibration trajectory.",
+    "loss": "Original layer reconstruction MSE plus original soft-rounding regularizer.",
+    "trained_parameters": "Soft-rounding V only.",
+    "protected": "Original RTN scales and biases.",
+    "endpoint": "Fixed final iteration, not best validation/test checkpoint."
+  },
+  "source_derived_work": {
+    "layer_forward_backward_Adam_steps": 50000,
+    "torch_randint_calls": 50000,
+    "sampled_calibration_indices": 3200000,
+    "full_calibration_target_layer_forwards": 5,
+    "full_calibration_quantized_prefix_layer_forwards": 5,
+    "final_test_full_network_numpy_forwards": 20,
+    "not_full_network_training_forwards": 50000
+  },
+  "resource_proposal": {
+    "single_T4_required": true,
+    "cpu_fallback": false,
+    "body_cpu_seconds": 1800,
+    "body_wall_seconds": 1800,
+    "whole_cpu_seconds": 1860,
+    "whole_wall_seconds": 1920,
+    "host_address_space_bytes": 12884901888,
+    "output_bytes": 67108864,
+    "measured_performance_guarantee": false
+  },
+  "runtime_profile": {
+    "actual_torch_cuda_numpy_device_and_precision_required": true,
+    "author_hardware_bit_parity": false,
+    "seed_state_preserved": true,
+    "active_GPU_kernel_time_measured": false
+  },
+  "fairness": "Uses actual calibration images, targets, derivatives and optimizer work; not the same information/compute budget as stored P2 or data-free balancing.",
+  "forbidden": [
+    "GPTQ",
+    "3-bit",
+    "extra seed",
+    "learning-rate sweep",
+    "extra candidate",
+    "new LLM writer",
+    "silent full original module import",
+    "retry after failed/unknown run"
+  ],
+  "pending_gates": [
+    "Source-only restricted adapter",
+    "Authenticated extra data/calibration input identities",
+    "Exact GPU/numeric profile and owner",
+    "Independent explicit authorization"
+  ],
+  "execution_counts": {
+    "data_downloads": 0,
+    "calibration_draws": 0,
+    "model_forwards": 0,
+    "gradient_steps": 0,
+    "provider_calls": 0
+  }
+}

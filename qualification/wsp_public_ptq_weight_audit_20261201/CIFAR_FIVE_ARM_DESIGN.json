@@ -1,0 +1,137 @@
+{
+  "schema": "hepta.public-ptq-cifar-five-arm.design.v1",
+  "status": "DRAFT_NOT_EXECUTED",
+  "implementation_status": "SOURCE_AND_INPUT_DESIGN_ONLY_NO_MODEL_RUNNER",
+  "source_design_ref": "fc8a622d63f010d9a93d0d7c3d66c515b9f1bc45",
+  "arms": [
+    "FP32",
+    "RTN",
+    "P2_STORED",
+    "DET_CONV",
+    "DET_CONV_FC"
+  ],
+  "order_fixed": true,
+  "classification_input": {
+    "split": "CIFAR10 original test_batch",
+    "rows": 10000,
+    "ordering": "Original stored test_batch order; unchanged across all five arms.",
+    "training_rows_loaded": 0,
+    "validation_rows_scored": 0,
+    "author_data_source": {
+      "bytes": 1493,
+      "sha256": "649b45402dd2354ac27256d85e4e527689989a2d9c99d504dccfb336cdc60cc8"
+    },
+    "functions": [
+      "_load_batches(root, ['test_batch'])",
+      "normalize"
+    ],
+    "mean_F32_source_literals": [
+      0.4914,
+      0.4822,
+      0.4465
+    ],
+    "std_F32_source_literals": [
+      0.247,
+      0.2435,
+      0.2616
+    ],
+    "normalization": "Original F32 /255.0 then original normalize; no augmentation."
+  },
+  "data_authentication": {
+    "official_source": {
+      "repository": "pytorch/vision",
+      "ref": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "torchvision/datasets/cifar.py",
+      "bytes": 5784,
+      "sha256": "0a2d6786e8e9d1e9bc7db0664d0185bc14fb22c6733e8ee6dde750038b6ed835"
+    },
+    "url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+    "archive_md5": "c58f30108f718f92721af3b95e74349a",
+    "test_member": "cifar-10-batches-py/test_batch",
+    "test_member_md5": "40351d587109b95175f43aff81a1287e",
+    "preknown_archive_sha256": null,
+    "preknown_archive_bytes": null,
+    "downloaded_here": false,
+    "future_gate": "Bounded exact official archive and fixed member authentication before trusted original pickle; record whole SHA256/extent; no generic tar extraction."
+  },
+  "weight_authentication": {
+    "whole_completed_weight_audit_artifact": null,
+    "exact_member_pins": null,
+    "source_of_nulls": "No weight audit has executed. These are required inputs before any model execution, not optional identity checks.",
+    "source_native_method_ref": "fc8a622d63f010d9a93d0d7c3d66c515b9f1bc45",
+    "regenerate_balancing_or_writer": false,
+    "consume": "Completed original FP32 and four saved native dequantized F32 endpoints; retain all protected-word identities."
+  },
+  "forward": {
+    "author_quant_source": {
+      "bytes": 3409,
+      "sha256": "0d17e88faf172f091dae5e89e8ea6f22adcf65f22f94edd3e1dfc8fe2d0704fc"
+    },
+    "author_predict_source": {
+      "bytes": 1174,
+      "sha256": "773bad4596bf716a0a6846cc78f3483d21fad36a8afb40dd97de850bbc473cee"
+    },
+    "functions": [
+      "conv3x3",
+      "relu",
+      "maxpool2",
+      "forward_folded",
+      "predict"
+    ],
+    "batch_size": 500,
+    "per_arm_top_level_calls": 20,
+    "total_top_level_calls": 100,
+    "conv_calls": 400,
+    "fc_calls": 100,
+    "predictions": 50000,
+    "distinct_test_examples": 10000,
+    "implementation": "Author NumPy CPU, including einsum optimize=True, reduction and first-index argmax.",
+    "torch_CUDA_replacement": false,
+    "returned_logits_retention": "Save each complete 500x10 frame before the next forward; preserve failed/unknown prefix without replay.",
+    "weights_before_after_whole_hash": true
+  },
+  "metrics": {
+    "integer_correct_counts": true,
+    "per_class_counts": true,
+    "raw_logits_and_predictions": true,
+    "descriptive_paired_disagreements": true,
+    "comparison_anchors": [
+      "new same-job FP32",
+      "new same-job RTN"
+    ],
+    "author_percentages_are_acceptance_gates": false,
+    "new_significance_tests": false,
+    "blind_writer_or_fresh_validation": false
+  },
+  "runtime": {
+    "provider": "Existing authorized Kaggle/Colab route to be bound separately; no submission currently authorized.",
+    "numeric_profile": "Actual CPython/NumPy/BLAS/CPU and threads recorded/frozen, not claimed equal to author hardware.",
+    "CPU_threads": 1,
+    "GPU_acceleration_claim": false
+  },
+  "budget_proposal": {
+    "body_cpu_seconds": 480,
+    "body_wall_seconds": 600,
+    "whole_cpu_seconds": 510,
+    "whole_wall_seconds": 660,
+    "address_space_bytes": 8589934592,
+    "output_bytes": 33554432,
+    "download": "Separately bounded preparation, not extra model time.",
+    "measured_performance_guarantee": false
+  },
+  "failure_policy": "Retain returned frames and whole cost; no smaller batch, alternate BLAS, other reply or new identity retry.",
+  "execution_counts": {
+    "dataset_downloads": 0,
+    "array_decodes": 0,
+    "model_forwards": 0,
+    "writer_calls": 0,
+    "training_steps": 0
+  },
+  "pending_gates": [
+    "Complete weight-only inputs/endpoints",
+    "Explicit data transport bounds and original archive/member receipt",
+    "Exact source-bound scientific runner",
+    "Ordinary owner, provider and unique request",
+    "Root review and freeze"
+  ]
+}
