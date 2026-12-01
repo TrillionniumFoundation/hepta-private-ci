@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.hcsn.cargo-deny-pinned-workflow.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "workflow_path": ".github/workflows/cargo-deny.yml",
+  "action_commit": "82eb9f621fbc699dd0918f3ea06864c14cc84246",
+  "rust_toolchain": "1.95.0",
+  "cargo_deny": "0.19.0",
+  "command": [
+    "cargo-deny",
+    "--log-level",
+    "warn",
+    "--manifest-path",
+    "./codex-rs/Cargo.toml",
+    "--all-features",
+    "check"
+  ],
+  "sources": [
+    {
+      "content": "name: \"cargo-deny\"\ndescription: \"Help manage Cargo crate dependencies and validate licenses\"\nauthor: \"Embark Studios\"\n\nbranding:\n  icon: \"slash\"\n  color: \"red\"\n\ninputs:\n  command:\n    description: \"The command to run with cargo-deny\"\n    required: false\n    default: \"check\"\n  arguments:\n    description: \"The arguments to pass to cargo-deny\"\n    required: false\n    default: \"--all-features\"\n  command-arguments:\n    description: \"The arguments to pass to the command\"\n    required: false\n    default: \"\"\n  manifest-path:\n    description: \"Repo root relative path to the Cargo manifest to check\"\n    required: false\n    default: \"./Cargo.toml\"\n  log-level:\n    description: \"The log level for cargo-deny\"\n    required: false\n    default: \"warn\"\n  rust-version:\n    description: \"The Rust version that is updated to before running cargo deny\"\n    required: false\n    default: \"\"\n  credentials:\n    description: \"The git credentials for credential.helper store using github username and github's private access token (PAT)\"\n    required: false\n    default: \"\"\n  ssh-key:\n    description: \"Set the used ssh key\"\n    required: false\n    default: \"\"\n  ssh-known-hosts:\n    description: \"Set ssh known hosts\"\n    required: false\n    default: \"\"\n  use-git-cli:\n    description: \"Set CARGO_NET_GIT_FETCH_WITH_CLI\"\n    required: false\n    default: \"false\"\n\nruns:\n  using: \"docker\"\n  image: \"Dockerfile\"\n  args:\n    - ${{ inputs.rust-version }}\n    - ${{ inputs.credentials }}\n    - ${{ inputs.ssh-key }}\n    - ${{ inputs.ssh-known-hosts }}\n    - ${{ inputs.use-git-cli }}\n    - --log-level\n    - ${{ inputs.log-level }}\n    - --manifest-path\n    - ${{ inputs.manifest-path }}\n    - ${{ inputs.arguments }}\n    - ${{ inputs.command }}\n    - ${{ inputs.command-arguments }}\n",
+      "encoding": "utf-8",
+      "sha": "fc4dd3b2553105b018e08d987b06a85a31fc2bf7",
+      "display_url": "https://github.com/EmbarkStudios/cargo-deny-action/blob/82eb9f621fbc699dd0918f3ea06864c14cc84246/action.yml",
+      "display_title": "action.yml"
+    },
+    {
+      "content": "FROM rust:1.85.0-alpine3.20@sha256:f0cef6c65992995b1c7816cb667de95799852e3fbed9d06f95855cbc512a0fd0\n\nENV deny_version=\"0.19.0\"\n\nRUN set -eux; \\\n    apk update; \\\n    apk add bash curl git tar openssh; \\\n    curl --silent -L https://github.com/EmbarkStudios/cargo-deny/releases/download/$deny_version/cargo-deny-$deny_version-x86_64-unknown-linux-musl.tar.gz | tar -xzv -C /usr/bin --strip-components=1;\n\nCOPY entrypoint.sh /entrypoint.sh\n\nENTRYPOINT [\"/entrypoint.sh\"]\n",
+      "encoding": "utf-8",
+      "sha": "94f38ebce29aa536404c614879576defbb272c15",
+      "display_url": "https://github.com/EmbarkStudios/cargo-deny-action/blob/82eb9f621fbc699dd0918f3ea06864c14cc84246/Dockerfile",
+      "display_title": "Dockerfile"
+    },
+    {
+      "content": "#!/bin/bash\nset -e\n\nPATH=$PATH:/usr/local/cargo/bin\n\nif [ -n \"$1\" ]; then\n    rustup set profile minimal\n    rustup default \"$1\"\nfi\n\nif [ -n \"$2\" ]; then\n    git config --global credential.helper store\n    git config --global --replace-all url.https://github.com/.insteadOf ssh://git@github.com/\n    git config --global --add url.https://github.com/.insteadOf git@github.com:\n\n    echo \"$2\" > \"$HOME/.git-credentials\"\n    chmod 600 \"$HOME/.git-credentials\"\nfi\n\nif [ -n \"$3\" ]; then\n    mkdir -p \"/root/.ssh\"\n    chmod 0700 \"/root/.ssh\"\n    echo \"${3}\" > \"/root/.ssh/id_rsa\"\n    chmod 0600 \"/root/.ssh/id_rsa\"\nfi\n\nif [ -n \"$4\" ]; then\n    mkdir -p \"/root/.ssh\"\n    chmod 0700 \"/root/.ssh\"\n    echo \"${4}\" > \"/root/.ssh/known_hosts\"\n    chmod 0600 \"/root/.ssh/known_hosts\"\nfi\n\nif [ -n \"$5\" ]; then\n    export CARGO_NET_GIT_FETCH_WITH_CLI=\"$5\"\nfi\n\nshift 5\n\n# Due to how github actions run containers we need to explicitly force colors\n# as TTY detection fails inside them\nexport CARGO_TERM_COLOR=\"always\"\n\n# Workaround for rustup 1.28 completely breaking rust-toolchain.toml\n(cd \"$(dirname \"$4\")\"; rustup show || rustup toolchain install)\n\ncargo-deny $*\n",
+      "encoding": "utf-8",
+      "sha": "ba9fa82bb74e75bbf14ab3aa1852e2c601d5234e",
+      "display_url": "https://github.com/EmbarkStudios/cargo-deny-action/blob/82eb9f621fbc699dd0918f3ea06864c14cc84246/entrypoint.sh",
+      "display_title": "entrypoint.sh"
+    }
+  ],
+  "execution_status": "Same-version official prerequisite download attempted; policy check has not yet run. No advisory exception or package upgrade was made.",
+  "inspection": {
+    "host": "rog",
+    "repository_commit": "bba0205d677fb42bbecf570df7d08dc55883b30b",
+    "rust_1_95_installed": true,
+    "cargo_deny_installed": false,
+    "cached_source_versions": [
+      "0.20.2"
+    ],
+    "different_cached_version_used": false
+  },
+  "official_asset": {
+    "release": "https://github.com/EmbarkStudios/cargo-deny/releases/tag/0.19.0",
+    "name": "cargo-deny-0.19.0-x86_64-unknown-linux-musl.tar.gz",
+    "bytes": 8265108,
+    "sha256": "0e8c2aa59128612c90d9e09c02204e912f29a5b8d9a64671b94608cbe09e064f"
+  }
+}
