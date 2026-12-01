@@ -47,6 +47,10 @@ impl Store {
         .into();
         let owner = root.metadata()?.uid();
         anyhow::ensure!(
+            rustix::process::geteuid().as_raw() == owner,
+            "dev owner must run as the private root owner UID"
+        );
+        anyhow::ensure!(
             root.metadata()?.mode() & 0o7777 == 0o700,
             "dev owner root requires mode 0700"
         );
