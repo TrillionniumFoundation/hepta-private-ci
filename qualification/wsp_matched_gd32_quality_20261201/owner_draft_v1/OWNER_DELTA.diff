@@ -1,0 +1,242 @@
+--- saved-score-qualified/owner.py
++++ new-GD32-profile/owner.py
+@@ -1,4 +1,4 @@
+-"""One ordinary P_ALL owner for the fixed saved-score order diagnostic."""
++"""Independent ordinary GD32 owner; new FSIZE profile, unchanged process lifecycle."""
+ import hashlib
+ import json
+ import os
+@@ -41,26 +41,41 @@
+     q = json.loads(request_raw)
+     if set(q) != {'schema', 'study_identity', 'source_root', 'protocol_sha256', 'inputs', 'output'}:
+         raise ValueError('fixed request shape')
+-    if q['schema'] != 'hepta-saved-score-order-owned-request-v1' or set(q['inputs']) != {'old', 'new', 'prior'}:
+-        raise ValueError('fixed three inputs')
+-    source = Path(__file__).resolve().parent
+-    if source != Path(q['source_root']).resolve(strict=True):
+-        raise ValueError('source root identity')
++    if q['schema'] != 'hepta-fixed-gd32-ordinary-request-v1' or set(q['inputs']) != {'fixed48_package', 'GD128_archive'}:
++        raise ValueError('fixed two complete original ZIPs')
++    owner_source = Path(__file__).resolve().parent
++    source = Path(q['source_root']).resolve(strict=True)
++    if not source.is_dir() or owner_source != source.parent / 'owner_source':
++        raise ValueError('fixed package and owner sibling layout')
+     p_raw = (source / 'PROTOCOL.json').read_bytes()
+     if pin(p_raw)['sha256'] != q['protocol_sha256']:
+         raise ValueError('fixed protocol')
+     p = json.loads(p_raw)
+-    if p['status'] != 'FROZEN_FOR_ONE_ORIGINAL_SAVED_SCORE_ORDER' or p['study_identity'] != q['study_identity']:
++    if p['status'] != 'FROZEN_FOR_ONE_FIXED_GD32_QUALITY_REPLAY' or q['study_identity'] != 'wsp-fixed-gd32-quality-4cbd-v1':
+         raise ValueError('DRAFT and changed identity refused')
++    if set(p['source_files']) != {'source/run.py','source/replay.py','source/binary64_literal49.py','source/exact_dag_certificate.py'}:
++        raise ValueError('fixed four science sources')
+     for name, expected in p['source_files'].items():
+         path = source / name
+         if path.is_symlink() or pin(path.read_bytes()) != expected:
+             raise ValueError('whole source closure')
+-    if p['source_files']['owned_process.py'] != {'bytes': 12828, 'sha256': '1d7f22368b547c8bdf573502e53c019b8f64453de64394904d87de87dbfd9e1a'}:
+-        raise ValueError('original qualified P_ALL source')
+-    limits = {'child_wall_seconds': 23, 'cleanup_wall_seconds': 5, 'whole_cpu_seconds': 10, 'whole_wall_seconds': 30}
+-    if p['owner_limits'] != limits:
+-        raise ValueError('fixed new small resource profile')
++    if set(p['owner_source_files']) != {'owner.py','external_wait.py','entry.py','owned_process.py'}:
++        raise ValueError('fixed four owner sources')
++    for name, expected in p['owner_source_files'].items():
++        path = owner_source / name
++        if path.is_symlink() or pin(path.read_bytes()) != expected:
++            raise ValueError('whole owner source closure')
++    if p['owner_source_files']['owned_process.py'] != {'bytes': 12828, 'sha256': 'bea542a0c57917be9363efd976acc41846f7be508c2159ba710befac60bc7539'}:
++        raise ValueError('new FSIZE-only supervisor identity')
++    expected_profile = {'body_cpu_seconds': 90, 'body_wall_seconds': 120, 'entry_cpu_limits': [90, 95], 'entry_address_space_bytes': 2147483648, 'entry_file_size_bytes': 67108864, 'owner_file_size_bytes': 100663296, 'owner_limits': {'child_wall_seconds': 125, 'cleanup_wall_seconds': 5, 'whole_cpu_seconds': 100, 'whole_wall_seconds': 150}, 'external_observer': {'wall_deadline_seconds': 155, 'termination_wait_seconds': 5, 'whole_cpu_acceptance_seconds': 100, 'whole_wall_acceptance_seconds': 150}, 'retention': {'science_total_bytes': 67108864, 'science_journal_bytes': 50331648, 'science_result_bytes': 2097152, 'process_stream_bytes': 2097152, 'process_metadata_bytes': 65536, 'archive_bytes': 83886080, 'archive_members_max': 12, 'required_free_bytes': 268435456}, 'bootstrap_cpu_limits': [480, 485], 'whole_budget_is_measured_acceptance': True, 'scope': 'Authenticated cooperative no-spawn science; new independent FSIZE profile, not old byte-identical P_ALL qualification.'}
++    limits = expected_profile['owner_limits']
++    if p['execution_profile'] != expected_profile:
++        raise ValueError('fixed independent GD32 resource profile')
++    for kind, limit in ((resource.RLIMIT_AS, 2147483648), (resource.RLIMIT_FSIZE, 100663296)):
++        inherited_hard = resource.getrlimit(kind)[1]
++        if inherited_hard != resource.RLIM_INFINITY and inherited_hard < limit:
++            raise ValueError('owner inherited resource ceiling too small')
++        resource.setrlimit(kind, (limit, limit))
+     hard = resource.getrlimit(resource.RLIMIT_CPU)[1]
+     if hard != resource.RLIM_INFINITY and hard < 485:
+         raise ValueError('unchanged supervisor needs bootstrap hard CPU485')
+@@ -68,35 +83,37 @@
+     if not allowed:
+         raise ValueError('nonempty CPU set')
+     os.sched_setaffinity(0, {allowed[0]})
+-    sys.path.insert(0, str(source))
++    sys.path.insert(0, str(owner_source))
+     import owned_process as O
+-    if Path(O.__file__).resolve() != source / 'owned_process.py':
++    if Path(O.__file__).resolve() != owner_source / 'owned_process.py':
+         raise ValueError('owner import origin')
+     output = Path(q['output'])
+     if not output.is_absolute():
+         raise ValueError('absolute once-only output')
+     space = os.statvfs(output.parent)
+-    if space.f_bavail * space.f_frsize < 32 << 20:
+-        raise ValueError('32MiB capacity before child')
++    if space.f_bavail * space.f_frsize < 256 << 20:
++        raise ValueError('256MiB capacity before child')
+     output.mkdir(mode=0o700, exist_ok=False)
+     write(output / 'CLAIM.json', {'request_sha256': request_sha, 'protocol_sha256': q['protocol_sha256'],
+-                                'study_identity': q['study_identity'], 'source_files': p['source_files'],
++                                'study_identity': q['study_identity'], 'source_files': p['source_files'], 'owner_source_files': p['owner_source_files'],
+                                 'selected_cpu': allowed[0], 'automatic_retry': False})
+     write(output / 'REQUEST.original.json', q)
+     process = None
+-    final = {'schema': 'hepta-saved-score-order-owner-final-v1', 'status': 'FAILED',
++    final = {'schema': 'hepta-fixed-gd32-owner-final-v1', 'status': 'FAILED',
+              'process': None, 'archive': None, 'whole_cpu_seconds': None, 'whole_wall_seconds': None,
+-             'source_files': p['source_files'], 'request_sha256': request_sha,
++             'source_files': p['source_files'], 'owner_source_files': p['owner_source_files'], 'request_sha256': request_sha,
+              'protocol_sha256': q['protocol_sha256'], 'whole_budget_is_measured_acceptance': True,
+-             'bootstrap_cpu_limits': [480, 485], 'entry_cpu_limits': [8, 9],
+-             'body_cpu_seconds': 5, 'body_wall_seconds': 20,
+-             'original_numeric235_status': 'FAILED_UNCHANGED', 'production_authority': False}
++             'bootstrap_cpu_limits': [480, 485], 'entry_cpu_limits': [90, 95],
++             'body_cpu_seconds': 90, 'body_wall_seconds': 120,
++             'owner_file_size_bytes': 100663296, 'science_file_size_bytes': 67108864,
++             'original_GD128_strict_cell_rejection': 'UNCHANGED', 'production_authority': False}
+     try:
+-        argv = [sys.executable, '-I', '-B', '-S', str(source / 'run.py'), str(request_path), request_sha]
++        argv = [sys.executable, '-I', '-B', '-S', str(owner_source / 'entry.py'),
++                str(source / 'source/run.py'), str(request_path), request_sha]
+         env = {k: os.environ[k] for k in ('PATH', 'LANG', 'LC_ALL', 'TZ') if k in os.environ}
+         _, process = O.supervise(argv, output / 'process',
+                                  {'request_sha256': request_sha, 'protocol_sha256': q['protocol_sha256'],
+-                                  'new_resource_profile': limits}, environment=env, run_wall=23, cleanup_wall=5)
++                                  'new_resource_profile': limits}, environment=env, run_wall=125, cleanup_wall=5)
+         final['process'] = process
+         if not (process['cleanup_certain'] and process['child_reaped'] and process['process_group_terminated']):
+             final['status'] = 'UNKNOWN_CLEANUP'
+@@ -107,16 +124,26 @@
+                 if not directory.exists():
+                     continue
+                 paths = sorted(directory.iterdir())
+-                if len(paths) > 12:
+-                    raise ValueError('fixed flat prefix cap')
++                limits_by_name = ({'RETURNED_ARTIFACTS.jsonl': 50331648, 'RESULT.json': 2097152,
++                                  'INPUT_FIXED48.original.zip': 13368828, 'INPUT_GD128.original.zip': 355210}
++                                 if prefix == 'science' else
++                                 {'OWNED_LAUNCH.json': 65536, 'OWNED_PROCESS.json': 65536,
++                                  'PROCESS_RESULT.json': 65536, 'STDOUT.log': 2097152, 'STDERR.log': 2097152})
++                if not {path.name for path in paths} <= set(limits_by_name):
++                    raise ValueError('fixed flat original prefix file names')
++                total = 0
+                 for path in paths:
+                     info = path.lstat()
+-                    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > 4 << 20:
++                    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > limits_by_name[path.name]:
+                         raise ValueError('bounded ordinary completed prefix')
+-                    members[prefix + '/' + path.name] = path.read_bytes()
++                    body = path.read_bytes()
++                    total += len(body)
++                    members[prefix + '/' + path.name] = body
++                if prefix == 'science' and total > 67108864:
++                    raise ValueError('whole science64MiB bound')
+             for name in ('CLAIM.json', 'REQUEST.original.json'):
+                 members[name] = (output / name).read_bytes()
+-            if len(members) > 31 or sum(map(len, members.values())) > 16 << 20:
++            if len(members) > 11 or sum(map(len, members.values())) > 80 << 20:
+                 raise ValueError('whole prefix cap')
+             manifest = {n: pin(b) for n, b in members.items()}
+             path = output / 'RESULTS.zip'
+@@ -137,7 +164,7 @@
+                 if any(z.read(n) != b for n, b in members.items()):
+                     raise ValueError('complete byte readback')
+             body = path.read_bytes()
+-            if len(body) > 16 << 20:
++            if len(body) > 80 << 20:
+                 raise ValueError('archive cap')
+             final['archive'] = dict(pin(body), members=len(members) + 1)
+             result = json.loads(members['science/RESULT.json']) if 'science/RESULT.json' in members else {'status': 'MISSING'}
+@@ -159,7 +186,7 @@
+         if waited is not None:
+             final['whole_cpu_seconds'] = waited + final['owner_self_cpu_seconds']
+         final['whole_wall_seconds'] = time.monotonic() - start
+-        if final['status'] == 'COMPLETE' and (final['whole_cpu_seconds'] is None or final['whole_cpu_seconds'] > 10 or final['whole_wall_seconds'] > 30):
++        if final['status'] == 'COMPLETE' and (final['whole_cpu_seconds'] is None or final['whole_cpu_seconds'] > 100 or final['whole_wall_seconds'] > 150):
+             final['status'] = 'FAILED'
+             final['budget_exceeded'] = True
+         final['unmeasured_tail'] = 'Final owner record/write/exit belongs to external wait4.'
+--- saved-score-qualified/external_wait.py
++++ new-GD32-profile/external_wait.py
+@@ -1,4 +1,4 @@
+-"""External wait4 observation of the one saved-score owner; never retries or infers cleanup."""
++"""External wait4 observation of the one fixed-GD32 owner; never retries or infers cleanup."""
+ import errno
+ import hashlib
+ import json
+@@ -31,12 +31,17 @@
+     protocol_raw=(source/"PROTOCOL.json").read_bytes()
+     if pin(protocol_raw)["sha256"]!=request["protocol_sha256"]:raise ValueError("original protocol")
+     p=json.loads(protocol_raw)
+-    if p["status"]!="FROZEN_FOR_ONE_ORIGINAL_SAVED_SCORE_ORDER" or p["study_identity"]!=request["study_identity"]:
++    if p["status"]!="FROZEN_FOR_ONE_FIXED_GD32_QUALITY_REPLAY" or request["study_identity"]!="wsp-fixed-gd32-quality-4cbd-v1":
+         raise ValueError("no DRAFT or substituted identity execution")
+-    if source!=Path(__file__).resolve().parent:raise ValueError("fixed external source")
++    owner_source=Path(__file__).resolve().parent
++    if owner_source!=source.parent/'owner_source':raise ValueError('fixed package/owner sibling layout')
+     for name,expected in p["source_files"].items():
+         path=source/name
+         if path.is_symlink() or pin(path.read_bytes())!=expected:raise ValueError("whole execution source")
++    if set(p['owner_source_files'])!={'owner.py','external_wait.py','entry.py','owned_process.py'}:raise ValueError('four fixed owner sources')
++    for name,expected in p['owner_source_files'].items():
++        path=owner_source/name
++        if path.is_symlink() or pin(path.read_bytes())!=expected:raise ValueError('whole owner closure')
+     try:os.waitid(os.P_ALL,0,os.WEXITED|os.WNOHANG|os.WNOWAIT)
+     except ChildProcessError as exc:
+         if exc.errno!=errno.ECHILD:raise
+@@ -44,7 +49,7 @@
+     if signal.getsignal(signal.SIGCHLD)!=signal.SIG_DFL:raise ValueError("default SIGCHLD")
+     hard=resource.getrlimit(resource.RLIMIT_CPU)[1]
+     if hard!=resource.RLIM_INFINITY and hard<485:raise ValueError("original supervisor inherited hardCPU485")
+-    if p["external_observer"]!=dict(wall_deadline_seconds=35,termination_wait_seconds=5,whole_cpu_acceptance_seconds=10,whole_wall_acceptance_seconds=30):
++    if p["execution_profile"]["external_observer"]!=dict(wall_deadline_seconds=155,termination_wait_seconds=5,whole_cpu_acceptance_seconds=100,whole_wall_acceptance_seconds=150):
+         raise ValueError("fixed external timing/cost contract")
+     output=Path(output_path);output.mkdir(mode=0o700,exist_ok=False)
+     write(output/"DISPATCH.json",dict(request_sha256=request_sha,protocol_sha256=request["protocol_sha256"],
+@@ -54,12 +59,12 @@
+     close_errors=[]
+     try:
+         env={k:os.environ[k] for k in ("PATH","LANG","LC_ALL","TZ") if k in os.environ}
+-        process=subprocess.Popen([sys.executable,"-I","-B","-S",str(source/"owner.py"),
++        process=subprocess.Popen([sys.executable,"-I","-B","-S",str(owner_source/"owner.py"),
+             str(request_path),request_sha],stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,
+             start_new_session=True,env=env)
+         pidfd=os.pidfd_open(process.pid);poll=select.poll();poll.register(pidfd,select.POLLIN)
+         while not poll.poll(50):
+-            if time.monotonic()-start>35:timed_out=True;break
++            if time.monotonic()-start>155:timed_out=True;break
+         if timed_out:
+             signal.pidfd_send_signal(pidfd,signal.SIGKILL)
+             # Owner death does not prove its separate science group has exited.
+@@ -82,7 +87,7 @@
+             try:f.flush();os.fsync(f.fileno());f.close()
+             except OSError as exc:close_errors.append(str(exc))
+     child_cpu=None if usage is None else usage.ru_utime+usage.ru_stime
+-    result=dict(schema="hepta-saved-score-order-external-wait4-v1",
++    result=dict(schema="hepta-fixed-gd32-external-wait4-v1",
+         request_sha256=request_sha,owner_reaped=usage is not None,
+         owner_exit_code=None if status is None else os.waitstatus_to_exitcode(status),
+         timed_out=timed_out,error=error,close_errors=close_errors,
+@@ -116,7 +121,7 @@
+     result["qualified"]=(result["owner_exit_code"]==0 and not timed_out and not error
+         and not close_errors and result.get("owner_status")=="COMPLETE"
+         and result["complete_writer_cleanup"] and result["whole_cpu_seconds"] is not None
+-        and result["whole_cpu_seconds"]<=10 and result["wall_seconds"]<=30)
++        and result["whole_cpu_seconds"]<=100 and result["wall_seconds"]<=150)
+     write(output/"EXTERNAL_WAIT4.json",result)
+     print(json.dumps(result,sort_keys=True),flush=True)
+     return 0 if result["qualified"] else 1
+--- saved-score-qualified/owned_process.py
++++ new-GD32-profile/owned_process.py
+@@ -12,7 +12,7 @@
+ import time
+ import traceback
+ 
+-FILE_CAP = 32 << 20
++FILE_CAP = 64 << 20
+ LIMITS = dict(job_cpu_seconds=480, job_wall_seconds=540, outer_wall_seconds=600,
+     parent_cpu_seconds=120, parent_cpu_hard_seconds=125, parent_wall_seconds=135,
+     file_bytes=FILE_CAP, address_space_bytes=2 << 30)
