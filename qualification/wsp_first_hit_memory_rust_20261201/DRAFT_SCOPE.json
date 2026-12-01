@@ -1,0 +1,49 @@
+{
+  "schema": "hepta-first-hit-rust-draft-scope-v1",
+  "status": "DRAFT_NOT_RUN",
+  "method": "One fixed manufactured CTMC with checked i128 rational arithmetic",
+  "event": "ever hit state1",
+  "costs": [
+    "1/8",
+    "1/4"
+  ],
+  "arms": [
+    "ENDPOINT_READOUT",
+    "COLLAPSED_READOUT_EDIT",
+    "JOINT_EVENT_LINEAR"
+  ],
+  "independent_policy_expectations": 40,
+  "new_joint_state_schema": [
+    "unhit0",
+    "hit0",
+    "hit1"
+  ],
+  "existing85_H49_weight_edit": false,
+  "python_science_executed": 0,
+  "rust_compilations": 0,
+  "rust_science_executed": 0,
+  "private_inputs": 0,
+  "workflow_present": false,
+  "source_files": {
+    "checked_ratio.rs": {
+      "bytes": 3295,
+      "sha256": "b6720643affc0d1f10b2f149db2bdd01c1b906cc3a5e9e762748c1f6e2639da3"
+    },
+    "event_filter.rs": {
+      "bytes": 3061,
+      "sha256": "1ff18b58a881a51c1c60af2e016274f9bb0032bda2d129361daf952a9adb14b9"
+    },
+    "independent_oracle.rs": {
+      "bytes": 3369,
+      "sha256": "d9a2f558c57a41f02a6726c94a1ec1b8453080125df4e46f640ce94d3b3e2894"
+    },
+    "mechanism.rs": {
+      "bytes": 11562,
+      "sha256": "88ab2191ffafeacbe3c944f8d93e397638f530750ff9cd573f6231cf4f050d72"
+    },
+    "main.rs": {
+      "bytes": 1454,
+      "sha256": "c6fff50ff74422b697c2d400a218f47ccb3ed0450c61c8885e096686e8663aa2"
+    }
+  }
+}
