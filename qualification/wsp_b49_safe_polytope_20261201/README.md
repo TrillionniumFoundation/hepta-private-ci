@@ -51,3 +51,20 @@ The first execution failed before optimization because the source API returned
 `scores, belief, logits` and the controller initially unpacked the second item
 as logits. Its failure receipt is preserved. Correcting that unpacking changed
 no target, constraints or selection criterion.
+
+## Frozen migration result on the previously disclosed 128 worlds
+
+The candidate was frozen before this diagnosis and is unchanged afterward. Both descriptive domain means are negative. This contradicts any attempt to generalize the two-graph safety certificate without further assumptions.
+
+| Arm | IID mean gain | IID losses / 64 | OOD mean gain | OOD losses / 64 |
+|---|---:|---:|---:|---:|
+| KEEP | +0.0000000000 | 0 | +0.0000000000 | 0 |
+| EDIT | -0.0107142301 | 9 | +0.0026021893 | 0 |
+| GD128_FULL | -0.0226208926 | 28 | -0.0044036482 | 6 |
+| GD128_EIGHTH | -0.0144106369 | 8 | +0.0035396893 | 0 |
+| REPAIR_EDIT | -0.0077873791 | 9 | +0.0008166702 | 2 |
+| REPAIR_GD128_EIGHTH | +0.0046485897 | 2 | +0.0102507582 | 0 |
+| Frozen B49 action repair | -0.0036917727 | 15 | -0.0040610912 | 6 |
+| Expanded native SIGN control | +0.0007690029 | 0 | +0.0506858304 | 0 |
+
+The B49 arm has three declines larger than 0.05 in each domain; its worst IID/OOD changes are -0.14123704031218123 and -0.09. Outside calibration it changes 610 IID and 256 OOD nonterminal or stopping selections. Exact negative KEEP advantages occur at 654 and 690 states. The advantage certificate was finite-domain, and changing belief confidence can disturb stopping when moving to another graph. No parameter was retuned. Comparator aggregates are authenticated prior outputs, not newly matched whole-pipeline compute experiments.

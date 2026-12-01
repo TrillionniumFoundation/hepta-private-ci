@@ -1,0 +1,225 @@
+{
+  "status": "COMPLETE_FROZEN_B49_DISCLOSED_MIGRATION_DIAGNOSTIC",
+  "worlds": 128,
+  "states": 59256,
+  "candidate_sha256": "5868f3ed9ea1a3c3a14999f6f03b2c848cdaae2e2b2ececb259005e448db3827",
+  "statistics": {
+    "IID": {
+      "n": 64,
+      "mean_gain": -0.00369177273528254,
+      "wins": 7,
+      "ties": 42,
+      "losses": 15,
+      "minimum_gain": -0.14123704031218123,
+      "maximum_gain": 0.08323925169438276,
+      "declines_exceeding_005": 3,
+      "negative_KEEP_advantage_states": 654,
+      "strictly_worse_value_states": 1357,
+      "nonterminal_selection_changes": 610
+    },
+    "OOD": {
+      "n": 64,
+      "mean_gain": -0.004061091198182143,
+      "wins": 1,
+      "ties": 57,
+      "losses": 6,
+      "minimum_gain": -0.09,
+      "maximum_gain": 0.0027881939971091496,
+      "declines_exceeding_005": 3,
+      "negative_KEEP_advantage_states": 690,
+      "strictly_worse_value_states": 1111,
+      "nonterminal_selection_changes": 256
+    }
+  },
+  "previously_published_Q147_comparators": {
+    "IID": {
+      "EDIT": {
+        "eligible": false,
+        "hoeffding_lower": -1.038558552871217,
+        "losses": 9,
+        "maximum": 0.11845501166525393,
+        "mean": -0.010714230072339577,
+        "minimum": -0.3860092561028521,
+        "n": 64,
+        "observed_declines_over_005": 7,
+        "ties": 45,
+        "wins": 10
+      },
+      "GD128_EIGHTH": {
+        "eligible": false,
+        "hoeffding_lower": -1.042254959683701,
+        "losses": 8,
+        "maximum": 0.11286611023891752,
+        "mean": -0.01441063688482362,
+        "minimum": -0.3860092561028521,
+        "n": 64,
+        "observed_declines_over_005": 7,
+        "ties": 50,
+        "wins": 6
+      },
+      "GD128_FULL": {
+        "eligible": false,
+        "hoeffding_lower": -1.0504652154016196,
+        "losses": 28,
+        "maximum": 0.27511668042345966,
+        "mean": -0.022620892602742308,
+        "minimum": -0.5830905230162253,
+        "n": 64,
+        "observed_declines_over_005": 20,
+        "ties": 11,
+        "wins": 25
+      },
+      "KEEP": {
+        "eligible": false,
+        "hoeffding_lower": -1.0278443227988774,
+        "losses": 0,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "minimum": 0.0,
+        "n": 64,
+        "observed_declines_over_005": 0,
+        "ties": 64,
+        "wins": 0
+      },
+      "REPAIR_EDIT": {
+        "eligible": false,
+        "hoeffding_lower": -1.0356317019235548,
+        "losses": 9,
+        "maximum": 0.16782060489787698,
+        "mean": -0.007787379124677462,
+        "minimum": -0.21142944079550913,
+        "n": 64,
+        "observed_declines_over_005": 8,
+        "ties": 43,
+        "wins": 12
+      },
+      "REPAIR_GD128_EIGHTH": {
+        "eligible": false,
+        "hoeffding_lower": -1.0231957330775472,
+        "losses": 2,
+        "maximum": 0.16782060489787698,
+        "mean": 0.004648589721330225,
+        "minimum": -0.09482405898270263,
+        "n": 64,
+        "observed_declines_over_005": 2,
+        "ties": 55,
+        "wins": 7
+      }
+    },
+    "OOD": {
+      "EDIT": {
+        "eligible": false,
+        "hoeffding_lower": -1.2388677350158213,
+        "losses": 0,
+        "maximum": 0.15999999999999998,
+        "mean": 0.0026021893148895307,
+        "minimum": 0.0,
+        "n": 64,
+        "observed_declines_over_005": 0,
+        "ties": 61,
+        "wins": 3
+      },
+      "GD128_EIGHTH": {
+        "eligible": false,
+        "hoeffding_lower": -1.2379302350158212,
+        "losses": 0,
+        "maximum": 0.15999999999999998,
+        "mean": 0.0035396893148895306,
+        "minimum": 0.0,
+        "n": 64,
+        "observed_declines_over_005": 0,
+        "ties": 60,
+        "wins": 4
+      },
+      "GD128_FULL": {
+        "eligible": false,
+        "hoeffding_lower": -1.2458735725754286,
+        "losses": 6,
+        "maximum": 0.17451992215581025,
+        "mean": -0.004403648244717817,
+        "minimum": -0.3267063306045164,
+        "n": 64,
+        "observed_declines_over_005": 6,
+        "ties": 52,
+        "wins": 6
+      },
+      "KEEP": {
+        "eligible": false,
+        "hoeffding_lower": -1.2414699243307108,
+        "losses": 0,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "minimum": 0.0,
+        "n": 64,
+        "observed_declines_over_005": 0,
+        "ties": 64,
+        "wins": 0
+      },
+      "REPAIR_EDIT": {
+        "eligible": false,
+        "hoeffding_lower": -1.2406532541714936,
+        "losses": 2,
+        "maximum": 0.2603577769724448,
+        "mean": 0.0008166701592172126,
+        "minimum": -0.3669553181151034,
+        "n": 64,
+        "observed_declines_over_005": 2,
+        "ties": 59,
+        "wins": 3
+      },
+      "REPAIR_GD128_EIGHTH": {
+        "eligible": false,
+        "hoeffding_lower": -1.2312191661013874,
+        "losses": 0,
+        "maximum": 0.2603577769724448,
+        "mean": 0.010250758229323434,
+        "minimum": 0.0,
+        "n": 64,
+        "observed_declines_over_005": 0,
+        "ties": 60,
+        "wins": 4
+      }
+    }
+  },
+  "previously_published_native_SIGN_comparator": {
+    "IID": {
+      "n": 64,
+      "mean_gain": 0.0007690028773113816,
+      "mean_utility": 0.21664759432282954,
+      "wins": 11,
+      "ties": 53,
+      "losses": 0,
+      "minimum_gain": 0.0,
+      "maximum_gain": 0.01857200718251703
+    },
+    "OOD": {
+      "n": 64,
+      "mean_gain": 0.05068583036135079,
+      "mean_utility": 0.16116240149301397,
+      "wins": 21,
+      "ties": 43,
+      "losses": 0,
+      "minimum_gain": 0.0,
+      "maximum_gain": 0.4593200655652163
+    }
+  },
+  "comparison_provenance": "Historical comparator aggregates are copied from their SHA-authenticated completed archives, not new executions",
+  "new_readout_work": {
+    "hidden_forward_calls": 0,
+    "hidden_forward_rows": 0,
+    "readout_forward_calls": 128,
+    "readout_forward_rows": 59256,
+    "own_graphs": 0,
+    "semantic_physical_calls": 0,
+    "semantic_complete_rows": 0,
+    "complete_policy_DPs": 0,
+    "own_optimal_DPs": 0
+  },
+  "new_exact_policy_DPs": 256,
+  "new_worlds": 0,
+  "new_training_steps": 0,
+  "candidate_or_gate_tuning": false,
+  "new_independent_quality_claim": false,
+  "production_adoption": false,
+  "cpu_seconds": 1.778102402
+}
