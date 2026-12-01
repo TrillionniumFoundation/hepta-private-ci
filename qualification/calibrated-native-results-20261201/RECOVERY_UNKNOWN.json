@@ -26,5 +26,27 @@
     "isError": true
   },
   "execution_status": "UNKNOWN",
-  "replayed_with_new_key": false
+  "replayed_with_new_key": false,
+  "same_key_reconciliation": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/h.process_start`\n\nCaused by:\n    Mcp error: -32603: MCP request timed out"
+      }
+    ],
+    "isError": true
+  },
+  "registry_readback": {
+    "content": [
+      {
+        "type": "text",
+        "text": "durable inventory source time budget exceeded; no partial inventory returned"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "reconciled_job_id": null
 }

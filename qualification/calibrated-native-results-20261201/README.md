@@ -75,6 +75,10 @@ Run this standard-library-only offline recovery:
 python3 recover_verify.py complete-calibrated-native-evidence.tar.xz PACKAGING.json /tmp/calibrated-native-recovered
 ~~~
 
-It executes no model or test and reads no public or final dataset. A separate recovery launch was requested with stable key hepta-calibrated-native-archive-verify-20261201-d965-desktop-v1, but its MCP acknowledgement timed out without a job ID. That request remains UNKNOWN; no recovery execution success is claimed from it and it was not replayed under a new key. This does not alter the independently confirmed native qualifications or the successful original package verification.
+It executes no model or test and reads no public or final dataset. A separate recovery launch was requested with stable key hepta-calibrated-native-archive-verify-20261201-d965-desktop-v1, but its MCP acknowledgement timed out without a job ID. That request remains UNKNOWN. One exact same-key reconciliation also timed out, and the read-only durable registry exceeded its inventory source time budget. No recovery execution success is claimed and it was not replayed under a new key. This does not alter the independently confirmed native qualifications or the successful original package verification.
 
 The results-only branch changes no workflow or runtime default. The development-selection and final-evaluation programs are separate work owned by the coordinator. The original 56-candidate experiment remains a recorded failure; nothing in this qualification rescues it or opens the final pool.
+
+## Published object readback boundary
+
+All 36 readable text files at the first complete-results commit were fetched back byte for byte. The published archive metadata identifies Git blob e84bd87133db8738775fb5bcf1954e49dbd9f9e8. The contents reader supplied no body above its inline limit, and an exact Git blob GET was refused by the connector's UTF-8-only reader. Those responses are retained and are not called a complete Git download readback. The complete prepublication archive, including all 19 pinned chunks, was independently SHA256-verified. A later ordinary Git fetch/show can recheck the published archive against the stated digest without executing any model.
