@@ -1,6 +1,6 @@
 {
   "schema": "hepta.kaggle.retained-ack-reconcile.v1",
-  "status": "DRAFT_NOT_EXECUTED",
+  "status": "FROZEN_FOR_ONE_ORIGINAL_ACK_READ_RECONCILIATION",
   "scope": "Original targetless SaveKernel acknowledgement only; authenticated version-pinned reads and local evidence append; no creation or cancellation.",
   "source_files": {
     "ack_reconcile.py": {
@@ -47,7 +47,13 @@
     "scope": "Pure manufactured parser and mock read-only adapter; actual immutable ACK also parsed without RPC.",
     "provider_calls": 0,
     "model_calls": 0,
-    "entropy_draws": 0
+    "entropy_draws": 0,
+    "status": "TWO_MANUFACTURED_CONTROLS_AND_ORIGINAL_ACK_PARSE_PASS",
+    "source_commit": "a2ea0082bc6bbc1a58b4ca90bf30fad762370ebf",
+    "stdout_sha256": "b62724a94ceb748557411289890fd208029dd1c4d2f25cc4ed99602cc97e03b0",
+    "waited_child_cpu_seconds": 0.049839999999999995,
+    "observer_cpu_seconds": 0.00044166400000000133,
+    "wall_seconds": 0.050295231999825774
   },
   "limits": {
     "http_timeout_seconds": 45,
@@ -64,5 +70,6 @@
     "guessing session ID",
     "unversioned latest lookup as proof"
   ],
-  "privacy": "This is a safe source/protocol description. Provider account, host paths, canonical ref and actual command remain in private execution records."
+  "privacy": "This is a safe source/protocol description. Provider account, host paths, canonical ref and actual command remain in private execution records.",
+  "root_review": "Root independently read core and account entry; original adapter enforces exact ref, ACK notebook ID, private flag and full source SHA. Two pure controls and original retained ACK parsing passed. Authorized one original Get(v1) plus status; no new creation."
 }
