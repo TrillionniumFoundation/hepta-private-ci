@@ -7,6 +7,7 @@ use codex_hepta_bellman_operator::TabularOperatorPredictionV1;
 use codex_hepta_bellman_operator::TerminalCellProfileV1;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_learning_artifacts::ArtifactPublicationReceiptV1;
+use codex_hepta_learning_artifacts::LearningArtifactManifestV2;
 use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
 use codex_hepta_learning_ledger::AppendReceipt;
 use codex_hepta_learning_ledger::AuthenticatedOutcomeV1;
@@ -24,6 +25,8 @@ use tokio::sync::oneshot;
 
 use crate::AgentdError;
 use crate::AgentdIntuitionPolicyError;
+use crate::HcsnPenModelErrorV1;
+use crate::HcsnPenModelPredictionV1;
 use crate::PublishedSharedTerminalCandidateV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
@@ -82,6 +85,17 @@ pub enum SharedTerminalRuntimeRequestV1 {
         sensor: StableId,
         action: StableId,
     },
+    /// An already registered HCSNPD01 model, never a tabular training candidate.
+    LoadPenPhase {
+        manifest: Box<LearningArtifactManifestV2>,
+        policy_id: Sha256Digest,
+        snapshot: File,
+        payload: File,
+    },
+    PredictPenPhase {
+        model: SharedTerminalRuntimeModelV1,
+        points: [u8; 16],
+    },
 }
 
 pub enum SharedTerminalRuntimeReplyV1 {
@@ -93,6 +107,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
     Publication(Box<PublishedSharedTerminalCandidateV1>),
     Loaded(SharedTerminalRuntimeModelV1),
     Prediction(TabularOperatorPredictionV1),
+    PenPhasePrediction(HcsnPenModelPredictionV1),
 }
 
 /// A ledger commit whose independent witness failed is distinct from a complete
@@ -125,6 +140,8 @@ pub enum SharedTerminalRuntimeErrorV1 {
     LearningOwner(#[from] AgentdIntuitionPolicyError),
     #[error("terminal cell: {0}")]
     Cell(#[from] SharedTerminalCellError),
+    #[error("terminal HCSN Pen model: {0}")]
+    PenPhase(#[from] HcsnPenModelErrorV1),
     #[error("agentd admission changed after terminal operation")]
     AdmissionChanged {
         recovery: Option<Box<SharedTerminalRuntimeRecoveryV1>>,
@@ -155,6 +172,7 @@ impl SharedTerminalRuntimeErrorV1 {
             | Self::Agentd(_)
             | Self::LearningOwner(_)
             | Self::Ledger(_) => None,
+            Self::PenPhase(_) => None,
         }
     }
 }
@@ -185,6 +203,16 @@ impl SharedTerminalRuntimeHandleV1 {
         &self,
         request: SharedTerminalRuntimeRequestV1,
     ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
+        // Bound caller-owned vectors before admitting them to the 64-slot queue.
+        // Raw coordinates are a fixed array; model references remain opaque and
+        // process-local, with no JSON model or token deserialization surface.
+        if let SharedTerminalRuntimeRequestV1::LoadPenPhase { manifest, .. } = &request
+            && (!(1..=64).contains(&manifest.source_dataset_digests.len())
+                || !(1..=1024).contains(&manifest.lineage_digests.len())
+                || manifest.predecessor_ids.len() > 64)
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding("Pen manifest bounds"));
+        }
         if let SharedTerminalRuntimeRequestV1::TrainBound {
             source_bindings, ..
         } = &request
