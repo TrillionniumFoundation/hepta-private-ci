@@ -1,0 +1,193 @@
+--- prior-approved/notebook_loader.py
++++ new-compatibility/notebook_loader.py
+@@ -1,7 +1,8 @@
+-"""Frozen source-only Kaggle payload; one existing observer and one science child.
+-
+-The submitted private script appends exactly one call with the whole ZIP bytes
+-and pin. This module never opens a Dataset file or imports numerical modules.
++"""One private legacy-terminal payload; one observer, owner, and science child.
++
++The inline ZIP includes original closed-prefix bytes and the fixed existing ELF.
++The loader opens no Dataset file, decodes no private numerical array, imports no
++numerical module, and executes no ELF. It only stages whole-pinned original bytes.
+ """
+ import time
+ START_WALL = time.monotonic()
+@@ -18,11 +19,11 @@
+ import traceback
+ import zipfile
+ 
+-REQUEST_ID = "wsp-fresh5-numeric235-retained32-4cbd-v1"
+-STUDY_ID = "wsp-fresh5-retained32-cp313-numpy235-numeric-4cbd-v1"
+-WORK_ROOT = Path("/tmp/hepta_fresh5_numeric235_4cbd_v1")
+-EXPORT_ROOT = Path("/kaggle/working/fresh5_numeric235_v1")
+-MANIFEST_NAME = "fresh5_numeric235_v1/EXECUTION_MANIFEST.json"
++REQUEST_ID = "wsp-fresh5-legacy-terminal235-retained32-4cbd-v1"
++STUDY_ID = "wsp-fresh5-retained32-numpy235-exp235-legacy-compat-4cbd-v1"
++WORK_ROOT = Path("/tmp/hepta_fresh5_legacy_terminal235_4cbd_v1")
++EXPORT_ROOT = Path("/kaggle/working/fresh5_legacy_terminal235_v1")
++MANIFEST_NAME = "fresh5_legacy_terminal235_v1/EXECUTION_MANIFEST.json"
+ MAX_BUNDLE = 1 << 20
+ MAX_EXPORT = 72 << 20
+ 
+@@ -123,7 +124,7 @@
+                   Path("/kaggle/input/datasets") / owner / slug]
+     observed = [mount_metadata(path, binding["files"]) for path in candidates]
+     export("MOUNT_METADATA.original.json", encoded({
+-        "schema": "hepta-fresh5-numeric235-predeclared-mount-observation-v1",
++        "schema": "hepta-fresh5-legacy-terminal235-predeclared-mount-observation-v1",
+         "candidates": observed, "file_content_reads": 0, "recursive_search": False,
+         "metadata_does_not_prove_file_bytes_or_provider_version": True}))
+     eligible = {}
+@@ -158,13 +159,13 @@
+     members = {}
+     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+         infos = archive.infolist()
+-        if len(infos) != 26 or sum(i.file_size for i in infos) > MAX_BUNDLE:
+-            raise ValueError("fixed 26 source/config members")
++        if len(infos) != 35 or sum(i.file_size for i in infos) > MAX_BUNDLE:
++            raise ValueError("fixed 35 source/config/cache/ELF members")
+         for item in infos:
+             path = PurePosixPath(item.filename)
+             if (item.filename in members or item.is_dir() or path.is_absolute()
+                     or ".." in path.parts or str(path) != item.filename
+-                    or item.flag_bits & 1 or item.file_size > 131072
++                    or item.flag_bits & 1 or item.file_size > (MAX_BUNDLE if path.parts[0] in ("cache","native") else 131072)
+                     or stat.S_IFMT(item.external_attr >> 16) not in (0, stat.S_IFREG)):
+                 raise ValueError("bounded ordinary source ZIP member")
+             body = archive.read(item)
+@@ -172,8 +173,8 @@
+                 raise ValueError("complete source member")
+             members[item.filename] = body
+     bundle = json.loads(members["BUNDLE.json"])
+-    if (bundle.get("schema") != "hepta-fresh5-numeric235-inline-source-v1"
+-            or bundle.get("status") != "FROZEN_FOR_ONE_NEW_NUMERIC_QUALIFICATION"
++    if (bundle.get("schema") != "hepta-fresh5-legacy-terminal235-inline-source-v1"
++            or bundle.get("status") != "FROZEN_FOR_ONE_LEGACY_TERMINAL_COMPAT_QUALIFICATION"
+             or bundle.get("request_id") != REQUEST_ID
+             or bundle.get("study_identity") != STUDY_ID):
+         raise ValueError("DRAFT or different request cannot execute")
+@@ -183,15 +184,25 @@
+                 "DATASET_BINDING.private.json", "BUNDLE.json"}
+     protocol = json.loads(members["source/PROTOCOL.json"])
+     source_files = protocol["source_files"]
+-    if len(source_files) != 21 or set(members) != required | {"source/" + n for n in source_files}:
++    cache_names = {"cache/" + n for n in protocol["cache_prefix"]["files"]}
++    native_name = "native/hepta-renewal-exp235-terminal"
++    required |= cache_names | {native_name}
++    if len(source_files) != 25 or len(cache_names) != 4 or set(members) != required | {"source/" + n for n in source_files}:
+         raise ValueError("exact reviewed source closure")
+     for name, expected_source in source_files.items():
+         if pin(members["source/" + name]) != expected_source:
+             raise ValueError("whole scientific source")
+-    if (protocol["status"] != "FROZEN_FOR_ONE_NEW_NUMERIC_QUALIFICATION"
++    if (protocol["status"] != "FROZEN_FOR_ONE_LEGACY_TERMINAL_COMPAT_QUALIFICATION"
+             or protocol["study_identity"] != STUDY_ID
+             or protocol["input_manifest"] != pin(members["INPUT_MANIFEST.json"])):
+         raise ValueError("frozen numerical protocol and manifest")
++    for name, expected_cache in protocol["cache_prefix"]["files"].items():
++        if pin(members["cache/" + name]) != expected_cache:
++            raise ValueError("fixed original closed prefix bytes")
++    native = members[native_name]
++    if (pin(native) != protocol["native_terminal"]["elf"] or native[:6] != b"\x7fELF\x02\x01"
++            or int.from_bytes(native[18:20], "little") != 62):
++        raise ValueError("existing whole x86-64 ELF identity")
+     binding = json.loads(members["DATASET_BINDING.private.json"])
+     ref = binding["canonical_ref"]
+     if (not isinstance(ref, str) or ref.count("/") != 1
+@@ -213,10 +224,12 @@
+         raise ValueError("fixed six content-pinned transport paths")
+     request = json.loads(members["OWNER_REQUEST.json"])
+     expected_request = {
+-        "schema": "hepta-fresh5-numeric235-owner-request-v1", "study_identity": STUDY_ID,
++        "schema": "hepta-fresh5-legacy-terminal-compat-owner-request-v1", "study_identity": STUDY_ID,
+         "source_root": str(WORK_ROOT / "source"),
+         "protocol_sha256": pin(members["source/PROTOCOL.json"])["sha256"],
+         "inputs": str(WORK_ROOT / "INPUT_MANIFEST.json"), "output": str(WORK_ROOT / "owner"),
++        "cache_root": str(WORK_ROOT / "cache"),
++        "native_executable": str(WORK_ROOT / "native/hepta-renewal-exp235-terminal"),
+     }
+     if request != expected_request or bundle.get("owner_request") != pin(members["OWNER_REQUEST.json"]):
+         raise ValueError("fixed one-owner invocation")
+@@ -253,7 +266,7 @@
+         total += len(body)
+ 
+     result = {
+-        "schema": "hepta-fresh5-numeric235-notebook-final-v1", "request_id": REQUEST_ID,
++        "schema": "hepta-fresh5-legacy-terminal235-notebook-final-v1", "request_id": REQUEST_ID,
+         "study_identity": STUDY_ID, "status": "FAILED", "qualified": False,
+         "source_bundle": expected_bundle, "external_returned": False,
+         "complete_writer_cleanup": False, "whole_cpu_seconds": None,
+@@ -281,6 +294,21 @@
+             create(target, members[name])
+         for directory in sorted(parents, key=lambda p: len(p.parts), reverse=True):
+             sync(directory)
++        native_path = WORK_ROOT / "native/hepta-renewal-exp235-terminal"
++        read_regular(native_path, 1 << 20, protocol["native_terminal"]["elf"])
++        fd = os.open(native_path, os.O_RDONLY | os.O_NOFOLLOW)
++        try:
++            os.fchmod(fd, 0o700)
++            os.fsync(fd)
++            if stat.S_IMODE(os.fstat(fd).st_mode) != 0o700:
++                raise ValueError("fixed native executable permission")
++        finally:
++            os.close(fd)
++        sync(native_path.parent)
++        export("NATIVE_STAGE.json", encoded({"elf": protocol["native_terminal"]["elf"],
++            "mode": "0700", "executed": False,
++            "closed_cache_files": protocol["cache_prefix"]["files"],
++            "private_array_decodes": 0}))
+         bind_mount(json.loads(members["DATASET_BINDING.private.json"]), export)
+         hard = resource.getrlimit(resource.RLIMIT_CPU)[1]
+         if hard != resource.RLIM_INFINITY and hard < 485:
+@@ -359,7 +387,7 @@
+             result["status"] = "COMPLETE" if result["qualified"] else "FAILED_WHOLE_BUDGET"
+         result["exports_before_final"] = dict(exported)
+         export("NOTEBOOK_FINAL.json", encoded(result))
+-        files = [{"path": "fresh5_numeric235_v1/" + n, **q}
++        files = [{"path": "fresh5_legacy_terminal235_v1/" + n, **q}
+                  for n, q in sorted(exported.items())]
+         manifest = {"schema": "hepta-artifact-manifest-v1", "request_id": REQUEST_ID, "files": files}
+         create(EXPORT_ROOT / "EXECUTION_MANIFEST.json", encoded(manifest))
+@@ -367,3 +395,4 @@
+         "qualified": result["qualified"], "whole_cpu_seconds": result["whole_cpu_seconds"],
+         "wall_seconds": result["wall_seconds"], "artifact_manifest": MANIFEST_NAME}, sort_keys=True), flush=True)
+     return 0 if result["qualified"] else 1
++
+--- prior-approved/account_run.py
++++ new-compatibility/account_run.py
+@@ -15,7 +15,7 @@
+ ACCOUNT_RELATIVE = ".local/share/hepta-kaggle/multiaccount-reservation-retirement-6462/account_launcher.py"
+ ACCOUNT_SHA = "0b1b3c0650b81f33cc0ddcb0ea7f232e0e2004ee87ce49672b94b0ee138f8c70"
+ NAMES = frozenset(("account_run.py", "kaggle_jobs.py", "kaggle_transport.py", "kaggle_create_only.py"))
+-REQUEST_ID = "wsp-fresh5-numeric235-retained32-4cbd-v1"
++REQUEST_ID = "wsp-fresh5-legacy-terminal235-retained32-4cbd-v1"
+ 
+ 
+ def pin(data):
+@@ -45,9 +45,9 @@
+     if hashlib.sha256(raw).hexdigest() != expected:
+         raise ValueError("ENTRY_PROTOCOL_IDENTITY")
+     p = json.loads(raw)
+-    if p.get("status") != "FROZEN_FOR_ONE_PRIVATE_NUMERIC_KAGGLE_REQUEST":
++    if p.get("status") != "FROZEN_FOR_ONE_PRIVATE_LEGACY_TERMINAL_KAGGLE_REQUEST":
+         raise ValueError("ENTRY_DRAFT_NOT_EXECUTABLE")
+-    if (p.get("schema") != "hepta-fresh5-numeric235-kaggle-entry-v1"
++    if (p.get("schema") != "hepta-fresh5-legacy-terminal235-kaggle-entry-v1"
+             or p.get("request_id") != REQUEST_ID
+             or p.get("original_account_sha256") != ACCOUNT_SHA
+             or set(p.get("source_files", {})) != NAMES):
+@@ -84,7 +84,7 @@
+         raise ValueError("ENTRY_REMOTE_SCOPE")
+     if p.get("http_timeout_seconds") != 45 or p.get("artifact_byte_limit") != 75497472:
+         raise ValueError("ENTRY_RESOURCE_SCOPE")
+-    if p.get("artifact_manifest") != "fresh5_numeric235_v1/EXECUTION_MANIFEST.json":
++    if p.get("artifact_manifest") != "fresh5_legacy_terminal235_v1/EXECUTION_MANIFEST.json":
+         raise ValueError("ENTRY_MANIFEST_SCOPE")
+     if pin(read_regular(root / "payload.py", 2 << 20)) != p.get("payload"):
+         raise ValueError("ENTRY_PAYLOAD_IDENTITY")
+@@ -182,3 +182,4 @@
+             code = "PRIVATE_NUMERIC_ENTRY_FAILED"
+         print(json.dumps({"ok": False, "error": {"code": code, "type": type(exc).__name__}}))
+         raise SystemExit(2)
++
