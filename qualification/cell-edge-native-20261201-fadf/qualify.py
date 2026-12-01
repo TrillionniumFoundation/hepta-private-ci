@@ -26,7 +26,7 @@ PATHS = (
     "codex-rs/Cargo.toml", "codex-rs/Cargo.lock", "codex-rs/.cargo",
     "codex-rs/.config/nextest.toml", "codex-rs/rust-toolchain.toml",
     "codex-rs/rustfmt.toml", "justfile", "scripts/run-nextest.py",
-    "scripts/format.py", "scripts/just_shell.py", "AGENTS.md",
+    "scripts/format.py", "scripts/just-shell.py", "AGENTS.md",
     "qualification/cell-edge-native-20261201-fadf",
     ".github/workflows/hepta-cell-edge-native.yml",
 )
@@ -106,9 +106,11 @@ def main():
         plain = re.sub(r"\x1b\[[0-9;]*m", "", tests)
         summaries = re.findall(r"Summary[^\n]*?(\d+) tests run: (\d+) passed, 0 skipped", plain)
         assert len(summaries) == 1 and summaries[0][0] == summaries[0][1]
-        passed = re.findall(r"^\s*PASS[^\n]* codex-hepta-neuron (\S+)\s*$", plain, re.MULTILINE)
+        passed = re.findall(
+            r"^\s*PASS[^\n]* (codex-hepta-neuron(?:::\S+)?) (\S+)\s*$", plain, re.MULTILINE
+        )
         assert len(passed) == int(summaries[0][0]) and len(set(passed)) == len(passed)
-        assert all("cell_edge::tests::" + name in passed for name in EXPECTED)
+        assert all(("codex-hepta-neuron", "cell_edge::tests::" + name) in passed for name in EXPECTED)
         report["tests"] = {"passed": len(passed), "skipped": 0, "retries": 0,
                            "required": list(EXPECTED), "actual": passed}
         report["tested_executables"] = {

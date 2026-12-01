@@ -36,6 +36,7 @@ command intervals are nested in the whole run and must not be summed with it.
 
 The base is `30d4f13e517ffad9e72efd46b8f63c6517e74250`. New paths do not
 match the inherited retention/router/kernel-router scientific workflow filters.
-No example executable, external dataset, consumed final, or study wrapper is run.
+The original example test harnesses run their authored controls; no example main,
+external dataset, consumed final, or study wrapper is run.
 A later fixed-candidate selector requires its own explicit objective, capacity
 accounting, full failed/unselected fit costs and original native controls.
