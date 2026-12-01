@@ -1,0 +1,120 @@
+{
+  "schema": "hepta.native-dyadic-endpoint-reserve.peer-source-review.v1",
+  "date_utc": "2026-12-01",
+  "reviewer": "neuron_audit",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_commit": "975666ba9ed9adadda71bc7efbd22d53da25d113",
+  "directory": "qualification/wsp_native_dyadic_endpoint_reserve_20261201",
+  "status": "ONE_CONTROL_PREFIX_P1_OPEN_NO_ARITHMETIC_OR_AUTHORITY_P0_P1_FOUND",
+  "scope": "Complete static read of the requested library, controls and documents; source byte comparisons only. No compilation, control execution, public-scalar evaluation, private input decoding or model work.",
+  "files": {
+    "src/reserve.rs": {
+      "bytes": 7952,
+      "sha256": "51eb1ed90365d392f75077af484a83477f1d45d7da751651b4f5dc7d55e9a985"
+    },
+    "src/lib.rs": {
+      "bytes": 1233,
+      "sha256": "fd8dcd80f567482d7b3460b0b5d9881544525f634620004a573a43b437584ba6"
+    },
+    "src/lib_tests.rs": {
+      "bytes": 8738,
+      "sha256": "8900a62736936b45bd85102e3c3e90b14565e9ce66ed22f45ec9561267a75f27"
+    },
+    "README.md": {
+      "bytes": 4655,
+      "sha256": "b9ee0e4405fed91725e8887ec4000bef82f803c08fa823cd414be75bdbd545be"
+    },
+    "SOURCE_PROVENANCE.json": {
+      "bytes": 1961,
+      "sha256": "4ef60dabc54ce95c86fd211feb35806f2a76f19d5ee70b8da603f93a135d5a09"
+    },
+    "src/wide_dyadic.rs": {
+      "bytes": 13703,
+      "sha256": "b32551ec27d86037f0cfa712fab47dd7673c7dd32b832a05bdaee97f31acd2dd"
+    },
+    "Cargo.toml": {
+      "bytes": 358,
+      "sha256": "296450cb10737624ace5dce9ca3d0a07f7deb5c840c7c5d75f1df0a917ac80e1"
+    },
+    "RUNTIME_ADDITION.patch": {
+      "bytes": 39199,
+      "sha256": "0fdc753fdcbec22a643e55f5eb78bc6ed249b74641aee907e85194012a6bb729"
+    }
+  },
+  "source_reuse": {
+    "original_wide_commit": "5b84f3e460e8deb3810e4d2e6a9668fcc90cfe55",
+    "original_wide_sha256": "19d87f70a9148b5b0fb0ed01cd8a5348758aa622fd480c612a325118d7b23aaa",
+    "algorithm_body_start": "use core::cmp::Ordering;",
+    "algorithm_body_byte_equal": true,
+    "runtime_patch_insertions": [
+      {
+        "path": "src/lib.rs",
+        "exact_inserted_text": true
+      },
+      {
+        "path": "src/reserve.rs",
+        "exact_inserted_text": true
+      },
+      {
+        "path": "src/wide_dyadic.rs",
+        "exact_inserted_text": true
+      },
+      {
+        "path": "Cargo.toml",
+        "exact_inserted_text": true
+      },
+      {
+        "path": "src/lib_tests.rs",
+        "exact_inserted_text": true
+      },
+      {
+        "path": "README.md",
+        "exact_inserted_text": true
+      }
+    ],
+    "runtime_patch_scope": "Six added standalone qualification files; no root Cargo, registered callsite, production gate or runtime working-tree mutation."
+  },
+  "arithmetic_findings": [
+    "K=2^53-98 is strictly positive. N=K*s+98*(B0-D) is an exact sign-equivalent test for s+gamma98*(B0-D); equality does not certify.",
+    "For T=51*B0 and the original eta=2^-1074, G=K*MAX_F64-2^53*(T+98*eta) is equivalent to MAX_F64-(1+gamma98)*T-98*eta/(1-98*2^-53)>0. Finite-range failure is distinct from nonpositive reserve.",
+    "Negative B0 or D is an input refusal; D>B0 returns an explicit out-of-domain status without reserve fields. All dyadic work remains subject to the caller's fixed bit, exponent, operation and limb caps.",
+    "Endpoint derivation accepts fixed-size 147+147 arrays, interprets every admitted finite binary64 word exactly, derives one half of the parent L1 norm and the maximum exact endpoint difference, and does not apply parameters.",
+    "Signed-zero words map to the same exact real zero; this is appropriate for B0/D arithmetic and does not establish serialized checkpoint identity."
+  ],
+  "authority_findings": [
+    "EndpointBounds and ArithmeticCertificate fields have no public constructors. EndpointWordsChecked and UnboundSavedScalars remain distinct.",
+    "external_premises_authenticated() and original_acceptance_modified() return false unconditionally.",
+    "Neither endpoint derivation nor scalar positivity authenticates the checkpoint, complete 657-row audit/minimum, H, masks, target support, fixed terminal words, source RN49 law, or whole evaluator acceptance.",
+    "The three-scalar test is a public aggregate composition cross-check, not a private model replay or an independent requalification of the shared wide arithmetic."
+  ],
+  "findings": [
+    {
+      "id": "CONTROL_PREFIX_BEFORE_ASSERT",
+      "severity": "P1",
+      "location": "src/lib_tests.rs: both tests, including the cancellation cases, finite-domain case and refusal cases",
+      "observation": "emit_certificate and emit_work generally occur after unwrap/assert. An unexpected Result, status, cleared reserve, sign, or refusal type can panic before the just-returned result and accumulated Work are retained. The last-parent-nonfinite and zero-operation-budget cases also assert before emitting their failure counters.",
+      "impact": "The promised complete failure-prefix evidence is absent precisely when a new public control fails; a passing run would not reveal this gap.",
+      "minimal_fix": "Retain the API Result and emit its returned certificate or exact error plus Work before any unwrap/assert on it; emit complete EndpointBounds scalars and Work before checking manufactured derivation. Emit the Work snapshot before fallible comparison checks or before asserting those comparison Results. Keep all existing fixtures, calls, budgets and two test identities unchanged.",
+      "algorithm_change_required": false,
+      "additional_cases_required": false,
+      "communicated_to_parent": true,
+      "resolution_at_reviewed_commit": "OPEN"
+    }
+  ],
+  "execution_counters": {
+    "rust_compilations": 0,
+    "public_controls": 0,
+    "private_weight_reads": 0,
+    "private_H_reads": 0,
+    "graphs": 0,
+    "forwards": 0,
+    "policy_DP": 0,
+    "optimizers": 0,
+    "provider_requests": 0
+  },
+  "qualification_limits": [
+    "This receipt is static review, not compiler, test, installed-runtime or production qualification.",
+    "The original Python sufficient certificate, original failed inner/R0 acceptance and prior public controls keep their distinct identities.",
+    "No new execution is authorized by this receipt itself; the ordinary owner/profile and source freeze remain separate."
+  ]
+}
