@@ -1,0 +1,192 @@
+"""One frozen, public stored-edit replay on a HeptaRuntime Kaggle allocation."""
+import time
+PAYLOAD_STARTED = time.monotonic()
+PAYLOAD_CPU_STARTED = time.process_time()
+import base64
+import hashlib
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path, PurePosixPath
+import stat
+import sys
+import zipfile
+
+REQUEST_ID = "wsp-icl-capital-v1-20261201"
+BUNDLE_BASE64 = "__BUNDLE_BASE64__"
+BUNDLE_SHA256 = "__BUNDLE_SHA256__"
+BUNDLE_BYTES = __BUNDLE_BYTES__
+WORKER_PROTOCOL_SHA256 = "__WORKER_PROTOCOL_SHA256__"
+ROOT = Path("/tmp/hepta_public_icl_v1/source")
+OUTPUT = Path("/kaggle/working")
+MAX_OUTPUT = 16 << 20
+
+
+def pin(raw):
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+
+def write_bytes(path, raw):
+    with Path(path).open("xb") as stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def write(path, value):
+    write_bytes(path, (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode())
+
+
+def unpack_bundle():
+    raw = base64.b64decode(BUNDLE_BASE64, validate=True)
+    if pin(raw) != {"bytes": BUNDLE_BYTES, "sha256": BUNDLE_SHA256}:
+        raise ValueError("PAYLOAD_BUNDLE_IDENTITY")
+    if len(raw) > 1 << 20:
+        raise ValueError("PAYLOAD_BUNDLE_BOUND")
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        entries = archive.infolist()
+        names = [x.filename for x in entries]
+        if len(names) > 64 or len(set(names)) != len(names) or "WORKER_PROTOCOL.json" not in names:
+            raise ValueError("PAYLOAD_BUNDLE_SCHEMA")
+        body = archive.read("WORKER_PROTOCOL.json")
+        if hashlib.sha256(body).hexdigest() != WORKER_PROTOCOL_SHA256:
+            raise ValueError("PAYLOAD_WORKER_PROTOCOL_IDENTITY")
+        protocol = json.loads(body)
+        if (protocol.get("schema") != "hepta-public-icl-worker-envelope-v1"
+                or protocol.get("status") != "FROZEN_FOR_ONE_PUBLIC_WORKER"
+                or protocol.get("request_id") != REQUEST_ID
+                or set(names) != set(protocol["files"]) | {"WORKER_PROTOCOL.json"}):
+            raise ValueError("PAYLOAD_WORKER_PROTOCOL_SCOPE")
+        materials, total = {}, 0
+        for entry in entries:
+            name = PurePosixPath(entry.filename)
+            if (entry.is_dir() or name.is_absolute() or ".." in name.parts
+                    or not entry.filename or "\\" in entry.filename
+                    or str(name) != entry.filename or entry.file_size > 1 << 20):
+                raise ValueError("PAYLOAD_BUNDLE_MEMBER")
+            material = archive.read(entry)
+            total += len(material)
+            if total > 2 << 20:
+                raise ValueError("PAYLOAD_EXPANSION_BOUND")
+            if entry.filename != "WORKER_PROTOCOL.json" and pin(material) != protocol["files"][entry.filename]:
+                raise ValueError("PAYLOAD_MEMBER_IDENTITY")
+            materials[entry.filename] = material
+    ROOT.parent.mkdir(mode=0o700, exist_ok=False)
+    ROOT.mkdir(mode=0o700, exist_ok=False)
+    for name, material in sorted(materials.items()):
+        path = ROOT / name
+        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        write_bytes(path, material)
+        if path.read_bytes() != material:
+            raise ValueError("PAYLOAD_STAGED_SOURCE_READBACK")
+    write_bytes(OUTPUT / "SOURCE_BUNDLE.zip", raw)
+    write(OUTPUT / "SOURCE_ADMISSION.json", {
+        "schema": "hepta-public-icl-payload-source-v1", "request_id": REQUEST_ID,
+        "source_bundle": pin(raw), "worker_protocol_sha256": WORKER_PROTOCOL_SHA256,
+        "scientific_protocol": protocol["scientific_protocol"],
+        "files": protocol["files"], "members": len(materials),
+        "full_source_readback_equal": True, "model_or_tokenizer_loads": 0,
+    })
+
+
+def output_manifest():
+    rows, total = [], 0
+    for path in sorted(OUTPUT.rglob("*")):
+        info = path.lstat()
+        if stat.S_ISDIR(info.st_mode):
+            continue
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+            raise ValueError("PAYLOAD_OUTPUT_REGULAR_FILE")
+        name = path.relative_to(OUTPUT).as_posix()
+        if name == "EXECUTION_MANIFEST.json":
+            raise ValueError("PAYLOAD_EXISTING_MANIFEST")
+        if info.st_size > MAX_OUTPUT or len(rows) >= 192:
+            raise ValueError("PAYLOAD_OUTPUT_MEMBER_BOUND")
+        with path.open("rb") as stream:
+            raw = stream.read(MAX_OUTPUT + 1)
+        after = path.stat()
+        if (len(raw) != info.st_size or any(getattr(info, k) != getattr(after, k)
+                for k in ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns"))):
+            raise ValueError("PAYLOAD_OUTPUT_CHANGED")
+        total += len(raw)
+        if total > MAX_OUTPUT - 65536:
+            raise ValueError("PAYLOAD_TOTAL_OUTPUT_BOUND")
+        rows.append({"path": name, **pin(raw)})
+    manifest = {"schema": "hepta-artifact-manifest-v1", "request_id": REQUEST_ID,
+                "files": rows, "whole_payload_bytes": total,
+                "worker_protocol_sha256": WORKER_PROTOCOL_SHA256,
+                "closure": "all regular working-directory files after proved worker reaping"}
+    encoded = (json.dumps(manifest, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+    if len(encoded) > 65536:
+        raise ValueError("PAYLOAD_MANIFEST_BOUND")
+    write_bytes(OUTPUT / "EXECUTION_MANIFEST.json", encoded)
+    return pin(encoded)
+
+
+def main():
+    os.umask(0o077)
+    if not OUTPUT.is_dir() or OUTPUT.is_symlink():
+        raise ValueError("PAYLOAD_WORKING_DIRECTORY")
+    write(OUTPUT / "CLAIM.json", {
+        "schema": "hepta-public-icl-payload-claim-v1", "request_id": REQUEST_ID,
+        "worker_protocol_sha256": WORKER_PROTOCOL_SHA256,
+        "source_bundle": {"bytes": BUNDLE_BYTES, "sha256": BUNDLE_SHA256},
+        "one_child": True, "automatic_rerun": False,
+    })
+    possible_live_writer, code, owner_result, error = False, 1, None, None
+    try:
+        unpack_bundle()
+        spec = importlib.util.spec_from_file_location("hepta_public_icl_gpu_owner", ROOT / "gpu_owner.py")
+        owner = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = owner
+        spec.loader.exec_module(owner)
+        possible_live_writer = True
+        owner_result = owner.model_job(ROOT, OUTPUT, WORKER_PROTOCOL_SHA256,
+                                      PAYLOAD_STARTED, PAYLOAD_CPU_STARTED)
+        possible_live_writer = not owner_result["process"]["cleanup_certain"]
+        if possible_live_writer:
+            raise RuntimeError("PAYLOAD_UNKNOWN_CLEANUP")
+        if owner_result["terminal"] == "WORKER_COMPLETE_REQUIRES_SCIENTIFIC_RESULT":
+            scientific = json.loads((OUTPUT / "evidence/RESULT.json").read_bytes())
+            if (scientific.get("status") != "COMPLETE" or scientific.get("cells_completed") != 20
+                    or scientific.get("batches_completed") != 80
+                    or scientific.get("prediction_rows_retained") != 2280):
+                raise ValueError("PAYLOAD_INCOMPLETE_SCIENTIFIC_RESULT")
+            code = 0
+    except BaseException as exc:
+        error = {"type": type(exc).__name__, "message_sha256": hashlib.sha256(str(exc).encode()).hexdigest()}
+    if possible_live_writer:
+        # Only our own bounded receipt is written. No traversal, packing, or retry
+        # of evidence that could still have an active child writer is permitted.
+        receipt = {"schema": "hepta-public-icl-payload-final-v1", "request_id": REQUEST_ID,
+                   "status": "UNKNOWN_CLEANUP", "error": error, "artifact_manifest": None,
+                   "source_bundle_sha256": BUNDLE_SHA256,
+                   "new_dispatches_or_retries": 0}
+        write(OUTPUT / "PAYLOAD_RESULT.json", receipt)
+        print(json.dumps(receipt, sort_keys=True), flush=True)
+        return 1
+    waited = 0.0 if owner_result is None else owner_result["process"]["waited_cpu_prefix_seconds"]
+    receipt = {
+        "schema": "hepta-public-icl-payload-final-v1", "request_id": REQUEST_ID,
+        "status": "COMPLETE" if code == 0 else "FAILED", "error": error,
+        "worker_protocol_sha256": WORKER_PROTOCOL_SHA256, "source_bundle_sha256": BUNDLE_SHA256,
+        "all_owned_children_absent": owner_result is None or owner_result["process"]["cleanup_certain"],
+        "controlled_CPU_prefix_seconds": time.process_time() - PAYLOAD_CPU_STARTED + waited,
+        "controlled_wall_prefix_seconds": time.monotonic() - PAYLOAD_STARTED,
+        "cost_scope": "parent plus waited child through this receipt construction; nested stages not added twice",
+        "manifest_hashing_receipt_and_interpreter_tail_unmeasured": True,
+        "GPU_active_kernel_time_measured": False, "prior_provider_startup_cost_included": False,
+    }
+    write(OUTPUT / "PAYLOAD_RESULT.json", receipt)
+    try:
+        receipt["manifest"] = output_manifest()
+    except BaseException as exc:
+        receipt["manifest_error_type"] = type(exc).__name__
+        code = 1
+    print(json.dumps(receipt, sort_keys=True), flush=True)
+    return code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

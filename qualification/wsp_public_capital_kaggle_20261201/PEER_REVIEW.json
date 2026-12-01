@@ -1,0 +1,81 @@
+{
+  "schema": "hepta-public-capital-cloud-interface-static-review-v1",
+  "reviewer": "wsp_literature",
+  "status": "NO_P0_P1_FOUND_IN_SCOPED_STATIC_REVIEW",
+  "scientific_commit": "50f4323d4fa1932943685746f4e1a49e1b97d124",
+  "scientific_tree": "4631cf2b99053f9405410adf6fa3e1adc1180ab4",
+  "scientific_protocol": {
+    "bytes": 11404,
+    "sha256": "627fb80a4e2b1a9a192c91f906fb7af29138c68ad79850cb9c9e6b12871bbfe7"
+  },
+  "outer_protocol": {
+    "bytes": 2177,
+    "sha256": "5f6b0f06db0f749186ea82cf61b2c39e8e464475dc2cebec211bcf2b6207c002"
+  },
+  "worker_protocol": {
+    "bytes": 3503,
+    "sha256": "8922d09ddc62459cabc451f155c9428eaeec17eca75e2ad06b31ee8e966ceb3b"
+  },
+  "assembled_payload_builder_pin": {
+    "bytes": 109462,
+    "sha256": "357552cb08c6f016965f735692b9a541cc4974d1e7e34f0253954aa0b1bfee97"
+  },
+  "source_bundle_builder_pin": {
+    "bytes": 75184,
+    "sha256": "ce5371b90139af78382b9db2c0ebc27c391d6798a0aa1f476ba5ea98117b3f3c"
+  },
+  "sources_full_read": {
+    "payload_template.py.in": {
+      "bytes": 9157,
+      "sha256": "96d80618e6a5be89dd78f4feaebce9bf31c541fccb60de52711bffee17340799"
+    },
+    "scientific_worker.py": {
+      "bytes": 5774,
+      "sha256": "4cbbb18e5cf6a4b16a21353c097908f4fee0859a08feeb47be6acd349079297c"
+    },
+    "account_run.py": {
+      "bytes": 6704,
+      "sha256": "a19bdbedbe0a204b47051e393dab1f7e147a45a3c8614da951085a21a6a352d8"
+    },
+    "public_assets.py": {
+      "bytes": 7580,
+      "sha256": "965a184a09eea0c86cd4a3948d9aacd22469171c4c0c32d84f83f4b80299b74d"
+    },
+    "gpu_owner.py": {
+      "bytes": 8835,
+      "sha256": "64d25c1a3b1d0dd5775ba201f353854b901f823d6811c8b1ce3a6cdd43573257"
+    }
+  },
+  "checks": [
+    "Full worker/protocol source read confirms all file pins precede local imports, package availability is recorded before failure/download, and fixed 8-file public assets precede one local-only model load.",
+    "Source and model cache reside outside /kaggle/working; scientific output is create-only evidence/ below working. Original worker start is passed to the frozen runner, without resetting download/setup time.",
+    "20 cells, 80 original-order batches, 2280 prediction rows and the v2 observed forward attempts/completions gate are unchanged.",
+    "Account entry uses the whole-pinned original account guard and isolated OAuth transport; relevant original create-only branches preserve private targetless intent, exact source identity, first-version admission and no uncertain redispatch.",
+    "Source requests the immutable GPU image and one NvidiaTeslaT4; actual one visible T4 and FP32/eager semantics are admitted by the frozen scientific runner.",
+    "600/601 child CPU, 900-second wall and cleanup are local owner constraints. Requested 1020-second provider timeout enforcement remains unverified.",
+    "Only known child reaping and certain cleanup permit scientific-result reads and export traversal. Unknown cleanup writes only its own bounded receipt and omits manifest traversal.",
+    "Manifest scans complete working regular files after reaping, rejects unstable/symlink/nonregular content, and reserves 65536 bytes inside the 16 MiB output cap.",
+    "Any manifest-publication failure makes the payload exit nonzero and prevents complete artifact qualification, even if an earlier saved payload receipt says COMPLETE. Downstream must require the official terminal plus a complete valid manifest and byte readback."
+  ],
+  "limitations": [
+    "Static interface review only; no model or provider runtime suitability, networking, package availability, prediction correctness or elapsed performance is proved.",
+    "Original adapter internals were reviewed only at relevant submit/image/timeout/account/identity boundaries, not requalified wholesale.",
+    "Cooperative frozen worker scope; no guarantee of tensor restoration after SIGKILL or device death and no claim about all dynamic nonbuffer state.",
+    "Package version ranges are this replay's API admission, not the author numerical environment. Synchronized GPU wall is not active-kernel time.",
+    "An extra independent 22-member CRC/size/SHA/local-byte equality script was prepared but the exec service rejected CreateProcess before running it; this reviewer does not claim that extra check passed. It does not replace or invalidate the builder's existing assembly evidence."
+  ],
+  "extra_independent_zip_readback": {
+    "status": "NOT_RUN",
+    "failure_stage": "CreateProcess",
+    "error": "exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+    "new_processes": 0,
+    "receipt_file_written": false
+  },
+  "new_controls": 0,
+  "new_torch_imports": 0,
+  "new_model_loads": 0,
+  "new_predictions": 0,
+  "new_provider_calls": 0,
+  "source_review_elapsed_cpu_or_wall": "NOT_MEASURED",
+  "schema_scope": "scientific runner v2 plus final cloud interface; not an approval to independently dispatch a provider job"
+}
