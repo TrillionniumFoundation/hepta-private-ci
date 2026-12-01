@@ -1359,9 +1359,7 @@ impl AutomationStore {
         }
         // An exact durable completion is a read-only replay. New writes still
         // require a live run and both leases after the replay check above.
-        if run.state.terminal()
-            || run.lease_expires_at_ms.is_none_or(|value| value <= now_ms)
-        {
+        if run.state.terminal() || run.lease_expires_at_ms.is_none_or(|value| value <= now_ms) {
             return Err(TaskFlowError::StaleFence);
         }
         run.fleet_lease.validate_at(now_ms)?;

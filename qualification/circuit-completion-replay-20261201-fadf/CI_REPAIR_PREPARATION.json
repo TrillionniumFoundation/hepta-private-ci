@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "preparation_status": "ready_for_hosted_qualification",
+  "parent_head": "a3cd99ebf663d2e0ac7cb946057c60c7b13fd09f",
+  "target_branch": "fix/circuit-completion-replay-20261201-fadf",
+  "published_by_child": false,
+  "candidate_tests_status": "NOT_EXECUTED_LOCALLY",
+  "original_qualification_status": "FAILED_AFTER_BASELINE_MISSING_JUNIT",
+  "original_baseline_output": {
+    "passed": 1,
+    "failed": 2,
+    "skipped": 0,
+    "counts_source": "original Nextest summary and actual panic output; JUnit was unavailable"
+  },
+  "local_format": {
+    "argv": [
+      "just",
+      "fmt",
+      "--base",
+      "a50fce5fce9a09bfc276b37dcb9f56bd179d8ab4"
+    ],
+    "cwd": "/tmp/hepta-circuit-ci-fadf/checkout",
+    "returncode": 0,
+    "elapsed_seconds": 0.2114196819998142,
+    "versions": {
+      "just": {
+        "returncode": 0,
+        "stdout": "just 1.59.0\n",
+        "stderr": ""
+      },
+      "rustfmt": {
+        "returncode": 0,
+        "stdout": "rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)\n",
+        "stderr": ""
+      }
+    },
+    "native_tests_executed": false,
+    "just_fix_executed": false,
+    "tests_after_format": false
+  },
+  "formatter_provenance": {
+    "rustfmt_xz_sha256": "9754ab68f1b8871f8a714548f66d8d44e91f6d904505882945b27e6e3eeb08e2",
+    "rustc_xz_sha256": "7d7fa1d0cfb0fab71a956bb78f41107202c17f30ab56c45288e869a37fd9633d",
+    "rustfmt_version": "rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)",
+    "official_manifest": "https://static.rust-lang.org/dist/channel-rust-1.96.0.toml",
+    "rustfmt_xz_bytes": 2164528,
+    "rustc_xz_bytes": 80188348,
+    "manifest_hash_matching_performed_by": "root, before extraction"
+  },
+  "static_source_review": {
+    "source_epoch_parent": "a3cd99ebf663d2e0ac7cb946057c60c7b13fd09f",
+    "source_hashes": {
+      "codex-rs/hepta-automation/src/circuit_v2.rs": {
+        "preimage_git_blob": "3bf92cc777d0217e117897d97fec2bac7095fba8",
+        "git_blob": "c519558a37ebf595cd0a537de3441f6a58de18a8",
+        "sha256": "13a6c3b082710655e0317e77db679416a113f3adc4d9ee00c0e19799f88f24bf",
+        "bytes": 71172
+      },
+      "codex-rs/hepta-automation/tests/circuit_v2.rs": {
+        "preimage_git_blob": "da5705c5efdbfbeca3f0341bd1abad3731b4dc11",
+        "git_blob": "136dedd7a6a898cb6e1b4b0d209f3eb65d99a1f9",
+        "sha256": "6f4ea98d242c578dcdbf7ecec527a9a573373cd7c00860f626a5b3348cc475a2",
+        "bytes": 25626
+      },
+      "codex-rs/.config/nextest.toml": {
+        "preimage_git_blob": "f0430497b34b5335929e24b9e19745f467362641",
+        "git_blob": "5f9d26add0f2f7fafe4254c794b46d841e43ec7a",
+        "sha256": "21c130811b0127df646540429006b71dc802903e688e9a804efdd9f8e6d2ea85",
+        "bytes": 5086
+      },
+      "qualification/circuit-completion-replay-20261201-fadf/qualify.py": {
+        "preimage_git_blob": "c70b27d41dffc5ce4fe22b9fdd254730acb341d4",
+        "git_blob": "e0bbb36098a118d5dfa7b5bebaf485e2a0146c35",
+        "sha256": "a956f2c2dbc16cd90d8b4e86d37c53799d8bc7b46de2875596d8192d07566021",
+        "bytes": 15346
+      }
+    },
+    "production_whitespace_only": true,
+    "test_changes_only_result_helper_and_format": true,
+    "nextest_report_byte_unchanged": true,
+    "diff_check": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "checks_are_static_source_review_not_product_tests": true,
+    "intermediate_diff_check": {
+      "returncode": 2,
+      "stdout": "qualification/circuit-completion-replay-20261201-fadf/README.md:22: new blank line at EOF.\n",
+      "stderr": ""
+    },
+    "trailing_blank_line_in_added_readme_removed": true
+  },
+  "source_blobs": [
+    {
+      "path": "codex-rs/hepta-automation/src/circuit_v2.rs",
+      "sha": "c519558a37ebf595cd0a537de3441f6a58de18a8"
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/circuit_v2.rs",
+      "sha": "136dedd7a6a898cb6e1b4b0d209f3eb65d99a1f9"
+    },
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "sha": "5f9d26add0f2f7fafe4254c794b46d841e43ec7a"
+    },
+    {
+      "path": "qualification/circuit-completion-replay-20261201-fadf/qualify.py",
+      "sha": "e0bbb36098a118d5dfa7b5bebaf485e2a0146c35"
+    },
+    {
+      "path": "qualification/circuit-completion-replay-20261201-fadf/README.md",
+      "sha": "cfb8d8e3c703a9aa6109b6415df6e6f0cf42521a"
+    },
+    {
+      "path": "qualification/circuit-completion-replay-20261201-fadf/CI_FAILURES.md",
+      "sha": "2baf6acf17ab2b333fd1233522e646e53760efc1"
+    }
+  ],
+  "original_evidence_entries": [
+    {
+      "path": "qualification/circuit-completion-replay-20261201-fadf/failed-46575974028/ORIGINAL_JOB_142398418851.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c31ce10833b29c5f0c787ba3681da538be5a735f"
+    },
+    {
+      "path": "qualification/circuit-completion-replay-20261201-fadf/failed-46575974028/ORIGINAL_JOB_142398677212.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb41522ea13d287c1e7eec378c38b7595e3d2ef7"
+    },
+    {
+      "path": "qualification/circuit-completion-replay-20261201-fadf/failed-46575974028/ORIGINAL_JOB_142398572966.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "663a95dab3e32fc9bed351668b32feca06da4e84"
+    },
+    {
+      "path": "qualification/circuit-completion-replay-20261201-fadf/failed-46575974028/ORIGINAL_JOB_142398573650.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ef9f99fbbd7a89255c2a1beb44c5a1c29257c9a"
+    },
+    {
+      "path": "qualification/circuit-completion-replay-20261201-fadf/failed-46575974028/ORIGINAL_JOB_142398573516.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb37ef47ca132f28dba7662510d78591c0725cbd"
+    },
+    {
+      "path": "qualification/circuit-completion-replay-20261201-fadf/failed-46575974028/ORIGINAL_JOB_142398573896.log.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc2b23c86786e6fa472b252ccd8e0aaaae221048"
+    },
+    {
+      "path": "qualification/circuit-completion-replay-20261201-fadf/failed-46575974028/ORIGINAL_QUALIFICATION.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0375285aab1f3463b60356c48a3a770c6edead5"
+    },
+    {
+      "path": "qualification/circuit-completion-replay-20261201-fadf/failed-46575974028/READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7861195c8ba3bf619054a3119afb4491fd84ba5"
+    }
+  ],
+  "scope_preserved": {
+    "baseline_passing_control": 1,
+    "baseline_intended_failures": 2,
+    "baseline_exact_failure_names": true,
+    "baseline_exact_StaleFence_messages": true,
+    "fresh_junit_required": true,
+    "xml_summary_count_agreement": true,
+    "candidate_all_targets": true,
+    "retries": 0,
+    "existing_timeout_configuration": true,
+    "fix_then_fmt": true,
+    "no_tests_after_fix_or_fmt": true,
+    "dirty_source_fails": true
+  },
+  "caveats": [
+    "No fresh candidate native test or Clippy pass is claimed. Hosted baseline, full-crate, fix and format remain required.",
+    "Local just fmt ran on the full exact-parent checkout and edited the Rust source layout; source/configuration pins were updated afterward.",
+    "The local Cargo toolchain was unavailable for native tests and just fix; interrupted earlier native builds remain UNKNOWN.",
+    "No qualification threshold or test assertion was weakened. The JUnit parser function is byte-identical to the original.",
+    "Production differences from the original PR head are whitespace only. Test differences are the helper Result return/call-site expectations plus formatting."
+  ]
+}

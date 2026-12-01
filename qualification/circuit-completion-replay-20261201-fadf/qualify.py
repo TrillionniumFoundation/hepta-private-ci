@@ -18,8 +18,9 @@ import xml.etree.ElementTree as ET
 
 BASE = "a50fce5fce9a09bfc276b37dcb9f56bd179d8ab4"
 BASE_BLOB = "cae12b6e0b555eaf27d17e428bcdbd2a3cc58bd3"
-SOURCE_BLOB = "3bf92cc777d0217e117897d97fec2bac7095fba8"
-TEST_BLOB = "da5705c5efdbfbeca3f0341bd1abad3731b4dc11"
+SOURCE_BLOB = "c519558a37ebf595cd0a537de3441f6a58de18a8"
+TEST_BLOB = "136dedd7a6a898cb6e1b4b0d209f3eb65d99a1f9"
+NEXTEST_CONFIG_BLOB = "5f9d26add0f2f7fafe4254c794b46d841e43ec7a"
 SOURCE = Path("codex-rs/hepta-automation/src/circuit_v2.rs")
 TESTS = Path("codex-rs/hepta-automation/tests/circuit_v2.rs")
 FAILURES = {
@@ -224,6 +225,11 @@ def main():
         require(hashes(candidate)["git_blob_sha1"] == SOURCE_BLOB, "unexpected candidate source blob")
         require(hashes(candidate_tests)["git_blob_sha1"] == TEST_BLOB, "unexpected candidate tests blob")
         require(
+            hashes((root / "codex-rs/.config/nextest.toml").read_bytes())["git_blob_sha1"]
+            == NEXTEST_CONFIG_BLOB,
+            "unexpected nextest report configuration blob",
+        )
+        require(
             git(root, "rev-parse", BASE + ":" + SOURCE.as_posix()).decode().strip() == BASE_BLOB,
             "baseline tree does not contain the pinned source blob",
         )
@@ -251,7 +257,11 @@ def main():
             require(status == 0, name + " failed")
         target = Path(os.environ.get("CARGO_TARGET_DIR", str(root / "codex-rs/target")))
         require(target.is_absolute(), "CARGO_TARGET_DIR must be absolute")
-        junit = target / "nextest/local/junit.xml"
+        # Nextest 0.9.103 store.dir is relative to workspace_root, independent
+        # of CARGO_TARGET_DIR. The pinned local profile explicitly enables JUnit.
+        junit = root / "codex-rs/target/nextest/local/junit.xml"
+        result["cargo_target_dir"] = str(target)
+        result["junit_path"] = str(junit)
         junit.unlink(missing_ok=True)
         baseline_active = True
         try:

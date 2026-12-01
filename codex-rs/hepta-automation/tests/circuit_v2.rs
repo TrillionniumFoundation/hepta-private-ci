@@ -191,7 +191,7 @@ fn completion(
     }
 }
 
-fn terminal_definition(role: CircuitNodeRoleV2) -> CircuitDefinitionV2 {
+fn terminal_definition(role: CircuitNodeRoleV2) -> Result<CircuitDefinitionV2, TaskFlowError> {
     CircuitDefinitionV2::new(
         "terminal-replay-circuit",
         1,
@@ -207,7 +207,6 @@ fn terminal_definition(role: CircuitNodeRoleV2) -> CircuitDefinitionV2 {
         1,
         1,
     )
-    .expect("terminal definition")
 }
 
 #[tokio::test]
@@ -223,7 +222,7 @@ async fn circuit_v2_terminal_completion_replays_after_reopen_without_mutation() 
             let store = AutomationStore::open(&fixture.layout)
                 .await
                 .expect("automation store");
-            let definition = terminal_definition(role);
+            let definition = terminal_definition(role).expect("terminal definition");
             let lease = fleet_lease(&definition);
             let owner = fence();
             store
@@ -255,7 +254,10 @@ async fn circuit_v2_terminal_completion_replays_after_reopen_without_mutation() 
                 )
                 .await
                 .expect("persist terminal completion");
-            let persisted_run = store.circuit_run_v2("terminal-run").await.expect("read run");
+            let persisted_run = store
+                .circuit_run_v2("terminal-run")
+                .await
+                .expect("read run");
             store.close().await;
             let reopened = AutomationStore::open(&fixture.layout)
                 .await
@@ -351,7 +353,8 @@ async fn circuit_v2_expired_authority_cannot_record_a_new_completion() {
         let store = AutomationStore::open(&fixture.layout)
             .await
             .expect("automation store");
-        let definition = terminal_definition(CircuitNodeRoleV2::ExitSuccess);
+        let definition =
+            terminal_definition(CircuitNodeRoleV2::ExitSuccess).expect("terminal definition");
         let lease = fleet_lease(&definition);
         let owner = fence();
         store
@@ -390,7 +393,10 @@ async fn circuit_v2_expired_authority_cannot_record_a_new_completion() {
             assert!(matches!(result, Err(TaskFlowError::Invalid(_))));
         }
         assert_eq!(
-            store.circuit_run_v2("expired-run").await.expect("unchanged run"),
+            store
+                .circuit_run_v2("expired-run")
+                .await
+                .expect("unchanged run"),
             persisted_run,
         );
         assert_eq!(
@@ -470,7 +476,10 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
         )
         .await
         .expect("complete observe");
-    let run_after_observe = store.circuit_run_v2("circuit-run-1").await.expect("read run");
+    let run_after_observe = store
+        .circuit_run_v2("circuit-run-1")
+        .await
+        .expect("read run");
     let repeated = store
         .complete_circuit_activation_v2(
             "circuit-run-1",
@@ -485,15 +494,24 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
     assert_eq!(repeated.next_activation, None);
     assert_eq!(repeated.run_state, CircuitRunStateV2::Running);
     assert_eq!(
-        store.circuit_run_v2("circuit-run-1").await.expect("unchanged run"),
+        store
+            .circuit_run_v2("circuit-run-1")
+            .await
+            .expect("unchanged run"),
         run_after_observe,
     );
     assert_eq!(
-        store.circuit_activation_v2("circuit-run-1", 2).await.expect("same successor"),
+        store
+            .circuit_activation_v2("circuit-run-1", 2)
+            .await
+            .expect("same successor"),
         observed.next_activation,
     );
     assert_eq!(
-        store.circuit_activation_v2("circuit-run-1", 3).await.expect("no duplicate successor"),
+        store
+            .circuit_activation_v2("circuit-run-1", 3)
+            .await
+            .expect("no duplicate successor"),
         None,
     );
 
@@ -666,9 +684,14 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
         .await
         .expect("complete exit");
     assert_eq!(terminal.run_state, CircuitRunStateV2::Succeeded);
-    let terminal_run = reopened.circuit_run_v2("circuit-run-1").await.expect("terminal run");
-    let completed_decide = reopened.circuit_activation_v2("circuit-run-1", 2)
-        .await.expect("completed successor");
+    let terminal_run = reopened
+        .circuit_run_v2("circuit-run-1")
+        .await
+        .expect("terminal run");
+    let completed_decide = reopened
+        .circuit_activation_v2("circuit-run-1", 2)
+        .await
+        .expect("completed successor");
     let repeated_observe = reopened
         .complete_circuit_activation_v2(
             "circuit-run-1",
@@ -683,15 +706,24 @@ async fn circuit_v2_persists_choice_before_effect_and_recovers_mid_run() {
     assert_eq!(repeated_observe.next_activation, None);
     assert_eq!(repeated_observe.run_state, CircuitRunStateV2::Succeeded);
     assert_eq!(
-        reopened.circuit_run_v2("circuit-run-1").await.expect("unchanged terminal run"),
+        reopened
+            .circuit_run_v2("circuit-run-1")
+            .await
+            .expect("unchanged terminal run"),
         terminal_run,
     );
     assert_eq!(
-        reopened.circuit_activation_v2("circuit-run-1", 2).await.expect("unchanged successor"),
+        reopened
+            .circuit_activation_v2("circuit-run-1", 2)
+            .await
+            .expect("unchanged successor"),
         completed_decide,
     );
     assert_eq!(
-        reopened.circuit_activation_v2("circuit-run-1", 9).await.expect("no extra activation"),
+        reopened
+            .circuit_activation_v2("circuit-run-1", 9)
+            .await
+            .expect("no extra activation"),
         None,
     );
     assert_eq!(
