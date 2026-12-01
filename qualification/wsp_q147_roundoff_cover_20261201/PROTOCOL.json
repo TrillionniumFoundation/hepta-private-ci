@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.q147.roundoff-complete-line-cover.protocol.v1",
+  "status": "freeze before proof execution",
+  "previous_line_source_commit": "09612b0569789598ec0975adac548bf5ab41ded9",
+  "previous_line_sha256": "779f4cc9cd770838dd06e50fdac441d37bb90419e1cab9ea128b9253b063d444",
+  "previous_line_result_sha256": "402309f41eb2f2d6998344b789dd8fdab2c9524d01ba4536f0d973b4aec1e59f",
+  "directions": [
+    "KEEP -> EDIT",
+    "KEEP -> GD128_FULL"
+  ],
+  "alpha": "all real [0,1], including every canonical nonnegative binary64 word",
+  "parameter_program": "RN(exact q0+alpha*(exact q1-exact q0)) independently per coordinate; fixed actual H49 and archived terminal words",
+  "error_formula": "sum(u*M+eta)+gamma100*sum(M+u*M+eta)+100*eta/(1-100u), exactly rounded upward to next dyadic power; u=2^-53, eta=2^-1074, M=per-coordinate max endpoint magnitude",
+  "possible_actions": "intersection of f_a+E_a >= f_b-E_b against all legal b; closed intervals, all singleton/open partition cells",
+  "gate": {
+    "all_state_noninferiority": true,
+    "pooled_root_mean_minimum": "1/1048576"
+  },
+  "laws": [
+    "exact raw stored dyadic graph",
+    "pinned certified row-normalized physical law with original feature/action program held fixed"
+  ],
+  "normalized_source_commit": "e6c9a23eff3969767b981142bb579640a8bf1dc1",
+  "native_input_sha256": "b746452188ded068b2864631d4051212a7e3ee2f41523f10b9dc766990116649",
+  "native_output_sha256": "c8803903c35885f18702f156556f3af7898dcf95e49b6137d2addf709287a735",
+  "proof_methods": [
+    "optimistic action-set DP upper bound",
+    "exact full recursive DP after every affected-world event",
+    "all128 independent raw input and baseline output binding"
+  ],
+  "conclusions": [
+    "UNAVOIDABLE_STATE_REGRESSION when some optimistic state upper<baseline lower",
+    "ROOT_GAIN_GATE_UNREACHABLE when pooled root upper<fixed gate",
+    "UNRESOLVED otherwise; no automatic retry or theorem claim"
+  ],
+  "budgets": {
+    "cpu_seconds": 600,
+    "max_event_groups": 500000,
+    "new_worlds": 0,
+    "new_F64_head_forwards": 0,
+    "new_full_body_forwards": 0,
+    "new_training_steps": 0,
+    "candidates": 0
+  },
+  "normalized_baseline": "certified lower band, not a point estimate",
+  "controls": [
+    "zero-error triple crossing singleton remains possible",
+    "larger error only expands possible regions",
+    "negative residual must use LOWER probability to form an upper value",
+    "analytic power-of-two error rounding outward"
+  ],
+  "prohibited_claims": [
+    "all weight directions impossible",
+    "fresh512 validation",
+    "normalizing policy features",
+    "market profit",
+    "unconditional global NDU optimality",
+    "actual F64 exclusion if any cell remains unresolved"
+  ]
+}
