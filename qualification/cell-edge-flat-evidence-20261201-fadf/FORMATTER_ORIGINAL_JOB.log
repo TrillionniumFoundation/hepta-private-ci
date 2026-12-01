@@ -1,0 +1,509 @@
+﻿2026-12-01T09:03:28.1102538Z Current runner version: '2.338.2'
+2026-12-01T09:03:28.1122101Z ##[group]Runner Image Provisioner
+2026-12-01T09:03:28.1122690Z Hosted Compute Agent
+2026-12-01T09:03:28.1123133Z Version: 20261111.635
+2026-12-01T09:03:28.1123541Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-01T09:03:28.1124220Z Build Date: 2026-11-11T01:49:01Z
+2026-12-01T09:03:28.1124703Z Worker ID: {296da89a-8831-406b-b684-8fcee5872900}
+2026-12-01T09:03:28.1125142Z Region: centralus
+2026-12-01T09:03:28.1125519Z Cloud: Azure
+2026-12-01T09:03:28.1125883Z ##[endgroup]
+2026-12-01T09:03:28.1126791Z ##[group]Operating System
+2026-12-01T09:03:28.1127232Z Ubuntu
+2026-12-01T09:03:28.1127568Z 24.04.5
+2026-12-01T09:03:28.1127921Z LTS
+2026-12-01T09:03:28.1128273Z ##[endgroup]
+2026-12-01T09:03:28.1128666Z ##[group]Runner Image
+2026-12-01T09:03:28.1129102Z Image: ubuntu-24.04
+2026-12-01T09:03:28.1129470Z Version: 20261122.23.1
+2026-12-01T09:03:28.1130333Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-01T09:03:28.1131294Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-01T09:03:28.1131958Z ##[endgroup]
+2026-12-01T09:03:28.1132700Z ##[group]GITHUB_TOKEN Permissions
+2026-12-01T09:03:28.1134149Z Contents: read
+2026-12-01T09:03:28.1134565Z Metadata: read
+2026-12-01T09:03:28.1134926Z ##[endgroup]
+2026-12-01T09:03:28.1136481Z Secret source: Actions
+2026-12-01T09:03:28.1137067Z Cache mode: write
+2026-12-01T09:03:28.1137601Z Prepare workflow directory
+2026-12-01T09:03:28.1496514Z Prepare all required actions
+2026-12-01T09:03:28.1544376Z Getting action download info
+2026-12-01T09:03:28.5196659Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-12-01T09:03:28.6770024Z Download action repository 'dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489' (SHA:d86e0fa8f147d6539442c26a61ebba8becc19489)
+2026-12-01T09:03:28.8442933Z Download action repository 'taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532' (SHA:44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-01T09:03:29.2073811Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-01T09:03:29.5007527Z Complete job name: formatter-preparation
+2026-12-01T09:03:29.5615837Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-01T09:03:29.5616810Z with:
+2026-12-01T09:03:29.5617329Z   ref: 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:29.5617981Z   fetch-depth: 2
+2026-12-01T09:03:29.5618502Z   persist-credentials: false
+2026-12-01T09:03:29.5619173Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T09:03:29.5624478Z   token: ***
+2026-12-01T09:03:29.5624969Z   ssh-strict: true
+2026-12-01T09:03:29.5625463Z   ssh-user: git
+2026-12-01T09:03:29.5625949Z   clean: true
+2026-12-01T09:03:29.5626471Z   sparse-checkout-cone-mode: true
+2026-12-01T09:03:29.5627094Z   fetch-tags: false
+2026-12-01T09:03:29.5627598Z   show-progress: true
+2026-12-01T09:03:29.5628105Z   lfs: false
+2026-12-01T09:03:29.5628574Z   submodules: false
+2026-12-01T09:03:29.5629091Z   set-safe-directory: true
+2026-12-01T09:03:29.5629709Z env:
+2026-12-01T09:03:29.5630180Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T09:03:29.5630912Z   EXPECTED_SOURCE: 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:29.5631697Z ##[endgroup]
+2026-12-01T09:03:29.8299581Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T09:03:29.8301769Z ##[group]Getting Git version info
+2026-12-01T09:03:29.8302589Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-01T09:03:29.8303804Z [command]/usr/bin/git version
+2026-12-01T09:03:29.8390777Z git version 2.56.1
+2026-12-01T09:03:29.8408050Z ##[endgroup]
+2026-12-01T09:03:29.8421156Z Temporarily overriding HOME='/home/runner/work/_temp/28108c66-a0b2-433b-acec-1256f1ea7c60' before making global git config changes
+2026-12-01T09:03:29.8511124Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T09:03:29.8513771Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T09:03:29.8517568Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-01T09:03:29.8519088Z ##[group]Initializing the repository
+2026-12-01T09:03:29.8519891Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T09:03:29.8694221Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T09:03:29.8695963Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T09:03:29.8697412Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T09:03:29.8698527Z hint: call:
+2026-12-01T09:03:29.8699357Z hint:
+2026-12-01T09:03:29.8700331Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T09:03:29.8701352Z hint:
+2026-12-01T09:03:29.8702334Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T09:03:29.8704032Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T09:03:29.8705299Z hint:
+2026-12-01T09:03:29.8706019Z hint: 	git branch -m <name>
+2026-12-01T09:03:29.8706804Z hint:
+2026-12-01T09:03:29.8707882Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T09:03:29.8717721Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2026-12-01T09:03:29.8727240Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T09:03:29.8784858Z ##[endgroup]
+2026-12-01T09:03:29.8785855Z ##[group]Disabling automatic garbage collection
+2026-12-01T09:03:29.8788462Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-01T09:03:29.8821319Z ##[endgroup]
+2026-12-01T09:03:29.8822232Z ##[group]Setting up auth
+2026-12-01T09:03:29.8823061Z Removing SSH command configuration
+2026-12-01T09:03:29.8827894Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T09:03:29.8883410Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T09:03:29.9268483Z Removing HTTP extra header
+2026-12-01T09:03:29.9270355Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T09:03:29.9301169Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T09:03:29.9506900Z Removing includeIf entries pointing to credentials config files
+2026-12-01T09:03:29.9511357Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T09:03:29.9565905Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T09:03:29.9800264Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-1d0d20ca-8eea-4d81-ab09-2ede933aadc9.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T09:03:29.9852258Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-1d0d20ca-8eea-4d81-ab09-2ede933aadc9.config
+2026-12-01T09:03:29.9892631Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1d0d20ca-8eea-4d81-ab09-2ede933aadc9.config
+2026-12-01T09:03:29.9933105Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1d0d20ca-8eea-4d81-ab09-2ede933aadc9.config
+2026-12-01T09:03:29.9980398Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1d0d20ca-8eea-4d81-ab09-2ede933aadc9.config
+2026-12-01T09:03:30.0033350Z ##[endgroup]
+2026-12-01T09:03:30.0034247Z ##[group]Fetching the repository
+2026-12-01T09:03:30.0044313Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=2 origin 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:34.9896530Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T09:03:34.9897622Z  * branch            712180190b75880467732fa00e19f219edfbbdf1 -> FETCH_HEAD
+2026-12-01T09:03:34.9906935Z [command]/usr/bin/git rev-parse --verify --quiet 712180190b75880467732fa00e19f219edfbbdf1^{object}
+2026-12-01T09:03:34.9941490Z 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:34.9945784Z ##[endgroup]
+2026-12-01T09:03:34.9946325Z ##[group]Determining the checkout info
+2026-12-01T09:03:34.9946849Z ##[endgroup]
+2026-12-01T09:03:34.9950250Z [command]/usr/bin/git sparse-checkout disable
+2026-12-01T09:03:35.0043794Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T09:03:35.0088265Z ##[group]Checking out the ref
+2026-12-01T09:03:35.0093800Z [command]/usr/bin/git checkout --progress --force 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:35.5816205Z Note: switching to '712180190b75880467732fa00e19f219edfbbdf1'.
+2026-12-01T09:03:35.5816463Z 
+2026-12-01T09:03:35.5816613Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-01T09:03:35.5816918Z changes and commit them, and you can discard any commits you make in this
+2026-12-01T09:03:35.5817205Z state without impacting any branches by switching back to a branch.
+2026-12-01T09:03:35.5817368Z 
+2026-12-01T09:03:35.5817478Z If you want to create a new branch to retain commits you create, you may
+2026-12-01T09:03:35.5817731Z do so (now or later) by using -c with the switch command. Example:
+2026-12-01T09:03:35.5817938Z 
+2026-12-01T09:03:35.5818007Z   git switch -c <new-branch-name>
+2026-12-01T09:03:35.5818112Z 
+2026-12-01T09:03:35.5818190Z Or undo this operation with:
+2026-12-01T09:03:35.5818283Z 
+2026-12-01T09:03:35.5818337Z   git switch -
+2026-12-01T09:03:35.5818420Z 
+2026-12-01T09:03:35.5818844Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-01T09:03:35.5819015Z 
+2026-12-01T09:03:35.5819176Z HEAD is now at 7121801 Prepare original rustfmt output for independently fitted Cell flat controls
+2026-12-01T09:03:35.5822781Z ##[endgroup]
+2026-12-01T09:03:35.5891711Z [command]/usr/bin/git log -1 --format=%H
+2026-12-01T09:03:35.5925521Z 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:35.5934964Z ##[group]Removing auth
+2026-12-01T09:03:35.5935256Z Removing SSH command configuration
+2026-12-01T09:03:35.5936303Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T09:03:35.5974614Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T09:03:35.6204072Z Removing HTTP extra header
+2026-12-01T09:03:35.6207993Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T09:03:35.6256906Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T09:03:35.6493051Z Removing includeIf entries pointing to credentials config files
+2026-12-01T09:03:35.6495999Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T09:03:35.6539538Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-01T09:03:35.6540193Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-01T09:03:35.6541069Z includeif.gitdir:/github/workspace/.git.path
+2026-12-01T09:03:35.6541397Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-01T09:03:35.6548932Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-01T09:03:35.6585180Z /home/runner/work/_temp/git-credentials-1d0d20ca-8eea-4d81-ab09-2ede933aadc9.config
+2026-12-01T09:03:35.6594581Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-1d0d20ca-8eea-4d81-ab09-2ede933aadc9.config
+2026-12-01T09:03:35.6635834Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-01T09:03:35.6665793Z /home/runner/work/_temp/git-credentials-1d0d20ca-8eea-4d81-ab09-2ede933aadc9.config
+2026-12-01T09:03:35.6673731Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1d0d20ca-8eea-4d81-ab09-2ede933aadc9.config
+2026-12-01T09:03:35.6716794Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-01T09:03:35.6767063Z /github/runner_temp/git-credentials-1d0d20ca-8eea-4d81-ab09-2ede933aadc9.config
+2026-12-01T09:03:35.6771523Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1d0d20ca-8eea-4d81-ab09-2ede933aadc9.config
+2026-12-01T09:03:35.6811011Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-01T09:03:35.6842928Z /github/runner_temp/git-credentials-1d0d20ca-8eea-4d81-ab09-2ede933aadc9.config
+2026-12-01T09:03:35.6848787Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1d0d20ca-8eea-4d81-ab09-2ede933aadc9.config
+2026-12-01T09:03:35.6902690Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T09:03:35.7119232Z Removing credentials config '/home/runner/work/_temp/git-credentials-1d0d20ca-8eea-4d81-ab09-2ede933aadc9.config'
+2026-12-01T09:03:35.7128416Z ##[endgroup]
+2026-12-01T09:03:35.7376744Z ##[warning]Unexpected input(s) 'toolchain', valid inputs are ['targets', 'target', 'components']
+2026-12-01T09:03:35.7387720Z ##[group]Run dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+2026-12-01T09:03:35.7387938Z with:
+2026-12-01T09:03:35.7388058Z   toolchain: 1.96.0
+2026-12-01T09:03:35.7388178Z   components: rustfmt
+2026-12-01T09:03:35.7388300Z env:
+2026-12-01T09:03:35.7388418Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T09:03:35.7388589Z   EXPECTED_SOURCE: 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:35.7388762Z ##[endgroup]
+2026-12-01T09:03:35.7429776Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-01T09:03:35.7475891Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-01T09:03:35.7476134Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-01T09:03:35.7476437Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-01T09:03:35.7476773Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-01T09:03:35.7476936Z [36;1m  exit 1[0m
+2026-12-01T09:03:35.7477127Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-01T09:03:35.7477354Z [36;1m  if [[ Linux == macOS ]]; then[0m
+2026-12-01T09:03:35.7477642Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-01T09:03:35.7477916Z [36;1m  else[0m
+2026-12-01T09:03:35.7478136Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-01T09:03:35.7478539Z [36;1m  fi[0m
+2026-12-01T09:03:35.7478708Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-01T09:03:35.7478986Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-01T09:03:35.7479234Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-01T09:03:35.7479514Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-01T09:03:35.7479770Z [36;1melse[0m
+2026-12-01T09:03:35.7479890Z [36;1m  delimiter=EOF[0m
+2026-12-01T09:03:35.7480059Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-01T09:03:35.7480326Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-01T09:03:35.7480542Z [36;1mfi[0m
+2026-12-01T09:03:35.7518395Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T09:03:35.7518600Z env:
+2026-12-01T09:03:35.7518727Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T09:03:35.7518901Z   EXPECTED_SOURCE: 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:35.7519073Z   toolchain: 1.96.0
+2026-12-01T09:03:35.7519193Z ##[endgroup]
+2026-12-01T09:03:35.7619108Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=18]
+2026-12-01T09:03:35.7622892Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-01T09:03:35.7655982Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-01T09:03:35.7656273Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-12-01T09:03:35.7691465Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T09:03:35.7691694Z env:
+2026-12-01T09:03:35.7691867Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T09:03:35.7692047Z   EXPECTED_SOURCE: 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:35.7692231Z ##[endgroup]
+2026-12-01T09:03:35.7756842Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=13]
+2026-12-01T09:03:35.7758629Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-01T09:03:35.7851277Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-01T09:03:35.7851678Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-01T09:03:35.7852105Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-12-01T09:03:35.7852480Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-12-01T09:03:35.7852640Z [36;1mfi[0m
+2026-12-01T09:03:35.7890202Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T09:03:35.7890412Z env:
+2026-12-01T09:03:35.7890550Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T09:03:35.7890735Z   EXPECTED_SOURCE: 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:35.7890954Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T09:03:35.7891106Z ##[endgroup]
+2026-12-01T09:03:35.7953442Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=19]
+2026-12-01T09:03:35.7955544Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-01T09:03:35.7962523Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-01T09:03:35.7972926Z ##[start-action display=rustup toolchain install 1.96.0;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-01T09:03:35.7993455Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-01T09:03:35.7993835Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-01T09:03:35.7994351Z [36;1mflags=()[0m
+2026-12-01T09:03:35.7994547Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-01T09:03:35.7994770Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-01T09:03:35.7995169Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-01T09:03:35.7995430Z [36;1mlog=$(mktemp)[0m
+2026-12-01T09:03:35.7995603Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-01T09:03:35.7995760Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-01T09:03:35.7996120Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-01T09:03:35.7996523Z [36;1m    break[0m
+2026-12-01T09:03:35.7996652Z [36;1m  else[0m
+2026-12-01T09:03:35.7996816Z [36;1m    status=$?[0m
+2026-12-01T09:03:35.7996982Z [36;1m  fi[0m
+2026-12-01T09:03:35.7997165Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-01T09:03:35.7997533Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-01T09:03:35.7997786Z [36;1m    exit "$status"[0m
+2026-12-01T09:03:35.7997915Z [36;1m  fi[0m
+2026-12-01T09:03:35.7998107Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-01T09:03:35.7998329Z [36;1m  sleep 30[0m
+2026-12-01T09:03:35.7998446Z [36;1mdone[0m
+2026-12-01T09:03:35.8034922Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T09:03:35.8035103Z env:
+2026-12-01T09:03:35.8035230Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T09:03:35.8035402Z   EXPECTED_SOURCE: 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:35.8035584Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T09:03:35.8035725Z   toolchain: 1.96.0
+2026-12-01T09:03:35.8035843Z   targets: 
+2026-12-01T09:03:35.8035959Z   components: rustfmt
+2026-12-01T09:03:35.8036088Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-01T09:03:35.8036226Z ##[endgroup]
+2026-12-01T09:03:35.9797372Z info: syncing channel updates for 1.96.0-x86_64-unknown-linux-gnu
+2026-12-01T09:03:36.4214106Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T09:03:36.4214452Z info: downloading 4 components
+2026-12-01T09:03:43.1583842Z 
+2026-12-01T09:03:43.1644277Z   1.96.0-x86_64-unknown-linux-gnu installed - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T09:03:43.1644663Z 
+2026-12-01T09:03:43.1850498Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=7387]
+2026-12-01T09:03:43.1855540Z ##[start-action display=rustup default 1.96.0;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-01T09:03:43.1870263Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-01T09:03:43.1870567Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-01T09:03:43.1904171Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T09:03:43.1904358Z env:
+2026-12-01T09:03:43.1904480Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T09:03:43.1904651Z   EXPECTED_SOURCE: 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:43.1904829Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T09:03:43.1904979Z   toolchain: 1.96.0
+2026-12-01T09:03:43.1905098Z ##[endgroup]
+2026-12-01T09:03:43.1988324Z info: using existing install for 1.96.0-x86_64-unknown-linux-gnu
+2026-12-01T09:03:43.2000552Z info: default toolchain set to 1.96.0-x86_64-unknown-linux-gnu
+2026-12-01T09:03:43.2000796Z 
+2026-12-01T09:03:43.2057982Z   1.96.0-x86_64-unknown-linux-gnu unchanged - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T09:03:43.2058187Z 
+2026-12-01T09:03:43.2075345Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=21]
+2026-12-01T09:03:43.2078194Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-01T09:03:43.2092914Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-01T09:03:43.2093397Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-01T09:03:43.2094088Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-01T09:03:43.2094373Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-01T09:03:43.2127363Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T09:03:43.2127556Z env:
+2026-12-01T09:03:43.2127680Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T09:03:43.2127852Z   EXPECTED_SOURCE: 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:43.2128030Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T09:03:43.2128169Z   toolchain: 1.96.0
+2026-12-01T09:03:43.2128289Z ##[endgroup]
+2026-12-01T09:03:43.2399697Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=32]
+2026-12-01T09:03:43.2401603Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-01T09:03:43.2417642Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-01T09:03:43.2417895Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-01T09:03:43.2418075Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-01T09:03:43.2418235Z [36;1mfi[0m
+2026-12-01T09:03:43.2452251Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T09:03:43.2452523Z env:
+2026-12-01T09:03:43.2452734Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T09:03:43.2452968Z   EXPECTED_SOURCE: 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:43.2453246Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T09:03:43.2453429Z ##[endgroup]
+2026-12-01T09:03:43.2511351Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=10]
+2026-12-01T09:03:43.2512958Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-01T09:03:43.2534493Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-01T09:03:43.2534716Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-01T09:03:43.2534916Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-01T09:03:43.2535081Z [36;1mfi[0m
+2026-12-01T09:03:43.2566762Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T09:03:43.2566948Z env:
+2026-12-01T09:03:43.2567073Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T09:03:43.2567385Z   EXPECTED_SOURCE: 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:43.2567569Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T09:03:43.2567719Z   CARGO_INCREMENTAL: 0
+2026-12-01T09:03:43.2567861Z ##[endgroup]
+2026-12-01T09:03:43.2623849Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=11]
+2026-12-01T09:03:43.2627397Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-01T09:03:43.2642608Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-01T09:03:43.2642894Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-01T09:03:43.2643259Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-01T09:03:43.2643654Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-01T09:03:43.2644204Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-01T09:03:43.2644505Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-01T09:03:43.2644776Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-01T09:03:43.2645076Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-01T09:03:43.2645345Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-01T09:03:43.2645529Z [36;1m  fi[0m
+2026-12-01T09:03:43.2645639Z [36;1mfi[0m
+2026-12-01T09:03:43.2677056Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T09:03:43.2677351Z env:
+2026-12-01T09:03:43.2677470Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T09:03:43.2677638Z   EXPECTED_SOURCE: 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:43.2677817Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T09:03:43.2677955Z   CARGO_INCREMENTAL: 0
+2026-12-01T09:03:43.2678081Z   CARGO_TERM_COLOR: always
+2026-12-01T09:03:43.2678215Z   toolchain: 1.96.0
+2026-12-01T09:03:43.2678331Z ##[endgroup]
+2026-12-01T09:03:43.2935626Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=30]
+2026-12-01T09:03:43.2938508Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-01T09:03:43.2952361Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-01T09:03:43.2952804Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-01T09:03:43.2953133Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-01T09:03:43.2953400Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-01T09:03:43.2953570Z [36;1mfi[0m
+2026-12-01T09:03:43.2987589Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T09:03:43.2987772Z env:
+2026-12-01T09:03:43.2987904Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T09:03:43.2988075Z   EXPECTED_SOURCE: 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:43.2988255Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T09:03:43.2988393Z   CARGO_INCREMENTAL: 0
+2026-12-01T09:03:43.2988519Z   CARGO_TERM_COLOR: always
+2026-12-01T09:03:43.2988646Z   toolchain: 1.96.0
+2026-12-01T09:03:43.2988769Z ##[endgroup]
+2026-12-01T09:03:43.3143701Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=20]
+2026-12-01T09:03:43.3147527Z ##[start-action display=rustc +1.96.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-01T09:03:43.3161342Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-01T09:03:43.3161561Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-01T09:03:43.3194104Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T09:03:43.3194286Z env:
+2026-12-01T09:03:43.3194409Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T09:03:43.3194710Z   EXPECTED_SOURCE: 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:43.3194895Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T09:03:43.3195038Z   CARGO_INCREMENTAL: 0
+2026-12-01T09:03:43.3195169Z   CARGO_TERM_COLOR: always
+2026-12-01T09:03:43.3195297Z   toolchain: 1.96.0
+2026-12-01T09:03:43.3195420Z ##[endgroup]
+2026-12-01T09:03:43.3329986Z rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T09:03:43.3330270Z binary: rustc
+2026-12-01T09:03:43.3330491Z commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+2026-12-01T09:03:43.3330756Z commit-date: 2026-05-25
+2026-12-01T09:03:43.3330956Z host: x86_64-unknown-linux-gnu
+2026-12-01T09:03:43.3331154Z release: 1.96.0
+2026-12-01T09:03:43.3331358Z LLVM version: 22.1.2
+2026-12-01T09:03:43.3345435Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=19]
+2026-12-01T09:03:43.3429901Z ##[group]Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+2026-12-01T09:03:43.3430118Z with:
+2026-12-01T09:03:43.3430231Z   tool: just@1.59.0
+2026-12-01T09:03:43.3430347Z   checksum: true
+2026-12-01T09:03:43.3430468Z   fallback: cargo-binstall
+2026-12-01T09:03:43.3430593Z env:
+2026-12-01T09:03:43.3430712Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T09:03:43.3430878Z   EXPECTED_SOURCE: 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:43.3431059Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T09:03:43.3431198Z   CARGO_INCREMENTAL: 0
+2026-12-01T09:03:43.3431323Z   CARGO_TERM_COLOR: always
+2026-12-01T09:03:43.3431447Z ##[endgroup]
+2026-12-01T09:03:43.3433813Z ##[start-action display=Run set -eu;id=__taiki-e_install-action.__run]
+2026-12-01T09:03:43.3447026Z ##[group]Run set -eu
+2026-12-01T09:03:43.3447308Z [36;1mset -eu[0m
+2026-12-01T09:03:43.3447438Z [36;1mif ! command -v bash >/dev/null; then[0m
+2026-12-01T09:03:43.3447641Z [36;1m  if grep -Eq '^ID=alpine' /etc/os-release; then[0m
+2026-12-01T09:03:43.3447948Z [36;1m    printf '::group::Install packages required for install-action (bash)\n'[0m
+2026-12-01T09:03:43.3448180Z [36;1m    # NB: sync with apk_install in main.sh[0m
+2026-12-01T09:03:43.3448353Z [36;1m    if command -v sudo >/dev/null; then[0m
+2026-12-01T09:03:43.3448540Z [36;1m      sudo apk --no-cache add bash[0m
+2026-12-01T09:03:43.3448712Z [36;1m    elif command -v doas >/dev/null; then[0m
+2026-12-01T09:03:43.3448877Z [36;1m      doas apk --no-cache add bash[0m
+2026-12-01T09:03:43.3449022Z [36;1m    else[0m
+2026-12-01T09:03:43.3449143Z [36;1m      apk --no-cache add bash[0m
+2026-12-01T09:03:43.3449284Z [36;1m    fi[0m
+2026-12-01T09:03:43.3449405Z [36;1m    printf '::endgroup::\n'[0m
+2026-12-01T09:03:43.3449542Z [36;1m  else[0m
+2026-12-01T09:03:43.3449692Z [36;1m    printf '::error::install-action requires bash\n'[0m
+2026-12-01T09:03:43.3449867Z [36;1m    exit 1[0m
+2026-12-01T09:03:43.3449981Z [36;1m  fi[0m
+2026-12-01T09:03:43.3450089Z [36;1mfi[0m
+2026-12-01T09:03:43.3471380Z shell: /usr/bin/sh -e {0}
+2026-12-01T09:03:43.3471514Z env:
+2026-12-01T09:03:43.3471636Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T09:03:43.3471808Z   EXPECTED_SOURCE: 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:43.3471989Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T09:03:43.3472126Z   CARGO_INCREMENTAL: 0
+2026-12-01T09:03:43.3472250Z   CARGO_TERM_COLOR: always
+2026-12-01T09:03:43.3472378Z ##[endgroup]
+2026-12-01T09:03:43.3507627Z ##[end-action id=__taiki-e_install-action.__run;outcome=success;conclusion=success;duration_ms=7]
+2026-12-01T09:03:43.3510089Z ##[start-action display=Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh";id=__taiki-e_install-action.__run_2]
+2026-12-01T09:03:43.3522073Z ##[group]Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"
+2026-12-01T09:03:43.3522340Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-01T09:03:43.3553270Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T09:03:43.3553451Z env:
+2026-12-01T09:03:43.3553574Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T09:03:43.3553746Z   EXPECTED_SOURCE: 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:43.3554100Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T09:03:43.3554287Z   CARGO_INCREMENTAL: 0
+2026-12-01T09:03:43.3554415Z   CARGO_TERM_COLOR: always
+2026-12-01T09:03:43.3554544Z   INPUT_TOOL: just@1.59.0
+2026-12-01T09:03:43.3554673Z   INPUT_CHECKSUM: true
+2026-12-01T09:03:43.3554802Z   INPUT_FALLBACK: cargo-binstall
+2026-12-01T09:03:43.3556599Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-01T09:03:43.3556814Z   ACTION_USER_AGENT: taiki-e/install-action (44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-01T09:03:43.3557035Z ##[endgroup]
+2026-12-01T09:03:43.3748447Z info: host platform: x86_64_linux
+2026-12-01T09:03:43.3821034Z ##[warning]just@1.59.0 for 'x86_64_linux' is not supported; fallback to cargo-binstall
+2026-12-01T09:03:43.3821770Z info: install-action does not support just@1.59.0; fallback to cargo-binstall
+2026-12-01T09:03:43.3844486Z info: installing cargo-binstall@latest (1.15.11)
+2026-12-01T09:03:43.4102077Z info: downloading https://github.com/cargo-bins/cargo-binstall/releases/download/v1.15.11/cargo-binstall-x86_64-unknown-linux-musl.tgz
+2026-12-01T09:03:43.7867393Z info: verifying sha256 checksum for cargo-binstall-x86_64-unknown-linux-musl.tgz
+2026-12-01T09:03:43.8791062Z info: cargo-binstall installed at /home/runner/.cargo/bin/cargo-binstall
+2026-12-01T09:03:43.8793283Z + cargo-binstall binstall -V
+2026-12-01T09:03:43.8801443Z 1.15.11
+2026-12-01T09:03:43.8915788Z  INFO resolve: Resolving package: 'just@=1.59.0'
+2026-12-01T09:03:45.5351146Z  WARN The package just v1.59.0 (x86_64-unknown-linux-musl) has been downloaded from github.com
+2026-12-01T09:03:45.5351476Z  INFO This will install the following binaries:
+2026-12-01T09:03:45.5351841Z  INFO   - just => /home/runner/.cargo/bin/just
+2026-12-01T09:03:45.5352017Z  INFO Installing binaries...
+2026-12-01T09:03:45.5362853Z  INFO Done in 1.655028175s
+2026-12-01T09:03:45.5387350Z ##[end-action id=__taiki-e_install-action.__run_2;outcome=success;conclusion=success;duration_ms=2187]
+2026-12-01T09:03:45.5412370Z ##[group]Run python3 -B qualification/cell-flat-format-20261201-fadf/prepare.py --output "$RUNNER_TEMP/hepta-cell-flat-format"
+2026-12-01T09:03:45.5412847Z [36;1mpython3 -B qualification/cell-flat-format-20261201-fadf/prepare.py --output "$RUNNER_TEMP/hepta-cell-flat-format"[0m
+2026-12-01T09:03:45.5446133Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T09:03:45.5446315Z env:
+2026-12-01T09:03:45.5446438Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T09:03:45.5446610Z   EXPECTED_SOURCE: 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:45.5446790Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T09:03:45.5446931Z   CARGO_INCREMENTAL: 0
+2026-12-01T09:03:45.5447073Z   CARGO_TERM_COLOR: always
+2026-12-01T09:03:45.5447200Z ##[endgroup]
+2026-12-01T09:03:47.3660074Z FORMATTED_SOURCE_JSON {"path": "codex-rs/hepta-neuron/src/cell_edge_flat_tests.rs", "git_blob": "651c2c00cdd483503aeea3833911003d02f6a54b", "bytes": 11627, "sha256": "b38bdee918f75c30260e45654bf74718a452cad833e5b29e3b6c86a68c75fb19", "base64": "Ly8hIEF1dGhvcmVkIHBhcml0eSBjb250cm9scywgbm90IGEgdGFzay1xdWFsaXR5IG9yIHBlcmZvcm1hbmNlIHN0dWR5Lgp1c2Ugc3VwZXI6Oio7CnVzZSBjcmF0ZTo6Q2VsbEVkZ2VDb3N0VjE7CnVzZSBjcmF0ZTo6Q2VsbEVkZ2VTY29yZVYxOwp1c2UgY3JhdGU6OkNlbGxIZWFkRml0U2FtcGxlVjE7CnVzZSBjcmF0ZTo6Zml0X2NlbGxfaGVhZF9yaWRnZTsKdXNlIHByZXR0eV9hc3NlcnRpb25zOjphc3NlcnRfZXE7CgojW2Rlcml2ZShEZWJ1ZywgRXEsIFBhcnRpYWxFcSldCmVudW0gRmxhdEVycm9yIHsKICAgIEVuY29kZXIoU2hhcmVkRW5jb2RlckVycm9yKSwKICAgIEZpdChDZWxsSGVhZFJpZGdlRXJyb3IpLAp9CgpzdHJ1Y3QgRmxhdFJlc3VsdCB7CiAgICBhcnRpZmFjdDogQ2VsbEhlYWRBcnRpZmFjdFYxLAogICAgc2NvcmU6IENlbGxFZGdlU2NvcmVWMSwKICAgIGNvc3Q6IENlbGxFZGdlQ29zdFYxLAp9CgpmbiBmbGF0X293bmVyKAogICAgY2FsbHM6ICZBcmM8QXRvbWljVXNpemU+LAogICAgYnl0ZXM6ICZbdThdLAogICAgdG9wb2xvZ3k6IENlbGxFZGdlVG9wb2xvZ3lWMSwKICAgIGdlbmVyYXRpb246IEdlbmVyYXRpb24sCikgLT4gU2hhcmVkRW5jb2Rlck93bmVyVjE8Q2VsbEVkZ2VFbmNvZGVyVjE8SWRlbnRpdHk+PiB7CiAgICBsZXQgc291cmNlID0gbWF0Y2ggdG9wb2xvZ3kgewogICAgICAgIENlbGxFZGdlVG9wb2xvZ3lWMTo6RGlyZWN0ID0+IENlbGxFZGdlU291cmNlVjE6OkRpcmVjdCB7IGlucHV0X3dpZHRoOiAxIH0sCiAgICAgICAgQ2VsbEVkZ2VUb3BvbG9neVYxOjpSZWx1ID0+IENlbGxFZGdlU291cmNlVjE6OlJlbHUgewogICAgICAgICAgICBhcnRpZmFjdF9ieXRlczogYnl0ZXMudG9fdmVjKCksCiAgICAgICAgfSwKICAgIH07CiAgICBDZWxsRWRnZUVuY29kZXJWMTo6bmV3KGJhc2UoY2FsbHMpLCBzb3VyY2UpCiAgICAgICAgLnVud3JhcCgpCiAgICAgICAgLmludG9fb3duZXIoZ2VuZXJhdGlvbikKICAgICAgICAudW53cmFwKCkKfQoKLy8gSW5kZXBlbmRlbnQgb3JjaGVzdHJhdGlvbjogZGlyZWN0IG9yaWdpbmFsIHJpZGdlIGNhbGxzLCBubyBzZWxlY3RvciBhdHRlbXB0Ci8vIG9yIHNlbGVjdGVkIGFydGlmYWN0IGlzIGFuIGlucHV0LiBTZXBhcmF0ZSBvd25lcnMgcmVwZWF0IHRoZSBzYW1lIGltbXV0YWJsZQovLyBDZWxsIGRlZmluaXRpb24gYW5kIHJlYWwgZmVhdHVyZSBwcm9kdWNlcjsgbm8gYmF0Y2ggb3Igb3duZXIgaXMgcmVsYWJlbGVkLgpmbiBmbGF0X2ZpdCgKICAgIHBhcmVudDogJkNlbGxIZWFkVjEsCiAgICBzb3VyY2U6ICZbdThdLAogICAgdG9wb2xvZ3k6IENlbGxFZGdlVG9wb2xvZ3lWMSwKICAgIHBsYW46ICZDZWxsRWRnZVNlbGVjdGlvblBsYW5WMSwKICAgIHJvd3M6ICZbQ2VsbEVkZ2VUcmFpbmluZ1Jvd1YxXSwKICAgIGNhbGxzOiAmQXJjPEF0b21pY1VzaXplPiwKICAgIGZpdHM6ICZBdG9taWNVc2l6ZSwKKSAtPiBSZXN1bHQ8RmxhdFJlc3VsdCwgRmxhdEVycm9yPiB7CiAgICBsZXQgbXV0IG93bmVyID0gZmxhdF9vd25lcihjYWxscywgc291cmNlLCB0b3BvbG9neSwgcGFyZW50LmdlbmVyYXRpb24oKSk7CiAgICBsZXQgZW5jb2RlciA9IG93bmVyLmVuY29kZXJfZGlnZXN0KCk7CiAgICBsZXQgd2lkdGggPSBtYXRjaCB0b3BvbG9neSB7CiAgICAgICAgQ2VsbEVkZ2VUb3BvbG9neVYxOjpEaXJlY3QgPT4gMSwKICAgICAgICBDZWxsRWRnZVRvcG9sb2d5VjE6OlJlbHUgPT4gMiwKICAgIH07CiAgICBhc3NlcnRfZXEhKChwYXJlbnQuaW5wdXRfd2lkdGgoKSwgcGFyZW50LmFjdGlvbl93aWR0aCgpKSwgKDEsIDEpKTsKICAgIC8vIEV4cGxpY2l0IGZpeHR1cmUgbWF0cmljZXMsIGluY2x1ZGluZyB0aGUgZnJvemVuIHVuY2VydGFpbnR5IHJvdy4KICAgIGxldCB3ID0gcGFyZW50LndlaWdodHNfcTI0KCk7CiAgICBsZXQgd2VpZ2h0cyA9IG1hdGNoIHRvcG9sb2d5IHsKICAgICAgICBDZWxsRWRnZVRvcG9sb2d5VjE6OkRpcmVjdCA9PiB2ZWMhW3dbMF0sIHdbMV0sIHdbMl1dLAogICAgICAgIENlbGxFZGdlVG9wb2xvZ3lWMTo6UmVsdSA9PiB2ZWMhW3dbMF0sIDAsIHdbMV0sIDAsIHdbMl0sIDBdLAogICAgfTsKICAgIGxldCBiaWFzID0gcGFyZW50LmJpYXNfcTI0KCkudG9fdmVjKCk7CiAgICBsZXQgZGlnZXN0ID0gY2Fub25pY2FsX2NlbGxfaGVhZF9kaWdlc3RfdjEoCiAgICAgICAgcGFyZW50LmNlbGxfaWQoKSwKICAgICAgICBwYXJlbnQuZ2VuZXJhdGlvbigpLAogICAgICAgIGVuY29kZXIsCiAgICAgICAgd2lkdGgsCiAgICAgICAgLyphY3Rpb25fd2lkdGgqLyAxLAogICAgICAgICZ3ZWlnaHRzLAogICAgICAgICZiaWFzLAogICAgICAgIHBhcmVudC5hYnN0YWluX3RocmVzaG9sZF9xMjQoKSwKICAgICk7CiAgICBsZXQgcHJpb3IgPSBDZWxsSGVhZFYxOjpuZXcoCiAgICAgICAgcGFyZW50LmNlbGxfaWQoKS5jbG9uZSgpLAogICAgICAgIHBhcmVudC5nZW5lcmF0aW9uKCksCiAgICAgICAgZW5jb2RlciwKICAgICAgICBkaWdlc3QsCiAgICAgICAgd2lkdGgsCiAgICAgICAgLyphY3Rpb25fd2lkdGgqLyAxLAogICAgICAgIHdlaWdodHMsCiAgICAgICAgYmlhcywKICAgICAgICBwYXJlbnQuYWJzdGFpbl90aHJlc2hvbGRfcTI0KCksCiAgICApCiAgICAudW53cmFwKCk7CiAgICBsZXQgbXV0IHNhbXBsZXMgPSBWZWM6Om5ldygpOwogICAgZm9yIHJvdyBpbiByb3dzIHsKICAgICAgICBzYW1wbGVzLnB1c2goQ2VsbEhlYWRGaXRTYW1wbGVWMSB7CiAgICAgICAgICAgIHJvd19pZDogcm93LnJvd19pZCwKICAgICAgICAgICAgc291cmNlX2RpZ2VzdDogcm93LnNvdXJjZV9kaWdlc3QsCiAgICAgICAgICAgIGZlYXR1cmVzOiBlbmNvZGUoJm11dCBvd25lciwgcHJpb3IuY2VsbF9pZCgpLCByb3cuaW5wdXRfcTI0LmNsb25lKCkpCiAgICAgICAgICAgICAgICAubWFwX2VycihGbGF0RXJyb3I6OkVuY29kZXIpPywKICAgICAgICAgICAgdGFyZ2V0c19xMjQ6IHJvdy50YXJnZXRzX3EyNC5jbG9uZSgpLAogICAgICAgIH0pOwogICAgfQogICAgZml0cy5mZXRjaF9hZGQoMSwgT3JkZXJpbmc6OlNlcUNzdCk7CiAgICBsZXQgZml0dGVkID0gZml0X2NlbGxfaGVhZF9yaWRnZSgmcHJpb3IsICZwbGFuLmZpdCwgJnNhbXBsZXMpLm1hcF9lcnIoRmxhdEVycm9yOjpGaXQpPzsKICAgIGxldCBhcnRpZmFjdCA9IENlbGxIZWFkQXJ0aWZhY3RWMTo6ZnJvbV9ieXRlcygmZml0dGVkLmFydGlmYWN0KCkudG9fYnl0ZXMoKS51bndyYXAoKSkudW53cmFwKCk7CiAgICBsZXQgaGVhZCA9IGFydGlmYWN0LmhlYWQoKTsKICAgIGxldCBtdXQgb3duZXIgPSBvd25lci5pbnRvX2RyaXZlcigpLmludG9fb3duZXIoaGVhZC5nZW5lcmF0aW9uKCkpLnVud3JhcCgpOwogICAgbGV0IG11dCBsb3NzID0gMF91MTI4OwogICAgZm9yIHJvdyBpbiByb3dzIHsKICAgICAgICBsZXQgYmF0Y2ggPSBlbmNvZGUoJm11dCBvd25lciwgaGVhZC5jZWxsX2lkKCksIHJvdy5pbnB1dF9xMjQuY2xvbmUoKSkKICAgICAgICAgICAgLm1hcF9lcnIoRmxhdEVycm9yOjpFbmNvZGVyKT87CiAgICAgICAgbGV0IG91dHB1dCA9IGhlYWQuZXZhbHVhdGUoJmJhdGNoKS51bndyYXAoKTsKICAgICAgICBhc3NlcnQhKCFvdXRwdXQuYWJzdGFpbik7CiAgICAgICAgbGV0IGFjdHVhbCA9IFtvdXRwdXQuYWN0aW9uX2xvZ2l0c19xMjRbMF0sIG91dHB1dC52YWx1ZV9xMjRdOwogICAgICAgIGZvciAocHJlZGljdGVkLCB0YXJnZXQpIGluIGFjdHVhbC5pbnRvX2l0ZXIoKS56aXAoJnJvdy50YXJnZXRzX3EyNCkgewogICAgICAgICAgICBsb3NzICs9IChpMTI4Ojpmcm9tKHByZWRpY3RlZCkgLSBpMTI4Ojpmcm9tKCp0YXJnZXQpKQogICAgICAgICAgICAgICAgLnVuc2lnbmVkX2FicygpCiAgICAgICAgICAgICAgICAucG93KDIpOwogICAgICAgIH0KICAgIH0KICAgIGxldCBkcmlmdCA9IGhlYWQKICAgICAgICAud2VpZ2h0c19xMjQoKQogICAgICAgIC5pdGVyKCkKICAgICAgICAuY2hhaW4oaGVhZC5iaWFzX3EyNCgpKQogICAgICAgIC56aXAocHJpb3Iud2VpZ2h0c19xMjQoKS5pdGVyKCkuY2hhaW4ocHJpb3IuYmlhc19xMjQoKSkpCiAgICAgICAgLm1hcCh8KG5ldywgb2xkKXwgKGkxMjg6OmZyb20oKm5ldykgLSBpMTI4Ojpmcm9tKCpvbGQpKS51bnNpZ25lZF9hYnMoKS5wb3coMikpCiAgICAgICAgLnN1bSgpOwogICAgbGV0IHdvcmsgPSBtYXRjaCB0b3BvbG9neSB7CiAgICAgICAgQ2VsbEVkZ2VUb3BvbG9neVYxOjpEaXJlY3QgPT4gMCwKICAgICAgICBDZWxsRWRnZVRvcG9sb2d5VjE6OlJlbHUgPT4gNywgLy8gZD0xLCB1PTEsIGE9MTogMysxKzMuCiAgICB9OwogICAgT2soRmxhdFJlc3VsdCB7CiAgICAgICAgYXJ0aWZhY3QsCiAgICAgICAgc2NvcmU6IHBsYW4ub2JqZWN0aXZlLnNjb3JlKGxvc3MsIGRyaWZ0LCByb3dzLmxlbigpLCB3b3JrKS51bndyYXAoKSwKICAgICAgICBjb3N0OiBvd25lci5pbnRvX2RyaXZlcigpLmNvc3QoKS5jbG9uZSgpLAogICAgfSkKfQoKI1t0ZXN0XQpmbiBmZWF0dXJlX21hdGNoZWRfZmxhdF9maXRzX2FuZF9jb2xkX291dHB1dHNfbWF0Y2hfb3JpZ2luYWxfc3RydWN0dXJlc19hbmRfcHJpb3JzKCkgewogICAgbGV0IHByaW9ycyA9IFsKICAgICAgICAodmVjIVswOyAzXSwgdmVjIVswOyAzXSwgMCksCiAgICAgICAgKHZlYyFbUSAvIDQsIC1RIC8gOCwgUSAvIDMyXSwgdmVjIVtRIC8gOCwgLVEgLyAxNiwgUSAvIDhdLCBRKSwKICAgIF07CiAgICBmb3IgKHdlaWdodHMsIGJpYXMsIHRocmVzaG9sZCkgaW4gcHJpb3JzIHsKICAgICAgICBmb3IgcHJpY2UgaW4gWzAsIFEgYXMgdTY0XSB7CiAgICAgICAgICAgIGxldCBzZWxlY3Rvcl9jYWxscyA9IEFyYzo6bmV3KEF0b21pY1VzaXplOjpuZXcoMCkpOwogICAgICAgICAgICBsZXQgZmxhdF9jYWxscyA9IEFyYzo6bmV3KEF0b21pY1VzaXplOjpuZXcoMCkpOwogICAgICAgICAgICBsZXQgZmxhdF9maXRzID0gQXRvbWljVXNpemU6Om5ldygwKTsKICAgICAgICAgICAgbGV0IChvcmlnaW5hbCwgc291cmNlKSA9IG1vZGVscygmc2VsZWN0b3JfY2FsbHMsIFEpOwogICAgICAgICAgICBsZXQgZGlnZXN0ID0gY2Fub25pY2FsX2NlbGxfaGVhZF9kaWdlc3RfdjEoCiAgICAgICAgICAgICAgICBvcmlnaW5hbC5jZWxsX2lkKCksCiAgICAgICAgICAgICAgICBvcmlnaW5hbC5nZW5lcmF0aW9uKCksCiAgICAgICAgICAgICAgICBvcmlnaW5hbC5lbmNvZGVyX2RpZ2VzdCgpLAogICAgICAgICAgICAgICAgLyppbnB1dF93aWR0aCovIDEsCiAgICAgICAgICAgICAgICAvKmFjdGlvbl93aWR0aCovIDEsCiAgICAgICAgICAgICAgICAmd2VpZ2h0cywKICAgICAgICAgICAgICAgICZiaWFzLAogICAgICAgICAgICAgICAgdGhyZXNob2xkLAogICAgICAgICAgICApOwogICAgICAgICAgICBsZXQgcGFyZW50ID0gQ2VsbEhlYWRWMTo6bmV3KAogICAgICAgICAgICAgICAgb3JpZ2luYWwuY2VsbF9pZCgpLmNsb25lKCksCiAgICAgICAgICAgICAgICBvcmlnaW5hbC5nZW5lcmF0aW9uKCksCiAgICAgICAgICAgICAgICBvcmlnaW5hbC5lbmNvZGVyX2RpZ2VzdCgpLAogICAgICAgICAgICAgICAgZGlnZXN0LAogICAgICAgICAgICAgICAgLyppbnB1dF93aWR0aCovIDEsCiAgICAgICAgICAgICAgICAvKmFjdGlvbl93aWR0aCovIDEsCiAgICAgICAgICAgICAgICB3ZWlnaHRzLmNsb25lKCksCiAgICAgICAgICAgICAgICBiaWFzLmNsb25lKCksCiAgICAgICAgICAgICAgICB0aHJlc2hvbGQsCiAgICAgICAgICAgICkKICAgICAgICAgICAgLnVud3JhcCgpOwogICAgICAgICAgICBsZXQgcGxhbiA9IHBsYW4ocHJpY2UpOwogICAgICAgICAgICBsZXQgcm93cyA9IHJvd3MoKTsKICAgICAgICAgICAgbGV0IHJ1biA9CiAgICAgICAgICAgICAgICBzZWxlY3RfY2VsbF9lZGdlKCZwYXJlbnQsICZzb3VyY2UsICZwbGFuLCAmcm93cywgfHwgT2soYmFzZSgmc2VsZWN0b3JfY2FsbHMpKSk7CiAgICAgICAgICAgIGFzc2VydF9lcSEoc2VsZWN0b3JfY2FsbHMubG9hZChPcmRlcmluZzo6U2VxQ3N0KSwgMTIpOwogICAgICAgICAgICBsZXQgbXV0IHNjb3JlcyA9IFZlYzo6bmV3KCk7CiAgICAgICAgICAgIGZvciAoaW5kZXgsIHRvcG9sb2d5KSBpbiBbQ2VsbEVkZ2VUb3BvbG9neVYxOjpEaXJlY3QsIENlbGxFZGdlVG9wb2xvZ3lWMTo6UmVsdV0KICAgICAgICAgICAgICAgIC5pbnRvX2l0ZXIoKQogICAgICAgICAgICAgICAgLmVudW1lcmF0ZSgpCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIGxldCBmbGF0ID0gZmxhdF9maXQoCiAgICAgICAgICAgICAgICAgICAgJnBhcmVudCwKICAgICAgICAgICAgICAgICAgICAmc291cmNlLAogICAgICAgICAgICAgICAgICAgIHRvcG9sb2d5LAogICAgICAgICAgICAgICAgICAgICZwbGFuLAogICAgICAgICAgICAgICAgICAgICZyb3dzLAogICAgICAgICAgICAgICAgICAgICZmbGF0X2NhbGxzLAogICAgICAgICAgICAgICAgICAgICZmbGF0X2ZpdHMsCiAgICAgICAgICAgICAgICApCiAgICAgICAgICAgICAgICAudW53cmFwKCk7CiAgICAgICAgICAgICAgICBsZXQgbGlua2VkID0gcnVuLmF0dGVtcHRzW2luZGV4XS5vdXRjb21lLmFzX3JlZigpLnVud3JhcCgpOwogICAgICAgICAgICAgICAgYXNzZXJ0X2VxISgKICAgICAgICAgICAgICAgICAgICBmbGF0LmFydGlmYWN0LnRvX2J5dGVzKCkudW53cmFwKCksCiAgICAgICAgICAgICAgICAgICAgbGlua2VkLmFydGlmYWN0LnRvX2J5dGVzKCkudW53cmFwKCkKICAgICAgICAgICAgICAgICk7CiAgICAgICAgICAgICAgICBhc3NlcnRfZXEhKGZsYXQuc2NvcmUsIGxpbmtlZC5zY29yZSk7CiAgICAgICAgICAgICAgICBzY29yZXMucHVzaChmbGF0LnNjb3JlLm9iamVjdGl2ZV9xNzIpOwogICAgICAgICAgICAgICAgYXNzZXJ0X2VxISgKICAgICAgICAgICAgICAgICAgICAoCiAgICAgICAgICAgICAgICAgICAgICAgIGZsYXQuY29zdC5jYWxscywKICAgICAgICAgICAgICAgICAgICAgICAgZmxhdC5jb3N0LmJhc2Vfb3duZXJfYXR0ZW1wdHMsCiAgICAgICAgICAgICAgICAgICAgICAgIGZsYXQuY29zdC51cHN0cmVhbV9oZWFkX2F0dGVtcHRzCiAgICAgICAgICAgICAgICAgICAgKSwKICAgICAgICAgICAgICAgICAgICBbKDYsIDYsIDApLCAoNiwgNiwgNildW2luZGV4XQogICAgICAgICAgICAgICAgKTsKICAgICAgICAgICAgICAgIGxldCBmbGF0X2hlYWQgPSBDZWxsSGVhZEFydGlmYWN0VjE6OmZyb21fYnl0ZXMoJmZsYXQuYXJ0aWZhY3QudG9fYnl0ZXMoKS51bndyYXAoKSkKICAgICAgICAgICAgICAgICAgICAudW53cmFwKCkKICAgICAgICAgICAgICAgICAgICAuaW50b19oZWFkKCk7CiAgICAgICAgICAgICAgICBsZXQgZWRnZV9oZWFkID0KICAgICAgICAgICAgICAgICAgICBDZWxsSGVhZEFydGlmYWN0VjE6OmZyb21fYnl0ZXMoJmxpbmtlZC5hcnRpZmFjdC50b19ieXRlcygpLnVud3JhcCgpKQogICAgICAgICAgICAgICAgICAgICAgICAudW53cmFwKCkKICAgICAgICAgICAgICAgICAgICAgICAgLmludG9faGVhZCgpOwogICAgICAgICAgICAgICAgbGV0IG11dCBmbGF0X2VuY29kZWQgPQogICAgICAgICAgICAgICAgICAgIGZsYXRfb3duZXIoJmZsYXRfY2FsbHMsICZzb3VyY2UsIHRvcG9sb2d5LCBmbGF0X2hlYWQuZ2VuZXJhdGlvbigpKTsKICAgICAgICAgICAgICAgIGxldCBtdXQgZWRnZV9vd25lciA9CiAgICAgICAgICAgICAgICAgICAgZmxhdF9vd25lcigmc2VsZWN0b3JfY2FsbHMsICZzb3VyY2UsIHRvcG9sb2d5LCBlZGdlX2hlYWQuZ2VuZXJhdGlvbigpKTsKICAgICAgICAgICAgICAgIC8vIEZyZXNoIGlucHV0cyB0ZXN0IGVxdWFsaXR5LCBub3QgaGVsZC1vdXQgdGFzayBlZmZpY2FjeS4KICAgICAgICAgICAgICAgIGZvciB4IGluIFstMiAqIFEsIDIgKiBRXSB7CiAgICAgICAgICAgICAgICAgICAgbGV0IGZsYXRfYmF0Y2ggPQogICAgICAgICAgICAgICAgICAgICAgICBlbmNvZGUoJm11dCBmbGF0X2VuY29kZWQsIGZsYXRfaGVhZC5jZWxsX2lkKCksIHZlYyFbeF0pLnVud3JhcCgpOwogICAgICAgICAgICAgICAgICAgIGxldCBlZGdlX2JhdGNoID0gZW5jb2RlKCZtdXQgZWRnZV9vd25lciwgZWRnZV9oZWFkLmNlbGxfaWQoKSwgdmVjIVt4XSkudW53cmFwKCk7CiAgICAgICAgICAgICAgICAgICAgYXNzZXJ0X2VxIShmbGF0X2JhdGNoLCBlZGdlX2JhdGNoKTsKICAgICAgICAgICAgICAgICAgICBhc3NlcnRfZXEhKAogICAgICAgICAgICAgICAgICAgICAgICBmbGF0X2hlYWQuZXZhbHVhdGUoJmZsYXRfYmF0Y2gpLAogICAgICAgICAgICAgICAgICAgICAgICBlZGdlX2hlYWQuZXZhbHVhdGUoJmVkZ2VfYmF0Y2gpCiAgICAgICAgICAgICAgICAgICAgKTsKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgfQogICAgICAgICAgICBsZXQgZmxhdF9zZWxlY3RlZCA9IGlmIHNjb3Jlc1sxXSA8IHNjb3Jlc1swXSB7CiAgICAgICAgICAgICAgICBDZWxsRWRnZVRvcG9sb2d5VjE6OlJlbHUKICAgICAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgICAgIENlbGxFZGdlVG9wb2xvZ3lWMTo6RGlyZWN0CiAgICAgICAgICAgIH07CiAgICAgICAgICAgIGFzc2VydF9lcSEocnVuLnNlbGVjdGVkLCBTb21lKGZsYXRfc2VsZWN0ZWQpKTsKICAgICAgICAgICAgYXNzZXJ0X2VxIShmbGF0X2ZpdHMubG9hZChPcmRlcmluZzo6U2VxQ3N0KSwgMik7CiAgICAgICAgICAgIGFzc2VydF9lcSEocnVuLmF0dGVtcHRzLml0ZXIoKS5tYXAofGF8IGEuZml0X2F0dGVtcHRzKS5zdW06Ojx1NjQ+KCksIDIpOwogICAgICAgICAgICAvLyA0TiB0cmFpbmluZy9zY29yZSBmb3J3YXJkcyBwbHVzIGZvdXIgZnJlc2ggY29tcGFyaXNvbiBmb3J3YXJkcyBwZXIgYXJtLgogICAgICAgICAgICBhc3NlcnRfZXEhKGZsYXRfY2FsbHMubG9hZChPcmRlcmluZzo6U2VxQ3N0KSwgMTYpOwogICAgICAgICAgICBhc3NlcnRfZXEhKHNlbGVjdG9yX2NhbGxzLmxvYWQoT3JkZXJpbmc6OlNlcUNzdCksIDE2KTsKICAgICAgICB9CiAgICB9Cn0KCiNbdGVzdF0KZm4gZmxhdF9jb250cm9sc19rZWVwX3JlZnVzZWRfZml0c19hbmRfdW51c2VkX3Vwc3RyZWFtX3ZhbHVlX3JlZnVzYWwoKSB7CiAgICBsZXQgc2VsZWN0b3JfY2FsbHMgPSBBcmM6Om5ldyhBdG9taWNVc2l6ZTo6bmV3KDApKTsKICAgIGxldCBmbGF0X2NhbGxzID0gQXJjOjpuZXcoQXRvbWljVXNpemU6Om5ldygwKSk7CiAgICBsZXQgZmxhdF9maXRzID0gQXRvbWljVXNpemU6Om5ldygwKTsKICAgIGxldCAocGFyZW50LCBzb3VyY2UpID0gbW9kZWxzKCZzZWxlY3Rvcl9jYWxscywgUSk7CiAgICBsZXQgbXV0IHJlZnVzZWQgPSBwbGFuKC8qZWRnZV9wcmljZV9xMjQqLyAwKTsKICAgIHJlZnVzZWQuZml0Lm1heGltdW1fc29sdmVyX211bHRpcGx5X2FkZHMgPSAwOwogICAgbGV0IHJ1biA9IHNlbGVjdF9jZWxsX2VkZ2UoJnBhcmVudCwgJnNvdXJjZSwgJnJlZnVzZWQsICZyb3dzKCksIHx8IHsKICAgICAgICBPayhiYXNlKCZzZWxlY3Rvcl9jYWxscykpCiAgICB9KTsKICAgIGZvciB0b3BvbG9neSBpbiBbQ2VsbEVkZ2VUb3BvbG9neVYxOjpEaXJlY3QsIENlbGxFZGdlVG9wb2xvZ3lWMTo6UmVsdV0gewogICAgICAgIGFzc2VydF9lcSEoCiAgICAgICAgICAgIGZsYXRfZml0KAogICAgICAgICAgICAgICAgJnBhcmVudCwKICAgICAgICAgICAgICAgICZzb3VyY2UsCiAgICAgICAgICAgICAgICB0b3BvbG9neSwKICAgICAgICAgICAgICAgICZyZWZ1c2VkLAogICAgICAgICAgICAgICAgJnJvd3MoKSwKICAgICAgICAgICAgICAgICZmbGF0X2NhbGxzLAogICAgICAgICAgICAgICAgJmZsYXRfZml0cwogICAgICAgICAgICApCiAgICAgICAgICAgIC5lcnIoKSwKICAgICAgICAgICAgU29tZShGbGF0RXJyb3I6OkZpdChDZWxsSGVhZFJpZGdlRXJyb3I6OkJ1ZGdldCkpCiAgICAgICAgKTsKICAgIH0KICAgIGFzc2VydF9lcSEocnVuLnNlbGVjdGVkLCBOb25lKTsKICAgIGFzc2VydF9lcSEoZmxhdF9maXRzLmxvYWQoT3JkZXJpbmc6OlNlcUNzdCksIDIpOwogICAgYXNzZXJ0X2VxISgKICAgICAgICAoCiAgICAgICAgICAgIGZsYXRfY2FsbHMubG9hZChPcmRlcmluZzo6U2VxQ3N0KSwKICAgICAgICAgICAgc2VsZWN0b3JfY2FsbHMubG9hZChPcmRlcmluZzo6U2VxQ3N0KQogICAgICAgICksCiAgICAgICAgKDYsIDYpCiAgICApOwogICAgbGV0IHVwc3RyZWFtID0gaGVhZCgKICAgICAgICAidW51c2VkLXZhbHVlLW92ZXJmbG93IiwKICAgICAgICBwYXJlbnQuZW5jb2Rlcl9kaWdlc3QoKSwKICAgICAgICBwYXJlbnQuZ2VuZXJhdGlvbigpLAogICAgICAgIHZlYyFbdmVjIVtRXSwgdmVjIVs4ICogUV0sIHZlYyFbMF1dLAogICAgKTsKICAgIGxldCBzb3VyY2UgPSBDZWxsSGVhZEFydGlmYWN0VjE6OmZyb21faGVhZCh1cHN0cmVhbSkudG9fYnl0ZXMoKS51bndyYXAoKTsKICAgIGxldCBtdXQgcm93cyA9IHJvd3MoKTsKICAgIHJvd3MudHJ1bmNhdGUoLypsZW4qLyAxKTsKICAgIHJvd3NbMF0uaW5wdXRfcTI0ID0gdmVjIVsyICogUV07CiAgICBsZXQgcGxhbiA9IHBsYW4oLyplZGdlX3ByaWNlX3EyNCovIDApOwogICAgbGV0IHJ1biA9IHNlbGVjdF9jZWxsX2VkZ2UoJnBhcmVudCwgJnNvdXJjZSwgJnBsYW4sICZyb3dzLCB8fCBPayhiYXNlKCZzZWxlY3Rvcl9jYWxscykpKTsKICAgIGFzc2VydF9lcSEocnVuLnNlbGVjdGVkLCBOb25lKTsKICAgIGFzc2VydCEoCiAgICAgICAgZmxhdF9maXQoCiAgICAgICAgICAgICZwYXJlbnQsCiAgICAgICAgICAgICZzb3VyY2UsCiAgICAgICAgICAgIENlbGxFZGdlVG9wb2xvZ3lWMTo6RGlyZWN0LAogICAgICAgICAgICAmcGxhbiwKICAgICAgICAgICAgJnJvd3MsCiAgICAgICAgICAgICZmbGF0X2NhbGxzLAogICAgICAgICAgICAmZmxhdF9maXRzLAogICAgICAgICkKICAgICAgICAuaXNfb2soKQogICAgKTsKICAgIGxldCBlcnJvciA9IFNoYXJlZEVuY29kZXJFcnJvcjo6RHJpdmVyKFNoYXJlZEVuY29kZXJEcml2ZXJFcnJvcjo6UmVqZWN0ZWQpOwogICAgYXNzZXJ0X2VxISgKICAgICAgICBydW4uYXR0ZW1wdHNbMV0ub3V0Y29tZS5hc19yZWYoKS5lcnIoKSwKICAgICAgICBTb21lKCZDZWxsRWRnZVNlbGVjdGlvbkVycm9yOjpFbmNvZGVyKGVycm9yLmNsb25lKCkpKQogICAgKTsKICAgIGFzc2VydF9lcSEoCiAgICAgICAgZmxhdF9maXQoCiAgICAgICAgICAgICZwYXJlbnQsCiAgICAgICAgICAgICZzb3VyY2UsCiAgICAgICAgICAgIENlbGxFZGdlVG9wb2xvZ3lWMTo6UmVsdSwKICAgICAgICAgICAgJnBsYW4sCiAgICAgICAgICAgICZyb3dzLAogICAgICAgICAgICAmZmxhdF9jYWxscywKICAgICAgICAgICAgJmZsYXRfZml0cwogICAgICAgICkKICAgICAgICAuZXJyKCksCiAgICAgICAgU29tZShGbGF0RXJyb3I6OkVuY29kZXIoZXJyb3IpKQogICAgKTsKICAgIGFzc2VydF9lcSEocnVuLmF0dGVtcHRzWzFdLmZpdF9hdHRlbXB0cywgMCk7CiAgICBhc3NlcnRfZXEhKGZsYXRfZml0cy5sb2FkKE9yZGVyaW5nOjpTZXFDc3QpLCAzKTsKICAgIGFzc2VydF9lcSEoCiAgICAgICAgKAogICAgICAgICAgICBmbGF0X2NhbGxzLmxvYWQoT3JkZXJpbmc6OlNlcUNzdCksCiAgICAgICAgICAgIHNlbGVjdG9yX2NhbGxzLmxvYWQoT3JkZXJpbmc6OlNlcUNzdCkKICAgICAgICApLAogICAgICAgICg5LCA5KQogICAgKTsKfQo="}
+2026-12-01T09:03:47.5369228Z FORMATTED_SOURCE_JSON {"path": "codex-rs/hepta-neuron/src/cell_edge_selection_tests.rs", "git_blob": "3735443554a3072841261ee17d08e64f48c81cde", "bytes": 8911, "sha256": "ac855f176b9f91fa96b8f7ee134feb09f5e3ec07bef72a62aa933a4851175835", "base64": "dXNlIHN1cGVyOjoqOwp1c2UgY3JhdGU6OkNlbGxFZGdlT2JqZWN0aXZlVjE7CnVzZSBjcmF0ZTo6Q2VsbEVkZ2VTZWxlY3Rpb25FcnJvcjsKdXNlIGNyYXRlOjpDZWxsRWRnZVNlbGVjdGlvblBsYW5WMTsKdXNlIGNyYXRlOjpDZWxsRWRnZVRvcG9sb2d5VjE7CnVzZSBjcmF0ZTo6Q2VsbEVkZ2VUcmFpbmluZ1Jvd1YxOwp1c2UgY3JhdGU6OkNlbGxIZWFkUmlkZ2VFcnJvcjsKdXNlIGNyYXRlOjpDZWxsSGVhZFJpZGdlUGxhblYxOwp1c2UgY3JhdGU6OnNlbGVjdF9jZWxsX2VkZ2U7CnVzZSBwcmV0dHlfYXNzZXJ0aW9uczo6YXNzZXJ0X2VxOwoKZm4gbW9kZWxzKGNhbGxzOiAmQXJjPEF0b21pY1VzaXplPiwgdXBzdHJlYW1fd2VpZ2h0OiBpNjQpIC0+IChDZWxsSGVhZFYxLCBWZWM8dTg+KSB7CiAgICBsZXQgb3duZXIgPSBiYXNlKGNhbGxzKTsKICAgIGxldCBlbmNvZGVyID0gb3duZXIuZW5jb2Rlcl9kaWdlc3QoKTsKICAgIGxldCBnZW5lcmF0aW9uID0gb3duZXIuZ2VuZXJhdGlvbigpOwogICAgbGV0IHBhcmVudCA9IGhlYWQoImVkZ2UtY2hpbGQiLCBlbmNvZGVyLCBnZW5lcmF0aW9uLCB2ZWMhW3ZlYyFbMF07IDNdKTsKICAgIGxldCB1cHN0cmVhbSA9IGhlYWQoCiAgICAgICAgImVkZ2UtcGFyZW50IiwKICAgICAgICBlbmNvZGVyLAogICAgICAgIGdlbmVyYXRpb24sCiAgICAgICAgdmVjIVt2ZWMhW3Vwc3RyZWFtX3dlaWdodF0sIHZlYyFbMF0sIHZlYyFbMF1dLAogICAgKTsKICAgICgKICAgICAgICBwYXJlbnQsCiAgICAgICAgQ2VsbEhlYWRBcnRpZmFjdFYxOjpmcm9tX2hlYWQodXBzdHJlYW0pLnRvX2J5dGVzKCkudW53cmFwKCksCiAgICApCn0KCmZuIHJvd3MoKSAtPiBWZWM8Q2VsbEVkZ2VUcmFpbmluZ1Jvd1YxPiB7CiAgICBbLVEsIDAsIFFdCiAgICAgICAgLmludG9faXRlcigpCiAgICAgICAgLmVudW1lcmF0ZSgpCiAgICAgICAgLm1hcCh8KGluZGV4LCB4KXwgQ2VsbEVkZ2VUcmFpbmluZ1Jvd1YxIHsKICAgICAgICAgICAgcm93X2lkOiBEaWdlc3QzMjo6b2ZfYnl0ZXMoJihpbmRleCBhcyB1NjQpLnRvX2JlX2J5dGVzKCkpLAogICAgICAgICAgICBzb3VyY2VfZGlnZXN0OiBEaWdlc3QzMjo6b2ZfYnl0ZXMoYiJhdXRob3JlZC1hYnNvbHV0ZS12YWx1ZS1jb250cm9sIiksCiAgICAgICAgICAgIGlucHV0X3EyNDogdmVjIVt4XSwKICAgICAgICAgICAgdGFyZ2V0c19xMjQ6IHZlYyFbeC5hYnMoKSwgMF0sCiAgICAgICAgfSkKICAgICAgICAuY29sbGVjdCgpCn0KCmZuIHBsYW4oZWRnZV9wcmljZV9xMjQ6IHU2NCkgLT4gQ2VsbEVkZ2VTZWxlY3Rpb25QbGFuVjEgewogICAgQ2VsbEVkZ2VTZWxlY3Rpb25QbGFuVjEgewogICAgICAgIGZpdDogQ2VsbEhlYWRSaWRnZVBsYW5WMSB7CiAgICAgICAgICAgIHJpZGdlOiAxLjAsCiAgICAgICAgICAgIG1heGltdW1fcGFyYW1ldGVyX2RlbHRhX3EyNDogUSwKICAgICAgICAgICAgbWF4aW11bV9zb2x2ZXJfcGF5bG9hZF9ieXRlczogNTEyLAogICAgICAgICAgICBtYXhpbXVtX3NvbHZlcl9tdWx0aXBseV9hZGRzOiAyNTYsCiAgICAgICAgfSwKICAgICAgICBvYmplY3RpdmU6IENlbGxFZGdlT2JqZWN0aXZlVjEgewogICAgICAgICAgICByaWRnZV9xMjQ6IFEgYXMgdTY0LAogICAgICAgICAgICBlZGdlX3ByaWNlX3EyNCwKICAgICAgICB9LAogICAgfQp9CgojW3Rlc3RdCmZuIG9yaWdpbmFsX3JpZGdlX2FuZF9pbnRlZ2VyX2hlYWRzX2Nob29zZV9ib3RoX3N0cnVjdHVyZXNfdW5kZXJfZGVjbGFyZWRfcHJpY2VzKCkgewogICAgZm9yIChwcmljZSwgZXhwZWN0ZWQpIGluIFsKICAgICAgICAoMCwgQ2VsbEVkZ2VUb3BvbG9neVYxOjpSZWx1KSwKICAgICAgICAoUSBhcyB1NjQsIENlbGxFZGdlVG9wb2xvZ3lWMTo6RGlyZWN0KSwKICAgIF0gewogICAgICAgIGxldCBjYWxscyA9IEFyYzo6bmV3KEF0b21pY1VzaXplOjpuZXcoMCkpOwogICAgICAgIGxldCAocGFyZW50LCBzb3VyY2UpID0gbW9kZWxzKCZjYWxscywgUSk7CiAgICAgICAgbGV0IHJ1biA9IHNlbGVjdF9jZWxsX2VkZ2UoJnBhcmVudCwgJnNvdXJjZSwgJnBsYW4ocHJpY2UpLCAmcm93cygpLCB8fCBPayhiYXNlKCZjYWxscykpKTsKICAgICAgICBhc3NlcnRfZXEhKHJ1bi5zZWxlY3RlZCwgU29tZShleHBlY3RlZCkpOwogICAgICAgIGFzc2VydF9lcSEoY2FsbHMubG9hZChPcmRlcmluZzo6U2VxQ3N0KSwgMTIpOwogICAgICAgIGxldCBkaXJlY3QgPSBydW4uYXR0ZW1wdHNbMF0ub3V0Y29tZS5hc19yZWYoKS51bndyYXAoKTsKICAgICAgICBsZXQgbGlua2VkID0gcnVuLmF0dGVtcHRzWzFdLm91dGNvbWUuYXNfcmVmKCkudW53cmFwKCk7CiAgICAgICAgYXNzZXJ0X2VxIShkaXJlY3QuYXJ0aWZhY3QuaGVhZCgpLmJpYXNfcTI0KCksICZbUSAvIDIsIDAsIDBdKTsKICAgICAgICBhc3NlcnRfZXEhKGRpcmVjdC5zY29yZS5vYmplY3RpdmVfcTcyLCAxX3UxMjggPDwgNzIpOwogICAgICAgIC8vIEluZGVwZW5kZW50IG5vcm1hbCBlcXVhdGlvbnMgZm9yIHg9LTEsMCwxLCB5PWFicyh4KSwgbGFtYmRhPTE6CiAgICAgICAgLy8gZGlyZWN0IGJpYXM9MS8yOyBsaW5rZWQgKHgsUmVMVSh4KSxiaWFzKT0oLTIsNiw3KS8xNy4KICAgICAgICBsZXQgKHcsIHYsIGIpID0gKC0oKDIgKiBRICsgOCkgLyAxNyksICg2ICogUSArIDgpIC8gMTcsICg3ICogUSArIDgpIC8gMTcpOwogICAgICAgIGFzc2VydF9lcSEobGlua2VkLmFydGlmYWN0LmhlYWQoKS53ZWlnaHRzX3EyNCgpLCAmW3csIHYsIDAsIDAsIDAsIDBdKTsKICAgICAgICBhc3NlcnRfZXEhKGxpbmtlZC5hcnRpZmFjdC5oZWFkKCkuYmlhc19xMjQoKSwgJltiLCAwLCAwXSk7CiAgICAgICAgbGV0IHNxID0gfHg6IGk2NHwgaTEyODo6ZnJvbSh4KS51bnNpZ25lZF9hYnMoKS5wb3coMik7CiAgICAgICAgbGV0IGV4YWN0X3E0OCA9IHNxKGIgLSB3IC0gUSkgKyBzcShiKSArIHNxKHcgKyB2ICsgYiAtIFEpICsgc3EodykgKyBzcSh2KSArIHNxKGIpOwogICAgICAgIGFzc2VydF9lcSEobGlua2VkLnNjb3JlLmV4dHJhX2FyaXRobWV0aWNfdW5pdHMsIDIxKTsKICAgICAgICBhc3NlcnRfZXEhKAogICAgICAgICAgICBsaW5rZWQuc2NvcmUub2JqZWN0aXZlX3E3MiwKICAgICAgICAgICAgZXhhY3RfcTQ4ICogUSBhcyB1MTI4ICsgdTEyODo6ZnJvbShwcmljZSkgKiAyMSAqICgxX3UxMjggPDwgNDgpCiAgICAgICAgKTsKICAgICAgICBmb3IgKGluZGV4LCBhdHRlbXB0KSBpbiBydW4uYXR0ZW1wdHMuaXRlcigpLmVudW1lcmF0ZSgpIHsKICAgICAgICAgICAgbGV0IGVkZ2UgPSBhdHRlbXB0LmVuY29kZXJfY29zdC5hc19yZWYoKS51bndyYXAoKTsKICAgICAgICAgICAgYXNzZXJ0X2VxIShhdHRlbXB0LmRvd25zdHJlYW1fYWZmaW5lX3Byb2R1Y3RzX2JvdW5kLCBbOSwgMThdW2luZGV4XSk7CiAgICAgICAgICAgIGFzc2VydF9lcSEoCiAgICAgICAgICAgICAgICAoYXR0ZW1wdC5maXRfYXR0ZW1wdHMsIGF0dGVtcHQuZG93bnN0cmVhbV9ldmFsdWF0aW9uX2F0dGVtcHRzKSwKICAgICAgICAgICAgICAgICgxLCAzKQogICAgICAgICAgICApOwogICAgICAgICAgICBhc3NlcnRfZXEhKAogICAgICAgICAgICAgICAgKAogICAgICAgICAgICAgICAgICAgIGF0dGVtcHQudHJhaW5hYmxlX3NjYWxhcnMsCiAgICAgICAgICAgICAgICAgICAgYXR0ZW1wdC5kb3duc3RyZWFtX3NjYWxhcnMsCiAgICAgICAgICAgICAgICAgICAgYXR0ZW1wdC51cHN0cmVhbV9zY2FsYXJzCiAgICAgICAgICAgICAgICApLAogICAgICAgICAgICAgICAgWyg0LCA2LCAwKSwgKDYsIDksIDYpXVtpbmRleF0KICAgICAgICAgICAgKTsKICAgICAgICAgICAgYXNzZXJ0X2VxISgKICAgICAgICAgICAgICAgICgKICAgICAgICAgICAgICAgICAgICBlZGdlLmNhbGxzLAogICAgICAgICAgICAgICAgICAgIGVkZ2UuYmFzZV9vd25lcl9hdHRlbXB0cywKICAgICAgICAgICAgICAgICAgICBlZGdlLnVwc3RyZWFtX2hlYWRfYXR0ZW1wdHMsCiAgICAgICAgICAgICAgICAgICAgZWRnZS5mYWlsZWRfY2FsbHMKICAgICAgICAgICAgICAgICksCiAgICAgICAgICAgICAgICBbKDYsIDYsIDAsIDApLCAoNiwgNiwgNiwgMCldW2luZGV4XQogICAgICAgICAgICApOwogICAgICAgICAgICBhc3NlcnQhKGF0dGVtcHQuZWxhcHNlZF9uYW5vcyA+PSBhdHRlbXB0LmZpdF9lbGFwc2VkX25hbm9zICsgZWRnZS5lbGFwc2VkX25hbm9zKTsKICAgICAgICB9CiAgICAgICAgbGV0IHNlbGVjdGVkID0gbWF0Y2ggZXhwZWN0ZWQgewogICAgICAgICAgICBDZWxsRWRnZVRvcG9sb2d5VjE6OkRpcmVjdCA9PiBkaXJlY3QsCiAgICAgICAgICAgIENlbGxFZGdlVG9wb2xvZ3lWMTo6UmVsdSA9PiBsaW5rZWQsCiAgICAgICAgfTsKICAgICAgICBsZXQgY29sZCA9IENlbGxIZWFkQXJ0aWZhY3RWMTo6ZnJvbV9ieXRlcygmc2VsZWN0ZWQuYXJ0aWZhY3QudG9fYnl0ZXMoKS51bndyYXAoKSkKICAgICAgICAgICAgLnVud3JhcCgpCiAgICAgICAgICAgIC5pbnRvX2hlYWQoKTsKICAgICAgICBsZXQgc291cmNlID0gbWF0Y2ggZXhwZWN0ZWQgewogICAgICAgICAgICBDZWxsRWRnZVRvcG9sb2d5VjE6OkRpcmVjdCA9PiBDZWxsRWRnZVNvdXJjZVYxOjpEaXJlY3QgeyBpbnB1dF93aWR0aDogMSB9LAogICAgICAgICAgICBDZWxsRWRnZVRvcG9sb2d5VjE6OlJlbHUgPT4gQ2VsbEVkZ2VTb3VyY2VWMTo6UmVsdSB7CiAgICAgICAgICAgICAgICBhcnRpZmFjdF9ieXRlczogc291cmNlLAogICAgICAgICAgICB9LAogICAgICAgIH07CiAgICAgICAgbGV0IG11dCBvd25lciA9IENlbGxFZGdlRW5jb2RlclYxOjpuZXcoYmFzZSgmY2FsbHMpLCBzb3VyY2UpCiAgICAgICAgICAgIC51bndyYXAoKQogICAgICAgICAgICAuaW50b19vd25lcihjb2xkLmdlbmVyYXRpb24oKSkKICAgICAgICAgICAgLnVud3JhcCgpOwogICAgICAgIGxldCBiYXRjaCA9IGVuY29kZSgmbXV0IG93bmVyLCBjb2xkLmNlbGxfaWQoKSwgdmVjIVsyICogUV0pLnVud3JhcCgpOwogICAgICAgIGxldCBvdXRwdXQgPSBjb2xkLmV2YWx1YXRlKCZiYXRjaCkudW53cmFwKCk7CiAgICAgICAgbGV0IHByZWRpY3Rpb24gPSBpZiBleHBlY3RlZCA9PSBDZWxsRWRnZVRvcG9sb2d5VjE6OkRpcmVjdCB7CiAgICAgICAgICAgIFEgLyAyCiAgICAgICAgfSBlbHNlIHsKICAgICAgICAgICAgMiAqIHcgKyAyICogdiArIGIKICAgICAgICB9OwogICAgICAgIGFzc2VydF9lcSEob3V0cHV0LmFjdGlvbl9sb2dpdHNfcTI0LmFzX3JlZigpLCAmW3ByZWRpY3Rpb25dKTsKICAgICAgICBhc3NlcnRfZXEhKAogICAgICAgICAgICBvd25lci5pbnRvX2RyaXZlcigpLmNvc3QoKS51cHN0cmVhbV9oZWFkX2F0dGVtcHRzLAogICAgICAgICAgICB1NjQ6OmZyb20oZXhwZWN0ZWQgPT0gQ2VsbEVkZ2VUb3BvbG9neVYxOjpSZWx1KQogICAgICAgICk7CiAgICB9Cn0KCiNbdGVzdF0KZm4gYW5fdW51c2VkX3JlYWxfZWRnZV9pc19yZW1vdmVkX2J5X3RoZV9kZWNsYXJlZF9leGFjdF90aWVfcnVsZSgpIHsKICAgIGxldCBjYWxscyA9IEFyYzo6bmV3KEF0b21pY1VzaXplOjpuZXcoMCkpOwogICAgbGV0IChwYXJlbnQsIHNvdXJjZSkgPSBtb2RlbHMoJmNhbGxzLCAvKnVwc3RyZWFtX3dlaWdodCovIDApOwogICAgbGV0IHJ1biA9IHNlbGVjdF9jZWxsX2VkZ2UoCiAgICAgICAgJnBhcmVudCwKICAgICAgICAmc291cmNlLAogICAgICAgICZwbGFuKC8qZWRnZV9wcmljZV9xMjQqLyAwKSwKICAgICAgICAmcm93cygpLAogICAgICAgIHx8IE9rKGJhc2UoJmNhbGxzKSksCiAgICApOwogICAgYXNzZXJ0X2VxIShydW4uc2VsZWN0ZWQsIFNvbWUoQ2VsbEVkZ2VUb3BvbG9neVYxOjpEaXJlY3QpKTsKICAgIGFzc2VydF9lcSEoCiAgICAgICAgcnVuLmF0dGVtcHRzWzBdCiAgICAgICAgICAgIC5vdXRjb21lCiAgICAgICAgICAgIC5hc19yZWYoKQogICAgICAgICAgICAudW53cmFwKCkKICAgICAgICAgICAgLnNjb3JlCiAgICAgICAgICAgIC5vYmplY3RpdmVfcTcyLAogICAgICAgIHJ1bi5hdHRlbXB0c1sxXQogICAgICAgICAgICAub3V0Y29tZQogICAgICAgICAgICAuYXNfcmVmKCkKICAgICAgICAgICAgLnVud3JhcCgpCiAgICAgICAgICAgIC5zY29yZQogICAgICAgICAgICAub2JqZWN0aXZlX3E3MgogICAgKTsKICAgIGFzc2VydF9lcSEoY2FsbHMubG9hZChPcmRlcmluZzo6U2VxQ3N0KSwgMTIpOwogICAgYXNzZXJ0X2VxISgKICAgICAgICBydW4uYXR0ZW1wdHNbMV0KICAgICAgICAgICAgLmVuY29kZXJfY29zdAogICAgICAgICAgICAuYXNfcmVmKCkKICAgICAgICAgICAgLnVud3JhcCgpCiAgICAgICAgICAgIC51cHN0cmVhbV9oZWFkX2F0dGVtcHRzLAogICAgICAgIDYKICAgICk7Cn0KCiNbdGVzdF0KZm4gbWlzc2luZ19zb3VyY2VfYW5kX2ZhaWxlZF9maXRzX2tlZXBfYWxsX2F0dGVtcHRzX2FuZF9uZXZlcl9zZWxlY3RfcGFydGlhbF9zdWNjZXNzKCkgewogICAgbGV0IGNhbGxzID0gQXJjOjpuZXcoQXRvbWljVXNpemU6Om5ldygwKSk7CiAgICBsZXQgKHBhcmVudCwgc291cmNlKSA9IG1vZGVscygmY2FsbHMsIFEpOwogICAgbGV0IG1pc3NpbmcgPSBzZWxlY3RfY2VsbF9lZGdlKCZwYXJlbnQsICZbXSwgJnBsYW4oLyplZGdlX3ByaWNlX3EyNCovIDApLCAmcm93cygpLCB8fCB7CiAgICAgICAgT2soYmFzZSgmY2FsbHMpKQogICAgfSk7CiAgICBhc3NlcnRfZXEhKG1pc3Npbmcuc2VsZWN0ZWQsIE5vbmUpOwogICAgYXNzZXJ0IShtaXNzaW5nLmF0dGVtcHRzWzBdLm91dGNvbWUuaXNfb2soKSk7CiAgICBhc3NlcnRfZXEhKAogICAgICAgIG1pc3NpbmcuYXR0ZW1wdHNbMV0ub3V0Y29tZS5hc19yZWYoKS5lcnIoKSwKICAgICAgICBTb21lKCZDZWxsRWRnZVNlbGVjdGlvbkVycm9yOjpTb3VyY2UoQ2VsbEVkZ2VFcnJvcjo6QXJ0aWZhY3QpKQogICAgKTsKICAgIGFzc2VydF9lcSEoY2FsbHMubG9hZChPcmRlcmluZzo6U2VxQ3N0KSwgNik7CiAgICBhc3NlcnRfZXEhKG1pc3NpbmcuYXR0ZW1wdHNbMV0uZml0X2F0dGVtcHRzLCAwKTsKICAgIGFzc2VydCEobWlzc2luZy5hdHRlbXB0c1sxXS5lbmNvZGVyX2Nvc3QuaXNfbm9uZSgpKTsKICAgIGxldCBtdXQgcmVmdXNlZCA9IHBsYW4oLyplZGdlX3ByaWNlX3EyNCovIDApOwogICAgcmVmdXNlZC5maXQubWF4aW11bV9zb2x2ZXJfbXVsdGlwbHlfYWRkcyA9IDA7CiAgICBsZXQgZmFpbGVkID0gc2VsZWN0X2NlbGxfZWRnZSgmcGFyZW50LCAmc291cmNlLCAmcmVmdXNlZCwgJnJvd3MoKSwgfHwgT2soYmFzZSgmY2FsbHMpKSk7CiAgICBhc3NlcnRfZXEhKGZhaWxlZC5zZWxlY3RlZCwgTm9uZSk7CiAgICBmb3IgYXR0ZW1wdCBpbiAmZmFpbGVkLmF0dGVtcHRzIHsKICAgICAgICBhc3NlcnRfZXEhKAogICAgICAgICAgICBhdHRlbXB0Lm91dGNvbWUuYXNfcmVmKCkuZXJyKCksCiAgICAgICAgICAgIFNvbWUoJkNlbGxFZGdlU2VsZWN0aW9uRXJyb3I6OkZpdChDZWxsSGVhZFJpZGdlRXJyb3I6OkJ1ZGdldCkpCiAgICAgICAgKTsKICAgICAgICBhc3NlcnRfZXEhKAogICAgICAgICAgICAoYXR0ZW1wdC5maXRfYXR0ZW1wdHMsIGF0dGVtcHQuZG93bnN0cmVhbV9ldmFsdWF0aW9uX2F0dGVtcHRzKSwKICAgICAgICAgICAgKDEsIDApCiAgICAgICAgKTsKICAgICAgICBhc3NlcnRfZXEhKAogICAgICAgICAgICBhdHRlbXB0LmVuY29kZXJfY29zdC5hc19yZWYoKS51bndyYXAoKS5iYXNlX293bmVyX2F0dGVtcHRzLAogICAgICAgICAgICAzCiAgICAgICAgKTsKICAgICAgICBhc3NlcnQhKGF0dGVtcHQuZWxhcHNlZF9uYW5vcyA+PSBhdHRlbXB0LmZpdF9lbGFwc2VkX25hbm9zKTsKICAgIH0KICAgIGFzc2VydF9lcSEoY2FsbHMubG9hZChPcmRlcmluZzo6U2VxQ3N0KSwgMTIpOwp9CgojW3Rlc3RdCmZuIG9yaWdpbmFsX3Jvd19idWRnZXRfYW5kX2V4YWN0X3JpZGdlX2NvZWZmaWNpZW50X2FyZV9jaGVja2VkX2JlZm9yZV9mYWN0b3J5X3dvcmsoKSB7CiAgICBsZXQgY2FsbHMgPSBBcmM6Om5ldyhBdG9taWNVc2l6ZTo6bmV3KDApKTsKICAgIGxldCBmYWN0b3JpZXMgPSBBdG9taWNVc2l6ZTo6bmV3KDApOwogICAgbGV0IChwYXJlbnQsIHNvdXJjZSkgPSBtb2RlbHMoJmNhbGxzLCBRKTsKICAgIGxldCBtdXQgbWlzbWF0Y2hlZCA9IHBsYW4oLyplZGdlX3ByaWNlX3EyNCovIDApOwogICAgbWlzbWF0Y2hlZC5maXQucmlkZ2UgPSAyLjA7CiAgICBmb3IgKHJvd3MsIHBsYW4sIGV4cGVjdGVkKSBpbiBbCiAgICAgICAgKAogICAgICAgICAgICB2ZWMhW3Jvd3MoKVswXS5jbG9uZSgpOyAyNTddLAogICAgICAgICAgICBwbGFuKC8qZWRnZV9wcmljZV9xMjQqLyAwKSwKICAgICAgICAgICAgQ2VsbEVkZ2VTZWxlY3Rpb25FcnJvcjo6Um93cywKICAgICAgICApLAogICAgICAgIChyb3dzKCksIG1pc21hdGNoZWQsIENlbGxFZGdlU2VsZWN0aW9uRXJyb3I6OlBsYW4pLAogICAgXSB7CiAgICAgICAgbGV0IHJ1biA9IHNlbGVjdF9jZWxsX2VkZ2UoJnBhcmVudCwgJnNvdXJjZSwgJnBsYW4sICZyb3dzLCB8fCB7CiAgICAgICAgICAgIGZhY3Rvcmllcy5mZXRjaF9hZGQoMSwgT3JkZXJpbmc6OlNlcUNzdCk7CiAgICAgICAgICAgIE9rKGJhc2UoJmNhbGxzKSkKICAgICAgICB9KTsKICAgICAgICBhc3NlcnRfZXEhKHJ1bi5zZWxlY3RlZCwgTm9uZSk7CiAgICAgICAgZm9yIGF0dGVtcHQgaW4gcnVuLmF0dGVtcHRzIHsKICAgICAgICAgICAgYXNzZXJ0X2VxIShhdHRlbXB0Lm91dGNvbWUuYXNfcmVmKCkuZXJyKCksIFNvbWUoJmV4cGVjdGVkKSk7CiAgICAgICAgICAgIGFzc2VydF9lcSEoYXR0ZW1wdC5maXRfYXR0ZW1wdHMsIDApOwogICAgICAgIH0KICAgIH0KICAgIGFzc2VydF9lcSEoZmFjdG9yaWVzLmxvYWQoT3JkZXJpbmc6OlNlcUNzdCksIDApOwogICAgYXNzZXJ0X2VxIShjYWxscy5sb2FkKE9yZGVyaW5nOjpTZXFDc3QpLCAwKTsKfQoKI1twYXRoID0gImNlbGxfZWRnZV9mbGF0X3Rlc3RzLnJzIl0KbW9kIGZsYXQ7Cg=="}
+2026-12-01T09:03:47.6020605Z FORMAT_PREPARATION_RESULT {"status": "formatted", "base": "e6325ee1040e3ada1a5424e502e4b840edb8b941", "commands": [{"name": "head", "argv": ["git", "rev-parse", "HEAD"], "exit_code": 0, "wall_nanos": 1523230, "bytes": 41, "sha256": "2d65455f813d72a02469aba3da7cf8d70f9eb47c1ee1611aec1f4bc560f89858"}, {"name": "tree", "argv": ["git", "rev-parse", "HEAD^{tree}"], "exit_code": 0, "wall_nanos": 1343879, "bytes": 41, "sha256": "e133ba41d5761d7c1b7c3d753a820baef1ed846b37316e83721e9277ed4c70e8"}, {"name": "ancestry", "argv": ["git", "merge-base", "--is-ancestor", "e6325ee1040e3ada1a5424e502e4b840edb8b941", "712180190b75880467732fa00e19f219edfbbdf1"], "exit_code": 0, "wall_nanos": 1218860, "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"name": "initial-status", "argv": ["git", "status", "--porcelain=v1"], "exit_code": 0, "wall_nanos": 307020372, "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"name": "before-blob-0", "argv": ["git", "hash-object", "codex-rs/hepta-neuron/src/cell_edge_flat_tests.rs"], "exit_code": 0, "wall_nanos": 1741235, "bytes": 41, "sha256": "d8a4010ef08503fe52a2d1ef48cbf6097e557216b658950c1d983c8223a99e2f"}, {"name": "before-blob-1", "argv": ["git", "hash-object", "codex-rs/hepta-neuron/src/cell_edge_selection_tests.rs"], "exit_code": 0, "wall_nanos": 1249707, "bytes": 41, "sha256": "e468f4af28bf2593bbf0a07fad7b5525421216dd4675080b4054366e123569ea"}, {"name": "rustc", "argv": ["rustc", "-vV"], "exit_code": 0, "wall_nanos": 9911789, "bytes": 196, "sha256": "f64c55ed9f210d80a9b248206104a47175faf5ec94a093e4ad132549209089fc"}, {"name": "rustfmt", "argv": ["rustfmt", "--version"], "exit_code": 0, "wall_nanos": 9490567, "bytes": 45, "sha256": "58e77f09cbe97eb2d0ab9174e5523494d03814f2879c8e187ed66370320abc7c"}, {"name": "just", "argv": ["just", "--version"], "exit_code": 0, "wall_nanos": 1804424, "bytes": 12, "sha256": "9b7567d90fbce31fba37284f79c4d38cbbe20b42fa01cfa5504d27838a5e11ce"}, {"name": "formatter-path", "argv": ["rustup", "which", "rustfmt"], "exit_code": 0, "wall_nanos": 4381074, "bytes": 76, "sha256": "ca23a856c14060bf464144cd25499a4ed30519ce648c6cbd5eff21ea19391a23"}, {"name": "original-fmt", "argv": ["just", "fmt", "--base", "e6325ee1040e3ada1a5424e502e4b840edb8b941"], "exit_code": 0, "wall_nanos": 1282318550, "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"name": "changed-paths", "argv": ["git", "diff", "--name-only", "HEAD"], "exit_code": 0, "wall_nanos": 11947467, "bytes": 50, "sha256": "e83c6194ea939c941574f3dadb277e5ee8910df796a5251c9063b0f3a5de1900"}, {"name": "untracked", "argv": ["git", "ls-files", "--others", "--exclude-standard"], "exit_code": 0, "wall_nanos": 19289110, "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}, {"name": "after-blob-0", "argv": ["git", "hash-object", "codex-rs/hepta-neuron/src/cell_edge_flat_tests.rs"], "exit_code": 0, "wall_nanos": 1501297, "bytes": 41, "sha256": "8aedf1d641badd993cdedaf5cc3d620c7d4ebb65091d79cf15b73a92deb61dfa"}, {"name": "after-blob-1", "argv": ["git", "hash-object", "codex-rs/hepta-neuron/src/cell_edge_selection_tests.rs"], "exit_code": 0, "wall_nanos": 1515548, "bytes": 41, "sha256": "e468f4af28bf2593bbf0a07fad7b5525421216dd4675080b4054366e123569ea"}, {"name": "final-source-diff", "argv": ["git", "diff", "--binary", "HEAD"], "exit_code": 0, "wall_nanos": 11971278, "bytes": 10495, "sha256": "f87f7b91a95d5d9598630d08ed3ed4738d0444591f151782ea67b1b9faf85a4f"}, {"name": "final-status", "argv": ["git", "status", "--porcelain=v1"], "exit_code": 0, "wall_nanos": 33384899, "bytes": 53, "sha256": "e3edfa28921ff831def2b103fef965865381562b1c1f86eccc8dc7b424a47591"}], "native_tests_executed": 0, "model_executions": 0, "final_data_reads": 0, "scope": "original rustfmt preparation only", "head": "712180190b75880467732fa00e19f219edfbbdf1", "tree": "d26d75426ac392247d6dfb209ed259ca4df7277c", "before": {"codex-rs/hepta-neuron/src/cell_edge_flat_tests.rs": {"bytes": 10208, "sha256": "353c1a995a38a6c8fa53216330a4106f90682f1cef5d8a8862a30e3ae2e50d4f"}, "codex-rs/hepta-neuron/src/cell_edge_selection_tests.rs": {"bytes": 8911, "sha256": "ac855f176b9f91fa96b8f7ee134feb09f5e3ec07bef72a62aa933a4851175835"}, "codex-rs/rustfmt.toml": {"bytes": 164, "sha256": "384d5d8a1366a86cd6fc01aecde2b0a5806a9e77073ff53abd97b4f6cad94d1c"}, "codex-rs/rust-toolchain.toml": {"bytes": 78, "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"}, "codex-rs/Cargo.toml": {"bytes": 23390, "sha256": "31c8a6618d71beb195f4b4186c1a65a96fc18c0b8be29bf8b502cc5e1260eb85"}, "codex-rs/hepta-neuron/Cargo.toml": {"bytes": 495, "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48"}, "justfile": {"bytes": 7838, "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"}, "scripts/format.py": {"bytes": 18117, "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"}, "scripts/just-shell.py": {"bytes": 2030, "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"}, "qualification/cell-flat-format-20261201-fadf/prepare.py": {"bytes": 5545, "sha256": "d2b211618edb84715f6f35cd91b50408768cf265f255283284a1b03b04a11f0a"}, ".github/workflows/hepta-cell-flat-format.yml": {"bytes": 2020, "sha256": "09180add2746149859afe20c551c80056a84657d0b2cb640259e099154e09e8c"}}, "formatter": {"path": "/home/runner/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustfmt", "bytes": 5288720, "sha256": "342c3d56e8958da0b108108a39e37ceac64ebdd42e6eefafa237d219e5b7eb0c"}, "after": {"codex-rs/hepta-neuron/src/cell_edge_flat_tests.rs": {"bytes": 11627, "sha256": "b38bdee918f75c30260e45654bf74718a452cad833e5b29e3b6c86a68c75fb19"}, "codex-rs/hepta-neuron/src/cell_edge_selection_tests.rs": {"bytes": 8911, "sha256": "ac855f176b9f91fa96b8f7ee134feb09f5e3ec07bef72a62aa933a4851175835"}, "codex-rs/rustfmt.toml": {"bytes": 164, "sha256": "384d5d8a1366a86cd6fc01aecde2b0a5806a9e77073ff53abd97b4f6cad94d1c"}, "codex-rs/rust-toolchain.toml": {"bytes": 78, "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"}, "codex-rs/Cargo.toml": {"bytes": 23390, "sha256": "31c8a6618d71beb195f4b4186c1a65a96fc18c0b8be29bf8b502cc5e1260eb85"}, "codex-rs/hepta-neuron/Cargo.toml": {"bytes": 495, "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48"}, "justfile": {"bytes": 7838, "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"}, "scripts/format.py": {"bytes": 18117, "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"}, "scripts/just-shell.py": {"bytes": 2030, "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"}, "qualification/cell-flat-format-20261201-fadf/prepare.py": {"bytes": 5545, "sha256": "d2b211618edb84715f6f35cd91b50408768cf265f255283284a1b03b04a11f0a"}, ".github/workflows/hepta-cell-flat-format.yml": {"bytes": 2020, "sha256": "09180add2746149859afe20c551c80056a84657d0b2cb640259e099154e09e8c"}}, "formatted_blobs": {"codex-rs/hepta-neuron/src/cell_edge_flat_tests.rs": {"git_blob": "651c2c00cdd483503aeea3833911003d02f6a54b", "bytes": 11627, "sha256": "b38bdee918f75c30260e45654bf74718a452cad833e5b29e3b6c86a68c75fb19"}, "codex-rs/hepta-neuron/src/cell_edge_selection_tests.rs": {"git_blob": "3735443554a3072841261ee17d08e64f48c81cde", "bytes": 8911, "sha256": "ac855f176b9f91fa96b8f7ee134feb09f5e3ec07bef72a62aa933a4851175835"}}, "final": {"codex-rs/hepta-neuron/src/cell_edge_flat_tests.rs": {"bytes": 11627, "sha256": "b38bdee918f75c30260e45654bf74718a452cad833e5b29e3b6c86a68c75fb19"}, "codex-rs/hepta-neuron/src/cell_edge_selection_tests.rs": {"bytes": 8911, "sha256": "ac855f176b9f91fa96b8f7ee134feb09f5e3ec07bef72a62aa933a4851175835"}, "codex-rs/rustfmt.toml": {"bytes": 164, "sha256": "384d5d8a1366a86cd6fc01aecde2b0a5806a9e77073ff53abd97b4f6cad94d1c"}, "codex-rs/rust-toolchain.toml": {"bytes": 78, "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"}, "codex-rs/Cargo.toml": {"bytes": 23390, "sha256": "31c8a6618d71beb195f4b4186c1a65a96fc18c0b8be29bf8b502cc5e1260eb85"}, "codex-rs/hepta-neuron/Cargo.toml": {"bytes": 495, "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48"}, "justfile": {"bytes": 7838, "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"}, "scripts/format.py": {"bytes": 18117, "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"}, "scripts/just-shell.py": {"bytes": 2030, "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"}, "qualification/cell-flat-format-20261201-fadf/prepare.py": {"bytes": 5545, "sha256": "d2b211618edb84715f6f35cd91b50408768cf265f255283284a1b03b04a11f0a"}, ".github/workflows/hepta-cell-flat-format.yml": {"bytes": 2020, "sha256": "09180add2746149859afe20c551c80056a84657d0b2cb640259e099154e09e8c"}}}
+2026-12-01T09:03:47.6078162Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-01T09:03:47.6078385Z with:
+2026-12-01T09:03:47.6078522Z   name: hepta-cell-flat-format-46612706818-1
+2026-12-01T09:03:47.6078714Z   path: /home/runner/work/_temp/hepta-cell-flat-format/
+2026-12-01T09:03:47.6078895Z   include-hidden-files: true
+2026-12-01T09:03:47.6079036Z   if-no-files-found: error
+2026-12-01T09:03:47.6079170Z   retention-days: 30
+2026-12-01T09:03:47.6079317Z   compression-level: 6
+2026-12-01T09:03:47.6079440Z   overwrite: false
+2026-12-01T09:03:47.6079552Z env:
+2026-12-01T09:03:47.6079668Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T09:03:47.6079832Z   EXPECTED_SOURCE: 712180190b75880467732fa00e19f219edfbbdf1
+2026-12-01T09:03:47.6080012Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T09:03:47.6080150Z   CARGO_INCREMENTAL: 0
+2026-12-01T09:03:47.6080283Z   CARGO_TERM_COLOR: always
+2026-12-01T09:03:47.6080409Z ##[endgroup]
+2026-12-01T09:03:47.7232847Z (node:2606) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T09:03:47.7233350Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T09:03:47.7451213Z With the provided path, there will be 52 files uploaded
+2026-12-01T09:03:47.7451863Z Artifact name is valid!
+2026-12-01T09:03:47.7452194Z Root directory input is valid!
+2026-12-01T09:03:48.0081937Z Beginning upload of artifact content to blob storage
+2026-12-01T09:03:48.0549928Z (node:2606) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-01T09:03:48.2825837Z Uploaded bytes 87427
+2026-12-01T09:03:48.3277364Z Finished uploading artifact content to blob storage!
+2026-12-01T09:03:48.3277873Z SHA256 digest of uploaded artifact zip is 8569090fdc85c1edf7c7211bd3ef39da63907657dc3998efe0dcbdbd93d61df6
+2026-12-01T09:03:48.3278567Z Finalizing artifact upload
+2026-12-01T09:03:48.7216771Z Artifact hepta-cell-flat-format-46612706818-1.zip successfully finalized. Artifact ID 15469282320
+2026-12-01T09:03:48.7217478Z Artifact hepta-cell-flat-format-46612706818-1 has been successfully uploaded! Final size is 87427 bytes. Artifact ID is 15469282320
+2026-12-01T09:03:48.7221639Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46612706818/artifacts/15469282320
+2026-12-01T09:03:48.7397281Z Post job cleanup.
+2026-12-01T09:03:48.7933545Z [command]/usr/bin/git version
+2026-12-01T09:03:48.7968024Z git version 2.56.1
+2026-12-01T09:03:48.7996408Z Temporarily overriding HOME='/home/runner/work/_temp/89b27ad6-320f-44d8-8296-98469d2d7504' before making global git config changes
+2026-12-01T09:03:48.7997307Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T09:03:48.8000087Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T09:03:48.8029477Z Removing SSH command configuration
+2026-12-01T09:03:48.8034466Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T09:03:48.8063364Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T09:03:48.8273230Z Removing HTTP extra header
+2026-12-01T09:03:48.8276966Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T09:03:48.8330040Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T09:03:48.8545290Z Removing includeIf entries pointing to credentials config files
+2026-12-01T09:03:48.8553752Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T09:03:48.8598685Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T09:03:48.8928741Z Cleaning up orphan processes
+2026-12-01T09:03:48.9151344Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
