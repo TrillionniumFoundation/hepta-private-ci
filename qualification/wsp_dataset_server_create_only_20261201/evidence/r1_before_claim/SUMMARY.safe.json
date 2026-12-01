@@ -1,0 +1,70 @@
+{
+  "blob_starts": 0,
+  "child_exit_code": 2,
+  "continuation_claims": 0,
+  "cost": {
+    "automatic_retry": false,
+    "child_exit_code": 2,
+    "entry_result": {
+      "error": {
+        "code": "ORIGINAL_RESPONSE",
+        "type": "AdapterError"
+      },
+      "ok": false
+    },
+    "error": null,
+    "inclusive_cpu_before_final": 0.100074931,
+    "parent_self_cpu_before_final": 0.017902729,
+    "reaped": true,
+    "schema": "hepta-dataset-continuation-observed-result-v1",
+    "scope": "wait4 includes the entire direct account-entry child and its waited children; parent absolute CPU includes startup/imports/preflight. Final receipt/console IO is excluded. The native durable job separately owns timeout and group termination.",
+    "streams": {
+      "stderr.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout.log": {
+        "bytes": 78,
+        "sha256": "607a9c442908d640dd286b2b6fcdef64e8e6e43488d9e68ac2570e33c5a56075"
+      }
+    },
+    "waited_child_cpu_seconds": 0.08217100000000001,
+    "wall_before_final": 0.12553372999536805
+  },
+  "creates": 0,
+  "entry_error": "ORIGINAL_RESPONSE",
+  "native_exit_code": 4,
+  "official_auth_calls": 0,
+  "original_R3_stop_not_modified": true,
+  "original_failure_files": {
+    "ORIGINAL_HTTP_ERROR.bin": {
+      "bytes": 110,
+      "sha256": "df43bfe05a4a415be217adf87eb635e14f08c0d9f7ab1dcd9378c240161e732b"
+    },
+    "RESULT.json": {
+      "bytes": 997,
+      "sha256": "33cbe41606781eca48bb6e07df9952e93f9dede03df88a90749a96c0b25c91c1"
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 78,
+      "sha256": "607a9c442908d640dd286b2b6fcdef64e8e6e43488d9e68ac2570e33c5a56075"
+    }
+  },
+  "protocol": {
+    "bytes": 4610,
+    "sha256": "ce2e9be5b0184e71a3a90d27794bbea8675371b7dcb179f6a5ac77125c1ed87d"
+  },
+  "puts": 0,
+  "reaped": true,
+  "root_authorized_only_next_nested_admission_control": true,
+  "root_cause": "R1 read code/message/status at the top level; the authenticated 110-byte original is the exact nested error envelope.",
+  "schema": "hepta-dataset-continuation-r1-preclaim-failure-v1",
+  "scientific_entropy": 0,
+  "slot_observation": "Read of the fixed slot STATE returned FileNotFound for the slot directory after the original terminal result. No new key or repeated continuation was submitted.",
+  "source_commit": "56471c558857cba5cd9370be9dfb8a20231b2f68",
+  "status": "FAILED_BEFORE_AUTH_AND_SLOT"
+}

@@ -170,7 +170,12 @@ class Continuation(P.DatasetManager):
             raws[name] = raw
         request = json.loads(raws['REQUEST.json'])
         state = json.loads(raws['STATE.json'])
-        error = json.loads(raws['ABSENCE.error_response.bin'])
+        error_envelope = json.loads(raws['ABSENCE.error_response.bin'])
+        require(isinstance(error_envelope, dict) and set(error_envelope) == {'error'}
+                and isinstance(error_envelope['error'], dict)
+                and set(error_envelope['error']) == {'code', 'message', 'status'},
+                'ORIGINAL_ERROR_SCHEMA', 'The complete original HTTP error must have its exact nested envelope.')
+        error = error_envelope['error']
         manifest = P.validate_manifest(raws['INPUT_MANIFEST.original.json'])
         require(request['source_sha256'] == OLD_SOURCE and request['request_id'] == key
                 and request['manifest'] == manifest and len(manifest['files']) == 6

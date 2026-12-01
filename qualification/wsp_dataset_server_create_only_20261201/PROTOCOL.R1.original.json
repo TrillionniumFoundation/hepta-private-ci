@@ -1,0 +1,127 @@
+{
+  "actual_private_account_or_path_published": false,
+  "admission": {
+    "fixed_slot_spent_after_mkdir_even_if_fsync_or_claim_write_fails": true,
+    "original_create_attempted": false,
+    "original_event_stages": [
+      "ABSENCE_DISPATCHED",
+      "ABSENCE_UNKNOWN",
+      "UNKNOWN_NO_WRITE_REPLAY"
+    ],
+    "original_files_count": 5,
+    "original_manifest_sha256": "94f3442badc530dd2497d810dfa34576402ed66b7de2509b06f6615c2d6a23eb",
+    "parent_directory_fsync_before_dispatch": true,
+    "readback_journal_reserved_bytes": 201326592,
+    "same_account_lock": true,
+    "source_upgrade_does_not_refresh_slot": true,
+    "whole_input_bytes": 35227193,
+    "whole_input_files": 6
+  },
+  "completion": {
+    "Create_ACK_alone_is_not_mount_admission": true,
+    "no_numpy_qualification": true,
+    "no_science_or_entropy": true,
+    "provider_private_and_version_one_required": true,
+    "verified_identity_and_versioned_list_and_download_required": true,
+    "whole_six_original_files_required": true
+  },
+  "fixed_slot": "server_create_only_v1",
+  "http_timeout_seconds": 45,
+  "method": "hepta.dataset.server-create-only-continuation.v1",
+  "old_protocol_sha256": "aede8bd03c148d0e96852191f6750327e9d7b80dc3ced8896bbe85bfc9719ebb",
+  "original_403_means_absence": false,
+  "original_account_sha256": "0b1b3c0650b81f33cc0ddcb0ea7f232e0e2004ee87ce49672b94b0ee138f8c70",
+  "original_journal_pins": {
+    "ABSENCE.error_response.bin": {
+      "bytes": 110,
+      "sha256": "df43bfe05a4a415be217adf87eb635e14f08c0d9f7ab1dcd9378c240161e732b"
+    },
+    "ABSENCE.request.json": {
+      "bytes": 89,
+      "sha256": "1792ef57a9e3e4b02de6268571859901605bcdd9fc4d5b73da1008a2e45952a1"
+    },
+    "INPUT_MANIFEST.original.json": {
+      "bytes": 3163,
+      "sha256": "94f3442badc530dd2497d810dfa34576402ed66b7de2509b06f6615c2d6a23eb"
+    },
+    "REQUEST.json": {
+      "bytes": 3266,
+      "sha256": "b48ff548c441e100c3dd308855b7144b8403ed395ff9f8438ddaccff67a49f2d"
+    },
+    "STATE.json": {
+      "bytes": 2321,
+      "sha256": "1e453e967c390cbff8934d0b37271be05a6d4a68c1e4062c2fc0776f03f71f44"
+    }
+  },
+  "original_state_immutable": true,
+  "prior_dependencies": {
+    "commit": "87fc7a7e7370e8cbfb78880dfab5badfdbbe87ce",
+    "directory": "qualification/wsp_kaggle_private_dataset_20261130",
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "unchanged": [
+      "account_mode.py",
+      "private_dataset.py",
+      "dataset_transport.py",
+      "kaggle_transport.py"
+    ]
+  },
+  "same_target": true,
+  "schema": "hepta-dataset-server-create-only-continuation-protocol-v1",
+  "service_contract": {
+    "allowed_new_mutations": [
+      "six StartBlobUpload",
+      "six complete anonymous PUT",
+      "one CreateDataset"
+    ],
+    "commit": "03c1f544fb5e87019f5d77e4fc129455aa573278",
+    "existing_dataset_id": "omitted or exact integer proto zero only",
+    "forbidden_mutations": [
+      "CreateDatasetVersion",
+      "Update",
+      "Delete",
+      "new target",
+      "new account",
+      "automatic retry"
+    ],
+    "official_repository": "Kaggle/kagglehub",
+    "private_required": true,
+    "scope": "Official direct Create is distinct from CreateDatasetVersion; a fixture returns error Already exists. These are source-contract facts, not a live proof of server atomicity or read-403 absence.",
+    "sources": {
+      "src/kagglehub/datasets_helpers.py": {
+        "bytes": 3041,
+        "sha256": "00b786848f516b64692557e10a7f4bbbdfbd2ade0d9fa6ea4cf64e4463c0de3b"
+      },
+      "tests/server_stubs/dataset_upload_stub.py": {
+        "bytes": 2687,
+        "sha256": "3334534fa0456e345f19eba4dd3c64df96da2c4618a496e55a7d66623ec69589"
+      }
+    }
+  },
+  "source_files": {
+    "account_continue.py": {
+      "bytes": 4748,
+      "sha256": "6b0ef96c78c9642433d59bc8e5790605e2c6cc9518f3aa178995474c156ac2c1"
+    },
+    "account_mode.py": {
+      "bytes": 4887,
+      "sha256": "57b79d78e4db22e91615559a27cb1d73f611c17050c65dfd29abbb71481367c2"
+    },
+    "dataset_transport.py": {
+      "bytes": 9349,
+      "sha256": "66c515b1453ec4df1cd15ee07e19bcf432ba2cf42f95b19c5c15d5ebeba8931a"
+    },
+    "kaggle_transport.py": {
+      "bytes": 23691,
+      "sha256": "99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c"
+    },
+    "private_dataset.py": {
+      "bytes": 19453,
+      "sha256": "1f9c00434727ca181c95717c7f7cdd9ff3002246467f7689db0f48342bd88739"
+    },
+    "server_create_only.py": {
+      "bytes": 18475,
+      "sha256": "673c06dfb2e43715ba374e977c90d7aa992b43b4317331693253842b290007ce"
+    }
+  },
+  "status": "FROZEN_FOR_ONE_ORIGINAL_SERVER_CREATE_ONLY"
+}
