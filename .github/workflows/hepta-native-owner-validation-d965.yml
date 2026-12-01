@@ -1,0 +1,164 @@
+name: Authenticated objective input validation evidence
+
+# Isolated diagnostic branch only. The tested production source is pinned below.
+# This job never replaces blocking-ci, native platform gates or adoption review.
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/hepta-native-owner-validation-d965.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-native-owner-d965-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  native-owner:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      EXPECTED_SOURCE: 6e55d53f5b231c2a3d73ba0905c735c25fd8a1f5
+      WORKFLOW_HEAD: ${{ github.event.pull_request.head.sha }}
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_TERM_COLOR: never
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ env.EXPECTED_SOURCE }}
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          components: rustfmt, clippy
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.59.0,nextest@0.9.152
+      - name: Execute original tests, scoped fix and final formatting
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/hepta-objective-input-target
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import platform
+          import shutil
+          import subprocess
+          import sys
+          import time
+          
+          repo = Path.cwd()
+          output = Path(os.environ["RUNNER_TEMP"]) / "hepta-objective-input-validation"
+          output.mkdir(exist_ok=False)
+          logs = output / "logs"
+          logs.mkdir()
+          format_sources = output / "FORMAT_SOURCE"
+          format_sources.mkdir()
+          source_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          if source_sha != os.environ["EXPECTED_SOURCE"]:
+              raise RuntimeError("source identity differs")
+          subprocess.run(["git", "diff", "--exit-code"], check=True)
+          subprocess.run(["git", "diff", "--cached", "--exit-code"], check=True)
+          paths = subprocess.check_output(
+              ["git", "ls-files", "codex-rs/hepta-agentd", "codex-rs/Cargo.toml",
+               "codex-rs/Cargo.lock", "justfile", "codex-rs/rust-toolchain.toml",
+               "codex-rs/rustfmt.toml"], text=True).splitlines()
+          
+          def hashes(raw):
+              return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+                      "git_blob_sha1": hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()}
+          
+          def manifest():
+              return {p: hashes((repo / p).read_bytes()) for p in paths if (repo / p).is_file()}
+          
+          def save(path, value):
+              path.write_text(json.dumps(value, sort_keys=True, indent=2) + "\n")
+          
+          save(output / "SOURCE.json", {
+              "source_sha": source_sha,
+              "source_tree": subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], text=True).strip(),
+              "workflow_head_sha": os.environ["WORKFLOW_HEAD"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "platform": platform.platform(), "python": sys.version,
+              "files": manifest(),
+          })
+          commands = []
+          started = time.perf_counter()
+          status = "incomplete"
+          
+          def command(name, argv, cwd):
+              before = time.perf_counter()
+              logfile = logs / (name + ".log")
+              with logfile.open("xb") as stream:
+                  result = subprocess.run(argv, cwd=cwd, stdout=stream, stderr=subprocess.STDOUT)
+              record = {"name": name, "argv": argv, "cwd": str(cwd),
+                        "exit_code": result.returncode, "wall_seconds": time.perf_counter() - before,
+                        "log": hashes(logfile.read_bytes())}
+              commands.append(record)
+              save(logs / (name + ".json"), record)
+              print("COMMAND " + json.dumps(record), flush=True)
+              print(logfile.read_text(errors="replace")[-10000:], flush=True)
+              if result.returncode:
+                  raise RuntimeError("command failed: " + name)
+          
+          try:
+              command("rustc-version", ["rustc", "--version", "--verbose"], repo / "codex-rs")
+              command("capture-tests", ["just", "test", "--locked", "-p", "codex-hepta-agentd",
+                                      "--lib", "-E", "test(objective_input_capture)", "--retries", "0"], repo / "codex-rs")
+              save(output / "TESTED_FILES.json", manifest())
+              command("scoped-fix", ["just", "fix", "-p", "codex-hepta-agentd", "--locked"],
+                      repo / "codex-rs")
+              (output / "FIX.patch").write_bytes(subprocess.check_output(["git", "diff", "--binary"]))
+              save(output / "AFTER_FIX_FILES.json", manifest())
+              command("final-fmt", ["just", "fmt", "--base", "b738c187016371a60165fdf82ca2a57112f5082a"], repo / "codex-rs")
+              command("diff-check", ["git", "diff", "--check"], repo)
+              status = "completed"
+          finally:
+              (output / "FINAL.patch").write_bytes(subprocess.check_output(["git", "diff", "--binary"]))
+              after = manifest()
+              save(output / "AFTER_FILES.json", after)
+              for name in paths:
+                  if name.startswith("codex-rs/hepta-agentd/") and name.endswith(".rs"):
+                      dest = format_sources / name
+                      dest.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copyfile(repo / name, dest)
+              for path in [
+                  "codex-rs/hepta-agentd/src/objective_input.rs",
+                  "codex-rs/hepta-agentd/src/objective_input_tests.rs",
+                  "codex-rs/hepta-agentd/src/config.rs",
+                  "codex-rs/hepta-agentd/src/runtime.rs",
+                  "codex-rs/hepta-agentd/src/state.rs",
+                  "codex-rs/hepta-agentd/src/objective_runtime.rs",
+                  "codex-rs/hepta-agentd/src/lib.rs",
+                  "codex-rs/hepta-agentd/src/authbus_dispatch_tests.rs",
+              ]:
+                  raw = (repo / path).read_bytes()
+                  print("FORMAT_SOURCE " + json.dumps(dict(path=path, content=raw.decode(), **hashes(raw))),
+                        flush=True)
+              save(output / "EXECUTION.json", {"status": status, "source_sha": source_sha,
+                   "workflow_head_sha": os.environ["WORKFLOW_HEAD"], "commands": commands,
+                   "wall_seconds": time.perf_counter() - started,
+                   "test_results_apply_to_original_source": True,
+                   "post_fix_or_fmt_tests_run": False})
+              save(output / "MANIFEST.json", {str(p.relative_to(output)): hashes(p.read_bytes())
+                   for p in sorted(output.rglob("*")) if p.is_file()})
+              print("EXECUTION " + (output / "EXECUTION.json").read_text(), flush=True)
+          PY
+      - name: Retain exact test source and final formatting output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-objective-input-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-objective-input-validation/
+          if-no-files-found: error
+          retention-days: 30
