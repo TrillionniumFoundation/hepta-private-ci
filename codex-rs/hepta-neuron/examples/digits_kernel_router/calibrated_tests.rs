@@ -32,11 +32,26 @@ fn head_bytes(
     let mut bias = vec![0; action_width + 2];
     bias[active] = bias_value;
     let digest = canonical_cell_head_digest_v1(
-        &cell, generation, encoder, D, action_width, &weights, &bias, 0,
+        &cell,
+        generation,
+        encoder,
+        D,
+        action_width,
+        &weights,
+        &bias,
+        0,
     );
     CellHeadArtifactV1::from_head(
         CellHeadV1::new(
-            cell, generation, encoder, digest, D, action_width, weights, bias, 0,
+            cell,
+            generation,
+            encoder,
+            digest,
+            D,
+            action_width,
+            weights,
+            bias,
+            0,
         )
         .unwrap(),
     )
@@ -51,10 +66,7 @@ fn fixture() -> Fixture {
         NEXT_DIRECTORY.fetch_add(1, Ordering::Relaxed)
     ));
     fs::create_dir(&root).unwrap();
-    let mut fixture = Fixture {
-        root,
-        args: vec![],
-    };
+    let mut fixture = Fixture { root, args: vec![] };
     let centers: Vec<_> = (0..kernel::TRAINING_ROWS)
         .map(|index| {
             let mut pixels = vec![0; D];
@@ -81,9 +93,25 @@ fn fixture() -> Fixture {
     for (name, bytes) in [
         ("data.json", serde_json::to_vec(&input).unwrap()),
         ("encoder.json", encoder.bytes().to_vec()),
-        ("parent.json", head_bytes("public-digits-head", 2, identity, 10, 2, Q)),
-        ("child.json", head_bytes("public-digits-head", 3, identity, 10, 7, Q)),
-        ("router.json", head_bytes("public-digits-kernel-router", 2, encoder.digest(), 2, 1, MARGIN)),
+        (
+            "parent.json",
+            head_bytes("public-digits-head", 2, identity, 10, 2, Q),
+        ),
+        (
+            "child.json",
+            head_bytes("public-digits-head", 3, identity, 10, 7, Q),
+        ),
+        (
+            "router.json",
+            head_bytes(
+                "public-digits-kernel-router",
+                2,
+                encoder.digest(),
+                2,
+                1,
+                MARGIN,
+            ),
+        ),
     ] {
         write_new(&fixture.root.join(name), &bytes).unwrap();
     }
@@ -109,8 +137,14 @@ fn calibrated_integer_range_and_negative_ties_use_actual_cold_heads() {
     for threshold in [-Q, MARGIN - 1, MARGIN, MARGIN + 1, Q] {
         fixture.args[8] = threshold.to_string();
         let result = predict(&fixture.args).unwrap();
-        assert_eq!(result["schema"], "hepta.digits-kernel-router.calibrated-predictions.v1");
-        assert_eq!(result["calibration_profile"], "hepta.digits-kernel-router.continuous-integer-calibration.v1");
+        assert_eq!(
+            result["schema"],
+            "hepta.digits-kernel-router.calibrated-predictions.v1"
+        );
+        assert_eq!(
+            result["calibration_profile"],
+            "hepta.digits-kernel-router.continuous-integer-calibration.v1"
+        );
         assert_eq!(result["authority"], "DENY_ALL");
         assert_eq!(result["predictions"].as_array().unwrap().len(), 2);
         assert_eq!(result["head_forwards"], 6);
@@ -129,7 +163,10 @@ fn calibrated_integer_range_and_negative_ties_use_actual_cold_heads() {
     let mut raw = fs::read(&encoder_path).unwrap();
     raw.push(b' ');
     fs::write(encoder_path, raw).unwrap();
-    assert_eq!(predict(&fixture.args).unwrap_err().to_string(), "kernel canonical profile");
+    assert_eq!(
+        predict(&fixture.args).unwrap_err().to_string(),
+        "kernel canonical profile"
+    );
 }
 
 #[test]
@@ -141,15 +178,30 @@ fn frozen_predict_keeps_all_seven_thresholds_and_original_schema() {
         let original = predict(&fixture.args).unwrap();
         fixture.args[1] = "predict_calibrated".into();
         let calibrated = predict(&fixture.args).unwrap();
-        assert_eq!(original["schema"], "hepta.digits-kernel-router.predictions.v1");
+        assert_eq!(
+            original["schema"],
+            "hepta.digits-kernel-router.predictions.v1"
+        );
         assert!(original.get("calibration_profile").is_none());
-        for field in ["predictions", "input_sha256", "parent_sha256", "child_sha256", "router_sha256", "encoder_sha256", "threshold_q24", "authority"] {
+        for field in [
+            "predictions",
+            "input_sha256",
+            "parent_sha256",
+            "child_sha256",
+            "router_sha256",
+            "encoder_sha256",
+            "threshold_q24",
+            "authority",
+        ] {
             assert_eq!(&original[field], &calibrated[field]);
         }
     }
     fixture.args[1] = "predict".into();
     fixture.args[8] = MARGIN.to_string();
-    assert_eq!(predict(&fixture.args).unwrap_err().to_string(), "route outside frozen protocol");
+    assert_eq!(
+        predict(&fixture.args).unwrap_err().to_string(),
+        "route outside frozen protocol"
+    );
 }
 
 #[test]
@@ -157,7 +209,10 @@ fn calibrated_profile_rejects_range_nonintegers_and_unknown_modes() {
     let mut fixture = fixture();
     for threshold in [-Q - 1, Q + 1, i64::MIN, i64::MAX] {
         fixture.args[8] = threshold.to_string();
-        assert_eq!(predict(&fixture.args).unwrap_err().to_string(), "route outside calibrated protocol");
+        assert_eq!(
+            predict(&fixture.args).unwrap_err().to_string(),
+            "route outside calibrated protocol"
+        );
     }
     for invalid in ["1.0", "NaN", "9223372036854775808"] {
         fixture.args[8] = invalid.into();
@@ -165,10 +220,16 @@ fn calibrated_profile_rejects_range_nonintegers_and_unknown_modes() {
     }
     fixture.args[8] = MARGIN.to_string();
     fixture.args[7] = "all_masks".into();
-    assert_eq!(predict(&fixture.args).unwrap_err().to_string(), "route outside calibrated protocol");
+    assert_eq!(
+        predict(&fixture.args).unwrap_err().to_string(),
+        "route outside calibrated protocol"
+    );
     fixture.args[7] = "full".into();
     fixture.args[9] = "unknown".into();
-    assert_eq!(predict(&fixture.args).unwrap_err().to_string(), "route outside calibrated protocol");
+    assert_eq!(
+        predict(&fixture.args).unwrap_err().to_string(),
+        "route outside calibrated protocol"
+    );
     assert!(!fixture.root.join("out/RESULT.json").exists());
 }
 
@@ -192,9 +253,24 @@ fn calibrated_label_changes_preserve_all_four_intervention_predictions() {
         assert_ne!(before["input_sha256"], after["input_sha256"]);
         assert_eq!(before["predictions"].as_array().unwrap().len(), 2);
         assert_eq!(after["predictions"].as_array().unwrap().len(), 2);
-        for (left, right) in before["predictions"].as_array().unwrap().iter().zip(after["predictions"].as_array().unwrap()) {
-            assert_eq!((left["actual"].as_u64().unwrap() + 3) % 10, right["actual"].as_u64().unwrap());
-            for field in ["index", "parent", "child", "route_margin_q24", "child_selected", "predicted"] {
+        for (left, right) in before["predictions"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .zip(after["predictions"].as_array().unwrap())
+        {
+            assert_eq!(
+                (left["actual"].as_u64().unwrap() + 3) % 10,
+                right["actual"].as_u64().unwrap()
+            );
+            for field in [
+                "index",
+                "parent",
+                "child",
+                "route_margin_q24",
+                "child_selected",
+                "predicted",
+            ] {
                 assert_eq!(&left[field], &right[field]);
             }
         }
