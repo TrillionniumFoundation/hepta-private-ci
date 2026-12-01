@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.digits-input-conditioned-router.protocol.v1",
+  "frozen_before_execution": true,
+  "source_sha256": "09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22",
+  "source_rows": 1797,
+  "base_source": "3d33174a7d2d50c80b666f86000c10c3aec736f3",
+  "split_scheme": "Same hepta-digits-retention-v1|20261130|index hash within each class; identical parent125/train160/newdev60/olddev100. Historical final and anchors are not evaluation inputs.",
+  "training": {
+    "router_target": "one-hot old(0..4)/new(5..9) group from the fixed 160 training labels",
+    "ridge": [
+      0.01,
+      0.1,
+      1,
+      10
+    ],
+    "native_family": "CellHeadRidgePlanV1 on actual SharedEncoderOwner features",
+    "frozen_encoder": "pixel/16 identity",
+    "uncertainty_frozen": true
+  },
+  "candidates": {
+    "count": 56,
+    "threshold_q24": [
+      -16777216,
+      -8388608,
+      -4194304,
+      0,
+      4194304,
+      8388608,
+      16777216
+    ],
+    "comparison": "router_logit_new - router_logit_old > threshold",
+    "child_variant": [
+      "full",
+      "new_only"
+    ],
+    "old_branch": "unchanged full ten-way parent argmax",
+    "new_branch": "full ten-way child argmax or child actions5..9 argmax",
+    "topology": "authored two-branch topology; only router weights learned"
+  },
+  "gate": {
+    "old_regressions_max": 0,
+    "new_correct_min": 48,
+    "new_rows": 60,
+    "old_rows": 100,
+    "selection_tiebreak": [
+      "new_correct descending",
+      "candidate name lexical ascending"
+    ],
+    "no_gate_relaxation": true
+  },
+  "controls": {
+    "mismatch": "route margin from row (i+floor(n/2)) mod n while keeping each actual parent/child input fixed",
+    "exact_cost_scope": "all three heads and all three actual encoder owner calls for every input and every candidate; no sparse execution speed claim",
+    "every_candidate": [
+      "cut_parent",
+      "cut_child",
+      "mismatch"
+    ]
+  },
+  "final": {
+    "policy": "This v1 never loads or scores the separate UCI3823 final. Any selected candidate must be frozen with its exact artifact/manifest before a separate final-only execution; no reselection afterwards.",
+    "currently_unscored": true
+  },
+  "attempt_accounting": {
+    "all_candidates_retained": true,
+    "all_four_router_fits_retained": true,
+    "parent_and_source_child_fitted_fresh": true,
+    "all_failed_children_recorded": true
+  },
+  "scope": "public fixed-feature mechanism experiment; no original-agent authentication, deployment, adoption, reward, learned topology search or general BP replacement",
+  "expected_artifacts": {
+    "parent_sha256": "0f818635e2ecdc63f7cdd180564eed7f0d929335a9cba3480d889d031d7ff500",
+    "source_child_sha256": "b2a34d0f0230c94601a9755a5979e59c11f9d078be176102f917232b453dd3c2",
+    "policy": "fresh fits must match these existing successful native artifacts before any router development evaluation"
+  }
+}

@@ -457,8 +457,9 @@ fn posts_to_tls13_server_using_custom_ca_bundle() {
 #[test]
 fn posts_to_token_origin_through_tls_intercepting_proxy_with_custom_ca_bundle() {
     let temp_dir = TempDir::new().expect("tempdir");
-    let origin = spawn_plain_http_origin();
+    // Prepare certificates before the origin starts its bounded accept deadline.
     let proxy = spawn_tls_intercepting_proxy();
+    let origin = spawn_plain_http_origin();
     let cert_path = write_cert_file(&temp_dir, "proxy-ca.pem", &proxy.ca_cert_pem);
 
     let output = run_probe_posting_through_tls_intercepting_proxy(
