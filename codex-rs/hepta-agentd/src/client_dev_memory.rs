@@ -22,6 +22,14 @@ impl AgentdClient {
                 "native record cannot fit its complete response frame".to_string(),
             ));
         }
+        let expected_running_generation =
+            self.spawn_generation
+                .checked_add(/*rhs*/ 1)
+                .ok_or_else(|| {
+                    AgentdError::Invalid(
+                        "dev native record running generation overflow".to_string(),
+                    )
+                })?;
         let response = self
             .send(AgentdRequest {
                 schema_version: crate::AGENTD_CONTROL_SCHEMA_VERSION,
@@ -30,15 +38,19 @@ impl AgentdClient {
                 method: AgentdMethod::DevNativeRecordRemember { record_json },
             })
             .await?;
-        if response.current_generation != self.spawn_generation {
-            return Err(AgentdError::Protocol(
-                "dev native record response generation is stale".to_string(),
-            ));
-        }
         match response.payload {
-            AgentdPayload::DevNativeRecordStored { record } => Ok(record),
+            AgentdPayload::DevNativeRecordStored { record } => {
+                if response.current_generation != expected_running_generation {
+                    return Err(AgentdError::Protocol(
+                        "dev native record response generation is not Running".to_string(),
+                    ));
+                }
+                Ok(record)
+            }
             AgentdPayload::Error { code, message } => {
                 // The existing control server serializes AgentdError::Display.
+                // Its error envelope echoes the request's spawn generation;
+                // this diagnostic is never a live generation or write Ack.
                 // Accept its exact Protocol envelope, then re-create only a
                 // fixed stage. Never expose the received arbitrary message.
                 let message = match (
