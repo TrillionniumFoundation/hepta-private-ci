@@ -1,0 +1,263 @@
+{
+  "schema": "hepta33-six-tick-public-fixtures-source-draft-v1",
+  "status": "DRAFT_NOT_MATERIALIZED_NOT_EXECUTED",
+  "common": {
+    "dimension": 33,
+    "horizon": 6,
+    "initial_controller": {
+      "tick": 0,
+      "budget": 3,
+      "broken": false,
+      "pending": null,
+      "last_symbol": 0,
+      "last_reliability": "1/2",
+      "elapsed": "+0",
+      "charges": "+0",
+      "terminal": false,
+      "submitted": null,
+      "history": []
+    },
+    "coordinates": "u_i=(i-16)/16, i=0..32; positive means u_i>0, so indices17..32",
+    "prior_distance": "1/8",
+    "failure": "1/4",
+    "actions": {
+      "STOP": 0,
+      "WAIT": 1,
+      "READ": 2,
+      "REPAIR": 3,
+      "SUBMIT0": 4,
+      "SUBMIT1": 5
+    },
+    "tie_rule": "lowest legal action ID",
+    "synthetic_source_pins": "fixture markers plus complete independent input/source whole hashes; never original checkpoint identity",
+    "no_random_draw": true,
+    "no_zero_branch_pruning": true,
+    "no_state_merging": true
+  },
+  "cases": [
+    {
+      "id": "grid_complete_33",
+      "root_mass": "m_0..m_31=1/64, m_32=1/2",
+      "root_b": "1",
+      "duration": [
+        "1/2",
+        "1",
+        "3/2",
+        "1/2",
+        "1",
+        "3/2"
+      ],
+      "drive": [
+        0,
+        1,
+        -1,
+        0,
+        1,
+        -1
+      ],
+      "reliability": [
+        "1/2",
+        "3/4",
+        "1",
+        "3/4",
+        "1/2",
+        "1"
+      ],
+      "read_price": [
+        "1/64",
+        "2/64",
+        "1/64",
+        "3/64",
+        "2/64",
+        "1/64"
+      ],
+      "read_delay": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "latency": "1/32",
+      "repair": "2/64",
+      "confusion": [
+        [
+          "3/4",
+          "1/4"
+        ],
+        [
+          "1/4",
+          "3/4"
+        ]
+      ],
+      "transition": {
+        "row_formula": "T_t[i,(i+s_t) mod33]=1/2 and T_t[i,(i+s_t+1) mod33]=1/2; other entries0",
+        "s": [
+          1,
+          2,
+          3,
+          1,
+          2,
+          3
+        ],
+        "orientation": "source row to destination column",
+        "row_sum": "1"
+      },
+      "grid_witness": {
+        "h": "1/64",
+        "six_latency_numerators": [
+          1,
+          2,
+          3,
+          1,
+          2,
+          3
+        ],
+        "six_max_extra_numerators": [
+          2,
+          2,
+          2,
+          3,
+          2,
+          2
+        ],
+        "S": "25/64",
+        "S_over_h": 25
+      },
+      "required_coverage": [
+        "all33 input mass coordinates nonzero",
+        "non-symmetric source-to-destination transfer",
+        "delayed completion uses due-slot reliability rather than request-slot reliability",
+        "failure->broken->REPAIR; repaired sensor does not alter physical mass",
+        "full six-tick all-legal Q, including unselected continuations",
+        "source-order controller/elapsed/charges and lowest-ID tie checks"
+      ],
+      "native_invocations": {
+        "compile": 1,
+        "evaluate": 1
+      }
+    },
+    {
+      "id": "nongrid_weighted_alias_complete",
+      "root_mass": "m_0=1/2, m_32=1/4, all other m_i=0",
+      "root_b": "1",
+      "duration": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "drive": [
+        0,
+        1,
+        0,
+        -1,
+        0,
+        0
+      ],
+      "reliability": [
+        "1",
+        "1/2",
+        "1",
+        "1/2",
+        "1",
+        "1"
+      ],
+      "read_price": [
+        "1",
+        "1/1152921504606846976",
+        "0",
+        "1/1152921504606846976",
+        "1/2",
+        "1/1152921504606846976"
+      ],
+      "read_delay": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "latency": "+0",
+      "repair": "1/1152921504606846976",
+      "confusion": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1"
+        ]
+      ],
+      "transition": {
+        "t0": "diagonal; row0 coefficient1-2^-40, all other diagonal entries1",
+        "t1": "permutation exchanging coordinates0 and32; all other coordinates fixed",
+        "t2": "identity",
+        "t3": "permutation exchanging coordinates0 and32; all other coordinates fixed",
+        "t4": "identity",
+        "t5": "identity",
+        "orientation": "source row to destination column",
+        "row_sum": "t0 row0 is1-2^-40; not repaired or renormalized"
+      },
+      "grid_failure_witness": {
+        "epsilon": "2^-60",
+        "h": "2^-60",
+        "S": "3/2+4*2^-60",
+        "S_over_h": "3*2^59+4 > 2^53",
+        "not_a_general_infeasibility_claim": true
+      },
+      "analytic_path_witnesses": [
+        {
+          "path": "root READ -> Success0; tick1 READ -> NoDue",
+          "facts": [
+            "root read delay1 makes the success successor eligible to READ at tick1",
+            "charges after root read=1",
+            "tick1 tiny READ edge fee=+0, whereas its zero-prefix fee=2^-60",
+            "the target still uses the complete full-prefix tree"
+          ]
+        },
+        {
+          "path": "root READ -> Success0; tick1 READ -> NoDue; tick2 WAIT -> Success0",
+          "facts": [
+            "tick1 delayed READ completes at tick3",
+            "due-slot reliability at slot2 equals1",
+            "mass is then only on coordinate32 before observation0",
+            "returned child (m,b) is exactly(0,0), yet the remaining subtree is evaluated",
+            "all legal Q on that zero chart equal0, tie winner0"
+          ]
+        },
+        {
+          "path": "root WAIT -> NoDue",
+          "facts": [
+            "sum child mass=3/4-2^-41",
+            "child b=1 independently"
+          ]
+        },
+        {
+          "path": "root READ all three outcomes",
+          "facts": [
+            "sum child b=13/16-3*2^-43, not1",
+            "each branch subtracts fee*its own child_b"
+          ]
+        }
+      ],
+      "required_coverage": [
+        "non-stochastic mass map plus independent b",
+        "zero-chart subtree retained",
+        "prefix-sensitive RN64 fee without reusing literal64 as reference",
+        "source completion timing and failure/repair branches",
+        "late READ illegal when due_tick>6",
+        "all six-tick legal Q and exact ties"
+      ],
+      "native_invocations": {
+        "compile": 1,
+        "evaluate": 1
+      }
+    }
+  ]
+}
