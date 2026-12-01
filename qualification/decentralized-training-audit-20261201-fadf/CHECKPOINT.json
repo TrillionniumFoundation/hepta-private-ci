@@ -1,0 +1,198 @@
+{
+  "schema": "hepta.continuous-audit.checkpoint.v1",
+  "observed_utc": "2026-12-01T05:33:09Z",
+  "main_sources": {
+    "hepta": "a50fce5fce9a09bfc276b37dcb9f56bd179d8ab4",
+    "chain": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88"
+  },
+  "all_blockers_closed": false,
+  "production_activated": false,
+  "new_automations_created": false,
+  "hepta": {
+    "rollback": {
+      "pr": 7780,
+      "head": "f52ae8d0cb18f6323453da8dba517f33a65427c2",
+      "local_original_regressions": {
+        "passed": 1,
+        "failed": 4
+      },
+      "fixed_crate": {
+        "passed": 131,
+        "skipped": 1,
+        "skip_scope": "existing crash-child fixture"
+      },
+      "windows": {
+        "run": 46578663825,
+        "job": 142407778092,
+        "complete_unit_target": "//codex-rs/exec-server:exec-server-unit-tests",
+        "status": "passed",
+        "target_seconds": 21.6,
+        "passing_method_count_not_extracted_from_job_log": true
+      },
+      "required_checks": "one macOS Intel Bazel job pending at last read; all other returned jobs passed or expected skipped; no failure"
+    },
+    "circuit": {
+      "pr": 7784,
+      "head": "ef3b0b232e40001ed7a4ca1cbeae54ad24ccf74d",
+      "first_scoped_status": "failed after intended baseline output, missing required JUnit",
+      "first_candidate_crate_executed": false,
+      "new_scoped_run": 46580796128,
+      "new_job": 142414540186,
+      "new_status": "success",
+      "local_fmt_passed": true,
+      "original_local_compile_status": "UNKNOWN",
+      "candidate_tests": {
+        "passed": 122,
+        "failed": 0,
+        "skipped": 0
+      },
+      "baseline_tests": {
+        "passed": 1,
+        "failed": 2,
+        "skipped": 0
+      },
+      "complete_artifact_sha256": "d2e5130a3dd2c7dfe1838482d6288ce14e296f4281ef55ada5be83822ad4d58b",
+      "post_fix_or_fmt_source_unchanged": true
+    },
+    "tmp": {
+      "pr": 7785,
+      "head": "cf0ea0e8b8579acbdddc860be71c0ee2b4e132d7",
+      "native_subject": "343cbf11238db2a320bbbe7f34df92bd3614bf98",
+      "original_wrapper_tests": {
+        "ubuntu": {
+          "passed": 814,
+          "skipped": 6,
+          "overall_job": "failure at cleanup"
+        },
+        "macos": {
+          "passed": 815,
+          "skipped": 6,
+          "overall_job": "failure at cleanup"
+        }
+      },
+      "first_repaired_wrapper_run": 46579175622,
+      "ubuntu_status": "success",
+      "macos_status": "success",
+      "formatted_wrapper_run": 46581951846,
+      "formatted_wrapper_status": "in_progress on both original platforms",
+      "first_repaired_native_tests": {
+        "ubuntu": {
+          "passed": 814,
+          "skipped": 6
+        },
+        "macos": {
+          "passed": 815,
+          "skipped": 6
+        }
+      },
+      "first_repaired_cleanup_succeeded_on_both": true
+    },
+    "final": {
+      "pr": 7782,
+      "head": "2c233d68d9be4e3cfd10f27e6da0ecb08c67666a",
+      "selection_publication": "6b7d2311ebdb9ce29625a193d17c244f01ebac02",
+      "source": "30d4f13e517ffad9e72efd46b8f63c6517e74250",
+      "candidate": "1/full",
+      "threshold_q24": -541442,
+      "new_correct": 1564,
+      "new_rows": 1902,
+      "old_regressions": 61,
+      "old_correct": 1773,
+      "old_rows": 1921,
+      "old_gains": 6,
+      "primary_gate_passed": false,
+      "native_controls_passed": true,
+      "final_pool_consumed": true,
+      "archive_git_blob": "c283782d4e38ec41e52a96cdbc0892845134e1c6",
+      "archive_sha256": "87ca4efaa71e1285c924369deea242a02640d13158a6e7f162374f5859e5ac8d",
+      "independent_saved_prediction_rows_recounted": 19115,
+      "independent_recount_native_executions": 0,
+      "historical_reference_repair": "one metadata reference bound to verified commit/blob; raw original retained; no checker/model change",
+      "repaired_contract_job": {
+        "job": 142418548136,
+        "conclusion": "success",
+        "unchanged_checker": true
+      }
+    },
+    "format_triggered_legacy_research": {
+      "run": 46581951925,
+      "job": 142418436265,
+      "head": "cf0ea0e8b8579acbdddc860be71c0ee2b4e132d7",
+      "cause": "unchanged existing workflow triggered by formatting its path strings",
+      "status": "completed",
+      "raw_uci_final_bytes_downloaded_and_hashed": true,
+      "selection": "no_eligible_candidate",
+      "native_final_scored": false,
+      "independent_new_scientific_result": false,
+      "consumed_pool_remains_consumed": true,
+      "artifact_id": 15455307858,
+      "artifact_sha256": "d4d7ceeee23f9a2a29a02322a994e87511016d26a3ddfcb0e838e6e1e9627b2d"
+    },
+    "hia": {
+      "frozen_protocol_pr": 7777,
+      "frozen_protocol_head": "45f0a6017294b0e4e5242247e168b1d14862c195",
+      "rust_subject": "af4784cdbdc057e9664c48dc3033f961f758d154",
+      "compiler": "f33d8da316de8fdf27b504371f1a5310997ff548",
+      "runner_state": "first qualification failed before build or numerical execution at exact formatter check; mechanical import fix under preparation",
+      "numerical_experiment_started": false,
+      "runner_pr": 7786,
+      "runner_head": "a5e971e1ebf27a14750d6c4050212fbaea5fc064",
+      "qualification_run": 46583514258,
+      "numerical_experiment_passed": false,
+      "qualification_job": 142423651000,
+      "workflow_started": true,
+      "first_failure_artifact_sha256": "37a17aa5852283eba0c820f0d917c8de9ecc7d22ed18e2318a90a239bbfe55eb"
+    }
+  },
+  "chain": {
+    "paired_pr": 1053,
+    "paired_head": "48ead95f104a8b29e4009ef9b6b1fed2c835d35f",
+    "checkout_pr": 1054,
+    "checkout_head": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+    "qualified_evidence_commit": "5e46d72b33532aada6623ab522f4d270c3c5082e",
+    "scoped_native_run": 46576378227,
+    "paired_tests": 202,
+    "owned_run": 46576583996,
+    "owned_jobs_passed": 8,
+    "all_current_checks_passed": false,
+    "finite_confirmation_target_passed": false,
+    "pressure_window_ns": 4000000000,
+    "pressure_workers": 16,
+    "baseline_confirmed_transactions": 1,
+    "pressure_confirmed_transactions": 0,
+    "invalid_calls_completed": 482,
+    "invariants_passed": true,
+    "source_physical_cpu_provenance_verified": false,
+    "actual_consumer_use_verified": false,
+    "learning_improvement_bonus": false,
+    "chainwork_awarded": 0,
+    "main_integrated_modules": 0,
+    "main_independently_accepted_modules": 0
+  },
+  "unknown_remote_outcomes": [
+    {
+      "key": "hepta-audit-fadf-host-inventory-v1",
+      "host": "ai395",
+      "status": "UNKNOWN",
+      "job_id": null,
+      "reason": "MCP request timed out",
+      "redispatched": false
+    },
+    {
+      "key": "hepta-audit-fadf-rog-inventory-v1",
+      "host": "rog",
+      "status": "UNKNOWN",
+      "job_id": null,
+      "reason": "original exec cell21 finally returned MCP timeout",
+      "redispatched": false
+    },
+    {
+      "key": "hepta-learning-audit-fadf-rog-inventory-v1",
+      "host": "rog",
+      "status": "UNKNOWN",
+      "job_id": null,
+      "reason": "MCP timeout",
+      "redispatched": false
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.continuous-audit.publication-checks.v1",
+  "observed_utc": "2026-12-01T05:34:37Z",
+  "base_commit": "a50fce5fce9a09bfc276b37dcb9f56bd179d8ab4",
+  "documentation_verify": {
+    "command": "python3 scripts/hepta-docs.py verify --profile development",
+    "exit_code": 0,
+    "status": "PASS_HEPTA_DEVELOPMENT_DOCS_V8",
+    "historicalEvidenceRevalidated": false,
+    "leaseActivationEvaluated": false
+  },
+  "format": {
+    "command": "just fmt --base a50fce5fce9a09bfc276b37dcb9f56bd179d8ab4",
+    "exit_code": 0,
+    "stdout": "No changed files need formatting. Use --all for a full repository check.",
+    "scope": "Repository formatter selection; not a claim of all-file or Rust compilation verification"
+  },
+  "git_diff_check_exit_code": 0,
+  "new_native_tests_or_models_executed_for_this_documentation_commit": false,
+  "native_evidence_verification": "Read-only extraction, exact hashes, saved JUnit/prediction recounts; original executions remain separately identified",
+  "generated_evidence_commit": "Generated immutable source inventory, original job logs/artifacts and derived readbacks; original candidate source is unchanged",
+  "narrative_commit": "Separate reviewable report, blocker and checkpoint update; no runtime, gate or workflow changes"
+}
