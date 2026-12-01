@@ -75,12 +75,16 @@ use codex_utils_absolute_path::AbsolutePathBuf;
 mod capture;
 #[path = "native_run_control.rs"]
 mod control;
+#[path = "native_turn_replay.rs"]
+mod replay;
 pub use capture::NativeObservedTurnV1;
 pub use capture::NativeTurnCaptureCapacityV1;
 pub use capture::NativeTurnObservationOwnerV1;
 use capture::PendingNativeTurn;
 pub use control::NativeAdmission;
 pub use control::NativeIntelligenceRunBinding;
+pub use replay::NativeStoredTurnV1;
+pub use replay::NativeTurnReplayInputV1;
 use tokio::time::Instant;
 use tokio::time::timeout;
 use tokio::time::timeout_at;
