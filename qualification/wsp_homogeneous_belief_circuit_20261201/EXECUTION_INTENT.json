@@ -1,0 +1,33 @@
+{
+  "schema": "hepta-homogeneous-native-first-execution-intent-v1",
+  "status": "INTENT_BEFORE_QUALIFY_BRANCH_CREATION",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_source_commit": "790f44419c68acd59b9dca54cb3ba19c196e416b",
+  "branch": "research/wsp-homogeneous-native-qualify-20261201-4cbd",
+  "workflow": ".github/workflows/wsp-homogeneous-native-20261201.yml",
+  "workflow_pin": {
+    "bytes": 1745,
+    "sha256": "380b2e6400aa485766ca520cd82b783c64ddd0131b0c81001fe0511454085578"
+  },
+  "protocol_pin": {
+    "bytes": 6583,
+    "sha256": "d5361a3f91050046f2b2eb85bea98f86a686e59012858959f0845c64332fac43"
+  },
+  "expected_run_number": 1,
+  "expected_run_attempt": 1,
+  "controls": [
+    "controls::control_policy_enumeration_and_homogeneity",
+    "controls::control_delay_independent_scale_and_refusal_prefix"
+  ],
+  "limits": {
+    "controlled_CPU_seconds": 150,
+    "controlled_wall_seconds": 300,
+    "single_process_address_space_bytes": 2147483648,
+    "setup_single_file_bytes": 1073741824,
+    "build_control_single_file_bytes": 134217728,
+    "artifact_bytes": 33554432
+  },
+  "retry_policy": "No rerun. Preserve failure/unknown prefix and do not change source to repeat.",
+  "private_input_calls": 0,
+  "old_controls_to_run": 0
+}

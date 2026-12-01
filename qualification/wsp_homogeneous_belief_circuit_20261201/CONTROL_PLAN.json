@@ -1,0 +1,147 @@
+{
+  "schema": "hepta-homogeneous-public-native-control-plan-v1",
+  "status": "FROZEN_FOR_ONE_PUBLIC_NATIVE_CONTROL_RUN",
+  "entry": "python3 -B run_official.py NATIVE_PROTOCOL.json <full SHA256> <new absolute output>",
+  "workflow": ".github/workflows/wsp-homogeneous-native-20261201.yml",
+  "qualification_branch": "research/wsp-homogeneous-native-qualify-20261201-4cbd",
+  "workflow_guard": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "run_number": 1,
+    "run_attempt": 1,
+    "branch": "research/wsp-homogeneous-native-qualify-20261201-4cbd"
+  },
+  "commands": [
+    [
+      "rustup",
+      "toolchain",
+      "install",
+      "1.95.0",
+      "--profile",
+      "minimal"
+    ],
+    [
+      "rustc",
+      "+1.95.0",
+      "--version",
+      "--verbose"
+    ],
+    [
+      "cargo",
+      "+1.95.0",
+      "--version"
+    ],
+    [
+      "rustup",
+      "which",
+      "--toolchain",
+      "1.95.0",
+      "rustc"
+    ],
+    [
+      "cargo",
+      "+1.95.0",
+      "test",
+      "--locked",
+      "--release",
+      "--lib",
+      "--no-run",
+      "--message-format=json"
+    ],
+    [
+      "<unique retained actual test ELF>",
+      "--test-threads=1",
+      "--nocapture"
+    ]
+  ],
+  "source_changes_at_run": false,
+  "rustfmt_execution": false,
+  "formatting_note": "Current reviewed literal source is compiled unchanged. No cargo-fmt mutation is inserted into the qualifying run.",
+  "executable_source_pins": {
+    "Cargo.lock": {
+      "bytes": 183,
+      "sha256": "36b687e0a3bb1fa058836a568bee160d19522d45de9f6b9a3f9d4cbbb8643b8b"
+    },
+    "Cargo.toml": {
+      "bytes": 153,
+      "sha256": "eadc315bdb047ee4bc09fff1aa149616625a585447f827143fd3188577a8ffdc"
+    },
+    "run_official.py": {
+      "bytes": 12777,
+      "sha256": "4d00a41401a8147ed5b4e5d0b3138b01270f5df931d9a383593cbf0789ba8a06"
+    },
+    "src/controls.rs": {
+      "bytes": 11671,
+      "sha256": "3ebf89af01b7263c022fab73b97e0c73b1aaf9d0a20c658999d34703cc815603"
+    },
+    "src/lib.rs": {
+      "bytes": 15255,
+      "sha256": "3c99ebe91d405b7d56ccfdc2954169d63b4d09093203b6dc94e3b0768bcab005"
+    },
+    "src/rational.rs": {
+      "bytes": 3827,
+      "sha256": "72b6c2e27661731d2a11b524d6f6ee4fd0ab9cd9ca802e3228ebc8ea5874f017"
+    },
+    "src/reference.rs": {
+      "bytes": 9038,
+      "sha256": "671826b1bc7b91f629a5e7c13e5c85b22e45b1314f6a1db267d5dd01ac97ba10"
+    }
+  },
+  "test_count": 2,
+  "control_census": {
+    "public_models": 2,
+    "compiled_programs": 3,
+    "circuit_query_completions": 11,
+    "complete_policy_values": 333,
+    "reference_root_policy_counts": [
+      33,
+      39,
+      18
+    ],
+    "reference_policy_evaluations_by_control": [
+      198,
+      135
+    ],
+    "intentional_refusal_subcases": 5
+  },
+  "setup_build_controls_cost_all_observed": true,
+  "limits": {
+    "controlled_CPU_seconds": 150,
+    "controlled_wall_seconds": 300,
+    "single_process_address_space_bytes": 2147483648,
+    "setup_single_file_bytes": 1073741824,
+    "build_control_single_file_bytes": 134217728,
+    "artifact_bytes": 33554432
+  },
+  "logs": "Original stdout/stderr per command, intent and exit/cost receipts; compiler verbose identity; complete ELF/source; all control prefix files.",
+  "archive": "RESULTS.zip containing artifact subtree, excluding regenerable Cargo target; independent complete readback required. FINAL_ACCEPTANCE.json is separate and binds full ZIP SHA after cumulative-budget gate. On unknown command writer, upload only controller-owned ENVELOPE_FAILURE; unknown writer tree remains in place and is not traversed.",
+  "known_limits": [
+    "No P_ALL tree-cleanup qualification is claimed by this public build helper.",
+    "Native test code is std-only and has no subprocess/network operation; build/setup failures have a narrower cleanup scope.",
+    "A written RESULT.complete alone is insufficient: post-archive FINAL_ACCEPTANCE, official terminal, and whole archive readback are required.",
+    "GitHub checkout/upload and final interpreter tail cost remains separate UNKNOWN."
+  ],
+  "setup_resource_scope": {
+    "command": "01_toolchain only",
+    "single_file_bytes": 1073741824,
+    "evidence": "SETUP_SCOPE_REVIEW.json",
+    "existing_success_is_not_a_maximum_file_size_proof": true,
+    "other_commands_single_file_bytes": 134217728
+  },
+  "final_budget_gate": {
+    "file": "FINAL_ACCEPTANCE.json",
+    "archive_precedes_gate": true,
+    "observed_gate": "controlled_CPU_seconds <= 150 AND wall_seconds <= 300 after archive read and SHA256",
+    "overall_controlled_acceptance": "controls_complete AND observed_budget_passed",
+    "failure_preserves": "Original RESULT.json and RESULTS.zip unchanged; nonzero exit if gate fails",
+    "final_receipt_and_external_tails": "UNKNOWN",
+    "official_terminal_and_independent_readback_required": true
+  },
+  "workflow_frozen": {
+    "bytes": 1745,
+    "sha256": "380b2e6400aa485766ca520cd82b783c64ddd0131b0c81001fe0511454085578"
+  },
+  "protocol_frozen": {
+    "bytes": 6583,
+    "sha256": "d5361a3f91050046f2b2eb85bea98f86a686e59012858959f0845c64332fac43"
+  }
+}

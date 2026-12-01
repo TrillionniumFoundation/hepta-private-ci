@@ -19,7 +19,7 @@ jobs:
           sparse-checkout: qualification/wsp_homogeneous_belief_circuit_20261201
       - name: One public native build and two controls
         env:
-          PROTOCOL_SHA: DRAFT_NOT_EXECUTABLE
+          PROTOCOL_SHA: d5361a3f91050046f2b2eb85bea98f86a686e59012858959f0845c64332fac43
         shell: bash
         run: |
           python3 -B qualification/wsp_homogeneous_belief_circuit_20261201/run_official.py \

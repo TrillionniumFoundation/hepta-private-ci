@@ -1,0 +1,185 @@
+{
+  "schema": "hepta-homogeneous-public-native-control-protocol-v1",
+  "status": "FROZEN_FOR_ONE_PUBLIC_NATIVE_CONTROL_RUN",
+  "toolchain": "1.95.0",
+  "executable_sources": {
+    "Cargo.lock": {
+      "bytes": 183,
+      "sha256": "36b687e0a3bb1fa058836a568bee160d19522d45de9f6b9a3f9d4cbbb8643b8b"
+    },
+    "Cargo.toml": {
+      "bytes": 153,
+      "sha256": "eadc315bdb047ee4bc09fff1aa149616625a585447f827143fd3188577a8ffdc"
+    },
+    "run_official.py": {
+      "bytes": 12777,
+      "sha256": "4d00a41401a8147ed5b4e5d0b3138b01270f5df931d9a383593cbf0789ba8a06"
+    },
+    "src/controls.rs": {
+      "bytes": 11671,
+      "sha256": "3ebf89af01b7263c022fab73b97e0c73b1aaf9d0a20c658999d34703cc815603"
+    },
+    "src/lib.rs": {
+      "bytes": 15255,
+      "sha256": "3c99ebe91d405b7d56ccfdc2954169d63b4d09093203b6dc94e3b0768bcab005"
+    },
+    "src/rational.rs": {
+      "bytes": 3827,
+      "sha256": "72b6c2e27661731d2a11b524d6f6ee4fd0ab9cd9ca802e3228ebc8ea5874f017"
+    },
+    "src/reference.rs": {
+      "bytes": 9038,
+      "sha256": "671826b1bc7b91f629a5e7c13e5c85b22e45b1314f6a1db267d5dd01ac97ba10"
+    }
+  },
+  "limits": {
+    "controlled_CPU_seconds": 150,
+    "controlled_wall_seconds": 300,
+    "single_process_address_space_bytes": 2147483648,
+    "setup_single_file_bytes": 1073741824,
+    "build_control_single_file_bytes": 134217728,
+    "artifact_bytes": 33554432
+  },
+  "budgets_scope": "Cumulative observed acceptance after commands AND after final archive compression, full archive read and SHA256. Inherited per-command CPU/AS/FSIZE and wall limits; setup alone has 1 GiB FSIZE, every other command 128 MiB. Not an instantaneous whole-tree CPU cgroup or P_ALL cleanup certificate. Final acceptance receipt writing, printing, upload and exit tails remain UNKNOWN.",
+  "original_theory": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "63d573e1fc6058064a877d61aa7626abe8419e67",
+    "path": "qualification/wsp_homogeneous_belief_circuit_20261201/THEORY_ZH.md",
+    "bytes": 10417,
+    "sha256": "b52da2fbf7c4d6a9b58dbf9f56d82973260c7263a8c6b976616ac999388c49a6"
+  },
+  "scope": {
+    "models": "two declared public two-class laws, horizons one and two",
+    "original_Hepta_schema_admitted": false,
+    "complete_deployment_authority": false,
+    "real_Q147_weight_repair": false,
+    "private_inputs": 0,
+    "random_draws": 0,
+    "new_model_downloads": 0,
+    "optimizer": 0,
+    "GPU": 0,
+    "hardware_F32_F64_parity": false
+  },
+  "numeric": {
+    "kind": "canonical checked signed-i128 rational",
+    "independent_constant_coordinate": true,
+    "overflow": "refuse with prefix",
+    "zero_point": "F(0,0)=0",
+    "unnormalized_mass": "allowed weighted recurrence, not claimed normalized probability",
+    "legal_action_IDs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "tie": "lowest legal action ID"
+  },
+  "declared_success_census": {
+    "public_models": 2,
+    "compiled_programs": 3,
+    "circuit_query_completions": 11,
+    "complete_policy_values": 333,
+    "reference_root_policy_counts": [
+      33,
+      39,
+      18
+    ],
+    "reference_policy_evaluations_by_control": [
+      198,
+      135
+    ],
+    "intentional_refusal_subcases": 5
+  },
+  "public_controls": [
+    {
+      "name": "controls::control_policy_enumeration_and_homogeneity",
+      "law": "one tick symmetric T and e (3/4,1/4), failure1/4, delay1",
+      "policy_plans": 33,
+      "queries": 7,
+      "reference_values": 198,
+      "expected_values": [
+        "1/2",
+        "11/32",
+        "9/32",
+        "11/32",
+        "1/2",
+        "9/16",
+        "0"
+      ],
+      "expected_actions": [
+        4,
+        2,
+        2,
+        2,
+        5,
+        2,
+        0
+      ]
+    },
+    {
+      "name": "controls::control_delay_independent_scale_and_refusal_prefix",
+      "law": "T0=diag(1,1/2), T1=swap, identity emissions, failure0, delay2",
+      "programs": 2,
+      "policy_plans": [
+        39,
+        18
+      ],
+      "queries": 4,
+      "reference_values": 135,
+      "expected_values": [
+        "1",
+        "81/128",
+        "1",
+        "0"
+      ],
+      "expected_actions": [
+        5,
+        2,
+        4,
+        0
+      ],
+      "refusals": [
+        "checked rational overflow",
+        "compile budget after two retained nodes",
+        "forward budget after one retained node",
+        "negative map",
+        "mass without positive b"
+      ]
+    }
+  ],
+  "control_execution_order": "Rust native harness lexical full test name order, threads1; one invocation contains exactly the two source #[test] functions",
+  "reference_independence": "No compiler branch/mask/pullback/ReLU calls. Independent full policy-tree enumeration, explicit normalized Bayes updates, shared Rat primitive/input constants, independent hand-derived root values.",
+  "source_validation_before_commands": true,
+  "exclusive_output_directory": true,
+  "source_bytes_rechecked_after_controls": true,
+  "success_requires": [
+    "frozen source/protocol whole pins",
+    "one official run and attempt with exact repository/branch",
+    "successful native compilation and complete test ELF pin",
+    "native harness 2 passed/0 failed and two distinct control records",
+    "all fixed comparison assertions",
+    "FINAL_ACCEPTANCE.controlled_run_accepted=true, including archive compression/read/hash cost",
+    "official terminal success",
+    "complete archive byte/CRC/member readback"
+  ],
+  "failure_policy": "No retry, replacement, extra fixture, or source adjustment after execution. Preserve all actual prefix. If a command exception leaves writer/cleanup unknown, do not traverse its artifact tree; publish only the controller's own failure receipt and leave original files in place.",
+  "raw_outputs_public": true,
+  "public_only_credentials": "No provider/account credentials or private input locators",
+  "executions_to_date": 0,
+  "final_acceptance": {
+    "file": "FINAL_ACCEPTANCE.json",
+    "archive_precedes_gate": true,
+    "observed_gate": "controlled_CPU_seconds <= 150 AND wall_seconds <= 300 after archive read and SHA256",
+    "overall_controlled_acceptance": "controls_complete AND observed_budget_passed",
+    "failure_preserves": "Original RESULT.json and RESULTS.zip unchanged; nonzero exit if gate fails",
+    "final_receipt_and_external_tails": "UNKNOWN",
+    "official_terminal_and_independent_readback_required": true
+  },
+  "setup_scope_review": {
+    "path": "SETUP_SCOPE_REVIEW.json",
+    "bytes": 2447,
+    "sha256": "ee5be8774a52764fc9ed5cf8b84eb3c847b84c610255900823383c8686c724cf"
+  }
+}

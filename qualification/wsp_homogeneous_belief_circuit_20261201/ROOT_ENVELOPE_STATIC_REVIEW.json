@@ -1,0 +1,36 @@
+{
+  "schema": "hepta-homogeneous-native-envelope-root-review-v1",
+  "reviewer": "root",
+  "reviewed_commit": "790f44419c68acd59b9dca54cb3ba19c196e416b",
+  "reviewed_files": {
+    "run_official.py": {
+      "bytes": 12777,
+      "sha256": "4d00a41401a8147ed5b4e5d0b3138b01270f5df931d9a383593cbf0789ba8a06"
+    },
+    "NATIVE_PROTOCOL.DRAFT.json": {
+      "bytes": 6563,
+      "sha256": "63e19c7e52acaabddb3b33b398a8691773f879211ec8ee1293f12b6bd387aec0"
+    },
+    "CONTROL_PLAN.DRAFT.json": {
+      "bytes": 4995,
+      "sha256": "4a45661a839243ea21620ac88b73d6124132cc392d957adedcddb6fea9163aea"
+    },
+    "SETUP_SCOPE_REVIEW.json": {
+      "bytes": 2447,
+      "sha256": "ee5be8774a52764fc9ed5cf8b84eb3c847b84c610255900823383c8686c724cf"
+    },
+    "workflow.DRAFT.yml": {
+      "bytes": 1701,
+      "sha256": "f29c5a37e0cbff3e77c6ed496fc265ddfb394e22bd217681dc3c1ad18444eb39"
+    }
+  },
+  "finding": "NO_REMAINING_P0_P1_IN_DECLARED_PUBLIC_SCOPE",
+  "closed_items": [
+    "post-archive observed cumulative budget gate",
+    "setup-only 1 GiB file allowance; build/control 128 MiB unchanged"
+  ],
+  "authorized": "Metadata freeze then exactly one official run_number1/attempt1, public build and two source controls; no rerun or replacement",
+  "Rust_source_changes": 0,
+  "controls_executed_at_review": 0,
+  "scope": "source-only review; no compile/PASS claim"
+}
