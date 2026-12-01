@@ -1,0 +1,128 @@
+{
+  "schema": "hepta.ptq.ordinary-owner-protocol.v1",
+  "status": "DRAFT_NOT_EXECUTED",
+  "future_entry_required_status": "FROZEN_FOR_ONE_PUBLIC_PTQ_ORDINARY_EXECUTION",
+  "request_id": "wsp-public-ptq-weight-only-4cbd-v1",
+  "scientific_protocol": {
+    "bytes": 7145,
+    "sha256": "2af944733d4b66896c4f67c1a1e6c6d5eedfae771393386a7771b24badd36733"
+  },
+  "source_files": {
+    "execution/owner.py": {
+      "bytes": 9438,
+      "sha256": "cb032c19565028248f0d1638630387122a971c26bbc95889fe7d3dce0847f1b2"
+    },
+    "execution/observer.py": {
+      "bytes": 3519,
+      "sha256": "860559046042ec486673206756a2dd2145e5ad9869014326b9b5853966eb1d59"
+    },
+    "execution/supervisor64.py": {
+      "bytes": 11037,
+      "sha256": "1709e1332745efa9df3a700782b6efdef6e3a08b1bd7118d78c77c6175dac31e"
+    }
+  },
+  "limits": {
+    "child_cpu": [
+      90,
+      95
+    ],
+    "child_wall_seconds": 125,
+    "cleanup_seconds": 3,
+    "whole_cpu_seconds": 100,
+    "whole_wall_seconds": 150,
+    "AS_bytes": 2147483648,
+    "FSIZE_bytes": 67108864,
+    "science_bytes": 67108864,
+    "archive_bytes": 67108864,
+    "closed_stream_bytes_each": 1048576
+  },
+  "profile": {
+    "kind": "New ordinary cooperative no-spawn PTQ child profile",
+    "parent_source": {
+      "bytes": 11037,
+      "sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214"
+    },
+    "sole_supervisor_change": "RLIMIT_FSIZE child limit 32 MiB -> 64 MiB; all other bytes unchanged.",
+    "invoked_api": [
+      "supervise",
+      "write"
+    ],
+    "legacy_main_invoked": false,
+    "legacy_inventory_invoked": false,
+    "old_32MiB_qualification_claimed": false,
+    "single_affinity": "min currently admitted CPU, set by each supervised child",
+    "threads": 1,
+    "environment": [
+      "OMP_NUM_THREADS=1",
+      "OPENBLAS_NUM_THREADS=1",
+      "MKL_NUM_THREADS=1",
+      "NUMEXPR_NUM_THREADS=1"
+    ]
+  },
+  "nested_owner": {
+    "observer_supervises": "one PTQ owner",
+    "owner_supervises": "one scientific process",
+    "outer_child_cpu": [
+      100,
+      105
+    ],
+    "outer_wall_seconds": "145 minus loader elapsed before owner dispatch",
+    "outer_cleanup_seconds": 3,
+    "ordinary_self_cpu": [
+      100,
+      105
+    ],
+    "ordinary_self_AS_bytes": 2147483648,
+    "ordinary_self_FSIZE_bytes": 75497472,
+    "child_science_soft_hard": [
+      90,
+      95
+    ],
+    "no_other_child": true
+  },
+  "paths": {
+    "root": "/tmp/hepta_public_ptq_weight_only_v1",
+    "source": "/tmp/hepta_public_ptq_weight_only_v1/package",
+    "inputs": "/tmp/hepta_public_ptq_weight_only_v1/inputs",
+    "owner": "/tmp/hepta_public_ptq_weight_only_v1/owner",
+    "export": "/kaggle/working/ptq_weight_only_v1"
+  },
+  "retention": {
+    "claim": "Create-only SCIENCE_DISPATCH_CLAIM.json durably saved before scientific dispatch; never cleared or replayed.",
+    "science_files": [
+      "RETURNED_ARTIFACTS.jsonl",
+      "RESULT.json"
+    ],
+    "known_closed": "Only after original process cleanup_certain; successful qualification also requires no unexpected descendants.",
+    "unknown": "Preserve in-memory returned process and owned outer receipts only; no science/stream/archive traversal.",
+    "archive": "Bounded ZIP, every member CRC/size/SHA re-read before owner success.",
+    "failed_closed": "Retain actual closed journal/result prefix even if there is no complete archive.",
+    "raw_protocols": "Original request, science and owner protocol bytes retained without reserialization."
+  },
+  "cost": {
+    "body": "Original scientific 90 CPU /120 wall and48 MiB journal unchanged.",
+    "whole": "Loader plus waited owner and its waited science once, then export. Whole100CPU/150wall.",
+    "no_double_count": "External wait4 includes the owner's waited science. Do not add nested child CPU again.",
+    "tail": "Independent external wait covers owner final write/exit. Loader final two JSON writes, own exit, provider tail are explicitly unmeasured.",
+    "hardwall": "Source enforces cooperative body and supervised child cutoffs. Provider session_timeout_seconds300 request is not proof of a server hardwall."
+  },
+  "completion": {
+    "scientific": "COMPLETE means arithmetic/protection/census completed, no accuracy or model guarantee.",
+    "owner": "SUCCEEDED requires exact child exit0, known cleanup, scienceCOMPLETE, archiveCRC/SHA, whole budget.",
+    "provider": "Separate same request/source/version terminal and whole exported artifacts remain required."
+  },
+  "scope": {
+    "public_inputs_only": true,
+    "arrays_decoded_during_preparation": 0,
+    "scientific_dispatches": 0,
+    "additional_controls": 0,
+    "model_forward": 0,
+    "private_Hepta_data": 0,
+    "provider_calls": 0
+  },
+  "review": {
+    "root_scientific_source": "Root full-read fc8a scientific4 sources and protocol: no P0/P1.",
+    "root_single_line_profile": "Root accepted separately bound 32->64MiB supervisor change direction; full wrapper review still pending.",
+    "new_owner_execution_qualification": "NOT_RUN"
+  }
+}

@@ -1,0 +1,238 @@
+"""Standalone public PTQ source/data loader and outer evidence closure.
+DRAFT template: exact inline source/input bundles are substituted by the assembler.
+All caches/source/inputs stay outside /kaggle/working; only bounded evidence exports.
+"""
+import time
+_START_WALL=time.monotonic()
+_START_CPU=time.process_time()
+import base64
+import hashlib
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import resource
+import shutil
+import stat
+import sys
+import traceback
+import zipfile
+
+REQUEST_ID="wsp-public-ptq-weight-only-4cbd-v1"
+BASE=Path("/tmp/hepta_public_ptq_weight_only_v1")
+PACKAGE=BASE/"package"
+INPUTS=BASE/"inputs"
+OUTPUT=Path("/kaggle/working/ptq_weight_only_v1")
+SOURCE_B64=__SOURCE_B64_LITERAL__
+INPUT_B64=__INPUT_B64_LITERAL__
+DESCRIPTOR=__DESCRIPTOR_LITERAL__
+
+def pin(raw):
+    return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+
+def write_bytes(path,raw):
+    with path.open("xb") as f:
+        f.write(raw);f.flush();os.fsync(f.fileno())
+    fd=os.open(path.parent,os.O_RDONLY|os.O_DIRECTORY)
+    try: os.fsync(fd)
+    finally: os.close(fd)
+    return pin(raw)
+
+def json_bytes(value):
+    return (json.dumps(value,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
+
+def regular(path,cap):
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
+    try:
+        st=os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode) or st.st_nlink!=1 or st.st_size>cap:
+            raise ValueError("bounded regular export")
+        with os.fdopen(fd,"rb",closefd=False) as f: raw=f.read(cap+1)
+        en=os.fstat(fd)
+        if len(raw)>cap or any(getattr(st,k)!=getattr(en,k) for k in
+            ("st_dev","st_ino","st_size","st_mtime_ns","st_ctime_ns")):
+            raise ValueError("export changed")
+        return raw
+    finally: os.close(fd)
+
+def bundle(encoded,expected,members):
+    raw=base64.b64decode(encoded,validate=True)
+    if len(raw)>262144 or pin(raw)!=expected:
+        raise ValueError("whole inline bundle")
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        infos=z.infolist()
+        if (len(infos)!=len(members)+1 or set(z.namelist())!=set(members)|{"MEMBERS.json"}
+                or any(x.is_dir() or x.file_size>262144 or x.flag_bits&1
+                       or stat.S_IFMT(x.external_attr>>16) not in (0,stat.S_IFREG)
+                       for x in infos)
+                or sum(x.file_size for x in infos)>524288
+                or z.testzip() is not None):
+            raise ValueError("bounded exact inline ZIP")
+        if json.loads(z.read("MEMBERS.json"))!=members:
+            raise ValueError("inline manifest")
+        result={}
+        for name,expected in members.items():
+            if (Path(name).is_absolute() or "\\" in name
+                    or any(p in ("",".","..") for p in name.split("/"))):
+                raise ValueError("fixed relative member")
+            value=z.read(name)
+            if pin(value)!=expected: raise ValueError("inline member SHA")
+            result[name]=value
+    return result
+
+def put_tree(root,files):
+    root.mkdir(mode=0o700)
+    for name,raw in files.items():
+        path=root/name
+        parts=Path(name).parts[:-1]
+        parent=root
+        for part in parts:
+            parent=parent/part
+            if parent.exists():
+                if parent.is_symlink() or not parent.is_dir():raise ValueError("source directory")
+            else:
+                parent.mkdir(mode=0o700)
+        write_bytes(path,raw)
+    fd=os.open(root,os.O_RDONLY|os.O_DIRECTORY)
+    try:os.fsync(fd)
+    finally:os.close(fd)
+
+def main():
+    os.umask(0o077)
+    # The provider script need not itself have a -B argv; every child does.
+    sys.dont_write_bytecode=True
+    # No source/data execution can occur before both whole inline bundles verify.
+    source=bundle(SOURCE_B64,DESCRIPTOR["source_bundle"],DESCRIPTOR["source_members"])
+    inputs=bundle(INPUT_B64,DESCRIPTOR["input_bundle"],DESCRIPTOR["input_members"])
+    if set(inputs)!={"float32_folded.npz","rtn_int4.npz","opus_int4.txt"}:
+        raise ValueError("fixed three public inputs")
+    science=json.loads(source["PROTOCOL.json"])
+    owner=json.loads(source["OWNER_PROTOCOL.json"])
+    q=json.loads(source["REQUEST.json"])
+    if (science["status"]!="FROZEN_FOR_ONE_PUBLIC_WEIGHT_ONLY_AUDIT"
+            or owner["status"]!="FROZEN_FOR_ONE_PUBLIC_PTQ_ORDINARY_EXECUTION"
+            or owner["request_id"]!=REQUEST_ID or q["request_id"]!=REQUEST_ID
+            or pin(source["PROTOCOL.json"])!=q["scientific_protocol"]
+            or pin(source["OWNER_PROTOCOL.json"])!=q["owner_protocol"]
+            or science["original_inputs"]!=DESCRIPTOR["input_members"]):
+        raise ValueError("frozen bound protocols and inputs")
+    if (sys.platform!="linux" or not hasattr(os,"pidfd_open")
+            or not hasattr(os,"sched_getaffinity")):
+        raise ValueError("ordinary owner platform")
+    cpu_hard=resource.getrlimit(resource.RLIMIT_CPU)[1]
+    as_hard=resource.getrlimit(resource.RLIMIT_AS)[1]
+    fs_hard=resource.getrlimit(resource.RLIMIT_FSIZE)[1]
+    if ((cpu_hard!=resource.RLIM_INFINITY and cpu_hard<105)
+            or (as_hard!=resource.RLIM_INFINITY and as_hard<2147483648)
+            or (fs_hard!=resource.RLIM_INFINITY and fs_hard<75497472)):
+        raise ValueError("inherited ordinary envelope")
+    if shutil.disk_usage("/tmp").free<201326592 or shutil.disk_usage("/kaggle/working").free<75497472:
+        raise ValueError("fixed free-space admission")
+    # No collision/restart cleanup: original directories are never overwritten.
+    if BASE.exists() or OUTPUT.exists():
+        raise FileExistsError("one create-only PTQ identity")
+    BASE.mkdir(mode=0o700);OUTPUT.mkdir(mode=0o700)
+    for parent in (BASE.parent,OUTPUT.parent):
+        fd=os.open(parent,os.O_RDONLY|os.O_DIRECTORY)
+        try:os.fsync(fd)
+        finally:os.close(fd)
+    progress={}
+    report={"schema":"hepta.ptq.outer-loader-result.v1","request_id":REQUEST_ID,
+        "status":"FAILED","qualified":False,"observer_progress":progress,
+        "source_bundle":DESCRIPTOR["source_bundle"],"input_bundle":DESCRIPTOR["input_bundle"],
+        "input_npz_arrays_decoded_by_loader":0,"model_forwards":0,
+        "provider_runtime_hard_limit_verified":False}
+    exported={}
+    def export(name,raw):
+        if name in exported or "/" in name or "\\" in name:
+            raise ValueError("unique flat evidence export")
+        if sum(x["bytes"] for x in exported.values())+len(raw)>75497472-2097152:
+            raise ValueError("whole export cap with final reserve")
+        exported[name]=write_bytes(OUTPUT/name,raw)
+    try:
+        put_tree(PACKAGE,source);put_tree(INPUTS,inputs)
+        request_sha=hashlib.sha256(source["REQUEST.json"]).hexdigest()
+        export("REQUEST.original.json",source["REQUEST.json"])
+        export("INPUT_SOURCE_BINDINGS.json",json_bytes(DESCRIPTOR))
+        for k in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS"):
+            os.environ[k]="1"
+        os.environ["PYTHONDONTWRITEBYTECODE"]="1"
+        resource.setrlimit(resource.RLIMIT_CPU,(100,105))
+        resource.setrlimit(resource.RLIMIT_AS,(2147483648,2147483648))
+        resource.setrlimit(resource.RLIMIT_FSIZE,(75497472,75497472))
+        if "ptq_observer" in sys.modules:raise ValueError("unexpected observer module")
+        spec=importlib.util.spec_from_file_location("ptq_observer",PACKAGE/"execution/observer.py")
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        observed=module.run(PACKAGE/"REQUEST.json",request_sha,_START_WALL,progress)
+        report["external_returned"]=True
+        report["qualified_before_export"]=observed["qualified_before_export"]
+    except BaseException:
+        report["error"]=traceback.format_exc(limit=12)
+    # Returned process evidence is held before any later file-read/receipt failure.
+    observed=progress.get("returned_external_wait4")
+    report["writer_closed"]=bool(observed and observed["writer_closed"])
+    try:
+        if observed:
+            export("EXTERNAL_WAIT4.returned.json",json_bytes(observed))
+        if report["writer_closed"]:
+            for folder,names in ((BASE/"external",("PROCESS_RESULT.json","STDOUT.log","STDERR.log")),
+                                 (BASE/"owner",("OWNER_FINAL.json","PROCESS_RESULT.json","STDOUT.log","STDERR.log"))):
+                for name in names:
+                    path=folder/name
+                    if path.exists():
+                        export(folder.name+"_"+name,regular(path,1048576))
+            final=observed.get("owner_final")
+            claimed=final.get("archive") if final else None
+            if claimed:
+                raw=regular(BASE/"owner/RESULTS.zip",67108864)
+                if pin(raw)!={k:claimed[k] for k in ("bytes","sha256")}:
+                    raise ValueError("closed original archive identity")
+                export("RESULTS.zip",raw)
+            else:
+                # Known ECHILD permits preserving fixed incomplete science files.
+                # A partial/absent archive is not promoted to a complete archive.
+                for name,cap in (("RETURNED_ARTIFACTS.jsonl",50331648),("RESULT.json",2097152)):
+                    path=BASE/"owner/science"/name
+                    if path.exists():export("FAILED_PREFIX_"+name,regular(path,cap))
+        else:
+            report["unknown_writer_outputs_not_read"]=bool(progress.get("owner_dispatch_attempted"))
+            report["no_owner_dispatch_attempted"]=not progress.get("owner_dispatch_attempted",False)
+        waited=observed["owner_process"]["scientific_cpu_seconds"] if observed else None
+        # Cumulative process CPU also includes interpreter/import work before entry.
+        report["outer_self_cpu_seconds_through_export"]=time.process_time()
+        report["outer_cpu_at_loader_entry"]=_START_CPU
+        report["wait4_owner_and_science_cpu_seconds"]=waited
+        report["whole_cpu_seconds_through_export"]=(report["outer_self_cpu_seconds_through_export"]+waited) if waited is not None else None
+        report["whole_wall_seconds_through_export"]=time.monotonic()-_START_WALL
+        report["cost_scope"]="Cumulative loader-process CPU (including pre-entry work), source/input prep + complete waited owner/science + export; nested owner/science times not added again. Wall begins at loader entry. Final two JSON writes, exit and provider tail remain unmeasured."
+        report["qualified"]=bool(observed and observed["qualified_before_export"]
+            and report["writer_closed"] and "RESULTS.zip" in exported and "error" not in report
+            and report["whole_cpu_seconds_through_export"]<=100
+            and report["whole_wall_seconds_through_export"]<=150)
+        report["status"]=("COMPLETE" if report["qualified"] else
+            "FAILED" if report["writer_closed"] else
+            "UNKNOWN" if progress.get("owner_dispatch_attempted") else "FAILED_PREPARATION")
+    except BaseException:
+        report["export_error"]=traceback.format_exc(limit=12)
+        report["qualified"]=False
+        report["status"]=("FAILED" if report["writer_closed"] else
+            "UNKNOWN" if progress.get("owner_dispatch_attempted") else "FAILED_PREPARATION")
+    report["exported_before_final"]=dict(exported)
+    final_raw=json_bytes(report)
+    if len(final_raw)>1048576:raise ValueError("outer final cap")
+    exported["OUTER_RESULT.json"]=write_bytes(OUTPUT/"OUTER_RESULT.json",final_raw)
+    manifest={"schema":"hepta-artifact-manifest-v1","request_id":REQUEST_ID,
+        "files":[{"path":"ptq_weight_only_v1/"+name,**p} for name,p in sorted(exported.items())],
+        "manifest_self_excluded":True,"qualified":report["qualified"]}
+    manifest_raw=json_bytes(manifest)
+    if len(manifest_raw)>1048576:raise ValueError("manifest cap")
+    write_bytes(OUTPUT/"EXECUTION_MANIFEST.json",manifest_raw)
+    print(json.dumps({"status":report["status"],"qualified":report["qualified"],
+        "whole_cpu_seconds":report.get("whole_cpu_seconds_through_export"),
+        "whole_wall_seconds":report.get("whole_wall_seconds_through_export"),
+        "manifest":pin(manifest_raw)},sort_keys=True),flush=True)
+    return 0 if report["qualified"] else 1
+
+if __name__=="__main__":
+    raise SystemExit(main())

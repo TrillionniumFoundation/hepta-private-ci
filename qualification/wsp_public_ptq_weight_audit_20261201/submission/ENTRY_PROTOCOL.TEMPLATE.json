@@ -1,0 +1,53 @@
+{
+  "schema": "hepta-public-ptq-weight-only-kaggle-entry-v1",
+  "status": "DRAFT_NOT_EXECUTED",
+  "request_id": "wsp-public-ptq-weight-only-4cbd-v1",
+  "configured_account": null,
+  "account_binding": "Existing configured account selected privately; this public template is not the complete executable entry protocol.",
+  "original_account_sha256": "0b1b3c0650b81f33cc0ddcb0ea7f232e0e2004ee87ce49672b94b0ee138f8c70",
+  "source_files": {
+    "account_run.py": {
+      "bytes": 7431,
+      "sha256": "90fa68a2bf469709209b52701bfe68a980f24a1958b08741c9858335dfc355bb"
+    },
+    "kaggle_jobs.py": {
+      "bytes": 66760,
+      "sha256": "5d509f9dff6498aadae56527752f70aeede62388f67b5e43605ede88c5fb85ef"
+    },
+    "kaggle_transport.py": {
+      "bytes": 23691,
+      "sha256": "99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c"
+    },
+    "kaggle_create_only.py": {
+      "bytes": 20433,
+      "sha256": "f13ec37599606245c8563b1e538f4575ea6299e1d5e081fd7092d59d339434e0"
+    }
+  },
+  "remote": {
+    "accelerator": "cpu",
+    "internet": false,
+    "kernel_type": "script",
+    "timeout_seconds": 300,
+    "dataset_sources": [],
+    "kernel_sources": [],
+    "model_sources": [],
+    "competition_sources": [],
+    "is_private": true
+  },
+  "http_timeout_seconds": 45,
+  "artifact_byte_limit": 75497472,
+  "artifact_manifest": "ptq_weight_only_v1/EXECUTION_MANIFEST.json",
+  "payload": null,
+  "payload_binding": "Assembler fills exact whole pin of the <=2MiB script after source/input closure.",
+  "request_policy": "One create-only request, no automatic retry/new identity. Status/log/artifact reads reuse original request.",
+  "provider_hard_timeout_verified": false,
+  "scientific_protocol": {
+    "bytes": 7145,
+    "sha256": "2af944733d4b66896c4f67c1a1e6c6d5eedfae771393386a7771b24badd36733"
+  },
+  "owner_protocol": {
+    "bytes": 5020,
+    "sha256": "446e164b558fa0cea2ca2e88b5dfeb4cec93ee6d7e2c4b5953d65be381ab0f32"
+  },
+  "scope": "No model/dataset/forward/training/editor; three original public weight/patch byte files inline."
+}
