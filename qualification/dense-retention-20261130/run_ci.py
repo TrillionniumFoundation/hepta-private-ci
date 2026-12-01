@@ -1,4 +1,4 @@
-"""Execute the frozen native research in an isolated, read-only CI checkout."""
+"""Keep engineering checks separate from the closed, consumed research study."""
 import argparse
 import hashlib
 import json
@@ -9,7 +9,6 @@ import resource
 import subprocess
 import sys
 import time
-import urllib.request
 
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -22,20 +21,48 @@ def save(path,value):
 def run(args):
     repo=Path(__file__).resolve().parents[2]
     root=args.output.resolve()
+    if root.is_relative_to(repo):
+        raise ValueError("evidence must be outside the source checkout")
     root.mkdir(parents=True,exist_ok=False)
+    if args.mode == "study":
+        # Refuse before source snapshots: the historical qualification directory
+        # contains a ZIP whose opaque bytes are part of engineering source identity.
+        refusal=dict(schema="hepta.consumed-study-refusal.v1",mode="study",
+            status="blocked_consumed_final",study="dense-retention-20261130",
+            candidate_gate_passed=None,scientific_study_executed=False,
+            dataset_downloaded=False,benchmark_execution_inputs_loaded=False,
+            final_decoded=False,final_scored=False,archived_evidence_bytes_hashed=False,
+            native_commands_executed=0,adoption=False,reward=False,authority="DENY_ALL",
+            consumed_raw_final_sha256="e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd",
+            consumed_pool_sha256="a7229c5b6dc2a0fd6c4c872cd3577f3e5b893f44f5f1fe4336e6a9d692997dd3",
+            consumed_archive_sha256="87ca4efaa71e1285c924369deea242a02640d13158a6e7f162374f5859e5ac8d",
+            consumed_result="https://github.com/TrillionniumFoundation/hepta-private-ci/blob/918f45490bfa6cf87964d187f7e5481fa70c19f0/qualification/dense-calibrated-router-results-20261201/FINAL_RESULT.zh-CN.md",
+            final_owner_namespace="UNKNOWN",
+            next_step="A separately admitted new study and new data are required; this closed study cannot certify another candidate.")
+        save(root/"REFUSAL.json",refusal)
+        save(root/"MANIFEST.json",{"REFUSAL.json":dict(bytes=(root/"REFUSAL.json").stat().st_size,
+            sha256=sha((root/"REFUSAL.json").read_bytes()))})
+        print(json.dumps(refusal),flush=True)
+        raise SystemExit(3)
+    if args.mode != "engineering":
+        raise ValueError("unknown execution mode")
     logs=root/"logs"
-    inputs=root/"inputs"
     logs.mkdir()
-    inputs.mkdir()
     started=time.perf_counter()
     env=dict(os.environ,CARGO_TERM_COLOR="never")
-    manifest_paths=["codex-rs/Cargo.toml","codex-rs/Cargo.lock","justfile"]
+    manifest_paths=["AGENTS.md","codex-rs/Cargo.toml","codex-rs/Cargo.lock","justfile",
+        "scripts/run-nextest.py","scripts/just-shell.py","scripts/format.py",
+        "codex-rs/.cargo/config.toml","codex-rs/.config/nextest.toml","codex-rs/rust-toolchain.toml"]
     manifest_paths+=subprocess.check_output(["git","ls-files","codex-rs/hepta-neuron","qualification/dense-retention-20261130",".github/workflows/hepta-native-retention-research.yml"],cwd=repo,text=True).splitlines()
     source=dict(commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=repo,text=True).strip(),
         tree=subprocess.check_output(["git","rev-parse","HEAD^{tree}"],cwd=repo,text=True).strip(),
         files={p:sha((repo/p).read_bytes()) for p in manifest_paths if (repo/p).is_file()},
         platform=platform.platform(),python=sys.version,authority="DENY_ALL",
         workflow_run=os.environ.get("GITHUB_RUN_ID"),workflow_attempt=os.environ.get("GITHUB_RUN_ATTEMPT"))
+    if subprocess.check_output(["git","status","--porcelain"],cwd=repo):
+        raise ValueError("engineering qualification requires a clean source checkout")
+    source["archived_evidence_bytes_hashed"]=True
+    source["mode"]="engineering"
     save(root/"SOURCE.json",source)
     commands=[]
     def command(name,argv,cwd=repo,limit=1200):
@@ -61,53 +88,23 @@ def run(args):
         command("native-tests",["just","test","--locked","-p","codex-hepta-neuron","--retries","0"],repo/"codex-rs")
         command("release-build",["cargo","build","--locked","--release","-p","codex-hepta-neuron",
             "--example","digits_head_compare","--example","digits_retention","--example","digits_weight_program"],repo/"codex-rs")
-        downloads={}
-        urls={
-            "digits.csv.gz":("https://raw.githubusercontent.com/scikit-learn/scikit-learn/1.8.0/sklearn/datasets/data/digits.csv.gz",
-                "09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22",57523),
-            "optdigits.tra":("https://archive.ics.uci.edu/ml/machine-learning-databases/optdigits/optdigits.tra",
-                "e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd",563639)}
-        for name,(url,pin,length) in urls.items():
-            tick=time.perf_counter()
-            with urllib.request.urlopen(url,timeout=60) as response:
-                raw=response.read(1_048_577)
-                final_url=response.url
-            if len(raw)!=length or sha(raw)!=pin:
-                raise RuntimeError("input source differs: "+name)
-            (inputs/name).write_bytes(raw)
-            downloads[name]=dict(requested_url=url,final_url=final_url,sha256=pin,bytes=len(raw),
-                wall_seconds=time.perf_counter()-tick)
-        save(inputs/"DOWNLOADS.json",downloads)
-        (inputs/"CITATION.txt").write_text(
-            "E. Alpaydin and C. Kaynak (1998), Optical Recognition of Handwritten Digits, "
-            "UCI Machine Learning Repository, DOI 10.24432/C50P49, CC BY 4.0. "
-            "The 1797-row gzip is the byte-pinned scikit-learn 1.8.0 distribution of the UCI test source. "
-            "The 3823-row UCI training source is used here as a separate final group.\n")
         binaries=repo/"codex-rs/target/release/examples"
-        compare,retained,editor=(binaries/name for name in ("digits_head_compare","digits_retention","digits_weight_program"))
-        save(root/"BINARIES.json",{name:sha(path.read_bytes()) for name,path in
-            (("compare",compare),("retained",retained),("editor",editor))})
-        source_dir=Path(__file__).parent
-        command("retention-replay",[sys.executable,source_dir/"run_public_digits.py",
-            "--compare",compare,"--retained",retained,"--source-gzip",inputs/"digits.csv.gz",
-            "--output",root/"retention-replay"],limit=600)
-        command("weight-program",[sys.executable,source_dir/"run_weight_program.py",
-            "--compare",compare,"--editor",editor,"--previous",root/"retention-replay",
-            "--source-gzip",inputs/"digits.csv.gz","--final-csv",inputs/"optdigits.tra",
-            "--output",root/"weight-program"],limit=600)
-        # Research negative results are retained as negative; execution success is
-        # not an adoption gate or permission to change the declared thresholds.
-        observation=json.loads((root/"weight-program/RESULT.json").read_bytes())
-        save(root/"OUTCOME.json",dict(execution_complete=True,
-            candidate_gate_passed=observation["final_gate"]["passed"],
-            selection=observation["selection"],final_gate=observation["final_gate"],
-            parent_and_source_child_costs_included_in_retention_replay=True,
-            all_editor_candidates_retained=True,adoption=False,reward=False))
+        save(root/"BINARIES.json",{name:sha((binaries/path).read_bytes()) for name,path in
+            (("compare","digits_head_compare"),("retained","digits_retention"),("editor","digits_weight_program"))})
         command("format-check",["cargo","fmt","--package","codex-hepta-neuron","--","--check"],repo/"codex-rs")
         command("unmodified-source",["git","diff","--exit-code"])
-        status="completed"
+        after={p:sha((repo/p).read_bytes()) for p in manifest_paths if (repo/p).is_file()}
+        save(root/"SOURCE_AFTER.json",after)
+        if after!=source["files"] or subprocess.check_output(["git","status","--porcelain"],cwd=repo):
+            raise RuntimeError("engineering commands changed source bytes or status")
+        save(root/"OUTCOME.json",dict(mode="engineering",engineering_qualified=True,
+            scientific_study_executed=False,candidate_gate_passed=None,
+            dataset_downloaded=False,benchmark_execution_inputs_loaded=False,
+            final_decoded=False,final_scored=False,archived_evidence_bytes_hashed=True,
+            adoption=False,reward=False,authority="DENY_ALL"))
+        status="engineering_completed"
     finally:
-        save(root/"EXECUTION.json",dict(status=status,complete_wall_seconds=time.perf_counter()-started,commands=commands))
+        save(root/"EXECUTION.json",dict(mode="engineering",scientific_study_executed=False,status=status,complete_wall_seconds=time.perf_counter()-started,commands=commands))
         save(root/"MANIFEST.json",{str(p.relative_to(root)):dict(bytes=p.stat().st_size,sha256=sha(p.read_bytes()))
             for p in sorted(root.rglob("*")) if p.is_file()})
         print(json.dumps({"status":status,"evidence":str(root),"manifest_sha256":sha((root/"MANIFEST.json").read_bytes())}),flush=True)
@@ -115,4 +112,5 @@ def run(args):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument("--mode",choices=("study","engineering"),default="study")
     run(parser.parse_args())

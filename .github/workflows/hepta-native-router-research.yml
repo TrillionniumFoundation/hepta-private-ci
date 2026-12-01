@@ -3,9 +3,9 @@ name: Hepta native input-conditioned router research
 on:
   pull_request:
     paths:
-      - 'codex-rs/hepta-neuron/examples/digits_router.rs'
-      - 'qualification/dense-router-20261130/**'
-      - '.github/workflows/hepta-native-router-research.yml'
+      - "codex-rs/hepta-neuron/examples/digits_router.rs"
+      - "qualification/dense-router-20261130/**"
+      - ".github/workflows/hepta-native-router-research.yml"
 
 permissions:
   contents: read
@@ -36,6 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE"
+          git fetch --no-tags --depth=1 origin 3d33174a7d2d50c80b666f86000c10c3aec736f3
           git cat-file -e 3d33174a7d2d50c80b666f86000c10c3aec736f3^{commit}
           git diff --exit-code
       - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489

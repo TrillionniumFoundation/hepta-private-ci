@@ -3,10 +3,10 @@ name: Hepta native training-only kernel router research
 on:
   pull_request:
     paths:
-      - 'codex-rs/hepta-neuron/examples/digits_kernel_router.rs'
-      - 'codex-rs/hepta-neuron/examples/digits_kernel_router/**'
-      - 'qualification/dense-kernel-router-20261201/**'
-      - '.github/workflows/hepta-native-kernel-router-research.yml'
+      - "codex-rs/hepta-neuron/examples/digits_kernel_router.rs"
+      - "codex-rs/hepta-neuron/examples/digits_kernel_router/**"
+      - "qualification/dense-kernel-router-20261201/**"
+      - ".github/workflows/hepta-native-kernel-router-research.yml"
 
 permissions:
   contents: read
@@ -37,6 +37,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE"
+          git fetch --no-tags --depth=1 origin 6c268010bb34198b89723f32738c968ea856de3e
           git cat-file -e 6c268010bb34198b89723f32738c968ea856de3e^{commit}
           git diff --exit-code
       - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
