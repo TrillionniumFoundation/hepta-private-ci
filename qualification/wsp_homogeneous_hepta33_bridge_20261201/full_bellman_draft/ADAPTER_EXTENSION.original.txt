@@ -1,0 +1,54 @@
+
+
+// Full-tree DRAFT extension. The original 5b84 adapter above is unchanged.
+// A successor can only be derived from this law's legal plan and the opaque
+// literal fee returned by source_interface::literal_fee.
+impl LawCapsule33 {
+    pub fn latency_word(&self) -> u64 { self.latency_word }
+    pub fn repair_word(&self) -> u64 { self.repair_word }
+    pub(crate) fn require_initial_controller(&self) -> Result<()> {
+        let c = &self.controller;
+        if c.tick != 0 || c.budget != 3 || c.broken || c.pending.is_some()
+            || c.last_symbol != 0 || c.last_reliability_word != HALF
+            || c.elapsed_word != 0 || c.charges_word != 0
+            || c.terminal || c.submitted.is_some() || !c.history.is_empty() {
+            return Err("INITIAL_CONTROLLER_REQUIRED");
+        }
+        Ok(())
+    }
+    pub(crate) fn literal_successor(
+        &self, action: u8, outcome: Outcome,
+        fee: &crate::source_interface::LiteralFee,
+    ) -> Result<Self> {
+        let plan = self.continuation_plan(action)?.into_iter()
+            .find(|p| p.outcome == outcome).ok_or("DERIVED_OUTCOME_REQUIRED")?;
+        let a = &plan.cost;
+        let b = fee.recipe();
+        if a.old_charges_word != b.old_charges_word
+            || a.old_elapsed_word != b.old_elapsed_word
+            || a.extra_fee_word != b.extra_fee_word
+            || a.latency_word != b.latency_word
+            || a.duration_word != b.duration_word {
+            return Err("COMPLETE_LITERAL_RECIPE_REQUIRED");
+        }
+        nonnegative(fee.after_charges_word())?;
+        nonnegative(fee.after_elapsed_word())?;
+        nonnegative(fee.edge_fee_word())?;
+        let mut next = self.clone();
+        next.controller = Controller {
+            tick: plan.next_tick, budget: plan.next_budget,
+            broken: plan.next_broken, pending: plan.next_pending,
+            last_symbol: plan.next_last_symbol,
+            last_reliability_word: plan.next_last_reliability_word,
+            elapsed_word: fee.after_elapsed_word(),
+            charges_word: fee.after_charges_word(),
+            terminal: false, submitted: None,
+            history: self.controller.history.clone(),
+        };
+        if let Some(observation) = plan.append_observation {
+            if next.controller.history.len() >= 3 { return Err("HISTORY_CAP"); }
+            next.controller.history.push(observation);
+        }
+        Ok(next)
+    }
+}
