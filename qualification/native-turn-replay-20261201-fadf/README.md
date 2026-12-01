@@ -51,9 +51,12 @@ The three earlier local environment failures remain retained evidence.
 ## Qualification procedure
 
 The runner uses the complete original five Cell/runtime packages and adds the
-complete worker-host and Memory packages. It first builds the actual source CLI
-and process-issuer fixture binary, records their byte hashes, and supplies the
-source-built CLI to the real Agentd/HTTP-SSE integration fixture. The new plain
+complete worker-host and Memory packages. It builds the actual source CLI
+and process-issuer fixture binary and preserves those initial byte hashes. It
+then compiles the exact seven-package test target set through nextest's
+binaries-only list, freezes the actual CLI and nextest-mapped issuer bytes before
+native tests, and supplies that source-built CLI to the real Agentd/HTTP-SSE
+integration fixture. The new plain
 turn is the fifth independent authority-fixture claim, after all original
 context-withdrawal, correction, full-cache and journal assertions. Fixture
 responses and fixture-owner authorization are controlled test data.
@@ -110,6 +113,62 @@ construction calls changed; production behavior, assertions, dependencies,
 thresholds, package scope and time budgets are unchanged. The runner and source
 pins now name this new exact product epoch. There is no retry of the old head.
 
-Corrected-source format preparation is complete. Its original package tests,
-physical Replay execution and Clippy are **not yet observed**. A draft branch
-and this protocol do not make the source ready for integration.
+At qualifier 904e9608d4c950d512d8b38f11b49cc1380a9150, original run
+46597540897 completed native tests on both platforms: Ubuntu 1202 passed / 13
+skipped, macOS 1200 passed / 13 skipped, with all five required cases passing.
+The physical case took 0.997 seconds and 2.951 seconds respectively. Scoped
+fix/fmt and source checks succeeded. Both complete qualifications still failed
+the final fixture-binary identity gate. The old runner did not record the
+mismatching name or intermediate phase, so those historical facts remain absent.
+
+Original Ubuntu artifact 15463670647 is 229911 bytes, SHA-256
+12067c4d0efbed5e34e2fc40ce229e0a8d221fe8074cd0e32d5308ef5a3474e4.
+Original macOS artifact 15464457560 is 229824 bytes, SHA-256
+bc03ee0beb99476371334f9e4846c62f5f0dcfefb11da9404b34ef7337477507.
+Both original ZIPs, all 28 manifest entries, 501 selected Git source files and
+15 individual file pins were independently read before local executor loss.
+The document's product_source header still named e978f1f while the runner and
+all actual fixed-file pins named the new product. This metadata omission is
+retained as a finding; the new epoch repairs it and requires header equality.
+
+## Measured build-phase cause and new native freeze
+
+Independent build-only source f0686548475a3c74252551522c5fe5aaab1f840c, run
+46601937482 / job 142485095665, compiled the unchanged 904e9608 subject without
+executing any test harness or model. Original artifact 15464829416 is 1155433
+bytes, SHA-256
+6b6dc8d7410fcac1201fda291a048a7d9b7a334a453a452ef6767ea8a23cb52a.
+Independent artifact observer ea49074f28b4e8daaaba6b980d2eba2621738205, run
+46609257525 / job 142509950658, verified all 49 members, 48 manifest entries,
+nine retained files against actual Git bytes, and all four retained issuer
+executables. The observer only read the original artifact.
+
+Only test_final_use_issuer changed between initial fixture build and the same
+seven-package test-target compilation: its 510480-byte SHA-256 changed from
+5d690fd11b800d1d4eaca8b905b49c00590e9be088156a7f26ea095185939f96 to
+54b6b8ff16350c041ff59c821a6270ab11cc49b0c2ead93cee4c774ffa32f4f1.
+It stayed unchanged after scoped fix and fmt. The 560146344-byte CLI stayed
+ab8c9eb45f614710ae46b79c1d8b506aa8d73fd8bb3a7beb5bb05881ab426742
+through all four phases. These measured phases do not retroactively replace
+missing observations in the older failed native run.
+
+The new runner preserves initial identities, performs the same binaries-only
+compilation before freezing, and binds the issuer through actual nextest
+non-test-binary metadata and the actual Cargo package ID. The compile environment
+matches the original just test wrapper; each override is recorded and restored.
+It retains the frozen small issuer's actual bytes, streams binary hashing, and
+records and checks both executable identities after native tests, scoped fix
+and final fmt. A mismatch names its phase and executable and remains a failure.
+No identity gate, test assertion, scope, timeout or retry is removed.
+
+The original full just test command still runs once, followed by fix then fmt
+and no subsequent tests. In addition to the original required-case and package
+checks, this unchanged product epoch requires exactly 1202 passes on Linux or
+1200 on macOS and the original 13 skips. The source record now includes and pins
+the actual .cargo/config.toml; SOURCE_PINS.product_source must equal PRODUCT.
+
+The local executor is unavailable. This new source preparation has not been
+formatted or executed locally; the original hosted preflight and full native
+qualification remain required. The ROG artifact-read operation under key
+native-replay-build-artifact-read-46601937482-fadf-v1 remains UNKNOWN and is not
+restarted or settled by either artifact observer or this native qualification.

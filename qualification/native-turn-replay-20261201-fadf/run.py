@@ -38,6 +38,11 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def file_digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
 def load(path, name):
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
@@ -60,13 +65,24 @@ def run(args):
     commands, tmp = [], None
     tick, status = time.perf_counter(), "incomplete"
 
-    def command(name, argv, cwd=None):
+    def command(name, argv, cwd=None, environment=None):
         before = resource.getrusage(resource.RUSAGE_CHILDREN)
         began = time.perf_counter()
-        with (logs / (name + ".log")).open("xb") as stream:
-            code = original.run_process(argv, cwd or repo / "codex-rs", stream, 2700)
+        environment = environment or {}
+        previous = {name: os.environ.get(name) for name in environment}
+        try:
+            os.environ.update(environment)
+            with (logs / (name + ".log")).open("xb") as stream:
+                code = original.run_process(argv, cwd or repo / "codex-rs", stream, 2700)
+        finally:
+            for env_name, value in previous.items():
+                if value is None:
+                    os.environ.pop(env_name, None)
+                else:
+                    os.environ[env_name] = value
         after = resource.getrusage(resource.RUSAGE_CHILDREN)
         record = dict(name=name, argv=[str(v) for v in argv], exit_code=code,
+                      environment_overrides=environment,
                       wall_seconds=time.perf_counter() - began,
                       child_cpu_seconds=after.ru_utime + after.ru_stime
                       - before.ru_utime - before.ru_stime)
@@ -75,6 +91,24 @@ def run(args):
         print(json.dumps(record), flush=True)
         print((logs / (name + ".log")).read_text(errors="replace")[-16000:], flush=True)
         return code
+
+    def snapshot(label, binaries, expected=None):
+        rows = {}
+        for name, path in binaries.items():
+            try:
+                rows[name] = dict(path=str(path), bytes=path.stat().st_size,
+                                  sha256=file_digest(path))
+            except OSError as error:
+                rows[name] = dict(path=str(path), error=type(error).__name__)
+        original.save(output / (label + ".json"), rows)
+        require(all("sha256" in row for row in rows.values()),
+                "fixture binary snapshot failed: " + label)
+        if expected is not None:
+            for name, row in rows.items():
+                require(row["sha256"] == expected[name]["sha256"]
+                        and row["bytes"] == expected[name]["bytes"],
+                        "fixture executable changed at " + label + ": " + name)
+        return rows
 
     try:
         head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
@@ -90,6 +124,7 @@ def run(args):
         require(set(product_delta) <= {"codex-rs/.config/nextest.toml"},
                 "qualification changed the frozen product")
         pins = checked_pins(repo, HERE / "SOURCE_PINS.json", sha)
+        require(pins["product_source"] == PRODUCT, "source pin document product differs")
         helper_root = args.tmp_helper.resolve().parent
         for name, expected in TMP_PINS.items():
             raw = (helper_root / name).read_bytes()
@@ -106,6 +141,7 @@ def run(args):
         paths = subprocess.check_output([
             "git", "ls-files", "AGENTS.md", "justfile", "scripts/just-shell.py",
             "scripts/run-nextest.py", "scripts/format.py", "codex-rs/Cargo.toml",
+            "codex-rs/.cargo/config.toml",
             "codex-rs/Cargo.lock", "MODULE.bazel", "MODULE.bazel.lock",
             "codex-rs/.config/nextest.toml", "codex-rs/rust-toolchain.toml",
             *PACKAGES.values(), str(HERE.relative_to(repo)),
@@ -119,6 +155,8 @@ def run(args):
             files={p: sha((repo / p).read_bytes()) for p in paths if (repo / p).is_file()},
             packages=PACKAGES, platform=platform.platform(), python=sys.version,
             original_command_timeout_seconds=2700, retries=0, test_threads=2,
+            binary_freeze_phase="After the same seven-package test-target build; before native tests",
+            nextest_metadata_reference="nextest-rs/nextest@26ebeda79b9ae1d008cf64ddb01984bcaa6e1239",
             temporary_root_scope="Explicit canonical private short TMP fixture only; "
                                  "no default long-path production claim.",
             source_pins=pins, temporary_helper_commit=TMP_COMMIT,
@@ -144,38 +182,76 @@ def run(args):
             metadata = json.loads(metadata_path.read_bytes())
             target = Path(metadata["target_directory"])
             binaries = {name: target / "debug" / name for name in ["codex", "test_final_use_issuer"]}
-            identities = {}
-            for name, path in binaries.items():
-                require(path.is_file(), "source-built binary absent: " + name)
-                identities[name] = dict(path=str(path), bytes=path.stat().st_size,
-                                        sha256=sha(path.read_bytes()))
-            original.save(output / "FIXTURE_BINARIES.json", identities)
+            snapshot("INITIAL_FIXTURE_BINARIES", binaries)
             os.environ["HEPTA_COGNITIVE_TEST_CODEX_EXE"] = str(binaries["codex"])
             junit = repo / "codex-rs/target/nextest/local/junit.xml"
             require(not junit.exists(), "stale local-profile JUnit report")
             selectors = [value for package in PACKAGES for value in ("-p", package)]
+            build_environment = dict(CODEX_REPO_ROOT=str(repo),
+                JUST_SHELL=str(repo / "scripts/just-shell.py"),
+                NEXTEST_PROFILE="local", RUST_MIN_STACK="8388608")
+            binary_list = output / "NEXTEST_BINARIES.json"
+            # Build the exact native target set without executing test harnesses.
+            require(command("prepare-test-target-binaries", [
+                sys.executable, "-c", metadata_capture, str(binary_list),
+                "cargo", "nextest", "list", "--locked", *selectors,
+                "--cargo-metadata", str(metadata_path), "--list-type", "binaries-only",
+                "--message-format", "json",
+            ], environment=build_environment) == 0, "same-scope test-target preparation")
+            require(not junit.exists(), "test report appeared during build-only preparation")
+            built = json.loads(binary_list.read_bytes())["rust-build-meta"]
+            require(Path(built["target-directory"]).resolve() == target.resolve(),
+                    "nextest artifact target differs")
+            host_ids = [row["id"] for row in metadata["packages"]
+                        if row["name"] == "codex-hepta-infer-worker-host"]
+            require(len(host_ids) == 1, "worker-host package identity is ambiguous")
+            issuers = [row for row in built["non-test-binaries"].get(host_ids[0], [])
+                       if row["name"] == "test_final_use_issuer" and row["kind"] == "bin-exe"]
+            require(len(issuers) == 1
+                    and (target / issuers[0]["path"]).resolve()
+                    == binaries["test_final_use_issuer"].resolve(),
+                    "actual nextest issuer binding differs")
+            original.save(output / "NEXTEST_ISSUER_BINDING.json", dict(
+                package_id=host_ids[0], entry=issuers[0],
+                binary_metadata_sha256=file_digest(binary_list)))
+            identities = snapshot("FIXTURE_BINARIES", binaries)
+            require(identities["test_final_use_issuer"]["bytes"] <= 4 * 1024 * 1024,
+                    "retained issuer exceeds the explicit artifact bound")
+            retained_issuer = output / "FROZEN_test_final_use_issuer.bin"
+            with binaries["test_final_use_issuer"].open("rb") as incoming:
+                with retained_issuer.open("xb") as outgoing:
+                    shutil.copyfileobj(incoming, outgoing)
+            require(file_digest(retained_issuer) == identities["test_final_use_issuer"]["sha256"],
+                    "retained issuer differs from the native-test freeze")
             code = command("all-seven-original-packages", [
                 "just", "test", "--locked", *selectors, "--test-threads", "2", "--retries", "0",
             ])
             if junit.is_file():
                 shutil.copyfile(junit, output / "ORIGINAL.junit.xml")
+            snapshot("AFTER_NATIVE_TESTS", binaries, identities)
             require(code == 0, "complete original package command failed")
             report = original_report(output / "ORIGINAL.junit.xml",
                 (logs / "all-seven-original-packages.log").read_text(errors="replace"), PACKAGES)
             original.save(output / "ORIGINAL_TEST_RESULT.json", report)
-            require(command("scoped-fix", ["just", "fix", *selectors]) == 0, "scoped fix")
-            require(command("final-format", ["just", "fmt", "--base", FORMAT_BASE]) == 0,
-                    "final format")
+            expected_passed = {"Linux": 1202, "Darwin": 1200}[platform.system()]
+            require(report["counts"] == dict(passed=expected_passed, failed=0, skipped=13),
+                    "frozen complete-package outcome counts differ")
+            fix_code = command("scoped-fix", ["just", "fix", *selectors])
+            snapshot("AFTER_SCOPED_FIX", binaries, identities)
+            require(fix_code == 0, "scoped fix")
+            format_code = command("final-format", ["just", "fmt", "--base", FORMAT_BASE])
+            snapshot("AFTER_FINAL_FORMAT", binaries, identities)
+            require(format_code == 0, "final format")
             require(command("diff-check", ["git", "diff", "--check"]) == 0, "diff check")
             require(not original.changed_sources(repo), "post-tool source changed; retain and review")
-            for name, path in binaries.items():
-                require(sha(path.read_bytes()) == identities[name]["sha256"],
-                        "fixture executable changed after measured tests")
         require(tmp.cleaned and not tmp.path.exists() and tmp.cleanup_error is None,
                 "owned temporary root did not clean")
         original.save(output / "QUALIFICATION.json", dict(
             status="passed", required_native_cases=report["required"], counts=report["counts"],
             complete_packages=list(PACKAGES), tests_after_fix_or_fmt=False,
+            fixture_binary_identity_stable_after_freeze=True,
+            freeze_after_same_scope_build_before_native_tests=True,
+            original_prebuild_identities_retained=True,
             provider_scope="Controlled HTTP-SSE responses, real source-built native path and owner Memory",
             owner_actions="Explicit fixture-owner actions, not external user consent evidence",
             semantic_encoder_adapter=False, teacher_correctness=False, training=False,
