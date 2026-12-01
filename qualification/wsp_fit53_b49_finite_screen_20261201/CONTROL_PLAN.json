@@ -1,0 +1,40 @@
+{
+  "schema": "hepta-fit53-b49-finite-screen-two-toy-control-plan-v1",
+  "status": "DEFINED_NOT_EXECUTED",
+  "required_before_actual": "Root source review, immutable control-source freeze, these two controls once, then actual metadata seal and a unique request.",
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_screen.FixedWitnessControls.test_known_support1_and_support2_certificates",
+    "test_screen.FixedWitnessControls.test_support3_counterexample_and_closed_ball_equality"
+  ],
+  "cwd": "this frozen source directory",
+  "controls": [
+    {
+      "name": "test_known_support1_and_support2_certificates",
+      "cases": 2,
+      "purpose": "Independent radius1/2 versus delta_bias>=1, and support2 cancellation0>=2 with radius2; also same-H opposite nonzero toy labels and signed-zero H/cache handling."
+    },
+    {
+      "name": "test_support3_counterexample_and_closed_ball_equality",
+      "cases": 2,
+      "purpose": "Independent support3 Farkas contradiction is intentionally missed by support1/2; NO_EXCLUSION must not imply feasible. Closed radius equality must not be rejected."
+    }
+  ],
+  "expected_test_count": 2,
+  "expected_completed_toy_screen_calls": 4,
+  "original_private_arrays": 0,
+  "models": 0,
+  "DP": 0,
+  "solvers": 0,
+  "prior_controls_rerun": 0,
+  "proposed_budget": {
+    "cpu_seconds": 10,
+    "wall_seconds": 15,
+    "stdout_stderr_bytes": 1048576
+  },
+  "limitations": "These controls do not authenticate private input archives, prove complete feasibility or execute any original scientific screen."
+}

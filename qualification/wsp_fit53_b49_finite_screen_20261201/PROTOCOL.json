@@ -1,0 +1,138 @@
+{
+  "schema": "hepta-fit53-b49-finite-screen-protocol-v1",
+  "status": "DRAFT_NOT_EXECUTABLE",
+  "fit": 53,
+  "worlds": 32,
+  "selected_H_rows": 14413,
+  "whole_H_shape": [
+    29215,
+    49
+  ],
+  "rows": 19060,
+  "columns": 49,
+  "source_files": {
+    "exact_screen.py": {
+      "bytes": 11997,
+      "sha256": "d709a335908cad47de58b0d5b958e82849eb13fe8f68adead3fb3946010c2557"
+    },
+    "existing_inputs.py": {
+      "bytes": 18659,
+      "sha256": "3a16a9c91dfa572c1223afa8946d6a9c7d4b5bd009c61ed0a825713d0b711b5d"
+    },
+    "owned_screen.py": {
+      "bytes": 9534,
+      "sha256": "b4b5c3ea47a2e1709012dba34eec045d2495633eaf6c6ea6364a779a65ae6c6c"
+    },
+    "reference/owned_process.py": {
+      "bytes": 12828,
+      "sha256": "1d7f22368b547c8bdf573502e53c019b8f64453de64394904d87de87dbfd9e1a"
+    },
+    "run.py": {
+      "bytes": 8081,
+      "sha256": "da9c0612a809a56643dc517a3d550a6021db758434390b5707c4d7cb5024f29d"
+    },
+    "test_screen.py": {
+      "bytes": 3767,
+      "sha256": "44b351169c0a0e9eb10eaeb218e55a2e1f8dc85d0f7547b68759ade52e327eea"
+    }
+  },
+  "python_executable_pin": {
+    "bytes": 30894944,
+    "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+  },
+  "limits": {
+    "screen_cpu_seconds": 60,
+    "screen_wall_seconds": 75,
+    "child_cpu_soft_seconds": 65,
+    "child_cpu_hard_seconds": 70,
+    "output_bytes": 8388608,
+    "integer_bits": 16384
+  },
+  "ordinary_owner": {
+    "source_commit": "272dd569cc16fd68fe6d6c1fcadc94c7a5d66849",
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "path": "qualification/renewal_exp235_owned_20261130/vendor/owned_process.py",
+    "bytes": 12828,
+    "sha256": "1d7f22368b547c8bdf573502e53c019b8f64453de64394904d87de87dbfd9e1a",
+    "unchanged": true,
+    "prior_actual_evidence_commit": "c329c1ea69fb191e1d6aba8f44076cd93f29c6dd",
+    "run_wall_seconds": 90,
+    "cleanup_wall_seconds": 3,
+    "whole_owner_CPU_prefix_cap": 120,
+    "whole_owner_wall_prefix_cap": 150,
+    "owner_archive_bytes_cap": 33554432,
+    "resource_note": "Qualified helper's recorded LIMITS retain its old maxima; this launcher passes90/3, and the child lowers inherited480/485 CPU to65/70 before input access. Observed child limits are saved. Final receipt/exit tail remains separately unknown until external observation."
+  },
+  "input_wholepins": {
+    "b49_outer": {
+      "bytes": 1405497,
+      "sha256": "9171e8c9ccff3f0a63a2aca7b6861a07ad86336308bfd03ce8868a627a75678e"
+    },
+    "b49_inner": {
+      "bytes": 1365679,
+      "sha256": "bc68112464812c097da5b83dba04d2140b07537d163231c6e2dbdbc61b136465"
+    },
+    "posterior_outer": {
+      "bytes": 11254846,
+      "sha256": "77e44b45d09c88201b0a3deed8260a59d722643f93d8bb015771eb5a6f6f5b5c"
+    },
+    "posterior_inner": {
+      "bytes": 10977445,
+      "sha256": "86bac9f8ef2ef4640d7fbca7b7cf6e046250da746df114c0fc36eb6a2674d046"
+    },
+    "attainment_outer": {
+      "bytes": 13368828,
+      "sha256": "0301d53bd132cc2ea16fd1aa976094fe41a295c5b34b8c9ce70452955d0f013e"
+    },
+    "H_whole": {
+      "bytes": 9328355,
+      "sha256": "fcc8f34c88e4e3a9dd60b8eb328160ddcfd3d68005921eaf16cd38f35775c5af"
+    },
+    "original_protocol": {
+      "bytes": 412929,
+      "sha256": "adca7eed0c7dc63a5d884fc44f8e8431d7dae56eb44d0566d522eb8dae405d10"
+    },
+    "original_model": {
+      "bytes": 172562,
+      "sha256": "b412cd6743563caaa57d66399c46afdd7394bfd4fe4c964a84e221b3c23ffd24"
+    }
+  },
+  "matrix_sha256": "dc15b3b75649db6e50fe90a6494302183868e1b445221b9c6cbc89e5737a4e6b",
+  "rhs_sha256": "ec96270709726cc64ba78587fb0ccb0dff3f03dbee5db8d6f28d2410bf2d3b72",
+  "execution_input_manifest": null,
+  "request_binding": "The unique external request commits to this complete protocol SHA; request SHA is retained by the owner CLAIM, not embedded recursively into this protocol.",
+  "fixed_family": {
+    "single_rows": "all19060 original-order unit witnesses; strongest exact squared radius bound; smallest index on ties",
+    "opposite_pairs": "one maximal-b row per sign per exact392-byte H group; first lexicographic pair among these fixed extreme pairs",
+    "general_multiplier_search": false,
+    "other_supports": false,
+    "near_row_matching": false
+  },
+  "semantic_scope": "Only authenticated original nonzero opposite reward5 words, all three legal terminals and old terminal actions on identical H. Excludes all-terminal-oracle target only, not partial safe improvement.",
+  "ball": "exact sum(original Q147 word squares)/4; original B49 and nonhead are never edited",
+  "no_recomputation": [
+    "log1p thresholds",
+    "margins",
+    "RHS",
+    "H",
+    "head scores",
+    "graphs",
+    "DP",
+    "solver",
+    "training",
+    "candidate",
+    "entropy"
+  ],
+  "source_authentication": "Full3 outer archives plus old2 inner archives, all member CRC/SHA, original protocol/model/H and32 graph pins, all23 saved arrays per selectedworld; masked argmax computed only from stored score words as an input consistency check.",
+  "execution_counts": {
+    "toy_controls": 0,
+    "original_screens": 0,
+    "new_model_forward": 0,
+    "new_DP": 0,
+    "new_solver": 0
+  },
+  "reviewed_theory_commit": "8533910ae655b83d8a899aa9ea40875ff67365c6",
+  "artifact_policy": "Keep full private prefix and witnesses. Public aggregates/pins may omit private rows/locators; do not relabel a sanitized summary as the full original artifact.",
+  "failure_rule": "Stop at first binding, budget, arithmetic or IO failure. No automatic retry, margin change or solver fallback.",
+  "scientific_or_production_authority": false
+}
