@@ -24,7 +24,7 @@
     "bandwidth": "All 2016 positive pairwise squared Q24 distances between 64 centers; sorted lower median at zero-based index1007. One rule, no bandwidth search.",
     "feature": "floor(Q*S/(S+sum_i((x_i-center_ji)^2))), Q=16777216. Positive checked i128 intermediates, output [0,Q].",
     "kernel_configuration_count": 1,
-    "encoder_artifact": "Strict canonical decode/reencode, complete training inputs without labels, source identities, ordered center coordinates/ids/digests, median S, normalization/profile/rounding. Actual bytes derive encoder digest; driver returns its own artifact digest.",
+    "encoder_artifact": "Strict canonical decode/reencode binds the ordered 160 training-row index/input-digest commitment, 64 selected center indices/input digests/Q24 coordinates, median S and normalization/profile/rounding. Only the selected 64 center coordinates are stored; the full 160 original training vectors are required again at fit to reconstruct and verify farthest-point selection. Actual canonical bytes derive the encoder digest; the driver returns its own artifact digest.",
     "fit_binding": "Every fit reconstructs the unique encoder from the same training inputs and compares exact canonical bytes. This preprocessing is charged for every fit.",
     "cold_binding": "Every cold encoder load recomputes and verifies the center-distance median and requires native head.encoder_digest equality.",
     "label_source": "Only the original 160 training labels set old/new one-hot fit targets; the feature artifact excludes labels."
@@ -116,7 +116,7 @@
     "all_224_development_modes_distance_terms": 146800640,
     "all_224_development_modes_integer_divisions": 2293760,
     "counters": "Native loops report actual operations; preparation, cold verification, fixed negative controls, parent/child fits, all candidate predictions and hashing/copies remain included in subprocess wall/CPU receipts.",
-    "memory_note": "64x64 i64 center coordinates alone are32768 bytes; 160x64 i64 training feature scalars alone are81920 bytes. These are payload components, not peak RSS or the existing solver budget.",
+    "memory_note": "64x64 i64 center coordinates alone are 32768 bytes; 160x64 i64 training feature scalars alone are 81920 bytes. These are payload components, not peak RSS or the existing solver budget.",
     "speed_claim": false
   }
 }
