@@ -1599,6 +1599,110 @@ jobs:
           git diff --exit-code
           git diff --cached --exit-code
 
+      # Keep the actual fixed-point images and emitted native objects, not only their digests.
+      - name: Preserve independently auditable native compiler and module payloads
+        id: native_payload_custody
+        if: ${{ always() && steps.build.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 -B - "$RUNNER_TEMP/hia-native" "$RUNNER_TEMP/hia-native-payload.tar.gz" 42 <<'PY'
+          import hashlib
+          import io
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import stat
+          import sys
+          import tarfile
+
+          root, destination = Path(sys.argv[1]), Path(sys.argv[2])
+          expected_count = int(sys.argv[3])
+
+          def read_regular(relative, expected=None):
+              if not re.fullmatch(r"(?:bootstrap/)?[a-zA-Z0-9_.-]+", relative):
+                  raise ValueError(f"invalid artifact name: {relative}")
+              if root.is_symlink() or (root / relative).parent.is_symlink():
+                  raise ValueError("artifact directory must not be a symlink")
+              with os.fdopen(os.open(root / relative, os.O_RDONLY | os.O_NOFOLLOW), "rb") as handle:
+                  info = os.fstat(handle.fileno())
+                  if not stat.S_ISREG(info.st_mode) or not 0 < info.st_size <= 64 * 1024 * 1024:
+                      raise ValueError(f"invalid artifact size/type: {relative}")
+                  data = handle.read(info.st_size + 1)
+                  if len(data) != info.st_size:
+                      raise ValueError(f"artifact size changed: {relative}")
+              digest = hashlib.sha256(data).hexdigest()
+              if expected is not None and digest != expected:
+                  raise ValueError(f"artifact SHA256 mismatch: {relative}")
+              return data, digest, stat.S_IMODE(info.st_mode)
+
+          report_bytes, report_sha, _ = read_regular("build.json")
+          report = json.loads(report_bytes)
+          modules = report["modules"]
+          if (report["status"] != "built" or report["build_mode"] != "native-selfhost"
+                  or not report["compiler_fixed_point"] or len(modules) != expected_count
+                  or set(modules) != set(report["toolchain"]["modules"])):
+              raise ValueError("unexpected native build scope")
+          seed = report["bootstrap_seed"]
+          generations = report["bootstrap_generations"]
+          if [g["case"] for g in generations] != ["B1", "B2", "B3"]:
+              raise ValueError("missing compiler generation")
+          expected = {"bootstrap/B0.so": seed["artifact_sha256"]}
+          for generation in generations:
+              if (generation["abi_status"] != 0 or not generation["source_unchanged"]
+                      or generation["produced_sha256"] != report["compiler_sha256"]):
+                  raise ValueError("compiler generation mismatch")
+              expected[f'bootstrap/{generation["case"]}.image.bin'] = generation["produced_sha256"]
+          for module, row in modules.items():
+              if not re.fullmatch(r"[a-z0-9_]+", module):
+                  raise ValueError("invalid module name")
+              abi = row["codex_link_abi"]
+              names = (f"{module}.namespaced.o", f"libcodex_hia_{module}.a", f"libcodex_hia_{module}.so")
+              if (abi["object"], abi["archive"], abi["library"]) != names:
+                  raise ValueError(f"unexpected module filenames: {module}")
+              expected[f"{module}.o"] = row["compilation"]["produced_sha256"]
+              expected[f"{module}.so"] = row["library_sha256"]
+              expected.update(zip(names, (abi["object_sha256"], abi["archive_sha256"], abi["library_sha256"])))
+              link, _, _ = read_regular(f"{module}.link")
+              header, *lines = link.decode("ascii").splitlines()
+              fields = dict(line.split("=", 1) for line in lines)
+              if (header != "codex.hia.static-link.v1" or len(fields) != len(lines)
+                      or fields["build_report_sha256"] != report_sha
+                      or fields["source_sha256"] != row["source_sha256"]
+                      or fields["object_sha256"] != abi["object_sha256"]
+                      or fields["archive_sha256"] != abi["archive_sha256"]):
+                  raise ValueError(f"link receipt mismatch: {module}")
+              expected[f"{module}.link"] = hashlib.sha256(link).hexdigest()
+          expected["build.json"] = report_sha
+          if len(expected) != 6 * expected_count + 5:
+              raise ValueError("incomplete native payload inventory")
+          manifest = {}
+          with tarfile.open(destination, "x:gz") as archive:
+              for name, digest in sorted(expected.items()):
+                  data, actual, mode = read_regular(name, digest)
+                  info = tarfile.TarInfo(name)
+                  info.size, info.mode = len(data), mode
+                  archive.addfile(info, io.BytesIO(data))
+                  manifest[name] = {"bytes": len(data), "sha256": actual}
+              data = (json.dumps({"schema": "codex.hia.native-payload-custody.v1",
+                                  "build_report_sha256": report_sha, "module_count": expected_count,
+                                  "members": manifest}, sort_keys=True, indent=2) + "\n").encode()
+              info = tarfile.TarInfo("payload-manifest.json")
+              info.size = len(data)
+              archive.addfile(info, io.BytesIO(data))
+          print(f"Preserved {len(manifest)} verified native build files")
+          PY
+
+      - name: Upload complete verified native build payload
+        if: ${{ always() && steps.native_payload_custody.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: codex-hia-current42-native-payload-${{ matrix.shard }}
+          retention-days: 14
+          if-no-files-found: error
+          compression-level: 0
+          path: ${{ runner.temp }}/hia-native-payload.tar.gz
+
       - name: Upload original build and test results
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -2727,6 +2831,110 @@ jobs:
           set -euo pipefail
           env -u CODEX_HIA_NATIVE_LIB_DIR just test -p codex-apply-patch -p codex-utils-string -p codex-utils-template -p codex-execpolicy --locked \
             2>&1 | tee "$RUNNER_TEMP/hia-default-crates.log"
+
+      # Keep the actual fixed-point images and emitted native objects, not only their digests.
+      - name: Preserve independently auditable native compiler and module payloads
+        id: native_payload_custody
+        if: ${{ always() && steps.build.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 -B - "$RUNNER_TEMP/hia-native" "$RUNNER_TEMP/hia-native-payload.tar.gz" 17 <<'PY'
+          import hashlib
+          import io
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import stat
+          import sys
+          import tarfile
+
+          root, destination = Path(sys.argv[1]), Path(sys.argv[2])
+          expected_count = int(sys.argv[3])
+
+          def read_regular(relative, expected=None):
+              if not re.fullmatch(r"(?:bootstrap/)?[a-zA-Z0-9_.-]+", relative):
+                  raise ValueError(f"invalid artifact name: {relative}")
+              if root.is_symlink() or (root / relative).parent.is_symlink():
+                  raise ValueError("artifact directory must not be a symlink")
+              with os.fdopen(os.open(root / relative, os.O_RDONLY | os.O_NOFOLLOW), "rb") as handle:
+                  info = os.fstat(handle.fileno())
+                  if not stat.S_ISREG(info.st_mode) or not 0 < info.st_size <= 64 * 1024 * 1024:
+                      raise ValueError(f"invalid artifact size/type: {relative}")
+                  data = handle.read(info.st_size + 1)
+                  if len(data) != info.st_size:
+                      raise ValueError(f"artifact size changed: {relative}")
+              digest = hashlib.sha256(data).hexdigest()
+              if expected is not None and digest != expected:
+                  raise ValueError(f"artifact SHA256 mismatch: {relative}")
+              return data, digest, stat.S_IMODE(info.st_mode)
+
+          report_bytes, report_sha, _ = read_regular("build.json")
+          report = json.loads(report_bytes)
+          modules = report["modules"]
+          if (report["status"] != "built" or report["build_mode"] != "native-selfhost"
+                  or not report["compiler_fixed_point"] or len(modules) != expected_count
+                  or set(modules) != set(report["toolchain"]["modules"])):
+              raise ValueError("unexpected native build scope")
+          seed = report["bootstrap_seed"]
+          generations = report["bootstrap_generations"]
+          if [g["case"] for g in generations] != ["B1", "B2", "B3"]:
+              raise ValueError("missing compiler generation")
+          expected = {"bootstrap/B0.so": seed["artifact_sha256"]}
+          for generation in generations:
+              if (generation["abi_status"] != 0 or not generation["source_unchanged"]
+                      or generation["produced_sha256"] != report["compiler_sha256"]):
+                  raise ValueError("compiler generation mismatch")
+              expected[f'bootstrap/{generation["case"]}.image.bin'] = generation["produced_sha256"]
+          for module, row in modules.items():
+              if not re.fullmatch(r"[a-z0-9_]+", module):
+                  raise ValueError("invalid module name")
+              abi = row["codex_link_abi"]
+              names = (f"{module}.namespaced.o", f"libcodex_hia_{module}.a", f"libcodex_hia_{module}.so")
+              if (abi["object"], abi["archive"], abi["library"]) != names:
+                  raise ValueError(f"unexpected module filenames: {module}")
+              expected[f"{module}.o"] = row["compilation"]["produced_sha256"]
+              expected[f"{module}.so"] = row["library_sha256"]
+              expected.update(zip(names, (abi["object_sha256"], abi["archive_sha256"], abi["library_sha256"])))
+              link, _, _ = read_regular(f"{module}.link")
+              header, *lines = link.decode("ascii").splitlines()
+              fields = dict(line.split("=", 1) for line in lines)
+              if (header != "codex.hia.static-link.v1" or len(fields) != len(lines)
+                      or fields["build_report_sha256"] != report_sha
+                      or fields["source_sha256"] != row["source_sha256"]
+                      or fields["object_sha256"] != abi["object_sha256"]
+                      or fields["archive_sha256"] != abi["archive_sha256"]):
+                  raise ValueError(f"link receipt mismatch: {module}")
+              expected[f"{module}.link"] = hashlib.sha256(link).hexdigest()
+          expected["build.json"] = report_sha
+          if len(expected) != 6 * expected_count + 5:
+              raise ValueError("incomplete native payload inventory")
+          manifest = {}
+          with tarfile.open(destination, "x:gz") as archive:
+              for name, digest in sorted(expected.items()):
+                  data, actual, mode = read_regular(name, digest)
+                  info = tarfile.TarInfo(name)
+                  info.size, info.mode = len(data), mode
+                  archive.addfile(info, io.BytesIO(data))
+                  manifest[name] = {"bytes": len(data), "sha256": actual}
+              data = (json.dumps({"schema": "codex.hia.native-payload-custody.v1",
+                                  "build_report_sha256": report_sha, "module_count": expected_count,
+                                  "members": manifest}, sort_keys=True, indent=2) + "\n").encode()
+              info = tarfile.TarInfo("payload-manifest.json")
+              info.size = len(data)
+              archive.addfile(info, io.BytesIO(data))
+          print(f"Preserved {len(manifest)} verified native build files")
+          PY
+
+      - name: Upload complete verified native build payload
+        if: ${{ always() && steps.native_payload_custody.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: codex-hia-exact74d1-legacy17-native-payload
+          retention-days: 14
+          if-no-files-found: error
+          compression-level: 0
+          path: ${{ runner.temp }}/hia-native-payload.tar.gz
 
       - name: Upload original build and test results
         if: ${{ always() }}
