@@ -1,0 +1,24 @@
+{
+  "machine": "x86_64",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "native_build": "rustc 1.96.0; x86_64-unknown-linux-gnu, cargo --locked --release",
+  "shell_compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "aten_library": "PyTorch 2.6.0+cpu; git 2236df1770800ffea5697b11b0bb0d910b2e59e1; MKL 2024.2; MKL-DNN 3.5.3; x86-64 AVX512; CXX11 ABI=0",
+  "aten_library_sha256": {
+    "libtorch_cpu.so": "425de5a5e58b450bfadb209ee4ff800b3eff6ff153d79c11c6d336fed6279546",
+    "libc10.so": "f3fcfd84d783a45a34fd4e48e2ee9fc14367f6955d6d79537d481f40c8cf1fbc",
+    "libgomp-a34b3233.so.1": "570455c2902d6cc2a7f367703c06dac07495dd7f8a1ed2c8fc4cea628c881b13"
+  },
+  "registered_cpu_numerical_test": {
+    "all_classes_equal": true,
+    "all_event_counts_equal": true,
+    "max_logit_abs_at_most": 0.003
+  },
+  "runtime_unit_tests": {
+    "scalar": 3,
+    "aten": 3
+  },
+  "model_sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+  "frozen_cuda_replay_script_sha256": "49d17b26e98d63d6ed5290ed48f1b44c276919f20d9391ec173de5692860836d",
+  "main_subtree": "a50fce5fce9a09bfc276b37dcb9f56bd179d8ab4"
+}
