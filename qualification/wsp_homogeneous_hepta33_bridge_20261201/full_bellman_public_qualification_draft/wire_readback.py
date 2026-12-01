@@ -394,6 +394,12 @@ class CompleteComparison:
                 self.equal(name + ".returned", work[name]["operations_attempted"],
                            work[name]["operations_returned"])
             self.equal("literal.returned", work["literal_fee"]["attempted"], work["literal_fee"]["returned"])
+            expected_literal = sum(4 if c["action"] == 1 else 5
+                                   for node in nodes for c in node["continuations"])
+            self.equal("literal.independent_operation_census",
+                       work["literal_fee"]["attempted"], expected_literal)
+            self.equal("literal.full_tree_bound", work["literal_fee"]["attempted"] <= 5550, True)
+            self.equal("wide.full_tree_bound", work["exact"]["operations_attempted"] <= 1415446, True)
             self.equal("compile.nodes", compile_meta["nodes"], n)
             self.equal("program.nodes", program["nodes"], n)
             self.equal("evaluation.activations", evaluation_meta["activations"], n)

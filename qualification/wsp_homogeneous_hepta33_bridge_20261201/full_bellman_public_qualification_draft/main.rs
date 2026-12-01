@@ -35,11 +35,28 @@ fn quote(s: &str) -> String {
     }
     out.push('"'); out
 }
+fn stderr_message(label: &str, detail: &str) {
+    // At most two such records per native failure. Full primary error remains
+    // in NATIVE_RESULT.json when owned storage succeeds; this stream is an
+    // explicitly bounded diagnostic prefix, never an artifact substitute.
+    let prefix:String=detail.chars().take(1024).collect();
+    let complete=prefix.len()==detail.len();
+    let record=format!(
+        "{{\"label\":{},\"detail_utf8_bytes\":{},\"detail_prefix\":{},\"detail_complete\":{}}}\n",
+        quote(label),detail.len(),quote(&prefix),complete);
+    let mut stderr=std::io::stderr().lock();
+    let _=stderr.write_all(record.as_bytes()); let _=stderr.flush();
+}
+fn sync_parent(path: &Path) -> Result<(), String> {
+    let parent=path.parent().ok_or("PARENT_DIRECTORY")?;
+    File::open(parent).and_then(|d|d.sync_all()).map_err(|e|format!("PARENT_FSYNC:{e}"))
+}
 fn save(path: &Path, bytes: &[u8]) -> Result<(), String> {
     let mut file = OpenOptions::new().write(true).create_new(true).open(path)
         .map_err(|e| format!("CREATE_ONLY:{e}"))?;
     file.write_all(bytes).map_err(|e| format!("WRITE:{e}"))?;
-    file.sync_all().map_err(|e| format!("FSYNC:{e}"))
+    file.sync_all().map_err(|e| format!("FSYNC:{e}"))?;
+    sync_parent(path)
 }
 fn text_file(root: &Path, name: &str, text: &str) -> Result<(), String> {
     save(&root.join(name), text.as_bytes())
@@ -103,23 +120,30 @@ fn snapshot(root: &Path, stem: &str, value: &Snapshot<'_>) -> Result<(), String>
     let returned = retention::write_snapshot(&mut file, value, &mut prefix);
     // Sync actual original bytes before any assertion about the return.
     let sync = file.sync_all();
+    let parent_sync = sync_parent(&root.join(format!("{stem}.bin")));
     let retained = write_prefix(root, &format!("{stem}.WRITE"), &prefix);
     let record = format!(
-        "{{\"codec_error\":{},\"file_fsync_error\":{},\"prefix_retention_error\":{},\"complete\":{}}}\n",
-        result_status(&returned), result_status(&sync), result_status(&retained),
-        returned.is_ok() && sync.is_ok() && retained.is_ok());
+        "{{\"codec_error\":{},\"file_fsync_error\":{},\"parent_fsync_error\":{},\"prefix_retention_error\":{},\"complete\":{}}}\n",
+        result_status(&returned), result_status(&sync), result_status(&parent_sync), result_status(&retained),
+        returned.is_ok() && sync.is_ok() && parent_sync.is_ok() && retained.is_ok());
     text_file(root, &format!("{stem}.WRITE.RESULT.json"), &record)?;
-    retained?; sync.map_err(|e| e.to_string())?;
+    retained?; sync.map_err(|e| e.to_string())?; parent_sync?;
     returned.map_err(|e| format!("CODEC_WRITE:{e:?}"))
 }
 #[derive(Default)]
 struct ZeroIo { reads: u64, writes: u64, flushes: u64 }
 impl Read for ZeroIo {
-    fn read(&mut self, _: &mut [u8]) -> std::io::Result<usize> { self.reads += 1; Ok(0) }
+    fn read(&mut self, _: &mut [u8]) -> std::io::Result<usize> {
+        self.reads += 1; Err(std::io::Error::other("FORBIDDEN_NONFRESH_READ"))
+    }
 }
 impl Write for ZeroIo {
-    fn write(&mut self, b: &[u8]) -> std::io::Result<usize> { self.writes += 1; Ok(b.len()) }
-    fn flush(&mut self) -> std::io::Result<()> { self.flushes += 1; Ok(()) }
+    fn write(&mut self, _: &[u8]) -> std::io::Result<usize> {
+        self.writes += 1; Err(std::io::Error::other("FORBIDDEN_NONFRESH_WRITE"))
+    }
+    fn flush(&mut self) -> std::io::Result<()> {
+        self.flushes += 1; Err(std::io::Error::other("FORBIDDEN_NONFRESH_FLUSH"))
+    }
 }
 fn codec_readbacks(root: &Path, case: &str, value: &Snapshot<'_>) -> Result<(), String> {
     let path = root.join("RETURNED.bin");
@@ -154,25 +178,39 @@ fn codec_readbacks(root: &Path, case: &str, value: &Snapshot<'_>) -> Result<(), 
             return Err("FIXED_TRUNCATION_REFUSAL".into());
         }
         let mut wp=WritePrefix::default(); wp.magic_confirmed=1;
+        let wp_before=wp.clone();
         let mut no=ZeroIo::default();
         let wr=retention::write_snapshot(&mut no,value,&mut wp);
         write_prefix(root,"NONFRESH_WRITE",&wp)?;
         text_file(root,"NONFRESH_WRITE.RESULT.json",&format!(
             "{{\"error\":{},\"reads\":{},\"writes\":{},\"flushes\":{}}}\n",
             result_status(&wr),no.reads,no.writes,no.flushes))?;
-        if !matches!(&wr,Err(retention::CodecError::Reentry))
+        text_file(root,"NONFRESH_WRITE.FULL_PREFIX_PAIR.json",&format!(
+            "{{\"before_debug\":{},\"after_debug\":{}}}\n",
+            quote(&format!("{wp_before:?}")),quote(&format!("{wp:?}"))))?;
+        let mut wp_without_rejection=wp.clone();
+        wp_without_rejection.rejected_reentry=wp_before.rejected_reentry;
+        let write_prefix_unchanged=format!("{wp_without_rejection:?}")==format!("{wp_before:?}");
+        if !write_prefix_unchanged || !matches!(&wr,Err(retention::CodecError::Reentry))
             || !wp.rejected_reentry || wp.magic_confirmed != 1 || wp.started
             || no.reads != 0 || no.writes != 0 || no.flushes != 0
             || wp.work != retention::CodecWork::default() {
             return Err("NONFRESH_WRITE_NO_IO".into());
         }
         let mut rp=ReadPrefix::default(); rp.parsed_bytes_in_current_payload=1;
+        let rp_before=rp.clone();
         let rr=retention::read_snapshot(&mut no,&mut rp, |_| Ok(()));
         read_prefix(root,"NONFRESH_READ",&rp)?;
         text_file(root,"NONFRESH_READ.RESULT.json",&format!(
             "{{\"error\":{},\"reads\":{},\"writes\":{},\"flushes\":{}}}\n",
             result_status(&rr),no.reads,no.writes,no.flushes))?;
-        if !matches!(&rr,Err(retention::CodecError::Reentry))
+        text_file(root,"NONFRESH_READ.FULL_PREFIX_PAIR.json",&format!(
+            "{{\"before_debug\":{},\"after_debug\":{}}}\n",
+            quote(&format!("{rp_before:?}")),quote(&format!("{rp:?}"))))?;
+        let mut rp_without_rejection=rp.clone();
+        rp_without_rejection.rejected_reentry=rp_before.rejected_reentry;
+        let read_prefix_unchanged=format!("{rp_without_rejection:?}")==format!("{rp_before:?}");
+        if !read_prefix_unchanged || !matches!(&rr,Err(retention::CodecError::Reentry))
             || !rp.rejected_reentry || rp.parsed_bytes_in_current_payload != 1 || rp.started
             || no.reads != 0 || no.writes != 0 || no.flushes != 0
             || rp.work != retention::ReadWork::default() {
@@ -262,13 +300,15 @@ fn main() {
         }
         std::fs::create_dir(path).map_err(|e|format!("CREATE_ONLY_OUTPUT:{e}"))?;
         output_owned=true;
+        File::open(path).and_then(|d|d.sync_all()).map_err(|e|format!("OUTPUT_DIRECTORY_FSYNC:{e}"))?;
+        sync_parent(path)?;
         run(&args,path)
     })();
     match result {
         Ok(record)=>{
             let retained=text_file(root.as_ref().expect("created output"),"NATIVE_RESULT.json",&record);
             if let Err(e)=retained {
-                eprintln!("FINAL_RECORD_ERROR:{e}"); std::process::exit(1);
+                stderr_message("FINAL_RECORD_ERROR",&e); std::process::exit(1);
             }
             print!("{record}");
             if std::io::stdout().flush().is_err(){std::process::exit(1);}
@@ -279,13 +319,13 @@ fn main() {
             if output_owned {
                 if let Some(root)=root.as_ref() {
                     if let Err(secondary)=text_file(root,"NATIVE_RESULT.json",&record) {
-                        eprintln!("FAILURE_RECORD_RETENTION_ERROR:{secondary}");
+                        stderr_message("FAILURE_RECORD_RETENTION_ERROR",&secondary);
                     }
                 }
             }
             // A failed create_new directory never acquires output ownership.
             // It therefore cannot append even a failure receipt to old output.
-            eprint!("{record}"); let _=std::io::stderr().flush();
+            stderr_message("NATIVE_FAILED_WITH_PREFIX",&error);
             std::process::exit(1);
         }
     }
