@@ -1,7 +1,7 @@
 {
   "schema": "hepta-coupled-dag-guard-public-qualification-v1",
   "scientific_identity": "wsp-coupled-dag-guard-public-20261201-4cbd-v1",
-  "status": "DRAFT",
+  "status": "FROZEN_FOR_ONE_CI_CONTROL_RUN",
   "input_scope": "Exactly three new source-defined public controls; no model, file-supplied graph, previous four-control module, uncertainty estimator, private input or world draw.",
   "source_files": {
     "checked_ratio.rs": {
@@ -298,12 +298,19 @@
     "source_preparation_CPU_not_measured": true
   },
   "qualification": {
-    "root_final_source_and_envelope_review_pending": true,
-    "root_GO_required": true,
+    "root_final_source_and_envelope_review_pending": false,
+    "root_GO_required": false,
     "compiler_invocations": 0,
     "control_processes": 0,
     "original_model_executions": 0,
-    "scope": "Source-only until a separate explicit GO; completed predecessor controls do not qualify new branches."
+    "scope": "Source-only until a separate explicit GO; completed predecessor controls do not qualify new branches.",
+    "root_final_review": {
+      "bytes": 3292,
+      "sha256": "40dc11454864786dd00da46e08c7f6d4ebd20baf62c070bb8a9d1700a8aeae48"
+    },
+    "root_GO_recorded": true,
+    "operational_sources_byte_for_byte_unchanged": true,
+    "source_draft_commit": "b57916b6572620a28f9d872848ba7452d946f62a"
   },
   "workflow": {
     "currently_active": false,

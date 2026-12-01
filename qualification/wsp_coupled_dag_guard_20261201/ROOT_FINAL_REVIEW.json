@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.coupled-dag.root-final-source-review.v1",
+  "recorded_utc": "2026-12-01 06:31:23 UTC",
+  "source_draft_commit": "b57916b6572620a28f9d872848ba7452d946f62a",
+  "draft_protocol": {
+    "bytes": 13468,
+    "sha256": "50aa27b4683a3a4cc77198a5a96f730e2dcb3ef95984ae164b6fc14c629b29b2"
+  },
+  "original_source_and_owner_unchanged": true,
+  "reviewed_sources": [
+    "coupled.rs",
+    "controls.rs",
+    "guard.rs",
+    "lib.rs",
+    "ci_once.py",
+    "PROTOCOL.json",
+    "workflow.inactive.yml"
+  ],
+  "reviewed_source_pins": {
+    "checked_ratio.rs": {
+      "bytes": 3295,
+      "sha256": "b6720643affc0d1f10b2f149db2bdd01c1b906cc3a5e9e762748c1f6e2639da3"
+    },
+    "ci_once.py": {
+      "bytes": 12255,
+      "sha256": "64b9015c13af36d0c0ab7cc1d809d521e6dd4faea6987f665eace1bb778cb009"
+    },
+    "controls.rs": {
+      "bytes": 17372,
+      "sha256": "ae75987f8513fdd886f2c4438af60982e4e37352db5d9001aa915def8e1051f8"
+    },
+    "coupled.rs": {
+      "bytes": 14784,
+      "sha256": "04e7b50684b95bce7407e9fe26399b8e0f8b146a755399c5c2344951970ac824"
+    },
+    "guard.rs": {
+      "bytes": 5588,
+      "sha256": "b69f01e4dbad89ca443e22a58fb2c221a8107667af95a266c16fc08471cf7b85"
+    },
+    "input.rs": {
+      "bytes": 9071,
+      "sha256": "3c2e5d4ad63d26336863b210b731bef6d0d867986180a60db3d0e8e421f40e8d"
+    },
+    "lib.rs": {
+      "bytes": 257,
+      "sha256": "e443c72111f004d07dd4b7f49b05cb0c380cc7225a66d407f7871b7512c2453b"
+    },
+    "owned_process.py": {
+      "bytes": 11037,
+      "sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214"
+    },
+    "workflow.inactive.yml": {
+      "bytes": 5451,
+      "sha256": "3b07a0dfc62d93d58359dca28d6b4dc82679d4fdd7e5d7a7dca6b16e323aba7e"
+    }
+  },
+  "findings": [
+    "Internal original certify to private VerifiedPair with immutable inputs; no caller certificate admitted.",
+    "Common physical action semantics remain external premises, with all verification/authorization flags false.",
+    "Signed interval products, old/new completion, checked arithmetic and retained prefixes match the restricted theorem.",
+    "New strict control explicitly checks both original envelopes are in forward topological row order.",
+    "Three new controls cover independent corners, signs/different actions, missing physical premise, new budget/upper overflow/final-return prefixes.",
+    "Original four-test module is absent; one compile and one three-test process only."
+  ],
+  "blocking_findings": [],
+  "authorization": {
+    "once_only": true,
+    "allowed_metadata_change": "Freeze status/qualification metadata and fill the exact protocol SHA into the reviewed inactive workflow; operational sources unchanged.",
+    "exact_head_branch": "research/wsp-coupled-dag-guard-20261201-4cbd",
+    "exact_repository": "TrillionniumFoundation/hepta-private-ci",
+    "run_number": 1,
+    "run_attempt": 1,
+    "compiler_invocations": 1,
+    "test_processes": 1,
+    "new_tests": 3,
+    "external_cpu_seconds": 50,
+    "external_wall_seconds": 85,
+    "free_bytes_required": 67108864,
+    "no_retry_on_failure_or_UNKNOWN": true,
+    "original_model_reads": 0,
+    "complete_original_package_and_independent_readback_required": true
+  },
+  "this_review_compilation_count": 0,
+  "this_review_control_count": 0
+}
