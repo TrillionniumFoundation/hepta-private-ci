@@ -180,6 +180,8 @@ pub use dev_memory_owner::DevMemoryOwnerStartupV1;
 pub use dev_memory_owner::DevMemoryOwnerStatusV1;
 #[cfg(unix)]
 pub use dev_memory_owner::prepare_dev_memory_current_owner_v1;
+#[cfg(unix)]
+pub use dev_memory_owner::serve_dev_memory_current_owner_v1;
 pub use error::AgentdError;
 pub use evidence_frontier::EvidenceRecoveryFrontierV1;
 pub use evidence_frontier::evidence_recovery_frontier_signing_bytes;

@@ -62,6 +62,8 @@ pub(super) struct Head {
     pub revision: u64,
     pub cut: CognitiveRecoveryAnchor,
     pub phase: Phase,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_ack: Option<AckReceipt>,
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -91,4 +93,75 @@ pub(super) fn signing_bytes<T: Serialize>(purpose: &str, body: &T) -> anyhow::Re
         "dev owner signing frame exceeds bound"
     );
     Ok(bytes)
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct Request {
+    pub domain: String,
+    pub config_sha256: Sha256Digest,
+    pub lease: Lease,
+    pub nonce: [u8; 32],
+    pub expected: Option<Head>,
+    pub action: Action,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(tag = "action", rename_all = "snake_case", deny_unknown_fields)]
+pub(super) enum Action {
+    Current,
+    Begin {
+        kind: Mutation,
+        operation_digest: Sha256Digest,
+    },
+    Check {
+        pending: Pending,
+    },
+    Ack {
+        pending: Pending,
+        cut: CognitiveRecoveryAnchor,
+        mutation_receipt_digest: Option<Sha256Digest>,
+    },
+    Revoke,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct AuthorityBinding {
+    pub config_sha256: Sha256Digest,
+    pub owner_uid: u32,
+    pub client_uid: u32,
+    pub lease: Lease,
+    pub token_sha256: Sha256Digest,
+}
+
+// This value travels only to the authenticated client over the private socket.
+// It must never implement Debug or appear in a status/operation receipt.
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct Grant {
+    pub statement: Signed<AuthorityBinding>,
+    pub token: String,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct Reply {
+    pub request: Request,
+    pub request_digest: Sha256Digest,
+    pub server_nonce: [u8; 32],
+    pub peer_uid: u32,
+    pub head: Head,
+    pub interrupted: bool,
+    pub grant: Option<Grant>,
+}
+
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct AckReceipt {
+    pub pending: Pending,
+    pub request_nonce: [u8; 32],
+    pub request_digest: Sha256Digest,
+    pub cut: CognitiveRecoveryAnchor,
+    pub mutation_receipt_digest: Option<Sha256Digest>,
 }

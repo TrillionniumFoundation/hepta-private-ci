@@ -1,5 +1,6 @@
 //! Explicit operator preparation for a separate development current-cut owner.
-//! This stage never grants Memory authority or restores a live observation.
+//! The explicit dev protocol never restores a live observation or grants ordinary
+//! Agentd a general Memory capability.
 
 use std::path::Path;
 use std::path::PathBuf;
@@ -9,8 +10,14 @@ use serde::Serialize;
 
 #[path = "dev_memory_owner_protocol.rs"]
 mod dev_memory_owner_protocol;
+#[path = "dev_memory_owner_server.rs"]
+mod dev_memory_owner_server;
 #[path = "dev_memory_owner_store.rs"]
 mod dev_memory_owner_store;
+#[path = "dev_memory_owner_transition.rs"]
+mod dev_memory_owner_transition;
+
+pub use dev_memory_owner_server::serve as serve_dev_memory_current_owner_v1;
 
 use dev_memory_owner_protocol::Head;
 use dev_memory_owner_protocol::Lease;

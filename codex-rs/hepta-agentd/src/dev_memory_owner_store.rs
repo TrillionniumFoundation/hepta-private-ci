@@ -147,6 +147,7 @@ impl Store {
                         revision: 1,
                         cut: config.initial_cut.clone(),
                         phase: Phase::Ready,
+                        last_ack: None,
                     },
                 }
             }
