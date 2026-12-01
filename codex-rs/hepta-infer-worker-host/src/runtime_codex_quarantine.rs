@@ -742,7 +742,7 @@ mod tests {
             QuarantineResolutionDispositionV1::AuthorizeNewOperation,
         );
         let constraints = proposal.new_operation_constraints.as_mut().unwrap();
-        constraints.operation_id = quarantine.operation_id.clone();
+        constraints.operation_id = quarantine.operation_id;
         assert!(matches!(
             proposal.signing_bytes(),
             Err(QuarantineProtocolError::UnsafeNewOperation)

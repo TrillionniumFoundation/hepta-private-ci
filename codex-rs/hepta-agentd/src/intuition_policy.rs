@@ -1083,4 +1083,4 @@ mod tests {
 
 #[cfg(test)]
 #[path = "shared_terminal_runtime_tests.rs"]
-mod shared_terminal_runtime_tests;
+pub(crate) mod shared_terminal_runtime_tests;
