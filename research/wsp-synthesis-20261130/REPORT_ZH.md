@@ -424,21 +424,50 @@ $$
 | 该候选的独立收益 | 前缀补充分析实际失败，不能采用；两个最坏例已完成动作与权重贡献诊断，但尚无经独立检验的修复；原8192未知后缀不是继续宣传改善的理由 |
 | 原8192全家族终态 | 原103–127批唯一后续调用未恢复；保留未知身份，不替代重跑 |
 | 更广编辑域及新候选泛化 | 657行、32实际初值和明确B0头家族的原图目标上界已闭合，原预算仍不通过；新候选尚需独立世界对比，不能扩大到任意表示、Belief或金融全局最优 |
-| First-Passage/Reset与真实双通道修复 | 事件定义及历史缺失条件已证明，尚无当前checkpoint同其余条件固定的因果权重修复收益 |
+| First-Passage/Reset与真实双通道修复 | Rust公开机制的40项精确策略检查已通过，证明丢失事件历史时读出编辑存在上限；尚无当前checkpoint同其余条件固定的因果修复收益 |
 | 真正前瞻的Laya/交易收益 | 现有10条历史行不等于未来窗口；最新只读权重身份已确认，但没有前瞻收益资格 |
 | joint A/B完整新增逐行包 | 原实际计算聚合及身份保存，但环境丢失后的完整新增包和独立读回尚未恢复 |
-| 更强恢复生命周期 | 同owner恢复与异owner拒绝已有实证；新冷崩溃/跨会话保证仍不能外推 |
+| 更强恢复生命周期 | 完整公开F32事务在新HTTP进程中的同凭据恢复及异凭据拒绝已实际通过；发布中途突然退出、实际Fixed-B冷恢复和live rollback仍未验收 |
 | Agent电路理解与规划能力 | 小型公开电路有实际单偏置正例；未完成新的盲测发现、与确定性编译器及同预算随机搜索的全面比较 |
 
-### 8.6 本轮新增代码、环境中断与云任务核对
+### 8.6 新五头研究：执行控制已实际通过，独立质量尚未揭晓
 
-截至本次补充，新的五头独立研究只有已保存的源和草案协议，尚无新随机抽样、模型执行或质量结果。[源提交5f68c9](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/5f68c964f13756b6d4766cd82b603386931f1f9e/qualification/wsp_fixed48_fresh5_20261201)固定KEEP、旧EDIT、两个旧GD和新FIXED48，先完整128 IID＋128 OOD；任何预先定义的严重退化均终止后续确认。旧四头原预算与新B0研究域单独报告，两个按完整解析图选择整项策略的guard也单独报告，不冒充静态网络泛化。
+新研究固定 KEEP、旧 EDIT、GD128_FULL、GD128_EIGHTH 和新 FIXED48。前四头仍用原预算，新候选的 B0 家族单独标识；不能把更大的允许编辑域解释成同预算优越性。最初完整完成 128 IID＋128 OOD，之后按预先固定的均值与严重退化标准决定是否进入确认。已固定的完整解析图 guard 另行记账，它依赖图的可用性，不能充当静态网络的泛化结果。
 
-[Python首达机制源](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/327fd7a810e2b4d77ee5cd878fb34389556ec41e/qualification/wsp_first_hit_memory_mechanism_20261201)已冻结但未执行。它独立比较普通物理转移与带历史事件的联合过滤，设置三种读出、两档观测成本和40项有限策略期望。随后安排的小型Rust实现属于独立明确的公开机制研究，不能把Python计划写成实际通过。
+[四项公开执行控制](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/4eae4a4b436bafd9c809c4537c6859ef4c4c71cd/qualification/wsp_fixed48_fresh5_20261201/evidence/public_controls_r1)在唯一 run 46575095132、attempt 1 中全部通过：前置拒绝终止且不重放旧 claim；最初八批与后续平衡批次准入；guard 语义及尾部统计超时后保留已返回前缀；第五臂失败时保留真实写盘、fsync 和帧编码的完整前缀。该控制实际提交了 32 个制造世界、1376 个 checkpoint ACK，但模型、H、DP、solver 和科学随机源调用均为零。不能将制造数据的通过计为五头实验质量通过。
 
-[HTTP冷恢复控制源](https://github.com/TrillionniumFoundation/hepta-runtime/tree/1d41f2454a11aa675f9bcee35932a4cea46d1a04/qualification/renewal_authenticated_cold_recovery_20261201)使用240字节公开F32样例、原已验证release ELF和真实凭据作用域；它拟检验已完成事务在原进程退出后的新进程恢复。本文这一版仍记为未执行，不能代替发布中途崩溃或实际Fixed-B冷恢复资格。
+完整 525491 字节原 artifact 的 SHA-256 为 `e4fb23adcbd845bc28b8430d1ff1485ac7d92f3e1395ce61b6128be4f595a97d`。独立只读 run 46576479925 检查了全部347成员，随后独立 V8 解压、CRC32 与 SHA256 逐一相同。原子写盘控制的 suite CPU 为0.936302025秒，完整 waited child 为1.22788秒，外层观察者另为0.092671492秒；层级内耗时不重复累加。独立读回0.068059025 CPU秒与0.941767993墙钟秒单列。新真实五头研究仍为零科学执行、零新 entropy，必须先完成私有输入传递、云数值 profile 和五个 KEEP 对照身份核验。
 
-主执行环境在这些新研究启动前失联。Colab最近正式只读检查仍为AUTH_KEYRING_LOCKED。Kaggle原437请求的本地账本已完整追回且身份hash与原记录一致，仍为UNKNOWN/MAY_HAVE_BEEN_SENT、无原始version/session；随后正式核对调用本身返回launch_unknown，未获得可用终态。新的[云核对摘要](CLOUD_RECONCILIATION.safe.json)保留这一区别：恢复了账本，不等于恢复了实验结果。未重复提交未知科学调用。
+### 8.7 Rust 事件记忆：精确机制边界已经执行
+
+[独立完整结果](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/ac1b753ac684f000e21888a6d8df5f5aaf17204f/qualification/wsp_first_hit_memory_rust_20261201/evidence/independent_archive_readback_20261201)来自唯一 run 46574504731、attempt 1。它用 checked-i128 有理数实现双状态 CTMC 的事件联合过滤与线性读出，并用独立普通路径原子枚举核对全部40个有限策略期望。目标是“预测正确奖励+1、错误−1，再扣READ费用”，不是准确率或金融收益。
+
+| 观测成本 | 终点读出 | 只对已压缩表示改读出 | 保留事件历史的联合读出 |
+|---|---|---|---|
+| 1/8 | SKIP，7/16 | SKIP，1/2 | READ，19/32 |
+| 1/4 | SKIP，7/16 | SKIP，1/2 | SKIP，1/2 |
+
+未扣观测费用的完整历史最优价值为23/32；任何只依赖当前状态的策略均不超过1/2，严格信息缺口为7/32。该结论覆盖对同一个已压缩表示的任意读出权重、梯度训练和随机化策略。它并不证明现有85维输入或H49已经发生这种压缩；此前实际H49别名检查也没有找到“相同表示却必须选不兼容最优动作”的例子。相应工程决策是先核验信息是否存在，再决定改读出权重还是改状态 schema。
+
+公开控制还区分三类操作：物理状态 reset 保留“本轮曾触达”事件位；新 episode 重新初始化事件；瞬时传感器修复不抹除事件记忆。本例瞬时传感器操作并不等同于原 Hepta 会推进时间的完整 REPAIR 动作。原Python/SciPy机制计划仍未执行，不能将这次Rust执行归到它名下。
+
+科学体 CPU 0.002241秒、墙钟0.004446962秒；编译0.919464 CPU秒、32.743055149墙钟秒；整条外部 waited 链1.330283966 CPU秒、33.212007411墙钟秒，彼此是包含关系。原模型读取、梯度、随机采样均为零。原 artifact 1225004字节，SHA-256 `64dde605c4871e0c1105df74983cd178cbb4d2322873402eadd3ea64bbfac100`；独立读回全部6个外层和24个内层成员、编译源码与日志原字节一致，读回CPU0.070535646秒。最终写出尾部及平台 checkout/upload CPU 未测，不补造总成本。[原始ZIP的19块完整保留](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fdb9465705c350a9b8116acf426f3d7f5bfa6427/qualification/wsp_first_hit_memory_rust_20261201/evidence/public_artifact_original_20261201)已完成逐块Git读回和合并全字节SHA核对，无需重启原科学执行。
+
+### 8.8 完整事务的公开 HTTP 冷恢复已通过
+
+[原release ELF的实际冷恢复结果](https://github.com/TrillionniumFoundation/hepta-runtime/tree/7841cc321d77a35d45bb3d05986b5d815a474685/qualification/renewal_authenticated_cold_recovery_20261201/evidence/actual_20261201)在唯一 run 46573925223 中通过10项生命周期门槛。240字节公开F32模型只把一个权重1改为2，完整候选与逆变换逐字节核对；完成事务后终止并回收原服务器，删除原样例源文件，保留session快照。新进程使用原测试凭据恢复同一已完成journal两次，身份与逆变换稳定；另一个测试凭据被精确拒绝，全部保留字节未变。三个服务器均退出并确认回收。
+
+该实验复用 SHA-256 为 `4d51ff7a1361b8dac765ff83e9488e36871aa0a8d3bdff716102b8ded086dfb8` 的原release ELF，未重编译。控制器自身CPU0.527242221秒，其完整waited外部过程CPU0.568415秒，两者互斥；其他owner/server数值嵌套在其中。完整60384字节artifact及全部18个外层、112个内层成员已经独立读回。独立reader CPU0.111964431秒；封包、上传和最终清理尾部未测。
+
+这里证明的是**完整事务之后、保留快照条件下的新进程恢复**。SIGTERM发生在事务完成之后，逆变换此前已经存在。发布中途突然退出、实际Fixed-B冷恢复、实时交易回滚与真实用户身份均未获得这次实验资格。下一源码接点固定在inverse reserve和candidate rename/root fsync之后、outcome之前；新增research feature的binary身份必须另行核验，不能倒推成原release已有保证。
+
+### 8.9 当前模型宿主机、源数据与云路径
+
+12月1日04:33–04:34 UTC的[只读源状态摘要](CURRENT_SOURCE_OBSERVATION.safe.json)显示运行训练0、准入0，控制状态为HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE。可用内存2105765888字节，低于8589934592字节准入线；该观测没有证明是哪一个进程导致内存压力。当前feed段208条失败、0条QUOTE，失败码均为SOCKET_CONNECT_FAILED；源窗口0可用、24不可用，最后已记录权威quote约26.98天前。44个完成的训练记录尚无forward trial，已有历史评价拒绝也不是本次WSP质量结果。
+
+同一只读采样中，execution服务以退出码6反复启动，报告IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID；gateway报告TOOL_GATEWAY_EXECUTION_EVENT_READINESS_TIMEOUT和connect failed。公开源中的这个execution错误覆盖不止一种拒绝分支，当前没有定位到具体哪个OMS/baseline事件触发，也未证明该源提交等于当前部署binary。因此只能确定数据与执行启动受阻，不能据此认定权重导致收益问题。未改变服务、风险保持状态或broker指令。04:34审计没有重新计算checkpoint哈希，原权重身份仍以此前完整哈希核验为准。
+
+主执行环境失联及随后V8替换均保留为平台事实；已持久Git原件无需重算。Colab此前正式检查为AUTH_KEYRING_LOCKED。Kaggle原437请求的完整本地账本仍为UNKNOWN/MAY_HAVE_BEEN_SENT，没有原version/session，其正式核对调用也尚无权威终态。另两个已有配置账户在04:01的正式token introspection均返回auth ready，但这只说明认证可用，不保证分配、CPU额度或新实验已启动。详见[云核对摘要](CLOUD_RECONCILIATION.safe.json)。新的私有Dataset与云数值资格在独立身份下推进；原未知调用不重发。
 
 ## 9. 对 Agent 方法论的具体约束
 

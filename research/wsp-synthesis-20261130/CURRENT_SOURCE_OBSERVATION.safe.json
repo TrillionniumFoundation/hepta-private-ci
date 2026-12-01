@@ -1,0 +1,110 @@
+{
+  "schema": "hepta-wsp-current-source-observation-safe-v1",
+  "observation_utc": "2026-12-01T04:33:00Z/2026-12-01T04:34:37.039858Z",
+  "scope": "Prior complete read-only observations from the configured model host; source health and execution startup, not new model-quality results.",
+  "training": {
+    "running": 0,
+    "admitted": 0,
+    "completed": 114,
+    "failed": 2,
+    "completed_without_forward_trial": 44,
+    "control_state": "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE",
+    "forward_trials_active": 0,
+    "mem_available_bytes": 2105765888,
+    "admission_floor_bytes": 8589934592,
+    "swap_free_bytes": 135168,
+    "full_psi_avg10": 1.32,
+    "full_psi_avg60": 1.17,
+    "root_cause_of_host_pressure_proven": false
+  },
+  "feed": {
+    "collector_process": "RUNNING",
+    "current_segment_failure_rows": 208,
+    "current_segment_quote_rows": 0,
+    "failure_code": "SOCKET_CONNECT_FAILED",
+    "data_state": "CAPTURE_UNAVAILABLE"
+  },
+  "source_readiness": {
+    "usable": 0,
+    "unusable": 24,
+    "decision": "HOLD_NEW_FUSION_WINDOW",
+    "status": "STALE_HOLD_HEARTBEAT",
+    "last_authoritative_quote_unix_ms": 1793768352990,
+    "observed_age_ms": 2331247065,
+    "reasons": [
+      "INSUFFICIENT_COMPLETE_HISTORY_SPAN",
+      "LATEST_AUTHORITATIVE_QUOTE_NOT_FRESH",
+      "INSUFFICIENT_ENDPOINT_AND_PATH_COVERAGE"
+    ],
+    "new_fresh_quote_obtained": false
+  },
+  "execution_startup": {
+    "unit_scope": "user",
+    "state": "activating/auto-restart",
+    "observed_exit_status": 6,
+    "observed_restart_counters": [
+      125,
+      126,
+      127
+    ],
+    "native_startup_hold": "BLOCK_RISK_INCREASE_ONLY",
+    "broker_orders_in_captured_startup_events": 0,
+    "error_code": "IB_FX_CASH_RESTART_CATCHUP_EXECUTION_INVALID",
+    "specific_rejection_branch_proven": false
+  },
+  "gateway": {
+    "process_active_does_not_establish_readiness": true,
+    "error_code": "TOOL_GATEWAY_EXECUTION_EVENT_READINESS_TIMEOUT",
+    "reason": "connect failed",
+    "observed_exit_status": 7,
+    "observed_restart_counters": [
+      16,
+      17,
+      18
+    ]
+  },
+  "prior_complete_original_readback": {
+    "control_status": {
+      "bytes": 24988,
+      "sha256": "6f1e9444a359b11c1c022128cf04c8bec6deb2dbf7dcbe92a2193d602f26310c"
+    },
+    "evaluation_status": {
+      "bytes": 2893,
+      "sha256": "d943887341f41351d196e09f9944b4ba689a2bb8d34fd71b6e5f76be1660c2c6"
+    },
+    "input_status": {
+      "bytes": 2837,
+      "sha256": "64edad94b69eaed5c97fb53ad274fd438cb12a917ce6ecad5e53b4bbb879920f"
+    },
+    "readiness_status": {
+      "bytes": 46452,
+      "sha256": "23bd0f5e43f4ece0c5ccd07b4e65411fa72055d78f0cdac050891c4c8e9e8d2a"
+    },
+    "journal_wrapper_stdout": {
+      "bytes": 58909,
+      "sha256": "f6e8f613a7994b90965d602244ab9777c7d224ce7d339d9a645550f640b29795"
+    },
+    "execution_journal": {
+      "bytes": 34311,
+      "sha256": "dfd2aff378a5106d7e10b71d2a202d6a2212d19c41952fa7a0756b7d3bd2b637"
+    },
+    "gateway_journal": {
+      "bytes": 16443,
+      "sha256": "63b36385a514a446aa8c6ca9f26ebe24d810980382a65de4147dcfac7ee6cc5d"
+    }
+  },
+  "retention": "Original journal wrapper remains an existing durable remote job. Full original files were read and hashed before transient V8 replacement; this safe projection does not claim a new private archive was persisted.",
+  "source_inference": {
+    "repository": "TrillionniumFoundation/heptatrader",
+    "commit": "ffec655e69c610e0c4af41c00e3565e84edeb940",
+    "file": "HeptaTrade/execution/ib_paper_fx_cash_restart_catchup.cpp",
+    "same_error_has_multiple_possible_branches": true,
+    "deployed_binary_equivalence_established": false
+  },
+  "new_checkpoint_hash_audit": false,
+  "new_model_executions": 0,
+  "new_order_commands": 0,
+  "service_mutations": 0,
+  "production_adoption": false,
+  "private_paths_usernames_credentials_raw_market_rows_included": false
+}
