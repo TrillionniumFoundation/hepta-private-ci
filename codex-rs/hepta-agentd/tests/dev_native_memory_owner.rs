@@ -231,7 +231,9 @@ async fn dev_native_memory_real_owner_serializes_writes_and_revokes() -> anyhow:
             .any(|value| value["mutation"]["receipt_sha256"] == acknowledged.as_str())
     );
     assert!(stored.iter().any(|value| value["cut"] == cut_value));
-    client.cognitive_context("Synthetic".to_string(), 8).await?;
+    client
+        .cognitive_context("Synthetic".to_string(), /*limit*/ 4)
+        .await?;
     assert_eq!(owner.current().await?, current);
     let revoked = owner.revoke(current.clone())?;
     assert_eq!(revoked.phase, Phase::Revoked { interrupted: None });
