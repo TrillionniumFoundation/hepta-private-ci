@@ -80,6 +80,14 @@ def run(output):
             "codex-rs/exec-server/src/rpc.rs", "codex-rs/exec-server/src/client_recovery.rs",
             "codex-rs/exec-server/src/server/handler.rs",
             "codex-rs/exec-server/src/server/session_registry.rs",
+            "codex-rs/exec-server/BUILD.bazel",
+            "codex-rs/bwrap/Cargo.toml", "codex-rs/bwrap/build.rs",
+            "codex-rs/linux-sandbox/src/bundled_bwrap.rs",
+            "codex-rs/linux-sandbox/src/launcher.rs",
+            "codex-rs/windows-sandbox-rs/Cargo.toml",
+            "codex-rs/windows-sandbox-rs/src/helper_materialization.rs",
+            "codex-rs/windows-sandbox-rs/src/setup.rs",
+            ".github/workflows/rust-ci-full-nextest-platform.yml",
             "qualification/session-resume-20261201-fadf/run_ci.py",
             ".github/workflows/hepta-session-resume-qualification.yml",
         ]
@@ -90,6 +98,54 @@ def run(output):
         command("rust-version", ["rustc", "--version", "--verbose"])
         command("just-version", ["just", "--version"])
         command("nextest-version", ["cargo", "nextest", "--version"])
+        # Cargo's scoped package tests do not stage the sibling resources that
+        # the original Bazel test_data/package layout supplies to child helpers.
+        if platform.system() == "Linux":
+            packages = ["codex-bwrap", "codex-linux-sandbox"]
+            names = ["bwrap", "codex-linux-sandbox"]
+        elif platform.system() == "Windows":
+            packages = ["codex-windows-sandbox", "codex-exec-server"]
+            names = ["codex-windows-sandbox-setup", "codex-command-runner", "codex-fs-helper"]
+        else:
+            raise RuntimeError("this qualification declares only Linux and Windows")
+        argv = ["cargo", "build", "--locked", "--manifest-path", "codex-rs/Cargo.toml",
+                "--message-format=json-render-diagnostics"]
+        for package in packages:
+            argv.extend(["-p", package])
+        for name in names:
+            argv.extend(["--bin", name])
+        build = command("original-runtime-helpers", argv)
+        executables = {}
+        for line in build.splitlines():
+            if not line.startswith("{"):
+                continue
+            item = json.loads(line)
+            if item.get("reason") == "compiler-artifact" and item.get("executable"):
+                name = item["target"]["name"]
+                if name in names:
+                    if name in executables:
+                        raise RuntimeError("duplicate helper build artifact: " + name)
+                    executables[name] = Path(item["executable"]).resolve(strict=True)
+        if set(executables) != set(names):
+            raise RuntimeError("Cargo did not report every required helper executable")
+        helpers = []
+        for name, executable in sorted(executables.items()):
+            raw = executable.read_bytes()
+            # Test executables live in deps; setup/runner/fs-helper must be
+            # siblings in the resources directory, not merely present on PATH.
+            resource = executable.parent / "deps" / "codex-resources" / executable.name
+            resource.parent.mkdir(parents=True, exist_ok=True)
+            with resource.open("xb") as stream:
+                stream.write(raw)
+            resource.chmod(executable.stat().st_mode)
+            if resource.read_bytes() != raw:
+                raise RuntimeError("staged helper differs from its Cargo output")
+            helpers.append(dict(name=name, built=str(executable), staged=str(resource),
+                                bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()))
+        save(output / "RUNTIME_HELPERS.json", dict(source=head, helpers=helpers,
+                                                  production_policy_changed=False))
+        if "bwrap" in executables:
+            command("original-bwrap-version", [str(executables["bwrap"]), "--version"])
         tests = command("original-full-package", [
             "just", "test", "-p", "codex-exec-server", "--retries", "0",
             "--test-threads", "2", "--status-level", "pass",
@@ -120,7 +176,7 @@ def run(output):
             tests_after_fix_fmt=False, model_calls=0, learning_or_reward_claim=False,
         ))
         save(output / "MANIFEST.json", {
-            str(path.relative_to(output)): dict(bytes=path.stat().st_size,
+            path.relative_to(output).as_posix(): dict(bytes=path.stat().st_size,
                                                sha256=hashlib.sha256(path.read_bytes()).hexdigest())
             for path in sorted(output.rglob("*")) if path.is_file()
         })
