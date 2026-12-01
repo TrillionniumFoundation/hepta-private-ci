@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.cifar5.public-data-transfer-plan.v1",
+  "status": "DRAFT",
+  "source": {
+    "bytes": 9319,
+    "sha256": "fd1ff0fcb18db61e5ae9d91ca0ecbe8194998edce1312f650aebc766336b843a"
+  },
+  "url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+  "archive_md5": "c58f30108f718f92721af3b95e74349a",
+  "member": "cifar-10-batches-py/test_batch",
+  "test_md5": "40351d587109b95175f43aff81a1287e",
+  "limits": {
+    "self_cpu_seconds": 60,
+    "cooperative_wall_seconds": 300,
+    "socket_seconds": 30,
+    "archive_cap_bytes": 268435456,
+    "tar_payload_cap_bytes": 268435456,
+    "test_cap_bytes": 67108864,
+    "free_bytes": 536870912,
+    "read_chunk_bytes": 1048576
+  },
+  "entry_rlimits": {
+    "cpu": [
+      60,
+      65
+    ],
+    "address_space": 1073741824,
+    "file_size": 268435456
+  },
+  "whole_transfer": {
+    "cpu": 70,
+    "wall": 330,
+    "required_external_wait4": true
+  },
+  "authenticated_source_premise": {
+    "repository": "pytorch/vision",
+    "commit": "4174d08e42fb04453a373a1208bb086913347adf",
+    "path": "torchvision/datasets/cifar.py",
+    "bytes": 5784,
+    "sha256": "0a2d6786e8e9d1e9bc7db0664d0185bc14fb22c6733e8ee6dde750038b6ed835"
+  },
+  "first_request_not_yet_sent": true,
+  "anonymous": true,
+  "redirects": 0,
+  "retries": 0,
+  "mirrors": 0,
+  "downloaded_array_decodes": 0,
+  "extract_only_regular_fixed_member": true,
+  "training_data_array_decodes": 0,
+  "partial_retained": true,
+  "md5_not_misrepresented_as_sha256": true,
+  "actual_whole_sha256": null,
+  "actual_whole_bytes": null
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.cifar5.source-origins.v1",
+  "status": "DRAFT_SOURCE_ONLY",
+  "sources": {
+    "author/quant.py": {
+      "repository": "urbste/weight-space-programming-ptq",
+      "ref": "6d5f1385a22b5f61395f4fe7a9d39f48405a6dd8",
+      "path": "quant.py",
+      "bytes": 3409,
+      "sha256": "0d17e88faf172f091dae5e89e8ea6f22adcf65f22f94edd3e1dfc8fe2d0704fc"
+    },
+    "author/data.py": {
+      "repository": "urbste/weight-space-programming-ptq",
+      "ref": "6d5f1385a22b5f61395f4fe7a9d39f48405a6dd8",
+      "path": "data.py",
+      "bytes": 1493,
+      "sha256": "649b45402dd2354ac27256d85e4e527689989a2d9c99d504dccfb336cdc60cc8"
+    },
+    "author/evaluate.py": {
+      "repository": "urbste/weight-space-programming-ptq",
+      "ref": "6d5f1385a22b5f61395f4fe7a9d39f48405a6dd8",
+      "path": "evaluate.py",
+      "bytes": 1174,
+      "sha256": "773bad4596bf716a0a6846cc78f3483d21fad36a8afb40dd97de850bbc473cee"
+    },
+    "author/LICENSE": {
+      "repository": "urbste/weight-space-programming-ptq",
+      "ref": "6d5f1385a22b5f61395f4fe7a9d39f48405a6dd8",
+      "path": "LICENSE",
+      "bytes": 1070,
+      "sha256": "0d7a9cd9546e7f4077f4ac45245f0c37719abbdfd4cd0d881440858db78b4135"
+    }
+  },
+  "official_CIFAR_metadata": {
+    "repository": "pytorch/vision",
+    "ref": "4174d08e42fb04453a373a1208bb086913347adf",
+    "path": "torchvision/datasets/cifar.py",
+    "bytes": 5784,
+    "sha256": "0a2d6786e8e9d1e9bc7db0664d0185bc14fb22c6733e8ee6dde750038b6ed835",
+    "archive_url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+    "archive_md5": "c58f30108f718f92721af3b95e74349a",
+    "test_batch_md5": "40351d587109b95175f43aff81a1287e",
+    "archive_bytes": null,
+    "archive_sha256": null
+  },
+  "completed_endpoint_lineage": {
+    "evidence_commit": "58cc4f5c5d0c055fdf6802bd9e8a68d1369e338f",
+    "journal": {
+      "bytes": 18140617,
+      "sha256": "93b21cb30b75a4c4526ed6dbf56218dce619b3fc0c8678dba3712889593cca6c"
+    },
+    "package": {
+      "bytes": 2692208,
+      "sha256": "fc491db3ff268187b105534f975375ad236b219a87b1f7d41c937c8096cda082"
+    },
+    "science_archive": {
+      "bytes": 1192784,
+      "sha256": "a30928a5c9d3d868b1b3a02277f7427dc478cad20d23daae38aa35940247d2a2"
+    },
+    "science_result": {
+      "bytes": 2834,
+      "sha256": "d58ec5bad54cbc0cb8d149e92cb92f9b2e0f82574d82acdf824735def9082d4e"
+    },
+    "source_commit": "2833abd746ee85fedb0506e6064891e22673d7d0"
+  },
+  "new_scientific_adapter": [
+    "source/support.py",
+    "source/saved_inputs.py",
+    "source/author_forward.py",
+    "source/evaluate_saved.py",
+    "source/run.py"
+  ],
+  "byte_only_recovery_scope": "Full source packet, archive/member CRC/SHA, original journal record selection and base64 payload hashes; zero ndarray decode or new arithmetic.",
+  "scientific_AST_parse_only": true,
+  "scientific_source_execution": false
+}

@@ -1,0 +1,283 @@
+{
+  "schema": "hepta.cifar5.fixed-public-replay.v1",
+  "status": "DRAFT",
+  "actual_status": "NOT_RUN",
+  "semantic_identity": "wsp-public-cifar-five-arm-20261201-4cbd-v1",
+  "predecessor": {
+    "semantic_identity": "wsp-public-ptq-weight-only-local-4cbd-v1",
+    "source_commit": "2833abd746ee85fedb0506e6064891e22673d7d0",
+    "evidence_commit": "58cc4f5c5d0c055fdf6802bd9e8a68d1369e338f",
+    "science_result": {
+      "bytes": 2834,
+      "sha256": "d58ec5bad54cbc0cb8d149e92cb92f9b2e0f82574d82acdf824735def9082d4e"
+    },
+    "package": {
+      "bytes": 2692208,
+      "sha256": "fc491db3ff268187b105534f975375ad236b219a87b1f7d41c937c8096cda082"
+    },
+    "do_not_reexecute_quantization_or_edit": true
+  },
+  "source_files": {
+    "source/support.py": {
+      "bytes": 3896,
+      "sha256": "deb9387224838141cd0f26855bd3763493d84c95a5f5abe0bdfa0e3558e5ac83"
+    },
+    "source/saved_inputs.py": {
+      "bytes": 6578,
+      "sha256": "03b9562f013e56c9e79e63ec479a3515afdcfe4f9608d540dd04879c672b2e33"
+    },
+    "source/author_forward.py": {
+      "bytes": 2751,
+      "sha256": "0de01ce90c5a6d53056bdd557beb7c9ca7c05a8e738ba5994e879522be28bcf5"
+    },
+    "source/evaluate_saved.py": {
+      "bytes": 7815,
+      "sha256": "15ef184a94900d5e3470806e8a343f1616fc0c4cc33c7cb58ec21187ca90ebb1"
+    },
+    "source/run.py": {
+      "bytes": 10593,
+      "sha256": "657d2d29b16bf7641ffce90eefd4fe23278409c841693c2f07e20eabb51b07b0"
+    },
+    "author/quant.py": {
+      "bytes": 3409,
+      "sha256": "0d17e88faf172f091dae5e89e8ea6f22adcf65f22f94edd3e1dfc8fe2d0704fc"
+    },
+    "author/data.py": {
+      "bytes": 1493,
+      "sha256": "649b45402dd2354ac27256d85e4e527689989a2d9c99d504dccfb336cdc60cc8"
+    },
+    "author/evaluate.py": {
+      "bytes": 1174,
+      "sha256": "773bad4596bf716a0a6846cc78f3483d21fad36a8afb40dd97de850bbc473cee"
+    }
+  },
+  "author": {
+    "repository": "urbste/weight-space-programming-ptq",
+    "commit": "6d5f1385a22b5f61395f4fe7a9d39f48405a6dd8",
+    "license": "MIT",
+    "unchanged_functions": {
+      "quant.py": [
+        "conv3x3",
+        "relu",
+        "maxpool2",
+        "forward_folded"
+      ],
+      "data.py": [
+        "_load_batches",
+        "normalize"
+      ],
+      "evaluate.py": [
+        "predict"
+      ]
+    },
+    "unchanged_data_assignments": [
+      "MEAN",
+      "STD",
+      "CLASSES"
+    ],
+    "entry_imports_author_main": false,
+    "data_open_binding": "one BytesIO of the authenticated original test_batch bytes; unchanged _load_batches function body",
+    "evaluation_wrapper": "retains each complete returned logits frame before original predict argmax and concatenate; wraps conv only to count attempts/returns"
+  },
+  "arms": [
+    "FP32",
+    "RTN",
+    "P2_STORED",
+    "DET_CONV",
+    "DET_CONV_FC"
+  ],
+  "endpoints_manifest": {
+    "bytes": 8535,
+    "sha256": "a5112d08a06260c0eaeb25b4091397e8635e3e3a26752b4cdb9c62670609a08c"
+  },
+  "endpoint_package": {
+    "bytes": 208112,
+    "sha256": "55de610bfab6d1f7c9c7753b93a2daa295cfc6e339e63767ebb2836ba63bce17"
+  },
+  "endpoint_files": {
+    "FP32.record.jsonl": {
+      "bytes": 110822,
+      "sha256": "262c2ec88e0e19bfd3e78ce8db1f27e3a4b30aa332b48860d29eda7ee0c3658c"
+    },
+    "RTN.record.jsonl": {
+      "bytes": 110804,
+      "sha256": "d9950d4c8f0dbca60091e7fb85b801569518f9ca9aa557e295568a350752ec7d"
+    },
+    "P2_STORED.record.jsonl": {
+      "bytes": 110810,
+      "sha256": "f10fef30ba33d857647ecc88f34edb99d201a1ab352c62bee1d926790287a6e9"
+    },
+    "DET_CONV.record.jsonl": {
+      "bytes": 110809,
+      "sha256": "bbdeb0581fd8db59f15dde2a24c4c79d1eda8bb76004c915c016b5f879ae50ba"
+    },
+    "DET_CONV_FC.record.jsonl": {
+      "bytes": 110812,
+      "sha256": "b5e5b0c3d482bd9ec8590d67b875c74d64f46e652d3c7ba98378106a5fb9edd3"
+    }
+  },
+  "word_scope": {
+    "shape_by_layer": {
+      "conv1": [
+        8,
+        3,
+        3,
+        3
+      ],
+      "conv2": [
+        16,
+        8,
+        3,
+        3
+      ],
+      "conv3": [
+        32,
+        16,
+        3,
+        3
+      ],
+      "conv4": [
+        48,
+        32,
+        3,
+        3
+      ],
+      "fc": [
+        10,
+        48
+      ]
+    },
+    "arrays": 50,
+    "weights_per_arm": 20280,
+    "biases_per_arm": 114,
+    "serialization": "original little-endian float32 C bytes",
+    "reconstruction": "np.frombuffer views only; no numeric conversion, quantizer, edit or dequantization",
+    "before_after_protection": "every saved parameter/bias word before and after every arm, original record bytes and source bytes after run"
+  },
+  "data": {
+    "url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+    "archive_md5": "c58f30108f718f92721af3b95e74349a",
+    "member": "cifar-10-batches-py/test_batch",
+    "member_md5": "40351d587109b95175f43aff81a1287e",
+    "official_identity_source": {
+      "repository": "pytorch/vision",
+      "commit": "4174d08e42fb04453a373a1208bb086913347adf",
+      "path": "torchvision/datasets/cifar.py",
+      "bytes": 5784,
+      "sha256": "0a2d6786e8e9d1e9bc7db0664d0185bc14fb22c6733e8ee6dde750038b6ed835"
+    },
+    "authoritative_preknown_sha256": null,
+    "authoritative_preknown_extent": null,
+    "observed_sha256_before_pickle_required": true,
+    "training_batch_decodes": 0,
+    "validation_examples": 0,
+    "data_transfer": "separate single anonymous official request with predeclared MD5, observed SHA256; complete waited preparation required before science",
+    "original_pickle_trust": "only this authenticated public original; not a general untrusted pickle loader",
+    "test_order": "original test_batch order; no shuffle",
+    "raw_normalization": "unchanged author _load_batches: concatenate/reshape/F32 /255.0; unchanged normalize F32 MEAN/STD",
+    "normalized_images_full_export": false,
+    "full_data_retention": "authenticated whole archive/test file outside provider working output; their complete byte identities and original labels are exported"
+  },
+  "test_examples": 10000,
+  "batch_size": 500,
+  "expected_full_forward_calls": 100,
+  "expected_predictions": 50000,
+  "work": {
+    "arms": 5,
+    "predict_calls": 5,
+    "batches_per_arm": 20,
+    "full_forward_calls": 100,
+    "conv3x3_calls": 400,
+    "FC_evaluations_source_implied": 100,
+    "normalization_calls": 1,
+    "distinct_test_examples": 10000,
+    "all_returned_logits_words": 500000,
+    "new_quantizer_calls": 0,
+    "new_edit_calls": 0,
+    "new_dequantizer_calls": 0,
+    "new_writer_calls": 0,
+    "training_steps": 0,
+    "extra_benchmark_or_control": 0,
+    "internal_BLAS_flops_measured": false
+  },
+  "metrics": {
+    "accuracy": "integer correct/10000 plus exact rational pair and author two-decimal display",
+    "per_class": "integer correct/1000 plus author one-decimal display",
+    "paired_references": [
+      "FP32",
+      "RTN"
+    ],
+    "paired_counts": [
+      "same_predicted_label",
+      "different_predicted_label",
+      "both_correct",
+      "candidate_correct_reference_wrong",
+      "candidate_wrong_reference_correct",
+      "both_wrong"
+    ],
+    "significance_tests": 0,
+    "author_published_accuracy_as_acceptance_target": false,
+    "stop_or_arm_selection_using_quality": false
+  },
+  "limits": {
+    "body_cpu_seconds": 480,
+    "body_wall_seconds": 600,
+    "child_rlimit_cpu": [
+      480,
+      485
+    ],
+    "child_rlimit_as_bytes": 8589934592,
+    "child_rlimit_fsize_bytes": 33554432,
+    "journal_bytes": 25165824,
+    "result_reserve_bytes": 8388608,
+    "minimum_free_bytes": 1073741824
+  },
+  "runtime": {
+    "platform": "Linux x86_64 little-endian",
+    "python": "CPython >=3.11,<3.15",
+    "numpy": "2.x API domain; first observed exact version retained and checked unchanged",
+    "thread_pools": 1,
+    "cpu_affinity": "one allowed CPU chosen and set by ordinary owner before NumPy import",
+    "backend": "author NumPy CPU; allocating a GPU does not make this CUDA",
+    "pip_or_install": false,
+    "alternate_BLAS_or_fallback": false,
+    "author_numeric_word_parity": false,
+    "full_runtime_capture_before_after": true,
+    "source_native_F32_arithmetic": true,
+    "predecessor_endpoint_bytes_fixed_across_runtime": true
+  },
+  "output": {
+    "journal": "RETURNED_ARTIFACTS.jsonl",
+    "result": "RESULT.json",
+    "full_returned_logit_frames": 100,
+    "full_predictions": 50000,
+    "labels": 10000,
+    "endpoint_original_records_retained": true,
+    "returned_array_before_validation": true,
+    "only_fsynced_prefix_claimed": true,
+    "failed_or_unknown_no_retry": true
+  },
+  "owner": {
+    "status": "DRAFT_NOT_EXECUTED",
+    "route_preference": "existing authorized HeptaRuntime Kaggle CPU/Internet; sole H operator runtime_wsp",
+    "whole_scientific_cpu_seconds": 510,
+    "whole_scientific_wall_seconds": 660,
+    "data_preparation_separate": true,
+    "whole_limits_include_setup_loading_cleanup_export": true,
+    "actual_request_id": null
+  },
+  "claims": {
+    "public_test_replication": true,
+    "stored_author_patch_replay": true,
+    "new_weight_writer_success": false,
+    "blind_generalization": false,
+    "universal_all_input_contraction": false,
+    "Hepta_quality": false,
+    "adoption_authority": false
+  },
+  "review": {
+    "root_scientific_review": null,
+    "controls_required_before_dispatch": "no new manufactured controls or benchmark requested; complete source/owner review and immutable original inputs required",
+    "actual_calls_so_far": 0
+  }
+}
