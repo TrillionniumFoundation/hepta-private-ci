@@ -1,14 +1,40 @@
 {
-  "actual_gate": "After four controls and source/owner review, metadata-only freeze and one newly pinned request; no execution of this draft.",
+  "actual_gate": "Four first official controls passed and original adapter reviewed. One newly pinned request after final source/input readback and root GO; never replay on failure or unknown.",
   "affinity_cpu": 5,
   "body_budget": {
     "cpu_seconds": 110,
     "wall_seconds": 135
   },
-  "controls_status": "PENDING_FIRST_OFFICIAL_FOUR",
+  "controls": {
+    "attempt": 1,
+    "conclusion": "success",
+    "cost": {
+      "process_cpu_before_final": 0.045892927,
+      "self_cpu_before_final": 0.002620545000000002,
+      "timing_scope": "self/wall counters start after imports; process CPU includes imports; CI overhead and final write are not measured",
+      "wall_before_final": 0.003480246999998826
+    },
+    "job_id": 142320994123,
+    "original_inputs_opened": 0,
+    "original_log": {
+      "bytes": 14944,
+      "sha256": "34556cfa035331ea0e85d92eaf79aa07889288fe9baa95910e60285445a1a027"
+    },
+    "original_projections": 0,
+    "original_receipt": {
+      "bytes": 2453,
+      "sha256": "7b105d459a20d33c70d8c551b12fca92f329052995b535384d5224965ef7786b"
+    },
+    "reruns": 0,
+    "run_id": 46553022258,
+    "schema": "hepta-fixed48-projection-control-evidence-v1",
+    "source_commit": "a09d350cb40503b442cf7c1cf3fcd8276a33983c",
+    "tests": 4
+  },
+  "controls_status": "PASS_FIRST_OFFICIAL_FOUR",
   "core_protocol": {
-    "bytes": 9756,
-    "sha256": "04d7d893b5aefb200cca2943a4e9faab27be778af81417a724510558a59219f3"
+    "bytes": 11178,
+    "sha256": "c2407b80fdc9e9fa40c1a80146c8ab93539920edff4a22527bea0373a508da1a"
   },
   "core_source_commit": "a09d350cb40503b442cf7c1cf3fcd8276a33983c",
   "entry_address_space_bytes": 536870912,
@@ -16,7 +42,22 @@
     120,
     125
   ],
-  "input_manifest": null,
+  "independent_reviews": {
+    "root_message_record": {
+      "bytes": 1536,
+      "sha256": "44ed3420b1ec0d7f5796e7b364075553a35a3f625b530602e6d44b20a99b3939"
+    },
+    "runtime": {
+      "blob": "2892a933901619d231d44ae08b7f583495b469b5",
+      "bytes": 2873,
+      "sha256": "b010b3b89b6a06f92a4a97e8b3af45c56f9dcf5ef6b2de37dcd0ef785b88707d"
+    },
+    "scope": "source/mathematics only; not original execution or quality"
+  },
+  "input_manifest": {
+    "bytes": 513,
+    "sha256": "8c4774594e98224e7afc16f55b2c180f461a36b4773ba5261682986f8beee081"
+  },
   "limits": {
     "child_wall_seconds": 140,
     "cleanup_wall_seconds": 3,
@@ -33,6 +74,7 @@
     "sha256": "67260ae9c25fd56b9d344e393b7e21849e52a80a635a3f321f25f8b2134e5f2e"
   },
   "original_inputs": "all five unchanged whole files and exact NPZ members/payloads/657 row identities via unchanged input_binding; two repeat bounded NPZ decodes expose outer and multipliers",
+  "output_location_note": "A new owned temporary-filesystem root is permitted to retain the unchanged 64MiB free-space gate; immutable five input files remain in stable workspace. No numeric method or resource limit changed.",
   "output_rational_encoding": "exact numerator_hex/denominator_hex, no decimal conversion limit relaxation",
   "prefix_scope": "complete available audit vectors/progress; partial reduced matrix explicitly not retained",
   "quality_and_authority": "All 657 represented INNER slacks plus B0 coordinate domain only. R0/B0 L2 separate. No weights applied, checkpoint built, forward, DP, fresh quality or production approval.",
@@ -44,8 +86,8 @@
       "sha256": "67260ae9c25fd56b9d344e393b7e21849e52a80a635a3f321f25f8b2134e5f2e"
     },
     "CORE_PROTOCOL.json": {
-      "bytes": 9756,
-      "sha256": "04d7d893b5aefb200cca2943a4e9faab27be778af81417a724510558a59219f3"
+      "bytes": 11178,
+      "sha256": "c2407b80fdc9e9fa40c1a80146c8ab93539920edff4a22527bea0373a508da1a"
     },
     "METHOD_FREEZE.json": {
       "bytes": 9928,
@@ -80,5 +122,5 @@
       "sha256": "1189a4126231bfc30acf65fe3c4a3f4315d2b48ed7b66f595f7192f248a5fe88"
     }
   },
-  "status": "DRAFT_ORIGINAL_SOLVE_NOT_AUTHORIZED"
+  "status": "FROZEN_FOR_ONE_LOCAL_STUDY"
 }

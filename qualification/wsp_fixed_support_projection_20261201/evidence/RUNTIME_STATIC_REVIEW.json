@@ -1,0 +1,48 @@
+{
+  "commit": "a09d350cb40503b442cf7c1cf3fcd8276a33983c",
+  "directory": "qualification/wsp_fixed_support_projection_20261201",
+  "findings": [
+    "Exact Gram projection retains the old point null-space component; compatible singular coefficients need not be unique, but the verified row-space correction is unique.",
+    "RREF transformation witnesses are independently checked against A transpose and positive residual. Only coordinatewise nonnegative witnesses permit the separately computed strengthened, INNER or OUTER Farkas labels.",
+    "The fixed support, tau and first-nonzero pivot order match the prior method freeze; there is no alternate solve after incompatibility or refusal.",
+    "Final Q is rounded directly from q0+delta using the unchanged integer RN64 and its8192-bit input gate. The represented difference is recomputed exactly.",
+    "All657 represented inequalities and the B0 coordinate box are mandatory acceptance gates; original-R0 and B0-L2 are separate fields. The heuristic margin applicability is not substituted for actual final-word checks.",
+    "Arithmetic attempt caps and retained16384-bit limits are enforced; the larger temporary integer bound and excluded Fraction internal operations are stated separately. Failed calls preserve the caller-owned prefix and return no successful witness."
+  ],
+  "full_git_source_readback_equal": true,
+  "limitations": [
+    "Only the declared recorded-cell/enclosure premises may support a later actual implication. This review does not authenticate original files or establish native, NumPy, quality, optimality, process or deployment authority.",
+    "The partly reduced augmented matrix is explicitly not retained. This is not a claim that all intermediate rational operations are logged.",
+    "The owner must still account complete CPU/wall and enforce the original frozen dimensions and whole-file source commitments."
+  ],
+  "operations": {
+    "DP_calls": 0,
+    "controls_executed": 0,
+    "forwards": 0,
+    "original_arrays_read": 0,
+    "projections": 0
+  },
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_files": {
+    "METHOD_FREEZE.json": {
+      "bytes": 9928,
+      "sha256": "408bb99212f39ce01e7722f08aac91a756476155003080a452295ceddb614de2"
+    },
+    "THEORY.md": {
+      "bytes": 7691,
+      "sha256": "cc4813245f5ec7c984f65292e3415362cd3909985e4222e627cedb3d58bc1114"
+    },
+    "anchored_projection.py": {
+      "bytes": 18133,
+      "sha256": "3c097f3cb63dc8095b460f6c3d3f000ccb3ab9782f8d3f80f95a2e67b376fc14"
+    },
+    "inner_primal.py": {
+      "bytes": 9984,
+      "sha256": "41f2901e905fc43c28670dcce2c750fee21df89fa045277045d496ea21ff15a8"
+    }
+  },
+  "reviewer": "runtime_wsp",
+  "schema": "hepta-fixed48-anchored-projection-independent-static-review-v1",
+  "source_modified": false,
+  "status": "NO_P0_P1_STATIC_CONDITIONAL_SCOPE_ONLY"
+}

@@ -16,6 +16,18 @@
     "source_ast_preparation": "Parsed only; no module execution, controls or original inputs; standalone AST preparation CPU was not measured.",
     "source_enclosure_premises_inherited_not_reproved_by_core": true
   },
+  "independent_reviews": {
+    "root_message_record": {
+      "bytes": 1536,
+      "sha256": "44ed3420b1ec0d7f5796e7b364075553a35a3f625b530602e6d44b20a99b3939"
+    },
+    "runtime": {
+      "blob": "2892a933901619d231d44ae08b7f583495b469b5",
+      "bytes": 2873,
+      "sha256": "b010b3b89b6a06f92a4a97e8b3af45c56f9dcf5ef6b2de37dcd0ef785b88707d"
+    },
+    "scope": "source/mathematics only; not original execution or quality"
+  },
   "input_files": {
     "matrix": {
       "bytes": 104645,
@@ -72,7 +84,7 @@
       147
     ],
     "requires_all_original_authentication_before_core": true,
-    "whole_file_adapter": "PENDING_REVIEW_NOT_IMPLEMENTED"
+    "whole_file_adapter": "REVIEWED_SEPARATE_ACTUAL_PROTOCOL_REQUIRED"
   },
   "payload_pins": {
     "inner": {
@@ -139,6 +151,32 @@
   },
   "public_controls": {
     "command": "python3 -B test_projection.py",
+    "evidence": {
+      "attempt": 1,
+      "conclusion": "success",
+      "cost": {
+        "process_cpu_before_final": 0.045892927,
+        "self_cpu_before_final": 0.002620545000000002,
+        "timing_scope": "self/wall counters start after imports; process CPU includes imports; CI overhead and final write are not measured",
+        "wall_before_final": 0.003480246999998826
+      },
+      "job_id": 142320994123,
+      "original_inputs_opened": 0,
+      "original_log": {
+        "bytes": 14944,
+        "sha256": "34556cfa035331ea0e85d92eaf79aa07889288fe9baa95910e60285445a1a027"
+      },
+      "original_projections": 0,
+      "original_receipt": {
+        "bytes": 2453,
+        "sha256": "7b105d459a20d33c70d8c551b12fca92f329052995b535384d5224965ef7786b"
+      },
+      "reruns": 0,
+      "run_id": 46553022258,
+      "schema": "hepta-fixed48-projection-control-evidence-v1",
+      "source_commit": "a09d350cb40503b442cf7c1cf3fcd8276a33983c",
+      "tests": 4
+    },
     "limits": {
       "CPU_soft_hard": [
         30,
@@ -150,7 +188,7 @@
     "original_file_reads": 0,
     "planned_test_methods": 4,
     "reference": "test_projection.py",
-    "status": "NOT_RUN"
+    "status": "PASS"
   },
   "rank_handling": {
     "arithmetic": "Exact rational row reduction of [G|r|I], without a floating rank tolerance.",
@@ -203,7 +241,7 @@
       "sha256": "1189a4126231bfc30acf65fe3c4a3f4315d2b48ed7b66f595f7192f248a5fe88"
     }
   },
-  "status": "DRAFT_ORIGINAL_SOLVE_NOT_AUTHORIZED",
+  "status": "QUALIFIED_CORE_ORIGINAL_ENTRY_REQUIRED",
   "support_rows": [
     5,
     12,
