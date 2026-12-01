@@ -200,6 +200,13 @@ class Opener:
                 b'HTTP/1.1 200 OK\r\nContent-Length: 99\r\n\r\n{"complete":true}'))
             reply.begin()
             return reply
+        if t.outcome=='chunked_not_admitted':
+            body=b'{"complete":true}'
+            wire=b'HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n'
+            wire+=('%x\r\n'%len(body)).encode()+body+b'\r\n0\r\n\r\n'
+            reply=http.client.HTTPResponse(MemorySocket(wire))
+            reply.begin()
+            return reply
         return Reply(200,b'{"complete":true}')
 
 
@@ -249,7 +256,7 @@ class UploadRepairControls(unittest.TestCase):
             original['createUrl']+'&upload_id=duplicate',original['createUrl']+'#fragment']
         for url in bad_urls:
             with self.assertRaises(AdapterError):U.upload_response(P.canonical(dict(original,createUrl=url)))
-        for outcome in ('308','incomplete_http_error','timeout','short_content_length'):
+        for outcome in ('308','incomplete_http_error','timeout','short_content_length','chunked_not_admitted'):
             with self.subTest(outcome=outcome),tempfile.TemporaryDirectory() as td, \
                     mock.patch.object(T,'sdk_payload',wire), \
                     mock.patch.object(T.DatasetTransport,'_request',fake_rpc), \
@@ -273,6 +280,11 @@ class UploadRepairControls(unittest.TestCase):
                         self.assertEqual(prefix['http_status'],200);self.assertFalse(prefix['complete'])
                         self.assertEqual(prefix['declared_length'],99)
                         self.assertTrue(prefix['eof_observed'])
+                        self.assertEqual((rig.prior/R.CHILD_SLOT/prefix['path']).read_bytes(),b'{"complete":true}')
+                    elif outcome=='chunked_not_admitted':
+                        self.assertEqual(prefix['http_status'],200);self.assertFalse(prefix['complete'])
+                        self.assertEqual(prefix['framing'],'transfer-encoding-not-admitted')
+                        self.assertEqual(prefix['transfer_encoding_count'],1)
                         self.assertEqual((rig.prior/R.CHILD_SLOT/prefix['path']).read_bytes(),b'{"complete":true}')
                     else:
                         self.assertEqual(prefix['http_status'],308)

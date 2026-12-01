@@ -29,7 +29,7 @@ restarts an upload. The old download allowlist remains byte-identical.
 
 Every PUT sends the entire already-open, hashed input with Content-Length and
 the full Content-Range. The consumed byte count and SHA, stable source identity,
-bounded original response, valid framing, observed EOF, declared Content-Length
+bounded original response, no Transfer-Encoding, observed EOF, declared Content-Length
 equality when present, and a complete HTTP 200/201 must all pass. A 308,
 HTTP error, partial response or timeout stops the child. Available original
 response bytes are saved before an ACK is promoted. A later persistence failure
@@ -65,9 +65,14 @@ whole-file readback. It also checks byte-unchanged prior journals and rejection
 of a new source version or a Blob zero allocation.
 
 The second covers malformed upload capabilities, a real in-memory stdlib short
-Content-Length response, 308/partial HTTP error/timeout
+Content-Length response, refusal even of a complete chunked response,
+308/partial HTTP error/timeout
 prefixes, refusal of any replay, an ineligible prior error and a parent-fsync
 failure that leaves a spent incomplete child. Network and subprocess creation
 inside the test child are forbidden. No old control suite or original Dataset
 input is executed. Both control and provider protocols remain non-executable
 drafts until separately frozen after review.
+
+The repair rejects every Transfer-Encoding response. Standard library chunked
+decoding is not promoted into a strict wire-termination proof. Such responses
+retain their returned bounded prefix and remain unknown, with no retry.

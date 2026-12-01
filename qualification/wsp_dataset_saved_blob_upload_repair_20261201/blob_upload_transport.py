@@ -138,10 +138,12 @@ class UploadTransport(C.ScopedTransport):
         declared = int(lengths[0].strip()) if lengths and valid_lengths else None
         self.last_put_declared_length = declared
         self.last_put_transfer_encoding_count = len(transfer)
-        framing_ok = (valid_lengths and not (lengths and transfer)
-                      and (not transfer or len(transfer) == 1 and transfer[0].strip().lower() == 'chunked'))
-        self.last_put_framing = ('invalid' if not framing_ok else
-            'content-length' if lengths else 'chunked' if transfer else 'connection-close')
+        # stdlib chunk decoding is deliberately not a strict CRLF proof.
+        # This narrow repair admits no Transfer-Encoding, even a valid chunked response.
+        framing_ok = valid_lengths and not transfer
+        self.last_put_framing = ('transfer-encoding-not-admitted' if transfer else
+            'invalid-content-length' if not valid_lengths else
+            'content-length' if lengths else 'connection-close')
         # read(amt) may return a short Content-Length body without raising.
         # Retain each observed prefix, prove EOF, and independently check length.
         while len(self.last_put_response_bytes) <= MAX_PUT_RESPONSE:

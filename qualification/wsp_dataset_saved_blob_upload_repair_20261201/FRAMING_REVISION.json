@@ -1,5 +1,5 @@
 {
-  "controls": "same two controls; second includes real in-memory stdlib short Content-Length framing",
+  "controls": "same two controls; second uses real in-memory stdlib short Content-Length and complete chunked response, both refused",
   "new_control_executions": 0,
   "new_provider_calls": 0,
   "prior_control_execution_count": 0,
@@ -9,5 +9,6 @@
   "private_capability_publication": false,
   "reason": "read(amt) alone can return a truncated Content-Length body without IncompleteRead",
   "revision": "retain bounded body prefix and framing diagnostics; prove HTTP EOF and declared-length equality before complete ACK",
-  "schema": "hepta-upload-framing-review-correction-v1"
+  "schema": "hepta-upload-framing-review-correction-v1",
+  "transfer_encoding": "all Transfer-Encoding is inadmissible; no new chunk parser"
 }

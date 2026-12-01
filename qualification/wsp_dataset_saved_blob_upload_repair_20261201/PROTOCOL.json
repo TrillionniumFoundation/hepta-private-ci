@@ -94,7 +94,7 @@
     "original_blob_zero_ack_reused": true,
     "original_slot_spent": true,
     "private_capability_publication": false,
-    "put_response_complete_requires": "bounded original body, valid Content-Length or chunked/close-delimited framing, observed EOF, declared length equality when present",
+    "put_response_complete_requires": "bounded original body, no Transfer-Encoding, observed EOF, exact consistent Content-Length equality when present; otherwise close-delimited EOF",
     "real_models": 0,
     "redirects": 0,
     "scientific_entropy": 0,
@@ -118,8 +118,8 @@
       "sha256": "d687d676af29cb56d4b410aee8322073ed8f8f459f09f7f93b0ab52d01f7bda9"
     },
     "blob_upload_transport.py": {
-      "bytes": 13417,
-      "sha256": "c050cb8a5cb8c8d55323bff2e6a6fd5e670dce1565e7b0b2480ad0ce06f45367"
+      "bytes": 13508,
+      "sha256": "88758b748489d6f8896178ec8e0af9ee03c31a392533836f0071f4132aee76fb"
     },
     "dataset_transport.py": {
       "bytes": 9349,

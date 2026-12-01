@@ -11,7 +11,7 @@
          self.last_put_source_bytes_read = 0
  
      def arm_saved_upload(self, files, original_ack):
-@@ -123,17 +127,42 @@
+@@ -123,17 +127,44 @@
  
      def _capture(self, response):
          self.last_put_status = response.status
@@ -37,10 +37,12 @@
 +        declared = int(lengths[0].strip()) if lengths and valid_lengths else None
 +        self.last_put_declared_length = declared
 +        self.last_put_transfer_encoding_count = len(transfer)
-+        framing_ok = (valid_lengths and not (lengths and transfer)
-+                      and (not transfer or len(transfer) == 1 and transfer[0].strip().lower() == 'chunked'))
-+        self.last_put_framing = ('invalid' if not framing_ok else
-+            'content-length' if lengths else 'chunked' if transfer else 'connection-close')
++        # stdlib chunk decoding is deliberately not a strict CRLF proof.
++        # This narrow repair admits no Transfer-Encoding, even a valid chunked response.
++        framing_ok = valid_lengths and not transfer
++        self.last_put_framing = ('transfer-encoding-not-admitted' if transfer else
++            'invalid-content-length' if not valid_lengths else
++            'content-length' if lengths else 'connection-close')
 +        # read(amt) may return a short Content-Length body without raising.
 +        # Retain each observed prefix, prove EOF, and independently check length.
 +        while len(self.last_put_response_bytes) <= MAX_PUT_RESPONSE:
@@ -65,7 +67,7 @@
          return raw
  
      def put_next(self, raw, frozen_file):
-@@ -151,6 +180,10 @@
+@@ -151,6 +182,10 @@
          self.last_put_response_bytes = None
          self.last_put_response_complete = None
          self.last_put_status = None
@@ -76,7 +78,7 @@
          self.last_put_source_bytes_read = 0
          fd = os.open(f['path'], os.O_RDONLY | os.O_NOFOLLOW)
          try:
-@@ -204,6 +237,10 @@
+@@ -204,6 +239,10 @@
                        'UPLOAD_INPUT_CHANGED', 'The source changed during the upload; the remote effect is unknown.')
              ack = dict(http_status=self.last_put_status, response_bytes=len(body),
                  response_sha256=P.digest(body), response_complete=True,
@@ -135,7 +137,7 @@
  
  
  class Opener:
-@@ -181,9 +190,16 @@
+@@ -181,9 +190,23 @@
          COUNTS['mock_whole_put_calls']+=1
          t.put_urls.append(request.full_url)
          if t.outcome=='incomplete_http_error':
@@ -150,19 +152,26 @@
 +                b'HTTP/1.1 200 OK\r\nContent-Length: 99\r\n\r\n{"complete":true}'))
 +            reply.begin()
 +            return reply
++        if t.outcome=='chunked_not_admitted':
++            body=b'{"complete":true}'
++            wire=b'HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n'
++            wire+=('%x\r\n'%len(body)).encode()+body+b'\r\n0\r\n\r\n'
++            reply=http.client.HTTPResponse(MemorySocket(wire))
++            reply.begin()
++            return reply
          return Reply(200,b'{"complete":true}')
  
  
-@@ -233,7 +249,7 @@
+@@ -233,7 +256,7 @@
              original['createUrl']+'&upload_id=duplicate',original['createUrl']+'#fragment']
          for url in bad_urls:
              with self.assertRaises(AdapterError):U.upload_response(P.canonical(dict(original,createUrl=url)))
 -        for outcome in ('308','incomplete_http_error','timeout'):
-+        for outcome in ('308','incomplete_http_error','timeout','short_content_length'):
++        for outcome in ('308','incomplete_http_error','timeout','short_content_length','chunked_not_admitted'):
              with self.subTest(outcome=outcome),tempfile.TemporaryDirectory() as td, \
                      mock.patch.object(T,'sdk_payload',wire), \
                      mock.patch.object(T.DatasetTransport,'_request',fake_rpc), \
-@@ -253,6 +269,11 @@
+@@ -253,6 +276,16 @@
                          self.assertEqual((rig.prior/R.CHILD_SLOT/prefix['path']).read_bytes(),b'{"error":')
                      elif outcome=='timeout':
                          self.assertFalse(prefix['observed']);self.assertIsNone(prefix['complete'])
@@ -170,6 +179,11 @@
 +                        self.assertEqual(prefix['http_status'],200);self.assertFalse(prefix['complete'])
 +                        self.assertEqual(prefix['declared_length'],99)
 +                        self.assertTrue(prefix['eof_observed'])
++                        self.assertEqual((rig.prior/R.CHILD_SLOT/prefix['path']).read_bytes(),b'{"complete":true}')
++                    elif outcome=='chunked_not_admitted':
++                        self.assertEqual(prefix['http_status'],200);self.assertFalse(prefix['complete'])
++                        self.assertEqual(prefix['framing'],'transfer-encoding-not-admitted')
++                        self.assertEqual(prefix['transfer_encoding_count'],1)
 +                        self.assertEqual((rig.prior/R.CHILD_SLOT/prefix['path']).read_bytes(),b'{"complete":true}')
                      else:
                          self.assertEqual(prefix['http_status'],308)
