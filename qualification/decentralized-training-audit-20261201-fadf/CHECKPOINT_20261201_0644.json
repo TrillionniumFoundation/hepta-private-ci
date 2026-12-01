@@ -1,0 +1,195 @@
+{
+  "schema": "hepta.decentralized-training.continuous-checkpoint.v4",
+  "checkpoint_started_utc": "2026-12-01T06:44:00Z",
+  "last_source_read_utc": "2026-12-01T06:47:21Z",
+  "previous_checkpoint": "CHECKPOINT_20261201_0600.json",
+  "report": "UPDATES_20261201_0644.zh-CN.md",
+  "all_blockers_closed": false,
+  "production_activated": false,
+  "adoption": false,
+  "reward": false,
+  "chain_work": 0,
+  "new_automations_created": 0,
+  "native_replay": {
+    "import_pr": 7798,
+    "import_head": "9eb83e6a9f5bb1fabc139ffbcf226a5a0bb18148",
+    "bridge_pr": 7802,
+    "bridge_head": "cc7a8f08ef292b4031000e1f310174eb738bc249",
+    "physical_pr": 7803,
+    "physical_head": "e978f1f51a70073cf0c6a3fce5f545b6014031bd",
+    "qualification_pr": 7808,
+    "qualification_head": "6d8c722489c7fd3ba2464c7dbe097f7a9434fa75",
+    "native_qualification_pass_observed": false,
+    "lock": {
+      "run": 46589967711,
+      "job": 142445113017,
+      "status": "completed-success",
+      "source": "2dbe08f7de7ea9e03f64d5b559f5a97475c9455f",
+      "artifact": 15458499071,
+      "zip_sha256": "8241cd546e7fe2ce449816d27a0c84fad0480620e55a2a8e82846a7d4d8c19f1",
+      "root_archive_members": 247,
+      "root_manifest_entries": 246,
+      "root_source_git_entries": 231,
+      "formal_dependency_input_matches": 228,
+      "generated_lock_changed": false,
+      "generated_lock_git_blob": "14aa1e84d3f064cbfbec69b528b725740fe21b8c"
+    }
+  },
+  "hia_helper": {
+    "source_pr": 7800,
+    "runner_pr": 7801,
+    "source": "3c3de2b65f1fa309e693c32fe3f6ee81f5494c6c",
+    "run": 46590718196,
+    "job": 142447611636,
+    "evidence_pr": 7806,
+    "evidence_commit": "a8bc70152459db00578c796dfec0632be012b571",
+    "status": "same-compiler-native-component-passed",
+    "original_zip_sha256": "071ca1b185bae337155517d0984624d6c103babfcfdaafa467615ced59ec934d",
+    "original_zip_members": 812,
+    "manifest_entries": 812,
+    "original_manifest_members_present": 811,
+    "separate_original_source_recovery_count": 1,
+    "all_entries_jointly_verified": true,
+    "positive_forwards_per_arm": 763,
+    "original_crate_passed": 239,
+    "original_crate_skipped": 0,
+    "warm_observations": [
+      {
+        "batch": "train-1",
+        "hia_baseline_us_per_row": 86.6348,
+        "hia_helper_us_per_row": 60.4676,
+        "rust_driver_us_per_row": 11.803600000000001,
+        "rust_owner_us_per_row": 13.4082,
+        "baseline_outer_ns": 77823145,
+        "helper_outer_ns": 80710011,
+        "baseline_child_cpu_seconds": 0.07580000000000098,
+        "helper_child_cpu_seconds": 0.07865100000000069
+      },
+      {
+        "batch": "train-8",
+        "hia_baseline_us_per_row": 82.1408,
+        "hia_helper_us_per_row": 64.247325,
+        "rust_driver_us_per_row": 12.352075000000001,
+        "rust_owner_us_per_row": 14.369325,
+        "baseline_outer_ns": 81863895,
+        "helper_outer_ns": 81280155,
+        "baseline_child_cpu_seconds": 0.07977899999999494,
+        "helper_child_cpu_seconds": 0.0792160000000024
+      },
+      {
+        "batch": "train-32",
+        "hia_baseline_us_per_row": 81.550275,
+        "hia_helper_us_per_row": 59.20209375,
+        "rust_driver_us_per_row": 13.91669375,
+        "rust_owner_us_per_row": 15.912006250000001,
+        "baseline_outer_ns": 94135989,
+        "helper_outer_ns": 89774004,
+        "baseline_child_cpu_seconds": 0.09172699999999878,
+        "helper_child_cpu_seconds": 0.08731799999999623
+      },
+      {
+        "batch": "train-64",
+        "hia_baseline_us_per_row": 81.44689375,
+        "hia_helper_us_per_row": 59.2352,
+        "rust_driver_us_per_row": 11.89566875,
+        "rust_owner_us_per_row": 13.76386875,
+        "baseline_outer_ns": 109868547,
+        "helper_outer_ns": 101082747,
+        "baseline_child_cpu_seconds": 0.10707599999999928,
+        "helper_child_cpu_seconds": 0.09838300000000544
+      },
+      {
+        "batch": "synthetic-4",
+        "hia_baseline_us_per_row": 81.9459,
+        "hia_helper_us_per_row": 61.9444,
+        "rust_driver_us_per_row": 12.642149999999999,
+        "rust_owner_us_per_row": 14.4297,
+        "baseline_outer_ns": 79157527,
+        "helper_outer_ns": 77736696,
+        "baseline_child_cpu_seconds": 0.0771090000000072,
+        "helper_child_cpu_seconds": 0.075811999999992
+      }
+    ],
+    "statistical_speedup": false,
+    "training_speedup_proven": false,
+    "future_archive_fix_pr": 7807,
+    "archive_fix_comparison_run": 46592574363,
+    "archive_fix_comparison_conclusion": "skipped"
+  },
+  "saved_final": {
+    "pr": 7782,
+    "portable_reviewer_head": "9407c02846bb5bfc6946f05fec1dd6ae511f801c",
+    "fresh_original_failed": true,
+    "portable_readback_positive_modes": 2,
+    "portable_readback_negative_controls": 3,
+    "saved_rows_per_positive": 19115,
+    "new_model_executions": 0,
+    "primary_gate_passed": false,
+    "old_regressions": 61,
+    "final_pool_consumed": true
+  },
+  "repository_followups": {
+    "workflow_format_pr": 7790,
+    "workflow_format_head": "62cac07ea545207b8e9e02cbcffa34b820f38210",
+    "workflow_yaml_values_equal": true,
+    "session_resume_pr": 7805,
+    "session_resume_head": "8dfc60708fac5853cf9d21e06642b570442155d6",
+    "session_original_total_deadline_seconds": 5,
+    "session_qualifier_run": 46591996205,
+    "session_native_pass_observed": false,
+    "mac_original_failures": [
+      {
+        "pr": 7790,
+        "run": 46584461739,
+        "job": 142426966290,
+        "failures": [
+          "three code-mode-host endpoint waits",
+          "positive supervisor drain fixture false"
+        ]
+      },
+      {
+        "pr": 7792,
+        "run": 46585714366,
+        "job": 142431154413,
+        "failures": ["five-agent supervisord rollback request58 read timeout"]
+      }
+    ],
+    "required_integration_gates_closed": false
+  },
+  "chain": {
+    "cohort_commit": "30d05adb11813d010adcbef30bd94c7e303b0202",
+    "cohort_selected_original_members": 72,
+    "cohort_all_twelve_zip_bytes_preserved": false,
+    "cookie_candidate": "0f762e5cca8e7388e9b674fe49a02e305626cd5b",
+    "cookie_first_run": 46590565598,
+    "cookie_original_pressure_executed": false,
+    "cookie_first_failure_scope": "new-workflow-preparation: receipt filename and missing original PQ provider preparation",
+    "cookie_first_artifact": 15459886761,
+    "cookie_first_zip_sha256": "9899b027cfe16ad3dda765f4c983998f1c09677c9a7ccadb8b1cf5b1b0a959c0",
+    "original_cost_json_failure": {
+      "source": "ad2732aac49280915bf4745cf0b392c1682d77a6",
+      "head_job": 142400471953,
+      "merge_job": 142400472218,
+      "test": "funded_owned_cost::strict_json_and_integer_control_refuse_ambiguous_costs",
+      "root_read_head_full_log": true,
+      "head_test_passed": 13,
+      "head_test_failed": 1,
+      "head_test_ignored": 8
+    },
+    "cost_fix_native_pass_observed": false
+  },
+  "blocker_updates": {
+    "B01": "in-progress; source permission bridge published; arbitrary external-agent ingress and complete trace still open",
+    "B02": "in-progress; lock preparation closed, actual source/physical qualification pending",
+    "B03": "open; consumed final failed unchanged gate, reviewer portability repaired only",
+    "B04": "open; actual learned sparse topology and organization not qualified",
+    "B05": "closed bounded component; same-compiler helper qualified with explicit one-file source recovery",
+    "B06": "open; no training/BP advantage inferred from kernel optimization",
+    "B08": "historical bounded accounting evidence retained; newer integrated JSON control failed",
+    "B09": "open; COST JSON repair is separate from Cookie pressure candidate",
+    "B10": "open; no independent consumer usefulness evidence",
+    "B11": "open; original confirmation/history failures retained, Cookie business gate not yet run",
+    "B12": "open; no independent foundation model/scaling evidence",
+    "B13": "in-progress; original platform failures and fresh qualification outcomes remain separate"
+  }
+}
