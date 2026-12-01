@@ -35,7 +35,13 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 2
+          path: subject
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ab037520e7eec04f6fbb6e457dcd866f832194a4
+          path: temporary-tools
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
         with:
@@ -44,17 +50,27 @@ jobs:
       - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
           tool: just@1.59.0,nextest@0.9.152
+      - name: Exercise the pinned owned temporary-root controls
+        shell: bash
+        working-directory: temporary-tools/qualification/native-cell-canonical-tmp-20261201
+        run: >-
+          python3 -m unittest -v test_short_tmp.py 2>&1
+          | tee "$RUNNER_TEMP/memory-tmp-controls.log"
       - name: Run the original complete Memory package, fix, then fmt
         shell: bash
         run: >-
-          python3 qualification/memory-fanout-profile-20261201-fadf/run_ci.py
+          python3 subject/qualification/memory-fanout-profile-20261201-fadf/run_ci.py
           --output "$RUNNER_TEMP/memory-fanout-qualification"
+          --tmp-helper "$GITHUB_WORKSPACE/temporary-tools/qualification/native-cell-canonical-tmp-20261201/short_tmp.py"
+          --controls-log "$RUNNER_TEMP/memory-tmp-controls.log"
       - name: Preserve original results, failures, sources and command costs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: memory-fanout-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/memory-fanout-qualification/
+          path: |
+            ${{ runner.temp }}/memory-fanout-qualification/
+            ${{ runner.temp }}/memory-tmp-controls.log
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
