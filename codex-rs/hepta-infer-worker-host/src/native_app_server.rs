@@ -73,6 +73,12 @@ use codex_utils_absolute_path::AbsolutePathBuf;
 
 #[path = "native_run_control.rs"]
 mod control;
+#[path = "native_turn_capture.rs"]
+mod capture;
+pub use capture::NativeObservedTurnV1;
+pub use capture::NativeTurnCaptureCapacityV1;
+pub use capture::NativeTurnObservationOwnerV1;
+use capture::PendingNativeTurn;
 pub use control::NativeAdmission;
 pub use control::NativeIntelligenceRunBinding;
 use tokio::time::Instant;
@@ -167,6 +173,7 @@ pub struct NativeWorkerConfig {
 pub struct AppServerModelDriver {
     config: NativeWorkerConfig,
     turn_start_authorizer: Option<Arc<dyn TurnStartAuthorizer>>,
+    observation_owner: Option<Arc<NativeTurnObservationOwnerV1>>,
 }
 
 #[derive(Clone)]
@@ -189,6 +196,7 @@ impl AppServerModelDriver {
         Ok(Self {
             config,
             turn_start_authorizer: None,
+            observation_owner: None,
         })
     }
 
@@ -197,6 +205,13 @@ impl AppServerModelDriver {
     pub fn with_turn_start_authorizer(mut self, authorizer: Arc<dyn TurnStartAuthorizer>) -> Self {
         self.turn_start_authorizer = Some(authorizer);
         self
+    }
+
+    /// Explicit local capture only; it grants no training/sharing permission.
+    pub fn with_observation_owner(mut self, owner: Arc<NativeTurnObservationOwnerV1>) -> Result<Self> {
+        owner.require_config(&self.config)?;
+        self.observation_owner = Some(owner);
+        Ok(self)
     }
 
     /// Reconcile a previously prepared/dispatched operation without issuing a
@@ -443,6 +458,7 @@ impl AppServerModelDriver {
         context_query: Option<String>,
         intelligence: Option<&NativeIntelligenceRunBinding>,
         cancellation: &CancellationToken,
+        pending_capture: &mut Option<PendingNativeTurn>,
     ) -> Result<NativeRunOutput> {
         if prompt.is_empty() || prompt.len() > MAX_PROMPT_BYTES {
             return Err("prompt must contain 1..32768 bytes".into());
@@ -913,7 +929,7 @@ impl AppServerModelDriver {
                 &binding,
             )
             .await;
-        if let Err(reason) = result {
+        if let Err(reason) = &result {
             output.boundary_status = classify_observation_failure(&reason);
             output.stop_reason = Some(reason.clone());
             if let (Some(binding), Some(revision)) = (intelligence, intelligence_revision)
@@ -997,6 +1013,17 @@ impl AppServerModelDriver {
                 output.stop_reason = Some(append_stop_reason(output.stop_reason.take(), note));
             }
         }
+        // Only a fresh terminal from this physical call can be published.
+        // run_bound publishes it after the original durable settlement succeeds.
+        if output.succeeded()
+            && let Ok(Some(event)) = result
+        {
+            *pending_capture = Some(PendingNativeTurn {
+                payload: turn_payload,
+                binding,
+                event,
+            });
+        }
         Ok(output)
     }
 
@@ -1008,7 +1035,7 @@ impl AppServerModelDriver {
         cancellation: &CancellationToken,
         owner: Option<&AgentdClient>,
         binding: &CodexTurnBinding,
-    ) -> std::result::Result<(), String> {
+    ) -> std::result::Result<Option<RemoteAppServerObservedEvent>, String> {
         let mut health_tick = tokio::time::interval(Duration::from_millis(500));
         loop {
             let event = tokio::select! {
@@ -1026,7 +1053,7 @@ impl AppServerModelDriver {
             match event.event() {
                 AppServerEvent::ServerNotification(_) => {
                     if observe_event(output, &event, binding)? {
-                        return Ok(());
+                        return Ok(self.observation_owner.as_ref().map(|_| event));
                     }
                 }
                 AppServerEvent::ServerRequest(request) => {
