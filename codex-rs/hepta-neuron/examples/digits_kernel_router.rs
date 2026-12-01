@@ -256,14 +256,28 @@ fn argmax(values: &[i64], first: usize) -> usize {
 
 fn predict(args: &[String]) -> Result<Value> {
     let started = Instant::now();
+    let calibrated = match args[1].as_str() {
+        "predict" => false,
+        "predict_calibrated" => true,
+        _ => return Err("unknown prediction profile".into()),
+    };
     let threshold: i64 = args[8].parse()?;
+    let threshold_allowed = if calibrated {
+        (-Q..=Q).contains(&threshold)
+    } else {
+        THRESHOLDS.contains(&threshold)
+    };
     let variant = args[7].as_str();
     let intervention = args[9].as_str();
-    if !THRESHOLDS.contains(&threshold)
+    if !threshold_allowed
         || !["full", "new_only"].contains(&variant)
         || !["intact", "cut_parent", "cut_child", "mismatch"].contains(&intervention)
     {
-        return Err("route outside frozen protocol".into());
+        return Err(if calibrated {
+            "route outside calibrated protocol"
+        } else {
+            "route outside frozen protocol"
+        }.into());
     }
     let (input, source) = read_input(&args[2], "hepta.digits-router.evaluation.v1", 4096)?;
     let raw_parent = read_bounded(Path::new(&args[3]), 1_048_576)?;
@@ -346,8 +360,9 @@ fn predict(args: &[String]) -> Result<Value> {
             "route_margin_q24":(i128::from(gate[1]) - i128::from(gate[0])).to_string()
         }));
     }
-    Ok(json!({
-        "schema":"hepta.digits-kernel-router.predictions.v1", "authority":"DENY_ALL",
+    let mut result = json!({
+        "schema":if calibrated { "hepta.digits-kernel-router.calibrated-predictions.v1" } else { "hepta.digits-kernel-router.predictions.v1" },
+        "authority":"DENY_ALL",
         "input_sha256":source.to_string(), "variant":variant, "threshold_q24":threshold, "intervention":intervention,
         "parent_sha256":Digest32::of_bytes(&raw_parent).to_string(),
         "child_sha256":Digest32::of_bytes(&raw_child).to_string(),
@@ -359,7 +374,12 @@ fn predict(args: &[String]) -> Result<Value> {
         "encoder_forwards":input.rows.len() * 3, "head_forwards":input.rows.len() * 3,
         "predictions":predictions, "total_before_result_write_nanos":started.elapsed().as_nanos(),
         "execution_scope":"all three heads and encoders execute; includes 4096 distance terms plus 64 divisions per router input; no sparse-speed claim"
-    }))
+    });
+    if calibrated {
+        result["calibration_profile"] =
+            json!("hepta.digits-kernel-router.continuous-integer-calibration.v1");
+    }
+    Ok(result)
 }
 
 fn main() -> Result<()> {
@@ -368,14 +388,14 @@ fn main() -> Result<()> {
     let output = match mode {
         Some("prepare") if args.len() == 4 => Path::new(&args[3]),
         Some("fit") if args.len() == 6 => Path::new(&args[4]),
-        Some("predict") if args.len() == 11 => Path::new(&args[10]),
-        _ => return Err("usage: digits_kernel_router prepare TRAIN OUT | fit TRAIN ENCODER OUT RIDGE | predict DATA PARENT CHILD ROUTER ENCODER VARIANT THRESHOLD INTERVENTION OUT".into()),
+        Some("predict" | "predict_calibrated") if args.len() == 11 => Path::new(&args[10]),
+        _ => return Err("usage: digits_kernel_router prepare TRAIN OUT | fit TRAIN ENCODER OUT RIDGE | predict or predict_calibrated DATA PARENT CHILD ROUTER ENCODER VARIANT THRESHOLD INTERVENTION OUT".into()),
     };
     fs::create_dir(output)?;
     let result = match mode {
         Some("prepare") => prepare(&args, output)?,
         Some("fit") => fit(&args, output)?,
-        Some("predict") => predict(&args)?,
+        Some("predict" | "predict_calibrated") => predict(&args)?,
         _ => return Err("unknown mode".into()),
     };
     write_new(
@@ -388,3 +408,7 @@ fn main() -> Result<()> {
     );
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "digits_kernel_router/calibrated_tests.rs"]
+mod calibrated_tests;
