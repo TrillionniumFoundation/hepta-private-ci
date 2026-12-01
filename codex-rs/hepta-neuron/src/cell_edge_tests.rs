@@ -248,3 +248,6 @@ fn wrong_base_width_and_abstaining_upstream_retain_failed_call_costs() {
     );
     assert_eq!(calls.load(Ordering::SeqCst), 2);
 }
+
+#[path = "cell_edge_selection_tests.rs"]
+mod selection;
