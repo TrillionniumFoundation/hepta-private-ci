@@ -2,7 +2,7 @@
 
 本文件接续[原始完整报告](REPORT.zh-CN.md)，状态时间与精确执行身份见
 [当前检查点](CHECKPOINT_CURRENT.json)和[blocker 台账](BLOCKERS.json)。
-历史原件、失败、跳过项和已消耗终测保持原样。
+历史原件、失败、跳过项和已消耗终测保持原样。18:22:56 UTC 的旧检查点已[逐字节保留](CHECKPOINT_20261201_182256UTC.json)；本次只更新其后实际取得的工程结果与源码阶段。
 
 ## 1. 对原目标的直接判断
 
@@ -18,7 +18,7 @@
 
 | 路径                                     | 已取得的实际证据                                                                                                                                          | 当前边界                                                                                                                                                                                                            |
 | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Native turn → Memory → 当前 Replay grant | `9a80492e…` 产品的最新 Linux 资格原件包含 1,202 个通过、13 个原跳过、5 个必需控制；签名 issuer 在同范围 test-target build 后冻结，测试/fix/fmt 后身份一致 | 新资格的 Mac ARM 两次均未取得 runner；真实用户授权与语义编码器仍开放；新增 dev owner 接线已有源码，新七包资格首轮构建失败，窄修中                                                                                   |
+| Native turn → Memory → 当前 Replay grant | `9a80492e…` 产品的最新 Linux 资格原件包含 1,202 个通过、13 个原跳过、5 个必需控制；签名 issuer 在同范围 test-target build 后冻结，测试/fix/fmt 后身份一致 | 新资格的 Mac ARM 两次均未取得 runner；真实用户授权与语义编码器仍开放；新 D2 七包已执行，但两平台均在真实 owner 写入 parent 失败，Memory 提交结果 UNKNOWN                                                            |
 | 实际 worker CLI 显式采集                 | 已新增 `--capture-native-turn-record`，在真实 factory 附加有界 owner；仅新鲜、成功结算的调用可导出；已有真正启动 worker 子进程的测试源码                  | 新产品 `8e58ace3…` 的首轮 Linux 资格实际 1,203 通过、4 失败、13 原跳过，四个失败 fixture 的窄修后，新 Linux 原始日志 1,207 全通过、13 原跳过、0 重试；完整归档独立回读通过；本轮 Mac ARM 取消、零步骤，原因 UNKNOWN |
 | 数值 Cell 边                             | 原生非线性上游、固定宽度/摘要/代际绑定，完整资格 250 通过；结构目标和两种结构选择 257 通过                                                                | 两种候选和一条边是显式定义的搜索空间                                                                                                                                                                                |
 | 公平 flat 对照                           | 259 个原生测试通过；独立拟合相同特征的 flat 头，与原 Cell 路径的完整 Q24 输出一致；失败和未选候选成本保留                                                 | 证明了机制一致性；尚无组织结构优于匹配 flat/ensemble 的独立任务证据                                                                                                                                                 |
@@ -26,7 +26,7 @@
 | COST 数字解释                            | default 与 `arbitrary_precision` 两个真实配置各 18 通过、8 原 ignored；4 个新增控制均实际执行；旧 `1e999` 歧义在原版本复现                                | 8 个 ignored 未执行；成本声明的语义一致性仍不证明物理来源或 useful work                                                                                                                                             |
 | 消耗终测的生命周期                       | `d5acca…` 与 `614b…` 各自的 243 原生库测试、3 个 Python 拒绝控制通过；3 个 release examples 仅构建；study 真实 exit 3                                     | `614b…` 的两 router 执行完成但各 56 候选均不合格；Blob CI 在 Fence setup 失败，检查器未执行                                                                                                                         |
 
-截至当前检查点，Hepta main 已从本次初始审计的 `a50fce5f…` 前进到 `7898157a…`，新增的是另一条工作的 typed boundary-solver candidate handoff。已读这三份新文件：它检查声明、字节绑定和 candidate 发布，不验证数值求解真伪，也没有接通普通 Memory owner 或赋予模型激活权限。既有分支的资格继续绑定各自原提交，不能借新 main 自动升级。[该次合并](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/7898157a33d95e552891c40e203448f961e08129)
+上一次 18:22:56 UTC 检查点读取的 Hepta main，已从本次初始审计的 `a50fce5f…` 前进到 `7898157a…`，新增的是另一条工作的 typed boundary-solver candidate handoff。已读这三份新文件：它检查声明、字节绑定和 candidate 发布，不验证数值求解真伪，也没有接通普通 Memory owner 或赋予模型激活权限。本次报告刷新没有重新查询两个 main；既有资格继续绑定各自原提交，不能借其他 main 变更自动升级。[该次合并](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/7898157a33d95e552891c40e203448f961e08129)
 
 原件及读回入口：[Replay](native-replay-46611617062/ubuntu-24.04/README.md)、[新 CLI 首轮完整失败](native-cli-failure-46631150649/README.md)、[Pong](relay-pong-46610137229/README.md)、[恢复的历史原件](restored-artifacts-20261201/)、[生命周期](lifecycle-46622462661/README.md)、[checkout 修复后的完整回读](lifecycle-614/README.md)、[Cell flat](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7830)、[COST 双配置](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/10f3122ffc841080ce55b7beec07716111511280/evidence/owned-cost-json-feature-20261201-fadf/qualified-53b/README.md)。
 
@@ -40,21 +40,41 @@
 
 这个接口记录当前 worker 自己的调用，默认关闭。它没有拦截任意第三方 Agent，也没有建立隐藏推理链采集。导出文件不能重新构造私有 `NativeObservedTurnV1` 权限；capture、Memory 写入、Replay、训练和共享需要各自的当前授权。目录身份复核的威胁范围是稳定的私有 owner 目录；它没有提供抵御恶意同 UID 换目录的完整 dirfd 隔离。发布后的目录同步失败可能留下文件，所以失败处理不会自动重跑推理或删除身份不确定的文件。
 
-该旧版本普通入口缺少具体 Memory owner。新的显式 dev 接线已加入普通 Agentd 启动与实际 Worker 调用端：Agentd 使用独立 UID 的签名 current-cut/recovery owner，Worker 将本次私有 live turn 生成的记录送往受限写入口；外部 JSON 仍不能变成私有 `NativeObservedTurnV1`。这批产品源码已发布，新完整资格首轮在构建阶段失败，尚不能写成已经通过整条真实正向路径。[原缺口读回](production-owner-readback/PRODUCTION_OWNER_READBACK.json)、[Agentd 接线 #7879](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7879)、[Worker 调用端 #7880](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7880)
+该旧版本普通入口缺少具体 Memory owner。新的显式 dev 接线已加入普通 Agentd 启动与实际 Worker 调用端：Agentd 使用独立 UID 的签名 current-cut/recovery owner，Worker 将本次私有 live turn 生成的记录送往受限写入口；外部 JSON 仍不能变成私有 `NativeObservedTurnV1`。首轮构建失败后的依赖修复和锁资格已经完成；D2 两个平台的七包测试通过，但随后实际 owner 写入 parent 失败，真实 Worker 正向组合尚未执行，不能写成整条路径已通过。[原缺口读回](production-owner-readback/PRODUCTION_OWNER_READBACK.json)、[Agentd 接线 #7879](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7879)、[Worker 调用端 #7880](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7880)、[D2 #7896](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7896)
 
 ### 具体 Memory owner：Linux 跨身份服务通过，真实写入组合正在验收
 
 owner A 产品 `f641cc8c…` 的显式初始化、私有目录和密钥权限、有效 UID、排他 owner 锁及固定 operator 公钥绑定已有独立资格。原 Ubuntu 作业完整执行 Agentd 包：283 个测试身份中 **277 通过、0 失败、6 个原 ignored、0 重试**，三个 owner CLI 必需用例通过。原锁更新与检查成功且锁字节未变。原 ZIP 的 202 个成员、200 项清单和 155 份实际 Git 源码完成独立回读；它保存可执行文件身份，没有保存 ELF 字节。Mac ARM 原作业取消、零步骤，原因 UNKNOWN。A 的历史结果仅证明初始化，不含后续跨身份 RPC 或 Memory 写入。[A 完整证据 #7866](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7866)
 
-后续 B 资格 `b1785f32…` 已取得实际结果。Ubuntu 作业完整 Agentd 包 **282 通过、0 失败、8 个原 ignored**；另以同一冻结测试 executable 显式执行跨 UID parent，**1 通过、0 失败、2 个同 binary 用例被 exact filter 排除**。该 parent 实际运行四个子调用，分别核对允许的 UID 65534、拒绝的 UID 65533、状态和撤销语义。九条命令按 preflight、构建、清单、完整测试、显式 parent、fix、fmt、差分顺序成功；最终 fix/fmt 后没有再运行测试。五个冻结可执行身份保持一致。原 1,099,694 字节 ZIP 的全部 212 个成员、210 项清单和 159 份原始源码完成独立回读；另两份 pin 的原字节未在该 ZIP 中留存，已按固定 Git 身份分别恢复，不能把原归档改称完整依赖闭包。[B 实际运行](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46694673041)、[B 固定资格](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/b1785f328b5a99da77b50b1e8ffd09023b7959e2)
+后续 B 资格 `b1785f32…` 已取得实际结果。Ubuntu 作业完整 Agentd 包 **282 通过、0 失败、8 个原 ignored**；另以同一冻结测试 executable 显式执行跨 UID parent，**1 通过、0 失败、2 个同 binary 用例被 exact filter 排除**。该 parent 实际运行四个子调用，分别核对允许的 UID 65534、拒绝的 UID 65533、状态和撤销语义。九条命令按 preflight、构建、清单、完整测试、显式 parent、fix、fmt、差分顺序成功；最终 fix/fmt 后没有再运行测试。五个冻结可执行身份保持一致。原 1,099,694 字节 ZIP 的全部 212 个成员、210 项清单和 159 份原始源码完成独立回读；另两份 pin 的原字节未在该 ZIP 中留存，已按固定 Git 身份分别恢复，不能把原归档改称完整依赖闭包。[B 实际运行](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46694673041)、[B 固定资格](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/b1785f328b5a99da77b50b1e8ffd09023b7959e2) 完整 Linux 成功和 Intel 失败证据现已在独立 [#7897](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/85bbca1e98b2fc4a1552deb3cdf21f92eedd1ac8/qualification/dev-memory-owner-rpc-terminal-evidence-20261201-fadf/README.md) 可达。
 
 同一 B 轮的 Intel macOS 为 **275 通过、7 失败、8 个原 ignored**；跨 UID parent、fix 和最终 fmt 均未执行。六个失败明确报告 endpoint 的 `02710`/group 检查，另一失败仅记录 initialize 成功断言未满足。不能给第七个补写没有记录的 stderr。独立 Mac 物理诊断确认：新 endpoint 若继承非当前 group，直接 chmod 后 setgid 位会消失；将本次新建目录归到当前有效 group 后，同一 inode 能保留 `02710`。这是独立复现的夹具机制，原失败没有记录实际 stat，二者的证据边界保留。三份夹具的窄修先设置自身 group，再断言真实 UID/GID/mode；生产权限检查没有放宽。[夹具修复 #7886](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7886)、[合并产品 #7887](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7887)
 
-B 更早的两个 formatter epoch 各有 Linux/Intel 原失败：先是缺少 DotSlash，再是 BUILD 属性顺序；四份 ZIP 各 174 个成员、172 项清单、159 份原始源码，已完整回读，原生执行均为零。后续成功不消除它们。三个 epoch 的 ARM 取消原因仍 UNKNOWN。原旧数据库回退断言也没有删除：新增逻辑快照和 sidecar 诊断的用例在 B Linux 实际通过（0.265 秒），在 B Intel 也通过（0.706 秒）；更早的独立 musl 失败仍保留，其根因未被证明为 WAL 或 SQLx close 缺陷。[原 musl 失败](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46647328717)、[原前置诊断改动](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/22b55227b758b90ba0078afc915f9fc7272ba5cd)
+B 更早的两个 formatter epoch 各有 Linux/Intel 原失败：先是缺少 DotSlash，再是 BUILD 属性顺序；四份 ZIP 各 174 个成员、172 项清单、159 份原始源码，已完整回读，原生执行均为零。后续成功不消除它们。三个 epoch 的 ARM 取消原因仍 UNKNOWN。原旧数据库回退断言也没有删除：新增逻辑快照和 sidecar 诊断的用例在 B Linux 实际通过（0.265 秒），在 B Intel 也通过（0.706 秒）；更早的独立 musl 失败仍保留，其根因未被证明为 WAL 或 SQLx close 缺陷。[原 musl 失败](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46647328717)、[原前置诊断改动](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/22b55227b758b90ba0078afc915f9fc7272ba5cd) 四份完整前置失败及其实际读回已在 [#7894](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0dc6d0ded6eb501879ea04fb91118e2ef495c3c4/qualification/dev-memory-owner-rpc-preflight-evidence-20261201-fadf/README.md) 可达；证据发布没有重跑这些作业。
 
 新 D 产品已加入默认关闭的 `--dev-memory-owner-file` 和 `--remember-native-turn-with-dev-owner`。它先取得独占 recovery，再建立共享读和专用受限写入口；签名 Begin/Check/Ack 绑定 nonce、head、操作及当前 cut，Pending 或结果未知不得自动重放写入。Worker 保留原模型 stdout，逐项核验完整 receipt，并把原私有 live-turn 能力留在进程内。记录仅获 `ProvisionalAgentPrivate`、无 KG、无 Replay、训练/采用/奖励均未授权。[服务端与写入口 #7872](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7872)、[receipt 控制 #7881](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7881)、[真实 owner/Agentd 物理用例 #7884](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7884)
 
-D 资格 `8378004d…` 保留七个完整包，固定 31 个必需身份、17 个 ignored 身份，再分别显式执行三个不同的跨身份 parent。审查曾发现“三个 parent”只检查数量会接受重复身份，已改成精确三组且唯一，24 个纯控制实际通过。新原生 [#7890](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7890) / [run 46708422809](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46708422809) 首轮 Linux 和 Intel 均在 fixture-binaries 编译失败：新生产协议使用 `serde_json::Value`，但 crate 只在 dev-dependencies 声明它，实际报 E0433。两平台尚未进入清单、原生测试、显式 parent、fix 或最终 fmt；ARM 取消、runner 0、零步骤，原因 UNKNOWN。两份失败原归档已上传。窄修将已有 workspace 依赖移入生产依赖区，不改 wire、权限或超时；实际 Bazel 锁资格仍待执行。现有物理 owner/Agentd 用例输入是显式合成记录；真实 Worker 的 controlled-provider CLI 与 owner 写入尚属分开验证。下一项用例将核对同一次实际 Worker 导出、Agentd receipt、owner 签名 cut 和冷重启 Memory，不能提前把它算作已通过。
+D 首轮资格 `8378004d…` 保留七个完整包、31 个必需身份、17 个 ignored 身份和三个精确且唯一的跨身份 parent；原 24 个纯控制通过。[#7890](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7890) / [run 46708422809](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46708422809) 的 Linux 与 Intel 均在 fixture-binaries 编译退出 101：生产协议使用 `serde_json::Value`，但该依赖只在 dev-dependencies 中声明，实际报 E0433。两平台尚未进入清单、原生测试、显式 parent、fix 或最终 fmt；ARM 取消、runner 0、零步骤，原因 UNKNOWN。两份原失败 ZIP 各有 561 个成员、558 项清单和 541 份选定源文件，已完成完整回读，并在 [#7898](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/88c359131efcedf260b500071e68288bc8fd0052/qualification/dev-native-owner-compile-failure-20261201-fadf/README.md) 保全。同一证据中的 D2_PREPUBLICATION 仅是九个资格文件的准备记录，不含 D2 原生结果。
+
+窄修把已有 workspace 依赖移入生产区，不改 wire、权限或超时。产品 `66f5a6f035308c2538fd99fe583629ce8c97aaba` 还包含独立审阅的真实 Worker 正向组合用例。其 [Bazel 锁资格 #7893](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7893) / [run 46717477827](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46717477827) 已实际通过原九条格式、锁生成、锁检查、查询和差分命令，生成的锁字节未变。这只闭合该源码的锁准备门，不等同于所有仓库 CI 或组合资格通过。
+
+### D2：普通七包通过，真实 owner 写入仍失败
+
+新资格固定 `674d37b241e814ec241f95dc234a355da1db7fe8`，对应上述 `66f5…` 产品。它保留原三个 parent，并加入 `native_worker_live_capture_reaches_separate_dev_owner_and_cold_memory` 作为第四个；完整普通清单保留 18 个 ignored 身份，31 个必需用例仍逐身份验收。[#7896](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7896) / [run 46722255971](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46722255971) 已实际终态：
+
+| 平台 / 原 job          | 七包完整普通测试                            | 显式 parent 0：B 跨 UID 协议                   | 显式 parent 1：D 实际 owner 写入 | 其后                                       |
+| ---------------------- | ------------------------------------------- | ---------------------------------------------- | -------------------------------- | ------------------------------------------ |
+| Linux / `142910541836` | 1,227 通过、0 失败、18 ignored；31 必需通过 | 1 通过，2 个同 binary 用例被 exact filter 排除 | 0 通过、1 失败，退出 101         | parent 2、parent 3、fix、最终 fmt 均未到达 |
+| Intel / `142910541336` | 1,225 通过、0 失败、18 ignored；31 必需通过 | 1 通过，2 个同 binary 用例被 exact filter 排除 | 0 通过、1 失败，退出 101         | parent 2、parent 3、fix、最终 fmt 均未到达 |
+| ARM / `142910542022`   | runner 0、步骤 0；取消原因 UNKNOWN          | 未执行                                         | 未执行                           | 未执行                                     |
+
+parent 1 使用显式合成记录，真实 Worker 正向组合另由尚未执行的 parent 3 验收。两个失败均只留下通用协议错误：“dev native record response did not confirm the write”。原归档没有 owner Current/Pending/Ack、Memory cut 或 Agentd 的内部阶段诊断，临时目录已经清理。因此 **Memory 是否提交仍为 UNKNOWN**；不能从错误推出零写入，也不能把它归因为超时、权限、receipt 或某个已知内部步骤，更不能自动重试。parent 2 的 wrong-cut 拒绝和 parent 3 的实际 Worker 正向组合都没有执行。
+
+两份完整原 ZIP 各有 590 个成员、587 项清单、543 份实际 Git 源文件，独立读回通过；49 个冻结可执行身份在实际到达的原生阶段后保持一致。除了独立 issuer，其他 executable 字节未保留。该结果是“普通包通过、显式写入失败”，不是全流程资格通过；两份 wrapper wall 和 waited-child CPU 也不是完整物理成本。两平台完整终态现已在 [#7906](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c58ffd0376df3a6cd6c54bfdaa8ed191c3c69d95/qualification/dev-native-owner-d2-terminal-20261201-fadf/README.md) 可达；#7898 仍只保存 D1 原失败和 D2 准备记录，二者不混用。
+
+为下一次新源码诊断，已发布两份独立 draft：[服务端与客户端 #7904](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7904) 固定 `56d7842ccacc2bd5a65ff26d33565f804acc051e`；[失败现场与测试 #7905](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7905) 固定 `d124eb77381dca419a0ceba49167fe251171da82`。27 个封闭阶段码只标记实际调用位置，不携带 record、token、路径或底层错误正文；客户端仅接受 `request_rejected`、原 `agentd protocol error: ` 前缀和完整阶段白名单，再生成静态消息。failure-only helper 保留两个原始结果、经签名核验的 owner Head，以及确认停止 Agentd 后复制数据库的只读观察，不打开原数据库做迁移，不重放未知写入。正向用例和 helper 使用现有 SQLite 只读 shim，保留原 SQL、断言、时限和写入顺序。
+
+这两份源码的原 `just fmt` / check / diff 已实际通过，但 **新的编译、原生测试、Clippy 和组合资格仍为 NOT_RUN**。它们改进可观察性，尚未证明修复 D2 原失败；`MemoryCall` 错误仍不能说明提交有无，`AfterMemoryReturn` 也只是原 Memory 调用返回过 `Ok`。后续 Linux e3 尚在准备，原 D2 失败与 UNKNOWN 不被覆盖。
 
 ## 3. 用户、轨迹和独立训练信息不能使用同一个分母
 
@@ -71,13 +91,13 @@ D 资格 `8378004d…` 保留七个完整包，固定 31 个必需身份、17 �
 
 随后对同一固定任务表的测试字段进行了完整只读检查：2,438 行中，210 行的 `PASS_TO_PASS` 为空，其余 2,228 行满足事前冻结的非空、无重复、无交集 schema 门。解析错误、重复 instance ID 和其他测试字段类型错误均为零。210 行保留在全分母内；这是软件任务自己的回归清单，不等于 Cell 的跨任务旧能力保持面板。所有行仍未准入科学执行。
 
-上述工作已拆成[任务 schema #7845](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7845)、[补丁与评价绑定 #7846](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7846)、[拒绝控制 #7847](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7847)和[完整证据 #7848](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7848)。相同 29 项绑定控制在原实现实际 24 通过、5 失败，修复 OCI 层描述与 rootfs 约束后 29 通过、0 失败；7 项 schema 控制通过。独立回读核对了全部 34 个 ZIP 成员、33 项清单和实际源码。它们仍是 schema/身份控制，不是任务执行或物理计量。原始 source-head 架构 CI 在 V8 下载阶段失败，原生步骤尚未执行；base-merge 的绿色作业跳过了原生步骤，不能代替完整验收。官方 TestSpec 生成还会读取 `environment_setup_commit`，因此新的准备阶段显式绑定该字段的存在性和值。实际完整读取确认：这份固定 Parquet 的物理 schema 没有此列，全部 2,438 行使用官方 absent-key 的 `base_commit` 回退；此前是潜在接口遗漏，并非这份原件已发生错配。下一阶段按事先固定的规则选取每个仓库首个原 schema 有效物理行，共 11 个仓库；生成或资源失败后不换题。这 11 个固定行的官方生成器现已实际调用并完成独立回读；实际任务、模型和容器执行仍为零，详见下节。
+上述工作已拆成[任务 schema #7845](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7845)、[补丁与评价绑定 #7846](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7846)、[拒绝控制 #7847](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7847)和[完整证据 #7848](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7848)。相同 29 项绑定控制在原实现实际 24 通过、5 失败，修复 OCI 层描述与 rootfs 约束后 29 通过、0 失败；7 项 schema 控制通过。独立回读核对了全部 34 个 ZIP 成员、33 项清单和实际源码。它们仍是 schema/身份控制，不是任务执行或物理计量。原始 source-head 架构 CI 在 V8 下载阶段失败，原生步骤尚未执行；base-merge 的绿色作业跳过了原生步骤，不能代替完整验收。官方 TestSpec 生成还会读取 `environment_setup_commit`，因此新的准备阶段显式绑定该字段的存在性和值。实际完整读取确认：这份固定 Parquet 的物理 schema 没有此列，全部 2,438 行使用官方 absent-key 的 `base_commit` 回退；此前是潜在接口遗漏，并非这份原件已发生错配。下一阶段按事先固定的规则选取每个仓库首个原 schema 有效物理行，共 11 个仓库；生成或资源失败后不换题。这 11 个固定行的官方生成器现已实际调用并完成独立回读；该生成资格没有执行任务、模型或容器。其后的首个空补丁 harness 已有单独失败结果，详见下节。
 
 这批成功轨迹缺少完整失败尝试和历史 teacher 成本。它能用于研究可获得的行为材料，不能据其条数估算独立用户增益或全成本训练速度。重复、同源和多次尝试应按 task/repo/来源聚类；分割训练与未来评价时也要在这些来源层面隔离。
 
 官方 evaluator 还要求真正的 `instance_id + model_patch` 预测表。SFT 消息不能自动转成合法补丁或 resolved 标签。固定 fork 可读取本地 JSON/JSONL，适合绑定已冻结任务表；快捷 OpenHands 脚本则要求外部 RemoteRuntime，镜像名称仍有 `:latest`，运行前还需绑定实际 OCI 内容身份。Docker client 的 waited CPU 不包含 daemon 持有的容器 CPU。[实际源码契约及 11 个文件 pin](lifecycle-46622462661/OFFICIAL_EVALUATOR_CONTRACT.md)
 
-### 官方 TestSpec 已实际调用，任务执行仍为零
+### 官方 TestSpec 已实际调用；首个空补丁 harness 在任务前失败
 
 第二次准备资格固定了全部 97 份官方源码、11 个事先选定的任务和 53 个依赖 wheel；原 4,409,266 字节 ZIP 的 239 个成员、238 项清单及实际源字节均独立核验。该准备阶段实际发出 65 次 HTTP 请求、读取 48,358,653 字节响应，还未安装依赖或调用函数。[准备资格 #7856](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7856)、[准备证据 #7861](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7861)
 
@@ -87,7 +107,13 @@ D 资格 `8378004d…` 保留七个完整包，固定 31 个必需身份、17 �
 
 全部原 ZIP 的再次代码仓库发布另有失败，不能与上述独立字节核验混为同一个结论。首个 API publisher 在第 22 个 blob 请求收到 HTTP 422，但响应正文未保留，具体原因 UNKNOWN。随后单次普通 Git publisher 也失败，精确目标 ref 仍未出现；新失败归档的下载只读到 12,582,912 字节，后续同 URL 小范围 GET 返回 403，故这份新失败归档尚无 whole-file 回读，Git 拒绝原因仍 UNKNOWN。原状态不改写为成功，不重试推送，也不更换写入路径绕过可能的权限拒绝。[API 原失败](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46693643875)、[普通 Git 原失败](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46707088885)
 
-首个实际 harness baseline 固定为原物理行 1957、`Project-MONAI__MONAI-3837`，保留 10 个 FAIL_TO_PASS 和 36 个 PASS_TO_PASS；官方 ID 规范化为小写的事实也保留。已绑定不可变 OCI manifest `sha256:341499664b410357e225997bd8815ce26c3557d7bbeeaf1e0cc7544764923e0a`，但 adapter 和容器尚未运行。任务失败后不得换题或注入 gold patch。原 action setup 的传递安装器曾使用 `cargo-binstall latest`（实际 1.15.11），不能补称 bootstrap 已全部事前 pin。Driver、子进程、函数和 HTTP 是嵌套计量；Docker daemon、teacher 和历史轨迹成本仍需另外处理。
+首个实际 harness 候选仍固定为原物理行 1957、`Project-MONAI__MONAI-3837`，保留 10 个 FAIL_TO_PASS 和 36 个 PASS_TO_PASS；官方 ID 规范化为小写的事实保留，提交的是空 patch，失败后不换题、不注入 gold patch。不可变 OCI manifest 仍是 `sha256:341499664b410357e225997bd8815ce26c3557d7bbeeaf1e0cc7544764923e0a`。五个源码阶段 [#7899](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7899)–[#7903](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7903) 的最终源为 `13093338bdf14c068a13e90dec7289e63a589bd8`；唯一 [run 46730466876](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46730466876) / job `142940093438` 首轮实际失败。
+
+原 116,588,529 字节 ZIP 的全部 327 个成员、326 项清单已完整读取和校验；[完整原 ZIP](https://chatgpt.com/library?file_id=libfile_fde3_f-1ce917b0c11481918318822cef676234_2a707b49f4e88191b36ca8a6f555e3a2&account_id=personal) 已另行持久保存，代码仓库中的小型证据入口仍在准备。原 outer 记录的 `task_calls = UNKNOWN` 保持原值。内层 supervisor 实际退出 1，首个且唯一的 host command 是 `systemctl show … --property=LoadState --value`：命令退出 0、stdout 为 `loaded\n`，随后原 `owner.start()` 的 `not-found` 条件拒绝。依据这份原始 trace 与固定源码顺序，失败发生在本次创建、镜像 pull 和 worker 调用之前；这是**阶段推导**，不把 outer 的 UNKNOWN 改写成零。outer 随后还因缺少尚未生成的 worker loaded-code 文件而报告 custody 错误，两层原失败都保留。
+
+本轮已实际通过 53 个 wheel / 6,682 份 installed payload / 四份脚本校验、原 12 个物理文件控制和六个普通子进程控制。这些只是依赖与工程控制；任务测试、模型、训练和 useful work 没有得到通过证据，hosted 最终格式和 blob-policy 步骤也未到达。尚无本任务 container CPU 结果，daemon、teacher 和历史轨迹成本依然单列 UNKNOWN；不能把 host `wait4` 或 wrapper wall 当作容器计量。新诊断不会重跑或删除这一失败。
+
+原 action setup 的传递安装器曾使用 `cargo-binstall latest`（实际 1.15.11），不能补称 bootstrap 已全部事前 pin。Driver、子进程、函数和 HTTP 是嵌套计量；Docker daemon、teacher 和历史轨迹成本需要各自来源。
 
 ## 4. 一个可持续增长的系统需要怎样组合
 
@@ -194,9 +220,9 @@ Chain 的当前服务费可以与 `NoGain` 同时存在；已记录的 2,000 dev
 
 ## 8. 当前继续推进的闭合顺序
 
-1. 修复 D 首次构建发现的生产依赖遗漏，执行真实 Bazel 锁检查，再给新源码完成七包和明确跨身份 parent 的资格；原三个 parent 保留，并加入真实 Worker 正向组合。原失败及取消不被删除。
+1. D 的生产依赖遗漏与独立锁门已闭合；下一新源码资格保留七个完整包、四个精确 parent 和原时限，利用安全阶段诊断定位真实 owner 写入失败。原 D1/D2 失败、跳过、取消及 UNKNOWN 全部保留。
 2. 实际执行同一次 Worker 调用到独立 owner、普通 Agentd 写入口和冷重启 Memory 的正向组合，核对完整记录与 receipt；继续分离采集、存储、Replay、训练和共享授权。
-3. 在已固定首题与不可变镜像上完成官方 harness 的实际 baseline；之后才使用独立 patch 产物、真实语义表示、来源隔离和未见未来保持面板冻结学习协议。
+3. 先处理首个空补丁 harness 在 cgroup owner 启动前置条件处的真实失败，保持固定首题、不可变镜像和原预算；取得任务评价资格后，再用独立 patch、真实语义表示、来源隔离和未见未来保持面板冻结学习协议。
 4. 保持 Chain 指定 38 个用例已经通过的范围；M12 与真实 Task producer 仍需各自原生和物理计量证据，压力/调度暂停不被证据发布绕过。
 5. 在新数据上验证未来净增益、旧任务保持、匹配 flat/ensemble/路由对照和全成本，再验证多 Cell 增长及撤掉外部 teacher 后的独立服务能力。
 
@@ -204,6 +230,6 @@ Chain 的当前服务费可以与 `NoGain` 同时存在；已记录的 2,000 dev
 
 此前审计提交 `dba3f867…` 的源码架构检查通过，但 base-merge 和 required gate 没有通过；阻塞作业报告 checkout 既非事件中的 source head，也非按事件 base 构成的精确合并。独立读取确认真实 main 为 `7898157a…`，PR 的 base 元数据仍为 `a50fce5f…`，而实际 merge ref 的第一父提交为 `7898157a…`。这是已观察到的身份不一致，其底层托管原因仍 UNKNOWN。Blob、源码格式及 Intel Mac 等作业通过不能替代整体门；四个 ARM 作业和 native path 作业未取得 runner 而取消。检查规则、保护设置和原失败没有被改弱，也没有执行强制更新或主线合并。[原架构运行](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46643443158)、[原阻塞运行](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46643444047)
 
-当前报告更新前的实际审计 ref 为 `7fa41c86…`，两个 main 重新读取仍为 Hepta `7898157a…`、Chain `59bd6ae4…`。本次没有主线合并、生产激活或所有 gate 已通过的声明。
+本次报告以审计提交 `62d91c287c92f95ebe114201269567f7222f4f23` 为编辑基准。Hepta `7898157a…`、Chain `59bd6ae4…` 是前一检查点保存的 main 读回，本次未重新查询。原 B01–B13 未闭合项、已消耗终测、保持性负结果和 CG/PCG 速度口径不变；本次没有主线合并、生产激活、全仓库语义审计完成或所有 gate 通过的声明。
 
 本轮没有创建每小时续研任务。工作继续由实际源码、原生执行、独立原件回读和明确的未闭合项推动；没有把运行时长承诺、测试数量或组件通过当成原目标已经完成。
