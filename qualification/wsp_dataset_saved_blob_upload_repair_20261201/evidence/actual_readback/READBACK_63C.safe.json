@@ -1,0 +1,63 @@
+{
+  "schema": "hepta-saved-dataset-readback-safe-v1",
+  "source_commit": "5443b122b0e6c793d714f963dd945f1099ff6623",
+  "status": "READBACK_UNKNOWN_OR_REJECTED",
+  "provider_write_calls": 0,
+  "new_readonly_rpc_attempts": 3,
+  "get_private_version_one_verified": true,
+  "exact_six_names_verified": true,
+  "download_response_http_status": 302,
+  "download_response_body": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "download_location_retained_by_old_transport": false,
+  "whole_files_downloaded": 0,
+  "whole_inputs_verified": false,
+  "previous_25_events_unchanged": true,
+  "current_event_count": 32,
+  "child_exit_code": 4,
+  "child_reaped": true,
+  "within_budget": true,
+  "inclusive_cpu_seconds": 0.256223286,
+  "wall_seconds": 9.833290242997464,
+  "observer_result": {
+    "bytes": 15754,
+    "sha256": "2b50a911ec0f4f3c9bf2c43318b639f6248712a780636ab015ad9d7ded3f2bb5"
+  },
+  "get_response": {
+    "bytes": 1539,
+    "sha256": "a4330fbe976401b4d5abf65b24497db9d8aaa4ba046333619ad81cf090408ce6"
+  },
+  "list_response": {
+    "bytes": 574,
+    "sha256": "605fa9228ec626f5c27e4b7fc1bc37bac0c28eab3d015b22e15bfc0b0fab68cf"
+  },
+  "state_after_readback": {
+    "bytes": 13193,
+    "sha256": "9f25875c374350a918a6313a62ea186d01c8529db485587c80781d0ade4df1dc"
+  },
+  "fresh_entropy": 0,
+  "model_evaluations": 0,
+  "source_only_deployment": {
+    "first": "FAILED_BEFORE_MKDIR_IMPORT_PROVIDER",
+    "first_exit": 1,
+    "first_complete_stderr_bytes": 497,
+    "first_cpu_unknown": true,
+    "recovery": "SUCCEEDED",
+    "recovery_self_cpu_seconds": 0.017562571,
+    "recovery_wall_seconds": 0.007776387
+  },
+  "original_complete_operation": {
+    "status": "UNKNOWN_NO_WRITE_REPLAY",
+    "child_exit": 4,
+    "complete_uploads": 6,
+    "additional_blob_starts": 5,
+    "dataset_creates": 1,
+    "inclusive_cpu_seconds": 0.40348218,
+    "wall_seconds": 44.249398855
+  },
+  "combined_operation_cpu_seconds": 0.659705466,
+  "combined_operation_wall_seconds": 54.082689097997466,
+  "scope": "The original upload/Create and read-only readback remain distinct failed adapter terminals. No writes were replayed. HTTP302 is an unsupported original adapter response type, not a proof of missing data or denied authorization."
+}
