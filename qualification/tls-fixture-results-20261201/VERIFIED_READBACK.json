@@ -1,0 +1,177 @@
+{
+  "artifacts": {
+    "TLS_LINUX": {
+      "archive_bytes": 21345,
+      "archive_sha256": "1d243cd87c1f6a26122c0c04e4bbd2e6a1e4457ba850dfc31e0c1c27b7ad0810",
+      "members": 15,
+      "manifest_entries": 14,
+      "source": {
+        "commit": "5bb433bbd561d595d4543648a2862bd04360c6f2",
+        "machine": "x86_64",
+        "original_failure_job": 142275791583,
+        "original_failure_run": 46528128980,
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+        "source_sha256": "b53a40a263edc289ad7416d050ff03cc8cd7e91e2ddec47612ea34f7c464b12c",
+        "timeout_seconds_unchanged": 5,
+        "tree": "8639f3b7b3cd51fc9c596728af38cf767d89b772"
+      },
+      "execution": {
+        "commands": [
+          {
+            "argv": [
+              "just",
+              "test",
+              "--locked",
+              "-p",
+              "codex-http-client",
+              "--retries",
+              "0"
+            ],
+            "child_cpu_seconds": 114.845103,
+            "exit_code": 0,
+            "name": "http-client-tests",
+            "wall_seconds": 79.949332872
+          },
+          {
+            "argv": [
+              "just",
+              "fix",
+              "-p",
+              "codex-http-client"
+            ],
+            "child_cpu_seconds": 35.77334799999999,
+            "exit_code": 0,
+            "name": "scoped-fix",
+            "wall_seconds": 18.909841889000006
+          },
+          {
+            "argv": [
+              "just",
+              "fmt",
+              "--base",
+              "b738c187016371a60165fdf82ca2a57112f5082a"
+            ],
+            "child_cpu_seconds": 0.17276600000002773,
+            "exit_code": 0,
+            "name": "final-format",
+            "wall_seconds": 0.16421769299998346
+          },
+          {
+            "argv": [
+              "git",
+              "diff",
+              "--check"
+            ],
+            "child_cpu_seconds": 0.029999999999986926,
+            "exit_code": 0,
+            "name": "diff-check",
+            "wall_seconds": 0.016292018000001462
+          }
+        ],
+        "complete_wall_seconds": 99.06166453399999,
+        "scope": "actual HTTP-client native package tests; no retries or timeout increase",
+        "status": "completed"
+      },
+      "tooling": {
+        "changed_paths": [],
+        "source_after_sha256": "b53a40a263edc289ad7416d050ff03cc8cd7e91e2ddec47612ea34f7c464b12c",
+        "source_unchanged": true,
+        "tests_after_fix_or_format": false
+      },
+      "tests_passed": 93,
+      "tests_skipped": 0,
+      "proxy_test": "        PASS [   0.143s] (92/93) codex-http-client::ca_env posts_to_token_origin_through_tls_intercepting_proxy_with_custom_ca_bundle",
+      "workflow_log_bytes": 102312,
+      "workflow_log_sha256": "58f7a6aac30a048c7f0f82f9a01adf5a061b2459e3752dfbc4b12a38b0c06a9f"
+    },
+    "TLS_ARM": {
+      "archive_bytes": 21470,
+      "archive_sha256": "5d495507474e02d2c29cb831b6c964fa09945bd5c7019d3239029ee5a9ae069f",
+      "members": 15,
+      "manifest_entries": 14,
+      "source": {
+        "commit": "5bb433bbd561d595d4543648a2862bd04360c6f2",
+        "machine": "arm64",
+        "original_failure_job": 142275791583,
+        "original_failure_run": 46528128980,
+        "platform": "macOS-15.8.2-arm64-arm-64bit-Mach-O",
+        "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 17.0.0 (clang-1700.6.4.2)]",
+        "source_sha256": "b53a40a263edc289ad7416d050ff03cc8cd7e91e2ddec47612ea34f7c464b12c",
+        "timeout_seconds_unchanged": 5,
+        "tree": "8639f3b7b3cd51fc9c596728af38cf767d89b772"
+      },
+      "execution": {
+        "commands": [
+          {
+            "argv": [
+              "just",
+              "test",
+              "--locked",
+              "-p",
+              "codex-http-client",
+              "--retries",
+              "0"
+            ],
+            "child_cpu_seconds": 115.164804,
+            "exit_code": 0,
+            "name": "http-client-tests",
+            "wall_seconds": 96.37195429100001
+          },
+          {
+            "argv": [
+              "just",
+              "fix",
+              "-p",
+              "codex-http-client"
+            ],
+            "child_cpu_seconds": 31.371604999999985,
+            "exit_code": 0,
+            "name": "scoped-fix",
+            "wall_seconds": 17.979717041999976
+          },
+          {
+            "argv": [
+              "just",
+              "fmt",
+              "--base",
+              "b738c187016371a60165fdf82ca2a57112f5082a"
+            ],
+            "child_cpu_seconds": 0.2184760000000061,
+            "exit_code": 0,
+            "name": "final-format",
+            "wall_seconds": 0.34635662499999853
+          },
+          {
+            "argv": [
+              "git",
+              "diff",
+              "--check"
+            ],
+            "child_cpu_seconds": 0.027038999999994928,
+            "exit_code": 0,
+            "name": "diff-check",
+            "wall_seconds": 0.013995749999992313
+          }
+        ],
+        "complete_wall_seconds": 114.74471929099998,
+        "scope": "actual HTTP-client native package tests; no retries or timeout increase",
+        "status": "completed"
+      },
+      "tooling": {
+        "changed_paths": [],
+        "source_after_sha256": "b53a40a263edc289ad7416d050ff03cc8cd7e91e2ddec47612ea34f7c464b12c",
+        "source_unchanged": true,
+        "tests_after_fix_or_format": false
+      },
+      "tests_passed": 95,
+      "tests_skipped": 0,
+      "proxy_test": "        PASS [   0.220s] (93/95) codex-http-client::ca_env posts_to_token_origin_through_tls_intercepting_proxy_with_custom_ca_bundle",
+      "workflow_log_bytes": 100248,
+      "workflow_log_sha256": "0dbd2d28eae04ce7f30da1e869c5c2e2efe37fee04e75ffcad3c33287881f489"
+    }
+  },
+  "model_rerun": false,
+  "readback_wall_seconds": 2.367147194687277,
+  "whole_prior_arm_bazel_not_rerun": true
+}

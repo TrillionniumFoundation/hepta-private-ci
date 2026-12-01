@@ -1,0 +1,978 @@
+﻿2026-12-01T01:11:30.2671913Z Current runner version: '2.338.2'
+2026-12-01T01:11:30.2693471Z ##[group]Runner Image Provisioner
+2026-12-01T01:11:30.2694382Z Hosted Compute Agent
+2026-12-01T01:11:30.2694876Z Version: 20261111.635
+2026-12-01T01:11:30.2695453Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-01T01:11:30.2696082Z Build Date: 2026-11-11T01:49:01Z
+2026-12-01T01:11:30.2696703Z Worker ID: {48a87a19-16d9-45ca-b9b8-7cd95470b2f0}
+2026-12-01T01:11:30.2697423Z Region: eastus2
+2026-12-01T01:11:30.2697924Z Cloud: Azure
+2026-12-01T01:11:30.2698422Z ##[endgroup]
+2026-12-01T01:11:30.2699560Z ##[group]Operating System
+2026-12-01T01:11:30.2700107Z Ubuntu
+2026-12-01T01:11:30.2700609Z 24.04.5
+2026-12-01T01:11:30.2701072Z LTS
+2026-12-01T01:11:30.2701489Z ##[endgroup]
+2026-12-01T01:11:30.2702016Z ##[group]Runner Image
+2026-12-01T01:11:30.2702542Z Image: ubuntu-24.04
+2026-12-01T01:11:30.2703109Z Version: 20261122.23.1
+2026-12-01T01:11:30.2704230Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-01T01:11:30.2706017Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-01T01:11:30.2706844Z ##[endgroup]
+2026-12-01T01:11:30.2707829Z ##[group]GITHUB_TOKEN Permissions
+2026-12-01T01:11:30.2709418Z Contents: read
+2026-12-01T01:11:30.2709986Z Metadata: read
+2026-12-01T01:11:30.2710521Z ##[endgroup]
+2026-12-01T01:11:30.2712338Z Secret source: Actions
+2026-12-01T01:11:30.2713172Z Cache mode: write
+2026-12-01T01:11:30.2714249Z Prepare workflow directory
+2026-12-01T01:11:30.3136131Z Prepare all required actions
+2026-12-01T01:11:30.3192645Z Getting action download info
+2026-12-01T01:11:30.6617990Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-12-01T01:11:30.7934496Z Download action repository 'dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489' (SHA:d86e0fa8f147d6539442c26a61ebba8becc19489)
+2026-12-01T01:11:30.8946809Z Download action repository 'taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532' (SHA:44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-01T01:11:31.0794663Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-01T01:11:31.3210310Z Complete job name: exact-http-client (ubuntu-24.04)
+2026-12-01T01:11:31.3871880Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-01T01:11:31.3872779Z with:
+2026-12-01T01:11:31.3873187Z   ref: 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:31.3873835Z   fetch-depth: 8
+2026-12-01T01:11:31.3874239Z   persist-credentials: false
+2026-12-01T01:11:31.3874763Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T01:11:31.3878155Z   token: ***
+2026-12-01T01:11:31.3878529Z   ssh-strict: true
+2026-12-01T01:11:31.3878909Z   ssh-user: git
+2026-12-01T01:11:31.3879268Z   clean: true
+2026-12-01T01:11:31.3879647Z   sparse-checkout-cone-mode: true
+2026-12-01T01:11:31.3880134Z   fetch-tags: false
+2026-12-01T01:11:31.3880519Z   show-progress: true
+2026-12-01T01:11:31.3880917Z   lfs: false
+2026-12-01T01:11:31.3881284Z   submodules: false
+2026-12-01T01:11:31.3881670Z   set-safe-directory: true
+2026-12-01T01:11:31.3882248Z env:
+2026-12-01T01:11:31.3882595Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:11:31.3882983Z   CARGO_INCREMENTAL: 0
+2026-12-01T01:11:31.3883425Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T01:11:31.3883960Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T01:11:31.3884398Z   CARGO_TERM_COLOR: never
+2026-12-01T01:11:31.3884816Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:11:31.3885326Z   EXPECTED_SOURCE: 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:31.3885869Z ##[endgroup]
+2026-12-01T01:11:31.6971630Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T01:11:31.6973914Z ##[group]Getting Git version info
+2026-12-01T01:11:31.6974850Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-01T01:11:31.6976616Z [command]/usr/bin/git version
+2026-12-01T01:11:31.7030329Z git version 2.56.1
+2026-12-01T01:11:31.7051561Z ##[endgroup]
+2026-12-01T01:11:31.7072082Z Temporarily overriding HOME='/home/runner/work/_temp/55b64275-9139-48f8-b63d-d24d1d8548ac' before making global git config changes
+2026-12-01T01:11:31.7075565Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T01:11:31.7078484Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T01:11:31.7128488Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-01T01:11:31.7137231Z ##[group]Initializing the repository
+2026-12-01T01:11:31.7144926Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T01:11:31.7437759Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T01:11:31.7440364Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T01:11:31.7442806Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T01:11:31.7444925Z hint: call:
+2026-12-01T01:11:31.7446202Z hint:
+2026-12-01T01:11:31.7447608Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T01:11:31.7449495Z hint:
+2026-12-01T01:11:31.7451149Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T01:11:31.7454008Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T01:11:31.7456361Z hint:
+2026-12-01T01:11:31.7457694Z hint: 	git branch -m <name>
+2026-12-01T01:11:31.7459059Z hint:
+2026-12-01T01:11:31.7460832Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T01:11:31.7464100Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2026-12-01T01:11:31.7476412Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T01:11:31.7518785Z ##[endgroup]
+2026-12-01T01:11:31.7520912Z ##[group]Disabling automatic garbage collection
+2026-12-01T01:11:31.7522821Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-01T01:11:31.7557135Z ##[endgroup]
+2026-12-01T01:11:31.7558951Z ##[group]Setting up auth
+2026-12-01T01:11:31.7560042Z Removing SSH command configuration
+2026-12-01T01:11:31.7564909Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T01:11:31.7608594Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T01:11:31.7939989Z Removing HTTP extra header
+2026-12-01T01:11:31.7946687Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T01:11:31.7986068Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T01:11:31.8186813Z Removing includeIf entries pointing to credentials config files
+2026-12-01T01:11:31.8192260Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T01:11:31.8232511Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T01:11:31.8441263Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-d0bd0de8-d9ea-4623-9a84-a0d133ec0adc.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T01:11:31.8484650Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-d0bd0de8-d9ea-4623-9a84-a0d133ec0adc.config
+2026-12-01T01:11:31.8520723Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-d0bd0de8-d9ea-4623-9a84-a0d133ec0adc.config
+2026-12-01T01:11:31.8589315Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-d0bd0de8-d9ea-4623-9a84-a0d133ec0adc.config
+2026-12-01T01:11:31.8622971Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-d0bd0de8-d9ea-4623-9a84-a0d133ec0adc.config
+2026-12-01T01:11:31.8655045Z ##[endgroup]
+2026-12-01T01:11:31.8656409Z ##[group]Fetching the repository
+2026-12-01T01:11:31.8660637Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=8 origin 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:37.2309239Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T01:11:37.2309866Z  * branch            5bb433bbd561d595d4543648a2862bd04360c6f2 -> FETCH_HEAD
+2026-12-01T01:11:37.2323563Z [command]/usr/bin/git rev-parse --verify --quiet 5bb433bbd561d595d4543648a2862bd04360c6f2^{object}
+2026-12-01T01:11:37.2350173Z 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:37.2354961Z ##[endgroup]
+2026-12-01T01:11:37.2355540Z ##[group]Determining the checkout info
+2026-12-01T01:11:37.2355996Z ##[endgroup]
+2026-12-01T01:11:37.2364706Z [command]/usr/bin/git sparse-checkout disable
+2026-12-01T01:11:37.2421327Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T01:11:37.2457314Z ##[group]Checking out the ref
+2026-12-01T01:11:37.2469573Z [command]/usr/bin/git checkout --progress --force 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:37.8796982Z Note: switching to '5bb433bbd561d595d4543648a2862bd04360c6f2'.
+2026-12-01T01:11:37.8797340Z 
+2026-12-01T01:11:37.8797533Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-01T01:11:37.8797973Z changes and commit them, and you can discard any commits you make in this
+2026-12-01T01:11:37.8798403Z state without impacting any branches by switching back to a branch.
+2026-12-01T01:11:37.8798703Z 
+2026-12-01T01:11:37.8798854Z If you want to create a new branch to retain commits you create, you may
+2026-12-01T01:11:37.8799216Z do so (now or later) by using -c with the switch command. Example:
+2026-12-01T01:11:37.8799454Z 
+2026-12-01T01:11:37.8799552Z   git switch -c <new-branch-name>
+2026-12-01T01:11:37.8800043Z 
+2026-12-01T01:11:37.8800181Z Or undo this operation with:
+2026-12-01T01:11:37.8800322Z 
+2026-12-01T01:11:37.8800404Z   git switch -
+2026-12-01T01:11:37.8800506Z 
+2026-12-01T01:11:37.8800685Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-01T01:11:37.8800936Z 
+2026-12-01T01:11:37.8801199Z HEAD is now at 5bb433b test(http-client): prepare proxy certificates before starting origin accept deadline
+2026-12-01T01:11:37.8872666Z ##[endgroup]
+2026-12-01T01:11:37.8875343Z [command]/usr/bin/git log -1 --format=%H
+2026-12-01T01:11:37.8905555Z 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:37.8913256Z ##[group]Removing auth
+2026-12-01T01:11:37.8913524Z Removing SSH command configuration
+2026-12-01T01:11:37.8918422Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T01:11:37.8955195Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T01:11:37.9174672Z Removing HTTP extra header
+2026-12-01T01:11:37.9178425Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T01:11:37.9215497Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T01:11:37.9430455Z Removing includeIf entries pointing to credentials config files
+2026-12-01T01:11:37.9434113Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T01:11:37.9465544Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-01T01:11:37.9466487Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-01T01:11:37.9467064Z includeif.gitdir:/github/workspace/.git.path
+2026-12-01T01:11:37.9467563Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-01T01:11:37.9476149Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-01T01:11:37.9505920Z /home/runner/work/_temp/git-credentials-d0bd0de8-d9ea-4623-9a84-a0d133ec0adc.config
+2026-12-01T01:11:37.9514754Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-d0bd0de8-d9ea-4623-9a84-a0d133ec0adc.config
+2026-12-01T01:11:37.9552656Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-01T01:11:37.9580261Z /home/runner/work/_temp/git-credentials-d0bd0de8-d9ea-4623-9a84-a0d133ec0adc.config
+2026-12-01T01:11:37.9595619Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-d0bd0de8-d9ea-4623-9a84-a0d133ec0adc.config
+2026-12-01T01:11:37.9980680Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-01T01:11:38.0012094Z /github/runner_temp/git-credentials-d0bd0de8-d9ea-4623-9a84-a0d133ec0adc.config
+2026-12-01T01:11:38.0022615Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-d0bd0de8-d9ea-4623-9a84-a0d133ec0adc.config
+2026-12-01T01:11:38.0062409Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-01T01:11:38.0089147Z /github/runner_temp/git-credentials-d0bd0de8-d9ea-4623-9a84-a0d133ec0adc.config
+2026-12-01T01:11:38.0095134Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-d0bd0de8-d9ea-4623-9a84-a0d133ec0adc.config
+2026-12-01T01:11:38.0140420Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T01:11:38.0361502Z Removing credentials config '/home/runner/work/_temp/git-credentials-d0bd0de8-d9ea-4623-9a84-a0d133ec0adc.config'
+2026-12-01T01:11:38.0362528Z ##[endgroup]
+2026-12-01T01:11:38.0544272Z ##[group]Run git cat-file -e b738c187016371a60165fdf82ca2a57112f5082a^{commit}
+2026-12-01T01:11:38.0544767Z [36;1mgit cat-file -e b738c187016371a60165fdf82ca2a57112f5082a^{commit}[0m
+2026-12-01T01:11:38.0587159Z shell: /usr/bin/bash -e {0}
+2026-12-01T01:11:38.0587388Z env:
+2026-12-01T01:11:38.0587557Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:11:38.0587764Z   CARGO_INCREMENTAL: 0
+2026-12-01T01:11:38.0587957Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T01:11:38.0588157Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T01:11:38.0588348Z   CARGO_TERM_COLOR: never
+2026-12-01T01:11:38.0588545Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:11:38.0588783Z   EXPECTED_SOURCE: 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:38.0589054Z ##[endgroup]
+2026-12-01T01:11:38.0817491Z ##[group]Run dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+2026-12-01T01:11:38.0817830Z with:
+2026-12-01T01:11:38.0818011Z   components: rustfmt,clippy
+2026-12-01T01:11:38.0818215Z env:
+2026-12-01T01:11:38.0818379Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:11:38.0818557Z   CARGO_INCREMENTAL: 0
+2026-12-01T01:11:38.0818740Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T01:11:38.0818938Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T01:11:38.0819136Z   CARGO_TERM_COLOR: never
+2026-12-01T01:11:38.0819326Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:11:38.0819568Z   EXPECTED_SOURCE: 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:38.0820002Z ##[endgroup]
+2026-12-01T01:11:38.0869728Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-01T01:11:38.0910432Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-01T01:11:38.0910736Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-01T01:11:38.0911211Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-01T01:11:38.0911665Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-01T01:11:38.0911903Z [36;1m  exit 1[0m
+2026-12-01T01:11:38.0912174Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-01T01:11:38.0912496Z [36;1m  if [[ Linux == macOS ]]; then[0m
+2026-12-01T01:11:38.0912940Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-01T01:11:38.0913378Z [36;1m  else[0m
+2026-12-01T01:11:38.0914001Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-01T01:11:38.0914363Z [36;1m  fi[0m
+2026-12-01T01:11:38.0914612Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-01T01:11:38.0915033Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-01T01:11:38.0915394Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-01T01:11:38.0915796Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-01T01:11:38.0916176Z [36;1melse[0m
+2026-12-01T01:11:38.0916342Z [36;1m  delimiter=EOF[0m
+2026-12-01T01:11:38.0916591Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-01T01:11:38.0916988Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-01T01:11:38.0917317Z [36;1mfi[0m
+2026-12-01T01:11:38.0955313Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T01:11:38.0955600Z env:
+2026-12-01T01:11:38.0955764Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:11:38.0955948Z   CARGO_INCREMENTAL: 0
+2026-12-01T01:11:38.0956134Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T01:11:38.0956332Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T01:11:38.0956542Z   CARGO_TERM_COLOR: never
+2026-12-01T01:11:38.0956747Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:11:38.0956989Z   EXPECTED_SOURCE: 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:38.0957251Z   toolchain: 1.96.0
+2026-12-01T01:11:38.0957425Z ##[endgroup]
+2026-12-01T01:11:38.1035062Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=16]
+2026-12-01T01:11:38.1038460Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-01T01:11:38.1066900Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-01T01:11:38.1067304Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-12-01T01:11:38.1102169Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T01:11:38.1102446Z env:
+2026-12-01T01:11:38.1102620Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:11:38.1102804Z   CARGO_INCREMENTAL: 0
+2026-12-01T01:11:38.1102989Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T01:11:38.1103345Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T01:11:38.1103541Z   CARGO_TERM_COLOR: never
+2026-12-01T01:11:38.1103930Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:11:38.1104173Z   EXPECTED_SOURCE: 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:38.1104430Z ##[endgroup]
+2026-12-01T01:11:38.1165072Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=12]
+2026-12-01T01:11:38.1166859Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-01T01:11:38.1190625Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-01T01:11:38.1191191Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-01T01:11:38.1191797Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-12-01T01:11:38.1192359Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-12-01T01:11:38.1192588Z [36;1mfi[0m
+2026-12-01T01:11:38.1228163Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T01:11:38.1228446Z env:
+2026-12-01T01:11:38.1228611Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:11:38.1228794Z   CARGO_INCREMENTAL: 0
+2026-12-01T01:11:38.1228979Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T01:11:38.1229184Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T01:11:38.1229388Z   CARGO_TERM_COLOR: never
+2026-12-01T01:11:38.1229583Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:11:38.1229836Z   EXPECTED_SOURCE: 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:38.1230109Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T01:11:38.1250929Z ##[endgroup]
+2026-12-01T01:11:38.1310144Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=14]
+2026-12-01T01:11:38.1311861Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-01T01:11:38.1317210Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-01T01:11:38.1327852Z ##[start-action display=rustup toolchain install 1.96.0;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-01T01:11:38.1346516Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-01T01:11:38.1347059Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-01T01:11:38.1347405Z [36;1mflags=()[0m
+2026-12-01T01:11:38.1347644Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-01T01:11:38.1347980Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-01T01:11:38.1348396Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-01T01:11:38.1348726Z [36;1mlog=$(mktemp)[0m
+2026-12-01T01:11:38.1348925Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-01T01:11:38.1349142Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-01T01:11:38.1349591Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-01T01:11:38.1350018Z [36;1m    break[0m
+2026-12-01T01:11:38.1350183Z [36;1m  else[0m
+2026-12-01T01:11:38.1350347Z [36;1m    status=$?[0m
+2026-12-01T01:11:38.1350529Z [36;1m  fi[0m
+2026-12-01T01:11:38.1350766Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-01T01:11:38.1351190Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-01T01:11:38.1351545Z [36;1m    exit "$status"[0m
+2026-12-01T01:11:38.1351738Z [36;1m  fi[0m
+2026-12-01T01:11:38.1352020Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-01T01:11:38.1352347Z [36;1m  sleep 30[0m
+2026-12-01T01:11:38.1352518Z [36;1mdone[0m
+2026-12-01T01:11:38.1389974Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T01:11:38.1390255Z env:
+2026-12-01T01:11:38.1390571Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:11:38.1390753Z   CARGO_INCREMENTAL: 0
+2026-12-01T01:11:38.1390943Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T01:11:38.1391140Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T01:11:38.1391339Z   CARGO_TERM_COLOR: never
+2026-12-01T01:11:38.1391535Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:11:38.1391784Z   EXPECTED_SOURCE: 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:38.1392044Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T01:11:38.1392246Z   toolchain: 1.96.0
+2026-12-01T01:11:38.1392413Z   targets: 
+2026-12-01T01:11:38.1392582Z   components: rustfmt,clippy
+2026-12-01T01:11:38.1392902Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-01T01:11:38.1393105Z ##[endgroup]
+2026-12-01T01:11:38.2152950Z info: syncing channel updates for 1.96.0-x86_64-unknown-linux-gnu
+2026-12-01T01:11:38.4499016Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T01:11:38.4499468Z info: downloading 5 components
+2026-12-01T01:11:45.8892623Z 
+2026-12-01T01:11:45.8957386Z   1.96.0-x86_64-unknown-linux-gnu installed - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T01:11:45.8957821Z 
+2026-12-01T01:11:45.9189132Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=7786]
+2026-12-01T01:11:45.9194241Z ##[start-action display=rustup default 1.96.0;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-01T01:11:45.9211177Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-01T01:11:45.9211504Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-01T01:11:45.9248768Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T01:11:45.9249057Z env:
+2026-12-01T01:11:45.9249218Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:11:45.9249406Z   CARGO_INCREMENTAL: 0
+2026-12-01T01:11:45.9249591Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T01:11:45.9249788Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T01:11:45.9249985Z   CARGO_TERM_COLOR: never
+2026-12-01T01:11:45.9250175Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:11:45.9250428Z   EXPECTED_SOURCE: 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:45.9250685Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T01:11:45.9250885Z   toolchain: 1.96.0
+2026-12-01T01:11:45.9251077Z ##[endgroup]
+2026-12-01T01:11:45.9339524Z info: using existing install for 1.96.0-x86_64-unknown-linux-gnu
+2026-12-01T01:11:45.9345991Z info: default toolchain set to 1.96.0-x86_64-unknown-linux-gnu
+2026-12-01T01:11:45.9346323Z 
+2026-12-01T01:11:45.9407118Z   1.96.0-x86_64-unknown-linux-gnu unchanged - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T01:11:45.9407520Z 
+2026-12-01T01:11:45.9421441Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=22]
+2026-12-01T01:11:45.9424269Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-01T01:11:45.9440509Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-01T01:11:45.9441159Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-01T01:11:45.9441698Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-01T01:11:45.9442098Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-01T01:11:45.9475343Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T01:11:45.9475607Z env:
+2026-12-01T01:11:45.9475768Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:11:45.9475963Z   CARGO_INCREMENTAL: 0
+2026-12-01T01:11:45.9476145Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T01:11:45.9476355Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T01:11:45.9476552Z   CARGO_TERM_COLOR: never
+2026-12-01T01:11:45.9476743Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:11:45.9476983Z   EXPECTED_SOURCE: 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:45.9477242Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T01:11:45.9477437Z   toolchain: 1.96.0
+2026-12-01T01:11:45.9477741Z ##[endgroup]
+2026-12-01T01:11:45.9758806Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=33]
+2026-12-01T01:11:45.9760934Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-01T01:11:46.0087936Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-01T01:11:46.0088383Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-01T01:11:46.0088792Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-01T01:11:46.0089128Z [36;1mfi[0m
+2026-12-01T01:11:46.0128071Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T01:11:46.0128504Z env:
+2026-12-01T01:11:46.0128667Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:11:46.0128849Z   CARGO_INCREMENTAL: 0
+2026-12-01T01:11:46.0129034Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T01:11:46.0129234Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T01:11:46.0129424Z   CARGO_TERM_COLOR: never
+2026-12-01T01:11:46.0129633Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:11:46.0129874Z   EXPECTED_SOURCE: 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:46.0130138Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T01:11:46.0130334Z ##[endgroup]
+2026-12-01T01:11:46.0417846Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=65]
+2026-12-01T01:11:46.0419808Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-01T01:11:46.1298312Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-01T01:11:46.1298775Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-01T01:11:46.1299226Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-01T01:11:46.1299582Z [36;1mfi[0m
+2026-12-01T01:11:46.1340420Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T01:11:46.1340688Z env:
+2026-12-01T01:11:46.1340847Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:11:46.1341025Z   CARGO_INCREMENTAL: 0
+2026-12-01T01:11:46.1341221Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T01:11:46.1341414Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T01:11:46.1341602Z   CARGO_TERM_COLOR: never
+2026-12-01T01:11:46.1341798Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:11:46.1342047Z   EXPECTED_SOURCE: 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:46.1342304Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T01:11:46.1342513Z ##[endgroup]
+2026-12-01T01:11:46.1702931Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=128]
+2026-12-01T01:11:46.1707264Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-01T01:11:46.2101121Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-01T01:11:46.2101795Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-01T01:11:46.2102685Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-01T01:11:46.2103857Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-01T01:11:46.2104606Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-01T01:11:46.2105263Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-01T01:11:46.2105905Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-01T01:11:46.2106624Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-01T01:11:46.2107301Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-01T01:11:46.2107748Z [36;1m  fi[0m
+2026-12-01T01:11:46.2107979Z [36;1mfi[0m
+2026-12-01T01:11:46.2159487Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T01:11:46.2159769Z env:
+2026-12-01T01:11:46.2159974Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:11:46.2160171Z   CARGO_INCREMENTAL: 0
+2026-12-01T01:11:46.2160543Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T01:11:46.2160754Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T01:11:46.2160955Z   CARGO_TERM_COLOR: never
+2026-12-01T01:11:46.2161150Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:11:46.2161398Z   EXPECTED_SOURCE: 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:46.2161670Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T01:11:46.2161862Z   toolchain: 1.96.0
+2026-12-01T01:11:46.2162034Z ##[endgroup]
+2026-12-01T01:11:46.2834910Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=112]
+2026-12-01T01:11:46.2838186Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-01T01:11:46.3390465Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-01T01:11:46.3391224Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-01T01:11:46.3391862Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-01T01:11:46.3392416Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-01T01:11:46.3392830Z [36;1mfi[0m
+2026-12-01T01:11:46.3430565Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T01:11:46.3430929Z env:
+2026-12-01T01:11:46.3444859Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:11:46.3445058Z   CARGO_INCREMENTAL: 0
+2026-12-01T01:11:46.3445247Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T01:11:46.3445445Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T01:11:46.3445640Z   CARGO_TERM_COLOR: never
+2026-12-01T01:11:46.3445845Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:11:46.3446138Z   EXPECTED_SOURCE: 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:46.3446416Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T01:11:46.3446613Z   toolchain: 1.96.0
+2026-12-01T01:11:46.3446777Z ##[endgroup]
+2026-12-01T01:11:46.3717141Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=87]
+2026-12-01T01:11:46.3721165Z ##[start-action display=rustc +1.96.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-01T01:11:46.4081155Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-01T01:11:46.4081495Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-01T01:11:46.4118364Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T01:11:46.4118632Z env:
+2026-12-01T01:11:46.4118801Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:11:46.4118978Z   CARGO_INCREMENTAL: 0
+2026-12-01T01:11:46.4119155Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T01:11:46.4119366Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T01:11:46.4119559Z   CARGO_TERM_COLOR: never
+2026-12-01T01:11:46.4119750Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:11:46.4119989Z   EXPECTED_SOURCE: 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:46.4120251Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T01:11:46.4120445Z   toolchain: 1.96.0
+2026-12-01T01:11:46.4120624Z ##[endgroup]
+2026-12-01T01:11:46.4397783Z rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T01:11:46.4398162Z binary: rustc
+2026-12-01T01:11:46.4398467Z commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+2026-12-01T01:11:46.4398843Z commit-date: 2026-05-25
+2026-12-01T01:11:46.4399124Z host: x86_64-unknown-linux-gnu
+2026-12-01T01:11:46.4399421Z release: 1.96.0
+2026-12-01T01:11:46.4399640Z LLVM version: 22.1.2
+2026-12-01T01:11:46.4412264Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=69]
+2026-12-01T01:11:46.4682545Z ##[group]Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+2026-12-01T01:11:46.4682883Z with:
+2026-12-01T01:11:46.4683049Z   tool: just@1.59.0,nextest@0.9.152
+2026-12-01T01:11:46.4683254Z   checksum: true
+2026-12-01T01:11:46.4683434Z   fallback: cargo-binstall
+2026-12-01T01:11:46.4683872Z env:
+2026-12-01T01:11:46.4684038Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:11:46.4684216Z   CARGO_INCREMENTAL: 0
+2026-12-01T01:11:46.4684399Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T01:11:46.4684599Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T01:11:46.4684794Z   CARGO_TERM_COLOR: never
+2026-12-01T01:11:46.4684989Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:11:46.4685324Z   EXPECTED_SOURCE: 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:46.4685597Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T01:11:46.4685795Z ##[endgroup]
+2026-12-01T01:11:46.4688901Z ##[start-action display=Run set -eu;id=__taiki-e_install-action.__run]
+2026-12-01T01:11:46.5490188Z ##[group]Run set -eu
+2026-12-01T01:11:46.5490480Z [36;1mset -eu[0m
+2026-12-01T01:11:46.5490671Z [36;1mif ! command -v bash >/dev/null; then[0m
+2026-12-01T01:11:46.5491144Z [36;1m  if grep -Eq '^ID=alpine' /etc/os-release; then[0m
+2026-12-01T01:11:46.5491489Z [36;1m    printf '::group::Install packages required for install-action (bash)\n'[0m
+2026-12-01T01:11:46.5491834Z [36;1m    # NB: sync with apk_install in main.sh[0m
+2026-12-01T01:11:46.5492084Z [36;1m    if command -v sudo >/dev/null; then[0m
+2026-12-01T01:11:46.5492323Z [36;1m      sudo apk --no-cache add bash[0m
+2026-12-01T01:11:46.5492558Z [36;1m    elif command -v doas >/dev/null; then[0m
+2026-12-01T01:11:46.5492795Z [36;1m      doas apk --no-cache add bash[0m
+2026-12-01T01:11:46.5492994Z [36;1m    else[0m
+2026-12-01T01:11:46.5493170Z [36;1m      apk --no-cache add bash[0m
+2026-12-01T01:11:46.5493368Z [36;1m    fi[0m
+2026-12-01T01:11:46.5493534Z [36;1m    printf '::endgroup::\n'[0m
+2026-12-01T01:11:46.5493968Z [36;1m  else[0m
+2026-12-01T01:11:46.5494179Z [36;1m    printf '::error::install-action requires bash\n'[0m
+2026-12-01T01:11:46.5494425Z [36;1m    exit 1[0m
+2026-12-01T01:11:46.5494585Z [36;1m  fi[0m
+2026-12-01T01:11:46.5494737Z [36;1mfi[0m
+2026-12-01T01:11:46.5518368Z shell: /usr/bin/sh -e {0}
+2026-12-01T01:11:46.5518559Z env:
+2026-12-01T01:11:46.5518711Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:11:46.5518886Z   CARGO_INCREMENTAL: 0
+2026-12-01T01:11:46.5519067Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T01:11:46.5519261Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T01:11:46.5519449Z   CARGO_TERM_COLOR: never
+2026-12-01T01:11:46.5519637Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:11:46.5519878Z   EXPECTED_SOURCE: 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:46.5520147Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T01:11:46.5520341Z ##[endgroup]
+2026-12-01T01:11:46.5559899Z ##[end-action id=__taiki-e_install-action.__run;outcome=success;conclusion=success;duration_ms=87]
+2026-12-01T01:11:46.5563163Z ##[start-action display=Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh";id=__taiki-e_install-action.__run_2]
+2026-12-01T01:11:46.5799112Z ##[group]Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"
+2026-12-01T01:11:46.5799489Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-01T01:11:46.5834073Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T01:11:46.5834334Z env:
+2026-12-01T01:11:46.5834492Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:11:46.5834679Z   CARGO_INCREMENTAL: 0
+2026-12-01T01:11:46.5834860Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T01:11:46.5835053Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T01:11:46.5835244Z   CARGO_TERM_COLOR: never
+2026-12-01T01:11:46.5835439Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:11:46.5835677Z   EXPECTED_SOURCE: 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:46.5835937Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T01:11:46.5836152Z   INPUT_TOOL: just@1.59.0,nextest@0.9.152
+2026-12-01T01:11:46.5836363Z   INPUT_CHECKSUM: true
+2026-12-01T01:11:46.5836724Z   INPUT_FALLBACK: cargo-binstall
+2026-12-01T01:11:46.5839123Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-01T01:11:46.5839455Z   ACTION_USER_AGENT: taiki-e/install-action (44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-01T01:11:46.5839777Z ##[endgroup]
+2026-12-01T01:11:46.6021832Z info: host platform: x86_64_linux
+2026-12-01T01:11:46.6110022Z ##[warning]just@1.59.0 for 'x86_64_linux' is not supported; fallback to cargo-binstall
+2026-12-01T01:11:46.6163941Z ##[warning]cargo-nextest@0.9.152 for 'x86_64_linux' is not supported; fallback to cargo-binstall
+2026-12-01T01:11:46.6164741Z info: install-action does not support just@1.59.0,cargo-nextest@0.9.152; fallback to cargo-binstall
+2026-12-01T01:11:46.6200067Z info: installing cargo-binstall@latest (1.15.11)
+2026-12-01T01:11:46.6494408Z info: downloading https://github.com/cargo-bins/cargo-binstall/releases/download/v1.15.11/cargo-binstall-x86_64-unknown-linux-musl.tgz
+2026-12-01T01:11:46.7293941Z curl: (22) The requested URL returned error: 618
+2026-12-01T01:11:47.8627093Z info: verifying sha256 checksum for cargo-binstall-x86_64-unknown-linux-musl.tgz
+2026-12-01T01:11:47.9711212Z info: cargo-binstall installed at /home/runner/.cargo/bin/cargo-binstall
+2026-12-01T01:11:47.9714879Z + cargo-binstall binstall -V
+2026-12-01T01:11:47.9723274Z 1.15.11
+2026-12-01T01:11:47.9948210Z  INFO resolve: Resolving package: 'just@=1.59.0'
+2026-12-01T01:11:47.9957416Z  INFO resolve: Resolving package: 'cargo-nextest@=0.9.152'
+2026-12-01T01:11:49.1289086Z  WARN The package cargo-nextest v0.9.152 (x86_64-unknown-linux-gnu) has been downloaded from github.com
+2026-12-01T01:11:49.1289777Z  INFO This will install the following binaries:
+2026-12-01T01:11:49.1290253Z  INFO   - cargo-nextest => /home/runner/.cargo/bin/cargo-nextest
+2026-12-01T01:11:49.1290877Z  WARN The package just v1.59.0 (x86_64-unknown-linux-musl) has been downloaded from github.com
+2026-12-01T01:11:49.1291433Z  INFO This will install the following binaries:
+2026-12-01T01:11:49.1291855Z  INFO   - just => /home/runner/.cargo/bin/just
+2026-12-01T01:11:49.1292206Z  INFO Installing binaries...
+2026-12-01T01:11:49.1292514Z  INFO Installing binaries...
+2026-12-01T01:11:49.1304739Z  INFO Done in 1.156786989s
+2026-12-01T01:11:49.1321875Z ##[end-action id=__taiki-e_install-action.__run_2;outcome=success;conclusion=success;duration_ms=2575]
+2026-12-01T01:11:49.1364179Z ##[group]Run python3 qualification/tls-fixture-20261201/run_ci.py --output "$RUNNER_TEMP/http-client-fixture"
+2026-12-01T01:11:49.1364842Z [36;1mpython3 qualification/tls-fixture-20261201/run_ci.py --output "$RUNNER_TEMP/http-client-fixture"[0m
+2026-12-01T01:11:49.1402260Z shell: /usr/bin/bash -e {0}
+2026-12-01T01:11:49.1402465Z env:
+2026-12-01T01:11:49.1402621Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:11:49.1402797Z   CARGO_INCREMENTAL: 0
+2026-12-01T01:11:49.1402978Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T01:11:49.1403170Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T01:11:49.1403546Z   CARGO_TERM_COLOR: never
+2026-12-01T01:11:49.1403898Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:11:49.1404143Z   EXPECTED_SOURCE: 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:11:49.1404442Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T01:11:49.1404639Z ##[endgroup]
+2026-12-01T01:13:09.5204402Z {"name": "http-client-tests", "argv": ["just", "test", "--locked", "-p", "codex-http-client", "--retries", "0"], "exit_code": 0, "wall_seconds": 79.949332872, "child_cpu_seconds": 114.845103}
+2026-12-01T01:13:09.5205315Z memchr v2.8.1
+2026-12-01T01:13:09.5205575Z    Compiling atomic-waker v1.1.2
+2026-12-01T01:13:09.5205911Z    Compiling thiserror v2.0.21
+2026-12-01T01:13:09.5206200Z    Compiling openssl v0.10.81
+2026-12-01T01:13:09.5206486Z    Compiling powerfmt v0.2.0
+2026-12-01T01:13:09.5206756Z    Compiling fnv v1.0.7
+2026-12-01T01:13:09.5207036Z    Compiling foreign-types-shared v0.1.1
+2026-12-01T01:13:09.5207371Z    Compiling base64 v0.22.1
+2026-12-01T01:13:09.5207661Z    Compiling try-lock v0.2.5
+2026-12-01T01:13:09.5207856Z    Compiling tower-service v0.3.3
+2026-12-01T01:13:09.5208064Z    Compiling deranged v0.5.9
+2026-12-01T01:13:09.5208249Z    Compiling time v0.3.55
+2026-12-01T01:13:09.5208451Z    Compiling want v0.3.1
+2026-12-01T01:13:09.5208725Z    Compiling foreign-types v0.3.2
+2026-12-01T01:13:09.5208999Z    Compiling h2 v0.4.16
+2026-12-01T01:13:09.5209247Z    Compiling idna_adapter v1.2.1
+2026-12-01T01:13:09.5209514Z    Compiling thiserror-impl v2.0.21
+2026-12-01T01:13:09.5209730Z    Compiling openssl-macros v0.1.1
+2026-12-01T01:13:09.5209938Z    Compiling zstd-sys v2.1.2+zstd.1.5.7
+2026-12-01T01:13:09.5210145Z    Compiling serde v1.0.229
+2026-12-01T01:13:09.5210334Z    Compiling subtle v2.6.1
+2026-12-01T01:13:09.5210529Z    Compiling native-tls v0.2.14
+2026-12-01T01:13:09.5210730Z    Compiling typenum v1.20.0
+2026-12-01T01:13:09.5210923Z    Compiling zmij v1.0.19
+2026-12-01T01:13:09.5211104Z    Compiling hyper v1.11.1
+2026-12-01T01:13:09.5211282Z    Compiling idna v1.1.0
+2026-12-01T01:13:09.5211470Z    Compiling form_urlencoded v1.2.3
+2026-12-01T01:13:09.5211675Z    Compiling cookie v0.18.3
+2026-12-01T01:13:09.5211864Z    Compiling serde_derive v1.0.229
+2026-12-01T01:13:09.5212314Z    Compiling serde_json v1.0.154
+2026-12-01T01:13:09.5212516Z    Compiling openssl-probe v0.1.6
+2026-12-01T01:13:09.5212719Z    Compiling getrandom v0.3.4
+2026-12-01T01:13:09.5212911Z    Compiling ipnet v2.12.2
+2026-12-01T01:13:09.5213098Z    Compiling zerocopy v0.8.37
+2026-12-01T01:13:09.5213298Z    Compiling hyper-util v0.1.20
+2026-12-01T01:13:09.5213492Z    Compiling sync_wrapper v1.0.2
+2026-12-01T01:13:09.5213889Z    Compiling tower-layer v0.3.3
+2026-12-01T01:13:09.5214127Z    Compiling openssl-probe v0.2.1
+2026-12-01T01:13:09.5214325Z    Compiling zstd-safe v8.2.0
+2026-12-01T01:13:09.5214508Z    Compiling lazy_static v1.5.0
+2026-12-01T01:13:09.5214702Z    Compiling psl-types v2.0.11
+2026-12-01T01:13:09.5214891Z    Compiling litrs v1.0.0
+2026-12-01T01:13:09.5215083Z    Compiling document-features v0.2.12
+2026-12-01T01:13:09.5215296Z    Compiling publicsuffix v2.3.0
+2026-12-01T01:13:09.5215489Z    Compiling sharded-slab v0.1.7
+2026-12-01T01:13:09.5215696Z    Compiling rustls-native-certs v0.8.3
+2026-12-01T01:13:09.5215910Z    Compiling tower v0.5.3
+2026-12-01T01:13:09.5216090Z    Compiling tokio-native-tls v0.3.1
+2026-12-01T01:13:09.5216291Z    Compiling url v2.5.9
+2026-12-01T01:13:09.5216648Z    Compiling rustls-webpki v0.103.16
+2026-12-01T01:13:09.5216861Z    Compiling opentelemetry v0.31.0
+2026-12-01T01:13:09.5217059Z    Compiling block-buffer v0.10.4
+2026-12-01T01:13:09.5217253Z    Compiling crypto-common v0.1.7
+2026-12-01T01:13:09.5217443Z    Compiling http-body-util v0.1.3
+2026-12-01T01:13:09.5217639Z    Compiling tracing-log v0.2.0
+2026-12-01T01:13:09.5217832Z    Compiling thread_local v1.1.9
+2026-12-01T01:13:09.5218046Z    Compiling iri-string v0.7.10
+2026-12-01T01:13:09.5218246Z    Compiling predicates-core v1.0.9
+2026-12-01T01:13:09.5218451Z    Compiling ryu v1.0.22
+2026-12-01T01:13:09.5218631Z    Compiling nu-ansi-term v0.50.3
+2026-12-01T01:13:09.5218835Z    Compiling tracing-subscriber v0.3.23
+2026-12-01T01:13:09.5219045Z    Compiling tokio-rustls v0.26.4
+2026-12-01T01:13:09.5219267Z    Compiling hyper-rustls v0.27.7
+2026-12-01T01:13:09.5219466Z    Compiling serde_urlencoded v0.7.1
+2026-12-01T01:13:09.5219673Z    Compiling tower-http v0.6.8
+2026-12-01T01:13:09.5219976Z    Compiling hyper-tls v0.6.0
+2026-12-01T01:13:09.5220217Z    Compiling digest v0.10.7
+2026-12-01T01:13:09.5220407Z    Compiling cookie_store v0.22.1
+2026-12-01T01:13:09.5220602Z    Compiling ppv-lite86 v0.2.21
+2026-12-01T01:13:09.5220791Z    Compiling rand_core v0.9.5
+2026-12-01T01:13:09.5220980Z    Compiling encoding_rs v0.8.35
+2026-12-01T01:13:09.5221171Z    Compiling assert_cmd v2.1.2
+2026-12-01T01:13:09.5221357Z    Compiling anstyle v1.0.13
+2026-12-01T01:13:09.5221542Z    Compiling termtree v0.5.1
+2026-12-01T01:13:09.5221723Z    Compiling futures-io v0.3.34
+2026-12-01T01:13:09.5221909Z    Compiling getrandom v0.4.3
+2026-12-01T01:13:09.5222107Z    Compiling cpufeatures v0.2.17
+2026-12-01T01:13:09.5222310Z    Compiling regex-automata v0.4.18
+2026-12-01T01:13:09.5222513Z    Compiling difflib v0.4.0
+2026-12-01T01:13:09.5222806Z    Compiling rustix v1.1.6
+2026-12-01T01:13:09.5233928Z    Compiling mime v0.3.17
+2026-12-01T01:13:09.5234217Z    Compiling predicates v3.1.3
+2026-12-01T01:13:09.5234500Z    Compiling reqwest v0.12.28
+2026-12-01T01:13:09.5234775Z    Compiling bstr v1.12.1
+2026-12-01T01:13:09.5235045Z    Compiling sha2 v0.10.9
+2026-12-01T01:13:09.5235309Z    Compiling futures v0.3.31
+2026-12-01T01:13:09.5235581Z    Compiling predicates-tree v1.0.12
+2026-12-01T01:13:09.5235883Z    Compiling rand_chacha v0.9.0
+2026-12-01T01:13:09.5236137Z    Compiling zstd v0.14.3
+2026-12-01T01:13:09.5236422Z    Compiling tracing-opentelemetry v0.32.1
+2026-12-01T01:13:09.5237129Z    Compiling codex-utils-rustls-provider v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/utils/rustls-provider)
+2026-12-01T01:13:09.5237832Z    Compiling wait-timeout v0.2.1
+2026-12-01T01:13:09.5238143Z    Compiling linux-raw-sys v0.12.1
+2026-12-01T01:13:09.5238448Z    Compiling rand v0.9.3
+2026-12-01T01:13:09.5238709Z    Compiling yasna v0.5.2
+2026-12-01T01:13:09.5239200Z    Compiling pem v3.0.6
+2026-12-01T01:13:09.5239495Z    Compiling futures-executor v0.3.34
+2026-12-01T01:13:09.5239820Z    Compiling fastrand v2.5.0
+2026-12-01T01:13:09.5240113Z    Compiling diff v0.1.13
+2026-12-01T01:13:09.5240777Z    Compiling runfiles v0.1.0 (https://github.com/dzbarsky/rules_rust?rev=b56cbaa8465e74127f1ea216f813cd377295ad81#b56cbaa8)
+2026-12-01T01:13:09.5241461Z    Compiling yansi v1.0.1
+2026-12-01T01:13:09.5242104Z    Compiling codex-utils-cargo-bin v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/utils/cargo-bin)
+2026-12-01T01:13:09.5242715Z    Compiling pretty_assertions v1.4.1
+2026-12-01T01:13:09.5242937Z    Compiling tempfile v3.27.0
+2026-12-01T01:13:09.5243154Z    Compiling opentelemetry_sdk v0.31.0
+2026-12-01T01:13:09.5243375Z    Compiling rcgen v0.14.7
+2026-12-01T01:13:09.5243967Z    Compiling codex-http-client v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/http-client)
+2026-12-01T01:13:09.5244440Z     Finished `test` profile [unoptimized] target(s) in 1m 15s
+2026-12-01T01:13:09.5244923Z ────────────
+2026-12-01T01:13:09.5245201Z  Nextest run ID 29dc1b20-3073-462e-8dfe-a2a38432a865 with nextest profile: local
+2026-12-01T01:13:09.5245700Z     Starting 93 tests across 3 binaries
+2026-12-01T01:13:09.5248941Z         PASS [   0.007s] ( 1/93) codex-http-client chatgpt_cloudflare_cookies::tests::does_not_return_chatgpt_cloudflare_cookies_for_other_hosts
+2026-12-01T01:13:09.5249635Z         PASS [   0.007s] ( 2/93) codex-http-client chatgpt_cloudflare_cookies::tests::allows_only_known_cloudflare_cookie_names
+2026-12-01T01:13:09.5250285Z         PASS [   0.007s] ( 3/93) codex-http-client chatgpt_cloudflare_cookies::tests::additional_cookies_are_restricted_to_https_chatgpt_hosts
+2026-12-01T01:13:09.5250955Z         PASS [   0.007s] ( 4/93) codex-http-client chatgpt_cloudflare_cookies::tests::additional_cookies_use_current_path_scoped_cloudflare_cookies
+2026-12-01T01:13:09.5251648Z         PASS [   0.006s] ( 5/93) codex-http-client chatgpt_cloudflare_cookies::tests::ignores_non_cloudflare_cookies_for_chatgpt_hosts
+2026-12-01T01:13:09.5252290Z         PASS [   0.006s] ( 6/93) codex-http-client chatgpt_cloudflare_cookies::tests::ignores_mixed_non_cloudflare_cookies_for_chatgpt_hosts
+2026-12-01T01:13:09.5252855Z         PASS [   0.006s] ( 7/93) codex-http-client chatgpt_cloudflare_cookies::tests::ignores_non_chatgpt_cookies
+2026-12-01T01:13:09.5253338Z         PASS [   0.006s] ( 8/93) codex-http-client chatgpt_cloudflare_cookies::tests::only_allows_https_urls
+2026-12-01T01:13:09.5254197Z         PASS [   0.006s] ( 9/93) codex-http-client chatgpt_hosts::tests::recognizes_chatgpt_hosts_without_suffix_tricks
+2026-12-01T01:13:09.5255131Z         PASS [   0.007s] (10/93) codex-http-client chatgpt_cloudflare_cookies::tests::rejects_plain_http_chatgpt_cookie_urls
+2026-12-01T01:13:09.5255950Z         PASS [   0.007s] (11/93) codex-http-client client::tests::inject_trace_headers_uses_current_span_context
+2026-12-01T01:13:09.5256523Z         PASS [   0.007s] (12/93) codex-http-client chatgpt_cloudflare_cookies::tests::stores_and_returns_cloudflare_cookies_for_chatgpt_hosts
+2026-12-01T01:13:09.5257084Z         PASS [   0.006s] (13/93) codex-http-client custom_ca::tests::ca_path_falls_back_to_ssl_cert_file
+2026-12-01T01:13:09.5257533Z         PASS [   0.006s] (14/93) codex-http-client custom_ca::tests::ca_path_ignores_empty_values
+2026-12-01T01:13:09.5257938Z         PASS [   0.010s] (15/93) codex-http-client custom_ca::tests::ca_path_prefers_codex_env
+2026-12-01T01:13:09.5258422Z         PASS [   0.057s] (16/93) codex-http-client client_builder::tests::custom_ca_fallback_preserves_builder_configuration
+2026-12-01T01:13:09.5258927Z         PASS [   0.053s] (17/93) codex-http-client custom_ca::tests::rustls_config_reports_invalid_ca_file
+2026-12-01T01:13:09.5259633Z         PASS [   0.050s] (18/93) codex-http-client custom_ca::tests::rustls_config_uses_custom_ca_bundle_when_configured
+2026-12-01T01:13:09.5260240Z         PASS [   0.008s] (19/93) codex-http-client outbound_proxy::tests::cloned_factories_share_chatgpt_cookie_stores_without_changing_value_equality
+2026-12-01T01:13:09.5261035Z         PASS [   0.008s] (20/93) codex-http-client outbound_proxy::tests::environment_fallback_reads_injected_proxy_environment
+2026-12-01T01:13:09.5261584Z         PASS [   0.008s] (21/93) codex-http-client outbound_proxy::tests::no_proxy_matches_exact_suffix_wildcard_and_port
+2026-12-01T01:13:09.5262063Z         PASS [   0.008s] (22/93) codex-http-client outbound_proxy::tests::parses_pac_proxy_tokens
+2026-12-01T01:13:09.5262556Z         PASS [   0.007s] (23/93) codex-http-client outbound_proxy::tests::parses_static_winhttp_proxy_entries_for_target_scheme
+2026-12-01T01:13:09.5263121Z         PASS [   0.006s] (24/93) codex-http-client outbound_proxy::tests::proxy_env_value_matches_reqwest_casing_precedence
+2026-12-01T01:13:09.5263856Z         PASS [   0.059s] (25/93) codex-http-client outbound_proxy::tests::enabled_environment_proxy_routes_request_through_proxy
+2026-12-01T01:13:09.5264477Z         PASS [   0.139s] (26/93) codex-http-client client_builder::pinned_https_tests::pinned_https_isolates_ambient_authority_and_redirects
+2026-12-01T01:13:09.5265260Z         PASS [   0.080s] (27/93) codex-http-client outbound_proxy::tests::redirect_coverage_tests::route_aware_pool_retains_credentials_for_same_origin_and_route
+2026-12-01T01:13:09.5265923Z         PASS [   0.008s] (28/93) codex-http-client outbound_proxy::tests::reports_direct_and_unsupported_proxy_tokens
+2026-12-01T01:13:09.5266475Z         PASS [   0.007s] (29/93) codex-http-client outbound_proxy::tests::reqwest_default_route_preserves_transport_proxy_behavior
+2026-12-01T01:13:09.5267164Z         PASS [   0.160s] (30/93) codex-http-client outbound_proxy::redirect_integration_tests::route_aware_pool_re_resolves_redirects_and_logs_only_final_outcome
+2026-12-01T01:13:09.5267895Z         PASS [   0.092s] (31/93) codex-http-client outbound_proxy::tests::redirect_coverage_tests::route_aware_pool_strips_credentials_on_cross_origin_redirect
+2026-12-01T01:13:09.5268517Z         PASS [   0.081s] (32/93) codex-http-client outbound_proxy::tests::route_aware_builder_preserves_default_headers
+2026-12-01T01:13:09.5269009Z         PASS [   0.008s] (33/93) codex-http-client outbound_proxy::tests::system_proxy_cache_is_bounded
+2026-12-01T01:13:09.5269542Z         PASS [   0.007s] (34/93) codex-http-client outbound_proxy::tests::system_proxy_cache_key_preserves_url_specific_pac_decisions
+2026-12-01T01:13:09.5270166Z         PASS [   0.175s] (35/93) codex-http-client outbound_proxy::tests::redirect_coverage_tests::route_aware_pool_sanitizes_redirected_failure_logs
+2026-12-01T01:13:09.5270750Z         PASS [   0.007s] (36/93) codex-http-client outbound_proxy::tests::system_proxy_resolution_is_single_flight
+2026-12-01T01:13:09.5271255Z         PASS [   0.006s] (37/93) codex-http-client outbound_proxy::tests::unavailable_system_proxy_decision_is_cached
+2026-12-01T01:13:09.5271803Z         PASS [   0.006s] (38/93) codex-http-client outbound_proxy::tests::unavailable_system_route_preserves_wss_http_proxy_fallback
+2026-12-01T01:13:09.5272420Z         PASS [   0.005s] (39/93) codex-http-client outbound_proxy::tests::unavailable_system_route_resolves_environment_or_direct_explicitly
+2026-12-01T01:13:09.5273028Z         PASS [   0.080s] (40/93) codex-http-client outbound_proxy::tests::route_aware_pool_uses_respect_system_proxy_route_for_exact_url
+2026-12-01T01:13:09.5273768Z         PASS [   0.007s] (41/93) codex-http-client outbound_proxy::tests::websocket_route_uses_http_equivalent_for_system_resolution
+2026-12-01T01:13:09.5274386Z         PASS [   0.007s] (42/93) codex-http-client request::tests::prepare_body_for_send_rejects_existing_content_encoding_when_compressing
+2026-12-01T01:13:09.5274948Z         PASS [   0.007s] (43/93) codex-http-client request::tests::into_prepared_stores_compressed_body_for_reuse
+2026-12-01T01:13:09.5275473Z         PASS [   0.006s] (44/93) codex-http-client request::tests::prepare_body_for_send_serializes_json_and_sets_content_type
+2026-12-01T01:13:09.5276151Z         PASS [   0.150s] (45/93) codex-http-client outbound_proxy::tests::route_aware_pool_logs_only_the_final_redirect_outcome
+2026-12-01T01:13:09.5276747Z         PASS [   0.107s] (46/93) codex-http-client route_aware_client_pool::tests::forwards_exact_urls_and_caches_clients_by_resolved_route
+2026-12-01T01:13:09.5277381Z         PASS [   0.181s] (47/93) codex-http-client route_aware_client_pool::tests::disabled_pool_logging_does_not_expose_request_or_response_data
+2026-12-01T01:13:09.5278009Z         PASS [   0.223s] (48/93) codex-http-client route_aware_client_pool::tests::cached_tls_backend_only_changes_its_destination_and_route
+2026-12-01T01:13:09.5278621Z         PASS [   0.076s] (49/93) codex-http-client route_aware_client_pool::tests::legacy_custom_ca_fallback_is_limited_to_reqwest_default
+2026-12-01T01:13:09.5279214Z         PASS [   0.090s] (50/93) codex-http-client route_aware_client_pool::tests::rejects_replayable_redirect_to_unsupported_scheme
+2026-12-01T01:13:09.5279778Z         PASS [   0.006s] (51/93) codex-http-client route_aware_client_pool::tests::request_builder_debug_redacts_url_secrets
+2026-12-01T01:13:09.5280425Z         PASS [   0.147s] (52/93) codex-http-client route_aware_client_pool::tests::no_redirect_pool_returns_redirect_response
+2026-12-01T01:13:09.5280978Z         PASS [   0.191s] (53/93) codex-http-client route_aware_client_pool::tests::rejects_redirects_beyond_the_limit
+2026-12-01T01:13:09.5281717Z         PASS [   0.090s] (54/93) codex-http-client route_aware_client_pool::tests::request_failures_classify_https_proxy_authentication_challenges
+2026-12-01T01:13:09.5282383Z         PASS [   0.090s] (55/93) codex-http-client route_aware_client_pool::tests::request_failures_classify_real_untrusted_certificate_handshakes
+2026-12-01T01:13:09.5282973Z         PASS [   0.019s] (56/93) codex-http-client route_aware_client_pool::tests::request_timeout_covers_route_selection
+2026-12-01T01:13:09.5283533Z         PASS [   0.067s] (57/93) codex-http-client route_aware_client_pool::tests::reqwest_default_route_preserves_transport_redirects
+2026-12-01T01:13:09.5284311Z         PASS [   0.089s] (58/93) codex-http-client route_aware_client_pool::tests::streams_request_bodies_without_exposing_reqwest_body
+2026-12-01T01:13:09.5284905Z         PASS [   0.045s] (59/93) codex-http-client route_aware_client_pool::tests::without_url_redacts_transport_error_urls
+2026-12-01T01:13:09.5285482Z         PASS [   0.077s] (60/93) codex-http-client route_aware_client_pool::tests::tls_fallback_pool_reselects_routes_for_each_redirect_hop
+2026-12-01T01:13:09.5286121Z         PASS [   0.099s] (61/93) codex-http-client route_aware_client_pool::tls_fallback_tests::default_pool_does_not_retry_a_native_tls_protocol_failure
+2026-12-01T01:13:09.5286779Z         PASS [   0.144s] (62/93) codex-http-client route_aware_client_pool::tls_fallback_tests::does_not_retry_a_cached_rustls_tls_protocol_failure
+2026-12-01T01:13:09.5287414Z         PASS [   0.098s] (63/93) codex-http-client route_aware_client_pool::tls_fallback_tests::does_not_retry_a_non_replayable_streaming_request
+2026-12-01T01:13:09.5288077Z         PASS [   0.134s] (64/93) codex-http-client route_aware_client_pool::tls_fallback_tests::retries_a_native_tls_protocol_failure_once_with_rustls
+2026-12-01T01:13:09.5288758Z         PASS [   0.201s] (65/93) codex-http-client route_aware_client_pool::tls_fallback_tests::retries_a_native_tls_failure_after_another_request_caches_rustls
+2026-12-01T01:13:09.5289493Z         PASS [   0.196s] (66/93) codex-http-client route_aware_client_pool::tls_fallback_tests::retries_a_tls_protocol_failure_when_request_url_contains_certificate_markers
+2026-12-01T01:13:09.5290203Z         PASS [   0.006s] (67/93) codex-http-client route_aware_redirect::tests::non_replayable_redirect_is_not_followed_regardless_of_target_scheme
+2026-12-01T01:13:09.5290833Z         PASS [   0.005s] (68/93) codex-http-client route_aware_redirect::tests::redirect_credentials_are_retained_only_for_the_same_origin
+2026-12-01T01:13:09.5291574Z         PASS [   0.006s] (69/93) codex-http-client route_aware_redirect::tests::redirect_referer_follows_strict_origin_when_cross_origin
+2026-12-01T01:13:09.5292157Z         PASS [   0.005s] (70/93) codex-http-client route_aware_redirect::tests::redirects_match_reqwest_method_and_body_rules
+2026-12-01T01:13:09.5292817Z         PASS [   0.207s] (71/93) codex-http-client route_aware_client_pool::tls_fallback_tests::successful_rustls_fallback_replays_the_request_and_reuses_the_destination
+2026-12-01T01:13:09.5293488Z         PASS [   1.135s] (72/93) codex-http-client route_aware_client_pool::tests::bounds_cached_routes_and_rebuilds_an_evicted_route
+2026-12-01T01:13:09.5294286Z         PASS [   0.007s] (73/93) codex-http-client tls_backend_fallback::tests::certificate_errors_in_an_error_source_never_enable_fallback
+2026-12-01T01:13:09.5294944Z         PASS [   0.057s] (74/93) codex-http-client tls_backend_fallback::tests::cached_rustls_clients_are_reused_for_the_same_outbound_route
+2026-12-01T01:13:09.5295590Z         PASS [   0.005s] (75/93) codex-http-client tls_backend_fallback::tests::recognizes_platform_specific_tls_protocol_negotiation_failures
+2026-12-01T01:13:09.5296293Z         PASS [   0.005s] (76/93) codex-http-client tls_backend_fallback::tests::recognizes_schannel_protocol_version_error_codes
+2026-12-01T01:13:09.5296938Z         PASS [   0.069s] (77/93) codex-http-client tls_backend_fallback::tests::cached_rustls_destinations_remain_bounded_while_sharing_a_route_client
+2026-12-01T01:13:09.5297585Z         PASS [   0.077s] (78/93) codex-http-client tls_backend_fallback::tests::evicting_a_destination_removes_its_unshared_route_client
+2026-12-01T01:13:09.5298179Z         PASS [   0.037s] (79/93) codex-http-client transport::tests::connection_failures_are_classified_without_exposing_request_urls
+2026-12-01T01:13:09.5298866Z         PASS [   0.070s] (80/93) codex-http-client tls_backend_fallback::tests::rustls_fallback_decisions_are_scoped_to_origin_and_outbound_route
+2026-12-01T01:13:09.5299476Z         PASS [   0.040s] (81/93) codex-http-client transport::tests::disabled_request_logging_suppresses_transport_url_and_body
+2026-12-01T01:13:09.5300029Z         PASS [   0.052s] (82/93) codex-http-client transport::tests::enabled_request_logging_emits_transport_url_and_body
+2026-12-01T01:13:09.5300506Z         PASS [   0.034s] (83/93) codex-http-client::ca_env accepts_openssl_trusted_certificate
+2026-12-01T01:13:09.5300880Z         PASS [   0.043s] (84/93) codex-http-client::ca_env accepts_bundle_with_crl
+2026-12-01T01:13:09.5301233Z         PASS [   0.035s] (85/93) codex-http-client::ca_env falls_back_to_ssl_cert_file
+2026-12-01T01:13:09.5301605Z         PASS [   0.040s] (86/93) codex-http-client::ca_env handles_multi_certificate_bundle
+2026-12-01T01:13:09.5302010Z         PASS [   0.040s] (87/93) codex-http-client::ca_env prefers_codex_ca_cert_over_ssl_cert_file
+2026-12-01T01:13:09.5302405Z         PASS [   0.006s] (88/93) codex-http-client::ca_env rejects_empty_pem_file_with_hint
+2026-12-01T01:13:09.5302781Z         PASS [   0.006s] (89/93) codex-http-client::ca_env rejects_malformed_pem_with_hint
+2026-12-01T01:13:09.5303149Z         PASS [   0.030s] (90/93) codex-http-client::ca_env uses_codex_ca_cert_env
+2026-12-01T01:13:09.5303542Z         PASS [   0.148s] (91/93) codex-http-client::ca_env posts_to_tls13_server_using_custom_ca_bundle
+2026-12-01T01:13:09.5304229Z         PASS [   0.143s] (92/93) codex-http-client::ca_env posts_to_token_origin_through_tls_intercepting_proxy_with_custom_ca_bundle
+2026-12-01T01:13:09.5304813Z         PASS [   2.009s] (93/93) codex-http-client route_aware_client_pool::tests::request_timeout_is_shared_across_redirect_hops
+2026-12-01T01:13:09.5305303Z ────────────
+2026-12-01T01:13:09.5305508Z      Summary [   2.766s] 93 tests run: 93 passed, 0 skipped
+2026-12-01T01:13:09.5305690Z 
+2026-12-01T01:13:28.4308066Z {"name": "scoped-fix", "argv": ["just", "fix", "-p", "codex-http-client"], "exit_code": 0, "wall_seconds": 18.909841889000006, "child_cpu_seconds": 35.77334799999999}
+2026-12-01T01:13:28.4311740Z cargo clippy --fix --tests --allow-dirty {args}
+2026-12-01T01:13:28.4312590Z warning: patch `imbl v6.1.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+2026-12-01T01:13:28.4313513Z help: Check that the patched package version and available features are compatible
+2026-12-01T01:13:28.4314276Z       with the dependency requirements. If the patch has a different version from
+2026-12-01T01:13:28.4314794Z       what is locked in the Cargo.lock file, run `cargo update` to use the new
+2026-12-01T01:13:28.4315311Z       version. This may also occur with an optional dependency that is not enabled.
+2026-12-01T01:13:28.4315724Z     Checking libc v0.2.186
+2026-12-01T01:13:28.4315960Z     Checking cfg-if v1.0.4
+2026-12-01T01:13:28.4316226Z     Checking pin-project-lite v0.2.17
+2026-12-01T01:13:28.4316511Z     Checking futures-core v0.3.34
+2026-12-01T01:13:28.4316771Z     Checking once_cell v1.21.4
+2026-12-01T01:13:28.4317044Z     Checking zerofrom v0.1.6
+2026-12-01T01:13:28.4317358Z     Checking stable_deref_trait v1.2.1
+2026-12-01T01:13:28.4317682Z     Checking futures-sink v0.3.34
+2026-12-01T01:13:28.4317978Z     Checking yoke v0.8.2
+2026-12-01T01:13:28.4318459Z     Checking bytes v1.12.1
+2026-12-01T01:13:28.4318743Z     Checking zerovec v0.11.6
+2026-12-01T01:13:28.4319019Z     Checking itoa v1.0.17
+2026-12-01T01:13:28.4319291Z     Checking smallvec v1.15.1
+2026-12-01T01:13:28.4319569Z     Checking socket2 v0.6.5
+2026-12-01T01:13:28.4319843Z     Checking mio v1.2.0
+2026-12-01T01:13:28.4320111Z     Checking tracing-core v0.1.36
+2026-12-01T01:13:28.4320399Z     Checking slab v0.4.12
+2026-12-01T01:13:28.4320671Z     Checking tokio v1.53.3
+2026-12-01T01:13:28.4320934Z     Checking tinystr v0.8.3
+2026-12-01T01:13:28.4321206Z     Checking futures-task v0.3.34
+2026-12-01T01:13:28.4321498Z     Checking litemap v0.8.1
+2026-12-01T01:13:28.4321764Z     Checking zeroize v1.9.1
+2026-12-01T01:13:28.4321960Z     Checking percent-encoding v2.3.2
+2026-12-01T01:13:28.4322179Z     Checking writeable v0.6.2
+2026-12-01T01:13:28.4322373Z     Checking icu_locale_core v2.2.0
+2026-12-01T01:13:28.4322577Z     Checking futures-util v0.3.34
+2026-12-01T01:13:28.4322778Z     Checking tracing v0.1.44
+2026-12-01T01:13:28.4322966Z     Checking potential_utf v0.1.4
+2026-12-01T01:13:28.4323160Z     Checking http v1.5.0
+2026-12-01T01:13:28.4323339Z     Checking zerotrie v0.2.4
+2026-12-01T01:13:28.4323519Z     Checking utf8_iter v1.0.4
+2026-12-01T01:13:28.4323906Z     Checking icu_collections v2.2.0
+2026-12-01T01:13:28.4324110Z     Checking icu_provider v2.2.0
+2026-12-01T01:13:28.4324324Z     Checking rustls-pki-types v1.14.0
+2026-12-01T01:13:28.4324546Z     Checking aws-lc-sys v0.45.0
+2026-12-01T01:13:28.4324737Z     Checking bitflags v2.13.2
+2026-12-01T01:13:28.4324921Z     Checking log v0.4.29
+2026-12-01T01:13:28.4325097Z     Checking http-body v1.0.1
+2026-12-01T01:13:28.4325295Z     Checking icu_properties_data v2.2.0
+2026-12-01T01:13:28.4325516Z     Checking aws-lc-rs v1.18.1
+2026-12-01T01:13:28.4325724Z     Checking icu_normalizer_data v2.2.0
+2026-12-01T01:13:28.4326162Z     Checking getrandom v0.2.17 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/third_party/getrandom-0.2.17)
+2026-12-01T01:13:28.4326583Z     Checking futures-channel v0.3.34
+2026-12-01T01:13:28.4326793Z     Checking equivalent v1.0.2
+2026-12-01T01:13:28.4326979Z     Checking hashbrown v0.17.1
+2026-12-01T01:13:28.4327162Z     Checking untrusted v0.9.0
+2026-12-01T01:13:28.4327347Z     Checking ring v0.17.14
+2026-12-01T01:13:28.4327524Z     Checking indexmap v2.14.2
+2026-12-01T01:13:28.4327719Z     Checking icu_normalizer v2.2.0
+2026-12-01T01:13:28.4327929Z     Checking icu_properties v2.2.0
+2026-12-01T01:13:28.4328125Z     Checking tokio-util v0.7.20
+2026-12-01T01:13:28.4328315Z     Checking deranged v0.5.9
+2026-12-01T01:13:28.4328503Z     Checking powerfmt v0.2.0
+2026-12-01T01:13:28.4328682Z     Checking base64 v0.22.1
+2026-12-01T01:13:28.4328869Z     Checking atomic-waker v1.1.2
+2026-12-01T01:13:28.4329199Z     Checking tower-service v0.3.3
+2026-12-01T01:13:28.4329404Z     Checking fnv v1.0.7
+2026-12-01T01:13:28.4329603Z     Checking foreign-types-shared v0.1.1
+2026-12-01T01:13:28.4329825Z     Checking try-lock v0.2.5
+2026-12-01T01:13:28.4330021Z     Checking time-core v0.1.9
+2026-12-01T01:13:28.4330212Z     Checking num-conv v0.2.2
+2026-12-01T01:13:28.4330399Z     Checking memchr v2.8.1
+2026-12-01T01:13:28.4330586Z     Checking time v0.3.55
+2026-12-01T01:13:28.4330775Z     Checking want v0.3.1
+2026-12-01T01:13:28.4330964Z     Checking foreign-types v0.3.2
+2026-12-01T01:13:28.4331160Z     Checking h2 v0.4.16
+2026-12-01T01:13:28.4331339Z     Checking idna_adapter v1.2.1
+2026-12-01T01:13:28.4331537Z     Checking rustls-webpki v0.103.16
+2026-12-01T01:13:28.4331743Z     Checking httparse v1.10.1
+2026-12-01T01:13:28.4331973Z     Checking serde_core v1.0.229
+2026-12-01T01:13:28.4332168Z     Checking openssl-sys v0.9.117
+2026-12-01T01:13:28.4332363Z     Checking subtle v2.6.1
+2026-12-01T01:13:28.4332559Z     Checking typenum v1.20.0
+2026-12-01T01:13:28.4332753Z     Checking generic-array v0.14.7
+2026-12-01T01:13:28.4332952Z     Checking rustls v0.23.46
+2026-12-01T01:13:28.4333136Z     Checking openssl v0.10.81
+2026-12-01T01:13:28.4333435Z     Checking thiserror v2.0.21
+2026-12-01T01:13:28.4333767Z     Checking hyper v1.11.1
+2026-12-01T01:13:28.4333946Z     Checking idna v1.1.0
+2026-12-01T01:13:28.4334128Z     Checking form_urlencoded v1.2.3
+2026-12-01T01:13:28.4334339Z     Checking openssl-probe v0.1.6
+2026-12-01T01:13:28.4334532Z     Checking ipnet v2.12.2
+2026-12-01T01:13:28.4334718Z     Checking native-tls v0.2.14
+2026-12-01T01:13:28.4334912Z     Checking serde v1.0.229
+2026-12-01T01:13:28.4335093Z     Checking hyper-util v0.1.20
+2026-12-01T01:13:28.4335276Z     Checking zerocopy v0.8.37
+2026-12-01T01:13:28.4335458Z     Checking getrandom v0.3.4
+2026-12-01T01:13:28.4335642Z     Checking zmij v1.0.19
+2026-12-01T01:13:28.4335823Z     Checking sync_wrapper v1.0.2
+2026-12-01T01:13:28.4336029Z     Checking predicates-core v1.0.9
+2026-12-01T01:13:28.4336236Z     Checking openssl-probe v0.2.1
+2026-12-01T01:13:28.4336434Z     Checking tower-layer v0.3.3
+2026-12-01T01:13:28.4336626Z     Checking psl-types v2.0.11
+2026-12-01T01:13:28.4336818Z     Checking lazy_static v1.5.0
+2026-12-01T01:13:28.4337018Z     Checking sharded-slab v0.1.7
+2026-12-01T01:13:28.4337211Z     Checking publicsuffix v2.3.0
+2026-12-01T01:13:28.4337398Z     Checking tower v0.5.3
+2026-12-01T01:13:28.4337588Z     Checking rustls-native-certs v0.8.3
+2026-12-01T01:13:28.4337802Z     Checking serde_json v1.0.154
+2026-12-01T01:13:28.4337988Z     Checking rand_core v0.9.5
+2026-12-01T01:13:28.4338171Z     Checking cookie v0.18.3
+2026-12-01T01:13:28.4338362Z     Checking tokio-native-tls v0.3.1
+2026-12-01T01:13:28.4338564Z     Checking url v2.5.9
+2026-12-01T01:13:28.4338741Z     Checking ppv-lite86 v0.2.21
+2026-12-01T01:13:28.4338929Z     Checking tokio-rustls v0.26.4
+2026-12-01T01:13:28.4339136Z     Checking opentelemetry v0.31.0
+2026-12-01T01:13:28.4339347Z     Checking zstd-sys v2.1.2+zstd.1.5.7
+2026-12-01T01:13:28.4339551Z     Checking block-buffer v0.10.4
+2026-12-01T01:13:28.4339743Z     Checking crypto-common v0.1.7
+2026-12-01T01:13:28.4339941Z     Checking http-body-util v0.1.3
+2026-12-01T01:13:28.4340133Z     Checking tracing-log v0.2.0
+2026-12-01T01:13:28.4340321Z     Checking thread_local v1.1.9
+2026-12-01T01:13:28.4340513Z     Checking regex-automata v0.4.18
+2026-12-01T01:13:28.4340712Z     Checking termtree v0.5.1
+2026-12-01T01:13:28.4340892Z     Checking difflib v0.4.0
+2026-12-01T01:13:28.4341072Z     Checking anstyle v1.0.13
+2026-12-01T01:13:28.4341258Z     Checking iri-string v0.7.10
+2026-12-01T01:13:28.4341446Z     Checking nu-ansi-term v0.50.3
+2026-12-01T01:13:28.4341638Z     Checking ryu v1.0.22
+2026-12-01T01:13:28.4341826Z     Checking serde_urlencoded v0.7.1
+2026-12-01T01:13:28.4342032Z     Checking tracing-subscriber v0.3.23
+2026-12-01T01:13:28.4342235Z     Checking tower-http v0.6.8
+2026-12-01T01:13:28.4342423Z     Checking bstr v1.12.1
+2026-12-01T01:13:28.4342730Z     Checking predicates v3.1.3
+2026-12-01T01:13:28.4342920Z     Checking predicates-tree v1.0.12
+2026-12-01T01:13:28.4343120Z     Checking hyper-tls v0.6.0
+2026-12-01T01:13:28.4343309Z     Checking digest v0.10.7
+2026-12-01T01:13:28.4343495Z     Checking zstd-safe v8.2.0
+2026-12-01T01:13:28.4343824Z     Checking hyper-rustls v0.27.7
+2026-12-01T01:13:28.4344014Z     Checking cookie_store v0.22.1
+2026-12-01T01:13:28.4344211Z     Checking rand_chacha v0.9.0
+2026-12-01T01:13:28.4344397Z     Checking wait-timeout v0.2.1
+2026-12-01T01:13:28.4344581Z     Checking encoding_rs v0.8.35
+2026-12-01T01:13:28.4344771Z     Checking linux-raw-sys v0.12.1
+2026-12-01T01:13:28.4344961Z     Checking futures-io v0.3.34
+2026-12-01T01:13:28.4345148Z     Checking cpufeatures v0.2.17
+2026-12-01T01:13:28.4345333Z     Checking mime v0.3.17
+2026-12-01T01:13:28.4345509Z     Checking sha2 v0.10.9
+2026-12-01T01:13:28.4345683Z     Checking futures v0.3.31
+2026-12-01T01:13:28.4345861Z     Checking rustix v1.1.6
+2026-12-01T01:13:28.4346046Z     Checking reqwest v0.12.28
+2026-12-01T01:13:28.4346228Z     Checking assert_cmd v2.1.2
+2026-12-01T01:13:28.4346409Z     Checking rand v0.9.3
+2026-12-01T01:13:28.4346576Z     Checking zstd v0.14.3
+2026-12-01T01:13:28.4346858Z     Checking getrandom v0.4.3
+2026-12-01T01:13:28.4347060Z     Checking tracing-opentelemetry v0.32.1
+2026-12-01T01:13:28.4347523Z     Checking codex-utils-rustls-provider v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/utils/rustls-provider)
+2026-12-01T01:13:28.4347960Z     Checking yasna v0.5.2
+2026-12-01T01:13:28.4348143Z     Checking pem v3.0.6
+2026-12-01T01:13:28.4348323Z     Checking futures-executor v0.3.34
+2026-12-01T01:13:28.4348527Z     Checking fastrand v2.5.0
+2026-12-01T01:13:28.4348940Z     Checking runfiles v0.1.0 (https://github.com/dzbarsky/rules_rust?rev=b56cbaa8465e74127f1ea216f813cd377295ad81#b56cbaa8)
+2026-12-01T01:13:28.4349346Z     Checking yansi v1.0.1
+2026-12-01T01:13:28.4349521Z     Checking diff v0.1.13
+2026-12-01T01:13:28.4349908Z     Checking codex-utils-cargo-bin v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/utils/cargo-bin)
+2026-12-01T01:13:28.4350309Z     Checking tempfile v3.27.0
+2026-12-01T01:13:28.4350508Z     Checking pretty_assertions v1.4.1
+2026-12-01T01:13:28.4350722Z     Checking rcgen v0.14.7
+2026-12-01T01:13:28.4350914Z     Checking opentelemetry_sdk v0.31.0
+2026-12-01T01:13:28.4351296Z     Checking codex-http-client v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/http-client)
+2026-12-01T01:13:28.4351717Z     Finished `dev` profile [unoptimized] target(s) in 18.76s
+2026-12-01T01:13:28.4351908Z 
+2026-12-01T01:13:28.5952754Z {"name": "final-format", "argv": ["just", "fmt", "--base", "b738c187016371a60165fdf82ca2a57112f5082a"], "exit_code": 0, "wall_seconds": 0.16421769299998346, "child_cpu_seconds": 0.17276600000002773}
+2026-12-01T01:13:28.5953409Z 
+2026-12-01T01:13:28.6116879Z {"name": "diff-check", "argv": ["git", "diff", "--check"], "exit_code": 0, "wall_seconds": 0.016292018000001462, "child_cpu_seconds": 0.029999999999986926}
+2026-12-01T01:13:28.6117338Z 
+2026-12-01T01:13:28.6375953Z FORMAT_SOURCE {"path": "codex-rs/http-client/tests/ca_env.rs", "content": "#![allow(clippy::expect_used)]\n//! Subprocess coverage for custom CA behavior that must build a real reqwest client.\n//!\n//! These tests intentionally run through `custom_ca_probe` and\n//! `build_reqwest_client_for_subprocess_tests` instead of calling the helper in-process. The\n//! detailed explanation of what \"hermetic\" means here lives in `codex_http_client::custom_ca`; these\n//! tests add the process-level half of that contract by scrubbing inherited CA environment\n//! variables before each subprocess launch. Most assertions here cover CA file selection, PEM\n//! parsing, and user-facing errors. The HTTPS probes go further and perform real POSTs against\n//! locally generated certificates, including through a TLS-intercepting CONNECT proxy.\n\nuse codex_utils_cargo_bin::cargo_bin;\nuse rcgen::BasicConstraints;\nuse rcgen::CertificateParams;\nuse rcgen::CertifiedIssuer;\nuse rcgen::DistinguishedName;\nuse rcgen::DnType;\nuse rcgen::ExtendedKeyUsagePurpose;\nuse rcgen::IsCa;\nuse rcgen::KeyPair;\nuse rcgen::KeyUsagePurpose;\nuse rcgen::PKCS_ECDSA_P256_SHA256;\nuse rustls_pki_types::CertificateDer;\nuse rustls_pki_types::PrivateKeyDer;\nuse std::fs;\nuse std::io;\nuse std::io::Read;\nuse std::io::Write;\nuse std::net::TcpListener;\nuse std::net::TcpStream;\nuse std::path::Path;\nuse std::path::PathBuf;\nuse std::process::Command;\nuse std::sync::Arc;\nuse std::sync::mpsc;\nuse std::thread;\nuse std::time::Duration;\nuse std::time::Instant;\nuse tempfile::TempDir;\n\nconst CODEX_CA_CERT_ENV: &str = \"CODEX_CA_CERTIFICATE\";\nconst PROBE_PROXY_ENV: &str = \"CODEX_CUSTOM_CA_PROBE_PROXY\";\nconst PROBE_TLS13_ENV: &str = \"CODEX_CUSTOM_CA_PROBE_TLS13\";\nconst PROBE_URL_ENV: &str = \"CODEX_CUSTOM_CA_PROBE_URL\";\nconst SSL_CERT_FILE_ENV: &str = \"SSL_CERT_FILE\";\nconst PROXY_ENV_VARS: &[&str] = &[\n    \"HTTP_PROXY\",\n    \"http_proxy\",\n    \"HTTPS_PROXY\",\n    \"https_proxy\",\n    \"ALL_PROXY\",\n    \"all_proxy\",\n    \"NO_PROXY\",\n    \"no_proxy\",\n];\n\nconst TEST_CERT_1: &str = include_str!(\"fixtures/test-ca.pem\");\nconst TEST_CERT_2: &str = include_str!(\"fixtures/test-intermediate.pem\");\nconst TRUSTED_TEST_CERT: &str = include_str!(\"fixtures/test-ca-trusted.pem\");\n\nstruct Tls13Material {\n    ca_cert_pem: String,\n    server_cert: CertificateDer<'static>,\n    server_key: PrivateKeyDer<'static>,\n}\n\nstruct Tls13TestServer {\n    ca_cert_pem: String,\n    request_rx: mpsc::Receiver<Result<String, String>>,\n    url: String,\n}\n\nstruct PlainHttpOrigin {\n    request_rx: mpsc::Receiver<Result<String, String>>,\n    url: String,\n}\n\nstruct TlsInterceptingProxy {\n    ca_cert_pem: String,\n    request_rx: mpsc::Receiver<Result<String, String>>,\n    url: String,\n}\n\nfn write_cert_file(temp_dir: &TempDir, name: &str, contents: &str) -> PathBuf {\n    let path = temp_dir.path().join(name);\n    fs::write(&path, contents).expect(\"certificate fixture should be writable\");\n    path\n}\n\nfn probe_command() -> Command {\n    let mut cmd = Command::new(\n        cargo_bin(\"custom_ca_probe\").expect(\"custom_ca_probe binary should be available\"),\n    );\n    // `Command` inherits the parent environment by default, so scrub CA-related variables first or\n    // these tests can accidentally pass/fail based on the developer shell or CI runner.\n    cmd.env_remove(CODEX_CA_CERT_ENV);\n    cmd.env_remove(PROBE_PROXY_ENV);\n    cmd.env_remove(PROBE_TLS13_ENV);\n    cmd.env_remove(PROBE_URL_ENV);\n    cmd.env_remove(SSL_CERT_FILE_ENV);\n    for env_var in PROXY_ENV_VARS {\n        cmd.env_remove(env_var);\n    }\n    cmd\n}\n\nfn run_probe(envs: &[(&str, &Path)]) -> std::process::Output {\n    let mut cmd = probe_command();\n    for (key, value) in envs {\n        cmd.env(key, value);\n    }\n    cmd.output().expect(\"custom_ca_probe should run\")\n}\n\nfn run_probe_posting_to_tls13_server(envs: &[(&str, &Path)], url: &str) -> std::process::Output {\n    let mut cmd = probe_command();\n    for (key, value) in envs {\n        cmd.env(key, value);\n    }\n    cmd.env(PROBE_TLS13_ENV, \"1\");\n    cmd.env(PROBE_URL_ENV, url);\n    cmd.output().expect(\"custom_ca_probe should run\")\n}\n\nfn run_probe_posting_through_tls_intercepting_proxy(\n    envs: &[(&str, &Path)],\n    url: &str,\n    proxy_url: &str,\n) -> std::process::Output {\n    let mut cmd = probe_command();\n    for (key, value) in envs {\n        cmd.env(key, value);\n    }\n    cmd.env(PROBE_PROXY_ENV, proxy_url);\n    cmd.env(PROBE_TLS13_ENV, \"1\");\n    cmd.env(PROBE_URL_ENV, url);\n    cmd.output().expect(\"custom_ca_probe should run\")\n}\n\nfn spawn_tls13_test_server() -> Tls13TestServer {\n    codex_utils_rustls_provider::ensure_rustls_crypto_provider();\n    let material = generate_tls13_material();\n    let listener = TcpListener::bind((\"127.0.0.1\", 0)).expect(\"TLS test server should bind\");\n    listener\n        .set_nonblocking(true)\n        .expect(\"TLS test server should become nonblocking\");\n    let port = listener\n        .local_addr()\n        .expect(\"TLS test server should have a local address\")\n        .port();\n    let config = Arc::new(\n        rustls::ServerConfig::builder_with_protocol_versions(&[&rustls::version::TLS13])\n            .with_no_client_auth()\n            .with_single_cert(vec![material.server_cert], material.server_key)\n            .expect(\"TLS 1.3 server config should be valid\"),\n    );\n    let (request_tx, request_rx) = mpsc::channel();\n\n    thread::spawn(move || {\n        let result = accept_tls13_request(listener, config);\n        let _ = request_tx.send(result.map_err(|error| error.to_string()));\n    });\n\n    Tls13TestServer {\n        ca_cert_pem: material.ca_cert_pem,\n        request_rx,\n        url: format!(\"https://127.0.0.1:{port}/oauth/token\"),\n    }\n}\n\nfn spawn_plain_http_origin() -> PlainHttpOrigin {\n    let listener = TcpListener::bind((\"127.0.0.1\", 0)).expect(\"plain HTTP origin should bind\");\n    listener\n        .set_nonblocking(true)\n        .expect(\"plain HTTP origin should become nonblocking\");\n    let port = listener\n        .local_addr()\n        .expect(\"plain HTTP origin should have a local address\")\n        .port();\n    let (request_tx, request_rx) = mpsc::channel();\n\n    thread::spawn(move || {\n        let result = accept_plain_http_origin_request(listener);\n        let _ = request_tx.send(result.map_err(|error| error.to_string()));\n    });\n\n    PlainHttpOrigin {\n        request_rx,\n        url: format!(\"https://127.0.0.1:{port}/oauth/token\"),\n    }\n}\n\nfn spawn_tls_intercepting_proxy() -> TlsInterceptingProxy {\n    codex_utils_rustls_provider::ensure_rustls_crypto_provider();\n    let material = generate_tls13_material();\n    let listener = TcpListener::bind((\"127.0.0.1\", 0)).expect(\"TLS intercepting proxy should bind\");\n    listener\n        .set_nonblocking(true)\n        .expect(\"TLS intercepting proxy should become nonblocking\");\n    let port = listener\n        .local_addr()\n        .expect(\"TLS intercepting proxy should have a local address\")\n        .port();\n    let config = Arc::new(\n        rustls::ServerConfig::builder_with_protocol_versions(&[&rustls::version::TLS13])\n            .with_no_client_auth()\n            .with_single_cert(vec![material.server_cert], material.server_key)\n            .expect(\"TLS intercepting proxy config should be valid\"),\n    );\n    let (request_tx, request_rx) = mpsc::channel();\n\n    thread::spawn(move || {\n        let result = accept_tls_intercepting_proxy_request(listener, config);\n        let _ = request_tx.send(result.map_err(|error| error.to_string()));\n    });\n\n    TlsInterceptingProxy {\n        ca_cert_pem: material.ca_cert_pem,\n        request_rx,\n        url: format!(\"http://127.0.0.1:{port}\"),\n    }\n}\n\nfn generate_tls13_material() -> Tls13Material {\n    let mut ca_params = CertificateParams::default();\n    ca_params.is_ca = IsCa::Ca(BasicConstraints::Unconstrained);\n    ca_params.key_usages = vec![KeyUsagePurpose::KeyCertSign, KeyUsagePurpose::CrlSign];\n    let mut ca_distinguished_name = DistinguishedName::new();\n    ca_distinguished_name.push(DnType::CommonName, \"codex test CA\");\n    ca_params.distinguished_name = ca_distinguished_name;\n    let ca_key_pair =\n        KeyPair::generate_for(&PKCS_ECDSA_P256_SHA256).expect(\"test CA key pair should generate\");\n    let ca = CertifiedIssuer::self_signed(ca_params, ca_key_pair)\n        .expect(\"test CA certificate should generate\");\n\n    let mut server_params =\n        CertificateParams::new(vec![\"localhost\".to_string(), \"127.0.0.1\".to_string()])\n            .expect(\"test server certificate params should be valid\");\n    server_params.extended_key_usages = vec![ExtendedKeyUsagePurpose::ServerAuth];\n    server_params.key_usages = vec![\n        KeyUsagePurpose::DigitalSignature,\n        KeyUsagePurpose::KeyEncipherment,\n    ];\n    let server_key_pair = KeyPair::generate_for(&PKCS_ECDSA_P256_SHA256)\n        .expect(\"test server key pair should generate\");\n    let server_cert = server_params\n        .signed_by(&server_key_pair, &ca)\n        .expect(\"test server certificate should generate\");\n\n    Tls13Material {\n        ca_cert_pem: ca.pem(),\n        server_cert: server_cert.der().clone(),\n        server_key: PrivateKeyDer::from(server_key_pair),\n    }\n}\n\nfn accept_plain_http_origin_request(listener: TcpListener) -> io::Result<String> {\n    let mut stream = accept_with_timeout(listener, Duration::from_secs(5))?;\n    stream.set_nonblocking(false)?;\n    stream.set_read_timeout(Some(Duration::from_secs(5)))?;\n    stream.set_write_timeout(Some(Duration::from_secs(5)))?;\n\n    let request = read_http_message(&mut stream)?;\n    stream.write_all(b\"HTTP/1.1 200 OK\\r\\nContent-Length: 2\\r\\nConnection: close\\r\\n\\r\\nok\")?;\n    stream.flush()?;\n    Ok(request)\n}\n\nfn accept_tls13_request(\n    listener: TcpListener,\n    config: Arc<rustls::ServerConfig>,\n) -> io::Result<String> {\n    let stream = accept_with_timeout(listener, Duration::from_secs(5))?;\n    stream.set_nonblocking(false)?;\n    stream.set_read_timeout(Some(Duration::from_secs(5)))?;\n    stream.set_write_timeout(Some(Duration::from_secs(5)))?;\n\n    let connection = rustls::ServerConnection::new(config).map_err(io::Error::other)?;\n    let mut tls = rustls::StreamOwned::new(connection, stream);\n    let request = read_http_message(&mut tls)?;\n    tls.write_all(b\"HTTP/1.1 200 OK\\r\\nContent-Length: 2\\r\\nConnection: close\\r\\n\\r\\nok\")?;\n    tls.flush()?;\n    Ok(request)\n}\n\nfn accept_tls_intercepting_proxy_request(\n    listener: TcpListener,\n    config: Arc<rustls::ServerConfig>,\n) -> io::Result<String> {\n    let mut stream = accept_with_timeout(listener, Duration::from_secs(5))?;\n    stream.set_nonblocking(false)?;\n    stream.set_read_timeout(Some(Duration::from_secs(5)))?;\n    stream.set_write_timeout(Some(Duration::from_secs(5)))?;\n\n    let connect_request = read_http_message(&mut stream)?;\n    let origin_authority = connect_authority_from_request(&connect_request)?;\n    stream.write_all(b\"HTTP/1.1 200 Connection Established\\r\\n\\r\\n\")?;\n    stream.flush()?;\n\n    let connection = rustls::ServerConnection::new(config).map_err(io::Error::other)?;\n    let mut tls = rustls::StreamOwned::new(connection, stream);\n    let request = read_http_message(&mut tls)?;\n\n    let mut origin = TcpStream::connect(origin_authority.as_str())?;\n    origin.set_read_timeout(Some(Duration::from_secs(5)))?;\n    origin.set_write_timeout(Some(Duration::from_secs(5)))?;\n    origin.write_all(request.as_bytes())?;\n    origin.flush()?;\n    let response = read_http_message(&mut origin)?;\n\n    tls.write_all(response.as_bytes())?;\n    tls.flush()?;\n    Ok(request)\n}\n\nfn connect_authority_from_request(request: &str) -> io::Result<String> {\n    let request_line = request\n        .lines()\n        .next()\n        .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidData, \"empty CONNECT request\"))?;\n    let mut parts = request_line.split_whitespace();\n    match (parts.next(), parts.next(), parts.next()) {\n        (Some(\"CONNECT\"), Some(authority), Some(_version)) => Ok(authority.to_string()),\n        _ => Err(io::Error::new(\n            io::ErrorKind::InvalidData,\n            format!(\"invalid CONNECT request line: {request_line}\"),\n        )),\n    }\n}\n\nfn accept_with_timeout(listener: TcpListener, timeout: Duration) -> io::Result<TcpStream> {\n    let deadline = Instant::now() + timeout;\n    loop {\n        match listener.accept() {\n            Ok((stream, _)) => return Ok(stream),\n            Err(error) if error.kind() == io::ErrorKind::WouldBlock => {\n                if Instant::now() >= deadline {\n                    return Err(io::Error::new(\n                        io::ErrorKind::TimedOut,\n                        \"timed out waiting for TLS test client\",\n                    ));\n                }\n                thread::sleep(Duration::from_millis(10));\n            }\n            Err(error) => return Err(error),\n        }\n    }\n}\n\nfn read_http_message(stream: &mut impl Read) -> io::Result<String> {\n    let mut buffer = Vec::new();\n    let mut chunk = [0; 1024];\n    loop {\n        let bytes_read = stream.read(&mut chunk)?;\n        if bytes_read == 0 {\n            break;\n        }\n        buffer.extend_from_slice(&chunk[..bytes_read]);\n        if let Some(header_end) = buffer.windows(4).position(|window| window == b\"\\r\\n\\r\\n\") {\n            let body_start = header_end + 4;\n            let headers = String::from_utf8_lossy(&buffer[..body_start]);\n            let content_length = headers\n                .lines()\n                .filter_map(|line| line.split_once(':'))\n                .find_map(|(name, value)| {\n                    name.eq_ignore_ascii_case(\"content-length\")\n                        .then(|| value.trim().parse::<usize>().ok())\n                        .flatten()\n                })\n                .unwrap_or(0);\n            if buffer.len() >= body_start + content_length {\n                break;\n            }\n        }\n    }\n    Ok(String::from_utf8_lossy(&buffer).into_owned())\n}\n\nfn assert_token_exchange_request(request: &str) {\n    assert!(\n        request.starts_with(\"POST /oauth/token HTTP/1.1\"),\n        \"unexpected request:\\n{request}\"\n    );\n    assert!(\n        request.contains(\"grant_type=authorization_code&code=test\"),\n        \"unexpected request body:\\n{request}\"\n    );\n}\n\n#[test]\nfn uses_codex_ca_cert_env() {\n    let temp_dir = TempDir::new().expect(\"tempdir\");\n    let cert_path = write_cert_file(&temp_dir, \"ca.pem\", TEST_CERT_1);\n\n    let output = run_probe(&[(CODEX_CA_CERT_ENV, cert_path.as_path())]);\n\n    assert!(output.status.success());\n}\n\n#[test]\nfn falls_back_to_ssl_cert_file() {\n    let temp_dir = TempDir::new().expect(\"tempdir\");\n    let cert_path = write_cert_file(&temp_dir, \"ssl.pem\", TEST_CERT_1);\n\n    let output = run_probe(&[(SSL_CERT_FILE_ENV, cert_path.as_path())]);\n\n    assert!(output.status.success());\n}\n\n#[test]\nfn prefers_codex_ca_cert_over_ssl_cert_file() {\n    let temp_dir = TempDir::new().expect(\"tempdir\");\n    let cert_path = write_cert_file(&temp_dir, \"ca.pem\", TEST_CERT_1);\n    let bad_path = write_cert_file(&temp_dir, \"bad.pem\", \"\");\n\n    let output = run_probe(&[\n        (CODEX_CA_CERT_ENV, cert_path.as_path()),\n        (SSL_CERT_FILE_ENV, bad_path.as_path()),\n    ]);\n\n    assert!(output.status.success());\n}\n\n#[test]\nfn handles_multi_certificate_bundle() {\n    let temp_dir = TempDir::new().expect(\"tempdir\");\n    let bundle = format!(\"{TEST_CERT_1}\\n{TEST_CERT_2}\");\n    let cert_path = write_cert_file(&temp_dir, \"bundle.pem\", &bundle);\n\n    let output = run_probe(&[(CODEX_CA_CERT_ENV, cert_path.as_path())]);\n\n    assert!(output.status.success());\n}\n\n#[test]\nfn posts_to_tls13_server_using_custom_ca_bundle() {\n    let temp_dir = TempDir::new().expect(\"tempdir\");\n    let server = spawn_tls13_test_server();\n    let cert_path = write_cert_file(&temp_dir, \"tls-ca.pem\", &server.ca_cert_pem);\n\n    let output =\n        run_probe_posting_to_tls13_server(&[(CODEX_CA_CERT_ENV, cert_path.as_path())], &server.url);\n    let server_result = server.request_rx.recv_timeout(Duration::from_secs(5));\n\n    assert!(\n        output.status.success(),\n        \"custom_ca_probe failed\\nstdout:\\n{}\\nstderr:\\n{}\\nserver:\\n{server_result:?}\",\n        String::from_utf8_lossy(&output.stdout),\n        String::from_utf8_lossy(&output.stderr)\n    );\n    let request = server_result\n        .expect(\"TLS test server should report a request\")\n        .expect(\"TLS test server should accept the probe request\");\n    assert_token_exchange_request(&request);\n}\n\n#[test]\nfn posts_to_token_origin_through_tls_intercepting_proxy_with_custom_ca_bundle() {\n    let temp_dir = TempDir::new().expect(\"tempdir\");\n    // Prepare certificates before the origin starts its bounded accept deadline.\n    let proxy = spawn_tls_intercepting_proxy();\n    let origin = spawn_plain_http_origin();\n    let cert_path = write_cert_file(&temp_dir, \"proxy-ca.pem\", &proxy.ca_cert_pem);\n\n    let output = run_probe_posting_through_tls_intercepting_proxy(\n        &[(CODEX_CA_CERT_ENV, cert_path.as_path())],\n        &origin.url,\n        &proxy.url,\n    );\n    let proxy_result = proxy.request_rx.recv_timeout(Duration::from_secs(5));\n    let origin_result = origin.request_rx.recv_timeout(Duration::from_secs(5));\n\n    assert!(\n        output.status.success(),\n        \"custom_ca_probe failed\\nstdout:\\n{}\\nstderr:\\n{}\\nproxy:\\n{proxy_result:?}\\norigin:\\n{origin_result:?}\",\n        String::from_utf8_lossy(&output.stdout),\n        String::from_utf8_lossy(&output.stderr)\n    );\n    let proxy_request = proxy_result\n        .expect(\"TLS intercepting proxy should report a request\")\n        .expect(\"TLS intercepting proxy should accept the probe request\");\n    let origin_request = origin_result\n        .expect(\"plain HTTP origin should report a request\")\n        .expect(\"plain HTTP origin should accept the forwarded request\");\n    assert_token_exchange_request(&proxy_request);\n    assert_token_exchange_request(&origin_request);\n}\n\n#[test]\nfn rejects_empty_pem_file_with_hint() {\n    let temp_dir = TempDir::new().expect(\"tempdir\");\n    let cert_path = write_cert_file(&temp_dir, \"empty.pem\", \"\");\n\n    let output = run_probe(&[(CODEX_CA_CERT_ENV, cert_path.as_path())]);\n\n    assert!(!output.status.success());\n    let stderr = String::from_utf8_lossy(&output.stderr);\n    assert!(stderr.contains(\"no certificates found in PEM file\"));\n    assert!(stderr.contains(\"CODEX_CA_CERTIFICATE\"));\n    assert!(stderr.contains(\"SSL_CERT_FILE\"));\n}\n\n#[test]\nfn rejects_malformed_pem_with_hint() {\n    let temp_dir = TempDir::new().expect(\"tempdir\");\n    let cert_path = write_cert_file(\n        &temp_dir,\n        \"malformed.pem\",\n        \"-----BEGIN CERTIFICATE-----\\nMIIBroken\",\n    );\n\n    let output = run_probe(&[(CODEX_CA_CERT_ENV, cert_path.as_path())]);\n\n    assert!(!output.status.success());\n    let stderr = String::from_utf8_lossy(&output.stderr);\n    assert!(stderr.contains(\"failed to parse PEM file\"));\n    assert!(stderr.contains(\"CODEX_CA_CERTIFICATE\"));\n    assert!(stderr.contains(\"SSL_CERT_FILE\"));\n}\n\n#[test]\nfn accepts_openssl_trusted_certificate() {\n    let temp_dir = TempDir::new().expect(\"tempdir\");\n    let cert_path = write_cert_file(&temp_dir, \"trusted.pem\", TRUSTED_TEST_CERT);\n\n    let output = run_probe(&[(CODEX_CA_CERT_ENV, cert_path.as_path())]);\n\n    assert!(output.status.success());\n}\n\n#[test]\nfn accepts_bundle_with_crl() {\n    let temp_dir = TempDir::new().expect(\"tempdir\");\n    let crl = \"-----BEGIN X509 CRL-----\\nMIIC\\n-----END X509 CRL-----\";\n    let bundle = format!(\"{TEST_CERT_1}\\n{crl}\");\n    let cert_path = write_cert_file(&temp_dir, \"bundle_crl.pem\", &bundle);\n\n    let output = run_probe(&[(CODEX_CA_CERT_ENV, cert_path.as_path())]);\n\n    assert!(output.status.success());\n}\n"}
+2026-12-01T01:13:28.6469762Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-01T01:13:28.6470101Z with:
+2026-12-01T01:13:28.6470320Z   name: http-client-fixture-ubuntu-24.04-46550340697-1
+2026-12-01T01:13:28.6470614Z   path: /home/runner/work/_temp/http-client-fixture/
+2026-12-01T01:13:28.6470863Z   if-no-files-found: error
+2026-12-01T01:13:28.6471054Z   retention-days: 30
+2026-12-01T01:13:28.6471225Z   compression-level: 6
+2026-12-01T01:13:28.6471402Z   overwrite: false
+2026-12-01T01:13:28.6471579Z   include-hidden-files: false
+2026-12-01T01:13:28.6471767Z env:
+2026-12-01T01:13:28.6471915Z   CARGO_BUILD_JOBS: 2
+2026-12-01T01:13:28.6472095Z   CARGO_INCREMENTAL: 0
+2026-12-01T01:13:28.6472273Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T01:13:28.6472470Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T01:13:28.6472664Z   CARGO_TERM_COLOR: never
+2026-12-01T01:13:28.6472852Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T01:13:28.6473272Z   EXPECTED_SOURCE: 5bb433bbd561d595d4543648a2862bd04360c6f2
+2026-12-01T01:13:28.6473534Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T01:13:28.6473952Z ##[endgroup]
+2026-12-01T01:13:28.7819946Z (node:7999) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T01:13:28.7820510Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T01:13:28.7896100Z With the provided path, there will be 15 files uploaded
+2026-12-01T01:13:28.7900352Z Artifact name is valid!
+2026-12-01T01:13:28.7900797Z Root directory input is valid!
+2026-12-01T01:13:29.0092491Z Beginning upload of artifact content to blob storage
+2026-12-01T01:13:29.0417424Z (node:7999) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-01T01:13:29.1087387Z Uploaded bytes 21345
+2026-12-01T01:13:29.1290316Z Finished uploading artifact content to blob storage!
+2026-12-01T01:13:29.1290912Z SHA256 digest of uploaded artifact zip is 1d243cd87c1f6a26122c0c04e4bbd2e6a1e4457ba850dfc31e0c1c27b7ad0810
+2026-12-01T01:13:29.1292505Z Finalizing artifact upload
+2026-12-01T01:13:29.4981533Z Artifact http-client-fixture-ubuntu-24.04-46550340697-1.zip successfully finalized. Artifact ID 15441855621
+2026-12-01T01:13:29.4982668Z Artifact http-client-fixture-ubuntu-24.04-46550340697-1 has been successfully uploaded! Final size is 21345 bytes. Artifact ID is 15441855621
+2026-12-01T01:13:29.4987836Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46550340697/artifacts/15441855621
+2026-12-01T01:13:29.5197152Z Post job cleanup.
+2026-12-01T01:13:29.5896382Z [command]/usr/bin/git version
+2026-12-01T01:13:29.5964385Z git version 2.56.1
+2026-12-01T01:13:29.6002600Z Temporarily overriding HOME='/home/runner/work/_temp/98cd3475-7dee-4859-a84a-615c9e3bdb17' before making global git config changes
+2026-12-01T01:13:29.6003741Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T01:13:29.6008255Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T01:13:29.6040882Z Removing SSH command configuration
+2026-12-01T01:13:29.6046809Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T01:13:29.6086441Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T01:13:29.6334292Z Removing HTTP extra header
+2026-12-01T01:13:29.6335058Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T01:13:29.6365527Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T01:13:29.6651172Z Removing includeIf entries pointing to credentials config files
+2026-12-01T01:13:29.6658144Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T01:13:29.6711730Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T01:13:29.7093970Z Cleaning up orphan processes
+2026-12-01T01:13:29.7363384Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
