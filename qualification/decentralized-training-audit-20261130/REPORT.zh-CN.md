@@ -1,5 +1,7 @@
 # 去中心化 Hepta Cell 训练、Neural Circuit、HIA 与 useful work：源码和实验证据审计
 
+**最新增量检查点：2026-11-30T21:01:38-05:00。见文末增量章节及[CHECKPOINT_20261201T0201Z.json](CHECKPOINT_20261201T0201Z.json)；以下原主体及旧检查点作为历史证据保留。**
+
 审计检查点：2026-11-30 18:55 America/New_York（23:55 UTC）。这是持续实现中的检查点，不是“全部 blocker 已关闭”的结项声明。后续提交和 CI 必须以自己的源版本与原始结果补证；本文件中的固定提交、运行编号和数据不会因 PR 后续更新而自动改变。
 
 ## 1. 结论与目标边界
@@ -234,3 +236,53 @@ PTY 回归 #7703 的原 Linux 28/28 与真实 Intel macOS 工作流也分别取�
 - [H15] [Hepta #7722 原 Rust/HIA 两轮完整结果](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7722)，固定提交 24b2c4df3060b67b49a19a28941a29a1439bd37c。
 - [H16] [Hepta #7703 PTY 回归修复](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7703)；[实际 Intel macOS 运行](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46528128980/job/142234777946)。
 - [C4] [Chain #1050 funded owned-process cost](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1050)，初始源 2ce2de1d0ef412755bd5e3dd07ea2195b2a6a2ce；精确源变化和实际 CI 结果以该 PR 后续证据为准。
+
+## 增量检查点：2026-11-30T21:01:38-05:00（2026-12-01T02:01:38Z）
+
+这一增量继续区分实际运行、源码准备、开发集调参和最终效用。原始检查点及失败记录保留；所有更改仍在隔离分支和草稿 PR，未合并或激活生产。当前没有证据支持“全部 blocker 闭合”，也没有验证连续二十小时已完成。机器可读状态见 [CHECKPOINT_20261201T0201Z.json](CHECKPOINT_20261201T0201Z.json) 和 [BLOCKERS.json](BLOCKERS.json)。
+
+### 持续学习与路由：已定位网格遗漏，尚未证明泛化
+
+原线性路由的 56 个候选在本地和 CI 两次实际运行中全部失败；224 个干预模式、每模式 160 行的预测逐行一致。零旧退步时最佳新任务正确数为 37/60；达到至少48/60时最少退步3个旧样本。完整原始 ZIP、实际ELF、全部拟合和干预成本已保存并从 GitHub 全字节读回：[线性结果 #7737](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7737)。
+
+训练输入限定的整数 Cauchy 路由使用相同160条训练数据、相同父/子模型和相同门槛。原定56个候选仍全部失败：零退步时最佳47/60；达到新任务门槛时至少1个旧退步。本地和CI每次均实际通过239个原始包测试及3个编码器例程控制，零跳过，工具检查后源码不变；224×160行原始预测跨主机精确一致。开发研究耗时分别2.018682秒和2.267253秒，不能与父/子训练、编译、全部前处理或网络费用混同。
+
+对已保存 margin 的事后精确整数分析发现：线性8组即使允许任意整数阈值仍不能达标，零退步新正确数上限41；核路由8组中两组有被原七点网格漏掉的区间：
+
+| 固定已拟合路由 | 可同时满足原门槛的整数阈值 | 区间中最佳新正确数 | 旧正确数/原已正确退步 |
+| --- | --- | ---: | ---: |
+| ridge0.1/full | [1089809,2468311] |49/60|96/100；0|
+| ridge1/full | [-611399,-159620] |50/60|96/100；0|
+
+这些数字只描述已观察开发集上的已拟合头，不构成独立验证，也不能将旧56个候选的失败改写成成功。两套独立整数实现核对了16组全部区间关系；完整原记录共71,680条模式预测被核验。[新协议 #7756](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7756) 明确承认事后调参，冻结±Q24内的区间枚举、全部候选与失败保留、排序和向负无穷取整的中点。必须先用新的独立原生命令确认开发预测并发布唯一候选的完整哈希，再单独打开UCI3823最终池。最终主门槛仍是父模型原本正确的旧样本零退步，新样本至少1522/1902正确。读到最终结果后不能换候选、重拟合或调阈值。此检查点尚未运行新的校准推理或最终评分。
+
+### 授权输入、Memory与实际Cell路径
+
+真实UDS/内核对端→AuthBus→持久RunStart→观察器路径已经执行，修复了两个实质问题：可选缓存满不能阻断已经合法受理的普通任务；当前运行代次不能错误地等同于Agent出生代次。确切测试源通过2个目标方法，另外219个库测试被过滤，此计数不能称全包通过。[完整输入捕获证据 #7745](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7745)。
+
+显式用户所有者动作可把观察结果保存为新的私有Memory；不会自动创建Replay授权。发现并修复了“Memory文档只含部分RunStart，但读取返回完整记录”的权限扩大问题：现在授权文档覆盖全部返回字段，顶层及嵌套结构采用穷尽解构，后续加字段会要求同步更新；持久化前有64KiB实际序列化上限。确切测试源4/4目标方法通过，另外219个库测试被过滤。[完整桥接证据 #7747](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7747)。这些改动仍不等于第三方Agent的完整token/tool轨迹或真实文本模型编码器已经接入。
+
+### HIA与权重编辑的结论没有被数值验证扩大
+
+[HIA64结果 #7736](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7736) 已实际完成本地与CI：每次239个原始原生测试；128次首次Rust完整head及640次重复；2520个首次标量结果及12600个重复标量结果；8次首次buffer调用及40次重复；8个真实trap和4个入口拒绝。三个机器码ELF跨主机完全一致。部分写入后trap的情况按整个batch拒绝，保留与Rust相同的前缀证据。
+
+Buffer方案减少FFI调用，但当前测量没有提供训练时间优势。原生Rust完整head的观察值明显更短；执行与包装范围不同，不能机械转换为严格加速比。HIA64关闭的是有界ABI与数值语义组件，不关闭通用BP替代、基础表示学习或更大模型训练效率。
+
+### 计费实际通路与独立校验
+
+[Chain #1050](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1050) 保留了Ubuntu24及本地主机原namespace失败，随后在Ubuntu22不改原unshare -Urn、预算或断言完成真实正例。原资格运行通过123个开发控制、67个PFT控制、真实原生付款路径和已签名模型不匹配拒绝；完整3,575,541字节原始归档已保存。当前2584d44版本的native、paired和current-source三条运行全部成功。
+
+实际开发合同支付2000单位，escrow归零，计量CPU为13,400,504,000ns，wall为12,140,992,357ns。结果明确为NoGain，actual_consumer_use=false、learning_bonus=false、chain_work=0。这不是学习收益或生产PoUW奖励。
+
+[Chain #1051](https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/1051) 在受控原生consumer的record_costs前加入独立Rust声明关系校验：递归重复键拒绝、整数域、编译时源文件、签名合同与预算、原始冻结模型成员、attempt/measurement/collector事件和日志绑定。旧源码版本实际编译及3个新控制、4个兼容控制完成，最初UNKNOWN启动回执已经同键核实，没有重复运行；新family绑定差量仍按自己的精确head等候实际资格。
+
+下一计量epoch已完成真实libc wait4整数timeval及本机C结构布局控制，避免从浮点秒反推“原始”微秒；尚未接入付款路径。独立声明关系校验、独立整数重构和恶意宿主下的物理执行证明是不同层次，当前没有把后两者伪报为已完成。
+
+### 回归与联合验证：绿灯仍需核对覆盖范围
+
+TLS原失败中，证书准备占用了已经启动的origin接受期限。保持原5秒期限及所有TLS/请求断言，调整准备顺序后，完整HTTP-client包Linux93/93、ARM95/95通过，零跳过、零重试，工具检查前后源码一致；原始两份归档和全文日志均完整读回，[证据 #7755](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7755)。原ARM Bazel的419通过/2失败/175平台跳过及flaky记录仍保留在[#7752](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7752)。
+
+证据历史追加优化仍在同一事务中解码原来有界的非IndependentDecision历史，只省去普通新增收据不需要的排序、序列化与digest；原exact retry早返不变。新控制证明篡改旧行会拒绝新追加，修复后同一签名序列可重试；真实512正边界和513拒绝都保留。实测123通过、1个原始ignored崩溃子进程；父崩溃控制仍实际调用该子进程。单次串行513边界57.091→48.375秒只是本机观察，不能代替原ARM300秒超时闭合。[#7746](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7746)。
+
+保留主干全部历史的联合源已在[#7751](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/7751)建立。其首轮Linux实际690通过/6跳过，但命令选了codex-skills，而本轮skills修复位于codex-skills-extension，因此不能称五个改动包已全部覆盖。当前正在修正包映射，并加强失败后的完整源码差异封存和超时子进程组回收。本地首轮是Clang标准头搜索路径造成的编译失败；修正路径后的第二轮被runtime以SIGTERM取消，未报告原因且非timeout，两轮均保留，不计测试成功。
+

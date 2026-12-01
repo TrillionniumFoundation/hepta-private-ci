@@ -19,3 +19,7 @@ This is a checkpoint of continuing work. It does not claim every source line, ev
 ## Follow-up checkpoint
 
 [CHECKPOINT_20261201T0020Z.json](CHECKPOINT_20261201T0020Z.json) records the later exact-source 175/175 fixture qualification, the six-method dense library execution, the ordinary-entry capacity bug and correction, and the frozen router/HIA64 jobs that had not yet executed. [EXECUTION_SKILLS_46540658216.zip](EXECUTION_SKILLS_46540658216.zip) preserves the complete latest fixture artifact. These facts update their named components; they do not close the remaining end-to-end blockers.
+
+## Latest continuing-work checkpoint
+
+[CHECKPOINT_20261201T0201Z.json](CHECKPOINT_20261201T0201Z.json) records exact native/CI results, all retained failures and still-open end-to-end blockers at 2026-12-01T02:01:38Z. The Chinese report now includes this increment. Original checkpoints are retained. In particular, the first combined Linux run selected the wrong skills package; its690 passes/6skips do not qualify all five intended changed packages. The new continuous-threshold protocol is frozen, but its calibrated native confirmation and the3823-row final evaluation have not yet executed.
