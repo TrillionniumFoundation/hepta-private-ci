@@ -69,3 +69,8 @@ A generated lock change must be reviewed and included before that source is
 frozen. Signed Unix requests, current-cut transitions, fresh challenge checking,
 revocation, actual cross-UID processes, and a sealed Memory consumer follow in
 separate source stages.
+
+Each command saves a create-only intent before invocation. The 40-minute job
+limit can terminate the runner before its preservation block or upload finishes.
+An intent without completion or incomplete artifacts remains unknown; cleanup
+and complete evidence are not assumed to survive a hard job termination.

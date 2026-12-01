@@ -37,6 +37,10 @@ def run(output):
     original_error = None
 
     def command(name, argv):
+        save(logs / (name + ".intent.json"), dict(
+            name=name, argv=argv, cwd=str(repo),
+            execution_state="intent saved; completion unknown until result",
+        ))
         before = resource.getrusage(resource.RUSAGE_CHILDREN)
         tick = time.perf_counter()
         with (logs / (name + ".log")).open("xb") as stream:
