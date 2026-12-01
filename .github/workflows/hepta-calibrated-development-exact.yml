@@ -23,7 +23,6 @@ jobs:
       CARGO_PROFILE_DEV_DEBUG: "0"
       CARGO_PROFILE_TEST_DEBUG: "0"
       PYTHONDONTWRITEBYTECODE: "1"
-      CARGO_TARGET_DIR: ${{ runner.temp }}/hepta-calibrated-native-target
       EXPECTED_SOURCE: "30d4f13e517ffad9e72efd46b8f63c6517e74250"
       WORKFLOW_HEAD: ${{ github.event.pull_request.head.sha }}
     steps:
@@ -88,6 +87,8 @@ jobs:
           result.check_returncode()
           PY
       - name: Run original native controls and development-only calibration
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/hepta-calibrated-native-target
         working-directory: source
         run: >-
           python3 -B qualification/dense-calibrated-router-20261201/run_qualification.py
