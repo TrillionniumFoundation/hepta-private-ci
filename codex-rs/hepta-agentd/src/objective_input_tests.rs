@@ -40,6 +40,29 @@ fn resource(name: &str, class: &str, suffix: usize) -> serde_json::Value {
 }
 
 fn profile_json() -> Vec<u8> {
+    let risk = json!({
+            "evidenceSource": "profile.risk",
+            "class": "principal",
+            "riskConstraintId": "risk.class",
+            "riskAxis": "risk.value",
+            "lowValueQ32": 0,
+            "mediumValueQ32": 1,
+            "highValueQ32": 2,
+            "criticalValueQ32": 3,
+            "rollbackConstraintId": "risk.rollback",
+            "rollbackAxis": "risk.rollback.value",
+            "rollbackNoneValueQ32": 0,
+            "rollbackReversibleValueQ32": 1,
+            "rollbackCompensatableValueQ32": 2,
+            "rollbackIrreversibleValueQ32": 3,
+            "compensationConstraintId": "risk.compensation",
+            "compensationAxis": "risk.compensation.value",
+            "compensationFalseValueQ32": 0,
+            "compensationTrueValueQ32": 1,
+            "abstentionConstraintId": "risk.abstention",
+            "abstentionAxis": "risk.abstention.value",
+            "abstentionRules": [{ "sourceRule": "ask", "valueQ32": 1 }]
+        });
     serde_json::to_vec(&json!({
         "profileId": "objective.profile.production.v1",
         "profileRevision": 1,
@@ -86,29 +109,7 @@ fn profile_json() -> Vec<u8> {
             "networkBytes": resource("network", "principal", 5),
             "externalEffectCount": resource("effects", "principal", 6)
         },
-        "risk": {
-            "evidenceSource": "profile.risk",
-            "class": "principal",
-            "riskConstraintId": "risk.class",
-            "riskAxis": "risk.value",
-            "lowValueQ32": 0,
-            "mediumValueQ32": 1,
-            "highValueQ32": 2,
-            "criticalValueQ32": 3,
-            "rollbackConstraintId": "risk.rollback",
-            "rollbackAxis": "risk.rollback.value",
-            "rollbackNoneValueQ32": 0,
-            "rollbackReversibleValueQ32": 1,
-            "rollbackCompensatableValueQ32": 2,
-            "rollbackIrreversibleValueQ32": 3,
-            "compensationConstraintId": "risk.compensation",
-            "compensationAxis": "risk.compensation.value",
-            "compensationFalseValueQ32": 0,
-            "compensationTrueValueQ32": 1,
-            "abstentionConstraintId": "risk.abstention",
-            "abstentionAxis": "risk.abstention.value",
-            "abstentionRules": [{ "sourceRule": "ask", "valueQ32": 1 }]
-        }
+        "risk": risk
     }))
     .expect("profile json")
 }
