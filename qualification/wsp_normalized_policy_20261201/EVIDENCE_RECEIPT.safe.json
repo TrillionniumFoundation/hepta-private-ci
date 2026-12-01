@@ -1,0 +1,315 @@
+{
+  "controls": {
+    "exact_enclosures_each": 71,
+    "false_accepts": 0,
+    "rejections": 18,
+    "result_sha256": "be754faa79f9315cbd8e10eb20f04029bc45fa778216cb16881e432157464c63",
+    "synthetic_laws": 2
+  },
+  "costs": {
+    "compile": {
+      "binary_bytes": 410192,
+      "binary_sha256": "a436a1ed370794b3a49e63c27cda87ebe7af5fc1fc76f90e89c6e07d3df2a3d4",
+      "cpu_seconds": 0.514837,
+      "returncode": 0,
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "wall_seconds": 2.0541254339914303
+    },
+    "control_stage": {
+      "child_cpu_seconds": 0.190602,
+      "returncode": 0,
+      "stage": "CONTROLS",
+      "wall_seconds": 0.7948529260174837
+    },
+    "cost_scope": "observed stage receipts, no sum of nested stages, excludes historical training and planner/discovery costs",
+    "exact415": {
+      "cpu_seconds": 3.037139188,
+      "wall_seconds": 3.1324561270012055
+    },
+    "foundation": {
+      "child_cpu_seconds": 0.032261,
+      "returncode": 0,
+      "wall_seconds": 0.10527239998918958
+    },
+    "join": {
+      "cpu_seconds": 1.298393367,
+      "wall_seconds": 1.4367359849857166
+    },
+    "native_core": {
+      "cpu_seconds": 0.133732,
+      "nested_in": "old128_stage",
+      "wall_seconds": 0.5808544949977659
+    },
+    "old128_stage": {
+      "child_cpu_seconds": 4.383458999999999,
+      "returncode": 0,
+      "stage": "OLD128",
+      "wall_seconds": 17.59684221597854
+    },
+    "preparation": {
+      "cpu_seconds": 2.282110491,
+      "nested_in": "old128_stage",
+      "raw_exact_policy_dps": 1024
+    }
+  },
+  "data_scope": "previously disclosed old128; no fresh holdout or market data",
+  "exact415": {
+    "edges": 466,
+    "negative": 0,
+    "positive": 5,
+    "source_sha256": "4d04dac1e556b8d2682021a83e4f2b0b42e996d254c498f089a251813d0e6e86",
+    "states": 415,
+    "summary_sha256": "ffadb647a95804e889a0502758df169b1c183106c3e3d1fbd52884e853371104",
+    "zero": 410
+  },
+  "foundation": {
+    "declared_error_exact": "1/549755813888",
+    "patterns": 56,
+    "result_sha256": "0ca349316271c224c91e141b34d3e50109242023acc44ac9494135292a448a26",
+    "status": "PASS",
+    "worst_branch_error_upper_display": 2.641220578043442e-13
+  },
+  "foundation_commit": "467047e59cd49841b67db6873eb9ddb79c4bc5d0",
+  "join": {
+    "action_bindings": 3320,
+    "binary_json_words": 13484,
+    "checks": 5446,
+    "counts": {
+      "A_KEEP": 830,
+      "baseline_V": 415,
+      "candidate_V": 830,
+      "coupled_Delta": 830,
+      "edge_mass": 466,
+      "independent_Delta": 830,
+      "joint_Delta": 830,
+      "posterior": 415
+    },
+    "failed_checks": 0,
+    "other_worlds_scope": "framing/cardinality only",
+    "protocol_sha256": "7a8b0077f9660abf042ab108e14d0b37d62fa5dfb2af0a86b9301a1ab422457a",
+    "result_sha256": "729559196f3897d08699edebb97649603a15cb6d05a15515d0d204eb947138c2",
+    "row_extrema_checks": 398,
+    "source_sha256": "e94358e6699d492b72394de680b848253f9d3961b983c43d69147b5fa135790a",
+    "status": "PASS",
+    "zero_tolerance": true
+  },
+  "kernel_commit": "e6c9a23eff3969767b981142bb579640a8bf1dc1",
+  "new_empirical_worlds": 0,
+  "new_neural_forwards": 0,
+  "new_training_steps": 0,
+  "no_market_or_fresh_holdout_claim": true,
+  "old128": {
+    "arms": [
+      "KEEP",
+      "EDIT",
+      "GD128_FULL",
+      "GD128_EIGHTH",
+      "REPAIR_EDIT",
+      "REPAIR_GD128_EIGHTH",
+      "SIGN_SELECTOR_CONTROL",
+      "RAW_SOURCE_TEACHER_CONTROL"
+    ],
+    "grouped": [
+      {
+        "arm": "KEEP",
+        "domain": "IID",
+        "mean_raw_root_gain": 0,
+        "mean_root_lower": 0,
+        "mean_root_upper": 0,
+        "normalized_certified_worlds": 64,
+        "normalized_negative_states": 0,
+        "normalized_unresolved_states": 0,
+        "raw_exact_noninferior_worlds": 64,
+        "worlds": 64
+      },
+      {
+        "arm": "EDIT",
+        "domain": "IID",
+        "mean_raw_root_gain": -0.01071423007233958,
+        "mean_root_lower": -0.010714230073964118,
+        "mean_root_upper": -0.010714230070718105,
+        "normalized_certified_worlds": 23,
+        "normalized_negative_states": 219,
+        "normalized_unresolved_states": 28,
+        "raw_exact_noninferior_worlds": 24,
+        "worlds": 64
+      },
+      {
+        "arm": "GD128_FULL",
+        "domain": "IID",
+        "mean_raw_root_gain": -0.0226208926027423,
+        "mean_root_lower": -0.02262089260774161,
+        "mean_root_upper": -0.02262089259774324,
+        "normalized_certified_worlds": 4,
+        "normalized_negative_states": 900,
+        "normalized_unresolved_states": 64,
+        "raw_exact_noninferior_worlds": 4,
+        "worlds": 64
+      },
+      {
+        "arm": "GD128_EIGHTH",
+        "domain": "IID",
+        "mean_raw_root_gain": -0.01441063688482362,
+        "mean_root_lower": -0.014410636885936027,
+        "mean_root_upper": -0.01441063688371315,
+        "normalized_certified_worlds": 33,
+        "normalized_negative_states": 191,
+        "normalized_unresolved_states": 21,
+        "raw_exact_noninferior_worlds": 34,
+        "worlds": 64
+      },
+      {
+        "arm": "REPAIR_EDIT",
+        "domain": "IID",
+        "mean_raw_root_gain": -0.0077873791246774555,
+        "mean_root_lower": -0.007787379126437017,
+        "mean_root_upper": -0.007787379122916509,
+        "normalized_certified_worlds": 15,
+        "normalized_negative_states": 359,
+        "normalized_unresolved_states": 36,
+        "raw_exact_noninferior_worlds": 15,
+        "worlds": 64
+      },
+      {
+        "arm": "REPAIR_GD128_EIGHTH",
+        "domain": "IID",
+        "mean_raw_root_gain": 0.004648589721330225,
+        "mean_root_lower": 0.004648589720707633,
+        "mean_root_upper": 0.004648589721951833,
+        "normalized_certified_worlds": 34,
+        "normalized_negative_states": 122,
+        "normalized_unresolved_states": 14,
+        "raw_exact_noninferior_worlds": 37,
+        "worlds": 64
+      },
+      {
+        "arm": "SIGN_SELECTOR_CONTROL",
+        "domain": "IID",
+        "mean_raw_root_gain": 0.0007690028773113816,
+        "mean_root_lower": 0.0007690028772517017,
+        "mean_root_upper": 0.0007690028773714824,
+        "normalized_certified_worlds": 64,
+        "normalized_negative_states": 0,
+        "normalized_unresolved_states": 0,
+        "raw_exact_noninferior_worlds": 64,
+        "worlds": 64
+      },
+      {
+        "arm": "RAW_SOURCE_TEACHER_CONTROL",
+        "domain": "IID",
+        "mean_raw_root_gain": 0.11864486791471794,
+        "mean_root_lower": 0.11864486790894764,
+        "mean_root_upper": 0.11864486792048695,
+        "normalized_certified_worlds": 48,
+        "normalized_negative_states": 0,
+        "normalized_unresolved_states": 84,
+        "raw_exact_noninferior_worlds": 63,
+        "worlds": 64
+      },
+      {
+        "arm": "KEEP",
+        "domain": "OOD",
+        "mean_raw_root_gain": 0,
+        "mean_root_lower": 0,
+        "mean_root_upper": 0,
+        "normalized_certified_worlds": 64,
+        "normalized_negative_states": 0,
+        "normalized_unresolved_states": 0,
+        "raw_exact_noninferior_worlds": 64,
+        "worlds": 64
+      },
+      {
+        "arm": "EDIT",
+        "domain": "OOD",
+        "mean_raw_root_gain": 0.0026021893148895302,
+        "mean_root_lower": 0.0026021893148135554,
+        "mean_root_upper": 0.0026021893149658793,
+        "normalized_certified_worlds": 46,
+        "normalized_negative_states": 55,
+        "normalized_unresolved_states": 9,
+        "raw_exact_noninferior_worlds": 47,
+        "worlds": 64
+      },
+      {
+        "arm": "GD128_FULL",
+        "domain": "OOD",
+        "mean_raw_root_gain": -0.004403648244717818,
+        "mean_root_lower": -0.004403648245496123,
+        "mean_root_upper": -0.004403648243950578,
+        "normalized_certified_worlds": 42,
+        "normalized_negative_states": 153,
+        "normalized_unresolved_states": 20,
+        "raw_exact_noninferior_worlds": 42,
+        "worlds": 64
+      },
+      {
+        "arm": "GD128_EIGHTH",
+        "domain": "OOD",
+        "mean_raw_root_gain": 0.00353968931488953,
+        "mean_root_lower": 0.003539689314769817,
+        "mean_root_upper": 0.003539689315009618,
+        "normalized_certified_worlds": 59,
+        "normalized_negative_states": 12,
+        "normalized_unresolved_states": 0,
+        "raw_exact_noninferior_worlds": 59,
+        "worlds": 64
+      },
+      {
+        "arm": "REPAIR_EDIT",
+        "domain": "OOD",
+        "mean_raw_root_gain": 0.0008166701592172132,
+        "mean_root_lower": 0.0008166701587824312,
+        "mean_root_upper": 0.0008166701596493524,
+        "normalized_certified_worlds": 45,
+        "normalized_negative_states": 119,
+        "normalized_unresolved_states": 3,
+        "raw_exact_noninferior_worlds": 45,
+        "worlds": 64
+      },
+      {
+        "arm": "REPAIR_GD128_EIGHTH",
+        "domain": "OOD",
+        "mean_raw_root_gain": 0.010250758229323434,
+        "mean_root_lower": 0.010250758228975003,
+        "mean_root_upper": 0.010250758229672386,
+        "normalized_certified_worlds": 57,
+        "normalized_negative_states": 14,
+        "normalized_unresolved_states": 1,
+        "raw_exact_noninferior_worlds": 57,
+        "worlds": 64
+      },
+      {
+        "arm": "SIGN_SELECTOR_CONTROL",
+        "domain": "OOD",
+        "mean_raw_root_gain": 0.05068583036135079,
+        "mean_root_lower": 0.05068583036078644,
+        "mean_root_upper": 0.050685830362056525,
+        "normalized_certified_worlds": 64,
+        "normalized_negative_states": 0,
+        "normalized_unresolved_states": 0,
+        "raw_exact_noninferior_worlds": 64,
+        "worlds": 64
+      },
+      {
+        "arm": "RAW_SOURCE_TEACHER_CONTROL",
+        "domain": "OOD",
+        "mean_raw_root_gain": 0.19547607644830617,
+        "mean_root_lower": 0.19547607644493592,
+        "mean_root_upper": 0.1954760764518571,
+        "normalized_certified_worlds": 61,
+        "normalized_negative_states": 0,
+        "normalized_unresolved_states": 15,
+        "raw_exact_noninferior_worlds": 64,
+        "worlds": 64
+      }
+    ],
+    "input_sha256": "b746452188ded068b2864631d4051212a7e3ee2f41523f10b9dc766990116649",
+    "output_sha256": "c8803903c35885f18702f156556f3af7898dcf95e49b6137d2addf709287a735",
+    "result_sha256": "c5f20ee0d68574c7949476e0202ad1bbfed18974eeb6649175ec0bf0bd60a268",
+    "states": 59256,
+    "worlds": 128
+  },
+  "raw_teacher_not_asserted_exact_optimal": true,
+  "schema": "hepta.normalized-policy-independent-acceptance.safe.v1",
+  "sign_is_semantic_selector_not_pure_weight_edit": true
+}
