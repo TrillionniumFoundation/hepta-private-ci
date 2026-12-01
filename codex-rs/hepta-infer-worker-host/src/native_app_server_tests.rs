@@ -505,7 +505,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     let authority_directory = tempfile::tempdir()?;
     let (authorizer, issuer) = crate::final_use_authorizer::tests::independent_test_authorizer(
         authority_directory.path(),
-        5,
+        /*expected_claims*/ 5,
     )
     .await?;
     let capture = Arc::new(NativeTurnObservationOwnerV1::new(
@@ -814,7 +814,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         responses::ev_completed("resp-native-plain-replay"),
     ]);
     let plain_mock = responses::mount_sse_once(&server, plain_response).await;
-    let mut for_replay = DurableInferenceControl::open(&journal, 8)?;
+    let mut for_replay = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
     replay_physical_tests::exercise_physical_replay(
         &driver,
         &mut for_replay,
