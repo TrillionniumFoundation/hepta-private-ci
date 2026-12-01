@@ -1,0 +1,69 @@
+{
+  "schema": "hepta-sigmoid-dispatch-finite-certificate-draft-v1",
+  "status": "DRAFT_THEORY_ONLY",
+  "theory": {
+    "bytes": 14277,
+    "sha256": "325e8b1639bf2ce4213cda6c8bae92b13b54f26044d8aaf7eb063b13a55b813d"
+  },
+  "source_binding": {
+    "bytes": 1755,
+    "sha256": "d78abf0df3c6fce32b61e08e36042e59a82faee929c26ba1f9068e4b32b2df4f"
+  },
+  "new_execution_permitted": false,
+  "candidate_edits": 0,
+  "original_word_identity": "Failure preserved; no epsilon replacement",
+  "independent_new_claims": [
+    "POLICY_IDENTITY_CERTIFIED_ON_PINNED_FINITE_DOMAIN",
+    "INITIAL_UTILITY_IDENTITY_CONDITIONAL_ON_SAME_ORDERED_DP",
+    "INITIAL_ORDERED_F64_UTILITY_INTERVAL",
+    "EXACT_GRAPH_PDI_BOUND_WITH_REAL_VALUE_BINDING",
+    "UNRESOLVED"
+  ],
+  "required_admission": [
+    "complete old/new source/model/input/profile pins",
+    "full finite score words",
+    "same full state keys/order/masks/initial index",
+    "same ordered nonnegative graph probabilities/fees/terminal words",
+    "original lowest legal action-ID tie rule",
+    "separate arithmetic proof for any evaluated endpoint"
+  ],
+  "point_error": "Exact observed dyadic word difference or independently authenticated outward endpoints; observed maximum ULP is not a universal bound",
+  "margin_conditions": {
+    "smaller_competitor": "winner lower > competitor upper",
+    "larger_competitor": "winner lower >= competitor upper",
+    "all_comparisons": "exact/outward",
+    "failed_sufficient_test": "UNRESOLVED"
+  },
+  "belief_terminal_correlation": "Use the one-dimensional RN64 map p -> (RN(1-2p),RN(2p-1)); preserve finite source order",
+  "zero_loss_route": "same full policy; or same reference positive-support initial closure with structural reachability",
+  "F64_loss_route": "reverse min/max action enclosure using actual ordered sub/mul/add and original stored edge order; no row-normalization assumption",
+  "exact_PDI_route": "same exact graph Qpi0 or Qstar authentication; preserve edge-weighted fees; finite nonnegative inverse",
+  "reject_shortcuts": [
+    "ULP size => small NDU without semantic action values",
+    "cached float qstar automatically exact",
+    "scores automatically Qstar",
+    "equal actions => equal belief diagnostics",
+    "F64 occupancy zero automatically unreachable",
+    "changing original mean/paired difference/statistical aggregation"
+  ],
+  "source_hand_counterexample": {
+    "old_belief": "3/4",
+    "new_belief": "3/4+2^-53",
+    "unchanged_READ_score": "1/2+2^-53",
+    "old_PUT_score": "1/2",
+    "new_PUT_score": "1/2+2^-52",
+    "old_READ_utility": "+1",
+    "new_PUT_utility": "-1",
+    "utility_loss": "2",
+    "scope": "ULP-only contract counterexample on abstract finite DAG, not observed private failure or an exp-reachability theorem"
+  },
+  "quality_thresholds": "Use unchanged comparison and aggregation on certified bounds; straddling is not qualified",
+  "scope_excludes": [
+    "all inputs",
+    "all FP words",
+    "real Hepta head qualification",
+    "fresh generalization",
+    "live trading",
+    "production adoption"
+  ]
+}
