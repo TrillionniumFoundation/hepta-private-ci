@@ -374,14 +374,13 @@ fn register_plan_lease(
         .lock()
         .map_err(|_| conflict("context plan lease registry lock poisoned"))?;
     leases.retain(|_, value| value.expires_at > now);
-    if leases.len() >= CONTEXT_PLAN_LEASE_CAPACITY {
-        if let Some(oldest) = leases
+    if leases.len() >= CONTEXT_PLAN_LEASE_CAPACITY
+        && let Some(oldest) = leases
             .iter()
             .min_by_key(|(_, value)| value.expires_at)
             .map(|(key, _)| key.clone())
-        {
-            leases.remove(&oldest);
-        }
+    {
+        leases.remove(&oldest);
     }
     leases.insert(key, lease);
     Ok(())
