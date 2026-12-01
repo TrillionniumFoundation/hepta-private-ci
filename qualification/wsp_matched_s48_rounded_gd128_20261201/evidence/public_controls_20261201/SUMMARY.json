@@ -1,0 +1,80 @@
+{
+  "complete_tiny_endpoints": 1,
+  "control_plan": {
+    "bytes": 3233,
+    "sha256": "2f066e306517c698417167edee8ac3858bc1198b2a9c945a27c78055a531038a"
+  },
+  "controls_expected": 2,
+  "controls_passed": 2,
+  "core_invocations": 3,
+  "cost": {
+    "external_final_write_tail_measured": false,
+    "external_self_before_final_write_seconds": 0.0015717700000000001,
+    "external_wait4_including_executed_observer_tail_cpu_seconds": 0.260923,
+    "nested_child_waited_cpu_seconds_included_not_additive": 0.061291,
+    "source_preparation_cpu_seconds": null,
+    "wall_to_terminal_seconds": 0.27697617300145794
+  },
+  "frozen_source_commit": "9d61e349bf89a8bf21701de1a0ee8df8cc84393b",
+  "interpretation": "Public mechanism/ownership controls only; COMPLETE does not imply all657 or B0 acceptance.",
+  "manufactured_failure_prefixes": 2,
+  "model_or_DP": 0,
+  "numpy_imports": 0,
+  "original_4145705_census_verified_by_execution": false,
+  "original_657_execution": "NOT_RUN",
+  "original_budget_feasibility_demonstrated": false,
+  "original_inputs": 0,
+  "provider_calls": 0,
+  "public_primitive_attempts": 2907,
+  "public_primitives_completed": 2906,
+  "receipts": [
+    {
+      "control": "exact_target_endpoint_and_omitted_constraint",
+      "details": {
+        "COMPLETE_is_acceptance": false,
+        "exact_omitted_slack": "-2^-55",
+        "exact_selected_loss": "2^-2151",
+        "final_Q_words": 2,
+        "full_original_657_census_executed": false,
+        "iterate_words": 256,
+        "iterations": 128,
+        "rational_primitives": 2759
+      },
+      "final_record_and_process_tail_in_outer_wait4": true,
+      "model_or_DP": 0,
+      "original_inputs": 0,
+      "self_cpu_before_record": 0.011654531000000003,
+      "status": "PASS",
+      "wall_before_record": 0.01278037800148013
+    },
+    {
+      "control": "downward_rate_and_failure_prefixes",
+      "details": {
+        "both_prefixes_retained": true,
+        "capped_attempts": 74,
+        "capped_completed": 73,
+        "complete_step_cutoff_primitives": 74,
+        "downward_rate_word": "3fc9999999999999",
+        "original_ceiling_unchanged": 5000000,
+        "successful_components_returned": 0
+      },
+      "final_record_and_process_tail_in_outer_wait4": true,
+      "model_or_DP": 0,
+      "original_inputs": 0,
+      "self_cpu_before_record": 0.004006817000000003,
+      "status": "PASS",
+      "wall_before_record": 0.0008070549993135501
+    }
+  ],
+  "schema": "hepta-matched-gd128-public-controls-summary-v1",
+  "source_before_after_equal": true,
+  "status": "PASS",
+  "terminal": {
+    "cleanup_complete": true,
+    "external_exit": 0,
+    "external_reaped": true,
+    "observer": "PASS",
+    "owner": "PASS"
+  },
+  "test_processes": 1
+}

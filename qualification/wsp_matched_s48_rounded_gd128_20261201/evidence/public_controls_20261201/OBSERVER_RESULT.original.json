@@ -1,0 +1,219 @@
+{
+  "automatic_retry": false,
+  "close_errors": [],
+  "controls_expected": 2,
+  "controls_passed": 2,
+  "cost_accounting": "owner wait4 inclusive + observer self; no nested double count",
+  "descendant_cleanup_complete": true,
+  "files": {
+    "CONTROL_PLAN.original.json": {
+      "bytes": 3233,
+      "sha256": "2f066e306517c698417167edee8ac3858bc1198b2a9c945a27c78055a531038a"
+    },
+    "OWNER_STARTED.json": {
+      "bytes": 1485,
+      "sha256": "072bdd5d8629efac28781430a823a415985cd7cb3a23ca3ed7b64128a92e21cf"
+    },
+    "OWNER_STDERR.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "OWNER_STDOUT.log": {
+      "bytes": 73,
+      "sha256": "d204b33dd32bc43fd79b2c5c4369fe06e7e6dd3f5b681b5ff2f6b72949e42643"
+    },
+    "REQUEST.json": {
+      "bytes": 1019,
+      "sha256": "9aa1cd2ea784f726646a82298f2185689a19a563bf98dac09f7bafb54c97d5ca"
+    },
+    "owner/CHILD_STARTED.json": {
+      "bytes": 297,
+      "sha256": "1eb0adb46fb6ce3ce32fc9e7db06c31f10ca6fa259a3ba44547d19402ace0487"
+    },
+    "owner/CONTROL_EXECUTION.md.original": {
+      "bytes": 2041,
+      "sha256": "682c350b8167813ffbc7a5051d398729e22d9376a98bb0d5d95f0cb857f7d209"
+    },
+    "owner/CONTROL_PLAN.original.json": {
+      "bytes": 3233,
+      "sha256": "2f066e306517c698417167edee8ac3858bc1198b2a9c945a27c78055a531038a"
+    },
+    "owner/METHOD_DRAFT.json.original": {
+      "bytes": 9219,
+      "sha256": "9129add2622d66bedb474dacbecbab4aeb3e258a390aee669b421d5cee7414d0"
+    },
+    "owner/RESULT.json": {
+      "bytes": 5664,
+      "sha256": "7447ce2075821ee5465aa8ea9ed9ed29f5292cbde0d062b4b9b25ebd5df96362"
+    },
+    "owner/ROOT_CONTROL_GO.message.json.original": {
+      "bytes": 835,
+      "sha256": "9dc0fc942632e723b2bdbafd2eea3963ff5d2043330baa3b06859eb6ae5d94db"
+    },
+    "owner/SOURCE_AUDIT.json.original": {
+      "bytes": 5807,
+      "sha256": "a791396dbd22a28f54bc408cb5d2bf45d8431f099f11e57be55f026f3c92a069"
+    },
+    "owner/STDERR.log": {
+      "bytes": 354,
+      "sha256": "15b7c010db5728169195b39bed2c441f8baa952670aff3bf2b41cfa184b354f2"
+    },
+    "owner/STDOUT.log": {
+      "bytes": 956,
+      "sha256": "2144b1be6605dc6305ff685414f082e7fa0406b10847f54aa557f65892297a30"
+    },
+    "owner/THEORY.md.original": {
+      "bytes": 11265,
+      "sha256": "4b189be73a88cd1ef36eda0c6935137839eb349ff42d7b7006530783d6091552"
+    },
+    "owner/control_once.py.original": {
+      "bytes": 12735,
+      "sha256": "871abf454a752911bba1d236718467b488326a8873c029c4ffc2c221d61533c1"
+    },
+    "owner/inner_primal.py.original": {
+      "bytes": 9984,
+      "sha256": "41f2901e905fc43c28670dcce2c750fee21df89fa045277045d496ea21ff15a8"
+    },
+    "owner/matched_gd128.py.original": {
+      "bytes": 15139,
+      "sha256": "a4f8fd5d70a14954e73356abf9dee352e21c939068f72cae3fbfb7c5f2b5e038"
+    },
+    "owner/observe_once.py.original": {
+      "bytes": 14868,
+      "sha256": "3d46ca24a3c38139acc7fda765a92edc56644c0e708262c346b26327717c84be"
+    },
+    "owner/test_matched_gd128.py.original": {
+      "bytes": 7492,
+      "sha256": "ee1b029a0347d1e34f0f839ba6491b59dd87b1d8fdf00aeec7c771fb3cc137e3"
+    }
+  },
+  "hard_kill_may_leave_unobserved_descendant_cost": false,
+  "launch_acknowledgement": "ACK",
+  "models": 0,
+  "observer_final_write_and_interpreter_tail_excluded": true,
+  "observer_self_cpu_seconds_before_final_write": 0.153707031,
+  "output_bytes_before_final_receipt": 105699,
+  "owner_exit": 0,
+  "owner_max_rss_kib": 13800,
+  "owner_pid": 4,
+  "owner_processes_started": 1,
+  "owner_reaped": true,
+  "owner_result_pin": {
+    "bytes": 5664,
+    "sha256": "7447ce2075821ee5465aa8ea9ed9ed29f5292cbde0d062b4b9b25ebd5df96362"
+  },
+  "owner_signal": null,
+  "owner_status": "PASS",
+  "owner_timeout": false,
+  "owner_wait4_cpu_seconds": 0.099381,
+  "owner_wait_status": 0,
+  "owner_wall_seconds_to_wait": 0.11005522800041945,
+  "private_inputs": 0,
+  "provider_calls": 0,
+  "request_id": "wsp-matched-s48-rounded-gd128-public-controls-20261201-4cbd-v1",
+  "runtime": {
+    "affinity": [
+      0
+    ],
+    "implementation": "cpython",
+    "machine": "x86_64",
+    "not_a_private_numeric_profile": true,
+    "platform": "linux",
+    "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "python_executable_pin": {
+      "bytes": 30894944,
+      "sha256": "fa67443527ed9647f760d807e2a38f26340757123e643c4639cf273ed15d5ea7"
+    },
+    "python_version": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+  },
+  "schema": "hepta-matched-gd128-public-controls-observer-v1",
+  "source_after": {
+    "CONTROL_EXECUTION.md": {
+      "bytes": 2041,
+      "sha256": "682c350b8167813ffbc7a5051d398729e22d9376a98bb0d5d95f0cb857f7d209"
+    },
+    "METHOD_DRAFT.json": {
+      "bytes": 9219,
+      "sha256": "9129add2622d66bedb474dacbecbab4aeb3e258a390aee669b421d5cee7414d0"
+    },
+    "ROOT_CONTROL_GO.message.json": {
+      "bytes": 835,
+      "sha256": "9dc0fc942632e723b2bdbafd2eea3963ff5d2043330baa3b06859eb6ae5d94db"
+    },
+    "SOURCE_AUDIT.json": {
+      "bytes": 5807,
+      "sha256": "a791396dbd22a28f54bc408cb5d2bf45d8431f099f11e57be55f026f3c92a069"
+    },
+    "THEORY.md": {
+      "bytes": 11265,
+      "sha256": "4b189be73a88cd1ef36eda0c6935137839eb349ff42d7b7006530783d6091552"
+    },
+    "control_once.py": {
+      "bytes": 12735,
+      "sha256": "871abf454a752911bba1d236718467b488326a8873c029c4ffc2c221d61533c1"
+    },
+    "inner_primal.py": {
+      "bytes": 9984,
+      "sha256": "41f2901e905fc43c28670dcce2c750fee21df89fa045277045d496ea21ff15a8"
+    },
+    "matched_gd128.py": {
+      "bytes": 15139,
+      "sha256": "a4f8fd5d70a14954e73356abf9dee352e21c939068f72cae3fbfb7c5f2b5e038"
+    },
+    "observe_once.py": {
+      "bytes": 14868,
+      "sha256": "3d46ca24a3c38139acc7fda765a92edc56644c0e708262c346b26327717c84be"
+    },
+    "test_matched_gd128.py": {
+      "bytes": 7492,
+      "sha256": "ee1b029a0347d1e34f0f839ba6491b59dd87b1d8fdf00aeec7c771fb3cc137e3"
+    }
+  },
+  "source_before": {
+    "CONTROL_EXECUTION.md": {
+      "bytes": 2041,
+      "sha256": "682c350b8167813ffbc7a5051d398729e22d9376a98bb0d5d95f0cb857f7d209"
+    },
+    "METHOD_DRAFT.json": {
+      "bytes": 9219,
+      "sha256": "9129add2622d66bedb474dacbecbab4aeb3e258a390aee669b421d5cee7414d0"
+    },
+    "ROOT_CONTROL_GO.message.json": {
+      "bytes": 835,
+      "sha256": "9dc0fc942632e723b2bdbafd2eea3963ff5d2043330baa3b06859eb6ae5d94db"
+    },
+    "SOURCE_AUDIT.json": {
+      "bytes": 5807,
+      "sha256": "a791396dbd22a28f54bc408cb5d2bf45d8431f099f11e57be55f026f3c92a069"
+    },
+    "THEORY.md": {
+      "bytes": 11265,
+      "sha256": "4b189be73a88cd1ef36eda0c6935137839eb349ff42d7b7006530783d6091552"
+    },
+    "control_once.py": {
+      "bytes": 12735,
+      "sha256": "871abf454a752911bba1d236718467b488326a8873c029c4ffc2c221d61533c1"
+    },
+    "inner_primal.py": {
+      "bytes": 9984,
+      "sha256": "41f2901e905fc43c28670dcce2c750fee21df89fa045277045d496ea21ff15a8"
+    },
+    "matched_gd128.py": {
+      "bytes": 15139,
+      "sha256": "a4f8fd5d70a14954e73356abf9dee352e21c939068f72cae3fbfb7c5f2b5e038"
+    },
+    "observe_once.py": {
+      "bytes": 14868,
+      "sha256": "3d46ca24a3c38139acc7fda765a92edc56644c0e708262c346b26327717c84be"
+    },
+    "test_matched_gd128.py": {
+      "bytes": 7492,
+      "sha256": "ee1b029a0347d1e34f0f839ba6491b59dd87b1d8fdf00aeec7c771fb3cc137e3"
+    }
+  },
+  "spawn_attempted": true,
+  "status": "PASS",
+  "wall_seconds_before_final_write": 0.21039612099775695,
+  "whole_child_tree_cpu_accounting_complete": true,
+  "whole_cpu_seconds_before_final_write": 0.253088031
+}
