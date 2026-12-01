@@ -1,8 +1,8 @@
 {
   "schema": "hepta.continuous-audit.checkpoint.v2",
-  "observed_utc": "2026-12-01T12:00:46Z",
+  "observed_utc": "2026-12-01T14:35:21Z",
   "user_time_zone": "America/New_York",
-  "prior_checkpoint": "CHECKPOINT.json",
+  "prior_checkpoint": "CHECKPOINT_20261201_120046UTC.json",
   "current_report": "CURRENT_FINDINGS.zh-CN.md",
   "all_blockers_closed": false,
   "production_activated": false,
@@ -165,7 +165,114 @@
         "base_merge_status": "SUCCESS_WITH_NATIVE_STEPS_SKIPPED",
         "retry_requested": false
       },
-      "official_test_spec_gap": "New explicit presence/value read found environment_setup_commit physically absent in the fixed Parquet, so all2438 use original official base_commit fallback. Deterministic first-schema-valid physical row for each of11repositories prepared without replacement. Actual original official generator invocation remains NOT_RUN; source/evidence stage being prepared."
+      "official_test_spec_gap": "Physical environment_setup_commit remains absent; original base_commit fallback retained. Preparation epoch2 fully passed. Generation epoch1 failed installed-wheel payload verification before all11 fixed original function calls; epoch2 source repair separately reviewed.",
+      "official_preparation": {
+        "qualifier": "3895484ca2847dffb847930262195177def8f476",
+        "run": 46652107639,
+        "job": 142658721830,
+        "status": "PASS",
+        "reader_commit": "f2b6c8e98cc8546ccefd67953f6bd576b030c7de",
+        "evidence_commit": "ac59a0e467bd3c66084eed2ef7cbb753068074da",
+        "original_failed_workflow_run": 46651120820,
+        "original_failed_workflow_jobs": 0,
+        "artifact": {
+          "id": 15489694767,
+          "bytes": 4409266,
+          "sha256": "980e35cee77b0d96641be30931c70e235971affa4d22989aafe30319ee8a2f9e",
+          "git_blob": "8d1371d6c31fee83f58871614360e61565ff2352",
+          "members": 239,
+          "manifest_entries": 238
+        },
+        "actual_http_requests": 65,
+        "actual_downloaded_body_bytes": 48358653,
+        "official_source_files": 97,
+        "fixed_panel_rows": 11,
+        "future_wheel_count": 53,
+        "future_wheel_bytes": 87765809,
+        "wheels_downloaded": 0,
+        "original_function_calls": 0,
+        "model_or_task_executions": 0,
+        "independent_readback": "PASS; all bytes and selected source identities"
+      },
+      "official_generation_epoch1": {
+        "qualifier": "01e2443c7c5cc826c26dac862640ebbe3aac9d76",
+        "run": 46661064588,
+        "job": 142690416966,
+        "status": "FAILED",
+        "stage": "verify-installed-payloads",
+        "failure": "unsupported wheel installation transform: dill-0.3.8.data/scripts/get_gprof",
+        "downloaded_and_installed_wheels": 53,
+        "raw_wheel_bytes": 87765809,
+        "completed_verified_packages_before_failure": 10,
+        "completed_payload_files_before_failure": 444,
+        "pip_bootstrap": "24.3.1 bundled wheel matched fixed downloaded wheel before venv execution",
+        "fixed_rows": 11,
+        "original_function_calls": 0,
+        "rows_not_called": 11,
+        "model_or_task_executions": 0,
+        "docker_execution": 0,
+        "original_evidence_artifact": {
+          "id": 15493444502,
+          "bytes": 16686041,
+          "sha256": "9777c378c5428251256e81aebaca83abdd5db770b674229754ed5293e9fc50bd"
+        },
+        "original_wheels_artifact": {
+          "id": 15494232309,
+          "bytes": 86671097,
+          "sha256": "82e232aa055d0710e57d57a5bd8aff793540d4bbfe10837143d1ea68aba0178c"
+        },
+        "original_evidence_readback": {
+          "job": "1a231eba6d1-50d7-284",
+          "status": "PASS",
+          "members": 190,
+          "manifest_entries": 189,
+          "source_files": 32,
+          "first_download": "HTTP403; cause UNKNOWN; retained"
+        },
+        "original_wheel_readback": {
+          "job": "1a231eeb233-50d7-297",
+          "status": "PASS; all53 whole-wheel pins",
+          "installed_or_executed": false
+        },
+        "original_installed_script_payloads_retained": false,
+        "post_failure_source_check": "NOT_RUN"
+      },
+      "official_generation_epoch2": {
+        "repair_source": "53a9fafa4f0a680699cc17d562f5fb3c7fc90e81",
+        "repair_pr": 7864,
+        "publication_status": "Published normal draft; actual job SUCCESS; independent full artifact readback PENDING",
+        "verifier": "344f46f2771ff57ff1f7cab75e1fd5401923e051",
+        "mapping": "562a8edf339254e654e873f2b0872b3ea9993239",
+        "controls": "da91363f374473dc982268660a3ddd2290efc48f",
+        "repair": "Match actual pip24.3.1 script shebang rewrite and original destination scheme; retain whole remaining body comparison and exact four observed script paths",
+        "required_physical_file_controls": 12,
+        "fixture_script_executions": 0,
+        "unchanged_denominators": {
+          "wheels": 53,
+          "fixed_panel_rows": 11
+        },
+        "unchanged_wall_budget_seconds": 900,
+        "unchanged_wheel_body_budget_bytes": 100000000,
+        "original_epoch_rerun": false,
+        "qualifier": "5c090077e2226d3da92eae2d91ee97da7c7cf725",
+        "pr": 7865,
+        "run": 46668302645,
+        "job": 142716211739,
+        "status": "WORKFLOW_SUCCESS_READBACK_PENDING",
+        "artifact": {
+          "id": 15498167482,
+          "bytes": 24015852,
+          "sha256": "ade9a81b6ddf1dc124dc07ef0ca86bbf54b9b08fe9ac4a1cb1354e769a75573b"
+        },
+        "wheels_artifact": {
+          "id": 15499990239,
+          "bytes": 86671097,
+          "sha256": "d9116b06ca51baf01e1cd426a5fa76e384d16e92159788779ac705239d4a9e47"
+        },
+        "bootstrap_limit": "Pinned install action for just1.59 invokes cargo-binstall latest, observed1.15.11; transitive bootstrap was not fully pinned beforehand; original log and excluded setup cost retained",
+        "model_or_task_executions": 0,
+        "docker_execution": 0
+      }
     },
     "platform_originals": {
       "session_linux_pass_skip": [500, 3],
@@ -206,6 +313,108 @@
         "conclusion": "success",
         "unchanged_checker": true
       }
+    },
+    "dev_memory_owner_a": {
+      "product": "f641cc8c7e154c2298b2229da0c6a55d79d2e752",
+      "source": "dd24278b2769fa89569dd4c6e86bfe75688742ee",
+      "lock_qualifier": "9b4818f8561d48cb6e16ef30d59c4ddad1bcf1ab",
+      "lock_run": 46647328591,
+      "lock_job": 142641929021,
+      "lock_status": "PASS; actual original just bazel-lock-update/check/format/query; lock unchanged",
+      "qualifier": "f69cb2edb2cee6145dd4f6c99dd5ec8a4ba2d5fa",
+      "tree": "c84a19f555bb3a66704b10cd0de09ed657e629a9",
+      "run": 46657091599,
+      "ubuntu_job": 142676365396,
+      "inventory": 283,
+      "passed": 277,
+      "failed": 0,
+      "original_ignored": 6,
+      "retries": 0,
+      "required_owner_cli_passed": 3,
+      "original_rollback_case": {
+        "status": "PASS",
+        "seconds": 0.285,
+        "platform": "GNU; earlier separate musl failure retained"
+      },
+      "command_count": 8,
+      "commands_all_exit_zero": true,
+      "tests_after_fix_or_fmt": false,
+      "post_tool_source_delta": false,
+      "binaries": {
+        "count": 4,
+        "stable_after_inventory_freeze": true,
+        "payload_bytes_retained": false
+      },
+      "mac": {
+        "job": 142676364922,
+        "conclusion": "cancelled",
+        "runner_id": 0,
+        "steps": 0,
+        "cause": "UNKNOWN",
+        "retry": false
+      },
+      "artifact": {
+        "id": 15494426978,
+        "bytes": 1074473,
+        "sha256": "5b8d9837bd0d26a29486fda08beaed729b043871eb1aa5fcf82c70038dce57b7",
+        "git_blob": "36d5e43a6a124302d3e1b67b1122a0abf7c72d67",
+        "files": 202,
+        "manifest_entries": 200,
+        "raw_selected_sources": 155,
+        "pins": 22
+      },
+      "independent_readback": {
+        "status": "PASS",
+        "job": "1a231ecaa76-50d7-28d",
+        "reader": "63dc9e46ea5429230a938415f76e5879dc5b41b4",
+        "report": "0726d66d49bdd90efa3aaabd62404ff9dd164ba2",
+        "full_git_tree_entries": 12732,
+        "root_source_mismatches": 0,
+        "first_reader_failed": true,
+        "first_reader_error": "Incorrectly expected TEMP_ROOT.created boolean; actual original identity object validated by corrected reader without new native run or redownload"
+      },
+      "authority": "DENY_ALL",
+      "cross_uid_rpc": false,
+      "memory_mutation": false,
+      "training": false,
+      "evidence": {
+        "pr": 7866,
+        "commit": "92f7a4b9791581df74807b63db337bdc55a89c70",
+        "parent": "f69cb2edb2cee6145dd4f6c99dd5ec8a4ba2d5fa",
+        "files": 16,
+        "contains_original_zip": true
+      }
+    },
+    "dev_memory_owner_b": {
+      "status": "IMPLEMENTING; no native result",
+      "parent_fixture_commit": "22b55227b758b90ba0078afc915f9fc7272ba5cd",
+      "actual_formatter_job": "1a231fa7c4c-50d7-2ee",
+      "formatter_final_outcome": "SUCCESS0 reported with twelve output identities; formatted source bytes not yet independently recovered",
+      "ack_reconciliation": "Persist signed current last_ack receipt; lost response remains UNKNOWN until exact current head receipt matches; never automatically reexecute",
+      "cross_uid_native": "Pending dedicated same frozen test executable execution in isolated hosted fixture",
+      "memory_bootstrap": "Still open; avoid Agentd/worker Cargo dependency cycle and existing SQLite writer guard conflict"
+    },
+    "evidence_rollback_fixture": {
+      "source": "22b55227b758b90ba0078afc915f9fc7272ba5cd",
+      "parent": "f641cc8c7e154c2298b2229da0c6a55d79d2e752",
+      "final_blob": "f78072e22ff1fa14b3d813899e181a09cf07def1",
+      "status": "Test-only restore precondition and physical sidecar diagnostics; original rollback rejection assertion retained",
+      "changed_files": 1,
+      "production_changes": 0,
+      "native_status": "NOT_RUN on this new source",
+      "prepublication_rustfmt": {
+        "toolchain": "1.96.0",
+        "job": "1a231db199c-50d7-1f7",
+        "exit_code": 0
+      },
+      "prior_musl": {
+        "run": 46647328717,
+        "job": 142642175296,
+        "bridge_test_passed": 2,
+        "bridge_test_failed": 1,
+        "message": "older evidence database unexpectedly reached readiness"
+      },
+      "root_cause": "UNKNOWN; no evidence yet proving a SQLx close or WAL defect"
     }
   },
   "chain": {
@@ -223,7 +432,7 @@
     "source_record_costs_definition": 1,
     "source_record_costs_test_calls": 8,
     "observed_non_test_cost_producer_calls": 0,
-    "cell_task_readonly_bridge": "reviewed source d8392d15c6cca9a9270993ae9b138f8a8bd89849 plus inventory followup in preparation; native NOT_RUN",
+    "cell_task_readonly_bridge": "Source d8392d15c6cca9a9270993ae9b138f8a8bd89849 and qualifier43353489487166866e3fd9cdcaf46c104f33c865 actually compiled; first bridge group9PASS1FAIL, further groups NOT_RUN.",
     "physical_cost_provenance_verified": false,
     "independent_future_usefulness_verified": false,
     "actual_consumer_use_verified": false,
@@ -248,7 +457,52 @@
     },
     "cost_publication_result": "confirmed by original COMPLETE and exact ref/commit/tree/parent; no retry",
     "cost_publication_process_exit": "UNKNOWN",
-    "pressure_and_scheduling_followups": "paused after automatic safety termination; exact rejected step UNKNOWN; no alternate-channel replay"
+    "pressure_and_scheduling_followups": "paused after automatic safety termination; exact rejected step UNKNOWN; no alternate-channel replay",
+    "cell_task_native": {
+      "product": "d8392d15c6cca9a9270993ae9b138f8a8bd89849",
+      "inventory": "f6b8ff1521d6b1cd77b4fc4f7f6635fafd39aab1",
+      "qualifier": "43353489487166866e3fd9cdcaf46c104f33c865",
+      "run": 46647326863,
+      "job": 142641923285,
+      "bridge": {
+        "passed": 9,
+        "failed": 1,
+        "ignored": 0,
+        "filtered": 1575,
+        "seconds": 3.75
+      },
+      "failure": "changed_parent_or_generation_never_rebinds_original_begin fixture assumed activation of old ancestor rolls active chain backward; strict greater-work rule correctly refused",
+      "remaining_funding_cases": "NOT_RUN",
+      "remaining_cell_cases": "NOT_RUN",
+      "remaining_task_cases": "NOT_RUN",
+      "typed_privacy_rustdoc": "NOT_RUN",
+      "whole_workspace_clippy": "NOT_RUN",
+      "archive": {
+        "id": 15488453529,
+        "bytes": 141895,
+        "sha256": "87fdbcc96733e10ffd04069c057da1cfdf5e5ed42ebd90752ade3c84f5297a5d",
+        "files": 51
+      },
+      "original_artifact_readback": "PASS; original Mac read-only job1a231af0fff-50d7-a0",
+      "fixture_patch": {
+        "bytes": 5085,
+        "sha256": "01e4ca2aa8b26c045787cbd41ba76948c2120080ab5ce522d3f11e92530f632d",
+        "scope": "two hunks in one test file; greater-work fork and original pins preserved",
+        "applied": false
+      },
+      "recovery": {
+        "full_clone": "FAILED660s timeout; retained",
+        "full_tar": "FAILED600.152s timeout with partial bytes; retained",
+        "sparse_script_sha256": "0b9fcaac6c97f6ff7f0afb973a95ad4aa20ad7707265d6c83fbcdc74411cba3e",
+        "metadata_validation_job": "1a231f22c5f-50d7-2ca",
+        "metadata_status": "PASS; reconstructed exact root tree from all46383 metadata entries",
+        "selected_paths": 44,
+        "selected_bytes": 1326852,
+        "unselected_blob_contents_verified": false,
+        "restore_job": "1a231fca7c5-50d7-2f4",
+        "restore_outcome": "UNKNOWN; original status/read transport timeouts; no redispatch"
+      }
+    }
   },
   "unknown_remote_outcomes": [
     {
@@ -283,10 +537,48 @@
     }
   ],
   "active_implementation_paths": [
-    "repair exact native CLI fixtures and requalify original scope",
-    "concrete opt-in dev Memory current owner and actual ordinary Agentd consumer",
-    "strict frozen task/real patch/TestSpec/OCI/meter binding without invented authority",
-    "Node-owned readonly Cell computation binding to actual frozen native Task"
+    "Complete owner RPC and independently execute cross-UID and acknowledgement-loss controls on frozen native executables",
+    "Integrate explicit dev Memory authority bootstrap and actual ordinary Agentd consumer without reconstructing private live capability from JSON",
+    "Qualify original official TestSpec generation on11 fixed real task rows after exact pip-script verifier repair",
+    "Complete chain greater-work fixture correction and original complete frozen native qualification",
+    "Implement actual Task-bound reference prover and existing-only journal with measured local execution; preserve missing cost and use as UNKNOWN",
+    "Freeze a new source-separated learning protocol with meaningful semantic features and untouched future evaluation before any model training"
   ],
-  "coverage_note": "Whole tree inventory and selected semantic audits/qualifications; not a claim of proof for every source path or asynchronous interleaving."
+  "coverage_note": "Whole tree inventory and selected semantic audits/qualifications; not a claim of proof for every source path or asynchronous interleaving.",
+  "audit_branch_gates": {
+    "source": "dba3f8671354c30703cfd79ed17f300254be034c",
+    "architecture": {
+      "run": 46643443158,
+      "source_head_job": 142628338840,
+      "source_head_status": "SUCCESS",
+      "base_merge_job": 142628338275,
+      "base_merge_status": "FAILED exact merge identity before native",
+      "required_job": 142649076099,
+      "required_status": "FAILED"
+    },
+    "blocking": {
+      "run": 46643444047,
+      "contract_job": 142628542978,
+      "contract_status": "FAILED checkout identity; neither source head nor exact event-base synthetic merge",
+      "blob_job": 142628343191,
+      "blob_status": "SUCCESS",
+      "intel_mac_job": 142628544368,
+      "intel_mac_status": "SUCCESS",
+      "arm4_and_native_path": "CANCELLED with no runner; cause UNKNOWN",
+      "required_job": 142664029071,
+      "required_status": "FAILED"
+    },
+    "observed_main": "7898157a33d95e552891c40e203448f961e08129",
+    "pr_base_metadata": "a50fce5fce9a09bfc276b37dcb9f56bd179d8ab4",
+    "actual_merge_ref": "28fa61d36980b887330c42790c574bcfa072ddd7",
+    "actual_merge_parents": [
+      "7898157a33d95e552891c40e203448f961e08129",
+      "dba3f8671354c30703cfd79ed17f300254be034c"
+    ],
+    "cause": "Observed base identity mismatch; underlying hosting metadata cause UNKNOWN",
+    "gate_weakened": false,
+    "forced_update": false,
+    "all_checks_passed": false
+  },
+  "main_sources_rechecked_during_checkpoint": true
 }
