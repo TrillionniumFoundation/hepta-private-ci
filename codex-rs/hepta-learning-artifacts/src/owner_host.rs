@@ -263,6 +263,7 @@ impl ArtifactOwnerVerifierV1 {
             registry,
             verified.witness_digest,
             verified.trust_digest,
+            verified.signed,
         ))
     }
 
@@ -817,6 +818,41 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<VerifiedCurrentRegistryViewV1, ArtifactOwnerHostError> {
         Ok(self.store_reader().current_registry_view(now)?.0)
+    }
+
+    /// Recheck an opaque view's retained authority against this live owner's
+    /// immutable trust. The service separately pins its current registry head.
+    /// This does not read CURRENT, authenticate a raw head, or refresh a grant.
+    pub(crate) fn revalidate_current_registry_view(
+        &self,
+        view: &VerifiedCurrentRegistryViewV1,
+        now: u64,
+    ) -> Result<(), ArtifactOwnerHostError> {
+        let signed = view.signed_head();
+        if view.trust_digest() != self.verifier.trust_digest()
+            || signed.withdrawal_scope_digest != self.verifier.trust.withdrawal_scope_digest
+            || signed.binding != view.receipt().binding
+            || signed.witness.head_digest != view.receipt().head_digest
+        {
+            return Err(ArtifactOwnerHostError::CurrentHeadContext);
+        }
+        let signer = self
+            .verifier
+            .head_signers
+            .get(&signed.witness.signer_id)
+            .ok_or(ArtifactOwnerHostError::UnknownSigner)?;
+        verify_signer_context(
+            signer,
+            signed.witness.signing_key_digest,
+            signed.witness.authority_epoch,
+            signed.witness.issued_at,
+            now,
+            true,
+        )?;
+        if now > signed.witness.expires_at {
+            return Err(ArtifactOwnerHostError::CurrentHeadExpired);
+        }
+        Ok(())
     }
 
     pub fn recover_current_registry(

@@ -32,6 +32,15 @@ use crate::SignedDecisionReplayBindingV1;
 /// Native typed values, not a public wire protocol. Signatures and open files
 /// must be supplied by the already authorized owner composition.
 pub enum SharedTerminalRuntimeRequestV1 {
+    PrepareNativeTerminal {
+        policy_id: Sha256Digest,
+        observation: Box<super::NativeTerminalObservationV1>,
+        decision: Box<super::NativeTerminalDecisionV1>,
+    },
+    CommitNativeTerminal {
+        prepared: Box<super::PreparedNativeTerminalCaptureV1>,
+        signed: Box<super::SignedNativeTerminalOutcomeV1>,
+    },
     Snapshot,
     Decision {
         predecessor: Digest32,
@@ -85,6 +94,7 @@ pub enum SharedTerminalRuntimeRequestV1 {
 }
 
 pub enum SharedTerminalRuntimeReplyV1 {
+    NativeTerminalPrepared(Box<super::PreparedNativeTerminalCaptureV1>),
     Snapshot(Box<LedgerSnapshot>),
     Append(Box<AppendReceipt>),
     HistoricalAppend(Option<Box<HistoricalAppendReceiptV1>>),
@@ -119,6 +129,8 @@ pub enum SharedTerminalRuntimeErrorV1 {
     Binding(&'static str),
     #[error("agentd admission: {0}")]
     Agentd(#[from] AgentdError),
+    #[error("native capture refused before append: {0}")]
+    CaptureRefused(Box<SharedTerminalRuntimeErrorV1>),
     #[error("terminal ledger: {0}")]
     Ledger(#[from] ProductionLedgerError),
     #[error("terminal learning owner: {0}")]
@@ -147,7 +159,8 @@ impl SharedTerminalRuntimeErrorV1 {
             }) => Some(
                 SharedTerminalRuntimeRecoveryV1::LedgerCommittedUnacknowledged(receipt.clone()),
             ),
-            Self::Busy
+            Self::CaptureRefused(_)
+            | Self::Busy
             | Self::ModelCapacity
             | Self::Closed
             | Self::NotReady
@@ -185,6 +198,19 @@ impl SharedTerminalRuntimeHandleV1 {
         &self,
         request: SharedTerminalRuntimeRequestV1,
     ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
+        if let SharedTerminalRuntimeRequestV1::PrepareNativeTerminal {
+            observation,
+            decision,
+            ..
+        } = &request
+        {
+            observation.validate()?;
+            if decision.decision.candidate_ids.len() > 128 {
+                return Err(SharedTerminalRuntimeErrorV1::Binding(
+                    "native Decision candidate bounds",
+                ));
+            }
+        }
         if let SharedTerminalRuntimeRequestV1::TrainBound {
             source_bindings, ..
         } = &request

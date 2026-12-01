@@ -48,6 +48,57 @@ fn queue_is_bounded_and_sequence_fenced() {
 }
 
 #[test]
+fn batch_preserves_prefix_and_sequence_after_a_late_rejection() {
+    let mut queue = SharedMemoryQueueV1::new(verifier(), 3).expect("queue");
+    queue.push(click(1)).expect("prefix");
+    let mut wrong_grant = click(3);
+    wrong_grant.capability_digest = digest(b"other");
+
+    assert_eq!(
+        queue.push_batch(&[click(2), wrong_grant]),
+        Err(ActionErrorV1::CapabilityDenied)
+    );
+    assert_eq!(
+        queue.push_batch(&[click(2), click(4)]),
+        Err(ActionErrorV1::SequenceMismatch)
+    );
+    assert_eq!(
+        queue.push_batch(&[click(2), click(3), click(4)]),
+        Err(ActionErrorV1::QueueFull)
+    );
+    assert_eq!(queue.len(), 1);
+
+    queue.push_batch(&[click(2), click(3)]).expect("retry");
+    for sequence in 1..=3 {
+        assert_eq!(
+            queue.pop().expect("verified frame").frame(),
+            &click(sequence)
+        );
+    }
+    assert!(queue.is_empty());
+}
+
+#[test]
+fn batch_limits_and_sequence_overflow_leave_queue_unchanged() {
+    let mut queue = SharedMemoryQueueV1::new(verifier(), MAX_QUEUE_CAPACITY).expect("queue");
+    let oversized = vec![click(1); MAX_PROPOSAL_ACTIONS + 1];
+    assert_eq!(queue.push_batch(&[]), Err(ActionErrorV1::ProposalLimit));
+    assert_eq!(
+        queue.push_batch(&oversized),
+        Err(ActionErrorV1::ProposalLimit)
+    );
+    assert_eq!(queue.next_sequence, 1);
+    queue.next_sequence = u64::MAX - 1;
+
+    assert_eq!(
+        queue.push_batch(&[click(u64::MAX - 1), click(u64::MAX)]),
+        Err(ActionErrorV1::SequenceMismatch)
+    );
+    assert!(queue.is_empty());
+    assert_eq!(queue.next_sequence, u64::MAX - 1);
+}
+
+#[test]
 fn verifier_rejects_wrong_capability_and_generation() {
     let mut action = click(1);
     action.capability_digest = digest(b"other");

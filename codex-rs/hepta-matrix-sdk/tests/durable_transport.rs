@@ -946,8 +946,8 @@ async fn pre_io_crash_cuts_never_cross_network_and_retry_uses_fresh_grant() -> T
         idle_poll: Duration::from_millis(10),
     };
 
-    // Cut 1: the current sender has created an opaque fenced claim and pinned
-    // immutable content/scope, but no grant or transport future exists yet.
+    // Cut 1: the sender has pinned immutable content/scope and consumed the
+    // grant nonce, but Matrix has not recorded authority or entered transport.
     let mut first = store.claim_outbox_fenced(10, config.lease_ms, 1).await?;
     let first = first.pop().ok_or("missing first crash-cut claim")?;
     let prepared = store.prepare_outbox_dispatch(first.record(), 10).await?;
@@ -961,6 +961,16 @@ async fn pre_io_crash_cuts_never_cross_network_and_retry_uses_fresh_grant() -> T
     store
         .pin_outbox_content(&first, &request.payload_digest, &request.scope_digest, 12)
         .await?;
+    let signed = authorizer.signed_grant(&request).await?;
+    authorizer.refresh_revocations()?;
+    let token = authorizer.authority().claim(&signed, &request.binding)?;
+    authorizer
+        .authority()
+        .with_verified_use(token, &request.binding, || ())?;
+    assert!(matches!(
+        authorizer.authority().claim(&signed, &request.binding),
+        Err(codex_hepta_contracts::FinalUseError::AlreadyClaimed)
+    ));
     assert!(transport.txn_ids()?.is_empty());
     assert!(
         store

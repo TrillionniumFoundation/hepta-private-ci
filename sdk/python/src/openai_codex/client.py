@@ -606,6 +606,17 @@ class CodexClient:
         params: V2TurnStartParams | JsonObject | None = None,
     ) -> TurnStartResponse:
         """Start a turn and register its notification queue as early as possible."""
+        started, registration = self._turn_start_with_registration(thread_id, input_items, params)
+        self._router.claim_turn_start(started.turn.id, registration)
+        return started
+
+    def _turn_start_with_registration(
+        self,
+        thread_id: str,
+        input_items: list[JsonObject] | JsonObject | str,
+        params: V2TurnStartParams | JsonObject | None,
+    ) -> tuple[TurnStartResponse, object]:
+        """Keep an undelivered start distinct from any existing turn owner."""
         with self._thread_start_lock(thread_id):
             if self._router.has_goal(thread_id):
                 raise InvalidRequestError(
@@ -617,9 +628,15 @@ class CodexClient:
                 "threadId": thread_id,
                 "input": self._normalize_input_items(input_items),
             }
-            started = self.request("turn/start", payload, response_model=TurnStartResponse)
-            self.register_turn_notifications(started.turn.id)
-            return started
+            self._router.begin_turn_start(thread_id)
+            try:
+                started = self.request("turn/start", payload, response_model=TurnStartResponse)
+                registration = self._router.register_turn(
+                    started.turn.id, starting_thread_id=thread_id
+                )
+                return started, registration
+            finally:
+                self._router.finish_turn_start(thread_id)
 
     @contextmanager
     def _thread_start_lock(self, thread_id: str) -> Iterator[None]:
