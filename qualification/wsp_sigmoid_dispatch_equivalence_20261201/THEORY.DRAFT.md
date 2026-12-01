@@ -153,9 +153,12 @@ from stored nonzero nonnegative edges, not from a rounded occupancy==0 test:
 underflow can hide a mathematically positive path.
 
 This conclusion does not make all belief diagnostics, scores, or unvisited-state
-values identical. If the actual new DP has not been run, report the conclusion
-as a source-bound identity implication, not observed reexecution or an extra
-completed DP count.
+values identical. This weaker initial-value claim also assumes the complete
+execution remains finite and does not trigger another full-domain admission or
+report guard. Initial-value identity alone is not whole-report or whole-job
+acceptance. If the actual new DP has not been run, report the conclusion as a
+source-bound identity implication, not observed reexecution or an extra completed
+DP count.
 
 ## 7. Direct ordered-F64 utility interval when actions may change
 
@@ -228,10 +231,15 @@ not max_s d_s. This matters even though the actual stored graph may have row
 mass only slightly above1: use its actual nonnegative weights.
 
 These exact-real-graph bounds do not by themselves bound reported ordered-F64
-DP utility. If F64 value arrays are already retained, one can exactly calculate
-the local Bellman residual epsilon_s of those represented words and propagate
-E_s=epsilon_s+sum_j p_saj*E_j. Then add both policies' initial E bounds to a
-real-graph loss bound. That is distinct from the direct F64 envelope above,
+DP utility. If F64 value arrays are already retained, define the nonnegative
+absolute local residual exactly as
+  epsilon_s = |r_pi(s) + sum_j p_saj*Vhat_j - Vhat_s|,
+where r_pi(s) includes the original edge-weighted fees for continuation and is
+the stored terminal reward for terminal actions. Terminal actions have an empty
+edge sum, so any terminal-assignment discrepancy is included as well. Propagate
+  E_s = epsilon_s + sum_j p_saj*E_j.
+A signed residual must not be substituted for this absolute quantity. Then add
+both policies' initial E bounds to a real-graph loss bound. That is distinct from the direct F64 envelope above,
 and its extra certificate work must be counted.
 
 ## 9. Minimal prospective contract, without changing old gates
