@@ -27,6 +27,7 @@ class RedirectReadback(R.UploadRepair):
         self._original_request = None
         self._original_state_sha256 = None
         self._original_dataset_id = None
+        self._observe_started = False
 
     def _load(self, key):
         if self._admitted_key is not None:
@@ -194,6 +195,12 @@ class RedirectReadback(R.UploadRepair):
             provider_write_calls=0, original_write_terminal_preserved=True,
             original_readback_terminal_preserved=True)
         return result
+
+    def observe(self, key):
+        C.require(not self._observe_started, 'READBACK_ALREADY_ATTEMPTED',
+                  'This process cannot repeat an observation after success, failure or uncertainty.')
+        self._observe_started = True
+        return P.DatasetManager.observe(self, key)
 
     def complete_once(self, *args, **kwargs):
         raise AdapterError('READONLY_ROUTE', 'No provider write operation exists in this entry.')

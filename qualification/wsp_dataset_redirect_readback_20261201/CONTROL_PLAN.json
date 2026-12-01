@@ -1,0 +1,118 @@
+{
+  "schema": "hepta-http302-readback-public-control-plan-v1",
+  "status": "DRAFT_NOT_EXECUTABLE",
+  "invocation": "One new offline invocation of exactly these two manufactured controls after source review. No previous control is repeated.",
+  "controls": [
+    "RedirectControls.test_original_http302_and_anonymous_six_whole_files",
+    "RedirectControls.test_boundaries_failed_prefix_and_no_repeat"
+  ],
+  "source_files": {
+    "kaggle_transport.py": {
+      "bytes": 23691,
+      "sha256": "99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c"
+    },
+    "account_upload_repair.py": {
+      "bytes": 5495,
+      "sha256": "8d231506ecc84b8bad1ee3775640f2e44e5434b4631cddfa5d6553849a4dab28"
+    },
+    "account_mode.py": {
+      "bytes": 4887,
+      "sha256": "57b79d78e4db22e91615559a27cb1d73f611c17050c65dfd29abbb71481367c2"
+    },
+    "private_dataset.py": {
+      "bytes": 19453,
+      "sha256": "1f9c00434727ca181c95717c7f7cdd9ff3002246467f7689db0f48342bd88739"
+    },
+    "dataset_transport.py": {
+      "bytes": 9349,
+      "sha256": "66c515b1453ec4df1cd15ee07e19bcf432ba2cf42f95b19c5c15d5ebeba8931a"
+    },
+    "server_create_only.py": {
+      "bytes": 18869,
+      "sha256": "001e29f331b837e006a156ef5242a92992e6049b2d08cf100ddc45721620561f"
+    },
+    "blob_upload_transport.py": {
+      "bytes": 13508,
+      "sha256": "88758b748489d6f8896178ec8e0af9ee03c31a392533836f0071f4132aee76fb"
+    },
+    "blob_upload_repair.py": {
+      "bytes": 16277,
+      "sha256": "d687d676af29cb56d4b410aee8322073ed8f8f459f09f7f93b0ab52d01f7bda9"
+    },
+    "download_redirect.py": {
+      "bytes": 16778,
+      "sha256": "6d30d4dd2cfd2cd02f8e5e919767711874cd9cc052e58c4aaf826f2b18b01e5c"
+    },
+    "redirect_readback.py": {
+      "bytes": 12660,
+      "sha256": "7477d0b12e74b68410309f5f6bd8cdddc44cd6ab7a1fe96e5143c2169c7dbfa7"
+    },
+    "account_redirect_readback.py": {
+      "bytes": 6367,
+      "sha256": "ab391301355eb78a9916de41e62d22d8cd433d78eba20fd2843bc23893934bf8"
+    },
+    "readback_once.py": {
+      "bytes": 6079,
+      "sha256": "972fad8b452c1dced54db804dff6397c815362402d17ed46d80d630a9b5970bc"
+    },
+    "test_redirect.py": {
+      "bytes": 18891,
+      "sha256": "494531e84daed2a51174e5059ff43e15887419dfd97c8e83181f5d91778bf272"
+    },
+    "run_controls.py": {
+      "bytes": 6237,
+      "sha256": "6152e6327d0b5ba4e3088004d7f84996b940f449b936a4a619b9b45aff9566a8"
+    }
+  },
+  "original_dependencies_unchanged": true,
+  "fixture_scope": {
+    "manufactured_original_closed_journal_files": 39,
+    "manufactured_old_events": 32,
+    "real_http_response_parser": true,
+    "original_no_redirect_error_shape": "HTTPError302 wrapping a real HTTPResponse",
+    "real_local_journal_and_fsync": true,
+    "explicit_seams": [
+      "Original qualified source/account/claim loader",
+      "Qualified SDK request serializer",
+      "Provider Get/List JSON responses"
+    ],
+    "source_closed_pin_check": true,
+    "new_process_local_once_guard": true,
+    "transport_and_anonymous_get_real_code": true,
+    "default_socket_and_child_process_calls_denied_by_audit_hook": true,
+    "private_data_or_credentials": false,
+    "actual_provider_operations": 0,
+    "models": 0,
+    "entropy": 0
+  },
+  "planned_cases": {
+    "normal": "six authenticated manufactured redirect capabilities, six anonymous whole-file hashes, complete inherited observe result, immutable parent bytes and same-object replay refusal",
+    "failures": [
+      "missing or duplicate Location",
+      "host/URL constraints",
+      "short Content-Length redirect body",
+      "conservative Transfer-Encoding rejection",
+      "anonymous GET redirect not followed",
+      "short file prefix",
+      "same-length wrong file SHA",
+      "changed canonical Dataset ID",
+      "closed source byte mismatch before a new sidecar"
+    ],
+    "all_returned_results_saved_before_temporary_fixture_removal": true
+  },
+  "limits": {
+    "child_cpu_soft_seconds": 5,
+    "child_cpu_hard_seconds": 6,
+    "address_space_bytes": 536870912,
+    "individual_file_bytes": 8388608,
+    "poll_wall_seconds": 15,
+    "cleanup_seconds": 3,
+    "whole_acceptance_cpu_seconds": 8,
+    "whole_acceptance_wall_seconds": 20,
+    "outer_native_wall_seconds": 60,
+    "outer_native_address_space_bytes": 536870912
+  },
+  "cost_scope": "Single waited child plus parent CPU beginning at main entry, including source hash and claim work. Final receipt/console I/O is excluded from the prefix measurement; the original native terminal and complete streams are additionally required.",
+  "status_semantics": "PASS concerns these manufactured interface paths only. It cannot grant provider auth, actual source admission, successful input delivery, current numerical qualification or Fresh5 scientific success.",
+  "automatic_retry": false
+}
