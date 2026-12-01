@@ -1,0 +1,202 @@
+{
+  "affinity_cpu": 5,
+  "arms": {
+    "COLLAPSED_READOUT_EDIT": {
+      "YES_score_head": [
+        1,
+        1
+      ],
+      "features": "physical current-state one-hot"
+    },
+    "ENDPOINT_READOUT": {
+      "YES_score_head": [
+        -1,
+        1
+      ],
+      "features": "physical current-state one-hot"
+    },
+    "JOINT_EVENT_LINEAR": {
+      "YES_score_head": [
+        -1,
+        1,
+        1
+      ],
+      "features": [
+        "unhit0",
+        "hit0",
+        "hit1"
+      ]
+    }
+  },
+  "body_budget": {
+    "cpu_seconds": 5,
+    "wall_seconds": 8
+  },
+  "entry_address_space_bytes": 1073741824,
+  "entry_cpu_rlimit": [
+    5,
+    7
+  ],
+  "fixture": {
+    "READ_costs": [
+      {
+        "denominator": "8",
+        "numerator": "1"
+      },
+      {
+        "denominator": "4",
+        "numerator": "1"
+      }
+    ],
+    "early_action_time": "before any observation; SKIP or READ X_s",
+    "event": "ever visited1 by terminal time",
+    "event_states": [
+      1
+    ],
+    "initial_physical_state": 0,
+    "intervals": 2,
+    "new_random_samples": 0,
+    "other_fees": 0,
+    "physical_row_generator": [
+      [
+        -1,
+        1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "symbolic_duration_each": "log(2)",
+    "terminal_actions": [
+      "NO",
+      "YES"
+    ],
+    "terminal_observation": "perfect X_t, free, every arm",
+    "terminal_reward_correct": 1,
+    "terminal_reward_incorrect": -1
+  },
+  "free_bytes_required": 67108864,
+  "independent_oracle": {
+    "READ_mappings": 16,
+    "SKIP_mappings": 4,
+    "costs": 2,
+    "exact_policy_values": 40,
+    "imports_joint_filter": false,
+    "inputs": "ordinary2x2 physical transition and no-jump survival only",
+    "randomized_policy_scope": "convex mixtures cannot exceed deterministic maximum",
+    "source": "independent_oracle.py"
+  },
+  "input_manifest": {
+    "bytes": 57,
+    "sha256": "e1dac92d495575131144c3797c86f5e9d0b3eb6467976bc0d25fd5382ba6555b"
+  },
+  "interpretation": {
+    "compatible_existing49_weight_edit": false,
+    "current_H49_alias_claim": false,
+    "new_exact_policy_optimization_is_charged": true,
+    "new_manufactured_mechanism_experiment": true,
+    "old_endpoint_target_incorrect_claim": false,
+    "production_adoption": false
+  },
+  "limits": {
+    "child_wall_seconds": 10,
+    "cleanup_wall_seconds": 3,
+    "whole_cpu_seconds": 10,
+    "whole_wall_seconds": 15
+  },
+  "maximum_work": {
+    "declared_arm_cost_option_values": 12,
+    "declared_arm_gross_expectations": 6,
+    "exact_joint_transition_applications": 5,
+    "independent_exact_policy_expectations": 40,
+    "joint_observation_updates": 8,
+    "new_QP_neural_gradient_or_iterative_solver": 0,
+    "old2880_reexecutions": 0,
+    "original_checkpoint_H_graph_or_fresh_reads": 0,
+    "original_known_answer_checks": 0,
+    "original_reference_transition_pairs": 2,
+    "public_rational_linear_head_calls": 18
+  },
+  "ownership": {
+    "external_wait4_terminal_required": true,
+    "leader_exit_does_not_replace_ECHILD_cleanup": true,
+    "only_one_new_request_after_review_and_freeze": true,
+    "source": "owned_process.py",
+    "unknown_no_retry": true
+  },
+  "qualification": {
+    "new_controls_executed": 0,
+    "new_execution_count": 0,
+    "no_old_controls_or_2880_repeated": true,
+    "static_reviews_pending": true
+  },
+  "reference_duration_hex": "0x1.62e42fefa39efp-1",
+  "reference_only_numerical_not_outward_rounded": true,
+  "reference_source": {
+    "bytes": 6418,
+    "commit": "5669aa349fde9eb0b6692dbfaa55a1b9897f6e69",
+    "path": "tools/hcsn/wsp_event_semantics_20261105/ctmc_semantics.py",
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "sha256": "358253f8f0538fb79a5e226029ff0f6859f8dd3d4a4b100074aec1cfc7e550b3"
+  },
+  "reference_time_enclosure_terms": 64,
+  "reference_tolerance": 2e-12,
+  "reference_versions": {
+    "numpy": "2.3.5",
+    "python": "3.12.14",
+    "scipy": "1.17.0"
+  },
+  "retention": {
+    "all40_policy_values_retained": true,
+    "each_returned_numerical_pair_before_analytic_tolerance_check": true,
+    "exact_artifact_before_numerical_imports": true,
+    "failure_prefix_retained": true,
+    "no_method_switch_or_tolerance_relaxation": true,
+    "numerical_observed_versions_before_compare": true,
+    "original_reference_internal_failure_may_not_return_arrays": true
+  },
+  "schema": "hepta-first-hit-memory-mechanism-protocol-v1",
+  "schema_only_preparation": {
+    "bytes": 1270,
+    "sha256": "b56bae5aa477d2d1f3173bba17c57dbbd97cff6950c48141d04b6257dd583b9e"
+  },
+  "scientific_identity": "wsp-first-hit-memory-mechanism-20261201-4cbd-v1",
+  "single_output_maximum_bytes": 1048576,
+  "source_files": {
+    "ctmc_semantics_original.py": {
+      "bytes": 6418,
+      "sha256": "358253f8f0538fb79a5e226029ff0f6859f8dd3d4a4b100074aec1cfc7e550b3"
+    },
+    "event_filter.py": {
+      "bytes": 4210,
+      "sha256": "d102a618e571f4d5bf8d65ae2e543a3fe2c5da6765a135c9dbbf63b0c3013726"
+    },
+    "independent_oracle.py": {
+      "bytes": 2972,
+      "sha256": "f25dc39de50103b4707920c05691932c9a1f083477e50b20f8cb85bc2ebf9714"
+    },
+    "mechanism.py": {
+      "bytes": 7383,
+      "sha256": "3c14d1759e1ecc4d46fd2195a11b7539332a3103f45adb88cc305394e7d9ff22"
+    },
+    "owned_process.py": {
+      "bytes": 11037,
+      "sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214"
+    },
+    "run.py": {
+      "bytes": 8564,
+      "sha256": "f007cdd1274cc4ffd86d972fe37e3c0895ad91d6548a3bcd0bd6b5ab2f4d85ee"
+    }
+  },
+  "status": "DRAFT_NOT_RUN",
+  "theory": {
+    "bytes": 9650,
+    "sha256": "87bef55b2d1c8a1b406964482d0b7e20ab55cf7ef8d59b6940ea98acdf009f50"
+  },
+  "tie_rules": {
+    "early_action": "SKIP at equal expected net value",
+    "oracle_enumeration": "SKIP before READ, lexicographic NO before YES",
+    "terminal": "NO at exact score0"
+  }
+}

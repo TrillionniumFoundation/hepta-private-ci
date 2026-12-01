@@ -1,0 +1,58 @@
+{
+  "bank_semantics": "no-new-observation predictive state probability at next boundary, two boundaries and deadline6; thresholds normalized(-.5,0,.5), strict>; actual scheduled future drives and durations",
+  "checkpoint_values_published": false,
+  "core_keys": [
+    "generators",
+    "kind",
+    "optimizer_constraint",
+    "physical",
+    "raw",
+    "tables"
+  ],
+  "core_kind": "full_distribution_ctmc",
+  "family": "renewal",
+  "generator_shapes": {
+    "-1": [
+      33,
+      [
+        33
+      ]
+    ],
+    "0": [
+      33,
+      [
+        33
+      ]
+    ],
+    "1": [
+      33,
+      [
+        33
+      ]
+    ]
+  },
+  "head_dimensions": [
+    85,
+    48,
+    4
+  ],
+  "model": {
+    "bytes": 172562,
+    "sha256": "b412cd6743563caaa57d66399c46afdd7394bfd4fe4c964a84e221b3c23ffd24"
+  },
+  "n_grid": 31,
+  "parameter_arithmetic_or_forward_calls": 0,
+  "policy_schema": "joint-policy-v1",
+  "public_dimensions": 43,
+  "schema": "hepta-existing-checkpoint-event-extension-schema-only-v1",
+  "self_cpu_before_write": 0.019600364000000002,
+  "table_count": 12,
+  "table_shapes": [
+    [
+      33,
+      33
+    ]
+  ],
+  "target": "sign(X_deadline6)>0, including early submit; learned belief is not privileged posterior",
+  "wall_before_write": 0.020039690018165857
+}
