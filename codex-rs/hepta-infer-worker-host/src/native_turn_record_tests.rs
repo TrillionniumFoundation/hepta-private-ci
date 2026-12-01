@@ -7,6 +7,7 @@ use replay_tests::fixture_observation;
 #[test]
 fn native_record_concurrent_publish_is_private_and_create_only() -> Result<()> {
     let root = tempfile::tempdir()?;
+    std::fs::set_permissions(root.path(), std::fs::Permissions::from_mode(0o700))?;
     let path = root.path().canonicalize()?.join("record.json");
     let observed = fixture_observation(FixtureInput::Plain)?;
     let left = NativeTurnRecordDestinationV1::prepare(path.clone())?;
@@ -47,6 +48,7 @@ fn native_record_concurrent_publish_is_private_and_create_only() -> Result<()> {
 #[test]
 fn native_record_rejects_context_and_full_serialized_bounds_without_publication() -> Result<()> {
     let root = tempfile::tempdir()?;
+    std::fs::set_permissions(root.path(), std::fs::Permissions::from_mode(0o700))?;
     for mode in [
         FixtureInput::AdditionalContext,
         FixtureInput::WireExpansionLimit,
