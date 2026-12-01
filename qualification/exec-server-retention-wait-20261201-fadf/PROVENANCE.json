@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "parent_commit": "c6b55e442035e86812713c8429950f3decd442f9",
+  "pr": 7780,
+  "status": "PREPARED_CANDIDATE_NOT_EXECUTED",
+  "unchanged_production": {
+    "path": "codex-rs/exec-server/src/local_process.rs",
+    "git_blob": "927276f36e75669c7b44384075d8c0d1e98a634e"
+  },
+  "source_identity": {
+    "main_commit": "a50fce5fce9a09bfc276b37dcb9f56bd179d8ab4",
+    "pr_head_commit": "c6b55e442035e86812713c8429950f3decd442f9",
+    "observed_job_merge_commit": "15ece73a5dfcfbda410acd60bc2bd32d0b701451",
+    "identical_across_all_three": {
+      "codex-rs/exec-server/src/local_process.rs": "927276f36e75669c7b44384075d8c0d1e98a634e",
+      "codex-rs/exec-server/src/server/handler/tests.rs": "1fb96850ed0f9954034de9e0cd0600664890ee8f"
+    }
+  },
+  "candidate_files": [
+    {
+      "path": "codex-rs/exec-server/src/server/handler/tests.rs",
+      "parent_git_blob": "1fb96850ed0f9954034de9e0cd0600664890ee8f",
+      "bytes": 12475,
+      "sha256": "ecbd71a5eced1e08611d133a4d02e977f30e2ae651cf4f1ac63daf52ebec9f6f",
+      "git_blob": "decfb1e3293a5a1a6b2e034b846a7e6bf6420b37"
+    },
+    {
+      "path": "codex-rs/exec-server/README.md",
+      "parent_git_blob": "c5fd2c2d598951919268cb0c604e8f9355d15394",
+      "bytes": 13221,
+      "sha256": "5858617fa904b3583619e9cfad554343afebcdd2774119d6ea66df898cf03243",
+      "git_blob": "59f165c2d9080313a8109a64ff47feb433e3f352"
+    }
+  ],
+  "observed_original_failure": {
+    "run_id": 46572534026,
+    "job_id": 142387513885,
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46572534026/job/142387513885",
+    "target": "//codex-rs/exec-server:exec-server-unit-tests",
+    "test": "server::handler::tests::output_and_exit_are_retained_after_notification_receiver_closes",
+    "passed": 251,
+    "failed": 1,
+    "ignored": 0,
+    "measured": 0,
+    "filtered_out": 0,
+    "target_duration_seconds": 13.8,
+    "assertion": "process id should be reusable after exit retention",
+    "rpc_error_code": -32600,
+    "rpc_error_message": "process proc-notification-fail already exists",
+    "observed_target_executions": 1,
+    "identical_summary_presentations": 2,
+    "log": {
+      "path": "qualification/exec-server-retention-wait-20261201-fadf/original-windows-shard3-job-142387513885.log",
+      "bytes": 434125,
+      "lines": 3892,
+      "sha256": "7f89024d8cbca5b4177455b3c246d9577ef6f27c325566ef1e54f9960c764cdb",
+      "git_blob": "cbe40dcef4d150e71309a9c37ab0d347b8a9296e",
+      "representation": "complete decoded GitHub job log, preserved as UTF-8 with original line terminators"
+    }
+  },
+  "preserved_contract": {
+    "process_closure_budget_ms": 5000,
+    "eviction_wait_budget_ms": 100,
+    "original_output_assertion": true,
+    "original_exit_code_assertion": true,
+    "original_actual_same_id_exec_assertion": true,
+    "production_cleanup_unchanged": true,
+    "new_process_start_retries": 0,
+    "new_skipped_tests": 0,
+    "workflow_changed": false
+  },
+  "checks_performed": {
+    "git_diff_check": {
+      "exit_code": 0,
+      "output": ""
+    },
+    "manual_patch_review": true,
+    "rustfmt": {
+      "status": "NOT_RUN",
+      "reason": "No rustfmt executable available in the preparation environment"
+    },
+    "candidate_test_execution": {
+      "status": "NOT_RUN"
+    }
+  },
+  "required_validation": {
+    "workflow": "existing required Bazel Windows shard 3/4",
+    "full_original_target": "//codex-rs/exec-server:exec-server-unit-tests",
+    "expected_case_count": 252,
+    "result": "PENDING"
+  },
+  "interpretation": {
+    "waiting_condition_insufficient": true,
+    "exact_observed_scheduler_interleaving_proven": false,
+    "production_cleanup_omission_proven": false
+  }
+}
