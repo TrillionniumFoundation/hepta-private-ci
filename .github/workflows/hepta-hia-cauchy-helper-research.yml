@@ -63,5 +63,6 @@ jobs:
           path: |
             ${{ runner.temp }}/hepta-hia-cauchy-helper/
             !${{ runner.temp }}/hepta-hia-cauchy-helper/upstream/
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
