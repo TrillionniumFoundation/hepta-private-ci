@@ -666,7 +666,7 @@
     "actual_outer_wall_prefix": 11.051853956999992,
     "actual_new_worlds": 0
   },
-  "last_evidence_update_utc": "2026-12-01T13:12:14Z",
+  "last_evidence_update_utc": "2026-12-01T16:08:15Z",
   "matched_s48_rounded_gd128": {
     "source_commit": "e686c392e2391dae9aedecdbff3972870f6bd8cf",
     "controls_source": "9d61e349bf89a8bf21701de1a0ee8df8cc84393b",
@@ -805,5 +805,62 @@
     "added_to_Fresh5": false,
     "public_control_original_657_arithmetic": 0,
     "input_recovery_array_decodes": 0
+  },
+  "legacy_terminal_compatibility": {
+    "evidence_commit": "420fde17b10fb547bbd20101382dd006d7e300ca",
+    "source_staging_closed": true,
+    "unique_submission": "UNKNOWN_MAY_HAVE_BEEN_SENT",
+    "read_only_original_resource": "HTTP403_KERNELS_GET_STOPPED",
+    "summary": {
+      "schema": "hepta-original-terminal-compat-read-only-permission-denial-safe-v1",
+      "original_submit_state": "UNKNOWN",
+      "original_remote_submission_state": "MAY_HAVE_BEEN_SENT",
+      "original_payload_sha256": "f945bffe4354defad5e197fc7020d281b9fceb6aedeb2475f3d48f85da90f090",
+      "original_submit_private_archive": {
+        "bytes": 19165,
+        "sha256": "c2b7d4660277834ee91577cdfc396b3e0b3280933c287fe7865002c0ce9329e2"
+      },
+      "source_commit": "2da633e82854255777c4f6f4ba1dcb7318bde767",
+      "read_only_request": {
+        "bytes": 490,
+        "sha256": "df793953e18ffefd631713b6bf0b553b320d816e6d29c9c94e4093108290ae4b"
+      },
+      "observed": {
+        "operation": "GetKernel",
+        "requested_version_label": "v1",
+        "http_status": 403,
+        "api_error_status": "PERMISSION_DENIED",
+        "denied_permission": "kernels.get",
+        "successful_Get_returns": 0,
+        "account_calls": 1,
+        "Get_attempts": 1,
+        "provider_business_writes": 0,
+        "resubmissions": 0,
+        "scientific_work_in_observer": 0
+      },
+      "terminal": {
+        "state": "failed",
+        "exit_code": 2,
+        "stdout_bytes": 1764,
+        "stderr_bytes": 0,
+        "complete_durable_logs": true,
+        "terminal_publication_confirmed": true
+      },
+      "cost": {
+        "self_cpu_before_final_receipt": 0.094019027,
+        "self_wall_before_final_receipt": 9.128167992981616,
+        "final_receipt_and_exit_unmeasured": true,
+        "whole_H_CPU_seconds": null
+      },
+      "source_and_event_chain_unchanged": true,
+      "original_execution_proven": false,
+      "original_scientific_work_counts": null,
+      "original_scientific_CPU_seconds": null,
+      "further_RPC_to_original_denied_resource": "STOPPED",
+      "scope": "The denial is not absence, does not prove zero scientific execution, and does not authorize resubmission or alternate-account recovery. Original UNKNOWN and prior failed NumPy word gate remain unchanged."
+    },
+    "original_science_counts": null,
+    "original_science_cpu": null,
+    "retry": false
   }
 }

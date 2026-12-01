@@ -16,9 +16,9 @@
 - Rust 已有受控的原件解析、固定 B 的 Q147 编译、真实字节编辑及完整逆变换恢复链。原2157行终止读出与五组旧 NumPy 基准已逐位相同；原2579事件的增量价值核也已实际逐位通过。这些数值结果与独立质量失败分别记账。
 - 对独立前缀中 IID/OOD 各一个最坏案例，已从原始保存的表示、动作和价值定位到唯一有正访问概率的 WAIT→READ 翻转。精确残差分解排除了浮点误差解释；Belief 与终止读出没有变化。该诊断尚未产生经独立验证的新修复。
 - 公开Qwen2.5-0.5B的作者补丁已在Kaggle T4实际重放：四种提示×五臂、2280条预测、640次forward；完整Key+Value在原提示由3/114升至103/114，而Key-only为0/114、Value-only全部原文与KEEP相同。箭头提示FULL只有10/114，ICL为109/114，说明联合有效与迁移稳健必须分别检验。20次原件恢复均通过全参数及buffer身份门。
-- 同A657/S48原件上的128步精确梯度/RN64对照已经完成；最终平方残差约9.08×10⁻²⁷，但raw和represented端点各有18条负slack，未通过内侧单元验收。该候选没有应用、运行模型或计算新NDU。
+- 同A657/S48原件上的128步精确梯度/RN64对照已经完成，原18条负slack及R0拒绝仍保留。新的固定端点紧界证书已实际得到严格正余量5.5564×10⁻¹⁴：在原数值与已知law前提下，它与FIXED48目标在正概率支撑上动作相同，因而继承原32图初值。检查仅约0.10 CPU秒，0新H、head、DP或训练；不能再用原内侧证书拒绝推断其模型质量较差。
 - 新数值资格确实执行了首世界的306行H及KEEP读出，H和全部raw4逐词相同；8条Belief及14个终止分数字不同。已保存profile显示旧exp派发AVX512_SKX、新派发AVX2，原逐字失败保持。后续4590个保存分数两两比较均同序，已证明首306行在任意共同非空合法动作子集下选相同动作；其余31世界与价值核验仍未完成。
-- 新的公开Rust资格已经分别得到原始3/3通过证据：联合补丁规划覆盖同父件KEEP/A/B/AB、失败整体恢复与UNKNOWN保留；浮点电路覆盖严格间隔、近tie拒绝和非随机行和的价值损失传播。两者尚未证明真实H49桥接或未知市场收益，原浮点v1工具链失败也仍保留。
+- 新的公开Rust资格已经分别得到原始3/3通过证据：联合补丁规划覆盖同父件KEEP/A/B/AB、失败整体恢复与UNKNOWN保留；浮点电路覆盖严格间隔、近tie拒绝和非随机行和的价值损失传播。随后Hepta33宽整数和33→34解析接口的两个独立公开控制也实际2/2通过；原F64滤波/费用、完整Bellman与模型收益资格仍分开。原浮点v1工具链失败继续保留。
 - 大量保留的负结果说明：代理二次损失、局部残差或概率校准改善，不能直接充当 NDU、检索质量或交易收益改善。
 
 ## 2. 最新文献的可迁移部分
@@ -56,7 +56,7 @@
 
 实际完整层级成本2.535730 CPU秒、2.495271331 wall秒，exit0、已回收、qualified=true。原科学ZIP1192784 B/a30928a5c9d3d868b1b3a02277f7427dc478cad20d23daae38aa35940247d2a2全部9成员CRC/SHA/原字一致；18140617 B日志的8893条记录、210个数组原字对象完整核验。独立字节读回0.762949347 CPU秒，保存标量汇总0.843452813 CPU秒，均不重算量化器或残差。最终收据和退出尾部未测，嵌套成本不重复相加。
 
-完整56成员原件包已持久保存，随后环境更换没有丢失这些已保存结果。固定五臂CIFAR测试可直接消费四个保存F32端点和原FP32，不再量化或编辑；每臂10000行、总100次NumPy forward的设计仍未执行。受限AdaRound为单独1024校准样本、固定梯度预算的方案。机制事实、作者准确率和本项目分类质量分别记账。
+完整56成员原件包已持久保存，随后环境更换没有丢失这些已保存结果。固定五臂CIFAR测试可直接消费四个保存F32端点和原FP32，不再量化或编辑；每臂10000行、总100次NumPy forward的[五臂科学源与两阶段封套](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/63e65d6e51e47357c49cd4f596d09a5d3b8d6d21/qualification/wsp_public_cifar_five_arm_20261201)已冻结，当前尚无数据下载或forward结果。受限AdaRound为单独1024校准样本、固定梯度预算的方案。机制事实、作者准确率和本项目分类质量分别记账。
 
 ### WeightCode，2026-11-26 的 v2
 
@@ -591,7 +591,7 @@ R2正式执行已取得同账户认证和首个StartBlobUpload ACK，随后本�
 | ALIGNED_DIRECT | 0.006015483710 | 0.165917451235 |
 | ALIGNED_GD128 | 0.007263499751 | 0.170681880956 |
 
-两种直接法都得到更低的对应拟合损失，却比对应GD有更低NDU；四者均低于KEEP。这是目标失配的明确证据。后来的FIXED48使用A657/S48、内侧约束、旧λ/p以及更大的B0最终域，不能仅因共享原32图就称其与旧GD同信息、同目标、同半径。第8.20节的同A/S48原件迭代对照已另外完成，保存固定第128步候选但未通过内侧约束；未改变Fresh5。这个新实验没有重新运行旧32图全局头，且不构成新NDU质量结果。
+两种直接法都得到更低的对应拟合损失，却比对应GD有更低NDU；四者均低于KEEP。这是目标失配的明确证据。后来的FIXED48使用A657/S48、内侧约束、旧λ/p以及更大的B0最终域，不能仅因共享原32图就称其与旧GD同信息、同目标、同半径。第8.20节的同A/S48原件迭代对照已另外完成，保存固定第128步候选但未通过原内侧约束；第8.21节的新紧界证书已证明它在明确前提下继承原32图目标初值。原迭代实验和后来证明都没有重新训练旧32图全局头，也未改变Fresh5；已知图条件结论不升级为新世界质量。
 
 ### 8.14 当前Laya候选身份与旧真实实验的完整绑定
 
@@ -706,6 +706,43 @@ Colab当前账户/GPU会话仍未建立新成功证据。[公开Runtime源码d3d
 失败后独立字节读回曾核同13749311 B/11成员ZIP及119051 B日志。日志只有source、protocol、两个input_authenticated和fixed_candidate五条完整记录，0条候选行/动作记录。按已认证源码顺序，0个exact/RN64 DP开始；首行部分head计算和H解码进度未知，不能写成0。147个原GD字已载入，原内侧/R0拒绝不变，没有新NDU结论。
 
 小型owner/external/读回原件已从保留输出逐字恢复并核对原SHA，保存于上述不可变提交。完整失败ZIP和日志尚未来得及持久保存时，临时环境被替换。后续root利用固定源码、协议、两输入pin和已保存GD147原字，仅做确定性JSON字节编码，恢复了全部五条日志：每条原SHA和完整119051 B/d18bd8aa03d7c5fc086c384158e5adb55fc6f8fb14510437cb85cab100cf6395均一致。新7成员恢复集合已持久保存；没有重跑任何head、RN、DP或GD。原13749311 B ZIP完整字节仍未恢复，新集合不冒充原ZIP。详见[字节恢复回执](GD32_JOURNAL_BYTE_RECOVERY.safe.json)。
+
+### 8.21 固定端点误差紧界：不重跑模型而证明相同支撑策略
+
+原657条内侧约束使用整个B0坐标预算内的统一浮点误差界。已保存的GD端点只用了其中很小的逐坐标位移，因此原负slack可能来自证明过于保守。[新推导、冻结源和独立静审](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/bb8607ab1243bee61a53fcb27ebd7e16a80b3db3/qualification/wsp_gd657_tight_reserve_20261201)没有修改端点或旧判定门；它建立一个不同且更紧的实际argmax充分条件。
+
+令原父头为$q^0$、最终保存字为$q^\#$，$d=q^\#-q^0$为精确实数差，$D=\|d\|_\infty$，$B_0=\|q^0\|_1/2$。对$|h_k|\le1,h_{48}=1$，原每头误差界和固定端点误差界之差至少为
+$
+\epsilon_j-\epsilon'_j
+\ge\gamma_{98}(B_0-D)\|h\|_1
+\ge\gamma_{98}(B_0-D),\qquad
+\gamma_{98}=\frac{98\,2^{-53}}{1-98\,2^{-53}},
+$
+前提是$0\le D\le B_0$。每条非固定比较至少包含一个可变head；原右端又是向上舍入，故其实际winner/rival分数差至少为
+$
+\tau_i+s+\gamma_{98}(B_0-D),\qquad
+s=\min_i(A_i d-b_i^{\rm inner}).
+$
+因此严格条件$R=s+\gamma_{98}(B_0-D)>0$足以保证全部657条比较，包含原tie-priority；等号不通过。原固定terminal比较、合法mask与目标正概率支撑关系继续继承原认证。
+
+[一次实际检查](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/39d46f4e2d95e74d8f26cdc04819df682c89dea8/qualification/wsp_gd657_tight_reserve_20261201/evidence/actual_20261201)读取原355210 B完整GD包、294个已存F64字与657个已存精确slack，核对147个真实端点差、同一最小余量和18个负行，结果如下。表内小数仅用于展示，判定使用精确Fraction。
+
+| 量 | 实际值 |
+|---|---:|
+| 原统一坐标界$B_0$ | 6.5073631880344873 |
+| 固定端点最大坐标位移$D$ | 0.18966065405137134 |
+| 原最小内侧余量$s$ | −1.3173569204441347×10⁻¹⁴ |
+| 每个可变head至少收回的误差余量 | 6.8737776396416106×10⁻¹⁴ |
+| 最终严格正余量$R$ | **5.5564207191974759×10⁻¹⁴** |
+
+另核对$T=51B_0$及$T+\gamma_{98}T+\kappa<{\rm MAX}_{F64}$，给出相同运算模型下所有head中间量有限的保守充分界。原渐进下溢常数$\kappa$仍存在，只在相同形式误差界相减时消去。
+
+由非负有限DAG上的正支撑归纳，可把原目标策略的精确初值证明传递给这个GD端点：在同一已知law与源数值前提下，它与原FIXED48达到相同32图目标初值，已保存目标平均约0.3020910087。因此原18个负内侧slack不能作为“直接编辑质量优于这个GD端点”的证据。原内侧集合、R0接受标记及失败GD32观测全部保持不变；这不是把旧失败改成成功。
+
+本次为事后提出、求值前冻结的新数学证书，0次A·d重算、H/head前向、DP、优化步、候选调整或新世界。子进程完整wait4成本0.099876 CPU秒、0.103567820 wall秒，最大RSS17816 KiB；owner自身加已等待子进程的前缀为0.102551334 CPU秒、0.104573204 wall秒，不重复相加。owner启动导入、最终收据和退出尾部未测。六条原日志10282 B/694c719129f78f52d9ac584fb8230df3753dbe4c8269ba49b2ab014280c71af6完整核同；15成员364867 B/614490b0fa579042d2e03299dae3908dd79059961cfb1a94d5fc1e666d63ec7c原件包已持久保存。
+
+它没有重新资格当前NumPy/机器派发，也没有完成ordered-RN64 DP或value_graph其他全局检查；更没有新市场收益结论。其直接工程价值是：当统一内侧证书在极小余量上拒绝已保存端点时，先尝试这种有证明的固定端点紧界，可以避免为“修复证书的保守性”继续训练。
+
 
 ## 9. 对 Agent 方法论的具体约束
 
@@ -828,18 +865,18 @@ Hepta可用解析状态定义受保护子空间、动作优势或已知law下的
 
 Root已从原官方artifact恢复405104 B的原生terminal ELF，SHA256为572c85acdbb99b0f2242f7db47cd36066b531aafa7a5478e815d90084a82c21c，没有重新编译或执行。原构建的两项测试使用另一个test ELF；随后独立接口资格确实用这个standalone ELF核过2157制造行及40983个stage words。两者不能混为原件32世界资格。静态符号还显示该ELF含Rust compiler_builtins的fma、FMA/FMA4与fallback分派：算法不调用host exp，不等于整个二进制没有CPU派发；当前没有逐调用机器路径证据。完整来源与边界见[NATIVE_TERMINAL_BINARY_PROVENANCE.json](NATIVE_TERMINAL_BINARY_PROVENANCE.json)。
 
-新的[terminal-only兼容源](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/3ae4d10354fd817e9ce3dfb9df8427e41dc9716e/qualification/wsp_retained_terminal_compat_20261201)已通过完整静审，25份科学源码被冻结。它重用首世界已完成H/raw4与原closed-prefix证据，只改raw4到19-word native terminal，不修改五个头、不放宽旧门、不换预算。其计划包含160个native帧/72065行，先完成原32世界KEEP/FIXED48全字门，再核EDIT/GD_FULL/GD_EIGHTH及129717个RN49参考dot。原CPU300/whole320、wall360/whole390边界保持。原失败保存；新任务使用独立身份、同六原输入和原ELF，准备与运输均不能算数值成功。[独立公开封套证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/92c1306d914c63466e7ffed09a86ad4780b5f965/qualification/wsp_retained_terminal_compat_20261201/submission)已完整读回，root已给出同字节stage读回后唯一提交的条件GO。首次source ZIP写入超时，后来对同一原路径只读file_info取得610108 B/e3c4663eb9a08fe0dbfbe3bb720c62fb01d4492817acfcf55185bf893525b8c2，与冻结包一致，上传结果的不确定性据此消除；后续stage和business仍按原唯一请求继续，当前尚无新数值资格结果。
+新的[terminal-only兼容源](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/3ae4d10354fd817e9ce3dfb9df8427e41dc9716e/qualification/wsp_retained_terminal_compat_20261201)已通过完整静审，25份科学源码被冻结。它重用首世界已完成H/raw4与原closed-prefix证据，只改raw4到19-word native terminal，不修改五个头、不放宽旧门、不换预算。其计划包含160个native帧/72065行，先完成原32世界KEEP/FIXED48全字门，再核EDIT/GD_FULL/GD_EIGHTH及129717个RN49参考dot。原CPU300/whole320、wall360/whole390边界保持。原失败保存；新任务使用独立身份、同六原输入和原ELF，准备与运输均不能算数值成功。[独立公开封套证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/92c1306d914c63466e7ffed09a86ad4780b5f965/qualification/wsp_retained_terminal_compat_20261201/submission)已完整读回，root已给出同字节stage读回后唯一提交的条件GO。首次source ZIP写入超时，后来对同一原路径只读file_info取得610108 B/e3c4663eb9a08fe0dbfbe3bb720c62fb01d4492817acfcf55185bf893525b8c2，与冻结包一致，上传结果的不确定性据此消除；后续唯一stage实际成功，全部七件源/配置整字匹配；唯一business提交在SaveKernel之后丢失完整响应。原四事件及账本明确MAY_HAVE_BEEN_SENT、无版本/session ACK，不能认作没有执行。随后唯一只读GetKernel(v1)返回403/PERMISSION_DENIED，权限为kernels.get；该原资源进一步RPC已停止，未重投或换账户恢复。[原UNKNOWN及权限拒绝证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/420fde17b10fb547bbd20101382dd006d7e300ca/qualification/wsp_retained_terminal_compat_20261201/evidence/original_v1_denied_20261201)及完整原件已持久保存。原科学调用与CPU计数仍未知，当前没有新数值资格结果。
 
 Fresh5仍是另一项独立研究：实际新世界路径必须接入同一已资格的terminal/ABI/profile，不能把此次资格贴到旧np.exp执行器。固定五臂、R0/B0、初始128+128、最多1024+1024、阈值80、无害门、碰撞排除与无重放规则都保持；当前新增Fresh5世界为0。
 
 ### 9.8 真实33mass接口：可编程结构与原F64行为
 
-新的[源码桥接与signed-wide实现](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/5b84f3e460e8deb3810e4d2e6a9668fcc90cfe55/qualification/wsp_homogeneous_hepta33_bridge_20261201)已接受root全文静审，仍为未执行源码。原85维输入由43项公开状态、33项自身law质量和9项预测bank组成；GRU路径不混入renewal接口。原structural=P已使用bank[7]作为终止Belief，因此不能将读取它描述为首次发现的Bayes修复。
+新的[源码桥接与signed-wide实现](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/5b84f3e460e8deb3810e4d2e6a9668fcc90cfe55/qualification/wsp_homogeneous_hepta33_bridge_20261201)已接受root全文静审；五份Rust源码随后在冻结的普通公开执行中实际通过两个控制。原85维输入由43项公开状态、33项自身law质量和9项预测bank组成；GRU路径不混入renewal接口。原structural=P已使用bank[7]作为终止Belief，因此不能将读取它描述为首次发现的Bayes修复。
 
 OwnTableLaw指定函数只消费checkpoint自身存表、coordinates、initial mass和confusion；旧planning.load_context却会执行另一脚本顶层并载入truth资产。函数不使用真值不等于整个进程从未接触真值。新Python投影器向Rust仅提供自身law、公开schedule和完整已发生controller，避免旧bootstrap；认证仍会读取和解析完整模型原字，不能声称未使用字段从未进入进程。
 
 原代码在无观测tick只做mass@T，不重归一化；存表行和只按5e-11容差验收。因此齐次坐标必须保独立b，不能设b=sum(m)。失败分支为(f Tᵀm,fb)，成功y分支为((1−f)D_yTᵀm,(1−f)1ᵀD_yTᵀm)，费用按各分支b′扣除。观测使用完成tick的reliability；REPAIR修复sensor，不重置物理质量或清空history。当前目标是deadline六的方向，不等于first-passage事件。
 
-源码已实现有符号宽dyadic、33→34矩阵、当前/后继tick终止函数和Mᵀ(alpha−fee e_b)回传。条件位宽推导给出六tick表达式最终比较最多65172 bits，小于65536 cap；它不证明完整策略枚举数量或实际CPU容量。两个固定公开控制仍未编译或运行，没有新私有checkpoint调用。
+源码已实现有符号宽dyadic、33→34矩阵、当前/后继tick终止函数和Mᵀ(alpha−fee e_b)回传。条件位宽推导给出六tick表达式最终比较最多65172 bits，小于65536 cap；它不证明完整策略枚举数量或实际CPU容量。两个固定公开控制已在[原run46683247435](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/4a7420585efa3af39dd226718d7d7d209e59b3e9/qualification/wsp_homogeneous_hepta33_bridge_20261201/evidence/run_46683247435)实际2/2通过：宽dyadic的11次主运算、324次limb迭代与四个拒绝前缀全部保留；33接口控制返回37338次主运算、2378次limb迭代和31个完整map/value前缀。独立35成员内ZIP和2成员外ZIP全CRC/SHA、六份执行源及原ELF逐字核同，完整原件已持久保存。包含编译、控制、压缩和归档读回的已观测成本1.717743316 CPU秒、8.610498410 wall秒；另一次独立字节读回0.206008032 CPU秒。最后收据、上传和退出尾部未测。没有私有checkpoint、H49、训练、新世界或完整六tick Bellman执行；此Rust1.100.0结果不冒充Runtime1.95资格。
 
 原F64桥仍缺证据。例如old_charge=1、extra=2^-60、latency=0，精确费用是2^-60，逐次RN64先加后减却为0。过滤中的舍入和除法也不是全域齐次函数。exact-real law、点态误差保证、原source-profile全字行为及任务收益是四层不同结论；后续必须绑定系数来源、完整费用前缀、实际mass和全合法动作，再做固定输入的误差或gap验收。
