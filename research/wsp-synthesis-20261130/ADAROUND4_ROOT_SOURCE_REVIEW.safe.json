@@ -1,0 +1,184 @@
+{
+  "schema": "hepta.adaround4.root-independent-source-review.v1",
+  "status": "NO_P0_P1_FOUND_SOURCE_ONLY",
+  "reviewer": "root",
+  "reviewed": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "ref": "28cf00834bce913cb0ee33cd933f84819966f89c",
+    "directory": "qualification/wsp_public_adaround4_restricted_20261201/",
+    "whole_files": 20,
+    "pins": [
+      {
+        "file": "source/author_subset.py",
+        "bytes": 2955,
+        "sha256": "7fe3b376c3e1b7aa8a7d239642b5b8cc7e65ed1efb99699f885e257835b240da"
+      },
+      {
+        "file": "source/observed_loop.py",
+        "bytes": 9560,
+        "sha256": "9cc686a59df8c4a82467ba66ad952ba60f838086df8ff5980159cb1fbaa23126"
+      },
+      {
+        "file": "source/public_inputs.py",
+        "bytes": 7444,
+        "sha256": "ef513bd08a8be14a696433534e8109f20ff1e0ae85744df2d084d42f25a719fc"
+      },
+      {
+        "file": "source/restricted_loop.py",
+        "bytes": 7283,
+        "sha256": "ffa8a500150998a6dab32760a8cf643f8b8256fc970d90ae9aa73ead060726a4"
+      },
+      {
+        "file": "source/retention.py",
+        "bytes": 14275,
+        "sha256": "01e94e48002fc3df113f987e9ac051a1b333ec7ed204047debb000ed32efb12c"
+      },
+      {
+        "file": "source/run.py",
+        "bytes": 9266,
+        "sha256": "a441e397ccdedb8681d5bd37ca737c958aebab5521d529a224f3b951182d6893"
+      },
+      {
+        "file": "source/runtime_profile.py",
+        "bytes": 6060,
+        "sha256": "7f7b671b8faf0fdd6557889d773b23bbf604ae286c491beea41b4677cfc6d675"
+      },
+      {
+        "file": "source/test_endpoint.py",
+        "bytes": 3828,
+        "sha256": "b4e12a3cde972a840f9e1005a4313418fd8a8a60e96e2ef9e4a9c0d1a3bcc67d"
+      },
+      {
+        "file": "execution/owner.py",
+        "bytes": 13948,
+        "sha256": "96bd8b0342e86c0f77939db3a46c78937eccb19cc836c3db19868157f938f4d6"
+      },
+      {
+        "file": "execution/observer.py",
+        "bytes": 3381,
+        "sha256": "f95f133317bd782d422fd788a6dec3659475872d882950853ede3420a7de2200"
+      },
+      {
+        "file": "execution/entry.py",
+        "bytes": 10026,
+        "sha256": "77b519f9527d671dc81a80b005095f7cdfa14d82603887f6cd44d06e52fe004a"
+      },
+      {
+        "file": "execution/supervisor64.py",
+        "bytes": 13858,
+        "sha256": "5312c16dcac0c1c28439065b047c42c1dc9cfe6d11ee5509468d4a739e095b32"
+      },
+      {
+        "file": "execution/closed_prefix.py",
+        "bytes": 7958,
+        "sha256": "1c69737898b96f1fc0fda8027335d8172c523e98c382956dad3efc5538387a00"
+      },
+      {
+        "file": "PROTOCOL.DRAFT.json",
+        "bytes": 11458,
+        "sha256": "8b6af09fdf5b57ab9b490ca75d958f69047d1dc07866ee87568abefb9c416d30"
+      },
+      {
+        "file": "OWNER_PROTOCOL.DRAFT.json",
+        "bytes": 6891,
+        "sha256": "c266b97f2e46e392d718544b0d099a13edf0e354ae7db88604a8fb40174c648f"
+      },
+      {
+        "file": "TRANSPORT_CONTRACT.source-only.json",
+        "bytes": 3338,
+        "sha256": "704772c4aeabc4fbad406a5459e08d8adf73d3356cacb6c6d041880df2ca7e17"
+      },
+      {
+        "file": "author/quant.py",
+        "bytes": 3409,
+        "sha256": "0d17e88faf172f091dae5e89e8ea6f22adcf65f22f94edd3e1dfc8fe2d0704fc"
+      },
+      {
+        "file": "author/data.py",
+        "bytes": 1493,
+        "sha256": "649b45402dd2354ac27256d85e4e527689989a2d9c99d504dccfb336cdc60cc8"
+      },
+      {
+        "file": "author/evaluate.py",
+        "bytes": 1174,
+        "sha256": "773bad4596bf716a0a6846cc78f3483d21fad36a8afb40dd97de850bbc473cee"
+      },
+      {
+        "file": "author/ptq_calibrated.py",
+        "bytes": 5264,
+        "sha256": "4f0d12a1bfbbac5c109cc08b59402c23ae3d550eeda572cb6a82c5d38451f182"
+      }
+    ]
+  },
+  "scope": "Complete source reading and whole Git readback of eight scientific modules, five execution modules, three protocol/transport documents and four complete original author modules. Not syntax, import, numerical, provider or runtime qualification.",
+  "findings": [
+    {
+      "id": "ORIGINAL_ALGORITHM",
+      "result": "The extractor authenticates all four whole author bodies before executing only the fixed definitions/constants. Original adaround_layer uses exactly five sequential layers, 10000 steps each, minibatch64, Adam default options with lr0.001, lambda0.01 and fixed1024 calibration selection. It omits unused GPTQ/3bit/original top-level driver. Reusing already authenticated original RTN4 arrays is explicit; no second quantizer call."
+    },
+    {
+      "id": "SEED_AND_SELECTION",
+      "result": "Fixed NumPy seed0 selection excludes the original5000 validation indices; Torch manual_seed0 precedes the five-layer AdaRound call. Only the final thresholded codes are selected. Original author loop runs GPTQ before first AdaRound, but the retained GPTQ path has no random draws; this does not establish original runtime word parity."
+    },
+    {
+      "id": "OBSERVATION",
+      "result": "Namespace-local facade calls real Torch/Adam primitives once with original arguments. Returned actual minibatch indices are copied, not regenerated;50 disjoint1000-step checkpoints retain V/Adam/RNG before shape/finiteness assertions. Backward completions are explicitly source-implied from the subsequent completed step, not independently hooked. Async enqueue returns do not certify GPU completion; checkpoint/final synchronization is explicit."
+    },
+    {
+      "id": "INPUTS",
+      "result": "Fixed whole weight/validation bytes and Git objects, then complete official CIFAR archive/member MD5 identities precede any array or pickle decode. The fixed in-memory open adapter permits the five train batches and one test batch exactly once in original order. Exact authoritative archive SHA256 is not invented; a newly observed SHA is retained. Current input delivery remains unperformed."
+    },
+    {
+      "id": "QUALITY",
+      "result": "A successful science result needs one unchanged native dequantized endpoint and20 original NumPy batches/10000 test predictions with complete logits/labels. It does not require or assert an accuracy improvement, reproduce author validation/FP32-agreement scores, rerun the old five arms, or compare equal compute. Original CIFAR5 UNKNOWN remains unchanged."
+    },
+    {
+      "id": "RUNTIME",
+      "result": "Source declares a new immutable intended Kaggle image, Python3.13.16/Torch2.11.0+cu130, NumPy major2 and one TeslaT4. Actual exact package/implementation identities and fixed flags are observed before arrays and checked after. TF32/autocast disabled; deterministic algorithms and cuDNN deterministic remain false. No installed image/device/current account/hard provider timeout qualification follows from source."
+    },
+    {
+      "id": "RETENTION",
+      "result": "52MiB normal plus4MiB emergency/final scientific files, separate4MiB source/control/logs,2MiB ZIP framing/manifest and2MiB export/final reserve remain within64MiB. Exact actual closed archive stat and final export stat gates complement theoretical caps. Descriptors survive failed transfers; no full target/prefix/training tensor retention is falsely promised."
+    },
+    {
+      "id": "CLEANUP",
+      "result": "Both supervisors establish subreaper and child parent-death binding before exec. Only unreaped owned session groups or verified direct/adopted-child pidfds are signalled. A common5s deadline, wait4 and P_ALL ECHILD determine known host closure; errors or live writers prohibit science traversal. Unexpected descendants preclude qualification even if subsequently reaped. Host closure does not prove GPU-driver preemption."
+    },
+    {
+      "id": "FAILURE_EXPORT",
+      "result": "A killed/failed owner may have its fixed scientific prefix archived once only after actual outer wait4/P_ALL closure, with explicit truncation/full-file flags. No optimizer resumes, numerical imports, input reads, source retries or original403-resource recovery occur in this collector. Create-only claims/output are local once guards, not a cross-host global-once proof."
+    },
+    {
+      "id": "COST",
+      "result": "Entry self plus complete waited owner includes waited science once; nested CPU is not added twice. Hashing, checkpoint copies/fsync, closed collection, CRC/SHA and archive/export are included up to explicitly recorded prefixes. Data delivery, provider startup, GPU active time and final interpreter/upload tails remain separate or unknown; per-process rlimits do not claim a hard aggregate cgroup bound."
+    }
+  ],
+  "required_source_fixes": [],
+  "remaining_execution_gates": [
+    "Materialize and authenticate original val_idx/CIFAR inputs under a separately bounded delivery with actual cost.",
+    "Bind the current existing account, formal GPU request, image and source without touching the denied prior task resources.",
+    "Freeze final protocol and source package after source syntax/type/API review where supported.",
+    "Perform only the newly declared once-only study and preserve any returned failure; no fallback or retry after science starts.",
+    "Independent original-artifact readback and actual quality comparison remain outstanding."
+  ],
+  "exclusions": {
+    "transport_adapter_source_bodies_independently_reread_in_this_receipt": false,
+    "transport_contract_only_read": true,
+    "old_CIFAR5_resource_reopened": false,
+    "original_author_runtime_parity": false,
+    "whole_paper_replication": false,
+    "Hepta_NDU_transfer": false,
+    "production_authority": false
+  },
+  "activity": {
+    "source_text_and_hash_reads_only": true,
+    "source_execution": 0,
+    "syntax_parses": 0,
+    "torch_imports": 0,
+    "array_decode": 0,
+    "training": 0,
+    "model_forward": 0,
+    "provider_calls": 0,
+    "live_model_or_service_mutations": 0
+  }
+}

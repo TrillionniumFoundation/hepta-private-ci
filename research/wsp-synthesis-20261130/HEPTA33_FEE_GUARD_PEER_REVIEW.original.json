@@ -1,0 +1,137 @@
+{
+  "schema": "hepta33-fee-cache-guard-independent-source-review-v1",
+  "status": "NO_P0_P1_FOUND_SOURCE_ONLY",
+  "reviewer": "runtime_wsp",
+  "reviewed": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "ref": "061f5936a3a8654a231e6683184b887e145690ec",
+    "directory": "qualification/wsp_homogeneous_hepta33_bridge_20261201/fee_cache_bridge_draft/",
+    "whole_files": 11,
+    "pins": [
+      {
+        "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/fee_cache_bridge_draft/IMPLEMENTATION.md",
+        "bytes": 5437,
+        "sha256": "df2910529efe500038b603d04472573db02097e15f351c51c7f4aebb56b58fb9",
+        "git_blob": "d28951f49340da77f5ecb819af6e5dce4afcbbcd"
+      },
+      {
+        "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/fee_cache_bridge_draft/PROTOCOL.DRAFT.json",
+        "bytes": 3665,
+        "sha256": "f03737148ae8281fff77f8102037ba6a416502bf1aa6be63643e50bb2b9f0689",
+        "git_blob": "543e60820dc420c998ccada268f54660304ec675"
+      },
+      {
+        "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/fee_cache_bridge_draft/SOURCE_BINDINGS.json",
+        "bytes": 2532,
+        "sha256": "9be483caefab63a17f93f088e99053e25206b36958aa61e42ad3fb5f6f983767",
+        "git_blob": "9bd7d552ceb135b7ba7eb5644d19f8afdff015a0"
+      },
+      {
+        "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/fee_cache_bridge_draft/SOURCE_MANIFEST.DRAFT.json",
+        "bytes": 1355,
+        "sha256": "12eb019c37fa1633f9b1f26b216c571955f56593471ec46832f11d8f07983070",
+        "git_blob": "bf91f14bed0daf758c2f034266df80056521c3a0"
+      },
+      {
+        "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/fee_cache_bridge_draft/THEORY_PEER_REVIEW.original.json",
+        "bytes": 2793,
+        "sha256": "5231385e902797b0db7eee2699617b7797629d3767ed24aa743bba14a32aa5dd",
+        "git_blob": "05bc916c277f41744868e2257a7fb49634850c2d"
+      },
+      {
+        "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/fee_cache_bridge_draft/fee_cache_guard.rs",
+        "bytes": 12160,
+        "sha256": "7a2432cb4aa871e6cba3f780b79cd82a232d8eb8fd894bfb6e44d3556b3ee956",
+        "git_blob": "4daa920ada990d668874455c9c49e1730d8e1808"
+      },
+      {
+        "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/fee_cache_bridge_draft/law_adapter.rs",
+        "bytes": 15480,
+        "sha256": "e876eda8e06b1c45bd5766e457a356ad11d981e4bcbd6e140682e0862bdb8942",
+        "git_blob": "03b2e4c809fcfc81aaeaaa9ff0c4adfaa813b2d6"
+      },
+      {
+        "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/fee_cache_bridge_draft/lib.rs",
+        "bytes": 225,
+        "sha256": "76ce9b9fd772ec7905076ba1dace83ae1f965218d0bd855f401599a3c3cf4442",
+        "git_blob": "dff1f6ecaa50c38459d22540519d5b0a0d6819de"
+      },
+      {
+        "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/fee_cache_bridge_draft/literal64.rs",
+        "bytes": 11545,
+        "sha256": "746036a98c2b70be64bcecd65b417ec5d21a058270a19a4ad52bef688e296b8b",
+        "git_blob": "c2541dfed58b2e059066ba1d2e999c733885db66"
+      },
+      {
+        "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/fee_cache_bridge_draft/source_interface.rs",
+        "bytes": 14415,
+        "sha256": "88fb8f7c03f17e4a0305ad40436cc35623986a8604979d2296ca46d9c12341e8",
+        "git_blob": "00a97dcfdd28005900e3b6524215fda8102e4789"
+      },
+      {
+        "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/fee_cache_bridge_draft/wide_dyadic.rs",
+        "bytes": 13026,
+        "sha256": "19d87f70a9148b5b0fb0ed01cd8a5348758aa622fd480c612a325118d7b23aaa",
+        "git_blob": "35c771399c62579600baf9e62139ce8971d228ff"
+      }
+    ]
+  },
+  "unchanged_dependencies": {
+    "method": "All four copied Rust bodies compared byte-for-byte to independently retained full sources; equality true.",
+    "origins": [
+      "5b84f3e460e8deb3810e4d2e6a9668fcc90cfe55",
+      "162a096d2ebf52eedb8ce16a5036222a9a49d7f5",
+      "c4ca7d90dfcaade7b9fd93ac275a06ec83eb876e"
+    ],
+    "source_manifest_all9_pins_match_full_GET": true
+  },
+  "findings": [
+    {
+      "id": "RUST_INTERFACE",
+      "result": "No source-level visibility, ownership or borrow blocker found. require_initial_controller is pub(crate) and called from the same standalone crate; all required modules are declared. Certificate holds only the immutable law borrow and owned Dyadic outputs, not mutable Budget/Prefix references. No compilation was performed."
+    },
+    {
+      "id": "CENSUS",
+      "result": "36 outer wide calls are 2 initial constructors/decodes +6*(read decode, returned-L decode, comparison, slot add, cumulative add)+4 final constructor/compare calls. Exactly6 RN multiply calls use a distinct nested exact workspace (18 successful nested constructors/products in the unchanged multiply implementation). Counter deltas are checked without reset; before/after include all workspaces."
+    },
+    {
+      "id": "GRID_FINITE",
+      "result": "Canonical Dyadic components supply minimum nonzero exponent k>=-1074; zero costs impose no grid restriction and all-zero uses k=0. Exact S=sum(L_t+max(read_t,repair)) bounds all nonnegative legal charge prefixes. S<=2^(k+53) and S<=MAX_F64 suffice for representable lattice additions and exact edge subtraction from initial+0. The conservative12-term bound needs at most2102 aligned magnitude bits; k+53<=1076. All relevant exact expressions fit the declared4096-bit/exponent structural bound; this is not runtime-capacity qualification."
+    },
+    {
+      "id": "SIGNED_ZERO",
+      "result": "Raw fee and returned latency-product words remain in Inputs/SlotReturn. Dyadic canonical zero discards their signs only for the mathematical bound. With initial+0 and nonnegative amounts, zero edge differences are+0 under the specified RN cancellation rule; no complete five-word trace equality is inferred."
+    },
+    {
+      "id": "SOURCE_SCOPE",
+      "result": "The exact initial controller is required before fee arithmetic; full bounded controller and six public input pairs are captured before that gate. The body reads no transition matrices, coordinates, mass, model head or teacher. Root source pins remain externally authenticated premises. Borrowed-law output is not cryptographic provenance."
+    },
+    {
+      "id": "FAILURE_PREFIX",
+      "result": "Each returned arithmetic value/comparison is assigned to the caller prefix before the next potentially failing operation. RN latency word is retained before nonnegative/exact decoding. All Prefix fields participate in pristine admission; reuse changes only rejected_reentry. Final decision precedes the census gate and remains diagnostic on a subsequent Error. Cumulative Budget plus failed_phase and last RN operation are retained. Allocator/process failure and disk durability remain excluded."
+    },
+    {
+      "id": "DECISION",
+      "result": "NotEstablished is a complete conservative calculation, not a failed guard implementation or evidence of actual fee inequality. SufficientForIdenticalEdgeFeeWords is conditional edge-fee-only scope. Existing complete-trace, public-feature, installed-RN, policy/NDU and production authority methods remain false."
+    }
+  ],
+  "required_source_fixes": [],
+  "nonblocking_qualifications": [
+    "No Rust compiler/typechecker or controls were run; static review does not certify emitted code.",
+    "No actual private fee grid was decoded or evaluated.",
+    "The already separate theory-only peer receipt was read as scope evidence, not upgraded to this implementation's runtime qualification."
+  ],
+  "activity": {
+    "source_text_and_hash_reads_only": true,
+    "compilation": 0,
+    "tests_or_controls": 0,
+    "capsule_or_private_array_decode": 0,
+    "RN_fee_calls": 0,
+    "model": 0,
+    "H": 0,
+    "DP": 0,
+    "provider": 0,
+    "source_changes": 0,
+    "branch_changes": 0
+  }
+}

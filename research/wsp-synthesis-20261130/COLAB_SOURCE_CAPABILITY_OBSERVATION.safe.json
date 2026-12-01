@@ -1,0 +1,85 @@
+{
+  "schema": "hepta-colab-source-capability-and-known-read-safe-v1",
+  "status": "CURRENT_ACCOUNT_AND_GPU_SESSION_UNOBSERVED",
+  "source_repository": "TrillionniumFoundation/hepta-runtime",
+  "source_commit": "d3d75c30719db966b004756f610007a7c723729e",
+  "source_directory": "tools/cloud-compute/colab",
+  "source_files": {
+    "account_launcher.py": {
+      "bytes": 8916,
+      "sha256": "4aefcd9de4c14afef56b5fe252d241c513aa847315b911b94a16378eafdb4bd7"
+    },
+    "manage_colab.py": {
+      "bytes": 43826,
+      "sha256": "d6049978a29e03596715174a66c561c5cde94d939ff39688b406aaf517a51cbb"
+    },
+    "hepta_colab.py": {
+      "bytes": 48719,
+      "sha256": "df65c50a3e34100c4b24225c2687c656a953ff2752da5a1cf4de3508e93d2a2e"
+    },
+    "README.md": {
+      "bytes": 23617,
+      "sha256": "52c6fd6e626f1f918c26a25fee9a9a9ce8c900f3edc8bd33913eab00a86372af"
+    },
+    "remote_runner.py": {
+      "bytes": 10781,
+      "sha256": "74be4f734c2e10d03ed76a9f5b35985b680bcbcc4e33a5dc7b78c83d75bb6d1e"
+    }
+  },
+  "observed_this_check": {
+    "historical_job_read_calls": 1,
+    "job_restarted": false,
+    "stdout": {
+      "bytes": 365,
+      "sha256": "0cb4b1656ebd59b1e59fb809947888ccc205b7344d3b29eaaed201ec8a9e837f"
+    },
+    "stderr": {
+      "bytes": 0
+    },
+    "stream_hex_text_agree": true,
+    "eof": true,
+    "historical_report": {
+      "readiness_exit": 3,
+      "inventory_exit": 3,
+      "original_job_status_exit": 0,
+      "science_dispatches": 0,
+      "original_RESULT": {
+        "bytes": 2166,
+        "sha256": "858d3a28e2b60e62908e3bed464d0016a01e303e5a170d34c700f9d25fa691b6"
+      }
+    },
+    "current_provider_calls": 0
+  },
+  "source_capability": {
+    "account_launcher": "Configured alias required; account/profile/state overrides rejected. No installed alias/release/venv binding was established by this observation.",
+    "readiness": "manage readiness authenticates and examines this account's allocation/release journal. It does not allocate; ready alone is not a current GPU observation.",
+    "inventory": "manage inventory reads consumption, assignments, subscription and eligibility; no allocate path is selected.",
+    "credentials": "Backend constructs noninteractive authorize then cached_credentials; invalid cached credentials can call refresh and save to keyring. This is not a guaranteed token-read-only command.",
+    "execution": "run requires an already bound immutable profile with endpoint/kernel/client-session identity. No such current binding was obtained here."
+  },
+  "blocked": {
+    "installed_launcher_and_account_binding": "UNOBSERVED",
+    "current_authorization": "UNOBSERVED",
+    "current_owned_gpu_session": "UNKNOWN",
+    "no_refresh_only_entry": "No distinct no-refresh-only readiness/inventory flag found in the inspected CLI; no credentials read or refreshed in this check.",
+    "source_vs_deployed": "Git source existence does not certify the current deployed release."
+  },
+  "private_original": {
+    "bytes": 2063,
+    "sha256": "e6caca37d28f5efc3b1a55280ca5746408699ee33d1151cfe9405aeeb0d992b8",
+    "persisted": true,
+    "metadata_applied": true
+  },
+  "actions": {
+    "provider_mutations": 0,
+    "new_sessions": 0,
+    "login_or_auth_refresh": 0,
+    "model_or_private_input_calls": 0,
+    "kaggle_403_resource_calls": 0
+  },
+  "limitations": [
+    "The successful H read was of historical bytes only, not fresh readiness.",
+    "No inference that all Colab resources are unavailable.",
+    "No replacement execution profile or AdaRound execution is authorized by this receipt."
+  ]
+}

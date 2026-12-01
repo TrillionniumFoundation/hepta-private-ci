@@ -906,12 +906,29 @@ OwnTableLaw指定函数只消费checkpoint自身存表、coordinates、initial m
 
 ### 9.10 完整状态与Bellman：源码已接通的部分、费用缓存的条件桥
 
-[43项公开状态接口](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/4d9bcfd385b6891404314386b3843c99fc9e7e5f/qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft)现有独立Rust草案，root与另一代理已分别对照原三项Python来源静审。输出是原36项、六drive与prior，共43项；成功恰为15加可选pending的RN除法。它复制保存的elapsed/charges，保留signed zero，不把另一个history12函数误拼进来。完整输入快照、已返回字段、失败阶段与累计Work均保留；其余33mass与9bank的完整85组装正在独立新源中实现，尚无编译或实际资格。
+[43项公开状态接口](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/4d9bcfd385b6891404314386b3843c99fc9e7e5f/qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft)现有独立Rust草案，root与另一代理已分别对照原三项Python来源静审。输出是原36项、六drive与prior，共43项；成功恰为15加可选pending的RN除法。它复制保存的elapsed/charges，保留signed zero，不把另一个history12函数误拼进来。完整输入快照、已返回字段、失败阶段与累计Work均保留。[完整85维接口](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fc73ffb54b5413abb0164813fe8cea874708def8/qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft)现已实现并完成两方源码审查：按原顺序执行prior、过去transition、仅成功观测的惰性emission、一次分母归一化、public43和learned bank9，再拼接[public43,mass33,bank9]。它明确拒绝把精确齐次chart直接当成源滤波表示；声明的有序RN运算仍不是原NumPy/BLAS后端逐字资格。成功结构计数为13085+113k+198f+p，保守上界14217次RN操作；尚无实际编译或控制结果。
 
-[完整六tick Bellman函数树](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/c4ca7d90dfcaade7b9fd93ac275a06ec83eb876e/qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_draft)也已完成两方静审。固定初始控制器下至多1317节点、1316边，逐节点保全部合法动作；不同实际chart独立展开，同一activation才共享Tᵀm。观测后的策略可分别优化，所以不必显式列出完整策略的笛卡尔积。源级完整compile与一次root query上界为1415446次wide操作，费用至多5550次RN操作；这不是实际CPU、limb、内存或归档完成保证。新serializer及其执行owner仍单独审查，旧两项公开接口控制不能替代这棵完整树的资格。
+[完整六tick Bellman函数树](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/c4ca7d90dfcaade7b9fd93ac275a06ec83eb876e/qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_draft)也已完成两方静审。固定初始控制器下至多1317节点、1316边，逐节点保全部合法动作；不同实际chart独立展开，同一activation才共享Tᵀm。观测后的策略可分别优化，所以不必显式列出完整策略的笛卡尔积。源级完整compile与一次root query上界为1415446次wide操作，费用至多5550次RN操作；这不是实际CPU、limb、内存或归档完成保证。[完整retention codec](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/d0dcf1faeb49ea7898ed24280961ed998d2db491/qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_draft)也已完成root静审，并修复了非新建前缀在读写前可能漏检的字段。原28987 B数学核心逐字未变，只追加模块声明。codec保留实际Program、全部activation/branch/Q、返回Evaluation和当前失败进度；generic flush不等于fsync，公开owner仍在实现。旧两项公开接口控制不能替代这棵完整树的资格。
 
 新树采用精确质量/观测映射与原顺序RN完整费用前缀，是明确的新混合目标。原Oracle._state(key)从initial重建且不恢复charges，外部Oracle.q(state)则只在当前步使用实际charges、未来回到缓存值；新旧差异不只发生在滤波归一化。原elapsed还有sum(duration[:tick])与逐步累计的来源差别，虽然不进入当前费用式，却会进入神经公开状态。不能将这些差异先藏进“权重缺陷”，再用训练补偿。
 
 新的[费用缓存条件桥](CHARGE_CACHE_BRIDGE_THEORY_ZH.md)给出可先验证的充分条件：所有增量费用位于共同h=2^k网格、k≥−1074，非负累计系数不超过2^53且保持有限，则完整前缀与零前缀的edge_fee逐字相同；这不表示整条费用trace或公开状态相同。条件不足时，可保留实际两条RN费用返回，计算精确δ，并在相同有限图上递推E(s)=max_aΣ_e w_e[δ_e+E(child)]，界定费用差对所有动作与最优值的影响。该界不要求行和为1；原RN DP还需另加局部舍入残差。
 
 目前没有私有费用字通过新网格门，没有新的δ/E数值，也没有证明缓存差异是独立收益失败的原因。[root源码收据](ROOT_HEPTA33_INTERFACE_AND_TREE_REVIEW.safe.json)保留所有固定源与适用范围。显式已知law的Bellman结构可减少无意义训练，但其全局最优性只在声明的有限目标内成立，也不证明旧48-tanh/Q147可表达同一个电路。
+
+
+### 9.11 费用守卫与完整原生资格：已审实现，实际执行尚待完成
+
+费用条件桥已通过独立理论审查，并已有[原生守卫源码](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/061f5936a3a8654a231e6683184b887e145690ec/qualification/wsp_homogeneous_hepta33_bridge_20261201/fee_cache_bridge_draft)。它先保存完整公开控制器与费用输入，再计算六个RN latency乘积及精确S界；成功路径分开记录36次外层wide操作、6次RN乘法和18次嵌套精确操作，避免重复相加。第二方已完整核对11件文件，未发现P0/P1；这仍是源码审查，实际私有费用门没有执行。
+
+[新的两例完整六tick资格](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/0b04f2d8e176aa83d675bf1db50c851855be3d4b/qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_public_qualification_draft)采用两种预定公开law：A具33个非零初始质量与共同1/64费用网格，B保留独立b、行和不为1的转移、零chart分支和累计费用的舍入反例。每例只规划一次compile和一次evaluate，逐路径比较全部合法Q及控制器；独立Fraction参考自行展开controller，以稀疏行转移和正向终端预测交叉检查原生后向系数计算。六个85接口状态从实际返回控制器中选取，不额外重跑树。输入制作、编译、参考、序列化、完整读回和归档都纳入将冻结的整次预算。B中部分相同(duration,drive)键对应不同slot矩阵，因此这些数据只验证声明的selected-slot capsule接口，不能冒充原NumpyPolicy按该键建表的构造器产物。
+
+审查已在执行前定位两项具体问题：初稿误用排序后的33点网格，现已改为原31个内部点后接负/正端点；独立参考的已返回运算计数则在修订中移到后验位宽检查之前，确保失败时仍记录真实已完成工作。这里没有把源码审查或预计容量写成实际通过。新的[root完整接口/codec审查收据](ROOT_HEPTA33_COMPLETE_SOURCE_REVIEW.safe.json)给出版本、字段映射和9处原函数片段的逐字核对结果；完整原生实验及原机器表示等价性仍是未闭合项。
+
+### 9.12 AdaRound训练对照的独立审查与当前云入口事实
+
+[固定4-bit AdaRound草案](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/28cf00834bce913cb0ee33cd933f84819966f89c/qualification/wsp_public_adaround4_restricted_20261201)已完成root对20件完整文件的独立阅读及整件Git读回，包括四件作者原源码、训练观察器和普通GPU执行包装。固定1024校准图像不使用验证/测试集；五层各10000次Adam更新，共50000次，保存实际抽样索引和50组V/Adam/RNG检查点。训练后只作20个原NumPy批次、10000条测试预测；不会根据测试成绩挑选中间端点。
+
+[独立审查收据](ADAROUND4_ROOT_SOURCE_REVIEW.safe.json)确认了源码中的输入身份、费用范围和失败记录设计，未发现P0/P1。52MiB正常输出、4MiB科学失败/最终记录、4MiB控制文件、2MiB ZIP余量和2MiB导出余量共同服从64MiB最终实际文件大小门；已退出进程与全部子进程回收的证据先于失败目录读取。它不提供GPU驱动抢占保证，也不把wall当成活跃GPU时间。新源没有执行，因此没有本轮AdaRound精度、训练成本或与直接编辑的质量胜负。
+
+Colab的小范围核查只取回一个历史job的原流并检查公开adapter合同。[当前能力收据](COLAB_SOURCE_CAPABILITY_OBSERVATION.safe.json)显示：源码具readiness/inventory接口，但当前安装入口、已配置账户别名和所属GPU会话没有取得绑定；这些接口的失效token路径还可能刷新并写keyring，并不存在已核实的no-refresh-only选项。此次没有新登录、刷新、会话、provider请求或科学调用，不能据此说Colab全部不可用。两个原Kaggle资源的403边界保持；新的AdaRound仍缺实际输入投递、当前正式请求绑定和一次完整运行。原五臂CIFAR的质量结果继续记UNKNOWN。
