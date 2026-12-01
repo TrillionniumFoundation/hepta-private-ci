@@ -850,3 +850,7 @@ pub fn evaluate(
     }
     result
 }
+
+// Pure framed retention; the mathematical implementation above is unchanged.
+#[path = "retention.rs"]
+pub mod retention;
