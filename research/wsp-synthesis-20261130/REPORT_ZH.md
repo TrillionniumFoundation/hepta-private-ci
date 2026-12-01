@@ -47,6 +47,16 @@
 
 [Exploring WSP，2026-11-06](https://arxiv.org/abs/2611.09382)保留16条编辑轨迹中的6条未获可靠改善、继续保留原权重的结果。成功局部编辑与跨任务迁移并不稳定。因此本轮也保留所有拒绝、旧数值不一致和未确认调用，不以最终单个成功例子替代整条研究账本。
 
+### 自改权重与独立复核：新增核对的三项研究
+
+[Language Models Can Rewrite Their Own Weights，2026-11-18 v2](https://arxiv.org/abs/2611.21885)报告开放27B模型通过自己的推理、前向反馈和权重编辑改善自身；较小模型可能不编辑或破坏自身。论文的自修复与能力提升是其特定模型和任务的结果，本项目未重跑该27B实验。
+
+[SELFWRITE，2026-11-22](https://arxiv.org/html/2611.29513v1)将激活差异、奇异方向和低秩投影组织成多代编辑。其五代实验使用每代八个候选、固定500题gate及独立500题test；最终test avg@4由76.30%到77.75%。这里的gate被多轮用于选择，不能称作每代全新的确认集。项目推论是将“候选搜索反馈”与“冻结后独立确认”分开；沿用其可重放程序机制，不直接沿用其接受规则作为Hepta尾部风险保证。
+
+[Replicating and Extending WSP，2026-11-16](https://arxiv.org/abs/2611.21449)复现了小网络权重编写，但其新游戏和反编译对照将能力范围收窄到程序编译、输入层布局识别等。由此，识别了某个张量或构造了一个有效编辑，仍不等于自主恢复了未知电路的完整语义；需要保持条件不变的行为干预及未见任务对照。
+
+以上是新增文献核对，未计入本项目实际复现实验的成功数量。检索涵盖截至2026-12-01已能核实的论文与作者原始页面，不宣称穷尽全部新稿。
+
 ### iWSP 与 REA
 
 [iWSP](https://arxiv.org/abs/2611.18114)强调显式权重/特征程序和可检验计算结构。[REA](https://github.com/morluto/rea)是 Reverse Engineer Anything，提供 agent 驱动的逆向工程思路，并不是一个已经证明能修复 Hepta 神经网络的现成优化器。
@@ -419,6 +429,16 @@ $$
 | joint A/B完整新增逐行包 | 原实际计算聚合及身份保存，但环境丢失后的完整新增包和独立读回尚未恢复 |
 | 更强恢复生命周期 | 同owner恢复与异owner拒绝已有实证；新冷崩溃/跨会话保证仍不能外推 |
 | Agent电路理解与规划能力 | 小型公开电路有实际单偏置正例；未完成新的盲测发现、与确定性编译器及同预算随机搜索的全面比较 |
+
+### 8.6 本轮新增代码、环境中断与云任务核对
+
+截至本次补充，新的五头独立研究只有已保存的源和草案协议，尚无新随机抽样、模型执行或质量结果。[源提交5f68c9](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/5f68c964f13756b6d4766cd82b603386931f1f9e/qualification/wsp_fixed48_fresh5_20261201)固定KEEP、旧EDIT、两个旧GD和新FIXED48，先完整128 IID＋128 OOD；任何预先定义的严重退化均终止后续确认。旧四头原预算与新B0研究域单独报告，两个按完整解析图选择整项策略的guard也单独报告，不冒充静态网络泛化。
+
+[Python首达机制源](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/327fd7a810e2b4d77ee5cd878fb34389556ec41e/qualification/wsp_first_hit_memory_mechanism_20261201)已冻结但未执行。它独立比较普通物理转移与带历史事件的联合过滤，设置三种读出、两档观测成本和40项有限策略期望。随后安排的小型Rust实现属于独立明确的公开机制研究，不能把Python计划写成实际通过。
+
+[HTTP冷恢复控制源](https://github.com/TrillionniumFoundation/hepta-runtime/tree/1d41f2454a11aa675f9bcee35932a4cea46d1a04/qualification/renewal_authenticated_cold_recovery_20261201)使用240字节公开F32样例、原已验证release ELF和真实凭据作用域；它拟检验已完成事务在原进程退出后的新进程恢复。本文这一版仍记为未执行，不能代替发布中途崩溃或实际Fixed-B冷恢复资格。
+
+主执行环境在这些新研究启动前失联。Colab最近正式只读检查仍为AUTH_KEYRING_LOCKED。Kaggle原437请求的本地账本已完整追回且身份hash与原记录一致，仍为UNKNOWN/MAY_HAVE_BEEN_SENT、无原始version/session；随后正式核对调用本身返回launch_unknown，未获得可用终态。新的[云核对摘要](CLOUD_RECONCILIATION.safe.json)保留这一区别：恢复了账本，不等于恢复了实验结果。未重复提交未知科学调用。
 
 ## 9. 对 Agent 方法论的具体约束
 
