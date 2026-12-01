@@ -1,0 +1,435 @@
+{
+  "candidate_or_alpha_selection": 0,
+  "collection_package": {
+    "current_version_number": 0,
+    "file_id": "file_00000000071c81f5a9693c262160faba",
+    "file_name": "Hepta_Fit53_Prefix_Collection_20261201.zip",
+    "file_size_bytes": 12458345,
+    "library_file_id": "libfile_fde3_f-97e322b8dbb88191bcfb1c12fcbab35d_2a707b49f4e88191b36ca8a6f555e3a2"
+  },
+  "contrasts": {
+    "IID/EDIT-GD128_EIGHTH": {
+      "bad_tail_count": 193,
+      "empirical_no_below_minus_005": false,
+      "mean_display": 0.00021822077361170872,
+      "mean_e_process_gate": false,
+      "mean_exact": {
+        "denominator": "1180591620717411303424",
+        "numerator": "257629616792454499"
+      },
+      "n": 4096,
+      "negative": 393,
+      "positive": 433,
+      "tail_e_process_gate": false,
+      "worst_difference_word": "1a52173897e3e0bf",
+      "zero": 3270
+    },
+    "IID/EDIT-KEEP": {
+      "bad_tail_count": 370,
+      "empirical_no_below_minus_005": false,
+      "mean_display": -0.00027673158632841193,
+      "mean_e_process_gate": false,
+      "mean_exact": {
+        "denominator": "2361183241434822606848",
+        "numerator": "-653413984014320185"
+      },
+      "n": 4096,
+      "negative": 620,
+      "positive": 774,
+      "tail_e_process_gate": false,
+      "worst_difference_word": "4aac58ecacefe2bf",
+      "zero": 2702
+    },
+    "OOD/EDIT-GD128_EIGHTH": {
+      "bad_tail_count": 39,
+      "empirical_no_below_minus_005": false,
+      "mean_display": 0.0006506006964942889,
+      "mean_e_process_gate": false,
+      "mean_exact": {
+        "denominator": "179855754718668128256",
+        "numerator": "117014279288471477"
+      },
+      "n": 2496,
+      "negative": 64,
+      "positive": 56,
+      "tail_e_process_gate": false,
+      "worst_difference_word": "5477bd7be1e2dcbf",
+      "zero": 2376
+    },
+    "OOD/EDIT-KEEP": {
+      "bad_tail_count": 62,
+      "empirical_no_below_minus_005": false,
+      "mean_display": -0.0005214128309797185,
+      "mean_e_process_gate": false,
+      "mean_exact": {
+        "denominator": "719423018874672513024",
+        "numerator": "-375116392943418419"
+      },
+      "n": 2496,
+      "negative": 90,
+      "positive": 102,
+      "tail_e_process_gate": false,
+      "worst_difference_word": "c4daa7f3ec99e1bf",
+      "zero": 2304
+    }
+  },
+  "costs": {
+    "limitations": [
+      "Control self/owner tails, orchestration and packaging are separate.",
+      "Original unknown suffix has no invented zero cost.",
+      "External final receipt serialization and interpreter exit are not timed by that receipt."
+    ],
+    "new_collection": {
+      "collection_child_inclusive_cpu_seconds_sum": 28.668745,
+      "scope": "Each per-batch science owner and its independent readback are separate original processes. These old costs are provenance only, not new computation. New transport and collection are disjoint child calls; parent orchestration and final packaging are separate.",
+      "seal_external": {
+        "exit_code": 0,
+        "expired": false,
+        "model_DP_statistics_calls": 0,
+        "reaped": true,
+        "waited_cpu_seconds": 0.080081,
+        "wall_seconds": 0.08251940799527802
+      },
+      "transport_child_inclusive_cpu_seconds_sum": 16.974617000000002,
+      "transport_sequence_wall_seconds": 419.3846100149967
+    },
+    "new_public_controls": {
+      "exit_code": 0,
+      "fresh_inputs": 0,
+      "observer_self_cpu_before_final": 0.0009609899999999984,
+      "old_controls": 0,
+      "pid_reaped": true,
+      "schema": "hepta-prefix-supplement-control-external-v1",
+      "source_commit": "4d2a124a424c3a5f4ad826434dd76b7d710dea16",
+      "tests_planned": 4,
+      "waited_cpu_seconds": 0.08570099999999999,
+      "wall_seconds": 0.09277114100405015
+    },
+    "new_statistics": {
+      "body_self_cpu_before_final_write": 0.360491947,
+      "body_wall_before_final_write": 0.3465713009936735,
+      "external": {
+        "error": null,
+        "exit_code": 0,
+        "external_final_receipt_write_and_interpreter_tail_unmeasured": true,
+        "outer_self_cpu_seconds": 0.025337788,
+        "owner_wait4_cpu_seconds": 0.445571,
+        "pid": 5,
+        "reaped": true,
+        "request_sha256": "e019d569d208bd541c5f22b91cc26ef906f9efdec84143801ebd6f25baf20d50",
+        "schema": "hepta.prefix-statistics.external-wait.v1",
+        "wait_status": 0,
+        "wall_seconds": 0.4809049970062915
+      },
+      "owner_inclusive_cpu_seconds": 0.43907699999999994,
+      "owner_wall_seconds": 0.3912822470010724,
+      "scope": "Owner/body CPU is nested inside external owner wait4 CPU. Never sum these nested measurements."
+    },
+    "new_statistics_readback": {
+      "new_statistical_calculations": 0,
+      "new_utility_reductions": 0,
+      "self_cpu_before_final": 0.033737997,
+      "unmeasured_tail": "receipt serialization/fsync and interpreter exit",
+      "wall_before_final": 0.02289655400090851
+    },
+    "not_a_complete_end_to_end_compute_total": true,
+    "original_retained_readback": {
+      "inclusive_cpu_seconds_sum": 516.989389,
+      "scope": "Historical distinct readback processes; not nested within original science."
+    },
+    "original_retained_science": {
+      "batches": 103,
+      "inclusive_cpu_seconds_sum": 2055.180081,
+      "scope": "Historical original science, not rerun by this supplement."
+    },
+    "schema": "hepta-prefix-supplement-cost-separation-v1",
+    "source_preparation": {
+      "quality_words_decoded": 0,
+      "record": {
+        "bytes": 2665,
+        "sha256": "a479de974ee228ad2f4f17287969b25fb704313a7a1cdbd65dd0cef1152f125b"
+      },
+      "self_cpu_before_final": 0.120483756,
+      "wall_before_final": 0.11669252200226765
+    }
+  },
+  "eight_test_union_error_bound": "1/20",
+  "empirical_gates_passed": 0,
+  "empirical_gates_total": 4,
+  "interpretation": [
+    "No corresponding mean or lower-tail null was rejected by the predefined tests.",
+    "This does not establish the probability or magnitude of population deterioration by a reverse test.",
+    "EDIT has a negative observed paired mean against KEEP in both domains.",
+    "EDIT has positive observed paired means against GD128_EIGHTH, without passing the predefined statistical gates.",
+    "GD128_FULL is a descriptive comparator and adds no primary tests.",
+    "Means of original paired RN64 difference words are not recomputed differences of utility means.",
+    "Time-uniform validity assumes the fixed processes and the original conditional sampling hypotheses; arithmetic does not prove those hypotheses.",
+    "The supplementary terminal-prefix analysis does not complete or replace the original 8192-world confirmation."
+  ],
+  "new_DP_calls": 0,
+  "new_model_calls": 0,
+  "new_solver_calls": 0,
+  "nulls": {
+    "bad_threshold": {
+      "denominator": "72057594037927936",
+      "numerator": "-3602879701896397"
+    },
+    "conditional_bad_probability_lower": {
+      "denominator": "100",
+      "numerator": "1"
+    },
+    "conditional_mean_upper": {
+      "denominator": "302231454903657293676544",
+      "numerator": "3022314549036573"
+    }
+  },
+  "original8192_confirmatory_result": "INCOMPLETE_UNKNOWN_SUFFIX",
+  "original8192_family_complete": false,
+  "original_artifacts": {
+    "collector_cost_summary": {
+      "bytes": 893,
+      "sha256": "c8f91d925eba23f7deb2f850a0530e2742e7e6c92edc992e2cd8085d61a538e8"
+    },
+    "collector_seal": {
+      "bytes": 47755,
+      "sha256": "e5e6e14f14b27c7988c2ac41ce6da82866cfbe40de283ae5ca0dc61e719d7607"
+    },
+    "external_terminal": {
+      "bytes": 377,
+      "sha256": "bee30660f45029507556ba29e4010312244da19abdf385fdfb510230f1bf7b4d"
+    },
+    "readback": {
+      "bytes": 1678,
+      "sha256": "fa4e81c0119abc49bac9718f2c199e6bec1de1d235c4fea87f83a85287f31805"
+    },
+    "science_archive": {
+      "bytes": 204381,
+      "sha256": "92127d72969d1103fb652ec3157f84396f3f5c70ad0fe6e7d8ef715d9a00ea0d"
+    },
+    "science_result": {
+      "bytes": 2382,
+      "sha256": "95b928244f5cdff970d618c792cce4df4e160b62a97eadbde91ea72de5d24fbe"
+    },
+    "statistics": {
+      "bytes": 9922,
+      "sha256": "e279e3662a3fff30e0354994d4f5a07909e116c3af30eed2ec3f735b2116ab5e"
+    },
+    "utility_descriptions": {
+      "bytes": 2389,
+      "sha256": "ab66d73940498d1a6da8893cf4b537da9c4ba518319e0ad0a3cf6a548400a465"
+    }
+  },
+  "prefix": {
+    "IID": 4096,
+    "OOD": 2496,
+    "first_batch": 0,
+    "last_batch": 102
+  },
+  "production_adoption": false,
+  "schema": "hepta-fit53-prefix-statistics-safe-actual-summary-v1",
+  "sources": {
+    "eight_source_files": {
+      "STATISTICAL_PROTOCOL.json": {
+        "bytes": 4799,
+        "sha256": "cebdf3945084a8e4330d98b5dad87aa544dec4b81693e2921699313a90d349f4"
+      },
+      "THEORY.md": {
+        "bytes": 4291,
+        "sha256": "bd049e39c5350af9aad58c2e31ef6b0b1b1c3b377a72ea6c8ce2c73ab67dbe4c"
+      },
+      "owned_process.py": {
+        "bytes": 11037,
+        "sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214"
+      },
+      "prefix_statistics.py": {
+        "bytes": 6070,
+        "sha256": "11675eaaf9a781f2d6b58fd8f17415ba474bda41908cfd1066a8caf5ce936391"
+      },
+      "run.py": {
+        "bytes": 14292,
+        "sha256": "656915740eb7a74cb6d8aa5d778411a06daeebad11ce547dfc532590706d114e"
+      },
+      "test_prefix_statistics.py": {
+        "bytes": 2346,
+        "sha256": "c959edf4189d62ed4e467bf50142bbec6de3d3a7da5f6eb96d1cae79eeb40e63"
+      },
+      "vendor/fixed_statistics.py": {
+        "bytes": 9646,
+        "sha256": "6439a6314ab3b176649e48a019ba9b7ae392789a28fdca9fd7da8bd7689a9eb7"
+      },
+      "vendor/reference/exact_confirmation.py": {
+        "bytes": 7242,
+        "sha256": "f7aa11607aed2eff12996c0a6356279d177b610b36ab8523c5c5c9f97529c695"
+      }
+    },
+    "execution_protocol": {
+      "bytes": 10681,
+      "sha256": "0ecc914580667184bf667cb0bc3d7476ae0bdf63b9f8eef1dfabcd69bdd22c13"
+    },
+    "execution_source_commit": "8ebf18f6cff54ad05aa5f0e3dbaf8429510793b2",
+    "execution_source_directory": "qualification/wsp_fit53_prefix_statistics_actual_20261201",
+    "launcher": {
+      "bytes": 2935,
+      "sha256": "99f7316361fa560adbdd175ffa86f74b929d8c9b83d62db6afeca172cdc67db0"
+    },
+    "original_8192_directory": "qualification/wsp_fit53_primary64_confirmation_20261130",
+    "original_8192_source_commit": "6b6984ef3a8bcc0a3d7e041ce12bc833cdcd56bb",
+    "pre_readout_projection_method": {
+      "bytes": 9928,
+      "commit": "6ac039edd7d81c787b9f3db88b6aa6fbe9f936d0",
+      "no_parameter_changes_based_on_this_readout": true,
+      "path": "qualification/wsp_fixed_support_projection_20261201/METHOD_FREEZE.json",
+      "sha256": "408bb99212f39ce01e7722f08aac91a756476155003080a452295ceddb614de2"
+    },
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "request": {
+      "bytes": 418,
+      "sha256": "e019d569d208bd541c5f22b91cc26ef906f9efdec84143801ebd6f25baf20d50"
+    },
+    "statistical_protocol": {
+      "bytes": 4799,
+      "sha256": "cebdf3945084a8e4330d98b5dad87aa544dec4b81693e2921699313a90d349f4"
+    },
+    "statistical_source_commit": "4d2a124a424c3a5f4ad826434dd76b7d710dea16",
+    "statistical_source_directory": "qualification/wsp_fit53_prefix_supplement_20261201"
+  },
+  "statistical_gates_passed": 0,
+  "statistical_gates_total": 8,
+  "status": "COMPLETE_WITH_SUPPLEMENTARY_GATES_NOT_PASSED",
+  "strict_rejection_threshold": 160,
+  "utility_descriptions": {
+    "difference_words_recomputed": false,
+    "new_tests": 0,
+    "results": {
+      "IID": {
+        "EDIT": {
+          "descriptive_only": true,
+          "mean_display": 0.21025196196552978,
+          "mean_exact": {
+            "denominator": "2361183241434822606848",
+            "numerator": "496443409071800655835"
+          },
+          "n": 4096,
+          "original_words": {
+            "bytes": 32768,
+            "sha256": "3066057fa6b1b26c6bc413f00e7687689770438b33c8358f3b3877f90ea44d19"
+          }
+        },
+        "GD128_EIGHTH": {
+          "descriptive_only": true,
+          "mean_display": 0.2100337411919181,
+          "mean_exact": {
+            "denominator": "590295810358705651712",
+            "numerator": "123982037459553936703"
+          },
+          "n": 4096,
+          "original_words": {
+            "bytes": 32768,
+            "sha256": "645145fdfa61e850eaf57b1d025250ced26eb03b668d1afd23471d09ede6d2b7"
+          }
+        },
+        "GD128_FULL": {
+          "descriptive_only": true,
+          "mean_display": 0.1915231380881166,
+          "mean_exact": {
+            "denominator": "1180591620717411303424",
+            "numerator": "226110612000334145683"
+          },
+          "n": 4096,
+          "original_words": {
+            "bytes": 32768,
+            "sha256": "aec00df6cdb580c0ddcaa96b1a3b7f7f092aaf65bcb56d08677070297f1c667f"
+          }
+        },
+        "KEEP": {
+          "descriptive_only": true,
+          "mean_display": 0.2105286935518582,
+          "mean_exact": {
+            "denominator": "295147905179352825856",
+            "numerator": "62137102881976872007"
+          },
+          "n": 4096,
+          "original_words": {
+            "bytes": 32768,
+            "sha256": "90c9a5004e4fafd07025c7898b4c9dcc7d4a351d9f77f5546e260859fe70f5aa"
+          }
+        }
+      },
+      "OOD": {
+        "EDIT": {
+          "descriptive_only": true,
+          "mean_display": 0.11401442027720715,
+          "mean_exact": {
+            "denominator": "479615345916448342016",
+            "numerator": "54683065620716029891"
+          },
+          "n": 2496,
+          "original_words": {
+            "bytes": 19968,
+            "sha256": "9f1875adadca21eb9fa718b11edb82146a3986e27ee1000c0499178d24dc1532"
+          }
+        },
+        "GD128_EIGHTH": {
+          "descriptive_only": true,
+          "mean_display": 0.11336381958071286,
+          "mean_exact": {
+            "denominator": "1438846037749345026048",
+            "numerator": "163113082627840317875"
+          },
+          "n": 2496,
+          "original_words": {
+            "bytes": 19968,
+            "sha256": "e23a268dbc4f2f7855b9fcc0044555e524f246061b075c3e05988f94b7d17909"
+          }
+        },
+        "GD128_FULL": {
+          "descriptive_only": true,
+          "mean_display": 0.10877496003092284,
+          "mean_exact": {
+            "denominator": "479615345916448342016",
+            "numerator": "52170140082278896979"
+          },
+          "n": 2496,
+          "original_words": {
+            "bytes": 19968,
+            "sha256": "e82259b74b16c6bbc20fc4a854f73ef4d2dc559b64445f3ec0fd673b962d85be"
+          }
+        },
+        "KEEP": {
+          "descriptive_only": true,
+          "mean_display": 0.11453583310818687,
+          "mean_exact": {
+            "denominator": "46043073207979040833536",
+            "numerator": "5273581748737117647911"
+          },
+          "n": 2496,
+          "original_words": {
+            "bytes": 19968,
+            "sha256": "6931ce284e955014f5d7a9f581118745623640d5aba5c7cdd3677b1ae199a01f"
+          }
+        }
+      }
+    },
+    "schema": "hepta-fit53-frozen-four-arm-utility-descriptions-v1",
+    "selection": false
+  },
+  "work": {
+    "authenticated_input_bytes": 364171,
+    "balanced_integer_products_attempted": 9732,
+    "balanced_integer_products_completed": 9732,
+    "contrast_words_unpacked": 13184,
+    "integer_power_calls_attempted": 9772,
+    "integer_power_calls_completed": 9772,
+    "mixture_evaluations_attempted": 4,
+    "mixture_evaluations_completed": 4,
+    "paired_words_checked": 13184,
+    "statistical_family_calls_attempted": 1,
+    "statistical_family_calls_completed": 1,
+    "utility_fraction_additions_attempted": 26368,
+    "utility_fraction_additions_completed": 26368,
+    "utility_mean_divisions_attempted": 8,
+    "utility_mean_divisions_completed": 8,
+    "utility_words_attempted": 26368
+  },
+  "worlds": 6592
+}
