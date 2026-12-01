@@ -1,0 +1,182 @@
+{
+  "schema": "hepta.boundary-transport-component-experiment.v1",
+  "freeze": "Commit all source, cases, checks, and budgets before compilation or scientific execution.",
+  "source_runtime": {
+    "repository": "TrillionniumFoundation/hepta-runtime",
+    "commit": "39ad6a9e3fad899e11999c18c8a32fe23fb2961d",
+    "files": [
+      "src/mcp/weight_smallhcsn/physics.rs",
+      "src/mcp/weight_smallhcsn/model.rs",
+      "src/mcp/weight_smallhcsn/matrix.rs"
+    ]
+  },
+  "parent_certificate": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "5f040408d6d41e675526da387a4bccbc17318fab",
+    "path": "qualification/wsp_reset_resolvent_20261201",
+    "fixed_frame_refusal_unchanged": true
+  },
+  "objective": "One switch now using native source-coordinate transport and explicit new_cost*instant_lower_hit charge, followed by the new frozen discounted reset component.",
+  "not_claimed": [
+    "trained checkpoint improvement",
+    "six-tick closed-loop neural NDU",
+    "continuum PDE or QVI approximation accuracy",
+    "real-market expected return",
+    "global weight-space optimum"
+  ],
+  "fixed_cases": {
+    "physical": 15,
+    "physical_mu": [
+      -0.6,
+      0,
+      0.6
+    ],
+    "boundary_shift_cells": [
+      -0.5,
+      -0.25,
+      0,
+      0.25,
+      0.5
+    ],
+    "old_physical": [
+      "mu",
+      -0.5,
+      0.15,
+      0.5
+    ],
+    "source_qvi": 7,
+    "source_qvi_old": [
+      0,
+      0,
+      0.5
+    ],
+    "source_qvi_new": [
+      [
+        0,
+        0,
+        0.5
+      ],
+      [
+        0.5,
+        0,
+        0.5
+      ],
+      [
+        -0.5,
+        0,
+        0.5
+      ],
+      [
+        0,
+        0.5,
+        0.5
+      ],
+      [
+        0,
+        -0.5,
+        0.5
+      ],
+      [
+        0,
+        0,
+        0.55
+      ],
+      [
+        0,
+        0,
+        0.45
+      ]
+    ],
+    "fixed_boundary_cost_cases": 2,
+    "fixed_costs": [
+      0.1,
+      0.2
+    ],
+    "total": 24
+  },
+  "exact_reference": {
+    "arithmetic": "Fraction of original stored F64 words, no tolerance",
+    "physical_inputs": "Independent F32 tanhf transforms and F64 56-step QVI reconstruction; all physical words must match",
+    "transport": "Independent original Population::flow accumulation on ten basis vectors; all K and charge words must match",
+    "matrix": "Independent coefficient construction; all matrix/reward words must match",
+    "value": "Exact Gaussian elimination, cached for identical systems",
+    "identities": [
+      "Mold*Delta == K*rnew-rold+(Mold*K-K*Mnew)*Vnew-Mold*c",
+      "Delta == K*Vnew-c-Vold"
+    ],
+    "interval_checks": [
+      "M*ones",
+      "Vold and Vnew",
+      "coupled right-hand side",
+      "direct Delta",
+      "coupled Delta",
+      "intersection Delta"
+    ],
+    "reported_ablations": [
+      "raw same-index Vnew-Vold",
+      "mapped K*Vnew-Vold without instant cost",
+      "mapped K*Vnew-c-Vold"
+    ],
+    "posthoc_case_selection": false,
+    "row_normalization": false
+  },
+  "native": {
+    "input_magic": "HTDPv001",
+    "output_magic": "HTDOv001",
+    "case_limit": 128,
+    "input_byte_limit": 65536,
+    "noninferiority": "Every joint lower bound >= 0; uncertainty is non-admission",
+    "candidate_supplied_semantic_witness": false,
+    "output_create_new": true,
+    "complete_output_requires_exit_zero_and_eof": true
+  },
+  "controls": [
+    "truncated",
+    "trailing",
+    "magic",
+    "oversize",
+    "zero_cases",
+    "too_many_cases",
+    "nonfinite",
+    "invalid_reset_deposit",
+    "invalid_cost",
+    "invalid_drift",
+    "unknown_kind",
+    "nonfinite_after_f32_cast",
+    "existing_output_preserved",
+    "FTZ",
+    "DAZ",
+    "FTZ_DAZ"
+  ],
+  "budgets": {
+    "verifier_cpu_seconds": 120,
+    "native_wall_seconds": 30,
+    "each_rejection_wall_seconds": 10,
+    "each_control_C_compile_wall_seconds": 20,
+    "total_remote_wall_seconds": 300,
+    "memory_bytes": 1073741824
+  },
+  "accounting": {
+    "native_timing_written_before_verification": true,
+    "exact_verification_written_before_controls": true,
+    "new_worlds": 0,
+    "training_steps": 0,
+    "model_promotions": 0,
+    "repeat_failed_scientific_execution_automatically": false
+  },
+  "compiler": {
+    "rustc": "1.100.0",
+    "flags": [
+      "--edition=2024",
+      "-C",
+      "opt-level=2",
+      "-C",
+      "debuginfo=0",
+      "-C",
+      "strip=symbols",
+      "-C",
+      "panic=abort"
+    ]
+  },
+  "evidence": "Original input/output, source and binary SHA256, exact per-state values and all interval checks, negative controls, runtime/cost receipts. Save evidence separately from Git-backed source."
+}
