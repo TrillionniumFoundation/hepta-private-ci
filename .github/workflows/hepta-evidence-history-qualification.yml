@@ -1,0 +1,58 @@
+name: Qualification evidence history validation
+
+on:
+  pull_request:
+    paths:
+      - 'codex-rs/hepta-evidence/**'
+      - 'qualification/evidence-history-20261201/run_ci.py'
+      - '.github/workflows/hepta-evidence-history-qualification.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-evidence-history-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  exact-evidence:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_TERM_COLOR: never
+      PYTHONDONTWRITEBYTECODE: "1"
+      EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 8
+          persist-credentials: false
+      - name: Check original formatting base
+        run: git cat-file -e b738c187016371a60165fdf82ca2a57112f5082a^{commit}
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          components: rustfmt,clippy
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.59.0,nextest@0.9.152
+      - name: Run original qualification evidence package and source gates
+        run: >-
+          python3 qualification/evidence-history-20261201/run_ci.py
+          --output "$RUNNER_TEMP/qualification-evidence-history"
+      - name: Preserve complete source, outcomes and costs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: qualification-evidence-history-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qualification-evidence-history/
+          if-no-files-found: error
+          retention-days: 30
