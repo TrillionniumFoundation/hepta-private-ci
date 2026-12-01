@@ -132,6 +132,8 @@ def restore_predecessor(repo, actual, predecessor_identity):
         report["workspace_variant"] = ("codex-dalek5-external-and-windows-fleet-20261129"
                                        if dalek_projection is not None else
                                        "codex-external-and-windows-fleet-20261128")
+        if dalek_projection is not None and "chrono_four_edge_source_history" in dalek_projection:
+            report["workspace_variant"] = "codex-chrono-four-edge-dalek5-20261201"
         report["projected_otel_files"] = history["current_files"]
     return {"restored": restored, "report": report}
 

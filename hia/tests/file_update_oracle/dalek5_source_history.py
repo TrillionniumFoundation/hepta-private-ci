@@ -49,7 +49,10 @@ def matches_pair(actual):
     """Recognize only the complete exact successor manifest and Cargo lock."""
     h, _ = history()
     pair = h["paths"][:2]
-    return set(actual) == set(pair) and all(git_blob(actual[p]) == h["current"][p] for p in pair)
+    if set(actual) == set(pair) and all(git_blob(actual[p]) == h["current"][p] for p in pair):
+        return True
+    from . import chrono_four_edge_source_history as chrono_four
+    return chrono_four.matches_pair(actual)
 
 def bazel_matches(data, binding, expected, projection):
     """Only the admitted successor can project the regenerated physical Bazel lock."""
@@ -64,7 +67,16 @@ def capture(repo):
     h, hb = history()
     files = {p: _read(Path(repo) / p) for p in h["paths"]}
     actual = {p: row[0] for p,row in files.items()}
-    restored = project(actual, h)
+    from . import chrono_four_edge_source_history as chrono_four
+    successor = None
+    if chrono_four.matches_pair({p: actual[p] for p in h["paths"][:2]}):
+        successor = chrono_four.capture(repo)
+        if any(successor["report"]["actual"][p] != files[p][1] for p in h["paths"]):
+            raise RuntimeError("Dalek source changed during Chrono four-edge capture")
+        projected = {p: successor["restored"][p] for p in h["paths"]}
+    else:
+        projected = actual
+    restored = project(projected, h)
     result = {"restored": restored, "report": {
         "schema": "codex.hia.dalek5-source-projection.v1",
         "actual": {p: row[1] for p,row in files.items()},
@@ -73,6 +85,8 @@ def capture(repo):
         "package_inverses": 4, "manifest_inverses": 1, "bazel_inverses": 1,
         "dependency_graph_equivalence_claimed": False,
         "whole_qualified": False}}
+    if successor is not None:
+        result["report"]["chrono_four_edge_source_history"] = successor["report"]
     verify(result)
     return result
 
@@ -81,3 +95,6 @@ def verify(result):
     for binding in [*report["actual"].values(), report["history"], report["helper"]]:
         if _read(binding["path"])[1] != binding:
             raise RuntimeError("captured Dalek source identity changed: " + binding["path"])
+    if "chrono_four_edge_source_history" in report:
+        from . import chrono_four_edge_source_history as chrono_four
+        chrono_four.verify({"report": report["chrono_four_edge_source_history"]})
