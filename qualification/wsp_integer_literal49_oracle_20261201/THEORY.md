@@ -94,7 +94,10 @@ and policy/DP evaluation are outside this oracle.
 
 The inspected NumPy 2.3.5 source establishes the proposed reduction tree:
 
-1. The float64 add ufunc has the scalar Zero identity.
+1. The float64 add ufunc has scalar Zero = PyLong_FromLong(0). The numeric
+   legacy array method packs/caches that identity in the destination dtype.
+   PyUFunc_ReduceWrapper fills the result with that initial value; copying
+   a first operand is the separate no-identity branch, not this add case.
 2. Its pairwise reduction branch adds DOUBLE_pairwise_sum to the initialized
    accumulator.
 3. PW_BLOCKSIZE is 128, so n = 49 uses the eight-accumulator branch.
@@ -114,6 +117,16 @@ The NumPy tag v2.3.5 resolves through tag object
 ad4c444bd5acdd2856ff39209c65b50db3d20790 to commit
 c3d60fc8393f3ca3306b8ce8b6453d43737e3d90. SOURCE_ORIGINS.json retains
 the complete source-file byte lengths, Git blobs, and SHA-256 values.
+
+The intended product tensor is C-contiguous float64 with shape (n,4,49),
+positive last-axis stride 8, and reduction only along that last axis. Its
+output mapping has zero stride on the reduced axis, which is the source
+reduce branch's destination/accumulator form. The 49-element reduction is
+not an assertion for arbitrary transposed, mixed-dtype or masked inputs.
+The original consumer must gate the actual shapes/dtypes/layout rather
+than infer them from a model name. A caller-selected initial, where mask,
+altered reduction buffer policy, or a split inner loop is outside the
+source-tree assertion unless separately justified before execution.
 
 This is a source-defined oracle, not a proof that every arbitrary NumPy
 wheel, dtype, stride, iterator chunk, compiler flag, or hardware mode uses

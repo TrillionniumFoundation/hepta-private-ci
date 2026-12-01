@@ -50,6 +50,24 @@
       "bytes": 53516,
       "sha256": "f1770ba92f43fea045f8637c3c7d7000daf94f6e4d2deab5402859f2f20be3ef",
       "blob": "f5d8530bbc583c6d0ddac9d99d11fed9bf8bf778"
+    },
+    {
+      "role": "numpy_reduction_initialization",
+      "repository": "numpy/numpy",
+      "ref": "c3d60fc8393f3ca3306b8ce8b6453d43737e3d90",
+      "path": "numpy/_core/src/umath/reduction.c",
+      "bytes": 16039,
+      "sha256": "946cb3d5173207ef03ed81dcac8607101bf7ffb5a572f18e4227c26be350329a",
+      "blob": "b376b94936bceb2bf5a132b5cc32e9bab6e1929b"
+    },
+    {
+      "role": "numpy_numeric_identity_pack",
+      "repository": "numpy/numpy",
+      "ref": "c3d60fc8393f3ca3306b8ce8b6453d43737e3d90",
+      "path": "numpy/_core/src/umath/legacy_array_method.c",
+      "bytes": 14825,
+      "sha256": "c2e78098574cabb5182548de992778dba8ad4c05aa99a53bb38e0bee00553fb3",
+      "blob": "705262fedd387c8db7a889ff21b20660247064f2"
     }
   ],
   "old_reference_controls": {
@@ -62,5 +80,9 @@
     "qualifies_new_dot": false
   },
   "new_controls_status": "NOT_RUN",
-  "private_array_reads": 0
+  "private_array_reads": 0,
+  "read_scope_additions": {
+    "reduction.c": "PyUFunc_ReduceWrapper iterator setup and complete initial-value selection/fill/no-identity-copy branches",
+    "legacy_array_method.c": "copy_cached_initial/get_initial_from_ufunc and numeric-method cached-initial installation"
+  }
 }
