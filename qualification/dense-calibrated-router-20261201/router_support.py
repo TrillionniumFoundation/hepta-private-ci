@@ -119,18 +119,28 @@ def counters(value, terms, divisions, forwards):
         require(type(value[key]) is int and value[key] == expected, "native cost counter")
     require(type(value["elapsed_nanos"]) is int and value["elapsed_nanos"] >= 0, "native elapsed counter")
 
-def invoke(root, name, binary, data, files, variant, threshold, mode, binary_sha256, expected=None, training_digest=None):
+def invoke(root, name, binary, data, files, variant, threshold, mode, binary_sha256,
+        expected=None, training_digest=None, *, model_sha256, input_sha256):
     output = root / "evaluations" / name
     argv = [binary, "predict_calibrated", data, files["parent"], files["child"],
         files["router"], files["encoder"], variant, threshold, mode, output]
+    require(set(model_sha256) == set(files), "complete immutable model pins")
+    def check_artifacts():
+        for artifact, path in files.items():
+            _, artifact_raw = load(path)
+            require(sha(artifact_raw) == model_sha256[artifact], "native model artifact changed")
+        current_input, current_raw = load(data)
+        require(sha(current_raw) == input_sha256, "native input changed")
+        return current_input, current_raw
     binary_identity(binary, binary_sha256)
+    inputs, input_raw = check_artifacts()
     try:
         code = native_child(root, name, argv)
     finally:
         binary_identity(binary, binary_sha256)
+        check_artifacts()
     require(code == 0, "native prediction failed: " + name)
     result, raw = load(output / "RESULT.json")
-    inputs, input_raw = load(data)
     n = len(inputs["rows"])
     require(result["schema"] == PREDICTION_SCHEMA and result["calibration_profile"] == PROFILE
         and result["authority"] == "DENY_ALL", "calibrated native schema/profile")
@@ -138,7 +148,7 @@ def invoke(root, name, binary, data, files, variant, threshold, mode, binary_sha
         and type(result["threshold_q24"]) is int and result["threshold_q24"] == threshold
         and result["intervention"] == mode, "native invocation binding")
     for name, file in files.items():
-        require(result[name + "_sha256"] == sha(file.read_bytes()), "native artifact identity")
+        require(result[name + "_sha256"] == model_sha256[name], "native artifact identity")
     require(result["encoder_digest"] == result["encoder_sha256"], "actual encoder identity")
     require(type(result["encoder_artifact_bytes"]) is int
         and result["encoder_artifact_bytes"] == files["encoder"].stat().st_size, "encoder artifact byte count")

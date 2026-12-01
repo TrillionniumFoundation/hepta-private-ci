@@ -123,7 +123,7 @@ def run(args):
         native_attempted = True
         intact, intact_record = invoke(root, "final-intact", args.router, data, files,
             variant, threshold, "intact", binary_sha256,
-            training_digest=selected["training_input_digest"])
+            training_digest=selected["training_input_digest"], model_sha256=selected["model_sha256"], input_sha256=input_digest)
         primary_complete = True
         modes = dict(intact=intact_record)
         primary_rows = intact["predictions"]
@@ -132,13 +132,14 @@ def run(args):
         for mode in MODES[1:]:
             _, modes[mode] = invoke(root, "final-"+mode, args.router, data, files,
                 variant, threshold, mode, binary_sha256, project(primary_rows, threshold, mode),
-                selected["training_input_digest"])
+                selected["training_input_digest"], model_sha256=selected["model_sha256"], input_sha256=input_digest)
         control = dict(inputs, rows=[dict(row, label=(row["label"]+3)%10) for row in inputs["rows"]])
         control_path = root/"final-label-control.json"
-        save(control_path, control, compact=True)
+        control_input_sha256 = save(control_path, control, compact=True)
         expected = [dict(row, actual=(row["actual"]+3)%10) for row in primary_rows]
         _, label_control = invoke(root, "final-label-control", args.router, control_path, files,
-            variant, threshold, "intact", binary_sha256, expected, selected["training_input_digest"])
+            variant, threshold, "intact", binary_sha256, expected, selected["training_input_digest"],
+            model_sha256=selected["model_sha256"], input_sha256=control_input_sha256)
         primary = score(primary_rows)
         gate = primary["old_regressions"] == 0 and 5*primary["new_correct"] >= 4*1902
         result = dict(schema="hepta.digits-kernel-router.calibrated-final-result.v1",

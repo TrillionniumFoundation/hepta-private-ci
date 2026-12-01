@@ -13,3 +13,5 @@ A completed experiment can have primary_gate_passed=false. That is a final negat
 The source qualification and final evaluation are separate recorded epochs. Original native crate/example controls precede any tooling in each applicable epoch. The selected executable identity must still match; all post-tool source changes are reported. The final-only command itself performs no fitting.
 
 final_controls.py uses 3,823 generated synthetic images with the frozen class counts solely to check the existing byte bound and malformed-input refusal. It reads no public final image, opens no native model, and provides no accuracy evidence.
+
+Every native call also checks the original selected model digests and its own frozen input digest before and after execution. Native result identities are compared with those fixed values. Replacing a model or input path between calls cannot redefine the experiment. The qualification wrapper pins the formatted native Git blobs from af4784cdbdc057e9664c48dc3033f961f758d154, runs the original controls before tools, and exposes separate development and final invocations. It never accepts a final path in development mode.

@@ -127,15 +127,15 @@ def run(args):
             expected = project(groups[key], chosen["threshold"], mode)
             _, modes[mode] = invoke(root, "development-" + mode, args.router, data, files,
                 attempt["variant"], chosen["threshold"], mode, binary_sha256, expected,
-                receipts[key]["training_input_digest"])
+                receipts[key]["training_input_digest"], model_sha256=pins, input_sha256=sha(evaluation_raw))
         require(modes["intact"]["score"]["eligible"], "selected native development gate")
         labels = dict(evaluation, rows=[dict(r, label=(r["label"]+3)%10) for r in evaluation["rows"]])
         control_data = root / "development-label-control.json"
-        save(control_data, labels, compact=True)
+        control_input_sha256 = save(control_data, labels, compact=True)
         expected = [dict(r, actual=(r["actual"]+3)%10) for r in project(groups[key], chosen["threshold"], "intact")]
         _, control = invoke(root, "development-label-control", args.router, control_data, files,
             attempt["variant"], chosen["threshold"], "intact", binary_sha256, expected,
-            receipts[key]["training_input_digest"])
+            receipts[key]["training_input_digest"], model_sha256=pins, input_sha256=control_input_sha256)
         selected = dict(schema="hepta.digits-kernel-router.calibrated-selection.v1",
             native_source_commit=source, native_binary_sha256=binary_sha256,
             protocol_sha256=sha(protocol_raw), original_execution_manifest_sha256=PRIOR_MANIFEST,
