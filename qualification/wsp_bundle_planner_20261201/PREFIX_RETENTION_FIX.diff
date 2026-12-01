@@ -1,0 +1,104 @@
+--- c52a/src/controls.rs
++++ prefix_fix/src/controls.rs
+@@ -18,13 +18,19 @@
+ fn work(limit: u64) -> Result<Work, String> { Work::new(limit).map_err(|e| format!("{e:?}")) }
+ fn attempt(w: &mut Work) -> Result<Attempt, String> {
+ 	let plan = prepare(input(&PARENT, &A, &B), w).map_err(|f| format!("{f:?}"))?;
++	println!("RETAINED C3_prepared prefix={:?} work={:?}", plan.prefix(), w.counts());
+ 	Attempt::new(plan, w).map_err(|f| format!("{f:?}"))
+ }
+ fn rejection(result: Result<Plan, Failure>, reason: Reason) -> Result<Failure, String> {
+ 	match result {
+-		Ok(_) => Err(format!("expected refusal {reason:?}, got a plan")),
+-		Err(f) if f.reason == reason => Ok(f),
+-		Err(f) => Err(format!("expected {reason:?}, got {f:?}")),
++		Ok(plan) => {
++			println!("RETAINED unexpected_plan expected={reason:?} prefix={:?}", plan.prefix());
++			Err(format!("expected refusal {reason:?}, got a plan"))
++		}
++		Err(f) => {
++			println!("RETAINED prepare_return expected={reason:?} failure={f:?}");
++			if f.reason == reason { Ok(f) } else { Err(format!("expected {reason:?}, got {f:?}")) }
++		}
+ 	}
+ }
+ fn print_attempt(label: &str, a: &Attempt) {
+@@ -33,6 +39,7 @@
+ fn complementarity() -> TestResult {
+ 	let mut w = work(100_000)?;
+ 	let plan = prepare(input(&PARENT, &A, &B), &mut w).map_err(|f| format!("{f:?}"))?;
++	println!("RETAINED C1_prepared prefix={:?} work={:?}", plan.prefix(), w.counts());
+ 	need(plan.prefix().branches_completed == 4, "four images must exist before scoring")?;
+ 	need(plan.case(Arm::Keep) == PARENT, "KEEP changed")?;
+ 	need(plan.case(Arm::A) == [ONE, NEG_ONE, SEVEN], "A is not a parent-relative copy")?;
+@@ -40,6 +47,7 @@
+ 	need(plan.case(Arm::AB) == [ONE, ONE, SEVEN], "AB union differs")?;
+ 	let mut a = Attempt::new(plan, &mut w).map_err(|f| format!("{f:?}"))?;
+ 	let result = a.run_public_fixture(FixtureMode::Normal, &mut w);
++	println!("RETURNED C1 result={result:?} work={:?}", w.counts());
+ 	print_attempt("C1", &a);
+ 	result.map_err(|e| format!("normal qualification: {e:?}"))?;
+ 	need(a.phase() == Phase::AcceptedRestored && a.sandbox_is_parent(), "success must also compensate")?;
+@@ -53,7 +61,10 @@
+ 	need(e[1].loss_sum + e[2].loss_sum - e[3].loss_sum - e[0].loss_sum == 5, "interaction numerator")?;
+ 	need(a.retained_case(Arm::A) == [ONE, NEG_ONE, SEVEN], "neutral A evidence was discarded")?;
+ 	let before = w.counts();
+-	need(a.run_public_fixture(FixtureMode::Normal, &mut w) == Err(Reason::NoReplay), "completed replay")?;
++	let replay = a.run_public_fixture(FixtureMode::Normal, &mut w);
++	println!("RETURNED C1_replay result={replay:?} before={before:?} after={:?}", w.counts());
++	print_attempt("C1_replay", &a);
++	need(replay == Err(Reason::NoReplay), "completed replay")?;
+ 	need(w.counts() == before, "replay must not execute work")?;
+ 	Ok(())
+ }
+@@ -94,33 +105,44 @@
+ 	] {
+ 		let mut w = work(100_000)?;
+ 		let mut a = attempt(&mut w)?;
+-		need(a.run_public_fixture(mode, &mut w) == Err(reason), "declared failure path")?;
++		let result = a.run_public_fixture(mode, &mut w);
++		println!("RETURNED C3_known_failure mode={mode:?} result={result:?} work={:?}", w.counts());
+ 		print_attempt("C3_known_failure", &a);
++		need(result == Err(reason), "declared failure path")?;
+ 		need(a.phase() == phase && a.sandbox_is_parent() && a.prefix().cleanup_complete,
+ 			"known failure must restore the entire original parent")?;
+ 		need(a.prefix().evaluations.len() == evaluations, "evaluated prefix lost")?;
+ 		need(a.retained_case(Arm::A) == [ONE, NEG_ONE, SEVEN], "failed bundle discarded A hypothesis")?;
+ 		let before = w.counts();
+-		need(a.run_public_fixture(FixtureMode::Normal, &mut w) == Err(Reason::NoReplay), "failure replay")?;
++		let replay = a.run_public_fixture(FixtureMode::Normal, &mut w);
++		println!("RETURNED C3_failure_replay result={replay:?} before={before:?} after={:?}", w.counts());
++		print_attempt("C3_failure_replay", &a);
++		need(replay == Err(Reason::NoReplay), "failure replay")?;
+ 		need(w.counts() == before, "failure replay did work")?;
+ 	}
+ 	let mut w = work(100_000)?;
+ 	let mut unknown = attempt(&mut w)?;
+-	need(unknown.run_public_fixture(FixtureMode::UnknownAfterA, &mut w) == Err(Reason::Unknown),
+-		"unknown fixture")?;
++	let result = unknown.run_public_fixture(FixtureMode::UnknownAfterA, &mut w);
++	println!("RETURNED C3_unknown result={result:?} work={:?}", w.counts());
+ 	print_attempt("C3_unknown", &unknown);
++	need(result == Err(Reason::Unknown), "unknown fixture")?;
+ 	need(unknown.reconcile() == (Phase::Unknown, Some(Reason::Unknown), false),
+ 		"unknown may not be promoted to restoration")?;
+ 	need(!unknown.sandbox_is_parent() && !unknown.prefix().cleanup_started,
+ 		"fixture must actually leave the isolated A image")?;
+ 	let before = w.counts();
+-	need(unknown.run_public_fixture(FixtureMode::Normal, &mut w) == Err(Reason::NoReplay), "unknown replay")?;
++	let replay = unknown.run_public_fixture(FixtureMode::Normal, &mut w);
++	println!("RETURNED C3_unknown_replay result={replay:?} before={before:?} after={:?}", w.counts());
++	print_attempt("C3_unknown_replay", &unknown);
++	need(replay == Err(Reason::NoReplay), "unknown replay")?;
+ 	need(w.counts() == before, "unknown replay did work")?;
+ 	// 57 preparation + 2*17 evaluation work = 91; next write must refuse.
+ 	let mut w = work(91)?;
+ 	let mut a = attempt(&mut w)?;
+-	need(a.run_public_fixture(FixtureMode::Normal, &mut w) == Err(Reason::Budget), "fixed mid-trial budget")?;
++	let result = a.run_public_fixture(FixtureMode::Normal, &mut w);
++	println!("RETURNED C3_budget result={result:?} work={:?}", w.counts());
+ 	print_attempt("C3_budget", &a);
++	need(result == Err(Reason::Budget), "fixed mid-trial budget")?;
+ 	need(a.phase() == Phase::FailedRestored && a.prefix().evaluations.len() == 2
+ 		&& a.sandbox_is_parent(), "budget failure prefix/whole compensation")?;
+ 	need(w.counts().attempted == 92 && w.counts().completed == 91

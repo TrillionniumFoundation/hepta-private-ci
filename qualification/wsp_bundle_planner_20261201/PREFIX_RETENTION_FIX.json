@@ -1,0 +1,36 @@
+{
+  "schema": "hepta-bundle-prefix-retention-source-fix-v1",
+  "status": "SOURCE_ONLY_NOT_COMPILED_OR_EXECUTED",
+  "parent_ref": "c52a497acbeb8872974cd5180be9b504c06349d3",
+  "finding": "P1: expected-result assertions preceded retention of already-returned values/prefixes in public controls.",
+  "changed_file": "src/controls.rs",
+  "prior": {
+    "bytes": 7938,
+    "sha256": "c196544bd1db780f25dbf61a97dd6c31e8efadaea85e171a6e6c5e6991d10ba1"
+  },
+  "current": {
+    "bytes": 9142,
+    "sha256": "486b09d729c0e139469733c28315f366e970e75ab12ddccc8387bac4a9504020"
+  },
+  "resolutions": [
+    "Print prepared Plan prefix before C1 image assertions and before C3 Attempt construction.",
+    "Print actual fixture return, post-prefix and work before expected-result assertions.",
+    "Print unexpected successful prepare prefix in rejection helper.",
+    "Print NoReplay actual return and post-prefix/counters before assertions."
+  ],
+  "unchanged": {
+    "core": {
+      "bytes": 12099,
+      "sha256": "25f0b47fa2b4864a4020683fcabec1ff426e5e380c185df2417d29d71eda872e"
+    },
+    "controls": 3,
+    "valid_fixture_attempts": 5,
+    "prepare_refusals": 6,
+    "branch_evaluations": 14,
+    "scalar_evaluations": 28,
+    "method": "frozen-disjoint-parent-relative-absolute-word-patches",
+    "scientific_identity": "wsp-bundle-planner-public-v1-20261201-4cbd"
+  },
+  "no_new_execution": true,
+  "root_and_neuron_review_pending": true
+}
