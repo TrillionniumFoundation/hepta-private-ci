@@ -199,3 +199,7 @@ impl PreparedDevNativeRecordV1 {
         Ok(())
     }
 }
+
+#[cfg(test)]
+#[path = "dev_native_record_tests.rs"]
+mod tests;
