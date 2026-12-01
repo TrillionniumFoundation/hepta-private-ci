@@ -1,0 +1,96 @@
+{
+  "attempts": 1,
+  "child_exit_code": 0,
+  "child_reaped": true,
+  "control_records": [
+    {
+      "evidence": {
+        "legacy_ref": "tester/hepta-abcdefghijklmnopq--00112233445566778899aabb",
+        "new_ref": "tester/hepta-abcdefghijklmnopq-00112233445566778899aabb",
+        "new_state": "ACCEPTED",
+        "session_id_invented": false,
+        "submit_calls": 1
+      },
+      "name": "new_request_accepts_provider_canonical_ref",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "ledger_byte_identical": true,
+        "original_state": "UNKNOWN",
+        "retained_files": 8,
+        "retained_request_sha256": "703b170a5e6c393a0d1ca32c375852ff578913bb2419c56271a93e52c544a417",
+        "retirement_refusal": "RETIREMENT_SUBMISSION_NOT_ELIGIBLE",
+        "reused_state": "UNKNOWN",
+        "submit_calls": 1
+      },
+      "name": "legacy_unknown_is_never_rekeyed_or_resubmitted",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "inventory_complete": true,
+        "ledger_byte_identical": true,
+        "new_state": "UNKNOWN",
+        "read_calls": 3,
+        "submit_calls": 1,
+        "target_bound": true
+      },
+      "name": "new_unknown_keeps_bound_absence_observation",
+      "status": "PASS"
+    },
+    {
+      "evidence": {
+        "mismatched_ack_state": "UNKNOWN",
+        "strict_refusal_codes": [
+          "REFERENCE_GENERATION_UNSUPPORTED",
+          "REFERENCE_NONCE_INVALID",
+          "CREATE_ONLY_REF_INVALID"
+        ],
+        "submit_calls": 1
+      },
+      "name": "mismatched_ack_and_unknown_generation_remain_refused",
+      "status": "PASS"
+    }
+  ],
+  "control_summaries": [
+    {
+      "controls": 4,
+      "fixture_source_executions": 0,
+      "model_calls": 0,
+      "passed": 4,
+      "private_inputs": 0,
+      "provider_calls": 0,
+      "self_cpu_seconds_before_final_write": 0.016000742000000012,
+      "wall_seconds_before_final_write": 0.017482348999692476
+    }
+  ],
+  "final_write_and_interpreter_tail_unmeasured": true,
+  "fixture_source_executions": 0,
+  "historical_ledger_rewritten": false,
+  "logs": {
+    "STDERR.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "STDOUT.log": {
+      "bytes": 1491,
+      "sha256": "896e75c466f65a286c55fbcaa2e4455592efb04ac7111b589f86181e850642e7"
+    }
+  },
+  "model_calls": 0,
+  "observer_self_cpu_seconds": 0.017671158000000003,
+  "passed": true,
+  "production_installation_performed": false,
+  "protocol": {
+    "bytes": 2571,
+    "sha256": "6cc4d4780f709d46057e1c73d57e07fa845d149fb5c8b568795e38d984055291"
+  },
+  "provider_calls": 0,
+  "real_account_reads": 0,
+  "schema": "hepta-kaggle-prospective-slug-offline-controls-v1",
+  "timed_out": false,
+  "waited_child_cpu_seconds": 0.166684,
+  "wall_seconds_before_final_write": 0.1937576660002378,
+  "whole_cpu_seconds_before_final_write": 0.184355158
+}

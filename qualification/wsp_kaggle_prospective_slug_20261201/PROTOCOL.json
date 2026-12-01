@@ -1,0 +1,66 @@
+{
+  "attempt_budget": 1,
+  "control_process_cpu_soft_hard_seconds": [
+    5,
+    6
+  ],
+  "control_process_wall_seconds": 10,
+  "controls": [
+    "new_request_accepts_provider_canonical_ref",
+    "legacy_unknown_is_never_rekeyed_or_resubmitted",
+    "new_unknown_keeps_bound_absence_observation",
+    "mismatched_ack_and_unknown_generation_remain_refused"
+  ],
+  "created_utc": "2026-12-01",
+  "fixture_source_executions": 0,
+  "live_ledger_mutation": false,
+  "model_calls": 0,
+  "new_generation": "canonical-truncated-stem-v2",
+  "original_source_identity": {
+    "bytes": 19006,
+    "sha256": "0efeea9fcb10350720b41e197ae70ff7a3c8907f4e741efa689681c24073ea35"
+  },
+  "private_inputs": 0,
+  "production_installation": false,
+  "provider_calls": 0,
+  "public_fixture_account": "tester",
+  "public_fixture_request": "abcdefghijklmnopq-test",
+  "remaining_limitations": [
+    "Provider behavior represented by the previously observed repeated-hyphen normalization; no new provider verification in these offline controls.",
+    "No claim that arbitrary provider naming transformations are normalized.",
+    "Existing UNKNOWN requests require separately authorized exact original ACK recovery; this prospective change does not alter them.",
+    "Full runtime CI and release gates are outside this focused offline adapter regression."
+  ],
+  "schema": "hepta-kaggle-prospective-slug-protocol-v1",
+  "scope": "future targetless requests only; preserve missing-tag legacy generation, strict ACK binding, and no replay",
+  "source_files": {
+    "deps/kaggle_jobs.py": {
+      "bytes": 66760,
+      "sha256": "5d509f9dff6498aadae56527752f70aeede62388f67b5e43605ede88c5fb85ef"
+    },
+    "deps/kaggle_transport.py": {
+      "bytes": 23691,
+      "sha256": "99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c"
+    },
+    "original/kaggle_create_only.py": {
+      "bytes": 19006,
+      "sha256": "0efeea9fcb10350720b41e197ae70ff7a3c8907f4e741efa689681c24073ea35"
+    },
+    "run_once.py": {
+      "bytes": 4833,
+      "sha256": "b4a688b29e9256c4013564a5d1d8398814221c758308fa0c845e7c4efe573955"
+    },
+    "source/controls.py": {
+      "bytes": 10526,
+      "sha256": "fb977ca188a8aa47b1559dad6e4bd8894280c97c0128db20a920c71429b038ce"
+    },
+    "source/kaggle_create_only.py": {
+      "bytes": 20433,
+      "sha256": "f13ec37599606245c8563b1e538f4575ea6299e1d5e081fd7092d59d339434e0"
+    }
+  },
+  "status": "FROZEN_FOR_ONE_OFFLINE_CONTROL_PROCESS",
+  "unknown_or_failure_replayed": false,
+  "whole_acceptance_cpu_seconds": 10,
+  "whole_acceptance_wall_seconds": 15
+}
