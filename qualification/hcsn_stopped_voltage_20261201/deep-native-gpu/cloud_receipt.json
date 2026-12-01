@@ -1,0 +1,70 @@
+{
+  "request": "hcsn-deep-native-terminal-gpu-20261201-v1",
+  "provider_request": "hc-e1187acf5bdd44d5952be06d2733f3658bfc2a03",
+  "router": "0.1.6-live-capacity+adoption-v1",
+  "kernel": 148707537,
+  "notebook_version": 1,
+  "source_sha256": "68bd6fa9c5f06ca417a3fe66c70ee8d0b0b80b3d8f642440444828520f3f83b9",
+  "wrapper_sha256": "f93e23167a63655702a57b8c295fc886fcf9a4f769a8580f8c651ba97f3c410b",
+  "private": true,
+  "network": false,
+  "timeout_seconds": 240,
+  "state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "T4",
+    "compute_succeeded": true,
+    "provider_terminal_state": "COMPLETE"
+  },
+  "events": [
+    {
+      "at": "2026-12-01T02:37:55.351262+00:00",
+      "event": "planned"
+    },
+    {
+      "at": "2026-12-01T02:39:37.282934+00:00",
+      "event": "execution_claimed"
+    },
+    {
+      "at": "2026-12-01T02:39:38.697426+00:00",
+      "event": "effect_intent_persisted",
+      "stage": "submit"
+    },
+    {
+      "at": "2026-12-01T02:39:45.319961+00:00",
+      "event": "effect_response_received",
+      "stage": "submit"
+    },
+    {
+      "at": "2026-12-01T02:39:57.047177+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-01T02:40:58.446957+00:00",
+      "event": "observed_original_binding"
+    },
+    {
+      "at": "2026-12-01T02:41:23.228453+00:00",
+      "event": "artifacts_verified_and_retained"
+    },
+    {
+      "at": "2026-12-01T02:41:23.241499+00:00",
+      "event": "complete_and_resources_reconciled"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 222,
+      "name": "hepta-execution-manifest.json",
+      "sha256": "36423acc71e5b98534b7bed1dfa49a26451beb551a76007e3048d179cbd9f94c"
+    },
+    {
+      "bytes": 17896,
+      "name": "result.json",
+      "sha256": "2579f9b835bf3f7f1287cb143c1b6365bc84821bb3a61ce990f48afb42ab95de"
+    }
+  ],
+  "missing": [],
+  "log_sha256": "387195183cafa3e56fbc07b8b7fa29ab50b024753959652e8a22a6ac3fd48b7a",
+  "dispatch_binding_reconciled": true
+}

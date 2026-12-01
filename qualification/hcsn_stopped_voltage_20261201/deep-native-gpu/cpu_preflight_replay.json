@@ -1,0 +1,470 @@
+{
+  "device": "CPU numerical preflight",
+  "source_artifact_sha256": "cbbef72d166bfc84c27f4e97c0f3618805b0f13b28a86cefc2c3363d2eab6bc8",
+  "held_signed_gap_definition": "method CE minus bp24 CE; negative favors method",
+  "maximum_gpu_to_native_metric_error": 1.7040535649215371e-12,
+  "groups": {
+    "32": {
+      "direct": {
+        "mean_CE": 0.5405934086891027,
+        "mean_NLL": 0.5386486294681938,
+        "mean_RMSE": 0.02402121112510728,
+        "median_fit_ms": 5.687349999789149,
+        "mean_signed_CE_gap": 0.0012467540830716217,
+        "max_signed_CE_gap": 0.0022727621703194645,
+        "at_most_1e_minus4": 0,
+        "absolute_within_1e_minus4": 0,
+        "median_paired_bp24_seconds_over_method": 3.4195607293453163
+      },
+      "direct_fisher2": {
+        "mean_CE": 0.5394157659544787,
+        "mean_NLL": 0.5373458628312702,
+        "mean_RMSE": 0.01263466710556593,
+        "median_fit_ms": 14.252667999244295,
+        "mean_signed_CE_gap": 6.91113484476702e-05,
+        "max_signed_CE_gap": 0.00014012782840699955,
+        "at_most_1e_minus4": 2,
+        "absolute_within_1e_minus4": 2,
+        "median_paired_bp24_seconds_over_method": 1.386890798958641
+      },
+      "bp24": {
+        "mean_CE": 0.539346654606031,
+        "mean_NLL": 0.5372769785991027,
+        "mean_RMSE": 0.011721960204802317,
+        "median_fit_ms": 19.447207494522445,
+        "mean_signed_CE_gap": 0.0,
+        "max_signed_CE_gap": 0.0,
+        "at_most_1e_minus4": 4,
+        "absolute_within_1e_minus4": 4,
+        "median_paired_bp24_seconds_over_method": 1.0
+      },
+      "bp6": {
+        "mean_CE": 0.5393445137945599,
+        "mean_NLL": 0.537293080830886,
+        "mean_RMSE": 0.011569513124362867,
+        "median_fit_ms": 5.112584491143934,
+        "mean_signed_CE_gap": -2.140811471096349e-06,
+        "max_signed_CE_gap": 0.00024709000433831285,
+        "at_most_1e_minus4": 3,
+        "absolute_within_1e_minus4": 1,
+        "median_paired_bp24_seconds_over_method": 3.8163327232136393
+      }
+    },
+    "2048": {
+      "direct": {
+        "mean_CE": 0.5389268105224695,
+        "mean_NLL": 0.5368848791998995,
+        "mean_RMSE": 0.0020293810349299667,
+        "median_fit_ms": 5.613555986201391,
+        "mean_signed_CE_gap": -6.606011626886232e-07,
+        "max_signed_CE_gap": 1.6811104208702687e-06,
+        "at_most_1e_minus4": 4,
+        "absolute_within_1e_minus4": 4,
+        "median_paired_bp24_seconds_over_method": 3.446397147780163
+      },
+      "direct_fisher2": {
+        "mean_CE": 0.5389269027061847,
+        "mean_NLL": 0.5368823304494688,
+        "mean_RMSE": 0.002069377071792675,
+        "median_fit_ms": 13.997261004988104,
+        "mean_signed_CE_gap": -5.684174474440695e-07,
+        "max_signed_CE_gap": 9.434928693874411e-08,
+        "at_most_1e_minus4": 4,
+        "absolute_within_1e_minus4": 4,
+        "median_paired_bp24_seconds_over_method": 1.3891405068147127
+      },
+      "bp24": {
+        "mean_CE": 0.5389274711236322,
+        "mean_NLL": 0.5368828894539444,
+        "mean_RMSE": 0.002110173467044084,
+        "median_fit_ms": 19.32875398779288,
+        "mean_signed_CE_gap": 0.0,
+        "max_signed_CE_gap": 0.0,
+        "at_most_1e_minus4": 4,
+        "absolute_within_1e_minus4": 4,
+        "median_paired_bp24_seconds_over_method": 1.0
+      },
+      "bp6": {
+        "mean_CE": 0.5389366888062361,
+        "mean_NLL": 0.5368896113691951,
+        "mean_RMSE": 0.0026505680037811597,
+        "median_fit_ms": 5.084085001726635,
+        "mean_signed_CE_gap": 9.217682603951394e-06,
+        "max_signed_CE_gap": 3.3502445545008364e-05,
+        "at_most_1e_minus4": 4,
+        "absolute_within_1e_minus4": 4,
+        "median_paired_bp24_seconds_over_method": 3.8314995298115413
+      }
+    }
+  },
+  "rows": {
+    "5503_32": {
+      "direct": {
+        "held_true_cross_entropy": 0.5255480179660725,
+        "oracle_entropy": 0.5238183128125515,
+        "excess_nats_per_outcome": 0.0017297051535209995,
+        "observed_held_nll": 0.524900054535528,
+        "probability_rmse": 0.024353106895458297,
+        "training_nll": 0.5238724648943045,
+        "seconds": 0.005810919014038518,
+        "gpu_metric_error": 1.240774843980219e-12,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": 0.001538162578359925
+      },
+      "direct_fisher2": {
+        "held_true_cross_entropy": 0.5240099292360043,
+        "oracle_entropy": 0.5238183128125515,
+        "excess_nats_per_outcome": 0.0001916164234527784,
+        "observed_held_nll": 0.5233532271800518,
+        "probability_rmse": 0.007709968460277341,
+        "training_nll": 0.522802971470434,
+        "seconds": 0.01430879399413243,
+        "gpu_metric_error": 3.5181232926895234e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": 7.384829170398177e-08
+      },
+      "bp24": {
+        "held_true_cross_entropy": 0.5239926887537317,
+        "oracle_entropy": 0.5238183128125515,
+        "excess_nats_per_outcome": 0.00017437594118019373,
+        "observed_held_nll": 0.5233066700879974,
+        "probability_rmse": 0.007378923113847567,
+        "training_nll": 0.5228165968886824,
+        "seconds": 0.022115353000117466,
+        "gpu_metric_error": 3.834901146637648e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": -1.7166633980880697e-05
+      },
+      "bp6": {
+        "held_true_cross_entropy": 0.5240193986941417,
+        "oracle_entropy": 0.5238183128125515,
+        "excess_nats_per_outcome": 0.00020108588159017948,
+        "observed_held_nll": 0.5233634366404477,
+        "probability_rmse": 0.007963163901973176,
+        "training_nll": 0.5229058126836017,
+        "seconds": 0.005398779991082847,
+        "gpu_metric_error": 4.814412757347952e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": 9.543306429105058e-06
+      }
+    },
+    "5503_2048": {
+      "bp24": {
+        "held_true_cross_entropy": 0.5238298694706595,
+        "oracle_entropy": 0.5238183128125515,
+        "excess_nats_per_outcome": 1.1556658107925166e-05,
+        "observed_held_nll": 0.5230854368201849,
+        "probability_rmse": 0.0018735583355019279,
+        "training_nll": 0.5241721350766082,
+        "seconds": 0.019321314990520477,
+        "gpu_metric_error": 5.296325444187344e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": 2.5168978012857224e-11
+      },
+      "bp6": {
+        "held_true_cross_entropy": 0.5238298694797628,
+        "oracle_entropy": 0.5238183128125515,
+        "excess_nats_per_outcome": 1.1556667211309879e-05,
+        "observed_held_nll": 0.5230854368239521,
+        "probability_rmse": 0.0018735587811654568,
+        "training_nll": 0.5241721350766083,
+        "seconds": 0.004951825016178191,
+        "gpu_metric_error": 5.296256055248305e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": 3.427236272557366e-11
+      },
+      "direct": {
+        "held_true_cross_entropy": 0.5238315505810803,
+        "oracle_entropy": 0.5238183128125515,
+        "excess_nats_per_outcome": 1.3237768528795435e-05,
+        "observed_held_nll": 0.5230869806487257,
+        "probability_rmse": 0.002004116904754255,
+        "training_nll": 0.5241723709233935,
+        "seconds": 0.005667297984473407,
+        "gpu_metric_error": 5.803617135480277e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": 1.6811355898482816e-06
+      },
+      "direct_fisher2": {
+        "held_true_cross_entropy": 0.5238299087699628,
+        "oracle_entropy": 0.5238183128125515,
+        "excess_nats_per_outcome": 1.1595957411292268e-05,
+        "observed_held_nll": 0.5230854759211917,
+        "probability_rmse": 0.0018757962926396123,
+        "training_nll": 0.5241721367217806,
+        "seconds": 0.013838115002727136,
+        "gpu_metric_error": 5.31536837114488e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": 3.9324472345114714e-08
+      }
+    },
+    "5701_32": {
+      "direct_fisher2": {
+        "held_true_cross_entropy": 0.5427695691892885,
+        "oracle_entropy": 0.5423727755399919,
+        "excess_nats_per_outcome": 0.0003967936492966784,
+        "observed_held_nll": 0.5392994820472028,
+        "probability_rmse": 0.011961429367101963,
+        "training_nll": 0.5386557728703975,
+        "seconds": 0.013847060996340588,
+        "gpu_metric_error": 2.0001361678012586e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": 1.2694169038152125e-07
+      },
+      "bp24": {
+        "held_true_cross_entropy": 0.5426529186048339,
+        "oracle_entropy": 0.5423727755399919,
+        "excess_nats_per_outcome": 0.0002801430648420311,
+        "observed_held_nll": 0.539191030639766,
+        "probability_rmse": 0.01001088278448912,
+        "training_nll": 0.538679630710878,
+        "seconds": 0.01916473900200799,
+        "gpu_metric_error": 5.382187751035161e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": -0.00011652364276426574
+      },
+      "bp6": {
+        "held_true_cross_entropy": 0.5429000086091722,
+        "oracle_entropy": 0.5423727755399919,
+        "excess_nats_per_outcome": 0.000527233069180344,
+        "observed_held_nll": 0.5394291087649653,
+        "probability_rmse": 0.013851162254101107,
+        "training_nll": 0.5387715088341186,
+        "seconds": 0.005021167016820982,
+        "gpu_metric_error": 3.2651485681878256e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": 0.0001305663615740471
+      },
+      "direct": {
+        "held_true_cross_entropy": 0.5430432322566363,
+        "oracle_entropy": 0.5423727755399919,
+        "excess_nats_per_outcome": 0.0006704567166444519,
+        "observed_held_nll": 0.5397997820879418,
+        "probability_rmse": 0.016072857819434176,
+        "training_nll": 0.5393000508225381,
+        "seconds": 0.0057045370049308985,
+        "gpu_metric_error": 7.719241912340635e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": 0.0002737900090381551
+      }
+    },
+    "5701_2048": {
+      "bp6": {
+        "held_true_cross_entropy": 0.542379583931055,
+        "oracle_entropy": 0.5423727755399919,
+        "excess_nats_per_outcome": 6.80839106315112e-06,
+        "observed_held_nll": 0.5390046025734809,
+        "probability_rmse": 0.0015657374394025265,
+        "training_nll": 0.5402905274221168,
+        "seconds": 0.005226935987593606,
+        "gpu_metric_error": 8.090277579808625e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": 3.368398200920275e-06
+      },
+      "direct": {
+        "held_true_cross_entropy": 0.5423749345238134,
+        "oracle_entropy": 0.5423727755399919,
+        "excess_nats_per_outcome": 2.1589838214985946e-06,
+        "observed_held_nll": 0.5390246072518279,
+        "probability_rmse": 0.0008833988214286861,
+        "training_nll": 0.5402888856796187,
+        "seconds": 0.005559813987929374,
+        "gpu_metric_error": 1.0935317321797422e-12,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": -1.2810090407322505e-06
+      },
+      "direct_fisher2": {
+        "held_true_cross_entropy": 0.5423763098050571,
+        "oracle_entropy": 0.5423727755399919,
+        "excess_nats_per_outcome": 3.5342650652747665e-06,
+        "observed_held_nll": 0.5390220948249721,
+        "probability_rmse": 0.0011261419892714848,
+        "training_nll": 0.540288676628938,
+        "seconds": 0.014156407007249072,
+        "gpu_metric_error": 1.0094579252356572e-12,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": 9.427220304392137e-08
+      },
+      "bp24": {
+        "held_true_cross_entropy": 0.5423762154557702,
+        "oracle_entropy": 0.5423727755399919,
+        "excess_nats_per_outcome": 3.4399157783360224e-06,
+        "observed_held_nll": 0.5390215105734465,
+        "probability_rmse": 0.0011108654986055767,
+        "training_nll": 0.5402886629802988,
+        "seconds": 0.019278604013379663,
+        "gpu_metric_error": 1.0372507974060197e-12,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": -7.708389482274924e-11
+      }
+    },
+    "5869_32": {
+      "bp24": {
+        "held_true_cross_entropy": 0.5312521332144122,
+        "oracle_entropy": 0.5310111721275032,
+        "excess_nats_per_outcome": 0.00024096108690907503,
+        "observed_held_nll": 0.5286450927871426,
+        "probability_rmse": 0.009423028527242198,
+        "training_nll": 0.5301025046362375,
+        "seconds": 0.01890865500899963,
+        "gpu_metric_error": 4.885970100731996e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": -2.413395752909331e-06
+      },
+      "bp6": {
+        "held_true_cross_entropy": 0.5311004789629934,
+        "oracle_entropy": 0.5310111721275032,
+        "excess_nats_per_outcome": 8.930683549024376e-05,
+        "observed_held_nll": 0.5285031011161643,
+        "probability_rmse": 0.005747277732767758,
+        "training_nll": 0.53020891259192,
+        "seconds": 0.005054749984992668,
+        "gpu_metric_error": 9.007881246470006e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": -0.0001540676471717406
+      },
+      "direct": {
+        "held_true_cross_entropy": 0.532020744512236,
+        "oracle_entropy": 0.5310111721275032,
+        "excess_nats_per_outcome": 0.0010095723847328708,
+        "observed_held_nll": 0.529623255067668,
+        "probability_rmse": 0.019388446271419255,
+        "training_nll": 0.530914083823236,
+        "seconds": 0.005635125999106094,
+        "gpu_metric_error": 1.1213113770836003e-12,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": 0.0007661979020708864
+      },
+      "direct_fisher2": {
+        "held_true_cross_entropy": 0.5312545597130687,
+        "oracle_entropy": 0.5310111721275032,
+        "excess_nats_per_outcome": 0.0002433875855655243,
+        "observed_held_nll": 0.5286471197653818,
+        "probability_rmse": 0.00946451366715674,
+        "training_nll": 0.5301024808757311,
+        "seconds": 0.015066476014908403,
+        "gpu_metric_error": 5.020445864589718e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": 1.3102903539952138e-08
+      }
+    },
+    "5869_2048": {
+      "direct": {
+        "held_true_cross_entropy": 0.5310320237040839,
+        "oracle_entropy": 0.5310111721275032,
+        "excess_nats_per_outcome": 2.0851576580716014e-05,
+        "observed_held_nll": 0.5284856977631573,
+        "probability_rmse": 0.0028054443405685562,
+        "training_nll": 0.5282906507467495,
+        "seconds": 0.005428466014564037,
+        "gpu_metric_error": 8.726431036110149e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": -3.225772554626971e-07
+      },
+      "direct_fisher2": {
+        "held_true_cross_entropy": 0.5310315179651552,
+        "oracle_entropy": 0.5310111721275032,
+        "excess_nats_per_outcome": 2.0345837652091525e-05,
+        "observed_held_nll": 0.5284801265459047,
+        "probability_rmse": 0.0027722141107234866,
+        "training_nll": 0.5282904449582646,
+        "seconds": 0.013591848983196542,
+        "gpu_metric_error": 9.47956990682286e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": -8.283161840871855e-07
+      },
+      "bp24": {
+        "held_true_cross_entropy": 0.5310333108541039,
+        "oracle_entropy": 0.5310111721275032,
+        "excess_nats_per_outcome": 2.213872660072891e-05,
+        "observed_held_nll": 0.5284824905471326,
+        "probability_rmse": 0.0029030479328572647,
+        "training_nll": 0.5282906982012684,
+        "seconds": 0.01933619298506528,
+        "gpu_metric_error": 9.708648815442977e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": 9.645727645501978e-07
+      },
+      "bp6": {
+        "held_true_cross_entropy": 0.5310668132996489,
+        "oracle_entropy": 0.5310111721275032,
+        "excess_nats_per_outcome": 5.564117214573727e-05,
+        "observed_held_nll": 0.5285262864475921,
+        "probability_rmse": 0.0046097685445977785,
+        "training_nll": 0.5283040142284906,
+        "seconds": 0.0050052760052494705,
+        "gpu_metric_error": 1.0501885819302892e-12,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": 3.446701830955856e-05
+      }
+    },
+    "6113_32": {
+      "bp6": {
+        "held_true_cross_entropy": 0.5593581689119325,
+        "oracle_entropy": 0.5584536050469464,
+        "excess_nats_per_outcome": 0.0009045638649860521,
+        "observed_held_nll": 0.5578766768019666,
+        "probability_rmse": 0.018716448608609427,
+        "training_nll": 0.5688899006637957,
+        "seconds": 0.005170418997295201,
+        "gpu_metric_error": 1.5112043560971955e-12,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": -0.0002694444757792569
+      },
+      "direct": {
+        "held_true_cross_entropy": 0.5617616400214658,
+        "oracle_entropy": 0.5584536050469464,
+        "excess_nats_per_outcome": 0.0033080349745193693,
+        "observed_held_nll": 0.5602714261816373,
+        "probability_rmse": 0.0362704335141174,
+        "training_nll": 0.5693939290002482,
+        "seconds": 0.005670162994647399,
+        "gpu_metric_error": 1.476319066995302e-12,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": 0.0021340266337540603
+      },
+      "direct_fisher2": {
+        "held_true_cross_entropy": 0.5596290056795533,
+        "oracle_entropy": 0.5584536050469464,
+        "excess_nats_per_outcome": 0.0011754006326069044,
+        "observed_held_nll": 0.5580836223324442,
+        "probability_rmse": 0.021402756927727678,
+        "training_nll": 0.5687631736768651,
+        "seconds": 0.01419654200435616,
+        "gpu_metric_error": 1.7040535649215371e-12,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": 1.3922918415953944e-06
+      },
+      "bp24": {
+        "held_true_cross_entropy": 0.5594888778511463,
+        "oracle_entropy": 0.5584536050469464,
+        "excess_nats_per_outcome": 0.0010352728041999049,
+        "observed_held_nll": 0.5579651208815052,
+        "probability_rmse": 0.02007500639363038,
+        "training_nll": 0.5687851830471522,
+        "seconds": 0.0197296759870369,
+        "gpu_metric_error": 1.5474982406615823e-12,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": -0.00013873553656540416
+      }
+    },
+    "6113_2048": {
+      "direct_fisher2": {
+        "held_true_cross_entropy": 0.5584698742845637,
+        "oracle_entropy": 0.5584536050469464,
+        "excess_nats_per_outcome": 1.6269237617327903e-05,
+        "observed_held_nll": 0.5569416245058063,
+        "probability_rmse": 0.0025033558945361163,
+        "training_nll": 0.5564178191961743,
+        "seconds": 0.01419504900695756,
+        "gpu_metric_error": 1.0939036135249047e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": -6.143931685631543e-07
+      },
+      "bp24": {
+        "held_true_cross_entropy": 0.5584704887139952,
+        "oracle_entropy": 0.5584536050469464,
+        "excess_nats_per_outcome": 1.6883667048772644e-05,
+        "observed_held_nll": 0.5569421198750134,
+        "probability_rmse": 0.002553222101211566,
+        "training_nll": 0.5564176937569548,
+        "seconds": 0.019618154998170212,
+        "gpu_metric_error": 2.0825875746144362e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": 3.62628815864241e-11
+      },
+      "bp6": {
+        "held_true_cross_entropy": 0.5584704885144778,
+        "oracle_entropy": 0.5584536050469464,
+        "excess_nats_per_outcome": 1.6883467531370044e-05,
+        "observed_held_nll": 0.5569421196317553,
+        "probability_rmse": 0.002553207249958876,
+        "training_nll": 0.5564176937569616,
+        "seconds": 0.005162893998203799,
+        "gpu_metric_error": 2.0869113728783084e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": -1.6325452101284554e-10
+      },
+      "direct": {
+        "held_true_cross_entropy": 0.5584687332809004,
+        "oracle_entropy": 0.5584536050469464,
+        "excess_nats_per_outcome": 1.5128233953998205e-05,
+        "observed_held_nll": 0.5569422311358867,
+        "probability_rmse": 0.0024245640729683693,
+        "training_nll": 0.5564180720045377,
+        "seconds": 0.005727420997573063,
+        "gpu_metric_error": 1.1969808824674466e-13,
+        "signed_held_CE_gap_vs_original_CPU_LBFGSB": -1.7553968318928526e-06
+      }
+    }
+  }
+}
