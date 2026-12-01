@@ -76,3 +76,37 @@ The production qualification.rs was byte-identical before and after fix/fmt. Onl
 - Candidate raw test log: 51865 bytes, SHA256 **4c053238507b48651fb3317e0f911fd2e484ac517afb19d33c5874a60faefae1**
 
 The complete archive was retrieved and its measured Git blob matched GitHub's binary blob. It includes no build target. The complete original ARM retry failure and flaky target log is independently retained in PR #7752.
+
+## Subsequent original-package qualification on Linux and macOS ARM
+
+The independent GitHub Actions run [46553070114](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46553070114) tested source **68a97e98ba5dad497f8d3efa4b2e20bed2a2a20b** in both original workspaces with ordinary full-package scheduling and zero retries. It did not use the serial Desktop operator override above.
+
+| Observed result | Ubuntu Linux job 142321160312 | macOS 15 ARM job 142321159937 |
+| --- | --- | --- |
+| Native package | 123 passed, 1 preexisting ignored child helper | 123 passed, 1 preexisting ignored child helper |
+| Nextest execution | 29.074 seconds | 23.914 seconds |
+| Real 513-append boundary case | 26.043 seconds | 19.591 seconds |
+| Warm-history corruption and same-sequence retry | 0.180 seconds | 0.119 seconds |
+| Build plus test wall time | 282.2467856 seconds | 469.508412542 seconds |
+| Build plus test child CPU | 531.362913 seconds | 823.624269 seconds |
+| Scoped fix wall time | 97.963453606 seconds | 219.465878167 seconds |
+| Final format / diff check | Both exit 0 | Both exit 0 |
+| Whole workflow job conclusion | Success | Success |
+
+The existing full ARM Bazel failure was a 300-second timeout in this boundary method. This actual ARM package run now completes the same method in 19.591 seconds, with its 513 real signed appends, exact successful 512-reference retrieval, explicit over-limit error and original authentication checks retained. The timeout and assertions were not weakened. This is concrete qualification of the repaired case and package on ARM; it is not a claim that the separate complete Bazel run has been rerun successfully. The original full failure and unrelated flaky targets remain preserved in PR #7752.
+
+Both jobs ran original `just test --locked -p codex-hepta-evidence --retries 0`, then scoped `just fix`, explicit-base `just fmt` and `git diff --check`. Their complete emitted formatted files were individually stored as Git blobs and equal the final source **85e574c69c51d64324cda2b6987199d68ebb3204**: production **96a2e70141900db02cadfde08c208294d8618068**, tests **c08f223f4371f989898ba5f8ee6ae0d7de5f71cb**. The two platforms' final patches are also byte-identical. No post-format rerun is inferred from those byte comparisons.
+
+### Permanent cross-platform raw evidence
+
+[CROSS_PLATFORM_ACTIONS.tar.xz](CROSS_PLATFORM_ACTIONS.tar.xz) contains the two original downloaded Actions artifact ZIPs, both complete decoded job logs and a per-entry SHA256 index. Accepted archive job **1a22f760b10-4d5a-3d7** downloaded each artifact and checked its exact published size and SHA256 before archiving.
+
+- Archive bytes: **115776**
+- Archive SHA256: **f745cc595404163b1314413170a1978703e1e0a5020703784b2f83c4c6997ba8**
+- Archive Git blob: **cb499477d84640f184755037cdfb79063f868adc**
+- Linux original artifact **15443811538**: 62589 bytes, SHA256 **c8e13a03a30aea7e9dde7761cd9f4842905fa5f43c05760eb5e68cc5c35e9ca7**
+- ARM original artifact **15446037036**: 60930 bytes, SHA256 **e60fcdf8aaadf959abf430db9c63aa9d8944b36847a84eb7559cad6b6afc4629**
+- Linux complete decoded job log: 207975 UTF-8 bytes, SHA256 **ccbf546c7e6256b9c0915a136a2cdcb0d4ad53a22f84780446e1b5ecb0b3e517**
+- ARM complete decoded job log: 204588 UTF-8 bytes, SHA256 **ad8a24998135236848fa225c8f9561ed59b2e36dabd63cabf1349b2dc9c12bd0**
+
+The original artifact ZIPs retain all source-before/source-after files, source identities, command cost records, final binary patch and full command logs. The original Desktop archive and its setup failure remain unchanged alongside this additional evidence.
