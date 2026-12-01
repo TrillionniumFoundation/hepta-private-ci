@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.public-openwsp-audit.provenance.v1",
+  "base_repository_commit": "a50fce5fce9a09bfc276b37dcb9f56bd179d8ab4",
+  "upstream": {
+    "repository": "MoreiraP12/OpenWSP",
+    "commit": "e2e6ba0828730b006d80764fe922c226f7729013",
+    "path": "results/paper_v8.json",
+    "git_blob": "0c8fbe1249463e31297579fb94992d70943fa2fa",
+    "bytes": 203635,
+    "sha256": "6940a112505158d5b9b9199467a6cf9eedd59e7d92fcddddbc34b2516b4e0b4c"
+  },
+  "auditor": {
+    "path": "audit_published_results.py",
+    "bytes": 8853,
+    "sha256": "eaeca29acfbbbbe7c025f16e26f49a0addd2ca638b2d438a0374c6be29d0bc7a"
+  },
+  "actual_result": {
+    "path": "RESULT.json",
+    "bytes": 57713,
+    "sha256": "e8a1558e08a85dd90d923b1f5bcf301b59fd8d8fd6b7be028e5e502a3e52f40f"
+  },
+  "actual_owner_receipt": {
+    "path": "OWNER.json",
+    "bytes": 785,
+    "sha256": "38cf66b7547012c64a1e75a2c8571830ad41db88ae613da4196af885f601bd14"
+  },
+  "private_execution_wrapper": {
+    "copied_into_public_directory": false,
+    "source_sha256": "3199079a5485bf1c161bfb676139ba0592ae27a5d6dcc9d3f321266821c49c75",
+    "protocol_sha256": "41f3326d861d0be2db9886f262ce6d3c6f790d35470d8f06d9b381f67def299c",
+    "source_bytes": 5738,
+    "protocol_bytes": 2174
+  },
+  "independent_arithmetic_crosscheck": {
+    "complete_setting_comparisons": 14,
+    "max_absolute_difference": 1.4210854715202004e-14,
+    "rows": [
+      {
+        "id": "gpt-6.1-sol",
+        "difference": 0
+      },
+      {
+        "id": "claude-opus-5-5",
+        "difference": 1.4210854715202004e-14
+      },
+      {
+        "id": "claude-opus-5-5-high",
+        "difference": 7.105427357601002e-15
+      },
+      {
+        "id": "claude-sonnet-5-5-high",
+        "difference": 7.105427357601002e-15
+      },
+      {
+        "id": "gpt-6.1-terra",
+        "difference": 7.105427357601002e-15
+      },
+      {
+        "id": "claude-sonnet-5-5",
+        "difference": 1.7763568394002505e-15
+      },
+      {
+        "id": "claude-haiku-5-5",
+        "difference": 5.329070518200751e-15
+      },
+      {
+        "id": "claude-haiku-5-5-high",
+        "difference": 1.7763568394002505e-15
+      },
+      {
+        "id": "qwen3.8-27b",
+        "difference": 1.7763568394002505e-15
+      },
+      {
+        "id": "gpt-6-luna",
+        "difference": 8.881784197001252e-16
+      },
+      {
+        "id": "minimax-m2.7",
+        "difference": 8.881784197001252e-16
+      },
+      {
+        "id": "deepseek-v4-flash",
+        "difference": 8.881784197001252e-16
+      },
+      {
+        "id": "inkling-2-mini",
+        "difference": 8.881784197001252e-16
+      },
+      {
+        "id": "qwen3.8-27b-nothink",
+        "difference": 8.881784197001252e-16
+      }
+    ],
+    "scope": "Independent V8 ordinary summation versus Python exact Fraction-of-parsed-binary64 summation; not independent raw-answer rescoring."
+  },
+  "privacy_scope": "Only public upstream score-derived data and public-safe executable source. No private checkpoints, host paths, account identities or credentials."
+}
