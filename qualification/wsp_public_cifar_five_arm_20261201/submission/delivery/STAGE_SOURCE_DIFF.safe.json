@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.cifar5.stage-source-difference.v1",
+  "original": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "ref": "c08b1194d27e99650326e78c9e379dfccc2651da",
+    "path": "qualification/wsp_retained_terminal_compat_20261201/submission/stage_preparer.py",
+    "bytes": 4873,
+    "sha256": "723adaabe4bc25575660016e2a5a0b36f189a87b3f38d1bce2eec2d228f86380"
+  },
+  "result": {
+    "bytes": 4747,
+    "sha256": "18a949a09528f4fcd1f828f0a21067427b8970903ecc610bc74d8bd89f09b073"
+  },
+  "scope": "Exact6 instead of old Dataset-specific7, fixed new identity/paths/pins/census and receipt labels. No stage algorithm, resource, authorization or filesystem guard change.",
+  "replacements": [
+    {
+      "before": "/tmp/hepta_fresh5_legacy_terminal235_account_entry_20261201.zip",
+      "after": "/tmp/hepta_public_cifar_five_arm_account_entry_20261201_v1.zip"
+    },
+    {
+      "before": "/tmp/hepta_fresh5_legacy_terminal235_account_entry_20261201",
+      "after": "/tmp/hepta_public_cifar_five_arm_account_entry_20261201_v1"
+    },
+    {
+      "before": "{'bytes': 610108, 'sha256': 'e3c4663eb9a08fe0dbfbe3bb720c62fb01d4492817acfcf55185bf893525b8c2'}",
+      "after": "{'bytes': 290806, 'sha256': 'f4fa99cdbfd87e7801fa2988bda8247924da592a38d3de2addfecdf842bc1481'}"
+    },
+    {
+      "before": "{'bytes': 2174, 'sha256': '09ab5122e8b04894533542749d83f8c1d869fea3d6acb8e931f2293490385c99'}",
+      "after": "{'bytes': 1573, 'sha256': 'b9f31ffc418814695c2228234d8d31cee7e003b2a53cf97cbd85908edf7eda55'}"
+    },
+    {
+      "before": "wsp-fresh5-legacy-terminal235-retained32-4cbd-v1",
+      "after": "wsp-public-cifar-five-arm-20261201-4cbd-v1"
+    },
+    {
+      "before": "'kaggle_create_only.py', 'payload.py', 'DATASET_BINDING.private.json'",
+      "after": "'kaggle_create_only.py', 'payload.py'"
+    },
+    {
+      "before": "len(z.namelist()) == 7",
+      "after": "len(z.namelist()) == 6"
+    },
+    {
+      "before": "exact seven stage files",
+      "after": "exact six stage files"
+    },
+    {
+      "before": "== 896491",
+      "after": "== 474746"
+    },
+    {
+      "before": "FROZEN_FOR_ONE_PRIVATE_LEGACY_TERMINAL_KAGGLE_REQUEST",
+      "after": "FROZEN_FOR_ONE_PUBLIC_CIFAR_KAGGLE_REQUEST"
+    },
+    {
+      "before": "one frozen compatibility request",
+      "after": "one frozen public CIFAR request"
+    },
+    {
+      "before": "    expected['DATASET_BINDING.private.json'] = p['dataset_binding']\n",
+      "after": ""
+    },
+    {
+      "before": "hepta-legacy-terminal235-source-stage-v1",
+      "after": "hepta-public-cifar5-source-stage-v1"
+    },
+    {
+      "before": "'private_array_decodes': 0",
+      "after": "'endpoint_array_decodes': 0"
+    }
+  ],
+  "prior_read_error": {
+    "ref": "c08b1194d27e99650326e78c9e379dfccc2651da",
+    "path": "qualification/wsp_retained_terminal_compat_20261201/submission/delivery/stage_preparer.py",
+    "error": "GitHub NOT_FOUND404",
+    "corrected_from_sender_source_catalog": true,
+    "source_execution": 0
+  }
+}
