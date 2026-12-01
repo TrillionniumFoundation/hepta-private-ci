@@ -1,0 +1,219 @@
+{
+  "schema": "hepta-native-dyadic-reserve-public-control-protocol-v1",
+  "status": "DRAFT_NOT_AUTHORIZED_NOT_RUN",
+  "toolchain": "1.100.0",
+  "execution_ref": "refs/heads/research/wsp-native-dyadic-reserve-public-qualify-20261201-4cbd",
+  "mathematical_source_commit": "PENDING_PREASSERT_SOURCE_COMMIT",
+  "executable_sources": {
+    "src/lib.rs": {
+      "bytes": 1233,
+      "sha256": "fd8dcd80f567482d7b3460b0b5d9881544525f634620004a573a43b437584ba6"
+    },
+    "src/reserve.rs": {
+      "bytes": 7952,
+      "sha256": "51eb1ed90365d392f75077af484a83477f1d45d7da751651b4f5dc7d55e9a985"
+    },
+    "src/wide_dyadic.rs": {
+      "bytes": 13703,
+      "sha256": "b32551ec27d86037f0cfa712fab47dd7673c7dd32b832a05bdaee97f31acd2dd"
+    },
+    "src/lib_tests.rs": {
+      "bytes": 10187,
+      "sha256": "0f36835c9bea26f6c07cae72cfb66ba91f6ebd90a8163848eefe18c144c1d252"
+    },
+    "run_official.py": {
+      "bytes": 27861,
+      "sha256": "cbae1c14b8be7c0a96acd476722dc38c486c409f7c8a00fe4fdca633236ad612"
+    }
+  },
+  "dependency_sources": {},
+  "test_names_in_order": [
+    "lib_tests::exact_boundary_domain_and_failure_prefixes",
+    "lib_tests::original_public_aggregate_conditional_crosscheck"
+  ],
+  "source_derived_census": {
+    "tests": 2,
+    "decision_records": 7,
+    "dyadic_records": 12,
+    "work_records": 4,
+    "separate_failed_work_records": 2,
+    "main_operations": "observed from exact returned native records",
+    "main_work_all_attempts_returned": true,
+    "nonfinite_failure_one_unreturned_arithmetic_attempt": true,
+    "zero_budget_one_attempt_zero_return": true,
+    "old_controls": 0,
+    "private_inputs": 0,
+    "preassert_raw_API_results": 12,
+    "preassert_raw_comparison_results": 7,
+    "preassert_raw_Work_snapshots": 19,
+    "additional_control_cases": 0
+  },
+  "scalar_limits_per_Work": {
+    "canonical_magnitude_bits": 8192,
+    "absolute_exponent": 8192,
+    "operation_attempts": 50000,
+    "limb_iterations": 1000000,
+    "zero_budget_fixture_operation_attempt_limit": 0
+  },
+  "limits": {
+    "controlled_CPU_seconds": 200,
+    "controlled_wall_seconds": 420,
+    "single_process_address_space_bytes": 1073741824,
+    "build_control_single_file_bytes": 134217728,
+    "artifact_bytes": 16777216
+  },
+  "phase_caps": {
+    "rustc_version": {
+      "cpu": 5,
+      "wall": 10,
+      "count": 1
+    },
+    "single_test_build": {
+      "cpu": 90,
+      "wall": 180,
+      "commands": 1
+    },
+    "each_control": {
+      "cpu": 20,
+      "wall": 60,
+      "count": 2,
+      "FSIZE": 16777216
+    },
+    "per_command": "minimum phase allowance and remaining cumulative allowance; CPU soft is integer ceil with +1 hard margin"
+  },
+  "budget_scope": "Observed self plus waited children CPU and monotonic wall, including source/compiler admission, one version command, one build, two controls, source/compiler rechecks, member hashes, compression, full ZIP read and SHA. Not instantaneous global-tree quota or P_ALL. Python startup/import and final receipt/stdout/upload/exit tails UNKNOWN.",
+  "installed_compiler": {
+    "automatic_install": false,
+    "rustup_shim": false,
+    "fallback": false,
+    "rustc_literal_command": "/home/runner/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc",
+    "rustc_expected_whole_file": {
+      "bytes": 647568,
+      "sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0"
+    },
+    "rustc_expected_verbose_stdout": {
+      "bytes": 198,
+      "sha256": "be69adad9137eaa0bdac1dd07e2fe286b1831fc8bad193ea27806ca0c7c8e7c6"
+    },
+    "release": "1.100.0",
+    "rustc_commit": "0ef1bc386059596dada8fb65b50425aab2ea637a",
+    "host": "x86_64-unknown-linux-gnu",
+    "LLVM": "23.1.5",
+    "whole_compiler_library_closure_proven": false,
+    "Runtime_1_95_ABI_or_production_qualification": false,
+    "prior_compiler_evidence": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "59df0481cbb95242afa32adbadf5693ae3ba75db",
+      "path": "qualification/wsp_bundle_planner_20261201/COMPILER_SOURCE_EVIDENCE.json",
+      "bytes": 3415,
+      "sha256": "4271b6dcaacdecb3dbf8eddf6ad7c09f8de75627aa2f203c8ce07967cc5fef34"
+    },
+    "prior_actual_run": 46683247435,
+    "prior_actual_job": 142770101496,
+    "published_runner_image": {
+      "repository": "actions/runner-images",
+      "commit": "b5fe94923bb682f9054a06b78ec6cc91340aaf8d",
+      "image": "Ubuntu 24.04",
+      "version": "20261122.23.1",
+      "future_physical_runner_pinned": false
+    },
+    "future_workflow_label": "ubuntu-24.04",
+    "Cargo_invoked": false,
+    "Cargo_manifests_authenticated_as_metadata": false,
+    "prior_actual_scope": "Hepta33 two public controls and ordinary owner, not these new reserve controls"
+  },
+  "build": {
+    "mode": "direct installed rustc standalone crate",
+    "commands": 1,
+    "edition": "2021",
+    "source": "src/lib.rs",
+    "crate_name": "hepta_native_dyadic_reserve_public",
+    "flags": [
+      "--edition=2021",
+      "--target=x86_64-unknown-linux-gnu",
+      "-Copt-level=3",
+      "-Ccodegen-units=1",
+      "-Clto=off",
+      "-Cdebug-assertions=off",
+      "-Coverflow-checks=off",
+      "-Cdebuginfo=0",
+      "-Cpanic=unwind",
+      "--emit=link"
+    ],
+    "external_dependencies": 0,
+    "Cargo_processes": 0,
+    "toolchain_installations": 0,
+    "ELF_max_bytes": 8388608,
+    "full_ELF_retained": true
+  },
+  "environment": {
+    "platform": "Linux x86_64",
+    "child_keys": [
+      "PATH",
+      "HOME",
+      "LANG",
+      "LC_ALL"
+    ],
+    "inherited_RUSTFLAGS_or_compiler_wrappers": false,
+    "provider_or_GitHub_tokens_passed": false,
+    "whole_toolchain_dependency_closure_certified": false
+  },
+  "scope": {
+    "pure_signed_dyadic_condition": true,
+    "source_semantics": "N=(2^53-98)*s+98*(B0-D)>0 and G=(2^53-98)*MAXF64-2^53*(51B0+98*2^-1074)>0 with0<=D<=B0",
+    "original_public_aggregate_crosscheck_only": true,
+    "private_weight_H_matrix_graph_reads": 0,
+    "source_RN49_profile_requalified": false,
+    "original_inner_or_R0_acceptance_modified": false,
+    "Runtime_registered_callsite_changed": false,
+    "Runtime1_95_or_all_feature_qualification": false,
+    "model_or_NDU_new_evaluation": false,
+    "production_adoption": false
+  },
+  "parent_owner": {
+    "commit": "2dfffc042af08e8fa4357a61ce12eb53b83b6c46",
+    "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/public_qualification_v1/run_official.py",
+    "bytes": 24132,
+    "sha256": "fc23af3457f5e32c2c3441bf3a09bf63f0d14b0ccb51a06e7728dee15e4c70c2",
+    "command_supervision_budget_collection_algorithms_unchanged": true,
+    "changes": [
+      "module/source and exact2test identity",
+      "reserve JSON record parser and fixed19 preassert raw Result/Work snapshots",
+      "new declared counters/scope",
+      "edition2021 matches standalone Cargo metadata"
+    ]
+  },
+  "success_requires": [
+    "Frozen protocol and exact5executable pins",
+    "official repository/ref/run_number1/attempt1",
+    "installed driver whole hash and verbose version identity",
+    "one build90CPU180wall and2fixed native tests20CPU60wall each",
+    "native assertions, all7decisions/12dyadics/4Work records, and19complete preassert Result/Work pairs in scope",
+    "source/compiler unchanged",
+    "whole200CPU420wall16MiB archive measured after complete hash",
+    "official terminal success and independent complete CRC/SHA/readback"
+  ],
+  "failure_policy": "No retry, source repair, changed cap, alternate compiler, installation, added control or fallback is authorized. Preserve original failure and cost prefixes. Unknown compiler/command writer remains UNKNOWN and is not traversed for packaging. Nothing deleted.",
+  "control_recording": {
+    "original_stdout_stderr": true,
+    "parsed_records_exact_original_JSON": true,
+    "word_scopes_not_upgraded": true,
+    "known_leaf_failed_prefix_retained": true,
+    "unknown_nonleaf_writer_not_traversed": true,
+    "preassert_raw_Result_and_Work_flushed": true,
+    "preassert_raw_Work_snapshots_cumulative_not_additive": true
+  },
+  "proposed_workflow": {
+    "path": "workflow.DRAFT.yml",
+    "bytes": 1869,
+    "sha256": "7f2272d91408b9ecb61d0ede801d394ed427bdee19b6ec350c58814146b73406",
+    "inert": true,
+    "active_path": ".github/workflows/native-dyadic-reserve-public-once-20261201.yml"
+  },
+  "execution_to_date": {
+    "compiler_observations": 0,
+    "builds": 0,
+    "controls": 0,
+    "private_inputs": 0
+  }
+}

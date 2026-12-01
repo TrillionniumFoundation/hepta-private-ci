@@ -584,7 +584,7 @@ diff --git a/qualification/renewal_dyadic_endpoint_reserve_20261201/src/lib_test
 new file mode 100644
 --- /dev/null
 +++ b/qualification/renewal_dyadic_endpoint_reserve_20261201/src/lib_tests.rs
-@@ -0,0 +1,233 @@
+@@ -0,0 +1,250 @@
 +// Copyright 2026 Muvon Un Limited
 +// Copyright 2026 TrillionniumFoundation
 +// SPDX-License-Identifier: Apache-2.0
@@ -617,6 +617,17 @@ new file mode 100644
 +fn integer(value: i64, work: &mut Work) -> Dyadic {
 +	Dyadic::from_scaled_i64(value, 0, work).unwrap()
 +}
++fn emit_return<T: core::fmt::Debug, E: core::fmt::Debug>(
++	name: &str,
++	returned: &Result<T, E>,
++	work: &Work,
++) {
++	println!("RESERVE_RAW_RETURN {} {:?}", name, returned);
++	println!("RESERVE_RAW_WORK {} {:?}", name, work);
++	use std::io::Write;
++	std::io::stdout().flush().unwrap();
++}
++
 +fn emit_dyadic(name: &str, value: &Dyadic) {
 +	let (negative, exponent, limbs) = value.components();
 +	println!(
@@ -714,40 +725,42 @@ new file mode 100644
 +			&expected_negative,
 +		),
 +	] {
-+		let certificate = inspect_saved_scalars(&k, &zero, slack, &mut w).unwrap();
++		let returned = inspect_saved_scalars(&k, &zero, slack, &mut w);
++		emit_return(name, &returned, &w);
++		let certificate = returned.unwrap();
 +		assert_eq!(certificate.status(), status);
 +		assert_eq!(certificate.cleared_reserve(), Some(expected_n));
-+		assert_eq!(
-+			certificate.cleared_finite_margin().unwrap().compare(&zero, &mut w).unwrap(),
-+			Ordering::Greater
-+		);
++		let order = certificate.cleared_finite_margin().unwrap().compare(&zero, &mut w);
++		emit_return(&format!("{name}.finite_margin_order"), &order, &w);
++		assert_eq!(order.unwrap(), Ordering::Greater);
 +		assert!(!certificate.external_premises_authenticated());
 +		assert!(!certificate.original_acceptance_modified());
 +		emit_certificate(name, &certificate);
 +	}
 +
 +	let outside = k.add(&one, &mut w).unwrap();
-+	let rejected = inspect_saved_scalars(&k, &outside, &zero, &mut w).unwrap();
++	let returned = inspect_saved_scalars(&k, &outside, &zero, &mut w);
++	emit_return("outside_budget", &returned, &w);
++	let rejected = returned.unwrap();
 +	assert_eq!(rejected.status(), BoundStatus::OutsideCoordinateBudget);
 +	assert!(rejected.cleared_reserve().is_none());
 +	emit_certificate("outside_budget", &rejected);
 +
 +	let negative = integer(-1, &mut w);
-+	assert_eq!(
-+		inspect_saved_scalars(&negative, &zero, &zero, &mut w).unwrap_err(),
-+		InputRefusal::NegativeB0
-+	);
-+	assert_eq!(
-+		inspect_saved_scalars(&one, &negative, &zero, &mut w).unwrap_err(),
-+		InputRefusal::NegativeD
-+	);
++	let returned = inspect_saved_scalars(&negative, &zero, &zero, &mut w);
++	emit_return("negative_B0", &returned, &w);
++	assert_eq!(returned.unwrap_err(), InputRefusal::NegativeB0);
++	let returned = inspect_saved_scalars(&one, &negative, &zero, &mut w);
++	emit_return("negative_D", &returned, &w);
++	assert_eq!(returned.unwrap_err(), InputRefusal::NegativeD);
 +	let maximum = Dyadic::from_f64_word(0x7fef_ffff_ffff_ffff, &mut w).unwrap();
-+	let overflow = inspect_saved_scalars(&maximum, &zero, &zero, &mut w).unwrap();
++	let returned = inspect_saved_scalars(&maximum, &zero, &zero, &mut w);
++	emit_return("positive_gap_but_finite_guard_failed", &returned, &w);
++	let overflow = returned.unwrap();
 +	assert_eq!(overflow.status(), BoundStatus::FiniteRangeNotEstablished);
-+	assert_eq!(
-+		overflow.cleared_reserve().unwrap().compare(&zero, &mut w).unwrap(),
-+		Ordering::Greater
-+	);
++	let order = overflow.cleared_reserve().unwrap().compare(&zero, &mut w);
++	emit_return("positive_gap_but_finite_guard_failed.reserve_order", &order, &w);
++	assert_eq!(order.unwrap(), Ordering::Greater);
 +	emit_certificate("positive_gap_but_finite_guard_failed", &overflow);
 +
 +	let mut parent = [0_u64; Q_WORDS];
@@ -755,10 +768,14 @@ new file mode 100644
 +	parent[1] = 0x8000_0000_0000_0000; // retain signed-zero input distinction
 +	let mut endpoint = parent;
 +	endpoint[1] = 0;
-+	let bounds = derive_endpoint_bounds(&parent, &endpoint, &mut w).unwrap();
++	let returned = derive_endpoint_bounds(&parent, &endpoint, &mut w);
++	emit_return("manufactured_bounds", &returned, &w);
++	let bounds = returned.unwrap();
 +	assert_eq!(bounds.b0(), &one);
 +	assert_eq!(bounds.maximum_coordinate_difference(), &zero);
-+	let decoded = bounds.inspect_saved_minimum(&zero, &mut w).unwrap();
++	let returned = bounds.inspect_saved_minimum(&zero, &mut w);
++	emit_return("manufactured_294_words", &returned, &w);
++	let decoded = returned.unwrap();
 +	assert_eq!(decoded.status(), BoundStatus::ConditionalPositiveSupport);
 +	assert_eq!(decoded.scope(), InputScope::EndpointWordsChecked);
 +	assert!(!decoded.external_premises_authenticated());
@@ -768,10 +785,9 @@ new file mode 100644
 +	let mut invalid = parent;
 +	invalid[Q_WORDS - 1] = 0x7ff8_0000_0000_0000;
 +	let mut failed = work();
-+	assert_eq!(
-+		derive_endpoint_bounds(&invalid, &endpoint, &mut failed).unwrap_err(),
-+		Refusal::NonFinite
-+	);
++	let returned = derive_endpoint_bounds(&invalid, &endpoint, &mut failed);
++	emit_return("nonfinite_last_parent_word", &returned, &failed);
++	assert_eq!(returned.unwrap_err(), Refusal::NonFinite);
 +	assert!(failed.operations_attempted > failed.operations_returned);
 +	emit_work("nonfinite_last_parent_word_prefix", &failed);
 +
@@ -782,10 +798,9 @@ new file mode 100644
 +		limb_iterations: 1_000_000,
 +	})
 +	.unwrap();
-+	assert_eq!(
-+		inspect_saved_scalars(&one, &zero, &zero, &mut zero_budget).unwrap_err(),
-+		InputRefusal::Arithmetic(Refusal::OperationBudget)
-+	);
++	let returned = inspect_saved_scalars(&one, &zero, &zero, &mut zero_budget);
++	emit_return("zero_operation_budget", &returned, &zero_budget);
++	assert_eq!(returned.unwrap_err(), InputRefusal::Arithmetic(Refusal::OperationBudget));
 +	assert_eq!(zero_budget.operations_attempted, 1);
 +	assert_eq!(zero_budget.operations_returned, 0);
 +	emit_work("zero_operation_budget_prefix", &zero_budget);
@@ -801,18 +816,20 @@ new file mode 100644
 +	let d = saved_pair("611b3384fa2b1", "20000000000000", &mut w);
 +	let s = saved_pair("-76a82eb5775660b513", "200000000000000000000000000000", &mut w);
 +	let zero = integer(0, &mut w);
-+	assert_eq!(s.compare(&zero, &mut w).unwrap(), Ordering::Less);
-+	let certificate = inspect_saved_scalars(&b0, &d, &s, &mut w).unwrap();
++	let order = s.compare(&zero, &mut w);
++	emit_return("original_public_slack_order", &order, &w);
++	assert_eq!(order.unwrap(), Ordering::Less);
++	let returned = inspect_saved_scalars(&b0, &d, &s, &mut w);
++	emit_return("original_public_B0_D_s_only", &returned, &w);
++	let certificate = returned.unwrap();
 +	assert_eq!(certificate.status(), BoundStatus::ConditionalPositiveSupport);
 +	assert_eq!(certificate.scope(), InputScope::UnboundSavedScalars);
-+	assert_eq!(
-+		certificate.cleared_reserve().unwrap().compare(&zero, &mut w).unwrap(),
-+		Ordering::Greater
-+	);
-+	assert_eq!(
-+		certificate.cleared_finite_margin().unwrap().compare(&zero, &mut w).unwrap(),
-+		Ordering::Greater
-+	);
++	let order = certificate.cleared_reserve().unwrap().compare(&zero, &mut w);
++	emit_return("original_public_reserve_order", &order, &w);
++	assert_eq!(order.unwrap(), Ordering::Greater);
++	let order = certificate.cleared_finite_margin().unwrap().compare(&zero, &mut w);
++	emit_return("original_public_finite_margin_order", &order, &w);
++	assert_eq!(order.unwrap(), Ordering::Greater);
 +	assert!(!certificate.external_premises_authenticated());
 +	assert!(!certificate.original_acceptance_modified());
 +	emit_certificate("original_public_B0_D_s_only", &certificate);
