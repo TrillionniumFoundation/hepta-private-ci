@@ -1,0 +1,127 @@
+{
+  "seed": 64019,
+  "arm": "lif_surrogate",
+  "checkpoint": 128,
+  "n": 3498,
+  "use": "Post-fit same-weight branch sensitivity only; no labels, optimization, model selection, or modified gate.",
+  "inputs": "FP32 normalized raw coordinates frozen, then promoted for float64 variant.",
+  "variants": [
+    {
+      "name": "replay32",
+      "dtype": "float32",
+      "max_logits_error": 0.05457127094268799,
+      "rms_logits_error": 0.00048121417057700455,
+      "class_disagreements": 0,
+      "logits_above_original_2e_4_screen": [
+        1152
+      ],
+      "minimum_absolute_threshold_margin": 0.0,
+      "exactly_zero_threshold_margins": 1,
+      "first_branch_changes_from_replay32": [],
+      "closest_threshold": {
+        "step": 15,
+        "token": 3,
+        "substep": 3,
+        "sample": 1152,
+        "neuron": 3,
+        "signed_margin": 0.0,
+        "hit": true
+      },
+      "margin_at_replay32_closest_decision": 0.0
+    },
+    {
+      "name": "sigmoid_then_scale32",
+      "dtype": "float32",
+      "max_logits_error": 0.05457127094268799,
+      "rms_logits_error": 0.0004812141414731741,
+      "class_disagreements": 0,
+      "logits_above_original_2e_4_screen": [
+        1152
+      ],
+      "minimum_absolute_threshold_margin": 0.0,
+      "exactly_zero_threshold_margins": 1,
+      "first_branch_changes_from_replay32": [],
+      "closest_threshold": {
+        "step": 15,
+        "token": 3,
+        "substep": 3,
+        "sample": 1152,
+        "neuron": 3,
+        "signed_margin": 0.0,
+        "hit": true
+      },
+      "margin_at_replay32_closest_decision": 0.0
+    },
+    {
+      "name": "add_bias_last32",
+      "dtype": "float32",
+      "max_logits_error": 0.05457127094268799,
+      "rms_logits_error": 0.00048121335566975176,
+      "class_disagreements": 0,
+      "logits_above_original_2e_4_screen": [
+        1152
+      ],
+      "minimum_absolute_threshold_margin": 0.0,
+      "exactly_zero_threshold_margins": 1,
+      "first_branch_changes_from_replay32": [],
+      "closest_threshold": {
+        "step": 15,
+        "token": 3,
+        "substep": 3,
+        "sample": 1152,
+        "neuron": 3,
+        "signed_margin": 0.0,
+        "hit": true
+      },
+      "margin_at_replay32_closest_decision": 0.0
+    },
+    {
+      "name": "float64",
+      "dtype": "float64",
+      "max_logits_error": 0.05457348634236969,
+      "rms_logits_error": 0.00048123022693121945,
+      "class_disagreements": 0,
+      "logits_above_original_2e_4_screen": [
+        1152
+      ],
+      "minimum_absolute_threshold_margin": 6.185070233755141e-10,
+      "exactly_zero_threshold_margins": 0,
+      "first_branch_changes_from_replay32": [],
+      "closest_threshold": {
+        "step": 31,
+        "token": 7,
+        "substep": 3,
+        "sample": 2959,
+        "neuron": 21,
+        "signed_margin": -6.185070233755141e-10,
+        "hit": false
+      },
+      "margin_at_replay32_closest_decision": 2.4078599980548177e-07
+    }
+  ],
+  "one_branch_counterfactual": {
+    "description": "Diagnostic only: reverse the single closest-threshold decision; not a replacement model or replay repair.",
+    "step": 15,
+    "token": 3,
+    "substep": 3,
+    "sample": 1152,
+    "neuron": 3,
+    "original_margin": 0.0,
+    "original_hit": true,
+    "forced_hit": false,
+    "max_logits_error": 2.9802322387695312e-06,
+    "affected_row_max_logits_error": 6.258487701416016e-07,
+    "class_disagreements": 0
+  },
+  "numerical_limit": "No GPU intermediate states archived; branch attribution is indirect.",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5"
+  },
+  "source_sha256": {
+    "lif_numerical_check.py": "c42db0a3801a8e3a48d09dc4e8a751f1479913ce39e404136ab10412f5e94372",
+    "replay.py": "d61566c4a29cc891ce6a19c11d94b8a0d4c57b66650e88de2eadf181399df1fb",
+    "result.json": "d8b37ca5c8e6c20625f0cfb68643e0cd0dab3f731a01c407a7a641bed4943a7e",
+    "predictions.npz": "fd382105ac6bae1f3f36dda4e5021c1a79d1361c5e430d9668b97ce734de4b79"
+  }
+}
