@@ -47,13 +47,25 @@ SUBMIT0/1不自动等于真实金融Call/Put；是否对应真实payoff、到期
 仍沿同一已存graph、stored weights、费用和mask，0新H/head/训练：
 
 1. **Raw policy**：复用KEEP/D64/G64已存的真实动作和值。
-2. **SIGN-only**：对每个raw policy，仅在原本已选择SUBMIT0/1的terminal节点，将方向换成同own-posterior下较优者，tie按原动作序；STOP与所有continuations不动。因此到达这些terminal前的occupancy、费用、停时完全不变。收益差可直接由原occupancy和terminal reward差求和，不重跑DP。
-3. **Q-oracle with fixed terminal winner**：每state只允许原B49最低索引胜出的terminal动作，加全部合法continuations，独立exact Bellman求最大值。这是固定terminal约束下的上界，不声称Q147线性可实现。
-4. **Full action oracle**：在同一graph全部原合法动作上作独立exact Bellman最大化，保原fee/branch。它给模型belief-terminal限制之外的own-law上界，不改变真实环境，不允许输入future truth。
+2. **SIGN-only**：对每个raw policy，仅在原本已选择SUBMIT0/1的terminal节点，从 {4,5}∩该state原legal mask 中选同own-law terminal reward最大的动作，tie取最低action ID。该集合因原raw已合法选SUBMIT而非空。STOP与所有continuations不动。因此到达这些terminal前的occupancy、费用、停时完全不变。精确收益差可由已存exact occupancy和同图terminal reward差求和，不重跑DP；F64显示值另列。
+3. **Q-oracle with fixed terminal winner**：令 T(s)={0,4,5}∩legal(s)，其中0=STOP、4=SUBMIT0、5=SUBMIT1。T非空时，t(s)严格定义为原B49 source scores在T上的最低ID argmax；不是按own-law reward最大化，也不能漏STOP或忽略mask。允许动作集为 ({1,2,3}∩legal(s))∪{t(s)}。T为空时不加入terminal；全legal为空则原图不合格而非填造动作。独立exact Bellman在这个集合求最大值。它是固定terminal身份约束下的上界，不声称Q147线性可实现。
+4. **Full action oracle**：在同一graph全部原合法动作上作独立exact Bellman最大化，保原fee/branch；tie亦固定最低ID以保留可重现策略。它给模型belief-terminal身份限制之外的own-law上界，不改变真实环境，不允许输入future truth。
 
 每world至多两个新exact optimal DP，16world共≤32；三个raw policy共48个SIGN保存值运算。原build内F64 optimal已另外计入主评价，不能冒充这32个exact新pass没有成本。该阶段单独40CPU/60wall上限；具体源码和retain容量未闭前不能执行。
 
-可报告有条件的上界链 U_raw≤U_Q,B≤U_full（同graph、合法动作与固定terminal赢家前提），SIGN-only则受U_full上界。SIGN-only不一定受U_Q,B约束，因为它刻意允许不同的terminal方向。三个gap不能未经证明相加作“根因占比”。
+### 源定义与上界的严格量词
+
+已完整读回原 value_graph.py（c4f8f2ce，11788 B / a668aacd…）：TERMINAL=(0,4,5)；strict_scores输出六列 (0,Q0,Q1,Q2,1−2belief,2belief−1)；evaluate先用mask把不合法动作置−inf，再argmax(1)，所以并列取最低action ID；其predicted_terminal亦在有序TERMINAL中先mask再argmax。这些是本定义的源依据，未执行数据。
+
+若某个raw Q147头在state s选择了terminal，它必然选择上述t(s)：任何更高score或同score更小ID的合法terminal都会在原完整argmax中胜出。若选continuation，该动作已在Q,B动作集。前提是三臂共享且已资格的同一terminal score字、同legal mask、同动作顺序；单有B49参数字相同而算序/数值来源不同还不够。
+
+于是原raw策略逐state属于Q,B的可选集；Q,B又是full的子集。在同一有限非负weighted DAG、同terminal reward和边内fee下，逆拓扑归纳给出
+
+U_raw^exact ≤ U_Q,B^exact ≤ U_full^exact。
+
+这里三个量均为同一保存图/策略在精确有理解释下的初值。左端不能偷偷替换成主检验的ordered-F64 utility；两种数值另列，任何F64不等式需要自己的误差证明。新增诊断的exact值不替换主统计estimand。
+
+SIGN-only^exact受U_full^exact上界，但不一定受U_Q,B^exact约束，因为它允许改变选定terminal方向。三个gap不能未经证明相加作“根因占比”。score词不一致、非法或空动作集、图/费用来源不一致时拒绝该诊断，保原返回，不临时放宽。
 
 | 保存观察 | 可缩小的解释范围 | 仍未排除的替代解释 |
 |---|---|---|

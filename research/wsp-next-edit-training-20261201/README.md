@@ -22,6 +22,9 @@ Files:
 | DIAGNOSTIC_LADDER.md | Source/State/FP/reset/terminal/belief/Q/NDU discrimination and its limits |
 | SOURCE_EVIDENCE.json | Exact source refs/pins actually consulted and limits of paper/code evidence |
 | REVIEW_STATUS.json | Review provenance, outstanding implementation gates and zero-execution statement |
+| POWER_AND_RESOLUTION.md | Exact sample-mean gate, rare-loss lower bound and qualified power formulas |
+
+v2 leaves methods/N/tests unchanged, but replaces the vague low-power warning by the exact necessary sample-mean threshold μ+(B+μ)(240^(1/1024)−1). Differences near0.0003 cannot pass even on a constant sample. A bounded two-point null also limits other distribution-free tests; this is no guarantee such a null is an actual Hepta law. No free small-effect claim is created by changing tests. The diagnostic exact upper-bound chain includes legal STOP/submit actions and source-score/lowest-ID ties; it does not mix ordered-F64 and exact values.
 
 Formal inference requires the fixed complete1024+1024world endpoint. Any operationally incomplete world/arm leaves the study INCOMPLETE; completed prefixes are descriptive, not automatically valid optional-stopping samples.
 

@@ -3,7 +3,7 @@
   "status": "DRAFT_METHOD_REVIEW_ONLY_NOT_AUTHORIZED_FOR_CONSTRUCTION_ENTROPY_OR_EXECUTION",
   "identity": "wsp-fit53-common-c64-d64-g64-next-comparison-20261201-4cbd-v1",
   "author": "wsp_literature; design after known 6592 disclosure",
-  "purpose": "One paired comparison of two fixed constructions from identical serialized target information, followed by new-world pipeline evaluation; not a general LLM-versus-training or algorithm-speed claim.",
+  "purpose": "One paired comparison of two fixed constructions from identical serialized target information, followed by new-world pipeline evaluation; not a general LLM-versus-training or algorithm-speed claim. Finite-budget explanatory comparison with formal confirmation only when its relatively large sample-mean evidence gates pass; not a micro-effect detection study.",
   "source_evidence_file": "SOURCE_EVIDENCE.json",
   "supersedes_existing_fresh5": false,
   "modifies_existing_fresh5": false,
@@ -354,7 +354,15 @@
     "operational_filtration_qualified": false,
     "no_formal_prefix_inference_on_operational_incompleteness": true,
     "final_error_scope": "Unconditional union bound for the fixed complete potential-sequence endpoint. Success is a subset of that complete-N test event. No bound conditional on successful completion/no-collision and no automatic optional-stopping claim for wall-clock or partially observed world filtration.",
-    "incomplete_prefix": "Raw means and any saved arithmetic are descriptive only, regardless of evalue. A future prefix claim requires its own preregistered full-filtration/missingness proof; not provided or authorized here."
+    "incomplete_prefix": "Raw means and any saved arithmetic are descriptive only, regardless of evalue. A future prefix claim requires its own preregistered full-filtration/missingness proof; not provided or authorized here.",
+    "resolution_proof_file": "POWER_AND_RESOLUTION.md",
+    "sample_mean_necessary_threshold": "For positive excess: Dbar > mu+(B+mu)*(240^(1/N)-1). For nonpositive excess, E_N<=1.",
+    "threshold_is_true_effect_MDE": false,
+    "micro_effect_0003_detection_guaranteed": false,
+    "micro_effect_0003_observed_mean_can_cross_at_N1024": false,
+    "distribution_free_limit": "For 0<x<=B, zero-mean IID null with P(D=x)=B/(B+x), P(D=-B)=x/(B+x) puts q^N on constant-positive data. If q^N>alpha, no deterministic level-alpha test using only these N observations can reject on that sequence; randomized rejection <=alpha/q^N. This is the stated bounded calibration class, not proof of an actual Hepta world.",
+    "pre_freeze_v2_decision": "Keep original three arms, N=1024/domain, twelve tests, rhos/weights/thresholds and empirical requirements. Report finite-budget behavior/cost and only claim formal improvement at evidence scales this design can reach. No new test/sample/assumption is adopted to chase the exposed6592 result.",
+    "power_scope": "No numerical power/MDE estimated. Given-distribution log-growth sufficient formula and zero-empirical-event power ceiling are paper derivations only. An alternative small-effect objective would require a distinct pre-entropy source/support/distribution/budget proof."
   },
   "evaluation_work": {
     "source_recipe": "New3-arm consumer of pinned existing build/strict_hidden/strict_scores/evaluate/exact.certify algorithms; no change to old Fresh5 files.",
@@ -444,7 +452,23 @@
     "post_primary_fixed_worlds": "First8 assigned IID and first8 assigned OOD, by order only; only after terminal primary report is sealed and if these16 worlds completed. No worst-world selection.",
     "extra_model_forwards": 0,
     "diagnostic_interventions_do_not_select_new_head": true,
-    "new_history_or_event_target_requires_separate_task_protocol": true
+    "new_history_or_event_target_requires_separate_task_protocol": true,
+    "fixed_terminal_winner": {
+      "source": "SOURCE_EVIDENCE.json existing_evaluator_3",
+      "terminal_action_ids": [
+        0,
+        4,
+        5
+      ],
+      "legal_intersection_required": true,
+      "selection": "lowest action ID argmax of original shared B49 source scores, not own-law terminal rewards",
+      "allowed": "all legal continuation IDs1,2,3 plus that terminal winner when the terminal legal intersection is nonempty",
+      "empty_terminal_set": "no terminal action added; an entirely empty legal set rejects graph",
+      "source_numeric_gate": "All three arms terminal score words/masks/order must agree under same qualified numeric source; unchanged B49 weights alone do not prove this.",
+      "upper_chain": "U_raw_exact <= U_QB_exact <= U_full_exact on same nonnegative finite graph/rewards/edge fees; no automatic replacement by ordered-F64 primary utilities",
+      "sign_only": "Only raw-selected legal SUBMIT states; choose lowest-ID reward maximizer in legal intersect {4,5}; preserve STOP/continuations and exact occupancy; own-law rewards, no future truth",
+      "changes_primary_estimand": false
+    }
   },
   "blockers_to_freeze": [
     "Source-reviewed new common-c64 producer, ordinary F64 GD, exact D64 adapter and3-arm evaluator/statistics; no executable code claimed here.",
@@ -465,5 +489,7 @@
     "learned_input_semantic_changes": false,
     "production_adoption": false,
     "cost_comparison": "Conditional fixed-input one-endpoint construction and full pipeline costs, with historical development disclosed separately; no equal-compute or universal-speed claim."
-  }
+  },
+  "draft_revision": 2,
+  "prior_draft_commit": "41744c0db1d0c9aeb0390043be463c48cf5b60e0"
 }
