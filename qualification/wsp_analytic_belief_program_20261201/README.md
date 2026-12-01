@@ -84,6 +84,14 @@ not an edit to the original B49 sigmoid head and not an already integrated
 HeptaRuntime backend. The full serialized program checkpoint keeps the complete
 base model unchanged and declares that distinction in its schema.
 
+The standalone reader is a research prototype. It bounds the input and accepts
+finite nonnegative parameter points, but it does not establish a strict simplex
+or normalization contract for arbitrary supplied priors and transition tables;
+malformed shapes can trigger assertions. Production integration requires typed
+model-law admission and parser/error contracts. Its probability interval covers
+numerical evaluation of the fixed supplied law, not uncertainty in that law's
+estimated transitions or observation likelihoods.
+
 ### Noninferiority theorem
 
 Assume that the interval contains the terminal-event probability under the law

@@ -1,0 +1,50 @@
+{
+  "schema": "hepta-native-analytic-belief-independent-confirmation-v1",
+  "status": "FROZEN_BEFORE_NEW_ENTROPY",
+  "candidate_research_commit": "4c1339fd6fefd34c9f3e59cff0d3f43aee063cdc",
+  "candidate_source_directory": "qualification/wsp_analytic_belief_program_20261201",
+  "primary_candidate": "NATIVE_INTERVAL_SIGN",
+  "candidate_scope": "Expanded inference/control program. The original model tensors are unchanged; this is not a pure B49/Q147/196-word weight edit. The affine probability head is a separately expanded architecture and weight compilation.",
+  "worlds_per_domain": 256,
+  "domains": ["IID", "OOD"],
+  "draw": "one os.urandom(512*32) call after protocol and all candidate pins are committed; one PCG64 seed per world; no replacement, exclusion, tuning, or second draw",
+  "duplicates": "retain all duplicates and report them, including overlap with the disclosed prior 128 worlds",
+  "native_batch_worlds": 64,
+  "arms": ["KEEP", "NATIVE_INTERVAL_SIGN", "COMPILED_PROBABILITY_HEAD", "DIRECT_SOURCE_PROBABILITY_NO_EDIT", "ORACLE_SIGN_COUNTERFACTUAL", "ORACLE_FULL_COUNTERFACTUAL", "EDIT", "GD128_FULL", "GD128_EIGHTH", "REPAIR_EDIT", "REPAIR_GD128_EIGHTH", "STOP", "SUBMIT_0", "SUBMIT_1"],
+  "prior_control_scope": "Historical direct/gradient/Q147 repair checkpoints are fixed comparators. Their historical training cost is not matched to this new expanded program; no equal-total-compute superiority claim.",
+  "information_contract": {
+    "input": "pinned Renewal model, public prior and six-step schedule, completed observations, old scores",
+    "forbidden_input": "saved reference posterior, realized future label, or future packet content",
+    "known_future": "The task explicitly provides future exogenous drives, durations, costs, delays and reliabilities. No claim that these are known in real trading.",
+    "interval_scope": "Outward binary64 evaluation of the fixed supplied table/decoder model. This is numerical roundoff enclosure, not epistemic transition/observation uncertainty.",
+    "production_limit": "The standalone research parser uses bounded input size, nonnegative points and assertions; it is not an admitted production untrusted parser. Production requires typed model-law and normalization contracts."
+  },
+  "noninferiority_premises": [
+    "Finite nonnegative DAG and fixed original terminal utility event",
+    "The probability interval contains the evaluated terminal-event probability",
+    "Original scores 0..3 and the terminal score multiset remain identical words",
+    "Only an opposing terminal ordering is swapped when the entire probability interval lies strictly on one side of 0.5; otherwise KEEP",
+    "No state or cost transition depends on the identity of a terminating submission"
+  ],
+  "structural_gate": "Every generated state must pass source/reference probability enclosure, exact policy-value noninferiority, unchanged continuation/termination choice, unchanged score-word protections, and an independent stopping-path check. Any violation fails the candidate; do not change its program.",
+  "positive_event_gate": {
+    "threshold_gain": "1/1024",
+    "comparison": "exact Fraction initial-value gain >= 1/1024",
+    "confidence": "one-sided Clopper-Pearson probability lower bound, alpha=1/80 per domain; the two primary tests use total alpha=1/40",
+    "arithmetic": "beta quantile proposes a binary64 lower probability; exact integer binomial-tail evaluation must certify tail<=1/80, stepping downward at most 64 ulps then falling back to zero",
+    "pass": "positive certified lower probability in each domain and the structural gate passes",
+    "interpretation": "A positive-event probability bound is unconditional for this sampler. Multiplying it by 1/1024 gives a mean-gain lower bound only under the stated pointwise nonnegative-gain theorem, not from absence of sampled losses alone."
+  },
+  "unconditional_mean_bounds": {
+    "formula": "mean - B*sqrt(2*log(1040)/256)",
+    "difference_bounds": {"IID": 2.526, "OOD": 3.051},
+    "multiplicity": "13 non-KEEP arms times 2 domains, alpha=1/1040 each; total alpha=1/40 plus the primary event tests gives joint familywise alpha=1/20. Report even negative bounds; never substitute them with the conditional positive-event bound",
+    "role": "descriptive prespecified distribution-free bounds; the original Q147 adoption protocol is not changed"
+  },
+  "independent_stopping_check": "A separate graph traversal from the initial state compares every positive-probability nonterminal edge and terminal tick/event between KEEP and native SIGN; terminal submission labels may differ. Verify terminal-occupancy reward attribution exactly.",
+  "controls_expected_identity": ["compiled probability head equals direct source-probability no-edit output", "native SIGN may equal Oracle SIGN when every changed sign is resolved; equality is checked, not assumed"],
+  "budget": {"self_cpu_seconds_max": 1800, "wall_seconds_max": 2400, "graph_states_max": 20000},
+  "failure_behavior": "Preserve a complete journal/prefix and failed status; no seed replacement, second draw, candidate tuning, or hidden rerun",
+  "production_adoption": false,
+  "scope": "Independent confirmation of an expanded supplied-law research program. No current production checkpoint modification or financial-return claim."
+}
