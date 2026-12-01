@@ -177,7 +177,9 @@ impl AppServerModelDriver {
                     control.cancel_native(&request_id)?;
                 }
                 let settled = control.settle_native(&request_id, output)?;
-                let output = settled.observation.ok_or("durable execution settlement omitted its normalized observation")?;
+                let output = settled
+                    .observation
+                    .ok_or("durable execution settlement omitted its normalized observation")?;
                 if let (Some(owner), Some(pending)) = (&self.observation_owner, pending_capture) {
                     owner.publish(&self.config, &request_id, pending, &output)?;
                 }

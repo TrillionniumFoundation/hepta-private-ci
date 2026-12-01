@@ -509,8 +509,13 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     )
     .await?;
     let capture = Arc::new(NativeTurnObservationOwnerV1::new(
-        host.agent_id().clone(), 1, MODEL.to_string(),
-        NativeTurnCaptureCapacityV1 { maximum_records: 1, maximum_payload_bytes: 1024 * 1024 },
+        host.agent_id().clone(),
+        1,
+        MODEL.to_string(),
+        NativeTurnCaptureCapacityV1 {
+            maximum_records: 1,
+            maximum_payload_bytes: 1024 * 1024,
+        },
     )?);
     let driver = AppServerModelDriver::new(NativeWorkerConfig {
         agentd_socket: host.control_socket().to_path_buf(),
@@ -551,24 +556,48 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     assert_eq!(accepted_record.observation.as_ref(), Some(&accepted));
     assert_eq!(accepted_record.pre_dispatch_stop, None);
 
-    let captured = capture.get(ACCEPT_REQUEST_ID)?.ok_or("missing observed native turn")?;
+    let captured = capture
+        .get(ACCEPT_REQUEST_ID)?
+        .ok_or("missing observed native turn")?;
     assert_eq!(captured.owner(), host.agent_id());
     assert_eq!(captured.generation(), 1);
-    assert_eq!(captured.authority(), codex_hepta_types::AuthorityPosture::DENY_ALL);
+    assert_eq!(
+        captured.authority(),
+        codex_hepta_types::AuthorityPosture::DENY_ALL
+    );
     let submitted: TurnStartParams = serde_json::from_slice(captured.request_payload())?;
     assert_eq!(submitted.thread_id, accepted.thread_id);
-    assert_eq!(submitted.client_user_message_id.as_deref(), Some(ACCEPT_REQUEST_ID));
-    assert_eq!(submitted.input, vec![UserInput::Text {
-        text: "answer from the verified memory".into(), text_elements: Vec::new(),
-    }]);
+    assert_eq!(
+        submitted.client_user_message_id.as_deref(),
+        Some(ACCEPT_REQUEST_ID)
+    );
+    assert_eq!(
+        submitted.input,
+        vec![UserInput::Text {
+            text: "answer from the verified memory".into(),
+            text_elements: Vec::new(),
+        }]
+    );
     assert!(String::from_utf8_lossy(captured.request_payload()).contains(ACCEPT_MEMORY));
     let completed: TurnCompletedNotification = serde_json::from_slice(captured.terminal_payload())?;
     assert_eq!(completed.thread_id, accepted.thread_id);
     assert_eq!(completed.turn.id, accepted.turn_id);
     assert_eq!(completed.turn.status, TurnStatus::Completed);
-    assert_eq!(serde_json::from_slice::<NativeRunOutput>(captured.output_payload())?, accepted);
-    assert_eq!(Digest32::of_bytes(captured.request_payload()).to_string(),
-        accepted_record.dispatch.as_ref().unwrap().codex_payload_digest.as_ref().unwrap().as_str());
+    assert_eq!(
+        serde_json::from_slice::<NativeRunOutput>(captured.output_payload())?,
+        accepted
+    );
+    assert_eq!(
+        Digest32::of_bytes(captured.request_payload()).to_string(),
+        accepted_record
+            .dispatch
+            .as_ref()
+            .unwrap()
+            .codex_payload_digest
+            .as_ref()
+            .unwrap()
+            .as_str()
+    );
 
     assert_eq!(
         response_mock.requests().len(),
@@ -723,25 +752,55 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         responses::ev_response_created("resp-native-capture-full"),
         responses::ev_message_item_added("msg-native-capture-full", ""),
         responses::ev_output_text_delta("capacity does not stop the model"),
-        responses::ev_assistant_message("msg-native-capture-full", "capacity does not stop the model"),
+        responses::ev_assistant_message(
+            "msg-native-capture-full",
+            "capacity does not stop the model",
+        ),
         responses::ev_completed("resp-native-capture-full"),
     ]);
     let second_mock = responses::mount_sse_once(&server, second_response).await;
     let full_id = "native-capture-capacity-refusal";
-    let second = driver.run(&mut reopened, NativeAdmission {
-        request_id: full_id.to_string(), maximum_in_flight: 1,
-    }, "a separately authorized second turn".into(), None, &CancellationToken::new()).await?;
-    assert!(second.succeeded(), "full observation cache must not stop the real ordinary turn");
+    let second = driver
+        .run(
+            &mut reopened,
+            NativeAdmission {
+                request_id: full_id.to_string(),
+                maximum_in_flight: 1,
+            },
+            "a separately authorized second turn".into(),
+            None,
+            &CancellationToken::new(),
+        )
+        .await?;
+    assert!(
+        second.succeeded(),
+        "full observation cache must not stop the real ordinary turn"
+    );
     assert_eq!(second_mock.requests().len(), 1);
     assert!(capture.get(full_id)?.is_none());
     assert_eq!(capture.capacity_refusals()?, 1);
-    assert_eq!(capture.get(ACCEPT_REQUEST_ID)?.unwrap().digest(), captured.digest());
-    let replay = driver.run(&mut reopened, NativeAdmission {
-        request_id: full_id.to_string(), maximum_in_flight: 1,
-    }, "a separately authorized second turn".into(), None, &CancellationToken::new()).await?;
+    assert_eq!(
+        capture.get(ACCEPT_REQUEST_ID)?.unwrap().digest(),
+        captured.digest()
+    );
+    let replay = driver
+        .run(
+            &mut reopened,
+            NativeAdmission {
+                request_id: full_id.to_string(),
+                maximum_in_flight: 1,
+            },
+            "a separately authorized second turn".into(),
+            None,
+            &CancellationToken::new(),
+        )
+        .await?;
     assert_eq!(replay, second);
     assert_eq!(second_mock.requests().len(), 1);
-    assert!(capture.get(full_id)?.is_none(), "journal replay must not synthesize provenance");
+    assert!(
+        capture.get(full_id)?.is_none(),
+        "journal replay must not synthesize provenance"
+    );
     assert_eq!(capture.capacity_refusals()?, 1);
     drop(reopened);
     let _ = std::fs::remove_file(&journal);

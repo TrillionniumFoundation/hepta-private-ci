@@ -71,10 +71,10 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use codex_utils_absolute_path::AbsolutePathBuf;
 
-#[path = "native_run_control.rs"]
-mod control;
 #[path = "native_turn_capture.rs"]
 mod capture;
+#[path = "native_run_control.rs"]
+mod control;
 pub use capture::NativeObservedTurnV1;
 pub use capture::NativeTurnCaptureCapacityV1;
 pub use capture::NativeTurnObservationOwnerV1;
@@ -208,7 +208,10 @@ impl AppServerModelDriver {
     }
 
     /// Explicit local capture only; it grants no training/sharing permission.
-    pub fn with_observation_owner(mut self, owner: Arc<NativeTurnObservationOwnerV1>) -> Result<Self> {
+    pub fn with_observation_owner(
+        mut self,
+        owner: Arc<NativeTurnObservationOwnerV1>,
+    ) -> Result<Self> {
         owner.require_config(&self.config)?;
         self.observation_owner = Some(owner);
         Ok(self)
@@ -930,7 +933,7 @@ impl AppServerModelDriver {
             )
             .await;
         if let Err(reason) = &result {
-            output.boundary_status = classify_observation_failure(&reason);
+            output.boundary_status = classify_observation_failure(reason);
             output.stop_reason = Some(reason.clone());
             if let (Some(binding), Some(revision)) = (intelligence, intelligence_revision)
                 && let Ok(cancelled) = owner

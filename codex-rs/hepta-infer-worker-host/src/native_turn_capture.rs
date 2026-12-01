@@ -48,19 +48,35 @@ pub struct NativeObservedTurnV1 {
 }
 
 impl NativeObservedTurnV1 {
-    pub fn owner(&self) -> &AgentId { &self.owner }
-    pub fn generation(&self) -> u64 { self.generation }
-    pub fn binding(&self) -> &CodexOperationIntent { &self.binding }
+    pub fn owner(&self) -> &AgentId {
+        &self.owner
+    }
+    pub fn generation(&self) -> u64 {
+        self.generation
+    }
+    pub fn binding(&self) -> &CodexOperationIntent {
+        &self.binding
+    }
     /// Exact serialized TurnStartParams frozen before the real authorized send.
     /// This includes additional context; it is not the framed JSON-RPC envelope.
-    pub fn request_payload(&self) -> &[u8] { &self.request_payload }
+    pub fn request_payload(&self) -> &[u8] {
+        &self.request_payload
+    }
     /// Serialized typed TurnCompletedNotification from the actual connection.
     /// This does not assert that the terminal DTO contains every earlier delta.
-    pub fn terminal_payload(&self) -> &[u8] { &self.terminal_payload }
+    pub fn terminal_payload(&self) -> &[u8] {
+        &self.terminal_payload
+    }
     /// Full durably settled NativeRunOutput, including actual accumulated text.
-    pub fn output_payload(&self) -> &[u8] { &self.output_payload }
-    pub fn digest(&self) -> Digest32 { self.digest }
-    pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
+    pub fn output_payload(&self) -> &[u8] {
+        &self.output_payload
+    }
+    pub fn digest(&self) -> Digest32 {
+        self.digest
+    }
+    pub fn authority(&self) -> AuthorityPosture {
+        AuthorityPosture::DENY_ALL
+    }
     fn bytes(&self) -> usize {
         self.request_payload.len() + self.terminal_payload.len() + self.output_payload.len()
     }
@@ -99,17 +115,26 @@ impl NativeTurnObservationOwnerV1 {
         model: String,
         capacity: NativeTurnCaptureCapacityV1,
     ) -> Result<Self> {
-        if generation == 0 || model.is_empty() || model.len() > 256
+        if generation == 0
+            || model.is_empty()
+            || model.len() > 256
             || !(1..=256).contains(&capacity.maximum_records)
             || !(1..=16 * 1024 * 1024).contains(&capacity.maximum_payload_bytes)
         {
             return Err("invalid native turn capture identity/capacity".into());
         }
-        Ok(Self { agent_id, generation, model, capacity, state: Mutex::new(CapturedTurns::default()) })
+        Ok(Self {
+            agent_id,
+            generation,
+            model,
+            capacity,
+            state: Mutex::new(CapturedTurns::default()),
+        })
     }
 
     pub(super) fn require_config(&self, config: &NativeWorkerConfig) -> Result<()> {
-        if self.agent_id != config.agent_id || self.generation != config.generation
+        if self.agent_id != config.agent_id
+            || self.generation != config.generation
             || self.model != config.model
         {
             return Err("native turn capture owner differs from worker identity".into());
@@ -118,15 +143,30 @@ impl NativeTurnObservationOwnerV1 {
     }
 
     pub fn capacity_refusals(&self) -> Result<u64> {
-        Ok(self.state.lock().map_err(|_| "native turn capture owner poisoned")?.capacity_refusals)
+        Ok(self
+            .state
+            .lock()
+            .map_err(|_| "native turn capture owner poisoned")?
+            .capacity_refusals)
     }
     pub fn get(&self, request_id: &str) -> Result<Option<NativeObservedTurnV1>> {
-        Ok(self.state.lock().map_err(|_| "native turn capture owner poisoned")?.rows.get(request_id).cloned())
+        Ok(self
+            .state
+            .lock()
+            .map_err(|_| "native turn capture owner poisoned")?
+            .rows
+            .get(request_id)
+            .cloned())
     }
     pub fn take(&self, request_id: &str) -> Result<Option<NativeObservedTurnV1>> {
-        let mut state = self.state.lock().map_err(|_| "native turn capture owner poisoned")?;
+        let mut state = self
+            .state
+            .lock()
+            .map_err(|_| "native turn capture owner poisoned")?;
         let value = state.rows.remove(request_id);
-        if let Some(value) = &value { state.bytes -= value.bytes(); }
+        if let Some(value) = &value {
+            state.bytes -= value.bytes();
+        }
         Ok(value)
     }
 
@@ -140,14 +180,20 @@ impl NativeTurnObservationOwnerV1 {
         output: &NativeRunOutput,
     ) -> Result<()> {
         self.require_config(config)?;
-        if !output.succeeded() { return Ok(()); }
+        if !output.succeeded() {
+            return Ok(());
+        }
         let intent = &pending.binding.intent;
-        let binding = intent.app_server_binding.as_ref().ok_or("native capture missing binding")?;
+        let binding = intent
+            .app_server_binding
+            .as_ref()
+            .ok_or("native capture missing binding")?;
         if binding.agent_generation.get() != self.generation
             || binding.client_user_message_id.as_str() != request_id
             || intent.thread_id.as_str() != output.thread_id
             || pending.binding.turn_id.as_str() != output.turn_id
-            || output.model != self.model || output.model_provider.is_empty()
+            || output.model != self.model
+            || output.model_provider.is_empty()
             || output.model_provider.len() > 256
             || intent.payload_digest != Digest32::of_bytes(&pending.payload)
         {
@@ -159,7 +205,10 @@ impl NativeTurnObservationOwnerV1 {
         let ServerNotification::TurnCompleted(completed) = notification.as_ref() else {
             return Err("native capture missing terminal".into());
         };
-        let mut state = self.state.lock().map_err(|_| "native turn capture owner poisoned")?;
+        let mut state = self
+            .state
+            .lock()
+            .map_err(|_| "native turn capture owner poisoned")?;
         let remaining = self.capacity.maximum_payload_bytes - state.bytes;
         if state.rows.len() >= self.capacity.maximum_records
             || pending.payload.len() > remaining.min(MAX_RECORD_BYTES)
@@ -198,21 +247,27 @@ impl NativeTurnObservationOwnerV1 {
         let terminal = &encoded.bytes[..terminal_end];
         let observed_output = &encoded.bytes[terminal_end..];
         let digest = Digest32::of_parts(&[
-            b"hepta.native.observed-turn.v1", self.agent_id.as_str().as_bytes(),
-            &self.generation.to_be_bytes(), receipt.request_digest.as_array(),
-            intent.payload_digest.as_array(), Digest32::of_bytes(terminal).as_array(),
+            b"hepta.native.observed-turn.v1",
+            self.agent_id.as_str().as_bytes(),
+            &self.generation.to_be_bytes(),
+            receipt.request_digest.as_array(),
+            intent.payload_digest.as_array(),
+            Digest32::of_bytes(terminal).as_array(),
             Digest32::of_bytes(observed_output).as_array(),
         ]);
         if let Some(previous) = state.rows.get(request_id) {
-            if previous.digest != digest || previous.request_payload() != pending.payload
-                || previous.terminal_payload() != terminal || previous.output_payload() != observed_output
+            if previous.digest != digest
+                || previous.request_payload() != pending.payload
+                || previous.terminal_payload() != terminal
+                || previous.output_payload() != observed_output
             {
                 return Err("native capture changed request replay".into());
             }
             return Ok(());
         }
         let value = NativeObservedTurnV1 {
-            owner: self.agent_id.clone(), generation: self.generation,
+            owner: self.agent_id.clone(),
+            generation: self.generation,
             binding: pending.binding.intent,
             request_payload: Arc::from(pending.payload.into_boxed_slice()),
             terminal_payload: Arc::from(terminal),
@@ -239,5 +294,7 @@ impl Write for BoundedPayload {
         self.bytes.extend_from_slice(bytes);
         Ok(bytes.len())
     }
-    fn flush(&mut self) -> std::io::Result<()> { Ok(()) }
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
 }
