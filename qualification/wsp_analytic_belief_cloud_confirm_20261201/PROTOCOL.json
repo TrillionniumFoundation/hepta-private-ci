@@ -1,0 +1,17 @@
+{
+  "schema": "hepta-analytic-belief-cloud-confirmation-v1",
+  "experiment_id": "hepta-native-belief-confirm-20261201-3fa9-cloud-b",
+  "status": "FROZEN_BEFORE_NEW_ENTROPY",
+  "scientific_protocol": "qualification/wsp_analytic_belief_confirm_20261201/PROTOCOL.json at 39667b181a3fcfd1a37014b9a3f0f41e3cf4fd88",
+  "unchanged": ["native binary bytes", "all 14 arms", "all checkpoint and program bytes", "source sampler and domain supports", "256 IID plus 256 OOD", "per-world numerical and exact-value checks", "stopping-path and terminal-occupancy identity", "positive event gain at least 1/1024", "two Clopper-Pearson bounds at alpha 1/80", "26 Hoeffding bounds at alpha 1/1040", "joint Bonferroni budget 1/20", "no tuning or replacement"],
+  "reason": "The preceding completed draw lost its original temporary files during an environment reset. This is a separately identified new experiment, not a reconstruction, and is never pooled with that draw.",
+  "entropy": "Exactly one 16384-byte os.urandom call after this protocol and executor source are committed. Write exclusive, fsync and hash the original bytes; persist them with source/candidate identities on rog before any world is generated.",
+  "execution": "Eight predetermined 64-world Kaggle CPU private jobs, indexed 0..7. Each consumes its fixed slice of the same presealed seed file; no cloud entropy generation. Model calculations are unchanged; the controller diff only moves entropy transport, batch selection, experiment identity and final statistics placement.",
+  "persistence": "Each job publishes complete raw per-world graphs, inputs, evaluations, native input/output, journal and status with an exact member manifest. HeptaRuntime collector retrieves and verifies each immutable provider artifact to rog; provider completion alone is not scientific success. Aggregate only after all eight complete batches and all original bytes pass readback.",
+  "duplicate_policy": "Retain every world. Recompute duplicate and prior-128 overlap counts globally at final aggregation, including across batch boundaries.",
+  "failure_policy": "Record failures and preserve partial artifacts. A transport or provider interruption may resume the same immutable seed slice with a separately recorded attempt and cost; never use a replacement seed or silently exclude a batch. No second independent draw under this experiment.",
+  "new_sampling_for_other_candidates": false,
+  "fixed_B49_research_separation": "B49 feasibility research may use the older 980-state calibration or previously disclosed 128 worlds only; it must not tune against this new confirmation.",
+  "cost_reporting": "Sum measured cloud batch CPU and native child CPU separately from provider lifecycle, transport, readback and historical comparator construction costs. No equal-total-compute claim.",
+  "scope": "Supplied-law finite-task expanded control. SIGN changes derived terminal-score word selection, not base checkpoint tensors. FULL uses an expanded probability-head schema and must be reported with its identical source-probability no-edit control and all failures. No real trading or epistemic-model-uncertainty claim."
+}

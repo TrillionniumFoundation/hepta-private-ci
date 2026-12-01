@@ -1,0 +1,78 @@
+--- frozen-confirm.py
++++ cloud-block-controller.py
+@@ -138,7 +138,9 @@
+         'OOD':dict(durations=(.25,.75,1.5),drives=(-1,0,1),reliabilities=(.55,.95),prices=(.01,.18),delays=(1,2),latency_price=.04,repair_price=.05,failure_probability=.16)}
+     prior_hashes={json.loads(line)['schedule_sha256'] for line in (prior_confirmation/'OBSERVATIONS.jsonl').read_text().splitlines()}
+     # This is the only entropy draw, after checking every pinned candidate.
+-    seeds=os.urandom(512*32);(output/'SEEDS.private.bin').write_bytes(seeds)
++    seeds=PRESEALED_SEEDS.read_bytes(); assert len(seeds)==512*32
++    assert digest(seeds)==PRESEALED_SHA256
++    (output/'SEEDS.private.bin').write_bytes(seeds)
+     (output/'INPUT_SEAL.json').write_bytes(canonical({'protocol_commit':protocol_commit,'protocol_sha256':digest(protocol_raw),
+         'candidate_pins_sha256':digest(pins_raw),'candidate_pins':pins,'source_pins':source_pins,
+         'seeds_sha256':digest(seeds),'entropy_calls':1,'worlds':512,'numpy':np.__version__})+b'\n')
+@@ -146,13 +148,13 @@
+     def budget():
+         if time.process_time()-start_cpu>1800 or time.monotonic()-start_wall>2400:raise TimeoutError('frozen resource limit')
+     try:
+-        for batch in range(8):
++        for batch in (CLOUD_BATCH_INDEX,):
+             batch_worlds=[];batch_context=[]
+             for offset in range(64):
+                 budget();ordinal=batch*64+offset;domain='IID' if ordinal<256 else 'OOD';index=ordinal%256
+                 seed=seeds[ordinal*32:(ordinal+1)*32]
+                 rng=np.random.Generator(np.random.PCG64(int.from_bytes(seed,'little')))
+-                public=public_sampling.public_world(rng,supports[domain],(.125,.375,.75),f'hepta-native-belief-confirm-20261201-3fa9/{domain}/{index}')
++                public=public_sampling.public_world(rng,supports[domain],(.125,.375,.75),f'hepta-native-belief-confirm-20261201-3fa9-cloud-b/{domain}/{index}')
+                 schedule=dict(public);del schedule['id'];schedule_hash=digest(canonical(schedule))
+                 duplicate=schedule_hash in seen;seen.add(schedule_hash)
+                 graph=vg.build(ctx,public,model,20000,budget)
+@@ -231,36 +233,24 @@
+                     journal.write(canonical(row)+b'\n');journal.flush();os.fsync(journal.fileno())
+                 observations.append(row);all_states+=n
+             print(json.dumps({'completed':len(observations),'self_cpu_seconds':time.process_time()-start_cpu,'wall_seconds':time.monotonic()-start_wall}),flush=True)
+-        statistics={};events={}
+-        for domain in protocol['domains']:
+-            rows=[r for r in observations if r['domain']==domain];assert len(rows)==256
+-            statistics[domain]={}
+-            bound=protocol['unconditional_mean_bounds']['difference_bounds'][domain]
+-            for arm in protocol['arms']:
+-                differences=[r['differences'][arm] for r in rows];mean=math.fsum(differences)/256
+-                statistics[domain][arm]={'n':256,'mean_gain':mean,'mean_utility':math.fsum(r['utilities'][arm] for r in rows)/256,
+-                    'wins':sum(x>0 for x in differences),'ties':sum(x==0 for x in differences),'losses':sum(x<0 for x in differences),
+-                    'minimum_gain':min(differences),'maximum_gain':max(differences),
+-                    'unconditional_hoeffding_lower':None if arm=='KEEP' else mean-bound*math.sqrt(2*math.log(1040)/256)}
+-            events[domain]=certified_event_lower(sum(r['positive_event'] for r in rows),256)
+-            events[domain]['conditional_mean_lower_under_nonnegative_gain_theorem']=events[domain]['lower_probability']/1024
+-        result={'status':'COMPLETE_FROZEN_INDEPENDENT_CONFIRMATION','worlds':512,'states':all_states,'statistics':statistics,'positive_event_gates':events,
+-            'all_state_structural_gate':True,'positive_event_gate':all(e['lower_probability']>0 for e in events.values()),
+-            'native_control_confirmation_passed':all(e['lower_probability']>0 for e in events.values()),
+-            'duplicate_worlds_retained':sum(r['duplicate_within_draw'] for r in observations),'prior_world_overlap_retained':sum(r['overlap_prior_draw'] for r in observations),
+-            'independent_stopping_path_check':path_totals,'native_matches_oracle_sign_all_words':all(r['native_matches_oracle_sign_words'] for r in observations),
+-            'compiled_probability_equals_direct_source_noedit_all_words':True,'new_hidden_source_work':vg.WORK,
+-            'exact_policy_DP_passes':512*len(protocol['arms']),'self_cpu_seconds':time.process_time()-start_cpu,
+-            'native_child_cpu_seconds':math.fsum(r['child_cpu_seconds'] for r in native_runs),'wall_seconds':time.monotonic()-start_wall,
+-            'candidate_pins':pins,'protocol_commit':protocol_commit,'production_adoption':False,'pure_weight_edit_success_claim':False,
+-            'epistemic_transition_uncertainty_coverage':False,'scope':protocol['scope']}
++        result={'status':'COMPLETE_FROZEN_CLOUD_BATCH','experiment_id':CLOUD_EXPERIMENT,
++            'batch':CLOUD_BATCH_INDEX,'worlds':len(observations),'states':all_states,
++            'all_state_structural_gate':True,'independent_stopping_path_check':path_totals,
++            'native_matches_oracle_sign_all_words':all(r['native_matches_oracle_sign_words'] for r in observations),
++            'compiled_probability_equals_direct_source_noedit_all_words':True,
++            'new_hidden_source_work':vg.WORK,'exact_policy_DP_passes':64*len(protocol['arms']),
++            'self_cpu_seconds':time.process_time()-start_cpu,
++            'native_child_cpu_seconds':math.fsum(r['child_cpu_seconds'] for r in native_runs),
++            'wall_seconds':time.monotonic()-start_wall,'candidate_pins':pins,
++            'protocol_commit':protocol_commit,'production_adoption':False,
++            'pure_weight_edit_success_claim':False,'epistemic_transition_uncertainty_coverage':False}
+     except BaseException:
+         result={'status':'FAILED_PRESERVED_PREFIX','completed_worlds':len(observations),'error':traceback.format_exc(),
+             'self_cpu_seconds':time.process_time()-start_cpu,'wall_seconds':time.monotonic()-start_wall,'second_draw':False,'production_adoption':False}
+     (output/'NATIVE_RUNS.json').write_bytes(canonical(native_runs)+b'\n')
+     (output/'RESULT.json').write_bytes(canonical(result)+b'\n')
+     print(json.dumps({'status':result['status'],'worlds':len(observations),'cpu':result['self_cpu_seconds']}),flush=True)
+-    return result['status']=='COMPLETE_FROZEN_INDEPENDENT_CONFIRMATION'
++    return result['status']=='COMPLETE_FROZEN_CLOUD_BATCH'
+ 
+ 
+ if __name__=='__main__':
