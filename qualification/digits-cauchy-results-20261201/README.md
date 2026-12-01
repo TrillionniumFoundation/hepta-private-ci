@@ -137,3 +137,7 @@ node /tmp/hepta-kernel-router-recovered/diagnostic_v8/reproduce.js /tmp/hepta-ke
 The original BigInt implementation and result were actually evaluated in the tool V8 environment. This Node wrapper is provided for reproduction; a separate Node subprocess execution is not claimed.
 
 No workflow or runtime default is changed by this results PR.
+
+## Published-byte readback
+
+The GitHub contents reader returns no body for this binary above its inline-content limit; no empty-body result was counted as verification. A separate accepted ai395 PTY performed an isolated bare Git fetch of published commit ff0bd1f9e671caf560e0c92c694f83592f3414ab and a Git show of the archive. All 3,170,924 published bytes have the exact SHA256 stated above. The readback took 9.797036 seconds wall and executed no model. PUBLISHED_ARCHIVE_READBACK.json, its complete terminal receipt, and the exact downloader source are supplied. The follow-up receipt commit leaves archive blob 62c81fd968741e927a56e81e5c0718bb08a66ec7 unchanged.
