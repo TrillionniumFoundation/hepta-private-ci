@@ -1,0 +1,60 @@
+{
+  "controls": [
+    "test_original_no_write_admission_and_single_private_create_readback",
+    "test_collision_unknown_prefix_and_fixed_slot_never_replayed"
+  ],
+  "limits": {
+    "address_space_bytes": 536870912,
+    "child_cpu_hard": 6,
+    "child_cpu_soft": 5,
+    "cleanup_seconds": 3,
+    "file_bytes": 8388608,
+    "outer_wall_seconds": 15
+  },
+  "live_service_atomicity_qualified": false,
+  "network": "Child audit hook rejects socket events and new subprocesses. Real Ledger/flock/fsync and original DatasetManager operate on six public temp files; provider and SDK serialization are explicitly mocked.",
+  "old_controls_repeated": false,
+  "private_input_reads": 0,
+  "protocol_draft": {
+    "bytes": 4610,
+    "sha256": "5c81e15205f44ff87d63595bb4897df90fe9b073d8c032928803d54d33da1033"
+  },
+  "provider_calls": 0,
+  "schema": "hepta-dataset-continuation-public-control-plan-v1",
+  "scientific_calls": 0,
+  "source_files": {
+    "account_continue.py": {
+      "bytes": 4748,
+      "sha256": "6b0ef96c78c9642433d59bc8e5790605e2c6cc9518f3aa178995474c156ac2c1"
+    },
+    "account_mode.py": {
+      "bytes": 4887,
+      "sha256": "57b79d78e4db22e91615559a27cb1d73f611c17050c65dfd29abbb71481367c2"
+    },
+    "dataset_transport.py": {
+      "bytes": 9349,
+      "sha256": "66c515b1453ec4df1cd15ee07e19bcf432ba2cf42f95b19c5c15d5ebeba8931a"
+    },
+    "kaggle_transport.py": {
+      "bytes": 23691,
+      "sha256": "99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c"
+    },
+    "private_dataset.py": {
+      "bytes": 19453,
+      "sha256": "1f9c00434727ca181c95717c7f7cdd9ff3002246467f7689db0f48342bd88739"
+    },
+    "run_controls.py": {
+      "bytes": 5937,
+      "sha256": "698fcbc14b88ac45d73fa8a4133752a785b224a0536a6cae1e59edf35d7ccf8e"
+    },
+    "server_create_only.py": {
+      "bytes": 18475,
+      "sha256": "673c06dfb2e43715ba374e977c90d7aa992b43b4317331693253842b290007ce"
+    },
+    "test_continuation.py": {
+      "bytes": 17605,
+      "sha256": "f771e1996fa6198cc58d97baff507451ee5f9d592e076c85520090962e0283ce"
+    }
+  },
+  "status": "FROZEN_FOR_ONE_OFFLINE_CONTROL_INVOCATION"
+}
