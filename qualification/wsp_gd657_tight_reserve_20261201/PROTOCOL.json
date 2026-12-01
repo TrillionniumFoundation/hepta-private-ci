@@ -1,0 +1,117 @@
+{
+  "schema": "hepta-gd657-tight-reserve-protocol-v1",
+  "status": "FROZEN_SINGLE_EVALUATION",
+  "decision_time": "before first exact reserve evaluation; theorem designed after original 18 negative inner rows were known",
+  "original_archive": {
+    "bytes": 355210,
+    "sha256": "e1ceda2a98b3a67b64f3b242c1a06cd646a8c86097d69d41a7959fc8752caced"
+  },
+  "members_read": {
+    "RESULT.json": {
+      "bytes": 10318,
+      "sha256": "4a76029fb5c6c4e190bce8f6a12d014d2af717f0a0d915b80f6371f0a0dc8c6c"
+    },
+    "FULL_PRIVATE_TRACE.json": {
+      "bytes": 1193616,
+      "sha256": "a6d178285f09b30f41843096a5195238cc1bafaae0847fe201c2748bdb831938"
+    },
+    "ORIGINAL_matrix.bin": {
+      "bytes": 104645,
+      "sha256": "8d5bd38a29fcc63cb55c0d2eefb436e483c0bedf717545a2215196a592c2278a"
+    },
+    "ORIGINAL_system.bin": {
+      "bytes": 66850,
+      "sha256": "28d23a618eccdebbd8143dc64cf78105c3d64ef4dc8e045924e9f48021f9843c"
+    },
+    "REPRESENTED_Q147.f64": {
+      "bytes": 1176,
+      "sha256": "9c08d87607b6ad6498c6745673990699217cbfe79764075c2e8dcba1f8f790f5"
+    }
+  },
+  "parent_payload": {
+    "bytes": 1176,
+    "sha256": "2388d8ebe9f44da07f7896efb7ba7bb75b8cfcf72222f2b0e856c02ff55ace5b"
+  },
+  "original_method_sha256": "d423947a61910cc7b73547c30a89b0db35ff179e9448e612b6c2c92ba092496b",
+  "source_files": {
+    "certificate.py": {
+      "bytes": 15678,
+      "sha256": "7c541c8118869c78843694079774eab7272df5d56ba11f5f5e7eb44db2c79370"
+    },
+    "run_once.py": {
+      "bytes": 6518,
+      "sha256": "6f4eb26e9a3d5baf4b83ab7abc298e690085865461cbfc91ecb73ad2af51efc7"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 4907,
+      "sha256": "7aff075836c1503d76e16eac0875300520d695d88c0503ac62784c932fac5037"
+    },
+    "SOURCE_THEOREM_PEER.original.json": {
+      "bytes": 3981,
+      "sha256": "5463eaef3e97a2ef2a0741375f4b98424713f92765bf06ad33b37993218d7ff8"
+    }
+  },
+  "source_semantics": {
+    "policy_cell": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "d5ac23486df84994db2f779a95e54da0455dc0fe",
+      "path": "qualification/wsp_renewal_fixed_b_cell_20261129/policy_cell.py",
+      "bytes": 6894,
+      "sha256": "ff008d33b9395110abc0178096f11bd77cd723b15e1889db7a7cce2e85ba02fe"
+    },
+    "inner_primal": {
+      "bytes": 9984,
+      "sha256": "41f2901e905fc43c28670dcce2c750fee21df89fa045277045d496ea21ff15a8"
+    },
+    "matched_gd128": {
+      "bytes": 15139,
+      "sha256": "a4f8fd5d70a14954e73356abf9dee352e21c939068f72cae3fbfb7c5f2b5e038"
+    },
+    "peer_blob": "73b255b76cc736907efdd3bacd001405a8bf2fb2",
+    "original_complete_result_evidence_commit": "2dab08a76c0715748e2cf5182abd7d56bc439fd1",
+    "original_fixed48_initial_value_evidence_commit": "9c70b4ffc02d97774f9cce3432927a191dfc6447",
+    "original_failed_GD32_evidence_commit": "c0fee19c6a2cfd2b08079314aae87049b569b72b"
+  },
+  "budgets": {
+    "child_cpu_soft_seconds": 5,
+    "child_cpu_hard_seconds": 6,
+    "child_alarm_seconds": 10,
+    "child_address_space_bytes": 268435456,
+    "child_file_bytes": 4194304,
+    "owner_wall_deadline_seconds": 15,
+    "owner_observed_self_plus_child_cpu_acceptance_seconds": 10,
+    "journal_bytes": 2097152,
+    "no_scientific_retries": true,
+    "owner_startup_final_receipt_exit_tails": "not included in before-final measured receipt"
+  },
+  "fixed_decision": "0<=D<=B0 and exact R=s+gamma98*(B0-D)>0 and (51B0)+gamma98*(51B0)+kappa<MAX_FINITE",
+  "scope": {
+    "same_saved_128th_endpoint": true,
+    "original_known_worlds": 32,
+    "original_inner_rows": 657,
+    "original_parent_words": 147,
+    "original_final_words": 147,
+    "exact_differences_rechecked": 147,
+    "saved_slacks_read_not_recomputed": 657,
+    "original_inner_acceptance_remains_false": true,
+    "original_R0_acceptance_remains_false": true,
+    "no_original_failure_replay": true,
+    "possible_claim": "conditional source-RN49 positive-support argmax and exact stored-law initial-value equality",
+    "not_claimed": [
+      "current host or NumPy arithmetic requalification",
+      "ordered native DP execution success",
+      "full value_graph auxiliary acceptance",
+      "new world quality",
+      "live trade return",
+      "all-parameter or free-B global optimum"
+    ]
+  },
+  "premises": [
+    "Authenticated original whole ZIP and exact source/parent/endpoint/all657 saved audit identity.",
+    "Original construction authenticated h48=1 and |h_k|<=1, masks, terminal words, target support and graph.",
+    "RN-even with gradual underflow, no FTZ/DAZ/FMA/reassociation, same98-rounding dot-error model.",
+    "Fixed-terminal comparisons retain original authenticated ties and action priority.",
+    "All target-positive edges and rewards use the same authenticated nonnegative finite DAG law.",
+    "An ordered machine-value claim additionally requires complete finite execution, same edge order and zero skip, same fee semantics, and all other evaluator guards; not established here."
+  ]
+}

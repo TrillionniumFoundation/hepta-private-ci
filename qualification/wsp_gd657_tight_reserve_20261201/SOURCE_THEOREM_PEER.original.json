@@ -1,0 +1,67 @@
+{
+  "schema": "hepta-gd657-tight-enclosure-source-peer-v1",
+  "status": "NO_P0_P1_WITH_EXPLICIT_PREMISES",
+  "reviewer": "neuron_audit",
+  "new_scientific_operations": 0,
+  "private_array_reads": 0,
+  "sources": {
+    "policy_cell": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "d5ac23486df84994db2f779a95e54da0455dc0fe",
+      "path": "qualification/wsp_renewal_fixed_b_cell_20261129/policy_cell.py",
+      "bytes": 6894,
+      "sha256": "ff008d33b9395110abc0178096f11bd77cd723b15e1889db7a7cce2e85ba02fe"
+    },
+    "inner_primal": {
+      "name": "inner_primal.py",
+      "bytes": 9984,
+      "sha256": "41f2901e905fc43c28670dcce2c750fee21df89fa045277045d496ea21ff15a8",
+      "source_read_only": true
+    },
+    "matched_gd128": {
+      "name": "matched_gd128.py",
+      "bytes": 15139,
+      "sha256": "a4f8fd5d70a14954e73356abf9dee352e21c939068f72cae3fbfb7c5f2b5e038",
+      "source_read_only": true
+    }
+  },
+  "verified_definitions": [
+    "represented d_j is exact value of final RN64(q0_j+delta_j) word minus exact q0_j; D=max|d_j| and all657 minimum slack use that same vector",
+    "cell rows bind final represented difference; center uses exact parent dot and original fixed terminal values; inner RHS is directed upward center+uniform errors+tie margin",
+    "B0=sum_abs_original_Q147/2; original hidden gate requires 49 entries, |h|<=1 and h48=1",
+    "uniform epsilon_j=gamma98*(sum|q0_j*h|+B0*||h||1)+kappa; kappa=98*2^-1074/(1-98u)",
+    "no new head dot, graph, DP, optimizer or candidate operation performed"
+  ],
+  "proof": [
+    "If0<=D<=B0, sum|q0_j*h|-sum|q#_j*h| >= -D*||h||1, hence epsilon_j-epsilon'_j >= gamma98*(B0-D)*||h||1 >= gamma98*(B0-D).",
+    "For each nonfixed winner/rival row, at least one score is mutable. The actual separate-RN49 gap is >= tau_i+slack_i+sum_mutable(epsilon-epsilon'). Directed upward stored RHS can only strengthen this lower bound.",
+    "Consequently exact s+gamma98*(B0-D)>0 implies all stored657 mutable comparisons have actual source-RN49 gap>tau_i. Fixed terminal-terminal comparisons must retain their original authenticated relation.",
+    "The condition D<=B0 is required for replacing one or two mutable error improvements by one common nonnegative increment. It cannot be silently omitted.",
+    "Matching the target on every target-positive-support node makes that same support and exact stored-law initial policy value identical by induction, without row normalization. Literal ordered-RN64 initial identity additionally requires finite complete execution and unchanged edge order/zero skip/fee semantics."
+  ],
+  "mandatory_premises": [
+    "parentQ147, finalQ147 hash, complete657 row order/A/RHS/target identities and represented result are authenticated",
+    "D and s are exact saved rational scalars from COMPLETE full657 audit, not rounded display values",
+    "0<=D<=B0 and exact strictly positive scalar margin; equality does not certify",
+    "all original H profile/finite total-bound gates already authenticated for these rows",
+    "same legal masks/fixed0,4,5 score words and target positive-support relation",
+    "RN-even, gradual underflow, no FTZ/DAZ/FMA/reassociation, no overflow; original98-rounding source mode or a separately proved equivalent error bound",
+    "kappa unchanged for the same underflow/error model; cancellation is of bounds, not omission of underflow",
+    "complete execution has no other global rejection for an ordered machine-report claim"
+  ],
+  "limits": {
+    "original_inner_acceptance_changed": false,
+    "original_R0_acceptance_changed": false,
+    "actual_machine_or_numpy_requalification": false,
+    "full_value_graph_auxiliary_acceptance": false,
+    "fresh_or_trade_quality": false,
+    "tiny_scalar_evaluation_performed": false
+  },
+  "findings": [
+    {
+      "severity": "PREMISE",
+      "topic": "nonnegative improvement",
+      "resolution": "Require0<=D<=B0 before uniform one-mutable lower bound."
+    }
+  ]
+}
