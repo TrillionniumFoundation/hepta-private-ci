@@ -4,7 +4,7 @@ This directory prepares one diagnostic for an already acknowledged version-1 exe
 
 ## Execution status
 
-DRAFT; no provider operation or diagnostic execution has occurred. Three new files were parsed with Python ast.parse without importing them. No new mock/provider controls are required by this plan. Root source review, complete private request pins, metadata freeze and an explicit once-execution decision remain gates.
+The three sources were reviewed in DRAFT, with no provider operation or diagnostic execution. PROTOCOL.json now records the metadata-only once-execution freeze; FREEZE.json records the admitted original pins and parent review. Three new files were parsed with Python ast.parse without importing them. No new mock/provider controls were added. A successful diagnostic claim still requires the formal once-invocation terminal and complete private evidence readback.
 
 The only preparation reads were the specifically supplied original account source and the two existing log files. The original provider text is an array of stream records, not the account stdout wrapper. Its whole 1725-byte pin is different from the 2286-byte account JSON pin. The original payload receipt records FAILED, complete worker cleanup and the exact 1849-byte execution manifest.
 
