@@ -195,12 +195,24 @@ fn action_support_scope_and_failure_prefix_refusals() -> Check<()> {
     let mut d=dag.clone();d.state_ids[1]=d.state_ids[0];
     refused(&d,&candidate,&keep,"DUPLICATE_STATE_ID");
 
+    // One same-action fixture, with separately isolated reward and transition
+    // contradictions. Each arm alone passes its entrywise interval checks.
+    let mut joint=candidate.clone();
+    joint.actions[0]=keep.actions[0];
+    joint.fixed_over_set_actions=Some(joint.actions.clone());
+    refused(&dag,&joint,&keep,"DISJOINT_SAME_ACTION_REWARD_INTERVAL");
+    joint.reward_hat[0]=keep.reward_hat[0];
+    joint.transition_hat[0][1]=r(9,10);
+    joint.transition_error[0][1]=r(1,20);
+    joint.transition_upper[0][1]=r(19,20);
+    refused(&dag,&joint,&keep,"DISJOINT_SAME_ACTION_TRANSITION_INTERVAL");
+
     // Stop during the real first envelope, after its terminal row was retained.
     // The callback is an explicit deterministic token budget for this control.
     let calls=Cell::new(0usize);
     let stop=|| -> Check<()> {
         let n=calls.get()+1;calls.set(n);
-        if n>=11 {Err("CONTROL_BUDGET_STOP".to_owned())}else{Ok(())}
+        if n>=13 {Err("CONTROL_BUDGET_STOP".to_owned())}else{Ok(())}
     };
     let mut prefix=Progress::default();
     let error=certify(&dag,&candidate,&keep,&stop,&mut prefix).expect_err("budget must stop");
@@ -212,7 +224,7 @@ fn action_support_scope_and_failure_prefix_refusals() -> Check<()> {
     let again=certify(&dag,&candidate,&keep,&budget,&mut prefix).expect_err("used progress refused");
     assert_eq!(again,"PROGRESS_MUST_BE_FRESH");
     assert_eq!(prefix.candidate_rows.len(),previous);
-    eprintln!("HEPTA_ROBUST_CONTROL {{\"name\":\"action_support_scope_and_failure_prefix_refusals\",\"status\":\"PASS\",\"input_refusals\":13,\"retained_prefix_rows\":{},\"returned_certificate_after_budget_error\":false,\"reused_progress_refused\":true}}",previous);
+    eprintln!("HEPTA_ROBUST_CONTROL {{\"name\":\"action_support_scope_and_failure_prefix_refusals\",\"status\":\"PASS\",\"input_refusals\":15,\"same_action_joint_fixture_cases\":2,\"retained_prefix_rows\":{},\"returned_certificate_after_budget_error\":false,\"reused_progress_refused\":true}}",previous);
     Ok(())
 }
 

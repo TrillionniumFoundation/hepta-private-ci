@@ -164,3 +164,41 @@ pub(crate) fn validate_policy(dag: &SharedDag, p: &PolicyInput, n: usize,
         }
     }
 }
+
+
+/// Necessary cross-policy consistency for the same physical state and action.
+/// Intersections are entrywise only: this does not establish joint feasibility,
+/// correlations, policy stability, or the truth of the external model bounds.
+pub(crate) fn validate_shared_action_intersections(candidate: &PolicyInput,
+    keep: &PolicyInput, n: usize, budget: &dyn Fn() -> Check<()>) -> Check<()> {
+    fn maximum(a: R, b: R) -> Check<R> {
+        Ok(if a.cmp(b)? == Ordering::Less { b } else { a })
+    }
+    fn minimum(a: R, b: R) -> Check<R> {
+        Ok(if a.cmp(b)? == Ordering::Greater { b } else { a })
+    }
+    for i in 0..n {
+        budget()?;
+        if candidate.actions[i] != keep.actions[i] { continue; }
+        let reward_lo = maximum(candidate.reward_hat[i].sub(candidate.reward_error[i])?,
+            keep.reward_hat[i].sub(keep.reward_error[i])?)?;
+        let reward_hi = minimum(candidate.reward_hat[i].add(candidate.reward_error[i])?,
+            keep.reward_hat[i].add(keep.reward_error[i])?)?;
+        require(reward_lo.cmp(reward_hi)? != Ordering::Greater,
+            "DISJOINT_SAME_ACTION_REWARD_INTERVAL")?;
+        for j in 0..n {
+            budget()?;
+            let lower = maximum(R::ZERO,
+                maximum(candidate.transition_hat[i][j].sub(candidate.transition_error[i][j])?,
+                    keep.transition_hat[i][j].sub(keep.transition_error[i][j])?)?)?;
+            let upper = minimum(
+                minimum(candidate.transition_upper[i][j],
+                    candidate.transition_hat[i][j].add(candidate.transition_error[i][j])?)?,
+                minimum(keep.transition_upper[i][j],
+                    keep.transition_hat[i][j].add(keep.transition_error[i][j])?)?)?;
+            require(lower.cmp(upper)? != Ordering::Greater,
+                "DISJOINT_SAME_ACTION_TRANSITION_INTERVAL")?;
+        }
+    }
+    Ok(())
+}

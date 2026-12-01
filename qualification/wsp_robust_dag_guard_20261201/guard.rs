@@ -1,6 +1,7 @@
 use std::cmp::Ordering;
 use crate::checked_ratio::{require, Check, R};
-use crate::input::{validate_policy, validate_shared, PolicyInput, SharedDag};
+use crate::input::{validate_policy, validate_shared, validate_shared_action_intersections,
+    PolicyInput, SharedDag};
 
 #[derive(Clone, Debug)]
 pub struct RowEnvelope {
@@ -103,6 +104,7 @@ pub fn certify(dag: &SharedDag, candidate: &PolicyInput, keep: &PolicyInput,
     let n = validate_shared(dag, budget)?;
     let candidate_v = validate_policy(dag, candidate, n, budget, &mut progress.work.binary64_import_attempts)?;
     let keep_v = validate_policy(dag, keep, n, budget, &mut progress.work.binary64_import_attempts)?;
+    validate_shared_action_intersections(candidate, keep, n, budget)?;
     progress.stage = "CANDIDATE_ENVELOPE";
     let candidate_e = envelope(candidate, &candidate_v, true, budget, progress)?;
     progress.stage = "KEEP_ENVELOPE";

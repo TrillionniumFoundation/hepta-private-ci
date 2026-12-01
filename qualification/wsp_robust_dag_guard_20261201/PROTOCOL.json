@@ -9,16 +9,16 @@
       "sha256": "b6720643affc0d1f10b2f149db2bdd01c1b906cc3a5e9e762748c1f6e2639da3"
     },
     "input.rs": {
-      "bytes": 7193,
-      "sha256": "779b14f24c0e4be4c9f5144ddb638bee5cb681ac54efd8ec3466cc8ebdff2265"
+      "bytes": 9071,
+      "sha256": "3c2e5d4ad63d26336863b210b731bef6d0d867986180a60db3d0e8e421f40e8d"
     },
     "guard.rs": {
-      "bytes": 5475,
-      "sha256": "c25d71f2d9a3baf62db1ab14d445b338de42fd459830a1b9db60ebdf19b9ddd2"
+      "bytes": 5588,
+      "sha256": "b69f01e4dbad89ca443e22a58fb2c221a8107667af95a266c16fc08471cf7b85"
     },
     "controls.rs": {
-      "bytes": 14585,
-      "sha256": "632334d172ada5cd8da6a97b75a6e2ecfe1049300f7725b89f9fe8f2dcd4d792"
+      "bytes": 15231,
+      "sha256": "733ad7954988ea838fe660f0e83c9231d343ceb0e65bdb8cfc01295863d8ba01"
     },
     "lib.rs": {
       "bytes": 297,
@@ -85,7 +85,13 @@
     "guard_proves_policy_stability": false,
     "guard_proves_real_support_completeness": false,
     "external_model_premises_verified": false,
-    "production_authorization": false
+    "production_authorization": false,
+    "same_action_necessary_intersection_check": {
+      "reward": "max(rhatE-erE,rhatK-erK)<=min(rhatE+erE,rhatK+erK)",
+      "transition": "max(0,PhatE-EE,PhatK-EK)<=min(PbarE,PhatE+EE,PbarK,PhatK+EK)",
+      "timing": "After both complete individual admissions, before either envelope",
+      "implies_complete_joint_feasibility": false
+    }
   },
   "required_declarations": [
     "nonempty joint model set",
@@ -133,10 +139,11 @@
     },
     {
       "name": "action_support_scope_and_failure_prefix_refusals",
-      "fixed_guard_calls": 15,
-      "input_refusals": 13,
+      "fixed_guard_calls": 17,
+      "input_refusals": 15,
       "one_budget_stop_after_retained_row": true,
-      "one_used_progress_refusal": true
+      "one_used_progress_refusal": true,
+      "same_action_fixture_cases": 2
     },
     {
       "name": "binary64_domain_nan_overflow_and_exact_boundary",
@@ -151,7 +158,7 @@
   "maximum_work": {
     "public_tests": 4,
     "test_processes": 1,
-    "guard_calls_including_refusals": 22,
+    "guard_calls_including_refusals": 24,
     "original_model_calls": 0,
     "original_checkpoint_reads": 0,
     "uncertainty_estimation_calls": 0,
@@ -254,7 +261,9 @@
     "final_GO_required": true,
     "new_compilation_count": 0,
     "new_control_execution_count": 0,
-    "new_original_model_execution_count": 0
+    "new_original_model_execution_count": 0,
+    "root_ci_wrapper_review": "Root completely reviewed 11800-byte ci_once.py and 5436-byte inactive workflow; accepted existing one-compile/one-four-control process, budgets, source pins, wait4, prefix and no-rerun envelope.",
+    "source_revision_reason": "Pre-execution necessary same-state/same-action interval consistency requested by root; initial 52b936 source never compiled or executed."
   },
   "claims": {
     "conditional_theorem_implementation": true,
@@ -283,14 +292,16 @@
     "trigger_after_GO": "Only opened; no synchronize trigger; failure or UNKNOWN will not rerun",
     "checkout_commit": "11d5960a326750d5838078e36cf38b85af677262",
     "upload_artifact_commit": "ea165f8d65b6e75b540449e92b4886f43607fa02",
-    "complete_close_required_before_artifact_upload": true
+    "complete_close_required_before_artifact_upload": true,
+    "exact_base_branch": "research/wsp-robust-dag-guard-base-20261201-4cbd",
+    "exact_base_commit": "fe44c6bd78ca50e6b3f52fa9c225449db6a3559b"
   },
   "theory": {
-    "bytes": 10196,
-    "sha256": "ed4405cc224f16bfaf619e8cd6f21813d4cc4aa34664250eb6c58b2a1dc58547"
+    "bytes": 10996,
+    "sha256": "c13d3d3fcf6b134637f95cfb2fdd7fca2d498c1aa6ae166afd504c786811eddc"
   },
   "readme": {
-    "bytes": 2219,
-    "sha256": "b55a852e45d2dc4ec9c79432a8008f4d8cb6e688fdd4d6fc2a11fa213ff00ea8"
+    "bytes": 2398,
+    "sha256": "cb1923bb2462760e221d5c8685d71a163561d81f1de0c304fd8fcbcbc95f3e08"
   }
 }

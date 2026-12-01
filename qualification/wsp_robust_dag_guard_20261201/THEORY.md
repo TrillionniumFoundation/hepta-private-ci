@@ -163,8 +163,24 @@ For each transition entry, the interval
 
 must be nonempty. This prevents an obvious vacuous per-entry certificate.
 It does not prove global consistency of all physical-model relations; the
-nonempty-joint-set declaration remains necessary. Correlation between the
-candidate and KEEP uncertainties is allowed. Adding their separate error
+nonempty-joint-set declaration remains necessary.
+
+There is one additional check before either envelope. If candidate and KEEP
+select the same action at the same shared physical state, their actual reward
+and each outgoing actual transition must describe a common quantity. Their
+reward intervals must therefore intersect. For every outgoing entry, require
+
+    max(0, PhatE-EE, PhatK-EK)
+        <= min(PbarE, PhatE+EE, PbarK, PhatK+EK).
+
+Both error arrays and both upper bounds participate. Disjoint reward intervals
+or disjoint transition intervals cause an admission refusal even when each
+policy's interval is separately nonempty. A single same-action public fixture
+isolates these two refusal branches. This is only a necessary entrywise
+condition; it does not establish joint feasibility, correlations, policy
+stability or external coverage.
+
+Correlation between the candidate and KEEP uncertainties is allowed. Adding their separate error
 bounds is conservative over a common joint set, not an independence assumption.
 
 ## 7. Failure and work records
@@ -178,7 +194,7 @@ check precedes returned_certificate=true. Partially completed work is not
 labeled successful and a reused Progress cannot conceal the earlier attempt.
 
 The four public tests cover the two positive/counterexample constructions,
-13 explicit malformed or missing-premise cases, a controlled stop after a
+15 explicit malformed or missing-premise cases, a controlled stop after a
 retained row, refusal to reuse that progress, binary64 boundaries, NaN/infinity,
 out-of-domain finite inputs and integer overflow. These are necessary new
 controls, not reexecution of earlier neural or CTMC studies.

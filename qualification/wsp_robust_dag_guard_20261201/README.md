@@ -19,8 +19,10 @@ in PROTOCOL.json; no successful run is implied by these source files.
 
 The caller must establish all five declared model premises, policy stability
 and complete state/support coverage. The API checks their supplied declarations
-and mathematical shape, not their truth in the world. A negative bound is
-inconclusive.
+and mathematical shape, not their truth in the world. For the same state/action,
+it additionally refuses disjoint reward or transition intervals across the two
+policies; passing this necessary check does not prove joint feasibility.
+A negative bound is inconclusive.
 
 ## Files
 
