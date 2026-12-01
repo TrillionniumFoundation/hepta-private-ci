@@ -123,12 +123,12 @@ fn request(fixture: &Fixture, sequence: u64, actions: &[&str]) -> AuthBusObjecti
         "sourceTrustClass":"authorized_adapter","locale":"en-US",
         "observedAt":"1970-01-01T00:00:01Z","deadline":"9999-12-31T23:59:59Z",
         "structuredIntent":{
-            "successPredicates":[{"predicateId":"task.success","unit":"ratio","comparator":"ge",
+            "successPredicates":[{"predicateId":"task.success","unit":"ratio","comparator":"gte",
                 "boundQ32":2147483648_i64,"evidenceSourceId":"observer.task","terminal":false}],
             "terminalConditions":[{"predicateId":"task.terminal","unit":"boolean","comparator":"eq",
                 "boundQ32":4294967296_i64,"evidenceSourceId":"observer.task","terminal":true}],
             "legalActionClasses":actions,"forbiddenActionClasses":[],"confirmationActionClasses":[],
-            "constraints":[{"constraintId":"latency.ceiling","unit":"micros","comparator":"le",
+            "constraints":[{"constraintId":"latency.ceiling","unit":"micros","comparator":"lte",
                 "boundQ32":5000,"evidenceSourceId":"observer.clock","terminal":false}],
             "softDimensions":[],"evidenceRequirements":[{"requirementId":"evidence.quality",
                 "evidenceSourceId":"observer.evidence","minimumConfidencePpm":900000,"terminal":true}],
@@ -210,6 +210,8 @@ async fn objective_input_capture_crosses_real_signed_control_and_refuses_forged_
     let captured = owner.get(&id(&valid.body.run_id)).unwrap().unwrap();
     assert_eq!(captured.owner(), &identity.agent_id);
     assert_eq!(captured.generation(), identity.spawn_generation);
+    assert_eq!(captured.record().snapshot.generation, fixture.state.current_generation().unwrap());
+    assert_ne!(captured.generation(), captured.record().snapshot.generation);
     assert_eq!(captured.record().authentication.signed_body_digest,
         Digest32::of_bytes(&serde_json::to_vec(&valid.body).unwrap()));
     assert_eq!(captured.record().runtime_body_digest, digest("runtime"));

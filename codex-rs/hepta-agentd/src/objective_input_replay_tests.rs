@@ -3,6 +3,7 @@ use super::*;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_memory::*;
+use codex_hepta_learning_ledger::{RunStartAdmissionBindingV1, RunStartAuthenticationV1, RunStartObjectiveDispositionV1, RunStartRecordV1, RunStartSnapshotV1};
 use codex_hepta_paths::HeptaFleetRoot;
 use crate::ObjectiveInputReplayErrorV1;
 
@@ -32,6 +33,45 @@ async fn grant(store: &CognitiveStore, owner: &CognitiveAccess, memory: &MemoryR
     }, 0).await.unwrap()
 }
 
+// Reconstruct every ordinary record field from the granted document. This
+// creates an untrusted plain record for comparison, never a capture capability.
+fn record_from_document(value: &serde_json::Value) -> RunStartRecordV1 {
+    let number = |key: &str| value[key].as_u64().unwrap();
+    let text = |key: &str| value[key].as_str().unwrap().to_string();
+    let bytes = |key: &str| serde_json::from_value::<Vec<u8>>(value[key].clone()).unwrap();
+    let hash = |key: &str| Digest32::from_array(bytes(key).try_into().unwrap());
+    RunStartRecordV1 {
+        authentication: RunStartAuthenticationV1 {
+            issuer_id: id(&text("issuer_id")), key_epoch: number("key_epoch"),
+            message_id: id(&text("message_id")), sequence: number("authentication_sequence"),
+            expires_at_ms: number("expires_at_ms"), scope_digest: hash("scope_digest"),
+            signed_body_digest: hash("signed_body_digest"), signature: bytes("signature").try_into().unwrap(),
+        },
+        admission: RunStartAdmissionBindingV1 {
+            profile_id: id(&text("profile_id")), profile_revision: number("profile_revision"),
+            profile_digest: hash("profile_digest"), supplied_source_digest: hash("supplied_source_digest"),
+            intent_digest: hash("intent_digest"), admitted_source_digest: hash("admitted_source_digest"),
+            observed_at_unix_micros: number("observed_at_unix_micros"),
+            deadline_unix_micros: number("deadline_unix_micros"),
+            authority: AuthorityPosture::try_from_wire_bytes(&[u8::try_from(number("authority_mask")).unwrap()]).unwrap(),
+        },
+        disposition: match text("disposition").as_str() {
+            "compiled" => RunStartObjectiveDispositionV1::Compiled,
+            "explicit_abstain" => RunStartObjectiveDispositionV1::ExplicitAbstain,
+            value => panic!("unexpected disposition {value}"),
+        },
+        snapshot: RunStartSnapshotV1 {
+            run_id: id(&text("run_id")), objective_digest: hash("semantic_digest"),
+            hard_constraint_digest: hash("hard_constraint_digest"), preference_state_digest: hash("preference_state_digest"),
+            model_tuple_digest: hash("model_tuple_digest"), prompt_registry_digest: hash("prompt_registry_digest"),
+            artifact_set_digest: hash("artifact_set_digest"), authority_epoch: number("authority_epoch"),
+            generation: number("snapshot_generation"), fence_digest: hash("fence_digest"),
+        },
+        runtime_body_digest: hash("runtime_body_digest"), objective_semantic_bytes: bytes("semantic_bytes"),
+        objective_function_v1_digest: hash("protocol_digest"), objective_function_v1_bytes: bytes("protocol_bytes"),
+    }
+}
+
 #[tokio::test]
 async fn objective_input_replay_keeps_real_provenance_and_current_explicit_permission() {
     enum Withdrawal { Grant, Memory }
@@ -41,7 +81,9 @@ async fn objective_input_replay_keeps_real_provenance_and_current_explicit_permi
         let capture = Arc::new(AgentdObjectiveInputOwnerV1::new(identity.agent_id.clone(), 1,
             ObjectiveInputCapacityV1 { maximum_records:1, maximum_objective_bytes:1_048_576 }).unwrap());
         let (client, cancellation, task) = attach(&fixture, Arc::clone(&capture)).await;
-        client.objective_start(request(&fixture, 1, &["read"])).await.unwrap();
+        let should_run = matches!(withdrawal, Withdrawal::Grant);
+        let actions: &[&str] = if should_run { &["read"] } else { &[] };
+        client.objective_start(request(&fixture, 1, actions)).await.unwrap();
         let observed = capture.get(&id("run.capture.1")).unwrap().unwrap();
         let store = CognitiveStore::open(&identity.layout).await.unwrap();
         let access = CognitiveAccess::agent_private(identity.agent_id.clone());
@@ -94,6 +136,13 @@ async fn objective_input_replay_keeps_real_provenance_and_current_explicit_permi
         assert_eq!(shared.authority(), AuthorityPosture::DENY_ALL);
         let exported = shared.read_observation(&store).await.unwrap();
         assert_eq!(exported, observed);
+        assert_eq!(&record_from_document(&expected_document), exported.record());
+        assert_eq!(expected_document["owner"], json!(exported.owner().as_str()));
+        assert_eq!(expected_document["generation"], json!(exported.generation()));
+        assert_eq!(expected_document["publication_sequence"], json!(exported.publication_sequence()));
+        assert_eq!(expected_document["record_digest"], json!(exported.record_digest().into_array()));
+        assert_eq!(expected_document["chain_digest"], json!(exported.chain_digest().into_array()));
+        assert_eq!(expected_document["observation_digest"], json!(exported.observation_digest().into_array()));
         assert!(shared.read_observation(&receiver_store).await.is_err());
         match withdrawal {
             Withdrawal::Grant => store.revoke_shared_experience(&access, &allowed).await.unwrap(),
@@ -111,7 +160,7 @@ async fn objective_input_replay_keeps_real_provenance_and_current_explicit_permi
         assert!(saved.admit_replay(&store, &receiver, allowed.policy_id(), &purpose()).await.is_err());
         assert!(shared.read_observation(&store).await.is_err());
         assert_eq!(exported, observed); // Withdrawal cannot erase an earlier export.
-        assert!(client.run_status("run.capture.1".to_string()).await.unwrap().is_some());
+        assert_eq!(client.run_status("run.capture.1".to_string()).await.unwrap().is_some(), should_run);
         cancellation.cancel();
         task.await.unwrap().unwrap();
     }
@@ -133,7 +182,7 @@ async fn objective_input_replay_refuses_large_real_objective_without_affecting_r
             "axis":format!("bounded.axis.{index}"),
         }));
         source["structuredIntent"]["constraints"].as_array_mut().unwrap().push(json!({
-            "constraintId":key,"unit":"micros","comparator":"le","boundQ32":5000,
+            "constraintId":key,"unit":"micros","comparator":"lte","boundQ32":5000,
             "evidenceSourceId":"observer.clock","terminal":false,
         }));
     }

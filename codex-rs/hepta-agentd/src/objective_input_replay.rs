@@ -8,6 +8,11 @@
 use std::io::Write;
 
 use codex_hepta_contracts::Sha256Digest;
+use codex_hepta_learning_ledger::RunStartAdmissionBindingV1;
+use codex_hepta_learning_ledger::RunStartAuthenticationV1;
+use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;
+use codex_hepta_learning_ledger::RunStartRecordV1;
+use codex_hepta_learning_ledger::RunStartSnapshotV1;
 use codex_hepta_memory::CognitiveAccess;
 use codex_hepta_memory::CognitiveScope;
 use codex_hepta_memory::CognitiveStore;
@@ -165,30 +170,91 @@ struct Document<'a> {
     runtime_body_digest: [u8; 32],
     semantic_digest: [u8; 32],
     protocol_digest: [u8; 32],
+    issuer_id: &'a str,
+    key_epoch: u64,
+    message_id: &'a str,
+    authentication_sequence: u64,
+    expires_at_ms: u64,
+    scope_digest: [u8; 32],
+    signature: &'a [u8],
+    profile_id: &'a str,
+    profile_revision: u64,
+    profile_digest: [u8; 32],
+    supplied_source_digest: [u8; 32],
+    intent_digest: [u8; 32],
+    admitted_source_digest: [u8; 32],
+    observed_at_unix_micros: u64,
+    deadline_unix_micros: u64,
+    authority_mask: u8,
+    disposition: &'static str,
+    hard_constraint_digest: [u8; 32],
+    preference_state_digest: [u8; 32],
+    model_tuple_digest: [u8; 32],
+    prompt_registry_digest: [u8; 32],
+    artifact_set_digest: [u8; 32],
+    authority_epoch: u64,
+    snapshot_generation: u64,
+    fence_digest: [u8; 32],
     semantic_bytes: &'a [u8],
     protocol_bytes: &'a [u8],
 }
 
 fn document(observation: &AgentdObservedObjectiveInputV1) -> Result<String, ObjectiveInputReplayErrorV1> {
-    let record = observation.record();
-    if record.objective_semantic_bytes.len() + record.objective_function_v1_bytes.len() > MAX_MEMORY_BYTES {
+    // Exhaustive destructuring makes every future RunStart field a compile-time
+    // obligation here: a digest commitment cannot authorize an unlisted field.
+    let RunStartRecordV1 {
+        authentication, admission, disposition, snapshot, runtime_body_digest,
+        objective_semantic_bytes, objective_function_v1_digest, objective_function_v1_bytes,
+    } = observation.record();
+    let RunStartAuthenticationV1 {
+        issuer_id, key_epoch, message_id, sequence, expires_at_ms, scope_digest,
+        signed_body_digest, signature,
+    } = authentication;
+    let RunStartAdmissionBindingV1 {
+        profile_id, profile_revision, profile_digest, supplied_source_digest,
+        intent_digest, admitted_source_digest, observed_at_unix_micros,
+        deadline_unix_micros, authority,
+    } = admission;
+    let RunStartSnapshotV1 {
+        run_id, objective_digest, hard_constraint_digest, preference_state_digest,
+        model_tuple_digest, prompt_registry_digest, artifact_set_digest,
+        authority_epoch, generation, fence_digest,
+    } = snapshot;
+    if objective_semantic_bytes.len() + objective_function_v1_bytes.len() > MAX_MEMORY_BYTES {
         return Err(ObjectiveInputReplayErrorV1::MemoryBound);
     }
     let value = Document {
-        profile: "hepta.agentd.observed-objective-memory.v1",
-        owner: observation.owner().as_str(),
-        generation: observation.generation(),
-        run_id: record.snapshot.run_id.as_str(),
-        publication_sequence: observation.publication_sequence(),
+        profile: "hepta.agentd.observed-objective-memory.v2",
+        owner: observation.owner().as_str(), generation: observation.generation(),
+        run_id: run_id.as_str(), publication_sequence: observation.publication_sequence(),
         record_digest: observation.record_digest().into_array(),
         chain_digest: observation.chain_digest().into_array(),
         observation_digest: observation.observation_digest().into_array(),
-        signed_body_digest: record.authentication.signed_body_digest.into_array(),
-        runtime_body_digest: record.runtime_body_digest.into_array(),
-        semantic_digest: record.snapshot.objective_digest.into_array(),
-        protocol_digest: record.objective_function_v1_digest.into_array(),
-        semantic_bytes: &record.objective_semantic_bytes,
-        protocol_bytes: &record.objective_function_v1_bytes,
+        signed_body_digest: signed_body_digest.into_array(),
+        runtime_body_digest: runtime_body_digest.into_array(),
+        semantic_digest: objective_digest.into_array(),
+        protocol_digest: objective_function_v1_digest.into_array(),
+        issuer_id: issuer_id.as_str(), key_epoch: *key_epoch,
+        message_id: message_id.as_str(), authentication_sequence: *sequence,
+        expires_at_ms: *expires_at_ms, scope_digest: scope_digest.into_array(), signature,
+        profile_id: profile_id.as_str(), profile_revision: *profile_revision,
+        profile_digest: profile_digest.into_array(),
+        supplied_source_digest: supplied_source_digest.into_array(),
+        intent_digest: intent_digest.into_array(),
+        admitted_source_digest: admitted_source_digest.into_array(),
+        observed_at_unix_micros: *observed_at_unix_micros,
+        deadline_unix_micros: *deadline_unix_micros, authority_mask: authority.flags().wire_mask(),
+        disposition: match disposition {
+            RunStartObjectiveDispositionV1::Compiled => "compiled",
+            RunStartObjectiveDispositionV1::ExplicitAbstain => "explicit_abstain",
+        },
+        hard_constraint_digest: hard_constraint_digest.into_array(),
+        preference_state_digest: preference_state_digest.into_array(),
+        model_tuple_digest: model_tuple_digest.into_array(),
+        prompt_registry_digest: prompt_registry_digest.into_array(),
+        artifact_set_digest: artifact_set_digest.into_array(), authority_epoch: *authority_epoch,
+        snapshot_generation: *generation, fence_digest: fence_digest.into_array(),
+        semantic_bytes: objective_semantic_bytes, protocol_bytes: objective_function_v1_bytes,
     };
     let mut output = BoundedDocument { bytes: Vec::with_capacity(MAX_MEMORY_BYTES), exceeded: false };
     let result = serde_json::to_writer(&mut output, &value);
