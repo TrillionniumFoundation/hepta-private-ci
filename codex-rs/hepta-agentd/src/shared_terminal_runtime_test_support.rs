@@ -36,15 +36,15 @@ use crate::SharedTerminalRuntimeBootstrapV1;
 use crate::SharedTerminalRuntimeHandleV1;
 use crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1;
 
-pub(super) fn id(value: &str) -> StableId {
+pub(crate) fn id(value: &str) -> StableId {
     StableId::new(value).expect("test stable ID")
 }
 
-pub(super) fn digest(value: &str) -> Digest32 {
+pub(crate) fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
-pub(super) enum WitnessMode {
+pub(crate) enum WitnessMode {
     Writable,
     ReadOnly,
 }
@@ -272,14 +272,14 @@ pub(super) fn artifact_owner(path: &Path, now: u64) -> LearningArtifactOwnerServ
     .expect("artifact owner")
 }
 
-pub(super) struct Fixture {
+pub(crate) struct Fixture {
     pub root: tempfile::TempDir,
     pub registry: FleetRegistry,
     pub identity: AgentdIdentity,
     pub config: AgentdConfig,
     pub state: Arc<AgentdState>,
     pub learning: Arc<IntuitionPolicyLearningSink>,
-    pub signing: Signing,
+    pub(super) signing: Signing,
     pub source: Arc<CognitiveStore>,
     pub handle: SharedTerminalRuntimeHandleV1,
     pub cancellation: CancellationToken,

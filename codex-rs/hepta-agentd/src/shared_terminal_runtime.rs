@@ -39,6 +39,10 @@ pub use protocol::SharedTerminalRuntimeRequestV1;
 const MAX_TERMINAL_RUNTIME_QUEUE: usize = 64;
 const MAX_TERMINAL_RESIDENT_MODELS: usize = 64;
 
+#[cfg(test)]
+#[path = "hcsn_pen_runtime_tests.rs"]
+mod pen_tests;
+
 /// Consumed once by AgentdConfig. Signed ledger/artifact lifetimes use the native
 /// Agentd Unix millisecond clock. Memory grants keep their own seconds clock.
 /// No request executes until the real daemon runs this exact owner composition.
