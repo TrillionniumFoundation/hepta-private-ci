@@ -277,7 +277,8 @@ fn predict(args: &[String]) -> Result<Value> {
             "route outside calibrated protocol"
         } else {
             "route outside frozen protocol"
-        }.into());
+        }
+        .into());
     }
     let (input, source) = read_input(&args[2], "hepta.digits-router.evaluation.v1", 4096)?;
     let raw_parent = read_bounded(Path::new(&args[3]), 1_048_576)?;
