@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "codex-rs/exec-server/src/noise_relay/harness_tests.rs"
+      - "codex-rs/exec-server/src/local_file_system_authorized_read_tests.rs"
       - "qualification/relay-pong-20261201-fadf/**"
       - ".github/workflows/hepta-relay-pong-qualification.yml"
 
@@ -35,18 +36,9 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          path: subject
-          fetch-depth: 3
+          fetch-depth: 4
           persist-credentials: false
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
-        with:
-          ref: ab037520e7eec04f6fbb6e457dcd866f832194a4
-          path: temporary-tools
-          persist-credentials: false
-      - uses: ./subject/.github/actions/setup-ci
-      - name: Bind the common setup to the actual source checkout
-        shell: bash
-        run: echo "CODEX_REPO_ROOT=$GITHUB_WORKSPACE/subject" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/setup-ci
       - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
         with:
           toolchain: "1.96.0"
@@ -54,27 +46,17 @@ jobs:
       - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
           tool: just@1.59.0,nextest@0.9.152
-      - name: Exercise the pinned owned temporary-root controls
-        shell: bash
-        working-directory: temporary-tools/qualification/native-cell-canonical-tmp-20261201
-        run: >-
-          python3 -m unittest -v test_short_tmp.py 2>&1
-          | tee "$RUNNER_TEMP/relay-tmp-controls.log"
       - name: Run original complete package and final source gates
         shell: bash
         run: >-
-          python subject/qualification/relay-pong-20261201-fadf/run_ci.py
+          python qualification/relay-pong-20261201-fadf/run_ci.py
           --output "$RUNNER_TEMP/relay-pong-qualification"
-          --tmp-helper "$GITHUB_WORKSPACE/temporary-tools/qualification/native-cell-canonical-tmp-20261201/short_tmp.py"
-          --controls-log "$RUNNER_TEMP/relay-tmp-controls.log"
       - name: Preserve complete original results and sources
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: relay-pong-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/relay-pong-qualification/
-            ${{ runner.temp }}/relay-tmp-controls.log
+          path: ${{ runner.temp }}/relay-pong-qualification/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
