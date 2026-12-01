@@ -82,8 +82,9 @@ def main():
         spec = importlib.util.spec_from_file_location("original_single_child_owner", here / "owned_process.py")
         owner = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(owner)
-        rustup_root = Path(os.environ.get("RUSTUP_HOME", str(Path.home() / ".rustup")))
-        rustc_path = rustup_root / "toolchains" / "stable-x86_64-unknown-linux-gnu" / "bin" / "rustc"
+        # Literal source-authenticated path from the completed official run.
+        # No caller/environment-selected toolchain, shim, installation or fallback.
+        rustc_path = Path("/home/runner/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc")
         if not rustc_path.is_file():
             raise ValueError("fixed already-installed stable rustc unavailable; no shim/install fallback")
         rustc = str(rustc_path.resolve())
@@ -93,6 +94,10 @@ def main():
             rustc_command_file=pin(Path(rustc).read_bytes()),
             direct_installed_toolchain="stable-x86_64-unknown-linux-gnu", rustup_shim_called=False,
             automatic_toolchain_install_requested=False)
+        compiler_identity = protocol["execution_plan"]["compiler_admission"]
+        if (rustc != compiler_identity["command"]
+                or result["runner"]["rustc_command_file"] != compiler_identity["command_file"]):
+            raise ValueError("predeclared direct compiler path and whole executable identity")
         def stage(name, argv, wall, cpu):
             nonlocal waited_cpu
             if time.monotonic() - START > 40:
@@ -125,9 +130,9 @@ def main():
         limiter = str(here / "leaf_exec.py")
         stage("COMPILER_VERSION", [sys.executable, "-B", limiter, "compiler", rustc, "--version", "--verbose"], 5, (3, 4))
         version = (output / "COMPILER_VERSION" / "STDOUT.log").read_bytes()
-        if len(version) > 16384 or not version.startswith(b"rustc 1.95.0 "):
-            raise ValueError("bounded actual compiler identity")
         result["compiler_version_stdout"] = pin(version)
+        if len(version) > 16384 or result["compiler_version_stdout"] != compiler_identity["version_stdout"]:
+            raise ValueError("complete predeclared compiler version identity")
         binary = output / "bundle_controls"
         stage("COMPILE", [sys.executable, "-B", limiter, "compiler", rustc,
             "--edition=2021", "-C", "opt-level=0", "-C", "debuginfo=0",

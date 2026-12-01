@@ -49,8 +49,15 @@ outer closed console limit is 1 MiB.
 
 ## Compiler, source, and once boundary
 
-Use only the already-installed stable-x86_64-unknown-linux-gnu direct rustc.
-Observe version and executable SHA; version must begin rustc 1.95.0.
+Use only the already-observed literal direct compiler path
+/home/runner/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc.
+Require its complete 647568-byte executable SHA and the complete 198-byte verbose
+version stdout for rustc 1.100.0 (0ef1bc386 2026-11-09), host
+x86_64-unknown-linux-gnu, LLVM 23.1.5. Both identities are predeclared from the
+completed coupled guard run and supported by the immutable official Ubuntu 24.04
+image manifest. The rolling image label itself is not a whole-image pin; mismatch
+refuses before compilation. No environment variable selects the compiler path.
+See COMPILER_SOURCE_EVIDENCE.json for exact original and official source pins.
 No rustup shim, automatic installation, cargo/workspace rebuild, optional fallback,
 extra optimization, alternative inputs, or retry occurs. Direct compile flags
 are frozen in the protocol. Sources are authenticated before import, copied
@@ -86,3 +93,7 @@ synthetic complementarity fixture behaved as specified. It provides no new
 Runtime registration, caller certificate path, production adoption, market/NDU
 improvement, or Qwen result. The earlier source-preparation UNKNOWN and original
 c52a prefix P1 remain in their original records.
+
+This standalone Rust 1.100 public-fixture qualification is distinct from Runtime
+Rust 1.95 ABI/build/registration/production qualification. No earlier mechanism
+success substitutes for this new bundle run.
