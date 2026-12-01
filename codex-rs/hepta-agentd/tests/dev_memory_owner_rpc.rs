@@ -50,7 +50,20 @@ impl Fixture {
         std::fs::create_dir(&root)?;
         std::fs::create_dir(&endpoint)?;
         std::fs::set_permissions(&root, std::fs::Permissions::from_mode(0o700))?;
+        // Darwin can inherit an endpoint group that the fixture owner cannot set SGID for.
+        let endpoint_gid = rustix::process::getegid().as_raw();
+        std::os::unix::fs::chown(&endpoint, None, Some(endpoint_gid))?;
         std::fs::set_permissions(&endpoint, std::fs::Permissions::from_mode(0o2710))?;
+        let endpoint_metadata = std::fs::metadata(&endpoint)?;
+        assert_eq!(
+            (
+                endpoint_metadata.uid(),
+                endpoint_metadata.gid(),
+                endpoint_metadata.mode() & 0o7777,
+            ),
+            (rustix::process::geteuid().as_raw(), endpoint_gid, 0o2710),
+            "owned endpoint fixture identity",
+        );
         let owner = std::fs::metadata(&root)?;
         anyhow::ensure!(
             owner.uid() != 65534 && owner.uid() != 65533,
@@ -59,7 +72,7 @@ impl Fixture {
         let agent = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c14";
         let config = serde_json::json!({
             "domain": DOMAIN, "owner_uid": owner.uid(), "client_uid": 65534,
-            "socket_gid": owner.gid(), "socket": endpoint.join("owner.sock"),
+            "socket_gid": endpoint_metadata.gid(), "socket": endpoint.join("owner.sock"),
             "verifying_key": SigningKey::from_bytes(&[91; 32]).verifying_key().to_bytes(),
             "lease": {"agent_id": agent, "authority_epoch": 1, "owner_epoch": 1,
                 "lease_id": "real-peer-fixture", "generation": 1,
