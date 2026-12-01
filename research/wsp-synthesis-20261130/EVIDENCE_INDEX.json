@@ -504,7 +504,7 @@
     "primary_unavailable_interval_utc": "Approximately08:14 through09:14",
     "lost_B49_inner_result_recomputed": false
   },
-  "last_evidence_update_utc": "2026-12-01T11:57:33Z",
+  "last_evidence_update_utc": "2026-12-01T12:26:00Z",
   "current_training_observation": {
     "file": "CURRENT_TRAINING_OBSERVATION.safe.json",
     "observed_utc": "2026-12-01T09:56:43.662Z/2026-12-01T09:57:20.045Z",
@@ -969,5 +969,99 @@
     "new_claim": "conditional analysis of joint repair and separate hypothesis retention from final transaction rollback",
     "native_bundle_planner_implemented": false,
     "details": "BUNDLE_REPAIR_THEORY_ZH.md"
+  },
+  "quantized_weight_space_programming": {
+    "schema": "hepta-public-ptq-source-audit-v1",
+    "paper": "https://arxiv.org/abs/2611.33031v1",
+    "author_repository": "urbste/weight-space-programming-ptq",
+    "commit": "6d5f1385a22b5f61395f4fe7a9d39f48405a6dd8",
+    "tree": "7b72d134f8f8f745e0ec0bdf8ece616168c53c4d",
+    "assets": {
+      "exports/float32_folded.npz": {
+        "bytes": 84126,
+        "sha256": "296deb8edbc5fcc36aa3f01296702b382259c14837b3def6ed392ef7e0fa4e76",
+        "git_blob": "59603f569bc5500bdb9845f3eca197022231b334"
+      },
+      "exports/rtn_int4.npz": {
+        "bytes": 85796,
+        "sha256": "1817cb09157236e919fd024a52b930966722a0e3eb7a19e1a971b4205eb2ce40",
+        "git_blob": "9ee2c9e4993225dd817e97ee1e452e36665ab492"
+      },
+      "exports/val_idx.npy": {
+        "bytes": 40128,
+        "sha256": "5d022908e18a0ded2d83c69668c9801b0b901b91bf5206b6ef16bfefea3ec1d5",
+        "git_blob": "f44d80a257d945b0c23ffcddf8be435f8114dceb"
+      },
+      "exports/fp32_test_preds.npy": {
+        "bytes": 80128,
+        "sha256": "4dbbcd9219a74ef8f04734f22671b82ba0114bef53099a52c9f471ebaf3b3650",
+        "git_blob": "cc846a8224e52e0f7dd7187a4d4d8fe65cd1f325"
+      },
+      "llm/layerwise/replies/opus_int4.txt": {
+        "bytes": 25941,
+        "sha256": "9592b96d65c800606ef808cc39f0031ad9e55c1998346a531c28df9afed67023",
+        "git_blob": "658b7c4aee77c274c9c44cfa15b3dce749d4c8b7"
+      },
+      "results/layerwise.json": {
+        "bytes": 7747,
+        "sha256": "3563bea7ed8f8303553a2d0c84df041facf0e9410edc0f75273e259009d7ada4",
+        "git_blob": "ebb55e4d172b732af93667ebe2486857993522da"
+      },
+      "results/reference.json": {
+        "bytes": 6439,
+        "sha256": "cf04966f35ee74c57723afde40c3a19dd3eea7ade496fd13ff89feaffbd0974b",
+        "git_blob": "87fb5c29f71369492876ad0de2c3e156a1b65f31"
+      },
+      "results/ptq.json": {
+        "bytes": 1380,
+        "sha256": "a068728d375c838f970edfb0753673dc2eb5c916244fc6a2a90ccf2a7f3f0c47",
+        "git_blob": "b8a929afbf7f2d1e65ac2d51fd8a630823fb93e0"
+      },
+      "LICENSE": {
+        "bytes": 1070,
+        "sha256": "0d7a9cd9546e7f4077f4ac45245f0c37719abbdfd4cd0d881440858db78b4135",
+        "git_blob": "b08eae559d5b5a88d34eea0397e0d826bcc3ea50"
+      }
+    },
+    "reviewed_sources": [
+      "quant.py",
+      "data.py",
+      "evaluate.py",
+      "ptq_eval.py",
+      "llm/eval_llm.py",
+      "llm/eval_layerwise.py",
+      "llm/reference_methods.py",
+      "analysis/ptq_calibrated.py"
+    ],
+    "baseline_scope_distinction": {
+      "P2": "conv only",
+      "kernel_conv": "conv only",
+      "kernel_conv_fc": "conv + fc"
+    },
+    "local_write_outcome": {
+      "status": "ABORTED_BEFORE_DISPATCH",
+      "cell": "g8:541",
+      "scientific_runs": 0,
+      "array_decodes": 0
+    },
+    "new_array_decodes": 0,
+    "new_neural_forward_calls": 0,
+    "new_gradient_steps": 0,
+    "author_accuracy_reproduced": false,
+    "new_LLM_writer": false,
+    "all_blockers_closed": false
+  },
+  "bundle_theory_peer_corrections": [
+    "prompt advice separate from engine hard gates",
+    "positive interaction alone does not ensure positive joint gain",
+    "same-parent nonoverlapping absolute-word v1 patches; no recomputation or order dependence"
+  ],
+  "platform_continuity_latest": {
+    "observed_primary_status": "unavailable",
+    "root_public_ptq_source_write": "aborted before dispatch",
+    "new_ptq_array_decodes": 0,
+    "new_ptq_scientific_runs": 0,
+    "remote_existing_businesses_replayed": false,
+    "unreturned_other_source_writes_are_not_scientific_runs": true
   }
 }
