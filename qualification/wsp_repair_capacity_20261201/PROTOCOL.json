@@ -1,0 +1,33 @@
+{
+  "schema": "hepta-wsp-repair-capacity-diagnostic-v1",
+  "status": "FROZEN_BEFORE_DIAGNOSTIC_EXECUTION",
+  "date_utc": "2026-12-01",
+  "input_research_commit": "420bcd584e5d818b180d0740a26c16bf5484236a",
+  "input_private_zip_sha256": "5466a067bad6f75bbbf8e877461b56632fbcaffe6fa2af9dd3248842428e2dca",
+  "input_worlds": 128,
+  "input_status": "previous confirmation failed; now disclosed diagnostic data, not a fresh holdout",
+  "new_random_worlds": 0,
+  "new_model_candidates": 0,
+  "new_model_selection": false,
+  "arms": ["KEEP", "EDIT", "GD128_FULL", "GD128_EIGHTH", "REPAIR_EDIT", "REPAIR_GD128_EIGHTH"],
+  "diagnostics": [
+    "Exact fixed-B49 terminal ranking and the best value achievable when only continuation choices may change",
+    "Exact H49 bit-pattern collisions under the same legal mask and conflicting unique restricted-optimal actions",
+    "Occupied harmful action changes of both repaired candidates, using exact KEEP one-step advantage",
+    "A necessary linear feasibility problem for realizing every unique fixed-B49-optimal action in the retained graphs within the original Q147 norm budget"
+  ],
+  "capacity_scope": "Statewise optimality across the retained complete graphs; not root-only optimality, generalization, or all possible improvements",
+  "necessary_float64_margin_relaxation": "2^-30 per compared pair; verify that it exceeds the full affine evaluation error throughout the original radius before applying it",
+  "constraint_generation": {
+    "initial_rows": 256,
+    "added_rows_per_round": 256,
+    "maximum_rounds": 24,
+    "selection": "most violated rows, stable original row order for equal violations",
+    "lp": "minimize uniform constraint slack, with each editable coordinate bounded by the original radius upper bound",
+    "certificate": "Any nonnegative dual weights give ||delta||_2 >= (b dot lambda)/||A.T lambda||_2; accept an exclusion only after independent exact rational verification against the exact shared radius squared",
+    "inconclusive_behavior": "retain and report no certificate; do not change objective, radius, dataset, or add random worlds"
+  },
+  "safety_feasibility": "KEEP/zero edit is feasible for any collection of the declared nonnegative-advantage preservation constraints; no claim of nontrivial safety infeasibility is allowed",
+  "information_boundary_audit": "Distinguish supplied-model posterior/transition integration with public future schedules from realized hidden future observations and from an online market uncertainty model",
+  "scope": "Actual fit53 Renewal checkpoint and retained own-law synthetic tasks. No production checkpoint change, trading return, or empirical market uncertainty coverage claim."
+}
