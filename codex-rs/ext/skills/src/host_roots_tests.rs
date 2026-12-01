@@ -406,13 +406,48 @@ async fn repo_ancestry_without_project_marker_does_not_walk_parents() {
     fs::create_dir_all(outer.join(".agents/skills")).expect("create outer skills");
     fs::create_dir_all(cwd.join(".agents/skills")).expect("create cwd skills");
 
-    let roots = repo_agents_skill_roots(Some(Arc::clone(&LOCAL_FS)), &stack(Vec::new()), &cwd)
+    // A host ancestor may itself be a checkout. Use an absent, fixture-owned
+    // marker so that this case actually exercises the missing-marker path.
+    let marker = format!(
+        ".missing-project-root-{}",
+        temp_dir
+            .path()
+            .file_name()
+            .expect("temporary root name")
+            .to_string_lossy()
+    );
+    for ancestor in cwd.ancestors() {
+        assert!(
+            !ancestor.join(&marker).as_path().exists(),
+            "fixture marker must be absent from every ancestor"
+        );
+    }
+    let marker_config = toml::Value::Table(toml::map::Map::from_iter([(
+        "project_root_markers".to_string(),
+        toml::Value::Array(vec![toml::Value::String(marker.clone())]),
+    )]));
+    let config_stack = stack(vec![ConfigLayerEntry::new(
+        ConfigLayerSource::SessionFlags,
+        marker_config,
+    )]);
+    let roots = repo_agents_skill_roots(Some(Arc::clone(&LOCAL_FS)), &config_stack, &cwd)
         .await
         .into_iter()
         .map(|root| root.path)
         .collect::<Vec<_>>();
 
     assert_eq!(roots, vec![cwd.join(".agents/skills")]);
+
+    fs::write(outer.join(&marker), "owned fixture project root\n").expect("create fixture marker");
+    let marked_roots = repo_agents_skill_roots(Some(Arc::clone(&LOCAL_FS)), &config_stack, &cwd)
+        .await
+        .into_iter()
+        .map(|root| root.path)
+        .collect::<Vec<_>>();
+    assert_eq!(
+        marked_roots,
+        vec![outer.join(".agents/skills"), cwd.join(".agents/skills")]
+    );
 }
 
 #[tokio::test]
