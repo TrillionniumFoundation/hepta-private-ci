@@ -79,7 +79,7 @@ The largest retained-data census is source-level and deliberately precedes any a
 - a partial current child chart and root decode prefix are retained;
 - scalar and structural work counters remain caller-owned on every error.
 
-There is no committed serializer, whole-record cap, peak-RSS proof or archive/file-system guarantee. Debug printing of wide integers must not be substituted for a bounded binary archive contract. Nor may the prior16MiB two-control artifact limit be cited as sufficient for this full tree. Source memory sharing, cloned prefixes, transient products and the recursion stack must all enter the eventual owner/storage review.
+A committed DRAFT binary serializer and reader now define the512MiB whole-wire cap and the additional scalar/frame/metadata caps in RETENTION_FORMAT.md and RETENTION_CAPACITY.md. Their source has not been compiled or qualified. Peak RSS, CPU/wall completion, durable archive/file-system behavior and the ordinary owner remain unqualified. Debug printing of wide integers is not a substitute for this bounded wire contract. Nor may the prior16MiB two-control artifact limit be cited as sufficient for this full tree. Source memory sharing, cloned prefixes, transient products and the recursion stack still enter the eventual owner/storage review.
 
 ## Public qualification dependency, not a new execution authorization
 

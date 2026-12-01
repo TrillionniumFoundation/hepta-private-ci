@@ -38,7 +38,7 @@ fn usize_word(x: usize) -> CResult<u64> {
 
 /// Encoding work is separate from all mathematical Work. Requested write bytes
 /// may include a remaining suffix requested again after a short successful write.
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct CodecWork {
     pub frames_attempted: u64, pub frames_built: u64, pub frames_returned: u64,
     pub atoms_attempted: u64, pub atoms_encoded: u64,
@@ -530,8 +530,10 @@ pub fn write_snapshot<W: Write>(
     writer: &mut W, snapshot: &Snapshot<'_>, p: &mut WritePrefix,
 ) -> CResult<()> {
     if p.started || p.complete || p.rejected_reentry || !p.phase.is_empty()
+        || p.frame_kind != 0 || p.frame_index != 0
         || p.error.is_some() || !p.current_header.is_empty() || !p.current_payload.is_empty()
-        || p.work.frames_attempted != 0 || p.work.io_calls_attempted != 0 {
+        || p.magic_confirmed != 0 || p.current_header_confirmed != 0
+        || p.current_payload_confirmed != 0 || p.work != CodecWork::default() {
         p.rejected_reentry = true; return Err(CodecError::Reentry);
     }
     p.started = true; p.phase = "SHAPE_AND_CHART_REGISTRY";
@@ -662,7 +664,7 @@ pub enum ReadValue {
 }
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ReadFrame { pub kind: u16, pub index: u32, pub value: ReadValue }
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct ReadWork {
     pub io_calls_attempted: u64, pub io_calls_returned: u64, pub bytes_returned: u64,
     pub frames_attempted: u64, pub frames_parsed: u64, pub frames_delivered: u64,
@@ -813,7 +815,7 @@ where F: FnMut(&ReadFrame) -> CResult<()> {
     if p.started || p.complete || p.rejected_reentry || !p.phase.is_empty()
         || !p.magic.is_empty() || !p.current_header.is_empty() || !p.current_payload.is_empty()
         || p.current_frame.is_some() || !p.trailing_probe.is_empty() || p.error.is_some()
-        || p.work.io_calls_attempted != 0 || p.work.frames_attempted != 0 {
+        || p.parsed_bytes_in_current_payload != 0 || p.work != ReadWork::default() {
         p.rejected_reentry = true; return Err(CodecError::Reentry);
     }
     p.started = true; p.phase = "READ_MAGIC";

@@ -99,3 +99,7 @@ No cryptographic hash implementation is embedded. The future owner supplies the 
 The new module and its parser have not been compiled or tested. All original input, installed numeric, original F64/cached-Oracle, quality, deployment and durable-owner authority remain false.
 
 The original cached Oracle elapsed reconstruction sum(duration[:tick]) is also distinct from the retained successive-addition elapsed route. Elapsed is not an input of the current edge-fee formula, but is an input of public43 and downstream representations; the codec preserves the actual word without substitution.
+
+## Fresh-prefix contract clarification
+
+Before any IO or clearing, each writer/reader rejects every non-default field of its caller-owned prefix. The complete CodecWork/ReadWork values are compared with their derived zero defaults; writer frame identity and all confirmed offsets and reader current-payload cursor are included. On this rejection only rejected_reentry becomes true; existing bytes, offsets, counters and prior errors are not cleared or replaced. This is a trusted-call accounting guard, not authentication of caller memory.
