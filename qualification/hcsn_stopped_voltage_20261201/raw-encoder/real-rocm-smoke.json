@@ -1,0 +1,77 @@
+{
+  "device": {
+    "torch": "2.13.0+rocm10.0.0",
+    "cuda": null,
+    "hip": "7.15.26333",
+    "device": "AMD Radeon 8060S Graphics",
+    "energy_joules": null
+  },
+  "table_sha": "c83f6d7cfc867ce47c041b2b025fd277f080d4b8db562a9ab655e3a5dbaee431",
+  "held_test_opened": false,
+  "wire_vs_direct_autograd_max_abs": 0.0015838146209716797,
+  "receiver_roundtrip": 4.76837158203125e-07,
+  "constant_center_delta": 0.0,
+  "constant_offcenter_max": 0.017143547534942627,
+  "rows": {
+    "native": {
+      "parameters": 45760,
+      "loss": 2.3142309188842773,
+      "image_input_gradient": 0.01769011653959751,
+      "word_gradient": 0.005124473478645086,
+      "wall_checks": [
+        [
+          55.296485900878906,
+          80.8415298461914,
+          4.76837158203125e-07
+        ],
+        [
+          57.6888542175293,
+          81.17595672607422,
+          5.364418029785156e-07
+        ],
+        [
+          55.38120651245117,
+          80.82539367675781,
+          4.172325134277344e-07
+        ]
+      ]
+    },
+    "constant": {
+      "parameters": 45760,
+      "loss": 2.3148140907287598,
+      "image_input_gradient": 0.018802691251039505,
+      "word_gradient": 0.005146185867488384,
+      "wall_checks": [
+        [
+          55.247066497802734,
+          80.9177017211914,
+          5.466863512992859e-07
+        ],
+        [
+          57.455116271972656,
+          81.2522201538086,
+          5.364418029785156e-07
+        ],
+        [
+          55.32098388671875,
+          80.9337158203125,
+          5.150213837623596e-07
+        ]
+      ]
+    },
+    "lif": {
+      "parameters": 45760,
+      "loss": 2.3868815898895264,
+      "image_input_gradient": 0.0186403077095747,
+      "word_gradient": 0.048346713185310364,
+      "wall_checks": []
+    },
+    "transformer": {
+      "parameters": 45760,
+      "loss": 2.321488380432129,
+      "image_input_gradient": 0.03806295990943909,
+      "word_gradient": 0.006179404444992542,
+      "wall_checks": []
+    }
+  }
+}
