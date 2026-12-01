@@ -1,0 +1,42 @@
+name: native-dyadic-reserve-public-once-20261201
+on:
+  push:
+    branches:
+      - research/wsp-native-dyadic-reserve-public-qualify-20261201-4cbd
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci' && github.run_number == 1 && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            qualification/wsp_native_dyadic_endpoint_reserve_20261201
+      - name: One standalone public build and two fixed exact controls
+        env:
+          PROTOCOL_SHA: 4d3669c803472e16d6c88d362c04dfd236d6f23a82086f50f0d486f06393c27f
+        shell: bash
+        run: |
+          python3 -B qualification/wsp_native_dyadic_endpoint_reserve_20261201/public_qualification_v1/run_official.py \
+            qualification/wsp_native_dyadic_endpoint_reserve_20261201/public_qualification_v1/NATIVE_PROTOCOL.json \
+            "$PROTOCOL_SHA" "$RUNNER_TEMP/hepta-native-dyadic-reserve-public-once"
+      - name: Preserve returned public evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-dyadic-reserve-public-once
+          path: |
+            ${{ runner.temp }}/hepta-native-dyadic-reserve-public-once/RESULTS.zip
+            ${{ runner.temp }}/hepta-native-dyadic-reserve-public-once/FINAL_ACCEPTANCE.json
+            ${{ runner.temp }}/hepta-native-dyadic-reserve-public-once/ENVELOPE_FAILURE.json
+            ${{ runner.temp }}/hepta-native-dyadic-reserve-public-once/ARCHIVE_REFUSAL.json
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: false
+          retention-days: 30
