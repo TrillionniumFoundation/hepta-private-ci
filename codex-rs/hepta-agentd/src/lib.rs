@@ -25,6 +25,7 @@ mod control;
 mod dev_memory_owner;
 #[cfg(unix)]
 mod dev_native_record;
+mod dev_native_record_diagnostics;
 #[cfg(unix)]
 mod dev_native_record_host;
 mod error;

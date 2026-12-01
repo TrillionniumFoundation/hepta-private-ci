@@ -13,10 +13,12 @@ use tokio::net::UnixListener;
 use tokio::time::timeout;
 
 use super::AgentdClient;
+use crate::AgentdError;
 use crate::AgentdMethod;
 use crate::AgentdPayload;
 use crate::AgentdRequest;
 use crate::AgentdResponse;
+use crate::dev_native_record_diagnostics::DevNativeRecordStage;
 
 fn identity() -> anyhow::Result<AgentId> {
     Ok(AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cda")?)
@@ -62,13 +64,16 @@ async fn no_second_connection(listener: &UnixListener) -> anyhow::Result<()> {
 
 #[tokio::test]
 async fn dev_record_client_requires_current_generation_and_exact_payload() -> anyhow::Result<()> {
-    for (current_generation, payload, accepted) in [
+    let safe_stage = DevNativeRecordStage::MemoryCall.public_stage_message();
+    let safe_wire_message = AgentdError::Protocol(safe_stage.to_string()).to_string();
+    for (current_generation, payload, accepted, expected_stage) in [
         (
             1,
             AgentdPayload::DevNativeRecordStored {
                 record: json!({"synthetic": true}),
             },
             true,
+            None,
         ),
         (
             2,
@@ -76,6 +81,7 @@ async fn dev_record_client_requires_current_generation_and_exact_payload() -> an
                 record: json!({"synthetic": true}),
             },
             false,
+            None,
         ),
         (
             1,
@@ -84,6 +90,43 @@ async fn dev_record_client_requires_current_generation_and_exact_payload() -> an
                 message: "private fixture body must not leak".to_string(),
             },
             false,
+            None,
+        ),
+        (
+            1,
+            AgentdPayload::Error {
+                code: "request_rejected".to_string(),
+                message: safe_wire_message.clone(),
+            },
+            false,
+            Some(safe_stage),
+        ),
+        (
+            1,
+            AgentdPayload::Error {
+                code: "denied".to_string(),
+                message: safe_wire_message.clone(),
+            },
+            false,
+            None,
+        ),
+        (
+            1,
+            AgentdPayload::Error {
+                code: "request_rejected".to_string(),
+                message: format!("{safe_wire_message}: private fixture body must not leak"),
+            },
+            false,
+            None,
+        ),
+        (
+            1,
+            AgentdPayload::Error {
+                code: "request_rejected".to_string(),
+                message: safe_stage.to_string(),
+            },
+            false,
+            None,
         ),
     ] {
         let (_directory, listener, client) = fixture()?;
@@ -107,7 +150,12 @@ async fn dev_record_client_requires_current_generation_and_exact_payload() -> an
             .await;
         assert_eq!(result.is_ok(), accepted);
         if let Err(error) = result {
-            assert!(!error.to_string().contains("private fixture body"));
+            let message = error.to_string();
+            assert!(!message.contains("private fixture body"));
+            match expected_stage {
+                Some(stage) => assert_eq!(message, format!("agentd protocol error: {stage}")),
+                None => assert!(!message.contains("dev_native_record.stage.")),
+            }
         }
         no_second_connection(&server.await??).await?;
     }
