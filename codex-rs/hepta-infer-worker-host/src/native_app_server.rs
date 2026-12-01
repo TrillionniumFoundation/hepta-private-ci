@@ -75,6 +75,8 @@ use codex_utils_absolute_path::AbsolutePathBuf;
 mod capture;
 #[path = "native_run_control.rs"]
 mod control;
+#[path = "native_reconciliation_history.rs"]
+mod reconciliation_history;
 #[path = "native_turn_replay.rs"]
 mod replay;
 pub use capture::NativeObservedTurnV1;
@@ -452,6 +454,10 @@ impl AppServerModelDriver {
                     .to_string(),
             ),
         };
+        if let Err(error) = reconciliation_history::retain_local_history(record, &mut output) {
+            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+            return Err(error);
+        }
         let _ =
             verify_owner_health(&mut output, owner.health(), Instant::now() + RPC_TIMEOUT).await;
         downgrade_for_owner_loss(&mut output);

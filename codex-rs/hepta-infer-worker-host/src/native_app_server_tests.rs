@@ -462,12 +462,15 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     const CORRECTED_MEMORY: &str = "corrected kumquat orchard final-use marker";
 
     let server = responses::start_mock_server().await;
+    let mut completed_usage = responses::ev_completed("resp-cognitive-worker");
+    completed_usage["response"]["usage"]["output_tokens"] = 7.into();
+    completed_usage["response"]["usage"]["total_tokens"] = 7.into();
     let response = responses::sse(vec![
         responses::ev_response_created("resp-cognitive-worker"),
         responses::ev_message_item_added("msg-cognitive-worker", ""),
         responses::ev_output_text_delta("fresh context accepted"),
         responses::ev_assistant_message("msg-cognitive-worker", "fresh context accepted"),
-        responses::ev_completed("resp-cognitive-worker"),
+        completed_usage,
     ]);
     let response_mock = responses::mount_sse_once(&server, response).await;
 
@@ -546,6 +549,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         "fresh context must reach a successful real TurnStart"
     );
     assert!(accepted.output.contains("fresh context accepted"));
+    assert_eq!(accepted.observed_output_tokens, Some(7));
     let accepted_record = durable
         .native_record(ACCEPT_REQUEST_ID)
         .cloned()
@@ -599,10 +603,21 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
             .as_str()
     );
 
+    reconciliation_physical_tests::exercise_reconciliation(
+        &driver,
+        &accepted_record,
+        temporary.path(),
+    )
+    .await?;
+    assert_eq!(
+        capture.get(ACCEPT_REQUEST_ID)?.unwrap().digest(),
+        captured.digest()
+    );
+    assert_eq!(capture.capacity_refusals()?, 0);
     assert_eq!(
         response_mock.requests().len(),
         1,
-        "only the fresh-context run may reach the physical Responses API",
+        "thread/read recovery, including wrong-turn refusal, must not invoke the model again",
     );
     let requests = server.received_requests().await.unwrap_or_default();
     assert!(
@@ -945,6 +960,9 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
 
 #[path = "native_turn_capture_tests.rs"]
 mod capture_tests;
+#[cfg(unix)]
+#[path = "native_reconciliation_physical_tests.rs"]
+mod reconciliation_physical_tests;
 #[cfg(unix)]
 #[path = "native_turn_record_tests.rs"]
 mod record_tests;
