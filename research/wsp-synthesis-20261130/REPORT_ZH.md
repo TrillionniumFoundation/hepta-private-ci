@@ -57,6 +57,14 @@
 
 以上是新增文献核对，未计入本项目实际复现实验的成功数量。检索涵盖截至2026-12-01已能核实的论文与作者原始页面，不宣称穷尽全部新稿。
 
+### 规范编译与语义识别的两个新边界
+
+[Spec2Weights，2026-11-25 v1](https://arxiv.org/html/2611.34711v1)把明确的符号任务规范编译成小型MLP、CNN、RNN或GNN权重。作者在15项主要任务中证明12项满足其指定性质，新30项规范的首次提交通过25项。证明依赖小整数、受限可达集合和声明的float32求和规则；论文排除了TF32等更弱算术。它没有证明任意已学习网络的浮点权重可直接修好，也没有给出Hepta未来市场分布的保证。作者明确指出，写权重的一方读到了规范，梯度对照只看到样本，信息并不对称；页面仍写将发布代码，因此本轮仅完成原文核对，没有声称复现其作者实现。
+
+[Can an LLM Actually Reason and Program about Neural Network's Weights...，2026-11-05 v1](https://arxiv.org/html/2611.08070v1)用小CNN检查只读权重的推理。其探索性实验中，局部BatchNorm等算术能正确，而置换后的类别语义判断失败。样本规模和无前向核验限制了结论，不能据此断言所有GPT都不理解权重。对本项目有用的检验是：局部公式解释、动作语义恢复和实际干预效果应分别计分；输入/输出标签或隐藏坐标变换后，还应验证结论是否随等价变换正确迁移。
+
+结合Hepta的解析结构，规范编译适合明确已知的转移、事件状态和受约束价值读出。它不能替代未知真实收益、来源新鲜度或共同环境误差界；这些是待观察的量，无法仅从一组权重中推导出来。
+
 ### iWSP 与 REA
 
 [iWSP](https://arxiv.org/abs/2611.18114)强调显式权重/特征程序和可检验计算结构。[REA](https://github.com/morluto/rea)是 Reverse Engineer Anything，提供 agent 驱动的逆向工程思路，并不是一个已经证明能修复 Hepta 神经网络的现成优化器。
@@ -497,7 +505,11 @@ evaluator保留的71个REJECTED计划是历史终态，不能直接解释为71�
 
 六个私有输入总计35227193 B。原Dataset前检GetDataset返回完整403/PERMISSION_DENIED，权限字段为datasets.get；原事务在任何Blob/PUT/Create之前停止，403没有被当成“不存在”。在核对官方Kagglehub直接Create与CreateDatasetVersion是分立接口后，另行冻结同一账户、同一目标的固定一次create-only continuation：[源协议](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/56471c558857cba5cd9370be9dfb8a20231b2f68/qualification/wsp_dataset_server_create_only_20261201)。它保护旧五件原journal，拒绝换版本、更新、删除、换目标和自动重试；只有取得private、version1和六个完整文件逐SHA读回，才会产生可挂载的dataset_source。
 
-[两项新离线控制](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/2a07373fe923dc9101527134e4cb4555769f7b0b/qualification/wsp_dataset_server_create_only_20261201/evidence/public_controls_once)实际2/2通过，使用真实文件锁、journal和fsync，但provider与SDK序列化接缝为mock。这不能证明线上服务原子性。wait4 child为0.212104 CPU秒，已测父窗口为0.001829031秒；父进程导入和前检没有完整外层计时，不能补成零。正式continuation在任何认证、claim或provider写入之前因本地错误对象层级检查失败而停止：原403正文的字段实际位于error对象中，最初实现误按顶层字段读取。完整原错误和这次失败均保留；固定slot尚未创建。下一修正仅针对这个明确的本地schema缺口，仍不授予输入读回或五头实验资格。新五头研究仍为零新科学世界和零新熵。
+[两项新离线控制](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/2a07373fe923dc9101527134e4cb4555769f7b0b/qualification/wsp_dataset_server_create_only_20261201/evidence/public_controls_once)实际2/2通过，使用真实文件锁、journal和fsync，但provider与SDK序列化接缝为mock。这不能证明线上服务原子性。wait4 child为0.212104 CPU秒，已测父窗口为0.001829031秒；父进程导入和前检没有完整外层计时，不能补成零。正式continuation在任何认证、claim或provider写入之前因本地错误对象层级检查失败而停止：原403正文的字段实际位于error对象中，最初实现误按顶层字段读取。完整原错误和这次R1失败均保留；R1没有创建固定slot。随后只修正这个精确的nested-error容器检查，[R2源和一项新控制](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/65530f303f5118b34f28d3082131a755bd1884f6/qualification/wsp_dataset_server_create_only_20261201)保留原身份与预算。
+
+R2正式执行已取得同账户认证和首个StartBlobUpload ACK，随后本地上传代码误复用下载域名校验，以UNSAFE_DOWNLOAD_HOST停止。[完整失败前缀与源码桥](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/6b6bc1a3184b0d66e8c1e6c1965cdd7966639f45/qualification/wsp_dataset_server_create_only_20261201/evidence/r2_upload_host_stop)确认：实际1次Blob分配、0次HTTP PUT、0次Create；PUT_DISPATCHED是写入journal的意图，拒绝语句位于文件打开及HTTP构造之前。固定slot已经消耗，不能重新调用原continuation。全112成员私有原包已保存并独立校验，原上传URL和token没有公开。
+
+[Google官方端点说明](https://docs.cloud.google.com/storage/docs/request-endpoints)明确www.googleapis.com为受支持的JSON API域名；[原会话上传协议](https://docs.cloud.google.com/storage/docs/performing-resumable-uploads)支持向原session URI一次发送完整文件。下一改动仅准备独立的上传域/path检查和原ACK绑定的一次续接，旧下载allowlist不改，不能重新分配Blob00或重放任何未知PUT。此时仍没有private Dataset v1及六文件整件读回资格，新五头研究仍为零新科学世界和零新熵。
 
 ### 8.12 发布中途恢复资格：保留编译失败与执行边界
 
@@ -522,6 +534,12 @@ evaluator保留的71个REJECTED计划是历史终态，不能直接解释为71�
 | ALIGNED_GD128 | 0.007263499751 | 0.170681880956 |
 
 两种直接法都得到更低的对应拟合损失，却比对应GD有更低NDU；四者均低于KEEP。这是目标失配的明确证据。后来的FIXED48使用A657/S48、内侧约束、旧λ/p以及更大的B0最终域，不能仅因共享原32图就称其与旧GD同信息、同目标、同半径。最小同仿射目标迭代对照目前只有待审设计，未生成新候选、未改变Fresh5、未新增训练。没有为修正基线叙述重训一个已存在的全局头。
+
+### 8.14 当前Laya候选身份与旧真实实验的完整绑定
+
+[当前身份只读核验](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/0f12a7ca6a0d905465b04384234d855e92ed6fab/qualification/wsp_laya_current_identity_20261201)完整核对了配置、已安装目录布局源码、两个候选manifest及远端整件adapter SHA。配置父的15726 B manifest、9572 B adapter均与旧12臂实验parent相同；当前状态所指最近完成候选的219353 B manifest、9988 B adapter均与旧实验current相同。两个canonical candidate ID、parent link和共同base ID也通过检查。旧实验的KEEP使用current adapter，范数参考是parent，二者没有混用。
+
+这是16次受限元数据/文件读取，零模型加载、张量解码、前向、DP、梯度和权重写入；base权重没有再次全量重哈希。完整私有配置、manifest、原读取返回和源码证据已封存。它闭合的是“此前实际分析的adapter是否仍对应当前配置/最近候选”的问题；配置父、最近完成候选、当前已部署模型是不同身份命题。此项没有证明部署或promotion，也没有改变06:15–06:16观察中的零运行训练、源窗口不可用和无前瞻结果。
 
 ## 9. 对 Agent 方法论的具体约束
 
@@ -556,7 +574,7 @@ NDU目标应直接写在验收契约中。例如在固定转移图上最大化�
 这是逐步收紧可实现域、数值误差和全局目标的程序化研究流程。它能够减少已经有证据排除的重复训练；现有证据仍不足以宣称自动理解任意神经电路、全局最优编辑、独立金融收益或全部 blocker 已关闭。
 
 
-### 9.2 鲁棒DAG证书已实际执行，公共误差抵消仍在实现审阅
+### 9.2 鲁棒DAG与共同误差抵消：两个Rust原型均已实际执行
 
 [独立Rust鲁棒guard](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/62300e2f053273d4cfc31bb951c1cd0f95d6e770/qualification/wsp_robust_dag_guard_20261201)在唯一run46583893769、attempt1中实际4/4通过。它处理有限非负加权DAG，不擅自给每行附加概率和为1或上界为1的前提；所有有理运算checked，Binary64输入按原字精确导入，超出i128域或出现NaN/Inf即拒绝。声明相同state/action的两个策略还须通过奖励及转移区间的必要交集检查，不能借独立区间伪造同一物理动作。
 
@@ -578,4 +596,8 @@ D_i=\sum_jP_{ij}D_j.
 \]
 逆序用 \(I_i=I_i^0\cap[\sum_j\underline t_{ij},\sum_j\overline t_{ij}]\) 收紧；不同动作维持旧区间。这一收紧在已声明共同模型前提下不会降低旧下界，不要求各误差独立；空交集应拒绝，不能补成一个有利证书。
 
-[完整推导与范围](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/a74826e3e807333cb33c6e62d4bc755be020f893/qualification/wsp_robust_dag_guard_20261201/proposals/coupled_difference)给出一个两节点手算例：共同奖励位于[-1,1]、共同转移位于[0.4,0.6]、终点差为1时，旧下界−8/5收紧到2/5。该数值是推导例子，未计作实验。新的最小Rust实现正在源码审阅，尚未编译或运行新控制；同一动作整数标签本身不证明同一物理奖励、费用和后继语义，相关前提仍必须由调用者另行证明。
+[完整推导与范围](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/a74826e3e807333cb33c6e62d4bc755be020f893/qualification/wsp_robust_dag_guard_20261201/proposals/coupled_difference)已落实为[新的Rust实现及完整实际证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/92aeceb0f88a88238b1b414e2ba3c7afe2863f05/qualification/wsp_coupled_dag_guard_20261201)。唯一run46591402903、attempt1实际3/3通过，旧4项控制未重跑。第一项以独立计算的四个物理角点/八个策略值，确认共同奖励[-1,1]、转移[0.4,0.6]、终点差1时，旧下界−8/5收紧成完整新区间[2/5,3/5]。第二项覆盖负子区间、跨零区间、不同动作不得抵消，以及缺少共同物理语义声明的拒绝；第三项覆盖新pass中途预算、已用进度拒绝、上界溢出和返回前预算中止。
+
+9次API尝试保留4份新证书及5份不返回新证书的诊断前缀。输入经旧检查器内部认证，调用者不能塞入伪造的旧certificate绕过原门；新区间通过交集不弱于原区间。完整2063131 B外包的6个外层、25个内层成员及8件运行源码已独立核CRC/SHA，原ZIP全部32块保存且完整Git读回相同。首次临时下载引用过期的403失败也保留，只有同一原包换取新读引用，没有重跑实验。
+
+本次外层完整waited CPU为2.555853107秒，wall42.435846438秒；其中编译1.885134 CPU秒，控制体0.002881秒，不能再次相加。独立成功读回0.359341282 CPU秒，过期引用失败另0.095932991秒。实现没有读取当前模型、拟合环境误差界、采样新世界或改变任何权重。其共同state/action、费用及后继坐标语义仍为调用者条件；整数标签相同本身不是物理语义证明，代码明确保留external premises和production为false。

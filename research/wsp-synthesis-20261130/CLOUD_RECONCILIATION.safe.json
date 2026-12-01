@@ -1,7 +1,7 @@
 {
   "schema": "hepta-wsp-cloud-reconciliation-safe-v1",
   "date_utc": "2026-12-01",
-  "scope": "Read-only control-plane observations; no new model result",
+  "scope": "Provider profile and original dataset-prefix reconciliation; zero new scientific result",
   "ledger_recovery": {
     "original_source_sha256": "f97ace47c9ba4f247e660dd6ccd04e43d75f7fd581822227d188114db47a14a7",
     "provider_ref_utf8_sha256": "e12bd3c85f50ffeb8ddcefccbd2cee2c885925dbc71d035b1a09b30eb70eb77c",
@@ -117,6 +117,28 @@
       "original_journal_immutable": true
     },
     "new_continuation": {
+      "method": "server-create-only-v1-r2",
+      "source_commit": "65530f303f5118b34f28d3082131a755bd1884f6",
+      "evidence_commit": "6b6bc1a3184b0d66e8c1e6c1965cdd7966639f45",
+      "exact_nested_error_control_passed": 1,
+      "formal_result": "STOPPED_AFTER_ONE_BLOB_ACK_BEFORE_FIRST_PUT",
+      "error_code": "UNSAFE_DOWNLOAD_HOST",
+      "fixed_slot_created": true,
+      "fixed_slot_spent": true,
+      "blob_start_acknowledged": 1,
+      "http_put_requests": 0,
+      "dataset_create_requests": 0,
+      "original_ack_bytes": 473,
+      "original_ack_sha256": "4c909905128621cae39bc377c5ec3fae4c40895a049f667f260860b28bb74712",
+      "put_zero_basis": "Pinned source first-statement rejection precedes opening file or creating HTTP request; not a packet trace",
+      "whole_prefix_private_archive_verified": true,
+      "upload_specific_continuation": "SOURCE_PREPARATION_ONLY",
+      "new_provider_put_authorized_at_snapshot": false,
+      "private_version1_whole_file_readback_qualified": false,
+      "new_scientific_entropy": 0,
+      "new_model_calls": 0
+    },
+    "R1": {
       "method": "server-create-only-v1",
       "source_commit": "56471c558857cba5cd9370be9dfb8a20231b2f68",
       "offline_controls_passed": 2,
