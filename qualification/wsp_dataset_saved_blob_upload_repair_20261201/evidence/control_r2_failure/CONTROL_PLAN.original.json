@@ -1,0 +1,93 @@
+{
+  "controls": [
+    "UploadRepairControls.test_saved_blob_once_then_original_remaining_uploads_and_private_readback",
+    "UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay"
+  ],
+  "cost_scope": "Original child wait4 plus parent monitoring interval. Parent imports/source admission before the monitoring sample remain explicit unmeasured process overhead. No server/network qualification.",
+  "limits": {
+    "child_cpu_hard": 6,
+    "child_cpu_soft": 5,
+    "child_memory_bytes": 536870912,
+    "cleanup_seconds": 3,
+    "file_bytes": 8388608,
+    "wall_seconds": 15
+  },
+  "mocked": [
+    "OAuth",
+    "SDK Create serialization",
+    "provider RPC",
+    "HTTP opener"
+  ],
+  "old_fixture_source": {
+    "path": "qualification/wsp_dataset_server_create_only_20261201/test_continuation.py",
+    "pin": {
+      "bytes": 17605,
+      "sha256": "f771e1996fa6198cc58d97baff507451ee5f9d592e076c85520090962e0283ce"
+    },
+    "ref": "65530f303f5118b34f28d3082131a755bd1884f6",
+    "repository": "TrillionniumFoundation/hepta-private-ci"
+  },
+  "old_test_classes_executed": false,
+  "only_new_controls": 2,
+  "private_inputs": false,
+  "provider_calls": 0,
+  "real": [
+    "filesystem locks",
+    "file fsync",
+    "parent directory fsync",
+    "create-only fixed child claim",
+    "anonymous PUT Request construction",
+    "whole-file reads and SHA",
+    "response prefix retention",
+    "no replay guards"
+  ],
+  "schema": "hepta-saved-blob-upload-repair-public-controls-v1",
+  "scientific_calls": 0,
+  "source_files": {
+    "account_mode.py": {
+      "bytes": 4887,
+      "sha256": "57b79d78e4db22e91615559a27cb1d73f611c17050c65dfd29abbb71481367c2"
+    },
+    "account_upload_repair.py": {
+      "bytes": 5495,
+      "sha256": "8d231506ecc84b8bad1ee3775640f2e44e5434b4631cddfa5d6553849a4dab28"
+    },
+    "blob_upload_repair.py": {
+      "bytes": 16277,
+      "sha256": "d687d676af29cb56d4b410aee8322073ed8f8f459f09f7f93b0ab52d01f7bda9"
+    },
+    "blob_upload_transport.py": {
+      "bytes": 13508,
+      "sha256": "88758b748489d6f8896178ec8e0af9ee03c31a392533836f0071f4132aee76fb"
+    },
+    "dataset_transport.py": {
+      "bytes": 9349,
+      "sha256": "66c515b1453ec4df1cd15ee07e19bcf432ba2cf42f95b19c5c15d5ebeba8931a"
+    },
+    "kaggle_transport.py": {
+      "bytes": 23691,
+      "sha256": "99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c"
+    },
+    "private_dataset.py": {
+      "bytes": 19453,
+      "sha256": "1f9c00434727ca181c95717c7f7cdd9ff3002246467f7689db0f48342bd88739"
+    },
+    "run_controls.py": {
+      "bytes": 5963,
+      "sha256": "e9625b0c549ee219dd7979ee86122ac6de85b91232163b0639b3e330741e1e51"
+    },
+    "server_create_only.py": {
+      "bytes": 18869,
+      "sha256": "001e29f331b837e006a156ef5242a92992e6049b2d08cf100ddc45721620561f"
+    },
+    "test_continuation.py": {
+      "bytes": 17605,
+      "sha256": "f771e1996fa6198cc58d97baff507451ee5f9d592e076c85520090962e0283ce"
+    },
+    "test_upload_repair.py": {
+      "bytes": 18226,
+      "sha256": "71235e979152bf6d2ac5a53ec4785d6610755ec41575609fd564bea27dfe4f1a"
+    }
+  },
+  "status": "FROZEN_FOR_ONE_OFFLINE_CONTROL_INVOCATION"
+}

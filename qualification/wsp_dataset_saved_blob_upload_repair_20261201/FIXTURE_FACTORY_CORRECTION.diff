@@ -1,0 +1,51 @@
+--- control_r2_failed/test_upload_repair.py
++++ factory_corrected/test_upload_repair.py
+@@ -29,7 +29,16 @@
+ COUNTS = dict(provider_calls=0, model_calls=0, scientific_entropy=0,
+     manufactured_prior_blob_acks=0, additional_mock_blob_starts=0,
+     mock_whole_put_calls=0, mock_creates=0, mock_readback_rpcs=0,
+-    mock_body_bytes_consumed=0, previous_journal_unchanged_checks=0)
++    mock_body_bytes_consumed=0, previous_journal_unchanged_checks=0,
++    returned_results_saved=0)
++
++
++def retained_result(result):
++    ordinal=COUNTS['returned_results_saved']
++    P.create_bytes(Path(os.environ['CONTINUATION_CONTROL_OUTPUT']) /
++        ('RETURNED_%02d.json'%ordinal),P.canonical(result)+b'\n')
++    COUNTS['returned_results_saved']+=1
++    return result
+ 
+ 
+ def response(name):
+@@ -143,7 +152,7 @@
+         P.create_bytes(target,raw)
+         return dict(bytes=len(raw),sha256=P.digest(raw))
+ 
+-    def opener(self,*handlers):
++    def fake_opener_factory(self,*handlers):
+         assert len(handlers)==1 and isinstance(handlers[0],NoRedirect)
+         return Opener(self)
+ 
+@@ -225,8 +234,8 @@
+                 rig.unchanged(self)
+             t.before_put=before_put
+             with m.locked(),mock.patch.object(P,'sync_directory',sync), \
+-                    mock.patch.object(U.urllib.request,'build_opener',t.opener):
+-                result=m.complete_once(rig.f.key)
++                    mock.patch.object(U.urllib.request,'build_opener',t.fake_opener_factory):
++                result=retained_result(m.complete_once(rig.f.key))
+                 self.assertEqual(result['status'],'CREATE_ACK_PENDING_READBACK')
+                 self.assertIsNone(result['dataset_source'])
+                 self.assertEqual([a for a,_,_ in t.calls],['blob_start']*5+['dataset_create'])
+@@ -262,8 +271,8 @@
+                     mock.patch.object(T.DatasetTransport,'_request',fake_rpc), \
+                     mock.patch.object(socket,'socket',side_effect=AssertionError('No network in public controls')):
+                 rig=Rig(td);t=Transport(rig,outcome);m=rig.manager(t)
+-                with m.locked(),mock.patch.object(U.urllib.request,'build_opener',t.opener):
+-                    result=m.complete_once(rig.f.key)
++                with m.locked(),mock.patch.object(U.urllib.request,'build_opener',t.fake_opener_factory):
++                    result=retained_result(m.complete_once(rig.f.key))
+                     self.assertEqual(result['status'],'UNKNOWN_NO_WRITE_REPLAY')
+                     self.assertFalse(result['create_attempted'])
+                     self.assertEqual(len(t.put_urls),1)

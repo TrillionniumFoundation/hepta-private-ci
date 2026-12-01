@@ -1,0 +1,63 @@
+test_saved_blob_once_then_original_remaining_uploads_and_private_readback (__main__.UploadRepairControls.test_saved_blob_once_then_original_remaining_uploads_and_private_readback) ... FAIL
+test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) ... 
+  test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) (outcome='308') ... FAIL
+  test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) (outcome='incomplete_http_error') ... FAIL
+  test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) (outcome='timeout') ... FAIL
+  test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) (outcome='short_content_length') ... FAIL
+  test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) (outcome='chunked_not_admitted') ... FAIL
+
+======================================================================
+FAIL: test_saved_blob_once_then_original_remaining_uploads_and_private_readback (__main__.UploadRepairControls.test_saved_blob_once_then_original_remaining_uploads_and_private_readback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/test_upload_repair.py", line 230, in test_saved_blob_once_then_original_remaining_uploads_and_private_readback
+    self.assertEqual(result['status'],'CREATE_ACK_PENDING_READBACK')
+AssertionError: 'UNKNOWN_NO_WRITE_REPLAY' != 'CREATE_ACK_PENDING_READBACK'
+- UNKNOWN_NO_WRITE_REPLAY
++ CREATE_ACK_PENDING_READBACK
+
+
+======================================================================
+FAIL: test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) (outcome='308')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/test_upload_repair.py", line 269, in test_exact_prefix_url_guard_and_unknown_upload_cannot_replay
+    self.assertEqual(len(t.put_urls),1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) (outcome='incomplete_http_error')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/test_upload_repair.py", line 269, in test_exact_prefix_url_guard_and_unknown_upload_cannot_replay
+    self.assertEqual(len(t.put_urls),1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) (outcome='timeout')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/test_upload_repair.py", line 269, in test_exact_prefix_url_guard_and_unknown_upload_cannot_replay
+    self.assertEqual(len(t.put_urls),1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) (outcome='short_content_length')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/test_upload_repair.py", line 269, in test_exact_prefix_url_guard_and_unknown_upload_cannot_replay
+    self.assertEqual(len(t.put_urls),1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) (outcome='chunked_not_admitted')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/test_upload_repair.py", line 269, in test_exact_prefix_url_guard_and_unknown_upload_cannot_replay
+    self.assertEqual(len(t.put_urls),1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.064s
+
+FAILED (failures=6)
