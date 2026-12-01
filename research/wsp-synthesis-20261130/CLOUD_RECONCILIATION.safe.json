@@ -1,7 +1,7 @@
 {
   "schema": "hepta-wsp-cloud-reconciliation-safe-v1",
   "date_utc": "2026-12-01",
-  "scope": "Original Qwen complete failure localized before model work; revised public replay and retained32 numeric source stages pending; no new scientific quality result",
+  "scope": "Original Qwen failure preserved; new observed-runtime replay provider COMPLETE awaiting whole outputs; retained32 numeric provider ERROR awaiting failure provenance; no new verified scientific quality result.",
   "ledger_recovery": {
     "original_source_sha256": "f97ace47c9ba4f247e660dd6ccd04e43d75f7fd581822227d188114db47a14a7",
     "provider_ref_utf8_sha256": "e12bd3c85f50ffeb8ddcefccbd2cee2c885925dbc71d035b1a09b30eb70eb77c",
@@ -323,7 +323,7 @@
   },
   "public_icl_observed_runtime_v2": {
     "source_commit": "9311559606c0f070e7b586a7406374ea0f2edda9",
-    "status": "FROZEN_SOURCE_WRITE_RESULT_UNKNOWN_NOT_SUBMITTED",
+    "status": "PROVIDER_COMPLETE_ORIGINAL_OUTPUT_COLLECTION_PENDING",
     "source_bundle": {
       "bytes": 80355,
       "sha256": "7e7c18f8c4ce5b1a016f657cf2e55146b895518709a9057221328c366bad0840"
@@ -342,30 +342,69 @@
     "upstream_implementation_file_pins": 9,
     "unchanged_original_20_cells": true,
     "new_controls": 0,
-    "new_provider_submits": 0,
-    "new_model_calls": 0,
+    "new_provider_submits": 1,
+    "new_model_calls": null,
     "source_write_tool": "MCP_TIMEOUT",
-    "source_write_effect": "UNKNOWN",
+    "source_write_effect": "WHOLE_FILE_AND_ONCE_SOURCE_STAGE_CONFIRMED",
     "following_readonly_file_info": "MCP_TIMEOUT",
-    "unknown_request_replayed": false
+    "unknown_request_replayed": false,
+    "source_stage_complete": true,
+    "source_stage_files": 6,
+    "source_stage_stdout": {
+      "bytes": 1109,
+      "sha256": "6069b3793d2431b3447588186ef338fa0529c21a33f131d94bda16fb4ec704dd"
+    },
+    "source_stage_self_cpu_prefix_seconds": 0.023437983,
+    "source_stage_wall_prefix_seconds": 0.02412359102163464,
+    "submission_state": "ACCEPTED",
+    "version": 1,
+    "identity_verified": true,
+    "remote_state": "COMPLETE",
+    "remote_observed_at": "2026-12-01T11:52:57.552614+00:00",
+    "status_stdout": {
+      "bytes": 1474,
+      "sha256": "29ec628202c4bb103692d99730ae79569b37b042c7e4ffd96bd1b1449b3d82c8"
+    },
+    "quality_result_verified": false,
+    "original_timeout_history_retained": true
   },
   "fresh5_numeric235": {
     "source_commit": "3065315f930814b3c35dd7c711b914cdbf706049",
     "wrapper_commit": "fef807bb262953a691cd1141f1565aae0f3bc5cc",
     "freeze_commit": "bf7b4ca2a3811aadab89fe24dfb918e4f67ad4f9",
-    "status": "FROZEN_ORIGINAL_SOURCE_STAGE_UNKNOWN_NOT_SUBMITTED",
+    "status": "PROVIDER_ERROR_ORIGINAL_FAILURE_COLLECTION_PENDING",
     "science_sources_unchanged": 21,
     "whole_bundle_members_verified": 26,
     "whole_stage_files_verified": 7,
-    "private_array_decodes": 0,
+    "private_array_decodes": null,
     "entropy_calls": 0,
-    "provider_submits": 0,
+    "provider_submits": 1,
     "root_final_review": {
       "bytes": 2887,
       "sha256": "0f6bde4c435eaf093f526e42620661edc62ec6e37705ca239048ec189fa6230a"
     },
-    "mount_metadata_checks_executed": 0,
-    "provider_dataset_version_parameter_locked": false
+    "mount_metadata_checks_executed": null,
+    "provider_dataset_version_parameter_locked": false,
+    "source_stage_complete": true,
+    "source_stage_stdout": {
+      "bytes": 1207,
+      "sha256": "b5f197b49b6b15d600c3e6934b182eed5e4dfbfe79d0835173d9d0ff5790dd3f"
+    },
+    "source_stage_self_cpu_prefix_seconds": 0.02738234,
+    "source_stage_wall_prefix_seconds": 0.02028229698771611,
+    "submission_state": "ACCEPTED",
+    "version": 1,
+    "identity_verified": true,
+    "remote_state": "ERROR",
+    "remote_observed_at": "2026-12-01T11:47:50.466995+00:00",
+    "status_stdout": {
+      "bytes": 1357,
+      "sha256": "17e3c1cc319d8489d2d54095fd0c8fabffdeda2ba83661e61b0449d70dc31332"
+    },
+    "zero_science_or_numeric_mismatch_inferred": false,
+    "fresh_scientific_worlds": 0,
+    "original_timeout_history_retained": true,
+    "scientific_replays": 0
   },
-  "last_evidence_update_utc": "2026-12-01T11:23:49Z"
+  "last_evidence_update_utc": "2026-12-01T11:57:33Z"
 }

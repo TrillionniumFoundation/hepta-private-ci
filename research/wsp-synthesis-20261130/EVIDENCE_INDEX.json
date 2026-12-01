@@ -358,7 +358,7 @@
     },
     "stage": "Exact projection result only; later actual checkpoint attainment is recorded separately"
   },
-  "literature_last_checked_utc": "2026-12-01T09:02:00Z",
+  "literature_last_checked_utc": "2026-12-01T11:57:33Z",
   "literature_scope": "Primary papers and author repositories; no claim of exhaustive coverage or a newer verified publication beyond those cited.",
   "live_identity_audit": "New current hashes match all experiment parents; operational details retained privately; no live efficacy claim",
   "combined_v2_actual": {
@@ -419,7 +419,9 @@
     "https://arxiv.org/html/2611.34711v1",
     "https://arxiv.org/html/2611.08070v1",
     "https://arxiv.org/html/2611.26841v2",
-    "https://arxiv.org/abs/2611.31715v2"
+    "https://arxiv.org/abs/2611.31715v2",
+    "https://arxiv.org/abs/2611.37936v1",
+    "https://github.com/Rhine-AI-Lab/BenchTheWeights/tree/57f94f81aa6e643b6c056830aef15ddcfc738403"
   ],
   "cloud_reconciliation_summary": {
     "file": "CLOUD_RECONCILIATION.safe.json",
@@ -502,7 +504,7 @@
     "primary_unavailable_interval_utc": "Approximately08:14 through09:14",
     "lost_B49_inner_result_recomputed": false
   },
-  "last_evidence_update_utc": "2026-12-01T11:23:49Z",
+  "last_evidence_update_utc": "2026-12-01T11:57:33Z",
   "current_training_observation": {
     "file": "CURRENT_TRAINING_OBSERVATION.safe.json",
     "observed_utc": "2026-12-01T09:56:43.662Z/2026-12-01T09:57:20.045Z",
@@ -759,7 +761,7 @@
   },
   "public_icl_observed_runtime_v2": {
     "source_commit": "9311559606c0f070e7b586a7406374ea0f2edda9",
-    "status": "FROZEN_SOURCE_WRITE_RESULT_UNKNOWN_NOT_SUBMITTED",
+    "status": "PROVIDER_COMPLETE_ORIGINAL_OUTPUT_COLLECTION_PENDING",
     "source_bundle": {
       "bytes": 80355,
       "sha256": "7e7c18f8c4ce5b1a016f657cf2e55146b895518709a9057221328c366bad0840"
@@ -778,30 +780,69 @@
     "upstream_implementation_file_pins": 9,
     "unchanged_original_20_cells": true,
     "new_controls": 0,
-    "new_provider_submits": 0,
-    "new_model_calls": 0,
+    "new_provider_submits": 1,
+    "new_model_calls": null,
     "source_write_tool": "MCP_TIMEOUT",
-    "source_write_effect": "UNKNOWN",
+    "source_write_effect": "WHOLE_FILE_AND_ONCE_SOURCE_STAGE_CONFIRMED",
     "following_readonly_file_info": "MCP_TIMEOUT",
-    "unknown_request_replayed": false
+    "unknown_request_replayed": false,
+    "source_stage_complete": true,
+    "source_stage_files": 6,
+    "source_stage_stdout": {
+      "bytes": 1109,
+      "sha256": "6069b3793d2431b3447588186ef338fa0529c21a33f131d94bda16fb4ec704dd"
+    },
+    "source_stage_self_cpu_prefix_seconds": 0.023437983,
+    "source_stage_wall_prefix_seconds": 0.02412359102163464,
+    "submission_state": "ACCEPTED",
+    "version": 1,
+    "identity_verified": true,
+    "remote_state": "COMPLETE",
+    "remote_observed_at": "2026-12-01T11:52:57.552614+00:00",
+    "status_stdout": {
+      "bytes": 1474,
+      "sha256": "29ec628202c4bb103692d99730ae79569b37b042c7e4ffd96bd1b1449b3d82c8"
+    },
+    "quality_result_verified": false,
+    "original_timeout_history_retained": true
   },
   "fresh5_numeric235": {
     "source_commit": "3065315f930814b3c35dd7c711b914cdbf706049",
     "wrapper_commit": "fef807bb262953a691cd1141f1565aae0f3bc5cc",
     "freeze_commit": "bf7b4ca2a3811aadab89fe24dfb918e4f67ad4f9",
-    "status": "FROZEN_ORIGINAL_SOURCE_STAGE_UNKNOWN_NOT_SUBMITTED",
+    "status": "PROVIDER_ERROR_ORIGINAL_FAILURE_COLLECTION_PENDING",
     "science_sources_unchanged": 21,
     "whole_bundle_members_verified": 26,
     "whole_stage_files_verified": 7,
-    "private_array_decodes": 0,
+    "private_array_decodes": null,
     "entropy_calls": 0,
-    "provider_submits": 0,
+    "provider_submits": 1,
     "root_final_review": {
       "bytes": 2887,
       "sha256": "0f6bde4c435eaf093f526e42620661edc62ec6e37705ca239048ec189fa6230a"
     },
-    "mount_metadata_checks_executed": 0,
-    "provider_dataset_version_parameter_locked": false
+    "mount_metadata_checks_executed": null,
+    "provider_dataset_version_parameter_locked": false,
+    "source_stage_complete": true,
+    "source_stage_stdout": {
+      "bytes": 1207,
+      "sha256": "b5f197b49b6b15d600c3e6934b182eed5e4dfbfe79d0835173d9d0ff5790dd3f"
+    },
+    "source_stage_self_cpu_prefix_seconds": 0.02738234,
+    "source_stage_wall_prefix_seconds": 0.02028229698771611,
+    "submission_state": "ACCEPTED",
+    "version": 1,
+    "identity_verified": true,
+    "remote_state": "ERROR",
+    "remote_observed_at": "2026-12-01T11:47:50.466995+00:00",
+    "status_stdout": {
+      "bytes": 1357,
+      "sha256": "17e3c1cc319d8489d2d54095fd0c8fabffdeda2ba83661e61b0449d70dc31332"
+    },
+    "zero_science_or_numeric_mismatch_inferred": false,
+    "fresh_scientific_worlds": 0,
+    "original_timeout_history_retained": true,
+    "scientific_replays": 0
   },
   "matched_s48_rounded_gd128": {
     "source_commit": "e686c392e2391dae9aedecdbff3972870f6bd8cf",
@@ -814,25 +855,119 @@
     "whole_wait4_cpu_seconds": 0.260923,
     "wall_seconds": 0.27697617300145794,
     "original_657_arithmetic": 0,
-    "original_execution": "DRAFT_NOT_RUN",
+    "original_execution": "FROZEN_ROOT_REVIEW_PASS_SOURCE_STAGE_PENDING",
     "input_recovery_commit": "de611b6bc263bb5ca3e43b29f20679d644e8ec6f",
     "whole_original_input_files": 5,
     "input_bytes": 205880,
     "input_array_decodes": 0,
     "parent_member_current_local_read": false,
-    "numeric_scope": "exact rational gradient followed by RN64 per coordinate; not ordinary F64-GEMM throughput"
+    "numeric_scope": "exact rational gradient followed by RN64 per coordinate; not ordinary F64-GEMM throughput",
+    "cloud_source_commit": "f2a435093f2761b4f0ddb0fe7a30b81c4fbd9922",
+    "provider_submits": 0,
+    "private_input_zip": {
+      "bytes": 206400,
+      "sha256": "17ac2266ebc070686498759de1cfa99d716c458be3b0040617bae06fd4232860"
+    },
+    "private_payload": {
+      "bytes": 345142,
+      "sha256": "cfb71239270d04c0fc30196f0df4df0eccc679b8cce7b137123634c087d434d7"
+    },
+    "source_members": 18,
+    "unchanged_science_sources": 9,
+    "root_final_source_review": {
+      "bytes": 1529,
+      "sha256": "bdf192c483438f35146c74b6ab9fd470d624b42ae284e56810e8086450fec74c"
+    },
+    "same_final_acceptance_not_same_finite_objective": true
   },
   "homogeneous_belief_circuit": {
     "theory_commit": "63d573e1fc6058064a877d61aa7626abe8419e67",
     "source_draft_commit": "d2e8cfbfa874e1485add3ad12f6fa0a42f97db3c",
-    "status": "DRAFT_ENVELOPE_REVIEW",
-    "compiled_programs": 0,
-    "controls_executed": 0,
+    "status": "TWO_PUBLIC_NATIVE_CONTROLS_PASS_WHOLE_EVIDENCE_VERIFIED",
+    "compiled_programs": 3,
+    "controls_executed": 2,
     "planned_public_laws": 2,
     "planned_programs": 3,
     "planned_circuit_queries": 11,
     "planned_complete_policy_values": 333,
     "original_Hepta_model_qualification": false,
-    "hardware_float_qualification": false
+    "hardware_float_qualification": false,
+    "source_commit": "42ff003acdb4a5216e316070e42aa4267b894125",
+    "evidence_commit": "5602976e84c240de0bf477e712635439088d31e4",
+    "run_id": 46636919878,
+    "job_id": 142605744892,
+    "run_attempt": 1,
+    "official_conclusion": "success",
+    "controls_passed": 2,
+    "actual_circuit_queries": 11,
+    "actual_complete_policy_values": 333,
+    "all_six_Q_value_action_positive_queries": 10,
+    "zero_cone_STOP": true,
+    "intentional_refusal_prefixes": 5,
+    "artifact": {
+      "bytes": 544402,
+      "sha256": "89bd25aeeb5840dd5f766fd11e6a07c72171cc0700fd8ee5507c50c86b0f382f"
+    },
+    "inner_archive": {
+      "bytes": 543315,
+      "sha256": "493ce55074b4842ba59b64d30e7e9dcc78ca3123d66edf7dd6dcb3b6d5dbd661"
+    },
+    "ELF": {
+      "bytes": 1241368,
+      "sha256": "9867723209d91affaed1582c6545b5a218938b212ff695a663158106ec07f7e1"
+    },
+    "whole_observed_CPU_seconds": 8.129251215,
+    "whole_observed_wall_seconds": 8.735119891,
+    "final_tail_unknown": true
+  },
+  "bench_the_weights": {
+    "schema": "hepta-bench-the-weights-source-audit-v1",
+    "checked_at_utc": "2026-12-01T11:57:33Z",
+    "paper": "https://arxiv.org/abs/2611.37936v1",
+    "repository": "Rhine-AI-Lab/BenchTheWeights",
+    "commit": "57f94f81aa6e643b6c056830aef15ddcfc738403",
+    "tree": "71b99604c40e54649bb4bf806dce7461309aed1e",
+    "recursive_tree_complete": true,
+    "source_files_whole_read_and_reviewed": {
+      "src/benchtheweights/engine.py": {
+        "bytes": 30014,
+        "sha256": "ed6fcce1c4211e655efcdefb069940c59834898d3c63cbb749e1905fab14ff0f",
+        "git_blob": "94e034fb5fa0aa602869d85df3c2b34b1bfa7b25"
+      },
+      "src/benchtheweights/submission.py": {
+        "bytes": 3041,
+        "sha256": "34aab08ae4b492416db2bc42ad656c041944e006d8d767630d648598df8fe8ba",
+        "git_blob": "f07ff56bffeb91c57f1cb2e47f78f5d2005ca2dd"
+      },
+      "src/benchtheweights/verifier.py": {
+        "bytes": 3876,
+        "sha256": "bb88d3df88f57491b56330f396b8e3e6d9ea84ce9146f3e6f12135720a88ce8d",
+        "git_blob": "d6b9873eab6366fe283f883827d53c6abdbf9eff"
+      },
+      "src/benchtheweights/prompts/solver.md": {
+        "bytes": 9374,
+        "sha256": "6bea897b290c4c57d007bc72a70f840be99a6838c164b29f850dec4ccc9df8c1",
+        "git_blob": "19f8b629eae81c389ff2aafc259da71ef58e9d15"
+      },
+      "tests/test_harness.py": {
+        "bytes": 12783,
+        "sha256": "6eb0e32856a60df95957334b7f9a3209a5a330f1486e1a6ca79d80085852b2c5",
+        "git_blob": "20576840a1e3e82e24166fea30a99368dfcd858a"
+      }
+    },
+    "registry_whole_fetched": {
+      "bytes": 9441,
+      "sha256": "6b13c57c37be1b4b30e2c46a2b4c2f154941f00ab8cf0a529c37838f9648227e",
+      "git_blob": "00e6c8caa361d6a132dc6b35179f820001370685"
+    },
+    "bug_injection_directory_present": false,
+    "problems_directory_present": false,
+    "author_release_dates_are_not_observed_artifacts": true,
+    "new_author_tests_executed": 0,
+    "new_model_calls": 0,
+    "new_private_data_calls": 0,
+    "new_claim": "conditional analysis of joint repair and separate hypothesis retention from final transaction rollback",
+    "native_bundle_planner_implemented": false,
+    "details": "BUNDLE_REPAIR_THEORY_ZH.md"
   }
 }
