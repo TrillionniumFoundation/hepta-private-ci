@@ -16,6 +16,9 @@ mod dev_memory_owner_server;
 mod dev_memory_owner_store;
 #[path = "dev_memory_owner_transition.rs"]
 mod dev_memory_owner_transition;
+#[cfg(test)]
+#[path = "dev_memory_owner_transition_tests.rs"]
+mod transition_tests;
 
 pub use dev_memory_owner_server::serve as serve_dev_memory_current_owner_v1;
 
