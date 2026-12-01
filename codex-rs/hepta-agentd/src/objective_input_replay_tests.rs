@@ -179,7 +179,7 @@ async fn objective_input_replay_refuses_large_real_objective_without_affecting_r
         let key = format!("bounded.constraint.{index}");
         profile["constraints"].as_array_mut().unwrap().push(json!({
             "sourceConstraintId":key, "expectedUnit":"micros", "class":"task",
-            "axis":format!("bounded.axis.{index}"),
+            "axis":format!("bounded.axis.{}.{index}", "x".repeat(96)),
         }));
         source["structuredIntent"]["constraints"].as_array_mut().unwrap().push(json!({
             "constraintId":key,"unit":"micros","comparator":"lte","boundQ32":5000,
@@ -200,8 +200,16 @@ async fn objective_input_replay_refuses_large_real_objective_without_affecting_r
     assert!(observed.record().objective_function_v1_bytes.len() <= 256 * 1024);
     let store = CognitiveStore::open(&identity.layout).await.unwrap();
     let access = CognitiveAccess::agent_private(identity.agent_id.clone());
-    assert!(matches!(observed.save_for_replay(&store, &access, now_seconds()).await,
-        Err(ObjectiveInputReplayErrorV1::MemoryBound)));
+    // Both native records remain within their real admission bounds. Encoding
+    // even their two byte vectors alone exceeds the smaller Memory document.
+    let vector_json = serde_json::to_vec(&(
+        &observed.record().objective_semantic_bytes,
+        &observed.record().objective_function_v1_bytes,
+    )).unwrap();
+    assert!(vector_json.len() > 64 * 1024, "fixture encoded only {} bytes", vector_json.len());
+    let saved = observed.save_for_replay(&store, &access, now_seconds()).await;
+    assert!(matches!(&saved, Err(ObjectiveInputReplayErrorV1::MemoryBound)),
+        "unexpected save result: {:?}", saved.as_ref().map(|_| ()));
     assert!(client.run_status("run.capture.1".to_string()).await.unwrap().is_some());
     assert_eq!(capture.get(&id("run.capture.1")).unwrap(), Some(observed));
     cancellation.cancel();
