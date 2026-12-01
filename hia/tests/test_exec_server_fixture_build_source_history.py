@@ -9,16 +9,22 @@ import tempfile
 
 from file_update_oracle import exec_server_fixture_build_source_history as current
 from file_update_oracle import exec_server_fixture_source_history as previous
+from file_update_oracle import exec_server_forward_source_history as forward
 
 
 def main(repo, report):
     def git(*args):
         return subprocess.check_output(["git", "-C", str(repo), *args])
 
-    actual = git("rev-parse", "HEAD:" + current.DEPENDENCY).decode().strip()
+    head_tree = git("rev-parse", "HEAD:" + current.DEPENDENCY).decode().strip()
+    head_listing = git("ls-tree", "-r", "-z", head_tree)
+    forward_proof, listing = forward.reverse_forward_tree(
+        repo, forward.DEPENDENCY, forward.ORIGINAL_TREE, head_tree, head_listing)
+    actual = forward.PREVIOUS_TREE
+    # Run every original resource control on the exact recovered predecessor;
+    # its physical leaves are unchanged and still read from the actual checkout.
     if actual != current.CURRENT_TREE:
-        raise RuntimeError("unexpected current exec-server resource tree")
-    listing = git("ls-tree", "-r", "-z", actual)
+        raise RuntimeError("unexpected preceding exec-server resource tree")
     physical = current.reverse_resource_tree(
         repo, current.DEPENDENCY, current.ORIGINAL_TREE, actual, listing)
     rows = listing[:-1].split(b"\0")
@@ -112,9 +118,86 @@ def main(repo, report):
         repo, current.DEPENDENCY, current.ORIGINAL_TREE, actual, listing) == physical
     passed("terminal-physical-source-recapture")
     assert len(controls) == 24 and sum(row.get("rejected", False) for row in controls) == 20
+    # Additional current-tree controls; none replaces the original 24.
+    forward_controls = []
+    with tempfile.TemporaryDirectory(prefix="exec-forward-source-controls-") as tmp:
+        root = Path(tmp)
+        for name in sorted(paths | set(forward.LEAVES)):
+            source = repo / forward.DEPENDENCY / name
+            target = root / forward.DEPENDENCY / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+
+        def project_forward(data=head_listing, actual_tree=head_tree,
+                            expected=forward.ORIGINAL_TREE):
+            return forward.reverse_forward_tree(
+                root, forward.DEPENDENCY, expected, actual_tree, data)
+
+        def reject_forward(name, fn):
+            try:
+                fn()
+            except (RuntimeError, FileNotFoundError) as error:
+                forward_controls.append({"name": name, "passed": True, "rejected": True,
+                                         "message": str(error)})
+            else:
+                raise AssertionError("unexpected forward source acceptance: " + name)
+
+        proof, restored = project_forward()
+        assert restored == listing and proof["changed_source_leaves"] == 5
+        assert proof["previous_projection"]["actual_tree"] == actual
+        forward_controls.append({"name": "exact-five-leaf-inverse", "passed": True})
+        head_rows = head_listing[:-1].split(b"\0")
+        assert project_forward(pack(list(reversed(head_rows)))) == (proof, restored)
+        forward_controls.append({"name": "order-independent-listing", "passed": True})
+        reject_forward("wrong-tree", lambda: project_forward(actual_tree=actual))
+        reject_forward("wrong-original", lambda: project_forward(expected="0" * 40))
+        reject_forward("missing-leaf", lambda: project_forward(pack(head_rows[:-1])))
+        reject_forward("duplicate-leaf", lambda: project_forward(pack(head_rows + [head_rows[0]])))
+        reject_forward("missing-terminator", lambda: project_forward(head_listing[:-1]))
+        reject_forward("extra-terminator", lambda: project_forward(head_listing + b"\0"))
+        reject_forward("invalid-mode", lambda: project_forward(head_listing.replace(
+            b"100644 blob ", b"120000 blob ", 1)))
+        reject_forward("invalid-kind", lambda: project_forward(head_listing.replace(
+            b"100644 blob ", b"100644 commit ", 1)))
+        for name, (before, after) in forward.LEAVES.items():
+            reject_forward("wrong-git-leaf-" + name, lambda: project_forward(
+                head_listing.replace(after.encode() + b"\t" + name.encode(),
+                                     before.encode() + b"\t" + name.encode())))
+            target = root / forward.DEPENDENCY / name
+            data = target.read_bytes()
+            target.write_bytes(data + b"\n")
+            reject_forward("physical-drift-" + name, project_forward)
+            target.write_bytes(data)
+            target.chmod(0o755)
+            reject_forward("physical-executable-" + name, project_forward)
+            target.chmod(0o644)
+        target = root / forward.DEPENDENCY / next(iter(forward.LEAVES))
+        saved = root / "saved-forward"
+        target.rename(saved)
+        target.symlink_to(saved)
+        reject_forward("physical-symlink", project_forward)
+        target.unlink()
+        reject_forward("physical-missing", project_forward)
+        saved.rename(target)
+        before = project_forward()
+        replacement = root / "same-forward-bytes"
+        replacement.write_bytes(target.read_bytes())
+        os.replace(replacement, target)
+        after = project_forward()
+        assert before[0] != after[0] and before[1] == after[1] == listing
+        forward_controls.append({"name": "same-bytes-new-inode", "passed": True})
+    assert forward.reverse_forward_tree(
+        repo, forward.DEPENDENCY, forward.ORIGINAL_TREE, head_tree, head_listing
+    ) == (forward_proof, listing)
+    forward_controls.append({"name": "terminal-physical-source-recapture", "passed": True})
+    assert len(forward_controls) == 29
+    assert sum(row.get("rejected", False) for row in forward_controls) == 25
+
     result = {"schema": "codex.hia.exec-server-test-resource-source-controls.v1",
               "passed": True, "tests": len(controls), "errors": [], "failures": [],
               "actual_tree": actual, "controls": controls, "physical_source_admission": physical,
+              "current_tree": head_tree, "forward_resume_source_admission": forward_proof,
+              "forward_resume_controls": forward_controls, "forward_resume_tests": len(forward_controls),
               "platform_behavior_equivalence_claimed": False}
     with report.open("x") as handle:
         json.dump(result, handle, indent=2)
