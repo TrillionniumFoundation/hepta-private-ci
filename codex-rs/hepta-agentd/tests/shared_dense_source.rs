@@ -216,3 +216,46 @@ async fn source_projection_refuses_missing_permission_wrong_source_and_overlap()
         );
     }
 }
+
+#[tokio::test]
+async fn signed_terminal_values_use_explicit_nearest_even_not_clipping() {
+    let doc = document();
+    let source = SourceFixture::new(serde_json::to_string(&doc).unwrap(), purpose()).await;
+    let support = source
+        .granted
+        .source_support_digest()
+        .as_str()
+        .parse()
+        .unwrap();
+    for (values, expected) in [
+        ([128, 384, -384], Some([0, 2, -2])),
+        ([0, 0, 8 * (1 << 32) + 1], None),
+    ] {
+        let fixture = Fixture::new();
+        let mut ledger = fixture.writer();
+        collect(&mut ledger, &doc, support, &values);
+        let data = freeze(&ledger);
+        let result = freeze_shared_dense_source_v1(
+            &source.store,
+            &source.consumer,
+            source.granted.policy_id(),
+            &purpose(),
+            &ledger,
+            &data,
+            50,
+        )
+        .await;
+        match expected {
+            Some(values) => assert_eq!(
+                result
+                    .unwrap()
+                    .rows()
+                    .iter()
+                    .map(|row| row.targets_q24[2])
+                    .collect::<Vec<_>>(),
+                values
+            ),
+            None => assert!(result.is_err()),
+        }
+    }
+}

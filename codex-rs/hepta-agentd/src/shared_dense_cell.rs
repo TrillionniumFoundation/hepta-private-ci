@@ -20,6 +20,7 @@ use codex_hepta_neuron::CellDefinitionV1;
 use codex_hepta_neuron::CellExecutionError;
 use codex_hepta_neuron::CellHeadArtifactV1;
 use codex_hepta_neuron::CellHeadFitSampleV1;
+use codex_hepta_neuron::CellHeadOutputV1;
 use codex_hepta_neuron::CellHeadRetentionAnchorV1;
 use codex_hepta_neuron::CellHeadRetentionSampleV1;
 use codex_hepta_neuron::CellHeadUpdateDatasetV1;
@@ -37,6 +38,7 @@ use codex_hepta_neuron::SharedEncoderOwnerV1;
 use codex_hepta_neuron::SharedEncoderRequestV1;
 use codex_hepta_neuron::canonical_shared_encoder_input_digest_v1;
 use codex_hepta_neuron::propose_cell_update;
+use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
@@ -110,6 +112,21 @@ impl SharedDenseCandidateV1 {
     }
 }
 
+/// Cold decoded candidate; use still requires the current source, ledger and
+/// artifact owners. This is not a live release/adoption handle.
+pub struct SharedDenseModelV1 {
+    candidate: SharedDenseCandidateV1,
+    loaded: CellHeadArtifactV1,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct SharedDensePredictionV1 {
+    pub output: CellHeadOutputV1,
+    pub action_ids: Vec<StableId>,
+    pub artifact_digest: Digest32,
+    pub authority: AuthorityPosture,
+}
+
 #[derive(Clone)]
 pub struct AgentdSharedDenseReplayHostV1 {
     source: Arc<CognitiveStore>,
@@ -135,6 +152,88 @@ impl AgentdSharedDenseReplayHostV1 {
             cell_id,
         }
     }
+    pub async fn load(
+        &self,
+        candidate: SharedDenseCandidateV1,
+        ledger: &LedgerWriter,
+        registry: &ArtifactRegistry,
+        payload: &[u8],
+        now: u64,
+    ) -> Result<SharedDenseModelV1, SharedDenseCellError> {
+        candidate
+            .source
+            .revalidate(&self.source, &self.consumer, &self.purpose, ledger, now)
+            .await?;
+        validate_registry(&candidate, registry)?;
+        if payload.len() as u64 != candidate.manifest.encoded_size_bytes
+            || Digest32::of_bytes(payload) != candidate.manifest.content_digest
+        {
+            return Err(SharedDenseCellError::Binding("payload bytes"));
+        }
+        let loaded = CellHeadArtifactV1::from_bytes(payload)
+            .map_err(|_| SharedDenseCellError::Binding("canonical dense payload"))?;
+        if loaded != candidate.artifact {
+            return Err(SharedDenseCellError::Binding("candidate identity"));
+        }
+        candidate
+            .source
+            .revalidate(&self.source, &self.consumer, &self.purpose, ledger, now)
+            .await?;
+        Ok(SharedDenseModelV1 { candidate, loaded })
+    }
+
+    pub async fn predict<D: SharedEncoderDriver>(
+        &self,
+        model: &SharedDenseModelV1,
+        ledger: &LedgerWriter,
+        registry: &ArtifactRegistry,
+        encoder: &mut SharedEncoderOwnerV1<D>,
+        request: &SharedEncoderRequestV1,
+        now: u64,
+    ) -> Result<SharedDensePredictionV1, SharedDenseCellError> {
+        model
+            .candidate
+            .source
+            .revalidate(&self.source, &self.consumer, &self.purpose, ledger, now)
+            .await?;
+        validate_registry(&model.candidate, registry)?;
+        let head = model.loaded.head();
+        if encoder.encoder_digest() != head.encoder_digest()
+            || encoder.generation() != head.generation()
+        {
+            return Err(SharedDenseCellError::Binding("prediction encoder"));
+        }
+        let features = encoder
+            .encode_for_cells(request, std::slice::from_ref(head.cell_id()))
+            .map_err(|_| SharedDenseCellError::Binding("prediction features"))?;
+        let output = head
+            .evaluate(&features)
+            .map_err(|_| SharedDenseCellError::Binding("dense prediction"))?;
+        model
+            .candidate
+            .source
+            .revalidate(&self.source, &self.consumer, &self.purpose, ledger, now)
+            .await?;
+        validate_registry(&model.candidate, registry)?;
+        Ok(SharedDensePredictionV1 {
+            output,
+            action_ids: model.candidate.source.action_ids.clone(),
+            artifact_digest: model.candidate.manifest.content_digest,
+            authority: AuthorityPosture::DENY_ALL,
+        })
+    }
+}
+
+fn validate_registry(
+    candidate: &SharedDenseCandidateV1,
+    registry: &ArtifactRegistry,
+) -> Result<(), SharedDenseCellError> {
+    if !registry.is_eligible(&candidate.manifest.artifact_id)
+        || registry.manifest(&candidate.manifest.artifact_id) != Some(&candidate.manifest)
+    {
+        return Err(SharedDenseCellError::Binding("artifact registry"));
+    }
+    Ok(())
 }
 
 /// Exact parameter target for this native family and Cell identity. It cannot
