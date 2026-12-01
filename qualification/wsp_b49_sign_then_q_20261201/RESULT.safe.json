@@ -1,0 +1,156 @@
+{
+  "schema": "hepta-B-sign-Q-geometry-aggregate-v1",
+  "data": {
+    "old_worlds": 128,
+    "IID": 64,
+    "OOD": 64,
+    "complete_states": 59256,
+    "new512_used": false,
+    "new_worlds": 0,
+    "original_archive_sha256": "5466a067bad6f75bbbf8e877461b56632fbcaffe6fa2af9dd3248842428e2dca",
+    "checkpoint_gzip_sha256": "b412cd6743563caaa57d66399c46afdd7394bfd4fe4c964a84e221b3c23ffd24",
+    "actual_network_words": 4324,
+    "original_metadata_parameter_count": 4332
+  },
+  "B_stage": {
+    "primary_LP_calls": 2,
+    "phaseI_LP_calls": 0,
+    "cpu_seconds": 11.960881573,
+    "worlds": 128,
+    "states": 59256,
+    "families": [
+      {
+        "family": "DEADLINE_CORRECT",
+        "protected_states": 27975,
+        "checkpoint_sha256": "88a7eb13ee95f60f7584b4045be66c38e6eed5df4c3ad726de3cb0569ec9d1d9",
+        "checkpoint_bytes": 162367,
+        "delta_norm": 0.18416089922270723,
+        "qualified_B_sign_margin_norm_gates": true,
+        "B_only_ablation": {
+          "IID": {
+            "mean_gain": 0.0045702044718258245,
+            "wins": 6,
+            "ties": 56,
+            "losses": 2,
+            "minimum_gain": -0.0031942692725084095,
+            "maximum_gain": 0.17443868439014637,
+            "worse_value_states": 279
+          },
+          "OOD": {
+            "mean_gain": 0.018033437429142384,
+            "wins": 6,
+            "ties": 54,
+            "losses": 4,
+            "minimum_gain": -0.12,
+            "maximum_gain": 0.4593200655652163,
+            "worse_value_states": 192
+          }
+        },
+        "Q_family_compatibility": false,
+        "incompatible_original_terminal_states": 25
+      },
+      {
+        "family": "ALL_CORRECT_TERMINAL",
+        "protected_states": 53172,
+        "checkpoint_sha256": "3de3297c4a9832235d278f8394694c3ecec8cbc5e7023695af7b189955b339f1",
+        "checkpoint_bytes": 162374,
+        "delta_norm": 0.35831089843770547,
+        "qualified_B_sign_margin_norm_gates": true,
+        "B_only_ablation": {
+          "IID": {
+            "mean_gain": 0.0012314657147430438,
+            "wins": 2,
+            "ties": 54,
+            "losses": 8,
+            "minimum_gain": -0.00869220140949116,
+            "maximum_gain": 0.08323925169438276,
+            "worse_value_states": 894
+          },
+          "OOD": {
+            "mean_gain": 0.01713793935635397,
+            "wins": 7,
+            "ties": 54,
+            "losses": 3,
+            "minimum_gain": -0.06764021960338955,
+            "maximum_gain": 0.4593200655652163,
+            "worse_value_states": 204
+          }
+        },
+        "Q_family_compatibility": true,
+        "incompatible_original_terminal_states": 0
+      }
+    ]
+  },
+  "Q_stage": {
+    "fixed_B_sha256": "3de3297c4a9832235d278f8394694c3ecec8cbc5e7023695af7b189955b339f1",
+    "constraint_rows": 44841,
+    "nonzero_coefficients": 2616404,
+    "ideal_policy_changed_actions": 452,
+    "ideal_mean_root_gain": 0.004184915088819927,
+    "ideal_all_state_noninferiority": true,
+    "primary_LP_calls": 1,
+    "phaseI_certificate_LP_calls": 1,
+    "Q_candidate_generated": false,
+    "cpu_seconds": 16.560297902,
+    "certificate_sha256": "e542aa9828848a18061592018db6bedabe49a06cae6cf9c5e9640dd2daa370d7",
+    "support_rows": 50,
+    "support_worlds": 38,
+    "support_kind_counts": {
+      "0": 28,
+      "1": 22
+    },
+    "support_Q_action_counts": {
+      "1": 50
+    },
+    "verified_residuals": {
+      "construction": -0.011748427939957345,
+      "margin_free_fixed_terminal": -0.011747474265640939,
+      "actual_argmax_roundoff_relaxed": -0.011747473334318364
+    },
+    "all_residuals_strictly_negative": true,
+    "normalized_convex_hull_threshold_gap": 0.023494948531281878,
+    "scope": "One fixed serialized B49 and one prescribed complete policy on old128. A failed proposal is not universal joint196/head/body infeasibility; exact certificates only exclude their stated fixed-B coefficient/action/margin family. No newly independent quality sample, market gain or equal-compute training claim."
+  },
+  "independent": {
+    "B": {
+      "status": "INDEPENDENT_B_READBACK_AND_RECURSIVE_VALUES_PASS",
+      "counts": {
+        "worlds": 128,
+        "states": 59256,
+        "source_hidden_words": 2903544,
+        "baseline_score_words": 355536,
+        "candidate_score_words": 711072,
+        "complete_recursive_DPs": 384,
+        "exact_margin_rows": 59256
+      },
+      "cpu_seconds": 12.719886462
+    },
+    "Q": {
+      "status": "INDEPENDENT_FIXED_B_Q147_FARKAS_AND_FULL_POLICY_PASS",
+      "counts": {
+        "worlds": 128,
+        "states": 59256,
+        "hidden_words": 2903544,
+        "score_words": 711072,
+        "constraint_rows": 44841,
+        "coefficient_coordinates": 6591627,
+        "complete_recursive_DPs": 256,
+        "exact_normal_coordinates": 147
+      },
+      "cpu_seconds": 7.039220843000001
+    }
+  },
+  "source_commits": {
+    "B": "b85daf0e4ca24fc46d31d2d4d3c330a4d2c75d7c",
+    "B_verifier": "230a8f3f1a3b4aca1828d8958d522decb7f7d904",
+    "Q": "7920f8657cb00fa1ed09762677fcbc7b3ab1bac1",
+    "Q_verifier": "b582f41b9d942c48c7ebd0ae61e2a0136f2e6b63"
+  },
+  "adoption": false,
+  "limitations": [
+    "Finite old disclosed model-law domain only.",
+    "No new512 selection, fresh-holdout claim, market-return inference or new matched-compute training comparison.",
+    "The Q exclusion fixes the chosen B and desired continuation/termination actions; it does not exclude all joint B/Q parameters or compensated full-policy changes.",
+    "Full exact fractions, source-bound private matrices, checkpoints and witness states remain in the private evidence package."
+  ]
+}
