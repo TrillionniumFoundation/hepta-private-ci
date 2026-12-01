@@ -1,0 +1,121 @@
+{
+  "actual_executed": false,
+  "affinity_cpu": 3,
+  "body_limits": {
+    "address_space_bytes": 536870912,
+    "cpu_seconds": 15,
+    "maximum_member_bytes": 8388608,
+    "rlimit_cpu": [
+      18,
+      20
+    ],
+    "wall_seconds": 20
+  },
+  "cases": {
+    "IID": {
+      "batch": 44,
+      "global_original_index": 2832,
+      "states": 431,
+      "within_batch_index": 16
+    },
+    "OOD": {
+      "batch": 85,
+      "global_original_index": 5471,
+      "states": 549,
+      "within_batch_index": 31
+    }
+  },
+  "input_files": {
+    "auth_IID": {
+      "bytes": 2558,
+      "sha256": "8b883a2d4f3e38760000baa23034f4fd8de6e0fad790a734e1376ca27ac82861"
+    },
+    "auth_OOD": {
+      "bytes": 2560,
+      "sha256": "99beb352129a8b6fc2d7fbb8eb71537b0131fed10e31760fd446dadb2d7a558b"
+    },
+    "cohort_archive": {
+      "bytes": 699470,
+      "sha256": "cde2657e07e0d816ab509b719bfc1a7dd29e52e4b3446f06fded27ea14c0b86c"
+    },
+    "frame_IID": {
+      "bytes": 368431,
+      "sha256": "4419a76b475dafa38f42ec64550778632ec94e6381cd4522701ecff896f57ff4"
+    },
+    "frame_OOD": {
+      "bytes": 392566,
+      "sha256": "28e4edb144984e2baf14327dc8f12382ce7ad20bc57c1a0615baff65ceea4886"
+    },
+    "selection": {
+      "bytes": 5666,
+      "sha256": "ac920d4832d851616ccc29994dfa1c79fa4e7a6d68c0ff18614b476b9a823136"
+    }
+  },
+  "input_manifest": {
+    "bytes": 611,
+    "sha256": "44c9cac038333f61082f4a3ccfedeeba317d25c637392d34b1e93e614cf5a801"
+  },
+  "limits": {
+    "child_wall_seconds": 24,
+    "cleanup_wall_seconds": 3,
+    "whole_cpu_seconds": 20,
+    "whole_wall_seconds": 30
+  },
+  "new_work": {
+    "cases": 2,
+    "delta_margin_terms": "49 products per reached changed action; all included, no score/argmax reexecution",
+    "flow_contraction": "one sparse read of original immutable occupancy per case, no recursive update",
+    "local_action_contractions": 2940,
+    "new_candidate_parameter_application_solver_or_gradient": 0,
+    "new_full_head_model_or_hidden_forward": 0,
+    "new_inference_tests": 0,
+    "new_recursive_DP": 0
+  },
+  "original_quality_gates_unchanged": true,
+  "qualification": {
+    "new_controls": "Two first manufactured algebra/terminal-margin controls; not yet run.",
+    "owner": "Unchanged9bc single cooperative no-spawn science owner; no old owner tests repeated."
+  },
+  "schema": "hepta-two-worst-saved-word-localization-protocol-v1",
+  "scientific_identity": "wsp-two-revealed-worst-saved-word-localization-20261201-4cbd-v1",
+  "scope": "Post-outcome per-domain worst diagnostics; not an unbiased population estimate, new confirmation or intervention. All floating Bellman/flow/subtraction/readout residuals retained.",
+  "source_files": {
+    "ATTRIBUTION_THEORY.md": {
+      "bytes": 5076,
+      "sha256": "cc7551eb8adc4cb2864d2ce3b4c8cbcf8e56b1c1381c2776c9ba941bb97687f6"
+    },
+    "METHOD.md": {
+      "bytes": 3526,
+      "sha256": "57e83aa462a85a721f306d2ee1737921526a2ff6ddfec1abd4fc82089d3ad355"
+    },
+    "frame_groups.py": {
+      "bytes": 11996,
+      "sha256": "9d37c1c7abc399a3e2139b3632bc4f870a2845e5d56f0f9ac0c927c967d5aefb"
+    },
+    "owned_process.py": {
+      "bytes": 11037,
+      "sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214"
+    },
+    "run.py": {
+      "bytes": 14696,
+      "sha256": "02d0d400f0551cc298f14f3c5c30f7c3838c0bfc52b0cae4b3d8d8fcc8cd4e79"
+    },
+    "saved_attribution.py": {
+      "bytes": 7692,
+      "sha256": "e66431a6c5cdc141b94dadfadb048f9033971fb633f7bb9d8a973e0fa8b35ff2"
+    },
+    "select_cases.py": {
+      "bytes": 4664,
+      "sha256": "c5cffe90dfd139ee90146406062177f40ded859378e8b3496903dcfc58af8562"
+    },
+    "test_saved_attribution.py": {
+      "bytes": 2139,
+      "sha256": "9b73de79640fb67eb6b6765a324bb72d220489839d11c960cb0a52281315f60c"
+    },
+    "world_journal.py": {
+      "bytes": 9278,
+      "sha256": "00e16e58fd42725b581ad0e1ff93de7f96d88bf137ce7acdc97ec2fe579694d9"
+    }
+  },
+  "status": "DRAFT_SOURCE_REVIEW_REQUIRED"
+}
