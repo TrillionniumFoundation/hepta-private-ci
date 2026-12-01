@@ -132,12 +132,12 @@ def main():
         stage("ALL_INPUT_BYTES_AUTHENTICATED")
         import numeric as runtime
         before = runtime.runtime_record(config["numeric_reader"], protocol["auxiliary_inputs"]["numeric_reader"]["sha256"])
+        report["artifacts"]["NUMERIC_BEFORE.json"] = save_json(output, "NUMERIC_BEFORE.json", before)
         prior_profile = parsed(whole["runtime_profile"])
         if (normalize(before) != normalize(prior_profile["numeric_capsule"])
                 or before["cpu_affinity"] != [protocol["affinity_cpu"]]
                 or Path("/proc/sys/kernel/random/boot_id").read_text().strip() != prior_profile["boot_id"]):
             raise ValueError("declared prior binary/dispatch/mode with explicit CPU5 revision")
-        report["artifacts"]["NUMERIC_BEFORE.json"] = save_json(output, "NUMERIC_BEFORE.json", before)
         import attainment as body
         import data_contract as dc
         import value_graph as vg
