@@ -1,0 +1,94 @@
+{
+  "schema": "hepta-homogeneous-hepta33-public-control-plan-v1",
+  "status": "DRAFT_NOT_AUTHORIZED_NOT_RUN",
+  "original_adapter_commit": "bea2983b945557dc05bbde9396e096ea5e786ed8",
+  "purpose": "Qualify the new signed-wide exact scalar and actual 33-to-34 native interface on two fixed public cases, before any original source/array work.",
+  "controls": [
+    {
+      "name": "public_controls::wide_exact_extremes_and_refusal_prefix",
+      "expected": [
+        "Both finite signed-zero words become one exact real zero; the original words remain external provenance.",
+        "Least subnormal is 1*2^-1074; its exact square is 1*2^-2148, without float underflow.",
+        "1+2^-1074 has canonical exponent -1074 and 34 limbs: limb0=1, limb33=2^18, all others zero. Subtracting 1 returns the same exact least subnormal; reversing subtraction gives the negative.",
+        "(largest finite F64)^2 has exponent1942 and limbs [1,4290772992,4294967295,1023], by (2^53-1)^2=2^106-2^54+1.",
+        "32-bit magnitude cap refuses 1+2^-40 after exactly 3 attempted/2 returned operations; operation cap1 refuses attempt2; limb cap0 records attempted1/admitted0; infinity input refuses before a returned scalar."
+      ],
+      "independence": "Closed-form integer identities and explicit limb arrays. No F64 arithmetic, old controls, duplicated full implementation, private input or reference model."
+    },
+    {
+      "name": "public_controls::actual_33_interface_independent_b_due_and_fee_scope",
+      "fixed_fixture": {
+        "dimension": 33,
+        "capsule_bytes": 52894,
+        "tick": 5,
+        "budget": 1,
+        "pending": null,
+        "history": [],
+        "mass": "(1/2,1/2,0,...,0)",
+        "b": "1",
+        "coordinates": "coordinate0 negative; remaining32 positive",
+        "confusion": "2x2 identity",
+        "reliability": "1",
+        "failure": "1/4",
+        "duration": "1",
+        "read_fee": "1/16",
+        "latency_price": "1/32",
+        "repair_price": "1/8",
+        "old_charges": "1/8",
+        "tables": "All six 33x33 tables identity except T5[0,0]=1-2^-40; row defect2^-40 is below the original5e-11 tolerance, though this control does not run the original row-sum check."
+      },
+      "expected": [
+        "No-due WAIT gives m0=(2^40-1)*2^-41, m1=1/2, b=1. Thus b is not replaced by sum(m).",
+        "Failure gives m0=(2^40-1)*2^-43, m1=1/8, b=1/4, broken=true and no appended observation.",
+        "Success0 gives m0=b=3*(2^40-1)*2^-43; success1 gives m1=b=3/8; all other mass entries remain zero.",
+        "Current STOP/SUBMIT0/SUBMIT1 values are zero. READ selects STOP on failure, SUBMIT0 on symbol0 and SUBMIT1 on symbol1, giving exact value21/32-87*2^-48. WAIT thenSTOP gives -1/32.",
+        "The independent closed form uses branch-weighted fee3/32; it does not reuse the map implementation as its own oracle.",
+        "A separate fixed delayed READ at tick4 has no completion and pending(4,6); a fixed tick5 WAIT completes at6. A fixed broken-state REPAIR clears the sensor flag but uses the same mass-advance map.",
+        "Original-source and F64-fee equivalence authority remain false. The direct synthetic capsule does not qualify Python extraction or actual checkpoint provenance."
+      ]
+    }
+  ],
+  "execution_scope": {
+    "controls_count": 2,
+    "old_control_runs": 0,
+    "private_inputs": 0,
+    "old_H_or_head_or_DP": 0,
+    "provider_calls": 0,
+    "entropy": 0,
+    "compiler_calls_so_far": 0
+  },
+  "scalar_limits_per_control": {
+    "canonical_magnitude_bits": 65536,
+    "absolute_exponent": 65536,
+    "operation_attempts": 500000,
+    "limb_iterations": 5000000
+  },
+  "proposed_external_limits": {
+    "whole_CPU_seconds": 200,
+    "whole_wall_seconds": 420,
+    "build_CPU_seconds": 90,
+    "build_wall_seconds": 180,
+    "control_CPU_seconds_each": 20,
+    "control_wall_seconds_each": 60,
+    "AS_bytes": 1073741824,
+    "stdout_and_evidence_bytes": 16777216
+  },
+  "external_limits_frozen": false,
+  "owner": null,
+  "execution_profile": null,
+  "workflow": null,
+  "request": null,
+  "required_before_run": [
+    "Full peer review and source pin closure, including unchanged native decoder.",
+    "A separately frozen ordinary public compiler/owner profile with observed compiler identity and exact control names; no installation/fallback or old-case rerun.",
+    "Retain all stdout/stderr, public returned prefixes and actual counters before assertions; final whole-owner budget/cleanup and independent complete-byte archive readback.",
+    "Any failure or unknown remains the original terminal/prefix; no changed-cap, changed-fixture or source retry is implicitly authorized."
+  ],
+  "remaining_original_blockers": [
+    "Python extractor/source origin qualification and actual input admission.",
+    "Exact-real emission and full charge recipe are not the original RN64 operations.",
+    "Original state/filter/chart provenance and independently certified source-law authority.",
+    "Optimal-policy compiler, structural policy/activation count and full six-tick CPU/output capacity.",
+    "Actual FP32/FP64 lowering/error certificate bound to the same legal Q* and source."
+  ]
+}

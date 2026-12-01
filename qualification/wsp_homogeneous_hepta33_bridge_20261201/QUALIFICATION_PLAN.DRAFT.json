@@ -48,14 +48,16 @@
     "ordinary qualified owner bound to exact new source/request"
   ],
   "capacity_gate": {
-    "status": "NOT_YET_DERIVED",
+    "status": "SIGNED_EXPRESSION_BIT_BOUND_DERIVED_FULL_COMPILER_CAPACITY_OPEN",
+    "max_limb_bits": 65536,
+    "max_expression_numerator_bits": 65172,
+    "expression_domain": "well-formed degree<=30 coefficient / degree<=31 point, horizon<=6 and <=3branches per step",
     "cpu_seconds": null,
     "wall_seconds": null,
-    "max_limb_bits": null,
     "max_nodes": null,
     "max_alpha_vectors": null,
     "max_output_bytes": null,
-    "reason": "No unknown cost is disguised as covered by the prior 2-class prototype. Bounds must follow the actual general-dimensional source and structural tail before authorizing an execution."
+    "reason": "Bit bound is independent of private inputs but does not bound complete policy/activation enumeration. New public two-control proposal is separate."
   },
   "later_full_horizon": {
     "horizon": 6,
@@ -83,24 +85,30 @@
     },
     {
       "id": "G2",
-      "status": "MISSING_ARITHMETIC",
+      "status": "SIGNED_WIDE_AND_EXACT_MAP_DRAFT_WRITTEN_NOT_QUALIFIED",
       "topic": "signed exact coefficient arithmetic",
       "requirements": [
         "finite binary64 exact decode including subnormal",
         "signed wide dyadic or rational with explicit refusal",
         "compile/word/limb/cost limits before original execution"
-      ]
+      ],
+      "source": [
+        "source/wide_dyadic.rs",
+        "source/exact_maps.rs"
+      ],
+      "capacity": "Conditional six-tick expression numerator bound65172bits; not compiler alpha-count or resource completion."
     },
     {
       "id": "G3",
-      "status": "DRAFT_RECIPES_WRITTEN_NOT_EXECUTED",
+      "status": "CONTROLLER_AND_EXACT_RECIPE_DRAFT_F64_FEE_GAP_OPEN",
       "topic": "pending/due/full charge",
       "requirements": [
         "current-at-due completion index",
         "REPAIR only sensor semantics",
         "stored full-prefix fee or exact proof of merge",
         "lowest action ID tie"
-      ]
+      ],
+      "counterexample": "old charge1 + extra2^-60: exact fee2^-60, original separate RN64 fee0"
     },
     {
       "id": "G4",
@@ -144,6 +152,10 @@
     "private_input_decode": false,
     "whole_byte_authentication_scope": "expected pins supplied by trusted future controller",
     "native_source_authority": false,
-    "full_compiler_implemented": false
+    "full_compiler_implemented": false,
+    "signed_exact": "source/wide_dyadic.rs",
+    "exact_map": "source/exact_maps.rs",
+    "public_controls": "source/public_controls.rs",
+    "public_plan": "PUBLIC_CONTROL_PLAN.DRAFT.json"
   }
 }

@@ -73,3 +73,7 @@ No missing gate is repaired by rereading old H, rerunning old model outputs, or 
 ## Minimal next source review
 
 Review the wire encoder/decoder correspondence and branch recipes. Only after source review, explicit pins and a new finite work budget may a distinct interface qualification be proposed. The old 2 exact controls and 3 float controls are not rerun. The proposed actual-tail study remains separate and not authorized.
+
+## Subsequent exact-algebra source stage
+
+The unchanged decoder/controller layer now has a separate signed-wide implementation, map materializer, terminal-at-current/at-successor functions and branch-weighted pullback in source/wide_dyadic.rs and source/exact_maps.rs. WIDE_CAPACITY_PROOF.md states the expression grammar and its 65172-bit bound; PUBLIC_CONTROL_PLAN.DRAFT.json fixes two new public controls. These sources have not been compiled or executed. The complete optimal-policy compiler and original-source F64 fee/emission/filter equivalence remain open. ExactFeeRecipe intentionally reports no F64 equivalence. The public synthetic capsule bypasses Python extraction and cannot qualify original input provenance.
