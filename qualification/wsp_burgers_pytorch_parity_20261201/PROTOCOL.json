@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.hypoloop.original-pytorch-parity.v1",
+  "purpose": "Independent numerical implementation validation on the five released Burgers checkpoints",
+  "data_previously_observed": true,
+  "new_model_training": false,
+  "new_llm_editing": false,
+  "new_quality_holdout": false,
+  "archive_url": "https://huggingface.co/Amanda1998/HypoLoop/resolve/989b97a261b0babc92d16ccbe262f7292fc0f6e6/HypoLoop_HuggingFace.zip",
+  "archive_size": 36013350,
+  "archive_sha256": "a018f9c8a782a6038a9c2566df8c3bb560db03c84ae73a2b4717d79d6f386ea7",
+  "source_url": "https://raw.githubusercontent.com/pdebench/PDEBench/4ff3e3a4aa1561721b5571fa3a048a0a463e0568/pdebench/models/fno/fno.py",
+  "source_size": 16205,
+  "source_sha256": "78d5aad9b0dcf44adfd6ee55ad10d338d59db167620a99526adc3ebd4f29957b",
+  "all_inputs": 184,
+  "published_E_inputs": 64,
+  "checkpoint_names": ["base", "deepseek-fixed-location", "deepseek-dynamic-location", "claude-fixed-location", "claude-dynamic-location"],
+  "decision_fixed_before_original_pytorch_replay": {
+    "maximum_absolute_prediction_difference": 0.00005,
+    "maximum_mean_relative_l2_difference_on_E": 0.000002,
+    "strict_original_state_dict": true,
+    "all_outputs_finite": true
+  },
+  "execution": {"device": "cpu", "torch_threads": 2, "seed": 0, "workflow_timeout_minutes": 12, "script_timeout_seconds": 180},
+  "interpretation": "Numerical tolerance agreement is not bitwise equality, new capability, full training replication, or market validation"
+}
