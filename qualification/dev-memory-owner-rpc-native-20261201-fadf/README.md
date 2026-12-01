@@ -1,10 +1,20 @@
 # Separate dev Memory owner RPC: native qualification
 
-Frozen product: `8c2aff140e7d5bdffe1aaa4f497669e5ad263d69` (#7871).
+Frozen product: `334edfbecaeb394de846bf1a535a85ba4c63f0d4` (#7871).
 This includes the concrete owner service, four state controls, the real operator
 subprocess fixture, and two explicitly ignored cross-UID fixture entrypoints.
 The independent rollback-fixture diagnostic from `22b55227b758b90ba0078afc915f9fc7272ba5cd`
 remains in the complete package. No production Memory integration is included.
+
+## Preserved preflight failures
+
+Run 46685634637 stopped before compilation because DotSlash was absent. Run
+46688687469 installed the pinned launcher and then stopped at the real Buildifier
+check of BUILD attribute order. Neither epoch ran package or cross-UID tests.
+The new source moves one attribute to canonical order; its argument values and
+all native assertions remain unchanged. Standalone tool download timed out, so
+no local Buildifier success is claimed. The original hosted format preflight is
+still mandatory before compilation.
 
 ## Original dependency preparation
 

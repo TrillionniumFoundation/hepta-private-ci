@@ -17,7 +17,7 @@ from report import (CROSS_UID_BINARY, CROSS_UID_CASE, checked_pins, cross_uid_re
                     inventory_report, original_report, require)
 
 HERE = Path(__file__).resolve().parent
-PRODUCT = "8c2aff140e7d5bdffe1aaa4f497669e5ad263d69"
+PRODUCT = "334edfbecaeb394de846bf1a535a85ba4c63f0d4"
 FORMAT_BASE = "a468dec1a7b91e39c82b82f989c292853ce87294"
 TMP_COMMIT = "ab037520e7eec04f6fbb6e457dcd866f832194a4"
 TMP_PINS = {
