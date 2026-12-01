@@ -544,13 +544,17 @@ impl AgentdConfig {
     ) -> Result<Self, AgentdError> {
         owner.require_identity(&self.identity)?;
         if self.objective_input_owner.is_some() {
-            return Err(AgentdError::Invalid("objective input owner already configured".to_string()));
+            return Err(AgentdError::Invalid(
+                "objective input owner already configured".to_string(),
+            ));
         }
         self.objective_input_owner = Some(owner);
         Ok(self)
     }
 
-    pub(crate) fn objective_input_owner(&self) -> Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>> {
+    pub(crate) fn objective_input_owner(
+        &self,
+    ) -> Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>> {
         self.objective_input_owner.clone()
     }
 

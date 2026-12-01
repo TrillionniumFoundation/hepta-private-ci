@@ -311,8 +311,14 @@ impl ObjectiveRuntimeHost {
         // The exact record was published/read back and its real AuthBus identity
         // was revalidated above. Capture does not claim later turn execution.
         if let Some(owner) = agentd.objective_input_owner.get() {
-            match owner.observe(agentd.identity(), current_generation, &record, &published.publication)? {
-                input::CaptureDisposition::Captured | input::CaptureDisposition::AlreadyPresent => {}
+            match owner.observe(
+                agentd.identity(),
+                current_generation,
+                &record,
+                &published.publication,
+            )? {
+                input::CaptureDisposition::Captured | input::CaptureDisposition::AlreadyPresent => {
+                }
                 input::CaptureDisposition::CapacityRefused => {
                     tracing::warn!(
                         run_id = %record.snapshot.run_id,
