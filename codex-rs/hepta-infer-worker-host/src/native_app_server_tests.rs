@@ -491,7 +491,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         codex_utils_cargo_bin::cargo_bin("codex")?
     };
     let host = CognitiveTestHost::start(
-        root,
+        root.clone(),
         agent_id,
         MODEL,
         &format!("{}/v1", server.uri()),
@@ -505,7 +505,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     let authority_directory = tempfile::tempdir()?;
     let (authorizer, issuer) = crate::final_use_authorizer::tests::independent_test_authorizer(
         authority_directory.path(),
-        4,
+        /*expected_claims*/ 5,
     )
     .await?;
     let capture = Arc::new(NativeTurnObservationOwnerV1::new(
@@ -803,6 +803,28 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     );
     assert_eq!(capture.capacity_refusals()?, 1);
     drop(reopened);
+    let plain_response = responses::sse(vec![
+        responses::ev_response_created("resp-native-plain-replay"),
+        responses::ev_message_item_added("msg-native-plain-replay", ""),
+        responses::ev_output_text_delta("observed response without a correctness claim"),
+        responses::ev_assistant_message(
+            "msg-native-plain-replay",
+            "observed response without a correctness claim",
+        ),
+        responses::ev_completed("resp-native-plain-replay"),
+    ]);
+    let plain_mock = responses::mount_sse_once(&server, plain_response).await;
+    let mut for_replay = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
+    replay_physical_tests::exercise_physical_replay(
+        &driver,
+        &mut for_replay,
+        &capture,
+        &captured,
+        &root,
+    )
+    .await?;
+    assert_eq!(plain_mock.requests().len(), 1);
+    drop(for_replay);
     let _ = std::fs::remove_file(&journal);
     issuer.await??;
     host.shutdown().await;
@@ -923,5 +945,7 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
 
 #[path = "native_turn_capture_tests.rs"]
 mod capture_tests;
+#[path = "native_turn_replay_physical_tests.rs"]
+mod replay_physical_tests;
 #[path = "native_turn_replay_tests.rs"]
 mod replay_tests;
