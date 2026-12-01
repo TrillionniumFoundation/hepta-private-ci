@@ -18,6 +18,7 @@ use crate::FederationGrantRequest;
 use crate::FederationGrantScope;
 use crate::FederationRevalidationDrift;
 use crate::MemoryDraft;
+use crate::MemoryFederationHostProfile;
 use crate::RetrievalRequest;
 use crate::cognitive_test_support::agent_id;
 use crate::cognitive_test_support::layout;
@@ -457,8 +458,24 @@ async fn product_v2_reports_peer_truncation_before_aggregation() {
         owner_layouts.push(owner_layout);
     }
 
-    let runtime = CognitiveRuntime::from_open_result(Ok(consumer))
-        .with_federation_sources(consumer_id.clone(), owner_layouts);
+    // Request budgets are clamped to the installed host profile. Give this
+    // fanout fixture its intended budget while retaining every default limit.
+    let defaults = MemoryFederationHostProfile::default();
+    let budget = Duration::from_secs(20);
+    let host_profile = MemoryFederationHostProfile::try_new(
+        budget,
+        defaults.max_owner_candidates(),
+        defaults.max_admitted_peers(),
+        defaults.discovery_concurrency(),
+        defaults.attempt_concurrency(),
+        defaults.revalidation_concurrency(),
+    )
+    .expect("validated fanout fixture profile");
+    let runtime = CognitiveRuntime::from_open_result(Ok(consumer)).with_federation_sources_profile(
+        consumer_id.clone(),
+        owner_layouts,
+        host_profile,
+    );
     let access = FederationConsumerAccess::new(consumer_id, consumer_workspace);
     // Fanout and coverage are the invariants here, not completion within the
     // production latency budget under a busy native runner.
@@ -466,14 +483,14 @@ async fn product_v2_reports_peer_truncation_before_aggregation() {
         .retrieve_product_federated_with_budget(
             &access,
             &RetrievalRequest::new("anything", 150),
-            Duration::from_secs(20),
+            budget,
         )
         .await
         .expect("bounded product retrieval");
-    assert!(batch.candidates.is_empty());
-    assert_eq!(coverage.requested_peers, 16);
-    assert_eq!(coverage.completed_peers, 16);
-    assert_eq!(coverage.failed_peers, 0);
-    assert_eq!(coverage.truncated_peers, 1);
-    assert_eq!(coverage.omitted_peer_candidates, 0);
+    assert!(batch.candidates.is_empty(), "{coverage:?}");
+    assert_eq!(coverage.requested_peers, 16, "{coverage:?}");
+    assert_eq!(coverage.completed_peers, 16, "{coverage:?}");
+    assert_eq!(coverage.failed_peers, 0, "{coverage:?}");
+    assert_eq!(coverage.truncated_peers, 1, "{coverage:?}");
+    assert_eq!(coverage.omitted_peer_candidates, 0, "{coverage:?}");
 }
