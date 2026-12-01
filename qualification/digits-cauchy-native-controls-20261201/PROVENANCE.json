@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.digits-cauchy-native-controls.evidence.v1",
+  "base": "6c268010bb34198b89723f32738c968ea856de3e",
+  "stage1_source": "21df11d336afc1ca441b0b84357bb96d08884639",
+  "stage2_source": "aedf1534746862aa995b00f30dafd36a71a23d13",
+  "protocol": "6be73ea2ea440de16bab758b4f9a8bcb8880b2ed",
+  "host": "ai395",
+  "jobs": [
+    {
+      "stage": "preparation",
+      "job": "1a22f15cfea-4d5a-26b",
+      "result": "succeeded"
+    },
+    {
+      "stage": "initial_stage1",
+      "job": "1a22f1bcbf2-4d5a-26f",
+      "result": "failed",
+      "test_compilation_exit": 101
+    },
+    {
+      "stage": "corrected_stage1",
+      "job": "1a22f1e7238-4d5a-273",
+      "result": "succeeded",
+      "example_controls": 3,
+      "original_plus_harness": 242
+    },
+    {
+      "stage": "stage2",
+      "job": "1a22f24393f-4d5a-277",
+      "result": "succeeded",
+      "example_controls": 3,
+      "original_crate": 239
+    },
+    {
+      "stage": "stage2_protocol_coverage",
+      "job": "1a22f262463-4d5a-27a",
+      "result": "succeeded",
+      "example_controls": 3
+    }
+  ],
+  "github_source_readback": [
+    {
+      "path": "codex-rs/hepta-neuron/examples/digits_kernel_router.rs",
+      "status": "fulfilled",
+      "exact": true,
+      "blob": "6ee567eb017dcd9f07deaf3cd80094d9fba9a466"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/digits_kernel_router/encoder.rs",
+      "status": "fulfilled",
+      "exact": true,
+      "blob": "2cf235756f49f7f8bbbb7b1dbd720e621c53fb79"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/examples/digits_kernel_router/encoder_tests.rs",
+      "status": "fulfilled",
+      "exact": true,
+      "blob": "336703c5c41044dcb973f14c491bc0c6fa43b96d"
+    }
+  ],
+  "public_dataset_read": false,
+  "new_candidate_scoring": false,
+  "separate_uci_final_read": false,
+  "scope": "Actual source/engineered-control and compilation evidence only. No model performance or training-speed claim. Final source is exact tool output; tests preceded fix/format in each source-change epoch. Test-only coverage follow-up did not rerun the unchanged 239 original methods.",
+  "raw_byte_archiving": "Copies existing files and supplied exact source/wrappers; no original verification or native model execution is repeated.",
+  "packaging_first_attempt": {
+    "job": "1a22f2c42fd-4d5a-27d",
+    "key": "hepta-kernel-router-controls-evidence-20261201-d965-ai395-v1",
+    "initial_connector_result": "Connection failed, no job ID",
+    "reconciliation": "Exact same request and key returned reused=true with the original job ID",
+    "terminal": "failed",
+    "exit_code": 1,
+    "reason": "rg was absent from this process PATH; no archive was produced",
+    "correction": "Fallback listing of only the same four fixed evidence directories; no source/test/model execution is repeated"
+  }
+}
