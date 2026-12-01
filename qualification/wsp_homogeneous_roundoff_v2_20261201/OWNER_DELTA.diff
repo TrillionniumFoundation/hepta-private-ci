@@ -1,0 +1,267 @@
+--- 2ca16cf/run_official.py
++++ direct-installed-1.100-v2-DRAFT/run_official.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Source-only DRAFT: one public build, three exact native tests, no model APIs."""
++"""V2 source-only DRAFT: installed compiler, one public build, same three tests."""
+ import hashlib
+ import json
+ import math
+@@ -16,12 +16,15 @@
+ 
+ REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
+ MODULE = "qualification/wsp_homogeneous_roundoff_20261201"
++ENTRY_MODULE = "qualification/wsp_homogeneous_roundoff_v2_20261201"
+ DEPENDENCY = "qualification/wsp_homogeneous_belief_circuit_20261201"
+-TOOLCHAIN = "1.95.0"
++TOOLCHAIN = "1.100.0"
++RUSTC = "/home/runner/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc"
++RUSTC_PIN = {"bytes": 647568, "sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0"}
++RUSTC_VERSION_PIN = {"bytes": 198, "sha256": "be69adad9137eaa0bdac1dd07e2fe286b1831fc8bad193ea27806ca0c7c8e7c6"}
+ CPU = 200
+ WALL = 420
+ MAX_ARCHIVE = 16 << 20
+-SETUP_SINGLE_FILE = 1 << 30
+ BUILD_CONTROL_SINGLE_FILE = 128 << 20
+ WORK_LIMIT = 20_000_000
+ TESTS = (
+@@ -131,13 +134,12 @@
+     protocol = json.loads(raw_protocol)
+     if pin(raw_protocol)["sha256"] != expected_sha or len(expected_sha) != 64:
+         raise ValueError("protocol whole identity")
+-    if protocol.get("schema") != "hepta-homogeneous-roundoff-native-control-protocol-v1" \
++    if protocol.get("schema") != "hepta-homogeneous-roundoff-native-control-protocol-v2" \
+             or protocol.get("status") != "FROZEN_FOR_ONE_PUBLIC_NATIVE_CONTROL_RUN":
+         raise ValueError("DRAFT refuses every command")
+     limits_expected = {
+         "controlled_CPU_seconds": CPU, "controlled_wall_seconds": WALL,
+         "single_process_address_space_bytes": 2 << 30,
+-        "setup_single_file_bytes": SETUP_SINGLE_FILE,
+         "build_control_single_file_bytes": BUILD_CONTROL_SINGLE_FILE,
+         "artifact_bytes": MAX_ARCHIVE,
+     }
+@@ -167,11 +169,13 @@
+     write(artifacts / "OFFICIAL_INVOCATION.json", encoded(official))
+     root = Path(__file__).resolve().parent
+     repository_root = root.parent.parent
++    core_root = repository_root / MODULE
+     staged_root = artifacts / "source" / MODULE
+     phases, control_results = [], []
+     complete = False
+     failure = None
+     binary = None
++    dependency_binary = None
+     final_accepted = False
+     final_budget_passed = False
+     command_cleanup = "NO_COMMAND_STARTED"
+@@ -179,6 +183,7 @@
+     source_locations = {}
+     copied = {}
+     child_environment = {}
++    compiler_files = {}
+ 
+     def cost():
+         usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+@@ -243,11 +248,13 @@
+     try:
+         source_manifest = {}
+         for name in sorted(SOURCES):
+-            relative = MODULE + "/" + name
+-            source_locations[relative] = root / name
+-            sources[relative] = read_regular(root / name, 1 << 20)
++            owner_entry = name == "run_official.py"
++            relative = (ENTRY_MODULE if owner_entry else MODULE) + "/" + name
++            original = (root if owner_entry else core_root) / name
++            source_locations[relative] = original
++            sources[relative] = read_regular(original, 1 << 20)
+             if pin(sources[relative]) != protocol["executable_sources"][name]:
+-                raise ValueError("own executable source whole pin")
++                raise ValueError("original core or new owner source whole pin")
+         for relative in sorted(DEPENDENCIES):
+             source_locations[relative] = repository_root / relative
+             sources[relative] = read_regular(repository_root / relative, 1 << 20)
+@@ -260,70 +267,98 @@
+             write(copied[relative], body)
+             source_manifest[relative] = pin(body)
+         write(artifacts / "SOURCE_MANIFEST.json", encoded(source_manifest))
+-        cargo_home = out / "cargo-home"
+-        cargo_home.mkdir()
+-        # Cargo searches ancestor config files. Refuse even a surprising runner
+-        # config instead of silently allowing injected flags or compiler wrappers.
+-        for ancestor in (staged_root, *staged_root.parents, cargo_home):
+-            for name in ("config", "config.toml"):
+-                if (ancestor / ".cargo" / name).exists():
+-                    raise ValueError("unexpected Cargo ancestor configuration")
+         if not os.environ.get("PATH") or not os.environ.get("HOME"):
+-            raise ValueError("official setup PATH/HOME missing")
++            raise ValueError("official PATH/HOME missing")
+         child_environment.update(
+             PATH=os.environ["PATH"], HOME=os.environ["HOME"],
+             LANG="C.UTF-8", LC_ALL="C.UTF-8",
+-            CARGO_HOME=str(cargo_home), CARGO_TARGET_DIR=str(out / "target"),
+-            CARGO_NET_OFFLINE="true", CARGO_BUILD_JOBS="1",
+         )
+-        if os.environ.get("RUSTUP_HOME"):
+-            child_environment["RUSTUP_HOME"] = os.environ["RUSTUP_HOME"]
+         write(artifacts / "CHILD_ENVIRONMENT_POLICY.json", encoded({
+             "passed_environment_keys": sorted(child_environment),
+             "no_other_inherited_environment_variables": True,
+-            "fresh_CARGO_HOME_and_no_ancestor_Cargo_config": True,
+-            "compiler_wrappers_and_RUSTFLAGS_not_passed": True,
++            "inherited_compiler_wrappers_and_RUSTFLAGS_not_passed": True,
++            "all_compiler_commands_use_literal_admitted_driver": True,
++            "Cargo_and_rustup_commands": 0,
++            "Cargo_manifests_authenticated_but_not_executed": True,
+             "GitHub_provider_or_user_tokens_not_passed": True,
+             "system": platform.system(), "machine": platform.machine(),
+         }))
+-        phase("01_toolchain", ["rustup", "toolchain", "install", TOOLCHAIN, "--profile", "minimal"],
+-              180, 60, SETUP_SINGLE_FILE)
+-        phase("02_rustc", ["rustc", "+" + TOOLCHAIN, "--version", "--verbose"], 10, 5)
+-        phase("03_cargo", ["cargo", "+" + TOOLCHAIN, "--version"], 10, 5)
+-        phase("03_rustc_path", ["rustup", "which", "--toolchain", TOOLCHAIN, "rustc"], 10, 5)
+-        compiler_path = Path(read_regular(artifacts / "logs/03_rustc_path.stdout", 1 << 20).decode().strip())
+-        compiler_raw = read_regular(compiler_path, 64 << 20)
+-        compiler_text = read_regular(artifacts / "logs/02_rustc.stdout", 1 << 20).decode()
+-        if not compiler_path.is_absolute() or not compiler_raw.startswith(b"\x7fELF") \
++        rustc_raw = read_regular(Path(RUSTC), 64 << 20)
++        compiler_files = {"rustc": pin(rustc_raw)}
++        write(artifacts / "COMPILER_FILES.before.json", encoded({
++            "files": compiler_files, "rustc_expected_whole_pin": RUSTC_PIN,
++            "automatic_install": False, "rustup_shim_or_fallback": False,
++            "Cargo_invoked": False,
++        }))
++        if compiler_files["rustc"] != RUSTC_PIN or not rustc_raw.startswith(b"\x7fELF"):
++            raise ValueError("literal installed rustc driver whole identity")
++        phase("01_rustc", [RUSTC, "--version", "--verbose"], 10, 5)
++        rustc_version_raw = read_regular(artifacts / "logs/01_rustc.stdout", 1 << 20)
++        compiler_text = rustc_version_raw.decode("utf-8")
++        if pin(rustc_version_raw) != RUSTC_VERSION_PIN \
+                 or not compiler_text.startswith("rustc " + TOOLCHAIN + " ") \
+                 or "\nhost: x86_64-unknown-linux-gnu\n" not in compiler_text:
+-            raise ValueError("actual fixed compiler executable/version/host identity")
++            raise ValueError("complete observed compiler version and fixed release/host")
+         write(artifacts / "TOOLCHAIN_OBSERVATION.json", encoded({
+-            "rustc": pin(compiler_raw), "rustc_verbose": compiler_text,
+-            "cargo_version": read_regular(artifacts / "logs/03_cargo.stdout", 1 << 20).decode(),
++            "rustc": compiler_files["rustc"], "rustc_verbose": compiler_text,
++            "rustc_version_stdout": pin(rustc_version_raw),
++            "Cargo_invoked": False, "Cargo_manifests_authenticated_but_not_executed": True,
+             "whole_toolchain_dependency_closure_certified": False,
++            "standalone_public_profile": "direct-installed-rust-1.100.0",
++            "Runtime_1_95_ABI_or_production_qualification": False,
+         }))
+-        phase("04_build", [
+-            "cargo", "+" + TOOLCHAIN, "test", "--locked", "--release", "--lib",
+-            "--no-run", "--message-format=json",
++        build_before = cost()
++        build_directory = out / "build"
++        build_directory.mkdir()
++        dependency_path = build_directory / "libhepta_homogeneous_belief_circuit_public.rlib"
++        test_path = build_directory / "roundoff-public-tests"
++        # These are an explicit new direct-rustc profile, not a Cargo build claim.
++        compile_flags = [
++            "--edition=2024", "--target=x86_64-unknown-linux-gnu",
++            "-Copt-level=3", "-Ccodegen-units=1", "-Clto=off",
++            "-Cdebug-assertions=off", "-Coverflow-checks=off",
++            "-Cdebuginfo=0", "-Cpanic=unwind", "--emit=link",
++        ]
++        phase("02_build_dependency", [
++            RUSTC, *compile_flags,
++            "--crate-name", "hepta_homogeneous_belief_circuit_public",
++            "--crate-type=rlib",
++            str(artifacts / "source" / DEPENDENCY / "src/lib.rs"),
++            "-o", str(dependency_path),
+         ], 180, 90)
+-        candidates = []
+-        for line in read_regular(artifacts / "logs/04_build.stdout", MAX_ARCHIVE).decode().splitlines():
+-            message = json.loads(line)
+-            if message.get("reason") == "compiler-artifact" \
+-                    and message.get("profile", {}).get("test") is True \
+-                    and message.get("executable") is not None:
+-                if message.get("target", {}).get("name") != "hepta_homogeneous_roundoff_public":
+-                    raise ValueError("unexpected dependency or other test executable")
+-                candidates.append(Path(message["executable"]))
+-        if len(candidates) != 1 or (out / "target").resolve() not in candidates[0].resolve().parents:
+-            raise ValueError("one root-package test ELF under the private target directory")
+-        raw_elf = read_regular(candidates[0], 8 << 20)
++        raw_dependency = read_regular(dependency_path, 8 << 20)
++        if not raw_dependency.startswith(b"!<arch>\n"):
++            raise ValueError("actual exact dependency rlib archive")
++        dependency_binary = pin(raw_dependency)
++        write(artifacts / "EXACT_DEPENDENCY.rlib", raw_dependency)
++        build_progress = cost()
++        phase("03_build_tests", [
++            RUSTC, *compile_flags,
++            "--crate-name", "hepta_homogeneous_roundoff_public", "--test",
++            str(staged_root / "src/lib.rs"),
++            "--extern", "hepta_homogeneous_belief_circuit_public=" + str(dependency_path),
++            "-o", str(test_path),
++        ], 180 - (build_progress["wall_seconds"] - build_before["wall_seconds"]),
++           90 - (build_progress["controlled_CPU_seconds"] - build_before["controlled_CPU_seconds"]))
++        build_after = cost()
++        if build_after["wall_seconds"] - build_before["wall_seconds"] > 180 \
++                or build_after["controlled_CPU_seconds"] - build_before["controlled_CPU_seconds"] > 90:
++            raise TimeoutError("shared dependency plus test build budget")
++        raw_elf = read_regular(test_path, 8 << 20)
+         if not raw_elf.startswith(b"\x7fELF"):
+-            raise ValueError("actual native test ELF")
++            raise ValueError("actual direct-rustc native test ELF")
+         binary = pin(raw_elf)
+         write(artifacts / "CONTROL_TEST.elf", raw_elf)
+         (artifacts / "CONTROL_TEST.elf").chmod(0o700)
++        write(artifacts / "BUILD_IDENTITY.json", encoded({
++            "profile": "direct-installed-rust-1.100.0",
++            "compiler": compiler_files["rustc"], "flags": compile_flags,
++            "dependency_rlib": dependency_binary, "test_ELF": binary,
++            "build_before": build_before, "build_after": build_after,
++            "shared_build_CPU_limit": 90, "shared_build_wall_limit": 180,
++            "compile_commands": 2, "Cargo_commands": 0, "dependency_test_builds": 0,
++            "original_Cargo_manifest_and_lock_retained_as_source_metadata": True,
++        }))
+         for index, name in enumerate(TESTS):
+             phase_name = "05_control_" + str(index + 1)
+             phase(phase_name, [
+@@ -340,6 +375,9 @@
+             if read_regular(source_locations[relative], 1 << 20) != body \
+                     or read_regular(copied[relative], 1 << 20) != body:
+                 raise ValueError("original or staged source changed during commands")
++        if pin(read_regular(Path(RUSTC), 64 << 20)) != compiler_files["rustc"] \
++                or pin(read_regular(dependency_path, 8 << 20)) != dependency_binary:
++            raise ValueError("installed compiler or compiled dependency changed during controls")
+         total_counts = {}
+         for row in control_results:
+             for key, count in row["work"]["counts"].items():
+@@ -362,10 +400,14 @@
+         failure = {"type": type(exc).__name__, "message": str(exc)}
+     finally:
+         report = {
+-            "schema": "hepta-homogeneous-roundoff-native-control-result-v1",
++            "schema": "hepta-homogeneous-roundoff-native-control-result-v2",
+             "controls_complete": complete, "failure": failure,
+-            "test_ELF": binary, "phases": phases, "controls_returned_and_parsed": control_results,
+-            "cost_prefix": cost(), "cost_includes_setup_build_controls": True,
++            "test_ELF": binary, "compiled_dependency_rlib": dependency_binary,
++            "compiler_command_files": compiler_files,
++            "phases": phases, "controls_returned_and_parsed": control_results,
++            "cost_prefix": cost(), "cost_includes_compiler_observation_build_controls": True,
++            "toolchain_install_commands": 0, "Cargo_commands": 0,
++            "Runtime_1_95_qualification": False,
+             "tail_after_report_unmeasured": True, "command_cleanup_scope": command_cleanup,
+             "P_ALL_tree_cleanup_certification": False,
+             "pointwise_observed_binary_residual_scope": True,
+@@ -421,12 +463,12 @@
+                                and final_cost["wall_seconds"] <= WALL)
+         final_accepted = complete and final_budget_passed and len(raw_archive) <= MAX_ARCHIVE
+         final_acceptance = {
+-            "schema": "hepta-homogeneous-roundoff-native-final-acceptance-v1",
++            "schema": "hepta-homogeneous-roundoff-native-final-acceptance-v2",
+             "controls_complete": complete, "observed_budget_passed": final_budget_passed,
+             "archive_cap_passed": len(raw_archive) <= MAX_ARCHIVE,
+             "controlled_run_accepted": final_accepted, "archive": archive_pin,
+             "members": len(members), "cost_after_archive_read_and_hash": final_cost,
+-            "observed_cost_covers": "source admission, setup, build, controls, member hashes, compression, full ZIP read and SHA256",
++            "observed_cost_covers": "source/compiler admission, version observations, build, controls, member hashes, compression, full ZIP read and SHA256",
+             "original_RESULT_and_archive_unchanged": True,
+             "final_receipt_write_stdout_upload_job_exit_tail": "UNKNOWN",
+             "official_terminal_and_independent_archive_readback_still_required": True,
