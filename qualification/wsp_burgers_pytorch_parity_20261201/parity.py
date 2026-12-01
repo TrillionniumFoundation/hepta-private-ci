@@ -51,7 +51,7 @@ def main():
             raise ValueError("unexpected upstream module-level execution")
     source_path = out / "official_fno.py"
     source_path.write_bytes(source)
-    paths = ["data/burgers/inputs.npz", "data/burgers/targets/E.npz"]
+    paths = ["data/burgers/inputs.npz", "data/burgers/targets/E.npz", "models/burgers/architecture.json"]
     paths += ["models/burgers/" + name + ".safetensors" for name in protocol["checkpoint_names"]]
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         names = z.namelist()
@@ -62,11 +62,15 @@ def main():
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(z.read("HypoLoop/" + path))
     root = out / "public_inputs"
+    architecture = json.loads((root / "models/burgers/architecture.json").read_text())
+    if architecture["model_kwargs"] != {"num_channels": 1, "modes": 12, "width": 20, "initial_step": 10}:
+        raise ValueError("unexpected published FNO architecture")
     with np.load(root / "data/burgers/inputs.npz", allow_pickle=False) as z:
         ids, x, grid = z["ids"].tolist(), z["x"], z["grid"]
     with np.load(root / "data/burgers/targets/E.npz", allow_pickle=False) as z:
         e_ids, targets = z["ids"].tolist(), z["y"]
     assert len(ids) == protocol["all_inputs"] and len(e_ids) == protocol["published_E_inputs"]
+    assert x.ndim == 3 and x.shape[-1] == architecture["model_kwargs"]["initial_step"]
     idx = {value: i for i, value in enumerate(ids)}
     assert len(idx) == len(ids)
     e = np.array([idx[value] for value in e_ids])
@@ -83,7 +87,7 @@ def main():
     rows, predictions = [], {"ids": np.asarray(ids)}
     for name in protocol["checkpoint_names"]:
         weights, weight_sha = read_safe(root / "models/burgers" / (name + ".safetensors"))
-        model = official.FNO1d(num_channels=1, modes=12, width=20, initial_step=1)
+        model = official.FNO1d(**architecture["model_kwargs"])
         model.load_state_dict({key: torch.from_numpy(value.copy()) for key, value in weights.items()}, strict=True)
         model.eval()
         twall, tcpu = time.monotonic(), time.process_time()

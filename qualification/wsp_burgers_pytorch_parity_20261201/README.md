@@ -19,3 +19,9 @@ The source and protocol are in the commit; predictions, individual checkpoint
 comparisons, dependency versions, and a full file SHA manifest are saved as a
 workflow artifact even when a parity decision fails. Both forward timings exclude
 dependency installation; overall workflow time must be reported separately.
+
+The first CI attempt stopped during strict state loading: the harness supplied
+initial_step=1 although the author architecture.json specifies initial_step=10.
+No prediction comparison ran in that attempt. The harness now reads and checks
+the author metadata inside the same immutable archive. The original failure is
+retained in FIRST_ATTEMPT.json; fixed parity tolerances and data did not change.
