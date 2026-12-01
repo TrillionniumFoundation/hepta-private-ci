@@ -130,6 +130,14 @@
     "dispatch_owner": "root; one separately frozen account/execution request required",
     "model_executions": 0,
     "new_controls_executed": 2,
+    "pre_dispatch_revision": {
+      "change": "only observed forward-count admission: every returned batch has attempts=returns>=1; final 80<=attempts=returns<=1280; returned predictions are preserved before refusal",
+      "new_controls": 0,
+      "old_control_scope": "unchanged edit/address/restoration source; no assertion that these controls test the new counter gate",
+      "prior_model_dispatches": 0,
+      "root_source_review": "approved exact narrow change before first model dispatch",
+      "supersedes_protocol_sha256": "133ac6d4072950a6bdcd22bea1e170fd1d038a1e28c0bdaeb052c84e5531fbde"
+    },
     "root_scientific_source_review": "PASS: full run/edit/input/torch operations, updated buffers, restored upstream JSON bytes and first two public controls reviewed; no remaining source blocker",
     "root_wrapper_source_review": "two source files reviewed; final worker/bootstrap/account/manifest binding remains root-owned before dispatch",
     "scientific_freeze_is_provider_dispatch_authorization": false
@@ -275,11 +283,13 @@
       18
     ],
     "cells": 20,
+    "each_returned_batch_observed_balanced_root_calls_at_least": 1,
     "generation_batches": 80,
     "maximum_model_call_input_sequence_length": 528,
     "maximum_new_tokens": 16,
     "maximum_prompt_tokens": 512,
     "maximum_root_forward_attempts": 1280,
+    "minimum_root_forward_attempts": 80,
     "prediction_rows": 2280,
     "test_rows_each": 114,
     "wording_order": [
@@ -305,8 +315,8 @@
       "sha256": "bc31801f40879f7dcff061e03420fd0924f3e04270c7ea5ff900d21f317bc879"
     },
     "source/run.py": {
-      "bytes": 22682,
-      "sha256": "06479f365a0d2aa4a8cf691126eaf19ff7ef9325e03aa1476e0d1d35cb5362f0"
+      "bytes": 23449,
+      "sha256": "889d981e5881525dd2c22240b9db16c65b5546174ca13c09c3b05c4d5d5be120"
     },
     "source/torch_operations.py": {
       "bytes": 10108,

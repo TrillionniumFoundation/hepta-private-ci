@@ -317,6 +317,7 @@ def main():
                 def evaluate_cell():
                     for begin in range(0, 114, 32):
                         budget.check(); counter.batch = begin // 32
+                        prior_attempts, prior_returns = counter.attempted, counter.completed
                         items = split["test"][begin:begin + 32]
                         torch.cuda.synchronize(0)
                         cpu, wall = time.process_time(), time.monotonic()
@@ -338,9 +339,17 @@ def main():
                                    "correct": result["correct"][j]}
                             out.append("PREDICTIONS.jsonl", row)
                             collected.append(row); progress["prediction_rows_retained"] += 1
-                        progress["batches_completed"] += 1
+                        delta_attempts = counter.attempted - prior_attempts
+                        delta_returns = counter.completed - prior_returns
                         out.append("BATCHES.jsonl", {"cell": cell_id, "begin": begin,
-                                   "n": n, "cost": costs, "forward_work": counter.record()})
+                                   "n": n, "cost": costs, "forward_work": counter.record(),
+                                   "batch_forward_attempts": delta_attempts,
+                                   "batch_forward_returns": delta_returns})
+                        # Preserve every returned prediction before rejecting a
+                        # framework that did not expose these root calls to hooks.
+                        if delta_attempts < 1 or delta_attempts != delta_returns:
+                            raise ValueError("nonempty batch requires observed balanced root forward calls")
+                        progress["batches_completed"] += 1
                         checkpoint(); budget.check()
                     if len(collected) != 114:
                         raise ValueError("all 114 predictions must return once")
@@ -376,7 +385,7 @@ def main():
                 checkpoint(); budget.check()
         if (progress["cells_completed"] != 20 or progress["batches_completed"] != 80
                 or progress["prediction_rows_retained"] != 2280 or counter.pending is not None
-                or counter.attempted != counter.completed):
+                or not 80 <= counter.attempted == counter.completed <= 1280):
             raise ValueError("complete fixed coverage and forward-return accounting")
         counter.remove(); torch.cuda.synchronize(0)
         budget.check()
