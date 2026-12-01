@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      EXPECTED_SOURCE: bb13bfd78f0da39506ea5ba9862e29d1e3022154
+      EXPECTED_SOURCE: 6e55d53f5b231c2a3d73ba0905c735c25fd8a1f5
       WORKFLOW_HEAD: ${{ github.event.pull_request.head.sha }}
       CARGO_BUILD_JOBS: "2"
       CARGO_INCREMENTAL: "0"
@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           ref: ${{ env.EXPECTED_SOURCE }}
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
         with:
