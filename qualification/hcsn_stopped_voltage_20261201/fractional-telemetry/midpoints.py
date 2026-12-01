@@ -79,6 +79,24 @@ def exact(new,old):
     else: error=0.
     return error
 
+def mouse_measurements(rec, rawdir, mouse):
+    import h5py
+    identity=str(rec["donor"])
+    raw=rawdir/(identity+".nwb")
+    grab(rec["url"],raw,rec["sha256"])
+    rows,mid=[],[]
+    with h5py.File(raw) as f:
+        for sw in rec["sweeps"]:
+            key="Sweep_"+str(sw["sweep"])
+            g=f["acquisition/timeseries"][key]
+            fs=float(g["starting_time"].attrs["rate"])
+            v=np.asarray(g["data"],float)*sw["nwb_voltage_to_mV"]
+            sp=f["analysis/spike_times"][key][:]
+            rr,mm=sweep(v,fs,round(sw["steady_start_rel_s"]*fs),round(sw["steady_end_rel_s"]*fs),sw["measured_pA"],sw["sweep"],sp)
+            rows.extend(rr)
+            mid.extend(mm)
+    return identity,dict(mid=mid,error=exact(rows,mouse[identity]["rows"]),raw_sha256=rec["sha256"])
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("data",type=Path)
@@ -93,23 +111,6 @@ def main():
     rat=json.load(gzip.open(d/"history_epfl.json.gz"))
     rawdir=d/"mouse"
     rawdir.mkdir(exist_ok=True)
-    def mouse_one(rec):
-        import h5py
-        identity=str(rec["donor"])
-        raw=rawdir/(identity+".nwb")
-        grab(rec["url"],raw,rec["sha256"])
-        rows,mid=[],[]
-        with h5py.File(raw) as f:
-            for sw in rec["sweeps"]:
-                key="Sweep_"+str(sw["sweep"])
-                g=f["acquisition/timeseries"][key]
-                fs=float(g["starting_time"].attrs["rate"])
-                v=np.asarray(g["data"],float)*sw["nwb_voltage_to_mV"]
-                sp=f["analysis/spike_times"][key][:]
-                rr,mm=sweep(v,fs,round(sw["steady_start_rel_s"]*fs),round(sw["steady_end_rel_s"]*fs),sw["measured_pA"],sw["sweep"],sp)
-                rows.extend(rr)
-                mid.extend(mm)
-        return identity,dict(mid=mid,error=exact(rows,mouse[identity]["rows"]),raw_sha256=rec["sha256"])
     ratzip=d/"epfl-b.zip"
     grab(EPFL,ratzip,"5620feec68952003e8e9ea7358241f8f865ddad9627ce896fe954f9fcd6b8946")
     rats={}
@@ -128,7 +129,7 @@ def main():
     print("rat landmarks verified",sum(len(r["mid"]) for r in rats.values()),flush=True)
     with ThreadPoolExecutor(max_workers=4) as pool:
         mice={}
-        for identity,result in pool.map(mouse_one,manifest["records"]):
+        for identity,result in pool.map(lambda r:mouse_measurements(r,rawdir,mouse),manifest["records"]):
             mice[identity]=result
             print("verified",identity,len(result["mid"]),result["error"],flush=True)
     assert set(mouse)==set(mice)

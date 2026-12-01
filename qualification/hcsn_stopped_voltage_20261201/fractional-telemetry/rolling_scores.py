@@ -21,6 +21,7 @@ def log_hit(a,mu,t):
 
 def log_odds(a,mu,t,y):
     """Use two genuine tails; integrate the lower tail when subtracting from one loses precision."""
+    t=np.broadcast_to(np.asarray(t,dtype=float),a.shape)
     sd=np.sqrt(t)
     m=a+mu*t
     first=log_ndtr((m-y)/sd)
@@ -35,10 +36,11 @@ def log_odds(a,mu,t,y):
     if np.any(small):
         z=y[small]
         offset=m[small]-z
-        width=np.minimum(z,120*t/(np.sqrt(np.maximum(offset,0.)**2+120*t)+np.maximum(offset,0.)))
+        dt=t[small]
+        width=np.minimum(z,120*dt/(np.sqrt(np.maximum(offset,0.)**2+120*dt)+np.maximum(offset,0.)))
         yy=z[:,None]-(1-NODES)*width[:,None]/2
         logweights=np.log(WEIGHTS*width[:,None]/2)
-        lower[small]=logsumexp(logweights+log_kernel(a[small,None],mu[small,None],t,yy),axis=1)-ls[small]
+        lower[small]=logsumexp(logweights+log_kernel(a[small,None],mu[small,None],t[small,None],yy),axis=1)-ls[small]
         # Recover the well conditioned upper probability near one.
         upper[small]=np.log1p(-np.exp(lower[small]))
     return lower-upper

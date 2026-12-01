@@ -1,0 +1,36 @@
+{
+  "request_id": "hcsn-wald-terminal-edit-20261201-v1",
+  "provider_request_id": "hc-4b54e9e8ad075ef5af7c9e33b9185edcb66261a2",
+  "state": "COLLECTED",
+  "source_sha": "63fc106b3b4c7be077fb8fd71d605f748e19e403bb02e74194e57e7c534ca19a",
+  "wrapper_sha": "259d97f0c4d1e4616fd2a427c98d280a477450c4538efda679a88123d5fe13f4",
+  "router_version": "0.1.6-live-capacity+adoption-v1",
+  "digest": "6826d3a373d53369297717299c76d8cbad4780eb126006c3d8f549e5e865d72e",
+  "requested_gpu": "T4",
+  "private": true,
+  "network": false,
+  "timeout": 120,
+  "first_plan": "NO_READY_ACCOUNT",
+  "first_inspect": "REQUEST_NOT_FOUND",
+  "planned_at": "2026-12-01T01:33:07.927529+00:00",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "T4",
+    "compute_succeeded": false,
+    "provider_terminal_state": "ERROR"
+  },
+  "provider_terminal_observation": "ERROR",
+  "kernel_id": 148697486,
+  "notebook_version": 1,
+  "submitted_at": "2026-12-01T01:35:56.810686+00:00",
+  "collect_finished_at": "2026-12-01T01:37:50.605189+00:00",
+  "missing_expected_artifacts": [
+    "result.json"
+  ],
+  "output_log_sha256": "b0f944341dde39260949d190a76b15a4998d0f5a0bd30c1886fcb61c1861147e",
+  "diagnosis": "PyTorch LBFGS view of noncontiguous gradient on the direct-initialized parameter in warmup; zero completed trial rows.",
+  "provider_resources": {
+    "at": "2026-12-01T01:37:50.605194+00:00",
+    "event": "complete_and_resources_reconciled"
+  }
+}

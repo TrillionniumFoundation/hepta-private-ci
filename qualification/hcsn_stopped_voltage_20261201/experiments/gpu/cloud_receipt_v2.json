@@ -1,0 +1,67 @@
+{
+  "request_id": "hcsn-wald-terminal-edit-20261201-v2",
+  "provider_request_id": "hc-01468b36f5f7158c7601e716a2accc7f40526cf1",
+  "state": "COLLECTED",
+  "source_sha": "48836c9d0a3e99de425a49f9b60477b0de9b26db78db4b3d5f60e3adf25785c6",
+  "wrapper_sha": "47d8f849ddee850cfb2e023960e010d622ae8d98bddd7c661a86c08fd832a5b7",
+  "router_version": "0.1.6-live-capacity+adoption-v1",
+  "digest": "823a409521c0ec983421af7ad1dc7725ee08640c581541cd13537bc9ec0ac1cf",
+  "requested_gpu": "T4",
+  "private": true,
+  "network": false,
+  "timeout": 120,
+  "same_account_as_v1": true,
+  "planned_at": "2026-12-01T01:42:02.461321+00:00",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "T4",
+    "compute_succeeded": true,
+    "provider_terminal_state": "COMPLETE"
+  },
+  "kernel_id": 148698512,
+  "notebook_version": 1,
+  "submitted_at": "2026-12-01T01:42:40.040907+00:00",
+  "collect_finished_at": "2026-12-01T01:44:49.857902+00:00",
+  "artifacts": [
+    {
+      "name": "hepta-execution-manifest.json",
+      "bytes": 222,
+      "sha256": "2ae3781d5fee76916a39f482621788a94c24b3fa41721ee44936a262dd3b5039"
+    },
+    {
+      "name": "result.json",
+      "bytes": 34855,
+      "sha256": "4405500ee227cdcd1ce0cc52d1406d87ceb2b8cda47a1bcd9f6f44ef039f26cf"
+    }
+  ],
+  "log_sha256": "4b361815dd545eaa592e2af79e43816b491dcc5e3d5157f8919a319247195ed6",
+  "missing_expected_artifacts": [],
+  "resource_reconciliation": {
+    "at": "2026-12-01T01:44:49.857913+00:00",
+    "event": "complete_and_resources_reconciled"
+  },
+  "local_torch_preflight": {
+    "scores": {
+      "direct": {
+        "loss": 0.5874098868482256,
+        "closures": 0
+      },
+      "bp_wald": {
+        "loss": 0.5805942507716663,
+        "closures": 32
+      },
+      "bp_weibull": {
+        "loss": 0.6407213069175146,
+        "closures": 17
+      },
+      "direct_plus_bp": {
+        "loss": 0.5805942507722789,
+        "closures": 33
+      }
+    },
+    "torch": "2.13.0+rocm10.0.0",
+    "rocm": "7.15.26333",
+    "available": true,
+    "device": "AMD Radeon 8060S Graphics"
+  }
+}
