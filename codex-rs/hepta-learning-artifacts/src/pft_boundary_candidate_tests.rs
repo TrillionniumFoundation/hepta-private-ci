@@ -261,6 +261,10 @@ impl Drop for Fixture {
 
 impl Fixture {
     fn new() -> Self {
+        Self::with_payload(|_| (b"synthetic tensor checkpoint".to_vec(), Vec::new()))
+    }
+
+    fn with_payload(build: impl FnOnce(&PftBoundaryBindingV1) -> (Vec<u8>, Vec<Digest32>)) -> Self {
         let root = std::env::temp_dir().join(format!(
             "hepta-pft-boundary-publication-{}-{}",
             std::process::id(),
@@ -285,7 +289,7 @@ impl Fixture {
             logical_owners: 2,
             trainable_parameters: 40,
         };
-        let payload = b"synthetic tensor checkpoint".to_vec();
+        let (payload, shard_lineage) = build(&binding);
         let outcome = PftBoundaryOutcomeV1 {
             binding: binding.clone(),
             terminal: PftBoundaryTerminalV1::Converged,
@@ -338,7 +342,7 @@ impl Fixture {
             signature: [0; 64],
         };
         lease.signature = key.sign(&lease.signing_bytes()).to_bytes();
-        let manifest = LearningArtifactManifestV2 {
+        let mut manifest = LearningArtifactManifestV2 {
             artifact_id: id("pft-boundary-candidate"),
             kind: ArtifactKind::Model,
             generation: generation(),
@@ -374,6 +378,7 @@ impl Fixture {
             created_at: 1,
             expires_at: 1000,
         };
+        manifest.lineage_digests.extend(shard_lineage);
         let admission = admit_manifest_at_withdrawal_head_v3(
             &withdrawals,
             withdrawals.head_digest(),
@@ -448,3 +453,6 @@ impl Fixture {
         )
     }
 }
+
+#[path = "pft_parameter_shards_publication_tests.rs"]
+mod shard_publication_tests;
