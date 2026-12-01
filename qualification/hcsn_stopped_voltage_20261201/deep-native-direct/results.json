@@ -1,0 +1,1128 @@
+{
+  "protocol_sha256": "2dc2118c387a581033dd55bb32d82765c3ba5d87bac819c444a6090eebdcff7c",
+  "checks": {
+    "scalar_equity_max_abs": 6.1201044232461754e-15,
+    "scalar_credit_max_abs": 1.6653345369377348e-16,
+    "scalar_equity_gradient_max_abs": 1.7208456881689926e-14,
+    "credit_derivative_fd_max_abs": 2.5878188480987774e-11,
+    "bp_gradient_fd_max_abs": 3.351002461626784e-11,
+    "terminal_min_derivative": 1.435041355556605,
+    "baseline_boundary": 67.44151539060368
+  },
+  "common_setup_seconds": 0.009777740000572521,
+  "timing": "one process one thread, training includes native feature evaluation and nonlinear searches",
+  "rows": {
+    "5503/32": {
+      "seed": 5503,
+      "repeats": 32,
+      "unknown_truth_for_evaluation_only": [
+        0.719532555659145,
+        0.03245910696955889,
+        -1.336308877623952,
+        0.8072895411221901,
+        1.43393260680815
+      ],
+      "probability_jacobian_singular_values": [
+        2.3299833171603996,
+        1.4828762241561377,
+        0.4980729120323608,
+        0.19249098052377156,
+        0.020002085160906385
+      ],
+      "jacobian_condition": 116.48702114888994,
+      "train_count_sha256": "11986aa906176993a5d3ef72ba3eadd14110d32af70070197a3f59cf421706e0",
+      "held_count_sha256": "f7fb3a9abcd71fb4c849d8fa7e3b22b485a18341dfa2f553e3074923a4cd50f2",
+      "methods": {
+        "direct": {
+          "seconds": 0.12382386899844278,
+          "unique_hidden_candidates": 507,
+          "inverse_clipped_stimuli": 0,
+          "wls": 0.05247668266005032,
+          "held_true_cross_entropy": 0.525548304820444,
+          "oracle_entropy": 0.5238183128125515,
+          "excess_nats_per_outcome": 0.001729992007892478,
+          "observed_held_nll": 0.5249003369865017,
+          "probability_rmse": 0.0243553733103912,
+          "parameters": [
+            1.25,
+            0.0833333095251145,
+            -1.4256271773112763,
+            0.24530049783111926,
+            0.9135410820341143
+          ],
+          "parameter_signed_error": [
+            0.530467444340855,
+            0.05087420255555561,
+            -0.0893182996873243,
+            -0.5619890432910708,
+            -0.5203915247740356
+          ]
+        },
+        "likelihood_bp": {
+          "seconds": 0.08764379800049937,
+          "evaluations": 156,
+          "per_start_status": [
+            0,
+            0,
+            0
+          ],
+          "function": 0.5228029712283537,
+          "held_true_cross_entropy": 0.5240098553877126,
+          "oracle_entropy": 0.5238183128125515,
+          "excess_nats_per_outcome": 0.00019154257516107442,
+          "observed_held_nll": 0.5233531324047169,
+          "probability_rmse": 0.00770818883578442,
+          "parameters": [
+            1.0894979265666485,
+            -0.003789817707488117,
+            -1.3326140643174438,
+            0.29814173119739745,
+            1.0295165475417962
+          ],
+          "parameter_signed_error": [
+            0.3699653709075035,
+            -0.03624892467704701,
+            0.0036948133065082267,
+            -0.5091478099247926,
+            -0.4044160592663537
+          ]
+        },
+        "direct_plus_bp": {
+          "seconds": 0.006890717002534075,
+          "evaluations": 17,
+          "per_start_status": [
+            0
+          ],
+          "function": 0.5228165968886834,
+          "held_true_cross_entropy": 0.5239926890576337,
+          "oracle_entropy": 0.5238183128125515,
+          "excess_nats_per_outcome": 0.0001743762450822084,
+          "observed_held_nll": 0.5233066704112987,
+          "probability_rmse": 0.007378929427328484,
+          "parameters": [
+            1.25,
+            0.08250800704323073,
+            -1.3423818450181628,
+            0.2830989311421897,
+            0.9793370875568304
+          ],
+          "parameter_signed_error": [
+            0.530467444340855,
+            0.05004890007367184,
+            -0.006072967394210815,
+            -0.5241906099800004,
+            -0.4545955192513196
+          ],
+          "seconds_including_direct": 0.13071458600097685
+        },
+        "oracle_hidden_direct": {
+          "seconds": 0.006370077000610763,
+          "unique_hidden_candidates": 1,
+          "inverse_clipped_stimuli": 0,
+          "wls": 0.05308847884511632,
+          "held_true_cross_entropy": 0.5255335299293566,
+          "oracle_entropy": 0.5238183128125515,
+          "excess_nats_per_outcome": 0.0017152171168051122,
+          "observed_held_nll": 0.5249078055187192,
+          "probability_rmse": 0.024218907467906246,
+          "parameters": [
+            0.719532555659145,
+            0.03245910696955889,
+            -1.4249189562762905,
+            0.5564785913678308,
+            1.1345155716405861
+          ],
+          "parameter_signed_error": [
+            0.0,
+            0.0,
+            -0.0886100786523385,
+            -0.25081094975435925,
+            -0.2994170351675638
+          ]
+        },
+        "affine_baseline": {
+          "seconds": 0.0031340979985543527,
+          "evaluations": 15,
+          "held_true_cross_entropy": 0.525816341453128,
+          "oracle_entropy": 0.5238183128125515,
+          "excess_nats_per_outcome": 0.0019980286405765213,
+          "observed_held_nll": 0.5254284092151417,
+          "probability_rmse": 0.025930583040719418
+        }
+      }
+    },
+    "5503/2048": {
+      "seed": 5503,
+      "repeats": 2048,
+      "unknown_truth_for_evaluation_only": [
+        0.719532555659145,
+        0.03245910696955889,
+        -1.336308877623952,
+        0.8072895411221901,
+        1.43393260680815
+      ],
+      "probability_jacobian_singular_values": [
+        2.3299833171603996,
+        1.4828762241561377,
+        0.4980729120323608,
+        0.19249098052377156,
+        0.020002085160906385
+      ],
+      "jacobian_condition": 116.48702114888994,
+      "train_count_sha256": "b6ee25b9bfc2a81a7a6dc568335337d5097328e55221bc22f9fe78bad10f5be8",
+      "held_count_sha256": "f7fb3a9abcd71fb4c849d8fa7e3b22b485a18341dfa2f553e3074923a4cd50f2",
+      "methods": {
+        "direct": {
+          "seconds": 0.1131707889981044,
+          "unique_hidden_candidates": 567,
+          "inverse_clipped_stimuli": 0,
+          "wls": 0.0008191587016216446,
+          "held_true_cross_entropy": 0.5238315289128354,
+          "oracle_entropy": 0.5238183128125515,
+          "excess_nats_per_outcome": 1.3216100283819365e-05,
+          "observed_held_nll": 0.5230869390991101,
+          "probability_rmse": 0.002002731113572806,
+          "parameters": [
+            0.7859668689733704,
+            0.0310103033942139,
+            -1.3423189548889674,
+            0.6471460219188048,
+            1.2687324552257313
+          ],
+          "parameter_signed_error": [
+            0.06643431331422545,
+            -0.0014488035753449924,
+            -0.0060100772650153456,
+            -0.16014351920338532,
+            -0.16520015158241863
+          ]
+        },
+        "likelihood_bp": {
+          "seconds": 0.05400920199826942,
+          "evaluations": 134,
+          "per_start_status": [
+            0,
+            0,
+            0
+          ],
+          "function": 0.5241721350766083,
+          "held_true_cross_entropy": 0.5238298694454905,
+          "oracle_entropy": 0.5238183128125515,
+          "excess_nats_per_outcome": 1.1556632938947153e-05,
+          "observed_held_nll": 0.523085436745032,
+          "probability_rmse": 0.0018735565927537395,
+          "parameters": [
+            0.7781890253570537,
+            0.030206197988427518,
+            -1.3411007063952654,
+            0.6568114664327158,
+            1.2735935545184496
+          ],
+          "parameter_signed_error": [
+            0.05865646969790872,
+            -0.0022529089811313754,
+            -0.0047918287713133445,
+            -0.15047807468947427,
+            -0.16033905228970036
+          ]
+        },
+        "direct_plus_bp": {
+          "seconds": 0.010870836998947198,
+          "evaluations": 25,
+          "per_start_status": [
+            0
+          ],
+          "function": 0.5241721350767204,
+          "held_true_cross_entropy": 0.5238298683165195,
+          "oracle_entropy": 0.5238183128125515,
+          "excess_nats_per_outcome": 1.1555503967919378e-05,
+          "observed_held_nll": 0.5230854344034059,
+          "probability_rmse": 0.0018734565394287902,
+          "parameters": [
+            0.7781849189469094,
+            0.03020575389982272,
+            -1.3411003544887694,
+            0.6568209512718145,
+            1.2736096685730376
+          ],
+          "parameter_signed_error": [
+            0.058652363287764464,
+            -0.0022533530697361713,
+            -0.004791476864817401,
+            -0.1504685898503756,
+            -0.16032293823511234
+          ],
+          "seconds_including_direct": 0.1240416259970516
+        },
+        "oracle_hidden_direct": {
+          "seconds": 0.006379850998200709,
+          "unique_hidden_candidates": 1,
+          "inverse_clipped_stimuli": 0,
+          "wls": 0.0008235114153684781,
+          "held_true_cross_entropy": 0.5238313296002894,
+          "oracle_entropy": 0.5238183128125515,
+          "excess_nats_per_outcome": 1.3016787737907265e-05,
+          "observed_held_nll": 0.5230859857892428,
+          "probability_rmse": 0.0020065752937155432,
+          "parameters": [
+            0.719532555659145,
+            0.03245910696955889,
+            -1.342944469202921,
+            0.7532810699974131,
+            1.3328909059426706
+          ],
+          "parameter_signed_error": [
+            0.0,
+            0.0,
+            -0.006635591578969091,
+            -0.054008471124777024,
+            -0.10104170086547937
+          ]
+        },
+        "affine_baseline": {
+          "seconds": 0.0028678340022452176,
+          "evaluations": 15,
+          "held_true_cross_entropy": 0.525726085512693,
+          "oracle_entropy": 0.5238183128125515,
+          "excess_nats_per_outcome": 0.001907772700141419,
+          "observed_held_nll": 0.5252867390673917,
+          "probability_rmse": 0.025327375134428724
+        }
+      }
+    },
+    "5701/32": {
+      "seed": 5701,
+      "repeats": 32,
+      "unknown_truth_for_evaluation_only": [
+        0.8660575058580491,
+        0.07544937208090005,
+        -1.3692716003878218,
+        0.5968033420661758,
+        1.6093400979969121
+      ],
+      "probability_jacobian_singular_values": [
+        2.345920038549913,
+        1.6198621552865775,
+        0.6297843837802727,
+        0.2130522908865558,
+        0.02835149089790401
+      ],
+      "jacobian_condition": 82.7441508101905,
+      "train_count_sha256": "fa4517cf3618ac5d9e8a39fdabee016d37dfdaee2b8030bba0104803ead968ea",
+      "held_count_sha256": "d2660687b1ad8a2dbe551607ef9d683e5754394678d0986b9b917293ea18a253",
+      "methods": {
+        "direct": {
+          "seconds": 0.15867775999868172,
+          "unique_hidden_candidates": 648,
+          "inverse_clipped_stimuli": 0,
+          "wls": 0.04782498525045492,
+          "held_true_cross_entropy": 0.5430432102210404,
+          "oracle_entropy": 0.5423727755399919,
+          "excess_nats_per_outcome": 0.0006704346810485484,
+          "observed_held_nll": 0.5397997476769021,
+          "probability_rmse": 0.016072587049763675,
+          "parameters": [
+            0.9072534396111939,
+            0.12499999999998698,
+            -1.3910912963810742,
+            0.7008497872912041,
+            2.0870440425842913
+          ],
+          "parameter_signed_error": [
+            0.04119593375314479,
+            0.04955062791908693,
+            -0.021819695993252397,
+            0.10404644522502826,
+            0.4777039445873792
+          ]
+        },
+        "likelihood_bp": {
+          "seconds": 0.15114982000159216,
+          "evaluations": 262,
+          "per_start_status": [
+            0,
+            0,
+            0
+          ],
+          "function": 0.5386557728831691,
+          "held_true_cross_entropy": 0.5427694422475982,
+          "oracle_entropy": 0.5423727755399919,
+          "excess_nats_per_outcome": 0.00039666670760629685,
+          "observed_held_nll": 0.5392993504689476,
+          "probability_rmse": 0.011959499188820331,
+          "parameters": [
+            0.9043685660896494,
+            0.12500000000362185,
+            -1.3177113982287172,
+            0.7201323315249948,
+            2.12806115178749
+          ],
+          "parameter_signed_error": [
+            0.03831106023160036,
+            0.0495506279227218,
+            0.05156020215910462,
+            0.12332898945881898,
+            0.5187210537905778
+          ]
+        },
+        "direct_plus_bp": {
+          "seconds": 0.03972233600143227,
+          "evaluations": 89,
+          "per_start_status": [
+            0
+          ],
+          "function": 0.5386578971043425,
+          "held_true_cross_entropy": 0.54271963488761,
+          "oracle_entropy": 0.5423727755399919,
+          "excess_nats_per_outcome": 0.00034685934761813364,
+          "observed_held_nll": 0.5392537295799946,
+          "probability_rmse": 0.011179897299448736,
+          "parameters": [
+            0.9097703769659142,
+            0.1249999999999921,
+            -1.3213928374996178,
+            0.7070138507397554,
+            2.082814500279958
+          ],
+          "parameter_signed_error": [
+            0.04371287110786515,
+            0.04955062791909205,
+            0.04787876288820403,
+            0.11021050867357962,
+            0.4734744022830457
+          ],
+          "seconds_including_direct": 0.198400096000114
+        },
+        "oracle_hidden_direct": {
+          "seconds": 0.005766202997619985,
+          "unique_hidden_candidates": 1,
+          "inverse_clipped_stimuli": 0,
+          "wls": 0.04905753470507951,
+          "held_true_cross_entropy": 0.5429459206980879,
+          "oracle_entropy": 0.5423727755399919,
+          "excess_nats_per_outcome": 0.0005731451580960334,
+          "observed_held_nll": 0.5397395338009229,
+          "probability_rmse": 0.014766965955161703,
+          "parameters": [
+            0.8660575058580491,
+            0.07544937208090005,
+            -1.3848510496334865,
+            0.6411954626848635,
+            1.987957675074611
+          ],
+          "parameter_signed_error": [
+            0.0,
+            0.0,
+            -0.015579449245664678,
+            0.04439212061868769,
+            0.37861757707769894
+          ]
+        },
+        "affine_baseline": {
+          "seconds": 0.0034831839984690305,
+          "evaluations": 18,
+          "held_true_cross_entropy": 0.5442588069525742,
+          "oracle_entropy": 0.5423727755399919,
+          "excess_nats_per_outcome": 0.0018860314125823674,
+          "observed_held_nll": 0.5408230302217228,
+          "probability_rmse": 0.02608513438179885
+        }
+      }
+    },
+    "5701/2048": {
+      "seed": 5701,
+      "repeats": 2048,
+      "unknown_truth_for_evaluation_only": [
+        0.8660575058580491,
+        0.07544937208090005,
+        -1.3692716003878218,
+        0.5968033420661758,
+        1.6093400979969121
+      ],
+      "probability_jacobian_singular_values": [
+        2.345920038549913,
+        1.6198621552865775,
+        0.6297843837802727,
+        0.2130522908865558,
+        0.02835149089790401
+      ],
+      "jacobian_condition": 82.7441508101905,
+      "train_count_sha256": "c0c3770aade0283537617478b11bc37d0dbeb39c1963bfdae5ce3399e9b23720",
+      "held_count_sha256": "d2660687b1ad8a2dbe551607ef9d683e5754394678d0986b9b917293ea18a253",
+      "methods": {
+        "direct": {
+          "seconds": 0.11653031099922373,
+          "unique_hidden_candidates": 540,
+          "inverse_clipped_stimuli": 0,
+          "wls": 0.001099046909840337,
+          "held_true_cross_entropy": 0.5423748323893455,
+          "oracle_entropy": 0.5423727755399919,
+          "excess_nats_per_outcome": 2.0568493536154975e-06,
+          "observed_held_nll": 0.5390239900393154,
+          "probability_rmse": 0.0008620531237340296,
+          "parameters": [
+            0.813695668440627,
+            0.0716618705340568,
+            -1.3665910246589699,
+            0.6612706494934666,
+            1.653474293767448
+          ],
+          "parameter_signed_error": [
+            -0.052361837417422064,
+            -0.00378750154684325,
+            0.0026805757288519416,
+            0.06446730742729079,
+            0.0441341957705359
+          ]
+        },
+        "likelihood_bp": {
+          "seconds": 0.04783912199854967,
+          "evaluations": 118,
+          "per_start_status": [
+            0,
+            0,
+            0
+          ],
+          "function": 0.5402886629802996,
+          "held_true_cross_entropy": 0.5423762155328541,
+          "oracle_entropy": 0.5423727755399919,
+          "excess_nats_per_outcome": 3.439992862230845e-06,
+          "observed_held_nll": 0.5390215103751389,
+          "probability_rmse": 0.0011108771897446216,
+          "parameters": [
+            0.813429636959051,
+            0.07159308216055256,
+            -1.3653631813428133,
+            0.6624352917286899,
+            1.6549448151767663
+          ],
+          "parameter_signed_error": [
+            -0.052627868898998065,
+            -0.0038562899203474915,
+            0.003908419045008493,
+            0.06563194966251407,
+            0.04560471717985415
+          ]
+        },
+        "direct_plus_bp": {
+          "seconds": 0.004998025997338118,
+          "evaluations": 11,
+          "per_start_status": [
+            0
+          ],
+          "function": 0.5402886630453265,
+          "held_true_cross_entropy": 0.5423762099785511,
+          "oracle_entropy": 0.5423727755399919,
+          "excess_nats_per_outcome": 3.4344385592133264e-06,
+          "observed_held_nll": 0.5390214715488505,
+          "probability_rmse": 0.0011100229181231725,
+          "parameters": [
+            0.8142305071783215,
+            0.07162748012539095,
+            -1.3653648534854874,
+            0.6612991720526484,
+            1.6539985872021605
+          ],
+          "parameter_signed_error": [
+            -0.05182699867972762,
+            -0.0038218919555090963,
+            0.00390674690233439,
+            0.06449582998647263,
+            0.0446584892052484
+          ],
+          "seconds_including_direct": 0.12152833699656185
+        },
+        "oracle_hidden_direct": {
+          "seconds": 0.006005446997733088,
+          "unique_hidden_candidates": 1,
+          "inverse_clipped_stimuli": 0,
+          "wls": 0.001101604912164026,
+          "held_true_cross_entropy": 0.5423745905724384,
+          "oracle_entropy": 0.5423727755399919,
+          "excess_nats_per_outcome": 1.8150324465615597e-06,
+          "observed_held_nll": 0.5390209709810105,
+          "probability_rmse": 0.0008093669414307215,
+          "parameters": [
+            0.8660575058580491,
+            0.07544937208090005,
+            -1.366866946852693,
+            0.5965645596773582,
+            1.599866837226018
+          ],
+          "parameter_signed_error": [
+            0.0,
+            0.0,
+            0.0024046535351287535,
+            -0.00023878238881758218,
+            -0.009473260770894054
+          ]
+        },
+        "affine_baseline": {
+          "seconds": 0.003892511002050014,
+          "evaluations": 15,
+          "held_true_cross_entropy": 0.5441927185059828,
+          "oracle_entropy": 0.5423727755399919,
+          "excess_nats_per_outcome": 0.0018199429659909727,
+          "observed_held_nll": 0.5408036318846807,
+          "probability_rmse": 0.025617696857600552
+        }
+      }
+    },
+    "5869/32": {
+      "seed": 5869,
+      "repeats": 32,
+      "unknown_truth_for_evaluation_only": [
+        0.7813335453925576,
+        -0.11496768654315975,
+        -1.4308554964051134,
+        0.786289044928922,
+        1.46168207484346
+      ],
+      "probability_jacobian_singular_values": [
+        2.708687463970771,
+        1.5497276037373642,
+        0.5385069972617333,
+        0.2078757121833267,
+        0.021976578333613862
+      ],
+      "jacobian_condition": 123.25337560978494,
+      "train_count_sha256": "6f0521dbbba5efafb093857f29725f801a578c72c891d5cde8e8d5c50d8cf76b",
+      "held_count_sha256": "0481099fbc8bf6abd8d72b88d2191205359743eb8dbc0732e9b0e4990a211944",
+      "methods": {
+        "direct": {
+          "seconds": 0.1137839660004829,
+          "unique_hidden_candidates": 497,
+          "inverse_clipped_stimuli": 0,
+          "wls": 0.043545805307090533,
+          "held_true_cross_entropy": 0.5320208596052789,
+          "oracle_entropy": 0.5310111721275032,
+          "excess_nats_per_outcome": 0.0010096874777757447,
+          "observed_held_nll": 0.5296237672300695,
+          "probability_rmse": 0.019389203927679587,
+          "parameters": [
+            1.1327044459031277,
+            -0.12316230562455932,
+            -1.4901717252931617,
+            0.4498183722699614,
+            1.4839505309603427
+          ],
+          "parameter_signed_error": [
+            0.35137090051057007,
+            -0.008194619081399568,
+            -0.05931622888804822,
+            -0.33647067265896063,
+            0.022268456116882662
+          ]
+        },
+        "likelihood_bp": {
+          "seconds": 0.04643321200273931,
+          "evaluations": 103,
+          "per_start_status": [
+            0,
+            0,
+            0
+          ],
+          "function": 0.5301024804869657,
+          "held_true_cross_entropy": 0.5312545466101651,
+          "oracle_entropy": 0.5310111721275032,
+          "excess_nats_per_outcome": 0.00024337448266198436,
+          "observed_held_nll": 0.5286469959708442,
+          "probability_rmse": 0.009464177613093485,
+          "parameters": [
+            1.1105623147052779,
+            -0.13349346317565738,
+            -1.4168030573469914,
+            0.5064304282417815,
+            1.6327587720849297
+          ],
+          "parameter_signed_error": [
+            0.32922876931272027,
+            -0.01852577663249763,
+            0.014052439058122035,
+            -0.2798586166871405,
+            0.17107669724146968
+          ]
+        },
+        "direct_plus_bp": {
+          "seconds": 0.01208188799864729,
+          "evaluations": 25,
+          "per_start_status": [
+            0
+          ],
+          "function": 0.5301024804870188,
+          "held_true_cross_entropy": 0.5312545522161944,
+          "oracle_entropy": 0.5310111721275032,
+          "excess_nats_per_outcome": 0.0002433800886912918,
+          "observed_held_nll": 0.5286470011312938,
+          "probability_rmse": 0.009464282781037949,
+          "parameters": [
+            1.1105643545782438,
+            -0.13349300865202074,
+            -1.4168029443100476,
+            0.5064303853394915,
+            1.632763034645989
+          ],
+          "parameter_signed_error": [
+            0.32923080918568615,
+            -0.018525322108860987,
+            0.01405255209506584,
+            -0.27985865958943057,
+            0.1710809598025289
+          ],
+          "seconds_including_direct": 0.1258658539991302
+        },
+        "oracle_hidden_direct": {
+          "seconds": 0.006416716001695022,
+          "unique_hidden_candidates": 1,
+          "inverse_clipped_stimuli": 0,
+          "wls": 0.04439963303075565,
+          "held_true_cross_entropy": 0.531966769675441,
+          "oracle_entropy": 0.5310111721275032,
+          "excess_nats_per_outcome": 0.0009555975479378365,
+          "observed_held_nll": 0.5295597974617866,
+          "probability_rmse": 0.018798281544055082,
+          "parameters": [
+            0.7813335453925576,
+            -0.11496768654315975,
+            -1.4986555540784035,
+            0.8492769410178684,
+            1.7233458570707145
+          ],
+          "parameter_signed_error": [
+            0.0,
+            0.0,
+            -0.06780005767329,
+            0.0629878960889464,
+            0.2616637822272545
+          ]
+        },
+        "affine_baseline": {
+          "seconds": 0.0037833079986739904,
+          "evaluations": 18,
+          "held_true_cross_entropy": 0.534901407690788,
+          "oracle_entropy": 0.5310111721275032,
+          "excess_nats_per_outcome": 0.0038902355632848273,
+          "observed_held_nll": 0.5326120121399598,
+          "probability_rmse": 0.03630910253228135
+        }
+      }
+    },
+    "5869/2048": {
+      "seed": 5869,
+      "repeats": 2048,
+      "unknown_truth_for_evaluation_only": [
+        0.7813335453925576,
+        -0.11496768654315975,
+        -1.4308554964051134,
+        0.786289044928922,
+        1.46168207484346
+      ],
+      "probability_jacobian_singular_values": [
+        2.708687463970771,
+        1.5497276037373642,
+        0.5385069972617333,
+        0.2078757121833267,
+        0.021976578333613862
+      ],
+      "jacobian_condition": 123.25337560978494,
+      "train_count_sha256": "e96fb93ea3a9b29ea05b83085ddbc42a86cc6847a4fa18a71fc725f6d6539544",
+      "held_count_sha256": "0481099fbc8bf6abd8d72b88d2191205359743eb8dbc0732e9b0e4990a211944",
+      "methods": {
+        "direct": {
+          "seconds": 0.1309141150013602,
+          "unique_hidden_candidates": 680,
+          "inverse_clipped_stimuli": 0,
+          "wls": 0.0008998478063614099,
+          "held_true_cross_entropy": 0.5310317056502599,
+          "oracle_entropy": 0.5310111721275032,
+          "excess_nats_per_outcome": 2.053352275677156e-05,
+          "observed_held_nll": 0.5284850859864156,
+          "probability_rmse": 0.0027848522377451994,
+          "parameters": [
+            0.47887729426941283,
+            -0.12500000000423456,
+            -1.426409057873251,
+            1.6681589693512127,
+            1.8582212980379922
+          ],
+          "parameter_signed_error": [
+            -0.3024562511231448,
+            -0.010032313461074804,
+            0.004446438531862551,
+            0.8818699244222906,
+            0.39653922319453216
+          ]
+        },
+        "likelihood_bp": {
+          "seconds": 0.18854833700243034,
+          "evaluations": 359,
+          "per_start_status": [
+            0,
+            0,
+            0
+          ],
+          "function": 0.5282904099403257,
+          "held_true_cross_entropy": 0.5310323462813393,
+          "oracle_entropy": 0.5310111721275032,
+          "excess_nats_per_outcome": 2.117415383617871e-05,
+          "observed_held_nll": 0.5284817357714878,
+          "probability_rmse": 0.0028260101369736988,
+          "parameters": [
+            0.4841664424498106,
+            -0.12500000001069897,
+            -1.4252410524914125,
+            1.6427381222848785,
+            1.850952333551265
+          ],
+          "parameter_signed_error": [
+            -0.297167102942747,
+            -0.010032313467539217,
+            0.005614443913700917,
+            0.8564490773559564,
+            0.38927025870780496
+          ]
+        },
+        "direct_plus_bp": {
+          "seconds": 0.019356413999048527,
+          "evaluations": 34,
+          "per_start_status": [
+            0
+          ],
+          "function": 0.5282904305132693,
+          "held_true_cross_entropy": 0.5310326272685136,
+          "oracle_entropy": 0.5310111721275032,
+          "excess_nats_per_outcome": 2.1455141010484624e-05,
+          "observed_held_nll": 0.5284819245546963,
+          "probability_rmse": 0.002844838711045207,
+          "parameters": [
+            0.4794452074204912,
+            -0.12499999999875186,
+            -1.4257479141434939,
+            1.6682919566067202,
+            1.8581407349518049
+          ],
+          "parameter_signed_error": [
+            -0.30188833797206643,
+            -0.010032313455592107,
+            0.005107582261619559,
+            0.8820029116777982,
+            0.39645866010834485
+          ],
+          "seconds_including_direct": 0.15027052900040871
+        },
+        "oracle_hidden_direct": {
+          "seconds": 0.006419919998734258,
+          "unique_hidden_candidates": 1,
+          "inverse_clipped_stimuli": 0,
+          "wls": 0.0010062181967184366,
+          "held_true_cross_entropy": 0.5310194698563582,
+          "oracle_entropy": 0.5310111721275032,
+          "excess_nats_per_outcome": 8.297728855022335e-06,
+          "observed_held_nll": 0.5284578574874186,
+          "probability_rmse": 0.0017404875891611333,
+          "parameters": [
+            0.7813335453925576,
+            -0.11496768654315975,
+            -1.424589699348122,
+            0.7637569600750301,
+            1.4122307533225942
+          ],
+          "parameter_signed_error": [
+            0.0,
+            0.0,
+            0.0062657970569914845,
+            -0.02253208485389191,
+            -0.04945132152086584
+          ]
+        },
+        "affine_baseline": {
+          "seconds": 0.005021200002374826,
+          "evaluations": 18,
+          "held_true_cross_entropy": 0.5348988399185562,
+          "oracle_entropy": 0.5310111721275032,
+          "excess_nats_per_outcome": 0.0038876677910530955,
+          "observed_held_nll": 0.5326030605130608,
+          "probability_rmse": 0.036170166184201095
+        }
+      }
+    },
+    "6113/32": {
+      "seed": 6113,
+      "repeats": 32,
+      "unknown_truth_for_evaluation_only": [
+        0.74690083499769,
+        0.02257812295012543,
+        -1.5070786498443756,
+        0.7939201998297989,
+        1.3983207772850041
+      ],
+      "probability_jacobian_singular_values": [
+        2.5057227402580553,
+        1.54928389736468,
+        0.5007097123887326,
+        0.19835107443130154,
+        0.020908380316394918
+      ],
+      "jacobian_condition": 119.84298651260133,
+      "train_count_sha256": "121a974148b85b832bd6cfa6d29f8d0379af4a34c0cde2f475d0591db37eca7c",
+      "held_count_sha256": "7bc96d2ac5807934c2d3e17156a4b8bd3b88edb54766c8180d7705bcaecf39b2",
+      "methods": {
+        "direct": {
+          "seconds": 0.13691758400091203,
+          "unique_hidden_candidates": 446,
+          "inverse_clipped_stimuli": 0,
+          "wls": 0.04768743183291876,
+          "held_true_cross_entropy": 0.5617614636888263,
+          "oracle_entropy": 0.5584536050469464,
+          "excess_nats_per_outcome": 0.0033078586418798794,
+          "observed_held_nll": 0.5602712595363669,
+          "probability_rmse": 0.03626953812527235,
+          "parameters": [
+            1.25,
+            0.24999999761581415,
+            -1.6459595317099487,
+            0.6991402625760891,
+            1.6866815967584148
+          ],
+          "parameter_signed_error": [
+            0.50309916500231,
+            0.22742187466568872,
+            -0.13888088186557312,
+            -0.09477993725370981,
+            0.28836081947341063
+          ]
+        },
+        "likelihood_bp": {
+          "seconds": 0.11696502400081954,
+          "evaluations": 296,
+          "per_start_status": [
+            0,
+            0,
+            0
+          ],
+          "function": 0.5687631723696777,
+          "held_true_cross_entropy": 0.5596276133877117,
+          "oracle_entropy": 0.5584536050469464,
+          "excess_nats_per_outcome": 0.001174008340765309,
+          "observed_held_nll": 0.5580824136816538,
+          "probability_rmse": 0.021389801800922988,
+          "parameters": [
+            0.46380973908675605,
+            0.1570774617875942,
+            -1.5797721320633513,
+            3.0,
+            2.8344451298858795
+          ],
+          "parameter_signed_error": [
+            -0.28309109591093395,
+            0.13449933883746878,
+            -0.07269348221897576,
+            2.206079800170201,
+            1.4361243526008753
+          ]
+        },
+        "direct_plus_bp": {
+          "seconds": 0.042815307999262586,
+          "evaluations": 110,
+          "per_start_status": [
+            0
+          ],
+          "function": 0.568799568963331,
+          "held_true_cross_entropy": 0.5598219717541372,
+          "oracle_entropy": 0.5584536050469464,
+          "excess_nats_per_outcome": 0.0013683667071907601,
+          "observed_held_nll": 0.5582669261470764,
+          "probability_rmse": 0.023169474047729267,
+          "parameters": [
+            1.25,
+            0.25000000000002576,
+            -1.5891525347828717,
+            0.6918767846751901,
+            1.5606874770983574
+          ],
+          "parameter_signed_error": [
+            0.50309916500231,
+            0.22742187704990033,
+            -0.0820738849384961,
+            -0.1020434151546088,
+            0.16236669981335328
+          ],
+          "seconds_including_direct": 0.17973289200017462
+        },
+        "oracle_hidden_direct": {
+          "seconds": 0.006086585999582894,
+          "unique_hidden_candidates": 1,
+          "inverse_clipped_stimuli": 0,
+          "wls": 0.050763777159568424,
+          "held_true_cross_entropy": 0.5610362339618037,
+          "oracle_entropy": 0.5584536050469464,
+          "excess_nats_per_outcome": 0.0025826289148572767,
+          "observed_held_nll": 0.559614558620859,
+          "probability_rmse": 0.03186277639524123,
+          "parameters": [
+            0.74690083499769,
+            0.02257812295012543,
+            -1.6195055532616542,
+            0.9271523588693272,
+            1.8713203748506464
+          ],
+          "parameter_signed_error": [
+            0.0,
+            0.0,
+            -0.11242690341727868,
+            0.13323215903952834,
+            0.47299959756564225
+          ]
+        },
+        "affine_baseline": {
+          "seconds": 0.003525517000525724,
+          "evaluations": 18,
+          "held_true_cross_entropy": 0.5612891227408582,
+          "oracle_entropy": 0.5584536050469464,
+          "excess_nats_per_outcome": 0.002835517693911771,
+          "observed_held_nll": 0.5601034940354327,
+          "probability_rmse": 0.032200192360447466
+        }
+      }
+    },
+    "6113/2048": {
+      "seed": 6113,
+      "repeats": 2048,
+      "unknown_truth_for_evaluation_only": [
+        0.74690083499769,
+        0.02257812295012543,
+        -1.5070786498443756,
+        0.7939201998297989,
+        1.3983207772850041
+      ],
+      "probability_jacobian_singular_values": [
+        2.5057227402580553,
+        1.54928389736468,
+        0.5007097123887326,
+        0.19835107443130154,
+        0.020908380316394918
+      ],
+      "jacobian_condition": 119.84298651260133,
+      "train_count_sha256": "31881a2bb092b48f58b659dc92532be79727f79e4dfb8160cbe84307a1d59f46",
+      "held_count_sha256": "7bc96d2ac5807934c2d3e17156a4b8bd3b88edb54766c8180d7705bcaecf39b2",
+      "methods": {
+        "direct": {
+          "seconds": 0.10846133000086411,
+          "unique_hidden_candidates": 575,
+          "inverse_clipped_stimuli": 0,
+          "wls": 0.000848048137933964,
+          "held_true_cross_entropy": 0.5584693942607707,
+          "oracle_entropy": 0.5584536050469464,
+          "excess_nats_per_outcome": 1.578921382427989e-05,
+          "observed_held_nll": 0.5569427780994054,
+          "probability_rmse": 0.0024808870355755995,
+          "parameters": [
+            0.9572762964717794,
+            0.021714192782785094,
+            -1.497517699464042,
+            0.552060628872486,
+            1.3443105536790594
+          ],
+          "parameter_signed_error": [
+            0.21037546147408936,
+            -0.0008639301673403349,
+            0.009560950380333555,
+            -0.24185957095731292,
+            -0.05401022360594476
+          ]
+        },
+        "likelihood_bp": {
+          "seconds": 0.045793836001394084,
+          "evaluations": 112,
+          "per_start_status": [
+            0,
+            0,
+            0
+          ],
+          "function": 0.5564176937569548,
+          "held_true_cross_entropy": 0.5584704886777323,
+          "oracle_entropy": 0.5584536050469464,
+          "excess_nats_per_outcome": 1.6883630785891057e-05,
+          "observed_held_nll": 0.556942119861501,
+          "probability_rmse": 0.0025532193378373525,
+          "parameters": [
+            0.964259863061005,
+            0.02238294188207849,
+            -1.4964089116800152,
+            0.5470812698587337,
+            1.341802584038723
+          ],
+          "parameter_signed_error": [
+            0.21735902806331497,
+            -0.00019518106804693874,
+            0.010669738164360343,
+            -0.24683892997106516,
+            -0.056518193246281045
+          ]
+        },
+        "direct_plus_bp": {
+          "seconds": 0.010301313999661943,
+          "evaluations": 23,
+          "per_start_status": [
+            0
+          ],
+          "function": 0.5564176937569868,
+          "held_true_cross_entropy": 0.5584704874763075,
+          "oracle_entropy": 0.5584536050469464,
+          "excess_nats_per_outcome": 1.688242936104256e-05,
+          "observed_held_nll": 0.5569421195146854,
+          "probability_rmse": 0.0025531277216945835,
+          "parameters": [
+            0.9642569797545653,
+            0.022383103788869454,
+            -1.4964091071738679,
+            0.5470826103354997,
+            1.341798917051504
+          ],
+          "parameter_signed_error": [
+            0.21735614475687526,
+            -0.000195019161255975,
+            0.010669542670507681,
+            -0.24683758949429924,
+            -0.056521860233500254
+          ],
+          "seconds_including_direct": 0.11876264400052605
+        },
+        "oracle_hidden_direct": {
+          "seconds": 0.005894604000786785,
+          "unique_hidden_candidates": 1,
+          "inverse_clipped_stimuli": 0,
+          "wls": 0.0009029973104059526,
+          "held_true_cross_entropy": 0.5584640735987796,
+          "oracle_entropy": 0.5584536050469464,
+          "excess_nats_per_outcome": 1.0468551833175965e-05,
+          "observed_held_nll": 0.5569310163081926,
+          "probability_rmse": 0.0019798712761196695,
+          "parameters": [
+            0.74690083499769,
+            0.02257812295012543,
+            -1.4992746088262159,
+            0.8375895474384542,
+            1.5257310412001546
+          ],
+          "parameter_signed_error": [
+            0.0,
+            0.0,
+            0.00780404101815968,
+            0.04366934760865526,
+            0.12741026391515042
+          ]
+        },
+        "affine_baseline": {
+          "seconds": 0.0034972959983861074,
+          "evaluations": 18,
+          "held_true_cross_entropy": 0.5606557273082263,
+          "oracle_entropy": 0.5584536050469464,
+          "excess_nats_per_outcome": 0.002202122261279915,
+          "observed_held_nll": 0.5593884868216016,
+          "probability_rmse": 0.028195684807047837
+        }
+      }
+    }
+  }
+}
