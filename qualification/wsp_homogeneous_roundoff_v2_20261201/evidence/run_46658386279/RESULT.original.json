@@ -1,0 +1,351 @@
+{
+  "Cargo_commands": 0,
+  "GPU": 0,
+  "Hepta_H49_or_ordered_F64_DP_qualification": false,
+  "P_ALL_tree_cleanup_certification": false,
+  "Runtime_1_95_qualification": false,
+  "automatic_retry": false,
+  "command_cleanup_scope": "SYNCHRONOUS_COMMAND_RETURNED",
+  "compiled_dependency_rlib": {
+    "bytes": 275634,
+    "sha256": "f7af2c92d5a5ea73dba307da866fe9f30b15238cdd5616241175008951995d24"
+  },
+  "compiler_command_files": {
+    "rustc": {
+      "bytes": 647568,
+      "sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0"
+    }
+  },
+  "controls_complete": true,
+  "controls_returned_and_parsed": [
+    {
+      "additional_separate_Work_budget_zero_node_attempts": 0,
+      "name": "controls::literal_ops_encoding_max_and_failure_prefix",
+      "phase": "05_control_1",
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 21129,
+        "sha256": "c88e2d1e8b0aac5113ee20729a9f3b85cab979ae90faf16fb7fc7e1bb17b7d8a"
+      },
+      "test_stdout_and_stderr_retained_without_rewriting": true,
+      "work": {
+        "attempted_units": 3262,
+        "counts": {
+          "circuit_final_admission": 2,
+          "circuit_node_attempt": 18,
+          "dyadic_add": 128,
+          "dyadic_compare": 36,
+          "dyadic_multiply": 46,
+          "integer_add_limbs": 764,
+          "integer_multiply_limb_pairs": 199,
+          "integer_shift_limbs": 2024,
+          "integer_subtract_limbs": 17,
+          "lowering_final_admission": 2,
+          "lowering_node_attempt": 4,
+          "native_binary_op_started": 18,
+          "native_relu_word_select": 4
+        },
+        "limit": 20000000
+      }
+    },
+    {
+      "additional_separate_Work_budget_zero_node_attempts": 0,
+      "name": "controls::strict_gap_near_tie_and_positive_scale",
+      "phase": "05_control_2",
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 31208,
+        "sha256": "d8a6c95c357fd167adaeb7827205d660d7a547f871f77100630d8bdc2e4e6f33"
+      },
+      "test_stdout_and_stderr_retained_without_rewriting": true,
+      "work": {
+        "attempted_units": 1923,
+        "counts": {
+          "DAG_final_admission": 8,
+          "circuit_final_admission": 6,
+          "circuit_node_attempt": 14,
+          "dyadic_add": 102,
+          "dyadic_compare": 77,
+          "dyadic_multiply": 25,
+          "integer_add_limbs": 188,
+          "integer_multiply_limb_pairs": 29,
+          "integer_shift_limbs": 1354,
+          "integer_subtract_limbs": 59,
+          "native_binary_op_started": 4,
+          "nonnegative_DAG_loss_state": 8,
+          "point_action_decision": 8,
+          "public_exact_reference_action": 16,
+          "upper_ratio": 25
+        },
+        "limit": 20000000
+      }
+    },
+    {
+      "additional_separate_Work_budget_zero_node_attempts": 2,
+      "name": "controls::nonstochastic_global_loss_and_refusals",
+      "phase": "05_control_3",
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 14782,
+        "sha256": "e7e606192f16793e27f62d3da461ee8c3f6fea0cf031a21260d7a97c379bead0"
+      },
+      "test_stdout_and_stderr_retained_without_rewriting": true,
+      "work": {
+        "attempted_units": 1236,
+        "counts": {
+          "DAG_final_admission": 2,
+          "circuit_final_admission": 2,
+          "circuit_node_attempt": 6,
+          "dyadic_add": 31,
+          "dyadic_compare": 28,
+          "dyadic_multiply": 15,
+          "integer_add_limbs": 513,
+          "integer_multiply_limb_pairs": 12,
+          "integer_shift_limbs": 591,
+          "nonnegative_DAG_loss_edge": 2,
+          "nonnegative_DAG_loss_state": 4,
+          "point_action_decision": 4,
+          "public_exact_reference_action": 12,
+          "public_exact_reference_edge": 4,
+          "upper_ratio": 10
+        },
+        "limit": 20000000
+      }
+    }
+  ],
+  "cost_includes_compiler_observation_build_controls": true,
+  "cost_prefix": {
+    "controlled_CPU_seconds": 2.3145466889999997,
+    "self_CPU_seconds": 0.036881688999999995,
+    "waited_child_CPU_seconds": 2.277665,
+    "wall_seconds": 4.059523865999999
+  },
+  "external_model_or_DAG_source_authority": false,
+  "failure": null,
+  "model_downloads": 0,
+  "phases": [
+    {
+      "after": {
+        "controlled_CPU_seconds": 0.023855712999999994,
+        "self_CPU_seconds": 0.0059707129999999956,
+        "waited_child_CPU_seconds": 0.017884999999999998,
+        "wall_seconds": 0.12822803599999943
+      },
+      "argv": [
+        "/home/runner/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc",
+        "--version",
+        "--verbose"
+      ],
+      "before": {
+        "controlled_CPU_seconds": 0.004599671999999999,
+        "self_CPU_seconds": 0.004599671999999999,
+        "waited_child_CPU_seconds": 0.0,
+        "wall_seconds": 0.012146909999998456
+      },
+      "command_CPU_soft_limit": 5,
+      "command_wall_limit": 10,
+      "exit_code": 0,
+      "finished": true,
+      "known_native_leaf": false,
+      "name": "01_rustc",
+      "single_file_limit_bytes": 134217728,
+      "started": true
+    },
+    {
+      "after": {
+        "controlled_CPU_seconds": 0.5824146179999999,
+        "self_CPU_seconds": 0.010237617999999997,
+        "waited_child_CPU_seconds": 0.5721769999999999,
+        "wall_seconds": 1.9506313789999972
+      },
+      "argv": [
+        "/home/runner/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2024",
+        "--target=x86_64-unknown-linux-gnu",
+        "-Copt-level=3",
+        "-Ccodegen-units=1",
+        "-Clto=off",
+        "-Cdebug-assertions=off",
+        "-Coverflow-checks=off",
+        "-Cdebuginfo=0",
+        "-Cpanic=unwind",
+        "--emit=link",
+        "--crate-name",
+        "hepta_homogeneous_belief_circuit_public",
+        "--crate-type=rlib",
+        "/home/runner/work/_temp/hepta-homogeneous-roundoff-v2-once/artifact/source/qualification/wsp_homogeneous_belief_circuit_20261201/src/lib.rs",
+        "-o",
+        "/home/runner/work/_temp/hepta-homogeneous-roundoff-v2-once/build/libhepta_homogeneous_belief_circuit_public.rlib"
+      ],
+      "before": {
+        "controlled_CPU_seconds": 0.024958011999999995,
+        "self_CPU_seconds": 0.007073011999999997,
+        "waited_child_CPU_seconds": 0.017884999999999998,
+        "wall_seconds": 0.1307416549999978
+      },
+      "command_CPU_soft_limit": 90,
+      "command_wall_limit": 180,
+      "exit_code": 0,
+      "finished": true,
+      "known_native_leaf": false,
+      "name": "02_build_dependency",
+      "single_file_limit_bytes": 134217728,
+      "started": true
+    },
+    {
+      "after": {
+        "controlled_CPU_seconds": 2.2860104740000002,
+        "self_CPU_seconds": 0.015399473999999996,
+        "waited_child_CPU_seconds": 2.270611,
+        "wall_seconds": 4.024505599999998
+      },
+      "argv": [
+        "/home/runner/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2024",
+        "--target=x86_64-unknown-linux-gnu",
+        "-Copt-level=3",
+        "-Ccodegen-units=1",
+        "-Clto=off",
+        "-Cdebug-assertions=off",
+        "-Coverflow-checks=off",
+        "-Cdebuginfo=0",
+        "-Cpanic=unwind",
+        "--emit=link",
+        "--crate-name",
+        "hepta_homogeneous_roundoff_public",
+        "--test",
+        "/home/runner/work/_temp/hepta-homogeneous-roundoff-v2-once/artifact/source/qualification/wsp_homogeneous_roundoff_20261201/src/lib.rs",
+        "--extern",
+        "hepta_homogeneous_belief_circuit_public=/home/runner/work/_temp/hepta-homogeneous-roundoff-v2-once/build/libhepta_homogeneous_belief_circuit_public.rlib",
+        "-o",
+        "/home/runner/work/_temp/hepta-homogeneous-roundoff-v2-once/build/roundoff-public-tests"
+      ],
+      "before": {
+        "controlled_CPU_seconds": 0.583641267,
+        "self_CPU_seconds": 0.011464267,
+        "waited_child_CPU_seconds": 0.5721769999999999,
+        "wall_seconds": 1.9529418429999978
+      },
+      "command_CPU_soft_limit": 90,
+      "command_wall_limit": 178.17774044,
+      "exit_code": 0,
+      "finished": true,
+      "known_native_leaf": false,
+      "name": "03_build_tests",
+      "single_file_limit_bytes": 134217728,
+      "started": true
+    },
+    {
+      "after": {
+        "controlled_CPU_seconds": 2.303001994,
+        "self_CPU_seconds": 0.029884993999999998,
+        "waited_child_CPU_seconds": 2.273117,
+        "wall_seconds": 4.045003552999997
+      },
+      "argv": [
+        "/home/runner/work/_temp/hepta-homogeneous-roundoff-v2-once/artifact/CONTROL_TEST.elf",
+        "controls::literal_ops_encoding_max_and_failure_prefix",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "before": {
+        "controlled_CPU_seconds": 2.2993195710000003,
+        "self_CPU_seconds": 0.028708571000000002,
+        "waited_child_CPU_seconds": 2.270611,
+        "wall_seconds": 4.0413040959999975
+      },
+      "command_CPU_soft_limit": 10,
+      "command_wall_limit": 20,
+      "exit_code": 0,
+      "finished": true,
+      "known_native_leaf": true,
+      "name": "05_control_1",
+      "single_file_limit_bytes": 134217728,
+      "started": true
+    },
+    {
+      "after": {
+        "controlled_CPU_seconds": 2.307492352,
+        "self_CPU_seconds": 0.03210635199999999,
+        "waited_child_CPU_seconds": 2.275386,
+        "wall_seconds": 4.050289212999999
+      },
+      "argv": [
+        "/home/runner/work/_temp/hepta-homogeneous-roundoff-v2-once/artifact/CONTROL_TEST.elf",
+        "controls::strict_gap_near_tie_and_positive_scale",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "before": {
+        "controlled_CPU_seconds": 2.30415985,
+        "self_CPU_seconds": 0.031042849999999997,
+        "waited_child_CPU_seconds": 2.273117,
+        "wall_seconds": 4.047033931999998
+      },
+      "command_CPU_soft_limit": 10,
+      "command_wall_limit": 20,
+      "exit_code": 0,
+      "finished": true,
+      "known_native_leaf": true,
+      "name": "05_control_2",
+      "single_file_limit_bytes": 134217728,
+      "started": true
+    },
+    {
+      "after": {
+        "controlled_CPU_seconds": 2.3118523509999998,
+        "self_CPU_seconds": 0.03418735099999999,
+        "waited_child_CPU_seconds": 2.277665,
+        "wall_seconds": 4.055551648999998
+      },
+      "argv": [
+        "/home/runner/work/_temp/hepta-homogeneous-roundoff-v2-once/artifact/CONTROL_TEST.elf",
+        "controls::nonstochastic_global_loss_and_refusals",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "before": {
+        "controlled_CPU_seconds": 2.308347249,
+        "self_CPU_seconds": 0.032961249,
+        "waited_child_CPU_seconds": 2.275386,
+        "wall_seconds": 4.0519172019999985
+      },
+      "command_CPU_soft_limit": 10,
+      "command_wall_limit": 20,
+      "exit_code": 0,
+      "finished": true,
+      "known_native_leaf": true,
+      "name": "05_control_3",
+      "single_file_limit_bytes": 134217728,
+      "started": true
+    }
+  ],
+  "pointwise_observed_binary_residual_scope": true,
+  "private_inputs": 0,
+  "production_adoption": false,
+  "random_draws": 0,
+  "schema": "hepta-homogeneous-roundoff-native-control-result-v2",
+  "tail_after_report_unmeasured": true,
+  "test_ELF": {
+    "bytes": 7384504,
+    "sha256": "3cabba9521d9991c80053fb99b3ac13a9868134b3791f6d52faf79c61f8891f6"
+  },
+  "toolchain_install_commands": 0,
+  "training_calls": 0,
+  "whole_domain_IEEE_or_RNE_word_oracle_certificate": false
+}

@@ -1,0 +1,263 @@
+{
+  "schema": "hepta-homogeneous-roundoff-v2-public-summary-v1",
+  "status": "THREE_PUBLIC_CONTROLS_PASS_FULL_BYTE_READBACK_COMPLETE",
+  "official": {
+    "run_id": 46658386279,
+    "job_id": 142680942041,
+    "run_number": 1,
+    "run_attempt": 1,
+    "conclusion": "success",
+    "execution_source": "f03702842493132ecd3908731f1195acd81917b1",
+    "frozen_commit": "7a5047c6c60666ea671b3e7a43389efd07e3636d",
+    "protocol": {
+      "bytes": 15721,
+      "sha256": "a71f6fe9138377e7c2e8113b44df7f785f49382fcc4af6046d15a9acf2e45f1a"
+    }
+  },
+  "scope": "actual public FP32/FP64 pointwise dyadic error/control assertions in one explicit installed-Rust1.100 profile; no private model, H49, production or Hepta quality claim",
+  "tests": [
+    {
+      "name": "controls::literal_ops_encoding_max_and_failure_prefix",
+      "status": "PASS",
+      "stdout": {
+        "bytes": 21129,
+        "sha256": "c88e2d1e8b0aac5113ee20729a9f3b85cab979ae90faf16fb7fc7e1bb17b7d8a"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "work": {
+        "attempted_units": 3262,
+        "counts": {
+          "circuit_final_admission": 2,
+          "circuit_node_attempt": 18,
+          "dyadic_add": 128,
+          "dyadic_compare": 36,
+          "dyadic_multiply": 46,
+          "integer_add_limbs": 764,
+          "integer_multiply_limb_pairs": 199,
+          "integer_shift_limbs": 2024,
+          "integer_subtract_limbs": 17,
+          "lowering_final_admission": 2,
+          "lowering_node_attempt": 4,
+          "native_binary_op_started": 18,
+          "native_relu_word_select": 4
+        },
+        "limit": 20000000
+      },
+      "extra_zero_budget_attempts": 0
+    },
+    {
+      "name": "controls::strict_gap_near_tie_and_positive_scale",
+      "status": "PASS",
+      "stdout": {
+        "bytes": 31208,
+        "sha256": "d8a6c95c357fd167adaeb7827205d660d7a547f871f77100630d8bdc2e4e6f33"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "work": {
+        "attempted_units": 1923,
+        "counts": {
+          "DAG_final_admission": 8,
+          "circuit_final_admission": 6,
+          "circuit_node_attempt": 14,
+          "dyadic_add": 102,
+          "dyadic_compare": 77,
+          "dyadic_multiply": 25,
+          "integer_add_limbs": 188,
+          "integer_multiply_limb_pairs": 29,
+          "integer_shift_limbs": 1354,
+          "integer_subtract_limbs": 59,
+          "native_binary_op_started": 4,
+          "nonnegative_DAG_loss_state": 8,
+          "point_action_decision": 8,
+          "public_exact_reference_action": 16,
+          "upper_ratio": 25
+        },
+        "limit": 20000000
+      },
+      "extra_zero_budget_attempts": 0
+    },
+    {
+      "name": "controls::nonstochastic_global_loss_and_refusals",
+      "status": "PASS",
+      "stdout": {
+        "bytes": 14782,
+        "sha256": "e7e606192f16793e27f62d3da461ee8c3f6fea0cf031a21260d7a97c379bead0"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "work": {
+        "attempted_units": 1236,
+        "counts": {
+          "DAG_final_admission": 2,
+          "circuit_final_admission": 2,
+          "circuit_node_attempt": 6,
+          "dyadic_add": 31,
+          "dyadic_compare": 28,
+          "dyadic_multiply": 15,
+          "integer_add_limbs": 513,
+          "integer_multiply_limb_pairs": 12,
+          "integer_shift_limbs": 591,
+          "nonnegative_DAG_loss_edge": 2,
+          "nonnegative_DAG_loss_state": 4,
+          "point_action_decision": 4,
+          "public_exact_reference_action": 12,
+          "public_exact_reference_edge": 4,
+          "upper_ratio": 10
+        },
+        "limit": 20000000
+      },
+      "extra_zero_budget_attempts": 2
+    }
+  ],
+  "observed_source_census": {
+    "native_returned_words": 26,
+    "native_binary_returns": 22,
+    "relu_word_selection_returns": 4,
+    "expected_nonfinite_return_words": 2,
+    "completed_circuit_points": 10,
+    "failed_circuit_prefixes": 4,
+    "completed_DAG_certificates": 10,
+    "failed_DAG_prefixes": 6,
+    "exact_reference_action_attempts": 28,
+    "main_Work_units": 6421,
+    "main_Work_counts": {
+      "DAG_final_admission": 10,
+      "circuit_final_admission": 10,
+      "circuit_node_attempt": 38,
+      "dyadic_add": 261,
+      "dyadic_compare": 141,
+      "dyadic_multiply": 86,
+      "integer_add_limbs": 1465,
+      "integer_multiply_limb_pairs": 240,
+      "integer_shift_limbs": 3969,
+      "integer_subtract_limbs": 76,
+      "lowering_final_admission": 2,
+      "lowering_node_attempt": 4,
+      "native_binary_op_started": 22,
+      "native_relu_word_select": 4,
+      "nonnegative_DAG_loss_edge": 2,
+      "nonnegative_DAG_loss_state": 12,
+      "point_action_decision": 12,
+      "public_exact_reference_action": 28,
+      "public_exact_reference_edge": 4,
+      "upper_ratio": 35
+    },
+    "additional_separate_budget_zero_attempts": 2
+  },
+  "meaningful_assertions": [
+    "Both formats executed separately observed multiply/add/subtract; signed zero and subnormal observations were retained; actual local residual stayed within the declared dyadic allowance on accepted operations.",
+    "Nonzero input/coefficient errors and the three-operation max implementation were covered. The deliberately overflowing subtraction preserved its returned nonfinite word and refused the candidate circuit.",
+    "Near tie and strict boundary equality were NotCertified; a strict far gap was StrictCertified; positive common scale and zero-scale refusal were exercised.",
+    "The supplied nonstochastic DAG with edge weight two yielded the expected loss recurrence; unrelated Qstar values and negative edges were refused before authority.",
+    "Two independent zero-budget Work objects preserved the first attempted node and produced no native observation."
+  ],
+  "compiler": {
+    "Cargo_invoked": false,
+    "Cargo_manifests_authenticated_but_not_executed": true,
+    "Runtime_1_95_ABI_or_production_qualification": false,
+    "rustc": {
+      "bytes": 647568,
+      "sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0"
+    },
+    "rustc_verbose": "rustc 1.100.0 (0ef1bc386 2026-11-09)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0\nLLVM version: 23.1.5\n",
+    "rustc_version_stdout": {
+      "bytes": 198,
+      "sha256": "be69adad9137eaa0bdac1dd07e2fe286b1831fc8bad193ea27806ca0c7c8e7c6"
+    },
+    "standalone_public_profile": "direct-installed-rust-1.100.0",
+    "whole_toolchain_dependency_closure_certified": false
+  },
+  "test_ELF": {
+    "bytes": 7384504,
+    "sha256": "3cabba9521d9991c80053fb99b3ac13a9868134b3791f6d52faf79c61f8891f6"
+  },
+  "dependency_rlib": {
+    "bytes": 275634,
+    "sha256": "f7af2c92d5a5ea73dba307da866fe9f30b15238cdd5616241175008951995d24"
+  },
+  "work_exclusions": {
+    "toolchain_installs": 0,
+    "Cargo_commands": 0,
+    "old_dependency_controls": 0,
+    "old_Compiler_calls": 0,
+    "private_input_reads": 0,
+    "model_downloads": 0,
+    "neural_forwards": 0,
+    "neural_backwards": 0,
+    "training": 0,
+    "fresh_entropy": 0,
+    "production_service_calls": 0
+  },
+  "cost": {
+    "final_observed": {
+      "controlled_CPU_seconds": 2.566235936,
+      "self_CPU_seconds": 0.288570936,
+      "waited_child_CPU_seconds": 2.277665,
+      "wall_seconds": 4.31297301
+    },
+    "limit_CPU_seconds": 200,
+    "limit_wall_seconds": 420,
+    "observed_budget_passed": true,
+    "phase_costs_nested_not_added": true,
+    "final_receipt_write_stdout_upload_job_exit_tail": "UNKNOWN",
+    "independent_byte_readback": {
+      "CPU_seconds": 0.167920121,
+      "wall_seconds": 0.9490480469976319,
+      "not_scientific_reexecution": true
+    },
+    "transport_cpu_separate": 0.018471815999999985,
+    "Git_API_and_upload_CPU": "UNKNOWN"
+  },
+  "cleanup_scope": "SYNCHRONOUS_COMMAND_RETURNED",
+  "P_ALL_tree_cleanup_certification": false,
+  "artifact": {
+    "outer": {
+      "bytes": 2210832,
+      "sha256": "50f897856be2534b3f49ddb92d501b1f08d0489128d90259f4fc30eaadfc85ec"
+    },
+    "inner": {
+      "bytes": 2209686,
+      "sha256": "7562add4f92fe8a6f0a80ca483f5ade3e647a604462a8cea182486aa0bb0dc41"
+    },
+    "outer_members": 2,
+    "inner_members": 52,
+    "CRC_all_members_verified": true,
+    "manifest_exact_coverage": true,
+    "admitted_source_files": 13,
+    "independent_readback": {
+      "bytes": 9321,
+      "sha256": "895993d5f3316ec58228f83979410b4772d745021ca0b3249cb0a3010ff27547"
+    }
+  },
+  "limitations": {
+    "pointwise_local_residual_not_full_integer_RNE_word_oracle": true,
+    "whole_domain_IEEE_certificate": false,
+    "external_model_or_DAG_source_authority": false,
+    "old_H49_numeric_qualification": false,
+    "Hepta_NDU_improvement": false,
+    "Runtime_1_95_qualification": false,
+    "whole_compiler_dependency_closure_certified": false,
+    "unbounded_or_stochastic_row_sum_assumption": false,
+    "private_publication_or_fault_experiment": false
+  },
+  "original_v1_failure": {
+    "run_id": 46651456523,
+    "job_id": 142656462708,
+    "evidence_commit": "a604607e19bc54123db36d857ef616d83fa167ef",
+    "conclusion": "failure",
+    "builds": 0,
+    "controls": 0,
+    "underlying_setup_cause": "UNOBSERVED",
+    "old_identity_unchanged": true,
+    "not_counted_as_PASS": true
+  },
+  "next_scope": "a source-level mapping to the actual 33-mass/85-feature semantics is still required; these fixtures do not close that bridge"
+}

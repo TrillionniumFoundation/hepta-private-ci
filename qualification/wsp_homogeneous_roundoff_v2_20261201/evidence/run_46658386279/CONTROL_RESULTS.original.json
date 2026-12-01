@@ -1,0 +1,138 @@
+{
+  "expected_nonfinite_return_words": 2,
+  "extra_separate_budget_zero_node_attempts": 2,
+  "native_returned_words": 26,
+  "old_compiler_calls": 0,
+  "old_dependency_controls": 0,
+  "source_counts_are_not_CPU_costs": true,
+  "summed_main_Work_counts": {
+    "DAG_final_admission": 10,
+    "circuit_final_admission": 10,
+    "circuit_node_attempt": 38,
+    "dyadic_add": 261,
+    "dyadic_compare": 141,
+    "dyadic_multiply": 86,
+    "integer_add_limbs": 1465,
+    "integer_multiply_limb_pairs": 240,
+    "integer_shift_limbs": 3969,
+    "integer_subtract_limbs": 76,
+    "lowering_final_admission": 2,
+    "lowering_node_attempt": 4,
+    "native_binary_op_started": 22,
+    "native_relu_word_select": 4,
+    "nonnegative_DAG_loss_edge": 2,
+    "nonnegative_DAG_loss_state": 12,
+    "point_action_decision": 12,
+    "public_exact_reference_action": 28,
+    "public_exact_reference_edge": 4,
+    "upper_ratio": 35
+  },
+  "tests": [
+    {
+      "additional_separate_Work_budget_zero_node_attempts": 0,
+      "name": "controls::literal_ops_encoding_max_and_failure_prefix",
+      "phase": "05_control_1",
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 21129,
+        "sha256": "c88e2d1e8b0aac5113ee20729a9f3b85cab979ae90faf16fb7fc7e1bb17b7d8a"
+      },
+      "test_stdout_and_stderr_retained_without_rewriting": true,
+      "work": {
+        "attempted_units": 3262,
+        "counts": {
+          "circuit_final_admission": 2,
+          "circuit_node_attempt": 18,
+          "dyadic_add": 128,
+          "dyadic_compare": 36,
+          "dyadic_multiply": 46,
+          "integer_add_limbs": 764,
+          "integer_multiply_limb_pairs": 199,
+          "integer_shift_limbs": 2024,
+          "integer_subtract_limbs": 17,
+          "lowering_final_admission": 2,
+          "lowering_node_attempt": 4,
+          "native_binary_op_started": 18,
+          "native_relu_word_select": 4
+        },
+        "limit": 20000000
+      }
+    },
+    {
+      "additional_separate_Work_budget_zero_node_attempts": 0,
+      "name": "controls::strict_gap_near_tie_and_positive_scale",
+      "phase": "05_control_2",
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 31208,
+        "sha256": "d8a6c95c357fd167adaeb7827205d660d7a547f871f77100630d8bdc2e4e6f33"
+      },
+      "test_stdout_and_stderr_retained_without_rewriting": true,
+      "work": {
+        "attempted_units": 1923,
+        "counts": {
+          "DAG_final_admission": 8,
+          "circuit_final_admission": 6,
+          "circuit_node_attempt": 14,
+          "dyadic_add": 102,
+          "dyadic_compare": 77,
+          "dyadic_multiply": 25,
+          "integer_add_limbs": 188,
+          "integer_multiply_limb_pairs": 29,
+          "integer_shift_limbs": 1354,
+          "integer_subtract_limbs": 59,
+          "native_binary_op_started": 4,
+          "nonnegative_DAG_loss_state": 8,
+          "point_action_decision": 8,
+          "public_exact_reference_action": 16,
+          "upper_ratio": 25
+        },
+        "limit": 20000000
+      }
+    },
+    {
+      "additional_separate_Work_budget_zero_node_attempts": 2,
+      "name": "controls::nonstochastic_global_loss_and_refusals",
+      "phase": "05_control_3",
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 14782,
+        "sha256": "e7e606192f16793e27f62d3da461ee8c3f6fea0cf031a21260d7a97c379bead0"
+      },
+      "test_stdout_and_stderr_retained_without_rewriting": true,
+      "work": {
+        "attempted_units": 1236,
+        "counts": {
+          "DAG_final_admission": 2,
+          "circuit_final_admission": 2,
+          "circuit_node_attempt": 6,
+          "dyadic_add": 31,
+          "dyadic_compare": 28,
+          "dyadic_multiply": 15,
+          "integer_add_limbs": 513,
+          "integer_multiply_limb_pairs": 12,
+          "integer_shift_limbs": 591,
+          "nonnegative_DAG_loss_edge": 2,
+          "nonnegative_DAG_loss_state": 4,
+          "point_action_decision": 4,
+          "public_exact_reference_action": 12,
+          "public_exact_reference_edge": 4,
+          "upper_ratio": 10
+        },
+        "limit": 20000000
+      }
+    }
+  ]
+}
