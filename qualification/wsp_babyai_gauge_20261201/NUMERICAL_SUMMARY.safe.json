@@ -1,0 +1,367 @@
+{
+  "schema": "hepta.babyai.channel_gauge.aggregate.v1",
+  "date": "2026-12-01",
+  "source_sha256": "0af2faf0f1345194d9b2b2c6285286e4b3fca9da7e29577058d3a5230a582207",
+  "protocol_sha256": "a96671e90092e6fbce4de0de4bd06c704e9cb70ab4e57a05dc7ef8685267e908",
+  "qualification_result_sha256": "52b154395f2e9749e0e87af95ba95eb15fc2dbd9df55de1b5be48390b6e5beda",
+  "development_result_sha256": "06075c6ac814a865601854738d7f38143750002f121bb198799e9c97d3774267",
+  "rule": {
+    "channel": 59,
+    "k": 4,
+    "scale": 16,
+    "changed_F32_words": 16387,
+    "only_changed_tensors": [
+      {
+        "tensor": "conv2.weight",
+        "words": 2
+      },
+      {
+        "tensor": "fc.weight",
+        "words": 16384
+      },
+      {
+        "tensor": "film2.bias",
+        "words": 1
+      }
+    ]
+  },
+  "F32_inverse": {
+    "changed_words": 16387,
+    "changes": [
+      {
+        "after_tensor_sha256": "44f1a4e4025d5149c0e59451716fe166cd8dba7d541255fa43bb1c0b2dbe8dc4",
+        "before_tensor_sha256": "5d0692c0265dfdac8fd1a7dea49f1f37602b329099bf509698f80e1909e43149",
+        "changed_words": 2,
+        "key": "p04",
+        "shape": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "tensor": "conv2.weight"
+      },
+      {
+        "after_tensor_sha256": "cf788b0b28ffd99b6206227e16f0b7f89aca4331994817463018fa8a8d3729e6",
+        "before_tensor_sha256": "ec5e439899ff097a61e2216dfef9242b9ff206328d6d56eeb53ac5d0a7c6fce6",
+        "changed_words": 16384,
+        "key": "p06",
+        "shape": [
+          256,
+          4096
+        ],
+        "tensor": "fc.weight"
+      },
+      {
+        "after_tensor_sha256": "4ebd6fad99fa7289f1b121921c35ceb8822840524e267ec990b37e56ba3a053b",
+        "before_tensor_sha256": "66c530b61ebdc4fcc71f733c70feee7b07f726800a33620cfffd1fc53a06368d",
+        "changed_words": 1,
+        "key": "p09",
+        "shape": [
+          128
+        ],
+        "tensor": "film2.bias"
+      }
+    ],
+    "gauge_archive": {
+      "bytes": 4612300,
+      "sha256": "c5a6bf071e0227244b049c2a796ea0725c9c3091714cc4fcb82de230f97561ce"
+    },
+    "gauge_canonical_sha256": "c48cf992e7a73c0fe4aa76234aac32ce620353c3c46bdacd8f1f0b970234a23f",
+    "inverse_all20_tensor_F32_words_equal": true,
+    "inverse_archive": {
+      "bytes": 4612300,
+      "sha256": "ff813b2d2e245706129f855970dcb7317a2a2d2476a9efd32f8be99aa9348bf8"
+    },
+    "inverse_archive_bytes_equal_original": true,
+    "no_original_file_overwrite": true,
+    "not_global_F32_word_theorem": true,
+    "original_canonical_sha256": "43fc68d6d913bc60d917c665a59833b529231fd4cd284cbd3036477d5116f9ad",
+    "original_checkpoint_sha256": "ff813b2d2e245706129f855970dcb7317a2a2d2476a9efd32f8be99aa9348bf8",
+    "patch_archive": {
+      "bytes": 143958,
+      "sha256": "5ed82d967611915ca266d5e199afbef9bd135c2a8efbfaa0209e73089c42d40a"
+    },
+    "real_identity_proved": "FiLM2 channel59 positive scale16 + inverse64 fc columns, pre-LN real values unchanged"
+  },
+  "probe_summary": {
+    "actual_F32_bitwise": true,
+    "changed_words": 16387,
+    "eligible_development": {
+      "base_t16": true,
+      "base_t32": true,
+      "gauge_storage16_t32": true,
+      "gauge_t16": false,
+      "gauge_t32": true,
+      "published_t32": true
+    },
+    "gauge_F16_parameter_nonfinite": 0,
+    "inverse_all_words": true,
+    "reference_bitwise": true
+  },
+  "dev_summary": {
+    "actual_F32_pair": {
+      "new": {
+        "CPU_seconds": 0.2926635080000004,
+        "all_outcome_fields_equal_reference": true,
+        "broken_vs_reference": 0,
+        "episodes": 128,
+        "fixed_vs_reference": 0,
+        "gauge_trajectory_confirmed_by_every_action": true,
+        "observed_F32_word_invariance": true,
+        "reference_successes": 127,
+        "status": "COMPLETE",
+        "successes": 127,
+        "total_actions": 871,
+        "wall_seconds": 0.29355570700136013
+      },
+      "old": {
+        "CPU_seconds": 0.26314394099999916,
+        "all_outcome_fields_equal_reference": true,
+        "broken_vs_reference": 0,
+        "episodes": 128,
+        "fixed_vs_reference": 0,
+        "gauge_trajectory_confirmed_by_every_action": true,
+        "observed_F32_word_invariance": true,
+        "reference_successes": 127,
+        "status": "COMPLETE",
+        "successes": 127,
+        "total_actions": 744,
+        "wall_seconds": 0.26396714700968005
+      }
+    },
+    "base_t16": {
+      "new": {
+        "CPU_seconds": 3.814037079000002,
+        "all_outcome_fields_equal_reference": true,
+        "broken_vs_reference": 0,
+        "episodes": 128,
+        "fixed_vs_reference": 0,
+        "reference_successes": 0,
+        "status": "COMPLETE",
+        "successes": 0,
+        "total_actions": 8192,
+        "wall_seconds": 3.81477542698849
+      },
+      "old": {
+        "CPU_seconds": 0.40714247299999684,
+        "all_outcome_fields_equal_reference": true,
+        "broken_vs_reference": 0,
+        "episodes": 128,
+        "fixed_vs_reference": 0,
+        "reference_successes": 127,
+        "status": "COMPLETE",
+        "successes": 127,
+        "total_actions": 744,
+        "wall_seconds": 0.4089318030164577
+      }
+    },
+    "base_t32": {
+      "new": {
+        "CPU_seconds": 1.6106117130000008,
+        "all_outcome_fields_equal_reference": true,
+        "broken_vs_reference": 0,
+        "episodes": 128,
+        "fixed_vs_reference": 0,
+        "reference_successes": 0,
+        "status": "COMPLETE",
+        "successes": 0,
+        "total_actions": 8192,
+        "wall_seconds": 1.6112095970020164
+      },
+      "old": {
+        "CPU_seconds": 0.4476459179999992,
+        "all_outcome_fields_equal_reference": true,
+        "broken_vs_reference": 0,
+        "episodes": 128,
+        "fixed_vs_reference": 0,
+        "reference_successes": 127,
+        "status": "COMPLETE",
+        "successes": 127,
+        "total_actions": 744,
+        "wall_seconds": 0.20387704999302514
+      }
+    },
+    "gauge_storage16_t32": {
+      "new": {
+        "CPU_seconds": 0.20768829400000044,
+        "all_outcome_fields_equal_reference": true,
+        "broken_vs_reference": 0,
+        "episodes": 128,
+        "fixed_vs_reference": 0,
+        "reference_successes": 127,
+        "status": "COMPLETE",
+        "successes": 127,
+        "total_actions": 871,
+        "wall_seconds": 0.20846030898974277
+      },
+      "old": {
+        "CPU_seconds": 0.19138420300000192,
+        "all_outcome_fields_equal_reference": true,
+        "broken_vs_reference": 0,
+        "episodes": 128,
+        "fixed_vs_reference": 0,
+        "reference_successes": 127,
+        "status": "COMPLETE",
+        "successes": 127,
+        "total_actions": 744,
+        "wall_seconds": 0.1918467929936014
+      }
+    },
+    "gauge_t16": {
+      "new_rollouts": 0,
+      "status": "PROBE_NONFINITE_REJECTED"
+    },
+    "reference_pair": {
+      "new": {
+        "CPU_seconds": 7.756991509000001,
+        "all_outcome_fields_equal_reference": true,
+        "broken_vs_reference": 0,
+        "episodes": 128,
+        "fixed_vs_reference": 0,
+        "gauge_trajectory_confirmed_by_every_action": true,
+        "observed_F32_word_invariance": true,
+        "reference_successes": 127,
+        "status": "COMPLETE",
+        "successes": 127,
+        "total_actions": 871,
+        "wall_seconds": 2.009816656005569
+      },
+      "old": {
+        "CPU_seconds": 6.601318547999999,
+        "all_outcome_fields_equal_reference": true,
+        "broken_vs_reference": 0,
+        "episodes": 128,
+        "fixed_vs_reference": 0,
+        "gauge_trajectory_confirmed_by_every_action": true,
+        "observed_F32_word_invariance": true,
+        "reference_successes": 127,
+        "status": "COMPLETE",
+        "successes": 127,
+        "total_actions": 744,
+        "wall_seconds": 1.7324158379924484
+      }
+    }
+  },
+  "F16_storage": {
+    "bytes": 2308702,
+    "sha256": "d9d691363ecf6c29564152433c90b6d09542f91ca3f2a3197c0ec26f2ebc79c1",
+    "quantization_changed_F32_words": 1130687,
+    "lossy": true,
+    "all20_tensors_readback_word_equal": true,
+    "full_F16_execution_supported": false
+  },
+  "full_F16_probe": {
+    "nonfinite_preLN": 8,
+    "nonfinite_postLN": 2048,
+    "rows": [
+      4,
+      10,
+      17,
+      21,
+      24,
+      28,
+      31,
+      36
+    ],
+    "fc_column": 189,
+    "dev_admitted": false
+  },
+  "cost": {
+    "inspection_CPU_seconds": 0.144951487,
+    "qualify": {
+      "CPU_seconds": 3.3381570070000004,
+      "max_rss_kib": 401172,
+      "wall_seconds": 2.384668824990513
+    },
+    "dev": {
+      "CPU_seconds": 23.264744002999997,
+      "max_rss_kib": 408004,
+      "wall_seconds": 12.64040706801461
+    },
+    "model_policy_forward_calls": 905,
+    "input_occurrences": 26856,
+    "actual_environment_episode_executions": 1280,
+    "new_independent_worlds": 0,
+    "new_seed_draws": 0,
+    "new_training_steps": 0,
+    "new_model_API_calls": 0,
+    "compiler_update_calls": 0,
+    "storage": {
+      "CPU_seconds": 0.034712113,
+      "wall_seconds": 0.046147505985572934
+    },
+    "archived_range": {
+      "CPU_seconds": 0.041791206,
+      "wall_seconds": 0.04607475799275562
+    }
+  },
+  "common_shift_necessary_test": {
+    "CPU_seconds": 0.041791206,
+    "F16_max_finite": 65504,
+    "RN_finite_cell_width_strict_upper_limit": 131040,
+    "RN_overflow_midpoint": 65520,
+    "artifact_sha256": "c04a4c855195ec4d4b02f8f31c5c5edf8ac2978115710179d52a8831cf14f004",
+    "bad_row_indices": [
+      4,
+      10,
+      17,
+      21,
+      24,
+      28,
+      31,
+      36
+    ],
+    "final1024_accessed": false,
+    "finite_interval_maximum_width": 131008,
+    "maximum_width_row": {
+      "maximum": {
+        "d": "8",
+        "n": "5263633"
+      },
+      "maximum_index": 189,
+      "minimum": {
+        "d": "131072",
+        "n": "-5481345"
+      },
+      "minimum_index": 72,
+      "outside_F16_finite_interval_under_every_common_shift": true,
+      "outside_even_RN_finite_rounding_cell_under_every_common_shift": true,
+      "row": 21,
+      "width": {
+        "d": "131072",
+        "n": "86244844417"
+      },
+      "width_float": 657995.9443435669
+    },
+    "new_model_forwards": 0,
+    "new_seed_draws": 0,
+    "new_training_steps": 0,
+    "new_variants_applied": 0,
+    "original_and_gauge_F32_words_equal": true,
+    "posthoc": true,
+    "schema": "hepta.babyai.archived_preLN_common_shift_necessary_condition.v1",
+    "scope": "exact dyadic range of archived F32 preLN vectors; excludes ideal common translation of those vectors; not a proof for all rounded implementations of a reparameterized network",
+    "shape": [
+      101,
+      256
+    ],
+    "source_sha256": "4c73886046f767bbd7ae270befa32222e9f1fa6d8207f687142dbbcc3b1aca65",
+    "status": "ARCHIVED_VECTOR_COMMON_SHIFT_EXCLUDED",
+    "stronger_RN_bad_row_indices": [
+      4,
+      10,
+      17,
+      21,
+      24,
+      28,
+      31,
+      36
+    ],
+    "wall_seconds": 0.04607475799275562
+  },
+  "final1024_accessed": false,
+  "main_experiment_selection_modified": false,
+  "adopted": false,
+  "scope": "Disclosed existing-development precision diagnostic; reference uses F64 arithmetic then F32 logits; storage16->F32 is distinct from true F16; known algebraic/PTQ symmetry; not a new WSP method or fresh evaluation."
+}

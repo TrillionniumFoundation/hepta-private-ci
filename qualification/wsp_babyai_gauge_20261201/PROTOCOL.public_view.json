@@ -1,0 +1,267 @@
+{
+  "schema": "hepta.babyai.exact_channel_gauge.precision_diagnostic.v1",
+  "experiment_id": "wsp3fa-babyai-gauge-v1",
+  "source_sha256": "0af2faf0f1345194d9b2b2c6285286e4b3fca9da7e29577058d3a5230a582207",
+  "architecture": {
+    "upstream_repository": "https://github.com/Gen-Verse/WeightCode",
+    "upstream_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+    "forward_sha256": "985e5df1a931c3329612be73c7616bb8c4b613bdf8227d6d810822efd34ff6cf",
+    "film_policy_sha256": "599385fa07fb1b323be7c35fa45495d6b1ce8ab3bbb4ebc8dcaf910ec94e39ce",
+    "data_sha256": "78ada8b4d2d47b564d1f0a17fb1132efae2e0894e9c15885e8e72fa366473bc2"
+  },
+  "official_source_pins": {
+    "weightcode/__init__.py": "9e247206295305967dbc4de93ab4332fecf8a56baeb07a98758e8bebaaea62bd",
+    "weightcode/baselines/__init__.py": "1039df924b124700335b25c26bb52362e49e052a26afc10d32abc61794f21e95",
+    "weightcode/baselines/fit/__init__.py": "f3c8485f1d4fcb0dcc88d278aa5f4d005e33a6a9aebfa424a7be44fca27dca4e",
+    "weightcode/baselines/fit/e14refs.py": "46a7b47f13f94d33f10a67ee9d4551e6ba2e0bce816484ac64cea866e0c28ed5",
+    "weightcode/baselines/fit/edits.py": "f9eac25c9500d1f58f003c4086a546ce48bd5b6ff81a4d678c6b599e48451699",
+    "weightcode/baselines/fit/grad.py": "f72ea28c163f7593ec46ab631579c8becba0b39e78bb95a995752380ccf6d023",
+    "weightcode/baselines/fit/runner.py": "c3546e11a912862510ea85338560d696e1bf086c1077b0abdb228ad5caddee72",
+    "weightcode/baselines/fit/torch_forward.py": "4b5e6fdd61b71814815be73c4312e2fa3af6466ebafd983ae4ed4ad56db557cf",
+    "weightcode/baselines/instance_io.py": "f8803b98a95f3ef4320ec1809a2753ff3c4eca15545dc6ea4babecbaf9cde2bc",
+    "weightcode/common/__init__.py": "6d541d1c2db0fd50062e11d1e9e1c942b7b9a9b38cc5fdfdde887f948a9ae0a1",
+    "weightcode/common/identity.py": "716543727e7f9b3ebc1390d1f281a592f624a698da59cbf259a1dfec68df8471",
+    "weightcode/common/paths.py": "44344e2899a8778df2563c12c4439be262a72c8475f62ca01ef5802312841b66",
+    "weightcode/data/__init__.py": "a756f02cfb787d72a579e000ad364e61375332f0bbd4f3fa4bc7cdee4504b678",
+    "weightcode/data/arxiv.py": "70f8a209c480efc49b80233b4a052a4e00fc91c005b1a689c27c98901c344ca8",
+    "weightcode/data/arxiv_classes.py": "79dbd4e7eb8776950aadf47a53593a2d9062e6cf43109fa632adcf377271354d",
+    "weightcode/data/build.py": "48a07cb937ba61e76cca177ecd93bd9016945e24a2b3f398cf8a21cb9d23b0b5",
+    "weightcode/data/colored.py": "2a0b919075967e603d1b9d7f31d7aa47480ad4a7896817b7b2cc1d7116484e0a",
+    "weightcode/data/conditions.py": "e2cea2b1697333dfc897d4cfb845dcb2b9ee5fe9d76e227754f3b06d5213e096",
+    "weightcode/data/e14.py": "78ada8b4d2d47b564d1f0a17fb1132efae2e0894e9c15885e8e72fa366473bc2",
+    "weightcode/data/registry.py": "d609dfd05c6e78aa320f031c5b50d366a077789a6535ebf1578d24c026d320af",
+    "weightcode/data/scan.py": "d13f910391617d353adedb92c02cce5a86a0cf9394c91c407374c7cbbd21007b",
+    "weightcode/data/seqops.py": "ab16cbe22a6152db4e3c6f472bddfc2100b2af25c1fd17981c7ea5afb710e654",
+    "weightcode/data/seqops_build.py": "c9492c28604aac15a57bb030113245fa9ebc2f0a0029ed1ed3c8c11b03e956a7",
+    "weightcode/data/sources.py": "b9c70985e0836ade241a36129c0959bb1af1071fa9cfd81a0db59fc8ae4646f7",
+    "weightcode/data/splits.py": "df8b7d27cc9e0911ddea18dae239cca35c256e5bcf3ef368a22496ca7f9f5628",
+    "weightcode/data/store.py": "b8b07bd77266f0fa4c9842766a520d8897fc61631063b0bf690deb52f490837b",
+    "weightcode/evalkit/__init__.py": "68f9965a008e99142492ff9cdb976491948ee11803946cccf8736cf9580ebe79",
+    "weightcode/evalkit/companions.py": "81972f75e938dfa35f0b893f19886abd5304c093ead9f789b1d86b3246f1123e",
+    "weightcode/evalkit/e10.py": "21184a25b707ea14ebfac80e70e2be0d4d314ba8976decba21a095dc20620e93",
+    "weightcode/evalkit/e14.py": "b49488acbce9ceb209d2b3a65311c9e56357e8c455f6b839e62c261fbdacad56",
+    "weightcode/evalkit/evidence.py": "95c6c1515598b76883bb130913978fdd65f4936c25fd2dcd110381cc761d7581",
+    "weightcode/evalkit/fewshot.py": "acd276618792bcfb7140c158a101fb8092b11f11905982caea426d00dfd5413a",
+    "weightcode/evalkit/graphnew.py": "cc36962dbb636fd07dbc3a1e3a22616dba562fbc709fec07fcec9523bc2f1889",
+    "weightcode/evalkit/instances.py": "c073710c32a802ceea3d6a05c3372d222472692c78e9e5deb1a04edfc0280a18",
+    "weightcode/evalkit/metrics.py": "83539171a516b37ea1fd068848d70d8d35af9f2b325d9cae7e51fdb4df8f46f8",
+    "weightcode/evalkit/patch_check.py": "f0d702dc274db6529fcb7b149d07b41749bf2e41f0b0cd2b7e6d2bed48a83ab2",
+    "weightcode/evalkit/scanskill.py": "f7b557e68730b61b9e52625b2fafe4f4e576de02c909dac71e7e496f54c1ec2b",
+    "weightcode/evalkit/seqskill.py": "87b8c179836ac5d17bc268810c1f622ea720b5a0418416c8c85d1977cf08ccd8",
+    "weightcode/evalkit/targets.py": "57431c747e3dbcc791e5c9eb6a86b330f707b4d849600ed0662aefde53cfcf57",
+    "weightcode/models/__init__.py": "2a62b6f8b2a364ae3373ad36c00fdcb16ffb0f654fc379ac748d54c642c36dfd",
+    "weightcode/models/arch.py": "f66f8aebcff3ea9a9b3d8513627035b7c74cfc71e460e9e81f0269d0136c1245",
+    "weightcode/models/cct_autoaug.py": "9d687221e3f92a8ebc474dc8657acbfbf41e28e6cf2cf0f283f30eaeb539a5d4",
+    "weightcode/models/e14_export.py": "5573e0f3d628c6cde51a87baf4055a3ca884b9f5867edccf15e4d9675678be9f",
+    "weightcode/models/e14_policy.py": "599385fa07fb1b323be7c35fa45495d6b1ce8ab3bbb4ebc8dcaf910ec94e39ce",
+    "weightcode/models/export.py": "9444910c0921fb410a83a9c3035d405bb42d3d3dd6373f32ef167b63b9e8acb4",
+    "weightcode/models/forward_gen.py": "58e8d0bca6c22ddc86b49285809b27ef8fe61fa3d60897416ab33e7bd8b51746",
+    "weightcode/models/parity.py": "cb5b3678417bbb972defe88029c87e7b5a18b101866396c3eeabda80716cbc75",
+    "weightcode/models/resnet18native.py": "9011c89088e6c0b16724566a2059c0b3219137dc020afdda933cdf57b33b45fb",
+    "weightcode/models/resnet18up.py": "ddb53f26493dba12ab575c70947b18445925d63ae2eb6167d6707f3ad6876529",
+    "weightcode/models/resnet20.py": "3ccaccf06cee35dc7ea968d9a3a4a4b62553b184114b858ea42fcec0399fe816",
+    "weightcode/models/resnet20a.py": "0e96e6bfd26d61bc890b4e6ba6874284b697d3d1143afef041a215c414329c63",
+    "weightcode/models/spec.py": "2bb72ff9dad6cf1fc91e077bd85608fecf5dd959753f49aab969e1a3d8f69fd8",
+    "weightcode/models/train.py": "2eb44265b4da6e3859589c2a0177e23a09db7b581029ef7d21ac04f1d5fd1d9c",
+    "weightcode/models/transformer.py": "caa13801e2d08cfaa3d7d843d42c37581626de4e26174dd7f80a4aee949656ef",
+    "weightcode/models/vitlite.py": "60557b6fa29bfe1cbedd7acb9a0468e01eb60181674de3c0cf9b889811516d43",
+    "weightcode/patch/__init__.py": "c80bf0cae3959633120a825b13c3622a0b7b06df9231f448b9e757c1cf04966f",
+    "weightcode/patch/describe.py": "6a401685d262915ed4fd3d1abbd4942ce3f77d1780848b641398726056caf8a4",
+    "weightcode/patch/errors.py": "5ff85a962c5f3add41ff0a098b5ed88f3f5fc48b3b2ef90d3a1b63a53899d8e3",
+    "weightcode/patch/executor.py": "a546f1235482d936a27a065c149b0e90948a1e4e9ef1c56bdce112ca2e4b267a",
+    "weightcode/patch/files.py": "52758b13ac24d18cb29bd1f83f5946715f91a9eb3668a64e2f71b4d2b5a59b88",
+    "weightcode/patch/limits.py": "ca0ac521782df526eb3342dd88696e111ea3de63a47cc91d908b6d2b94f7a4c6",
+    "weightcode/patch/ops.py": "9230b418ae27eb8a460ada8a85bfc85ad295e7eb1642f43018f5348a1a060034",
+    "LICENSE": "90ba27dfdbe2a75cfcbf0aeb148b48e521216910c92cba66a5e0c39133f56a86"
+  },
+  "assets": [
+    {
+      "path": "weights/instances/p6ce8ad67/model.npz",
+      "bytes": 4612300,
+      "sha256": "0962af1cef27ac32b119f8a858a7e9fc6061d45a01ca7e4c1f97a71e0ea719e6",
+      "url": "https://huggingface.co/datasets/Boom5426/WeightCode/resolve/4c27541829737b8a4c438634d12792043409706d/weights/instances/p6ce8ad67/model.npz"
+    },
+    {
+      "path": "weights/instances/p6ce8ad67/evidence.npz",
+      "bytes": 171168,
+      "sha256": "d2f35c78ca8d14202f1e81a8ffc660abfb2b78807dad6d6e6d2cf211d306dd96",
+      "url": "https://huggingface.co/datasets/Boom5426/WeightCode/resolve/4c27541829737b8a4c438634d12792043409706d/weights/instances/p6ce8ad67/evidence.npz"
+    },
+    {
+      "path": "weights/instances/p6ce8ad67/forward.py",
+      "bytes": 7253,
+      "sha256": "985e5df1a931c3329612be73c7616bb8c4b613bdf8227d6d810822efd34ff6cf",
+      "url": "https://huggingface.co/datasets/Boom5426/WeightCode/resolve/4c27541829737b8a4c438634d12792043409706d/weights/instances/p6ce8ad67/forward.py"
+    },
+    {
+      "path": "records/sessions/s2502912e3f1b2c04/trial/model_spec.json",
+      "bytes": 8606,
+      "sha256": "20bde59dbe26fcc55bc958fdfaf756ff1af34d5f61b201d7c54ff06af2a6d017",
+      "url": "https://huggingface.co/datasets/Boom5426/WeightCode/resolve/4c27541829737b8a4c438634d12792043409706d/records/sessions/s2502912e3f1b2c04/trial/model_spec.json"
+    },
+    {
+      "path": "weights/session_finals/s2502912e3f1b2c04/model.npz",
+      "bytes": 4612300,
+      "sha256": "ff813b2d2e245706129f855970dcb7317a2a2d2476a9efd32f8be99aa9348bf8",
+      "url": "https://huggingface.co/datasets/Boom5426/WeightCode/resolve/4c27541829737b8a4c438634d12792043409706d/weights/session_finals/s2502912e3f1b2c04/model.npz"
+    },
+    {
+      "path": "records/sessions/s2502912e3f1b2c04/final/pickup_blockfwd_v2.py",
+      "bytes": 24919,
+      "sha256": "aab4dc7a8fc45aab6fdd2a78077315d6f5e5204368ae001688e48f84d2acfbcd",
+      "url": "https://huggingface.co/datasets/Boom5426/WeightCode/resolve/4c27541829737b8a4c438634d12792043409706d/records/sessions/s2502912e3f1b2c04/final/pickup_blockfwd_v2.py"
+    }
+  ],
+  "base_canonical_sha256": "64a68cce87324d1ad44388a73ebad0a54dac9d536bd78ecfdd33e4623eb44662",
+  "published_canonical_sha256": "43fc68d6d913bc60d917c665a59833b529231fd4cd284cbd3036477d5116f9ad",
+  "original_protocol_sha256": "6954e9466ab2f0811ba60bba6300493a6ac1cc7540dac6c5ccfd89f18f4c2fa9",
+  "inspection_result_sha256": "d50f737453d0b45ef99dbe9ff704b3d2ddbad6ccac7826464a6b6943a8eac30f",
+  "rule": {
+    "channel": 59,
+    "exponent": 4,
+    "factor": 16,
+    "channels": 64,
+    "grid_cells": 64,
+    "fc_column_start": 3776,
+    "fc_column_stop": 3840,
+    "incoming": [
+      "conv2.weight[59]",
+      "conv2.bias[59]",
+      "film2.weight[123]",
+      "film2.bias[123]"
+    ],
+    "outgoing": "fc.weight[:,3776:3840]",
+    "unchanged": [
+      "FiLM2 gamma rows",
+      "fc.bias",
+      "LayerNorm affine/epsilon",
+      "head",
+      "all other parameters"
+    ],
+    "expected_changed_word_count": 16387,
+    "expected_finite_half_parameter_max": 65504,
+    "expected_fc_max_after": 41121.15234375,
+    "chosen_without_labels_seeds_or_forwards": true,
+    "no_exponent_search_after_results": true
+  },
+  "probe": {
+    "source": "public evidence.npz",
+    "sha256": "d2f35c78ca8d14202f1e81a8ffc660abfb2b78807dad6d6e6d2cf211d306dd96",
+    "rows": 101,
+    "order": [
+      "x_new 37",
+      "x_old 64"
+    ],
+    "labels_used": false
+  },
+  "development": {
+    "seed_start": 4100000,
+    "seed_count": 128,
+    "missions": [
+      "old",
+      "new"
+    ],
+    "new_seed_draws": 0,
+    "new_independent_worlds": 0,
+    "final1024_accessed": false,
+    "baseline_raw": {
+      "bytes": 41037,
+      "sha256": "5135babe8b100d79a4e150a2937e8e09daf4735fd90cc2164a53697f46f5e5ad"
+    },
+    "published_raw": {
+      "sha256": "2fd460b800a1afc47eb29e22f19087241986d3125c0ac78c85e7357a804c6615"
+    }
+  },
+  "cells": [
+    {
+      "name": "reference_pair",
+      "policy": "original published + gauge",
+      "backend": "pinned NumPy reference, F64 arithmetic then F32 logits",
+      "rollout": "paired outputs on each same existing trajectory; if every argmax agrees, second trajectory follows by induction; otherwise separate gauge replay on that fixed mission"
+    },
+    {
+      "name": "base_t32",
+      "policy": "original base",
+      "backend": "official Torch CPU float32"
+    },
+    {
+      "name": "base_t16",
+      "policy": "original base",
+      "backend": "official Torch CPU float16"
+    },
+    {
+      "name": "published_t32_pair",
+      "policy": "original published + gauge",
+      "backend": "official Torch CPU float32",
+      "rollout": "same paired-output rule"
+    },
+    {
+      "name": "gauge_storage16_t32",
+      "policy": "gauge all parameters rounded to F16 then decoded to F32",
+      "backend": "official Torch CPU float32 arithmetic"
+    },
+    {
+      "name": "gauge_t16",
+      "policy": "gauge",
+      "backend": "official Torch CPU float16"
+    },
+    {
+      "name": "published_t16",
+      "policy": "original published",
+      "backend": "blocked by recorded64 nonfinite F16 parameters; no invalid forward or NaN argmax"
+    }
+  ],
+  "admission": {
+    "all_source_and_data_sha_required": true,
+    "full_model_F32_inverse_word_equality_required": true,
+    "finite_model_parameters_required": true,
+    "probe_critical_stages_and_logits_finite_required_before_dev": true,
+    "finite_logits_required_on_every_dev_call": true,
+    "bitwise_invariance_gate": "all F32 output uint32 words equal; independent from diagnostic tolerance",
+    "diagnostic_tolerance": {
+      "atol": 0.00001,
+      "rtol": 0.000001
+    },
+    "tolerance_is_not_global_error_theorem": true,
+    "quality_no_statistics_or_adoption": true
+  },
+  "environment": {
+    "python_prefix": "3.12.",
+    "numpy": "2.1.3",
+    "torch": "2.11.0+cpu",
+    "torch_threads": 1,
+    "torch_interop_threads": 1,
+    "BLAS_threads": 4,
+    "mkldnn": false,
+    "deterministic_algorithms": true,
+    "device": "cpu"
+  },
+  "budget": {
+    "qualify_cpu_seconds": 90,
+    "dev_cpu_seconds": 600,
+    "qualify_wall_seconds": 180,
+    "dev_wall_seconds": 900,
+    "H_CPUQuota_percent": 400,
+    "H_MemoryMax_bytes": 2147483648,
+    "automatic_replay": false
+  },
+  "cost_accounting": [
+    "read-only inspection separate",
+    "model constructions/parameter conversion separate from forward metrics",
+    "policy forward calls and rows by implementation",
+    "actual environment replay episodes, same-seed reused samples distinguished",
+    "stage hooks include their time in policy-forward CPU",
+    "no gradients/optimizer/compiler/LLM calls"
+  ],
+  "prohibited_changes": [
+    "seed selection",
+    "patch exponent changes after probes",
+    "LayerNorm epsilon adjustment",
+    "third repair variant",
+    "old frozen training selection checkpoints",
+    "cloud02 or03 replay",
+    "new final1024 access"
+  ],
+  "result_scope": "Disclosed development precision/range diagnostic for one deterministic gauge; no fresh holdout, general WSP quality victory, full-F16 success from storage-only tests, or production adoption.",
+  "public_view_note": "Path-redacted view; executed original protocol SHA a96671e90092e6fbce4de0de4bd06c704e9cb70ab4e57a05dc7ef8685267e908 remains in private evidence. This view is not byte-identical to that protocol and not an execution input."
+}
