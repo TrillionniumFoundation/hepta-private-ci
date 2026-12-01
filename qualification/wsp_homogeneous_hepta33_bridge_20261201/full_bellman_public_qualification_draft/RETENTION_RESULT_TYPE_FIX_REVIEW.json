@@ -1,0 +1,87 @@
+{
+  "schema": "hepta33-retention-result-explicit-type-candidate-v1",
+  "status": "SOURCE_ONLY_MINIMAL_FIX_NOT_COMPILED_NOT_EXECUTABLE",
+  "diagnosis": {
+    "observed": "Original rustc complete stderr reports E0282 at retention.rs line540 for std::result::Result<(), _>; line651 error.clone() requires its error type to be known.",
+    "original_compiler_stderr": {
+      "bytes": 1347,
+      "sha256": "015fb49ebb97b31aaeb121e4c7d316a765d07200753fc11acfc6465074600731"
+    },
+    "original_result": {
+      "bytes": 20951,
+      "sha256": "0703ecc876deccd4f7cb0e7eb76ea713ed8802b9fae4ee22b31d5c330d3fc7c6"
+    },
+    "original_frozen_commit": "9e3bbf5e0cb5d90dd462b48b3fc01f3ba87fea0c",
+    "run_id": "46724803538",
+    "job_id": "142919697111",
+    "source_authenticated": true,
+    "compiler_admitted": true,
+    "preparation_command_qualified": true,
+    "failed_build_exit_code": 1,
+    "native_attempted": 0,
+    "reference_attempted": 0,
+    "standalone_ELF": null,
+    "unknown_writer": false,
+    "cleanup_certain": true,
+    "interpretation": "Failed source build with closed original output. No Bellman/native/reference results exist; no quality or new mathematical control result is inferred.",
+    "warning_preserved": "source_interface.rs ABS remains an unused-import warning; it is not changed."
+  },
+  "type_analysis": {
+    "exact_declared_alias": "type CResult<T> = core::result::Result<T, CodecError>;",
+    "exact_error_type": "function_tree::retention::CodecError",
+    "public_function_return": "write_snapshot<W: Write>(...) -> CResult<()>",
+    "inspected_scope": "Entire write_snapshot closure and its post-match, plus CodecError/CResult declarations and helper return types. All fallible shape/emit/put/format functions return CodecError via CResult; writer.flush is explicitly mapped to CodecError::Io.",
+    "before": "let result = (|| {",
+    "after": "let result: CResult<()> = (|| {",
+    "reason": "Make the intended unit-success/CodecError type available when the post-closure error.clone() expression is type-checked. This uses the existing local alias rather than the imported mathematical Error name.",
+    "static_claim_only": "This removes the observed unconstrained local error type. A successful new build is not claimed and further diagnostics are not excluded."
+  },
+  "exact_delta": {
+    "file": "full_bellman_draft/retention.rs",
+    "before": {
+      "bytes": 45486,
+      "sha256": "e79850bb151fe446845edff3a3aec3914bce66000272fd1e1f54ca16c6b811a7"
+    },
+    "after": {
+      "bytes": 45499,
+      "sha256": "ed3b63c6f643d235258ae4d0d26ea0513bea7fc42a31ab5123e13ef06e8aaee7"
+    },
+    "changed_lines": 1,
+    "inserted_text": ": CResult<()>",
+    "no_lines_added_or_removed": true,
+    "inverse_literal_replacement_recovers_every_original_byte": true
+  },
+  "unchanged": {
+    "other_19_scientific_files": true,
+    "source_interface_ABS_warning": true,
+    "all_mathematics": true,
+    "serialized_schema_and_byte_order": true,
+    "fresh_prefix_guards": true,
+    "call_counts_and_limits": true,
+    "all_fixtures": true,
+    "reference_algorithms": true,
+    "owner_and_process_source": true,
+    "workflow_and_original_frozen_protocol": true,
+    "old_failed_attempt_and_evidence": true
+  },
+  "candidate_admission": {
+    "active_branch_created": false,
+    "workflow_triggered": false,
+    "original_frozen_protocol_left_unchanged": "Its original retention source pin deliberately does not admit this candidate. Parent must choose a new controlled identity and freeze matching source/protocol before any authorized execution.",
+    "compilation_or_control_permission_by_this_document": false
+  },
+  "performed": {
+    "whole_original_stderr_read": 1,
+    "whole_original_RESULT_read": 1,
+    "source_text_read_and_hash_only": true,
+    "new_compile": 0,
+    "new_fixture_generation": 0,
+    "native_calls": 0,
+    "reference_calls": 0,
+    "controls": 0,
+    "H": 0,
+    "private_arrays": 0,
+    "DP": 0,
+    "provider": 0
+  }
+}

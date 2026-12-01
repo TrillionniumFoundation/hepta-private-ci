@@ -537,7 +537,7 @@ pub fn write_snapshot<W: Write>(
         p.rejected_reentry = true; return Err(CodecError::Reentry);
     }
     p.started = true; p.phase = "SHAPE_AND_CHART_REGISTRY";
-    let result = (|| {
+    let result: CResult<()> = (|| {
         let charts = shape(snapshot)?;
         let c = snapshot.compile_prefix;
         p.phase = "WRITE_MAGIC";
