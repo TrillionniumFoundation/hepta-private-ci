@@ -18,16 +18,16 @@
       "sha256": "7fe3b376c3e1b7aa8a7d239642b5b8cc7e65ed1efb99699f885e257835b240da"
     },
     "source/observed_loop.py": {
-      "bytes": 8442,
-      "sha256": "b083761e00e9f09e807752ff444eb95ecf7ac20ae3948bf2d4031ce68989118a"
+      "bytes": 9315,
+      "sha256": "8624048eac11f1a8aec34af2b1a8f4313ed0afe1dd833ef29bf7aac88c9f270a"
     },
     "source/restricted_loop.py": {
-      "bytes": 7185,
-      "sha256": "b974e200939a0d900de30365bd3b6c02ca83817f51106f5ed346c13309846edd"
+      "bytes": 7283,
+      "sha256": "ffa8a500150998a6dab32760a8cf643f8b8256fc970d90ae9aa73ead060726a4"
     },
     "source/public_inputs.py": {
-      "bytes": 7040,
-      "sha256": "ca76d11d78acff9ab298385cafe21615cb1dbf183e66533dd5be969a918fba53"
+      "bytes": 7444,
+      "sha256": "ef513bd08a8be14a696433534e8109f20ff1e0ae85744df2d084d42f25a719fc"
     },
     "source/test_endpoint.py": {
       "bytes": 3828,
@@ -48,6 +48,18 @@
     "author/ptq_calibrated.py": {
       "bytes": 5264,
       "sha256": "4f0d12a1bfbbac5c109cc08b59402c23ae3d550eeda572cb6a82c5d38451f182"
+    },
+    "source/retention.py": {
+      "bytes": 14221,
+      "sha256": "cedd3a07c13c7e396f45c915eb8fc8faf7fbc74f7f230b730df456b765d3c933"
+    },
+    "source/runtime_profile.py": {
+      "bytes": 6060,
+      "sha256": "7f7b671b8faf0fdd6557889d773b23bbf604ae286c491beea41b4677cfc6d675"
+    },
+    "source/run.py": {
+      "bytes": 9266,
+      "sha256": "a441e397ccdedb8681d5bd37ca737c958aebab5521d529a224f3b951182d6893"
     }
   },
   "actual_counts": {
@@ -106,26 +118,40 @@
     "target_and_prefix": "actual tensor whole-word identities only; full arrays not promised as retained",
     "calibration": "whole original selected indices and normalizedF32 calibration",
     "test": "20 complete500x10 logits frames,10000labels/predictions,exact correct counts and perclass",
-    "sink": "NOT_IMPLEMENTED_OR_QUALIFIED; must define bounded synchronous word serialization, compression,fsync, failure and byte caps before a real invocation",
-    "hard_failure": "retain last acknowledged prefix; unreturned/unsaved tail unknown; never retry/continue the optimizer"
+    "sink": "Implemented source/retention.py DRAFT, not executed or qualified; synchronous raw sidecars and fsynced journal; actual returned state before assertions; bounded partial writes explicit",
+    "hard_failure": "retain last acknowledged prefix; unreturned/unsaved tail unknown; never retry/continue the optimizer",
+    "normal_content_cap_bytes": 62914560,
+    "failure_and_final_reserved_bytes": 4194304,
+    "large_targets": "Actual whole-word identities only; full target/prefix arrays not retained"
   },
   "runtime": {
     "status": "DRAFT_NOT_QUALIFIED",
     "device": "one Tesla T4,cuda:0; no CPU/device fallback",
     "author_runtime_reproduced": false,
-    "proposed_python": ">=3.11,<3.15",
-    "proposed_numpy": ">=2,<3",
-    "proposed_torch": ">=2.4,<3",
-    "basis": "API proposal only from author optional dependency; exact image and observed API admission still need review",
+    "basis": "Predeclared existing immutable provider image and observed Python/Torch releases; NumPy2 API admission plus actual version and implementation identity recorded before arrays. Not the author's unknown numeric environment.",
     "unresolved": [
-      "exact image/runtime and implementation pins",
-      "explicit TF32/deterministic/autocast policy",
-      "CUDA ordinary-child memory/wall owner",
-      "source-bound once-only external entry and complete cost",
-      "bounded data transfer/whole official archive receipt and val_idx whole delivery"
+      "Review new retained-word sink and ordinary CUDA owner",
+      "Actual image binding by new formal request; no provider dispatch yet",
+      "Complete data delivery and source-bound execution freeze"
     ],
     "all_cuda_primitives_counted": false,
-    "GPU_active_kernel_time_measured": false
+    "GPU_active_kernel_time_measured": false,
+    "provider_image": "gcr.io/kaggle-gpu-images/python@sha256:de153e6d303881930c51286216393d56f56b26458d0661350305a1e8144eea01",
+    "exact_python": "3.13.16",
+    "exact_torch": "2.11.0+cu130",
+    "numpy_major": 2,
+    "fixed_flags": {
+      "parameter_dtype": "float32",
+      "TF32": false,
+      "autocast": false,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": false,
+      "deterministic_algorithms": false,
+      "threads": 1,
+      "interop_threads": 1,
+      "compile": false,
+      "Adam_options": "Original defaults unchanged; actual defaults recorded"
+    }
   },
   "limits_proposal": {
     "body_CPU_seconds": 1800,
@@ -155,10 +181,9 @@
     "all_inputs_improvement": false
   },
   "dispatch_blockers": [
-    "Root/source review of these modules",
-    "Authenticated val_idx and six data members",
-    "Audited durable sink and single ordinary GPU owner/entry",
-    "Frozen runtime and one original request",
+    "Root/source review of added sink/runtime/worker and ordinary owner",
+    "Exact val_idx and official archive six members materialized and authenticated",
+    "Complete runtime and once-only entry/request freeze",
     "Explicit execution GO"
   ]
 }

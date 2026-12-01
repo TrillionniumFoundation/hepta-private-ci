@@ -4,15 +4,18 @@
   "original_files": {
     "float32_folded.npz": {
       "bytes": 84126,
-      "sha256": "296deb8edbc5fcc36aa3f01296702b382259c14837b3def6ed392ef7e0fa4e76"
+      "sha256": "296deb8edbc5fcc36aa3f01296702b382259c14837b3def6ed392ef7e0fa4e76",
+      "git_blob_sha1": "59603f569bc5500bdb9845f3eca197022231b334"
     },
     "rtn_int4.npz": {
       "bytes": 85796,
-      "sha256": "1817cb09157236e919fd024a52b930966722a0e3eb7a19e1a971b4205eb2ce40"
+      "sha256": "1817cb09157236e919fd024a52b930966722a0e3eb7a19e1a971b4205eb2ce40",
+      "git_blob_sha1": "9ee2c9e4993225dd817e97ee1e452e36665ab492"
     },
     "val_idx.npy": {
       "bytes": 40128,
-      "sha256": "5d022908e18a0ded2d83c69668c9801b0b901b91bf5206b6ef16bfefea3ec1d5"
+      "sha256": "5d022908e18a0ded2d83c69668c9801b0b901b91bf5206b6ef16bfefea3ec1d5",
+      "git_blob_sha1": "f44d80a257d945b0c23ffcddf8be435f8114dceb"
     }
   },
   "original_weight_source": "Existing completed public weight-only packet; recover bytes, never requantize",
@@ -40,5 +43,83 @@
   },
   "array_decode_during_this_preparation": false,
   "val_idx_download_during_this_preparation": false,
-  "data_download_during_this_preparation": false
+  "data_download_during_this_preparation": false,
+  "author_tree": {
+    "repository": "urbste/weight-space-programming-ptq",
+    "ref": "6d5f1385a22b5f61395f4fe7a9d39f48405a6dd8",
+    "truncated": false,
+    "entries": [
+      {
+        "path": "LICENSE",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b08eae559d5b5a88d34eea0397e0d826bcc3ea50",
+        "size": 1070,
+        "url": "https://api.github.com/repos/urbste/weight-space-programming-ptq/git/blobs/b08eae559d5b5a88d34eea0397e0d826bcc3ea50"
+      },
+      {
+        "path": "analysis/ptq_calibrated.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d7596df96b72f732916582b21fec2947e6074292",
+        "size": 5264,
+        "url": "https://api.github.com/repos/urbste/weight-space-programming-ptq/git/blobs/d7596df96b72f732916582b21fec2947e6074292"
+      },
+      {
+        "path": "data.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8b779c5d26cafb140792d2250fd9ae6a424cd1d8",
+        "size": 1493,
+        "url": "https://api.github.com/repos/urbste/weight-space-programming-ptq/git/blobs/8b779c5d26cafb140792d2250fd9ae6a424cd1d8"
+      },
+      {
+        "path": "exports/float32_folded.npz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "59603f569bc5500bdb9845f3eca197022231b334",
+        "size": 84126,
+        "url": "https://api.github.com/repos/urbste/weight-space-programming-ptq/git/blobs/59603f569bc5500bdb9845f3eca197022231b334"
+      },
+      {
+        "path": "exports/rtn_int4.npz",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9ee2c9e4993225dd817e97ee1e452e36665ab492",
+        "size": 85796,
+        "url": "https://api.github.com/repos/urbste/weight-space-programming-ptq/git/blobs/9ee2c9e4993225dd817e97ee1e452e36665ab492"
+      },
+      {
+        "path": "exports/val_idx.npy",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f44d80a257d945b0c23ffcddf8be435f8114dceb",
+        "size": 40128,
+        "url": "https://api.github.com/repos/urbste/weight-space-programming-ptq/git/blobs/f44d80a257d945b0c23ffcddf8be435f8114dceb"
+      },
+      {
+        "path": "pyproject.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2ec9cd2b22917c67873166dc5b0ffe64f92bace9",
+        "size": 773,
+        "url": "https://api.github.com/repos/urbste/weight-space-programming-ptq/git/blobs/2ec9cd2b22917c67873166dc5b0ffe64f92bace9"
+      },
+      {
+        "path": "train.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "410494a81d8b8075bbddc5b4de57aee3427f33d2",
+        "size": 6631,
+        "url": "https://api.github.com/repos/urbste/weight-space-programming-ptq/git/blobs/410494a81d8b8075bbddc5b4de57aee3427f33d2"
+      }
+    ]
+  },
+  "identity_scope": {
+    "tree_read_this_phase": true,
+    "val_idx_body_read_this_phase": false,
+    "six_batch_bodies_read_this_phase": false,
+    "original_two_weight_bodies_existing_durable_packet": true,
+    "source_tree_proves_sha1_and_extent_but_not_crosshash_without_body": true
+  }
 }

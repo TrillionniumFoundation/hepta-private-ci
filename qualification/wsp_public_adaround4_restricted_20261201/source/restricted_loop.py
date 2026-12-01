@@ -62,6 +62,7 @@ def run(np, torch, F, namespace, fl, original_rtn, training_images,
     observer.phase = "TARGET"
     try:
         targets = namespace["float_targets"]()
+        sink("RETURNED_FLOAT_TARGET_KEYS", {"type":type(targets).__name__, "keys":list(targets)})
         if tuple(targets) != LAYERS:
             raise ValueError("five original float targets")
         # Each returned target was already hashed/retained as an identity by

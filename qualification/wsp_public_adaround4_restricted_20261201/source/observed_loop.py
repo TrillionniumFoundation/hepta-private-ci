@@ -5,7 +5,8 @@ facade. The real functions execute once with their original arguments. Copies
 and checkpoint hashing are extra observation work included in the future budget.
 Completed backward counts are source-implied by the subsequent completed step,
 not independent autograd hooks. A sink must durably preserve each callback before
-returning; its implementation and the ordinary GPU owner remain to be reviewed.
+returning. The separately pinned retention.py implements this contract; it and
+the new ordinary GPU profile remain source-only DRAFTs until reviewed.
 """
 from types import SimpleNamespace
 
@@ -141,18 +142,16 @@ class LoopObserver:
         if self.optimizer is None:
             raise ValueError("optimizer exists")
         opt = self.optimizer
-        state = opt.real.state[opt.parameter]
-        if set(state) != {"step", "exp_avg", "exp_avg_sq"}:
-            # Retain the actual state keys before refusing an unreviewed API.
-            self.sink("UNRECOGNIZED_ADAM_STATE", {"layer": self.layer, "keys": sorted(state)})
-            raise ValueError("default Adam state shape")
+        state = opt.real.state.get(opt.parameter, {})
+        # Save the actual keys, returned words and RNG state before checking
+        # whether this runtime produced the predeclared default Adam structure.
         self.torch.cuda.synchronize(0)
-        # The sink must serialize tensor words, never pickle optimizer objects.
         value = {"layer": self.layer, "reason": reason,
             "random_calls_returned": self.layer_random_returned,
             "steps_returned": self.layer_step_returned,
             "pending_indices": self.torch.stack(self.pending_indices) if self.pending_indices else None,
             "V": opt.parameter.detach(),
+            "optimizer_state_keys": list(state),
             "optimizer": {k: v.detach() if self.torch.is_tensor(v) else v for k, v in state.items()},
             "cpu_rng_state": self.torch.get_rng_state(),
             "cuda_rng_state": self.torch.cuda.get_rng_state(0),
@@ -161,6 +160,21 @@ class LoopObserver:
         self.pending_indices.clear()
         self.counts["fixed_checkpoints_retained" if reason == "fixed_1000_step" else
                     "failure_checkpoints_retained"] += 1
+        if reason == "fixed_1000_step":
+            if set(state) != {"step", "exp_avg", "exp_avg_sq"}:
+                raise ValueError("default Adam state keys; actual state already retained")
+            for key in ("exp_avg", "exp_avg_sq"):
+                x = state[key]
+                if (not self.torch.is_tensor(x) or x.dtype != self.torch.float32 or
+                    tuple(x.shape) != tuple(opt.parameter.shape) or
+                    not bool(self.torch.isfinite(x).all())):
+                    raise ValueError("finite default Adam moment; words already retained")
+            step = state["step"]
+            if (not self.torch.is_tensor(step) or step.ndim != 0 or
+                step.dtype != self.torch.float32 or
+                float(step.item()) != self.layer_step_returned or
+                not bool(self.torch.isfinite(opt.parameter).all())):
+                raise ValueError("finite V and original Adam step; actual words retained")
 
     def end_layer(self, codes):
         # Returned codes are preserved by the caller before assertions.

@@ -28,6 +28,11 @@ DATA_MD5 = {
     "test_batch": "40351d587109b95175f43aff81a1287e",
 }
 ARCHIVE_MD5 = "c58f30108f718f92721af3b95e74349a"
+GIT_BLOBS = {
+    "float32_folded.npz": "59603f569bc5500bdb9845f3eca197022231b334",
+    "rtn_int4.npz": "9ee2c9e4993225dd817e97ee1e452e36665ab492",
+    "val_idx.npy": "f44d80a257d945b0c23ffcddf8be435f8114dceb",
+}
 
 
 def pin(b):
@@ -62,6 +67,9 @@ def authenticate(root, archive_path, budget, sink):
         raw = regular(Path(root)/name, size, budget)
         if pin(raw) != {"bytes": size, "sha256": sha}:
             raise ValueError("original public artifact: " + name)
+        blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+        if blob != GIT_BLOBS[name]:
+            raise ValueError("same original Git object: " + name)
         originals[name] = raw
     archive = regular(archive_path, 256 << 20, budget)
     if hashlib.md5(archive).hexdigest() != ARCHIVE_MD5:
