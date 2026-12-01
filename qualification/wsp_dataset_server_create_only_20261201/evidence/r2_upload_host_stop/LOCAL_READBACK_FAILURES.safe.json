@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.fresh5.dataset.r2.readback-prefixes.v1",
+  "attempts": [
+    {
+      "phase": "LOCAL_SAVE_PROCESS_CREATION",
+      "error": "Argument list too long (os error 7)",
+      "process_started": false,
+      "provider_calls": 0,
+      "scientific_calls": 0
+    },
+    {
+      "phase": "LOCAL_READBACK_CHECKER",
+      "exit_code": 1,
+      "source_sha256": "ef2ca1fc528df6970b316f2b0a9d07435ea57e1893fb96e145e9dcf1c2625024",
+      "error": "AssertionError",
+      "reason": "Checker expected integer log_bytes; original native schema has exact seen/stored counts. Corrected checker requires both counts equal the complete stream length plus synced, no truncation and no log errors.",
+      "observed_tool_wall_seconds": 0.000036366,
+      "process_cpu_seconds": null,
+      "provider_calls": 0,
+      "scientific_calls": 0
+    }
+  ],
+  "successful_checker_sha256": "d714920de7463709e23fa58b24129dbdb41cbd17433cc970a9cc361d4937d2b1",
+  "failed_sources_and_receipts_in_private_archive": true
+}
