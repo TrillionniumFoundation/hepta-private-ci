@@ -1,0 +1,92 @@
+{
+  "schema": "hepta-single-private-dataset-source-qualification-v1",
+  "status": "SOURCE_REVIEW_AND_OFFLINE_CONTROLS_ONLY",
+  "method": "hepta.dataset.single-frozen-file-create.v1",
+  "source_files": {
+    "account_single_dataset.py": {
+      "bytes": 5328,
+      "sha256": "64fb0168050031b3a9a1386d5fd0e1ef7307ae504241c589608b59bedb70a248"
+    },
+    "inherited/account_mode.py": {
+      "bytes": 4887,
+      "sha256": "57b79d78e4db22e91615559a27cb1d73f611c17050c65dfd29abbb71481367c2"
+    },
+    "inherited/blob_upload_transport.py": {
+      "bytes": 13508,
+      "sha256": "88758b748489d6f8896178ec8e0af9ee03c31a392533836f0071f4132aee76fb"
+    },
+    "inherited/dataset_transport.py": {
+      "bytes": 9349,
+      "sha256": "66c515b1453ec4df1cd15ee07e19bcf432ba2cf42f95b19c5c15d5ebeba8931a"
+    },
+    "inherited/download_redirect.py": {
+      "bytes": 16778,
+      "sha256": "6d30d4dd2cfd2cd02f8e5e919767711874cd9cc052e58c4aaf826f2b18b01e5c"
+    },
+    "inherited/kaggle_transport.py": {
+      "bytes": 23691,
+      "sha256": "99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c"
+    },
+    "inherited/private_dataset.py": {
+      "bytes": 19453,
+      "sha256": "1f9c00434727ca181c95717c7f7cdd9ff3002246467f7689db0f48342bd88739"
+    },
+    "inherited/server_create_only.py": {
+      "bytes": 18869,
+      "sha256": "001e29f331b837e006a156ef5242a92992e6049b2d08cf100ddc45721620561f"
+    },
+    "single_dataset.py": {
+      "bytes": 23746,
+      "sha256": "b2424d61251cb8b5692c042870be14ac02f3be29c45c2fc35a4f452ad783cc69"
+    }
+  },
+  "limits": {
+    "file_count": 1,
+    "max_single_input_bytes": 4194304,
+    "max_blob_start": 1,
+    "max_whole_put": 1,
+    "max_dataset_create": 1,
+    "max_readonly_observations": 8,
+    "http_timeout_seconds": 45,
+    "native_timeout_seconds": 360,
+    "native_cpu_quota_percent": 100,
+    "native_memory_max_bytes": 536870912,
+    "automatic_write_retries": 0
+  },
+  "qualification": {
+    "final": {
+      "cpu_seconds": 0.09751205800000001,
+      "errors": 0,
+      "failures": 0,
+      "provider_calls": 0,
+      "schema": "hepta-single-dataset-offline-controls-v1",
+      "scope": "Actual pinned SDK serializer, local fsync/journals, inherited URL/framing/whole PUT/GET. HTTP delivery and authentication manufactured.",
+      "success": true,
+      "tests_run": 10,
+      "wall_seconds": 0.10926074697636068
+    },
+    "test_source": {
+      "bytes": 14018,
+      "sha256": "cdb0ea46d6120023105e41635ffd26239da5c04849dcb5766d1f140f0a683ed9"
+    },
+    "first_failure": "Launch argv[0] used generic python, selecting system environment without pinned SDK. Fixed invocation only; no weakened controls."
+  },
+  "scope": {
+    "fresh_dataset": true,
+    "private_required": true,
+    "create_only_wire_existing_ids": "omitted or exact integer zero",
+    "old_journals_loaded_or_changed": false,
+    "old_403_implies_absent": false,
+    "upload_url_validator": "Original exact www.googleapis.com upload/storage/v1/b/{bucket}/o resumable capability only",
+    "readback_url_validator": "Original exact storage.googleapis.com bucket/object capability from actual complete HTTP302 only",
+    "same_original_complete_bytes": true,
+    "source_pins_before_auth": true,
+    "require_version_one_metadata_and_whole_sha_before_mount": true,
+    "raw_signed_urls_and_tokens_private_journal_only": true,
+    "market_data_uploaded": false,
+    "scientific_model_calls": 0,
+    "scientific_seed_draws": 0,
+    "auth": "Unchanged original isolated account selection, OAuth refresh and introspection"
+  },
+  "private_binding_note": "Executable protocol, account identity, input file identity/path, Dataset target, tokens and signed URLs remain private; not present in this public non-executable projection."
+}
