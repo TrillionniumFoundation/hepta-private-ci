@@ -322,7 +322,32 @@ async fn output_and_exit_are_retained_after_notification_receiver_closes() {
     assert_eq!(output.replace("\r\n", "\n"), "first\nsecond\n");
     assert_eq!(exit_code, Some(0));
 
-    tokio::time::sleep(Duration::from_millis(100)).await;
+    // Wait for eviction within the existing budget before reusing the process ID.
+    tokio::time::timeout(Duration::from_millis(100), async {
+        loop {
+            match handler
+                .exec_read(ReadParams {
+                    process_id: process_id.clone(),
+                    after_seq: None,
+                    max_bytes: None,
+                    wait_ms: Some(0),
+                })
+                .await
+            {
+                Ok(response) => {
+                    assert!(response.closed, "closed process should remain closed");
+                }
+                Err(error) => {
+                    assert_eq!(error.code, -32600);
+                    assert_eq!(error.message, format!("unknown process id {process_id}"));
+                    break;
+                }
+            }
+            tokio::task::yield_now().await;
+        }
+    })
+    .await
+    .expect("closed process should be evicted within the existing 100ms budget");
     handler
         .exec(exec_params(process_id.as_str()))
         .await
