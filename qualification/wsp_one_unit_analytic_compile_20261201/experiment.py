@@ -146,7 +146,7 @@ def check_input_binding(graph, inp, source_record):
                     public['read_price'][i], public['read_delay'][i]/2]
         row += public['drive'] + [public['prior_distance']]
         assert np.array_equal(np.asarray(row).view(np.uint64), X[index,:43].view(np.uint64))
-        key = canonical([state['tick'], state['history']])
+        key = canonical([state['tick'], [(h['observation_tick'], h['observation'], h['reliability']) for h in state['history']]])
         cache_index = int(inp['state_key'][index])
         if cache_index in physical:
             old_key, old_index = physical[cache_index]
