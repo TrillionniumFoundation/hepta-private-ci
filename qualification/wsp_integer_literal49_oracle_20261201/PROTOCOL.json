@@ -1,0 +1,131 @@
+{
+  "schema": "hepta.binary64-literal49-component-protocol.v1",
+  "status": "DRAFT_NOT_RUN",
+  "task": "Independent integer RN-even literal49 reference for later original-GEN numeric qualification",
+  "source_files": {
+    "binary64_literal49.py": {
+      "bytes": 10467,
+      "sha256": "f1136f236684206671cd98f6e2151f395a3a91f3d8623541020daabf6fc217e7"
+    },
+    "test_binary64_literal49.py": {
+      "bytes": 11162,
+      "sha256": "f01e61eb285269902188c6d901d56d3ca10e69a308bd50964cef8f26ef81e92c"
+    },
+    "reference_inner_primal.py": {
+      "bytes": 9984,
+      "sha256": "41f2901e905fc43c28670dcce2c750fee21df89fa045277045d496ea21ff15a8"
+    },
+    "THEORY.md": {
+      "bytes": 9921,
+      "sha256": "7807f41e877b319237b0bd42743680d7ac93de07ddaf92fa57473edc7ac1662e"
+    },
+    "SOURCE_ORIGINS.json": {
+      "bytes": 2429,
+      "sha256": "a7f76ffe0482c518ac7c1b06d44496ea941078c8824544dfa783848c7e1056dc"
+    }
+  },
+  "interfaces": [
+    "add_words(uint64,uint64)->uint64",
+    "mul_words(uint64,uint64)->uint64",
+    "dot49_words(list|tuple[49],list|tuple[49],audit=None)->uint64",
+    "prepare49(list|tuple[49])->Prepared49",
+    "dot49_prepared(Prepared49,Prepared49,audit=None)->uint64"
+  ],
+  "numeric_domain": {
+    "finite_binary64_inputs": true,
+    "rounding": "round-to-nearest ties-to-even",
+    "gradual_underflow": true,
+    "signed_zero": true,
+    "nonfinite_input": "reject",
+    "finite_overflow": "raise OracleError, retain signed IEEE infinity word diagnostic, no return",
+    "float_operations_in_oracle": 0,
+    "fma": false,
+    "long_double": false,
+    "exact_dot_substitution": false,
+    "host_rounding_mode_required_for_oracle": false
+  },
+  "operation_tree": {
+    "products": 49,
+    "lanes": 8,
+    "blocks": [
+      8,
+      16,
+      24,
+      32,
+      40
+    ],
+    "lane_additions": 40,
+    "balanced_additions": 7,
+    "tail_index": 48,
+    "tail_additions": 1,
+    "positive_zero_identity_additions": 1,
+    "total_multiplications": 49,
+    "total_additions": 49
+  },
+  "future_consumer": {
+    "status": "DRAFT_SEPARATE_AUTHORIZATION_REQUIRED",
+    "original_H_rows": 14413,
+    "other_frozen_heads": 3,
+    "Q_rows_per_head": 3,
+    "dots": 129717,
+    "multiplications": 6356133,
+    "additions": 6356133,
+    "total_word_primitives": 12712266,
+    "body_cpu_seconds": 300,
+    "body_wall_seconds": 360,
+    "owner_cpu_seconds": 320,
+    "owner_wall_seconds": 390,
+    "cores": 1,
+    "address_space_bytes": 2147483648,
+    "max_rows_per_durable_chunk": 32,
+    "recompute_H": false,
+    "DP": false
+  },
+  "public_controls": {
+    "status": "DRAFT_NOT_RUN",
+    "count": 2,
+    "files": [
+      "test_binary64_literal49.py"
+    ],
+    "entry": [
+      "python3",
+      "-B",
+      "test_binary64_literal49.py"
+    ],
+    "owner_status": "NOT_SELECTED_OR_STARTED",
+    "proposed_body_cpu_soft_seconds": 15,
+    "proposed_body_cpu_hard_seconds": 16,
+    "proposed_body_wall_seconds": 20,
+    "proposed_owner_cpu_seconds": 20,
+    "proposed_owner_wall_seconds": 30,
+    "proposed_address_space_bytes": 536870912,
+    "proposed_output_bytes": 1048576,
+    "fixed_capacity_dots": 4096,
+    "capacity_multiplications": 200704,
+    "capacity_additions": 200704,
+    "capacity_is_private_worst_case_bound": false,
+    "old_four_controls_reexecuted": false,
+    "reference": "Unchanged original Fraction/RN source; pure functions only",
+    "numpy_imports": 0,
+    "private_inputs": 0,
+    "execution_requires_root_GO": true
+  },
+  "failure_policy": {
+    "finite_overflow": "refuse with actual local prefix",
+    "NaN_Inf": "refuse at word admission",
+    "numeric_word_mismatch": "consumer preserves NumPy frame and returned oracle prefix, then refuses",
+    "budget": "consumer saves completed fixed chunk before checking; no retry or alternate tree",
+    "hard_termination": "last durable prefix may undercount unobserved work; outer wait4 and terminal required",
+    "output_privacy": "all original word prefixes remain private"
+  },
+  "qualification": {
+    "static_reviews": [],
+    "new_controls_completed": 0,
+    "private_arrays_read": 0,
+    "private_dots_run": 0,
+    "models_run": 0,
+    "provider_calls": 0,
+    "local_source_execution": 0,
+    "source_generation_only": true
+  }
+}
