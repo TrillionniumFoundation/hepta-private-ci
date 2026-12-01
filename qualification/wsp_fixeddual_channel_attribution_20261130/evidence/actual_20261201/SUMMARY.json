@@ -1,0 +1,240 @@
+{
+  "all_g_and_positive_lambda_private": true,
+  "alpha": {
+    "denominator": "332306998946228968225951765070086144",
+    "numerator": "196030271637904027124992439840611413"
+  },
+  "archive": {
+    "bytes": 12581,
+    "sha256": "d65bf734e7f19925ccf30f84c50c5e1ac589087e99491c1acba84dd816c468a0"
+  },
+  "beta": {
+    "denominator": "220855883097298041197912187592864814478435487109452369765200775161577472",
+    "numerator": "130284493915844372935493556729126767868237826192444040602615135469902067"
+  },
+  "body_cost": {
+    "cpu_seconds": 0.134065402,
+    "initial_time_import_excluded": true,
+    "wall_seconds": 0.13594290299806744
+  },
+  "channels": [
+    {
+      "action": "WAIT",
+      "columns": [
+        0,
+        49
+      ],
+      "nonzero_coordinates": 49,
+      "share_percent_display_only": 41.16526397587753,
+      "squared_norm": {
+        "denominator": "441711766194596082395824375185729628956870974218904739530401550323154944",
+        "numerator": "107263911680186862104168045258980176636545487456376906879352549564074741"
+      },
+      "squared_norm_share": {
+        "denominator": "260568987831688745870987113458253535736475652384888081205230270939804134",
+        "numerator": "107263911680186862104168045258980176636545487456376906879352549564074741"
+      }
+    },
+    {
+      "action": "READ",
+      "columns": [
+        49,
+        98
+      ],
+      "nonzero_coordinates": 49,
+      "share_percent_display_only": 39.16410556143254,
+      "squared_norm": {
+        "denominator": "441711766194596082395824375185729628956870974218904739530401550323154944",
+        "numerator": "102049513454758894072489983720499492129797841434535347280856805361785777"
+      },
+      "squared_norm_share": {
+        "denominator": "260568987831688745870987113458253535736475652384888081205230270939804134",
+        "numerator": "102049513454758894072489983720499492129797841434535347280856805361785777"
+      }
+    },
+    {
+      "action": "REPAIR",
+      "columns": [
+        98,
+        147
+      ],
+      "nonzero_coordinates": 49,
+      "share_percent_display_only": 19.67063046268993,
+      "squared_norm": {
+        "denominator": "6901746346790563787434755862277025452451108972170386555162524223799296",
+        "numerator": "800868167136609213973891944980841671408317554593372297578451812717869"
+      },
+      "squared_norm_share": {
+        "denominator": "130284493915844372935493556729126767868237826192444040602615135469902067",
+        "numerator": "25627781348371494847164542239386933485066161746987913522510458006971808"
+      }
+    }
+  ],
+  "dual_lower_bound": {
+    "denominator": "441711766194596082395824375185729628956870974218904739530401550323154944",
+    "numerator": "130284431166579434820521609708503800822262856643221469733682358688343821"
+  },
+  "external": {
+    "exit_code": 0,
+    "external_final_receipt_write_and_interpreter_tail_unmeasured": true,
+    "outer_self_cpu_seconds": 0.020453980999999996,
+    "owner_wait4_cpu_seconds": 0.200455,
+    "reaped": true,
+    "wall_seconds": 0.22836029999598395
+  },
+  "input_files": {
+    "filtration": {
+      "bytes": 55534,
+      "sha256": "c0617aadad6bc4b5d313e50b1b8b5648ed1cd31f6ef0196fe8177fdf56685f70"
+    },
+    "identities": {
+      "bytes": 66850,
+      "sha256": "28d23a618eccdebbd8143dc64cf78105c3d64ef4dc8e045924e9f48021f9843c"
+    },
+    "matrix": {
+      "bytes": 104645,
+      "sha256": "8d5bd38a29fcc63cb55c0d2eefb436e483c0bedf717545a2215196a592c2278a"
+    },
+    "multipliers": {
+      "bytes": 2076,
+      "sha256": "f08e7900588028c936539c6389eb5fd2e03be2f0369c62e746a5a8e7a3cc1833"
+    },
+    "necessary_summary": {
+      "bytes": 24485,
+      "sha256": "e9a5e539caafab7b04aa5a860d25fdef8f7fa09f0288c7df2a4cd3b5dea63f11"
+    },
+    "original_result": {
+      "bytes": 21875,
+      "sha256": "46ded6bcb2f0c229356110d8261d110facbbaa6e09970fc1298b0c35e15f83df"
+    }
+  },
+  "input_manifest": {
+    "bytes": 750,
+    "sha256": "0fe9f56620900801637deb00bef3fe0ef438e978a6b1806b3d3187b2859d3d9c"
+  },
+  "interpretation": "This describes the original fixed nonnegative certificate direction. The three squared block norms partition beta, not alpha or L. WAIT and READ carry similar larger shares than REPAIR. No bad-weight, independently necessary channel, causal intervention, optimal multiplier, new feasibility, policy-quality or live-trading claim follows.",
+  "limitations": [
+    "No individual defective-weight claim.",
+    "No causal isolated-channel intervention claim.",
+    "No optimal-dual claim.",
+    "Old fixed-B source and numerical-enclosure premises retained.",
+    "No new ordered-F64 quality or live model claim."
+  ],
+  "nested_cpu_not_additive": true,
+  "old_identity_pass": true,
+  "old_numeric_dispatch_not_requalified": true,
+  "owner": {
+    "child_reaped": true,
+    "cleanup_certain": true,
+    "echild": true,
+    "terminal": "SUCCEEDED",
+    "whole_cpu_seconds": 0.194019,
+    "whole_wall_seconds": 0.1667708749882877
+  },
+  "positive_rows": 48,
+  "private_exact_vector": {
+    "bytes": 23633,
+    "sha256": "d0145ef2c5d0205646c6f39d0dee15b8f2f40878e73916e8e81ceb103c069f36"
+  },
+  "protocol": {
+    "bytes": 6816,
+    "sha256": "187b208a6cecd142395ca944a5bcc67ba4f3082e219f7b6c76359aa469dd2b25"
+  },
+  "readback_cost": {
+    "readback_cpu_before_final_write": 0.001941349999999998,
+    "readback_wall_before_final_write": 0.0019413999980315566
+  },
+  "request": {
+    "bytes": 460,
+    "sha256": "b48f9b424e52403c4569f958698bff2726ca71a1656ad7ec4e8a16fc32589e62"
+  },
+  "result": {
+    "bytes": 4695,
+    "sha256": "75491a000b7acb1aa72050f8fd90ea35587fe8de2a34c1ddf4fb2afcaec392a5"
+  },
+  "schema": "hepta.fixed-dual-channel.safe-actual-summary.v1",
+  "semantic_comparisons": [
+    {
+      "rival": "READ",
+      "rows": 14,
+      "winner": "WAIT"
+    },
+    {
+      "rival": "REPAIR",
+      "rows": 1,
+      "winner": "WAIT"
+    },
+    {
+      "rival": "SUBMIT_0",
+      "rows": 2,
+      "winner": "WAIT"
+    },
+    {
+      "rival": "SUBMIT_1",
+      "rows": 2,
+      "winner": "WAIT"
+    },
+    {
+      "rival": "WAIT",
+      "rows": 11,
+      "winner": "READ"
+    },
+    {
+      "rival": "SUBMIT_0",
+      "rows": 1,
+      "winner": "READ"
+    },
+    {
+      "rival": "SUBMIT_1",
+      "rows": 2,
+      "winner": "READ"
+    },
+    {
+      "rival": "SUBMIT_0",
+      "rows": 2,
+      "winner": "REPAIR"
+    },
+    {
+      "rival": "WAIT",
+      "rows": 4,
+      "winner": "SUBMIT_0"
+    },
+    {
+      "rival": "REPAIR",
+      "rows": 2,
+      "winner": "SUBMIT_0"
+    },
+    {
+      "rival": "WAIT",
+      "rows": 4,
+      "winner": "SUBMIT_1"
+    },
+    {
+      "rival": "READ",
+      "rows": 2,
+      "winner": "SUBMIT_1"
+    },
+    {
+      "rival": "REPAIR",
+      "rows": 1,
+      "winner": "SUBMIT_1"
+    }
+  ],
+  "source_commit": "0277f1af7daa21d0618b3ea9d481352ace8c2b65",
+  "status": "COMPLETE",
+  "unique_decisions": 45,
+  "work": {
+    "DPs": 0,
+    "attributions_attempted": 1,
+    "attributions_completed": 1,
+    "exact_rhs_products": 48,
+    "exact_squared_coordinates": 147,
+    "exact_weighted_row_products": 7056,
+    "matrix_reconstructions": 0,
+    "model_forwards": 0,
+    "new_multiplier_directions": 0,
+    "new_worlds": 0,
+    "positive_rows": 48,
+    "solvers": 0
+  }
+}

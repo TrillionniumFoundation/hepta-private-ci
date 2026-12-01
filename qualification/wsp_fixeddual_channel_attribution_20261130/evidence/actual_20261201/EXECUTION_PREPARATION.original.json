@@ -1,0 +1,161 @@
+{
+  "schema": "hepta.fixed-dual-channel.current-execution-plan.v1",
+  "status": "PREPARED_NOT_STARTED_AWAITING_PARENT_REVIEW",
+  "source_commit": "0277f1af7daa21d0618b3ea9d481352ace8c2b65",
+  "original_protocol": {
+    "bytes": 6816,
+    "sha256": "187b208a6cecd142395ca944a5bcc67ba4f3082e219f7b6c76359aa469dd2b25"
+  },
+  "source_files": {
+    "channel_attribution.py": {
+      "bytes": 5364,
+      "sha256": "34e2d67163f45e0e778f76ad75dd6ee09d7e2f63da563f1901efc9fd1b7e3428"
+    },
+    "read_inputs.py": {
+      "bytes": 5890,
+      "sha256": "1099942492d910c1b02705dccdcad2b99f678064150ff88f19b7d60a4d025f9d"
+    },
+    "run.py": {
+      "bytes": 6230,
+      "sha256": "2e1dfafbf7e636445f7ee7c535416d878125989ee4fc151d9476835bdf966291"
+    },
+    "test_channel_attribution.py": {
+      "bytes": 3059,
+      "sha256": "f8a9e63a828dca94b0b5ba2b338559f278b64bd3ea7f1e983a3f85ece32dd8ee"
+    },
+    "owned_process.py": {
+      "bytes": 11037,
+      "sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214"
+    },
+    "original/policy_cell.py": {
+      "bytes": 6894,
+      "sha256": "ff008d33b9395110abc0178096f11bd77cd723b15e1889db7a7cce2e85ba02fe"
+    }
+  },
+  "inputs": {
+    "multipliers": {
+      "bytes": 2076,
+      "sha256": "f08e7900588028c936539c6389eb5fd2e03be2f0369c62e746a5a8e7a3cc1833"
+    },
+    "identities": {
+      "bytes": 66850,
+      "sha256": "28d23a618eccdebbd8143dc64cf78105c3d64ef4dc8e045924e9f48021f9843c"
+    },
+    "original_result": {
+      "bytes": 21875,
+      "sha256": "46ded6bcb2f0c229356110d8261d110facbbaa6e09970fc1298b0c35e15f83df"
+    },
+    "filtration": {
+      "bytes": 55534,
+      "sha256": "c0617aadad6bc4b5d313e50b1b8b5648ed1cd31f6ef0196fe8177fdf56685f70"
+    },
+    "necessary_summary": {
+      "bytes": 24485,
+      "sha256": "e9a5e539caafab7b04aa5a860d25fdef8f7fa09f0288c7df2a4cd3b5dea63f11"
+    },
+    "matrix": {
+      "bytes": 104645,
+      "sha256": "8d5bd38a29fcc63cb55c0d2eefb436e483c0bedf717545a2215196a592c2278a"
+    }
+  },
+  "input_manifest": {
+    "bytes": 750,
+    "sha256": "0fe9f56620900801637deb00bef3fe0ef438e978a6b1806b3d3187b2859d3d9c"
+  },
+  "request": {
+    "bytes": 460,
+    "sha256": "b48f9b424e52403c4569f958698bff2726ca71a1656ad7ec4e8a16fc32589e62"
+  },
+  "affinity": {
+    "available_observed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "launch_cpu": 5,
+    "explicit_taskset": true,
+    "owner_unchanged_min_inherited_affinity": true
+  },
+  "limits": {
+    "child_wall_seconds": 18,
+    "cleanup_wall_seconds": 3,
+    "whole_cpu_seconds": 15,
+    "whole_wall_seconds": 25
+  },
+  "body_budget": {
+    "cpu_seconds": 10,
+    "wall_seconds": 15,
+    "input_file_cap": 2097152,
+    "output_file_cap": 1048576,
+    "max_fraction_bits": 8192
+  },
+  "work": {
+    "weighted_row_products": 7056,
+    "rhs_products": 48,
+    "squared_coordinates": 147,
+    "model_forwards": 0,
+    "graph_DPs": 0,
+    "matrix_reconstructions": 0,
+    "numerical_optimizers": 0,
+    "new_worlds": 0,
+    "new_candidates": 0,
+    "threshold_sweeps": 0
+  },
+  "checks": [
+    "Six original whole objects and NPZ CRC/payload/row identities before arithmetic",
+    "Unchanged 48 positive rows and 45 necessary decisions",
+    "Old exact alpha, beta and L equality plus original strict ball exclusion",
+    "One complete g vector and original positive lambda retained privately",
+    "Only three 49-coordinate channel aggregates and semantic counts public"
+  ],
+  "qualification": {
+    "existing_three_manufactured_controls": {
+      "status": "ACTUAL_THREE_PASS",
+      "schema": "hepta.fixed-dual-channel-control-evidence.v1",
+      "source_commit": "31e024d5bfad6236e49a5bf4de366417d95773cc",
+      "workflow_run": 46528921566,
+      "workflow_job": 142237314262,
+      "original_job_exit": "success",
+      "full_original_log": {
+        "bytes": 12463,
+        "sha256": "d2c01ca29f6bf38ff76daeaead54433bf966070cd526270f6818610ca9d6cf72"
+      },
+      "record": {
+        "DPs": 0,
+        "errors": 0,
+        "failures": 0,
+        "model_forwards": 0,
+        "old_controls_rerun": false,
+        "optimizers": 0,
+        "private_inputs": 0,
+        "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+        "schema": "hepta.fixed-dual-channel-controls.v1",
+        "self_cpu_seconds": 0.018863259,
+        "success": true,
+        "tests": 3,
+        "wall_seconds": 0.018898317000008547
+      },
+      "scope": "Manufactured public fixtures only; no original inputs, model, DP or solver. No old controls rerun.",
+      "owner_controls_reused_not_rerun": true
+    },
+    "old_owner_controls_reused": true,
+    "tests_rerun": 0,
+    "new_arithmetic": 0
+  },
+  "conclusion_limits": [
+    "No individual defective-weight claim.",
+    "No causal isolated-channel intervention claim.",
+    "No optimal-dual claim.",
+    "Old fixed-B source and numerical-enclosure premises retained.",
+    "No new ordered-F64 quality or live model claim."
+  ],
+  "original_protocol_unchanged": true,
+  "current_profile": "CPython3.12.14 standard library only; no original NumPy/source numeric requalification",
+  "review_request": "Review this recovered-input and owner invocation; no original attribution will start before parent GO."
+}
