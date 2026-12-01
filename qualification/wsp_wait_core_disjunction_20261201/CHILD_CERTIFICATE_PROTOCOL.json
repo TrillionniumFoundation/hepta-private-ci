@@ -1,0 +1,62 @@
+{
+  "schema": "hepta-WAIT8-two-fixed-child-certificate-only-v1",
+  "experiment_id": "hepta-WAIT8-posthoc-two-certificates-20261201-3fa9-v1",
+  "status": "FROZEN_AFTER_ORIGINAL_NUMERIC_OUTCOMES_BEFORE_NEW_CERTIFICATE_LPS",
+  "original": {
+    "study_commit": "efe59283b9737310f5eba19dfb4aefa3962d970d",
+    "protocol_sha256": "487429efacea25d773b36410d914dac4f985236f9b718410b7a222badfecdb33",
+    "result_sha256": "5ce4e46cdab6b2dada621331f6cb7c250800fa02450acbbbd7642da29f4b10f8",
+    "root": "status1 at30s, no primal point, no infeasibility proof",
+    "children": [
+      {
+        "prefix": [
+          1
+        ],
+        "old_node": 1,
+        "status": 2,
+        "assignments": 192
+      },
+      {
+        "prefix": [
+          5
+        ],
+        "old_node": 2,
+        "status": 2,
+        "assignments": 192
+      }
+    ]
+  },
+  "meaning": "Posthoc proof extraction only. Preserve original source and all original outcomes. No new Q/B proposal, no repeated primary LP, no candidate/forward/world/512 access.",
+  "inputs": {
+    "original128_archive_sha256": "5466a067bad6f75bbbf8e877461b56632fbcaffe6fa2af9dd3248842428e2dca",
+    "fixed_B_sha256": "3de3297c4a9832235d278f8394694c3ecec8cbc5e7023695af7b189955b339f1",
+    "helper_sha256": "6e7401855054885bd06dbc595dfd129b2601365d47841e218b01c7b010e0e5d1"
+  },
+  "phaseI": {
+    "calls_per_fixed_child": 1,
+    "maximum_total_calls": 2,
+    "method": "highs-ds",
+    "time_limit_seconds": 30,
+    "primal_feasibility_tolerance": 1e-9,
+    "dual_feasibility_tolerance": 1e-9,
+    "objective": "minimum nonnegative uniform slack over the identical classification constraints; never take its beta as a model candidate"
+  },
+  "exact": {
+    "support_max": 148,
+    "checks": "nonnegative rational lambda, exact sum1,147 zero normal coordinates, original margin/margin-free/roundoff relaxed residuals reported independently; numeric status is not proof",
+    "epsilon": "2^-30 per Q and2epsilon for Q comparisons within original joint norm",
+    "failed_witness": "Keep child UNPROVEN; no repeat or alternate LP. Each proven child covers192 assignments. Both strict relaxed proofs cover384."
+  },
+  "root_algebra": "Only if child witnesses contain no weighted extra row, or each child adds exactly one row and the two row vectors and margin-free bounds are exact negatives: eliminate the opposing rows by nonnegative rational combination. Recheck root nonnegative weights, normalization,147 zero normals and all3 residuals directly. This is an algebraic new root witness, not a new root optimization or a reinterpretation of the original timeout.",
+  "resources": {
+    "self_cpu_seconds": 120,
+    "wall_seconds": 600,
+    "supervisor_seconds": 900,
+    "cpu_quota_percent": 25,
+    "memory_max_bytes": 2147483648
+  },
+  "new_candidate_searches": 0,
+  "new_forward_calls": 0,
+  "new_worlds": 0,
+  "new512_used": false
+}
