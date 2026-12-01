@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.boundary-switch-fee-audit-protocol.v1",
+  "source_before_audit": true,
+  "original_native_execution": "24 fixed cases, already completed; no new native execution or linear solve in this audit",
+  "motivating_issue": "A stored F64 product fee and the exact real product of its F64 operands differ by rounding.",
+  "comparison": "For each existing state let e=cost*K_i6-c_stored (old active bins only); Delta_exact_product=Delta_stored-e. Translate each existing interval by exact Fraction e and round its endpoints outward.",
+  "all_original_cases": true,
+  "outcomes_not_selected": "Report all 24 cases, every charge difference, all exact-product delta values and translated intervals, including any disagreement.",
+  "no_extended_claims": [
+    "continuum transport accuracy",
+    "six-tick NDU",
+    "real-market law"
+  ],
+  "original_output_sha256": "74e97862d06ebdb5627bbce9a1177e9e0bd5090aee54011542f3e760000bafd2",
+  "original_result_sha256": "df0584fc38f69f6c944bf100b713b6abc0aba1e1c5fc56a78171a15149b4470c",
+  "max_wall_seconds": 30,
+  "max_memory_bytes": 268435456
+}
