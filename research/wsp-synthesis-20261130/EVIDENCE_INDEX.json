@@ -504,7 +504,7 @@
     "primary_unavailable_interval_utc": "Approximately08:14 through09:14",
     "lost_B49_inner_result_recomputed": false
   },
-  "last_evidence_update_utc": "2026-12-01T13:12:14Z",
+  "last_evidence_update_utc": "2026-12-01T14:11:25Z",
   "current_training_observation": {
     "file": "CURRENT_TRAINING_OBSERVATION.safe.json",
     "observed_utc": "2026-12-01T09:56:43.662Z/2026-12-01T09:57:20.045Z",
@@ -1241,7 +1241,14 @@
     "new_quality_or_NDU_claim": false,
     "added_to_Fresh5": false,
     "public_control_original_657_arithmetic": 0,
-    "input_recovery_array_decodes": 0
+    "input_recovery_array_decodes": 0,
+    "prospective_known32_quality_check": {
+      "status": "DESIGN_ONLY_NOT_EXECUTED",
+      "fixed_candidate_sha256": "9c08d87607b6ad6498c6745673990699217cbfe79764075c2e8dcba1f8f790f5",
+      "new_optimizer_or_candidate_adjustment": false,
+      "added_to_Fresh5": false,
+      "reason": "Tiny negative inner certificate slacks do not alone establish a different policy or worse NDU."
+    }
   },
   "homogeneous_belief_circuit": {
     "theory_commit": "63d573e1fc6058064a877d61aa7626abe8419e67",
@@ -1412,7 +1419,20 @@
     "new_gradient_steps": 0,
     "author_accuracy_reproduced": false,
     "new_LLM_writer": false,
-    "all_blockers_closed": false
+    "all_blockers_closed": false,
+    "weight_only_source": {
+      "commit": "fc8a622d63f010d9a93d0d7c3d66c515b9f1bc45",
+      "metadata_head": "67710dd62eee8e1e4df64b7dd0aa93c602ec25d4",
+      "status": "ROOT_SOURCE_REVIEW_PASS_ORDINARY_OWNER_PREPARATION",
+      "source_files_reviewed": 4,
+      "original_array_decodes": 0,
+      "new_model_forward": 0,
+      "new_editor": 0,
+      "planned_group_arm_reports": 8840,
+      "planned_residual_coefficients": 162240,
+      "five_arm_CIFAR": "SEPARATE_DRAFT_10000_TEST_ROWS_EACH",
+      "AdaRound": "SEPARATE_OPTIONAL_DRAFT"
+    }
   },
   "bundle_theory_peer_corrections": [
     "prompt advice separate from engine hard gates",
@@ -1510,12 +1530,42 @@
       "evidence_gap": "No exported rustup stdout/stderr, installed compiler observation, compiled ELF or control output; do not infer a concrete setup cause."
     },
     "evidence_commit": "a604607e19bc54123db36d857ef616d83fa167ef",
-    "prospective_direct_installed_compiler_revision": "DRAFT_ONLY",
-    "Hepta_H49_qualified": false
+    "prospective_direct_installed_compiler_revision": "V2_COMPLETED_UNDER_INDEPENDENT_FROZEN_IDENTITY",
+    "Hepta_H49_qualified": false,
+    "actual_v2": {
+      "status": "THREE_PUBLIC_NATIVE_CONTROLS_PASS_ORIGINAL_EVIDENCE_VERIFIED",
+      "source_commit": "f03702842493132ecd3908731f1195acd81917b1",
+      "evidence_commit": "180491d27ab892b18e82723e6d8e5d4371311dde",
+      "evidence_directory": "qualification/wsp_homogeneous_roundoff_v2_20261201/evidence/run_46658386279",
+      "run_id": 46658386279,
+      "job_id": 142680942041,
+      "controls_passed": 3,
+      "controls_total": 3,
+      "native_return_words": 26,
+      "circuit_calls": 10,
+      "DAG_calls": 10,
+      "main_Work": 6421,
+      "separate_zero_budget_attempts": 2,
+      "whole_cpu_seconds": 2.566235936,
+      "wall_seconds": 4.31297301,
+      "unmeasured_final_tail": true,
+      "original_archive": {
+        "bytes": 2210832,
+        "sha256": "50f897856be2534b3f49ddb92d501b1f08d0489128d90259f4fc30eaadfc85ec"
+      },
+      "ELF": {
+        "bytes": 7384504,
+        "sha256": "3cabba9521d9991c80053fb99b3ac13a9868134b3791f6d52faf79c61f8891f6"
+      },
+      "scope": "Pointwise actual-word residual certificate; not a whole-domain integer RNE proof or actual H49/native production semantic bridge.",
+      "v1_failure_preserved": true,
+      "new_private_arrays": 0,
+      "training": 0
+    }
   },
   "bundle_planner_native": {
     "source_draft": "59df0481cbb95242afa32adbadf5693ae3ba75db",
-    "status": "SOURCE_REVIEW_COMPLETE_METADATA_FREEZE_AND_ONCE_QUALIFICATION_AUTHORIZED",
+    "status": "THREE_PUBLIC_NATIVE_CONTROLS_PASS_ORIGINAL_EVIDENCE_VERIFIED",
     "core": {
       "bytes": 12099,
       "sha256": "25f0b47fa2b4864a4020683fcabec1ff426e5e380c185df2417d29d71eda872e"
@@ -1526,8 +1576,26 @@
     },
     "public_fixture_quality_only": true,
     "prior_prefix_retention_P1_fixed_before_execution": true,
-    "observed_pass_count": null,
-    "production_adoption": false
+    "observed_pass_count": 3,
+    "production_adoption": false,
+    "source_commit": "3d33740648929b50afcaf85c93639b9458d046c2",
+    "evidence_commit": "be65de1bb266bddd104a96e3e6c303b04cf4a89f",
+    "evidence_directory": "qualification/wsp_bundle_planner_20261201/evidence/actual_20261201",
+    "run_id": 46654496828,
+    "job_id": 142667168066,
+    "controls_total": 3,
+    "fixture_attempts": 5,
+    "branch_evaluations": 14,
+    "scalar_input_evaluations": 28,
+    "whole_cpu_seconds": 0.755592724,
+    "wall_seconds": 8.254529782,
+    "unmeasured_final_tail": true,
+    "original_archive": {
+      "bytes": 1234676,
+      "sha256": "359bbe2f37e83ce54e0eb7c0fdf1c2b95e6b9e0faad824df55ddedc407a82f5c"
+    },
+    "full_original_controls_stdout_root_read": true,
+    "actual_Hepta_or_Runtime_production_qualification": false
   },
   "cloud_three_task_private_originals": {
     "durably_saved": true,
@@ -1539,5 +1607,43 @@
     "root_whole_bytes_and_CRC_verified": true,
     "full_members_readback_verified_by_collector": true,
     "private_contents_publicly_posted": false
-  }
+  },
+  "legacy_terminal_compatibility": {
+    "status": "SOURCE_REVIEW_PASS_FROZEN_DELIVERY_PREPARATION_NO_NEW_QUALIFICATION_RESULT",
+    "source_commit": "3ae4d10354fd817e9ce3dfb9df8427e41dc9716e",
+    "scientific_sources": 25,
+    "original_ELF": {
+      "bytes": 405104,
+      "sha256": "572c85acdbb99b0f2242f7db47cd36066b531aafa7a5478e815d90084a82c21c"
+    },
+    "frozen_protocol": {
+      "bytes": 34519,
+      "sha256": "8cc0dd26e4f371ea009b27ca1fda495614276ebb3459677f0d74f84dfd4ad374"
+    },
+    "planned_native_frames": 160,
+    "planned_native_rows": 72065,
+    "planned_RN49_dots": 129717,
+    "old_failed_result_unchanged": true,
+    "old_word_gates_relaxed": false,
+    "Fresh5_new_worlds": 0,
+    "source_root_review_complete": true,
+    "actual_unique_submission_result": null,
+    "wrapper_evidence_commit": "92c1306d914c63466e7ffed09a86ad4780b5f965",
+    "wrapper_root_source_review": "COMPLETE_NO_P0_P1_WITHIN_FROZEN_SCOPE",
+    "unique_dispatch_authority": "CONDITIONAL_GO_AFTER_SAME_BYTES_STAGING_READBACK"
+  },
+  "sigmoid_policy_equivalence": {
+    "source_commit": "6145575a20ee8966d9153bf76e84f70f6e55d5fb",
+    "theory": {
+      "bytes": 14826,
+      "sha256": "ce26db8fcef73f9f8a1b75db87546586b3458180b1e57320f78fa53d8975793c"
+    },
+    "status": "THEORY_REVIEW_PASS_NO_PRIVATE_NUMERICAL_EXECUTION",
+    "ULP_alone_bounds_NDU": false,
+    "ordered_DP_same_policy_implication_requires_same_graph_and_numeric_order": true,
+    "saved_score_diagnostic_source_commit": "131432635a6f875ecb78e362de5eee93e669d978",
+    "saved_score_diagnostic_executed": false
+  },
+  "latest_literature_source_audit": "LATEST_WSP_20261201_SOURCE_AUDIT.json",
+  "native_terminal_binary_provenance": "NATIVE_TERMINAL_BINARY_PROVENANCE.json"
 }

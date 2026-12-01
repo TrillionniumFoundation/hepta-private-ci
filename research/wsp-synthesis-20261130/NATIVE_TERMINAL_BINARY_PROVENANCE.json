@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.original-native-terminal-binary-provenance.v1",
+  "date_utc": "2026-12-01",
+  "status": "ORIGINAL_BYTES_RECOVERED_AND_STATICALLY_INSPECTED_NO_NEW_EXECUTION",
+  "repository": "TrillionniumFoundation/hepta-runtime",
+  "original_source_commit": "8c76354a7be541eec4064703595a5b684dc56c59",
+  "original_run": {
+    "run_id": 46530987722,
+    "job_id": 142244523920
+  },
+  "original_artifact": {
+    "id": 15430919758,
+    "bytes": 191976,
+    "sha256": "eca869b407f69fe4c28c6aa847eb35cc383292a3b6006207c92fcdb22bd43164",
+    "whole_members_verified": 11
+  },
+  "ELF": {
+    "bytes": 405104,
+    "sha256": "572c85acdbb99b0f2242f7db47cd36066b531aafa7a5478e815d90084a82c21c",
+    "format": "ELF64 x86_64 little-endian PIE",
+    "needed": [
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "highest_required_GLIBC": "2.34",
+    "build_id": "ee79b732ccb85ef35d78ecfc058de624065e3be3",
+    "dynamic_libm_needed": false
+  },
+  "original_sources": {
+    "terminal_lib": {
+      "bytes": 5496,
+      "sha256": "40f4828eab0c04c20ebade7b3e3a5ce4b0985603ae9eae74e47680afc50140d9"
+    },
+    "terminal_main": {
+      "bytes": 1114,
+      "sha256": "7f870d22ea4876127331f7f00906435d6c5cc1b4c77ead3833655b39c577e5db"
+    }
+  },
+  "existing_interface_qualification": {
+    "run_id": 46536081347,
+    "job_id": 142262263608,
+    "standalone_ELF_sha256": "572c85acdbb99b0f2242f7db47cd36066b531aafa7a5478e815d90084a82c21c",
+    "manufactured_rows": 2157,
+    "stage_words": 40983,
+    "artifact": {
+      "id": 15434925482,
+      "bytes": 1059924,
+      "sha256": "21a223fc31e39fa9bf9fe5e6923f220bc5c3512fb039fec109d721e74d2a7083"
+    }
+  },
+  "source_vs_execution_limits": [
+    "The initial two Rust controls used a distinct test ELF; they are not standalone execution evidence.",
+    "The later interface qualification executed this standalone ELF on manufactured rows; it is not original retained32 or fresh-world qualification.",
+    "The current terminal source adds an admitted_mxcsr public wrapper; it is not byte-identical to the original source though trace arithmetic is unchanged.",
+    "No host exp call in the algorithm does not imply a wholly CPU-dispatch-free ELF."
+  ],
+  "static_FMA_symbols_observed": [
+    "fma",
+    "fma_fallback",
+    "fma_with_fma",
+    "fma_with_fma4",
+    "fma dynamic initializer"
+  ],
+  "actual_FMA_machine_path_attested": false,
+  "CPU_flags_do_not_attest_actual_per_call_path": true,
+  "new_native_executions": 0,
+  "new_compilations": 0,
+  "new_numeric_controls": 0,
+  "recovery_accounting": {
+    "download_CPU_seconds": 0.016343421,
+    "download_wall_seconds": 0.524153959,
+    "extract_CPU_seconds": 0.004934232,
+    "extract_wall_seconds": 0.00493412,
+    "filtered_symbol_CPU_seconds": 0.003502739,
+    "filtered_symbol_wall_seconds": 0.008166601,
+    "prior_readelf_objdump_CPU": "UNMEASURED",
+    "whole_total_claimed": false
+  },
+  "scope": "Original binary/source provenance for a prospective terminal-only numeric qualification, not a new model quality result."
+}

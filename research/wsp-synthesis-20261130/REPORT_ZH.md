@@ -18,9 +18,18 @@
 - 公开Qwen2.5-0.5B的作者补丁已在Kaggle T4实际重放：四种提示×五臂、2280条预测、640次forward；完整Key+Value在原提示由3/114升至103/114，而Key-only为0/114、Value-only全部原文与KEEP相同。箭头提示FULL只有10/114，ICL为109/114，说明联合有效与迁移稳健必须分别检验。20次原件恢复均通过全参数及buffer身份门。
 - 同A657/S48原件上的128步精确梯度/RN64对照已经完成；最终平方残差约9.08×10⁻²⁷，但raw和represented端点各有18条负slack，未通过内侧单元验收。该候选没有应用、运行模型或计算新NDU。
 - 新数值资格确实执行了首世界的306行H及KEEP读出，H和全部raw4逐词相同；8条Belief及14个终止分数字不同。已保存profile显示旧exp派发AVX512_SKX、新派发AVX2，原失败保持，尚不能把差异归因于权重或证明对决策无影响。
+- 新的公开Rust资格已经分别得到原始3/3通过证据：联合补丁规划覆盖同父件KEEP/A/B/AB、失败整体恢复与UNKNOWN保留；浮点电路覆盖严格间隔、近tie拒绝和非随机行和的价值损失传播。两者尚未证明真实H49桥接或未知市场收益，原浮点v1工具链失败也仍保留。
 - 大量保留的负结果说明：代理二次损失、局部残差或概率校准改善，不能直接充当 NDU、检索质量或交易收益改善。
 
 ## 2. 最新文献的可迁移部分
+
+### 推理能力、解码行为与补丁副作用，12月1日新增原始来源核查
+
+[Steering Out of the Loop](https://arxiv.org/abs/2611.38097v1)于11月26日提交，12月1日检索到的仍是v1。作者报告：在Qwen3.5-0.8B的原计分口径下，MATH-500从7.6到51.7的权重编辑增益，大部分可由关闭thinking得到的48.6解释；严格计分与等token比较则必须另看，不能据此宣称编辑普遍不增加能力。作者还使用有限解码样本覆盖、再次抽样参照和蒸馏正对照，说明“超出已观测基线样本”本身不是新增能力的充分证据。本项目未下载其原始生成或执行新LLM。
+
+根代理固定作者仓库[13973a0b](https://github.com/Yangxinyee/steering-out-of-the-loop/tree/13973a0b2d25757e86f8e5c7b981e152d93f7470)，完整读取REGISTRATION.md及主表原样本复核脚本。作者明确披露若干规则在部分结果已知后才固定，因此不能将全部分析称为前瞻预注册；其中所述私有历史提交和push时间也未由本项目独立验证。脚本设计会重评分24份原生成、核逐题与表格，但本项目没有执行该脚本。对Hepta的直接启示是：在相同决策、预算和输入条件下比较策略质量，不能用终止行为变化、更多解码或不同信息预算冒充权重产生的新能力。
+
+另一篇[A Useful Weight Repair Can Carry a Second Behaviour on the Same Coordinates](https://arxiv.org/abs/2611.38350v1)给出有用修复同时携带条件性第二行为的作者结果。它支持扩大功能验证，不能把稀疏坐标及主指标提升当作完整行为约束。作者链接仓库本次返回空仓库，未取得可复现实现；本项目也没有构造第二行为。新增论文的源码、时间和未完成范围见[LATEST_WSP_20261201_SOURCE_AUDIT.json](LATEST_WSP_20261201_SOURCE_AUDIT.json)。
 
 ### Bench the Weights，2026-11-27；12月1日作者源码核查
 
@@ -32,7 +41,7 @@
 
 [量化修复论文](https://arxiv.org/abs/2611.33031v1)的保留P2修改以固定逐行尺度改变卷积整数码。root已读取作者固定源码和完整公开权重原件；尚未执行分类重放。需要区分作者的仅卷积核平衡77.63%、卷积核加FC行平衡77.80%和不改FC的LLM产物77.95%，这些都是作者报告。公开结果没有证明LLM优于确定性规则；有校准数据的AdaRound另有梯度和信息成本。
 
-[源码审查与独立推导](PTQ_MECHANISM_AND_TRANSFER_ZH.md)给出结构迁移的严格边界：组残差和控制某类激活均值下的线性误差，不自动控制协方差误差、离散动作或NDU。若要求对全部激活向量统一缩小线性输出误差，新残差只能是旧残差的绝对倍率不超过1的共线向量。一般组平衡会改变方向，因此需要实际可达域或分布约束。新公开权重机制审计仍未执行；其本地源码写入在环境不可用时于dispatch前中止，新增数组解码和前向均为0。
+[源码审查与独立推导](PTQ_MECHANISM_AND_TRANSFER_ZH.md)给出结构迁移的严格边界：组残差和控制某类激活均值下的线性误差，不自动控制协方差误差、离散动作或NDU。若要求对全部激活向量统一缩小线性输出误差，新残差只能是旧残差的绝对倍率不超过1的共线向量。一般组平衡会改变方向，因此需要实际可达域或分布约束。早先本地写入曾在环境不可用时于dispatch前中止；后续已形成[完整权重审计源码](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/67710dd62eee8e1e4df64b7dd0aa93c602ec25d4/qualification/wsp_public_ptq_weight_audit_20261201)。源码保留作者F32 RTN门、固定P2文本及完整F64平衡函数，在返回端点后独立审计8840个group-arm；科学源码已全文审过，外层执行封套仍在准备。固定五臂10000行CIFAR与受限AdaRound另有设计，当前新增数组解码、数据下载和模型前向仍为0，作者准确率没有冒充本轮测量。
 
 ### WeightCode，2026-11-26 的 v2
 
@@ -677,6 +686,8 @@ Colab当前账户/GPU会话仍未建立新成功证据。[公开Runtime源码d3d
 
 原解析见证通过有限约束而此次GD128未通过，支持在这个明确有限域内保留解析可行性编译；不能宣称所有直接编辑优于传统训练。解析法求最近原anchor的S48等式投影再验657不等式，有限GD压平方残差；两者信息与终验条件相同，但有限优化目标不同，不宣称同一最优问题的算法胜负。没有额外步长搜索、投影、选择最佳中间点、追加训练或往已冻结Fresh5增加此臂。
 
+还须区分内侧证书拒绝与模型质量：18条约10⁻¹⁴负余量并不自动意味着真实动作或NDU变差。后续正在设计固定这个已保存GD147端点、复用原32世界H及图的只读质量核验；不追加GD，不修补端点，不加入Fresh5新臂。截至本次记录，这个候选质量核验尚未执行，不能报告它达到或未达到FIXED48的NDU。
+
 ## 9. 对 Agent 方法论的具体约束
 
 Agent 的可执行计划需要同时携带：原件与张量布局、状态/动作语义、数值配置、主目标、允许编辑域、数据授权范围、候选与比较器、验收证据和完整逆变换。
@@ -764,19 +775,38 @@ D_i=\sum_jP_{ij}D_j.
 
 这个显式架构与旧48-tanh/H49/Q147不是同一可编辑族。实数或精确有理等式不自动给出F32/F64执行等价；还需按实际运算顺序对量化/舍入误差给界，并在动作间隔超过双方误差和时认证动作保持。间隔为零附近不能强推严格动作保证，必须保留未知或另给价值损失界。未知真实law、状态输入来源与新世界端到端质量仍是外部前提。
 
-### 9.5 联合修复规划与浮点价值保证仍需分别闭合
+### 9.5 联合修复规划与浮点价值控制：两项公开原生资格已完成
 
-最新源码分析支持保留有因果依据的隔离部分修复，并在冻结A、B、A+B的配对消融中检验交互；不能因开发集单步暂时零收益就删除该假设，也不能因组合涨分就宣称修到根因。最终失败组合仍须完整逆变换，UNKNOWN须协调原事务。[完整推导](BUNDLE_REPAIR_THEORY_ZH.md)明确了该分工，当前还不是已接入固定B v2的任意多候选规划器。
+最新源码分析支持保留有因果依据的隔离部分修复，并在冻结A、B、A+B的配对消融中检验交互；不能因单臂暂时零收益就删除该假设，也不能因组合涨分就宣称修到根因。最终失败组合仍须完整逆变换，UNKNOWN保留待协调状态。[完整推导](BUNDLE_REPAIR_THEORY_ZH.md)与原始Qwen五臂说明了这个分工，但仍不是任意多候选规划器的实际Hepta资格。
 
-浮点层正在独立推导及写Rust草案：每个实际乘/加顺序须计输入、参数量化、舍入与下溢误差；动作间隔大于两侧误差和才认证严格保持，近tie保留未知并计算价值损失界。对同一已知非负有限无环law，缺口d可由非负分支传播成总损失界；任意已学习Q的纯舍入误差不能替代其相对精确Q*的表示误差或Bellman残差。这些仍非未知市场law或原H49全局收益证明。
+[Bundle正式原件](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/be65de1bb266bddd104a96e3e6c303b04cf4a89f/qualification/wsp_bundle_planner_20261201/evidence/actual_20261201)来自唯一run46654496828/job142667168066，源3d337406，三个公开控制全部通过。固定两单元ReLU例中，KEEP、A、B的两输入总平方损失均为5，AB为0，平均交互项为5/2。实际5个fixture attempts、14次分支评价、28次标量输入评价，包含6次准备拒绝、执行预算耗尽的保留前缀、最终拒绝和A后已知失败的全父件恢复。A后UNKNOWN明确保留修改并拒绝同handle重放，没有捏造清理或跨进程幂等。
 
-[新的浮点Rust源码及点态审查](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/7e32061f54130b795c20c138dc08e54f47393bd6/qualification/wsp_homogeneous_roundoff_20261201)已完整审阅，原七个Rust文件和三项控制保持。唯一[正式执行的原失败证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/a604607e19bc54123db36d857ef616d83fa167ef/qualification/wsp_homogeneous_roundoff_20261201/evidence/run_46651456523)显示工具链安装直接exit1，0编译、0/3控制、无ELF；setup stdout/stderr未被封套导出，具体原因未观察到。完整2322 B原artifact与全部日志已保存。观察CPU5.749245303秒/wall5.985267730秒，尾部未知，原失败未重写。后续仅在源码层研究使用已有固定compiler的独立资格，不能把静审当运行通过。
+全部原始stdout、test ELF与归档已保存；root全文核21195 B控制stdout。1234676 B外层ZIP和1228622 B内层ZIP的完整CRC/SHA及来源成员已独立读回一致。whole owner前缀为0.755592724 CPU秒/8.254529782 wall秒，归档读回另为0.223208734 CPU秒/0.936928277 wall秒；编译、控制等嵌套成本不重复相加，最后收据/上传/退出尾部仍未测。Rust1.100公共测试ELF不是Runtime1.95生产ABI资格，且没有私有模型、训练或部署。
 
-[联合规划器源码](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/59df0481cbb95242afa32adbadf5693ae3ba75db/qualification/wsp_bundle_planner_20261201)已实现同parent、不重叠绝对字补丁的KEEP/A/B/AB隔离计划；不因单臂未改善而删除部分假设。成功和已知失败均须恢复整个父件；UNKNOWN保留隔离状态，不虚构已恢复或跨进程once。原先控制先断言后打印会丢prefix的缺口已在运行前修好。此快照的三个公开控制尚无通过证据；它也没有Runtime注册、实际Hepta模型或生产权限。
+浮点层原v1[工具链安装失败](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/a604607e19bc54123db36d857ef616d83fa167ef/qualification/wsp_homogeneous_roundoff_20261201/evidence/run_46651456523)仍是0编译、0/3控制；未导出的setup stderr使其底层原因保持未知。新的独立v2使用已固定的现有compiler，原七个Rust数学源及三个控制逐字不变，不再安装工具链或调用Cargo。[v2正式证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/180491d27ab892b18e82723e6d8e5d4371311dde/qualification/wsp_homogeneous_roundoff_v2_20261201/evidence/run_46658386279)来自源f0370284、唯一run46658386279/job142680942041，三个控制均通过。
 
+浮点实际覆盖26个native返回字、10次电路评价及10次DAG查询，保留4个电路与6个DAG失败前缀；主Work6421，另两个零预算对象各保留1次尝试。F32/F64的带符号零、subnormal、输入与系数误差、乘加/ReLU和溢出拒绝均有记录。严格margin在大于两侧误差和时认证；相等边界、近tie与非法Q*前提拒绝。非负行权重可以大于1，控制验证了相应价值误差传播，未错误引入概率行和等于1的前提。
+
+v2原始外层2210832 B、内层2209686 B/52成员，13份source pins、CRC/SHA及三份完整控制输出均已核对。test ELF7384504 B/3cabba9521d9991c80053fb99b3ac13a9868134b3791f6d52faf79c61f8891f6；完整归档后whole前缀2.566235936 CPU秒/4.31297301 wall秒。原result的2.314546689 CPU秒是归档前嵌套前缀，不另累加；读回0.167920121 CPU秒/0.949048047 wall秒。最终收据、上传与进程尾部未知；普通同步命令返回不被写成P_ALL进程树证明。
+
+这层证明以实际返回浮点字对应的点态残差为基础，并不实现全部IEEE输入的整数RNE证明。对已知非负有限DAG，真实Q*缺口或经过认证的Bellman残差可以传播成总价值损失界；纯舍入误差不能替代任意学习Q相对Q*的表示误差。新控制没有解码真实H49，也未闭合原33mass、85特征、完整own-law与浮点电路的桥接，更未认证未知市场law。
 
 ### 9.6 权重残差的结构约束与全局收益不能混为同一目标
 
 新量化论文的公开源进一步说明：无梯度规则可以精确实现一个受限结构目标，但该目标必须与任务收益建立关系。对线性读出，误差二阶矩精确分解为协方差项及均值偏移项；令组残差和接近零只控制特定激活结构下的一部分误差。新的[完整推导及精确反例](PTQ_MECHANISM_AND_TRANSFER_ZH.md)已经给出，不需要把这个反例包装成大规模训练实验。
 
 Hepta可用解析状态定义受保护子空间、动作优势或已知law下的值界，然后让Agent提出满足这些条件的候选。仍须核数值执行和新世界NDU，尤其不能以代理损失、局部守恒或作者CNN准确率代替真实端到端验收。本次另外纳入联合修复理论的独立复核：solver保留建议与服务器硬门分开，正交互需要足够大才能产生正联合收益，最小实现只接受同parent的不重叠绝对参数字修改。
+
+### 9.7 从指数派发差异到动作与价值：证明和新的独立数值资格
+
+原首世界失败的H和raw4完全相同，差异发生于B后的Belief/Call-Put读出。这是应当先修清算术契约的证据，不足以归因到学习权重。[sigmoid动作等价推导](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/6145575a20ee8966d9153bf76e84f70f6e55d5fb/qualification/wsp_sigmoid_dispatch_equivalence_20261201)明确了三层判据。最强层是全部合法动作分数逐字相同；第二层是固定最低ID打破平手的合法argmax相同；第三层才是同一已知图、同一边顺序与相同RN64运算下的策略价值相同。第二层可以推出相同完整策略的第三层，但不能将第二层结果伪装成原逐字门通过。
+
+对于某个原胜者a，若其分数下界严格大于所有较低ID竞争者的上界、且不小于所有较高ID竞争者的上界，就能保持这个argmax。CALL/PUT不是独立扰动：T(p)=RN(2p−1)，其另一通道数值为−T(p)，带符号零的字仍须单独处理。两概率值即使只相差1 ULP，也可跨越另一动作的极窄间隔，造成量级为1的真实收益差；因此不存在不含margin或价值前提的“ULP很小所以NDU影响很小”推论。推导还给出了所有非空动作子集下的pairwinner判据，以及不确定动作集合上的有序浮点DAG上下界。
+
+对实数law的performance-difference界，要另外界定浮点价值递推相对该law的绝对局部残差，并为两策略各加传播误差。只控制所选策略正概率支撑可以推出初始值相同，但完整执行的有限性与全局拒绝门仍须先成立。学习Q的margin不是已知Q*的优势。这些都是条件数学结论，尚未据此重跑私有DP。
+
+Root已从原官方artifact恢复405104 B的原生terminal ELF，SHA256为572c85acdbb99b0f2242f7db47cd36066b531aafa7a5478e815d90084a82c21c，没有重新编译或执行。原构建的两项测试使用另一个test ELF；随后独立接口资格确实用这个standalone ELF核过2157制造行及40983个stage words。两者不能混为原件32世界资格。静态符号还显示该ELF含Rust compiler_builtins的fma、FMA/FMA4与fallback分派：算法不调用host exp，不等于整个二进制没有CPU派发；当前没有逐调用机器路径证据。完整来源与边界见[NATIVE_TERMINAL_BINARY_PROVENANCE.json](NATIVE_TERMINAL_BINARY_PROVENANCE.json)。
+
+新的[terminal-only兼容源](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/3ae4d10354fd817e9ce3dfb9df8427e41dc9716e/qualification/wsp_retained_terminal_compat_20261201)已通过完整静审，25份科学源码被冻结。它重用首世界已完成H/raw4与原closed-prefix证据，只改raw4到19-word native terminal，不修改五个头、不放宽旧门、不换预算。其计划包含160个native帧/72065行，先完成原32世界KEEP/FIXED48全字门，再核EDIT/GD_FULL/GD_EIGHTH及129717个RN49参考dot。原CPU300/whole320、wall360/whole390边界保持。原失败保存；新任务使用独立身份、同六原输入和原ELF，准备与运输均不能算数值成功。[独立公开封套证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/92c1306d914c63466e7ffed09a86ad4780b5f965/qualification/wsp_retained_terminal_compat_20261201/submission)已完整读回，root已给出同字节stage读回后唯一提交的条件GO；当前报告尚无新资格结果。
+
+Fresh5仍是另一项独立研究：实际新世界路径必须接入同一已资格的terminal/ABI/profile，不能把此次资格贴到旧np.exp执行器。固定五臂、R0/B0、初始128+128、最多1024+1024、阈值80、无害门、碰撞排除与无重放规则都保持；当前新增Fresh5世界为0。
