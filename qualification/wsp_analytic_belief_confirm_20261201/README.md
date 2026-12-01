@@ -37,3 +37,7 @@ binomial-tail comparison. These pre-entropy checks use no new world and no rando
 draw. All duplicates, including any overlap with the earlier disclosed world set,
 will be retained and reported. Failure preserves the journal without replacement
 or a second draw.
+
+## Evidence availability after execution
+
+The original 512-world draw and independent readback completed, but the environment became unavailable before its raw output could be uploaded. After reconnection, both temporary filesystems were empty. The seed file, seal, full graphs and original result/readback are unavailable. `EVIDENCE_AVAILABILITY.json` records this limitation. `TRANSCRIBED_TOOL_SUMMARY.json` is explicitly a later transcription of tool observations, not the original result or a reproducible evidence package. The pre-entropy candidate/protocol remains unchanged. A separately identified, durably checkpointed cloud confirmation is required; it must never be pooled with this lost draw.
