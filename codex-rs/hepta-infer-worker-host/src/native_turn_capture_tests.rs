@@ -1,6 +1,6 @@
 use super::*;
 
-fn config() -> NativeWorkerConfig {
+pub(super) fn config() -> NativeWorkerConfig {
     NativeWorkerConfig {
         agentd_socket: std::env::temp_dir().join("native-capture-control.sock"),
         agent_id: AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").unwrap(),
@@ -10,7 +10,7 @@ fn config() -> NativeWorkerConfig {
     }
 }
 
-fn owner(maximum_payload_bytes: usize) -> NativeTurnObservationOwnerV1 {
+pub(super) fn owner(maximum_payload_bytes: usize) -> NativeTurnObservationOwnerV1 {
     let config = config();
     NativeTurnObservationOwnerV1::new(
         config.agent_id,
@@ -24,7 +24,7 @@ fn owner(maximum_payload_bytes: usize) -> NativeTurnObservationOwnerV1 {
     .unwrap()
 }
 
-fn pending() -> (PendingNativeTurn, NativeRunOutput) {
+pub(super) fn pending() -> (PendingNativeTurn, NativeRunOutput) {
     let params = TurnStartParams {
         thread_id: "thread-a".into(),
         client_user_message_id: Some("message-a".into()),
