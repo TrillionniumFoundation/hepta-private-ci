@@ -1,0 +1,792 @@
+﻿2026-12-01T05:34:35.9878973Z Current runner version: '2.338.2'
+2026-12-01T05:34:35.9904528Z ##[group]Runner Image Provisioner
+2026-12-01T05:34:35.9905707Z Hosted Compute Agent
+2026-12-01T05:34:35.9906363Z Version: 20261111.635
+2026-12-01T05:34:35.9907069Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-01T05:34:35.9907856Z Build Date: 2026-11-11T01:49:01Z
+2026-12-01T05:34:35.9908557Z Worker ID: {708186e3-d6e2-4a8a-b1e2-672215210363}
+2026-12-01T05:34:35.9909368Z Region: westus
+2026-12-01T05:34:35.9909968Z Cloud: Azure
+2026-12-01T05:34:35.9910559Z ##[endgroup]
+2026-12-01T05:34:35.9912039Z ##[group]Operating System
+2026-12-01T05:34:35.9912719Z Ubuntu
+2026-12-01T05:34:35.9913369Z 24.04.5
+2026-12-01T05:34:35.9913936Z LTS
+2026-12-01T05:34:35.9914468Z ##[endgroup]
+2026-12-01T05:34:35.9915105Z ##[group]Runner Image
+2026-12-01T05:34:35.9915999Z Image: ubuntu-24.04
+2026-12-01T05:34:35.9916724Z Version: 20261122.23.1
+2026-12-01T05:34:35.9918023Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-01T05:34:35.9919670Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-01T05:34:35.9920726Z ##[endgroup]
+2026-12-01T05:34:35.9921939Z ##[group]GITHUB_TOKEN Permissions
+2026-12-01T05:34:35.9923888Z Contents: read
+2026-12-01T05:34:35.9924604Z Metadata: read
+2026-12-01T05:34:35.9925192Z ##[endgroup]
+2026-12-01T05:34:35.9927724Z Secret source: Actions
+2026-12-01T05:34:35.9928900Z Cache mode: write
+2026-12-01T05:34:35.9929605Z Prepare workflow directory
+2026-12-01T05:34:36.0527612Z Prepare all required actions
+2026-12-01T05:34:36.0599204Z Getting action download info
+2026-12-01T05:34:36.4241123Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-12-01T05:34:36.6039997Z Download action repository 'dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489' (SHA:d86e0fa8f147d6539442c26a61ebba8becc19489)
+2026-12-01T05:34:36.9489571Z Download action repository 'taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532' (SHA:44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-01T05:34:37.2646969Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-01T05:34:37.5625995Z Complete job name: frozen-cauchy-encoder
+2026-12-01T05:34:37.6543703Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-01T05:34:37.6545131Z with:
+2026-12-01T05:34:37.6545879Z   ref: 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:37.6546679Z   fetch-depth: 4
+2026-12-01T05:34:37.6547227Z   path: research
+2026-12-01T05:34:37.6547809Z   persist-credentials: false
+2026-12-01T05:34:37.6548646Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T05:34:37.6556330Z   token: ***
+2026-12-01T05:34:37.6556872Z   ssh-strict: true
+2026-12-01T05:34:37.6557421Z   ssh-user: git
+2026-12-01T05:34:37.6557955Z   clean: true
+2026-12-01T05:34:37.6558521Z   sparse-checkout-cone-mode: true
+2026-12-01T05:34:37.6559274Z   fetch-tags: false
+2026-12-01T05:34:37.6559858Z   show-progress: true
+2026-12-01T05:34:37.6560429Z   lfs: false
+2026-12-01T05:34:37.6560945Z   submodules: false
+2026-12-01T05:34:37.6561530Z   set-safe-directory: true
+2026-12-01T05:34:37.6562409Z env:
+2026-12-01T05:34:37.6562913Z   CARGO_BUILD_JOBS: 2
+2026-12-01T05:34:37.6563551Z   CARGO_INCREMENTAL: 0
+2026-12-01T05:34:37.6564166Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T05:34:37.6564831Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T05:34:37.6565847Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T05:34:37.6566741Z   EXPECTED_SOURCE: 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:37.6567622Z ##[endgroup]
+2026-12-01T05:34:37.9337192Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T05:34:37.9341350Z ##[group]Getting Git version info
+2026-12-01T05:34:37.9343696Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci/research'
+2026-12-01T05:34:37.9346499Z [command]/usr/bin/git version
+2026-12-01T05:34:37.9445677Z git version 2.56.1
+2026-12-01T05:34:37.9472575Z ##[endgroup]
+2026-12-01T05:34:37.9488925Z Temporarily overriding HOME='/home/runner/work/_temp/48045f40-16c3-4616-b359-5965daf5e631' before making global git config changes
+2026-12-01T05:34:37.9492880Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T05:34:37.9496964Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci/research
+2026-12-01T05:34:37.9568848Z ##[group]Initializing the repository
+2026-12-01T05:34:37.9571301Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci/research
+2026-12-01T05:34:37.9666785Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T05:34:37.9669850Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T05:34:37.9672825Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T05:34:37.9675194Z hint: call:
+2026-12-01T05:34:37.9676812Z hint:
+2026-12-01T05:34:37.9677974Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T05:34:37.9679438Z hint:
+2026-12-01T05:34:37.9680763Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T05:34:37.9683256Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T05:34:37.9685029Z hint:
+2026-12-01T05:34:37.9686072Z hint: 	git branch -m <name>
+2026-12-01T05:34:37.9687080Z hint:
+2026-12-01T05:34:37.9688594Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T05:34:37.9691937Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/research/.git/
+2026-12-01T05:34:37.9697332Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T05:34:37.9750873Z ##[endgroup]
+2026-12-01T05:34:37.9752255Z ##[group]Disabling automatic garbage collection
+2026-12-01T05:34:37.9756401Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-01T05:34:37.9807905Z ##[endgroup]
+2026-12-01T05:34:37.9810261Z ##[group]Setting up auth
+2026-12-01T05:34:37.9812084Z Removing SSH command configuration
+2026-12-01T05:34:37.9818030Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T05:34:37.9876739Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T05:34:38.0296507Z Removing HTTP extra header
+2026-12-01T05:34:38.0304983Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T05:34:38.0367081Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T05:34:38.0624326Z Removing includeIf entries pointing to credentials config files
+2026-12-01T05:34:38.0633000Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T05:34:38.0692727Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T05:34:38.0982332Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-9639c626-a0d2-4e70-8fdf-98120596c00c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T05:34:38.1045786Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/research/.git.path /home/runner/work/_temp/git-credentials-9639c626-a0d2-4e70-8fdf-98120596c00c.config
+2026-12-01T05:34:38.1095074Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/research/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9639c626-a0d2-4e70-8fdf-98120596c00c.config
+2026-12-01T05:34:38.1153502Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/research/.git.path /github/runner_temp/git-credentials-9639c626-a0d2-4e70-8fdf-98120596c00c.config
+2026-12-01T05:34:38.1200970Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/research/.git/worktrees/*.path /github/runner_temp/git-credentials-9639c626-a0d2-4e70-8fdf-98120596c00c.config
+2026-12-01T05:34:38.1244071Z ##[endgroup]
+2026-12-01T05:34:38.1246184Z ##[group]Fetching the repository
+2026-12-01T05:34:38.1257458Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=4 origin 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:42.7475035Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T05:34:42.7477086Z  * branch            06995255253d5829130f410a6344937b2006e504 -> FETCH_HEAD
+2026-12-01T05:34:42.7491847Z [command]/usr/bin/git rev-parse --verify --quiet 06995255253d5829130f410a6344937b2006e504^{object}
+2026-12-01T05:34:42.7529313Z 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:42.7534906Z ##[endgroup]
+2026-12-01T05:34:42.7536075Z ##[group]Determining the checkout info
+2026-12-01T05:34:42.7537626Z ##[endgroup]
+2026-12-01T05:34:42.7542076Z [command]/usr/bin/git sparse-checkout disable
+2026-12-01T05:34:42.7615171Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T05:34:42.7656171Z ##[group]Checking out the ref
+2026-12-01T05:34:42.7659784Z [command]/usr/bin/git checkout --progress --force 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:43.5753354Z Note: switching to '06995255253d5829130f410a6344937b2006e504'.
+2026-12-01T05:34:43.5753876Z 
+2026-12-01T05:34:43.5754262Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-01T05:34:43.5755106Z changes and commit them, and you can discard any commits you make in this
+2026-12-01T05:34:43.5756142Z state without impacting any branches by switching back to a branch.
+2026-12-01T05:34:43.5756576Z 
+2026-12-01T05:34:43.5756774Z If you want to create a new branch to retain commits you create, you may
+2026-12-01T05:34:43.5757234Z do so (now or later) by using -c with the switch command. Example:
+2026-12-01T05:34:43.5757550Z 
+2026-12-01T05:34:43.5757666Z   git switch -c <new-branch-name>
+2026-12-01T05:34:43.5757865Z 
+2026-12-01T05:34:43.5758367Z Or undo this operation with:
+2026-12-01T05:34:43.5758555Z 
+2026-12-01T05:34:43.5758651Z   git switch -
+2026-12-01T05:34:43.5758779Z 
+2026-12-01T05:34:43.5759000Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-01T05:34:43.5759308Z 
+2026-12-01T05:34:43.5759560Z HEAD is now at 0699525 research: make Cauchy probe format identical in both source editions
+2026-12-01T05:34:43.5785419Z ##[endgroup]
+2026-12-01T05:34:43.5840432Z [command]/usr/bin/git log -1 --format=%H
+2026-12-01T05:34:43.5876715Z 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:43.5886872Z ##[group]Removing auth
+2026-12-01T05:34:43.5887448Z Removing SSH command configuration
+2026-12-01T05:34:43.5892150Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T05:34:43.5936765Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T05:34:43.6195710Z Removing HTTP extra header
+2026-12-01T05:34:43.6200122Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T05:34:43.6247333Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T05:34:43.6503395Z Removing includeIf entries pointing to credentials config files
+2026-12-01T05:34:43.6508913Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T05:34:43.6548401Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/research/.git.path
+2026-12-01T05:34:43.6549992Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/research/.git/worktrees/*.path
+2026-12-01T05:34:43.6551487Z includeif.gitdir:/github/workspace/research/.git.path
+2026-12-01T05:34:43.6576237Z includeif.gitdir:/github/workspace/research/.git/worktrees/*.path
+2026-12-01T05:34:43.6579407Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/research/.git.path
+2026-12-01T05:34:43.6614947Z /home/runner/work/_temp/git-credentials-9639c626-a0d2-4e70-8fdf-98120596c00c.config
+2026-12-01T05:34:43.6633859Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/research/.git.path /home/runner/work/_temp/git-credentials-9639c626-a0d2-4e70-8fdf-98120596c00c.config
+2026-12-01T05:34:43.6675909Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/research/.git/worktrees/*.path
+2026-12-01T05:34:43.6709802Z /home/runner/work/_temp/git-credentials-9639c626-a0d2-4e70-8fdf-98120596c00c.config
+2026-12-01T05:34:43.6720303Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/research/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9639c626-a0d2-4e70-8fdf-98120596c00c.config
+2026-12-01T05:34:43.6774866Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/research/.git.path
+2026-12-01T05:34:43.6806851Z /github/runner_temp/git-credentials-9639c626-a0d2-4e70-8fdf-98120596c00c.config
+2026-12-01T05:34:43.6816587Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/research/.git.path /github/runner_temp/git-credentials-9639c626-a0d2-4e70-8fdf-98120596c00c.config
+2026-12-01T05:34:43.6860724Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/research/.git/worktrees/*.path
+2026-12-01T05:34:43.6898121Z /github/runner_temp/git-credentials-9639c626-a0d2-4e70-8fdf-98120596c00c.config
+2026-12-01T05:34:43.6907012Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/research/.git/worktrees/*.path /github/runner_temp/git-credentials-9639c626-a0d2-4e70-8fdf-98120596c00c.config
+2026-12-01T05:34:43.6950625Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T05:34:43.7206137Z Removing credentials config '/home/runner/work/_temp/git-credentials-9639c626-a0d2-4e70-8fdf-98120596c00c.config'
+2026-12-01T05:34:43.7215179Z ##[endgroup]
+2026-12-01T05:34:43.7491550Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-01T05:34:43.7491971Z with:
+2026-12-01T05:34:43.7492205Z   ref: af4784cdbdc057e9664c48dc3033f961f758d154
+2026-12-01T05:34:43.7492501Z   path: subject
+2026-12-01T05:34:43.7492726Z   persist-credentials: false
+2026-12-01T05:34:43.7493051Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T05:34:43.7495642Z   token: ***
+2026-12-01T05:34:43.7495856Z   ssh-strict: true
+2026-12-01T05:34:43.7496066Z   ssh-user: git
+2026-12-01T05:34:43.7496260Z   clean: true
+2026-12-01T05:34:43.7496471Z   sparse-checkout-cone-mode: true
+2026-12-01T05:34:43.7496730Z   fetch-depth: 1
+2026-12-01T05:34:43.7496929Z   fetch-tags: false
+2026-12-01T05:34:43.7497150Z   show-progress: true
+2026-12-01T05:34:43.7497371Z   lfs: false
+2026-12-01T05:34:43.7497566Z   submodules: false
+2026-12-01T05:34:43.7497780Z   set-safe-directory: true
+2026-12-01T05:34:43.7498006Z env:
+2026-12-01T05:34:43.7498192Z   CARGO_BUILD_JOBS: 2
+2026-12-01T05:34:43.7498448Z   CARGO_INCREMENTAL: 0
+2026-12-01T05:34:43.7498670Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T05:34:43.7498909Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T05:34:43.7499156Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T05:34:43.7499449Z   EXPECTED_SOURCE: 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:43.7499963Z ##[endgroup]
+2026-12-01T05:34:43.8364898Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T05:34:43.8366769Z ##[group]Getting Git version info
+2026-12-01T05:34:43.8367517Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci/subject'
+2026-12-01T05:34:43.8414141Z [command]/usr/bin/git version
+2026-12-01T05:34:43.8463415Z git version 2.56.1
+2026-12-01T05:34:43.8491314Z ##[endgroup]
+2026-12-01T05:34:43.8507714Z Temporarily overriding HOME='/home/runner/work/_temp/a8a4fb70-2259-4f4d-81e7-b2b74a129458' before making global git config changes
+2026-12-01T05:34:43.8514304Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T05:34:43.8515733Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci/subject
+2026-12-01T05:34:43.8553898Z ##[group]Initializing the repository
+2026-12-01T05:34:43.8559196Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci/subject
+2026-12-01T05:34:43.8607236Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T05:34:43.8608427Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T05:34:43.8609839Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T05:34:43.8611089Z hint: call:
+2026-12-01T05:34:43.8611692Z hint:
+2026-12-01T05:34:43.8612519Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T05:34:43.8613310Z hint:
+2026-12-01T05:34:43.8614208Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T05:34:43.8615393Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T05:34:43.8616495Z hint:
+2026-12-01T05:34:43.8616914Z hint: 	git branch -m <name>
+2026-12-01T05:34:43.8617294Z hint:
+2026-12-01T05:34:43.8617797Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T05:34:43.8618441Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/subject/.git/
+2026-12-01T05:34:43.8623810Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T05:34:43.8663659Z ##[endgroup]
+2026-12-01T05:34:43.8664342Z ##[group]Disabling automatic garbage collection
+2026-12-01T05:34:43.8668826Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-01T05:34:43.8726903Z ##[endgroup]
+2026-12-01T05:34:43.8727600Z ##[group]Setting up auth
+2026-12-01T05:34:43.8728231Z Removing SSH command configuration
+2026-12-01T05:34:43.8728798Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T05:34:43.8774597Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T05:34:43.9061803Z Removing HTTP extra header
+2026-12-01T05:34:43.9070833Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T05:34:43.9119459Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T05:34:43.9398268Z Removing includeIf entries pointing to credentials config files
+2026-12-01T05:34:43.9427859Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T05:34:43.9480668Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T05:34:43.9737653Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-5dfed2a4-23e8-4ff8-bd09-5218352e3810.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T05:34:43.9821512Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/subject/.git.path /home/runner/work/_temp/git-credentials-5dfed2a4-23e8-4ff8-bd09-5218352e3810.config
+2026-12-01T05:34:43.9865786Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/subject/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-5dfed2a4-23e8-4ff8-bd09-5218352e3810.config
+2026-12-01T05:34:43.9917020Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/subject/.git.path /github/runner_temp/git-credentials-5dfed2a4-23e8-4ff8-bd09-5218352e3810.config
+2026-12-01T05:34:43.9958705Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/subject/.git/worktrees/*.path /github/runner_temp/git-credentials-5dfed2a4-23e8-4ff8-bd09-5218352e3810.config
+2026-12-01T05:34:43.9997517Z ##[endgroup]
+2026-12-01T05:34:43.9998026Z ##[group]Fetching the repository
+2026-12-01T05:34:44.0006021Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin af4784cdbdc057e9664c48dc3033f961f758d154
+2026-12-01T05:34:49.1190509Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T05:34:49.1191557Z  * branch            af4784cdbdc057e9664c48dc3033f961f758d154 -> FETCH_HEAD
+2026-12-01T05:34:49.1205037Z [command]/usr/bin/git rev-parse --verify --quiet af4784cdbdc057e9664c48dc3033f961f758d154^{object}
+2026-12-01T05:34:49.1242650Z af4784cdbdc057e9664c48dc3033f961f758d154
+2026-12-01T05:34:49.1247853Z ##[endgroup]
+2026-12-01T05:34:49.1248450Z ##[group]Determining the checkout info
+2026-12-01T05:34:49.1249689Z ##[endgroup]
+2026-12-01T05:34:49.1256106Z [command]/usr/bin/git sparse-checkout disable
+2026-12-01T05:34:49.1309911Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T05:34:49.1349759Z ##[group]Checking out the ref
+2026-12-01T05:34:49.1353733Z [command]/usr/bin/git checkout --progress --force af4784cdbdc057e9664c48dc3033f961f758d154
+2026-12-01T05:34:49.9468262Z Note: switching to 'af4784cdbdc057e9664c48dc3033f961f758d154'.
+2026-12-01T05:34:49.9468778Z 
+2026-12-01T05:34:49.9469102Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-01T05:34:49.9469846Z changes and commit them, and you can discard any commits you make in this
+2026-12-01T05:34:49.9470593Z state without impacting any branches by switching back to a branch.
+2026-12-01T05:34:49.9471024Z 
+2026-12-01T05:34:49.9471325Z If you want to create a new branch to retain commits you create, you may
+2026-12-01T05:34:49.9472031Z do so (now or later) by using -c with the switch command. Example:
+2026-12-01T05:34:49.9472443Z 
+2026-12-01T05:34:49.9472607Z   git switch -c <new-branch-name>
+2026-12-01T05:34:49.9472913Z 
+2026-12-01T05:34:49.9476189Z Or undo this operation with:
+2026-12-01T05:34:49.9476453Z 
+2026-12-01T05:34:49.9476596Z   git switch -
+2026-12-01T05:34:49.9476789Z 
+2026-12-01T05:34:49.9477126Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-01T05:34:49.9477628Z 
+2026-12-01T05:34:49.9478143Z HEAD is now at af4784c Apply actual calibrated native formatter output after 7 example and 239 crate controls
+2026-12-01T05:34:49.9497169Z ##[endgroup]
+2026-12-01T05:34:49.9555802Z [command]/usr/bin/git log -1 --format=%H
+2026-12-01T05:34:49.9591330Z af4784cdbdc057e9664c48dc3033f961f758d154
+2026-12-01T05:34:49.9601101Z ##[group]Removing auth
+2026-12-01T05:34:49.9601538Z Removing SSH command configuration
+2026-12-01T05:34:49.9606582Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T05:34:49.9657633Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T05:34:49.9916824Z Removing HTTP extra header
+2026-12-01T05:34:49.9922128Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T05:34:49.9965468Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T05:34:50.0223070Z Removing includeIf entries pointing to credentials config files
+2026-12-01T05:34:50.0228100Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T05:34:50.0263531Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/subject/.git.path
+2026-12-01T05:34:50.0264582Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/subject/.git/worktrees/*.path
+2026-12-01T05:34:50.0265441Z includeif.gitdir:/github/workspace/subject/.git.path
+2026-12-01T05:34:50.0266174Z includeif.gitdir:/github/workspace/subject/.git/worktrees/*.path
+2026-12-01T05:34:50.0282767Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/subject/.git.path
+2026-12-01T05:34:50.0324148Z /home/runner/work/_temp/git-credentials-5dfed2a4-23e8-4ff8-bd09-5218352e3810.config
+2026-12-01T05:34:50.0339182Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/subject/.git.path /home/runner/work/_temp/git-credentials-5dfed2a4-23e8-4ff8-bd09-5218352e3810.config
+2026-12-01T05:34:50.0388161Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/subject/.git/worktrees/*.path
+2026-12-01T05:34:50.0421001Z /home/runner/work/_temp/git-credentials-5dfed2a4-23e8-4ff8-bd09-5218352e3810.config
+2026-12-01T05:34:50.0439589Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/subject/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-5dfed2a4-23e8-4ff8-bd09-5218352e3810.config
+2026-12-01T05:34:50.0485168Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/subject/.git.path
+2026-12-01T05:34:50.0517577Z /github/runner_temp/git-credentials-5dfed2a4-23e8-4ff8-bd09-5218352e3810.config
+2026-12-01T05:34:50.0526485Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/subject/.git.path /github/runner_temp/git-credentials-5dfed2a4-23e8-4ff8-bd09-5218352e3810.config
+2026-12-01T05:34:50.0573063Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/subject/.git/worktrees/*.path
+2026-12-01T05:34:50.0604792Z /github/runner_temp/git-credentials-5dfed2a4-23e8-4ff8-bd09-5218352e3810.config
+2026-12-01T05:34:50.0613246Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/subject/.git/worktrees/*.path /github/runner_temp/git-credentials-5dfed2a4-23e8-4ff8-bd09-5218352e3810.config
+2026-12-01T05:34:50.0657062Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T05:34:50.0909676Z Removing credentials config '/home/runner/work/_temp/git-credentials-5dfed2a4-23e8-4ff8-bd09-5218352e3810.config'
+2026-12-01T05:34:50.0931399Z ##[endgroup]
+2026-12-01T05:34:50.1233688Z ##[warning]Unexpected input(s) 'toolchain', valid inputs are ['targets', 'target', 'components']
+2026-12-01T05:34:50.1248306Z ##[group]Run dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+2026-12-01T05:34:50.1248693Z with:
+2026-12-01T05:34:50.1248880Z   toolchain: 1.96.0
+2026-12-01T05:34:50.1249091Z   components: rustfmt,clippy
+2026-12-01T05:34:50.1249318Z env:
+2026-12-01T05:34:50.1249493Z   CARGO_BUILD_JOBS: 2
+2026-12-01T05:34:50.1249700Z   CARGO_INCREMENTAL: 0
+2026-12-01T05:34:50.1249919Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T05:34:50.1250151Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T05:34:50.1250394Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T05:34:50.1250699Z   EXPECTED_SOURCE: 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:50.1251012Z ##[endgroup]
+2026-12-01T05:34:50.1317856Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-01T05:34:50.1373774Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-01T05:34:50.1374211Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-01T05:34:50.1374959Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-01T05:34:50.1375748Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-01T05:34:50.1376050Z [36;1m  exit 1[0m
+2026-12-01T05:34:50.1376384Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-01T05:34:50.1376796Z [36;1m  if [[ Linux == macOS ]]; then[0m
+2026-12-01T05:34:50.1377324Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-01T05:34:50.1377826Z [36;1m  else[0m
+2026-12-01T05:34:50.1378224Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-01T05:34:50.1378671Z [36;1m  fi[0m
+2026-12-01T05:34:50.1378971Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-01T05:34:50.1379504Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-01T05:34:50.1379962Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-01T05:34:50.1380482Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-01T05:34:50.1380968Z [36;1melse[0m
+2026-12-01T05:34:50.1381169Z [36;1m  delimiter=EOF[0m
+2026-12-01T05:34:50.1381472Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-01T05:34:50.1381967Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-01T05:34:50.1382380Z [36;1mfi[0m
+2026-12-01T05:34:50.1430880Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T05:34:50.1431223Z env:
+2026-12-01T05:34:50.1431416Z   CARGO_BUILD_JOBS: 2
+2026-12-01T05:34:50.1431634Z   CARGO_INCREMENTAL: 0
+2026-12-01T05:34:50.1431872Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T05:34:50.1432112Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T05:34:50.1432364Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T05:34:50.1432658Z   EXPECTED_SOURCE: 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:50.1433002Z   toolchain: 1.96.0
+2026-12-01T05:34:50.1433252Z ##[endgroup]
+2026-12-01T05:34:50.1549919Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=23]
+2026-12-01T05:34:50.1554837Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-01T05:34:50.1588672Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-01T05:34:50.1589166Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-12-01T05:34:50.1631620Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T05:34:50.1631954Z env:
+2026-12-01T05:34:50.1632140Z   CARGO_BUILD_JOBS: 2
+2026-12-01T05:34:50.1632356Z   CARGO_INCREMENTAL: 0
+2026-12-01T05:34:50.1632782Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T05:34:50.1633029Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T05:34:50.1633279Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T05:34:50.1633590Z   EXPECTED_SOURCE: 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:50.1633901Z ##[endgroup]
+2026-12-01T05:34:50.1703975Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=14]
+2026-12-01T05:34:50.1706357Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-01T05:34:50.1732642Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-01T05:34:50.1733006Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-01T05:34:50.1733743Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-12-01T05:34:50.1734486Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-12-01T05:34:50.1734776Z [36;1mfi[0m
+2026-12-01T05:34:50.1776849Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T05:34:50.1777183Z env:
+2026-12-01T05:34:50.1777373Z   CARGO_BUILD_JOBS: 2
+2026-12-01T05:34:50.1777588Z   CARGO_INCREMENTAL: 0
+2026-12-01T05:34:50.1777802Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T05:34:50.1778034Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T05:34:50.1778272Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T05:34:50.1778567Z   EXPECTED_SOURCE: 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:50.1778904Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T05:34:50.1779142Z ##[endgroup]
+2026-12-01T05:34:50.1847947Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=14]
+2026-12-01T05:34:50.1850016Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-01T05:34:50.1856912Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-01T05:34:50.1871029Z ##[start-action display=rustup toolchain install 1.96.0;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-01T05:34:50.1889496Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-01T05:34:50.1890161Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-01T05:34:50.1890589Z [36;1mflags=()[0m
+2026-12-01T05:34:50.1890863Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-01T05:34:50.1891263Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-01T05:34:50.1891756Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-01T05:34:50.1892178Z [36;1mlog=$(mktemp)[0m
+2026-12-01T05:34:50.1892409Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-01T05:34:50.1892666Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-01T05:34:50.1893238Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-01T05:34:50.1893804Z [36;1m    break[0m
+2026-12-01T05:34:50.1893998Z [36;1m  else[0m
+2026-12-01T05:34:50.1894192Z [36;1m    status=$?[0m
+2026-12-01T05:34:50.1894398Z [36;1m  fi[0m
+2026-12-01T05:34:50.1894687Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-01T05:34:50.1895363Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-01T05:34:50.1895831Z [36;1m    exit "$status"[0m
+2026-12-01T05:34:50.1896051Z [36;1m  fi[0m
+2026-12-01T05:34:50.1896404Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-01T05:34:50.1896822Z [36;1m  sleep 30[0m
+2026-12-01T05:34:50.1897022Z [36;1mdone[0m
+2026-12-01T05:34:50.1939190Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T05:34:50.1939525Z env:
+2026-12-01T05:34:50.1939718Z   CARGO_BUILD_JOBS: 2
+2026-12-01T05:34:50.1940180Z   CARGO_INCREMENTAL: 0
+2026-12-01T05:34:50.1940411Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T05:34:50.1940651Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T05:34:50.1940893Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T05:34:50.1941181Z   EXPECTED_SOURCE: 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:50.1941511Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T05:34:50.1941750Z   toolchain: 1.96.0
+2026-12-01T05:34:50.1941943Z   targets: 
+2026-12-01T05:34:50.1942134Z   components: rustfmt,clippy
+2026-12-01T05:34:50.1942371Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-01T05:34:50.1942597Z ##[endgroup]
+2026-12-01T05:34:50.7711738Z info: syncing channel updates for 1.96.0-x86_64-unknown-linux-gnu
+2026-12-01T05:34:51.0275749Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T05:34:51.0276608Z info: downloading 5 components
+2026-12-01T05:34:59.3793566Z 
+2026-12-01T05:34:59.3865098Z   1.96.0-x86_64-unknown-linux-gnu installed - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T05:34:59.3866156Z 
+2026-12-01T05:34:59.4085720Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=9221]
+2026-12-01T05:34:59.4091499Z ##[start-action display=rustup default 1.96.0;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-01T05:34:59.4110266Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-01T05:34:59.4110669Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-01T05:34:59.4151660Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T05:34:59.4151993Z env:
+2026-12-01T05:34:59.4152192Z   CARGO_BUILD_JOBS: 2
+2026-12-01T05:34:59.4152410Z   CARGO_INCREMENTAL: 0
+2026-12-01T05:34:59.4152631Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T05:34:59.4152873Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T05:34:59.4153127Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T05:34:59.4153423Z   EXPECTED_SOURCE: 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:59.4153750Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T05:34:59.4154008Z   toolchain: 1.96.0
+2026-12-01T05:34:59.4154221Z ##[endgroup]
+2026-12-01T05:34:59.4257680Z info: using existing install for 1.96.0-x86_64-unknown-linux-gnu
+2026-12-01T05:34:59.4263936Z info: default toolchain set to 1.96.0-x86_64-unknown-linux-gnu
+2026-12-01T05:34:59.4264381Z 
+2026-12-01T05:34:59.4335142Z   1.96.0-x86_64-unknown-linux-gnu unchanged - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T05:34:59.4335881Z 
+2026-12-01T05:34:59.4362549Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=27]
+2026-12-01T05:34:59.4366090Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-01T05:34:59.4384006Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-01T05:34:59.4384847Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-01T05:34:59.4385794Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-01T05:34:59.4386315Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-01T05:34:59.4426800Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T05:34:59.4427133Z env:
+2026-12-01T05:34:59.4427317Z   CARGO_BUILD_JOBS: 2
+2026-12-01T05:34:59.4427530Z   CARGO_INCREMENTAL: 0
+2026-12-01T05:34:59.4427749Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T05:34:59.4427981Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T05:34:59.4428228Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T05:34:59.4428535Z   EXPECTED_SOURCE: 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:59.4428872Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T05:34:59.4429221Z   toolchain: 1.96.0
+2026-12-01T05:34:59.4429519Z ##[endgroup]
+2026-12-01T05:34:59.4777968Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=41]
+2026-12-01T05:34:59.4780544Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-01T05:34:59.4799622Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-01T05:34:59.4800022Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-01T05:34:59.4800333Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-01T05:34:59.4800606Z [36;1mfi[0m
+2026-12-01T05:34:59.4841048Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T05:34:59.4841378Z env:
+2026-12-01T05:34:59.4841567Z   CARGO_BUILD_JOBS: 2
+2026-12-01T05:34:59.4841782Z   CARGO_INCREMENTAL: 0
+2026-12-01T05:34:59.4841996Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T05:34:59.4842228Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T05:34:59.4842473Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T05:34:59.4842751Z   EXPECTED_SOURCE: 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:59.4843068Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T05:34:59.4843303Z ##[endgroup]
+2026-12-01T05:34:59.4908315Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=12]
+2026-12-01T05:34:59.4910692Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-01T05:34:59.4928371Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-01T05:34:59.4928726Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-01T05:34:59.4929058Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-01T05:34:59.4929354Z [36;1mfi[0m
+2026-12-01T05:34:59.4967953Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T05:34:59.4968289Z env:
+2026-12-01T05:34:59.4968479Z   CARGO_BUILD_JOBS: 2
+2026-12-01T05:34:59.4968696Z   CARGO_INCREMENTAL: 0
+2026-12-01T05:34:59.4968930Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T05:34:59.4969174Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T05:34:59.4969425Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T05:34:59.4969717Z   EXPECTED_SOURCE: 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:59.4970056Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T05:34:59.4970306Z ##[endgroup]
+2026-12-01T05:34:59.5035477Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=12]
+2026-12-01T05:34:59.5038524Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-01T05:34:59.5098878Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-01T05:34:59.5099395Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-01T05:34:59.5100087Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-01T05:34:59.5100813Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-01T05:34:59.5101400Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-01T05:34:59.5101939Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-01T05:34:59.5102460Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-01T05:34:59.5103029Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-01T05:34:59.5103540Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-01T05:34:59.5103893Z [36;1m  fi[0m
+2026-12-01T05:34:59.5104086Z [36;1mfi[0m
+2026-12-01T05:34:59.5142862Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T05:34:59.5143197Z env:
+2026-12-01T05:34:59.5143389Z   CARGO_BUILD_JOBS: 2
+2026-12-01T05:34:59.5143609Z   CARGO_INCREMENTAL: 0
+2026-12-01T05:34:59.5143825Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T05:34:59.5144071Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T05:34:59.5144318Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T05:34:59.5144606Z   EXPECTED_SOURCE: 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:59.5145096Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T05:34:59.5145470Z   CARGO_TERM_COLOR: always
+2026-12-01T05:34:59.5145689Z   toolchain: 1.96.0
+2026-12-01T05:34:59.5145890Z ##[endgroup]
+2026-12-01T05:34:59.5448845Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=40]
+2026-12-01T05:34:59.5452172Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-01T05:34:59.5470651Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-01T05:34:59.5471383Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-01T05:34:59.5472002Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-01T05:34:59.5472480Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-01T05:34:59.5472785Z [36;1mfi[0m
+2026-12-01T05:34:59.5513154Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T05:34:59.5513642Z env:
+2026-12-01T05:34:59.5513834Z   CARGO_BUILD_JOBS: 2
+2026-12-01T05:34:59.5514044Z   CARGO_INCREMENTAL: 0
+2026-12-01T05:34:59.5514260Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T05:34:59.5514493Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T05:34:59.5514735Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T05:34:59.5515017Z   EXPECTED_SOURCE: 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:59.5515599Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T05:34:59.5515855Z   CARGO_TERM_COLOR: always
+2026-12-01T05:34:59.5516074Z   toolchain: 1.96.0
+2026-12-01T05:34:59.5516269Z ##[endgroup]
+2026-12-01T05:34:59.5702148Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=24]
+2026-12-01T05:34:59.5706281Z ##[start-action display=rustc +1.96.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-01T05:34:59.5723887Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-01T05:34:59.5724250Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-01T05:34:59.5764000Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T05:34:59.5764346Z env:
+2026-12-01T05:34:59.5764539Z   CARGO_BUILD_JOBS: 2
+2026-12-01T05:34:59.5764756Z   CARGO_INCREMENTAL: 0
+2026-12-01T05:34:59.5764977Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T05:34:59.5765366Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T05:34:59.5765641Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T05:34:59.5765930Z   EXPECTED_SOURCE: 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:59.5766257Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T05:34:59.5766504Z   CARGO_TERM_COLOR: always
+2026-12-01T05:34:59.5766718Z   toolchain: 1.96.0
+2026-12-01T05:34:59.5766920Z ##[endgroup]
+2026-12-01T05:34:59.5934929Z rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T05:34:59.5935567Z binary: rustc
+2026-12-01T05:34:59.5936168Z commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+2026-12-01T05:34:59.5936689Z commit-date: 2026-05-25
+2026-12-01T05:34:59.5936941Z host: x86_64-unknown-linux-gnu
+2026-12-01T05:34:59.5937243Z release: 1.96.0
+2026-12-01T05:34:59.5937468Z LLVM version: 22.1.2
+2026-12-01T05:34:59.5952591Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=24]
+2026-12-01T05:34:59.6042278Z ##[group]Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+2026-12-01T05:34:59.6042694Z with:
+2026-12-01T05:34:59.6042902Z   tool: just@1.59.0,nextest@0.9.152
+2026-12-01T05:34:59.6043157Z   checksum: true
+2026-12-01T05:34:59.6043369Z   fallback: cargo-binstall
+2026-12-01T05:34:59.6043595Z env:
+2026-12-01T05:34:59.6043779Z   CARGO_BUILD_JOBS: 2
+2026-12-01T05:34:59.6043999Z   CARGO_INCREMENTAL: 0
+2026-12-01T05:34:59.6044217Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T05:34:59.6044449Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T05:34:59.6044689Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T05:34:59.6044987Z   EXPECTED_SOURCE: 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:59.6045545Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T05:34:59.6045800Z   CARGO_TERM_COLOR: always
+2026-12-01T05:34:59.6046036Z ##[endgroup]
+2026-12-01T05:34:59.6049528Z ##[start-action display=Run set -eu;id=__taiki-e_install-action.__run]
+2026-12-01T05:34:59.6068172Z ##[group]Run set -eu
+2026-12-01T05:34:59.6068447Z [36;1mset -eu[0m
+2026-12-01T05:34:59.6068678Z [36;1mif ! command -v bash >/dev/null; then[0m
+2026-12-01T05:34:59.6069035Z [36;1m  if grep -Eq '^ID=alpine' /etc/os-release; then[0m
+2026-12-01T05:34:59.6069485Z [36;1m    printf '::group::Install packages required for install-action (bash)\n'[0m
+2026-12-01T05:34:59.6069935Z [36;1m    # NB: sync with apk_install in main.sh[0m
+2026-12-01T05:34:59.6070270Z [36;1m    if command -v sudo >/dev/null; then[0m
+2026-12-01T05:34:59.6070579Z [36;1m      sudo apk --no-cache add bash[0m
+2026-12-01T05:34:59.6070879Z [36;1m    elif command -v doas >/dev/null; then[0m
+2026-12-01T05:34:59.6071173Z [36;1m      doas apk --no-cache add bash[0m
+2026-12-01T05:34:59.6071432Z [36;1m    else[0m
+2026-12-01T05:34:59.6071644Z [36;1m      apk --no-cache add bash[0m
+2026-12-01T05:34:59.6072050Z [36;1m    fi[0m
+2026-12-01T05:34:59.6072251Z [36;1m    printf '::endgroup::\n'[0m
+2026-12-01T05:34:59.6072490Z [36;1m  else[0m
+2026-12-01T05:34:59.6072749Z [36;1m    printf '::error::install-action requires bash\n'[0m
+2026-12-01T05:34:59.6073060Z [36;1m    exit 1[0m
+2026-12-01T05:34:59.6073253Z [36;1m  fi[0m
+2026-12-01T05:34:59.6073434Z [36;1mfi[0m
+2026-12-01T05:34:59.6099463Z shell: /usr/bin/sh -e {0}
+2026-12-01T05:34:59.6099705Z env:
+2026-12-01T05:34:59.6099891Z   CARGO_BUILD_JOBS: 2
+2026-12-01T05:34:59.6100113Z   CARGO_INCREMENTAL: 0
+2026-12-01T05:34:59.6100332Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T05:34:59.6100583Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T05:34:59.6100828Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T05:34:59.6101119Z   EXPECTED_SOURCE: 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:59.6101453Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T05:34:59.6101702Z   CARGO_TERM_COLOR: always
+2026-12-01T05:34:59.6101931Z ##[endgroup]
+2026-12-01T05:34:59.6146943Z ##[end-action id=__taiki-e_install-action.__run;outcome=success;conclusion=success;duration_ms=9]
+2026-12-01T05:34:59.6150741Z ##[start-action display=Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh";id=__taiki-e_install-action.__run_2]
+2026-12-01T05:34:59.6221318Z ##[group]Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"
+2026-12-01T05:34:59.6221774Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-01T05:34:59.6260902Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T05:34:59.6261234Z env:
+2026-12-01T05:34:59.6261423Z   CARGO_BUILD_JOBS: 2
+2026-12-01T05:34:59.6261643Z   CARGO_INCREMENTAL: 0
+2026-12-01T05:34:59.6261863Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T05:34:59.6262102Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T05:34:59.6262345Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T05:34:59.6262640Z   EXPECTED_SOURCE: 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:34:59.6262969Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T05:34:59.6263226Z   CARGO_TERM_COLOR: always
+2026-12-01T05:34:59.6263464Z   INPUT_TOOL: just@1.59.0,nextest@0.9.152
+2026-12-01T05:34:59.6263725Z   INPUT_CHECKSUM: true
+2026-12-01T05:34:59.6264144Z   INPUT_FALLBACK: cargo-binstall
+2026-12-01T05:34:59.6267251Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-01T05:34:59.6267666Z   ACTION_USER_AGENT: taiki-e/install-action (44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-01T05:34:59.6268075Z ##[endgroup]
+2026-12-01T05:34:59.6480919Z info: host platform: x86_64_linux
+2026-12-01T05:34:59.6584428Z ##[warning]just@1.59.0 for 'x86_64_linux' is not supported; fallback to cargo-binstall
+2026-12-01T05:34:59.6656802Z ##[warning]cargo-nextest@0.9.152 for 'x86_64_linux' is not supported; fallback to cargo-binstall
+2026-12-01T05:34:59.6657620Z info: install-action does not support just@1.59.0,cargo-nextest@0.9.152; fallback to cargo-binstall
+2026-12-01T05:34:59.6698845Z info: installing cargo-binstall@latest (1.15.11)
+2026-12-01T05:34:59.7040587Z info: downloading https://github.com/cargo-bins/cargo-binstall/releases/download/v1.15.11/cargo-binstall-x86_64-unknown-linux-musl.tgz
+2026-12-01T05:34:59.9387859Z info: verifying sha256 checksum for cargo-binstall-x86_64-unknown-linux-musl.tgz
+2026-12-01T05:35:00.0622434Z info: cargo-binstall installed at /home/runner/.cargo/bin/cargo-binstall
+2026-12-01T05:35:00.0626809Z + cargo-binstall binstall -V
+2026-12-01T05:35:00.0637813Z 1.15.11
+2026-12-01T05:35:00.0788344Z  INFO resolve: Resolving package: 'just@=1.59.0'
+2026-12-01T05:35:00.0792184Z  INFO resolve: Resolving package: 'cargo-nextest@=0.9.152'
+2026-12-01T05:35:01.2655779Z  WARN The package cargo-nextest v0.9.152 (x86_64-unknown-linux-gnu) has been downloaded from github.com
+2026-12-01T05:35:01.2656420Z  INFO This will install the following binaries:
+2026-12-01T05:35:01.2656828Z  INFO   - cargo-nextest => /home/runner/.cargo/bin/cargo-nextest
+2026-12-01T05:35:01.2657348Z  WARN The package just v1.59.0 (x86_64-unknown-linux-musl) has been downloaded from github.com
+2026-12-01T05:35:01.2658085Z  INFO This will install the following binaries:
+2026-12-01T05:35:01.2658407Z  INFO   - just => /home/runner/.cargo/bin/just
+2026-12-01T05:35:01.2658715Z  INFO Installing binaries...
+2026-12-01T05:35:01.2658959Z  INFO Installing binaries...
+2026-12-01T05:35:01.2676457Z  INFO Done in 1.202303924s
+2026-12-01T05:35:01.2695580Z ##[end-action id=__taiki-e_install-action.__run_2;outcome=success;conclusion=success;duration_ms=1654]
+2026-12-01T05:35:01.2730988Z ##[group]Run python3 -B research/qualification/hia-cauchy-runner-20261201-fadf/run_cauchy.py --subject subject --output "$RUNNER_TEMP/hepta-hia-cauchy"
+2026-12-01T05:35:01.2732065Z [36;1mpython3 -B research/qualification/hia-cauchy-runner-20261201-fadf/run_cauchy.py --subject subject --output "$RUNNER_TEMP/hepta-hia-cauchy"[0m
+2026-12-01T05:35:01.2774139Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T05:35:01.2774473Z env:
+2026-12-01T05:35:01.2774665Z   CARGO_BUILD_JOBS: 2
+2026-12-01T05:35:01.2774899Z   CARGO_INCREMENTAL: 0
+2026-12-01T05:35:01.2775123Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T05:35:01.2775611Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T05:35:01.2775863Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T05:35:01.2776155Z   EXPECTED_SOURCE: 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:35:01.2776479Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T05:35:01.2776727Z   CARGO_TERM_COLOR: always
+2026-12-01T05:35:01.2776946Z ##[endgroup]
+2026-12-01T05:35:01.3350366Z {"name": "research-head", "argv": ["git", "rev-parse", "HEAD"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/research", "timeout_seconds": 1200, "status": "completed", "pid": 2837, "returncode": 0, "self_cpu_seconds": 0.00034, "child_cpu_seconds": 0.001594, "wall_ns": 3690951}
+2026-12-01T05:35:01.6596300Z {"name": "research-clean", "argv": ["git", "diff", "--exit-code"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/research", "timeout_seconds": 1200, "status": "completed", "pid": 2838, "returncode": 0, "self_cpu_seconds": 0.000669999999999997, "child_cpu_seconds": 0.333157, "wall_ns": 321652896}
+2026-12-01T05:35:01.6680779Z {"name": "research-index-clean", "argv": ["git", "diff", "--cached", "--exit-code"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/research", "timeout_seconds": 1200, "status": "completed", "pid": 2862, "returncode": 0, "self_cpu_seconds": 0.000447999999999997, "child_cpu_seconds": 0.003724000000000005, "wall_ns": 7851873}
+2026-12-01T05:35:01.7026592Z {"name": "research-untracked", "argv": ["git", "ls-files", "--others", "--exclude-standard"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/research", "timeout_seconds": 1200, "status": "completed", "pid": 2863, "returncode": 0, "self_cpu_seconds": 0.00042400000000000077, "child_cpu_seconds": 0.028406000000000042, "wall_ns": 31920502}
+2026-12-01T05:35:01.7070673Z {"name": "research-tree", "argv": ["git", "rev-parse", "HEAD^{tree}"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/research", "timeout_seconds": 1200, "status": "completed", "pid": 2864, "returncode": 0, "self_cpu_seconds": 0.00039000000000000146, "child_cpu_seconds": 0.0017639999999999878, "wall_ns": 3714685}
+2026-12-01T05:35:01.7119280Z {"name": "subject-head", "argv": ["git", "rev-parse", "HEAD"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject", "timeout_seconds": 1200, "status": "completed", "pid": 2865, "returncode": 0, "self_cpu_seconds": 0.00029900000000000065, "child_cpu_seconds": 0.0014799999999999813, "wall_ns": 3626622}
+2026-12-01T05:35:02.1811962Z {"name": "subject-clean", "argv": ["git", "diff", "--exit-code"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject", "timeout_seconds": 1200, "status": "completed", "pid": 2866, "returncode": 0, "self_cpu_seconds": 0.0008869999999999989, "child_cpu_seconds": 0.474118, "wall_ns": 465688447}
+2026-12-01T05:35:02.1895764Z {"name": "subject-index-clean", "argv": ["git", "diff", "--cached", "--exit-code"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject", "timeout_seconds": 1200, "status": "completed", "pid": 2887, "returncode": 0, "self_cpu_seconds": 0.0004119999999999957, "child_cpu_seconds": 0.003634000000000026, "wall_ns": 7820014}
+2026-12-01T05:35:02.2241508Z {"name": "subject-untracked", "argv": ["git", "ls-files", "--others", "--exclude-standard"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject", "timeout_seconds": 1200, "status": "completed", "pid": 2888, "returncode": 0, "self_cpu_seconds": 0.000455000000000004, "child_cpu_seconds": 0.028366000000000002, "wall_ns": 31949477}
+2026-12-01T05:35:02.2285021Z {"name": "subject-tree", "argv": ["git", "rev-parse", "HEAD^{tree}"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject", "timeout_seconds": 1200, "status": "completed", "pid": 2889, "returncode": 0, "self_cpu_seconds": 0.00039300000000000446, "child_cpu_seconds": 0.001790999999999987, "wall_ns": 3805483}
+2026-12-01T05:35:02.2392091Z {"name": "source-paths", "argv": ["git", "ls-files", "codex-rs/hepta-neuron", "codex-rs/hepta-types", "codex-rs/hepta-infer-core", "codex-rs/Cargo.toml", "codex-rs/Cargo.lock", "codex-rs/rust-toolchain.toml", "codex-rs/rustfmt.toml", "scripts", "justfile"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject", "timeout_seconds": 1200, "status": "completed", "pid": 2890, "returncode": 0, "self_cpu_seconds": 0.0003409999999999941, "child_cpu_seconds": 0.004267000000000021, "wall_ns": 7758663}
+2026-12-01T05:35:02.3136125Z {"name": "tool-rustc", "argv": ["rustc", "-vV"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject", "timeout_seconds": 1200, "status": "completed", "pid": 2892, "returncode": 0, "self_cpu_seconds": 0.0003720000000000112, "child_cpu_seconds": 0.01256299999999999, "wall_ns": 15730525}
+2026-12-01T05:35:02.3300930Z {"name": "tool-cargo", "argv": ["cargo", "--version"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject", "timeout_seconds": 1200, "status": "completed", "pid": 2898, "returncode": 0, "self_cpu_seconds": 0.0004229999999999928, "child_cpu_seconds": 0.009269000000000083, "wall_ns": 15798040}
+2026-12-01T05:35:02.3386962Z {"name": "tool-ld", "argv": ["ld", "--version"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject", "timeout_seconds": 1200, "status": "completed", "pid": 2903, "returncode": 0, "self_cpu_seconds": 0.0003589999999999982, "child_cpu_seconds": 0.002150999999999903, "wall_ns": 8016628}
+2026-12-01T05:35:02.3429130Z {"name": "tool-just", "argv": ["just", "--version"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject", "timeout_seconds": 1200, "status": "completed", "pid": 2904, "returncode": 0, "self_cpu_seconds": 0.00033900000000000596, "child_cpu_seconds": 0.0013999999999999568, "wall_ns": 3600122}
+2026-12-01T05:35:02.3755673Z {"name": "tool-nextest", "argv": ["cargo", "nextest", "--version"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject", "timeout_seconds": 1200, "status": "completed", "pid": 2905, "returncode": 0, "self_cpu_seconds": 0.0004630000000000051, "child_cpu_seconds": 0.01889900000000011, "wall_ns": 31895386}
+2026-12-01T05:35:02.3840342Z {"name": "rustc-path", "argv": ["rustup", "which", "rustc"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject", "timeout_seconds": 1200, "status": "completed", "pid": 2910, "returncode": 0, "self_cpu_seconds": 0.00039000000000001533, "child_cpu_seconds": 0.005828000000000055, "wall_ns": 7732562}
+2026-12-01T05:35:02.8972111Z {"name": "research-format-preflight", "argv": ["just", "fmt", "--check", "--base", "45f0a6017294b0e4e5242247e168b1d14862c195"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/research/codex-rs", "timeout_seconds": 1200, "status": "completed", "pid": 2915, "returncode": 0, "self_cpu_seconds": 0.0008380000000000054, "child_cpu_seconds": 0.4667269999999999, "wall_ns": 464869949}
+2026-12-01T05:35:03.7640178Z {"name": "probe-format-preflight", "argv": ["rustfmt", "--edition", "2024", "--check", "--config-path", "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/rustfmt.toml", "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/hepta-neuron/examples/hia_cauchy_encoder_probe.rs"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs", "timeout_seconds": 1200, "status": "completed", "pid": 2948, "returncode": 0, "self_cpu_seconds": 0.0012339999999999851, "child_cpu_seconds": 0.7338529999999999, "wall_ns": 865672699}
+2026-12-01T05:35:30.7014593Z {"name": "rust-build", "argv": ["cargo", "build", "--locked", "--release", "-p", "codex-hepta-neuron", "--example", "hia_cauchy_encoder_probe", "--target-dir", "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs", "timeout_seconds": 1200, "status": "completed", "pid": 2965, "returncode": 0, "self_cpu_seconds": 0.029034000000000004, "child_cpu_seconds": 40.661557, "wall_ns": 26931761401}
+2026-12-01T05:35:30.7123978Z {"name": "hia-init", "argv": ["git", "init", "-q"], "cwd": "/home/runner/work/_temp/hepta-hia-cauchy/upstream", "timeout_seconds": 1200, "status": "completed", "pid": 3519, "returncode": 0, "self_cpu_seconds": 0.00032499999999999196, "child_cpu_seconds": 0.003182999999999936, "wall_ns": 3682402}
+2026-12-01T05:35:30.7165717Z {"name": "hia-origin", "argv": ["git", "remote", "add", "origin", "https://github.com/TrillionniumFoundation/Hepta.git"], "cwd": "/home/runner/work/_temp/hepta-hia-cauchy/upstream", "timeout_seconds": 1200, "status": "completed", "pid": 3520, "returncode": 0, "self_cpu_seconds": 0.00033600000000000296, "child_cpu_seconds": 0.0018000000000029104, "wall_ns": 3648299}
+2026-12-01T05:35:31.1822706Z {"name": "hia-fetch", "argv": ["git", "fetch", "--depth=1", "--filter=blob:none", "origin", "f33d8da316de8fdf27b504371f1a5310997ff548"], "cwd": "/home/runner/work/_temp/hepta-hia-cauchy/upstream", "timeout_seconds": 120, "status": "completed", "pid": 3521, "returncode": 0, "self_cpu_seconds": 0.0008849999999999969, "child_cpu_seconds": 0.04782199999999648, "wall_ns": 464896461}
+2026-12-01T05:35:31.1864052Z {"name": "hia-sparse-init", "argv": ["git", "sparse-checkout", "init", "--cone"], "cwd": "/home/runner/work/_temp/hepta-hia-cauchy/upstream", "timeout_seconds": 1200, "status": "completed", "pid": 3533, "returncode": 0, "self_cpu_seconds": 0.0004099999999999937, "child_cpu_seconds": 0.0022030000000015093, "wall_ns": 3749117}
+2026-12-01T05:35:31.1909588Z {"name": "hia-sparse-set", "argv": ["git", "sparse-checkout", "set", "hepta", "docs"], "cwd": "/home/runner/work/_temp/hepta-hia-cauchy/upstream", "timeout_seconds": 1200, "status": "completed", "pid": 3534, "returncode": 0, "self_cpu_seconds": 0.00034200000000000896, "child_cpu_seconds": 0.0016439999999988686, "wall_ns": 3670450}
+2026-12-01T05:35:31.9573982Z {"name": "hia-checkout", "argv": ["git", "checkout", "--detach", "FETCH_HEAD"], "cwd": "/home/runner/work/_temp/hepta-hia-cauchy/upstream", "timeout_seconds": 120, "status": "completed", "pid": 3535, "returncode": 0, "self_cpu_seconds": 0.0011760000000000104, "child_cpu_seconds": 0.15876100000000548, "wall_ns": 765648156}
+2026-12-01T05:35:31.9616356Z {"name": "hia-head", "argv": ["git", "rev-parse", "HEAD"], "cwd": "/home/runner/work/_temp/hepta-hia-cauchy/upstream", "timeout_seconds": 1200, "status": "completed", "pid": 3547, "returncode": 0, "self_cpu_seconds": 0.00035600000000002296, "child_cpu_seconds": 0.0015479999999996608, "wall_ns": 3702360}
+2026-12-01T05:35:31.9944799Z {"name": "hia-clean", "argv": ["git", "diff", "--exit-code"], "cwd": "/home/runner/work/_temp/hepta-hia-cauchy/upstream", "timeout_seconds": 1200, "status": "completed", "pid": 3548, "returncode": 0, "self_cpu_seconds": 0.0004380000000000217, "child_cpu_seconds": 0.028469999999998663, "wall_ns": 31907616}
+2026-12-01T05:35:31.9985853Z {"name": "hia-index-clean", "argv": ["git", "diff", "--cached", "--exit-code"], "cwd": "/home/runner/work/_temp/hepta-hia-cauchy/upstream", "timeout_seconds": 1200, "status": "completed", "pid": 3554, "returncode": 0, "self_cpu_seconds": 0.00033199999999999896, "child_cpu_seconds": 0.002139999999997144, "wall_ns": 3658988}
+2026-12-01T05:35:32.0028574Z {"name": "hia-untracked", "argv": ["git", "ls-files", "--others", "--exclude-standard"], "cwd": "/home/runner/work/_temp/hepta-hia-cauchy/upstream", "timeout_seconds": 1200, "status": "completed", "pid": 3555, "returncode": 0, "self_cpu_seconds": 0.0003419999999999812, "child_cpu_seconds": 0.002453000000002703, "wall_ns": 3689298}
+2026-12-01T05:35:32.0069694Z {"name": "hia-tree", "argv": ["git", "rev-parse", "HEAD^{tree}"], "cwd": "/home/runner/work/_temp/hepta-hia-cauchy/upstream", "timeout_seconds": 1200, "status": "completed", "pid": 3556, "returncode": 0, "self_cpu_seconds": 0.0003140000000000087, "child_cpu_seconds": 0.0015679999999989036, "wall_ns": 3596653}
+2026-12-01T05:35:32.2921752Z {"name": "frozen-unit-controls", "argv": ["/usr/bin/python3", "-B", "-m", "unittest", "-v", "test_ingress.py"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-encoder-20261201", "timeout_seconds": 1200, "status": "completed", "pid": 3557, "returncode": 0, "self_cpu_seconds": 0.0005010000000000292, "child_cpu_seconds": 0.12402699999999811, "wall_ns": 164185980}
+2026-12-01T05:35:32.4706054Z {"name": "rust-train-1-cold", "argv": ["/usr/bin/python3", "-B", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-runner-20261201-fadf/probe_exec.py", "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/release/examples/hia_cauchy_encoder_probe", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-encoder-20261201/encoder.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/train-1-cold.input.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/train-1-cold.result.json"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs", "timeout_seconds": 3.0, "status": "completed", "pid": 3560, "returncode": 0, "self_cpu_seconds": 0.00037999999999999146, "child_cpu_seconds": 0.020068000000001973, "wall_ns": 31838207}
+2026-12-01T05:35:32.6051783Z {"name": "rust-train-1-warm", "argv": ["/usr/bin/python3", "-B", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-runner-20261201-fadf/probe_exec.py", "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/release/examples/hia_cauchy_encoder_probe", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-encoder-20261201/encoder.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/train-1-warm.input.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/train-1-warm.result.json"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs", "timeout_seconds": 3.0, "status": "completed", "pid": 3562, "returncode": 0, "self_cpu_seconds": 0.00038599999999999746, "child_cpu_seconds": 0.0202899999999957, "wall_ns": 31871762}
+2026-12-01T05:35:32.7403577Z {"name": "rust-train-8-cold", "argv": ["/usr/bin/python3", "-B", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-runner-20261201-fadf/probe_exec.py", "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/release/examples/hia_cauchy_encoder_probe", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-encoder-20261201/encoder.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/train-8-cold.input.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/train-8-cold.result.json"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs", "timeout_seconds": 3.0, "status": "completed", "pid": 3564, "returncode": 0, "self_cpu_seconds": 0.00041599999999997195, "child_cpu_seconds": 0.020677999999989538, "wall_ns": 31903811}
+2026-12-01T05:35:32.8744105Z {"name": "rust-train-8-warm", "argv": ["/usr/bin/python3", "-B", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-runner-20261201-fadf/probe_exec.py", "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/release/examples/hia_cauchy_encoder_probe", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-encoder-20261201/encoder.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/train-8-warm.input.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/train-8-warm.result.json"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs", "timeout_seconds": 3.0, "status": "completed", "pid": 3566, "returncode": 0, "self_cpu_seconds": 0.0003869999999999707, "child_cpu_seconds": 0.021782000000001744, "wall_ns": 31865350}
+2026-12-01T05:35:33.0176254Z {"name": "rust-train-32-cold", "argv": ["/usr/bin/python3", "-B", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-runner-20261201-fadf/probe_exec.py", "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/release/examples/hia_cauchy_encoder_probe", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-encoder-20261201/encoder.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/train-32-cold.input.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/train-32-cold.result.json"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs", "timeout_seconds": 3.0, "status": "completed", "pid": 3568, "returncode": 0, "self_cpu_seconds": 0.00036000000000002697, "child_cpu_seconds": 0.020997000000001265, "wall_ns": 31806890}
+2026-12-01T05:35:33.1584672Z {"name": "rust-train-32-warm", "argv": ["/usr/bin/python3", "-B", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-runner-20261201-fadf/probe_exec.py", "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/release/examples/hia_cauchy_encoder_probe", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-encoder-20261201/encoder.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/train-32-warm.input.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/train-32-warm.result.json"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs", "timeout_seconds": 3.0, "status": "completed", "pid": 3570, "returncode": 0, "self_cpu_seconds": 0.0003489999999999327, "child_cpu_seconds": 0.026149999999994122, "wall_ns": 31809846}
+2026-12-01T05:35:33.3246406Z {"name": "rust-train-64-cold", "argv": ["/usr/bin/python3", "-B", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-runner-20261201-fadf/probe_exec.py", "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/release/examples/hia_cauchy_encoder_probe", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-encoder-20261201/encoder.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/train-64-cold.input.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/train-64-cold.result.json"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs", "timeout_seconds": 3.0, "status": "completed", "pid": 3572, "returncode": 0, "self_cpu_seconds": 0.0004129999999999967, "child_cpu_seconds": 0.022489000000000203, "wall_ns": 31885988}
+2026-12-01T05:35:33.5009295Z {"name": "rust-train-64-warm", "argv": ["/usr/bin/python3", "-B", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-runner-20261201-fadf/probe_exec.py", "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/release/examples/hia_cauchy_encoder_probe", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-encoder-20261201/encoder.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/train-64-warm.input.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/train-64-warm.result.json"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs", "timeout_seconds": 3.0, "status": "completed", "pid": 3574, "returncode": 0, "self_cpu_seconds": 0.0004590000000000427, "child_cpu_seconds": 0.033455000000003565, "wall_ns": 63994420}
+2026-12-01T05:35:33.6912968Z {"name": "rust-synthetic-4-cold", "argv": ["/usr/bin/python3", "-B", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-runner-20261201-fadf/probe_exec.py", "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/release/examples/hia_cauchy_encoder_probe", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-encoder-20261201/encoder.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/synthetic-4-cold.input.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/synthetic-4-cold.result.json"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs", "timeout_seconds": 3.0, "status": "completed", "pid": 3577, "returncode": 0, "self_cpu_seconds": 0.00034199999999995345, "child_cpu_seconds": 0.020167999999998187, "wall_ns": 31817160}
+2026-12-01T05:35:33.8231549Z {"name": "rust-synthetic-4-warm", "argv": ["/usr/bin/python3", "-B", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-runner-20261201-fadf/probe_exec.py", "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/release/examples/hia_cauchy_encoder_probe", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-encoder-20261201/encoder.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/synthetic-4-warm.input.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/synthetic-4-warm.result.json"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs", "timeout_seconds": 3.0, "status": "completed", "pid": 3579, "returncode": 0, "self_cpu_seconds": 0.0003509999999999902, "child_cpu_seconds": 0.021132000000001483, "wall_ns": 31844240}
+2026-12-01T05:35:34.8543931Z {"name": "rust-owner-refusals", "argv": ["/usr/bin/python3", "-B", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-runner-20261201-fadf/probe_exec.py", "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/release/examples/hia_cauchy_encoder_probe", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-encoder-20261201/encoder.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/owner-refusals.input.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/owner-refusals.result.json"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs", "timeout_seconds": 3.0, "status": "completed", "pid": 3591, "returncode": 0, "self_cpu_seconds": 0.00042400000000009097, "child_cpu_seconds": 0.02275900000000064, "wall_ns": 31907007}
+2026-12-01T05:35:34.8968055Z {"name": "rust-noncanonical_bytes", "argv": ["/usr/bin/python3", "-B", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-runner-20261201-fadf/probe_exec.py", "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/release/examples/hia_cauchy_encoder_probe", "/home/runner/work/_temp/hepta-hia-cauchy/controls/noncanonical_bytes.encoder.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/noncanonical_bytes.input.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/noncanonical_bytes.result.json"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs", "timeout_seconds": 3.0, "status": "completed", "pid": 3592, "returncode": 0, "self_cpu_seconds": 0.0004170000000000007, "child_cpu_seconds": 0.01981999999999573, "wall_ns": 31884956}
+2026-12-01T05:35:34.9450747Z {"name": "rust-wrong_median", "argv": ["/usr/bin/python3", "-B", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-runner-20261201-fadf/probe_exec.py", "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/release/examples/hia_cauchy_encoder_probe", "/home/runner/work/_temp/hepta-hia-cauchy/controls/wrong_median.encoder.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/wrong_median.input.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/wrong_median.result.json"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs", "timeout_seconds": 3.0, "status": "completed", "pid": 3593, "returncode": 0, "self_cpu_seconds": 0.00040000000000006697, "child_cpu_seconds": 0.020347000000001003, "wall_ns": 31896217}
+2026-12-01T05:35:34.9823988Z {"name": "rust-center_nongrid", "argv": ["/usr/bin/python3", "-B", "/home/runner/work/hepta-private-ci/hepta-private-ci/research/qualification/hia-cauchy-runner-20261201-fadf/probe_exec.py", "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/release/examples/hia_cauchy_encoder_probe", "/home/runner/work/_temp/hepta-hia-cauchy/controls/center_nongrid.encoder.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/center_nongrid.input.json", "/home/runner/work/_temp/hepta-hia-cauchy/rust/center_nongrid.result.json"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs", "timeout_seconds": 3.0, "status": "completed", "pid": 3594, "returncode": 0, "self_cpu_seconds": 0.00043400000000004546, "child_cpu_seconds": 0.019475000000007014, "wall_ns": 31908359}
+2026-12-01T05:35:48.7870538Z {"name": "original-crate-tests", "argv": ["just", "test", "-p", "codex-hepta-neuron", "--locked", "--retries", "0"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs", "timeout_seconds": 1200, "status": "completed", "pid": 3595, "returncode": 0, "self_cpu_seconds": 0.016232000000000024, "child_cpu_seconds": 27.077751999999997, "wall_ns": 13755487900}
+2026-12-01T05:35:57.3237819Z {"name": "scoped-fix", "argv": ["just", "fix", "-p", "codex-hepta-neuron"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs", "timeout_seconds": 1200, "status": "completed", "pid": 4714, "returncode": 0, "self_cpu_seconds": 0.010534000000000043, "child_cpu_seconds": 10.744206000000005, "wall_ns": 8535550930}
+2026-12-01T05:35:57.8896404Z {"name": "final-format", "argv": ["just", "fmt", "--base", "af4784cdbdc057e9664c48dc3033f961f758d154"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs", "timeout_seconds": 1200, "status": "completed", "pid": 4840, "returncode": 0, "self_cpu_seconds": 0.0010159999999999059, "child_cpu_seconds": 0.5716639999999984, "wall_ns": 565268066}
+2026-12-01T05:35:58.3553750Z {"name": "research-final-format", "argv": ["just", "fmt", "--base", "45f0a6017294b0e4e5242247e168b1d14862c195"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/research/codex-rs", "timeout_seconds": 1200, "status": "completed", "pid": 4868, "returncode": 0, "self_cpu_seconds": 0.0009190000000001142, "child_cpu_seconds": 0.463602999999992, "wall_ns": 464930891}
+2026-12-01T05:35:58.3595846Z {"name": "subject-final-head", "argv": ["git", "rev-parse", "HEAD"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject", "timeout_seconds": 1200, "status": "completed", "pid": 4901, "returncode": 0, "self_cpu_seconds": 0.0003809999999999647, "child_cpu_seconds": 0.0016399999999947568, "wall_ns": 3743136}
+2026-12-01T05:35:58.7787002Z {"name": "subject-final-clean", "argv": ["git", "diff", "--exit-code"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject", "timeout_seconds": 1200, "status": "completed", "pid": 4902, "returncode": 0, "self_cpu_seconds": 0.0008250000000000757, "child_cpu_seconds": 0.4369670000000099, "wall_ns": 418333438}
+2026-12-01T05:35:58.7873862Z {"name": "subject-final-index-clean", "argv": ["git", "diff", "--cached", "--exit-code"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject", "timeout_seconds": 1200, "status": "completed", "pid": 4923, "returncode": 0, "self_cpu_seconds": 0.00048499999999984666, "child_cpu_seconds": 0.0036670000000071923, "wall_ns": 7904881}
+2026-12-01T05:35:58.8202885Z {"name": "subject-final-untracked", "argv": ["git", "ls-files", "--others", "--exclude-standard"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject", "timeout_seconds": 1200, "status": "completed", "pid": 4924, "returncode": 0, "self_cpu_seconds": 0.0005519999999999969, "child_cpu_seconds": 0.025559999999984484, "wall_ns": 32084871}
+2026-12-01T05:35:58.8247291Z {"name": "subject-final-tree", "argv": ["git", "rev-parse", "HEAD^{tree}"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject", "timeout_seconds": 1200, "status": "completed", "pid": 4925, "returncode": 0, "self_cpu_seconds": 0.00044399999999988893, "child_cpu_seconds": 0.001975000000015825, "wall_ns": 3845947}
+2026-12-01T05:35:58.8438521Z {"name": "research-final-head", "argv": ["git", "rev-parse", "HEAD"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/research", "timeout_seconds": 1200, "status": "completed", "pid": 4926, "returncode": 0, "self_cpu_seconds": 0.00036599999999997745, "child_cpu_seconds": 0.0016969999999929541, "wall_ns": 3739439}
+2026-12-01T05:35:59.1617017Z {"name": "research-final-clean", "argv": ["git", "diff", "--exit-code"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/research", "timeout_seconds": 1200, "status": "completed", "pid": 4927, "returncode": 0, "self_cpu_seconds": 0.0008639999999999759, "child_cpu_seconds": 0.3186759999999964, "wall_ns": 317131308}
+2026-12-01T05:35:59.1703886Z {"name": "research-final-index-clean", "argv": ["git", "diff", "--cached", "--exit-code"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/research", "timeout_seconds": 1200, "status": "completed", "pid": 4948, "returncode": 0, "self_cpu_seconds": 0.0004709999999999992, "child_cpu_seconds": 0.00368899999999428, "wall_ns": 7890144}
+2026-12-01T05:35:59.2032154Z {"name": "research-final-untracked", "argv": ["git", "ls-files", "--others", "--exclude-standard"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/research", "timeout_seconds": 1200, "status": "completed", "pid": 4949, "returncode": 0, "self_cpu_seconds": 0.0005060000000000064, "child_cpu_seconds": 0.025039000000006695, "wall_ns": 32048683}
+2026-12-01T05:35:59.2074596Z {"name": "research-final-tree", "argv": ["git", "rev-parse", "HEAD^{tree}"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/research", "timeout_seconds": 1200, "status": "completed", "pid": 4950, "returncode": 0, "self_cpu_seconds": 0.00037999999999993594, "child_cpu_seconds": 0.0019020000000011805, "wall_ns": 3731284}
+2026-12-01T05:35:59.2116272Z {"name": "hia-final-head", "argv": ["git", "rev-parse", "HEAD"], "cwd": "/home/runner/work/_temp/hepta-hia-cauchy/upstream", "timeout_seconds": 1200, "status": "completed", "pid": 4951, "returncode": 0, "self_cpu_seconds": 0.00033300000000013874, "child_cpu_seconds": 0.001540000000005648, "wall_ns": 3681832}
+2026-12-01T05:35:59.2444110Z {"name": "hia-final-clean", "argv": ["git", "diff", "--exit-code"], "cwd": "/home/runner/work/_temp/hepta-hia-cauchy/upstream", "timeout_seconds": 1200, "status": "completed", "pid": 4952, "returncode": 0, "self_cpu_seconds": 0.0005370000000000097, "child_cpu_seconds": 0.02818200000000104, "wall_ns": 32027855}
+2026-12-01T05:35:59.2487471Z {"name": "hia-final-index-clean", "argv": ["git", "diff", "--cached", "--exit-code"], "cwd": "/home/runner/work/_temp/hepta-hia-cauchy/upstream", "timeout_seconds": 1200, "status": "completed", "pid": 4958, "returncode": 0, "self_cpu_seconds": 0.0004170000000000007, "child_cpu_seconds": 0.002489999999994552, "wall_ns": 3789863}
+2026-12-01T05:35:59.2532081Z {"name": "hia-final-untracked", "argv": ["git", "ls-files", "--others", "--exclude-standard"], "cwd": "/home/runner/work/_temp/hepta-hia-cauchy/upstream", "timeout_seconds": 1200, "status": "completed", "pid": 4959, "returncode": 0, "self_cpu_seconds": 0.00039199999999994795, "child_cpu_seconds": 0.002564000000006672, "wall_ns": 3726465}
+2026-12-01T05:35:59.2574672Z {"name": "hia-final-tree", "argv": ["git", "rev-parse", "HEAD^{tree}"], "cwd": "/home/runner/work/_temp/hepta-hia-cauchy/upstream", "timeout_seconds": 1200, "status": "completed", "pid": 4960, "returncode": 0, "self_cpu_seconds": 0.00038999999999989043, "child_cpu_seconds": 0.0017759999999924503, "wall_ns": 3728118}
+2026-12-01T05:35:59.7253164Z {"name": "final-source-diff", "argv": ["git", "diff", "--binary"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject", "timeout_seconds": 1200, "status": "completed", "pid": 4961, "returncode": 0, "self_cpu_seconds": 0.0010989999999999611, "child_cpu_seconds": 0.4381800000000027, "wall_ns": 466150242}
+2026-12-01T05:36:00.0418465Z {"name": "final-research-diff", "argv": ["git", "diff", "--binary"], "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/research", "timeout_seconds": 1200, "status": "completed", "pid": 4982, "returncode": 0, "self_cpu_seconds": 0.0008990000000000942, "child_cpu_seconds": 0.3197899999999976, "wall_ns": 315571844}
+2026-12-01T05:36:00.1702886Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-01T05:36:00.1703314Z with:
+2026-12-01T05:36:00.1703531Z   name: hepta-hia-cauchy-46583946632-1
+2026-12-01T05:36:00.1704021Z   path: /home/runner/work/_temp/hepta-hia-cauchy/
+!/home/runner/work/_temp/hepta-hia-cauchy/upstream/
+
+2026-12-01T05:36:00.1704530Z   if-no-files-found: error
+2026-12-01T05:36:00.1704764Z   retention-days: 30
+2026-12-01T05:36:00.1705000Z   compression-level: 6
+2026-12-01T05:36:00.1705374Z   overwrite: false
+2026-12-01T05:36:00.1705592Z   include-hidden-files: false
+2026-12-01T05:36:00.1705822Z env:
+2026-12-01T05:36:00.1706005Z   CARGO_BUILD_JOBS: 2
+2026-12-01T05:36:00.1706208Z   CARGO_INCREMENTAL: 0
+2026-12-01T05:36:00.1706418Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T05:36:00.1706654Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T05:36:00.1706894Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T05:36:00.1707181Z   EXPECTED_SOURCE: 06995255253d5829130f410a6344937b2006e504
+2026-12-01T05:36:00.1707543Z   CARGO_HOME: /home/runner/.cargo
+2026-12-01T05:36:00.1707794Z   CARGO_TERM_COLOR: always
+2026-12-01T05:36:00.1708011Z ##[endgroup]
+2026-12-01T05:36:00.3555515Z (node:5003) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T05:36:00.3556374Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T05:36:00.5415002Z With the provided path, there will be 768 files uploaded
+2026-12-01T05:36:00.5420883Z Artifact name is valid!
+2026-12-01T05:36:00.5421740Z Root directory input is valid!
+2026-12-01T05:36:00.9201426Z Beginning upload of artifact content to blob storage
+2026-12-01T05:36:01.6476175Z (node:5003) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-01T05:36:02.5138515Z Uploaded bytes 3947889
+2026-12-01T05:36:02.5891390Z Finished uploading artifact content to blob storage!
+2026-12-01T05:36:02.5892394Z SHA256 digest of uploaded artifact zip is a09602ef2d386b292c94f8c17711b249ca4f845dddb04216efad291fd079b884
+2026-12-01T05:36:02.5894507Z Finalizing artifact upload
+2026-12-01T05:36:02.9757407Z Artifact hepta-hia-cauchy-46583946632-1.zip successfully finalized. Artifact ID 15457175087
+2026-12-01T05:36:02.9758455Z Artifact hepta-hia-cauchy-46583946632-1 has been successfully uploaded! Final size is 3947889 bytes. Artifact ID is 15457175087
+2026-12-01T05:36:02.9764866Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46583946632/artifacts/15457175087
+2026-12-01T05:36:03.0063216Z Post job cleanup.
+2026-12-01T05:36:03.0964334Z [command]/usr/bin/git version
+2026-12-01T05:36:03.1009989Z git version 2.56.1
+2026-12-01T05:36:03.1052680Z Temporarily overriding HOME='/home/runner/work/_temp/d55c7eb4-082c-49e1-a595-0c52a817076e' before making global git config changes
+2026-12-01T05:36:03.1054012Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T05:36:03.1059450Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci/subject
+2026-12-01T05:36:03.1095400Z Removing SSH command configuration
+2026-12-01T05:36:03.1102721Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T05:36:03.1141759Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T05:36:03.1452158Z Removing HTTP extra header
+2026-12-01T05:36:03.1456757Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T05:36:03.1528443Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T05:36:03.1830571Z Removing includeIf entries pointing to credentials config files
+2026-12-01T05:36:03.1840031Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T05:36:03.1891144Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T05:36:03.2349480Z Post job cleanup.
+2026-12-01T05:36:03.3277243Z [command]/usr/bin/git version
+2026-12-01T05:36:03.3311531Z git version 2.56.1
+2026-12-01T05:36:03.3357763Z Temporarily overriding HOME='/home/runner/work/_temp/2f31d408-a3ce-44ea-ae49-be12565828c5' before making global git config changes
+2026-12-01T05:36:03.3359340Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T05:36:03.3364569Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci/research
+2026-12-01T05:36:03.3403367Z Removing SSH command configuration
+2026-12-01T05:36:03.3411692Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T05:36:03.3452912Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T05:36:03.3766861Z Removing HTTP extra header
+2026-12-01T05:36:03.3768109Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T05:36:03.3809654Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T05:36:03.4171660Z Removing includeIf entries pointing to credentials config files
+2026-12-01T05:36:03.4181653Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T05:36:03.4235612Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T05:36:03.4675980Z Cleaning up orphan processes
+2026-12-01T05:36:03.5093536Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
