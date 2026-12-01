@@ -1,0 +1,73 @@
+{
+  "closed_native_status": {
+    "bytes": 729,
+    "sha256": "fd87488297a5078d46aaee8c72cb826676e7bb596ee1c5e03ddc95f93dcbecad"
+  },
+  "closed_observer": {
+    "bytes": 13448,
+    "sha256": "22d7de10b084749e3a61c6e161903d34bc87d08e95323e8b9121c89a4bfdd60b"
+  },
+  "cost_semantics": "Readback operation is independently costed. Do not call completion+readback combined limit20 CPU; final native/stream receipts are necessary.",
+  "does_not_relabel_original_failed_operation": true,
+  "entropy": 0,
+  "extra_blob_starts": 0,
+  "extra_creates": 0,
+  "extra_puts": 0,
+  "limits": {
+    "http_timeout_seconds": 45,
+    "max_original_verify_rpcs": 32,
+    "memory_bytes": 536870912,
+    "native_wall_seconds": 660,
+    "per_operation_whole_wait4_cpu_acceptance_seconds": 20
+  },
+  "literal_ack_contract": {
+    "all_keys_exact": true,
+    "ref": "/datasets/ + exact original owner/slug",
+    "status": "Ok",
+    "url": "https://www.kaggle.com/datasets/ + exact same original owner/slug"
+  },
+  "new_model_calls": 0,
+  "original_closed_pins": {
+    "CLAIM.json": {
+      "bytes": 1795,
+      "sha256": "6e445a8acf5442d05aaa703fde8b04248f61aec2a54ab37dc377d7a2fc272ad7"
+    },
+    "CREATE.request.json": {
+      "bytes": 2504,
+      "sha256": "b4969699282a67e32c8200582ce2ee04bf2a76d61e82637abb0e794f44487dd6"
+    },
+    "CREATE.response.json": {
+      "bytes": 183,
+      "sha256": "d6fbec6c16c83cde4490e8b88cc62e12c1784dd3a0aa99efcf567959ea06046b"
+    },
+    "REQUEST.json": {
+      "bytes": 3502,
+      "sha256": "2f2d9a1bf32154521c61c7e5bf7eb10615269efec02e5c3daf37809b82e589a2"
+    },
+    "STATE.json": {
+      "bytes": 11066,
+      "sha256": "8b057f3094ee3eb6069770e476557c414c247e5f0d98708fcc1e87a19b67d05b"
+    }
+  },
+  "original_status": "UNKNOWN_NO_WRITE_REPLAY",
+  "preflight_source": {
+    "bytes": 7448,
+    "sha256": "947bc85fd087887c29085aeb25df620384b6792a98e720edccbed76fb3bd85a9"
+  },
+  "primary_schema_reference": "https://www.kaggle.com/docs/mcp#datasets",
+  "prior_files_preserved_before_current_projection_update": 37,
+  "provider_calls": [
+    "GetDataset original resource",
+    "ListDatasetFiles version1",
+    "DownloadDataset version1 raw for original six names"
+  ],
+  "provider_writes": 0,
+  "runtime_authority": "Unchanged DatasetManager.observe plus original guarded account loader. New preflight grants no Dataset identity or privacy status. Readback requires exact current identity/private/version1 and all six whole-file hashes.",
+  "schema": "hepta-saved-create-readonly-plan-v1",
+  "status": "FROZEN_PENDING_ROOT_REVIEW",
+  "unchanged_execution_source_commit": "45c68de9b29a232d25174ccde5d4813b3177921f",
+  "unchanged_protocol": {
+    "bytes": 7953,
+    "sha256": "831c996f989903ef857b251ef2b5baff5987f6e054f62c33a136c31cad586e93"
+  }
+}
