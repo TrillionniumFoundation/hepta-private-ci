@@ -1,0 +1,28 @@
+{
+  "schema": "hepta-parent-static-review-record-v2",
+  "reviewer": "root",
+  "source_commit": "4d663b3028a7e6bdfa31a5550f0e002958b86ed9",
+  "source_files": {
+    "diagnostic_core.py": {
+      "bytes": 17466,
+      "sha256": "7edc7f88420a75f93875e78aeed6d5b85ce59836564fd436603bbe4b2d9d9909"
+    },
+    "error_collect.py": {
+      "bytes": 10683,
+      "sha256": "3a81b621880a7bd07a8de9fe61f9a3b462212d497ca0c64bd5be1f57b4c80d0d"
+    },
+    "run_diagnostic.py": {
+      "bytes": 10397,
+      "sha256": "73357a86a976d9f75ffd8d0d416cd49804f802db370c8fd0df84cd0c3a37f268"
+    }
+  },
+  "finding": "NO_BLOCKING_FINDING_IN_NARROW_INTERPRETER_REVISION",
+  "direct_parent_statement": "Root已全文读4d663b窄diff、新run、新core/协议，确认解释器硬门在任何原adapter/account/auth导入前，collector hash与v1相同，未见阻断。",
+  "scope": "metadata freeze/full GET followed by one ERROR-only diagnostic through original formal h_shell exec route",
+  "new_scientific_calls_authorized": false,
+  "original_Qwen_replay_authorized": false,
+  "original_v1_diagnostic_replay_authorized": false,
+  "parent_explicit_next_evidence": "return precise failure stage, original worker stdout/stderr, and whole original execution manifest; do not infer zero model work from short runtime",
+  "review_runs": 0,
+  "provider_calls": 0
+}

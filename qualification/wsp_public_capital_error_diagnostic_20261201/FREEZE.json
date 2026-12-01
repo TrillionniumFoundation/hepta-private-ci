@@ -1,23 +1,23 @@
 {
-  "schema": "hepta-error-diagnostic-freeze-v1",
-  "source_reviewed_commit": "afd375793b4064678e51ac14597cd231ad485e28",
+  "schema": "hepta-error-diagnostic-v2-freeze-v1",
+  "source_reviewed_commit": "4d663b3028a7e6bdfa31a5550f0e002958b86ed9",
   "operational_source_files": {
     "diagnostic_core.py": {
-      "bytes": 17290,
-      "sha256": "dbdc9dde9a1ec55246bc59af31e386b3550a842f94ee03d23e859cf331c397f6"
+      "bytes": 17466,
+      "sha256": "7edc7f88420a75f93875e78aeed6d5b85ce59836564fd436603bbe4b2d9d9909"
     },
     "error_collect.py": {
       "bytes": 10683,
       "sha256": "3a81b621880a7bd07a8de9fe61f9a3b462212d497ca0c64bd5be1f57b4c80d0d"
     },
     "run_diagnostic.py": {
-      "bytes": 8662,
-      "sha256": "71be9bef45d6b72a5ab7f51d779bc9be79d1a27546e532ea31e56e1261a75fa9"
+      "bytes": 10397,
+      "sha256": "73357a86a976d9f75ffd8d0d416cd49804f802db370c8fd0df84cd0c3a37f268"
     }
   },
   "private_request_pin": {
-    "bytes": 2524,
-    "sha256": "129fd0b80b4757047978219ef5ddc4328244ee2d21e5e67332b74d9b937550bb"
+    "bytes": 2686,
+    "sha256": "e777af735f8b4e3c975d9064ed3ecd146349783100941a7e8129b8966f84472c"
   },
   "original_input_pins": {
     "config": {
@@ -53,27 +53,32 @@
       "sha256": "e7122d2609710ac9b5e6b5b49c5c915c90cdae371de141a016c285342ee6d0d3"
     }
   },
+  "original_eight_descriptors_unchanged_from_v1": true,
+  "original_provider_identity_unchanged": true,
+  "prior_bytes_verified_unchanged_at_v1_terminal": true,
   "original_record_observed_at": "2026-12-01 10:11:28 UTC",
-  "original_record": {
-    "submission_state": "ACCEPTED",
-    "remote_state": "ERROR",
-    "identity_verified": true,
-    "notebook_version": 1,
-    "artifact_receipt_present": false
-  },
-  "original_submit_event_canonical_digest_matches_record": true,
-  "original_source_equals_frozen_payload": true,
-  "account_selection": "unique configured entry matching the original authenticated record and frozen log; actual alias and identity only in private request",
-  "original_status_and_rejection_whole_bytes_verified": true,
-  "original_provider_log_from_same_complete_account_stdout": true,
-  "caller_commitments_are_not_independent_provider_authentication": true,
-  "current_provider_identity_recheck_required": true,
+  "interpreter_binding": "original formal absolute path and venv prefix are private request fields; no resolve substitution; observed ELF hash is private",
+  "execution_route": "original formal h_shell_start with exec and the exact private venv executable",
   "source_changed_after_review": false,
-  "preparation_only_source_syntax_files": 3,
   "mock_controls": 0,
-  "provider_calls": 0,
-  "models": 0,
-  "notebook_mutations": 0,
-  "execution_policy": "one new diagnostic identity; original scientific request is never replayed; no automatic retry",
-  "privacy": "Public pins and scope only. Private aliases, paths, references, IDs and raw JSON are excluded."
+  "SDK_network_probes": 0,
+  "v2_provider_calls": 0,
+  "predecessor": {
+    "source_commit": "97f155259525dede693bfa3ecc8eb84d7ca3d363",
+    "request_pin": {
+      "bytes": 2524,
+      "sha256": "129fd0b80b4757047978219ef5ddc4328244ee2d21e5e67332b74d9b937550bb"
+    },
+    "result_pin": {
+      "bytes": 907,
+      "sha256": "89c677fb06fe17e6bffa6b1e6febc6a8da3fbb27bb5085255c7a6200b9ce7a10"
+    },
+    "formal_exit_code": 2,
+    "diagnostic_status": "DIAGNOSTIC_INCOMPLETE",
+    "reason": "wrong system interpreter used instead of original selected venv; SDK_CONTRACT before Request/opener.open",
+    "provider_HTTP_calls_by_original_transport": 0,
+    "old_request_replayed": false
+  },
+  "root_review": "Complete narrow diff, new entry/core/protocol reviewed; unchanged collector; no blocking finding; GO only one v2 read-only diagnostic after metadata freeze and full GET.",
+  "public_privacy": "No account, host locator, provider reference/ID, credential or interpreter path."
 }

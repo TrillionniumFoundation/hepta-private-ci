@@ -4,7 +4,7 @@ This directory prepares one diagnostic for an already acknowledged version-1 exe
 
 ## Execution status
 
-Version 1 was executed once and stopped with SDK_CONTRACT before provider HTTP because the execution envelope selected the system interpreter instead of the original formal venv. Its complete observed prefix is retained under evidence/v1_failure; FREEZE.json is the original v1 freeze. The current version-2 protocol is DRAFT and adds only explicit interpreter admission; see V2_CHANGE_NOTES.md and DIFF_FROM_FROZEN_V1.txt. No new mock/provider controls were added. A successful later diagnostic claim requires a newly sealed request, formal invocation terminal and complete private evidence readback.
+Version 1 was executed once and stopped with SDK_CONTRACT before provider HTTP because the execution envelope selected the system interpreter instead of the original formal venv. Its complete observed prefix is retained under evidence/v1_failure; the original v1 freeze is retained in evidence/v1_failure/FREEZE.original.json. The version-2 protocol is now metadata-frozen after parent review and adds only explicit interpreter admission; see V2_CHANGE_NOTES.md and DIFF_FROM_FROZEN_V1.txt. No new mock/provider controls were added. A successful later diagnostic claim requires a newly sealed request, formal invocation terminal and complete private evidence readback.
 
 The only preparation reads were the specifically supplied original account source and the two existing log files. The original provider text is an array of stream records, not the account stdout wrapper. Its whole 1725-byte pin is different from the 2286-byte account JSON pin. The original payload receipt records FAILED, complete worker cleanup and the exact 1849-byte execution manifest.
 
