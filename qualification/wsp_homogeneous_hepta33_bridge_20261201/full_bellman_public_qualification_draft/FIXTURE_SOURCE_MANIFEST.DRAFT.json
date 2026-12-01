@@ -1,0 +1,33 @@
+{
+  "schema": "hepta33-public-fixture-source-draft-v1",
+  "status": "AUTHORED_NOT_EXECUTED",
+  "spec_ref": "0b04f2d8e176aa83d675bf1db50c851855be3d4b",
+  "files": {
+    "public_fixture.py": {
+      "bytes": 7882,
+      "sha256": "a13716de60e20943c548810bcc8fd521ea390e32d9087df835f133be7f998f2c"
+    },
+    "public_capsule_io.rs": {
+      "bytes": 1580,
+      "sha256": "dd58862afeeec42c258728801c5e7207ca12b8e8b1f6d442c31236b279dd8e2d"
+    }
+  },
+  "stable_api": {
+    "python": "make_case(case_name) returns six original public byte objects; no IO",
+    "rust": "with_retained_controller(root_capsule, &Controller) copies original static prefix and encodes controller; no semantic successor call"
+  },
+  "actual_calls": {
+    "fixture_materialization": 0,
+    "decode": 0,
+    "compile": 0,
+    "evaluate": 0,
+    "controls": 0
+  },
+  "future_requirements": [
+    "Whole source/spec match and observed preparation cost",
+    "Create-only byte persistence",
+    "Original root capsule identity before any controller rewrite",
+    "Typed decode and independently predefined path/controller provenance",
+    "No added fulltree compile/evaluate for future85 controls"
+  ]
+}
