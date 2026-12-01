@@ -1,0 +1,5 @@
+# 自然图像和词序训练输入的独立复核
+
+从 Flickr8k 发布包独立取回原图归档（1,115,419,746 字节，SHA-256 61e4b111d32b24a55b69dafd91f4c3aec07391b7b9217face15dd35d517fe6de），逐个检查 16,186 个 ZIP 成员的 CRC。官方文本归档 2,340,801 字节，SHA-256 4992ddc8110e9aa49da5bf698522b0c8f11c448814a488584ee6bf040e5137e7。通过论文实验所用 panel 与官方字幕的原始对应程序确定 8,000 张图的排序，全部 40,000 条 caption 均归属。对应 JSONL 为 923f596021c1857d7b9fecc02a9068c75d86503a95fcfeecf312a287236bf28e。顺序文件为 78acc343a75817f180e3bde1bbeef09880cbeed2260467d50455cc63faad75c7。最初回溯匹配采用原角色分割，即 6,000/1,000/1,000。
+
+用 #7660 的 prepare_source.py（仅修改两个绝对目录）独立生成 fit 7,000 图与 sealed test 1,000 图。8 个不同位宽与分割组合的字节长度和 SHA-256 均与 #7660 的 packs.json 一致。全 8 位 fit 包 1,516,108 字节，摘要 ba58e890beb3fe8421c7c9a988447fe4726a9aad0005ee476b0bcff9d8c76081；test 包 221,536 字节，摘要 f7655ed71a457fc3aa440d2a21560edb6159956d48aeb2e50b95803908a68be4。严格原债定价表来自 qualification/hcsn_indexed_ports_20261130/network/native_smooth_table.json，Git blob 8772249e4850dcd3dbc1e57f779831fdf5c7d152，SHA-256 c83f6d7cfc867ce47c041b2b025fd277f080d4b8db562a9ab655e3a5dbaee431。具体协议、源变换及位宽摘要均在 #7660 的 raw_end_to_end 子目录。此处交付源身份与数字对照；端到端 12 臂结果另行分配并记录。
