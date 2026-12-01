@@ -1,0 +1,70 @@
+{
+  "schema": "hepta-saved-blob-upload-transport-static-review-v1",
+  "reviewer": "wsp_literature",
+  "status": "NO_REMAINING_P0_P1_IN_REVIEWED_MODULE",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "ref": "ce47284c948b555a67c5c752f3af5a050bcf631e",
+  "path": "qualification/wsp_dataset_saved_blob_upload_repair_20261201/blob_upload_transport.py",
+  "source": {
+    "bytes": 13508,
+    "sha256": "88758b748489d6f8896178ec8e0af9ee03c31a392533836f0071f4132aee76fb",
+    "git_blob": "f568280ce12b8eafc90a5ecc704868d55c356770"
+  },
+  "reviewed_scope": [
+    "Full upload-only module, followed by the narrow response-framing revision.",
+    "Exact original response and frozen next-file equality; no Blob-zero reallocation; no generic unbound PUT path.",
+    "Exact HTTPS upload host/path/query scope; source URL/token kept private and not reconstructed.",
+    "A fresh opener without API bearer/cookie handlers; inherited NoRedirect contract; no automatic PUT or status-query retry in this module.",
+    "Whole source read and SHA admitted on the same open descriptor subsequently streamed; consumed byte count/SHA and stable identity checked before completion.",
+    "Only complete 200/201 response and complete frozen request-body evidence advance upload count; six original tokens required before Create arming."
+  ],
+  "resolved_findings": [
+    {
+      "original_source": {
+        "ref": "5d99c7e942caa497982af0bc9b87c006b3bdb8d7",
+        "bytes": 11189,
+        "sha256": "1539823cb4ebca1e0537d79618810968f8241a492b0c4db4527b4bffbd89ec40"
+      },
+      "issue": "Bounded HTTPResponse.read(amt) may return a short Content-Length body without IncompleteRead; length<=cap alone did not prove complete HTTP framing.",
+      "resolution": "Every returned prefix retained, end-of-message observed, strict numeric duplicate-consistent Content-Length checked against actual returned bytes; short bodies remain incomplete."
+    },
+    {
+      "issue": "The standard chunked decoder permits some malformed/truncated terminators, and its Transfer-Encoding activation differs from strip-normalized header admission.",
+      "resolution": "This narrowly scoped repair rejects every Transfer-Encoding response after retaining bounded observed prefix; no chunked completeness claim or new parser is introduced."
+    }
+  ],
+  "framing_contract": [
+    "No Transfer-Encoding field is admitted, including an otherwise valid chunked response.",
+    "Content-Length, when present, must be a bounded decimal, duplicate-consistent, and equal the complete body length.",
+    "Without Content-Length and Transfer-Encoding, response EOF delimits the message.",
+    "Captured in-memory partial bytes, framing metadata and incomplete status remain available to the caller after framing or read failure. Durable collection is the caller's responsibility; an unsuccessful call is not an upload ACK."
+  ],
+  "primary_source": {
+    "repository": "python/cpython",
+    "ref": "v3.14.0",
+    "path": "Lib/http/client.py",
+    "git_blob": "33a858d34ae1ba827e45509528f19c5a0822ca38",
+    "inspected_functions": [
+      "HTTPResponse.begin",
+      "HTTPResponse.read",
+      "HTTPResponse._read_and_discard_trailer",
+      "HTTPResponse._get_chunk_left"
+    ]
+  },
+  "limits": [
+    "This is source review, not a proof of all imported modules, the durable cross-process state machine or remote service behavior.",
+    "The original private ACK, credentials and file contents were not read.",
+    "No offline controls, network upload, provider mutation, scientific task, model or solver was executed by this reviewer.",
+    "No new control or retry authorization is implied. Existing root review and the designated control owner remain separate.",
+    "The bytes-read counter is not claimed to independently measure remote persistence; later versioned full-file verification remains necessary."
+  ],
+  "reviewer_operations": {
+    "source_reads": true,
+    "source_hash_only": true,
+    "tests": 0,
+    "PUT": 0,
+    "StartBlobUpload": 0,
+    "CreateDataset": 0,
+    "models": 0
+  }
+}

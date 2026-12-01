@@ -1,0 +1,61 @@
+{
+  "actual_entropy_draws": 0,
+  "actual_model_calls": 0,
+  "actual_provider_requests": 0,
+  "actual_upload_protocol_status": "DRAFT_NOT_EXECUTABLE",
+  "actual_upload_requires": "Final frozen protocol/source/input identity review; no new PUT has occurred.",
+  "all_three_direct_children_reaped": true,
+  "costs": {
+    "excluded": "Source preparation, independent readback, final observer receipt I/O and tool overhead are not included in these process sums.",
+    "nested_runner_and_test_costs_not_added_again": true,
+    "sum_external_observer_cpu_before_receipt": 0.002240159999999998,
+    "sum_external_waited_tree_cpu_seconds": 0.8059639999999999,
+    "sum_external_wall_intervals_seconds": 0.8234347269990394
+  },
+  "invocations": [
+    {
+      "errors": 7,
+      "failures": 0,
+      "source": "693f0de2a1a3ea25ccdb891530a873b468bb1d7f",
+      "status": "FAIL",
+      "tests": 2
+    },
+    {
+      "errors": 0,
+      "failures": 6,
+      "source": "cd132190fb4ec9d23724b917d2a6b9d15eba4b8a",
+      "status": "FAIL",
+      "tests": 2
+    },
+    {
+      "errors": 0,
+      "failures": 0,
+      "source": "9babdedc285daa0fdb1a8b583943e8612461b605",
+      "status": "PASS",
+      "tests": 2
+    }
+  ],
+  "latest_control_result": {
+    "bytes": 761,
+    "sha256": "5af148f3932f070d98509570da71de77e5c40731bd78d32c8f0c6111282af7ac"
+  },
+  "latest_controls_passed": 2,
+  "latest_streams": {
+    "stderr.log": {
+      "bytes": 446,
+      "sha256": "c0de8c158635ef64f748409d66d055a12e8dea04f0750e5e1f566e5be8ea83b5"
+    },
+    "stdout.log": {
+      "bytes": 693,
+      "sha256": "3617d08af66b8ad1ef0156584649b9a5092dee275dac21489d3bc220a1c2fc2b"
+    }
+  },
+  "old_preexisting_tests_rerun": 0,
+  "production_eight_files_unchanged": true,
+  "production_source_identity": "ce47284c948b555a67c5c752f3af5a050bcf631e",
+  "schema": "hepta-saved-blob-upload-control-composed-evidence-v1",
+  "six_complete_returned_results_retained": true,
+  "status": "LATEST_TWO_CONTROLS_PASS_WITH_TWO_PRIOR_FAILED_INVOCATIONS_RETAINED",
+  "successful_source_commit": "9babdedc285daa0fdb1a8b583943e8612461b605",
+  "total_test_invocations": 6
+}
