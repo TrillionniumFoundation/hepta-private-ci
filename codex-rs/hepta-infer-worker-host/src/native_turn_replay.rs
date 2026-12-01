@@ -28,10 +28,14 @@ use super::Result;
 
 #[path = "native_turn_record.rs"]
 mod record;
+#[path = "native_turn_remote_memory.rs"]
+mod remote;
 #[path = "native_turn_replay_wire.rs"]
 mod wire;
 pub use record::NativeTurnRecordDestinationV1;
 pub use record::NativeTurnRecordReceiptV1;
+pub use remote::NativeDevOwnerRecordReceiptV1;
+pub use remote::NativeDevOwnerStoredTurnV1;
 
 /// An exact saved Memory revision together with its private capture provenance.
 /// Plain JSON and a separately authored Memory cannot construct this capability.

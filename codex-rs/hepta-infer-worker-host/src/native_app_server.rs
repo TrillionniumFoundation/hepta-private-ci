@@ -83,6 +83,8 @@ pub use capture::NativeTurnObservationOwnerV1;
 use capture::PendingNativeTurn;
 pub use control::NativeAdmission;
 pub use control::NativeIntelligenceRunBinding;
+pub use replay::NativeDevOwnerRecordReceiptV1;
+pub use replay::NativeDevOwnerStoredTurnV1;
 pub use replay::NativeStoredTurnV1;
 pub use replay::NativeTurnRecordDestinationV1;
 pub use replay::NativeTurnRecordReceiptV1;
