@@ -28,6 +28,7 @@ from pathlib import Path
 
 from hepta_workflow_commands import verify_owner_self_tests
 from hepta_workflow_commands import verify_synthetic_merge
+from hepta_workflow_references import workflow_references
 
 ROOT = Path(__file__).resolve().parents[1]
 PLAN_ID = "HEPTA-GLOBAL-MODULAR-DEVELOPMENT-PLAN"
@@ -168,7 +169,10 @@ def verify_exact_workflow_references() -> None:
     """Reject stale exact workflow paths in canonical docs and source registries.
 
     Historical consolidation ledgers intentionally retain deleted paths and are
-    excluded. Test fixtures also use synthetic workflow names; production
+    excluded. Other qualification inventories may name a blob at an exact old
+    commit: only that typed, pinned path value is historical. Unqualified uses
+    in the same document are still checked. Test fixtures also use synthetic
+    workflow names; production
     verifier scripts listed above are scanned explicitly so their identity
     bindings cannot silently drift.
     """
@@ -191,11 +195,15 @@ def verify_exact_workflow_references() -> None:
             text = path.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
             continue
-        for match in WORKFLOW_REFERENCE_RE.finditer(text):
-            workflow = match.group("path")
+        for workflow, location in workflow_references(
+            text,
+            WORKFLOW_REFERENCE_RE,
+            historical_json=(
+                path.suffix == ".json" and path.is_relative_to(ROOT / "qualification")
+            ),
+        ):
             if not (ROOT / workflow).is_file():
-                line = text.count("\n", 0, match.start()) + 1
-                missing.append(f"{path.relative_to(ROOT)}:{line}: {workflow}")
+                missing.append(f"{path.relative_to(ROOT)}:{location}: {workflow}")
     need(
         not missing,
         "stale exact workflow references:\n" + "\n".join(sorted(set(missing))),
