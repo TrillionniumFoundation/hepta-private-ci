@@ -1,0 +1,16 @@
+{
+  "schema": "hepta.one-unit-analytic-belief.protocol.v1",
+  "scope": "Actual Renewal fit53 F64 checkpoint, unchanged 85->48 tanh->4 architecture and fixed analytic core; old disclosed 128 synthetic worlds only.",
+  "candidate_selection": "One unit, chosen only by argmin max-absolute outgoing Q coefficient. No world feedback and no hyperparameter search.",
+  "arms": ["KEEP", "PRUNE_Q", "REWIRE_UNIT", "COMPILE_B"],
+  "compiler": "Disconnect selected unit from three continuation outputs. Rewrite its incoming row to x83 - 0.5. Rewrite belief logit to 4*tanh(x83 - 0.5).",
+  "proof_scope": "In real arithmetic the compiled belief direction follows x83-0.5 by monotonicity. It neither copies the probability magnitude nor preserves stopping. Floating sigmoid rounding can produce ties near 0.5, explicitly recorded before evaluation.",
+  "q_bound_scope": "Deleting one old unit changes each real-arithmetic Q output by at most abs(W2[a,j]) since tanh is bounded; it is not a global policy-value certificate.",
+  "cost_budget_scope": "Expanded parameter-edit norm permission for diagnosis within the same original architecture. The earlier 0.67156 head-edit norm gate is not claimed. All edits, norm and changed F64 words are reported.",
+  "validation": "Exact old H/scores readback, state-key alignment, actual new checkpoint forward, separate disconnection/rewire/belief arms, same-formula external control, complete exact-Fraction policy DP, all-state and root changes, stop/continue changes.",
+  "terminal_semantics": "Original six-action mask and tie order; terminal actions 0,4,5. Raw original dyadic transition mass and fee differences; no normalization switch.",
+  "negative_results": "Retain every fixed arm and every world. Any root or state regression is reported. No post-result repair or 512 holdout reuse.",
+  "new_random_worlds": 0,
+  "gradient_training_steps": 0,
+  "production_adoption": false
+}
