@@ -21,7 +21,7 @@ def flat(a): return [v for row in a for v in row]
 def generic(m,r,w=None,shift=None):
     n=len(r)
     return dict(m=flat(m),r=r,w=w or [1.]*n,shift=shift or [0.]*n)
-def physical(p,kind=1): return dict(p=p,w=[1.]*10,shift=[0.]*10)
+def physical(p,kind=1): return dict(p=list(p),w=[1.]*10,shift=[0.]*10)
 
 def cases():
     out=[]
@@ -145,7 +145,7 @@ def verify(cases,raw):
     return dict(rows=rows,zero_tolerance_interval_checks=checks,coefficient_words_bitwise_verified=coefficient_words,
                 distinct_exact_linear_solves=len(cache),false_accepts=0)
 
-def run(binary,out):
+def run(binary,out,resume=None):
     def cpu_cap(signum,frame): raise TimeoutError('frozen verifier CPU budget exhausted')
     signal.signal(signal.SIGXCPU,cpu_cap)
     remaining=math.ceil(time.process_time()+120.)
@@ -153,11 +153,22 @@ def run(binary,out):
     out.mkdir(exist_ok=False);source={p.name:sha(p.read_bytes()) for p in HERE.iterdir() if p.suffix in ['.py','.rs','.md','.json']}
     c=cases();write(out/'CASES.json',c);input_bytes=pack(c);(out/'INPUT.bin').write_bytes(input_bytes)
     write(out/'PRE_EXECUTION_SEAL.json',dict(sources=source,binary_sha256=sha(binary.read_bytes()),input_sha256=sha(input_bytes),cases=len(c),new_worlds=0,training_steps=0))
-    before=resource.getrusage(resource.RUSAGE_CHILDREN);wall=time.monotonic()
-    p=subprocess.run([str(binary),str(out/'INPUT.bin'),str(out/'OUTPUT.bin')],capture_output=True,timeout=30)
-    elapsed=time.monotonic()-wall;after=resource.getrusage(resource.RUSAGE_CHILDREN)
-    (out/'NATIVE.stdout').write_bytes(p.stdout);(out/'NATIVE.stderr').write_bytes(p.stderr)
-    assert p.returncode==0,p.stderr
+    if resume is None:
+        before=resource.getrusage(resource.RUSAGE_CHILDREN);wall=time.monotonic()
+        p=subprocess.run([str(binary),str(out/'INPUT.bin'),str(out/'OUTPUT.bin')],capture_output=True,timeout=30)
+        elapsed=time.monotonic()-wall;after=resource.getrusage(resource.RUSAGE_CHILDREN)
+        (out/'NATIVE.stdout').write_bytes(p.stdout);(out/'NATIVE.stderr').write_bytes(p.stderr)
+        assert p.returncode==0,p.stderr
+        native_cpu=(after.ru_utime+after.ru_stime)-(before.ru_utime+before.ru_stime)
+    else:
+        assert (resume/'INPUT.bin').read_bytes()==input_bytes
+        old_seal=json.loads((resume/'PRE_EXECUTION_SEAL.json').read_text())
+        assert old_seal['binary_sha256']==sha(binary.read_bytes())
+        for name in ['OUTPUT.bin','NATIVE.stdout','NATIVE.stderr']:(out/name).write_bytes((resume/name).read_bytes())
+        elapsed=None;native_cpu=None
+        write(out/'SAME_BYTES_RECOVERY.json',dict(original_directory=str(resume),original_science_input_sha256=sha(input_bytes),
+              original_science_output_sha256=sha((out/'OUTPUT.bin').read_bytes()),new_native_science_executions=0,
+              old_time_counters_not_retained_before_control_assertion=True,all_new_control_processes_counted_separately=True))
     start=time.process_time();result=verify(c,(out/'OUTPUT.bin').read_bytes());cpu=time.process_time()-start
     bad=[]
     base=copy.deepcopy(c[0])
@@ -171,7 +182,7 @@ def run(binary,out):
     x=copy.deepcopy(physical_case);x['old']['p'][3]=100.;bad.append(('invalid_reset_deposit',pack([x])))
     bad.extend([('truncated',input_bytes[:-1]),('trailing',input_bytes+b'x'),('magic',b'BADMAGIC'+input_bytes[8:])])
     x=copy.deepcopy(base);x['old']['r'][0]=float('nan');bad.append(('nonfinite',pack([x])))
-    controls=[]
+    controls=[];control_before=resource.getrusage(resource.RUSAGE_CHILDREN);control_wall=time.monotonic()
     for name,data in bad:
         ip=out/(name+'.input');op=out/(name+'.output');ip.write_bytes(data)
         p=subprocess.run([str(binary),str(ip),str(op)],capture_output=True,timeout=10)
@@ -191,11 +202,14 @@ def run(binary,out):
         p=subprocess.run([str(binary),str(out/'INPUT.bin'),str(output)],env=env,capture_output=True,timeout=10)
         assert p.returncode==2 and b'gradual underflow required' in p.stderr and not output.exists(),(name,p.returncode,p.stderr)
         controls.append(dict(name=name,returncode=p.returncode,stderr=p.stderr.decode(),library_sha256=sha(library.read_bytes()),output_created=False))
+    control_after=resource.getrusage(resource.RUSAGE_CHILDREN)
     result.update(schema='hepta.reset-resolvent-component-qualification.v1',scope='source-based fixed physical component; no closed-loop NDU or trained checkpoint claim',
-                  cases=len(c),native_cpu_seconds=(after.ru_utime+after.ru_stime)-(before.ru_utime+before.ru_stime),native_wall_seconds=elapsed,
+                  cases=len(c),native_cpu_seconds=native_cpu,native_wall_seconds=elapsed,
+                  control_cpu_seconds=(control_after.ru_utime+control_after.ru_stime)-(control_before.ru_utime+control_before.ru_stime),
+                  control_wall_seconds=time.monotonic()-control_wall,
                   exact_verifier_cpu_seconds=cpu,controls=controls,input_sha256=sha(input_bytes),output_sha256=sha((out/'OUTPUT.bin').read_bytes()),
                   new_worlds=0,training_steps=0,model_promotions=0,physical_parameter_ablations_not_admitted_weight_edits=True)
     write(out/'RESULT.json',result)
     print(json.dumps({k:v for k,v in result.items() if k not in ['rows','controls']},indent=2))
 
-if __name__=='__main__':run(Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve())
+if __name__=='__main__':run(Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve(),Path(sys.argv[3]).resolve() if len(sys.argv)==4 else None)
