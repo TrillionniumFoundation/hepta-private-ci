@@ -52,6 +52,36 @@ class OwnedTempRoot:
         current = inspect_root(self.path)
         if current != self.created:
             raise ValueError("owned temporary root changed; refusing cleanup")
+        if not shutil.rmtree.avoids_symlink_attacks:
+            raise RuntimeError("owned cleanup requires descriptor-safe rmtree")
+        descriptor = os.open(self.path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            root = os.fstat(descriptor)
+            if (root.st_dev, root.st_ino, root.st_uid, stat.S_IMODE(root.st_mode)) != (
+                self.created["device"], self.created["inode"], self.created["uid"], 0o700
+            ):
+                raise ValueError("owned temporary root changed; refusing cleanup")
+
+            def walk_error(error):
+                raise error
+
+            # Repair only owner directory permissions after the original run.
+            # Descriptor traversal skips symlinks; regular files, including
+            # hard links to external files, require no permission changes.
+            for _, _, _, directory in os.fwalk(
+                ".", dir_fd=descriptor, follow_symlinks=False, onerror=walk_error
+            ):
+                value = os.fstat(directory)
+                if value.st_uid != self.created["uid"] or value.st_dev != self.created["device"]:
+                    raise ValueError("temporary descendant is not on the owned filesystem")
+                mode = stat.S_IMODE(value.st_mode)
+                writable = mode | stat.S_IWUSR | stat.S_IXUSR
+                if writable != mode:
+                    os.fchmod(directory, writable)
+        finally:
+            os.close(descriptor)
+        if inspect_root(self.path) != self.created:
+            raise ValueError("owned temporary root changed; refusing cleanup")
         shutil.rmtree(self.path)
         self.cleaned = True
 
