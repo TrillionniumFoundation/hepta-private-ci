@@ -1,0 +1,105 @@
+{
+  "grid": 455,
+  "errors": {
+    "inverse": 3.186340080674199e-14,
+    "stopped_cashflows": 7.105427357601002e-15,
+    "jacobian": 7.668639057101245e-10,
+    "original_full_maturity_debt_price": 2.842170943040401e-14,
+    "boundary": 4.263256414560601e-14
+  },
+  "grid_determinant_range": [
+    0.049828692954804986,
+    65.79181613477378
+  ],
+  "grid_condition_range": [
+    7.814052363621467,
+    82.64767411556899
+  ],
+  "nearly_same_remaining_maturity": {
+    "0.35": {
+      "determinant": 43.38079089164581,
+      "cond": 8.32615317840809
+    },
+    "0.8": {
+      "determinant": 12.325007069639708,
+      "cond": 34.28491593580434
+    },
+    "0.99": {
+      "determinant": 0.571027679534723,
+      "cond": 748.990852729004
+    },
+    "0.999": {
+      "determinant": 0.05689758856844038,
+      "cond": 7519.860651260533
+    },
+    "1.0": {
+      "determinant": 0.0,
+      "cond": null
+    }
+  },
+  "negative_drift_collision": [
+    {
+      "unit_distance": 0.45368295075,
+      "unit_drift": -3.0,
+      "volatility": 0.1,
+      "dividend": 0.37500000000000006,
+      "tax": 0.27068148911644535,
+      "asset": 70.57169043342597,
+      "endogenous_boundary": 67.4415153906037,
+      "native_loss": [
+        19.624834767489112,
+        21.58305938486231
+      ],
+      "cash_integral": [
+        19.624834767489116,
+        21.583059384862306
+      ]
+    },
+    {
+      "unit_distance": 0.3335519948129201,
+      "unit_drift": -2.444542765397625,
+      "volatility": 0.1,
+      "dividend": 0.3194542765397625,
+      "tax": 0.8349573398629848,
+      "asset": 69.72897789777379,
+      "endogenous_boundary": 67.44151539060368,
+      "native_loss": [
+        19.624834767487165,
+        21.58305938486231
+      ],
+      "cash_integral": [
+        19.62483476748716,
+        21.58305938486232
+      ]
+    }
+  ],
+  "observable_debt_hidden_write": [
+    {
+      "quote_perturbation_bp_of_face": 0.0,
+      "weight_max_abs": 2.867497905789662e-15,
+      "held_coordinates_rmse": [
+        1.2830388224699164e-15,
+        2.5753090330923302e-15
+      ],
+      "held_third_maturity_loss_mae": 4.8780424144467815e-15
+    },
+    {
+      "quote_perturbation_bp_of_face": 0.1,
+      "weight_max_abs": 3.7315335652789855e-05,
+      "held_coordinates_rmse": [
+        3.7010893487304725e-05,
+        5.2891993812592474e-05
+      ],
+      "held_third_maturity_loss_mae": 0.00011178837632670399
+    },
+    {
+      "quote_perturbation_bp_of_face": 1.0,
+      "weight_max_abs": 0.0006930196561971587,
+      "held_coordinates_rmse": [
+        0.00044743754021529266,
+        0.0006454276407054758
+      ],
+      "held_third_maturity_loss_mae": 0.001391600364456529
+    }
+  ]
+}
