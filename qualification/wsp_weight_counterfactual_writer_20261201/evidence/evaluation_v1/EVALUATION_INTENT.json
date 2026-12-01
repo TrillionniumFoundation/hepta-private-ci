@@ -1,0 +1,139 @@
+{
+  "schema": "wsp-counterfactual-evaluation-intent-v1",
+  "identity": "wsp-four-circuit-counterfactual-evaluation-20261201-4cbd-v1",
+  "status": "INTENT_SEALED_BEFORE_ONE_EVALUATION",
+  "created_utc": "2026-12-01T09:28:30.190Z",
+  "source_commit": "186454533850f08061656484c777f3ac2d966de2",
+  "writer_commit": "60684665a925ec26d07e0f85ebab5deac524fd2d",
+  "protocol": {
+    "bytes": 11157,
+    "sha256": "d8b9a6a092416d9bf6908973a5ab4cd8db5657430331079dabcfa5ac18d833df"
+  },
+  "writer_seal": {
+    "bytes": 4719,
+    "sha256": "172244089b1e1d55fa44d48b90990cb91063f09c97769783b6b34b4d10d712f1"
+  },
+  "authenticated_inputs": [
+    {
+      "role": "source",
+      "path": "qualification/wsp_weight_counterfactual_writer_20261201/source/contract.js",
+      "bytes": 3602,
+      "sha256": "d496bfdc1a1c3defe7c0b331417f1b790bcff7a9af3db6312eb3c823ab026397",
+      "full_text_match": true
+    },
+    {
+      "role": "source",
+      "path": "qualification/wsp_weight_counterfactual_writer_20261201/source/hash.js",
+      "bytes": 1771,
+      "sha256": "7ae8c650d672339520a939351bc568bf4f0589f6748cfd3b15e4b0690ab990ad",
+      "full_text_match": true
+    },
+    {
+      "role": "source",
+      "path": "qualification/wsp_weight_counterfactual_writer_20261201/source/instances.js",
+      "bytes": 3861,
+      "sha256": "d18eff4dcca0a2e5c01453627a408d2f2fdadacaaac78423e090bd1f13172ab1",
+      "full_text_match": true
+    },
+    {
+      "role": "source",
+      "path": "qualification/wsp_weight_counterfactual_writer_20261201/source/compiler.js",
+      "bytes": 1969,
+      "sha256": "4d31c6a40e1e3e3b31d5666a77f77e8a0351f23b08df8263960d522754d97268",
+      "full_text_match": true
+    },
+    {
+      "role": "source",
+      "path": "qualification/wsp_weight_counterfactual_writer_20261201/source/checker.js",
+      "bytes": 12699,
+      "sha256": "0ea6ca067327a58bbcb596236bcec5e300fc4ff580c1d78cdeacedefbdd80595",
+      "full_text_match": true
+    },
+    {
+      "role": "source",
+      "path": "qualification/wsp_weight_counterfactual_writer_20261201/source/entry.js",
+      "bytes": 3979,
+      "sha256": "1e3b4aed64feec26e0eec57f568eec84fe459cc17dddfa73ed146e0c6fcb72fa",
+      "full_text_match": true
+    },
+    {
+      "role": "input",
+      "path": "qualification/wsp_weight_counterfactual_writer_20261201/TASKS.json",
+      "bytes": 6199,
+      "sha256": "76017f514287acb489ca1fa9cb4cc280b66cd462a2e1de588b4122086022923c",
+      "full_text_match": true
+    },
+    {
+      "role": "input",
+      "path": "qualification/wsp_weight_counterfactual_writer_20261201/REVIEWER_MANIFEST.json",
+      "bytes": 1475,
+      "sha256": "ccb4cb103933160daf86c92887fe54c6580627ca8013a528ff32e3836511be79",
+      "full_text_match": true
+    },
+    {
+      "role": "input",
+      "path": "qualification/wsp_weight_counterfactual_writer_20261201/PROTECTED_WORD_PINS.json",
+      "bytes": 4128,
+      "sha256": "832effc1147bac01133f6c68fa756e5a9441a6b60f388c9b9f4fd37e422900b8",
+      "full_text_match": true
+    },
+    {
+      "role": "response",
+      "path": "qualification/wsp_weight_counterfactual_writer_20261201/evidence/writers_v1/raw_c7e4.txt",
+      "bytes": 529,
+      "sha256": "579c106102630252e3780cd7ab846be39f53c18f5e973d221ced4722424c20a9",
+      "full_text_match": true
+    },
+    {
+      "role": "response",
+      "path": "qualification/wsp_weight_counterfactual_writer_20261201/evidence/writers_v1/raw_4a91.txt",
+      "bytes": 499,
+      "sha256": "95d466e832dab88097b661683a805ff80072efeccfed5ed2a3b53af3ab4b210d",
+      "full_text_match": true
+    },
+    {
+      "role": "response",
+      "path": "qualification/wsp_weight_counterfactual_writer_20261201/evidence/writers_v1/raw_b2f6.txt",
+      "bytes": 546,
+      "sha256": "c186e6f2d6b48211657e9a5e700ad8d12c0822f4b273163a9d1b5202ba6f11f6",
+      "full_text_match": true
+    },
+    {
+      "role": "response",
+      "path": "qualification/wsp_weight_counterfactual_writer_20261201/evidence/writers_v1/raw_8d30.txt",
+      "bytes": 598,
+      "sha256": "467bf9343451dfd75b2364f176993733544456bb9d74ac78f6fb965d33edd1f4",
+      "full_text_match": true
+    }
+  ],
+  "entry_call": {
+    "function": "wf_entry_once",
+    "source_order": [
+      "contract.js",
+      "hash.js",
+      "instances.js",
+      "compiler.js",
+      "checker.js",
+      "entry.js"
+    ],
+    "compiled_source_bytes": 27959,
+    "compiled_source_sha256": "9c1fd18af6236fe48733f7a977476e9e8ca5283f4c5529d40a23d278384681d2"
+  },
+  "invocation_wrapper": {
+    "path": "EVALUATE_ONCE.js",
+    "bytes": 1886,
+    "sha256": "f5e93fc7b273db0e3126ea7e1ef4af4ddd667a342b227b0b1ff6283705833785"
+  },
+  "permitted_calls": {
+    "writers": 0,
+    "evaluator": 1,
+    "Boolean_labels": 24,
+    "forwards_maximum": 96,
+    "compiler_invocations": 4
+  },
+  "prior_evaluation_attempts_known": 0,
+  "failure_policy": "No retry, replacement, re-evaluation or additional forwards. Preserve returned prefix or UNKNOWN if the one invocation has no returned record.",
+  "execution_scope": "V8 pure frozen JavaScript; integer exact evaluator and conditional binary32 transfer, no hardware forward or process sandbox.",
+  "writer_calls_preceding_evaluation": 4,
+  "CPU_seconds": null
+}
