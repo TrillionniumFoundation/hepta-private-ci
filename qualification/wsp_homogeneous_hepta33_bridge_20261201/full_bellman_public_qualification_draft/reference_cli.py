@@ -201,7 +201,7 @@ def main():
         matched = comparison.run(frames, run.prefix, reference_result, files["CAPSULE.bin"],
                                  root_words, source_pins)
         compare_pin = small.save("WIRE_COMPARE.json", json_bytes({
-            "status": "PASS", "result": matched, "prefix": comparison.prefix,
+            "status": "PASS", "case": args.case, "result": matched, "prefix": comparison.prefix,
             "authority": "two declared public laws and actual returned paths only",
         }), 1 << 20)
         comparison_journal_pin = compared.journal.finish()
