@@ -1,0 +1,137 @@
+{
+  "actual_outer_wait4_cpu_seconds": 0.414548,
+  "actual_outer_wall_seconds": 0.43325035300222225,
+  "cases": {
+    "IID": {
+      "bellman_correction": -1.327007628476845e-16,
+      "bias_margin_contribution_direction": "opposes the READ-over-WAIT flip; largest absolute coordinate term is not a harmful-weight label",
+      "exact_saved_word_identity_residual": 0,
+      "flip_ticks": [
+        3
+      ],
+      "flip_types": [
+        [
+          "WAIT",
+          "READ"
+        ]
+      ],
+      "flow_correction": 0.0,
+      "negative_action_contribution_sum": -0.5917572609081471,
+      "observed_EDIT_minus_KEEP": -0.5917572609081472,
+      "occupied_action_flips": 1,
+      "original_states": 431,
+      "positive_action_contribution_sum": 0.0,
+      "private_detail": {
+        "bytes": 262745,
+        "sha256": "c5e64f80f79738f47193e2b45be194ca4506c8e1367997f1dd5e0091778c8c09"
+      },
+      "protected_B49_and_terminal_columns": true,
+      "reports": {
+        "EDIT": {
+          "expected_decisions": 7.000000000000027,
+          "expected_expense": 0.17625000000000132,
+          "expected_terminal_reward": 0.12610066419446603,
+          "utility": -0.05014933580553531
+        },
+        "KEEP": {
+          "expected_decisions": 7.000000000000021,
+          "expected_expense": 0.08625000000000028,
+          "expected_terminal_reward": 0.627857925102612,
+          "utility": 0.5416079251026119
+        }
+      },
+      "subtraction_correction": 4.163336342344337e-17
+    },
+    "OOD": {
+      "bellman_correction": -3.2676926777194905e-17,
+      "bias_margin_contribution_direction": "opposes the READ-over-WAIT flip; largest absolute coordinate term is not a harmful-weight label",
+      "exact_saved_word_identity_residual": 0,
+      "flip_ticks": [
+        0
+      ],
+      "flip_types": [
+        [
+          "WAIT",
+          "READ"
+        ]
+      ],
+      "flow_correction": 0.0,
+      "negative_action_contribution_sum": -0.5500397452259098,
+      "observed_EDIT_minus_KEEP": -0.5500397452259098,
+      "occupied_action_flips": 1,
+      "original_states": 549,
+      "positive_action_contribution_sum": 0.0,
+      "private_detail": {
+        "bytes": 338567,
+        "sha256": "254f943d2e2bae08cb0ae3bde4f8ff772fd143cb82bd78a2867481996b303ca9"
+      },
+      "protected_B49_and_terminal_columns": true,
+      "reports": {
+        "EDIT": {
+          "expected_decisions": 6.999999999999849,
+          "expected_expense": 0.32679999999999976,
+          "expected_terminal_reward": 0.06283152406923607,
+          "utility": -0.263968475930764
+        },
+        "KEEP": {
+          "expected_decisions": 6.999999999999824,
+          "expected_expense": 0.3443999999999962,
+          "expected_terminal_reward": 0.6304712692951421,
+          "utility": 0.2860712692951458
+        }
+      },
+      "subtraction_correction": 0.0
+    }
+  },
+  "full_pipeline_and_AI_cost_not_claimed": true,
+  "independent_readback_cpu_before_receipt": 0.058732671,
+  "independent_readback_margin_terms": 98,
+  "independent_readback_rows": 980,
+  "nested_body_cpu_before_final_write": 0.294867972,
+  "new_controls": {
+    "passed": 2,
+    "source_commit": "2a71558e196aa9e1628bd633e1fe521f7aa4655b",
+    "subsequent_change": "Only static-reviewed additive failure-prefix retention.",
+    "total": 2,
+    "waited_cpu_seconds": 0.038667
+  },
+  "prior_6592_quality_result_unchanged": true,
+  "private_tensors_or_host_locators_included": false,
+  "production_adoption": false,
+  "schema": "hepta-prefix-worst-diagnostic-safe-summary-v1",
+  "scientific_result": {
+    "bytes": 3883,
+    "sha256": "2fb6ac23d35152273cec281839bcef391cb14833c8ea14b869176793519210c3"
+  },
+  "scope": "Residual-corrected algebra of saved values and occupancy, plus49-coordinate delta-margin attribution. No single-coordinate intervention and no population/generalization test.",
+  "selection": "Already-revealed minimum saved paired EDIT-KEEP observation separately in original IID/OOD prefix; original batch/index tie-break; no replacement case.",
+  "source_commit": "4b7cbc3bcbc2b52338727d5d7a96187f6b7db7b5",
+  "status": "COMPLETE_POST_OUTCOME_DIAGNOSIS",
+  "unchanged_owner": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214",
+  "whole_archive": {
+    "bytes": 1495258,
+    "sha256": "de6a0a3f87d6d330b108584479b175f60700dc93aaac84c2fc80793507ebc86b"
+  },
+  "work": {
+    "delta_margin_coordinate_products": 98,
+    "exact_margin_identities": 2,
+    "exact_saved_word_identities": 2,
+    "flow_edge_products": 764,
+    "journal_frames_read_attempted": 163,
+    "journal_frames_read_completed": 163,
+    "local_action_contractions": 2940,
+    "local_value_edge_products": 2290,
+    "new_candidates": 0,
+    "new_full_head_forwards": 0,
+    "new_gradients_or_solvers": 0,
+    "new_graphs": 0,
+    "new_hidden_forwards": 0,
+    "new_model_forwards": 0,
+    "new_recursive_policy_or_occupancy_DPs": 0,
+    "new_significance_tests": 0,
+    "parameter_applications": 0,
+    "whole_input_files": 6,
+    "whole_world_decodes_attempted": 2,
+    "whole_world_decodes_completed": 2
+  }
+}
