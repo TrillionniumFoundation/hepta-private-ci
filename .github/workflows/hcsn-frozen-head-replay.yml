@@ -2,9 +2,9 @@ name: HCSN frozen head replay
 on:
   push:
     branches:
-      - 'research/hcsn-functional-metric-20261129'
+      - "research/hcsn-functional-metric-20261129"
     paths:
-      - '.github/workflows/hcsn-frozen-head-replay.yml'
+      - ".github/workflows/hcsn-frozen-head-replay.yml"
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,9 +14,9 @@ jobs:
     timeout-minutes: 15
     env:
       GH_TOKEN: ${{ github.token }}
-      OPENBLAS_NUM_THREADS: '1'
-      OMP_NUM_THREADS: '1'
-      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
     steps:
       - uses: actions/setup-python@v5
         with:

@@ -1,11 +1,11 @@
 name: HCSN common-wall American put on the finite-volume graph
 on:
   push:
-    branches: ['research/hcsn-functional-metric-20261129']
+    branches: ["research/hcsn-functional-metric-20261129"]
     paths:
-      - '.github/workflows/hcsn-literal-put-fv.yml'
-      - 'qualification/hcsn_literal_put_20261129/test_literal_fv.py'
-      - 'qualification/hcsn_literal_put_20261129/check_put_math.py'
+      - ".github/workflows/hcsn-literal-put-fv.yml"
+      - "qualification/hcsn_literal_put_20261129/test_literal_fv.py"
+      - "qualification/hcsn_literal_put_20261129/check_put_math.py"
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,13 +14,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
-      OPENBLAS_NUM_THREADS: '1'
-      OMP_NUM_THREADS: '1'
-      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
     steps:
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
       - name: Load immutable financial reference, finite-volume network and current tests
         env:
           GH_TOKEN: ${{ github.token }}

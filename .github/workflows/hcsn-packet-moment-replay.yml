@@ -3,11 +3,11 @@ on:
   push:
     branches: [research/hcsn-prospective-walls-037661]
     paths:
-      - '.github/workflows/hcsn-packet-moment-replay.yml'
-      - 'qualification/hcsn_prospective_walls_20261130/parallel_packet/download.py'
-      - 'qualification/hcsn_prospective_walls_20261130/parallel_packet/numpy_replay.py'
-      - 'qualification/hcsn_prospective_walls_20261130/parallel_packet/*fixture.cjs'
-      - 'qualification/hcsn_prospective_walls_20261130/bit_channel/study.cjs'
+      - ".github/workflows/hcsn-packet-moment-replay.yml"
+      - "qualification/hcsn_prospective_walls_20261130/parallel_packet/download.py"
+      - "qualification/hcsn_prospective_walls_20261130/parallel_packet/numpy_replay.py"
+      - "qualification/hcsn_prospective_walls_20261130/parallel_packet/*fixture.cjs"
+      - "qualification/hcsn_prospective_walls_20261130/bit_channel/study.cjs"
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,11 +22,11 @@ jobs:
           sparse-checkout: qualification/hcsn_prospective_walls_20261130
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
       - name: Fit the packet senders and heads independently on six corpora
         working-directory: qualification/hcsn_prospective_walls_20261130
         env:
-          OPENBLAS_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: "1"
         run: |
           set -euo pipefail
           python -m pip install --quiet numpy==2.2.6 scipy==1.15.3

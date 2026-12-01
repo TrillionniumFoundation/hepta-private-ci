@@ -1,10 +1,10 @@
 name: HCSN speech boundary precision
 on:
   push:
-    branches: ['research/hcsn-prospective-walls-037661']
+    branches: ["research/hcsn-prospective-walls-037661"]
     paths:
-      - 'qualification/hcsn_prospective_walls_20261130/speech/precision.py'
-      - '.github/workflows/hcsn-speech-wire-precision.yml'
+      - "qualification/hcsn_prospective_walls_20261130/speech/precision.py"
+      - ".github/workflows/hcsn-speech-wire-precision.yml"
 permissions:
   contents: read
   actions: read
@@ -13,13 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 18
     env:
-      OMP_NUM_THREADS: '1'
-      OPENBLAS_NUM_THREADS: '1'
-      MKL_NUM_THREADS: '1'
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
     steps:
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
       - name: Load original reference, speech encoder and three sealed readouts
         env:
           GH_TOKEN: ${{ github.token }}

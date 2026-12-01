@@ -2,12 +2,12 @@ name: HCSN matched sparse transport training
 on:
   push:
     branches:
-      - 'research/hcsn-functional-metric-20261129'
+      - "research/hcsn-functional-metric-20261129"
     paths:
-      - '.github/workflows/hcsn-banded-training.yml'
-      - 'qualification/hcsn_time_consistency_20261129/torch_banded.py'
-      - 'qualification/hcsn_time_consistency_20261129/test_torch_banded.py'
-      - 'qualification/hcsn_time_consistency_20261129/batched_action.c'
+      - ".github/workflows/hcsn-banded-training.yml"
+      - "qualification/hcsn_time_consistency_20261129/torch_banded.py"
+      - "qualification/hcsn_time_consistency_20261129/test_torch_banded.py"
+      - "qualification/hcsn_time_consistency_20261129/batched_action.c"
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,13 +16,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      OPENBLAS_NUM_THREADS: '1'
-      OMP_NUM_THREADS: '1'
-      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
     steps:
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
       - name: Load source-pinned reference and research extension
         env:
           GH_TOKEN: ${{ github.token }}

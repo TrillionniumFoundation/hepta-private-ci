@@ -1,19 +1,19 @@
 name: HCSN on untouched-subject DVS gesture clips
 on:
   push:
-    branches: ['research/hcsn-functional-metric-20261129']
+    branches: ["research/hcsn-functional-metric-20261129"]
     paths:
-      - '.github/workflows/hcsn-dvs-gesture.yml'
-      - 'qualification/hcsn_dvs_gesture_20261129/prepare.py'
-      - 'qualification/hcsn_dvs_gesture_20261129/study.py'
-      - 'qualification/hcsn_dvs_gesture_20261129/setup.sh'
+      - ".github/workflows/hcsn-dvs-gesture.yml"
+      - "qualification/hcsn_dvs_gesture_20261129/prepare.py"
+      - "qualification/hcsn_dvs_gesture_20261129/study.py"
+      - "qualification/hcsn_dvs_gesture_20261129/setup.sh"
   workflow_dispatch:
 permissions:
   contents: read
 env:
-  OMP_NUM_THREADS: '1'
-  OPENBLAS_NUM_THREADS: '1'
-  MKL_NUM_THREADS: '1'
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
 jobs:
   training-data:
     runs-on: ubuntu-latest
@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
       - name: Load frozen train preprocessing and check event release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -48,7 +48,7 @@ jobs:
     steps:
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
       - name: Load fixed reference, experiment and CPU libraries
         env:
           GH_TOKEN: ${{ github.token }}
@@ -76,7 +76,7 @@ jobs:
     steps:
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
       - name: Load the same pinned compiled stack and evaluation code
         env:
           GH_TOKEN: ${{ github.token }}

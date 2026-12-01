@@ -1,10 +1,10 @@
 name: HCSN observability of the complete boundary stream
 on:
   push:
-    branches: ['research/hcsn-functional-metric-20261129']
+    branches: ["research/hcsn-functional-metric-20261129"]
     paths:
-      - '.github/workflows/hcsn-boundary-stream.yml'
-      - 'qualification/hcsn_boundary_stream_20261129/stream.py'
+      - ".github/workflows/hcsn-boundary-stream.yml"
+      - "qualification/hcsn_boundary_stream_20261129/stream.py"
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,13 +17,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      OMP_NUM_THREADS: '1'
-      OPENBLAS_NUM_THREADS: '1'
-      MKL_NUM_THREADS: '1'
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
     steps:
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
       - name: Fetch pinned physical reference, channel intervention and fixed protocol
         env:
           GH_TOKEN: ${{ github.token }}
