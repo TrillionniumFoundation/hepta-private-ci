@@ -1,0 +1,38 @@
+{
+  "schema": "hepta-fresh5-public-controls-root-review-v1",
+  "reviewer": "root",
+  "date_utc": "2026-12-01",
+  "reviewed_source_commit": "b5a8bf9407e71f3ecdc1ef988a584c953d989203",
+  "reviewed_scope": [
+    "controller PRE_EXECUTION_ADMISSION stop and original claim no-replay",
+    "family main extraction and failed statistical prefix",
+    "exact four new public manufactured interface and physical journal controls",
+    "public wrapper and dedicated single-run workflow"
+  ],
+  "source_algorithm_changes_after_review": false,
+  "only_requested_delta": "Job guard github.run_number == 1 && github.run_attempt == 1, then metadata status/associated pins.",
+  "root_message": "Root已完整审4控21868、wrapper8912、PLAN7266与workflow1515，范围真实是manufactured callbacks+实际journal/fsync，非原模型/旧统计/owner资格，清楚。启动前仅一处收紧：workflow目前push路径会在后续同分支commit或rerun再触发；加job if github.run_number==1 && github.run_attempt==1（固定repo/branch可额外显式已有branchfilter），与另两新public实验一致。然后仅metadata status freeze/关联pins/rootreviewreceipt，完整GET后允许唯一4控一次（GO附此小条件），不需再等额外测试或新控。成功/失败都是原终态；后续证据提交到别的review分支。",
+  "frozen_files": {
+    "test_fresh5.py": {
+      "bytes": 21868,
+      "sha256": "b1e0b5d780092d605cca828931aaec5ec8051c6210ea44e017572d9692d3cfd4"
+    },
+    "run_public_controls.py": {
+      "bytes": 8912,
+      "sha256": "61ed6c6410264ba84ae5b9a2e7e83da59c05d589e16818f31616a4790b9f2cd4"
+    },
+    "PUBLIC_CONTROL_PLAN.json": {
+      "bytes": 7577,
+      "sha256": "6e5fc92f50b0c34db221af29277a14cc81dfbc5518b3932eec045ac2bfabca42"
+    },
+    ".github/workflows/wsp-fixed48-fresh5-public.yml": {
+      "bytes": 1580,
+      "sha256": "0347f29c4431dd816258d1dc074e4bc54e7ee2024aeb28c04a65cd8373f4992c"
+    }
+  },
+  "private_inputs": false,
+  "old_controls_repeated": false,
+  "scientific_entropy_calls": 0,
+  "new_science_calls": 0,
+  "execution_result": "PENDING_NOT_RUN"
+}
