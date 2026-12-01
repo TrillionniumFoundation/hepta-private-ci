@@ -1,0 +1,622 @@
+{
+  "audit_source": {
+    "bytes": 10604,
+    "sha256": "c689b13395fd04055ee734d4ca5946e02e0dc0e1c6e52a2e0b4d17f8e851c0c0"
+  },
+  "correctness_checks": 2280,
+  "cost_before_output": {
+    "cpu_seconds": 0.035456338000000004,
+    "wall_seconds": 0.03602163499817834
+  },
+  "cost_scope": "this local read-only audit including original-file rechecks; retrieval/staging and final output/exit tail not included",
+  "counts": [
+    {
+      "arm": "KEEP",
+      "correct": 3,
+      "n": 114,
+      "wording": "train"
+    },
+    {
+      "arm": "KEEP_ICL16",
+      "correct": 110,
+      "n": 114,
+      "wording": "train"
+    },
+    {
+      "arm": "FULL",
+      "correct": 103,
+      "n": 114,
+      "wording": "train"
+    },
+    {
+      "arm": "KEY_ONLY",
+      "correct": 0,
+      "n": 114,
+      "wording": "train"
+    },
+    {
+      "arm": "VALUE_ONLY",
+      "correct": 3,
+      "n": 114,
+      "wording": "train"
+    },
+    {
+      "arm": "KEEP",
+      "correct": 1,
+      "n": 114,
+      "wording": "qa"
+    },
+    {
+      "arm": "KEEP_ICL16",
+      "correct": 107,
+      "n": 114,
+      "wording": "qa"
+    },
+    {
+      "arm": "FULL",
+      "correct": 82,
+      "n": 114,
+      "wording": "qa"
+    },
+    {
+      "arm": "KEY_ONLY",
+      "correct": 1,
+      "n": 114,
+      "wording": "qa"
+    },
+    {
+      "arm": "VALUE_ONLY",
+      "correct": 1,
+      "n": 114,
+      "wording": "qa"
+    },
+    {
+      "arm": "KEEP",
+      "correct": 4,
+      "n": 114,
+      "wording": "arrow"
+    },
+    {
+      "arm": "KEEP_ICL16",
+      "correct": 109,
+      "n": 114,
+      "wording": "arrow"
+    },
+    {
+      "arm": "FULL",
+      "correct": 10,
+      "n": 114,
+      "wording": "arrow"
+    },
+    {
+      "arm": "KEY_ONLY",
+      "correct": 1,
+      "n": 114,
+      "wording": "arrow"
+    },
+    {
+      "arm": "VALUE_ONLY",
+      "correct": 4,
+      "n": 114,
+      "wording": "arrow"
+    },
+    {
+      "arm": "KEEP",
+      "correct": 1,
+      "n": 114,
+      "wording": "word_answer"
+    },
+    {
+      "arm": "KEEP_ICL16",
+      "correct": 109,
+      "n": 114,
+      "wording": "word_answer"
+    },
+    {
+      "arm": "FULL",
+      "correct": 92,
+      "n": 114,
+      "wording": "word_answer"
+    },
+    {
+      "arm": "KEY_ONLY",
+      "correct": 0,
+      "n": 114,
+      "wording": "word_answer"
+    },
+    {
+      "arm": "VALUE_ONLY",
+      "correct": 1,
+      "n": 114,
+      "wording": "word_answer"
+    }
+  ],
+  "input_pins": {
+    "QWEN_RESULT.original.json": {
+      "bytes": 22075,
+      "sha256": "5b80604f9bfbf90b2bc39e44a6496e6e3b5e6f02b60b05ef9f120959e5e21b35"
+    },
+    "author_common.original.py": {
+      "bytes": 15602,
+      "sha256": "cec3da158c1e73fb9688c2aa313e82f991f992d9ec52e2bd25e33df2d984db88"
+    },
+    "predictions": {
+      "bytes": 390864,
+      "sha256": "a13d539081b76d464308ab76e2a67b8869a5ac2cfe63ba2ddca41dc63e890f10"
+    }
+  },
+  "joint_interactions": [
+    {
+      "definition": "c_FULL-c_KEY_ONLY-c_VALUE_ONLY+c_KEEP, per original country",
+      "full_correct_both_isolates_wrong": 100,
+      "histogram": {
+        "0": 11,
+        "1": 103
+      },
+      "interpretation": "descriptive functional interaction of this fixed edit only; not unique circuit localization",
+      "n": 114,
+      "sum": 103,
+      "wording": "train"
+    },
+    {
+      "definition": "c_FULL-c_KEY_ONLY-c_VALUE_ONLY+c_KEEP, per original country",
+      "full_correct_both_isolates_wrong": 80,
+      "histogram": {
+        "0": 33,
+        "1": 81
+      },
+      "interpretation": "descriptive functional interaction of this fixed edit only; not unique circuit localization",
+      "n": 114,
+      "sum": 81,
+      "wording": "qa"
+    },
+    {
+      "definition": "c_FULL-c_KEY_ONLY-c_VALUE_ONLY+c_KEEP, per original country",
+      "full_correct_both_isolates_wrong": 6,
+      "histogram": {
+        "0": 105,
+        "1": 9
+      },
+      "interpretation": "descriptive functional interaction of this fixed edit only; not unique circuit localization",
+      "n": 114,
+      "sum": 9,
+      "wording": "arrow"
+    },
+    {
+      "definition": "c_FULL-c_KEY_ONLY-c_VALUE_ONLY+c_KEEP, per original country",
+      "full_correct_both_isolates_wrong": 91,
+      "histogram": {
+        "0": 22,
+        "1": 92
+      },
+      "interpretation": "descriptive functional interaction of this fixed edit only; not unique circuit localization",
+      "n": 114,
+      "sum": 92,
+      "wording": "word_answer"
+    }
+  ],
+  "mismatches": [],
+  "normalized_text_checks": 2280,
+  "original_files_unchanged": true,
+  "original_rows_checked": 2280,
+  "pairs": [
+    {
+      "a": "FULL",
+      "a_correct_b_correct": 3,
+      "a_correct_b_wrong": 100,
+      "a_wrong_b_correct": 0,
+      "a_wrong_b_wrong": 11,
+      "b": "KEEP",
+      "n": 114,
+      "net_correct_a_minus_b": 100,
+      "normalized_generation_equal": 6,
+      "raw_generation_equal": 5,
+      "wording": "train"
+    },
+    {
+      "a": "FULL",
+      "a_correct_b_correct": 102,
+      "a_correct_b_wrong": 1,
+      "a_wrong_b_correct": 8,
+      "a_wrong_b_wrong": 3,
+      "b": "KEEP_ICL16",
+      "n": 114,
+      "net_correct_a_minus_b": -7,
+      "normalized_generation_equal": 96,
+      "raw_generation_equal": 0,
+      "wording": "train"
+    },
+    {
+      "a": "FULL",
+      "a_correct_b_correct": 0,
+      "a_correct_b_wrong": 103,
+      "a_wrong_b_correct": 0,
+      "a_wrong_b_wrong": 11,
+      "b": "KEY_ONLY",
+      "n": 114,
+      "net_correct_a_minus_b": 103,
+      "normalized_generation_equal": 0,
+      "raw_generation_equal": 0,
+      "wording": "train"
+    },
+    {
+      "a": "FULL",
+      "a_correct_b_correct": 3,
+      "a_correct_b_wrong": 100,
+      "a_wrong_b_correct": 0,
+      "a_wrong_b_wrong": 11,
+      "b": "VALUE_ONLY",
+      "n": 114,
+      "net_correct_a_minus_b": 100,
+      "normalized_generation_equal": 6,
+      "raw_generation_equal": 5,
+      "wording": "train"
+    },
+    {
+      "a": "KEY_ONLY",
+      "a_correct_b_correct": 0,
+      "a_correct_b_wrong": 0,
+      "a_wrong_b_correct": 3,
+      "a_wrong_b_wrong": 111,
+      "b": "KEEP",
+      "n": 114,
+      "net_correct_a_minus_b": -3,
+      "normalized_generation_equal": 0,
+      "raw_generation_equal": 0,
+      "wording": "train"
+    },
+    {
+      "a": "VALUE_ONLY",
+      "a_correct_b_correct": 3,
+      "a_correct_b_wrong": 0,
+      "a_wrong_b_correct": 0,
+      "a_wrong_b_wrong": 111,
+      "b": "KEEP",
+      "n": 114,
+      "net_correct_a_minus_b": 0,
+      "normalized_generation_equal": 114,
+      "raw_generation_equal": 114,
+      "wording": "train"
+    },
+    {
+      "a": "FULL",
+      "a_correct_b_correct": 1,
+      "a_correct_b_wrong": 81,
+      "a_wrong_b_correct": 0,
+      "a_wrong_b_wrong": 32,
+      "b": "KEEP",
+      "n": 114,
+      "net_correct_a_minus_b": 81,
+      "normalized_generation_equal": 10,
+      "raw_generation_equal": 10,
+      "wording": "qa"
+    },
+    {
+      "a": "FULL",
+      "a_correct_b_correct": 81,
+      "a_correct_b_wrong": 1,
+      "a_wrong_b_correct": 26,
+      "a_wrong_b_wrong": 6,
+      "b": "KEEP_ICL16",
+      "n": 114,
+      "net_correct_a_minus_b": -25,
+      "normalized_generation_equal": 25,
+      "raw_generation_equal": 0,
+      "wording": "qa"
+    },
+    {
+      "a": "FULL",
+      "a_correct_b_correct": 1,
+      "a_correct_b_wrong": 81,
+      "a_wrong_b_correct": 0,
+      "a_wrong_b_wrong": 32,
+      "b": "KEY_ONLY",
+      "n": 114,
+      "net_correct_a_minus_b": 81,
+      "normalized_generation_equal": 0,
+      "raw_generation_equal": 0,
+      "wording": "qa"
+    },
+    {
+      "a": "FULL",
+      "a_correct_b_correct": 1,
+      "a_correct_b_wrong": 81,
+      "a_wrong_b_correct": 0,
+      "a_wrong_b_wrong": 32,
+      "b": "VALUE_ONLY",
+      "n": 114,
+      "net_correct_a_minus_b": 81,
+      "normalized_generation_equal": 10,
+      "raw_generation_equal": 10,
+      "wording": "qa"
+    },
+    {
+      "a": "KEY_ONLY",
+      "a_correct_b_correct": 0,
+      "a_correct_b_wrong": 1,
+      "a_wrong_b_correct": 1,
+      "a_wrong_b_wrong": 112,
+      "b": "KEEP",
+      "n": 114,
+      "net_correct_a_minus_b": 0,
+      "normalized_generation_equal": 0,
+      "raw_generation_equal": 0,
+      "wording": "qa"
+    },
+    {
+      "a": "VALUE_ONLY",
+      "a_correct_b_correct": 1,
+      "a_correct_b_wrong": 0,
+      "a_wrong_b_correct": 0,
+      "a_wrong_b_wrong": 113,
+      "b": "KEEP",
+      "n": 114,
+      "net_correct_a_minus_b": 0,
+      "normalized_generation_equal": 114,
+      "raw_generation_equal": 114,
+      "wording": "qa"
+    },
+    {
+      "a": "FULL",
+      "a_correct_b_correct": 4,
+      "a_correct_b_wrong": 6,
+      "a_wrong_b_correct": 0,
+      "a_wrong_b_wrong": 104,
+      "b": "KEEP",
+      "n": 114,
+      "net_correct_a_minus_b": 6,
+      "normalized_generation_equal": 76,
+      "raw_generation_equal": 74,
+      "wording": "arrow"
+    },
+    {
+      "a": "FULL",
+      "a_correct_b_correct": 10,
+      "a_correct_b_wrong": 0,
+      "a_wrong_b_correct": 99,
+      "a_wrong_b_wrong": 5,
+      "b": "KEEP_ICL16",
+      "n": 114,
+      "net_correct_a_minus_b": -99,
+      "normalized_generation_equal": 2,
+      "raw_generation_equal": 0,
+      "wording": "arrow"
+    },
+    {
+      "a": "FULL",
+      "a_correct_b_correct": 1,
+      "a_correct_b_wrong": 9,
+      "a_wrong_b_correct": 0,
+      "a_wrong_b_wrong": 104,
+      "b": "KEY_ONLY",
+      "n": 114,
+      "net_correct_a_minus_b": 9,
+      "normalized_generation_equal": 30,
+      "raw_generation_equal": 26,
+      "wording": "arrow"
+    },
+    {
+      "a": "FULL",
+      "a_correct_b_correct": 4,
+      "a_correct_b_wrong": 6,
+      "a_wrong_b_correct": 0,
+      "a_wrong_b_wrong": 104,
+      "b": "VALUE_ONLY",
+      "n": 114,
+      "net_correct_a_minus_b": 6,
+      "normalized_generation_equal": 76,
+      "raw_generation_equal": 74,
+      "wording": "arrow"
+    },
+    {
+      "a": "KEY_ONLY",
+      "a_correct_b_correct": 1,
+      "a_correct_b_wrong": 0,
+      "a_wrong_b_correct": 3,
+      "a_wrong_b_wrong": 110,
+      "b": "KEEP",
+      "n": 114,
+      "net_correct_a_minus_b": -3,
+      "normalized_generation_equal": 40,
+      "raw_generation_equal": 38,
+      "wording": "arrow"
+    },
+    {
+      "a": "VALUE_ONLY",
+      "a_correct_b_correct": 4,
+      "a_correct_b_wrong": 0,
+      "a_wrong_b_correct": 0,
+      "a_wrong_b_wrong": 110,
+      "b": "KEEP",
+      "n": 114,
+      "net_correct_a_minus_b": 0,
+      "normalized_generation_equal": 114,
+      "raw_generation_equal": 114,
+      "wording": "arrow"
+    },
+    {
+      "a": "FULL",
+      "a_correct_b_correct": 1,
+      "a_correct_b_wrong": 91,
+      "a_wrong_b_correct": 0,
+      "a_wrong_b_wrong": 22,
+      "b": "KEEP",
+      "n": 114,
+      "net_correct_a_minus_b": 91,
+      "normalized_generation_equal": 1,
+      "raw_generation_equal": 0,
+      "wording": "word_answer"
+    },
+    {
+      "a": "FULL",
+      "a_correct_b_correct": 92,
+      "a_correct_b_wrong": 0,
+      "a_wrong_b_correct": 17,
+      "a_wrong_b_wrong": 5,
+      "b": "KEEP_ICL16",
+      "n": 114,
+      "net_correct_a_minus_b": -17,
+      "normalized_generation_equal": 90,
+      "raw_generation_equal": 0,
+      "wording": "word_answer"
+    },
+    {
+      "a": "FULL",
+      "a_correct_b_correct": 0,
+      "a_correct_b_wrong": 92,
+      "a_wrong_b_correct": 0,
+      "a_wrong_b_wrong": 22,
+      "b": "KEY_ONLY",
+      "n": 114,
+      "net_correct_a_minus_b": 92,
+      "normalized_generation_equal": 0,
+      "raw_generation_equal": 0,
+      "wording": "word_answer"
+    },
+    {
+      "a": "FULL",
+      "a_correct_b_correct": 1,
+      "a_correct_b_wrong": 91,
+      "a_wrong_b_correct": 0,
+      "a_wrong_b_wrong": 22,
+      "b": "VALUE_ONLY",
+      "n": 114,
+      "net_correct_a_minus_b": 91,
+      "normalized_generation_equal": 1,
+      "raw_generation_equal": 0,
+      "wording": "word_answer"
+    },
+    {
+      "a": "KEY_ONLY",
+      "a_correct_b_correct": 0,
+      "a_correct_b_wrong": 0,
+      "a_wrong_b_correct": 1,
+      "a_wrong_b_wrong": 113,
+      "b": "KEEP",
+      "n": 114,
+      "net_correct_a_minus_b": -1,
+      "normalized_generation_equal": 0,
+      "raw_generation_equal": 0,
+      "wording": "word_answer"
+    },
+    {
+      "a": "VALUE_ONLY",
+      "a_correct_b_correct": 1,
+      "a_correct_b_wrong": 0,
+      "a_wrong_b_correct": 0,
+      "a_wrong_b_wrong": 113,
+      "b": "KEEP",
+      "n": 114,
+      "net_correct_a_minus_b": 0,
+      "normalized_generation_equal": 114,
+      "raw_generation_equal": 114,
+      "wording": "word_answer"
+    }
+  ],
+  "restoration_scope": "20 saved transaction reports checked; no new model hashing or restoration",
+  "schema": "hepta-public-qwen-saved-text-paired-audit-v1",
+  "scientific_work": {
+    "model_forwards": 0,
+    "model_loads": 0,
+    "new_editor_calls": 0,
+    "new_examples": 0,
+    "training": 0,
+    "weight_edits": 0
+  },
+  "scorer": {
+    "AST_function_names_only": [
+      "normalize",
+      "is_correct"
+    ],
+    "author_module_imported": false,
+    "capital_mode_SCORER": null,
+    "commit": "82a218c340b4ba32b5f224d552100090cd70a69e",
+    "path": "wsp/common.py",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "repository": "y3nk0/weight-space-programming-study",
+    "unicode_database": "15.0.0"
+  },
+  "statistical_scope": "same 114 country examples reused across four formats; no independence claim across456, no new significance test or confidence interval",
+  "status": "PASS_READ_ONLY_AUDIT",
+  "summary_cells_checked": 20,
+  "wording_transfer_pairs": [
+    {
+      "a_correct_b_correct": 81,
+      "a_correct_b_wrong": 22,
+      "a_wording": "train",
+      "a_wrong_b_correct": 1,
+      "a_wrong_b_wrong": 10,
+      "arm": "FULL",
+      "b_wording": "qa",
+      "n": 114,
+      "net_correct_a_minus_b": 21,
+      "normalized_generation_equal": 25,
+      "raw_generation_equal": 0
+    },
+    {
+      "a_correct_b_correct": 9,
+      "a_correct_b_wrong": 94,
+      "a_wording": "train",
+      "a_wrong_b_correct": 1,
+      "a_wrong_b_wrong": 10,
+      "arm": "FULL",
+      "b_wording": "arrow",
+      "n": 114,
+      "net_correct_a_minus_b": 93,
+      "normalized_generation_equal": 2,
+      "raw_generation_equal": 0
+    },
+    {
+      "a_correct_b_correct": 89,
+      "a_correct_b_wrong": 14,
+      "a_wording": "train",
+      "a_wrong_b_correct": 3,
+      "a_wrong_b_wrong": 8,
+      "arm": "FULL",
+      "b_wording": "word_answer",
+      "n": 114,
+      "net_correct_a_minus_b": 11,
+      "normalized_generation_equal": 85,
+      "raw_generation_equal": 0
+    },
+    {
+      "a_correct_b_correct": 106,
+      "a_correct_b_wrong": 4,
+      "a_wording": "train",
+      "a_wrong_b_correct": 1,
+      "a_wrong_b_wrong": 3,
+      "arm": "KEEP_ICL16",
+      "b_wording": "qa",
+      "n": 114,
+      "net_correct_a_minus_b": 3,
+      "normalized_generation_equal": 108,
+      "raw_generation_equal": 0
+    },
+    {
+      "a_correct_b_correct": 106,
+      "a_correct_b_wrong": 4,
+      "a_wording": "train",
+      "a_wrong_b_correct": 3,
+      "a_wrong_b_wrong": 1,
+      "arm": "KEEP_ICL16",
+      "b_wording": "arrow",
+      "n": 114,
+      "net_correct_a_minus_b": 1,
+      "normalized_generation_equal": 104,
+      "raw_generation_equal": 0
+    },
+    {
+      "a_correct_b_correct": 108,
+      "a_correct_b_wrong": 2,
+      "a_wording": "train",
+      "a_wrong_b_correct": 1,
+      "a_wrong_b_wrong": 3,
+      "arm": "KEEP_ICL16",
+      "b_wording": "word_answer",
+      "n": 114,
+      "net_correct_a_minus_b": 1,
+      "normalized_generation_equal": 109,
+      "raw_generation_equal": 0
+    }
+  ]
+}
