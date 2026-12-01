@@ -1,18 +1,6 @@
 //! Actual control socket -> AuthBus -> durable ObjectiveStart capture.
 //! Reuses the signed SQLite/fleet fixture, with explicit development dispatch.
 use super::Fixture;
-use std::os::unix::fs::PermissionsExt;
-use std::sync::Arc;
-use codex_hepta_authbus::SignedMessageClaims;
-use codex_hepta_objective::canonical_objective_intent_digest_v1;
-use codex_hepta_objective::decode_source_envelope_json_v1;
-use codex_hepta_types::AuthorityPosture;
-use codex_hepta_types::Digest32;
-use codex_hepta_types::Generation;
-use codex_hepta_types::StableId;
-use ed25519_dalek::Signer;
-use serde_json::json;
-use tokio_util::sync::CancellationToken;
 use crate::AgentdClient;
 use crate::AgentdControlServer;
 use crate::AgentdObjectiveInputOwnerV1;
@@ -22,8 +10,24 @@ use crate::ObjectiveInputCapacityV1;
 use crate::ObjectiveStartOutcome;
 use crate::authbus_ingress::now_ms;
 use crate::intuition_policy_serving::ServingProfile;
-fn id(value: &str) -> StableId { StableId::new(value).unwrap() }
-fn digest(value: &str) -> Digest32 { Digest32::of_bytes(value.as_bytes()) }
+use codex_hepta_authbus::SignedMessageClaims;
+use codex_hepta_objective::canonical_objective_intent_digest_v1;
+use codex_hepta_objective::decode_source_envelope_json_v1;
+use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
+use ed25519_dalek::Signer;
+use serde_json::json;
+use std::os::unix::fs::PermissionsExt;
+use std::sync::Arc;
+use tokio_util::sync::CancellationToken;
+fn id(value: &str) -> StableId {
+    StableId::new(value).unwrap()
+}
+fn digest(value: &str) -> Digest32 {
+    Digest32::of_bytes(value.as_bytes())
+}
 
 fn digit_digest(byte: char) -> String {
     byte.to_string().repeat(64)
@@ -41,28 +45,28 @@ fn resource(name: &str, class: &str, suffix: usize) -> serde_json::Value {
 
 fn profile_json() -> Vec<u8> {
     let risk = json!({
-            "evidenceSource": "profile.risk",
-            "class": "principal",
-            "riskConstraintId": "risk.class",
-            "riskAxis": "risk.value",
-            "lowValueQ32": 0,
-            "mediumValueQ32": 1,
-            "highValueQ32": 2,
-            "criticalValueQ32": 3,
-            "rollbackConstraintId": "risk.rollback",
-            "rollbackAxis": "risk.rollback.value",
-            "rollbackNoneValueQ32": 0,
-            "rollbackReversibleValueQ32": 1,
-            "rollbackCompensatableValueQ32": 2,
-            "rollbackIrreversibleValueQ32": 3,
-            "compensationConstraintId": "risk.compensation",
-            "compensationAxis": "risk.compensation.value",
-            "compensationFalseValueQ32": 0,
-            "compensationTrueValueQ32": 1,
-            "abstentionConstraintId": "risk.abstention",
-            "abstentionAxis": "risk.abstention.value",
-            "abstentionRules": [{ "sourceRule": "ask", "valueQ32": 1 }]
-        });
+        "evidenceSource": "profile.risk",
+        "class": "principal",
+        "riskConstraintId": "risk.class",
+        "riskAxis": "risk.value",
+        "lowValueQ32": 0,
+        "mediumValueQ32": 1,
+        "highValueQ32": 2,
+        "criticalValueQ32": 3,
+        "rollbackConstraintId": "risk.rollback",
+        "rollbackAxis": "risk.rollback.value",
+        "rollbackNoneValueQ32": 0,
+        "rollbackReversibleValueQ32": 1,
+        "rollbackCompensatableValueQ32": 2,
+        "rollbackIrreversibleValueQ32": 3,
+        "compensationConstraintId": "risk.compensation",
+        "compensationAxis": "risk.compensation.value",
+        "compensationFalseValueQ32": 0,
+        "compensationTrueValueQ32": 1,
+        "abstentionConstraintId": "risk.abstention",
+        "abstentionAxis": "risk.abstention.value",
+        "abstentionRules": [{ "sourceRule": "ask", "valueQ32": 1 }]
+    });
     serde_json::to_vec(&json!({
         "profileId": "objective.profile.production.v1",
         "profileRevision": 1,
@@ -114,8 +118,6 @@ fn profile_json() -> Vec<u8> {
     .expect("profile json")
 }
 
-
-
 fn request(fixture: &Fixture, sequence: u64, actions: &[&str]) -> AuthBusObjectiveIngress {
     let mut source = json!({
         "requestId":format!("capture.{sequence}"),"principalScopeDigest":digit_digest('3'),
@@ -139,16 +141,29 @@ fn request(fixture: &Fixture, sequence: u64, actions: &[&str]) -> AuthBusObjecti
         }
     });
     let parsed = decode_source_envelope_json_v1(&serde_json::to_vec(&source).unwrap()).unwrap();
-    source["intentDigest"] = json!(canonical_objective_intent_digest_v1(&parsed).unwrap().to_string());
+    source["intentDigest"] = json!(
+        canonical_objective_intent_digest_v1(&parsed)
+            .unwrap()
+            .to_string()
+    );
     let mut request = AuthBusObjectiveIngress {
-        issuer_id:"issuer:test".into(),key_epoch:1,message_id:format!("objective:{sequence}"),
-        sequence,expires_at_ms:now_ms().unwrap()+60_000,signature_hex:String::new(),
+        issuer_id: "issuer:test".into(),
+        key_epoch: 1,
+        message_id: format!("objective:{sequence}"),
+        sequence,
+        expires_at_ms: now_ms().unwrap() + 60_000,
+        signature_hex: String::new(),
         body: AuthBusObjectiveBody {
-            spawn_generation:1,run_id:format!("run.capture.{sequence}"),objective_revision:1,
-            source_envelope_json:serde_json::to_string(&source).unwrap(),
-            runtime_body_digest:digest("runtime").to_string(),preference_state_digest:digest("preference").to_string(),
-            model_tuple_digest:digest("model").to_string(),prompt_registry_digest:digest("prompt").to_string(),
-            artifact_set_digest:digest("artifacts").to_string(),authority_epoch:1,
+            spawn_generation: 1,
+            run_id: format!("run.capture.{sequence}"),
+            objective_revision: 1,
+            source_envelope_json: serde_json::to_string(&source).unwrap(),
+            runtime_body_digest: digest("runtime").to_string(),
+            preference_state_digest: digest("preference").to_string(),
+            model_tuple_digest: digest("model").to_string(),
+            prompt_registry_digest: digest("prompt").to_string(),
+            artifact_set_digest: digest("artifacts").to_string(),
+            authority_epoch: 1,
         },
     };
 
@@ -156,19 +171,33 @@ fn request(fixture: &Fixture, sequence: u64, actions: &[&str]) -> AuthBusObjecti
     let mut scope = b"hepta:agentd:signed-objective:v1\0".to_vec();
     scope.extend_from_slice(identity.agent_id.as_str().as_bytes());
     let claims = SignedMessageClaims {
-        issuer_id:id(&request.issuer_id),key_epoch:Generation::new(1).unwrap(),message_id:id(&request.message_id),
-        subject_id:id(identity.agent_id.as_str()),scope_digest:Digest32::of_bytes(&scope),
-        payload_digest:Digest32::of_bytes(&serde_json::to_vec(&request.body).unwrap()),
-        sequence,expires_at_ms:request.expires_at_ms,
+        issuer_id: id(&request.issuer_id),
+        key_epoch: Generation::new(1).unwrap(),
+        message_id: id(&request.message_id),
+        subject_id: id(identity.agent_id.as_str()),
+        scope_digest: Digest32::of_bytes(&scope),
+        payload_digest: Digest32::of_bytes(&serde_json::to_vec(&request.body).unwrap()),
+        sequence,
+        expires_at_ms: request.expires_at_ms,
     };
-    request.signature_hex = fixture.key.sign(&claims.signing_bytes()).to_bytes().iter()
-        .map(|byte| format!("{byte:02x}")).collect();
+    request.signature_hex = fixture
+        .key
+        .sign(&claims.signing_bytes())
+        .to_bytes()
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect();
     request
 }
 
 async fn attach(
-    fixture: &Fixture, owner: Arc<AgentdObjectiveInputOwnerV1>,
-) -> (AgentdClient, CancellationToken, tokio::task::JoinHandle<Result<(), crate::AgentdError>>) {
+    fixture: &Fixture,
+    owner: Arc<AgentdObjectiveInputOwnerV1>,
+) -> (
+    AgentdClient,
+    CancellationToken,
+    tokio::task::JoinHandle<Result<(), crate::AgentdError>>,
+) {
     let identity = fixture.state.identity();
     let path = identity.home_root.join("objective-capture-profile.json");
     std::fs::write(&path, profile_json()).unwrap();
@@ -177,44 +206,79 @@ async fn attach(
     assert!(fixture.state.objective_runtime.set(Arc::new(host)).is_ok());
     assert!(fixture.state.objective_input_owner.set(owner).is_ok());
     let cancellation = CancellationToken::new();
-    let server = AgentdControlServer::bind(identity.control_socket.clone(),
-        Arc::clone(&fixture.state), cancellation.clone()).await.unwrap();
+    let server = AgentdControlServer::bind(
+        identity.control_socket.clone(),
+        Arc::clone(&fixture.state),
+        cancellation.clone(),
+    )
+    .await
+    .unwrap();
     let task = tokio::spawn(server.run());
-    let client = AgentdClient::new(identity.control_socket.clone(), identity.agent_id.clone(), 1).unwrap();
+    let client = AgentdClient::new(
+        identity.control_socket.clone(),
+        identity.agent_id.clone(),
+        1,
+    )
+    .unwrap();
     (client, cancellation, task)
 }
-
 
 #[tokio::test]
 async fn objective_input_capture_crosses_real_signed_control_and_refuses_forged_inputs() {
     let fixture = Fixture::with_profile(ServingProfile::Development).await;
     let identity = fixture.state.identity();
-    let owner = Arc::new(AgentdObjectiveInputOwnerV1::new(identity.agent_id.clone(), 1,
-        ObjectiveInputCapacityV1 { maximum_records:2, maximum_objective_bytes:1_048_576 }).unwrap());
+    let owner = Arc::new(
+        AgentdObjectiveInputOwnerV1::new(
+            identity.agent_id.clone(),
+            1,
+            ObjectiveInputCapacityV1 {
+                maximum_records: 2,
+                maximum_objective_bytes: 1_048_576,
+            },
+        )
+        .unwrap(),
+    );
     let (client, cancellation, task) = attach(&fixture, Arc::clone(&owner)).await;
     let valid = request(&fixture, 1, &["read"]);
     let first = client.objective_start(valid.clone()).await.unwrap();
-    let ObjectiveStartOutcome::Admitted { receipt } = first else { panic!("compiled input"); };
+    let ObjectiveStartOutcome::Admitted { receipt } = first else {
+        panic!("compiled input");
+    };
     assert_eq!(receipt.disposition, "compiled");
     let captured = owner.get(&id(&valid.body.run_id)).unwrap().unwrap();
     assert_eq!(captured.owner(), &identity.agent_id);
     assert_eq!(captured.generation(), identity.spawn_generation);
-    assert_eq!(captured.record().snapshot.generation, fixture.state.current_generation().unwrap());
+    assert_eq!(
+        captured.record().snapshot.generation,
+        fixture.state.current_generation().unwrap()
+    );
     assert_ne!(captured.generation(), captured.record().snapshot.generation);
-    assert_eq!(captured.record().authentication.signed_body_digest,
-        Digest32::of_bytes(&serde_json::to_vec(&valid.body).unwrap()));
+    assert_eq!(
+        captured.record().authentication.signed_body_digest,
+        Digest32::of_bytes(&serde_json::to_vec(&valid.body).unwrap())
+    );
     assert_eq!(captured.record().runtime_body_digest, digest("runtime"));
     assert_eq!(captured.record().snapshot.run_id, id(&valid.body.run_id));
-    assert_eq!(captured.record().snapshot.objective_digest,
-        Digest32::of_bytes(&captured.record().objective_semantic_bytes));
-    assert_eq!(captured.record().objective_function_v1_digest,
-        Digest32::of_bytes(&captured.record().objective_function_v1_bytes));
-    assert_eq!(captured.record_digest().to_string(), receipt.publication_digest);
+    assert_eq!(
+        captured.record().snapshot.objective_digest,
+        Digest32::of_bytes(&captured.record().objective_semantic_bytes)
+    );
+    assert_eq!(
+        captured.record().objective_function_v1_digest,
+        Digest32::of_bytes(&captured.record().objective_function_v1_bytes)
+    );
+    assert_eq!(
+        captured.record_digest().to_string(),
+        receipt.publication_digest
+    );
     assert_eq!(captured.chain_digest().to_string(), receipt.chain_digest);
     assert_eq!(captured.authority(), AuthorityPosture::DENY_ALL);
     let replay = client.objective_start(valid).await.unwrap();
     assert!(matches!(replay, ObjectiveStartOutcome::Admitted { receipt } if receipt.idempotent));
-    assert_eq!(owner.get(&id("run.capture.1")).unwrap(), Some(captured.clone()));
+    assert_eq!(
+        owner.get(&id("run.capture.1")).unwrap(),
+        Some(captured.clone())
+    );
 
     let mut tampered = request(&fixture, 2, &["read"]);
     tampered.body.runtime_body_digest = digest("unsigned changed body").to_string();
@@ -225,26 +289,50 @@ async fn objective_input_capture_crosses_real_signed_control_and_refuses_forged_
     assert!(client.objective_start(wrong_generation).await.is_err());
     assert!(owner.get(&id("run.capture.3")).unwrap().is_none());
     fixture.trust(/*revoked*/ true);
-    assert!(client.objective_start(request(&fixture, 4, &["read"])).await.is_err());
+    assert!(
+        client
+            .objective_start(request(&fixture, 4, &["read"]))
+            .await
+            .is_err()
+    );
     assert!(owner.get(&id("run.capture.4")).unwrap().is_none());
     assert_eq!(owner.get(&id("run.capture.1")).unwrap(), Some(captured));
     cancellation.cancel();
     task.await.unwrap().unwrap();
 }
 
-
 #[tokio::test]
 async fn objective_input_capture_bounds_before_clone_and_preserves_durable_replay() {
     let fixture = Fixture::with_profile(ServingProfile::Development).await;
-    let owner = Arc::new(AgentdObjectiveInputOwnerV1::new(fixture.state.identity().agent_id.clone(), 1,
-        ObjectiveInputCapacityV1 { maximum_records:1, maximum_objective_bytes:1_048_576 }).unwrap());
+    let owner = Arc::new(
+        AgentdObjectiveInputOwnerV1::new(
+            fixture.state.identity().agent_id.clone(),
+            1,
+            ObjectiveInputCapacityV1 {
+                maximum_records: 1,
+                maximum_objective_bytes: 1_048_576,
+            },
+        )
+        .unwrap(),
+    );
     let (client, cancellation, task) = attach(&fixture, Arc::clone(&owner)).await;
-    client.objective_start(request(&fixture, 1, &[])).await.unwrap();
+    client
+        .objective_start(request(&fixture, 1, &[]))
+        .await
+        .unwrap();
     let first = owner.get(&id("run.capture.1")).unwrap().unwrap();
     let second = request(&fixture, 2, &["read"]);
     let outcome = client.objective_start(second.clone()).await.unwrap();
-    assert!(matches!(outcome, ObjectiveStartOutcome::Admitted { receipt } if receipt.disposition == "compiled"));
-    assert!(client.run_status(second.body.run_id.clone()).await.unwrap().is_some());
+    assert!(
+        matches!(outcome, ObjectiveStartOutcome::Admitted { receipt } if receipt.disposition == "compiled")
+    );
+    assert!(
+        client
+            .run_status(second.body.run_id.clone())
+            .await
+            .unwrap()
+            .is_some()
+    );
     assert_eq!(owner.capacity_refusals().unwrap(), 1);
     assert!(owner.get(&id("run.capture.2")).unwrap().is_none());
     assert_eq!(owner.take(&id("run.capture.1")).unwrap(), Some(first));
@@ -254,23 +342,55 @@ async fn objective_input_capture_bounds_before_clone_and_preserves_durable_repla
     cancellation.cancel();
     task.await.unwrap().unwrap();
 
-    enum CaptureFault { Generation, Agent, Bytes }
-    for fault in [CaptureFault::Generation, CaptureFault::Agent, CaptureFault::Bytes] {
+    enum CaptureFault {
+        Generation,
+        Agent,
+        Bytes,
+    }
+    for fault in [
+        CaptureFault::Generation,
+        CaptureFault::Agent,
+        CaptureFault::Bytes,
+    ] {
         let fixture = Fixture::with_profile(ServingProfile::Development).await;
         let identity = fixture.state.identity();
         let (agent, generation, maximum_objective_bytes) = match fault {
             CaptureFault::Generation => (identity.agent_id.clone(), 2, 1_048_576),
-            CaptureFault::Agent => (codex_hepta_contracts::AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13").unwrap(), 1, 1_048_576),
+            CaptureFault::Agent => (
+                codex_hepta_contracts::AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13")
+                    .unwrap(),
+                1,
+                1_048_576,
+            ),
             CaptureFault::Bytes => (identity.agent_id.clone(), 1, 1),
         };
-        let owner = Arc::new(AgentdObjectiveInputOwnerV1::new(agent, generation,
-            ObjectiveInputCapacityV1 { maximum_records:1, maximum_objective_bytes }).unwrap());
+        let owner = Arc::new(
+            AgentdObjectiveInputOwnerV1::new(
+                agent,
+                generation,
+                ObjectiveInputCapacityV1 {
+                    maximum_records: 1,
+                    maximum_objective_bytes,
+                },
+            )
+            .unwrap(),
+        );
         let (client, cancellation, task) = attach(&fixture, Arc::clone(&owner)).await;
-        let result = client.objective_start(request(&fixture, 1, &["read"])).await;
+        let result = client
+            .objective_start(request(&fixture, 1, &["read"]))
+            .await;
         match fault {
             CaptureFault::Bytes => {
-                assert!(matches!(result.unwrap(), ObjectiveStartOutcome::Admitted { receipt } if receipt.disposition == "compiled"));
-                assert!(client.run_status("run.capture.1".to_string()).await.unwrap().is_some());
+                assert!(
+                    matches!(result.unwrap(), ObjectiveStartOutcome::Admitted { receipt } if receipt.disposition == "compiled")
+                );
+                assert!(
+                    client
+                        .run_status("run.capture.1".to_string())
+                        .await
+                        .unwrap()
+                        .is_some()
+                );
                 assert_eq!(owner.capacity_refusals().unwrap(), 1);
             }
             CaptureFault::Generation | CaptureFault::Agent => {
