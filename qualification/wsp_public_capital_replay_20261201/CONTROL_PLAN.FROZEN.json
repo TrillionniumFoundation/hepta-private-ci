@@ -1,0 +1,37 @@
+{
+  "Torch_model_provider_calls": 0,
+  "child_AS_bytes": 536870912,
+  "child_cpu_soft_hard_seconds": [
+    5,
+    6
+  ],
+  "child_file_size_bytes": 1048576,
+  "child_wall_seconds": 10,
+  "cleanup_seconds": 2,
+  "processes": 1,
+  "public_controls": 2,
+  "rerun_after_failure_or_unknown": false,
+  "root_authorization": "two original controls source fully read and GO; model remains DRAFT/NOT_RUN",
+  "schema": "hepta-capital-public-controls-plan-v1",
+  "scope": "reviewed no-spawn stdlib child, not an arbitrary-code sandbox",
+  "source_before_after_hash_gate": true,
+  "source_files": {
+    "source/control_once.py": {
+      "bytes": 6212,
+      "sha256": "4bc94f0e26844092d2e1b741049d5d944a300f309f9ad2662776f066c8f55ba6"
+    },
+    "source/edit_contract.py": {
+      "bytes": 3622,
+      "sha256": "febd7e5a06c816f472b40402a656e1109f71a0b440c5e4e3c2ca4478d2684d3c"
+    },
+    "source/test_public_contract.py": {
+      "bytes": 5422,
+      "sha256": "228dfac2c567d005f6d1d2c380b0d5a86d0761908f0c3a61c58ebcd2bdd35205"
+    }
+  },
+  "status": "FROZEN_FOR_ONE_PUBLIC_CONTROL_PROCESS",
+  "tests": [
+    "test_01_key_value_and_exact_unit_addressing",
+    "test_02_copy_restoration_and_partial_failure"
+  ]
+}

@@ -57,6 +57,11 @@ and source hashes of Torch serialization, Qwen modeling, model loading, and
 generation are saved before model loading and checked again at the end.
 Unexpected APIs or an out-of-range version produce a retained failure; there
 is no installation, fallback, second load, OOM split, or compatibility retry.
+The author's original requirements say Torch >=2.2 and Transformers >=4.55.
+This runner independently admits released Torch 2.6..<3 and Transformers
+4.55..<5 with its explicitly inspected safe-loader/generation APIs. These
+chosen ranges are not observations of the cloud image or proof of the author's
+original package versions.
 The author's original full numeric environment is unknown. Published accuracy
 and example-string matches are diagnostic comparisons, not completion gates.
 

@@ -58,15 +58,20 @@
   },
   "delta_git_blob_sha1": "40b099c4a39306074112799f0b5e0c8e077deeab",
   "inputs": {
+    "author_requirements": {
+      "bytes": 58,
+      "path": "author/requirements.original.txt",
+      "sha256": "a89af5dfa24a6d618488bdad5c1a49017e1a3fa6ec8ff3c31a89b81a3ff9aa88"
+    },
     "author_result": {
-      "bytes": 23680,
+      "bytes": 23679,
       "path": "author/capital_result.original.json",
-      "sha256": "29d5fd88898ef69cb731c6c458605abd11c94615adc84e89135cbc6c325ffc80"
+      "sha256": "088168382c9c33ef9ea1429510a9af4896905baf8bf2e0816af408ed64d135e6"
     },
     "author_run": {
-      "bytes": 3757,
+      "bytes": 3756,
       "path": "author/capital_run.original.json",
-      "sha256": "23622141d164ea320d0b95c8c5854c4e5fbf501c7bdcd966de0f2d49913b9818"
+      "sha256": "da9a75bbac663d1a455db27bbb9da1bbec963c3a37ff226ea5702fad66ba6e9f"
     },
     "delta": {
       "bytes": 35197,
@@ -98,7 +103,12 @@
   "model_revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
   "qualification": {
     "actual_run_status": "NOT_RUN",
-    "control_launch": "NOT_FROZEN_NOT_AUTHORIZED",
+    "control_launch": "FROZEN_FOR_ONE_PUBLIC_CONTROL_PROCESS; root GO; NOT_RUN",
+    "control_plan": {
+      "bytes": 1203,
+      "path": "CONTROL_PLAN.FROZEN.json",
+      "sha256": "86a4472d05d61ee7e707fb68c485b4bf5753d8f641feef9b8c9789489832d577"
+    },
     "control_scope": "stdlib manufactured address/transaction contract; no Torch, real model, provider, or original evaluation",
     "controls_planned": 2,
     "controls_source": {
@@ -135,7 +145,12 @@
     "TF32": false,
     "actual_versions_recorded_before_import": true,
     "attention_implementation": "eager",
+    "author_minimum_declared_versions": {
+      "torch": ">=2.2",
+      "transformers": ">=4.55"
+    },
     "autocast": false,
+    "chosen_ranges_are_observed_provider_or_author_versions": false,
     "dependency_sources_before_and_after": [
       "torch.serialization",
       "transformers.modeling_utils",
@@ -199,8 +214,8 @@
       "transformers": [
         [
           4,
-          51,
-          3
+          55,
+          0
         ],
         [
           5,
