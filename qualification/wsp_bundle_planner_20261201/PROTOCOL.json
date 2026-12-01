@@ -1,0 +1,308 @@
+{
+  "schema": "hepta.bundle-planner.public-qualification.v1",
+  "status": "FROZEN_FOR_ONE_CI_BUNDLE_QUALIFICATION",
+  "scientific_identity": "wsp-bundle-planner-public-v1-20261201-4cbd",
+  "method": "frozen-disjoint-parent-relative-absolute-word-patches",
+  "operational_sources": {
+    "src/bundle.rs": {
+      "bytes": 12099,
+      "sha256": "25f0b47fa2b4864a4020683fcabec1ff426e5e380c185df2417d29d71eda872e"
+    },
+    "src/controls.rs": {
+      "bytes": 9142,
+      "sha256": "486b09d729c0e139469733c28315f366e970e75ab12ddccc8387bac4a9504020"
+    }
+  },
+  "docs": {
+    "THEORY_REVIEW_ZH.md": {
+      "bytes": 5038,
+      "sha256": "5c91548bd30d599a56f1a03761a46a2304f5e227dceb13947b6c2e40aa0412fb"
+    },
+    "DESIGN.md": {
+      "bytes": 7827,
+      "sha256": "86adcc8360a6e440ef3d3face183731b0d6a865fd2506166ce110ce941d73a94"
+    },
+    "OWNER_EXECUTION_DRAFT.md": {
+      "bytes": 5917,
+      "sha256": "97d4c38caec585e8a250303bc9c0ae51cb457ad61025532b124b46a7215b080a"
+    }
+  },
+  "inputs": {
+    "kind": "source-owned-public-constants-only",
+    "parent_f64_words_hex": [
+      "bff0000000000000",
+      "bff0000000000000",
+      "401c0000000000000"
+    ],
+    "protected": [
+      false,
+      false,
+      true
+    ],
+    "A": [
+      {
+        "index": 0,
+        "before": "bff0000000000000",
+        "after": "3ff0000000000000"
+      }
+    ],
+    "B": [
+      {
+        "index": 1,
+        "before": "bff0000000000000",
+        "after": "3ff0000000000000"
+      }
+    ],
+    "x": [
+      1,
+      2
+    ],
+    "external_inputs": 0
+  },
+  "policy": {
+    "branch_order": [
+      "KEEP",
+      "A",
+      "B",
+      "AB"
+    ],
+    "final_arm": "AB",
+    "recompute_patches": false,
+    "overlap": "reject all overlaps even equal target",
+    "quality_pruning": false,
+    "active_model_access": false,
+    "production_certificate": false,
+    "production_adoption": false,
+    "caller_quality_or_proof_accepted": false,
+    "scope": "The byte plan is conditional on the externally frozen parent/mask. Only the closed synthetic fixture has a quality verifier."
+  },
+  "limits": {
+    "parent_words": 1024,
+    "each_patch_replacements": 128,
+    "total_disjoint_replacements": 256,
+    "branches": 4,
+    "logical_work": 100000,
+    "prefix_bytes_proposed": 262144
+  },
+  "controls": [
+    {
+      "name": "complementarity_and_retention",
+      "fixed_valid_attempts": 1,
+      "expected_complete_branch_evaluations": 4
+    },
+    {
+      "name": "frozen_input_and_budget_gates",
+      "fixed_prepare_refusals": 6,
+      "quality_calls": 0
+    },
+    {
+      "name": "compensation_and_unknown",
+      "fixed_valid_attempts": 4,
+      "expected_complete_branch_evaluations": 10
+    }
+  ],
+  "planned_if_all_sites_reached": {
+    "public_fixture_attempts": 5,
+    "prepare_refusal_subcases": 6,
+    "completed_branch_evaluations": 14,
+    "scalar_network_input_evaluations": 28,
+    "random_draws": 0,
+    "private_models": 0,
+    "old_control_reexecution": 0
+  },
+  "execution_plan": {
+    "status": "FROZEN_NOT_DISPATCHED",
+    "compilations": 1,
+    "compiler_version_processes": 1,
+    "control_processes": 1,
+    "compiler": "Predeclared literal installed Rust 1.100.0 direct executable; full command-file and verbose-version identities required; no install/shim/retry/fallback or environment selection",
+    "command_shape": [
+      "rustc",
+      "--edition=2021",
+      "-C",
+      "opt-level=0",
+      "-C",
+      "debuginfo=0",
+      "-C",
+      "codegen-units=1",
+      "-C",
+      "overflow-checks=yes",
+      "src/controls.rs",
+      "-o",
+      "OUTPUT/bundle_controls"
+    ],
+    "version_cpu_soft_hard": [
+      3,
+      4
+    ],
+    "version_wall_seconds": 5,
+    "compile_cpu_soft_hard": [
+      20,
+      22
+    ],
+    "compile_wall_seconds": 30,
+    "controls_cpu_soft_hard": [
+      5,
+      7
+    ],
+    "controls_wall_seconds": 8,
+    "inner_acceptance_cpu_seconds": 27,
+    "inner_acceptance_wall_seconds": 40,
+    "outer_child_cpu_soft_hard": [
+      30,
+      32
+    ],
+    "outer_watch_wall_seconds": 42,
+    "cleanup_seconds": 3,
+    "whole_acceptance_cpu_seconds": 30,
+    "whole_acceptance_wall_seconds": 45,
+    "leaf_address_space_bytes": 536870912,
+    "original_owner_address_space_bytes": 2147483648,
+    "original_owner_fsize_bytes": 33554432,
+    "compiler_leaf_fsize_bytes": 16777216,
+    "control_leaf_fsize_bytes": 1048576,
+    "complete_control_stdout_bytes": 262144,
+    "complete_control_stderr_bytes": 262144,
+    "outer_closed_console_bytes": 1048576,
+    "original_archive_bytes": 16777216,
+    "disk_admission_bytes": 67108864,
+    "original_owner_unchanged": true,
+    "leaf_narrowing": "Python setup then same-PID exec; owner wait4 includes leaf setup. Original owner 2-GiB envelope is separate from compiler/control leaf 512-MiB hard gate.",
+    "active_workflow": false,
+    "workflow_template": "workflow.inactive.yml",
+    "workflow_template_pin": {
+      "bytes": 5578,
+      "sha256": "abc1c015ab0ab646a2ec30ad758ffe55c860aa408f8171399e2bd25708696874"
+    },
+    "activation_path": ".github/workflows/wsp-bundle-planner-public-once.yml",
+    "activation_branch": "research/wsp-bundle-planner-public-once-20261201-4cbd",
+    "workflow_guard": "opened PR only; exact same repository and unique head branch; run_number==1 and run_attempt==1",
+    "payload_inputs": "fixed public constants from pinned Rust controls only; no CLI data payload",
+    "compiler_admission": {
+      "command": "/home/runner/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc",
+      "command_file": {
+        "bytes": 647568,
+        "sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0"
+      },
+      "version_stdout": {
+        "bytes": 198,
+        "sha256": "be69adad9137eaa0bdac1dd07e2fe286b1831fc8bad193ea27806ca0c7c8e7c6"
+      },
+      "release": "1.100.0",
+      "commit": "0ef1bc386059596dada8fb65b50425aab2ea637a",
+      "host": "x86_64-unknown-linux-gnu",
+      "LLVM": "23.1.5"
+    },
+    "compiler_source_evidence": {
+      "file": "COMPILER_SOURCE_EVIDENCE.json",
+      "bytes": 3415,
+      "sha256": "4271b6dcaacdecb3dbf8eddf6ad7c09f8de75627aa2f203c8ce07967cc5fef34"
+    },
+    "qualification_boundary": "This future standalone Rust 1.100 public-fixture qualification is not Runtime Rust 1.95 ABI, build, registration or production qualification. Prior coupled success does not qualify the new bundle controls."
+  },
+  "once_and_cleanup": {
+    "in_memory_same_handle_replay_rejected": true,
+    "durable_cross_process_once_qualified": false,
+    "hard_kill_or_crash_recovery_qualified": false,
+    "known_failure_full_parent_compensation": true,
+    "unknown": "retain original identity and prefix; no restart or fresh identity; read-only reconcile only",
+    "external_owner_must_preclaim_and_measure": true
+  },
+  "status_counts": {
+    "compilations": 0,
+    "controls_executed": 0,
+    "private_inputs_read": 0,
+    "model_calls": 0,
+    "provider_calls": 0
+  },
+  "root_go_required": true,
+  "failure_retention_revision": {
+    "prior_ref": "c52a497acbeb8872974cd5180be9b504c06349d3",
+    "reason": "Independent peer found control assertions could discard already-returned prefix on unexpected behavior.",
+    "changes": [
+      "Print prepared Plan prefix before C1 image assertions and before C3 Attempt construction.",
+      "Print actual fixture return, post-prefix and work before expected-result assertions.",
+      "Print unexpected successful prepare prefix in rejection helper.",
+      "Print NoReplay actual return and post-prefix/counters before assertions."
+    ],
+    "core_unchanged": true,
+    "fixtures_unchanged": true,
+    "extra_cases": 0,
+    "extra_fixture_calls": 0,
+    "execution": 0
+  },
+  "source_files": {
+    "src/bundle.rs": {
+      "bytes": 12099,
+      "sha256": "25f0b47fa2b4864a4020683fcabec1ff426e5e380c185df2417d29d71eda872e"
+    },
+    "src/controls.rs": {
+      "bytes": 9142,
+      "sha256": "486b09d729c0e139469733c28315f366e970e75ab12ddccc8387bac4a9504020"
+    },
+    "owned_process.py": {
+      "bytes": 11037,
+      "sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214"
+    },
+    "ci_once.py": {
+      "bytes": 12740,
+      "sha256": "dec8bac2033f13b8fc60ee441e030e35d6c67314f0d93d180b72203cc34d8fcf"
+    },
+    "leaf_exec.py": {
+      "bytes": 1315,
+      "sha256": "ef0cc948228668ba6317760bd11dd893f4fd6515fcc80b584362e82a7b3ee2f3"
+    }
+  },
+  "free_bytes_required": 67108864,
+  "owner_sources": {
+    "original_ref": "07d7732429b878119355d04bab799d2d10bb2190",
+    "original_path": "qualification/wsp_first_hit_memory_rust_20261201/owned_process.py",
+    "original_pin": {
+      "bytes": 11037,
+      "sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214"
+    },
+    "wrapper_origin": "ci_once.py adapted from the same prior source; scientific parser/source-directory/limits/claim updated for these fixed 3 controls only",
+    "root_prefix_fix_request": "Source retention fix reviewed separately before any execution.",
+    "separate_costs": "compiler/version; one public-control process; wrapper self; outer full wait4, nested costs never added twice; workflow checkout/upload/provider tail outside these measurements",
+    "unknown": "No recursive archive if child cleanup uncertain; never reexecute or create another identity."
+  },
+  "qualifications": {
+    "core_and_original_controls_review": {
+      "bytes": 2984,
+      "sha256": "e27d8ca5e9975b0e0734f877a1eb5ff044eb8ce123a131b213563175744d4aee",
+      "file": "reviews/NEURON_ORIGINAL_SOURCE_REVIEW.json"
+    },
+    "prefix_fix_review": {
+      "bytes": 1658,
+      "sha256": "b5ca65a065fd646e24060f4b2930eae6104f539ac0296dde48cdd6417bd5d70b",
+      "file": "reviews/NEURON_PREFIX_FIX_REVIEW.json"
+    },
+    "new_owner_static_review": "ROOT_FULL_READ_NO_P0_P1_EXCEPT_PREEXECUTION_COMPILER_PROFILE_CORRECTION_PENDING_FINAL_DELTA_REVIEW",
+    "compilations": 0,
+    "controls": 0
+  },
+  "preexecution_compiler_correction": {
+    "prior_ref": "059fde7a70cf9f6793b593ad8ee32984982a041c",
+    "original_assumption": "stable rustc 1.95.0",
+    "new_identity": {
+      "command": "/home/runner/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc",
+      "command_file": {
+        "bytes": 647568,
+        "sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0"
+      },
+      "version_stdout": {
+        "bytes": 198,
+        "sha256": "be69adad9137eaa0bdac1dd07e2fe286b1831fc8bad193ea27806ca0c7c8e7c6"
+      },
+      "release": "1.100.0",
+      "commit": "0ef1bc386059596dada8fb65b50425aab2ea637a",
+      "host": "x86_64-unknown-linux-gnu",
+      "LLVM": "23.1.5"
+    },
+    "core_and_controls_unchanged": true,
+    "old_owner_unchanged": true,
+    "budgets_unchanged": true,
+    "compilations_before_correction": 0,
+    "controls_before_correction": 0
+  }
+}
