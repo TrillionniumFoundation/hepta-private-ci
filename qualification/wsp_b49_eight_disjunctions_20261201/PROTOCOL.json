@@ -1,0 +1,44 @@
+{
+  "schema": "hepta-B49-fixed-target-eight-disjunctions-v1",
+  "scope": "Posthoc calibration diagnosis on the already disclosed 128 complete own-law graphs; no fresh world and no confirmation-512 access.",
+  "parent_safe_archive_sha256": "5fb05777dce4b3f883d3fefb7d63995764624582c144133e8dc5e89291e8cede",
+  "parent_graph_archive_sha256": "5466a067bad6f75bbbf8e877461b56632fbcaffe6fa2af9dd3248842428e2dca",
+  "checkpoint_gzip_sha256": "b412cd6743563caaa57d66399c46afdd7394bfd4fe4c964a84e221b3c23ffd24",
+  "frozen_input_archive_sha256": "8f08d17f9262fc5036a177cbb5c2b1a5b8fecc6970e7e08db79a4ec5e3c8d967",
+  "target": {
+    "world": 80,
+    "state": 0,
+    "global_state": 37424,
+    "old": 4,
+    "desired": 5,
+    "margin_hex": "0x1.0000000000000p-20"
+  },
+  "branch_global_states": [
+    31089,
+    35986,
+    36228,
+    38768,
+    41824,
+    45719,
+    53275,
+    54116
+  ],
+  "parameters": "Only the existing B49 last readout row and bias; all body, Q147, schema, action selector and model-law bytes stay unchanged.",
+  "family": "The eight previously certified 101 states may use their old left interval or its exact reflected right interval. The original stored old upper boundary is negative; the reflected lower boundary is its exact negation, retaining the same padding. The other 242 disjunctions and every other non-target state keep their original stored component. The original target constraint is unchanged.",
+  "relaxation": "Unassigned disjunctions use the convex hull of their two unbounded tails, namely all real logits. Each LP minimizes L1 displacement with 49 epigraph variables. Use numerical objective only for deterministic node ordering, never as an L2 infeasibility certificate or pruning rule.",
+  "traversal": "Best numerical LP objective first, then creation order. At a feasible relaxation branch on the smallest unassigned global-state id whose exact dyadic affine logit lies in the gap; if none and validation fails, branch on the smallest still-unassigned state. Generate old-left child before reflected-right child. Stop at first independently reloadable accepted checkpoint.",
+  "limits": {
+    "maximum_tree_nodes": 511,
+    "maximum_leaves": 256,
+    "maximum_LP_calls_per_node": 2,
+    "LP_time_limit_seconds": 120,
+    "total_CPU_seconds": 240,
+    "total_wall_seconds": 1500
+  },
+  "infeasible_node": "A numerical infeasible LP triggers at most one phase-I LP. Reconstruct a nonnegative exact rational dual on its numerical positive support; independently assert all 49 weighted normals are zero and weighted bound is negative. Only such nodes are certified impossible. Root exact infeasibility ends this family immediately without branch enumeration.",
+  "acceptance": "Serialize and reload actual proposed checkpoint. Verify exact dyadic nonzero L2 displacement no larger than original Q147 squared norm divided by four. Verify all non-B parameters exactly unchanged, all KEEP score words and legal actions against the archived graphs, actual clipped sigmoid/argmax target action, every 59256 state's exact KEEP advantage nonnegative, exact full-DAG noninferiority, and at least one positive root gain. Rejected numerical or over-budget candidates do not prove their cell impossible.",
+  "uncertainty": "Exact Farkas proves only the finite stored dyadic logit-cell family, not globally rounded affine/sigmoid execution, other targets, other safe components, joint B/Q/body edits, policies with compensated negative local advantage, or markets. Any missing exact certificate, budget exhaustion, candidate validation failure, or incomplete branch remains explicitly unresolved.",
+  "resource": "Use an isolated, bounded H CPU job while the existing Colab kernel is exclusively executing the previously frozen 512 confirmation. H finite LP fallback is authorized after the documented Kaggle and Colab transport attempts; no scientific confirmation world is executed on H.",
+  "frozen_before_first_solver": true,
+  "proposal_vs_executed_policy": "LP cells generate proposals. Numerical LP residual is not a certificate. Actual clipped-sigmoid actions and exact A/value acceptance govern deployed endpoint safety; no exact real-logit membership is claimed for a numerically produced candidate."
+}
