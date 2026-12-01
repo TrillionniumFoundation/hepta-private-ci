@@ -1,0 +1,66 @@
+{
+  "schema": "hepta-fixed-B-safe-WAITcore-Q-disjunction-v1",
+  "experiment_id": "hepta-WAIT50-top8-Q-disjunction-20261201-3fa9-v1",
+  "status": "FROZEN_BEFORE_ANY_NEW_Q_SOLVE",
+  "inputs": {
+    "fixed_B_sha256": "3de3297c4a9832235d278f8394694c3ecec8cbc5e7023695af7b189955b339f1",
+    "original_Q_result_sha256": "7ae1c95cf7b4d5419fc32a8f7cf890193aa468d617fb8095d3d92a8c078926c3",
+    "original_Q_verified_sha256": "1bedee2dd2c77479f661266716d6d8a8efa8733009cecdf3c2d578b961be95b9",
+    "all50_actions_sha256": "5c76ae242ae4009f31ab33ce9fb9a54f5c1349c6517c39b7b2151e0bb04aaf87",
+    "priority_sha256": "ab01765bd48875ff9e87a0824ac4ec1b37945842c062d428c7e8ea1c3315ac96",
+    "original_certificate_sha256": "e542aa9828848a18061592018db6bedabe49a06cae6cf9c5e9640dd2daa370d7",
+    "original_B_definition_sha256": "6e7401855054885bd06dbc595dfd129b2601365d47841e218b01c7b010e0e5d1",
+    "original128_archive_sha256": "5466a067bad6f75bbbf8e877461b56632fbcaffe6fa2af9dd3248842428e2dca"
+  },
+  "selection": "Exactly first8 states by decreasing exact Farkas lambda, tie ascending global state, among the24 with available alternative A_KEEP>=2^-20. Recompute ordering from sealed ALL50, compare sealed priority. No original world80/state0 target is selected.",
+  "choices": "Each state's original desired action first, followed by its sealed reserve alternatives in numeric action order. Pattern of choice counts is2,2,2,2,2,2,2,3. No other state or action may vary.",
+  "family": {
+    "selected_states": 8,
+    "complete_action_assignments": 384,
+    "full_ordered_tree_nodes": 639,
+    "unchanged_states": 59248,
+    "fixed_body_B_physics": true,
+    "original_target_preserved": true,
+    "margin": "Fixed construction margin2^-20 as original Q compiler; actual policies are accepted only by real F64 argmax/norm/full-Delta gates."
+  },
+  "root_relaxation": "Delete every original constraint row touching the selected8 states. Keep every other original Q constraint. This is an outer relaxation of all384 action assignments, without using a guessed convex hull or big-M.",
+  "solver": {
+    "method": "highs-ds",
+    "objective": "minimum-L1 Q displacement from originalQ, solely for proposals",
+    "per_LP_time_limit_seconds": 30,
+    "primal_feasibility_tolerance": 1e-9,
+    "dual_feasibility_tolerance": 1e-9,
+    "max_primary_nodes": 639,
+    "branch_order": "Fixed selected-state index0..7; depth-first, current desired action first, then ascending alternative action. No adaptive reordering that would change639 node bound.",
+    "node_unassigned": "All constraints for an unassigned selected state are absent. Assigned states receive the exact fixed-terminal/Q-ranking region for their chosen action.",
+    "numeric_failures": "Numeric infeasible without exact evidence is an unproven subtree, never a proof of family exclusion. A min-L1 point above the norm radius is not an L2 infeasibility proof.",
+    "old_all_current_leaf": "Reuse the independently verified original exact roundoff-relaxed certificate after checking assigned current-action rows equal the original rows; do not solve the already excluded fixed-policy LP again."
+  },
+  "proof": {
+    "root_phaseI": "Only if root LP is numeric-infeasible: at most one30s uniform-slack phase-I LP, for exact dual extraction only, no candidate. Stop immediately if a valid margin-free/roundoff-relaxed exact Farkas certificate excludes the complete outer relaxation.",
+    "exact_checks": "lambda>=0,sum1,A^Tlambda=0 exactly; report original margin, no margin and original-radius forward-roundoff relaxed residual separately. Strict negative relaxed residual certifies all384 prescribed-action assignments at this fixedB. Exact support max148; reconstruction is within total budget.",
+    "norm_pruning": "Any nonnegative dyadic classification dual can provide exact Cauchy-Schwarz required-Q-radius lower bound. Only a strict roundoff-relaxed bound may certify a whole node. L1 objective is never substituted for L2.",
+    "forward_roundoff": "Same fixed H49/NumPy reduction contract and epsilon=2^-30 for each Q; Q-to-Q rows use2epsilon. Original joint radius fixes B and remaining Q norm.",
+    "scope": "An exact root certificate covers the chosen8-state family, not all24 alternatives, all possible fixedB policies, all jointB/Q or a market law."
+  },
+  "candidate": {
+    "screen": "Use cheap selected-state Q scores only to decide whether a full check is useful; this screen is never a proof. Exact joint norm is checked before full forward.",
+    "acceptance": "Reload complete serialized checkpoint, retain fixedB and all body/physics words, rebuild original causal inputs/hidden and original whole-world scores; preserve all fixed terminal score words; all other states must choose original desired actions and selected states one of sealed choices; all59256 exact policy values>=actualKEEP and positive mean root gain.",
+    "selection": "First candidate meeting all gates in the frozen depth-first order. It is not claimed globally optimal in L1,L2 or NDU. Duplicate checkpoint hashes reuse an existing identical-byte full check.",
+    "cost": "Declared added edit cost remains0 for model-law value comparison; no calibrated compute-amortization or market-profit claim.",
+    "no_live_change": true
+  },
+  "resources": {
+    "cpu_quota_percent": 25,
+    "memory_max_bytes": 2147483648,
+    "self_cpu_seconds": 300,
+    "wall_seconds": 1500,
+    "supervisor_seconds": 1800,
+    "max_nodes": 639,
+    "max_leaves": 384,
+    "max_root_phaseI": 1
+  },
+  "new_worlds": 0,
+  "new512_used": false,
+  "no_new_B_proposals": true
+}
