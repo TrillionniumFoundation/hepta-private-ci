@@ -1,0 +1,99 @@
+{
+  "schema": "hepta-homogeneous-roundoff-public-controls-draft-v1",
+  "status": "DRAFT_NOT_AUTHORIZED_FOR_EXECUTION",
+  "controls": [
+    {
+      "name": "controls::literal_ops_encoding_max_and_failure_prefix",
+      "expected": {
+        "native_binary_returns": 18,
+        "relu_word_select_returns": 4,
+        "circuit_success": 2,
+        "circuit_expected_overflow_refusals": 2,
+        "circuit_node_attempts": 18,
+        "lowered_new_tiny_ir_fragments": 2
+      },
+      "independent_expectations": [
+        "literal F32/F64 cancellation word +0, unfused exact residual -2^-26 / -2^-54 (no FMA call)",
+        "positive/negative half-minimum-subnormal ties to signed zero",
+        "rho=1/8 and e=1/2: ideal product3/8, observed3/4",
+        "finite ideal max but subtraction infinity retained and rejected"
+      ]
+    },
+    {
+      "name": "controls::strict_gap_near_tie_and_positive_scale",
+      "expected": {
+        "native_binary_returns": 4,
+        "relu_word_select_returns": 0,
+        "circuit_success": 6,
+        "complete_DAG_certificates": 8,
+        "zero_scale_refusals": 2,
+        "exact_reference_action_attempts": 16,
+        "point_action_decisions": 8
+      },
+      "independent_expectations": [
+        "RN(1+2^-25)=1 for F32; RN(1+2^-54)=1 for F64, lower-ID wrong action NotCertified",
+        "far margin StrictCertified; equality is NotCertified although regret0",
+        "same point scale b=2^-20 / 2^-100 grows bound exactly",
+        "1/(3/2) conservatively bounded by1, no float division"
+      ]
+    },
+    {
+      "name": "controls::nonstochastic_global_loss_and_refusals",
+      "expected": {
+        "native_binary_returns": 0,
+        "relu_word_select_returns": 0,
+        "circuit_success": 2,
+        "first_node_budget_refusals": 2,
+        "complete_DAG_certificates": 2,
+        "wrong_Qstar_refusals": 2,
+        "negative_edge_refusals": 2,
+        "exact_reference_action_attempts": 12,
+        "point_action_decisions": 4,
+        "additional_exact_arithmetic_refusals": 3
+      },
+      "independent_expectations": [
+        "root weight2; child rewards0/1 and policy chooses0: d=(0,1), L=(2,1)",
+        "binding failure occurs after3 exact reference actions but before decisions",
+        "budget0 records1 attempted node and no native word",
+        "1/3, 16385-bit odd magnitude and exponent32769 refuse"
+      ]
+    }
+  ],
+  "source_derived_totals": {
+    "tests": 3,
+    "native_returned_words": 26,
+    "native_binary_returns": 22,
+    "relu_word_select_returns": 4,
+    "expected_nonfinite_return_words": 2,
+    "complete_circuit_points": 10,
+    "failed_circuit_prefixes": 4,
+    "complete_DAG_certificates": 10,
+    "failed_DAG_prefixes": 6,
+    "exact_reference_action_attempts_including_failed_binding": 28,
+    "old_Compiler_calls": 0,
+    "old_controls": 0,
+    "private_models": 0
+  },
+  "proposed_execution": {
+    "build": "cargo +1.95.0 test --manifest-path qualification/wsp_homogeneous_roundoff_20261201/Cargo.toml --lib --release --locked --no-run --message-format=json",
+    "test_invocation": "one fixed produced test ELF, each of the three full names above once, --exact --nocapture --test-threads=1",
+    "retries": 0,
+    "automatic_restarts": 0,
+    "format_stage": "Any rustfmt-only stage must be separately bounded and the resulting final source pinned before build; no format/build is run in this DRAFT.",
+    "target": "Linux x86_64, RN-even, FTZ/DAZ off, masks on; same thread read-only MXCSR and per-op exact residual",
+    "environment": "RUSTFLAGS/CARGO_ENCODED_RUSTFLAGS unset; no fast-math, no external compiler wrapper; LTO=false as Cargo profile",
+    "proposed_total_observed_cpu_seconds": 200,
+    "proposed_total_wall_seconds": 420,
+    "control_cpu_seconds_each": 10,
+    "control_wall_seconds_each": 20,
+    "work_units_each": 20000000,
+    "setup_fsize_bytes": 1073741824,
+    "build_and_control_fsize_bytes": 134217728,
+    "artifact_cap_bytes": 16777216,
+    "owner_status": "NOT_IMPLEMENTED_OR_QUALIFIED_FOR_THIS_NEW_SCOPE",
+    "accounting": "Full installation/build/test/serialization/archive and final post-archive observed budget must be measured; nested values are not summed twice. Unknown cleanup/upload tail stays UNKNOWN.",
+    "collection": "Capture command stdout/stderr, source/lock/toolchain/ELF pins, all printed original prefixes, final result, archive; independent CRC/member/whole-byte readback required.",
+    "no_execution_now": true
+  },
+  "statement": "Source-derived counts are planned assertions, not observed work. A control PASS is not all-domain FP correctness or model/NDU improvement."
+}

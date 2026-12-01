@@ -1,0 +1,87 @@
+{
+  "schema": "hepta-homogeneous-roundoff-source-draft-v1",
+  "source_review_only": true,
+  "self_files_before_binding_and_protocol": {
+    "Cargo.toml": {
+      "bytes": 294,
+      "sha256": "87973c00b467c8ab889c71ab541388d8f1ef0131db265727305bc724706c82fc"
+    },
+    "Cargo.lock": {
+      "bytes": 320,
+      "sha256": "bc942868e0ac53c5acf7eed7924e49ff417c2752f9c47f298ea45acb828980e6"
+    },
+    "src/lib.rs": {
+      "bytes": 1104,
+      "sha256": "e0ab8365dbc6dd3d15d5879c07d5fc400bd168d46f86a5a102ac91e8d0a932ee"
+    },
+    "src/dyadic.rs": {
+      "bytes": 8985,
+      "sha256": "ab188d8fb058d75084e6c503296b5cdd93466d6ce39eafea97f800673fd7d946"
+    },
+    "src/machine.rs": {
+      "bytes": 5803,
+      "sha256": "f73ea8b5c86b40c7c3c5769ee66f8ce4d0d73d5f688e45abadee3c2bad1827d8"
+    },
+    "src/circuit.rs": {
+      "bytes": 9184,
+      "sha256": "16a688e28935aa6bd2a1fc50a8a9e3ef629ed4cb7f62a26058ab7e7919c958da"
+    },
+    "src/dag.rs": {
+      "bytes": 8509,
+      "sha256": "a461283457e920a007b448c7f2e7ac3854434b245f908f7c85da52d0e1944c60"
+    },
+    "src/lowering.rs": {
+      "bytes": 3210,
+      "sha256": "ea52f2b9eacb0c6df3c63f23b9c1d859f8763655d331abe50d080521618aa066"
+    },
+    "src/controls.rs": {
+      "bytes": 15888,
+      "sha256": "7c74d97c2735a04bdf77797c3f8063efbd297d71d48a1375134aaadfc43a6f85"
+    },
+    "THEORY.md": {
+      "bytes": 12937,
+      "sha256": "a7dd0c6b5aacd83bd7cd32c82f6dd813b89622b5d37d781ff2400bb2c98fee03"
+    },
+    "README.md": {
+      "bytes": 1341,
+      "sha256": "010f89ccaf22e72a0099e8b774161b2dfb6813be048152ed8e74a0db0fad9746"
+    },
+    "CONTROL_PLAN.DRAFT.json": {
+      "bytes": 4627,
+      "sha256": "c7b63ddf7e04f2a8f35d33627d955e2604dc6b49bf12a01c57880451995f7418"
+    }
+  },
+  "exact_ir_dependency": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "source_commit": "42ff003acdb4a5216e316070e42aa4267b894125",
+    "whole_files": {
+      "qualification/wsp_homogeneous_belief_circuit_20261201/Cargo.toml": {
+        "bytes": 153,
+        "sha256": "eadc315bdb047ee4bc09fff1aa149616625a585447f827143fd3188577a8ffdc"
+      },
+      "qualification/wsp_homogeneous_belief_circuit_20261201/src/lib.rs": {
+        "bytes": 15255,
+        "sha256": "3c99ebe91d405b7d56ccfdc2954169d63b4d09093203b6dc94e3b0768bcab005"
+      },
+      "qualification/wsp_homogeneous_belief_circuit_20261201/src/rational.rs": {
+        "bytes": 3827,
+        "sha256": "72b6c2e27661731d2a11b524d6f6ee4fd0ab9cd9ca802e3228ebc8ea5874f017"
+      }
+    },
+    "dependency_mode": "local path; only library IR/types, no old controls or Compiler call"
+  },
+  "prior_execution": {
+    "source_commit": "42ff003acdb4a5216e316070e42aa4267b894125",
+    "evidence_commit": "5602976e84c240de0bf477e712635439088d31e4",
+    "note": "prior exact homogeneous result only; not new float qualification"
+  },
+  "new_execution": {
+    "compilations": 0,
+    "controls": 0,
+    "private_input_reads": 0,
+    "model_calls": 0,
+    "old_DP_calls": 0,
+    "provider_calls": 0
+  },
+  "provenance_scope": "Git DRAFT text is authoritative; unavailable disk is not claimed whole-byte equal."
+}

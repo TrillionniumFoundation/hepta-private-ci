@@ -1,0 +1,131 @@
+{
+  "schema": "hepta-homogeneous-roundoff-protocol-draft-v1",
+  "status": "DRAFT_SOURCE_REVIEW_ONLY",
+  "source_files": {
+    "Cargo.toml": {
+      "bytes": 294,
+      "sha256": "87973c00b467c8ab889c71ab541388d8f1ef0131db265727305bc724706c82fc"
+    },
+    "Cargo.lock": {
+      "bytes": 320,
+      "sha256": "bc942868e0ac53c5acf7eed7924e49ff417c2752f9c47f298ea45acb828980e6"
+    },
+    "src/lib.rs": {
+      "bytes": 1104,
+      "sha256": "e0ab8365dbc6dd3d15d5879c07d5fc400bd168d46f86a5a102ac91e8d0a932ee"
+    },
+    "src/dyadic.rs": {
+      "bytes": 8985,
+      "sha256": "ab188d8fb058d75084e6c503296b5cdd93466d6ce39eafea97f800673fd7d946"
+    },
+    "src/machine.rs": {
+      "bytes": 5803,
+      "sha256": "f73ea8b5c86b40c7c3c5769ee66f8ce4d0d73d5f688e45abadee3c2bad1827d8"
+    },
+    "src/circuit.rs": {
+      "bytes": 9184,
+      "sha256": "16a688e28935aa6bd2a1fc50a8a9e3ef629ed4cb7f62a26058ab7e7919c958da"
+    },
+    "src/dag.rs": {
+      "bytes": 8509,
+      "sha256": "a461283457e920a007b448c7f2e7ac3854434b245f908f7c85da52d0e1944c60"
+    },
+    "src/lowering.rs": {
+      "bytes": 3210,
+      "sha256": "ea52f2b9eacb0c6df3c63f23b9c1d859f8763655d331abe50d080521618aa066"
+    },
+    "src/controls.rs": {
+      "bytes": 15888,
+      "sha256": "7c74d97c2735a04bdf77797c3f8063efbd297d71d48a1375134aaadfc43a6f85"
+    },
+    "THEORY.md": {
+      "bytes": 12937,
+      "sha256": "a7dd0c6b5aacd83bd7cd32c82f6dd813b89622b5d37d781ff2400bb2c98fee03"
+    },
+    "README.md": {
+      "bytes": 1341,
+      "sha256": "010f89ccaf22e72a0099e8b774161b2dfb6813be048152ed8e74a0db0fad9746"
+    },
+    "CONTROL_PLAN.DRAFT.json": {
+      "bytes": 4627,
+      "sha256": "c7b63ddf7e04f2a8f35d33627d955e2604dc6b49bf12a01c57880451995f7418"
+    },
+    "SOURCE_BINDINGS.json": {
+      "bytes": 3121,
+      "sha256": "344aa30500d44a83c59e4000e4880716fc2e808409c71993ac7ff19c553fcd0d"
+    },
+    "AUTHORING_STATE.json": {
+      "bytes": 990,
+      "sha256": "9b000155d276d27000bfb8d61b273aece4b89f40cbb2ca69d5b4d93b876d93d6"
+    }
+  },
+  "source_binding": {
+    "bytes": 3121,
+    "sha256": "344aa30500d44a83c59e4000e4880716fc2e808409c71993ac7ff19c553fcd0d"
+  },
+  "control_plan": {
+    "bytes": 4627,
+    "sha256": "c7b63ddf7e04f2a8f35d33627d955e2604dc6b49bf12a01c57880451995f7418"
+  },
+  "theorem_scope": "pointwise exact-dyadic ideal circuit and observed finite F32/F64 words; same supplied complete nonnegative finite DAG, common positive exact b per state",
+  "arithmetic": {
+    "unit_roundoff": {
+      "F32": "2^-24",
+      "F64": "2^-53"
+    },
+    "absolute_roundoff": {
+      "F32": "2^-150",
+      "F64": "2^-1075"
+    },
+    "dyadic_max_magnitude_bits": 16384,
+    "dyadic_max_abs_exponent": 32768,
+    "coefficient_error": "exact encoding difference",
+    "input_error": "exact encoding difference then propagated",
+    "magnitude": "absolute exact ideal point value",
+    "rounding": "RN-even",
+    "gradual_underflow": true,
+    "FTZ": false,
+    "DAZ": false,
+    "FMA": false,
+    "reassociation": false,
+    "accepted_nonfinite_intermediates": false,
+    "machine_gate": "read-only current-thread MXCSR before/after + every returned binary op exact local residual gate",
+    "division": "none in observed program; exact or conservative dyadic upper_ratio in certificate only"
+  },
+  "circuit": {
+    "nodes_max": 256,
+    "inputs_max": 32,
+    "linear_terms_max": 16,
+    "order": "multiply then add for every declared term; +0 initial accumulator; bias explicit",
+    "relu": "finite word selection, negative zero -> +0",
+    "max": "declared Subtract->Relu->Add; old IR two Linear nodes preserved unchanged by lowering"
+  },
+  "dag": {
+    "states_max": 32,
+    "actions_max": 6,
+    "total_edges_max": 128,
+    "edge_weights": "exact nonnegative dyadic, row normalization not required",
+    "topology": "strictly larger destination index",
+    "policy": "numeric argmax over all legal observed F words, lowest original ID tie",
+    "qstar_binding": "every ideal output = b * exact same-DAG Qstar, all states pass before any policy claim",
+    "output": "SingleLegal / StrictCertified / NotCertified and finite-DAG exact loss upper bound; no external source/model authority"
+  },
+  "control_count": 3,
+  "planned_native_return_words": 26,
+  "current_evidence": {
+    "source_only": true,
+    "syntax_compile_pass": false,
+    "native_control_pass": false,
+    "whole_domain_IEEE_certificate": false,
+    "Hepta_checkpoint_qualification": false,
+    "model_quality_improvement": false,
+    "production_adoption": false
+  },
+  "automatic_execution_permitted": false,
+  "no_new_private_science": true,
+  "unchanged_history": [
+    "previous exact homogeneous 2 controls and 333 policy values",
+    "old five-graph/registered profiles and all quality negatives",
+    "blocked private interruption/recovery work"
+  ]
+}
