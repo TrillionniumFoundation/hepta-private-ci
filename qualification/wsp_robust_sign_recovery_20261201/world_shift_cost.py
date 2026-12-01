@@ -60,7 +60,8 @@ def certificate(values, radius):
 
 def main():
     source = HERE / 'NATIVE_GAIN_OBSERVATIONS.private.json'
-    data = json.loads(source.read_text())
+    source_bytes = source.read_bytes()
+    data = json.loads(source_bytes)
     groups = defaultdict(list)
     for row in data:
         key = row['domain'], row['posterior_radius'], row['transition_radius']
@@ -83,9 +84,9 @@ def main():
                         'minimum_tv_to_zero_gross_bound': ratio(positive_mass),
                         'certificates': rows})
     report = {
-        'schema': 'hepta.world-shift-cost-sensitivity.v1',
+        'schema': 'hepta.world-shift-cost-sensitivity.v2',
         'status': 'PASS_EXACT_FINITE_WORLD_PRIMAL_DUAL',
-        'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
+        'source_sha256': hashlib.sha256(source_bytes).hexdigest(),
         'analysis_source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'worlds': 128, 'condition_groups': len(groups),
         'primal_dual_equalities': sum(len(r['certificates']) for r in results),
@@ -97,7 +98,7 @@ def main():
         'positive_extra_cost_universally_covered': False,
         'results': results,
     }
-    target = HERE / 'WORLD_SHIFT_COST_CERTIFICATES.private.json'
+    target = HERE / 'WORLD_SHIFT_COST_CERTIFICATES_v2.private.json'
     with target.open('x') as f:
         json.dump(report, f, indent=2)
         f.write('\n')
