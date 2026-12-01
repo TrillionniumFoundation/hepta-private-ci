@@ -1,0 +1,89 @@
+{
+  "schema": "hepta-matched-gd-old-input-recovery-v1",
+  "status": "FIVE_WHOLE_INPUTS_RECOVERED_NO_PRIVATE_GD",
+  "scientific_method_or_candidate_changed": false,
+  "original_source_evidence": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "a0ce418f4fee69f8a78b9167ac45ac718b90dfaa",
+    "directory": "qualification/wsp_fixed_support_projection_actual_20261201/evidence/actual_20261201"
+  },
+  "original_package": {
+    "name": "Hepta_Fit53_Anchored48_Exact_Projection_Actual_20261201.zip",
+    "version": 1,
+    "bytes": 2937329,
+    "sha256": "915cf74dd9a5cad7a1c05af29b7f2e362e2c39a107f6e46aa6ddab0a0b87ffbb",
+    "total_members": 35,
+    "full_34_data_member_CRC_SHA_verified": true
+  },
+  "inputs": {
+    "matrix.npz": {
+      "archive_member": "inputs/matrix.npz",
+      "bytes": 104645,
+      "sha256": "8d5bd38a29fcc63cb55c0d2eefb436e483c0bedf717545a2215196a592c2278a"
+    },
+    "original_result.json": {
+      "archive_member": "inputs/original_result.json",
+      "bytes": 21875,
+      "sha256": "46ded6bcb2f0c229356110d8261d110facbbaa6e09970fc1298b0c35e15f83df"
+    },
+    "rhs.npz": {
+      "archive_member": "inputs/rhs.npz",
+      "bytes": 10434,
+      "sha256": "2292a029ab01772e52f6e38d21d0049e015803f358595267fe538ba26c6732d5"
+    },
+    "system.json": {
+      "archive_member": "inputs/system.json",
+      "bytes": 66850,
+      "sha256": "28d23a618eccdebbd8143dc64cf78105c3d64ef4dc8e045924e9f48021f9843c"
+    },
+    "vectors.npz": {
+      "archive_member": "inputs/vectors.npz",
+      "bytes": 2076,
+      "sha256": "f08e7900588028c936539c6389eb5fd2e03be2f0369c62e746a5a8e7a3cc1833"
+    }
+  },
+  "total_input_bytes": 205880,
+  "original_saved_result_is_not_later_projection_result": true,
+  "parent": {
+    "original_model": {
+      "logical_path": "models/fit_53.json.gz",
+      "bytes": 172562,
+      "sha256": "b412cd6743563caaa57d66399c46afdd7394bfd4fe4c964a84e221b3c23ffd24"
+    },
+    "existing_cohort": {
+      "bytes": 699470,
+      "sha256": "cde2657e07e0d816ab509b719bfc1a7dd29e52e4b3446f06fded27ea14c0b86c",
+      "member": "cohort/KEEP.MODEL.json.gz"
+    },
+    "scope": "Parent locator is from the peer's already authenticated original Dataset-sidecar request and retained_inputs source. No new parent gzip decode/read was performed by this recovery; no assertion that a new primary local parent copy exists.",
+    "public_source": {
+      "commit": "31715d7698c41c3a8610a14e95107909de5eaf56",
+      "path": "qualification/wsp_fresh5_numeric235_20261201/source/retained_inputs.py"
+    }
+  },
+  "new_read_work": {
+    "private_array_decodes": 0,
+    "matrix_or_rhs_reconstruction": 0,
+    "model_or_H_or_DP": 0,
+    "QP_or_GD": 0,
+    "new_head_words": 0,
+    "provider_calls": 0,
+    "new_H_calls": 0,
+    "source_and_byte_readback_only": true
+  },
+  "cost": {
+    "catalog_cpu_seconds": 0.02194668300000001,
+    "catalog_wall_seconds": 0.021947679000732023,
+    "all_members_and_five_files_cpu_seconds": 0.03769001500000001,
+    "all_members_and_five_files_wall_seconds": 0.04200118299922906,
+    "receipt_writes_and_exit_excluded": true,
+    "Library_transfer_CPU_and_complete_wall_unmeasured": true
+  },
+  "next_gate": "Original GD remains DRAFT. Any cloud input/bundle/owner route and exact one-attempt request require separate source/pin review and parent authorization. Two public controls were not rerun.",
+  "public_controls": {
+    "commit": "625748f318c674272e5667c906815bbc55da121e",
+    "directory": "qualification/wsp_matched_s48_rounded_gd128_20261201/evidence/public_controls_20261201",
+    "result": "PASS_2_OF_2",
+    "private_input_work_in_controls": 0
+  }
+}
