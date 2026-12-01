@@ -1,0 +1,186 @@
+{
+  "schema": "hepta.decentralized-training.audit-checkpoint.v1",
+  "observed_utc": "2026-12-01T00:20:36Z",
+  "observed_user_timezone": "America/New_York",
+  "observed_local": "2026-11-30T19:20:36-05:00",
+  "all_blockers_closed": false,
+  "production_activated": false,
+  "adoption": false,
+  "reward": false,
+  "fixture": {
+    "pr": 7712,
+    "source_commit": "e4897f46c88b9557cd6d4431a8d751d940dd248c",
+    "run_id": 46540658216,
+    "job_id": 142278157664,
+    "baseline_expected_failure": true,
+    "passed": 175,
+    "skipped": 0,
+    "target_method_passed": true,
+    "fix_exit": 0,
+    "format_exit": 0,
+    "formatted_source_unchanged": true,
+    "tests_after_fix_or_format": false,
+    "other_required_checks": "not all completed at this checkpoint",
+    "archive": "EXECUTION_SKILLS_46540658216.zip",
+    "artifact_bytes": 56259,
+    "artifact_sha256": "d2e2067c337ea4f2db5641e32ec360f88d6af7406de3668843f54ef3ac47799c",
+    "members": 15,
+    "manifest_verified": 14,
+    "execution": {
+      "changed_paths": [],
+      "commands": [
+        {
+          "argv": [
+            "just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-skills-extension",
+            "--retries",
+            "0",
+            "-E",
+            "test(host_roots::tests::repo_ancestry_without_project_marker_does_not_walk_parents)"
+          ],
+          "child_cpu_seconds": 779.05295,
+          "exit_code": 100,
+          "name": "baseline-negative",
+          "wall_seconds": 409.900704808
+        },
+        {
+          "argv": [
+            "just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-skills-extension",
+            "--retries",
+            "0"
+          ],
+          "child_cpu_seconds": 14.414900999999944,
+          "exit_code": 0,
+          "name": "fixed-complete-crate",
+          "wall_seconds": 9.04200503200002
+        },
+        {
+          "argv": [
+            "just",
+            "fix",
+            "-p",
+            "codex-skills-extension"
+          ],
+          "child_cpu_seconds": 311.4268009999999,
+          "exit_code": 0,
+          "name": "scoped-fix",
+          "wall_seconds": 165.965838764
+        },
+        {
+          "argv": [
+            "just",
+            "fmt",
+            "--base",
+            "HEAD^"
+          ],
+          "child_cpu_seconds": 0.50564299999985,
+          "exit_code": 0,
+          "name": "final-format",
+          "wall_seconds": 0.5150896999999759
+        }
+      ],
+      "fixed_after_tools_sha256": "86e86de9fec9c7e3982e6086111d4aaca9f4a5d5edb2d02f09c6a7f7e640b46a",
+      "production_code_changed": false,
+      "status": "completed",
+      "tests_after_fix_or_format": false
+    },
+    "manifest_paths": [
+      "EXECUTION.json",
+      "FINAL_DIFF.patch",
+      "SOURCE.json",
+      "SOURCE_AFTER_TOOLS.rs",
+      "SOURCE_BASELINE.rs",
+      "SOURCE_FIXED.rs",
+      "baseline-negative.json",
+      "baseline-negative.log",
+      "final-format.json",
+      "final-format.log",
+      "fixed-complete-crate.json",
+      "fixed-complete-crate.log",
+      "scoped-fix.json",
+      "scoped-fix.log"
+    ]
+  },
+  "dense_library": {
+    "tested_source": "a755056c3b8d4def860c56834bc3a72398099c8e",
+    "run_id": 46540742400,
+    "job_id": 142278450006,
+    "source_methods": 3,
+    "session_methods": 2,
+    "consumer_methods": 1,
+    "passed": 6,
+    "skipped": 0,
+    "compile_and_test_wall_seconds": 452.843,
+    "test_wall_seconds": 1.847,
+    "artifact_id": 15438055672,
+    "artifact_bytes": 594150,
+    "artifact_sha256": "56f35c833371eb7099d20911535ce8e926ef601ed49999c6ce200eab057a6ef6",
+    "formatted_stack_head": "6bd7fa074846b7f322da618dd7a85d4495e54c72",
+    "formatted_stack_tree": "d78cd1eb819a99e011046532727c0053cb92578a",
+    "post_format_manual_tests": false,
+    "scope": "actual library owner/session/registry/cold/advisory path; not daemon route, authenticated original feature capture, Adopt or payment"
+  },
+  "objective_capture": {
+    "pr": 7731,
+    "initial_source": "bb13bfd78f0da39506ea5ba9862e29d1e3022154",
+    "review_finding": "Optional cache capacity originally propagated an error after RunStart publication and prevented the ordinary task from starting.",
+    "corrected_source": "6e55d53f5b231c2a3d73ba0905c735c25fd8a1f5",
+    "correction": "CapacityRefused is a distinct observed outcome and the primary ObjectiveStart continues; binding/hash/replay failures remain errors.",
+    "execution": "pending exact corrected source",
+    "source_scope": "owner-derived authenticated objective/function bytes, not full external-agent token/tool trace; no encoder or Replay consent"
+  },
+  "router_study": {
+    "engine_pr": 7728,
+    "engine_source": "c000e97dfd2a96623072749e6d1114f58047fd63",
+    "runner_pr": 7730,
+    "runner_source": "b45fc28bf5e6c50aeed01f4c3b23578495ee9957",
+    "run_id": 46542852977,
+    "job_id": 142285784075,
+    "observed_status": "queued",
+    "native_executed": false,
+    "candidates": 56,
+    "modes_per_candidate": 4,
+    "gate": "zero previously-correct old development regressions and >=48/60 new development correct",
+    "original_parent_child_sha_required": true,
+    "independent_final_loaded": false,
+    "scope": "authored topology, trained two-way router, full native cost; no learned-topology or sparse-speed claim"
+  },
+  "hia_64": {
+    "compiler_pr": 7726,
+    "compiler_source": "cbbf9240cdbc42386fbe1e32feb94a626d52dc17",
+    "runner_pr": 7729,
+    "runner_source_short": "278043",
+    "run_id": 46542842215,
+    "job_id": 142285745630,
+    "observed_status": "queued",
+    "inputs": "two actual native parent/child artifacts and fixed first 64 already-used parent training rows",
+    "separate_final_accessed": false,
+    "scope": "wider ABI and batching verification; not a training-speed claim"
+  },
+  "funded_cost": {
+    "pr": 1050,
+    "repository": "TrillionniumFoundation/Trillionnium-Chain",
+    "tested_source": "4100c0ac9f3c42a0df96d8898410e54a81366b02",
+    "run_id": 46540967087,
+    "job_id": 142279210045,
+    "total_tests": 121,
+    "prior_tests_passed": 110,
+    "new_tests_passed": 5,
+    "new_failures": 3,
+    "new_errors": 3,
+    "positive_payload_not_executed_in_six_controls": true,
+    "actual_refusal": "unshare -Urn UID-map EPERM",
+    "namespace_policy_relaxed": false,
+    "existing_native_cost_settlement_path": true,
+    "new_native_paid_test_qualified": false,
+    "payload_startup_dependency_closure_verified": false,
+    "review_finding": "Payload -I -B still executes installed .pth/system sitecustomize. ELF and pyvenv.cfg pins do not cover that startup code; supervisor -I -S qualification is separate."
+  }
+}

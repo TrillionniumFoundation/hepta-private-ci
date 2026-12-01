@@ -15,3 +15,7 @@ The 15 generated TSVs contain **52,996 path/object records** (11,162 Hepta + 41,
 [EXECUTION_NATIVE_RETENTION_46534932207.zip](EXECUTION_NATIVE_RETENTION_46534932207.zip) is the complete second native research artifact: 601,200 bytes; SHA-256 b3a48c084ab9bd2e196d20141fddd9328c7d7bb826664edd8636344baab08d58. Independent readback verified all 319 manifest entries / 320 file members. Native execution passed; **all 7 retention candidates and all 16 weight programs failed the frozen learning gate**, so no new final evaluation, adoption or reward occurred.
 
 This is a checkpoint of continuing work. It does not claim every source line, every device or every end-to-end blocker has been qualified.
+
+## Follow-up checkpoint
+
+[CHECKPOINT_20261201T0020Z.json](CHECKPOINT_20261201T0020Z.json) records the later exact-source 175/175 fixture qualification, the six-method dense library execution, the ordinary-entry capacity bug and correction, and the frozen router/HIA64 jobs that had not yet executed. [EXECUTION_SKILLS_46540658216.zip](EXECUTION_SKILLS_46540658216.zip) preserves the complete latest fixture artifact. These facts update their named components; they do not close the remaining end-to-end blockers.
