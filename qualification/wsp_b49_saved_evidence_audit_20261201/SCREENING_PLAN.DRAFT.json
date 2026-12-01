@@ -1,0 +1,110 @@
+{
+  "schema": "hepta-fit53-b49-finite-certificate-screen-plan-v1",
+  "status": "DRAFT_NOT_AUTHORIZED_OR_EXECUTED_AS_SCIENTIFIC_SCREEN",
+  "purpose": "Authenticate and inspect only the old fit53 strong-B49 hard-margin proxy using fixed support1 and exact-H support2 witnesses; produce no model edit.",
+  "old_source": {
+    "strong_core": "24442e7696f601ca2c72ed2e3eae0fcd67e5ce90",
+    "actual_source": "0f6146c05933447b62cc83e9686bdec146460a8f",
+    "actual_evidence": "5598c8ebd6adaa8c6b535d537626d69d2ea649b6"
+  },
+  "fit": 53,
+  "worlds": 32,
+  "selected_rows": 14413,
+  "proxy_rows": 19060,
+  "free_coordinates": 49,
+  "input_wholepins": {
+    "B49_outer": {
+      "bytes": 1405497,
+      "sha256": "9171e8c9ccff3f0a63a2aca7b6861a07ad86336308bfd03ce8868a627a75678e"
+    },
+    "B49_inner": {
+      "bytes": 1365679,
+      "sha256": "bc68112464812c097da5b83dba04d2140b07537d163231c6e2dbdbc61b136465"
+    },
+    "factorial_outer": {
+      "bytes": 11254846,
+      "sha256": "77e44b45d09c88201b0a3deed8260a59d722643f93d8bb015771eb5a6f6f5b5c"
+    },
+    "factorial_inner": {
+      "bytes": 10977445,
+      "sha256": "86bac9f8ef2ef4640d7fbca7b7cf6e046250da746df114c0fc36eb6a2674d046"
+    },
+    "attainment_outer": {
+      "bytes": 13368828,
+      "sha256": "0301d53bd132cc2ea16fd1aa976094fe41a295c5b34b8c9ce70452955d0f013e"
+    },
+    "H_whole": {
+      "bytes": 9328355,
+      "sha256": "fcc8f34c88e4e3a9dd60b8eb328160ddcfd3d68005921eaf16cd38f35775c5af"
+    },
+    "original_protocol": {
+      "bytes": 412929,
+      "sha256": "adca7eed0c7dc63a5d884fc44f8e8431d7dae56eb44d0566d522eb8dae405d10"
+    },
+    "original_model": {
+      "bytes": 172562,
+      "sha256": "b412cd6743563caaa57d66399c46afdd7394bfd4fe4c964a84e221b3c23ffd24"
+    }
+  },
+  "prerequisite_gate": [
+    "All exact original package/member pins, original32 world ordinals/state-order pins and original H row_start/row_end ranges.",
+    "Whole H is [29215,49]; select exactly14413 historical rows, never use the entire H as the old32 cohort.",
+    "Stream each sign*H row in original SYSTEM order, with exact IEEE sign handling; reconstructed A whole bytes must match dc15b3b75649db6e50fe90a6494302183868e1b445221b9c6cbc89e5737a4e6b.",
+    "Retain original RHS words; its whole payload must match ec96270709726cc64ba78587fb0ccb0dff3f03dbee5db8d6f28d2410bf2d3b72. Do not recompute log1p, margins or RHS.",
+    "Authenticate original Q147 words from the unchanged parent and compute R0_squared exactly as sum(Q_i^2)/4; no model inference.",
+    "Authenticate saved masks, actions, true terminal rewards and source profile before a stronger semantic-label conclusion; zero-truth states cannot be assigned an oracle-required direction."
+  ],
+  "fixed_witness_family": {
+    "single_rows": "All i in original order, lambda=e_i; exact alpha>0 and alpha^2>R0^2*||a_i||^2. Retain strongest squared single-row bound with original-index tie break.",
+    "pairs": "Group by original full392-byte H row; largest b for each sign, original-index tie break; lambda=e_i+e_j; exact A^Tlambda=0 and alpha=b_i+b_j>0.",
+    "structural_annotation": "Within exact-H groups, opposite nonzero oracle terminal preferences can certify the all-terminal-oracle target conflict only with actual source/mask/old-class binding. Keep this theorem separate from proxy inequalities.",
+    "other_supports": false,
+    "nearby_rows": false,
+    "solver_or_multiplier_search": false
+  },
+  "proposed_limits": {
+    "one_execution_only": true,
+    "proxy_rows": 19060,
+    "H_rows": 14413,
+    "columns": 49,
+    "exact_rational_bits": 16384,
+    "finite_scalar_inputs": true,
+    "readback_member_bytes_max": 268435456,
+    "working_memory_target_bytes": 268435456,
+    "output_bytes_max": 8388608,
+    "cooperative_cpu_seconds": 60,
+    "cooperative_wall_seconds": 75,
+    "cost_scope": "These are proposed new-screen limits, not measured runtime or an existing owner qualification. Execution wrapper, full cost and source seal require review before any run."
+  },
+  "outputs": [
+    "Original whole/member/source pins; all input-authentication and row-binding failures.",
+    "Visited-row/group counts, finite exact-arithmetic work counters, completed prefix on a limit or exception.",
+    "Selected exact rational witnesses and original row identities/words sufficient for independent replay; strongest single-row bound and first lexicographic pair contradiction, if any.",
+    "Distinct statuses PROXY_FARKAS_CERTIFICATE, PROXY_ORIGINAL_BALL_EXCLUDED, SEMANTIC_OPPOSITE_TARGET_ALIAS_CERTIFICATE, NO_EXCLUSION_IN_FIXED_FAMILY, or INCOMPLETE/INPUT_BINDING_FAILED.",
+    "Separate explicit scopes for proxy-only, all-terminal-oracle semantic contradiction, and unproved whole F64 policy family.",
+    "A nonzero necessary radius lower bound may remain valid even when it does not exceed R0; report its exact square separately from any exclusion status."
+  ],
+  "no_calls": [
+    "NumPy",
+    "BLAS",
+    "log/exp/tanh",
+    "encoder",
+    "head readout",
+    "graph building",
+    "teacher DP",
+    "policy DP",
+    "gradient",
+    "LP/QP/active-set solver",
+    "new entropy",
+    "candidate serialization",
+    "deployment"
+  ],
+  "history_preserved": [
+    "five old cap abstentions",
+    "old margin and radius",
+    "weak-cell NOT_RUN",
+    "fresh8192 INCOMPLETE and known6592 negative result",
+    "all original archives"
+  ],
+  "remaining_gate": "Plan/source review and an exact executable freeze are still required. No certificate screening was performed by the byte-only audit."
+}
