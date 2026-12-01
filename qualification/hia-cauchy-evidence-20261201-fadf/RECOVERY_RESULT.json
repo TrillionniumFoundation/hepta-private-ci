@@ -1,0 +1,244 @@
+{
+  "artifact_controls": 3,
+  "authority": "DENY_ALL",
+  "counts": {
+    "cold_words": 6976,
+    "hia_first_calls": 5,
+    "hia_positive_forwards": 763,
+    "hia_warm_measured_calls": 25,
+    "hia_warmup_calls": 5,
+    "rust_measured_encoder_forwards": 654,
+    "rust_positive_forwards": 763,
+    "rust_warmup_encoder_forwards": 109,
+    "warm_words": 6976
+  },
+  "frozen_unit_controls": 3,
+  "hia_build_cost": {
+    "child_cpu_seconds": 0.0129659999999987,
+    "self_cpu_seconds": 0.082007,
+    "wall_ns": 122630420
+  },
+  "ingress_controls": 8,
+  "manifest_entries": {
+    "precheck": 394,
+    "qualification": 767
+  },
+  "model_execution": false,
+  "native_controls": 10,
+  "observed_costs": [
+    {
+      "batch": "train-1",
+      "hia_ffi_us_per_row": 122.909,
+      "hia_outer_cost": {
+        "child_cpu_seconds": 0.09037000000000006,
+        "self_cpu_seconds": 0.002772000000000052,
+        "wall_ns": 92943846
+      },
+      "measured_rows": 1,
+      "phase": "cold",
+      "rust_driver_us_per_row": 13.705,
+      "rust_outer_cost": {
+        "child_cpu_seconds": 0.020068000000001973,
+        "self_cpu_seconds": 0.00037999999999999146,
+        "wall_ns": 31838207
+      },
+      "rust_owner_us_per_row": 18.063
+    },
+    {
+      "batch": "train-1",
+      "hia_ffi_us_per_row": 117.1742,
+      "hia_outer_cost": {
+        "child_cpu_seconds": 0.09375500000000869,
+        "self_cpu_seconds": 0.002583000000000002,
+        "wall_ns": 96148527
+      },
+      "measured_rows": 5,
+      "phase": "warm",
+      "rust_driver_us_per_row": 13.4852,
+      "rust_outer_cost": {
+        "child_cpu_seconds": 0.0202899999999957,
+        "self_cpu_seconds": 0.00038599999999999746,
+        "wall_ns": 31871762
+      },
+      "rust_owner_us_per_row": 15.4428
+    },
+    {
+      "batch": "train-8",
+      "hia_ffi_us_per_row": 159.342875,
+      "hia_outer_cost": {
+        "child_cpu_seconds": 0.09334000000000486,
+        "self_cpu_seconds": 0.002656999999999965,
+        "wall_ns": 95829423
+      },
+      "measured_rows": 8,
+      "phase": "cold",
+      "rust_driver_us_per_row": 13.5805,
+      "rust_outer_cost": {
+        "child_cpu_seconds": 0.020677999999989538,
+        "self_cpu_seconds": 0.00041599999999997195,
+        "wall_ns": 31903811
+      },
+      "rust_owner_us_per_row": 15.827125
+    },
+    {
+      "batch": "train-8",
+      "hia_ffi_us_per_row": 112.120225,
+      "hia_outer_cost": {
+        "child_cpu_seconds": 0.09817599999999516,
+        "self_cpu_seconds": 0.0026059999999999417,
+        "wall_ns": 100605333
+      },
+      "measured_rows": 40,
+      "phase": "warm",
+      "rust_driver_us_per_row": 13.487575000000001,
+      "rust_outer_cost": {
+        "child_cpu_seconds": 0.021782000000001744,
+        "self_cpu_seconds": 0.0003869999999999707,
+        "wall_ns": 31865350
+      },
+      "rust_owner_us_per_row": 15.866075
+    },
+    {
+      "batch": "train-32",
+      "hia_ffi_us_per_row": 118.6465,
+      "hia_outer_cost": {
+        "child_cpu_seconds": 0.09430900000000264,
+        "self_cpu_seconds": 0.0029160000000000297,
+        "wall_ns": 97008468
+      },
+      "measured_rows": 32,
+      "phase": "cold",
+      "rust_driver_us_per_row": 13.47221875,
+      "rust_outer_cost": {
+        "child_cpu_seconds": 0.020997000000001265,
+        "self_cpu_seconds": 0.00036000000000002697,
+        "wall_ns": 31806890
+      },
+      "rust_owner_us_per_row": 15.97909375
+    },
+    {
+      "batch": "train-32",
+      "hia_ffi_us_per_row": 112.75515,
+      "hia_outer_cost": {
+        "child_cpu_seconds": 0.11229500000000314,
+        "self_cpu_seconds": 0.0028850000000000264,
+        "wall_ns": 114996123
+      },
+      "measured_rows": 160,
+      "phase": "warm",
+      "rust_driver_us_per_row": 13.769881250000001,
+      "rust_outer_cost": {
+        "child_cpu_seconds": 0.026149999999994122,
+        "self_cpu_seconds": 0.0003489999999999327,
+        "wall_ns": 31809846
+      },
+      "rust_owner_us_per_row": 15.99184375
+    },
+    {
+      "batch": "train-64",
+      "hia_ffi_us_per_row": 112.03965625,
+      "hia_outer_cost": {
+        "child_cpu_seconds": 0.097529999999999,
+        "self_cpu_seconds": 0.003367000000000009,
+        "wall_ns": 100716710
+      },
+      "measured_rows": 64,
+      "phase": "cold",
+      "rust_driver_us_per_row": 13.658390625,
+      "rust_outer_cost": {
+        "child_cpu_seconds": 0.022489000000000203,
+        "self_cpu_seconds": 0.0004129999999999967,
+        "wall_ns": 31885988
+      },
+      "rust_owner_us_per_row": 15.89796875
+    },
+    {
+      "batch": "train-64",
+      "hia_ffi_us_per_row": 112.58405312500001,
+      "hia_outer_cost": {
+        "child_cpu_seconds": 0.13690499999999872,
+        "self_cpu_seconds": 0.003569999999999962,
+        "wall_ns": 140294156
+      },
+      "measured_rows": 320,
+      "phase": "warm",
+      "rust_driver_us_per_row": 14.153475,
+      "rust_outer_cost": {
+        "child_cpu_seconds": 0.033455000000003565,
+        "self_cpu_seconds": 0.0004590000000000427,
+        "wall_ns": 63994420
+      },
+      "rust_owner_us_per_row": 16.36856875
+    },
+    {
+      "batch": "synthetic-4",
+      "hia_ffi_us_per_row": 118.23775,
+      "hia_outer_cost": {
+        "child_cpu_seconds": 0.09154800000000307,
+        "self_cpu_seconds": 0.0025660000000000682,
+        "wall_ns": 93941448
+      },
+      "measured_rows": 4,
+      "phase": "cold",
+      "rust_driver_us_per_row": 13.558,
+      "rust_outer_cost": {
+        "child_cpu_seconds": 0.020167999999998187,
+        "self_cpu_seconds": 0.00034199999999995345,
+        "wall_ns": 31817160
+      },
+      "rust_owner_us_per_row": 16.6005
+    },
+    {
+      "batch": "synthetic-4",
+      "hia_ffi_us_per_row": 113.84094999999999,
+      "hia_outer_cost": {
+        "child_cpu_seconds": 0.09502799999999922,
+        "self_cpu_seconds": 0.0029239999999999267,
+        "wall_ns": 97715825
+      },
+      "measured_rows": 20,
+      "phase": "warm",
+      "rust_driver_us_per_row": 13.87635,
+      "rust_outer_cost": {
+        "child_cpu_seconds": 0.021132000000001483,
+        "self_cpu_seconds": 0.0003509999999999902,
+        "wall_ns": 31844240
+      },
+      "rust_owner_us_per_row": 15.945549999999999
+    }
+  ],
+  "original_crate_passed": 239,
+  "original_crate_skipped": 0,
+  "owner_controls": 8,
+  "recovery_wall_ns": 212916483,
+  "runner_cost_through_success_marker": {
+    "child_cpu_seconds": 85.065038,
+    "self_cpu_seconds": 0.639263,
+    "wall_ns": 57927233441
+  },
+  "rust_build_cost": {
+    "argv": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "codex-hepta-neuron",
+      "--example",
+      "hia_cauchy_encoder_probe",
+      "--target-dir",
+      "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target"
+    ],
+    "child_cpu_seconds": 40.661557,
+    "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs",
+    "name": "rust-build",
+    "pid": 2965,
+    "returncode": 0,
+    "self_cpu_seconds": 0.029034000000000004,
+    "status": "completed",
+    "timeout_seconds": 1200,
+    "wall_ns": 26931761401
+  },
+  "schema": "hepta.research.cauchy-recovery.v1",
+  "status": "passed"
+}
