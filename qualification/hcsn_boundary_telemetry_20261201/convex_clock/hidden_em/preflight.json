@@ -1,0 +1,52 @@
+{
+  "schema": "hcsn-hidden-two-phase-em-v1",
+  "source_sha256": "874b98985c73c3a3088edf32d1a97edd7106609aaed89eaa3e876ab64c6f2f57",
+  "native_source_sha256": {
+    "native_graph.py": "512e99e76287eb5b24c2d588036696d63db8c35f0e922040a74b0daadbb3d63b",
+    "native_contract.py": "ae1671e741e1aa070e6bcd964c093972b08b6da12b2c912379d6d599634d42ef"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "constants": {
+    "h1": 0.35,
+    "h2": 1.0,
+    "sigma1": 0.7,
+    "sigma2": 0.6,
+    "ridge": 0.001,
+    "ntrain": 48,
+    "nheld": 64,
+    "max_em": 80,
+    "method_seconds_budget": 180.0,
+    "seeds": [
+      63001,
+      63017,
+      63029
+    ]
+  },
+  "observed_training_only": true,
+  "latent_y_not_returned_by_simulator": true,
+  "import_seconds": 0.39698516800035577,
+  "preflight": {
+    "seconds": 0.1591468659999009,
+    "mass_error": 2.220446049250313e-16,
+    "score_finite_difference_error": 1.2135598081997045e-11,
+    "strict_quadrature_objective_error": 0.0,
+    "em_descent_bound_margin": 0.09615101004179938,
+    "diagnostics": {
+      "objective_calls": 14,
+      "quad_calls": 28,
+      "integrand_evaluations": 5460,
+      "quad_refinements": 0,
+      "max_normalized_quad_error": 5.127234890376585e-10,
+      "native_price_seconds": 0.01955054900417963,
+      "price_cache_hits": 4844,
+      "price_cache_misses": 238
+    }
+  },
+  "runs": [],
+  "elapsed_seconds": 0.5678013910001027
+}
