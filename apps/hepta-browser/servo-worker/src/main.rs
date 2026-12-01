@@ -160,6 +160,22 @@ impl DocumentIdentity {
     }
 }
 
+// Only the private initial state may navigate without an observed document.
+fn navigation_source_matches(
+    page_generation: u64,
+    document: Option<&DocumentIdentity>,
+    payload: &Value,
+) -> bool {
+    match document {
+        Some(document) => document.matches(payload),
+        None => {
+            page_generation == 0
+                && payload.get("pageGeneration").and_then(Value::as_u64) == Some(0)
+                && payload.get("documentDigest").is_some_and(Value::is_null)
+        }
+    }
+}
+
 struct Browser {
     servo: Servo,
     context: Rc<SoftwareRenderingContext>,
@@ -277,7 +293,7 @@ impl Browser {
             .and_then(Value::as_str)
             .ok_or_else(|| "typedAction.kind must be a string".to_string())?;
         let (receipt, pending_navigation) = match kind {
-            "navigate" => self.navigate(action)?,
+            "navigate" => self.navigate(action, &frame.payload)?,
             "click" => (
                 self.fixed_script(fixed_click(action)?, kind, &frame.payload)?,
                 None,
@@ -314,6 +330,7 @@ impl Browser {
     fn navigate(
         &mut self,
         action: &Map<String, Value>,
+        payload: &Value,
     ) -> Result<(Value, Option<PendingNavigation>), String> {
         let target = action
             .get("url")
@@ -325,9 +342,26 @@ impl Browser {
         if !self.allowed_origins.contains(&target_origin) {
             return Ok((failed("navigate", "origin_not_allowed"), None));
         }
+        if payload.get("destinationOrigin").and_then(Value::as_str) != Some(target_origin.as_str())
+        {
+            return Ok((
+                failed("navigate", "destination_origin_does_not_match_navigation"),
+                None,
+            ));
+        }
         self.pump();
         if !self.current_load_is_complete() {
             return Ok((failed("navigate", "navigation_in_progress"), None));
+        }
+        let document = self
+            .current_document()
+            .ok()
+            .filter(|document| self.allowed_origins.contains(&document.origin));
+        if !navigation_source_matches(self.page_generation, document.as_ref(), payload) {
+            return Ok((
+                failed("navigate", "source_document_identity_mismatch"),
+                None,
+            ));
         }
         let load_revision = self
             .load_revision
@@ -924,7 +958,7 @@ fn is_digest(value: &str) -> bool {
 mod navigation_tests {
     use super::{
         DocumentIdentity, NavigationObservation, PendingNavigation, bind_fixed_script, fixed_click,
-        fixed_focus, fixed_scroll, fixed_type,
+        fixed_focus, fixed_scroll, fixed_type, navigation_source_matches,
     };
     use serde_json::json;
     use url::Url;
@@ -958,6 +992,32 @@ mod navigation_tests {
                 ),
             );
         }
+    }
+
+    #[test]
+    fn navigation_requires_the_observed_source_except_at_bootstrap() {
+        let url = Url::parse("https://example.test/form").expect("test URL");
+        let old = DocumentIdentity::new(url.clone(), 3, 8).expect("HTTP document");
+        let current = DocumentIdentity::new(url, 3, 9).expect("reloaded document");
+        let bootstrap = json!({"pageGeneration":0,"documentDigest":null});
+        assert!(navigation_source_matches(0, None, &bootstrap));
+        assert!(!navigation_source_matches(
+            0,
+            None,
+            &json!({"pageGeneration":0})
+        ));
+        assert!(!navigation_source_matches(3, Some(&current), &bootstrap));
+        assert!(!navigation_source_matches(3, None, &bootstrap));
+        assert!(!navigation_source_matches(
+            3,
+            Some(&current),
+            &json!({"pageGeneration":3,"documentDigest":old.digest}),
+        ));
+        assert!(navigation_source_matches(
+            3,
+            Some(&current),
+            &json!({"pageGeneration":3,"documentDigest":current.digest}),
+        ));
     }
 
     #[test]
