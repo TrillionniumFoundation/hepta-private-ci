@@ -1,0 +1,74 @@
+{
+  "scope": "known-noise first-passage loss; fixed exact features and coefficient rounding only",
+  "evaluations": "float64 with adaptive mpmath survival-cancellation fallback; no outward-rounded arithmetic or hardware speed measurement",
+  "source_sha256": "d76e95dad7751b480d9d70256220c629a1395e9a166e5d51463f2ed9f4dc8f16",
+  "independent_checks": {
+    "boxes": 256,
+    "interior_samples_per_box": 129,
+    "independent_minimum_error": 8.881784197001252e-16,
+    "maximum_enclosure_violation": 0.0,
+    "cancellation_regressions": [
+      {
+        "margin": 1.0,
+        "drift": -10.0,
+        "loss": 45.35057222341171,
+        "reference": 45.35057222341172,
+        "absolute_error": 7.105427357601002e-15
+      },
+      {
+        "margin": 0.01,
+        "drift": -50.0,
+        "loss": 1262.156255834201,
+        "reference": 1262.1562558340006,
+        "absolute_error": 2.0031620806548744e-10
+      },
+      {
+        "margin": 1e-12,
+        "drift": -2.0,
+        "loss": 31.70665745928372,
+        "reference": 31.70665745928372,
+        "absolute_error": 0.0
+      },
+      {
+        "margin": 1e-20,
+        "drift": 1.0,
+        "loss": 45.27852846047166,
+        "reference": 45.27852846047166,
+        "absolute_error": 0.0
+      },
+      {
+        "margin": 1e-40,
+        "drift": 1.0,
+        "loss": 91.33023032035257,
+        "reference": 91.33023032035257,
+        "absolute_error": 0.0
+      }
+    ]
+  },
+  "representation": [
+    {
+      "bits": 4,
+      "records": 4096,
+      "event_rows": 2025,
+      "fixed_feature_design_sha256": "afd93b2451552314d56f7c667167a570689aafcee0c89d204fda4b2a6774077a",
+      "distance_step": 0.4135889648566489,
+      "drift_step": 0.22689957258045743,
+      "maximum_actual_nll_change": 2.210144425160675,
+      "mean_actual_nll_change": 0.04976092746162311,
+      "mean_worst_case_absolute_nll_bound": 0.33860455866536465,
+      "maximum_enclosure_violation": 0.0
+    },
+    {
+      "bits": 8,
+      "records": 4096,
+      "event_rows": 2025,
+      "fixed_feature_design_sha256": "afd93b2451552314d56f7c667167a570689aafcee0c89d204fda4b2a6774077a",
+      "distance_step": 0.02279624215745309,
+      "drift_step": 0.012506275654040961,
+      "maximum_actual_nll_change": 0.15963529770145257,
+      "mean_actual_nll_change": 0.004263494322734509,
+      "mean_worst_case_absolute_nll_bound": 0.01560462938458224,
+      "maximum_enclosure_violation": 0.0
+    }
+  ]
+}
