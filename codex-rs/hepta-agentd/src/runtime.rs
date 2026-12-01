@@ -79,6 +79,7 @@ pub async fn run(
     let intuition_policy_host = config.intuition_policy_host();
     let intelligence_product = config.intelligence_product_runner();
     let intelligence_invocation = config.intelligence_invocation_provider();
+    let objective_input_owner = config.objective_input_owner();
     let (identity, registry, writer_lock) = config.into_parts();
     let _writer_lock = writer_lock;
     let federation_owner_layouts = registry
@@ -114,6 +115,12 @@ pub async fn run(
     if let Some(provider) = intelligence_invocation {
         state.intelligence_invocation.set(provider).map_err(|_| {
             AgentdError::Invalid("intelligence invocation provider already attached".to_string())
+        })?;
+    }
+    if let Some(owner) = objective_input_owner {
+        owner.require_identity(&identity)?;
+        state.objective_input_owner.set(owner).map_err(|_| {
+            AgentdError::Invalid("objective input owner already attached".to_string())
         })?;
     }
     if let Some(current) = retrieval_context {

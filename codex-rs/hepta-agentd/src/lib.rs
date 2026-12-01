@@ -56,6 +56,9 @@ pub mod test_support;
 mod topology_plasticity_host;
 
 pub use authbus_ingress::authbus_text_claims;
+pub use objective_runtime::AgentdObjectiveInputOwnerV1;
+pub use objective_runtime::AgentdObservedObjectiveInputV1;
+pub use objective_runtime::ObjectiveInputCapacityV1;
 pub use browser_servo::BrowserFinalUseInvocation;
 pub use browser_servo::BrowserServoCall;
 pub use browser_servo::BrowserServoError;
