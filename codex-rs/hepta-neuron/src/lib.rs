@@ -16,6 +16,7 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
 mod deletion;
+pub mod hcsn_shadow_readout;
 mod inference_control;
 mod journal;
 mod journal_lock;

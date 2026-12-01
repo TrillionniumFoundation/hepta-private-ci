@@ -1,0 +1,756 @@
+diff --git a/codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs b/codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs
+new file mode 100644
+index 000000000..f6c841a3f
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs
+@@ -0,0 +1,371 @@
++//! Read-only qualification of the seven-feature HCSN streaming ridge head.
++//! The trusted host must supply its independent scope and artifact pins.
++//! Feature generation, candidate adoption and effect dispatch are outside this API.
++
++use codex_hepta_types::{AuthorityPosture, Digest32};
++use serde::Deserialize;
++use serde_json::Value;
++
++/// These labels are serialized in the graph even for the legacy observation entry point.
++const GRAPH_PHYSICAL_LABELS: [&str; 7] = [
++    "expected_event_count",
++    "marked_event_count_0",
++    "marked_event_count_1",
++    "first_event_probability",
++    "margin",
++    "occupation_rate",
++    "continuation_value",
++];
++
++/// Both laws are present in the pinned source tree. The ridge producer uses the first.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum ObservationLaw {
++    LegacyStepInitialActiveRisk,
++    PhysicalStepFullPopulationRisk,
++}
++
++/// Identity of the graph, frozen state and actual entry point which produced a row.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct FeatureOrigin {
++    pub graph: Digest32,
++    pub base_checkpoint: Digest32,
++    pub observation_law: ObservationLaw,
++}
++
++/// These hashes come from independently retained training and publication receipts.
++#[derive(Clone, Copy, Debug)]
++pub struct ReadoutScope {
++    pub artifact: Digest32,
++    pub contract: Digest32,
++    pub origin: FeatureOrigin,
++    pub support: Digest32,
++    pub request: Digest32,
++}
++
++#[derive(Clone, Copy, Debug)]
++/// Ordered outputs of BatchedFlow.step, including the immediate wall jump in first risk.
++pub struct FrozenFlowRow {
++    pub expected_event_count: f64,
++    pub marked_event_count: [f64; 2],
++    pub initial_active_first_risk: f64,
++    pub margin: f64,
++    pub occupation_rate: f64,
++    pub continuation_value: f64,
++}
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum ReadoutError {
++    Size,
++    Identity,
++    Schema,
++    Geometry,
++    FrozenFlow,
++    NonFinite,
++}
++
++#[derive(Debug, Deserialize, PartialEq, Eq)]
++#[serde(deny_unknown_fields)]
++struct Tensor {
++    shape: Vec<usize>,
++    bits: Vec<u64>,
++}
++
++impl Tensor {
++    fn values<const N: usize>(&self, shape: &[usize]) -> Result<[f64; N], ReadoutError> {
++        let bits: &[u64; N] = self
++            .bits
++            .as_slice()
++            .try_into()
++            .map_err(|_| ReadoutError::Geometry)?;
++        if self.shape != shape {
++            return Err(ReadoutError::Geometry);
++        }
++        let values = bits.map(f64::from_bits);
++        if values.iter().all(|v| v.is_finite()) {
++            Ok(values)
++        } else {
++            Err(ReadoutError::NonFinite)
++        }
++    }
++}
++
++#[derive(Debug, Deserialize, PartialEq, Eq)]
++#[serde(deny_unknown_fields)]
++struct Flow {
++    #[serde(rename = "drive.bias")]
++    drive_bias: Tensor,
++    #[serde(rename = "drive.weight")]
++    drive_weight: Tensor,
++    #[serde(rename = "writer.bias")]
++    writer_bias: Tensor,
++    #[serde(rename = "writer.weight")]
++    writer_weight: Tensor,
++}
++
++impl Flow {
++    fn validate(&self) -> Result<(), ReadoutError> {
++        self.drive_bias.values::<1>(&[1])?;
++        self.drive_weight.values::<2>(&[1, 2])?;
++        self.writer_bias.values::<2>(&[2])?;
++        self.writer_weight.values::<4>(&[2, 2])?;
++        Ok(())
++    }
++}
++
++#[derive(Debug, Deserialize)]
++#[serde(deny_unknown_fields)]
++struct Head {
++    bias: Tensor,
++    weight: Tensor,
++}
++
++#[derive(Debug, Deserialize)]
++#[serde(deny_unknown_fields)]
++struct Artifact {
++    flow: Flow,
++    readout: Head,
++}
++
++fn json_digest(mut value: Value) -> Result<Digest32, ReadoutError> {
++    value.sort_all_objects();
++    serde_json::to_vec(&value)
++        .map(|v| Digest32::of_bytes(&v))
++        .map_err(|_| ReadoutError::Schema)
++}
++
++fn matches(value: &Value, pin: Digest32) -> bool {
++    value.as_str().and_then(|s| s.parse::<Digest32>().ok()) == Some(pin)
++}
++
++fn exact_keys(value: &Value, keys: &[&str]) -> bool {
++    value
++        .as_object()
++        .is_some_and(|o| o.len() == keys.len() && keys.iter().all(|k| o.contains_key(*k)))
++}
++
++fn put_id(buf: &mut Vec<u8>, value: &Value) -> Result<(), ReadoutError> {
++    let id = value
++        .as_str()
++        .filter(|s| !s.is_empty())
++        .ok_or(ReadoutError::Schema)?;
++    let len = u32::try_from(id.len()).map_err(|_| ReadoutError::Size)?;
++    buf.extend_from_slice(&len.to_be_bytes());
++    buf.extend_from_slice(id.as_bytes());
++    Ok(())
++}
++
++fn put_digest(buf: &mut Vec<u8>, value: &Value) -> Result<(), ReadoutError> {
++    let pin = value
++        .as_str()
++        .and_then(|s| s.parse::<Digest32>().ok())
++        .filter(|s| !s.is_zero())
++        .ok_or(ReadoutError::Identity)?;
++    buf.extend_from_slice(pin.as_array());
++    Ok(())
++}
++
++/// Wire identity from the #7149 HcsnStreamingUpdatePortV1 producer.
++fn request_digest(v: &Value) -> Result<Digest32, ReadoutError> {
++    let scope = &v["scope"];
++    let budget = &v["budget"];
++    let budget_keys = [
++        "maximum_dataset_bytes",
++        "maximum_steps",
++        "maximum_elapsed_micros",
++        "maximum_working_bytes",
++    ];
++    if !exact_keys(
++        v,
++        &[
++            "proposal_id",
++            "scope",
++            "base_bundle_digest",
++            "source_frontier",
++            "dataset_digest",
++            "dataset_bytes",
++            "credit_profile_digest",
++            "trainable_mask_digest",
++            "trainable_parameters",
++            "from_generation",
++            "candidate_generation",
++            "budget",
++        ],
++    ) || !exact_keys(
++        scope,
++        &["agent_id", "cell_id", "run_id", "principal_digest"],
++    ) || !exact_keys(budget, &budget_keys)
++        || v["trainable_parameters"] != serde_json::json!(["readout.bias", "readout.weight"])
++    {
++        return Err(ReadoutError::Schema);
++    }
++    let mut domain = b"hepta.cell.scope.v1".to_vec();
++    for field in ["agent_id", "cell_id", "run_id"] {
++        put_id(&mut domain, &scope[field])?;
++    }
++    put_digest(&mut domain, &scope["principal_digest"])?;
++    let mut encoded = b"hepta.hcsn.streaming-update-request.v1\0".to_vec();
++    put_id(&mut encoded, &v["proposal_id"])?;
++    encoded.extend_from_slice(Digest32::of_bytes(&domain).as_array());
++    for k in [
++        "base_bundle_digest",
++        "source_frontier",
++        "dataset_digest",
++        "credit_profile_digest",
++        "trainable_mask_digest",
++    ] {
++        put_digest(&mut encoded, &v[k])?;
++    }
++    for number in ["dataset_bytes", "from_generation", "candidate_generation"]
++        .iter()
++        .map(|k| &v[*k])
++        .chain(budget_keys.iter().map(|k| &budget[*k]))
++    {
++        let n = number
++            .as_u64()
++            .filter(|n| *n > 0)
++            .ok_or(ReadoutError::Schema)?;
++        encoded.extend_from_slice(&n.to_be_bytes());
++    }
++    encoded.extend_from_slice(&2u64.to_be_bytes());
++    for id in v["trainable_parameters"]
++        .as_array()
++        .ok_or(ReadoutError::Schema)?
++    {
++        put_id(&mut encoded, id)?;
++    }
++    Ok(Digest32::of_bytes(&encoded))
++}
++
++#[derive(Debug)]
++pub struct HcsnShadowReadoutV1 {
++    origin: FeatureOrigin,
++    weight: [f64; 7],
++    bias: f64,
++}
++
++impl HcsnShadowReadoutV1 {
++    /// Load the original producer's payload against the presealed flow contract.
++    pub fn load(
++        artifact: &[u8],
++        contract: &[u8],
++        scope: ReadoutScope,
++    ) -> Result<Self, ReadoutError> {
++        if artifact.is_empty()
++            || artifact.len() > 4096
++            || contract.is_empty()
++            || contract.len() > 65536
++        {
++            return Err(ReadoutError::Size);
++        }
++        if [
++            scope.artifact,
++            scope.contract,
++            scope.origin.graph,
++            scope.origin.base_checkpoint,
++            scope.support,
++            scope.request,
++        ]
++        .iter()
++        .any(|p| p.is_zero())
++            || Digest32::of_bytes(artifact) != scope.artifact
++            || Digest32::of_bytes(contract) != scope.contract
++        {
++            return Err(ReadoutError::Identity);
++        }
++        let c: Value = serde_json::from_slice(contract).map_err(|_| ReadoutError::Schema)?;
++        let graph = &c["graph"];
++        let base = &c["base"];
++        let origin = scope.origin;
++        if !matches(&c["graph_digest"], origin.graph)
++            || !matches(
++                &c["binding"]["base_checkpoint_digest"],
++                origin.base_checkpoint,
++            )
++            || !matches(&c["binding"]["request_digest"], scope.request)
++            || [
++                &c["support"],
++                &c["request"]["dataset_digest"],
++                &c["binding"]["dataset_digest"],
++            ]
++            .iter()
++            .any(|d| !matches(d, scope.support))
++            || request_digest(&c["request"])? != scope.request
++            || json_digest(graph.clone())? != origin.graph
++            || json_digest(serde_json::json!({"base":base,"basis":graph}))?
++                != origin.base_checkpoint
++        {
++            return Err(ReadoutError::Identity);
++        }
++        let names: [String; 7] = serde_json::from_value(graph["ordered_physical_features"].clone())
++            .map_err(|_| ReadoutError::Schema)?;
++        let aliases: [String; 7] = serde_json::from_value(graph["ordered_features"].clone())
++            .map_err(|_| ReadoutError::Schema)?;
++        if origin.observation_law != ObservationLaw::LegacyStepInitialActiveRisk
++            || graph["source_sha256"]["qualification/hcsn_streaming/backend.py"]
++                != "da220cea8c907d041c86c001e56f4404a74d8121e089685661e7db8167735940"
++            || graph["source_sha256"]["qualification/hcsn_adaptive/batched_flow.py"]
++                != "6910d146a9138ae5a109285a5c68102c870a248b1f69fe93f0b55c7789348495"
++            || names != GRAPH_PHYSICAL_LABELS
++            || aliases
++                != [
++                    "event",
++                    "content_0",
++                    "content_1",
++                    "risk",
++                    "margin",
++                    "occupation",
++                    "call",
++                ]
++            || graph["dtype"] != "cpu.float64"
++            || graph["config"]["input_size"] != 2
++            || graph["config"]["content_size"] != 2
++        {
++            return Err(ReadoutError::Geometry);
++        }
++        let payload: Artifact =
++            serde_json::from_slice(artifact).map_err(|_| ReadoutError::Schema)?;
++        let reference: Flow =
++            serde_json::from_value(base["flow"].clone()).map_err(|_| ReadoutError::Schema)?;
++        if payload.flow != reference {
++            return Err(ReadoutError::FrozenFlow);
++        }
++        payload.flow.validate()?;
++        let head = payload.readout;
++        Ok(Self {
++            origin,
++            weight: head.weight.values(&[1, 7])?,
++            bias: head.bias.values::<1>(&[1])?[0],
++        })
++    }
++
++    pub fn authority(&self) -> AuthorityPosture {
++        AuthorityPosture::DENY_ALL
++    }
++
++    /// Scores native FP64 legacy step features. The fourth column is the upfront wall
++    /// jump plus first-event risk from the initially active part of the population.
++    pub fn predict(&self, origin: FeatureOrigin, row: FrozenFlowRow) -> Result<f64, ReadoutError> {
++        if origin != self.origin {
++            return Err(ReadoutError::Identity);
++        }
++        let x = [
++            row.expected_event_count,
++            row.marked_event_count[0],
++            row.marked_event_count[1],
++            row.initial_active_first_risk,
++            row.margin,
++            row.occupation_rate,
++            row.continuation_value,
++        ];
++        let y = self
++            .weight
++            .iter()
++            .zip(x)
++            .fold(self.bias, |acc, (w, v)| acc + w * v);
++        if y.is_finite() {
++            Ok(y)
++        } else {
++            Err(ReadoutError::NonFinite)
++        }
++    }
++}
+diff --git a/codex-rs/hepta-neuron/src/lib.rs b/codex-rs/hepta-neuron/src/lib.rs
+index 6771c1225..654e3de89 100644
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -16,6 +16,7 @@ use codex_hepta_types::Generation;
+ use codex_hepta_types::StableId;
+ 
+ mod deletion;
++pub mod hcsn_shadow_readout;
+ mod inference_control;
+ mod journal;
+ mod journal_lock;
+diff --git a/codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-artifact.json b/codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-artifact.json
+new file mode 100644
+index 000000000..e116a688c
+--- /dev/null
++++ b/codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-artifact.json
+@@ -0,0 +1 @@
++{"flow":{"drive.bias":{"shape":[1],"bits":[4596092366033675517]},"drive.weight":{"shape":[1,2],"bits":[4590366980558613285,13813944630560339824]},"writer.bias":{"shape":[2],"bits":[4602499358730528045,13822610848729272852]},"writer.weight":{"shape":[2,2],"bits":[13807119993001337966,13820733928195815176,13825388068057623677,4602799479926751049]}},"readout":{"bias":{"shape":[1],"bits":[13828877004759086266]},"weight":{"shape":[1,7],"bits":[13806006065707727597,13798968829702470812,4570214945479749319,13806006030815645423,13821548678775165896,4584693566390964745,4607159234613792872]}}}
+\ No newline at end of file
+diff --git a/codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-contract.json b/codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-contract.json
+new file mode 100644
+index 000000000..0a03afb1d
+--- /dev/null
++++ b/codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-contract.json
+@@ -0,0 +1 @@
++{"base":{"boundary":{"bits":[0,0],"shape":[2]},"density":{"bits":[0,4606281698874543308,4591870180066957728,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4606281698874543308,4591870180066957728,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"shape":[2,3,7]},"flow":{"drive.bias":{"bits":[4596092366033675517],"shape":[1]},"drive.weight":{"bits":[4590366980558613285,13813944630560339824],"shape":[1,2]},"writer.bias":{"bits":[4602499358730528045,13822610848729272852],"shape":[2]},"writer.weight":{"bits":[13807119993001337966,13820733928195815176,13825388068057623677,4602799479926751049],"shape":[2,2]}},"initial_time_micros":0,"readout":{"bias":{"bits":[4598818385696226308],"shape":[1]},"weight":{"bits":[13822080573864389701,4593902155942042251,4599628992671897975,4592527409716890126,13823450453260317195,4590997939532231715,13822086310031515299],"shape":[1,7]}}},"binding":{"backend_state_schema_digest":"9c8d2ffc80f8a6c17248a18bcb8c4835b70efc2d79de2ed452cd6751d9447a0f","base_checkpoint_digest":"cfa0bb0d36956be45493263e34d3020b48a84f364f8a1d554d3beec65f4770e5","code_digest":"b4038906a2a580486c708dd7b88e4fb434692d1af76dbd6c94e06fb83f13f055","dataset_digest":"8e5aa7ea31bbb47c5d5f3a3bfcc60a7a1fd2f37f500c758629c320b30bac2926","learning_rule_digest":"831365a3bc276ff18fdc9f3f564f7cce2689b39e42fefa5800b83bf0fa133277","parameter_mask_digest":"8790abacbf7915c56842d311f6b1b658f025d8043ea847a94a5ee87ee8d1db84","request_digest":"16e61359d74386601a069a6ca2b07cf3ad061220cae4493eb443236eaca306c2","runtime_digest":"75b969d82b72dd7cc3d48f268f93d9c3d993c1ca7d20ccdc366d047bb261de81"},"graph":{"buffers":{"centers":{"bits":[4598175219545276416,4604930618986332160,4608308318706860032,4610560118520545280],"shape":[4]},"edges":{"bits":[0,4602678819172646912,4607182418800017408,4609434218613702656,4611686018427387904],"shape":[5]},"reset":{"bits":[0,4606281698874543308,4591870180066957728,0],"shape":[4]}},"config":{"base_drift":-0.15,"bins":4,"boundary_limit":4.0,"content_size":2,"discount":0.25,"drift_limit":4.0,"drift_scale":0.8,"dt":0.1,"extent":2.0,"gain":0.5,"input_size":2,"maintenance":0.2,"max_batch":256,"refractory":0.2,"reset_margin":0.8,"sigma":0.35,"spike_cost":0.05,"stages":2,"transport_precision":"float64","upper_mode":"absorbing","write_fraction":0.35},"dataset_encoding":"little-endian f64; per tick 4 inputs then 2 wall values then 2 labels","dtype":"cpu.float64","ordered_features":["event","content_0","content_1","risk","margin","occupation","call"],"ordered_physical_features":["expected_event_count","marked_event_count_0","marked_event_count_1","first_event_probability","margin","occupation_rate","continuation_value"],"sampling":"two 2-row batches; durations 25000 and 50000 microseconds; right-endpoint output","source_sha256":{"qualification/hcsn_adaptive/__init__.py":"c37db704e4d83d9d92fe8964017d637912399357329676e9fa7ece896aa908c4","qualification/hcsn_adaptive/batched_flow.py":"6910d146a9138ae5a109285a5c68102c870a248b1f69fe93f0b55c7789348495","qualification/hcsn_adaptive/budget.py":"5906df0d47ef07c415b7b8b3646c4964c85e7e27c0d5db8d58f311be8306e9c2","qualification/hcsn_adaptive/finite_control.py":"5410243f27c886c332f53b7d36b50724044a15307dcd34f7fcca6c2dbce4dc4e","qualification/hcsn_adaptive/flow_semantics.py":"7426362010c6eb808a5072ceda4531f6238c3ff3db8ca0cfe541c9ded5fc0a0b","qualification/hcsn_adaptive/impulse_execution.py":"9762d40383607989b3f1af4e6468ab9b56703ee7e9a688d1208060c885fc6d88","qualification/hcsn_streaming/__init__.py":"1f06279d00e50060dd05284775690ffa38a3404eb82a75afd00641fb64f8f306","qualification/hcsn_streaming/backend.py":"da220cea8c907d041c86c001e56f4404a74d8121e089685661e7db8167735940","qualification/hcsn_streaming/backend_tests.py":"8a18b52ae60867d489b273f3c520b503f2886d682f913061b2a6b1927437ffaf","qualification/hcsn_streaming/request.py":"641dda5e01dd4bbbf8cb0e3a8e7be710a34819ab26c60f0078712801980d88b8","qualification/hcsn_training/__init__.py":"6b32a890838e811a36ce3e2c5e430e31f0ad7d2f8c84078f6139402d4f466806","qualification/hcsn_training/population_generator.py":"a41e840088282586545b4f84cccbbf0fe22471dd158b45283cda8002fc25d876"}},"graph_digest":"10cb32ee16ff7729f38d1841448e05cd76667b244dcd2d6d5d0f9b71e0157dad","held_episodes":12,"held_seed":811044,"holdout":"6a473a3db666538acfa0a7288b314414c7d755be45bb8a67edebba24d8b7c36d","request":{"base_bundle_digest":"1e6ed65d77d6364eeaed5a745ba5c4985ae2b700dd85d7cf7f027bdf294a33fc","budget":{"maximum_dataset_bytes":1024,"maximum_elapsed_micros":300000000,"maximum_steps":1,"maximum_working_bytes":2000000000},"candidate_generation":2,"credit_profile_digest":"ecc4873a1694eb0de0b33d68f0df091d6816127c1422266399700d02599a8628","dataset_bytes":128,"dataset_digest":"8e5aa7ea31bbb47c5d5f3a3bfcc60a7a1fd2f37f500c758629c320b30bac2926","from_generation":1,"proposal_id":"streaming-ridge-proposal","scope":{"agent_id":"agent","cell_id":"cell","principal_digest":"69e03750027e6b1e9f95bd21d227613c0024ec799ebfb7fe281371e1153f9bda","run_id":"run1"},"source_frontier":"c7575274a20d035b5a72baa824b2b6f8fcc29ab184bd322947dd27b6168ab1aa","trainable_mask_digest":"67df28b40f0ca0f97be0ff50ce7744cdc51ef9105dbcca2a46a4cc380a6c0c87","trainable_parameters":["readout.bias","readout.weight"]},"runtime":{"machine":"x86_64","numpy":"2.3.5","python":"3.12.14","torch":"2.9.1+cpu"},"support":"8e5aa7ea31bbb47c5d5f3a3bfcc60a7a1fd2f37f500c758629c320b30bac2926","support_seed":811043,"training_episodes":1}
+diff --git a/codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-rows.json b/codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-rows.json
+new file mode 100644
+index 000000000..ab121cec2
+--- /dev/null
++++ b/codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-rows.json
+@@ -0,0 +1,50 @@
++[
++  [4570055427394834397,4556924969309617143,13778806350929627918,4570055427139590516,4599474374878350293,4607167024829995272,4607174777588660564,4589719480784114035,13805210761416823840,4593977402100186168],
++  [4565015996179218682,4550203346522953733,13769308686643814641,4565015995897778180,4600267146611567675,4607175272384554137,4606028976422759096,4574693437177013440,13785810491119391744,13794956140461910528],
++  [4569302649164696474,4561344244329773486,13784069132051979997,4569302613357318160,4601924568770113557,4607132174164478144,4604566385850798378,4591742038502669023,4577418593490805568,13819366865568177500],
++  [4569224156917931840,4558960600035961605,13780670496806570080,4569224138503177632,4600325428984364007,4607155069728249587,4606223712649862451,4589611956636898412,13799573195054650560,4580363731824562880],
++  [4571361901316526400,4557238624090159799,4543772880059243342,4571361901078342769,4599441561784834698,4607164086211742864,4606748635315299034,13816845671616038377,13798729172613989632,4590912711736599664],
++  [4539744309275917110,4528206011456815997,13745842841530169820,4539744309217529917,4601725562036059043,4607181255472300973,4604417709165403001,13815776431028420443,4581587333186089840,13819848623182760808],
++  [4572954062162875986,4564406919696179655,13785703292935959570,4572954039858561662,4600407106644321920,4607120665153899721,4606209059344399463,4593991286957485562,13800710470557903616,4578836589054707712],
++  [4577124828199521287,4567198394999799857,13780883917668950972,4577124820672553827,4599873706131156945,4607124217478950233,4606264290856209608,13814995650359318486,13791148450897886592,4583330095456422528],
++  [4560310486198683899,4548022698930183497,4539174884760123863,4560310485814747757,4600620157926343240,4607178993167413869,4605153804033889154,13820856506874203116,4581247938243290560,13815677459767780744],
++  [4562253587917718385,4548815265836250437,13763521229844658504,4562253587726652944,4600511907407686950,4607177973310398718,4605627239973126068,13813080862390526916,4574436326937444096,13811044926264222048],
++  [4564420719099537560,4555425254433524052,13767628363130453851,4564420698539538775,4600842841490304862,4607168518830829422,4605359336793720947,13812673087463913487,4575993438065194560,13814265399404154920],
++  [4580670453278310968,4568940959785711656,13788492011424329230,4580670443209307328,4599839865308263110,4607043158798055904,4607041306569389270,4596843003340359552,13807154324197341392,4592770970497170760],
++  [4539582945698251537,4528692914880027306,13754146987163564215,4539582945600196724,4601295557243718494,4607181631054800196,4605337494530347148,4599400213593908760,4557503424553781248,13814884009878323584],
++  [4540007277439029953,4526368079552244800,13749678242755159467,4540007277385620114,4600924356839396997,4607182248625616126,4605543492668738477,4591488262204134980,4564162712556104448,13812868800993701128],
++  [4576732952634100545,4568843914860815862,13792119475713385206,4576732947906152860,4599543075380033414,4607128738164697654,4607173977530910400,4562885117097142848,13806154016184455808,4593923132509041872],
++  [4553523593009416332,4544191612034436873,13762532394182015685,4553523588059847674,4601652407881977982,4607176122538361891,4604266326309912124,13817435455374502443,4583333297521843920,13820417079794647744],
++  [4566029715102884247,4554365056607343123,13766044385361087392,4566029714732486514,4600215186898631436,4607174290735307866,4605929640603143679,13818154448592451901,4569194353212141824,13802926713273503680],
++  [4560846227473828597,4548388615144035101,13773185159592035079,4560846227230122511,4600554102583516350,4607178691365940371,4606110989140987632,4596533295387225240,13799782445876901568,4561141435108145152],
++  [4570461613090786323,4562393162058902599,13773533351874853008,4570461583806090883,4600406875870101256,4607150391806105552,4605687614046669555,13818573869410726464,4573928678392478848,13809904437162867184],
++  [4563908020228368984,4554290188149626662,13779207611597164280,4563908001620920907,4601671192726322543,4607164443952666389,4604831043096363201,4595209684272335013,4575951502454532608,13818176912917585016],
++  [4538235846578425602,4527594653896709928,13747538339520063992,4538235846495158172,4601902523131196311,4607181034317561954,4604440930418703291,13812640106202750661,4580371912369016384,13819844503914269392],
++  [4537885055987627159,4524961647274806269,13745371481095620061,4537885055903223413,4602255658200364497,4607180618321982051,4603987399218377981,13801600449943307848,4582423879240281440,13821688944294211172],
++  [4577602346969398334,4569125361153661645,13790631816994785306,4577602341507240878,4599507321126007956,4607118888666675897,4607183208857315588,4591065568861331360,13806076021288277168,4593977175168841208],
++  [4566153603525480095,4556132677561248930,13770828366439739357,4566153593161081488,4601882615926463560,4607166035579498487,4603888822342787660,13819309015545260684,4584984459598749360,13821794868760094804],
++  [4561735871941891931,4550838056632544893,13776514554016980107,4561735871669282543,4600523908892042777,4607178247888619827,4606185769239611311,4599813113808174458,13800802931354645696,4576664944633976064],
++  [4538651046671536745,4528147801386904177,13749152807274910750,4538651046583719141,4601714189958509573,4607181235625132516,4604688408533886889,13809070315993427591,4578293681058599424,13818762920467842332],
++  [4566180179004061308,4557898072361077323,13779812400933497334,4566180153053659221,4601117254510499411,4607163583475026324,4605058836878952110,13813578730172671692,4578131140693051232,13816940456890974096],
++  [4576017713471924070,4567030065107236362,13783710778098465126,4576017707524645062,4600190453428747497,4607134721804790648,4605878770655155783,13817495319451703024,4570464597926013568,13804891433944136960],
++  [4540013797726634788,4529043459903390516,13747458790639531297,4540013797668840338,4601247979960715483,4607181845340013966,4605006795665159908,13814846825583095148,4577898607301286336,13817259405132037764],
++  [4538636800246997581,4527007174003809680,13752162608131285881,4538636800159317295,4601724585551807936,4607181018960739963,4604853004735163345,4598169088646476765,4574792513303785280,13818111456965732540],
++  [4553425198849821517,4545043409629511442,13763239046249099463,4553425194516953578,4601461074022564566,4607173852647068493,4604626018899780154,13813828650059033953,4581194104287278864,13818886595531275288],
++  [4562630126111192044,4554151936555648467,13779559202723314328,4562630121950727926,4601568648459162995,4607170946022803937,4605025650900993040,4599953912762645445,4571726223767561088,13817347896000311544],
++  [4537566259814681747,4526218486731093616,13751053649079146766,4537566259738729589,4602211792110828147,4607180293390045466,4604342415928466048,4597568598819606131,4578823742569669824,13820392320116887020],
++  [4539732644166558886,4528908346369963815,13748204049879417608,4539732644115706406,4601210671023435975,4607181899017220132,4605127452705617238,13813883972586671865,4576162048254839424,13816475040843443184],
++  [4573057582991131673,4564657621787477373,13789175325927352814,4573057577574952603,4600931470516096502,4607145637515131323,4605642750962331140,4594444197052394381,13793577462166358528,13811687286620669728],
++  [4551355789770544024,4544083072721998150,13764274663801659280,4551355783352843741,4602040160254202853,4607161530165275026,4604231142339429603,13791647935537300216,4581403340781966288,13820753107009246300],
++  [4554507493168796864,4541832771768948315,13766758390420288255,4554507492991334783,4600767167618847024,4607181019843078589,4605860706059119280,4595676024440779981,13796263484250968000,13807610337883154400],
++  [4560341890155153174,4549636181209022338,13773423153235651118,4560341889927827805,4600578489702790894,4607178935857656381,4606107335057123220,4595118459786646515,13799986699220318592,4548841724254973952],
++  [4564749366425760000,4555559791333968190,13779932287433698811,4564749353692673795,4600720755832146984,4607170988396689743,4605979665965916363,4595051228695274790,13799472174962411328,13803655985127711808],
++  [4565518370338684564,4557142140121453196,13777558745216123930,4565518346883494769,4600968869186981894,4607166587089502763,4605138412718901505,13814689047027544417,4578444406364122176,13816155738757487648],
++  [4537717890205800654,4527362838812190733,13750224064140566597,4537717890128194849,4602140940061950791,4607180537100457602,4604363761869121885,4589680240790953529,4579249205605592032,13820271689333270232],
++  [4539079100996108763,4528305579003059738,13750315879012859886,4539079100903598701,4601520210668743539,4607181450370498844,4604956870403134670,4582648850949441755,4575692705062881600,13817594792412279992],
++  [4561181341724539970,4553187209520512701,13774818803211902307,4561181335031315757,4601969836332075730,4607170831507837532,4604379039745233854,13796394964284751376,4580463528571487264,13820127948229849288],
++  [4557839703287208225,4549810311586316926,13773778802969681352,4557839699447450800,4601488779824168873,4607175618708137216,4605122795735219012,4599372685201251588,4569441677768345984,13816793771111434256],
++  [4538015934726710995,4523654384236439946,13747051205858677621,4538015934645850781,4602002887580312640,4607180890996033054,4604362711946687325,4590640672746678819,4580501012949262304,13820206786614641748],
++  [4566704494283303380,4555136503958666832,13779858563537885906,4566704494136906108,4600084983351116265,4607173553048223976,4606655392788340859,4597229792559677040,13803952275702594736,4589534751478528672],
++  [4572262398590905820,4562351714109903026,13782371883980955695,4572262393070703963,4600991135552400990,4607151532187388036,4605209217792470887,13814007998197847351,4576505899502350752,13815628239194730576],
++  [4581590631346513211,4571423817808258863,13795580828596657325,4581590618232161014,4599717348843520812,4607008957377051694,4607156003296084722,4593112117278607168,13807997443687365424,4593729570339700824]
++]
+diff --git a/codex-rs/hepta-neuron/tests/hcsn_shadow_readout.rs b/codex-rs/hepta-neuron/tests/hcsn_shadow_readout.rs
+new file mode 100644
+index 000000000..3a8b1668d
+--- /dev/null
++++ b/codex-rs/hepta-neuron/tests/hcsn_shadow_readout.rs
+@@ -0,0 +1,290 @@
++use codex_hepta_neuron::hcsn_shadow_readout::{
++    FeatureOrigin, FrozenFlowRow, HcsnShadowReadoutV1, ObservationLaw, ReadoutError, ReadoutScope,
++};
++use codex_hepta_types::{AuthorityPosture, Digest32};
++use serde_json::Value;
++
++const ARTIFACT: &[u8] = include_bytes!("fixtures/hcsn-readout-artifact.json");
++const CONTRACT: &[u8] = include_bytes!("fixtures/hcsn-readout-contract.json");
++const ROWS: &str = include_str!("fixtures/hcsn-readout-rows.json");
++
++fn pin(s: &str) -> Digest32 {
++    s.parse().unwrap()
++}
++
++fn scope() -> ReadoutScope {
++    ReadoutScope {
++        artifact: pin("ab080b25cb96962c175cb94c99458024fdaa42b594510c63f046d38d83b153f4"),
++        contract: pin("3938e14184cc480039927eaaf8f33254b66b54a172be9230da23dfee7119a0da"),
++        origin: FeatureOrigin {
++            observation_law: ObservationLaw::LegacyStepInitialActiveRisk,
++            graph: pin("10cb32ee16ff7729f38d1841448e05cd76667b244dcd2d6d5d0f9b71e0157dad"),
++            base_checkpoint: pin(
++                "cfa0bb0d36956be45493263e34d3020b48a84f364f8a1d554d3beec65f4770e5",
++            ),
++        },
++        support: pin("8e5aa7ea31bbb47c5d5f3a3bfcc60a7a1fd2f37f500c758629c320b30bac2926"),
++        request: pin("16e61359d74386601a069a6ca2b07cf3ad061220cae4493eb443236eaca306c2"),
++    }
++}
++
++fn row(v: &[f64]) -> FrozenFlowRow {
++    FrozenFlowRow {
++        expected_event_count: v[0],
++        marked_event_count: [v[1], v[2]],
++        initial_active_first_risk: v[3],
++        margin: v[4],
++        occupation_rate: v[5],
++        continuation_value: v[6],
++    }
++}
++
++#[test]
++fn scores_48_real_frozen_rows_against_cold_pytorch() {
++    assert_eq!(ARTIFACT.len(), 590);
++    let raw_rows: Vec<[u64; 10]> = serde_json::from_str(ROWS).unwrap();
++    assert_eq!(raw_rows.len(), 48);
++    let bytes: Vec<_> = raw_rows
++        .iter()
++        .flatten()
++        .flat_map(|v| v.to_le_bytes())
++        .collect();
++    assert_eq!(
++        Digest32::of_bytes(&bytes),
++        pin("d18bbe4f83ca66bf26bee56afe2088f290879cd55c76c664b715bf8b1467d928")
++    );
++    let scope = scope();
++    let head = HcsnShadowReadoutV1::load(ARTIFACT, CONTRACT, scope).unwrap();
++    assert_eq!(head.authority(), AuthorityPosture::DENY_ALL);
++    let mut max_abs = 0.0_f64;
++    let mut squared = 0.0;
++    let mut base_squared = 0.0;
++    for bits in raw_rows {
++        let v = bits.map(f64::from_bits);
++        let y = head.predict(scope.origin, row(&v)).unwrap();
++        max_abs = max_abs.max((y - v[9]).abs());
++        squared += (y - v[7]).powi(2);
++        base_squared += (v[8] - v[7]).powi(2);
++    }
++    println!(
++        "held=48 max_abs_py={max_abs:.17e} rust_mse={:.17} base_mse={:.17}",
++        squared / 48.,
++        base_squared / 48.
++    );
++    assert!(max_abs < 2e-15);
++    assert!((squared / 48. - 0.043619512098774745).abs() < 1e-15);
++    assert!((base_squared / 48. - 0.026641954926823152).abs() < 1e-15);
++}
++
++#[test]
++fn rejects_bad_or_absent_pins() {
++    for i in 0..6 {
++        for identity in [Digest32::ZERO, Digest32::of_bytes(b"unbound")] {
++            let mut s = scope();
++            *[
++                &mut s.artifact,
++                &mut s.contract,
++                &mut s.origin.graph,
++                &mut s.origin.base_checkpoint,
++                &mut s.support,
++                &mut s.request,
++            ][i] = identity;
++            assert_eq!(
++                HcsnShadowReadoutV1::load(ARTIFACT, CONTRACT, s).unwrap_err(),
++                ReadoutError::Identity
++            );
++        }
++    }
++}
++
++#[test]
++fn rejects_mutated_artifact_even_with_independently_replaced_artifact_pin() {
++    for (path, key, value, expected) in [
++        ("", "extra", Value::Bool(true), ReadoutError::Schema),
++        ("/readout", "extra", Value::Bool(true), ReadoutError::Schema),
++        (
++            "/readout/bias",
++            "extra",
++            Value::Bool(true),
++            ReadoutError::Schema,
++        ),
++        ("/flow", "extra", Value::Null, ReadoutError::Schema),
++        (
++            "/readout/weight",
++            "shape",
++            serde_json::json!([7, 1]),
++            ReadoutError::Geometry,
++        ),
++        (
++            "/readout/weight",
++            "bits",
++            serde_json::json!([0]),
++            ReadoutError::Geometry,
++        ),
++        (
++            "/flow/drive.bias",
++            "bits",
++            serde_json::json!([1]),
++            ReadoutError::FrozenFlow,
++        ),
++        (
++            "/readout/bias",
++            "bits",
++            serde_json::json!([f64::INFINITY.to_bits()]),
++            ReadoutError::NonFinite,
++        ),
++    ] {
++        let mut a: Value = serde_json::from_slice(ARTIFACT).unwrap();
++        a.pointer_mut(path).unwrap()[key] = value;
++        let raw = serde_json::to_vec(&a).unwrap();
++        let s = ReadoutScope {
++            artifact: Digest32::of_bytes(&raw),
++            ..scope()
++        };
++        assert_eq!(
++            HcsnShadowReadoutV1::load(&raw, CONTRACT, s).unwrap_err(),
++            expected
++        );
++    }
++    let text = std::str::from_utf8(ARTIFACT).unwrap().replacen(
++        "\"readout\":",
++        "\"readout\":{},\"readout\":",
++        1,
++    );
++    let s = ReadoutScope {
++        artifact: Digest32::of_bytes(text.as_bytes()),
++        ..scope()
++    };
++    assert_eq!(
++        HcsnShadowReadoutV1::load(text.as_bytes(), CONTRACT, s).unwrap_err(),
++        ReadoutError::Schema
++    );
++    assert_eq!(
++        HcsnShadowReadoutV1::load(&[0; 4097], CONTRACT, scope()).unwrap_err(),
++        ReadoutError::Size
++    );
++}
++
++#[test]
++fn rejects_changes_to_feature_source_or_training_identity() {
++    for pointer in [
++        "/graph/ordered_physical_features/1",
++        "/base/flow/drive.bias/bits/0",
++        "/request/dataset_digest",
++        "/binding/request_digest",
++    ] {
++        let mut c: Value = serde_json::from_slice(CONTRACT).unwrap();
++        *c.pointer_mut(pointer).unwrap() = Value::Null;
++        let raw = serde_json::to_vec(&c).unwrap();
++        let s = ReadoutScope {
++            contract: Digest32::of_bytes(&raw),
++            ..scope()
++        };
++        assert_eq!(
++            HcsnShadowReadoutV1::load(ARTIFACT, &raw, s).unwrap_err(),
++            ReadoutError::Identity
++        );
++    }
++}
++
++#[test]
++fn rejects_wrong_row_origin_nonfinite_input_and_overflow() {
++    let s = scope();
++    let head = HcsnShadowReadoutV1::load(ARTIFACT, CONTRACT, s).unwrap();
++    let other = FeatureOrigin {
++        graph: Digest32::of_bytes(b"another basis"),
++        ..s.origin
++    };
++    assert_eq!(
++        head.predict(other, row(&[0.; 7])),
++        Err(ReadoutError::Identity)
++    );
++    assert_eq!(
++        head.predict(s.origin, row(&[f64::NAN; 7])),
++        Err(ReadoutError::NonFinite)
++    );
++    let mut a: Value = serde_json::from_slice(ARTIFACT).unwrap();
++    a["readout"]["weight"]["bits"] = serde_json::json!(vec![f64::MAX.to_bits(); 7]);
++    let raw = serde_json::to_vec(&a).unwrap();
++    let changed = HcsnShadowReadoutV1::load(
++        &raw,
++        CONTRACT,
++        ReadoutScope {
++            artifact: Digest32::of_bytes(&raw),
++            ..s
++        },
++    )
++    .unwrap();
++    assert_eq!(
++        changed.predict(s.origin, row(&[2.; 7])),
++        Err(ReadoutError::NonFinite)
++    );
++}
++
++#[test]
++fn rejects_stale_request_digest_and_rehashed_column_permutation() {
++    let mut c: Value = serde_json::from_slice(CONTRACT).unwrap();
++    c["request"]["budget"]["maximum_steps"] = serde_json::json!(2);
++    let raw = serde_json::to_vec(&c).unwrap();
++    let s = ReadoutScope {
++        contract: Digest32::of_bytes(&raw),
++        ..scope()
++    };
++    assert_eq!(
++        HcsnShadowReadoutV1::load(ARTIFACT, &raw, s).unwrap_err(),
++        ReadoutError::Identity
++    );
++
++    let mut c: Value = serde_json::from_slice(CONTRACT).unwrap();
++    c["graph"]["ordered_physical_features"]
++        .as_array_mut()
++        .unwrap()
++        .swap(0, 4);
++    c["graph"].sort_all_objects();
++    let graph = Digest32::of_bytes(&serde_json::to_vec(&c["graph"]).unwrap());
++    let mut base = serde_json::json!({"base":&c["base"],"basis":&c["graph"]});
++    base.sort_all_objects();
++    let base_checkpoint = Digest32::of_bytes(&serde_json::to_vec(&base).unwrap());
++    c["graph_digest"] = serde_json::json!(graph.to_string());
++    c["binding"]["base_checkpoint_digest"] = serde_json::json!(base_checkpoint.to_string());
++    let raw = serde_json::to_vec(&c).unwrap();
++    let s = ReadoutScope {
++        contract: Digest32::of_bytes(&raw),
++        origin: FeatureOrigin {
++            graph,
++            base_checkpoint,
++            observation_law: ObservationLaw::LegacyStepInitialActiveRisk,
++        },
++        ..scope()
++    };
++    assert_eq!(
++        HcsnShadowReadoutV1::load(ARTIFACT, &raw, s).unwrap_err(),
++        ReadoutError::Geometry
++    );
++}
++
++#[test]
++fn shared_graph_digest_does_not_make_physical_and_legacy_rows_interchangeable() {
++    let s = scope();
++    let head = HcsnShadowReadoutV1::load(ARTIFACT, CONTRACT, s).unwrap();
++    let physical = FeatureOrigin {
++        observation_law: ObservationLaw::PhysicalStepFullPopulationRisk,
++        ..s.origin
++    };
++    assert_eq!(
++        head.predict(physical, row(&[0.; 7])),
++        Err(ReadoutError::Identity)
++    );
++    assert_eq!(
++        HcsnShadowReadoutV1::load(
++            ARTIFACT,
++            CONTRACT,
++            ReadoutScope {
++                origin: physical,
++                ..s
++            }
++        )
++        .unwrap_err(),
++        ReadoutError::Geometry
++    );
++}
