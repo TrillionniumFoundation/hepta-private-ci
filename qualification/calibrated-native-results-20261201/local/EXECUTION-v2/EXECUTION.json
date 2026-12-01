@@ -1,0 +1,168 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "--version"
+      ],
+      "child_cpu_seconds": 0.001415,
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "name": "git-version",
+      "wall_seconds": 0.0016665938310325146
+    },
+    {
+      "argv": [
+        "git",
+        "cat-file",
+        "-e",
+        "1f53dbb7b34b622ea68947f21635201d868cb665^{commit}"
+      ],
+      "child_cpu_seconds": 0.0011810000000000002,
+      "cwd": "/tmp/hepta-kernel-router-calibrated-d965/source",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "name": "original-repo-object",
+      "wall_seconds": 0.0013233348727226257
+    },
+    {
+      "argv": [
+        "git",
+        "remote",
+        "set-url",
+        "origin",
+        "https://github.com/TrillionniumFoundation/hepta-private-ci.git"
+      ],
+      "child_cpu_seconds": 0.0008190000000000001,
+      "cwd": "/tmp/hepta-kernel-router-calibrated-d965/source",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "name": "set-origin",
+      "wall_seconds": 0.001109371893107891
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "protocol.version=2",
+        "fetch",
+        "--no-tags",
+        "--depth=1",
+        "origin",
+        "97b111fb99570a0beacf8af9677d5db491fb956c"
+      ],
+      "child_cpu_seconds": 1.1347460000000003,
+      "cwd": "/tmp/hepta-kernel-router-calibrated-d965/source",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "name": "fetch-recovery",
+      "wall_seconds": 10.58573220577091
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "--detach",
+        "97b111fb99570a0beacf8af9677d5db491fb956c"
+      ],
+      "child_cpu_seconds": 0.3805449999999998,
+      "cwd": "/tmp/hepta-kernel-router-calibrated-d965/source",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "name": "checkout",
+      "wall_seconds": 0.38726868759840727
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code"
+      ],
+      "child_cpu_seconds": 0.2472940000000001,
+      "cwd": "/tmp/hepta-kernel-router-calibrated-d965/source",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "name": "clean",
+      "wall_seconds": 0.2264871927909553
+    },
+    {
+      "argv": [
+        "just",
+        "--version"
+      ],
+      "child_cpu_seconds": 0.00099800000000011,
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "name": "just-version",
+      "wall_seconds": 0.0012787571176886559
+    },
+    {
+      "argv": [
+        "cargo-nextest",
+        "--version"
+      ],
+      "child_cpu_seconds": 0.002778999999999976,
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "name": "nextest-version",
+      "wall_seconds": 0.0029448410496115685
+    },
+    {
+      "argv": [
+        "rustc",
+        "--version"
+      ],
+      "child_cpu_seconds": 0.020002999999999937,
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "name": "rust-version",
+      "wall_seconds": 0.12444809079170227
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "--",
+        "codex-rs/hepta-neuron/examples/digits_kernel_router.rs",
+        "codex-rs/hepta-neuron/examples/digits_kernel_router/calibrated_tests.rs"
+      ],
+      "child_cpu_seconds": 0.22723499999999974,
+      "cwd": "/tmp/hepta-kernel-router-calibrated-d965/source",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "name": "stage-source",
+      "wall_seconds": 0.22718968987464905
+    },
+    {
+      "argv": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "--example",
+        "digits_kernel_router",
+        "--retries",
+        "0"
+      ],
+      "child_cpu_seconds": 10.798935,
+      "cwd": "/tmp/hepta-kernel-router-calibrated-d965/source/codex-rs",
+      "exit_code": 101,
+      "expected_exit_code": 0,
+      "name": "example-controls",
+      "wall_seconds": 6.724593159742653
+    }
+  ],
+  "error": "RuntimeError: command failed: example-controls",
+  "final_source_read": false,
+  "fixture_only": true,
+  "public_data_read": false,
+  "schema": "hepta.calibrated-router.native-controls-execution.v1",
+  "status": "failed",
+  "tests_after_fix_or_format": false,
+  "wall_seconds": 18.33570077829063
+}

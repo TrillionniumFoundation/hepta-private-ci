@@ -1,0 +1,43 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/tmp/hepta-kernel-router-calibrated-d965/source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.0
+   Compiling generic-array v0.14.7
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.22
+   Compiling quote v1.0.45
+   Compiling serde_core v1.0.229
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling zmij v1.0.19
+   Compiling syn v3.0.3
+   Compiling digest v0.10.7
+   Compiling serde v1.0.229
+   Compiling cfg-if v1.0.4
+   Compiling cpufeatures v0.2.17
+   Compiling serde_json v1.0.154
+   Compiling sha2 v0.10.9
+   Compiling serde_derive v1.0.229
+   Compiling itoa v1.0.17
+   Compiling memchr v2.8.1
+   Compiling codex-hepta-types v0.0.0 (/tmp/hepta-kernel-router-calibrated-d965/source/codex-rs/hepta-types)
+   Compiling codex-hepta-infer-core v0.0.0 (/tmp/hepta-kernel-router-calibrated-d965/source/codex-rs/hepta-infer-core)
+   Compiling diff v0.1.13
+rustc-LLVM ERROR: IO failure on output stream: Disk quota exceeded
+error: could not compile `diff` (lib)
+
+Caused by:
+  Disk quota exceeded (os error 122)
+
+Caused by:
+  failed to parse process output: `/home/qq/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name diff --edition=2015 /home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/diff-0.1.13/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=1 --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=627d7f8fc88b214a -C extra-filename=-accf28b722908870 --out-dir /tmp/hepta-kernel-router-calibrated-d965/source/codex-rs/target/debug/deps -L dependency=/tmp/hepta-kernel-router-calibrated-d965/source/codex-rs/target/debug/deps --cap-lints allow` (exit status: 101)
+warning: build failed, waiting for other jobs to finish...
+error: failed to write to `/tmp/hepta-kernel-router-calibrated-d965/source/codex-rs/target/debug/deps/rmetaGaDsCL/full.rmeta`: Disk quota exceeded (os error 122)
+
+error: could not compile `codex-hepta-infer-core` (lib) due to 1 previous error
+error: command `/home/qq/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo '--color=auto' test '--manifest-path=/tmp/hepta-kernel-router-calibrated-d965/source/codex-rs/Cargo.toml' --no-run '--message-format=json-render-diagnostics' '--package=codex-hepta-neuron' '--example=digits_kernel_router' --locked` exited with code 101
+error: recipe `test` failed on line 89 with exit code 101

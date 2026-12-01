@@ -1,0 +1,44 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "clone",
+        "--no-hardlinks",
+        "--no-checkout",
+        "/tmp/hepta-kernel-router-native-1f53-d965/source",
+        "/tmp/hepta-kernel-router-calibrated-d965/source"
+      ],
+      "child_cpu_seconds": 0.757464,
+      "cwd": null,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "name": "clone",
+      "wall_seconds": 0.6150847757235169
+    },
+    {
+      "argv": [
+        "git",
+        "fetch",
+        "--no-tags",
+        "--depth=4",
+        "https://github.com/TrillionniumFoundation/hepta-private-ci.git",
+        "97b111fb99570a0beacf8af9677d5db491fb956c"
+      ],
+      "child_cpu_seconds": 0.007183999999999996,
+      "cwd": "/tmp/hepta-kernel-router-calibrated-d965/source",
+      "exit_code": 128,
+      "expected_exit_code": 0,
+      "name": "fetch",
+      "wall_seconds": 8.178707040380687
+    }
+  ],
+  "error": "RuntimeError: command failed: fetch",
+  "final_source_read": false,
+  "fixture_only": true,
+  "public_data_read": false,
+  "schema": "hepta.calibrated-router.native-controls-execution.v1",
+  "status": "failed",
+  "tests_after_fix_or_format": false,
+  "wall_seconds": 8.794158642180264
+}
