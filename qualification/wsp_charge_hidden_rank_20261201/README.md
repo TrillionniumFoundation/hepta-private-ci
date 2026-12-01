@@ -1,0 +1,15 @@
+# Fixed hidden features obstruct exact charge-invariant affine readouts
+
+The protocol was committed at `b4b0eb8f550a5ff53cd02da7e52965668bdfc1f5` before rank evaluation. The input is the actual captured binary64 H48 from the old disclosed 128-world archive, not a newly trained or synthetic feature matrix. State pairs agree in every full-state field except already-paid charges, and their other 84 X85 input words are identical.
+
+Scanning the deterministic order requires 73 difference rows to select 48 independent witnesses from three worlds. The two prime fields `2^61-1` and `2^31-1` both give rank 48. Exact per-row power-of-two scaling produces an integer matrix whose Bareiss determinant is nonzero and has 1,822 bits. The determinant's decimal UTF-8 SHA256 is `4687f4b15e123e90234babc5ab6bfd612556be1755879af4ddb643281a48345a`. Exact subtraction occurs in rational arithmetic; no rounded floating difference is substituted.
+
+An independent verifier reloads all 96 witness input/hidden rows from the original archives, recomputes those hidden rows from the actual KEEP checkpoint, and verifies exact word equality. Independent rational Gaussian elimination reproduces the same nonzero integer determinant. The private certificate contains all witness indices, dyadic H word pairs, exact row scales, integer matrix and determinant.
+
+For an affine readout `z(h)=h·w+b`, requiring exact equality on every witness pair means `D w=0`. Full rank 48 forces `w=0`; only the bias can remain. Thus the fixed body cannot support any nonconstant **exactly charge-invariant affine logit** on even this finite captured set. This applies separately to every continuation readout and the Belief logit.
+
+With the original B49 head, the minimum exact displacement to such an invariant logit is the norm of its 48 non-bias coefficients: 1.198627244787087. This exceeds the earlier head trust radius 0.6715563592406009; the inequality is checked on exact binary64 rational squares, not rounded norms. Bias changes cannot reduce this lower bound. The same conclusion for all four affine readouts requires at least the norm of all original non-bias output coefficients.
+
+These are precise restrictions, not a universal impossibility result. The source applies logit clipping and a rounded binary64 sigmoid, which is not injective. Equal rounded probabilities or equal action choices do not require equal affine logits. The certificate therefore does not exclude useful approximate edits, charge-invariant argmax policies, a changed body, an expanded selector or a different architecture. It also binds only the captured numerical H execution; a different Rust/tanh kernel needs its own word-identity check before inheriting the certificate.
+
+The safe-quotient experiment demonstrates the distinction: it achieves identical actions within all 41 conflicting charge groups with all-state value noninferiority, even though a nonconstant exactly invariant affine logit cannot be obtained with the fixed H. Its zero initial gain is explained separately by exact occupancy, not by this rank obstruction.

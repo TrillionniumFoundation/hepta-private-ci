@@ -1,0 +1,21 @@
+{
+  "schema": "hepta-private-kaggle-frozen-input-carriers-v1",
+  "status": "FROZEN_BEFORE_CARRIER_SUBMISSION_AND_SCIENCE",
+  "purpose": "Use the provider's native private kernel-source artifact dependency interface for an existing immutable scientific input package",
+  "input_bytes": 2677399,
+  "input_sha256": "8f08d17f9262fc5036a177cbb5c2b1a5b8fecc6970e7e08db79a4ec5e3c8d967",
+  "seeds_sha256": "e6ae2cd154b315312855ff83c106e814c11d52e827f418f34ec3a94514d49b67",
+  "carriers": [
+    {"request_id": "neuron3fa20261201i00", "offset": 0, "bytes": 1338700, "output_name": "hepta_frozen_neuron3fa_input_part_00.bin"},
+    {"request_id": "neuron3fa20261201i01", "offset": 1338700, "bytes": 1338699, "output_name": "hepta_frozen_neuron3fa_input_part_01.bin"}
+  ],
+  "account": {"alias": "qiqian", "provider_owner": "alexqipku", "private_required": true, "accelerator": "cpu", "own_concurrency_maximum": 2},
+  "source_caps": "Each carrier source remains strictly below the unchanged 2 MiB source admission cap. The scientific source is a small generic loader. No provider or CLI limit is modified.",
+  "confidentiality": "Generated sources contain actual private bytes encoded as base64 and are saved only in private H storage and private provider kernels. Never commit generated carrier scripts to the public research Git repository. Public code contains only the generic generator, transport logic and content hashes.",
+  "admission": "Create each carrier once with its own immutable source/hash, original launcher and stable H idempotency key. Inspect provider ACK owner/ref/version/private flag. UNKNOWN is observed and reconciled under the original request; never replaced by a new carrier request.",
+  "collection": "Both carriers must be provider COMPLETE and their fixed-version artifacts fully collected under the provider hepta-artifact-manifest-v1 contract, including actual part bytes and SHA. Only then may scientific batches reference the two actual returned kernel refs via native --kernel-source.",
+  "scientific_load": "Find each distinctive part filename under the provider-mounted input tree, require exactly one candidate with the exact length and SHA, concatenate in declared order and verify the whole original ZIP SHA before extracting or running any scientific code. Do not guess mount paths or infer identity from provider basenames/sizes alone.",
+  "scientific_identity": "Original experiment hepta-native-belief-confirm-20261201-3fa9-cloud-b; original 14 arms, native binary, checkpoint/program bytes, 512 presealed seeds and statistical gates unchanged. Scientific request IDs remain neuron3fa20261201b00..b07. Carrier jobs execute zero worlds and zero model forwards; they are transport, not repeated experiments.",
+  "prior_attempts": "Kaggle original inline b00 was rejected pre-admission by SOURCE_LIMIT; Dataset upload remains unverified with no Create; original Colab runtime was allocated/bound but vanished from the authoritative assignments inventory before any scientific job. Keep all those records and do not count them as completed experiments.",
+  "retention": "Collect each scientific batch of 64 and persist raw graphs, outputs and manifests on H before scheduling subsequent work. Never combine the lost first512 with this draw."
+}
