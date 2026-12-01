@@ -1,0 +1,110 @@
+{
+  "schema": "hepta33-public-features43-protocol-draft-v1",
+  "status": "DRAFT_SOURCE_ONLY_NO_EXECUTION_AUTHORITY",
+  "implementation_file": "public_features43.rs",
+  "standalone_library_entry": "public_features43_lib.rs",
+  "scalar_dependency": {
+    "source_ref": "162a096d2ebf52eedb8ce16a5036222a9a49d7f5",
+    "file": "literal64.rs",
+    "sha256": "746036a98c2b70be64bcecd65b417ec5d21a058270a19a4ad52bef688e296b8b"
+  },
+  "read_only_capsule_dependency": {
+    "source_ref": "c4ca7d90dfcaade7b9fd93ac275a06ec83eb876e",
+    "file": "../full_bellman_draft/law_adapter_tree.rs",
+    "sha256": "e876eda8e06b1c45bd5766e457a356ad11d981e4bcbd6e140682e0862bdb8942"
+  },
+  "library_entrypoint": "public_features43(&LawCapsule33, &mut literal64::Work, &mut FeaturePrefix) -> Result<PublicFeatures43, Error>",
+  "input_contract": {
+    "original_family": "renewal",
+    "n_grid": 31,
+    "public_dimensions": 43,
+    "source_head_dimensions": [
+      85,
+      48,
+      4
+    ],
+    "slots": 6,
+    "max_history": 3,
+    "fields": "Full bounded public controller/history, six public slots and four public scalars; no original private input supplied in this DRAFT."
+  },
+  "output_contract": {
+    "words": 43,
+    "order": "legacy36, six drives, prior distance",
+    "encoding": "finite binary64 u64 words",
+    "origin": "private word array borrowing immutable current law",
+    "full85_assembled": false
+  },
+  "work_contract": {
+    "feature_attempts_on_success": 43,
+    "feature_returns_on_success": 43,
+    "rn_divisions_on_success": "15 + int(pending.is_some())",
+    "rn_add_subtract_multiply_FMA": 0,
+    "caller_Work_not_reset": true,
+    "maximum_scalar_attempts_per_call": 16,
+    "scalar_Work_limits_are_inherited_not_execution_budget": true,
+    "maximum_prefix_records": 43,
+    "current_record_cap": 1,
+    "history_snapshot_cap": 3,
+    "slot_snapshot_cap": 6,
+    "source_counts_are_not_instruction_attestation": true
+  },
+  "failure_contract": {
+    "Result_error_and_prefix_retained": true,
+    "returned_word_before_later_gates": true,
+    "retained_input_snapshot_before_public_value_admission": true,
+    "retained_scalar_start_end_counts": true,
+    "last_scalar_operation_retained_only_if_from_this_call": true,
+    "reuse_refuses_without_reset": true,
+    "no_file_owner_or_durability_implemented": true,
+    "allocation_or_process_failure_requires_external_owner": true,
+    "nonempty_prefix_refused_before_overwrite": true,
+    "failed_phase_retained": true
+  },
+  "numerical_contract": {
+    "RN": "round-to-nearest ties-to-even",
+    "gradual_underflow": true,
+    "FTZ_DAZ": false,
+    "host_float_arithmetic": false,
+    "FMA": false,
+    "small_integer_encoding": "exact literal words for -1..6",
+    "signed_zero": "copied words and quotients preserve signs; source integer/boolean/absent-pending zeros are +0",
+    "nonfinite": "refuse",
+    "overflow": "reference refuses; admitted feature divisions by >=2 cannot overflow"
+  },
+  "untouched": [
+    "source/lib.rs",
+    "source/wide_dyadic.rs",
+    "source/law_adapter.rs",
+    "source/exact_maps.rs",
+    "source/public_controls.rs",
+    "rn_interface_draft/lib.rs",
+    "rn_interface_draft/literal64.rs",
+    "rn_interface_draft/source_interface.rs",
+    "full_bellman_draft/*",
+    "existing workflows"
+  ],
+  "proposed_controls": null,
+  "actual": {
+    "compiles": 0,
+    "controls": 0,
+    "private_inputs": 0,
+    "capsule_decodes": 0,
+    "feature_evaluations": 0,
+    "H": 0,
+    "head": 0,
+    "exp": 0,
+    "DP": 0,
+    "providers": 0,
+    "entropy": 0
+  },
+  "authority": {
+    "source_implementation_only": true,
+    "original_byte_authentication": false,
+    "original_dispatch_parity": false,
+    "full85_qualification": false,
+    "source_state_reachability": false,
+    "checkpoint_quality": false,
+    "production_adoption": false,
+    "execution": false
+  }
+}

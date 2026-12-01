@@ -1,0 +1,508 @@
+{
+  "schema": "hepta33-public-features43-source-bindings-v1",
+  "status": "SOURCE_DRAFT_NOT_EXECUTED",
+  "original_source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "ref": "def96748960a30eaf917bd43a368cfddddfd547f",
+    "files": [
+      {
+        "path": "tools/hcsn/wsp_20261122_next/semantic/joint_deploy.py",
+        "bytes": 4445,
+        "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+      },
+      {
+        "path": "tools/hcsn/wsp_20261122_next/semantic/joint_task.py",
+        "bytes": 12845,
+        "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+      },
+      {
+        "path": "tools/hcsn/wsp_20261122_next/semantic/legacy_task.py",
+        "bytes": 12163,
+        "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+      }
+    ],
+    "functions": {
+      "NumpyPolicy.represent": {
+        "first_line": 39,
+        "last_line": 77,
+        "bytes": 2540,
+        "sha256": "8d22fa0184317fa87bc1c8b75936775dbf7989b32b6d3d6912fef685c8eb02f6"
+      },
+      "joint_task.public_features": {
+        "first_line": 115,
+        "last_line": 119,
+        "bytes": 221,
+        "sha256": "78428d4e4061aeb9a4e09185c3fe72a9aa53e69038b503fabb2bca5cfd66f865"
+      },
+      "legacy_task.public_features": {
+        "first_line": 114,
+        "last_line": 125,
+        "bytes": 623,
+        "sha256": "14d67310b2584d08b732067de77f6132cea6458a3dd0697a344bfd243d22d58b"
+      }
+    }
+  },
+  "coordinate_order": [
+    {
+      "index": 0,
+      "source": "state.tick / 6",
+      "operation": "rn_divide",
+      "inputs": [
+        "controller.tick"
+      ],
+      "denominator_exact_integer": "6"
+    },
+    {
+      "index": 1,
+      "source": "state.budget / 3",
+      "operation": "rn_divide",
+      "inputs": [
+        "controller.budget"
+      ],
+      "denominator_exact_integer": "3"
+    },
+    {
+      "index": 2,
+      "source": "state.elapsed / 9",
+      "operation": "rn_divide",
+      "inputs": [
+        "controller.elapsed_word"
+      ],
+      "denominator_exact_integer": "9"
+    },
+    {
+      "index": 3,
+      "source": "state.charges",
+      "operation": "word_copy",
+      "inputs": [
+        "controller.charges_word"
+      ]
+    },
+    {
+      "index": 4,
+      "source": "float(state.broken)",
+      "operation": "exact_boolean",
+      "inputs": [
+        "controller.broken"
+      ]
+    },
+    {
+      "index": 5,
+      "source": "float(pending is not None)",
+      "operation": "exact_boolean",
+      "inputs": [
+        "controller.pending"
+      ]
+    },
+    {
+      "index": 6,
+      "source": "(pending.due_tick - state.tick) / 2 if pending else +0.0",
+      "operation": "conditional_integer_difference_then_rn_divide",
+      "inputs": [
+        "controller.pending",
+        "controller.tick"
+      ],
+      "denominator_exact_integer": "2"
+    },
+    {
+      "index": 7,
+      "source": "state.last_symbol",
+      "operation": "exact_integer",
+      "inputs": [
+        "controller.last_symbol"
+      ]
+    },
+    {
+      "index": 8,
+      "source": "state.last_reliability",
+      "operation": "word_copy",
+      "inputs": [
+        "controller.last_reliability_word"
+      ]
+    },
+    {
+      "index": 9,
+      "source": "public.latency_price",
+      "operation": "word_copy",
+      "inputs": [
+        "latency_word"
+      ]
+    },
+    {
+      "index": 10,
+      "source": "public.repair_price",
+      "operation": "word_copy",
+      "inputs": [
+        "repair_word"
+      ]
+    },
+    {
+      "index": 11,
+      "source": "public.failure_probability",
+      "operation": "word_copy",
+      "inputs": [
+        "failure_word"
+      ]
+    },
+    {
+      "index": 12,
+      "source": "public.duration[0] / 2",
+      "operation": "rn_divide",
+      "inputs": [
+        "slots[0].duration_word"
+      ],
+      "denominator_exact_integer": "2"
+    },
+    {
+      "index": 13,
+      "source": "public.reliability[0]",
+      "operation": "word_copy",
+      "inputs": [
+        "slots[0].reliability_word"
+      ]
+    },
+    {
+      "index": 14,
+      "source": "public.read_price[0]",
+      "operation": "word_copy",
+      "inputs": [
+        "slots[0].read_price_word"
+      ]
+    },
+    {
+      "index": 15,
+      "source": "public.read_delay[0] / 2",
+      "operation": "exact_integer_then_rn_divide",
+      "inputs": [
+        "slots[0].read_delay"
+      ],
+      "denominator_exact_integer": "2"
+    },
+    {
+      "index": 16,
+      "source": "public.duration[1] / 2",
+      "operation": "rn_divide",
+      "inputs": [
+        "slots[1].duration_word"
+      ],
+      "denominator_exact_integer": "2"
+    },
+    {
+      "index": 17,
+      "source": "public.reliability[1]",
+      "operation": "word_copy",
+      "inputs": [
+        "slots[1].reliability_word"
+      ]
+    },
+    {
+      "index": 18,
+      "source": "public.read_price[1]",
+      "operation": "word_copy",
+      "inputs": [
+        "slots[1].read_price_word"
+      ]
+    },
+    {
+      "index": 19,
+      "source": "public.read_delay[1] / 2",
+      "operation": "exact_integer_then_rn_divide",
+      "inputs": [
+        "slots[1].read_delay"
+      ],
+      "denominator_exact_integer": "2"
+    },
+    {
+      "index": 20,
+      "source": "public.duration[2] / 2",
+      "operation": "rn_divide",
+      "inputs": [
+        "slots[2].duration_word"
+      ],
+      "denominator_exact_integer": "2"
+    },
+    {
+      "index": 21,
+      "source": "public.reliability[2]",
+      "operation": "word_copy",
+      "inputs": [
+        "slots[2].reliability_word"
+      ]
+    },
+    {
+      "index": 22,
+      "source": "public.read_price[2]",
+      "operation": "word_copy",
+      "inputs": [
+        "slots[2].read_price_word"
+      ]
+    },
+    {
+      "index": 23,
+      "source": "public.read_delay[2] / 2",
+      "operation": "exact_integer_then_rn_divide",
+      "inputs": [
+        "slots[2].read_delay"
+      ],
+      "denominator_exact_integer": "2"
+    },
+    {
+      "index": 24,
+      "source": "public.duration[3] / 2",
+      "operation": "rn_divide",
+      "inputs": [
+        "slots[3].duration_word"
+      ],
+      "denominator_exact_integer": "2"
+    },
+    {
+      "index": 25,
+      "source": "public.reliability[3]",
+      "operation": "word_copy",
+      "inputs": [
+        "slots[3].reliability_word"
+      ]
+    },
+    {
+      "index": 26,
+      "source": "public.read_price[3]",
+      "operation": "word_copy",
+      "inputs": [
+        "slots[3].read_price_word"
+      ]
+    },
+    {
+      "index": 27,
+      "source": "public.read_delay[3] / 2",
+      "operation": "exact_integer_then_rn_divide",
+      "inputs": [
+        "slots[3].read_delay"
+      ],
+      "denominator_exact_integer": "2"
+    },
+    {
+      "index": 28,
+      "source": "public.duration[4] / 2",
+      "operation": "rn_divide",
+      "inputs": [
+        "slots[4].duration_word"
+      ],
+      "denominator_exact_integer": "2"
+    },
+    {
+      "index": 29,
+      "source": "public.reliability[4]",
+      "operation": "word_copy",
+      "inputs": [
+        "slots[4].reliability_word"
+      ]
+    },
+    {
+      "index": 30,
+      "source": "public.read_price[4]",
+      "operation": "word_copy",
+      "inputs": [
+        "slots[4].read_price_word"
+      ]
+    },
+    {
+      "index": 31,
+      "source": "public.read_delay[4] / 2",
+      "operation": "exact_integer_then_rn_divide",
+      "inputs": [
+        "slots[4].read_delay"
+      ],
+      "denominator_exact_integer": "2"
+    },
+    {
+      "index": 32,
+      "source": "public.duration[5] / 2",
+      "operation": "rn_divide",
+      "inputs": [
+        "slots[5].duration_word"
+      ],
+      "denominator_exact_integer": "2"
+    },
+    {
+      "index": 33,
+      "source": "public.reliability[5]",
+      "operation": "word_copy",
+      "inputs": [
+        "slots[5].reliability_word"
+      ]
+    },
+    {
+      "index": 34,
+      "source": "public.read_price[5]",
+      "operation": "word_copy",
+      "inputs": [
+        "slots[5].read_price_word"
+      ]
+    },
+    {
+      "index": 35,
+      "source": "public.read_delay[5] / 2",
+      "operation": "exact_integer_then_rn_divide",
+      "inputs": [
+        "slots[5].read_delay"
+      ],
+      "denominator_exact_integer": "2"
+    },
+    {
+      "index": 36,
+      "source": "public.drive[0]",
+      "operation": "exact_integer",
+      "inputs": [
+        "slots[0].drive"
+      ]
+    },
+    {
+      "index": 37,
+      "source": "public.drive[1]",
+      "operation": "exact_integer",
+      "inputs": [
+        "slots[1].drive"
+      ]
+    },
+    {
+      "index": 38,
+      "source": "public.drive[2]",
+      "operation": "exact_integer",
+      "inputs": [
+        "slots[2].drive"
+      ]
+    },
+    {
+      "index": 39,
+      "source": "public.drive[3]",
+      "operation": "exact_integer",
+      "inputs": [
+        "slots[3].drive"
+      ]
+    },
+    {
+      "index": 40,
+      "source": "public.drive[4]",
+      "operation": "exact_integer",
+      "inputs": [
+        "slots[4].drive"
+      ]
+    },
+    {
+      "index": 41,
+      "source": "public.drive[5]",
+      "operation": "exact_integer",
+      "inputs": [
+        "slots[5].drive"
+      ]
+    },
+    {
+      "index": 42,
+      "source": "public.prior_distance",
+      "operation": "word_copy",
+      "inputs": [
+        "prior_distance_word"
+      ]
+    }
+  ],
+  "typed_input": {
+    "type": "law_adapter::LawCapsule33",
+    "origin_ref": "c4ca7d90dfcaade7b9fd93ac275a06ec83eb876e",
+    "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_draft/law_adapter_tree.rs",
+    "bytes": 15480,
+    "sha256": "e876eda8e06b1c45bd5766e457a356ad11d981e4bcbd6e140682e0862bdb8942",
+    "original_adapter_prefix": {
+      "bytes": 13069,
+      "sha256": "40d7f30c6e8c3805aff3ed203b3e8fcc844034696f080189584df0387099157c",
+      "byte_equal": true
+    },
+    "new_read_only_getters": [
+      "latency_word() -> u64",
+      "repair_word() -> u64"
+    ],
+    "mutable_or_truth_field_access": false,
+    "source_pins_are": "Original/provenance anchors, not an automatically updated hash of a derived successor controller"
+  },
+  "dependencies": [
+    {
+      "path": "../source/wide_dyadic.rs",
+      "qualified_origin": "5b84f3e460e8deb3810e4d2e6a9668fcc90cfe55",
+      "bytes": 13026,
+      "sha256": "19d87f70a9148b5b0fb0ed01cd8a5348758aa622fd480c612a325118d7b23aaa"
+    },
+    {
+      "path": "literal64.rs",
+      "origin_ref": "162a096d2ebf52eedb8ce16a5036222a9a49d7f5",
+      "bytes": 11545,
+      "sha256": "746036a98c2b70be64bcecd65b417ec5d21a058270a19a4ad52bef688e296b8b"
+    },
+    {
+      "path": "source_interface.rs",
+      "origin_ref": "162a096d2ebf52eedb8ce16a5036222a9a49d7f5",
+      "bytes": 14415,
+      "sha256": "88fb8f7c03f17e4a0305ad40436cc35623986a8604979d2296ca46d9c12341e8"
+    }
+  ],
+  "capsule_extraction": {
+    "path": "../source/law_capsule.py",
+    "origin_ref": "162a096d2ebf52eedb8ce16a5036222a9a49d7f5",
+    "bytes": 10057,
+    "sha256": "a47f6a7b3a2c2067bf6b38556d6cfe8fa9bbd9f59b749a4ff4a89d1477f45921",
+    "not_invoked": true,
+    "original_private_authentication_not_claimed": true
+  },
+  "preserved_controller_fields": [
+    "tick",
+    "budget",
+    "broken",
+    "pending(source_tick,due_tick)",
+    "last_symbol",
+    "last_reliability_word",
+    "elapsed_word",
+    "charges_word",
+    "terminal",
+    "submitted",
+    "history(source_tick,observation_tick,value,reliability_word)"
+  ],
+  "preserved_schedule_fields": [
+    "duration_word",
+    "drive",
+    "reliability_word",
+    "read_price_word",
+    "read_delay"
+  ],
+  "direct_features_exclude": [
+    "terminal",
+    "submitted",
+    "pending.source_tick",
+    "history beyond its already-saved last fields"
+  ],
+  "no_hidden_inputs": [
+    "truth paths",
+    "future observations",
+    "packet contents",
+    "teacher beliefs",
+    "mass",
+    "bank",
+    "transition matrices",
+    "weights",
+    "H",
+    "Q labels"
+  ],
+  "source_equivalence_conditions": [
+    "matching original policy-facing words/integers",
+    "declared finite RN-even gradual-underflow scalar contract",
+    "literal64 theorem",
+    "admitted capsule public domain"
+  ],
+  "not_claimed": [
+    "compiled module",
+    "installed NumPy/native equality",
+    "full85 assembly",
+    "row stochasticity",
+    "complete state reachability",
+    "model quality",
+    "ordinary owner",
+    "execution authorization"
+  ]
+}
