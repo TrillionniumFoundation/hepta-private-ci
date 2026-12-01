@@ -1,0 +1,8 @@
+{
+  "schema": "hepta-fresh5-numeric235-draft-prefix-correction-v1",
+  "prior_draft": "b0dc0d99ad1bba1b4429c9c17b71b45369ec976e",
+  "finding": "If retained-input decoding failed after reading some arrays but before returning, the progress object could still show the public-stage zero.",
+  "change": "Before decode: explicit started=true/complete=false and remove obsolete zero. After successful return only: complete=true. Partial decode is not represented as zero.",
+  "numerical_source_or_budgets_changed": false,
+  "private_arrays_or_controls_executed": 0
+}

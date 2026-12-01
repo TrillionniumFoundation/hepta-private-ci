@@ -73,9 +73,11 @@ def main():
         store.json("ALL_INPUT_BYTES_AUTHENTICATED.json",dict(whole_inputs=p["whole_inputs"],
             original_leaf_locations=admitted["locations"],work=dict(work),
             public_profile_seal=seal))
-        progress["phase"]="private_array_decode"
+        progress.update(phase="private_array_decode",private_array_decode_started=True,
+            private_array_decode_complete=False)
+        progress.pop("private_arrays_decoded",None)
         base,heads,worlds=I.decode(admitted,p,work,store)
-        progress["private_arrays_decoded"]=True
+        progress["private_array_decode_complete"]=True
         semantic={name:dict(spec,path=str(source/spec["path"])) for name,spec in p["semantic_sources"].items()}
         ctx=modules["own_context"].load(semantic)
         result=modules["qualify"].run(worlds,base,heads,ctx,store,work,budget,progress)
