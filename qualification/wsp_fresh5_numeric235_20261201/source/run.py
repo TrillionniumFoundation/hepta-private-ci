@@ -25,6 +25,9 @@ def main():
         raise ValueError("isolated -I -B -S child")
     if p["body_budget"]!=dict(cpu_seconds=300,wall_seconds=360):
         raise ValueError("fixed new numeric budget including setup")
+    if (p["entry_cpu_rlimit"]!=[310,315] or p["entry_address_space_bytes"]!=2<<30
+            or p["entry_file_size_bytes"]!=32<<20):
+        raise ValueError("literal child CPU/address-space/file-size contract")
     resource.setrlimit(resource.RLIMIT_CPU,(310,315))
     resource.setrlimit(resource.RLIMIT_AS,(2<<30,2<<30))
     resource.setrlimit(resource.RLIMIT_FSIZE,(32<<20,32<<20))

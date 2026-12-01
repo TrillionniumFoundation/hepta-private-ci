@@ -1,0 +1,14 @@
+{
+  "schema": "hepta-fresh5-numeric235-draft-limit-correction-v1",
+  "prior_draft": "55218ad96842a4802b695936fe426181f5dc5f04",
+  "finding": "DRAFT JSON emitted a signed32-bit JavaScript shift result for the 2GiB address-space field; Python's actual fixed limit was always positive 2147483648.",
+  "changes": [
+    "Metadata corrected to2147483648.",
+    "Entry rejects any protocol CPU/AS/FSIZE fields differing from its existing fixed literals before input access."
+  ],
+  "limits_changed": false,
+  "source_arithmetic_changed": false,
+  "old_draft_retained": true,
+  "private_execution": 0,
+  "new_controls": 0
+}
