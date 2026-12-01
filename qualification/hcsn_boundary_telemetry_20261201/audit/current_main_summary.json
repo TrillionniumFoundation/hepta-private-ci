@@ -1,0 +1,516 @@
+{
+  "observed_at_utc": "2026-12-01T06:40:58.701641+00:00",
+  "main_commit": "a50fce5fce9a09bfc276b37dcb9f56bd179d8ab4",
+  "semantic_review_is_targeted": true,
+  "all_history_reread": false,
+  "verified_paths": 11268,
+  "unique_blobs": 11131,
+  "total_path_bytes": 119374052,
+  "unique_blob_bytes": 119173858,
+  "utf8_text_paths": 11148,
+  "binary_or_non_utf8_paths": 120,
+  "tracked_git_blob_mismatches": 0,
+  "manifest_sha256": "ddf0de3c3cf61efb31f2301101b762b5df3544de302ebb379cc00eec9e48d1f4",
+  "patterns": {
+    "hcsn": "hcsn|continuous.spiking",
+    "free_boundary": "he[ _-]xiong|rollover risk|smooth.pasting|free.boundary",
+    "continuous_time": "plan_hcsn_interval|HcsnTime|HcsnSupervisor|HcsnTaskFlowDriver",
+    "candidate": "prepare_hcsn_publication|HEPTTB01|HcsnShadowReadout"
+  },
+  "extensions": {
+    ".rs": 6292,
+    ".snap": 751,
+    ".ts": 714,
+    ".json": 605,
+    ".md": 546,
+    ".txt": 455,
+    ".py": 395,
+    ".toml": 257,
+    ".sql": 236,
+    ".bazel": 232,
+    "(none)": 208,
+    ".golden": 151,
+    ".yml": 99,
+    ".sh": 44,
+    ".js": 41,
+    ".patch": 39,
+    ".lock": 22,
+    ".yaml": 17,
+    ".orig": 15,
+    ".gz": 14,
+    ".star": 11,
+    ".bzl": 9,
+    ".ps1": 8,
+    ".ftl": 7,
+    ".png": 6,
+    ".stderr": 6,
+    ".c": 6,
+    ".build": 6,
+    ".h": 5,
+    ".html": 5,
+    ".svg": 5,
+    ".plist": 4,
+    ".mjs": 4,
+    ".sbpl": 4,
+    ".proto": 3,
+    ".pem": 3,
+    ".xml": 3,
+    ".age": 3,
+    ".b64": 3,
+    ".zst": 2,
+    ".nix": 2,
+    ".csv": 2,
+    ".cjs": 2,
+    ".xz": 2,
+    ".diff": 2,
+    ".typed": 2,
+    ".tpl": 2,
+    ".secure": 1,
+    ".lark": 1,
+    ".codexpolicy": 1,
+    ".model": 1,
+    ".zsh": 1,
+    ".sage": 1,
+    ".css": 1,
+    ".jsonl": 1,
+    ".marker": 1,
+    ".el": 1,
+    ".jpg": 1,
+    ".bpf": 1,
+    ".spec": 1,
+    ".in": 1,
+    ".cfg": 1,
+    ".manifest": 1,
+    ".ipynb": 1,
+    ".sha256": 1
+  },
+  "top_level_paths": {
+    "codex-rs": 10017,
+    "docs": 242,
+    "qualification": 215,
+    "scripts": 187,
+    ".github": 153,
+    "tools": 125,
+    "sdk": 117,
+    "apps": 44,
+    "patches": 27,
+    ".codex": 18,
+    "evidence": 18,
+    "bazel": 16,
+    "third_party": 15,
+    ".devcontainer": 11,
+    "qa": 11,
+    "codex-cli": 7,
+    ".g1": 6,
+    ".vscode": 3,
+    "external": 2,
+    ".bazelignore": 1,
+    ".bazelrc": 1,
+    ".bazelversion": 1,
+    ".codespellignore": 1,
+    ".codespellrc": 1,
+    ".gitattributes": 1,
+    ".gitignore": 1,
+    ".markdownlint-cli2.yaml": 1,
+    ".npmrc": 1,
+    ".prettierignore": 1,
+    ".prettierrc.toml": 1,
+    ".worktreeinclude": 1,
+    "AGENTS.md": 1,
+    "BUILD.bazel": 1,
+    "CALLERS.toml": 1,
+    "CHANGELOG.md": 1,
+    "LICENSE": 1,
+    "MODULE.bazel": 1,
+    "MODULE.bazel.lock": 1,
+    "NOTICE": 1,
+    "README.md": 1,
+    "SECURITY.md": 1,
+    "announcement_tip.toml": 1,
+    "defs.bzl": 1,
+    "flake.lock": 1,
+    "flake.nix": 1,
+    "justfile": 1,
+    "package.json": 1,
+    "pnpm-lock.yaml": 1,
+    "pnpm-workspace.yaml": 1,
+    "rbe.bzl": 1,
+    "scratch": 1,
+    "workspace_root_test_launcher.bat.tpl": 1,
+    "workspace_root_test_launcher.sh.tpl": 1
+  },
+  "topical_matches": [
+    {
+      "path": "codex-rs/hepta-automation/src/hcsn_job.rs",
+      "git_blob": "42e7fba0c5c10754ec54f03980dc041fcf431d14",
+      "matches": {
+        "hcsn": {
+          "count": 67,
+          "first_lines": [
+            1,
+            10,
+            11,
+            15,
+            22,
+            30,
+            32,
+            38
+          ]
+        },
+        "continuous_time": {
+          "count": 33,
+          "first_lines": [
+            30,
+            32,
+            38,
+            45,
+            46,
+            48,
+            66,
+            68
+          ]
+        }
+      }
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/hcsn_job_tests.rs",
+      "git_blob": "8d20a07bdbbeb4203122c96bfa62b0d455116b02",
+      "matches": {
+        "hcsn": {
+          "count": 38,
+          "first_lines": [
+            3,
+            8,
+            10,
+            11,
+            17,
+            20,
+            21,
+            22
+          ]
+        },
+        "continuous_time": {
+          "count": 17,
+          "first_lines": [
+            8,
+            17,
+            20,
+            56,
+            57,
+            68,
+            77,
+            78
+          ]
+        }
+      }
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/hcsn_taskflow.rs",
+      "git_blob": "715208b03a41d42b8e917fbd7519365a9cba34e1",
+      "matches": {
+        "hcsn": {
+          "count": 38,
+          "first_lines": [
+            1,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            22
+          ]
+        },
+        "continuous_time": {
+          "count": 18,
+          "first_lines": [
+            17,
+            18,
+            19,
+            39,
+            45,
+            50,
+            52,
+            98
+          ]
+        }
+      }
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/hcsn_taskflow_tests.rs",
+      "git_blob": "e29d68a18e7d1013edfb641cb1ee8d87377ae67f",
+      "matches": {
+        "hcsn": {
+          "count": 48,
+          "first_lines": [
+            1,
+            5,
+            6,
+            7,
+            8,
+            11,
+            14,
+            15
+          ]
+        },
+        "continuous_time": {
+          "count": 12,
+          "first_lines": [
+            8,
+            14,
+            15,
+            19,
+            22,
+            23,
+            55,
+            56
+          ]
+        }
+      }
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/lib.rs",
+      "git_blob": "11e0d20449089e985170f34222443f44d45f3436",
+      "matches": {
+        "hcsn": {
+          "count": 15,
+          "first_lines": [
+            20,
+            21,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77
+          ]
+        },
+        "continuous_time": {
+          "count": 5,
+          "first_lines": [
+            79,
+            80,
+            81,
+            82,
+            84
+          ]
+        }
+      }
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/NATIVE_MAPPING.md",
+      "git_blob": "31948d161bbbb548f05da562518762b66b537b2c",
+      "matches": {
+        "candidate": {
+          "count": 1,
+          "first_lines": [
+            140
+          ]
+        }
+      }
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
+      "git_blob": "2f8452594305cf0d05ce1c034a33a6e004be55b2",
+      "matches": {
+        "candidate": {
+          "count": 1,
+          "first_lines": [
+            21
+          ]
+        }
+      }
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/hcsn_candidate.rs",
+      "git_blob": "5ac7195eb033144fefe013e6c6d788d5e92cf01c",
+      "matches": {
+        "hcsn": {
+          "count": 39,
+          "first_lines": [
+            18,
+            21,
+            29,
+            47,
+            48,
+            49,
+            60,
+            71
+          ]
+        },
+        "candidate": {
+          "count": 1,
+          "first_lines": [
+            95
+          ]
+        }
+      }
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/hcsn_candidate_tests.rs",
+      "git_blob": "fbdd479cd9a1516c604892b68ddd981c061f2b3f",
+      "matches": {
+        "hcsn": {
+          "count": 33,
+          "first_lines": [
+            27,
+            31,
+            32,
+            33,
+            67,
+            68,
+            81,
+            86
+          ]
+        },
+        "candidate": {
+          "count": 2,
+          "first_lines": [
+            246,
+            347
+          ]
+        }
+      }
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/lib.rs",
+      "git_blob": "a97c2290fdc435690ffc2f3be6ded34da6d88fe7",
+      "matches": {
+        "hcsn": {
+          "count": 8,
+          "first_lines": [
+            16,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94
+          ]
+        },
+        "candidate": {
+          "count": 1,
+          "first_lines": [
+            94
+          ]
+        }
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/continuous_time.rs",
+      "git_blob": "03b25e51dc4025824b7ad95ad2c66148bda1eb44",
+      "matches": {
+        "hcsn": {
+          "count": 93,
+          "first_lines": [
+            1,
+            24,
+            41,
+            44,
+            47,
+            48,
+            52,
+            55
+          ]
+        },
+        "continuous_time": {
+          "count": 54,
+          "first_lines": [
+            41,
+            47,
+            48,
+            52,
+            68,
+            81,
+            104,
+            110
+          ]
+        }
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/continuous_time_tests.rs",
+      "git_blob": "6b8ab65535810169df152de2aefefd3f4248702f",
+      "matches": {
+        "hcsn": {
+          "count": 78,
+          "first_lines": [
+            12,
+            13,
+            14,
+            16,
+            19,
+            21,
+            28,
+            41
+          ]
+        },
+        "continuous_time": {
+          "count": 41,
+          "first_lines": [
+            12,
+            16,
+            41,
+            47,
+            78,
+            86,
+            87,
+            90
+          ]
+        }
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "git_blob": "da46f6618b6a8b508c2dd7dd61fd65efae047b29",
+      "matches": {
+        "hcsn": {
+          "count": 10,
+          "first_lines": [
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51
+          ]
+        },
+        "continuous_time": {
+          "count": 3,
+          "first_lines": [
+            48,
+            49,
+            53
+          ]
+        }
+      }
+    },
+    {
+      "path": "codex-rs/hepta-shadow-qualification/tests/support/tabular_reload.rs",
+      "git_blob": "35d784e64383f3cc30f19b3e3c79b8258d09688d",
+      "matches": {
+        "candidate": {
+          "count": 1,
+          "first_lines": [
+            135
+          ]
+        }
+      }
+    },
+    {
+      "path": "qualification/decentralized-learning-audit-20261129/REPORT.zh-CN.md",
+      "git_blob": "06f15772beb3b213c5f795e917c41f426ed35408",
+      "matches": {
+        "hcsn": {
+          "count": 1,
+          "first_lines": [
+            145
+          ]
+        }
+      }
+    }
+  ]
+}
