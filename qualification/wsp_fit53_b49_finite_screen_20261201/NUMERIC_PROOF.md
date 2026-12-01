@@ -22,10 +22,10 @@ Two rows with the same complete H bytes and opposite signs cancel exactly. For l
 
 Every finite F64 word has |v*2^1074|<2^2098. With147 terms, Q<2^4204. For the authenticated H in[-1,1], N(h)<=49*2^2148<2^2154. Therefore:
 
-- the positive single-row left comparison has fewer than6346 bits;
-- its right comparison has fewer than6358 bits;
-- comparing two candidate squared-radius ratios needs fewer than6350 bits;
-- a pair alpha numerator has fewer than2099 bits.
+- the positive single-row left comparison has at most6346 bits;
+- its right comparison has at most6358 bits;
+- comparing two candidate squared-radius ratios needs at most6350 bits;
+- a pair alpha numerator has at most2099 bits.
 
 The16384-bit cap thus has a large analytical margin. Every explicit integer product/add/shift is checked before allocation and after the operation. Fraction is used only to reduce already bounded reporting ratios; it is not used49 times per repeated row.
 
