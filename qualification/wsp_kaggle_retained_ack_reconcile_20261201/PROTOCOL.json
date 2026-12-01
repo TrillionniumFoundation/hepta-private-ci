@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.kaggle.retained-ack-reconcile.v1",
+  "status": "DRAFT_NOT_EXECUTED",
+  "scope": "Original targetless SaveKernel acknowledgement only; authenticated version-pinned reads and local evidence append; no creation or cancellation.",
+  "source_files": {
+    "ack_reconcile.py": {
+      "bytes": 10671,
+      "sha256": "bb774ec6b0e3fb606efd4fab5e8b74ed3492e9e283e2d17e804b625141d5e9a0"
+    },
+    "account_reconcile.py": {
+      "bytes": 6085,
+      "sha256": "dc78714cacc73befb653e6ec967d97c62aadbb711e7713851d024733ed8e38f1"
+    },
+    "test_ack_reconcile.py": {
+      "bytes": 8113,
+      "sha256": "f16245fb5ea9019584ce8642d68553b5ebf5dab628a7a247d99995d1a0d9cb2e"
+    }
+  },
+  "original_installed_sources": {
+    "launcher_sha256": "0b1b3c0650b81f33cc0ddcb0ea7f232e0e2004ee87ce49672b94b0ee138f8c70",
+    "transport_sha256": "99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c",
+    "jobs_sha256": "5d509f9dff6498aadae56527752f70aeede62388f67b5e43605ede88c5fb85ef",
+    "create_only_sha256": "0efeea9fcb10350720b41e197ae70ff7a3c8907f4e741efa689681c24073ea35"
+  },
+  "original_evidence": {
+    "request_record_bytes": 2627,
+    "request_record_sha256": "bba95f94df9e9a7b495a87b485021daabdcfe97b166d1e2be628a5f2f5d63e93",
+    "ack_event_bytes": 350,
+    "ack_event_sha256": "d7f2550b135bfbe1a84999ecc45b6c2e369bcdbbd1665a415b5f3a6b06928774",
+    "source_bytes": 10814,
+    "source_sha256": "485b01f4e20c3f39cdeb742b108afb9ecf5464973c59bfc88150e8e861ab2b3b",
+    "actual_ref_and_account_private": true,
+    "original_unknown_state_retained": true
+  },
+  "necessary_gates": [
+    "original exact record and source bytes",
+    "original targetless protocol, request ID, complete stored nonce, sent 96 nonce bits",
+    "retained ACK exact version 1 and positive kernel ID, all ACKs agree",
+    "current verified original account through unmodified launcher guard",
+    "GetKernel explicitly version_label v1",
+    "GetKernel canonical ref, original ACK notebook ID, private flag, full source SHA",
+    "retain complete Get response before downstream checks",
+    "only explicit returned session IDs; absence remains absent"
+  ],
+  "public_controls": {
+    "count": 2,
+    "scope": "Pure manufactured parser and mock read-only adapter; actual immutable ACK also parsed without RPC.",
+    "provider_calls": 0,
+    "model_calls": 0,
+    "entropy_draws": 0
+  },
+  "limits": {
+    "http_timeout_seconds": 45,
+    "outer_process_timeout_seconds": 180,
+    "max_ack_responses": 16,
+    "max_reviewed_record_bytes": 1048576,
+    "max_installed_file_bytes": 131072
+  },
+  "forbidden": [
+    "SaveKernel invocation",
+    "resubmission or new identity",
+    "credential override or credential copying",
+    "changing old immutable events",
+    "guessing session ID",
+    "unversioned latest lookup as proof"
+  ],
+  "privacy": "This is a safe source/protocol description. Provider account, host paths, canonical ref and actual command remain in private execution records."
+}
