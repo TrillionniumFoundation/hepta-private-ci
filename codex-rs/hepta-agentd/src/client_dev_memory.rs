@@ -1,0 +1,44 @@
+//! One bounded request to the explicitly configured development owner path.
+use codex_hepta_agent_protocol::MAX_DEV_NATIVE_RECORD_JSON_STRING_BYTES;
+
+use crate::AgentdError;
+use crate::AgentdMethod;
+use crate::AgentdPayload;
+use crate::AgentdRequest;
+
+use super::AgentdClient;
+
+impl AgentdClient {
+    /// Send owner-approved record bytes once. This never imports a live turn or
+    /// grants Replay. Any timeout or rejected response is unresolved; callers
+    /// must not retry the original write or infer its absence.
+    pub async fn remember_dev_native_record(
+        &self,
+        record_json: String,
+    ) -> Result<serde_json::Value, AgentdError> {
+        if serde_json::to_vec(&record_json)?.len() > MAX_DEV_NATIVE_RECORD_JSON_STRING_BYTES {
+            return Err(AgentdError::Invalid(
+                "native record cannot fit its complete response frame".to_string(),
+            ));
+        }
+        let response = self
+            .send(AgentdRequest {
+                schema_version: crate::AGENTD_CONTROL_SCHEMA_VERSION,
+                request_id: self.request_id(),
+                spawn_generation: self.spawn_generation,
+                method: AgentdMethod::DevNativeRecordRemember { record_json },
+            })
+            .await?;
+        if response.current_generation != self.spawn_generation {
+            return Err(AgentdError::Protocol(
+                "dev native record response generation is stale".to_string(),
+            ));
+        }
+        match response.payload {
+            AgentdPayload::DevNativeRecordStored { record } => Ok(record),
+            _ => Err(AgentdError::Protocol(
+                "dev native record response did not confirm the write".to_string(),
+            )),
+        }
+    }
+}
