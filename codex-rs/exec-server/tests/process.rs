@@ -1,6 +1,7 @@
 mod common;
 
 use std::collections::HashMap;
+use std::time::Duration;
 
 use anyhow::Context;
 use codex_exec_server::EnvironmentInfo;
@@ -19,6 +20,7 @@ use codex_exec_server_protocol::JSONRPCMessage;
 use codex_exec_server_protocol::JSONRPCResponse;
 use codex_exec_server_protocol::ProcessSandboxType;
 use codex_utils_path_uri::PathUri;
+use common::exec_server::EVENT_TIMEOUT;
 use common::exec_server::exec_server;
 use common::exec_server::exec_server_with_env;
 use pretty_assertions::assert_eq;
@@ -755,19 +757,41 @@ async fn exec_server_resumes_detached_session_without_killing_processes() -> any
     server.disconnect_websocket().await?;
     server.reconnect_websocket().await?;
 
-    let resume_initialize_id = server
-        .send_request(
-            "initialize",
-            serde_json::to_value(InitializeParams {
-                client_name: "exec-server-test".to_string(),
-                resume_session_id: Some(initialize_response.session_id.clone()),
-            })?,
-        )
-        .await?;
-    let resume = server
-        .wait_for_response(&resume_initialize_id)
-        .await
-        .context("reattach to original session")?;
+    // Sending close does not wait for the server to release the old attachment.
+    // Match the production client's transient-error handling without extending
+    // the original response deadline or accepting any other registry error.
+    let resume = tokio::time::timeout(EVENT_TIMEOUT, async {
+        loop {
+            let resume_initialize_id = server
+                .send_request(
+                    "initialize",
+                    serde_json::to_value(InitializeParams {
+                        client_name: "exec-server-test".to_string(),
+                        resume_session_id: Some(initialize_response.session_id.clone()),
+                    })?,
+                )
+                .await?;
+            let response = server
+                .wait_for_event(|event| match event {
+                    JSONRPCMessage::Response(response) => response.id == resume_initialize_id,
+                    JSONRPCMessage::Error(response) => response.id == resume_initialize_id,
+                    _ => false,
+                })
+                .await?;
+            match response {
+                JSONRPCMessage::Response(response) => break Ok(response),
+                JSONRPCMessage::Error(response) if response.error.code == -32010 => {
+                    tokio::time::sleep(Duration::from_millis(25)).await;
+                }
+                JSONRPCMessage::Error(response) => {
+                    anyhow::bail!("reattach to original session: {:?}", response.error);
+                }
+                _ => unreachable!("wait only accepts responses for the resume request"),
+            }
+        }
+    })
+    .await
+    .context("timed out reattaching to original session")??;
     let resumed_response: InitializeResponse = serde_json::from_value(resume.result)?;
     assert_eq!(resumed_response, initialize_response);
 

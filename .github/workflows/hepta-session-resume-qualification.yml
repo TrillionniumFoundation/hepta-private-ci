@@ -1,0 +1,61 @@
+name: Original exec-server session resume qualification
+
+on:
+  pull_request:
+    paths:
+      - "codex-rs/exec-server/tests/process.rs"
+      - "codex-rs/exec-server/tests/common/exec_server.rs"
+      - "qualification/session-resume-20261201-fadf/run_ci.py"
+      - ".github/workflows/hepta-session-resume-qualification.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-session-resume-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  original-package:
+    if: github.head_ref == 'fix/exec-server-resume-protocol-20261201-fadf'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ci
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          components: rustfmt,clippy
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.59.0,nextest@0.9.152
+      - name: Run original package and final source gates
+        shell: bash
+        run: >-
+          python qualification/session-resume-20261201-fadf/run_ci.py
+          --output "$RUNNER_TEMP/session-resume-qualification"
+      - name: Preserve exact source and complete original outcomes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: session-resume-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/session-resume-qualification/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
