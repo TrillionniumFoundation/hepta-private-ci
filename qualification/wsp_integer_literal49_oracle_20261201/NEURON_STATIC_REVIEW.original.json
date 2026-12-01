@@ -1,0 +1,194 @@
+{
+  "schema": "wsp-integer-literal49-static-peer-review-v1",
+  "date_utc": "2026-12-01",
+  "reviewer": "neuron_audit",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "feaa726ce595e9f9063c810c113acd5bcb02062c",
+  "source_directory": "qualification/wsp_integer_literal49_oracle_20261201",
+  "status": "NO_P0_P1_FOUND_STATIC_ONLY",
+  "target_files": [
+    {
+      "name": "binary64_literal49.py",
+      "bytes": 10467,
+      "sha256": "f1136f236684206671cd98f6e2151f395a3a91f3d8623541020daabf6fc217e7",
+      "full_content_read": true,
+      "full_GET_and_SHA_verified": true
+    },
+    {
+      "name": "test_binary64_literal49.py",
+      "bytes": 11162,
+      "sha256": "f01e61eb285269902188c6d901d56d3ca10e69a308bd50964cef8f26ef81e92c",
+      "full_content_read": true,
+      "full_GET_and_SHA_verified": true
+    },
+    {
+      "name": "THEORY.md",
+      "bytes": 10816,
+      "sha256": "2bb3fa29aaae0ded3df05709956de35d4557b6f6609e242512f35fb67698a360",
+      "full_content_read": true,
+      "full_GET_and_SHA_verified": true
+    },
+    {
+      "name": "PROTOCOL.json",
+      "bytes": 4697,
+      "sha256": "45bda2b5fb4cb7d19ada23404b638d43f7fe383344b0653399f1296813f623f0",
+      "full_content_read": true,
+      "full_GET_and_SHA_verified": true
+    },
+    {
+      "name": "SOURCE_ORIGINS.json",
+      "bytes": 3451,
+      "sha256": "b18b335c014b8a951b22d3055e48641c80041c5b36fa115a1e559108666b77e0",
+      "full_content_read": true,
+      "full_GET_and_SHA_verified": true
+    },
+    {
+      "name": "reference_inner_primal.py",
+      "bytes": 9984,
+      "sha256": "41f2901e905fc43c28670dcce2c750fee21df89fa045277045d496ea21ff15a8",
+      "full_content_read": true,
+      "full_GET_and_SHA_verified": true
+    }
+  ],
+  "upstream_sources": [
+    {
+      "role": "old_inner_primal",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "5fdb360f360c35ab1bd95d7e025675a65795dcef",
+      "path": "qualification/wsp_saved_inner_primal_20261130/inner_primal.py",
+      "bytes": 9984,
+      "sha256": "41f2901e905fc43c28670dcce2c750fee21df89fa045277045d496ea21ff15a8",
+      "blob": "0d90fbce46bc2885950eabba1465b8c2ffb462a5",
+      "full_bytes_hash_verified": true,
+      "review_scope": "Whole copied reference compared byte-for-byte and all reference arithmetic functions read"
+    },
+    {
+      "role": "strict_scores",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "933833ef9d29744d88f8117bb33c5bf693bc8a71",
+      "path": "qualification/wsp_fixed48_actual_attainment_20261201/value_graph.py",
+      "bytes": 11788,
+      "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118",
+      "blob": "ccbede2fcc13f00af69b67744b40ec9cf922a14b",
+      "full_bytes_hash_verified": true,
+      "review_scope": "Relevant actual product-tensor and sum(-1) function read"
+    },
+    {
+      "role": "numpy_pairwise",
+      "repository": "numpy/numpy",
+      "ref": "v2.3.5",
+      "path": "numpy/_core/src/umath/loops_utils.h.src",
+      "bytes": 8001,
+      "sha256": "ed85d5b99f0b457cb7a316bf8c4acb884034bbbb81a89c5cedb62be80bf7c4f8",
+      "blob": "828d16ee635c75d5dcd66fc5fb4da5231a5a549a",
+      "full_bytes_hash_verified": true,
+      "review_scope": "Full real-valued pairwise function, including n=49 branch, read"
+    },
+    {
+      "role": "numpy_reduce",
+      "repository": "numpy/numpy",
+      "ref": "v2.3.5",
+      "path": "numpy/_core/src/umath/loops_arithm_fp.dispatch.c.src",
+      "bytes": 25061,
+      "sha256": "75352da4b6a7bd3140d3893b969e3d17038446c9e25c15130f78c340238c95de",
+      "blob": "94bc24811e1ddaad39b5af8db77ee273ad6f08ee",
+      "full_bytes_hash_verified": true,
+      "review_scope": "Float64 add reduce branch and accumulator update read"
+    },
+    {
+      "role": "numpy_identity",
+      "repository": "numpy/numpy",
+      "ref": "v2.3.5",
+      "path": "numpy/_core/code_generators/generate_umath.py",
+      "bytes": 53516,
+      "sha256": "f1770ba92f43fea045f8637c3c7d7000daf94f6e4d2deab5402859f2f20be3ef",
+      "blob": "f5d8530bbc583c6d0ddac9d99d11fed9bf8bf778",
+      "full_bytes_hash_verified": true,
+      "review_scope": "Zero definition and add ufunc declaration read"
+    },
+    {
+      "role": "numpy_reduction_initialization",
+      "repository": "numpy/numpy",
+      "ref": "c3d60fc8393f3ca3306b8ce8b6453d43737e3d90",
+      "path": "numpy/_core/src/umath/reduction.c",
+      "bytes": 16039,
+      "sha256": "946cb3d5173207ef03ed81dcac8607101bf7ffb5a572f18e4227c26be350329a",
+      "blob": "b376b94936bceb2bf5a132b5cc32e9bab6e1929b",
+      "full_bytes_hash_verified": true,
+      "review_scope": "Initial-value selection and fill versus no-identity-copy branches read"
+    },
+    {
+      "role": "numpy_numeric_identity_pack",
+      "repository": "numpy/numpy",
+      "ref": "c3d60fc8393f3ca3306b8ce8b6453d43737e3d90",
+      "path": "numpy/_core/src/umath/legacy_array_method.c",
+      "bytes": 14825,
+      "sha256": "c2e78098574cabb5182548de992778dba8ad4c05aa99a53bb38e0bee00553fb3",
+      "blob": "705262fedd387c8db7a889ff21b20660247064f2",
+      "full_bytes_hash_verified": true,
+      "review_scope": "Initial packing/caching and numeric method installation branches read"
+    }
+  ],
+  "findings": [
+    {
+      "id": "RN_WORDS",
+      "severity": "NO_BLOCKER_FOUND",
+      "conclusion": "Finite built-in uint64 word gate, exact trailing-power removal, leading exponent and quantum=max(leading-52,-1074) are consistent with binary64 RN-even. Integer remainder/halfway comparison handles both even and odd ties; carry to 2^53 renormalizes once. Subnormal-to-normal transition and finite-to-infinity threshold use the same lattice rule, without saturation."
+    },
+    {
+      "id": "SIGNED_ZERO",
+      "severity": "NO_BLOCKER_FOUND",
+      "conclusion": "Multiplication uses sign XOR for exact or underflowed zero. Addition preserves -0 only for -0+-0, returns the nonzero original word when the other operand is zero, and returns +0 on exact nonzero cancellation. The final positive-zero identity intentionally converts an all-negative-zero pairwise result to +0."
+    },
+    {
+      "id": "TREE",
+      "severity": "NO_BLOCKER_FOUND",
+      "conclusion": "All 49 products are separately rounded before reduction. The 8 initial lanes receive five fixed blocks, giving 40 adds; the specified balanced merge has 7 adds; p48 contributes one tail add; +0 contributes one identity add. Total is exactly 49 multiply and 49 add primitives. The read source branches agree with this n=49 tree.",
+      "limitation": "This is a source-tree statement under admitted dtype, shape, stride, identity, reduction-loop and numeric-capsule premises, not authentication of every wheel or actual runtime dispatch."
+    },
+    {
+      "id": "PREFIX",
+      "severity": "NO_BLOCKER_FOUND",
+      "conclusion": "Attempt counters advance before a primitive; completed counters and last_primitive_word advance only after its rounded result. Completed count can exceed retained-list length on allocation failure, and the snapshot correctly records these separately. Product, lane, balanced, tail and identity phase/index positions are retained; valid input rejection has zero primitive counts. Only a normal return qualifies a returned dot.",
+      "limitation": "Hard termination, BaseException outside the caught Exception family, or a failure to allocate/store the error snapshot can still leave only the consumer's last durable chunk. The theory explicitly preserves that unknown-work scope and requires an external owner."
+    },
+    {
+      "id": "INTEGER_BOUNDS",
+      "severity": "NO_BLOCKER_FOUND",
+      "conclusion": "The public finite-word domain gives at most 53 significand bits, at most 106 product bits, and at most 2099 aligned addition-sum bits. Fixed width 49 bounds loop work. This is a source/domain bound, not a measured peak-memory or private-runtime speed guarantee; predecode/setup work remains part of consumer costs."
+    },
+    {
+      "id": "REFERENCE_AND_CONTROLS",
+      "severity": "NO_BLOCKER_FOUND",
+      "conclusion": "The copied reference is byte-identical to 5fdb360f360c35ab1bd95d7e025675a65795dcef inner_primal.py. Its Fraction/ratio rounding path is a distinct implementation from the new dyadic integer path. The planned controls also use hand-derived boundaries and analytic counterexamples for lane versus left-fold order, balanced merging, separately rounded products, tail and signed-zero identity. Old qualification is not represented as a new test result, and 4096 public dots are explicitly a timing sample, not a worst-case private bound.",
+      "limitation": "No control was executed or old control log independently requalified by this reviewer. Finite fixtures do not exhaust all operand pairs."
+    },
+    {
+      "id": "FMA_COMMENT_SCOPE",
+      "severity": "NONBLOCKING_DOCUMENTATION",
+      "location": "test_binary64_literal49.py::test_2_tree_prefix_and_fixed_public_capacity, product-rounding fixture comment",
+      "observation": "The comment saying an exact dot / FMA would retain -2^-54 should be narrowed. It is true for fma(1+2^-27,1-2^-27,-1), but not every FMA dot accumulation order: first fma(product_operands,0), then adding -1, can also return zero.",
+      "recommendation": "Describe this fixture as distinguishing the exact-dot result and the particular product-plus-minus-one contraction. Do not claim it excludes every possible FMA implementation. No new control is requested for this wording correction.",
+      "effect_on_core": "None. The new oracle explicitly performs separate rounded products and additions, and the theory already scopes the arithmetic operation sequence."
+    }
+  ],
+  "scope_limits": [
+    "No Python import, source execution, manufactured test, NumPy call, model, private input, dot, H, DP, solver, training or entropy was performed.",
+    "DRAFT public controls and future consumer remain unexecuted as far as this review is concerned.",
+    "The oracle qualifies neither generated H nor belief/exp/terminal scores, full-head/runtime integration, original dataset quality, NDU or trading performance.",
+    "No source was edited. Any later comment or protocol revision must be bound as a new source pin rather than silently replacing this reviewed identity."
+  ],
+  "work": {
+    "target_files_fully_read": 6,
+    "upstream_whole_file_hashes_verified": 7,
+    "Python_executions": 0,
+    "controls_executed": 0,
+    "word_primitives_executed": 0,
+    "private_arrays_read": 0,
+    "models_run": 0,
+    "DP_calls": 0,
+    "source_mutations": 0,
+    "document_hashing_only": true,
+    "CPU_seconds": null
+  }
+}

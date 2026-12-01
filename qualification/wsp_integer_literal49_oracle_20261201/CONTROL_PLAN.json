@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.rn49.public-control-plan.v1",
+  "status": "DRAFT_NOT_RUN",
+  "request_id": "wsp-rn64-literal49-public-controls-20261201-4cbd-v1",
+  "source_directory": "/workspace/scratch/4cbd279448f3/wsp_integer_literal49_oracle_20261201/source",
+  "output_directory": "/workspace/scratch/4cbd279448f3/wsp_integer_literal49_oracle_20261201/control_actual_v1",
+  "source_files": {
+    "binary64_literal49.py": {
+      "bytes": 10467,
+      "sha256": "f1136f236684206671cd98f6e2151f395a3a91f3d8623541020daabf6fc217e7"
+    },
+    "test_binary64_literal49.py": {
+      "bytes": 11243,
+      "sha256": "a9323a0a643e97259665beb01c989bbc1e49842cd2a94928ae0ba4202788ada7"
+    },
+    "reference_inner_primal.py": {
+      "bytes": 9984,
+      "sha256": "41f2901e905fc43c28670dcce2c750fee21df89fa045277045d496ea21ff15a8"
+    },
+    "THEORY.md": {
+      "bytes": 11031,
+      "sha256": "2e3934a370189dc11e6bab7bf6fc6e648fb6495dfb43b56b88bd8e5312f93c4e"
+    },
+    "SOURCE_ORIGINS.json": {
+      "bytes": 3451,
+      "sha256": "b18b335c014b8a951b22d3055e48641c80041c5b36fa115a1e559108666b77e0"
+    },
+    "PROTOCOL.json": {
+      "bytes": 6188,
+      "sha256": "ffa0ad737eda75f15ea35fee18491dea4dfabca13f509fe06bfe24f585623837"
+    },
+    "control_once.py": {
+      "bytes": 12442,
+      "sha256": "64ad0dd7b807f09ee95f8f77ee41489cfb8b2ae8ede1303fdf33d3f7289a0097"
+    },
+    "observe_once.py": {
+      "bytes": 14844,
+      "sha256": "2335c532cd6f103ad4b5aed43dd9e55058c7ee8b623f767a96fb366fe830d5ff"
+    },
+    "NEURON_STATIC_REVIEW.original.json": {
+      "bytes": 10641,
+      "sha256": "7daed18e03d94babde87effd194c5ba9308e4270a109bd1483fd092ffa8f1516"
+    },
+    "CONTROL_EXECUTION.md": {
+      "bytes": 5183,
+      "sha256": "f03d03735ddf1f967b4797344584a4e5d1c656390efc386c137dc4c36e37aa30"
+    }
+  },
+  "controls": [
+    "finite_primitives_and_boundaries",
+    "tree_prefix_and_fixed_public_capacity"
+  ],
+  "test_processes": 1,
+  "automatic_retry": false,
+  "limits": {
+    "child_cpu_soft_seconds": 15,
+    "child_cpu_hard_seconds": 16,
+    "child_wall_seconds": 20,
+    "whole_cpu_seconds": 20,
+    "whole_wall_seconds": 30,
+    "cleanup_reserve_seconds": 2,
+    "cores": 1,
+    "address_space_bytes": 536870912,
+    "whole_output_bytes": 1048576,
+    "child_log_bytes_each": 262144,
+    "supervisor_file_bytes": 65536
+  },
+  "cost": {
+    "whole": "wait4 owner including its waited child plus observer self exactly once",
+    "observer_final_write_tail": "excluded and declared; parent receipt may measure",
+    "unknown_descendant_cost": "never silently zero"
+  },
+  "runtime": {
+    "implementation": "CPython",
+    "version_min_inclusive": [
+      3,
+      11
+    ],
+    "version_max_exclusive": [
+      3,
+      15
+    ],
+    "os": "linux",
+    "pidfd_required": true,
+    "private_numeric_profile": false
+  },
+  "actual": {
+    "status": "NOT_RUN",
+    "controls": 0,
+    "private_inputs": 0,
+    "models": 0,
+    "provider_calls": 0
+  },
+  "execution_requires_root_final_GO": true
+}

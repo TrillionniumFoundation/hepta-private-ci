@@ -148,8 +148,9 @@ class Controls(unittest.TestCase):
         h[0], h[1], h[2], h[3] = 1077 << 52, ONE, NEG | (1077 << 52), ONE
         cases.append((h, ones, 0))
         self.assertEqual(sequential_reference(h, ones), ONE)
-        # Product rounding loses -2^-54 before addition. An exact dot / FMA
-        # would retain it, so this fixture rejects either substitution.
+        # Product rounding loses -2^-54 before addition. An exact dot or fusing
+        # this multiplication with the -1 addition would retain it. This
+        # fixture does not exclude every possible use or scheduling of FMA.
         h, q = [0] * 49, [ONE] * 49
         h[0] = ONE | (1 << 25)  # 1 + 2^-27
         q[0] = (1022 << 52) | ((1 << 52) - (1 << 26))  # 1 - 2^-27

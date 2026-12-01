@@ -187,7 +187,10 @@ Control 2 has analytic tree counterexamples:
 the eight-lane tree can retain a 1 lost by a left fold; the balanced
 seven-add merge can differ from a flat fold; and separately rounding
 (1+2^-27)(1-2^-27) before adding -1 gives zero instead of the exact-dot
-value -2^-54. It also tests the 49th tail and final +0 sign, successful
+value -2^-54. Fusing that multiplication specifically with the -1 addition
+also retains -2^-54; this does not exclude all FMA schedules (for example,
+fma(a,b,0) followed by a separate subtraction still rounds the product first).
+It also tests the 49th tail and final +0 sign, successful
 work counts, product/add overflow prefixes, input rejection, prepared
 cache copying, and the one fixed public timing sample.
 

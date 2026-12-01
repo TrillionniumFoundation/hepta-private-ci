@@ -8,16 +8,16 @@
       "sha256": "f1136f236684206671cd98f6e2151f395a3a91f3d8623541020daabf6fc217e7"
     },
     "test_binary64_literal49.py": {
-      "bytes": 11162,
-      "sha256": "f01e61eb285269902188c6d901d56d3ca10e69a308bd50964cef8f26ef81e92c"
+      "bytes": 11243,
+      "sha256": "a9323a0a643e97259665beb01c989bbc1e49842cd2a94928ae0ba4202788ada7"
     },
     "reference_inner_primal.py": {
       "bytes": 9984,
       "sha256": "41f2901e905fc43c28670dcce2c750fee21df89fa045277045d496ea21ff15a8"
     },
     "THEORY.md": {
-      "bytes": 10816,
-      "sha256": "2bb3fa29aaae0ded3df05709956de35d4557b6f6609e242512f35fb67698a360"
+      "bytes": 11031,
+      "sha256": "2e3934a370189dc11e6bab7bf6fc6e648fb6495dfb43b56b88bd8e5312f93c4e"
     },
     "SOURCE_ORIGINS.json": {
       "bytes": 3451,
@@ -90,9 +90,12 @@
     "entry": [
       "python3",
       "-B",
-      "test_binary64_literal49.py"
+      "observe_once.py",
+      "CONTROL_PLAN.json",
+      "PLAN_SHA256",
+      "FIXED_OUTPUT_DIRECTORY"
     ],
-    "owner_status": "NOT_SELECTED_OR_STARTED",
+    "owner_status": "DRAFT_NEW_ORDINARY_PUBLIC_OWNER_AND_OBSERVER",
     "proposed_body_cpu_soft_seconds": 15,
     "proposed_body_cpu_hard_seconds": 16,
     "proposed_body_wall_seconds": 20,
@@ -108,7 +111,23 @@
     "reference": "Unchanged original Fraction/RN source; pure functions only",
     "numpy_imports": 0,
     "private_inputs": 0,
-    "execution_requires_root_GO": true
+    "execution_requires_root_GO": true,
+    "owner_source": {
+      "bytes": 12442,
+      "sha256": "64ad0dd7b807f09ee95f8f77ee41489cfb8b2ae8ede1303fdf33d3f7289a0097"
+    },
+    "observer_source": {
+      "bytes": 14844,
+      "sha256": "2335c532cd6f103ad4b5aed43dd9e55058c7ee8b623f767a96fb366fe830d5ff"
+    },
+    "plan": "CONTROL_PLAN.json",
+    "old_owner_source_identity_only": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "50f4323d4fa1932943685746f4e1a49e1b97d124",
+      "path": "qualification/wsp_public_capital_replay_20261201/source/control_once.py",
+      "git_blob": "356e493197193e4fe406b2ecfa2bd4c30091c5a6",
+      "qualification_not_transferred": true
+    }
   },
   "failure_policy": {
     "finite_overflow": "refuse with actual local prefix",
@@ -119,7 +138,24 @@
     "output_privacy": "all original word prefixes remain private"
   },
   "qualification": {
-    "static_reviews": [],
+    "static_reviews": [
+      {
+        "reviewer": "neuron_audit",
+        "ref": "feaa726ce595e9f9063c810c113acd5bcb02062c",
+        "receipt": {
+          "bytes": 10641,
+          "sha256": "7daed18e03d94babde87effd194c5ba9308e4270a109bd1483fd092ffa8f1516"
+        },
+        "git_blob": "fc9e7730c320c9cbd8e25f4b1f12e23e5e4c4442",
+        "scope": "six component files; no execution; excludes these new owner/observer",
+        "postreview_delta": "test/THEORY FMA comment narrowed only; arithmetic and fixtures unchanged"
+      },
+      {
+        "reviewer": "root",
+        "ref": "feaa726ce595e9f9063c810c113acd5bcb02062c",
+        "scope": "six component files; message confirmation; no execution; new owner/observer awaiting review"
+      }
+    ],
     "new_controls_completed": 0,
     "private_arrays_read": 0,
     "private_dots_run": 0,
