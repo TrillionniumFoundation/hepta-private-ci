@@ -18,28 +18,43 @@ fn helper_output_errors_do_not_echo_secrets() {
 async fn helper_attempt_is_shared_after_cancellation() {
     use tempfile::tempdir;
 
+    async fn wait_for_started(provider: &HttpHeadersProvider, started: &Path) {
+        tokio::time::timeout(Duration::from_secs(5), async {
+            tokio::select! {
+                _ = provider.headers() => panic!("helper returned before it was released"),
+                _ = async {
+                    while !started.exists() {
+                        tokio::time::sleep(Duration::from_millis(10)).await;
+                    }
+                } => {}
+            }
+        })
+        .await
+        .expect("helper did not start before cancelling its caller");
+    }
+
     let temp = tempdir().expect("temporary helper directory");
     let cwd = temp
         .path()
         .canonicalize()
         .expect("canonical helper directory");
     let cancelled_invocations = cwd.join("cancelled-invocations");
+    let cancelled_release = cwd.join("release-cancelled-helper");
     let cancelled = HttpHeadersProvider::new(
         "https://example.com",
         &format!(
             "test \"$(pwd)\" = '{0}'; test -n \"$HOME\"; test -n \"$PATH\"; \
-             printf x >> '{1}'; sleep 0.2; printf '{{\"X-Gateway\":\"token\"}}'",
+             printf x >> '{1}'; while test ! -e '{2}'; do sleep 0.01; done; \
+             printf '{{\"X-Gateway\":\"token\"}}'",
             cwd.display(),
             cancelled_invocations.display(),
+            cancelled_release.display(),
         ),
         cwd.clone(),
     )
     .expect("cancelled provider");
-    assert!(
-        tokio::time::timeout(Duration::from_millis(20), cancelled.headers())
-            .await
-            .is_err()
-    );
+    wait_for_started(&cancelled, &cancelled_invocations).await;
+    std::fs::write(cancelled_release, "").expect("release the shared helper");
     assert!(cancelled.headers().await.is_ok());
     assert_eq!(
         std::fs::read_to_string(cancelled_invocations).expect("cancelled invocation count"),
@@ -48,23 +63,21 @@ async fn helper_attempt_is_shared_after_cancellation() {
 
     let dropped_started = cwd.join("dropped-helper-started");
     let dropped_finished = cwd.join("dropped-helper-finished");
+    let dropped_release = cwd.join("release-dropped-helper");
     let dropped = HttpHeadersProvider::new(
         "https://example.com",
         &format!(
-            "printf x > '{}'; sleep 1; printf x > '{}'",
+            "printf x > '{0}'; while test ! -e '{1}'; do sleep 0.01; done; printf x > '{2}'",
             dropped_started.display(),
+            dropped_release.display(),
             dropped_finished.display(),
         ),
         cwd,
     )
     .expect("dropped provider");
-    assert!(
-        tokio::time::timeout(Duration::from_millis(500), dropped.headers())
-            .await
-            .is_err()
-    );
-    assert!(dropped_started.exists());
+    wait_for_started(&dropped, &dropped_started).await;
     drop(dropped);
+    std::fs::write(dropped_release, "").expect("release the dropped helper");
     tokio::time::sleep(Duration::from_millis(1_100)).await;
     assert!(!dropped_finished.exists());
 }

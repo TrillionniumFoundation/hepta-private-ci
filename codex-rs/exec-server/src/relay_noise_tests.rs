@@ -13,9 +13,11 @@ use pretty_assertions::assert_eq;
 use tokio::net::TcpListener;
 use tokio::sync::Notify;
 use tokio::time::timeout;
+use tokio_tungstenite::WebSocketStream;
 use tokio_tungstenite::accept_async;
 use tokio_tungstenite::connect_async;
 use tokio_tungstenite::tungstenite::Message;
+use tokio_tungstenite::tungstenite::protocol::Role;
 use tokio_util::task::AbortOnDropHandle;
 
 use super::HarnessKeyValidator;
@@ -258,14 +260,15 @@ async fn pending_harness_key_validation_does_not_block_new_handshakes() -> Resul
     Ok(())
 }
 
-#[tokio::test]
+#[tokio::test(start_paused = true)]
 async fn duplicate_handshakes_exhaust_failure_budget() -> Result<()> {
-    let listener = TcpListener::bind("127.0.0.1:0").await?;
-    let websocket_url = format!("ws://{}", listener.local_addr()?);
-    let harness_connection = tokio::spawn(connect_async(websocket_url));
-    let (socket, _peer_addr) = listener.accept().await?;
-    let environment_websocket = accept_async(socket).await?;
-    let (mut harness_websocket, _response) = harness_connection.await??;
+    // Keep real WebSocket framing but isolate this budget test from TCP and
+    // real-time keepalive scheduling. Separate tests cover the watchdog.
+    let (harness_stream, environment_stream) = tokio::io::duplex(64 * 1024);
+    let mut harness_websocket =
+        WebSocketStream::from_raw_socket(harness_stream, Role::Client, None).await;
+    let environment_websocket =
+        WebSocketStream::from_raw_socket(environment_stream, Role::Server, None).await;
 
     let environment_identity = NoiseChannelIdentity::generate()?;
     let harness_identity = NoiseChannelIdentity::generate()?;
@@ -350,7 +353,10 @@ async fn duplicate_handshakes_exhaust_failure_budget() -> Result<()> {
     harness_websocket
         .send(Message::Binary(encoded.into()))
         .await?;
-    timeout(Duration::from_secs(1), environment_task).await??;
+    assert_eq!(
+        timeout(Duration::from_secs(1), environment_task).await??,
+        RendezvousDisconnectReason::LocalShutdown
+    );
     release.notify_waiters();
     Ok(())
 }
