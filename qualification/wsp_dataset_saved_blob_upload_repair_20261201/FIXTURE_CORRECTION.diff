@@ -1,0 +1,11 @@
+--- control_r1_failed/test_upload_repair.py
++++ fixture_corrected/test_upload_repair.py
+@@ -34,7 +34,7 @@
+ 
+ def response(name):
+     return dict(token='public-token-' + name,
+-        createUrl='https://www.googleapis.com/upload/storage/v1/b/public-fixture/o?uploadType=resumable&upload_id=public-' + name)
++        createUrl='https://www.googleapis.com/upload/storage/v1/b/public-fixture/o?uploadType=resumable&upload_id=public-' + name.replace('.', '-'))
+ 
+ 
+ class PriorTransport(C.ScopedTransport):

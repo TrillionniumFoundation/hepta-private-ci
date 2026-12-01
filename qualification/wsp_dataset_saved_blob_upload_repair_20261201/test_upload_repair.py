@@ -34,7 +34,7 @@ COUNTS = dict(provider_calls=0, model_calls=0, scientific_entropy=0,
 
 def response(name):
     return dict(token='public-token-' + name,
-        createUrl='https://www.googleapis.com/upload/storage/v1/b/public-fixture/o?uploadType=resumable&upload_id=public-' + name)
+        createUrl='https://www.googleapis.com/upload/storage/v1/b/public-fixture/o?uploadType=resumable&upload_id=public-' + name.replace('.', '-'))
 
 
 class PriorTransport(C.ScopedTransport):

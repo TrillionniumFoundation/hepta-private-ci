@@ -1,0 +1,138 @@
+test_saved_blob_once_then_original_remaining_uploads_and_private_readback (__main__.UploadRepairControls.test_saved_blob_once_then_original_remaining_uploads_and_private_readback) ... ERROR
+test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) ... 
+  test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) (outcome='308') ... ERROR
+  test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) (outcome='incomplete_http_error') ... ERROR
+  test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) (outcome='timeout') ... ERROR
+  test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) (outcome='short_content_length') ... ERROR
+  test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) (outcome='chunked_not_admitted') ... ERROR
+test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) ... ERROR
+
+======================================================================
+ERROR: test_saved_blob_once_then_original_remaining_uploads_and_private_readback (__main__.UploadRepairControls.test_saved_blob_once_then_original_remaining_uploads_and_private_readback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/test_upload_repair.py", line 229, in test_saved_blob_once_then_original_remaining_uploads_and_private_readback
+    result=m.complete_once(rig.f.key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_repair.py", line 189, in complete_once
+    prior_path, previous, previous_state, raws = self._prior(key)
+                                                 ^^^^^^^^^^^^^^^^
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_repair.py", line 107, in _prior
+    U.upload_response(raws['BLOB_00.response.json'])
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_transport.py", line 53, in upload_response
+    C.require(bool(admitted), 'UPLOAD_URL_SCOPE',
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/server_create_only.py", line 32, in require
+    raise AdapterError(code, message)
+kaggle_transport.AdapterError: Only the acknowledged exact HTTPS Cloud Storage upload endpoint is admitted.
+
+======================================================================
+ERROR: test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) (outcome='308')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/test_upload_repair.py", line 266, in test_exact_prefix_url_guard_and_unknown_upload_cannot_replay
+    result=m.complete_once(rig.f.key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_repair.py", line 189, in complete_once
+    prior_path, previous, previous_state, raws = self._prior(key)
+                                                 ^^^^^^^^^^^^^^^^
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_repair.py", line 107, in _prior
+    U.upload_response(raws['BLOB_00.response.json'])
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_transport.py", line 53, in upload_response
+    C.require(bool(admitted), 'UPLOAD_URL_SCOPE',
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/server_create_only.py", line 32, in require
+    raise AdapterError(code, message)
+kaggle_transport.AdapterError: Only the acknowledged exact HTTPS Cloud Storage upload endpoint is admitted.
+
+======================================================================
+ERROR: test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) (outcome='incomplete_http_error')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/test_upload_repair.py", line 266, in test_exact_prefix_url_guard_and_unknown_upload_cannot_replay
+    result=m.complete_once(rig.f.key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_repair.py", line 189, in complete_once
+    prior_path, previous, previous_state, raws = self._prior(key)
+                                                 ^^^^^^^^^^^^^^^^
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_repair.py", line 107, in _prior
+    U.upload_response(raws['BLOB_00.response.json'])
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_transport.py", line 53, in upload_response
+    C.require(bool(admitted), 'UPLOAD_URL_SCOPE',
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/server_create_only.py", line 32, in require
+    raise AdapterError(code, message)
+kaggle_transport.AdapterError: Only the acknowledged exact HTTPS Cloud Storage upload endpoint is admitted.
+
+======================================================================
+ERROR: test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) (outcome='timeout')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/test_upload_repair.py", line 266, in test_exact_prefix_url_guard_and_unknown_upload_cannot_replay
+    result=m.complete_once(rig.f.key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_repair.py", line 189, in complete_once
+    prior_path, previous, previous_state, raws = self._prior(key)
+                                                 ^^^^^^^^^^^^^^^^
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_repair.py", line 107, in _prior
+    U.upload_response(raws['BLOB_00.response.json'])
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_transport.py", line 53, in upload_response
+    C.require(bool(admitted), 'UPLOAD_URL_SCOPE',
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/server_create_only.py", line 32, in require
+    raise AdapterError(code, message)
+kaggle_transport.AdapterError: Only the acknowledged exact HTTPS Cloud Storage upload endpoint is admitted.
+
+======================================================================
+ERROR: test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) (outcome='short_content_length')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/test_upload_repair.py", line 266, in test_exact_prefix_url_guard_and_unknown_upload_cannot_replay
+    result=m.complete_once(rig.f.key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_repair.py", line 189, in complete_once
+    prior_path, previous, previous_state, raws = self._prior(key)
+                                                 ^^^^^^^^^^^^^^^^
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_repair.py", line 107, in _prior
+    U.upload_response(raws['BLOB_00.response.json'])
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_transport.py", line 53, in upload_response
+    C.require(bool(admitted), 'UPLOAD_URL_SCOPE',
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/server_create_only.py", line 32, in require
+    raise AdapterError(code, message)
+kaggle_transport.AdapterError: Only the acknowledged exact HTTPS Cloud Storage upload endpoint is admitted.
+
+======================================================================
+ERROR: test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay) (outcome='chunked_not_admitted')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/test_upload_repair.py", line 266, in test_exact_prefix_url_guard_and_unknown_upload_cannot_replay
+    result=m.complete_once(rig.f.key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_repair.py", line 189, in complete_once
+    prior_path, previous, previous_state, raws = self._prior(key)
+                                                 ^^^^^^^^^^^^^^^^
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_repair.py", line 107, in _prior
+    U.upload_response(raws['BLOB_00.response.json'])
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_transport.py", line 53, in upload_response
+    C.require(bool(admitted), 'UPLOAD_URL_SCOPE',
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/server_create_only.py", line 32, in require
+    raise AdapterError(code, message)
+kaggle_transport.AdapterError: Only the acknowledged exact HTTPS Cloud Storage upload endpoint is admitted.
+
+======================================================================
+ERROR: test_exact_prefix_url_guard_and_unknown_upload_cannot_replay (__main__.UploadRepairControls.test_exact_prefix_url_guard_and_unknown_upload_cannot_replay)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/test_upload_repair.py", line 311, in test_exact_prefix_url_guard_and_unknown_upload_cannot_replay
+    m.complete_once(rig.f.key)
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_repair.py", line 189, in complete_once
+    prior_path, previous, previous_state, raws = self._prior(key)
+                                                 ^^^^^^^^^^^^^^^^
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_repair.py", line 107, in _prior
+    U.upload_response(raws['BLOB_00.response.json'])
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/blob_upload_transport.py", line 53, in upload_response
+    C.require(bool(admitted), 'UPLOAD_URL_SCOPE',
+  File "/tmp/hepta_fresh5_upload_repair_20261201/source/server_create_only.py", line 32, in require
+    raise AdapterError(code, message)
+kaggle_transport.AdapterError: Only the acknowledged exact HTTPS Cloud Storage upload endpoint is admitted.
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.049s
+
+FAILED (errors=7)
