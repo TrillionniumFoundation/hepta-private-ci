@@ -502,7 +502,7 @@
     "primary_unavailable_interval_utc": "Approximately08:14 through09:14",
     "lost_B49_inner_result_recomputed": false
   },
-  "last_evidence_update_utc": "2026-12-01T10:07:00Z",
+  "last_evidence_update_utc": "2026-12-01T11:23:49Z",
   "current_training_observation": {
     "file": "CURRENT_TRAINING_OBSERVATION.safe.json",
     "observed_utc": "2026-12-01T09:56:43.662Z/2026-12-01T09:57:20.045Z",
@@ -627,8 +627,8 @@
     "delta_bytes": 35197,
     "delta_sha256": "a3e7c84384a2e6f5a5d4bac214b1ee95fc579ce522e11f62e33cbdde27a07106",
     "planned_cells": 20,
-    "actual_model_loads": null,
-    "actual_model_forwards": null,
+    "actual_model_loads": 0,
+    "actual_model_forwards": 0,
     "full_paper_replication": false,
     "received_predictions": 0,
     "source_commit": "50f4323d4fa1932943685746f4e1a49e1b97d124",
@@ -638,16 +638,19 @@
     "provider_terminal": "ERROR",
     "provider_terminal_observed_utc": "2026-12-01T09:27:10.776000Z",
     "payload_status": "FAILED",
-    "failure_phase": "NOT_YET_OBSERVED",
+    "failure_phase": "BEFORE_PUBLIC_ASSET_DOWNLOAD_AT_VERSION_ADMISSION",
     "normal_artifact_read": "REFUSED_REMOTE_NOT_COMPLETE",
-    "failed_diagnostic_artifact_read": "DRAFT",
+    "failed_diagnostic_artifact_read": "COMPLETE_ORIGINAL_ERROR_PREFIX",
     "provider_log_bytes": 1725,
     "provider_log_sha256": "8bdbaf2158e727af37c8ebc47d20aebf42c3c0534aeb2add88cf0471c9d1f4be",
     "payload_controlled_cpu_prefix_seconds": 0.197514615,
     "payload_controlled_wall_prefix_seconds": 0.557311859,
     "provider_startup_cost_included": false,
     "GPU_active_kernel_time_measured": false,
-    "resubmissions": 0
+    "resubmissions": 0,
+    "actual_model_downloads": 0,
+    "diagnostic_evidence_commit": "39db06ef8983a10a84d9d2b71d0f42db6876de42",
+    "zero_model_work_basis": "exact original runtime output and message hash plus source ordering; not timing"
   },
   "saved_blob_upload_repair": {
     "source_commit": "45c68de9b29a232d25174ccde5d4813b3177921f",
@@ -753,5 +756,83 @@
       "bytes": 96739,
       "sha256": "2d34faff89a803db7b9c561e032a53b84df55e2f4e797a9f9068b4061d302c80"
     }
+  },
+  "public_icl_observed_runtime_v2": {
+    "source_commit": "9311559606c0f070e7b586a7406374ea0f2edda9",
+    "status": "FROZEN_SOURCE_WRITE_RESULT_UNKNOWN_NOT_SUBMITTED",
+    "source_bundle": {
+      "bytes": 80355,
+      "sha256": "7e7c18f8c4ce5b1a016f657cf2e55146b895518709a9057221328c366bad0840"
+    },
+    "science_protocol": {
+      "bytes": 16716,
+      "sha256": "29ab3bc65a71e74d3955ea753be1092e0dfc3bd7819514f4268c28288eedb01d"
+    },
+    "payload": {
+      "bytes": 116373,
+      "sha256": "902d47ea89a1f052a85e64278a21b787c8ce00452db233d2cd7230140d389eaa"
+    },
+    "whole_published_texts_verified": 21,
+    "whole_published_binary_verified": true,
+    "exact_observed_runtime": true,
+    "upstream_implementation_file_pins": 9,
+    "unchanged_original_20_cells": true,
+    "new_controls": 0,
+    "new_provider_submits": 0,
+    "new_model_calls": 0,
+    "source_write_tool": "MCP_TIMEOUT",
+    "source_write_effect": "UNKNOWN",
+    "following_readonly_file_info": "MCP_TIMEOUT",
+    "unknown_request_replayed": false
+  },
+  "fresh5_numeric235": {
+    "source_commit": "3065315f930814b3c35dd7c711b914cdbf706049",
+    "wrapper_commit": "fef807bb262953a691cd1141f1565aae0f3bc5cc",
+    "freeze_commit": "bf7b4ca2a3811aadab89fe24dfb918e4f67ad4f9",
+    "status": "FROZEN_ORIGINAL_SOURCE_STAGE_UNKNOWN_NOT_SUBMITTED",
+    "science_sources_unchanged": 21,
+    "whole_bundle_members_verified": 26,
+    "whole_stage_files_verified": 7,
+    "private_array_decodes": 0,
+    "entropy_calls": 0,
+    "provider_submits": 0,
+    "root_final_review": {
+      "bytes": 2887,
+      "sha256": "0f6bde4c435eaf093f526e42620661edc62ec6e37705ca239048ec189fa6230a"
+    },
+    "mount_metadata_checks_executed": 0,
+    "provider_dataset_version_parameter_locked": false
+  },
+  "matched_s48_rounded_gd128": {
+    "source_commit": "e686c392e2391dae9aedecdbff3972870f6bd8cf",
+    "controls_source": "9d61e349bf89a8bf21701de1a0ee8df8cc84393b",
+    "controls_evidence": "625748f318c674272e5667c906815bbc55da121e",
+    "public_controls_passed": 2,
+    "public_controls_total": 2,
+    "primitive_attempts": 2907,
+    "primitives_completed": 2906,
+    "whole_wait4_cpu_seconds": 0.260923,
+    "wall_seconds": 0.27697617300145794,
+    "original_657_arithmetic": 0,
+    "original_execution": "DRAFT_NOT_RUN",
+    "input_recovery_commit": "de611b6bc263bb5ca3e43b29f20679d644e8ec6f",
+    "whole_original_input_files": 5,
+    "input_bytes": 205880,
+    "input_array_decodes": 0,
+    "parent_member_current_local_read": false,
+    "numeric_scope": "exact rational gradient followed by RN64 per coordinate; not ordinary F64-GEMM throughput"
+  },
+  "homogeneous_belief_circuit": {
+    "theory_commit": "63d573e1fc6058064a877d61aa7626abe8419e67",
+    "source_draft_commit": "d2e8cfbfa874e1485add3ad12f6fa0a42f97db3c",
+    "status": "DRAFT_ENVELOPE_REVIEW",
+    "compiled_programs": 0,
+    "controls_executed": 0,
+    "planned_public_laws": 2,
+    "planned_programs": 3,
+    "planned_circuit_queries": 11,
+    "planned_complete_policy_values": 333,
+    "original_Hepta_model_qualification": false,
+    "hardware_float_qualification": false
   }
 }

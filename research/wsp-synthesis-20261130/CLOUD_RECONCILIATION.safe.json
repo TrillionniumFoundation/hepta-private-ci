@@ -1,7 +1,7 @@
 {
   "schema": "hepta-wsp-cloud-reconciliation-safe-v1",
   "date_utc": "2026-12-01",
-  "scope": "Original Dataset prefix and public Qwen error reconciliation; no new accepted scientific quality result",
+  "scope": "Original Qwen complete failure localized before model work; revised public replay and retained32 numeric source stages pending; no new scientific quality result",
   "ledger_recovery": {
     "original_source_sha256": "f97ace47c9ba4f247e660dd6ccd04e43d75f7fd581822227d188114db47a14a7",
     "provider_ref_utf8_sha256": "e12bd3c85f50ffeb8ddcefccbd2cee2c885925dbc71d035b1a09b30eb70eb77c",
@@ -287,14 +287,27 @@
       "normal_entry_result": "REMOTE_NOT_COMPLETE",
       "outer_exit_code": 2,
       "complete_original_output_retained": true,
-      "failed_diagnostic_route": "DRAFT_NOT_EXECUTED"
+      "failed_diagnostic_route": "V2_COMPLETE_ORIGINAL_ERROR_OUTPUT"
     },
-    "actual_model_loads": null,
-    "actual_model_forwards": null,
+    "actual_model_loads": 0,
+    "actual_model_forwards": 0,
     "received_predictions": 0,
     "public_private_locators_or_account_ids": false,
     "new_submit_after_error": 0,
-    "production_authorization": false
+    "production_authorization": false,
+    "actual_model_downloads": 0,
+    "zero_model_work_basis": "exact original runtime output and message hash plus source ordering; not timing",
+    "diagnostic": {
+      "v1": "WRONG_INTERPRETER_LOCAL_SDK_CONTRACT_ZERO_PROVIDER_HTTP",
+      "v2": "COMPLETE",
+      "evidence_commit": "39db06ef8983a10a84d9d2b71d0f42db6876de42",
+      "original_files_whole_verified": 11,
+      "source_bundle_verified": true,
+      "self_cpu_prefix_seconds": 0.221184658,
+      "wall_prefix_seconds": 41.38843800898758,
+      "tail_and_outer_cost_unknown": true,
+      "original_worker_downloads_loads_forwards": 0
+    }
   },
   "colab_current_source_audit": {
     "source_commit": "d3d75c30719db966b004756f610007a7c723729e",
@@ -307,5 +320,52 @@
     "original_runner_compatible_with_weight_file": false,
     "deployed_byte_equivalence_observed": false,
     "new_Colab_execution": 0
-  }
+  },
+  "public_icl_observed_runtime_v2": {
+    "source_commit": "9311559606c0f070e7b586a7406374ea0f2edda9",
+    "status": "FROZEN_SOURCE_WRITE_RESULT_UNKNOWN_NOT_SUBMITTED",
+    "source_bundle": {
+      "bytes": 80355,
+      "sha256": "7e7c18f8c4ce5b1a016f657cf2e55146b895518709a9057221328c366bad0840"
+    },
+    "science_protocol": {
+      "bytes": 16716,
+      "sha256": "29ab3bc65a71e74d3955ea753be1092e0dfc3bd7819514f4268c28288eedb01d"
+    },
+    "payload": {
+      "bytes": 116373,
+      "sha256": "902d47ea89a1f052a85e64278a21b787c8ce00452db233d2cd7230140d389eaa"
+    },
+    "whole_published_texts_verified": 21,
+    "whole_published_binary_verified": true,
+    "exact_observed_runtime": true,
+    "upstream_implementation_file_pins": 9,
+    "unchanged_original_20_cells": true,
+    "new_controls": 0,
+    "new_provider_submits": 0,
+    "new_model_calls": 0,
+    "source_write_tool": "MCP_TIMEOUT",
+    "source_write_effect": "UNKNOWN",
+    "following_readonly_file_info": "MCP_TIMEOUT",
+    "unknown_request_replayed": false
+  },
+  "fresh5_numeric235": {
+    "source_commit": "3065315f930814b3c35dd7c711b914cdbf706049",
+    "wrapper_commit": "fef807bb262953a691cd1141f1565aae0f3bc5cc",
+    "freeze_commit": "bf7b4ca2a3811aadab89fe24dfb918e4f67ad4f9",
+    "status": "FROZEN_ORIGINAL_SOURCE_STAGE_UNKNOWN_NOT_SUBMITTED",
+    "science_sources_unchanged": 21,
+    "whole_bundle_members_verified": 26,
+    "whole_stage_files_verified": 7,
+    "private_array_decodes": 0,
+    "entropy_calls": 0,
+    "provider_submits": 0,
+    "root_final_review": {
+      "bytes": 2887,
+      "sha256": "0f6bde4c435eaf093f526e42620661edc62ec6e37705ca239048ec189fa6230a"
+    },
+    "mount_metadata_checks_executed": 0,
+    "provider_dataset_version_parameter_locked": false
+  },
+  "last_evidence_update_utc": "2026-12-01T11:23:49Z"
 }
