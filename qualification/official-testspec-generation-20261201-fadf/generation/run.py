@@ -226,7 +226,8 @@ try:
     changed = command("source-change-scope", ["git", "diff", "--name-only", BASE, "HEAD"], REPO).decode().splitlines()
     expected_changes = {"qualification/official-testspec-generation-20261201-fadf/generation/" + name
                         for name in ["frozen_inputs.py", "locked_http.py", "generate_official.py",
-                                     "verify_dependencies.py", "GENERATION_PROTOCOL.json", "run.py"]}
+                                     "verify_dependencies.py", "wheel_payload.py", "wheel_payload_controls.py",
+                                     "GENERATION_PROTOCOL.json", "run.py"]}
     expected_changes.add(".github/workflows/hepta-official-testspec-generation.yml")
     require(set(changed) == expected_changes, "unexpected source or formatter ownership scope")
     for path, expected in {"scripts/format.py": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
@@ -258,6 +259,10 @@ try:
         archive.extractall(WORK / "prettier", filter="data")
     command("prettier-check", ["node", str(WORK / "prettier/package/bin/prettier.cjs"), "--check",
         str(HERE / "GENERATION_PROTOCOL.json"), str(REPO / ".github/workflows/hepta-official-testspec-generation.yml")])
+    controls = json.loads(command("wheel-payload-controls", [sys.executable, "-B",
+        str(HERE / "wheel_payload_controls.py")]))
+    require(controls["status"] == "WHEEL_PAYLOAD_CONTROLS_PASS" and controls["controls_passed"] == 12
+            and controls["fixture_script_executions"] == 0, "fixed installed-script control denominator")
     with zipfile.ZipFile(io.BytesIO(official_raw)) as archive:
         prefix = "SWE-Bench-Fork-" + PINS["official"]["commit"] + "/"
         for name, pin in PINS["official"]["files"].items():
