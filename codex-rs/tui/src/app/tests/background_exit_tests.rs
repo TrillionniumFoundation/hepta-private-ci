@@ -148,11 +148,20 @@ async fn exit_interrupts_before_requesting_shutdown() -> Result<()> {
     prepare_running_local_daemon(&mut app)?;
     app.chat_widget
         .set_feature_enabled(Feature::Goals, /*enabled*/ true);
-    let (mut app_server, mut tui) =
-        prepare_background_exit_test(&app, &mut app_event_rx, &mut op_rx).await?;
-    let started = app_server
-        .start_thread(app.chat_widget.config_ref())
-        .await?;
+    // The shared chatwidget fixture uses a synthetic /tmp/project path for
+    // snapshots. A real shell turn needs an existing, isolated working directory.
+    let workspace = tempfile::tempdir()?;
+    let mut config = app.chat_widget.config_ref().clone();
+    config.cwd = AbsolutePathBuf::try_from(workspace.path().canonicalize()?)?;
+    while app_event_rx.try_recv().is_ok() {}
+    while op_rx.try_recv().is_ok() {}
+    let mut app_server = crate::start_embedded_app_server_for_picker(&config).await?;
+    let mut tui = crate::tui::test_support::make_test_tui()?;
+    let started = app_server.start_thread(&config).await?;
+    assert_eq!(
+        started.session.cwd.as_path().canonicalize()?,
+        workspace.path().canonicalize()?
+    );
     let thread_id = started.session.thread_id;
     app.active_thread_id = Some(thread_id);
     app.chat_widget
