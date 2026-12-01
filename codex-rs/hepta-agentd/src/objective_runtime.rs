@@ -618,5 +618,8 @@ fn store_error(error: codex_hepta_learning_ledger::RunStartStoreError) -> Agentd
 }
 
 #[cfg(test)]
+pub(crate) use tests::record as test_run_start_record;
+
+#[cfg(test)]
 #[path = "objective_runtime_tests.rs"]
 mod tests;

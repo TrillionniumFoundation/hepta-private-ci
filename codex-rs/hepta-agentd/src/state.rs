@@ -622,6 +622,9 @@ impl AgentdState {
             return Ok(None);
         };
 
+        // The caller authenticates ObjectiveStart; repeat the current trust and Fleet
+        // checks at the host-owned provider boundary before any owner work.
+        self.require_current_run_start(record)?;
         let invocation = provider.build(&self.identity, record)?;
         invocation.validate(&self.identity, record)?;
         let crate::AgentdIntelligenceInvocationV1 {
@@ -633,17 +636,10 @@ impl AgentdState {
         let run_snapshot_digest = request.snapshot.digest();
         let intuition_request = inputs.intuition_request.clone();
 
-        // Freeze only the small immutable composition while holding the run
-        // lock. Owner execution is allowed to block without monopolizing run
-        // lifecycle operations.
-        let composition = self
-            .runs
-            .lock()
-            .map_err(poisoned_state)?
-            .composition()
-            .clone();
+        // Carry the current, authenticated durable generation and fence into both
+        // the prepared run snapshot and its context attachment.
         let outcome = runner
-            .prepare_for_composition(&composition, request, inputs)
+            .prepare_for_run_start(record, request, inputs)
             .await
             .map_err(|error| {
                 AgentdError::Protocol(format!(

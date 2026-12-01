@@ -16,7 +16,7 @@ fn id(value: &str) -> StableId {
     StableId::new(value).expect("stable id")
 }
 
-fn record(
+pub(crate) fn record(
     run_id: &str,
     sequence: u64,
     disposition: RunStartObjectiveDispositionV1,
