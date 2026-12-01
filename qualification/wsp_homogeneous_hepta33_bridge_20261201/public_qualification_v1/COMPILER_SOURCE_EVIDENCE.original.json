@@ -1,0 +1,76 @@
+{
+  "schema": "hepta-bundle-installed-compiler-source-evidence-v1",
+  "status": "READ_ONLY_EVIDENCE_DRAFT_EXECUTION_NOT_RUN",
+  "prior_actual": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "92aeceb0f88a88238b1b414e2ba3c7afe2863f05",
+    "run_id": 46591402903,
+    "job_id": 142449870852,
+    "files": {
+      "qualification/wsp_coupled_dag_guard_20261201/evidence/actual_20261201/COMPILER_VERSION.original.log": {
+        "bytes": 198,
+        "sha256": "be69adad9137eaa0bdac1dd07e2fe286b1831fc8bad193ea27806ca0c7c8e7c6"
+      },
+      "qualification/wsp_coupled_dag_guard_20261201/evidence/actual_20261201/RESULT.original.json": {
+        "bytes": 6039,
+        "sha256": "2c04bf00ba9402b0c2fef4c9a74543a497df1606491a2688befd51269c87023d"
+      }
+    }
+  },
+  "current_published_image": {
+    "repository": "actions/runner-images",
+    "commit": "b5fe94923bb682f9054a06b78ec6cc91340aaf8d",
+    "image": "Ubuntu 24.04",
+    "image_version": "20261122.23.1",
+    "documented_rust": "1.100.0",
+    "files": {
+      "images/ubuntu/Ubuntu2404-Readme.md": {
+        "bytes": 16311,
+        "sha256": "c53c1e6ea2dc1c352669ffbc379834e67adff25e4c957eadf6f1e78a6843c9bb"
+      },
+      "images/ubuntu/scripts/build/install-rust.sh": {
+        "bytes": 888,
+        "sha256": "c69f6ecb2836a0e33f328757cbc88e48790fda844918a54cdcf4c083b189f045"
+      }
+    }
+  },
+  "admission": {
+    "command": "/home/runner/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc",
+    "command_file": {
+      "bytes": 647568,
+      "sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0"
+    },
+    "version_stdout": {
+      "bytes": 198,
+      "sha256": "be69adad9137eaa0bdac1dd07e2fe286b1831fc8bad193ea27806ca0c7c8e7c6"
+    },
+    "release": "1.100.0",
+    "commit": "0ef1bc386059596dada8fb65b50425aab2ea637a",
+    "host": "x86_64-unknown-linux-gnu",
+    "LLVM": "23.1.5"
+  },
+  "reasoning": [
+    "The prior actual records the complete direct path, executable hash and version stdout.",
+    "The immutable official image source documents Rust 1.100.0 and installs the stable toolchain into the user skeleton.",
+    "The rolling ubuntu-24.04 label alone does not pin a future physical runner. This new job must independently observe the predeclared executable and whole version bytes before compilation.",
+    "This pins the rustc command file and version output, not every dynamic library or the entire runner image."
+  ],
+  "correction": {
+    "from": "DRAFT assumed stable meant rustc 1.95.0",
+    "to": "literal already-observed direct rustc path and full 1.100.0 identities",
+    "scope": "pre-execution source correction; core, fixtures, budgets and scientific identity unchanged",
+    "automatic_install": false,
+    "shim": false,
+    "fallback": false,
+    "alternate_dispatch_environment": false
+  },
+  "float_failure_context": {
+    "run_id": 46651456523,
+    "job_id": 142656462708,
+    "reported_by_peer": "toolchain setup exit 1; zero build and controls; setup stderr absent from retained envelope",
+    "cause": "UNKNOWN; not inferred or retried by this task"
+  },
+  "new_compiler_processes": 0,
+  "new_control_executions": 0,
+  "qualification_boundary": "This future standalone Rust 1.100 public-fixture qualification is not Runtime Rust 1.95 ABI, build, registration or production qualification. Prior coupled success does not qualify the new bundle controls."
+}

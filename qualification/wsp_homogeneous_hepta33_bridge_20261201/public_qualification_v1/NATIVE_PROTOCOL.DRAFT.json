@@ -1,0 +1,321 @@
+{
+  "schema": "hepta-homogeneous-hepta33-public-control-protocol-v1",
+  "status": "DRAFT_NOT_AUTHORIZED_NOT_RUN",
+  "toolchain": "1.100.0",
+  "execution_ref": "refs/heads/research/wsp-homogeneous-hepta33-public-qualify-20261201-4cbd",
+  "mathematical_source_commit": "5b84f3e460e8deb3810e4d2e6a9668fcc90cfe55",
+  "executable_sources": {
+    "source/lib.rs": {
+      "bytes": 233,
+      "sha256": "7b8af3ec192adf71532886e0bb2357d635e8031cd75c424cadbb9a12cea31bf6"
+    },
+    "source/law_adapter.rs": {
+      "bytes": 13069,
+      "sha256": "40d7f30c6e8c3805aff3ed203b3e8fcc844034696f080189584df0387099157c"
+    },
+    "source/wide_dyadic.rs": {
+      "bytes": 13026,
+      "sha256": "19d87f70a9148b5b0fb0ed01cd8a5348758aa622fd480c612a325118d7b23aaa"
+    },
+    "source/exact_maps.rs": {
+      "bytes": 14296,
+      "sha256": "e09d93d0a2e1293515ce904462d9b95eb7c0e39e1aa1bdc87cd29e09815c7c29"
+    },
+    "source/public_controls.rs": {
+      "bytes": 14660,
+      "sha256": "22d9190ba306546459e3a3ac87828724dd6467a93ef3beeabdf714025b32b6dc"
+    },
+    "run_official.py": {
+      "bytes": 24132,
+      "sha256": "fc23af3457f5e32c2c3441bf3a09bf63f0d14b0ccb51a06e7728dee15e4c70c2"
+    }
+  },
+  "dependency_sources": {},
+  "source_layout": {
+    "entry_module": "qualification/wsp_homogeneous_hepta33_bridge_20261201/public_qualification_v1",
+    "original_core_module": "qualification/wsp_homogeneous_hepta33_bridge_20261201",
+    "original_core_files_preserved": true,
+    "compiled_Rust_files": 5,
+    "owner_Python_files": 1,
+    "external_crates": 0,
+    "Python_law_capsule_imported": false
+  },
+  "test_names_in_order": [
+    "public_controls::wide_exact_extremes_and_refusal_prefix",
+    "public_controls::actual_33_interface_independent_b_due_and_fee_scope"
+  ],
+  "control_plan": {
+    "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/PUBLIC_CONTROL_PLAN.DRAFT.json",
+    "bytes": 5175,
+    "sha256": "6edb924e9eeb9404b049dc96b1f6bdc8440c1e2a11d4cd6fdcedeaf10c3f0d6c",
+    "original_bytes_unchanged": true,
+    "role": "Original reviewed public case specification; this separate envelope supplies execution profile only after explicit freeze."
+  },
+  "source_derived_census": {
+    "tests": 2,
+    "wide_main_operations_attempted": 11,
+    "wide_main_operations_returned": 11,
+    "wide_returned_value_records": 8,
+    "separate_refusal_Work_records": 4,
+    "bridge_returned_Prefix_records": 31,
+    "bridge_returned_value_records": 5,
+    "bridge_controller_plan_records": 3,
+    "bridge_main_exact_operation_count": "observed once from original Work; not precomputed by execution",
+    "main_Work_must_have_all_attempts_returned": true,
+    "main_limb_attempts_must_be_admitted": true,
+    "old_controls": 0,
+    "private_inputs": 0
+  },
+  "scalar_limits_per_main_Work": {
+    "canonical_magnitude_bits": 65536,
+    "absolute_exponent": 65536,
+    "operation_attempts": 500000,
+    "limb_iterations": 5000000
+  },
+  "limits": {
+    "controlled_CPU_seconds": 200,
+    "controlled_wall_seconds": 420,
+    "single_process_address_space_bytes": 1073741824,
+    "build_control_single_file_bytes": 134217728,
+    "artifact_bytes": 16777216
+  },
+  "phase_caps": {
+    "rustc_version": {
+      "cpu": 5,
+      "wall": 10,
+      "count": 1
+    },
+    "single_test_build": {
+      "cpu": 90,
+      "wall": 180,
+      "commands": 1
+    },
+    "each_control": {
+      "cpu": 20,
+      "wall": 60,
+      "count": 2,
+      "FSIZE": 16777216
+    },
+    "per_command": "minimum phase allowance and remaining cumulative allowance; CPU soft is integer ceil with +1 hard margin"
+  },
+  "budget_scope": "Observed self plus waited children CPU and monotonic wall, including source/compiler admission, one version command, one build, two controls, source/compiler rechecks, member hashes, compression, full ZIP read and SHA. Not instantaneous global-tree quota or P_ALL. Python startup/import and final receipt/stdout/upload/exit tails UNKNOWN.",
+  "build": {
+    "mode": "direct installed rustc, standalone crate",
+    "commands": [
+      [
+        "/home/runner/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc",
+        "<fixed_flags>",
+        "--crate-name",
+        "hepta_homogeneous_hepta33_public",
+        "--test",
+        "<staged core>/source/lib.rs",
+        "-o",
+        "<fresh build>/hepta33-public-tests"
+      ]
+    ],
+    "fixed_flags": [
+      "--edition=2024",
+      "--target=x86_64-unknown-linux-gnu",
+      "-Copt-level=3",
+      "-Ccodegen-units=1",
+      "-Clto=off",
+      "-Cdebug-assertions=off",
+      "-Coverflow-checks=off",
+      "-Cdebuginfo=0",
+      "-Cpanic=unwind",
+      "--emit=link"
+    ],
+    "cwd": "staged repository-relative Hepta33 core directory",
+    "formatter": false,
+    "unique_test_target": "hepta_homogeneous_hepta33_public",
+    "test_ELF_max_bytes": 8388608,
+    "full_ELF_retained": true,
+    "external_dependencies": 0,
+    "old_test_invocations": 0,
+    "Cargo_processes": 0,
+    "installation_commands": 0
+  },
+  "installed_compiler": {
+    "automatic_install": false,
+    "rustup_shim": false,
+    "fallback": false,
+    "rustc_literal_command": "/home/runner/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc",
+    "rustc_expected_whole_file": {
+      "bytes": 647568,
+      "sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0"
+    },
+    "rustc_expected_verbose_stdout": {
+      "bytes": 198,
+      "sha256": "be69adad9137eaa0bdac1dd07e2fe286b1831fc8bad193ea27806ca0c7c8e7c6"
+    },
+    "release": "1.100.0",
+    "rustc_commit": "0ef1bc386059596dada8fb65b50425aab2ea637a",
+    "host": "x86_64-unknown-linux-gnu",
+    "LLVM": "23.1.5",
+    "whole_compiler_library_closure_proven": false,
+    "Runtime_1_95_ABI_or_production_qualification": false,
+    "prior_compiler_evidence": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "59df0481cbb95242afa32adbadf5693ae3ba75db",
+      "path": "qualification/wsp_bundle_planner_20261201/COMPILER_SOURCE_EVIDENCE.json",
+      "bytes": 3415,
+      "sha256": "4271b6dcaacdecb3dbf8eddf6ad7c09f8de75627aa2f203c8ce07967cc5fef34"
+    },
+    "prior_actual_run": 46658386279,
+    "prior_actual_job": 142680942041,
+    "published_runner_image": {
+      "repository": "actions/runner-images",
+      "commit": "b5fe94923bb682f9054a06b78ec6cc91340aaf8d",
+      "image": "Ubuntu 24.04",
+      "version": "20261122.23.1",
+      "future_physical_runner_pinned": false
+    },
+    "future_workflow_label": "ubuntu-24.04",
+    "Cargo_invoked": false,
+    "Cargo_manifests_authenticated_as_metadata": false,
+    "prior_actual_scope": "Float-v2 public controls and owner only; not these Hepta33 controls"
+  },
+  "environment": {
+    "platform": "Linux x86_64",
+    "child_keys": [
+      "PATH",
+      "HOME",
+      "LANG",
+      "LC_ALL"
+    ],
+    "inherited_RUSTFLAGS_or_compiler_wrappers": false,
+    "provider_or_GitHub_tokens_passed": false,
+    "whole_toolchain_dependency_closure_certified": false
+  },
+  "numeric_scope": {
+    "public_signed_wide_exact_dyadic": true,
+    "public_33mass_exact_real_maps": true,
+    "independent_b": true,
+    "nonunit_mass_allowed": true,
+    "branch_fee_charged_by_b_prime": true,
+    "Python_extractor_qualified": false,
+    "original_input_authentication": false,
+    "original_F64_filter_fee_emission_equivalence": false,
+    "complete_Bellman_optimum_compiler": false,
+    "original_85_H49_or_Hepta_quality": false,
+    "production_or_Runtime_1_95_qualification": false,
+    "private_fault_or_publication_recovery": false
+  },
+  "control_recording": {
+    "raw_stdout_stderr": true,
+    "parsed_work_is_original_debug_record": true,
+    "main_work_not_CPU": true,
+    "whole_case_assertions_by_unchanged_native_tests": true,
+    "known_failed_leaf_prefix_retained": true,
+    "unknown_nonleaf_writer_not_traversed": true
+  },
+  "success_requires": [
+    "frozen protocol and exact six source pins",
+    "exact official repository/ref/run_number1/attempt1",
+    "actual installed driver whole SHA and verbose output identity",
+    "one standalone build within90CPU180wall",
+    "two distinct original exact test calls in declared order and all assertions/record gates",
+    "unchanged original/staged sources and compiler after controls",
+    "FINAL_ACCEPTANCE controls+whole200CPU420wall+16MiB archive after full hash",
+    "official job terminal success",
+    "independent complete archive/member/CRC/whole byte readback"
+  ],
+  "failure_policy": "No retry, source repair, changed cap, alternate compiler, installation, added control or fallback is authorized. Preserve original failure and cost prefixes. Unknown compiler/command writer remains UNKNOWN and is not traversed for packaging. Nothing deleted.",
+  "output_manifest": {
+    "artifact_tree": [
+      "PROTOCOL.original.json",
+      "OFFICIAL_INVOCATION.json",
+      "SOURCE_MANIFEST.json",
+      "source/<exact six repository-relative source files>",
+      "CHILD_ENVIRONMENT_POLICY.json",
+      "COMPILER_FILES.before.json",
+      "TOOLCHAIN_OBSERVATION.json",
+      "BUILD_IDENTITY.json",
+      "CONTROL_TEST.elf",
+      "logs/<four phases>.intent/stdout/stderr/receipt",
+      "controls/1.json and controls/2.json as returned",
+      "CONTROL_RESULTS.json only after all gates",
+      "RESULT.json",
+      "MANIFEST.json"
+    ],
+    "outer": [
+      "RESULTS.zip if safe",
+      "FINAL_ACCEPTANCE.json after full ZIP SHA",
+      "ENVELOPE_FAILURE.json for unknown command writer",
+      "ARCHIVE_REFUSAL.json on packaging failure"
+    ],
+    "manifest_self_excluded": true,
+    "public_only": true,
+    "credentials_or_private_model_data": false
+  },
+  "final_acceptance": {
+    "original_RESULT_and_ZIP_never_rewritten": true,
+    "gate": "controls_complete && observedCPU<=200 && wall<=420 && wholeZIP<=16MiB after full archive read/hash",
+    "nonzero_on_failure": true,
+    "tail_after_final_sample": "UNKNOWN",
+    "official_terminal_and_independent_readback_required": true
+  },
+  "owner_reuse": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "f03702842493132ecd3908731f1195acd81917b1",
+    "path": "qualification/wsp_homogeneous_roundoff_v2_20261201/run_official.py",
+    "bytes": 25098,
+    "sha256": "8867f13449d0f1bde97ac03408b0e0818d51a7f75c17a494532965b167803a9f",
+    "prior_owner_success_does_not_qualify_new_cases": true
+  },
+  "root_core_review": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "65dc1b495c1e37a940ad3df4d98a3d4e684607e0",
+    "path": "research/wsp-synthesis-20261130/HEPTA33_ROOT_SOURCE_REVIEW.safe.json",
+    "bytes": 2744,
+    "sha256": "0eeb4d3fcd6891066b66ea518994f5b1281ee9b29c3edb2837d771068b89e25b",
+    "new_owner_review": false
+  },
+  "documents": {
+    "NATIVE_SCOPE.md": {
+      "bytes": 6639,
+      "sha256": "eca62f864aea120320489efe2b1a5eecafc5acde9e370727132d3f7353fa7227"
+    },
+    "OWNER_DELTA.diff": {
+      "bytes": 20769,
+      "sha256": "2769b2dc65a4c89244835dfefbaab17b7538ce4dd89376a0b24a8730c71b6750"
+    },
+    "ROOT_CORE_REVIEW.original.json": {
+      "bytes": 2744,
+      "sha256": "0eeb4d3fcd6891066b66ea518994f5b1281ee9b29c3edb2837d771068b89e25b"
+    },
+    "COMPILER_SOURCE_EVIDENCE.original.json": {
+      "bytes": 3415,
+      "sha256": "4271b6dcaacdecb3dbf8eddf6ad7c09f8de75627aa2f203c8ce07967cc5fef34"
+    },
+    "COMPILER_VERSION.prior.original.log": {
+      "bytes": 198,
+      "sha256": "be69adad9137eaa0bdac1dd07e2fe286b1831fc8bad193ea27806ca0c7c8e7c6"
+    },
+    "AUTHORING_STATE.json": {
+      "bytes": 590,
+      "sha256": "61636fb6bac20656b6ab35d5f5660c3f6dd0fa1ece759b6e2bbaeb7d00849868"
+    }
+  },
+  "proposed_workflow": {
+    "path": "workflow.DRAFT.yml",
+    "bytes": 1841,
+    "sha256": "3428c6df38c20ecb48f9937856979a55d9425931d61b91c74b08ff895df2a07c",
+    "inert": true,
+    "active_workflow_path": ".github/workflows/homogeneous-hepta33-public-once-20261201.yml",
+    "freeze_output_path": "workflow.FROZEN.yml",
+    "requires_final_root_delta_review": true
+  },
+  "automatic_execution_authorized": false,
+  "execution_to_date": {
+    "compiler_observation": 0,
+    "compile": 0,
+    "public_controls": 0,
+    "private_inputs": 0,
+    "old_controls": 0,
+    "models": 0,
+    "training": 0,
+    "entropy": 0,
+    "provider": 0
+  }
+}
