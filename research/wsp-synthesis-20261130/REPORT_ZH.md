@@ -469,6 +469,60 @@ $$
 
 主执行环境失联及随后V8替换均保留为平台事实；已持久Git原件无需重算。Colab此前正式检查为AUTH_KEYRING_LOCKED。Kaggle原437请求的完整本地账本仍为UNKNOWN/MAY_HAVE_BEEN_SENT，没有原version/session，其正式核对调用也尚无权威终态。另两个已有配置账户在04:01的正式token introspection均返回auth ready，但这只说明认证可用，不保证分配、CPU额度或新实验已启动。详见[云核对摘要](CLOUD_RECONCILIATION.safe.json)。新的私有Dataset与云数值资格在独立身份下推进；原未知调用不重发。
 
+### 8.10 当前配置所指训练状态：06:15–06:16 UTC 的新完整读取
+
+沿当前 trainer 的 systemd 配置读取 wrapper 与原配置，再读取其中明确指定的 control/evaluation/source-health 文件。这里证明的是配置所指路径，并未把配置文本当作运行进程 binary 的证明。[新只读摘要](CURRENT_TRAINING_OBSERVATION.safe.json)对应三个完整原文件，均有独立大小、SHA256 和版本；它们是分别读取的非原子快照。
+
+| 当前观测 | 已核实结果 |
+|---|---|
+| trainer 服务与训练任务 | 服务 active/running；训练 RUNNING=0、ADMITTED=0，未取得 worker lease |
+| 历史任务 | COMPLETED=114、FAILED=2；完成任务不代表114次累积更新；44个完成候选没有forward trial |
+| 当前训练阻断 | HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE；资源检查报告 HOST_FULL_MEMORY_PSI_PRESSURE |
+| 内存与压力 | MemAvailable=16834904064 B，已高于8 GiB准入线；full PSI avg10=0.62、avg60=0.89，仍被原规则拒绝 |
+| 当前 source-health | 24个INPUT_UNAVAILABLE、0个可用；STALE_HOLD_HEARTBEAT，缓存不授予READY |
+| 最后权威报价 | 2026-11-04 04:59:12.990 UTC，采样时约27.05天前 |
+| evaluator | 0个active prediction worker；没有promotion或canonical-owner连接 |
+
+05:54的独立宿主元数据普查观察到979个进程记录、MemAvailable约17.9 GiB。不能继续把04:33的约2.1 GiB当成最新资源状态；资源压力也不等于已经证明某一个进程造成训练阻断。06:16时存储准入通过，swap-free仅作为诊断，不是这里报告的拒绝理由。全部观测未停止服务或训练、未加载模型、未发送订单。
+
+evaluator保留的71个REJECTED计划是历史终态，不能直接解释为71次纯模型质量拒绝。诊断记录包含缺预测、缺结果、路径缺口、进程失败和资源/源准入阻断；诊断子集与总体计数有不同口径，不能合并作一个成功率。最新候选注册记录是11月5日的NO_FORWARD_TRIAL，原因NO_CONTINUOUS_OPEN_WINDOW_FITS，未来观测数为0。这也不是一次forward性能评估。
+
+新的8成员完整原件包已保存，20087 B、SHA256 `1e78f760223f923f957f42bec9e229a33f08129ad3346e0cd3482030847ec068`，全部CRC与SHA核对。当前状态读取不替代checkpoint重新哈希；权重身份继续引用此前实际完整审计，并另行核对当前配置父件。05:58另一次typed service状态中execution仍为auto-restart/exit6、gateway为running，gateway进程存活没有改变当前source-health未就绪的事实。
+
+### 8.11 Kaggle配置核验、提交身份修复与输入传递
+
+此前另一个profile请求的原始ACK与服务端v1/source已恢复，provider终态为COMPLETE；它与原437未知请求是不同身份，后者仍保持UNKNOWN。实际profile显示Python3.13.18、NumPy2.1.3、AVX2/FMA3可用、AVX512F不可用。该profile没有运行模型算术，不能证明与原NumPy2.3.5计算逐位相同。官方2.3.5轮包已完整读取并核验，尚不能把“文件已取得”写成“已安装或数值资格通过”。[配置和输入封存摘要](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/d28deb62d69c64824005b0a43ff5614095412e73/qualification/wsp_fresh5_private_delivery_20261201/evidence/profile_and_staging_v1)保留了该范围。
+
+发现并修复了一个未来提交的命名边界：request stem截断后可能以连字符结尾，与nonce连接时产生双连字符；provider的规范化会使严格ACK身份比较失败。[新实现与4项实际离线控制](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/39385471e83c93cb3e81c0e3d6121d3613d6ae52/qualification/wsp_kaggle_prospective_slug_20261201)使用带版本的生成规则，旧journal缺少新标签时仍逐字恢复旧规则；没有放宽ACK比较。4/4通过，真实provider调用、旧请求重投、模型调用与live安装均为0。完整waited child CPU为0.166684秒，观察者另为0.017671158秒；旧未知记录没有因此变成失败或成功。
+
+六个私有输入总计35227193 B。原Dataset前检GetDataset返回完整403/PERMISSION_DENIED，权限字段为datasets.get；原事务在任何Blob/PUT/Create之前停止，403没有被当成“不存在”。在核对官方Kagglehub直接Create与CreateDatasetVersion是分立接口后，另行冻结同一账户、同一目标的固定一次create-only continuation：[源协议](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/56471c558857cba5cd9370be9dfb8a20231b2f68/qualification/wsp_dataset_server_create_only_20261201)。它保护旧五件原journal，拒绝换版本、更新、删除、换目标和自动重试；只有取得private、version1和六个完整文件逐SHA读回，才会产生可挂载的dataset_source。
+
+[两项新离线控制](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/2a07373fe923dc9101527134e4cb4555769f7b0b/qualification/wsp_dataset_server_create_only_20261201/evidence/public_controls_once)实际2/2通过，使用真实文件锁、journal和fsync，但provider与SDK序列化接缝为mock。这不能证明线上服务原子性。wait4 child为0.212104 CPU秒，已测父窗口为0.001829031秒；父进程导入和前检没有完整外层计时，不能补成零。正式continuation在任何认证、claim或provider写入之前因本地错误对象层级检查失败而停止：原403正文的字段实际位于error对象中，最初实现误按顶层字段读取。完整原错误和这次失败均保留；固定slot尚未创建。下一修正仅针对这个明确的本地schema缺口，仍不授予输入读回或五头实验资格。新五头研究仍为零新科学世界和零新熵。
+
+### 8.12 发布中途恢复资格：保留编译失败与执行边界
+
+[Runtime唯一资格构建结果](https://github.com/TrillionniumFoundation/hepta-runtime/tree/5e5d56619c67007308e6d03cea5868195ab8ddba/qualification/renewal_fixed_b_interrupted_publication_20261201/evidence/qualification_46584849515)明确为失败。release编译成功，ELF为29286832 B、SHA256 `3079eb63c7a995cca91686017f364ecda85c85e246092a08859d867a6ef88d31`；随后test ELF编译因LLVM out of memory / Allocation failed终止，cargo返回101。三项新增公开控制均未尝试，feature-off检查也未开始。不能将release构建成功写成这些控制通过。
+
+完整外部累计CPU为1154.886954秒、墙钟1215.025045843秒；release和test编译是其中嵌套阶段，不再相加。原90578615 B artifact及4个外层、60个内层成员全部独立CRC/SHA读取，6312个源文件重建的Git tree与冻结tree相同。没有执行新ELF、模型、solver或私有发布事务，也没有用新源码身份重开这一构建。
+
+私有“发布中断与认证恢复”编排源码准备曾被自动安全检查拦截，提示可能存在网络安全风险；未执行私有中断事务。该分支已收窄为原构建日志、artifact与未执行源码的只读保全，没有改用另一条执行路径绕过拦截。第8.8节已经完成的公开F32完整事务冷恢复仍保留原10项资格；中途突然退出、实际Fixed-B冷恢复与live rollback继续未验收。
+
+### 8.13 直接法与全局GD的比较口径
+
+[全局冻结头审计](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/9c48e3c11562d031612d63a84c799a690f76b2e3/qualification/wsp_global_head_baseline_audit_20261201)全文核对了原训练程序、候选frame、四头封存和Fresh5装载源码。原程序先拼接32个世界的全部合法H与目标，fit53共10638行，然后对每种目标只做一次128步全批头部梯度。GD128_FULL是这个已经存在的全局RAW_GD头；GD128_EIGHTH由同一头与父头的固定1/8位移生成，不是每个新world重新训练。Fresh5只加载冻结字节。
+
+原RAW/ALIGNED DIRECT与各自GD确实共享对应目标、父件、Q147和R0，可以研究该代理问题中的算法差异。它们不是完整encoder重训，计算预算也不相等。fit53的已有结果如下；本轮只是读取原结果，没有再训练或重新评分。
+
+| 原32图臂 | 自身目标损失 | NDU均值 |
+|---|---:|---:|
+| KEEP | RAW 0.009316079141 | 0.224402678680 |
+| RAW_DIRECT | 0.005704671642 | 0.157521537414 |
+| RAW_GD128 | 0.006886972985 | 0.178848594555 |
+| ALIGNED_DIRECT | 0.006015483710 | 0.165917451235 |
+| ALIGNED_GD128 | 0.007263499751 | 0.170681880956 |
+
+两种直接法都得到更低的对应拟合损失，却比对应GD有更低NDU；四者均低于KEEP。这是目标失配的明确证据。后来的FIXED48使用A657/S48、内侧约束、旧λ/p以及更大的B0最终域，不能仅因共享原32图就称其与旧GD同信息、同目标、同半径。最小同仿射目标迭代对照目前只有待审设计，未生成新候选、未改变Fresh5、未新增训练。没有为修正基线叙述重训一个已存在的全局头。
+
 ## 9. 对 Agent 方法论的具体约束
 
 Agent 的可执行计划需要同时携带：原件与张量布局、状态/动作语义、数值配置、主目标、允许编辑域、数据授权范围、候选与比较器、验收证据和完整逆变换。
@@ -497,6 +551,31 @@ NDU目标应直接写在验收契约中。例如在固定转移图上最大化�
 
 新推导的[有限DAG鲁棒价值界](THEOREM_ROBUST_DAG_GUARD.md)给出已知图guard的一个严格扩展方向。对保存值向量v，保留精确名义Bellman残差η；若真实奖励和转移分别落在已证明的误差界e_r、E内，且非负转移上界P̄共享同一个有限DAG，则逆序解e=e_r＋E|v|＋|η|＋P̄e可界定真实值与保存值的误差。候选与KEEP的精确保存值差超过两者误差和，才在该不确定集合内有无退化保证。
 
-此证明不要求把浮点转移重新归一，也不把保存的F64值当作精确Bellman解。前提包括完整状态和转移支撑、整个不确定集合中的动作稳定，以及概率与费用共同变化的误差覆盖。当前没有用数据建立这些误差集合，也未在Runtime实现该扩展；它是下一项可实现的证书规格，不能转述为已经证明真实市场收益。
+此证明不要求把浮点转移重新归一，也不把保存的F64值当作精确Bellman解。前提包括完整状态和转移支撑、整个不确定集合中的动作稳定，以及概率与费用共同变化的误差覆盖。当前没有用数据建立这些误差集合。独立Rust原型现已实现并通过下述公开算术控制，尚未集成成Runtime生产接口；它不能转述为已经证明真实市场收益。
 
 这是逐步收紧可实现域、数值误差和全局目标的程序化研究流程。它能够减少已经有证据排除的重复训练；现有证据仍不足以宣称自动理解任意神经电路、全局最优编辑、独立金融收益或全部 blocker 已关闭。
+
+
+### 9.2 鲁棒DAG证书已实际执行，公共误差抵消仍在实现审阅
+
+[独立Rust鲁棒guard](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/62300e2f053273d4cfc31bb951c1cd0f95d6e770/qualification/wsp_robust_dag_guard_20261201)在唯一run46583893769、attempt1中实际4/4通过。它处理有限非负加权DAG，不擅自给每行附加概率和为1或上界为1的前提；所有有理运算checked，Binary64输入按原字精确导入，超出i128域或出现NaN/Inf即拒绝。声明相同state/action的两个策略还须通过奖励及转移区间的必要交集检查，不能借独立区间伪造同一物理动作。
+
+四项控制覆盖带费用/转移不确定性的正下界9/50、漏掉Bellman残差会出现假阳性的反例、15类输入拒绝及中途预算前缀、1 ULP正改进和数值拒绝。反例中省略残差会给出+3/32，正确下界为−5/32，全部四个真实角点增益为负。负的下界只代表证据不足，并不一般性地证明退化。原型始终输出外部模型前提未验证、生产授权为false。
+
+实际编译CPU0.84589秒，控制体0.002203秒；完整外部链1.166368241秒，两项是包含关系。独立读回另为0.284694701秒。完整2038458 B外包与6个外层、24个内层成员已经核验，32个原ZIP块和元数据全部持久保留。它没有读取当前模型、计算H、拟合误差界或采样新世界，不能算作实际模型质量改善。
+
+该界会把候选与KEEP的共同误差各算一次。对共同物理状态和同一动作，奖励与费用真实相同，价值差有更紧的恒等式
+\[
+D_i=\sum_jP_{ij}D_j.
+\]
+令旧独立界为 \(I_i^0=[g_i-e_i^E-e_i^K,\;g_i+e_i^E+e_i^K]\)。若共同非负转移满足 \(P_{ij}\in[L_{ij},U_{ij}]\)，子节点差界为 \([\ell_j,u_j]\)，则对每条边：
+\[
+\underline t_{ij}=
+\begin{cases}L_{ij}\ell_j,&\ell_j\ge0\\U_{ij}\ell_j,&\ell_j<0,\end{cases}
+\qquad
+\overline t_{ij}=
+\begin{cases}U_{ij}u_j,&u_j\ge0\\L_{ij}u_j,&u_j<0.\end{cases}
+\]
+逆序用 \(I_i=I_i^0\cap[\sum_j\underline t_{ij},\sum_j\overline t_{ij}]\) 收紧；不同动作维持旧区间。这一收紧在已声明共同模型前提下不会降低旧下界，不要求各误差独立；空交集应拒绝，不能补成一个有利证书。
+
+[完整推导与范围](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/a74826e3e807333cb33c6e62d4bc755be020f893/qualification/wsp_robust_dag_guard_20261201/proposals/coupled_difference)给出一个两节点手算例：共同奖励位于[-1,1]、共同转移位于[0.4,0.6]、终点差为1时，旧下界−8/5收紧到2/5。该数值是推导例子，未计作实验。新的最小Rust实现正在源码审阅，尚未编译或运行新控制；同一动作整数标签本身不证明同一物理奖励、费用和后继语义，相关前提仍必须由调用者另行证明。

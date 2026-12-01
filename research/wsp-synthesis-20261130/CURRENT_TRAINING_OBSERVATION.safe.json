@@ -1,0 +1,170 @@
+{
+  "schema": "hepta-wsp-current-training-observation-safe-v1",
+  "observation_utc": {
+    "trainer": "2026-12-01T06:15:55.950Z",
+    "evaluation": "2026-12-01T06:16:25.119Z",
+    "source_readiness": "2026-12-01T06:16:11.434Z"
+  },
+  "atomic_snapshot": false,
+  "location_evidence": {
+    "source": "SYSTEMD_CONFIGURED_EXECSTART_NOT_PROCESS_ATTESTATION",
+    "unit_active": true,
+    "unit_substate": "running",
+    "configured_path_read": true,
+    "process_executable_attested": false,
+    "config_pins": [
+      {
+        "bytes": 1952,
+        "sha256": "b6760d5a84266efc7e70e174a4b87139763fc59d824f6b42839cfb172b5334e0",
+        "schema": "heptatrader.resident-admission-wrapper-config.v1"
+      },
+      {
+        "bytes": 30426,
+        "sha256": "ffde1187e1fc0d28c893328920ae0f6a6a70615adad51fadcdfc85287bd54527",
+        "schema": "heptatrader.laya-resident-config.v1"
+      }
+    ]
+  },
+  "trainer": {
+    "state": "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE",
+    "waiting_stage": "NEW_TRAINING_RESOURCE_PREFLIGHT",
+    "job_counts": {
+      "ADMITTED": 0,
+      "COMPLETED": 114,
+      "FAILED": 2,
+      "RUNNING": 0
+    },
+    "completed_candidates_without_forward_trial": 44,
+    "worker_lease_acquired": false,
+    "current_blockers": [
+      "HOST_FULL_MEMORY_PSI_PRESSURE",
+      "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE"
+    ],
+    "automatic_trading": false,
+    "pending_evaluations": 0,
+    "pending_original_trials": 0,
+    "training_data_refresh_performed": false,
+    "consumed_rows_semantics": "RESERVED_NOT_PROOF_OF_GRADIENT",
+    "completed_jobs_are_cumulative_updates": false,
+    "latest_candidate_registration": {
+      "state": "NO_FORWARD_TRIAL",
+      "training_state": "COMPLETED",
+      "reason": "NO_CONTINUOUS_OPEN_WINDOW_FITS",
+      "checked_utc": "2026-11-05T11:52:00.349Z",
+      "future_observations": 0,
+      "trial_allocated": false,
+      "registration_is_performance_result": false
+    }
+  },
+  "resource_admission": {
+    "admit_new_worker": false,
+    "reasons": [
+      "HOST_FULL_MEMORY_PSI_PRESSURE"
+    ],
+    "memory_bytes": {
+      "MemAvailable": 16834904064,
+      "MemTotal": 32171085824,
+      "SwapFree": 65818624,
+      "SwapTotal": 25769795584
+    },
+    "minimum_available_bytes": 8589934592,
+    "full_memory_psi": {
+      "avg10": 0.62,
+      "avg60": 0.89
+    },
+    "swap_free_policy": "DIAGNOSTIC_ONLY",
+    "causality": "NOT_ESTABLISHED",
+    "storage_admission_ready": true
+  },
+  "evaluator": {
+    "active_prediction_workers": 0,
+    "historical_plan_counts": {
+      "REJECTED": 71
+    },
+    "observed": 1005,
+    "censored": 3431,
+    "scope": "Cumulative retained closed plans, not the new WSP study or a pure model-performance rejection count",
+    "canonical_owner_connected": false,
+    "promotion_performed": false,
+    "diagnostic_closed_plan_counts": {
+      "CENSORED": 1614,
+      "OBSERVED": 475,
+      "pending": 0
+    },
+    "recorded_first_denial_reasons": {
+      "HOST_AVAILABLE_MEMORY_BELOW_8GIB": 5,
+      "HOST_FULL_MEMORY_PSI_PRESSURE": 62,
+      "LATEST_SOURCE_QUOTE_NOT_FRESH": 18,
+      "OPERATOR_RESOURCE_HOLD": 2,
+      "OTHER_RESEARCH_WORKER_ACTIVE": 38,
+      "SOURCE_CONTINUITY_NOT_READY": 11,
+      "SOURCE_QUALITY_HOLD_NO_REFRESH_AUTHORITY": 11,
+      "VALUE_PRIORITY_FRESH_FLAT_ORIGINAL_REQUEST": 24
+    },
+    "causal_attribution_complete": false
+  },
+  "source_readiness": {
+    "state": "HOLD_NEW_FUSION_WINDOW",
+    "assessment_kind": "STALE_HOLD_HEARTBEAT",
+    "usable": 0,
+    "unusable": 24,
+    "counts": {
+      "INPUT_UNAVAILABLE": 24
+    },
+    "reasons": [
+      "INSUFFICIENT_COMPLETE_HISTORY_SPAN",
+      "LATEST_AUTHORITATIVE_QUOTE_NOT_FRESH",
+      "INSUFFICIENT_ENDPOINT_AND_PATH_COVERAGE"
+    ],
+    "last_authoritative_quote_utc": "2026-11-04T04:59:12.990Z",
+    "observed_quote_age_ms": 2337418444,
+    "source_revalidation_pending": true,
+    "cached_result_may_grant_ready": false,
+    "source_ttl_ms": 5000,
+    "overlapping_windows_are_not_independent_efficacy_samples": true
+  },
+  "earlier_same_day_census": {
+    "observation_utc": "2026-12-01T05:54:04.756Z",
+    "mem_available_bytes": 19245387776,
+    "whole_census_records": 979,
+    "atomic_snapshot": false,
+    "process_cpu_counters_are_lifetime_not_rates": true,
+    "rss_sum_is_not_unique_physical_memory": true,
+    "private_original_sha256": "da70fd31aad1f403ea90e74107337e4cd0592154e37ec0c4b9a16d97217c1c43"
+  },
+  "independent_typed_service_status": {
+    "observed_utc_approx": "2026-12-01T05:58:00Z",
+    "execution": "activating/auto-restart",
+    "execution_exit": 6,
+    "gateway": "active/running",
+    "gateway_liveness_is_not_feed_readiness": true
+  },
+  "full_original_file_pins": {
+    "trainer": {
+      "bytes": 24743,
+      "sha256": "220707fbead79e32d3b0e0cc4c7e17c3c253b79851c6a7bd875ad578cdd4e53c"
+    },
+    "evaluation": {
+      "bytes": 2893,
+      "sha256": "bb4f3844c2e9afd9267e8822756327201f24a7323511279ebc2fbd9f6024d3d5"
+    },
+    "source_readiness": {
+      "bytes": 47544,
+      "sha256": "e76e632fc061678f3a11e21457968f5cbf2d8b826653b97f9d82bdf7c730ac9c"
+    }
+  },
+  "private_complete_original_archive": {
+    "bytes": 20087,
+    "sha256": "1e78f760223f923f957f42bec9e229a33f08129ad3346e0cd3482030847ec068",
+    "members": 8,
+    "crc_sha_verified": true,
+    "persisted": true
+  },
+  "new_checkpoint_rehash": false,
+  "new_model_calls": 0,
+  "new_gradient_steps": 0,
+  "service_mutations": 0,
+  "new_order_commands": 0,
+  "production_adoption": false,
+  "private_paths_usernames_credentials_raw_market_rows_included": false
+}
