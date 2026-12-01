@@ -1,6 +1,7 @@
 //! Controlled expiry while waiting for the original owner/revocation mutex.
 use super::*;
 use pretty_assertions::assert_eq;
+use std::sync::OnceLock;
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
@@ -9,12 +10,12 @@ use std::time::Duration;
 
 struct EntryClock {
     now: AtomicU64,
-    sampled: Mutex<Option<mpsc::Sender<u64>>>,
+    sampled: OnceLock<mpsc::Sender<u64>>,
 }
 impl AuthorityClock for EntryClock {
     fn now_unix_ms(&self) -> Result<u64, AuthorityTrustError> {
         let now = self.now.load(Ordering::SeqCst);
-        if let Some(sender) = self.sampled.lock().unwrap().as_ref() {
+        if let Some(sender) = self.sampled.get() {
             let _ = sender.send(now);
         }
         Ok(now)
@@ -27,19 +28,18 @@ enum Boundary {
     Dispatch,
 }
 
-fn expires_while_waiting(boundary: Boundary) {
-    let directory = tempfile::tempdir().unwrap();
+fn expires_while_waiting(boundary: Boundary) -> Result<(), Box<dyn std::error::Error>> {
+    let directory = tempfile::tempdir()?;
     let clock = Arc::new(EntryClock {
         now: AtomicU64::new(1_000),
-        sampled: Mutex::new(None),
+        sampled: OnceLock::new(),
     });
     let registry = AuthorityLeaseRegistry::open_state_dir_with_clock(
         &directory.path().join("original-owner"),
         "entry-clock-owner".into(),
-        AuthorityLeaseFrontier::for_empty_epoch(1).unwrap(),
+        AuthorityLeaseFrontier::for_empty_epoch(1)?,
         clock.clone(),
-    )
-    .unwrap();
+    )?;
     let lease = AuthorityLease {
         schema_version: 1,
         lease_id: "entry-clock-lease".into(),
@@ -55,31 +55,31 @@ fn expires_while_waiting(boundary: Boundary) {
             payload_sha256: [2; 32],
         },
     };
-    registry
-        .put_lease(lease.clone(), /*expected_revision*/ 0)
-        .unwrap();
+    registry.put_lease(lease.clone(), /*expected_revision*/ 0)?;
     let verifier = registry.verifier();
-    let token = verifier
-        .verify_use(&lease.lease_id, lease.revision, &lease.binding)
-        .unwrap();
-    let guard = verifier.lock_state().unwrap();
+    let token = verifier.verify_use(&lease.lease_id, lease.revision, &lease.binding)?;
+    let guard = verifier.lock_state()?;
     let (sampled_tx, sampled_rx) = mpsc::channel();
-    *clock.sampled.lock().unwrap() = Some(sampled_tx);
+    clock
+        .sampled
+        .set(sampled_tx)
+        .map_err(|_| "clock sample sender already initialized")?;
     let (started_tx, started_rx) = mpsc::channel();
     let entered = Arc::new(AtomicBool::new(false));
     let attempted = entered.clone();
     let worker_verifier = verifier.clone();
     let worker = std::thread::spawn(move || {
-        started_tx.send(()).unwrap();
+        started_tx.send(())?;
         let entry = || attempted.store(true, Ordering::SeqCst);
-        match boundary {
+        let result = match boundary {
             Boundary::Consumer => worker_verifier.with_verified_use(token, &lease.binding, entry),
             Boundary::Dispatch => {
                 worker_verifier.with_dispatch_boundary(token, &lease.binding, entry)
             }
-        }
+        };
+        Ok::<_, mpsc::SendError<()>>(result)
     });
-    started_rx.recv_timeout(Duration::from_secs(2)).unwrap();
+    started_rx.recv_timeout(Duration::from_secs(2))?;
     // This is a controlled owner-lock wait, with no wall-clock expiry/sleep.
     // The old implementation reports its pre-lock 1000ms sample here; the
     // corrected implementation samples only once the owner fence is released.
@@ -87,19 +87,24 @@ fn expires_while_waiting(boundary: Boundary) {
     clock.now.store(5_000, Ordering::SeqCst);
     drop(guard);
     assert_eq!(
-        worker.join().unwrap(),
+        worker
+            .join()
+            .map_err(|_| "lease fixture worker panicked")??,
         Err(AuthorityLeaseError::Expired),
         "sample before releasing owner fence: {pre_lock_sample:?}"
     );
     assert!(!entered.load(Ordering::SeqCst));
+    Ok(())
 }
 
 #[test]
-fn consumer_entry_rechecks_time_after_waiting_for_owner_fence() {
-    expires_while_waiting(Boundary::Consumer);
+fn consumer_entry_rechecks_time_after_waiting_for_owner_fence()
+-> Result<(), Box<dyn std::error::Error>> {
+    expires_while_waiting(Boundary::Consumer)
 }
 
 #[test]
-fn dispatch_entry_rechecks_time_after_waiting_for_owner_fence() {
-    expires_while_waiting(Boundary::Dispatch);
+fn dispatch_entry_rechecks_time_after_waiting_for_owner_fence()
+-> Result<(), Box<dyn std::error::Error>> {
+    expires_while_waiting(Boundary::Dispatch)
 }
