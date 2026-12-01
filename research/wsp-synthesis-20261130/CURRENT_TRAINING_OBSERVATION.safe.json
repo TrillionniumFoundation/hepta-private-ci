@@ -1,9 +1,9 @@
 {
   "schema": "hepta-wsp-current-training-observation-safe-v1",
   "observation_utc": {
-    "trainer": "2026-12-01T06:15:55.950Z",
-    "evaluation": "2026-12-01T06:16:25.119Z",
-    "source_readiness": "2026-12-01T06:16:11.434Z"
+    "trainer": "2026-12-01T09:56:43.662Z",
+    "evaluation": "2026-12-01T09:57:20.045Z",
+    "source_readiness": "2026-12-01T09:57:11.511Z"
   },
   "atomic_snapshot": false,
   "location_evidence": {
@@ -23,7 +23,15 @@
         "sha256": "ffde1187e1fc0d28c893328920ae0f6a6a70615adad51fadcdfc85287bd54527",
         "schema": "heptatrader.laya-resident-config.v1"
       }
-    ]
+    ],
+    "current_typed_service_status": {
+      "scope": "user",
+      "active_state": "active",
+      "sub_state": "running",
+      "unit_resolution_complete": true,
+      "current_ExecStart_re_read": false
+    },
+    "config_re_read_scope": "Same full config bytes at prior ExecStart-selected paths; current executable and current ExecStart not re-attested"
   },
   "trainer": {
     "state": "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE",
@@ -62,15 +70,15 @@
       "HOST_FULL_MEMORY_PSI_PRESSURE"
     ],
     "memory_bytes": {
-      "MemAvailable": 16834904064,
+      "MemAvailable": 13361709056,
       "MemTotal": 32171085824,
-      "SwapFree": 65818624,
+      "SwapFree": 131072,
       "SwapTotal": 25769795584
     },
     "minimum_available_bytes": 8589934592,
     "full_memory_psi": {
-      "avg10": 0.62,
-      "avg60": 0.89
+      "avg10": 0.33,
+      "avg60": 0.17
     },
     "swap_free_policy": "DIAGNOSTIC_ONLY",
     "causality": "NOT_ESTABLISHED",
@@ -117,7 +125,7 @@
       "INSUFFICIENT_ENDPOINT_AND_PATH_COVERAGE"
     ],
     "last_authoritative_quote_utc": "2026-11-04T04:59:12.990Z",
-    "observed_quote_age_ms": 2337418444,
+    "observed_quote_age_ms": 2350678521,
     "source_revalidation_pending": true,
     "cached_result_may_grant_ready": false,
     "source_ttl_ms": 5000,
@@ -141,24 +149,26 @@
   },
   "full_original_file_pins": {
     "trainer": {
-      "bytes": 24743,
-      "sha256": "220707fbead79e32d3b0e0cc4c7e17c3c253b79851c6a7bd875ad578cdd4e53c"
+      "bytes": 24785,
+      "sha256": "814945cb5a3d2652b5f8efc7278cfccb120bc799f032e6beabffe0c48e386646"
     },
     "evaluation": {
       "bytes": 2893,
-      "sha256": "bb4f3844c2e9afd9267e8822756327201f24a7323511279ebc2fbd9f6024d3d5"
+      "sha256": "f935eb7564ac5b8e24ab9bf9d751d6578d3e1cc7b9560c4a1f2163e8ad5e30f4"
     },
     "source_readiness": {
-      "bytes": 47544,
-      "sha256": "e76e632fc061678f3a11e21457968f5cbf2d8b826653b97f9d82bdf7c730ac9c"
+      "bytes": 50455,
+      "sha256": "f54fe5969f1a41a14a705559f0cdd4cfbf93d8ce70f22c23ce6aca79e870056c"
     }
   },
   "private_complete_original_archive": {
-    "bytes": 20087,
-    "sha256": "1e78f760223f923f957f42bec9e229a33f08129ad3346e0cd3482030847ec068",
-    "members": 8,
+    "bytes": 79416,
+    "sha256": "d1d2d7ad28d8a203643fe5461872b1a060b11fc0ee0c61e5ed8f65ee76d65734",
+    "members": 10,
+    "prior_original_zip_members": 8,
     "crc_sha_verified": true,
-    "persisted": true
+    "persisted": true,
+    "local_archive_verified": true
   },
   "new_checkpoint_rehash": false,
   "new_model_calls": 0,
@@ -166,5 +176,33 @@
   "service_mutations": 0,
   "new_order_commands": 0,
   "production_adoption": false,
-  "private_paths_usernames_credentials_raw_market_rows_included": false
+  "private_paths_usernames_credentials_raw_market_rows_included": false,
+  "prior_complete_observation": {
+    "observation_utc": {
+      "trainer": "2026-12-01T06:15:55.950Z",
+      "evaluation": "2026-12-01T06:16:25.119Z",
+      "source_readiness": "2026-12-01T06:16:11.434Z"
+    },
+    "full_original_file_pins": {
+      "trainer": {
+        "bytes": 24743,
+        "sha256": "220707fbead79e32d3b0e0cc4c7e17c3c253b79851c6a7bd875ad578cdd4e53c"
+      },
+      "evaluation": {
+        "bytes": 2893,
+        "sha256": "bb4f3844c2e9afd9267e8822756327201f24a7323511279ebc2fbd9f6024d3d5"
+      },
+      "source_readiness": {
+        "bytes": 47544,
+        "sha256": "e76e632fc061678f3a11e21457968f5cbf2d8b826653b97f9d82bdf7c730ac9c"
+      }
+    },
+    "private_complete_original_archive": {
+      "bytes": 20087,
+      "sha256": "1e78f760223f923f957f42bec9e229a33f08129ad3346e0cd3482030847ec068",
+      "members": 8,
+      "crc_sha_verified": true,
+      "persisted": true
+    }
+  }
 }

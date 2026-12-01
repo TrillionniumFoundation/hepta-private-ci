@@ -1,7 +1,7 @@
 {
   "schema": "hepta-wsp-cloud-reconciliation-safe-v1",
   "date_utc": "2026-12-01",
-  "scope": "Provider profile and original dataset-prefix reconciliation; zero new scientific result",
+  "scope": "Original Dataset prefix and public Qwen error reconciliation; no new accepted scientific quality result",
   "ledger_recovery": {
     "original_source_sha256": "f97ace47c9ba4f247e660dd6ccd04e43d75f7fd581822227d188114db47a14a7",
     "provider_ref_utf8_sha256": "e12bd3c85f50ffeb8ddcefccbd2cee2c885925dbc71d035b1a09b30eb70eb77c",
@@ -132,9 +132,9 @@
       "original_ack_sha256": "4c909905128621cae39bc377c5ec3fae4c40895a049f667f260860b28bb74712",
       "put_zero_basis": "Pinned source first-statement rejection precedes opening file or creating HTTP request; not a packet trace",
       "whole_prefix_private_archive_verified": true,
-      "upload_specific_continuation": "FROZEN_SOURCE_CONTROLS_PASS_ONE_ORIGINAL_LAUNCH_ACK",
+      "upload_specific_continuation": "ORIGINAL_UPLOAD_COMPLETE_ACK_THEN_NEW_READONLY_SIDECAR_VERIFIED",
       "new_provider_put_authorized_at_snapshot": true,
-      "private_version1_whole_file_readback_qualified": false,
+      "private_version1_whole_file_readback_qualified": true,
       "new_scientific_entropy": 0,
       "new_model_calls": 0
     },
@@ -165,7 +165,7 @@
       "latest_controls_total": 2,
       "once_actual_launch_ack": true,
       "provider_completion_verified": false,
-      "private_dataset_whole_readback_verified": false,
+      "private_dataset_whole_readback_verified": true,
       "new_scientific_entropy": 0,
       "protocol": {
         "bytes": 7953,
@@ -191,13 +191,121 @@
         "bytes": 183,
         "sha256": "d6fbec6c16c83cde4490e8b88cc62e12c1784dd3a0aa99efcf567959ea06046b"
       },
-      "readonly_target_reconciliation": "IN_PROGRESS",
+      "readonly_target_reconciliation": "COMPLETE_PRIVATE_VERSION_1_WHOLE_INPUTS_VERIFIED_BY_NEW_FIXED_SIDECAR",
       "actual_scientific_calls": 0,
       "original_process_terminal_complete": true,
       "original_stdout_bytes": 10608,
       "original_stderr_bytes": 0,
       "waited_child_plus_parent_cpu_seconds": 0.40348218,
-      "wall_seconds": 44.249398855
+      "wall_seconds": 44.249398855,
+      "original_unknown_journal_preserved": true
+    },
+    "latest_readonly_verification": {
+      "status": "PRIVATE_VERSION_1_WHOLE_INPUTS_VERIFIED",
+      "source_commit": "7ce2765e7683902a86ed526199a5f04737e4f452",
+      "evidence_commit": "7df4832d24a62edca50e973e01d3bc0bb7f95248",
+      "provider_private": true,
+      "provider_version": 1,
+      "whole_file_count": 6,
+      "whole_bytes": 35227193,
+      "original_target_id_matched": true,
+      "all_six_size_sha256_eof_verified": true,
+      "old32_events_exact_prefix_of56": true,
+      "provider_write_replays": 0,
+      "readonly_operations": {
+        "Get": 1,
+        "List": 1,
+        "DownloadDataset": 6,
+        "anonymous_whole_GET": 6,
+        "provider_writes": 0
+      },
+      "native_terminal": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_confirmed": true,
+        "stdout_bytes": 22316,
+        "stderr_bytes": 0,
+        "timed_out": false,
+        "automatic_retry": false
+      },
+      "observer": {
+        "result": {
+          "bytes": 29440,
+          "sha256": "4f4b657d8076de04c2271fcb716c93cc0c34d6268d50c7906747baee9ef70377"
+        },
+        "child_exit_code": 0,
+        "child_reaped": true,
+        "within_budget": true,
+        "waited_child_cpu_seconds": 0.474759,
+        "parent_self_cpu_before_final": 0.033327956,
+        "inclusive_cpu_before_final": 0.508086956,
+        "wall_before_final": 77.06610091999755,
+        "final_record_write_and_exit_cpu_unmeasured": true
+      },
+      "independent_original_archive": {
+        "bytes": 163401,
+        "sha256": "daf12e08e2c165b3cc4d1fe20a77fa809efe3008b87a6a7bef0a4073e030e45e"
+      },
+      "all118_members_crc_sha_verified": true,
+      "numeric_qualification": false,
+      "new_fresh5_science_calls": 0,
+      "new_entropy_calls": 0
     }
+  },
+  "public_icl_original_request": {
+    "schema": "hepta-public-capital-actual-observation-safe-v1",
+    "source_commit": "e44590a7d97abedc92dd6f7adae5a67d30c863c6",
+    "science_source_commit": "50f4323d4fa1932943685746f4e1a49e1b97d124",
+    "submission_attempts": 1,
+    "version": 1,
+    "submission_state": "ACCEPTED",
+    "remote_submission_state": "ACKNOWLEDGED",
+    "identity_verified": true,
+    "remote_state": "ERROR",
+    "remote_state_updated_at": "2026-12-01T09:27:10.776000+00:00",
+    "logs": {
+      "bytes": 1725,
+      "sha256": "8bdbaf2158e727af37c8ebc47d20aebf42c3c0534aeb2add88cf0471c9d1f4be",
+      "eof": true,
+      "redacted": false
+    },
+    "payload": {
+      "status": "FAILED",
+      "manifest": {
+        "bytes": 1849,
+        "sha256": "cb93ac5cf7f81b39a60f6c40a0010b73139e96ac3e0aa6e7d1dc5de1dcd935aa"
+      },
+      "controlled_CPU_prefix_seconds": 0.197514615,
+      "controlled_wall_prefix_seconds": 0.557311859,
+      "prior_provider_startup_cost_included": false,
+      "GPU_active_kernel_time_measured": false,
+      "all_owned_children_absent": true
+    },
+    "artifact_read": {
+      "normal_entry_result": "REMOTE_NOT_COMPLETE",
+      "outer_exit_code": 2,
+      "complete_original_output_retained": true,
+      "failed_diagnostic_route": "DRAFT_NOT_EXECUTED"
+    },
+    "actual_model_loads": null,
+    "actual_model_forwards": null,
+    "received_predictions": 0,
+    "public_private_locators_or_account_ids": false,
+    "new_submit_after_error": 0,
+    "production_authorization": false
+  },
+  "colab_current_source_audit": {
+    "source_commit": "d3d75c30719db966b004756f610007a7c723729e",
+    "current_account_binding": "UNOBSERVED",
+    "current_owned_GPU_session": "UNKNOWN",
+    "current_authentication_inferred_from_old_error": false,
+    "readiness_inventory_new_success": false,
+    "public_source_FSIZE_hard_limit_bytes": 134217728,
+    "Qwen_weight_bytes": 988097824,
+    "original_runner_compatible_with_weight_file": false,
+    "deployed_byte_equivalence_observed": false,
+    "new_Colab_execution": 0
   }
 }
