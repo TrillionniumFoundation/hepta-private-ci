@@ -7,7 +7,6 @@ use std::time::Instant;
 
 use codex_hepta_neuron::SharedEncoderOwnerV1;
 use codex_hepta_neuron::SharedEncoderRequestV1;
-use codex_hepta_neuron::canonical_shared_encoder_input_digest_v1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
@@ -89,7 +88,8 @@ fn main() -> Result<()> {
                     "empty_input" => features.clear(),
                     _ => return Err("unknown frozen owner control".into()),
                 }
-                let mut input_digest = canonical_shared_encoder_input_digest_v1(&features);
+                let mut input_digest =
+                    codex_hepta_neuron::canonical_shared_encoder_input_digest_v1(&features);
                 if case.mode == "wrong_input_digest" {
                     input_digest = Digest32::of_bytes(b"wrong-input");
                 }
