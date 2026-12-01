@@ -238,9 +238,11 @@ async fn objective_input_capture_bounds_before_clone_and_preserves_durable_repla
     let (client, cancellation, task) = attach(&fixture, Arc::clone(&owner)).await;
     client.objective_start(request(&fixture, 1, &[])).await.unwrap();
     let first = owner.get(&id("run.capture.1")).unwrap().unwrap();
-    let second = request(&fixture, 2, &[]);
-    let error = client.objective_start(second.clone()).await.unwrap_err().to_string();
-    assert!(error.contains("objective input observation: capacity"), "{error}");
+    let second = request(&fixture, 2, &["read"]);
+    let outcome = client.objective_start(second.clone()).await.unwrap();
+    assert!(matches!(outcome, ObjectiveStartOutcome::Admitted { receipt } if receipt.disposition == "compiled"));
+    assert!(client.run_status(second.body.run_id.clone()).await.unwrap().is_some());
+    assert_eq!(owner.capacity_refusals().unwrap(), 1);
     assert!(owner.get(&id("run.capture.2")).unwrap().is_none());
     assert_eq!(owner.take(&id("run.capture.1")).unwrap(), Some(first));
     let replay = client.objective_start(second).await.unwrap();
@@ -249,13 +251,31 @@ async fn objective_input_capture_bounds_before_clone_and_preserves_durable_repla
     cancellation.cancel();
     task.await.unwrap().unwrap();
 
-    for (generation, maximum_objective_bytes, expected) in [(2, 1_048_576, "Agent or generation"), (1, 1, "capacity")] {
+    enum CaptureFault { Generation, Agent, Bytes }
+    for fault in [CaptureFault::Generation, CaptureFault::Agent, CaptureFault::Bytes] {
         let fixture = Fixture::with_profile(ServingProfile::Development).await;
-        let owner = Arc::new(AgentdObjectiveInputOwnerV1::new(fixture.state.identity().agent_id.clone(), generation,
+        let identity = fixture.state.identity();
+        let (agent, generation, maximum_objective_bytes) = match fault {
+            CaptureFault::Generation => (identity.agent_id.clone(), 2, 1_048_576),
+            CaptureFault::Agent => (codex_hepta_contracts::AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13").unwrap(), 1, 1_048_576),
+            CaptureFault::Bytes => (identity.agent_id.clone(), 1, 1),
+        };
+        let owner = Arc::new(AgentdObjectiveInputOwnerV1::new(agent, generation,
             ObjectiveInputCapacityV1 { maximum_records:1, maximum_objective_bytes }).unwrap());
         let (client, cancellation, task) = attach(&fixture, Arc::clone(&owner)).await;
-        let error = client.objective_start(request(&fixture, 1, &[])).await.unwrap_err().to_string();
-        assert!(error.contains(expected), "{error}");
+        let result = client.objective_start(request(&fixture, 1, &["read"])).await;
+        match fault {
+            CaptureFault::Bytes => {
+                assert!(matches!(result.unwrap(), ObjectiveStartOutcome::Admitted { receipt } if receipt.disposition == "compiled"));
+                assert!(client.run_status("run.capture.1".to_string()).await.unwrap().is_some());
+                assert_eq!(owner.capacity_refusals().unwrap(), 1);
+            }
+            CaptureFault::Generation | CaptureFault::Agent => {
+                let error = result.unwrap_err().to_string();
+                assert!(error.contains("Agent or generation"), "{error}");
+                assert_eq!(owner.capacity_refusals().unwrap(), 0);
+            }
+        }
         assert!(owner.get(&id("run.capture.1")).unwrap().is_none());
         cancellation.cancel();
         task.await.unwrap().unwrap();

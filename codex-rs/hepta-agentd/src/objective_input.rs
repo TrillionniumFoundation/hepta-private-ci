@@ -52,9 +52,9 @@ pub struct ObjectiveInputCapacityV1 {
 
 /// An explicit host-owned capture capability. Holding this owner permits reading
 /// its private observations; no RPC/wire constructor or cross-Agent lookup exists.
-/// Full capacity refuses capture without evicting an earlier observation. The
-/// durable journal may already contain that input, and an exact retry can capture
-/// it after the host drains an entry.
+/// Full capacity refuses only observation, without interrupting the ordinary
+/// Agent task or evicting an earlier entry. Refusals have a bounded saturating
+/// counter. An exact request retry can capture after the host drains an entry.
 pub struct AgentdObjectiveInputOwnerV1 {
     owner: AgentId,
     generation: u64,
@@ -62,10 +62,17 @@ pub struct AgentdObjectiveInputOwnerV1 {
     state: Mutex<ObservedInputs>,
 }
 
+pub(super) enum CaptureDisposition {
+    Captured,
+    AlreadyPresent,
+    CapacityRefused,
+}
+
 #[derive(Default)]
 struct ObservedInputs {
     rows: BTreeMap<StableId, AgentdObservedObjectiveInputV1>,
     objective_bytes: usize,
+    capacity_refusals: u64,
 }
 
 impl AgentdObjectiveInputOwnerV1 {
@@ -83,6 +90,11 @@ impl AgentdObjectiveInputOwnerV1 {
             return Err(invalid("Agent or generation"));
         }
         Ok(())
+    }
+
+    /// Number of capture attempts refused by capacity; saturates at u64::MAX.
+    pub fn capacity_refusals(&self) -> Result<u64, AgentdError> {
+        Ok(self.state.lock().map_err(|_| invalid("owner poisoned"))?.capacity_refusals)
     }
 
     pub fn get(&self, run_id: &StableId) -> Result<Option<AgentdObservedObjectiveInputV1>, AgentdError> {
@@ -107,7 +119,7 @@ impl AgentdObjectiveInputOwnerV1 {
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
         publication: &RunStartAppendReceipt,
-    ) -> Result<(), AgentdError> {
+    ) -> Result<CaptureDisposition, AgentdError> {
         self.require_identity(identity)?;
         if record.snapshot.generation != self.generation
             || record.admission.authority != AuthorityPosture::DENY_ALL
@@ -129,12 +141,13 @@ impl AgentdObjectiveInputOwnerV1 {
             {
                 return Err(invalid("changed replay"));
             }
-            return Ok(());
+            return Ok(CaptureDisposition::AlreadyPresent);
         }
         let objective_bytes = record.objective_semantic_bytes.len() + record.objective_function_v1_bytes.len();
         let total = state.objective_bytes.checked_add(objective_bytes).ok_or_else(|| invalid("capacity"))?;
         if state.rows.len() >= self.capacity.maximum_records || total > self.capacity.maximum_objective_bytes {
-            return Err(invalid("capacity"));
+            state.capacity_refusals = state.capacity_refusals.saturating_add(1);
+            return Ok(CaptureDisposition::CapacityRefused);
         }
         let observation_digest = Digest32::of_parts(&[
             b"hepta.agentd.observed-objective-input.v1",
@@ -149,7 +162,7 @@ impl AgentdObjectiveInputOwnerV1 {
         };
         state.rows.insert(record.snapshot.run_id.clone(), value);
         state.objective_bytes = total;
-        Ok(())
+        Ok(CaptureDisposition::Captured)
     }
 }
 
