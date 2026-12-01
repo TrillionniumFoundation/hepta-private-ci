@@ -1,4 +1,7 @@
-#![allow(clippy::unwrap_used, reason = "native owner integration assertions must fail immediately")]
+#![allow(
+    clippy::unwrap_used,
+    reason = "native owner integration assertions must fail immediately"
+)]
 
 use codex_hepta_agentd::*;
 use codex_hepta_learning_artifacts::*;
@@ -34,21 +37,41 @@ fn dense_purpose() -> SharedExperiencePurposeV1 {
 
 #[tokio::test]
 async fn actual_shared_source_updates_native_parent_through_owner_and_replays_exactly() {
-    for objective in [CellHeadUpdateObjectiveV1::Ridge,
-        CellHeadUpdateObjectiveV1::ParentOutputAnchors { anchor_weight: 0.01 }] {
+    for objective in [
+        CellHeadUpdateObjectiveV1::Ridge,
+        CellHeadUpdateObjectiveV1::ParentOutputAnchors {
+            anchor_weight: 0.01,
+        },
+    ] {
         let mut doc = document();
         let mut values = vec![0, 1 << 32, 0];
-        if matches!(objective, CellHeadUpdateObjectiveV1::ParentOutputAnchors { .. }) {
+        if matches!(
+            objective,
+            CellHeadUpdateObjectiveV1::ParentOutputAnchors { .. }
+        ) {
             doc.rows.push(SharedDenseSourceRowV1 {
-                episode_id: "dense-3.episode".into(), run_snapshot_digest: digest("run-snapshot").into_array(),
-                role: SharedDenseRowRoleV1::ParentAnchor, input_features_q24: vec![-3 * Q / 4],
+                episode_id: "dense-3.episode".into(),
+                run_snapshot_digest: digest("run-snapshot").into_array(),
+                role: SharedDenseRowRoleV1::ParentAnchor,
+                input_features_q24: vec![-3 * Q / 4],
             });
             values.push(0);
         }
-        let source = SourceFixture::new(serde_json::to_string(&doc).unwrap(), dense_purpose()).await;
+        let source =
+            SourceFixture::new(serde_json::to_string(&doc).unwrap(), dense_purpose()).await;
         let fixture = Fixture::new();
         let mut ledger = fixture.writer();
-        collect(&mut ledger, &doc, source.granted.source_support_digest().as_str().parse().unwrap(), &values);
+        collect(
+            &mut ledger,
+            &doc,
+            source
+                .granted
+                .source_support_digest()
+                .as_str()
+                .parse()
+                .unwrap(),
+            &values,
+        );
         let data = freeze(&ledger);
         let frontier = ledger.witness_frontier().unwrap();
         drop(ledger);
@@ -61,38 +84,89 @@ async fn actual_shared_source_updates_native_parent_through_owner_and_replays_ex
         let parent_bytes = admission.parent.to_bytes().unwrap();
         let calls = Arc::new(AtomicUsize::new(0));
         let (mut parent_encoder, mut candidate_encoder) = support::encoders(&admission, &calls);
-        let host = AgentdSharedDenseReplayHostV1::new(Arc::clone(&source.store), source.consumer.clone(), id("cell"));
-        let mut session = host.admit(source.granted.policy_id(), &ledger, &data, &registry, &owner,
-            (&mut parent_encoder, &mut candidate_encoder), admission.clone(), 50).await.unwrap();
-        let candidate = session.propose(&ledger, &owner, &registry, 50).await.unwrap().unwrap();
-        let replay = session.propose(&ledger, &owner, &registry, 50).await.unwrap().unwrap();
+        let host = AgentdSharedDenseReplayHostV1::new(
+            Arc::clone(&source.store),
+            source.consumer.clone(),
+            id("cell"),
+        );
+        let mut session = host
+            .admit(
+                source.granted.policy_id(),
+                &ledger,
+                &data,
+                &registry,
+                &owner,
+                (&mut parent_encoder, &mut candidate_encoder),
+                admission.clone(),
+                50,
+            )
+            .await
+            .unwrap();
+        let candidate = session
+            .propose(&ledger, &owner, &registry, 50)
+            .await
+            .unwrap()
+            .unwrap();
+        let replay = session
+            .propose(&ledger, &owner, &registry, 50)
+            .await
+            .unwrap()
+            .unwrap();
         assert_eq!(replay.proposal(), candidate.proposal());
         assert_eq!(replay.manifest(), candidate.manifest());
         assert_eq!(replay.artifact(), candidate.artifact());
-        assert_eq!(calls.load(Ordering::SeqCst) as u64, candidate.encoder_forwards());
+        assert_eq!(
+            calls.load(Ordering::SeqCst) as u64,
+            candidate.encoder_forwards()
+        );
         assert_eq!(candidate.encoder_forwards(), doc.rows.len() as u64 + 1);
         assert_eq!(candidate.proposal().authority, AuthorityPosture::DENY_ALL);
         assert_eq!(admission.parent.to_bytes().unwrap(), parent_bytes);
         assert_eq!(owner.snapshot(&admission.scope).unwrap(), before);
-        let cold = CellHeadArtifactV1::from_bytes(&candidate.artifact().to_bytes().unwrap()).unwrap();
+        let cold =
+            CellHeadArtifactV1::from_bytes(&candidate.artifact().to_bytes().unwrap()).unwrap();
         let request = SharedEncoderRequestV1 {
-            request_id: id("novel.advisory.input"), generation: cold.head().generation(), encoder_digest: cold.head().encoder_digest(),
-            input_digest: canonical_shared_encoder_input_digest_v1(&[Q / 2]), input_features_q24: vec![Q / 2],
+            request_id: id("novel.advisory.input"),
+            generation: cold.head().generation(),
+            encoder_digest: cold.head().encoder_digest(),
+            input_digest: canonical_shared_encoder_input_digest_v1(&[Q / 2]),
+            input_features_q24: vec![Q / 2],
         };
-        let batch = candidate_encoder.encode_for_cells(&request, &[id("cell")]).unwrap();
+        let batch = candidate_encoder
+            .encode_for_cells(&request, &[id("cell")])
+            .unwrap();
         let output = cold.head().evaluate(&batch).unwrap();
         assert!(output.action_logits_q24[1] > output.action_logits_q24[0]);
         assert!(output.value_q24 > Q / 2);
-        source.store.revoke_shared_experience(&source.access, &source.granted).await.unwrap();
-        assert!(session.propose(&ledger, &owner, &registry, 50).await.is_err(),
-            "cached candidate must not bypass current permission");
+        source
+            .store
+            .revoke_shared_experience(&source.access, &source.granted)
+            .await
+            .unwrap();
+        assert!(
+            session
+                .propose(&ledger, &owner, &registry, 50)
+                .await
+                .is_err(),
+            "cached candidate must not bypass current permission"
+        );
     }
 }
 
 #[tokio::test]
 async fn native_admission_and_failure_replay_keep_scope_budget_and_retention_closed() {
-    enum Attack { WrongParameterScope, EncoderBudget, Retention, ParentRevoked }
-    for attack in [Attack::WrongParameterScope, Attack::EncoderBudget, Attack::Retention, Attack::ParentRevoked] {
+    enum Attack {
+        WrongParameterScope,
+        EncoderBudget,
+        Retention,
+        ParentRevoked,
+    }
+    for attack in [
+        Attack::WrongParameterScope,
+        Attack::EncoderBudget,
+        Attack::Retention,
+        Attack::ParentRevoked,
+    ] {
         let doc = document();
         let purpose = match attack {
             Attack::WrongParameterScope => source_support::purpose(),
@@ -101,7 +175,17 @@ async fn native_admission_and_failure_replay_keep_scope_budget_and_retention_clo
         let source = SourceFixture::new(serde_json::to_string(&doc).unwrap(), purpose).await;
         let fixture = Fixture::new();
         let mut ledger = fixture.writer();
-        collect(&mut ledger, &doc, source.granted.source_support_digest().as_str().parse().unwrap(), &[0, 1 << 32, 0]);
+        collect(
+            &mut ledger,
+            &doc,
+            source
+                .granted
+                .source_support_digest()
+                .as_str()
+                .parse()
+                .unwrap(),
+            &[0, 1 << 32, 0],
+        );
         let data = freeze(&ledger);
         let mut admission = support::admission();
         match attack {
@@ -113,9 +197,23 @@ async fn native_admission_and_failure_replay_keep_scope_budget_and_retention_clo
         let owner = support::owner(&admission);
         let calls = Arc::new(AtomicUsize::new(0));
         let (mut parent_encoder, mut candidate_encoder) = support::encoders(&admission, &calls);
-        let host = AgentdSharedDenseReplayHostV1::new(Arc::clone(&source.store), source.consumer.clone(), id("cell"));
-        let admitted = host.admit(source.granted.policy_id(), &ledger, &data, &registry, &owner,
-            (&mut parent_encoder, &mut candidate_encoder), admission.clone(), 50).await;
+        let host = AgentdSharedDenseReplayHostV1::new(
+            Arc::clone(&source.store),
+            source.consumer.clone(),
+            id("cell"),
+        );
+        let admitted = host
+            .admit(
+                source.granted.policy_id(),
+                &ledger,
+                &data,
+                &registry,
+                &owner,
+                (&mut parent_encoder, &mut candidate_encoder),
+                admission.clone(),
+                50,
+            )
+            .await;
         match attack {
             Attack::WrongParameterScope | Attack::EncoderBudget => {
                 assert!(admitted.is_err());
@@ -124,18 +222,28 @@ async fn native_admission_and_failure_replay_keep_scope_budget_and_retention_clo
             Attack::Retention => {
                 let mut session = admitted.unwrap();
                 for _ in 0..2 {
-                    assert!(matches!(session.propose(&ledger, &owner, &registry, 50).await,
-                        Err(SharedDenseCellError::Cell(CellExecutionError::InvalidInput))));
+                    assert!(matches!(
+                        session.propose(&ledger, &owner, &registry, 50).await,
+                        Err(SharedDenseCellError::Cell(CellExecutionError::InvalidInput))
+                    ));
                 }
             }
             Attack::ParentRevoked => {
                 let mut session = admitted.unwrap();
-                registry.append(ArtifactEvent::Revoke(StateChange {
-                    event_id: id("withdraw.parent"), artifact_id: admission.parent_artifact_id.clone(),
-                    evaluator_id: id("artifact-owner"), reason_digest: digest("parent-review"),
-                })).unwrap();
-                assert!(matches!(session.propose(&ledger, &owner, &registry, 50).await,
-                    Err(SharedDenseCellError::Cell(CellExecutionError::CommitConflict))));
+                registry
+                    .append(ArtifactEvent::Revoke(StateChange {
+                        event_id: id("withdraw.parent"),
+                        artifact_id: admission.parent_artifact_id.clone(),
+                        evaluator_id: id("artifact-owner"),
+                        reason_digest: digest("parent-review"),
+                    }))
+                    .unwrap();
+                assert!(matches!(
+                    session.propose(&ledger, &owner, &registry, 50).await,
+                    Err(SharedDenseCellError::Cell(
+                        CellExecutionError::CommitConflict
+                    ))
+                ));
             }
         }
     }

@@ -1,4 +1,4 @@
-//! Native dense candidate training under shared Replay.
+//! Native dense candidate training and advisory consumption under shared Replay.
 //! The source projection preserves its source-asserted input origin. This host
 //! neither selects a live release nor translates action logits into Neuron drive.
 //! Deadlines are checked at stage boundaries; external execution owners retain
@@ -90,12 +90,24 @@ pub struct SharedDenseCandidateV1 {
     host_elapsed_micros: u64,
 }
 impl SharedDenseCandidateV1 {
-    pub fn artifact(&self) -> &CellHeadArtifactV1 { &self.artifact }
-    pub fn manifest(&self) -> &ArtifactManifest { &self.manifest }
-    pub fn proposal(&self) -> &CellUpdateCandidateV1 { &self.proposal }
-    pub fn encoder_forwards(&self) -> u64 { self.encoder_forwards }
-    pub fn host_elapsed_micros(&self) -> u64 { self.host_elapsed_micros }
-    pub fn input_origin(&self) -> crate::SharedDenseInputOriginV1 { self.source.input_origin() }
+    pub fn artifact(&self) -> &CellHeadArtifactV1 {
+        &self.artifact
+    }
+    pub fn manifest(&self) -> &ArtifactManifest {
+        &self.manifest
+    }
+    pub fn proposal(&self) -> &CellUpdateCandidateV1 {
+        &self.proposal
+    }
+    pub fn encoder_forwards(&self) -> u64 {
+        self.encoder_forwards
+    }
+    pub fn host_elapsed_micros(&self) -> u64 {
+        self.host_elapsed_micros
+    }
+    pub fn input_origin(&self) -> crate::SharedDenseInputOriginV1 {
+        self.source.input_origin()
+    }
 }
 
 #[derive(Clone)]
@@ -116,9 +128,13 @@ impl AgentdSharedDenseReplayHostV1 {
             parameter_scope: shared_dense_parameter_scope_v1(&cell_id),
             artifact_consumer: consumer.agent_id().clone(),
         };
-        Self { source, consumer, purpose, cell_id }
+        Self {
+            source,
+            consumer,
+            purpose,
+            cell_id,
+        }
     }
-
 }
 
 /// Exact parameter target for this native family and Cell identity. It cannot
