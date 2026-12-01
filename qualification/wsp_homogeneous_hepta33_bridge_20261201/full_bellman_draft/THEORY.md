@@ -124,3 +124,14 @@ The compiler and evaluator mark complete only after all nodes/edges/results and 
 - Separate FP lowering/action/NDU certificate if the exact expression is converted to real machine weights.
 
 All authority getters remain false for original numeric identity, authenticated original input and model-quality/production adoption. The old studies, failed gates and frozen Fresh5 protocol remain unchanged.
+
+
+## Explicit cached-Oracle charge distinction
+
+The original pinned joint_task.Oracle._state(key) recreates a state from initial and does not restore accumulated path charges. In particular, charges remains0 when the cached Oracle evaluates a continuation recipe. This complete function tree instead carries each real path's retained RN elapsed and charge words through typed successors.
+
+Consequently its scientific difference from the old cached Oracle.q is not confined to exact mass maps versus the original normalized RN filter. RN addition and subtraction at a nonzero accumulated charge can yield a different edge-fee word than the zero-prefix cache recipe. The new target is the explicitly declared full-prefix hybrid law. No cached-Oracle, original value_graph F64 value, H49 quality or physical-law identity follows from its exactness.
+
+The independent c4ca source review is retained verbatim. Adding the bounded serializer does not extend that review to IO, parser, durable storage, resource qualification or execution.
+
+The original cached Oracle also rebuilds elapsed with sum(duration[:tick]), whereas a real successor carries the result of successive additions. The current fee arithmetic uses latency*duration and charges; it does not use the old elapsed word. That limited independence does not justify replacing the actual elapsed coordinate in public43/represent85/H. No equality of those two elapsed routes is assumed here.

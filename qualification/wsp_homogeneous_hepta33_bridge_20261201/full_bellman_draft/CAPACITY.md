@@ -86,3 +86,10 @@ There is no committed serializer, whole-record cap, peak-RSS proof or archive/fi
 The next useful comparison must bind this actual compiler, all six-tick controller fields and its new hybrid fee profile. An independent reference should enumerate finite strategies only where enumeration is bounded, or use a separately authored exact recursion with no shared compiler nodes/coefficients. It must verify complete legal Q values and lowest-ID ties, not merely root value.
 
 The prior two public interface controls must not be rerun and relabelled as full-tree evidence. No new control cases or actual execution are authorized by this draft. Source-level inspection and a complete codec/resource plan come first; original33mass/private checkpoints remain unopened.
+
+
+## Storage and target boundary
+
+The new RETENTION_CAPACITY.md separately bounds the exact framed transcript; it does not change the1415446 mathematical-operation or5550 literal-fee upper counts. Codec parsing/copying/IO and archive work are additional future owner costs, not hidden in those counters.
+
+The original cached Oracle._state(key) reconstructs charges0. This tree preserves actual path charge prefixes, so its finite RN fees define a different declared hybrid target even before considering exact-map versus normalized-RN differences. The structural count is reusable as an all-path upper bound, but it is not a proof that original cached-Oracle values are reproduced.

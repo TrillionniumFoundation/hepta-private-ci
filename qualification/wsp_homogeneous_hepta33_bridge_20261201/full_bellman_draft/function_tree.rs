@@ -535,3 +535,7 @@ pub fn evaluate(
     if let Err(error) = &result { prefix.error = Some(error.clone()); prefix.phase = "evaluation_refused"; }
     result
 }
+
+// Pure framed retention; the mathematical implementation above is unchanged.
+#[path = "retention.rs"]
+pub mod retention;
