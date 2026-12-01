@@ -6,7 +6,7 @@ from pathlib import Path
 from .dependencies import _identity, _read
 
 HISTORY = Path(__file__).with_name("chrono_four_edge_source_history_20261201.json")
-HISTORY_BLOB = "575df3bbe1edbf31345dcf3d22fab7f5213c54c1"
+HISTORY_BLOB = "882f93302e986b085c910ad691b5158d11b07232"
 ROOTS = ("codex-rs/Cargo.toml", "codex-rs/Cargo.lock", "MODULE.bazel.lock")
 PACKAGES = frozenset(("codex-app-server-transport", "codex-cloud-tasks-mock-client",
                       "codex-goal-extension", "codex-hepta-memory-extension"))
