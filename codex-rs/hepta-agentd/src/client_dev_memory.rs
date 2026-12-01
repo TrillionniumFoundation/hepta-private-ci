@@ -42,3 +42,7 @@ impl AgentdClient {
         }
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "client_dev_memory_tests.rs"]
+mod tests;
