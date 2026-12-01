@@ -1,0 +1,125 @@
+{
+  "analysis_history": {
+    "completed_script": "Uses the authenticated whole archive and its complete member manifest.",
+    "cost_scope": "Reported analysis CPU/wall are the completed saved-array comparison only; preceding schema/byte inspections and rejected preflight are not zero and were not fully metered.",
+    "initial_read_only_script": "Rejected a manually transcribed member SHA before any saved-array comparison; original script retained."
+  },
+  "analysis_self_cpu_seconds_before_final": 0.131503617,
+  "analysis_self_wall_seconds_before_final": 0.13477891400179942,
+  "arrays": {
+    "belief": {
+      "columns": [
+        {
+          "column": 0,
+          "max_ulp_key_distance": 2,
+          "mismatches": 8
+        }
+      ],
+      "mismatch_words": 8,
+      "shape": [
+        306
+      ]
+    },
+    "logits": {
+      "columns": [
+        {
+          "column": 0,
+          "max_ulp_key_distance": 0,
+          "mismatches": 0
+        },
+        {
+          "column": 1,
+          "max_ulp_key_distance": 0,
+          "mismatches": 0
+        },
+        {
+          "column": 2,
+          "max_ulp_key_distance": 0,
+          "mismatches": 0
+        },
+        {
+          "column": 3,
+          "max_ulp_key_distance": 0,
+          "mismatches": 0
+        }
+      ],
+      "mismatch_words": 0,
+      "shape": [
+        306,
+        4
+      ]
+    },
+    "scores": {
+      "columns": [
+        {
+          "column": 0,
+          "max_ulp_key_distance": 0,
+          "mismatches": 0
+        },
+        {
+          "column": 1,
+          "max_ulp_key_distance": 0,
+          "mismatches": 0
+        },
+        {
+          "column": 2,
+          "max_ulp_key_distance": 0,
+          "mismatches": 0
+        },
+        {
+          "column": 3,
+          "max_ulp_key_distance": 0,
+          "mismatches": 0
+        },
+        {
+          "column": 4,
+          "max_ulp_key_distance": 16,
+          "mismatches": 7
+        },
+        {
+          "column": 5,
+          "max_ulp_key_distance": 16,
+          "mismatches": 7
+        }
+      ],
+      "mismatch_words": 14,
+      "shape": [
+        306,
+        6
+      ]
+    }
+  },
+  "complete_private_receipt": {
+    "bytes": 9903,
+    "sha256": "04c07ff650f81ee0ed5fa7cca56f52f6864c7521416cb2fe7e2651d9eda18057"
+  },
+  "new_capsule": {
+    "DAZ": false,
+    "FTZ": false,
+    "exp_dispatch": "AVX2",
+    "numpy_extension_sha256": "36aaa2e181f47ba7a7a9ea9dd37f293e99cf289286f86250da3710e5b1430745",
+    "numpy_version": "2.3.5",
+    "python": "3.13.18",
+    "round_to_nearest": true,
+    "tanh_dispatch": "AVX2"
+  },
+  "new_model_H_head_exp_DP_calls": 0,
+  "old_capsule": {
+    "DAZ": false,
+    "FTZ": false,
+    "exp_dispatch": "AVX512_SKX",
+    "numpy_extension_sha256": "ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd",
+    "numpy_version": "2.3.5",
+    "python": "3.12.14",
+    "round_to_nearest": true
+  },
+  "original_status": "FAILED",
+  "privacy": "No logit words, state identifiers, row indices, parameter words, account identifiers or host paths.",
+  "saved_rows": 306,
+  "schema": "hepta-saved-word-diagnostic-safe-v1",
+  "scope": "Complete saved raw4 words equal; saved belief and CALL/PUT differ. This localizes the first observed discrepancy after the B logit, without observing exp intermediates or proving a single instruction cause. No profile/dispatch selection or retry.",
+  "source": {
+    "bytes": 11788,
+    "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+  }
+}
