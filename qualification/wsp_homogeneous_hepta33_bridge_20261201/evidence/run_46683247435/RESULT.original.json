@@ -1,0 +1,225 @@
+{
+  "Cargo_commands": 0,
+  "GPU": 0,
+  "Hepta_H49_or_ordered_F64_DP_qualification": false,
+  "P_ALL_tree_cleanup_certification": false,
+  "Runtime_1_95_qualification": false,
+  "automatic_retry": false,
+  "command_cleanup_scope": "SYNCHRONOUS_COMMAND_RETURNED",
+  "compiler_command_files": {
+    "rustc": {
+      "bytes": 647568,
+      "sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0"
+    }
+  },
+  "complete_Bellman_compiler_certified": false,
+  "controls_complete": true,
+  "controls_returned_and_parsed": [
+    {
+      "asserted_closed_form_fixture_scope_only": true,
+      "main_work": {
+        "absolute_exponent": 65536,
+        "limb_iterations_admitted": 324,
+        "limb_iterations_attempted": 324,
+        "limb_limit": 5000000,
+        "magnitude_bits": 65536,
+        "operation_limit": 500000,
+        "operations_attempted": 11,
+        "operations_returned": 11
+      },
+      "map_value_prefix_records": 0,
+      "name": "public_controls::wide_exact_extremes_and_refusal_prefix",
+      "phase": "03_control_1",
+      "separate_refusal_work_records": 4,
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2431,
+        "sha256": "f8e4d08e229e763718d10109a42c2a56bf0361f36cec9ba08431d12559cce819"
+      },
+      "stdout_stderr_unmodified": true
+    },
+    {
+      "asserted_closed_form_fixture_scope_only": true,
+      "main_work": {
+        "absolute_exponent": 65536,
+        "limb_iterations_admitted": 2378,
+        "limb_iterations_attempted": 2378,
+        "limb_limit": 5000000,
+        "magnitude_bits": 65536,
+        "operation_limit": 500000,
+        "operations_attempted": 37338,
+        "operations_returned": 37338
+      },
+      "map_value_prefix_records": 31,
+      "name": "public_controls::actual_33_interface_independent_b_due_and_fee_scope",
+      "phase": "03_control_2",
+      "separate_refusal_work_records": 0,
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 326301,
+        "sha256": "820a25fc59d99dfe7482998100cc4a03d086c5d3526c1ef92ffbf582abb6a710"
+      },
+      "stdout_stderr_unmodified": true
+    }
+  ],
+  "cost_includes_compiler_observation_build_controls": true,
+  "cost_prefix": {
+    "controlled_CPU_seconds": 1.456846236,
+    "self_CPU_seconds": 0.035007236000000004,
+    "waited_child_CPU_seconds": 1.421839,
+    "wall_seconds": 8.348727836999998
+  },
+  "external_model_or_DAG_source_authority": false,
+  "failure": null,
+  "model_downloads": 0,
+  "original_F64_fee_emission_filter_equivalence": false,
+  "phases": [
+    {
+      "after": {
+        "controlled_CPU_seconds": 0.026531197999999995,
+        "self_CPU_seconds": 0.005325197999999996,
+        "waited_child_CPU_seconds": 0.021206,
+        "wall_seconds": 0.1757472540000009
+      },
+      "argv": [
+        "/home/runner/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc",
+        "--version",
+        "--verbose"
+      ],
+      "before": {
+        "controlled_CPU_seconds": 0.004019373999999999,
+        "self_CPU_seconds": 0.004019373999999999,
+        "waited_child_CPU_seconds": 0.0,
+        "wall_seconds": 0.009850853999999742
+      },
+      "command_CPU_soft_limit": 5,
+      "command_wall_limit": 10,
+      "exit_code": 0,
+      "finished": true,
+      "known_native_leaf": false,
+      "name": "01_rustc",
+      "single_file_limit_bytes": 134217728,
+      "started": true
+    },
+    {
+      "after": {
+        "controlled_CPU_seconds": 1.4271868879999998,
+        "self_CPU_seconds": 0.013617887999999995,
+        "waited_child_CPU_seconds": 1.4135689999999999,
+        "wall_seconds": 8.310620423000003
+      },
+      "argv": [
+        "/home/runner/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2024",
+        "--target=x86_64-unknown-linux-gnu",
+        "-Copt-level=3",
+        "-Ccodegen-units=1",
+        "-Clto=off",
+        "-Cdebug-assertions=off",
+        "-Coverflow-checks=off",
+        "-Cdebuginfo=0",
+        "-Cpanic=unwind",
+        "--emit=link",
+        "--crate-name",
+        "hepta_homogeneous_hepta33_public",
+        "--test",
+        "/home/runner/work/_temp/hepta-homogeneous-hepta33-public-once/artifact/source/qualification/wsp_homogeneous_hepta33_bridge_20261201/source/lib.rs",
+        "-o",
+        "/home/runner/work/_temp/hepta-homogeneous-hepta33-public-once/build/hepta33-public-tests"
+      ],
+      "before": {
+        "controlled_CPU_seconds": 0.027681373999999998,
+        "self_CPU_seconds": 0.006475373999999999,
+        "waited_child_CPU_seconds": 0.021206,
+        "wall_seconds": 0.17785822199999757
+      },
+      "command_CPU_soft_limit": 90,
+      "command_wall_limit": 180,
+      "exit_code": 0,
+      "finished": true,
+      "known_native_leaf": false,
+      "name": "02_build_tests",
+      "single_file_limit_bytes": 134217728,
+      "started": true
+    },
+    {
+      "after": {
+        "controlled_CPU_seconds": 1.442361997,
+        "self_CPU_seconds": 0.02655599699999999,
+        "waited_child_CPU_seconds": 1.415806,
+        "wall_seconds": 8.329704911999997
+      },
+      "argv": [
+        "/home/runner/work/_temp/hepta-homogeneous-hepta33-public-once/artifact/CONTROL_TEST.elf",
+        "public_controls::wide_exact_extremes_and_refusal_prefix",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "before": {
+        "controlled_CPU_seconds": 1.438804574,
+        "self_CPU_seconds": 0.025235573999999997,
+        "waited_child_CPU_seconds": 1.4135689999999999,
+        "wall_seconds": 8.325928501999996
+      },
+      "command_CPU_soft_limit": 20,
+      "command_wall_limit": 60,
+      "exit_code": 0,
+      "finished": true,
+      "known_native_leaf": true,
+      "name": "03_control_1",
+      "single_file_limit_bytes": 16777216,
+      "started": true
+    },
+    {
+      "after": {
+        "controlled_CPU_seconds": 1.450845289,
+        "self_CPU_seconds": 0.029006288999999998,
+        "waited_child_CPU_seconds": 1.421839,
+        "wall_seconds": 8.341397321000002
+      },
+      "argv": [
+        "/home/runner/work/_temp/hepta-homogeneous-hepta33-public-once/artifact/CONTROL_TEST.elf",
+        "public_controls::actual_33_interface_independent_b_due_and_fee_scope",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "before": {
+        "controlled_CPU_seconds": 1.443602211,
+        "self_CPU_seconds": 0.027796210999999994,
+        "waited_child_CPU_seconds": 1.415806,
+        "wall_seconds": 8.331784799999994
+      },
+      "command_CPU_soft_limit": 20,
+      "command_wall_limit": 60,
+      "exit_code": 0,
+      "finished": true,
+      "known_native_leaf": true,
+      "name": "03_control_2",
+      "single_file_limit_bytes": 16777216,
+      "started": true
+    }
+  ],
+  "private_inputs": 0,
+  "production_adoption": false,
+  "public_signed_dyadic_and_exact_real_33map_scope": true,
+  "random_draws": 0,
+  "schema": "hepta-homogeneous-hepta33-public-control-result-v1",
+  "tail_after_report_unmeasured": true,
+  "test_ELF": {
+    "bytes": 7318512,
+    "sha256": "65d873c88029949e9935ccd4a2371bbc38adc07d3203fab0f93af64da153495d"
+  },
+  "toolchain_install_commands": 0,
+  "training_calls": 0,
+  "whole_domain_IEEE_or_RNE_word_oracle_certificate": false
+}
