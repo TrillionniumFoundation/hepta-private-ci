@@ -1,0 +1,132 @@
+{
+  "schema": "hepta-bundle-planner-public-final-summary-v1",
+  "status": "COMPLETE_THREE_CONTROLS_AND_INDEPENDENT_WHOLE_READBACK",
+  "source_commit": "3d33740648929b50afcaf85c93639b9458d046c2",
+  "protocol": {
+    "bytes": 10834,
+    "sha256": "10d1bf07ea23e5bf15fc99e5b331abac408d1daef6a7c66f56949f04bef1422e"
+  },
+  "official": {
+    "pr": 7858,
+    "run": 46654496828,
+    "job": 142667168066,
+    "run_number": 1,
+    "attempt": 1,
+    "conclusion": "success"
+  },
+  "controls": [
+    "CONTROL complementarity_and_retention PASS",
+    "CONTROL frozen_input_and_budget_gates PASS",
+    "CONTROL compensation_and_unknown PASS"
+  ],
+  "source_bound_completed_census": {
+    "completed_branch_evaluations": 14,
+    "old_control_reexecution": 0,
+    "prepare_refusal_subcases": 6,
+    "private_models": 0,
+    "public_fixture_attempts": 5,
+    "random_draws": 0,
+    "scalar_network_input_evaluations": 28
+  },
+  "observed_mechanism": {
+    "parent_and_singletons_loss_sum": 5,
+    "bundle_loss_sum": 0,
+    "inputs": [
+      1,
+      2
+    ],
+    "bundle_outputs": [
+      1,
+      2
+    ],
+    "mean_functional_interaction": {
+      "numerator": 5,
+      "denominator": 2
+    },
+    "protected_word_preserved": true,
+    "known_failure_whole_parent_compensation": true,
+    "unknown_prefix_retained_no_cleanup_claim": true,
+    "same_handle_replay_refused": true,
+    "prepare_budget": {
+      "attempted": 21,
+      "completed": 20,
+      "retained_complete_KEEP": 1
+    },
+    "execution_budget": {
+      "attempted": 92,
+      "completed": 91,
+      "retained_evaluations": 2,
+      "cleanup_reads": 3,
+      "cleanup_writes": 3
+    }
+  },
+  "original_stdout": {
+    "bytes": 21195,
+    "sha256": "90a237a2ea858415ba2585f0b7c9371a2387b52c70e051a5554771ad2b5356ef"
+  },
+  "original_stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "binary": {
+    "bytes": 4651368,
+    "sha256": "d40719cc39ff4674457e457603b7ecbac0167d5ea6152dd191f33258313cb034"
+  },
+  "compiler": {
+    "affinity": [
+      0
+    ],
+    "automatic_toolchain_install_requested": false,
+    "direct_installed_toolchain": "stable-x86_64-unknown-linux-gnu",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "rustc_command_file": {
+      "bytes": 647568,
+      "sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0"
+    },
+    "rustup_shim_called": false
+  },
+  "original_inner_archive": {
+    "bytes": 1228622,
+    "sha256": "6acb064cbb935ffb2b82afc3b207fa818a353d76dcd3e54d24944af8c6c3e654"
+  },
+  "official_outer_archive": {
+    "bytes": 1234676,
+    "sha256": "359bbe2f37e83ce54e0eb7c0fdf1c2b95e6b9e0faad824df55ddedc407a82f5c"
+  },
+  "independent_readback": {
+    "bytes": 4797,
+    "sha256": "05639b0c63c92392ffa35efe38d2bc9074a08f3b0857ec8f5b55deff26be74ee"
+  },
+  "outer_members": 6,
+  "inner_members": 22,
+  "all_CRC_size_SHA_and_source_pins_checked": true,
+  "costs": {
+    "compiler_version_waited_cpu_seconds": 0.045849999999999995,
+    "compiler_waited_cpu_seconds": 0.345241,
+    "controls_waited_cpu_seconds": 0.026443,
+    "controls_wall_seconds": 0.02836987899999599,
+    "outer_whole_waited_cpu_seconds": 0.755592724,
+    "outer_wall_seconds": 8.254529782000006,
+    "inner_collection_included_in_outer": true,
+    "nested_costs_not_added": true,
+    "independent_zip_readback_cpu_seconds_before_receipt": 0.22320873400000002,
+    "independent_zip_readback_wall_seconds_before_receipt": 0.9369282769985148,
+    "other_retrieval_git_save_and_final_receipt_tail_not_measured": true
+  },
+  "scope": [
+    "Standalone public byte-planner qualification with closed two-unit synthetic ReLU verifier; no private model, training, optimization, provider or new world.",
+    "Retaining non-improving singleton hypotheses can recover this complementary bundle; this does not show all repair problems require bundles, rule out neutral moves, or identify unique causal defects.",
+    "The planner accepts no caller quality/proof object, and no production Runtime API was widened. Runtime v2 private compiled-candidate authority is unchanged.",
+    "Rust1.100 public qualification is not Runtime1.95 ABI/build/production qualification.",
+    "Known failure compensation and no-replay are only for the qualified in-memory source-controlled mechanism; crash/hard-kill/durable cross-process transactions remain unqualified.",
+    "Qwen's later saved paired audit is independent motivation and changed none of these already-frozen cases."
+  ],
+  "unchanged_negatives": {
+    "production_adoption": false,
+    "arbitrary_external_certificate_authority": false,
+    "private_model_calls": 0,
+    "model_quality_claim": false,
+    "old_control_reexecution": 0
+  }
+}

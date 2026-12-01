@@ -1,0 +1,9 @@
+# Public bounded bundle planner: one completed qualification
+
+The original three controls passed in the unique official run 46654496828 / job 142667168066. The complete official 1,234,676-byte artifact and its six outer members, nested 22-member result archive, all CRC/size/SHA values, frozen sources and original clean terminals were independently read back. The original ZIP is preserved as ordered base64 parts with exact whole and part identities.
+
+The fixed ReLU mechanism keeps four isolated images: KEEP, A, B and AB. On the two fixed public inputs the parent and either singleton have loss sum 5; the bundle has loss sum 0. This is a counterexample to requiring a strictly positive singleton gain before retaining a hypothesis. It is not evidence that every repair requires bundles or that a particular real model defect has been identified. The three controls also retained parent/protection/overlap/nonfinite/word/budget refusals, known failure compensation, an UNKNOWN prefix with no cleanup claim, and same-handle no-replay.
+
+The control leaf used 0.026443 waited CPU seconds. The complete outer waited chain used 0.755592724 CPU seconds and 8.254529782 wall seconds, including source authentication, compiler observation, compilation, controls and owned collection. Inner totals are nested and must not be added again. Independent ZIP readback used 0.223208734 CPU seconds before its final receipt; transport/Git persistence and final interpreter tails are not covered by a zero-cost claim.
+
+The experiment uses only public constants and a standalone Rust 1.100 binary. It adds no Runtime registration or adoption path, accepts no caller-supplied quality certificate, and makes no private checkpoint, NDU, market or generalization claim. The previously recorded source-prefix defect and its pre-execution repair remain in the source history. No controls were rerun.
