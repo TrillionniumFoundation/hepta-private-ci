@@ -2,8 +2,9 @@
 import hashlib
 import importlib.metadata
 import json
+import os
 from email.parser import BytesParser
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 import sys
 import sysconfig
 import traceback
@@ -18,6 +19,7 @@ from pip._vendor.packaging.utils import canonicalize_name
 ROOT = Path(__file__).resolve().parent
 WORK = Path(sys.argv[1]).resolve()
 from frozen_inputs import PINS
+from wheel_payload import verify_payload
 OUT = WORK / "dependency-verification"
 OUT.mkdir(exist_ok=False)
 
@@ -39,20 +41,9 @@ def save(name, value):
         handle.write("\n")
 
 
-def installed_path(member, scheme):
-    parts = PurePosixPath(member).parts
-    require(parts and not member.startswith("/") and all(part not in {".", ".."} for part in parts),
-            "wheel member path")
-    if parts[0].endswith(".data"):
-        require(len(parts) >= 3 and parts[1] in {"purelib", "platlib", "data"},
-                "unsupported wheel installation transform: " + member)
-        target = Path(sys.prefix) if parts[1] == "data" else Path(sysconfig.get_path(parts[1]))
-        return target.joinpath(*parts[2:])
-    return Path(sysconfig.get_path(scheme)).joinpath(*parts)
-
-
 packages = {}
 payloads = {}
+scripts = {}
 issues = []
 status = "FAILED"
 completed_packages = []
@@ -96,12 +87,22 @@ try:
                 contents = archive.read(member)
                 if member == record_names[0]:
                     continue
-                installed_file = installed_path(member, scheme)
-                require(installed_file.is_file() and installed_file.read_bytes() == contents,
-                        "installed wheel payload differs: " + name + "/" + member)
+                installed_file, installed_bytes, transformation = verify_payload(
+                    member, contents, scheme, sysconfig.get_paths(), sys.executable,
+                    sys.getfilesystemencoding(), os.linesep)
                 key = str(installed_file)
                 require(key not in payloads, "overlapping wheel payload ownership")
-                payloads[key] = {"package": name, "member": member, **identity(contents)}
+                payloads[key] = {"package": name, "member": member, **identity(installed_bytes)}
+                if transformation["scheme"] == "scripts":
+                    retained = "installed-scripts/" + name + "/" + member
+                    target = OUT / retained
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    with target.open("xb") as handle:
+                        handle.write(installed_bytes)
+                    scripts[member] = {"installed_path": key, "retained_as": retained,
+                                       "original_wheel_member": identity(contents),
+                                       "actual_installed_bytes": identity(installed_bytes),
+                                       **transformation}
             save("packages/" + name + ".json", packages[name])
             completed_packages.append(name)
     environment = default_environment()
@@ -124,6 +125,10 @@ try:
                 old = len(active[child])
                 active[child].update(requirement.extras)
                 changed |= old != len(active[child])
+    require(set(scripts) == {"dill-0.3.8.data/scripts/get_gprof", "dill-0.3.8.data/scripts/get_objgraph",
+                             "dill-0.3.8.data/scripts/undill", "unidiff-0.7.5.data/scripts/unidiff"},
+            "fixed original script payload set")
+    save("INSTALLED_SCRIPTS.json", scripts)
     save("INSTALLED_PAYLOADS.json", payloads)
     save("ACTIVE_DEPENDENCIES.json", {"extras": {name: sorted(value) for name, value in active.items()},
                                      "marker_environment": environment})
@@ -137,7 +142,9 @@ finally:
     save("RESULT.json", {"status": status, "planned_packages": 53, "packages_verified": len(completed_packages),
                         "completed_packages": completed_packages,
                         "payload_files_verified": len(payloads), "issues": issues,
-                        "scope": "Original fixed wheels and their actual installed library payloads; generated entry-point wrappers and rewritten RECORD files are not payload-equivalence claims",
+                        "script_payloads_verified": len(scripts),
+                        "script_shebang_rewrites_verified": sum(item["shebang_rewritten"] for item in scripts.values()),
+                        "scope": "Original fixed wheels and actual installed library/script bytes with the pinned pip shebang transform; generated entry-point wrappers and rewritten RECORD files are not payload-equivalence claims",
                         "official_generator_calls": 0, "task_executions": 0, "model_executions": 0,
                         "docker_executions": 0})
 sys.exit(0 if status == "FIXED_WHEEL_AND_INSTALLED_PAYLOADS_VERIFIED" else 1)
