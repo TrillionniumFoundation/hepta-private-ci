@@ -1,7 +1,9 @@
-# Source self-review, not independent review
+# Source self-review boundary
 
-This author review did not parse, import, compile or execute the code. The new source is not qualified by the older ordinary owner or by the source-reviewed AdaRound supervisor.
+The author did not parse, import, compile or execute the new owner. The original34c0 source and its full readback remain in history. Independent review is separately retained, not attributed to this self-review.
 
-Before publication, the author corrected the log mode to `x+b` so the same original descriptor supports bounded `pread` on a failed or unknown process; changed returned-JSON record names to include the full relative path so A/B originals cannot collide; kept full compiler diagnostics after known wait4/P_ALL closure before checking its exit code; and separated producer bridge-relative source pins from the owner repository-relative full closure.
+The final amendment fixes four reported interfaces/bounds:256 returned wait4 rows checked before another OS return; unambiguous *_command_qualified progress names; isolated/no-site Python; and the exact20-file producer closure/returned fields. It selects the root-approved896MiB ZIP/864MiB raw/2GiB observed free gate, keeps300CPU/600wall and all child phase FSIZE, and includes full direct logs and partial-write tails.
 
-The remaining material blockers are the exact complete participant closure, actual success/census fields from those sources, source-specific full retention capacity and parent/independent review of this new process envelope. All remain hard rejecting protocol gates. The current256MiB capacity is a proposal; its240MiB raw prerequisite is not claimed proved. ZIP_STORED uses no compression-ratio credit. Old128MiB was never frozen or executed. No private arrays, fixtures, compiler or scientific arithmetic was run for this manuscript.
+The20 mathematical/fixture/reference/extras sources remain byte-identical to fdbe1e93. No mathematical method, fixture, control count, compiler choice, private input or stopped resource changes. The artifact-capacity reviewed flag and execution status remain rejecting until the parent completes final source review.
+
+Prior source-edit script syntax errors occurred before any Git mutation or scientific execution; they did not execute Python/Rust or a fixture. The documented100MiB subtotal error was corrected by integer addition of source-capacity constants, not by a scientific run.

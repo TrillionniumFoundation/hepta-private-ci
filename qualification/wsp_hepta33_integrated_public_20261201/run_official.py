@@ -39,10 +39,10 @@ RUSTC_PIN = {"bytes":647568,"sha256":"5073422953727c9427a76b7fce03aa9404da46315e
 VERSION_PIN = {"bytes":198,"sha256":"be69adad9137eaa0bdac1dd07e2fe286b1831fc8bad193ea27806ca0c7c8e7c6"}
 CPU, WALL = 300, 600
 AS = 1 << 30
-MAX_ARCHIVE = 256 << 20
-RETAINED_FILES = 240 << 20
+MAX_ARCHIVE = 896 << 20
+RETAINED_FILES = 864 << 20
 ARCHIVE_RESERVE_CPU, ARCHIVE_RESERVE_WALL = 20, 40
-MINIMUM_FREE = 1 << 30
+MINIMUM_FREE = 2 << 30
 SOURCE_TOTAL = 8 << 20
 MAX_FILES = 8192
 CHUNK = 1 << 20
@@ -122,8 +122,9 @@ def required_fields(value,expected):
 
 def main():
     os.umask(0o077)
-    if len(sys.argv)!=4 or not sys.dont_write_bytecode:
-        raise ValueError("Python -B protocol SHA absolute fresh output")
+    if (len(sys.argv)!=4 or not sys.dont_write_bytecode or
+        not sys.flags.isolated or not sys.flags.no_site):
+        raise ValueError("Python -I -B -S protocol SHA absolute fresh output")
     protocol_path,protocol_sha,output_path=sys.argv[1:]
     protocol_raw=read_regular(Path(protocol_path),1<<20)
     if pin(protocol_raw)["sha256"]!=protocol_sha or len(protocol_sha)!=64:
@@ -204,10 +205,10 @@ def main():
     source_root=artifact/"source"
     phases=[];case_results=[]
     progress={"source_authenticated":False,"compiler_admitted":False,
-              "prepare_attempted":False,"prepare_returned":False,
-              "build_attempted":False,"build_returned":False,
-              "native_attempted":0,"native_returned":0,
-              "reference_attempted":0,"reference_returned":0,
+              "prepare_attempted":False,"prepare_command_qualified":False,
+              "build_attempted":False,"build_command_qualified":False,
+              "native_attempted":0,"native_command_qualified":0,
+              "reference_attempted":0,"reference_command_qualified":0,
               "case_B_not_started_after_A_failure":True}
     failure=None;complete=False;unknown_writer=False;process_module=None
     build_pin=None;original_bytes={};copied={};source_locations={}
@@ -394,10 +395,10 @@ def main():
         input_root=artifact/"inputs"
         progress["prepare_attempted"]=True
         phase("02_prepare_inputs","prepare_inputs",
-            [sys.executable,"-B",str(copied[bindings["prepare_script"]]),
+            [sys.executable,"-I","-B","-S",str(copied[bindings["prepare_script"]]),
              "--output",str(input_root),"--protocol",str(protocol_saved),"--protocol-sha",protocol_sha],
             input_root)
-        progress["prepare_returned"]=True
+        progress["prepare_command_qualified"]=True
         preparation=returned_json(input_root/"PREPARATION_RESULT.json")
         required_fields(preparation,p["returned_fields"]["preparation"])
         for case in CASES:
@@ -424,7 +425,7 @@ def main():
         phase("03_single_build","build",[RUSTC,*COMPILE_FLAGS,
             "--crate-name","hepta33_integrated_public",
             str(copied[bindings["native_main"]]),"-o",str(elf_path)])
-        progress["build_returned"]=True
+        progress["build_command_qualified"]=True
         elf=read_regular(elf_path,8<<20)
         if not elf.startswith(b"\x7fELF"):raise ValueError("standalone native ELF")
         build_pin=write(artifact/"RUNNER.elf",elf);(artifact/"RUNNER.elf").chmod(0o700)
@@ -440,7 +441,7 @@ def main():
                  "--output",str(native_dir),"--model-sha256",input_source_pins[case][0],
                  "--public-sha256",input_source_pins[case][1],
                  "--state-sha256",input_source_pins[case][2]],native_dir)
-            progress["native_returned"]+=1
+            progress["native_command_qualified"]+=1
             for name in ("COMPILE_RETURNED.bin","RETURNED.bin","NATIVE_RESULT.json"):
                 if not (native_dir/name).is_file():raise ValueError("original native result/wire missing")
             native=returned_json(native_dir/"NATIVE_RESULT.json")
@@ -448,11 +449,11 @@ def main():
             if native.get("case")!=case:raise ValueError("native case identity")
             progress["reference_attempted"]+=1
             phase("%02d_reference_%s"%(5+2*index,case),"reference_case",
-                [sys.executable,"-B",str(copied[bindings["reference_script"]]),
+                [sys.executable,"-I","-B","-S",str(copied[bindings["reference_script"]]),
                  "--case",case,"--input",str(input_root/case),"--native",str(native_dir),
                  "--output",str(check_dir),"--protocol",str(protocol_saved),"--protocol-sha",protocol_sha],
                 check_dir)
-            progress["reference_returned"]+=1
+            progress["reference_command_qualified"]+=1
             for name in REFERENCE_FILES:
                 if not (check_dir/name).is_file():raise ValueError("independent reference/wire prefix missing")
             reference=returned_json(check_dir/"REFERENCE_RESULT.json")
@@ -468,7 +469,7 @@ def main():
                 "checked_fields":p["returned_fields"],"original_arrays_or_model_quality_authority":False})
             write(artifact/"case_acceptance"/(case+".json"),encoded(case_results[-1]))
             budget(reserve=True)
-        if progress["native_returned"]!=2 or progress["reference_returned"]!=2:
+        if progress["native_command_qualified"]!=2 or progress["reference_command_qualified"]!=2:
             raise ValueError("both fixed cases returned exactly once")
         for relative,body in original_bytes.items():
             budget()

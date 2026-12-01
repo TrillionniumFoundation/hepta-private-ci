@@ -24,7 +24,7 @@ jobs:
           PROTOCOL_SHA: DRAFT_NOT_AUTHORIZED_NO_PROTOCOL_SHA
         shell: bash
         run: |
-          /usr/bin/python3.12 -B qualification/wsp_hepta33_integrated_public_20261201/run_official.py \
+          /usr/bin/python3.12 -I -B -S qualification/wsp_hepta33_integrated_public_20261201/run_official.py \
             qualification/wsp_hepta33_integrated_public_20261201/RUN_PROTOCOL.json \
             "$PROTOCOL_SHA" "$RUNNER_TEMP/hepta33-integrated-public-20261201-4cbd-v1"
       - name: Retain closed public evidence or explicit outer failure

@@ -1,90 +1,162 @@
 {
-  "schema": "hepta33-integrated-artifact-capacity-v1",
-  "status": "INCOMPLETE_SOURCE_BOUND_NOT_REVIEWED",
-  "proposal_archive_bytes": 268435456,
-  "proposal_raw_with_member_manifest_bytes": 251658240,
-  "compression_assumption": false,
+  "schema": "hepta33-integrated-artifact-capacity-v2",
+  "status": "SOURCE_BOUND_READY_FINAL_OWNER_REVIEW_PENDING",
+  "scope": "Fixed final20-source two-public-law qualification; complete known-closed success/failure paths. UNKNOWN writer exports owner-only bounded evidence and never walks/archives scientific directories.",
+  "scientific_source_commit": "fdbe1e93c9161658732805551552fbdf6d93a6c4",
   "components": [
     {
-      "name": "A compile returned wire",
-      "maximum_bytes": null,
-      "basis": "Needs fixed public coefficient-width and exact schema bound"
+      "name": "complete_direct_stdout_stderr",
+      "bytes": 440401920
     },
     {
-      "name": "A full evaluation wire",
-      "maximum_bytes": null,
-      "basis": "Must be counted separately from compile wire"
+      "name": "reference_core_two_cases_including_unconfirmed_write_tail",
+      "bytes": 117440512
     },
     {
-      "name": "B compile returned wire",
-      "maximum_bytes": null,
-      "basis": "Needs fixed public coefficient-width and exact schema bound"
+      "name": "native_and_reference_extras_including_four_one_MiB_tails",
+      "bytes": 37748736
     },
     {
-      "name": "B full evaluation wire",
-      "maximum_bytes": null,
-      "basis": "Must be counted separately from compile wire"
+      "name": "ELF",
+      "bytes": 8388608
     },
     {
-      "name": "Independent exact reference journals and wire comparison for both cases",
-      "maximum_bytes": 100663296,
-      "basis": "Proposed eachcase32MiB returned-node journal+12MiB wire/compare journal+4MiB final/failure prefix; source enforcement and sufficient mathematical bound pending",
-      "proven_from_source": false
+      "name": "source",
+      "bytes": 8388608
     },
     {
-      "name": "Native85/fee extras both cases",
-      "maximum_bytes": 16777216,
-      "maximum_files": 64,
-      "normal_files": 52,
-      "basis": "Runtime source contract8MiB/32 percase; not observed"
+      "name": "four_wire_capacity",
+      "bytes": 50331648
     },
     {
-      "name": "Python85/fee extras both cases",
-      "maximum_bytes": 16777216,
-      "maximum_files": 32,
-      "normal_files": 16,
-      "basis": "Runtime source contract8MiB/16 percase; not observed"
+      "name": "native_fixed_auxiliary_files",
+      "bytes": 4325376
     },
     {
-      "name": "Full native ELF",
-      "maximum_bytes": 8388608,
-      "basis": "Owner actual complete ELF gate"
+      "name": "both_prepared_fixtures_and_preparation_prefixes",
+      "bytes": 5767168
     },
     {
-      "name": "Whole source closure",
-      "maximum_bytes": 8388608,
-      "basis": "Owner source-total gate; actual expected bytes stillpending"
-    },
-    {
-      "name": "12 fixture objects and preparation receipt",
-      "maximum_bytes": null,
-      "basis": "52894+272 each plus exact authored JSON extents, no materialization yet"
-    },
-    {
-      "name": "Original stdout/stderr and process/phase records",
-      "maximum_bytes": null,
-      "basis": "Phase-dependent; compilefail stops later native/ref so separatefailure path bound needed"
-    },
-    {
-      "name": "Owner reports and member manifests",
-      "maximum_bytes": null,
-      "basis": "Need exact normal/permitted refusal paths"
-    },
-    {
-      "name": "ZIP_STORED local/central directory framing",
-      "maximum_bytes": 9013422,
-      "basis": "22 + N*(30+46+2*512), N<=8194 (8192 inventoried files plus one final inventory record and one manifest); no comments or extra fields; all extents below ZIP64 threshold"
+      "name": "owner_and_control_metadata_reserve",
+      "bytes": 100663296
     }
   ],
-  "must_not_claim": "Neither the earlier128MiB proposal nor current256MiB proposal is a proved whole bound until every path/component has a frozen-source upper bound.",
-  "freeze_rule": "Prove every complete/failure retention path <=240MiB raw and its ZIP <=256MiB before authorizing this DRAFT. No runtime truncation or enlargement can turn overflow into acceptance.",
-  "minimum_free_bytes": 1073741824,
-  "earlier_proposal_128MiB_not_frozen": true,
-  "compression_ratio_credit": false,
-  "fixed_archive_method": "ZIP_STORED",
-  "zip_member_path_utf8_bytes_max": 512,
-  "zip_framing_expression": "22 + N*(30+46+2*512), N<=8194 (8192 inventoried files plus one final inventory record and one manifest); no comments or extra fields; all extents below ZIP64 threshold",
+  "integer_sum_bytes": 773455872,
+  "integer_sum_MiB": 737.625,
+  "owner_metadata_itemized": [
+    {
+      "name": "process_receipts",
+      "count": 7,
+      "each_bytes": 4194304,
+      "total_bytes": 29360128
+    },
+    {
+      "name": "phase_receipts",
+      "count": 7,
+      "each_bytes": 6291456,
+      "total_bytes": 44040192
+    },
+    {
+      "name": "phase_intents",
+      "count": 7,
+      "each_bytes": 524288,
+      "total_bytes": 3670016
+    },
+    {
+      "name": "directory_inventories",
+      "count": 6,
+      "each_bytes": 1048576,
+      "total_bytes": 6291456
+    },
+    {
+      "name": "returned_json_pins",
+      "count": 7,
+      "each_bytes": 65536,
+      "total_bytes": 458752
+    },
+    {
+      "name": "case_acceptance",
+      "count": 2,
+      "each_bytes": 2097152,
+      "total_bytes": 4194304
+    },
+    {
+      "name": "result",
+      "count": 1,
+      "each_bytes": 2097152,
+      "total_bytes": 2097152
+    },
+    {
+      "name": "final_manifest",
+      "count": 1,
+      "each_bytes": 1048576,
+      "total_bytes": 1048576
+    },
+    {
+      "name": "other_fixed_metadata_combined",
+      "count": 1,
+      "each_bytes": 4194304,
+      "total_bytes": 4194304
+    }
+  ],
+  "owner_metadata_itemized_sum_bytes": 95354880,
+  "owner_metadata_reserved_bytes": 100663296,
+  "proposed_raw_with_member_manifest_bytes": 905969664,
+  "proposal_archive_bytes": 939524096,
+  "raw_headroom_bytes": 132513792,
+  "compression_assumption": false,
+  "archive_method": "ZIP_STORED",
+  "maximum_archive_members": 8194,
+  "maximum_member_UTF8_path_bytes": 512,
+  "zip_framing_expression": "22 + 8194 * (30 + 46 + 2*512)",
   "zip_framing_bytes_upper": 9013422,
-  "raw_members_plus_framing_upper": 260671662,
-  "proposal_condition": "All component raw bytes must separately be proved <=240MiB. This DRAFT does not assert the condition yet."
+  "raw_cap_plus_framing_bytes": 914983086,
+  "minimum_free_bytes": 2147483648,
+  "source_owned_disk_planning": {
+    "raw_cap_bytes": 905969664,
+    "archive_cap_bytes": 939524096,
+    "explicit_build_output_allowance_bytes": 16777216,
+    "total_bytes": 1862270976,
+    "remaining_observed_free_margin_bytes": 285212672,
+    "scope": "Beginning-of-run observed admission only; not a disk reservation, total compiler scratch guarantee, or protection from unrelated writes. Actual I/O errors and cap overflow retain the real refusal/prefix."
+  },
+  "references": {
+    "peer_blob": "356386c42ca4f6153be38649d5b78f8d4e0682b3",
+    "peer_pin": {
+      "bytes": 18302,
+      "sha256": "b9ac18f463ceb6cf9c046aaf8ec266844e4c8a69c67f458cec384df64d1f4c9b"
+    },
+    "width_and_all_partial_file_proof": "RUNTIME_CAPACITY_REVIEW.original.json"
+  },
+  "row_gate": {
+    "maximum_returned_wait4_rows_per_command": 256,
+    "check": "before next wait4",
+    "refusal": "preserve all returned rows, set explicit capacity refusal, leave cleanup UNKNOWN and prohibit science walk/archive"
+  },
+  "historical_error_correction": {
+    "prior_chat_error": "Two progress messages accidentally wrote641.625MiB component subtotal as741.625MiB, a100MiB handwritten addition error. The individual quantities were unchanged.",
+    "source_constant_integer_sum": "420+112+36+8+8+48+4.125+5.5=641.625MiB; plus96=737.625MiB=773455872bytes.",
+    "scientific_computation": false,
+    "smaller_valid_unfrozen_option": {
+      "raw_cap_bytes": 788529152,
+      "zip_cap_bytes": 805306368,
+      "raw_plus_zip_framing_bytes": 797542574
+    },
+    "freeze_owner": "Parent and owner author choose one final metadata profile; neither proposal is execution authorization."
+  },
+  "no_scientific_budget_increase": {
+    "CPU_seconds": 300,
+    "wall_seconds": 600,
+    "phase_FSIZE_unchanged": true,
+    "mathematical_calls_unchanged": true
+  },
+  "actual_observations": {
+    "filesystem_sizes": 0,
+    "compiler": 0,
+    "public_fixtures": 0,
+    "reference_calls": 0,
+    "private_inputs": 0,
+    "H": 0,
+    "provider": 0
+  }
 }

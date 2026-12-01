@@ -1,158 +1,63 @@
-# Ordinary integrated Hepta33 public qualification — DRAFT
+# Ordinary integrated Hepta33 public qualification — final DRAFT
 
-This is a new public synthetic task. No compilation, fixture materialization, tree
-evaluation, reference arithmetic, test, H call, provider action or workflow
-dispatch has occurred while preparing this source. The old private publication
-branch and both 403-stopped requests are outside its scope.
+This is a new public synthetic task. No fixture materialization, compilation, tree evaluation, reference arithmetic, control, provider call or workflow activation has occurred during source preparation. The two403-stopped resources and private publication branches remain outside this task.
 
-## Fixed work and entry order
+## Fixed work and order
 
-The intended command order is: one complete installed-rustc version observation;
-one prepare_inputs.py process that constructs both fixed public laws; one direct
-standalone rustc build; native A; independent reference/wire comparison A; native B;
-independent reference/wire comparison B. Failure at any phase stops all later
-commands. A failure cannot cause another identity, compiler, fixture or larger cap.
+One installed-rustc version command; one preparation process constructs both cases; one direct standalone rustc build; native A; independent reference/comparison A; native B; independent reference/comparison B. A failure stops all later commands. There is no compiler installation, Cargo, old-control replay, new identity or retry.
 
-The case names are grid_complete_33 and nongrid_weighted_alias_complete. Each
-native invocation performs one full six-tick Bellman compile and one evaluation.
-"Compile per case" means the library operation, not another rustc. The same native
-harness also handles exactly three successful 85 states per law, one corresponding
-typed/budget refusal per law, and one fee guard per law. Those add no Bellman
-compile or evaluation. No old control suite is run.
+Cases are grid_complete_33 and nongrid_weighted_alias_complete. Each native process makes one full six-tick Bellman library compile and one evaluation. The same process handles three85 success states, one declared budget/typed refusal and one fee guard for that law, without an extra Bellman call. Each law has one Python reference process containing the independent complete Fraction recursion, saved-wire comparison and independent85/fee reference.
 
-Each fixture consists of CAPSULE.bin (52894 bytes), ROOT_WORDS.bin (272 bytes),
-MODEL_DEFINITION.json, PUBLIC_DEFINITION.json, INITIAL_CONTROLLER.json and
-INPUT_MANIFEST.json. The owner authenticates all exact bytes produced by the
-source-bound prepare process before a native call. Three external source SHA
-values are checked against those actual descriptor bytes and passed explicitly
-to the typed native decoder. A capsule's own embedded pins are not treated as
-independent authentication.
+The complete20 scientific files are copied byte-for-byte from fdbe1e93c9161658732805551552fbdf6d93a6c4 into this same execution tree. SCIENTIFIC_SOURCE_MANIFEST.original.json and the protocol identify all20 pins; they are not fetched from another head during execution. The owner adds exactly its run_official.py and command_process.py to the22-file execution closure.
 
-Native argv is ELF --case NAME --input CASE_DIR --output NATIVE_DIR
---model-sha256 HEX --public-sha256 HEX --state-sha256 HEX.
-The compile return is first saved as COMPILE_RETURNED.bin before evaluation. RETURNED.bin then retains the full returned evaluation/prefix. Both distinct wires are required and charged; the native record is NATIVE_RESULT.json.
-The producer owns the complete compile/eval/codec failure prefixes.
+## Source and phase interface
 
-reference_cli.py receives --case NAME --input CASE_DIR --native NATIVE_DIR
---output CHECK_DIR --protocol PROTOCOL --protocol-sha SHA. It independently
-computes Fraction/CPython references and compares the saved wire without a second
-native/tree call. It retains REFERENCE_RESULT.json, REFERENCE_JOURNAL.jsonl,
-REFERENCE_PREFIX.json and WIRE_COMPARE.json. Every returned node/operation block
-is written before its validation. These are concrete agreed interfaces, while
-their final source pins and returned-field contracts remain pending.
+The producer protocol uses status FROZEN_FOR_ONE_PUBLIC_RUN, cases in A/B order, bridge-relative source_files and prepare/reference phase limits. execution_source_files is the repository-relative whole22-file closure, whose exact bridge subset must equal source_files. The current protocol remains DRAFT and artifact_capacity_proof_reviewed remains false until final parent review.
 
-## Ordinary process ownership and diagnostics
+Preparation emits six original files per case: CAPSULE.bin52894B, ROOT_WORDS.bin272B, MODEL_DEFINITION.json, PUBLIC_DEFINITION.json, INITIAL_CONTROLLER.json and INPUT_MANIFEST.json. The owner authenticates all bytes before native execution. The three descriptor SHA values are compared against actual descriptor bytes and explicitly passed to the decoder. Embedded capsule pins alone have no authentication authority.
 
-The original 4789065d public owner is a structural source reference, not an
-unchanged executable here. The new command_process.py derives its owned session,
-pidfd and P_ALL cleanup from the source-reviewed ordinary AdaRound revision.
-Neither source review nor earlier successful tasks qualifies this new execution.
+The native returns COMPILE_RETURNED.bin before evaluation, then RETURNED.bin and NATIVE_RESULT.json. Both complete wires count toward capacity and cost; this does not duplicate compile/evaluate. Native success explicitly retains independent_reference_accepted=false. The reference later emits REFERENCE_RESULT.json, REFERENCE_JOURNAL.jsonl, REFERENCE_PREFIX.json and WIRE_COMPARE.json; both result and comparison bind the same case. Native/ref/85/fee counters and false authority fields are checked from the frozen producer contract. The producer owns its original returned and failed prefixes.
 
-Before every command, its independent stdout/stderr files and intent are named.
-Their original FDs are opened read/write so a failed or unknown command can retain
-a bounded pread snapshot without a path walk. On actual known closure, the owner
-fsyncs and hashes complete stdout/stderr and all returned fixed-directory bytes
-before inspecting the command success or scientific JSON. Compiler exit failure
-therefore still retains its full original closed diagnostics in the artifact.
-Incomplete/unknown cleanup keeps only the outer report and explicit original-FD
-prefix snapshots; it never traverses a possible live writer and never claims the
-snapshot is the full stream.
+## Ordinary ownership and complete failure diagnostics
 
-The supervisor creates an owned session, binds child parent-death SIGKILL, and
-uses leader pidfd/session SIGKILL plus verified direct/adopted child pidfds.
-One existing five-second cleanup allowance is shared by leader acknowledgement
-and P_ALL wait4 drainage. ECHILD is required; an unexpected descendant disallows
-qualification even if subsequently reaped. This is a cooperative fixed-source
-ordinary owner, not a hostile-code boundary, provider cancellation mechanism or
-private interruption harness.
+command_process.py is a new adaptation of source-reviewed ordinary supervision, not an unchanged previously qualified executable. Each command creates an owned session, opens separate original stdout/stderr, binds parent-death SIGKILL and uses leader pidfd/session plus verified direct/adopted child pidfds. P_ALL ECHILD is required. The original five-second cleanup allowance is shared; unexpected descendants disallow qualification.
 
-## Resource and accounting scope
+Before each next wait4 the supervisor checks the fixed256 cumulative returned-row cap. A refusal preserves all256 actual rows and leaves cleanup UNKNOWN. It never takes and drops an extra OS return or declares ECHILD from a full prefix. Signal records are independently capped at256.
 
-The proposed whole limit is300 CPU seconds and600 wall seconds, with1 GiB per
-process AS. Native work counts, Python reference operation counts and codec counts
-are separate from CPU. The owner uses its own complete RUSAGE_SELF plus
-RUSAGE_CHILDREN, which already includes waited compiler/reference children. Phase
-wait4 values are not added again. Missing process closure makes the complete CPU
-total unknown; the waited prefix is still reported.
+Known-closed commands retain and hash their complete stdout/stderr and returned directory before exit/status/numeric gates. A failed compiler therefore retains its full original closed diagnostics. UNKNOWN cleanup permits only the owner's record and up to64KiB snapshots from each original open stdout/stderr FD; no science directory walk or archive occurs. This is cooperative fixed-source supervision, not hostile-code isolation, provider cancellation or a guarantee that kernel/driver failure is recoverable.
 
-Every phase takes the minimum of its fixed cap and the remaining total, leaving
-20 CPU and40 wall seconds proposed for hashing/readback/archive. Five cleanup
-seconds are also inside the remaining total. The caps are not reservations or
-completion guarantees, and may not all be spent at their individual maxima.
+The progress *_command_qualified counters count only exit-zero commands with cleanup and post-gates. phases[].returned independently preserves actual supervisor returns, including nonzero commands. Mathematical attempted/returned counts remain in original native/reference records; unsuccessful commands are not called zero-work.
 
-| Phase | CPU cap | Wall cap | Single-file cap |
+## Interpreter, compiler and finite budget
+
+All Python invocations use literal /usr/bin/python3.12 -I -B -S. The owner requires Linux/x86_64/CPython3.12 and isolated/no-site flags. Producer modules explicitly insert and verify their authenticated source directory. Independent85 reference retains float_info and actual libm fegetround, requiring RN0 without changing it. No NumPy or private numeric qualification is inferred.
+
+The direct installed rustc driver647568B/SHA5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0 and complete198B version output are required. Rust1.100 public research qualification does not confer Runtime1.95 ABI, production adoption or whole dynamic compiler closure.
+
+Whole limits remain300 CPU seconds,600 wall seconds and1GiB per-process AS. Per-command caps are unchanged:
+
+| Phase | CPU seconds | Wall seconds | FSIZE MiB |
 |---|---:|---:|---:|
-| Existing compiler version |5|10|1 MiB|
-| Construct both public fixtures |5|15|1 MiB|
-| One standalone build |90|180|16 MiB|
-| Each native full case |80|160|64 MiB|
-| Each independent reference/wire case |50|100|32 MiB|
+| rustc version |5|10|1|
+| preparation |5|15|1|
+| standalone build |90|180|16|
+| each native case |80|160|64|
+| each reference case |50|100|32|
 
-All source copying, deterministic fixture construction, compiler observations and
-build, full native operations, independent exact/reference arithmetic, wire
-parsing, checkpoint/fsync, whole-file hashing, ZIP_STORED construction and full ZIP CRC/member
-readback are charged. CPython bootstrap before the first wall observation and the
-last receipt/stdout/upload/exit tail remain explicitly outside that observation;
-self CPU includes the owner's startup/import CPU. This is not a cgroup instantaneous
-aggregate CPU hard quota.
+Each phase receives the minimum of its cap and remaining cumulative time, with20CPU/40wall reserved for archival and the five-second cleanup inside the global time. All caps are maxima, not guarantees of completion. Owner self CPU plus RUSAGE_CHILDREN includes waited subtrees once; phase wait4 values are not added again. Source hashing, fixture construction, all scientific/reference work, fsync, complete hashing, ZIP construction and full CRC/member readback are included. Final receipt/stdout/upload/job-exit tail is explicitly unmeasured. This is not a cgroup instantaneous aggregate CPU quota.
 
-## Compiler and Python identity
+## Final physical retention and free-space gate
 
-One literal existing rustc path is admitted by complete647568-byte driver SHA and
-the complete198-byte --version --verbose output. No rustup, Cargo, download,
-compiler wrapper, replacement or fallback is called. The release is1.100.0;
-this public research qualification does not confer Runtime1.95 ABI, shipped-binary
-or production qualification, and the whole dynamic toolchain closure is not claimed.
+ARTIFACT_CAPACITY.DRAFT.json and the full independent capacity receipt establish a fixed-source raw bound of773455872B=737.625MiB. It includes420MiB complete direct log allowances,112MiB reference cores with unconfirmed tails,36MiB extras with unconfirmed tails,48MiB four-wire allowance,16MiB source+ELF,4.125MiB native auxiliaries,5.5MiB inputs/preparation and96MiB owner metadata. The metadata itemization itself is90.9375MiB and includes repeated inventories, all bounded wait rows and FD snapshots.
 
-The official workflow uses /usr/bin/python3.12 directly and the owner requires
-CPython3.12 on Linux x86_64. It records the actual version and executable. The
-independent85 reference separately retains float_info and the observed libm
-fegetround result before requiring RN0; it must not silently change that mode.
-No NumPy, BLAS or private numeric capsule qualification is inferred.
+The selected profile is864MiB raw files and896MiB final ZIP. ZIP_STORED uses no compression-ratio credit. At most8194 members and512 UTF8 path bytes give framing9013422B; raw cap plus framing914983086B remains below896MiB. The actual closed/fsynced length and every CRC/member SHA plus whole archive SHA are still required.
 
-## Artifact bound remains a real gate
+Initial available space must be at least2GiB. Raw864+ZIP896+explicit build output16 total1776MiB; the remaining272MiB is margin for outer records and transient work. This is an observed admission gate, not a filesystem reservation or absolute compiler-scratch/completion guarantee. I/O or size failure remains failure.
 
-The current256 MiB (proposal, not yet source-proved) final artifact and240 MiB raw-member proposals are NOT justified
-by the generic512 MiB wire cap or an estimated20 MiB fixture output. Before freeze,
-ARTIFACT_CAPACITY.DRAFT.json must account separately for both complete law wires,
-all independent reference journals and readback records, six85 traces and both
-typed refusals, two fee guards, input fixtures, full ELF, exact source, raw compiler
-and other logs, manifests and ZIP framing. No compression ratio may fill a gap.
+Earlier unexecuted128/256/768MiB proposals and a100MiB handwritten addition error are retained in history and the independent receipt. They are not the final bound. No mathematical or CPU/wall budget was increased to repair this capacity calculation.
 
-Runtime's proposed extras have separate hard caps: native32 files/8 MiB per case (normal26), and Python reference16 files/8 MiB per case (normal8). Across two cases, these extras alone allow96 files/32 MiB (normal68 files). Normal census is not the hard count cap. These source contracts are not measured outputs. The two-law wire
-and reference bounds remain pending source-derived arithmetic. A failure or actual
-size overflow is retained as failure; no result is truncated into acceptance.
+## Scope and final authorization
 
-Unknown writer evidence is a separate owner-created ENVELOPE_FAILURE.json. The
-workflow uploads only four explicitly named outer files, never a broad directory
-glob. For known-closed runs the final archive includes original prefixes even if a
-scientific phase failed. Actual close/fsync size, full member CRC/SHA and whole ZIP
-SHA precede the final acceptance record. The ordinary owner still requires a real
-official terminal and independent full archive readback afterward.
+B binds transitions by selected slot; equal(dt,drive) labels can have different tables. It is not the original NumpyPolicy constructor with one table per key. Qualification concerns these explicit public stored laws and hybrid arithmetic, not an original Hepta checkpoint, F64 NDU, trained model quality or production system.
 
-## Source and authorization boundary
-
-RUN_PROTOCOL.DRAFT.json has a rejecting status, incomplete science bindings and
-an unreviewed artifact-capacity flag. workflow.DRAFT.yml is outside .github and its
-protocol SHA is a rejecting placeholder. No active workflow is installed.
-No root execution GO has been given for this draft.
-
-The fixed source must be reviewed and fully read back after all participants'
-stable source closures are present. Only then can a separate authorized metadata
-freeze and unique execution branch be prepared. Nothing in this design reopens a
-stopped request or accepts an external arbitrary certificate into Runtime v2.
-
-## Synthetic-law constructor scope
-
-B intentionally binds a separate transition table per selected time slot. Equal
-(dt, drive) labels may have different stored tables: in particular the first
-attenuating slot and later identity slots. This is not the original NumpyPolicy
-constructor's single table per (dt,drive) key. Qualification covers the declared
-public stored-law schema and hybrid arithmetic only; it cannot certify that B was
-produced by that original constructor or by an existing Hepta checkpoint.
-
-## Protocol alignment and unproved capacity
-
-The common producer status is `FROZEN_FOR_ONE_PUBLIC_RUN`, with `cases` in A/B order. `source_files` is the bridge-relative producer closure; `execution_source_files` is the owner-verified repository-relative whole closure. The bridge map must equal the exact subset of the whole closure. This manuscript remains DRAFT and every executable refuses that status.
-
-The initial 128 MiB proposal could not cover two reference groups now bounded provisionally by 32+12+4 MiB each plus 32 MiB extras and the declared 8 MiB ELF plus 8 MiB source. The current proposal is 256 MiB final ZIP and 240 MiB raw members, with 1 GiB free space before start. It still requires a reviewed complete source-specific bound before dispatch. ZIP_STORED gives an explicit framing bound; no compression ratio is credited. The 300 CPU / 600 wall cap and scientific calls are unchanged.
+The inactive workflow remains outside .github with an invalid SHA placeholder. It gates the exact repository/unique branch/run1/attempt1. The protocol still rejects execution. Parent final review, metadata freeze, exact same-head source readback, original official terminal and independent complete original archive readback are required. Parent owns the eventual unique dispatch; this draft does not authorize it.

@@ -63,6 +63,8 @@ def supervise(argv, directory, wall_seconds, child_cpu, child_environment,
     logs = [None, None]; process = None; pidfd = None
     reaped = False; empty = False; timed_out = False; live_seen = False; unexpected_live_seen = False
     waited = 0.; rows = []; errors = []; child_exit = None; child_signal = None
+    wait4_rows_cap = 256
+    wait4_row_capacity_refused = False
     parent_pid = os.getpid()
     cleanup_deadline = None
     kill_events = []
@@ -90,7 +92,12 @@ def supervise(argv, directory, wall_seconds, child_cpu, child_environment,
         os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
 
     def collect(pid, leader=False):
-        nonlocal waited, reaped, child_exit, child_signal
+        nonlocal waited, reaped, child_exit, child_signal, wait4_row_capacity_refused
+        # Refuse before taking another OS return. Every already-returned row
+        # remains complete; a full prefix is never re-labelled as ECHILD.
+        if len(rows) >= wait4_rows_cap:
+            wait4_row_capacity_refused = True
+            raise RuntimeError("bounded cumulative wait4 row prefix; cleanup remains UNKNOWN")
         observed, status, usage = os.wait4(pid, 0)
         if observed != pid:
             raise RuntimeError("wait4 identity mismatch")
@@ -261,10 +268,11 @@ def supervise(argv, directory, wall_seconds, child_cpu, child_environment,
                 os.close(pidfd)
             except BaseException:
                 errors.append(traceback.format_exc())
-    complete = reaped and empty
+    complete = reaped and empty and not wait4_row_capacity_refused
     result = dict(schema="hepta33-public-command-process-v1", child_reaped=reaped,
         all_children_absent_echild=empty, live_child_observed=live_seen,
         unexpected_descendants=len(rows) > 1 or unexpected_live_seen, waited=rows,
+        wait4_rows_cap=wait4_rows_cap, wait4_row_capacity_refused=wait4_row_capacity_refused,
         waited_cpu_prefix_seconds=waited, scientific_cpu_seconds=waited if complete else None,
         scientific_cost_complete=complete, child_exit_code=child_exit, child_signal=child_signal,
         timed_out=timed_out, cleanup_certain=complete and not errors, errors=errors,

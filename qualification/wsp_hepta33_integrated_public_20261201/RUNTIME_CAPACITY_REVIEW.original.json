@@ -1,0 +1,286 @@
+{
+  "schema": "hepta33-two-public-laws-width-capacity-owner-static-review-v1",
+  "reviewer": "runtime_wsp",
+  "status": "SOURCE_NUMERIC_BOUND_ESTABLISHED_OWNER_FINAL_AMENDMENTS_PENDING",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "bridge_directory": "qualification/wsp_homogeneous_hepta33_bridge_20261201",
+  "method": "Immutable full source reads, source-schema counting and integer arithmetic on capacity constants only. No source import, fixture generation, compiler, numerical call, control, private input, H or provider operation.",
+  "source_pins": {
+    "function_tree": {
+      "commit": "8bce2ec0cc0cc41d7a98560de63905e868df2d0b",
+      "path": "full_bellman_draft/function_tree.rs",
+      "bytes": 29110,
+      "sha256": "3a601be75d524570776b084c45b24e638df0436bfcfb2538ce63ed3089fd6f60"
+    },
+    "retention": {
+      "commit": "d0dcf1faeb49ea7898ed24280961ed998d2db491",
+      "path": "full_bellman_draft/retention.rs",
+      "bytes": 45486,
+      "sha256": "e79850bb151fe446845edff3a3aec3914bce66000272fd1e1f54ca16c6b811a7",
+      "whole_equal_at_9d598": true
+    },
+    "fixture": {
+      "commit": "8bce2ec0cc0cc41d7a98560de63905e868df2d0b",
+      "path": "full_bellman_public_qualification_draft/public_fixture.py",
+      "bytes": 7882,
+      "sha256": "a13716de60e20943c548810bcc8fd521ea390e32d9087df835f133be7f998f2c"
+    },
+    "native_main": {
+      "commit": "9d59805e51441f486ae6a923f4d570d6caf8dc1a",
+      "path": "full_bellman_public_qualification_draft/main.rs",
+      "bytes": 19403,
+      "sha256": "c919e2caa614f8cb5d97c1d1f49130070416b051593b927e0952e69cc5e3f3ae"
+    },
+    "prepare": {
+      "commit": "9d59805e51441f486ae6a923f4d570d6caf8dc1a",
+      "path": "full_bellman_public_qualification_draft/prepare_inputs.py",
+      "bytes": 5596,
+      "sha256": "85b843a7ddd90de7d9da0944aacb295c4418d71c2e7228f474b39c2045373678"
+    },
+    "reference_cli": {
+      "commit": "9d59805e51441f486ae6a923f4d570d6caf8dc1a",
+      "path": "full_bellman_public_qualification_draft/reference_cli.py",
+      "bytes": 15438,
+      "sha256": "33929c46592879f15a69a37ec0d3e05f584b2809e4d52fbdd386d0a65c01253f"
+    },
+    "owner": {
+      "commit": "34c03c54124c411daaa7d4d46611d1e7145a156f",
+      "path": "qualification/wsp_hepta33_integrated_public_20261201/run_official.py",
+      "bytes": 32043,
+      "sha256": "cd00e40e82012bd01518fcc2a9b13a70c96dff6991ea0988bacfabe8d5b7d17e"
+    },
+    "supervisor": {
+      "commit": "34c03c54124c411daaa7d4d46611d1e7145a156f",
+      "path": "qualification/wsp_hepta33_integrated_public_20261201/command_process.py",
+      "bytes": 13689,
+      "sha256": "d15b1e53d5cd297bb2bef10736a795f7aed5328ecf4a79e2fc77b6e0f3a82201"
+    }
+  },
+  "numeric_width": {
+    "domain": "Only these two fixed synthetic six-tick selected-slot laws and the Bellman canonical wide::Dyadic values, including law books, current products/partial sums, charts, pending child charts, terminal and legal Q, charged branches and cumulative branch sums. Not a universal source-law bound.",
+    "mass_invariant": "Both roots have 0<=sum(m)<=b=1. T is nonnegative and substochastic; both confusion rows sum to1. An ordinary NoDue edge preserves b; due outcomes satisfy sum(child_b)=f*b+(1-f)*sum(T^T m)<=b, with f=1/4, and each child has sum(child_m)<=child_b. Thus 0<=b<=1 everywhere.",
+    "value_invariant": "Backward induction: STOP gives0, both terminal submit values are in[-b,b], and a continuation sums child_value-fee*child_b. With nonnegative fee,0<=V<=b. For these fixed fee words the safe bound fee<2 suffices: each charged term is in[-2child_b,child_b], and every signed branch partial has absolute value<=2*sum(child_b)<=2b. No assumption of transition row normalization is used.",
+    "A": "Root mass grid2^-6. Up to6 transition halves and at most3 observation completions; a success multiplier(3/4)*E has denominator at most2^5, while failure1/4 is smaller. Mass/pending b grid is no finer than2^-(6+t+5k), at most2^-27. The future coefficient g[t] has denominator at most2^(6-t); multiplying at the same tick gives at most2^-27, rather than double-counting all past/future transitions. The entire exact latency/read/repair charge sequence is on2^-6 and below1, hence every fee*b and all Q/subtotals lie on2^-33. Law r*C and emission/forecast intermediates are included.",
+    "B": "The root denominator is at most2^2. The only2^-40 coefficient is T[0], appearing either in past mass or in the future coefficient g[0], never twice in the same dot. All later matrices are permutations/identity. At most3 completions add at most3 denominator bits each, so mass/chart/terminal products are on2^-51 or coarser. Read/repair amounts and all RN fee words lie on2^-60. Rounding a2^-60-grid number preserves that grid; charges remain below2 (total nominal charges<3/2+6*2^-60, with at most12 binary64 additions and a strict margin to2). Returned fees are nonnegative and<2. Only fee*child_b introduces the additional60 bits, hence grid2^-111 for all exact continuation values and intermediate sums.",
+    "canonical_integer_bound": "All included values lie on2^-111 or coarser and have absolute value<2^6 (the preceding source-specific magnitude argument is much tighter). Writing x=K*2^-111 gives|K|<2^117. Canonical removal of powers of2 cannot increase magnitude width. Therefore each included serialized Dyadic has at most117 significant bits and at most4 little-endian u32 limbs.",
+    "intermediates": "Coefficient-product terms and nonnegative dot prefixes obey the same tick/history bounds. Signed subtract/add prefixes obey the absolute-sum bound above. A failed operation retains previous operands/returned product/partial sum in those bounds; it does not introduce an out-of-domain arbitrary value. This includes all explicitly retained LawPrefix and EvaluationPrefix fields.",
+    "exclusions": [
+      "Generic RN64 ratio/scaling machinery and arbitrary-precision integer/Fraction temporaries before normalization are not claimed to fit117 bits.",
+      "An implementation multiply may allocate leading-zero temporary slots beyond4 even when its canonical result has<=4 limbs; limb work must use actual counters.",
+      "The fee guard's MAX_F64 and lattice bound are outside the Bellman small-magnitude proof and remain inside their separate extras capacity.",
+      "No CPU completion, original Hepta/NumPy/BLAS, installed dispatch, NDU or quality authority follows from this source proof."
+    ]
+  },
+  "wire_bound": {
+    "encoding": "Null1;Bool2;u64/i64=9;Text=3+UTF8 length;Bytes=5+length;List=5+sum;Map=3+sum(Text(key)+value);Dyadic=8+4L<=24;12-byte frame header.",
+    "schema_sizes": {
+      "observation": 99,
+      "controller": 531,
+      "recipe": 134,
+      "outcome": 23,
+      "edge": 86,
+      "action": 602,
+      "node": 1827,
+      "branch": 378,
+      "activation": 3096,
+      "arrays": 172967,
+      "progarrays": 172289,
+      "nodes": 4843926,
+      "charts": 1097894,
+      "acts": 4093236,
+      "coarseGlobalFrames": 524384,
+      "wire_upper_bytes": 10904704,
+      "MiB": 10.3995361328125,
+      "whole_four": 43618816,
+      "frame_upper_bytes": 65536
+    },
+    "derivation": "Controller has<=3 history records; each node is bounded with2 continuations and3 branches each even though global caps are tighter. Each activation is bounded with33 advanced entries and4 branch records. Both compile-prefix and Program nodes/books are counted independently. The complete root chart pool allows1318 charts. The eight singleton metadata frames are individually bounded by64KiB (the largest contains the52894B original capsule); all tables/individual node or activation frames are smaller. Their full payload/header sums plus magic give10,904,704B per snapshot. This overcounts compile-only snapshots and incomplete prefixes.",
+    "canonical_dyadic_census": {
+      "parts": {
+        "law_meta": 23,
+        "law_arrays": 7185,
+        "program_meta_and_arrays": 7164,
+        "duplicated_node_fees": 2220,
+        "charts": 44812,
+        "evaluation_meta": 69,
+        "advanced_mass": 18315,
+        "terminal_parts": 2634,
+        "legal_Q": 5061,
+        "current_product_sum": 2634,
+        "returned_values": 1317,
+        "branch_scalars": 5264,
+        "evaluation_result": 7
+      },
+      "total": 96705
+    },
+    "frame_count_upper": 5333,
+    "generic_codec_limits_not_used_as_size_proof": "The generic512MiB/64MiB metadata codec allowances are refusal bounds, not the public-law artifact bound.",
+    "selected_planning_bound_each": 12582912,
+    "four_wires": 50331648,
+    "strict_four_source_bound": 43618816,
+    "current_frame_payload_bound": 65536
+  },
+  "physical_partial_files": {
+    "reference_small_records": "8MiB successful shared pool plus at most two unconfirmed writes of at most4MiB each. For successful count C in[0,8]MiB, C+2*min(4,8-C)<=12MiB. The first ordinary write uses the narrower4MiB pool; the only nested failed-event write is followed by one outer failure write, then no further SmallRecords write. Thus32+12+12=56MiB/case covers the complete physical core, including incomplete/fsync-failed current files.",
+    "extras": "For each native or Python extras invocation, a current file may exist before counters advance, followed by the sole final receipt. The successful pool8MiB plus at most1MiB excess covers this failure path. Four invocations therefore use at most36MiB, not only32MiB.",
+    "preparation": "Twelve files<=128KiB plus four fixed root journal/prefix/result/failure objects<=1MiB each:5.5MiB. This includes the partial result and later distinct failure file.",
+    "native_auxiliary": "A has21 non-wire root files and B39. Two READBACK.RESULT frame-identity lists use<=256KiB each (up to8192 tuples). The other58 fixed files use<=64KiB each, including both original input copies, write/read/truncated/nonfresh current-frame and header/prefix records, returned budgets, summaries and error text. Total4.125MiB. This is source-specific, not a bound for a general arbitrary wire reader.",
+    "logs": "Keep the full direct-file limits for success and failure:version2MiB,prepare2MiB,build32MiB,two native256MiB,two reference128MiB,total420MiB. Small normal print statements do not constrain panic/abort or compiler diagnostics."
+  },
+  "owner_metadata": {
+    "conditional_on_new_row_gate": "Before any next wait4, refuse when256 returned rows have already been retained. No next return is discarded; the remaining process state stays UNKNOWN and no directory walk/archive occurs. The reviewed34c0 source lacks this gate, so the following capacity closure is conditional on its reviewed amendment.",
+    "bounded_records": "At most7 command phases;6 directory inventories;7 returned-JSON pin records;2 case acceptance records. Known source filenames and128-source cap give fewer than512 artifact members even including unconfirmed files. Use<=1MiB per full inventory/manifest, so independent observations and phase copies are separately charged.",
+    "process_receipt_derivation": "With<=256 wait4 rows and<=256 signal events, two<=64KiB FD snapshots encoded as base64, at most6 caught traceback records from the fixed nonrecursive supervisor, and fixed bounded filesystem path/argv metadata,4MiB per process receipt is a conservative source bound. Direct stdout/stderr is not embedded except those bounded snapshots. No raw numerical arrays or complete arbitrary child output is interpolated into an error record.",
+    "itemized_reserves": [
+      {
+        "name": "process_receipts",
+        "count": 7,
+        "each_bytes": 4194304,
+        "total_bytes": 29360128
+      },
+      {
+        "name": "phase_receipts",
+        "count": 7,
+        "each_bytes": 6291456,
+        "total_bytes": 44040192
+      },
+      {
+        "name": "phase_intents",
+        "count": 7,
+        "each_bytes": 524288,
+        "total_bytes": 3670016
+      },
+      {
+        "name": "directory_inventories",
+        "count": 6,
+        "each_bytes": 1048576,
+        "total_bytes": 6291456
+      },
+      {
+        "name": "returned_json_pins",
+        "count": 7,
+        "each_bytes": 65536,
+        "total_bytes": 458752
+      },
+      {
+        "name": "case_acceptance",
+        "count": 2,
+        "each_bytes": 2097152,
+        "total_bytes": 4194304
+      },
+      {
+        "name": "result",
+        "count": 1,
+        "each_bytes": 2097152,
+        "total_bytes": 2097152
+      },
+      {
+        "name": "final_manifest",
+        "count": 1,
+        "each_bytes": 1048576,
+        "total_bytes": 1048576
+      },
+      {
+        "name": "other_fixed_metadata_combined",
+        "count": 1,
+        "each_bytes": 4194304,
+        "total_bytes": 4194304
+      }
+    ],
+    "itemized_total": 95354880,
+    "chosen_reserve": 100663296,
+    "phase_receipts": "Each6MiB reserve includes one full process record, a separate complete returned-directory inventory, argv/stream identities and cost/error metadata. RESULT's2MiB actual size gate remains a separate refusal; no scientific success is inferred if that guard refuses.",
+    "other_fixed_metadata": "Combined4MiB covers the bounded protocol copy, official invocation,128-file source manifest, environment/compiler/build identities and complete<=1MiB rustc-version stdout copy. ELF and source bytes have separate budgets."
+  },
+  "artifact_plan": {
+    "components": [
+      {
+        "name": "complete_direct_stdout_stderr",
+        "bytes": 440401920
+      },
+      {
+        "name": "reference_core_two_cases_including_unconfirmed_write_tail",
+        "bytes": 117440512
+      },
+      {
+        "name": "native_and_reference_extras_including_four_one_MiB_tails",
+        "bytes": 37748736
+      },
+      {
+        "name": "ELF",
+        "bytes": 8388608
+      },
+      {
+        "name": "source",
+        "bytes": 8388608
+      },
+      {
+        "name": "four_wire_capacity",
+        "bytes": 50331648
+      },
+      {
+        "name": "native_fixed_auxiliary_files",
+        "bytes": 4325376
+      },
+      {
+        "name": "both_prepared_fixtures_and_preparation_prefixes",
+        "bytes": 5767168
+      },
+      {
+        "name": "owner_and_control_metadata_reserve",
+        "bytes": 100663296
+      }
+    ],
+    "raw_source_bound": 773455872,
+    "raw_source_bound_MiB": 737.625,
+    "proposed_raw_cap": 905969664,
+    "proposed_zip_cap": 939524096,
+    "zip_framing_bound": 9013422,
+    "zip_proof": "ZIP_STORED, no compression credit. At most8194 members including final observation/manifest; each UTF8 path<=512; no comments/extras/ZIP64 needed below these extents.22+8194*(30+46+2*512)=9,013,422B.864MiB+that framing<896MiB; actual closed/fsynced archive length must still be checked.",
+    "minimum_free_bytes": 2147483648,
+    "free_space_scope": "Raw864MiB+archive896MiB+temporary single build<=16MiB and small outer records fit below2GiB. This is an admission bound, not a reservation against unrelated host writes.",
+    "not_a_runtime_result": true,
+    "arithmetic_correction": {
+      "prior_chat_error": "Two progress messages accidentally wrote641.625MiB component subtotal as741.625MiB, a100MiB handwritten addition error. The individual quantities were unchanged.",
+      "source_constant_integer_sum": "420+112+36+8+8+48+4.125+5.5=641.625MiB; plus96=737.625MiB=773455872bytes.",
+      "scientific_computation": false,
+      "smaller_valid_unfrozen_option": {
+        "raw_cap_bytes": 788529152,
+        "zip_cap_bytes": 805306368,
+        "raw_plus_zip_framing_bytes": 797542574
+      },
+      "freeze_owner": "Parent and owner author choose one final metadata profile; neither proposal is execution authorization."
+    }
+  },
+  "owner_review": {
+    "read_scope": "Complete34c0 run_official.py,command_process.py,RUN_PROTOCOL.DRAFT.json,ARTIFACT_CAPACITY.DRAFT.json,OWNER_DESIGN.md and inactive workflow; complete original serializer and applicable math/fixture plus9d598 main/prepare/reference interfaces.",
+    "positive_findings": [
+      "Exclusive fresh-child ECHILD gate, subreaper, leader pidfd/session and verified adopted-child pidfd ownership, bounded cleanup deadline and no post-reap group signal are coherent for fixed cooperative source.",
+      "UNKNOWN path exports only owner records and original-FD snapshots; workflow names four outer files, no scientific-directory glob.",
+      "Full known-closed streams and raw returned directories are observed before semantic acceptance.",
+      "RUSAGE_SELF plus RUSAGE_CHILDREN includes all waited subtrees; per-phase wait4 is not added again.",
+      "Actual ZIP close/fsync size and whole member CRC/SHA/readback precede final acceptance/cost; last receipt/stdout/upload/exit remains explicitly unmeasured.",
+      "No compiler installation, Cargo, provider, original private input, older control replay or old denied-resource operation is introduced."
+    ],
+    "required_before_final_source_acceptance": [
+      "Replace unproved256/240MiB capacities with the reviewed final values and matching free-space gate.",
+      "Add the256-row wait4 cap and retain explicit capacity refusal/UNKNOWN semantics.",
+      "Rename progress *_returned to *_command_qualified or state explicitly that phase-level success gates define these counters; phases[].returned already preserves actual supervisor returns.",
+      "Bind the final20 scientific sources, correct returned-field contracts and current extras R2 without modifying their arithmetic.",
+      "Full immutable GET and final metadata/source audit before any execution."
+    ],
+    "classification": "No additional mathematical or ownership P0/P1 found in the reviewed fixed-source scope. Original capacity and cumulative wait4-row bounds are unresolved in34c0 and must not be declared closed until the small final amendment is read.",
+    "limits": "No compilation, execution, fixture, arithmetic control, actual filesystem size observation or runtime qualification is asserted. Unexpected I/O/kill may leave unavailable memory; the protocol retains actual durable prefixes and refuses acceptance without replay."
+  },
+  "operations": {
+    "source_GET": true,
+    "capacity_integer_arithmetic_only": true,
+    "compilation": 0,
+    "fixture_generation": 0,
+    "numerical_calls": 0,
+    "controls": 0,
+    "private_inputs": 0,
+    "H": 0,
+    "provider": 0
+  }
+}
