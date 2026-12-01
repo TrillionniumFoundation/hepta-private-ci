@@ -33,3 +33,17 @@ The objective is the exact mean root gain across all 128 worlds, with minimum ex
 The source/protocol is committed before any candidate search. One bounded H CPU execution is authorized because the existing cloud kernel belongs to a parallel study and unresolved cloud transport identities must not be repeated. No new512 observations, training steps or entropy are used.
 
 An independent theoretical review confirmed the tie, exact-difference, both-endpoint, signed-zero and simultaneous-event requirements. Final validation remains necessary; source reasoning and an optimizer's success flag alone are insufficient.
+
+## Completed disclosed-domain result
+
+The single frozen search finished in 12.360795856 CPU seconds (49.701070950 wall seconds). It covered all 9208448122967489861 admissible finite binary64 words, including both signed zeros, by 9,522 actual state switches and 8,499 complete policy intervals. There were exactly two all-state-noninferior intervals and no interval with positive initial mean gain. The deterministic optimum is KEEP, with zero changed parameter words and zero edit norm.
+
+The two accepted cells change 0 and 1 actions, respectively, and improve 0 and 3 full-state values. Neither improves an initial value on any world. This leaves room for statewise changes without establishing useful root utility. No claim is made that all fixed-architecture edits are impossible.
+
+The optimizer verified 177,768 endpoint/original score words, 19,044 original-function threshold/predecessor READ words, and 20,924 exact incremental Bellman invariants. It serialized the selected model, reconstructed every causal feature again, performed complete original forwards and 128 full exact policy DPs. The chosen serialized model is fieldwise equal to KEEP; its different container hash reflects canonical serialization, not a changed neural weight.
+
+An independent verifier then recomputed complete reverse-time Fraction DPs for every affected world at every interval, without the optimizer's incremental-parent algorithm. It passed 8,882 full DPs, 4,593,578 state-value recomputations during the scan, all 19,044 actual threshold words, and a second source reconstruction of all 59,256 hidden rows. Every one of the 8,497 rejected cells has a concrete negative-full-value state witness. Both noninferior cells and their zero initial gains were verified. Verification cost 14.222156812 CPU seconds (57.088419369 wall seconds).
+
+The full private evidence package contains 274 original members, including per-state thresholds, every scanned interval, the selected actual checkpoint and score arrays, and the independent per-cell negative witnesses. Its byte length is 3,525,262 and SHA-256 is bcadd54ffba4a3a68c6f3ab2dfafa41a1cdf001c29e9571d2da69fa29f89253a. The old input corpus is separately pinned, not duplicated. Generic code and protocols are retained here; private weights and graphs are not published.
+
+This is a complete exclusion of positive root gain only for the specified one-bias trust interval, fixed remaining weights, old 128 supplied-law graphs and all-state noninferiority constraint. There was no new random draw, gradient training or use of the newly disclosed 512 worlds. It does not exclude compensated multiweight changes, relaxed protection contracts, different bodies or other deployment laws.
