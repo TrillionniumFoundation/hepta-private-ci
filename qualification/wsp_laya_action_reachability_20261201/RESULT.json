@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.laya.act-reachability-and-compiled-rule.v1",
+  "protocol_sha256": "88800a1d66eb1f2dcad14c0536fc2be55a89d90ca0477a6d6bc26189d6bf11a8",
+  "actual_adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "rows": 42,
+  "bounds": {
+    "mask64": {
+      "certified_positive_rows": 42,
+      "minimum_final_margin_lower": 2455.6123953362858,
+      "minimum_required_budget_multiplier_lower": 182.93618473970875,
+      "minimum_required_relative_radius_lower": 0.9146809236985436
+    },
+    "mask256": {
+      "certified_positive_rows": 42,
+      "minimum_final_margin_lower": 2442.188976003344,
+      "minimum_required_budget_multiplier_lower": 91.6620622673981,
+      "minimum_required_relative_radius_lower": 0.45831031133699046
+    }
+  },
+  "quality": {
+    "training_rows": {
+      "n": 32,
+      "price_correct": 1,
+      "arms": {
+        "KEEP": {
+          "mean_cost": 2.90625,
+          "act_count": 32
+        },
+        "ALWAYS_ESCALATE": {
+          "mean_cost": 0.5,
+          "act_count": 0
+        },
+        "EXTERNAL_COST_RULE": {
+          "mean_cost": 0.5,
+          "act_count": 0
+        },
+        "COMPILED_GELU_RULE": {
+          "mean_cost": 0.5,
+          "act_count": 0
+        }
+      }
+    },
+    "purged_historical_rows": {
+      "n": 10,
+      "price_correct": 0,
+      "arms": {
+        "KEEP": {
+          "mean_cost": 3.0,
+          "act_count": 10
+        },
+        "ALWAYS_ESCALATE": {
+          "mean_cost": 0.5,
+          "act_count": 0
+        },
+        "EXTERNAL_COST_RULE": {
+          "mean_cost": 0.5,
+          "act_count": 0
+        },
+        "COMPILED_GELU_RULE": {
+          "mean_cost": 0.5,
+          "act_count": 0
+        }
+      }
+    }
+  },
+  "f64_vs_original_f32_max_abs_error": 0.0002975068982777884,
+  "compiled_identity_max_abs_error": 2.220446049250313e-16,
+  "component_save_reload_exact": true,
+  "compiled_changed_coordinates": {
+    "act_head.0.weight": 1544,
+    "act_head.0.bias": 2,
+    "act_head.2.weight": 512,
+    "act_head.2.bias": 2
+  },
+  "compiled_component_sha256": "e8ceb59965238bab5f044bbae320f0ad4ec36bd70897e18cc14b7a712bf15a42",
+  "new_encoder_forwards": 0,
+  "gradient_steps": 0,
+  "compiled_beats_always_escalate": false,
+  "production_adoption": false,
+  "independent_confirmation": false,
+  "cpu_seconds": 3.106074148,
+  "wall_seconds": 3.1073124360009388
+}

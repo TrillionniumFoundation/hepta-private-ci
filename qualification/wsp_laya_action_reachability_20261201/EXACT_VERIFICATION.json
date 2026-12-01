@@ -1,0 +1,20 @@
+{
+  "rows": 42,
+  "independent_exact_certificates": 84,
+  "linear_coordinates_checked": 8257536,
+  "transcendental_approximation_used": false,
+  "all_passed": true,
+  "domain": {
+    "pooled_768_features": "frozen original F32 capture",
+    "four_auxiliary_features": "independent real intervals [0,2], a conservative superset of valid PRICE probability features",
+    "first_action_linear": "frozen parent F16 parameters interpreted as real numbers",
+    "gelu": "exact z*Phi(z); ReLU(z)-0.4 <= GELU(z) <= ReLU(z)",
+    "output_bias": "frozen",
+    "output_weight_delta": "any effective real matrix, Frobenius norm <= 0.005 * parent full output weight norm",
+    "original_mask": "both output rows, first 64 hidden coordinates",
+    "relaxed_mask": "both output rows, all 256 hidden coordinates; same norm radius",
+    "arithmetic": "outward-rounded binary64 enclosure, square-root bounds checked with exact rationals",
+    "limitation": "does not certify arbitrary ill-conditioned factorized FP32 LoRA implementations or hardware GELU rounding"
+  },
+  "cpu_seconds": 0.9724700929999999
+}

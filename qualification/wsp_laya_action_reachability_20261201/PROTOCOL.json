@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.laya.act-reachability-and-compiled-rule.v1",
+  "diagnostic_not_blind": true,
+  "preliminary_actual_margins_seen": true,
+  "base_sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+  "adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "act_block_sha256": "48380768d034b3b222953d5f8dc7f3b7f73cad813a055462cda3c8449b521c39",
+  "population": "42 retained original single-row RAW captures: 32 training, 10 purged historical; no prospective rows",
+  "domain": {
+    "pooled_768_features": "frozen original F32 capture",
+    "four_auxiliary_features": "independent real intervals [0,2], a conservative superset of valid PRICE probability features",
+    "first_action_linear": "frozen parent F16 parameters interpreted as real numbers",
+    "gelu": "exact z*Phi(z); ReLU(z)-0.4 <= GELU(z) <= ReLU(z)",
+    "output_bias": "frozen",
+    "output_weight_delta": "any effective real matrix, Frobenius norm <= 0.005 * parent full output weight norm",
+    "original_mask": "both output rows, first 64 hidden coordinates",
+    "relaxed_mask": "both output rows, all 256 hidden coordinates; same norm radius",
+    "arithmetic": "outward-rounded binary64 enclosure, square-root bounds checked with exact rationals",
+    "limitation": "does not certify arbitrary ill-conditioned factorized FP32 LoRA implementations or hardware GELU rounding"
+  },
+  "compiled_rule": {
+    "costs": {"correct_act": 0, "wrong_act": 3, "escalate": 0.5},
+    "u": "3 * original top PRICE probability - 2.5",
+    "identity": "GELU(u)-GELU(-u)=u",
+    "construction": "two first-layer hidden rows carry +/-u, two output rows carry +/-(GELU(u)-GELU(-u))/2",
+    "scope": "expanded-domain component control; violates original edit mask and norm; not production eligible",
+    "comparators": ["KEEP", "ALWAYS_ESCALATE", "EXTERNAL_COST_RULE", "COMPILED_GELU_RULE"]
+  },
+  "new_encoder_forwards": 0,
+  "neural_gradient_steps": 0,
+  "new_independent_quality_claim": false,
+  "trading_profit_claim": false,
+  "production_adoption": false
+}
