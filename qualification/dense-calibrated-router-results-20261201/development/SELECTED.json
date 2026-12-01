@@ -1,0 +1,107 @@
+{
+  "adoption": false,
+  "all_intervals_sha256": "15baf785cf389d4ae8d4deba5778d8b3e17e9e4c79743c7d2c65bdc485a83893",
+  "authority": "DENY_ALL",
+  "calibration_input_sha256": "f61b09d11cd505334718ed983537379ff872c75a6df064d0a2c089297db8fa18",
+  "candidate": "1/full",
+  "child_variant": "full",
+  "development_data_already_observed": true,
+  "development_gate_passed": true,
+  "final_loaded": false,
+  "final_scored": false,
+  "independent_development_validation": false,
+  "interval": {
+    "candidate": "1/full",
+    "eligible": true,
+    "lower": -605030,
+    "new_correct": 50,
+    "old_correct": 96,
+    "old_regressions": 0,
+    "threshold": -541442,
+    "upper": -477854,
+    "width": 127177
+  },
+  "model_sha256": {
+    "child": "b2a34d0f0230c94601a9755a5979e59c11f9d078be176102f917232b453dd3c2",
+    "encoder": "1e5d0a0afa6304a31c80ba987717e9b547578ac8b02db1252a43dc0ba11a20e2",
+    "parent": "0f818635e2ecdc63f7cdd180564eed7f0d929335a9cba3480d889d031d7ff500",
+    "router": "5b8b75594a95ab406db4dfd981a5f2eec077ee1433723e12c8f482520a23ebcc"
+  },
+  "native_binary_sha256": "acc69d9d3eef03a0f8150ee3770c4cc0b6a9437ece4bded367d7a2747e455eaa",
+  "native_development": {
+    "cut_child": {
+      "native_total_nanos": 3614191,
+      "result_path": "evaluations/development-cut_child/RESULT.json",
+      "result_sha256": "f84b43bf17c40bff6b4bdc7badb480e2fee1084f737ababf054ce64341450959",
+      "score": {
+        "eligible": false,
+        "new_correct": 0,
+        "new_rows": 60,
+        "old_correct": 96,
+        "old_regressions": 0,
+        "old_rows": 100
+      }
+    },
+    "cut_parent": {
+      "native_total_nanos": 3621192,
+      "result_path": "evaluations/development-cut_parent/RESULT.json",
+      "result_sha256": "c51d37a3c1ebb40a4a7886899d936eb8bd97bb5759ec1c47613d31641283f22a",
+      "score": {
+        "eligible": false,
+        "new_correct": 51,
+        "new_rows": 60,
+        "old_correct": 88,
+        "old_regressions": 9,
+        "old_rows": 100
+      }
+    },
+    "intact": {
+      "native_total_nanos": 3663616,
+      "result_path": "evaluations/development-intact/RESULT.json",
+      "result_sha256": "968bec466305c5e48353cebaaeaf7b2d771fc7e4c8e187cf438edf590d82b6e3",
+      "score": {
+        "eligible": true,
+        "new_correct": 50,
+        "new_rows": 60,
+        "old_correct": 96,
+        "old_regressions": 0,
+        "old_rows": 100
+      }
+    },
+    "mismatch": {
+      "native_total_nanos": 3699529,
+      "result_path": "evaluations/development-mismatch/RESULT.json",
+      "result_sha256": "b7b205177ce121e61c0bf90092e4458533ed1b21777ff32b4160e697968865b8",
+      "score": {
+        "eligible": false,
+        "new_correct": 8,
+        "new_rows": 60,
+        "old_correct": 90,
+        "old_regressions": 7,
+        "old_rows": 100
+      }
+    }
+  },
+  "native_development_confirmed": true,
+  "native_label_control": {
+    "native_total_nanos": 3673871,
+    "result_path": "evaluations/development-label-control/RESULT.json",
+    "result_sha256": "5123102e726d49cebc2d7ca948a55d96659af8381a0702273101d8e6fd244604",
+    "score": {
+      "eligible": false,
+      "new_correct": 1,
+      "new_rows": 84,
+      "old_correct": 3,
+      "old_regressions": 7,
+      "old_rows": 76
+    }
+  },
+  "native_source_commit": "30d4f13e517ffad9e72efd46b8f63c6517e74250",
+  "original_execution_manifest_sha256": "9e7b58fd429c6d929396228bb0be20b8705b40782072bb6906e82c0746e006fe",
+  "original_result_sha256": "13e5ce6f73a7d497aac65c5825a0c494061ed6e4128b0451a3c9d90e741a841a",
+  "protocol_sha256": "d96b39c3a173e3fb2576487d1615b8e77921f1dfe7f9093baeafc8d9c8630c8b",
+  "reward": false,
+  "schema": "hepta.digits-kernel-router.calibrated-selection.v1",
+  "threshold_q24": -541442,
+  "training_input_digest": "c9f86247e2f9a862458f92ae037ce503ee9f508e3835e1bd62a25867b2ca45d0"
+}
