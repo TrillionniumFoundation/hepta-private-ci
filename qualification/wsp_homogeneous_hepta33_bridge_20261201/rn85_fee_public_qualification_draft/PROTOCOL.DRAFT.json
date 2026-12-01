@@ -1,0 +1,452 @@
+{
+  "schema": "hepta-rn85-fee-integrated-public-qualification-draft-v1",
+  "status": "DRAFT_NOT_EXECUTABLE",
+  "source_only": true,
+  "executions": 0,
+  "scope": "Six fixed source-law represent85 states plus one homogeneous typed refusal, one fixed operation-budget refusal; one fee guard per unchanged synthetic law. No extra full Bellman compile/evaluate.",
+  "case_definitions": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "8bce2ec0cc0cc41d7a98560de63905e868df2d0b",
+    "directory": "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_public_qualification_draft",
+    "definition_profile": "synthetic selected-slot capsule semantics",
+    "original_NumpyPolicy_table_key_constructor_equivalence": false
+  },
+  "integration": {
+    "native_owner": "neuron_audit unified standalone probe",
+    "native_invocations_per_case": 1,
+    "extra_native_processes": 0,
+    "reference_owner": "same per-case reference_cli",
+    "extra_reference_processes": 0,
+    "native_function": "extras::run_extras(case_name, root_capsule, &LawCapsule33, &Chart33, &Program, &CompilePrefix, NATIVE_DIR)",
+    "native_creates": "NATIVE_DIR/extras",
+    "reference_function": "reference85.qualify_case(case, original_files_six_bytes, NATIVE_DIR, CHECK_DIR/extras, lambda: budget('rn85_fee_extras'))",
+    "reference_creates": "CHECK_DIR/extras",
+    "preconditions": [
+      "Root capsule/source pins and root34 words already authenticated by the unified probe.",
+      "Same-case full tree compile/evaluate and both complete framed records must be durable first.",
+      "Native output must be closed and all native process descendants reaped before the Python reference reads it.",
+      "Output roots are fresh create-only; no retry or repeated invocation."
+    ]
+  },
+  "fixed_success_calls": [
+    {
+      "case": "grid_complete_33",
+      "id": "A_root",
+      "path": [],
+      "tick": 0,
+      "history": [],
+      "pending": null,
+      "fields": {
+        "budget": 3,
+        "elapsed": "+0",
+        "charges": "+0",
+        "last_symbol": 0,
+        "last_reliability": "1/2"
+      },
+      "rn": {
+        "add": 6932,
+        "mul": 6930,
+        "sub": 0,
+        "div": 15,
+        "total": 13877
+      }
+    },
+    {
+      "case": "grid_complete_33",
+      "id": "A_success_pending",
+      "path": [
+        [
+          2,
+          "Success1"
+        ],
+        [
+          2,
+          "NoDue"
+        ]
+      ],
+      "tick": 2,
+      "history": [
+        [
+          0,
+          1,
+          1,
+          "1/2"
+        ]
+      ],
+      "pending": [
+        1,
+        3
+      ],
+      "fields": {
+        "budget": 1,
+        "elapsed": "3/2",
+        "charges": "3/32",
+        "last_symbol": 1,
+        "last_reliability": "1/2"
+      },
+      "rn": {
+        "add": 6969,
+        "mul": 6971,
+        "sub": 2,
+        "div": 49,
+        "total": 13991
+      }
+    },
+    {
+      "case": "grid_complete_33",
+      "id": "A_deadline_three",
+      "path": [
+        [
+          2,
+          "Success1"
+        ],
+        [
+          2,
+          "NoDue"
+        ],
+        [
+          1,
+          "Success0"
+        ],
+        [
+          2,
+          "NoDue"
+        ],
+        [
+          1,
+          "Success1"
+        ],
+        [
+          1,
+          "NoDue"
+        ]
+      ],
+      "tick": 6,
+      "history": [
+        [
+          0,
+          1,
+          1,
+          "1/2"
+        ],
+        [
+          1,
+          3,
+          0,
+          "1"
+        ],
+        [
+          3,
+          5,
+          1,
+          "1/2"
+        ]
+      ],
+      "pending": null,
+      "fields": {
+        "budget": 0,
+        "elapsed": "6",
+        "charges": "9/32",
+        "last_symbol": 1,
+        "last_reliability": "1/2"
+      },
+      "rn": {
+        "add": 6746,
+        "mul": 6756,
+        "sub": 6,
+        "div": 114,
+        "total": 13622
+      }
+    },
+    {
+      "case": "nongrid_weighted_alias_complete",
+      "id": "B_early_wait",
+      "path": [
+        [
+          1,
+          "NoDue"
+        ]
+      ],
+      "tick": 1,
+      "history": [],
+      "pending": null,
+      "fields": {
+        "budget": 3,
+        "elapsed": "1",
+        "charges": "+0",
+        "last_symbol": 0,
+        "last_reliability": "1/2"
+      },
+      "rn": {
+        "add": 6932,
+        "mul": 6930,
+        "sub": 0,
+        "div": 15,
+        "total": 13877
+      }
+    },
+    {
+      "case": "nongrid_weighted_alias_complete",
+      "id": "B_late_pending",
+      "path": [
+        [
+          2,
+          "Success0"
+        ],
+        [
+          2,
+          "NoDue"
+        ],
+        [
+          1,
+          "Success0"
+        ],
+        [
+          2,
+          "NoDue"
+        ]
+      ],
+      "tick": 4,
+      "history": [
+        [
+          0,
+          1,
+          0,
+          "1"
+        ],
+        [
+          1,
+          3,
+          0,
+          "1"
+        ]
+      ],
+      "pending": [
+        3,
+        5
+      ],
+      "fields": {
+        "budget": 0,
+        "elapsed": "4",
+        "charges": "1",
+        "last_symbol": -1,
+        "last_reliability": "1"
+      },
+      "rn": {
+        "add": 6907,
+        "mul": 6913,
+        "sub": 4,
+        "div": 82,
+        "total": 13906
+      }
+    },
+    {
+      "case": "nongrid_weighted_alias_complete",
+      "id": "B_late_three",
+      "path": [
+        [
+          2,
+          "Success0"
+        ],
+        [
+          2,
+          "NoDue"
+        ],
+        [
+          1,
+          "Success0"
+        ],
+        [
+          2,
+          "NoDue"
+        ],
+        [
+          1,
+          "Success0"
+        ]
+      ],
+      "tick": 5,
+      "history": [
+        [
+          0,
+          1,
+          0,
+          "1"
+        ],
+        [
+          1,
+          3,
+          0,
+          "1"
+        ],
+        [
+          3,
+          5,
+          0,
+          "1"
+        ]
+      ],
+      "pending": null,
+      "fields": {
+        "budget": 0,
+        "elapsed": "5",
+        "charges": "1",
+        "last_symbol": -1,
+        "last_reliability": "1"
+      },
+      "rn": {
+        "add": 6845,
+        "mul": 6855,
+        "sub": 6,
+        "div": 114,
+        "total": 13820
+      }
+    }
+  ],
+  "remaining_calls": [
+    {
+      "id": "A_budget_refusal",
+      "case": "grid_complete_33",
+      "state": "A_success_pending",
+      "literal_operation_limit": 953,
+      "expected_attempted": 954,
+      "expected_returned": 953,
+      "expected_error": "RN(OperationBudget)",
+      "prefix": {
+        "completed_prior_stages": 1,
+        "completed_transition_columns": 14,
+        "current_column": 14,
+        "current_row": 13,
+        "last_product_hex": "3fd0000000000000",
+        "accumulator_hex": "0000000000000000",
+        "failed_operator": "Add",
+        "current_tick": 0,
+        "full_filtered_mass": null,
+        "full85": null
+      }
+    },
+    {
+      "id": "B_homogeneous_refusal",
+      "case": "nongrid_weighted_alias_complete",
+      "input": "original already evaluated Chart33, full34 words retained",
+      "expected_error": "HomogeneousTargetIsNotDeploymentBelief",
+      "literal_attempted": 0,
+      "literal_returned": 0
+    },
+    {
+      "id": "A_fee",
+      "case": "grid_complete_33",
+      "guard_calls": 1,
+      "expected": "SufficientForIdenticalEdgeFeeWords",
+      "sum": "25/64",
+      "quantum_exponent": -6
+    },
+    {
+      "id": "B_fee",
+      "case": "nongrid_weighted_alias_complete",
+      "guard_calls": 1,
+      "expected": "NotEstablished",
+      "sum": "3/2 + 4/2^60",
+      "quantum_exponent": -60
+    }
+  ],
+  "census": {
+    "successful_represent85_calls": 6,
+    "successful_represent85_literal_attempts": 83093,
+    "successful_represent85_literal_returns": 83093,
+    "success_add": 41331,
+    "success_multiply": 41355,
+    "success_subtract": 18,
+    "success_divide": 389,
+    "refused_budget_literal_attempts": 954,
+    "refused_budget_literal_returns": 953,
+    "homogeneous_literal_calls": 0,
+    "native_all_represent85_attempts": 84047,
+    "native_all_represent85_returns": 84046,
+    "fee_calls": 2,
+    "fee_outer_exact_attempts": 72,
+    "fee_outer_exact_returns": 72,
+    "fee_literal_attempts": 12,
+    "fee_literal_returns": 12,
+    "fee_nested_exact_attempts": 36,
+    "fee_nested_exact_returns": 36,
+    "native_extras_literal_attempts_including_fee": 84059,
+    "native_extras_literal_returns_including_fee": 84058,
+    "source_dependent_capsule_encodes": 7,
+    "source_dependent_capsule_decodes": 7,
+    "new_fulltree_compile": 0,
+    "new_fulltree_evaluate": 0,
+    "python_reference_success85_calls": 6,
+    "python_reference_budget_refusal_calls": 1,
+    "python_reference_fee_calls": 2,
+    "python_reference_fee_float_multiplications": 12,
+    "charges": "Reference arithmetic, public word decoding, fixture construction, path scanning, source/ELF loading, all I/O/fsync, native work and ownership are separately observed by the unified owner; no part is assumed free."
+  },
+  "limits": {
+    "native_represent85_success_operation_limit": 14217,
+    "native_represent85_bit_limit": 64000000,
+    "native_budget_case_operation_limit": 953,
+    "native_fee": "unchanged Budget::new:36 outer exact+6 RN observed expected;64 outer limit,4096-bit and1M limb limits;6 RN/64000bit visit limits.",
+    "per_file_bytes": 1048576,
+    "native_per_case": {
+      "bytes": 8388608,
+      "files": 32,
+      "normal_fixed_file_count": 26
+    },
+    "reference_per_case": {
+      "bytes": 8388608,
+      "files": 16,
+      "normal_fixed_file_count": 8
+    },
+    "all_extras_two_cases": {
+      "bytes": 33554432,
+      "files": 96,
+      "normal_fixed_file_count": 68
+    },
+    "time_and_memory": "Supplied by separate not-yet-frozen unified ordinary owner. Arithmetic operation bounds are not CPU-completion guarantees."
+  },
+  "reference_profile": {
+    "identity": "cpython312-linux-x86_64-separate-binary64-rn85-public-reference-v1",
+    "interpreter": "/usr/bin/python3.12",
+    "implementation": "CPython3.12/Linuxx86_64",
+    "float_info": {
+      "radix": 2,
+      "mant_dig": 53,
+      "max_exp": 1024,
+      "min_exp": -1021,
+      "rounds": 1
+    },
+    "fenv": "Fixed libm.so.6 fegetround() must return0; actual before/after records saved before checking, no fesetround or fallback.",
+    "operations": "Separate Python float +,-,*,/; no numpy, no math.fma, no fused expression.",
+    "scope": "Literal ordered33 transition and mask reductions; one contiguous8-lane33 sum; explicit source-order lazy emissions. Not original NumPy or BLAS dispatch qualification.",
+    "signed_zero": "Exact words compared, never epsilon. Existing source preserves IEEE zero signs. These six cases are not an exhaustive signed-zero or subnormal-domain suite."
+  },
+  "retention": {
+    "before_assertions": [
+      "Each controller capsule and intent is persisted before its numeric call.",
+      "Every native Trace85+Work and machine stages/full85/partial current-vector is fsynced before result/census/type assertions.",
+      "Every fee Prefix+Budget and exact returned components is fsynced before expectation assertions.",
+      "Each independent reference result is fsynced before looking at the native result for comparison.",
+      "Each ordinary failure retains current phase, already returned results, pending result and operation counts."
+    ],
+    "process_failure": "An abort/kill may stop between writes. Existing original prefix remains, but no promise that unreturned process memory is recoverable. No replay; whole-owner cleanup and exit determine completeness.",
+    "same_source": "SourcePins.state is root provenance, not a derived state digest. Full current controller tail and whole resulting capsule are retained and compared with predeclared reference state bytes.",
+    "failure_ledger": "Unexpected failure stops remaining extras calls. Expected typed/budget refusal alone is a successful negative control. NotEstablished is a complete conservative fee conclusion, not a defect."
+  },
+  "authority": {
+    "selected_slot_capsule_semantics": true,
+    "original_table_key_constructor": false,
+    "original_model": false,
+    "NumPy_BLAS_dispatch": false,
+    "homogeneous_equals_normalized_belief": false,
+    "full_trace_fee_identity": false,
+    "NDU": false,
+    "quality_or_production": false
+  },
+  "pending_before_execution": [
+    "Independent static review of both new executors and this protocol.",
+    "Unified probe/reference_cli/owner closure+source pins+toolchain+exact resource gates.",
+    "One explicit final protocol freeze/GO; no execution follows from this DRAFT."
+  ],
+  "old_tasks": "No invocation, reinterpretation or retry of any old UNKNOWN/private/cloud task or existing qualified controls."
+}
