@@ -948,6 +948,9 @@ mod capture_tests;
 #[cfg(unix)]
 #[path = "native_turn_record_tests.rs"]
 mod record_tests;
+#[cfg(unix)]
+#[path = "native_turn_remote_memory_tests.rs"]
+mod remote_memory_tests;
 #[path = "native_turn_replay_physical_tests.rs"]
 mod replay_physical_tests;
 #[path = "native_turn_replay_tests.rs"]

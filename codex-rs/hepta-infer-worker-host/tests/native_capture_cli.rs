@@ -89,6 +89,13 @@ async fn native_cli_capture_requires_opt_in_and_a_fresh_settled_success() -> Res
     }
     bodies.push(responses::sse(vec![responses::ev_response_created("failed-response"),
         serde_json::json!({"type":"response.failed","response":{"id":"failed-response","error":{"code":"insufficient_quota","message":"controlled fixture refusal"}}})]));
+    bodies.push(responses::sse(vec![
+        responses::ev_response_created("dev-owner-unconfigured"),
+        responses::ev_message_item_added("dev-owner-message", ""),
+        responses::ev_output_text_delta(ANSWER),
+        responses::ev_assistant_message("dev-owner-message", ANSWER),
+        responses::ev_completed("dev-owner-unconfigured"),
+    ]));
     let requests = responses::mount_sse_sequence(&server, bodies).await;
     let codex = if let Some(path) = std::env::var_os("HEPTA_COGNITIVE_TEST_CODEX_EXE") {
         path.into()
@@ -128,7 +135,7 @@ async fn native_cli_capture_requires_opt_in_and_a_fresh_settled_success() -> Res
     std::fs::write(&config_path, serde_json::to_vec(&config)?)?;
     std::fs::set_permissions(&config_path, std::fs::Permissions::from_mode(0o600))?;
     let issuer = tokio::spawn(async move {
-        for nonce in 1..=4 {
+        for nonce in 1..=5 {
             let (stream, _) = timeout(Duration::from_secs(30), listener.accept()).await??;
             let (reader, writer) = stream.into_split();
             drop(
@@ -240,8 +247,18 @@ async fn native_cli_capture_requires_opt_in_and_a_fresh_settled_success() -> Res
                 .contains("hepta.native.observed-turn-export.v1")
         );
     }
+    let mut command = worker(&host, &root, "dev-owner-unconfigured")?;
+    command.arg("--remember-native-turn-with-dev-owner");
+    let refused = invoke(command).await?;
+    assert!(!refused.status.success());
+    assert!(serde_json::from_slice::<NativeRunOutput>(&refused.stdout)?.succeeded());
+    let error = String::from_utf8_lossy(&refused.stderr);
+    assert!(error.contains("outcome unknown") && error.contains("do not repeat"));
+    assert!(!error.contains(PROMPT) && !error.contains(ANSWER));
+    assert!(!error.contains("hepta.native.dev-owner-stored-record-receipt"));
+    // The model result remains visible, and the refused persistence does not rerun it.
     issuer.await??;
-    assert_eq!(requests.requests().len(), 4);
+    assert_eq!(requests.requests().len(), 5);
     assert_eq!(std::fs::read_dir(&exports)?.count(), 1);
     assert_eq!(std::fs::read(&record_path)?, raw);
     host.shutdown().await;
@@ -283,6 +300,42 @@ async fn native_cli_capture_preflight_refuses_context_and_existing_destination()
         assert!(result.stdout.is_empty());
         assert_eq!(std::fs::read_dir(&root)?.count(), 0);
     }
+    for flag in [
+        "--context-query",
+        "--intelligence-run-id",
+        "--intelligence-revision",
+        "--intelligence-context-digest",
+        "--intelligence-envelope-digest",
+    ] {
+        let mut command = Command::new(&binary);
+        command.args([
+            "--profile",
+            "native-app-server",
+            "--remember-native-turn-with-dev-owner",
+            flag,
+            "1",
+        ]);
+        let result =
+            timeout(Duration::from_secs(30), command.kill_on_drop(true).output()).await??;
+        assert!(!result.status.success());
+        assert!(
+            String::from_utf8_lossy(&result.stderr)
+                .contains("cannot inherit context or intelligence permission")
+        );
+        assert!(result.stdout.is_empty());
+        assert_eq!(std::fs::read_dir(&root)?.count(), 0);
+    }
+    let mut command = Command::new(&binary);
+    command.args([
+        "--profile",
+        "native-app-server",
+        "--remember-native-turn-with-dev-owner",
+        "--remember-native-turn-with-dev-owner",
+    ]);
+    let duplicate = timeout(Duration::from_secs(30), command.kill_on_drop(true).output()).await??;
+    assert!(!duplicate.status.success());
+    assert!(String::from_utf8_lossy(&duplicate.stderr).contains("must be selected only once"));
+    assert!(duplicate.stdout.is_empty());
     std::fs::write(&path, b"preserve existing record")?;
     let mut command = Command::new(binary);
     command

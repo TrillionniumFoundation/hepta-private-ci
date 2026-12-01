@@ -23,6 +23,7 @@ pub(super) enum FixtureInput {
     StickyEnvironment,
     ModelOverride,
     WireExpansionLimit,
+    OwnerFrameLimit,
     RawByteLimit,
 }
 
@@ -59,6 +60,7 @@ pub(super) fn fixture_observation(mode: FixtureInput) -> Result<NativeObservedTu
         FixtureInput::StickyEnvironment => params.environments = None,
         FixtureInput::ModelOverride => params.model = Some("different".into()),
         FixtureInput::WireExpansionLimit => output.output = "x".repeat(24_000),
+        FixtureInput::OwnerFrameLimit => output.output = "x".repeat(14_000),
         FixtureInput::RawByteLimit => output.output = "x".repeat(70 * 1024),
     }
     pending.payload = serde_json::to_vec(&params)?;
