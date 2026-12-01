@@ -24,7 +24,9 @@ jobs:
     # Code-mode unit tests run on every Bazel target. When authenticated RBE
     # is available, the Windows-cross shards exercise the source-built V8 path.
     # Hosted macOS runs the full suite with bounded native test parallelism.
-    timeout-minutes: ${{ startsWith(matrix.os, 'macos-') && 90 || 60 }}
+    # Intel can exceed 90 minutes while running the unchanged full suite.
+    # Allow the job to finish and upload its Bazel diagnostics.
+    timeout-minutes: ${{ matrix.os == 'macos-15-intel' && 150 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:

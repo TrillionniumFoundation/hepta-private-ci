@@ -1359,6 +1359,9 @@ async fn pty_preserving_inherited_fds_keeps_python_repl_running() -> anyhow::Res
     let preserved_fd = unsafe { std::fs::File::from_raw_fd(fds[1]) };
 
     let mut env_map: HashMap<String, String> = std::env::vars().collect();
+    // Exercise the interactive process and inherited fd, not Python's terminal
+    // UI. A plain terminal avoids PyREPL's redraw traffic on slower runners.
+    env_map.insert("TERM".to_string(), "dumb".to_string());
     env_map.insert(
         "PRESERVED_FD".to_string(),
         preserved_fd.as_raw_fd().to_string(),
