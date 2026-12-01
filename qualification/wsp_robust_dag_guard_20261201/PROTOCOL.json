@@ -1,0 +1,296 @@
+{
+  "schema": "hepta-robust-dag-guard-public-qualification-v1",
+  "scientific_identity": "wsp-robust-dag-guard-public-20261201-4cbd-v1",
+  "status": "DRAFT_AWAITING_SOURCE_REVIEW",
+  "input_scope": "Only four source-defined public controls; no external scientific file, model, fresh sample or previous event-mechanism replay.",
+  "source_files": {
+    "checked_ratio.rs": {
+      "bytes": 3295,
+      "sha256": "b6720643affc0d1f10b2f149db2bdd01c1b906cc3a5e9e762748c1f6e2639da3"
+    },
+    "input.rs": {
+      "bytes": 7193,
+      "sha256": "779b14f24c0e4be4c9f5144ddb638bee5cb681ac54efd8ec3466cc8ebdff2265"
+    },
+    "guard.rs": {
+      "bytes": 5475,
+      "sha256": "c25d71f2d9a3baf62db1ab14d445b338de42fd459830a1b9db60ebdf19b9ddd2"
+    },
+    "controls.rs": {
+      "bytes": 14585,
+      "sha256": "632334d172ada5cd8da6a97b75a6e2ecfe1049300f7725b89f9fe8f2dcd4d792"
+    },
+    "lib.rs": {
+      "bytes": 297,
+      "sha256": "3c8e3bb0850f7a693c6218c78d4946c0262193932a3cb6aea78b5f576be7a52f"
+    },
+    "ci_once.py": {
+      "bytes": 11800,
+      "sha256": "1de79946c4455deeeabb28896de8c660920e76d9bb5ebe88073295914e353dc6"
+    },
+    "owned_process.py": {
+      "bytes": 11037,
+      "sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214"
+    }
+  },
+  "original_theorem": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "ref": "c20787b5147f3fdc51af50a1182fe6d9a1f1c3a5",
+    "path": "research/wsp-synthesis-20261130/THEOREM_ROBUST_DAG_GUARD.md",
+    "bytes": 6085,
+    "sha256": "e28d0ec62d3b84eb274e65ef0cdff988713046046acb4b707db52130111c444f"
+  },
+  "reused_sources": {
+    "checked_ratio": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "07d7732429b878119355d04bab799d2d10bb2190",
+      "path": "qualification/wsp_first_hit_memory_rust_20261201/checked_ratio.rs",
+      "bytes": 3295,
+      "sha256": "b6720643affc0d1f10b2f149db2bdd01c1b906cc3a5e9e762748c1f6e2639da3",
+      "byte_for_byte_unchanged": true
+    },
+    "owner": {
+      "bytes": 11037,
+      "sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214",
+      "byte_for_byte_unchanged": true,
+      "provenance": "Original 9bc single-child pidfd/subreaper/wait4 owner already used in completed official event study; no owner controls rerun."
+    },
+    "ci_wrapper_base": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "07d7732429b878119355d04bab799d2d10bb2190",
+      "path": "qualification/wsp_first_hit_memory_rust_20261201/ci_once.py",
+      "bytes": 11458,
+      "sha256": "0b1625bf918871d2bc8c2143b6911f093204425f5b21bcc25e7b179932e52137",
+      "changes": "New rust --test library entry, four named control receipts and task schema only; original supervisor byte-for-byte."
+    }
+  },
+  "math_scope": {
+    "state_count_maximum": 32,
+    "legal_actions_per_state_maximum": 16,
+    "initial_distribution_supported": false,
+    "one_declared_root": true,
+    "full_candidate_and_KEEP_matrices": true,
+    "nonnegative_Pbar_required": true,
+    "row_stochasticity_or_contraction_required": false,
+    "saved_value_residual": "eta=rhat+Phat*v-v, exact and always included",
+    "envelope": "b=er+E*abs(v)+abs(eta); e_i=b_i+sum(j>i)Pbar_ij*e_j",
+    "root_difference": "exact saved candidate value minus exact saved KEEP value",
+    "lower_bound": "g-e_candidate[root]-e_KEEP[root]",
+    "decisions": {
+      "positive": "Conditional strictly positive bound",
+      "zero": "Conditional noninferior bound",
+      "negative": "Inconclusive; not a regression proof"
+    },
+    "guard_estimates_error_bounds": false,
+    "guard_proves_policy_stability": false,
+    "guard_proves_real_support_completeness": false,
+    "external_model_premises_verified": false,
+    "production_authorization": false
+  },
+  "required_declarations": [
+    "nonempty joint model set",
+    "complete shared state and union support",
+    "entrywise bounds jointly cover declared set",
+    "reward error covers probability-fee joint variation",
+    "legal actions and tie rule fixed throughout set",
+    "each policy action vector fixed throughout same set"
+  ],
+  "arithmetic": {
+    "number_system": "canonical checked i128 rational; exact successful operations",
+    "i128_minimum_magnitude": "REFUSE",
+    "zero_denominator": "REFUSE",
+    "intermediate_overflow": "REFUSE; no approximate or wider fallback",
+    "binary64_import": "Integer sign/exponent/significand decoding; +/-0 exact zero; finite reduced numerator magnitude and denominator each <=i128::MAX",
+    "NaN_and_infinities": "REFUSE",
+    "finite_outside_import_domain": "REFUSE",
+    "all_finite_binary64_supported": false,
+    "host_floating_point_in_scientific_decisions": false,
+    "RN_or_gradual_underflow_assumption_needed": false,
+    "cross_cancellation_before_every_primitive": false,
+    "final_reduced_fit_does_not_imply_execution_admitted": true
+  },
+  "controls": [
+    {
+      "name": "nonzero_errors_residual_and_weighted_fee_corner_oracle",
+      "fixed_guard_calls": 2,
+      "independent_policy_corner_values": 16,
+      "paired_corner_differences": 64,
+      "eta0": "1/10",
+      "root_error": "31/100",
+      "positive_lower": "9/50",
+      "loose_Pbar": "3/2",
+      "loose_lower": "0",
+      "fee_inside_weighted_sum": true
+    },
+    {
+      "name": "omitting_saved_value_residual_would_falsely_accept",
+      "fixed_guard_calls": 1,
+      "unsafe_lower": "3/32",
+      "correct_lower": "-5/32",
+      "true_center_gain": "-1/8",
+      "true_corner_gains": 4,
+      "source": "one-node dyadic action rewards; binary64 saved candidate +1/8"
+    },
+    {
+      "name": "action_support_scope_and_failure_prefix_refusals",
+      "fixed_guard_calls": 15,
+      "input_refusals": 13,
+      "one_budget_stop_after_retained_row": true,
+      "one_used_progress_refusal": true
+    },
+    {
+      "name": "binary64_domain_nan_overflow_and_exact_boundary",
+      "fixed_guard_calls": 4,
+      "exact_positive_one_ulp": "1/4503599627370496",
+      "zero_bound": true,
+      "nonfinite_imports": "NaN,+infinity,-infinity",
+      "finite_domain_refusals": true,
+      "integer_overflow_refusals": true
+    }
+  ],
+  "maximum_work": {
+    "public_tests": 4,
+    "test_processes": 1,
+    "guard_calls_including_refusals": 22,
+    "original_model_calls": 0,
+    "original_checkpoint_reads": 0,
+    "uncertainty_estimation_calls": 0,
+    "neural_gradient_calls": 0,
+    "fresh_worlds": 0,
+    "random_draws": 0,
+    "previous_event_mechanism_reexecutions": 0
+  },
+  "budgets": {
+    "compilation": {
+      "cpu_rlimit": [
+        30,
+        35
+      ],
+      "wall_seconds": 45
+    },
+    "compiler_identity": {
+      "cpu_rlimit": [
+        5,
+        7
+      ],
+      "wall_seconds": 10
+    },
+    "each_child_address_space_bytes": 2147483648,
+    "each_child_single_file_cap_bytes": 33554432,
+    "external_child_cpu_rlimit": [
+      50,
+      55
+    ],
+    "external_child_wall_seconds": 82,
+    "external_owner_cpu_seconds": 50,
+    "external_owner_wall_seconds": 85,
+    "outer_official_job_minutes": 3,
+    "per_stage_cleanup_seconds": 3,
+    "scientific_body": {
+      "cpu_rlimit": [
+        5,
+        7
+      ],
+      "wall_seconds": 8
+    },
+    "whole_ci_owner_cpu_seconds": 45,
+    "whole_ci_owner_wall_seconds": 75
+  },
+  "free_bytes_required": 67108864,
+  "compiler": {
+    "compilation_invocations": 1,
+    "flags": [
+      "--edition=2021",
+      "--test",
+      "-C",
+      "opt-level=2",
+      "-C",
+      "debuginfo=0",
+      "-C",
+      "codegen-units=1",
+      "-C",
+      "overflow-checks=yes"
+    ],
+    "identity": "Whole actual compiler file SHA plus rustc --version --verbose; compiled binary whole SHA retained.",
+    "metadata_invocations": 1,
+    "policy": "Use direct preinstalled stable-x86_64-unknown-linux-gnu/bin/rustc; no rustup shim, toolchain installation, cargo or crates."
+  },
+  "ownership": {
+    "all_stages_reaped_and_echild_required": true,
+    "external_wait4_terminal_required": true,
+    "source": "owned_process.py",
+    "source_unchanged": true,
+    "compiler_may_spawn_linker": true,
+    "control_process_spawns_threads": "Rust harness constrained to one test thread; no application worker subprocess or network",
+    "cpu_affinity": "original owner selects min admitted CPU; actual affinity recorded",
+    "unknown_no_retry": true,
+    "compiler_is_not_qualified_by_old_no_spawn_controls": true
+  },
+  "output": {
+    "compiled_binary_maximum_bytes": 16777216,
+    "complete_control_stdout_maximum_bytes": 262144,
+    "complete_control_stderr_maximum_bytes": 262144,
+    "whole_inventory_maximum_bytes": 33554432,
+    "whole_inventory_maximum_files": 330,
+    "four_original_control_records_required": true,
+    "original_rust_harness_4_pass_summary_required": true,
+    "unknown_cleanup_no_archive_walk": true,
+    "completed_progress_rows_preserved_on_error": true,
+    "arithmetic_failure_no_certificate": true,
+    "reused_progress_refused": true
+  },
+  "cost_accounting": {
+    "compile_and_controls_separate": true,
+    "compiler_identity_separate_measured_setup": true,
+    "exact_control_arithmetic_is_new_scientific_verification": true,
+    "nested_measurements_not_added": true,
+    "final_write_and_interpreter_tail_explicitly_unmeasured_by_inner_receipt": true,
+    "local_V8_source_preparation_CPU_not_measured": true,
+    "rational_primitives_not_individually_counted": true
+  },
+  "qualification": {
+    "root_static_review_pending": true,
+    "peer_static_review_pending": true,
+    "final_GO_required": true,
+    "new_compilation_count": 0,
+    "new_control_execution_count": 0,
+    "new_original_model_execution_count": 0
+  },
+  "claims": {
+    "conditional_theorem_implementation": true,
+    "real_error_bounds_obtained": false,
+    "real_head_argmax_stability_established": false,
+    "actual_checkpoint_quality_demonstrated": false,
+    "fresh_quality_demonstrated": false,
+    "Runtime_registration": false,
+    "transaction_or_recovery_qualification": false,
+    "production_adoption": false
+  },
+  "workflow": {
+    "activation": "Only after root GO: replace the one FROZEN_PROTOCOL_SHA placeholder with this protocol whole SHA; add active workflow and open the fixed new PR. No Rust or owner changes.",
+    "currently_active": false,
+    "review_template": "workflow.inactive.yml",
+    "inactive_template_with_protocol_placeholder": {
+      "bytes": 5436,
+      "sha256": "42f2a36c1caaf368c83e7dea1a3b39f5cfd84154765019cca3c95cae0360d736"
+    },
+    "exact_repository": "TrillionniumFoundation/hepta-private-ci",
+    "exact_head_branch": "research/wsp-robust-dag-guard-20261201-4cbd",
+    "exact_active_workflow_path": ".github/workflows/wsp-robust-dag-guard-once.yml",
+    "same_repository_head_required": true,
+    "run_number_must_equal": 1,
+    "run_attempt_must_equal": 1,
+    "trigger_after_GO": "Only opened; no synchronize trigger; failure or UNKNOWN will not rerun",
+    "checkout_commit": "11d5960a326750d5838078e36cf38b85af677262",
+    "upload_artifact_commit": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+    "complete_close_required_before_artifact_upload": true
+  },
+  "theory": {
+    "bytes": 10196,
+    "sha256": "ed4405cc224f16bfaf619e8cd6f21813d4cc4aa34664250eb6c58b2a1dc58547"
+  },
+  "readme": {
+    "bytes": 2219,
+    "sha256": "b55a852e45d2dc4ec9c79432a8008f4d8cb6e688fdd4d6fc2a11fa213ff00ea8"
+  }
+}

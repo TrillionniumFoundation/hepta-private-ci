@@ -1,0 +1,99 @@
+name: One public conditional robust DAG guard qualification
+on:
+  pull_request:
+    types: [opened]
+    paths:
+      - 'qualification/wsp_robust_dag_guard_20261201/**'
+      - '.github/workflows/wsp-robust-dag-guard-once.yml'
+permissions:
+  contents: read
+jobs:
+  exact-public-guard-controls:
+    if: >-
+      github.run_number == 1 && github.run_attempt == 1 &&
+      github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'research/wsp-robust-dag-guard-20261201-4cbd'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: One bounded compiler and public control chain
+        id: once
+        working-directory: qualification/wsp_robust_dag_guard_20261201
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONHASHSEED: '0'
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          NUMEXPR_NUM_THREADS: '1'
+        run: |
+          python3 -B - <<'PY'
+          import time
+          wall, cpu = time.monotonic(), time.process_time()
+          import base64, hashlib, importlib.util, json, os, sys
+          from pathlib import Path
+          expected = "FROZEN_PROTOCOL_SHA"
+          raw = Path("PROTOCOL.json").read_bytes()
+          if hashlib.sha256(raw).hexdigest() != expected:
+              raise ValueError("frozen exact protocol")
+          protocol = json.loads(raw)
+          for name, pin in protocol["source_files"].items():
+              data = Path(name).read_bytes()
+              if len(data) != pin["bytes"] or hashlib.sha256(data).hexdigest() != pin["sha256"]:
+                  raise ValueError("pre-import whole source: " + name)
+          spec = importlib.util.spec_from_file_location("original_single_child_owner", Path("owned_process.py").resolve())
+          owner = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(owner)
+          process = owner.supervise([sys.executable, "-B", str(Path("ci_once.py").resolve()),
+              str(Path("PROTOCOL.json").resolve()), expected], Path("CI_OUTER"), 82,
+              child_cpu=(50,55), cleanup_seconds=3)
+          final = None
+          if process["cleanup_certain"] and not process["unexpected_descendants"]:
+              for name in ("STDOUT.log", "STDERR.log"):
+                  raw_log = (Path("CI_OUTER") / name).read_bytes()
+                  if len(raw_log) > 1 << 20:
+                      raise ValueError("one-MiB closed CI console limit")
+                  print("HEPTA_OUTER_CLOSED_LOG " + json.dumps(dict(file=name,
+                      bytes=len(raw_log), sha256=hashlib.sha256(raw_log).hexdigest(),
+                      base64=base64.b64encode(raw_log).decode()), sort_keys=True), flush=True)
+              p = Path("OUTPUT/CI_FINAL.json")
+              if p.exists():
+                  raw_final = p.read_bytes()
+                  if len(raw_final) > 1 << 20:
+                      raise ValueError("bounded inner final")
+                  final = json.loads(raw_final)
+          terminal = dict(schema="hepta-robust-dag-rust-external-terminal-v1", process=process,
+              outer_self_cpu_seconds=time.process_time()-cpu, wall_seconds=time.monotonic()-wall,
+              final_receipt_write_and_interpreter_tail_unmeasured=True)
+          terminal["whole_waited_cpu_seconds"] = (terminal["outer_self_cpu_seconds"] +
+              process["scientific_cpu_seconds"]) if process["scientific_cost_complete"] else None
+          terminal["qualified"] = bool(process["cleanup_certain"] and not process["unexpected_descendants"]
+              and process["child_exit_code"] == 0 and final and final["qualified"]
+              and terminal["whole_waited_cpu_seconds"] <= 50 and terminal["wall_seconds"] <= 85)
+          owner.write(Path("CI_OUTER/EXTERNAL_TERMINAL.json"), terminal)
+          print("HEPTA_EXTERNAL_TERMINAL " + json.dumps(terminal,sort_keys=True), flush=True)
+          archive_allowed = bool(process["cleanup_certain"] and not process["unexpected_descendants"]
+              and final and final["cleanup_certain"] and final["archive"])
+          with open(os.environ["GITHUB_OUTPUT"],"a") as stream:
+              stream.write("archive_allowed=" + str(archive_allowed).lower() + "\n")
+          raise SystemExit(0 if terminal["qualified"] else 1)
+          PY
+      - name: Retain complete closed artifacts and failure prefixes
+        if: always() && steps.once.outputs.archive_allowed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: robust-dag-guard-public-controls-once
+          if-no-files-found: error
+          retention-days: 90
+          path: |
+            qualification/wsp_robust_dag_guard_20261201/OUTPUT/RESULTS.zip
+            qualification/wsp_robust_dag_guard_20261201/OUTPUT/CI_FINAL.json
+            qualification/wsp_robust_dag_guard_20261201/CI_OUTER/EXTERNAL_TERMINAL.json
+            qualification/wsp_robust_dag_guard_20261201/CI_OUTER/PROCESS_RESULT.json
+            qualification/wsp_robust_dag_guard_20261201/CI_OUTER/STDOUT.log
+            qualification/wsp_robust_dag_guard_20261201/CI_OUTER/STDERR.log
