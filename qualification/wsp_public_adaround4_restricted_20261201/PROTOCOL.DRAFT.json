@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.public-adaround4.restricted-source.protocol.v1",
+  "status": "DRAFT_NOT_AUTHORIZED_FOR_EXECUTION",
+  "request_id": null,
+  "author": {
+    "repository": "urbste/weight-space-programming-ptq",
+    "ref": "6d5f1385a22b5f61395f4fe7a9d39f48405a6dd8",
+    "source": "analysis/ptq_calibrated.py",
+    "original_source": {
+      "bytes": 5264,
+      "sha256": "4f0d12a1bfbbac5c109cc08b59402c23ae3d550eeda572cb6a82c5d38451f182"
+    },
+    "license": "MIT"
+  },
+  "source_files": {
+    "source/author_subset.py": {
+      "bytes": 2955,
+      "sha256": "7fe3b376c3e1b7aa8a7d239642b5b8cc7e65ed1efb99699f885e257835b240da"
+    },
+    "source/observed_loop.py": {
+      "bytes": 8442,
+      "sha256": "b083761e00e9f09e807752ff444eb95ecf7ac20ae3948bf2d4031ce68989118a"
+    },
+    "source/restricted_loop.py": {
+      "bytes": 7185,
+      "sha256": "b974e200939a0d900de30365bd3b6c02ca83817f51106f5ed346c13309846edd"
+    },
+    "source/public_inputs.py": {
+      "bytes": 7040,
+      "sha256": "ca76d11d78acff9ab298385cafe21615cb1dbf183e66533dd5be969a918fba53"
+    },
+    "source/test_endpoint.py": {
+      "bytes": 3828,
+      "sha256": "b4e12a3cde972a840f9e1005a4313418fd8a8a60e96e2ef9e4a9c0d1a3bcc67d"
+    },
+    "author/quant.py": {
+      "bytes": 3409,
+      "sha256": "0d17e88faf172f091dae5e89e8ea6f22adcf65f22f94edd3e1dfc8fe2d0704fc"
+    },
+    "author/data.py": {
+      "bytes": 1493,
+      "sha256": "649b45402dd2354ac27256d85e4e527689989a2d9c99d504dccfb336cdc60cc8"
+    },
+    "author/evaluate.py": {
+      "bytes": 1174,
+      "sha256": "773bad4596bf716a0a6846cc78f3483d21fad36a8afb40dd97de850bbc473cee"
+    },
+    "author/ptq_calibrated.py": {
+      "bytes": 5264,
+      "sha256": "4f0d12a1bfbbac5c109cc08b59402c23ae3d550eeda572cb6a82c5d38451f182"
+    }
+  },
+  "actual_counts": {
+    "array_decodes": 0,
+    "data_downloads": 0,
+    "model_forwards": 0,
+    "training_steps": 0,
+    "provider_calls": 0
+  },
+  "fixed_method": {
+    "bits": 4,
+    "layers": [
+      "conv1",
+      "conv2",
+      "conv3",
+      "conv4",
+      "fc"
+    ],
+    "calibration_count": 1024,
+    "numpy_seed": 0,
+    "torch_seed": 0,
+    "draw": "setdiff1d(arange(50000),original val_idx), then one default_rng(0).choice(...,1024,replace=False)",
+    "iterations_per_layer": 10000,
+    "minibatch": 64,
+    "learning_rate": 0.001,
+    "lambda": 0.01,
+    "warmup_iterations": 2000,
+    "beta": "20+(2-20)*(it-2000)/8000 for it>=2000; last it=9999 is near2.00225, not an actual step at2",
+    "soft_h": "clamp(sigmoid(V)*1.2-0.1,0,1)",
+    "final_threshold": "h>=0.5, clip integer codes [-7,7]",
+    "input_layers": "exact stored author FP32 and RTN4 originals; no second rtn_quantize call",
+    "training_target": "original float preactivation; quantized earlier layers determine each current input",
+    "optimizer": "original torch.optim.Adam([V],lr=1e-3), all other defaults unmodified and recorded",
+    "selection": "one endpoint after iteration10000 of each layer; no validation/test selection, rate/seed sweep, GPTQ, or3bit"
+  },
+  "complete_census": {
+    "calibration_numpy_choice_calls": 1,
+    "torch_manual_seed_calls": 1,
+    "torch_randint_calls": 50000,
+    "sampled_index_elements": 3200000,
+    "target_layer_forwards": 5,
+    "optimization_layer_forwards": 50000,
+    "source_implied_backward_completions": 50000,
+    "Adam_step_completions": 50000,
+    "quantized_prefix_layer_forwards": 5,
+    "native_dequantize_calls": 1,
+    "final_test_full_forwards": 20,
+    "final_test_conv_calls": 80,
+    "final_test_predictions": 10000,
+    "complete_fixed_checkpoints": 50
+  },
+  "retention": {
+    "checkpoint_interval_steps": 1000,
+    "actual_indices": "all returned indices in disjoint fixed1000-step buffers; preserve on checkpoint, not reconstruct from seed",
+    "V_and_Adam": "whole V/step/exp_avg/exp_avg_sq plus CPU/CUDA RNG state at fixed checkpoints",
+    "target_and_prefix": "actual tensor whole-word identities only; full arrays not promised as retained",
+    "calibration": "whole original selected indices and normalizedF32 calibration",
+    "test": "20 complete500x10 logits frames,10000labels/predictions,exact correct counts and perclass",
+    "sink": "NOT_IMPLEMENTED_OR_QUALIFIED; must define bounded synchronous word serialization, compression,fsync, failure and byte caps before a real invocation",
+    "hard_failure": "retain last acknowledged prefix; unreturned/unsaved tail unknown; never retry/continue the optimizer"
+  },
+  "runtime": {
+    "status": "DRAFT_NOT_QUALIFIED",
+    "device": "one Tesla T4,cuda:0; no CPU/device fallback",
+    "author_runtime_reproduced": false,
+    "proposed_python": ">=3.11,<3.15",
+    "proposed_numpy": ">=2,<3",
+    "proposed_torch": ">=2.4,<3",
+    "basis": "API proposal only from author optional dependency; exact image and observed API admission still need review",
+    "unresolved": [
+      "exact image/runtime and implementation pins",
+      "explicit TF32/deterministic/autocast policy",
+      "CUDA ordinary-child memory/wall owner",
+      "source-bound once-only external entry and complete cost",
+      "bounded data transfer/whole official archive receipt and val_idx whole delivery"
+    ],
+    "all_cuda_primitives_counted": false,
+    "GPU_active_kernel_time_measured": false
+  },
+  "limits_proposal": {
+    "body_CPU_seconds": 1800,
+    "body_wall_seconds": 1800,
+    "whole_CPU_seconds": 1860,
+    "whole_wall_seconds": 1920,
+    "output_bytes": 67108864,
+    "includes": "authentication,calibration,50000layer training steps,observation copies/fsync,one native endpoint,and20 CPU test forwards",
+    "data_transfer": "separate finite reviewed bound still required; not an automatic second wall allowance",
+    "guaranteed_to_complete": false,
+    "required_inherited_RLIMIT_AS": "unlimited, as required by the previously observed CUDA worker profile",
+    "host_memory_observation_ceiling_bytes": 12884901888,
+    "host_memory_hard_enforcement": "not yet configured or claimed; final GPU owner/provider profile must specify its actual memory boundary"
+  },
+  "relationship_to_CIFAR5": {
+    "frozen_source_commit": "63e65d6e51e47357c49cd4f596d09a5d3b8d6d21",
+    "independent_task": true,
+    "new_candidate_not_added_to_original_five_arms": true,
+    "original_CIFAR_submit_latest_observation": "UNKNOWN/MAY_HAVE_BEEN_SENT; no retry authorized by this draft"
+  },
+  "claims": {
+    "author_full_script_reproduced": false,
+    "original_hardware_word_parity": false,
+    "blind_new_editor": false,
+    "equal_compute_to_stored_P2_or_deterministic": false,
+    "Hepta_quality_or_NDU_transfer": false,
+    "all_inputs_improvement": false
+  },
+  "dispatch_blockers": [
+    "Root/source review of these modules",
+    "Authenticated val_idx and six data members",
+    "Audited durable sink and single ordinary GPU owner/entry",
+    "Frozen runtime and one original request",
+    "Explicit execution GO"
+  ]
+}
