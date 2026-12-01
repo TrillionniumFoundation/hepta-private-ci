@@ -1,0 +1,56 @@
+{
+  "schema": "hepta-independent-static-review-v1",
+  "reviewer": "runtime_wsp",
+  "target": {
+    "path": "root/fresh_prefix_20261201/source/collector.py",
+    "bytes": 22146,
+    "sha256": "ab916b5240dee588ae112e4d7d478e036f4762b243007c02f6d9bddc96bb7365"
+  },
+  "result": "NO_P0_P1_FOUND_WITH_DECLARED_AUTHENTICATED_INPUT_SCOPE",
+  "reviewed_original_source": {
+    "method": {
+      "bytes": 14039,
+      "sha256": "c2be3206629abd5e8ac239e475a242b38813f1511ac75ef39f56d9b33f579b99"
+    },
+    "controller": {
+      "bytes": 18670,
+      "sha256": "a8700cab54dca58b154e9329ec259b4ece4726bf1a47dd83fa488387600191a3"
+    },
+    "retained_batch": {
+      "bytes": 9974,
+      "sha256": "851a70f5d47a831fef0f561f4e18e0b1830d2ea354f2c998273d2c05255d14fc"
+    },
+    "retained_world": {
+      "bytes": 8551,
+      "sha256": "c13cc519dfc23e8019a5e92dc15141ef97d2d58c7f517a6e13320d654bc103ee"
+    },
+    "run_batch": {
+      "bytes": 7531,
+      "sha256": "1ef3f268670d2df2f4f1af77c03a7124309a7a8acb4aa656e432c4ca937e72a0"
+    }
+  },
+  "checks": [
+    "Complete outer and inner unique archive coverage, CRC and whole-member hashes before consuming saved observations.",
+    "Source closure and original request/protocol/owner/exit/readback chain are consistent with the original controller and retained reader schemas.",
+    "Original reader had validated the seven complete arrays, saved score argmax, initial utility, represented differences, complete ledger and empty CURRENT; collector inherits these authenticated checks without recomputing them.",
+    "checked_context binds its full hash, complete original METHOD text, source identity and successful draw identity; all103 batch receipts and seal bind one draw, cohort/head set and collector.",
+    "Fixed contiguous batches000..102, 64worlds each, IID4096/OOD2496, preserve saved row order and reject nonfinite words.",
+    "Contrast order IID EDIT-KEEP/EDIT-GD128_EIGHTH then OOD matches the statistical protocol. Exact output extents are105472 contrast bytes and210944 utility bytes.",
+    "New retained receipt ZIP is fsynced/read back; receipt puts fsync their containing directories.",
+    "Original8192 family and suffix103..127 remain INCOMPLETE_UNKNOWN_SUFFIX."
+  ],
+  "resolved_findings": [
+    "Initial0a1ab72 collector omitted explicit authenticated-context/cross-batch lineage checks; fixed inab916b52.",
+    "Initial selected receipt ZIP lacked file fsync and puts lacked directory fsync; fixed inab916b52."
+  ],
+  "scope": {
+    "original_batch_quality_decoded": 0,
+    "collector_executions": 0,
+    "tests": 0,
+    "model_forwards": 0,
+    "DP_calls": 0,
+    "new_statistics": 0,
+    "external_boundary": "The authorized runner must authenticate the intended original Library file/version and pin the draw context. This static review is not provider authentication, executed collector evidence, or original full-family completion.",
+    "output_boundary": "New local receipts are not a successful Library save acknowledgement. Source/math review does not replace whole owner terminal and cost evidence."
+  }
+}

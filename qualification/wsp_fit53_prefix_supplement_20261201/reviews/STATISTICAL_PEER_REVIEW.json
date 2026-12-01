@@ -1,0 +1,115 @@
+{
+  "schema": "hepta-wsp-prefix-statistics-static-peer-v1",
+  "reviewer": "wsp_literature",
+  "date_utc": "2026-12-01",
+  "status": "NO_P0_P1_IN_REVIEWED_KERNEL_THEORY_AND_ORIGINAL_OBSERVATION_DEFINITION",
+  "scope": "Independent complete source and mathematical review. No imported reviewed source, controls, fresh observations, model, DP, candidate selection or statistical calculation on actual data.",
+  "reviewed_new_files": {
+    "prefix_statistics.py": {
+      "bytes": 6070,
+      "sha256": "11675eaaf9a781f2d6b58fd8f17415ba474bda41908cfd1066a8caf5ce936391"
+    },
+    "THEORY.md": {
+      "bytes": 4291,
+      "sha256": "bd049e39c5350af9aad58c2e31ef6b0b1b1c3b377a72ea6c8ce2c73ab67dbe4c"
+    },
+    "test_prefix_statistics.py": {
+      "bytes": 2346,
+      "sha256": "c959edf4189d62ed4e467bf50142bbec6de3d3a7da5f6eb96d1cae79eeb40e63"
+    }
+  },
+  "original_reference": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "6b6984ef3a8bcc0a3d7e041ce12bc833cdcd56bb",
+    "directory": "qualification/wsp_fit53_primary64_confirmation_20261130",
+    "files": {
+      "METHOD_PROTOCOL.json": {
+        "bytes": 14039,
+        "sha256": "c2be3206629abd5e8ac239e475a242b38813f1511ac75ef39f56d9b33f579b99"
+      },
+      "fixed_statistics.py": {
+        "bytes": 9646,
+        "sha256": "6439a6314ab3b176649e48a019ba9b7ae392789a28fdca9fd7da8bd7689a9eb7"
+      },
+      "draw_schedule.py": {
+        "bytes": 5313,
+        "sha256": "aaa2ebd6ea1dd980c67e44b68ccf2e52b0a4c5f78ecc4ab8f1914bd5074b40a6"
+      },
+      "retained_world.py": {
+        "bytes": 8551,
+        "sha256": "c13cc519dfc23e8019a5e92dc15141ef97d2d58c7f517a6e13320d654bc103ee"
+      },
+      "retained_batch.py": {
+        "bytes": 9974,
+        "sha256": "851a70f5d47a831fef0f561f4e18e0b1830d2ea354f2c998273d2c05255d14fc"
+      },
+      "family.py": {
+        "bytes": 4559,
+        "sha256": "686699f1649e2a902557277cf50e3a21d906929664a6499da23708cd5c778a27"
+      }
+    },
+    "vendored_exact_confirmation": {
+      "bytes": 7242,
+      "sha256": "f7aa11607aed2eff12996c0a6356279d177b610b36ab8523c5c5c9f97529c695"
+    }
+  },
+  "findings": [
+    {
+      "topic": "Conditional mean",
+      "conclusion": "With fixed rho in [0,1], D in [-B,B] and mu>-B, 1+rho*(D-mu)/(B+mu) is nonnegative. E[D_i|F_(i-1)]<=mu makes its conditional expectation<=1. Each product and the fixed weighted mixture start at1 and are nonnegative supermartingales.",
+      "qualification": "A merely nonpositive full-sequence average mean under arbitrary nonstationarity is not this null. Independent identically distributed domain worlds suffice for a common population-mean null."
+    },
+    {
+      "topic": "Conditional bad tail",
+      "conclusion": "For q_i=P(Z_i=1|F_(i-1))>=p0, the factor expectation is 1+(q_i-p0)*(r-1)/(1-p0)<=1. p0 is exactly1/100; r is fixed at0,1/4,1/2,3/4 with weights1/2,1/4,1/8,1/8.",
+      "exact_implementation": "For p0=a/q and rnum in0..3, numerator=[rnum*(q-a)]^bad*[4*q-rnum*a]^(n-bad), denominator=[4*(q-a)]^n. The mixture numerator weights4,2,1,1 and denominator multiplier8 are correct. An absent r=0 factor uses0^0=1; any actual bad observation zeros that component."
+    },
+    {
+      "topic": "Multiplicity and equality",
+      "conclusion": "Two domains times two fixed contrasts times two nulls equals eight tests. The union bound8/160=1/20 needs no cross-test independence. Strict integer comparison>160 is conservative relative to Ville's crossing event>=160."
+    },
+    {
+      "topic": "Saved observation definition and sequence",
+      "conclusion": "The original retained_world verifier binds each saved difference word to the binary64 subtraction of the corresponding saved utility words. Original family.py unpacks the saved EDIT and EDIT_MINUS_DAMPED words for primary statistics; it does not substitute the difference of F64 means.",
+      "prefix": "Each batch contains64 worlds in one domain: first64 IID batches, then64 OOD batches. Entire batches000..102 therefore give IID4096 and OOD2496. Domains remain separate; FULL_GD is descriptive, not a ninth test."
+    },
+    {
+      "topic": "Exact reporting and boundary handling",
+      "conclusion": "New mean_exact uses general Fraction numerator/denominator, so OOD2496 need not be dyadic. The mean null is Fraction.from_float(1e-8); the strict bad event compares to Fraction.from_float(-0.05). Nonfinite, non-float, out-of-bound, missing-family and wrong-size inputs fail. No clipping, fixed-n binomial tail, or24-step confidence inversion is used.",
+      "integer_limits": "The inherited maximum integer-bit, power-exponent and balanced-product guards remain active. Float display fields do not decide gates."
+    },
+    {
+      "topic": "Prefix choice versus process choice",
+      "conclusion": "For each fixed valid process, rejection at any selected index is a subset of its supremum crossing event, even when that index is not a stopping time. This is not a claim that every arbitrarily selected terminal value has expectation<=1.",
+      "necessary_scope": "This argument does not protect choosing candidates, contrast direction, B, thresholds, rhos, alternative ratios or weights using outcome-informative metadata. Pre-quality-reveal provenance and process-fixing remain separate controller facts; they are not proved by the arithmetic or by merely saying no quality file was opened."
+    },
+    {
+      "topic": "Collision screen",
+      "conclusion": "The original draw consumes one complete entropy block, uses each seed once, and fails the whole study on an internal or historical collision without replacement. Reporting only on collision-pass is a subset of the unconditional crossing event. No conditional-on-no-collision independence or coverage claim follows."
+    },
+    {
+      "topic": "Interpretation",
+      "conclusion": "Any resulting claim is a separately frozen supplemental analysis of a retained prefix under declared sampling assumptions. It cannot change the original128-batch completion requirement, turn the unknown suffix into a completed study, establish live financial generalization, or imply absence of negative outcomes from the empirical no-D-below-minus0.05 gate."
+    }
+  ],
+  "outside_reviewed_kernel": [
+    "Authentication of all103 actual private packages, source/cohort/draw/order, owner success, costs and whole-file identities.",
+    "Whether all actors preserved the claimed pre-quality-reveal boundary and did not select the new tail process using outcome-informative metadata.",
+    "The new consuming owner and reader, not yet supplied for this review.",
+    "Actual manufactured-control results: their source was inspected, but no control was executed or certified by this reviewer."
+  ],
+  "operational_note": "paired_words_checked is credited after each complete summarize loop. It is a completed-word count, not a complete failed-prefix attempted-operation ledger. Whole actual CPU and wall costs belong to the bounded owner; no zero-cost inference is allowed from an incomplete work counter.",
+  "primary_method_references": [
+    "https://arxiv.org/abs/2010.09686",
+    "https://arxiv.org/abs/1810.08240"
+  ],
+  "new_scientific_execution": {
+    "fresh_quality_reads": 0,
+    "controls": 0,
+    "model_calls": 0,
+    "DP_calls": 0,
+    "solver_calls": 0,
+    "new_entropy": 0,
+    "actual_statistics": 0
+  }
+}

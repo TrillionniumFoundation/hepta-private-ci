@@ -1,0 +1,18 @@
+{
+  "schema": "hepta-prefix-draw-metadata-reader-failure-v1",
+  "stage": "original_world_table_json_size_admission",
+  "status": "FAILED_BEFORE_ANY_BATCH_QUALITY_DECODE",
+  "source": {
+    "bytes": 20238,
+    "sha256": "0a1ab72ca2a54a38c453458bff1ecb64f1bbbd6a8e18b2f67613177d40a507d7"
+  },
+  "exit_code": 1,
+  "pid_reaped": true,
+  "waited_cpu_seconds": 0.166385,
+  "wall_seconds": 0.17276481000590138,
+  "fresh_sampler_calls": 0,
+  "model_forwards": 0,
+  "DP_calls": 0,
+  "quality_values_decoded": 0,
+  "reason": "The original frozen world table is 10,776,355 bytes; the initial generic reader incorrectly imposed a 4 MiB JSON cap. The authenticated archive passed CRC and SHA checks. The revised reader gives this existing table its exact size allowance and strengthens lineage bindings. Original failure logs are retained privately."
+}
