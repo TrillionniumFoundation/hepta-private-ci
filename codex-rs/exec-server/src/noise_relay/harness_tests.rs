@@ -22,7 +22,7 @@ use tokio::sync::mpsc;
 use tokio::time::Instant;
 use tokio::time::timeout;
 use tokio_tungstenite::accept_async;
-use tokio_tungstenite::connect_async;
+use tokio_tungstenite::connect_async_with_config;
 use tokio_tungstenite::tungstenite::Message;
 
 use super::*;
@@ -170,8 +170,15 @@ async fn post_deadline_drain_stops_before_frame_33() -> Result<()> {
 async fn pong_keeps_harness_alive_until_peer_stops_responding() -> Result<()> {
     let listener = TcpListener::bind("127.0.0.1:0").await?;
     let websocket_url = format!("ws://{}", listener.local_addr()?);
-    let harness_connection = tokio::spawn(connect_async(websocket_url));
+    // The production Noise connector enables TCP_NODELAY. Keep this real-socket
+    // fixture's short watchdog independent of TCP small-packet coalescing.
+    let harness_connection = tokio::spawn(connect_async_with_config(
+        websocket_url,
+        /*config*/ None,
+        /*disable_nagle*/ true,
+    ));
     let (socket, _peer_addr) = listener.accept().await?;
+    socket.set_nodelay(/*nodelay*/ true)?;
     let mut executor_websocket = accept_async(socket).await?;
     let (harness_websocket, _response) = harness_connection.await??;
 
@@ -190,7 +197,8 @@ async fn pong_keeps_harness_alive_until_peer_stops_responding() -> Result<()> {
 
     let resume_message = timeout(Duration::from_secs(1), executor_websocket.next())
         .await?
-        .context("harness closed before sending resume")??;
+        .context("harness closed before sending resume")?
+        .context("failed to read the harness resume frame")?;
     let Message::Binary(resume_payload) = resume_message else {
         anyhow::bail!("expected resume frame, got {resume_message:?}");
     };
@@ -199,7 +207,8 @@ async fn pong_keeps_harness_alive_until_peer_stops_responding() -> Result<()> {
 
     let handshake_message = timeout(Duration::from_secs(1), executor_websocket.next())
         .await?
-        .context("harness closed before sending handshake")??;
+        .context("harness closed before sending handshake")?
+        .context("failed to read the harness handshake frame")?;
     let Message::Binary(handshake_payload) = handshake_message else {
         anyhow::bail!("expected handshake frame, got {handshake_message:?}");
     };
@@ -219,16 +228,21 @@ async fn pong_keeps_harness_alive_until_peer_stops_responding() -> Result<()> {
         .send(Message::Binary(
             encode_relay_message_frame(&response).into(),
         ))
-        .await?;
+        .await
+        .context("failed to send the executor handshake response")?;
 
     let mut pings = 0;
     while pings < 6 {
         let message = timeout(Duration::from_secs(1), executor_websocket.next())
             .await?
-            .context("harness disconnected before six keepalive pings")??;
+            .context("harness disconnected before six keepalive pings")?
+            .with_context(|| format!("harness read failed after {pings} Pong replies"))?;
         match message {
             Message::Ping(payload) => {
-                executor_websocket.send(Message::Pong(payload)).await?;
+                executor_websocket
+                    .send(Message::Pong(payload))
+                    .await
+                    .with_context(|| format!("Pong write failed after {pings} replies"))?;
                 pings += 1;
             }
             Message::Pong(_) | Message::Frame(_) => {}

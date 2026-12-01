@@ -1,0 +1,61 @@
+name: Original Noise relay Pong qualification
+
+on:
+  pull_request:
+    paths:
+      - "codex-rs/exec-server/src/noise_relay/harness_tests.rs"
+      - "qualification/relay-pong-20261201-fadf/**"
+      - ".github/workflows/hepta-relay-pong-qualification.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-relay-pong-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  original-package:
+    if: github.head_ref == 'fix/relay-pong-nodelay-20261201-fadf'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: ./.github/actions/setup-ci
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: "1.96.0"
+          components: rustfmt,clippy
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.59.0,nextest@0.9.152
+      - name: Run original complete package and final source gates
+        shell: bash
+        run: >-
+          python qualification/relay-pong-20261201-fadf/run_ci.py
+          --output "$RUNNER_TEMP/relay-pong-qualification"
+      - name: Preserve complete original results and sources
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: relay-pong-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/relay-pong-qualification/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
