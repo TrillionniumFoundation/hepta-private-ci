@@ -1,0 +1,71 @@
+{
+  "controls": {
+    "after_imports_cpu_seconds": 0.011077771000000014,
+    "after_imports_wall_seconds": 0.01543399600001294,
+    "controls": [
+      {
+        "control": "negative_policy_incomplete_prefix",
+        "incomplete_coverage_rejected": true,
+        "manufactured_exact_policy_DPs": 2,
+        "manufactured_occupancy_passes": 1,
+        "manufactured_readout_rows": 2,
+        "manufactured_readouts": 1,
+        "negative_quality_prefix_retained": true,
+        "original_inputs": 0,
+        "original_numeric_controls_repeated": 0,
+        "status": "PASS"
+      },
+      {
+        "actual_R0_rejections": 1,
+        "control": "clone_nonhead_fault",
+        "full_checkpoint_writes": 2,
+        "injected_nonhead_change_rejected": true,
+        "input_hash_recognition": "mocked for public fixture only",
+        "model_or_DP_calls": 0,
+        "original_builder_calls": 0,
+        "original_inputs": 0,
+        "status": "PASS"
+      }
+    ],
+    "outer_wait_required_for_imports_and_interpreter": true,
+    "schema": "hepta-fixed48-attainment-public-controls-v1",
+    "source_sha256": {
+      "attainment.py": "ea928d4f3f78db6b197870a12c3515bc59ca50879b03bb244460b96d0f815d42",
+      "attainment_io.py": "6e726eeeba2df64422e62bc9fe28fb7160e8a04e0060cb46d048cc7334f17adf",
+      "data_contract.py": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5",
+      "exact_dag_certificate.py": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458",
+      "policy_cell.py": "ff008d33b9395110abc0178096f11bd77cd723b15e1889db7a7cce2e85ba02fe",
+      "test_attainment.py": "a6f132fbd87f7c48c9769f693d080c135cb596558bea92b5e76645f28c99d0c5",
+      "value_graph.py": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+    },
+    "successful": true,
+    "tests_run": 2
+  },
+  "external": {
+    "exit_code": 0,
+    "exited": true,
+    "leader_reaped": true,
+    "original_inputs": 0,
+    "original_science_calls": 0,
+    "pid_matches": true,
+    "schema": "hepta-public-interface-external-wait4-v1",
+    "waited_cpu_seconds": 0.29275399999999996,
+    "whole_wall_seconds": 0.346993451000003
+  },
+  "full_log": {
+    "bytes": 18727,
+    "sha256": "8d702a4fa1a8beec52b8c178b738061132b27dc792eead55848188131d25668f"
+  },
+  "job_id": 142357041090,
+  "later_run_delta": "Only runtime-before-capsule retention moved before comparisons; body and IO tested here unchanged. Independent source review covers that entry delta.",
+  "old_controls_repeated": 0,
+  "original_input_calls": 0,
+  "readback_cost_excludes_finalwrite": {
+    "self_cpu_seconds": 0.0005563080000000019,
+    "wall_seconds": 0.0005563760059885681
+  },
+  "run_id": 46563630275,
+  "schema": "hepta-fixed48-attainment-interface-controls-qualification-v1",
+  "source_commit": "49da2c7c01d7eb7eeaa9f8daa9d02a163dfccd47",
+  "status": "PASS_FIRST_RUN"
+}

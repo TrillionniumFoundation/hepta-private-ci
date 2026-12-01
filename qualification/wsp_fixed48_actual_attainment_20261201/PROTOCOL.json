@@ -34,6 +34,14 @@
     "cpu_seconds": 110,
     "wall_seconds": 135
   },
+  "chronology": {
+    "bytes": 3398,
+    "candidate_independently_validated_by_the6592_worlds": false,
+    "file": "evidence/TIMELINE.safe.json",
+    "implementation_and_complete_candidate_after_prefix_statistics": true,
+    "method_before_prefix_statistics": true,
+    "sha256": "6d1850f9dd08a12720869878ae39f0bfd54f631105235287da2b7ef903802d8d"
+  },
   "entry_address_space_bytes": 1073741824,
   "entry_cpu_rlimit": [
     110,
@@ -271,8 +279,36 @@
   "qualification": {
     "actual_original_execution": false,
     "before_capture_retention_revision": "The observed before capsule is saved before prior, affinity, or boot comparison; no additional capture.",
-    "independent_source_reviews": [],
-    "new_interface_controls": "PENDING_REVIEW",
+    "independent_source_reviews": [
+      {
+        "bytes": 2086,
+        "file": "evidence/ROOT_SOURCE_REVIEW.json",
+        "reviewer": "root",
+        "sha256": "8dd71459d81161439f09e9bdff461c7dfff7a21b7ec579649fc3e6c7c507c8ab"
+      },
+      {
+        "bytes": 7135,
+        "file": "evidence/RUNTIME_PEER_REVIEW.json",
+        "reviewer": "runtime_wsp",
+        "sha256": "00ddb35a79862eb42e2eaafb70236c5aba6893aa206fc026f9cc787cc334519e"
+      }
+    ],
+    "new_interface_controls": {
+      "bytes": 2854,
+      "evidence_file": "evidence/CONTROL_EVIDENCE.json",
+      "first_run_tests_passed": 2,
+      "job_id": 142357041090,
+      "old_controls_repeated": 0,
+      "original_input_calls": 0,
+      "run_id": 46563630275,
+      "sha256": "258dd890110e0374ac965a71ac88ea5eaf6f66207ab764ac87696e9c28939f22",
+      "source_commit": "49da2c7c01d7eb7eeaa9f8daa9d02a163dfccd47",
+      "tests_total": 2,
+      "whole_log": {
+        "bytes": 18727,
+        "sha256": "8d702a4fa1a8beec52b8c178b738061132b27dc792eead55848188131d25668f"
+      }
+    },
     "old_owner_and_core_controls_not_repeated": true
   },
   "radius_bracket_actual_commit": "240582730dc47ba8e7b18b591381d5b63784899b",
@@ -316,7 +352,7 @@
       "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
     }
   },
-  "status": "DRAFT_NOT_RUN",
+  "status": "FROZEN_FOR_ONE_LOCAL_STUDY",
   "support_nodes": 251,
   "target_provenance": {
     "commit": "aee0c882c52b3a0c178504ab94c6a3a3d25234ea",
