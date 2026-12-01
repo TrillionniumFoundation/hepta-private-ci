@@ -1,0 +1,76 @@
+{
+  "schema": "hepta-public-original-predictions-chunk-manifest-v1",
+  "whole": {
+    "bytes": 390864,
+    "sha256": "a13d539081b76d464308ab76e2a67b8869a5ac2cfe63ba2ddca41dc63e890f10"
+  },
+  "rows": 2280,
+  "raw_fields": [
+    "cell",
+    "correct",
+    "generation",
+    "gold",
+    "index",
+    "raw_generation",
+    "x"
+  ],
+  "chunks": [
+    {
+      "ordinal": 0,
+      "offset": 0,
+      "bytes": 65536,
+      "sha256": "1fc2053a6091a1dd16d463940ebed7024541dac00b0936245217fdf614e2502a",
+      "git_blob_sha": "a09f1e10bc6dd4855023f94917309c9c19b7e5fd",
+      "path": "predictions/PREDICTIONS.part000.bin"
+    },
+    {
+      "ordinal": 1,
+      "offset": 65536,
+      "bytes": 65536,
+      "sha256": "71c8ff23f89423b633477d09c3ba197797c99e289b35f4d509e445b56721c8b1",
+      "git_blob_sha": "c855fe78192c8ea907106f394b7fdd4eb43c5f30",
+      "path": "predictions/PREDICTIONS.part001.bin"
+    },
+    {
+      "ordinal": 2,
+      "offset": 131072,
+      "bytes": 65536,
+      "sha256": "8f017a348a6b456d4d5ff168cc02b61cb2d197126ba3efba530ddc8543c1be77",
+      "git_blob_sha": "486255b6ae0a21cdbc53ab2431e546363f280c5f",
+      "path": "predictions/PREDICTIONS.part002.bin"
+    },
+    {
+      "ordinal": 3,
+      "offset": 196608,
+      "bytes": 65536,
+      "sha256": "ba0110cc224da88167d3b1d58cc5c1c9a2f5a30c6bf382b4156505194286e8a3",
+      "git_blob_sha": "82e643db345a6292980c6a4ee79f62b22509bdd4",
+      "path": "predictions/PREDICTIONS.part003.bin"
+    },
+    {
+      "ordinal": 4,
+      "offset": 262144,
+      "bytes": 65536,
+      "sha256": "6a0bf9924772babead5472171a73a2ecf52289a467be3b652b5e340002f0e8d7",
+      "git_blob_sha": "7b5d279b6fc45bcb1936060306985231a536aa68",
+      "path": "predictions/PREDICTIONS.part004.bin"
+    },
+    {
+      "ordinal": 5,
+      "offset": 327680,
+      "bytes": 63184,
+      "sha256": "77046d58e23b8ac49ebc5aac0c17d1224cbc4cac27c062914bfea6bc573590de",
+      "git_blob_sha": "46d731932e68c95cee385a8284ab8b90b1f141d8",
+      "path": "predictions/PREDICTIONS.part005.bin"
+    }
+  ],
+  "reconstruction": "Read each binary part as base64, decode bytes, concatenate in ordinal order; verify whole SHA before UTF-8/JSONL parsing.",
+  "provenance": {
+    "source_bundle_sha256": "7e7c18f8c4ce5b1a016f657cf2e55146b895518709a9057221328c366bad0840",
+    "execution_manifest_sha256": "e0119613be11020f163b77f17b43ae1c10c12b8a04902d6a705790211b62f3b2",
+    "original_RESULT_sha256": "5b80604f9bfbf90b2bc39e44a6496e6e3b5e6f02b60b05ef9f120959e5e21b35",
+    "version": 1
+  },
+  "privacy": "Only original public-task entities/labels/generated text and cell/index/correct fields. No private provider identity or host locators. No inference rerun.",
+  "source_reader": "Six <=65536-byte native binary reads of one immutable version; every chunk and whole hash independently verified."
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "hepta-safe-projection-correction-v1",
+  "previous_safe_commit": "be3301de6c9d103129dc5d4e3a2b0096f4be89ab",
+  "original_receipts_unchanged": true,
+  "actual_requests_unchanged": true,
+  "cause": "A general path-field filter removed the ordinary key output in RPC count maps. This was a projection omission, not evidence that the RPC did not run.",
+  "changes": {
+    "diagnostic.receipt.rpc_attempts.output": 1,
+    "diagnostic.receipt.rpc_completed.output": 1
+  },
+  "new_projection_rule": "Only explicitly named private identity/location fields are omitted at known object paths. Preserve generic output keys, numerical values and counters.",
+  "authority": "Original unmodified diagnostic SUMMARY.safe.json and complete original stdout; previous safe history retained."
+}
