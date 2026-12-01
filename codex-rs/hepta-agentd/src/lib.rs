@@ -33,6 +33,7 @@ mod intuition_policy_service;
 mod intuition_policy_serving;
 mod lane_b_runtime;
 mod neuron_runtime;
+mod objective_input_replay;
 mod objective_runtime;
 mod plasticity_anchor_journal;
 mod plasticity_host;
@@ -56,6 +57,9 @@ pub mod test_support;
 mod topology_plasticity_host;
 
 pub use authbus_ingress::authbus_text_claims;
+pub use objective_input_replay::AgentdObjectiveReplayInputV1;
+pub use objective_input_replay::AgentdStoredObjectiveInputV1;
+pub use objective_input_replay::ObjectiveInputReplayErrorV1;
 pub use objective_runtime::AgentdObjectiveInputOwnerV1;
 pub use objective_runtime::AgentdObservedObjectiveInputV1;
 pub use objective_runtime::ObjectiveInputCapacityV1;

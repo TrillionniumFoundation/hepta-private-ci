@@ -151,26 +151,37 @@ fn request(fixture: &Fixture, sequence: u64, actions: &[&str]) -> AuthBusObjecti
         },
     };
 
+    sign_request(fixture, &mut request);
+    request
+}
+
+fn sign_request(fixture: &Fixture, request: &mut AuthBusObjectiveIngress) {
     let identity = fixture.state.identity();
     let mut scope = b"hepta:agentd:signed-objective:v1\0".to_vec();
     scope.extend_from_slice(identity.agent_id.as_str().as_bytes());
     let claims = SignedMessageClaims {
-        issuer_id:id(&request.issuer_id),key_epoch:Generation::new(1).unwrap(),message_id:id(&request.message_id),
+        issuer_id:id(&request.issuer_id),key_epoch:Generation::new(request.key_epoch).unwrap(),message_id:id(&request.message_id),
         subject_id:id(identity.agent_id.as_str()),scope_digest:Digest32::of_bytes(&scope),
         payload_digest:Digest32::of_bytes(&serde_json::to_vec(&request.body).unwrap()),
-        sequence,expires_at_ms:request.expires_at_ms,
+        sequence:request.sequence,expires_at_ms:request.expires_at_ms,
     };
     request.signature_hex = fixture.key.sign(&claims.signing_bytes()).to_bytes().iter()
         .map(|byte| format!("{byte:02x}")).collect();
-    request
+
 }
 
 async fn attach(
     fixture: &Fixture, owner: Arc<AgentdObjectiveInputOwnerV1>,
 ) -> (AgentdClient, CancellationToken, tokio::task::JoinHandle<Result<(), crate::AgentdError>>) {
+    attach_with_profile(fixture, owner, profile_json()).await
+}
+
+async fn attach_with_profile(
+    fixture: &Fixture, owner: Arc<AgentdObjectiveInputOwnerV1>, profile: Vec<u8>,
+) -> (AgentdClient, CancellationToken, tokio::task::JoinHandle<Result<(), crate::AgentdError>>) {
     let identity = fixture.state.identity();
     let path = identity.home_root.join("objective-capture-profile.json");
-    std::fs::write(&path, profile_json()).unwrap();
+    std::fs::write(&path, profile).unwrap();
     std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600)).unwrap();
     let host = crate::objective_runtime::ObjectiveRuntimeHost::open(identity, &path).unwrap();
     assert!(fixture.state.objective_runtime.set(Arc::new(host)).is_ok());
@@ -281,3 +292,6 @@ async fn objective_input_capture_bounds_before_clone_and_preserves_durable_repla
         task.await.unwrap().unwrap();
     }
 }
+
+#[path = "objective_input_replay_tests.rs"]
+mod replay;
