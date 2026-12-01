@@ -1,0 +1,109 @@
+{
+  "device": "cpu",
+  "reported_device_name": "CPU",
+  "source_torch": "2.15.0+cpu",
+  "reference_torch": "2.6.0+cpu",
+  "source_result_sha256": "b41aa7c20bdfde034f276d8ccbff2c0950facbac798d300974e649b1069cc2b1",
+  "model_sha256": "1df2935e4fa9ab37b70dc14dc2397d9e89d737b7fed63f40dc73be45a651a8e1",
+  "fixture_npz_sha256": "0652ec8e0bcfbc9c487a410cae1d0b6f9851253a42be8f5adf24a27d27576230",
+  "archive_sha256": "1e02bea023613c2b11c9492f6f34caf975420455934f3527d270cee9a1f03b64",
+  "bytes": 10664,
+  "rows": 3498,
+  "logits": 34980,
+  "wire_order": [
+    "class",
+    "total_spikes",
+    "ten_logits"
+  ],
+  "normalization_mean": [
+    49.97511291503906,
+    51.428794860839844
+  ],
+  "normalization_population_sd": [
+    33.88188934326172,
+    35.169395446777344
+  ],
+  "table_sha256": "6ccc0c2ba1dbf4293d43ba91918a4b8ae9c1467779869ca77db08335e9b704fb",
+  "wire_input_sha256": "6d1a47dcee9ee65376e3b46b621250de4ea71ae548405531311ab67ee82eca81",
+  "wire_output_sha256": "6e1aeb6b672a910f8bfdf600e8d253bfae24a75812dbe7212de135b27eca50c2",
+  "rust_class_sha256": "b7780b838354c321a6b5fe31ceb774dffb1ee3832a532a42eb136c50aa6c7b26",
+  "cpu_torch_class_sha256": "e9e7908ab8a3a7c02da833e384ce226577e33828298e6f6deefd7df7d8fc58bd",
+  "cuda_or_cpu_source_correct": 2882,
+  "rust_correct": 2881,
+  "ref_correct": 2882,
+  "classification_disagreements": 1,
+  "spike_count_disagreements": 0,
+  "total_spikes": 109135,
+  "min_ref_hit_threshold_distance": 6.556510925292969e-07,
+  "smallest_ref_class_margin": 0.0,
+  "max_logit_abs": 0.009765625,
+  "mean_logit_abs": 0.0009528324007987976,
+  "p99_logit_abs": 0.00390625,
+  "within_0003_count": 33709,
+  "worst_row_and_class": [
+    2939,
+    8
+  ],
+  "worst_native": 0.18359375,
+  "worst_cpu_torch": 0.173828125,
+  "source_trace_250_max": 0.005859375,
+  "source_trace_250_mean": 0.0008710937690921128,
+  "source_trace_cpu_ref_250_max": 0.0,
+  "source_trace_25_argmax_agree": 25,
+  "class_disagreements": [
+    {
+      "index": 1326,
+      "native": 4,
+      "cpu_reference": 3,
+      "true": 3,
+      "native_logits": [
+        0.125,
+        1.2353515625,
+        -0.49658203125,
+        1.8369140625,
+        1.837890625,
+        1.2919921875,
+        0.216796875,
+        1.2548828125,
+        1.4296875,
+        0.56640625
+      ],
+      "cpu_logits": [
+        0.1240234375,
+        1.236328125,
+        -0.49609375,
+        1.83984375,
+        1.837890625,
+        1.29296875,
+        0.216796875,
+        1.2548828125,
+        1.427734375,
+        0.56591796875
+      ]
+    }
+  ],
+  "cpu_reference_gate": false,
+  "native_process_wall_s": 0.04490689299927908,
+  "byte_identical_second_cold_process": true,
+  "rejection_checks": {
+    "wrong_expected_hash": "model: Identity",
+    "nonhex_expected_hash": "expected 64 lowercase hexadecimal digits for the model SHA-256",
+    "bad_input_magic": "unknown input format",
+    "truncated_header": "truncated input header",
+    "no_rows": "invalid row count",
+    "oversize_rows": "invalid row count",
+    "truncated_row": "unexpected input length",
+    "trailing_input": "unexpected input length",
+    "bad_second_row": "prediction: Coordinate",
+    "extra_weight_bytes": "model: ModelSize",
+    "truncated_weights": "model: ModelSize",
+    "unknown_model_schema": "model: Format",
+    "nonfinite_weight": "model: NonFinite",
+    "infinite_weight": "model: NonFinite",
+    "zero_scale": "model: Normalization",
+    "invalid_mean": "model: Normalization",
+    "invalid_price_endpoint": "model: PriceTable",
+    "nonmonotone_equity": "model: PriceTable",
+    "overflowing_logits": "prediction: Arithmetic"
+  }
+}

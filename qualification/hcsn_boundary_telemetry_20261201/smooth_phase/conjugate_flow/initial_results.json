@@ -1,0 +1,224 @@
+{
+  "model": "New native-price coordinate conjugate of QIF; not the old additive-price ODE.",
+  "classification_labels_used": false,
+  "flow": {
+    "cases": 4902,
+    "max_reference_error": 1.5543122344752192e-15,
+    "max_semigroup_error": 7.771561172376096e-16,
+    "gradient_cases": 228,
+    "max_analytic_gradient_fd_error": 2.876036075960542e-10
+  },
+  "inverse_price": {
+    "knots": 1025,
+    "construction_seconds": 0.7239521040000909,
+    "H_R": 0.42815799261331067,
+    "minimum_sampled_H_derivative": 0.4398157511464278,
+    "maximum_coordinate_residual": 4.882172682622865e-13,
+    "independent_roots": 257,
+    "max_inverse_x_error": 0.0,
+    "max_inverse_derivative_error": 0.0,
+    "minimum_inverse_table_derivative": 0.61208615985975,
+    "minimum_sampled_circle_derivative": 0.8614407652335008,
+    "maximum_sampled_circle_derivative": 1.1752118918898897,
+    "dual_price_spike_and_rest_derivative": [
+      1.1036078554716346,
+      0.9536820564509414
+    ],
+    "equity_only_spike_derivative": 0.0,
+    "loss_only_spike_and_rest_derivative": [
+      1.9113310974892814,
+      0.06032657189715533
+    ],
+    "numerical_limit": "Sampled FP64 checks, not outward-rounded bounds."
+  },
+  "spike": {
+    "rotations": [
+      {
+        "drive": 0.01,
+        "period": 31.41592653589793,
+        "full_rotation_embedding_error": 4.440892098500626e-16,
+        "diagnostic_count": 1
+      },
+      {
+        "drive": 0.1,
+        "period": 9.934588265796101,
+        "full_rotation_embedding_error": 6.106226635438361e-16,
+        "diagnostic_count": 1
+      },
+      {
+        "drive": 1.2,
+        "period": 2.867868604772738,
+        "full_rotation_embedding_error": 3.3306690738754696e-16,
+        "diagnostic_count": 1
+      }
+    ],
+    "nonrotating": [
+      {
+        "drive": -0.2,
+        "initial_voltage": -2.0,
+        "diagnostic_count": 0,
+        "ode_count": 0
+      },
+      {
+        "drive": -0.2,
+        "initial_voltage": -0.1,
+        "diagnostic_count": 0,
+        "ode_count": 0
+      },
+      {
+        "drive": -0.2,
+        "initial_voltage": 0.2,
+        "diagnostic_count": 0,
+        "ode_count": 0
+      },
+      {
+        "drive": -0.2,
+        "initial_voltage": 2.0,
+        "diagnostic_count": 1,
+        "ode_count": 1
+      },
+      {
+        "drive": 0.0,
+        "initial_voltage": -2.0,
+        "diagnostic_count": 0,
+        "ode_count": 0
+      },
+      {
+        "drive": 0.0,
+        "initial_voltage": -0.1,
+        "diagnostic_count": 0,
+        "ode_count": 0
+      },
+      {
+        "drive": 0.0,
+        "initial_voltage": 0.2,
+        "diagnostic_count": 1,
+        "ode_count": 1
+      },
+      {
+        "drive": 0.0,
+        "initial_voltage": 2.0,
+        "diagnostic_count": 1,
+        "ode_count": 1
+      }
+    ],
+    "count_changing_endpoint": {
+      "drive": 0.3,
+      "duration": 0.2,
+      "initial_state": [
+        0.9804288201176744,
+        0.19687389030205305
+      ],
+      "continuous_embedding": [
+        -1.0,
+        -5.627988093103662e-17
+      ],
+      "analytic_gradient": [
+        1.4971990261762272e-19,
+        -0.005320547952156622
+      ],
+      "finite_difference": [
+        0.0,
+        -0.005320547959401754
+      ],
+      "max_gradient_error": 7.245132445377056e-12,
+      "risk_readout_gradient": -7.485995130881136e-20,
+      "complete_embedding_gradient_norm": 0.005320547952156622,
+      "left_count": 0,
+      "right_count": 1
+    }
+  },
+  "timing": {
+    "queries": 4096,
+    "repeats": 9,
+    "milliseconds": {
+      "exact_projective_flow": [
+        1.4380390002770582,
+        1.333215000158816,
+        1.2758900002154405,
+        1.3955559998066747,
+        1.3144659997124108,
+        1.4271829995777807,
+        1.297130999773799,
+        1.276289999623259,
+        1.2759700002789032
+      ],
+      "rk4_four_steps_same_qif": [
+        1.5087530000528204,
+        1.5966519995345152,
+        1.4986280002631247,
+        1.720334000310686,
+        1.664942999923369,
+        1.6229410002779332,
+        1.684992999798851,
+        1.6238730004261015,
+        1.556072999846947
+      ],
+      "exact_flow_plus_price_margin": [
+        1.361806000204524,
+        1.392991999637161,
+        1.3595329992313054,
+        1.3491579993569758,
+        1.690250000137894,
+        1.46149299962417,
+        1.3575000002674642,
+        1.4707870004713186,
+        1.3349370001378702
+      ],
+      "rk4_plus_price_margin": [
+        1.6049139994720463,
+        1.7280359998039785,
+        1.7650310001045,
+        1.5747799998280243,
+        1.6976209999484126,
+        1.5732179999758955,
+        1.5353009994214517,
+        1.6826190003484953,
+        1.5373649994216976
+      ],
+      "inverse_table_only": [
+        0.10932100030913716,
+        0.09408900041307788,
+        0.11376800011930754,
+        0.09359800060337875,
+        0.10880999980145134,
+        0.09213599969370989,
+        0.1053850000971579,
+        0.0929870002437383,
+        0.10440400001243688
+      ]
+    },
+    "median_milliseconds": {
+      "exact_projective_flow": 1.3144659997124108,
+      "rk4_four_steps_same_qif": 1.6229410002779332,
+      "exact_flow_plus_price_margin": 1.361806000204524,
+      "rk4_plus_price_margin": 1.6049139994720463,
+      "inverse_table_only": 0.10440400001243688
+    },
+    "same_qif_flow_ratio": 1.2346770480430935,
+    "same_conjugate_margin_ratio": 1.1785188192965892,
+    "scope": "CPU FP64 local kernels only; no GPU training-speed or classification inference."
+  },
+  "gates": {
+    "exact_flow": true,
+    "analytic_gradient": true,
+    "inverse_price": true,
+    "positive_inverse": true,
+    "counts": true,
+    "count_change": true
+  },
+  "passed": true,
+  "elapsed_seconds": 1.249503277000258,
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "source_sha256": {
+    "checks.py": "c8419c6dfe42d6019bb14bf5d50f31fa8d8886efd822a9761af6d71e5e5812f4",
+    "flow.py": "87619a0d2a201c0369dac2c272efd757992470412bc55cddd350bee0e82d7200",
+    "PROTOCOL.zh.md": "9002178f6839ff3bc1470b7e8a891d1a53217b424c9bff4431089c7eb79b7369",
+    "native_graph.py": "512e99e76287eb5b24c2d588036696d63db8c35f0e922040a74b0daadbb3d63b",
+    "native_contract.py": "ae1671e741e1aa070e6bcd964c093972b08b6da12b2c912379d6d599634d42ef"
+  }
+}

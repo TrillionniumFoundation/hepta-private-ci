@@ -1,0 +1,362 @@
+{
+  "scope": "six-parameter affine head; all exact events and administrative right censors; fixed exogenous features",
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "mpmath": "1.3.0",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "cpu_quota": null
+  },
+  "protocol_sha256": "b1240db1600c94023fdc6bc59a26d4936a1a854808824781c82372280c7c770e",
+  "source_sha256": "38dee3094a20a2ce906627f5cd465ab0c046b64c0a76f949798f33dd2fbdc598",
+  "seeds": [
+    202612031,
+    202612032,
+    202612033
+  ],
+  "true_coefficients": [
+    0.8,
+    0.15,
+    -0.2,
+    0.6,
+    -0.4,
+    -0.6
+  ],
+  "initial_coefficients": [
+    1.05,
+    0.0,
+    0.1,
+    0.0,
+    0.1,
+    0.0
+  ],
+  "bounds": [
+    [
+      0.35,
+      1.4
+    ],
+    [
+      -0.25,
+      0.25
+    ],
+    [
+      -1.5,
+      1.5
+    ],
+    [
+      -1.5,
+      1.5
+    ],
+    [
+      -1.5,
+      1.5
+    ],
+    [
+      -1.5,
+      1.5
+    ]
+  ],
+  "times": [
+    0.35,
+    0.8
+  ],
+  "sigmas": [
+    0.8,
+    1.1
+  ],
+  "optimizer_options": {
+    "ftol": 1e-14,
+    "gtol": 1e-08,
+    "maxiter": 160,
+    "maxls": 30
+  },
+  "experiments": [
+    {
+      "seed": 202612031,
+      "train": {
+        "records": 160,
+        "first_stage_events": 21,
+        "second_stage_events": 81,
+        "right_censors": 58,
+        "killed_endpoint_rejection_proposals": 151,
+        "sha256": "b6f075adc2f0fa02c31711989f493ed38b26570f6f2c8e62a6a9bc2f5697a982"
+      },
+      "holdout": {
+        "records": 512,
+        "first_stage_events": 64,
+        "second_stage_events": 248,
+        "right_censors": 200,
+        "killed_endpoint_rejection_proposals": 503,
+        "sha256": "6491d01d58143a10ab31b2331b28c5c353640b1e0ba170eb3b7928b861e727b6"
+      },
+      "execution_order": [
+        "closed",
+        "quadrature"
+      ],
+      "fits": {
+        "closed": {
+          "parameters": [
+            0.7051002016784276,
+            0.09551538951658038,
+            0.18467174461408106,
+            0.7910235494882725,
+            -0.7095257026082871,
+            -0.7621112588447653
+          ],
+          "training_nll": 0.594498648066081,
+          "projected_gradient_inf": 9.661160538243507e-09,
+          "gradient_inf": 9.661160577101312e-09,
+          "wall_seconds": 9.28026521799984,
+          "process_seconds": 9.266457685,
+          "iterations": 27,
+          "function_calls": 32,
+          "success": true,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "coefficient_l2_error": 0.5643785191553029,
+          "active_bounds": [],
+          "holdout_nll": 0.6163554823913353,
+          "physical_parameter_rmse": [
+            0.10071463800262807,
+            0.4013763599802598,
+            0.3283377550193455
+          ]
+        },
+        "quadrature": {
+          "parameters": [
+            0.7051002016938717,
+            0.09551538949553123,
+            0.1846717446230265,
+            0.791023549463492,
+            -0.7095257026364101,
+            -0.7621112588294559
+          ],
+          "training_nll": 0.5944986480660809,
+          "projected_gradient_inf": 9.5857422000023e-09,
+          "gradient_inf": 9.585742183348955e-09,
+          "wall_seconds": 18.06108823400018,
+          "process_seconds": 17.858281536999996,
+          "iterations": 27,
+          "function_calls": 32,
+          "success": true,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "coefficient_l2_error": 0.564378519163474,
+          "active_bounds": [],
+          "holdout_nll": 0.6163554823935733,
+          "physical_parameter_rmse": [
+            0.10071463799191019,
+            0.4013763599846639,
+            0.3283377550431916
+          ]
+        }
+      },
+      "common_quadrature_losses": {
+        "closed": 0.5944986480660809,
+        "quadrature": 0.5944986480660809
+      },
+      "numerical_gates": {
+        "common_quadrature_objective_gap": 0.0,
+        "maximum_heldout_log_likelihood_difference": 3.599471831705614e-10,
+        "maximum_coefficient_difference": 2.812305943677984e-11,
+        "projected_gradient_inf": 9.661160538243507e-09,
+        "passed": true
+      },
+      "holdout_oracle_nll": 0.6060934789700254,
+      "holdout_initial_nll": 0.9686003386148179,
+      "paired_fit_wall_speedup": 1.9461823352816694,
+      "paired_fit_process_speedup": 1.9271961459348093
+    },
+    {
+      "seed": 202612032,
+      "train": {
+        "records": 160,
+        "first_stage_events": 18,
+        "second_stage_events": 81,
+        "right_censors": 61,
+        "killed_endpoint_rejection_proposals": 168,
+        "sha256": "e5d7e01cdba0333dacd723aedb880164f15c65a443931ebc271a0a452351b89f"
+      },
+      "holdout": {
+        "records": 512,
+        "first_stage_events": 59,
+        "second_stage_events": 220,
+        "right_censors": 233,
+        "killed_endpoint_rejection_proposals": 509,
+        "sha256": "7ad986e91bebd96ec31edf2135d827ec22c7d2fde262a19ed5f08fe4bfb181aa"
+      },
+      "execution_order": [
+        "closed",
+        "quadrature"
+      ],
+      "fits": {
+        "closed": {
+          "parameters": [
+            0.7206859379249679,
+            0.07248135189225963,
+            0.153638658407827,
+            0.674122722568416,
+            -0.6534488575926087,
+            -1.241633959487193
+          ],
+          "training_nll": 0.5845192338988229,
+          "projected_gradient_inf": 4.440246531567382e-09,
+          "gradient_inf": 4.440246532261272e-09,
+          "wall_seconds": 6.766912679000143,
+          "process_seconds": 6.766595854000002,
+          "iterations": 22,
+          "function_calls": 24,
+          "success": true,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "coefficient_l2_error": 0.7866287570073619,
+          "active_bounds": [],
+          "holdout_nll": 0.6860502995188182,
+          "physical_parameter_rmse": [
+            0.09465207172906107,
+            0.3550267375526606,
+            0.4349566732409574
+          ]
+        },
+        "quadrature": {
+          "parameters": [
+            0.720685937924968,
+            0.07248135189225963,
+            0.15363865840782662,
+            0.6741227225684157,
+            -0.6534488575926087,
+            -1.2416339594871943
+          ],
+          "training_nll": 0.5845192338988227,
+          "projected_gradient_inf": 4.4402466564674725e-09,
+          "gradient_inf": 4.440246657855252e-09,
+          "wall_seconds": 13.445625817000291,
+          "process_seconds": 13.445354772999998,
+          "iterations": 22,
+          "function_calls": 24,
+          "success": true,
+          "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+          "coefficient_l2_error": 0.7866287570073627,
+          "active_bounds": [],
+          "holdout_nll": 0.6860502995188182,
+          "physical_parameter_rmse": [
+            0.09465207172906097,
+            0.3550267375526603,
+            0.43495667324095805
+          ]
+        }
+      },
+      "common_quadrature_losses": {
+        "closed": 0.5845192338988227,
+        "quadrature": 0.5845192338988227
+      },
+      "numerical_gates": {
+        "common_quadrature_objective_gap": 0.0,
+        "maximum_heldout_log_likelihood_difference": 2.55351295663786e-15,
+        "maximum_coefficient_difference": 1.3322676295501878e-15,
+        "projected_gradient_inf": 4.4402466564674725e-09,
+        "passed": true
+      },
+      "holdout_oracle_nll": 0.6537079570427928,
+      "holdout_initial_nll": 0.9150490261201821,
+      "paired_fit_wall_speedup": 1.986966058942403,
+      "paired_fit_process_speedup": 1.9870190363226612
+    },
+    {
+      "seed": 202612033,
+      "train": {
+        "records": 160,
+        "first_stage_events": 21,
+        "second_stage_events": 75,
+        "right_censors": 64,
+        "killed_endpoint_rejection_proposals": 165,
+        "sha256": "feb56eceebbb006f497dd25e2adc437f1580e4fea1bcb15cf214503bcf460377"
+      },
+      "holdout": {
+        "records": 512,
+        "first_stage_events": 68,
+        "second_stage_events": 233,
+        "right_censors": 211,
+        "killed_endpoint_rejection_proposals": 506,
+        "sha256": "ef93cf6b1fe46b0a5889724de8e448a65230b9e70b0713589a1a6fe1ad1e75db"
+      },
+      "execution_order": [
+        "quadrature",
+        "closed"
+      ],
+      "fits": {
+        "quadrature": {
+          "parameters": [
+            0.8002948152250035,
+            0.0047598298958692106,
+            -0.056247586163580415,
+            0.5209298791240718,
+            -0.5567918100797078,
+            -0.3594058779830434
+          ],
+          "training_nll": 0.6999876867457251,
+          "projected_gradient_inf": 1.108709724029211e-08,
+          "gradient_inf": 1.1087097230577658e-08,
+          "wall_seconds": 17.25509060100012,
+          "process_seconds": 17.254886145999997,
+          "iterations": 27,
+          "function_calls": 30,
+          "success": true,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "coefficient_l2_error": 0.36122131399490565,
+          "active_bounds": [],
+          "holdout_nll": 0.6797860026349385,
+          "physical_parameter_rmse": [
+            0.08447585211060836,
+            0.15338713411408192,
+            0.21245564071479575
+          ]
+        },
+        "closed": {
+          "parameters": [
+            0.8002948152250035,
+            0.004759829895868983,
+            -0.056247586163580346,
+            0.5209298791240713,
+            -0.5567918100797076,
+            -0.3594058779830435
+          ],
+          "training_nll": 0.6999876867457251,
+          "projected_gradient_inf": 1.1087097351314412e-08,
+          "gradient_inf": 1.1087097391559997e-08,
+          "wall_seconds": 7.82194988800029,
+          "process_seconds": 7.821288803000002,
+          "iterations": 27,
+          "function_calls": 30,
+          "success": true,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "coefficient_l2_error": 0.3612213139949057,
+          "active_bounds": [],
+          "holdout_nll": 0.6797860026349385,
+          "physical_parameter_rmse": [
+            0.08447585211060847,
+            0.15338713411408217,
+            0.21245564071479545
+          ]
+        }
+      },
+      "common_quadrature_losses": {
+        "closed": 0.6999876867457251,
+        "quadrature": 0.6999876867457251
+      },
+      "numerical_gates": {
+        "common_quadrature_objective_gap": 0.0,
+        "maximum_heldout_log_likelihood_difference": 4.884981308350689e-15,
+        "maximum_coefficient_difference": 5.551115123125783e-16,
+        "projected_gradient_inf": 1.1087097351314412e-08,
+        "passed": true
+      },
+      "holdout_oracle_nll": 0.6597122307086168,
+      "holdout_initial_nll": 0.9739837093197103,
+      "paired_fit_wall_speedup": 2.2059832711880807,
+      "paired_fit_process_speedup": 2.2061435884302805
+    }
+  ],
+  "all_numerical_gates_passed": true,
+  "median_paired_fit_wall_speedup": 1.986966058942403,
+  "median_paired_fit_process_speedup": 1.9870190363226612
+}

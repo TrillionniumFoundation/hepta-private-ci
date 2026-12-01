@@ -1,0 +1,157 @@
+{
+  "scope": "local linearization at approximate stationary points; not a global iteration bound",
+  "source_sha256": "153ec780c55c5a2323c469108891a7ca3b02af0c0ed8086735f5bfab82be819e",
+  "frozen_result_sha256": "eb65eff9f4d4a9841e3047d55b36760435e714628b9d03119a79682ced79ff92",
+  "formulas": {
+    "stationary_jacobian": "I-G^{-1}H=G^{-1} missing_information",
+    "normalization": "G and H both use mean negative log likelihood plus identical ridge"
+  },
+  "caveat": "Reference gradients are nonzero numerically; exact off-stationary EM Jacobian also has derivative-of-G terms.",
+  "elapsed_seconds": 2.957996223000009,
+  "runs": [
+    {
+      "seed": 63001,
+      "reference": "archived final L-BFGS-B weights; approximate stationary point",
+      "reference_score_max": 1.859937555637181e-07,
+      "louis_vs_original_score_max_error": 9.720956678505033e-16,
+      "observed_hessian_min_eigenvalue": 0.0010955659292168107,
+      "complete_gram_min_eigenvalue": 0.005195493193097437,
+      "missing_information_min_eigenvalue": 0.003956943050386431,
+      "whitened_observed_eigenvalues": [
+        0.09926749277811649,
+        0.2017826079882493,
+        0.2533446776662618,
+        0.3872035608602204,
+        0.5357642969676198,
+        0.652132621832277
+      ],
+      "stationary_em_rate_spectral_radius": 0.9007325072218835,
+      "slow_linear_mode_factor_after_80_steps": 0.00023316691620133684,
+      "archived_em_status": "iteration_limit",
+      "archived_em_iterations": 80,
+      "archived_em_final_score": 2.578939609421127e-06,
+      "archived_quality_pass": true,
+      "final_g_norm_distance_to_reference": 8.333606329397313e-05,
+      "last_ten_g_norm_error_ratios": [
+        0.900297601702571,
+        0.9002470460409816,
+        0.9001911387774746,
+        0.9001292588842914,
+        0.9000607177828036,
+        0.8999847512105493,
+        0.8999005104889672,
+        0.8998070522630133,
+        0.8997033273835975,
+        0.8995881682538939
+      ],
+      "geometric_mean_tail_ratio": 0.8999909289052983,
+      "diagnostics": {
+        "objective_calls": 2,
+        "quad_calls": 80,
+        "integrand_evaluations": 23250,
+        "quad_refinements": 0,
+        "max_normalized_quad_error": 1.4519959938456276e-11,
+        "native_price_seconds": 0.03949848900492725,
+        "price_cache_hits": 21581,
+        "price_cache_misses": 448,
+        "analytic_hessian_calls": 1
+      }
+    },
+    {
+      "seed": 63017,
+      "reference": "archived final L-BFGS-B weights; approximate stationary point",
+      "reference_score_max": 4.542359936521301e-07,
+      "louis_vs_original_score_max_error": 2.443791696782327e-16,
+      "observed_hessian_min_eigenvalue": 0.0013937180005012052,
+      "complete_gram_min_eigenvalue": 0.00356967015352579,
+      "missing_information_min_eigenvalue": 0.0017671187814131799,
+      "whitened_observed_eigenvalues": [
+        0.11400540671466862,
+        0.14074380099883996,
+        0.22726866657592398,
+        0.47272388807655247,
+        0.7780888792027709,
+        0.8801120710550691
+      ],
+      "stationary_em_rate_spectral_radius": 0.8859945932853314,
+      "slow_linear_mode_factor_after_80_steps": 6.229966791547441e-05,
+      "archived_em_status": "score_converged",
+      "archived_em_iterations": 68,
+      "archived_em_final_score": 9.941642454269761e-07,
+      "archived_quality_pass": true,
+      "final_g_norm_distance_to_reference": 1.5032662686992096e-05,
+      "last_ten_g_norm_error_ratios": [
+        0.8587258523444262,
+        0.8587637250767932,
+        0.8588540088513614,
+        0.8590221214069353,
+        0.8593034780255072,
+        0.8597469059524177,
+        0.8604189109353528,
+        0.8614087312957689,
+        0.8628337814276441,
+        0.8648444720582458
+      ],
+      "geometric_mean_tail_ratio": 0.8603899890276534,
+      "diagnostics": {
+        "objective_calls": 2,
+        "quad_calls": 72,
+        "integrand_evaluations": 20160,
+        "quad_refinements": 0,
+        "max_normalized_quad_error": 1.461723263364609e-11,
+        "native_price_seconds": 0.050950269001077686,
+        "price_cache_hits": 18738,
+        "price_cache_misses": 418,
+        "analytic_hessian_calls": 1
+      }
+    },
+    {
+      "seed": 63029,
+      "reference": "archived final L-BFGS-B weights; approximate stationary point",
+      "reference_score_max": 8.745068081905671e-07,
+      "louis_vs_original_score_max_error": 3.5447990029413567e-16,
+      "observed_hessian_min_eigenvalue": 0.001096429866018632,
+      "complete_gram_min_eigenvalue": 0.005192074514249159,
+      "missing_information_min_eigenvalue": 0.003926243074196508,
+      "whitened_observed_eigenvalues": [
+        0.07497190898334588,
+        0.1981825413705731,
+        0.36000254172630186,
+        0.4185576999592982,
+        0.7037649716030039,
+        0.788678164707206
+      ],
+      "stationary_em_rate_spectral_radius": 0.9250280910166542,
+      "slow_linear_mode_factor_after_80_steps": 0.001960621309882037,
+      "archived_em_status": "iteration_limit",
+      "archived_em_iterations": 80,
+      "archived_em_final_score": 1.0431210378608613e-05,
+      "archived_quality_pass": false,
+      "final_g_norm_distance_to_reference": 0.0004158459613451984,
+      "last_ten_g_norm_error_ratios": [
+        0.9226643653523956,
+        0.9224681549064889,
+        0.9222550200084505,
+        0.922023425727074,
+        0.921771682535815,
+        0.9214979283381827,
+        0.9212001080131897,
+        0.9208759500646518,
+        0.9205229399085489,
+        0.9201382891817279
+      ],
+      "geometric_mean_tail_ratio": 0.9215414346674814,
+      "diagnostics": {
+        "objective_calls": 2,
+        "quad_calls": 76,
+        "integrand_evaluations": 21030,
+        "quad_refinements": 0,
+        "max_normalized_quad_error": 1.3275409113962651e-11,
+        "native_price_seconds": 0.05576197100253921,
+        "price_cache_hits": 19546,
+        "price_cache_misses": 418,
+        "analytic_hessian_calls": 1
+      }
+    }
+  ]
+}

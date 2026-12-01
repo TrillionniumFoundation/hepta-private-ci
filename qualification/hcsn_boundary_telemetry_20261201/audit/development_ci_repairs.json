@@ -1,0 +1,52 @@
+{
+  "observed_at_utc": "2026-12-01T07:54:07.046940+00:00",
+  "scope": "Local development documentation gate and spelling scan; not exact new GitHub head CI or production authorization.",
+  "source_sha256": {
+    "scripts/hepta-docs.py": "9a2595aefffe6e2ef4857776b97058942d67c9cc726188f53023e042e979d456",
+    "scripts/hepta_workflow_references.py": "155a9310320fccd1eb4bc14c7844109390ab616f251b2555efe0acba935c0374",
+    "scripts/test_hepta_workflow_references.py": "1ca969827c4ec23628eddc6c42b03c01d8a632df8bb3e10b83e91612e940fd96",
+    ".codespellrc": "c1397eb2c6cbba29f4d9a4da946472828eb8aea6cbc9497cffa124c0c6b656d2",
+    ".codespellignore": "f168c1e20f52964a070535f28f9e1566935872da71409ac59a070234ab904762",
+    "README.md": "a8361fd1bf00733274d5f15e0e12e34c330b0179316dfcf65e6baef9c591608f"
+  },
+  "historical_evidence_sha256_unchanged": {
+    "qualification/hcsn_boundary_precision_20261130/auditdelta/new-marker-paths.json": "7b04b1a88ea364a510fb36fde872874817d11137f8b1f302eb599663b5cf85d9",
+    "qualification/hcsn_joint_flow_20261130/audit/1206/new-object-ledger.json": "acd267865af4c95a06909127311fadd40281f1ac328f84d336e9fe60111bfb1a"
+  },
+  "workflow_reference_tests": {
+    "command": "python -m unittest discover -s scripts -p test_hepta_workflow_references.py",
+    "passed": 9,
+    "exit_code": 0,
+    "includes_nonstandard_json_constants_rejected": true
+  },
+  "existing_cleanup_tests": {
+    "passed": 13,
+    "exit_code": 0,
+    "executed_before_final_NaN_rejection_change": true
+  },
+  "development_gate": {
+    "command": "python scripts/hepta-docs.py verify --profile development",
+    "exit_code": 0,
+    "status": "PASS_HEPTA_DEVELOPMENT_DOCS_V8",
+    "contracts": 205,
+    "modules": 40,
+    "protocols": 58,
+    "historicalEvidenceRevalidated": false,
+    "leaseActivationEvaluated": false,
+    "externallyAttestedLeaseCount": 0
+  },
+  "codespell": {
+    "version": "2.4.3",
+    "command": "codespell --ignore-words .codespellignore --skip ./.git",
+    "exit_code": 0,
+    "scan_scope": "Full research worktree at time of execution; later new scientific modules require their own final scan.",
+    "initial_hits": 936,
+    "positive_control": {
+      "ordinary_same_line_comment_misspelling_detected": true,
+      "ordinary_short_string_misspelling_detected": true,
+      "long_opaque_quoted_payload_ignored": true,
+      "exit_code": 65
+    }
+  },
+  "classification_limit": "Strictly typed historical JSON path fields are classified as historical references, not cryptographically re-attested. Current uses elsewhere in the same document are still checked."
+}

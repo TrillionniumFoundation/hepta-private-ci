@@ -1,0 +1,189 @@
+{
+  "model": "fixed He-Xiong prices in an explicitly added theta/QIF circle topology",
+  "constants": {
+    "R": 0.8,
+    "alpha": 0.2,
+    "beta": 0.4,
+    "I_critical": 0.28537425643360936,
+    "F_prime_R": 1.736767183387593,
+    "R_F_prime_R": 1.3894137467100744,
+    "L_zero": 0.3569593404492533,
+    "L_right_derivative_zero": -1.6296098593015356
+  },
+  "table": {
+    "max_A_error": 2.6512499877798246e-13,
+    "max_L_error": 9.46465128492946e-14,
+    "max_A_derivative_error": 1.0219516934084627e-09,
+    "max_L_derivative_error": 3.724611730149263e-10,
+    "count": 1025,
+    "check_points": 65550,
+    "min_A_derivative": 0.0,
+    "max_L_derivative": -0.0016234132475343756,
+    "right_L_derivative": -1.6296098593015356,
+    "certification": "FP64 sampled verification; no outward-rounded uniform bound",
+    "period_force_8_vs_16_node_max_error": 3.469446951953614e-18
+  },
+  "one_token_step_checks": [
+    {
+      "arm": "circle_native",
+      "phase_current_pairs": 594,
+      "h_0.05_phase_max_error": 4.421519461672574e-08,
+      "h_0.05_readout_max_error": 1.9742508461373376e-08,
+      "h_0.025_phase_max_error": 2.8006086338905334e-09,
+      "h_0.025_readout_max_error": 1.2504985935635204e-09
+    },
+    {
+      "arm": "circle_plain",
+      "phase_current_pairs": 594,
+      "h_0.05_phase_max_error": 4.641582762587859e-08,
+      "h_0.05_readout_max_error": 1.7361948267957672e-08,
+      "h_0.025_phase_max_error": 2.913238983381916e-09,
+      "h_0.025_readout_max_error": 1.0848603612667596e-09
+    }
+  ],
+  "scalar": {
+    "rest_current": 0.23537425643360937,
+    "stable_phase": -0.37723716004493707,
+    "unstable_phase": 0.37723716004493707,
+    "rest_final_phase": -0.37723716004493707,
+    "rest_phase_error": 0.0,
+    "firing_current": 0.33537425643360935,
+    "diagnostic_spike_times": [
+      6.27553162945684,
+      18.82659488838018,
+      31.377658147284354,
+      43.92872140616631,
+      56.479784665099345,
+      69.03084792393956
+    ],
+    "period_integral": 12.551063258905053,
+    "period_ode_max_error": 6.483702463810914e-11,
+    "snic_asymptotic": [
+      {
+        "epsilon": 0.01,
+        "sqrt_epsilon_times_period": 2.737637070119422,
+        "limit": 2.6652262191250444,
+        "relative_error": 0.027168744804765277,
+        "quad_estimated_error": 3.6592225134914875e-14
+      },
+      {
+        "epsilon": 0.001,
+        "sqrt_epsilon_times_period": 2.690068773180689,
+        "limit": 2.6652262191250444,
+        "relative_error": 0.009320992671233652,
+        "quad_estimated_error": 3.3640317891206093e-11
+      },
+      {
+        "epsilon": 0.0001,
+        "sqrt_epsilon_times_period": 2.673294968051112,
+        "limit": 2.6652262191250444,
+        "relative_error": 0.0030274161600873928,
+        "quad_estimated_error": 8.71970456337455e-14
+      },
+      {
+        "epsilon": 9.999999999999999e-06,
+        "sqrt_epsilon_times_period": 2.667799697567409,
+        "limit": 2.6652262191250444,
+        "relative_error": 0.0009655759889717341,
+        "quad_estimated_error": 1.1020876908450615e-10
+      },
+      {
+        "epsilon": 1e-06,
+        "sqrt_epsilon_times_period": 2.6660422365611747,
+        "limit": 2.6652262191250444,
+        "relative_error": 0.0003061719227714921,
+        "quad_estimated_error": 4.70032921239347e-10
+      },
+      {
+        "epsilon": 1e-07,
+        "sqrt_epsilon_times_period": 2.665484488359188,
+        "limit": 2.6652262191250444,
+        "relative_error": 9.69033068525249e-05,
+        "quad_estimated_error": 8.85912601922428e-11
+      }
+    ]
+  },
+  "coupled_gradient": {
+    "time": 30,
+    "coupling_root": -0.030910606337571995,
+    "target_phase": 21.991148575128552,
+    "endpoint_phase": [
+      21.991148575107623,
+      14.725890971811202
+    ],
+    "readout": 0.1614706448928966,
+    "analytic_tangent": -1.0604945502789964,
+    "checks": [
+      {
+        "step": 0.0001,
+        "count_left": [
+          4,
+          2
+        ],
+        "count_right": [
+          3,
+          2
+        ],
+        "readout_left": 0.16158226200495296,
+        "readout_right": 0.16137016871529203,
+        "readout_jump": -0.00021209328966093066,
+        "finite_difference": -1.0604664483046533,
+        "tangent_error": 2.8101974343108793e-05,
+        "tangent_left": -1.171824424056052,
+        "tangent_right": -0.9489960484394753,
+        "one_sided_tangent_difference": 0.22282837561657676
+      },
+      {
+        "step": 1e-05,
+        "count_left": [
+          4,
+          2
+        ],
+        "count_right": [
+          3,
+          2
+        ],
+        "readout_left": 0.16148130554269247,
+        "readout_right": 0.1614600956572918,
+        "readout_jump": -2.120988540066371e-05,
+        "finite_difference": -1.0604942700331854,
+        "tangent_error": 2.8024581100183354e-07,
+        "tangent_left": -1.0716341476387932,
+        "tangent_right": -1.0493532667787313,
+        "one_sided_tangent_difference": 0.022280880860061858
+      },
+      {
+        "step": 1e-06,
+        "count_left": [
+          4,
+          2
+        ],
+        "count_right": [
+          3,
+          2
+        ],
+        "readout_left": 0.1614717059493483,
+        "readout_right": 0.16146958496024996,
+        "readout_jump": -2.1209890983253654e-06,
+        "finite_difference": -1.0604945491626827,
+        "tangent_error": 1.1163137081382501e-09,
+        "tangent_left": -1.0616085849132364,
+        "tangent_right": -1.059380498784082,
+        "one_sided_tangent_difference": 0.002228086129154372
+      }
+    ],
+    "selection": "First count-changing bracket on fixed 13-point kappa grid; mathematical stress check, no training data."
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "source_sha256": {
+    "scalar.py": "33779e2a9f211067364430dbfddfdac647096990debfac89bb9b4877c182c692",
+    "native_graph.py": "512e99e76287eb5b24c2d588036696d63db8c35f0e922040a74b0daadbb3d63b",
+    "native_contract.py": "ae1671e741e1aa070e6bcd964c093972b08b6da12b2c912379d6d599634d42ef"
+  },
+  "wall_seconds": 21.733892571999604
+}

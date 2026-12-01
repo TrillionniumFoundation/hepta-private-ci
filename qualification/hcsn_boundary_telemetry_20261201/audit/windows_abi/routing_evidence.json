@@ -1,0 +1,58 @@
+{
+  "remote_head": "19a60900206032573dfff8491c5e4539bbdab154",
+  "remote_failed_job": 142492866346,
+  "observed_config": "buildbuddy-generic",
+  "observed_native_link_errors": [
+    "__stack_chk_fail",
+    "___chkstk_ms",
+    "__mingw_fprintf"
+  ],
+  "input_args": [
+    "build",
+    "--config=ci-windows",
+    "--host_platform=//:local_windows_msvc",
+    "--platforms=//:windows_x86_64_msvc",
+    "--",
+    "//fake:target"
+  ],
+  "before_args": [
+    "build",
+    "--config=buildbuddy-generic",
+    "--remote_header=x-buildbuddy-api-key=fixture-key",
+    "--config=ci-windows",
+    "--host_platform=//:local_windows_msvc",
+    "--platforms=//:windows_x86_64_msvc",
+    "--",
+    "//fake:target"
+  ],
+  "before_matching_cc_present": false,
+  "regression_tests_before_fix": {
+    "run": 2,
+    "failures": 2
+  },
+  "old_wrapper_sha256": "b58755a05dfec69e129262ee3c8608a25898ad2805a6fac4a6d7a31087dfe2fc",
+  "limitation": "Local regression uses recording child; real native linking must be confirmed by remote CI.",
+  "regression_exit_code": 0,
+  "regression_log_sha256": "0dd506e351a597f15dcf1458c0e457252700a75075b0ca6aea27b3e7c7b49748",
+  "after_args": [
+    "build",
+    "--config=buildbuddy-generic",
+    "--remote_header=x-buildbuddy-api-key=fixture-key",
+    "--extra_toolchains=//:local_windows_msvc_cc_toolchain",
+    "--repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=0",
+    "--config=ci-windows",
+    "--host_platform=//:local_windows_msvc",
+    "--platforms=//:windows_x86_64_msvc",
+    "--",
+    "//fake:target"
+  ],
+  "after_matching_cc_present": true,
+  "new_wrapper_sha256": "4540c5d7ddd0166c92d50e1a491e9ee0d19f7d89708b475320e6643cd0dbdd97",
+  "initial_invocation_failure": "First suite invocation ran from .github/scripts, but two pre-existing integration cases need repository cwd. That full failure log is retained.",
+  "formatted_sources": {
+    ".github/scripts/run_bazel_with_buildbuddy.py": "4540c5d7ddd0166c92d50e1a491e9ee0d19f7d89708b475320e6643cd0dbdd97",
+    ".github/scripts/test_run_bazel_native_msvc_toolchain.py": "bf7e36eb1e237f5e3d52d8b0e67780893a40d97a6daedbbe6dbd33d5a70f9b3c",
+    ".github/scripts/test_run_bazel_ci.py": "46aeb78fcb4137c5cba7e93a866745895e0f46feb5960d588542681efc184524"
+  },
+  "tests_passed": 46
+}

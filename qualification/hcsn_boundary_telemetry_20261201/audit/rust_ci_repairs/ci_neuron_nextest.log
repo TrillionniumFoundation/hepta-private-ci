@@ -1,0 +1,58 @@
+{"command": ["just", "test", "-p", "codex-hepta-neuron", "--test", "hcsn_shadow_readout", "--offline"]}
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+   Compiling typenum v1.20.0
+    Building [=>                          ] 4/41: typenum                                                             warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.228` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+   Compiling serde_core v1.0.228
+    Building [========>                  ] 15/41: typenum, serde_core                                                    Compiling generic-array v0.14.7
+    Building [=========>                 ] 16/41: generic-array, serde_core                                              Compiling crypto-common v0.1.7
+    Building [==========>                ] 17/41: serde_core, crypto-common                                              Compiling block-buffer v0.10.4
+    Building [==========>                ] 18/41: serde_core, block-buffer                                               Compiling digest v0.10.7
+    Building [===========>               ] 19/41: serde_core, digest                                                     Compiling cpufeatures v0.2.17
+    Building [============>              ] 20/41: cpufeatures, serde_core                                                Compiling cfg-if v1.0.4
+    Building [==============>            ] 23/41: serde_core, cfg-if                                                     Compiling sha2 v0.10.9
+    Building [==============>            ] 24/41: sha2, serde_core                                                    warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.149` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.228` which wasn't produced by cargo metadata
+   Compiling zmij v1.0.19
+    Building [=================>         ] 28/41: serde_core, zmij                                                       Compiling memchr v2.8.1
+    Building [==================>        ] 29/41: memchr, zmij                                                           Compiling itoa v1.0.17
+    Building [==================>        ] 30/41: memchr, itoa                                                           Compiling serde v1.0.228
+    Building [===================>       ] 31/41: memchr, serde                                                          Compiling serde_json v1.0.149
+    Building [====================>      ] 32/41: serde_json, serde                                                      Compiling codex-hepta-types v0.0.0 (/tmp/hepta-hcsn-ci-bba0205-20261201-v3/codex-rs/hepta-types)
+    Building [====================>      ] 33/41: serde_json, codex-hepta-types                                          Compiling codex-hepta-infer-core v0.0.0 (/tmp/hepta-hcsn-ci-bba0205-20261201-v3/codex-rs/hepta-infer-core)
+    Building [=====================>     ] 34/41: codex-hepta-types, codex-hepta-infer-core                              Compiling diff v0.1.13
+    Building [======================>    ] 35/41: diff, codex-hepta-infer-core                                           Compiling yansi v1.0.1
+    Building [======================>    ] 36/41: yansi, codex-hepta-infer-core                                          Compiling pretty_assertions v1.4.1
+    Building [=======================>   ] 37/41: pretty_assertions, codex-hepta-infer-core                              Compiling codex-hepta-neuron v0.0.0 (/tmp/hepta-hcsn-ci-bba0205-20261201-v3/codex-rs/hepta-neuron)
+    Building [========================>  ] 38/41: codex-hepta-neuron, codex-hepta-infer-core                              Building [========================>  ] 39/41: codex-hepta-neuron                                                      Building [=========================> ] 40/41: hcsn_shadow_readout(test)                                               Finished `test` profile [unoptimized + debuginfo] target(s) in 3.71s
+     Running [ 00:00:00]                                                                                           0/7:      Running [ 00:00:00]                                                                                           0/7:      Running [ 00:00:00]                                                                                           0/7:      Running [ 00:00:00]                                                                                           0/7:      Running [ 00:00:00]                                                                                           0/7:      Running [ 00:00:00]                                                                                           0/7:      Running [ 00:00:00]                                                                                           0/7:      Running [ 00:00:00]                                                                                           0/7:      Running [ 00:00:00]                                                                                           0/7:      Running [ 00:00:00]                                                                                           0/7:      Running [ 00:00:00]                                                                                           0/7:      Running [ 00:00:00]                                                                                           0/7:      Running [ 00:00:00]                                                                                           0/7:      Running [ 00:00:00]                                                                                           0/7:      Running [ 00:00:00]                                                                                           0/7:      Running [ 00:00:00]                                                                                           0/7:      Running [ 00:00:00]                                                                                           0/7:      Running [ 00:00:00]                                                                                           0/7:      Running [ 00:00:00]                                                                                           0/7:      Running [ 00:00:00]                                                                                           0/7: ────────────
+ Nextest run ID acf6aa39-834c-4ac3-a737-dba1236cc6f6 with nextest profile: local
+    Starting 7 tests across 1 binary
+     Running [ 00:00:00]                                                        0/7: 7 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-neuron::hcsn_shadow_readout ts_stale_request_digest_and_rehashed_column_permutation
+             [ 00:00:00] codex-hepta-neuron::hcsn_shadow_readout rejects_bad_or_absent_pins
+             [ 00:00:00] codex-hepta-neuron::hcsn_shadow_readout _artifact_even_with_independently_replaced_artifact_pin
+             [ 00:00:00] codex-hepta-neuron::hcsn_shadow_readout rejects_changes_to_feature_source_or_training_identity
+             [ 00:00:00] codex-hepta-neuron::hcsn_shadow_readout scores_48_real_frozen_rows_against_cold_pytorch
+             [ 00:00:00] codex-hepta-neuron::hcsn_shadow_readout rejects_wrong_row_origin_nonfinite_input_and_overflow
+             [ 00:00:00] codex-hepta-neuron::hcsn_shadow_readout _does_not_make_physical_and_legacy_rows_interchangeable        PASS [   0.004s] codex-hepta-neuron::hcsn_shadow_readout rejects_wrong_row_origin_nonfinite_input_and_overflow
+        PASS [   0.004s] codex-hepta-neuron::hcsn_shadow_readout rejects_bad_or_absent_pins
+        PASS [   0.004s] codex-hepta-neuron::hcsn_shadow_readout rejects_stale_request_digest_and_rehashed_column_permutation
+        PASS [   0.005s] codex-hepta-neuron::hcsn_shadow_readout shared_graph_digest_does_not_make_physical_and_legacy_rows_interchangeable
+        PASS [   0.005s] codex-hepta-neuron::hcsn_shadow_readout scores_48_real_frozen_rows_against_cold_pytorch
+        PASS [   0.007s] codex-hepta-neuron::hcsn_shadow_readout rejects_changes_to_feature_source_or_training_identity
+        PASS [   0.009s] codex-hepta-neuron::hcsn_shadow_readout rejects_mutated_artifact_even_with_independently_replaced_artifact_pin
+────────────
+     Summary [   0.009s] 7 tests run: 7 passed, 0 skipped
+     Running [ 00:00:00] ██████████████████████████████████████████████████████ 7/7: 7 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-neuron::hcsn_shadow_readout ts_stale_request_digest_and_rehashed_column_permutation
+             [ 00:00:00] codex-hepta-neuron::hcsn_shadow_readout rejects_bad_or_absent_pins
+             [ 00:00:00] codex-hepta-neuron::hcsn_shadow_readout _artifact_even_with_independently_replaced_artifact_pin
+             [ 00:00:00] codex-hepta-neuron::hcsn_shadow_readout rejects_changes_to_feature_source_or_training_identity
+             [ 00:00:00] codex-hepta-neuron::hcsn_shadow_readout scores_48_real_frozen_rows_against_cold_pytorch
+             [ 00:00:00] codex-hepta-neuron::hcsn_shadow_readout rejects_wrong_row_origin_nonfinite_input_and_overflow
+             [ 00:00:00] codex-hepta-neuron::hcsn_shadow_readout _does_not_make_physical_and_legacy_rows_interchangeable{"result": {"command": ["just", "test", "-p", "codex-hepta-neuron", "--test", "hcsn_shadow_readout", "--offline"], "exit_code": 0, "elapsed_seconds": 4.000537890999112, "base_sha": "bba0205d677fb42bbecf570df7d08dc55883b30b"}}
+

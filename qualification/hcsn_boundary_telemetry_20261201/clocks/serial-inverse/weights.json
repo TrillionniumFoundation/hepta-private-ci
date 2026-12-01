@@ -1,0 +1,680 @@
+{
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "numpy": "2.3.5",
+  "target_weights": 45,
+  "held_keys": 128,
+  "derivative_direction_check_max_abs": 2.386646436036699e-11,
+  "rows": [
+    {
+      "paths_per_arm": 0,
+      "replicate": 0,
+      "train_keys": 48,
+      "arms": 7,
+      "acquisition_seconds": 6.838199988123961e-05,
+      "measured_paths": 0,
+      "direct": {
+        "metrics": {
+          "physical_rmse": [
+            9.084277183131724e-17,
+            3.7268795866689726e-17,
+            1.0458335021646217e-16
+          ],
+          "held_unused_discount_mae": 3.71881345162528e-17,
+          "held_unseen_intervention_mae": 1.9244588561617704e-17,
+          "weight_max_error": 6.661338147750939e-16
+        },
+        "fit_seconds": [
+          0.0006510429993795697,
+          0.0003210540016880259,
+          0.00024212800053646788,
+          0.0002401550009381026,
+          0.0002640710008563474
+        ],
+        "fit_seconds_median": 0.0002640710008563474,
+        "stats": {
+          "rejected_keys_by_stage": [
+            0,
+            0,
+            0
+          ]
+        },
+        "fit_plus_acquisition_seconds": 0.000332453000737587
+      },
+      "full_gradient": {
+        "metrics": {
+          "physical_rmse": [
+            4.056558523042796e-17,
+            3.4443539132786923e-17,
+            4.628819572127218e-17
+          ],
+          "held_unused_discount_mae": 3.3285006695304986e-17,
+          "held_unseen_intervention_mae": 2.1033522146218786e-17,
+          "weight_max_error": 2.498001805406602e-16
+        },
+        "fit_seconds": [
+          0.006427743999665836,
+          0.005704554998374078,
+          0.0054467529989778996,
+          0.00544592299775104,
+          0.00554721300068195
+        ],
+        "fit_seconds_median": 0.00554721300068195,
+        "stats": {
+          "calls": 6,
+          "optimality": 1.6371406954976873e-15
+        },
+        "fit_plus_acquisition_seconds": 0.005615595000563189
+      }
+    },
+    {
+      "paths_per_arm": 512,
+      "replicate": 0,
+      "train_keys": 48,
+      "arms": 7,
+      "acquisition_seconds": 0.027378081998904236,
+      "measured_paths": 172032,
+      "direct": {
+        "metrics": {
+          "physical_rmse": [
+            0.030021834548162075,
+            0.021857752688927323,
+            0.015182469411805188
+          ],
+          "held_unused_discount_mae": 0.022718880149905592,
+          "held_unseen_intervention_mae": 0.012394826222728916,
+          "weight_max_error": 0.1576797010776749
+        },
+        "fit_seconds": [
+          0.0004452280008990783,
+          0.00030268800037447363,
+          0.00023655000040889718,
+          0.00023685999985900708,
+          0.00022897800226928666
+        ],
+        "fit_seconds_median": 0.00023685999985900708,
+        "stats": {
+          "rejected_keys_by_stage": [
+            0,
+            0,
+            0
+          ]
+        },
+        "fit_plus_acquisition_seconds": 0.027614941998763243
+      },
+      "full_gradient": {
+        "metrics": {
+          "physical_rmse": [
+            0.022844635033298356,
+            0.01814194647510688,
+            0.011914312771775055
+          ],
+          "held_unused_discount_mae": 0.017265186670438373,
+          "held_unseen_intervention_mae": 0.009926252426864193,
+          "weight_max_error": 0.176019902625458
+        },
+        "fit_seconds": [
+          0.01056116700056009,
+          0.010111150000739144,
+          0.010249846000078833,
+          0.010189856999204494,
+          0.010440007998113288
+        ],
+        "fit_seconds_median": 0.010249846000078833,
+        "stats": {
+          "calls": 11,
+          "optimality": 1.9797947719418785e-07
+        },
+        "fit_plus_acquisition_seconds": 0.03762792799898307
+      }
+    },
+    {
+      "paths_per_arm": 512,
+      "replicate": 1,
+      "train_keys": 48,
+      "arms": 7,
+      "acquisition_seconds": 0.02760733100149082,
+      "measured_paths": 172032,
+      "direct": {
+        "metrics": {
+          "physical_rmse": [
+            0.01571916836899407,
+            0.017894645070613415,
+            0.015511142927482947
+          ],
+          "held_unused_discount_mae": 0.013769900311155636,
+          "held_unseen_intervention_mae": 0.007288442073196042,
+          "weight_max_error": 0.14683488255304566
+        },
+        "fit_seconds": [
+          0.00045343999954639,
+          0.0002918009995482862,
+          0.00023453700123354793,
+          0.00022949999765842222,
+          0.00022382099996320903
+        ],
+        "fit_seconds_median": 0.00023453700123354793,
+        "stats": {
+          "rejected_keys_by_stage": [
+            0,
+            0,
+            1
+          ]
+        },
+        "fit_plus_acquisition_seconds": 0.027841868002724368
+      },
+      "full_gradient": {
+        "metrics": {
+          "physical_rmse": [
+            0.01760747601851459,
+            0.010124460536076995,
+            0.01092712582712315
+          ],
+          "held_unused_discount_mae": 0.014711250178787294,
+          "held_unseen_intervention_mae": 0.007911632599021013,
+          "weight_max_error": 0.17393282522361084
+        },
+        "fit_seconds": [
+          0.01621576799880131,
+          0.015746073000627803,
+          0.015909214002022054,
+          0.016656609001074685,
+          0.016071253001427976
+        ],
+        "fit_seconds_median": 0.016071253001427976,
+        "stats": {
+          "calls": 17,
+          "optimality": 4.352938819535135e-07
+        },
+        "fit_plus_acquisition_seconds": 0.0436785840029188
+      }
+    },
+    {
+      "paths_per_arm": 512,
+      "replicate": 2,
+      "train_keys": 48,
+      "arms": 7,
+      "acquisition_seconds": 0.02852964499834343,
+      "measured_paths": 172032,
+      "direct": {
+        "metrics": {
+          "physical_rmse": [
+            0.022657060556731126,
+            0.034266018571805425,
+            0.023923822538578596
+          ],
+          "held_unused_discount_mae": 0.028793403451235117,
+          "held_unseen_intervention_mae": 0.018710598583074407,
+          "weight_max_error": 0.231897349134093
+        },
+        "fit_seconds": [
+          0.0005017620023863856,
+          0.0002479069989931304,
+          0.00029846200050087646,
+          0.00023153200163505971,
+          0.00029044000257272273
+        ],
+        "fit_seconds_median": 0.00029044000257272273,
+        "stats": {
+          "rejected_keys_by_stage": [
+            0,
+            0,
+            2
+          ]
+        },
+        "fit_plus_acquisition_seconds": 0.02882008500091615
+      },
+      "full_gradient": {
+        "metrics": {
+          "physical_rmse": [
+            0.020189820185184334,
+            0.024457368166028486,
+            0.029066861108290525
+          ],
+          "held_unused_discount_mae": 0.028814008328541408,
+          "held_unseen_intervention_mae": 0.01676562509066255,
+          "weight_max_error": 0.2682448728334398
+        },
+        "fit_seconds": [
+          0.12708596599986777,
+          0.1276807549984369,
+          0.13767791500140447,
+          0.17382789499970386,
+          0.1624935350009764
+        ],
+        "fit_seconds_median": 0.13767791500140447,
+        "stats": {
+          "calls": 134,
+          "optimality": 4.946243155959373e-07
+        },
+        "fit_plus_acquisition_seconds": 0.1662075599997479
+      }
+    },
+    {
+      "paths_per_arm": 512,
+      "replicate": 3,
+      "train_keys": 48,
+      "arms": 7,
+      "acquisition_seconds": 0.028591309001058107,
+      "measured_paths": 172032,
+      "direct": {
+        "metrics": {
+          "physical_rmse": [
+            0.047468527305047546,
+            0.03132671396297169,
+            0.020255121586687585
+          ],
+          "held_unused_discount_mae": 0.016894727482076734,
+          "held_unseen_intervention_mae": 0.008624233529972231,
+          "weight_max_error": 0.30256683598774636
+        },
+        "fit_seconds": [
+          0.0007232700008898973,
+          0.00024655499873915687,
+          0.00022976999753154814,
+          0.00022322999939206056,
+          0.0002628289985295851
+        ],
+        "fit_seconds_median": 0.00024655499873915687,
+        "stats": {
+          "rejected_keys_by_stage": [
+            0,
+            0,
+            0
+          ]
+        },
+        "fit_plus_acquisition_seconds": 0.028837863999797264
+      },
+      "full_gradient": {
+        "metrics": {
+          "physical_rmse": [
+            0.0407703664437633,
+            0.01438456975086162,
+            0.028437652041384417
+          ],
+          "held_unused_discount_mae": 0.016302855133457687,
+          "held_unseen_intervention_mae": 0.008124185989392439,
+          "weight_max_error": 0.17571252334838636
+        },
+        "fit_seconds": [
+          0.023590785000124015,
+          0.023575261002406478,
+          0.022893273999216035,
+          0.023007531999610364,
+          0.023414864001097158
+        ],
+        "fit_seconds_median": 0.023414864001097158,
+        "stats": {
+          "calls": 25,
+          "optimality": 4.1361566067640854e-07
+        },
+        "fit_plus_acquisition_seconds": 0.052006173002155265
+      }
+    },
+    {
+      "paths_per_arm": 512,
+      "replicate": 4,
+      "train_keys": 48,
+      "arms": 7,
+      "acquisition_seconds": 0.02769408200038015,
+      "measured_paths": 172032,
+      "direct": {
+        "metrics": {
+          "physical_rmse": [
+            0.020953410574980933,
+            0.014141666596914378,
+            0.02373099223251351
+          ],
+          "held_unused_discount_mae": 0.015398661367355791,
+          "held_unseen_intervention_mae": 0.009709434057473453,
+          "weight_max_error": 0.12208485340875339
+        },
+        "fit_seconds": [
+          0.0005492329983098898,
+          0.0002469549981469754,
+          0.0002903299973695539,
+          0.0002713510002649855,
+          0.00022834799892734736
+        ],
+        "fit_seconds_median": 0.0002713510002649855,
+        "stats": {
+          "rejected_keys_by_stage": [
+            0,
+            0,
+            0
+          ]
+        },
+        "fit_plus_acquisition_seconds": 0.027965433000645135
+      },
+      "full_gradient": {
+        "metrics": {
+          "physical_rmse": [
+            0.027052098499000247,
+            0.01721196371226957,
+            0.025476299792466423
+          ],
+          "held_unused_discount_mae": 0.0182028980903099,
+          "held_unseen_intervention_mae": 0.010334672835195156,
+          "weight_max_error": 0.1440008094569557
+        },
+        "fit_seconds": [
+          0.014876698998705251,
+          0.014858811999147292,
+          0.015191454000159865,
+          0.014806535000388976,
+          0.01552098100000876
+        ],
+        "fit_seconds_median": 0.014876698998705251,
+        "stats": {
+          "calls": 16,
+          "optimality": 2.85295417056311e-07
+        },
+        "fit_plus_acquisition_seconds": 0.0425707809990854
+      }
+    },
+    {
+      "paths_per_arm": 4096,
+      "replicate": 0,
+      "train_keys": 48,
+      "arms": 7,
+      "acquisition_seconds": 0.16828133300077752,
+      "measured_paths": 1376256,
+      "direct": {
+        "metrics": {
+          "physical_rmse": [
+            0.007853556910724108,
+            0.006786757150938757,
+            0.007648034551113621
+          ],
+          "held_unused_discount_mae": 0.0076927362609250285,
+          "held_unseen_intervention_mae": 0.004403295655758119,
+          "weight_max_error": 0.040128888792598016
+        },
+        "fit_seconds": [
+          0.0006619690029765479,
+          0.0002504209987819195,
+          0.000226834999921266,
+          0.00022125800023786724,
+          0.0002577210034360178
+        ],
+        "fit_seconds_median": 0.0002504209987819195,
+        "stats": {
+          "rejected_keys_by_stage": [
+            0,
+            0,
+            0
+          ]
+        },
+        "fit_plus_acquisition_seconds": 0.16853175399955944
+      },
+      "full_gradient": {
+        "metrics": {
+          "physical_rmse": [
+            0.008453133805306316,
+            0.006206964062938667,
+            0.007407676119660022
+          ],
+          "held_unused_discount_mae": 0.007991103034752745,
+          "held_unseen_intervention_mae": 0.004467205123770772,
+          "weight_max_error": 0.041610850071961344
+        },
+        "fit_seconds": [
+          0.009675918001448736,
+          0.009156830001302296,
+          0.009576271000696579,
+          0.009049210999364732,
+          0.009138913999777287
+        ],
+        "fit_seconds_median": 0.009156830001302296,
+        "stats": {
+          "calls": 10,
+          "optimality": 1.467885440455119e-08
+        },
+        "fit_plus_acquisition_seconds": 0.17743816300207982
+      }
+    },
+    {
+      "paths_per_arm": 4096,
+      "replicate": 1,
+      "train_keys": 48,
+      "arms": 7,
+      "acquisition_seconds": 0.168230446997768,
+      "measured_paths": 1376256,
+      "direct": {
+        "metrics": {
+          "physical_rmse": [
+            0.01354332652160555,
+            0.011866384931065775,
+            0.012469935276633126
+          ],
+          "held_unused_discount_mae": 0.012765178735543843,
+          "held_unseen_intervention_mae": 0.006583899757138155,
+          "weight_max_error": 0.06133911990652938
+        },
+        "fit_seconds": [
+          0.0004480919997149613,
+          0.0002860929998860229,
+          0.0002355880023969803,
+          0.0002234009989479091,
+          0.00021803200070280582
+        ],
+        "fit_seconds_median": 0.0002355880023969803,
+        "stats": {
+          "rejected_keys_by_stage": [
+            0,
+            0,
+            0
+          ]
+        },
+        "fit_plus_acquisition_seconds": 0.168466035000165
+      },
+      "full_gradient": {
+        "metrics": {
+          "physical_rmse": [
+            0.010436838921111606,
+            0.00865444528128635,
+            0.00893467620476202
+          ],
+          "held_unused_discount_mae": 0.009916026077609134,
+          "held_unseen_intervention_mae": 0.005014277166485846,
+          "weight_max_error": 0.06490784950859743
+        },
+        "fit_seconds": [
+          0.010190880002483027,
+          0.009655798003223026,
+          0.009121859999140725,
+          0.00928364799983683,
+          0.009320113000285346
+        ],
+        "fit_seconds_median": 0.009320113000285346,
+        "stats": {
+          "calls": 10,
+          "optimality": 9.249542700338897e-09
+        },
+        "fit_plus_acquisition_seconds": 0.17755055999805336
+      }
+    },
+    {
+      "paths_per_arm": 4096,
+      "replicate": 2,
+      "train_keys": 48,
+      "arms": 7,
+      "acquisition_seconds": 0.16847001200221712,
+      "measured_paths": 1376256,
+      "direct": {
+        "metrics": {
+          "physical_rmse": [
+            0.005593742876017265,
+            0.004901282218537804,
+            0.005473317874526292
+          ],
+          "held_unused_discount_mae": 0.005238950116571108,
+          "held_unseen_intervention_mae": 0.003011199987188403,
+          "weight_max_error": 0.060290635783645866
+        },
+        "fit_seconds": [
+          0.00044925400288775563,
+          0.00033706800240906887,
+          0.00023255400083144195,
+          0.00022239900135900825,
+          0.00022001600154908374
+        ],
+        "fit_seconds_median": 0.00023255400083144195,
+        "stats": {
+          "rejected_keys_by_stage": [
+            0,
+            0,
+            0
+          ]
+        },
+        "fit_plus_acquisition_seconds": 0.16870256600304856
+      },
+      "full_gradient": {
+        "metrics": {
+          "physical_rmse": [
+            0.005526303630505269,
+            0.005933334837763743,
+            0.0050940784403496284
+          ],
+          "held_unused_discount_mae": 0.005037059479520847,
+          "held_unseen_intervention_mae": 0.003026919448438843,
+          "weight_max_error": 0.055445854235222525
+        },
+        "fit_seconds": [
+          0.009662718999607023,
+          0.008291019999887794,
+          0.008243380998465,
+          0.008348905997991096,
+          0.008173726000677561
+        ],
+        "fit_seconds_median": 0.008291019999887794,
+        "stats": {
+          "calls": 9,
+          "optimality": 2.9314322858020603e-08
+        },
+        "fit_plus_acquisition_seconds": 0.1767610320021049
+      }
+    },
+    {
+      "paths_per_arm": 4096,
+      "replicate": 3,
+      "train_keys": 48,
+      "arms": 7,
+      "acquisition_seconds": 0.16988946100173052,
+      "measured_paths": 1376256,
+      "direct": {
+        "metrics": {
+          "physical_rmse": [
+            0.00816975604924337,
+            0.004434527994198781,
+            0.008971212261081014
+          ],
+          "held_unused_discount_mae": 0.006682047015157429,
+          "held_unseen_intervention_mae": 0.00397382326438101,
+          "weight_max_error": 0.04963841799398774
+        },
+        "fit_seconds": [
+          0.0004528300014499109,
+          0.0002450030006002635,
+          0.00023591900026076473,
+          0.00035794900031760335,
+          0.00022294999871519394
+        ],
+        "fit_seconds_median": 0.0002450030006002635,
+        "stats": {
+          "rejected_keys_by_stage": [
+            0,
+            0,
+            0
+          ]
+        },
+        "fit_plus_acquisition_seconds": 0.1701344640023308
+      },
+      "full_gradient": {
+        "metrics": {
+          "physical_rmse": [
+            0.008258944217117913,
+            0.00518022418019458,
+            0.008779467225776988
+          ],
+          "held_unused_discount_mae": 0.006921882021849877,
+          "held_unseen_intervention_mae": 0.00405804640596804,
+          "weight_max_error": 0.04842147167748062
+        },
+        "fit_seconds": [
+          0.007997456003067782,
+          0.007572849001007853,
+          0.007410538000840461,
+          0.007283430997631513,
+          0.007264761999977054
+        ],
+        "fit_seconds_median": 0.007410538000840461,
+        "stats": {
+          "calls": 8,
+          "optimality": 1.50289680804494e-08
+        },
+        "fit_plus_acquisition_seconds": 0.17729999900257098
+      }
+    },
+    {
+      "paths_per_arm": 4096,
+      "replicate": 4,
+      "train_keys": 48,
+      "arms": 7,
+      "acquisition_seconds": 0.1681855019996874,
+      "measured_paths": 1376256,
+      "direct": {
+        "metrics": {
+          "physical_rmse": [
+            0.007588902831826373,
+            0.0052962794350484375,
+            0.0071795567442491754
+          ],
+          "held_unused_discount_mae": 0.00826690171139615,
+          "held_unseen_intervention_mae": 0.004790893836882209,
+          "weight_max_error": 0.051886186461144415
+        },
+        "fit_seconds": [
+          0.0005131590005476028,
+          0.0002477060006640386,
+          0.00022739600171917118,
+          0.00022410100064007565,
+          0.0002602740023576189
+        ],
+        "fit_seconds_median": 0.0002477060006640386,
+        "stats": {
+          "rejected_keys_by_stage": [
+            0,
+            0,
+            0
+          ]
+        },
+        "fit_plus_acquisition_seconds": 0.16843320800035144
+      },
+      "full_gradient": {
+        "metrics": {
+          "physical_rmse": [
+            0.007675248833349038,
+            0.006046246625990723,
+            0.005826716313549683
+          ],
+          "held_unused_discount_mae": 0.009321867233338957,
+          "held_unseen_intervention_mae": 0.005390732812717569,
+          "weight_max_error": 0.039235718157943356
+        },
+        "fit_seconds": [
+          0.00872801600053208,
+          0.008468282998364884,
+          0.008423396000580397,
+          0.008628489002148854,
+          0.008701347000169335
+        ],
+        "fit_seconds_median": 0.008628489002148854,
+        "stats": {
+          "calls": 9,
+          "optimality": 4.4099406359271454e-08
+        },
+        "fit_plus_acquisition_seconds": 0.17681399100183626
+      }
+    }
+  ]
+}

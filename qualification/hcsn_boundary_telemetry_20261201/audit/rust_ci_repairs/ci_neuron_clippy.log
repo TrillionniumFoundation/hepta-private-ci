@@ -1,0 +1,31 @@
+{"command": ["just", "clippy", "-p", "codex-hepta-neuron", "--offline", "--test", "hcsn_shadow_readout"], "cwd": "/tmp/hepta-hcsn-ci-bba0205-20261201-v3/codex-rs"}
+cargo clippy --tests {args}
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.106
+    Building [                            ] 0/42: proc-macro2(build.rs), version_check                                   Compiling generic-array v0.14.7
+    Building [                            ] 1/42: proc-macro2(build.rs), generic-array(build.rs)                          Checking typenum v1.20.0
+    Building [=>                          ] 3/42: generic-array(build), typenum                                           Building [=>                          ] 4/42: typenum, proc-macro2(build)                                            Compiling unicode-ident v1.0.22
+    Building [==>                         ] 5/42: typenum, unicode-ident                                                 Compiling quote v1.0.45
+    Building [===>                        ] 6/42: quote(build.rs), typenum                                                Building [===>                        ] 7/42: quote(build), typenum                                                   Building [====>                       ] 8/42: proc-macro2, typenum                                                    Building [=====>                      ] 9/42: proc-macro2, generic-array                                             Compiling serde_core v1.0.228
+    Building [=====>                     ] 10/42: serde_core(build.rs), generic-array                                     Checking block-buffer v0.10.4
+    Building [======>                    ] 11/42: serde_core(build.rs), block-buffer                                      Checking crypto-common v0.1.7
+    Building [======>                    ] 12/42: serde_core(build.rs), crypto-common                                     Building [=======>                   ] 13/42: quote, serde_core(build.rs)                                             Building [========>                  ] 14/42: quote, serde_core(build)                                               Compiling zmij v1.0.19
+    Building [========>                  ] 15/42: quote, zmij(build.rs)                                                   Building [=========>                 ] 16/42: quote, zmij(build)                                                     Compiling syn v2.0.117
+    Building [=========>                 ] 17/42: syn, zmij(build)                                                        Building [==========>                ] 18/42: syn, serde_core                                                         Checking digest v0.10.7
+    Building [===========>               ] 19/42: syn, digest                                                            Compiling serde_json v1.0.149
+    Building [===========>               ] 20/42: syn, serde_json(build.rs)                                               Checking cpufeatures v0.2.17
+    Building [============>              ] 21/42: syn, cpufeatures                                                        Checking cfg-if v1.0.4
+    Building [=============>             ] 22/42: cfg-if, syn                                                            Compiling serde v1.0.228
+    Building [=============>             ] 23/42: serde(build.rs), syn                                                   Compiling serde_derive v1.0.228
+    Building [==============>            ] 24/42: serde(build.rs), serde_derive                                           Building [===============>           ] 25/42: serde(build), serde_derive                                              Checking sha2 v0.10.9
+    Building [===============>           ] 26/42: sha2, serde_derive                                                      Building [================>          ] 27/42: serde_json(build), serde_derive                                         Building [=================>         ] 28/42: zmij, serde_derive                                                      Checking itoa v1.0.17
+    Building [=================>         ] 29/42: itoa, serde_derive                                                      Checking memchr v2.8.1
+    Building [==================>        ] 30/42: memchr, serde_derive                                                    Building [==================>        ] 31/42: serde_json, serde_derive                                                Checking codex-hepta-types v0.0.0 (/tmp/hepta-hcsn-ci-bba0205-20261201-v3/codex-rs/hepta-types)
+    Building [===================>       ] 32/42: codex-hepta-types, serde_derive                                         Checking diff v0.1.13
+    Building [====================>      ] 33/42: diff, serde_derive                                                      Checking yansi v1.0.1
+    Building [====================>      ] 34/42: yansi, serde_derive                                                     Building [=====================>     ] 35/42: serde, yansi                                                            Checking pretty_assertions v1.4.1
+    Building [======================>    ] 36/42: pretty_assertions, serde                                                Building [======================>    ] 37/42: serde                                                                   Checking codex-hepta-infer-core v0.0.0 (/tmp/hepta-hcsn-ci-bba0205-20261201-v3/codex-rs/hepta-infer-core)
+    Building [=======================>   ] 38/42: codex-hepta-infer-core                                                  Checking codex-hepta-neuron v0.0.0 (/tmp/hepta-hcsn-ci-bba0205-20261201-v3/codex-rs/hepta-neuron)
+    Building [========================>  ] 39/42: codex-hepta-neuron, codex_hepta_neuron(test)                            Building [========================>  ] 40/42: codex_hepta_neuron(test), hcsn_shadow_readout(test)                     Building [=========================> ] 41/42: codex_hepta_neuron(test)                                                Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.95s
+{"result": {"command": ["just", "clippy", "-p", "codex-hepta-neuron", "--offline", "--test", "hcsn_shadow_readout"], "exit_code": 0, "elapsed_seconds": 6.111250864982139}}
+

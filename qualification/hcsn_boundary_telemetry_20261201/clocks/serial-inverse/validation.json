@@ -1,0 +1,76 @@
+{
+  "independent_MC_paths_per_condition": 1000000,
+  "conditions": 7,
+  "max_standard_errors_against_closed_or_bracketed_values": 2.7864102478534063,
+  "finite_convolution_resolution_check": "32768 to 65536, tighter upper/lower masses; tol 1e-10",
+  "selected_sampling_failure_intervals": {
+    "mixed": {
+      "singleton/512": {
+        "failures": 0,
+        "replicates": 36,
+        "failure_CP95": [
+          0,
+          0.09739375591449193
+        ]
+      },
+      "singleton/32768": {
+        "failures": 0,
+        "replicates": 36,
+        "failure_CP95": [
+          0,
+          0.09739375591449193
+        ]
+      },
+      "complement/512": {
+        "failures": 1,
+        "replicates": 36,
+        "failure_CP95": [
+          0.0007030252059047799,
+          0.14528926474685327
+        ]
+      },
+      "complement/32768": {
+        "failures": 0,
+        "replicates": 36,
+        "failure_CP95": [
+          0,
+          0.09739375591449193
+        ]
+      }
+    },
+    "rare": {
+      "singleton/512": {
+        "failures": 15,
+        "replicates": 36,
+        "failure_CP95": [
+          0.2551410483264677,
+          0.5924347591082235
+        ]
+      },
+      "singleton/32768": {
+        "failures": 0,
+        "replicates": 36,
+        "failure_CP95": [
+          0,
+          0.09739375591449193
+        ]
+      },
+      "complement/512": {
+        "failures": 25,
+        "replicates": 36,
+        "failure_CP95": [
+          0.5189293699999202,
+          0.8365260153715064
+        ]
+      },
+      "complement/32768": {
+        "failures": 0,
+        "replicates": 36,
+        "failure_CP95": [
+          0,
+          0.09739375591449193
+        ]
+      }
+    }
+  }
+}
