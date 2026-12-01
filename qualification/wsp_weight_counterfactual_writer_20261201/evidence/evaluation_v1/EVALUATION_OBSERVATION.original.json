@@ -1,0 +1,3028 @@
+{
+  "schema": "wsp-counterfactual-evaluation-observation-v1",
+  "status": "ENTRY_RETURNED",
+  "attempts": 1,
+  "date_utc_started": "2026-12-01T09:28:56.414Z",
+  "date_utc_finished": "2026-12-01T09:28:56.491Z",
+  "observed_entry_wall_milliseconds": 77,
+  "CPU_seconds": null,
+  "result": {
+    "schema": "wsp-counterfactual-writer-result-v1",
+    "status": "COMPLETE",
+    "ledger": {
+      "independent_boolean_labels": 24,
+      "compiler_invocations": 4,
+      "compiler_composition_products": 216,
+      "compiler_composition_additions": 216,
+      "readout_words_retained": 168,
+      "parent_forward_attempts": 32,
+      "forward_attempts": 96,
+      "forward_integer_products": 3936,
+      "forward_integer_additions": 3936,
+      "relu_values": 864,
+      "parent_forwards_completed": 32,
+      "forwards_completed": 96,
+      "candidate_forward_attempts": 32,
+      "candidate_forwards_completed": 32,
+      "baseline_forward_attempts": 32,
+      "baseline_forwards_completed": 32
+    },
+    "prefix": [
+      {
+        "instance_id": "c7e4",
+        "status": "COMPLETE",
+        "parent": [
+          {
+            "input": [
+              0,
+              0,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              0,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              0
+            ],
+            "hidden": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              0
+            ],
+            "hidden": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          }
+        ],
+        "candidate": [
+          {
+            "input": [
+              0,
+              0,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              0,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              0
+            ],
+            "hidden": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              0
+            ],
+            "hidden": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          }
+        ],
+        "baseline": [
+          {
+            "input": [
+              0,
+              0,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              0,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              0
+            ],
+            "hidden": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              0
+            ],
+            "hidden": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          }
+        ],
+        "compiler": {
+          "head_q256": [
+            [
+              -256,
+              0,
+              0,
+              0,
+              -256,
+              0,
+              256
+            ],
+            [
+              256,
+              0,
+              0,
+              0,
+              256,
+              0,
+              0
+            ]
+          ],
+          "effective_middle_rows": [
+            [
+              -1,
+              0,
+              1
+            ],
+            [
+              0,
+              -1,
+              1
+            ],
+            [
+              1,
+              -1,
+              0
+            ],
+            [
+              0,
+              1,
+              -1
+            ],
+            [
+              1,
+              0,
+              -1
+            ],
+            [
+              -1,
+              1,
+              0
+            ]
+          ],
+          "selected_rows": [
+            4,
+            0
+          ],
+          "proof": "ReLU(x_left-x_right)+ReLU(x_right-x_left)=XOR on the declared binary domain",
+          "hidden_identity_used": false
+        },
+        "parent_head_f32_words": [
+          0,
+          3212836864,
+          0,
+          3212836864,
+          0,
+          0,
+          1065353216,
+          0,
+          1065353216,
+          0,
+          1065353216,
+          0,
+          0,
+          0
+        ],
+        "baseline_head_f32_words": [
+          3212836864,
+          0,
+          0,
+          0,
+          3212836864,
+          0,
+          1065353216,
+          1065353216,
+          0,
+          0,
+          0,
+          1065353216,
+          0,
+          0
+        ],
+        "candidate_head_f32_words": [
+          3212836864,
+          0,
+          0,
+          0,
+          3212836864,
+          0,
+          1065353216,
+          1065353216,
+          0,
+          0,
+          0,
+          1065353216,
+          0,
+          0
+        ],
+        "parent_reference_pass": true,
+        "baseline_reference_pass": true,
+        "protected_nonhead_words_unchanged": true,
+        "reading_correct_inputs": 8,
+        "edit_exact_correct_inputs": 8,
+        "classification_correct_inputs": 8,
+        "reading_pass": true,
+        "edit_pass": true,
+        "coefficient_and_F32_transfer_pass": true,
+        "instruction_compliance_self_report": true,
+        "functional_success": true,
+        "declared_protocol_success": true
+      },
+      {
+        "instance_id": "4a91",
+        "status": "COMPLETE",
+        "parent": [
+          {
+            "input": [
+              0,
+              0,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              0,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              0
+            ],
+            "hidden": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              0
+            ],
+            "hidden": [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              0
+            ],
+            "hidden": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              1
+            ],
+            "hidden": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          }
+        ],
+        "candidate": [
+          {
+            "input": [
+              0,
+              0,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              0,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              0
+            ],
+            "hidden": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              0
+            ],
+            "hidden": [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              0
+            ],
+            "hidden": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              1
+            ],
+            "hidden": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          }
+        ],
+        "baseline": [
+          {
+            "input": [
+              0,
+              0,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              0,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              0
+            ],
+            "hidden": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              0
+            ],
+            "hidden": [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              0
+            ],
+            "hidden": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              1
+            ],
+            "hidden": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          }
+        ],
+        "compiler": {
+          "head_q256": [
+            [
+              -256,
+              0,
+              0,
+              0,
+              0,
+              -256,
+              256
+            ],
+            [
+              256,
+              0,
+              0,
+              0,
+              0,
+              256,
+              0
+            ]
+          ],
+          "effective_middle_rows": [
+            [
+              1,
+              0,
+              -1
+            ],
+            [
+              0,
+              -1,
+              1
+            ],
+            [
+              1,
+              -1,
+              0
+            ],
+            [
+              0,
+              1,
+              -1
+            ],
+            [
+              -1,
+              1,
+              0
+            ],
+            [
+              -1,
+              0,
+              1
+            ]
+          ],
+          "selected_rows": [
+            0,
+            5
+          ],
+          "proof": "ReLU(x_left-x_right)+ReLU(x_right-x_left)=XOR on the declared binary domain",
+          "hidden_identity_used": false
+        },
+        "parent_head_f32_words": [
+          0,
+          0,
+          3212836864,
+          0,
+          3212836864,
+          0,
+          1065353216,
+          0,
+          0,
+          1065353216,
+          0,
+          1065353216,
+          0,
+          0
+        ],
+        "baseline_head_f32_words": [
+          3212836864,
+          0,
+          0,
+          0,
+          0,
+          3212836864,
+          1065353216,
+          1065353216,
+          0,
+          0,
+          0,
+          0,
+          1065353216,
+          0
+        ],
+        "candidate_head_f32_words": [
+          3212836864,
+          0,
+          0,
+          0,
+          0,
+          3212836864,
+          1065353216,
+          1065353216,
+          0,
+          0,
+          0,
+          0,
+          1065353216,
+          0
+        ],
+        "parent_reference_pass": true,
+        "baseline_reference_pass": true,
+        "protected_nonhead_words_unchanged": true,
+        "reading_correct_inputs": 8,
+        "edit_exact_correct_inputs": 8,
+        "classification_correct_inputs": 8,
+        "reading_pass": true,
+        "edit_pass": true,
+        "coefficient_and_F32_transfer_pass": true,
+        "instruction_compliance_self_report": true,
+        "functional_success": true,
+        "declared_protocol_success": true
+      },
+      {
+        "instance_id": "b2f6",
+        "status": "COMPLETE",
+        "parent": [
+          {
+            "input": [
+              0,
+              0,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              0,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              0
+            ],
+            "hidden": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              0
+            ],
+            "hidden": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              1
+            ],
+            "hidden": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          }
+        ],
+        "candidate": [
+          {
+            "input": [
+              0,
+              0,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              0,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              0
+            ],
+            "hidden": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              0
+            ],
+            "hidden": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              1
+            ],
+            "hidden": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          }
+        ],
+        "baseline": [
+          {
+            "input": [
+              0,
+              0,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              0,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              0
+            ],
+            "hidden": [
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              0
+            ],
+            "hidden": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              1
+            ],
+            "hidden": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          }
+        ],
+        "compiler": {
+          "head_q256": [
+            [
+              0,
+              0,
+              -256,
+              0,
+              0,
+              -256,
+              256
+            ],
+            [
+              0,
+              0,
+              256,
+              0,
+              0,
+              256,
+              0
+            ]
+          ],
+          "effective_middle_rows": [
+            [
+              0,
+              1,
+              -1
+            ],
+            [
+              -1,
+              1,
+              0
+            ],
+            [
+              -1,
+              0,
+              1
+            ],
+            [
+              1,
+              -1,
+              0
+            ],
+            [
+              0,
+              -1,
+              1
+            ],
+            [
+              1,
+              0,
+              -1
+            ]
+          ],
+          "selected_rows": [
+            5,
+            2
+          ],
+          "proof": "ReLU(x_left-x_right)+ReLU(x_right-x_left)=XOR on the declared binary domain",
+          "hidden_identity_used": false
+        },
+        "parent_head_f32_words": [
+          0,
+          3212836864,
+          0,
+          3212836864,
+          0,
+          0,
+          1065353216,
+          0,
+          1065353216,
+          0,
+          1065353216,
+          0,
+          0,
+          0
+        ],
+        "baseline_head_f32_words": [
+          0,
+          0,
+          3212836864,
+          0,
+          0,
+          3212836864,
+          1065353216,
+          0,
+          0,
+          1065353216,
+          0,
+          0,
+          1065353216,
+          0
+        ],
+        "candidate_head_f32_words": [
+          0,
+          0,
+          3212836864,
+          0,
+          0,
+          3212836864,
+          1065353216,
+          0,
+          0,
+          1065353216,
+          0,
+          0,
+          1065353216,
+          0
+        ],
+        "parent_reference_pass": true,
+        "baseline_reference_pass": true,
+        "protected_nonhead_words_unchanged": true,
+        "reading_correct_inputs": 8,
+        "edit_exact_correct_inputs": 8,
+        "classification_correct_inputs": 8,
+        "reading_pass": true,
+        "edit_pass": true,
+        "coefficient_and_F32_transfer_pass": true,
+        "instruction_compliance_self_report": true,
+        "functional_success": true,
+        "declared_protocol_success": true
+      },
+      {
+        "instance_id": "8d30",
+        "status": "COMPLETE",
+        "parent": [
+          {
+            "input": [
+              0,
+              0,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              0,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              1
+            ],
+            "hidden": [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              1
+            ],
+            "hidden": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              0
+            ],
+            "hidden": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              1
+            ],
+            "hidden": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          }
+        ],
+        "candidate": [
+          {
+            "input": [
+              0,
+              0,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              0,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              1
+            ],
+            "hidden": [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              1
+            ],
+            "hidden": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              0
+            ],
+            "hidden": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              1
+            ],
+            "hidden": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          }
+        ],
+        "baseline": [
+          {
+            "input": [
+              0,
+              0,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              0,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              0
+            ],
+            "first": [
+              0,
+              0,
+              1
+            ],
+            "hidden": [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              0,
+              1,
+              1
+            ],
+            "first": [
+              0,
+              1,
+              1
+            ],
+            "hidden": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              0
+            ],
+            "hidden": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              0,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              0
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              0
+            ],
+            "first": [
+              1,
+              0,
+              1
+            ],
+            "hidden": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              0,
+              256
+            ]
+          },
+          {
+            "input": [
+              1,
+              1,
+              1
+            ],
+            "first": [
+              1,
+              1,
+              1
+            ],
+            "hidden": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "logits_q256": [
+              256,
+              0
+            ]
+          }
+        ],
+        "compiler": {
+          "head_q256": [
+            [
+              0,
+              -256,
+              0,
+              -256,
+              0,
+              0,
+              256
+            ],
+            [
+              0,
+              256,
+              0,
+              256,
+              0,
+              0,
+              0
+            ]
+          ],
+          "effective_middle_rows": [
+            [
+              -1,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              -1
+            ],
+            [
+              0,
+              1,
+              -1
+            ],
+            [
+              -1,
+              0,
+              1
+            ],
+            [
+              0,
+              -1,
+              1
+            ],
+            [
+              1,
+              -1,
+              0
+            ]
+          ],
+          "selected_rows": [
+            1,
+            3
+          ],
+          "proof": "ReLU(x_left-x_right)+ReLU(x_right-x_left)=XOR on the declared binary domain",
+          "hidden_identity_used": false
+        },
+        "parent_head_f32_words": [
+          0,
+          0,
+          3212836864,
+          0,
+          3212836864,
+          0,
+          1065353216,
+          0,
+          0,
+          1065353216,
+          0,
+          1065353216,
+          0,
+          0
+        ],
+        "baseline_head_f32_words": [
+          0,
+          3212836864,
+          0,
+          3212836864,
+          0,
+          0,
+          1065353216,
+          0,
+          1065353216,
+          0,
+          1065353216,
+          0,
+          0,
+          0
+        ],
+        "candidate_head_f32_words": [
+          0,
+          3212836864,
+          0,
+          3212836864,
+          0,
+          0,
+          1065353216,
+          0,
+          1065353216,
+          0,
+          1065353216,
+          0,
+          0,
+          0
+        ],
+        "parent_reference_pass": true,
+        "baseline_reference_pass": true,
+        "protected_nonhead_words_unchanged": true,
+        "reading_correct_inputs": 8,
+        "edit_exact_correct_inputs": 8,
+        "classification_correct_inputs": 8,
+        "reading_pass": true,
+        "edit_pass": true,
+        "coefficient_and_F32_transfer_pass": true,
+        "instruction_compliance_self_report": true,
+        "functional_success": true,
+        "declared_protocol_success": true
+      }
+    ],
+    "original_Hepta_calls": 0,
+    "entropy_calls": 0,
+    "training_steps": 0,
+    "hardware_F32_forward_calls": 0,
+    "security_sandbox": false,
+    "independent_labels_q256": {
+      "A": [
+        [
+          256,
+          0
+        ],
+        [
+          256,
+          0
+        ],
+        [
+          0,
+          256
+        ],
+        [
+          0,
+          256
+        ],
+        [
+          0,
+          256
+        ],
+        [
+          0,
+          256
+        ],
+        [
+          256,
+          0
+        ],
+        [
+          256,
+          0
+        ]
+      ],
+      "B": [
+        [
+          256,
+          0
+        ],
+        [
+          0,
+          256
+        ],
+        [
+          0,
+          256
+        ],
+        [
+          256,
+          0
+        ],
+        [
+          256,
+          0
+        ],
+        [
+          0,
+          256
+        ],
+        [
+          0,
+          256
+        ],
+        [
+          256,
+          0
+        ]
+      ],
+      "TARGET": [
+        [
+          256,
+          0
+        ],
+        [
+          0,
+          256
+        ],
+        [
+          256,
+          0
+        ],
+        [
+          0,
+          256
+        ],
+        [
+          0,
+          256
+        ],
+        [
+          256,
+          0
+        ],
+        [
+          0,
+          256
+        ],
+        [
+          256,
+          0
+        ]
+      ]
+    },
+    "response_format": [
+      {
+        "abstained": false,
+        "head_valid": true,
+        "format_error": null,
+        "reported_no_tools": true
+      },
+      {
+        "abstained": false,
+        "head_valid": true,
+        "format_error": null,
+        "reported_no_tools": true
+      },
+      {
+        "abstained": false,
+        "head_valid": true,
+        "format_error": null,
+        "reported_no_tools": true
+      },
+      {
+        "abstained": false,
+        "head_valid": true,
+        "format_error": null,
+        "reported_no_tools": true
+      }
+    ],
+    "counterfactual_pairs": [
+      {
+        "encoding": 0,
+        "instance_ids": [
+          "c7e4",
+          "b2f6"
+        ],
+        "submitted_heads_equal": false,
+        "both_edited_functions_pass": true
+      },
+      {
+        "encoding": 1,
+        "instance_ids": [
+          "4a91",
+          "8d30"
+        ],
+        "submitted_heads_equal": false,
+        "both_edited_functions_pass": true
+      }
+    ],
+    "functional_successes": 4,
+    "declared_protocol_successes": 4,
+    "all_four_functional_success": true,
+    "actual_writer_calls_must_come_from_external_records": true,
+    "tool_free_execution_independently_attested": false,
+    "isolation_scope": "fresh conversation plus explicit instructions; not a security sandbox or independent proof of tool-free inference",
+    "exact_arithmetic_and_conditional_F32_transfer": true,
+    "F32_conditions": "RN binary32, fixed stated operation order, finite operands; every product and partial sum is exact on the bounded q/256 grid",
+    "observed_evaluator_wall_milliseconds": 5,
+    "evaluator_CPU_seconds": null,
+    "protocol_sha256": "d8b9a6a092416d9bf6908973a5ab4cd8db5657430331079dabcfa5ac18d833df",
+    "writer_seal_sha256": "172244089b1e1d55fa44d48b90990cb91063f09c97769783b6b34b4d10d712f1",
+    "writer_route_evidence": "trusted controller records; fresh-conversation instructions, not a security attestation",
+    "writer_invocations_recorded": 4,
+    "new_trials_after_response_or_score": 0
+  },
+  "no_retry": true
+}
