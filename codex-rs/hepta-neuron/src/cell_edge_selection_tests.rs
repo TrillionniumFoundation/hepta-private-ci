@@ -242,3 +242,6 @@ fn original_row_budget_and_exact_ridge_coefficient_are_checked_before_factory_wo
     assert_eq!(factories.load(Ordering::SeqCst), 0);
     assert_eq!(calls.load(Ordering::SeqCst), 0);
 }
+
+#[path = "cell_edge_flat_tests.rs"]
+mod flat;
