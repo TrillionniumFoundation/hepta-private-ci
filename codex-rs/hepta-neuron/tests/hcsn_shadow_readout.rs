@@ -1,7 +1,11 @@
-use codex_hepta_neuron::hcsn_shadow_readout::{
-    FeatureOrigin, FrozenFlowRow, HcsnShadowReadoutV1, ObservationLaw, ReadoutError, ReadoutScope,
-};
-use codex_hepta_types::{AuthorityPosture, Digest32};
+use codex_hepta_neuron::hcsn_shadow_readout::FeatureOrigin;
+use codex_hepta_neuron::hcsn_shadow_readout::FrozenFlowRow;
+use codex_hepta_neuron::hcsn_shadow_readout::HcsnShadowReadoutV1;
+use codex_hepta_neuron::hcsn_shadow_readout::ObservationLaw;
+use codex_hepta_neuron::hcsn_shadow_readout::ReadoutError;
+use codex_hepta_neuron::hcsn_shadow_readout::ReadoutScope;
+use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::Digest32;
 use serde_json::Value;
 
 const ARTIFACT: &[u8] = include_bytes!("fixtures/hcsn-readout-artifact.json");
@@ -9,7 +13,8 @@ const CONTRACT: &[u8] = include_bytes!("fixtures/hcsn-readout-contract.json");
 const ROWS: &str = include_str!("fixtures/hcsn-readout-rows.json");
 
 fn pin(s: &str) -> Digest32 {
-    s.parse().unwrap()
+    s.parse()
+        .unwrap_or_else(|error| panic!("invalid frozen fixture digest: {error}"))
 }
 
 fn scope() -> ReadoutScope {

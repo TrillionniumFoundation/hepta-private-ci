@@ -1,0 +1,147 @@
+# Final excerpt from the full durable PTY archive
+# /home/qian-qi/.local/state/hepta-runtime-mac-worker/terminals/dpty-0743b658578195210da91920d62292794dc57681f7fb459bbca3cb972136c759/output.log
+# Offset 174660 through 184894 of 184894 bytes.
+tate {
+    | ---------------- methods in this implementation
+...
+178 |     pub(crate) async fn submit_parameter_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+195 |     pub(crate) async fn submit_topology_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling assert-json-diff v2.0.2
+    Building [=====================> ] 1264/1277: codex-hepta-agentd, assert-json-diff                                
+   Compiling ctor v0.6.3
+    Building [=====================> ] 1266/1277: codex-hepta-agentd, ctor                                            
+   Compiling wiremock v0.6.5
+    Building [=====================> ] 1267/1277: wiremock, codex-hepta-agentd                                        
+   Compiling core_test_support v0.0.0 (/tmp/hepta-hcsn-ci-bba0205-20261201-v3/codex-rs/core/tests/common)
+    Building [=====================> ] 1268/1277: codex-hepta-agentd, core_test_support                               
+   Compiling codex-hepta-matrix-protocol v0.0.0 (/tmp/hepta-hcsn-ci-bba0205-20261201-v3/codex-rs/hepta-matrix-protocol)
+    Building [=====================> ] 1269/1277: codex-hepta-agentd, codex-hepta-matrix-protocol                     
+   Compiling codex-hepta-supervisor v0.0.0 (/tmp/hepta-hcsn-ci-bba0205-20261201-v3/codex-rs/hepta-supervisor)
+    Building [=====================> ] 1270/1277: codex-hepta-supervisor, codex-hepta-agentd                          
+warning: `codex-hepta-agentd` (lib) generated 5 warnings
+   Compiling app_test_support v0.0.0 (/tmp/hepta-hcsn-ci-bba0205-20261201-v3/codex-rs/app-server/tests/common)
+    Building [=====================> ] 1271/1277: codex-hepta-supervisor, app_test_support                            
+warning: function `read_restart_journal` is never used
+   --> hepta-supervisor/src/restart_journal.rs:313:15
+    |
+313 | pub(crate) fn read_restart_journal(
+    |               ^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `restore_window` is never used
+   --> hepta-supervisor/src/restart_journal.rs:356:15
+    |
+356 | pub(crate) fn restore_window(
+    |               ^^^^^^^^^^^^^^
+
+warning: methods `reset_restart_budget_for_release`, `reset_restart_budget`, and `restore_restart_budget` are never used
+  --> hepta-supervisor/src/restart_state.rs:37:19
+   |
+19 | impl<D: ProcessDriver> Supervisor<D> {
+   | ------------------------------------ methods in this implementation
+...
+37 |     pub(crate) fn reset_restart_budget_for_release(
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+47 |     pub(crate) fn reset_restart_budget(
+   |                   ^^^^^^^^^^^^^^^^^^^^
+...
+64 |     pub(crate) fn restore_restart_budget(
+   |                   ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `reset_slot_restart_budget` is never used
+   --> hepta-supervisor/src/restart_state.rs:147:4
+    |
+147 | fn reset_slot_restart_budget<P>(slot: &mut AgentSlot<P>) {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: fields `restart_window_started_at`, `restart_window_started_unix_millis`, `restart_retry_at`, `restart_automatic`, `restart_after_exit`, and `restart_exhausted` are never read
+   --> hepta-supervisor/src/runtime.rs:153:9
+    |
+145 | pub(crate) struct AgentSlot<P> {
+    |                   --------- fields in this struct
+...
+153 |     pub restart_window_started_at: Option<Instant>,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+154 |     pub restart_window_started_unix_millis: Option<u64>,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+155 |     pub restart_retry_at: Option<Instant>,
+    |         ^^^^^^^^^^^^^^^^
+156 |     pub restart_automatic: bool,
+    |         ^^^^^^^^^^^^^^^^^
+157 |     pub restart_after_exit: bool,
+    |         ^^^^^^^^^^^^^^^^^^
+158 |     pub restart_exhausted: bool,
+    |         ^^^^^^^^^^^^^^^^^
+
+   Compiling codex-hepta-infer-worker-host v0.0.0 (/tmp/hepta-hcsn-ci-bba0205-20261201-v3/codex-rs/hepta-infer-worker-host)
+    Building [=====================> ] 1272/1277: codex-hepta-supervisor, codex-hepta-infer-worker-host               
+    Building [=====================> ] 1273/1277: codex-hepta-supervisor, codex-hepta-agentd(bin)                     
+warning: `codex-hepta-supervisor` (lib) generated 5 warnings
+    Building [=====================> ] 1274/1277: plasticity_process_e2e(test), codex-hepta-agentd(bin)               
+    Building [=====================> ] 1275/1277: plasticity_process_e2e(test), hepta-agentd-browser(bin)             
+    Building [=====================> ] 1276/1277: hepta-agentd-browser(bin)                                           
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6m 08s
+     Running [ 00:00:00]                                                                                           0/1: 
+     Running [ 00:00:00]                                                                                           0/1: 
+     Running [ 00:00:00]                                                                                           0/1: 
+     Running [ 00:00:00]                                                        0/1: 1 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-agentd::plasticity_process_e2e ructs_named_plasticity_owner_from_durable_descriptor
+
+────────────
+ Nextest run ID 78e4f771-ac7d-4369-a9c1-32f9bafb1539 with nextest profile: local
+    Starting 1 test across 1 binary
+     Running [ 00:00:00]                                                        0/1: 1 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-agentd::plasticity_process_e2e ructs_named_plasticity_owner_from_durable_descriptor
+
+     Running [ 00:00:00]                                                        0/1: 1 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-agentd::plasticity_process_e2e ructs_named_plasticity_owner_from_durable_descriptor
+
+     Running [ 00:00:00]                                                        0/1: 1 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-agentd::plasticity_process_e2e ructs_named_plasticity_owner_from_durable_descriptor
+
+     Running [ 00:00:00]                                                        0/1: 1 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-agentd::plasticity_process_e2e ructs_named_plasticity_owner_from_durable_descriptor
+
+     Running [ 00:00:00]                                                        0/1: 1 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-agentd::plasticity_process_e2e ructs_named_plasticity_owner_from_durable_descriptor
+
+     Running [ 00:00:00]                                                        0/1: 1 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-agentd::plasticity_process_e2e ructs_named_plasticity_owner_from_durable_descriptor
+
+     Running [ 00:00:00]                                                        0/1: 1 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-agentd::plasticity_process_e2e ructs_named_plasticity_owner_from_durable_descriptor
+
+     Running [ 00:00:00]                                                        0/1: 1 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-agentd::plasticity_process_e2e ructs_named_plasticity_owner_from_durable_descriptor
+
+     Running [ 00:00:00]                                                        0/1: 1 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-agentd::plasticity_process_e2e ructs_named_plasticity_owner_from_durable_descriptor
+
+     Running [ 00:00:00]                                                        0/1: 1 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-agentd::plasticity_process_e2e ructs_named_plasticity_owner_from_durable_descriptor
+
+     Running [ 00:00:00]                                                        0/1: 1 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-agentd::plasticity_process_e2e ructs_named_plasticity_owner_from_durable_descriptor
+
+     Running [ 00:00:00]                                                        0/1: 1 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-agentd::plasticity_process_e2e ructs_named_plasticity_owner_from_durable_descriptor
+
+     Running [ 00:00:00]                                                        0/1: 1 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-agentd::plasticity_process_e2e ructs_named_plasticity_owner_from_durable_descriptor
+
+     Running [ 00:00:00] ██████████████████████████████████████████████████████ 1/1: 1 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-agentd::plasticity_process_e2e ructs_named_plasticity_owner_from_durable_descriptor
+
+        PASS [   0.261s] codex-hepta-agentd::plasticity_process_e2e supervisor_exec_reconstructs_named_plasticity_owner_from_durable_descriptor
+────────────
+     Summary [   0.262s] 1 test run: 1 passed, 0 skipped
+     Running [ 00:00:00] ██████████████████████████████████████████████████████ 1/1: 1 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-agentd::plasticity_process_e2e ructs_named_plasticity_owner_from_durable_descriptor
+
+{"result": {"command": ["just", "test", "-p", "codex-hepta-agentd", "--test", "plasticity_process_e2e", "--offline"], "exit_code": 0, "elapsed_seconds": 368.7775785260019, "base_sha": "bba0205d677fb42bbecf570df7d08dc55883b30b"}}

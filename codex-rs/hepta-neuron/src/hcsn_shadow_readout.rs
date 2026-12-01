@@ -2,7 +2,8 @@
 //! The trusted host must supply its independent scope and artifact pins.
 //! Feature generation, candidate adoption and effect dispatch are outside this API.
 
-use codex_hepta_types::{AuthorityPosture, Digest32};
+use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::Digest32;
 use serde::Deserialize;
 use serde_json::Value;
 
