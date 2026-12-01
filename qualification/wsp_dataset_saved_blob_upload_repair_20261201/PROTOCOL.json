@@ -1,0 +1,168 @@
+{
+  "closed_terminal_pins": {
+    "PRIOR_NATIVE_STATUS.original.json": {
+      "bytes": 727,
+      "sha256": "bd95070fb5daac9e025e08973bafaa83f0e6cb842864d90c73e98479e6783ec0"
+    },
+    "PRIOR_TERMINAL.original.json": {
+      "bytes": 3151,
+      "sha256": "01f92da0d6320834c2528d753afbf7ac6bedffbbcf2ff8502bea3760b50e4a02"
+    }
+  },
+  "fixed_child_slot": "upload_url_repair_v1",
+  "fixed_parent_slot": "server_create_only_v1",
+  "http_timeout_seconds": 45,
+  "limits": {
+    "child_memory_bytes": 536870912,
+    "external_wall_seconds": 660,
+    "max_verify_rpc": 32,
+    "put_response_prefix_bytes": 65537,
+    "readback_journal_reserve_bytes": 201326592,
+    "source_and_claim_preflight_cpu_seconds": 10,
+    "whole_parent_and_child_cpu_seconds": 20
+  },
+  "method": "hepta.dataset.saved-blob-upload-repair.v1",
+  "original_account_sha256": "0b1b3c0650b81f33cc0ddcb0ea7f232e0e2004ee87ce49672b94b0ee138f8c70",
+  "original_journal_pins": {
+    "ABSENCE.error_response.bin": {
+      "bytes": 110,
+      "sha256": "df43bfe05a4a415be217adf87eb635e14f08c0d9f7ab1dcd9378c240161e732b"
+    },
+    "ABSENCE.request.json": {
+      "bytes": 89,
+      "sha256": "1792ef57a9e3e4b02de6268571859901605bcdd9fc4d5b73da1008a2e45952a1"
+    },
+    "INPUT_MANIFEST.original.json": {
+      "bytes": 3163,
+      "sha256": "94f3442badc530dd2497d810dfa34576402ed66b7de2509b06f6615c2d6a23eb"
+    },
+    "REQUEST.json": {
+      "bytes": 3266,
+      "sha256": "b48ff548c441e100c3dd308855b7144b8403ed395ff9f8438ddaccff67a49f2d"
+    },
+    "STATE.json": {
+      "bytes": 2321,
+      "sha256": "1e453e967c390cbff8934d0b37271be05a6d4a68c1e4062c2fc0776f03f71f44"
+    }
+  },
+  "primary_contract_sources": [
+    {
+      "bytes": 12007,
+      "path": "src/kagglehub/gcs_upload.py",
+      "ref": "03c1f544fb5e87019f5d77e4fc129455aa573278",
+      "repository": "Kaggle/kagglehub",
+      "sha256": "1014a99c2c3527d267a1371ef3931aaed0d938ff0c80c0675913597ea109af55"
+    },
+    "https://docs.cloud.google.com/storage/docs/request-endpoints",
+    "https://docs.cloud.google.com/storage/docs/performing-resumable-uploads"
+  ],
+  "prior_prefix_pins": {
+    "BLOB_00.request.json": {
+      "bytes": 105,
+      "sha256": "8b47603d6497195b5faa8d04d445692b29610bb453f17b23a48c1f3c4402c838"
+    },
+    "BLOB_00.response.json": {
+      "bytes": 473,
+      "sha256": "4c909905128621cae39bc377c5ec3fae4c40895a049f667f260860b28bb74712"
+    },
+    "CLAIM.json": {
+      "bytes": 910,
+      "sha256": "e70511a87822faf4c1d81d01d9f4cac9766b7138937344ba75c1143da18f35e5"
+    },
+    "REQUEST.json": {
+      "bytes": 3419,
+      "sha256": "c77e8eff3a87d17f9f3475bb95ca285ea5f70632320673fd0f66a2fc5dffef9f"
+    },
+    "STATE.json": {
+      "bytes": 1960,
+      "sha256": "16570cf22370a751bf26312ed293e3746ef8d68194598ec43ba7a35e753342c2"
+    }
+  },
+  "prior_protocol_sha256": "2f1a89584f5e2b2a2c212fd3c4525a48f89c67c736bb2943663db8edb252e322",
+  "public_projection_note": "No account alias, credential, host path, bucket name, session URL or upload token is in this protocol; private original terminal files are independently pinned and staged outside Git.",
+  "schema": "hepta-saved-blob-upload-repair-protocol-v1",
+  "scope": {
+    "automatic_retries": 0,
+    "blob_zero_start_replayed": false,
+    "create_dataset_max": 1,
+    "create_existing_id": "omitted or exact integer proto zero only",
+    "extra_blob_starts_max": 5,
+    "new_child_slot_source_independent": true,
+    "old_403_means_absence": false,
+    "old_r2_four_events_immutable": true,
+    "old_r3_journal_immutable": true,
+    "original_blob_zero_ack_reused": true,
+    "original_slot_spent": true,
+    "private_capability_publication": false,
+    "real_models": 0,
+    "redirects": 0,
+    "scientific_entropy": 0,
+    "success_before_mount": "original private/ref/id/version1 plus all six versioned whole-file SHA readback",
+    "unchanged_download_allowlist": true,
+    "upload_API_auth": false,
+    "version_update_delete_routes": false,
+    "whole_puts_max": 6
+  },
+  "source_files": {
+    "account_mode.py": {
+      "bytes": 4887,
+      "sha256": "57b79d78e4db22e91615559a27cb1d73f611c17050c65dfd29abbb71481367c2"
+    },
+    "account_upload_repair.py": {
+      "bytes": 5495,
+      "sha256": "8d231506ecc84b8bad1ee3775640f2e44e5434b4631cddfa5d6553849a4dab28"
+    },
+    "blob_upload_repair.py": {
+      "bytes": 15959,
+      "sha256": "aeefe3f0b5607b8e6aa9eae2929dd0648b3fb35f021e63f0fa4bda264b7ec23b"
+    },
+    "blob_upload_transport.py": {
+      "bytes": 11189,
+      "sha256": "1539823cb4ebca1e0537d79618810968f8241a492b0c4db4527b4bffbd89ec40"
+    },
+    "dataset_transport.py": {
+      "bytes": 9349,
+      "sha256": "66c515b1453ec4df1cd15ee07e19bcf432ba2cf42f95b19c5c15d5ebeba8931a"
+    },
+    "kaggle_transport.py": {
+      "bytes": 23691,
+      "sha256": "99e44c8054eab22534399de3eef9088fcbb98406f64726ab99241d6b5054566c"
+    },
+    "private_dataset.py": {
+      "bytes": 19453,
+      "sha256": "1f9c00434727ca181c95717c7f7cdd9ff3002246467f7689db0f48342bd88739"
+    },
+    "server_create_only.py": {
+      "bytes": 18869,
+      "sha256": "001e29f331b837e006a156ef5242a92992e6049b2d08cf100ddc45721620561f"
+    }
+  },
+  "source_origins": {
+    "account_mode.py": {
+      "path": "qualification/wsp_kaggle_private_dataset_20261130/account_mode.py",
+      "ref": "87fc7a7e7370e8cbfb78880dfab5badfdbbe87ce",
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    "dataset_transport.py": {
+      "path": "qualification/wsp_kaggle_private_dataset_20261130/dataset_transport.py",
+      "ref": "87fc7a7e7370e8cbfb78880dfab5badfdbbe87ce",
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    "kaggle_transport.py": {
+      "path": "qualification/wsp_kaggle_private_dataset_20261130/kaggle_transport.py",
+      "ref": "87fc7a7e7370e8cbfb78880dfab5badfdbbe87ce",
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    "private_dataset.py": {
+      "path": "qualification/wsp_kaggle_private_dataset_20261130/private_dataset.py",
+      "ref": "87fc7a7e7370e8cbfb78880dfab5badfdbbe87ce",
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    },
+    "server_create_only.py": {
+      "path": "qualification/wsp_dataset_server_create_only_20261201/server_create_only.py",
+      "ref": "65530f303f5118b34f28d3082131a755bd1884f6",
+      "repository": "TrillionniumFoundation/hepta-private-ci"
+    }
+  },
+  "status": "DRAFT_NOT_EXECUTABLE"
+}
