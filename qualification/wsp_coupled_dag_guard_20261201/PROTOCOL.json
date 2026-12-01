@@ -1,0 +1,350 @@
+{
+  "schema": "hepta-coupled-dag-guard-public-qualification-v1",
+  "scientific_identity": "wsp-coupled-dag-guard-public-20261201-4cbd-v1",
+  "status": "DRAFT",
+  "input_scope": "Exactly three new source-defined public controls; no model, file-supplied graph, previous four-control module, uncertainty estimator, private input or world draw.",
+  "source_files": {
+    "checked_ratio.rs": {
+      "bytes": 3295,
+      "sha256": "b6720643affc0d1f10b2f149db2bdd01c1b906cc3a5e9e762748c1f6e2639da3"
+    },
+    "input.rs": {
+      "bytes": 9071,
+      "sha256": "3c2e5d4ad63d26336863b210b731bef6d0d867986180a60db3d0e8e421f40e8d"
+    },
+    "guard.rs": {
+      "bytes": 5588,
+      "sha256": "b69f01e4dbad89ca443e22a58fb2c221a8107667af95a266c16fc08471cf7b85"
+    },
+    "owned_process.py": {
+      "bytes": 11037,
+      "sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214"
+    },
+    "lib.rs": {
+      "bytes": 257,
+      "sha256": "e443c72111f004d07dd4b7f49b05cb0c380cc7225a66d407f7871b7512c2453b"
+    },
+    "coupled.rs": {
+      "bytes": 14784,
+      "sha256": "04e7b50684b95bce7407e9fe26399b8e0f8b146a755399c5c2344951970ac824"
+    },
+    "controls.rs": {
+      "bytes": 17372,
+      "sha256": "ae75987f8513fdd886f2c4438af60982e4e37352db5d9001aa915def8e1051f8"
+    },
+    "ci_once.py": {
+      "bytes": 12255,
+      "sha256": "64b9015c13af36d0c0ab7cc1d809d521e6dd4faea6987f665eace1bb778cb009"
+    }
+  },
+  "predecessor": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "source_commit": "2f9fafad152e523f456ec1b7f0dbbfc89c5d129c",
+    "evidence_commit": "62300e2f053273d4cfc31bb951c1cd0f95d6e770",
+    "path": "qualification/wsp_robust_dag_guard_20261201",
+    "completed_four_tests_unchanged_and_not_reexecuted": true,
+    "unchanged_operational_sources": [
+      "checked_ratio.rs",
+      "input.rs",
+      "guard.rs",
+      "owned_process.py"
+    ],
+    "old_lib_and_controls_not_in_new_crate": true,
+    "wrapper_base": {
+      "bytes": 11800,
+      "sha256": "1de79946c4455deeeabb28896de8c660920e76d9bb5ebe88073295914e353dc6",
+      "changes": "Task schema, three new test names/receipts/harness count, actual nine API/eight original-guard counts only; original supervisor unchanged."
+    }
+  },
+  "mathematical_source": {
+    "ref": "a74826e3e807333cb33c6e62d4bc755be020f893",
+    "path": "qualification/wsp_robust_dag_guard_20261201/proposals/coupled_difference/THEORY.md",
+    "bytes": 15131,
+    "sha256": "fc15291dc3d3143e191892fe853990b3ac7d8b4fe36852ef2d89830dc19cf9f6",
+    "implementation_scope": "Minimal same-physical-action method only; optional different-action extension unimplemented."
+  },
+  "entry": {
+    "name": "coupled::certify_coupled",
+    "original_guard_invoked_internally_first": true,
+    "accepts_caller_old_certificate_or_error_vectors": false,
+    "verified_pair_private": true,
+    "verified_pair_constructor_private": true,
+    "same_immutable_input_borrows_held_throughout_new_pass": true,
+    "external_physical_premises": [
+      "common_state_action_reward_including_fees",
+      "common_state_action_transition_row",
+      "common_physical_successor_coordinates"
+    ],
+    "equality_of_integer_action_IDs_authenticates_physical_semantics": false,
+    "progress_private_readonly_getters": true,
+    "old_completion_and_new_returned_certificate_separate": true,
+    "populated_progress_refused": true,
+    "new_Default_is_new_caller_attempt_not_durable_identity_proof": true
+  },
+  "math_scope": {
+    "state_count_maximum": 32,
+    "legal_actions_per_state_maximum": 16,
+    "one_root": true,
+    "complete_declared_common_DAG": true,
+    "nonnegative_weights": true,
+    "normalization_required": false,
+    "transition_upper_cap_one": false,
+    "original_residual_always_included": true,
+    "original_difference_interval": "[vE-vK-eE-eK, vE-vK+eE+eK], exact saved values",
+    "same_action_identity": "D_i=sum(j>i)P_ij D_j",
+    "common_lower": "max(0,PhatE-EE,PhatK-EK)",
+    "common_upper": "min(PbarE,PhatE+EE,PbarK,PhatK+EK)",
+    "lower_product": "L*l if l>=0, otherwise U*l",
+    "upper_product": "U*u if u>=0, otherwise L*u",
+    "different_action_behavior": "Retain original interval unchanged; no cancellation.",
+    "final_row": "Intersect original interval with propagated interval; empty intersection refuses.",
+    "interval_endpoint_signs_separate": true,
+    "independence_assumed": false,
+    "nonempty_joint_feasibility_proved": false,
+    "physical_shared_action_semantics_verified": false,
+    "external_model_premises_verified": false,
+    "production_authorization": false,
+    "decisions": {
+      "positive": "Conditional StrictlyPositive",
+      "zero": "Conditional NonInferior",
+      "negative": "Inconclusive; not regression proof"
+    }
+  },
+  "arithmetic": {
+    "number_system": "canonical checked i128 rational; exact successful operations",
+    "i128_minimum_magnitude": "REFUSE",
+    "zero_denominator": "REFUSE",
+    "intermediate_overflow": "REFUSE; no approximate or wider fallback",
+    "binary64_import": "Integer sign/exponent/significand decoding; +/-0 exact zero; finite reduced numerator magnitude and denominator each <=i128::MAX",
+    "NaN_and_infinities": "REFUSE",
+    "finite_outside_import_domain": "REFUSE",
+    "all_finite_binary64_supported": false,
+    "host_floating_point_in_scientific_decisions": false,
+    "RN_or_gradual_underflow_assumption_needed": false,
+    "cross_cancellation_before_every_primitive": false,
+    "final_reduced_fit_does_not_imply_execution_admitted": true
+  },
+  "budgets": {
+    "compilation": {
+      "cpu_rlimit": [
+        30,
+        35
+      ],
+      "wall_seconds": 45
+    },
+    "compiler_identity": {
+      "cpu_rlimit": [
+        5,
+        7
+      ],
+      "wall_seconds": 10
+    },
+    "each_child_address_space_bytes": 2147483648,
+    "each_child_single_file_cap_bytes": 33554432,
+    "external_child_cpu_rlimit": [
+      50,
+      55
+    ],
+    "external_child_wall_seconds": 82,
+    "external_owner_cpu_seconds": 50,
+    "external_owner_wall_seconds": 85,
+    "outer_official_job_minutes": 3,
+    "per_stage_cleanup_seconds": 3,
+    "scientific_body": {
+      "cpu_rlimit": [
+        5,
+        7
+      ],
+      "wall_seconds": 8
+    },
+    "whole_ci_owner_cpu_seconds": 45,
+    "whole_ci_owner_wall_seconds": 75
+  },
+  "free_bytes_required": 67108864,
+  "compiler": {
+    "compilation_invocations": 1,
+    "flags": [
+      "--edition=2021",
+      "--test",
+      "-C",
+      "opt-level=2",
+      "-C",
+      "debuginfo=0",
+      "-C",
+      "codegen-units=1",
+      "-C",
+      "overflow-checks=yes"
+    ],
+    "identity": "Whole actual compiler file SHA plus rustc --version --verbose; compiled binary whole SHA retained.",
+    "metadata_invocations": 1,
+    "policy": "Use direct preinstalled stable-x86_64-unknown-linux-gnu/bin/rustc; no rustup shim, toolchain installation, cargo or crates."
+  },
+  "ownership": {
+    "all_stages_reaped_and_echild_required": true,
+    "external_wait4_terminal_required": true,
+    "source": "owned_process.py",
+    "source_unchanged": true,
+    "compiler_may_spawn_linker": true,
+    "control_process_spawns_threads": "Rust harness constrained to one test thread; no application worker subprocess or network",
+    "cpu_affinity": "original owner selects min admitted CPU; actual affinity recorded",
+    "unknown_no_retry": true,
+    "compiler_is_not_qualified_by_old_no_spawn_controls": true
+  },
+  "controls": [
+    {
+      "name": "strict_shared_reward_cancellation_against_independent_corners",
+      "coupled_api_attempts": 1,
+      "original_guard_calls": 1,
+      "additional_passes_attempted": 1,
+      "independent_physical_policy_values": 8,
+      "independent_corner_gains": 4,
+      "old_lower": "-8/5",
+      "new_interval": [
+        "2/5",
+        "3/5"
+      ],
+      "binary64_saved_words_imported": true,
+      "both_original_envelopes_forward_topology_explicitly_checked": true
+    },
+    {
+      "name": "negative_cross_zero_and_different_action_boundaries",
+      "coupled_api_attempts": 4,
+      "original_guard_calls": 4,
+      "additional_passes_attempted": 3,
+      "negative_child": [
+        "-2",
+        "-1"
+      ],
+      "negative_root": [
+        "-3",
+        "-1/2"
+      ],
+      "cross_zero_root": [
+        "-2",
+        "2"
+      ],
+      "different_action_root": [
+        "-1",
+        "1"
+      ],
+      "actual_different_action_corner_gain": "-1",
+      "missing_physical_transition_declaration_refused": true,
+      "weighted_upper_above_one": true
+    },
+    {
+      "name": "new_pass_budget_upper_overflow_and_return_prefixes",
+      "coupled_api_attempts": 4,
+      "original_guard_calls": 3,
+      "additional_passes_attempted": 3,
+      "new_pass_stop_after_first_complete_row": true,
+      "populated_progress_refused_before_old_guard": true,
+      "upper_overflow": {
+        "saved_g": "2^126",
+        "old_eta": "-2^126",
+        "old_error": "2^126",
+        "old_root_lower": "0",
+        "new_upper": "2^127",
+        "stage": "BASE_UPPER",
+        "first_child_row_retained": true
+      },
+      "final_budget_failure_after_all_rows_no_new_certificate": true
+    }
+  ],
+  "maximum_work": {
+    "public_tests": 3,
+    "test_processes": 1,
+    "coupled_api_attempts": 9,
+    "original_guard_calls_on_new_fixtures": 8,
+    "additional_passes_attempted": 7,
+    "planned_original_envelope_rows": 32,
+    "planned_new_row_attempts": 14,
+    "planned_new_complete_rows": 12,
+    "independent_physical_policy_values": 10,
+    "independent_true_gains": 5,
+    "predecessor_four_tests_reexecuted": 0,
+    "original_model_calls": 0,
+    "original_checkpoint_reads": 0,
+    "original_value_or_optimal_DP_reexecution": 0,
+    "neural_gradient_calls": 0,
+    "new_worlds": 0,
+    "random_draws": 0,
+    "uncertainty_estimation_calls": 0,
+    "counts_are_plan_until_actual_receipts": true
+  },
+  "output": {
+    "compiled_binary_maximum_bytes": 16777216,
+    "complete_control_stdout_maximum_bytes": 262144,
+    "complete_control_stderr_maximum_bytes": 262144,
+    "whole_inventory_maximum_bytes": 33554432,
+    "whole_inventory_maximum_files": 330,
+    "three_named_PASS_records_required": true,
+    "three_pass_Rust_harness_required": true,
+    "API_attempt_count_9_and_original_guard_count_8_required": true,
+    "actual_old_progress_new_partial_and_completed_rows_retained": true,
+    "final_budget_before_new_returned_flag": true,
+    "known_cleanup_before_archive": true,
+    "arithmetic_failure_no_new_certificate": true
+  },
+  "cost_accounting": {
+    "compiler_identity_compilation_controls_separate": true,
+    "nested_measurements_not_added": true,
+    "original_guard_arithmetic_in_new_fixtures_charged": true,
+    "additional_interval_pass_charged": true,
+    "extra_exact_saved_word_imports_counted": true,
+    "logical_operation_attempts_counted_before_operation": true,
+    "individual_i128_primitive_operations_not_fully_counted": true,
+    "inner_final_write_pack_interpreter_tail_not_claimed_measured": true,
+    "external_waited_CPU_includes_child_stages": true,
+    "source_preparation_CPU_not_measured": true
+  },
+  "qualification": {
+    "root_final_source_and_envelope_review_pending": true,
+    "root_GO_required": true,
+    "compiler_invocations": 0,
+    "control_processes": 0,
+    "original_model_executions": 0,
+    "scope": "Source-only until a separate explicit GO; completed predecessor controls do not qualify new branches."
+  },
+  "workflow": {
+    "currently_active": false,
+    "review_template": "workflow.inactive.yml",
+    "inactive_template_with_protocol_placeholder": {
+      "bytes": 5451,
+      "sha256": "3b07a0dfc62d93d58359dca28d6b4dc82679d4fdd7e5d7a7dca6b16e323aba7e"
+    },
+    "exact_repository": "TrillionniumFoundation/hepta-private-ci",
+    "exact_head_branch": "research/wsp-coupled-dag-guard-20261201-4cbd",
+    "exact_base_branch": "research/wsp-coupled-dag-guard-base-20261201-4cbd",
+    "exact_base_commit": "a74826e3e807333cb33c6e62d4bc755be020f893",
+    "exact_active_workflow_path": ".github/workflows/wsp-coupled-dag-guard-once.yml",
+    "same_repository_head_required": true,
+    "run_number_must_equal": 1,
+    "run_attempt_must_equal": 1,
+    "trigger": "opened only; no synchronize; failure/UNKNOWN no rerun",
+    "activation": "After root GO and metadata freeze only: replace unique FROZEN_PROTOCOL_SHA placeholder, persist/fullGET active workflow, open one fixed PR.",
+    "checkout_commit": "11d5960a326750d5838078e36cf38b85af677262",
+    "upload_artifact_commit": "ea165f8d65b6e75b540449e92b4886f43607fa02"
+  },
+  "theory": {
+    "bytes": 10014,
+    "sha256": "4ae57dcdfe8425be7e635f6e5cf5ab3d66ff22d417c5972dd073631459202b02"
+  },
+  "readme": {
+    "bytes": 1950,
+    "sha256": "1865abb9dd6ef219f1135d3e1d955e7f950187dc4e37094ed497807ea25dd0cd"
+  },
+  "preparation_history": {
+    "local_create_only_source_copy": "ENOSPC before Rust compilation/control; one zero-byte new checked_ratio.rs retained; original files unchanged.",
+    "subsequent_source_transport": "Complete exact strings retained independently in Git; no private input and no scientific execution."
+  },
+  "claims": {
+    "conditional_arithmetic_implementation": true,
+    "actual_new_controls_passed": false,
+    "real_error_bounds_obtained": false,
+    "real_head_argmax_stability_established": false,
+    "actual_checkpoint_quality_demonstrated": false,
+    "fresh_quality_demonstrated": false,
+    "Runtime_registration": false,
+    "production_adoption": false
+  }
+}
