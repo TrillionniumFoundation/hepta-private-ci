@@ -1,0 +1,61 @@
+name: Hepta numerical Cell edge native controls
+
+on:
+  pull_request:
+    paths:
+      - "codex-rs/hepta-neuron/src/cell_edge*"
+      - "codex-rs/hepta-neuron/src/lib.rs"
+      - "qualification/cell-edge-native-20261201-fadf/**"
+      - ".github/workflows/hepta-cell-edge-native.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-cell-edge-native-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  native-controls:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref == 'research/cell-edge-native-runner-20261201-fadf'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+      EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Checkout exact source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 4
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: "1.96.0"
+          components: rustfmt,clippy
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.59.0,nextest@0.9.152
+      - name: Execute original crate controls and final formatting
+        run: >-
+          python3 -B qualification/cell-edge-native-20261201-fadf/qualify.py
+          --output "$RUNNER_TEMP/hepta-cell-edge-native"
+      - name: Retain complete success and failure evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-cell-edge-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-cell-edge-native/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
