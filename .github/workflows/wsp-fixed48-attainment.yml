@@ -1,0 +1,48 @@
+name: Fixed saved Q147 attainment public interface controls
+on:
+  pull_request:
+    paths:
+      - 'qualification/wsp_fixed48_actual_attainment_20261201/attainment.py'
+      - 'qualification/wsp_fixed48_actual_attainment_20261201/attainment_io.py'
+      - 'qualification/wsp_fixed48_actual_attainment_20261201/test_attainment.py'
+      - '.github/workflows/wsp-fixed48-attainment.yml'
+permissions:
+  contents: read
+jobs:
+  public-interfaces:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Declared public numerical dependency
+        run: python -m pip install numpy==2.3.5
+      - name: Two interface controls with complete child wait
+        working-directory: qualification/wsp_fixed48_actual_attainment_20261201
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONHASHSEED: '0'
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          NUMEXPR_NUM_THREADS: '1'
+        run: |
+          python -B - <<'PY'
+          import json, os, resource, subprocess, sys, time
+          start = time.monotonic()
+          def limits():
+              resource.setrlimit(resource.RLIMIT_CPU, (5, 6))
+              resource.setrlimit(resource.RLIMIT_AS, (1 << 30, 1 << 30))
+          child = subprocess.Popen([sys.executable, "-B", "test_attainment.py"], preexec_fn=limits)
+          pid, status, usage = os.wait4(child.pid, 0)
+          child.returncode = os.waitstatus_to_exitcode(status)
+          print(json.dumps(dict(schema="hepta-public-interface-external-wait4-v1", pid_matches=pid == child.pid,
+              exited=os.WIFEXITED(status), exit_code=child.returncode, leader_reaped=True,
+              waited_cpu_seconds=usage.ru_utime + usage.ru_stime, whole_wall_seconds=time.monotonic()-start,
+              original_inputs=0, original_science_calls=0), sort_keys=True), flush=True)
+          raise SystemExit(child.returncode)
+          PY
