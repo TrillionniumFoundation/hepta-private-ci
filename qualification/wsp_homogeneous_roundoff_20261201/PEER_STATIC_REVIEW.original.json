@@ -1,0 +1,148 @@
+{
+  "schema": "hepta-homogeneous-roundoff-independent-static-review-v1",
+  "reviewer": "wsp_literature",
+  "review_date_utc": "2026-12-01",
+  "status": "NO_P0_P1_WITHIN_DECLARED_POINTWISE_SCOPE",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "ref": "d9a8dcd6394ffe0ea2e5697a24162d164295ec6d",
+  "root": "qualification/wsp_homogeneous_roundoff_20261201",
+  "reviewed_files": {
+    "src/lib.rs": {
+      "bytes": 1104,
+      "sha256": "e0ab8365dbc6dd3d15d5879c07d5fc400bd168d46f86a5a102ac91e8d0a932ee",
+      "whole_text_read": true
+    },
+    "src/dyadic.rs": {
+      "bytes": 8985,
+      "sha256": "ab188d8fb058d75084e6c503296b5cdd93466d6ce39eafea97f800673fd7d946",
+      "whole_text_read": true
+    },
+    "src/machine.rs": {
+      "bytes": 5803,
+      "sha256": "f73ea8b5c86b40c7c3c5769ee66f8ce4d0d73d5f688e45abadee3c2bad1827d8",
+      "whole_text_read": true
+    },
+    "src/circuit.rs": {
+      "bytes": 9184,
+      "sha256": "16a688e28935aa6bd2a1fc50a8a9e3ef629ed4cb7f62a26058ab7e7919c958da",
+      "whole_text_read": true
+    },
+    "src/dag.rs": {
+      "bytes": 8509,
+      "sha256": "a461283457e920a007b448c7f2e7ac3854434b245f908f7c85da52d0e1944c60",
+      "whole_text_read": true
+    },
+    "src/lowering.rs": {
+      "bytes": 3210,
+      "sha256": "ea52f2b9eacb0c6df3c63f23b9c1d859f8763655d331abe50d080521618aa066",
+      "whole_text_read": true
+    },
+    "src/controls.rs": {
+      "bytes": 15888,
+      "sha256": "7c74d97c2735a04bdf77797c3f8063efbd297d71d48a1375134aaadfc43a6f85",
+      "whole_text_read": true
+    },
+    "THEORY.md": {
+      "bytes": 12937,
+      "sha256": "a7dd0c6b5aacd83bd7cd32c82f6dd813b89622b5d37d781ff2400bb2c98fee03",
+      "whole_text_read": true
+    },
+    "CONTROL_PLAN.DRAFT.json": {
+      "bytes": 4627,
+      "sha256": "c7b63ddf7e04f2a8f35d33627d955e2604dc6b49bf12a01c57880451995f7418",
+      "whole_text_read": true
+    },
+    "PROTOCOL.DRAFT.json": {
+      "bytes": 4810,
+      "sha256": "db097420a1490688a07c8456461a88d6861559968f7280a061c1eb8a9732b5cb",
+      "whole_text_read": true
+    },
+    "SOURCE_BINDINGS.json": {
+      "bytes": 3121,
+      "sha256": "344aa30500d44a83c59e4000e4880716fc2e808409c71993ac7ff19c553fcd0d",
+      "whole_text_read": true
+    },
+    "Cargo.toml": {
+      "bytes": 294,
+      "sha256": "87973c00b467c8ab889c71ab541388d8f1ef0131db265727305bc724706c82fc",
+      "whole_text_read": true
+    }
+  },
+  "dependency_check": {
+    "source_ref": "42ff003acdb4a5216e316070e42aa4267b894125",
+    "whole_bytes_and_sha_match_declared_binding": true,
+    "files": {
+      "qualification/wsp_homogeneous_belief_circuit_20261201/Cargo.toml": {
+        "bytes": 153,
+        "sha256": "eadc315bdb047ee4bc09fff1aa149616625a585447f827143fd3188577a8ffdc"
+      },
+      "qualification/wsp_homogeneous_belief_circuit_20261201/src/lib.rs": {
+        "bytes": 15255,
+        "sha256": "3c99ebe91d405b7d56ccfdc2954169d63b4d09093203b6dc94e3b0768bcab005"
+      },
+      "qualification/wsp_homogeneous_belief_circuit_20261201/src/rational.rs": {
+        "bytes": 3827,
+        "sha256": "72b6c2e27661731d2a11b524d6f6ee4fd0ab9cd9ca802e3228ebc8ea5874f017"
+      }
+    },
+    "read_scope": "Rat implementation and exact IR public types plus max lowering/evaluation interfaces; not a new full compiler qualification."
+  },
+  "findings": [
+    {
+      "area": "dyadic.rs",
+      "status": "PASS_STATIC",
+      "reason": "Private canonical fields; signed magnitude exact dyadics. u32 product plus existing limb plus carry is at most 2^64-1. Bounded lengths/exponents keep raw index arithmetic in range. Capacity refusals can be conservative but do not return an approximate certificate."
+    },
+    {
+      "area": "Dyadic::upper_ratio",
+      "status": "PASS_STATIC",
+      "reason": "Power-of-two denominator uses exact exponent scaling. Otherwise leading binary exponents plus an exact denominator*candidate comparison give a power-of-two upper bound strictly less than twice a positive ratio; zero handled separately. Capacity failure returns Err."
+    },
+    {
+      "area": "machine.rs",
+      "status": "PASS_STATIC",
+      "reason": "Finite word decoding preserves raw signed zeros separately. MXCSR gates RN/gradual/masks; operation calls separate multiply/add/subtract. Raw returned word is recorded before nonfinite and local residual gates. eta=2^-150 or2^-1075 is represented exactly, not rounded to zero."
+    },
+    {
+      "area": "circuit.rs",
+      "status": "PASS_STATIC",
+      "reason": "Product error includes coefficient and input errors; sequential add recurrence covers all declared multiplies/adds including initial+0. Explicit max is subtract/ReLU/add, with finite intermediate refusal. Completed node exact discrepancy checks independently bound observed word. Completion is set after final admission."
+    },
+    {
+      "area": "lowering.rs",
+      "status": "PASS_STATIC",
+      "reason": "Preserves old IR node/term order and coefficient discrepancies; rejects non-dyadic coefficients, invalid topology, excess sizes. Does not call old compiler or reuse old control values. No function-key activation cache is added."
+    },
+    {
+      "area": "dag.rs",
+      "status": "PASS_STATIC",
+      "reason": "Every legal action of every supplied state is exactly bound to positive common scale times same-DAG Qstar before any policy claim. Lowest ID tie, strict > pair error, equality NotCertified, singleton separate. Conservative exact dyadic local regret propagates through all selected nonnegative edges without stochastic-row assumption."
+    },
+    {
+      "area": "repeated_branches_and_provenance",
+      "status": "CONDITIONAL_SCOPE",
+      "reason": "All circuit nodes are evaluated in fixed order at one explicit input point; all supplied DAG edges contribute. Physical/context-state completeness and source provenance are not inferred from matching labels. Lowered public Program.complete is not source authentication; full pointwise Qstar binding is the stated semantic gate."
+    },
+    {
+      "area": "controls.rs",
+      "status": "PASS_STATIC_NOT_RUN",
+      "reason": "Hand-checked planned totals:22 binary+4 ReLU returned words,10 complete circuit points,4 failed circuit prefixes,10 complete DAG certificates,6 failed DAG prefixes,28 reference-action attempts. Literal non-FMA cancellation is one specified multiplication/subtraction schedule, not exclusion of every possible FMA schedule. Core calls return results/prefix before control assertions."
+    }
+  ],
+  "limitations": [
+    "No new compilation, public controls, private arrays, model/DP execution, entropy or provider calls.",
+    "Per-return residual certificates do not prove correctly-rounded hardware on all words or compiler/ISA correctness; toolchain/ELF/owner qualification remains separate.",
+    "No external model authority, Hepta85/H49 compatibility, production adoption, real-world NDU or ordered-F64-DP guarantee.",
+    "The input/control plan remains DRAFT; this review does not authorize execution."
+  ],
+  "execution_counts": {
+    "compile": 0,
+    "controls": 0,
+    "private_inputs": 0,
+    "model": 0,
+    "DP": 0,
+    "provider": 0
+  },
+  "proposed_source_changes": [],
+  "original_scientific_result_claims": false
+}

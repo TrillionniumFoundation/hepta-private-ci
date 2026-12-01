@@ -1,0 +1,43 @@
+name: homogeneous-roundoff-native-public-once-20261201
+on:
+  push:
+    branches:
+      - research/wsp-homogeneous-roundoff-qualify-20261201-4cbd
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci' && github.run_number == 1 && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            qualification/wsp_homogeneous_roundoff_20261201
+            qualification/wsp_homogeneous_belief_circuit_20261201
+      - name: One public native build and three exact controls
+        env:
+          PROTOCOL_SHA: DRAFT_REQUIRES_FROZEN_PROTOCOL_SHA_BEFORE_ACTIVATION
+        shell: bash
+        run: |
+          python3 -B qualification/wsp_homogeneous_roundoff_20261201/run_official.py \
+            qualification/wsp_homogeneous_roundoff_20261201/NATIVE_PROTOCOL.json \
+            "$PROTOCOL_SHA" "$RUNNER_TEMP/hepta-homogeneous-roundoff-once"
+      - name: Preserve returned public evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: homogeneous-roundoff-public-once
+          path: |
+            ${{ runner.temp }}/hepta-homogeneous-roundoff-once/RESULTS.zip
+            ${{ runner.temp }}/hepta-homogeneous-roundoff-once/FINAL_ACCEPTANCE.json
+            ${{ runner.temp }}/hepta-homogeneous-roundoff-once/ENVELOPE_FAILURE.json
+            ${{ runner.temp }}/hepta-homogeneous-roundoff-once/ARCHIVE_REFUSAL.json
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: false
+          retention-days: 30

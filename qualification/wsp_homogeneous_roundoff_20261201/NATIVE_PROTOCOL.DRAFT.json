@@ -1,0 +1,268 @@
+{
+  "schema": "hepta-homogeneous-roundoff-native-control-protocol-v1",
+  "status": "DRAFT_NOT_EXECUTABLE",
+  "toolchain": "1.95.0",
+  "execution_ref": "refs/heads/research/wsp-homogeneous-roundoff-qualify-20261201-4cbd",
+  "mathematical_source_commit": "d9a8dcd6394ffe0ea2e5697a24162d164295ec6d",
+  "executable_sources": {
+    "Cargo.toml": {
+      "bytes": 294,
+      "sha256": "87973c00b467c8ab889c71ab541388d8f1ef0131db265727305bc724706c82fc"
+    },
+    "Cargo.lock": {
+      "bytes": 320,
+      "sha256": "bc942868e0ac53c5acf7eed7924e49ff417c2752f9c47f298ea45acb828980e6"
+    },
+    "src/lib.rs": {
+      "bytes": 1104,
+      "sha256": "e0ab8365dbc6dd3d15d5879c07d5fc400bd168d46f86a5a102ac91e8d0a932ee"
+    },
+    "src/dyadic.rs": {
+      "bytes": 8985,
+      "sha256": "ab188d8fb058d75084e6c503296b5cdd93466d6ce39eafea97f800673fd7d946"
+    },
+    "src/machine.rs": {
+      "bytes": 5803,
+      "sha256": "f73ea8b5c86b40c7c3c5769ee66f8ce4d0d73d5f688e45abadee3c2bad1827d8"
+    },
+    "src/circuit.rs": {
+      "bytes": 9184,
+      "sha256": "16a688e28935aa6bd2a1fc50a8a9e3ef629ed4cb7f62a26058ab7e7919c958da"
+    },
+    "src/dag.rs": {
+      "bytes": 8509,
+      "sha256": "a461283457e920a007b448c7f2e7ac3854434b245f908f7c85da52d0e1944c60"
+    },
+    "src/lowering.rs": {
+      "bytes": 3210,
+      "sha256": "ea52f2b9eacb0c6df3c63f23b9c1d859f8763655d331abe50d080521618aa066"
+    },
+    "src/controls.rs": {
+      "bytes": 15888,
+      "sha256": "7c74d97c2735a04bdf77797c3f8063efbd297d71d48a1375134aaadfc43a6f85"
+    },
+    "run_official.py": {
+      "bytes": 22721,
+      "sha256": "d7bda90dcc58d97631b201ac8daf7eea513c60d863cab3ad3dc39d91579f9b70"
+    }
+  },
+  "dependency_sources": {
+    "qualification/wsp_homogeneous_belief_circuit_20261201/Cargo.toml": {
+      "bytes": 153,
+      "sha256": "eadc315bdb047ee4bc09fff1aa149616625a585447f827143fd3188577a8ffdc"
+    },
+    "qualification/wsp_homogeneous_belief_circuit_20261201/src/lib.rs": {
+      "bytes": 15255,
+      "sha256": "3c99ebe91d405b7d56ccfdc2954169d63b4d09093203b6dc94e3b0768bcab005"
+    },
+    "qualification/wsp_homogeneous_belief_circuit_20261201/src/rational.rs": {
+      "bytes": 3827,
+      "sha256": "72b6c2e27661731d2a11b524d6f6ee4fd0ab9cd9ca802e3228ebc8ea5874f017"
+    }
+  },
+  "dependency_source_commit": "42ff003acdb4a5216e316070e42aa4267b894125",
+  "dependency_scope": "compiled as library only; no prior Compiler or controls/reference-policy calls",
+  "test_names_in_order": [
+    "controls::literal_ops_encoding_max_and_failure_prefix",
+    "controls::strict_gap_near_tie_and_positive_scale",
+    "controls::nonstochastic_global_loss_and_refusals"
+  ],
+  "control_plan": {
+    "path": "CONTROL_PLAN.DRAFT.json",
+    "bytes": 4627,
+    "sha256": "c7b63ddf7e04f2a8f35d33627d955e2604dc6b49bf12a01c57880451995f7418",
+    "unchanged": true
+  },
+  "source_derived_totals": {
+    "tests": 3,
+    "native_returned_words": 26,
+    "native_binary_returns": 22,
+    "relu_word_select_returns": 4,
+    "expected_nonfinite_return_words": 2,
+    "complete_circuit_points": 10,
+    "failed_circuit_prefixes": 4,
+    "complete_DAG_certificates": 10,
+    "failed_DAG_prefixes": 6,
+    "exact_reference_action_attempts_including_failed_binding": 28,
+    "old_Compiler_calls": 0,
+    "old_controls": 0,
+    "private_models": 0
+  },
+  "limits": {
+    "controlled_CPU_seconds": 200,
+    "controlled_wall_seconds": 420,
+    "single_process_address_space_bytes": 2147483648,
+    "setup_single_file_bytes": 1073741824,
+    "build_control_single_file_bytes": 134217728,
+    "artifact_bytes": 16777216
+  },
+  "phase_caps": {
+    "setup": {
+      "cpu": 60,
+      "wall": 180
+    },
+    "each_version_or_path": {
+      "cpu": 5,
+      "wall": 10,
+      "count": 3
+    },
+    "build": {
+      "cpu": 90,
+      "wall": 180
+    },
+    "each_control": {
+      "cpu": 10,
+      "wall": 20,
+      "count": 3
+    },
+    "per_command": "minimum of phase allowance and remaining cumulative controlled budget"
+  },
+  "budget_scope": "Cumulative observed self+waited-child CPU and monotonic wall including setup/build/controls/serialization/member hashes/ZIP compression/fullread/SHA. Not instantaneous whole-tree quota or P_ALL. Per-command CPU/AS/FSIZE limits inherited; whole-run observed gate is separate.",
+  "setup": {
+    "method": "rustup toolchain install 1.95.0 --profile minimal",
+    "assume_preinstalled": false,
+    "maximum_installer_component_proven": false,
+    "file_limit_only_for_setup": 1073741824
+  },
+  "build": {
+    "command": [
+      "cargo",
+      "+1.95.0",
+      "test",
+      "--locked",
+      "--release",
+      "--lib",
+      "--no-run",
+      "--message-format=json"
+    ],
+    "cwd": "staged repository-relative roundoff package",
+    "formatter": false,
+    "unique_test_target": "hepta_homogeneous_roundoff_public",
+    "test_ELF_max_bytes": 8388608,
+    "old_dependency_tests": false
+  },
+  "environment": {
+    "platform": "Linux x86_64",
+    "rustc_host": "x86_64-unknown-linux-gnu",
+    "child_keys": [
+      "PATH",
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "CARGO_HOME",
+      "CARGO_TARGET_DIR",
+      "CARGO_NET_OFFLINE",
+      "CARGO_BUILD_JOBS",
+      "optional RUSTUP_HOME"
+    ],
+    "fresh_CARGO_HOME": true,
+    "ancestor_Cargo_config": "refuse",
+    "inherited_RUSTFLAGS_or_compiler_wrappers": false,
+    "provider_or_GitHub_tokens_passed": false
+  },
+  "numeric_scope": {
+    "actual_public_native_operations": true,
+    "premise": "RN-even/gradual, FTZ/DAZ off, separate declared multiply/add/subtract, finite accepted intermediate; current-thread MXCSR and each actual local exact residual checked",
+    "certificate": "pointwise exact dyadic ideal/observed-word error; same supplied complete nonnegative finite DAG, all legal Qstar outputs bound before policy claim",
+    "whole_domain_RNE_word_oracle": false,
+    "compiler_library_closure_proven": false,
+    "old_H49_or_ordered_F64_DP_qualification": false,
+    "external_model_DAG_source_authority": false,
+    "Hepta_quality_improvement": false,
+    "b_normalization": "positive exact common b at each state; no floating normalization/division claimed"
+  },
+  "control_recording": {
+    "stdout_stderr": "full original bytes",
+    "parser": "one distinct CONTROL_START/COMPLETE per exact process; successful native harness 1 passed, 0 failed; original Work ledger parsed and compared only to predeclared source census",
+    "extra_budget_zero_Work_attempts": 2,
+    "main_Work_totals_not_CPU": true,
+    "unknown_parse_or_test_failure": "preserve original logs and stop, no replay"
+  },
+  "success_requires": [
+    "frozen status and exact source/dependency/protocol pins",
+    "official exact repository/ref/run_number1/attempt1",
+    "one root-package native test ELF, fully pinned",
+    "three distinct exact invocations successful, fixed assertions and counts pass",
+    "source bytes unchanged",
+    "FINAL_ACCEPTANCE.controlled_run_accepted including post-archive observed budget",
+    "official terminal success",
+    "independent complete archive/CRC/member/readback"
+  ],
+  "failure_policy": "Stop without retries or source/threshold/cap changes. Known returned leaf failure retains complete printed prefix; failed setup/build/command exception marks UNKNOWN writer and forbids tree traversal. Nothing deleted.",
+  "output_manifest": {
+    "artifact_tree": [
+      "PROTOCOL.original.json",
+      "OFFICIAL_INVOCATION.json",
+      "SOURCE_MANIFEST.json",
+      "source/<13 repository-relative files>",
+      "CHILD_ENVIRONMENT_POLICY.json",
+      "TOOLCHAIN_OBSERVATION.json",
+      "CONTROL_TEST.elf",
+      "logs/<phase>.intent.json",
+      "logs/<phase>.stdout",
+      "logs/<phase>.stderr",
+      "logs/<phase>.receipt.json",
+      "controls/<returned 1..3>.json",
+      "CONTROL_RESULTS.json if all parsed",
+      "RESULT.json",
+      "MANIFEST.json"
+    ],
+    "outer": [
+      "RESULTS.zip when safely packaged",
+      "FINAL_ACCEPTANCE.json after successful full ZIP read/hash",
+      "ENVELOPE_FAILURE.json on unknown command writer",
+      "ARCHIVE_REFUSAL.json on packaging failure"
+    ],
+    "manifest_self_excluded": true,
+    "public_only": true
+  },
+  "final_acceptance": {
+    "original_RESULT_and_ZIP_never_rewritten": true,
+    "gate": "controls_complete && CPU<=200 && wall<=420 && ZIP<=16MiB after full archive read/hash",
+    "nonzero_on_failure": true,
+    "final_receipt_stdout_upload_exit_tail": "UNKNOWN",
+    "official_terminal_and_independent_readback_required": true
+  },
+  "documents": {
+    "NATIVE_SCOPE.md": {
+      "bytes": 7177,
+      "sha256": "56f6ecd1a3b3fdbd2050bdb0ba36d75c7e46e4a8d618048ada6834243af22dbf"
+    },
+    "OWNER_REUSE_SOURCE.json": {
+      "bytes": 2129,
+      "sha256": "dd1c4978e0cff9b67fd3bf29783be1ab7b9d20b0e7d16ca482be94db0b703b11"
+    },
+    "ROOT_POINTWISE_REVIEW.json": {
+      "bytes": 888,
+      "sha256": "8132dd56fe670ab61f98c851d774a971c9d52ee916c25a768e646c7911d429a9"
+    },
+    "PEER_STATIC_REVIEW.original.json": {
+      "bytes": 7210,
+      "sha256": "d61a09f22b69ce2317c330f9742b238306449136db50d51f1265205a0719ffdf"
+    },
+    "OWNER_AUTHORING_STATE.json": {
+      "bytes": 1090,
+      "sha256": "07aea9be7c478668f9fe9145741f810007ce23487e773881a114571738d1647e"
+    }
+  },
+  "proposed_workflow": {
+    "path": "workflow.DRAFT.yml",
+    "bytes": 1826,
+    "sha256": "63860f5948355c1111b4dd491f2f2c39b82a8c795b101855bd7ca021c4775114",
+    "inert": true,
+    "active_workflow_path_after_future_review": ".github/workflows/homogeneous-roundoff-native-public-once-20261201.yml",
+    "create_execution_branch_only_after_review": true
+  },
+  "execution_to_date": {
+    "compile": 0,
+    "public_controls": 0,
+    "private_inputs": 0,
+    "old_controls": 0,
+    "models": 0,
+    "training": 0,
+    "random_draws": 0,
+    "provider": 0
+  },
+  "production_adoption": false,
+  "automatic_execution_authorized": false
+}
