@@ -1,0 +1,221 @@
+{
+  "schema": "hepta-qwen-observed-v2-compatibility-peer-review-v1",
+  "status": "SOURCE_REVIEW_COMPLETE_NO_REMAINING_P0_P1",
+  "reviewer": "/root/wsp_literature",
+  "recorded_utc": "2026-12-01 11:10:12 UTC",
+  "scope": "Independent static compatibility/API review only. No imported torch/transformers, model, download, provider or replay execution.",
+  "reviewed_local": [
+    {
+      "path": "science/source/runtime_compat.py",
+      "bytes": 8641,
+      "sha256": "2bf89448f2edead1104cd08d8aefbc1980b21183cefde3ac5b6c12351ddb8c95"
+    },
+    {
+      "path": "science/source/run.py",
+      "bytes": 24009,
+      "sha256": "b3ad91cb63f831e2842ae460d9e2b371497f29d6b12b4b8d8e9db70c2e5d2d72"
+    },
+    {
+      "path": "entry/scientific_worker.py",
+      "bytes": 6404,
+      "sha256": "f2c2f3a3b745912dcb8f3b7617dd6b0672135e68756ce16be6f5477cb8a11839"
+    },
+    {
+      "path": "science/SCIENTIFIC_PROTOCOL.json",
+      "bytes": 16273,
+      "sha256": "892173b599dd6d37774f04745b30b63d09d537e81dfebc050a4652f7ec9e9de9"
+    }
+  ],
+  "original_replay": {
+    "ref": "50f4323d",
+    "paths": [
+      "qualification/wsp_public_capital_replay_20261201/source/run.py",
+      "qualification/wsp_public_capital_replay_20261201/source/torch_operations.py",
+      "qualification/wsp_public_capital_replay_20261201/author/common.py"
+    ]
+  },
+  "official_sources": [
+    {
+      "repository": "huggingface/transformers",
+      "ref": "v5.20.2",
+      "path": "src/transformers/modeling_utils.py",
+      "bytes": 272636,
+      "sha256": "553412f58334f65abba617f3b344828698dbf63615e109159fd03dafd3422d38",
+      "git_blob_sha": "daffe67a2e390fa466f37acec94a541b51105553",
+      "read_scope": "whole bytes retrieved and hashed; named relevant API sections statically read"
+    },
+    {
+      "repository": "huggingface/transformers",
+      "ref": "v5.20.2",
+      "path": "src/transformers/generation/configuration_utils.py",
+      "bytes": 103514,
+      "sha256": "90fe297384c13a66eaaaba398705fd372774d5bac77da8b69b90ac017256589f",
+      "git_blob_sha": "80b7ef9f0541a962073527f86a8989c8bd66abb7",
+      "read_scope": "whole bytes retrieved and hashed; named relevant API sections statically read"
+    },
+    {
+      "repository": "huggingface/transformers",
+      "ref": "v5.20.2",
+      "path": "src/transformers/generation/utils.py",
+      "bytes": 242701,
+      "sha256": "7944240ff1ee27a7b3acc16571b7a480cc14f16e7222aeb1a79d289ebc96e3ea",
+      "git_blob_sha": "5f262d0936d3cc2c7fcb1e8235e76ed29a4e263d",
+      "read_scope": "whole bytes retrieved and hashed; named relevant API sections statically read"
+    },
+    {
+      "repository": "huggingface/transformers",
+      "ref": "v5.20.2",
+      "path": "src/transformers/models/qwen2/modeling_qwen2.py",
+      "bytes": 21024,
+      "sha256": "1ca484d22356b2efd13ce03faaad818a5fe95d6b374a2192a90709d87b0ec463",
+      "git_blob_sha": "c09be641dc9dcbc5c21d735d3ee9a1d882fd1f15",
+      "read_scope": "whole bytes retrieved and hashed; named relevant API sections statically read"
+    },
+    {
+      "repository": "huggingface/transformers",
+      "ref": "v5.20.2",
+      "path": "src/transformers/utils/loading_report.py",
+      "bytes": 11784,
+      "sha256": "2ade91b3101cd8370ca17083e0c33039cde4236d4d4a94295604224269d333e8",
+      "git_blob_sha": "8d7e71944fa9edc98d94a0601783b3390cd39cde",
+      "read_scope": "complete file statically read"
+    },
+    {
+      "repository": "huggingface/transformers",
+      "ref": "v5.20.2",
+      "path": "src/transformers/models/auto/auto_factory.py",
+      "bytes": 35911,
+      "sha256": "6ea8d043165e5eb53fda9e178d33a298e95f8db0f5a5b045c81e98175a6507a6",
+      "git_blob_sha": "f75c256f6151cd207af000441a3ca59cf17b0f07",
+      "read_scope": "whole bytes retrieved and hashed; named relevant API sections statically read"
+    },
+    {
+      "repository": "huggingface/transformers",
+      "ref": "v5.20.2",
+      "path": "src/transformers/models/auto/tokenization_auto.py",
+      "bytes": 54420,
+      "sha256": "d48384f0f5b3f1c93f249e7eea0ed4d8f7006aa97c7990d144c892b3cb938984",
+      "git_blob_sha": "d61e08f155590b511424b4302bc124386a8e3ea1",
+      "read_scope": "whole bytes retrieved and hashed; named relevant API sections statically read"
+    },
+    {
+      "repository": "pytorch/pytorch",
+      "ref": "v2.11.0",
+      "path": "torch/serialization.py",
+      "bytes": 87326,
+      "sha256": "ce5bc5ca6a8faa2b5aee2c72ff1f1d4b02c2a2d82e96886de74ae9fc436a7f67",
+      "git_blob_sha": "f6ebe0fce7e4dc6446f049bd86c7be6bc6372821",
+      "read_scope": "whole bytes retrieved and hashed; named relevant API sections statically read"
+    },
+    {
+      "repository": "pytorch/pytorch",
+      "ref": "v2.11.0",
+      "path": "torch/nn/modules/module.py",
+      "bytes": 127996,
+      "sha256": "0758af0e6a4214bc36707739c3e730d69c82fdec790eee6fb63e7eeb7518c492",
+      "git_blob_sha": "744c1b367a4bde1f414e5a35cf30fa61bb0ed799",
+      "read_scope": "whole bytes retrieved and hashed; named relevant API sections statically read"
+    },
+    {
+      "repository": "huggingface/huggingface_hub",
+      "ref": "v1.33.0",
+      "path": "src/huggingface_hub/file_download.py",
+      "bytes": 94562,
+      "sha256": "2ee4e4898858191f67bbcd3667c4ceb3a699cacfecefc5ab69c07e638ab7ca58",
+      "git_blob_sha": "2658100ce167680cf32d109ad8ed6e3b7c5b105a",
+      "read_scope": "whole bytes retrieved and hashed; named relevant API sections statically read"
+    }
+  ],
+  "findings": [
+    {
+      "id": "P1_LOADING_REPORT_SET_JSON",
+      "state": "CLOSED_BY_REVIEWED_NARROW_SOURCE_FIX",
+      "evidence": "LoadStateDictInfo.to_dict returns exact4 fields; missing/unexpected/mismatched are sets, even when empty. Old out.write serializes via ordinary JSON and fails before loading gate.",
+      "minimal_repair": "Validate exact4 keys/types, deterministic sorted-list projection of3sets, retain original types, save before nonempty refusal. error_msgs remains list. No fallback/load/retry.",
+      "not_require": "conversion_errors/skipped_pp_keys are not part of to_dict; internal log_state_dict_report raises conversion errors.",
+      "verified_repair": "Final run is byte-identical to reviewed previous run except normalize_loading_info call, normalized record write, and original four nonempty-field refusal. Final compatibility validates exact4 keys and three set/one list types, sorts original sets including mismatched(name,shape,shape) tuples, retains original types, and drops no returned loading issue. The ninth loading_report.py pin is checked before downloads and on loaded sources before/after inference."
+    },
+    {
+      "id": "GREEDY_DEFAULTS",
+      "state": "NO_BLOCKER",
+      "evidence": "GenerationConfig stores None; _prepare_generation_config applies model values then global defaults then callkwargs. num_beams1,num_return_sequences1,use_cacheTrue match compatibility resolution. Author common passes do_sample=False."
+    },
+    {
+      "id": "HOOK_PATH",
+      "state": "NO_BLOCKER",
+      "evidence": "disable_compile=True returns False from auto compile gate. Normal prefill calls self(...); decode uses self.__call__; PyTorch2.11 _call_impl uses with_kwargs prehook→forward→posthook. Unreturned forward leaves pending; preserve existing perbatch/final counters."
+    },
+    {
+      "id": "DEFERRED_EXTRA_FORWARD",
+      "state": "NO_BLOCKER_FOR_CUDA",
+      "evidence": "DeferredStopCheck supports only MPS in this exactsource, CUDA returnsFalse. Thus no additional bound enlargement for this feature; frozen80..1280attempts remains."
+    },
+    {
+      "id": "FP32_AND_LOAD",
+      "state": "NO_BLOCKER",
+      "evidence": "from_pretrained accepts dtype, legacytorch_dtype fallback, discards low_cpu_mem_usage. AutoFactory re-injects explicit dtype. weights_only exists in Torch2.11 load. use_kernels=False/allow_all_kernels=False and eager preserve intended profile."
+    },
+    {
+      "id": "REGISTERED_BUFFERS",
+      "state": "NO_BLOCKER",
+      "evidence": "Qwen2 registers inv_freq and original_inv_freq as nonpersistent buffers; existing named_buffers dtype/finite/wholebytes observation covers them without claiming every dynamicobject is certified."
+    },
+    {
+      "id": "SOURCE_AND_RUNTIME",
+      "state": "CONDITIONAL",
+      "evidence": "All nine declared upstream bytepins match independent complete GET/SHA; exact observed versions satisfy the protocol's retained release ranges. They remain source premises and actual admission gates, not evidence that this future process or its installed wheel bytes already matched."
+    }
+  ],
+  "unchanged_task": {
+    "wordings": 4,
+    "arms": 5,
+    "cells": 20,
+    "batches": 80,
+    "predictions": 2280,
+    "author_scorer_and_delta_change": false,
+    "original_failure_reclassified": false,
+    "author_environment_reproduction_claim": false
+  },
+  "not_reviewed": [
+    "provider allocation/internet or actual runtime source admission",
+    "complete transitive dependencies, compiled kernels or numerical equivalence to authors",
+    "new final generated submission payload/worker-envelope/account-protocol pins, which remain root's separate final review",
+    "fresh model outputs or private arrays"
+  ],
+  "new_review_execution": {
+    "third_party_module_imports": 0,
+    "model_load": 0,
+    "forward": 0,
+    "controls": 0,
+    "provider": 0,
+    "H_calls": 0,
+    "source_hash_and_metadata_comparison_only": true
+  },
+  "independent_source_pin_check": {
+    "implementation_file_count": 9,
+    "all_nine_independent_wholepins_match": true,
+    "exact_runtime_admitted_by_ranges": true
+  },
+  "narrow_change_verified": {
+    "run_only_loading_report_normalization": true,
+    "old_run": {
+      "bytes": 23918,
+      "sha256": "8d9dca42b8a0965cb99fcccbaa584b1a7f9bb19f8b07c7ba587c4e1b5d81b583"
+    },
+    "worker_unchanged_from_prior_review": true
+  },
+  "preparation_records": {
+    "restoration": {
+      "path": "UNCHANGED_SOURCE_BYTE_RESTORATION.json",
+      "bytes": 1762,
+      "sha256": "1a33066960d9c326773a1ed7bd1b50c48ae30171d5ab7d86c26b92ab0194ef6b",
+      "scope": "Read root's byte-restoration record; did not independently reread the five unchanged entry files in this narrow review."
+    },
+    "stale_preparation_inventory": "Root identified SOURCE_PREPARATION.current.json's five pre-restoration hashes and will regenerate this preparation metadata before final bundle freeze; not a model result."
+  },
+  "authority": {
+    "provider_dispatch_authorized_by_this_receipt": false,
+    "scientific_protocol_status_at_review": "DRAFT_NOT_AUTHORIZED",
+    "source_review_is_actual_execution": false
+  }
+}
