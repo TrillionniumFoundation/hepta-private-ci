@@ -361,46 +361,65 @@ fn windows_store_update(
 #[cfg(target_os = "macos")]
 async fn latest_macos_staged_build(root: &Path, installed_build: u64) -> Option<u64> {
     const MAX_STAGED_BUNDLES: usize = 64;
+    const MAX_CONCURRENT_INSPECTIONS: usize = 4;
 
     if !std::fs::symlink_metadata(root).ok()?.is_dir() {
         return None;
     }
     let deadline = tokio::time::Instant::now() + Duration::from_secs(1);
+    let mut entries = std::fs::read_dir(root).ok()?;
     let mut inspected = 0;
     let mut latest = None;
-    for entry in std::fs::read_dir(root).ok()? {
-        if inspected == MAX_STAGED_BUNDLES || tokio::time::Instant::now() >= deadline {
-            break;
-        }
-        let Ok(entry) = entry else {
-            continue;
-        };
-        if !entry.file_type().is_ok_and(|kind| kind.is_dir()) {
-            continue;
-        }
-        let extracted = entry.path().join("extracted");
-        if !std::fs::symlink_metadata(&extracted).is_ok_and(|metadata| metadata.is_dir()) {
-            continue;
-        }
-        let bundle = extracted.join("ChatGPT.app");
-        if !std::fs::symlink_metadata(&bundle).is_ok_and(|metadata| metadata.is_dir()) {
-            continue;
-        }
-        inspected += 1;
-        let Ok(result) = tokio::time::timeout_at(
-            deadline,
-            super::desktop::platform::inspect_macos_bundle(&bundle),
-        )
-        .await
-        else {
-            break;
-        };
-        if let Ok(Some(application)) = result
-            && application.build > installed_build
+    let mut pending = tokio::task::JoinSet::new();
+
+    loop {
+        // The original total deadline and candidate limit apply to the entire
+        // scan. Overlap independent plutil children without unbounded spawning.
+        while pending.len() < MAX_CONCURRENT_INSPECTIONS
+            && inspected < MAX_STAGED_BUNDLES
+            && tokio::time::Instant::now() < deadline
         {
-            latest = Some(latest.map_or(application.build, |latest: u64| {
-                latest.max(application.build)
-            }));
+            let Some(entry) = entries.next() else {
+                break;
+            };
+            let Ok(entry) = entry else {
+                continue;
+            };
+            if !entry.file_type().is_ok_and(|kind| kind.is_dir()) {
+                continue;
+            }
+            let extracted = entry.path().join("extracted");
+            if !std::fs::symlink_metadata(&extracted).is_ok_and(|metadata| metadata.is_dir()) {
+                continue;
+            }
+            let bundle = extracted.join("ChatGPT.app");
+            if !std::fs::symlink_metadata(&bundle).is_ok_and(|metadata| metadata.is_dir()) {
+                continue;
+            }
+            inspected += 1;
+            pending.spawn(async move {
+                if tokio::time::Instant::now() >= deadline {
+                    return None;
+                }
+                let Ok(Ok(Some(application))) = tokio::time::timeout_at(
+                    deadline,
+                    super::desktop::platform::inspect_macos_bundle(&bundle),
+                )
+                .await
+                else {
+                    return None;
+                };
+                (application.build > installed_build).then_some(application.build)
+            });
+        }
+        // Every child has the same absolute timeout. Join even timed-out
+        // inspections so no spawned task is abandoned when the scan returns.
+        match pending.join_next().await {
+            Some(Ok(Some(build))) => {
+                latest = Some(latest.map_or(build, |latest: u64| latest.max(build)));
+            }
+            Some(_) => {}
+            None => break,
         }
     }
     latest
@@ -577,6 +596,35 @@ mod tests {
         );
         assert_eq!(
             latest_macos_staged_build(root.path(), /*installed_build*/ 6268).await,
+            None
+        );
+    }
+
+    #[cfg(target_os = "macos")]
+    #[tokio::test]
+    async fn macos_staged_updates_reject_symlinked_extracted_apps() {
+        let root = tempfile::tempdir().expect("temporary Sparkle cache should be created");
+        let outside = tempfile::tempdir().expect("external fixture should be created");
+        let linked = outside.path().join("ChatGPT.app");
+        write_macos_bundle(&linked, "com.openai.codex", "9999");
+        let extracted = root.path().join("linked/extracted");
+        std::fs::create_dir_all(&extracted).expect("extracted fixture should be created");
+        std::os::unix::fs::symlink(&linked, extracted.join("ChatGPT.app"))
+            .expect("symlinked extracted app should be created");
+
+        let bundle = root.path().join("good/extracted/ChatGPT.app");
+        write_macos_bundle(&bundle, "com.openai.codex", "7000");
+        let other = root.path().join("different/extracted/ChatGPT.app");
+        write_macos_bundle(&other, "com.example.other", "9999");
+        let invalid = root.path().join("invalid/extracted/ChatGPT.app");
+        write_macos_bundle(&invalid, "com.openai.codex", "invalid");
+
+        assert_eq!(
+            latest_macos_staged_build(root.path(), /*installed_build*/ 6999).await,
+            Some(7000)
+        );
+        assert_eq!(
+            latest_macos_staged_build(root.path(), /*installed_build*/ 7000).await,
             None
         );
     }
