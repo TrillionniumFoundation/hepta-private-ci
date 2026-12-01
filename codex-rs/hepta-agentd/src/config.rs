@@ -81,6 +81,7 @@ pub struct AgentdConfig {
     evidence_recovery_frontier_file: Option<PathBuf>,
     evidence_recovery_frontier_trust_file: Option<PathBuf>,
     objective_profile_file: Option<PathBuf>,
+    objective_input_owner: Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>>,
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
     production_operations: Option<crate::AgentdProductionOperationRuntimeConfig>,
@@ -204,6 +205,7 @@ impl AgentdConfig {
             evidence_recovery_frontier_file: None,
             evidence_recovery_frontier_trust_file: None,
             objective_profile_file: None,
+            objective_input_owner: None,
             authbus_checkpoint_file: None,
             cognitive_ranker: None,
             production_operations: None,
@@ -532,6 +534,28 @@ impl AgentdConfig {
         &self,
     ) -> Option<std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>> {
         self.intelligence_invocation_provider.clone()
+    }
+
+    /// Opt in to bounded observation of authenticated objective publications.
+    /// This attaches no encoder, Replay grant or model use authority.
+    pub fn with_objective_input_owner(
+        mut self,
+        owner: std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>,
+    ) -> Result<Self, AgentdError> {
+        owner.require_identity(&self.identity)?;
+        if self.objective_input_owner.is_some() {
+            return Err(AgentdError::Invalid(
+                "objective input owner already configured".to_string(),
+            ));
+        }
+        self.objective_input_owner = Some(owner);
+        Ok(self)
+    }
+
+    pub(crate) fn objective_input_owner(
+        &self,
+    ) -> Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>> {
+        self.objective_input_owner.clone()
     }
 
     pub fn identity(&self) -> &AgentdIdentity {

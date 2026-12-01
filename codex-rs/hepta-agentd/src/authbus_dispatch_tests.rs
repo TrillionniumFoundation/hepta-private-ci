@@ -37,6 +37,13 @@ struct Fixture {
 
 impl Fixture {
     async fn new() -> Self {
+        Self::with_profile(
+            crate::intuition_policy_serving::ServingProfile::from_environment().unwrap(),
+        )
+        .await
+    }
+
+    async fn with_profile(profile: crate::intuition_policy_serving::ServingProfile) -> Self {
         let temp = tempfile::tempdir().unwrap();
         let root = temp.path().canonicalize().unwrap();
         std::fs::set_permissions(&root, std::fs::Permissions::from_mode(0o700)).unwrap();
@@ -105,8 +112,15 @@ impl Fixture {
         });
         std::fs::write(&checkpoint_file, serde_json::to_vec(&checkpoint).unwrap()).unwrap();
         std::fs::set_permissions(&checkpoint_file, std::fs::Permissions::from_mode(0o600)).unwrap();
-        let state =
-            Arc::new(AgentdState::new(identity, registry.clone(), /*event_capacity*/ 16).unwrap());
+        let state = Arc::new(
+            AgentdState::new_with_intuition_profile(
+                identity,
+                registry.clone(),
+                /*event_capacity*/ 16,
+                profile,
+            )
+            .unwrap(),
+        );
         state.refresh_generation().unwrap();
         let cognitive =
             codex_hepta_cognitive_store::DurableCognitiveStore::open(&state.identity().layout)
@@ -466,3 +480,6 @@ async fn matching_receipt_metadata_with_different_queue_input_never_acknowledges
         (AuthBusDeliveryState::Quarantined, None)
     );
 }
+
+#[path = "objective_input_tests.rs"]
+mod objective_input_tests;
