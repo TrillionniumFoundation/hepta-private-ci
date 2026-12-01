@@ -1,0 +1,67 @@
+{
+  "schema": "hepta-fixed48-fixed-B-family-upper-bound-static-peer-v1",
+  "status": "CONDITIONAL_PROOF_ACCEPTED_WITH_TWO_SOURCE_SCOPE_CLARIFICATIONS",
+  "reviewed_draft": {
+    "bytes": 7449,
+    "sha256": "e3bbda27efb2991a23834f7ee694128dce1ef747ab47f85d736d6e29434c06dd"
+  },
+  "source_pins": {
+    "fixed_b_targets": {
+      "bytes": 2749,
+      "sha256": "7b73e1366bbb4d219c812a676bfe835010e752e00b9fbf1c65f506ae859b07ac"
+    },
+    "target_run": {
+      "bytes": 11275,
+      "sha256": "4d395fbcc9de62bd8078581a9e57ae64aa9bd5f5486f5ab3b40d9af0e17a1bc6"
+    },
+    "value_graph": {
+      "bytes": 11788,
+      "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+    },
+    "exact_dag_certificate": {
+      "bytes": 9991,
+      "sha256": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458"
+    },
+    "attainment": {
+      "bytes": 13417,
+      "sha256": "ea928d4f3f78db6b197870a12c3515bc59ca50879b03bb244460b96d0f815d42"
+    }
+  },
+  "source_findings": [
+    "fixed_b_targets.compute selects the lowest-index maximum among legal terminal score entries, not among terminal rewards.",
+    "Its Bellman options are that one fixed terminal winner plus every legal continuation action 1, 2 and 3. There is no teacher-policy subset, Q-head realizability restriction or radius restriction in this maximization.",
+    "Exact continuation value is sum_e p_e*(V(child_e)-fee_e), using Fraction conversions of stored numbers with no renormalization.",
+    "validate requires a finite acyclic graph, nonnegative stored probabilities and fees, legal actions and valid edge destinations. Its normalization tolerance is admission, not renormalization.",
+    "value_graph.build enumerates all source-legal continuing branches from the original initial state, independently of a head policy; fidelity/completeness of the environment and branch oracle remain inherited source premises.",
+    "strict_scores fixes the three terminal scores when H and B49 are fixed. Lowest-index full masked argmax therefore chooses only the fixed terminal winner whenever it terminates.",
+    "The actual study authenticated the saved target actions and full original shape score words, then evaluated target and candidate independently with exact stored-graph policy DPs. It did not rerun Bellman optimality."
+  ],
+  "proof": [
+    "For every admitted represented Q147, its induced action belongs at each node to the legal continuations union the fixed lowest-index terminal-score winner.",
+    "Reverse-topological induction using nonnegative edge weights gives exact V_Q(s)<=V_B_star(s) for every node. Exact unit outgoing mass and uniqueness are unnecessary.",
+    "The one saved candidate lies in both declared B0 families and equals the inherited V_B_star at all 32 initial nodes. Thus it simultaneously attains the upper bound, and hence the maximum of every fixed nonnegative weighted sum of those 32 exact initial values, over each of those families."
+  ],
+  "required_text_clarifications": [
+    "The original compute rejects any state with no legal terminal; for this source-specific statement assert at least one legal terminal in every admitted state instead of presenting an unsupported omit-terminal implementation branch.",
+    "The specified positive-support-cell radius sandwich does not require unique target actions. Exact uniqueness is an additional premise only when extending its lower bound to every equally root-optimal policy."
+  ],
+  "limits": [
+    "This is a conditional global value statement for fixed original H/B49, source masks/dynamics/fees, numerical score semantics and the 32 retained weighted DAGs. It is not a new all-action optimality computation.",
+    "The objective is exact arithmetic on stored edge coefficients and terminal payoffs. It is not the ordered-F64 DP objective, future-world performance, physical-market truth or financial profit.",
+    "Original R0 rejection, production-adoption prohibition, all prior authority flags and the method/candidate unblinding chronology remain unchanged.",
+    "The proof establishes objective-value attainment, not globally minimal parameter norm or unrestricted-network optimality."
+  ],
+  "actual_evidence": {
+    "safe_commit": "9c70b4ffc02d97774f9cce3432927a191dfc6447",
+    "result": {
+      "bytes": 91201,
+      "sha256": "b3c754c460161603af524baf50e16ef7adce64abc3738a2bd1a2c68f742f0f33"
+    },
+    "candidate_Q147_sha256": "f1150eae665868a885cd262678d5aebb98b27da4f92537ad4e512c41376572bc",
+    "independent_readback_sha256": "2988557113194ed52b558e4fdcfdb0ae05069d83844f5b00ff586ab8594237c1",
+    "saved_exact_mean_sha256": "71ccbfec7cf7e73dad7b6206dca7cbb4d04e32163c16a49e2afce72eeea4bea1"
+  },
+  "new_model_H_DP_solver_controls": 0,
+  "new_original_array_arithmetic": 0,
+  "static_source_reading_cost": "not measured"
+}
