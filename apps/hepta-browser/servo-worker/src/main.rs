@@ -135,6 +135,31 @@ impl PendingNavigation {
     }
 }
 
+struct DocumentIdentity {
+    url: Url,
+    origin: String,
+    page_generation: u64,
+    digest: String,
+}
+
+impl DocumentIdentity {
+    fn new(url: Url, page_generation: u64, load_revision: u64) -> Option<Self> {
+        let origin = origin(&url)?;
+        let digest = sha256_hex(format!("{url}\0{page_generation}\0{load_revision}").as_bytes());
+        Some(Self {
+            url,
+            origin,
+            page_generation,
+            digest,
+        })
+    }
+
+    fn matches(&self, payload: &Value) -> bool {
+        payload.get("pageGeneration").and_then(Value::as_u64) == Some(self.page_generation)
+            && payload.get("documentDigest").and_then(Value::as_str) == Some(self.digest.as_str())
+    }
+}
+
 struct Browser {
     servo: Servo,
     context: Rc<SoftwareRenderingContext>,
@@ -212,21 +237,25 @@ impl Browser {
             && self.webview.load_status() == LoadStatus::Complete
     }
 
-    fn observe(&mut self) -> Result<Value, String> {
-        self.pump();
+    fn current_document(&self) -> Result<DocumentIdentity, String> {
         if self.page_generation == 0 || !self.current_load_is_complete() {
             return Err("no authorized web document has been loaded".to_string());
         }
-        let url = self.current_url()?;
-        let current_origin = origin(&url)
-            .ok_or_else(|| "current document has no HTTP(S) origin".to_string())?;
+        DocumentIdentity::new(
+            self.current_url()?,
+            self.page_generation,
+            self.load_revision.get(),
+        )
+        .ok_or_else(|| "current document has no HTTP(S) origin".to_string())
+    }
+
+    fn observe(&mut self) -> Result<Value, String> {
+        self.pump();
+        let document = self.current_document()?;
         Ok(json!({
-            "pageGeneration": self.page_generation,
-            "documentDigest": sha256_hex(
-                format!("{}\0{:?}\0{}", url, self.webview.load_status(), self.page_generation)
-                    .as_bytes(),
-            ),
-            "origin": current_origin,
+            "pageGeneration": document.page_generation,
+            "documentDigest": document.digest,
+            "origin": document.origin,
         }))
     }
 
@@ -249,10 +278,22 @@ impl Browser {
             .ok_or_else(|| "typedAction.kind must be a string".to_string())?;
         let (receipt, pending_navigation) = match kind {
             "navigate" => self.navigate(action)?,
-            "click" => (self.fixed_script(fixed_click(action)?, "click")?, None),
-            "type" => (self.fixed_script(fixed_type(action)?, "type")?, None),
-            "focus" => (self.fixed_script(fixed_focus(action)?, "focus")?, None),
-            "scroll" => (self.fixed_script(fixed_scroll(action)?, "scroll")?, None),
+            "click" => (
+                self.fixed_script(fixed_click(action)?, kind, &frame.payload)?,
+                None,
+            ),
+            "type" => (
+                self.fixed_script(fixed_type(action)?, kind, &frame.payload)?,
+                None,
+            ),
+            "focus" => (
+                self.fixed_script(fixed_focus(action)?, kind, &frame.payload)?,
+                None,
+            ),
+            "scroll" => (
+                self.fixed_script(fixed_scroll(action)?, kind, &frame.payload)?,
+                None,
+            ),
             "wait" => (self.wait(action)?, None),
             "credential" | "upload" | "download" => {
                 (failed(kind, "capability_not_connected"), None)
@@ -327,11 +368,29 @@ impl Browser {
         }
     }
 
-    fn fixed_script(&mut self, script: String, action: &str) -> Result<Value, String> {
+    fn fixed_script(
+        &mut self,
+        script: String,
+        action: &str,
+        payload: &Value,
+    ) -> Result<Value, String> {
         self.pump();
-        if self.page_generation == 0 || !self.current_load_is_complete() {
+        let Ok(document) = self.current_document() else {
             return Ok(failed(action, "no_loaded_document"));
+        };
+        if !document.matches(payload) {
+            return Ok(failed(action, "source_document_identity_mismatch"));
         }
+        if payload.get("destinationOrigin").and_then(Value::as_str)
+            != Some(document.origin.as_str())
+            || !self.allowed_origins.contains(&document.origin)
+        {
+            return Ok(failed(
+                action,
+                "destination_origin_does_not_match_current_document",
+            ));
+        }
+        let script = bind_fixed_script(&script, &document.url)?;
         if self.evaluate_bool(script, Duration::from_secs(5))? {
             Ok(succeeded(action, &self.outcome_digest(action)))
         } else {
@@ -463,7 +522,10 @@ fn run() -> Result<(), String> {
             Err(mpsc::RecvTimeoutError::Disconnected) | Ok(HostEvent::Eof) => return Ok(()),
             Ok(HostEvent::Fatal(error)) => return Err(error),
             Ok(HostEvent::Command(frame)) => {
-                if session.as_deref().is_some_and(|value| value != frame.session_id) {
+                if session
+                    .as_deref()
+                    .is_some_and(|value| value != frame.session_id)
+                {
                     return Err("frame crossed worker session".to_string());
                 }
                 if generation.is_some_and(|value| value != frame.generation) {
@@ -525,31 +587,41 @@ fn read_frames(sender: mpsc::Sender<HostEvent>) {
                 return;
             }
             Err(error) => {
-                let _ = sender.send(HostEvent::Fatal(format!("private channel read failed: {error}")));
+                let _ = sender.send(HostEvent::Fatal(format!(
+                    "private channel read failed: {error}"
+                )));
                 return;
             }
         }
         let length = u32::from_be_bytes(prefix) as usize;
         if length == 0 || length > MAX_FRAME_BYTES {
-            let _ = sender.send(HostEvent::Fatal("private channel frame length invalid".to_string()));
+            let _ = sender.send(HostEvent::Fatal(
+                "private channel frame length invalid".to_string(),
+            ));
             return;
         }
         let mut bytes = vec![0_u8; length];
         if let Err(error) = input.read_exact(&mut bytes) {
-            let _ = sender.send(HostEvent::Fatal(format!("private channel frame truncated: {error}")));
+            let _ = sender.send(HostEvent::Fatal(format!(
+                "private channel frame truncated: {error}"
+            )));
             return;
         }
         let raw = match String::from_utf8(bytes) {
             Ok(value) => value,
             Err(_) => {
-                let _ = sender.send(HostEvent::Fatal("private channel frame is not UTF-8".to_string()));
+                let _ = sender.send(HostEvent::Fatal(
+                    "private channel frame is not UTF-8".to_string(),
+                ));
                 return;
             }
         };
         let value: Value = match serde_json::from_str(&raw) {
             Ok(value) => value,
             Err(error) => {
-                let _ = sender.send(HostEvent::Fatal(format!("private channel JSON invalid: {error}")));
+                let _ = sender.send(HostEvent::Fatal(format!(
+                    "private channel JSON invalid: {error}"
+                )));
                 return;
             }
         };
@@ -558,13 +630,17 @@ fn read_frames(sender: mpsc::Sender<HostEvent>) {
             return;
         }
         if canonical_json(&value) != raw {
-            let _ = sender.send(HostEvent::Fatal("private channel JSON is not canonical".to_string()));
+            let _ = sender.send(HostEvent::Fatal(
+                "private channel JSON is not canonical".to_string(),
+            ));
             return;
         }
         let frame: Frame = match serde_json::from_value(value) {
             Ok(frame) => frame,
             Err(error) => {
-                let _ = sender.send(HostEvent::Fatal(format!("private channel frame schema invalid: {error}")));
+                let _ = sender.send(HostEvent::Fatal(format!(
+                    "private channel frame schema invalid: {error}"
+                )));
                 return;
             }
         };
@@ -592,7 +668,10 @@ fn validate_frame(frame: &Frame, sequence: u64) -> Result<(), String> {
     if !stable_id(&frame.session_id) || !stable_id(&frame.request_id) {
         return Err("private channel identity is invalid".to_string());
     }
-    if !matches!(frame.kind.as_str(), "start" | "observe" | "dispatch" | "reconcile" | "stop") {
+    if !matches!(
+        frame.kind.as_str(),
+        "start" | "observe" | "dispatch" | "reconcile" | "stop"
+    ) {
         return Err("private channel command kind is not registered".to_string());
     }
     if !is_digest(&frame.payload_digest)
@@ -645,7 +724,8 @@ fn parse_allowed_origins(payload: &Value) -> Result<HashSet<String>, String> {
             .as_str()
             .ok_or_else(|| "allowed origin must be a string".to_string())?;
         let url = Url::parse(raw).map_err(|error| format!("allowed origin invalid: {error}"))?;
-        let normalized = origin(&url).ok_or_else(|| "allowed origin must use HTTP(S)".to_string())?;
+        let normalized =
+            origin(&url).ok_or_else(|| "allowed origin must use HTTP(S)".to_string())?;
         if raw.trim_end_matches('/') != normalized || !allowed.insert(normalized) {
             return Err("allowed origin is non-canonical or duplicated".to_string());
         }
@@ -695,20 +775,34 @@ fn failed(action: &str, reason: &str) -> Value {
     })
 }
 
+fn bind_fixed_script(script: &str, expected_url: &Url) -> Result<String, String> {
+    let expected_url =
+        serde_json::to_string(expected_url.as_str()).map_err(|error| error.to_string())?;
+    Ok(format!(
+        "(()=>{{if(location.href!=={expected_url})return false;return {script};}})()"
+    ))
+}
+
 fn fixed_click(action: &Map<String, Value>) -> Result<String, String> {
     let selector = json_string(action, "selector")?;
-    Ok(format!("(()=>{{const e=document.querySelector({selector});if(!e)return false;e.click();return true;}})()"))
+    Ok(format!(
+        "(()=>{{const e=document.querySelector({selector});if(!e)return false;e.click();return true;}})()"
+    ))
 }
 
 fn fixed_focus(action: &Map<String, Value>) -> Result<String, String> {
     let selector = json_string(action, "selector")?;
-    Ok(format!("(()=>{{const e=document.querySelector({selector});if(!e)return false;e.focus();return true;}})()"))
+    Ok(format!(
+        "(()=>{{const e=document.querySelector({selector});if(!e)return false;e.focus();return true;}})()"
+    ))
 }
 
 fn fixed_type(action: &Map<String, Value>) -> Result<String, String> {
     let selector = json_string(action, "selector")?;
     let text = json_string(action, "text")?;
-    Ok(format!("(()=>{{const e=document.querySelector({selector});if(!e||!(\"value\" in e))return false;e.focus();e.value={text};e.dispatchEvent(new Event(\"input\",{{bubbles:true}}));e.dispatchEvent(new Event(\"change\",{{bubbles:true}}));return true;}})()"))
+    Ok(format!(
+        "(()=>{{const e=document.querySelector({selector});if(!e||!(\"value\" in e))return false;e.focus();e.value={text};e.dispatchEvent(new Event(\"input\",{{bubbles:true}}));e.dispatchEvent(new Event(\"change\",{{bubbles:true}}));return true;}})()"
+    ))
 }
 
 fn fixed_scroll(action: &Map<String, Value>) -> Result<String, String> {
@@ -748,7 +842,9 @@ fn validate_safe_json(value: &Value, depth: usize) -> Result<(), String> {
             if number
                 .as_i64()
                 .is_some_and(|value| value.unsigned_abs() <= MAX_SAFE_INTEGER)
-                || number.as_u64().is_some_and(|value| value <= MAX_SAFE_INTEGER)
+                || number
+                    .as_u64()
+                    .is_some_and(|value| value <= MAX_SAFE_INTEGER)
             {
                 Ok(())
             } else {
@@ -769,17 +865,29 @@ fn canonical_json(value: &Value) -> String {
         Value::Null => "null".to_string(),
         Value::Bool(value) => value.to_string(),
         Value::Number(value) => value.to_string(),
-        Value::String(value) => serde_json::to_string(value).expect("string serialization cannot fail"),
+        Value::String(value) => {
+            serde_json::to_string(value).expect("string serialization cannot fail")
+        }
         Value::Array(values) => format!(
             "[{}]",
-            values.iter().map(canonical_json).collect::<Vec<_>>().join(",")
+            values
+                .iter()
+                .map(canonical_json)
+                .collect::<Vec<_>>()
+                .join(",")
         ),
         Value::Object(object) => {
             let mut keys: Vec<_> = object.keys().collect();
             keys.sort();
             let fields = keys
                 .into_iter()
-                .map(|key| format!("{}:{}", serde_json::to_string(key).unwrap(), canonical_json(&object[key])))
+                .map(|key| {
+                    format!(
+                        "{}:{}",
+                        serde_json::to_string(key).unwrap(),
+                        canonical_json(&object[key])
+                    )
+                })
                 .collect::<Vec<_>>()
                 .join(",");
             format!("{{{fields}}}")
@@ -814,9 +922,43 @@ fn is_digest(value: &str) -> bool {
 
 #[cfg(test)]
 mod navigation_tests {
-    use super::NavigationObservation;
-    use super::PendingNavigation;
+    use super::{
+        DocumentIdentity, NavigationObservation, PendingNavigation, bind_fixed_script, fixed_click,
+        fixed_focus, fixed_scroll, fixed_type,
+    };
+    use serde_json::json;
     use url::Url;
+
+    #[test]
+    fn fixed_actions_bind_the_observed_document_and_load_revision() {
+        let url = Url::parse("https://example.test/form").expect("test URL");
+        let document = DocumentIdentity::new(url.clone(), 3, 8).expect("HTTP document");
+        let binding = json!({"pageGeneration": 3, "documentDigest": document.digest});
+        assert!(document.matches(&binding));
+        assert!(
+            !document.matches(&json!({"pageGeneration": 2, "documentDigest": document.digest}))
+        );
+        assert!(!document.matches(&json!({"pageGeneration": 3, "documentDigest": null})));
+        let reloaded = DocumentIdentity::new(url, 3, 9).expect("reloaded document");
+        assert!(!reloaded.matches(&binding));
+    }
+
+    #[test]
+    fn all_fixed_templates_check_the_observed_url_before_the_action() {
+        let url = Url::parse("https://example.test/form?name=%22quote%22").expect("test URL");
+        let action = json!({"selector": "#submit", "text": "value", "deltaX": 0, "deltaY": 10});
+        let action = action.as_object().expect("test action");
+        for template in [fixed_click, fixed_focus, fixed_type, fixed_scroll] {
+            let script = template(action).expect("valid fixed action");
+            let bound = bind_fixed_script(&script, &url).expect("bound script");
+            assert_eq!(
+                bound,
+                format!(
+                    "(()=>{{if(location.href!==\"https://example.test/form?name=%22quote%22\")return false;return {script};}})()"
+                ),
+            );
+        }
+    }
 
     #[test]
     fn completion_requires_the_exact_generation_and_document() {
