@@ -19,8 +19,8 @@ use codex_hepta_memory::SharedExperiencePurposeV1;
 use codex_hepta_neuron::CellDefinitionV1;
 use codex_hepta_neuron::CellExecutionError;
 use codex_hepta_neuron::CellHeadArtifactV1;
-use codex_hepta_neuron::CellHeadOutputV1;
 use codex_hepta_neuron::CellHeadFitSampleV1;
+use codex_hepta_neuron::CellHeadOutputV1;
 use codex_hepta_neuron::CellHeadRetentionAnchorV1;
 use codex_hepta_neuron::CellHeadRetentionSampleV1;
 use codex_hepta_neuron::CellHeadUpdateDatasetV1;
@@ -92,12 +92,24 @@ pub struct SharedDenseCandidateV1 {
     host_elapsed_micros: u64,
 }
 impl SharedDenseCandidateV1 {
-    pub fn artifact(&self) -> &CellHeadArtifactV1 { &self.artifact }
-    pub fn manifest(&self) -> &ArtifactManifest { &self.manifest }
-    pub fn proposal(&self) -> &CellUpdateCandidateV1 { &self.proposal }
-    pub fn encoder_forwards(&self) -> u64 { self.encoder_forwards }
-    pub fn host_elapsed_micros(&self) -> u64 { self.host_elapsed_micros }
-    pub fn input_origin(&self) -> crate::SharedDenseInputOriginV1 { self.source.input_origin() }
+    pub fn artifact(&self) -> &CellHeadArtifactV1 {
+        &self.artifact
+    }
+    pub fn manifest(&self) -> &ArtifactManifest {
+        &self.manifest
+    }
+    pub fn proposal(&self) -> &CellUpdateCandidateV1 {
+        &self.proposal
+    }
+    pub fn encoder_forwards(&self) -> u64 {
+        self.encoder_forwards
+    }
+    pub fn host_elapsed_micros(&self) -> u64 {
+        self.host_elapsed_micros
+    }
+    pub fn input_origin(&self) -> crate::SharedDenseInputOriginV1 {
+        self.source.input_origin()
+    }
 }
 
 /// Cold decoded candidate; use still requires the current source, ledger and
@@ -133,7 +145,12 @@ impl AgentdSharedDenseReplayHostV1 {
             parameter_scope: shared_dense_parameter_scope_v1(&cell_id),
             artifact_consumer: consumer.agent_id().clone(),
         };
-        Self { source, consumer, purpose, cell_id }
+        Self {
+            source,
+            consumer,
+            purpose,
+            cell_id,
+        }
     }
     pub async fn load(
         &self,
@@ -143,7 +160,10 @@ impl AgentdSharedDenseReplayHostV1 {
         payload: &[u8],
         now: u64,
     ) -> Result<SharedDenseModelV1, SharedDenseCellError> {
-        candidate.source.revalidate(&self.source, &self.consumer, &self.purpose, ledger, now).await?;
+        candidate
+            .source
+            .revalidate(&self.source, &self.consumer, &self.purpose, ledger, now)
+            .await?;
         validate_registry(&candidate, registry)?;
         if payload.len() as u64 != candidate.manifest.encoded_size_bytes
             || Digest32::of_bytes(payload) != candidate.manifest.content_digest
@@ -155,7 +175,10 @@ impl AgentdSharedDenseReplayHostV1 {
         if loaded != candidate.artifact {
             return Err(SharedDenseCellError::Binding("candidate identity"));
         }
-        candidate.source.revalidate(&self.source, &self.consumer, &self.purpose, ledger, now).await?;
+        candidate
+            .source
+            .revalidate(&self.source, &self.consumer, &self.purpose, ledger, now)
+            .await?;
         Ok(SharedDenseModelV1 { candidate, loaded })
     }
 
@@ -168,27 +191,43 @@ impl AgentdSharedDenseReplayHostV1 {
         request: &SharedEncoderRequestV1,
         now: u64,
     ) -> Result<SharedDensePredictionV1, SharedDenseCellError> {
-        model.candidate.source.revalidate(&self.source, &self.consumer, &self.purpose, ledger, now).await?;
+        model
+            .candidate
+            .source
+            .revalidate(&self.source, &self.consumer, &self.purpose, ledger, now)
+            .await?;
         validate_registry(&model.candidate, registry)?;
         let head = model.loaded.head();
-        if encoder.encoder_digest() != head.encoder_digest() || encoder.generation() != head.generation() {
+        if encoder.encoder_digest() != head.encoder_digest()
+            || encoder.generation() != head.generation()
+        {
             return Err(SharedDenseCellError::Binding("prediction encoder"));
         }
-        let features = encoder.encode_for_cells(request, std::slice::from_ref(head.cell_id()))
+        let features = encoder
+            .encode_for_cells(request, std::slice::from_ref(head.cell_id()))
             .map_err(|_| SharedDenseCellError::Binding("prediction features"))?;
-        let output = head.evaluate(&features)
+        let output = head
+            .evaluate(&features)
             .map_err(|_| SharedDenseCellError::Binding("dense prediction"))?;
-        model.candidate.source.revalidate(&self.source, &self.consumer, &self.purpose, ledger, now).await?;
+        model
+            .candidate
+            .source
+            .revalidate(&self.source, &self.consumer, &self.purpose, ledger, now)
+            .await?;
         validate_registry(&model.candidate, registry)?;
         Ok(SharedDensePredictionV1 {
-            output, action_ids: model.candidate.source.action_ids.clone(),
+            output,
+            action_ids: model.candidate.source.action_ids.clone(),
             artifact_digest: model.candidate.manifest.content_digest,
             authority: AuthorityPosture::DENY_ALL,
         })
     }
 }
 
-fn validate_registry(candidate: &SharedDenseCandidateV1, registry: &ArtifactRegistry) -> Result<(), SharedDenseCellError> {
+fn validate_registry(
+    candidate: &SharedDenseCandidateV1,
+    registry: &ArtifactRegistry,
+) -> Result<(), SharedDenseCellError> {
     if !registry.is_eligible(&candidate.manifest.artifact_id)
         || registry.manifest(&candidate.manifest.artifact_id) != Some(&candidate.manifest)
     {
@@ -196,7 +235,6 @@ fn validate_registry(candidate: &SharedDenseCandidateV1, registry: &ArtifactRegi
     }
     Ok(())
 }
-
 
 /// Exact parameter target for this native family and Cell identity. It cannot
 /// authorize a different Cell, the encoder, or a global/base-model update.
