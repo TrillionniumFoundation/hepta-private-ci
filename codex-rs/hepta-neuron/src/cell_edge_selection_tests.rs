@@ -7,6 +7,7 @@ use crate::CellEdgeTrainingRowV1;
 use crate::CellHeadRidgeError;
 use crate::CellHeadRidgePlanV1;
 use crate::select_cell_edge;
+use pretty_assertions::assert_eq;
 
 fn models(calls: &Arc<AtomicUsize>, upstream_weight: i64) -> (CellHeadV1, Vec<u8>) {
     let owner = base(calls);
