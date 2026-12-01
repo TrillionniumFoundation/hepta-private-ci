@@ -1,0 +1,227 @@
+{
+  "schema": "hepta-fixed48-anchored-exact-projection-method-freeze-v1",
+  "status": "METHOD_FROZEN_IMPLEMENTATION_PENDING_ORIGINAL_SOLVE_NOT_AUTHORIZED",
+  "frozen_utc": "2026-12-01T00:59:47Z",
+  "scope": "One new exact equality projection nearest the unchanged saved INNER delta. No fresh inputs, numerical QP/LP, active-set updates, margin sweep, radius search, gradient, model or DP reexecution.",
+  "independence": "Method, support, margin, rank handling, limits and acceptance are fixed before disclosure of the separately frozen retained-prefix statistical result. They will not be changed using that result.",
+  "input_files": {
+    "matrix": {
+      "bytes": 104645,
+      "sha256": "8d5bd38a29fcc63cb55c0d2eefb436e483c0bedf717545a2215196a592c2278a"
+    },
+    "vectors": {
+      "bytes": 2076,
+      "sha256": "f08e7900588028c936539c6389eb5fd2e03be2f0369c62e746a5a8e7a3cc1833"
+    },
+    "rhs": {
+      "bytes": 10434,
+      "sha256": "2292a029ab01772e52f6e38d21d0049e015803f358595267fe538ba26c6732d5"
+    },
+    "system": {
+      "bytes": 66850,
+      "sha256": "28d23a618eccdebbd8143dc64cf78105c3d64ef4dc8e045924e9f48021f9843c"
+    },
+    "original_result": {
+      "bytes": 21875,
+      "sha256": "46ded6bcb2f0c229356110d8261d110facbbaa6e09970fc1298b0c35e15f83df"
+    }
+  },
+  "payload_pins": {
+    "matrix": {
+      "sha256": "eda8e25affe1b62d825de980378f068f009fba4fb17ac12939064d8607e5e595",
+      "shape": [
+        657,
+        147
+      ]
+    },
+    "inner": {
+      "sha256": "fcd484241f10663c1b7f16f340daba7d1860e0390c2807f13d4f180723f3fa6e",
+      "shape": [
+        657
+      ]
+    },
+    "outer": {
+      "sha256": "b0f410a4b94e4c4cf60b3123254251456c0d888d3acde27373c2aeb1115726c1",
+      "shape": [
+        657
+      ]
+    },
+    "parent_q": {
+      "sha256": "2388d8ebe9f44da07f7896efb7ba7bb75b8cfcf72222f2b0e856c02ff55ace5b",
+      "shape": [
+        3,
+        49
+      ]
+    },
+    "point": {
+      "shape": [
+        147
+      ],
+      "sha256": "62a4b0392ed11faef7a268af8ff0e3a043cd0f7517a7f5469deb0adb3a419fb6"
+    },
+    "multipliers": {
+      "shape": [
+        657
+      ],
+      "sha256": "fafd03e88226a3c0ad628dcf858b4073fd1e231b4e91fdbddaa937b8b539f4dc"
+    }
+  },
+  "row_identity_sha256": "9cc3f7c5b2f4dbb17252c38273622e8efe93c4679cd7c9dad30368660abbd3ff",
+  "support_rule": "Exactly these48 original strictly positive multiplier rows in original order. Authenticate the complete original multipliers and identities; do not add the26 failed rows or change support after a result.",
+  "support_rows": [
+    5,
+    12,
+    24,
+    35,
+    36,
+    37,
+    38,
+    71,
+    76,
+    91,
+    115,
+    147,
+    168,
+    180,
+    196,
+    219,
+    238,
+    261,
+    280,
+    290,
+    291,
+    311,
+    338,
+    352,
+    358,
+    369,
+    386,
+    439,
+    449,
+    454,
+    459,
+    466,
+    487,
+    507,
+    509,
+    517,
+    527,
+    542,
+    567,
+    577,
+    587,
+    588,
+    591,
+    596,
+    614,
+    625,
+    637,
+    643
+  ],
+  "variables": {
+    "dimension": 147,
+    "rows": 657,
+    "parent": "q0 is the exact dyadic value of the original3x49 represented Q words.",
+    "old_point": "p is the exact dyadic saved147-coordinate delta, not an absolute Q vector.",
+    "system": "A*delta >= b_inner; coefficients and stored RHS are exact values of authenticated F64 words.",
+    "envelope": "B0=sum(abs(q0))/2 is the uniform coordinate bound on final represented difference d#. R0_squared=sum(q0*q0)/4 remains the unchanged original L2 gate."
+  },
+  "one_proposal": {
+    "choice": "anchored_only",
+    "G": "A_S*A_S^T",
+    "coordinate_rounding_bound": "e_j = 2^-53*(abs(q0_j)+B0) + 2^-1075",
+    "row_guard": "omega_i = sum_j abs(A_i,j)*e_j",
+    "row_scale": "s_i = sum_j abs(A_i,j)",
+    "tau": "1/4503599627370496",
+    "c": "c_i=b_inner_i+omega_i+tau*s_i for i in S",
+    "residual": "r=c-A_S*p",
+    "equality_system": "G*y=r",
+    "correction": "h=A_S^T*y",
+    "proposed_delta": "delta=p+h",
+    "interpretation": "The unique minimum-Euclidean-change solution of the chosen compatible equalities. Old lambda defines S only; y is a new signed equality coefficient vector, not the old nonnegative dual. No inequality optimality or model optimum is claimed.",
+    "forbidden_fallbacks": [
+      "direct minimum-norm delta instead of anchored delta",
+      "new violated-row additions",
+      "new tau or margin scales",
+      "projection rescaling",
+      "another radius",
+      "alternative solver/pivot tolerance",
+      "retry after budget or representation refusal"
+    ]
+  },
+  "rank_handling": {
+    "arithmetic": "Exact rational row reduction of [G|r|I], without a floating rank tolerance.",
+    "pivots": "Columns in increasing order; first nonzero row at or below the current pivot row, in the current deterministic row order; normalize pivot and eliminate it from every other row.",
+    "full_rank": "Read the unique y.",
+    "compatible_singular": "Set every nonpivot/free y coordinate to exact zero and read pivot y coordinates from the reduced RHS. Although y need not be unique, A_S^T*y is unique because ker(G)=ker(A_S^T). Verify all48 equalities exactly.",
+    "incompatible": "Select the first reduced zero-G row with nonzero RHS. Its transformation row gives z; orient so z^T*r>0 and verify A_S^T*z=0 exactly. Do not construct a second projection.",
+    "certificate_labels": "Only z>=0 and z^T*b_inner,S>0 proves infeasibility of the original INNER inequalities. z^T*c>0 alone proves at most infeasibility of the strengthened margin system. Independently check the same z against b_outer,S; a positive OUTER result has only the original source/enclosure-domain implication. A mixed-sign equality witness is not an inequality Farkas certificate.",
+    "limitations": "INNER is a sufficient recorded cell, not the full real-model feasible set. No failed equality target or absent witness proves global infeasibility."
+  },
+  "representation_and_acceptance": {
+    "direct_final_Q": "For each of147 coordinates compute qsharp_j=RN64(exact(q0_j)+delta_j) once using the qualified integer nearest-even primitive. Exact zero uses positive zero. Do not first round delta toF64 and then add it.",
+    "represented_delta": "dsharp_j=exact(qsharp_j)-exact(q0_j)",
+    "rounding_proposal_diagnostics": "The global e bound applies when abs(delta_j)<=B0 and the corresponding finite head-magnitude guard holds. The stronger abs(delta_j)<=B0-e_j condition is recorded as a sufficient before-rounding coordinate guard. Neither diagnostic substitutes for the final exact word checks.",
+    "actual_acceptance": "All147 direct final words finite, all657 represented slacks A_i*dsharp-b_inner_i>=0, and max_j abs(dsharp_j)<=B0. No tolerance.",
+    "separate_reports": [
+      "all657 raw rational-delta slacks",
+      "all657 represented-delta slacks",
+      "raw and represented maximum absolute coordinate",
+      "raw and represented exact squared L2 norm",
+      "within original R0 L2 ball",
+      "within B0 L2 ball",
+      "within B0 coordinate box",
+      "proposed rounding guard applicability and tightened-coordinate guard"
+    ],
+    "original_radius": "An original-R0 failure remains a failure. A B0-coordinate witness is not relabeled a B0-L2 or original-R0 witness.",
+    "implication": "Conditional recorded-cell witness under the unchanged original hidden/terminal/numeric error premises. No full checkpoint build, parameter application, forward, actual policy/NDU evaluation or production authority."
+  },
+  "limits": {
+    "exact_fraction_retained_bits": 16384,
+    "exact_primitive_attempt_cap": 2000000,
+    "temporary_integer_statement": "Bounded Fraction operands can require larger unreduced temporaries; conservative algebraic ceiling3*16384+8 bits for a primitive is stated separately, not confused with the retained cap.",
+    "original_RN64_input_bits": 8192,
+    "original_RN64_kernel_unchanged": true,
+    "future_body_cpu_seconds": 110,
+    "future_body_wall_seconds": 135,
+    "future_child_cpu_soft_hard_seconds": [
+      120,
+      125
+    ],
+    "future_science_address_space_bytes": 536870912,
+    "future_science_output_bytes": 25165824,
+    "future_whole_owner_cpu_seconds": 120,
+    "future_whole_owner_wall_seconds": 150,
+    "no_cap_escalation_or_retry": true,
+    "cost_note": "One exact algebraic projection is new optimization arithmetic even though no numerical QP/LP or iterative active-set method is used. Whole CPU/wall belongs to the separately reviewed owner."
+  },
+  "planned_controls": [
+    "Full-rank anchored equality solution retains the old point's null-space component; distinguish it from direct minimum norm.",
+    "Compatible singular solution, inconsistent equalities with mixed-sign witness, and margin-only versus original-inner Farkas distinctions.",
+    "Direct final-Q nearest-even representation differs from round-delta-then-add; raw feasibility is not represented feasibility.",
+    "One fixed-support complete proposal with an omitted-row rejection, plus honest bounded-work failure prefix; no repair or second proposal."
+  ],
+  "source_references": {
+    "policy_cell": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "d5ac23486df84994db2f779a95e54da0455dc0fe",
+      "path": "qualification/wsp_renewal_fixed_b_cell_20261129/policy_cell.py",
+      "bytes": 6894,
+      "sha256": "ff008d33b9395110abc0178096f11bd77cd723b15e1889db7a7cce2e85ba02fe"
+    },
+    "RN64": {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "cf05a4ed8c543e6bd0bd572ee7ed962fa524b9e3",
+      "path": "qualification/wsp_saved_inner_primal_20261130/inner_primal.py",
+      "bytes": 9984,
+      "sha256": "41f2901e905fc43c28670dcce2c750fee21df89fa045277045d496ea21ff15a8"
+    }
+  },
+  "actual_state": {
+    "original_inputs_solved": 0,
+    "public_controls_run": 0,
+    "new_candidate_words": 0,
+    "fresh_quality_reads": 0,
+    "implementation_source_pending": true
+  }
+}
