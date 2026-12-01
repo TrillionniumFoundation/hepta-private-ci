@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.discounted-reset-component-preregistration.v1",
+  "created_before_native_compile_and_execution": true,
+  "native_source_repository": "TrillionniumFoundation/hepta-runtime",
+  "native_source_commit": "39ad6a9e3fad899e11999c18c8a32fe23fb2961d",
+  "native_source_tree": "04316c9419847b4936b5b491c712d21e485c20a5",
+  "native_source_files_sha256": {
+    "src/mcp/weight_smallhcsn/physics.rs": "90c025735d0f4842ab8183e4a204b3726b5f7d68dfa1bfa87530d367b4391ce7",
+    "src/mcp/weight_smallhcsn/model.rs": "3b0a001f0e6011ba218a816884c060641fbfff2635d9a1ede74a9c47027c44a7",
+    "src/mcp/weight_smallhcsn/matrix.rs": "b499da02db4b432738047c8ed1b32c6adc435bf258e208f0d34f469ef110d7b3",
+    "src/mcp/weight_smallhcsn/native_tests.rs": "157aee5e1c37d535c1083f16ab2cde953f99d6ad5d0a211c1fc186d60d720c5a",
+    "src/mcp/weight_smallhcsn/semantic_tests.rs": "4ad83e3e945c532a6ecc02b68fb438ca9305e5f38fca081b4e9f2fb6533c4010"
+  },
+  "cases": 24,
+  "case_design": "six abstract proof controls; 15 fixed-boundary 10-state coefficient comparisons; three identical source-QVI component pairs",
+  "fixed_discount": 0.3,
+  "physical_boundary_changes": "refuse without an independent coordinate transport certificate",
+  "point_coefficient_arithmetic": "exact real linear system defined by the native-generated F64 M and reward words",
+  "acceptance": "all emitted interval enclosures contain independent Fraction solutions with zero tolerance; no native noninferiority false accept",
+  "positive_advantage_lower_bound": "only from proved entrywise nonnegative inverse, never unexplained clamping",
+  "expected_negative_controls": 12,
+  "extra_underflow_controls": [
+    "FTZ",
+    "DAZ",
+    "FTZ+DAZ"
+  ],
+  "new_training_steps": 0,
+  "new_trading_worlds": 0,
+  "learned_checkpoint_edits": 0,
+  "scope": "fixed physical reward-resolvent component, not six-tick closed-loop NDU; parameter sensitivity cases are not admitted production edits",
+  "execution_budget": {
+    "native_case_wall_seconds": 30,
+    "control_wall_seconds_each": 10,
+    "verifier_cpu_seconds_cap": 120
+  },
+  "public_only_source": true
+}
