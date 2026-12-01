@@ -21,7 +21,10 @@
       "bytes": 65536,
       "sha256": "1fc2053a6091a1dd16d463940ebed7024541dac00b0936245217fdf614e2502a",
       "git_blob_sha": "a09f1e10bc6dd4855023f94917309c9c19b7e5fd",
-      "path": "predictions/PREDICTIONS.part000.bin"
+      "path": "predictions/PREDICTIONS.part000.base64",
+      "binary_blob_sha": "a09f1e10bc6dd4855023f94917309c9c19b7e5fd",
+      "encoding": "base64-as-ascii-text",
+      "encoded_file_bytes": 87385
     },
     {
       "ordinal": 1,
@@ -29,7 +32,10 @@
       "bytes": 65536,
       "sha256": "71c8ff23f89423b633477d09c3ba197797c99e289b35f4d509e445b56721c8b1",
       "git_blob_sha": "c855fe78192c8ea907106f394b7fdd4eb43c5f30",
-      "path": "predictions/PREDICTIONS.part001.bin"
+      "path": "predictions/PREDICTIONS.part001.base64",
+      "binary_blob_sha": "c855fe78192c8ea907106f394b7fdd4eb43c5f30",
+      "encoding": "base64-as-ascii-text",
+      "encoded_file_bytes": 87385
     },
     {
       "ordinal": 2,
@@ -37,7 +43,10 @@
       "bytes": 65536,
       "sha256": "8f017a348a6b456d4d5ff168cc02b61cb2d197126ba3efba530ddc8543c1be77",
       "git_blob_sha": "486255b6ae0a21cdbc53ab2431e546363f280c5f",
-      "path": "predictions/PREDICTIONS.part002.bin"
+      "path": "predictions/PREDICTIONS.part002.base64",
+      "binary_blob_sha": "486255b6ae0a21cdbc53ab2431e546363f280c5f",
+      "encoding": "base64-as-ascii-text",
+      "encoded_file_bytes": 87385
     },
     {
       "ordinal": 3,
@@ -45,7 +54,10 @@
       "bytes": 65536,
       "sha256": "ba0110cc224da88167d3b1d58cc5c1c9a2f5a30c6bf382b4156505194286e8a3",
       "git_blob_sha": "82e643db345a6292980c6a4ee79f62b22509bdd4",
-      "path": "predictions/PREDICTIONS.part003.bin"
+      "path": "predictions/PREDICTIONS.part003.base64",
+      "binary_blob_sha": "82e643db345a6292980c6a4ee79f62b22509bdd4",
+      "encoding": "base64-as-ascii-text",
+      "encoded_file_bytes": 87385
     },
     {
       "ordinal": 4,
@@ -53,7 +65,10 @@
       "bytes": 65536,
       "sha256": "6a0bf9924772babead5472171a73a2ecf52289a467be3b652b5e340002f0e8d7",
       "git_blob_sha": "7b5d279b6fc45bcb1936060306985231a536aa68",
-      "path": "predictions/PREDICTIONS.part004.bin"
+      "path": "predictions/PREDICTIONS.part004.base64",
+      "binary_blob_sha": "7b5d279b6fc45bcb1936060306985231a536aa68",
+      "encoding": "base64-as-ascii-text",
+      "encoded_file_bytes": 87385
     },
     {
       "ordinal": 5,
@@ -61,10 +76,13 @@
       "bytes": 63184,
       "sha256": "77046d58e23b8ac49ebc5aac0c17d1224cbc4cac27c062914bfea6bc573590de",
       "git_blob_sha": "46d731932e68c95cee385a8284ab8b90b1f141d8",
-      "path": "predictions/PREDICTIONS.part005.bin"
+      "path": "predictions/PREDICTIONS.part005.base64",
+      "binary_blob_sha": "46d731932e68c95cee385a8284ab8b90b1f141d8",
+      "encoding": "base64-as-ascii-text",
+      "encoded_file_bytes": 84249
     }
   ],
-  "reconstruction": "Read each binary part as base64, decode bytes, concatenate in ordinal order; verify whole SHA before UTF-8/JSONL parsing.",
+  "reconstruction": "Read each .base64 file as UTF-8 ASCII, remove its final newline, base64-decode, verify each decoded SHA/size, concatenate in ordinal order, verify whole SHA, then decode UTF-8/JSONL.",
   "provenance": {
     "source_bundle_sha256": "7e7c18f8c4ce5b1a016f657cf2e55146b895518709a9057221328c366bad0840",
     "execution_manifest_sha256": "e0119613be11020f163b77f17b43ae1c10c12b8a04902d6a705790211b62f3b2",
@@ -72,5 +90,7 @@
     "version": 1
   },
   "privacy": "Only original public-task entities/labels/generated text and cell/index/correct fields. No private provider identity or host locators. No inference rerun.",
-  "source_reader": "Six <=65536-byte native binary reads of one immutable version; every chunk and whole hash independently verified."
+  "source_reader": "Six <=65536-byte native binary reads of one immutable version; every chunk and whole hash independently verified.",
+  "previous_binary_parts_commit": "9dfb4ed249db2767f9716233646514a28617a6c0",
+  "transport_correction": "Binary source blobs are retained. The repository file reader re-encoded two non-UTF8-aligned binary parts, so they were not accepted as full readback. These ASCII base64 wrappers preserve the original fixed bytes and avoid text transcoding."
 }
