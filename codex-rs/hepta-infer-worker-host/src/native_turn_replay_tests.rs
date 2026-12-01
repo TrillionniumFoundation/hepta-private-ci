@@ -96,7 +96,9 @@ fn now_seconds() -> Result<i64> {
 async fn native_turn_replay_rejects_context_external_inputs_and_expanded_memory() -> Result<()> {
     let directory = tempfile::tempdir()?;
     let owner = capture_tests::config().agent_id;
-    let layout = HeptaFleetRoot::parse(directory.path().to_path_buf())?.agent(&owner);
+    let layout = HeptaFleetRoot::parse(directory.path().to_path_buf())?
+        .layout()
+        .agent(&owner);
     let store = CognitiveStore::open(&layout).await?;
     let access = CognitiveAccess::agent_private(owner);
     for mode in [
@@ -144,7 +146,9 @@ async fn native_turn_replay_revalidates_exact_memory_cell_workspace_and_withdraw
 {
     let directory = tempfile::tempdir()?;
     let observed = fixture_observation(FixtureInput::Plain)?;
-    let layout = HeptaFleetRoot::parse(directory.path().to_path_buf())?.agent(observed.owner());
+    let layout = HeptaFleetRoot::parse(directory.path().to_path_buf())?
+        .layout()
+        .agent(observed.owner());
     let store = CognitiveStore::open(&layout).await?;
     exercise_current_replay(&observed, &store).await?;
     store.close().await;

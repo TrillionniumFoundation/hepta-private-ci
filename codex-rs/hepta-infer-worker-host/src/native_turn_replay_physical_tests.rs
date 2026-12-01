@@ -12,7 +12,7 @@ pub(super) async fn exercise_physical_replay(
     host_root: &std::path::Path,
 ) -> Result<()> {
     let fleet = HeptaFleetRoot::parse(host_root.canonicalize()?.join("fleet"))?;
-    let layout = fleet.agent(context_observation.owner());
+    let layout = fleet.layout().agent(context_observation.owner());
     let store = CognitiveStore::open(&layout).await?;
     let owner = CognitiveAccess::agent_private(context_observation.owner().clone());
     let now = i64::try_from(SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs())?;
