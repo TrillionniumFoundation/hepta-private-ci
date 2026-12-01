@@ -1,6 +1,6 @@
 {
   "schema": "hepta-fit53-b49-finite-screen-protocol-v1",
-  "status": "DRAFT_NOT_EXECUTABLE",
+  "status": "FROZEN_FOR_ONE_READONLY_CERTIFICATE_SCREEN",
   "fit": 53,
   "worlds": 32,
   "selected_H_rows": 14413,
@@ -99,8 +99,10 @@
   },
   "matrix_sha256": "dc15b3b75649db6e50fe90a6494302183868e1b445221b9c6cbc89e5737a4e6b",
   "rhs_sha256": "ec96270709726cc64ba78587fb0ccb0dff3f03dbee5db8d6f28d2410bf2d3b72",
-  "execution_input_manifest": null,
-  "request_binding": "The unique external request commits to this complete protocol SHA; request SHA is retained by the owner CLAIM, not embedded recursively into this protocol.",
+  "execution_input_manifest": {
+    "bytes": 429,
+    "sha256": "b9bf80bec07be0fd2e77e9dec08d6639cb96f1b56ea094f4ecdc8d73d6f39be4"
+  },
   "fixed_family": {
     "single_rows": "all19060 original-order unit witnesses; strongest exact squared radius bound; smallest index on ties",
     "opposite_pairs": "one maximal-b row per sign per exact392-byte H group; first lexicographic pair among these fixed extreme pairs",
@@ -125,7 +127,8 @@
   ],
   "source_authentication": "Full3 outer archives plus old2 inner archives, all member CRC/SHA, original protocol/model/H and32 graph pins, all23 saved arrays per selectedworld; masked argmax computed only from stored score words as an input consistency check.",
   "execution_counts": {
-    "toy_controls": 0,
+    "toy_controls": 2,
+    "completed_toy_screen_calls": 4,
     "original_screens": 0,
     "new_model_forward": 0,
     "new_DP": 0,
@@ -134,5 +137,32 @@
   "reviewed_theory_commit": "8533910ae655b83d8a899aa9ea40875ff67365c6",
   "artifact_policy": "Keep full private prefix and witnesses. Public aggregates/pins may omit private rows/locators; do not relabel a sanitized summary as the full original artifact.",
   "failure_rule": "Stop at first binding, budget, arithmetic or IO failure. No automatic retry, margin change or solver fallback.",
-  "scientific_or_production_authority": false
+  "scientific_or_production_authority": false,
+  "request_binding": "The unique external request commits to this complete protocol SHA; request SHA is retained by the owner CLAIM, not embedded recursively into this protocol.",
+  "public_control_evidence": {
+    "source_commit": "f6f915bcc046ac4a3364fbbfc83971819f5b2a67",
+    "plan": {
+      "bytes": 2940,
+      "sha256": "fef1642afeabf1a60f4997665c221933700b6b6293d8bb7a8707891808e0b158"
+    },
+    "result": {
+      "bytes": 2097,
+      "sha256": "1a42fa02045d58b75740fc6fec50aa37ee912a7cd4faa56702f5b669f991c4c9"
+    },
+    "stderr": {
+      "bytes": 382,
+      "sha256": "87417b26a740041decb9f64b3add62b60e12103e57b30e4a297ca6940ca697d6"
+    },
+    "observed_test_count": 2,
+    "passed": true,
+    "original_arrays": 0,
+    "prior_controls_rerun": 0
+  },
+  "external_observer": {
+    "path": "qualification/observe_screen_once.py",
+    "bytes": 3100,
+    "sha256": "6c12cc8e8ca58e5a13f84c9ed6826b9de905a401e47d92eef41047d770f9ab43",
+    "scope": "Direct outer wait4 cost/exit observation only; no P_ALL cleanup authority."
+  }
 }
+
