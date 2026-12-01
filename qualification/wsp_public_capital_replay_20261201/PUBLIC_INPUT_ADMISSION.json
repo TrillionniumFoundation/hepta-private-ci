@@ -1,0 +1,464 @@
+{
+  "author_local_files": [
+    {
+      "bytes": 15602,
+      "path": "author/common.py",
+      "sha256": "cec3da158c1e73fb9688c2aa313e82f991f992d9ec52e2bd25e33df2d984db88"
+    },
+    {
+      "bytes": 28102,
+      "path": "author/tasks.py",
+      "sha256": "e20fc528d2ac3214fbca94dd90942e08cce6971b8b015b193b9e393ac52ba640"
+    },
+    {
+      "bytes": 23680,
+      "path": "author/capital_result.original.json",
+      "sha256": "29d5fd88898ef69cb731c6c458605abd11c94615adc84e89135cbc6c325ffc80",
+      "structure": {
+        "acc_icl_base": {
+          "keys": null,
+          "length": null,
+          "type": "float"
+        },
+        "acc_icl_base_dev": {
+          "keys": null,
+          "length": null,
+          "type": "float"
+        },
+        "acc_icl_base_perms": {
+          "keys": null,
+          "length": 3,
+          "type": "list"
+        },
+        "acc_icl_edited": {
+          "keys": null,
+          "length": null,
+          "type": "float"
+        },
+        "acc_zero_shot_base": {
+          "keys": null,
+          "length": null,
+          "type": "float"
+        },
+        "acc_zero_shot_base_dev": {
+          "keys": null,
+          "length": null,
+          "type": "float"
+        },
+        "acc_zero_shot_edited": {
+          "keys": null,
+          "length": null,
+          "type": "float"
+        },
+        "acc_zero_shot_edited_dev": {
+          "keys": null,
+          "length": null,
+          "type": "float"
+        },
+        "acc_zero_shot_edited_train": {
+          "keys": null,
+          "length": null,
+          "type": "float"
+        },
+        "acc_zero_shot_random_edit": {
+          "keys": null,
+          "length": null,
+          "type": "float"
+        },
+        "agree_edited_vs_icl": {
+          "keys": null,
+          "length": null,
+          "type": "float"
+        },
+        "agree_edited_vs_zsbase": {
+          "keys": null,
+          "length": null,
+          "type": "float"
+        },
+        "arc_easy": {
+          "keys": [
+            "base",
+            "edited"
+          ],
+          "length": 2,
+          "type": "dict"
+        },
+        "edit_stats": {
+          "keys": [
+            "n_tensors",
+            "n_changed",
+            "n_total",
+            "tensors",
+            "frac_changed"
+          ],
+          "length": 5,
+          "type": "dict"
+        },
+        "examples": {
+          "keys": null,
+          "length": 114,
+          "type": "list"
+        },
+        "k": {
+          "keys": null,
+          "length": null,
+          "type": "int"
+        },
+        "kl_icl_vs_edited": {
+          "keys": null,
+          "length": null,
+          "type": "float"
+        },
+        "kl_icl_vs_zsbase": {
+          "keys": null,
+          "length": null,
+          "type": "float"
+        },
+        "layer_cosine_icl_shift_vs_edit_shift": {
+          "keys": null,
+          "length": 25,
+          "type": "list"
+        },
+        "layer_cosine_icl_shift_vs_random_edit_shift": {
+          "keys": null,
+          "length": 25,
+          "type": "list"
+        },
+        "layer_norm_ratio_edit_over_icl": {
+          "keys": null,
+          "length": 25,
+          "type": "list"
+        },
+        "lm": {
+          "keys": null,
+          "length": 17,
+          "type": "str"
+        },
+        "n_dev": {
+          "keys": null,
+          "length": null,
+          "type": "int"
+        },
+        "n_test": {
+          "keys": null,
+          "length": null,
+          "type": "int"
+        },
+        "other_tasks": {
+          "keys": [
+            "antonym",
+            "past_tense",
+            "en_fr",
+            "times_2",
+            "add_7"
+          ],
+          "length": 5,
+          "type": "dict"
+        },
+        "p_gold_first_token": {
+          "keys": [
+            "zs_base",
+            "icl_base",
+            "zs_edited"
+          ],
+          "length": 3,
+          "type": "dict"
+        },
+        "protocol": {
+          "keys": null,
+          "length": 2,
+          "type": "str"
+        },
+        "run_id": {
+          "keys": null,
+          "length": 16,
+          "type": "str"
+        },
+        "seconds": {
+          "keys": null,
+          "length": null,
+          "type": "float"
+        },
+        "seed": {
+          "keys": null,
+          "length": null,
+          "type": "int"
+        },
+        "task": {
+          "keys": null,
+          "length": 7,
+          "type": "str"
+        },
+        "task_vector_patch": {
+          "keys": [
+            "layer",
+            "dev_acc",
+            "test_acc",
+            "dev_by_layer"
+          ],
+          "length": 4,
+          "type": "dict"
+        },
+        "templates": {
+          "keys": [
+            "qa",
+            "arrow",
+            "word_answer"
+          ],
+          "length": 3,
+          "type": "dict"
+        },
+        "wikitext_ppl": {
+          "keys": [
+            "base",
+            "edited"
+          ],
+          "length": 2,
+          "type": "dict"
+        }
+      },
+      "top_type": "dict"
+    },
+    {
+      "bytes": 3757,
+      "path": "author/capital_run.original.json",
+      "sha256": "23622141d164ea320d0b95c8c5854c4e5fbf501c7bdcd966de0f2d49913b9818",
+      "structure": {
+        "cost_estimate_usd": {
+          "keys": null,
+          "length": null,
+          "type": "float"
+        },
+        "delta_stats": {
+          "keys": [
+            "model.layers.14.mlp.gate_proj.weight",
+            "model.layers.14.mlp.up_proj.weight",
+            "model.layers.14.mlp.down_proj.weight"
+          ],
+          "length": 3,
+          "type": "dict"
+        },
+        "editor_model": {
+          "keys": null,
+          "length": 16,
+          "type": "str"
+        },
+        "editor_provider": {
+          "keys": null,
+          "length": 9,
+          "type": "str"
+        },
+        "effort": {
+          "keys": null,
+          "length": 3,
+          "type": "str"
+        },
+        "final_text": {
+          "keys": null,
+          "length": 2290,
+          "type": "str"
+        },
+        "lm": {
+          "keys": null,
+          "length": 17,
+          "type": "str"
+        },
+        "passes_budget": {
+          "keys": null,
+          "length": null,
+          "type": "int"
+        },
+        "passes_used": {
+          "keys": null,
+          "length": null,
+          "type": "int"
+        },
+        "run_id": {
+          "keys": null,
+          "length": 16,
+          "type": "str"
+        },
+        "seconds": {
+          "keys": null,
+          "length": null,
+          "type": "float"
+        },
+        "stop_reason": {
+          "keys": null,
+          "length": 8,
+          "type": "str"
+        },
+        "task": {
+          "keys": null,
+          "length": 7,
+          "type": "str"
+        },
+        "train_zero_shot_accuracy_after_edit": {
+          "keys": null,
+          "length": null,
+          "type": "float"
+        },
+        "turns": {
+          "keys": null,
+          "length": null,
+          "type": "int"
+        },
+        "usage": {
+          "keys": [
+            "input",
+            "output",
+            "cache_write",
+            "cache_read",
+            "thinking"
+          ],
+          "length": 5,
+          "type": "dict"
+        }
+      },
+      "top_type": "dict"
+    },
+    {
+      "bytes": 10909,
+      "path": "capital_split.json",
+      "sha256": "4fc5211872a45a6b2d0fb4a180b3f9c849ee747bab36ae33212a91db22949846",
+      "structure": {
+        "dev": {
+          "keys": null,
+          "length": 30,
+          "type": "list"
+        },
+        "seed": {
+          "keys": null,
+          "length": null,
+          "type": "int"
+        },
+        "task": {
+          "keys": null,
+          "length": 7,
+          "type": "str"
+        },
+        "test": {
+          "keys": null,
+          "length": 114,
+          "type": "list"
+        },
+        "train": {
+          "keys": null,
+          "length": 16,
+          "type": "list"
+        }
+      },
+      "top_type": "dict"
+    }
+  ],
+  "author_ref": "82a218c340b4ba32b5f224d552100090cd70a69e",
+  "author_repo": "y3nk0/weight-space-programming-study",
+  "delta": {
+    "bytes": 35197,
+    "git_blob": "40b099c4a39306074112799f0b5e0c8e077deeab",
+    "members": [
+      {
+        "bytes": 966,
+        "name": "delta/data.pkl",
+        "sha256": "a2969745ce478784b6678d2fbb4b932d6ec94dc94a44623780f359675b2d46fe"
+      },
+      {
+        "bytes": 1,
+        "name": "delta/.format_version",
+        "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      {
+        "bytes": 2,
+        "name": "delta/.storage_alignment",
+        "sha256": "a68b412c4282555f15546cf6e1fc42893b7e07f271557ceb021821098dd66c1b"
+      },
+      {
+        "bytes": 6,
+        "name": "delta/byteorder",
+        "sha256": "180ca01b95f0dfdd36fbb600e51cf6e46c8ef468de56b017847886fefaf7b6f9"
+      },
+      {
+        "bytes": 7168,
+        "name": "delta/data/0",
+        "sha256": "5f6fb5b13e0c10e37f7d8a21048f8f831f88aeb5cc4b079bf879cafcf5833e80"
+      },
+      {
+        "bytes": 3584,
+        "name": "delta/data/1",
+        "sha256": "0568c73b6d66ea1033bc051455331e1b492839420647a71d171582b5d2c8e773"
+      },
+      {
+        "bytes": 7168,
+        "name": "delta/data/2",
+        "sha256": "5f6fb5b13e0c10e37f7d8a21048f8f831f88aeb5cc4b079bf879cafcf5833e80"
+      },
+      {
+        "bytes": 3584,
+        "name": "delta/data/3",
+        "sha256": "26f6546f9c71173afdafca9a6745eb9fed84b7443812ae84d05e357027db3568"
+      },
+      {
+        "bytes": 7168,
+        "name": "delta/data/4",
+        "sha256": "865bb25e75f55cfd693295ab61b3114cac14e50892abb93e3aa33ad9981121da"
+      },
+      {
+        "bytes": 3584,
+        "name": "delta/data/5",
+        "sha256": "719314b40cd28f61a8053b008dcbbe887d674f6b08ce18b9a01b84fe518ba87d"
+      },
+      {
+        "bytes": 2,
+        "name": "delta/version",
+        "sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2"
+      },
+      {
+        "bytes": 40,
+        "name": "delta/.data/serialization_id",
+        "sha256": "a489266c9c30e03269f4b0ab2aeb83c9bba5684a3f98379cc99da63767b2ed78"
+      }
+    ],
+    "sha256": "a3e7c84384a2e6f5a5d4bac214b1ee95fc579ce522e11f62e33cbdde27a07106"
+  },
+  "model_loads": 0,
+  "provider_calls": 0,
+  "schema": "hepta-public-capital-input-preparation-v1",
+  "split_audit": {
+    "checks": {
+      "all_114_inputs_and_answer_lists_same_order": true,
+      "n_test_114": true,
+      "no_duplicate_inputs": true,
+      "same_CAPITAL_literals_full160": true,
+      "task_seed": true,
+      "train16_dev30": true
+    },
+    "model_calls": 0,
+    "random_calls": 0,
+    "self_cpu": 0.019735695999999997,
+    "tasks_imported": false,
+    "template_result_structure": {
+      "arrow": [
+        "zs_base",
+        "icl_base",
+        "zs_edited"
+      ],
+      "qa": [
+        "zs_base",
+        "icl_base",
+        "zs_edited"
+      ],
+      "word_answer": [
+        "zs_base",
+        "icl_base",
+        "zs_edited"
+      ]
+    },
+    "test_order_sha256": "6aa69b105152552c38064a75574623a66260bf22c6fdd3bfab914cf93e869161",
+    "train_order_sha256": "b9d9f0ed7533f037467077faf05aa77a07fadd8163618d367794a204a9cd972f",
+    "wall": 0.01973702699979185
+  },
+  "tasks_imported": false,
+  "this_byte_preparation_self_cpu": 0.0012855349999999974,
+  "this_byte_preparation_wall": 0.0012854960004915483,
+  "torch_imported": false
+}

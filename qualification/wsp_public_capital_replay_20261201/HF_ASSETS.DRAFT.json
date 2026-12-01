@@ -1,0 +1,52 @@
+{
+  "schema": "hepta-public-qwen-pinned-assets-v1",
+  "model": "Qwen/Qwen2.5-0.5B",
+  "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+  "primary_tree": {
+    "bytes": 1212,
+    "sha256": "c429ecb06f248e9e73dc7f41a32309589bc2de6be1112c72a1af0636aab62dec"
+  },
+  "files": {
+    "config.json": {
+      "bytes": 681,
+      "git_blob_sha1": "141506237b9022c4ab3e01734cfafb9310b57d2d",
+      "sha256": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b"
+    },
+    "generation_config.json": {
+      "bytes": 138,
+      "git_blob_sha1": "cbbb3133034e192527e5321b4c679154e4819ab8",
+      "sha256": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8"
+    },
+    "merges.txt": {
+      "bytes": 1671839,
+      "git_blob_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+      "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    },
+    "tokenizer.json": {
+      "bytes": 7031645,
+      "git_blob_sha1": "443909a61d429dff23010e5bddd28ff530edda00",
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    },
+    "tokenizer_config.json": {
+      "bytes": 7228,
+      "git_blob_sha1": "ba7e4c5637b9732dadcd66286ce48334e8b31e9e",
+      "sha256": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9"
+    },
+    "vocab.json": {
+      "bytes": 2776833,
+      "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569"
+    },
+    "LICENSE": {
+      "bytes": 11343,
+      "git_blob_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab"
+    },
+    "model.safetensors": {
+      "bytes": 988097824,
+      "git_blob_sha1": "8314b2d2da94035a113b4b6edc0b5c34ffc35dbd",
+      "sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342"
+    }
+  },
+  "admission": "For ordinary Git files, verify full Git blob SHA1 and length before any model/tokenizer load; additionally verify SHA256 when pinned. For model.safetensors, verify full LFS SHA256 and size, not the Git pointer blob SHA1.",
+  "retrieval_scope": "Five small files were fully retrieved and individually authenticated. A bounded host retrieval timed out before vocab/license/author delta, and was not replayed. Whole revision tree pins the remaining ordinary Git blobs. Record all actual SHA256 before model load.",
+  "no_model_loads": true
+}
