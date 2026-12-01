@@ -1,0 +1,22 @@
+{
+  "schema": "hepta-sunk-charge-fixed-body-projection-v1",
+  "status": "FROZEN_BEFORE_BODY_CANDIDATE_CONSTRUCTION_AND_DISCLOSED_128_REPLAY",
+  "purpose": "Diagnose a mathematically redundant accumulated-charge input and test explicit fixed-architecture weight projections; no claim of new holdout confirmation",
+  "source_task": "joint-current-at-due-fixed-deadline-v1, Renewal85/48/4, original supplied law, risk-neutral reward minus undiscounted total charges",
+  "mathematical_condition": "Given the public schedule and all state components except already-paid C, feasible actions, future-state transition probabilities, terminal reward and each future incremental cost are independent of C; remaining READ budget is held fixed. For normalized exact-arithmetic probability laws, V_total(q,C)=-C+V_future(q), so the optimal action is independent of C.",
+  "floating_point_limit": "The archived graph computes each edge fee by binary64 after.charges-before.charges and retains rounded branch weights. Those exact dyadic graph values need not satisfy an exact charge-translation theorem. We evaluate the original full-state graph without quotienting states or replacing fees, and distinguish the ideal-law theorem from the actual graph result.",
+  "calibration_only": "The original disclosed 431 IID plus 549 OOD states; no new cloud-512 inputs or outputs are used",
+  "center_rule": "c0 = sum_s exact_KEEP_occupancy(s)*exact_binary64_charges(s) / sum_s exact_KEEP_occupancy(s), pooling the two original graphs with equal root mass; round c0 once to binary64. This is the unique weighted least-squares constant for the original rank-one preactivation contribution W1[:,3]*C, when its squared coefficient norm is positive.",
+  "body_projections": {
+    "ORIGINAL": "No body change",
+    "ZERO_CHARGE": "Set precisely W1[:,3] to positive binary64 zero; leave b1 unchanged",
+    "CENTER_CHARGE": "Set W1[:,3] to positive binary64 zero and set b1[j]=binary64(old_b1[j]+binary64(old_W1[j,3]*c0)), one separately rounded product and addition per neuron"
+  },
+  "head_factorial": ["Original KEEP Q147 and B49", "Original Q147 plus frozen B49 action edit gzip SHA256 5868f3ed9ea1a3c3a14999f6f03b2c848cdaae2e2b2ececb259005e448db3827"],
+  "arms": ["KEEP_ORIGINAL", "KEEP_ZERO_CHARGE", "KEEP_CENTER_CHARGE", "B49_ORIGINAL", "B49_ZERO_CHARGE", "B49_CENTER_CHARGE"],
+  "no_weight_controls": "For each of the two heads, run the original body with original X85 except X[3] overwritten by 0 or c0. Compare all scores and actions with the corresponding physical weight edit. No-weight controls are semantic input overrides, not extra weight-edit successes.",
+  "fixed_evaluation": "All 128 previously disclosed graphs and original complete X85 arrays in ordinal order. Reload serialized candidate checkpoints, recompute hidden states and source head outputs, and run independent Fraction dynamic programming on original rounded edge probabilities, edge fees and terminal values. Do not select candidates, centers or thresholds using these outcomes.",
+  "diagnostics": "Report each arm's root gain versus original KEEP by domain, exact W/T/L, severe losses below -0.05, all-state value declines and negative KEEP advantages, actual continuation/stopping selection changes; group full states after removing only charges and report action disagreements, charge spans, non-charge input equality and preactivation sensitivities. Zeroing the charge column guarantees feature-path invariance, not utility improvement.",
+  "scope_and_budget": "This changes 48 W1 entries (and up to 48 b1 entries), retains the 85/48/4 architecture and selector, and has a different editable parameter class from the earlier B49/Q147 trust ball. Report exact displacement; do not describe it as a matched-radius comparison.",
+  "adoption": "Diagnostic only. Report all six arms including adverse results. No automatic adoption, no parameter search, no new random worlds, no training, no transfer of B49 finite-calibration safety or SIGN noninferiority theorem. No market-profit or general NDU guarantee."
+}
