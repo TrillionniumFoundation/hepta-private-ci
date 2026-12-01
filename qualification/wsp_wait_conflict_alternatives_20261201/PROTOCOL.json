@@ -1,0 +1,29 @@
+{
+  "schema": "hepta-WAIT-conflict-core-baseline-advantage-diagnostic-v1",
+  "experiment_id": "hepta-fixed-B-WAIT50-safe-actions-20261201-3fa9-v1",
+  "input": {
+    "fixed_B_sha256": "3de3297c4a9832235d278f8394694c3ecec8cbc5e7023695af7b189955b339f1",
+    "Q_certificate_sha256": "e542aa9828848a18061592018db6bedabe49a06cae6cf9c5e9640dd2daa370d7",
+    "Q_independent_result_sha256": "1bedee2dd2c77479f661266716d6d8a8efa8733009cecdf3c2d578b961be95b9",
+    "old128_archive_sha256": "5466a067bad6f75bbbf8e877461b56632fbcaffe6fa2af9dd3248842428e2dca"
+  },
+  "scope": "Only the50 exact positive-support witness rows,38 old worlds, fixed H/body/B. No new forward, optimization, sampling or new512 access.",
+  "baseline": "Recompute exact V_KEEP from original captured KEEP actions and stored dyadic terminal rewards/branch probabilities/fees. Check separate recursive and reverse-time DAG recurrences. A_KEEP(s,a)=r(s,a)+sum P_a V_KEEP−V_KEEP with original fee inside each weighted successor.",
+  "actions": "Record every legal action's exact advantage. Available terminal argmax is only the fixed B head's first-index winning legal terminal among0,4,5. STOP0 is impossible as winner when either fixed terminal confidence is positive. Every legal Q is locally score-realizable in isolation, not certified jointly or within norm.",
+  "safe_threshold": "2^-20 exact reserve in the archived represented graph; also record A>=0 alternatives separately. This reserve is not an epistemic or market-confidence interval.",
+  "current_target": "Use the already frozen desired policy exactly. Exclude current target action from alternative sets; record original designated world80/state0 flag without changing it.",
+  "diagnostic_priority": "For reporting only, decreasing exact Farkas multiplier then global state index; include exact KEEP root occupancy and occupancy*maximum safe alternative advantage. No branch variables or candidate are selected in this diagnostic.",
+  "output": "All50 private state/action rows, exact advantages, local availability, both safe sets, source hashes and aggregate counts. A future at-most8-state disjunctive compiler must be separately frozen after this diagnostic.",
+  "resources": {
+    "self_cpu_seconds": 120,
+    "wall_seconds": 600,
+    "supervisor_seconds": 900,
+    "cpu_quota_percent": 25,
+    "memory_max_bytes": 536870912
+  },
+  "new_neural_forward_calls": 0,
+  "new_solver_calls": 0,
+  "new_worlds": 0,
+  "new512_used": false,
+  "status": "FROZEN_BEFORE_DIAGNOSTIC"
+}
