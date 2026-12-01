@@ -27,8 +27,10 @@ EXPECTED = (
     'cell_edge::tests::selection::an_unused_real_edge_is_removed_by_the_declared_exact_tie_rule',
     'cell_edge::tests::selection::missing_source_and_failed_fits_keep_all_attempts_and_never_select_partial_success',
     'cell_edge::tests::selection::original_row_budget_and_exact_ridge_coefficient_are_checked_before_factory_work',
+    'cell_edge::tests::selection::flat::feature_matched_flat_fits_and_cold_outputs_match_original_structures_and_priors',
+    'cell_edge::tests::selection::flat::flat_controls_keep_refused_fits_and_unused_upstream_value_refusal',
 )
-EXPECTED_TEST_COUNT = 257
+EXPECTED_TEST_COUNT = 259
 PATHS = (
     "codex-rs/hepta-neuron", "codex-rs/hepta-infer-core", "codex-rs/hepta-types",
     "codex-rs/Cargo.toml", "codex-rs/Cargo.lock", "codex-rs/.cargo",
@@ -37,6 +39,7 @@ PATHS = (
     "scripts/format.py", "scripts/just-shell.py", "AGENTS.md",
     "qualification/cell-edge-native-20261201-fadf",
     "qualification/cell-edge-selection-20261201-fadf",
+    "qualification/cell-edge-flat-20261201-fadf",
     ".github/workflows/hepta-cell-edge-native.yml",
 )
 
@@ -91,9 +94,11 @@ def main():
                                      - before.ru_utime - before.ru_stime),
             "log": log.name, **identity(log),
         })
+        output = log.read_text(errors="replace")
+        print(f"NATIVE_COMMAND_OUTPUT {name}\n{output}", flush=True)
         if required and process.returncode != 0:
             raise RuntimeError(f"{name}: exit {process.returncode}; original log retained")
-        return log.read_text(errors="replace")
+        return output
 
     def snapshot(destination):
         listing = subprocess.check_output(["git", "ls-files", "-z", "--", *PATHS], cwd=ROOT)
@@ -176,12 +181,14 @@ def main():
         report["runner_own_cpu_nanos"] = time.process_time_ns() - own_cpu
         report["runner_children_cpu_seconds"] = (after.ru_utime + after.ru_stime
                                                  - cpu.ru_utime - cpu.ru_stime)
+        report["source_snapshot_files"] = {
+            p.name: identity(p) for p in sorted(out.glob("*SOURCE*.json"))
+        }
         write_json(out / "RESULT.json", report)
         write_json(out / "MANIFEST.json", {
             str(p.relative_to(out)): identity(p) for p in sorted(out.rglob("*")) if p.is_file()
         })
-    print(json.dumps({"status": report["status"], "head": report.get("head"),
-                      "tests": report.get("tests", {}).get("passed")}))
+    print("NATIVE_RESULT_JSON " + json.dumps(report), flush=True)
     return 0 if report["status"] == "passed" else 1
 
 
