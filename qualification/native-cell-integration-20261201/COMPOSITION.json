@@ -24,5 +24,12 @@
     "adoption": false,
     "reward": false
   },
-  "qualification": "Every CI run binds its own exact source head and reports actual counts. Prior component runs are not relabeled as tests of this combination."
+  "qualification": "Every CI run binds its own exact source head and reports actual counts. Prior component runs are not relabeled as tests of this combination. The earlier 9fecc1e6185534c283fba5dc2e1bdc097132eb38 runner selected codex-skills instead of codex-skills-extension; its observed 690 passing and 6 skipped Linux methods do not qualify the changed ext/skills fixture. Corrected five-package qualification requires a separate actual run.",
+  "qualification_packages": {
+    "codex-hepta-neuron": "codex-rs/hepta-neuron",
+    "codex-hepta-agentd": "codex-rs/hepta-agentd",
+    "codex-skills-extension": "codex-rs/ext/skills",
+    "codex-utils-pty": "codex-rs/utils/pty",
+    "codex-http-client": "codex-rs/http-client"
+  }
 }
