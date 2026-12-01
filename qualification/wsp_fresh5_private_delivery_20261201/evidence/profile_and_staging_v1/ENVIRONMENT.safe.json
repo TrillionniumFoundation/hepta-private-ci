@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.fresh5.environment.safe-projection.v1",
+  "projection": true,
+  "original_profile": {
+    "bytes": 4426,
+    "sha256": "05cfe40f1093032d5e4c2b41d8b00fd2a2ff7154400700dc344b8d65bdc23398"
+  },
+  "complete": true,
+  "status": "ENVIRONMENT_OBSERVED_ONLY",
+  "python": {
+    "version": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "implementation": "cpython",
+    "elf": {
+      "bytes": 6536120,
+      "sha256": "dc9c6efba6e3583b8a2570140928b5278d8d39858dfcfe3792ca39daba7e045f"
+    }
+  },
+  "numpy": {
+    "cpu_baseline": [
+      "SSE",
+      "SSE2",
+      "SSE3"
+    ],
+    "cpu_dispatch": [
+      "SSSE3",
+      "SSE41",
+      "POPCNT",
+      "SSE42",
+      "AVX",
+      "F16C",
+      "FMA3",
+      "AVX2",
+      "AVX512F",
+      "AVX512CD",
+      "AVX512_KNL",
+      "AVX512_KNM",
+      "AVX512_SKX",
+      "AVX512_CLX",
+      "AVX512_CNL",
+      "AVX512_ICL"
+    ],
+    "cpu_features": {
+      "ASIMD": false,
+      "ASIMDDP": false,
+      "ASIMDFHM": false,
+      "ASIMDHP": false,
+      "AVX": true,
+      "AVX2": true,
+      "AVX5124FMAPS": false,
+      "AVX5124VNNIW": false,
+      "AVX512BITALG": false,
+      "AVX512BW": false,
+      "AVX512CD": false,
+      "AVX512DQ": false,
+      "AVX512ER": false,
+      "AVX512F": false,
+      "AVX512FP16": false,
+      "AVX512IFMA": false,
+      "AVX512PF": false,
+      "AVX512VBMI": false,
+      "AVX512VBMI2": false,
+      "AVX512VL": false,
+      "AVX512VNNI": false,
+      "AVX512VPOPCNTDQ": false,
+      "AVX512_CLX": false,
+      "AVX512_CNL": false,
+      "AVX512_ICL": false,
+      "AVX512_KNL": false,
+      "AVX512_KNM": false,
+      "AVX512_SKX": false,
+      "AVX512_SPR": false,
+      "F16C": true,
+      "FMA3": true,
+      "FMA4": false,
+      "FPHP": false,
+      "MMX": true,
+      "NEON": false,
+      "NEON_FP16": false,
+      "NEON_VFPV4": false,
+      "POPCNT": true,
+      "RVV": false,
+      "SSE": true,
+      "SSE2": true,
+      "SSE3": true,
+      "SSE41": true,
+      "SSE42": true,
+      "SSSE3": true,
+      "SVE": false,
+      "VSX": false,
+      "VSX2": false,
+      "VSX3": false,
+      "VSX4": false,
+      "VX": false,
+      "VXE": false,
+      "VXE2": false,
+      "XOP": false
+    },
+    "extension": {
+      "bytes": 10485937,
+      "sha256": "f6c2202e9fdefe9f299ed5d62ae75015605122666e499e73be7c05450ba9be74"
+    },
+    "version": "2.1.3"
+  },
+  "machine": "x86_64",
+  "kernel_release": "6.18.55+",
+  "initial_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "effective_affinity": [
+    0
+  ],
+  "effective_limits": {
+    "RLIMIT_AS": [
+      2147483648,
+      2147483648
+    ],
+    "RLIMIT_CPU": [
+      10,
+      12
+    ],
+    "RLIMIT_FSIZE": [
+      4194304,
+      4194304
+    ]
+  },
+  "thread_environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "mxcsr": "NOT_OBSERVED_NO_UNAUTHENTICATED_READER_EXECUTED",
+  "process_interfaces": {
+    "pidfd_open": true,
+    "pidfd_send_signal": true,
+    "self_children_path_exists": true,
+    "setsid": true,
+    "thread_self_children_path_exists": true,
+    "wait4": true,
+    "waitid_P_ALL_WNOWAIT": true
+  },
+  "available_bytes": 20940541952,
+  "numeric_source_qualified": false,
+  "owner_lifecycle_qualified": false,
+  "whole_scientific_owner_qualification": false,
+  "cost": {
+    "self_cpu_before_final": 0.179252171,
+    "wall_before_final": 0.36894240800000944,
+    "scope": "One observation process; imports before main, final writes and provider parent costs are separate."
+  },
+  "counters": {
+    "scientific_entropy_calls": 0,
+    "model_calls": 0,
+    "hidden_calls": 0,
+    "head_calls": 0,
+    "DP_calls": 0,
+    "installs": 0,
+    "private_input_files": 0
+  },
+  "production_adoption": false
+}

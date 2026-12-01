@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.fresh5.profile-reconciliation.safe-summary.v1",
+  "status": "COMPLETE_ENVIRONMENT_OBSERVATION_ONLY",
+  "projection": true,
+  "original_profile_submission_attempts": 1,
+  "save_kernel_replayed": false,
+  "initial_result": "SUBMIT_IDENTITY_INCOMPLETE_AND_UNKNOWN_RETAINED",
+  "cause": "The originally generated requested slug ended in a hyphen after truncation, producing two adjacent hyphens when the nonce separator was appended. The immutable SaveKernel ACK contained a single-hyphen canonical ref, so strict requested-ref equality rejected the ACK.",
+  "reconciliation": {
+    "source_commit": "91b59da30a7c11e7b8012e411af31a10bfc3510d",
+    "controls_passed": 2,
+    "original_ack_pure_parse_passed": true,
+    "new_save_kernel_calls": 0,
+    "verified_account": true,
+    "original_nonce_bound": true,
+    "original_whole_source_bound": true,
+    "original_ack_kernel_id_equals_get_metadata_id": true,
+    "private_true_required": true,
+    "explicit_version": 1,
+    "notebook_status": "COMPLETE",
+    "kernel_session_id": null,
+    "session_id_inferred": false,
+    "old_events_unchanged": true,
+    "appended_events": true
+  },
+  "scope": {
+    "scientific_entropy_calls": 0,
+    "model_calls": 0,
+    "hidden_calls": 0,
+    "head_calls": 0,
+    "DP_calls": 0,
+    "registered_runtime_calls": 0,
+    "numeric_qualification": false,
+    "production_adoption": false,
+    "prior_unknown_studies_unchanged": true
+  },
+  "current_environment": {
+    "python": "3.13.18",
+    "numpy": "2.1.3",
+    "avx2": true,
+    "avx512f": false,
+    "mxcsr_observed": false
+  },
+  "artifacts": {
+    "count": 3,
+    "bytes": 5080,
+    "all_declared_whole_sha_and_lengths_verified": true,
+    "provider_list_display_size_disagreement_retained": true,
+    "authority": "Original source-bound v1 manifest and actual full downloaded bytes; provider display sizes were separately retained as warnings."
+  },
+  "logs": {
+    "snapshot_bytes": 5090,
+    "snapshot_sha256": "434eedfc782926e24e0f467467ac1e47d5c9797a5bf0b43d241cb05976fb900d",
+    "eof": true,
+    "records": 7
+  },
+  "dataset_create_attempts_at_snapshot": 0,
+  "next_gate": "New exact numerical/owner profile with offline NumPy 2.3.5 and frozen baseline barriers; environment observation alone does not admit scientific execution."
+}
