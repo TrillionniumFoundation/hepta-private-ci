@@ -1,0 +1,214 @@
+{
+  "base": "30d4f13e517ffad9e72efd46b8f63c6517e74250",
+  "executables": {
+    "digits_kernel_router-475705d6860dfbdc": {
+      "bytes": 3009568,
+      "sha256": "8ead01ba9be73e56f7b918e269440b69e45dfb191dec4f2f52fa219436f05fe4"
+    }
+  },
+  "failure": "Traceback (most recent call last):\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/qualification/cell-edge-native-20261201-fadf/qualify.py\", line 126, in main\n    tests = command(\"all-crate-tests\", [\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/qualification/cell-edge-native-20261201-fadf/qualify.py\", line 95, in command\n    raise RuntimeError(f\"{name}: exit {process.returncode}; original log retained\")\nRuntimeError: all-crate-tests: exit 101; original log retained\n",
+  "head": "f36f7ba6959d63482c7d9532a6c448ba0927c7bc",
+  "runner_children_cpu_seconds": 27.351924,
+  "runner_own_cpu_nanos": 40034723,
+  "runner_wall_nanos_through_receipt": 20034874555,
+  "scope": "native synthetic mechanism controls; no data-study execution",
+  "status": "failed",
+  "tree": "e0ccb2a16a835c2f8f2455aa09d5718e5f18f0f1"
+}
+[('head', 0), ('tree', 0), ('ancestry', 0), ('initial-status', 0), ('rustc', 0), ('cargo', 0), ('just', 0), ('nextest', 0), ('all-crate-tests', 101), ('final-source-diff', 0)]
+FAILURE.txt Traceback (most recent call last):
+  File "/home/runner/work/hepta-private-ci/hepta-private-ci/qualification/cell-edge-native-20261201-fadf/qualify.py", line 126, in main
+    tests = command("all-crate-tests", [
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/hepta-private-ci/hepta-private-ci/qualification/cell-edge-native-20261201-fadf/qualify.py", line 95, in command
+    raise RuntimeError(f"{name}: exit {process.returncode}; original log retained")
+RuntimeError: all-crate-tests: exit 101; original log retained
+
+all-crate-tests.log [0m
+   [1m[94m--> [0mhepta-neuron/src/cell_edge_selection_tests.rs:199:9
+    [1m[94m|[0m
+[1m[94m199[0m [1m[94m|[0m         assert_eq!(
+    [1m[94m|[0m         [1m[91m^^^^^^^^^[0m [1m[91mambiguous name[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+[1m[92mnote[0m: `assert_eq` could refer to the macro imported here
+   [1m[94m--> [0mhepta-neuron/src/cell_edge_selection_tests.rs:1:5
+    [1m[94m|[0m
+[1m[94m  1[0m [1m[94m|[0m use super::*;
+    [1m[94m|[0m     [1m[92m^^^^^^^^[0m
+    [1m[94m= [0m[1mhelp[0m: consider adding an explicit import of `assert_eq` to disambiguate
+    [1m[94m= [0m[1mhelp[0m: or use `self::assert_eq` to refer to this macro unambiguously
+[1m[92mnote[0m: `assert_eq` could also refer to the macro defined here
+   [1m[94m--> [0m/home/runner/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    [1m[94m|[0m
+[1m[94m162[0m [1m[94m|[0m     pub use super::v1::*;
+    [1m[94m|[0m             [1m[92m^^^^^^^^^[0m
+
+[1m[91merror[E0659][0m[1m: `assert_eq` is ambiguous[0m
+   [1m[94m--> [0mhepta-neuron/src/cell_edge_selection_tests.rs:203:9
+    [1m[94m|[0m
+[1m[94m203[0m [1m[94m|[0m         assert_eq!(
+    [1m[94m|[0m         [1m[91m^^^^^^^^^[0m [1m[91mambiguous name[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+[1m[92mnote[0m: `assert_eq` could refer to the macro imported here
+   [1m[94m--> [0mhepta-neuron/src/cell_edge_selection_tests.rs:1:5
+    [1m[94m|[0m
+[1m[94m  1[0m [1m[94m|[0m use super::*;
+    [1m[94m|[0m     [1m[92m^^^^^^^^[0m
+    [1m[94m= [0m[1mhelp[0m: consider adding an explicit import of `assert_eq` to disambiguate
+    [1m[94m= [0m[1mhelp[0m: or use `self::assert_eq` to refer to this macro unambiguously
+[1m[92mnote[0m: `assert_eq` could also refer to the macro defined here
+   [1m[94m--> [0m/home/runner/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    [1m[94m|[0m
+[1m[94m162[0m [1m[94m|[0m     pub use super::v1::*;
+    [1m[94m|[0m             [1m[92m^^^^^^^^^[0m
+
+[1m[91merror[E0659][0m[1m: `assert_eq` is ambiguous[0m
+   [1m[94m--> [0mhepta-neuron/src/cell_edge_selection_tests.rs:207:9
+    [1m[94m|[0m
+[1m[94m207[0m [1m[94m|[0m         assert_eq!(
+    [1m[94m|[0m         [1m[91m^^^^^^^^^[0m [1m[91mambiguous name[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+[1m[92mnote[0m: `assert_eq` could refer to the macro imported here
+   [1m[94m--> [0mhepta-neuron/src/cell_edge_selection_tests.rs:1:5
+    [1m[94m|[0m
+[1m[94m  1[0m [1m[94m|[0m use super::*;
+    [1m[94m|[0m     [1m[92m^^^^^^^^[0m
+    [1m[94m= [0m[1mhelp[0m: consider adding an explicit import of `assert_eq` to disambiguate
+    [1m[94m= [0m[1mhelp[0m: or use `self::assert_eq` to refer to this macro unambiguously
+[1m[92mnote[0m: `assert_eq` could also refer to the macro defined here
+   [1m[94m--> [0m/home/runner/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    [1m[94m|[0m
+[1m[94m162[0m [1m[94m|[0m     pub use super::v1::*;
+    [1m[94m|[0m             [1m[92m^^^^^^^^^[0m
+
+[1m[91merror[E0659][0m[1m: `assert_eq` is ambiguous[0m
+   [1m[94m--> [0mhepta-neuron/src/cell_edge_selection_tests.rs:213:5
+    [1m[94m|[0m
+[1m[94m213[0m [1m[94m|[0m     assert_eq!(calls.load(Ordering::SeqCst), 12);
+    [1m[94m|[0m     [1m[91m^^^^^^^^^[0m [1m[91mambiguous name[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+[1m[92mnote[0m: `assert_eq` could refer to the macro imported here
+   [1m[94m--> [0mhepta-neuron/src/cell_edge_selection_tests.rs:1:5
+    [1m[94m|[0m
+[1m[94m  1[0m [1m[94m|[0m use super::*;
+    [1m[94m|[0m     [1m[92m^^^^^^^^[0m
+    [1m[94m= [0m[1mhelp[0m: consider adding an explicit import of `assert_eq` to disambiguate
+    [1m[94m= [0m[1mhelp[0m: or use `self::assert_eq` to refer to this macro unambiguously
+[1m[92mnote[0m: `assert_eq` could also refer to the macro defined here
+   [1m[94m--> [0m/home/runner/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    [1m[94m|[0m
+[1m[94m162[0m [1m[94m|[0m     pub use super::v1::*;
+    [1m[94m|[0m             [1m[92m^^^^^^^^^[0m
+
+[1m[91merror[E0659][0m[1m: `assert_eq` is ambiguous[0m
+   [1m[94m--> [0mhepta-neuron/src/cell_edge_selection_tests.rs:235:9
+    [1m[94m|[0m
+[1m[94m235[0m [1m[94m|[0m         assert_eq!(run.selected, None);
+    [1m[94m|[0m         [1m[91m^^^^^^^^^[0m [1m[91mambiguous name[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+[1m[92mnote[0m: `assert_eq` could refer to the macro imported here
+   [1m[94m--> [0mhepta-neuron/src/cell_edge_selection_tests.rs:1:5
+    [1m[94m|[0m
+[1m[94m  1[0m [1m[94m|[0m use super::*;
+    [1m[94m|[0m     [1m[92m^^^^^^^^[0m
+    [1m[94m= [0m[1mhelp[0m: consider adding an explicit import of `assert_eq` to disambiguate
+    [1m[94m= [0m[1mhelp[0m: or use `self::assert_eq` to refer to this macro unambiguously
+[1m[92mnote[0m: `assert_eq` could also refer to the macro defined here
+   [1m[94m--> [0m/home/runner/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    [1m[94m|[0m
+[1m[94m162[0m [1m[94m|[0m     pub use super::v1::*;
+    [1m[94m|[0m             [1m[92m^^^^^^^^^[0m
+
+[1m[91merror[E0659][0m[1m: `assert_eq` is ambiguous[0m
+   [1m[94m--> [0mhepta-neuron/src/cell_edge_selection_tests.rs:237:13
+    [1m[94m|[0m
+[1m[94m237[0m [1m[94m|[0m             assert_eq!(attempt.outcome.as_ref().err(), Some(&expected));
+    [1m[94m|[0m             [1m[91m^^^^^^^^^[0m [1m[91mambiguous name[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+[1m[92mnote[0m: `assert_eq` could refer to the macro imported here
+   [1m[94m--> [0mhepta-neuron/src/cell_edge_selection_tests.rs:1:5
+    [1m[94m|[0m
+[1m[94m  1[0m [1m[94m|[0m use super::*;
+    [1m[94m|[0m     [1m[92m^^^^^^^^[0m
+    [1m[94m= [0m[1mhelp[0m: consider adding an explicit import of `assert_eq` to disambiguate
+    [1m[94m= [0m[1mhelp[0m: or use `self::assert_eq` to refer to this macro unambiguously
+[1m[92mnote[0m: `assert_eq` could also refer to the macro defined here
+   [1m[94m--> [0m/home/runner/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    [1m[94m|[0m
+[1m[94m162[0m [1m[94m|[0m     pub use super::v1::*;
+    [1m[94m|[0m             [1m[92m^^^^^^^^^[0m
+
+[1m[91merror[E0659][0m[1m: `assert_eq` is ambiguous[0m
+   [1m[94m--> [0mhepta-neuron/src/cell_edge_selection_tests.rs:238:13
+    [1m[94m|[0m
+[1m[94m238[0m [1m[94m|[0m             assert_eq!(attempt.fit_attempts, 0);
+    [1m[94m|[0m             [1m[91m^^^^^^^^^[0m [1m[91mambiguous name[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+[1m[92mnote[0m: `assert_eq` could refer to the macro imported here
+   [1m[94m--> [0mhepta-neuron/src/cell_edge_selection_tests.rs:1:5
+    [1m[94m|[0m
+[1m[94m  1[0m [1m[94m|[0m use super::*;
+    [1m[94m|[0m     [1m[92m^^^^^^^^[0m
+    [1m[94m= [0m[1mhelp[0m: consider adding an explicit import of `assert_eq` to disambiguate
+    [1m[94m= [0m[1mhelp[0m: or use `self::assert_eq` to refer to this macro unambiguously
+[1m[92mnote[0m: `assert_eq` could also refer to the macro defined here
+   [1m[94m--> [0m/home/runner/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    [1m[94m|[0m
+[1m[94m162[0m [1m[94m|[0m     pub use super::v1::*;
+    [1m[94m|[0m             [1m[92m^^^^^^^^^[0m
+
+[1m[91merror[E0659][0m[1m: `assert_eq` is ambiguous[0m
+   [1m[94m--> [0mhepta-neuron/src/cell_edge_selection_tests.rs:241:5
+    [1m[94m|[0m
+[1m[94m241[0m [1m[94m|[0m     assert_eq!(factories.load(Ordering::SeqCst), 0);
+    [1m[94m|[0m     [1m[91m^^^^^^^^^[0m [1m[91mambiguous name[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+[1m[92mnote[0m: `assert_eq` could refer to the macro imported here
+   [1m[94m--> [0mhepta-neuron/src/cell_edge_selection_tests.rs:1:5
+    [1m[94m|[0m
+[1m[94m  1[0m [1m[94m|[0m use super::*;
+    [1m[94m|[0m     [1m[92m^^^^^^^^[0m
+    [1m[94m= [0m[1mhelp[0m: consider adding an explicit import of `assert_eq` to disambiguate
+    [1m[94m= [0m[1mhelp[0m: or use `self::assert_eq` to refer to this macro unambiguously
+[1m[92mnote[0m: `assert_eq` could also refer to the macro defined here
+   [1m[94m--> [0m/home/runner/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    [1m[94m|[0m
+[1m[94m162[0m [1m[94m|[0m     pub use super::v1::*;
+    [1m[94m|[0m             [1m[92m^^^^^^^^^[0m
+
+[1m[91merror[E0659][0m[1m: `assert_eq` is ambiguous[0m
+   [1m[94m--> [0mhepta-neuron/src/cell_edge_selection_tests.rs:242:5
+    [1m[94m|[0m
+[1m[94m242[0m [1m[94m|[0m     assert_eq!(calls.load(Ordering::SeqCst), 0);
+    [1m[94m|[0m     [1m[91m^^^^^^^^^[0m [1m[91mambiguous name[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: ambiguous because of a conflict between a name from a glob import and an outer scope during import or macro resolution
+[1m[92mnote[0m: `assert_eq` could refer to the macro imported here
+   [1m[94m--> [0mhepta-neuron/src/cell_edge_selection_tests.rs:1:5
+    [1m[94m|[0m
+[1m[94m  1[0m [1m[94m|[0m use super::*;
+    [1m[94m|[0m     [1m[92m^^^^^^^^[0m
+    [1m[94m= [0m[1mhelp[0m: consider adding an explicit import of `assert_eq` to disambiguate
+    [1m[94m= [0m[1mhelp[0m: or use `self::assert_eq` to refer to this macro unambiguously
+[1m[92mnote[0m: `assert_eq` could also refer to the macro defined here
+   [1m[94m--> [0m/home/runner/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/prelude/mod.rs:162:13
+    [1m[94m|[0m
+[1m[94m162[0m [1m[94m|[0m     pub use super::v1::*;
+    [1m[94m|[0m             [1m[92m^^^^^^^^^[0m
+
+[1mFor more information about this error, try `rustc --explain E0659`.[0m
+[1m[91merror[0m: could not compile `codex-hepta-neuron` (lib test) due to 32 previous errors
+[1m[33mwarning[0m: build failed, waiting for other jobs to finish...
+[31;1merror[0m: command `[1m/home/runner/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo '--color=always' test '--manifest-path=/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/Cargo.toml' --no-run '--message-format=json-render-diagnostics' '--package=codex-hepta-neuron' --all-targets --locked[0m` exited with code [1m101[0m
+error: recipe `test` failed on line 89 with exit code 101
+
+final-source-diff.log 
+members_verified 345
