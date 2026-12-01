@@ -19,6 +19,7 @@
 - 同A657/S48原件上的128步精确梯度/RN64对照已经完成，原18条负slack及R0拒绝仍保留。新的固定端点紧界证书已实际得到严格正余量5.5564×10⁻¹⁴：在原数值与已知law前提下，它与FIXED48目标在正概率支撑上动作相同，因而继承原32图初值。检查仅约0.10 CPU秒，0新H、head、DP或训练；不能再用原内侧证书拒绝推断其模型质量较差。
 - 新数值资格确实执行了首世界的306行H及KEEP读出，H和全部raw4逐词相同；8条Belief及14个终止分数字不同。已保存profile显示旧exp派发AVX512_SKX、新派发AVX2，原逐字失败保持。后续4590个保存分数两两比较均同序，已证明首306行在任意共同非空合法动作子集下选相同动作；其余31世界与价值核验仍未完成。
 - 新的公开Rust资格已经分别得到原始3/3通过证据：联合补丁规划覆盖同父件KEEP/A/B/AB、失败整体恢复与UNKNOWN保留；浮点电路覆盖严格间隔、近tie拒绝和非随机行和的价值损失传播。随后Hepta33宽整数和33→34解析接口的两个独立公开控制也实际2/2通过；原F64滤波/费用、完整Bellman与模型收益资格仍分开。原浮点v1工具链失败继续保留。
+- 固定端点紧界的Rust实现现已实际通过两个公开控制，918次主精确操作与两个故意拒绝前缀完整保留。其原生算术资格、原私有模型的数值前提与收益证据分别验收；首次编译失败也完整保留。
 - 大量保留的负结果说明：代理二次损失、局部残差或概率校准改善，不能直接充当 NDU、检索质量或交易收益改善。
 
 ## 2. 最新文献的可迁移部分
@@ -885,10 +886,20 @@ OwnTableLaw指定函数只消费checkpoint自身存表、coordinates、initial m
 原F64桥仍缺证据。例如old_charge=1、extra=2^-60、latency=0，精确费用是2^-60，逐次RN64先加后减却为0。过滤中的舍入和除法也不是全域齐次函数。exact-real law、点态误差保证、原source-profile全字行为及任务收益是四层不同结论；后续必须绑定系数来源、完整费用前缀、实际mass和全合法动作，再做固定输入的误差或gap验收。
 
 
-### 9.9 固定端点紧界的Rust原生证书草案
+### 9.9 固定端点紧界：原生两个控制实际通过，首次构建失败保留
 
-第8.21节实际Python证书的算术已写成[可审阅的Rust部件和Runtime加入补丁](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/dd13e498df216948729691bde488acc81545ac80/qualification/wsp_native_dyadic_endpoint_reserve_20261201)，当前仍为未编译、未执行草案。它复用已完成公开资格的有界signed-dyadic核心，令K=2^53−98，精确检查N=K·s+98(B0−D)>0，以及G=K·MAXF64−2^53(51B0+98·2^−1074)>0；不调用浮点除法。
+第8.21节实际Python证书的算术已写成[可审阅的Rust部件和Runtime加入补丁](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/4789065d795fd38f667d798c03a53732612fd7f3/qualification/wsp_native_dyadic_endpoint_reserve_20261201)。它复用已完成公开资格的有界signed-dyadic核心，令K=2^53−98，精确检查N=K·s+98(B0−D)>0，以及G=K·MAXF64−2^53(51B0+98·2^−1074)>0；不调用浮点除法。
 
 两条入口分别接收完整147+147有限权重字或三个保存标量。前者派生B0与最大坐标差，后者只证明所给标量的算术条件；两者都不认证外部checkpoint、657行min、H、mask或law，也不授予模型编辑/交易权限。原内侧验收和R0拒绝不可被该部件改写。
 
-原2个固定公开控制覆盖严格等号、最小次正规数的正负扰动、域外/非有限拒绝、预算失败前缀及已经公开的三个原件聚合标量。独立静审指出先assert后输出会丢失失败前缀，现将原12个API和7个comparison的Result及累计Work全部先输出并flush，再unwrap/assert；没有新增控制样例或算术调用。配套普通执行封套仍为惰性DRAFT，计划一编译和这两个控制，固定200 CPU秒/420 wall秒/16MiB产物上限。当前0编译、0控制、0私有模型读入；静审、实际公共资格和Runtime集成保留为不同闭合项。
+首次正式run46695284025的唯一编译返回1，0控制、没有返回ELF；原owner未导出原编译stderr，所以实际退出原因不能补写为已证实。静态核查发现一个输出格式串的右花括号错误，随后修正这一字符，并将修订版owner改成直接保留完整诊断流。[首次失败原件与恢复记录](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/59a6b322fcd4789be592be890e8c30fad9260f32/qualification/wsp_native_dyadic_endpoint_reserve_20261201/evidence/run_46695284025)完整保留。原4351 B官方归档的CRC/SHA及4195 B失败封套逐字核同；环境中断后只读恢复同一原artifact，没有重跑首次实验。其已观测前缀0.215911016 CPU秒、19.218935728 wall秒，后续清理与最终尾部未知。
+
+修订版按新身份冻结后，仅执行一次正式run46699888653/job142830159951、run1/attempt1，两个原固定控制实际2/2通过。[全部原始结果与独立读回](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/59a6b322fcd4789be592be890e8c30fad9260f32/qualification/wsp_native_dyadic_endpoint_reserve_20261201/evidence/run_46699888653)覆盖严格等号、最小次正规数正负扰动、有限范围拒绝、域外/非有限输入、预算失败前缀，以及已经公开的B0/D/s原件聚合标量。制造完整数组与公开三标量以外没有读入原私有权重。
+
+原12个API和7个comparison的Result及累计Work均在assert前输出并flush，19对原记录全部返回。两个主Work对象合计918次尝试、918次返回，1914次limb尝试及准入；其中制造数组主路径874次、聚合标量44次。另两个故意拒绝对象分别保留非有限最后输入的733次尝试/732次返回，以及零预算的1次尝试/0次返回。累计中间快照没有被再次相加。
+
+完整外层2031561 B、内层2030407 B的全部2/34成员CRC、SHA、五件执行源及原ELF均独立核同。ELF7253720 B的SHA256为2c78f880d85becdc26948f382bfb80ec4ee1344eb995a0cece787e8d6877c35b。已观测成本包含compiler版本读取、一次编译、两个控制、成员哈希、压缩及整个归档读回：1.010364431 CPU秒、9.269585243 wall秒；独立只读原件核查另为0.203288122 CPU秒、1.431431555 wall秒，没有重执行ELF或科学算术。整理完整证据包另为0.089470072 CPU秒，最后收据/上传/官方退出尾部仍未知。完整20成员原件包已持久保存。
+
+公开证据首次写入发生文本编码错误，完整GET在接受前检出；修正后的21件新文件均再次完整GET、逐字匹配原文本。原实验归档和本地保存原件从未被改写，详见[NATIVE_RESERVE_PUBLIC_READBACK.safe.json](NATIVE_RESERVE_PUBLIC_READBACK.safe.json)。
+
+本项闭合的是两个固定公开控制的原生实现资格。使用的是独立Rust1.100.0，尚非Runtime1.95、注册调用路径或原RN49全profile资格；0原私有模型、H、head、DP、梯度训练或新世界。条件证书可以减少为保守验收边界而反复训练，但本次公开执行没有产生新的模型质量比较，也没有将第8.21节的外部数值和已知law前提改成已验证事实。
