@@ -1,6 +1,6 @@
 # Combined native Cell qualification: exact source and retained failures
 
-This record preserves the original package-selection error, both local bootstrap attempts, the corrected source's local quota failure, and its successful independent Linux qualification. It accompanies the main-preserving candidate in PR #7751. These are separate source/execution epochs; a later pass does not replace an earlier failure or retroactively qualify a different package selection.
+This record preserves the original package-selection error, both local bootstrap attempts, the corrected source's local quota failure, its successful independent Linux qualification and its failed original ARM qualification. It accompanies the main-preserving candidate in PR #7751. These are separate source/execution epochs; a later pass does not replace an earlier failure or retroactively qualify a different package selection.
 
 ## Corrected source and actual Linux result
 
@@ -42,7 +42,32 @@ The source composition's original six heads, normal merge ancestry, full selecte
 
 ## macOS ARM
 
-The same workflow's macOS 15 job **142344286318** was still running when this record was first committed. No ARM pass or count is inferred from Linux. Its actual terminal result and raw artifact will be added under the same exact source when available.
+The same source `343cbf11238db2a320bbbe7f34df92bd3614bf98` ran on macOS 15 ARM job **142344286318** and **failed**: **777 passed, 37 failed, 1 timed out, 6 skipped**. All 815 executed methods were reported in **79.830 seconds**. Build plus test took **1061.038933875 seconds**, **1917.452377 child CPU seconds**, and returned 100. Fix/fmt were not reached. The original finally record retained the RuntimeError, no preservation errors, no changed paths and empty patches.
+
+Actual passed-method counts are Agentd 236, Neuron 242, HTTP client 95, skills-extension 175 and PTY 29. Platform-specific methods explain why the attempted ARM total differs from Linux; this record does not compare different test totals as a performance result.
+
+The complete 260525-byte original test log was read, and each of the 38 failed/timed-out blocks was independently indexed in `ARM_FAILURES.json`:
+
+| Original failure category | Cases | Evidence |
+| --- | ---: | --- |
+| Unix socket path exceeds the platform limit | 22 | `path must be shorter than SUN_LEN`; actual canonical temp root begins `/private/var/folders/...` |
+| Cognitive fixture passes a noncanonical root | 10 | Existing gate rejects `per-agent cognitive root must be canonical and must not traverse a symlink` |
+| AuthBus checkpoint parent is noncanonical | 2 | Existing gate rejects canonical/symlink-free parent |
+| Recovery frontier is noncanonical | 2 | Existing recovery-file invariant rejects fixture |
+| Native runtime integration | 1 | Wiremock expected one request and observed zero; original early error can be masked by Drop verification, and underlying cause is not yet established |
+| Supervisord integration | 1 | Original 60.009-second timeout; no diagnostic stderr in the retained nextest block; underlying cause is not yet established |
+
+These are actual failures, not reclassified as flaky successes. The socket and canonical-path gates are unchanged. A subsequent short, owner-private, canonical temporary-root qualification will be a new explicitly identified execution; this archive does not claim it has passed.
+
+[CORRECTED_ARM_FAILURE.tar.xz](CORRECTED_ARM_FAILURE.tar.xz) contains the original Actions ZIP, complete decoded workflow log, complete test log, original reader, readback records and all indexed failure blocks. All seven bundle members and the original ZIP's eight manifest entries were verified.
+
+- Bundle: **123816 bytes**, SHA256 **f0bd278ca3eadbfa81226e7eb10e0d0102df7c1b348beb0aeba8c6ede9adf0cc**
+- Bundle Git blob: **61d57f3af104af0766231d6b33c82f3d3f31dced**
+- Original artifact: **15447238319**, **68479 bytes**, SHA256 **a78c1b1464c2c48c12ecf7828caae42ee0e5a1b7aaab009bba01135d418f93a5**
+- Full test log: **260525 bytes**, SHA256 **85e82ad12eae11dbf55459b08e6c34b983e9a73e9e88c0d6a1ef1449108be864**
+- Complete decoded workflow log: **71027 UTF-8 bytes**, SHA256 **37434de0bbf49850f4fabc6ad996023c43ab5c36304341ca908cc21beca39363**
+
+The remote reader's original launch and exact-key reconciliation both returned MCP timeout without a job ID, so that reader remains UNKNOWN, not failed or successful. A first local attempt received HTTP 403 from an expired download URL; a freshly issued original-artifact URL was then read and fully verified locally. These are evidence-retrieval events, not new Rust test executions.
 
 ## Earlier package-selection error and local attempts
 
