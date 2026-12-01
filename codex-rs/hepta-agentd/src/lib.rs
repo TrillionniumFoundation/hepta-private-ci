@@ -23,6 +23,10 @@ mod config;
 mod control;
 #[cfg(unix)]
 mod dev_memory_owner;
+#[cfg(unix)]
+mod dev_native_record;
+#[cfg(unix)]
+mod dev_native_record_host;
 mod error;
 mod event_buffer;
 mod evidence_frontier;

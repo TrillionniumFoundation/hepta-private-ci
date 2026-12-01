@@ -76,6 +76,7 @@ pub struct AgentdConfig {
     registry: FleetRegistry,
     _writer_lock: File,
     authbus_trust_file: Option<PathBuf>,
+    dev_memory_owner_file: Option<PathBuf>,
     evidence_trust_file: Option<PathBuf>,
     automation_effect_host_file: Option<PathBuf>,
     evidence_recovery_frontier_file: Option<PathBuf>,
@@ -200,6 +201,7 @@ impl AgentdConfig {
             registry,
             _writer_lock: writer_lock,
             authbus_trust_file: None,
+            dev_memory_owner_file: None,
             evidence_trust_file: None,
             automation_effect_host_file: None,
             evidence_recovery_frontier_file: None,
@@ -218,6 +220,17 @@ impl AgentdConfig {
             intelligence_product_runner: None,
             intelligence_invocation_provider: None,
         })
+    }
+
+    /// Explicit development operator descriptor. This never grants ordinary
+    /// AppServer mutation authority or derives authority from a turn-start grant.
+    pub fn with_dev_memory_owner_file(mut self, path: PathBuf) -> Self {
+        self.dev_memory_owner_file = Some(path);
+        self
+    }
+
+    pub(crate) fn dev_memory_owner_file(&self) -> Option<&Path> {
+        self.dev_memory_owner_file.as_deref()
     }
 
     /// Explicit owner-managed public-key/route registry. No file is generated

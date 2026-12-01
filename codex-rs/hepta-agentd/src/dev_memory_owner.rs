@@ -6,7 +6,13 @@ use std::path::Path;
 use std::path::PathBuf;
 
 use codex_hepta_contracts::Sha256Digest;
+use serde::Deserialize;
 use serde::Serialize;
+
+#[path = "dev_memory_owner_client.rs"]
+mod client;
+pub(crate) use client::DevMemoryOwnerClientV1;
+pub(crate) use client::DevMemoryOwnerTicketV1;
 
 #[path = "dev_memory_owner_protocol.rs"]
 mod dev_memory_owner_protocol;
@@ -36,7 +42,8 @@ pub enum DevMemoryOwnerStartupV1 {
 
 /// Unsigned operator inspection metadata, not a write grant or live witness.
 /// Sensitive lease material and the signing key cannot be serialized here.
-#[derive(Serialize)]
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct DevMemoryOwnerStatusV1 {
     domain: String,
     owner_uid: u32,
