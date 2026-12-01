@@ -1,0 +1,64 @@
+{
+  "schema": "hepta-gd657-tight-reserve-independent-source-review-v1",
+  "reviewer": "neuron_audit",
+  "review_type": "SOURCE_ONLY_NO_EXECUTION",
+  "conclusion": "NO_P0_P1_FOUND_WITHIN_EXPLICIT_CONDITIONAL_SCOPE",
+  "files": {
+    "certificate.py": {
+      "bytes": 15678,
+      "sha256": "7c541c8118869c78843694079774eab7272df5d56ba11f5f5e7eb44db2c79370"
+    },
+    "run_once.py": {
+      "bytes": 6518,
+      "sha256": "6f4eb26e9a3d5baf4b83ab7abc298e690085865461cbfc91ecb73ad2af51efc7"
+    },
+    "PROTOCOL.json": {
+      "bytes": 4947,
+      "sha256": "30c6b1c9cc84c5dd35a530ad87900bb692cec2b9b958fa4456b46ad36c04df4c"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 4907,
+      "sha256": "7aff075836c1503d76e16eac0875300520d695d88c0503ac62784c932fac5037"
+    }
+  },
+  "read_scope": "Full certificate.py, run_once.py, PROTOCOL.json and THEORY_ZH.md; previous independent policy_cell / inner_primal / matched_gd128 source theorem review reused without rerun.",
+  "findings": [
+    {
+      "topic": "Original input and represented endpoint",
+      "finding": "Whole 355210-byte original ZIP and five selected whole members are fixed. Parent Q147 NPY shape/dtype/order and raw payload pin, endpoint147 words, saved final_words and represented_Q hash are bound before exact comparison. The 147 exact differences must equal all saved represented_delta rationals."
+    },
+    {
+      "topic": "Saved rows and quantities",
+      "finding": "The source authenticates the original method, 32 worlds, all657 row identities, at least one mutable head and tie order per row. It decodes all657 saved rational slacks without recomputing A*d, verifies their minimum and the same18 negative indices, and reconstructs B0 and D from294 stored words."
+    },
+    {
+      "topic": "Exact sufficient bound",
+      "finding": "For 0<=D<=B0 the source computes gamma98*(B0-D) and R=s+reserve with Fraction; strict R>0 is required. It separately tests 51B0+gamma98*(51B0)+kappa<MAX_FINITE. These tests implement the previously reviewed per-head error-reserve proof. Kappa cancels only between old/new bounds; gradual-underflow assumptions remain explicit."
+    },
+    {
+      "topic": "Inference boundary",
+      "finding": "Conditional source-RN49 target-positive-support argmax equivalence can transfer the exact stored-law initial value. Fixed terminal scores, masks, H bounds, same target support, law and original source qualification remain external authenticated premises. No native machine, NumPy dispatch, ordered DP or full value_graph auxiliary acceptance is asserted."
+    },
+    {
+      "topic": "Costs and fixed execution",
+      "finding": "The child is one fixed no-spawn standard-library program. Limits are CPU5/6, alarm10, AS256MiB, FSIZE4MiB; the supervisor records wait4 inclusive child usage and observed owner+child CPU<10/wall<15 acceptance. The process-group absence check is scoped to this fixed leaf source and is not a P_ALL claim. Owner import/startup and final receipt construction/write/exit tails are explicitly outside the before-final cost observation."
+    }
+  ],
+  "preserved_negatives": [
+    "Original inner acceptance remains false.",
+    "Original R0 acceptance remains false.",
+    "Original failed GD32 is not retried or relabelled.",
+    "No new world quality, trade-return, production or global-optimality conclusion."
+  ],
+  "work_by_reviewer": {
+    "source_reads": 4,
+    "private_input_reads": 0,
+    "scalar_certificate_evaluations": 0,
+    "matrix_products": 0,
+    "H_or_head_forwards": 0,
+    "DP_calls": 0,
+    "optimizer_steps": 0,
+    "controls": 0
+  },
+  "review_does_not_certify_actual_result": true
+}
