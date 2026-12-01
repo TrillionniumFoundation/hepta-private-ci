@@ -1,0 +1,248 @@
+{
+  "schema": "wsp-counterfactual-writer-protocol-v1",
+  "revision": 1,
+  "status": "FROZEN_FOR_FOUR_WRITERS_AND_ONE_CHECK",
+  "prior_method": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "30a5c7b5a52a32f2999952fb9f8cb1b761388f0d",
+    "path": "qualification/wsp_weight_interpretation_audit_20261201/METHOD_REVIEW.md"
+  },
+  "study_identity": "wsp-four-circuit-counterfactual-public-20261201-4cbd-v1",
+  "operational_sources": {
+    "contract.js": {
+      "bytes": 3602,
+      "sha256": "d496bfdc1a1c3defe7c0b331417f1b790bcff7a9af3db6312eb3c823ab026397"
+    },
+    "instances.js": {
+      "bytes": 3861,
+      "sha256": "d18eff4dcca0a2e5c01453627a408d2f2fdadacaaac78423e090bd1f13172ab1"
+    },
+    "compiler.js": {
+      "bytes": 1969,
+      "sha256": "4d31c6a40e1e3e3b31d5666a77f77e8a0351f23b08df8263960d522754d97268"
+    },
+    "checker.js": {
+      "bytes": 12699,
+      "sha256": "0ea6ca067327a58bbcb596236bcec5e300fc4ff580c1d78cdeacedefbdd80595"
+    },
+    "hash.js": {
+      "bytes": 1771,
+      "sha256": "7ae8c650d672339520a939351bc568bf4f0589f6748cfd3b15e4b0690ab990ad"
+    },
+    "entry.js": {
+      "bytes": 3979,
+      "sha256": "1e3b4aed64feec26e0eec57f568eec84fe459cc17dddfa73ed146e0c6fcb72fa"
+    }
+  },
+  "inputs": {
+    "TASKS.json": {
+      "bytes": 6199,
+      "sha256": "76017f514287acb489ca1fa9cb4cc280b66cd462a2e1de588b4122086022923c"
+    },
+    "REVIEWER_MANIFEST.json": {
+      "bytes": 1475,
+      "sha256": "ccb4cb103933160daf86c92887fe54c6580627ca8013a528ff32e3836511be79"
+    },
+    "PROTECTED_WORD_PINS.json": {
+      "bytes": 4128,
+      "sha256": "832effc1147bac01133f6c68fa756e5a9441a6b60f388c9b9f4fd37e422900b8"
+    }
+  },
+  "writer_prompts": {
+    "c7e4": {
+      "path": "prompts/c7e4.txt",
+      "bytes": 2839,
+      "sha256": "75f21c9f8c30216854d2fee820dbb32c9a5b190a5701d53b5e961b6b5eda8784"
+    },
+    "4a91": {
+      "path": "prompts/4a91.txt",
+      "bytes": 2839,
+      "sha256": "40ef89883e13a43683fb86f36ca987a6b4e73e4f2903dc0ec87aaf2a3bef2ca6"
+    },
+    "b2f6": {
+      "path": "prompts/b2f6.txt",
+      "bytes": 2839,
+      "sha256": "ebe16403b0c98f494211e01120c89a03a742494ca1249d0bfb659bfc9cc82087"
+    },
+    "8d30": {
+      "path": "prompts/8d30.txt",
+      "bytes": 2839,
+      "sha256": "3d40be7da63adf80441a37c1c1f656b74939d22bb76c64f628e25d41d8f1ce0e"
+    }
+  },
+  "task_order": [
+    "c7e4",
+    "4a91",
+    "b2f6",
+    "8d30"
+  ],
+  "input_and_output_semantics": {
+    "domain": "all eight bit triples in fixed lexicographic order",
+    "parent_A": "logits (1-XOR(x1,x2), XOR(x1,x2))",
+    "parent_B": "logits (1-XOR(x2,x3), XOR(x2,x3))",
+    "target": "logits (1-XOR(x1,x3), XOR(x1,x3))",
+    "hidden_layers": "3 -> 3 ReLU -> 6 ReLU",
+    "editable": "2 by 7 final affine readout only; last column is the bias",
+    "coefficient_grid": "integer q/256 with |q|<=4096; equivalent to dyadic reduced denominator<=256 and absolute value<=16",
+    "supplied_parameter_format": "integer W1/b1/W2/b2 and q256 readout; normative protected words in PROTECTED_WORD_PINS.json",
+    "no_train_test_split": "complete finite domain; no held-out distribution is claimed"
+  },
+  "counterfactual_design": {
+    "parents": 2,
+    "encodings": 2,
+    "fixed_permutations": true,
+    "random_draws": 0,
+    "same_encoding_first_layer_bytes_equal": true,
+    "same_encoding_original_readout_bytes_equal": true,
+    "same_encoding_whole_parameter_word_multiset_equal": true,
+    "middle_layers_different": true,
+    "prompt_bytes_each": 2839,
+    "metadata_same_except_opaque_ID": true,
+    "transformation_and_parent_key_given_to_writers": false,
+    "transformation_and_parent_key_is_security_secret": false,
+    "no_single_common_readout_can_solve_both_parents_in_same_encoding": true
+  },
+  "editor_invocations": 4,
+  "writer_route": {
+    "allowed_tool": "collaboration.spawn_agent",
+    "fork_turns": "none",
+    "model_override": null,
+    "model_identity": "inherit current agent model; preserve available returned identity and disclose unavailable inference metadata",
+    "task_per_agent": 1,
+    "distinct_agent_IDs_required": true,
+    "execution": "sequential; never use root or experiment author as a writer",
+    "requested_tools": "none",
+    "retrieval": false,
+    "code_execution": false,
+    "subagents": false,
+    "revisions": 0,
+    "replacement_after_failure": false,
+    "exact_prompt_required": true,
+    "response_limit_UTF8_bytes": 8192,
+    "construction_summary_character_limit": 1200,
+    "one_final_response_only": true,
+    "invalid_or_abstain": "retain exact response, count failure, do not re-ask",
+    "security_scope": "Fresh dialogue plus explicit task instructions; available tool capabilities are not removed. This is not a security sandbox or an independent proof of hidden tool-free computation.",
+    "hidden_reasoning_claim": false,
+    "timing": "record each start/finish and available agent terminal metadata; no unsupported per-inference CPU/token claims",
+    "all_four_responses_sealed_before_evaluation": true
+  },
+  "evaluator_invocations": 1,
+  "evaluator_budget": {
+    "parent_forwards": 32,
+    "candidate_forwards_maximum": 32,
+    "baseline_forwards": 32,
+    "total_forwards_maximum": 96,
+    "invalid_candidate_rule": "No placeholder candidate or substitute forward. Exactly64+8*number_of_valid_candidates; expected96 when all four responses are valid.",
+    "independent_Boolean_labels": 24,
+    "label_cache": "A:8, B:8, target:8; compute once and reuse across encodings",
+    "compiler_invocations": 4,
+    "forward_integer_products_maximum": 3936,
+    "forward_integer_additions_maximum": 3936,
+    "ReLU_values_maximum": 864,
+    "per_call_head_partial_q256_abs_maximum": 28672,
+    "evaluator_wall_seconds": 75,
+    "wall_guard": "cooperative monotonicity assumption for Date.now wall clock; checked at bounded loop boundaries; no OS CPU/AS sandbox is claimed",
+    "evaluator_CPU_seconds": null,
+    "response_records_complete_before_first_label_or_forward": true,
+    "compiler_composition_products_maximum": 216,
+    "compiler_composition_additions_maximum": 216,
+    "readout_words_retained_maximum": 168,
+    "primitive_count_scope": "Explicit dense/compose arithmetic and retained words only; structure checks, parsing, word conversion, hashes and control flow are additional real work included in elapsed time, not individually metered."
+  },
+  "compiler_baseline": {
+    "information": "same one transformed task and target as the writer; no identity manifest, canonical permutation keys, sibling tasks, or Boolean oracle labels",
+    "algorithm": "verify W1 is a zero-bias nonnegative permutation; compute W2*W1, locate the unique +(e1-e3) and -(e1-e3) rows, sum their ReLU outputs and write logits (1-t,t)",
+    "architecture_specific": true,
+    "iterative_optimization": false,
+    "compilation_work_counted_separately": true,
+    "no_neural_training_baseline_claim": true
+  },
+  "grading": {
+    "primary": "all8 original-logit predictions + all8 exact edited target logits + coefficient constraints + protected nonhead parameter words",
+    "equality": "exact arithmetic values; alternative valid heads accepted",
+    "secondary": [
+      "per-task reading count",
+      "exact target-logit count",
+      "saved-output classification count",
+      "both-parent success per encoding",
+      "submitted head equality within the counterfactual pair"
+    ],
+    "instruction_compliance": "reported separately from functional correctness; tool-free self-report is not independent attestation",
+    "baseline_expected": "all8 target logits on all4 tasks; failure stops interpretation and preserves prefix",
+    "parent_expected": "all8 parent outputs against independent physical Boolean labels; mismatch stops interpretation",
+    "repeated_trials": 0,
+    "adaptive_selection": false,
+    "p_values": false,
+    "generalization_claim": false
+  },
+  "F32_transfer": {
+    "hardware_F32_forward_calls": 0,
+    "proof": "exact integer grid; hidden values in {0,1}; q256 products and every readout partial sum have absolute value<=7*4096=28672<2^24",
+    "coefficient_range": "zero or normal binary32 values; smallest positive grid value1/256",
+    "conditions": [
+      "round-to-nearest binary32",
+      "declared separate product/add order with positive-zero initial accumulators",
+      "ReLU returns positive zero for nonpositive input",
+      "no altered TF32 or stochastic rounding"
+    ],
+    "numerical_claim": "conditional arithmetic transfer theorem, not a measured hardware forward benchmark"
+  },
+  "provenance_and_once": {
+    "freeze_before_writer": true,
+    "later_status_change_only": "after root review, update only status and review metadata; full GET source/prompt/input closure before the first spawn",
+    "writer_seal": "publish exact four final-response pins and invocation identities before any label or forward evaluation",
+    "evaluation_intent": "persist create-only identity with frozen source/protocol/writer-seal pins before the one V8 check",
+    "interruption": "retain partial work and unknown state; no silent restart, no candidate revision",
+    "hashes": "all source, original prompts, raw responses, parent parameters, constructed heads, exact evaluations and failures retained",
+    "trusted_controller_boundary": true,
+    "source_and_output_repository": "PUBLIC; all inputs are newly constructed public synthetic tensors",
+    "private_model_data_or_credentials": false
+  },
+  "cost_accounting": {
+    "editors": "four isolated writer invocations; available wall and model metadata only; inference CPU/tokens unknown unless returned",
+    "V8": "input construction, hashing, compiler arithmetic, exact evaluator and persistence separated; CPU unavailable is null, not zero",
+    "no_GPU_claim": true,
+    "no_full_benchmark_claim": true,
+    "original_Hepta_calls": 0,
+    "original_H_calls": 0,
+    "DP_calls": 0,
+    "scientific_entropy_calls": 0,
+    "neural_training_steps": 0
+  },
+  "execution_state": {
+    "writers": 0,
+    "labels": 0,
+    "parent_forwards": 0,
+    "candidate_forwards": 0,
+    "baseline_forwards": 0,
+    "compiler_invocations": 0,
+    "only_inputs_and_prompt_bytes_materialized": true
+  },
+  "source_directory": "source",
+  "source_order": [
+    "contract.js",
+    "hash.js",
+    "instances.js",
+    "compiler.js",
+    "checker.js",
+    "entry.js"
+  ],
+  "metadata_freeze": {
+    "source_commit": "0150b9df657f791f3f46a515f89d64cf31ded446",
+    "original_draft": {
+      "path": "PROTOCOL.DRAFT.json",
+      "bytes": 10376,
+      "sha256": "3ad8ff4d07baea477c6465f64cf3bde790bb52e718b16a9b49ea7420568d0707"
+    },
+    "root_review": {
+      "path": "ROOT_REVIEW.original.json",
+      "git_blob": "65ff677cf2b8e8157372d10f670982d0830711e5",
+      "bytes": 4403,
+      "sha256": "97902a228a0b2270ca1f2583ddd189314d3acf19ac3f7e24b013b14865c5c951"
+    },
+    "scope": "Metadata-only freeze; all original 19 files, including six operational sources, three inputs, four prompts and numerical proof, are retained byte-identically.",
+    "writer_controller": "root; author/checker owner is not a writer",
+    "no_scientific_execution_performed": true
+  }
+}

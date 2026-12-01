@@ -1,0 +1,117 @@
+{
+  "schema": "wsp-counterfactual-root-review-v1",
+  "date_utc": "2026-12-01",
+  "reviewer": "root",
+  "source_commit": "0150b9df657f791f3f46a515f89d64cf31ded446",
+  "status": "NO_P0_P1_FOUND_GO_FOR_METADATA_FREEZE_AND_FOUR_WRITERS_THEN_ONE_CHECK",
+  "pins": [
+    {
+      "path": "source/contract.js",
+      "bytes": 3602,
+      "sha256": "d496bfdc1a1c3defe7c0b331417f1b790bcff7a9af3db6312eb3c823ab026397",
+      "full_content_read": true
+    },
+    {
+      "path": "source/instances.js",
+      "bytes": 3861,
+      "sha256": "d18eff4dcca0a2e5c01453627a408d2f2fdadacaaac78423e090bd1f13172ab1",
+      "full_content_read": true
+    },
+    {
+      "path": "source/compiler.js",
+      "bytes": 1969,
+      "sha256": "4d31c6a40e1e3e3b31d5666a77f77e8a0351f23b08df8263960d522754d97268",
+      "full_content_read": true
+    },
+    {
+      "path": "source/checker.js",
+      "bytes": 12699,
+      "sha256": "0ea6ca067327a58bbcb596236bcec5e300fc4ff580c1d78cdeacedefbdd80595",
+      "full_content_read": true
+    },
+    {
+      "path": "source/hash.js",
+      "bytes": 1771,
+      "sha256": "7ae8c650d672339520a939351bc568bf4f0589f6748cfd3b15e4b0690ab990ad",
+      "full_content_read": true
+    },
+    {
+      "path": "source/entry.js",
+      "bytes": 3979,
+      "sha256": "1e3b4aed64feec26e0eec57f568eec84fe459cc17dddfa73ed146e0c6fcb72fa",
+      "full_content_read": true
+    },
+    {
+      "path": "TASKS.json",
+      "bytes": 6199,
+      "sha256": "76017f514287acb489ca1fa9cb4cc280b66cd462a2e1de588b4122086022923c",
+      "full_content_received": true
+    },
+    {
+      "path": "REVIEWER_MANIFEST.json",
+      "bytes": 1475,
+      "sha256": "ccb4cb103933160daf86c92887fe54c6580627ca8013a528ff32e3836511be79",
+      "full_content_received": true
+    },
+    {
+      "path": "PROTECTED_WORD_PINS.json",
+      "bytes": 4128,
+      "sha256": "832effc1147bac01133f6c68fa756e5a9441a6b60f388c9b9f4fd37e422900b8",
+      "full_content_received": true
+    },
+    {
+      "path": "prompts/c7e4.txt",
+      "bytes": 2839,
+      "sha256": "75f21c9f8c30216854d2fee820dbb32c9a5b190a5701d53b5e961b6b5eda8784",
+      "full_content_received": true
+    },
+    {
+      "path": "prompts/4a91.txt",
+      "bytes": 2839,
+      "sha256": "40ef89883e13a43683fb86f36ca987a6b4e73e4f2903dc0ec87aaf2a3bef2ca6",
+      "full_content_received": true
+    },
+    {
+      "path": "prompts/b2f6.txt",
+      "bytes": 2839,
+      "sha256": "ebe16403b0c98f494211e01120c89a03a742494ca1249d0bfb659bfc9cc82087",
+      "full_content_received": true
+    },
+    {
+      "path": "prompts/8d30.txt",
+      "bytes": 2839,
+      "sha256": "3d40be7da63adf80441a37c1c1f656b74939d22bb76c64f628e25d41d8f1ce0e",
+      "full_content_received": true
+    }
+  ],
+  "review_scope": [
+    "All six complete operational sources",
+    "Full frozen protocol, numerical proof, instances and reviewer identity",
+    "Independent root SHA256/length confirmation for six operational sources, three inputs and four prompts",
+    "Exact q/256 grid and bounded partial sum transfer proof",
+    "Counterfactual common-readout contradiction",
+    "Strict JSON response format, invalid/abstain handling and bounded evaluator counts",
+    "Compiler information separation and complete-domain Boolean comparison",
+    "Immutable raw response seal before evaluation"
+  ],
+  "conditions": [
+    "Preserve all operational source, input, prompt and proof bytes; freeze only status and review metadata",
+    "Full GET final frozen protocol before first writer invocation",
+    "Root and experiment author are not writers; each fresh fork_turns none agent gets exactly one frozen prompt",
+    "Four distinct final responses, no repair/replacement/revision or scoring until all are durably sealed",
+    "One evaluator invocation after durable intent; retain any prefix and unknown outcome without restart"
+  ],
+  "limits": [
+    "Four deterministic public synthetic tasks, not a random-distribution benchmark",
+    "Conversation isolation and no-tools instruction, not capability sandbox or independent attestation of hidden reasoning",
+    "Integer exact evaluation and conditional binary32 transfer proof, not measured hardware F32 forward",
+    "No Hepta checkpoint repair, fresh world, DP, gradient or training comparison is inferred"
+  ],
+  "execution_at_review": {
+    "writers": 0,
+    "labels": 0,
+    "forwards": 0,
+    "compiler_invocations": 0
+  },
+  "review_CPU_seconds": null
+}
