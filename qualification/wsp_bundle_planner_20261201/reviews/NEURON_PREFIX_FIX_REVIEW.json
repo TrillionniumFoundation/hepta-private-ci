@@ -1,0 +1,43 @@
+{
+  "schema": "hepta-bundle-prefix-fix-static-review-v1",
+  "reviewer": "neuron_audit",
+  "original_review_blob": "8796ef8a4a35c149874f2537513b01c5f632521e",
+  "original_source": "c52a497acbeb8872974cd5180be9b504c06349d3",
+  "reviewed_source": "e4687ff6e7b83288a9e4f5fe507b321a98d5c425",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "path": "qualification/wsp_bundle_planner_20261201",
+  "files": {
+    "src/bundle.rs": {
+      "bytes": 12099,
+      "sha256": "25f0b47fa2b4864a4020683fcabec1ff426e5e380c185df2417d29d71eda872e"
+    },
+    "src/controls.rs": {
+      "bytes": 9142,
+      "sha256": "486b09d729c0e139469733c28315f366e970e75ab12ddccc8387bac4a9504020"
+    },
+    "PREFIX_RETENTION_FIX.diff": {
+      "bytes": 5889,
+      "sha256": "55f72f253fc97acb41b0da624fbd004c291d952fa7ed8953f30f5c0088d5c469"
+    }
+  },
+  "status": "ORIGINAL_CONTROL_PREFIX_P1_CLOSED_IN_SOURCE_NO_NEW_P0_P1_FOUND",
+  "checked": [
+    "Preparation prefix printed before image assertions",
+    "Unexpected successful Plan printed rather than discarded by rejection helper",
+    "C3 known failure/unknown/budget returned result and Attempt prefix printed before expectation checks",
+    "NoReplay return and postcall prefix/counts printed before refusal/no-work assertions",
+    "Core whole bytes unchanged and fixture calls/counts not expanded"
+  ],
+  "limits": [
+    "Only static control-source change reviewed",
+    "No build/control/external owner or crash authority inferred",
+    "Original c52a review and P1 preserved separately"
+  ],
+  "execution": {
+    "compile": 0,
+    "controls": 0,
+    "private_arrays": 0,
+    "models": 0,
+    "provider": 0
+  }
+}
