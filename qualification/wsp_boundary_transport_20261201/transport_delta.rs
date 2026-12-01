@@ -202,7 +202,7 @@ fn run() -> Answer<()> {
 }
 fn main() {
     if let Err(e) = run() {
-        println!("{{\"case\":{case},\"old_frame_switch_noninferior\":{ni},\"physical_frames_differ\":{}}}",old.physical[1]!=new.physical[1]);
+        eprintln!("REFUSED: {e}");
         std::process::exit(2);
     }
 }

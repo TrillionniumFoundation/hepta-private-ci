@@ -51,3 +51,14 @@ no transport. Here, comparing raw equal indices would be a different and
 usually invalid physical question. Exact Fraction checks record both the raw
 index change and the corrected common-frame change, without selecting cases
 after seeing which one gives a favorable answer.
+
+## Immediate-fee numerical semantics
+
+The point charge is c_i = RN(new_cost * K_i6) for an old active bin, using
+one native F64 multiplication. The exact certificate treats this stored F64
+charge word as the fee. It does not silently replace it by the unrounded real
+product new_cost * K_i6. An unrounded-product objective requires enclosing that
+multiplication or subtracting the exact product-rounding difference separately.
+Existing refractory rows have zero immediate charge, even when their identity
+entry is in column 6. The future reward rc already contains later reset costs;
+this declared one-time event is charged only once, before the frozen future law.

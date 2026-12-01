@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.boundary-transport-build-recovery.v1",
+  "original_source_commit": "e48b65a45ad37fd5f5d8ec657f70e98cdabe66f0",
+  "original_h_job": "1a232997d7c-50d7-538",
+  "compile_returncode": 1,
+  "compile_cpu_seconds": 0.093526,
+  "compile_wall_seconds": 0.40187784301815554,
+  "cause": "A source-preparation line replacement matched eprintln! as well as println!, replacing the error handler with a per-case log expression whose variables are out of scope.",
+  "fix": "Restore the original transport_delta.rs from the successful first formatter pass (SHA256 0a0639660a7858f5fc671ae32daf4409073d4b2f1b5c9fd30e45b6dcaa0a73ce). No mathematical code, binary protocol, fixed case, candidate, or acceptance gate changed.",
+  "successful_binaries_from_original": 0,
+  "original_native_scientific_executions": 0,
+  "original_exact_verifier_executions": 0,
+  "original_new_worlds": 0,
+  "additional_documentation": "Independent review clarified that c is the stored F64 product word, not an unrounded real product. This was already the stored-word law in the frozen exact reference.",
+  "original_failure_retained": true,
+  "no_automatic_replay": true,
+  "next_execution": "Explicit newly frozen corrected source in a new execution_v2 directory, preserving execution_v1."
+}
