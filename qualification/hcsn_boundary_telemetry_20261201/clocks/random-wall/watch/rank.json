@@ -1,0 +1,189 @@
+{
+  "protocol_sha256": "1a4e762d219c84a78446c6cc913863379e6801e3572137fdfb84c8fa5258709a",
+  "results": {
+    "TRAIN": {
+      "(0, 1)": {
+        "tau_a": 0.18388888888888888,
+        "bit_survival": 0.29597222222222225,
+        "exact_identity_error": 1.1102230246251565e-16,
+        "tau_by_activity": {
+          "Badminton": 0.09555555555555556,
+          "Running": 0.18666666666666668,
+          "Standing": 0.2911111111111111,
+          "Walking": 0.1622222222222222
+        },
+        "tie_fraction_each": [
+          0.019444444444444445,
+          0.028888888888888888
+        ],
+        "records": 40,
+        "distinct_window_pairs": 1800,
+        "panel": [
+          {
+            "bits": 400,
+            "panels": 100,
+            "finite_replay_rmse": 0.09410284628539323,
+            "theoretical_rmse": 0.0912957098433572,
+            "finite_replay_bias": 0.0007111111111111246
+          },
+          {
+            "bits": 4096,
+            "panels": 100,
+            "finite_replay_rmse": 0.02919334870441854,
+            "theoretical_rmse": 0.028529909326049124,
+            "finite_replay_bias": 0.0016286892361111205
+          },
+          {
+            "bits": 32768,
+            "panels": 100,
+            "finite_replay_rmse": 0.00997868614629694,
+            "theoretical_rmse": 0.01008684617554333,
+            "finite_replay_bias": 0.0016677517361111205
+          }
+        ],
+        "permutation_p": 9.999000099990002e-05,
+        "null_q025_q975": [
+          -0.08611111111111111,
+          0.08556944444444424
+        ]
+      },
+      "(3, 4)": {
+        "tau_a": -0.12333333333333334,
+        "bit_survival": 0.21916666666666668,
+        "exact_identity_error": 4.163336342344337e-17,
+        "tau_by_activity": {
+          "Badminton": 0.06888888888888889,
+          "Running": -0.34444444444444444,
+          "Standing": 0.12444444444444444,
+          "Walking": -0.3422222222222222
+        },
+        "tie_fraction_each": [
+          0.02277777777777778,
+          0.014444444444444444
+        ],
+        "records": 40,
+        "distinct_window_pairs": 1800,
+        "panel": [
+          {
+            "bits": 400,
+            "panels": 100,
+            "finite_replay_rmse": 0.098257032544467,
+            "theoretical_rmse": 0.08273636174956907,
+            "finite_replay_bias": -0.0024666666666666513
+          },
+          {
+            "bits": 4096,
+            "panels": 100,
+            "finite_replay_rmse": 0.025401353235649803,
+            "theoretical_rmse": 0.025855113046740333,
+            "finite_replay_bias": 0.004290364583333339
+          },
+          {
+            "bits": 32768,
+            "panels": 100,
+            "finite_replay_rmse": 0.008304589728019805,
+            "theoretical_rmse": 0.009141162881847433,
+            "finite_replay_bias": -0.0005961100260416636
+          }
+        ],
+        "permutation_p": 0.0031996800319968005,
+        "null_q025_q975": [
+          -0.08222222222222222,
+          0.08222222222222222
+        ]
+      }
+    },
+    "TEST": {
+      "(0, 1)": {
+        "tau_a": 0.20222222222222222,
+        "bit_survival": 0.3005555555555556,
+        "exact_identity_error": 8.326672684688674e-17,
+        "tau_by_activity": {
+          "Badminton": -0.042222222222222223,
+          "Running": 0.28888888888888886,
+          "Standing": 0.2911111111111111,
+          "Walking": 0.27111111111111114
+        },
+        "tie_fraction_each": [
+          0.010555555555555556,
+          0.023333333333333334
+        ],
+        "records": 40,
+        "distinct_window_pairs": 1800,
+        "panel": [
+          {
+            "bits": 400,
+            "panels": 100,
+            "finite_replay_rmse": 0.08333562959799265,
+            "theoretical_rmse": 0.0916999266259787,
+            "finite_replay_bias": -0.0033222222222222277
+          },
+          {
+            "bits": 4096,
+            "panels": 100,
+            "finite_replay_rmse": 0.02900410239806684,
+            "theoretical_rmse": 0.028656227070618344,
+            "finite_replay_bias": -0.0033452690972222187
+          },
+          {
+            "bits": 32768,
+            "panels": 100,
+            "finite_replay_rmse": 0.011465596857398968,
+            "theoretical_rmse": 0.010131506242427871,
+            "finite_replay_bias": 0.0009430609809027801
+          }
+        ],
+        "permutation_p": 9.999000099990002e-05,
+        "null_q025_q975": [
+          -0.08666666666666667,
+          0.0861249999999998
+        ]
+      },
+      "(3, 4)": {
+        "tau_a": -0.11944444444444445,
+        "bit_survival": 0.22013888888888888,
+        "exact_identity_error": 1.3877787807814457e-17,
+        "tau_by_activity": {
+          "Badminton": 0.024444444444444446,
+          "Running": -0.27111111111111114,
+          "Standing": 0.013333333333333334,
+          "Walking": -0.24444444444444444
+        },
+        "tie_fraction_each": [
+          0.025555555555555557,
+          0.02388888888888889
+        ],
+        "records": 40,
+        "distinct_window_pairs": 1800,
+        "panel": [
+          {
+            "bits": 400,
+            "panels": 100,
+            "finite_replay_rmse": 0.08417229537467762,
+            "theoretical_rmse": 0.08286802965864563,
+            "finite_replay_bias": -0.003855555555555542
+          },
+          {
+            "bits": 4096,
+            "panels": 100,
+            "finite_replay_rmse": 0.026201101123182094,
+            "theoretical_rmse": 0.02589625926832676,
+            "finite_replay_bias": 0.0004893663194444503
+          },
+          {
+            "bits": 32768,
+            "panels": 100,
+            "finite_replay_rmse": 0.009692168692649526,
+            "theoretical_rmse": 0.009155710267999417,
+            "finite_replay_bias": 0.002133653428819451
+          }
+        ],
+        "permutation_p": 0.004899510048995101,
+        "null_q025_q975": [
+          -0.085,
+          0.08555555555555555
+        ]
+      }
+    }
+  }
+}

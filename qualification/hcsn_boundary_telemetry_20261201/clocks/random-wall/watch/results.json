@@ -1,0 +1,119 @@
+{
+  "source_sha256": [
+    "8dc43cc6306cb679c888c01e26f91772ac4441a916da43bac8b79734a538b9d6",
+    "79213102bc6fca1a398ad98ce1185dff0208fa3d1465e687f48288946b0ff8dc"
+  ],
+  "source_ref": "0a7b3ec1f34aac64bf66ed4f7608f2151242b4b0",
+  "protocol_sha256": "301adeafa00583288f77e5c12c54e815f2df68653c0fb38c1a1995dd4f7dafdd",
+  "discrete_probability_mc_standard_error_max": 0.0010660373715538414,
+  "results": {
+    "(0, 1)": {
+      "training_scale": [
+        6.203086893870607,
+        6.726958504711509
+      ],
+      "training_increment_correlation": -0.10774409294310651,
+      "eval_increment_correlation": -0.10052701917365003,
+      "train_integrated_bit": 0.6550709873756426,
+      "held_integrated_bit": 0.6600487091233843,
+      "held_single_randomized_bit": 263,
+      "held_windows": 400,
+      "forecasts": {
+        "training_empirical": {
+          "mean": 0.6550709873756426,
+          "held_bit_brier": 0.22519965010232926
+        },
+        "continuous_at_training_corr": {
+          "mean": 0.24824996069850466,
+          "held_bit_brier": 0.3926793446682755
+        },
+        "nine_step_at_training_corr": {
+          "mean": 0.36089481864094697,
+          "held_bit_brier": 0.31316838360903665
+        }
+      },
+      "calibration": {
+        "continuous": {
+          "range": [
+            0.17577738960466208,
+            0.36028990948511036
+          ],
+          "rho_from_measured_survival": null,
+          "outside_model_by": 0.29975879963827395
+        },
+        "nine_step": {
+          "range": [
+            0.2860262329388761,
+            0.4855541370178084
+          ],
+          "rho_from_measured_survival": null,
+          "outside_model_by": 0.1744945721055759
+        }
+      },
+      "held_conditional_permutation": {
+        "measured": 0.6600487091233843,
+        "independent_within_activity_and_window_position": 0.6481523219843164,
+        "difference": 0.011896387139067932,
+        "two_sided_permutation_p": 0.0006999300069993001,
+        "permutation_quantiles": [
+          0.641249553624504,
+          0.6551414956554379
+        ]
+      }
+    },
+    "(3, 4)": {
+      "training_scale": [
+        2.486878169581504,
+        1.9465816651491517
+      ],
+      "training_increment_correlation": -0.3205681278287771,
+      "eval_increment_correlation": -0.2927597385961141,
+      "train_integrated_bit": 0.6761530988808243,
+      "held_integrated_bit": 0.7109476421157,
+      "held_single_randomized_bit": 283,
+      "held_windows": 400,
+      "forecasts": {
+        "training_empirical": {
+          "mean": 0.6761530988808243,
+          "held_bit_brier": 0.2079263782097754
+        },
+        "continuous_at_training_corr": {
+          "mean": 0.2308479509232697,
+          "held_bit_brier": 0.4341409258890457
+        },
+        "nine_step_at_training_corr": {
+          "mean": 0.3422104754618467,
+          "held_bit_brier": 0.3403801867373102
+        }
+      },
+      "calibration": {
+        "continuous": {
+          "range": [
+            0.17577738960466208,
+            0.36028990948511036
+          ],
+          "rho_from_measured_survival": null,
+          "outside_model_by": 0.3506577326305897
+        },
+        "nine_step": {
+          "range": [
+            0.2860262329388761,
+            0.4855541370178084
+          ],
+          "rho_from_measured_survival": null,
+          "outside_model_by": 0.22539350509789163
+        }
+      },
+      "held_conditional_permutation": {
+        "measured": 0.7109476421157,
+        "independent_within_activity_and_window_position": 0.7115000153888738,
+        "difference": -0.0005523732731737008,
+        "two_sided_permutation_p": 0.8576142385761424,
+        "permutation_quantiles": [
+          0.7058530873961556,
+          0.7173422883505776
+        ]
+      }
+    }
+  }
+}
