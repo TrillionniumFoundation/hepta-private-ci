@@ -431,7 +431,14 @@
     ],
     "process_failure": "An abort/kill may stop between writes. Existing original prefix remains, but no promise that unreturned process memory is recoverable. No replay; whole-owner cleanup and exit determine completeness.",
     "same_source": "SourcePins.state is root provenance, not a derived state digest. Full current controller tail and whole resulting capsule are retained and compared with predeclared reference state bytes.",
-    "failure_ledger": "Unexpected failure stops remaining extras calls. Expected typed/budget refusal alone is a successful negative control. NotEstablished is a complete conservative fee conclusion, not a defect."
+    "failure_ledger": "Unexpected failure stops remaining extras calls. Expected typed/budget refusal alone is a successful negative control. NotEstablished is a complete conservative fee conclusion, not a defect.",
+    "return_accounting": {
+      "native": "success85_returned and fee_returned count observed Ok immediately, before persistence or post-return gates; corresponding qualified counters increment only after all gates.",
+      "reference": "reference85_returned/reference_budget_returned/reference_fee_returned increment immediately after calculate()/fee_reference() returns, before save or native comparison; qualified counters increment only after the matching assertions.",
+      "reference_primitive": "computed and primitive_counts count each actual host arithmetic result after its raw word is retained and before the finite gate. returned counts finite interface deliveries; attempted includes the refused 954th budget operation.",
+      "durability": "Create-only extras directory is followed by fsync(parent). Each file is flushed/fsynced and its directory fsynced; the write count must equal raw length before completed retention counters advance.",
+      "unchanged": "Six input states, arithmetic order, expected successful counts, 953 limit, two fee conclusions, all dependencies and resource bounds remain unchanged. No control has run."
+    }
   },
   "authority": {
     "selected_slot_capsule_semantics": true,

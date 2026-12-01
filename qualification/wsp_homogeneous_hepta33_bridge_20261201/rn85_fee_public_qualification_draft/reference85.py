@@ -101,7 +101,7 @@ class Calculator:
             "schema": "hepta-rn85-independent-reference-return-v1",
             "profile": PROFILE, "case": case, "controller": c,
             "complete": False, "error": None, "phase": "BEGIN",
-            "failed_phase": None, "attempted": 0, "returned": 0,
+            "failed_phase": None, "attempted": 0, "computed": 0, "returned": 0,
             "primitive_counts": dict.fromkeys(("add", "sub", "mul", "div"), 0),
             "last_operation": None, "mask_predicates": 0, "emission_predicates": 0,
             "history_index_complete": False, "history_index": {},
@@ -158,11 +158,12 @@ class Calculator:
         else:
             raise ReferenceFailure("OPERATOR")
         call["word"] = hx(value)  # Preserve actual returned word before gate.
+        self.r["computed"] += 1
+        self.r["primitive_counts"][name] += 1
         if not math.isfinite(value):
             call["error"] = "NonFinite"
             raise ReferenceFailure("NonFinite")
-        self.r["returned"] += 1
-        self.r["primitive_counts"][name] += 1
+        self.r["returned"] += 1  # Finite interface deliveries, distinct from computed.
         return value
 
     def transition(self, mass, tick, future):
@@ -472,11 +473,16 @@ def qualify_case(case, original_files, native_directory, output_directory, budge
     """
     output = Path(output_directory)
     output.mkdir(mode=0o700)  # existing output refuses, no in-function retry
+    parent_fd = os.open(output.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(parent_fd)
+    finally:
+        os.close(parent_fd)
     counters = {"files": 0, "bytes": 0}
     result = {"case": case, "status": "STARTED", "completed_states": [],
-              "reference85_attempted": 0, "reference85_returned": 0,
-              "reference_budget_attempted": 0, "reference_budget_returned": 0,
-              "reference_fee_attempted": 0, "reference_fee_returned": 0,
+              "reference85_attempted": 0, "reference85_returned": 0, "reference85_qualified": 0,
+              "reference_budget_attempted": 0, "reference_budget_returned": 0, "reference_budget_qualified": 0,
+              "reference_fee_attempted": 0, "reference_fee_returned": 0, "reference_fee_qualified": 0,
               "current": None, "pending": None, "error": None,
               "selected_slot_capsule_semantics": True,
               "original_table_key_constructor_equivalence": False,
@@ -486,7 +492,7 @@ def qualify_case(case, original_files, native_directory, output_directory, budge
         if len(raw) > FILE_CAP or counters["bytes"] + len(raw) > TOTAL_CAP or counters["files"] >= 16:
             raise ReferenceFailure("REFERENCE_RETENTION_CAP")
         with open(output / name, "xb") as f:
-            f.write(raw)
+            written = f.write(raw)
             f.flush()
             os.fsync(f.fileno())
         fd = os.open(output, os.O_RDONLY | os.O_DIRECTORY)
@@ -494,6 +500,8 @@ def qualify_case(case, original_files, native_directory, output_directory, budge
             os.fsync(fd)
         finally:
             os.close(fd)
+        if written != len(raw):
+            raise ReferenceFailure("REFERENCE_SHORT_WRITE")
         counters["files"] += 1
         counters["bytes"] += len(raw)
     def compare_return(got, expected, success):
@@ -531,13 +539,14 @@ def qualify_case(case, original_files, native_directory, output_directory, budge
             result["pending"] = {"phase": "BUILD_REFERENCE_INPUTS"}
             calc = Calculator(case, c, budget)
             expected = calc.calculate()
+            result["reference85_returned"] += 1
             result["pending"] = expected
             save(name + ".reference.json", expected)
             same(expected["complete"], True, "REFERENCE_COMPLETE")
             same((expected["attempted"], expected["returned"]), (expected_calls, expected_calls), "REFERENCE_CENSUS")
             got = load_native(native_root / name / "RETURN.json")
             compare_return(got, expected, True)
-            result["reference85_returned"] += 1
+            result["reference85_qualified"] += 1
             result["completed_states"].append(name)
             result["pending"] = None
             budget()
@@ -548,6 +557,7 @@ def qualify_case(case, original_files, native_directory, output_directory, budge
             same((native_root / "A_budget_refusal" / "CAPSULE.bin").read_bytes(),
                  root[:F.CONTROLLER_OFFSET] + F.controller_bytes(c), "BUDGET_CONTROLLER")
             expected = Calculator(case, c, budget, operation_limit=953).calculate()
+            result["reference_budget_returned"] += 1
             result["pending"] = expected
             save("A_budget_refusal.reference.json", expected)
             same((expected["error"], expected["attempted"], expected["returned"]),
@@ -555,7 +565,7 @@ def qualify_case(case, original_files, native_directory, output_directory, budge
             got = load_native(native_root / "A_budget_refusal" / "RETURN.json")
             compare_return(got, expected, False)
             same(got["error"], "RN(OperationBudget)", "NATIVE_BUDGET_TYPE")
-            result["reference_budget_returned"] += 1
+            result["reference_budget_qualified"] += 1
             result["pending"] = None
         else:
             result["current"] = "B_homogeneous_refusal"
@@ -571,6 +581,8 @@ def qualify_case(case, original_files, native_directory, output_directory, budge
         result["reference_fee_attempted"] += 1
         result["pending"] = {}
         expected_fee = fee_reference(case, result["pending"])
+        result["reference_fee_returned"] += 1
+        result["pending"] = expected_fee
         save("FEE.reference.json", expected_fee)
         got = load_native(native_root / "fee" / "RETURN.json")
         same(got["complete"], True, "FEE_COMPLETE")
@@ -582,7 +594,7 @@ def qualify_case(case, original_files, native_directory, output_directory, budge
         same([got[k] for k in ("outer_attempted", "outer_returned", "rn_attempted", "rn_returned",
                               "nested_exact_attempted", "nested_exact_returned")],
              [36, 36, 6, 6, 18, 18], "FEE_CENSUS")
-        result["reference_fee_returned"] += 1
+        result["reference_fee_qualified"] += 1
         result["pending"] = None
         p_after = profile()
         save("REFERENCE_PROFILE_AFTER.json", p_after)

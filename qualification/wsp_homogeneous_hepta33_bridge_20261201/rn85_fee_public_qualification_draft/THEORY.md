@@ -194,6 +194,22 @@ capacity items. Runtime I/O failures, kill/abort and incomplete cleanup require
 the unified owner's failure handling; unreturned process memory is not promised
 recoverable and no control is replayed.
 
+### Observed returns and qualified results
+
+An observed native Ok advances its returned counter immediately, before retention
+or any identity, word or census gate. A separate qualified counter advances only
+after those gates. The independent reference likewise counts calculate() and
+fee_reference() returns before saving or comparing with native output. Thus a
+post-return mismatch cannot erase already completed work. Inside Calculator,
+computed and primitive_counts count a host result after its raw word is saved
+and before the finite gate; returned counts finite interface deliveries. The
+fixed finite cases retain exactly their declared successful operation census.
+
+The fresh extras directory is fsynced in its parent before use. Each save retains
+and fsyncs the actual file and directory, then requires written==len(raw) before
+advancing completed-file/byte counters. A short file is a retained failure prefix,
+not a completed output; no truncation, overwrite or retry is introduced.
+
 ## Integration still pending
 
 These sources expose no main and no workflow. The peer's one standalone probe

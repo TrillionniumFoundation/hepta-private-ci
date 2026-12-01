@@ -19,10 +19,10 @@ type Result<T> = core::result::Result<T, String>;
 
 #[derive(Clone, Debug, Default)]
 pub struct ExtrasSummary {
-    pub success85_attempted: u64, pub success85_returned: u64,
+    pub success85_attempted: u64, pub success85_returned: u64, pub success85_qualified: u64,
     pub budget_refusal_attempted: u64, pub budget_refusal_observed: u64,
     pub homogeneous_refusal_attempted: u64, pub homogeneous_refusal_observed: u64,
-    pub fee_attempted: u64, pub fee_returned: u64,
+    pub fee_attempted: u64, pub fee_returned: u64, pub fee_qualified: u64,
     pub capsule_encodes: u64, pub capsule_decodes_attempted: u64,
     pub capsule_decodes_returned: u64, pub path_edges_inspected: u64,
     pub literal_attempted: u64, pub literal_returned: u64,
@@ -93,9 +93,10 @@ fn require(ok: bool, label: &str) -> Result<()> {
 fn summary_json(s: &ExtrasSummary) -> String {
     let pairs = [
         ("success85_attempted", s.success85_attempted), ("success85_returned", s.success85_returned),
+        ("success85_qualified", s.success85_qualified),
         ("budget_refusal_attempted", s.budget_refusal_attempted), ("budget_refusal_observed", s.budget_refusal_observed),
         ("homogeneous_refusal_attempted", s.homogeneous_refusal_attempted), ("homogeneous_refusal_observed", s.homogeneous_refusal_observed),
-        ("fee_attempted", s.fee_attempted), ("fee_returned", s.fee_returned),
+        ("fee_attempted", s.fee_attempted), ("fee_returned", s.fee_returned), ("fee_qualified", s.fee_qualified),
         ("capsule_encodes", s.capsule_encodes), ("capsule_decodes_attempted", s.capsule_decodes_attempted),
         ("capsule_decodes_returned", s.capsule_decodes_returned), ("path_edges_inspected", s.path_edges_inspected),
         ("represent85_literal_attempted", s.literal_attempted), ("represent85_literal_returned", s.literal_returned),
@@ -207,6 +208,7 @@ fn success(
     let mut work = rn::Work::new(14_217, 64_000_000).map_err(|e| format!("{e:?}"))?;
     s.success85_attempted += 1;
     let result = repr::represent85(repr::Input85::SourceLaw(&law), &mut work, &mut prefix);
+    if result.is_ok() { s.success85_returned += 1; }
     s.literal_attempted += work.attempted; s.literal_returned += work.returned;
     let error = result.as_ref().err().map(|e| format!("{e:?}"));
     // Complete returned vectors, errors and native Work precede all assertions.
@@ -216,7 +218,7 @@ fn success(
         && work.returned == spec.scalar_calls
         && value.words() == prefix.trace().candidate85_words.as_ref().ok_or("NO_85_RETURN")?
         && core::ptr::eq(value.originating_law(), &law), "SUCCESS85_RETURN_CENSUS")?;
-    s.success85_returned += 1;
+    s.success85_qualified += 1;
     Ok(())
 }
 fn budget_refusal(
@@ -278,6 +280,7 @@ fn fee_once(case: &str, law: &LawCapsule33, output: &Path, s: &mut ExtrasSummary
     let mut prefix = fee::Prefix::default();
     s.fee_attempted += 1;
     let result = fee::certify(law, &mut budget, &mut prefix);
+    if result.is_ok() { s.fee_returned += 1; }
     save(&dir.join("PREFIX.debug.txt"), format!("{prefix:#?}\n").as_bytes(), s)?;
     save(&dir.join("BUDGET.debug.txt"), format!("{budget:#?}\n").as_bytes(), s)?;
     let decision = prefix.decision.map_or_else(|| "null".into(), |d| quoted(&format!("{d:?}")));
@@ -302,7 +305,7 @@ fn fee_once(case: &str, law: &LawCapsule33, output: &Path, s: &mut ExtrasSummary
         && budget.literal.attempted == 6 && budget.literal.returned == 6
         && budget.literal.exact.operations_attempted == 18 && budget.literal.exact.operations_returned == 18,
         "FEE_FIXED_EXPECTATION_CENSUS")?;
-    s.fee_returned += 1; Ok(())
+    s.fee_qualified += 1; Ok(())
 }
 
 /// Called only after the one same-case compile/evaluate/wire is durable.
@@ -326,8 +329,8 @@ pub fn run_extras(
         if case_name == CASE_A { budget_refusal(root_capsule, law, program, &dir, &mut s)?; }
         else { homogeneous_refusal(chart, &dir, &mut s)?; }
         fee_once(case_name, law, &dir, &mut s)?;
-        require(s.success85_attempted == 3 && s.success85_returned == 3
-            && s.fee_attempted == 1 && s.fee_returned == 1, "COMPLETE_FIXED_CALL_LIST")?;
+        require(s.success85_attempted == 3 && s.success85_returned == 3 && s.success85_qualified == 3
+            && s.fee_attempted == 1 && s.fee_returned == 1 && s.fee_qualified == 1, "COMPLETE_FIXED_CALL_LIST")?;
         s.complete = true;
         Ok(())
     })();
