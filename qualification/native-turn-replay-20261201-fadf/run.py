@@ -16,7 +16,7 @@ import time
 from report import checked_pins, original_report, require
 
 HERE = Path(__file__).resolve().parent
-PRODUCT = "e978f1f51a70073cf0c6a3fce5f545b6014031bd"
+PRODUCT = "9a80492efa038559d6817d8f428cb0039046f550"
 FORMAT_BASE = "343cbf11238db2a320bbbe7f34df92bd3614bf98"
 TMP_COMMIT = "ab037520e7eec04f6fbb6e457dcd866f832194a4"
 TMP_PINS = {

@@ -2,7 +2,7 @@
 
 ## Source and scope
 
-The product source is commit `e978f1f51a70073cf0c6a3fce5f545b6014031bd`.
+The product source is commit `9a80492efa038559d6817d8f428cb0039046f550`.
 It descends from the exact integration of native Cell source
 `343cbf11238db2a320bbbe7f34df92bd3614bf98` and native observed-turn source
 `88b0cfd71964f40e41a143bde6902008782036e3`, followed by the Memory bridge and
@@ -84,9 +84,32 @@ exclude checkout/tool setup, do not measure every persistent daemon, and are
 not proof of paid useful work, model learning, throughput, or speedup. No final
 panel, new teacher data, model selection, or adoption is performed here.
 
-## Status before this new qualification runs
+## Actual first failure and corrected source
 
-The source is formatted and peer-reviewed. The dependency preparation above is
-complete. Native compilation, original package tests, physical Replay execution
-and Clippy for this bridge source are **not yet observed**. A draft branch and
-this protocol do not make the source ready for integration.
+The original qualification at `6d8c722489c7fd3ba2464c7dbe097f7a9434fa75`,
+run `46592632042`, failed on both Ubuntu (`142453959425`) and macOS
+(`142453959177`). Both source CLI/issuer builds completed successfully. The
+complete seven-package command then failed during test compilation with three
+`E0599` errors: the new unit and physical fixtures called `HeptaFleetRoot.agent`,
+but the actual API is `HeptaFleetRoot.layout().agent`. No nextest cases ran,
+no JUnit test result was produced, and no physical Replay pass is claimed.
+Both original temporary-root control suites passed, and both owned roots cleaned.
+
+The original artifacts remain identified as Ubuntu `15461417042`, 109,893 bytes,
+SHA-256 `1a5a9c85ba763855e6e2f747cdafe067a0dab5bb772d1f2f67914920cab8d209`,
+and macOS `15460899388`, 107,450 bytes,
+SHA-256 `2e4cdba8c08262a4b038a42aa05fba4399affe3d734247d16b711e9e9b2188e0`.
+Independent readback checked all 20 manifest entries and 501 actual Git source
+hashes in each original archive; source remained unchanged. These are retained
+compile-stage failures, not successful native qualifications.
+
+Source correction `0bcb7f6da842d7a1e7f38c9214b7bba14e93b13a` repairs the two
+unit calls in the source stage. Product `9a80492efa038559d6817d8f428cb0039046f550`
+integrates that correction and repairs the physical call. Only the three path
+construction calls changed; production behavior, assertions, dependencies,
+thresholds, package scope and time budgets are unchanged. The runner and source
+pins now name this new exact product epoch. There is no retry of the old head.
+
+Corrected-source format preparation is complete. Its original package tests,
+physical Replay execution and Clippy are **not yet observed**. A draft branch
+and this protocol do not make the source ready for integration.
