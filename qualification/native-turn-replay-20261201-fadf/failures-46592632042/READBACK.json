@@ -1,0 +1,277 @@
+{
+  "status": "failed",
+  "same_original_attempt": true,
+  "rows": [
+    {
+      "platform": "ubuntu-24.04",
+      "run": 46592632042,
+      "job": 142453959425,
+      "artifact": 15461417042,
+      "source": "6d8c722489c7fd3ba2464c7dbe097f7a9434fa75",
+      "tree": "9ec9a1109a56936999535614c91e71308b6e05f0",
+      "members": 22,
+      "manifest_verified": 20,
+      "exact_git_source_files_verified": 501,
+      "commands": [
+        {
+          "argv": [
+            "just",
+            "fmt",
+            "--check",
+            "--base",
+            "343cbf11238db2a320bbbe7f34df92bd3614bf98"
+          ],
+          "child_cpu_seconds": 0.9542169999999999,
+          "exit_code": 0,
+          "name": "preflight-format",
+          "wall_seconds": 1.1161392489999997
+        },
+        {
+          "argv": [
+            "cargo",
+            "build",
+            "--locked",
+            "-p",
+            "codex-cli",
+            "--bin",
+            "codex",
+            "-p",
+            "codex-hepta-infer-worker-host",
+            "--bin",
+            "test_final_use_issuer"
+          ],
+          "child_cpu_seconds": 1188.409948,
+          "exit_code": 0,
+          "name": "fixture-binaries",
+          "wall_seconds": 612.227938144
+        },
+        {
+          "argv": [
+            "/usr/bin/python3",
+            "-c",
+            "import subprocess,sys; f=open(sys.argv[1],'xb'); sys.exit(subprocess.call(sys.argv[2:],stdout=f))",
+            "/home/runner/work/_temp/native-turn-replay/CARGO_METADATA.json",
+            "cargo",
+            "metadata",
+            "--locked",
+            "--no-deps",
+            "--format-version=1"
+          ],
+          "child_cpu_seconds": 0.16369900000012194,
+          "exit_code": 0,
+          "name": "cargo-metadata",
+          "wall_seconds": 0.16430967799999507
+        },
+        {
+          "argv": [
+            "just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-hepta-neuron",
+            "-p",
+            "codex-hepta-agentd",
+            "-p",
+            "codex-skills-extension",
+            "-p",
+            "codex-utils-pty",
+            "-p",
+            "codex-http-client",
+            "-p",
+            "codex-hepta-infer-worker-host",
+            "-p",
+            "codex-hepta-memory",
+            "--test-threads",
+            "2",
+            "--retries",
+            "0"
+          ],
+          "child_cpu_seconds": 892.4950809999998,
+          "exit_code": 101,
+          "name": "all-seven-original-packages",
+          "wall_seconds": 433.890536655
+        }
+      ],
+      "test_stage": "compile failure; zero nextest test execution",
+      "errors": [
+        "error[E0599]: no method named `agent` found for struct `HeptaFleetRoot` in the current scope",
+        "error[E0599]: no method named `agent` found for struct `HeptaFleetRoot` in the current scope",
+        "error[E0599]: no method named `agent` found for struct `HeptaFleetRoot` in the current scope"
+      ],
+      "owned_temp_controls_passed": 8,
+      "temporary_root": {
+        "cleaned": true,
+        "cleanup_error": null,
+        "created": {
+          "device": 2049,
+          "inode": 4752785,
+          "mode": "0o700",
+          "path": "/tmp/hc-_elo6xz0",
+          "path_bytes": 16,
+          "uid": 1001
+        },
+        "parent": {
+          "canonical": true,
+          "mode": "0o1777",
+          "path": "/tmp"
+        },
+        "root_exists": false
+      },
+      "source_unchanged": true,
+      "fixture_binaries": {
+        "codex": {
+          "bytes": 560146344,
+          "path": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/codex",
+          "sha256": "ab8c9eb45f614710ae46b79c1d8b506aa8d73fd8bb3a7beb5bb05881ab426742"
+        },
+        "test_final_use_issuer": {
+          "bytes": 510480,
+          "path": "/home/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/test_final_use_issuer",
+          "sha256": "5d690fd11b800d1d4eaca8b905b49c00590e9be088156a7f26ea095185939f96"
+        }
+      },
+      "original_exception": {
+        "message": "complete original package command failed",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/subject/qualification/native-turn-replay-20261201-fadf/run.py\", line 162, in run\n    require(code == 0, \"complete original package command failed\")\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/subject/qualification/native-turn-replay-20261201-fadf/report.py\", line 19, in require\n    raise ValueError(message)\nValueError: complete original package command failed\n",
+        "type": "ValueError"
+      },
+      "original_zip_sha256": "1a5a9c85ba763855e6e2f747cdafe067a0dab5bb772d1f2f67914920cab8d209"
+    },
+    {
+      "platform": "macos-15",
+      "run": 46592632042,
+      "job": 142453959177,
+      "artifact": 15460899388,
+      "source": "6d8c722489c7fd3ba2464c7dbe097f7a9434fa75",
+      "tree": "9ec9a1109a56936999535614c91e71308b6e05f0",
+      "members": 22,
+      "manifest_verified": 20,
+      "exact_git_source_files_verified": 501,
+      "commands": [
+        {
+          "argv": [
+            "just",
+            "fmt",
+            "--check",
+            "--base",
+            "343cbf11238db2a320bbbe7f34df92bd3614bf98"
+          ],
+          "child_cpu_seconds": 0.471076,
+          "exit_code": 0,
+          "name": "preflight-format",
+          "wall_seconds": 1.571383333
+        },
+        {
+          "argv": [
+            "cargo",
+            "build",
+            "--locked",
+            "-p",
+            "codex-cli",
+            "--bin",
+            "codex",
+            "-p",
+            "codex-hepta-infer-worker-host",
+            "--bin",
+            "test_final_use_issuer"
+          ],
+          "child_cpu_seconds": 1510.5423700000001,
+          "exit_code": 0,
+          "name": "fixture-binaries",
+          "wall_seconds": 825.3048315
+        },
+        {
+          "argv": [
+            "/opt/homebrew/opt/python@3.15/bin/python3.15",
+            "-c",
+            "import subprocess,sys; f=open(sys.argv[1],'xb'); sys.exit(subprocess.call(sys.argv[2:],stdout=f))",
+            "/Users/runner/work/_temp/native-turn-replay/CARGO_METADATA.json",
+            "cargo",
+            "metadata",
+            "--locked",
+            "--no-deps",
+            "--format-version=1"
+          ],
+          "child_cpu_seconds": 0.3943520000001115,
+          "exit_code": 0,
+          "name": "cargo-metadata",
+          "wall_seconds": 0.7922121249999918
+        },
+        {
+          "argv": [
+            "just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-hepta-neuron",
+            "-p",
+            "codex-hepta-agentd",
+            "-p",
+            "codex-skills-extension",
+            "-p",
+            "codex-utils-pty",
+            "-p",
+            "codex-http-client",
+            "-p",
+            "codex-hepta-infer-worker-host",
+            "-p",
+            "codex-hepta-memory",
+            "--test-threads",
+            "2",
+            "--retries",
+            "0"
+          ],
+          "child_cpu_seconds": 1220.1921069999999,
+          "exit_code": 101,
+          "name": "all-seven-original-packages",
+          "wall_seconds": 605.147910625
+        }
+      ],
+      "test_stage": "compile failure; zero nextest test execution",
+      "errors": [
+        "error[E0599]: no method named `agent` found for struct `HeptaFleetRoot` in the current scope",
+        "error[E0599]: no method named `agent` found for struct `HeptaFleetRoot` in the current scope",
+        "error[E0599]: no method named `agent` found for struct `HeptaFleetRoot` in the current scope"
+      ],
+      "owned_temp_controls_passed": 8,
+      "temporary_root": {
+        "cleaned": true,
+        "cleanup_error": null,
+        "created": {
+          "device": 16777228,
+          "inode": 3600300,
+          "mode": "0o700",
+          "path": "/private/tmp/hc-35dt1_vs",
+          "path_bytes": 24,
+          "uid": 501
+        },
+        "parent": {
+          "canonical": true,
+          "mode": "0o1777",
+          "path": "/private/tmp"
+        },
+        "root_exists": false
+      },
+      "source_unchanged": true,
+      "fixture_binaries": {
+        "codex": {
+          "bytes": 517504464,
+          "path": "/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/codex",
+          "sha256": "8502e101f92df9720e27136b7a7324a4a7cbf44fc15375c5e1bdbc1fd199ec6a"
+        },
+        "test_final_use_issuer": {
+          "bytes": 451344,
+          "path": "/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/codex-rs/target/debug/test_final_use_issuer",
+          "sha256": "a912d7e3fdf0b79cccba07debc0c0f63a7448ec450d6d5fb797355d8a0b46f7c"
+        }
+      },
+      "original_exception": {
+        "message": "complete original package command failed",
+        "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/qualification/native-turn-replay-20261201-fadf/run.py\", line 162, in run\n    require(code == 0, \"complete original package command failed\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/hepta-private-ci/hepta-private-ci/subject/qualification/native-turn-replay-20261201-fadf/report.py\", line 19, in require\n    raise ValueError(message)\nValueError: complete original package command failed\n",
+        "type": "ValueError"
+      },
+      "original_zip_sha256": "2e4cdba8c08262a4b038a42aa05fba4399affe3d734247d16b711e9e9b2188e0"
+    }
+  ],
+  "scientific_training_or_final_execution": false
+}

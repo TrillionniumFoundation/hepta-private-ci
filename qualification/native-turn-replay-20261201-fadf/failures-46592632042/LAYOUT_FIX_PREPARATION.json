@@ -1,0 +1,38 @@
+{
+  "native_qualification": "NOT_RUN; preceding epoch failed in test compilation",
+  "records": [
+    {
+      "name": "layout-fix-format",
+      "argv": [
+        "just",
+        "fmt",
+        "--base",
+        "343cbf11238db2a320bbbe7f34df92bd3614bf98"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.5047140670012595
+    },
+    {
+      "name": "layout-fix-format-check",
+      "argv": [
+        "just",
+        "fmt",
+        "--check",
+        "--base",
+        "343cbf11238db2a320bbbe7f34df92bd3614bf98"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.24885971799994877
+    },
+    {
+      "name": "layout-fix-diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.02444733099946461
+    }
+  ]
+}

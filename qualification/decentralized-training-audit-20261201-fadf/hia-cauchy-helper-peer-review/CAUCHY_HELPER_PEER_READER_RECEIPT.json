@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.cauchy-peer-reader-preparation.v2",
+  "reader_git_blob": "7c96ea0ff9e8e8d91f439c181f5a592885e36eaf",
+  "reader_sha256": "893c77f60673d58c325434c69774196e6670270c3f849c733d339be26f5c746c",
+  "prior_reader_git_blob": "ecf32a34dea9b54cc2d48306eac6971172263a04",
+  "original_result_git_blob": "61477b3feb617e69f3435718df2155e5e694c0cc",
+  "original_result_unchanged": true,
+  "results": [
+    {
+      "name": "checked",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/fadf42de35d0/native-replay-evidence/cauchy_helper_peer_readback.py",
+        "/workspace/scratch/fadf42de35d0/cauchy-helper-evidence-source/qualification/hia-cauchy-helper-evidence-20261201-fadf",
+        "--output",
+        "/workspace/scratch/fadf42de35d0/native-replay-evidence/CAUCHY_HELPER_PEER_RECHECK.json"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.2354129430004832,
+      "output_created": true,
+      "stdout_sha256": "f95d7299f7aa162833fbdb35be6d7b611a6f0573885339fbbdd5d76e5c6461e4",
+      "stderr": ""
+    },
+    {
+      "name": "optimized-refusal",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-O",
+        "/workspace/scratch/fadf42de35d0/native-replay-evidence/cauchy_helper_peer_readback.py",
+        "/workspace/scratch/fadf42de35d0/cauchy-helper-evidence-source/qualification/hia-cauchy-helper-evidence-20261201-fadf",
+        "--output",
+        "/workspace/scratch/fadf42de35d0/native-replay-evidence/CAUCHY_HELPER_PEER_OPTIMIZED_MUST_NOT_EXIST.json"
+      ],
+      "returncode": 1,
+      "wall_seconds": 0.15773421400081133,
+      "output_created": false,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "Assertions must remain enabled for this artifact-only peer reader.\n"
+    }
+  ],
+  "science_runner_executed": false,
+  "model_execution": false,
+  "original_archive_modified": false
+}
