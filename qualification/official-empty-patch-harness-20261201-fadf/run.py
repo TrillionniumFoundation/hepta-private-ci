@@ -118,6 +118,8 @@ def main():
         require(result["actual_supervisor_returncode"]==0
                 and result["execution"]["status"]=="EXPECTED_EMPTY_BASELINE_OBSERVED",
                 "one actual empty-patch baseline must meet the frozen complete-panel gate")
+        require(result["code_custody"]["status"]=="OBSERVED_CODE_BYTES_BOUND",
+                "all three actual loaded-code reports are required for qualification")
         commands.run("blob-policy",[sys.executable,"scripts/check_blob_size.py","--base",BASE,"--head","HEAD",
                      "--allowlist",".github/blob-size-allowlist.txt"],REPOSITORY)
         actual_fmt = commands.run("final-format",["just","fmt","--base",BASE],REPOSITORY/"codex-rs")

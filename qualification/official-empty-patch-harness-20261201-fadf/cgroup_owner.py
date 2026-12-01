@@ -30,6 +30,7 @@ class CgroupOwner:
         self.creation_confirmed = False
         self.parent_identity = None
         self.unit_generation = None
+        self.slice_generation = None
         self.pidfd = None
         self.before = None
         self.binding = None
@@ -53,11 +54,15 @@ class CgroupOwner:
     def start(self):
         require(Path("/sys/fs/cgroup/cgroup.controllers").is_file(), "real unified cgroup-v2 filesystem")
         require(not self.path.exists(), "new parent namespace only")
-        for index, unit in enumerate([self.slice, self.service]):
-            raw = self.commands.run("unit-before-"+str(index),
-                    ["systemctl","show",unit,"--property=LoadState","--value"],
-                    self.directory, accepted=(0,1))
-            require(raw.strip()==b"not-found", "do not adopt an existing unit")
+        # Listing existing units does not load an implicit slice as `show` can.
+        # Absence is a precondition, never proof of ownership or permission to adopt.
+        for name, verb in [("loaded-unit-inventory", "list-units"),
+                           ("unit-file-inventory", "list-unit-files")]:
+            raw = self.commands.run(name,
+                    ["systemctl",verb,"--all","--full","--plain","--no-legend","--no-pager",
+                     self.slice,self.service], self.directory)
+            require(raw.strip()==b"", "do not adopt an existing unit or unit file")
+        require(not self.path.exists(), "parent still absent before creation intent")
         save_json(self.directory / "CREATE_INTENT.json", {"slice":self.slice,"service":self.service,
                   "holder_executable":"/usr/bin/true","attempt":1})
         self.creation_intended = True
@@ -70,20 +75,37 @@ class CgroupOwner:
         for index in range(20):
             raw = self.commands.run("holder-state-"+str(index), ["systemctl","show",self.service,
                 "--property=ActiveState","--property=SubState","--property=ControlGroup",
-                "--property=InvocationID"], self.directory,timeout=2)
+                "--property=InvocationID","--property=Slice","--property=Requires",
+                "--property=After"], self.directory,timeout=2)
             properties = dict(line.split("=",1) for line in raw.decode().splitlines())
             if properties.get("ActiveState")=="active" and properties.get("SubState")=="exited":
-                require(properties.get("ControlGroup")=="/"+self.slice+"/"+self.service,
-                        "actual persistent holder belongs to exact parent")
+                require(properties.get("Slice")==self.slice
+                        and self.slice in properties.get("Requires","").split()
+                        and self.slice in properties.get("After","").split(),
+                        "actual active holder requires and follows the exact parent")
+                # systemd can prune the exited service cgroup; the active slice is the meter.
+                require(properties.get("ControlGroup") in {"", "/"+self.slice+"/"+self.service},
+                        "holder cgroup is pruned or belongs to the exact parent")
                 require(re.fullmatch(r"[0-9a-f]{32}",properties.get("InvocationID","")) is not None
                         and properties["InvocationID"]!="0"*32,
                         "actual systemd invocation generation")
+                parent_raw = self.commands.run("parent-state",["systemctl","show",self.slice,
+                    "--property=ActiveState","--property=SubState","--property=ControlGroup",
+                    "--property=InvocationID"],self.directory,timeout=2)
+                parent = dict(line.split("=",1) for line in parent_raw.decode().splitlines())
+                require(parent.get("ActiveState")=="active" and parent.get("SubState")=="active"
+                        and parent.get("ControlGroup")=="/"+self.slice,
+                        "actual active slice owns the exact metered cgroup")
+                require(re.fullmatch(r"[0-9a-f]{32}",parent.get("InvocationID","")) is not None
+                        and parent["InvocationID"]!="0"*32,"actual slice invocation generation")
                 self.unit_generation = properties["InvocationID"]
+                self.slice_generation = parent["InvocationID"]
                 stat = self.path.stat()
                 self.parent_identity = (stat.st_dev,stat.st_ino)
                 save_json(self.directory/"ACTUAL_PARENT_OWNER.json",{"creation_command_returned_zero":True,
                     "invocation_id":self.unit_generation,"device":stat.st_dev,"inode":stat.st_ino,
-                    "service":self.service,"parent":str(self.path)})
+                    "slice_invocation_id":self.slice_generation,"service_properties":properties,
+                    "slice_properties":parent,"service":self.service,"parent":str(self.path)})
                 ready = True
                 break
             time.sleep(0.1)
@@ -169,6 +191,13 @@ class CgroupOwner:
                 raw = self.commands.run("unit-before-release",["systemctl","show",self.service,
                     "--property=InvocationID","--value"],self.directory,timeout=2)
                 require(raw.decode().strip()==self.unit_generation,"same owned unit generation")
+                raw = self.commands.run("parent-before-release",["systemctl","show",self.slice,
+                    "--property=ActiveState","--property=ControlGroup","--property=InvocationID"],
+                    self.directory,timeout=2)
+                parent = dict(line.split("=",1) for line in raw.decode().splitlines())
+                require(parent.get("InvocationID")==self.slice_generation
+                        and parent.get("ControlGroup")=="/"+self.slice
+                        and parent.get("ActiveState")=="active","same active owned slice generation")
                 require(numbers((self.path/"cgroup.events").read_bytes()).get("populated")==0,
                         "do not remove parent while workload remains")
                 self.commands.run("release-parent",["sudo","-n","systemctl","stop",self.service,self.slice],
