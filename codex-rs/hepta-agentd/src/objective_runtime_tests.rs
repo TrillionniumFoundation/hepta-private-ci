@@ -266,3 +266,23 @@ fn recovered_authentication_rejects_revoked_and_stale_owner_trust() {
             .expect("stale authentication")
     );
 }
+
+#[test]
+fn frozen_credit_preview_requires_a_final_admitting_disposition() {
+    use crate::AgentdIntelligenceAdmittedOutcomeV1;
+    use crate::intuition_policy_service::finish_canonical_admission;
+
+    for outcome in [
+        AgentdIntelligenceAdmittedOutcomeV1::Abstained,
+        AgentdIntelligenceAdmittedOutcomeV1::SlowPath,
+    ] {
+        let admission = finish_canonical_admission(Ok(outcome), None).expect("development outcome");
+        assert!(!permits_frozen_credit_preview(admission.disposition()));
+    }
+    for nonadmitted in ["explicit_abstain", "unknown_future_disposition"] {
+        assert!(!permits_frozen_credit_preview(nonadmitted));
+    }
+    for admitted in ["compiled", "canonical_ready"] {
+        assert!(permits_frozen_credit_preview(admitted));
+    }
+}

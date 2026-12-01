@@ -359,14 +359,17 @@ impl ObjectiveRuntimeHost {
             publication_digest: published.publication.record_digest.to_string(),
             chain_digest: published.publication.chain_digest.to_string(),
             disposition: disposition.to_string(),
-            frozen_credit_preview_v1: match record.disposition {
-                RunStartObjectiveDispositionV1::Compiled => frozen_credit_preview_v1,
-                RunStartObjectiveDispositionV1::ExplicitAbstain => None,
-            },
+            frozen_credit_preview_v1: frozen_credit_preview_v1
+                .filter(|_| permits_frozen_credit_preview(disposition)),
             idempotent: published.publication.disposition
                 == RunStartAppendDisposition::IdempotentReplay,
         }))
     }
+}
+
+/// The final canonical decision can abstain or defer an already compiled objective.
+fn permits_frozen_credit_preview(disposition: &str) -> bool {
+    matches!(disposition, "compiled" | "canonical_ready")
 }
 
 fn objective_payload(
