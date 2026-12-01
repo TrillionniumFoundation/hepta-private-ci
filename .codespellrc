@@ -1,6 +1,8 @@
 [codespell]
 # Ref: https://github.com/codespell-project/codespell#using-a-config-file
-skip = .git*,vendor,third_party,*-lock.yaml,*.lock,.codespellrc,*test.ts,*.jsonl,frame*.txt,*.snap,*.snap.new
+skip = .git*,vendor,third_party,*-lock.yaml,*.lock,.codespellrc,*test.ts,*.jsonl,frame*.txt,*.snap,*.snap.new,*.npz.part[0-9]*,*.zip.part[0-9]*,*.gz.part[0-9]*,*.zlib
 check-hidden = true
-ignore-regex = ^\s*"image/\S+": ".*|\b(afterAll)\b
+# Long quoted base64/base85 values are immutable binary payloads, not prose.
+# Keep their surrounding code and all ordinary strings in the spelling scan.
+ignore-regex = ^\s*"image/\S+": ".*|\b(afterAll)\b|["'][A-Za-z0-9!#$%&()*+\-;<=>?@^_`{|}~/]{128,}["']
 ignore-words-list = ratatui,ser,iTerm,iterm2,iterm,te,TE,PASE,SEH,disjointness
