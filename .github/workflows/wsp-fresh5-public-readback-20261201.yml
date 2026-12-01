@@ -1,0 +1,27 @@
+name: Fresh5 original public artifact readback once
+on:
+  push:
+    branches:
+      - research/wsp-fixed48-fresh5-readback-20261201-4cbd
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: fresh5-original-readback-20261201-4cbd
+  cancel-in-progress: false
+jobs:
+  readback:
+    if: ${{ github.run_number == 1 && github.run_attempt == 1 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: One whole original ZIP and all member CRC and SHA
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          umask 077
+          python3 -B qualification/wsp_fixed48_fresh5_20261201/readback_original.py
