@@ -9,7 +9,11 @@ permissions:
   contents: read
 jobs:
   exact-public-mechanism:
-    if: github.run_attempt == 1
+    if: >-
+      github.run_number == 1 && github.run_attempt == 1 &&
+      github.repository == 'TrillionniumFoundation/hepta-private-ci' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'research/wsp-first-hit-memory-rust-20261201-4cbd'
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:

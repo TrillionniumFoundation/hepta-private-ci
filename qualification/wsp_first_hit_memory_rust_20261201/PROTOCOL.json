@@ -166,10 +166,11 @@
     "unknown_no_retry": true
   },
   "qualification": {
-    "ci_wrapper_review_pending": true,
+    "ci_wrapper_review_pending": false,
     "final_GO_required": true,
     "new_compilation_count": 0,
     "new_scientific_execution_count": 0,
+    "root_ci_wrapper_static_review": "Root completed ci_once.py, inactive workflow and protocol review; no scientific/ownership P0/P1 found. Only final once-gate metadata narrowing requested.",
     "root_rust_core_static_review": "Complete five-file review of af3ead7: no mathematical/semantic P0/P1."
   },
   "schema": "hepta-first-hit-rust-mechanism-protocol-v1",
@@ -204,7 +205,7 @@
       "sha256": "9bc0f7b69d57c948f9a05f4b87b1303016ec5897c9cfee61a377b69b664ba214"
     }
   },
-  "status": "DRAFT_NOT_RUN",
+  "status": "FROZEN_FOR_ONE_CI_MECHANISM",
   "theory": {
     "bytes": 10218,
     "sha256": "836b735d9e8bef24676001f675cc9fcfc3dfdde8ca4f09f298ee5aa801c34697"
@@ -215,11 +216,22 @@
     "terminal": "NO at zero score"
   },
   "workflow": {
+    "activation": "After final root GO, replace the single FROZEN_PROTOCOL_SHA placeholder with this exact protocol whole SHA, add the active workflow file, and open this one new PR. No scientific code changes.",
     "checkout_commit": "11d5960a326750d5838078e36cf38b85af677262",
     "complete_close_required_before_artifact_upload": true,
     "currently_active": false,
+    "exact_active_workflow_path": ".github/workflows/wsp-first-hit-memory-rust-once.yml",
+    "exact_head_branch": "research/wsp-first-hit-memory-rust-20261201-4cbd",
+    "exact_repository": "TrillionniumFoundation/hepta-private-ci",
+    "inactive_template_with_protocol_placeholder": {
+      "bytes": 5461,
+      "sha256": "29a79be93ef6399bf031698e81ed42811f3e8de2644845c106d6cdbf797ec4aa"
+    },
     "review_template": "workflow.inactive.yml",
-    "trigger_after_GO": "A new PR opened event only; no synchronize trigger; github.run_attempt must be1.",
+    "run_attempt_must_equal": 1,
+    "run_number_must_equal": 1,
+    "same_repository_head_required": true,
+    "trigger_after_GO": "Only opened of the fixed same-repository head; run_number1 and run_attempt1. No synchronize trigger and no retry.",
     "upload_artifact_commit": "ea165f8d65b6e75b540449e92b4886f43607fa02"
   }
 }
