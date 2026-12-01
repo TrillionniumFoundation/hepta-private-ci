@@ -1,0 +1,150 @@
+{
+  "schema": "hepta.bundle-planner.public-qualification.v1",
+  "status": "DRAFT_NOT_AUTHORIZED_FOR_EXECUTION",
+  "scientific_identity": "wsp-bundle-planner-public-v1-20261201-4cbd",
+  "method": "frozen-disjoint-parent-relative-absolute-word-patches",
+  "operational_sources": {
+    "src/bundle.rs": {
+      "bytes": 12099,
+      "sha256": "25f0b47fa2b4864a4020683fcabec1ff426e5e380c185df2417d29d71eda872e"
+    },
+    "src/controls.rs": {
+      "bytes": 7938,
+      "sha256": "c196544bd1db780f25dbf61a97dd6c31e8efadaea85e171a6e6c5e6991d10ba1"
+    }
+  },
+  "docs": {
+    "THEORY_REVIEW_ZH.md": {
+      "bytes": 5038,
+      "sha256": "5c91548bd30d599a56f1a03761a46a2304f5e227dceb13947b6c2e40aa0412fb"
+    },
+    "DESIGN.md": {
+      "bytes": 7827,
+      "sha256": "86adcc8360a6e440ef3d3face183731b0d6a865fd2506166ce110ce941d73a94"
+    }
+  },
+  "inputs": {
+    "kind": "source-owned-public-constants-only",
+    "parent_f64_words_hex": [
+      "bff0000000000000",
+      "bff0000000000000",
+      "401c0000000000000"
+    ],
+    "protected": [
+      false,
+      false,
+      true
+    ],
+    "A": [
+      {
+        "index": 0,
+        "before": "bff0000000000000",
+        "after": "3ff0000000000000"
+      }
+    ],
+    "B": [
+      {
+        "index": 1,
+        "before": "bff0000000000000",
+        "after": "3ff0000000000000"
+      }
+    ],
+    "x": [
+      1,
+      2
+    ],
+    "external_inputs": 0
+  },
+  "policy": {
+    "branch_order": [
+      "KEEP",
+      "A",
+      "B",
+      "AB"
+    ],
+    "final_arm": "AB",
+    "recompute_patches": false,
+    "overlap": "reject all overlaps even equal target",
+    "quality_pruning": false,
+    "active_model_access": false,
+    "production_certificate": false,
+    "production_adoption": false,
+    "caller_quality_or_proof_accepted": false,
+    "scope": "The byte plan is conditional on the externally frozen parent/mask. Only the closed synthetic fixture has a quality verifier."
+  },
+  "limits": {
+    "parent_words": 1024,
+    "each_patch_replacements": 128,
+    "total_disjoint_replacements": 256,
+    "branches": 4,
+    "logical_work": 100000,
+    "prefix_bytes_proposed": 262144
+  },
+  "controls": [
+    {
+      "name": "complementarity_and_retention",
+      "fixed_valid_attempts": 1,
+      "expected_complete_branch_evaluations": 4
+    },
+    {
+      "name": "frozen_input_and_budget_gates",
+      "fixed_prepare_refusals": 6,
+      "quality_calls": 0
+    },
+    {
+      "name": "compensation_and_unknown",
+      "fixed_valid_attempts": 4,
+      "expected_complete_branch_evaluations": 10
+    }
+  ],
+  "planned_if_all_sites_reached": {
+    "public_fixture_attempts": 5,
+    "prepare_refusal_subcases": 6,
+    "completed_branch_evaluations": 14,
+    "scalar_network_input_evaluations": 28,
+    "random_draws": 0,
+    "private_models": 0,
+    "old_control_reexecution": 0
+  },
+  "execution_plan": {
+    "status": "DRAFT_OWNER_NOT_IMPLEMENTED_OR_DISPATCHED",
+    "compilations": 1,
+    "control_processes": 1,
+    "compiler": "rustc 1.95.0 proposed, exact executable/image and command pending owner review",
+    "command_shape": [
+      "rustc",
+      "--edition=2021",
+      "-C",
+      "opt-level=0",
+      "src/controls.rs",
+      "-o",
+      "bundle_controls"
+    ],
+    "compile_cpu_seconds": 20,
+    "compile_wall_seconds": 30,
+    "controls_cpu_seconds": 5,
+    "controls_wall_seconds": 8,
+    "whole_cpu_seconds": 30,
+    "whole_wall_seconds": 45,
+    "memory_bytes": 536870912,
+    "stream_bytes": 1048576,
+    "disk_admission_bytes": 67108864,
+    "active_workflow": false
+  },
+  "once_and_cleanup": {
+    "in_memory_same_handle_replay_rejected": true,
+    "durable_cross_process_once_qualified": false,
+    "hard_kill_or_crash_recovery_qualified": false,
+    "known_failure_full_parent_compensation": true,
+    "unknown": "retain original identity and prefix; no restart or fresh identity; read-only reconcile only",
+    "external_owner_must_preclaim_and_measure": true
+  },
+  "status_counts": {
+    "compilations": 0,
+    "controls_executed": 0,
+    "private_inputs_read": 0,
+    "model_calls": 0,
+    "provider_calls": 0
+  },
+  "root_go_required": true
+}

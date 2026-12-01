@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.bundle-theory.peer-review.v1",
+  "review_status": "NO_P0_P1_FOR_STATED_CONDITIONAL_THEORY",
+  "reviewed_root_document": {
+    "basename": "BUNDLE_REPAIR_THEORY_ZH.md",
+    "bytes": 11346,
+    "sha256": "fb1a37b93802bdba06a7da996800c47ce9abfeb2d8853e73e0ca7a3ab13d1ab8",
+    "whole_text_read": true
+  },
+  "source_binding_file": "SOURCE_BINDINGS.json",
+  "scope": "Full root theory and nine immutable author/runtime files; no code execution or actual model evidence.",
+  "findings": [
+    {
+      "id": "PROMPT_VS_HARD_GATE",
+      "severity": "clarification",
+      "resolution": "Keep source prompt recommendation separate from save_edit enforcement; prompt causation unestablished."
+    },
+    {
+      "id": "INTERACTION_THRESHOLD",
+      "severity": "clarification",
+      "resolution": "Joint gain iff I_AB > -(Delta_A + Delta_B); positive interaction is not root-cause identification."
+    },
+    {
+      "id": "PATCH_COMPOSITION",
+      "severity": "design_constraint",
+      "resolution": "v1 fixed disjoint absolute replacements against one parent; no regeneration or sequential dependencies."
+    },
+    {
+      "id": "AUTHORITY_BOUNDARY",
+      "severity": "scope",
+      "resolution": "No new Runtime profile/op or caller certificate; standalone byte planner only."
+    },
+    {
+      "id": "RECOVERY_BOUNDARY",
+      "severity": "scope",
+      "resolution": "In-memory control will not prove durable once-only or hard-interrupt restoration."
+    }
+  ],
+  "independent_math_peer": {
+    "agent": "neuron_audit",
+    "mode": "no-tool hand review",
+    "scope": "ReLU counterexample, composition/read-write dependency distinction, interaction causality limitation",
+    "executions": 0
+  },
+  "actual_executions": 0,
+  "original_private_arrays_read": 0,
+  "old_qualification_replayed": false
+}
