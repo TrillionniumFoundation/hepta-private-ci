@@ -33,6 +33,8 @@ pub struct AgentdObservedObjectiveInputV1 {
 
 impl AgentdObservedObjectiveInputV1 {
     pub fn owner(&self) -> &AgentId { &self.owner }
+    /// Agentd process spawn generation; the record carries its separate current
+    /// supervisor lifecycle generation.
     pub fn generation(&self) -> u64 { self.generation }
     pub fn record(&self) -> &RunStartRecordV1 { &self.record }
     pub fn publication_sequence(&self) -> u64 { self.publication_sequence }
@@ -117,11 +119,12 @@ impl AgentdObjectiveInputOwnerV1 {
     pub(super) fn observe(
         &self,
         identity: &AgentdIdentity,
+        current_generation: u64,
         record: &RunStartRecordV1,
         publication: &RunStartAppendReceipt,
     ) -> Result<CaptureDisposition, AgentdError> {
         self.require_identity(identity)?;
-        if record.snapshot.generation != self.generation
+        if current_generation == 0 || record.snapshot.generation != current_generation
             || record.admission.authority != AuthorityPosture::DENY_ALL
             || record.objective_semantic_bytes.is_empty()
             || record.objective_semantic_bytes.len() > 256 * 1024

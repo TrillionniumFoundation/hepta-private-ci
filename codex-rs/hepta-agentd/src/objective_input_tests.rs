@@ -199,6 +199,8 @@ async fn objective_input_capture_crosses_real_signed_control_and_refuses_forged_
     let captured = owner.get(&id(&valid.body.run_id)).unwrap().unwrap();
     assert_eq!(captured.owner(), &identity.agent_id);
     assert_eq!(captured.generation(), identity.spawn_generation);
+    assert_eq!(captured.record().snapshot.generation, fixture.state.current_generation().unwrap());
+    assert_ne!(captured.generation(), captured.record().snapshot.generation);
     assert_eq!(captured.record().authentication.signed_body_digest,
         Digest32::of_bytes(&serde_json::to_vec(&valid.body).unwrap()));
     assert_eq!(captured.record().runtime_body_digest, digest("runtime"));
