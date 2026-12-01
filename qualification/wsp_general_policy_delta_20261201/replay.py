@@ -2,7 +2,6 @@
 from fractions import Fraction as F
 import gzip
 import hashlib
-import importlib.util
 import io
 import json
 import os
@@ -10,6 +9,7 @@ from pathlib import Path
 import struct
 import sys
 import time
+import types
 import zipfile
 
 import numpy as np
@@ -133,9 +133,10 @@ def verify():
     seal=json.loads((HERE/'PRE_EXECUTION_SEAL.private.json').read_bytes())
     for n,h in seal['source_sha256'].items(): assert digest((HERE/n).read_bytes())==h
     assert digest((IO/'INPUT.private.bin').read_bytes())==seal['input_sha256']
-    assert digest(ORACLE.read_bytes())=='c03df07b0595f043c31b3bf8309d3ccc15ca7733663ab7306188d7702e552449'
-    spec=importlib.util.spec_from_file_location('exact_policy_oracle',ORACLE)
-    oracle=importlib.util.module_from_spec(spec);spec.loader.exec_module(oracle)
+    oracle_bytes=ORACLE.read_bytes()
+    assert digest(oracle_bytes)=='c03df07b0595f043c31b3bf8309d3ccc15ca7733663ab7306188d7702e552449'
+    oracle=types.ModuleType('exact_policy_oracle');oracle.__file__=str(ORACLE)
+    exec(compile(oracle_bytes,str(ORACLE),'exec'),oracle.__dict__)
     raw=(IO/'OUTPUT.private.bin').read_bytes()
     assert raw[:8]==b'HGDOv001' and struct.unpack_from('<II',raw,8)==(128,len(ARMS))
     at=16;records=[];interval_checks=0;negative_advantage_nonnegative_delta=0
