@@ -1,0 +1,84 @@
+{
+  "schema": "hepta-saved-score-order-draft-v1",
+  "status": "DRAFT_NOT_AUTHORIZED_FOR_EXECUTION",
+  "execution_authorized": false,
+  "inputs": {
+    "old": {
+      "bytes": 17405,
+      "sha256": "b117c70888ff0154dd09775a3c110d22758e1fb9a0f12cfbbb6953791fd3399d"
+    },
+    "new": {
+      "bytes": 17401,
+      "sha256": "c438eb3605f7ae8ead15c327ca631211a98ee34df6c24eb878335fa6d8ee5e04"
+    },
+    "prior": {
+      "bytes": 9903,
+      "sha256": "04c07ff650f81ee0ed5fa7cca56f52f6864c7521416cb2fe7e2651d9eda18057"
+    }
+  },
+  "family": {
+    "rows": 306,
+    "actions": 6,
+    "words_per_array": 1836,
+    "total_words": 3672,
+    "pairs_per_row": 15,
+    "pair_records": 4590,
+    "order": "row/i/j lexicographic; i<j",
+    "dtype": "<f8",
+    "shape": [
+      306,
+      6
+    ],
+    "array_order": "C",
+    "npz_members": [
+      "scores.npy",
+      "belief.npy",
+      "logits.npy"
+    ],
+    "decode_members": [
+      "scores.npy"
+    ],
+    "no_scientific_forward": true,
+    "no_extra_private_rows": true
+  },
+  "budgets": {
+    "body_cpu_seconds": 2,
+    "body_wall_seconds": 5,
+    "kind": "PROPOSED_COOPERATIVE_ONLY_OWNER_NOT_BOUND",
+    "max_outputs_bytes": 16777216
+  },
+  "meaning": {
+    "all_pair_winners_equal_iff_same_lowest_index_argmax_for_every_common_nonempty_subset": true,
+    "actual_graph_masks_not_examined": true,
+    "restricted_mask_family_only_sufficient": true,
+    "weak_relation_equality_reported_separately": true,
+    "finite_words_only": true,
+    "signed_zero_numeric_equal": true
+  },
+  "authorization": {
+    "new_source_request_owner_required": true,
+    "original_failed_gate_unchanged": true,
+    "any_model_or_dp_or_head": false,
+    "execution_count": 0,
+    "controls_executed": 0
+  },
+  "selector": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "ref": "def96748960a30eaf917bd43a368cfddddfd547f",
+    "path": "tools/hcsn/wsp_20261122_next/vendor/value_graph.py",
+    "bytes": 11788,
+    "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118",
+    "function": "evaluate",
+    "rule": "np.where(masks,scores,-np.inf).argmax(axis=1); lowest index on equal maxima"
+  },
+  "source_files": {
+    "score_order.py": {
+      "bytes": 10109,
+      "sha256": "9ba0bf0f53c36f1ceff5987d7757b33966b1cf350eb9679ab90d9f7630004977"
+    },
+    "THEORY.md": {
+      "bytes": 3778,
+      "sha256": "4868b5a3d0fed228fe5f3a6677b8f238693f92cd1956086990b46d983154591f"
+    }
+  }
+}
