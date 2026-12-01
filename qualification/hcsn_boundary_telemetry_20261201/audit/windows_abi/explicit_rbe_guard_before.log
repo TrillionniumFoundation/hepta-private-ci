@@ -1,0 +1,261 @@
+FFFFFFFFF
+======================================================================
+FAIL: test_cached_native_abi_does_not_leak_into_rbe_or_target_payload (<run_path>.NativeWindowsMsvcToolchainTest.test_cached_native_abi_does_not_leak_into_rbe_or_target_payload) (requested=['build', '--config=buildbuddy-generic-rbe', '--platforms=//:windows_x86_64_msvc', '--', '//fake:target'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/682d51c3bfc6/hepta-main-audit/.github/scripts/test_run_bazel_native_msvc_toolchain.py", line 245, in test_cached_native_abi_does_not_leak_into_rbe_or_target_payload
+    self.assertEqual(
+AssertionError: Lists differ: ['bui[91 chars], '--host_platform=//:local_windows_msvc', '--[194 chars]get'] != ['bui[91 chars], '--config=buildbuddy-generic-rbe', '--platfo[46 chars]get']
+
+First differing element 3:
+'--host_platform=//:local_windows_msvc'
+'--config=buildbuddy-generic-rbe'
+
+First list contains 3 additional elements.
+First extra element 7:
+'--platforms=//:windows_x86_64_msvc'
+
+  ['build',
+   '--config=buildbuddy-generic',
+   '--remote_header=x-buildbuddy-api-key=test-placeholder',
+-  '--host_platform=//:local_windows_msvc',
+-  '--extra_toolchains=//:local_windows_msvc_cc_toolchain',
+-  '--repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=0',
+   '--config=buildbuddy-generic-rbe',
+   '--platforms=//:windows_x86_64_msvc',
+   '--',
+   '//fake:target']
+
+======================================================================
+FAIL: test_cached_native_abi_does_not_leak_into_rbe_or_target_payload (<run_path>.NativeWindowsMsvcToolchainTest.test_cached_native_abi_does_not_leak_into_rbe_or_target_payload) (requested=['build', '--config=buildbuddy-openai-rbe', '--platforms=//:windows_x86_64_msvc', '--', '//fake:target'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/682d51c3bfc6/hepta-main-audit/.github/scripts/test_run_bazel_native_msvc_toolchain.py", line 245, in test_cached_native_abi_does_not_leak_into_rbe_or_target_payload
+    self.assertEqual(
+AssertionError: Lists differ: ['bui[91 chars], '--host_platform=//:local_windows_msvc', '--[193 chars]get'] != ['bui[91 chars], '--config=buildbuddy-openai-rbe', '--platfor[45 chars]get']
+
+First differing element 3:
+'--host_platform=//:local_windows_msvc'
+'--config=buildbuddy-openai-rbe'
+
+First list contains 3 additional elements.
+First extra element 7:
+'--platforms=//:windows_x86_64_msvc'
+
+  ['build',
+   '--config=buildbuddy-generic',
+   '--remote_header=x-buildbuddy-api-key=test-placeholder',
+-  '--host_platform=//:local_windows_msvc',
+-  '--extra_toolchains=//:local_windows_msvc_cc_toolchain',
+-  '--repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=0',
+   '--config=buildbuddy-openai-rbe',
+   '--platforms=//:windows_x86_64_msvc',
+   '--',
+   '//fake:target']
+
+======================================================================
+FAIL: test_cached_native_abi_does_not_leak_into_rbe_or_target_payload (<run_path>.NativeWindowsMsvcToolchainTest.test_cached_native_abi_does_not_leak_into_rbe_or_target_payload) (requested=['build', '--config', 'remote', '--platforms=//:windows_x86_64_msvc', '--', '//fake:target'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/682d51c3bfc6/hepta-main-audit/.github/scripts/test_run_bazel_native_msvc_toolchain.py", line 245, in test_cached_native_abi_does_not_leak_into_rbe_or_target_payload
+    self.assertEqual(
+AssertionError: Lists differ: ['bui[97 chars]onfig=ci-windows', '--host_platform=//:local_w[198 chars]get'] != ['bui[97 chars]onfig', 'remote', '--platforms=//:windows_x86_[27 chars]get']
+
+First differing element 3:
+'--config=ci-windows'
+'--config'
+
+First list contains 4 additional elements.
+First extra element 8:
+'remote'
+
+  ['build',
+   '--config=buildbuddy-generic',
+   '--remote_header=x-buildbuddy-api-key=test-placeholder',
+-  '--config=ci-windows',
+-  '--host_platform=//:local_windows_msvc',
+-  '--extra_toolchains=//:local_windows_msvc_cc_toolchain',
+-  '--repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=0',
+   '--config',
+   'remote',
+   '--platforms=//:windows_x86_64_msvc',
+   '--',
+   '//fake:target']
+
+======================================================================
+FAIL: test_cached_native_abi_does_not_leak_into_rbe_or_target_payload (<run_path>.NativeWindowsMsvcToolchainTest.test_cached_native_abi_does_not_leak_into_rbe_or_target_payload) (requested=['build', '--remote_executor=grpcs://executor.example.invalid', '--platforms=//:windows_x86_64_msvc', '--', '//fake:target'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/682d51c3bfc6/hepta-main-audit/.github/scripts/test_run_bazel_native_msvc_toolchain.py", line 245, in test_cached_native_abi_does_not_leak_into_rbe_or_target_payload
+    self.assertEqual(
+AssertionError: Lists differ: ['bui[91 chars], '--config=ci-windows', '--host_platform=//:l[236 chars]get'] != ['bui[91 chars], '--remote_executor=grpcs://executor.example.[65 chars]get']
+
+First differing element 3:
+'--config=ci-windows'
+'--remote_executor=grpcs://executor.example.invalid'
+
+First list contains 4 additional elements.
+First extra element 7:
+'--remote_executor=grpcs://executor.example.invalid'
+
+  ['build',
+   '--config=buildbuddy-generic',
+   '--remote_header=x-buildbuddy-api-key=test-placeholder',
+-  '--config=ci-windows',
+-  '--host_platform=//:local_windows_msvc',
+-  '--extra_toolchains=//:local_windows_msvc_cc_toolchain',
+-  '--repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=0',
+   '--remote_executor=grpcs://executor.example.invalid',
+   '--platforms=//:windows_x86_64_msvc',
+   '--',
+   '//fake:target']
+
+======================================================================
+FAIL: test_cached_native_abi_does_not_leak_into_rbe_or_target_payload (<run_path>.NativeWindowsMsvcToolchainTest.test_cached_native_abi_does_not_leak_into_rbe_or_target_payload) (requested=['build', '--remote_executor', 'grpcs://executor.example.invalid', '--platforms=//:windows_x86_64_msvc', '--', '//fake:target'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/682d51c3bfc6/hepta-main-audit/.github/scripts/test_run_bazel_native_msvc_toolchain.py", line 245, in test_cached_native_abi_does_not_leak_into_rbe_or_target_payload
+    self.assertEqual(
+AssertionError: Lists differ: ['bui[91 chars], '--config=ci-windows', '--host_platform=//:l[239 chars]get'] != ['bui[91 chars], '--remote_executor', 'grpcs://executor.examp[68 chars]get']
+
+First differing element 3:
+'--config=ci-windows'
+'--remote_executor'
+
+First list contains 4 additional elements.
+First extra element 8:
+'grpcs://executor.example.invalid'
+
+  ['build',
+   '--config=buildbuddy-generic',
+   '--remote_header=x-buildbuddy-api-key=test-placeholder',
+-  '--config=ci-windows',
+-  '--host_platform=//:local_windows_msvc',
+-  '--extra_toolchains=//:local_windows_msvc_cc_toolchain',
+-  '--repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=0',
+   '--remote_executor',
+   'grpcs://executor.example.invalid',
+   '--platforms=//:windows_x86_64_msvc',
+   '--',
+   '//fake:target']
+
+======================================================================
+FAIL: test_cached_native_abi_does_not_leak_into_rbe_or_target_payload (<run_path>.NativeWindowsMsvcToolchainTest.test_cached_native_abi_does_not_leak_into_rbe_or_target_payload) (requested=['build', '--config', 'ci-linux', '--platforms=//:windows_x86_64_msvc', '--', '//fake:target'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/682d51c3bfc6/hepta-main-audit/.github/scripts/test_run_bazel_native_msvc_toolchain.py", line 245, in test_cached_native_abi_does_not_leak_into_rbe_or_target_payload
+    self.assertEqual(
+AssertionError: Lists differ: ['bui[97 chars]onfig=ci-windows', '--host_platform=//:local_w[200 chars]get'] != ['bui[97 chars]onfig', 'ci-linux', '--platforms=//:windows_x8[29 chars]get']
+
+First differing element 3:
+'--config=ci-windows'
+'--config'
+
+First list contains 4 additional elements.
+First extra element 8:
+'ci-linux'
+
+  ['build',
+   '--config=buildbuddy-generic',
+   '--remote_header=x-buildbuddy-api-key=test-placeholder',
+-  '--config=ci-windows',
+-  '--host_platform=//:local_windows_msvc',
+-  '--extra_toolchains=//:local_windows_msvc_cc_toolchain',
+-  '--repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=0',
+   '--config',
+   'ci-linux',
+   '--platforms=//:windows_x86_64_msvc',
+   '--',
+   '//fake:target']
+
+======================================================================
+FAIL: test_cached_native_abi_does_not_leak_into_rbe_or_target_payload (<run_path>.NativeWindowsMsvcToolchainTest.test_cached_native_abi_does_not_leak_into_rbe_or_target_payload) (requested=['build', '--config', 'ci-macos', '--platforms=//:windows_x86_64_msvc', '--', '//fake:target'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/682d51c3bfc6/hepta-main-audit/.github/scripts/test_run_bazel_native_msvc_toolchain.py", line 245, in test_cached_native_abi_does_not_leak_into_rbe_or_target_payload
+    self.assertEqual(
+AssertionError: Lists differ: ['bui[97 chars]onfig=ci-windows', '--host_platform=//:local_w[200 chars]get'] != ['bui[97 chars]onfig', 'ci-macos', '--platforms=//:windows_x8[29 chars]get']
+
+First differing element 3:
+'--config=ci-windows'
+'--config'
+
+First list contains 4 additional elements.
+First extra element 8:
+'ci-macos'
+
+  ['build',
+   '--config=buildbuddy-generic',
+   '--remote_header=x-buildbuddy-api-key=test-placeholder',
+-  '--config=ci-windows',
+-  '--host_platform=//:local_windows_msvc',
+-  '--extra_toolchains=//:local_windows_msvc_cc_toolchain',
+-  '--repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=0',
+   '--config',
+   'ci-macos',
+   '--platforms=//:windows_x86_64_msvc',
+   '--',
+   '//fake:target']
+
+======================================================================
+FAIL: test_cached_native_abi_does_not_leak_into_rbe_or_target_payload (<run_path>.NativeWindowsMsvcToolchainTest.test_cached_native_abi_does_not_leak_into_rbe_or_target_payload) (requested=['build', '--config', 'ci-v8', '--platforms=//:windows_x86_64_msvc', '--', '//fake:target'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/682d51c3bfc6/hepta-main-audit/.github/scripts/test_run_bazel_native_msvc_toolchain.py", line 245, in test_cached_native_abi_does_not_leak_into_rbe_or_target_payload
+    self.assertEqual(
+AssertionError: Lists differ: ['bui[97 chars]onfig=ci-windows', '--host_platform=//:local_w[197 chars]get'] != ['bui[97 chars]onfig', 'ci-v8', '--platforms=//:windows_x86_6[26 chars]get']
+
+First differing element 3:
+'--config=ci-windows'
+'--config'
+
+First list contains 4 additional elements.
+First extra element 8:
+'ci-v8'
+
+  ['build',
+   '--config=buildbuddy-generic',
+   '--remote_header=x-buildbuddy-api-key=test-placeholder',
+-  '--config=ci-windows',
+-  '--host_platform=//:local_windows_msvc',
+-  '--extra_toolchains=//:local_windows_msvc_cc_toolchain',
+-  '--repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=0',
+   '--config',
+   'ci-v8',
+   '--platforms=//:windows_x86_64_msvc',
+   '--',
+   '//fake:target']
+
+======================================================================
+FAIL: test_cached_native_abi_does_not_leak_into_rbe_or_target_payload (<run_path>.NativeWindowsMsvcToolchainTest.test_cached_native_abi_does_not_leak_into_rbe_or_target_payload) (requested=['build', '--config', 'ci-windows-cross', '--platforms=//:windows_x86_64_msvc', '--', '//fake:target'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/682d51c3bfc6/hepta-main-audit/.github/scripts/test_run_bazel_native_msvc_toolchain.py", line 245, in test_cached_native_abi_does_not_leak_into_rbe_or_target_payload
+    self.assertEqual(
+AssertionError: Lists differ: ['bui[97 chars]onfig=ci-windows', '--host_platform=//:local_w[208 chars]get'] != ['bui[97 chars]onfig', 'ci-windows-cross', '--platforms=//:wi[37 chars]get']
+
+First differing element 3:
+'--config=ci-windows'
+'--config'
+
+First list contains 4 additional elements.
+First extra element 8:
+'ci-windows-cross'
+
+  ['build',
+   '--config=buildbuddy-generic',
+   '--remote_header=x-buildbuddy-api-key=test-placeholder',
+-  '--config=ci-windows',
+-  '--host_platform=//:local_windows_msvc',
+-  '--extra_toolchains=//:local_windows_msvc_cc_toolchain',
+-  '--repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=0',
+   '--config',
+   'ci-windows-cross',
+   '--platforms=//:windows_x86_64_msvc',
+   '--',
+   '//fake:target']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=9)
