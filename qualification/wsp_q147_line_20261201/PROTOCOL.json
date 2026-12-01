@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.q147.real-affine-policy-line.protocol.v1",
+  "status": "prefreeze before scientific execution",
+  "scope": "Disclosed old128 only; no fresh512; no new environment; Q147-only; H/B/physical checkpoint fixed.",
+  "archive_sha256": "5466a067bad6f75bbbf8e877461b56632fbcaffe6fa2af9dd3248842428e2dca",
+  "model_sha256": "56f1440b6ac62ed8c35edbeabfff7503e8aab4c5d739f9dc1487f6845890e437",
+  "directions": [
+    "KEEP -> EDIT",
+    "KEEP -> GD128_FULL"
+  ],
+  "alpha_domain": "closed real [0,1]",
+  "score_definition": "Exact dyadic dot(captured actual H49, Q_KEEP + alpha*(Q_endpoint-Q_KEEP)); archived executed terminal score words remain fixed; no rounded score-difference proxy.",
+  "baseline": "Archived actual KEEP score argmax with lowest action index tie break; value exact stored-F64 graph, fees inside sum p*(V-fee). Alpha=0 proxy action mismatches are reported separately.",
+  "completeness": "All real-affine upper-envelope action changes, including singleton ties and open policy cells. Does NOT prove completeness over all parameter-rounded F64 alpha words.",
+  "evaluation": "Full all-state Delta, permitting downstream compensation of negative one-step A. Incremental reverse-DAG updates are independently checked by complete recursive Fraction DP in each affected world after every event group.",
+  "selection": "For each of two directions choose maximum exact pooled root mean among all-state-noninferior proxy cells with a binary64 representative, require mean >= 2^-20; tie lower representative. At most one rounded F64 candidate per direction; otherwise KEEP.",
+  "f64_candidate": "Each parameter is RN(exact q0 + exact alpha*(exact q1-exact q0)); original public/body/B unchanged. Shared exact squaredL2 <= 1/4. Exact 4324-word detached inverse. Full head execution on all old128 hidden rows plus full all-state Fraction DP. Actual candidate score/action differences from proxy are reported, never ignored.",
+  "head_execution": "Scalar emulator of original NumPy2.3.5 49-term contiguous pairwise reduction; before any line scan it must reproduce all old128 Q outputs of KEEP/EDIT/GD_FULL bit-for-bit. These parity and candidate head evaluations are counted as NEW partial forward work; no claim zero forwards.",
+  "readout_reference": {
+    "commit": "a7f13f8ef0c111139d693a5c2f8026a30469a965",
+    "path": "qualification/wsp_exact_readout_reference_20261201/value_graph.py",
+    "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+  },
+  "budgets": {
+    "cpu_seconds": 600,
+    "rlimit_soft_seconds": 610,
+    "rlimit_hard_seconds": 615,
+    "max_event_groups": 500000,
+    "max_candidates_per_direction": 1,
+    "directions": 2,
+    "no_adaptive_scientific_retry": true
+  },
+  "proof_scope": "Exact finite stored dyadic DAG and actual captured hidden values. Does not assert normalized-law improvement, fresh generalization, global model/architecture optimality, profitable trading, or native owner adoption. A positive actual candidate must separately pass frozen normalized-law and native owner validation.",
+  "reason": "Endpoint/eighth-step tests can miss safe policy cells; all-state exact Delta tests the whole causal continuation outcome instead of a local loss.",
+  "controls": [
+    "triple crossing has a singleton tie action different from both neighboring cells",
+    "nonrepresentable rational singleton not automatically selected",
+    "stored fee inside probability sum",
+    "exact head parity on every existing row",
+    "independent complete recursive DP after every affected-world event group"
+  ]
+}
