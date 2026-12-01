@@ -1391,52 +1391,89 @@ async fn live_append_revalidates_warm_history_without_consuming_replay() {
     let observed = now_ms();
     let (issuer, key) = issuer("principal:live-integrity", 52);
     let original = evidence(
-        "evidence:live-integrity:original", candidate.clone(),
-        EvidenceClaimClassV1::MandatoryTests, EvidenceIssuerRoleV1::Evaluator,
-        observed, None, json!({"passed": true}),
+        "evidence:live-integrity:original",
+        candidate.clone(),
+        EvidenceClaimClassV1::MandatoryTests,
+        EvidenceIssuerRoleV1::Evaluator,
+        observed,
+        None,
+        json!({"passed": true}),
     );
-    append(&store, &issuer, &key, &original, 1).await.expect("first receipt");
+    append(&store, &issuer, &key, &original, 1)
+        .await
+        .expect("first receipt");
     let warm = evidence(
-        "evidence:live-integrity:warm", candidate.clone(),
-        EvidenceClaimClassV1::MandatoryTests, EvidenceIssuerRoleV1::Evaluator,
-        observed, None, json!({"passed": true}),
+        "evidence:live-integrity:warm",
+        candidate.clone(),
+        EvidenceClaimClassV1::MandatoryTests,
+        EvidenceIssuerRoleV1::Evaluator,
+        observed,
+        None,
+        json!({"passed": true}),
     );
-    append(&store, &issuer, &key, &warm, 2).await.expect("validate warm history");
+    append(&store, &issuer, &key, &warm, 2)
+        .await
+        .expect("validate warm history");
     let next = evidence(
-        "evidence:live-integrity:next", candidate,
-        EvidenceClaimClassV1::MandatoryTests, EvidenceIssuerRoleV1::Evaluator,
-        observed, None, json!({"passed": true}),
+        "evidence:live-integrity:next",
+        candidate,
+        EvidenceClaimClassV1::MandatoryTests,
+        EvidenceIssuerRoleV1::Evaluator,
+        observed,
+        None,
+        json!({"passed": true}),
     );
     let message = signed(&next, &issuer, &key, 3, now_ms().saturating_add(60_000));
 
     // As in the existing corruption/reopen control, mutate through a separate
     // acquired connection then restore the original immutable-row trigger.
-    let original_json = String::from_utf8(crate::qualification_envelope_bytes(&original).unwrap()).unwrap();
+    let original_json =
+        String::from_utf8(crate::qualification_envelope_bytes(&original).unwrap()).unwrap();
     let damaged_json = original_json.replace("\"passed\":true", "\"passed\":false");
     assert_ne!(damaged_json, original_json);
     for encoded in [&damaged_json, &original_json] {
         let mut connection = store.pool.acquire().await.expect("connection");
         sqlx::query("DROP TRIGGER qualification_evidence_no_update")
-            .execute(&mut *connection).await.expect("drop trigger");
+            .execute(&mut *connection)
+            .await
+            .expect("drop trigger");
         sqlx::query("UPDATE qualification_evidence SET envelope_json = ? WHERE evidence_id = ?")
-            .bind(encoded).bind(original.evidence_id.as_str())
-            .execute(&mut *connection).await.expect("write controlled history");
+            .bind(encoded)
+            .bind(original.evidence_id.as_str())
+            .execute(&mut *connection)
+            .await
+            .expect("write controlled history");
         sqlx::query(
             "CREATE TRIGGER qualification_evidence_no_update
              BEFORE UPDATE ON qualification_evidence
              BEGIN SELECT RAISE(ABORT, 'qualification evidence is immutable'); END",
-        ).execute(&mut *connection).await.expect("restore trigger");
+        )
+        .execute(&mut *connection)
+        .await
+        .expect("restore trigger");
         drop(connection);
-        let result = store.qualification().append_receipt(&issuer, &message, &next).await;
+        let result = store
+            .qualification()
+            .append_receipt(&issuer, &message, &next)
+            .await;
         if encoded == &damaged_json {
             assert!(matches!(result, Err(EvidenceError::Corrupt(_))));
         } else {
             // The identical signed sequence still succeeds: rejection did not
             // consume replay or publish the unverified new receipt.
-            assert_eq!(result.expect("same signed retry after repair"), next.evidence_id);
+            assert_eq!(
+                result.expect("same signed retry after repair"),
+                next.evidence_id
+            );
         }
     }
-    assert_eq!(store.qualification()
-        .query_claim(&original.candidate, EvidenceClaimClassV1::MandatoryTests)
-        .await.expect("three valid receipts").len(), 3);
+    assert_eq!(
+        store
+            .qualification()
+            .query_claim(&original.candidate, EvidenceClaimClassV1::MandatoryTests)
+            .await
+            .expect("three valid receipts")
+            .len(),
+        3
+    );
 }
