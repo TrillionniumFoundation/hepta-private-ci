@@ -44,7 +44,7 @@ fn emit_return<T: core::fmt::Debug, E: core::fmt::Debug>(
 fn emit_dyadic(name: &str, value: &Dyadic) {
 	let (negative, exponent, limbs) = value.components();
 	println!(
-		"RESERVE_SCALAR {{\"name\":\"{}\",\"negative\":{},\"exponent\":{},\"limbs_le\":{:?}}",
+		"RESERVE_SCALAR {{\"name\":\"{}\",\"negative\":{},\"exponent\":{},\"limbs_le\":{:?}}}",
 		name, negative, exponent, limbs
 	);
 }

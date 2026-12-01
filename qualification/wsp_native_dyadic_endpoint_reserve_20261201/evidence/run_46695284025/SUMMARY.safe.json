@@ -1,0 +1,79 @@
+{
+  "schema": "hepta-native-reserve-first-public-qualification-failed-v1",
+  "status": "BUILD_EXIT_1_NO_CONTROL_OR_MODEL_EXECUTION",
+  "source_commit": "dd13e498df216948729691bde488acc81545ac80",
+  "frozen_commit": "fd49a85d06aed8445be6b9b5d9a92eb2647d541c",
+  "execution_commit": "886f33e693b8377d2d214c2908e528491fc88853",
+  "official_run": 46695284025,
+  "official_job": 142813443479,
+  "run_number": 1,
+  "run_attempt": 1,
+  "official_conclusion": "failure",
+  "artifact_id": 15512708023,
+  "outer_archive": {
+    "bytes": 4351,
+    "sha256": "b18f47816ee173e1198a1e7c2ee16b1271296761c6a59ef21bc421ec07b4b439",
+    "members": 1
+  },
+  "original_envelope": {
+    "bytes": 4195,
+    "sha256": "0f61115027e52100de85cad8c8d57db500a2d7620c0142cf7eb7d07f0c3bbbac"
+  },
+  "compiler_driver": {
+    "bytes": 647568,
+    "sha256": "5073422953727c9427a76b7fce03aa9404da46315e5a1e4965389512a41e8db0"
+  },
+  "compiler_version_gate_passed_by_source_order": true,
+  "original_compiler_verbose_output_independently_retained": false,
+  "build_attempts": 1,
+  "build_exit_code": 1,
+  "test_ELF": null,
+  "control_calls": 0,
+  "new_private_inputs": 0,
+  "new_H": 0,
+  "new_heads": 0,
+  "new_DP": 0,
+  "new_training": 0,
+  "cost_prefix": {
+    "controlled_CPU_seconds": 0.215911016,
+    "self_CPU_seconds": 0.022538016000000004,
+    "waited_child_CPU_seconds": 0.19337300000000002,
+    "wall_seconds": 19.218935727999998
+  },
+  "cost_scope": "Owner self and waited child CPU and wall through failed-build report; final receipt/upload/job-exit tail unknown. No P_ALL cleanup or complete compiler-descendant cost claim.",
+  "compiler_stderr_retained": false,
+  "compiler_exit_cause_proven": false,
+  "separately_identified_static_defect": {
+    "file": "src/lib_tests.rs",
+    "function": "emit_dyadic",
+    "format_suffix_actual": "{:?}}",
+    "format_suffix_required": "{:?}}}",
+    "defect": "unescaped literal closing brace in format string",
+    "identified_after_failed_run": true,
+    "not_claimed_to_be_only_actual_exit_cause": true
+  },
+  "first_static_reviews_preserved": true,
+  "original_run_replayed": false,
+  "subsequent_work_is_source_revision_not_changed_original_result": true,
+  "observed_archive_readback": {
+    "full_outer_SHA_CRC_one_member_read": true,
+    "self_CPU_prefix_seconds": 0.04811255,
+    "wall_prefix_seconds": 0.4541385510019609,
+    "science_calls": 0,
+    "tail_unmeasured": true
+  },
+  "environment_interruption": {
+    "local_environment_became_unavailable_after_original_full_readback": true,
+    "subsequent_write_and_second_readback_not_confirmed": true,
+    "extra_library_archive_save_not_completed": true
+  },
+  "persistence_scope": {
+    "original_failure_JSON_exact_bytes_recovered_from_complete_parsed_tool_output": true,
+    "match_required_full_SHA_and_size": true,
+    "outer_ZIP_not_reconstructed": true,
+    "original_official_artifact_still_available": true,
+    "repository_failure_JSON_and_logs_retained": true
+  },
+  "all_blockers_closed": false,
+  "production_adoption": false
+}

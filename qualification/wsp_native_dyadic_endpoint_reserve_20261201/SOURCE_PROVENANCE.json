@@ -1,6 +1,6 @@
 {
   "schema": "hepta-native-dyadic-endpoint-reserve-source-v1",
-  "status": "DRAFT_NOT_EXECUTED",
+  "status": "SOURCE_REVISION_AFTER_RETAINED_FIRST_BUILD_FAILURE_NOT_COMPILED_OR_EXECUTED",
   "runtime_base_commit": "72782bc224f14bf827adf6d6b06ae28bfe91282b",
   "intended_runtime_directory": "qualification/renewal_dyadic_endpoint_reserve_20261201",
   "source_theorem_commit": "bb8607ab1243bee61a53fcb27ebd7e16a80b3db3",
@@ -33,12 +33,12 @@
       "sha256": "296450cb10737624ace5dce9ca3d0a07f7deb5c840c7c5d75f1df0a917ac80e1"
     },
     "src/lib_tests.rs": {
-      "bytes": 10187,
-      "sha256": "0f36835c9bea26f6c07cae72cfb66ba91f6ebd90a8163848eefe18c144c1d252"
+      "bytes": 10188,
+      "sha256": "023323fbb8c5042c85fe9b510ab4f18161646f3d7c576baf9022b34c93c8e494"
     },
     "README.md": {
-      "bytes": 4655,
-      "sha256": "b9ee0e4405fed91725e8887ec4000bef82f803c08fa823cd414be75bdbd545be"
+      "bytes": 5253,
+      "sha256": "6e7d76031efb3ba35138baf3333caec84df56eba198163313d243a16ee1b6920"
     }
   },
   "planned_public_tests": [
@@ -59,5 +59,20 @@
     "cumulative_snapshots_not_additive": true,
     "fixtures_and_arithmetic_calls_unchanged": true,
     "original_review_blob": "760d55c4cae992b5bbe47faf71e42f6ee272973b"
+  },
+  "first_public_execution": {
+    "commit": "886f33e693b8377d2d214c2908e528491fc88853",
+    "run": 46695284025,
+    "build_exit_code": 1,
+    "controls": 0,
+    "retained": true,
+    "replayed": false
+  },
+  "second_source_revision": {
+    "test_only_format_closing_brace_fixed": true,
+    "core_math_changed": false,
+    "additional_cases": false,
+    "compiled": false,
+    "executed": false
   }
 }

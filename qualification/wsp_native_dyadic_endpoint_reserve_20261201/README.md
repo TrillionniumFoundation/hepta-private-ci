@@ -83,3 +83,7 @@ independent of Cargo downloads.
 The eventual Runtime 1.95 formatting, locked checks, clippy, both feature sets,
 tests and shipped-binary gates remain separate. The public reference qualification
 may use an explicitly pinned installed Rust compiler; its version must be reported.
+
+## Preserved first compile failure
+
+The first public qualification at execution886f33e / run46695284025 returned compiler exit1 and ran no controls. Its original4195-byte ENVELOPE_FAILURE and official artifact are retained. A subsequently identified unescaped closing brace in the test-only scalar log format is corrected in this source revision. The absent original compiler stderr prevents naming it as the sole observed exit cause. Core arithmetic, fixtures and all operations are unchanged. This revision has not yet been compiled or executed; the first failure is not relabelled or replayed.
