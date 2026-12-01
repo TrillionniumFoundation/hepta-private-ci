@@ -105,6 +105,12 @@ def admit_workspace_sources(repo, originals):
                 combined = outer["combined_source_history"]
                 if "dalek5_source_history" in combined:
                     projection = combined["dalek5_source_history"]
+                    if "chrono_four_edge_source_history" in projection:
+                        four = projection["chrono_four_edge_source_history"]
+                        observed.append({"name": "chrono-four-edge-source", "from": "chrono-four-edge",
+                                         "to": "dalek5-external-and-windows-fleet",
+                                         "complete_package_inverses": four["package_inverses"],
+                                         "restored_files": {p: four["restored"][p] for p in ROOT_FILES}})
                     observed.append({"name": "dalek5-source", "from": "dalek5-external-and-windows-fleet",
                                      "to": "external-and-windows-fleet",
                                      "complete_package_inverses": projection["package_inverses"],

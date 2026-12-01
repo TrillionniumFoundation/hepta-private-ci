@@ -36,12 +36,18 @@ def main():
         actual={p:(repo/p).read_bytes() for p in admission.ROOT_FILES}
         from file_update_oracle import dalek5_source_history as dalek
         successor=dalek.matches_pair(actual)
+        from file_update_oracle import chrono_four_edge_source_history as chrono_four
+        four_successor=chrono_four.matches_pair(actual)
+        four_paths=tuple(chrono_four.history()[0]["source_hunks"]) if four_successor else ()
         if admission._pair_identity(actual)!=combined.COMBINED and not successor:raise RuntimeError("combined control requires exact physical pair")
         proof=admission.admit_workspace_sources(repo,original)
         assert proof["restored"]==original
-        assert [x["complete_package_inverses"] for x in proof["report"]["inverse"]]==([4,2,1,1,4,24] if successor else [2,1,1,4,24])
+        expected_inverses=([4,2,1,1,4,24] if successor else [2,1,1,4,24])
+        if four_successor:expected_inverses=[4,*expected_inverses]
+        assert [x["complete_package_inverses"] for x in proof["report"]["inverse"]]==expected_inverses
         nested=proof["report"]["oauth2_source_history"]["otel_source_history"]["combined_source_history"]
         assert ("dalek5_source_history" in nested)==successor
+        assert ("chrono_four_edge_source_history" in nested.get("dalek5_source_history",{}))==four_successor
         assert len(nested["external_crate"]["files"])==68
         assert {p:len(v["files"]) for p,v in nested["fleet_crates"].items()}=={fleet.CRATES[0]:21,fleet.CRATES[1]:14}
         assert not proof["report"]["dependency_graph_equivalence_claimed"]
@@ -53,7 +59,7 @@ def main():
             with tempfile.TemporaryDirectory(prefix="hia-combined-custody-") as tmp:
                 fixture=Path(tmp)
                 for base in ROOTS:shutil.copytree(repo/base,fixture/base,symlinks=True)
-                for path in (*admission.ROOT_FILES,"MODULE.bazel.lock"):
+                for path in (*admission.ROOT_FILES,"MODULE.bazel.lock",*four_paths):
                     target=fixture/path
                     target.parent.mkdir(parents=True,exist_ok=True)
                     shutil.copy2(repo/path,target)
@@ -84,7 +90,7 @@ def main():
         for p in admission.ROOT_FILES:
             control("input-byte-drift-"+p,p,"mutate","unreviewed or mixed workspace dependency source pair")
             control("terminal-inode-"+p,p,"inode","captured dependency source identity changed",True)
-        control("bazel-lock-byte-drift","MODULE.bazel.lock","mutate","unreviewed or mixed Dalek source triple" if successor else "combined Bazel lock differs")
+        control("bazel-lock-byte-drift","MODULE.bazel.lock","mutate","unreviewed or mixed Chrono four-edge source set" if four_successor else ("unreviewed or mixed Dalek source triple" if successor else "combined Bazel lock differs"))
         control("bazel-terminal-inode","MODULE.bazel.lock","inode","captured OAuth2 source identity changed",True)
         admission.verify_workspace_sources(proof)
         report["tests"]=len(report["controls"])

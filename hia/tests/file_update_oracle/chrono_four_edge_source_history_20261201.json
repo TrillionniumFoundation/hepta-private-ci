@@ -1,0 +1,152 @@
+{
+  "schema": "codex.hia.chrono-four-edge-transition.v1",
+  "old_commit": "0f23c2dd00c23f0aac6d05d2b300eaa9bc02b288",
+  "source_prs": [
+    7055,
+    7056,
+    7058
+  ],
+  "old": {
+    "codex-rs/cloud-tasks-mock-client/Cargo.toml": "b249b654e02f36360389a12ccc14bffb787b9726",
+    "codex-rs/cloud-tasks-mock-client/src/mock.rs": "08fadee371c05c8fa83cf79200300368f0b6964d",
+    "codex-rs/app-server-transport/Cargo.toml": "7beaa4e42b225d14975aa6cc3368d66b13a03470",
+    "codex-rs/app-server-transport/src/transport/remote_control/tests.rs": "0114a0bad5a015ed0aa29b094bd37882db817824",
+    "codex-rs/app-server-transport/src/transport/remote_control/websocket.rs": "6803b99b04dedf2da0e3a037867ea69690b8d6a4",
+    "codex-rs/ext/goal/Cargo.toml": "455b1a47cadd68456d8f13f77aa7dfece790e0d9",
+    "codex-rs/ext/goal/tests/goal_extension_backend.rs": "3404ead024c9eb07ba3ab3c84a312cb99e69c388",
+    "codex-rs/ext/hepta-memory/Cargo.toml": "2d17c6481dbe0d75bd057e2edc9e3ee46de88c73",
+    "codex-rs/ext/hepta-memory/src/extension_tests.rs": "f88b596e480e06b2ef4b3b8dcf975e62ff70910b",
+    "codex-rs/Cargo.lock": "0aef79de410ae57d5bfc09cb5bcf862ed0fe8e69",
+    "codex-rs/Cargo.toml": "7e000ef098144c809c83c8d679d24ab775bc84e5",
+    "MODULE.bazel.lock": "4899bd340cb4dfa1a0d4af05a687fa59e24770ba"
+  },
+  "current": {
+    "codex-rs/cloud-tasks-mock-client/Cargo.toml": "30b73c0be39ecd27d412937880608ac56d840ac0",
+    "codex-rs/cloud-tasks-mock-client/src/mock.rs": "6eace9975045212458e2155338bed80418496d7c",
+    "codex-rs/app-server-transport/Cargo.toml": "37c737945fd836fdc8d9810f58a5a90c2682d076",
+    "codex-rs/app-server-transport/src/transport/remote_control/tests.rs": "dc924ca00c04e596498c70a684fa682b7a6b0160",
+    "codex-rs/app-server-transport/src/transport/remote_control/websocket.rs": "94811a7f8ac8a7fff128f971fe8d1b683ca24b57",
+    "codex-rs/ext/goal/Cargo.toml": "75a08aa70f5e6907ea0d22c399fc70c7a8348a71",
+    "codex-rs/ext/goal/tests/goal_extension_backend.rs": "a8c4c9c14230eb435dc79fe415e8800625ec19db",
+    "codex-rs/ext/hepta-memory/Cargo.toml": "2119105cc78e10bdfea0e82de2eb96b5063d481f",
+    "codex-rs/ext/hepta-memory/src/extension_tests.rs": "2e712aa628b65ef8e75806ff57453e746e4dcdcb",
+    "codex-rs/Cargo.lock": "0a15d74a7a3560868a932867ebd6be833f2c4292",
+    "codex-rs/Cargo.toml": "7e000ef098144c809c83c8d679d24ab775bc84e5",
+    "MODULE.bazel.lock": "4899bd340cb4dfa1a0d4af05a687fa59e24770ba"
+  },
+  "source_hunks": {
+    "codex-rs/cloud-tasks-mock-client/Cargo.toml": [
+      {
+        "before": "workspace = true\n\n[dependencies]\nchrono = { workspace = true }\ncodex-cloud-tasks-client = { workspace = true }\ndiffy = { workspace = true }\n",
+        "after": "workspace = true\n\n[dependencies]\ncodex-cloud-tasks-client = { workspace = true }\ndiffy = { workspace = true }\n"
+      }
+    ],
+    "codex-rs/cloud-tasks-mock-client/src/mock.rs": [
+      {
+        "before": "use chrono::Utc;\nuse codex_cloud_tasks_client::ApplyOutcome;\nuse codex_cloud_tasks_client::ApplyStatus;\nuse codex_cloud_tasks_client::AttemptStatus;\n",
+        "after": "use std::time::SystemTime;\nuse std::time::UNIX_EPOCH;\nuse codex_cloud_tasks_client::ApplyOutcome;\nuse codex_cloud_tasks_client::ApplyStatus;\nuse codex_cloud_tasks_client::AttemptStatus;\n"
+      },
+      {
+        "before": "                id,\n                title: title.to_string(),\n                status,\n                updated_at: Utc::now(),\n                environment_id: environment_id.clone(),\n                environment_label: environment_label.clone(),\n                summary: DiffSummary {\n",
+        "after": "                id,\n                title: title.to_string(),\n                status,\n                updated_at: SystemTime::now().into(),\n                environment_id: environment_id.clone(),\n                environment_label: environment_label.clone(),\n                summary: DiffSummary {\n"
+      },
+      {
+        "before": "            return Ok(vec![TurnAttempt {\n                turn_id: \"T-1000-attempt-2\".to_string(),\n                attempt_placement: Some(1),\n                created_at: Some(Utc::now()),\n                status: AttemptStatus::Completed,\n                diff: Some(mock_diff_for(&task)),\n                messages: vec![\"Mock alternate attempt\".to_string()],\n",
+        "after": "            return Ok(vec![TurnAttempt {\n                turn_id: \"T-1000-attempt-2\".to_string(),\n                attempt_placement: Some(1),\n                created_at: Some(SystemTime::now().into()),\n                status: AttemptStatus::Completed,\n                diff: Some(mock_diff_for(&task)),\n                messages: vec![\"Mock alternate attempt\".to_string()],\n"
+      },
+      {
+        "before": "        best_of_n: usize,\n    ) -> Result<CreatedTask> {\n        let _ = (env_id, prompt, git_ref, qa_mode, best_of_n);\n        let id = format!(\"task_local_{}\", chrono::Utc::now().timestamp_millis());\n        Ok(CreatedTask { id: TaskId(id) })\n    }\n}\n",
+        "after": "        best_of_n: usize,\n    ) -> Result<CreatedTask> {\n        let _ = (env_id, prompt, git_ref, qa_mode, best_of_n);\n        let id = format!(\"task_local_{}\", unix_timestamp_millis(SystemTime::now()));\n        Ok(CreatedTask { id: TaskId(id) })\n    }\n}\n"
+      },
+      {
+        "before": "    }\n}\n\nfn mock_diff_for(id: &TaskId) -> String {\n    match id.0.as_str() {\n        \"T-1000\" => {\n",
+        "after": "    }\n}\n\n/// Match Chrono's signed millisecond timestamp (flooring sub-millisecond\n/// instants before the Unix epoch), without importing Chrono in this crate.\nfn unix_timestamp_millis(now: SystemTime) -> i64 {\n    match now.duration_since(UNIX_EPOCH) {\n        Ok(elapsed) => i64::try_from(elapsed.as_millis()).expect(\"system time fits i64 millis\"),\n        Err(error) => {\n            let elapsed = error.duration();\n            let mut millis = elapsed.as_millis();\n            if elapsed.subsec_nanos() % 1_000_000 != 0 {\n                millis += 1;\n            }\n            -i64::try_from(millis).expect(\"system time fits i64 millis\")\n        }\n    }\n}\n\nfn mock_diff_for(id: &TaskId) -> String {\n    match id.0.as_str() {\n        \"T-1000\" => {\n"
+      }
+    ],
+    "codex-rs/app-server-transport/Cargo.toml": [
+      {
+        "before": "uuid = { workspace = true, features = [\"serde\", \"v7\"] }\n\n[dev-dependencies]\nchrono = { workspace = true }\ncodex-config = { workspace = true }\ncodex-protocol = { workspace = true }\npretty_assertions = { workspace = true }\n",
+        "after": "uuid = { workspace = true, features = [\"serde\", \"v7\"] }\n\n[dev-dependencies]\ncodex-config = { workspace = true }\ncodex-protocol = { workspace = true }\npretty_assertions = { workspace = true }\n"
+      }
+    ],
+    "codex-rs/app-server-transport/src/transport/remote_control/tests.rs": [
+      {
+        "before": "use serde_json::json;\nuse std::collections::BTreeMap;\nuse std::sync::Arc;\nuse tempfile::TempDir;\nuse time::OffsetDateTime;\nuse tokio::io::AsyncBufReadExt;\n",
+        "after": "use serde_json::json;\nuse std::collections::BTreeMap;\nuse std::sync::Arc;\nuse std::time::SystemTime;\nuse tempfile::TempDir;\nuse time::OffsetDateTime;\nuse tokio::io::AsyncBufReadExt;\n"
+      },
+      {
+        "before": "            refresh_token: \"refresh-token\".to_string(),\n            account_id: account_id.map(str::to_string),\n        }),\n        last_refresh: Some(chrono::Utc::now()),\n        agent_identity: None,\n        personal_access_token: None,\n        bedrock_api_key: None,\n",
+        "after": "            refresh_token: \"refresh-token\".to_string(),\n            account_id: account_id.map(str::to_string),\n        }),\n        last_refresh: Some(SystemTime::now().into()),\n        agent_identity: None,\n        personal_access_token: None,\n        bedrock_api_key: None,\n"
+      }
+    ],
+    "codex-rs/app-server-transport/src/transport/remote_control/websocket.rs": [
+      {
+        "before": "    use crate::transport::remote_control::auth::mark_recovery_auth_change_seen;\n    use crate::transport::remote_control::protocol::StreamId;\n    use crate::transport::remote_control::protocol::normalize_remote_control_url;\n    use chrono::Utc;\n    use codex_app_server_protocol::ConfigWarningNotification;\n    use codex_app_server_protocol::JSONRPCMessage;\n    use codex_app_server_protocol::JSONRPCNotification;\n",
+        "after": "    use crate::transport::remote_control::auth::mark_recovery_auth_change_seen;\n    use crate::transport::remote_control::protocol::StreamId;\n    use crate::transport::remote_control::protocol::normalize_remote_control_url;\n    use codex_app_server_protocol::ConfigWarningNotification;\n    use codex_app_server_protocol::JSONRPCMessage;\n    use codex_app_server_protocol::JSONRPCNotification;\n"
+      },
+      {
+        "before": "    use futures::StreamExt;\n    use pretty_assertions::assert_eq;\n    use std::sync::Arc;\n    use tempfile::TempDir;\n    use tokio::io::AsyncBufReadExt;\n    use tokio::io::AsyncWriteExt;\n",
+        "after": "    use futures::StreamExt;\n    use pretty_assertions::assert_eq;\n    use std::sync::Arc;\n    use std::time::SystemTime;\n    use tempfile::TempDir;\n    use tokio::io::AsyncBufReadExt;\n    use tokio::io::AsyncWriteExt;\n"
+      },
+      {
+        "before": "                refresh_token: \"refresh-token\".to_string(),\n                account_id: Some(\"account_id\".to_string()),\n            }),\n            last_refresh: Some(Utc::now()),\n            agent_identity: None,\n            personal_access_token: None,\n            bedrock_api_key: None,\n",
+        "after": "                refresh_token: \"refresh-token\".to_string(),\n                account_id: Some(\"account_id\".to_string()),\n            }),\n            last_refresh: Some(SystemTime::now().into()),\n            agent_identity: None,\n            personal_access_token: None,\n            bedrock_api_key: None,\n"
+      }
+    ],
+    "codex-rs/ext/goal/Cargo.toml": [
+      {
+        "before": "\n[dev-dependencies]\nanyhow = { workspace = true }\nchrono = { workspace = true }\ncodex-utils-absolute-path = { workspace = true }\npretty_assertions = { workspace = true }\ntempfile = { workspace = true }\n",
+        "after": "\n[dev-dependencies]\nanyhow = { workspace = true }\ncodex-utils-absolute-path = { workspace = true }\npretty_assertions = { workspace = true }\ntempfile = { workspace = true }\n"
+      }
+    ],
+    "codex-rs/ext/goal/tests/goal_extension_backend.rs": [
+      {
+        "before": "            .sqlite()\n            .home()\n            .join(format!(\"rollout-{thread_id}.jsonl\")),\n        chrono::Utc::now(),\n        SessionSource::Cli,\n    );\n    runtime.upsert_thread(&builder.build(\"test-provider\")).await\n",
+        "after": "            .sqlite()\n            .home()\n            .join(format!(\"rollout-{thread_id}.jsonl\")),\n        std::time::SystemTime::now().into(),\n        SessionSource::Cli,\n    );\n    runtime.upsert_thread(&builder.build(\"test-provider\")).await\n"
+      }
+    ],
+    "codex-rs/ext/hepta-memory/Cargo.toml": [
+      {
+        "before": "tokio = { workspace = true, features = [\"time\"] }\n\n[dev-dependencies]\nchrono = { workspace = true }\ncodex-hepta-paths = { workspace = true }\ncodex-utils-absolute-path = { workspace = true }\ncodex-utils-output-truncation = { workspace = true }\n",
+        "after": "tokio = { workspace = true, features = [\"time\"] }\n\n[dev-dependencies]\ncodex-hepta-paths = { workspace = true }\ncodex-utils-absolute-path = { workspace = true }\ncodex-utils-output-truncation = { workspace = true }\n"
+      }
+    ],
+    "codex-rs/ext/hepta-memory/src/extension_tests.rs": [
+      {
+        "before": "use std::sync::PoisonError;\nuse std::sync::atomic::AtomicUsize;\nuse std::sync::atomic::Ordering;\n\nuse chrono::DateTime;\nuse chrono::Utc;\nuse codex_extension_api::EPHEMERAL_MODEL_INPUT_MAX_CONTENT_BYTES;\nuse codex_extension_api::EPHEMERAL_MODEL_INPUT_MAX_CONTENT_TOKENS;\nuse codex_extension_api::EphemeralModelInputContributor;\n",
+        "after": "use std::sync::PoisonError;\nuse std::sync::atomic::AtomicUsize;\nuse std::sync::atomic::Ordering;\nuse std::time::Duration;\nuse std::time::SystemTime;\n\nuse codex_extension_api::EPHEMERAL_MODEL_INPUT_MAX_CONTENT_BYTES;\nuse codex_extension_api::EPHEMERAL_MODEL_INPUT_MAX_CONTENT_TOKENS;\nuse codex_extension_api::EphemeralModelInputContributor;\n"
+      },
+      {
+        "before": "    )\n}\n\nfn timestamp(seconds: i64) -> DateTime<Utc> {\n    DateTime::from_timestamp(seconds, 0).expect(\"valid timestamp\")\n}\n\nfn candidate(thread_id: &str, summary: &str) -> Stage1RecallCandidate {\n    Stage1RecallCandidate {\n        thread_id: ThreadId::try_from(thread_id).expect(\"valid thread id\"),\n        source_updated_at: timestamp(10),\n        rollout_summary: summary.to_string(),\n        generated_at: timestamp(20),\n    }\n}\n\n",
+        "after": "    )\n}\n\nfn timestamp(seconds: u64) -> SystemTime {\n    SystemTime::UNIX_EPOCH + Duration::from_secs(seconds)\n}\n\nfn candidate(thread_id: &str, summary: &str) -> Stage1RecallCandidate {\n    Stage1RecallCandidate {\n        thread_id: ThreadId::try_from(thread_id).expect(\"valid thread id\"),\n        source_updated_at: timestamp(10).into(),\n        rollout_summary: summary.to_string(),\n        generated_at: timestamp(20).into(),\n    }\n}\n\n"
+      },
+      {
+        "before": "#[tokio::test]\nasync fn invalid_source_time_and_empty_candidate_fail_closed_without_attachment() {\n    let mut backwards = candidate(THREAD_ID, \"rust\");\n    backwards.generated_at = timestamp(5);\n    for (response, expected) in [\n        (\n            FakeBackendResponse::Candidate(Some(backwards)),\n",
+        "after": "#[tokio::test]\nasync fn invalid_source_time_and_empty_candidate_fail_closed_without_attachment() {\n    let mut backwards = candidate(THREAD_ID, \"rust\");\n    backwards.generated_at = timestamp(5).into();\n    for (response, expected) in [\n        (\n            FakeBackendResponse::Candidate(Some(backwards)),\n"
+      }
+    ]
+  },
+  "lock_blocks": [
+    {
+      "name": "codex-app-server-transport",
+      "before": "name = \"codex-app-server-transport\"\nversion = \"0.0.0\"\ndependencies = [\n \"anyhow\",\n \"axum\",\n \"base64 0.22.1\",\n \"chrono\",\n \"clap\",\n \"codex-api\",\n \"codex-app-server-protocol\",\n \"codex-config\",\n \"codex-core\",\n \"codex-login\",\n \"codex-model-provider\",\n \"codex-protocol\",\n \"codex-state\",\n \"codex-uds\",\n \"codex-utils-absolute-path\",\n \"codex-utils-rustls-provider\",\n \"constant_time_eq 0.3.1\",\n \"futures\",\n \"gethostname\",\n \"hmac 0.12.1\",\n \"httpdate\",\n \"jsonwebtoken\",\n \"owo-colors\",\n \"pretty_assertions\",\n \"rand 0.9.3\",\n \"serde\",\n \"serde_json\",\n \"sha2 0.10.9\",\n \"tempfile\",\n \"time\",\n \"tokio\",\n \"tokio-tungstenite\",\n \"tokio-util\",\n \"tracing\",\n \"url\",\n \"uuid\",\n]\n",
+      "after": "name = \"codex-app-server-transport\"\nversion = \"0.0.0\"\ndependencies = [\n \"anyhow\",\n \"axum\",\n \"base64 0.22.1\",\n \"clap\",\n \"codex-api\",\n \"codex-app-server-protocol\",\n \"codex-config\",\n \"codex-core\",\n \"codex-login\",\n \"codex-model-provider\",\n \"codex-protocol\",\n \"codex-state\",\n \"codex-uds\",\n \"codex-utils-absolute-path\",\n \"codex-utils-rustls-provider\",\n \"constant_time_eq 0.3.1\",\n \"futures\",\n \"gethostname\",\n \"hmac 0.12.1\",\n \"httpdate\",\n \"jsonwebtoken\",\n \"owo-colors\",\n \"pretty_assertions\",\n \"rand 0.9.3\",\n \"serde\",\n \"serde_json\",\n \"sha2 0.10.9\",\n \"tempfile\",\n \"time\",\n \"tokio\",\n \"tokio-tungstenite\",\n \"tokio-util\",\n \"tracing\",\n \"url\",\n \"uuid\",\n]\n"
+    },
+    {
+      "name": "codex-cloud-tasks-mock-client",
+      "before": "name = \"codex-cloud-tasks-mock-client\"\nversion = \"0.0.0\"\ndependencies = [\n \"chrono\",\n \"codex-cloud-tasks-client\",\n \"diffy\",\n]\n",
+      "after": "name = \"codex-cloud-tasks-mock-client\"\nversion = \"0.0.0\"\ndependencies = [\n \"codex-cloud-tasks-client\",\n \"diffy\",\n]\n"
+    },
+    {
+      "name": "codex-goal-extension",
+      "before": "name = \"codex-goal-extension\"\nversion = \"0.0.0\"\ndependencies = [\n \"anyhow\",\n \"chrono\",\n \"codex-analytics\",\n \"codex-core\",\n \"codex-extension-api\",\n \"codex-otel\",\n \"codex-protocol\",\n \"codex-rollout\",\n \"codex-state\",\n \"codex-tools\",\n \"codex-utils-absolute-path\",\n \"codex-utils-template\",\n \"pretty_assertions\",\n \"serde\",\n \"serde_json\",\n \"tempfile\",\n \"tokio\",\n \"tracing\",\n]\n",
+      "after": "name = \"codex-goal-extension\"\nversion = \"0.0.0\"\ndependencies = [\n \"anyhow\",\n \"codex-analytics\",\n \"codex-core\",\n \"codex-extension-api\",\n \"codex-otel\",\n \"codex-protocol\",\n \"codex-rollout\",\n \"codex-state\",\n \"codex-tools\",\n \"codex-utils-absolute-path\",\n \"codex-utils-template\",\n \"pretty_assertions\",\n \"serde\",\n \"serde_json\",\n \"tempfile\",\n \"tokio\",\n \"tracing\",\n]\n"
+    },
+    {
+      "name": "codex-hepta-memory-extension",
+      "before": "name = \"codex-hepta-memory-extension\"\nversion = \"0.0.0\"\ndependencies = [\n \"chrono\",\n \"codex-extension-api\",\n \"codex-hepta-contracts\",\n \"codex-hepta-memory\",\n \"codex-hepta-paths\",\n \"codex-protocol\",\n \"codex-state\",\n \"codex-tools\",\n \"codex-utils-absolute-path\",\n \"codex-utils-output-truncation\",\n \"codex-utils-path-uri\",\n \"serde\",\n \"serde_json\",\n \"sha2 0.10.9\",\n \"tempfile\",\n \"tokio\",\n]\n",
+      "after": "name = \"codex-hepta-memory-extension\"\nversion = \"0.0.0\"\ndependencies = [\n \"codex-extension-api\",\n \"codex-hepta-contracts\",\n \"codex-hepta-memory\",\n \"codex-hepta-paths\",\n \"codex-protocol\",\n \"codex-state\",\n \"codex-tools\",\n \"codex-utils-absolute-path\",\n \"codex-utils-output-truncation\",\n \"codex-utils-path-uri\",\n \"serde\",\n \"serde_json\",\n \"sha2 0.10.9\",\n \"tempfile\",\n \"tokio\",\n]\n"
+    }
+  ],
+  "bazel_scope": "Unchanged physical predecessor pin for this candidate. No Bazel regeneration or dependency graph equivalence claimed."
+}

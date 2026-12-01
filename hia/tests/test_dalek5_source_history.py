@@ -22,6 +22,13 @@ def main():
     actual={p:(repo/p).read_bytes() for p in h["paths"]}
     proof=d.capture(repo)
     require(proof["restored"]==old,"actual Git predecessor differs")
+    # Keep the original 17 Dalek controls on the exact Dalek triple. The
+    # separate four-edge driver qualifies the physical successor and its sources.
+    if "chrono_four_edge_source_history" in proof["report"]:
+        from file_update_oracle import chrono_four_edge_source_history as chrono_four
+        predecessor=chrono_four.capture(repo)
+        actual={p:predecessor["restored"][p] for p in h["paths"]}
+        require(d.project(actual,h)==old,"projected Dalek triple differs")
     controls=["physical-exact-inverse"]
     def rejected(fn, name, expected):
         try:
