@@ -1,0 +1,128 @@
+--- 31715d/notebook_loader.py
++++ DRAFT_R2/notebook_loader.py
+@@ -72,6 +72,84 @@
+         return raw
+     finally:
+         os.close(fd)
++
++
++def mount_metadata(candidate, expected_files):
++    """Only directory resolution and lstat: no file open, hashes or decoding."""
++    out = {"candidate": str(candidate), "eligible": False, "files": {}}
++    fields = ("st_dev", "st_ino", "st_mode", "st_size", "st_mtime_ns", "st_ctime_ns", "st_nlink")
++    try:
++        canonical = candidate.resolve(strict=True)
++        relative = canonical.relative_to(Path("/kaggle/input"))
++        if not relative.parts:
++            raise ValueError("Dataset root must be strictly beneath /kaggle/input")
++        out["canonical"] = str(canonical)
++        directory = canonical.lstat()
++        out["directory"] = {k: getattr(directory, k) for k in fields}
++        if not stat.S_ISDIR(directory.st_mode):
++            raise ValueError("canonical mount is an ordinary directory")
++        good = True
++        for name, expected in sorted(expected_files.items()):
++            try:
++                observed = (canonical / name).lstat()
++                item = {k: getattr(observed, k) for k in fields}
++                item["eligible"] = bool(stat.S_ISREG(observed.st_mode)
++                                        and observed.st_size == expected["bytes"])
++                good = good and item["eligible"]
++                out["files"][name] = item
++            except OSError as exc:
++                good = False
++                out["files"][name] = {"eligible": False, "error_type": type(exc).__name__,
++                                      "errno": exc.errno}
++        out["eligible"] = good
++    except (OSError, ValueError, RuntimeError) as exc:
++        out["error"] = {"type": type(exc).__name__, "message": str(exc)[:1024]}
++    return out
++
++
++def mount_identity(observation):
++    # Two predeclared aliases count once only if they resolve to the same
++    # directory object and the same six ordinary file objects/metadata.
++    directory = observation["directory"]
++    return (directory["st_dev"], directory["st_ino"], directory["st_mode"],
++            tuple((name, tuple(item[k] for k in ("st_dev", "st_ino", "st_mode", "st_size",
++                                               "st_mtime_ns", "st_ctime_ns", "st_nlink")))
++                  for name, item in sorted(observation["files"].items())))
++
++
++def bind_mount(binding, export):
++    owner, slug = binding["canonical_ref"].split("/")
++    candidates = [Path("/kaggle/input") / slug,
++                  Path("/kaggle/input/datasets") / owner / slug]
++    observed = [mount_metadata(path, binding["files"]) for path in candidates]
++    export("MOUNT_METADATA.original.json", encoded({
++        "schema": "hepta-fresh5-numeric235-predeclared-mount-observation-v1",
++        "candidates": observed, "file_content_reads": 0, "recursive_search": False,
++        "metadata_does_not_prove_file_bytes_or_provider_version": True}))
++    eligible = {}
++    for item in observed:
++        if item["eligible"]:
++            eligible.setdefault(mount_identity(item), []).append(item)
++    if len(eligible) != 1:
++        raise ValueError("exactly one eligible canonical Dataset identity required")
++    aliases = next(iter(eligible.values()))
++    chosen = aliases[0]  # Fixed declared order; never a content/numerical selector.
++    canonical = Path(chosen["canonical"])
++    recheck = mount_metadata(canonical, binding["files"])
++    export("MOUNT_RECHECK.original.json", encoded(recheck))
++    if not recheck["eligible"] or mount_identity(recheck) != mount_identity(chosen):
++        raise ValueError("selected mount changed before the single child")
++    link = WORK_ROOT / "input"
++    os.symlink(str(canonical), str(link), target_is_directory=True)
++    sync(WORK_ROOT)
++    if not stat.S_ISLNK(link.lstat().st_mode) or os.readlink(link) != str(canonical):
++        raise ValueError("one create-only directory transport binding")
++    export("MOUNT_BINDING.json", encoded({
++        "canonical": str(canonical), "aliases": [x["candidate"] for x in aliases],
++        "selected_metadata": chosen, "symlink": str(link),
++        "last_component_O_NOFOLLOW_only": True,
++        "parent_directory_symlink_is_predeclared_transport_binding": True,
++        "full_six_file_SHA_check_remains_in_the_one_scientific_child": True}))
+ 
+ 
+ def admit_bundle(raw, expected):
+@@ -121,17 +199,18 @@
+             or binding.get("provider_version_parameter_locked") is not False
+             or binding.get("authority") != "external_authenticated_whole_readback"):
+         raise ValueError("original private v1 content provenance")
+-    slug = ref.split("/")[1]
+-    if not slug or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-" for c in slug):
+-        raise ValueError("one fixed Dataset mount basename")
++    owner, slug = ref.split("/")
++    if (not owner or any(c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-" for c in owner)
++            or not slug or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-" for c in slug)):
++        raise ValueError("fixed Dataset owner and basename")
+     inputs = json.loads(members["INPUT_MANIFEST.json"])
+-    expected_inputs = {n: "/kaggle/input/" + slug + "/" + protocol["input_member_names"][n]
++    expected_inputs = {n: str(WORK_ROOT / "input" / protocol["input_member_names"][n])
+                        for n in protocol["whole_inputs"]}
+     expected_files = {protocol["input_member_names"][n]: p
+                       for n, p in protocol["whole_inputs"].items()}
+     if (len(inputs) != 6 or inputs != expected_inputs or binding["files"] != expected_files
+             or bundle.get("dataset_binding") != pin(members["DATASET_BINDING.private.json"])):
+-        raise ValueError("fixed six content-pinned mount paths; no fallback search")
++        raise ValueError("fixed six content-pinned transport paths")
+     request = json.loads(members["OWNER_REQUEST.json"])
+     expected_request = {
+         "schema": "hepta-fresh5-numeric235-owner-request-v1", "study_identity": STUDY_ID,
+@@ -188,7 +267,7 @@
+         export("SOURCE_BUNDLE.original.zip", raw)
+         export("START.json", encoded({"request_id": REQUEST_ID, "source_bundle": expected_bundle,
+             "owner_request": bundle["owner_request"], "dataset_binding": bundle["dataset_binding"],
+-            "mount_selection": "one predeclared exact path per input; no directory search",
++            "mount_selection": "two predeclared metadata-only roots; one canonical identity; no recursive search",
+             "provider_version_parameter_locked": False, "private_array_decodes_by_loader": 0}))
+         parents = {WORK_ROOT}
+         for name in sorted(members):
+@@ -202,6 +281,7 @@
+             create(target, members[name])
+         for directory in sorted(parents, key=lambda p: len(p.parts), reverse=True):
+             sync(directory)
++        bind_mount(json.loads(members["DATASET_BINDING.private.json"]), export)
+         hard = resource.getrlimit(resource.RLIMIT_CPU)[1]
+         if hard != resource.RLIM_INFINITY and hard < 485:
+             raise ValueError("original supervisor requires inherited hard CPU485")

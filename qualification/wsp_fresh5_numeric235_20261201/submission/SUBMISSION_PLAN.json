@@ -1,4 +1,5 @@
 {
+  "DRAFT_revision": 2,
   "account_source": {
     "bytes": 8449,
     "sha256": "f60c4720b78a1e11912ba7eb66e6c89f42761db09eccd8b3a0a0493139134a4d"
@@ -32,7 +33,7 @@
   "dataset_version_semantics": "Provider receives canonical owner/slug only. Prior authenticated private version1 receipt plus six exact runtime whole-file SHA checks establishes identical v1 contents; no provider version-parameter lock is claimed.",
   "entry_protocol": {
     "bytes": 1992,
-    "sha256": "61d76f38471020b16c7c52cffcbad8c67c97ed388a3b1e93e2aebae24d7a9cbc"
+    "sha256": "5338ce90ae5d7787d72e8e563b595eb7b244e869ba949f6a5a01b1f9d6defb1f"
   },
   "freeze_requirements": [
     "Root accepts final mount/entry/budget contract",
@@ -43,40 +44,67 @@
   ],
   "inline_source_limit_bytes": 2097152,
   "input_manifest": {
-    "bytes": 619,
-    "sha256": "b9bb2db196e7d2ebf83e8c6d5654b70499312ddcadd3b5829bdf8c611a80ca27"
+    "bytes": 523,
+    "sha256": "4a38b0895710556db9890bb7dce440c25833ebef0c95f8efa24c1508094c99f0"
   },
   "loader": {
-    "bytes": 14891,
-    "sha256": "a9e5a5a5dc8a45c1644bad7de8f360ffebf14073c6029b5da3e64edddf53f518"
+    "bytes": 19264,
+    "sha256": "18f6b503fc317a7eef40159d15464c0747cb341290ce0567ed47216349172f7a"
   },
-  "mount_semantics": "The single traditional slug mount is predeclared, not observed for this Dataset. Missing paths stop before private decode; no mount scan, fallback or resubmission.",
+  "mount_semantics": {
+    "actual_mount_observation_already_exists": false,
+    "all_observations_persisted_before_uniqueness_gate": true,
+    "canonical_beneath": "/kaggle/input",
+    "create_only_directory_symlink": true,
+    "eligible_identity_count_required": 1,
+    "fixed_transport_path": "WORK_ROOT/input/<original name>",
+    "last_component_O_NOFOLLOW_only": true,
+    "leaf_regular_lstat": true,
+    "metadata_only_before_child": true,
+    "predeclared_candidates": [
+      "/kaggle/input/<original slug>",
+      "/kaggle/input/datasets/<original owner>/<original slug>"
+    ],
+    "recursive_or_content_based_search": false,
+    "same_directory_and_six_file_object_identity_aliases_count_once": true,
+    "selected_metadata_rechecked_once": true,
+    "six_exact_names_and_sizes": true,
+    "whole_six_file_SHA_by_one_scientific_child": true
+  },
   "new_work_performed": {
-    "byte_only_assembly": 1,
+    "byte_only_assembly": 2,
     "entropy": 0,
     "new_controls": 0,
     "numerical_invocations": 0,
     "private_array_decodes": 0,
     "provider_calls": 0
   },
+  "original_DRAFT_retained": {
+    "library_acknowledged": true,
+    "private_packet": {
+      "bytes": 190475,
+      "sha256": "913134161a579e59f5e73770d249350cbfd3b101e1100f7c0707d08aab116c53"
+    },
+    "public_commit": "31715d7698c41c3a8610a14e95107909de5eaf56"
+  },
   "owner_request": {
     "bytes": 418,
-    "sha256": "5b2af636b673c6b0eb127a270b237f49f569b9b66a5a39917db8de4bc43f242a"
+    "sha256": "890b362a0f169dd593be18a4396c43ecc7b956b8edcd2bf78d9d2d21fa4b3928"
   },
   "payload": {
-    "bytes": 113047,
-    "sha256": "56b300d325c62e989d5fe59022a9308e13426754e5f499ed788ad948bb1fdb11"
+    "bytes": 117412,
+    "sha256": "d1ab3f022caa46deb6a0650830de08e86fc79d794e965b75f9f462821473b348"
   },
   "private_stage_files": 7,
   "private_stage_limit_bytes": 524288,
-  "private_stage_total_bytes": 236234,
+  "private_stage_total_bytes": 240599,
   "private_staging_manifest": {
     "bytes": 1257,
-    "sha256": "1b9258c6f6b6bd66414045bbd927edfa7621d50bca59b32eca559a209af22d2f"
+    "sha256": "7b701a5b55462431d05b626e2061472cdb136c6b691f43799842b5792adc893c"
   },
   "private_submission_request": {
     "bytes": 1327,
-    "sha256": "d18c2c7140fb043fa2444d4f294959ddb1b6113344171da85b501d526f3faae8"
+    "sha256": "d77982a9a8a3978b484a035d88774e6e43cc8445fd41c599029f2feb4ff67d88"
   },
   "remote": {
     "accelerator": "cpu",
@@ -112,17 +140,17 @@
   "scientific_identity": "wsp-fresh5-retained32-cp313-numpy235-numeric-4cbd-v1",
   "scientific_protocol": {
     "bytes": 21008,
-    "sha256": "23296168fe1ec21daa6d2b7722cd07c18dbcb21321fc3b54828ae0a4a1726c9b"
+    "sha256": "59a9246d273a0cfd754e500da98d053d63702dd905daecbfbf2164363269b3a3"
   },
   "scientific_source_commit": "3065315f930814b3c35dd7c711b914cdbf706049",
   "scientific_source_count": 21,
   "source_members": 26,
   "source_only_inline_bundle": {
-    "bytes": 73499,
-    "sha256": "5d8f7998210389623329e2dab61722a56e63ebbda553ea4ce184f3f13466f007"
+    "bytes": 73493,
+    "sha256": "c459b4cecf154b289c1cd7d363fc40432c03e4c0376871da7f68f2b5d6652c12"
   },
   "status": "DRAFT_NOT_AUTHORIZED",
-  "uncompressed_source_and_config_bytes": 200879,
+  "uncompressed_source_and_config_bytes": 200783,
   "whole_acceptance": {
     "complete_waited_tree_required": true,
     "cpu_seconds": 320,

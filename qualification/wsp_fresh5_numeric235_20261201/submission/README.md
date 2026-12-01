@@ -13,9 +13,9 @@ deterministic ZIP construction.
 The submitted script contains only the public loader and an inline ZIP with 21
 scientific source files, the scientific protocol, the six-path input manifest,
 the owner request, a small private Dataset identity binding, and a complete
-bundle index: 26 members in total. The DRAFT ZIP is 73,499 bytes; its uncompressed
-source and configuration total is 200,879 bytes. The complete private submitted
-script is 113,047 bytes, below the existing adapter's 2 MiB source limit. The
+bundle index: 26 members in total. The revised DRAFT ZIP is 73,493 bytes; its uncompressed
+source and configuration total is 200,783 bytes. The complete private submitted
+script is 117,412 bytes, below the existing adapter's 2 MiB source limit. The
 archive contains no model, hidden-state array, numerical reference or wheel.
 
 All six input files are mounted from the original verified private Dataset and
@@ -31,11 +31,23 @@ does not claim a provider version-parameter lock. It binds the prior fully
 authenticated private/version-1 readback and requires the exact same six whole
 file hashes inside the new process.
 
-The DRAFT currently declares the traditional single `/kaggle/input/<slug>/`
-mount. This is a predeclared expectation, not an observation of this Dataset in a
-kernel. There is no fallback directory search. A missing or different input
-fails before numerical decoding; any prospective change to this entry rule
-must be reviewed and frozen before the first submission.
+The revised DRAFT declares exactly two possible metadata roots:
+`/kaggle/input/<slug>/` and `/kaggle/input/datasets/<owner>/<slug>/`. They are
+predeclared possibilities, not observations of this Dataset in a kernel. The
+loader resolves each root beneath `/kaggle/input`, then uses `lstat` on only the
+six frozen filenames to check regular-file type and exact size. It does not open
+the files, inspect contents or recursively search. All observations are saved
+before requiring one eligible object identity. Two aliases count once only when
+they identify the same directory and all six same file objects and metadata;
+zero or several different eligible identities are rejected.
+
+The selected root is rechecked once, then bound by a new directory symlink at
+`WORK_ROOT/input`. The six paths in the original child's fixed input manifest
+use that transport directory. The child still performs the complete single
+read/SHA gate itself. Its `O_NOFOLLOW` protects the final regular-file component;
+the parent directory symlink is this explicit transport binding, not a claim of
+no-follow traversal of every path component. No numerical result or file-content
+test selects between mounts, and failure does not trigger a new notebook.
 
 ## Formal submission and isolation
 
@@ -90,6 +102,11 @@ The original 2 GiB free-space gate is unchanged. Derived public wheel contents
 remain excluded from the science archive; the original whole wheel and its
 complete unpack manifest establish their provenance.
 
+The unchanged external observer may retain a snapshot/hash of its own streams
+even on an unknown outcome. The new loader does not export those potentially
+active streams, and neither snapshot nor missing output proves cleanup or
+qualifies a numerical result.
+
 The adapter's normal artifact path still requires provider `COMPLETE` and exact
 equality with `fresh5_numeric235_v1/EXECUTION_MANIFEST.json`. A failed payload
 returns exit 1 and may instead become provider `ERROR`. That outcome remains a
@@ -110,4 +127,6 @@ private protocol bytes. The exact private source bundle, manifest, owner
 request, Dataset binding, account protocol and submission argv remain together
 in the private workset. No account name, signed URL or private host path is
 published here. Freezing later changes the three status fields and associated
-hashes together; these original DRAFT bytes remain retained.
+hashes together; both original and revised DRAFT bytes remain retained. The
+first DRAFT is preserved at commit `31715d7698c41c3a8610a14e95107909de5eaf56`
+and in its private 13-member original packet; it was never submitted or run.

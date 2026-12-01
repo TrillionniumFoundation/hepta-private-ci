@@ -61,9 +61,9 @@ def main():
         },
     }
     binding_raw = encoded(binding)
-    inputs = {n: "/kaggle/input/" + slug + "/" + p["input_member_names"][n] for n in p["whole_inputs"]}
-    inputs_raw = encoded(inputs)
     work = "/tmp/hepta_fresh5_numeric235_4cbd_v1"
+    inputs = {n: work + "/input/" + p["input_member_names"][n] for n in p["whole_inputs"]}
+    inputs_raw = encoded(inputs)
     request_id = "wsp-fresh5-numeric235-retained32-4cbd-v1"
     p["input_manifest"] = pin(inputs_raw)
     p["provider_resource_identity_private"] = pin(binding_raw)
@@ -153,7 +153,8 @@ def main():
         "dataset_binding_private": pin(binding_raw), "account_source_files": sources,
         "six_input_whole_files": files, "six_input_total_bytes": sum(q["bytes"] for q in files.values()),
         "dataset_ref_sha256": hashlib.sha256(ref.encode()).hexdigest(),
-        "expected_mount_paths_are_predeclared_not_observed": True,
+        "two_mount_metadata_roots_are_predeclared_not_observed": True,
+        "one_canonical_identity_required_before_child": True,
         "provider_version_parameter_locked": False,
         "numeric_invocations": 0, "provider_calls": 0, "entropy": 0,
         "private_array_decodes": 0, "builder_cpu_seconds": time.process_time() - started_cpu,
