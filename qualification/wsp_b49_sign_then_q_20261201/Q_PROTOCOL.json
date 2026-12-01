@@ -1,0 +1,80 @@
+{
+  "schema": "hepta-fixed-B49-Q147-preserving-compiler-v1",
+  "experiment_id": "hepta-fixed-B49-joint-Q-compile-20261201-3fa9-v1",
+  "status": "FROZEN_BEFORE_Q_OPTIMIZATION",
+  "B_stage": {
+    "commit": "b85daf0e4ca24fc46d31d2d4d3c330a4d2c75d7c",
+    "protocol_sha256": "074919f4e4d2fbd4d6012316d0abb208bad53a09f118d147f35acf4967b068bb",
+    "independent_verifier_commit": "230a8f3f1a3b4aca1828d8958d522decb7f7d904",
+    "independent_result_sha256": "c0e59f0b1a36bc55b6da50a6cbbf969f83905f88d8ac78b3eee60cdffbbd1a51",
+    "eligible_checkpoint_sha256": "3de3297c4a9832235d278f8394694c3ecec8cbc5e7023695af7b189955b339f1",
+    "eligible_family": "ALL_CORRECT_TERMINAL",
+    "excluded_family": "DEADLINE_CORRECT",
+    "exclusion": "25 original terminating states violate the already frozen safe-terminal replacement rule. Do not synthesize Q for this endpoint, adjust B, or change the rule."
+  },
+  "domain": {
+    "archive_sha256": "5466a067bad6f75bbbf8e877461b56632fbcaffe6fa2af9dd3248842428e2dca",
+    "worlds": 128,
+    "states": 59256,
+    "source": "Original disclosed full-State old128 only",
+    "new512_used": false,
+    "new_worlds": 0
+  },
+  "fixed_weights": "All body, physical model and the already serialized B49 checkpoint are fixed. Only 147 Q words may change.",
+  "desired_policy": "At any original selected continuation action1/2/3 retain that action. At original terminal0/4/5 choose the fixed B head's actual winning terminal among0,4,5, only if equal to the original or analytic X83±2^-41 proves strictly positive terminal reward gain. Any incompatible row aborts this compiler.",
+  "Q_constraints": {
+    "construction_margin": "2^-20, fixed before this Q solve",
+    "continuation_floor": "Selected Q exceeds maximum fixed terminal score by margin.",
+    "continuation_comparison": "Selected Q exceeds each other legal Q by margin.",
+    "terminal_ceiling": "Each legal Q is below the fixed selected terminal score by margin.",
+    "rounding": "Each real RHS is converted to the largest binary64 no greater than it. Captured H and fixed terminal words are exact dyadic coefficients.",
+    "scope": "Sufficient real-affine construction family. Actual desired argmax and full-policy value must be checked after serialization. Positive construction margins are not necessary policy conditions."
+  },
+  "proposal": {
+    "variables": "147 Q affine words plus147 nonnegative absolute-displacement auxiliaries",
+    "objective": "Single minimum-L1 displacement from original Q147",
+    "solver": "scipy.optimize.linprog(method=highs-ds)",
+    "primal_feasibility_tolerance": 1e-9,
+    "dual_feasibility_tolerance": 1e-9,
+    "time_limit_seconds": 120,
+    "primary_calls": 1,
+    "finite_endpoint": "Any finite returned endpoint may be evaluated, but budget-ended status is never L1 optimality.",
+    "no_repair": "No second proposal, margin change, B change, selected-state pruning or target reselection."
+  },
+  "certificate": {
+    "trigger": "Only numeric status2 permits one uniform-slack phase-I certificate LP; no candidate from phaseI.",
+    "max_phaseI_calls": 1,
+    "phaseI_time_limit_seconds": 120,
+    "exact": "At most148 dual-support rows; reconstruct nonnegative exact rational lambda, sum1, A^Tlambda=0, and require a strict negative weighted bound. Total resource budget still applies; failed reconstruction means no exact exclusion.",
+    "variants": [
+      "original construction margins",
+      "all construction margins removed; fixed terminal score words unchanged",
+      "actual-argmax necessary halfspaces relaxed for Q forward rounding within remaining joint radius"
+    ],
+    "roundoff": "For all joint-admissible Q, |H|<=1 and R<1. Prove gamma100*(max over Q rows sum|Q0_j|+49)+100*(1+gamma100)*2^-1074 < epsilon=2^-30. Terminal comparisons allow epsilon; Q-to-Q comparisons allow2epsilon. A strict negative exact relaxed weighted bound excludes only the fixed-B prescribed-policy family.",
+    "radius_witness": "A nonnegative dyadic primary classification dual may independently certify a Cauchy-Schwarz lower bound on required Q L2 displacement. Report construction and margin-free roundoff-relaxed variants. L1 objective is not an L2 certificate."
+  },
+  "final_gate": {
+    "identity": "Serialize whole candidate, reload actual arrays, preserve B/body/physical words, repeat original whole-world forwards, and require B terminal-score words unchanged.",
+    "joint_radius": "Exact squared displacement of all196 head words <= original sum(Q0^2)/4. Remaining Q radius is that quantity minus the frozen B displacement squared.",
+    "actions": "Every actual selected action equals the frozen desired action under original first-index tie handling.",
+    "value": "Exact Fraction DAG recurrence sum p*(Vchild-fee), all59256 values >= KEEP and positive average root gain. No normalization, no moving fees outside row sums.",
+    "adoption": "Research candidate only; no live model activated."
+  },
+  "resources": {
+    "venue": "H rog bounded low-CPU fallback; existing cloud kernel belongs to independent public study",
+    "self_cpu_seconds": 300,
+    "wall_seconds": 1500,
+    "supervisor_seconds": 1800,
+    "cpu_quota_percent": 25,
+    "memory_max_bytes": 2147483648,
+    "constraint_rows_max": 180000,
+    "constraint_nonzero_max": 18000000
+  },
+  "scope": "One fixed serialized B49 and one prescribed complete policy on old128. A failed proposal is not universal joint196/head/body infeasibility; exact certificates only exclude their stated fixed-B coefficient/action/margin family. No newly independent quality sample, market gain or equal-compute training claim.",
+  "dependencies": {
+    "frozen_B_definitions_sha256": "6e7401855054885bd06dbc595dfd129b2601365d47841e218b01c7b010e0e5d1",
+    "reuse": "Only checked definitions for exact DAG values, exact rational support reconstruction, outward scalar conversion and durable JSON. Import cannot run a B optimizer."
+  },
+  "fixed_policy_control": "Before the Q solve, evaluate the uniquely prescribed desired policy on every old graph with exact Fraction arithmetic. Require all-state noninferiority and a positive root gain. This is an explicit finite-domain control/representability target, not a parameter edit or policy selected by search."
+}
