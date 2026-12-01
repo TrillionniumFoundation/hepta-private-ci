@@ -1,0 +1,11 @@
+# Frozen nonlinear input-conditioned router hypothesis
+
+The preceding original-pixel linear router completed all 56 candidates twice and failed the unchanged development gate. Its best zero-old-regression result was 37/60 new correct answers; reaching 48/60 required at least three old regressions. This protocol changes one mechanism: the router sees a training-only, integer Cauchy representation. The fixed parent, fixed child, 160 training examples, development rows, four ridge values, seven thresholds, two child variants and gate stay the same.
+
+The encoder chooses exactly 64 centers by deterministic farthest-point coverage of the original training inputs without labels. Its sole bandwidth is the lower median of positive center-pair squared distances. Features are exact integer `Q*S/(S+d²)` with checked i128 arithmetic. No bandwidth candidate or center policy is selected on development performance. The immutable canonical artifact binds all parameters and the label-free training source. The real SharedEncoderOwner validates the driver's outputs; native fits rebuild the representation from the actual training inputs and compare exact bytes.
+
+This representation costs more than the original pixel identity. Every forward executes 4,096 coordinate-distance terms and 64 integer divisions. Center preparation, reconstruction in every fit, cold validation, all failed candidates and all controls are charged. There is no sparse-inference or training-time advantage claim.
+
+The training-label perturbation must leave the encoder unchanged; evaluation-label perturbation must leave routes unchanged. A separately valid encoder with shifted source indices and a noncanonical encoding must be refused by the fixed model path. The original native parent and child are freshly refit and must match their previously frozen hashes. The 3,823-row final source remains unread and unscored.
+
+This is an explicitly adaptive development hypothesis following observed failures. Reusing these development rows does not establish independent generalization. Every candidate and intervention is retained, and the gate remains zero previously correct old predictions broken plus at least 48/60 new correct. No new candidate has been scored when this protocol is published. Implementation and actual execution are subsequent stages.

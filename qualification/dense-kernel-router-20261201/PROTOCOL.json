@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.digits-input-conditioned-kernel-router.protocol.v1",
+  "frozen_before_execution": true,
+  "source_sha256": "09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22",
+  "source_rows": 1797,
+  "base_source": "6c268010bb34198b89723f32738c968ea856de3e",
+  "split_scheme": "Same hepta-digits-retention-v1|20261130|index hash within each class; identical parent125/train160/newdev60/olddev100. Historical final and anchors are not evaluation inputs.",
+  "training": {
+    "router_target": "one-hot old(0..4)/new(5..9) group from the fixed 160 training labels",
+    "ridge": [
+      0.01,
+      0.1,
+      1,
+      10
+    ],
+    "native_family": "CellHeadRidgePlanV1 on actual SharedEncoderOwner features",
+    "frozen_encoder": "hepta.digits-kernel-router integer Cauchy representation; immutable training-only artifact",
+    "uncertainty_frozen": true,
+    "router_training_rows": 160,
+    "router_input_width": 64,
+    "raw_input": "64 integer pixels in [0,16], normalized exactly by x=pixel*2^24/16",
+    "centre_count": 64,
+    "centre_selection": "Sort training rows by canonical SharedEncoder input digest bytes, then row index; take first. For j=1..63 update each unselected row's minimum squared distance using the previous selected center, choose greatest minimum, ties keep the initial order. Labels never enter selection or encoder artifact.",
+    "bandwidth": "All 2016 positive pairwise squared Q24 distances between 64 centers; sorted lower median at zero-based index1007. One rule, no bandwidth search.",
+    "feature": "floor(Q*S/(S+sum_i((x_i-center_ji)^2))), Q=16777216. Positive checked i128 intermediates, output [0,Q].",
+    "kernel_configuration_count": 1,
+    "encoder_artifact": "Strict canonical decode/reencode, complete training inputs without labels, source identities, ordered center coordinates/ids/digests, median S, normalization/profile/rounding. Actual bytes derive encoder digest; driver returns its own artifact digest.",
+    "fit_binding": "Every fit reconstructs the unique encoder from the same training inputs and compares exact canonical bytes. This preprocessing is charged for every fit.",
+    "cold_binding": "Every cold encoder load recomputes and verifies the center-distance median and requires native head.encoder_digest equality.",
+    "label_source": "Only the original 160 training labels set old/new one-hot fit targets; the feature artifact excludes labels."
+  },
+  "candidates": {
+    "count": 56,
+    "threshold_q24": [
+      -16777216,
+      -8388608,
+      -4194304,
+      0,
+      4194304,
+      8388608,
+      16777216
+    ],
+    "comparison": "router_logit_new - router_logit_old > threshold",
+    "child_variant": [
+      "full",
+      "new_only"
+    ],
+    "old_branch": "unchanged full ten-way parent argmax",
+    "new_branch": "full ten-way child argmax or child actions5..9 argmax",
+    "topology": "authored two-branch topology; only router weights learned"
+  },
+  "gate": {
+    "old_regressions_max": 0,
+    "new_correct_min": 48,
+    "new_rows": 60,
+    "old_rows": 100,
+    "selection_tiebreak": [
+      "new_correct descending",
+      "candidate name lexical ascending"
+    ],
+    "no_gate_relaxation": true
+  },
+  "controls": {
+    "mismatch": "route margin from row (i+floor(n/2)) mod n while keeping each actual parent/child input fixed",
+    "exact_cost_scope": "all three heads and all three actual encoder owner calls for every input and every candidate; no sparse execution speed claim",
+    "every_candidate": [
+      "cut_parent",
+      "cut_child",
+      "mismatch"
+    ],
+    "training_label_isolation": "Change only all training labels by (label+3)%10; prepare must produce byte-identical encoder artifact.",
+    "evaluation_label_isolation": "Change only all development report labels by (label+3)%10 for ridge0.01/threshold0/full; every index, route margin, route choice and prediction must remain identical.",
+    "valid_encoder_substitution": "Prepare an alternate canonical encoder from the identical training pixel rows with every index shifted by 10000000. Its bytes must differ and the fixed trained head must refuse it; no alternate candidate is trained or scored.",
+    "noncanonical_encoder": "Append one ASCII space to the canonical encoder bytes; decode must refuse it. Refusals require the declared native refusal reason and no RESULT artifact.",
+    "native_encoder_controls": [
+      "center feature exactly Q",
+      "wrong shape/domain/grid rejects",
+      "changed centers/bandwidth/profile/artifact rejects",
+      "driver output digest recomputed by real owner"
+    ],
+    "unchanged_branches": "Fresh original parent and child still match frozen SHA-256 and independent native baselines."
+  },
+  "final": {
+    "policy": "This v1 never loads or scores the separate UCI3823 final. Any selected candidate must be frozen with its exact artifact/manifest before a separate final-only execution; no reselection afterwards.",
+    "currently_unscored": true
+  },
+  "attempt_accounting": {
+    "all_candidates_retained": true,
+    "all_four_router_fits_retained": true,
+    "parent_and_source_child_fitted_fresh": true,
+    "all_failed_children_recorded": true
+  },
+  "scope": "Adaptive public-data development hypothesis with a frozen nonlinear representation and native closed-form head fits; no new teacher information, no learned topology, no deployment/adoption/reward, no final generalization or universal BP replacement claim",
+  "expected_artifacts": {
+    "parent_sha256": "0f818635e2ecdc63f7cdd180564eed7f0d929335a9cba3480d889d031d7ff500",
+    "source_child_sha256": "b2a34d0f0230c94601a9755a5979e59c11f9d078be176102f917232b453dd3c2",
+    "policy": "fresh fits must match these existing successful native artifacts before any router development evaluation"
+  },
+  "motivation": {
+    "previous_frozen_candidates": 56,
+    "eligible": 0,
+    "best_zero_regression_new_correct": 37,
+    "min_regressions_when_new_at_least_48": 3,
+    "changed_hypothesis": "Only the router input representation becomes a training-only integer Cauchy kernel. Parent and child remain unchanged.",
+    "adaptive_development": true,
+    "independent_generalization_claim": false
+  },
+  "accounting": {
+    "prepare_distance_terms": 645120,
+    "per_fit_encoder_reconstruction_distance_terms": 645120,
+    "per_cold_encoder_median_verification_distance_terms": 129024,
+    "per_kernel_forward_squared_distance_terms": 4096,
+    "per_kernel_forward_integer_divisions": 64,
+    "per_fit_training_forward_distance_terms": 655360,
+    "per_fit_training_forward_integer_divisions": 10240,
+    "all_224_development_modes_distance_terms": 146800640,
+    "all_224_development_modes_integer_divisions": 2293760,
+    "counters": "Native loops report actual operations; preparation, cold verification, fixed negative controls, parent/child fits, all candidate predictions and hashing/copies remain included in subprocess wall/CPU receipts.",
+    "memory_note": "64x64 i64 center coordinates alone are32768 bytes; 160x64 i64 training feature scalars alone are81920 bytes. These are payload components, not peak RSS or the existing solver budget.",
+    "speed_claim": false
+  }
+}
