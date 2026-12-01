@@ -1,0 +1,142 @@
+{
+  "schema": "hepta.circuit-replay.readonly-audit.v1",
+  "observed_utc": "2026-12-01T05:33:09Z",
+  "run": 46580796128,
+  "job": 142414540186,
+  "artifact": 15454204685,
+  "head": "ef3b0b232e40001ed7a4ca1cbeae54ad24ccf74d",
+  "tree": "d379d4cbdf2e263b7cfa6078dc12abcc65e42171",
+  "original_baseline_source": {
+    "bytes": 71017,
+    "git_blob_sha1": "cae12b6e0b555eaf27d17e428bcdbd2a3cc58bd3",
+    "sha256": "874deaabeb52a352e09554bde57ffdffdbb25448a8e07ce18c2c963ed7ed0d61"
+  },
+  "source_manifest_verified_against_full_local_checkout": true,
+  "source_manifest_entries": 9,
+  "fresh_junit_independent_recounts": {
+    "baseline": {
+      "passed": 1,
+      "failed": 2,
+      "skipped": 0,
+      "error": 0
+    },
+    "candidate-all-targets": {
+      "passed": 122,
+      "failed": 0,
+      "skipped": 0,
+      "error": 0
+    }
+  },
+  "all_four_source_snapshots_exact": true,
+  "all_diff_and_status_files_empty": true,
+  "original_commands": {
+    "baseline": {
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-automation",
+        "--test",
+        "circuit_v2",
+        "--locked",
+        "--retries",
+        "0"
+      ],
+      "elapsed_seconds": 174.81594103299997,
+      "log": "baseline.log",
+      "returncode": 100
+    },
+    "candidate-all-targets": {
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-automation",
+        "--all-targets",
+        "--locked",
+        "--retries",
+        "0"
+      ],
+      "elapsed_seconds": 32.49194901999999,
+      "log": "candidate-all-targets.log",
+      "returncode": 0
+    },
+    "cargo-version": {
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "elapsed_seconds": 0.008706348999993452,
+      "log": "cargo-version.log",
+      "returncode": 0
+    },
+    "fix": {
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-automation"
+      ],
+      "elapsed_seconds": 108.19928039500002,
+      "log": "fix.log",
+      "returncode": 0
+    },
+    "fmt": {
+      "argv": [
+        "just",
+        "fmt",
+        "--base",
+        "a50fce5fce9a09bfc276b37dcb9f56bd179d8ab4"
+      ],
+      "elapsed_seconds": 0.20744926299994404,
+      "log": "fmt.log",
+      "returncode": 0
+    },
+    "just-version": {
+      "argv": [
+        "just",
+        "--version"
+      ],
+      "elapsed_seconds": 0.0013481309999860969,
+      "log": "just-version.log",
+      "returncode": 0
+    },
+    "nextest-version": {
+      "argv": [
+        "cargo",
+        "nextest",
+        "--version"
+      ],
+      "elapsed_seconds": 0.015251590999980635,
+      "log": "nextest-version.log",
+      "returncode": 0
+    },
+    "rust-version": {
+      "argv": [
+        "rustc",
+        "--version",
+        "--verbose"
+      ],
+      "elapsed_seconds": 0.011678478000021641,
+      "log": "rust-version.log",
+      "returncode": 0
+    },
+    "workspace-preflight": {
+      "argv": [
+        "python3",
+        "scripts/hepta_workspace.py"
+      ],
+      "elapsed_seconds": 0.31707051600000113,
+      "log": "workspace-preflight.log",
+      "returncode": 0
+    }
+  },
+  "post_fix_or_fmt_test_execution": false,
+  "readback_executed_tests_or_models": false,
+  "artifact_zip_sha256": "d2e5130a3dd2c7dfe1838482d6288ce14e296f4281ef55ada5be83822ad4d58b",
+  "artifact_zip_bytes": 124046,
+  "artifact_members": 33,
+  "decoded_job_log_sha256": "3971a7be5cead6fa5605795068dfef559670fbbd516288a484acbbc384f72ffe",
+  "decoded_job_log_bytes": 2321585,
+  "scope": "Exact completion replay component qualified. Required integration checks, expired claimed-node recovery, real effect binding, independent fleet and learned organization remain separate."
+}
