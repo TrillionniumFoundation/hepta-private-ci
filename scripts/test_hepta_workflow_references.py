@@ -1,4 +1,5 @@
 """Keep immutable Git inventories while enforcing current workflow consumers."""
+
 import importlib.util
 import json
 from pathlib import Path
@@ -15,7 +16,9 @@ DELETED = ".github/workflows/retired-audit-fixture.yml"
 
 class HistoricalWorkflowReferences(unittest.TestCase):
     def check_document(self, content, *, folder="qualification", suffix=".json"):
-        with tempfile.TemporaryDirectory(prefix="hepta-historical-workflow-") as directory:
+        with tempfile.TemporaryDirectory(
+            prefix="hepta-historical-workflow-"
+        ) as directory:
             root = Path(directory)
             target = root / folder / ("inventory" + suffix)
             target.parent.mkdir(parents=True)
@@ -28,11 +31,22 @@ class HistoricalWorkflowReferences(unittest.TestCase):
                 VERIFIER.verify_exact_workflow_references()
 
     def marker(self):
-        return {"1"*40: {"commit": "2"*40, "blob_sha256": "3"*64, "path": DELETED}}
+        return {
+            "1" * 40: {"commit": "2" * 40, "blob_sha256": "3" * 64, "path": DELETED}
+        }
 
     def ledger(self):
-        return [{"oid": "1"*40, "commit": "2"*40, "sha256": "3"*64,
-                 "type": "blob", "nbytes": 42, "path": DELETED, "marker": False}]
+        return [
+            {
+                "oid": "1" * 40,
+                "commit": "2" * 40,
+                "sha256": "3" * 64,
+                "type": "blob",
+                "nbytes": 42,
+                "path": DELETED,
+                "marker": False,
+            }
+        ]
 
     def test_both_pinned_inventory_formats_keep_deleted_paths(self):
         for value in (self.marker(), self.ledger()):
@@ -51,31 +65,44 @@ class HistoricalWorkflowReferences(unittest.TestCase):
             self.check_document(json.dumps(self.marker()), folder="docs")
 
     def test_unpinned_or_malformed_history_is_rejected(self):
-        for field, replacement in (("commit", "main"), ("commit", "0"*40),
-                                   ("commit", "2"*39), ("blob_sha256", ""),
-                                   ("blob_sha256", "3"*63)):
+        for field, replacement in (
+            ("commit", "main"),
+            ("commit", "0" * 40),
+            ("commit", "2" * 39),
+            ("blob_sha256", ""),
+            ("blob_sha256", "3" * 63),
+        ):
             with self.subTest(field=field, replacement=replacement):
                 value = self.marker()
-                value["1"*40][field] = replacement
-                with self.assertRaisesRegex(SystemExit, "stale exact workflow references"):
+                value["1" * 40][field] = replacement
+                with self.assertRaisesRegex(
+                    SystemExit, "stale exact workflow references"
+                ):
                     self.check_document(json.dumps(value))
-        value = {"not-an-object-id": self.marker()["1"*40]}
+        value = {"not-an-object-id": self.marker()["1" * 40]}
         with self.assertRaisesRegex(SystemExit, "stale exact workflow references"):
             self.check_document(json.dumps(value))
 
     def test_ledger_requires_a_bounded_blob_record_with_valid_identity(self):
-        for field, replacement in (("oid", "short"), ("type", "tree"),
-                                   ("nbytes", -1), ("nbytes", True),
-                                   ("marker", "false"), ("sha256", "x"*64)):
+        for field, replacement in (
+            ("oid", "short"),
+            ("type", "tree"),
+            ("nbytes", -1),
+            ("nbytes", True),
+            ("marker", "false"),
+            ("sha256", "x" * 64),
+        ):
             with self.subTest(field=field, replacement=replacement):
                 value = self.ledger()
                 value[0][field] = replacement
-                with self.assertRaisesRegex(SystemExit, "stale exact workflow references"):
+                with self.assertRaisesRegex(
+                    SystemExit, "stale exact workflow references"
+                ):
                     self.check_document(json.dumps(value))
 
     def test_extra_fields_do_not_turn_live_records_into_history(self):
         value = self.marker()
-        value["1"*40]["consumer"] = True
+        value["1" * 40]["consumer"] = True
         with self.assertRaisesRegex(SystemExit, "stale exact workflow references"):
             self.check_document(json.dumps(value))
 
@@ -84,14 +111,24 @@ class HistoricalWorkflowReferences(unittest.TestCase):
         duplicated = record.replace('"path": ', '"path": "ignored", "path": ')
         for content in (duplicated, record[:-1]):
             with self.subTest(content=content[-40:]):
-                with self.assertRaisesRegex(SystemExit, "stale exact workflow references"):
+                with self.assertRaisesRegex(
+                    SystemExit, "stale exact workflow references"
+                ):
                     self.check_document(content)
 
     def test_non_json_numeric_constants_do_not_receive_an_exception(self):
         for constant in ("NaN", "Infinity", "-Infinity"):
-            content = '{"history": ' + json.dumps(self.marker()) + ', "invalid": ' + constant + '}'
+            content = (
+                '{"history": '
+                + json.dumps(self.marker())
+                + ', "invalid": '
+                + constant
+                + "}"
+            )
             with self.subTest(constant=constant):
-                with self.assertRaisesRegex(SystemExit, "stale exact workflow references"):
+                with self.assertRaisesRegex(
+                    SystemExit, "stale exact workflow references"
+                ):
                     self.check_document(content)
 
     def test_history_fields_do_not_exempt_markdown_or_other_values(self):
@@ -99,7 +136,7 @@ class HistoricalWorkflowReferences(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, "stale exact workflow references"):
                 self.check_document(content, suffix=".md")
         value = self.marker()
-        value["1"*40]["path"] = "see " + DELETED
+        value["1" * 40]["path"] = "see " + DELETED
         with self.assertRaisesRegex(SystemExit, "stale exact workflow references"):
             self.check_document(json.dumps(value))
 

@@ -198,8 +198,9 @@ def verify_exact_workflow_references() -> None:
         for workflow, location in workflow_references(
             text,
             WORKFLOW_REFERENCE_RE,
-            historical_json=(path.suffix == ".json"
-                             and path.is_relative_to(ROOT / "qualification")),
+            historical_json=(
+                path.suffix == ".json" and path.is_relative_to(ROOT / "qualification")
+            ),
         ):
             if not (ROOT / workflow).is_file():
                 missing.append(f"{path.relative_to(ROOT)}:{location}: {workflow}")

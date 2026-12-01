@@ -123,6 +123,26 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         ]
         return result, calls
 
+    def test_authenticated_native_msvc_passes_matching_cc_to_actual_child(self) -> None:
+        self.env["BUILDBUDDY_API_KEY"] = "fixture-key"
+        result, calls = self.run_wrapper(
+            "--windows-msvc-host-platform",
+            "--",
+            "build",
+            "--config=clippy",
+            "--platforms=//:windows_x86_64_msvc",
+            "--",
+            "//fake:target",
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(len(calls), 1)
+        args = calls[0]
+        self.assertIn("--config=buildbuddy-generic", args)
+        self.assertIn("--host_platform=//:local_windows_msvc", args)
+        self.assertIn("--extra_toolchains=//:local_windows_msvc_cc_toolchain", args)
+        self.assertIn("--repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=0", args)
+        self.assertEqual(args[args.index("--") + 1 :], ["//fake:target"])
+
     def test_keyless_cross_uses_msvc_exec_and_gnullvm_target(self) -> None:
         result, calls = self.run_wrapper(
             "--windows-cross-compile",

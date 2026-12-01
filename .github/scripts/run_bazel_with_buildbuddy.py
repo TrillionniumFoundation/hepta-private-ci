@@ -202,6 +202,13 @@ def bazel_args_without_remote_execution(
             if not option_contains_value(prefix, option, value):
                 injected_args.append(f"{option}={value}")
 
+    if requested_native_windows_msvc and not requested_windows_cross:
+        if not any(
+            arg == "--host_platform" or arg.startswith("--host_platform=")
+            for arg in prefix
+        ):
+            injected_args.append("--host_platform=//:local_windows_msvc")
+
     if requested_windows_cross or requested_native_windows_msvc:
         # Keep native archives on the same ABI as the Rust action that links
         # them. Without this bounded override, globally registered hermetic
@@ -238,6 +245,21 @@ def bazel_args_with_remote_config(
     if config is None:
         configured_args = bazel_args_without_remote_execution(args, env)
     else:
+        try:
+            separator_idx = args.index("--")
+        except ValueError:
+            separator_idx = len(args)
+        if (
+            env.get("RUNNER_OS") == "Windows"
+            and not uses_remote_execution(args)
+            and option_contains_value(
+                args[:separator_idx], "--platforms", "//:windows_x86_64_msvc"
+            )
+        ):
+            # A cache/BES credential does not move native compilation to RBE.
+            # Keep the same MSVC compiler selection as a keyless local build;
+            # otherwise hermetic LLVM can feed MinGW objects to rust-lld/MSVC.
+            args = bazel_args_without_remote_execution(args, env)
         # `remote_config()` returns a configuration only when this key is present.
         api_key = env["BUILDBUDDY_API_KEY"]
         remote_args = [

@@ -5,31 +5,41 @@ Other strings in the same JSON remain current references. This classifies the
 reference's meaning; it does not attest the availability or integrity of a Git
 object whose identifiers were recorded by an earlier audit.
 """
+
 import json
 import re
 
 
 def _digest(value, length):
-    return (isinstance(value, str) and len(value) == length
-            and re.fullmatch(r"[0-9a-f]+", value) is not None
-            and any(c != "0" for c in value))
+    return (
+        isinstance(value, str)
+        and len(value) == length
+        and re.fullmatch(r"[0-9a-f]+", value) is not None
+        and any(c != "0" for c in value)
+    )
 
 
 def _historical_blob(value, parent_key, pattern):
     if not isinstance(value, dict):
         return False
-    if not (_digest(value.get("commit"), 40)
-            and isinstance(value.get("path"), str)
-            and pattern.fullmatch(value["path"])):
+    if not (
+        _digest(value.get("commit"), 40)
+        and isinstance(value.get("path"), str)
+        and pattern.fullmatch(value["path"])
+    ):
         return False
     if set(value) == {"commit", "path", "blob_sha256"}:
         return _digest(parent_key, 40) and _digest(value["blob_sha256"], 64)
     required = {"oid", "type", "nbytes", "sha256", "commit", "path"}
-    return (required <= set(value) <= required | {"marker"}
-            and value["type"] == "blob"
-            and _digest(value["oid"], 40) and _digest(value["sha256"], 64)
-            and type(value["nbytes"]) is int and value["nbytes"] >= 0
-            and ("marker" not in value or type(value["marker"]) is bool))
+    return (
+        required <= set(value) <= required | {"marker"}
+        and value["type"] == "blob"
+        and _digest(value["oid"], 40)
+        and _digest(value["sha256"], 64)
+        and type(value["nbytes"]) is int
+        and value["nbytes"] >= 0
+        and ("marker" not in value or type(value["marker"]) is bool)
+    )
 
 
 def _unique(items):
@@ -64,8 +74,9 @@ def workflow_references(text, pattern, *, historical_json=False):
     """Yield (workflow, location), preserving every unqualified current use."""
     if historical_json:
         try:
-            value = json.loads(text, object_pairs_hook=_unique,
-                               parse_constant=_invalid_constant)
+            value = json.loads(
+                text, object_pairs_hook=_unique, parse_constant=_invalid_constant
+            )
         except (ValueError, TypeError, RecursionError):
             # An invalid or ambiguous inventory receives no historical exception.
             pass

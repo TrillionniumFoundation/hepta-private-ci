@@ -1,0 +1,25 @@
+...........FF.................................
+======================================================================
+FAIL: test_windows_argument_lint_preserves_the_entire_large_crlf_query_roster (test_run_bazel_ci.RunBazelCiIntegrationTest.test_windows_argument_lint_preserves_the_entire_large_crlf_query_roster)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/682d51c3bfc6/hepta-private-ci/.github/scripts/test_run_bazel_ci.py", line 367, in test_windows_argument_lint_preserves_the_entire_large_crlf_query_roster
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : /workspace/scratch/682d51c3bfc6/hepta-private-ci/.github/scripts/run-argument-comment-lint-bazel.sh: line 39: ./.github/scripts/run-bazel-query-ci.sh: No such file or directory
+Failed to discover Windows Bazel lint targets.
+
+
+======================================================================
+FAIL: test_windows_argument_lint_uses_the_shared_split_abi_wrapper (test_run_bazel_ci.RunBazelCiIntegrationTest.test_windows_argument_lint_uses_the_shared_split_abi_wrapper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/682d51c3bfc6/hepta-private-ci/.github/scripts/test_run_bazel_ci.py", line 318, in test_windows_argument_lint_uses_the_shared_split_abi_wrapper
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : /workspace/scratch/682d51c3bfc6/hepta-private-ci/.github/scripts/run-argument-comment-lint-bazel.sh: line 39: ./.github/scripts/run-bazel-query-ci.sh: No such file or directory
+Failed to discover Windows Bazel lint targets.
+
+
+----------------------------------------------------------------------
+Ran 46 tests in 1.005s
+
+FAILED (failures=2)
