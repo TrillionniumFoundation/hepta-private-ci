@@ -1,0 +1,23 @@
+{
+  "schema": "hepta-q147-advantage-projection-v1",
+  "phase": "FROZEN_BEFORE_CANDIDATE_CONSTRUCTION_AND_NEW_WORLD_DRAW",
+  "parent": "ee5d007f0f96fcf8f15a900afe3499b8c2f5123b",
+  "calibration": "The two previously revealed per-domain worst EDIT-minus-KEEP graphs; these are now explicitly calibration examples, never test data.",
+  "parent_head": "Original KEEP fit53 Q147 with B49, body, physical tables, task and feature schema unchanged",
+  "target_directions": ["EDIT", "GD128_EIGHTH"],
+  "bad_action_rule": "Exact Fraction action advantage against exact KEEP values is strictly negative, excluding the incumbent action.",
+  "constraints": "For every bad action, preserve at least half the original nonnegative incumbent-minus-bad score margin. Terms for fixed terminal scores have zero editable coefficient.",
+  "direct_solver": {"method": "SLSQP convex projection", "objective": "0.5 * squared Euclidean distance to the original target delta", "jacobian": "analytic linear/quadratic; no neural backward pass", "maxiter": 512, "ftol": 1e-12},
+  "checks": ["finite source and candidate", "B49 and body protected", "exact original common Q147 radius", "all 980 calibration states select an action with nonnegative exact KEEP advantage"],
+  "rounding_repair": "Try projected delta scaled by 2^-k for k=0..20 in that fixed order; first candidate passing all exact-radius and actual-action checks is sealed. Otherwise seal KEEP and report failure to produce a nonzero safe repair.",
+  "confirmation": {"IID": 64, "OOD": 64, "seed_bytes_per_world": 32, "entropy_calls": 1, "draw_after_both_candidates_sealed": true, "no_parameter_selection_or_retry_from_confirmation": true},
+  "arms": ["KEEP", "EDIT", "GD128_FULL", "GD128_EIGHTH", "REPAIR_EDIT", "REPAIR_GD128_EIGHTH"],
+  "no_edit_baseline": "KEEP with the original, already corrected task semantics; a semantics change is not fabricated to make a redundant comparison.",
+  "training_comparator_scope": "Original frozen GD128 heads, evaluated on exactly the same new worlds. No claim that historical optimizer time and this new constrained solve have equal total cost.",
+  "confirmation_statistics": "Report all paired means, wins/ties/losses, worst decline, and fixed distribution-free Hoeffding lower bounds at per-comparison delta .005. Per-domain strict improvement eligibility requires positive lower bound; no optional stopping.",
+  "eligibility": "Both IID and OOD lower bounds positive and no observed decline exceeding .05; otherwise research candidate only, no adoption.",
+  "uniform_difference_bounds": {"IID": 2.526, "OOD": 3.051},
+  "scope": "Own-law Renewal controlled research with real prior checkpoints; not Laya, ScaleNet, a market simulation or a production trading experiment. Model-based safety on calibration is not unseen-world safety.",
+  "failure_policy": "Preserve partial per-world records, all candidate/seed/source hashes and exception; never replace failed or high-regret worlds.",
+  "limits": {"max_states_per_world": 20000, "confirmation_cpu_seconds": 1800, "confirmation_wall_seconds": 2400}
+}
