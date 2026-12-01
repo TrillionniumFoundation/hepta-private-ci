@@ -1,0 +1,577 @@
+{
+  "schema": "hepta-WAIT8-proof-and-causal-input-diagnosis-safe-v1",
+  "status": "INDEPENDENT_ROOT_AND_TWO_CHILD_FARKAS_PASS",
+  "sources": {
+    "search": "efe59283b9737310f5eba19dfb4aefa3962d970d",
+    "two_fixed_certificate_LPs": "2f21074ee4888841a1e5e92308639ad5aae952bc",
+    "independent_readback": "15bcc06ad7e844031667aadf482ea7fa78a15202"
+  },
+  "results": {
+    "status": "INDEPENDENT_ROOT_AND_TWO_CHILD_FARKAS_PASS",
+    "certificates": {
+      "prefix1": {
+        "support": 50,
+        "residuals": {
+          "construction": -0.010260503356716397,
+          "margin_free": -0.01025954968239999,
+          "roundoff_relaxed": -0.010259548751077416
+        },
+        "all147_normal_coordinates_exact_zero": true
+      },
+      "prefix5": {
+        "support": 50,
+        "residuals": {
+          "construction": -0.008168452748047506,
+          "margin_free": -0.0081674990737311,
+          "roundoff_relaxed": -0.008167498142408525
+        },
+        "all147_normal_coordinates_exact_zero": true
+      },
+      "root": {
+        "support": 50,
+        "residuals": {
+          "construction": -0.008168452748047506,
+          "margin_free": -0.0081674990737311,
+          "roundoff_relaxed": -0.008167498142408525
+        },
+        "all147_normal_coordinates_exact_zero": true
+      }
+    },
+    "original_root_timeout_and_numeric_children_preserved": true,
+    "child_assignments_covered": [
+      192,
+      192
+    ],
+    "all384_assignments_excluded": true,
+    "stronger_all8_states_unconstrained_root_excluded": true,
+    "root_certificate_exactly_prefix5_with_no_added_constraint": true,
+    "root_core_states": 50,
+    "root_core_worlds": 37,
+    "root_core_states_with_nonnegative_alternative": 26,
+    "root_core_states_with_reserved_alternative": 26,
+    "reserved_action_counts": {
+      "WAIT": 4,
+      "READ": 4,
+      "REPAIR": 1,
+      "SUBMIT0": 8,
+      "SUBMIT1": 13
+    },
+    "reserved_states_positive_KEEP_occupancy": 2,
+    "all_STOP_unselectable": true,
+    "root_core_disjoint_from_original8": true,
+    "feature_summary": {
+      "X00_tick_fraction": {
+        "moment": [
+          0.00816685148232848,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 1.0000792951119561,
+        "rounded_Q_relaxed_L2_lower": 1.0000791810750378
+      },
+      "X01_budget_fraction": {
+        "moment": [
+          0.005414518795915235,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 1.5084441261692063,
+        "rounded_Q_relaxed_L2_lower": 1.508443954164526
+      },
+      "X02_elapsed_over_9": {
+        "moment": [
+          -0.0052603045493417955,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 1.5526665798756978,
+        "rounded_Q_relaxed_L2_lower": 1.552666402828425
+      },
+      "X03_charges": {
+        "moment": [
+          -0.0025605153865141143,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 3.1897871486139877,
+        "rounded_Q_relaxed_L2_lower": 3.1897867848893333
+      },
+      "X04_broken": {
+        "moment": [
+          -0.0037813164333264475,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 2.159961806355915,
+        "rounded_Q_relaxed_L2_lower": 2.159961560060057
+      },
+      "X05_pending": {
+        "moment": [
+          0.0008238174971106964,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 9.91420927860389,
+        "rounded_Q_relaxed_L2_lower": 9.91420814810766
+      },
+      "X06_pending_slots_over_2": {
+        "moment": [
+          0.0004119087485553482,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 19.82841855720778,
+        "rounded_Q_relaxed_L2_lower": 19.82841629621532
+      },
+      "X07_last_symbol": {
+        "moment": [
+          0.0019312675283362215,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 4.229087350092487,
+        "rounded_Q_relaxed_L2_lower": 4.229086867858638
+      },
+      "X08_last_reliability": {
+        "moment": [
+          -0.002262498767760556,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 3.6099463080881025,
+        "rounded_Q_relaxed_L2_lower": 3.609945896453591
+      },
+      "X09_latency_price": {
+        "moment": [
+          -0.000016644991595165786,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 490.6880863852878,
+        "rounded_Q_relaxed_L2_lower": 490.6880304331674
+      },
+      "X10_repair_price": {
+        "moment": [
+          -0.00002219332212688772,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 368.0160647889658,
+        "rounded_Q_relaxed_L2_lower": 368.01602282487545
+      },
+      "X11_failure_probability": {
+        "moment": [
+          -0.00008877328850755087,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 92.00401619724146,
+        "rounded_Q_relaxed_L2_lower": 92.00400570621889
+      },
+      "X12_slot_0_duration_over_2": {
+        "moment": [
+          -0.006580200329476818,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 1.2412234680977388,
+        "rounded_Q_relaxed_L2_lower": 1.2412233265636627
+      },
+      "X13_slot_0_reliability": {
+        "moment": [
+          -0.005365488671953779,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 1.522228369696101,
+        "rounded_Q_relaxed_L2_lower": 1.5222281961196327
+      },
+      "X14_slot_0_read_price": {
+        "moment": [
+          0.007786056920383556,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 1.048990414178574,
+        "rounded_Q_relaxed_L2_lower": 1.0489902945644247
+      },
+      "X15_slot_0_delay_over_2": {
+        "moment": [
+          -0.0066438582200094515,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 1.229330729715584,
+        "rounded_Q_relaxed_L2_lower": 1.2293305895376114
+      },
+      "X16_slot_1_duration_over_2": {
+        "moment": [
+          -0.003883753133128696,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 2.10299130602863,
+        "rounded_Q_relaxed_L2_lower": 2.1029910662289972
+      },
+      "X17_slot_1_reliability": {
+        "moment": [
+          0.005042689953427306,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 1.6196710781673165,
+        "rounded_Q_relaxed_L2_lower": 1.619670893479663
+      },
+      "X18_slot_1_read_price": {
+        "moment": [
+          0.0004488091792018351,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 18.198155145258454,
+        "rounded_Q_relaxed_L2_lower": 18.19815307016147
+      },
+      "X19_slot_1_delay_over_2": {
+        "moment": [
+          -0.00228546104069961,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 3.573676789183385,
+        "rounded_Q_relaxed_L2_lower": 3.57367638168461
+      },
+      "X20_slot_2_duration_over_2": {
+        "moment": [
+          0.0025488298598967513,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 3.204411248564842,
+        "rounded_Q_relaxed_L2_lower": 3.204410883172632
+      },
+      "X21_slot_2_reliability": {
+        "moment": [
+          0.0018011358250402238,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 4.534638065704289,
+        "rounded_Q_relaxed_L2_lower": 4.53463754862914
+      },
+      "X22_slot_2_read_price": {
+        "moment": [
+          0.003124625346613307,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 2.613913083238482,
+        "rounded_Q_relaxed_L2_lower": 2.613912785179524
+      },
+      "X23_slot_2_delay_over_2": {
+        "moment": [
+          0.007426693321900257,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 1.0997490699725425,
+        "rounded_Q_relaxed_L2_lower": 1.0997489445704915
+      },
+      "X24_slot_3_duration_over_2": {
+        "moment": [
+          -0.005413907786357069,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 1.5086143680380042,
+        "rounded_Q_relaxed_L2_lower": 1.5086141960139114
+      },
+      "X25_slot_3_reliability": {
+        "moment": [
+          0.00325569469804983,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 2.5086808903253286,
+        "rounded_Q_relaxed_L2_lower": 2.508680604265774
+      },
+      "X26_slot_3_read_price": {
+        "moment": [
+          -0.010701601465296326,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 0.7632034420471612,
+        "rounded_Q_relaxed_L2_lower": 0.7632033550206935
+      },
+      "X27_slot_3_delay_over_2": {
+        "moment": [
+          -0.0018851122728408768,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 4.33263269854088,
+        "rounded_Q_relaxed_L2_lower": 4.332632204499974
+      },
+      "X28_slot_4_duration_over_2": {
+        "moment": [
+          -0.007366497004200101,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 1.1087358169119321,
+        "rounded_Q_relaxed_L2_lower": 1.1087356904851415
+      },
+      "X29_slot_4_reliability": {
+        "moment": [
+          -0.003021856098319166,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 2.702808740056839,
+        "rounded_Q_relaxed_L2_lower": 2.702808431861298
+      },
+      "X30_slot_4_read_price": {
+        "moment": [
+          0.0018952991959448242,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 4.309345506612494,
+        "rounded_Q_relaxed_L2_lower": 4.3093450152269765
+      },
+      "X31_slot_4_delay_over_2": {
+        "moment": [
+          -0.012000438334545846,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 0.6806000619343374,
+        "rounded_Q_relaxed_L2_lower": 0.6805999843269577
+      },
+      "X32_slot_5_duration_over_2": {
+        "moment": [
+          0.006041606067091773,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 1.3518754753341045,
+        "rounded_Q_relaxed_L2_lower": 1.3518753211826149
+      },
+      "X33_slot_5_reliability": {
+        "moment": [
+          0.009431914137263525,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 0.8659428992746038,
+        "rounded_Q_relaxed_L2_lower": 0.8659428005329738
+      },
+      "X34_slot_5_read_price": {
+        "moment": [
+          -0.004592160981890016,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 1.7785742063357646,
+        "rounded_Q_relaxed_L2_lower": 1.7785740035287247
+      },
+      "X35_slot_5_delay_over_2": {
+        "moment": [
+          -0.005380667621019168,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 1.517934139218224,
+        "rounded_Q_relaxed_L2_lower": 1.5179339661314175
+      },
+      "X36_drive_0": {
+        "moment": [
+          0.007484490754022066,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 1.0912564851980069,
+        "rounded_Q_relaxed_L2_lower": 1.0912563607643473
+      },
+      "X37_drive_1": {
+        "moment": [
+          -0.0034370191605755875,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 2.3763321332090896,
+        "rounded_Q_relaxed_L2_lower": 2.376331862240983
+      },
+      "X38_drive_2": {
+        "moment": [
+          0.0002646045874942638,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 30.866808285809324,
+        "rounded_Q_relaxed_L2_lower": 30.866804766132724
+      },
+      "X39_drive_3": {
+        "moment": [
+          0.006251984107172843,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 1.3063851304997087,
+        "rounded_Q_relaxed_L2_lower": 1.3063849815353865
+      },
+      "X40_drive_4": {
+        "moment": [
+          0.0072483723710487094,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 1.1268045646155744,
+        "rounded_Q_relaxed_L2_lower": 1.1268044361284428
+      },
+      "X41_drive_5": {
+        "moment": [
+          -0.0049738589562270934,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 1.6420849778029356,
+        "rounded_Q_relaxed_L2_lower": 1.6420847905594729
+      },
+      "X42_prior_distance": {
+        "moment": [
+          0.009920061256849766,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 0.8233315160318664,
+        "rounded_Q_relaxed_L2_lower": 0.823331422149122
+      },
+      "X83_analytic_endpoint_probability": {
+        "moment": [
+          -0.0038249566408977247,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 2.1353180808382106,
+        "rounded_Q_relaxed_L2_lower": 2.135317837352425
+      },
+      "derived_OLD_terminal_confidence": {
+        "moment": [
+          0.005976257918783065,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 1.3666577287538209,
+        "rounded_Q_relaxed_L2_lower": 1.3666575729167423
+      },
+      "derived_FIXED_B_terminal_confidence": {
+        "moment": [
+          -0.0081674990737311,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 1,
+        "rounded_Q_relaxed_L2_lower": 0.9999998859721236
+      },
+      "derived_exact_confidence_change": {
+        "moment": [
+          -0.014143756992514163,
+          0,
+          0
+        ],
+        "nonzero": true,
+        "necessary_single_feature_L2_lower": 0.5774631929871176,
+        "rounded_Q_relaxed_L2_lower": 0.577463127140216
+      }
+    },
+    "causal44_norm_lower": 0.22709530866214842,
+    "causal44_nonzero_moments": 44,
+    "counts": {
+      "new_solver_calls": 0,
+      "new_neural_forward_calls": 0,
+      "source_bound_worlds": 47,
+      "captured_hidden_words": 1146551,
+      "certificate_rows": 150,
+      "normal_coordinates": 441,
+      "recursive_values": 18705,
+      "reverse_values": 18705,
+      "legal_advantages": 225,
+      "public_feature_rows": 50
+    },
+    "new_worlds": 0,
+    "new512_used": false,
+    "candidate_proposed": false,
+    "scope": "Fixed old128 input/body and fixed all-correct B candidate, joint original parameter radius; other59248 desired actions remain fixed, all8 selected states are unconstrained in the root. Root contradiction excludes this outer relaxation; no claim about changing additional states, arbitrary joint B/Q, market behavior or training impossibility.",
+    "cpu_seconds": 0.761722325,
+    "wall_seconds": 3.0872810219880193,
+    "protocol_sha256": "8fded2400bab1c5c62e318a6b9838343aca846b78bf682ec649b7de4107b066e"
+  },
+  "private_evidence_pins": {
+    "root_certificate": "7a5853027114dcf8c3afb6dcafbf9034c4b85f27b3e34e1674bfcdeedb4c2cd0",
+    "independent_result": "07190f76d7aeeb72df114eea86b3c2d21825aaeaf58ad5dcfe4c778abfefc6a9",
+    "independent_manifest": "27a29fd885b5138b3c1937f871ff3ae22b3f6037941efebbbbef30abae0937a2"
+  },
+  "budget_accounting": {
+    "original_primary_LPs": 3,
+    "posthoc_certificate_LPs": 2,
+    "independent_solver_calls": 0,
+    "original_primary_run_cpu_seconds": 21.569371539,
+    "posthoc_certificate_cpu_seconds": 10.907692182,
+    "independent_cpu_seconds": 0.761722325,
+    "total_cpu_seconds": 33.238786046
+  },
+  "limitations": [
+    "No new weight candidate; no model quality improvement claim.",
+    "All data are disclosed old128 development worlds. No new512 access.",
+    "New causal features mean an explicit readout/schema change; the fixed-network impossibility claim remains limited to the declared family.",
+    "Moment lower bounds are necessary real-affine conditions. Relaxed variants allow old Q roundoff only; a future expanded floating evaluator requires its own arithmetic contract.",
+    "Source-bound captured binary64 hidden values and fixed B terminal score words; body edits also change B thresholds and invalidate the fixed-threshold derivation."
+  ]
+}
