@@ -1,6 +1,6 @@
 {
   "schema": "hepta-dataset-http302-readback-protocol-v1",
-  "status": "DRAFT_NOT_EXECUTABLE",
+  "status": "FROZEN_FOR_ONE_ORIGINAL_REDIRECT_READBACK",
   "method": "hepta.dataset.original-http302-readback.v1",
   "fixed_readonly_slot": "redirect_readback_v1",
   "source_files": {
@@ -269,17 +269,47 @@
     "numeric_qualification": false
   },
   "qualification": {
-    "new_public_controls": "NOT_RUN",
+    "new_public_controls": {
+      "status": "PASS",
+      "invocations": 1,
+      "tests": 2,
+      "source_commit": "9062cca7ed1f75b1dfb3e1908323d6ee624db9c4",
+      "control_plan": {
+        "bytes": 4821,
+        "sha256": "a30883b71a8b3ba92783d1e1a285309c763fd49db5323dc72e953b3610cb9d28"
+      },
+      "result": {
+        "bytes": 2411,
+        "sha256": "a8d4b3d9f0a5ef67c8b2d8bda06c13af8768c1044309c4d3f76c54e8de778780"
+      },
+      "external_wait": {
+        "bytes": 1125,
+        "sha256": "1f7b3484f03dd8b0073e46e0ec2c64988b02a210a87a75cf8d1bb0d4ed5a5385"
+      },
+      "qualification": {
+        "bytes": 3032,
+        "sha256": "6619372d3e932f7db97984610f29f0f7aba35f70a6bff0b52d4ec2029bc7567c"
+      },
+      "scope": "Manufactured HTTPResponse/socket-free transport and real journal/fsync only. Explicit original-auth/old-claim and SDK-serialization seams. No provider/numeric/owner qualification."
+    },
     "old_controls_repeated": 0,
     "official_sdk_source_peer_review": {
       "git_blob": "f0606bf8dc75370ced4cc72bf550a6e0cb410da9",
       "bytes": 3779,
       "sha256": "9c249e6441633d225a6a0e173acc00339d2697bd663b3042062d962ae9af302c"
     },
-    "source_review": "PENDING"
+    "source_review": {
+      "root": "Completed source/control review; final actual protocol/request binding still required before dispatch.",
+      "peer": {
+        "git_blob": "dc7109b249abf1993eba9e19745f6fe477e13569",
+        "bytes": 5694,
+        "sha256": "bac7e33e59c8c4cc9387c0f456a7fec71407061af232f7e654a8dbda6cc1ead3",
+        "scope": "New transport and manager plus required inherited critical-path methods; no execution."
+      }
+    }
   },
   "source_origins": {
-    "new_sources": "This new independent DRAFT; no installed release or original entry is changed.",
+    "new_sources": "Same twelve production/observer source bytes as reviewed 50ac8c1912634f4102f793e2fc1fc284482b99ec and the single completed control invocation. Only protocol/qualification metadata change.",
     "original_sources": {
       "repository": "TrillionniumFoundation/hepta-private-ci",
       "commit": "45c68de9b29a232d25174ccde5d4813b3177921f",

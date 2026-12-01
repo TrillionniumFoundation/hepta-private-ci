@@ -1,0 +1,83 @@
+{
+  "schema": "hepta-http302-readback-control-qualification-v1",
+  "status": "PASS_TWO_ORIGINAL_OFFLINE_CONTROLS",
+  "source_commit": "9062cca7ed1f75b1dfb3e1908323d6ee624db9c4",
+  "algorithm_commit": "50ac8c1912634f4102f793e2fc1fc284482b99ec",
+  "invocations": 1,
+  "tests_run": 2,
+  "failures": 0,
+  "errors": 0,
+  "control_plan": {
+    "bytes": 4821,
+    "sha256": "a30883b71a8b3ba92783d1e1a285309c763fd49db5323dc72e953b3610cb9d28"
+  },
+  "original_results": {
+    "SOURCE_STAGE.json": {
+      "bytes": 3555,
+      "sha256": "f3c74ac070fbf290804f5117c256bf2c5fb84bbb02ac40b02afb67afbe7197fe"
+    },
+    "EXTERNAL_WAIT.json": {
+      "bytes": 1125,
+      "sha256": "1f7b3484f03dd8b0073e46e0ec2c64988b02a210a87a75cf8d1bb0d4ed5a5385"
+    },
+    "CONTROL_RESULT.json": {
+      "bytes": 2411,
+      "sha256": "a8d4b3d9f0a5ef67c8b2d8bda06c13af8768c1044309c4d3f76c54e8de778780"
+    },
+    "stdout.log": {
+      "bytes": 2582,
+      "sha256": "f39d6fd74f18a280bfbdcc262b8a337e30523a0226716c4a4c3873bf9e60193c"
+    },
+    "stderr.log": {
+      "bytes": 360,
+      "sha256": "684449f1ab3efb252a199bfdcca20bdf38d4c6858a256947c2a07e93fc481190"
+    },
+    "CLAIM.json": {
+      "bytes": 2320,
+      "sha256": "d7faef0b21435830318021d2d9fd887cd93e19c5000d2b96be750ee67c4f912b"
+    }
+  },
+  "counts": {
+    "actual_provider_calls": 0,
+    "durable_result_snapshots": 10,
+    "entropy": 0,
+    "manufactured_api_redirects": 14,
+    "manufactured_gets": 9,
+    "manufactured_json_reads": 19,
+    "model_calls": 0,
+    "original_prefix_checks": 11,
+    "real_credential_loads": 0
+  },
+  "costs": {
+    "waited_child_cpu_seconds": 0.220883,
+    "parent_self_cpu_before_receipt": 0.0031820690000000026,
+    "inclusive_cpu_before_receipt": 0.224065069,
+    "wall_before_receipt": 0.4923817050002981,
+    "source_stage_self_cpu_before_exec": 0.007819207000000002,
+    "source_stage_wall_before_exec": 0.031212062982376665,
+    "source_stage_is_separate_prefix": true,
+    "final_receipt_and_startup_not_claimed_measured": true
+  },
+  "native_terminal_projection": {
+    "bytes": 866,
+    "sha256": "4c89039ad0e4984ab2e5c8fb21ed9c7d04da6860a128cbbc181028422fc552c9"
+  },
+  "scope": "Manufactured HTTPResponse/socket-free transport and real journal/fsync only. Explicit original-auth/old-claim and SDK-serialization seams. No provider/numeric/owner qualification.",
+  "old_controls_repeated": 0,
+  "original_dataset_reads_in_this_qualification": 0,
+  "original_dataset_writes_in_this_qualification": 0,
+  "artifact_retention": {
+    "case_snapshots": 10,
+    "recorded_sidecar_files": 167,
+    "remote_original_files_retained": true,
+    "full_case_archive_independent_readback": "PENDING: separate read-only packaging request timed out without job ID; the original completed control outcome is independently known.",
+    "pack_request_replayed": false
+  },
+  "not_qualified": [
+    "provider authorization",
+    "original Dataset whole-file delivery",
+    "numeric capsule",
+    "model or fresh-world execution",
+    "general owner qualification"
+  ]
+}
