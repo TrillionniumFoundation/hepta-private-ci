@@ -140,7 +140,12 @@ remain the only numerical controls and will not be rerun for packaging.
 SOURCE_ORIGINS.json maps exact upstream files to the local build layout. Copy
 those bytes unchanged, place the five recovered inputs in an independent
 private directory, then invoke only the stdlib assembler with that directory
-and a create-only output. It checks whole source/input identities, parses source
+and a create-only output. Its required --configured-account has no public
+default: pass the already authorized configured alias privately. Public entry
+metadata is explicitly a projection, not the complete private protocol bytes;
+only the private protocol's full hash and byte length are published. Earlier
+published DRAFT history is preserved rather than rewritten. The assembler
+checks whole source/input identities, parses source
 AST, builds/readbacks the two ZIPs and measures the complete private script.
 It imports no scientific module. Its output remains nonexecutable DRAFT.
 

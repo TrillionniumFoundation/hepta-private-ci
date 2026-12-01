@@ -96,7 +96,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--original-input-directory", required=True)
     parser.add_argument("--output", required=True)
+    parser.add_argument("--configured-account", required=True,
+                        help="Existing configured account alias, retained only in private entry metadata")
     a = parser.parse_args()
+    if (not a.configured_account or len(a.configured_account) > 64
+            or any(c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-" for c in a.configured_account)):
+        raise ValueError("explicit private account alias")
     source = Path(__file__).resolve().parent
     out = Path(a.output)
     original = Path(a.original_input_directory)
@@ -210,7 +215,7 @@ def main():
         raise ValueError("formal whole-code2MiB cap")
     ast.parse(payload, filename="payload.py")
     entry = {"schema": "hepta-matched-gd128-kaggle-entry-v1", "status": STATUS,
-        "request_id": REQUEST_ID, "configured_account": "qiqian",
+        "request_id": REQUEST_ID, "configured_account": a.configured_account,
         "original_account_sha256": ACCOUNT_SOURCE_SHA,
         "source_files": {"account_run.py": pin(account), **ADAPTERS}, "payload": pin(payload),
         "remote": {"accelerator": "cpu", "internet": False, "kernel_type": "script",
@@ -243,9 +248,12 @@ def main():
         "preparation_cpu_seconds_before_final": time.process_time() - cpu0,
         "preparation_wall_seconds_before_final": time.monotonic() - wall0,
         "final_metadata_write_and_exit_not_in_above_cost": True}
+    entry_projection = dict(entry, configured_account="existing configured account selected privately",
+                            projection_only=True, private_protocol=pin(enc(entry)),
+                            projection_is_not_private_protocol_bytes=True)
     for name, value in {"ASSEMBLY.safe.json": safe, "SOURCE_BUNDLE_MANIFEST.safe.json": bundle,
             "SCIENTIFIC_PROTOCOL.DRAFT.json": p, "OWNER_PROTOCOL.DRAFT.json": op,
-            "ENTRY_PROTOCOL.DRAFT.json": entry}.items():
+            "ENTRY_PROTOCOL.DRAFT.json": entry_projection}.items():
         create(out / "safe" / name, enc(value))
     create(out / "safe" / "OWNER_REQUEST.DRAFT.json", request)
     create(out / "safe" / "INPUTS.DRAFT.json", inputs)
