@@ -1,0 +1,335 @@
+--- original/source/external_wait.py
++++ compat/source/external_wait.py
+@@ -31,7 +31,7 @@
+     protocol_raw=(source/"PROTOCOL.json").read_bytes()
+     if pin(protocol_raw)["sha256"]!=request["protocol_sha256"]:raise ValueError("original protocol")
+     p=json.loads(protocol_raw)
+-    if p["status"]!="FROZEN_FOR_ONE_NEW_NUMERIC_QUALIFICATION" or p["study_identity"]!=request["study_identity"]:
++    if p["status"]!="FROZEN_FOR_ONE_LEGACY_TERMINAL_COMPAT_QUALIFICATION" or p["study_identity"]!=request["study_identity"]:
+         raise ValueError("no DRAFT or substituted identity execution")
+     if source!=Path(__file__).resolve().parent:raise ValueError("fixed external source")
+     for name,expected in p["source_files"].items():
+@@ -83,7 +83,7 @@
+             except OSError as exc:close_errors.append(str(exc))
+     child_cpu=None if usage is None else usage.ru_utime+usage.ru_stime
+     own=resource.getrusage(resource.RUSAGE_SELF);own_cpu=own.ru_utime+own.ru_stime
+-    result=dict(schema="hepta-fresh5-numeric235-external-wait4-v1",
++    result=dict(schema="hepta-fresh5-legacy-terminal-compat-external-wait4-v1",
+         request_sha256=request_sha,owner_reaped=usage is not None,
+         owner_exit_code=None if status is None else os.waitstatus_to_exitcode(status),
+         timed_out=timed_out,error=error,close_errors=close_errors,
+--- original/source/owner.py
++++ compat/source/owner.py
+@@ -28,14 +28,14 @@
+     request_raw=Path(request_path).read_bytes()
+     if pin(request_raw)["sha256"]!=request_sha:raise ValueError("original request")
+     request=json.loads(request_raw)
+-    if set(request)!={"schema","study_identity","source_root","protocol_sha256","inputs","output"} or request["schema"]!="hepta-fresh5-numeric235-owner-request-v1":
++    if set(request)!={"schema","study_identity","source_root","protocol_sha256","inputs","output","cache_root","native_executable"} or request["schema"]!="hepta-fresh5-legacy-terminal-compat-owner-request-v1":
+         raise ValueError("new owner request shape")
+     source=Path(request["source_root"]).resolve(strict=True)
+     if source!=Path(__file__).resolve().parent:raise ValueError("fixed source root")
+     raw=(source/"PROTOCOL.json").read_bytes()
+     if pin(raw)["sha256"]!=request["protocol_sha256"]:raise ValueError("original protocol")
+     p=json.loads(raw)
+-    if p["status"]!="FROZEN_FOR_ONE_NEW_NUMERIC_QUALIFICATION":raise ValueError("DRAFT owner cannot run")
++    if p["status"]!="FROZEN_FOR_ONE_LEGACY_TERMINAL_COMPAT_QUALIFICATION":raise ValueError("DRAFT owner cannot run")
+     if request["study_identity"]!=p["study_identity"]:raise ValueError("one immutable new study identity")
+     expected=dict(child_wall_seconds=370,cleanup_wall_seconds=5,whole_cpu_seconds=320,whole_wall_seconds=390)
+     if p["owner_limits"]!=expected:raise ValueError("new explicit resource profile")
+@@ -67,16 +67,18 @@
+         protocol_sha256=request["protocol_sha256"],source_files=p["source_files"],
+         no_retry_or_source_upgrade_refresh=True,inherited_allowed_cpus=inherited,selected_cpu=inherited[0]))
+     record(output/"REQUEST.original.json",request)
+-    process=None;error=None;result=dict(schema="hepta-fresh5-numeric235-owned-final-v1",
++    process=None;error=None;result=dict(schema="hepta-fresh5-legacy-terminal-compat-owned-final-v1",
+         status="FAILED",protocol_sha256=request["protocol_sha256"],request_sha256=request_sha,
+         whole_cpu_seconds=None,whole_wall_seconds=None,archive=None,process=None,
+         old_supervisor_inherited_cpu=[480,485],new_entry_cpu=[310,315],body_cpu=300,
+         setup_included_in_body=True,public_setup_extra_subbudget=[15,20],
++        native_leaves_in_body_and_waited_tree_total=True,prior_numeric235_status="FAILED_UNCHANGED",
+         whole_budget_is_measured_acceptance=True,cloud_owner_qualification_inherited=False,
+         numerical_qualification_requires_complete_science=True,production_adoption=False)
+     try:
+         argv=[sys.executable,"-I","-B","-S",str(source/"run.py"),str(source/"PROTOCOL.json"),
+-            request["protocol_sha256"],request["inputs"],str(output/"science"),str(output/"public_assets")]
++            request["protocol_sha256"],request["inputs"],str(output/"science"),str(output/"public_assets"),
++            request["cache_root"],request["native_executable"]]
+         provenance=dict(request_sha256=request_sha,protocol_sha256=request["protocol_sha256"],
+             new_resource_profile=expected,original_supervisor_source=p["source_files"]["owned_process.py"])
+         # No credentials, linker overrides or feature-disable variables enter the
+@@ -89,6 +91,12 @@
+             result["status"]="UNKNOWN_CLEANUP"
+         else:
+             # No traversal is permitted until the whole writer group is reaped.
++            # Fixed nested native files are folded into one flat retained ZIP.
++            import native_retention
++            if Path(native_retention.__file__).resolve()!=source/"native_retention.py":
++                raise ValueError("native retention import origin")
++            result["native_leaf_archive"]=native_retention.pack(output/"native_leafs",
++                output/"science"/"NATIVE_LEAF_RESULTS.zip")
+             members={}
+             roots=[("science",output/"science"),("process",output/"process")]
+             for prefix,root in roots:
+--- original/source/qualify.py
++++ compat/source/qualify.py
+@@ -1,4 +1,4 @@
+-"""One retained 32-world qualification; no graph generation or policy DP."""
++"""Independent terminal-only legacy compatibility qualification; DRAFT until frozen."""
+ import io
+ import struct
+ import numpy as np
+@@ -26,19 +26,36 @@
+ def word_row(row):
+     return tuple(struct.unpack("<49Q",np.ascontiguousarray(row,dtype="<f8").tobytes()))
+ 
+-def head_call(head,H,world,arm,store,work):
+-    step(work,"head_calls_attempted")
+-    with ProductLayout("head",len(H),work) as observed_layout:
+-        scores,belief,raw4=vg.strict_scores(head,H)
+-    step(work,"head_calls_returned");step(work,"head_rows_returned",len(H))
+-    # Complete returned data is durable before any finite/shape/expected check.
+-    name="HEAD_"+str(world)+"_"+arm+".npz"
+-    saved=store.arrays(name,scores=scores,belief=belief,logits=raw4)
+-    observed_layout.complete()
++def raw_head49(rows,H):
++    # This is exactly the original strict_scores prefix through raw4. No
++    # clipping, sigmoid, np.exp, or terminal arithmetic is executed in Python.
++    rows,H=np.asarray(rows),np.asarray(H)
++    logits=np.empty((len(H),4))
++    for lo in range(0,len(H),256):
++        logits[lo:lo+256]=(H[lo:lo+256,None,:]*rows[None,:,:]).sum(-1)
++    return logits
++
++def head_call(head,H,world,arm,store,work,terminal,cached_raw4=None):
++    if cached_raw4 is None:
++        step(work,"head_calls_attempted")
++        with ProductLayout("head",len(H),work) as observed_layout:
++            raw4=raw_head49(head,H)
++        step(work,"head_calls_returned");step(work,"head_rows_returned",len(H))
++        store.arrays("RAW4_"+str(world)+"_"+arm+".npz",logits=raw4)
++        observed_layout.complete()
++    else:
++        if (world,arm)!=(48,"KEEP"):raise ValueError("only one frozen returned raw4 cache")
++        raw4=cached_raw4
++        store.arrays("RAW4_"+str(world)+"_"+arm+".npz",logits=raw4)
++        step(work,"cached_raw4_calls",1);step(work,"cached_raw4_rows",len(H))
++    f64(raw4,(len(H),4))
++    observed=terminal(raw4,world,arm)
++    scores,belief,raw4=observed
++    saved=store.arrays("HEAD_"+str(world)+"_"+arm+".npz",scores=scores,belief=belief,logits=raw4)
+     n=len(H)
+     return (f64(scores,(n,6)),f64(belief,(n,)),f64(raw4,(n,4))),saved
+ 
+-def run(worlds,base,heads,ctx,store,work,budget,progress):
++def run(worlds,base,heads,ctx,store,work,budget,progress,cache,terminal):
+     if tuple(heads)!=ARMS or len(worlds)!=32: raise ValueError("fixed five heads and original32 worlds")
+     model=ctx.NumpyPolicy(base);step(work,"parent_model_objects_created")
+     prepared=[]
+@@ -47,22 +64,32 @@
+     for world in worlds:
+         budget();i=world["index"];g=world["graph"];n=len(g["states"])
+         progress.update(phase="semantic",world=i,arm=None)
+-        step(work,"semantic_calls_attempted")
+-        X,semantic=vg.semantic_inputs(ctx,g["public"],model,g["states"],budget)
+-        step(work,"semantic_calls_returned");step(work,"semantic_rows_returned",n)
+-        store.arrays("X_"+str(i)+".npz",X=X)
+-        f64(X,(n,85));progress["semantic"]=semantic
+-        progress["phase"]="hidden";step(work,"hidden_calls_attempted")
+-        with ProductLayout("hidden",n,work) as observed_layout: H=vg.strict_hidden(base,X)
+-        step(work,"hidden_calls_returned");step(work,"hidden_rows_returned",n)
+-        store.arrays("H_"+str(i)+".npz",H=H)
+-        observed_layout.complete()
+-        f64(H,(n,49));same(H,world["H"])
++        if i==48:
++            X,H=cache["X"],cache["H"]
++            semantic=dict(complete_feature_rows=n,cached_from_original_closed_prefix=True)
++            step(work,"cached_semantic_calls");step(work,"cached_semantic_rows",n)
++            step(work,"cached_hidden_calls");step(work,"cached_hidden_rows",n)
++            store.arrays("X_"+str(i)+".npz",X=X)
++            store.arrays("H_"+str(i)+".npz",H=H)
++            f64(X,(n,85));f64(H,(n,49));same(H,world["H"])
++        else:
++            step(work,"semantic_calls_attempted")
++            X,semantic=vg.semantic_inputs(ctx,g["public"],model,g["states"],budget)
++            step(work,"semantic_calls_returned");step(work,"semantic_rows_returned",n)
++            store.arrays("X_"+str(i)+".npz",X=X)
++            f64(X,(n,85));progress["semantic"]=semantic
++            progress["phase"]="hidden";step(work,"hidden_calls_attempted")
++            with ProductLayout("hidden",n,work) as observed_layout:H=vg.strict_hidden(base,X)
++            step(work,"hidden_calls_returned");step(work,"hidden_rows_returned",n)
++            store.arrays("H_"+str(i)+".npz",H=H)
++            observed_layout.complete()
++            f64(H,(n,49));same(H,world["H"])
+         step(work,"old_H_worlds_word_equal")
+         returned={}
+         for arm in ("KEEP","FIXED48"):
+             progress.update(phase="old_head_barrier",arm=arm)
+-            observed,_=head_call(heads[arm],H,i,arm,store,work)
++            observed,_=head_call(heads[arm],H,i,arm,store,work,terminal,
++                cache["raw4"] if (i,arm)==(48,"KEEP") else None)
+             for actual,old in zip(observed,world["old_scores"][arm]): same(actual,old)
+             returned[arm]=observed
+             step(work,"old_head_worlds_word_equal")
+@@ -74,10 +101,11 @@
+             FIXED48_raw4_belief_six_equal=True,mutable_heads_not_used_for_reference=True))
+         budget()
+     if (work.get("old_H_worlds_word_equal")!=32 or work.get("old_head_worlds_word_equal")!=64
+-            or work.get("hidden_rows_returned")!=14413):
++            or work.get("hidden_rows_returned")!=14107 or work.get("cached_hidden_rows")!=306):
+         raise ValueError("all32 original encoder/old-head barrier")
+     store.json("ALL32_BASELINE_BARRIER.json",dict(complete=True,worlds=32,rows=14413,
+-        semantic_calls=32,hidden_calls=32,head_calls=64,
++        new_semantic_calls=31,new_hidden_calls=31,new_raw4_calls=63,
++        cached_semantic_calls=1,cached_hidden_calls=1,cached_raw4_calls=1,new_native_terminal_frames=64,
+         fresh_worlds=0,DP_calls=0,no_arbitrary_new_state_parity_proof=True))
+     q={arm:tuple(O.prepare49(word_row(heads[arm][j])) for j in range(3)) for arm in ORACLE_ARMS}
+     step(work,"oracle_Q49_preparations",9)
+@@ -87,7 +115,7 @@
+         step(work,"oracle_H49_preparations",n)
+         for arm in ORACLE_ARMS:
+             budget();progress.update(phase="new_head_formula",world=i,arm=arm)
+-            observed,_=head_call(heads[arm],H,i,arm,store,work)
++            observed,_=head_call(heads[arm],H,i,arm,store,work,terminal)
+             scores,belief,raw4=observed
+             same(raw4[:,3],keep[2][:,3]);same(belief,keep[1])
+             for column in (0,4,5): same(scores[:,column],keep[0][:,column])
+@@ -121,9 +149,15 @@
+                 progress.pop("oracle_chunk",None)
+                 budget()
+             step(work,"other_head_worlds_formula_equal")
+-    expected=dict(semantic_calls_returned=32,semantic_rows_returned=14413,
+-        hidden_calls_returned=32,hidden_rows_returned=14413,head_calls_returned=160,
+-        head_rows_returned=72065,old_H_worlds_word_equal=32,old_head_worlds_word_equal=64,
++    expected=dict(semantic_calls_returned=31,semantic_rows_returned=14107,
++        hidden_calls_returned=31,hidden_rows_returned=14107,head_calls_returned=159,
++        head_rows_returned=71759,cached_semantic_calls=1,cached_semantic_rows=306,
++        cached_hidden_calls=1,cached_hidden_rows=306,cached_raw4_calls=1,cached_raw4_rows=306,
++        native_cli_attempts=160,native_cli_records_returned=160,native_frames_word_checked=160,
++        native_complete_response_frames_observed=160,native_complete_response_rows_observed=72065,
++        native_exp_rows_returned=72065,native_source_RN_FMA_returned=648585,
++        native_source_r_squared_products_returned=72065,
++        native_downstream_RN_operations_returned=432390,native_trace_words_returned=1369235,old_H_worlds_word_equal=32,old_head_worlds_word_equal=64,
+         other_head_worlds_formula_equal=96,oracle_Q49_preparations=9,
+         oracle_H49_preparations=14413,oracle_dots_returned=129717,
+         oracle_multiplications_completed=6356133,oracle_additions_completed=6356133)
+@@ -132,7 +166,7 @@
+         raise ValueError("forbidden graph/DP work")
+     budget();progress.update(phase="COMPLETE")
+     return dict(status="COMPLETE",worlds=32,rows=14413,arms=list(ARMS),
+-        reference_scope="Retained semantic->H and KEEP/FIXED48 raw4/belief/six; other3 mutableQ by new integer literal49 oracle.",
++        reference_scope="Composed retained32: one authenticated prior X/H/raw4 cache,31 new NumPy semantic/H,159 new NumPy raw4 heads,160 existing Rust trace19 frames;64 old complete frame barriers and96 RN49 formula barriers.",
+         all_original_retained_word_barriers=True,formula_oracle_dots=129717,
+         arbitrary_new_state_exact_equivalence_proved=False,
+         quality_or_adoption_authority=False,production_adoption=False,
+--- original/source/run.py
++++ compat/source/run.py
+@@ -1,4 +1,4 @@
+-"""Single frozen offline-setup and retained numerical qualification; no draws."""
++"""New terminal-only compatibility identity; whole body includes waited Rust CPU."""
+ import time
+ START_CPU,START_WALL=time.process_time(),time.monotonic()
+ import hashlib
+@@ -13,11 +13,11 @@
+ def pin(raw):return dict(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+ 
+ def main():
+-    protocol_path,protocol_sha,config_path,output,assets=sys.argv[1:]
++    protocol_path,protocol_sha,config_path,output,assets,cache_root,native_executable=sys.argv[1:]
+     raw=Path(protocol_path).read_bytes()
+     if pin(raw)["sha256"]!=protocol_sha:raise ValueError("numeric protocol whole pin")
+     p=json.loads(raw)
+-    if p["status"]!="FROZEN_FOR_ONE_NEW_NUMERIC_QUALIFICATION":
++    if p["status"]!="FROZEN_FOR_ONE_LEGACY_TERMINAL_COMPAT_QUALIFICATION":
+         raise ValueError("DRAFT numeric source is not authorized to read inputs")
+     if p["input_manifest"] is None:raise ValueError("exact private input paths must be frozen")
+     source=Path(__file__).resolve().parent
+@@ -36,16 +36,23 @@
+         if path.is_symlink() or not path.is_file() or pin(path.read_bytes())!=expected:
+             raise ValueError("whole numeric source closure")
+     names=("qualification_io","public_setup","retained_inputs","numeric_capsule","product_layout",
+-        "qualify","binary64_literal49","own_context","cohort_contract","value_graph","data_contract")
++        "qualify","binary64_literal49","own_context","cohort_contract","value_graph","data_contract",
++        "cached_prefix","terminal_bridge","native_once")
+     if any(n in sys.modules for n in names):raise ValueError("no preloaded scientific module")
+     sys.path.insert(0,str(source))
+     from qualification_io import Store,read,parsed
+     store=Store(output)
+     work={};progress={"phase":"whole_input_byte_authentication","private_arrays_decoded":0}
+     modules={};ctx=None;before=None;error=None;result=None;F=None;reader=None;site=None;wheel=None
++    def waited_cpu():
++        children=resource.getrusage(resource.RUSAGE_CHILDREN)
++        return children.ru_utime+children.ru_stime
++    def body_cpu():
++        own=resource.getrusage(resource.RUSAGE_SELF)
++        return own.ru_utime+own.ru_stime+waited_cpu()
+     def budget():
+-        if time.process_time()>300 or time.monotonic()-START_WALL>360:
+-            raise TimeoutError("complete qualification body300CPU/360wall including public setup")
++        if body_cpu()>300 or time.monotonic()-START_WALL>360:
++            raise TimeoutError("complete qualification body300 inclusiveCPU/360wall including setup and waited native leaves")
+     try:
+         config_raw=read(config_path,p["input_manifest"],65536);config=parsed(config_raw)
+         if set(config)!=set(p["whole_inputs"]) or len(config)!=6:
+@@ -55,11 +62,33 @@
+         store.json("SIX_INPUT_FILES_AUTHENTICATED.json",dict(files=p["whole_inputs"],
+             private_arrays_decoded=0,provider_authority_from_external_frozen_receipt=True))
+         budget()
++        import cached_prefix as C
++        if Path(C.__file__).resolve()!=source/"cached_prefix.py":raise ValueError("cache admission source origin")
++        cached_members=C.bytes_only(cache_root,p,store,work)
++        native_raw=read(native_executable,p["native_terminal"]["elf"],1<<20)
++        if (native_raw[:6]!=b"\x7fELF\x02\x01" or int.from_bytes(native_raw[18:20],"little")!=62):
++            raise ValueError("fixed existing x86-64 ELF")
++        if not os.access(native_executable,os.X_OK):raise ValueError("pre-staged native executable permission")
++        store.json("NATIVE_ELF_BEFORE_PRIVATE.json",dict(elf=p["native_terminal"]["elf"],
++            source=p["native_terminal"]["source"],executed=False))
+         import public_setup as S
+         if Path(S.__file__).resolve()!=source/"public_setup.py":raise ValueError("public setup origin")
+         p["_actual_protocol_sha256"]=protocol_sha
+         progress["phase"]="public_setup"
++        setup_cpu,setup_wall=time.process_time(),time.monotonic()
+         F,before,reader,site,wheel,seal=S.prepare(raw_inputs,p,assets,store,budget,progress)
++        import terminal_bridge as T
++        if Path(T.__file__).resolve()!=source/"terminal_bridge.py":raise ValueError("terminal source origin")
++        native_public=T.public_capsule(before,p,store)
++        C.profile_gate(cached_members,before,store)
++        budget()
++        if time.process_time()-setup_cpu>15 or time.monotonic()-setup_wall>20:
++            raise TimeoutError("whole public setup including native metadata15CPU/20wall")
++        store.json("COMPAT_PUBLIC_SETUP_SEAL.json",dict(public_numpy_seal=seal,
++            native_public_capsule=native_public,
++            cache_numeric_comparison=store.files["CACHE_NUMERIC_PROFILE_COMPARISON.json"],
++            private_arrays_decoded=0,ELF_executed=False,complete=True,
++            cpu_seconds=time.process_time()-setup_cpu,wall_seconds=time.monotonic()-setup_wall))
+         progress.update(phase="retained_byte_containers",public_profile_seal=seal)
+         # Only after the raw public profile and accepted seal are durable may
+         # scientific imports, graph JSON, parameter arrays or original NPY decode.
+@@ -80,7 +109,13 @@
+         progress["private_array_decode_complete"]=True
+         semantic={name:dict(spec,path=str(source/spec["path"])) for name,spec in p["semantic_sources"].items()}
+         ctx=modules["own_context"].load(semantic)
+-        result=modules["qualify"].run(worlds,base,heads,ctx,store,work,budget,progress)
++        progress.update(phase="cached_prefix_decode",cached_decode_started=True,cached_decode_complete=False)
++        cache=C.decode(cached_members,worlds,heads,store,work)
++        progress["cached_decode_complete"]=True
++        terminal=modules["terminal_bridge"].Terminal(native_executable,Path(output).parent/"native_leafs",p,
++            store,work,progress,budget,lambda:360-(time.monotonic()-START_WALL))
++        result=modules["qualify"].run(worlds,base,heads,ctx,store,work,budget,progress,cache,terminal)
++        terminal.authenticate_elf()
+         after=F.capture(reader,p["retained_references"]["numeric_reader"],site,wheel)
+         store.json("NUMERIC_AFTER.json",after)
+         if F.comparable(after)!=F.comparable(before):raise ValueError("numeric identity changed")
+@@ -99,7 +134,11 @@
+         try:store.finalize_journals()
+         except BaseException as exc:
+             result["status"]="FAILED";result["journal_finalization_error"]=dict(type=type(exc).__name__,message=str(exc)[:512])
+-        result.update(schema="hepta-fresh5-retained-numeric235-result-v1",
++        result.update(schema="hepta-fresh5-retained-legacy-terminal-compat-result-v1",
++            prior_numeric235_status="FAILED_UNCHANGED",
++            body_waited_children_cpu_before_final=waited_cpu(),
++            body_inclusive_cpu_before_final=body_cpu(),
++            body_cpu_scope="Self plus already waited native children; outer wait4 is the complete total, not an additional charge.",
+             protocol_sha256=protocol_sha,work=work,progress=progress,
+             original_work=None if "value_graph" not in modules else dict(modules["value_graph"].WORK),
+             arithmetic_audit=None if ctx is None else dict(ctx.arithmetic_audit),
