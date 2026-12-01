@@ -613,7 +613,13 @@ async fn signed_recovery_frontier_rejects_valid_older_database_image() -> Result
     )?);
     let old_store = HeptaEvidenceStore::open(&sqlite).await?;
     let database_path = old_store.path().to_path_buf();
+    let old_snapshot = old_store.recovery_snapshot().await?;
+    ensure!(
+        old_snapshot.qualification_max_seq == 0,
+        "rollback fixture did not start from an empty evidence frontier: {old_snapshot:?}"
+    );
     old_store.close().await;
+    let old_image_identity = sqlite_image_identity(&database_path)?;
 
     let external = tempfile::tempdir()?;
     let old_image = external.path().join("hepta-evidence-old.sqlite");
@@ -642,15 +648,40 @@ async fn signed_recovery_frontier_rejects_valid_older_database_image() -> Result
     )
     .await?;
     let current_snapshot = current_store.recovery_snapshot().await?;
+    ensure!(
+        current_snapshot.qualification_max_seq == 1
+            && current_snapshot.qualification_frontier_sha256
+                != old_snapshot.qualification_frontier_sha256
+            && current_snapshot.authbus_replay_frontier_sha256
+                != old_snapshot.authbus_replay_frontier_sha256,
+        "rollback fixture append did not advance both frontiers: \
+         old={old_snapshot:?}; current={current_snapshot:?}"
+    );
     current_store.close().await;
+    let current_image_identity = sqlite_image_identity(&database_path)?;
 
     let (frontier_file, frontier_trust_file) = write_recovery_frontier(
         external.path(),
         "store:kernel-evidence-recovery-old",
-        current_snapshot,
+        current_snapshot.clone(),
     )?;
 
     std::fs::copy(&old_image, &database_path)?;
+    let restored_before_read = sqlite_image_identity(&database_path)?;
+    eprintln!(
+        "rollback fixture images: old={old_image_identity}; \
+         current={current_image_identity}; restored={restored_before_read}"
+    );
+    let restored_store = HeptaEvidenceStore::open_existing_read_only(&sqlite).await?;
+    let restored_snapshot = restored_store.recovery_snapshot().await?;
+    restored_store.close().await;
+    let restored_after_read = sqlite_image_identity(&database_path)?;
+    ensure!(
+        restored_snapshot == old_snapshot,
+        "rollback fixture did not restore the old logical image: \
+         old={old_snapshot:?}; current={current_snapshot:?}; restored={restored_snapshot:?}; \
+         before_read={restored_before_read}; after_read={restored_after_read}"
+    );
     fleet.start_with_evidence_recovery(
         &agent,
         &trust_file,
@@ -667,6 +698,24 @@ async fn signed_recovery_frontier_rejects_valid_older_database_image() -> Result
         "older database failed without the recovery-required oracle: {failure:#}"
     );
     Ok(())
+}
+
+fn sqlite_image_identity(path: &Path) -> Result<serde_json::Value> {
+    let mut images = serde_json::Map::new();
+    for suffix in ["", "-wal", "-shm", "-journal"] {
+        let mut image_path = path.as_os_str().to_os_string();
+        image_path.push(suffix);
+        let identity = match std::fs::read(&image_path) {
+            Ok(bytes) => json!({
+                "bytes": bytes.len(),
+                "sha256": Sha256Digest::for_bytes(&bytes),
+            }),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => serde_json::Value::Null,
+            Err(error) => return Err(error.into()),
+        };
+        images.insert(suffix.to_string(), identity);
+    }
+    Ok(serde_json::Value::Object(images))
 }
 
 fn base_evidence(
