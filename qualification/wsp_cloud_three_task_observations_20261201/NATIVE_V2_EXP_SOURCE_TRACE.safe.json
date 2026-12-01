@@ -1,0 +1,322 @@
+{
+  "schema": "hepta-existing-native-v2-exp-source-trace-v1",
+  "status": "SOURCE_ONLY_REVIEW_COMPLETE",
+  "repository": "TrillionniumFoundation/hepta-runtime",
+  "ref": "72782bc224f14bf827adf6d6b06ae28bfe91282b",
+  "registered_profile": "renewal_gen0_fixed_b147_fused_tanh_exp235_trial_v2",
+  "graph_profile": "hepta.renewal.complete-fixed-b-source-graph.fused-tanh-exp235.v2",
+  "source_review_census": {
+    "full_runtime_source_files": 27,
+    "source_hashing_only": true,
+    "new_compile": 0,
+    "new_controls": 0,
+    "new_exp": 0,
+    "new_H": 0,
+    "new_head": 0,
+    "new_DP": 0,
+    "new_original_array_decode": 0,
+    "new_profile_selection": 0
+  },
+  "conclusion": "The existing combined v2 readout already consumes a bounded scalar Rust reproduction of the pinned SVML exp fast-lane arithmetic. It does not call host exp or choose a CPU dispatch. The independent exact reference is a qualification oracle, not a production real-exp correct-rounding oracle.",
+  "math_source_commitment": {
+    "algorithm": "Original numeric_profile::math_source_sha256; length-prefixed exact UTF-8 path and source bytes; source hashing only.",
+    "sha256": "f8169d5b65658cf7e1a3ebba0726ad4212e7b08e8ef87c2eab69bfe25c41caac",
+    "source_count": 12,
+    "not_ELF_or_observed_dispatch_attestation": true
+  },
+  "call_chain": [
+    {
+      "source": "src/mcp/rea_model_session_renewal_fixed_b.rs",
+      "symbol": "Profile::numeric / run",
+      "effect": "The explicit registered v2 name maps to NumericProfile::FusedTanhExp235V2."
+    },
+    {
+      "source": "src/mcp/weight_artifact_renewal_fixed_b.rs",
+      "symbol": "execute / execute_admitted_profile",
+      "effect": "The already charged source/method uses compiler::compile_with_profile. Reconcile does not refresh a spent attempt."
+    },
+    {
+      "source": "src/mcp/weight_renewal_fixed_b_compile.rs",
+      "symbol": "compile_with_profile",
+      "effect": "Constructs bridge::Work::with_profile and passes the authenticated source to bridge::compile."
+    },
+    {
+      "source": "qualification/renewal_fixed_b_source_bridge_20261130/src/mcp/compiler.rs",
+      "symbol": "run",
+      "effect": "GraphParams.profile = work.profile.graph_profile(); calls complete_graph::generate_until once, then the existing downstream envelope/cell/proposal stages."
+    },
+    {
+      "source": "qualification/renewal_exact_envelope_20261129/src/lib.rs",
+      "symbol": "core / complete_graph re-export",
+      "effect": "Uses #[path] on the same src/mcp/weight_semantic/lib.rs, not a separately rewritten readout."
+    },
+    {
+      "source": "src/mcp/weight_semantic/complete_graph.rs",
+      "symbol": "generate_with_cap / readout",
+      "effect": "Admits the profile before encoder work. V2 returns numeric_profile::exp235_scores(output) before the legacy sigmoid branch."
+    },
+    {
+      "source": "src/mcp/weight_semantic/numeric_profile.rs",
+      "symbol": "exp235_scores",
+      "effect": "Calls terminal::trace(RawRow::from_words(raw.map(f64::to_bits))) and copies all six trace words at indices 13..19 without recomputing sigmoid/CALL/PUT."
+    },
+    {
+      "source": "qualification/renewal_exp235_terminal_20261130/src/lib.rs",
+      "symbol": "trace",
+      "effect": "Finite raw B -> clamp[-700,700] -> negate -> exp::evaluate -> separately rounded 1+e, reciprocal, two separate 2*p products and CALL/PUT subtractions."
+    },
+    {
+      "source": "qualification/renewal_numpy_exp_compat_20261130/src/lib.rs",
+      "symbol": "evaluate",
+      "effect": "Exact u128 range reduction; fixed 16-entry high/tail tables; nine f64::mul_add operations; one ordinary remainder square; exact normal exponent scaling."
+    }
+  ],
+  "arithmetic": {
+    "exp_input_domain": "Finite binary64 [-700,700], after the original clip and sign inversion.",
+    "reduction": "q = floor_exact(16*x*LOG2E). Handles negative nonzero subnormal q=-1, signed-zero q=0, and large right shifts explicitly. n=q/16; table index and scale use Euclidean remainder/division.",
+    "operations": "Two remainder FMAs, three coefficient FMAs, three polynomial/tail FMAs, one reconstruction FMA; r*r is separately rounded. The final power-of-two normal scale changes exponent bits.",
+    "terminal_words": "19 words: raw4; clip; negated clip; exp; denominator; belief; CALL product; CALL; PUT product; PUT; six scores [+0,Q0,Q1,Q2,CALL,PUT].",
+    "terminal_sequence": "denominator=1+exp; belief=1/denominator; callProduct=2*belief; CALL=1-callProduct; putProduct=2*belief; PUT=putProduct-1.",
+    "mode": "x86_64 little-endian; MXCSR round-to-nearest, gradual/no DAZ/no FTZ, all exceptions masked. Observe and reject; never adjust mode. Before/after checks surround arithmetic.",
+    "no_host_exp_fallback": true,
+    "no_AVX512_instruction_or_CPU_dispatch_branch_in_this_core": true,
+    "portability_limit": "Source algorithm is scalar and not conditioned on AVX512 availability, but the admitted implementation is x86_64 little-endian and requires conforming binary64/mul_add code generation. This review does not inspect machine code or execute on the new AVX2 backend.",
+    "correct_rounding_of_real_exp_proved": false,
+    "flags_errno_SAE_equivalence_claimed": false
+  },
+  "oracle": {
+    "exp_reference": "reference/generate.py independently emulates the original large positive RZ fused operation using exact Fraction arithmetic, RN subtraction, original low-word index, nine RN FMAs and scaling. It does not reuse the production integer-floor reduction.",
+    "exp_test_consumer": "src/lib_tests.rs loads previously frozen PUBLIC_REFERENCE.tsv and compares exact input/output/reduction words; no reference exp runs inside a production call.",
+    "terminal_reference": "reference/generate.mjs uses frozen exp outputs as lookups and exact BigInt rational RN for the six downstream arithmetic operations per public row.",
+    "terminal_test_consumer": "src/consumer_tests.rs compares all 19 words for the fixed 13 public rows.",
+    "current_review_reran_any_reference_or_control": false,
+    "distinction": "Exact emulation of a particular approximate exp algorithm is different from a correctly rounded oracle for the mathematical exponential."
+  },
+  "existing_encoder_and_head": {
+    "sum_fixed": "complete_graph::sum_fixed uses separate products, eight accumulators, balanced seven-add merge, tail and final +0 reduction identity, shared by 85-input encoder and 49-input head. It is private to the module; a new thin matrix adapter must explicitly preserve or expose this source without claiming it is already a public frame API.",
+    "tanh": "hepta_numpy_tanh_compat::evaluate_finite selects the existing table interval and runs 16 fused Horner operations. The v2 readout consumes .fused; the original 16-step unfused diagnostic is retained and counted.",
+    "legacy": "complete_graph LegacyV1 still uses value.tanh() and semantic::sigmoid, whose body calls (-clamp).exp(). Engine::score / replay remain separate legacy users; v2 does not globally replace them."
+  },
+  "numpy_comparison": {
+    "primary_repository": "numpy/numpy",
+    "primary_ref": "c3d60fc8393f3ca3306b8ce8b6453d43737e3d90",
+    "primary_sources": [
+      {
+        "path": "numpy/_core/src/umath/loops_exponent_log.dispatch.c.src",
+        "bytes": 51784,
+        "sha256": "01320349e7e80c9bfd8e0e4fd0f24599b95da0bcf94f991e9989b97b2e7e7059",
+        "git_blob_sha": "316b612f1a026ea4b2a3c77421920e1811fe6f39"
+      },
+      {
+        "path": "numpy/_core/include/numpy/npy_math.h",
+        "bytes": 18858,
+        "sha256": "69e485b3ad106d63f2d6020fc870cfad813189f9b999b0c07233ff98b93f3c5d",
+        "git_blob_sha": "abc784bc686c18d162a4730a7c60393622023aae"
+      }
+    ],
+    "pinned_upstream_svml": {
+      "repository": "numpy/SVML",
+      "ref": "3a713b13018325451c1b939d3914ceff5ec68e19",
+      "path": "linux/avx512/svml_z0_exp_d_ha.s",
+      "bytes": 25203,
+      "sha256": "fd6538e25d5f689e34e35b136d3bda0d09b78142e468e15e6b895a889f5b0b60",
+      "provenance": "Pinned in the read UPSTREAM.md; not re-fetched or re-executed by this review."
+    },
+    "branches": "DOUBLE_exp uses SVML only under NPY_SIMD && NPY_HAVE_AVX512_SKX && NPY_CAN_LINK_SVML and nonoverlap/loadable/storeable strides. Otherwise an independently compiled AVX512F branch may apply; remaining calls use npy_exp, which is a C math.h exp alias. The AVX2-only DOUBLE path has no AVX2 vector exp implementation in this source.",
+    "observation": "Saved old profile reports exp.current=AVX512_SKX; saved new profile reports AVX2. Their Python ABIs and NumPy extension hashes differ. These labels alone do not prove actual SVML link macros, per-call shape dispatch or final instructions.",
+    "old_profile": {
+      "bytes": 1984,
+      "sha256": "e0fed7f4c17f8d8f04a999c5c56682feb4a01dc6a9ece727f47d27ff698533a3",
+      "python": "3.12.14",
+      "numpy": "2.3.5",
+      "extension_sha256": "ba96467ae494babaf7c3458b09cc03c4200c2e10010860d80e452ffb8b01c8cd",
+      "exp_dispatch": "AVX512_SKX"
+    },
+    "new_profile": {
+      "bytes": 2217,
+      "sha256": "e30b73c3c05bcfb1334f19288d9a9aa5dffbb53f5ae476c99cc1ce3854c2e252",
+      "python": "3.13.18",
+      "numpy": "2.3.5",
+      "extension_sha256": "36aaa2e181f47ba7a7a9ea9dd37f293e99cf289286f86250da3710e5b1430745",
+      "exp_dispatch": "AVX2"
+    },
+    "saved_word_result": "The completed prior read-only audit found all saved raw4 words equal, with belief and CALL/PUT differences. Exp intermediates were not retained, so the single primitive cause is not established directly.",
+    "prior_diagnostic": {
+      "bytes": 3496,
+      "sha256": "4163ab737796dbb8f421ceaa3aac4d78215b19128c75f1452eae99813bf8a85f"
+    },
+    "current_failed_qualifier_did_not_use_native_compatibility_core": true
+  },
+  "retained_boundaries": {
+    "old_qualification_status": "FAILED",
+    "existing_2157_and_five_graph_and_registered_v2_results": "Prior independent actual evidence is unchanged; this is not a new execution or an automatic qualification of the cloud backend.",
+    "new_compatibility_study": "May be drafted under a distinct source/implementation identity with unchanged original word gates and explicit retained-cache provenance; not executed by this review.",
+    "new_fresh_entropy": 0,
+    "new_model_training": 0,
+    "attribution": "See existing UPSTREAM.md and retained NUMPY_SVML_LICENSE.txt. No original assembly/object is newly vendored."
+  },
+  "source_pins": [
+    {
+      "path": "src/mcp/weight_semantic/lib.rs",
+      "bytes": 28266,
+      "sha256": "5f93b64bd366cb267a8bb15f5235e1e295ff786e5f00e42c4bf8697e4d808fdd",
+      "git_blob_sha": "3cd1aac40555442d01ac7e6de369efbe36b61647"
+    },
+    {
+      "path": "src/mcp/weight_semantic/complete_graph.rs",
+      "bytes": 18327,
+      "sha256": "9a4427501d7b26de675a8526b4c9ec03b82c76516d8ffb0a2d4b8a922f46f34c",
+      "git_blob_sha": "e7066bdb0becc1260b93b0b50dbb68cca10fb822"
+    },
+    {
+      "path": "src/mcp/weight_semantic/numeric_profile.rs",
+      "bytes": 4959,
+      "sha256": "7d3085db418230883a4a102fafa0b3eb4ead0b31b9c2b4cf978aa38b131d6e27",
+      "git_blob_sha": "86e39ecd989e476c57abaff45f9b92dea9603f90"
+    },
+    {
+      "path": "qualification/renewal_exp235_terminal_20261130/src/lib.rs",
+      "bytes": 5712,
+      "sha256": "856d2d704b3acf4e170b47292c4ac5c2c5a83e87c06034baceafaadd18f371fd",
+      "git_blob_sha": "67f3db75e03bfa1515ecdce6ef98063ae59068b6"
+    },
+    {
+      "path": "qualification/renewal_exp235_terminal_20261130/Cargo.toml",
+      "bytes": 373,
+      "sha256": "6c42ee84a79b458cf579ab1f8cb07ed61db865057c5819d9b893cedd8691fba4",
+      "git_blob_sha": "d6d9305e33b695a7a78070819b5506b124703d7f"
+    },
+    {
+      "path": "qualification/renewal_numpy_exp_compat_20261130/src/lib.rs",
+      "bytes": 7866,
+      "sha256": "50994322cab032d16f82f4dff65f76e0abb4d19987a028e6f54f762d1bbf545f",
+      "git_blob_sha": "f826366fa455ad69397b348b65319877a186f26e"
+    },
+    {
+      "path": "qualification/renewal_numpy_exp_compat_20261130/src/constants.rs",
+      "bytes": 2239,
+      "sha256": "338d790816e6d35e18df8f65abf0fcc3e35e11f9e2a98a36ae6c809c0c126cef",
+      "git_blob_sha": "8a4899612963c9945243c751687c274ea842d879"
+    },
+    {
+      "path": "qualification/renewal_numpy_exp_compat_20261130/Cargo.toml",
+      "bytes": 276,
+      "sha256": "a171d908b0139057969a80f43f53970fbb18e348348c00c5481e4ac64e54744a",
+      "git_blob_sha": "6e9fa27769b6ca05c8ee9c59e2ec8fb96c812a74"
+    },
+    {
+      "path": "qualification/renewal_numpy_tanh_compat_20261129/src/lib.rs",
+      "bytes": 3319,
+      "sha256": "319e3f154259144353f92a7d8e90eeaa3967bb3b9a9092c3b1a0e6fe9f3efdb0",
+      "git_blob_sha": "e55c5cf960e4cf9c09e8344b5fcff8002a458e81"
+    },
+    {
+      "path": "qualification/renewal_numpy_tanh_compat_20261129/src/coefficients.rs",
+      "bytes": 6878,
+      "sha256": "930241538524b1585ee33c9ca25b3ae0463256e6e90cff66ffcd52437484c938",
+      "git_blob_sha": "40decd77fe9c63f87e515d7638bee28bce04fd44"
+    },
+    {
+      "path": "qualification/renewal_numpy_tanh_compat_20261129/Cargo.toml",
+      "bytes": 160,
+      "sha256": "b78970ccfe51daa367df04c47c3155a7f127052e57233c00bba04f637a01d1fe",
+      "git_blob_sha": "34492dc73a1ff22efcd957994d6fbbd0b1fa8309"
+    },
+    {
+      "path": "qualification/renewal_exact_envelope_20261129/Cargo.toml",
+      "bytes": 535,
+      "sha256": "d209bc59c17c857c0f9275a1d941b2266db4701484be87169b75e7b9a1144614",
+      "git_blob_sha": "cd7edcf2b4f542ce421e7d04dd7447504c1a03e6"
+    },
+    {
+      "path": "src/mcp/rea_model_session_renewal_fixed_b.rs",
+      "bytes": 3355,
+      "sha256": "3845b8f59ed8a8ffa13063395296d208d8cc05841c786ba9f1a9680148b27627",
+      "git_blob_sha": "517c537edee73452499facf4e0468f8d32c3d698"
+    },
+    {
+      "path": "src/mcp/weight_artifact_renewal_fixed_b.rs",
+      "bytes": 14761,
+      "sha256": "de769152394d40ca3ebcf49343e29441487d85d49bb532ea04807024f6753337",
+      "git_blob_sha": "f0c62e31b6be990ba517939a768e165538517eaf"
+    },
+    {
+      "path": "src/mcp/weight_renewal_fixed_b_compile.rs",
+      "bytes": 13290,
+      "sha256": "e32c6b241c89f85c584357656278131b203da380bea3701df51c0998cf83fb9d",
+      "git_blob_sha": "3ce38f37b9ff735245fd047fbdc9c7f169e3546d"
+    },
+    {
+      "path": "qualification/renewal_fixed_b_source_bridge_20261130/src/lib.rs",
+      "bytes": 4467,
+      "sha256": "a9c256e7041a6a45ba7c162aa29c8d14488696eb6c693ac8dc11e69a726cb4d1",
+      "git_blob_sha": "585a841545b189aaf87ca1a4289ff378de1a9577"
+    },
+    {
+      "path": "qualification/renewal_fixed_b_source_bridge_20261130/src/mcp/compiler.rs",
+      "bytes": 7365,
+      "sha256": "52dd5ff142b081b7221ab84a73f3a57f8106e8bb8610c144f84612f4d2db2578",
+      "git_blob_sha": "d0c7aa52b305725161c8e88f9cb5ac593abb4fdd"
+    },
+    {
+      "path": "qualification/renewal_fixed_b_source_bridge_20261130/Cargo.toml",
+      "bytes": 548,
+      "sha256": "4935c24a7f626f84c9c8a283f82bf278636c7cf89467e12caa4672c3974c4546",
+      "git_blob_sha": "f78475c1f8354adb293521ee2ade82b50816c20d"
+    },
+    {
+      "path": "qualification/renewal_exact_envelope_20261129/src/lib.rs",
+      "bytes": 938,
+      "sha256": "5f0bf21c31b14cb5bef8db36f6a7daa751e07898fb95818bcea7e790ea8bce57",
+      "git_blob_sha": "164ed3381cebe377875c5eeba5def3eeb971e199"
+    },
+    {
+      "path": "Cargo.toml",
+      "bytes": 4831,
+      "sha256": "c6a07b4ee2cb6d1da9fad8a32a5599926ca3d69c222a01a79b5c16ca33c606fb",
+      "git_blob_sha": "49360f4ec4cef865f66c1c7f94562b289072ef02"
+    },
+    {
+      "path": "qualification/renewal_numpy_exp_compat_20261130/UPSTREAM.md",
+      "bytes": 2082,
+      "sha256": "aa79e9afd78c0949bb87e2499b164dce61b5c286c2f9b4b031d906d66e59b34e",
+      "git_blob_sha": "c6774304500cb6e77040fc78f8eb91010bb7ab6a"
+    },
+    {
+      "path": "qualification/renewal_numpy_exp_compat_20261130/THEORY.md",
+      "bytes": 8148,
+      "sha256": "2e4d3b7ee38b1caf145e99dcfe5d9e5146fb167c133fd80d820e2d7a1867b026",
+      "git_blob_sha": "4512c498b945137dc2259b51766a8d0a6130c997"
+    },
+    {
+      "path": "qualification/renewal_numpy_exp_compat_20261130/src/lib_tests.rs",
+      "bytes": 4869,
+      "sha256": "328c985a15ab2cef266d8385a65d2f21c42342dda1fca5fe648b30dd08fb16e3",
+      "git_blob_sha": "28637d5e44e812a57324207fe7c75f63c350700d"
+    },
+    {
+      "path": "qualification/renewal_numpy_exp_compat_20261130/reference/generate.py",
+      "bytes": 9953,
+      "sha256": "d97940989ab4e7b800edcc859aace5a979ae3212ad22535f0a990e4ed2a9208c",
+      "git_blob_sha": "2fa8eeb428bb4c04bc76ac1cc3eddad17b03b41a"
+    },
+    {
+      "path": "qualification/renewal_exp235_terminal_20261130/THEORY.md",
+      "bytes": 5838,
+      "sha256": "513caf78e3748ebd1b9787c3ad5978ceea2b2c38864c581f7adec95b99acd45b",
+      "git_blob_sha": "18711523ec79e91b43bcc8c433ccae8b3ace36dc"
+    },
+    {
+      "path": "qualification/renewal_exp235_terminal_20261130/src/consumer_tests.rs",
+      "bytes": 4247,
+      "sha256": "007eaa72ee6baec22bad022206ef5ea565c314d3d3664eddc01f5bcb672987d1",
+      "git_blob_sha": "49d56a79ec338ec5cf673abf83f9a116b5c368b5"
+    },
+    {
+      "path": "qualification/renewal_exp235_terminal_20261130/reference/generate.mjs",
+      "bytes": 3849,
+      "sha256": "fceeb1663a4a190aa5e8f886db1cf74a47bf64d2d600aeb7371e8d76a23f9563",
+      "git_blob_sha": "774c07e5d4d3a432e015a164241f1b48d2f46d0a"
+    }
+  ]
+}
