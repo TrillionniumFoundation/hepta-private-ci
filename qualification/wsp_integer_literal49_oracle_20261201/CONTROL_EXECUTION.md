@@ -1,6 +1,6 @@
 # One public RN49 control process
 
-Status: DRAFT, NOT RUN. This document schedules exactly the two new public
+Status: FROZEN FOR ONE PUBLIC CONTROL PROCESS; NOT RUN at freeze. This document schedules exactly the two new public
 controls already specified by PROTOCOL.json. It does not authorize private
 arrays, generation of H, models, provider calls, or the later 129717-dot
 consumer. No original four Fraction controls are rerun.
