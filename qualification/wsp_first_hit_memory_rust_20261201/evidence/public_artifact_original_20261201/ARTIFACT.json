@@ -1,0 +1,58 @@
+{
+  "schema": "hepta-original-public-artifact-chunks-v1",
+  "artifact_id": 15451857886,
+  "scientific_run": 46574504731,
+  "scientific_source": "07d7732429b878119355d04bab799d2d10bb2190",
+  "original": {
+    "bytes": 1225004,
+    "sha256": "64dde605c4871e0c1105df74983cd178cbb4d2322873402eadd3ea64bbfac100"
+  },
+  "status": "PARTIAL",
+  "transferred_bytes": 262144,
+  "chunks": [
+    {
+      "offset": 0,
+      "bytes": 65536,
+      "sha256": "334bd878c84223f304eb0a41fbcaba4ef24ebf936d85e0bbc1f4a05e8651c635",
+      "base64_text_bytes": 87385,
+      "git_blob": "4792d5b1280a12955d24161c9e3fdcab226be79d",
+      "path": "chunks/0000000.b64"
+    },
+    {
+      "offset": 65536,
+      "bytes": 65536,
+      "sha256": "84f0b8181c315a4127ab55158d328c1b02269e9a566b9fe3c9d8edbf823335fd",
+      "base64_text_bytes": 87385,
+      "git_blob": "c697afa1d7af6173ad8f73a3bd6f8a5cd0a780c5",
+      "path": "chunks/0065536.b64"
+    },
+    {
+      "offset": 131072,
+      "bytes": 65536,
+      "sha256": "b78086b5b65a4cdca72b2c7568108e11e0d69a4f252701968b5601ca97a4b6e5",
+      "base64_text_bytes": 87385,
+      "git_blob": "78b27eba3cf24ec365bee7d9c5f2b4c28a4feac1",
+      "path": "chunks/0131072.b64"
+    },
+    {
+      "offset": 196608,
+      "bytes": 65536,
+      "sha256": "7f6fe4edcd01b7bf94ff0cd4c760f6e7f1676cbbf426dc825fccddf92f19cc75",
+      "base64_text_bytes": 87385,
+      "git_blob": "d8da91563110f2d25b153455b62af31b8b93f4ec",
+      "path": "chunks/0196608.b64"
+    }
+  ],
+  "decoded_whole_SHA_verified": false,
+  "independent_zip_readback": {
+    "ref": "ac1b753ac684f000e21888a6d8df5f5aaf17204f",
+    "path": "qualification/wsp_first_hit_memory_rust_20261201/evidence/independent_archive_readback_20261201/INDEPENDENT_READBACK.original.json",
+    "bytes": 5478,
+    "sha256": "c3b500ec3180edef5e79c7a4f39a01df9ce1590b7684bc0efb3edcd6a789da96"
+  },
+  "new_scientific_execution": 0,
+  "retained_failures": [
+    "Original readonly transfer offset65536 SSH255; no returned bytes.",
+    "Code-mode runtime was replaced while a later readonly transfer segment was in progress; all transient stores were lost, original remote ZIP and published whole-readback remained intact."
+  ]
+}
