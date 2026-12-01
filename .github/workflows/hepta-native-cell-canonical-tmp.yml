@@ -1,0 +1,72 @@
+name: Native Cell canonical temporary-root comparison
+
+on:
+  pull_request:
+    paths:
+      - 'qualification/native-cell-canonical-tmp-20261201/**'
+      - '.github/workflows/hepta-native-cell-canonical-tmp.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-native-cell-canonical-tmp-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  original-source-with-explicit-temporary-root:
+    if: github.head_ref == 'audit/native-cell-canonical-tmp-20261201-d965'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_TERM_COLOR: never
+      PYTHONDONTWRITEBYTECODE: "1"
+      EXPECTED_RUNNER_SOURCE: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: qualification-tools
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 343cbf11238db2a320bbbe7f34df92bd3614bf98
+          path: subject
+          fetch-depth: 8
+          persist-credentials: false
+      - name: Check unchanged original formatting base
+        working-directory: subject
+        run: git cat-file -e b738c187016371a60165fdf82ca2a57112f5082a^{commit}
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: 1.96.0
+          components: rustfmt,clippy
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.59.0,nextest@0.9.152
+      - name: Exercise actual root ownership and child inheritance controls
+        working-directory: qualification-tools/qualification/native-cell-canonical-tmp-20261201
+        run: python3 -m unittest -v test_short_tmp.py 2>&1 | tee "$RUNNER_TEMP/canonical-tmp-controls.log"
+      - name: Run exact 343 original packages with the explicit root
+        run: >-
+          python3 qualification-tools/qualification/native-cell-canonical-tmp-20261201/run.py
+          --repo "$GITHUB_WORKSPACE/subject"
+          --output "$RUNNER_TEMP/native-cell-canonical-tmp"
+      - name: Preserve all original outcomes and temporary-root evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-cell-canonical-tmp-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/native-cell-canonical-tmp/
+            ${{ runner.temp }}/canonical-tmp-controls.log
+          if-no-files-found: error
+          retention-days: 30
