@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import platform
 import re
+import shutil
 import subprocess
 import time
 import traceback
@@ -42,11 +43,11 @@ def run(output):
         (output / (name + ".status")).write_bytes(git("status", "--porcelain"))
         return files
 
-    def command(name, argv):
+    def command(name, argv, *, cwd=root):
         tick = time.perf_counter()
         with (output / (name + ".log")).open("xb") as stream:
-            result = subprocess.run(argv, cwd=root, stdout=stream, stderr=subprocess.STDOUT)
-        record = dict(name=name, argv=argv, exit_code=result.returncode,
+            result = subprocess.run(argv, cwd=cwd, stdout=stream, stderr=subprocess.STDOUT)
+        record = dict(name=name, argv=argv, cwd=str(cwd), exit_code=result.returncode,
                       wall_seconds=time.perf_counter() - tick)
         records.append(record)
         save(output / (name + ".json"), record)
@@ -73,10 +74,12 @@ def run(output):
         before = snapshot("SOURCE_BEFORE")
         retained = [
             "AGENTS.md", "justfile", "scripts/run-nextest.py", "scripts/format.py",
+            "scripts/just-shell.py", "codex-rs/.cargo/config.toml",
             "codex-rs/Cargo.toml", "codex-rs/Cargo.lock", "codex-rs/rust-toolchain.toml",
             "codex-rs/.config/nextest.toml", "codex-rs/exec-server/Cargo.toml",
             "codex-rs/exec-server/tests/process.rs",
             "codex-rs/exec-server/tests/common/exec_server.rs",
+            "codex-rs/exec-server/tests/file_system/shared.rs",
             "codex-rs/exec-server/src/rpc.rs", "codex-rs/exec-server/src/client_recovery.rs",
             "codex-rs/exec-server/src/server/handler.rs",
             "codex-rs/exec-server/src/server/session_registry.rs",
@@ -108,13 +111,14 @@ def run(output):
             names = ["codex-windows-sandbox-setup", "codex-command-runner", "codex-fs-helper"]
         else:
             raise RuntimeError("this qualification declares only Linux and Windows")
-        argv = ["cargo", "build", "--locked", "--manifest-path", "codex-rs/Cargo.toml",
-                "--message-format=json-render-diagnostics"]
+        argv = ["cargo", "build", "--locked", "--message-format=json-render-diagnostics"]
         for package in packages:
             argv.extend(["-p", package])
         for name in names:
             argv.extend(["--bin", name])
-        build = command("original-runtime-helpers", argv)
+        # Match just test's working directory so the original workspace-local
+        # Cargo configuration (including Windows CRT/stack flags) is applied.
+        build = command("original-runtime-helpers", argv, cwd=root / "codex-rs")
         executables = {}
         for line in build.splitlines():
             if not line.startswith("{"):
@@ -142,10 +146,25 @@ def run(output):
                 raise RuntimeError("staged helper differs from its Cargo output")
             helpers.append(dict(name=name, built=str(executable), staged=str(resource),
                                 bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest()))
+        if "bwrap" in executables:
+            # One original test copies the helper executable into an isolated
+            # temporary directory. It still needs a real bwrap discoverable on
+            # PATH; its allowed read and forbidden sibling assertions stay intact.
+            runtime_bin = output / "RUNTIME_BIN"
+            runtime_bin.mkdir()
+            binary = runtime_bin / "bwrap"
+            shutil.copy2(executables["bwrap"], binary)
+            if binary.read_bytes() != executables["bwrap"].read_bytes():
+                raise RuntimeError("PATH bwrap differs from its source-built executable")
+            os.environ["PATH"] = str(runtime_bin) + os.pathsep + os.environ["PATH"]
+            if Path(shutil.which("bwrap") or "").resolve() != binary:
+                raise RuntimeError("source-built PATH bwrap was not selected")
+            helpers.append(dict(name="copied-helper-path-bwrap", staged=str(binary),
+                                bytes=binary.stat().st_size,
+                                sha256=hashlib.sha256(binary.read_bytes()).hexdigest()))
+            command("original-bwrap-version", ["bwrap", "--version"])
         save(output / "RUNTIME_HELPERS.json", dict(source=head, helpers=helpers,
                                                   production_policy_changed=False))
-        if "bwrap" in executables:
-            command("original-bwrap-version", [str(executables["bwrap"]), "--version"])
         tests = command("original-full-package", [
             "just", "test", "-p", "codex-exec-server", "--retries", "0",
             "--test-threads", "2", "--status-level", "pass",
