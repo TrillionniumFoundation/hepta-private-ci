@@ -51,9 +51,9 @@ The separate Actions workflow uses ordinary full-package scheduling on Ubuntu an
 
 ## Integrity semantics preserved
 
-Every append still loads the complete bounded candidate history and checks each row's canonical JSON, payload/envelope hash and projected columns. The original 8192 capacity error remains. Only an IndependentDecision that consumes the evidence-set digest builds the complete sorted reference serialization and hash; ordinary receipt and revocation paths avoid this previously discarded work.
+Every new append still loads the complete original bounded non-IndependentDecision candidate set and checks each selected row's canonical JSON, payload/envelope hash and projected columns. The original 8192 capacity error remains. Only an IndependentDecision that consumes the evidence-set digest builds the complete sorted reference serialization and hash; ordinary receipt and revocation paths avoid this previously discarded work.
 
-Authentication, exact receipt retry, lineage checks, replay advancement and insert transaction ordering are unchanged. The history remains scanned on every append.
+Authentication, exact receipt retry, lineage checks, replay advancement and insert transaction ordering are unchanged. That original bounded candidate set remains scanned on each new append. The existing exact idempotent-retry early return is unchanged; neither this optimization nor this record claims to scan every claim class or every retry.
 
 The boundary method still performs 513 real signed durable appends. After the first 512 it requires exact successful retrieval of every expected ID; after the 513th it requires the explicit over-512 error.
 
