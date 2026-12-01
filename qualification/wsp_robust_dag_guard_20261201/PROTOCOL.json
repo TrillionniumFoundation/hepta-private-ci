@@ -1,7 +1,7 @@
 {
   "schema": "hepta-robust-dag-guard-public-qualification-v1",
   "scientific_identity": "wsp-robust-dag-guard-public-20261201-4cbd-v1",
-  "status": "DRAFT_AWAITING_SOURCE_REVIEW",
+  "status": "FROZEN_FOR_ONE_CI_CONTROL_RUN",
   "input_scope": "Only four source-defined public controls; no external scientific file, model, fresh sample or previous event-mechanism replay.",
   "source_files": {
     "checked_ratio.rs": {
@@ -256,14 +256,22 @@
     "rational_primitives_not_individually_counted": true
   },
   "qualification": {
-    "root_static_review_pending": true,
+    "root_static_review_pending": false,
     "peer_static_review_pending": true,
-    "final_GO_required": true,
+    "final_GO_required": false,
     "new_compilation_count": 0,
     "new_control_execution_count": 0,
     "new_original_model_execution_count": 0,
     "root_ci_wrapper_review": "Root completely reviewed 11800-byte ci_once.py and 5436-byte inactive workflow; accepted existing one-compile/one-four-control process, budgets, source pins, wait4, prefix and no-rerun envelope.",
-    "source_revision_reason": "Pre-execution necessary same-state/same-action interval consistency requested by root; initial 52b936 source never compiled or executed."
+    "source_revision_reason": "Pre-execution necessary same-state/same-action interval consistency requested by root; initial 52b936 source never compiled or executed.",
+    "root_complete_final_review": {
+      "bytes": 2820,
+      "sha256": "b5d00df9d4ec00312b0b01739a5e34eab70818876458aa2ae40608d34e0e9cac"
+    },
+    "final_GO_recorded": true,
+    "peer_review_scope": "Advisory source-only peer may arrive separately; root has completed and authorized this once execution.",
+    "metadata_only_freeze_source_unchanged": true,
+    "source_freeze_commit": "9b7e69f5e79dd6f63f373040564259ab50a408c2"
   },
   "claims": {
     "conditional_theorem_implementation": true,
@@ -294,7 +302,8 @@
     "upload_artifact_commit": "ea165f8d65b6e75b540449e92b4886f43607fa02",
     "complete_close_required_before_artifact_upload": true,
     "exact_base_branch": "research/wsp-robust-dag-guard-base-20261201-4cbd",
-    "exact_base_commit": "fe44c6bd78ca50e6b3f52fa9c225449db6a3559b"
+    "exact_base_commit": "fe44c6bd78ca50e6b3f52fa9c225449db6a3559b",
+    "activation_state_at_protocol_freeze": "Inactive template; exact activation and one PR are authorized by ROOT_FINAL_REVIEW.json."
   },
   "theory": {
     "bytes": 10996,
