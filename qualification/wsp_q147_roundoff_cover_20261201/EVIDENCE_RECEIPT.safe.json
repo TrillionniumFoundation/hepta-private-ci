@@ -1,0 +1,170 @@
+{
+  "schema": "hepta.q147.line-family-exclusion.safe-receipt.v1",
+  "line_source_commit": "09612b0569789598ec0975adac548bf5ab41ded9",
+  "cover_source_commit": "a8c94bf95cd7840c30ee8a6a33983761ebba4833",
+  "worlds": 128,
+  "states": 59256,
+  "scope": "Two canonical RN(exact-affine) Q147 paths only, captured hidden/terminal words, old128 all-state NI and pooled gain>=2^-20, raw and separately certified normalized law; not arbitrary weights or new worlds.",
+  "line_results": [
+    {
+      "scan": {
+        "direction": "EDIT",
+        "breakpoints": 435,
+        "event_groups": 433,
+        "state_action_transitions": 482,
+        "policy_cells": 869,
+        "actual_KEEP_vs_alpha_zero_proxy_action_differences": 0,
+        "noninferior_policy_cells": 4,
+        "positive_noninferior_policy_cells": 0,
+        "positive_mean_gate": "1/1048576",
+        "best_real_noninferior": {
+          "mean_gain_exact": "0",
+          "cell": {
+            "cell": 0,
+            "lower": "0",
+            "upper": "0",
+            "singleton": true,
+            "negative_states": 0,
+            "mean_gain_exact": "0",
+            "mean_IID_exact": "0",
+            "mean_OOD_exact": "0",
+            "representative_f64_hex": "0x0.0p+0"
+          }
+        },
+        "selected_proxy": null,
+        "selection": "maximum exact pooled root gain among all-state-NI proxy cells containing a binary64 representative; tie lower representative; mean >= 2^-20",
+        "completeness": "exact real-affine scores on captured H and fixed archived terminal score words; not all coordinate-rounded F64 paths"
+      },
+      "actual": {
+        "direction": "EDIT",
+        "choice": "KEEP",
+        "candidate_head_state_evaluations": 0
+      }
+    },
+    {
+      "scan": {
+        "direction": "GD128_FULL",
+        "breakpoints": 2694,
+        "event_groups": 2692,
+        "state_action_transitions": 2928,
+        "policy_cells": 5387,
+        "actual_KEEP_vs_alpha_zero_proxy_action_differences": 0,
+        "noninferior_policy_cells": 4,
+        "positive_noninferior_policy_cells": 0,
+        "positive_mean_gate": "1/1048576",
+        "best_real_noninferior": {
+          "mean_gain_exact": "0",
+          "cell": {
+            "cell": 0,
+            "lower": "0",
+            "upper": "0",
+            "singleton": true,
+            "negative_states": 0,
+            "mean_gain_exact": "0",
+            "mean_IID_exact": "0",
+            "mean_OOD_exact": "0",
+            "representative_f64_hex": "0x0.0p+0"
+          }
+        },
+        "selected_proxy": null,
+        "selection": "maximum exact pooled root gain among all-state-NI proxy cells containing a binary64 representative; tie lower representative; mean >= 2^-20",
+        "completeness": "exact real-affine scores on captured H and fixed archived terminal score words; not all coordinate-rounded F64 paths"
+      },
+      "actual": {
+        "direction": "GD128_FULL",
+        "choice": "KEEP",
+        "candidate_head_state_evaluations": 0
+      }
+    }
+  ],
+  "cover_directions": [
+    {
+      "direction": "EDIT",
+      "breakpoints": 868,
+      "event_groups": 866,
+      "possible_action_membership_changes": 964,
+      "cells": 1735,
+      "laws": {
+        "raw": {
+          "nonpositive_root_upper_cells": 9,
+          "ROOT_GAIN_GATE_UNREACHABLE": 9,
+          "UNAVOIDABLE_STATE_REGRESSION": 1726
+        },
+        "normalized": {
+          "ROOT_GAIN_GATE_UNREACHABLE": 9,
+          "UNAVOIDABLE_STATE_REGRESSION": 1726
+        }
+      },
+      "all_cells_resolved_all_laws": true,
+      "unresolved": [],
+      "fixed_mean_gain_gate": "1/1048576",
+      "nonnegative_binary64_alpha_words_in_0_to_1": "4607182418800017409",
+      "zero_head_or_body_forwards_in_this_proof": true,
+      "scope": "RN(exact per-coordinate affine interpolation), captured H49, archived unchanged terminal words, stated raw and certified normalized finite laws; not new worlds or arbitrary weight directions"
+    },
+    {
+      "direction": "GD128_FULL",
+      "breakpoints": 5386,
+      "event_groups": 5384,
+      "possible_action_membership_changes": 5856,
+      "cells": 10771,
+      "laws": {
+        "raw": {
+          "nonpositive_root_upper_cells": 9,
+          "ROOT_GAIN_GATE_UNREACHABLE": 9,
+          "UNAVOIDABLE_STATE_REGRESSION": 10762
+        },
+        "normalized": {
+          "ROOT_GAIN_GATE_UNREACHABLE": 9,
+          "UNAVOIDABLE_STATE_REGRESSION": 10762
+        }
+      },
+      "all_cells_resolved_all_laws": true,
+      "unresolved": [],
+      "fixed_mean_gain_gate": "1/1048576",
+      "nonnegative_binary64_alpha_words_in_0_to_1": "4607182418800017409",
+      "zero_head_or_body_forwards_in_this_proof": true,
+      "scope": "RN(exact per-coordinate affine interpolation), captured H49, archived unchanged terminal words, stated raw and certified normalized finite laws; not new worlds or arbitrary weight directions"
+    }
+  ],
+  "counts": {
+    "line": {
+      "parity_head_state_evaluations": 177768,
+      "parity_q_score_words": 533304,
+      "independent_baseline_world_dps": 128,
+      "independent_event_world_dps": 3125,
+      "independent_event_state_values": 1644500
+    },
+    "cover": {
+      "normalized_input_physical_words": 13072,
+      "normalized_input_baseline_score_words": 355536,
+      "normalized_input_edge_bindings": 64463,
+      "new_raw_baseline_DP_worlds": 128,
+      "possible_action_closed_intervals": 121922,
+      "independent_event_world_law_DPs": 12500,
+      "independent_event_state_law_values": 6578000
+    }
+  },
+  "cpu_seconds": {
+    "line_internal": 9.340571599999999,
+    "cover_internal": 27.600020462
+  },
+  "old_development_only": true,
+  "new_training_steps": 0,
+  "candidate_chosen": "KEEP",
+  "new_candidate_parameters": 0,
+  "production_changed": false,
+  "source_path_atomic_execution_binding_claim": false,
+  "maximum_root_upper_in_remaining_cells": [
+    {
+      "direction": "EDIT",
+      "raw": 0.0,
+      "normalized": 5.036766618655847e-12
+    },
+    {
+      "direction": "GD128_FULL",
+      "raw": 0.0,
+      "normalized": 5.036766618655847e-12
+    }
+  ]
+}
