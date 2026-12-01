@@ -71,6 +71,14 @@
 
 据此，Hepta 的 Agent 应输出可复用、绑定具体张量语义和数值契约的程序。程序必须声明读取了什么数据、是否用了解析导数或优化器、如何验证行为、哪些内容被保护。没有神经网络反向传播不等于没有优化，也不等于没有使用数据。
 
+
+### 将 ICL 写入权重：作者 v2 与本轮复现范围
+
+[Weight-Space Programming Writes In-Context Learning and Matches Fine-Tuning in Language Models，2026-11-23 v2](https://arxiv.org/html/2611.26841v2)已链接[作者公开源码](https://github.com/y3nk0/weight-space-programming-study/tree/82a218c340b4ba32b5f224d552100090cd70a69e)。该版本不能继续沿用旧稿“将发布代码”的判断。作者标准编辑条件允许编辑器利用先验知识增补实例，存在0–98%的测试输入重合；严格只允许16对样本时，部分结果低于其梯度对照。某编辑器在CPU重写前向还绕过了名义forward计数，所以“相同16个给定样本”和“相同调用次数”均不自动等于相同信息或计算。
+
+公开仓库是七份Qwen2.5-0.5B保存补丁的重放集，未包含整个编辑器harness、轨迹和全部224次运行。本轮选择其中capital_fable_s2一个单元补丁，已核对114个测试输入/全部答案列表及三组各896个参数的原始delta。计划用四种原wording比较KEEP、原顺序16示例ICL、FULL、KEY_ONLY与VALUE_ONLY；单次ICL应对齐原第一排列，不能对齐作者三排列均值。截止本节快照，只有原件读取、源码和协议准备，尚无本轮Qwen模型加载或预测。补丁重放不计作GPT重新发现编辑，不作隐藏测试或完整论文复现；模型、配置、tokenizer和许可均绑定同一完整revision。
+
+
 ## 3. 实际模型必须分开讨论
 
 2026-12-01 已重新核对所研究的实际Laya适配器、完整候选清单和两个ScaleNet文件的完整SHA，与已完成实验的父件相同。当前服务、调度与数据可用性的详细观测单独保留在私有审计中。历史模型实验不构成实时训练、broker选择或未来收益资格。
@@ -541,6 +549,26 @@ R2正式执行已取得同账户认证和首个StartBlobUpload ACK，随后本�
 
 这是16次受限元数据/文件读取，零模型加载、张量解码、前向、DP、梯度和权重写入；base权重没有再次全量重哈希。完整私有配置、manifest、原读取返回和源码证据已封存。它闭合的是“此前实际分析的adapter是否仍对应当前配置/最近候选”的问题；配置父、最近完成候选、当前已部署模型是不同身份命题。此项没有证明部署或promotion，也没有改变06:15–06:16观察中的零运行训练、源窗口不可用和无前瞻结果。
 
+
+### 8.15 B49 五次弃权的原始证据与有限证书计划
+
+[完整审计、理论与原始字节读回](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/8406727491b06d31fd5d21a9419a663bc6e4561c/qualification/wsp_b49_saved_evidence_audit_20261201)确认：fit11/23/37/53/71的五个旧强B49系统均在49个active行时触发16行的exact-dependency support cap，五次exact_dependency_attempts均为0。它们没有返回候选、没有进入球或策略质量验收，也不是时间或全局搜索预算耗尽。故原记录只能说明有界求解器弃权，不能报告不可行。
+
+旧VECTORS只保留RHS，没有λ、完整active集合或delta。fit53原H现已恢复并认证为[29215,49]，旧32世界实际使用其中14413行；原19060代理约束可以按已存SYSTEM行身份恢复并比对完整A SHA，不能将全H假作旧cohort。完整证书筛查尚未执行。
+
+最小待实现筛查限定在旧margin、旧RHS、旧Q147定义的原球内。对预先指定的非负见证λ，令w=Aᵀλ、α=bᵀλ。w=0且α>0给出该代理系统的精确Farkas证书；α>0且α²>R₀²‖w‖²排除该代理cell与原球的交集。仅遍历单行λ=eᵢ及完全同H、相反符号的二行见证，不跑新的乘子搜索或active-set solver。没有发现见证只能称固定族内未排除，不能称已证明可行。
+
+另有更强但前提不同的语义命题：同H的两个旧terminal若具有非零且相反的真payoff偏好，共享确定性B49无法同时达到两者的最优terminal收益。必须认证原reward、mask、类别与算序；零truth的任意标签、continuation slab或margin引起的代理冲突不能冒充这一证明。旧160世界SIGN保持STOP，而强B49允许STOP变为submit；两者的目标和可实现性不能混用。
+
+### 8.16 上传响应修复：实际控制与唯一继续执行
+
+[上传专用修复](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/45c68de9b29a232d25174ccde5d4813b3177921f/qualification/wsp_dataset_saved_blob_upload_repair_20261201)只消费旧R2的完整Blob00 ACK，不再次创建该Blob，也不重发旧slot。原匿名PUT保留严格同源文件SHA、无API bearer、无redirect及无自动重试。响应必须有完整受限body和HTTP message EOF；若有Content-Length须全部一致且与实收长度相等。此次窄实现拒绝所有Transfer-Encoding响应，不借CPython宽松chunk解析误报完整ACK。
+
+首次两控因制造upload_id含点号失败；第二次因mock factory与父类实例属性重名失败；只修测试夹具后第三次2/2通过。三次FAIL/FAIL/PASS及每次原流全部保留，生产八件源未随夹具修正改变。控制总外部waited-tree CPU为0.805964秒，observer前缀另0.00224016秒，三次墙钟区间合0.823434727秒；这些是制造控制，真实provider调用为0。
+
+随后按冻结协议仅执行一次原上传继续。独立读取其原生终态与完整原流确认：六次PUT均收到完整200/Content-Length/EOF，35,227,193字节各自whole-body SHA一致；余下五次Blob start及一次Create均已发出。Create返回完整183字节ACK，但原target字符串校验拒绝，原状态保持UNKNOWN_NO_WRITE_REPLAY，exit4且已回收，CPU0.40348218秒、wall44.249398855秒。原ACK的ref带官方/datasets/前缀，正在只读核对同一目标；没有再发写请求。只有原private ref/id/version1和六文件整件SHA读回相同才允许挂载。原UNKNOWN历史不抹除，新验证须新增可追溯证据；每次操作与累计成本分别记账。本次没有新模型训练、模型调用或新世界采样。
+
+
 ## 9. 对 Agent 方法论的具体约束
 
 Agent 的可执行计划需要同时携带：原件与张量布局、状态/动作语义、数值配置、主目标、允许编辑域、数据授权范围、候选与比较器、验收证据和完整逆变换。
@@ -601,3 +629,11 @@ D_i=\sum_jP_{ij}D_j.
 9次API尝试保留4份新证书及5份不返回新证书的诊断前缀。输入经旧检查器内部认证，调用者不能塞入伪造的旧certificate绕过原门；新区间通过交集不弱于原区间。完整2063131 B外包的6个外层、25个内层成员及8件运行源码已独立核CRC/SHA，原ZIP全部32块保存且完整Git读回相同。首次临时下载引用过期的403失败也保留，只有同一原包换取新读引用，没有重跑实验。
 
 本次外层完整waited CPU为2.555853107秒，wall42.435846438秒；其中编译1.885134 CPU秒，控制体0.002881秒，不能再次相加。独立成功读回0.359341282 CPU秒，过期引用失败另0.095932991秒。实现没有读取当前模型、拟合环境误差界、采样新世界或改变任何权重。其共同state/action、费用及后继坐标语义仍为调用者条件；整数标签相同本身不是物理语义证明，代码明确保留external premises和production为false。
+
+### 9.3 为什么必须检验功能与编辑，而不是只评分语义故事
+
+[新的权重解释方法审查](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/30a5c7b5a52a32f2999952fb9f8cb1b761388f0d/qualification/wsp_weight_interpretation_audit_20261201)将功能读取、受限编写和环境收益分开。若k个外部名称的全部k!映射对已提供观测完全不可区分，且隐藏映射独立均匀，则任何算法完整猜中命名的概率至多1/k!。已知物理输入、合法动作契约或标签可以打破这个前提；不能故意删掉全部锚点再把不可识别名称当成应有能力。
+
+在固定线性接口，h′=Th、C′=CT⁻¹可保留实数函数，但一般T不能穿过非线性encoder。置换、ReLU正尺度、奇函数符号翻转分别有不同成立条件；参数球、F64求和顺序、动作索引和tie优先级也必须一起核对。单凭某个权重绝对值大或某个神经元名称直观，不能认定其有缺陷。
+
+方法文提出一个仅供后续考虑的四实例盲审：两个外层字节完全相同、只改中间层的精确小网络，各用两种内部坐标编码。共同目标在输入循环置换下不变性失败，因此忽略中间层而给两父同一readout的策略不可能全过。当前讨论者已知生成规则，不能充当盲writer；尚无隔离writer、抽样、96个小前向或任何候选执行。该设计不增加实际Hepta质量成功数，也不替代正在推进的真实checkpoint和独立NDU实验。

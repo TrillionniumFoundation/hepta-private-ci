@@ -132,8 +132,8 @@
       "original_ack_sha256": "4c909905128621cae39bc377c5ec3fae4c40895a049f667f260860b28bb74712",
       "put_zero_basis": "Pinned source first-statement rejection precedes opening file or creating HTTP request; not a packet trace",
       "whole_prefix_private_archive_verified": true,
-      "upload_specific_continuation": "SOURCE_PREPARATION_ONLY",
-      "new_provider_put_authorized_at_snapshot": false,
+      "upload_specific_continuation": "FROZEN_SOURCE_CONTROLS_PASS_ONE_ORIGINAL_LAUNCH_ACK",
+      "new_provider_put_authorized_at_snapshot": true,
       "private_version1_whole_file_readback_qualified": false,
       "new_scientific_entropy": 0,
       "new_model_calls": 0
@@ -152,6 +152,52 @@
       "fixed_slot_created": false,
       "actual_provider_mutations": 0,
       "local_schema_fix": "PROPOSED_EXACT_NESTED_ERROR_CONTAINER_ONLY"
+    },
+    "saved_blob_upload_repair": {
+      "source_commit": "45c68de9b29a232d25174ccde5d4813b3177921f",
+      "controls_commit": "1477bd96a0165c7c0dc309ac495a8efb6f8e8bbd",
+      "control_invocations": [
+        "FAIL",
+        "FAIL",
+        "PASS"
+      ],
+      "latest_controls_passed": 2,
+      "latest_controls_total": 2,
+      "once_actual_launch_ack": true,
+      "provider_completion_verified": false,
+      "private_dataset_whole_readback_verified": false,
+      "new_scientific_entropy": 0,
+      "protocol": {
+        "bytes": 7953,
+        "sha256": "831c996f989903ef857b251ef2b5baff5987f6e054f62c33a136c31cad586e93"
+      },
+      "fixed_original_request_preserved": true,
+      "old_slot_replayed": false,
+      "blob_zero_start_replayed": false,
+      "actual_provider_operation_counts": {
+        "whole_puts": 6,
+        "extra_blob_starts": 5,
+        "create": 1,
+        "write_replays": 0
+      },
+      "private_identifiers_published": false,
+      "actual_exit_code": 4,
+      "actual_status": "UNKNOWN_NO_WRITE_REPLAY_AFTER_CREATE_ACK_TARGET_CHECK",
+      "http_puts_acknowledged": 6,
+      "uploaded_whole_bytes": 35227193,
+      "extra_blob_starts": 5,
+      "create_attempts": 1,
+      "create_ack": {
+        "bytes": 183,
+        "sha256": "d6fbec6c16c83cde4490e8b88cc62e12c1784dd3a0aa99efcf567959ea06046b"
+      },
+      "readonly_target_reconciliation": "IN_PROGRESS",
+      "actual_scientific_calls": 0,
+      "original_process_terminal_complete": true,
+      "original_stdout_bytes": 10608,
+      "original_stderr_bytes": 0,
+      "waited_child_plus_parent_cpu_seconds": 0.40348218,
+      "wall_seconds": 44.249398855
     }
   }
 }
