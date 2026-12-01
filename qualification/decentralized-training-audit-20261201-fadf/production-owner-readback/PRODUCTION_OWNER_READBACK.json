@@ -1,0 +1,160 @@
+{
+  "source_commit": "8e58ace3d2ee57be12afee80e8b497da65fb0f48",
+  "source_tree": "4d3aceb6a1a1ccf104e5e45648f008924157c47c",
+  "scope": "Read-only exact tracked Rust source; no host/secret discovery, no native/model/issuer calls. Older PR descriptions below are metadata leads, not additional audited source.",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/production_writer_host.rs",
+      "git_blob": "dbf3f0729e336ed0a4d4ce3ce1ec90eced4f5c91",
+      "bytes": 21266,
+      "sha256": "786f55ce2a77e8e990e1d8ca5a78e4731bf5df4cc4fe936feae32b92a6c13515"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "git_blob": "b6e3d96e0f2ab958ee8364f0c940e1cd96675de0",
+      "bytes": 23674,
+      "sha256": "49c959603753a5ceed64bf1fc39113a1e18b4f2f4d173dac4c5cddcde5374d66"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/app_runtime.rs",
+      "git_blob": "b25375be9219be18baba2ab4d3488658d0040897",
+      "bytes": 10776,
+      "sha256": "313af76d8751af231db4146c0db07b75c53993b5894cbbf755f523ba8276698d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/main.rs",
+      "git_blob": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+      "bytes": 9303,
+      "sha256": "00f3134561b2f5773c1f114fba897e369db9f2c4f28192086596a37bf93ba319"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "git_blob": "d195878a2f87773035e52d2a23454e4c5bf8e5f9",
+      "bytes": 21693,
+      "sha256": "6c862dafd0e2bb0ba8ce1e3bfa73296478cc52bc514404fa92c1761aa9f5e234"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/control.rs",
+      "git_blob": "7042273c675606b9a3cb478737234ec43aaa62a1",
+      "bytes": 10141,
+      "sha256": "cac1d5b5436e9bc2b2755d234c1baac288b96f15d284d2a8ffc4cf84366b0cfe"
+    },
+    {
+      "path": "codex-rs/hepta-agent-protocol/src/lib.rs",
+      "git_blob": "2379d7a33ac80ccb60fa381373537b5dcfac6b54",
+      "bytes": 46122,
+      "sha256": "1cd1d1dffd74098d7f34d01b53b7d042d3c6d246c478ae580c2a0d6a602ce11d"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "git_blob": "f45e052e5724e723f3681edce334642696a92be2",
+      "bytes": 153311,
+      "sha256": "a1965f54a50fb436d770df3085c754d92b2fe43fbf7129ecd5e189f6e3947924"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
+      "git_blob": "f246bcc9df6cf2beeeace5f0f332d68018e75c71",
+      "bytes": 26555,
+      "sha256": "2e67b829daa050c0f8d0594290380a95d0b12495c44124e4a2a8e3f56355e60d"
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/tools.rs",
+      "git_blob": "9114a6184e7793e907cc316fa4327348e107d143",
+      "bytes": 36929,
+      "sha256": "5e9b7b3a4f78cc008d04f7fff60557673ed35bfce0eb4652ffff9d1c5efd939f"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_replay.rs",
+      "git_blob": "49ce2d1225b69cefa75789a3336f4972e4b5fa25",
+      "bytes": 7004,
+      "sha256": "855a8b3a0df4925f1d1ebebc097793b9505679e089339c0283573b445e736c4b"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs",
+      "git_blob": "a09659a2811107415306935ea6bb054d839289a2",
+      "bytes": 11046,
+      "sha256": "1b2d0da1cf1177a9bc84354df0d036956ea06cf68b40157e033aa636d494b276"
+    }
+  ],
+  "callsite_scan": {
+    "argv": [
+      "git",
+      "--no-replace-objects",
+      "grep",
+      "-n",
+      "with_production_writer_host\\|AgentdProductionWriterHost::open\\|impl ProductionAuthorityVerifier\\|ProductionAuthorityVerifier for\\|ProductionDurableWriter::open_with_live_verifier",
+      "8e58ace3d2ee57be12afee80e8b497da65fb0f48",
+      "--",
+      "*.rs"
+    ],
+    "exit_code": 0,
+    "stdout": "8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-agentd/examples/h4_persistent_writer.rs:66:impl ProductionAuthorityVerifier for QualificationVerifier {\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-agentd/examples/h4_persistent_writer.rs:467:    let host = AgentdProductionWriterHost::open_with_store(\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-agentd/examples/h4_persistent_writer.rs:531:    let host = AgentdProductionWriterHost::open_with_store(\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-agentd/examples/h4_persistent_writer.rs:693:        let host = AgentdProductionWriterHost::open_with_store(\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-agentd/examples/h4_persistent_writer.rs:734:        let reopened_host = AgentdProductionWriterHost::open_with_store(\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-agentd/src/config.rs:349:    pub fn with_production_writer_host(\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-agentd/src/production_writer_host.rs:278:            ProductionDurableWriter::open_with_live_verifier(\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs:92:    let host = AgentdProductionWriterHost::open_with_store(\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs:201:    let predecessor = ProductionDurableWriter::open_with_live_verifier(\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs:220:    let stale = AgentdProductionWriterHost::open_with_recovery(\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs:238:    let host = AgentdProductionWriterHost::open_with_recovery(\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs:36:impl crate::ProductionAuthorityVerifier for RecoveryVerifier {\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-memory/src/production_cognitive_source_target_tests.rs:57:impl ProductionAuthorityVerifier for AllowVerifier {\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-memory/src/production_writer.rs:277:impl<F> ProductionAuthorityVerifier for F\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-memory/src/production_writer.rs:2538:    impl ProductionAuthorityVerifier for AllowVerifier {\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-memory/src/production_writer.rs:2552:    impl ProductionAuthorityVerifier for RevocableVerifier {\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-memory/src/production_writer.rs:2568:    impl ProductionAuthorityVerifier for DenyVerifier {\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-memory/src/production_writer.rs:2643:            ProductionDurableWriter::open_with_live_verifier(\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-memory/src/production_writer.rs:2670:            ProductionDurableWriter::open_with_live_verifier(\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-memory/src/production_writer.rs:2725:            ProductionDurableWriter::open_with_live_verifier(\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-memory/src/production_writer.rs:2785:            ProductionDurableWriter::open_with_live_verifier(\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-memory/src/production_writer.rs:3409:    impl ProductionAuthorityVerifier for TakeoverAllowVerifier {\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-memory/src/production_writer.rs:3545:    impl ProductionAuthorityVerifier for FinalUseVerifier {\n8e58ace3d2ee57be12afee80e8b497da65fb0f48:codex-rs/hepta-supervisor/tests/writer_handoff_production.rs:30:impl ProductionAuthorityVerifier for AllowVerifier {\n",
+    "stderr": ""
+  },
+  "findings": [
+    {
+      "status": "IMPLEMENTED_HOST_API",
+      "path": "codex-rs/hepta-agentd/src/production_writer_host.rs",
+      "finding": "open_with_recovery recovers exact current cut and retains live authority verifier; production_mutation returns the sealed owner-minted capability."
+    },
+    {
+      "status": "IMPLEMENTED_MUTATION",
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "finding": "remember_with_kg verifies current authority, then atomically writes source, Memory, KG projection and provenance under the retained writer lease. The receipt identifies a mutation; it is not execution cost or teacher correctness."
+    },
+    {
+      "status": "IMPLEMENTED_INJECTION",
+      "path": "codex-rs/hepta-agentd/src/app_runtime.rs",
+      "finding": "Existing optional production writer host reaches the actual AppServer cognitive extension. Its tools also require the actual current-turn directive witness and workspace binding."
+    },
+    {
+      "status": "MISSING_ORDINARY_BOOTSTRAP",
+      "path": "codex-rs/hepta-agentd/src/main.rs",
+      "finding": "The ordinary CLI does not install a production Memory writer authority/current-cut host. Whole tracked Rust symbol scan finds the with_production_writer_host definition but no caller, and original host open/recovery callers only in tests/examples."
+    },
+    {
+      "status": "MISSING_IMPORT_RPC",
+      "path": "codex-rs/hepta-agent-protocol/src/lib.rs",
+      "finding": "The complete AgentdMethod enum has CognitiveContext/Revalidate and MemoryFederation operations, but no remember/import mutation endpoint. AuthBus text enqueue and kernel-evidence endpoints have different purpose contracts."
+    },
+    {
+      "status": "EXTERNAL_AUTHENTICATED_CURRENT_CUT_REQUIRED",
+      "path": "codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
+      "finding": "Recovery anchor is integrity only. Host must independently authenticate and retain CURRENT; no witness auto-save or unanchored fallback. A deserialized ProductionAuthorityLease has no opaque token."
+    },
+    {
+      "status": "LIVE_PROVENANCE_NOT_COLD_JSON",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_capture.rs",
+      "finding": "NativeObservedTurnV1 remains private live construction. Its exported file cannot reconstruct that capability; a future owner-approved stored-input type needs distinct provenance and current Replay revalidation."
+    }
+  ],
+  "followup_constraints": [
+    "Do not borrow runtime.codex.turn_start FinalUse for Memory writing.",
+    "Do not create a true-returning authority verifier or treat owner JSON as authenticated CURRENT.",
+    "Do not add only another unused save API and report a production consumer.",
+    "An actual successor must bind the existing recovered live owner to a real opt-in caller or a purpose-specific authority RPC, then qualify that caller on controlled source-owned fixtures.",
+    "Independent deployed authority, rollback separation, natural user consent and teacher correctness remain separate unproven bindings."
+  ],
+  "older_unmerged_pr_leads": [
+    {
+      "pr": 4765,
+      "head": "e516fc2e8c9186b1d6a8871d24352b68f2ab1061",
+      "evidence_scope": "API PR body only",
+      "reported_limit": "No concrete production Cognitive checkpoint/latest-read service or ordinary embedding."
+    },
+    {
+      "pr": 4013,
+      "head": "21a40fbc4078c00fa2b84e85612d30b99b69f595",
+      "evidence_scope": "API PR body only",
+      "reported_scope": "Centralizes already protected recovery callers; not a deployed independent current-cut backend."
+    },
+    {
+      "pr": 7631,
+      "head": "1661f483f9cb7ccd2c63d9c4bf2331d4d8f1e3fe",
+      "evidence_scope": "API PR body only",
+      "reported_scope": "LearningArtifact registry CURRENT administrative revocation, not Memory exact-cut publication."
+    }
+  ],
+  "native_execution": false,
+  "model_execution": false
+}

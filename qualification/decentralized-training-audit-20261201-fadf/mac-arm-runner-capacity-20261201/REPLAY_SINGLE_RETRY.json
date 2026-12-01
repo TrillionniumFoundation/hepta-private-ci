@@ -1,0 +1,74 @@
+{
+  "schema": "single-replay-macos-infrastructure-retry-v1",
+  "request": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "job_id": 142518019334,
+    "run_id": 46611617062,
+    "source": "a44195e1607861c9b406a06915d5387dca975fdc",
+    "authorized_infrastructure_retry": 1,
+    "rerun_all_jobs": false,
+    "native_test_retries": 0,
+    "precheck_completed": true
+  },
+  "tool_result": {
+    "success": true
+  },
+  "original_head_confirmed": "a44195e1607861c9b406a06915d5387dca975fdc",
+  "original_run_attempt": 1,
+  "original_macos_job": {
+    "id": 142518019334,
+    "conclusion": "cancelled",
+    "runner_id": 0,
+    "steps": [],
+    "native_tests_executed": 0
+  },
+  "official_cause": "Hosted runner not acquired after multiple attempts; macOS arm64 capacity constraints.",
+  "new_run_attempt": 2,
+  "new_mac_job": 142548696260,
+  "observed_state": "queued",
+  "new_native_result": "NOT_YET_OBSERVED",
+  "ubuntu_carried_result": {
+    "old_job": 142518018961,
+    "current_job": 142548700354,
+    "old_run_attempt": 1,
+    "current_run_attempt": 2,
+    "old_created_at": "2026-12-01T08:56:36Z",
+    "current_created_at": "2026-12-01T09:50:19Z",
+    "field_equality": {
+      "head_sha": true,
+      "status": true,
+      "conclusion": true,
+      "runner_id": true,
+      "runner_name": true,
+      "started_at": true,
+      "completed_at": true,
+      "steps": true
+    },
+    "old_started_at": "2026-12-01T08:56:38Z",
+    "old_completed_at": "2026-12-01T09:17:19Z",
+    "current_started_at": "2026-12-01T08:56:38Z",
+    "current_completed_at": "2026-12-01T09:17:19Z",
+    "interpretation": "The selected-job retry presents a new Ubuntu record with the exact original execution timestamps, runner, steps, and success result; no new Ubuntu execution is observed."
+  },
+  "maximum_infrastructure_retries_authorized_for_this_agent": 1,
+  "looping_retries": false,
+  "product_source_changed": false,
+  "platform_changed": false,
+  "native_retries": 0,
+  "original_test_fix_fmt_order_unchanged": true,
+  "pong_retry_owned_by_parent": true,
+  "source_precheck": {
+    "ref": {
+      "ref": "refs/heads/qualify/native-turn-replay-20261201-fadf",
+      "node_id": "REF_kwDOTrgxoNoAM3JlZnMvaGVhZHMvcXVhbGlmeS9uYXRpdmUtdHVybi1yZXBsYXktMjAyNjEyMDEtZmFkZg",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/qualify/native-turn-replay-20261201-fadf",
+      "object": {
+        "sha": "a44195e1607861c9b406a06915d5387dca975fdc",
+        "type": "commit",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/a44195e1607861c9b406a06915d5387dca975fdc"
+      }
+    },
+    "run_id": 46611617062,
+    "head_sha": "a44195e1607861c9b406a06915d5387dca975fdc"
+  }
+}

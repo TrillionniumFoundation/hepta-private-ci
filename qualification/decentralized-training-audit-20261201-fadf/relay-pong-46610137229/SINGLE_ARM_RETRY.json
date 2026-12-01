@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.pong.single-runner-capacity-retry.v1",
+  "source": "7ee129083d0f776c5015329f535aee629a93ed6e",
+  "run_id": 46610137229,
+  "original_attempt": 1,
+  "original_workflow_conclusion": "failure",
+  "original_cancelled_arm_job": 142512936967,
+  "official_cause": "The hosted macOS ARM runner was not acquired after multiple attempts; official notice identifies capacity constraints.",
+  "rerun_scope": "Exactly one supported rerun_workflow_job request, only the cancelled ARM job.",
+  "request_success": true,
+  "observed_attempt": 2,
+  "new_arm_job": 142548029671,
+  "first_observed_arm_status": "queued",
+  "original_intel_job": 142512937528,
+  "inherited_intel_record": 142548032190,
+  "unchanged_original_intel_execution_fields": {
+    "name": true,
+    "status": true,
+    "conclusion": true,
+    "started_at": true,
+    "completed_at": true,
+    "runner_id": true,
+    "runner_name": true,
+    "labels": true,
+    "steps": true
+  },
+  "other_metadata_differences": {
+    "runner_group_id": {
+      "original": 0,
+      "inherited": null
+    }
+  },
+  "original_intel_started_at": "2026-12-01T08:47:14Z",
+  "original_intel_completed_at": "2026-12-01T09:15:03Z",
+  "additional_intel_native_execution_observed": false,
+  "changed_source": false,
+  "native_test_retry_setting": 0,
+  "repeat_until_success": false,
+  "arm_qualification_passed": false
+}
