@@ -3,11 +3,11 @@ name: Hepta native retention research
 on:
   pull_request:
     paths:
-      - 'codex-rs/hepta-neuron/src/cell_head_retention*'
-      - 'codex-rs/hepta-neuron/examples/digits_retention.rs'
-      - 'codex-rs/hepta-neuron/examples/digits_weight_program.rs'
-      - 'qualification/dense-retention-20261130/**'
-      - '.github/workflows/hepta-native-retention-research.yml'
+      - "codex-rs/hepta-neuron/src/cell_head_retention*"
+      - "codex-rs/hepta-neuron/examples/digits_retention.rs"
+      - "codex-rs/hepta-neuron/examples/digits_weight_program.rs"
+      - "qualification/dense-retention-20261130/**"
+      - ".github/workflows/hepta-native-retention-research.yml"
 
 permissions:
   contents: read
@@ -38,21 +38,56 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE"
           git diff --exit-code
+      - name: Refuse reuse of the consumed scientific study
+        run: >-
+          python3 qualification/dense-retention-20261130/run_ci.py
+          --mode study --output "$RUNNER_TEMP/hepta-retention-research"
+      - name: Retain the explicit scientific refusal
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-retention-research-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-retention-research/
+          if-no-files-found: error
+          retention-days: 30
+  native-engineering:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Bind engineering source identity
+        env:
+          EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE"
+          git diff --exit-code
+      - name: Verify consumed-study I/O and evidence boundaries
+        run: python3 qualification/dense-retention-20261130/test_lifecycle_guard.py
       - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
         with:
           components: rustfmt
       - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
           tool: just@1.59.0,nextest@0.9.152
-      - name: Execute fixed native fits and keep every result
+      - name: Execute original native engineering checks
         run: >-
           python3 qualification/dense-retention-20261130/run_ci.py
-          --output "$RUNNER_TEMP/hepta-retention-research"
-      - name: Retain complete positive and negative evidence
+          --mode engineering --output "$RUNNER_TEMP/hepta-retention-engineering"
+      - name: Retain complete engineering evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: hepta-retention-research-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/hepta-retention-research/
+          name: hepta-retention-engineering-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-retention-engineering/
           if-no-files-found: error
           retention-days: 30
