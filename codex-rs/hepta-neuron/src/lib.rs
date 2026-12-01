@@ -19,6 +19,7 @@ mod cell_head;
 mod continuous_time;
 mod deletion;
 mod hcsn_pen_phase;
+pub mod hcsn_shadow_readout;
 mod inference_control;
 mod journal;
 mod journal_lock;
