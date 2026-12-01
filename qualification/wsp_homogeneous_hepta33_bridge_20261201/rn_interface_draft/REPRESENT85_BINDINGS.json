@@ -1,0 +1,1197 @@
+{
+  "schema": "hepta33-renewal-represent85-source-bindings-v1",
+  "status": "SOURCE_DRAFT_NOT_COMPILED_NOT_EXECUTED",
+  "source_parent": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "ref": "d0dcf1faeb49ea7898ed24280961ed998d2db491",
+    "tree": "1dd12a998cc7d9007e05cbcb95e268f887848331"
+  },
+  "original_sources": [
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "def96748960a30eaf917bd43a368cfddddfd547f",
+      "path": "tools/hcsn/wsp_20261122_next/semantic/joint_deploy.py",
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "def96748960a30eaf917bd43a368cfddddfd547f",
+      "path": "tools/hcsn/wsp_20261122_next/semantic/joint_task.py",
+      "bytes": 12845,
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "def96748960a30eaf917bd43a368cfddddfd547f",
+      "path": "tools/hcsn/wsp_20261122_next/semantic/legacy_task.py",
+      "bytes": 12163,
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    }
+  ],
+  "original_function_excerpts": [
+    {
+      "path": "tools/hcsn/wsp_20261122_next/semantic/joint_deploy.py",
+      "start_line": 9,
+      "end_line": 14,
+      "bytes": 211,
+      "sha256": "5e42e6102f8845eca98850a2ec1bf15eb31ffd282a523cb86cee8a6c77756ba0"
+    },
+    {
+      "path": "tools/hcsn/wsp_20261122_next/semantic/joint_deploy.py",
+      "start_line": 19,
+      "end_line": 30,
+      "bytes": 816,
+      "sha256": "71bd44205be286ca11b9799f8183522c26ec7b1a1361e38efd3d971df4bcb13d"
+    },
+    {
+      "path": "tools/hcsn/wsp_20261122_next/semantic/joint_deploy.py",
+      "start_line": 39,
+      "end_line": 76,
+      "bytes": 2539,
+      "sha256": "9fbf7d4bcb2c444f84c1ba1a394da83831de1baa4f7e13980e3c3691a6832025"
+    },
+    {
+      "path": "tools/hcsn/wsp_20261122_next/semantic/joint_deploy.py",
+      "start_line": 78,
+      "end_line": 83,
+      "bytes": 373,
+      "sha256": "3a01ecdd2f82a6ed5c80b4b2d9fc21c521059cae03ab037b7fe8648c830ebc65"
+    },
+    {
+      "path": "tools/hcsn/wsp_20261122_next/semantic/joint_task.py",
+      "start_line": 188,
+      "end_line": 200,
+      "bytes": 684,
+      "sha256": "0b714a3de6b4e2fddebde2656ec933ced3acdb904a34aa0bae628b7095169895"
+    },
+    {
+      "path": "tools/hcsn/wsp_20261122_next/semantic/joint_task.py",
+      "start_line": 205,
+      "end_line": 219,
+      "bytes": 643,
+      "sha256": "d441e450bd020137847fcc68a6b2569f8fef4f67612e853988a4720c88459dc9"
+    },
+    {
+      "path": "tools/hcsn/wsp_20261122_next/semantic/joint_task.py",
+      "start_line": 79,
+      "end_line": 112,
+      "bytes": 1704,
+      "sha256": "4001c5050d86e1fd0e307dead8b909e61f63fa9c317bf243f28e9c688b5c2192"
+    },
+    {
+      "path": "tools/hcsn/wsp_20261122_next/semantic/joint_task.py",
+      "start_line": 115,
+      "end_line": 117,
+      "bytes": 219,
+      "sha256": "e4e83741fa3a87cc458d7165ea7a7ddc3773e8697ae42a7860055a062c3b0d6f"
+    },
+    {
+      "path": "tools/hcsn/wsp_20261122_next/semantic/legacy_task.py",
+      "start_line": 114,
+      "end_line": 124,
+      "bytes": 622,
+      "sha256": "8f5dcc5df0ff81b84e91a07a45ff4cd8d33b0f78672731a42e8a4154b2f02f47"
+    }
+  ],
+  "source_return_and_consumer": {
+    "represent_return": [
+      "mass33",
+      "bank9",
+      "public43"
+    ],
+    "predict_input": [
+      "public43",
+      "mass33",
+      "bank9"
+    ],
+    "network_executed": false,
+    "dimensions": 85,
+    "coordinates": [
+      {
+        "index": 0,
+        "source": "state.tick / 6",
+        "operation": "rn_divide",
+        "inputs": [
+          "controller.tick"
+        ],
+        "denominator_exact_integer": "6",
+        "component": "public43",
+        "component_index": 0
+      },
+      {
+        "index": 1,
+        "source": "state.budget / 3",
+        "operation": "rn_divide",
+        "inputs": [
+          "controller.budget"
+        ],
+        "denominator_exact_integer": "3",
+        "component": "public43",
+        "component_index": 1
+      },
+      {
+        "index": 2,
+        "source": "state.elapsed / 9",
+        "operation": "rn_divide",
+        "inputs": [
+          "controller.elapsed_word"
+        ],
+        "denominator_exact_integer": "9",
+        "component": "public43",
+        "component_index": 2
+      },
+      {
+        "index": 3,
+        "source": "state.charges",
+        "operation": "word_copy",
+        "inputs": [
+          "controller.charges_word"
+        ],
+        "component": "public43",
+        "component_index": 3
+      },
+      {
+        "index": 4,
+        "source": "float(state.broken)",
+        "operation": "exact_boolean",
+        "inputs": [
+          "controller.broken"
+        ],
+        "component": "public43",
+        "component_index": 4
+      },
+      {
+        "index": 5,
+        "source": "float(pending is not None)",
+        "operation": "exact_boolean",
+        "inputs": [
+          "controller.pending"
+        ],
+        "component": "public43",
+        "component_index": 5
+      },
+      {
+        "index": 6,
+        "source": "(pending.due_tick - state.tick) / 2 if pending else +0.0",
+        "operation": "conditional_integer_difference_then_rn_divide",
+        "inputs": [
+          "controller.pending",
+          "controller.tick"
+        ],
+        "denominator_exact_integer": "2",
+        "component": "public43",
+        "component_index": 6
+      },
+      {
+        "index": 7,
+        "source": "state.last_symbol",
+        "operation": "exact_integer",
+        "inputs": [
+          "controller.last_symbol"
+        ],
+        "component": "public43",
+        "component_index": 7
+      },
+      {
+        "index": 8,
+        "source": "state.last_reliability",
+        "operation": "word_copy",
+        "inputs": [
+          "controller.last_reliability_word"
+        ],
+        "component": "public43",
+        "component_index": 8
+      },
+      {
+        "index": 9,
+        "source": "public.latency_price",
+        "operation": "word_copy",
+        "inputs": [
+          "latency_word"
+        ],
+        "component": "public43",
+        "component_index": 9
+      },
+      {
+        "index": 10,
+        "source": "public.repair_price",
+        "operation": "word_copy",
+        "inputs": [
+          "repair_word"
+        ],
+        "component": "public43",
+        "component_index": 10
+      },
+      {
+        "index": 11,
+        "source": "public.failure_probability",
+        "operation": "word_copy",
+        "inputs": [
+          "failure_word"
+        ],
+        "component": "public43",
+        "component_index": 11
+      },
+      {
+        "index": 12,
+        "source": "public.duration[0] / 2",
+        "operation": "rn_divide",
+        "inputs": [
+          "slots[0].duration_word"
+        ],
+        "denominator_exact_integer": "2",
+        "component": "public43",
+        "component_index": 12
+      },
+      {
+        "index": 13,
+        "source": "public.reliability[0]",
+        "operation": "word_copy",
+        "inputs": [
+          "slots[0].reliability_word"
+        ],
+        "component": "public43",
+        "component_index": 13
+      },
+      {
+        "index": 14,
+        "source": "public.read_price[0]",
+        "operation": "word_copy",
+        "inputs": [
+          "slots[0].read_price_word"
+        ],
+        "component": "public43",
+        "component_index": 14
+      },
+      {
+        "index": 15,
+        "source": "public.read_delay[0] / 2",
+        "operation": "exact_integer_then_rn_divide",
+        "inputs": [
+          "slots[0].read_delay"
+        ],
+        "denominator_exact_integer": "2",
+        "component": "public43",
+        "component_index": 15
+      },
+      {
+        "index": 16,
+        "source": "public.duration[1] / 2",
+        "operation": "rn_divide",
+        "inputs": [
+          "slots[1].duration_word"
+        ],
+        "denominator_exact_integer": "2",
+        "component": "public43",
+        "component_index": 16
+      },
+      {
+        "index": 17,
+        "source": "public.reliability[1]",
+        "operation": "word_copy",
+        "inputs": [
+          "slots[1].reliability_word"
+        ],
+        "component": "public43",
+        "component_index": 17
+      },
+      {
+        "index": 18,
+        "source": "public.read_price[1]",
+        "operation": "word_copy",
+        "inputs": [
+          "slots[1].read_price_word"
+        ],
+        "component": "public43",
+        "component_index": 18
+      },
+      {
+        "index": 19,
+        "source": "public.read_delay[1] / 2",
+        "operation": "exact_integer_then_rn_divide",
+        "inputs": [
+          "slots[1].read_delay"
+        ],
+        "denominator_exact_integer": "2",
+        "component": "public43",
+        "component_index": 19
+      },
+      {
+        "index": 20,
+        "source": "public.duration[2] / 2",
+        "operation": "rn_divide",
+        "inputs": [
+          "slots[2].duration_word"
+        ],
+        "denominator_exact_integer": "2",
+        "component": "public43",
+        "component_index": 20
+      },
+      {
+        "index": 21,
+        "source": "public.reliability[2]",
+        "operation": "word_copy",
+        "inputs": [
+          "slots[2].reliability_word"
+        ],
+        "component": "public43",
+        "component_index": 21
+      },
+      {
+        "index": 22,
+        "source": "public.read_price[2]",
+        "operation": "word_copy",
+        "inputs": [
+          "slots[2].read_price_word"
+        ],
+        "component": "public43",
+        "component_index": 22
+      },
+      {
+        "index": 23,
+        "source": "public.read_delay[2] / 2",
+        "operation": "exact_integer_then_rn_divide",
+        "inputs": [
+          "slots[2].read_delay"
+        ],
+        "denominator_exact_integer": "2",
+        "component": "public43",
+        "component_index": 23
+      },
+      {
+        "index": 24,
+        "source": "public.duration[3] / 2",
+        "operation": "rn_divide",
+        "inputs": [
+          "slots[3].duration_word"
+        ],
+        "denominator_exact_integer": "2",
+        "component": "public43",
+        "component_index": 24
+      },
+      {
+        "index": 25,
+        "source": "public.reliability[3]",
+        "operation": "word_copy",
+        "inputs": [
+          "slots[3].reliability_word"
+        ],
+        "component": "public43",
+        "component_index": 25
+      },
+      {
+        "index": 26,
+        "source": "public.read_price[3]",
+        "operation": "word_copy",
+        "inputs": [
+          "slots[3].read_price_word"
+        ],
+        "component": "public43",
+        "component_index": 26
+      },
+      {
+        "index": 27,
+        "source": "public.read_delay[3] / 2",
+        "operation": "exact_integer_then_rn_divide",
+        "inputs": [
+          "slots[3].read_delay"
+        ],
+        "denominator_exact_integer": "2",
+        "component": "public43",
+        "component_index": 27
+      },
+      {
+        "index": 28,
+        "source": "public.duration[4] / 2",
+        "operation": "rn_divide",
+        "inputs": [
+          "slots[4].duration_word"
+        ],
+        "denominator_exact_integer": "2",
+        "component": "public43",
+        "component_index": 28
+      },
+      {
+        "index": 29,
+        "source": "public.reliability[4]",
+        "operation": "word_copy",
+        "inputs": [
+          "slots[4].reliability_word"
+        ],
+        "component": "public43",
+        "component_index": 29
+      },
+      {
+        "index": 30,
+        "source": "public.read_price[4]",
+        "operation": "word_copy",
+        "inputs": [
+          "slots[4].read_price_word"
+        ],
+        "component": "public43",
+        "component_index": 30
+      },
+      {
+        "index": 31,
+        "source": "public.read_delay[4] / 2",
+        "operation": "exact_integer_then_rn_divide",
+        "inputs": [
+          "slots[4].read_delay"
+        ],
+        "denominator_exact_integer": "2",
+        "component": "public43",
+        "component_index": 31
+      },
+      {
+        "index": 32,
+        "source": "public.duration[5] / 2",
+        "operation": "rn_divide",
+        "inputs": [
+          "slots[5].duration_word"
+        ],
+        "denominator_exact_integer": "2",
+        "component": "public43",
+        "component_index": 32
+      },
+      {
+        "index": 33,
+        "source": "public.reliability[5]",
+        "operation": "word_copy",
+        "inputs": [
+          "slots[5].reliability_word"
+        ],
+        "component": "public43",
+        "component_index": 33
+      },
+      {
+        "index": 34,
+        "source": "public.read_price[5]",
+        "operation": "word_copy",
+        "inputs": [
+          "slots[5].read_price_word"
+        ],
+        "component": "public43",
+        "component_index": 34
+      },
+      {
+        "index": 35,
+        "source": "public.read_delay[5] / 2",
+        "operation": "exact_integer_then_rn_divide",
+        "inputs": [
+          "slots[5].read_delay"
+        ],
+        "denominator_exact_integer": "2",
+        "component": "public43",
+        "component_index": 35
+      },
+      {
+        "index": 36,
+        "source": "public.drive[0]",
+        "operation": "exact_integer",
+        "inputs": [
+          "slots[0].drive"
+        ],
+        "component": "public43",
+        "component_index": 36
+      },
+      {
+        "index": 37,
+        "source": "public.drive[1]",
+        "operation": "exact_integer",
+        "inputs": [
+          "slots[1].drive"
+        ],
+        "component": "public43",
+        "component_index": 37
+      },
+      {
+        "index": 38,
+        "source": "public.drive[2]",
+        "operation": "exact_integer",
+        "inputs": [
+          "slots[2].drive"
+        ],
+        "component": "public43",
+        "component_index": 38
+      },
+      {
+        "index": 39,
+        "source": "public.drive[3]",
+        "operation": "exact_integer",
+        "inputs": [
+          "slots[3].drive"
+        ],
+        "component": "public43",
+        "component_index": 39
+      },
+      {
+        "index": 40,
+        "source": "public.drive[4]",
+        "operation": "exact_integer",
+        "inputs": [
+          "slots[4].drive"
+        ],
+        "component": "public43",
+        "component_index": 40
+      },
+      {
+        "index": 41,
+        "source": "public.drive[5]",
+        "operation": "exact_integer",
+        "inputs": [
+          "slots[5].drive"
+        ],
+        "component": "public43",
+        "component_index": 41
+      },
+      {
+        "index": 42,
+        "source": "public.prior_distance",
+        "operation": "word_copy",
+        "inputs": [
+          "prior_distance_word"
+        ],
+        "component": "public43",
+        "component_index": 42
+      },
+      {
+        "index": 43,
+        "component": "deployment_mass33",
+        "component_index": 0,
+        "source": "NumpyPolicy.represent mass[0]",
+        "coordinate": "-15/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 44,
+        "component": "deployment_mass33",
+        "component_index": 1,
+        "source": "NumpyPolicy.represent mass[1]",
+        "coordinate": "-14/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 45,
+        "component": "deployment_mass33",
+        "component_index": 2,
+        "source": "NumpyPolicy.represent mass[2]",
+        "coordinate": "-13/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 46,
+        "component": "deployment_mass33",
+        "component_index": 3,
+        "source": "NumpyPolicy.represent mass[3]",
+        "coordinate": "-12/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 47,
+        "component": "deployment_mass33",
+        "component_index": 4,
+        "source": "NumpyPolicy.represent mass[4]",
+        "coordinate": "-11/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 48,
+        "component": "deployment_mass33",
+        "component_index": 5,
+        "source": "NumpyPolicy.represent mass[5]",
+        "coordinate": "-10/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 49,
+        "component": "deployment_mass33",
+        "component_index": 6,
+        "source": "NumpyPolicy.represent mass[6]",
+        "coordinate": "-9/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 50,
+        "component": "deployment_mass33",
+        "component_index": 7,
+        "source": "NumpyPolicy.represent mass[7]",
+        "coordinate": "-8/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 51,
+        "component": "deployment_mass33",
+        "component_index": 8,
+        "source": "NumpyPolicy.represent mass[8]",
+        "coordinate": "-7/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 52,
+        "component": "deployment_mass33",
+        "component_index": 9,
+        "source": "NumpyPolicy.represent mass[9]",
+        "coordinate": "-6/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 53,
+        "component": "deployment_mass33",
+        "component_index": 10,
+        "source": "NumpyPolicy.represent mass[10]",
+        "coordinate": "-5/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 54,
+        "component": "deployment_mass33",
+        "component_index": 11,
+        "source": "NumpyPolicy.represent mass[11]",
+        "coordinate": "-4/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 55,
+        "component": "deployment_mass33",
+        "component_index": 12,
+        "source": "NumpyPolicy.represent mass[12]",
+        "coordinate": "-3/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 56,
+        "component": "deployment_mass33",
+        "component_index": 13,
+        "source": "NumpyPolicy.represent mass[13]",
+        "coordinate": "-2/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 57,
+        "component": "deployment_mass33",
+        "component_index": 14,
+        "source": "NumpyPolicy.represent mass[14]",
+        "coordinate": "-1/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 58,
+        "component": "deployment_mass33",
+        "component_index": 15,
+        "source": "NumpyPolicy.represent mass[15]",
+        "coordinate": "0/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 59,
+        "component": "deployment_mass33",
+        "component_index": 16,
+        "source": "NumpyPolicy.represent mass[16]",
+        "coordinate": "1/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 60,
+        "component": "deployment_mass33",
+        "component_index": 17,
+        "source": "NumpyPolicy.represent mass[17]",
+        "coordinate": "2/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 61,
+        "component": "deployment_mass33",
+        "component_index": 18,
+        "source": "NumpyPolicy.represent mass[18]",
+        "coordinate": "3/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 62,
+        "component": "deployment_mass33",
+        "component_index": 19,
+        "source": "NumpyPolicy.represent mass[19]",
+        "coordinate": "4/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 63,
+        "component": "deployment_mass33",
+        "component_index": 20,
+        "source": "NumpyPolicy.represent mass[20]",
+        "coordinate": "5/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 64,
+        "component": "deployment_mass33",
+        "component_index": 21,
+        "source": "NumpyPolicy.represent mass[21]",
+        "coordinate": "6/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 65,
+        "component": "deployment_mass33",
+        "component_index": 22,
+        "source": "NumpyPolicy.represent mass[22]",
+        "coordinate": "7/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 66,
+        "component": "deployment_mass33",
+        "component_index": 23,
+        "source": "NumpyPolicy.represent mass[23]",
+        "coordinate": "8/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 67,
+        "component": "deployment_mass33",
+        "component_index": 24,
+        "source": "NumpyPolicy.represent mass[24]",
+        "coordinate": "9/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 68,
+        "component": "deployment_mass33",
+        "component_index": 25,
+        "source": "NumpyPolicy.represent mass[25]",
+        "coordinate": "10/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 69,
+        "component": "deployment_mass33",
+        "component_index": 26,
+        "source": "NumpyPolicy.represent mass[26]",
+        "coordinate": "11/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 70,
+        "component": "deployment_mass33",
+        "component_index": 27,
+        "source": "NumpyPolicy.represent mass[27]",
+        "coordinate": "12/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 71,
+        "component": "deployment_mass33",
+        "component_index": 28,
+        "source": "NumpyPolicy.represent mass[28]",
+        "coordinate": "13/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 72,
+        "component": "deployment_mass33",
+        "component_index": 29,
+        "source": "NumpyPolicy.represent mass[29]",
+        "coordinate": "14/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 73,
+        "component": "deployment_mass33",
+        "component_index": 30,
+        "source": "NumpyPolicy.represent mass[30]",
+        "coordinate": "15/16",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 74,
+        "component": "deployment_mass33",
+        "component_index": 31,
+        "source": "NumpyPolicy.represent mass[31]",
+        "coordinate": "-1 endpoint",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 75,
+        "component": "deployment_mass33",
+        "component_index": 32,
+        "source": "NumpyPolicy.represent mass[32]",
+        "coordinate": "+1 endpoint",
+        "operation": "copy_final_lazy_source_filter_word",
+        "normalization": "one contiguous33 denominator per successful observation; no unconditional or end normalization",
+        "ordering": "original31 interior positions, then negative endpoint, then positive endpoint"
+      },
+      {
+        "index": 76,
+        "component": "learned_bank9",
+        "component_index": 0,
+        "source": "forecasts[horizons[0]][0]",
+        "horizon": "min(t+1,6)",
+        "threshold": "-1/2",
+        "operation": "copy cached ordered33 full-mask matmul word; duplicate horizons copied without recomputation",
+        "mask_predicate": "coordinate > threshold; strict, finite numeric comparison with +/-0 equal"
+      },
+      {
+        "index": 77,
+        "component": "learned_bank9",
+        "component_index": 1,
+        "source": "forecasts[horizons[0]][1]",
+        "horizon": "min(t+1,6)",
+        "threshold": "0",
+        "operation": "copy cached ordered33 full-mask matmul word; duplicate horizons copied without recomputation",
+        "mask_predicate": "coordinate > threshold; strict, finite numeric comparison with +/-0 equal"
+      },
+      {
+        "index": 78,
+        "component": "learned_bank9",
+        "component_index": 2,
+        "source": "forecasts[horizons[0]][2]",
+        "horizon": "min(t+1,6)",
+        "threshold": "+1/2",
+        "operation": "copy cached ordered33 full-mask matmul word; duplicate horizons copied without recomputation",
+        "mask_predicate": "coordinate > threshold; strict, finite numeric comparison with +/-0 equal"
+      },
+      {
+        "index": 79,
+        "component": "learned_bank9",
+        "component_index": 3,
+        "source": "forecasts[horizons[1]][0]",
+        "horizon": "min(t+2,6)",
+        "threshold": "-1/2",
+        "operation": "copy cached ordered33 full-mask matmul word; duplicate horizons copied without recomputation",
+        "mask_predicate": "coordinate > threshold; strict, finite numeric comparison with +/-0 equal"
+      },
+      {
+        "index": 80,
+        "component": "learned_bank9",
+        "component_index": 4,
+        "source": "forecasts[horizons[1]][1]",
+        "horizon": "min(t+2,6)",
+        "threshold": "0",
+        "operation": "copy cached ordered33 full-mask matmul word; duplicate horizons copied without recomputation",
+        "mask_predicate": "coordinate > threshold; strict, finite numeric comparison with +/-0 equal"
+      },
+      {
+        "index": 81,
+        "component": "learned_bank9",
+        "component_index": 5,
+        "source": "forecasts[horizons[1]][2]",
+        "horizon": "min(t+2,6)",
+        "threshold": "+1/2",
+        "operation": "copy cached ordered33 full-mask matmul word; duplicate horizons copied without recomputation",
+        "mask_predicate": "coordinate > threshold; strict, finite numeric comparison with +/-0 equal"
+      },
+      {
+        "index": 82,
+        "component": "learned_bank9",
+        "component_index": 6,
+        "source": "forecasts[horizons[2]][0]",
+        "horizon": "6",
+        "threshold": "-1/2",
+        "operation": "copy cached ordered33 full-mask matmul word; duplicate horizons copied without recomputation",
+        "mask_predicate": "coordinate > threshold; strict, finite numeric comparison with +/-0 equal"
+      },
+      {
+        "index": 83,
+        "component": "learned_bank9",
+        "component_index": 7,
+        "source": "forecasts[horizons[2]][1]",
+        "horizon": "6",
+        "threshold": "0",
+        "operation": "copy cached ordered33 full-mask matmul word; duplicate horizons copied without recomputation",
+        "mask_predicate": "coordinate > threshold; strict, finite numeric comparison with +/-0 equal"
+      },
+      {
+        "index": 84,
+        "component": "learned_bank9",
+        "component_index": 8,
+        "source": "forecasts[horizons[2]][2]",
+        "horizon": "6",
+        "threshold": "+1/2",
+        "operation": "copy cached ordered33 full-mask matmul word; duplicate horizons copied without recomputation",
+        "mask_predicate": "coordinate > threshold; strict, finite numeric comparison with +/-0 equal"
+      }
+    ]
+  },
+  "unchanged_rust_dependencies": [
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "6d9688c1254af0db757c05ab1837f671c47ce7af",
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/source/wide_dyadic.rs",
+      "origin_ref": "5b84f3e460e8deb3810e4d2e6a9668fcc90cfe55",
+      "git_blob": "35c771399c62579600baf9e62139ce8971d228ff",
+      "bytes": 13026,
+      "sha256": "19d87f70a9148b5b0fb0ed01cd8a5348758aa622fd480c612a325118d7b23aaa",
+      "whole_get_verified": true,
+      "changed_by_this_draft": false
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "6d9688c1254af0db757c05ab1837f671c47ce7af",
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_draft/law_adapter_tree.rs",
+      "origin_ref": "c4ca7d90dfcaade7b9fd93ac275a06ec83eb876e",
+      "git_blob": "03b2e4c809fcfc81aaeaaa9ff0c4adfaa813b2d6",
+      "bytes": 15480,
+      "sha256": "e876eda8e06b1c45bd5766e457a356ad11d981e4bcbd6e140682e0862bdb8942",
+      "whole_get_verified": true,
+      "changed_by_this_draft": false
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "6d9688c1254af0db757c05ab1837f671c47ce7af",
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft/literal64.rs",
+      "origin_ref": "162a096d2ebf52eedb8ce16a5036222a9a49d7f5",
+      "git_blob": "c2541dfed58b2e059066ba1d2e999c733885db66",
+      "bytes": 11545,
+      "sha256": "746036a98c2b70be64bcecd65b417ec5d21a058270a19a4ad52bef688e296b8b",
+      "whole_get_verified": true,
+      "changed_by_this_draft": false
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "6d9688c1254af0db757c05ab1837f671c47ce7af",
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft/source_interface.rs",
+      "origin_ref": "162a096d2ebf52eedb8ce16a5036222a9a49d7f5",
+      "git_blob": "00a97dcfdd28005900e3b6524215fda8102e4789",
+      "bytes": 14415,
+      "sha256": "88fb8f7c03f17e4a0305ad40436cc35623986a8604979d2296ca46d9c12341e8",
+      "whole_get_verified": true,
+      "changed_by_this_draft": false
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "ref": "6d9688c1254af0db757c05ab1837f671c47ce7af",
+      "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft/public_features43.rs",
+      "origin_ref": "0cd5d41d084b1a842d4cd76eabc47348ad2cc61d",
+      "git_blob": "e56d254199626f7f0f0d915ad329a688fb12717d",
+      "bytes": 17696,
+      "sha256": "e0233139e8b1ce175b5153933ba312befe094a1a7ff4d150f2a16595f5a13cbf",
+      "whole_get_verified": true,
+      "changed_by_this_draft": false
+    }
+  ],
+  "capsule_source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "ref": "5b84f3e460e8deb3810e4d2e6a9668fcc90cfe55",
+    "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/source/law_capsule.py",
+    "bytes": 10057,
+    "sha256": "a47f6a7b3a2c2067bf6b38556d6cfe8fa9bbd9f59b749a4ff4a89d1477f45921",
+    "used_for_source_analysis_only": true,
+    "executed": false
+  },
+  "sum_branch_evidence": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "ref": "93b27dd85cbe0dc0d9f7a2e8a2c7cc5a35499d8a",
+    "path": "qualification/wsp_integer_literal49_oracle_20261201/SOURCE_ORIGINS.json",
+    "bytes": 3451,
+    "sha256": "b18b335c014b8a951b22d3055e48641c80041c5b36fa115a1e559108666b77e0",
+    "original_metadata": {
+      "schema": "hepta.binary64-literal49-source-origins.v1",
+      "numpy_release": {
+        "tag": "v2.3.5",
+        "tag_object": "ad4c444bd5acdd2856ff39209c65b50db3d20790",
+        "commit": "c3d60fc8393f3ca3306b8ce8b6453d43737e3d90"
+      },
+      "sources": [
+        {
+          "role": "old_inner_primal",
+          "repository": "TrillionniumFoundation/hepta-private-ci",
+          "ref": "5fdb360f360c35ab1bd95d7e025675a65795dcef",
+          "path": "qualification/wsp_saved_inner_primal_20261130/inner_primal.py",
+          "bytes": 9984,
+          "sha256": "41f2901e905fc43c28670dcce2c750fee21df89fa045277045d496ea21ff15a8",
+          "blob": "0d90fbce46bc2885950eabba1465b8c2ffb462a5"
+        },
+        {
+          "role": "strict_scores",
+          "repository": "TrillionniumFoundation/hepta-private-ci",
+          "ref": "933833ef9d29744d88f8117bb33c5bf693bc8a71",
+          "path": "qualification/wsp_fixed48_actual_attainment_20261201/value_graph.py",
+          "bytes": 11788,
+          "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118",
+          "blob": "ccbede2fcc13f00af69b67744b40ec9cf922a14b"
+        },
+        {
+          "role": "numpy_pairwise",
+          "repository": "numpy/numpy",
+          "ref": "v2.3.5",
+          "path": "numpy/_core/src/umath/loops_utils.h.src",
+          "bytes": 8001,
+          "sha256": "ed85d5b99f0b457cb7a316bf8c4acb884034bbbb81a89c5cedb62be80bf7c4f8",
+          "blob": "828d16ee635c75d5dcd66fc5fb4da5231a5a549a"
+        },
+        {
+          "role": "numpy_reduce",
+          "repository": "numpy/numpy",
+          "ref": "v2.3.5",
+          "path": "numpy/_core/src/umath/loops_arithm_fp.dispatch.c.src",
+          "bytes": 25061,
+          "sha256": "75352da4b6a7bd3140d3893b969e3d17038446c9e25c15130f78c340238c95de",
+          "blob": "94bc24811e1ddaad39b5af8db77ee273ad6f08ee"
+        },
+        {
+          "role": "numpy_identity",
+          "repository": "numpy/numpy",
+          "ref": "v2.3.5",
+          "path": "numpy/_core/code_generators/generate_umath.py",
+          "bytes": 53516,
+          "sha256": "f1770ba92f43fea045f8637c3c7d7000daf94f6e4d2deab5402859f2f20be3ef",
+          "blob": "f5d8530bbc583c6d0ddac9d99d11fed9bf8bf778"
+        },
+        {
+          "role": "numpy_reduction_initialization",
+          "repository": "numpy/numpy",
+          "ref": "c3d60fc8393f3ca3306b8ce8b6453d43737e3d90",
+          "path": "numpy/_core/src/umath/reduction.c",
+          "bytes": 16039,
+          "sha256": "946cb3d5173207ef03ed81dcac8607101bf7ffb5a572f18e4227c26be350329a",
+          "blob": "b376b94936bceb2bf5a132b5cc32e9bab6e1929b"
+        },
+        {
+          "role": "numpy_numeric_identity_pack",
+          "repository": "numpy/numpy",
+          "ref": "c3d60fc8393f3ca3306b8ce8b6453d43737e3d90",
+          "path": "numpy/_core/src/umath/legacy_array_method.c",
+          "bytes": 14825,
+          "sha256": "c2e78098574cabb5182548de992778dba8ad4c05aa99a53bb38e0bee00553fb3",
+          "blob": "705262fedd387c8db7a889ff21b20660247064f2"
+        }
+      ],
+      "old_reference_controls": {
+        "source": "5fdb360f360c35ab1bd95d7e025675a65795dcef",
+        "run_id": 46535933915,
+        "job_id": 142261764446,
+        "log_bytes": 12696,
+        "log_sha256": "15d13cf3f9655b46c1e0a62f80bf9e40fa01ed8a83620f8ec67b023a6ba1fdc5",
+        "reexecuted": false,
+        "qualifies_new_dot": false
+      },
+      "new_controls_status": "NOT_RUN",
+      "private_array_reads": 0,
+      "read_scope_additions": {
+        "reduction.c": "PyUFunc_ReduceWrapper iterator setup and complete initial-value selection/fill/no-identity-copy branches",
+        "legacy_array_method.c": "copy_cached_initial/get_initial_from_ufunc and numeric-method cached-initial installation"
+      }
+    },
+    "scope": "declared contiguous <=128 NumPy235 pairwise source branch only; no installed @/sum/BLAS qualification inherited"
+  },
+  "source_stage_order": [
+    "constructor metadata-only grid/mask admission (0 RN)",
+    "prior_mass: two .5 updates",
+    "build successful history dictionary",
+    "for each past tick: transition, then only if an observation exists: 2x2 noise/emission/select, in-place product, exactly one contiguous sum, in-place division",
+    "public_features(public,state): 43 words",
+    "learned bank: current full-mask forecast, future transitions with requested horizon forecasts",
+    "return source tuple mass,bank,pub",
+    "copy predict input public,mass,bank"
+  ],
+  "source_order_repair": {
+    "old_eager_filter_untouched": true,
+    "old_source_interface_ref": "162a096d2ebf52eedb8ce16a5036222a9a49d7f5",
+    "old_emission_scope": "six slots before prior",
+    "new_emission_scope": "only successful observed due ticks, after that tick transition",
+    "new_calls_old_filter": false,
+    "old_normalization_enum_not_accepted": true
+  },
+  "forbidden_substitutions": [
+    "exact homogeneous m or m/b without the literal source path",
+    "teacher Oracle.belief/future_mass/bank/posterior",
+    "OracleGuardThenSecondSum",
+    "caller-supplied mass33/public43/bank9 arrays",
+    "history_features12 or hidden packets/labels/truth",
+    "GRU hidden/mass decoder branch"
+  ],
+  "conditioned_numerical_scope": [
+    "finite F64 source words, admitted33 grid and valid bounded renewal capsule",
+    "default separate RN-even operations and gradual subnormals",
+    "ordered33 matmul and full mask multiply/add branch; installed NumPy @/BLAS unresolved",
+    "finite positive successful-observation denominator; nonfinite/impossible case is typed refusal",
+    "no FMA contraction in the reference, no host floating arithmetic",
+    "actual allocation/scheduling/NumPy exception parity not claimed"
+  ],
+  "provenance": {
+    "one_immutable_law_borrow_for_all_components": true,
+    "private_result_constructor": true,
+    "source_pins_role": "root provenance anchors",
+    "derived_controller_copied_completely": true,
+    "derived_controller_serialization_hash_proven": false,
+    "original_authentication_external": true,
+    "full_action_path_reachability_external": true
+  },
+  "activity": {
+    "compilation": 0,
+    "controls": 0,
+    "new_model_calls": 0,
+    "new_H": 0,
+    "exp_calls": 0,
+    "DP": 0,
+    "private_input_decode": 0,
+    "provider_calls": 0
+  },
+  "dependency_readback_parent": "6d9688c1254af0db757c05ab1837f671c47ce7af",
+  "parent_successor_scope": "d0dc changes only Bellman retention source/docs; this draft does not import function_tree or retention"
+}
