@@ -52,6 +52,12 @@ const MAX_RUN_START_RECORDS: usize = 4_096;
 const RUN_START_DIRECTORY: &str = "objective-run-start-v1";
 const RUN_START_FILE: &str = "journal.bin";
 
+#[path = "objective_input.rs"]
+mod input;
+pub use input::AgentdObjectiveInputOwnerV1;
+pub use input::AgentdObservedObjectiveInputV1;
+pub use input::ObjectiveInputCapacityV1;
+
 pub(crate) enum ObjectiveStartResult {
     Admitted(ObjectiveRunAdmission),
     Conflict {
@@ -299,6 +305,27 @@ impl ObjectiveRuntimeHost {
             return Err(invalid(
                 "objective trust changed after durable publication; retry after reconciliation",
             ));
+        }
+
+        // This is the only constructor boundary for typed objective observations.
+        // The exact record was published/read back and its real AuthBus identity
+        // was revalidated above. Capture does not claim later turn execution.
+        if let Some(owner) = agentd.objective_input_owner.get() {
+            match owner.observe(
+                agentd.identity(),
+                current_generation,
+                &record,
+                &published.publication,
+            )? {
+                input::CaptureDisposition::Captured | input::CaptureDisposition::AlreadyPresent => {
+                }
+                input::CaptureDisposition::CapacityRefused => {
+                    tracing::warn!(
+                        run_id = %record.snapshot.run_id,
+                        "optional objective input observation capacity refused"
+                    );
+                }
+            }
         }
 
         let disposition = match record.disposition {
