@@ -1,0 +1,33 @@
+{
+  "schema": "hepta-http302-operation-costs-v1",
+  "readonly_actual": {
+    "child_wait4_cpu": 0.474759,
+    "parent_self_cpu_before_final": 0.033327956,
+    "inclusive_cpu_before_final": 0.508086956,
+    "wall_before_final": 77.06610091999755,
+    "soft_child_cpu": 18,
+    "hard_child_cpu": 20,
+    "whole_cpu_acceptance": 20,
+    "whole_wall_seconds": 660,
+    "final_write_exit_tail_not_cpu_measured": true
+  },
+  "source_stage_self_prefix": {
+    "cpu": 0.017028652999999998,
+    "wall": 0.41145373598556034,
+    "outer_terminal": "UNKNOWN"
+  },
+  "remote_closed_receipt_reader_self_prefix": {
+    "cpu": 0.035446886,
+    "wall": 0.03695685000275262,
+    "provider_calls": 0,
+    "science_calls": 0,
+    "payloads_not_recopied": 6
+  },
+  "local_complete_receipt_reader_self_prefix": {
+    "cpu": 0.014571815000000002,
+    "wall": 0.014604887997847982,
+    "provider_calls": 0,
+    "science_calls": 0
+  },
+  "non_double_counting": "Do not add nested child wait4 to the inclusive operation total. Source preparation, independent readers, original uploads and controls are separate operations; each fixed operation cap is not a single combined cap."
+}

@@ -1,0 +1,120 @@
+{
+  "schema": "hepta-private-dataset-http302-safe-outcome-v1",
+  "status": "PRIVATE_VERSION_1_WHOLE_INPUTS_VERIFIED",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "7ce2765e7683902a86ed526199a5f04737e4f452",
+    "directory": "qualification/wsp_dataset_redirect_readback_20261201",
+    "protocol": {
+      "bytes": 12962,
+      "sha256": "50f4f005ee3f8bb757fd19209aa2b04aa29a0b2a20f1a82b5d0ddb02a4cbc7bb"
+    }
+  },
+  "actual_method": "hepta.dataset.original-http302-readback.v1",
+  "original_account_and_target_bound_privately": true,
+  "provider_private": true,
+  "provider_version": 1,
+  "canonical_dataset_id_matches_original_Get": true,
+  "source_stage": {
+    "bytes": 3537,
+    "sha256": "309043bb4e4e00b8b4a42ed50656939224c0af980b8f96bc9b34adecb245b092",
+    "all20pins_equal": true,
+    "original_stage_outer_status": "UNKNOWN"
+  },
+  "native": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_bytes": 22316,
+    "stderr_bytes": 0,
+    "timed_out": false,
+    "automatic_retry": false
+  },
+  "observer": {
+    "result": {
+      "bytes": 29440,
+      "sha256": "4f4b657d8076de04c2271fcb716c93cc0c34d6268d50c7906747baee9ef70377"
+    },
+    "child_exit_code": 0,
+    "child_reaped": true,
+    "within_budget": true,
+    "waited_child_cpu_seconds": 0.474759,
+    "parent_self_cpu_before_final": 0.033327956,
+    "inclusive_cpu_before_final": 0.508086956,
+    "wall_before_final": 77.06610091999755,
+    "final_record_write_and_exit_cpu_unmeasured": true
+  },
+  "six_inputs": [
+    {
+      "name": "cohort.bin",
+      "bytes": 699470,
+      "sha256": "cde2657e07e0d816ab509b719bfc1a7dd29e52e4b3446f06fded27ea14c0b86c"
+    },
+    {
+      "name": "fixed48.bin",
+      "bytes": 13368828,
+      "sha256": "0301d53bd132cc2ea16fd1aa976094fe41a295c5b34b8c9ce70452955d0f013e"
+    },
+    {
+      "name": "previous_draw.bin",
+      "bytes": 4508533,
+      "sha256": "b010afe0bf9bab2e198f5e906e79f2ccf65a99cd42fccfa7ec3f0b77bc4df264"
+    },
+    {
+      "name": "numpy235_cp313.whl.bin",
+      "bytes": 16597430,
+      "sha256": "11e06aa0af8c0f05104d56450d6093ee639e15f24ecf62d417329d06e522e017"
+    },
+    {
+      "name": "NUMPY_THIRD_PARTY_NOTICES.txt",
+      "bytes": 50516,
+      "sha256": "520c3d07b0024e0bf21b347a92956b67950c9f7ce26435e6a826043bbb36ea8c"
+    },
+    {
+      "name": "DATASET_IDENTITY.json",
+      "bytes": 2416,
+      "sha256": "77e945c869c3405c0361d301723d00d8bb63a9b24b70c5a58b7eba2139672672"
+    }
+  ],
+  "total_bytes": 35227193,
+  "read_only_operations": {
+    "Get": 1,
+    "List": 1,
+    "DownloadDataset": 6,
+    "anonymous_whole_GET": 6,
+    "provider_writes": 0
+  },
+  "history": {
+    "prior_upload_Create_exit4_preserved": true,
+    "prior_readback_exit4_preserved": true,
+    "prior_events": 32,
+    "current_events": 56,
+    "original32_event_prefix_identical": true,
+    "old_journal_state_and_request_bytes_still_identical": true,
+    "previous_journal_rewritten": false,
+    "new_VERIFIED_projection_in_fixed_sidecar": true,
+    "Create_or_Blob_or_PUT_replayed": false
+  },
+  "scope": {
+    "Dataset_delivery_complete": true,
+    "private_input_mount_permitted_only_with_frozen_reference": true,
+    "numpy235_installed_on_provider": false,
+    "numeric_qualification": false,
+    "fresh5_entropy_calls": 0,
+    "fresh5_graphs": 0,
+    "fresh5_hidden_or_heads": 0,
+    "fresh5_DP_or_optimizer": 0,
+    "quality_or_production_adoption": false
+  },
+  "public_projection": true,
+  "excluded": [
+    "provider account name",
+    "dataset ref/id/url",
+    "host paths",
+    "signed download capabilities",
+    "authentication fields",
+    "complete private journals"
+  ]
+}
