@@ -23,8 +23,8 @@ import zipfile
 
 REPOSITORY = "TrillionniumFoundation/hepta-private-ci"
 MODULE = "qualification/wsp_hepta33_integrated_public_20261201"
-IDENTITY = "wsp-hepta33-six-tick-integrated-public-20261201-4cbd-v1"
-EXECUTION_REF = "refs/heads/research/wsp-hepta33-integrated-public-once-20261201-4cbd"
+IDENTITY = "wsp-hepta33-six-tick-integrated-public-20261201-4cbd-v2"
+EXECUTION_REF = "refs/heads/research/wsp-hepta33-integrated-public-v2-20261201-4cbd"
 FROZEN = "FROZEN_FOR_ONE_PUBLIC_RUN"
 BRIDGE = "qualification/wsp_homogeneous_hepta33_bridge_20261201"
 CASES = ("grid_complete_33", "nongrid_weighted_alias_complete")

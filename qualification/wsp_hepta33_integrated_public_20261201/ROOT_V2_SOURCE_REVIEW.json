@@ -1,0 +1,256 @@
+{
+  "schema": "hepta33-v2-root-minimal-fix-freeze-review-v1",
+  "status": "SOURCE_REVIEW_COMPLETE_ACTUAL_NEW_BUILD_NOT_YET_RUN",
+  "observed_UTC": "2026-12-01 19:34:07 UTC",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "candidate": "7e4774b0eeb31f0b72af481cbf21a123a4443399",
+  "candidate_tree": "69b43282070fc4c783cd5333dd49bdf07c4aa3cc",
+  "prior_full_source_review": {
+    "commit": "9e3bbf5e0cb5d90dd462b48b3fc01f3ba87fea0c",
+    "path": "qualification/wsp_hepta33_integrated_public_20261201/ROOT_FINAL_SOURCE_REVIEW.json",
+    "bytes": 9522,
+    "sha256": "7c49302e15064876915151d03dc7961fa22a04feef2a1a588a159d7f3e953f00",
+    "scope": "Original complete static review plus subsequent real build failure; original review was not compiler success."
+  },
+  "old_actual_failure": {
+    "schema": "hepta33-integrated-first-run-root-failure-review-v1",
+    "observed_date": "2026-12-01",
+    "run": 46724803538,
+    "job": 142919697111,
+    "head": "9e3bbf5e0cb5d90dd462b48b3fc01f3ba87fea0c",
+    "official_conclusion": "failure",
+    "complete_originals": {
+      "outer": {
+        "bytes": 626765,
+        "sha256": "65af17a3b9eb6b78601a449ff11dcd5e45859995dcb341c6864668e1af081963"
+      },
+      "inner": {
+        "bytes": 625323,
+        "sha256": "14e38d940e14885504d64776e34d2758007b472e26c2308bcf7adff4a2928251"
+      },
+      "inner_members": 63,
+      "all_member_CRC_SHA_verified": true,
+      "execution_sources_verified": 22,
+      "original_reader_status": "COMPLETE_CLOSED_FAILURE_ORIGINALS_VERIFIED"
+    },
+    "failure": {
+      "phase": "03_single_build",
+      "exit_code": 1,
+      "compiler_error": "E0282",
+      "source": "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_draft/retention.rs",
+      "site": "serialize closure result at source line 540; error clone at line 651",
+      "diagnosis": "Closure Result error type is not constrained sufficiently for error.clone(); compilation aborts.",
+      "complete_stderr": {
+        "bytes": 1347,
+        "sha256": "015fb49ebb97b31aaeb121e4c7d316a765d07200753fc11acfc6465074600731"
+      },
+      "complete_stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "warning": "unused ABS import is a warning, not the reported compile error",
+      "cleanup_certain": true,
+      "all_children_absent_echild": true
+    },
+    "actual": {
+      "source_authenticated": true,
+      "compiler_identity_qualified": true,
+      "preparation_command_qualified": true,
+      "public_input_cases_generated": 2,
+      "build_attempts": 1,
+      "build_command_qualified": false,
+      "standalone_ELF": null,
+      "native_attempted": 0,
+      "reference_attempted": 0,
+      "completed_scientific_cases": 0
+    },
+    "zero_science_scope": {
+      "basis": "The full original RESULT records build failure and native/reference attempted=0; the frozen owner stops after failed build before entering either case, and no standalone ELF was produced.",
+      "native_bellman_compiles": 0,
+      "native_bellman_queries": 0,
+      "independent_reference_trees": 0,
+      "rn85_state_evaluations": 0,
+      "fee_controls": 0,
+      "model_forwards": 0,
+      "gradient_training": 0,
+      "private_checkpoint_reads": 0
+    },
+    "cost": {
+      "self_CPU_seconds": 0.080082,
+      "waited_child_CPU_seconds": 0.659561,
+      "controlled_CPU_seconds": 0.7396429999999999,
+      "wall_seconds": 6.886985869,
+      "nested_phase_cost_added_again": false,
+      "scope": "Through original archive close, full CRC/SHA and actual-size verification",
+      "final_receipt_stdout_upload_exit_tail": "UNKNOWN"
+    },
+    "independent_byte_readback": {
+      "CPU_seconds": 0.028928257000000013,
+      "wall_seconds": 0.9606386429950362,
+      "source": "Frozen readback_original.py; no imported project source and no original model/array decode",
+      "receipt_exit_tail": "UNKNOWN"
+    },
+    "next_work": {
+      "scope": "Minimal explicit Rust closure-result type annotation only, to be reviewed against complete original failure before a distinct revised protocol is frozen.",
+      "old_failure_preserved": true,
+      "automatic_retry": false,
+      "new_run_in_this_receipt": false,
+      "scientific_success_claim": false,
+      "Runtime_1_95_claim": false
+    }
+  },
+  "minimal_patch": {
+    "file": "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_draft/retention.rs",
+    "old": {
+      "bytes": 45486,
+      "sha256": "e79850bb151fe446845edff3a3aec3914bce66000272fd1e1f54ca16c6b811a7"
+    },
+    "new": {
+      "bytes": 45499,
+      "sha256": "ed3b63c6f643d235258ae4d0d26ea0513bea7fc42a31ab5123e13ef06e8aaee7"
+    },
+    "literal": "Add : CResult<()> to the one write_snapshot closure result.",
+    "root_inverse_byte_check": true,
+    "math_and_IO_order_unchanged": true,
+    "independent_peer": {
+      "blob": "090489ebdf20f424820add9cb11c8bcea97c4b54",
+      "bytes": 3757,
+      "sha256": "e0dbe3193a30660f1cd7e871446b4ad04efe79e2dfa487465086934308731e56"
+    },
+    "new_compiler_success": false
+  },
+  "identity_delta": {
+    "owner_literal_changes": 2,
+    "new_request_id": "wsp-hepta33-six-tick-integrated-public-20261201-4cbd-v2",
+    "new_execution_ref": "refs/heads/research/wsp-hepta33-integrated-public-v2-20261201-4cbd",
+    "source_protocol_status": "FROZEN_FOR_ONE_PUBLIC_RUN",
+    "work_and_artifact_names": "hepta33-integrated-public-20261201-4cbd-v2",
+    "old_failed_workflow_run_untouched": true,
+    "unique_new_branch_observed_absent": true,
+    "unique_branch_prior_runs": 0,
+    "automatic_retry": false
+  },
+  "source_count": 22,
+  "source_total_bytes": 398423,
+  "execution_source_files": {
+    "qualification/wsp_homogeneous_hepta33_bridge_20261201/fee_cache_bridge_draft/fee_cache_guard.rs": {
+      "bytes": 12160,
+      "sha256": "7a2432cb4aa871e6cba3f780b79cd82a232d8eb8fd894bfb6e44d3556b3ee956"
+    },
+    "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_draft/function_tree.rs": {
+      "bytes": 29110,
+      "sha256": "3a601be75d524570776b084c45b24e638df0436bfcfb2538ce63ed3089fd6f60"
+    },
+    "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_draft/law_adapter_tree.rs": {
+      "bytes": 15480,
+      "sha256": "e876eda8e06b1c45bd5766e457a356ad11d981e4bcbd6e140682e0862bdb8942"
+    },
+    "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_draft/retention.rs": {
+      "bytes": 45499,
+      "sha256": "ed3b63c6f643d235258ae4d0d26ea0513bea7fc42a31ab5123e13ef06e8aaee7"
+    },
+    "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_public_qualification_draft/exact_reference.py": {
+      "bytes": 20416,
+      "sha256": "56e8e289cfa555a09afecb2984ff48ccb0670cd95021ddfb31a80da8dfa6db09"
+    },
+    "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_public_qualification_draft/input_auth.py": {
+      "bytes": 4353,
+      "sha256": "80fc3387537a6ba11c21002540f18317a17d1ff6e1cd0f843d2925de1736d4d8"
+    },
+    "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_public_qualification_draft/main.rs": {
+      "bytes": 19403,
+      "sha256": "c919e2caa614f8cb5d97c1d1f49130070416b051593b927e0952e69cc5e3f3ae"
+    },
+    "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_public_qualification_draft/phase_io.py": {
+      "bytes": 9739,
+      "sha256": "62c5b43162d23b66fbfdc050f8067db7983d5db81e9a12bc25c59f615b7ed988"
+    },
+    "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_public_qualification_draft/prepare_inputs.py": {
+      "bytes": 5596,
+      "sha256": "85b843a7ddd90de7d9da0944aacb295c4418d71c2e7228f474b39c2045373678"
+    },
+    "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_public_qualification_draft/public_capsule_io.rs": {
+      "bytes": 1580,
+      "sha256": "dd58862afeeec42c258728801c5e7207ca12b8e8b1f6d442c31236b279dd8e2d"
+    },
+    "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_public_qualification_draft/public_fixture.py": {
+      "bytes": 7882,
+      "sha256": "a13716de60e20943c548810bcc8fd521ea390e32d9087df835f133be7f998f2c"
+    },
+    "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_public_qualification_draft/reference_cli.py": {
+      "bytes": 15457,
+      "sha256": "8c9ca2e30e895e82139c22e5b4c2942ad947c43fe4ccff9dd77d59a6d77439fa"
+    },
+    "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_public_qualification_draft/wire_readback.py": {
+      "bytes": 31270,
+      "sha256": "1d8e2fe788fc935b2852982136d719c4dee431f7c7026e092b7ec159de80a69b"
+    },
+    "qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft/literal64.rs": {
+      "bytes": 11545,
+      "sha256": "746036a98c2b70be64bcecd65b417ec5d21a058270a19a4ad52bef688e296b8b"
+    },
+    "qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft/public_features43.rs": {
+      "bytes": 17696,
+      "sha256": "e0233139e8b1ce175b5153933ba312befe094a1a7ff4d150f2a16595f5a13cbf"
+    },
+    "qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft/represent85.rs": {
+      "bytes": 28078,
+      "sha256": "8f143270ca36f8593c957159a94d03f0a1e98dfc4a7ecb58a4909c11e4234120"
+    },
+    "qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft/source_interface.rs": {
+      "bytes": 14415,
+      "sha256": "88fb8f7c03f17e4a0305ad40436cc35623986a8604979d2296ca46d9c12341e8"
+    },
+    "qualification/wsp_homogeneous_hepta33_bridge_20261201/rn85_fee_public_qualification_draft/controls.rs": {
+      "bytes": 20878,
+      "sha256": "14066665dd4bcd5cb293e1cb6839b37c95a3869e748006982c6055e19b617b4d"
+    },
+    "qualification/wsp_homogeneous_hepta33_bridge_20261201/rn85_fee_public_qualification_draft/reference85.py": {
+      "bytes": 28380,
+      "sha256": "712664880888e0c4bcd0b11497d35b955512a9267b32abb84e4c880ca85ce571"
+    },
+    "qualification/wsp_homogeneous_hepta33_bridge_20261201/source/wide_dyadic.rs": {
+      "bytes": 13026,
+      "sha256": "19d87f70a9148b5b0fb0ed01cd8a5348758aa622fd480c612a325118d7b23aaa"
+    },
+    "qualification/wsp_hepta33_integrated_public_20261201/command_process.py": {
+      "bytes": 14242,
+      "sha256": "9fa94ede3c960e4f64716c376b4b0086735cc49233997f038817291fd0115486"
+    },
+    "qualification/wsp_hepta33_integrated_public_20261201/run_official.py": {
+      "bytes": 32218,
+      "sha256": "3e6d95faa3b1b66158ee2d01a2875990581432fc3cf81a8a30a8775876cbba47"
+    }
+  },
+  "retained_constraints": {
+    "math_reference_fixtures_call_counts_identical": true,
+    "other_scientific_sources_unchanged": 19,
+    "process_supervisor_unchanged": true,
+    "all_resource_limits_unchanged": true,
+    "complete_failure_retention_unchanged": true,
+    "unknown_writer_no_walk_unchanged": true,
+    "old_input_preparations": 2,
+    "old_native_or_reference_evaluations": 0,
+    "new_preparations_are_same_two_public_definitions": true,
+    "source_hashes_changed_only_for_explicit_type_and_two_owner_identity_literals": true
+  },
+  "capacity": {
+    "path": "qualification/wsp_hepta33_integrated_public_20261201/ARTIFACT_CAPACITY.v2.json",
+    "bytes": 5659,
+    "sha256": "522a398f980dfda000d8fd01af4f843cfd4d2e6058a4974a5a7360684006fc63",
+    "fixed_raw_upper": 773455872,
+    "raw_and_archive_limits_unchanged": true
+  },
+  "failure_persistence": {
+    "complete_original_packet": {
+      "bytes": 329720,
+      "sha256": "86755020d736bb710b1cb059dd0a305ef6db8b0e74431a9d819ccb80c58d303b"
+    },
+    "members": 48,
+    "full_byte_readback": true,
+    "durable_ACK": true,
+    "ACK_version": 0
+  },
+  "authority": "Existing user authorization to implement and test WSP; exactly one new ordinary public qualification after reviewed concrete compile fix, source/protocol/workflow complete immutable readback. No rerun of the old failed job.",
+  "scope": "Manufactured public fixed laws only. No private original input, provider RPC, Runtime1.95, original Hepta NumPy/F64 or end-to-end quality claim."
+}

@@ -1,0 +1,232 @@
+{
+  "schema": "hepta33-integrated-public-first-failure-independent-byte-review-v1",
+  "status": "ORIGINAL_BUILD_FAILURE_AUTHENTICATED_NO_NATIVE_SCIENTIFIC_EXECUTION",
+  "reviewer": "wsp_literature",
+  "original": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "head": "9e3bbf5e0cb5d90dd462b48b3fc01f3ba87fea0c",
+    "run_id": "46724803538",
+    "job_id": "142919697111",
+    "official_conclusion_as_reported_by_root": "FAILED",
+    "request_id": "wsp-hepta33-six-tick-integrated-public-20261201-4cbd-v1",
+    "outer": {
+      "bytes": 626765,
+      "sha256": "65af17a3b9eb6b78601a449ff11dcd5e45859995dcb341c6864668e1af081963"
+    },
+    "inner": {
+      "bytes": 625323,
+      "sha256": "14e38d940e14885504d64776e34d2758007b472e26c2308bcf7adff4a2928251"
+    },
+    "inner_members": 63,
+    "source_count": 22,
+    "source_map_equals_final_approved_owner_and_frozen_protocol": true
+  },
+  "original_files": {
+    "RESULT": {
+      "bytes": 20951,
+      "sha256": "0703ecc876deccd4f7cb0e7eb76ea713ed8802b9fae4ee22b31d5c330d3fc7c6"
+    },
+    "FINAL_ACCEPTANCE": {
+      "bytes": 1172,
+      "sha256": "e95987fd8ad533d1a77af8183eecf16d4e2680bdcb7d48f2e7800f792db4c63f"
+    },
+    "PREPARATION_RESULT": {
+      "bytes": 2286,
+      "sha256": "48f0a72ca57b930cdeafa02f07b9ab55bc487655395bda16faa687b3cac47404"
+    },
+    "build_stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build_stderr": {
+      "bytes": 1347,
+      "sha256": "015fb49ebb97b31aaeb121e4c7d316a765d07200753fc11acfc6465074600731"
+    },
+    "OFFICIAL_INVOCATION": {
+      "bytes": 363,
+      "sha256": "f52525b719dbc25cabf8e194c865f268a23309fad00282c4352dfafcd641372f"
+    }
+  },
+  "public_original_stderr": {
+    "git_blob": "d3523c57f9803710c07eda51ccde46bd62c8ef0c",
+    "bytes": 1347,
+    "sha256": "015fb49ebb97b31aaeb121e4c7d316a765d07200753fc11acfc6465074600731",
+    "redacted": false,
+    "inspection": "Complete original compiler stderr; it contains only public source and ordinary hosted-runner paths, compiler diagnostic text and a source warning. No private data, account binding, credentials or download URL."
+  },
+  "failure": {
+    "message": "declared command failed after retained output: 03_single_build",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/qualification/wsp_hepta33_integrated_public_20261201/run_official.py\", line 425, in main\n    phase(\"03_single_build\",\"build\",[RUSTC,*COMPILE_FLAGS,\n  File \"/home/runner/work/hepta-private-ci/hepta-private-ci/qualification/wsp_hepta33_integrated_public_20261201/run_official.py\", line 324, in phase\n    raise RuntimeError(\"declared command failed after retained output: \"+name)\nRuntimeError: declared command failed after retained output: 03_single_build\n",
+    "type": "RuntimeError"
+  },
+  "exact_compiler_diagnostic": {
+    "code": "E0282",
+    "type": "type annotations needed for std::result::Result<(), _>",
+    "source_relative": "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_draft/retention.rs",
+    "declaration_line": 540,
+    "declaration": "let result = (|| {",
+    "use_line": 651,
+    "use": "Err(error) => { p.error = Some(error.clone()); }",
+    "error_count": 1,
+    "warning_count": 1,
+    "warning": "source_interface.rs unused ABS import; warning only",
+    "alternative_cause_inferred": false
+  },
+  "observed_phases": [
+    {
+      "phase": "01_rustc_version",
+      "started": true,
+      "supervisor_returned": true,
+      "exit_code": 0,
+      "signal": null,
+      "child_reaped": true,
+      "all_children_absent_echild": true,
+      "cleanup_certain": true,
+      "timed_out": false,
+      "unexpected_descendants": false,
+      "wait4_row_capacity_refused": false,
+      "wait4_rows": 1,
+      "waited_CPU_seconds": 0.016003,
+      "process_wall_seconds": 0.10823088400000103,
+      "phase_error": null
+    },
+    {
+      "phase": "02_prepare_inputs",
+      "started": true,
+      "supervisor_returned": true,
+      "exit_code": 0,
+      "signal": null,
+      "child_reaped": true,
+      "all_children_absent_echild": true,
+      "cleanup_certain": true,
+      "timed_out": false,
+      "unexpected_descendants": false,
+      "wait4_row_capacity_refused": false,
+      "wait4_rows": 1,
+      "waited_CPU_seconds": 0.046158,
+      "process_wall_seconds": 0.05587519400000218,
+      "phase_error": null
+    },
+    {
+      "phase": "03_single_build",
+      "started": true,
+      "supervisor_returned": true,
+      "exit_code": 1,
+      "signal": null,
+      "child_reaped": true,
+      "all_children_absent_echild": true,
+      "cleanup_certain": true,
+      "timed_out": false,
+      "unexpected_descendants": false,
+      "wait4_row_capacity_refused": false,
+      "wait4_rows": 1,
+      "waited_CPU_seconds": 0.597397,
+      "process_wall_seconds": 6.5352977679999995,
+      "phase_error": {
+        "message": "declared command failed after retained output: 03_single_build",
+        "type": "RuntimeError"
+      }
+    }
+  ],
+  "original_progress": {
+    "build_attempted": true,
+    "build_command_qualified": false,
+    "case_B_not_started_after_A_failure": true,
+    "compiler_admitted": true,
+    "native_attempted": 0,
+    "native_command_qualified": 0,
+    "prepare_attempted": true,
+    "prepare_command_qualified": true,
+    "reference_attempted": 0,
+    "reference_command_qualified": 0,
+    "source_authenticated": true
+  },
+  "retained_preparation": {
+    "status": "COMPLETE",
+    "public_cases": 2,
+    "public_files": 12,
+    "fixture_byte_preparation_executed": true,
+    "fixture_generation_replayed_by_reviewer": false
+  },
+  "supported_operation_counts": {
+    "compiler_version_commands": 1,
+    "public_preparation_processes": 1,
+    "standalone_rustc_build_attempts": 1,
+    "qualified_standalone_builds": 0,
+    "completed_exported_ELFs": 0,
+    "native_leaf_processes_started": 0,
+    "bellman_library_compile_calls": 0,
+    "bellman_evaluation_calls": 0,
+    "represent85_control_calls": 0,
+    "fee_guard_control_calls": 0,
+    "independent_reference_processes": 0,
+    "successful_scientific_cases": 0,
+    "private_inputs": 0,
+    "provider_calls_by_original_owner": 0
+  },
+  "zero_native_inference_basis": [
+    "This is not inferred merely from standalone_ELF=null or a small archive.",
+    "The original phase sequence has exactly version, public prepare and build. The build's real wait4 result is exit1, reaped/ECHILD with no timeout, signal, unexpected descendants or cleanup uncertainty.",
+    "The frozen owner raises on this nonzero build result inside phase() before returning to the post-build ELF authentication and before reaching the native case loop.",
+    "The original build phase exception and outer RESULT.failure agree. Native/reference attempted and qualified counters are all zero; case_results is empty; unknown_writer is false.",
+    "The closed original member census contains no native case directory, exported RUNNER.elf or original Bellman/represent85/fee/reference returned artifact. This supports, but does not replace, the source-and-process sequence proof."
+  ],
+  "cost": {
+    "original_final_after_complete_ZIP_CRC_SHA": {
+      "complete_controlled_CPU_seconds": 0.7396429999999999,
+      "controlled_CPU_observed_prefix_seconds": 0.7396429999999999,
+      "nested_phase_wait4_CPU_added_again": false,
+      "self_CPU_seconds": 0.080082,
+      "waited_child_CPU_seconds": 0.659561,
+      "wall_seconds": 6.886985869
+    },
+    "original_owner_final_tail": "UNKNOWN",
+    "phase_CPU_not_added_again": true,
+    "template_note": "The original FINAL_ACCEPTANCE.cost_includes is a static possible-scope description, not an executed-call census. It must not be read as evidence that native/tree/85/fee/reference operations ran on this failed attempt.",
+    "interpreted_scope": "Observed final controlled CPU includes the actual source checks, version command, successful public byte preparation, failed compiler process, retention and complete owner ZIP readback. No unexecuted native or reference work is charged as if executed."
+  },
+  "qualification": {
+    "original_controlled_run_accepted": false,
+    "original_scientific_cases_complete": false,
+    "new_runtime_or_model_qualification": false,
+    "native_controls_pass": false,
+    "static_source_reviews_are_execution_qualification": false,
+    "failure_does_not_refute_unexecuted_mathematical_claims": true,
+    "no_retry_or_alternative_identity_authorized_by_this_receipt": true
+  },
+  "independent_review_scope": {
+    "outer_whole_SHA_and_both_member_CRC_and_external_bytes_verified": true,
+    "inner_whole_SHA_and_unique_63_member_census_verified": true,
+    "relevant_inner_members_full_CRC_SHA_checked": 11,
+    "all_63_inner_member_CRC_repeated_by_this_reviewer": false,
+    "all_63_complete_inner_readback_reported_separately_by_root": true,
+    "full_RESULT_external_copy_equal": true,
+    "all_three_PROCESS_RESULT_records_equal_original_RESULT_phase_objects": true,
+    "build_phase_receipt_equal_original_RESULT_phase_object": true,
+    "source_manifest_and_protocol_maps_equal_previously_authenticated_22_source_map": true,
+    "capsule_or_root_array_decodes": 0,
+    "project_imports": 0,
+    "reader_reruns": 0,
+    "compiler_invocations": 0,
+    "science_reexecutions": 0,
+    "H_or_provider_calls": 0
+  },
+  "review_cost_observations": [
+    {
+      "scope": "inner full SHA plus selected original failure records",
+      "CPU_before_print": 0.004668178000000002,
+      "wall_before_print": 0.005455945996800438
+    },
+    {
+      "scope": "original final acceptance and preparation returned metadata",
+      "CPU_before_print": 0.0011203000000000012,
+      "wall_before_print": 0.0011164120005560108
+    },
+    {
+      "scope": "outer full SHA and original two-member equality",
+      "CPU_before_print": 0.003113134,
+      "wall_before_print": 0.0031100939959287643
+    }
+  ],
+  "review_cost_limit": "These are observed read-only Python prefixes excluding each final JSON print/exit, V8 source comparison and Git transport; they are not added to the original scientific owner cost or claimed as total review cost."
+}

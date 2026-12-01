@@ -1,0 +1,43 @@
+name: hepta33-integrated-public-v2-20261201
+on:
+  push:
+    branches:
+      - research/wsp-hepta33-integrated-public-v2-20261201-4cbd
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci' && github.run_number == 1 && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            qualification/wsp_hepta33_integrated_public_20261201
+            qualification/wsp_homogeneous_hepta33_bridge_20261201
+      - name: One standalone build and two fixed public complete cases
+        env:
+          PROTOCOL_SHA: DRAFT_NOT_AUTHORIZED_NO_PROTOCOL_SHA
+        shell: bash
+        run: |
+          /usr/bin/python3.12 -I -B -S qualification/wsp_hepta33_integrated_public_20261201/run_official.py \
+            qualification/wsp_hepta33_integrated_public_20261201/RUN_PROTOCOL.json \
+            "$PROTOCOL_SHA" "$RUNNER_TEMP/hepta33-integrated-public-20261201-4cbd-v2"
+      - name: Retain closed public evidence or explicit outer failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta33-integrated-public-20261201-4cbd-v2
+          path: |
+            ${{ runner.temp }}/hepta33-integrated-public-20261201-4cbd-v2/RESULTS.zip
+            ${{ runner.temp }}/hepta33-integrated-public-20261201-4cbd-v2/FINAL_ACCEPTANCE.json
+            ${{ runner.temp }}/hepta33-integrated-public-20261201-4cbd-v2/ENVELOPE_FAILURE.json
+            ${{ runner.temp }}/hepta33-integrated-public-20261201-4cbd-v2/ARCHIVE_REFUSAL.json
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: false
+          retention-days: 30

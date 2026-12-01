@@ -1,8 +1,8 @@
 {
   "schema": "hepta33-integrated-public-owner-protocol-v1",
   "status": "FROZEN_FOR_ONE_PUBLIC_RUN",
-  "request_id": "wsp-hepta33-six-tick-integrated-public-20261201-4cbd-v1",
-  "execution_ref": "refs/heads/research/wsp-hepta33-integrated-public-once-20261201-4cbd",
+  "request_id": "wsp-hepta33-six-tick-integrated-public-20261201-4cbd-v2",
+  "execution_ref": "refs/heads/research/wsp-hepta33-integrated-public-v2-20261201-4cbd",
   "source_bindings_complete": true,
   "artifact_capacity_proof_reviewed": true,
   "source_files": {
@@ -19,8 +19,8 @@
       "sha256": "e876eda8e06b1c45bd5766e457a356ad11d981e4bcbd6e140682e0862bdb8942"
     },
     "full_bellman_draft/retention.rs": {
-      "bytes": 45486,
-      "sha256": "e79850bb151fe446845edff3a3aec3914bce66000272fd1e1f54ca16c6b811a7"
+      "bytes": 45499,
+      "sha256": "ed3b63c6f643d235258ae4d0d26ea0513bea7fc42a31ab5123e13ef06e8aaee7"
     },
     "full_bellman_public_qualification_draft/exact_reference.py": {
       "bytes": 20416,
@@ -288,9 +288,9 @@
       "sha256": "b9ac18f463ceb6cf9c046aaf8ec266844e4c8a69c67f458cec384df64d1f4c9b"
     },
     "capacity_artifact": {
-      "path": "ARTIFACT_CAPACITY.json",
-      "bytes": 5239,
-      "sha256": "336e8deecf01676ef3106807150e6ae8c6fc3170c32479e429b474c9e97d6b13"
+      "path": "ARTIFACT_CAPACITY.v2.json",
+      "bytes": 5659,
+      "sha256": "522a398f980dfda000d8fd01af4f843cfd4d2e6058a4974a5a7360684006fc63"
     },
     "free_space_scope": "Beginning-of-run observed admission only; not a disk reservation, total compiler scratch guarantee, or protection from unrelated writes. Actual I/O errors and cap overflow retain the real refusal/prefix.",
     "source_capacity_established_before_execution": true,
@@ -309,15 +309,15 @@
     "production_adoption": false
   },
   "workflow": {
-    "inactive_path": "workflow.DRAFT.yml",
+    "inactive_path": "workflow.V2.DRAFT.yml",
     "pin": {
-      "bytes": 1928,
-      "sha256": "c4e660bd5c822c9f060377ee5327bf5c2c87498d670305cf461f0c98b0969e3e"
+      "bytes": 1924,
+      "sha256": "d6e0883aedc06ed27d43245f625e6571bb34690469c9538b817a9dc3dc904d55"
     },
-    "active_path": ".github/workflows/hepta33-integrated-public-once-20261201.yml",
+    "active_path": ".github/workflows/hepta33-integrated-public-v2-20261201.yml",
     "activation_authorized": true,
     "exact_repository_ref_run_number1_attempt1_required": true,
-    "pin_role": "Exact inactive template; final active workflow SHA is retained in RUN_REQUEST.json to avoid a protocol/workflow hash cycle."
+    "pin_role": "Exact v2 inactive template; active workflow pin in RUN_REQUEST.json avoids a hash cycle."
   },
   "pending_before_freeze": [],
   "actual_counts": {
@@ -349,8 +349,8 @@
       "sha256": "e876eda8e06b1c45bd5766e457a356ad11d981e4bcbd6e140682e0862bdb8942"
     },
     "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_draft/retention.rs": {
-      "bytes": 45486,
-      "sha256": "e79850bb151fe446845edff3a3aec3914bce66000272fd1e1f54ca16c6b811a7"
+      "bytes": 45499,
+      "sha256": "ed3b63c6f643d235258ae4d0d26ea0513bea7fc42a31ab5123e13ef06e8aaee7"
     },
     "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_public_qualification_draft/exact_reference.py": {
       "bytes": 20416,
@@ -421,8 +421,8 @@
       "sha256": "9fa94ede3c960e4f64716c376b4b0086735cc49233997f038817291fd0115486"
     },
     "qualification/wsp_hepta33_integrated_public_20261201/run_official.py": {
-      "bytes": 32220,
-      "sha256": "f6d0f13589587215310fe119648c459a64f89c47bd000b785c0006b79e224aad"
+      "bytes": 32218,
+      "sha256": "3e6d95faa3b1b66158ee2d01a2875990581432fc3cf81a8a30a8775876cbba47"
     }
   },
   "source_map_contract": {
@@ -436,21 +436,36 @@
   },
   "scientific_source_origin": {
     "repository": "TrillionniumFoundation/hepta-private-ci",
-    "commit": "fdbe1e93c9161658732805551552fbdf6d93a6c4",
+    "commit": "7e4774b0eeb31f0b72af481cbf21a123a4443399",
     "source_count": 20,
-    "total_bytes": 351950,
-    "all_source_bytes_unchanged": true,
+    "total_bytes": 351963,
+    "all_source_bytes_unchanged_from_candidate": true,
+    "minimal_change_from_original_failed_attempt": "Only one 13-byte explicit CResult<()> annotation in retention.rs",
     "manifest": {
       "path": "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_public_qualification_draft/COMPLETE_EXECUTION_SOURCES.DRAFT.json",
-      "bytes": 11927,
-      "sha256": "8115c63e34167205504f38ba3eb79ef99f5689550396900894b9cc5a300a38c2"
+      "bytes": 13280,
+      "sha256": "8b971acfe57c558ff4d3033e138225daebbca072f0c8f5f411c9c4f147a6f69e"
     }
   },
   "root_source_review": {
-    "path": "ROOT_FINAL_SOURCE_REVIEW.json",
-    "bytes": 9522,
-    "sha256": "7c49302e15064876915151d03dc7961fa22a04feef2a1a588a159d7f3e953f00"
+    "path": "ROOT_V2_SOURCE_REVIEW.json",
+    "bytes": 12035,
+    "sha256": "b728b2a6df555773cbbcb81359fc01d6f0dd328d685bb37a23930dca07fcbaca"
   },
   "actual_counts_scope": "All zero at this pre-execution freeze; future observations must come from original outputs.",
-  "freeze_UTC": "2026-12-01 19:17:48 UTC"
+  "freeze_UTC": "2026-12-01 19:34:07 UTC",
+  "prior_attempt": {
+    "head": "9e3bbf5e0cb5d90dd462b48b3fc01f3ba87fea0c",
+    "run": 46724803538,
+    "job": 142919697111,
+    "conclusion": "failure",
+    "failed_phase": "03_single_build",
+    "compiler_error": "E0282",
+    "native_attempted": 0,
+    "reference_attempted": 0,
+    "public_input_preparations": 2,
+    "unchanged_original_failure": true,
+    "new_attempt_reason": "Minimal explicit local error type annotation; no scientific threshold, fixture, algorithm or resource cap change.",
+    "automatic_retry": false
+  }
 }

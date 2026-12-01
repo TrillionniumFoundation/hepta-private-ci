@@ -1,0 +1,25 @@
+warning: unused import: `ABS`
+ --> /home/runner/work/_temp/hepta33-integrated-public-20261201-4cbd-v1/artifact/source/qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_public_qualification_draft/../rn_interface_draft/source_interface.rs:4:60
+  |
+4 | use crate::literal64::{self as rn, Error as RnError, Work, ABS, HALF, ONE, SIGN};
+  |                                                            ^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0282]: type annotations needed for `std::result::Result<(), _>`
+   --> /home/runner/work/_temp/hepta33-integrated-public-20261201-4cbd-v1/artifact/source/qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_public_qualification_draft/../full_bellman_draft/retention.rs:540:9
+    |
+540 |     let result = (|| {
+    |         ^^^^^^
+...
+651 |         Err(error) => { p.error = Some(error.clone()); }
+    |                                        ----- type must be known at this point
+    |
+help: consider giving `result` an explicit type, where the type for type parameter `E` is specified
+    |
+540 |     let result: std::result::Result<_, E> = (|| {
+    |               +++++++++++++++++++++++++++
+
+error: aborting due to 1 previous error; 1 warning emitted
+
+For more information about this error, try `rustc --explain E0282`.
