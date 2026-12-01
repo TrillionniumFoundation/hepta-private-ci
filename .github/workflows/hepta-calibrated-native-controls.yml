@@ -1,0 +1,51 @@
+name: Hepta calibrated router native fixture controls
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/hepta-calibrated-native-controls.yml'
+      - 'qualification/calibrated-native-controls-20261201/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-calibrated-native-controls-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  exact-calibrated-fixtures:
+    if: github.head_ref == 'research/calibrated-native-controls-ci-20261201-d965'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+      EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 8
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          components: rustfmt,clippy
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.59.0,nextest@0.9.152
+      - name: Verify actual fixture heads and original native package
+        run: >-
+          python3 qualification/calibrated-native-controls-20261201/run_ci.py
+          --output "$RUNNER_TEMP/hepta-calibrated-native-controls"
+      - name: Retain source, all controls, failures and formatter output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-calibrated-native-controls-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-calibrated-native-controls/
+          if-no-files-found: error
+          retention-days: 30
