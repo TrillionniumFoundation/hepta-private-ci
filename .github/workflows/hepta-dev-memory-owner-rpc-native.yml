@@ -36,7 +36,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           path: subject
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
@@ -60,6 +60,8 @@ jobs:
       - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         with:
           tool: just@1.59.0,nextest@0.9.152
+      - name: Install the repository DotSlash formatter launcher
+        uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
       - name: Exercise the unchanged owned temporary-root controls
         shell: bash
         working-directory: temporary-tools/qualification/native-cell-canonical-tmp-20261201
