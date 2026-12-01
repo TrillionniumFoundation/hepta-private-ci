@@ -1,0 +1,86 @@
+{
+  "schema": "hepta-native-replay-build-identity-observation-v1",
+  "original_source": "904e9608d4c950d512d8b38f11b49cc1380a9150",
+  "diagnostic_source": "f0686548475a3c74252551522c5fe5aaab1f840c",
+  "diagnostic_run": 46601937482,
+  "diagnostic_job": 142485095665,
+  "diagnostic_artifacts": [
+    {
+      "id": 15464829416,
+      "name": "native-replay-binary-diagnosis-46601937482-1",
+      "size_in_bytes": 1155433,
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/artifacts/15464829416",
+      "archive_download_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/artifacts/15464829416/zip",
+      "expired": false,
+      "created_at": "2026-12-01T08:15:34Z",
+      "expires_at": "2026-12-31T08:15:33Z",
+      "updated_at": "2026-12-01T08:15:34Z",
+      "digest": "sha256:6b6dc8d7410fcac1201fda291a048a7d9b7a334a453a452ef6767ea8a23cb52a",
+      "workflow_run": {
+        "id": 46601937482,
+        "repository_id": 1320694176,
+        "head_repository_id": 1320694176,
+        "head_branch": "diagnose/native-replay-binary-linkage-20261201-fadf",
+        "head_sha": "f0686548475a3c74252551522c5fe5aaab1f840c"
+      }
+    }
+  ],
+  "observer_source": "ea49074f28b4e8daaaba6b980d2eba2621738205",
+  "observer_run": 46609257525,
+  "observer_job": 142509950658,
+  "observer_reader_blob": "6144370fd8119f3e01b314b1d851f6fec97316e2",
+  "observer_artifacts": [
+    {
+      "id": 15467627155,
+      "name": "native-replay-artifact-readback-46609257525-1",
+      "size_in_bytes": 1165947,
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/artifacts/15467627155",
+      "archive_download_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/artifacts/15467627155/zip",
+      "expired": false,
+      "created_at": "2026-12-01T08:42:08Z",
+      "expires_at": "2026-12-31T08:42:07Z",
+      "updated_at": "2026-12-01T08:42:08Z",
+      "digest": "sha256:f8a5889215b3df34aef9454a29368e4314ce276a412517253f937f79c7eee657",
+      "workflow_run": {
+        "id": 46609257525,
+        "repository_id": 1320694176,
+        "head_repository_id": 1320694176,
+        "head_branch": "observe/native-replay-artifact-20261201-fadf",
+        "head_sha": "ea49074f28b4e8daaaba6b980d2eba2621738205"
+      }
+    }
+  ],
+  "original_archive_members": 49,
+  "original_manifest_entries": 48,
+  "retained_source_files_checked_against_exact_git_bytes": 9,
+  "actual_issuer_bytes_retained_and_checked_at_all_four_stages": true,
+  "observed_change": {
+    "binary": "test_final_use_issuer",
+    "bytes": 510480,
+    "between": [
+      "after-prebuild",
+      "after-test-target-build"
+    ],
+    "old_sha256": "5d690fd11b800d1d4eaca8b905b49c00590e9be088156a7f26ea095185939f96",
+    "new_sha256": "54b6b8ff16350c041ff59c821a6270ab11cc49b0c2ead93cee4c774ffa32f4f1",
+    "after_scoped_fix_unchanged": true,
+    "after_format_unchanged": true
+  },
+  "codex_all_four_stages": {
+    "bytes": 560146344,
+    "sha256": "ab8c9eb45f614710ae46b79c1d8b506aa8d73fd8bb3a7beb5bb05881ab426742",
+    "actual_executable_bytes_retained": false
+  },
+  "historical_limit": "The initial pair matches original Ubuntu run 46597540897 receipts; the new instrumented observation does not reconstruct missing phase observations in that older failed run.",
+  "rog_operation": {
+    "key": "native-replay-build-artifact-read-46601937482-fadf-v1",
+    "status": "UNKNOWN",
+    "job_id": null,
+    "result": "MCP timed out; read-only registry continuation refused durable inventory source entry bound exceeded; no replay or cancellation"
+  },
+  "native_tests_executed_by_diagnostic_or_observer": false,
+  "model_executions": 0,
+  "qualification_pass": false,
+  "raw_stdout_custody": "READBACK_STDOUT.json preserves the exact JSON line from the successful observer, without reserializing large mtime_ns integers through JavaScript numbers.",
+  "local_executor_status": "unavailable; original ZIPs preserved in GitHub artifacts, this checkpoint includes the raw independent readback and full observer job log"
+}

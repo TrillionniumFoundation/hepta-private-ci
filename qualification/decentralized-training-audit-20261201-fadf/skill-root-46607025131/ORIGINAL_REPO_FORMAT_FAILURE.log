@@ -1,0 +1,1589 @@
+﻿2026-12-01T08:31:26.0393885Z Current runner version: '2.338.2'
+2026-12-01T08:31:26.0440466Z ##[group]Runner Image Provisioner
+2026-12-01T08:31:26.0441577Z Hosted Compute Agent
+2026-12-01T08:31:26.0442135Z Version: 20261111.635
+2026-12-01T08:31:26.0442786Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-01T08:31:26.0443557Z Build Date: 2026-11-11T01:49:01Z
+2026-12-01T08:31:26.0444439Z Worker ID: {21bc9a97-e60f-4127-9c8c-dd0bcc6f8278}
+2026-12-01T08:31:26.0445168Z Region: westus3
+2026-12-01T08:31:26.0445692Z Cloud: Azure
+2026-12-01T08:31:26.0446224Z ##[endgroup]
+2026-12-01T08:31:26.0447914Z ##[group]Operating System
+2026-12-01T08:31:26.0448537Z Ubuntu
+2026-12-01T08:31:26.0449101Z 26.04.1
+2026-12-01T08:31:26.0449585Z LTS
+2026-12-01T08:31:26.0450086Z ##[endgroup]
+2026-12-01T08:31:26.0450700Z ##[group]Runner Image
+2026-12-01T08:31:26.0451360Z Image: ubuntu-26.04
+2026-12-01T08:31:26.0452723Z Version: 20261122.9.1
+2026-12-01T08:31:26.0455592Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-01T08:31:26.0457309Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-01T08:31:26.0458220Z ##[endgroup]
+2026-12-01T08:31:26.0459365Z ##[group]GITHUB_TOKEN Permissions
+2026-12-01T08:31:26.0461984Z Contents: read
+2026-12-01T08:31:26.0462630Z Metadata: read
+2026-12-01T08:31:26.0463203Z ##[endgroup]
+2026-12-01T08:31:26.0466232Z Secret source: Actions
+2026-12-01T08:31:26.0467251Z Cache mode: write
+2026-12-01T08:31:26.0467935Z Prepare workflow directory
+2026-12-01T08:31:26.1082454Z Prepare all required actions
+2026-12-01T08:31:26.1182983Z Getting action download info
+2026-12-01T08:31:26.5861328Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-12-01T08:31:26.7173586Z Download action repository 'pnpm/action-setup@a8198c4bff370c8506180b035930dea56dbd5288' (SHA:a8198c4bff370c8506180b035930dea56dbd5288)
+2026-12-01T08:31:27.3971103Z Download action repository 'actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f' (SHA:53b83947a5a98c8d113130e565377fae1a50d02f)
+2026-12-01T08:31:27.5331538Z Download action repository 'astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b' (SHA:08807647e7069bb48b6ef5acd8ec9567f424441b)
+2026-12-01T08:31:28.3485304Z Uses: TrillionniumFoundation/hepta-private-ci/.github/workflows/repo-checks.yml@refs/pull/7821/merge (14c6997450924c6ad8fb76d853fb5f0a78da2cc4)
+2026-12-01T08:31:28.3492730Z Complete job name: repo-checks / build-test
+2026-12-01T08:31:28.5256143Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-01T08:31:28.5258344Z with:
+2026-12-01T08:31:28.5259289Z   persist-credentials: false
+2026-12-01T08:31:28.5260572Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T08:31:28.5270313Z   token: ***
+2026-12-01T08:31:28.5271365Z   ssh-strict: true
+2026-12-01T08:31:28.5272321Z   ssh-user: git
+2026-12-01T08:31:28.5273222Z   clean: true
+2026-12-01T08:31:28.5274332Z   sparse-checkout-cone-mode: true
+2026-12-01T08:31:28.5275559Z   fetch-depth: 1
+2026-12-01T08:31:28.5276471Z   fetch-tags: false
+2026-12-01T08:31:28.5277489Z   show-progress: true
+2026-12-01T08:31:28.5278454Z   lfs: false
+2026-12-01T08:31:28.5279380Z   submodules: false
+2026-12-01T08:31:28.5280347Z   set-safe-directory: true
+2026-12-01T08:31:28.5282346Z env:
+2026-12-01T08:31:28.5283435Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:31:28.5284756Z ##[endgroup]
+2026-12-01T08:31:29.0319889Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T08:31:29.0324069Z ##[group]Getting Git version info
+2026-12-01T08:31:29.0325696Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-01T08:31:29.0328123Z [command]/usr/bin/git version
+2026-12-01T08:31:29.0329210Z git version 2.56.1
+2026-12-01T08:31:29.0332685Z ##[endgroup]
+2026-12-01T08:31:29.0353660Z Temporarily overriding HOME='/home/runner/work/_temp/5ac1b852-8c82-4d88-bf05-c9e316ce06e2' before making global git config changes
+2026-12-01T08:31:29.0356898Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T08:31:29.0366833Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:31:29.0495026Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-01T08:31:29.0550195Z ##[group]Initializing the repository
+2026-12-01T08:31:29.0571325Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:31:29.0790530Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-01T08:31:29.0795493Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-01T08:31:29.0800765Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-01T08:31:29.0804014Z hint: call:
+2026-12-01T08:31:29.0805523Z hint:
+2026-12-01T08:31:29.0807243Z hint: 	git config --global init.defaultBranch <name>
+2026-12-01T08:31:29.0809537Z hint:
+2026-12-01T08:31:29.0811542Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-01T08:31:29.0816186Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-01T08:31:29.0817805Z hint:
+2026-12-01T08:31:29.0818744Z hint: 	git branch -m <name>
+2026-12-01T08:31:29.0819796Z hint:
+2026-12-01T08:31:29.0821115Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-01T08:31:29.0823227Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2026-12-01T08:31:29.0833844Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T08:31:29.0939935Z ##[endgroup]
+2026-12-01T08:31:29.0943114Z ##[group]Disabling automatic garbage collection
+2026-12-01T08:31:29.0945888Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-01T08:31:29.1036477Z ##[endgroup]
+2026-12-01T08:31:29.1039931Z ##[group]Setting up auth
+2026-12-01T08:31:29.1042607Z Removing SSH command configuration
+2026-12-01T08:31:29.1046094Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T08:31:29.1115013Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T08:31:29.1802430Z Removing HTTP extra header
+2026-12-01T08:31:29.1806452Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T08:31:29.1846119Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T08:31:29.2384374Z Removing includeIf entries pointing to credentials config files
+2026-12-01T08:31:29.2393089Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T08:31:29.2442535Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T08:31:29.2761764Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-7b904ed4-6763-4241-a3eb-1aafc874ae7e.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-01T08:31:29.2819427Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-7b904ed4-6763-4241-a3eb-1aafc874ae7e.config
+2026-12-01T08:31:29.2871043Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-7b904ed4-6763-4241-a3eb-1aafc874ae7e.config
+2026-12-01T08:31:29.2908730Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-7b904ed4-6763-4241-a3eb-1aafc874ae7e.config
+2026-12-01T08:31:29.2947512Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-7b904ed4-6763-4241-a3eb-1aafc874ae7e.config
+2026-12-01T08:31:29.2986747Z ##[endgroup]
+2026-12-01T08:31:29.2988418Z ##[group]Fetching the repository
+2026-12-01T08:31:29.2997811Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +14c6997450924c6ad8fb76d853fb5f0a78da2cc4:refs/remotes/pull/7821/merge
+2026-12-01T08:31:30.9156337Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T08:31:30.9157204Z  * [new ref]         14c6997450924c6ad8fb76d853fb5f0a78da2cc4 -> pull/7821/merge
+2026-12-01T08:31:30.9167426Z ##[endgroup]
+2026-12-01T08:31:30.9168876Z ##[group]Determining the checkout info
+2026-12-01T08:31:30.9175056Z ##[endgroup]
+2026-12-01T08:31:30.9175810Z [command]/usr/bin/git sparse-checkout disable
+2026-12-01T08:31:30.9240309Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-01T08:31:30.9287004Z ##[group]Checking out the ref
+2026-12-01T08:31:30.9291439Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/7821/merge
+2026-12-01T08:31:31.5728523Z Note: switching to 'refs/remotes/pull/7821/merge'.
+2026-12-01T08:31:31.5729942Z 
+2026-12-01T08:31:31.5731211Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-01T08:31:31.5732257Z changes and commit them, and you can discard any commits you make in this
+2026-12-01T08:31:31.5733444Z state without impacting any branches by switching back to a branch.
+2026-12-01T08:31:31.5734296Z 
+2026-12-01T08:31:31.5734728Z If you want to create a new branch to retain commits you create, you may
+2026-12-01T08:31:31.5735681Z do so (now or later) by using -c with the switch command. Example:
+2026-12-01T08:31:31.5736466Z 
+2026-12-01T08:31:31.5736775Z   git switch -c <new-branch-name>
+2026-12-01T08:31:31.5737155Z 
+2026-12-01T08:31:31.5737484Z Or undo this operation with:
+2026-12-01T08:31:31.5737849Z 
+2026-12-01T08:31:31.5738248Z   git switch -
+2026-12-01T08:31:31.5738598Z 
+2026-12-01T08:31:31.5739113Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-01T08:31:31.5739776Z 
+2026-12-01T08:31:31.5740464Z HEAD is now at 14c6997 Merge fe0f0f58a22e9a96375501eb5b5993bcb9a4cdb5 into 32b0695a0b5b41562eac4a2c3033d7758104d896
+2026-12-01T08:31:31.5750520Z ##[endgroup]
+2026-12-01T08:31:31.5807036Z [command]/usr/bin/git log -1 --format=%H
+2026-12-01T08:31:31.5836504Z 14c6997450924c6ad8fb76d853fb5f0a78da2cc4
+2026-12-01T08:31:31.5849475Z ##[group]Removing auth
+2026-12-01T08:31:31.5850243Z Removing SSH command configuration
+2026-12-01T08:31:31.5852885Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T08:31:31.5887919Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T08:31:31.6259793Z Removing HTTP extra header
+2026-12-01T08:31:31.6260750Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T08:31:31.6301223Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T08:31:31.6730695Z Removing includeIf entries pointing to credentials config files
+2026-12-01T08:31:31.6734354Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T08:31:31.6780772Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-01T08:31:31.6781668Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-01T08:31:31.6782622Z includeif.gitdir:/github/workspace/.git.path
+2026-12-01T08:31:31.6783303Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-01T08:31:31.6792352Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-01T08:31:31.6821057Z /home/runner/work/_temp/git-credentials-7b904ed4-6763-4241-a3eb-1aafc874ae7e.config
+2026-12-01T08:31:31.6834202Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-7b904ed4-6763-4241-a3eb-1aafc874ae7e.config
+2026-12-01T08:31:31.6898060Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-01T08:31:31.6928080Z /home/runner/work/_temp/git-credentials-7b904ed4-6763-4241-a3eb-1aafc874ae7e.config
+2026-12-01T08:31:31.6942425Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-7b904ed4-6763-4241-a3eb-1aafc874ae7e.config
+2026-12-01T08:31:31.6998370Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-01T08:31:31.7032744Z /github/runner_temp/git-credentials-7b904ed4-6763-4241-a3eb-1aafc874ae7e.config
+2026-12-01T08:31:31.7048144Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-7b904ed4-6763-4241-a3eb-1aafc874ae7e.config
+2026-12-01T08:31:31.7163024Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-01T08:31:31.7223018Z /github/runner_temp/git-credentials-7b904ed4-6763-4241-a3eb-1aafc874ae7e.config
+2026-12-01T08:31:31.7236851Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-7b904ed4-6763-4241-a3eb-1aafc874ae7e.config
+2026-12-01T08:31:31.7279243Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T08:31:31.7634538Z Removing credentials config '/home/runner/work/_temp/git-credentials-7b904ed4-6763-4241-a3eb-1aafc874ae7e.config'
+2026-12-01T08:31:31.7646717Z ##[endgroup]
+2026-12-01T08:31:31.8108656Z Prepare all required actions
+2026-12-01T08:31:31.8110007Z Getting action download info
+2026-12-01T08:31:32.0593386Z Download action repository 'facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a' (SHA:1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a)
+2026-12-01T08:31:32.2809042Z Download action repository 'taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532' (SHA:44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-01T08:31:32.8782423Z ##[group]Run ./.github/actions/setup-ci
+2026-12-01T08:31:32.8782730Z env:
+2026-12-01T08:31:32.8783001Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:31:32.8783303Z ##[endgroup]
+2026-12-01T08:31:32.8857313Z ##[start-action display=Configure Dev Drive (Windows);id=__self.__run]
+2026-12-01T08:31:32.8877136Z ##[end-action id=__self.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-01T08:31:32.8879447Z ##[start-action display=Configure CI build root (Unix);id=__self.__run_2]
+2026-12-01T08:31:32.8936271Z ##[group]Run echo "CI_BUILD_ROOT=$HOME/.cache/codex-ci" >> "$GITHUB_ENV"
+2026-12-01T08:31:32.8936873Z [36;1mecho "CI_BUILD_ROOT=$HOME/.cache/codex-ci" >> "$GITHUB_ENV"[0m
+2026-12-01T08:31:32.8965079Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:31:32.8965446Z env:
+2026-12-01T08:31:32.8965705Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:31:32.8965997Z ##[endgroup]
+2026-12-01T08:31:32.9066311Z ##[end-action id=__self.__run_2;outcome=success;conclusion=success;duration_ms=18]
+2026-12-01T08:31:32.9069095Z ##[start-action display=Enable unprivileged user namespaces (Linux);id=__self.__run_3]
+2026-12-01T08:31:32.9096137Z ##[group]Run sudo sysctl -w kernel.unprivileged_userns_clone=1
+2026-12-01T08:31:32.9096618Z [36;1msudo sysctl -w kernel.unprivileged_userns_clone=1[0m
+2026-12-01T08:31:32.9097313Z [36;1mif sudo sysctl -a 2>/dev/null | grep -q '^kernel.apparmor_restrict_unprivileged_userns'; then[0m
+2026-12-01T08:31:32.9097876Z [36;1m  sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0[0m
+2026-12-01T08:31:32.9098227Z [36;1mfi[0m
+2026-12-01T08:31:32.9120144Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:31:32.9120489Z env:
+2026-12-01T08:31:32.9120738Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:31:32.9121063Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:31:32.9121344Z ##[endgroup]
+2026-12-01T08:31:32.9229538Z kernel.unprivileged_userns_clone = 1
+2026-12-01T08:31:32.9344043Z ##[end-action id=__self.__run_3;outcome=success;conclusion=success;duration_ms=27]
+2026-12-01T08:31:32.9346805Z ##[start-action display=Configure CI build paths;id=__self.configure_ci_build_paths]
+2026-12-01T08:31:32.9370545Z ##[group]Run set -euo pipefail
+2026-12-01T08:31:32.9370902Z [36;1mset -euo pipefail[0m
+2026-12-01T08:31:32.9371284Z [36;1m# setup-bazel passes output_base explicitly, so keep both it and the[0m
+2026-12-01T08:31:32.9371788Z [36;1m# user root under the shared build root. Keep these directory names tiny[0m
+2026-12-01T08:31:32.9372283Z [36;1m# on every platform so Windows Bazel paths do not overflow argv or[0m
+2026-12-01T08:31:32.9372674Z [36;1m# confuse test MANIFEST handling.[0m
+2026-12-01T08:31:32.9372975Z [36;1mbazel_output_base="$CI_BUILD_ROOT/o"[0m
+2026-12-01T08:31:32.9373302Z [36;1mbazel_output_user_root="$CI_BUILD_ROOT/b"[0m
+2026-12-01T08:31:32.9373882Z [36;1mbazel_repository_cache="$CI_BUILD_ROOT/bazel-repository-cache"[0m
+2026-12-01T08:31:32.9374524Z [36;1mbazel_repo_contents_cache="$CI_BUILD_ROOT/bazel-repo-contents-cache-$GITHUB_RUN_ID-$GITHUB_JOB"[0m
+2026-12-01T08:31:32.9375037Z [36;1mcargo_target_dir="$CI_BUILD_ROOT/cargo-target"[0m
+2026-12-01T08:31:32.9375365Z [36;1mtmp="$CI_BUILD_ROOT/tmp"[0m
+2026-12-01T08:31:32.9375618Z [36;1m[0m
+2026-12-01T08:31:32.9375843Z [36;1mbuild_dirs=([0m
+2026-12-01T08:31:32.9376090Z [36;1m  "$bazel_output_base"[0m
+2026-12-01T08:31:32.9376362Z [36;1m  "$bazel_output_user_root"[0m
+2026-12-01T08:31:32.9376650Z [36;1m  "$bazel_repository_cache"[0m
+2026-12-01T08:31:32.9377150Z [36;1m  "$bazel_repo_contents_cache"[0m
+2026-12-01T08:31:32.9377434Z [36;1m  "$cargo_target_dir"[0m
+2026-12-01T08:31:32.9377678Z [36;1m  "$tmp"[0m
+2026-12-01T08:31:32.9377892Z [36;1m)[0m
+2026-12-01T08:31:32.9378117Z [36;1mmkdir -p "${build_dirs[@]}"[0m
+2026-12-01T08:31:32.9378479Z [36;1mecho "bazel-output-base=$bazel_output_base" >> "$GITHUB_OUTPUT"[0m
+2026-12-01T08:31:32.9378937Z [36;1mecho "cargo-target-dir=$cargo_target_dir" >> "$GITHUB_OUTPUT"[0m
+2026-12-01T08:31:32.9379279Z [36;1m[0m
+2026-12-01T08:31:32.9379469Z [36;1m{[0m
+2026-12-01T08:31:32.9379716Z [36;1m  echo "CODEX_REPO_ROOT=$GITHUB_WORKSPACE"[0m
+2026-12-01T08:31:32.9380058Z [36;1m  echo "BAZEL_OUTPUT_BASE=$bazel_output_base"[0m
+2026-12-01T08:31:32.9380423Z [36;1m  echo "BAZEL_OUTPUT_USER_ROOT=$bazel_output_user_root"[0m
+2026-12-01T08:31:32.9380816Z [36;1m  echo "BAZEL_REPOSITORY_CACHE=$bazel_repository_cache"[0m
+2026-12-01T08:31:32.9381218Z [36;1m  echo "BAZEL_REPO_CONTENTS_CACHE=$bazel_repo_contents_cache"[0m
+2026-12-01T08:31:32.9381601Z [36;1m  echo "CARGO_TARGET_DIR=$cargo_target_dir"[0m
+2026-12-01T08:31:32.9381909Z [36;1m  echo "TEMP=$tmp"[0m
+2026-12-01T08:31:32.9382156Z [36;1m  echo "TMP=$tmp"[0m
+2026-12-01T08:31:32.9382397Z [36;1m} >> "$GITHUB_ENV"[0m
+2026-12-01T08:31:32.9404497Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:31:32.9404844Z env:
+2026-12-01T08:31:32.9405449Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:31:32.9405884Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:31:32.9406174Z ##[endgroup]
+2026-12-01T08:31:32.9527292Z ##[end-action id=__self.configure_ci_build_paths;outcome=success;conclusion=success;duration_ms=17]
+2026-12-01T08:31:32.9533158Z ##[start-action display=Prefer the Git CLI for Cargo git dependencies;id=__self.__run_4]
+2026-12-01T08:31:32.9562874Z ##[group]Run echo "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"
+2026-12-01T08:31:32.9563376Z [36;1mecho "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"[0m
+2026-12-01T08:31:32.9586752Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:31:32.9587112Z env:
+2026-12-01T08:31:32.9587369Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:31:32.9587687Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:31:32.9588078Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:31:32.9588481Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:31:32.9588834Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:31:32.9589251Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:31:32.9589867Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:31:32.9590412Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:31:32.9590787Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:32.9591072Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:32.9591347Z ##[endgroup]
+2026-12-01T08:31:32.9676639Z ##[end-action id=__self.__run_4;outcome=success;conclusion=success;duration_ms=14]
+2026-12-01T08:31:32.9679253Z ##[start-action display=Install DotSlash;id=__self.__facebook_install-dotslash]
+2026-12-01T08:31:32.9794152Z ##[group]Run facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+2026-12-01T08:31:32.9794591Z env:
+2026-12-01T08:31:32.9794840Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:31:32.9795161Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:31:32.9795550Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:31:32.9795947Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:31:32.9796302Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:31:32.9796740Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:31:32.9797501Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:31:32.9798052Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:31:32.9798401Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:32.9798689Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:32.9798968Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:31:32.9799231Z ##[endgroup]
+2026-12-01T08:31:32.9842153Z ##[start-action display=Run echo platform=ubuntu-22.04.x86_64 >> $GITHUB_OUTPUT;id=__self.__facebook_install-dotslash.configure]
+2026-12-01T08:31:32.9878221Z ##[group]Run echo platform=ubuntu-22.04.x86_64 >> $GITHUB_OUTPUT
+2026-12-01T08:31:32.9878684Z [36;1mecho platform=ubuntu-22.04.x86_64 >> $GITHUB_OUTPUT[0m
+2026-12-01T08:31:32.9882249Z [36;1mecho version=$(curl https://api.github.com/repos/facebook/dotslash/releases/latest --header "authorization: ***" --location --silent --show-error --fail --retry 5 | sed -n 's/^ *"tag_name": *"\(.*\)",$/\1/p') >> $GITHUB_OUTPUT[0m
+2026-12-01T08:31:32.9907705Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:31:32.9908063Z env:
+2026-12-01T08:31:32.9908323Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:31:32.9908659Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:31:32.9909051Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:31:32.9909452Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:31:32.9909801Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:31:32.9910227Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:31:32.9910818Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:31:32.9911351Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:31:32.9911950Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:32.9912238Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:32.9912519Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:31:32.9912787Z ##[endgroup]
+2026-12-01T08:31:33.5222261Z ##[end-action id=__self.__facebook_install-dotslash.configure;outcome=success;conclusion=success;duration_ms=537]
+2026-12-01T08:31:33.5227668Z ##[start-action display=Run mkdir -p "/home/runner/work/_temp/install-dotslash/bin";id=__self.__facebook_install-dotslash.__run]
+2026-12-01T08:31:33.5252870Z ##[group]Run mkdir -p "/home/runner/work/_temp/install-dotslash/bin"
+2026-12-01T08:31:33.5253355Z [36;1mmkdir -p "/home/runner/work/_temp/install-dotslash/bin"[0m
+2026-12-01T08:31:33.5274622Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:31:33.5274981Z env:
+2026-12-01T08:31:33.5275233Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:31:33.5275555Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:31:33.5275961Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:31:33.5276382Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:31:33.5276759Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:31:33.5277178Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:31:33.5277767Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:31:33.5278314Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:31:33.5278667Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:33.5278961Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:33.5279243Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:31:33.5279524Z ##[endgroup]
+2026-12-01T08:31:33.5394347Z ##[end-action id=__self.__facebook_install-dotslash.__run;outcome=success;conclusion=success;duration_ms=16]
+2026-12-01T08:31:33.5400809Z ##[start-action display=Run curl https://github.com/facebook/dotslash/releases/download/v0.5.9/dotslash-ubuntu-22.04.x86_64.v0.5.9.tar.gz \;id=__self.__facebook_install-dotslash.__run_2]
+2026-12-01T08:31:33.5431015Z ##[group]Run curl https://github.com/facebook/dotslash/releases/download/v0.5.9/dotslash-ubuntu-22.04.x86_64.v0.5.9.tar.gz \
+2026-12-01T08:31:33.5432515Z [36;1mcurl https://github.com/facebook/dotslash/releases/download/v0.5.9/dotslash-ubuntu-22.04.x86_64.v0.5.9.tar.gz \[0m
+2026-12-01T08:31:33.5437367Z [36;1m--header "authorization: ***" \[0m
+2026-12-01T08:31:33.5439907Z [36;1m--output "/home/runner/work/_temp/install-dotslash/dotslash.tar.gz" \[0m
+2026-12-01T08:31:33.5440370Z [36;1m--location --silent --show-error --fail --retry 5[0m
+2026-12-01T08:31:33.5466560Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:31:33.5466914Z env:
+2026-12-01T08:31:33.5467166Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:31:33.5467484Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:31:33.5467887Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:31:33.5468289Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:31:33.5468650Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:31:33.5469076Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:31:33.5469655Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:31:33.5470189Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:31:33.5470540Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:33.5470823Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:33.5471101Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:31:33.5471754Z ##[endgroup]
+2026-12-01T08:31:34.0417089Z ##[end-action id=__self.__facebook_install-dotslash.__run_2;outcome=success;conclusion=success;duration_ms=501]
+2026-12-01T08:31:34.0423471Z ##[start-action display=Run tar xvf "/home/runner/work/_temp/install-dotslash/dotslash.tar.gz" -C "/home/runner/work/_temp/install-dotslash/bin/";id=__self.__facebook_install-dotslash.__run_3]
+2026-12-01T08:31:34.0456556Z ##[group]Run tar xvf "/home/runner/work/_temp/install-dotslash/dotslash.tar.gz" -C "/home/runner/work/_temp/install-dotslash/bin/"
+2026-12-01T08:31:34.0492825Z [36;1mtar xvf "/home/runner/work/_temp/install-dotslash/dotslash.tar.gz" -C "/home/runner/work/_temp/install-dotslash/bin/"[0m
+2026-12-01T08:31:34.0517575Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:31:34.0517927Z env:
+2026-12-01T08:31:34.0518175Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:31:34.0518491Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:31:34.0518871Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:31:34.0519273Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:31:34.0519632Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:31:34.0520492Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:31:34.0521285Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:31:34.0521833Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:31:34.0522183Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:34.0522475Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:34.0522763Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:31:34.0523026Z ##[endgroup]
+2026-12-01T08:31:34.0599178Z dotslash
+2026-12-01T08:31:34.0696357Z ##[end-action id=__self.__facebook_install-dotslash.__run_3;outcome=success;conclusion=success;duration_ms=26]
+2026-12-01T08:31:34.0701521Z ##[start-action display=Run tar xvf "/home/runner/work/_temp/install-dotslash/dotslash.tar.gz" -O >"/home/runner/work/_temp/install-dotslash/bin/dotslash.exe" --force-local;id=__self.__facebook_install-dotslash.__run_4]
+2026-12-01T08:31:34.0707034Z ##[end-action id=__self.__facebook_install-dotslash.__run_4;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-01T08:31:34.0710464Z ##[start-action display=Run echo "/home/runner/work/_temp/install-dotslash/bin" >> $GITHUB_PATH;id=__self.__facebook_install-dotslash.__run_5]
+2026-12-01T08:31:34.0731336Z ##[group]Run echo "/home/runner/work/_temp/install-dotslash/bin" >> $GITHUB_PATH
+2026-12-01T08:31:34.0731872Z [36;1mecho "/home/runner/work/_temp/install-dotslash/bin" >> $GITHUB_PATH[0m
+2026-12-01T08:31:34.0751951Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:31:34.0752303Z env:
+2026-12-01T08:31:34.0752543Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:31:34.0752873Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:31:34.0753265Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:31:34.0753862Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:31:34.0754423Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:31:34.0754938Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:31:34.0755557Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:31:34.0756108Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:31:34.0756470Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:34.0756763Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:34.0757042Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:31:34.0757297Z ##[endgroup]
+2026-12-01T08:31:34.0809389Z ##[end-action id=__self.__facebook_install-dotslash.__run_5;outcome=success;conclusion=success;duration_ms=9]
+2026-12-01T08:31:34.0811945Z ##[start-action display=Run dotslash --version;id=__self.__facebook_install-dotslash.__run_6]
+2026-12-01T08:31:34.0831662Z ##[group]Run dotslash --version
+2026-12-01T08:31:34.0831987Z [36;1mdotslash --version[0m
+2026-12-01T08:31:34.0858896Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:31:34.0859524Z env:
+2026-12-01T08:31:34.0859769Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:31:34.0860236Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:31:34.0860666Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:31:34.0861102Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:31:34.0861518Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:31:34.0861989Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:31:34.0862660Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:31:34.0863285Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:31:34.0863628Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:34.0864113Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:34.0864400Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:31:34.0864744Z ##[endgroup]
+2026-12-01T08:31:34.0920162Z DotSlash 0.5.9
+2026-12-01T08:31:34.0928814Z ##[end-action id=__self.__facebook_install-dotslash.__run_6;outcome=success;conclusion=success;duration_ms=11]
+2026-12-01T08:31:34.0944384Z ##[end-action id=__self.__facebook_install-dotslash;outcome=success;conclusion=success;duration_ms=1126]
+2026-12-01T08:31:34.0946846Z ##[start-action display=Install just;id=__self.__taiki-e_install-action]
+2026-12-01T08:31:34.0996918Z ##[group]Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+2026-12-01T08:31:34.0997308Z with:
+2026-12-01T08:31:34.0997521Z   tool: just@1.51.0
+2026-12-01T08:31:34.0997746Z   checksum: true
+2026-12-01T08:31:34.0997969Z   fallback: cargo-binstall
+2026-12-01T08:31:34.0998213Z env:
+2026-12-01T08:31:34.0998443Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:31:34.0998755Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:31:34.0999137Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:31:34.0999555Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:31:34.0999899Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:31:34.1000466Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:31:34.1001068Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:31:34.1001628Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:31:34.1001975Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:34.1002266Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:34.1002554Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:31:34.1002808Z ##[endgroup]
+2026-12-01T08:31:34.1007432Z ##[start-action display=Run set -eu;id=__self.__taiki-e_install-action.__run]
+2026-12-01T08:31:34.1027583Z ##[group]Run set -eu
+2026-12-01T08:31:34.1027889Z [36;1mset -eu[0m
+2026-12-01T08:31:34.1028138Z [36;1mif ! command -v bash >/dev/null; then[0m
+2026-12-01T08:31:34.1028497Z [36;1m  if grep -Eq '^ID=alpine' /etc/os-release; then[0m
+2026-12-01T08:31:34.1028947Z [36;1m    printf '::group::Install packages required for install-action (bash)\n'[0m
+2026-12-01T08:31:34.1029371Z [36;1m    # NB: sync with apk_install in main.sh[0m
+2026-12-01T08:31:34.1029691Z [36;1m    if command -v sudo >/dev/null; then[0m
+2026-12-01T08:31:34.1030007Z [36;1m      sudo apk --no-cache add bash[0m
+2026-12-01T08:31:34.1030327Z [36;1m    elif command -v doas >/dev/null; then[0m
+2026-12-01T08:31:34.1030634Z [36;1m      doas apk --no-cache add bash[0m
+2026-12-01T08:31:34.1030904Z [36;1m    else[0m
+2026-12-01T08:31:34.1031130Z [36;1m      apk --no-cache add bash[0m
+2026-12-01T08:31:34.1031389Z [36;1m    fi[0m
+2026-12-01T08:31:34.1031607Z [36;1m    printf '::endgroup::\n'[0m
+2026-12-01T08:31:34.1031857Z [36;1m  else[0m
+2026-12-01T08:31:34.1032124Z [36;1m    printf '::error::install-action requires bash\n'[0m
+2026-12-01T08:31:34.1032442Z [36;1m    exit 1[0m
+2026-12-01T08:31:34.1032785Z [36;1m  fi[0m
+2026-12-01T08:31:34.1032997Z [36;1mfi[0m
+2026-12-01T08:31:34.1061096Z shell: /usr/bin/sh -e {0}
+2026-12-01T08:31:34.1061368Z env:
+2026-12-01T08:31:34.1061628Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:31:34.1061946Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:31:34.1062331Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:31:34.1062736Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:31:34.1063084Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:31:34.1063509Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:31:34.1064330Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:31:34.1064871Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:31:34.1065222Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:34.1065532Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:34.1065827Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:31:34.1066088Z ##[endgroup]
+2026-12-01T08:31:34.1119166Z ##[end-action id=__self.__taiki-e_install-action.__run;outcome=success;conclusion=success;duration_ms=11]
+2026-12-01T08:31:34.1127714Z ##[start-action display=Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh";id=__self.__taiki-e_install-action.__run_2]
+2026-12-01T08:31:34.1150652Z ##[group]Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"
+2026-12-01T08:31:34.1151144Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-01T08:31:34.1173563Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:31:34.1174185Z env:
+2026-12-01T08:31:34.1174446Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:31:34.1174765Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:31:34.1175151Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:31:34.1175571Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:31:34.1176009Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:31:34.1176799Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:31:34.1177408Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:31:34.1177955Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:31:34.1178301Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:34.1178597Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:34.1178889Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:31:34.1179158Z   INPUT_TOOL: just@1.51.0
+2026-12-01T08:31:34.1179397Z   INPUT_CHECKSUM: true
+2026-12-01T08:31:34.1179637Z   INPUT_FALLBACK: cargo-binstall
+2026-12-01T08:31:34.1182428Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-01T08:31:34.1182685Z   ACTION_USER_AGENT:  ()
+2026-12-01T08:31:34.1182927Z ##[endgroup]
+2026-12-01T08:31:34.1487690Z info: host platform: x86_64_linux
+2026-12-01T08:31:34.1591533Z ##[warning]just@1.51.0 for 'x86_64_linux' is not supported; fallback to cargo-binstall
+2026-12-01T08:31:34.1592314Z info: install-action does not support just@1.51.0; fallback to cargo-binstall
+2026-12-01T08:31:34.1612343Z info: installing cargo-binstall@latest (1.15.11)
+2026-12-01T08:31:34.1994434Z info: downloading https://github.com/cargo-bins/cargo-binstall/releases/download/v1.15.11/cargo-binstall-x86_64-unknown-linux-musl.tgz
+2026-12-01T08:31:34.5955330Z info: verifying sha256 checksum for cargo-binstall-x86_64-unknown-linux-musl.tgz
+2026-12-01T08:31:34.6855482Z info: cargo-binstall installed at /home/runner/.cargo/bin/cargo-binstall
+2026-12-01T08:31:34.6858017Z + cargo-binstall binstall -V
+2026-12-01T08:31:34.6867197Z 1.15.11
+2026-12-01T08:31:34.6970695Z  INFO resolve: Resolving package: 'just@=1.51.0'
+2026-12-01T08:31:36.2687382Z  WARN The package just v1.51.0 (x86_64-unknown-linux-musl) has been downloaded from github.com
+2026-12-01T08:31:36.2688783Z  INFO This will install the following binaries:
+2026-12-01T08:31:36.2689159Z  INFO   - just => /home/runner/.cargo/bin/just
+2026-12-01T08:31:36.2689533Z  INFO Installing binaries...
+2026-12-01T08:31:36.2703492Z  INFO Done in 1.582220645s
+2026-12-01T08:31:36.2724873Z ##[end-action id=__self.__taiki-e_install-action.__run_2;outcome=success;conclusion=success;duration_ms=2159]
+2026-12-01T08:31:36.2733394Z ##[end-action id=__self.__taiki-e_install-action;outcome=success;conclusion=success;duration_ms=2178]
+2026-12-01T08:31:36.2737941Z ##[start-action display=Make DotSlash available in PATH (Unix);id=__self.__run_5]
+2026-12-01T08:31:36.2774848Z ##[group]Run if [[ -w /usr/local/bin ]]; then
+2026-12-01T08:31:36.2775445Z [36;1mif [[ -w /usr/local/bin ]]; then[0m
+2026-12-01T08:31:36.2775969Z [36;1m  cp "$(which dotslash)" /usr/local/bin[0m
+2026-12-01T08:31:36.2776463Z [36;1melse[0m
+2026-12-01T08:31:36.2776889Z [36;1m  sudo cp "$(which dotslash)" /usr/local/bin[0m
+2026-12-01T08:31:36.2777395Z [36;1mfi[0m
+2026-12-01T08:31:36.2810879Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:31:36.2811481Z env:
+2026-12-01T08:31:36.2811918Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:31:36.2812454Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:31:36.2813100Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:31:36.2814017Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:31:36.2814670Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:31:36.2815443Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:31:36.2816546Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:31:36.2817547Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:31:36.2818118Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:36.2818613Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:36.2819132Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:31:36.2819585Z ##[endgroup]
+2026-12-01T08:31:36.2923122Z ##[end-action id=__self.__run_5;outcome=success;conclusion=success;duration_ms=18]
+2026-12-01T08:31:36.2926800Z ##[start-action display=Make DotSlash available in PATH (Windows);id=__self.__run_6]
+2026-12-01T08:31:36.2930628Z ##[end-action id=__self.__run_6;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-01T08:31:36.2932355Z ##[start-action display=Enable Git long paths (Windows);id=__self.__run_7]
+2026-12-01T08:31:36.2936037Z ##[end-action id=__self.__run_7;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-01T08:31:36.3009162Z ##[group]Run python3 .github/scripts/verify_cargo_workspace_manifests.py
+2026-12-01T08:31:36.3009674Z [36;1mpython3 .github/scripts/verify_cargo_workspace_manifests.py[0m
+2026-12-01T08:31:36.3030799Z shell: /usr/bin/bash -e {0}
+2026-12-01T08:31:36.3031081Z env:
+2026-12-01T08:31:36.3031321Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:31:36.3031669Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:31:36.3032069Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:31:36.3032477Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:31:36.3032830Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:31:36.3033249Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:31:36.3034088Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:31:36.3034687Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:31:36.3035036Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:36.3035327Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:36.3035605Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:31:36.3035862Z ##[endgroup]
+2026-12-01T08:31:46.7945700Z ##[group]Run python3 -m unittest discover -s .github/scripts -p 'test_verify_cargo_workspace_manifests.py'
+2026-12-01T08:31:46.7946604Z [36;1mpython3 -m unittest discover -s .github/scripts -p 'test_verify_cargo_workspace_manifests.py'[0m
+2026-12-01T08:31:46.7968379Z shell: /usr/bin/bash -e {0}
+2026-12-01T08:31:46.7968667Z env:
+2026-12-01T08:31:46.7968920Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:31:46.7969240Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:31:46.7969645Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:31:46.7970058Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:31:46.7970409Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:31:46.7970835Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:31:46.7971419Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:31:46.7972018Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:31:46.7972390Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:46.7972682Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:46.7972977Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:31:46.7973240Z ##[endgroup]
+2026-12-01T08:31:48.7429795Z ...........
+2026-12-01T08:31:48.7430295Z ----------------------------------------------------------------------
+2026-12-01T08:31:48.7430719Z Ran 11 tests in 1.801s
+2026-12-01T08:31:48.7430876Z 
+2026-12-01T08:31:48.7431124Z OK
+2026-12-01T08:31:48.7672069Z ##[group]Run python3 scripts/verify_hepta_callers.py self-test
+2026-12-01T08:31:48.7672573Z [36;1mpython3 scripts/verify_hepta_callers.py self-test[0m
+2026-12-01T08:31:48.7672953Z [36;1mpython3 scripts/verify_hepta_callers.py verify[0m
+2026-12-01T08:31:48.7673387Z [36;1mpython3 -m unittest discover -s qa/b4-no-bypass -p 'test_*.py'[0m
+2026-12-01T08:31:48.7674133Z [36;1mpython3 -m unittest discover -s qa/fault-matrix -p 'test_*.py'[0m
+2026-12-01T08:31:48.7674601Z [36;1mpython3 -m unittest discover -s qa/performance -p 'test_*.py'[0m
+2026-12-01T08:31:48.7675099Z [36;1mpython3 -m unittest discover -s qa/vertical-slice -p 'test_*.py'[0m
+2026-12-01T08:31:48.7695983Z shell: /usr/bin/bash -e {0}
+2026-12-01T08:31:48.7696266Z env:
+2026-12-01T08:31:48.7696518Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:31:48.7696840Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:31:48.7697229Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:31:48.7697705Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:31:48.7698060Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:31:48.7698487Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:31:48.7699075Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:31:48.7699611Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:31:48.7699975Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:48.7700266Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:31:48.7700542Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:31:48.7700829Z ##[endgroup]
+2026-12-01T08:31:48.8328848Z {"status": "PASS_HEPTA_CALLER_PROOF_SELF_TEST"}
+2026-12-01T08:33:07.6448907Z {
+2026-12-01T08:33:07.6449414Z   "authorityGranted": false,
+2026-12-01T08:33:07.6449835Z   "boundaries": [
+2026-12-01T08:33:07.6450154Z     {
+2026-12-01T08:33:07.6450521Z       "callPattern": null,
+2026-12-01T08:33:07.6450910Z       "id": "supervisor_authorized_boot",
+2026-12-01T08:33:07.6451359Z       "productCallers": [
+2026-12-01T08:33:07.6451734Z         "codex-rs/hepta-supervisor/src/main.rs"
+2026-12-01T08:33:07.6452129Z       ],
+2026-12-01T08:33:07.6452438Z       "receiverMethods": [],
+2026-12-01T08:33:07.6452814Z       "receiverType": null,
+2026-12-01T08:33:07.6453238Z       "symbol": "run_supervisord_with_grant_verifier"
+2026-12-01T08:33:07.6453664Z     },
+2026-12-01T08:33:07.6454731Z     {
+2026-12-01T08:33:07.6455037Z       "callPattern": null,
+2026-12-01T08:33:07.6455432Z       "id": "memory_production_writer_open",
+2026-12-01T08:33:07.6455916Z       "productCallers": [
+2026-12-01T08:33:07.6456393Z         "codex-rs/hepta-agentd/src/production_writer_host.rs"
+2026-12-01T08:33:07.6456909Z       ],
+2026-12-01T08:33:07.6457223Z       "receiverMethods": [],
+2026-12-01T08:33:07.6457620Z       "receiverType": null,
+2026-12-01T08:33:07.6463266Z       "symbol": "ProductionDurableWriter::open_with_live_verifier"
+2026-12-01T08:33:07.6463869Z     },
+2026-12-01T08:33:07.6464108Z     {
+2026-12-01T08:33:07.6464336Z       "callPattern": null,
+2026-12-01T08:33:07.6464639Z       "id": "cognitive_store_recovery_open",
+2026-12-01T08:33:07.6464969Z       "productCallers": [
+2026-12-01T08:33:07.6465293Z         "codex-rs/hepta-agentd/src/production_writer_host.rs"
+2026-12-01T08:33:07.6465630Z       ],
+2026-12-01T08:33:07.6465849Z       "receiverMethods": [],
+2026-12-01T08:33:07.6466112Z       "receiverType": null,
+2026-12-01T08:33:07.6466455Z       "symbol": "CognitiveStore::open_with_recovery"
+2026-12-01T08:33:07.6466763Z     },
+2026-12-01T08:33:07.6466969Z     {
+2026-12-01T08:33:07.6467246Z       "callPattern": "\\bcognitive_mutation_capability\\s*\\(",
+2026-12-01T08:33:07.6467639Z       "id": "cognitive_production_mutation_capability",
+2026-12-01T08:33:07.6467974Z       "productCallers": [
+2026-12-01T08:33:07.6468274Z         "codex-rs/hepta-agentd/src/production_writer_host.rs"
+2026-12-01T08:33:07.6469089Z       ],
+2026-12-01T08:33:07.6469320Z       "receiverMethods": [],
+2026-12-01T08:33:07.6469597Z       "receiverType": null,
+2026-12-01T08:33:07.6469963Z       "symbol": "ProductionDurableWriter::cognitive_mutation_capability"
+2026-12-01T08:33:07.6470334Z     },
+2026-12-01T08:33:07.6471275Z     {
+2026-12-01T08:33:07.6471519Z       "callPattern": null,
+2026-12-01T08:33:07.6471812Z       "id": "agentd_production_writer_host",
+2026-12-01T08:33:07.6472117Z       "productCallers": [],
+2026-12-01T08:33:07.6472419Z       "receiverMethods": [],
+2026-12-01T08:33:07.6472688Z       "receiverType": null,
+2026-12-01T08:33:07.6472996Z       "symbol": "AgentdProductionWriterHost::open"
+2026-12-01T08:33:07.6473301Z     },
+2026-12-01T08:33:07.6473503Z     {
+2026-12-01T08:33:07.6474246Z       "callPattern": "\\boperations\\s*\\.\\s*attach\\s*\\(",
+2026-12-01T08:33:07.6474657Z       "id": "agentd_production_operation_runtime",
+2026-12-01T08:33:07.6474974Z       "productCallers": [
+2026-12-01T08:33:07.6475274Z         "codex-rs/hepta-agentd/src/runtime.rs"
+2026-12-01T08:33:07.6475574Z       ],
+2026-12-01T08:33:07.6475792Z       "receiverMethods": [],
+2026-12-01T08:33:07.6476066Z       "receiverType": null,
+2026-12-01T08:33:07.6476421Z       "symbol": "AgentdProductionOperationRuntimeConfig::attach"
+2026-12-01T08:33:07.6476774Z     },
+2026-12-01T08:33:07.6476974Z     {
+2026-12-01T08:33:07.6477189Z       "callPattern": null,
+2026-12-01T08:33:07.6477468Z       "id": "learning_artifact_owner_bootstrap",
+2026-12-01T08:33:07.6477986Z       "productCallers": [
+2026-12-01T08:33:07.6478441Z         "codex-rs/hepta-learning-artifacts/src/owner_service.rs"
+2026-12-01T08:33:07.6478858Z       ],
+2026-12-01T08:33:07.6479183Z       "receiverMethods": [],
+2026-12-01T08:33:07.6479440Z       "receiverType": null,
+2026-12-01T08:33:07.6479754Z       "symbol": "LearningArtifactOwnerHost::open"
+2026-12-01T08:33:07.6480070Z     },
+2026-12-01T08:33:07.6480272Z     {
+2026-12-01T08:33:07.6480486Z       "callPattern": null,
+2026-12-01T08:33:07.6480772Z       "id": "learning_artifact_owner_restart",
+2026-12-01T08:33:07.6481070Z       "productCallers": [
+2026-12-01T08:33:07.6481418Z         "codex-rs/hepta-learning-artifacts/src/owner_service.rs"
+2026-12-01T08:33:07.6481758Z       ],
+2026-12-01T08:33:07.6481984Z       "receiverMethods": [],
+2026-12-01T08:33:07.6482255Z       "receiverType": null,
+2026-12-01T08:33:07.6482632Z       "symbol": "LearningArtifactOwnerHost::open_with_required_current_head"
+2026-12-01T08:33:07.6483010Z     },
+2026-12-01T08:33:07.6483556Z     {
+2026-12-01T08:33:07.6484058Z       "callPattern": "\\bcandidate\\s*\\.\\s*with_current\\s*\\(",
+2026-12-01T08:33:07.6484506Z       "id": "learning_artifact_verified_current_view",
+2026-12-01T08:33:07.6484830Z       "productCallers": [
+2026-12-01T08:33:07.6485130Z         "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+2026-12-01T08:33:07.6485528Z         "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs"
+2026-12-01T08:33:07.6485883Z       ],
+2026-12-01T08:33:07.6486107Z       "receiverMethods": [],
+2026-12-01T08:33:07.6486367Z       "receiverType": null,
+2026-12-01T08:33:07.6486690Z       "symbol": "RevalidatingCandidate::with_current"
+2026-12-01T08:33:07.6486989Z     },
+2026-12-01T08:33:07.6487177Z     {
+2026-12-01T08:33:07.6487382Z       "callPattern": null,
+2026-12-01T08:33:07.6487645Z       "id": "provider_effect_coordinator",
+2026-12-01T08:33:07.6487941Z       "productCallers": [],
+2026-12-01T08:33:07.6488201Z       "receiverMethods": [],
+2026-12-01T08:33:07.6488461Z       "receiverType": null,
+2026-12-01T08:33:07.6488769Z       "symbol": "ProviderEffectCoordinator::new"
+2026-12-01T08:33:07.6489070Z     },
+2026-12-01T08:33:07.6489437Z     {
+2026-12-01T08:33:07.6489652Z       "callPattern": null,
+2026-12-01T08:33:07.6489934Z       "id": "http_provider_effect_adapter",
+2026-12-01T08:33:07.6490242Z       "productCallers": [
+2026-12-01T08:33:07.6490562Z         "codex-rs/hepta-agentd/src/automation_effect_host.rs"
+2026-12-01T08:33:07.6490915Z       ],
+2026-12-01T08:33:07.6491386Z       "receiverMethods": [],
+2026-12-01T08:33:07.6491671Z       "receiverType": null,
+2026-12-01T08:33:07.6491972Z       "symbol": "HttpProviderEffectAdapter::new"
+2026-12-01T08:33:07.6492277Z     },
+2026-12-01T08:33:07.6492491Z     {
+2026-12-01T08:33:07.6492732Z       "callPattern": null,
+2026-12-01T08:33:07.6493002Z       "id": "final_use_open_state",
+2026-12-01T08:33:07.6493290Z       "productCallers": [
+2026-12-01T08:33:07.6493612Z         "codex-rs/hepta-agentd/src/automation_effect_host.rs",
+2026-12-01T08:33:07.6494281Z         "codex-rs/hepta-agentd/src/bin/hepta-agentd-browser.rs",
+2026-12-01T08:33:07.6494688Z         "codex-rs/hepta-contracts/src/final_use_control.rs",
+2026-12-01T08:33:07.6495114Z         "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"
+2026-12-01T08:33:07.6495472Z       ],
+2026-12-01T08:33:07.6495691Z       "receiverMethods": [],
+2026-12-01T08:33:07.6495951Z       "receiverType": null,
+2026-12-01T08:33:07.6496332Z       "symbol": "FinalUseAuthority::open_state_dir"
+2026-12-01T08:33:07.6496636Z     },
+2026-12-01T08:33:07.6496835Z     {
+2026-12-01T08:33:07.6497040Z       "callPattern": null,
+2026-12-01T08:33:07.6497296Z       "id": "final_use_claim",
+2026-12-01T08:33:07.6497560Z       "productCallers": [
+2026-12-01T08:33:07.6497859Z         "codex-rs/hepta-agentd/src/browser_servo.rs",
+2026-12-01T08:33:07.6498233Z         "codex-rs/hepta-bao-adapter/src/https_consumer.rs"
+2026-12-01T08:33:07.6498585Z       ],
+2026-12-01T08:33:07.6498806Z       "receiverMethods": [],
+2026-12-01T08:33:07.6499075Z       "receiverType": null,
+2026-12-01T08:33:07.6499338Z       "symbol": "claim_final_use"
+2026-12-01T08:33:07.6499595Z     },
+2026-12-01T08:33:07.6499796Z     {
+2026-12-01T08:33:07.6500019Z       "callPattern": null,
+2026-12-01T08:33:07.6500271Z       "id": "final_use_claim_raw",
+2026-12-01T08:33:07.6500543Z       "productCallers": [
+2026-12-01T08:33:07.6500876Z         "codex-rs/hepta-automation/src/authorized_effect.rs",
+2026-12-01T08:33:07.6501307Z         "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+2026-12-01T08:33:07.6501728Z         "codex-rs/hepta-memory/src/production_writer.rs",
+2026-12-01T08:33:07.6502063Z         "codex-rs/hepta-ndu/src/owner.rs",
+2026-12-01T08:33:07.6502399Z         "codex-rs/hepta-operations/src/durable_store.rs",
+2026-12-01T08:33:07.6502771Z         "codex-rs/hepta-prompt-registry/src/admission.rs",
+2026-12-01T08:33:07.6503145Z         "codex-rs/hepta-prompt-registry/src/durable.rs",
+2026-12-01T08:33:07.6503495Z         "codex-rs/hepta-runtime/src/organs.rs"
+2026-12-01T08:33:07.6504136Z       ],
+2026-12-01T08:33:07.6504389Z       "receiverMethods": [],
+2026-12-01T08:33:07.6504678Z       "receiverType": "FinalUseAuthority",
+2026-12-01T08:33:07.6505008Z       "symbol": "FinalUseAuthority::claim"
+2026-12-01T08:33:07.6505282Z     },
+2026-12-01T08:33:07.6505484Z     {
+2026-12-01T08:33:07.6505700Z       "callPattern": null,
+2026-12-01T08:33:07.6505958Z       "id": "final_use_delivery",
+2026-12-01T08:33:07.6506240Z       "productCallers": [
+2026-12-01T08:33:07.6506534Z         "codex-rs/hepta-bao-adapter/src/https_consumer.rs"
+2026-12-01T08:33:07.6506852Z       ],
+2026-12-01T08:33:07.6507070Z       "receiverMethods": [],
+2026-12-01T08:33:07.6507331Z       "receiverType": null,
+2026-12-01T08:33:07.6507605Z       "symbol": "deliver_final_use"
+2026-12-01T08:33:07.6507877Z     },
+2026-12-01T08:33:07.6508078Z     {
+2026-12-01T08:33:07.6508292Z       "callPattern": null,
+2026-12-01T08:33:07.6508558Z       "id": "final_use_delivery_witness",
+2026-12-01T08:33:07.6508852Z       "productCallers": [],
+2026-12-01T08:33:07.6509117Z       "receiverMethods": [],
+2026-12-01T08:33:07.6509385Z       "receiverType": null,
+2026-12-01T08:33:07.6509662Z       "symbol": "deliver_final_use_with_witness"
+2026-12-01T08:33:07.6509951Z     },
+2026-12-01T08:33:07.6510154Z     {
+2026-12-01T08:33:07.6510385Z       "callPattern": null,
+2026-12-01T08:33:07.6510650Z       "id": "final_use_delivery_raw",
+2026-12-01T08:33:07.6510945Z       "productCallers": [
+2026-12-01T08:33:07.6511392Z         "codex-rs/hepta-memory/src/production_writer.rs",
+2026-12-01T08:33:07.6511758Z         "codex-rs/hepta-ndu/src/owner.rs",
+2026-12-01T08:33:07.6512092Z         "codex-rs/hepta-operations/src/durable_store.rs",
+2026-12-01T08:33:07.6512479Z         "codex-rs/hepta-prompt-registry/src/admission.rs",
+2026-12-01T08:33:07.6512865Z         "codex-rs/hepta-prompt-registry/src/durable.rs",
+2026-12-01T08:33:07.6513220Z         "codex-rs/hepta-runtime/src/organs.rs"
+2026-12-01T08:33:07.6513509Z       ],
+2026-12-01T08:33:07.6513891Z       "receiverMethods": [
+2026-12-01T08:33:07.6514159Z         "with_verified_use",
+2026-12-01T08:33:07.6514431Z         "enter_verified_use"
+2026-12-01T08:33:07.6514680Z       ],
+2026-12-01T08:33:07.6514918Z       "receiverType": "FinalUseAuthority",
+2026-12-01T08:33:07.6515270Z       "symbol": "FinalUseAuthority::with_verified_use"
+2026-12-01T08:33:07.6515567Z     },
+2026-12-01T08:33:07.6515763Z     {
+2026-12-01T08:33:07.6515976Z       "callPattern": null,
+2026-12-01T08:33:07.6516247Z       "id": "final_use_dispatch",
+2026-12-01T08:33:07.6516507Z       "productCallers": [
+2026-12-01T08:33:07.6516791Z         "codex-rs/hepta-agentd/src/browser_servo.rs"
+2026-12-01T08:33:07.6517082Z       ],
+2026-12-01T08:33:07.6517301Z       "receiverMethods": [],
+2026-12-01T08:33:07.6517560Z       "receiverType": null,
+2026-12-01T08:33:07.6517820Z       "symbol": "dispatch_final_use"
+2026-12-01T08:33:07.6518096Z     },
+2026-12-01T08:33:07.6518289Z     {
+2026-12-01T08:33:07.6518502Z       "callPattern": null,
+2026-12-01T08:33:07.6518769Z       "id": "final_use_dispatch_witness",
+2026-12-01T08:33:07.6519077Z       "productCallers": [],
+2026-12-01T08:33:07.6519339Z       "receiverMethods": [],
+2026-12-01T08:33:07.6519591Z       "receiverType": null,
+2026-12-01T08:33:07.6519877Z       "symbol": "dispatch_final_use_with_witness"
+2026-12-01T08:33:07.6520167Z     },
+2026-12-01T08:33:07.6520368Z     {
+2026-12-01T08:33:07.6520660Z       "callPattern": "authority\\s*\\.\\s*with_dispatch_boundary\\s*\\(",
+2026-12-01T08:33:07.6521035Z       "id": "final_use_dispatch_raw",
+2026-12-01T08:33:07.6521307Z       "productCallers": [],
+2026-12-01T08:33:07.6521558Z       "receiverMethods": [],
+2026-12-01T08:33:07.6521812Z       "receiverType": null,
+2026-12-01T08:33:07.6522135Z       "symbol": "FinalUseAuthority::with_dispatch_boundary"
+2026-12-01T08:33:07.6522452Z     },
+2026-12-01T08:33:07.6522647Z     {
+2026-12-01T08:33:07.6522929Z       "callPattern": "authority\\s*\\.\\s*update_revocations\\s*\\(",
+2026-12-01T08:33:07.6523456Z       "id": "final_use_revocation_update",
+2026-12-01T08:33:07.6523887Z       "productCallers": [
+2026-12-01T08:33:07.6524330Z         "codex-rs/hepta-agentd/src/automation_effect_host.rs",
+2026-12-01T08:33:07.6524760Z         "codex-rs/hepta-contracts/src/final_use_control.rs",
+2026-12-01T08:33:07.6525174Z         "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"
+2026-12-01T08:33:07.6525534Z       ],
+2026-12-01T08:33:07.6525758Z       "receiverMethods": [],
+2026-12-01T08:33:07.6526018Z       "receiverType": null,
+2026-12-01T08:33:07.6526348Z       "symbol": "FinalUseAuthority::update_revocations"
+2026-12-01T08:33:07.6526654Z     },
+2026-12-01T08:33:07.6526859Z     {
+2026-12-01T08:33:07.6527066Z       "callPattern": null,
+2026-12-01T08:33:07.6527312Z       "id": "final_use_approval_trust",
+2026-12-01T08:33:07.6527593Z       "productCallers": [],
+2026-12-01T08:33:07.6527847Z       "receiverMethods": [],
+2026-12-01T08:33:07.6528110Z       "receiverType": null,
+2026-12-01T08:33:07.6528410Z       "symbol": "FinalUseApprovalVerifier::new"
+2026-12-01T08:33:07.6528719Z     },
+2026-12-01T08:33:07.6528917Z     {
+2026-12-01T08:33:07.6529194Z       "callPattern": "approval_verifier\\s*\\.\\s*verify\\s*\\(",
+2026-12-01T08:33:07.6529552Z       "id": "final_use_approval_verify",
+2026-12-01T08:33:07.6529841Z       "productCallers": [
+2026-12-01T08:33:07.6530139Z         "codex-rs/hepta-bao-adapter/src/final_use_host.rs"
+2026-12-01T08:33:07.6530447Z       ],
+2026-12-01T08:33:07.6530823Z       "receiverMethods": [],
+2026-12-01T08:33:07.6531092Z       "receiverType": null,
+2026-12-01T08:33:07.6531383Z       "symbol": "FinalUseApprovalVerifier::verify"
+2026-12-01T08:33:07.6531691Z     },
+2026-12-01T08:33:07.6531915Z     {
+2026-12-01T08:33:07.6532132Z       "callPattern": null,
+2026-12-01T08:33:07.6532413Z       "id": "final_use_revocation_feed_trust",
+2026-12-01T08:33:07.6532712Z       "productCallers": [
+2026-12-01T08:33:07.6532994Z         "codex-rs/hepta-matrixd/src/final_use.rs"
+2026-12-01T08:33:07.6533288Z       ],
+2026-12-01T08:33:07.6533505Z       "receiverMethods": [],
+2026-12-01T08:33:07.6533967Z       "receiverType": null,
+2026-12-01T08:33:07.6534339Z       "symbol": "FinalUseRevocationFeedVerifier::new"
+2026-12-01T08:33:07.6534658Z     },
+2026-12-01T08:33:07.6534866Z     {
+2026-12-01T08:33:07.6535220Z       "callPattern": "revocation_verifier\\s*\\.\\s*open_authority_from_feed\\s*\\(",
+2026-12-01T08:33:07.6535683Z       "id": "final_use_revocation_feed_open_authority",
+2026-12-01T08:33:07.6536019Z       "productCallers": [
+2026-12-01T08:33:07.6536305Z         "codex-rs/hepta-matrixd/src/final_use.rs"
+2026-12-01T08:33:07.6536596Z       ],
+2026-12-01T08:33:07.6536810Z       "receiverMethods": [],
+2026-12-01T08:33:07.6537064Z       "receiverType": null,
+2026-12-01T08:33:07.6537413Z       "symbol": "FinalUseRevocationFeedVerifier::open_authority_from_feed"
+2026-12-01T08:33:07.6537788Z     },
+2026-12-01T08:33:07.6537987Z     {
+2026-12-01T08:33:07.6538337Z       "callPattern": "revocation_verifier\\s*\\.\\s*refresh_authority_from_feed\\s*\\(",
+2026-12-01T08:33:07.6538797Z       "id": "final_use_revocation_feed_refresh_authority",
+2026-12-01T08:33:07.6539125Z       "productCallers": [
+2026-12-01T08:33:07.6539397Z         "codex-rs/hepta-matrixd/src/final_use.rs"
+2026-12-01T08:33:07.6539674Z       ],
+2026-12-01T08:33:07.6539883Z       "receiverMethods": [],
+2026-12-01T08:33:07.6540134Z       "receiverType": null,
+2026-12-01T08:33:07.6540504Z       "symbol": "FinalUseRevocationFeedVerifier::refresh_authority_from_feed"
+2026-12-01T08:33:07.6540878Z     },
+2026-12-01T08:33:07.6541081Z     {
+2026-12-01T08:33:07.6541355Z       "callPattern": "revocation_verifier\\s*\\.\\s*apply\\s*\\(",
+2026-12-01T08:33:07.6541732Z       "id": "final_use_revocation_feed_apply",
+2026-12-01T08:33:07.6542027Z       "productCallers": [
+2026-12-01T08:33:07.6542324Z         "codex-rs/hepta-bao-adapter/src/final_use_host.rs"
+2026-12-01T08:33:07.6542628Z       ],
+2026-12-01T08:33:07.6542837Z       "receiverMethods": [],
+2026-12-01T08:33:07.6543252Z       "receiverType": null,
+2026-12-01T08:33:07.6543552Z       "symbol": "FinalUseRevocationFeedVerifier::apply"
+2026-12-01T08:33:07.6544084Z     },
+2026-12-01T08:33:07.6544283Z     {
+2026-12-01T08:33:07.6544498Z       "callPattern": null,
+2026-12-01T08:33:07.6544800Z       "id": "final_use_revocation_convergence_trust",
+2026-12-01T08:33:07.6545117Z       "productCallers": [],
+2026-12-01T08:33:07.6545382Z       "receiverMethods": [],
+2026-12-01T08:33:07.6545648Z       "receiverType": null,
+2026-12-01T08:33:07.6545989Z       "symbol": "FinalUseRevocationConvergenceVerifier::new"
+2026-12-01T08:33:07.6546322Z     },
+2026-12-01T08:33:07.6546524Z     {
+2026-12-01T08:33:07.6546806Z       "callPattern": "convergence_verifier\\s*\\.\\s*verify\\s*\\(",
+2026-12-01T08:33:07.6547196Z       "id": "final_use_revocation_convergence_verify",
+2026-12-01T08:33:07.6547513Z       "productCallers": [
+2026-12-01T08:33:07.6547812Z         "codex-rs/hepta-fleet/src/revocation_control.rs"
+2026-12-01T08:33:07.6548137Z       ],
+2026-12-01T08:33:07.6548360Z       "receiverMethods": [],
+2026-12-01T08:33:07.6548609Z       "receiverType": null,
+2026-12-01T08:33:07.6548977Z       "symbol": "FinalUseRevocationConvergenceVerifier::verify"
+2026-12-01T08:33:07.6549318Z     },
+2026-12-01T08:33:07.6549516Z     {
+2026-12-01T08:33:07.6549746Z       "callPattern": "\\.\\s*consume_kv_v2\\s*\\(",
+2026-12-01T08:33:07.6550058Z       "id": "bao_final_use_consumer",
+2026-12-01T08:33:07.6550335Z       "productCallers": [],
+2026-12-01T08:33:07.6550714Z       "receiverMethods": [],
+2026-12-01T08:33:07.6551002Z       "receiverType": null,
+2026-12-01T08:33:07.6551274Z       "symbol": "BaoClient::consume_kv_v2"
+2026-12-01T08:33:07.6551552Z     },
+2026-12-01T08:33:07.6551749Z     {
+2026-12-01T08:33:07.6551965Z       "callPattern": null,
+2026-12-01T08:33:07.6552231Z       "id": "bao_registered_consumer_new",
+2026-12-01T08:33:07.6552524Z       "productCallers": [],
+2026-12-01T08:33:07.6552794Z       "receiverMethods": [],
+2026-12-01T08:33:07.6553067Z       "receiverType": null,
+2026-12-01T08:33:07.6553351Z       "symbol": "RegisteredBaoConsumer::new"
+2026-12-01T08:33:07.6553632Z     },
+2026-12-01T08:33:07.6553991Z     {
+2026-12-01T08:33:07.6554224Z       "callPattern": null,
+2026-12-01T08:33:07.6554488Z       "id": "bao_final_use_host_new",
+2026-12-01T08:33:07.6554785Z       "productCallers": [],
+2026-12-01T08:33:07.6555047Z       "receiverMethods": [],
+2026-12-01T08:33:07.6555312Z       "receiverType": null,
+2026-12-01T08:33:07.6555591Z       "symbol": "BaoFinalUseHost::new"
+2026-12-01T08:33:07.6555867Z     },
+2026-12-01T08:33:07.6556073Z     {
+2026-12-01T08:33:07.6556342Z       "callPattern": "\\.\\s*apply_revocation_update\\s*\\(",
+2026-12-01T08:33:07.6556705Z       "id": "bao_registered_revocation_update",
+2026-12-01T08:33:07.6557018Z       "productCallers": [],
+2026-12-01T08:33:07.6557292Z       "receiverMethods": [],
+2026-12-01T08:33:07.6557561Z       "receiverType": null,
+2026-12-01T08:33:07.6557867Z       "symbol": "BaoFinalUseHost::apply_revocation_update"
+2026-12-01T08:33:07.6558187Z     },
+2026-12-01T08:33:07.6558382Z     {
+2026-12-01T08:33:07.6558785Z       "callPattern": "(?:bao_host|final_use_host|BaoFinalUseHost)\\s*(?:\\.|::)\\s*consume_kv_v2\\s*\\(",
+2026-12-01T08:33:07.6559259Z       "id": "bao_registered_final_use_host",
+2026-12-01T08:33:07.6559552Z       "productCallers": [],
+2026-12-01T08:33:07.6559818Z       "receiverMethods": [],
+2026-12-01T08:33:07.6560099Z       "receiverType": null,
+2026-12-01T08:33:07.6560391Z       "symbol": "BaoFinalUseHost::consume_kv_v2"
+2026-12-01T08:33:07.6560690Z     },
+2026-12-01T08:33:07.6560888Z     {
+2026-12-01T08:33:07.6561105Z       "callPattern": null,
+2026-12-01T08:33:07.6561378Z       "id": "authority_lease_open_state",
+2026-12-01T08:33:07.6561680Z       "productCallers": [],
+2026-12-01T08:33:07.6561940Z       "receiverMethods": [],
+2026-12-01T08:33:07.6562201Z       "receiverType": null,
+2026-12-01T08:33:07.6562509Z       "symbol": "AuthorityLeaseRegistry::open_state_dir"
+2026-12-01T08:33:07.6562828Z     },
+2026-12-01T08:33:07.6563164Z     {
+2026-12-01T08:33:07.6563388Z       "callPattern": null,
+2026-12-01T08:33:07.6563657Z       "id": "authority_lease_put",
+2026-12-01T08:33:07.6564103Z       "productCallers": [],
+2026-12-01T08:33:07.6564378Z       "receiverMethods": [],
+2026-12-01T08:33:07.6564647Z       "receiverType": null,
+2026-12-01T08:33:07.6564970Z       "symbol": "AuthorityLeaseRegistry::put_lease"
+2026-12-01T08:33:07.6565284Z     },
+2026-12-01T08:33:07.6565490Z     {
+2026-12-01T08:33:07.6565711Z       "callPattern": null,
+2026-12-01T08:33:07.6565976Z       "id": "authority_lease_revoke",
+2026-12-01T08:33:07.6566271Z       "productCallers": [],
+2026-12-01T08:33:07.6566528Z       "receiverMethods": [],
+2026-12-01T08:33:07.6566793Z       "receiverType": null,
+2026-12-01T08:33:07.6567073Z       "symbol": "AuthorityLeaseRegistry::revoke"
+2026-12-01T08:33:07.6567360Z     },
+2026-12-01T08:33:07.6567556Z     {
+2026-12-01T08:33:07.6567784Z       "callPattern": null,
+2026-12-01T08:33:07.6568045Z       "id": "authority_lease_prune",
+2026-12-01T08:33:07.6568327Z       "productCallers": [],
+2026-12-01T08:33:07.6568581Z       "receiverMethods": [],
+2026-12-01T08:33:07.6568837Z       "receiverType": null,
+2026-12-01T08:33:07.6569153Z       "symbol": "AuthorityLeaseRegistry::prune_expired_leases"
+2026-12-01T08:33:07.6569475Z     },
+2026-12-01T08:33:07.6569674Z     {
+2026-12-01T08:33:07.6569874Z       "callPattern": null,
+2026-12-01T08:33:07.6570129Z       "id": "authority_lease_epoch_advance",
+2026-12-01T08:33:07.6570639Z       "productCallers": [],
+2026-12-01T08:33:07.6570916Z       "receiverMethods": [],
+2026-12-01T08:33:07.6571169Z       "receiverType": null,
+2026-12-01T08:33:07.6571464Z       "symbol": "AuthorityLeaseRegistry::advance_epoch"
+2026-12-01T08:33:07.6571770Z     },
+2026-12-01T08:33:07.6571967Z     {
+2026-12-01T08:33:07.6572232Z       "callPattern": "\\bverifier\\s*\\.\\s*verify_use\\s*\\(",
+2026-12-01T08:33:07.6572593Z       "id": "authority_lease_verify_use",
+2026-12-01T08:33:07.6572878Z       "productCallers": [
+2026-12-01T08:33:07.6573211Z         "codex-rs/hepta-fleet/src/authority_port.rs"
+2026-12-01T08:33:07.6573504Z       ],
+2026-12-01T08:33:07.6573827Z       "receiverMethods": [],
+2026-12-01T08:33:07.6574167Z       "receiverType": null,
+2026-12-01T08:33:07.6574509Z       "symbol": "AuthorityLeaseVerifier::verify_use"
+2026-12-01T08:33:07.6574806Z     },
+2026-12-01T08:33:07.6575001Z     {
+2026-12-01T08:33:07.6575211Z       "callPattern": null,
+2026-12-01T08:33:07.6575474Z       "id": "authority_lease_delivery",
+2026-12-01T08:33:07.6575756Z       "productCallers": [],
+2026-12-01T08:33:07.6576017Z       "receiverMethods": [],
+2026-12-01T08:33:07.6576273Z       "receiverType": null,
+2026-12-01T08:33:07.6576565Z       "symbol": "AuthorityLeaseVerifier::with_verified_use"
+2026-12-01T08:33:07.6576881Z     },
+2026-12-01T08:33:07.6577080Z     {
+2026-12-01T08:33:07.6577285Z       "callPattern": null,
+2026-12-01T08:33:07.6577558Z       "id": "authority_lease_delivery_witness",
+2026-12-01T08:33:07.6577859Z       "productCallers": [],
+2026-12-01T08:33:07.6578118Z       "receiverMethods": [],
+2026-12-01T08:33:07.6578374Z       "receiverType": null,
+2026-12-01T08:33:07.6578658Z       "symbol": "deliver_authority_lease_with_witness"
+2026-12-01T08:33:07.6578953Z     },
+2026-12-01T08:33:07.6579140Z     {
+2026-12-01T08:33:07.6579345Z       "callPattern": null,
+2026-12-01T08:33:07.6579613Z       "id": "authority_lease_dispatch_raw",
+2026-12-01T08:33:07.6579920Z       "productCallers": [],
+2026-12-01T08:33:07.6580175Z       "receiverMethods": [],
+2026-12-01T08:33:07.6580425Z       "receiverType": null,
+2026-12-01T08:33:07.6580744Z       "symbol": "AuthorityLeaseVerifier::with_dispatch_boundary"
+2026-12-01T08:33:07.6581088Z     },
+2026-12-01T08:33:07.6581313Z     {
+2026-12-01T08:33:07.6581520Z       "callPattern": null,
+2026-12-01T08:33:07.6581785Z       "id": "authority_lease_dispatch_witness",
+2026-12-01T08:33:07.6582078Z       "productCallers": [
+2026-12-01T08:33:07.6582350Z         "codex-rs/hepta-fleet/src/authority_port.rs"
+2026-12-01T08:33:07.6582854Z       ],
+2026-12-01T08:33:07.6583075Z       "receiverMethods": [],
+2026-12-01T08:33:07.6583334Z       "receiverType": null,
+2026-12-01T08:33:07.6583621Z       "symbol": "dispatch_authority_lease_with_witness"
+2026-12-01T08:33:07.6584221Z     },
+2026-12-01T08:33:07.6584415Z     {
+2026-12-01T08:33:07.6584628Z       "callPattern": null,
+2026-12-01T08:33:07.6584900Z       "id": "final_use_async_dispatch_fence",
+2026-12-01T08:33:07.6585194Z       "productCallers": [],
+2026-12-01T08:33:07.6585456Z       "receiverMethods": [],
+2026-12-01T08:33:07.6585715Z       "receiverType": null,
+2026-12-01T08:33:07.6586023Z       "symbol": "FinalUseAuthority::with_verified_use_async"
+2026-12-01T08:33:07.6586332Z     },
+2026-12-01T08:33:07.6586525Z     {
+2026-12-01T08:33:07.6586728Z       "callPattern": null,
+2026-12-01T08:33:07.6587010Z       "id": "automation_taskflow_provider_effect_bridge",
+2026-12-01T08:33:07.6587332Z       "productCallers": [],
+2026-12-01T08:33:07.6587583Z       "receiverMethods": [],
+2026-12-01T08:33:07.6587839Z       "receiverType": null,
+2026-12-01T08:33:07.6588141Z       "symbol": "ProviderEffectTaskFlowDriver::new"
+2026-12-01T08:33:07.6588437Z     },
+2026-12-01T08:33:07.6588632Z     {
+2026-12-01T08:33:07.6588933Z       "callPattern": "\\bauthority\\s*\\.\\s*with_verified_effect\\s*\\(",
+2026-12-01T08:33:07.6589305Z       "id": "final_use_guarded_effect",
+2026-12-01T08:33:07.6589581Z       "productCallers": [
+2026-12-01T08:33:07.6590000Z         "codex-rs/hepta-automation/src/authorized_effect.rs",
+2026-12-01T08:33:07.6590436Z         "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"
+2026-12-01T08:33:07.6590799Z       ],
+2026-12-01T08:33:07.6591023Z       "receiverMethods": [],
+2026-12-01T08:33:07.6591284Z       "receiverType": null,
+2026-12-01T08:33:07.6591586Z       "symbol": "FinalUseAuthority::with_verified_effect"
+2026-12-01T08:33:07.6591907Z     }
+2026-12-01T08:33:07.6592109Z   ],
+2026-12-01T08:33:07.6592337Z   "privilegedInventory": [
+2026-12-01T08:33:07.6592610Z     "agentd_production_operation_runtime",
+2026-12-01T08:33:07.6592906Z     "agentd_production_writer_host",
+2026-12-01T08:33:07.6593188Z     "authority_lease_delivery",
+2026-12-01T08:33:07.6593458Z     "authority_lease_delivery_witness",
+2026-12-01T08:33:07.6593969Z     "authority_lease_dispatch_raw",
+2026-12-01T08:33:07.6594266Z     "authority_lease_dispatch_witness",
+2026-12-01T08:33:07.6594556Z     "authority_lease_epoch_advance",
+2026-12-01T08:33:07.6594843Z     "authority_lease_open_state",
+2026-12-01T08:33:07.6595131Z     "authority_lease_prune",
+2026-12-01T08:33:07.6595392Z     "authority_lease_put",
+2026-12-01T08:33:07.6595665Z     "authority_lease_revoke",
+2026-12-01T08:33:07.6595932Z     "authority_lease_verify_use",
+2026-12-01T08:33:07.6596230Z     "automation_taskflow_provider_effect_bridge",
+2026-12-01T08:33:07.6596542Z     "bao_final_use_consumer",
+2026-12-01T08:33:07.6596805Z     "bao_final_use_host_new",
+2026-12-01T08:33:07.6597063Z     "bao_registered_consumer_new",
+2026-12-01T08:33:07.6597338Z     "bao_registered_final_use_host",
+2026-12-01T08:33:07.6597620Z     "bao_registered_revocation_update",
+2026-12-01T08:33:07.6597920Z     "cognitive_production_mutation_capability",
+2026-12-01T08:33:07.6598222Z     "cognitive_store_recovery_open",
+2026-12-01T08:33:07.6598490Z     "final_use_approval_trust",
+2026-12-01T08:33:07.6598753Z     "final_use_approval_verify",
+2026-12-01T08:33:07.6599023Z     "final_use_async_dispatch_fence",
+2026-12-01T08:33:07.6599294Z     "final_use_claim",
+2026-12-01T08:33:07.6599532Z     "final_use_claim_raw",
+2026-12-01T08:33:07.6599776Z     "final_use_delivery",
+2026-12-01T08:33:07.6600034Z     "final_use_delivery_raw",
+2026-12-01T08:33:07.6600286Z     "final_use_delivery_witness",
+2026-12-01T08:33:07.6600545Z     "final_use_dispatch",
+2026-12-01T08:33:07.6600787Z     "final_use_dispatch_raw",
+2026-12-01T08:33:07.6601040Z     "final_use_dispatch_witness",
+2026-12-01T08:33:07.6601306Z     "final_use_guarded_effect",
+2026-12-01T08:33:07.6601567Z     "final_use_open_state",
+2026-12-01T08:33:07.6601980Z     "final_use_revocation_convergence_trust",
+2026-12-01T08:33:07.6602296Z     "final_use_revocation_convergence_verify",
+2026-12-01T08:33:07.6602613Z     "final_use_revocation_feed_apply",
+2026-12-01T08:33:07.6602918Z     "final_use_revocation_feed_open_authority",
+2026-12-01T08:33:07.6603249Z     "final_use_revocation_feed_refresh_authority",
+2026-12-01T08:33:07.6603568Z     "final_use_revocation_feed_trust",
+2026-12-01T08:33:07.6603982Z     "final_use_revocation_update",
+2026-12-01T08:33:07.6604270Z     "http_provider_effect_adapter",
+2026-12-01T08:33:07.6604562Z     "learning_artifact_owner_bootstrap",
+2026-12-01T08:33:07.6604871Z     "learning_artifact_owner_restart",
+2026-12-01T08:33:07.6605178Z     "learning_artifact_verified_current_view",
+2026-12-01T08:33:07.6605494Z     "memory_production_writer_open",
+2026-12-01T08:33:07.6605787Z     "provider_effect_coordinator",
+2026-12-01T08:33:07.6606076Z     "supervisor_authorized_boot"
+2026-12-01T08:33:07.6606402Z   ],
+2026-12-01T08:33:07.6606679Z   "protectedFiles": [
+2026-12-01T08:33:07.6606963Z     "codex-rs/hepta-supervisor/src/main.rs",
+2026-12-01T08:33:07.6607304Z     "codex-rs/hepta-agentd/src/production_writer_host.rs",
+2026-12-01T08:33:07.6607656Z     "codex-rs/hepta-agentd/src/runtime.rs",
+2026-12-01T08:33:07.6607985Z     "codex-rs/hepta-agentd/src/app_runtime.rs",
+2026-12-01T08:33:07.6608326Z     "codex-rs/ext/hepta-memory/src/cognitive/tools.rs",
+2026-12-01T08:33:07.6608765Z     "codex-rs/hepta-agentd/src/runtime.rs",
+2026-12-01T08:33:07.6609128Z     "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+2026-12-01T08:33:07.6609526Z     "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+2026-12-01T08:33:07.6609897Z     "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+2026-12-01T08:33:07.6610404Z     "codex-rs/hepta-learning-artifacts/src/selection.rs",
+2026-12-01T08:33:07.6610899Z     "codex-rs/model-provider/src/provider_effect.rs",
+2026-12-01T08:33:07.6611380Z     "codex-rs/hepta-contracts/src/final_use.rs",
+2026-12-01T08:33:07.6611920Z     "codex-rs/hepta-contracts/src/final_use_control.rs",
+2026-12-01T08:33:07.6612453Z     "codex-rs/hepta-contracts/src/authority_lease.rs",
+2026-12-01T08:33:07.6613002Z     "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
+2026-12-01T08:33:07.6613616Z     "codex-rs/hepta-bao-adapter/src/final_use_host.rs"
+2026-12-01T08:33:07.6614399Z   ],
+2026-12-01T08:33:07.6614765Z   "rustFilesScanned": 6287,
+2026-12-01T08:33:07.6615123Z   "schema": "hepta.caller-proof-receipt.v2",
+2026-12-01T08:33:07.6615468Z   "status": "PASS_HEPTA_CALLER_CLOSED_SET"
+2026-12-01T08:33:07.6615750Z }
+2026-12-01T08:33:08.5884312Z .................
+2026-12-01T08:33:08.5888866Z ----------------------------------------------------------------------
+2026-12-01T08:33:08.5889295Z Ran 17 tests in 0.854s
+2026-12-01T08:33:08.5889450Z 
+2026-12-01T08:33:08.5889561Z OK
+2026-12-01T08:33:08.6526040Z .....
+2026-12-01T08:33:08.6526470Z ----------------------------------------------------------------------
+2026-12-01T08:33:08.6526900Z Ran 5 tests in 0.000s
+2026-12-01T08:33:08.6527062Z 
+2026-12-01T08:33:08.6527173Z OK
+2026-12-01T08:33:08.7172198Z .....
+2026-12-01T08:33:08.7172681Z ----------------------------------------------------------------------
+2026-12-01T08:33:08.7173067Z Ran 5 tests in 0.001s
+2026-12-01T08:33:08.7173231Z 
+2026-12-01T08:33:08.7173334Z OK
+2026-12-01T08:33:08.7796499Z .....
+2026-12-01T08:33:08.7796990Z ----------------------------------------------------------------------
+2026-12-01T08:33:08.7797415Z Ran 5 tests in 0.000s
+2026-12-01T08:33:08.7797575Z 
+2026-12-01T08:33:08.7797664Z OK
+2026-12-01T08:33:08.7935485Z ##[group]Run python3 .github/scripts/verify_tui_core_boundary.py
+2026-12-01T08:33:08.7935963Z [36;1mpython3 .github/scripts/verify_tui_core_boundary.py[0m
+2026-12-01T08:33:08.7958054Z shell: /usr/bin/bash -e {0}
+2026-12-01T08:33:08.7958340Z env:
+2026-12-01T08:33:08.7958592Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:33:08.7958924Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:33:08.7959517Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:33:08.7959925Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:33:08.7960291Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:33:08.7960724Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:33:08.7961324Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:33:08.7961865Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:33:08.7962280Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:33:08.7962585Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:33:08.7962875Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:33:08.7963140Z ##[endgroup]
+2026-12-01T08:33:09.3654922Z ##[group]Run python3 -m unittest discover -s .github/scripts -p 'test_verify_bazel_clippy_lints.py'
+2026-12-01T08:33:09.3655616Z [36;1mpython3 -m unittest discover -s .github/scripts -p 'test_verify_bazel_clippy_lints.py'[0m
+2026-12-01T08:33:09.3656158Z [36;1mpython3 .github/scripts/verify_bazel_clippy_lints.py[0m
+2026-12-01T08:33:09.3698226Z shell: /usr/bin/bash -e {0}
+2026-12-01T08:33:09.3698529Z env:
+2026-12-01T08:33:09.3698804Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:33:09.3699131Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:33:09.3699526Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:33:09.3699937Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:33:09.3700286Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:33:09.3700709Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:33:09.3702295Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:33:09.3702857Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:33:09.3703217Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:33:09.3703505Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:33:09.3709872Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:33:09.3710148Z ##[endgroup]
+2026-12-01T08:33:09.8775973Z ...
+2026-12-01T08:33:09.8776908Z ----------------------------------------------------------------------
+2026-12-01T08:33:09.8777718Z Ran 3 tests in 0.431s
+2026-12-01T08:33:09.8778085Z 
+2026-12-01T08:33:09.8778587Z OK
+2026-12-01T08:33:09.9441762Z Bazel clippy flags in .bazelrc match codex-rs/Cargo.toml [workspace.lints.clippy].
+2026-12-01T08:33:09.9564513Z ##[group]Run python3 -m unittest discover -s .github/scripts -p 'test_run_bazel*.py'
+2026-12-01T08:33:09.9565344Z [36;1mpython3 -m unittest discover -s .github/scripts -p 'test_run_bazel*.py'[0m
+2026-12-01T08:33:09.9592658Z shell: /usr/bin/bash -e {0}
+2026-12-01T08:33:09.9592966Z env:
+2026-12-01T08:33:09.9593223Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:33:09.9593566Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:33:09.9594245Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:33:09.9594665Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:33:09.9595049Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:33:09.9595486Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:33:09.9596088Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:33:09.9596715Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:33:09.9597078Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:33:09.9597388Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:33:09.9597675Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:33:09.9597955Z ##[endgroup]
+2026-12-01T08:33:12.0065976Z ..................................................
+2026-12-01T08:33:12.0067206Z ----------------------------------------------------------------------
+2026-12-01T08:33:12.0086034Z Ran 50 tests in 1.970s
+2026-12-01T08:33:12.0086927Z 
+2026-12-01T08:33:12.0087541Z OK
+2026-12-01T08:33:12.0307404Z ##[group]Run python3 -m unittest discover -s scripts/codex_package -p 'test_*.py'
+2026-12-01T08:33:12.0308007Z [36;1mpython3 -m unittest discover -s scripts/codex_package -p 'test_*.py'[0m
+2026-12-01T08:33:12.0329895Z shell: /usr/bin/bash -e {0}
+2026-12-01T08:33:12.0330203Z env:
+2026-12-01T08:33:12.0330469Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:33:12.0330811Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:33:12.0331241Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:33:12.0331660Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:33:12.0332017Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:33:12.0332454Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:33:12.0333056Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:33:12.0333861Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:33:12.0334230Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:33:12.0334536Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:33:12.0334839Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:33:12.0335105Z ##[endgroup]
+2026-12-01T08:33:12.1925129Z ...............
+2026-12-01T08:33:12.1925751Z ----------------------------------------------------------------------
+2026-12-01T08:33:12.1926405Z Ran 15 tests in 0.026s
+2026-12-01T08:33:12.1926671Z 
+2026-12-01T08:33:12.1926799Z OK
+2026-12-01T08:33:12.2272576Z ##[group]Run python3 -m unittest discover -s scripts/install -p 'test_*.py'
+2026-12-01T08:33:12.2273242Z [36;1mpython3 -m unittest discover -s scripts/install -p 'test_*.py'[0m
+2026-12-01T08:33:12.2296305Z shell: /usr/bin/bash -e {0}
+2026-12-01T08:33:12.2296629Z env:
+2026-12-01T08:33:12.2296906Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:33:12.2297269Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:33:12.2297690Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:33:12.2298122Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:33:12.2298494Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:33:12.2298936Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:33:12.2299558Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:33:12.2300205Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:33:12.2300568Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:33:12.2300871Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:33:12.2301168Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:33:12.2301447Z ##[endgroup]
+2026-12-01T08:33:14.5518396Z .................
+2026-12-01T08:33:14.5519019Z ----------------------------------------------------------------------
+2026-12-01T08:33:14.5519419Z Ran 17 tests in 2.251s
+2026-12-01T08:33:14.5519586Z 
+2026-12-01T08:33:14.5519698Z OK
+2026-12-01T08:33:14.5753568Z ##[group]Run python3 -m unittest discover -s .github/scripts/macos-signing -p 'test_notarize_with_akv.py'
+2026-12-01T08:33:14.5754663Z [36;1mpython3 -m unittest discover -s .github/scripts/macos-signing -p 'test_notarize_with_akv.py'[0m
+2026-12-01T08:33:14.5777913Z shell: /usr/bin/bash -e {0}
+2026-12-01T08:33:14.5778240Z env:
+2026-12-01T08:33:14.5778518Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:33:14.5778859Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:33:14.5779272Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:33:14.5779704Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:33:14.5780082Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:33:14.5780536Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:33:14.5781389Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:33:14.5782035Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:33:14.5782412Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:33:14.5782719Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:33:14.5783021Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:33:14.5783293Z ##[endgroup]
+2026-12-01T08:33:14.9296103Z .....
+2026-12-01T08:33:14.9296705Z ----------------------------------------------------------------------
+2026-12-01T08:33:14.9297230Z Ran 5 tests in 0.232s
+2026-12-01T08:33:14.9297377Z 
+2026-12-01T08:33:14.9297475Z OK
+2026-12-01T08:33:14.9686212Z ##[group]Run pnpm/action-setup@a8198c4bff370c8506180b035930dea56dbd5288
+2026-12-01T08:33:14.9686800Z with:
+2026-12-01T08:33:14.9687029Z   run_install: false
+2026-12-01T08:33:14.9687267Z   dest: ~/setup-pnpm
+2026-12-01T08:33:14.9687525Z   cache: false
+2026-12-01T08:33:14.9687771Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-01T08:33:14.9688067Z   package_json_file: package.json
+2026-12-01T08:33:14.9688339Z   standalone: false
+2026-12-01T08:33:14.9688552Z env:
+2026-12-01T08:33:14.9688791Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:33:14.9689104Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:33:14.9689510Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:33:14.9689914Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:33:14.9690267Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:33:14.9690699Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:33:14.9691360Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:33:14.9691908Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:33:14.9692266Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:33:14.9692572Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:33:14.9692862Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:33:14.9693126Z ##[endgroup]
+2026-12-01T08:33:15.1533918Z ##[group]Running self-installer...
+2026-12-01T08:33:15.6594274Z (node:4816) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-01T08:33:15.6596034Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T08:33:15.8399573Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-01T08:33:16.2804593Z 
+2026-12-01T08:33:16.2805461Z dependencies:
+2026-12-01T08:33:16.2806182Z + pnpm 10.34.5+sha512.a4ee05f2f73658255bd6a89859c065a45c28a57daefae2c893a168ee2b73168c37b91e83e57ea67654ad03f03031746430e8bce38e362e042605fb8abc80192e
+2026-12-01T08:33:16.2806767Z 
+2026-12-01T08:33:16.2935129Z Packages: +1
+2026-12-01T08:33:16.2971075Z +
+2026-12-01T08:33:16.3699773Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+2026-12-01T08:33:16.3983119Z Done in 1s
+2026-12-01T08:33:16.4217096Z ##[endgroup]
+2026-12-01T08:33:16.4217406Z Installation Completed!
+2026-12-01T08:33:16.4411861Z ##[group]Run actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f
+2026-12-01T08:33:16.4412250Z with:
+2026-12-01T08:33:16.4412470Z   node-version: 22
+2026-12-01T08:33:16.4412722Z   check-latest: false
+2026-12-01T08:33:16.4415693Z   token: ***
+2026-12-01T08:33:16.4415935Z   package-manager-cache: true
+2026-12-01T08:33:16.4416188Z env:
+2026-12-01T08:33:16.4416420Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:33:16.4416737Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:33:16.4417126Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:33:16.4417533Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:33:16.4417890Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:33:16.4418554Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:33:16.4419209Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:33:16.4419779Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:33:16.4420147Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:33:16.4420437Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:33:16.4420716Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:33:16.4421055Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-01T08:33:16.4421359Z ##[endgroup]
+2026-12-01T08:33:16.6769753Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-01T08:33:16.6774047Z ##[group]Environment details
+2026-12-01T08:33:17.2753671Z node: v22.23.5
+2026-12-01T08:33:17.2754329Z npm: 10.9.9
+2026-12-01T08:33:17.2754621Z yarn: 1.22.22
+2026-12-01T08:33:17.2755391Z ##[endgroup]
+2026-12-01T08:33:17.2928927Z ##[group]Run pnpm install --frozen-lockfile
+2026-12-01T08:33:17.2929325Z [36;1mpnpm install --frozen-lockfile[0m
+2026-12-01T08:33:17.2961656Z shell: /usr/bin/bash -e {0}
+2026-12-01T08:33:17.2961984Z env:
+2026-12-01T08:33:17.2962251Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:33:17.2962607Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:33:17.2963019Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:33:17.2963442Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:33:17.2964134Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:33:17.2964579Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:33:17.2965413Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:33:17.2966116Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:33:17.2966592Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:33:17.2966944Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:33:17.2967259Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:33:17.2967627Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-01T08:33:17.2967940Z ##[endgroup]
+2026-12-01T08:33:18.0997658Z Scope: all 4 workspace projects
+2026-12-01T08:33:18.1864331Z Lockfile is up to date, resolution step is skipped
+2026-12-01T08:33:18.3505582Z Packages: +551
+2026-12-01T08:33:18.3506486Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-01T08:33:18.5836094Z Progress: resolved 0, reused 0, downloaded 1, added 0
+2026-12-01T08:33:19.1921677Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-12-01T08:33:19.1954072Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v10
+2026-12-01T08:33:19.1970991Z   Virtual store is at:             node_modules/.pnpm
+2026-12-01T08:33:19.2210372Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install$ npm install
+2026-12-01T08:33:19.5916628Z Progress: resolved 0, reused 0, downloaded 169, added 129
+2026-12-01T08:33:20.5954258Z Progress: resolved 0, reused 0, downloaded 511, added 504
+2026-12-01T08:33:21.5938683Z Progress: resolved 0, reused 0, downloaded 540, added 547
+2026-12-01T08:34:05.0587576Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install: > @modelcontextprotocol/conformance@0.2.0-alpha.10 prepare
+2026-12-01T08:34:05.0590548Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install: > npm run build
+2026-12-01T08:34:05.1881702Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install: > @modelcontextprotocol/conformance@0.2.0-alpha.10 build
+2026-12-01T08:34:05.1885472Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install: > tsdown src/index.ts --minify --clean --target node20 --no-fixed-extension
+2026-12-01T08:34:05.3090137Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install: [34mℹ[39m [34mtsdown v0.21.10[39m powered by [38;2;255;126;23mrolldown v1.0.0-rc.17[39m
+2026-12-01T08:34:05.3462279Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install: [34mℹ[39m config file: [4m/home/runner/setup-pnpm/node_modules/.bin/store/v10/tmp/_tmp_4861_99f25735f0ffec0cdeb367be00fc5251/package.json[24m 
+2026-12-01T08:34:05.3479631Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install: [34mℹ[39m entry: [34msrc/index.ts[39m
+2026-12-01T08:34:05.3482881Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install: [34mℹ[39m target: [34mnode20[39m
+2026-12-01T08:34:05.3485268Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
+2026-12-01T08:34:05.3492370Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install: [34mℹ[39m Build start
+2026-12-01T08:34:05.5125829Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install: [34mℹ[39m Granting execute permission to [4mdist/index.js[24m
+2026-12-01T08:34:05.5367070Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install: [34mℹ[39m [2mdist/[22m[1mindex.js[22m  [2m779.70 kB[22m [2m│ gzip: 154.94 kB[22m
+2026-12-01T08:34:05.5368523Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install: [34mℹ[39m 1 files, total: 779.70 kB
+2026-12-01T08:34:05.5395874Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install: [32m✔[39m Build complete in [32m185ms[39m
+2026-12-01T08:34:05.5595139Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install: added 300 packages, and audited 301 packages in 46s
+2026-12-01T08:34:05.5596503Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install: 97 packages are looking for funding
+2026-12-01T08:34:05.5597508Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install:   run `npm fund` for details
+2026-12-01T08:34:05.7912898Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install: 29 vulnerabilities (1 low, 13 moderate, 13 high, 2 critical)
+2026-12-01T08:34:05.7914226Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install: To address all issues, run:
+2026-12-01T08:34:05.7915155Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install:   npm audit fix
+2026-12-01T08:34:05.7916006Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install: Run `npm audit` for details.
+2026-12-01T08:34:05.8417826Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-install: Done
+2026-12-01T08:34:05.8425387Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-run-prepack$ npm run prepack
+2026-12-01T08:34:05.9671654Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-run-prepack: > @modelcontextprotocol/conformance@0.2.0-alpha.10 prepack
+2026-12-01T08:34:05.9672438Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-run-prepack: > npm run build
+2026-12-01T08:34:06.0879959Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-run-prepack: > @modelcontextprotocol/conformance@0.2.0-alpha.10 build
+2026-12-01T08:34:06.0881355Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-run-prepack: > tsdown src/index.ts --minify --clean --target node20 --no-fixed-extension
+2026-12-01T08:34:06.2086616Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-run-prepack: [34mℹ[39m [34mtsdown v0.21.10[39m powered by [38;2;255;126;23mrolldown v1.0.0-rc.17[39m
+2026-12-01T08:34:06.2374452Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-run-prepack: [34mℹ[39m config file: [4m/home/runner/setup-pnpm/node_modules/.bin/store/v10/tmp/_tmp_4861_99f25735f0ffec0cdeb367be00fc5251/package.json[24m 
+2026-12-01T08:34:06.2399455Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-run-prepack: [34mℹ[39m entry: [34msrc/index.ts[39m
+2026-12-01T08:34:06.2404705Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-run-prepack: [34mℹ[39m target: [34mnode20[39m
+2026-12-01T08:34:06.2406371Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-run-prepack: [34mℹ[39m tsconfig: [34mtsconfig.json[39m
+2026-12-01T08:34:06.2414191Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-run-prepack: [34mℹ[39m Build start
+2026-12-01T08:34:06.2487765Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-run-prepack: [34mℹ[39m Cleaning 1 files
+2026-12-01T08:34:06.4125153Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-run-prepack: [34mℹ[39m Granting execute permission to [4mdist/index.js[24m
+2026-12-01T08:34:06.4411379Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-run-prepack: [34mℹ[39m [2mdist/[22m[1mindex.js[22m  [2m779.70 kB[22m [2m│ gzip: 154.94 kB[22m
+2026-12-01T08:34:06.4412945Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-run-prepack: [34mℹ[39m 1 files, total: 779.70 kB
+2026-12-01T08:34:06.4440510Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-run-prepack: [32m✔[39m Build complete in [32m198ms[39m
+2026-12-01T08:34:06.4679368Z ...4861_99f25735f0ffec0cdeb367be00fc5251 npm-run-prepack: Done
+2026-12-01T08:34:06.8066387Z Progress: resolved 0, reused 0, downloaded 541, added 547
+2026-12-01T08:34:06.9160369Z Progress: resolved 0, reused 0, downloaded 541, added 551, done
+2026-12-01T08:34:07.0702458Z 
+2026-12-01T08:34:07.1360071Z sdk/typescript prepare$ pnpm run build
+2026-12-01T08:34:07.6140005Z sdk/typescript prepare: > @openai/codex-sdk@0.0.0-dev build /home/runner/work/hepta-private-ci/hepta-private-ci/sdk/typescript
+2026-12-01T08:34:07.6141442Z sdk/typescript prepare: > tsup
+2026-12-01T08:34:07.9989788Z sdk/typescript prepare: [34mCLI[39m Building entry: src/index.ts
+2026-12-01T08:34:07.9991693Z sdk/typescript prepare: [34mCLI[39m Using tsconfig: tsconfig.json
+2026-12-01T08:34:07.9993162Z sdk/typescript prepare: [34mCLI[39m tsup v8.5.0
+2026-12-01T08:34:07.9995129Z sdk/typescript prepare: [34mCLI[39m Using tsup config: /home/runner/work/hepta-private-ci/hepta-private-ci/sdk/typescript/tsup.config.ts
+2026-12-01T08:34:08.0044335Z sdk/typescript prepare: [34mCLI[39m Target: node18
+2026-12-01T08:34:08.0065653Z sdk/typescript prepare: [34mCLI[39m Cleaning output folder
+2026-12-01T08:34:08.0078926Z sdk/typescript prepare: [34mESM[39m Build start
+2026-12-01T08:34:08.0278108Z sdk/typescript prepare: [32mESM[39m [1mdist/index.js     [22m[32m16.69 KB[39m
+2026-12-01T08:34:08.0279554Z sdk/typescript prepare: [32mESM[39m [1mdist/index.js.map [22m[32m33.13 KB[39m
+2026-12-01T08:34:08.0280396Z sdk/typescript prepare: [32mESM[39m ⚡️ Build success in 19ms
+2026-12-01T08:34:08.3490527Z sdk/typescript prepare: [34mDTS[39m Build start
+2026-12-01T08:34:09.7207954Z sdk/typescript prepare: [32mDTS[39m ⚡️ Build success in 1372ms
+2026-12-01T08:34:09.7235986Z sdk/typescript prepare: [32mDTS[39m [1mdist/index.d.ts [22m[32m10.11 KB[39m
+2026-12-01T08:34:09.7592412Z sdk/typescript prepare: Done
+2026-12-01T08:34:09.7776989Z Done in 52.4s using pnpm v10.34.5
+2026-12-01T08:34:09.8075922Z ##[group]Run ./scripts/asciicheck.py README.md
+2026-12-01T08:34:09.8076559Z [36;1m./scripts/asciicheck.py README.md[0m
+2026-12-01T08:34:09.8100751Z shell: /usr/bin/bash -e {0}
+2026-12-01T08:34:09.8101039Z env:
+2026-12-01T08:34:09.8101294Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:34:09.8101631Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:34:09.8102023Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:34:09.8102429Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:34:09.8102806Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:34:09.8103232Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:34:09.8104123Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:34:09.8104680Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:34:09.8105115Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:34:09.8105412Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:34:09.8105703Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:34:09.8106028Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-01T08:34:09.8106337Z ##[endgroup]
+2026-12-01T08:34:09.8733072Z ##[group]Run python3 scripts/readme_toc.py README.md
+2026-12-01T08:34:09.8733489Z [36;1mpython3 scripts/readme_toc.py README.md[0m
+2026-12-01T08:34:09.8754765Z shell: /usr/bin/bash -e {0}
+2026-12-01T08:34:09.8755040Z env:
+2026-12-01T08:34:09.8755290Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:34:09.8755635Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:34:09.8756215Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:34:09.8756630Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:34:09.8756995Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:34:09.8757426Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:34:09.8758031Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:34:09.8758566Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:34:09.8758971Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:34:09.8759263Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:34:09.8759565Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:34:09.8759890Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-01T08:34:09.8760196Z ##[endgroup]
+2026-12-01T08:34:09.9248052Z Note: Skipping ToC check; no markers found in README.md.
+2026-12-01T08:34:09.9434305Z ##[group]Run astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b
+2026-12-01T08:34:09.9434699Z with:
+2026-12-01T08:34:09.9434928Z   version: 0.11.3
+2026-12-01T08:34:09.9435177Z   activate-environment: false
+2026-12-01T08:34:09.9435441Z   no-project: false
+2026-12-01T08:34:09.9435771Z   working-directory: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:34:09.9438632Z   github-token: ***
+2026-12-01T08:34:09.9438864Z   enable-cache: auto
+2026-12-01T08:34:09.9439418Z   cache-dependency-glob: **/*requirements*.txt
+**/*requirements*.in
+**/*constraints*.txt
+**/*constraints*.in
+**/pyproject.toml
+**/uv.lock
+**/*.py.lock
+
+2026-12-01T08:34:09.9440006Z   restore-cache: true
+2026-12-01T08:34:09.9440228Z   save-cache: true
+2026-12-01T08:34:09.9440448Z   prune-cache: true
+2026-12-01T08:34:09.9440674Z   cache-python: false
+2026-12-01T08:34:09.9440929Z   ignore-nothing-to-cache: false
+2026-12-01T08:34:09.9441194Z   ignore-empty-workdir: false
+2026-12-01T08:34:09.9441511Z   add-problem-matchers: true
+2026-12-01T08:34:09.9441789Z   resolution-strategy: highest
+2026-12-01T08:34:09.9442029Z env:
+2026-12-01T08:34:09.9442258Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:34:09.9442566Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:34:09.9442948Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:34:09.9443351Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:34:09.9443890Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:34:09.9444355Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:34:09.9444948Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:34:09.9445486Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:34:09.9445845Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:34:09.9446136Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:34:09.9446433Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:34:09.9446769Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-01T08:34:09.9447073Z ##[endgroup]
+2026-12-01T08:34:10.1854241Z Fetching manifest data from https://raw.githubusercontent.com/astral-sh/versions/main/v1/uv.ndjson ...
+2026-12-01T08:34:10.2779976Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.11.3/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-12-01T08:34:10.7387484Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/a2ca64b2-8f33-4a92-9dd4-6485dca7deff -f /home/runner/work/_temp/ec0dee52-cb5e-4ded-8da9-828915898244
+2026-12-01T08:34:11.0489451Z Added /home/runner/.local/bin to the path
+2026-12-01T08:34:11.0492461Z Added /opt/hostedtoolcache/uv/0.11.3/x86_64 to the path
+2026-12-01T08:34:11.0494248Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-12-01T08:34:11.0494740Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-12-01T08:34:11.0502326Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+2026-12-01T08:34:11.0503038Z Successfully installed uv version 0.11.3
+2026-12-01T08:34:11.1858236Z Searching files using cache dependency glob: /home/runner/work/hepta-private-ci/hepta-private-ci/**/*requirements*.txt,/home/runner/work/hepta-private-ci/hepta-private-ci/**/*requirements*.in,/home/runner/work/hepta-private-ci/hepta-private-ci/**/*constraints*.txt,/home/runner/work/hepta-private-ci/hepta-private-ci/**/*constraints*.in,/home/runner/work/hepta-private-ci/hepta-private-ci/**/pyproject.toml,/home/runner/work/hepta-private-ci/hepta-private-ci/**/uv.lock,/home/runner/work/hepta-private-ci/hepta-private-ci/**/*.py.lock
+2026-12-01T08:34:11.9970618Z /home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/third_party/rmcp-3.9.0-time/tests/test_with_python/pyproject.toml
+2026-12-01T08:34:14.4110246Z /home/runner/work/hepta-private-ci/hepta-private-ci/scripts/codex_package/smoke_tests/pyproject.toml
+2026-12-01T08:34:14.4125784Z /home/runner/work/hepta-private-ci/hepta-private-ci/scripts/codex_package/smoke_tests/uv.lock
+2026-12-01T08:34:14.4301899Z /home/runner/work/hepta-private-ci/hepta-private-ci/scripts/pyproject.toml
+2026-12-01T08:34:14.4372447Z /home/runner/work/hepta-private-ci/hepta-private-ci/scripts/uv.lock
+2026-12-01T08:34:14.4460577Z /home/runner/work/hepta-private-ci/hepta-private-ci/sdk/python/pyproject.toml
+2026-12-01T08:34:14.4517321Z /home/runner/work/hepta-private-ci/hepta-private-ci/sdk/python/uv.lock
+2026-12-01T08:34:14.4549634Z /home/runner/work/hepta-private-ci/hepta-private-ci/sdk/python-runtime/pyproject.toml
+2026-12-01T08:34:14.4559347Z /home/runner/work/hepta-private-ci/hepta-private-ci/sdk/python-runtime/uv.lock
+2026-12-01T08:34:14.4950900Z /home/runner/work/hepta-private-ci/hepta-private-ci/tools/hepta-engineering-control/pyproject.toml
+2026-12-01T08:34:14.4996882Z Found 10 files to hash.
+2026-12-01T08:34:14.5094035Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.4-pruned-cc3293c746c304f485097a3fbc3f8f4b309f538e0d4086d38e80e816c0296aed
+2026-12-01T08:34:14.7403870Z No GitHub Actions cache found for key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.4-pruned-cc3293c746c304f485097a3fbc3f8f4b309f538e0d4086d38e80e816c0296aed
+2026-12-01T08:34:14.8086683Z ##[group]Run just fmt-check
+2026-12-01T08:34:14.8087194Z [36;1mjust fmt-check[0m
+2026-12-01T08:34:14.8110716Z shell: /usr/bin/bash -e {0}
+2026-12-01T08:34:14.8111010Z env:
+2026-12-01T08:34:14.8111263Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:34:14.8111589Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:34:14.8111980Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:34:14.8112386Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:34:14.8112735Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:34:14.8113167Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:34:14.8114023Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:34:14.8114578Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:34:14.8114926Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:34:14.8115278Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:34:14.8115568Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:34:14.8115896Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-01T08:34:14.8116277Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-01T08:34:14.8116641Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-01T08:34:14.8116945Z ##[endgroup]
+2026-12-01T08:34:33.5535149Z ##[group]Run pnpm run format
+2026-12-01T08:34:33.5535452Z [36;1mpnpm run format[0m
+2026-12-01T08:34:33.5557266Z shell: /usr/bin/bash -e {0}
+2026-12-01T08:34:33.5557549Z env:
+2026-12-01T08:34:33.5557801Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:34:33.5558337Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:34:33.5558740Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:34:33.5559169Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:34:33.5559528Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:34:33.5559960Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:34:33.5560562Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:34:33.5561106Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:34:33.5561457Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:34:33.5561800Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:34:33.5562100Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:34:33.5562418Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-01T08:34:33.5562796Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-01T08:34:33.5563175Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-01T08:34:33.5563477Z ##[endgroup]
+2026-12-01T08:34:33.9228078Z 
+2026-12-01T08:34:33.9228867Z > codex-monorepo@ format /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:34:33.9229519Z > prettier --check *.json *.md docs/*.md .github/workflows/*.yml **/*.js
+2026-12-01T08:34:33.9229804Z 
+2026-12-01T08:34:34.0369970Z Checking formatting...
+2026-12-01T08:34:35.0904289Z [warn] .github/workflows/hepta-native-kernel-router-research.yml
+2026-12-01T08:34:35.0952114Z [warn] .github/workflows/hepta-native-retention-research.yml
+2026-12-01T08:34:35.1010391Z [warn] .github/workflows/hepta-native-router-research.yml
+2026-12-01T08:34:35.5386955Z [warn] Code style issues found in 3 files. Run Prettier with --write to fix.
+2026-12-01T08:34:35.5685004Z  ELIFECYCLE  Command failed with exit code 1.
+2026-12-01T08:34:35.5894536Z ##[error]Process completed with exit code 1.
+2026-12-01T08:34:35.5931666Z Prepare all required actions
+2026-12-01T08:34:35.5959804Z ##[group]Run ./.github/actions/check-clean-worktree
+2026-12-01T08:34:35.5960150Z env:
+2026-12-01T08:34:35.5960402Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:34:35.5960730Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:34:35.5961122Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:34:35.5961521Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:34:35.5961869Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:34:35.5962300Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:34:35.5962887Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:34:35.5963437Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:34:35.5964021Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:34:35.5964371Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:34:35.5964681Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:34:35.5965004Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-01T08:34:35.5965392Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-01T08:34:35.5965764Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-01T08:34:35.5966055Z ##[endgroup]
+2026-12-01T08:34:35.5969398Z ##[start-action display=Check for a clean worktree;id=__self_2.__run]
+2026-12-01T08:34:35.5986419Z ##[group]Run set -euo pipefail
+2026-12-01T08:34:35.5986736Z [36;1mset -euo pipefail[0m
+2026-12-01T08:34:35.5986985Z [36;1m[0m
+2026-12-01T08:34:35.5987439Z [36;1mstatus="$(git -C "${GITHUB_WORKSPACE}" status --porcelain=v1 --untracked-files=normal --ignore-submodules=none)"[0m
+2026-12-01T08:34:35.5987959Z [36;1mif [[ -z "${status}" ]]; then[0m
+2026-12-01T08:34:35.5988238Z [36;1m  exit 0[0m
+2026-12-01T08:34:35.5988448Z [36;1mfi[0m
+2026-12-01T08:34:35.5988644Z [36;1m[0m
+2026-12-01T08:34:35.5989022Z [36;1mecho "::error::CI job left tracked changes or untracked files in the repository worktree"[0m
+2026-12-01T08:34:35.5989583Z [36;1mprintf '%s\n' "${status}"[0m
+2026-12-01T08:34:35.5989838Z [36;1mexit 1[0m
+2026-12-01T08:34:35.6011620Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T08:34:35.6011987Z env:
+2026-12-01T08:34:35.6012234Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-01T08:34:35.6012561Z   CI_BUILD_ROOT: /home/runner/.cache/codex-ci
+2026-12-01T08:34:35.6012975Z   CODEX_REPO_ROOT: /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:34:35.6013387Z   BAZEL_OUTPUT_BASE: /home/runner/.cache/codex-ci/o
+2026-12-01T08:34:35.6013927Z   BAZEL_OUTPUT_USER_ROOT: /home/runner/.cache/codex-ci/b
+2026-12-01T08:34:35.6014381Z   BAZEL_REPOSITORY_CACHE: /home/runner/.cache/codex-ci/bazel-repository-cache
+2026-12-01T08:34:35.6015003Z   BAZEL_REPO_CONTENTS_CACHE: /home/runner/.cache/codex-ci/bazel-repo-contents-cache-46607024932-build-test
+2026-12-01T08:34:35.6015591Z   CARGO_TARGET_DIR: /home/runner/.cache/codex-ci/cargo-target
+2026-12-01T08:34:35.6015967Z   TEMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:34:35.6016257Z   TMP: /home/runner/.cache/codex-ci/tmp
+2026-12-01T08:34:35.6016546Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T08:34:35.6016852Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-01T08:34:35.6017231Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-01T08:34:35.6017607Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-01T08:34:35.6017910Z ##[endgroup]
+2026-12-01T08:34:36.0788325Z ##[end-action id=__self_2.__run;outcome=success;conclusion=success;duration_ms=481]
+2026-12-01T08:34:36.0867399Z Post job cleanup.
+2026-12-01T08:34:36.2481411Z Pruning is unnecessary.
+2026-12-01T08:34:36.2640192Z Post job cleanup.
+2026-12-01T08:34:36.4015172Z [command]/usr/bin/git version
+2026-12-01T08:34:36.4076013Z git version 2.56.1
+2026-12-01T08:34:36.4131728Z Temporarily overriding HOME='/home/runner/work/_temp/77e76875-b64d-412d-9e4a-0aee35af3bbf' before making global git config changes
+2026-12-01T08:34:36.4133189Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T08:34:36.4139994Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-01T08:34:36.4192081Z Removing SSH command configuration
+2026-12-01T08:34:36.4202054Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T08:34:36.4255958Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-01T08:34:36.4670386Z Removing HTTP extra header
+2026-12-01T08:34:36.4677705Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T08:34:36.4737808Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-01T08:34:36.5149074Z Removing includeIf entries pointing to credentials config files
+2026-12-01T08:34:36.5162304Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T08:34:36.5237527Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-01T08:34:36.5751912Z Cleaning up orphan processes

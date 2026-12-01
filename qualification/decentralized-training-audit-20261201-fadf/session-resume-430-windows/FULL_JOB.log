@@ -1,0 +1,1639 @@
+﻿2026-12-01T07:36:24.3226409Z Current runner version: '2.338.2'
+2026-12-01T07:36:24.3256120Z ##[group]Runner Image Provisioner
+2026-12-01T07:36:24.3257263Z Hosted Compute Agent
+2026-12-01T07:36:24.3257936Z Version: 20261111.635
+2026-12-01T07:36:24.3258676Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-01T07:36:24.3259628Z Build Date: 2026-11-11T01:49:01Z
+2026-12-01T07:36:24.3260404Z Worker ID: {fe2b94bd-1597-42e2-a223-13cb4e4eb7fc}
+2026-12-01T07:36:24.3261244Z Region: eastus2
+2026-12-01T07:36:24.3261844Z Cloud: Azure
+2026-12-01T07:36:24.3262582Z ##[endgroup]
+2026-12-01T07:36:24.3264049Z ##[group]Operating System
+2026-12-01T07:36:24.3264826Z Microsoft Windows Server 2025
+2026-12-01T07:36:24.3265788Z 10.0.26100
+2026-12-01T07:36:24.3266402Z Datacenter
+2026-12-01T07:36:24.3266938Z ##[endgroup]
+2026-12-01T07:36:24.3267590Z ##[group]Runner Image
+2026-12-01T07:36:24.3268257Z Image: windows-2025-vs2026
+2026-12-01T07:36:24.3268897Z Version: 20261123.321.1
+2026-12-01T07:36:24.3270564Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261123.321/images/windows/Windows2025-VS2026-Readme.md
+2026-12-01T07:36:24.3272605Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261123.321
+2026-12-01T07:36:24.3273740Z ##[endgroup]
+2026-12-01T07:36:24.3275222Z ##[group]GITHUB_TOKEN Permissions
+2026-12-01T07:36:24.3277707Z Contents: read
+2026-12-01T07:36:24.3278365Z Metadata: read
+2026-12-01T07:36:24.3278952Z ##[endgroup]
+2026-12-01T07:36:24.3281369Z Secret source: Actions
+2026-12-01T07:36:24.3282406Z Cache mode: write
+2026-12-01T07:36:24.3283141Z Prepare workflow directory
+2026-12-01T07:36:24.3726896Z Prepare all required actions
+2026-12-01T07:36:24.3787991Z Getting action download info
+2026-12-01T07:36:24.6660668Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-12-01T07:36:24.7773314Z Download action repository 'dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489' (SHA:d86e0fa8f147d6539442c26a61ebba8becc19489)
+2026-12-01T07:36:24.8743988Z Download action repository 'taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532' (SHA:44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-01T07:36:25.0808442Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-01T07:36:25.4248321Z Complete job name: original-package (windows-latest)
+2026-12-01T07:36:25.5659664Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-01T07:36:25.5661102Z with:
+2026-12-01T07:36:25.5661712Z   ref: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:25.5662474Z   fetch-depth: 4
+2026-12-01T07:36:25.5663083Z   persist-credentials: false
+2026-12-01T07:36:25.5663877Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T07:36:25.5669654Z   token: ***
+2026-12-01T07:36:25.5670236Z   ssh-strict: true
+2026-12-01T07:36:25.5670831Z   ssh-user: git
+2026-12-01T07:36:25.5671434Z   clean: true
+2026-12-01T07:36:25.5672055Z   sparse-checkout-cone-mode: true
+2026-12-01T07:36:25.5672758Z   fetch-tags: false
+2026-12-01T07:36:25.5673358Z   show-progress: true
+2026-12-01T07:36:25.5673960Z   lfs: false
+2026-12-01T07:36:25.5674517Z   submodules: false
+2026-12-01T07:36:25.5675121Z   set-safe-directory: true
+2026-12-01T07:36:25.5675959Z env:
+2026-12-01T07:36:25.5676660Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:25.5677531Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:25.5678195Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:25.5678795Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:25.5679415Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:25.5680083Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:25.5680742Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:25.5681379Z ##[endgroup]
+2026-12-01T07:36:25.7101286Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-01T07:36:25.7103472Z ##[group]Getting Git version info
+2026-12-01T07:36:25.7106979Z Working directory is 'D:\a\hepta-private-ci\hepta-private-ci'
+2026-12-01T07:36:25.7667724Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-01T07:36:26.0900580Z git version 2.56.1.windows.1
+2026-12-01T07:36:26.0940185Z ##[endgroup]
+2026-12-01T07:36:26.0956998Z Temporarily overriding HOME='D:\a\_temp\213c647b-4c80-4885-b69b-058d909ec781' before making global git config changes
+2026-12-01T07:36:26.0958645Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T07:36:26.0965829Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:26.1545139Z Deleting the contents of 'D:\a\hepta-private-ci\hepta-private-ci'
+2026-12-01T07:36:26.1550397Z ##[group]Initializing the repository
+2026-12-01T07:36:26.1558222Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:26.2364311Z Initialized empty Git repository in D:/a/hepta-private-ci/hepta-private-ci/.git/
+2026-12-01T07:36:26.2403908Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T07:36:26.3073616Z ##[endgroup]
+2026-12-01T07:36:26.3074636Z ##[group]Disabling automatic garbage collection
+2026-12-01T07:36:26.3082102Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-01T07:36:26.3457391Z ##[endgroup]
+2026-12-01T07:36:26.3458878Z ##[group]Setting up auth
+2026-12-01T07:36:26.3459979Z Removing SSH command configuration
+2026-12-01T07:36:26.3465268Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T07:36:26.3845571Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-01T07:36:28.0366907Z Removing HTTP extra header
+2026-12-01T07:36:28.0375391Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T07:36:28.0690934Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-01T07:36:28.4795258Z Removing includeIf entries pointing to credentials config files
+2026-12-01T07:36:28.4805625Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T07:36:28.5106233Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-01T07:36:28.9860985Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-429cd3bc-78a3-46e8-a911-25af3bf464f7.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-01T07:36:29.0192649Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path D:\a\_temp\git-credentials-429cd3bc-78a3-46e8-a911-25af3bf464f7.config
+2026-12-01T07:36:29.0512988Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path D:\a\_temp\git-credentials-429cd3bc-78a3-46e8-a911-25af3bf464f7.config
+2026-12-01T07:36:29.0851606Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-429cd3bc-78a3-46e8-a911-25af3bf464f7.config
+2026-12-01T07:36:29.1171055Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-429cd3bc-78a3-46e8-a911-25af3bf464f7.config
+2026-12-01T07:36:29.1529445Z ##[endgroup]
+2026-12-01T07:36:29.1529966Z ##[group]Fetching the repository
+2026-12-01T07:36:29.1542024Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=4 origin 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:34.7673816Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-01T07:36:34.7674520Z  * branch            430017087f2d51e029365e38ae8c4de680f0b46b -> FETCH_HEAD
+2026-12-01T07:36:34.7718264Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --verify --quiet 430017087f2d51e029365e38ae8c4de680f0b46b^{object}
+2026-12-01T07:36:34.8048258Z 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:34.8077535Z ##[endgroup]
+2026-12-01T07:36:34.8077856Z ##[group]Determining the checkout info
+2026-12-01T07:36:34.8078478Z ##[endgroup]
+2026-12-01T07:36:34.8087430Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-01T07:36:34.8606548Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-01T07:36:34.8909480Z ##[group]Checking out the ref
+2026-12-01T07:36:34.8917610Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:35.9605250Z Updating files:  40% (4579/11271)
+2026-12-01T07:36:35.9876328Z Updating files:  41% (4622/11271)
+2026-12-01T07:36:36.0124826Z Updating files:  42% (4734/11271)
+2026-12-01T07:36:36.0368373Z Updating files:  43% (4847/11271)
+2026-12-01T07:36:36.0662228Z Updating files:  44% (4960/11271)
+2026-12-01T07:36:36.0893806Z Updating files:  45% (5072/11271)
+2026-12-01T07:36:36.1144886Z Updating files:  46% (5185/11271)
+2026-12-01T07:36:36.1402504Z Updating files:  47% (5298/11271)
+2026-12-01T07:36:36.1629240Z Updating files:  48% (5411/11271)
+2026-12-01T07:36:36.5475110Z Updating files:  49% (5523/11271)
+2026-12-01T07:36:36.5750405Z Updating files:  50% (5636/11271)
+2026-12-01T07:36:36.5992596Z Updating files:  51% (5749/11271)
+2026-12-01T07:36:36.6214611Z Updating files:  52% (5861/11271)
+2026-12-01T07:36:36.6423409Z Updating files:  53% (5974/11271)
+2026-12-01T07:36:36.6625426Z Updating files:  54% (6087/11271)
+2026-12-01T07:36:36.6901668Z Updating files:  55% (6200/11271)
+2026-12-01T07:36:36.7132756Z Updating files:  56% (6312/11271)
+2026-12-01T07:36:36.7348962Z Updating files:  57% (6425/11271)
+2026-12-01T07:36:36.7596311Z Updating files:  58% (6538/11271)
+2026-12-01T07:36:36.7925530Z Updating files:  59% (6650/11271)
+2026-12-01T07:36:36.8166640Z Updating files:  60% (6763/11271)
+2026-12-01T07:36:36.8429296Z Updating files:  61% (6876/11271)
+2026-12-01T07:36:36.8653597Z Updating files:  62% (6989/11271)
+2026-12-01T07:36:36.8856205Z Updating files:  63% (7101/11271)
+2026-12-01T07:36:36.9025135Z Updating files:  64% (7214/11271)
+2026-12-01T07:36:36.9193057Z Updating files:  65% (7327/11271)
+2026-12-01T07:36:36.9413627Z Updating files:  66% (7439/11271)
+2026-12-01T07:36:36.9620241Z Updating files:  67% (7552/11271)
+2026-12-01T07:36:36.9642614Z Updating files:  67% (7654/11271)
+2026-12-01T07:36:36.9873101Z Updating files:  68% (7665/11271)
+2026-12-01T07:36:37.0048739Z Updating files:  69% (7777/11271)
+2026-12-01T07:36:37.0239169Z Updating files:  70% (7890/11271)
+2026-12-01T07:36:37.0468705Z Updating files:  71% (8003/11271)
+2026-12-01T07:36:37.0688580Z Updating files:  72% (8116/11271)
+2026-12-01T07:36:37.0945408Z Updating files:  73% (8228/11271)
+2026-12-01T07:36:37.1169193Z Updating files:  74% (8341/11271)
+2026-12-01T07:36:37.1333708Z Updating files:  75% (8454/11271)
+2026-12-01T07:36:37.1496300Z Updating files:  76% (8566/11271)
+2026-12-01T07:36:37.1666282Z Updating files:  77% (8679/11271)
+2026-12-01T07:36:37.1969203Z Updating files:  78% (8792/11271)
+2026-12-01T07:36:37.2201580Z Updating files:  79% (8905/11271)
+2026-12-01T07:36:37.2386096Z Updating files:  80% (9017/11271)
+2026-12-01T07:36:37.2611982Z Updating files:  81% (9130/11271)
+2026-12-01T07:36:37.2781423Z Updating files:  82% (9243/11271)
+2026-12-01T07:36:37.2978339Z Updating files:  83% (9355/11271)
+2026-12-01T07:36:37.3240879Z Updating files:  84% (9468/11271)
+2026-12-01T07:36:37.3482762Z Updating files:  85% (9581/11271)
+2026-12-01T07:36:37.3701832Z Updating files:  86% (9694/11271)
+2026-12-01T07:36:37.3897286Z Updating files:  87% (9806/11271)
+2026-12-01T07:36:37.4153049Z Updating files:  88% (9919/11271)
+2026-12-01T07:36:37.4381222Z Updating files:  89% (10032/11271)
+2026-12-01T07:36:37.4620537Z Updating files:  90% (10144/11271)
+2026-12-01T07:36:37.4888523Z Updating files:  91% (10257/11271)
+2026-12-01T07:36:37.5169402Z Updating files:  92% (10370/11271)
+2026-12-01T07:36:37.8223990Z Updating files:  93% (10483/11271)
+2026-12-01T07:36:37.8472372Z Updating files:  94% (10595/11271)
+2026-12-01T07:36:37.8730408Z Updating files:  95% (10708/11271)
+2026-12-01T07:36:37.9011960Z Updating files:  96% (10821/11271)
+2026-12-01T07:36:37.9244423Z Updating files:  97% (10933/11271)
+2026-12-01T07:36:37.9671228Z Updating files:  98% (11046/11271)
+2026-12-01T07:36:37.9744464Z Updating files:  99% (11159/11271)
+2026-12-01T07:36:37.9906866Z Updating files:  99% (11197/11271)
+2026-12-01T07:36:37.9907446Z Updating files: 100% (11271/11271)
+2026-12-01T07:36:37.9907750Z Updating files: 100% (11271/11271), done.
+2026-12-01T07:36:38.0099664Z Note: switching to '430017087f2d51e029365e38ae8c4de680f0b46b'.
+2026-12-01T07:36:38.0099996Z 
+2026-12-01T07:36:38.0100227Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-01T07:36:38.0100848Z changes and commit them, and you can discard any commits you make in this
+2026-12-01T07:36:38.0101433Z state without impacting any branches by switching back to a branch.
+2026-12-01T07:36:38.0101971Z 
+2026-12-01T07:36:38.0102190Z If you want to create a new branch to retain commits you create, you may
+2026-12-01T07:36:38.0102713Z do so (now or later) by using -c with the switch command. Example:
+2026-12-01T07:36:38.0102979Z 
+2026-12-01T07:36:38.0103100Z   git switch -c <new-branch-name>
+2026-12-01T07:36:38.0103286Z 
+2026-12-01T07:36:38.0103405Z Or undo this operation with:
+2026-12-01T07:36:38.0103581Z 
+2026-12-01T07:36:38.0103675Z   git switch -
+2026-12-01T07:36:38.0103806Z 
+2026-12-01T07:36:38.0104031Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-01T07:36:38.0104356Z 
+2026-12-01T07:36:38.0128364Z HEAD is now at 4300170 test(exec-server): preserve helper discovery after fixture relocation
+2026-12-01T07:36:38.0609697Z ##[endgroup]
+2026-12-01T07:36:38.1028405Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-01T07:36:38.1303990Z 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:38.1339663Z ##[group]Removing auth
+2026-12-01T07:36:38.1339972Z Removing SSH command configuration
+2026-12-01T07:36:38.1352395Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T07:36:38.1660085Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-01T07:36:38.6356389Z Removing HTTP extra header
+2026-12-01T07:36:38.6364982Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T07:36:38.6679812Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-01T07:36:39.1241946Z Removing includeIf entries pointing to credentials config files
+2026-12-01T07:36:39.1252993Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T07:36:39.1521286Z includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-01T07:36:39.1521726Z includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-01T07:36:39.1522950Z includeif.gitdir:/github/workspace/.git.path
+2026-12-01T07:36:39.1523257Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-01T07:36:39.1553450Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-01T07:36:39.1816106Z D:\a\_temp\git-credentials-429cd3bc-78a3-46e8-a911-25af3bf464f7.config
+2026-12-01T07:36:39.1851048Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path D:\a\_temp\git-credentials-429cd3bc-78a3-46e8-a911-25af3bf464f7.config
+2026-12-01T07:36:39.2155093Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-01T07:36:39.2416122Z D:\a\_temp\git-credentials-429cd3bc-78a3-46e8-a911-25af3bf464f7.config
+2026-12-01T07:36:39.2448693Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path D:\a\_temp\git-credentials-429cd3bc-78a3-46e8-a911-25af3bf464f7.config
+2026-12-01T07:36:39.2807873Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-01T07:36:39.3071926Z /github/runner_temp/git-credentials-429cd3bc-78a3-46e8-a911-25af3bf464f7.config
+2026-12-01T07:36:39.3104703Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-429cd3bc-78a3-46e8-a911-25af3bf464f7.config
+2026-12-01T07:36:39.3413704Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-01T07:36:39.3779047Z /github/runner_temp/git-credentials-429cd3bc-78a3-46e8-a911-25af3bf464f7.config
+2026-12-01T07:36:39.3822617Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-429cd3bc-78a3-46e8-a911-25af3bf464f7.config
+2026-12-01T07:36:39.4159721Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-01T07:36:39.8823781Z Removing credentials config 'D:\a\_temp\git-credentials-429cd3bc-78a3-46e8-a911-25af3bf464f7.config'
+2026-12-01T07:36:39.8833401Z ##[endgroup]
+2026-12-01T07:36:39.9167534Z Prepare all required actions
+2026-12-01T07:36:39.9168162Z Getting action download info
+2026-12-01T07:36:40.0970146Z Download action repository 'facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a' (SHA:1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a)
+2026-12-01T07:36:40.2054075Z ##[group]Run ./.github/actions/setup-ci
+2026-12-01T07:36:40.2054291Z env:
+2026-12-01T07:36:40.2054495Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:40.2054768Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:40.2054970Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:40.2055134Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:40.2055306Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:40.2055483Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:40.2055659Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:40.2055832Z ##[endgroup]
+2026-12-01T07:36:40.2106850Z ##[start-action display=Configure Dev Drive (Windows);id=__self.__run]
+2026-12-01T07:36:40.2248287Z ##[group]Run ./.github/scripts/setup-dev-drive.ps1
+2026-12-01T07:36:40.2248622Z [36;1m./.github/scripts/setup-dev-drive.ps1[0m
+2026-12-01T07:36:40.2768299Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-01T07:36:40.2768590Z env:
+2026-12-01T07:36:40.2768815Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:40.2769078Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:40.2769264Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:40.2769428Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:40.2769591Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:40.2770615Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:40.2770803Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:40.2770974Z ##[endgroup]
+2026-12-01T07:36:40.6971141Z Using existing Dev Drive at D:
+2026-12-01T07:36:40.7447164Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=533]
+2026-12-01T07:36:40.7449504Z ##[start-action display=Configure CI build root (Unix);id=__self.__run_2]
+2026-12-01T07:36:40.7457409Z ##[end-action id=__self.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-01T07:36:40.7458999Z ##[start-action display=Enable unprivileged user namespaces (Linux);id=__self.__run_3]
+2026-12-01T07:36:40.7461736Z ##[end-action id=__self.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-01T07:36:40.7463149Z ##[start-action display=Configure CI build paths;id=__self.configure_ci_build_paths]
+2026-12-01T07:36:40.7573691Z ##[group]Run set -euo pipefail
+2026-12-01T07:36:40.7573951Z [36;1mset -euo pipefail[0m
+2026-12-01T07:36:40.7574266Z [36;1m# setup-bazel passes output_base explicitly, so keep both it and the[0m
+2026-12-01T07:36:40.7574674Z [36;1m# user root under the shared build root. Keep these directory names tiny[0m
+2026-12-01T07:36:40.7575044Z [36;1m# on every platform so Windows Bazel paths do not overflow argv or[0m
+2026-12-01T07:36:40.7575335Z [36;1m# confuse test MANIFEST handling.[0m
+2026-12-01T07:36:40.7575561Z [36;1mbazel_output_base="$CI_BUILD_ROOT/o"[0m
+2026-12-01T07:36:40.7575804Z [36;1mbazel_output_user_root="$CI_BUILD_ROOT/b"[0m
+2026-12-01T07:36:40.7576105Z [36;1mbazel_repository_cache="$CI_BUILD_ROOT/bazel-repository-cache"[0m
+2026-12-01T07:36:40.7576540Z [36;1mbazel_repo_contents_cache="$CI_BUILD_ROOT/bazel-repo-contents-cache-$GITHUB_RUN_ID-$GITHUB_JOB"[0m
+2026-12-01T07:36:40.7576947Z [36;1mcargo_target_dir="$CI_BUILD_ROOT/cargo-target"[0m
+2026-12-01T07:36:40.7577187Z [36;1mtmp="$CI_BUILD_ROOT/tmp"[0m
+2026-12-01T07:36:40.7577376Z [36;1m[0m
+2026-12-01T07:36:40.7577521Z [36;1mbuild_dirs=([0m
+2026-12-01T07:36:40.7577696Z [36;1m  "$bazel_output_base"[0m
+2026-12-01T07:36:40.7577887Z [36;1m  "$bazel_output_user_root"[0m
+2026-12-01T07:36:40.7578088Z [36;1m  "$bazel_repository_cache"[0m
+2026-12-01T07:36:40.7578283Z [36;1m  "$bazel_repo_contents_cache"[0m
+2026-12-01T07:36:40.7578485Z [36;1m  "$cargo_target_dir"[0m
+2026-12-01T07:36:40.7578663Z [36;1m  "$tmp"[0m
+2026-12-01T07:36:40.7578807Z [36;1m)[0m
+2026-12-01T07:36:40.7580276Z [36;1mmkdir -p "${build_dirs[@]}"[0m
+2026-12-01T07:36:40.7580598Z [36;1mecho "bazel-output-base=$bazel_output_base" >> "$GITHUB_OUTPUT"[0m
+2026-12-01T07:36:40.7580948Z [36;1mecho "cargo-target-dir=$cargo_target_dir" >> "$GITHUB_OUTPUT"[0m
+2026-12-01T07:36:40.7581208Z [36;1m[0m
+2026-12-01T07:36:40.7581349Z [36;1m{[0m
+2026-12-01T07:36:40.7581599Z [36;1m  echo "CODEX_REPO_ROOT=$GITHUB_WORKSPACE"[0m
+2026-12-01T07:36:40.7581884Z [36;1m  echo "BAZEL_OUTPUT_BASE=$bazel_output_base"[0m
+2026-12-01T07:36:40.7582163Z [36;1m  echo "BAZEL_OUTPUT_USER_ROOT=$bazel_output_user_root"[0m
+2026-12-01T07:36:40.7582466Z [36;1m  echo "BAZEL_REPOSITORY_CACHE=$bazel_repository_cache"[0m
+2026-12-01T07:36:40.7582761Z [36;1m  echo "BAZEL_REPO_CONTENTS_CACHE=$bazel_repo_contents_cache"[0m
+2026-12-01T07:36:40.7583043Z [36;1m  echo "CARGO_TARGET_DIR=$cargo_target_dir"[0m
+2026-12-01T07:36:40.7583273Z [36;1m  echo "TEMP=$tmp"[0m
+2026-12-01T07:36:40.7583452Z [36;1m  echo "TMP=$tmp"[0m
+2026-12-01T07:36:40.7583624Z [36;1m} >> "$GITHUB_ENV"[0m
+2026-12-01T07:36:40.7594013Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:36:40.7594324Z env:
+2026-12-01T07:36:40.7594529Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:40.7594790Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:40.7594981Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:40.7595144Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:40.7595327Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:40.7595503Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:40.7595835Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:40.7596004Z   CI_BUILD_ROOT: D:
+2026-12-01T07:36:40.7596158Z ##[endgroup]
+2026-12-01T07:36:40.9351253Z ##[end-action id=__self.configure_ci_build_paths;outcome=success;conclusion=success;duration_ms=188]
+2026-12-01T07:36:40.9355942Z ##[start-action display=Prefer the Git CLI for Cargo git dependencies;id=__self.__run_4]
+2026-12-01T07:36:40.9457358Z ##[group]Run echo "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"
+2026-12-01T07:36:40.9457700Z [36;1mecho "CARGO_NET_GIT_FETCH_WITH_CLI=true" >> "$GITHUB_ENV"[0m
+2026-12-01T07:36:40.9467554Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:36:40.9467853Z env:
+2026-12-01T07:36:40.9468053Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:40.9468308Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:40.9468492Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:40.9468652Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:40.9468820Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:40.9469022Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:40.9469217Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:40.9469400Z   CI_BUILD_ROOT: D:
+2026-12-01T07:36:40.9469610Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:40.9469857Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:36:40.9470151Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:36:40.9470512Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:36:40.9470876Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:36:40.9471433Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:36:40.9471634Z   TEMP: D:/tmp
+2026-12-01T07:36:40.9471777Z   TMP: D:/tmp
+2026-12-01T07:36:40.9471920Z ##[endgroup]
+2026-12-01T07:36:40.9775296Z ##[end-action id=__self.__run_4;outcome=success;conclusion=success;duration_ms=41]
+2026-12-01T07:36:40.9777280Z ##[start-action display=Install DotSlash;id=__self.__facebook_install-dotslash]
+2026-12-01T07:36:40.9911329Z ##[group]Run facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+2026-12-01T07:36:40.9911646Z env:
+2026-12-01T07:36:40.9911844Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:40.9912098Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:40.9912285Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:40.9912452Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:40.9912639Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:40.9913412Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:40.9913605Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:40.9913766Z   CI_BUILD_ROOT: D:
+2026-12-01T07:36:40.9913968Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:40.9914209Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:36:40.9914388Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:36:40.9914601Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:36:40.9914952Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:36:40.9915292Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:36:40.9915485Z   TEMP: D:/tmp
+2026-12-01T07:36:40.9915635Z   TMP: D:/tmp
+2026-12-01T07:36:40.9915787Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:36:40.9915980Z ##[endgroup]
+2026-12-01T07:36:40.9946803Z ##[start-action display=Run echo platform=windows >> $GITHUB_OUTPUT;id=__self.__facebook_install-dotslash.configure]
+2026-12-01T07:36:41.0048844Z ##[group]Run echo platform=windows >> $GITHUB_OUTPUT
+2026-12-01T07:36:41.0049147Z [36;1mecho platform=windows >> $GITHUB_OUTPUT[0m
+2026-12-01T07:36:41.0051755Z [36;1mecho version=$(curl https://api.github.com/repos/facebook/dotslash/releases/latest --header "authorization: ***" --location --silent --show-error --fail --retry 5 | sed -n 's/^ *"tag_name": *"\(.*\)",$/\1/p') >> $GITHUB_OUTPUT[0m
+2026-12-01T07:36:41.0062481Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:36:41.0062778Z env:
+2026-12-01T07:36:41.0062992Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:41.0063426Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:41.0063616Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:41.0063780Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:41.0063949Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:41.0064127Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:41.0064301Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:41.0064466Z   CI_BUILD_ROOT: D:
+2026-12-01T07:36:41.0064677Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:41.0064919Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:36:41.0065100Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:36:41.0065308Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:36:41.0065649Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:36:41.0066243Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:36:41.0066565Z   TEMP: D:/tmp
+2026-12-01T07:36:41.0066716Z   TMP: D:/tmp
+2026-12-01T07:36:41.0066886Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:36:41.0067079Z ##[endgroup]
+2026-12-01T07:36:41.4771328Z ##[end-action id=__self.__facebook_install-dotslash.configure;outcome=success;conclusion=success;duration_ms=482]
+2026-12-01T07:36:41.4775852Z ##[start-action display=Run mkdir -p "D:\a\_temp/install-dotslash/bin";id=__self.__facebook_install-dotslash.__run]
+2026-12-01T07:36:41.4880857Z ##[group]Run mkdir -p "D:\a\_temp/install-dotslash/bin"
+2026-12-01T07:36:41.4881180Z [36;1mmkdir -p "D:\a\_temp/install-dotslash/bin"[0m
+2026-12-01T07:36:41.4891371Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:36:41.4891684Z env:
+2026-12-01T07:36:41.4891892Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:41.4892151Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:41.4892334Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:41.4892496Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:41.4892662Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:41.4892854Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:41.4893030Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:41.4893190Z   CI_BUILD_ROOT: D:
+2026-12-01T07:36:41.4893399Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:41.4893635Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:36:41.4893799Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:36:41.4894007Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:36:41.4894505Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:36:41.4894830Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:36:41.4895014Z   TEMP: D:/tmp
+2026-12-01T07:36:41.4895151Z   TMP: D:/tmp
+2026-12-01T07:36:41.4895305Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:36:41.4895497Z ##[endgroup]
+2026-12-01T07:36:41.5407359Z ##[end-action id=__self.__facebook_install-dotslash.__run;outcome=success;conclusion=success;duration_ms=63]
+2026-12-01T07:36:41.5413882Z ##[start-action display=Run curl https://github.com/facebook/dotslash/releases/download/v0.5.9/dotslash-windows.v0.5.9.tar.gz \;id=__self.__facebook_install-dotslash.__run_2]
+2026-12-01T07:36:41.5522777Z ##[group]Run curl https://github.com/facebook/dotslash/releases/download/v0.5.9/dotslash-windows.v0.5.9.tar.gz \
+2026-12-01T07:36:41.5523406Z [36;1mcurl https://github.com/facebook/dotslash/releases/download/v0.5.9/dotslash-windows.v0.5.9.tar.gz \[0m
+2026-12-01T07:36:41.5526024Z [36;1m--header "authorization: ***" \[0m
+2026-12-01T07:36:41.5526328Z [36;1m--output "D:\a\_temp/install-dotslash/dotslash.tar.gz" \[0m
+2026-12-01T07:36:41.5526647Z [36;1m--location --silent --show-error --fail --retry 5[0m
+2026-12-01T07:36:41.5537599Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:36:41.5537907Z env:
+2026-12-01T07:36:41.5538117Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:41.5538376Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:41.5538561Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:41.5538911Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:41.5539088Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:41.5539276Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:41.5539454Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:41.5539621Z   CI_BUILD_ROOT: D:
+2026-12-01T07:36:41.5539821Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:41.5540065Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:36:41.5540259Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:36:41.5540479Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:36:41.5540832Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:36:41.5541175Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:36:41.5541371Z   TEMP: D:/tmp
+2026-12-01T07:36:41.5541522Z   TMP: D:/tmp
+2026-12-01T07:36:41.5541679Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:36:41.5541870Z ##[endgroup]
+2026-12-01T07:36:42.0003144Z ##[end-action id=__self.__facebook_install-dotslash.__run_2;outcome=success;conclusion=success;duration_ms=458]
+2026-12-01T07:36:42.0008311Z ##[start-action display=Run tar xvf "D:\a\_temp/install-dotslash/dotslash.tar.gz" -C "D:\a\_temp/install-dotslash/bin/";id=__self.__facebook_install-dotslash.__run_3]
+2026-12-01T07:36:42.0011590Z ##[end-action id=__self.__facebook_install-dotslash.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-01T07:36:42.0013939Z ##[start-action display=Run tar xvf "D:\a\_temp/install-dotslash/dotslash.tar.gz" -O >"D:\a\_temp/install-dotslash/bin/dotslash.exe" --force-local;id=__self.__facebook_install-dotslash.__run_4]
+2026-12-01T07:36:42.0119584Z ##[group]Run tar xvf "D:\a\_temp/install-dotslash/dotslash.tar.gz" -O >"D:\a\_temp/install-dotslash/bin/dotslash.exe" --force-local
+2026-12-01T07:36:42.0120212Z [36;1mtar xvf "D:\a\_temp/install-dotslash/dotslash.tar.gz" -O >"D:\a\_temp/install-dotslash/bin/dotslash.exe" --force-local[0m
+2026-12-01T07:36:42.0130267Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:36:42.0130577Z env:
+2026-12-01T07:36:42.0130775Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:42.0131254Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:42.0131441Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:42.0131601Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:42.0131768Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:42.0131955Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:42.0132294Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:42.0132461Z   CI_BUILD_ROOT: D:
+2026-12-01T07:36:42.0132668Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:42.0132911Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:36:42.0133088Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:36:42.0133301Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:36:42.0133644Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:36:42.0133967Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:36:42.0134159Z   TEMP: D:/tmp
+2026-12-01T07:36:42.0134310Z   TMP: D:/tmp
+2026-12-01T07:36:42.0134467Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:36:42.0134668Z ##[endgroup]
+2026-12-01T07:36:42.1199017Z dotslash.exe
+2026-12-01T07:36:42.1391665Z ##[end-action id=__self.__facebook_install-dotslash.__run_4;outcome=success;conclusion=success;duration_ms=137]
+2026-12-01T07:36:42.1395283Z ##[start-action display=Run echo "D:\a\_temp/install-dotslash/bin" >> $GITHUB_PATH;id=__self.__facebook_install-dotslash.__run_5]
+2026-12-01T07:36:42.1494736Z ##[group]Run echo "D:\a\_temp/install-dotslash/bin" >> $GITHUB_PATH
+2026-12-01T07:36:42.1495086Z [36;1mecho "D:\a\_temp/install-dotslash/bin" >> $GITHUB_PATH[0m
+2026-12-01T07:36:42.1504837Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:36:42.1505145Z env:
+2026-12-01T07:36:42.1505350Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:42.1505618Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:42.1506451Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:42.1506618Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:42.1506788Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:42.1506964Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:42.1507151Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:42.1507323Z   CI_BUILD_ROOT: D:
+2026-12-01T07:36:42.1507539Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:42.1507799Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:36:42.1507985Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:36:42.1508205Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:36:42.1508559Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:36:42.1508885Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:36:42.1509074Z   TEMP: D:/tmp
+2026-12-01T07:36:42.1509223Z   TMP: D:/tmp
+2026-12-01T07:36:42.1509376Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:36:42.1509579Z ##[endgroup]
+2026-12-01T07:36:42.1815487Z ##[end-action id=__self.__facebook_install-dotslash.__run_5;outcome=success;conclusion=success;duration_ms=41]
+2026-12-01T07:36:42.1817541Z ##[start-action display=Run dotslash --version;id=__self.__facebook_install-dotslash.__run_6]
+2026-12-01T07:36:42.1912112Z ##[group]Run dotslash --version
+2026-12-01T07:36:42.1912340Z [36;1mdotslash --version[0m
+2026-12-01T07:36:42.1924172Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:36:42.1924484Z env:
+2026-12-01T07:36:42.1924685Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:42.1924942Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:42.1925125Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:42.1925286Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:42.1925454Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:42.1925643Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:42.1925820Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:42.1925993Z   CI_BUILD_ROOT: D:
+2026-12-01T07:36:42.1926195Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:42.1926447Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:36:42.1926619Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:36:42.1926826Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:36:42.1927167Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:36:42.1927490Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:36:42.1928258Z   TEMP: D:/tmp
+2026-12-01T07:36:42.1928416Z   TMP: D:/tmp
+2026-12-01T07:36:42.1928575Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:36:42.1928766Z ##[endgroup]
+2026-12-01T07:36:42.2409578Z DotSlash 0.5.9
+2026-12-01T07:36:42.2463421Z ##[end-action id=__self.__facebook_install-dotslash.__run_6;outcome=success;conclusion=success;duration_ms=64]
+2026-12-01T07:36:42.2475492Z ##[end-action id=__self.__facebook_install-dotslash;outcome=success;conclusion=success;duration_ms=1269]
+2026-12-01T07:36:42.2477493Z ##[start-action display=Install just;id=__self.__taiki-e_install-action]
+2026-12-01T07:36:42.2605590Z ##[group]Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+2026-12-01T07:36:42.2605882Z with:
+2026-12-01T07:36:42.2606037Z   tool: just@1.51.0
+2026-12-01T07:36:42.2606197Z   checksum: true
+2026-12-01T07:36:42.2606424Z   fallback: cargo-binstall
+2026-12-01T07:36:42.2606706Z env:
+2026-12-01T07:36:42.2606898Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:42.2607172Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:42.2607360Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:42.2607532Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:42.2607696Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:42.2607877Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:42.2608068Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:42.2608236Z   CI_BUILD_ROOT: D:
+2026-12-01T07:36:42.2608437Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:42.2608689Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:36:42.2608866Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:36:42.2609248Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:36:42.2609609Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:36:42.2609939Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:36:42.2610129Z   TEMP: D:/tmp
+2026-12-01T07:36:42.2610277Z   TMP: D:/tmp
+2026-12-01T07:36:42.2610430Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:36:42.2610629Z ##[endgroup]
+2026-12-01T07:36:42.2613814Z ##[start-action display=Run set -eu;id=__self.__taiki-e_install-action.__run]
+2026-12-01T07:36:42.2616509Z ##[end-action id=__self.__taiki-e_install-action.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-01T07:36:42.2618914Z ##[start-action display=Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh";id=__self.__taiki-e_install-action.__run_2]
+2026-12-01T07:36:42.2732416Z ##[group]Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"
+2026-12-01T07:36:42.2732784Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-01T07:36:42.2743898Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:36:42.2744209Z env:
+2026-12-01T07:36:42.2744405Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:42.2744664Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:42.2744861Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:42.2745038Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:42.2745212Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:42.2745398Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:42.2745579Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:42.2745753Z   CI_BUILD_ROOT: D:
+2026-12-01T07:36:42.2745956Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:42.2746202Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:36:42.2746377Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:36:42.2746599Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:36:42.2746953Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:36:42.2747289Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:36:42.2747486Z   TEMP: D:/tmp
+2026-12-01T07:36:42.2747629Z   TMP: D:/tmp
+2026-12-01T07:36:42.2747780Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:36:42.2747974Z   INPUT_TOOL: just@1.51.0
+2026-12-01T07:36:42.2748153Z   INPUT_CHECKSUM: true
+2026-12-01T07:36:42.2748480Z   INPUT_FALLBACK: cargo-binstall
+2026-12-01T07:36:42.2750447Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-01T07:36:42.2750645Z   ACTION_USER_AGENT:  ()
+2026-12-01T07:36:42.2750816Z ##[endgroup]
+2026-12-01T07:36:42.4054930Z info: host platform: x86_64_windows
+2026-12-01T07:36:42.4371499Z info: cargo is located at /c/Users/runneradmin/.cargo/bin/cargo
+2026-12-01T07:36:42.7396368Z ##[warning]just@1.51.0 for 'x86_64_windows' is not supported; fallback to cargo-binstall
+2026-12-01T07:36:42.7397169Z info: install-action does not support just@1.51.0; fallback to cargo-binstall
+2026-12-01T07:36:42.8058704Z info: installing cargo-binstall@latest (1.15.11)
+2026-12-01T07:36:43.4503235Z info: downloading https://github.com/cargo-bins/cargo-binstall/releases/download/v1.15.11/cargo-binstall-x86_64-pc-windows-msvc.zip
+2026-12-01T07:36:43.5399632Z curl: (22) The requested URL returned error: 618
+2026-12-01T07:36:44.7200121Z info: verifying sha256 checksum for cargo-binstall-x86_64-pc-windows-msvc.zip
+2026-12-01T07:36:45.0497157Z info: cargo-binstall installed at /c/Users/runneradmin/.cargo/bin/cargo-binstall.exe
+2026-12-01T07:36:45.0559295Z + cargo-binstall.exe binstall -V
+2026-12-01T07:36:45.0732577Z 1.15.11
+2026-12-01T07:36:45.1352518Z  INFO resolve: Resolving package: 'just@=1.51.0'
+2026-12-01T07:36:49.2032292Z  WARN The package just v1.51.0 (x86_64-pc-windows-msvc) has been downloaded from github.com
+2026-12-01T07:36:49.2032712Z  INFO This will install the following binaries:
+2026-12-01T07:36:49.2033008Z  INFO   - just.exe => C:\Users\runneradmin\.cargo\bin\just.exe
+2026-12-01T07:36:49.2033519Z  INFO Installing binaries...
+2026-12-01T07:36:49.2060959Z  INFO Done in 4.1086205s
+2026-12-01T07:36:49.2210572Z ##[end-action id=__self.__taiki-e_install-action.__run_2;outcome=success;conclusion=success;duration_ms=6959]
+2026-12-01T07:36:49.2215287Z ##[end-action id=__self.__taiki-e_install-action;outcome=success;conclusion=success;duration_ms=6973]
+2026-12-01T07:36:49.2217476Z ##[start-action display=Make DotSlash available in PATH (Unix);id=__self.__run_5]
+2026-12-01T07:36:49.2221783Z ##[end-action id=__self.__run_5;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-01T07:36:49.2223210Z ##[start-action display=Make DotSlash available in PATH (Windows);id=__self.__run_6]
+2026-12-01T07:36:49.2334125Z ##[group]Run Copy-Item (Get-Command dotslash).Source -Destination "$env:LOCALAPPDATA\Microsoft\WindowsApps\dotslash.exe"
+2026-12-01T07:36:49.2334770Z [36;1mCopy-Item (Get-Command dotslash).Source -Destination "$env:LOCALAPPDATA\Microsoft\WindowsApps\dotslash.exe"[0m
+2026-12-01T07:36:49.2391171Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-01T07:36:49.2391436Z env:
+2026-12-01T07:36:49.2391635Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:49.2391894Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:49.2392080Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:49.2392242Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:49.2392413Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:49.2392598Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:49.2392779Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:49.2392942Z   CI_BUILD_ROOT: D:
+2026-12-01T07:36:49.2393142Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:49.2393379Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:36:49.2393556Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:36:49.2393775Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:36:49.2394136Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:36:49.2394473Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:36:49.2394668Z   TEMP: D:/tmp
+2026-12-01T07:36:49.2394811Z   TMP: D:/tmp
+2026-12-01T07:36:49.2394964Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:36:49.2395154Z ##[endgroup]
+2026-12-01T07:36:49.5477391Z ##[end-action id=__self.__run_6;outcome=success;conclusion=success;duration_ms=325]
+2026-12-01T07:36:49.5480244Z ##[start-action display=Enable Git long paths (Windows);id=__self.__run_7]
+2026-12-01T07:36:49.5629942Z ##[group]Run git config --global core.longpaths true
+2026-12-01T07:36:49.5630413Z [36;1mgit config --global core.longpaths true[0m
+2026-12-01T07:36:49.5705781Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-01T07:36:49.5706088Z env:
+2026-12-01T07:36:49.5706309Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:49.5706574Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:49.5706761Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:49.5706929Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:49.5707115Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:49.5707304Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:49.5707494Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:49.5707667Z   CI_BUILD_ROOT: D:
+2026-12-01T07:36:49.5707881Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:49.5708130Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:36:49.5708309Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:36:49.5708537Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:36:49.5708894Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:36:49.5709410Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:36:49.5709631Z   TEMP: D:/tmp
+2026-12-01T07:36:49.5709784Z   TMP: D:/tmp
+2026-12-01T07:36:49.5709950Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:36:49.5710153Z ##[endgroup]
+2026-12-01T07:36:49.9040094Z ##[end-action id=__self.__run_7;outcome=success;conclusion=success;duration_ms=355]
+2026-12-01T07:36:49.9280868Z ##[group]Run dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+2026-12-01T07:36:49.9281441Z with:
+2026-12-01T07:36:49.9281612Z   components: rustfmt,clippy
+2026-12-01T07:36:49.9281788Z env:
+2026-12-01T07:36:49.9281978Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:49.9282237Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:49.9282419Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:49.9282575Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:49.9282737Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:49.9282912Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:49.9283090Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:49.9283254Z   CI_BUILD_ROOT: D:
+2026-12-01T07:36:49.9283461Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:49.9283713Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:36:49.9283886Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:36:49.9284095Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:36:49.9284483Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:36:49.9284815Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:36:49.9285003Z   TEMP: D:/tmp
+2026-12-01T07:36:49.9285152Z   TMP: D:/tmp
+2026-12-01T07:36:49.9285302Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:36:49.9285493Z ##[endgroup]
+2026-12-01T07:36:49.9292296Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-01T07:36:49.9391559Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-01T07:36:49.9391826Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-01T07:36:49.9392208Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-01T07:36:49.9392641Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-01T07:36:49.9392875Z [36;1m  exit 1[0m
+2026-12-01T07:36:49.9393129Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-01T07:36:49.9393449Z [36;1m  if [[ Windows == macOS ]]; then[0m
+2026-12-01T07:36:49.9393855Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-01T07:36:49.9394239Z [36;1m  else[0m
+2026-12-01T07:36:49.9394536Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-01T07:36:49.9394868Z [36;1m  fi[0m
+2026-12-01T07:36:49.9395105Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-01T07:36:49.9395494Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-01T07:36:49.9395831Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-01T07:36:49.9396211Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-01T07:36:49.9396565Z [36;1melse[0m
+2026-12-01T07:36:49.9396722Z [36;1m  delimiter=EOF[0m
+2026-12-01T07:36:49.9396972Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-01T07:36:49.9397352Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-01T07:36:49.9397659Z [36;1mfi[0m
+2026-12-01T07:36:49.9407369Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:36:49.9407662Z env:
+2026-12-01T07:36:49.9407859Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:49.9408120Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:49.9408304Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:49.9408465Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:49.9408630Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:49.9408811Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:49.9408993Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:49.9409171Z   CI_BUILD_ROOT: D:
+2026-12-01T07:36:49.9410700Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:49.9411099Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:36:49.9411287Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:36:49.9411507Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:36:49.9411860Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:36:49.9412195Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:36:49.9412384Z   TEMP: D:/tmp
+2026-12-01T07:36:49.9412529Z   TMP: D:/tmp
+2026-12-01T07:36:49.9412689Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:36:49.9412884Z   toolchain: 1.96.0
+2026-12-01T07:36:49.9413042Z ##[endgroup]
+2026-12-01T07:36:49.9765972Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=47]
+2026-12-01T07:36:49.9767953Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-01T07:36:49.9871308Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$USERPROFILE\.cargo"} >> $GITHUB_ENV
+2026-12-01T07:36:49.9871717Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$USERPROFILE\.cargo"} >> $GITHUB_ENV[0m
+2026-12-01T07:36:49.9882740Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:36:49.9883032Z env:
+2026-12-01T07:36:49.9883228Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:49.9883481Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:49.9883661Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:49.9883817Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:49.9883982Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:49.9884151Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:49.9884331Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:49.9884494Z   CI_BUILD_ROOT: D:
+2026-12-01T07:36:49.9884705Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:49.9884956Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:36:49.9885135Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:36:49.9885345Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:36:49.9885700Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:36:49.9886050Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:36:49.9886243Z   TEMP: D:/tmp
+2026-12-01T07:36:49.9886384Z   TMP: D:/tmp
+2026-12-01T07:36:49.9886543Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:36:49.9886737Z ##[endgroup]
+2026-12-01T07:36:50.0243210Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=47]
+2026-12-01T07:36:50.0245352Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-01T07:36:50.0249057Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-01T07:36:50.0250533Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-01T07:36:50.0357095Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-01T07:36:50.0357431Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-01T07:36:50.0358044Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://win.rustup.rs/x86_64 --output 'D:\a\_temp\rustup-init.exe'[0m
+2026-12-01T07:36:50.0358686Z [36;1m  'D:\a\_temp\rustup-init.exe' --default-toolchain none --no-modify-path -y[0m
+2026-12-01T07:36:50.0359006Z [36;1m  echo "$CARGO_HOME\bin" >> $GITHUB_PATH[0m
+2026-12-01T07:36:50.0359218Z [36;1mfi[0m
+2026-12-01T07:36:50.0369952Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:36:50.0370245Z env:
+2026-12-01T07:36:50.0370456Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:50.0370712Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:50.0370891Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:50.0371048Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:50.0371216Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:50.0371395Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:50.0372232Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:50.0372558Z   CI_BUILD_ROOT: D:
+2026-12-01T07:36:50.0372787Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:50.0373034Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:36:50.0373206Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:36:50.0373426Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:36:50.0373778Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:36:50.0374114Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:36:50.0374324Z   TEMP: D:/tmp
+2026-12-01T07:36:50.0374480Z   TMP: D:/tmp
+2026-12-01T07:36:50.0374631Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:36:50.0374846Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-01T07:36:50.0375043Z ##[endgroup]
+2026-12-01T07:36:50.0806463Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=success;conclusion=success;duration_ms=55]
+2026-12-01T07:36:50.0813772Z ##[start-action display=rustup toolchain install 1.96.0;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-01T07:36:50.0919288Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-01T07:36:50.0919843Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-01T07:36:50.0920186Z [36;1mflags=()[0m
+2026-12-01T07:36:50.0920408Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-01T07:36:50.0920715Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-01T07:36:50.0921094Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-01T07:36:50.0921421Z [36;1mlog=$(mktemp)[0m
+2026-12-01T07:36:50.0921701Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-01T07:36:50.0921901Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-01T07:36:50.0922573Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-01T07:36:50.0923166Z [36;1m    break[0m
+2026-12-01T07:36:50.0923318Z [36;1m  else[0m
+2026-12-01T07:36:50.0923467Z [36;1m    status=$?[0m
+2026-12-01T07:36:50.0923630Z [36;1m  fi[0m
+2026-12-01T07:36:50.0923847Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-01T07:36:50.0924254Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-01T07:36:50.0924592Z [36;1m    exit "$status"[0m
+2026-12-01T07:36:50.0924760Z [36;1m  fi[0m
+2026-12-01T07:36:50.0925030Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-01T07:36:50.0925342Z [36;1m  sleep 30[0m
+2026-12-01T07:36:50.0925500Z [36;1mdone[0m
+2026-12-01T07:36:50.0935528Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:36:50.0935824Z env:
+2026-12-01T07:36:50.0936028Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:50.0936294Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:50.0936481Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:50.0936642Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:50.0936805Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:50.0936988Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:50.0937174Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:50.0937340Z   CI_BUILD_ROOT: D:
+2026-12-01T07:36:50.0937550Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:50.0937795Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:36:50.0937967Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:36:50.0938190Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:36:50.0938537Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:36:50.0938859Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:36:50.0939051Z   TEMP: D:/tmp
+2026-12-01T07:36:50.0939198Z   TMP: D:/tmp
+2026-12-01T07:36:50.0939506Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:36:50.0939839Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-01T07:36:50.0940036Z   toolchain: 1.96.0
+2026-12-01T07:36:50.0940187Z   targets: 
+2026-12-01T07:36:50.0940345Z   components: rustfmt,clippy
+2026-12-01T07:36:50.0940537Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-01T07:36:50.0940714Z ##[endgroup]
+2026-12-01T07:36:50.7527546Z info: syncing channel updates for 1.96.0-x86_64-pc-windows-msvc
+2026-12-01T07:36:51.2279108Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T07:36:51.2437288Z info: downloading 5 components
+2026-12-01T07:36:59.5737402Z 
+2026-12-01T07:36:59.6047862Z   1.96.0-x86_64-pc-windows-msvc installed - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T07:36:59.6048423Z 
+2026-12-01T07:36:59.6255190Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=9544]
+2026-12-01T07:36:59.6259150Z ##[start-action display=rustup default 1.96.0;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-01T07:36:59.6362031Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-01T07:36:59.6362367Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-01T07:36:59.6372672Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:36:59.6372974Z env:
+2026-12-01T07:36:59.6373173Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:59.6373431Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:59.6373614Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:59.6373777Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:59.6373947Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:59.6374140Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:59.6374326Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:59.6374495Z   CI_BUILD_ROOT: D:
+2026-12-01T07:36:59.6374704Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:59.6374942Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:36:59.6375113Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:36:59.6375335Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:36:59.6375683Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:36:59.6376005Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:36:59.6376203Z   TEMP: D:/tmp
+2026-12-01T07:36:59.6376350Z   TMP: D:/tmp
+2026-12-01T07:36:59.6376506Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:36:59.6376714Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-01T07:36:59.6376913Z   toolchain: 1.96.0
+2026-12-01T07:36:59.6377070Z ##[endgroup]
+2026-12-01T07:36:59.8525095Z info: using existing install for 1.96.0-x86_64-pc-windows-msvc
+2026-12-01T07:36:59.8654450Z info: default toolchain set to 1.96.0-x86_64-pc-windows-msvc
+2026-12-01T07:36:59.8654696Z 
+2026-12-01T07:36:59.8844124Z   1.96.0-x86_64-pc-windows-msvc unchanged - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T07:36:59.8844465Z 
+2026-12-01T07:36:59.8913749Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=265]
+2026-12-01T07:36:59.8916647Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-01T07:36:59.9024326Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-01T07:36:59.9024958Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-01T07:36:59.9025641Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-01T07:36:59.9026027Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-01T07:36:59.9036232Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:36:59.9036521Z env:
+2026-12-01T07:36:59.9036714Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:36:59.9036974Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:36:59.9037311Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:36:59.9037612Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:36:59.9037776Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:36:59.9037956Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:36:59.9038135Z   CARGO_TERM_COLOR: never
+2026-12-01T07:36:59.9038305Z   CI_BUILD_ROOT: D:
+2026-12-01T07:36:59.9038512Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:36:59.9038759Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:36:59.9038927Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:36:59.9039161Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:36:59.9039505Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:36:59.9039831Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:36:59.9040024Z   TEMP: D:/tmp
+2026-12-01T07:36:59.9040174Z   TMP: D:/tmp
+2026-12-01T07:36:59.9040326Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:36:59.9040535Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-01T07:36:59.9040739Z   toolchain: 1.96.0
+2026-12-01T07:36:59.9040907Z ##[endgroup]
+2026-12-01T07:37:00.2033579Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=311]
+2026-12-01T07:37:00.2036618Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-01T07:37:00.2160609Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-01T07:37:00.2161090Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-01T07:37:00.2161507Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-01T07:37:00.2161862Z [36;1mfi[0m
+2026-12-01T07:37:00.2176468Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:37:00.2176974Z env:
+2026-12-01T07:37:00.2177289Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:37:00.2177728Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:37:00.2178038Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:37:00.2178322Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:37:00.2178620Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:37:00.2179379Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:37:00.2179694Z   CARGO_TERM_COLOR: never
+2026-12-01T07:37:00.2179974Z   CI_BUILD_ROOT: D:
+2026-12-01T07:37:00.2180304Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:37:00.2180720Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:37:00.2181017Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:37:00.2181384Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:37:00.2181984Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:37:00.2182547Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:37:00.2182864Z   TEMP: D:/tmp
+2026-12-01T07:37:00.2183093Z   TMP: D:/tmp
+2026-12-01T07:37:00.2183346Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:37:00.2183692Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-01T07:37:00.2184027Z ##[endgroup]
+2026-12-01T07:37:00.2545433Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=50]
+2026-12-01T07:37:00.2548232Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-01T07:37:00.2709872Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-01T07:37:00.2710180Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-01T07:37:00.2710441Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-01T07:37:00.2710656Z [36;1mfi[0m
+2026-12-01T07:37:00.2728522Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:37:00.2728995Z env:
+2026-12-01T07:37:00.2729285Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:37:00.2729689Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:37:00.2729986Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:37:00.2730248Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:37:00.2730516Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:37:00.2731702Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:37:00.2732037Z   CARGO_TERM_COLOR: never
+2026-12-01T07:37:00.2733051Z   CI_BUILD_ROOT: D:
+2026-12-01T07:37:00.2733371Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:37:00.2733744Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:37:00.2734019Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:37:00.2734371Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:37:00.2734960Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:37:00.2735513Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:37:00.2735825Z   TEMP: D:/tmp
+2026-12-01T07:37:00.2736063Z   TMP: D:/tmp
+2026-12-01T07:37:00.2736316Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:37:00.2736655Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-01T07:37:00.2736974Z ##[endgroup]
+2026-12-01T07:37:00.3128054Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=57]
+2026-12-01T07:37:00.3132250Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-01T07:37:00.3254180Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-01T07:37:00.3254777Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-01T07:37:00.3255517Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-01T07:37:00.3256374Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-01T07:37:00.3257030Z [36;1m    touch "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-01T07:37:00.3257633Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-01T07:37:00.3258264Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-01T07:37:00.3258905Z [36;1m    touch "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-01T07:37:00.3259495Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-01T07:37:00.3259920Z [36;1m  fi[0m
+2026-12-01T07:37:00.3260141Z [36;1mfi[0m
+2026-12-01T07:37:00.3274175Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:37:00.3274479Z env:
+2026-12-01T07:37:00.3274681Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:37:00.3274942Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:37:00.3275128Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:37:00.3275292Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:37:00.3275462Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:37:00.3275641Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:37:00.3275823Z   CARGO_TERM_COLOR: never
+2026-12-01T07:37:00.3275991Z   CI_BUILD_ROOT: D:
+2026-12-01T07:37:00.3276199Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:37:00.3276448Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:37:00.3276628Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:37:00.3276848Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:37:00.3277198Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:37:00.3277572Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:37:00.3277758Z   TEMP: D:/tmp
+2026-12-01T07:37:00.3277902Z   TMP: D:/tmp
+2026-12-01T07:37:00.3278056Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:37:00.3278269Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-01T07:37:00.3278479Z   toolchain: 1.96.0
+2026-12-01T07:37:00.3278635Z ##[endgroup]
+2026-12-01T07:37:00.5004543Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=187]
+2026-12-01T07:37:00.5008943Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-01T07:37:00.5161758Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-01T07:37:00.5162443Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-01T07:37:00.5163006Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-01T07:37:00.5163362Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-01T07:37:00.5163591Z [36;1mfi[0m
+2026-12-01T07:37:00.5175326Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:37:00.5175631Z env:
+2026-12-01T07:37:00.5175830Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:37:00.5176100Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:37:00.5176287Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:37:00.5176450Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:37:00.5176612Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:37:00.5176789Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:37:00.5176964Z   CARGO_TERM_COLOR: never
+2026-12-01T07:37:00.5177133Z   CI_BUILD_ROOT: D:
+2026-12-01T07:37:00.5177343Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:37:00.5177615Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:37:00.5177784Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:37:00.5177986Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:37:00.5178329Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:37:00.5178659Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:37:00.5178845Z   TEMP: D:/tmp
+2026-12-01T07:37:00.5178988Z   TMP: D:/tmp
+2026-12-01T07:37:00.5179148Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:37:00.5179357Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-01T07:37:00.5179560Z   toolchain: 1.96.0
+2026-12-01T07:37:00.5179715Z ##[endgroup]
+2026-12-01T07:37:00.6280686Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=127]
+2026-12-01T07:37:00.6284901Z ##[start-action display=rustc +1.96.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-01T07:37:00.6391713Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-01T07:37:00.6392198Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-01T07:37:00.6404058Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:37:00.6404359Z env:
+2026-12-01T07:37:00.6404557Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:37:00.6404809Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:37:00.6404989Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:37:00.6405157Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:37:00.6405321Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:37:00.6405513Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:37:00.6405700Z   CARGO_TERM_COLOR: never
+2026-12-01T07:37:00.6405870Z   CI_BUILD_ROOT: D:
+2026-12-01T07:37:00.6406077Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:37:00.6406325Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:37:00.6406495Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:37:00.6406717Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:37:00.6407069Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:37:00.6407398Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:37:00.6407593Z   TEMP: D:/tmp
+2026-12-01T07:37:00.6407739Z   TMP: D:/tmp
+2026-12-01T07:37:00.6407895Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:37:00.6408105Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-01T07:37:00.6408311Z   toolchain: 1.96.0
+2026-12-01T07:37:00.6408467Z ##[endgroup]
+2026-12-01T07:37:00.7097029Z rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T07:37:00.7097381Z binary: rustc
+2026-12-01T07:37:00.7097595Z commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+2026-12-01T07:37:00.7097843Z commit-date: 2026-05-25
+2026-12-01T07:37:00.7098024Z host: x86_64-pc-windows-msvc
+2026-12-01T07:37:00.7098207Z release: 1.96.0
+2026-12-01T07:37:00.7099436Z LLVM version: 22.1.2
+2026-12-01T07:37:00.7197514Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=91]
+2026-12-01T07:37:00.7349059Z ##[group]Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+2026-12-01T07:37:00.7349428Z with:
+2026-12-01T07:37:00.7349591Z   tool: just@1.59.0,nextest@0.9.152
+2026-12-01T07:37:00.7349785Z   checksum: true
+2026-12-01T07:37:00.7349953Z   fallback: cargo-binstall
+2026-12-01T07:37:00.7350132Z env:
+2026-12-01T07:37:00.7350325Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:37:00.7350576Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:37:00.7350759Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:37:00.7350921Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:37:00.7351084Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:37:00.7351263Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:37:00.7351441Z   CARGO_TERM_COLOR: never
+2026-12-01T07:37:00.7351601Z   CI_BUILD_ROOT: D:
+2026-12-01T07:37:00.7351805Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:37:00.7352055Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:37:00.7352275Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:37:00.7352496Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:37:00.7352832Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:37:00.7353154Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:37:00.7353341Z   TEMP: D:/tmp
+2026-12-01T07:37:00.7353483Z   TMP: D:/tmp
+2026-12-01T07:37:00.7353645Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:37:00.7353847Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-01T07:37:00.7354044Z ##[endgroup]
+2026-12-01T07:37:00.7356937Z ##[start-action display=Run set -eu;id=__taiki-e_install-action.__run]
+2026-12-01T07:37:00.7359727Z ##[end-action id=__taiki-e_install-action.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-01T07:37:00.7362016Z ##[start-action display=Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh";id=__taiki-e_install-action.__run_2]
+2026-12-01T07:37:00.7467572Z ##[group]Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"
+2026-12-01T07:37:00.7467951Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-01T07:37:00.7479283Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:37:00.7479578Z env:
+2026-12-01T07:37:00.7479770Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:37:00.7480026Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:37:00.7480220Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:37:00.7480385Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:37:00.7480555Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:37:00.7480728Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:37:00.7480904Z   CARGO_TERM_COLOR: never
+2026-12-01T07:37:00.7481080Z   CI_BUILD_ROOT: D:
+2026-12-01T07:37:00.7481283Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:37:00.7481528Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:37:00.7481700Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:37:00.7481916Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:37:00.7482288Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:37:00.7482617Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:37:00.7482803Z   TEMP: D:/tmp
+2026-12-01T07:37:00.7482948Z   TMP: D:/tmp
+2026-12-01T07:37:00.7483105Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:37:00.7483309Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-01T07:37:00.7483518Z   INPUT_TOOL: just@1.59.0,nextest@0.9.152
+2026-12-01T07:37:00.7483716Z   INPUT_CHECKSUM: true
+2026-12-01T07:37:00.7483890Z   INPUT_FALLBACK: cargo-binstall
+2026-12-01T07:37:00.7485876Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-01T07:37:00.7486186Z   ACTION_USER_AGENT: taiki-e/install-action (44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-01T07:37:00.7486491Z ##[endgroup]
+2026-12-01T07:37:00.8739423Z info: host platform: x86_64_windows
+2026-12-01T07:37:00.8950212Z info: cargo is located at /c/Users/runneradmin/.cargo/bin/cargo
+2026-12-01T07:37:01.1134781Z ##[warning]just@1.59.0 for 'x86_64_windows' is not supported; fallback to cargo-binstall
+2026-12-01T07:37:01.2289342Z ##[warning]cargo-nextest@0.9.152 for 'x86_64_windows' is not supported; fallback to cargo-binstall
+2026-12-01T07:37:01.2290658Z info: install-action does not support just@1.59.0,cargo-nextest@0.9.152; fallback to cargo-binstall
+2026-12-01T07:37:01.3200774Z info: cargo-binstall already installed at /c/Users/runneradmin/.cargo/bin/cargo-binstall.exe
+2026-12-01T07:37:01.3695436Z  INFO resolve: Resolving package: 'cargo-nextest@=0.9.152'
+2026-12-01T07:37:01.3695918Z  INFO resolve: Resolving package: 'just@=1.59.0'
+2026-12-01T07:37:02.6602529Z  WARN The package cargo-nextest v0.9.152 (x86_64-pc-windows-msvc) has been downloaded from github.com
+2026-12-01T07:37:02.6603216Z  INFO This will install the following binaries:
+2026-12-01T07:37:02.6603722Z  INFO   - cargo-nextest.exe => C:\Users\runneradmin\.cargo\bin\cargo-nextest.exe
+2026-12-01T07:37:02.6604671Z  WARN The package just v1.59.0 (x86_64-pc-windows-msvc) has been downloaded from github.com
+2026-12-01T07:37:02.6605231Z  INFO This will install the following binaries:
+2026-12-01T07:37:02.6605639Z  INFO   - just.exe => C:\Users\runneradmin\.cargo\bin\just.exe
+2026-12-01T07:37:02.6606037Z  INFO Installing binaries...
+2026-12-01T07:37:02.6607195Z  INFO Installing binaries...
+2026-12-01T07:37:02.6642329Z  INFO Done in 1.3226766s
+2026-12-01T07:37:02.6785533Z ##[end-action id=__taiki-e_install-action.__run_2;outcome=success;conclusion=success;duration_ms=1942]
+2026-12-01T07:37:02.6908068Z ##[group]Run python qualification/session-resume-20261201-fadf/run_ci.py --output "$RUNNER_TEMP/session-resume-qualification"
+2026-12-01T07:37:02.6908826Z [36;1mpython qualification/session-resume-20261201-fadf/run_ci.py --output "$RUNNER_TEMP/session-resume-qualification"[0m
+2026-12-01T07:37:02.6918809Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-01T07:37:02.6919101Z env:
+2026-12-01T07:37:02.6919319Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:37:02.6919570Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:37:02.6919756Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:37:02.6919924Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:37:02.6920089Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:37:02.6920268Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:37:02.6920459Z   CARGO_TERM_COLOR: never
+2026-12-01T07:37:02.6920632Z   CI_BUILD_ROOT: D:
+2026-12-01T07:37:02.6920835Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:37:02.6921628Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:37:02.6921799Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:37:02.6922012Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:37:02.6922365Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:37:02.6922693Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:37:02.6922887Z   TEMP: D:/tmp
+2026-12-01T07:37:02.6923029Z   TMP: D:/tmp
+2026-12-01T07:37:02.6923190Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:37:02.6923400Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-01T07:37:02.6923606Z ##[endgroup]
+2026-12-01T07:37:05.5950162Z {"name": "rust-version", "argv": ["rustc", "--version", "--verbose"], "cwd": "D:\\a\\hepta-private-ci\\hepta-private-ci", "exit_code": 0, "wall_seconds": 0.03652560000000449}
+2026-12-01T07:37:05.5951107Z rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-12-01T07:37:05.5951313Z binary: rustc
+2026-12-01T07:37:05.5951541Z commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+2026-12-01T07:37:05.5951777Z commit-date: 2026-05-25
+2026-12-01T07:37:05.5951951Z host: x86_64-pc-windows-msvc
+2026-12-01T07:37:05.5952126Z release: 1.96.0
+2026-12-01T07:37:05.5952277Z LLVM version: 22.1.2
+2026-12-01T07:37:05.5952378Z 
+2026-12-01T07:37:05.6091240Z {"name": "just-version", "argv": ["just", "--version"], "cwd": "D:\\a\\hepta-private-ci\\hepta-private-ci", "exit_code": 0, "wall_seconds": 0.01362499999999045}
+2026-12-01T07:37:05.6092199Z just 1.59.0
+2026-12-01T07:37:05.6092305Z 
+2026-12-01T07:37:06.1181407Z {"name": "nextest-version", "argv": ["cargo", "nextest", "--version"], "cwd": "D:\\a\\hepta-private-ci\\hepta-private-ci", "exit_code": 0, "wall_seconds": 0.5084195999999963}
+2026-12-01T07:37:06.1182101Z cargo-nextest 0.9.152 (26ebeda79 2026-11-13)
+2026-12-01T07:37:06.1182391Z release: 0.9.152
+2026-12-01T07:37:06.1182699Z commit-hash: 26ebeda79b9ae1d008cf64ddb01984bcaa6e1239
+2026-12-01T07:37:06.1183088Z commit-date: 2026-11-13
+2026-12-01T07:37:06.1183425Z host: x86_64-pc-windows-msvc
+2026-12-01T07:37:06.1183605Z 
+2026-12-01T07:44:47.9506289Z {"name": "original-runtime-helpers", "argv": ["cargo", "build", "--locked", "--message-format=json-render-diagnostics", "-p", "codex-windows-sandbox", "-p", "codex-exec-server", "--bin", "codex-windows-sandbox-setup", "--bin", "codex-command-runner", "--bin", "codex-fs-helper"], "cwd": "D:\\a\\hepta-private-ci\\hepta-private-ci\\codex-rs", "exit_code": 0, "wall_seconds": 461.83634369999993}
+2026-12-01T07:44:47.9521270Z cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\serde_path_to_error-0.1.20\\Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"serde_path_to_error","src_path":"C:\\Users\\runneradmin\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\serde_path_to_error-0.1.20\\src\\lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":0,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["D:/cargo-target\\debug\\deps\\libserde_path_to_error-6901b7fbd7508683.rlib","D:/cargo-target\\debug\\deps\\libserde_path_to_error-6901b7fbd7508683.rmeta"],"executable":null,"fresh":false}
+2026-12-01T07:44:47.9524429Z    Compiling serde_ignored v0.1.14
+2026-12-01T07:44:47.9528396Z {"reason":"compiler-artifact","package_id":"registry+https://github.com/rust-lang/crates.io-index#serde_ignored@0.1.14","manifest_path":"C:\\Users\\runneradmin\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\serde_ignored-0.1.14\\Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"serde_ignored","src_path":"C:\\Users\\runneradmin\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\serde_ignored-0.1.14\\src\\lib.rs","edition":"2018","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":0,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["D:/cargo-target\\debug\\deps\\libserde_ignored-8d9c3940124e91f1.rlib","D:/cargo-target\\debug\\deps\\libserde_ignored-8d9c3940124e91f1.rmeta"],"executable":null,"fresh":false}
+2026-12-01T07:44:47.9531991Z    Compiling matchit v0.8.4
+2026-12-01T07:44:47.9535367Z {"reason":"compiler-artifact","package_id":"registry+https://github.com/rust-lang/crates.io-index#matchit@0.8.4","manifest_path":"C:\\Users\\runneradmin\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\matchit-0.8.4\\Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"matchit","src_path":"C:\\Users\\runneradmin\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\matchit-0.8.4\\src\\lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":0,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["default"],"filenames":["D:/cargo-target\\debug\\deps\\libmatchit-a48334295f10db4e.rlib","D:/cargo-target\\debug\\deps\\libmatchit-a48334295f10db4e.rmeta"],"executable":null,"fresh":false}
+2026-12-01T07:44:47.9539114Z    Compiling codex-exec-server v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\exec-server)
+2026-12-01T07:44:47.9543201Z {"reason":"compiler-artifact","package_id":"path+file:///D:/a/hepta-private-ci/hepta-private-ci/codex-rs/exec-server#codex-exec-server@0.0.0","manifest_path":"D:\\a\\hepta-private-ci\\hepta-private-ci\\codex-rs\\exec-server\\Cargo.toml","target":{"kind":["custom-build"],"crate_types":["bin"],"name":"build-script-build","src_path":"D:\\a\\hepta-private-ci\\hepta-private-ci\\codex-rs\\exec-server\\build.rs","edition":"2024","doc":false,"doctest":false,"test":false},"profile":{"opt_level":"0","debuginfo":0,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["D:/cargo-target\\debug\\build\\codex-exec-server-ccf0b7fe1473c79a\\build-script-build.exe","D:/cargo-target\\debug\\build\\codex-exec-server-ccf0b7fe1473c79a\\build_script_build.pdb"],"executable":null,"fresh":false}
+2026-12-01T07:44:47.9548405Z {"reason":"build-script-executed","package_id":"path+file:///D:/a/hepta-private-ci/hepta-private-ci/codex-rs/exec-server#codex-exec-server@0.0.0","linked_libs":[],"linked_paths":[],"cfgs":[],"env":[],"out_dir":"D:/cargo-target\\debug\\build\\codex-exec-server-31458eda98da9c60\\out"}
+2026-12-01T07:44:47.9550052Z    Compiling codex-config v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\config)
+2026-12-01T07:44:47.9554473Z {"reason":"compiler-artifact","package_id":"registry+https://github.com/rust-lang/crates.io-index#axum-core@0.5.6","manifest_path":"C:\\Users\\runneradmin\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\axum-core-0.5.6\\Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"axum_core","src_path":"C:\\Users\\runneradmin\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\axum-core-0.5.6\\src\\lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":0,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["D:/cargo-target\\debug\\deps\\libaxum_core-501df10d69524dce.rlib","D:/cargo-target\\debug\\deps\\libaxum_core-501df10d69524dce.rmeta"],"executable":null,"fresh":false}
+2026-12-01T07:44:47.9558069Z    Compiling axum v0.8.8
+2026-12-01T07:44:47.9561460Z {"reason":"compiler-artifact","package_id":"registry+https://github.com/rust-lang/crates.io-index#axum@0.8.8","manifest_path":"C:\\Users\\runneradmin\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\axum-0.8.8\\Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"axum","src_path":"C:\\Users\\runneradmin\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\axum-0.8.8\\src\\lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":0,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["http1","tokio","ws"],"filenames":["D:/cargo-target\\debug\\deps\\libaxum-44d7dc4d99c605c3.rlib","D:/cargo-target\\debug\\deps\\libaxum-44d7dc4d99c605c3.rmeta"],"executable":null,"fresh":false}
+2026-12-01T07:44:47.9564899Z    Compiling clatter v2.2.0
+2026-12-01T07:44:47.9569103Z {"reason":"compiler-artifact","package_id":"registry+https://github.com/rust-lang/crates.io-index#clatter@2.2.0","manifest_path":"C:\\Users\\runneradmin\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\clatter-2.2.0\\Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"clatter","src_path":"C:\\Users\\runneradmin\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\clatter-2.2.0\\src\\lib.rs","edition":"2021","doc":true,"doctest":true,"test":true},"profile":{"opt_level":"0","debuginfo":0,"debug_assertions":true,"overflow_checks":true,"test":false},"features":["aes-gcm","alloc","getrandom","ml-kem","sha2","use-25519","use-aes-gcm","use-rust-crypto-ml-kem","use-sha","x25519-dalek"],"filenames":["D:/cargo-target\\debug\\deps\\libclatter-dfbc30342092bde6.rlib","D:/cargo-target\\debug\\deps\\libclatter-dfbc30342092bde6.rmeta"],"executable":null,"fresh":false}
+2026-12-01T07:44:47.9573440Z    Compiling codex-exec-server-protocol v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\exec-server-protocol)
+2026-12-01T07:44:47.9577604Z {"reason":"compiler-artifact","package_id":"path+file:///D:/a/hepta-private-ci/hepta-private-ci/codex-rs/exec-server-protocol#codex-exec-server-protocol@0.0.0","manifest_path":"D:\\a\\hepta-private-ci\\hepta-private-ci\\codex-rs\\exec-server-protocol\\Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"codex_exec_server_protocol","src_path":"D:\\a\\hepta-private-ci\\hepta-private-ci\\codex-rs\\exec-server-protocol\\src\\lib.rs","edition":"2024","doc":true,"doctest":false,"test":true},"profile":{"opt_level":"0","debuginfo":0,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["D:/cargo-target\\debug\\deps\\libcodex_exec_server_protocol-7f7ea67a17e265ee.rlib","D:/cargo-target\\debug\\deps\\libcodex_exec_server_protocol-7f7ea67a17e265ee.rmeta"],"executable":null,"fresh":false}
+2026-12-01T07:44:47.9581827Z    Compiling codex-sandboxing v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\sandboxing)
+2026-12-01T07:44:47.9585715Z {"reason":"compiler-artifact","package_id":"path+file:///D:/a/hepta-private-ci/hepta-private-ci/codex-rs/sandboxing#codex-sandboxing@0.0.0","manifest_path":"D:\\a\\hepta-private-ci\\hepta-private-ci\\codex-rs\\sandboxing\\Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"codex_sandboxing","src_path":"D:\\a\\hepta-private-ci\\hepta-private-ci\\codex-rs\\sandboxing\\src\\lib.rs","edition":"2024","doc":true,"doctest":false,"test":true},"profile":{"opt_level":"0","debuginfo":0,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["D:/cargo-target\\debug\\deps\\libcodex_sandboxing-5b9c1c2c69484b48.rlib","D:/cargo-target\\debug\\deps\\libcodex_sandboxing-5b9c1c2c69484b48.rmeta"],"executable":null,"fresh":false}
+2026-12-01T07:44:47.9592120Z {"reason":"compiler-artifact","package_id":"path+file:///D:/a/hepta-private-ci/hepta-private-ci/codex-rs/config#codex-config@0.0.0","manifest_path":"D:\\a\\hepta-private-ci\\hepta-private-ci\\codex-rs\\config\\Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"codex_config","src_path":"D:\\a\\hepta-private-ci\\hepta-private-ci\\codex-rs\\config\\src\\lib.rs","edition":"2024","doc":true,"doctest":false,"test":true},"profile":{"opt_level":"0","debuginfo":0,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["D:/cargo-target\\debug\\deps\\libcodex_config-c73f3521257c2f2a.rlib","D:/cargo-target\\debug\\deps\\libcodex_config-c73f3521257c2f2a.rmeta"],"executable":null,"fresh":false}
+2026-12-01T07:44:47.9598407Z {"reason":"compiler-artifact","package_id":"path+file:///D:/a/hepta-private-ci/hepta-private-ci/codex-rs/exec-server#codex-exec-server@0.0.0","manifest_path":"D:\\a\\hepta-private-ci\\hepta-private-ci\\codex-rs\\exec-server\\Cargo.toml","target":{"kind":["lib"],"crate_types":["lib"],"name":"codex_exec_server","src_path":"D:\\a\\hepta-private-ci\\hepta-private-ci\\codex-rs\\exec-server\\src\\lib.rs","edition":"2024","doc":true,"doctest":false,"test":true},"profile":{"opt_level":"0","debuginfo":0,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["D:/cargo-target\\debug\\deps\\libcodex_exec_server-0170930da5a8547f.rlib","D:/cargo-target\\debug\\deps\\libcodex_exec_server-0170930da5a8547f.rmeta"],"executable":null,"fresh":false}
+2026-12-01T07:44:47.9604761Z {"reason":"compiler-artifact","package_id":"path+file:///D:/a/hepta-private-ci/hepta-private-ci/codex-rs/windows-sandbox-rs#codex-windows-sandbox@0.0.0","manifest_path":"D:\\a\\hepta-private-ci\\hepta-private-ci\\codex-rs\\windows-sandbox-rs\\Cargo.toml","target":{"kind":["bin"],"crate_types":["bin"],"name":"codex-command-runner","src_path":"D:\\a\\hepta-private-ci\\hepta-private-ci\\codex-rs\\windows-sandbox-rs\\src\\bin\\command_runner\\main.rs","edition":"2024","doc":true,"doctest":false,"test":true},"profile":{"opt_level":"0","debuginfo":0,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["D:/cargo-target\\debug\\codex-command-runner.exe","D:/cargo-target\\debug\\codex_command_runner.pdb"],"executable":"D:/cargo-target\\debug\\codex-command-runner.exe","fresh":false}
+2026-12-01T07:44:47.9611355Z {"reason":"compiler-artifact","package_id":"path+file:///D:/a/hepta-private-ci/hepta-private-ci/codex-rs/exec-server#codex-exec-server@0.0.0","manifest_path":"D:\\a\\hepta-private-ci\\hepta-private-ci\\codex-rs\\exec-server\\Cargo.toml","target":{"kind":["bin"],"crate_types":["bin"],"name":"codex-fs-helper","src_path":"D:\\a\\hepta-private-ci\\hepta-private-ci\\codex-rs\\exec-server\\src\\bin\\codex-fs-helper.rs","edition":"2024","doc":true,"doctest":false,"test":true},"profile":{"opt_level":"0","debuginfo":0,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["D:/cargo-target\\debug\\codex-fs-helper.exe","D:/cargo-target\\debug\\codex_fs_helper.pdb"],"executable":"D:/cargo-target\\debug\\codex-fs-helper.exe","fresh":false}
+2026-12-01T07:44:47.9618018Z {"reason":"compiler-artifact","package_id":"path+file:///D:/a/hepta-private-ci/hepta-private-ci/codex-rs/windows-sandbox-rs#codex-windows-sandbox@0.0.0","manifest_path":"D:\\a\\hepta-private-ci\\hepta-private-ci\\codex-rs\\windows-sandbox-rs\\Cargo.toml","target":{"kind":["bin"],"crate_types":["bin"],"name":"codex-windows-sandbox-setup","src_path":"D:\\a\\hepta-private-ci\\hepta-private-ci\\codex-rs\\windows-sandbox-rs\\src\\bin\\setup_main\\main.rs","edition":"2024","doc":true,"doctest":false,"test":true},"profile":{"opt_level":"0","debuginfo":0,"debug_assertions":true,"overflow_checks":true,"test":false},"features":[],"filenames":["D:/cargo-target\\debug\\codex-windows-sandbox-setup.exe","D:/cargo-target\\debug\\codex_windows_sandbox_setup.pdb"],"executable":"D:/cargo-target\\debug\\codex-windows-sandbox-setup.exe","fresh":false}
+2026-12-01T07:44:47.9621704Z {"reason":"build-finished","success":true}
+2026-12-01T07:44:47.9622209Z     Finished `dev` profile [unoptimized] target(s) in 7m 32s
+2026-12-01T07:44:47.9622545Z 
+2026-12-01T07:48:48.4136451Z {"name": "original-full-package", "argv": ["just", "test", "-p", "codex-exec-server", "--retries", "0", "--test-threads", "2", "--status-level", "pass"], "cwd": "D:\\a\\hepta-private-ci\\hepta-private-ci", "exit_code": 0, "wall_seconds": 239.94762460000004}
+2026-12-01T07:48:48.4149206Z al_terminates_on_windows::remote
+2026-12-01T07:48:48.4149817Z         PASS [   0.085s] (284/372) codex-exec-server::exec_process remote_windows_sandbox_process_accepts_process_write
+2026-12-01T07:48:48.4150547Z         PASS [   0.228s] (285/372) codex-exec-server::file_stream completed_streams_release_handle_capacity
+2026-12-01T07:48:48.4151078Z         PASS [   0.037s] (286/372) codex-exec-server::file_stream file_reads_reject_named_pipes
+2026-12-01T07:48:48.4151766Z         PASS [   0.111s] (287/372) codex-exec-server::file_stream open_enforces_the_per_connection_limit_and_close_releases_capacity
+2026-12-01T07:48:48.4152479Z         PASS [   0.039s] (288/372) codex-exec-server::file_stream open_rejects_handle_ids_longer_than_32_bytes
+2026-12-01T07:48:48.4153047Z         PASS [   0.042s] (289/372) codex-exec-server::file_stream read_block_supports_non_sequential_offsets_and_lengths
+2026-12-01T07:48:48.4153653Z         PASS [   0.144s] (290/372) codex-exec-server::file_stream stream_stops_after_an_exact_block_boundary
+2026-12-01T07:48:48.4154217Z         PASS [   0.024s] (291/372) codex-exec-server::file_system_windows file_system_canonicalize_resolves_directory_junction::local
+2026-12-01T07:48:48.4154892Z         PASS [   0.044s] (292/372) codex-exec-server::file_system_windows file_system_canonicalize_resolves_directory_junction::remote
+2026-12-01T07:48:48.4155533Z         PASS [   0.016s] (293/372) codex-exec-server::file_system_windows file_system_no_follow_operations_reject_named_pipes::local
+2026-12-01T07:48:48.4156188Z         PASS [   0.036s] (294/372) codex-exec-server::file_system_windows file_system_no_follow_operations_reject_named_pipes::remote
+2026-12-01T07:48:48.4156876Z         PASS [   9.049s] (295/372) codex-exec-server::environment capability_discovery_retries_executor_disconnect_within_same_request
+2026-12-01T07:48:48.4157587Z         PASS [  12.644s] (296/372) codex-exec-server::file_system_windows file_system_operations_can_reject_junctions_in_any_path_component::local
+2026-12-01T07:48:48.4158293Z         PASS [   0.232s] (297/372) codex-exec-server::file_system_windows file_system_remote_fs_helper_respects_windows_sandbox_write_policy
+2026-12-01T07:48:48.4158988Z         PASS [   0.062s] (298/372) codex-exec-server::file_system_windows file_system_sandboxed_canonicalize_resolves_directory_junction::local
+2026-12-01T07:48:48.4159923Z         PASS [   0.205s] (299/372) codex-exec-server::file_system_windows file_system_sandboxed_canonicalize_resolves_directory_junction::remote
+2026-12-01T07:48:48.4160635Z         PASS [   0.018s] (300/372) codex-exec-server::file_system_windows shared::file_system_copy_copies_directory_recursively::local
+2026-12-01T07:48:48.4161296Z         PASS [   0.037s] (301/372) codex-exec-server::file_system_windows shared::file_system_copy_copies_directory_recursively::remote
+2026-12-01T07:48:48.4161917Z         PASS [   0.017s] (302/372) codex-exec-server::file_system_windows shared::file_system_copy_copies_file::local
+2026-12-01T07:48:48.4162492Z         PASS [   0.036s] (303/372) codex-exec-server::file_system_windows shared::file_system_copy_copies_file::remote
+2026-12-01T07:48:48.4163214Z         PASS [   0.018s] (304/372) codex-exec-server::file_system_windows shared::file_system_copy_rejects_copying_directory_into_descendant::local
+2026-12-01T07:48:48.4164143Z         PASS [   0.041s] (305/372) codex-exec-server::file_system_windows shared::file_system_copy_rejects_copying_directory_into_descendant::remote
+2026-12-01T07:48:48.4164903Z         PASS [   0.017s] (306/372) codex-exec-server::file_system_windows shared::file_system_copy_rejects_directory_without_recursive::local
+2026-12-01T07:48:48.4166306Z         PASS [   0.035s] (307/372) codex-exec-server::file_system_windows shared::file_system_copy_rejects_directory_without_recursive::remote
+2026-12-01T07:48:48.4167059Z         PASS [   0.018s] (308/372) codex-exec-server::file_system_windows shared::file_system_create_directory_creates_nested_directories::local_follow
+2026-12-01T07:48:48.4167997Z         PASS [   0.016s] (309/372) codex-exec-server::file_system_windows shared::file_system_create_directory_creates_nested_directories::local_no_follow
+2026-12-01T07:48:48.4168746Z         PASS [   6.586s] (310/372) codex-exec-server::file_system_windows file_system_operations_can_reject_junctions_in_any_path_component::remote
+2026-12-01T07:48:48.4169499Z         PASS [   0.038s] (311/372) codex-exec-server::file_system_windows shared::file_system_create_directory_creates_nested_directories::remote_follow
+2026-12-01T07:48:48.4170247Z         PASS [   0.036s] (312/372) codex-exec-server::file_system_windows shared::file_system_create_directory_creates_nested_directories::remote_no_follow
+2026-12-01T07:48:48.4171069Z         PASS [   1.630s] (313/372) codex-exec-server::file_system_windows shared::file_system_create_directory_creates_nested_directories::local_sandboxed_no_follow
+2026-12-01T07:48:48.4171823Z         PASS [   0.016s] (314/372) codex-exec-server::file_system_windows shared::file_system_get_metadata_reports_files_and_directories::local
+2026-12-01T07:48:48.4172523Z         PASS [   0.039s] (315/372) codex-exec-server::file_system_windows shared::file_system_get_metadata_reports_files_and_directories::remote
+2026-12-01T07:48:48.4173198Z         PASS [   0.017s] (316/372) codex-exec-server::file_system_windows shared::file_system_read_directory_lists_entries::local
+2026-12-01T07:48:48.4173828Z         PASS [   0.035s] (317/372) codex-exec-server::file_system_windows shared::file_system_read_directory_lists_entries::remote
+2026-12-01T07:48:48.4174453Z         PASS [   0.016s] (318/372) codex-exec-server::file_system_windows shared::file_system_read_file_returns_bytes::local
+2026-12-01T07:48:48.4175061Z         PASS [   0.034s] (319/372) codex-exec-server::file_system_windows shared::file_system_read_file_returns_bytes::remote
+2026-12-01T07:48:48.4175742Z         PASS [   0.168s] (320/372) codex-exec-server::file_system_windows shared::file_system_read_file_stream_returns_bounded_chunks::local
+2026-12-01T07:48:48.4176442Z         PASS [   0.673s] (321/372) codex-exec-server::file_system_windows shared::file_system_read_file_stream_returns_bounded_chunks::remote
+2026-12-01T07:48:48.4177205Z         PASS [   0.018s] (322/372) codex-exec-server::file_system_windows shared::file_system_read_file_text_returns_string::local
+2026-12-01T07:48:48.4177857Z         PASS [   0.048s] (323/372) codex-exec-server::file_system_windows shared::file_system_read_file_text_returns_string::remote
+2026-12-01T07:48:48.4178514Z         PASS [   0.021s] (324/372) codex-exec-server::file_system_windows shared::file_system_remove_no_follow_removes_file_and_empty_directory::local
+2026-12-01T07:48:48.4179264Z         PASS [   1.771s] (325/372) codex-exec-server::file_system_windows shared::file_system_create_directory_creates_nested_directories::remote_sandboxed_no_follow
+2026-12-01T07:48:48.4180040Z         PASS [   0.042s] (326/372) codex-exec-server::file_system_windows shared::file_system_remove_no_follow_removes_file_and_empty_directory::remote
+2026-12-01T07:48:48.4180808Z         PASS [   1.092s] (327/372) codex-exec-server::file_system_windows shared::file_system_remove_no_follow_removes_file_and_empty_directory::local_sandboxed
+2026-12-01T07:48:48.4181496Z         PASS [   0.016s] (328/372) codex-exec-server::file_system_windows shared::file_system_remove_removes_directory::local
+2026-12-01T07:48:48.4182094Z         PASS [   0.041s] (329/372) codex-exec-server::file_system_windows shared::file_system_remove_removes_directory::remote
+2026-12-01T07:48:48.4182783Z         PASS [   0.117s] (330/372) codex-exec-server::file_system_windows shared::file_system_sandboxed_metadata_and_read_allow_readable_root::local
+2026-12-01T07:48:48.4183573Z         PASS [   0.259s] (331/372) codex-exec-server::file_system_windows shared::file_system_sandboxed_metadata_and_read_allow_readable_root::remote
+2026-12-01T07:48:48.4184444Z         PASS [   0.019s] (332/372) codex-exec-server::file_system_windows shared::file_system_walk_handles_invalid_roots_and_limits::local
+2026-12-01T07:48:48.4185110Z         PASS [   0.048s] (333/372) codex-exec-server::file_system_windows shared::file_system_walk_handles_invalid_roots_and_limits::remote
+2026-12-01T07:48:48.4185755Z         PASS [   0.061s] (334/372) codex-exec-server::file_system_windows shared::file_system_walk_honors_read_sandbox::local
+2026-12-01T07:48:48.4186369Z         PASS [   0.214s] (335/372) codex-exec-server::file_system_windows shared::file_system_walk_honors_read_sandbox::remote
+2026-12-01T07:48:48.4186961Z         PASS [   0.017s] (336/372) codex-exec-server::file_system_windows shared::file_system_walk_returns_a_bounded_tree::local
+2026-12-01T07:48:48.4187670Z         PASS [   0.035s] (337/372) codex-exec-server::file_system_windows shared::file_system_walk_returns_a_bounded_tree::remote
+2026-12-01T07:48:48.4188389Z         PASS [   0.015s] (338/372) codex-exec-server::file_system_windows shared::file_system_write_file_reports_missing_parent::local
+2026-12-01T07:48:48.4189042Z         PASS [   0.034s] (339/372) codex-exec-server::file_system_windows shared::file_system_write_file_reports_missing_parent::remote
+2026-12-01T07:48:48.4189716Z         PASS [   0.022s] (340/372) codex-exec-server::file_system_windows shared::file_system_write_file_writes_bytes::local_follow
+2026-12-01T07:48:48.4190363Z         PASS [   0.018s] (341/372) codex-exec-server::file_system_windows shared::file_system_write_file_writes_bytes::local_no_follow
+2026-12-01T07:48:48.4191074Z         PASS [   2.282s] (342/372) codex-exec-server::file_system_windows shared::file_system_remove_no_follow_removes_file_and_empty_directory::remote_sandboxed
+2026-12-01T07:48:48.4191793Z         PASS [   0.039s] (343/372) codex-exec-server::file_system_windows shared::file_system_write_file_writes_bytes::remote_follow
+2026-12-01T07:48:48.4192441Z         PASS [   0.037s] (344/372) codex-exec-server::file_system_windows shared::file_system_write_file_writes_bytes::remote_no_follow
+2026-12-01T07:48:48.4193145Z         PASS [   1.207s] (345/372) codex-exec-server::file_system_windows shared::file_system_write_file_writes_bytes::local_sandboxed_no_follow
+2026-12-01T07:48:48.4193813Z         PASS [   0.017s] (346/372) codex-exec-server::file_system_windows shared::path_uri_join_and_parent_preserve_lexical_paths
+2026-12-01T07:48:48.4194620Z         PASS [   0.020s] (347/372) codex-exec-server::file_system_windows shared::sandbox_context_from_profile_preserves_workspace_write_read_only_subpaths
+2026-12-01T07:48:48.4195362Z         PASS [   1.887s] (348/372) codex-exec-server::file_system_windows shared::file_system_write_file_writes_bytes::remote_sandboxed_no_follow
+2026-12-01T07:48:48.4196026Z         PASS [   0.025s] (349/372) codex-exec-server::http_client http_request_forces_buffered_request_params
+2026-12-01T07:48:48.4196648Z         PASS [   0.024s] (350/372) codex-exec-server::http_client http_response_body_stream_drops_queued_terminal_before_next_generated_id
+2026-12-01T07:48:48.4197284Z         PASS [   1.442s] (351/372) codex-exec-server::http_client http_response_body_stream_enforces_queued_byte_budget
+2026-12-01T07:48:48.4197888Z         PASS [   0.021s] (352/372) codex-exec-server::http_client http_response_body_stream_fails_when_transport_disconnects
+2026-12-01T07:48:48.4198537Z         PASS [   0.020s] (353/372) codex-exec-server::http_client http_response_body_stream_ignores_late_deltas_after_cancelled_request
+2026-12-01T07:48:48.4199148Z         PASS [   0.020s] (354/372) codex-exec-server::http_client http_response_body_stream_ignores_late_deltas_after_drop
+2026-12-01T07:48:48.4199761Z         PASS [   0.118s] (355/372) codex-exec-server::http_client http_response_body_stream_rejects_oversized_delta
+2026-12-01T07:48:48.4200581Z         PASS [   0.063s] (356/372) codex-exec-server::http_client http_response_body_stream_reports_backpressure_truncation
+2026-12-01T07:48:48.4201186Z         PASS [   0.033s] (357/372) codex-exec-server::http_client http_response_body_stream_reports_disconnect_when_queue_is_full
+2026-12-01T07:48:48.4201911Z         PASS [   0.019s] (358/372) codex-exec-server::http_client http_response_body_stream_uses_generated_ids_and_receives_ordered_deltas
+2026-12-01T07:48:48.4202610Z         PASS [   1.132s] (359/372) codex-exec-server::http_client http_response_body_streams_share_queued_byte_budget
+2026-12-01T07:48:48.4203231Z         PASS [   2.027s] (360/372) codex-exec-server::http_request_logging delegated_http_failure_warning_redacts_request_url
+2026-12-01T07:48:48.4203907Z         PASS [   0.021s] (361/372) codex-exec-server::http_request_logging delegated_http_success_logs_do_not_expose_sensitive_request_or_response_data
+2026-12-01T07:48:48.4204675Z         PASS [   0.046s] (362/372) codex-exec-server::initialize exec_server_accepts_initialize
+2026-12-01T07:48:48.4205229Z         PASS [   0.042s] (363/372) codex-exec-server::initialize exec_server_rejects_pipelined_requests_before_initialized
+2026-12-01T07:48:48.4205801Z         PASS [   1.573s] (364/372) codex-exec-server::process exec_server_dedupes_retried_process_write_ids
+2026-12-01T07:48:48.4206380Z         PASS [   0.050s] (365/372) codex-exec-server::process exec_server_defaults_omitted_pipe_stdin_to_closed_stdin
+2026-12-01T07:48:48.4206994Z         PASS [   0.059s] (366/372) codex-exec-server::process exec_server_keeps_control_requests_live_during_long_reads_and_queued_requests
+2026-12-01T07:48:48.4207736Z         PASS [   0.059s] (367/372) codex-exec-server::process exec_server_resumes_detached_session_without_killing_processes
+2026-12-01T07:48:48.4208441Z         PASS [   0.317s] (368/372) codex-exec-server::process exec_server_runs_ordinary_requests_serially_by_default
+2026-12-01T07:48:48.4208987Z         PASS [   0.053s] (369/372) codex-exec-server::process exec_server_starts_process_over_websocket
+2026-12-01T07:48:48.4209570Z         PASS [   1.208s] (370/372) codex-exec-server::relay pending_noise_environment_connects_and_reconnects_after_ready_report
+2026-12-01T07:48:48.4210167Z         PASS [   0.229s] (371/372) codex-exec-server::relay remote_environment_routes_encrypted_exec_server_rpc
+2026-12-01T07:48:48.4210707Z         PASS [  10.702s] (372/372) codex-exec-server::forward forwarder_runs_commands_and_transfers_files
+2026-12-01T07:48:48.4212091Z ────────────
+2026-12-01T07:48:48.4212415Z      Summary [  38.750s] 372 tests run: 372 passed, 23 skipped
+2026-12-01T07:48:48.4212778Z 
+2026-12-01T07:51:41.6143817Z {"name": "fix", "argv": ["just", "fix", "-p", "codex-exec-server"], "cwd": "D:\\a\\hepta-private-ci\\hepta-private-ci", "exit_code": 0, "wall_seconds": 172.01662309999995}
+2026-12-01T07:51:41.6146031Z | |     _mm256_extract_epi64
+2026-12-01T07:51:41.6146446Z 221 | | );
+2026-12-01T07:51:41.6146720Z     | |_- in this macro invocation
+2026-12-01T07:51:41.6146987Z     |
+2026-12-01T07:51:41.6147568Z     = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-01T07:51:41.6148001Z 
+2026-12-01T07:51:41.6148105Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6148533Z    --> third_party\curve25519-dalek-4.1.3\src\backend\vector\packed_simd.rs:152:17
+2026-12-01T07:51:41.6149137Z     |
+2026-12-01T07:51:41.6149856Z 152 |                   unsafe { core::arch::x86_64::$shl_intrinsic(self.0, N).into() }
+2026-12-01T07:51:41.6150412Z     |                   ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6150834Z ...
+2026-12-01T07:51:41.6151128Z 213 | / impl_shared!(
+2026-12-01T07:51:41.6151442Z 214 | |     u64x4,
+2026-12-01T07:51:41.6151729Z 215 | |     u64,
+2026-12-01T07:51:41.6152025Z 216 | |     _mm256_add_epi64,
+2026-12-01T07:51:41.6152353Z ...   |
+2026-12-01T07:51:41.6152587Z 220 | |     _mm256_extract_epi64
+2026-12-01T07:51:41.6153082Z 221 | | );
+2026-12-01T07:51:41.6153334Z     | |_- in this macro invocation
+2026-12-01T07:51:41.6153582Z     |
+2026-12-01T07:51:41.6154007Z     = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-01T07:51:41.6154379Z 
+2026-12-01T07:51:41.6154505Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6154875Z    --> third_party\curve25519-dalek-4.1.3\src\backend\vector\packed_simd.rs:157:17
+2026-12-01T07:51:41.6155234Z     |
+2026-12-01T07:51:41.6155515Z 157 |                   unsafe { core::arch::x86_64::$shr_intrinsic(self.0, N).into() }
+2026-12-01T07:51:41.6155871Z     |                   ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6156131Z ...
+2026-12-01T07:51:41.6156352Z 213 | / impl_shared!(
+2026-12-01T07:51:41.6156575Z 214 | |     u64x4,
+2026-12-01T07:51:41.6156781Z 215 | |     u64,
+2026-12-01T07:51:41.6156991Z 216 | |     _mm256_add_epi64,
+2026-12-01T07:51:41.6157217Z ...   |
+2026-12-01T07:51:41.6157420Z 220 | |     _mm256_extract_epi64
+2026-12-01T07:51:41.6157655Z 221 | | );
+2026-12-01T07:51:41.6157867Z     | |_- in this macro invocation
+2026-12-01T07:51:41.6158108Z     |
+2026-12-01T07:51:41.6158505Z     = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-01T07:51:41.6158891Z 
+2026-12-01T07:51:41.6159014Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6159690Z    --> third_party\curve25519-dalek-4.1.3\src\backend\vector\packed_simd.rs:162:17
+2026-12-01T07:51:41.6160091Z     |
+2026-12-01T07:51:41.6160393Z 162 |                   unsafe { core::arch::x86_64::$extract_intrinsic(self.0, N) as $lane_ty }
+2026-12-01T07:51:41.6160771Z     |                   ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6161046Z ...
+2026-12-01T07:51:41.6161255Z 213 | / impl_shared!(
+2026-12-01T07:51:41.6161471Z 214 | |     u64x4,
+2026-12-01T07:51:41.6161682Z 215 | |     u64,
+2026-12-01T07:51:41.6161910Z 216 | |     _mm256_add_epi64,
+2026-12-01T07:51:41.6162156Z ...   |
+2026-12-01T07:51:41.6162407Z 220 | |     _mm256_extract_epi64
+2026-12-01T07:51:41.6162657Z 221 | | );
+2026-12-01T07:51:41.6162876Z     | |_- in this macro invocation
+2026-12-01T07:51:41.6163118Z     |
+2026-12-01T07:51:41.6163517Z     = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-01T07:51:41.6163887Z 
+2026-12-01T07:51:41.6164143Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6164506Z    --> third_party\curve25519-dalek-4.1.3\src\backend\vector\packed_simd.rs:51:17
+2026-12-01T07:51:41.6164857Z     |
+2026-12-01T07:51:41.6165058Z  51 |                   unsafe {
+2026-12-01T07:51:41.6165322Z     |                   ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6165618Z ...
+2026-12-01T07:51:41.6165815Z 222 | / impl_shared!(
+2026-12-01T07:51:41.6166034Z 223 | |     u32x8,
+2026-12-01T07:51:41.6166239Z 224 | |     u32,
+2026-12-01T07:51:41.6166447Z 225 | |     _mm256_add_epi32,
+2026-12-01T07:51:41.6166675Z ...   |
+2026-12-01T07:51:41.6166875Z 229 | |     _mm256_extract_epi32
+2026-12-01T07:51:41.6167101Z 230 | | );
+2026-12-01T07:51:41.6167310Z     | |_- in this macro invocation
+2026-12-01T07:51:41.6167545Z     |
+2026-12-01T07:51:41.6167934Z     = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-01T07:51:41.6168306Z 
+2026-12-01T07:51:41.6168422Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6168769Z    --> third_party\curve25519-dalek-4.1.3\src\backend\vector\packed_simd.rs:86:17
+2026-12-01T07:51:41.6169238Z     |
+2026-12-01T07:51:41.6169539Z  86 |                   unsafe { core::arch::x86_64::$add_intrinsic(self.0, rhs.0).into() }
+2026-12-01T07:51:41.6169900Z     |                   ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6170162Z ...
+2026-12-01T07:51:41.6170354Z 222 | / impl_shared!(
+2026-12-01T07:51:41.6171383Z 223 | |     u32x8,
+2026-12-01T07:51:41.6171631Z 224 | |     u32,
+2026-12-01T07:51:41.6171852Z 225 | |     _mm256_add_epi32,
+2026-12-01T07:51:41.6172117Z ...   |
+2026-12-01T07:51:41.6172318Z 229 | |     _mm256_extract_epi32
+2026-12-01T07:51:41.6172553Z 230 | | );
+2026-12-01T07:51:41.6172764Z     | |_- in this macro invocation
+2026-12-01T07:51:41.6173002Z     |
+2026-12-01T07:51:41.6173405Z     = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-01T07:51:41.6173789Z 
+2026-12-01T07:51:41.6173883Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6174241Z    --> third_party\curve25519-dalek-4.1.3\src\backend\vector\packed_simd.rs:105:17
+2026-12-01T07:51:41.6174591Z     |
+2026-12-01T07:51:41.6174935Z 105 |                   unsafe { core::arch::x86_64::$sub_intrinsic(self.0, rhs.0).into() }
+2026-12-01T07:51:41.6175340Z     |                   ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6175955Z ...
+2026-12-01T07:51:41.6176231Z 222 | / impl_shared!(
+2026-12-01T07:51:41.6176502Z 223 | |     u32x8,
+2026-12-01T07:51:41.6176774Z 224 | |     u32,
+2026-12-01T07:51:41.6177292Z 225 | |     _mm256_add_epi32,
+2026-12-01T07:51:41.6177590Z ...   |
+2026-12-01T07:51:41.6177845Z 229 | |     _mm256_extract_epi32
+2026-12-01T07:51:41.6178138Z 230 | | );
+2026-12-01T07:51:41.6178401Z     | |_- in this macro invocation
+2026-12-01T07:51:41.6178711Z     |
+2026-12-01T07:51:41.6179281Z     = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-01T07:51:41.6179778Z 
+2026-12-01T07:51:41.6179926Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6180400Z    --> third_party\curve25519-dalek-4.1.3\src\backend\vector\packed_simd.rs:115:17
+2026-12-01T07:51:41.6180901Z     |
+2026-12-01T07:51:41.6181293Z 115 |                   unsafe { core::arch::x86_64::_mm256_and_si256(self.0, rhs.0).into() }
+2026-12-01T07:51:41.6181777Z     |                   ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6182114Z ...
+2026-12-01T07:51:41.6182360Z 222 | / impl_shared!(
+2026-12-01T07:51:41.6182680Z 223 | |     u32x8,
+2026-12-01T07:51:41.6182998Z 224 | |     u32,
+2026-12-01T07:51:41.6183307Z 225 | |     _mm256_add_epi32,
+2026-12-01T07:51:41.6183794Z ...   |
+2026-12-01T07:51:41.6184584Z 229 | |     _mm256_extract_epi32
+2026-12-01T07:51:41.6184950Z 230 | | );
+2026-12-01T07:51:41.6185200Z     | |_- in this macro invocation
+2026-12-01T07:51:41.6185626Z     |
+2026-12-01T07:51:41.6186047Z     = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-01T07:51:41.6186423Z 
+2026-12-01T07:51:41.6186519Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6186880Z    --> third_party\curve25519-dalek-4.1.3\src\backend\vector\packed_simd.rs:125:17
+2026-12-01T07:51:41.6187262Z     |
+2026-12-01T07:51:41.6187559Z 125 |                   unsafe { core::arch::x86_64::_mm256_xor_si256(self.0, rhs.0).into() }
+2026-12-01T07:51:41.6187921Z     |                   ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6188215Z ...
+2026-12-01T07:51:41.6188421Z 222 | / impl_shared!(
+2026-12-01T07:51:41.6188652Z 223 | |     u32x8,
+2026-12-01T07:51:41.6188867Z 224 | |     u32,
+2026-12-01T07:51:41.6189094Z 225 | |     _mm256_add_epi32,
+2026-12-01T07:51:41.6189388Z ...   |
+2026-12-01T07:51:41.6189652Z 229 | |     _mm256_extract_epi32
+2026-12-01T07:51:41.6189891Z 230 | | );
+2026-12-01T07:51:41.6190154Z     | |_- in this macro invocation
+2026-12-01T07:51:41.6190403Z     |
+2026-12-01T07:51:41.6190805Z     = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-01T07:51:41.6191148Z 
+2026-12-01T07:51:41.6191284Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6191646Z    --> third_party\curve25519-dalek-4.1.3\src\backend\vector\packed_simd.rs:152:17
+2026-12-01T07:51:41.6191999Z     |
+2026-12-01T07:51:41.6192375Z 152 |                   unsafe { core::arch::x86_64::$shl_intrinsic(self.0, N).into() }
+2026-12-01T07:51:41.6192761Z     |                   ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6193043Z ...
+2026-12-01T07:51:41.6193290Z 222 | / impl_shared!(
+2026-12-01T07:51:41.6193526Z 223 | |     u32x8,
+2026-12-01T07:51:41.6193750Z 224 | |     u32,
+2026-12-01T07:51:41.6193975Z 225 | |     _mm256_add_epi32,
+2026-12-01T07:51:41.6194223Z ...   |
+2026-12-01T07:51:41.6194441Z 229 | |     _mm256_extract_epi32
+2026-12-01T07:51:41.6194692Z 230 | | );
+2026-12-01T07:51:41.6194907Z     | |_- in this macro invocation
+2026-12-01T07:51:41.6195164Z     |
+2026-12-01T07:51:41.6195567Z     = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-01T07:51:41.6196126Z 
+2026-12-01T07:51:41.6196285Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6196834Z    --> third_party\curve25519-dalek-4.1.3\src\backend\vector\packed_simd.rs:157:17
+2026-12-01T07:51:41.6197575Z     |
+2026-12-01T07:51:41.6197977Z 157 |                   unsafe { core::arch::x86_64::$shr_intrinsic(self.0, N).into() }
+2026-12-01T07:51:41.6198516Z     |                   ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6198903Z ...
+2026-12-01T07:51:41.6199175Z 222 | / impl_shared!(
+2026-12-01T07:51:41.6199492Z 223 | |     u32x8,
+2026-12-01T07:51:41.6199786Z 224 | |     u32,
+2026-12-01T07:51:41.6200099Z 225 | |     _mm256_add_epi32,
+2026-12-01T07:51:41.6200449Z ...   |
+2026-12-01T07:51:41.6200781Z 229 | |     _mm256_extract_epi32
+2026-12-01T07:51:41.6201143Z 230 | | );
+2026-12-01T07:51:41.6201464Z     | |_- in this macro invocation
+2026-12-01T07:51:41.6201818Z     |
+2026-12-01T07:51:41.6202431Z     = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-01T07:51:41.6203008Z 
+2026-12-01T07:51:41.6203145Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6203706Z    --> third_party\curve25519-dalek-4.1.3\src\backend\vector\packed_simd.rs:162:17
+2026-12-01T07:51:41.6204263Z     |
+2026-12-01T07:51:41.6204738Z 162 |                   unsafe { core::arch::x86_64::$extract_intrinsic(self.0, N) as $lane_ty }
+2026-12-01T07:51:41.6205375Z     |                   ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6205783Z ...
+2026-12-01T07:51:41.6206069Z 222 | / impl_shared!(
+2026-12-01T07:51:41.6206395Z 223 | |     u32x8,
+2026-12-01T07:51:41.6206699Z 224 | |     u32,
+2026-12-01T07:51:41.6207180Z 225 | |     _mm256_add_epi32,
+2026-12-01T07:51:41.6207552Z ...   |
+2026-12-01T07:51:41.6207867Z 229 | |     _mm256_extract_epi32
+2026-12-01T07:51:41.6208250Z 230 | | );
+2026-12-01T07:51:41.6208562Z     | |_- in this macro invocation
+2026-12-01T07:51:41.6208934Z     |
+2026-12-01T07:51:41.6209559Z     = note: this warning originates in the macro `impl_shared` (in Nightly builds, run with -Z macro-backtrace for more info)
+2026-12-01T07:51:41.6210160Z 
+2026-12-01T07:51:41.6210354Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6210908Z    --> third_party\curve25519-dalek-4.1.3\src\backend\vector\packed_simd.rs:258:9
+2026-12-01T07:51:41.6211449Z     |
+2026-12-01T07:51:41.6211743Z 258 |         unsafe {
+2026-12-01T07:51:41.6212090Z     |         ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6212389Z 
+2026-12-01T07:51:41.6212525Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6213062Z    --> third_party\curve25519-dalek-4.1.3\src\backend\vector\packed_simd.rs:270:9
+2026-12-01T07:51:41.6213626Z     |
+2026-12-01T07:51:41.6214050Z 270 |         unsafe { u64x4(core::arch::x86_64::_mm256_set1_epi64x(x as i64)) }
+2026-12-01T07:51:41.6214614Z     |         ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6214861Z 
+2026-12-01T07:51:41.6215028Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6215553Z    --> third_party\curve25519-dalek-4.1.3\src\backend\vector\packed_simd.rs:309:9
+2026-12-01T07:51:41.6216083Z     |
+2026-12-01T07:51:41.6216552Z 309 |         unsafe {
+2026-12-01T07:51:41.6216897Z     |         ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6217204Z 
+2026-12-01T07:51:41.6217598Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6217967Z    --> third_party\curve25519-dalek-4.1.3\src\backend\vector\packed_simd.rs:322:9
+2026-12-01T07:51:41.6218328Z     |
+2026-12-01T07:51:41.6218640Z 322 |         unsafe { u32x8(core::arch::x86_64::_mm256_set1_epi32(x as i32)) }
+2026-12-01T07:51:41.6218988Z     |         ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6219153Z 
+2026-12-01T07:51:41.6219282Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6219626Z    --> third_party\curve25519-dalek-4.1.3\src\backend\vector\packed_simd.rs:335:9
+2026-12-01T07:51:41.6219966Z     |
+2026-12-01T07:51:41.6220246Z 335 |         unsafe { core::arch::x86_64::_mm256_mul_epu32(self.0, rhs.0).into() }
+2026-12-01T07:51:41.6220588Z     |         ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6220774Z 
+2026-12-01T07:51:41.6220880Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6221259Z   --> third_party\curve25519-dalek-4.1.3\src\backend\vector\avx2\field.rs:68:5
+2026-12-01T07:51:41.6221606Z    |
+2026-12-01T07:51:41.6221802Z 68 |     unsafe {
+2026-12-01T07:51:41.6222028Z    |     ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6222179Z 
+2026-12-01T07:51:41.6222301Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6222644Z   --> third_party\curve25519-dalek-4.1.3\src\backend\vector\avx2\field.rs:89:5
+2026-12-01T07:51:41.6222979Z    |
+2026-12-01T07:51:41.6223177Z 89 |     unsafe {
+2026-12-01T07:51:41.6223400Z    |     ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6223594Z 
+2026-12-01T07:51:41.6223689Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6224071Z    --> third_party\curve25519-dalek-4.1.3\src\backend\vector\avx2\field.rs:432:13
+2026-12-01T07:51:41.6224410Z     |
+2026-12-01T07:51:41.6224626Z 432 |             unsafe {
+2026-12-01T07:51:41.6224891Z     |             ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6225062Z 
+2026-12-01T07:51:41.6225195Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6225539Z    --> third_party\curve25519-dalek-4.1.3\src\backend\vector\avx2\field.rs:456:13
+2026-12-01T07:51:41.6225895Z     |
+2026-12-01T07:51:41.6226106Z 456 |             unsafe {
+2026-12-01T07:51:41.6226346Z     |             ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6226536Z 
+2026-12-01T07:51:41.6226661Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6227115Z    --> third_party\curve25519-dalek-4.1.3\src\backend\vector\avx2\field.rs:479:28
+2026-12-01T07:51:41.6227452Z     |
+2026-12-01T07:51:41.6227664Z 479 |         let c9_19: u32x8 = unsafe {
+2026-12-01T07:51:41.6227955Z     |                            ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6228163Z 
+2026-12-01T07:51:41.6228259Z warning: unnecessary `unsafe` block
+2026-12-01T07:51:41.6228593Z    --> third_party\curve25519-dalek-4.1.3\src\backend\vector\avx2\field.rs:663:13
+2026-12-01T07:51:41.6228935Z     |
+2026-12-01T07:51:41.6229134Z 663 |             unsafe {
+2026-12-01T07:51:41.6229381Z     |             ^^^^^^ unnecessary `unsafe` block
+2026-12-01T07:51:41.6229569Z 
+2026-12-01T07:51:41.6229721Z warning: `curve25519-dalek` (lib) generated 27 warnings
+2026-12-01T07:51:41.6230021Z     Checking toml v0.9.11+spec-1.1.0
+2026-12-01T07:51:41.6230280Z     Checking rand v0.8.6
+2026-12-01T07:51:41.6230520Z     Checking dirs-next v2.0.0
+2026-12-01T07:51:41.6230775Z     Checking windows v0.58.0
+2026-12-01T07:51:41.6231030Z     Checking tree-sitter-powershell v0.26.4
+2026-12-01T07:51:41.6231315Z     Checking tree-sitter-bash v0.25.1
+2026-12-01T07:51:41.6231561Z     Checking ghash v0.5.1
+2026-12-01T07:51:41.6231813Z     Checking aes v0.8.4
+2026-12-01T07:51:41.6232047Z     Checking ctr v0.9.2
+2026-12-01T07:51:41.6232334Z     Checking kem v0.3.0-pre.0
+2026-12-01T07:51:41.6232591Z     Checking aead v0.5.2
+2026-12-01T07:51:41.6232836Z     Checking hybrid-array v0.2.3
+2026-12-01T07:51:41.6233168Z     Checking similar v2.7.0
+2026-12-01T07:51:41.6233407Z     Checking glob v0.3.3
+2026-12-01T07:51:41.6233807Z     Checking codex-git-utils v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\git-utils)
+2026-12-01T07:51:41.6234239Z     Checking ml-kem v0.2.3
+2026-12-01T07:51:41.6234503Z     Checking aes-gcm v0.10.3
+2026-12-01T07:51:41.6234765Z     Checking thiserror-no-std v2.0.2
+2026-12-01T07:51:41.6235177Z     Checking codex-shell-command v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\shell-command)
+2026-12-01T07:51:41.6235784Z     Checking codex-features v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\features)
+2026-12-01T07:51:41.6236179Z     Checking x25519-dalek v2.0.1
+2026-12-01T07:51:41.6236445Z     Checking toml_edit v0.24.0+spec-1.1.0
+2026-12-01T07:51:41.6236911Z     Checking codex-model-provider-info v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\model-provider-info)
+2026-12-01T07:51:41.6237746Z     Checking codex-utils-path v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\utils\path-utils)
+2026-12-01T07:51:41.6238258Z     Checking axum-core v0.5.6
+2026-12-01T07:51:41.6238516Z     Checking serde_path_to_error v0.1.20
+2026-12-01T07:51:41.6238792Z     Checking serde_ignored v0.1.14
+2026-12-01T07:51:41.6239050Z     Checking matchit v0.8.4
+2026-12-01T07:51:41.6239448Z    Compiling codex-exec-server v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\exec-server)
+2026-12-01T07:51:41.6239850Z     Checking axum v0.8.8
+2026-12-01T07:51:41.6240208Z     Checking codex-config v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\config)
+2026-12-01T07:51:41.6240591Z     Checking clatter v2.2.0
+2026-12-01T07:51:41.6241027Z     Checking codex-exec-server-protocol v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\exec-server-protocol)
+2026-12-01T07:51:41.6241634Z     Checking codex-sandboxing v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\sandboxing)
+2026-12-01T07:51:41.6242172Z    Compiling codex-linux-sandbox v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\linux-sandbox)
+2026-12-01T07:51:41.6242586Z     Checking semver v1.0.27
+2026-12-01T07:51:41.6242980Z     Checking codex-install-context v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\install-context)
+2026-12-01T07:51:41.6243559Z     Checking codex-shell-escalation v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\shell-escalation)
+2026-12-01T07:51:41.6243984Z     Checking dotenvy v0.15.7
+2026-12-01T07:51:41.6244901Z     Checking num_cpus v1.17.0
+2026-12-01T07:51:41.6245147Z     Checking sdd v3.0.10
+2026-12-01T07:51:41.6245432Z     Checking deadpool-runtime v0.1.4
+2026-12-01T07:51:41.6245700Z     Checking deadpool v0.12.3
+2026-12-01T07:51:41.6245950Z     Checking scc v2.4.0
+2026-12-01T07:51:41.6246184Z     Checking dtor v0.1.1
+2026-12-01T07:51:41.6246429Z     Checking assert-json-diff v2.0.2
+2026-12-01T07:51:41.6246689Z     Checking yansi v1.0.1
+2026-12-01T07:51:41.6246927Z     Checking diff v0.1.13
+2026-12-01T07:51:41.6247182Z     Checking pretty_assertions v1.4.1
+2026-12-01T07:51:41.6247446Z     Checking ctor v0.6.3
+2026-12-01T07:51:41.6247689Z     Checking serial_test v3.3.1
+2026-12-01T07:51:41.6247946Z     Checking wiremock v0.6.5
+2026-12-01T07:51:41.6248241Z     Checking test-case v3.3.1
+2026-12-01T07:51:41.6248622Z     Checking codex-apply-patch v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\apply-patch)
+2026-12-01T07:51:41.6249231Z     Checking codex-exec-server-test-support v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\exec-server\tests\support)
+2026-12-01T07:51:41.6249797Z     Checking codex-arg0 v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\arg0)
+2026-12-01T07:51:41.6250456Z     Checking codex-test-binary-support v0.0.0 (D:\a\hepta-private-ci\hepta-private-ci\codex-rs\test-binary-support)
+2026-12-01T07:51:41.6251260Z     Finished `dev` profile [unoptimized] target(s) in 2m 50s
+2026-12-01T07:51:41.6251529Z 
+2026-12-01T07:51:42.4120218Z {"name": "fmt", "argv": ["just", "fmt", "--base", "074ded102e56e8ffcf392756a1620528fc26c8d8"], "cwd": "D:\\a\\hepta-private-ci\\hepta-private-ci", "exit_code": 0, "wall_seconds": 0.79636870000013}
+2026-12-01T07:51:42.4120898Z 
+2026-12-01T07:51:43.6234629Z {"name": "diff-check", "argv": ["git", "diff", "--check"], "cwd": "D:\\a\\hepta-private-ci\\hepta-private-ci", "exit_code": 0, "wall_seconds": 0.041636700000026394}
+2026-12-01T07:51:43.6235406Z 
+2026-12-01T07:51:43.8326221Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-01T07:51:43.8326680Z with:
+2026-12-01T07:51:43.8326939Z   name: session-resume-windows-latest-46597968325-1
+2026-12-01T07:51:43.8327303Z   path: D:\a\_temp/session-resume-qualification/
+2026-12-01T07:51:43.8327612Z   include-hidden-files: true
+2026-12-01T07:51:43.8327862Z   if-no-files-found: error
+2026-12-01T07:51:43.8328098Z   retention-days: 30
+2026-12-01T07:51:43.8328321Z   compression-level: 6
+2026-12-01T07:51:43.8328543Z   overwrite: false
+2026-12-01T07:51:43.8328753Z env:
+2026-12-01T07:51:43.8329002Z   EXPECTED_SOURCE: 430017087f2d51e029365e38ae8c4de680f0b46b
+2026-12-01T07:51:43.8329313Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-01T07:51:43.8329560Z   CARGO_BUILD_JOBS: 2
+2026-12-01T07:51:43.8329808Z   CARGO_INCREMENTAL: 0
+2026-12-01T07:51:43.8330034Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-01T07:51:43.8330269Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-01T07:51:43.8330570Z   CARGO_TERM_COLOR: never
+2026-12-01T07:51:43.8330797Z   CI_BUILD_ROOT: D:
+2026-12-01T07:51:43.8331076Z   CODEX_REPO_ROOT: D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:51:43.8331397Z   BAZEL_OUTPUT_BASE: D:/o
+2026-12-01T07:51:43.8331631Z   BAZEL_OUTPUT_USER_ROOT: D:/b
+2026-12-01T07:51:43.8331906Z   BAZEL_REPOSITORY_CACHE: D:/bazel-repository-cache
+2026-12-01T07:51:43.8332308Z   BAZEL_REPO_CONTENTS_CACHE: D:/bazel-repo-contents-cache-46597968325-original-package
+2026-12-01T07:51:43.8332694Z   CARGO_TARGET_DIR: D:/cargo-target
+2026-12-01T07:51:43.8332944Z   TEMP: D:/tmp
+2026-12-01T07:51:43.8333190Z   TMP: D:/tmp
+2026-12-01T07:51:43.8333410Z   CARGO_NET_GIT_FETCH_WITH_CLI: true
+2026-12-01T07:51:43.8333680Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-01T07:51:43.8333945Z ##[endgroup]
+2026-12-01T07:51:43.9989528Z (node:5940) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T07:51:43.9990278Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T07:51:44.0208480Z With the provided path, there will be 57 files uploaded
+2026-12-01T07:51:44.0224041Z Artifact name is valid!
+2026-12-01T07:51:44.0224446Z Root directory input is valid!
+2026-12-01T07:51:44.4323797Z Beginning upload of artifact content to blob storage
+2026-12-01T07:51:44.6302792Z (node:5940) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-01T07:51:44.7035787Z Uploaded bytes 2009611
+2026-12-01T07:51:44.7169241Z Finished uploading artifact content to blob storage!
+2026-12-01T07:51:44.7170439Z SHA256 digest of uploaded artifact zip is cf38fbcd0dda37da7ede8fb043ee6e7621d0e87f89a48b62437466702771f289
+2026-12-01T07:51:44.7172356Z Finalizing artifact upload
+2026-12-01T07:51:45.1061690Z Artifact session-resume-windows-latest-46597968325-1.zip successfully finalized. Artifact ID 15463189801
+2026-12-01T07:51:45.1062563Z Artifact session-resume-windows-latest-46597968325-1 has been successfully uploaded! Final size is 2009611 bytes. Artifact ID is 15463189801
+2026-12-01T07:51:45.1072182Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46597968325/artifacts/15463189801
+2026-12-01T07:51:45.1482256Z Post job cleanup.
+2026-12-01T07:51:45.2850400Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-01T07:51:45.3148475Z git version 2.56.1.windows.1
+2026-12-01T07:51:45.3202998Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\73ad6df5-0594-45e3-9969-b93e2df9f55d\.gitconfig'
+2026-12-01T07:51:45.3221027Z Temporarily overriding HOME='D:\a\_temp\73ad6df5-0594-45e3-9969-b93e2df9f55d' before making global git config changes
+2026-12-01T07:51:45.3221897Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-01T07:51:45.3230515Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\hepta-private-ci\hepta-private-ci
+2026-12-01T07:51:45.3554409Z Removing SSH command configuration
+2026-12-01T07:51:45.3564585Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-01T07:51:45.3873994Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-01T07:51:45.8559318Z Removing HTTP extra header
+2026-12-01T07:51:45.8568237Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-01T07:51:45.8865830Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-01T07:51:46.3471362Z Removing includeIf entries pointing to credentials config files
+2026-12-01T07:51:46.3481745Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-01T07:51:46.3746299Z includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-01T07:51:46.3746778Z includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-01T07:51:46.3778640Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-01T07:51:46.4037547Z D:\a\_temp\git-credentials-429cd3bc-78a3-46e8-a911-25af3bf464f7.config
+2026-12-01T07:51:46.4072383Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git.path D:\a\_temp\git-credentials-429cd3bc-78a3-46e8-a911-25af3bf464f7.config
+2026-12-01T07:51:46.4368457Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-01T07:51:46.4630006Z D:\a\_temp\git-credentials-429cd3bc-78a3-46e8-a911-25af3bf464f7.config
+2026-12-01T07:51:46.4667310Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path D:\a\_temp\git-credentials-429cd3bc-78a3-46e8-a911-25af3bf464f7.config
+2026-12-01T07:51:46.4967265Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-01T07:51:46.9633798Z Removing credentials config 'D:\a\_temp\git-credentials-429cd3bc-78a3-46e8-a911-25af3bf464f7.config'
+2026-12-01T07:51:46.9853898Z Cleaning up orphan processes
+2026-12-01T07:51:47.0142128Z Terminate orphan process: pid (7732) (vctip)
+2026-12-01T07:51:47.0200469Z Terminate orphan process: pid (8868) (MSBuild)
+2026-12-01T07:51:47.0264102Z Terminate orphan process: pid (7288) (conhost)
+2026-12-01T07:51:47.0669797Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
