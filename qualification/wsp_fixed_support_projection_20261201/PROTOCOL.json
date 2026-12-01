@@ -1,0 +1,257 @@
+{
+  "actual_state": {
+    "fresh_data_read_by_this_method": 0,
+    "full_checkpoint_builds": 0,
+    "head_model_or_DP_calls": 0,
+    "new_original_words_derived": 0,
+    "original_inputs_solved": 0
+  },
+  "audit_scope": {
+    "RN64_input_limit_unchanged": 8192,
+    "accepted_is_not_model_quality": true,
+    "new_exact_projection_is_new_optimization_arithmetic": true,
+    "partial_reduced_matrix_retained": false,
+    "private_vectors_returned_for_originals": true,
+    "resource_failure_is_not_infeasibility": true,
+    "source_ast_preparation": "Parsed only; no module execution, controls or original inputs; standalone AST preparation CPU was not measured.",
+    "source_enclosure_premises_inherited_not_reproved_by_core": true
+  },
+  "input_files": {
+    "matrix": {
+      "bytes": 104645,
+      "sha256": "8d5bd38a29fcc63cb55c0d2eefb436e483c0bedf717545a2215196a592c2278a"
+    },
+    "original_result": {
+      "bytes": 21875,
+      "sha256": "46ded6bcb2f0c229356110d8261d110facbbaa6e09970fc1298b0c35e15f83df"
+    },
+    "rhs": {
+      "bytes": 10434,
+      "sha256": "2292a029ab01772e52f6e38d21d0049e015803f358595267fe538ba26c6732d5"
+    },
+    "system": {
+      "bytes": 66850,
+      "sha256": "28d23a618eccdebbd8143dc64cf78105c3d64ef4dc8e045924e9f48021f9843c"
+    },
+    "vectors": {
+      "bytes": 2076,
+      "sha256": "f08e7900588028c936539c6389eb5fd2e03be2f0369c62e746a5a8e7a3cc1833"
+    }
+  },
+  "limits": {
+    "cost_note": "One exact algebraic projection is new optimization arithmetic even though no numerical QP/LP or iterative active-set method is used. Whole CPU/wall belongs to the separately reviewed owner.",
+    "exact_fraction_retained_bits": 16384,
+    "exact_primitive_attempt_cap": 2000000,
+    "future_body_cpu_seconds": 110,
+    "future_body_wall_seconds": 135,
+    "future_child_cpu_soft_hard_seconds": [
+      120,
+      125
+    ],
+    "future_science_address_space_bytes": 536870912,
+    "future_science_output_bytes": 25165824,
+    "future_whole_owner_cpu_seconds": 120,
+    "future_whole_owner_wall_seconds": 150,
+    "no_cap_escalation_or_retry": true,
+    "original_RN64_input_bits": 8192,
+    "original_RN64_kernel_unchanged": true,
+    "temporary_integer_statement": "Bounded Fraction operands can require larger unreduced temporaries; conservative algebraic ceiling3*16384+8 bits for a primitive is stated separately, not confused with the retained cap."
+  },
+  "method_freeze": {
+    "bytes": 9928,
+    "commit": "6ac039edd7d81c787b9f3db88b6aa6fbe9f936d0",
+    "path": "qualification/wsp_fixed_support_projection_20261201/METHOD_FREEZE.json",
+    "sha256": "408bb99212f39ce01e7722f08aac91a756476155003080a452295ceddb614de2"
+  },
+  "original_entry": {
+    "function": "anchored_projection.original_project",
+    "lambda_rule": "exact old657 nonnegative values and fixed48 strictly positive indices, no reoptimization",
+    "owner": "unchanged9bc single-child owner; not invoked by this pure kernel",
+    "required_original_shape": [
+      657,
+      147
+    ],
+    "requires_all_original_authentication_before_core": true,
+    "whole_file_adapter": "PENDING_REVIEW_NOT_IMPLEMENTED"
+  },
+  "payload_pins": {
+    "inner": {
+      "sha256": "fcd484241f10663c1b7f16f340daba7d1860e0390c2807f13d4f180723f3fa6e",
+      "shape": [
+        657
+      ]
+    },
+    "matrix": {
+      "sha256": "eda8e25affe1b62d825de980378f068f009fba4fb17ac12939064d8607e5e595",
+      "shape": [
+        657,
+        147
+      ]
+    },
+    "multipliers": {
+      "sha256": "fafd03e88226a3c0ad628dcf858b4073fd1e231b4e91fdbddaa937b8b539f4dc",
+      "shape": [
+        657
+      ]
+    },
+    "outer": {
+      "sha256": "b0f410a4b94e4c4cf60b3123254251456c0d888d3acde27373c2aeb1115726c1",
+      "shape": [
+        657
+      ]
+    },
+    "parent_q": {
+      "sha256": "2388d8ebe9f44da07f7896efb7ba7bb75b8cfcf72222f2b0e856c02ff55ace5b",
+      "shape": [
+        3,
+        49
+      ]
+    },
+    "point": {
+      "sha256": "62a4b0392ed11faef7a268af8ff0e3a043cd0f7517a7f5469deb0adb3a419fb6",
+      "shape": [
+        147
+      ]
+    }
+  },
+  "proposal": {
+    "G": "A_S*A_S^T",
+    "c": "c_i=b_inner_i+omega_i+tau*s_i for i in S",
+    "choice": "anchored_only",
+    "coordinate_rounding_bound": "e_j = 2^-53*(abs(q0_j)+B0) + 2^-1075",
+    "correction": "h=A_S^T*y",
+    "equality_system": "G*y=r",
+    "forbidden_fallbacks": [
+      "direct minimum-norm delta instead of anchored delta",
+      "new violated-row additions",
+      "new tau or margin scales",
+      "projection rescaling",
+      "another radius",
+      "alternative solver/pivot tolerance",
+      "retry after budget or representation refusal"
+    ],
+    "interpretation": "The unique minimum-Euclidean-change solution of the chosen compatible equalities. Old lambda defines S only; y is a new signed equality coefficient vector, not the old nonnegative dual. No inequality optimality or model optimum is claimed.",
+    "proposed_delta": "delta=p+h",
+    "residual": "r=c-A_S*p",
+    "row_guard": "omega_i = sum_j abs(A_i,j)*e_j",
+    "row_scale": "s_i = sum_j abs(A_i,j)",
+    "tau": "1/4503599627370496"
+  },
+  "public_controls": {
+    "command": "python3 -B test_projection.py",
+    "limits": {
+      "CPU_soft_hard": [
+        30,
+        35
+      ],
+      "address_space_bytes": 536870912
+    },
+    "no_original_numerical_test_reruns": true,
+    "original_file_reads": 0,
+    "planned_test_methods": 4,
+    "reference": "test_projection.py",
+    "status": "NOT_RUN"
+  },
+  "rank_handling": {
+    "arithmetic": "Exact rational row reduction of [G|r|I], without a floating rank tolerance.",
+    "certificate_labels": "Only z>=0 and z^T*b_inner,S>0 proves infeasibility of the original INNER inequalities. z^T*c>0 alone proves at most infeasibility of the strengthened margin system. Independently check the same z against b_outer,S; a positive OUTER result has only the original source/enclosure-domain implication. A mixed-sign equality witness is not an inequality Farkas certificate.",
+    "compatible_singular": "Set every nonpivot/free y coordinate to exact zero and read pivot y coordinates from the reduced RHS. Although y need not be unique, A_S^T*y is unique because ker(G)=ker(A_S^T). Verify all48 equalities exactly.",
+    "full_rank": "Read the unique y.",
+    "incompatible": "Select the first reduced zero-G row with nonzero RHS. Its transformation row gives z; orient so z^T*r>0 and verify A_S^T*z=0 exactly. Do not construct a second projection.",
+    "limitations": "INNER is a sufficient recorded cell, not the full real-model feasible set. No failed equality target or absent witness proves global infeasibility.",
+    "pivots": "Columns in increasing order; first nonzero row at or below the current pivot row, in the current deterministic row order; normalize pivot and eliminate it from every other row."
+  },
+  "representation_and_acceptance": {
+    "actual_acceptance": "All147 direct final words finite, all657 represented slacks A_i*dsharp-b_inner_i>=0, and max_j abs(dsharp_j)<=B0. No tolerance.",
+    "direct_final_Q": "For each of147 coordinates compute qsharp_j=RN64(exact(q0_j)+delta_j) once using the qualified integer nearest-even primitive. Exact zero uses positive zero. Do not first round delta toF64 and then add it.",
+    "implication": "Conditional recorded-cell witness under the unchanged original hidden/terminal/numeric error premises. No full checkpoint build, parameter application, forward, actual policy/NDU evaluation or production authority.",
+    "original_radius": "An original-R0 failure remains a failure. A B0-coordinate witness is not relabeled a B0-L2 or original-R0 witness.",
+    "represented_delta": "dsharp_j=exact(qsharp_j)-exact(q0_j)",
+    "rounding_proposal_diagnostics": "The global e bound applies when abs(delta_j)<=B0 and the corresponding finite head-magnitude guard holds. The stronger abs(delta_j)<=B0-e_j condition is recorded as a sufficient before-rounding coordinate guard. Neither diagnostic substitutes for the final exact word checks.",
+    "separate_reports": [
+      "all657 raw rational-delta slacks",
+      "all657 represented-delta slacks",
+      "raw and represented maximum absolute coordinate",
+      "raw and represented exact squared L2 norm",
+      "within original R0 L2 ball",
+      "within B0 L2 ball",
+      "within B0 coordinate box",
+      "proposed rounding guard applicability and tightened-coordinate guard"
+    ]
+  },
+  "row_identity_sha256": "9cc3f7c5b2f4dbb17252c38273622e8efe93c4679cd7c9dad30368660abbd3ff",
+  "schema": "hepta-fixed48-anchored-projection-core-protocol-v1",
+  "source_files": {
+    "METHOD_FREEZE.json": {
+      "bytes": 9928,
+      "sha256": "408bb99212f39ce01e7722f08aac91a756476155003080a452295ceddb614de2"
+    },
+    "THEORY.md": {
+      "bytes": 7691,
+      "sha256": "cc4813245f5ec7c984f65292e3415362cd3909985e4222e627cedb3d58bc1114"
+    },
+    "anchored_projection.py": {
+      "bytes": 18133,
+      "sha256": "3c097f3cb63dc8095b460f6c3d3f000ccb3ab9782f8d3f80f95a2e67b376fc14"
+    },
+    "inner_primal.py": {
+      "bytes": 9984,
+      "sha256": "41f2901e905fc43c28670dcce2c750fee21df89fa045277045d496ea21ff15a8"
+    },
+    "test_projection.py": {
+      "bytes": 7985,
+      "sha256": "1189a4126231bfc30acf65fe3c4a3f4315d2b48ed7b66f595f7192f248a5fe88"
+    }
+  },
+  "status": "DRAFT_ORIGINAL_SOLVE_NOT_AUTHORIZED",
+  "support_rows": [
+    5,
+    12,
+    24,
+    35,
+    36,
+    37,
+    38,
+    71,
+    76,
+    91,
+    115,
+    147,
+    168,
+    180,
+    196,
+    219,
+    238,
+    261,
+    280,
+    290,
+    291,
+    311,
+    338,
+    352,
+    358,
+    369,
+    386,
+    439,
+    449,
+    454,
+    459,
+    466,
+    487,
+    507,
+    509,
+    517,
+    527,
+    542,
+    567,
+    577,
+    587,
+    588,
+    591,
+    596,
+    614,
+    625,
+    637,
+    643
+  ]
+}

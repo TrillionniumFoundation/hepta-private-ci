@@ -1,0 +1,28 @@
+name: Fixed 48 anchored projection public controls
+on:
+  pull_request:
+    paths:
+      - 'qualification/wsp_fixed_support_projection_20261201/anchored_projection.py'
+      - 'qualification/wsp_fixed_support_projection_20261201/test_projection.py'
+      - 'qualification/wsp_fixed_support_projection_20261201/inner_primal.py'
+      - '.github/workflows/wsp-fixed48-anchored-projection.yml'
+permissions:
+  contents: read
+jobs:
+  public-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Four frozen public controls
+        working-directory: qualification/wsp_fixed_support_projection_20261201
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONHASHSEED: '0'
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          NUMEXPR_NUM_THREADS: '1'
+        run: python3 -B test_projection.py
