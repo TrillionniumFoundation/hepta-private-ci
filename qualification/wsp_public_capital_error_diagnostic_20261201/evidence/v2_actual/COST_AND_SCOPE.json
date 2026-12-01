@@ -1,0 +1,66 @@
+{
+  "schema": "hepta-qwen-error-diagnostic-cost-and-scope-v2",
+  "predecessor_v1": {
+    "status": "DIAGNOSTIC_INCOMPLETE",
+    "formal_exit_code": 2,
+    "provider_HTTP_calls": 0,
+    "reason": "system interpreter instead of original venv caused SDK_CONTRACT before Request/opener.open",
+    "CPU_prefix_seconds": 0.053635572,
+    "wall_prefix_seconds": 0.058701458998257294,
+    "tail_and_outer_waited_CPU": "UNKNOWN"
+  },
+  "v2_stage": {
+    "source_imports": 0,
+    "provider_calls": 0,
+    "CPU_prefix_seconds": 0.0005594200000000014,
+    "wall_prefix_seconds": 0.0005658290174324065,
+    "tail": "UNKNOWN"
+  },
+  "v2_diagnostic": {
+    "status": "DIAGNOSTIC_COLLECTION_COMPLETE",
+    "CPU_prefix_seconds": 0.221184658,
+    "wall_prefix_seconds": 41.38843800898758,
+    "start": "entry main; interpreter startup excluded",
+    "tail_and_outer_waited_CPU": "UNKNOWN",
+    "rpc_attempts": {
+      "files": 1,
+      "get": 1,
+      "introspect": 1,
+      "output": 1,
+      "status": 1
+    },
+    "rpc_completed": {
+      "files": 1,
+      "get": 1,
+      "introspect": 1,
+      "output": 1,
+      "status": 1
+    },
+    "whole_HTTP_files": 11,
+    "provider_notebook_mutations": 0,
+    "new_model_calls": 0
+  },
+  "v2_archive": {
+    "CPU_prefix_seconds": 0.014634600000000001,
+    "wall_prefix_seconds": 0.014649335003923625,
+    "tail": "UNKNOWN"
+  },
+  "original_scientific_worker": {
+    "status": "WORKER_FAILED",
+    "stage": "pre-download runtime version admission",
+    "worker_wait4_CPU_seconds": 0.16596,
+    "worker_wall_seconds": 0.20904671700000677,
+    "payload_controlled_CPU_before_final_receipt": 0.19751461499999998,
+    "payload_controlled_wall_before_final_receipt": 0.5573118590000092,
+    "costs_nested_do_not_add": true,
+    "model_downloads": 0,
+    "model_loads": 0,
+    "model_forwards": 0,
+    "zero_count_evidence": "matching original exception SHA + pinned source control flow, not timing",
+    "provider_startup_GPU_and_total_cost": "NOT_MEASURED"
+  },
+  "classification": "environment admission refusal, not a model quality or edit-efficacy failure",
+  "original_normal_artifacts_COMPLETE_gate_unchanged": true,
+  "original_request_record_and_eight_priors_unchanged": true,
+  "no_model_replay_authorized_or_performed": true
+}

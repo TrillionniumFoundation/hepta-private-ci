@@ -1,0 +1,59 @@
+{
+  "derivation": "exact source expression + observed installed version reproduces the complete recorded exception SHA",
+  "error_text_was_not_retained_by_worker": true,
+  "error_type": "ValueError",
+  "failure_phase": "pre-download runtime version admission",
+  "first_rejected_package": "transformers",
+  "later_unreached_incompatible_package": {
+    "name": "huggingface_hub",
+    "observed_version": "1.33.0",
+    "required_range": [
+      [
+        0,
+        30,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "new_model_execution": false,
+  "observed_version": "5.20.2",
+  "original_message_sha256": "dd0818ebdf58b844854cdf81b02804ab3bc56ad230744d4af5d4c9bb1153c740",
+  "original_scientific_status": "FAILED",
+  "original_worker_model_downloads": 0,
+  "original_worker_model_forwards": 0,
+  "original_worker_model_loads": 0,
+  "reconstructed_original_message": "installed package outside predeclared release API range: 5.20.2",
+  "required_range": [
+    [
+      4,
+      55,
+      0
+    ],
+    [
+      5,
+      0,
+      0
+    ]
+  ],
+  "schema": "hepta-qwen-original-failure-source-proof-v1",
+  "source_pins": {
+    "SCIENTIFIC_PROTOCOL.json": {
+      "bytes": 11404,
+      "sha256": "627fb80a4e2b1a9a192c91f906fb7af29138c68ad79850cb9c9e6b12871bbfe7"
+    },
+    "scientific_worker.py": {
+      "bytes": 5774,
+      "sha256": "4cbbb18e5cf6a4b16a21353c097908f4fee0859a08feeb47be6acd349079297c"
+    },
+    "source/run.py": {
+      "bytes": 23449,
+      "sha256": "889d981e5881525dd2c22240b9db16c65b5546174ca13c09c3b05c4d5d5be120"
+    }
+  },
+  "zero_counts_basis": "source-bound control flow at the matching exception precedes public_assets.obtain and runner.main; full manifest preserves no later-stage outputs; not an elapsed-time inference"
+}

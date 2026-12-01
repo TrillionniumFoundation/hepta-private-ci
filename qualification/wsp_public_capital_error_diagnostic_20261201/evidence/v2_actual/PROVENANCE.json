@@ -1,0 +1,47 @@
+{
+  "schema": "hepta-qwen-error-diagnostic-provenance-v2",
+  "source_commit": "310e908b3bfc9c63ff11a9e0c3e61c8e1afffc22",
+  "protocol": {
+    "bytes": 6544,
+    "sha256": "16c7f78afd0c6a1844baaca2f3410a1203bdc94c57c3aa43b8b234d546435e46"
+  },
+  "request": {
+    "bytes": 2686,
+    "sha256": "e777af735f8b4e3c975d9064ed3ecd146349783100941a7e8129b8966f84472c"
+  },
+  "result": {
+    "bytes": 6418,
+    "sha256": "02111a70e386753e8b398f50f6ac778980c01da26a4a43d2bc02e4a78cfba9b1"
+  },
+  "remote_directory_archive": {
+    "bytes": 308045,
+    "sha256": "a6171cf9aa16dbb0b36c26a6e5d4d3e21e8495312b310b27c5a138cf88b56c18"
+  },
+  "remote_members": 76,
+  "original_payload_source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "e44590a7d97abedc92dd6f7adae5a67d30c863c6",
+    "directory": "qualification/wsp_public_capital_kaggle_20261201"
+  },
+  "original_source_bundle": {
+    "bytes": 75184,
+    "sha256": "ce5371b90139af78382b9db2c0ebc27c391d6798a0aa1f476ba5ea98117b3f3c",
+    "members": 22
+  },
+  "original_execution_manifest": {
+    "bytes": 1849,
+    "sha256": "cb93ac5cf7f81b39a60f6c40a0010b73139e96ac3e0aa6e7d1dc5de1dcd935aa"
+  },
+  "original_files_status": "11 whole HTTP outputs and all declared payload members independently read and SHA checked",
+  "original_record_artifacts_untouched": true,
+  "privacy": "Full manifest, request, account identity, parsed RPC responses, transfer URLs, H observations and executable provenance stay private. Published originals below have no account/host/provider identity.",
+  "evidence_representation": "Original worker files are exact bytes; RPC files are complete canonical serializations of parsed provider responses, not raw HTTP bodies.",
+  "postprocess_read_errors": [
+    {
+      "kind": "two read_multiple_file calls used absent result basenames",
+      "effect": "whole batch rejected without bytes; preserved original H errors, then read actual source-declared filenames",
+      "provider_calls": 0,
+      "science_calls": 0
+    }
+  ]
+}
