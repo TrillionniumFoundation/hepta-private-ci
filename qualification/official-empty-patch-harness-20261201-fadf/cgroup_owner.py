@@ -16,6 +16,34 @@ def numbers(raw):
         result[key] = int(value)
     return result
 
+def require_unit_files_absent(raw, targets):
+    # The command still requires exit 0. Unlike a filtered query, a complete
+    # nonempty inventory does not use systemctl's no-matches exit 1 as absence.
+    require(type(raw) is bytes and 0 < len(raw) <= 4 * 1024**2,
+            "complete unit-file inventory within the unchanged command output bound")
+    text = raw.decode("ascii")
+    require(text.endswith("\n"), "complete LF-terminated inventory")
+    states = {"enabled", "enabled-runtime", "linked", "linked-runtime", "alias", "masked",
+              "masked-runtime", "static", "disabled", "indirect", "generated", "transient", "bad"}
+    presets = {"enabled", "disabled", "ignored", "n/a", "-"}
+    suffixes = {"service", "socket", "target", "device", "mount", "automount", "swap",
+                "timer", "path", "slice", "scope"}
+    units = set()
+    for line in text.splitlines(keepends=True):
+        row = re.fullmatch(r"([A-Za-z0-9:@_.\\-]+)[ \t]+([a-z-]+)[ \t]+([a-z/-]+)[ \t]*\n", line)
+        require(row is not None, "exact three-column unit-file row without header or control bytes")
+        name, state, preset = row.groups()
+        prefix, dot, suffix = name.rpartition(".")
+        require(prefix and dot and suffix in suffixes and len(name) < 256,
+                "complete systemd unit-file name")
+        require(state in states and preset in presets and name not in units,
+                "recognized row state/preset and unique unit-file name")
+        units.add(name)
+    require(len(targets) == 2 and len(set(targets)) == 2 and units.isdisjoint(targets),
+            "do not adopt an existing exact unit file")
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+            "unit_files": len(units), "exact_absent_targets": list(targets)}
+
 class CgroupOwner:
     def __init__(self, directory, commands, run_id):
         require(re.fullmatch(r"[0-9]{1,20}", run_id) is not None, "actual workflow run identifier")
@@ -56,12 +84,15 @@ class CgroupOwner:
         require(not self.path.exists(), "new parent namespace only")
         # Listing existing units does not load an implicit slice as `show` can.
         # Absence is a precondition, never proof of ownership or permission to adopt.
-        for name, verb in [("loaded-unit-inventory", "list-units"),
-                           ("unit-file-inventory", "list-unit-files")]:
-            raw = self.commands.run(name,
-                    ["systemctl",verb,"--all","--full","--plain","--no-legend","--no-pager",
-                     self.slice,self.service], self.directory)
-            require(raw.strip()==b"", "do not adopt an existing unit or unit file")
+        raw = self.commands.run("loaded-unit-inventory",
+                ["systemctl","list-units","--all","--full","--plain","--no-legend","--no-pager",
+                 self.slice,self.service], self.directory)
+        require(raw.strip()==b"", "do not adopt an existing loaded unit")
+        raw = self.commands.run("unit-file-inventory",
+                ["systemctl","list-unit-files","--all","--full","--plain","--no-legend","--no-pager"],
+                self.directory)
+        inventory = require_unit_files_absent(raw, (self.slice, self.service))
+        save_json(self.directory / "UNIT_FILE_INVENTORY.json", inventory)
         require(not self.path.exists(), "parent still absent before creation intent")
         save_json(self.directory / "CREATE_INTENT.json", {"slice":self.slice,"service":self.service,
                   "holder_executable":"/usr/bin/true","attempt":1})
