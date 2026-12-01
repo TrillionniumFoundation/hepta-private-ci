@@ -16,6 +16,7 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
 mod deletion;
+mod hcsn_pen_phase;
 pub mod hcsn_shadow_readout;
 mod inference_control;
 mod journal;
@@ -33,6 +34,9 @@ pub use deletion::DeletionRebuildError;
 pub use deletion::NeuronDeletionRebuildPlanV1;
 pub use deletion::NeuronDeletionRebuildReceiptV1;
 pub use deletion::validate_deletion_rebuild;
+pub use hcsn_pen_phase::HcsnPenPhaseErrorV1;
+pub use hcsn_pen_phase::HcsnPenPhaseV1;
+pub use hcsn_pen_phase::HcsnPenPredictionV1;
 pub use inference_control::InferenceControlModelPort;
 pub use inference_control::NeuronInferenceControlPort;
 pub use journal::JournalAnchor;

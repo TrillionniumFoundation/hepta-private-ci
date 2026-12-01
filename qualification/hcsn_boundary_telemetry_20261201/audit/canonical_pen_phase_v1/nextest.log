@@ -1,0 +1,109 @@
+{"command": ["just", "test", "-p", "codex-hepta-neuron", "--test", "hcsn_pen_phase", "--offline", "--success-output", "immediate"], "dotslash": null}
+[1mRUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"[0m
+   Compiling typenum v1.20.0
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+    Building [=>                          ] 4/41: typenum                                                             warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.228` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+   Compiling serde_core v1.0.228
+    Building [========>                  ] 15/41: serde_core, typenum                                                    Compiling generic-array v0.14.7
+    Building [=========>                 ] 16/41: serde_core, generic-array                                              Compiling block-buffer v0.10.4
+    Building [==========>                ] 17/41: serde_core, block-buffer                                               Compiling crypto-common v0.1.7
+    Building [==========>                ] 18/41: serde_core, crypto-common                                              Compiling digest v0.10.7
+    Building [===========>               ] 19/41: serde_core, digest                                                  warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.149` which wasn't produced by cargo metadata
+   Compiling sha2 v0.10.9
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.228` which wasn't produced by cargo metadata
+    Building [================>          ] 26/41: serde_core, sha2                                                       Compiling memchr v2.8.1
+    Building [==================>        ] 30/41: serde_core, memchr                                                     Compiling serde v1.0.228
+    Building [===================>       ] 31/41: serde, memchr                                                          Compiling serde_json v1.0.149
+    Building [====================>      ] 32/41: serde, serde_json                                                      Compiling codex-hepta-types v0.0.0 (/tmp/hepta-hcsn-ci-bba0205-20261201-v3/codex-rs/hepta-types)
+    Building [====================>      ] 33/41: codex-hepta-types, serde_json                                          Compiling codex-hepta-infer-core v0.0.0 (/tmp/hepta-hcsn-ci-bba0205-20261201-v3/codex-rs/hepta-infer-core)
+    Building [=====================>     ] 34/41: codex-hepta-infer-core, codex-hepta-types                              Compiling yansi v1.0.1
+    Building [======================>    ] 35/41: codex-hepta-infer-core, yansi                                          Compiling diff v0.1.13
+    Building [======================>    ] 36/41: codex-hepta-infer-core, diff                                           Compiling pretty_assertions v1.4.1
+    Building [=======================>   ] 37/41: codex-hepta-infer-core, pretty_assertions                              Compiling codex-hepta-neuron v0.0.0 (/tmp/hepta-hcsn-ci-bba0205-20261201-v3/codex-rs/hepta-neuron)
+    Building [========================>  ] 38/41: codex-hepta-infer-core, codex-hepta-neuron                              Building [========================>  ] 39/41: codex-hepta-neuron                                                      Building [=========================> ] 40/41: hcsn_pen_phase(test)                                                    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.74s
+     Running [ 00:00:00]                                                                                           0/4: [2K     Running [ 00:00:00]                                                                                           0/4: [2K     Running [ 00:00:00]                                                                                           0/4: [2K     Running [ 00:00:00]                                                                                           0/4: [2K     Running [ 00:00:00]                                                                                           0/4: [2K     Running [ 00:00:00]                                                                                           0/4: [2K     Running [ 00:00:00]                                                                                           0/4: [2K     Running [ 00:00:00]                                                                                           0/4: [2K     Running [ 00:00:00]                                                                                           0/4: [2K     Running [ 00:00:00]                                                                                           0/4: [2K     Running [ 00:00:00]                                                                                           0/4: [2K     Running [ 00:00:00]                                                                                           0/4: [2K     Running [ 00:00:00]                                                        0/4: 4 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase nt_drive_matches_independent_analytic_hit_and_reset_solution
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase rejects_mismatched_identity_layout_and_invalid_model_fields
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase rejects_bad_raw_coordinates_and_finite_arithmetic_overflow
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase evaluates_real_raw_traces_against_frozen_scalar_outputs     [4A[2K[1B[2K[1B[2K[1B[2K[1B[2K[4A────────────
+ Nextest run ID f1f234e3-3156-4692-ab8d-77b092366095 with nextest profile: local
+    Starting 4 tests across 1 binary
+     Running [ 00:00:00]                                                        0/4: 4 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase nt_drive_matches_independent_analytic_hit_and_reset_solution
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase rejects_mismatched_identity_layout_and_invalid_model_fields
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase rejects_bad_raw_coordinates_and_finite_arithmetic_overflow
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase evaluates_real_raw_traces_against_frozen_scalar_outputs     [4A[2K[1B[2K[1B[2K[1B[2K[1B[2K[4A     Running [ 00:00:00]                                                        0/4: 4 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase nt_drive_matches_independent_analytic_hit_and_reset_solution
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase rejects_mismatched_identity_layout_and_invalid_model_fields
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase rejects_bad_raw_coordinates_and_finite_arithmetic_overflow
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase evaluates_real_raw_traces_against_frozen_scalar_outputs     [4A[2K[1B[2K[1B[2K[1B[2K[1B[2K[4A     Running [ 00:00:00]                                                        0/4: 4 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase nt_drive_matches_independent_analytic_hit_and_reset_solution
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase rejects_mismatched_identity_layout_and_invalid_model_fields
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase rejects_bad_raw_coordinates_and_finite_arithmetic_overflow
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase evaluates_real_raw_traces_against_frozen_scalar_outputs     [4A[2K[1B[2K[1B[2K[1B[2K[1B[2K[4A     Running [ 00:00:00] █████████████▌                                         1/4: 4 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase nt_drive_matches_independent_analytic_hit_and_reset_solution
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase rejects_mismatched_identity_layout_and_invalid_model_fields
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase rejects_bad_raw_coordinates_and_finite_arithmetic_overflow
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase evaluates_real_raw_traces_against_frozen_scalar_outputs     [4A[2K[1B[2K[1B[2K[1B[2K[1B[2K[4A     Running [ 00:00:00] █████████████▌                                         1/4: 4 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase nt_drive_matches_independent_analytic_hit_and_reset_solution
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase rejects_mismatched_identity_layout_and_invalid_model_fields
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase rejects_bad_raw_coordinates_and_finite_arithmetic_overflow
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase evaluates_real_raw_traces_against_frozen_scalar_outputs     [4A[2K[1B[2K[1B[2K[1B[2K[1B[2K[4A     Running [ 00:00:00] █████████████▌                                         1/4: 4 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase nt_drive_matches_independent_analytic_hit_and_reset_solution
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase rejects_mismatched_identity_layout_and_invalid_model_fields
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase rejects_bad_raw_coordinates_and_finite_arithmetic_overflow
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase evaluates_real_raw_traces_against_frozen_scalar_outputs     [4A[2K[1B[2K[1B[2K[1B[2K[1B[2K[4A     Running [ 00:00:00] ███████████████████████████▏                           2/4: 4 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase nt_drive_matches_independent_analytic_hit_and_reset_solution
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase rejects_mismatched_identity_layout_and_invalid_model_fields
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase rejects_bad_raw_coordinates_and_finite_arithmetic_overflow
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase evaluates_real_raw_traces_against_frozen_scalar_outputs     [4A[2K[1B[2K[1B[2K[1B[2K[1B[2K[4A     Running [ 00:00:00] ███████████████████████████▏                           2/4: 4 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase nt_drive_matches_independent_analytic_hit_and_reset_solution
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase rejects_mismatched_identity_layout_and_invalid_model_fields
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase rejects_bad_raw_coordinates_and_finite_arithmetic_overflow
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase evaluates_real_raw_traces_against_frozen_scalar_outputs     [4A[2K[1B[2K[1B[2K[1B[2K[1B[2K[4A        PASS [   0.003s] codex-hepta-neuron::hcsn_pen_phase constant_drive_matches_independent_analytic_hit_and_reset_solution
+  stdout ───
+
+    running 1 test
+    test constant_drive_matches_independent_analytic_hit_and_reset_solution ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] codex-hepta-neuron::hcsn_pen_phase evaluates_real_raw_traces_against_frozen_scalar_outputs
+  stdout ───
+
+    running 1 test
+    frozen raw rows=8 scalar max_logit_abs=0
+    test evaluates_real_raw_traces_against_frozen_scalar_outputs ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [   0.003s] codex-hepta-neuron::hcsn_pen_phase rejects_bad_raw_coordinates_and_finite_arithmetic_overflow
+  stdout ───
+
+    running 1 test
+    test rejects_bad_raw_coordinates_and_finite_arithmetic_overflow ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] codex-hepta-neuron::hcsn_pen_phase rejects_mismatched_identity_layout_and_invalid_model_fields
+  stdout ───
+
+    running 1 test
+    test rejects_mismatched_identity_layout_and_invalid_model_fields ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+────────────
+     Summary [   0.005s] 4 tests run: 4 passed, 0 skipped
+     Running [ 00:00:00] ██████████████████████████████████████████████████████ 4/4: 4 running, 0 passed, 0 skipped     
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase nt_drive_matches_independent_analytic_hit_and_reset_solution
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase rejects_mismatched_identity_layout_and_invalid_model_fields
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase rejects_bad_raw_coordinates_and_finite_arithmetic_overflow
+             [ 00:00:00] codex-hepta-neuron::hcsn_pen_phase evaluates_real_raw_traces_against_frozen_scalar_outputs     [4A[2K[1B[2K[1B[2K[1B[2K[1B[2K[4A{"command": ["just", "test", "-p", "codex-hepta-neuron", "--test", "hcsn_pen_phase", "--offline", "--success-output", "immediate"], "exit_code": 0, "elapsed_seconds": 3.927051561011467}

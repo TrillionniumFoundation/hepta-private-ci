@@ -1,0 +1,63 @@
+{
+  "base_sha": "bba0205d677fb42bbecf570df7d08dc55883b30b",
+  "executed_checkout": "/tmp/hepta-hcsn-ci-bba0205-20261201-v3",
+  "scope": "Canonical read-only numerical HCSNPD01 backend. No ordinary daemon route, selection, owner grant or Tabular/Q24 adaptation.",
+  "source_files": {
+    "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs": {
+      "sha256": "3cefcb09577644c478134de35900db6a9030b2da1b0513a17fa40a4674d14c69",
+      "bytes": 7863
+    },
+    "codex-rs/hepta-neuron/tests/hcsn_pen_phase.rs": {
+      "sha256": "dd1d0a27a133abcf8cb422f6219ab58d9d142b28dcf377eea66f7fcb86dbede8",
+      "bytes": 5273
+    },
+    "codex-rs/hepta-neuron/src/lib.rs": {
+      "sha256": "f4da2fd21ce40c87e6f535937b5c9c5755a9aa2a3b767af7a58659ec2171ba86",
+      "bytes": 9670
+    },
+    "codex-rs/hepta-neuron/BUILD.bazel": {
+      "sha256": "f6df7e91baf77b53dc65f7668ffe51e87971cd0f27e890862683c29919e68570",
+      "bytes": 262
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin": {
+      "sha256": "2efca33c1270f0f38ca8489db93dbc4ca3326111a48700a3014efe792dcc4f74",
+      "bytes": 10664
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1-rows.bin": {
+      "sha256": "284a5cc89d5de03322252d533c2d444b7a44ebc210d200e7afe23561a3507e10",
+      "bytes": 500
+    },
+    "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.md": {
+      "sha256": "210a5e65fd28ad203ed53f654fbc3c20f436046a25a44540c8f494c49c930c58",
+      "bytes": 1944
+    }
+  },
+  "clippy": {
+    "exit_code": 0,
+    "elapsed_seconds": 5.515200198016828
+  },
+  "nextest": {
+    "exit_code": 0,
+    "passed": 4,
+    "skipped": 0,
+    "elapsed_seconds": 3.927051561011467,
+    "run_id": "f1f234e3-3156-4692-ab8d-77b092366095",
+    "real_raw_rows": 8,
+    "logits_compared": 80,
+    "maximum_scalar_logit_abs": 0,
+    "exact_classes_and_spike_counts": true
+  },
+  "fixture_provenance": "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.md",
+  "final_fmt": {
+    "exit_code": 0,
+    "diff_check_exit_code": 0,
+    "elapsed_seconds": 0.43246149699552916,
+    "post_test_code_change": "Two explanatory comments plus formatter whitespace only; no algorithm or fixture changes.",
+    "tests_rerun_after_fmt": false
+  },
+  "limits": [
+    "Eight selected real raw traces are a regression fixture, not a new full-dataset accuracy result.",
+    "Original scalar versus CPU Torch disagreement on row 1313 and full-set maximum logit error 0.009765625 remain.",
+    "Bazel compile_data is wired through integration_compile_data_extra; Bazel itself was not executed on this host."
+  ]
+}
