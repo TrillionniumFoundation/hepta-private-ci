@@ -4,8 +4,8 @@
   "status": "DRAFT_NEGATIVE_FRESH_QUALITY_WITH_EXPLICIT_OPEN_BLOCKERS",
   "report": {
     "file": "REPORT_ZH.md",
-    "bytes": 149604,
-    "sha256": "f4ab512b4b046a6d20c64acf2c302fad13860fe90d4ccb3ed4af35ea25a17894"
+    "bytes": 158169,
+    "sha256": "b6546a5cd9b5e25f1367315eef439434302cd8aefd77a9e48ea9cfcb4b5d6a77"
   },
   "scope": [
     "original checkpoint comparisons",
@@ -359,7 +359,7 @@
     },
     "stage": "Exact projection result only; later actual checkpoint attainment is recorded separately"
   },
-  "literature_last_checked_utc": "2026-12-01T11:57:33Z",
+  "literature_last_checked_utc": "2026-12-01T18:57:39Z",
   "literature_scope": "Primary papers and author repositories; no claim of exhaustive coverage or a newer verified publication beyond those cited.",
   "live_identity_audit": "New current hashes match all experiment parents; operational details retained privately; no live efficacy claim",
   "combined_v2_actual": {
@@ -517,19 +517,23 @@
     "primary_unavailable_interval_utc": "Approximately08:14 through09:14",
     "lost_B49_inner_result_recomputed": false
   },
-  "last_evidence_update_utc": "2026-12-01T18:17:46Z",
+  "last_evidence_update_utc": "2026-12-01T19:46:58Z",
   "current_training_observation": {
     "file": "CURRENT_TRAINING_OBSERVATION.safe.json",
-    "evidence_commit": "3636e31e9a793fcf03b5ab06028e1296006a1e05",
+    "evidence_commit": "b4f9e62cdbd12f2a598117f2ffc2551b17753a6d",
     "observed_utc": {
-      "trainer": "2026-12-01T16:30:59.074Z",
-      "source_readiness": "2026-12-01T16:31:11.655Z"
+      "trainer": "2026-12-01T19:19:32.761Z",
+      "source_readiness": "2026-12-01T19:19:41.716Z",
+      "evaluator": "2026-12-01T19:19:54.544Z"
     },
     "training_state": "HOLD_NEW_TRAINING_FORWARD_WINDOW",
     "current_blockers": [
+      "HOST_FULL_MEMORY_PSI_PRESSURE",
       "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
     ],
-    "resource_blockers": [],
+    "resource_blockers": [
+      "HOST_FULL_MEMORY_PSI_PRESSURE"
+    ],
     "running_training": 0,
     "admitted_training": 0,
     "usable_source_windows": 0,
@@ -2738,7 +2742,7 @@
     "public_publication_encoding_error_and_correction": "NATIVE_RESERVE_PUBLIC_READBACK.safe.json"
   },
   "hepta33_public43_and_full_tree_source": {
-    "status": "SOURCE_IMPLEMENTATIONS_REVIEWED_NOT_EXECUTED",
+    "status": "TWO_FIXED_PUBLIC_COMPLETE_CASES_ACTUALLY_QUALIFIED_ORIGINAL_PRIVATE_EQUIVALENCE_OPEN",
     "public43_ref": "4d9bcfd385b6891404314386b3843c99fc9e7e5f",
     "full_tree_math_ref": "c4ca7d90dfcaade7b9fd93ac275a06ec83eb876e",
     "root_review_file": "ROOT_HEPTA33_INTERFACE_AND_TREE_REVIEW.safe.json",
@@ -2770,28 +2774,30 @@
     },
     "serializer_source_ref_received": "d0dcf1faeb49ea7898ed24280961ed998d2db491",
     "serializer_root_review_complete": true,
-    "compiled_or_executed": false,
+    "compiled_or_executed": true,
     "original_oracle_equivalence": false,
-    "actual85_qualified": false,
+    "actual85_qualified": true,
     "model_quality": false,
     "production_adoption": false,
     "complete85": {
       "algorithm_ref": "d1d91f058cebb008cd387b0d1549c4d16fbdc538",
       "metadata_ref": "fc73ffb54b5413abb0164813fe8cea874708def8",
-      "reviewed_not_executed": true,
+      "reviewed_not_executed": false,
       "root_whole_GET_files": 7,
       "peer_blob": "fc78cc2d35dd14b59878c6e9f98e051dad9f8fe3",
       "conditional_success_RN_upper": 14217,
       "actual_installed_numpy_qualified": false,
-      "peer_file": "HEPTA33_REPRESENT85_PEER_REVIEW.original.json"
+      "peer_file": "HEPTA33_REPRESENT85_PEER_REVIEW.original.json",
+      "actual_public_states": 6
     },
     "fee_guard": {
       "ref": "061f5936a3a8654a231e6683184b887e145690ec",
       "source_reviewed": true,
       "peer_blob": "732fb66af1b97ce0d5b261528742ecb7966ad2bd",
-      "actual_executions": 0,
+      "actual_executions": 2,
       "original_fee_equivalence": false,
-      "peer_file": "HEPTA33_FEE_GUARD_PEER_REVIEW.original.json"
+      "peer_file": "HEPTA33_FEE_GUARD_PEER_REVIEW.original.json",
+      "actual_execution_scope": "public manufactured laws only"
     },
     "new_root_review": {
       "file": "ROOT_HEPTA33_COMPLETE_SOURCE_REVIEW.safe.json",
@@ -2802,11 +2808,159 @@
       "design_ref": "0b04f2d8e176aa83d675bf1db50c851855be3d4b",
       "fixture_ref": "8bce2ec0cc0cc41d7a98560de63905e868df2d0b",
       "planned_cases": 2,
-      "actual_cases": 0,
-      "owner_frozen": false,
-      "source_in_progress": true,
+      "actual_cases": 2,
+      "owner_frozen": true,
+      "source_in_progress": false,
       "sorted_grid_issue_fixed_before_materialization": true,
-      "original_constructor_law_equivalence": false
+      "original_constructor_law_equivalence": false,
+      "execution_commit": "c4ea83680228bedf8359b6dd2e88580dba4fc0f8",
+      "run": 46728089179,
+      "job": 142931557539,
+      "official_conclusion": "success",
+      "all_originals_verified": true,
+      "actual_file": "HEPTA33_INTEGRATED_PUBLIC_ACTUAL.safe.json"
+    },
+    "actual85_scope": "six fixed public source-order states only; not installed NumPy/BLAS"
+  },
+  "current_training_observation_history": [
+    {
+      "file": "CURRENT_TRAINING_OBSERVATION.safe.json",
+      "evidence_commit": "3636e31e9a793fcf03b5ab06028e1296006a1e05",
+      "observed_utc": {
+        "trainer": "2026-12-01T16:30:59.074Z",
+        "source_readiness": "2026-12-01T16:31:11.655Z"
+      },
+      "training_state": "HOLD_NEW_TRAINING_FORWARD_WINDOW",
+      "current_blockers": [
+        "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
+      ],
+      "resource_blockers": [],
+      "running_training": 0,
+      "admitted_training": 0,
+      "usable_source_windows": 0,
+      "next_calendar_is_not_admission": true,
+      "full_original_private_archive_persisted": true,
+      "new_checkpoint_rehash": false,
+      "new_model_quality_result": false
     }
+  ],
+  "hepta33_integrated_public_actual": {
+    "file": "HEPTA33_INTEGRATED_PUBLIC_ACTUAL.safe.json",
+    "bytes": 8588,
+    "sha256": "8ff5c39c3168d4f9b9277bae66645472876b5fd0c16cd5106c0aa64c8edc8969",
+    "source_commit": "c4ea83680228bedf8359b6dd2e88580dba4fc0f8",
+    "run": 46728089179,
+    "job": 142931557539,
+    "actual_work": {
+      "standalone_builds": 1,
+      "native_case_processes": 2,
+      "native_Bellman_compiles": 2,
+      "native_Bellman_evaluations": 2,
+      "independent_reference_processes": 2,
+      "public_input_case_preparations": 2,
+      "distinct_public_case_definitions": 2,
+      "nodes": 1251,
+      "edges": 1249,
+      "legal_action_Q_values_compared": 4632,
+      "retained_comparison_checks": 43377,
+      "native_wide_attempted": 1363186,
+      "native_wide_returned": 1363186,
+      "native_tree_literal_attempted": 3845,
+      "native_tree_literal_returned": 3845,
+      "independent_Fraction_operations_returned": 250890,
+      "successful_represent85_states": 6,
+      "compared_words_per_state": 85,
+      "represent85_attempted": 84047,
+      "represent85_returned": 84046,
+      "expected_budget_refusal": {
+        "attempted": 954,
+        "returned": 953,
+        "error": "RN(OperationBudget)"
+      },
+      "expected_typed_refusal": {
+        "attempted": 0,
+        "returned": 0,
+        "error": "HomogeneousTargetIsNotDeploymentBelief"
+      },
+      "fee_guards": 2,
+      "fee_outer_operations": 72,
+      "fee_nested_exact_operations": 36,
+      "fee_RN_operations": 12
+    },
+    "originals": {
+      "outer": {
+        "bytes": 33004562,
+        "sha256": "cc39a55bf4a7abeb2475ab4984152b921a0c9b9e7c8a15c8ea8a6c35bafad642"
+      },
+      "inner": {
+        "bytes": 33003131,
+        "sha256": "abba76397c282e542c7658d693be8bef1651cf06f83546dc3f8e2644b6191a4c"
+      },
+      "members": 251,
+      "all_CRC_SHA_verified": true,
+      "ELF": {
+        "bytes": 4973296,
+        "sha256": "d9fec08280625fe09cdbd79b3b594373e48cd4c0f53f99e249e44fa58cad133a"
+      }
+    },
+    "packet": {
+      "schema": "hepta33-integrated-public-v2-evidence-persistence-v1",
+      "archive": {
+        "bytes": 8464295,
+        "sha256": "65d286ea4ed7d85246486d0f707f9a7ffcf289d484eaa149edb93e1bf4b70923"
+      },
+      "members": 162,
+      "all_members_byte_readback": true,
+      "durable_ACK": true,
+      "version": 0,
+      "metadata_applied": true,
+      "complete_originals_and_prior_failures_preserved": true
+    },
+    "scope": {
+      "new_public_mathematical_qualification": true,
+      "original_private_checkpoint_qualification": false,
+      "original_H49_qualification": false,
+      "installed_Hepta_Numpy_F64_equivalence": false,
+      "Rust_1_95_Runtime_qualification": false,
+      "end_to_end_NDU_or_trading_return_improvement": false,
+      "direct_edit_vs_GD_quality_evidence_from_this_run": false,
+      "private_or_stopped_provider_job_replayed": false,
+      "gradient_steps": 0,
+      "model_forwards": 0
+    },
+    "first_failed_run_preserved": 46724803538
+  },
+  "latest_literature_additional_primary_audit": {
+    "file": "LATEST_WSP_20261201_1857_PRIMARY_AUDIT.json",
+    "bytes": 6414,
+    "sha256": "cee5a3c2c2969ddee57d273d404a4836eec631616a788f83946d0565ad68185a",
+    "source_review_only": true,
+    "new_model_runs": 0
+  },
+  "adaround_public_validation_original": {
+    "file": "ADAROUND_PUBLIC_VALIDATION_ORIGINAL.safe.json",
+    "archive": {
+      "bytes": 17509,
+      "sha256": "e0765cb34978754a9f864cd704640031596b6136305204e9efbf9827a53ee56e"
+    },
+    "array_or_header_decodes": 0,
+    "excludes": "prior tool retrieval, final receipt/write/exit, persistent upload",
+    "git_blob": "f44d80a257d945b0c23ffcddf8be435f8114dceb",
+    "includes": "base64 decode, whole and Git hashes, create-only writes/fsync, compression and complete ZIP/readback/hash",
+    "members": 4,
+    "original": {
+      "bytes": 40128,
+      "sha256": "5d022908e18a0ded2d83c69668c9801b0b901b91bf5206b6ef16bfefea3ec1d5"
+    },
+    "provider_calls": 0,
+    "schema": "hepta.adaround.public-original-byte-only-package.v1",
+    "science_calls": 0,
+    "self_CPU_prefix_seconds": 0.00933196,
+    "status": "COMPLETE_ORIGINAL_BYTES_NO_ARRAY_DECODE",
+    "wall_prefix_seconds": 0.1784012639982393,
+    "persisted": true,
+    "metadata_applied": true,
+    "full_packet_readback": true,
+    "source_ref": "6d5f1385a22b5f61395f4fe7a9d39f48405a6dd8"
   }
 }

@@ -1,0 +1,150 @@
+{
+  "schema": "hepta-wsp-primary-update-20261201-1857-v1",
+  "status": "PRIMARY_AND_SOURCE_REVIEW_ONLY_NOT_A_REPRODUCTION",
+  "observed_UTC": "2026-12-01T18:57:39Z",
+  "search": {
+    "queries": [
+      "\"weight-space programming\" December 2026",
+      "\"weight space programming\" \"2612\"",
+      "site:arxiv.org \"weight-space\" \"2026\" \"programming\" GPT"
+    ],
+    "recency_days": [
+      2,
+      3,
+      2
+    ],
+    "new_2612_paper_verified": false,
+    "exhaustive_coverage_claimed": false
+  },
+  "vlm": {
+    "paper": "https://arxiv.org/html/2611.39858v1",
+    "submitted_UTC": "2026-11-29T16:47:59Z",
+    "title": "Edits Without Abilities: Weight-Space Programming on a Small Vision-Language Model",
+    "source_read": "abstract, full methods and results through section5.5",
+    "author_report_only": {
+      "runs": 12,
+      "tasks": 6,
+      "target": "Qwen3.5-0.8B",
+      "editor": "Claude Opus5.5",
+      "matched_gradient_baseline": false,
+      "english_OCR_CER": {
+        "base": 0.67,
+        "large_budget": 0.36
+      },
+      "MathVision": {
+        "items": 246,
+        "base_accuracy_percent": 24.8,
+        "b10": 19.9,
+        "b30": 17.1,
+        "evaluations_per_bundle": 1
+      }
+    },
+    "source_scope": "Dec1 repository code is newer than the paper submission; it is not asserted to be the exact code that produced every paper row.",
+    "independent_source_findings": [
+      "ForwardServer.handle counts a failed request as uncharged even if a preceding model call returned; reported pass budget is not complete compute accounting.",
+      "evaluate.py warns on harness code_hash mismatch; it does not use that warning as a refusal.",
+      "compare.py compares metadata and pairs the intersection of item IDs. That source alone does not prove identical complete per-item return sets.",
+      "Budget pairs also vary effort or split in several tasks; they are not clean marginal-budget ablations."
+    ],
+    "inference_limits": [
+      "A failed visual or connector edit on these tasks is not a general impossibility theorem about adding capabilities by editing.",
+      "The response to distribution shift can differ by edit; a different edit not losing on MathVision does not by itself rule out shift interacting with the math edit.",
+      "A one-step exact readout simulator cannot certify a whole autoregressive rollout or whole policy return."
+    ]
+  },
+  "open_replication": {
+    "repository": "https://github.com/SolshineCode/weight-space-programming-replication",
+    "author_report_only": {
+      "vLLM_math500_one_sample_per_problem": {
+        "base_correct": 36,
+        "rebuilt_author_patch_correct": 244,
+        "new_Fable_patch_correct": 284,
+        "total": 500
+      },
+      "editor_runs_for_new_headline": 1,
+      "editor_forward_passes": 10
+    },
+    "local_control_separation": "The complete local summary file is interim: Fable161 items and random75; original and p50c common pairs are zero. It is not the completed vLLM 500-item result and not a matched-GD experiment.",
+    "evaluation_source": "The vLLM and llama.cpp runners disclose different kernels, random streams and whole-context presence-penalty behavior; do not combine their rows as one numeric profile."
+  },
+  "sources": [
+    {
+      "repository": "misraj-ai/wsp-vlm",
+      "commit": "0f800bf2bb292cef4040d00bb440da5da5e86e21",
+      "files": [
+        {
+          "path": "wsp/forward.py",
+          "bytes": 16253,
+          "sha256": "515d7716a0d78c3c17f1751bc3656ac19cc2cba73ca12846cee1e6c4ac661e60",
+          "read_scope": "complete source or complete small artifact read"
+        },
+        {
+          "path": "scripts/eval/evaluate.py",
+          "bytes": 4979,
+          "sha256": "0b5349b48b74f9813c79e1a3f12ca5b24caf44a9e449fc354052e566c742047d",
+          "read_scope": "complete source or complete small artifact read"
+        },
+        {
+          "path": "scripts/eval/compare.py",
+          "bytes": 6553,
+          "sha256": "5dfbeef462c221c5c50b8f893849a42ad2e75409ab7287113f8ca0b791e2d649",
+          "read_scope": "complete source or complete small artifact read"
+        }
+      ]
+    },
+    {
+      "repository": "SolshineCode/weight-space-programming-replication",
+      "commit": "cd345e2615f9d7f4e5ec27227a1259f0de9c8c33",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 29655,
+          "sha256": "f737d20e5c8f36f55b61f1e5e811b673ab15c9560e99020bdc930ea7360fbef0",
+          "read_scope": "selected mathematics and limitation sections; complete original bytes retrieved"
+        },
+        {
+          "path": "docs/PUBLIC_RELEASE_NOTES.md",
+          "bytes": 3530,
+          "sha256": "e231ebf2b5b1316b455dda3c86e9dd90370789cbb47a72888fcc57d8f237fd23",
+          "read_scope": "complete source or complete small artifact read"
+        },
+        {
+          "path": "results/exp8/local/summary.json",
+          "bytes": 1222,
+          "sha256": "d2c155a13fba5dc3e008d9c36410c7fb1bf460a79085a2b97aa813e94cf31223",
+          "read_scope": "complete source or complete small artifact read"
+        },
+        {
+          "path": "exp8/eval_math500_lcpp.py",
+          "bytes": 8682,
+          "sha256": "6f6de1b3a970daf6718ee6daaac89c8f5d57489fb2332cc603f3c236b6cce4e5",
+          "read_scope": "complete source or complete small artifact read"
+        },
+        {
+          "path": "exp8/eval_math500.py",
+          "bytes": 2928,
+          "sha256": "b724dc5a423070f1824800ecc39a106964f55e91255f9c8b1199023b302b4747",
+          "read_scope": "complete source or complete small artifact read"
+        }
+      ]
+    }
+  ],
+  "implications_for_hepta": [
+    "Select edits by actual complete NDU/strategy return with untouched independent cases, not by readout/proxy loss alone.",
+    "Count all observed model work, failed attempts, calibration, solvers and verification; zero gradients does not mean zero fitting or zero cost.",
+    "Preserve abstention and per-case harm alongside mean gain; preserve fixed precision, action masks, ties, full state and fee semantics."
+  ],
+  "performed": {
+    "model_loads": 0,
+    "tensor_decodes": 0,
+    "forwards": 0,
+    "gradient_steps": 0,
+    "provider_submissions": 0,
+    "external_numerical_reproductions": 0
+  },
+  "not_authority": {
+    "original_hepta_checkpoint_quality": true,
+    "global_optimal_weight_search": true,
+    "production_promotion": true
+  }
+}

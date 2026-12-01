@@ -1,0 +1,87 @@
+{
+  "schema": "hepta33-integrated-first-run-root-failure-review-v1",
+  "observed_date": "2026-12-01",
+  "run": 46724803538,
+  "job": 142919697111,
+  "head": "9e3bbf5e0cb5d90dd462b48b3fc01f3ba87fea0c",
+  "official_conclusion": "failure",
+  "complete_originals": {
+    "outer": {
+      "bytes": 626765,
+      "sha256": "65af17a3b9eb6b78601a449ff11dcd5e45859995dcb341c6864668e1af081963"
+    },
+    "inner": {
+      "bytes": 625323,
+      "sha256": "14e38d940e14885504d64776e34d2758007b472e26c2308bcf7adff4a2928251"
+    },
+    "inner_members": 63,
+    "all_member_CRC_SHA_verified": true,
+    "execution_sources_verified": 22,
+    "original_reader_status": "COMPLETE_CLOSED_FAILURE_ORIGINALS_VERIFIED"
+  },
+  "failure": {
+    "phase": "03_single_build",
+    "exit_code": 1,
+    "compiler_error": "E0282",
+    "source": "qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_draft/retention.rs",
+    "site": "serialize closure result at source line 540; error clone at line 651",
+    "diagnosis": "Closure Result error type is not constrained sufficiently for error.clone(); compilation aborts.",
+    "complete_stderr": {
+      "bytes": 1347,
+      "sha256": "015fb49ebb97b31aaeb121e4c7d316a765d07200753fc11acfc6465074600731"
+    },
+    "complete_stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "warning": "unused ABS import is a warning, not the reported compile error",
+    "cleanup_certain": true,
+    "all_children_absent_echild": true
+  },
+  "actual": {
+    "source_authenticated": true,
+    "compiler_identity_qualified": true,
+    "preparation_command_qualified": true,
+    "public_input_cases_generated": 2,
+    "build_attempts": 1,
+    "build_command_qualified": false,
+    "standalone_ELF": null,
+    "native_attempted": 0,
+    "reference_attempted": 0,
+    "completed_scientific_cases": 0
+  },
+  "zero_science_scope": {
+    "basis": "The full original RESULT records build failure and native/reference attempted=0; the frozen owner stops after failed build before entering either case, and no standalone ELF was produced.",
+    "native_bellman_compiles": 0,
+    "native_bellman_queries": 0,
+    "independent_reference_trees": 0,
+    "rn85_state_evaluations": 0,
+    "fee_controls": 0,
+    "model_forwards": 0,
+    "gradient_training": 0,
+    "private_checkpoint_reads": 0
+  },
+  "cost": {
+    "self_CPU_seconds": 0.080082,
+    "waited_child_CPU_seconds": 0.659561,
+    "controlled_CPU_seconds": 0.7396429999999999,
+    "wall_seconds": 6.886985869,
+    "nested_phase_cost_added_again": false,
+    "scope": "Through original archive close, full CRC/SHA and actual-size verification",
+    "final_receipt_stdout_upload_exit_tail": "UNKNOWN"
+  },
+  "independent_byte_readback": {
+    "CPU_seconds": 0.028928257000000013,
+    "wall_seconds": 0.9606386429950362,
+    "source": "Frozen readback_original.py; no imported project source and no original model/array decode",
+    "receipt_exit_tail": "UNKNOWN"
+  },
+  "next_work": {
+    "scope": "Minimal explicit Rust closure-result type annotation only, to be reviewed against complete original failure before a distinct revised protocol is frozen.",
+    "old_failure_preserved": true,
+    "automatic_retry": false,
+    "new_run_in_this_receipt": false,
+    "scientific_success_claim": false,
+    "Runtime_1_95_claim": false
+  }
+}

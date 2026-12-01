@@ -20,9 +20,18 @@
 - 新数值资格确实执行了首世界的306行H及KEEP读出，H和全部raw4逐词相同；8条Belief及14个终止分数字不同。已保存profile显示旧exp派发AVX512_SKX、新派发AVX2，原逐字失败保持。后续4590个保存分数两两比较均同序，已证明首306行在任意共同非空合法动作子集下选相同动作；其余31世界与价值核验仍未完成。
 - 新的公开Rust资格已经分别得到原始3/3通过证据：联合补丁规划覆盖同父件KEEP/A/B/AB、失败整体恢复与UNKNOWN保留；浮点电路覆盖严格间隔、近tie拒绝和非随机行和的价值损失传播。随后Hepta33宽整数和33→34解析接口的两个独立公开控制也实际2/2通过；原F64滤波/费用、完整Bellman与模型收益资格仍分开。原浮点v1工具链失败继续保留。
 - 固定端点紧界的Rust实现现已实际通过两个公开控制，918次主精确操作与两个故意拒绝前缀完整保留。其原生算术资格、原私有模型的数值前提与收益证据分别验收；首次编译失败也完整保留。
+- 完整Hepta33公开资格现已实测通过：两类六tick法则、1251个节点、4632个合法动作Q值与独立Fraction参考逐路径相同，六个85维表示逐字相同，预算/类型拒绝及两个费用守卫按协议返回。原类型推断编译失败、13字节修复和磁盘满造成的首次字节下载失败均保留；该结果不替代真实checkpoint、原NumPy数值profile或端到端收益验收。详见第9.13节。
 - 大量保留的负结果说明：代理二次损失、局部残差或概率校准改善，不能直接充当 NDU、检索质量或交易收益改善。
 
 ## 2. 最新文献的可迁移部分
+
+### Edits Without Abilities 与新公开复现，12月1日18:57原始来源核查
+
+[Edits Without Abilities](https://arxiv.org/abs/2611.39858v1)于11月29日提交。作者在Qwen3.5-0.8B上的12次、6项任务研究显示，部分OCR格式行为改善可以伴随其他任务退化；MathVision的246题原计分从24.8%降至两种编辑配置的19.9%与17.1%。这些都是作者结果，没有本项目的新模型运行，也没有等预算梯度对照。部分预算组还同时改变编辑努力或数据划分，不能当成纯预算消融；该论文的失败也不是“权重编辑不能增加能力”的一般定理。
+
+root完整读取作者[12月1日固定源码](https://github.com/misraj-ai/wsp-vlm/tree/0f800bf2bb292cef4040d00bb440da5da5e86e21)的forward、evaluate和compare实现，核出三个实验设计风险：失败请求可能已经执行模型但不计入pass预算；harness hash不符仅警告；比较脚本取item ID交集。当前源码晚于论文提交，不能把这些源码现状直接归因为论文每一条成绩。对Hepta的可执行要求是保存全部真实返回成本、对完整预定ID集合验收、固定数值profile，并以完整策略NDU验证单步代理目标。
+
+[另一个公开复现仓库](https://github.com/SolshineCode/weight-space-programming-replication/tree/cd345e2615f9d7f4e5ec27227a1259f0de9c8c33)报告MATH500一次采样中base、重建作者补丁、新Fable补丁分别正确36、244、284题。root读到的本地summary另是161项Fable和75项random的中间输出，不能与完整500项vLLM表混合；llama.cpp与vLLM还使用不同kernel、随机流及presence-penalty语义。这同样不是本项目复现或与GD的胜负。完整来源、固定SHA与推断边界保存在[LATEST_WSP_20261201_1857_PRIMARY_AUDIT.json](LATEST_WSP_20261201_1857_PRIMARY_AUDIT.json)。
 
 ### 推理能力、解码行为与补丁副作用，12月1日新增原始来源核查
 
@@ -904,7 +913,9 @@ OwnTableLaw指定函数只消费checkpoint自身存表、coordinates、initial m
 
 本项闭合的是两个固定公开控制的原生实现资格。使用的是独立Rust1.100.0，尚非Runtime1.95、注册调用路径或原RN49全profile资格；0原私有模型、H、head、DP、梯度训练或新世界。条件证书可以减少为保守验收边界而反复训练，但本次公开执行没有产生新的模型质量比较，也没有将第8.21节的外部数值和已知law前提改成已验证事实。
 
-### 9.10 完整状态与Bellman：源码已接通的部分、费用缓存的条件桥
+### 9.10 完整状态与Bellman：执行前源码记录、费用缓存的条件桥
+
+本节保留执行前审查范围；完整公开实验随后于第9.13节实际完成。原机器浮点与私有检查点资格仍须分别取得。
 
 [43项公开状态接口](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/4d9bcfd385b6891404314386b3843c99fc9e7e5f/qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft)现有独立Rust草案，root与另一代理已分别对照原三项Python来源静审。输出是原36项、六drive与prior，共43项；成功恰为15加可选pending的RN除法。它复制保存的elapsed/charges，保留signed zero，不把另一个history12函数误拼进来。完整输入快照、已返回字段、失败阶段与累计Work均保留。[完整85维接口](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fc73ffb54b5413abb0164813fe8cea874708def8/qualification/wsp_homogeneous_hepta33_bridge_20261201/rn_interface_draft)现已实现并完成两方源码审查：按原顺序执行prior、过去transition、仅成功观测的惰性emission、一次分母归一化、public43和learned bank9，再拼接[public43,mass33,bank9]。它明确拒绝把精确齐次chart直接当成源滤波表示；声明的有序RN运算仍不是原NumPy/BLAS后端逐字资格。成功结构计数为13085+113k+198f+p，保守上界14217次RN操作；尚无实际编译或控制结果。
 
@@ -917,13 +928,13 @@ OwnTableLaw指定函数只消费checkpoint自身存表、coordinates、initial m
 目前没有私有费用字通过新网格门，没有新的δ/E数值，也没有证明缓存差异是独立收益失败的原因。[root源码收据](ROOT_HEPTA33_INTERFACE_AND_TREE_REVIEW.safe.json)保留所有固定源与适用范围。显式已知law的Bellman结构可减少无意义训练，但其全局最优性只在声明的有限目标内成立，也不证明旧48-tanh/Q147可表达同一个电路。
 
 
-### 9.11 费用守卫与完整原生资格：已审实现，实际执行尚待完成
+### 9.11 费用守卫与完整原生资格：执行前协议，实际结果见第9.13节
 
 费用条件桥已通过独立理论审查，并已有[原生守卫源码](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/061f5936a3a8654a231e6683184b887e145690ec/qualification/wsp_homogeneous_hepta33_bridge_20261201/fee_cache_bridge_draft)。它先保存完整公开控制器与费用输入，再计算六个RN latency乘积及精确S界；成功路径分开记录36次外层wide操作、6次RN乘法和18次嵌套精确操作，避免重复相加。第二方已完整核对11件文件，未发现P0/P1；这仍是源码审查，实际私有费用门没有执行。
 
 [新的两例完整六tick资格](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/0b04f2d8e176aa83d675bf1db50c851855be3d4b/qualification/wsp_homogeneous_hepta33_bridge_20261201/full_bellman_public_qualification_draft)采用两种预定公开law：A具33个非零初始质量与共同1/64费用网格，B保留独立b、行和不为1的转移、零chart分支和累计费用的舍入反例。每例只规划一次compile和一次evaluate，逐路径比较全部合法Q及控制器；独立Fraction参考自行展开controller，以稀疏行转移和正向终端预测交叉检查原生后向系数计算。六个85接口状态从实际返回控制器中选取，不额外重跑树。输入制作、编译、参考、序列化、完整读回和归档都纳入将冻结的整次预算。B中部分相同(duration,drive)键对应不同slot矩阵，因此这些数据只验证声明的selected-slot capsule接口，不能冒充原NumpyPolicy按该键建表的构造器产物。
 
-审查已在执行前定位两项具体问题：初稿误用排序后的33点网格，现已改为原31个内部点后接负/正端点；独立参考的已返回运算计数则在修订中移到后验位宽检查之前，确保失败时仍记录真实已完成工作。这里没有把源码审查或预计容量写成实际通过。新的[root完整接口/codec审查收据](ROOT_HEPTA33_COMPLETE_SOURCE_REVIEW.safe.json)给出版本、字段映射和9处原函数片段的逐字核对结果；完整原生实验及原机器表示等价性仍是未闭合项。
+审查已在执行前定位两项具体问题：初稿误用排序后的33点网格，现已改为原31个内部点后接负/正端点；独立参考的已返回运算计数则在修订中移到后验位宽检查之前，确保失败时仍记录真实已完成工作。这里没有把源码审查或预计容量写成实际通过。新的[root完整接口/codec审查收据](ROOT_HEPTA33_COMPLETE_SOURCE_REVIEW.safe.json)给出版本、字段映射和9处原函数片段的逐字核对结果；完整原生公开实验的实际闭合结果见第9.13节；原机器表示等价性仍未闭合。
 
 ### 9.12 AdaRound训练对照的独立审查与当前云入口事实
 
@@ -932,3 +943,36 @@ OwnTableLaw指定函数只消费checkpoint自身存表、coordinates、initial m
 [独立审查收据](ADAROUND4_ROOT_SOURCE_REVIEW.safe.json)确认了源码中的输入身份、费用范围和失败记录设计，未发现P0/P1。52MiB正常输出、4MiB科学失败/最终记录、4MiB控制文件、2MiB ZIP余量和2MiB导出余量共同服从64MiB最终实际文件大小门；已退出进程与全部子进程回收的证据先于失败目录读取。它不提供GPU驱动抢占保证，也不把wall当成活跃GPU时间。新源没有执行，因此没有本轮AdaRound精度、训练成本或与直接编辑的质量胜负。
 
 Colab的小范围核查只取回一个历史job的原流并检查公开adapter合同。[当前能力收据](COLAB_SOURCE_CAPABILITY_OBSERVATION.safe.json)显示：源码具readiness/inventory接口，但当前安装入口、已配置账户别名和所属GPU会话没有取得绑定；这些接口的失效token路径还可能刷新并写keyring，并不存在已核实的no-refresh-only选项。此次没有新登录、刷新、会话、provider请求或科学调用，不能据此说Colab全部不可用。两个原Kaggle资源的403边界保持；新的AdaRound仍缺实际输入投递、当前正式请求绑定和一次完整运行。原五臂CIFAR的质量结果继续记UNKNOWN。
+
+### 9.13 完整Hepta33公开资格实际通过，原编译失败保留
+
+第一轮[run46724803538](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46724803538)在单次Rust编译阶段因E0282失败。完整原stderr明确指向retention.rs中闭包的错误类型无法推断；公开输入两例已准备，但0native、0reference、0Bellman/85/费用控制，未产生ELF。全部63个归档成员与22件执行源已独立读回，真实cost为0.739643 CPU秒、6.886985869 wall秒。未将这个失败删除或改成成功。
+
+[唯一修订](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/7e4774b0eeb31f0b72af481cbf21a123a4443399)只为该局部变量增加13字节的`: CResult<()>`。root与独立审查者均确认逆替换可还原每个旧字节；其他19个科学源、所有数学、写序、输入、参考算法与预算未变。随后按独立v2身份冻结[c4ea8368](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/c4ea83680228bedf8359b6dd2e88580dba4fc0f8/qualification/wsp_hepta33_integrated_public_20261201)，37件完整GET一致后才创建唯一新分支。
+
+[run46728089179/job142931557539](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46728089179)已由官方状态确认为success；run_number=1、run_attempt=1。七个实际进程阶段全部exit0且子进程回收/清理闭合。独立读回验证了33,004,562 B外包、33,003,131 B内包全部251成员的CRC/SHA，22件执行源、冻结协议、返回字段和实际结果。读取器只比较保存的原件，没有重跑模型、Bellman或参考计算。
+
+| 完整公开case | 节点 | 边 | 比较的合法Q | 初始动作ID | 精确初始值 |
+|---|---:|---:|---:|---:|---|
+| Grid A | 741 | 740 | 2701 | 4（CALL） | 807/2048 |
+| Nongrid weighted B | 510 | 509 | 1931 | 1（WAIT） | 6047313952765/8796093022208 |
+
+两树共43377条完整比较记录全部返回。原生精确wide操作共1363186次，树费用RN操作3845次；独立Fraction参考返回250890次精确操作。六组来源于原返回控制器的85维状态，各85字与原独立CPython有序RN参考逐字相同；六项成功及一个预定预算拒绝合计84047次attempted、84046次returned。预算拒绝保留954/953的原前缀；把齐次chart误送部署Belief接口则在0次RN前返回预定类型拒绝。这些计数不同于模型forward，不能当成新checkpoint评估。
+
+费用守卫A返回`SufficientForIdenticalEdgeFeeWords`，只保证声明的边费用字；B返回`NotEstablished`。B的原比较还实际检验了完整费用前缀与零前缀额外费用不同、mass与b独立、分支权重不强迫和为1、零chart不被删去。这些是新混合数学接口的适用边界，不能据“NotEstablished”直接断言原私有权重存在缺陷。
+
+完整owner成本为**10.022691 CPU秒、27.941796989 wall秒**，包含原构建、两例输入、两次native、两次独立参考及归档/完整CRC检查。其中self为0.338561、waited-child为9.684130；各phase不再重复相加。4,973,296 B standalone ELF的SHA为`d9fec08280625fe09cdbd79b3b594373e48cd4c0f53f99e249e44fa58cad133a`，工具链为已固定Rust1.100，尚不是Runtime1.95资格。
+
+首次本地字节下载因工作区ENOSPC保留15,728,640 B前缀及失败收据；随后在有空间的临时目录使用完全相同reader读取同一已完成原包。失败前缀与新完整外包的相应前缀逐字相同，没有重投或重跑实验。两次字节读取分别观测0.137008276/0.314236275 CPU秒；完整读取wall为2.059704971秒。最终原收据/上传/退出尾部仍UNKNOWN，不能加写成已测总价。
+
+[实际结果](HEPTA33_INTEGRATED_PUBLIC_ACTUAL.safe.json)、[完整独立读回](HEPTA33_INTEGRATED_ORIGINAL_READBACK.safe.json)及[封包读回](HEPTA33_INTEGRATED_PACKET_READBACK.safe.json)保存详细字段。162成员、8,464,295 B完整证据包已取得持久ACK，SHA为`65d286ea4ed7d85246486d0f707f9a7ffcf289d484eaa149edb93e1bf4b70923`，包含旧编译失败完整原包和ENOSPC前缀。封包新增1.712488070 CPU秒，未计入原科学成本。
+
+**已闭合的是固定公开两例上的完整数学/有序表示/费用控制资格。** 原NumpyPolicy按(duration,drive)构表、实际F64/BLAS/libm、真实H49和学习head、Runtime1.95接入、未知或未来世界的NDU提升仍须分别验证。本次没有直接修改原模型，也没有得到新的直接编辑优于GD的质量证据；第8节6592世界的负结果保持。
+
+### 9.14 19:20训练只读状态与已保存公开验证索引
+
+最新一次只读观察窗口为19:19:55–19:20:04 UTC，五份原文件与一项服务状态均已完整保存。Trainer在19:19:32发布的状态仍是`HOLD_NEW_TRAINING_FORWARD_WINDOW`，RUNNING0、ADMITTED0、COMPLETED114、FAILED2；候选及两份配置SHA均与16:31相同，没有观察到新checkpoint。Evaluator仍71个REJECTED、0活跃预测worker，没有promotion。
+
+相对16:31，已有资源诊断新增`HOST_FULL_MEMORY_PSI_PRESSURE`，full-memory PSI avg10=0.23、avg60=0.21，可用内存15,243,120,640 B、SwapFree2,371,584 B；原文归因仍为NOT_ESTABLISHED且非原子快照。数据源仍0/24可用，最新权威报价仍是11月4日。服务active/running不等于有训练任务运行；22:15只是calendar eligibility，不是准入承诺。[安全状态摘要](CURRENT_TRAINING_OBSERVATION.safe.json)与[原件读回](CURRENT_TRAINING_1920_READBACK.safe.json)已核，16成员67,425 B私有原包完整持久，未扫描市场行或读取/重哈希大权重。
+
+公开AdaRound准备中的作者`val_idx.npy`已从固定Git原件恢复，40,128 B / SHA`5d022908e18a0ded2d83c69668c9801b0b901b91bf5206b6ef16bfefea3ec1d5`，四成员17,509 B证据包已完整保存。[字节保存收据](ADAROUND_PUBLIC_VALIDATION_ORIGINAL.safe.json)只证明原件身份，0数组/头解析、0forward、0训练；原CIFAR五臂UNKNOWN与两个403资源边界不变。原数据集正式投递与当前GPU绑定仍未取得，不能将索引下载写成AdaRound实验完成。

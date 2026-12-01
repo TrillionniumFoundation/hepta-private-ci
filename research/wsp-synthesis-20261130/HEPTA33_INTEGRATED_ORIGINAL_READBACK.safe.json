@@ -1,0 +1,419 @@
+{
+  "ELF": {
+    "bytes": 4973296,
+    "sha256": "d9fec08280625fe09cdbd79b3b594373e48cd4c0f53f99e249e44fa58cad133a"
+  },
+  "actual_owner_cost": {
+    "complete_controlled_CPU_seconds": 10.022691,
+    "controlled_CPU_observed_prefix_seconds": 10.022691,
+    "nested_phase_wait4_CPU_added_again": false,
+    "self_CPU_seconds": 0.338561,
+    "waited_child_CPU_seconds": 9.68413,
+    "wall_seconds": 27.941796988999997
+  },
+  "actual_owner_final_tail": "UNKNOWN",
+  "all_member_CRC_SHA_complete": true,
+  "array_decodes": 0,
+  "cases": [
+    {
+      "case": "grid_complete_33",
+      "expected_refusal": {
+        "attempted": 954,
+        "error": "RN(OperationBudget)",
+        "returned": 953
+      },
+      "extras_counts": {
+        "budget_refusal_attempted": 1,
+        "budget_refusal_observed": 1,
+        "bytes_completed_before_final": 1305502,
+        "capsule_decodes_attempted": 4,
+        "capsule_decodes_returned": 4,
+        "capsule_encodes": 4,
+        "fee_attempted": 1,
+        "fee_qualified": 1,
+        "fee_returned": 1,
+        "files_completed_before_final": 25,
+        "homogeneous_refusal_attempted": 0,
+        "homogeneous_refusal_observed": 0,
+        "path_edges_inspected": 20,
+        "represent85_literal_attempted": 42444,
+        "represent85_literal_returned": 42443,
+        "success85_attempted": 3,
+        "success85_qualified": 3,
+        "success85_returned": 3
+      },
+      "fee_guard": {
+        "complete": true,
+        "decision": "SufficientForIdenticalEdgeFeeWords",
+        "error": null,
+        "lattice": {
+          "exponent": 47,
+          "limbs_le": [
+            1
+          ],
+          "negative": false
+        },
+        "nested_exact_attempted": 18,
+        "nested_exact_returned": 18,
+        "outer_attempted": 36,
+        "outer_returned": 36,
+        "quantum_exponent": -6,
+        "rn_attempted": 6,
+        "rn_returned": 6,
+        "scope": "edge_fee_only",
+        "sum": {
+          "exponent": -6,
+          "limbs_le": [
+            25
+          ],
+          "negative": false
+        },
+        "trace_or_NDU_identity": false
+      },
+      "full_path_comparison": {
+        "all_complete_path_values_equal": true,
+        "branches": 740,
+        "checks_attempted": 24900,
+        "checks_retained": 24900,
+        "declared_witnesses": {
+          "grid_case": true,
+          "weighted_case": false
+        },
+        "legal_q_values_compared": 2701,
+        "nodes": 741,
+        "original_f64_or_hepta_checkpoint_or_quality_authority": false
+      },
+      "native": {
+        "case": "grid_complete_33",
+        "compile_calls": 1,
+        "edges": 740,
+        "evaluation_calls": 1,
+        "independent_reference_accepted": false,
+        "literal_attempted": 2115,
+        "literal_returned": 2115,
+        "native_complete": true,
+        "nodes": 741,
+        "original_f64_or_checkpoint_or_quality_authority": false,
+        "schema": "hepta33-two-public-complete-native-v1",
+        "wide_attempted": 696608,
+        "wide_returned": 696608
+      },
+      "original_wires": {
+        "COMPILE_RETURNED.bin": {
+          "bytes": 1299052,
+          "sha256": "0a700933084395820b0b7895371e255211a2fc496f58f75a96d5f8d522087191"
+        },
+        "RETURNED.bin": {
+          "bytes": 2262863,
+          "sha256": "fa260110bb9eae9592da4a51b793ddbc78558ef8509aa2776ad78c5a724182e7"
+        }
+      },
+      "reference_initial_return": {
+        "final_reference_work": {
+          "branches_attempted": 740,
+          "branches_returned": 740,
+          "checkpoints_attempted": 6031,
+          "checkpoints_returned": 6031,
+          "events_attempted": 742,
+          "events_returned": 742,
+          "exact_attempted": 168125,
+          "exact_returned": 168125,
+          "fee_recipes": 478,
+          "nodes_attempted": 741,
+          "nodes_returned": 741,
+          "sparse_advances": 703,
+          "terminal_forecast_advances": 428
+        },
+        "initial_action": 4,
+        "initial_q": [
+          {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          {
+            "denominator": "2048",
+            "numerator": "775"
+          },
+          {
+            "denominator": "2048",
+            "numerator": "743"
+          },
+          null,
+          {
+            "denominator": "2048",
+            "numerator": "807"
+          },
+          {
+            "denominator": "2048",
+            "numerator": "-807"
+          }
+        ],
+        "initial_value": {
+          "denominator": "2048",
+          "numerator": "807"
+        },
+        "nodes": 741,
+        "original_source_or_machine_or_quality_authority": false,
+        "root_index": 0,
+        "work_before_result_retention": {
+          "branches_attempted": 740,
+          "branches_returned": 740,
+          "checkpoints_attempted": 6030,
+          "checkpoints_returned": 6030,
+          "events_attempted": 741,
+          "events_returned": 741,
+          "exact_attempted": 168125,
+          "exact_returned": 168125,
+          "fee_recipes": 478,
+          "nodes_attempted": 741,
+          "nodes_returned": 741,
+          "sparse_advances": 703,
+          "terminal_forecast_advances": 428
+        }
+      },
+      "states": [
+        {
+          "RN_attempted": 13877,
+          "RN_returned": 13877,
+          "retained_stages": 15,
+          "state": "A_root",
+          "words": 85
+        },
+        {
+          "RN_attempted": 13991,
+          "RN_returned": 13991,
+          "retained_stages": 21,
+          "state": "A_success_pending",
+          "words": 85
+        },
+        {
+          "RN_attempted": 13622,
+          "RN_returned": 13622,
+          "retained_stages": 30,
+          "state": "A_deadline_three",
+          "words": 85
+        }
+      ]
+    },
+    {
+      "case": "nongrid_weighted_alias_complete",
+      "expected_refusal": {
+        "attempted": 0,
+        "error": "HomogeneousTargetIsNotDeploymentBelief",
+        "returned": 0
+      },
+      "extras_counts": {
+        "budget_refusal_attempted": 0,
+        "budget_refusal_observed": 0,
+        "bytes_completed_before_final": 1041398,
+        "capsule_decodes_attempted": 3,
+        "capsule_decodes_returned": 3,
+        "capsule_encodes": 3,
+        "fee_attempted": 1,
+        "fee_qualified": 1,
+        "fee_returned": 1,
+        "files_completed_before_final": 25,
+        "homogeneous_refusal_attempted": 1,
+        "homogeneous_refusal_observed": 1,
+        "path_edges_inspected": 20,
+        "represent85_literal_attempted": 41603,
+        "represent85_literal_returned": 41603,
+        "success85_attempted": 3,
+        "success85_qualified": 3,
+        "success85_returned": 3
+      },
+      "fee_guard": {
+        "complete": true,
+        "decision": "NotEstablished",
+        "error": null,
+        "lattice": {
+          "exponent": -7,
+          "limbs_le": [
+            1
+          ],
+          "negative": false
+        },
+        "nested_exact_attempted": 18,
+        "nested_exact_returned": 18,
+        "outer_attempted": 36,
+        "outer_returned": 36,
+        "quantum_exponent": -60,
+        "rn_attempted": 6,
+        "rn_returned": 6,
+        "scope": "edge_fee_only",
+        "sum": {
+          "exponent": -58,
+          "limbs_le": [
+            1,
+            100663296
+          ],
+          "negative": false
+        },
+        "trace_or_NDU_identity": false
+      },
+      "full_path_comparison": {
+        "all_complete_path_values_equal": true,
+        "branches": 509,
+        "checks_attempted": 18477,
+        "checks_retained": 18477,
+        "declared_witnesses": {
+          "branch_weights_not_forced_to_one": true,
+          "full_prefix_fee_differs_from_zero_prefix_extra": true,
+          "grid_case": false,
+          "mass_and_b_not_identified": true,
+          "weighted_case": true,
+          "zero_chart_not_pruned": true
+        },
+        "legal_q_values_compared": 1931,
+        "nodes": 510,
+        "original_f64_or_hepta_checkpoint_or_quality_authority": false
+      },
+      "native": {
+        "case": "nongrid_weighted_alias_complete",
+        "compile_calls": 1,
+        "edges": 509,
+        "evaluation_calls": 1,
+        "independent_reference_accepted": false,
+        "literal_attempted": 1730,
+        "literal_returned": 1730,
+        "native_complete": true,
+        "nodes": 510,
+        "original_f64_or_checkpoint_or_quality_authority": false,
+        "schema": "hepta33-two-public-complete-native-v1",
+        "wide_attempted": 666578,
+        "wide_returned": 666578
+      },
+      "original_wires": {
+        "COMPILE_RETURNED.bin": {
+          "bytes": 972838,
+          "sha256": "f171cdf5d9dac80a60895fd438a28aa586d0cfd2a24ecf04c98e4acbf8ecc68f"
+        },
+        "RETURNED.bin": {
+          "bytes": 1566964,
+          "sha256": "62a4101959186db51cbaacde327bdc9913adf5b880a7637f93afffa7f35441c8"
+        }
+      },
+      "reference_initial_return": {
+        "final_reference_work": {
+          "branches_attempted": 509,
+          "branches_returned": 509,
+          "checkpoints_attempted": 3928,
+          "checkpoints_returned": 3928,
+          "events_attempted": 511,
+          "events_returned": 511,
+          "exact_attempted": 82765,
+          "exact_returned": 82765,
+          "fee_recipes": 401,
+          "nodes_attempted": 510,
+          "nodes_returned": 510,
+          "sparse_advances": 703,
+          "terminal_forecast_advances": 428
+        },
+        "initial_action": 1,
+        "initial_q": [
+          {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          {
+            "denominator": "8796093022208",
+            "numerator": "6047313952765"
+          },
+          {
+            "denominator": "35184372088832",
+            "numerator": "-2748779069443"
+          },
+          null,
+          {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          {
+            "denominator": "2",
+            "numerator": "-1"
+          }
+        ],
+        "initial_value": {
+          "denominator": "8796093022208",
+          "numerator": "6047313952765"
+        },
+        "nodes": 510,
+        "original_source_or_machine_or_quality_authority": false,
+        "root_index": 0,
+        "work_before_result_retention": {
+          "branches_attempted": 509,
+          "branches_returned": 509,
+          "checkpoints_attempted": 3927,
+          "checkpoints_returned": 3927,
+          "events_attempted": 510,
+          "events_returned": 510,
+          "exact_attempted": 82765,
+          "exact_returned": 82765,
+          "fee_recipes": 401,
+          "nodes_attempted": 510,
+          "nodes_returned": 510,
+          "sparse_advances": 703,
+          "terminal_forecast_advances": 428
+        }
+      },
+      "states": [
+        {
+          "RN_attempted": 13877,
+          "RN_returned": 13877,
+          "retained_stages": 15,
+          "state": "B_early_wait",
+          "words": 85
+        },
+        {
+          "RN_attempted": 13906,
+          "RN_returned": 13906,
+          "retained_stages": 26,
+          "state": "B_late_pending",
+          "words": 85
+        },
+        {
+          "RN_attempted": 13820,
+          "RN_returned": 13820,
+          "retained_stages": 31,
+          "state": "B_late_three",
+          "words": 85
+        }
+      ]
+    }
+  ],
+  "checks_completed": [
+    "complete original outer bytes and all member CRC",
+    "complete original inner members, frozen sources and returned records"
+  ],
+  "error": null,
+  "head": "c4ea83680228bedf8359b6dd2e88580dba4fc0f8",
+  "inner_archive": {
+    "bytes": 33003131,
+    "sha256": "abba76397c282e542c7658d693be8bef1651cf06f83546dc3f8e2644b6191a4c"
+  },
+  "inner_members": 251,
+  "new_native_or_reference_or_model_evaluations": 0,
+  "official_job": 142931557539,
+  "official_run": 46728089179,
+  "outer_archive": {
+    "bytes": 33004562,
+    "sha256": "cc39a55bf4a7abeb2475ab4984152b921a0c9b9e7c8a15c8ea8a6c35bafad642"
+  },
+  "outer_members": {
+    "FINAL_ACCEPTANCE.json": {
+      "bytes": 1161,
+      "sha256": "3ef4e74bc9ec2c56faae5dcceba1b7cdb352c35ab9c8f5e318538d44a58a6479"
+    },
+    "RESULTS.zip": {
+      "bytes": 33003131,
+      "sha256": "abba76397c282e542c7658d693be8bef1651cf06f83546dc3f8e2644b6191a4c"
+    }
+  },
+  "readback_CPU_before_receipt": 0.314236275,
+  "readback_final_write_exit_tail_measured": false,
+  "readback_wall_before_receipt": 2.0597049709977,
+  "schema": "hepta33-integrated-independent-original-readback-v1",
+  "scientific_quality_or_original_private_equivalence": false,
+  "source_count": 22,
+  "status": "COMPLETE_PUBLIC_CASES_AND_ORIGINALS_VERIFIED"
+}

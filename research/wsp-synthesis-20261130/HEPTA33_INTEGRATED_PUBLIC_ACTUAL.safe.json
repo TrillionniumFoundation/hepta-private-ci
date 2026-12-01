@@ -1,0 +1,271 @@
+{
+  "schema": "hepta33-integrated-v2-root-actual-review-v1",
+  "status": "TWO_PUBLIC_COMPLETE_CASES_QUALIFIED",
+  "run": 46728089179,
+  "job": 142931557539,
+  "head": "c4ea83680228bedf8359b6dd2e88580dba4fc0f8",
+  "official_conclusion": "success",
+  "run_number": 1,
+  "run_attempt": 1,
+  "source": {
+    "count": 22,
+    "bytes": 398423,
+    "freeze_files_whole_read_back": 37,
+    "minimal_fix_from_failed_v1": "One 13-byte explicit CResult<()> annotation; owner changed only two run-identity literals. Same mathematical sources, fixtures, references, limits and gates."
+  },
+  "artifact": {
+    "outer": {
+      "bytes": 33004562,
+      "sha256": "cc39a55bf4a7abeb2475ab4984152b921a0c9b9e7c8a15c8ea8a6c35bafad642"
+    },
+    "inner": {
+      "bytes": 33003131,
+      "sha256": "abba76397c282e542c7658d693be8bef1651cf06f83546dc3f8e2644b6191a4c"
+    },
+    "members": 251,
+    "all_CRC_SHA_verified": true,
+    "ELF": {
+      "bytes": 4973296,
+      "sha256": "d9fec08280625fe09cdbd79b3b594373e48cd4c0f53f99e249e44fa58cad133a"
+    }
+  },
+  "actual_work": {
+    "standalone_builds": 1,
+    "native_case_processes": 2,
+    "native_Bellman_compiles": 2,
+    "native_Bellman_evaluations": 2,
+    "independent_reference_processes": 2,
+    "public_input_case_preparations": 2,
+    "distinct_public_case_definitions": 2,
+    "nodes": 1251,
+    "edges": 1249,
+    "legal_action_Q_values_compared": 4632,
+    "retained_comparison_checks": 43377,
+    "native_wide_attempted": 1363186,
+    "native_wide_returned": 1363186,
+    "native_tree_literal_attempted": 3845,
+    "native_tree_literal_returned": 3845,
+    "independent_Fraction_operations_returned": 250890,
+    "successful_represent85_states": 6,
+    "compared_words_per_state": 85,
+    "represent85_attempted": 84047,
+    "represent85_returned": 84046,
+    "expected_budget_refusal": {
+      "attempted": 954,
+      "returned": 953,
+      "error": "RN(OperationBudget)"
+    },
+    "expected_typed_refusal": {
+      "attempted": 0,
+      "returned": 0,
+      "error": "HomogeneousTargetIsNotDeploymentBelief"
+    },
+    "fee_guards": 2,
+    "fee_outer_operations": 72,
+    "fee_nested_exact_operations": 36,
+    "fee_RN_operations": 12
+  },
+  "findings": [
+    "The two complete finite public trees, legal-action Q values, controller transitions, charts, branch weights and fee recipes equal the independently constructed Fraction reference for every retained path.",
+    "The six source-order 85-word states equal separately retained CPython RN reference outputs; this does not identify installed NumPy/BLAS/libm kernels.",
+    "Grid case returned SufficientForIdenticalEdgeFeeWords. Nongrid weighted case returned NotEstablished, and its full-prefix fee differs from zero-prefix extra in the declared witness.",
+    "Mass and b are retained separately; nongrid branch weights need not sum to one and an exact zero chart is retained rather than pruned.",
+    "The homogeneous chart is refused by the deployment-belief representation entry at zero RN operations, preserving the type boundary.",
+    "Both budget and typed expected refusals are retained as control successes, not accepted model edits."
+  ],
+  "cases": [
+    {
+      "case": "grid_complete_33",
+      "nodes": 741,
+      "edges": 740,
+      "compared_legal_Q": 2701,
+      "initial_action": 4,
+      "initial_Q": [
+        {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "denominator": "2048",
+          "numerator": "775"
+        },
+        {
+          "denominator": "2048",
+          "numerator": "743"
+        },
+        null,
+        {
+          "denominator": "2048",
+          "numerator": "807"
+        },
+        {
+          "denominator": "2048",
+          "numerator": "-807"
+        }
+      ],
+      "initial_value": {
+        "denominator": "2048",
+        "numerator": "807"
+      },
+      "fee_decision": "SufficientForIdenticalEdgeFeeWords",
+      "declared_witnesses": {
+        "grid_case": true,
+        "weighted_case": false
+      },
+      "original_wires": {
+        "COMPILE_RETURNED.bin": {
+          "bytes": 1299052,
+          "sha256": "0a700933084395820b0b7895371e255211a2fc496f58f75a96d5f8d522087191"
+        },
+        "RETURNED.bin": {
+          "bytes": 2262863,
+          "sha256": "fa260110bb9eae9592da4a51b793ddbc78558ef8509aa2776ad78c5a724182e7"
+        }
+      }
+    },
+    {
+      "case": "nongrid_weighted_alias_complete",
+      "nodes": 510,
+      "edges": 509,
+      "compared_legal_Q": 1931,
+      "initial_action": 1,
+      "initial_Q": [
+        {
+          "denominator": "1",
+          "numerator": "0"
+        },
+        {
+          "denominator": "8796093022208",
+          "numerator": "6047313952765"
+        },
+        {
+          "denominator": "35184372088832",
+          "numerator": "-2748779069443"
+        },
+        null,
+        {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        {
+          "denominator": "2",
+          "numerator": "-1"
+        }
+      ],
+      "initial_value": {
+        "denominator": "8796093022208",
+        "numerator": "6047313952765"
+      },
+      "fee_decision": "NotEstablished",
+      "declared_witnesses": {
+        "branch_weights_not_forced_to_one": true,
+        "full_prefix_fee_differs_from_zero_prefix_extra": true,
+        "grid_case": false,
+        "mass_and_b_not_identified": true,
+        "weighted_case": true,
+        "zero_chart_not_pruned": true
+      },
+      "original_wires": {
+        "COMPILE_RETURNED.bin": {
+          "bytes": 972838,
+          "sha256": "f171cdf5d9dac80a60895fd438a28aa586d0cfd2a24ecf04c98e4acbf8ecc68f"
+        },
+        "RETURNED.bin": {
+          "bytes": 1566964,
+          "sha256": "62a4101959186db51cbaacde327bdc9913adf5b880a7637f93afffa7f35441c8"
+        }
+      }
+    }
+  ],
+  "cost": {
+    "owner": {
+      "complete_controlled_CPU_seconds": 10.022691,
+      "controlled_CPU_observed_prefix_seconds": 10.022691,
+      "nested_phase_wait4_CPU_added_again": false,
+      "self_CPU_seconds": 0.338561,
+      "waited_child_CPU_seconds": 9.68413,
+      "wall_seconds": 27.941796988999997
+    },
+    "owner_final_tail": "UNKNOWN",
+    "phase_observations": [
+      {
+        "name": "01_rustc_version",
+        "exit_code": 0,
+        "CPU": 0.015531,
+        "wall": 0.07401121499999874,
+        "closed": true
+      },
+      {
+        "name": "02_prepare_inputs",
+        "exit_code": 0,
+        "CPU": 0.049658999999999995,
+        "wall": 0.062185394000000116,
+        "closed": true
+      },
+      {
+        "name": "03_single_build",
+        "exit_code": 0,
+        "CPU": 4.578927,
+        "wall": 6.100875235,
+        "closed": true
+      },
+      {
+        "name": "04_native_grid_complete_33",
+        "exit_code": 0,
+        "CPU": 0.086184,
+        "wall": 0.15142512899999971,
+        "closed": true
+      },
+      {
+        "name": "05_reference_grid_complete_33",
+        "exit_code": 0,
+        "CPU": 2.86044,
+        "wall": 12.024773341000003,
+        "closed": true
+      },
+      {
+        "name": "06_native_nongrid_weighted_alias_complete",
+        "exit_code": 0,
+        "CPU": 0.07103899999999999,
+        "wall": 0.10791135400000229,
+        "closed": true
+      },
+      {
+        "name": "07_reference_nongrid_weighted_alias_complete",
+        "exit_code": 0,
+        "CPU": 2.022343,
+        "wall": 8.835363625,
+        "closed": true
+      }
+    ],
+    "phase_costs_added_again": false,
+    "original_failed_v1_CPU": 0.7396429999999999,
+    "original_failed_v1_wall": 6.886985869,
+    "old_v1_preserved": true,
+    "first_independent_readback": {
+      "outcome": "ENOSPC during initial original-byte download",
+      "CPU": 0.13700827599999998,
+      "wall": 1.5289791860050173,
+      "original_prefix_bytes": 15728640,
+      "original_prefix_sha256": "ae22f1eea2051a03b966a415d2d7461772ecdca72efcad923444712b9d9cdca8"
+    },
+    "complete_independent_readback": {
+      "CPU": 0.314236275,
+      "wall": 2.0597049709977
+    },
+    "readbacks_are_byte_only_not_new_science": true,
+    "review_and_persistence_tail_not_claimed_measured": true
+  },
+  "scope": {
+    "new_public_mathematical_qualification": true,
+    "original_private_checkpoint_qualification": false,
+    "original_H49_qualification": false,
+    "installed_Hepta_Numpy_F64_equivalence": false,
+    "Rust_1_95_Runtime_qualification": false,
+    "end_to_end_NDU_or_trading_return_improvement": false,
+    "direct_edit_vs_GD_quality_evidence_from_this_run": false,
+    "private_or_stopped_provider_job_replayed": false,
+    "gradient_steps": 0,
+    "model_forwards": 0
+  }
+}

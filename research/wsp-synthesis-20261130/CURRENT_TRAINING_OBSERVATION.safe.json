@@ -1,17 +1,26 @@
 {
-  "schema": "hepta-wsp-current-training-observation-safe-v2",
-  "observation_utc": {
-    "trainer": "2026-12-01T16:30:59.074Z",
-    "source_readiness": "2026-12-01T16:31:11.655Z"
+  "schema": "hepta-existing-training-single-readonly-refresh-v2",
+  "prior_safe_commit": "3636e31e9a793fcf03b5ab06028e1296006a1e05",
+  "prior_observed_training_at_utc": "2026-12-01T16:30:59.074Z",
+  "acquisition": {
+    "file_call_started_utc": "2026-12-01T19:19:55.012Z",
+    "file_call_finished_utc": "2026-12-01T19:19:56.989Z",
+    "service_call_started_utc": "2026-12-01T19:20:01.983Z",
+    "service_call_finished_utc": "2026-12-01T19:20:04.448Z",
+    "not_atomic_across_files": true,
+    "full_files_read": 5,
+    "service_observations": 1,
+    "all_whole_file_sizes_and_sha256_verified": true
   },
-  "atomic_snapshot": false,
-  "current_readonly_evidence_commit": "3636e31e9a793fcf03b5ab06028e1296006a1e05",
-  "current_readonly_evidence_directory": "qualification/wsp_current_training_readonly_20261201/evidence/refresh_1631",
+  "observed_training_at_utc": "2026-12-01T19:19:32.761Z",
+  "observed_source_at_utc": "2026-12-01T19:19:41.716Z",
+  "observed_evaluator_at_utc": "2026-12-01T19:19:54.544Z",
   "service": {
     "state": "active",
     "substate": "running",
     "scope": "user",
-    "same_invocation_as_prior": true
+    "same_invocation_as_prior": true,
+    "observation_complete": true
   },
   "configuration_unchanged": true,
   "configuration_pins": {
@@ -33,46 +42,54 @@
       "RUNNING": 0
     },
     "current_blockers": [
+      "HOST_FULL_MEMORY_PSI_PRESSURE",
       "TRAINING_AND_FORWARD_WINDOW_DO_NOT_FIT"
     ],
     "waiting_stage": "NEW_TRAINING_FORWARD_WINDOW_PREFLIGHT",
     "training_data_refresh_performed": false,
     "rows_reserved": false,
+    "trial_allocated": false,
     "canonical_owner_connected": false,
     "next_calendar_eligible_utc": "2026-12-01T22:15:00.000Z",
     "next_calendar_is_not_admission": true,
     "last_candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+    "candidate_identity_unchanged": true,
     "latest_registration_state": "NO_FORWARD_TRIAL",
     "latest_registration_reason": "NO_CONTINUOUS_OPEN_WINDOW_FITS",
-    "new_checkpoint_bytes_read": false
+    "registration_is_performance_result": false,
+    "new_checkpoint_identity_observed": false,
+    "large_weight_bytes_read": false,
+    "weights_rehashed": false,
+    "pending_evaluations": 0,
+    "viable_pending_evaluations": 0
   },
-  "resource_admission": {
+  "resources": {
     "diagnostic_only": true,
     "source_check": "NOT_PERFORMED_FOR_STATUS",
-    "blockers": [],
+    "blockers": [
+      "HOST_FULL_MEMORY_PSI_PRESSURE"
+    ],
     "memory_bytes": {
-      "MemAvailable": 18551140352,
+      "MemAvailable": 15243120640,
       "MemTotal": 32171085824,
-      "SwapFree": 818749440,
+      "SwapFree": 2371584,
       "SwapTotal": 25769795584
     },
     "full_memory_psi": {
-      "avg10": 0.33,
-      "avg60": 0.1
+      "avg10": 0.23,
+      "avg60": 0.21
     },
     "storage_admission_ready": true,
-    "state_remaining_bytes": 10994445389
+    "state_remaining_bytes": 10994436434,
+    "attribution": {
+      "causality": "NOT_ESTABLISHED",
+      "partial": true,
+      "snapshot_atomic": false,
+      "counter_semantics": "CUMULATIVE_NOT_RATES",
+      "scope": "EXISTING_TRAINER_STATUS_ONLY_NO_NEW_RESOURCE_CENSUS"
+    }
   },
-  "evaluator": {
-    "active_prediction_workers": 0,
-    "counts": {
-      "REJECTED": 71
-    },
-    "plans": 71,
-    "promotion_performed": false,
-    "source_scan_performed": false
-  },
-  "source_readiness": {
+  "source": {
     "state": "HOLD_NEW_FUSION_WINDOW",
     "reasons": [
       "INSUFFICIENT_COMPLETE_HISTORY_SPAN",
@@ -85,282 +102,80 @@
     "usable": 0,
     "unusable": 24,
     "latest_authoritative_quote_utc": "2026-11-04T04:59:12.990Z",
-    "latest_quote_age_at_publish_ms": 2374318690,
+    "latest_quote_age_at_publish_ms": 2384428748,
     "assessment_kind": "STALE_HOLD_HEARTBEAT",
-    "source_asof_utc": "2026-12-01T16:26:26.654Z",
-    "source_revalidation_pending": false
+    "source_asof_utc": "2026-12-01T19:16:26.714Z",
+    "source_revalidation_pending": false,
+    "cached_result_may_grant_ready": false
   },
-  "full_original_file_pins": {
-    "EVALUATOR_STATUS.original.json": {
-      "bytes": 2893,
-      "sha256": "f60e36567fff4373fd3e66d34fa7462799cd4462391048369c8352490a14281d"
+  "evaluator": {
+    "active_prediction_workers": 0,
+    "counts": {
+      "REJECTED": 71
     },
-    "H_READ.original.json": {
-      "bytes": 100947,
-      "sha256": "a49a1ce2a149ebdb97031a2411825e5e3491599fd515195e5de462e47b911e9f"
-    },
-    "H_READ_REQUEST.json": {
-      "bytes": 726,
-      "sha256": "62d78e66979bd14da9b9cd0208d944e21eed901d694dc090542785b75431e07e"
-    },
-    "SERVICE_REQUEST.json": {
-      "bytes": 84,
-      "sha256": "a99abbc918b06041e8029d71764bb64435d5f772213d770d96dec37262ec0f6d"
-    },
-    "SERVICE_STATUS.original.json": {
-      "bytes": 1958,
-      "sha256": "e6ec4654949048d118124965059a39c547b939768dcb9185cd089cccef735696"
-    },
-    "SOURCE_STATUS.original.json": {
-      "bytes": 51913,
-      "sha256": "c987564b1d8cbf1ae7c7e40a7a77df0de01176e728e6bc7b0fb250f7ab5aaa97"
-    },
-    "SUMMARY.safe.json": {
-      "bytes": 3085,
-      "sha256": "1a0f67ffc1a138a02066780d5aa680bcb4156b4f452a0fee5dd0deabb3c27b31"
-    },
-    "TRAINER_CONFIG.original.json": {
-      "bytes": 30426,
-      "sha256": "ffde1187e1fc0d28c893328920ae0f6a6a70615adad51fadcdfc85287bd54527"
-    },
-    "TRAINER_STATUS.original.json": {
-      "bytes": 7231,
-      "sha256": "d18278b4adb71f1ff39ca31e6a7e2d40048ba06c0d55f2e4fa3a4a1aeba0973a"
-    },
-    "WRAPPER_CONFIG.original.json": {
-      "bytes": 1952,
-      "sha256": "b6760d5a84266efc7e70e174a4b87139763fc59d824f6b42839cfb172b5334e0"
-    }
+    "plans": 71,
+    "promotion_performed": false,
+    "source_scan_performed": false,
+    "canonical_owner_connected": false,
+    "closed_coverage_is_model_performance_result": false
   },
-  "private_complete_original_archive": {
-    "bytes": 57547,
-    "sha256": "7e0d9c6beb023f97da65a316a6800eeacf0218a6a95d06c17e326df886bf6bda",
-    "members": 11,
-    "all_crc_and_bytes_equal": true,
-    "persisted": true
+  "changes_from_prior": {
+    "trainer_state_changed": false,
+    "job_counts_changed": false,
+    "candidate_identity_changed": false,
+    "resource_blockers_added": [
+      "HOST_FULL_MEMORY_PSI_PRESSURE"
+    ],
+    "resource_blockers_removed": [],
+    "source_state_changed": false,
+    "source_usable_changed": false,
+    "authoritative_quote_changed": false,
+    "evaluator_counts_changed": false,
+    "mem_available_delta_bytes": -3308019712,
+    "swap_free_delta_bytes": -816377856
   },
-  "actual_actions": {
+  "actions": {
     "complete_file_reads": 5,
     "service_status_reads": 1,
-    "new_processes": 0,
+    "explicit_process_start_calls": 0,
     "model_calls": 0,
     "training_calls": 0,
+    "submissions_or_queue_changes": 0,
     "service_or_weight_or_order_changes": 0,
-    "additional_market_row_scan": 0
+    "additional_market_row_scan": 0,
+    "old_denied_provider_rpc": 0,
+    "colab_authentication_or_refresh": 0,
+    "followup_polling": 0
   },
-  "current_ExecStart_or_process_executable_reattested": false,
-  "new_checkpoint_rehash": false,
-  "new_model_quality_result": false,
-  "new_order_commands": 0,
-  "service_mutations": 0,
-  "production_adoption": false,
-  "private_paths_usernames_credentials_raw_market_rows_included": false,
-  "prior_complete_observation_0957": {
-    "schema": "hepta-wsp-current-training-observation-safe-v1",
-    "observation_utc": {
-      "trainer": "2026-12-01T09:56:43.662Z",
-      "evaluation": "2026-12-01T09:57:20.045Z",
-      "source_readiness": "2026-12-01T09:57:11.511Z"
+  "measurement": {
+    "remote_cpu_seconds": null,
+    "remote_resource_causality": "NOT_ESTABLISHED",
+    "tool_response_complete": true
+  },
+  "original_file_pins": {
+    "trainer_status": {
+      "bytes": 16192,
+      "sha256": "54a17e85f92c26e00d1e4a4f18ac7c51563db0dafb153f7d9db84385391ee6f0"
     },
-    "atomic_snapshot": false,
-    "location_evidence": {
-      "source": "SYSTEMD_CONFIGURED_EXECSTART_NOT_PROCESS_ATTESTATION",
-      "unit_active": true,
-      "unit_substate": "running",
-      "configured_path_read": true,
-      "process_executable_attested": false,
-      "config_pins": [
-        {
-          "bytes": 1952,
-          "sha256": "b6760d5a84266efc7e70e174a4b87139763fc59d824f6b42839cfb172b5334e0",
-          "schema": "heptatrader.resident-admission-wrapper-config.v1"
-        },
-        {
-          "bytes": 30426,
-          "sha256": "ffde1187e1fc0d28c893328920ae0f6a6a70615adad51fadcdfc85287bd54527",
-          "schema": "heptatrader.laya-resident-config.v1"
-        }
-      ],
-      "current_typed_service_status": {
-        "scope": "user",
-        "active_state": "active",
-        "sub_state": "running",
-        "unit_resolution_complete": true,
-        "current_ExecStart_re_read": false
-      },
-      "config_re_read_scope": "Same full config bytes at prior ExecStart-selected paths; current executable and current ExecStart not re-attested"
+    "evaluator_status": {
+      "bytes": 2893,
+      "sha256": "eef309529a2382f7947a0335a6b246a06e2951ff57cdd2d11012a17d858e6b78"
     },
-    "trainer": {
-      "state": "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE",
-      "waiting_stage": "NEW_TRAINING_RESOURCE_PREFLIGHT",
-      "job_counts": {
-        "ADMITTED": 0,
-        "COMPLETED": 114,
-        "FAILED": 2,
-        "RUNNING": 0
-      },
-      "completed_candidates_without_forward_trial": 44,
-      "worker_lease_acquired": false,
-      "current_blockers": [
-        "HOST_FULL_MEMORY_PSI_PRESSURE",
-        "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE"
-      ],
-      "automatic_trading": false,
-      "pending_evaluations": 0,
-      "pending_original_trials": 0,
-      "training_data_refresh_performed": false,
-      "consumed_rows_semantics": "RESERVED_NOT_PROOF_OF_GRADIENT",
-      "completed_jobs_are_cumulative_updates": false,
-      "latest_candidate_registration": {
-        "state": "NO_FORWARD_TRIAL",
-        "training_state": "COMPLETED",
-        "reason": "NO_CONTINUOUS_OPEN_WINDOW_FITS",
-        "checked_utc": "2026-11-05T11:52:00.349Z",
-        "future_observations": 0,
-        "trial_allocated": false,
-        "registration_is_performance_result": false
-      }
+    "source_status": {
+      "bytes": 51913,
+      "sha256": "224611e28f1f9743fea835bcad0b0849e1e3217403fc93048e90a321d5e2dfde"
     },
-    "resource_admission": {
-      "admit_new_worker": false,
-      "reasons": [
-        "HOST_FULL_MEMORY_PSI_PRESSURE"
-      ],
-      "memory_bytes": {
-        "MemAvailable": 13361709056,
-        "MemTotal": 32171085824,
-        "SwapFree": 131072,
-        "SwapTotal": 25769795584
-      },
-      "minimum_available_bytes": 8589934592,
-      "full_memory_psi": {
-        "avg10": 0.33,
-        "avg60": 0.17
-      },
-      "swap_free_policy": "DIAGNOSTIC_ONLY",
-      "causality": "NOT_ESTABLISHED",
-      "storage_admission_ready": true
+    "wrapper_config": {
+      "bytes": 1952,
+      "sha256": "b6760d5a84266efc7e70e174a4b87139763fc59d824f6b42839cfb172b5334e0"
     },
-    "evaluator": {
-      "active_prediction_workers": 0,
-      "historical_plan_counts": {
-        "REJECTED": 71
-      },
-      "observed": 1005,
-      "censored": 3431,
-      "scope": "Cumulative retained closed plans, not the new WSP study or a pure model-performance rejection count",
-      "canonical_owner_connected": false,
-      "promotion_performed": false,
-      "diagnostic_closed_plan_counts": {
-        "CENSORED": 1614,
-        "OBSERVED": 475,
-        "pending": 0
-      },
-      "recorded_first_denial_reasons": {
-        "HOST_AVAILABLE_MEMORY_BELOW_8GIB": 5,
-        "HOST_FULL_MEMORY_PSI_PRESSURE": 62,
-        "LATEST_SOURCE_QUOTE_NOT_FRESH": 18,
-        "OPERATOR_RESOURCE_HOLD": 2,
-        "OTHER_RESEARCH_WORKER_ACTIVE": 38,
-        "SOURCE_CONTINUITY_NOT_READY": 11,
-        "SOURCE_QUALITY_HOLD_NO_REFRESH_AUTHORITY": 11,
-        "VALUE_PRIORITY_FRESH_FLAT_ORIGINAL_REQUEST": 24
-      },
-      "causal_attribution_complete": false
-    },
-    "source_readiness": {
-      "state": "HOLD_NEW_FUSION_WINDOW",
-      "assessment_kind": "STALE_HOLD_HEARTBEAT",
-      "usable": 0,
-      "unusable": 24,
-      "counts": {
-        "INPUT_UNAVAILABLE": 24
-      },
-      "reasons": [
-        "INSUFFICIENT_COMPLETE_HISTORY_SPAN",
-        "LATEST_AUTHORITATIVE_QUOTE_NOT_FRESH",
-        "INSUFFICIENT_ENDPOINT_AND_PATH_COVERAGE"
-      ],
-      "last_authoritative_quote_utc": "2026-11-04T04:59:12.990Z",
-      "observed_quote_age_ms": 2350678521,
-      "source_revalidation_pending": true,
-      "cached_result_may_grant_ready": false,
-      "source_ttl_ms": 5000,
-      "overlapping_windows_are_not_independent_efficacy_samples": true
-    },
-    "earlier_same_day_census": {
-      "observation_utc": "2026-12-01T05:54:04.756Z",
-      "mem_available_bytes": 19245387776,
-      "whole_census_records": 979,
-      "atomic_snapshot": false,
-      "process_cpu_counters_are_lifetime_not_rates": true,
-      "rss_sum_is_not_unique_physical_memory": true,
-      "private_original_sha256": "da70fd31aad1f403ea90e74107337e4cd0592154e37ec0c4b9a16d97217c1c43"
-    },
-    "independent_typed_service_status": {
-      "observed_utc_approx": "2026-12-01T05:58:00Z",
-      "execution": "activating/auto-restart",
-      "execution_exit": 6,
-      "gateway": "active/running",
-      "gateway_liveness_is_not_feed_readiness": true
-    },
-    "full_original_file_pins": {
-      "trainer": {
-        "bytes": 24785,
-        "sha256": "814945cb5a3d2652b5f8efc7278cfccb120bc799f032e6beabffe0c48e386646"
-      },
-      "evaluation": {
-        "bytes": 2893,
-        "sha256": "f935eb7564ac5b8e24ab9bf9d751d6578d3e1cc7b9560c4a1f2163e8ad5e30f4"
-      },
-      "source_readiness": {
-        "bytes": 50455,
-        "sha256": "f54fe5969f1a41a14a705559f0cdd4cfbf93d8ce70f22c23ce6aca79e870056c"
-      }
-    },
-    "private_complete_original_archive": {
-      "bytes": 79416,
-      "sha256": "d1d2d7ad28d8a203643fe5461872b1a060b11fc0ee0c61e5ed8f65ee76d65734",
-      "members": 10,
-      "prior_original_zip_members": 8,
-      "crc_sha_verified": true,
-      "persisted": true,
-      "local_archive_verified": true
-    },
-    "new_checkpoint_rehash": false,
-    "new_model_calls": 0,
-    "new_gradient_steps": 0,
-    "service_mutations": 0,
-    "new_order_commands": 0,
-    "production_adoption": false,
-    "private_paths_usernames_credentials_raw_market_rows_included": false,
-    "prior_complete_observation": {
-      "observation_utc": {
-        "trainer": "2026-12-01T06:15:55.950Z",
-        "evaluation": "2026-12-01T06:16:25.119Z",
-        "source_readiness": "2026-12-01T06:16:11.434Z"
-      },
-      "full_original_file_pins": {
-        "trainer": {
-          "bytes": 24743,
-          "sha256": "220707fbead79e32d3b0e0cc4c7e17c3c253b79851c6a7bd875ad578cdd4e53c"
-        },
-        "evaluation": {
-          "bytes": 2893,
-          "sha256": "bb4f3844c2e9afd9267e8822756327201f24a7323511279ebc2fbd9f6024d3d5"
-        },
-        "source_readiness": {
-          "bytes": 47544,
-          "sha256": "e76e632fc061678f3a11e21457968f5cbf2d8b826653b97f9d82bdf7c730ac9c"
-        }
-      },
-      "private_complete_original_archive": {
-        "bytes": 20087,
-        "sha256": "1e78f760223f923f957f42bec9e229a33f08129ad3346e0cd3482030847ec068",
-        "members": 8,
-        "crc_sha_verified": true,
-        "persisted": true
-      }
+    "trainer_config": {
+      "bytes": 30426,
+      "sha256": "ffde1187e1fc0d28c893328920ae0f6a6a70615adad51fadcdfc85287bd54527"
     }
+  },
+  "prior_archive": {
+    "bytes": 57547,
+    "sha256": "7e0d9c6beb023f97da65a316a6800eeacf0218a6a95d06c17e326df886bf6bda"
   }
 }
