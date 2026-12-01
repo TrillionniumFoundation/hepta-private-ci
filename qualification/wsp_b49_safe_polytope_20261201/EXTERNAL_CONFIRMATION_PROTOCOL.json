@@ -1,0 +1,19 @@
+{
+  "schema": "hepta-b49-fixed-external-confirmation-v1",
+  "status": "REGISTERED_BEFORE_ANY_CLOUD_B_WORLD_WAS_GENERATED_OR_OPENED",
+  "experiment_id": "hepta-b49-fixed-calibration-external-cloud-b",
+  "checkpoint_sha256": "5868f3ed9ea1a3c3a14999f6f03b2c848cdaae2e2b2ececb259005e448db3827",
+  "shared_data_experiment": "hepta-native-belief-confirm-20261201-3fa9-cloud-b",
+  "shared_seed_file_sha256": "e6ae2cd154b315312855ff83c106e814c11d52e827f418f34ec3a94514d49b67",
+  "selection": "Candidate frozen using only original old 980 states. No selection or tuning using the shared new worlds, or the disclosed 128-world diagnosis.",
+  "primary_protocol_unchanged": "The original 14-arm SIGN study, its alpha allocations and all output checks remain unchanged. This is a separately registered fifteenth-arm evaluation, not a revision of that study.",
+  "endpoint": "Per-world exact initial value difference B49_ACTION_REPAIR minus KEEP, with 256 IID and 256 OOD worlds",
+  "bound": {"IID":2.526,"OOD":3.051},
+  "inference": "For each domain use mean - B*sqrt(2*ln(1/alpha)/256), alpha=0.005, and report all losses, severe declines below -0.05 and extrema. Report exact finite-state violation counts as diagnostics.",
+  "family_error_budget": 0.01,
+  "joint_reporting": "This separate family is 0.01 and the unchanged primary family is 0.05. A simultaneous statement spanning both families has union-bound error at most 0.06, not 0.05.",
+  "positive_mean_gate": "Both domain paired-mean lower bounds must be strictly positive. Failure is reported and the checkpoint is not adopted.",
+  "forbidden_inference": "B49 has no all-model noninferiority theorem. Even zero observed losses does not justify applying the SIGN positive-event-times-nonnegative-gain mean bound.",
+  "no_new_randomness": "Reuse the already sealed new draw, keep all worlds, do not pool with the lost earlier 512, and never replace seeds or tune parameters",
+  "scope": "Supplied-law model-quality comparison only; no real-market profit or equal-total-compute claim"
+}

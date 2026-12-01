@@ -1,0 +1,40 @@
+{
+  "status": "INDEPENDENT_FIXED_ARCHITECTURE_FINITE_CERTIFICATE_VERIFIED",
+  "states": 980,
+  "findings": {
+    "IID": {
+      "states": 431,
+      "root_exact_gain": "0",
+      "root_gain_display": 0.0,
+      "frame_sha256": "4419a76b475dafa38f42ec64550778632ec94e6381cd4522701ecff896f57ff4"
+    },
+    "OOD": {
+      "states": 549,
+      "root_exact_gain": "3038009668351885793245654933646401550605107925/2923003274661805836407369665432566039311865085952",
+      "root_gain_display": 0.0010393452839026964,
+      "frame_sha256": "28e4edb144984e2baf14327dc8f12382ce7ad20bc57c1a0615baff65ceea4886"
+    }
+  },
+  "changed_actions": [
+    {
+      "domain": "OOD",
+      "state": 435,
+      "old": 5,
+      "new": 4
+    }
+  ],
+  "only_B49_parameters_modified": true,
+  "original_schema_and_selector_retained": true,
+  "exact_norm_squared": "98858921070391439180627593351662032473/1361129467683753853853498429727072845824",
+  "exact_radius_squared": "299732900221546776066747731729961943/664613997892457936451903530140172288",
+  "checkpoint_gzip_sha256": "5868f3ed9ea1a3c3a14999f6f03b2c848cdaae2e2b2ececb259005e448db3827",
+  "all_state_exact_KEEP_advantage_nonnegative": true,
+  "all_state_exact_value_noninferiority": true,
+  "negative_optimization_slack_is_not_used_as_a_certificate": true,
+  "new_random_worlds": 0,
+  "new_training_steps": 0,
+  "inference_calls": 4,
+  "exact_policy_DPs": 4,
+  "cpu_seconds": 0.5590776,
+  "population_or_market_guarantee": false
+}

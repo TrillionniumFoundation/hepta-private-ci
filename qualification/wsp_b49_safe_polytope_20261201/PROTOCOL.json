@@ -1,0 +1,15 @@
+{
+  "schema": "hepta-fixed-b49-safe-action-polytope-v1",
+  "status": "FROZEN_BEFORE_FEASIBILITY_SOLVE",
+  "domain": "Previously disclosed original two worst graphs, 431 IID and 549 OOD states; finite calibration diagnosis, not a new test",
+  "fixed": "All H49 rows, Q147 weights, model body, transition tables, event/reward semantics and original checkpoint schema",
+  "editable": "Only B49 parameters, using the original sigmoid and original action selector",
+  "targets": "Enumerate all original KEEP-occupied wrong terminal decisions with strictly positive exact alternative-terminal KEEP advantage, in original domain/state order; each target gets a separate solve while every other old action is preserved",
+  "known_pre_solve_target_inventory": {"IID":0,"OOD":1,"OOD_target_state":435,"old_action":5,"desired_action":4},
+  "constraints": "With fixed m=max(0, legal continuation scores), write the original desired action region as bounds on z=H49 B49 via 2*atanh(m), treating m>=1 separately. Both terminal actions are verified legal. Protect each old decision with at most 2^-30 extra logit margin, clipped to half its existing margin; require 2^-30 logit margin for the target flip.",
+  "numerics": "Inverse-logit floating bounds are candidate construction, not a formal transcendental certificate. Exact dyadic linear slack, complete checkpoint reload and actual source sigmoid/argmax decisions are checked afterward. Complete Fraction policy values and advantages provide the finite-domain safety certificate.",
+  "solver": "One HiGHS linear feasibility solve, then one SLSQP minimum squared B49 displacement solve with analytic objective Jacobian, maxiter 512 and ftol 1e-13. No random initialization, no gradient training and no parameter search on a holdout.",
+  "trust_region": "Same exact common 4*||delta_head||^2 <= ||original_Q147||^2 budget as prior comparisons",
+  "acceptance": "Reloaded checkpoint preserves all fields except B49; actual actions equal the single prescribed target flip and every other old action; all exact KEEP advantages are nonnegative, both graph root values do not decrease and target graph root value increases. Otherwise record failure and retain KEEP.",
+  "limits": "A feasible candidate establishes a fixed-architecture finite-domain edit only. Infeasible numerical inner constraints do not establish global B49 impossibility. No generalization or real-trading claim. New cloud-512 confirmation is forbidden for selection, tuning or validation of this candidate."
+}

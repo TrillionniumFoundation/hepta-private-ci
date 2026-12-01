@@ -1,0 +1,12 @@
+{
+  "schema": "hepta-b49-disclosed-migration-diagnostic-v1",
+  "status": "FROZEN_BEFORE_MIGRATION_EVALUATION",
+  "checkpoint_sha256": "5868f3ed9ea1a3c3a14999f6f03b2c848cdaae2e2b2ececb259005e448db3827",
+  "data": "All 128 previously disclosed worlds in the preserved Q147 confirmation archive, 64 per domain",
+  "candidate_selection_data": "Only the original 980-state two-graph calibration; these 128 worlds did not enter the B49 solve",
+  "evaluation": "One new B49 readout per old hidden matrix; unchanged KEEP and new policy values recomputed with exact Fraction arithmetic on each original graph. Report every world, both domain means, wins/ties/losses/extremes, harmful KEEP-advantage selections and stopping changes.",
+  "controls": ["KEEP", "EDIT", "GD128_FULL", "GD128_EIGHTH", "REPAIR_EDIT", "REPAIR_GD128_EIGHTH", "previous native interval SIGN where archived"],
+  "no_new_random_worlds": true,
+  "no_retuning_after_results": true,
+  "scope": "Post-disclosure migration diagnosis, not a new independent holdout or a production adoption gate"
+}
