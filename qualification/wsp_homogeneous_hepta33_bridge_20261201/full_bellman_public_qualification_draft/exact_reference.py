@@ -139,11 +139,13 @@ class ReferenceRun:
         else:
             raise ValueError("REFERENCE_OPERATOR")
         record["returned"] = result
+        # The arithmetic already returned, even if its post-return size gate fails.
+        # Preserve that cost and actual result in the failure prefix.
+        w["exact_returned"] += 1
         if isinstance(result, Fraction):
             if (abs(result.numerator).bit_length() > self.fraction_component_bits
                     or result.denominator.bit_length() > self.fraction_component_bits):
                 raise RuntimeError("REFERENCE_RETURNED_FRACTION_CAP")
-        w["exact_returned"] += 1
         if w["exact_attempted"] % 64 == 0:
             self.check("REFERENCE_EXACT_BLOCK")
         return result
