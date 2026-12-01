@@ -1,0 +1,102 @@
+{
+  "schema": "hepta-fixed-gd32-exact-original-journal-byte-recovery-v1",
+  "status": "ALL_FIVE_ORIGINAL_RECORDS_AND_WHOLE_JOURNAL_BYTE_IDENTITY_RECOVERED",
+  "method": "Deterministic canonical encoding of authenticated immutable source/protocol bytes, original input pins and stored GD147 raw word bytes; compare all five pre-loss record hashes and original whole journal hash.",
+  "execution_source_commit": "07da1c43994f35ac1fb915a89e27a5600def9fca",
+  "original_failure_evidence_commit": "c0fee19c6a2cfd2b08079314aae87049b569b72b",
+  "journal": {
+    "bytes": 119051,
+    "sha256": "d18bd8aa03d7c5fc086c384158e5adb55fc6f8fb14510437cb85cab100cf6395"
+  },
+  "records": [
+    {
+      "sequence": 0,
+      "kind": "original_source_closure",
+      "record_bytes": 60678,
+      "record_sha256": "45195a96b4daa1052402c7c71cc6f7126f374f2c5c39d0f2885d1376586837e2",
+      "matched_prior_original": true
+    },
+    {
+      "sequence": 1,
+      "kind": "original_protocol",
+      "record_bytes": 55016,
+      "record_sha256": "28ed9a385fc5a7fa2c33efb9ce9d17d9d9bd61d5a1e31922070d8a0875667463",
+      "matched_prior_original": true
+    },
+    {
+      "sequence": 2,
+      "kind": "input_authenticated",
+      "record_bytes": 180,
+      "record_sha256": "33e1ccd2ce107614ba49a63f92a758dc9102c8a44b58b687fadb816e8a0ecf69",
+      "matched_prior_original": true
+    },
+    {
+      "sequence": 3,
+      "kind": "input_authenticated",
+      "record_bytes": 176,
+      "record_sha256": "8d3501f718734a62cde648141de227f0dc67a1e57e3ffb6d42dca0c9dda7fc99",
+      "matched_prior_original": true
+    },
+    {
+      "sequence": 4,
+      "kind": "fixed_candidate",
+      "record_bytes": 2996,
+      "record_sha256": "9fed9babc93e53bbb635df3526eace56c79accfbfc817533dfab7e6e36897154",
+      "matched_prior_original": true
+    }
+  ],
+  "source_files": {
+    "source/binary64_literal49.py": {
+      "bytes": 10467,
+      "sha256": "f1136f236684206671cd98f6e2151f395a3a91f3d8623541020daabf6fc217e7"
+    },
+    "source/exact_dag_certificate.py": {
+      "bytes": 9991,
+      "sha256": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458"
+    },
+    "source/replay.py": {
+      "bytes": 16244,
+      "sha256": "15df8ac82fdc5f35f606f76f2f40609eaf3b68b34f9c4f1be671c5c993599288"
+    },
+    "source/run.py": {
+      "bytes": 8341,
+      "sha256": "129485ccae2674df6f95c826163a7cb04bc0dcbecd066508c30d872d8e3eda14"
+    }
+  },
+  "protocol": {
+    "bytes": 41214,
+    "sha256": "f216ba8b3c7c5a951dd852084df8a0a3173d2e0c5e0df982bb9692daba38555f"
+  },
+  "GD147": {
+    "bytes": 1176,
+    "sha256": "9c08d87607b6ad6498c6745673990699217cbfe79764075c2e8dcba1f8f790f5"
+  },
+  "original_zip": {
+    "bytes": 13749311,
+    "sha256": "d22959e4ceb1d1c4d99d7ba665bab441e694cf06f71c32c614677dd0a3504519",
+    "bytes_recovered": false
+  },
+  "original_failure_unchanged": true,
+  "scientific_calls": 0,
+  "numeric_RN_calls": 0,
+  "GD_steps": 0,
+  "model_or_head_or_DP_calls": 0,
+  "raw_word_encoding_count": 147,
+  "floating_array_decoding": 0,
+  "cost": {
+    "original_GD_member_byte_extraction_cpu_seconds": 0.004494231000000001,
+    "original_GD_member_byte_extraction_wall_seconds": 0.005576399002165999,
+    "V8_byte_reconstruction_CPU_and_wall": "not measured",
+    "package_and_full_member_readback_cpu_seconds": 0.007798686999999999,
+    "package_and_full_member_readback_wall_seconds": 0.007798958002240397,
+    "final_file_write_and_exit_tail": "not measured"
+  },
+  "durable_save": "COMPLETE_PRIVATE_ORIGINAL_JOURNAL_AND_SMALL_RECEIPTS_COLLECTION",
+  "recovery_collection": {
+    "bytes": 46324,
+    "sha256": "c2a7b888d0b29e37fc5890de32583c5016c6fc3bde8b7127d6caa7dbb10ad77a",
+    "members": 7,
+    "all_original_member_bytes_verified": true,
+    "Library_ack_and_local_metadata_applied": true
+  }
+}
