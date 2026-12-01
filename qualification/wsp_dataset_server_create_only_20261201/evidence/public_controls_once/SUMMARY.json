@@ -1,0 +1,39 @@
+{
+  "controls": [
+    "test_original_no_write_admission_and_single_private_create_readback",
+    "test_collision_unknown_prefix_and_fixed_slot_never_replayed"
+  ],
+  "cost": {
+    "complete_external_process_cpu_seconds": null,
+    "measured_inclusive_window_cpu_seconds": 0.21393458299999998,
+    "measured_window_wall_seconds": 0.21417302699956053,
+    "parent_imports_and_preflight_cpu_seconds": null,
+    "parent_measured_window_cpu_seconds": 0.0018290309999999983,
+    "scope": "The original runner starts its parent timer after source admission. Child wait4 covers its entire process; parent startup/preflight and final receipt cost are unmeasured, not zero.",
+    "waited_child_cpu_seconds": 0.212104
+  },
+  "coverage": [
+    "real account-file lock and journal/fsync with public fixture files",
+    "one Create after exactly six whole PUTs, full version1/private/six-file readback",
+    "same-key and source-upgrade refusal; original five journal bytes preserved",
+    "200 Already exists, HTTP409 and incomplete response retain original returned prefixes without replay",
+    "parent fsync failure spends fixed slot; malformed ID and forbidden RPC routes reject"
+  ],
+  "limitations": [
+    "MockRPC and SDK-serialization seam; no new installed SDK/provider qualification",
+    "Original read403 remains unobservable, not absence",
+    "No provider mutation, science, new entropy or old-control replay",
+    "Production continuation protocol remains DRAFT pending exact review"
+  ],
+  "result": {
+    "bytes": 819,
+    "sha256": "e4c93073745b05864afa0b9690bebcc0acdc101c65bb64831e9dba8bb606a74e"
+  },
+  "schema": "hepta-dataset-continuation-offline-summary-v1",
+  "source_commit": "f8f1adc0544a39dd0cd408e84e8d6475deac2a5e",
+  "status": "PASS_TWO_NEW_OFFLINE_CONTROLS",
+  "wait4_receipt": {
+    "bytes": 1016,
+    "sha256": "9dfd1a51860512fda4db3d52955569418fef1e386da0271ace98d618056c9bff"
+  }
+}
