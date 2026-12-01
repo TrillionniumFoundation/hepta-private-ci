@@ -1,0 +1,416 @@
+{
+  "old-six": {
+    "session_id": "dpty-e255cd1948a2be83d92a29df6d2e33d1222122c823e605d77e876822aa82aca7",
+    "archive_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/terminals/dpty-e255cd1948a2be83d92a29df6d2e33d1222122c823e605d77e876822aa82aca7/output.log",
+    "raw_bytes": 232533,
+    "raw_sha256": "6c90caf01beba02d81ed5a5e765b4d24843b9bc762ab6952e7dc263c8110eea5",
+    "gzip_path": "/tmp/hcsn-old-six-20261201.log.gz",
+    "gzip_bytes": 23450,
+    "gzip_sha256": "8f2b42b7b46c54f69fa27b2de752ec32b038a1b195f5cc79b77808682b9462bf",
+    "records": [
+      {
+        "base": "bba0205d677fb42bbecf570df7d08dc55883b30b",
+        "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+        "patch_sha256": "8ad40ccaafb3ff477ea8313ed6d8d78f8332ac9b0df81d65431b63f2d754d096",
+        "source_files": [
+          {
+            "path": "codex-rs/hepta-memory/src/cognitive_schema_tests.rs",
+            "before": "8ec9da5ef03e57e3625016b8057269acd51dc92295fe28e784f467cde49d293f",
+            "after": "0604b5fea7c8b97afab29274177348f239298401969b8a95fc4a3ad27690359e"
+          },
+          {
+            "path": "codex-rs/hepta-automation/src/migration_convergence_tests.rs",
+            "before": "4897cf6645ec4cb49f383c4f3d577ccb3db7d67f5f410387294b012822af067a",
+            "after": "4dd4783a75a5dd7a88a0525681e84476b0f5a012ab0dcb6bd15dbb2411280483"
+          },
+          {
+            "path": "codex-rs/hepta-memory/src/production_writer.rs",
+            "before": "c13df2d2dd76f2bbd0c051877f886a890159b65c4033caf09d068e390d92c8a0",
+            "after": "f24a6ed391399743a6588979e3d10c9cb188f6415b097b67a0eba86d1e46a325"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/automation_effect_host.rs",
+            "before": "0c1fd91ffd3eaa8686662b106cec2fb1eab07c822e7fbc61022c607f4814e991",
+            "after": "3b082d771837cb5a01bce364d91ebdd1e71e7c70a3047da3f523d8d94c82e971"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/tests/kernel_evidence_product.rs",
+            "before": "27806d0f380c635cc306a3286457f904b5437a69ffbe61d9a3b0caff9248f962",
+            "after": "821d90b1ece45eca998662ca0963b0c2590f52b6adea0671fb4f489988201a64"
+          },
+          {
+            "path": "codex-rs/hepta-fleet/src/authority_port.rs",
+            "before": "72b4e86e8adfcdff4edc62507458e64da8489dd7be4dd476c91638777ef4eb83",
+            "after": "989697a6f04713133b3fce1efcc764c8a888305226e69a926646f1394338081e"
+          }
+        ],
+        "target": "/dev/shm/hepta-hcsn-ci-target-20261201-v3",
+        "cargo_incremental": "0",
+        "retry_reason": "Prior completed attempt hit user quota; only task-owned incremental cache was reclaimed."
+      },
+      {
+        "phase": "start",
+        "command": [
+          "nice",
+          "-n",
+          "10",
+          "just",
+          "clippy",
+          "-p",
+          "codex-hepta-memory",
+          "-p",
+          "codex-hepta-automation",
+          "-p",
+          "codex-hepta-fleet",
+          "-p",
+          "codex-hepta-agentd",
+          "--offline",
+          "--lib"
+        ]
+      },
+      {
+        "phase": "complete",
+        "command": [
+          "nice",
+          "-n",
+          "10",
+          "just",
+          "clippy",
+          "-p",
+          "codex-hepta-memory",
+          "-p",
+          "codex-hepta-automation",
+          "-p",
+          "codex-hepta-fleet",
+          "-p",
+          "codex-hepta-agentd",
+          "--offline",
+          "--lib"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 98.55275001502014
+      },
+      {
+        "phase": "start",
+        "command": [
+          "nice",
+          "-n",
+          "10",
+          "just",
+          "test",
+          "-p",
+          "codex-hepta-memory",
+          "-p",
+          "codex-hepta-automation",
+          "-p",
+          "codex-hepta-fleet",
+          "-p",
+          "codex-hepta-agentd",
+          "--lib",
+          "--offline",
+          "-E",
+          "test(cognitive_schema_tests) | test(migration_convergence_tests) | test(production_writer) | test(automation_effect_host::tests) | test(authority_port::tests)",
+          "--success-output",
+          "immediate"
+        ]
+      },
+      {
+        "phase": "complete",
+        "command": [
+          "nice",
+          "-n",
+          "10",
+          "just",
+          "test",
+          "-p",
+          "codex-hepta-memory",
+          "-p",
+          "codex-hepta-automation",
+          "-p",
+          "codex-hepta-fleet",
+          "-p",
+          "codex-hepta-agentd",
+          "--lib",
+          "--offline",
+          "-E",
+          "test(cognitive_schema_tests) | test(migration_convergence_tests) | test(production_writer) | test(automation_effect_host::tests) | test(authority_port::tests)",
+          "--success-output",
+          "immediate"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 183.6661400719895
+      },
+      {
+        "phase": "start",
+        "command": [
+          "nice",
+          "-n",
+          "10",
+          "just",
+          "test",
+          "-p",
+          "codex-hepta-agentd",
+          "--test",
+          "kernel_evidence_product",
+          "--offline",
+          "--success-output",
+          "immediate"
+        ]
+      },
+      {
+        "phase": "complete",
+        "command": [
+          "nice",
+          "-n",
+          "10",
+          "just",
+          "test",
+          "-p",
+          "codex-hepta-agentd",
+          "--test",
+          "kernel_evidence_product",
+          "--offline",
+          "--success-output",
+          "immediate"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 8.690463068021927
+      },
+      {
+        "phase": "start",
+        "command": [
+          "just",
+          "fmt"
+        ]
+      },
+      {
+        "phase": "complete",
+        "command": [
+          "just",
+          "fmt"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.38678772599087097
+      },
+      {
+        "phase": "start",
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ]
+      },
+      {
+        "phase": "complete",
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.005648221995215863
+      },
+      {
+        "final_source": "codex-rs/hepta-memory/src/cognitive_schema_tests.rs",
+        "bytes": 2411,
+        "sha256": "0604b5fea7c8b97afab29274177348f239298401969b8a95fc4a3ad27690359e"
+      },
+      {
+        "final_source": "codex-rs/hepta-automation/src/migration_convergence_tests.rs",
+        "bytes": 8430,
+        "sha256": "5b8a8f1f07eb9262365cd4f43b25ea392139814f52b08c101b985908cc53c995"
+      },
+      {
+        "final_source": "codex-rs/hepta-memory/src/production_writer.rs",
+        "bytes": 147537,
+        "sha256": "08c2287099423ffa221bcabee8fc5f028b6c307ea8833f16faaa4936894fb714"
+      },
+      {
+        "final_source": "codex-rs/hepta-agentd/src/automation_effect_host.rs",
+        "bytes": 42496,
+        "sha256": "f3f9dd859bbcf5095df930f0fd87625f86026c2e1cf9e1a8ea21db43a2222114"
+      },
+      {
+        "final_source": "codex-rs/hepta-agentd/tests/kernel_evidence_product.rs",
+        "bytes": 30245,
+        "sha256": "821d90b1ece45eca998662ca0963b0c2590f52b6adea0671fb4f489988201a64"
+      },
+      {
+        "final_source": "codex-rs/hepta-fleet/src/authority_port.rs",
+        "bytes": 10280,
+        "sha256": "989697a6f04713133b3fce1efcc764c8a888305226e69a926646f1394338081e"
+      }
+    ],
+    "summaries": [
+      "Summary [   2.201s] 28 tests run: 28 passed, 486 skipped",
+      "Summary [   0.408s] 3 tests run: 3 passed, 0 skipped"
+    ],
+    "errors": {},
+    "warnings": {},
+    "test_run_ids": [],
+    "advisory_gate_lines": []
+  },
+  "main-deny": {
+    "session_id": "dpty-bc337560f730cc5af7dbec9a0464b1de8db37534f40728e90b0e5ed186fe06c3",
+    "archive_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/terminals/dpty-bc337560f730cc5af7dbec9a0464b1de8db37534f40728e90b0e5ed186fe06c3/output.log",
+    "raw_bytes": 15988202,
+    "raw_sha256": "4ee812a19bbc52b831b9ca5cb1753d783555b965db4947d25b97f63abe0f7221",
+    "gzip_path": "/tmp/hcsn-main-deny-20261201.log.gz",
+    "gzip_bytes": 868651,
+    "gzip_sha256": "026e5009a50969837d6f44bc824ec336ab8f91ad21ae3d3daf424435d1294f04",
+    "records": [
+      {
+        "cargo_deny": "cargo-deny 0.19.0",
+        "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+        "source_pins": {
+          "codex-rs/Cargo.lock": "152c9a438f8155035c8064be1f6caae86b84fc742d53386d291691aa2f7d5f25",
+          "codex-rs/Cargo.toml": "6c9d56c5fd0d0ad7c332ef88523be2d9a106844650bc9b5be86d78117cd2a2e3",
+          "codex-rs/deny.toml": "9e9e1044ff6d4abee311462e6a4c53c0e696aedba1e4ba0d273d3b28157aa456",
+          "codex-rs/rust-toolchain.toml": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+        }
+      },
+      {
+        "phase": "start",
+        "command": [
+          "/tmp/hepta-hcsn-ci-tools-20261201/bin/cargo-deny-0.19.0",
+          "--log-level",
+          "warn",
+          "--manifest-path",
+          "./codex-rs/Cargo.toml",
+          "--all-features",
+          "check"
+        ],
+        "cwd": "/tmp/hepta-hcsn-main-a50-20261201",
+        "advisory_policy": "Original checked-in deny.toml, no new exception or upgrade."
+      },
+      {
+        "phase": "complete",
+        "command": [
+          "/tmp/hepta-hcsn-ci-tools-20261201/bin/cargo-deny-0.19.0",
+          "--log-level",
+          "warn",
+          "--manifest-path",
+          "./codex-rs/Cargo.toml",
+          "--all-features",
+          "check"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 4.625012434989912
+      },
+      {
+        "policy_and_dependency_inputs_unchanged": true,
+        "unexpected_changes_retained_and_original_restored": []
+      }
+    ],
+    "summaries": [],
+    "errors": {},
+    "warnings": {
+      "unmatched-source": 1,
+      "duplicate": 107,
+      "license-not-encountered": 1,
+      "unused-wrapper": 1,
+      "yanked": 3,
+      "advisory-not-detected": 4
+    },
+    "test_run_ids": [],
+    "advisory_gate_lines": [
+      "advisories ok, bans ok, licenses ok, sources ok"
+    ]
+  },
+  "old-six-quota": {
+    "session_id": "dpty-a04682b5cc499886235da986b4b57d05a94cd3f09630081c0e0c706da4251f10",
+    "archive_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/terminals/dpty-a04682b5cc499886235da986b4b57d05a94cd3f09630081c0e0c706da4251f10/output.log",
+    "raw_bytes": 32343,
+    "raw_sha256": "3eb33e893e3296276cae7490cb3476ad697c1f9fba706355bc1809c2649ab116",
+    "gzip_path": "/tmp/hcsn-old-six-quota-20261201.log.gz",
+    "gzip_bytes": 4942,
+    "gzip_sha256": "95e0ee4be2fb3211ac67ca5260e4bca5ca796482dcbcb154ee0ee20294f322bb",
+    "records": [
+      {
+        "base": "bba0205d677fb42bbecf570df7d08dc55883b30b",
+        "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+        "patch_sha256": "8ad40ccaafb3ff477ea8313ed6d8d78f8332ac9b0df81d65431b63f2d754d096",
+        "source_files": [
+          {
+            "path": "codex-rs/hepta-memory/src/cognitive_schema_tests.rs",
+            "before": "8ec9da5ef03e57e3625016b8057269acd51dc92295fe28e784f467cde49d293f",
+            "after": "0604b5fea7c8b97afab29274177348f239298401969b8a95fc4a3ad27690359e"
+          },
+          {
+            "path": "codex-rs/hepta-automation/src/migration_convergence_tests.rs",
+            "before": "4897cf6645ec4cb49f383c4f3d577ccb3db7d67f5f410387294b012822af067a",
+            "after": "4dd4783a75a5dd7a88a0525681e84476b0f5a012ab0dcb6bd15dbb2411280483"
+          },
+          {
+            "path": "codex-rs/hepta-memory/src/production_writer.rs",
+            "before": "c13df2d2dd76f2bbd0c051877f886a890159b65c4033caf09d068e390d92c8a0",
+            "after": "f24a6ed391399743a6588979e3d10c9cb188f6415b097b67a0eba86d1e46a325"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/automation_effect_host.rs",
+            "before": "0c1fd91ffd3eaa8686662b106cec2fb1eab07c822e7fbc61022c607f4814e991",
+            "after": "3b082d771837cb5a01bce364d91ebdd1e71e7c70a3047da3f523d8d94c82e971"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/tests/kernel_evidence_product.rs",
+            "before": "27806d0f380c635cc306a3286457f904b5437a69ffbe61d9a3b0caff9248f962",
+            "after": "821d90b1ece45eca998662ca0963b0c2590f52b6adea0671fb4f489988201a64"
+          },
+          {
+            "path": "codex-rs/hepta-fleet/src/authority_port.rs",
+            "before": "72b4e86e8adfcdff4edc62507458e64da8489dd7be4dd476c91638777ef4eb83",
+            "after": "989697a6f04713133b3fce1efcc764c8a888305226e69a926646f1394338081e"
+          }
+        ],
+        "target": "/dev/shm/hepta-hcsn-ci-target-20261201-v3"
+      },
+      {
+        "phase": "start",
+        "command": [
+          "nice",
+          "-n",
+          "10",
+          "just",
+          "clippy",
+          "-p",
+          "codex-hepta-memory",
+          "-p",
+          "codex-hepta-automation",
+          "-p",
+          "codex-hepta-fleet",
+          "-p",
+          "codex-hepta-agentd",
+          "--offline",
+          "--lib"
+        ]
+      },
+      {
+        "phase": "complete",
+        "command": [
+          "nice",
+          "-n",
+          "10",
+          "just",
+          "clippy",
+          "-p",
+          "codex-hepta-memory",
+          "-p",
+          "codex-hepta-automation",
+          "-p",
+          "codex-hepta-fleet",
+          "-p",
+          "codex-hepta-agentd",
+          "--offline",
+          "--lib"
+        ],
+        "exit_code": 101,
+        "elapsed_seconds": 59.056632527994225
+      }
+    ],
+    "summaries": [],
+    "errors": {},
+    "warnings": {},
+    "test_run_ids": [],
+    "advisory_gate_lines": []
+  }
+}

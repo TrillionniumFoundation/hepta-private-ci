@@ -1,0 +1,145 @@
+--- before/codex-rs/hepta-automation/src/migration_convergence_tests.rs
++++ after/codex-rs/hepta-automation/src/migration_convergence_tests.rs
+@@ -1,6 +1,6 @@
+-use sqlx::migrate::Migrate;
+ use codex_state::SqliteConfig;
+ use codex_utils_absolute_path::AbsolutePathBuf;
++use sqlx::migrate::Migrate;
+ use tempfile::TempDir;
+ 
+ use super::*;
+--- before/codex-rs/hepta-memory/src/production_writer.rs
++++ after/codex-rs/hepta-memory/src/production_writer.rs
+@@ -3494,14 +3494,18 @@
+     use tempfile::TempDir;
+ 
+     fn agent() -> AgentId {
+-        AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cff").unwrap_or_else(|error| panic!("agent: {error:?}"))
++        AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cff")
++            .unwrap_or_else(|error| panic!("agent: {error:?}"))
+     }
+ 
+     async fn store(temp: &TempDir) -> CognitiveStore {
+         let root = temp.path().join("fleet-final-use");
+         std::fs::create_dir_all(&root).unwrap_or_else(|error| panic!("fleet root: {error:?}"));
+-        let fleet = HeptaFleetRoot::parse(root.canonicalize().unwrap_or_else(|error| panic!("canonical root: {error:?}")))
+-            .unwrap_or_else(|error| panic!("fleet root: {error:?}"));
++        let fleet = HeptaFleetRoot::parse(
++            root.canonicalize()
++                .unwrap_or_else(|error| panic!("canonical root: {error:?}")),
++        )
++        .unwrap_or_else(|error| panic!("fleet root: {error:?}"));
+         CognitiveStore::open(&fleet.layout().agent(&agent()))
+             .await
+             .unwrap_or_else(|error| panic!("store: {error:?}"))
+@@ -3570,7 +3574,8 @@
+             StableId::new(destination).unwrap_or_else(|error| panic!("destination: {error:?}")),
+             Digest32::of_bytes(payload.as_bytes()),
+             Digest32::of_bytes(b"scope:production-test"),
+-            codex_hepta_types::Generation::new(1).unwrap_or_else(|error| panic!("policy generation: {error:?}")),
++            codex_hepta_types::Generation::new(1)
++                .unwrap_or_else(|error| panic!("policy generation: {error:?}")),
+             None,
+         )
+         .unwrap_or_else(|error| panic!("operation intent: {error:?}"))
+@@ -3620,7 +3625,11 @@
+             expires_at_unix_ms: now_ms + 30_000,
+         };
+         let signature = issuer
+-            .sign(&grant.signing_bytes().unwrap_or_else(|error| panic!("signing bytes: {error:?}")))
++            .sign(
++                &grant
++                    .signing_bytes()
++                    .unwrap_or_else(|error| panic!("signing bytes: {error:?}")),
++            )
+             .to_bytes()
+             .to_vec();
+         SignedFinalUseGrant { grant, signature }
+--- before/codex-rs/hepta-agentd/src/automation_effect_host.rs
++++ after/codex-rs/hepta-agentd/src/automation_effect_host.rs
+@@ -714,22 +714,34 @@
+     impl Fixture {
+         async fn new() -> Self {
+             let temp = tempfile::tempdir().unwrap_or_else(|error| panic!("temp root: {error:?}"));
+-            let root = temp.path().canonicalize().unwrap_or_else(|error| panic!("canonical temp root: {error:?}"));
++            let root = temp
++                .path()
++                .canonicalize()
++                .unwrap_or_else(|error| panic!("canonical temp root: {error:?}"));
+             let fleet_path = root.join("fleet");
+-            let fleet_root = HeptaFleetRoot::parse(fleet_path.clone()).unwrap_or_else(|error| panic!("fleet root: {error:?}"));
+-            let registry = FleetRegistry::initialize(fleet_root.clone()).unwrap_or_else(|error| panic!("fleet registry: {error:?}"));
++            let fleet_root = HeptaFleetRoot::parse(fleet_path.clone())
++                .unwrap_or_else(|error| panic!("fleet root: {error:?}"));
++            let registry = FleetRegistry::initialize(fleet_root.clone())
++                .unwrap_or_else(|error| panic!("fleet registry: {error:?}"));
+             let workspace = root.join("workspace");
+             fs::create_dir(&workspace).unwrap_or_else(|error| panic!("workspace: {error:?}"));
+-            let workspace = workspace.canonicalize().unwrap_or_else(|error| panic!("canonical workspace: {error:?}"));
+-            let agent_id = codex_hepta_contracts::AgentId::parse(AGENT_ID).unwrap_or_else(|error| panic!("agent id: {error:?}"));
++            let workspace = workspace
++                .canonicalize()
++                .unwrap_or_else(|error| panic!("canonical workspace: {error:?}"));
++            let agent_id = codex_hepta_contracts::AgentId::parse(AGENT_ID)
++                .unwrap_or_else(|error| panic!("agent id: {error:?}"));
+             let resources = ResourceBudget::local_default();
+             let manifest = AgentManifest::new(
+                 agent_id.clone(),
+-                WorkspaceBinding::new(workspace.clone(), &fleet_root).unwrap_or_else(|error| panic!("workspace binding: {error:?}")),
++                WorkspaceBinding::new(workspace.clone(), &fleet_root)
++                    .unwrap_or_else(|error| panic!("workspace binding: {error:?}")),
+                 resources.clone(),
+             )
+             .unwrap_or_else(|error| panic!("manifest: {error:?}"));
+-            let layout = registry.register(manifest).unwrap_or_else(|error| panic!("register agent: {error:?}")).layout;
++            let layout = registry
++                .register(manifest)
++                .unwrap_or_else(|error| panic!("register agent: {error:?}"))
++                .layout;
+             let identity = AgentdIdentity {
+                 agent_id: agent_id.clone(),
+                 layout: layout.clone(),
+@@ -841,7 +853,9 @@
+             )
+             .await
+             .unwrap_or_else(|error| panic!("start run: {error:?}"));
+-        let digest = intent.digest().unwrap_or_else(|error| panic!("intent digest: {error:?}"));
++        let digest = intent
++            .digest()
++            .unwrap_or_else(|error| panic!("intent digest: {error:?}"));
+         fixture
+             .store
+             .prepare_taskflow_step(
+@@ -878,7 +892,9 @@
+         now_ms: u64,
+         signing_key: &SigningKey,
+     ) -> SignedFinalUseGrant {
+-        let binding = intent.final_use_binding().unwrap_or_else(|error| panic!("final-use binding: {error:?}"));
++        let binding = intent
++            .final_use_binding()
++            .unwrap_or_else(|error| panic!("final-use binding: {error:?}"));
+         let grant = FinalUseGrant {
+             schema_version: 1,
+             signer_id: "automation-security-owner".to_string(),
+@@ -890,14 +906,19 @@
+             expires_at_unix_ms: now_ms + 30_000,
+         };
+         let signature = signing_key
+-            .sign(&grant.signing_bytes().unwrap_or_else(|error| panic!("signing bytes: {error:?}")))
++            .sign(
++                &grant
++                    .signing_bytes()
++                    .unwrap_or_else(|error| panic!("signing bytes: {error:?}")),
++            )
+             .to_bytes()
+             .to_vec();
+         SignedFinalUseGrant { grant, signature }
+     }
+ 
+     fn digest_bytes_for_test(digest: &Sha256Digest) -> [u8; 32] {
+-        decode_hex_array::<32>(digest.as_str(), "digest").unwrap_or_else(|error| panic!("digest bytes: {error:?}"))
++        decode_hex_array::<32>(digest.as_str(), "digest")
++            .unwrap_or_else(|error| panic!("digest bytes: {error:?}"))
+     }
+ 
+     fn hex(bytes: &[u8]) -> String {
