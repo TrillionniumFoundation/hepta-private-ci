@@ -19,8 +19,11 @@ def pair(value):
 
 
 def decompose(graph, old_actions, new_actions, old_values, new_values, occupancy,
-              observed_difference, work, budget=lambda: None):
+              observed_difference, work, budget=lambda: None, *, progress=None):
     """Three local contractions and one flow residual, with all inputs immutable."""
+    if progress is None:
+        progress = {}
+    progress.update(stage='VALIDATING_SAVED_INPUTS', rows_completed=0)
     n = len(graph['states'])
     if not 0 < n <= 20000 or any(len(v) != n for v in
             (old_actions, new_actions, old_values, new_values, occupancy,
@@ -35,6 +38,7 @@ def decompose(graph, old_actions, new_actions, old_values, new_values, occupancy
     if min(d) < 0:
         raise ValueError('nonnegative saved occupancy')
     x = tuple(b - a for a, b in zip(old, new))
+    progress['saved_initial_value_difference'] = x[initial]
     edges = []
     terminal = []
     for i in range(n):
@@ -74,14 +78,17 @@ def decompose(graph, old_actions, new_actions, old_values, new_values, occupancy
 
     # Every RHS reads the original d tuple. This is P_E^T d, not an occupancy DP.
     flow = list(d)
+    progress.update(stage='FLOW_CONTRACTION', flow_residual_prefix=flow, flow_rows_completed=0)
     flow[initial] -= 1
     for i, action in enumerate(new_actions):
         if action not in TERMINAL:
             for probability, after, _ in edges[i][action - 1]:
                 flow[after] -= d[i] * probability
                 work['flow_edge_products'] = work.get('flow_edge_products', 0) + 1
+        progress['flow_rows_completed'] = i + 1
 
     rows = []
+    progress.update(stage='LOCAL_ACTION_CONTRACTIONS', rows=rows)
     action_sum = F(0)
     bellman_sum = F(0)
     flow_sum = F(0)
@@ -106,11 +113,15 @@ def decompose(graph, old_actions, new_actions, old_values, new_values, occupancy
             'new_bellman_residual': new_residual, 'bellman_correction': bellman,
             'flow_residual': flow[i], 'flow_correction': correction,
             'saved_value_difference': x[i]})
+        progress.update(rows_completed=i + 1, action_sum=action_sum,
+                        bellman_correction=bellman_sum, flow_correction=flow_sum)
     observed = rational(observed_difference)
     subtraction_correction = observed - x[initial]
     total = action_sum + bellman_sum + flow_sum + subtraction_correction
     if total != observed:
         raise ArithmeticError('exact saved-word telescoping identity')
+    progress.update(stage='COMPLETE', observed_difference=observed,
+                    subtraction_correction=subtraction_correction, exact_identity_residual=total - observed)
     work['exact_saved_word_identities'] = work.get('exact_saved_word_identities', 0) + 1
     return {'rows': rows, 'action_sum': action_sum, 'bellman_correction': bellman_sum,
         'flow_correction': flow_sum, 'subtraction_correction': subtraction_correction,

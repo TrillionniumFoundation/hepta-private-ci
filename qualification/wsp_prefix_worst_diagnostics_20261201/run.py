@@ -59,6 +59,7 @@ def main():
               'status': 'FAILED', 'stage': 'AUTHENTICATION', 'error': None,
               'post_outcome_diagnostic': True, 'quality_claim': False}
     completed = {}
+    active_case = None
 
     def budget():
         if time.process_time() - START_CPU > 15 or time.monotonic() - START_WALL > 20:
@@ -149,6 +150,8 @@ def main():
             'new_decode_and_saved_word_hash_checks': True})
         for domain in ('IID', 'OOD'):
             result['stage'] = 'CASE_' + domain
+            active_case = {'domain': domain, 'stage': 'CASE_AUTHENTICATION',
+                           'accounting_progress': {}, 'completed_flips': []}
             case = selection['cases'][domain]
             expected = protocol['cases'][domain]
             auth = json.loads(blobs['auth_' + domain])
@@ -190,9 +193,14 @@ def main():
                 raise ValueError('same retained paired observation, no subtraction rerun')
             observed = struct.unpack('<d', bytes.fromhex(word))[0]
             old, new = arrays['KEEP'], arrays['EDIT']
+            active_case['stage'] = 'SAVED_VALUE_ACCOUNTING'
             accounting = decompose(graph, old['actions'].tolist(), new['actions'].tolist(),
-                old['values'].tolist(), new['values'].tolist(), new['occupancy'].tolist(), observed, work, budget)
-            flips = []
+                old['values'].tolist(), new['values'].tolist(), new['occupancy'].tolist(), observed, work, budget,
+                progress=active_case['accounting_progress'])
+            active_case['accounting_returned'] = accounting
+            active_case['accounting_file'] = record('ACCOUNTING_' + domain + '.private.json', accounting)
+            active_case['stage'] = 'REACHED_FLIP_MARGIN_CONTRIBUTIONS'
+            flips = active_case['completed_flips']
             for row in accounting['rows']:
                 if row['old_action'] == row['new_action'] or row['occupancy'] <= 0:
                     continue
@@ -205,6 +213,7 @@ def main():
                     'margin': attribution})
                 budget()
             certificate = original['exact_certificates']['EDIT']
+            active_case['stage'] = 'OLD_CERTIFICATE_BRIDGE'
             old_exact_delta = F(int(certificate['initial_delta']['numerator']), int(certificate['initial_delta']['denominator']))
             old_rounding = original['differences']['EDIT']['f64_minus_exact_delta']
             if F(observed) - old_exact_delta != F(int(old_rounding['numerator']), int(old_rounding['denominator'])):
@@ -232,6 +241,7 @@ def main():
                 'original_reports': original['reports'],
                 'input_word_hashes': original['raw_array_pins'], 'work_prefix': dict(work)}
             detailed_pin = record('CASE_' + domain + '.private.json', detailed)
+            active_case['detailed_file'] = detailed_pin
             completed[domain] = dict(safe, detail=detailed_pin)
             record('PROGRESS_' + domain + '.json', {'completed_domains': list(completed), 'work': dict(work)})
         budget()
@@ -240,6 +250,13 @@ def main():
             full_head_forward_definition='Original strict_scores not called; new exact 49-coordinate delta-margin products are separately counted.')
     except BaseException:
         result.update(status='FAILED', error=traceback.format_exc(), cases=completed)
+        if active_case is not None:
+            active_case['work_prefix'] = dict(work)
+            try:
+                result['current_case_prefix'] = record('FAILED_CASE_PREFIX.private.json', active_case)
+            except BaseException:
+                result['current_case_prefix'] = {'status': 'UNAVAILABLE', 'error': traceback.format_exc(),
+                    'original_failure_preserved': True, 'in_memory_prefix_is_not_durable_evidence': True}
     result['work'] = work
     result['cost_before_final_write'] = {'self_cpu_seconds': time.process_time() - START_CPU,
         'wall_seconds': time.monotonic() - START_WALL, 'external_full_wait_required': True}
