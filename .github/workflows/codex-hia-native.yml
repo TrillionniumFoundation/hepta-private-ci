@@ -942,6 +942,8 @@ jobs:
             --reference-binary "$CARGO_TARGET_DIR/debug/apply_patch" \
             --report "$RUNNER_TEMP/hia-installed-patch.json" \
             2>&1 | tee "$RUNNER_TEMP/hia-installed-patch.log"
+          test ! -e "$RUNNER_TEMP/hia-original-apply_patch" && test ! -L "$RUNNER_TEMP/hia-original-apply_patch"
+          cp --reflink=auto "$CARGO_TARGET_DIR/debug/apply_patch" "$RUNNER_TEMP/hia-original-apply_patch"
 
       - name: Provision system bubblewrap for real sandbox owner tests
         if: ${{ always() && steps.build.outcome == 'success' }}
@@ -1009,6 +1011,8 @@ jobs:
             --reference-binary "$CARGO_TARGET_DIR/debug/codex" \
             --report "$RUNNER_TEMP/hia-installed-codex.json" \
             2>&1 | tee "$RUNNER_TEMP/hia-installed-codex.log"
+          test ! -e "$RUNNER_TEMP/hia-original-codex" && test ! -L "$RUNNER_TEMP/hia-original-codex"
+          cp --reflink=auto "$CARGO_TARGET_DIR/debug/codex" "$RUNNER_TEMP/hia-original-codex"
 
       - name: Verify default callers and truncation consumers require no HIA artifacts
         if: ${{ always() && matrix.shard == 'installed' && steps.build.outcome == 'success' }}
@@ -1321,6 +1325,8 @@ jobs:
             --dispatch standalone \
             --report "$RUNNER_TEMP/hia-installed-execpolicy.json" \
             2>&1 | tee "$RUNNER_TEMP/hia-installed-execpolicy.log"
+          test ! -e "$RUNNER_TEMP/hia-original-execpolicy" && test ! -L "$RUNNER_TEMP/hia-original-execpolicy"
+          cp --reflink=auto "$CARGO_TARGET_DIR/debug/codex-execpolicy" "$RUNNER_TEMP/hia-original-execpolicy"
 
       - name: Compare actual native and original UUID callers
         if: ${{ always() && matrix.shard == 'differential' && steps.build.outcome == 'success' && steps.unified_policy_config.outcome == 'success' }}
@@ -1598,6 +1604,109 @@ jobs:
             --report "$RUNNER_TEMP/hia-string-template-source-after.json"
           git diff --exit-code
           git diff --cached --exit-code
+
+      - name: Preserve exact installed native and original executable payloads
+        id: installed_payload_custody
+        if: ${{ always() && matrix.shard == 'installed' && steps.build.outcome == 'success' && steps.unified_policy_config.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 -B - "$RUNNER_TEMP" "$RUNNER_TEMP/hia-installed-payload.tar.gz" "$(git -C codex rev-parse HEAD)" <<'PY'
+          import hashlib
+          import io
+          import json
+          import os
+          from pathlib import Path
+          import stat
+          import sys
+          import tarfile
+
+          root, output = map(Path, sys.argv[1:3])
+          source_sha = sys.argv[3]
+          if len(source_sha) != 40 or any(c not in '0123456789abcdef' for c in source_sha):
+              raise ValueError('invalid source revision')
+
+
+          def open_regular(path):
+              fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+              stream = os.fdopen(fd, 'rb')
+              if not stat.S_ISREG(os.fstat(fd).st_mode):
+                  stream.close()
+                  raise ValueError(f'not a regular file: {path}')
+              return stream
+
+
+          def add_bytes(archive, name, data):
+              info = tarfile.TarInfo(name)
+              info.size = len(data)
+              archive.addfile(info, io.BytesIO(data))
+
+
+          manifest = {}
+          with tarfile.open(output, 'x:gz', compresslevel=1) as archive:
+              for label, executable, schema in (
+                  ('patch', 'apply_patch', 'installed-patch'),
+                  ('codex', 'codex', 'installed-cli'),
+                  ('execpolicy', 'execpolicy', 'installed-execpolicy'),
+              ):
+                  report_name = f'hia-installed-{label}.json'
+                  with open_regular(root / report_name) as report_file:
+                      report_bytes = report_file.read()
+                  report = json.loads(report_bytes)
+                  if report['schema'] != f'codex.hia.{schema}.v1' or report['passed'] is not True:
+                      raise ValueError(f'unqualified report: {report_name}')
+                  add_bytes(archive, report_name, report_bytes)
+                  manifest[report_name] = {'bytes': len(report_bytes), 'sha256': hashlib.sha256(report_bytes).hexdigest()}
+                  for name, expected in (
+                      (f'hia-{executable}', report['binary']['sha256'] if label == 'execpolicy' else report['binary_sha256']),
+                      (f'hia-original-{executable}', report['reference_binary']['sha256']),
+                  ):
+                      with open_regular(root / name) as stream:
+                          metadata = os.fstat(stream.fileno())
+                          if not metadata.st_mode & 0o111 or stream.read(4) != b'\x7fELF':
+                              raise ValueError(f'not an executable ELF: {name}')
+                          stream.seek(0)
+                          digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+                          if digest != expected:
+                              raise ValueError(f'installed report digest mismatch: {name}')
+                          stream.seek(0)
+                          info = tarfile.TarInfo(name)
+                          info.size = metadata.st_size
+                          info.mode = stat.S_IMODE(metadata.st_mode)
+                          archive.addfile(info, stream)
+                          manifest[name] = {'bytes': info.size, 'sha256': digest, 'mode': info.mode}
+              payload = json.dumps({'schema': 'codex.hia.installed-payload-custody.v1', 'source_sha': source_sha, 'members': manifest}, sort_keys=True).encode() + b'\n'
+              add_bytes(archive, 'payload-manifest.json', payload)
+
+          seen = set()
+          with tarfile.open(output, 'r|gz') as archive:
+              for member in archive:
+                  if not member.isfile() or member.name in seen:
+                      raise ValueError(f'invalid archived member: {member.name}')
+                  seen.add(member.name)
+                  with archive.extractfile(member) as stream:
+                      if member.name == 'payload-manifest.json':
+                          if stream.read() != payload:
+                              raise ValueError('manifest readback mismatch')
+                      else:
+                          row = manifest[member.name]
+                          if member.size != row['bytes'] or hashlib.file_digest(stream, 'sha256').hexdigest() != row['sha256']:
+                              raise ValueError(f'archive readback mismatch: {member.name}')
+                          if 'mode' in row and member.mode != row['mode']:
+                              raise ValueError(f'archive mode mismatch: {member.name}')
+          if seen != set(manifest) | {'payload-manifest.json'}:
+              raise ValueError('archive inventory mismatch')
+          print(f'installed payload verified: {len(manifest)} files')
+          PY
+
+      - name: Upload exact installed executable payload
+        if: ${{ always() && steps.installed_payload_custody.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: codex-hia-current42-installed-payload
+          retention-days: 14
+          if-no-files-found: error
+          compression-level: 0
+          path: ${{ runner.temp }}/hia-installed-payload.tar.gz
 
       # Keep the actual fixed-point images and emitted native objects, not only their digests.
       - name: Preserve independently auditable native compiler and module payloads
@@ -2678,6 +2787,8 @@ jobs:
             --dispatch standalone \
             --report "$RUNNER_TEMP/hia-installed-execpolicy.json" \
             2>&1 | tee "$RUNNER_TEMP/hia-installed-execpolicy.log"
+          test ! -e "$RUNNER_TEMP/hia-original-execpolicy" && test ! -L "$RUNNER_TEMP/hia-original-execpolicy"
+          cp --reflink=auto "$CARGO_TARGET_DIR/debug/codex-execpolicy" "$RUNNER_TEMP/hia-original-execpolicy"
 
       - name: Compare actual native and original UUID callers
         if: ${{ always() && steps.build.outcome == 'success' }}
@@ -2772,6 +2883,8 @@ jobs:
             --reference-binary "$CARGO_TARGET_DIR/debug/apply_patch" \
             --report "$RUNNER_TEMP/hia-installed-patch.json" \
             2>&1 | tee "$RUNNER_TEMP/hia-installed-patch.log"
+          test ! -e "$RUNNER_TEMP/hia-original-apply_patch" && test ! -L "$RUNNER_TEMP/hia-original-apply_patch"
+          cp --reflink=auto "$CARGO_TARGET_DIR/debug/apply_patch" "$RUNNER_TEMP/hia-original-apply_patch"
 
       - name: Test full Codex owners with HIA enabled
         if: ${{ always() && steps.build.outcome == 'success' }}
@@ -2823,6 +2936,8 @@ jobs:
             --reference-binary "$CARGO_TARGET_DIR/debug/codex" \
             --report "$RUNNER_TEMP/hia-installed-codex.json" \
             2>&1 | tee "$RUNNER_TEMP/hia-installed-codex.log"
+          test ! -e "$RUNNER_TEMP/hia-original-codex" && test ! -L "$RUNNER_TEMP/hia-original-codex"
+          cp --reflink=auto "$CARGO_TARGET_DIR/debug/codex" "$RUNNER_TEMP/hia-original-codex"
 
       - name: Verify default callers require no HIA artifacts
         if: ${{ always() && steps.build.outcome == 'success' }}
@@ -2831,6 +2946,109 @@ jobs:
           set -euo pipefail
           env -u CODEX_HIA_NATIVE_LIB_DIR just test -p codex-apply-patch -p codex-utils-string -p codex-utils-template -p codex-execpolicy --locked \
             2>&1 | tee "$RUNNER_TEMP/hia-default-crates.log"
+
+      - name: Preserve exact installed native and original executable payloads
+        id: installed_payload_custody
+        if: ${{ always() && steps.build.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 -B - "$RUNNER_TEMP" "$RUNNER_TEMP/hia-installed-payload.tar.gz" "$(git -C codex rev-parse HEAD)" <<'PY'
+          import hashlib
+          import io
+          import json
+          import os
+          from pathlib import Path
+          import stat
+          import sys
+          import tarfile
+
+          root, output = map(Path, sys.argv[1:3])
+          source_sha = sys.argv[3]
+          if len(source_sha) != 40 or any(c not in '0123456789abcdef' for c in source_sha):
+              raise ValueError('invalid source revision')
+
+
+          def open_regular(path):
+              fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+              stream = os.fdopen(fd, 'rb')
+              if not stat.S_ISREG(os.fstat(fd).st_mode):
+                  stream.close()
+                  raise ValueError(f'not a regular file: {path}')
+              return stream
+
+
+          def add_bytes(archive, name, data):
+              info = tarfile.TarInfo(name)
+              info.size = len(data)
+              archive.addfile(info, io.BytesIO(data))
+
+
+          manifest = {}
+          with tarfile.open(output, 'x:gz', compresslevel=1) as archive:
+              for label, executable, schema in (
+                  ('patch', 'apply_patch', 'installed-patch'),
+                  ('codex', 'codex', 'installed-cli'),
+                  ('execpolicy', 'execpolicy', 'installed-execpolicy'),
+              ):
+                  report_name = f'hia-installed-{label}.json'
+                  with open_regular(root / report_name) as report_file:
+                      report_bytes = report_file.read()
+                  report = json.loads(report_bytes)
+                  if report['schema'] != f'codex.hia.{schema}.v1' or report['passed'] is not True:
+                      raise ValueError(f'unqualified report: {report_name}')
+                  add_bytes(archive, report_name, report_bytes)
+                  manifest[report_name] = {'bytes': len(report_bytes), 'sha256': hashlib.sha256(report_bytes).hexdigest()}
+                  for name, expected in (
+                      (f'hia-{executable}', report['binary']['sha256'] if label == 'execpolicy' else report['binary_sha256']),
+                      (f'hia-original-{executable}', report['reference_binary']['sha256']),
+                  ):
+                      with open_regular(root / name) as stream:
+                          metadata = os.fstat(stream.fileno())
+                          if not metadata.st_mode & 0o111 or stream.read(4) != b'\x7fELF':
+                              raise ValueError(f'not an executable ELF: {name}')
+                          stream.seek(0)
+                          digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+                          if digest != expected:
+                              raise ValueError(f'installed report digest mismatch: {name}')
+                          stream.seek(0)
+                          info = tarfile.TarInfo(name)
+                          info.size = metadata.st_size
+                          info.mode = stat.S_IMODE(metadata.st_mode)
+                          archive.addfile(info, stream)
+                          manifest[name] = {'bytes': info.size, 'sha256': digest, 'mode': info.mode}
+              payload = json.dumps({'schema': 'codex.hia.installed-payload-custody.v1', 'source_sha': source_sha, 'members': manifest}, sort_keys=True).encode() + b'\n'
+              add_bytes(archive, 'payload-manifest.json', payload)
+
+          seen = set()
+          with tarfile.open(output, 'r|gz') as archive:
+              for member in archive:
+                  if not member.isfile() or member.name in seen:
+                      raise ValueError(f'invalid archived member: {member.name}')
+                  seen.add(member.name)
+                  with archive.extractfile(member) as stream:
+                      if member.name == 'payload-manifest.json':
+                          if stream.read() != payload:
+                              raise ValueError('manifest readback mismatch')
+                      else:
+                          row = manifest[member.name]
+                          if member.size != row['bytes'] or hashlib.file_digest(stream, 'sha256').hexdigest() != row['sha256']:
+                              raise ValueError(f'archive readback mismatch: {member.name}')
+                          if 'mode' in row and member.mode != row['mode']:
+                              raise ValueError(f'archive mode mismatch: {member.name}')
+          if seen != set(manifest) | {'payload-manifest.json'}:
+              raise ValueError('archive inventory mismatch')
+          print(f'installed payload verified: {len(manifest)} files')
+          PY
+
+      - name: Upload exact installed executable payload
+        if: ${{ always() && steps.installed_payload_custody.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: codex-hia-exact74d1-legacy17-installed-payload
+          retention-days: 14
+          if-no-files-found: error
+          compression-level: 0
+          path: ${{ runner.temp }}/hia-installed-payload.tar.gz
 
       # Keep the actual fixed-point images and emitted native objects, not only their digests.
       - name: Preserve independently auditable native compiler and module payloads
