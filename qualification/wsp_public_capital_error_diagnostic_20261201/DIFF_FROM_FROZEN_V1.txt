@@ -1,0 +1,111 @@
+--- v1/diagnostic_core.py
++++ v2/diagnostic_core.py
+@@ -119,6 +119,7 @@
+         self.rpcs = []
+         self.prior_unchanged = None
+         self.current_remote_state = None
++        self.interpreter_admitted = False
+         self.error = None
+         self.write("INTENT.private.json", encoded({
+             "schema": "hepta-error-diagnostic-intent-v1",
+@@ -174,11 +175,12 @@
+     def finish(self, complete, error):
+         self.error = error
+         out = {
+-            "schema": "hepta-error-only-diagnostic-v1",
++            "schema": "hepta-error-only-diagnostic-v2",
+             "status": "DIAGNOSTIC_COLLECTION_COMPLETE" if complete else "DIAGNOSTIC_INCOMPLETE",
+             "original_remote_state": "ERROR",
+             "original_scientific_status": "FAILED",
+             "newly_observed_remote_state": self.current_remote_state,
++            "original_formal_interpreter_admitted": self.interpreter_admitted,
+             "scientific_complete": False,
+             "original_artifacts_receipt_written": False,
+             "original_prior_bytes_unchanged": self.prior_unchanged,
+@@ -198,7 +200,7 @@
+         private_pin = self.write("RESULT.private.json", encoded(out), final=True)
+         safe = {k: out[k] for k in (
+             "schema", "status", "original_remote_state", "original_scientific_status",
+-            "newly_observed_remote_state",
++            "newly_observed_remote_state", "original_formal_interpreter_admitted",
+             "scientific_complete", "original_artifacts_receipt_written",
+             "original_prior_bytes_unchanged", "rpc_attempts", "rpc_completed",
+             "download_attempts", "local_process_CPU_prefix_seconds",
+@@ -278,8 +280,8 @@
+ 
+ def admit_request(request, entry, protocol, original, modules):
+     require(set(request) == {"schema", "diagnostic_id", "account_alias", "original_entry_root",
+-                            "output", "identity", "prior_files"}, "REQUEST_KEYS")
+-    require(request["schema"] == "hepta-error-only-diagnostic-request-v1"
++                            "output", "identity", "prior_files", "interpreter"}, "REQUEST_KEYS")
++    require(request["schema"] == "hepta-error-only-diagnostic-request-v2"
+             and isinstance(request["diagnostic_id"], str)
+             and re.fullmatch(r"[a-z0-9][a-z0-9-]{7,95}", request["diagnostic_id"]) is not None,
+             "REQUEST_SCOPE")
+--- v1/run_diagnostic.py
++++ v2/run_diagnostic.py
+@@ -49,6 +49,31 @@
+     return result
+ 
+ 
++
++def admit_interpreter(request, C):
++    expected = request.get("interpreter")
++    C.require(isinstance(expected, dict) and set(expected) == {"executable", "prefix"},
++              "INTERPRETER_REQUEST_SCHEMA")
++    executable, prefix = str(C.absolute(expected["executable"])), str(C.absolute(expected["prefix"]))
++    # Do not resolve: a venv symlink can share the system ELF but not its sys.path.
++    C.require(sys.executable == executable and sys.prefix == prefix
++              and str(Path(executable).parent.parent) == prefix
++              and sys.prefix != sys.base_prefix, "ORIGINAL_FORMAL_INTERPRETER_REQUIRED")
++    with open("/proc/self/exe", "rb") as stream:
++        before = os.fstat(stream.fileno())
++        C.require(stat.S_ISREG(before.st_mode) and before.st_size <= 64 << 20,
++                  "RUNNING_INTERPRETER_BINARY_BOUND")
++        raw = stream.read((64 << 20) + 1)
++        after = os.fstat(stream.fileno())
++    fields = ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")
++    C.require(raw.startswith(b"\x7fELF") and len(raw) == before.st_size
++              and all(getattr(before, k) == getattr(after, k) for k in fields),
++              "RUNNING_INTERPRETER_BINARY_CHANGED")
++    return {"executable": sys.executable, "prefix": sys.prefix,
++            "base_prefix": sys.base_prefix, "version": sys.version,
++            "running_binary_pin": C.pin(raw), "admitted": True,
++            "scope": "exact formal invocation spelling and venv prefix; observed executable pin, not entire SDK closure"}
++
+ def main():
+     started_cpu, started_wall = time.process_time(), time.monotonic()
+     os.umask(0o077)
+@@ -63,7 +88,7 @@
+     if boot_pin(raw_protocol)["sha256"] != protocol_sha:
+         raise ValueError("PROTOCOL_SHA")
+     protocol = json.loads(raw_protocol)
+-    if (protocol.get("schema") != "hepta-error-only-diagnostic-protocol-v1"
++    if (protocol.get("schema") != "hepta-error-only-diagnostic-protocol-v2"
+             or protocol.get("status") != "FROZEN_FOR_ONE_ERROR_DIAGNOSTIC"
+             or protocol.get("private_request_sha256") != request_sha):
+         raise ValueError("DRAFT_OR_UNBOUND_REQUEST_NOT_EXECUTABLE")
+@@ -93,6 +118,7 @@
+     request_raw = C.read_regular(C.absolute(request_path), 65536)
+     C.require(C.pin(request_raw)["sha256"] == request_sha, "REQUEST_SHA")
+     request = json.loads(request_raw)
++    interpreter = admit_interpreter(request, C)  # Before any original adapter/account import.
+     original_root = C.absolute(request["original_entry_root"]).resolve()
+     E, old_protocol, original, modules = C.import_original(original_root)
+     account, reqdir, record, priors_raw, payload_ack = C.admit_request(
+@@ -114,6 +140,7 @@
+     C.require(output.parent.is_dir() and not output.is_symlink(), "OUTPUT_PARENT_REQUIRED")
+     output.mkdir(mode=0o700)  # Exclusive once claim; never resume or replace.
+     evidence = C.Evidence(output, protocol_sha, request_sha, started_cpu, started_wall)
++    evidence.interpreter_admitted = True
+     lockfd = None
+     complete = False
+     error = None
+@@ -130,6 +157,7 @@
+         return equal
+ 
+     try:
++        evidence.write("INTERPRETER.private.json", C.encoded(interpreter))
+         evidence.write("PROTOCOL.original.json", raw_protocol)
+         evidence.write("REQUEST.private.json", request_raw)
+         # The selected configuration and credentials are not copied. Only the

@@ -1,20 +1,20 @@
 {
-  "schema": "hepta-error-only-diagnostic-protocol-v1",
-  "status": "FROZEN_FOR_ONE_ERROR_DIAGNOSTIC",
+  "schema": "hepta-error-only-diagnostic-protocol-v2",
+  "status": "DRAFT_NOT_EXECUTABLE",
   "scope": "read-only collection of the original terminal ERROR execution; no scientific replay",
-  "private_request_sha256": "129fd0b80b4757047978219ef5ddc4328244ee2d21e5e67332b74d9b937550bb",
+  "private_request_sha256": null,
   "source_files": {
     "diagnostic_core.py": {
-      "bytes": 17290,
-      "sha256": "dbdc9dde9a1ec55246bc59af31e386b3550a842f94ee03d23e859cf331c397f6"
+      "bytes": 17466,
+      "sha256": "7edc7f88420a75f93875e78aeed6d5b85ce59836564fd436603bbe4b2d9d9909"
     },
     "error_collect.py": {
       "bytes": 10683,
       "sha256": "3a81b621880a7bd07a8de9fe61f9a3b462212d497ca0c64bd5be1f57b4c80d0d"
     },
     "run_diagnostic.py": {
-      "bytes": 8662,
-      "sha256": "71be9bef45d6b72a5ab7f51d779bc9be79d1a27546e532ea31e56e1261a75fa9"
+      "bytes": 10397,
+      "sha256": "73357a86a976d9f75ffd8d0d416cd49804f802db370c8fd0df84cd0c3a37f268"
     }
   },
   "prior_source": {
@@ -113,10 +113,42 @@
   "failure_policy": "Keep all files and partial prefixes, including failed downloads. No cleanup deletion, no automatic retry, no original journal update.",
   "pre_output_refusal_scope": "DRAFT, source, request, prior-admission or path refusal before exclusive output creation has safe stdout only and no provider call.",
   "open_gates": [
-    "one original diagnostic invocation has not yet begun",
-    "formal tool terminal plus complete private evidence readback required before claiming collection complete"
+    "root narrow interpreter-admission review",
+    "metadata-only v2 freeze and full readback",
+    "one new v2 local diagnostic identity through the original formal interpreter and h_shell_start route"
   ],
   "controls_executed": 0,
   "provider_calls_by_preparation": 0,
-  "models_or_training_calls": 0
+  "models_or_training_calls": 0,
+  "interpreter_admission": {
+    "source": "original successful formal invocation supplied by root",
+    "private_request_fields": [
+      "interpreter.executable",
+      "interpreter.prefix"
+    ],
+    "checks": [
+      "exact absolute sys.executable spelling without resolve",
+      "exact original venv sys.prefix",
+      "venv prefix differs from base_prefix",
+      "bounded complete observed /proc/self/exe ELF hash"
+    ],
+    "whole_binary_pin_public": false,
+    "before_original_adapter_or_auth": true
+  },
+  "predecessor": {
+    "source_commit": "97f155259525dede693bfa3ecc8eb84d7ca3d363",
+    "request_pin": {
+      "bytes": 2524,
+      "sha256": "129fd0b80b4757047978219ef5ddc4328244ee2d21e5e67332b74d9b937550bb"
+    },
+    "result_pin": {
+      "bytes": 907,
+      "sha256": "89c677fb06fe17e6bffa6b1e6febc6a8da3fbb27bb5085255c7a6200b9ce7a10"
+    },
+    "formal_exit_code": 2,
+    "diagnostic_status": "DIAGNOSTIC_INCOMPLETE",
+    "reason": "wrong system interpreter used instead of original selected venv; SDK_CONTRACT before Request/opener.open",
+    "provider_HTTP_calls_by_original_transport": 0,
+    "old_request_replayed": false
+  }
 }

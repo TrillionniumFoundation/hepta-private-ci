@@ -119,6 +119,7 @@ class Evidence:
         self.rpcs = []
         self.prior_unchanged = None
         self.current_remote_state = None
+        self.interpreter_admitted = False
         self.error = None
         self.write("INTENT.private.json", encoded({
             "schema": "hepta-error-diagnostic-intent-v1",
@@ -174,11 +175,12 @@ class Evidence:
     def finish(self, complete, error):
         self.error = error
         out = {
-            "schema": "hepta-error-only-diagnostic-v1",
+            "schema": "hepta-error-only-diagnostic-v2",
             "status": "DIAGNOSTIC_COLLECTION_COMPLETE" if complete else "DIAGNOSTIC_INCOMPLETE",
             "original_remote_state": "ERROR",
             "original_scientific_status": "FAILED",
             "newly_observed_remote_state": self.current_remote_state,
+            "original_formal_interpreter_admitted": self.interpreter_admitted,
             "scientific_complete": False,
             "original_artifacts_receipt_written": False,
             "original_prior_bytes_unchanged": self.prior_unchanged,
@@ -198,7 +200,7 @@ class Evidence:
         private_pin = self.write("RESULT.private.json", encoded(out), final=True)
         safe = {k: out[k] for k in (
             "schema", "status", "original_remote_state", "original_scientific_status",
-            "newly_observed_remote_state",
+            "newly_observed_remote_state", "original_formal_interpreter_admitted",
             "scientific_complete", "original_artifacts_receipt_written",
             "original_prior_bytes_unchanged", "rpc_attempts", "rpc_completed",
             "download_attempts", "local_process_CPU_prefix_seconds",
@@ -278,8 +280,8 @@ def decode_logs(raw_account, raw_provider, identity):
 
 def admit_request(request, entry, protocol, original, modules):
     require(set(request) == {"schema", "diagnostic_id", "account_alias", "original_entry_root",
-                            "output", "identity", "prior_files"}, "REQUEST_KEYS")
-    require(request["schema"] == "hepta-error-only-diagnostic-request-v1"
+                            "output", "identity", "prior_files", "interpreter"}, "REQUEST_KEYS")
+    require(request["schema"] == "hepta-error-only-diagnostic-request-v2"
             and isinstance(request["diagnostic_id"], str)
             and re.fullmatch(r"[a-z0-9][a-z0-9-]{7,95}", request["diagnostic_id"]) is not None,
             "REQUEST_SCOPE")

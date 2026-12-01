@@ -1,0 +1,64 @@
+{
+  "schema": "hepta-error-diagnostic-v1-failure-scope-v1",
+  "source_commit": "97f155259525dede693bfa3ecc8eb84d7ca3d363",
+  "protocol_pin": {
+    "bytes": 5427,
+    "sha256": "5e5692c32d30d0fefc63637de94bc5bb3961c76838f71ec6d97a975e886b5710"
+  },
+  "request_pin": {
+    "bytes": 2524,
+    "sha256": "129fd0b80b4757047978219ef5ddc4328244ee2d21e5e67332b74d9b937550bb"
+  },
+  "formal_terminal": {
+    "state": "failed",
+    "exit_code": 2,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "timed_out": false
+  },
+  "original_tool_pins": {
+    "start": {
+      "bytes": 1470,
+      "sha256": "e6f4cc8a6afa16f398af3ebad0435998f375655b74c262bd0c280a7dd7ac6e23"
+    },
+    "status": {
+      "bytes": 725,
+      "sha256": "4c698ccc85a8915cc3b4a2135facc12e5ac0474a8b36e3d2edc1ae3c7bc4e1b2"
+    },
+    "read": {
+      "bytes": 2974,
+      "sha256": "859f25d659e60eae077763ec9f1e2b19dd04ea78f76d6fd1a956e61edb66d765"
+    }
+  },
+  "stdout_pin": {
+    "bytes": 863,
+    "sha256": "e08cde6e0fcaff780a8c19143855f12c5f5c44627e8c799809c6e93c3f999c12"
+  },
+  "stderr_bytes": 0,
+  "actual_envelope_error": "system interpreter selected instead of the original formal virtual environment",
+  "observed_error": "SDK_CONTRACT",
+  "source_order_evidence": "pinned KaggleTransport._request calls sdk_payload before constructing urllib Request or invoking opener.open",
+  "source_order_scope": "logical introspect attempt recorded, no official provider HTTP call reached",
+  "underlying_SDK_exception_type": "not retained by v1 safe_error; do not infer which of the merged exception classes occurred",
+  "Get_Status_Files_Output_calls": 0,
+  "downloads": 0,
+  "credential_refresh_calls": 0,
+  "provider_HTTP_calls_by_original_transport": 0,
+  "original_provider_status": "ERROR",
+  "original_payload_status": "FAILED",
+  "original_failure_cause_diagnosed": false,
+  "self_CPU_prefix_seconds": 0.053635572,
+  "self_wall_prefix_seconds": 0.058701458998257294,
+  "external_waited_CPU": "UNKNOWN",
+  "interpreter_startup_and_tail_cost": "UNKNOWN",
+  "prior_original_bytes_unchanged": true,
+  "original_request_replay": false,
+  "new_models": 0,
+  "v1_failure_directory_deleted": false,
+  "private_archive_pin": {
+    "bytes": 22455,
+    "sha256": "3aae44c62485d6ddfe3004433e83d35a70828ef8ec4d68f7c0c5d336900e3e02",
+    "members": 24
+  }
+}
