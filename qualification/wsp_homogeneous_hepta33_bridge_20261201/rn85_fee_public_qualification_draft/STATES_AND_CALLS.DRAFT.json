@@ -1,0 +1,338 @@
+{
+  "schema": "hepta-public85-fixed-path-call-list-v1",
+  "status": "DRAFT_NOT_RUN",
+  "states": [
+    {
+      "case": "grid_complete_33",
+      "id": "A_root",
+      "path": [],
+      "tick": 0,
+      "history": [],
+      "pending": null,
+      "fields": {
+        "budget": 3,
+        "elapsed": "+0",
+        "charges": "+0",
+        "last_symbol": 0,
+        "last_reliability": "1/2"
+      },
+      "rn": {
+        "add": 6932,
+        "mul": 6930,
+        "sub": 0,
+        "div": 15,
+        "total": 13877
+      }
+    },
+    {
+      "case": "grid_complete_33",
+      "id": "A_success_pending",
+      "path": [
+        [
+          2,
+          "Success1"
+        ],
+        [
+          2,
+          "NoDue"
+        ]
+      ],
+      "tick": 2,
+      "history": [
+        [
+          0,
+          1,
+          1,
+          "1/2"
+        ]
+      ],
+      "pending": [
+        1,
+        3
+      ],
+      "fields": {
+        "budget": 1,
+        "elapsed": "3/2",
+        "charges": "3/32",
+        "last_symbol": 1,
+        "last_reliability": "1/2"
+      },
+      "rn": {
+        "add": 6969,
+        "mul": 6971,
+        "sub": 2,
+        "div": 49,
+        "total": 13991
+      }
+    },
+    {
+      "case": "grid_complete_33",
+      "id": "A_deadline_three",
+      "path": [
+        [
+          2,
+          "Success1"
+        ],
+        [
+          2,
+          "NoDue"
+        ],
+        [
+          1,
+          "Success0"
+        ],
+        [
+          2,
+          "NoDue"
+        ],
+        [
+          1,
+          "Success1"
+        ],
+        [
+          1,
+          "NoDue"
+        ]
+      ],
+      "tick": 6,
+      "history": [
+        [
+          0,
+          1,
+          1,
+          "1/2"
+        ],
+        [
+          1,
+          3,
+          0,
+          "1"
+        ],
+        [
+          3,
+          5,
+          1,
+          "1/2"
+        ]
+      ],
+      "pending": null,
+      "fields": {
+        "budget": 0,
+        "elapsed": "6",
+        "charges": "9/32",
+        "last_symbol": 1,
+        "last_reliability": "1/2"
+      },
+      "rn": {
+        "add": 6746,
+        "mul": 6756,
+        "sub": 6,
+        "div": 114,
+        "total": 13622
+      }
+    },
+    {
+      "case": "nongrid_weighted_alias_complete",
+      "id": "B_early_wait",
+      "path": [
+        [
+          1,
+          "NoDue"
+        ]
+      ],
+      "tick": 1,
+      "history": [],
+      "pending": null,
+      "fields": {
+        "budget": 3,
+        "elapsed": "1",
+        "charges": "+0",
+        "last_symbol": 0,
+        "last_reliability": "1/2"
+      },
+      "rn": {
+        "add": 6932,
+        "mul": 6930,
+        "sub": 0,
+        "div": 15,
+        "total": 13877
+      }
+    },
+    {
+      "case": "nongrid_weighted_alias_complete",
+      "id": "B_late_pending",
+      "path": [
+        [
+          2,
+          "Success0"
+        ],
+        [
+          2,
+          "NoDue"
+        ],
+        [
+          1,
+          "Success0"
+        ],
+        [
+          2,
+          "NoDue"
+        ]
+      ],
+      "tick": 4,
+      "history": [
+        [
+          0,
+          1,
+          0,
+          "1"
+        ],
+        [
+          1,
+          3,
+          0,
+          "1"
+        ]
+      ],
+      "pending": [
+        3,
+        5
+      ],
+      "fields": {
+        "budget": 0,
+        "elapsed": "4",
+        "charges": "1",
+        "last_symbol": -1,
+        "last_reliability": "1"
+      },
+      "rn": {
+        "add": 6907,
+        "mul": 6913,
+        "sub": 4,
+        "div": 82,
+        "total": 13906
+      }
+    },
+    {
+      "case": "nongrid_weighted_alias_complete",
+      "id": "B_late_three",
+      "path": [
+        [
+          2,
+          "Success0"
+        ],
+        [
+          2,
+          "NoDue"
+        ],
+        [
+          1,
+          "Success0"
+        ],
+        [
+          2,
+          "NoDue"
+        ],
+        [
+          1,
+          "Success0"
+        ]
+      ],
+      "tick": 5,
+      "history": [
+        [
+          0,
+          1,
+          0,
+          "1"
+        ],
+        [
+          1,
+          3,
+          0,
+          "1"
+        ],
+        [
+          3,
+          5,
+          0,
+          "1"
+        ]
+      ],
+      "pending": null,
+      "fields": {
+        "budget": 0,
+        "elapsed": "5",
+        "charges": "1",
+        "last_symbol": -1,
+        "last_reliability": "1"
+      },
+      "rn": {
+        "add": 6845,
+        "mul": 6855,
+        "sub": 6,
+        "div": 114,
+        "total": 13820
+      }
+    }
+  ],
+  "action_ids": {
+    "WAIT": 1,
+    "READ": 2
+  },
+  "common_controller_fields": {
+    "broken": false,
+    "terminal": false,
+    "submitted": null
+  },
+  "history_tuple": "source_tick,due_tick,symbol,source_reliability_at_due_tick_minus1",
+  "expected_refusals": [
+    {
+      "id": "A_budget_refusal",
+      "case": "grid_complete_33",
+      "state": "A_success_pending",
+      "literal_operation_limit": 953,
+      "expected_attempted": 954,
+      "expected_returned": 953,
+      "expected_error": "RN(OperationBudget)",
+      "prefix": {
+        "completed_prior_stages": 1,
+        "completed_transition_columns": 14,
+        "current_column": 14,
+        "current_row": 13,
+        "last_product_hex": "3fd0000000000000",
+        "accumulator_hex": "0000000000000000",
+        "failed_operator": "Add",
+        "current_tick": 0,
+        "full_filtered_mass": null,
+        "full85": null
+      }
+    },
+    {
+      "id": "B_homogeneous_refusal",
+      "case": "nongrid_weighted_alias_complete",
+      "input": "original already evaluated Chart33, full34 words retained",
+      "expected_error": "HomogeneousTargetIsNotDeploymentBelief",
+      "literal_attempted": 0,
+      "literal_returned": 0
+    }
+  ],
+  "fee_calls": [
+    {
+      "id": "A_fee",
+      "case": "grid_complete_33",
+      "guard_calls": 1,
+      "expected": "SufficientForIdenticalEdgeFeeWords",
+      "sum": "25/64",
+      "quantum_exponent": -6
+    },
+    {
+      "id": "B_fee",
+      "case": "nongrid_weighted_alias_complete",
+      "guard_calls": 1,
+      "expected": "NotEstablished",
+      "sum": "3/2 + 4/2^60",
+      "quantum_exponent": -60
+    }
+  ]
+}

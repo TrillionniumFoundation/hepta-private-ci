@@ -1,0 +1,187 @@
+--- a/controls.rs
++++ b/controls.rs
+@@ -19,10 +19,10 @@
+ 
+ #[derive(Clone, Debug, Default)]
+ pub struct ExtrasSummary {
++    pub success85_attempted: u64, pub success85_returned: u64, pub success85_qualified: u64,
+-    pub success85_attempted: u64, pub success85_returned: u64,
+     pub budget_refusal_attempted: u64, pub budget_refusal_observed: u64,
+     pub homogeneous_refusal_attempted: u64, pub homogeneous_refusal_observed: u64,
++    pub fee_attempted: u64, pub fee_returned: u64, pub fee_qualified: u64,
+-    pub fee_attempted: u64, pub fee_returned: u64,
+     pub capsule_encodes: u64, pub capsule_decodes_attempted: u64,
+     pub capsule_decodes_returned: u64, pub path_edges_inspected: u64,
+     pub literal_attempted: u64, pub literal_returned: u64,
+@@ -93,9 +93,10 @@
+ fn summary_json(s: &ExtrasSummary) -> String {
+     let pairs = [
+         ("success85_attempted", s.success85_attempted), ("success85_returned", s.success85_returned),
++        ("success85_qualified", s.success85_qualified),
+         ("budget_refusal_attempted", s.budget_refusal_attempted), ("budget_refusal_observed", s.budget_refusal_observed),
+         ("homogeneous_refusal_attempted", s.homogeneous_refusal_attempted), ("homogeneous_refusal_observed", s.homogeneous_refusal_observed),
++        ("fee_attempted", s.fee_attempted), ("fee_returned", s.fee_returned), ("fee_qualified", s.fee_qualified),
+-        ("fee_attempted", s.fee_attempted), ("fee_returned", s.fee_returned),
+         ("capsule_encodes", s.capsule_encodes), ("capsule_decodes_attempted", s.capsule_decodes_attempted),
+         ("capsule_decodes_returned", s.capsule_decodes_returned), ("path_edges_inspected", s.path_edges_inspected),
+         ("represent85_literal_attempted", s.literal_attempted), ("represent85_literal_returned", s.literal_returned),
+@@ -207,6 +208,7 @@
+     let mut work = rn::Work::new(14_217, 64_000_000).map_err(|e| format!("{e:?}"))?;
+     s.success85_attempted += 1;
+     let result = repr::represent85(repr::Input85::SourceLaw(&law), &mut work, &mut prefix);
++    if result.is_ok() { s.success85_returned += 1; }
+     s.literal_attempted += work.attempted; s.literal_returned += work.returned;
+     let error = result.as_ref().err().map(|e| format!("{e:?}"));
+     // Complete returned vectors, errors and native Work precede all assertions.
+@@ -216,7 +218,7 @@
+         && work.returned == spec.scalar_calls
+         && value.words() == prefix.trace().candidate85_words.as_ref().ok_or("NO_85_RETURN")?
+         && core::ptr::eq(value.originating_law(), &law), "SUCCESS85_RETURN_CENSUS")?;
++    s.success85_qualified += 1;
+-    s.success85_returned += 1;
+     Ok(())
+ }
+ fn budget_refusal(
+@@ -278,6 +280,7 @@
+     let mut prefix = fee::Prefix::default();
+     s.fee_attempted += 1;
+     let result = fee::certify(law, &mut budget, &mut prefix);
++    if result.is_ok() { s.fee_returned += 1; }
+     save(&dir.join("PREFIX.debug.txt"), format!("{prefix:#?}\n").as_bytes(), s)?;
+     save(&dir.join("BUDGET.debug.txt"), format!("{budget:#?}\n").as_bytes(), s)?;
+     let decision = prefix.decision.map_or_else(|| "null".into(), |d| quoted(&format!("{d:?}")));
+@@ -302,7 +305,7 @@
+         && budget.literal.attempted == 6 && budget.literal.returned == 6
+         && budget.literal.exact.operations_attempted == 18 && budget.literal.exact.operations_returned == 18,
+         "FEE_FIXED_EXPECTATION_CENSUS")?;
++    s.fee_qualified += 1; Ok(())
+-    s.fee_returned += 1; Ok(())
+ }
+ 
+ /// Called only after the one same-case compile/evaluate/wire is durable.
+@@ -326,8 +329,8 @@
+         if case_name == CASE_A { budget_refusal(root_capsule, law, program, &dir, &mut s)?; }
+         else { homogeneous_refusal(chart, &dir, &mut s)?; }
+         fee_once(case_name, law, &dir, &mut s)?;
++        require(s.success85_attempted == 3 && s.success85_returned == 3 && s.success85_qualified == 3
++            && s.fee_attempted == 1 && s.fee_returned == 1 && s.fee_qualified == 1, "COMPLETE_FIXED_CALL_LIST")?;
+-        require(s.success85_attempted == 3 && s.success85_returned == 3
+-            && s.fee_attempted == 1 && s.fee_returned == 1, "COMPLETE_FIXED_CALL_LIST")?;
+         s.complete = true;
+         Ok(())
+     })();
+--- a/reference85.py
++++ b/reference85.py
+@@ -101,7 +101,7 @@
+             "schema": "hepta-rn85-independent-reference-return-v1",
+             "profile": PROFILE, "case": case, "controller": c,
+             "complete": False, "error": None, "phase": "BEGIN",
++            "failed_phase": None, "attempted": 0, "computed": 0, "returned": 0,
+-            "failed_phase": None, "attempted": 0, "returned": 0,
+             "primitive_counts": dict.fromkeys(("add", "sub", "mul", "div"), 0),
+             "last_operation": None, "mask_predicates": 0, "emission_predicates": 0,
+             "history_index_complete": False, "history_index": {},
+@@ -158,11 +158,12 @@
+         else:
+             raise ReferenceFailure("OPERATOR")
+         call["word"] = hx(value)  # Preserve actual returned word before gate.
++        self.r["computed"] += 1
++        self.r["primitive_counts"][name] += 1
+         if not math.isfinite(value):
+             call["error"] = "NonFinite"
+             raise ReferenceFailure("NonFinite")
++        self.r["returned"] += 1  # Finite interface deliveries, distinct from computed.
+-        self.r["returned"] += 1
+-        self.r["primitive_counts"][name] += 1
+         return value
+ 
+     def transition(self, mass, tick, future):
+@@ -472,11 +473,16 @@
+     """
+     output = Path(output_directory)
+     output.mkdir(mode=0o700)  # existing output refuses, no in-function retry
++    parent_fd = os.open(output.parent, os.O_RDONLY | os.O_DIRECTORY)
++    try:
++        os.fsync(parent_fd)
++    finally:
++        os.close(parent_fd)
+     counters = {"files": 0, "bytes": 0}
+     result = {"case": case, "status": "STARTED", "completed_states": [],
++              "reference85_attempted": 0, "reference85_returned": 0, "reference85_qualified": 0,
++              "reference_budget_attempted": 0, "reference_budget_returned": 0, "reference_budget_qualified": 0,
++              "reference_fee_attempted": 0, "reference_fee_returned": 0, "reference_fee_qualified": 0,
+-              "reference85_attempted": 0, "reference85_returned": 0,
+-              "reference_budget_attempted": 0, "reference_budget_returned": 0,
+-              "reference_fee_attempted": 0, "reference_fee_returned": 0,
+               "current": None, "pending": None, "error": None,
+               "selected_slot_capsule_semantics": True,
+               "original_table_key_constructor_equivalence": False,
+@@ -486,7 +492,7 @@
+         if len(raw) > FILE_CAP or counters["bytes"] + len(raw) > TOTAL_CAP or counters["files"] >= 16:
+             raise ReferenceFailure("REFERENCE_RETENTION_CAP")
+         with open(output / name, "xb") as f:
++            written = f.write(raw)
+-            f.write(raw)
+             f.flush()
+             os.fsync(f.fileno())
+         fd = os.open(output, os.O_RDONLY | os.O_DIRECTORY)
+@@ -494,6 +500,8 @@
+             os.fsync(fd)
+         finally:
+             os.close(fd)
++        if written != len(raw):
++            raise ReferenceFailure("REFERENCE_SHORT_WRITE")
+         counters["files"] += 1
+         counters["bytes"] += len(raw)
+     def compare_return(got, expected, success):
+@@ -531,13 +539,14 @@
+             result["pending"] = {"phase": "BUILD_REFERENCE_INPUTS"}
+             calc = Calculator(case, c, budget)
+             expected = calc.calculate()
++            result["reference85_returned"] += 1
+             result["pending"] = expected
+             save(name + ".reference.json", expected)
+             same(expected["complete"], True, "REFERENCE_COMPLETE")
+             same((expected["attempted"], expected["returned"]), (expected_calls, expected_calls), "REFERENCE_CENSUS")
+             got = load_native(native_root / name / "RETURN.json")
+             compare_return(got, expected, True)
++            result["reference85_qualified"] += 1
+-            result["reference85_returned"] += 1
+             result["completed_states"].append(name)
+             result["pending"] = None
+             budget()
+@@ -548,6 +557,7 @@
+             same((native_root / "A_budget_refusal" / "CAPSULE.bin").read_bytes(),
+                  root[:F.CONTROLLER_OFFSET] + F.controller_bytes(c), "BUDGET_CONTROLLER")
+             expected = Calculator(case, c, budget, operation_limit=953).calculate()
++            result["reference_budget_returned"] += 1
+             result["pending"] = expected
+             save("A_budget_refusal.reference.json", expected)
+             same((expected["error"], expected["attempted"], expected["returned"]),
+@@ -555,7 +565,7 @@
+             got = load_native(native_root / "A_budget_refusal" / "RETURN.json")
+             compare_return(got, expected, False)
+             same(got["error"], "RN(OperationBudget)", "NATIVE_BUDGET_TYPE")
++            result["reference_budget_qualified"] += 1
+-            result["reference_budget_returned"] += 1
+             result["pending"] = None
+         else:
+             result["current"] = "B_homogeneous_refusal"
+@@ -571,6 +581,8 @@
+         result["reference_fee_attempted"] += 1
+         result["pending"] = {}
+         expected_fee = fee_reference(case, result["pending"])
++        result["reference_fee_returned"] += 1
++        result["pending"] = expected_fee
+         save("FEE.reference.json", expected_fee)
+         got = load_native(native_root / "fee" / "RETURN.json")
+         same(got["complete"], True, "FEE_COMPLETE")
+@@ -582,7 +594,7 @@
+         same([got[k] for k in ("outer_attempted", "outer_returned", "rn_attempted", "rn_returned",
+                               "nested_exact_attempted", "nested_exact_returned")],
+              [36, 36, 6, 6, 18, 18], "FEE_CENSUS")
++        result["reference_fee_qualified"] += 1
+-        result["reference_fee_returned"] += 1
+         result["pending"] = None
+         p_after = profile()
+         save("REFERENCE_PROFILE_AFTER.json", p_after)
