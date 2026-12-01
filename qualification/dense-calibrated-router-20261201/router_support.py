@@ -99,35 +99,63 @@ def project(rows, threshold, mode):
             predicted=row["child"] if selected else row["parent"]))
     return result
 
+def binary_identity(binary, expected=None):
+    binary = Path(binary)
+    require(not binary.is_symlink() and binary.is_file(), "regular native executable required")
+    digest = hashlib.sha256()
+    size = 0
+    with binary.open("rb") as stream:
+        while chunk := stream.read(1024 * 1024):
+            size += len(chunk)
+            require(size <= 128 * 1024 * 1024, "native executable byte bound")
+            digest.update(chunk)
+    actual = digest.hexdigest()
+    if expected is not None:
+        require(actual == expected, "native executable changed during qualification")
+    return actual
+
 def counters(value, terms, divisions, forwards):
     for key, expected in (("distance_terms", terms), ("integer_divisions", divisions), ("forward_calls", forwards)):
         require(type(value[key]) is int and value[key] == expected, "native cost counter")
     require(type(value["elapsed_nanos"]) is int and value["elapsed_nanos"] >= 0, "native elapsed counter")
 
-def invoke(root, name, binary, data, files, variant, threshold, mode, expected=None, training_digest=None):
+def invoke(root, name, binary, data, files, variant, threshold, mode, binary_sha256, expected=None, training_digest=None):
     output = root / "evaluations" / name
     argv = [binary, "predict_calibrated", data, files["parent"], files["child"],
         files["router"], files["encoder"], variant, threshold, mode, output]
-    require(native_child(root, name, argv) == 0, "native prediction failed: " + name)
+    binary_identity(binary, binary_sha256)
+    try:
+        code = native_child(root, name, argv)
+    finally:
+        binary_identity(binary, binary_sha256)
+    require(code == 0, "native prediction failed: " + name)
     result, raw = load(output / "RESULT.json")
     inputs, input_raw = load(data)
     n = len(inputs["rows"])
     require(result["schema"] == PREDICTION_SCHEMA and result["calibration_profile"] == PROFILE
         and result["authority"] == "DENY_ALL", "calibrated native schema/profile")
     require(result["input_sha256"] == sha(input_raw) and result["variant"] == variant
-        and result["threshold_q24"] == threshold and result["intervention"] == mode, "native invocation binding")
+        and type(result["threshold_q24"]) is int and result["threshold_q24"] == threshold
+        and result["intervention"] == mode, "native invocation binding")
     for name, file in files.items():
         require(result[name + "_sha256"] == sha(file.read_bytes()), "native artifact identity")
     require(result["encoder_digest"] == result["encoder_sha256"], "actual encoder identity")
+    require(type(result["encoder_artifact_bytes"]) is int
+        and result["encoder_artifact_bytes"] == files["encoder"].stat().st_size, "encoder artifact byte count")
+    require(type(result["center_word_bytes"]) is int and result["center_word_bytes"] == 32768, "encoder center word bytes")
+    require(type(result["total_before_result_write_nanos"]) is int
+        and result["total_before_result_write_nanos"] >= 0, "native total elapsed counter")
     if training_digest is not None:
         require(result["training_input_digest"] == training_digest, "training-input commitment")
-    require(result["encoder_forwards"] == result["head_forwards"] == n * 3, "three original owner/head calls")
+    require(all(type(result[key]) is int and result[key] == n * 3
+        for key in ("encoder_forwards", "head_forwards")), "three original owner/head calls")
     counters(result["encoder_cold_decode"], 129024, 0, 0)
     counters(result["router_encoder"], n * 4096, n * 64, n)
     rows = result["predictions"]
     require(len(rows) == n and len({row["index"] for row in rows}) == n, "native row coverage")
     for original, row in zip(inputs["rows"], rows, strict=True):
-        require(row["index"] == original["index"] and row["actual"] == original["label"], "native input row")
+        require(type(row["index"]) is int and row["index"] == original["index"]
+            and row["actual"] == original["label"], "native input row")
         require(all(type(row[key]) is int and 0 <= row[key] < 10 for key in ("actual", "parent", "child", "predicted")), "class domain")
         require(type(row["child_selected"]) is bool and str(int(row["route_margin_q24"])) == row["route_margin_q24"], "native comparator representation")
     require(rows == project(rows, threshold, mode if mode != "mismatch" else "intact"), "native route relation")

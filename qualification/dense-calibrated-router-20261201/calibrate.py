@@ -7,7 +7,7 @@ import sys
 import time
 import traceback
 from router_support import (MODES, PRIOR_COMMIT, PRIOR_MANIFEST, PRIOR_SOURCE, Q,
-    invoke, load, manifest, project, require, save, score, seal, sha)
+    binary_identity, invoke, load, manifest, project, require, save, score, seal, sha)
 
 # Exact event-sweep function reused from the already dual-verified diagnostic:
 # PR7758 / 544d1246e1835ca5a9ed9cc5aacbc2d056fd32b4 / threshold_intervals.py.
@@ -57,6 +57,7 @@ def run(args):
         source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
         require(source == args.expected_source, "calibration source head")
         require(not subprocess.check_output(["git", "status", "--porcelain"], cwd=repo), "calibration source dirty")
+        binary_sha256 = binary_identity(args.router)
         protocol, protocol_raw = load(Path(__file__).with_name("PROTOCOL.json"))
         (root / "PROTOCOL.json").write_bytes(protocol_raw)
         original = args.prior_execution.resolve()
@@ -125,7 +126,7 @@ def run(args):
         for mode in MODES:
             expected = project(groups[key], chosen["threshold"], mode)
             _, modes[mode] = invoke(root, "development-" + mode, args.router, data, files,
-                attempt["variant"], chosen["threshold"], mode, expected,
+                attempt["variant"], chosen["threshold"], mode, binary_sha256, expected,
                 receipts[key]["training_input_digest"])
         require(modes["intact"]["score"]["eligible"], "selected native development gate")
         labels = dict(evaluation, rows=[dict(r, label=(r["label"]+3)%10) for r in evaluation["rows"]])
@@ -133,10 +134,10 @@ def run(args):
         save(control_data, labels, compact=True)
         expected = [dict(r, actual=(r["actual"]+3)%10) for r in project(groups[key], chosen["threshold"], "intact")]
         _, control = invoke(root, "development-label-control", args.router, control_data, files,
-            attempt["variant"], chosen["threshold"], "intact", expected,
+            attempt["variant"], chosen["threshold"], "intact", binary_sha256, expected,
             receipts[key]["training_input_digest"])
         selected = dict(schema="hepta.digits-kernel-router.calibrated-selection.v1",
-            native_source_commit=source, native_binary_sha256=sha(args.router.read_bytes()),
+            native_source_commit=source, native_binary_sha256=binary_sha256,
             protocol_sha256=sha(protocol_raw), original_execution_manifest_sha256=PRIOR_MANIFEST,
             original_result_sha256=sha(result_raw), calibration_input_sha256=sha(evaluation_raw),
             candidate=key, child_variant=attempt["variant"], threshold_q24=chosen["threshold"],
