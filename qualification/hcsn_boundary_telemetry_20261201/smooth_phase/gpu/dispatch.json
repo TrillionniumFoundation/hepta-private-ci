@@ -1,0 +1,245 @@
+{
+  "schema": "hcsn-smooth-phase-dispatch-v1",
+  "controller": "mac",
+  "task_request_id": "hcsn-smooth-phase-pendigits-20261201-v1",
+  "source_sha256": "0bb97a3b963fb7a3fecaac8cfe3c325d235dc30f5b1a74483ddfeee2ecf9f7f8",
+  "source_bytes": 423032,
+  "resources": {
+    "ok": true,
+    "result": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "qiqian",
+          "account_identity_sha256": "4fcb4f97b7d29803f8581df82e872f7673990776ba71a151fff8a0a6897c6325",
+          "authenticated": true,
+          "blockers": [],
+          "completed_at": "2026-12-01T07:59:49.814775+00:00",
+          "notebook_scope_ready": false,
+          "observed_at": "2026-12-01T07:59:44.591920+00:00",
+          "provider": "kaggle",
+          "ready": true,
+          "resource": {
+            "accelerator": "T4",
+            "eligible": true,
+            "remaining_seconds": 90960.792
+          },
+          "submission_ready": true,
+          "submission_route": "SaveKernel.targetless-new-title.v1"
+        },
+        {
+          "account": "sunfo",
+          "account_identity_sha256": "29cbb855e5aff1a8c9bf65afad57fcdce16ba713a5a1ca5dbec58bedf8902686",
+          "authenticated": true,
+          "blockers": [],
+          "completed_at": "2026-12-01T07:59:50.897424+00:00",
+          "notebook_scope_ready": false,
+          "observed_at": "2026-12-01T07:59:44.592069+00:00",
+          "provider": "kaggle",
+          "ready": true,
+          "resource": {
+            "accelerator": "T4",
+            "eligible": true,
+            "remaining_seconds": 108000
+          },
+          "submission_ready": true,
+          "submission_route": "SaveKernel.targetless-new-title.v1"
+        },
+        {
+          "account": "tomas",
+          "account_identity_sha256": "4c5172e4338ee225a4a654f1a6b60f49f9390be37e04680826f9017b727a7682",
+          "authenticated": true,
+          "blockers": [],
+          "completed_at": "2026-12-01T07:59:49.266754+00:00",
+          "notebook_scope_ready": false,
+          "observed_at": "2026-12-01T07:59:44.592248+00:00",
+          "provider": "kaggle",
+          "ready": true,
+          "resource": {
+            "accelerator": "T4",
+            "eligible": true,
+            "remaining_seconds": 108000
+          },
+          "submission_ready": true,
+          "submission_route": "SaveKernel.targetless-new-title.v1"
+        },
+        {
+          "account": "qiqian",
+          "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+          "active_runtime_count": 0,
+          "allocation_blockers": [
+            {
+              "error_code": "ALLOCATION_NOT_OBSERVED_NO_RESUBMIT",
+              "key": "hc-45b3bf3cbd819c65d8f0b940f6d762cedf84f0eb",
+              "phase": "allocation_unknown"
+            }
+          ],
+          "authenticated": true,
+          "blockers": [
+            "ALLOCATION_ADAPTER_NOT_READY"
+          ],
+          "completed_at": "2026-12-01T07:59:58.004367+00:00",
+          "observed_at": "2026-12-01T07:59:44.592700+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": false,
+          "resource": {
+            "accelerator": "T4",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        },
+        {
+          "account": "sunfo",
+          "account_identity_sha256": "1fd6411625081413fdab90518e3636ba9e9a830c41208aa895d13a3167f42ca9",
+          "active_runtime_count": 0,
+          "allocation_blockers": [
+            {
+              "error_code": "ALLOCATION_NOT_OBSERVED_NO_RESUBMIT",
+              "key": "hc-b468fe34ea20a92662d2b0157f34da59f047e9a0",
+              "phase": "allocation_unknown"
+            }
+          ],
+          "authenticated": true,
+          "blockers": [
+            "ALLOCATION_ADAPTER_NOT_READY"
+          ],
+          "completed_at": "2026-12-01T08:00:00.285640+00:00",
+          "observed_at": "2026-12-01T07:59:44.593012+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": false,
+          "resource": {
+            "accelerator": "T4",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        },
+        {
+          "account": "tomas",
+          "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+          "active_runtime_count": 0,
+          "allocation_blockers": [
+            {
+              "error_code": "ALLOCATION_NOT_OBSERVED_NO_RESUBMIT",
+              "key": "hc-9e183723fe2538a58d19d85b01dcf17a6b85d2d9",
+              "phase": "allocation_unknown"
+            }
+          ],
+          "authenticated": true,
+          "blockers": [
+            "ALLOCATION_ADAPTER_NOT_READY"
+          ],
+          "completed_at": "2026-12-01T08:00:01.352379+00:00",
+          "observed_at": "2026-12-01T07:59:44.593172+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": false,
+          "resource": {
+            "accelerator": "T4",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        }
+      ],
+      "elapsed_seconds": 16.761,
+      "observed_at": "2026-12-01T08:00:01.352728+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    }
+  },
+  "mkdir": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-c",
+      "from pathlib import Path\np=Path('/home/qian-qi/HeptaRuntimeTasks/hcsn-smooth-phase-pendigits-20261201-v1')\np.mkdir(mode=0o700,exist_ok=False)\nprint(str(p))"
+    ],
+    "idempotency_key": "hcsn-smooth-phase-mkdir-20261201-v1"
+  },
+  "mkdir_receipt": {
+    "archive_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/terminals/dpty-18f49b076057f5e73050f1c5388c5120c1f4cb5b47c871d568ca5b653adaf8a8/output.log",
+    "available_end": 73,
+    "bytes_hex": "2f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f6863736e2d736d6f6f74682d70686173652d70656e6469676974732d32303236313230312d76310d0a",
+    "chunk_sha256": "00c873856a6096d66f472b41088dca8e2cae949dde7e03b3db6a861c44c2540e",
+    "host": "rog",
+    "next_offset": 73,
+    "offset": 0,
+    "output_complete": true,
+    "persistent_across_runtime_restart": true,
+    "session_id": "dpty-18f49b076057f5e73050f1c5388c5120c1f4cb5b47c871d568ca5b653adaf8a8",
+    "status": {
+      "boot": "dd08e59f-12c1-4844-83cb-0387fb415de1",
+      "bytes_seen": 73,
+      "bytes_stored": 73,
+      "capture_error": null,
+      "closed": false,
+      "created_unix_ms": 1796113220191,
+      "exit_code": 0,
+      "output_complete": true,
+      "owner_pid": 1344318,
+      "pid": 1344319,
+      "state": "exited"
+    },
+    "storage": "target_archive",
+    "text": "/home/qian-qi/HeptaRuntimeTasks/hcsn-smooth-phase-pendigits-20261201-v1\r\n",
+    "text_is_lossy": false,
+    "truncated_before_offset": false,
+    "utf8_pending": false
+  },
+  "source_write_receipt": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"0bb97a3b963fb7a3fecaac8cfe3c325d235dc30f5b1a74483ddfeee2ecf9f7f8\",\"size\":423032,\"version\":\"66306:45364630:423032:1796113264136467495:1796113264137312187\",\"written\":423032}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "source_info": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/hcsn-smooth-phase-pendigits-20261201-v1/benchmark.py\",\"sha256\":\"0bb97a3b963fb7a3fecaac8cfe3c325d235dc30f5b1a74483ddfeee2ecf9f7f8\",\"size\":423032,\"version\":\"66306:45364630:423032:1796113264136467495:1796113264137312187\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "plan": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "plan",
+      "--request-id",
+      "hcsn-smooth-phase-pendigits-20261201-v1",
+      "--source",
+      "/home/qian-qi/HeptaRuntimeTasks/hcsn-smooth-phase-pendigits-20261201-v1/benchmark.py",
+      "--accelerator",
+      "T4",
+      "--timeout",
+      "600",
+      "--artifact",
+      "result.json",
+      "--artifact",
+      "predictions.npz",
+      "--provider",
+      "kaggle",
+      "--account",
+      "qiqian"
+    ],
+    "idempotency_key": "hcsn-smooth-phase-plan-20261201-v1"
+  },
+  "execute": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "execute",
+      "--request-id",
+      "hcsn-smooth-phase-pendigits-20261201-v1"
+    ],
+    "idempotency_key": "hcsn-smooth-phase-execute-20261201-v1"
+  },
+  "collect_max_bytes": 67108864
+}
