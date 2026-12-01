@@ -1,0 +1,57 @@
+{
+  "schema": "hepta-homogeneous-roundoff-v2-root-source-review-v1",
+  "reviewer": "root",
+  "review_type": "source-only; no execution by this review",
+  "reviewed_commit": "c73ef7b141cbe90ac71a0ac5742f1a97b2fe8210",
+  "reviewed_files": {
+    "run_official.py": {
+      "bytes": 25098,
+      "sha256": "8867f13449d0f1bde97ac03408b0e0818d51a7f75c17a494532965b167803a9f"
+    },
+    "NATIVE_PROTOCOL.DRAFT.json": {
+      "bytes": 14964,
+      "sha256": "636f0d9c80e2b2757c65d2299987647bae5e3c307f99db4d282686d427d3b7cc"
+    },
+    "NATIVE_SCOPE.md": {
+      "bytes": 9110,
+      "sha256": "9cefecdae5698badfb9804af3f0a00a68a2904f4bf993967b49e7af61631501c"
+    },
+    "workflow.DRAFT.yml": {
+      "bytes": 1929,
+      "sha256": "5a6e08b4451d2ff0cad62524254a6367de920cff3afbd234bc5d038ed9daf6ee"
+    }
+  },
+  "conclusion": "NO_P0_P1_WITHIN_DECLARED_PUBLIC_SCOPE",
+  "findings": [
+    "Root fully read the new runner, protocol, scope and workflow. The original seven Rust mathematical/control files were fully reviewed by root and literature and remain unchanged.",
+    "The exact dependency is compiled as an rlib without cfg(test); the root --test crate receives it through one explicit --extern. No Cargo, installer, shim, alternate toolchain or prior control is invoked.",
+    "Both compile commands share 90 CPU / 180 wall seconds. The complete qualification keeps 200 CPU / 420 wall seconds including archive compression and whole read/hash.",
+    "The installed rustc driver/version are fixed. Sysroot, cc and libc are not a completely certified toolchain closure. Runtime1.95 and production qualification remain false.",
+    "A failed/unknown command preserves its permitted original prefix and is not retried. UNKNOWN writer directories are not traversed."
+  ],
+  "authorization": {
+    "scope": "metadata-only freeze followed by one unique public execution branch",
+    "allowed_changes": [
+      "protocol status",
+      "one-execution authorization metadata",
+      "proposed workflow activation identity",
+      "workflow protocol-SHA placeholder substitution",
+      "new review/freeze receipts"
+    ],
+    "unchanged": [
+      "13 admitted source/dependency byte strings",
+      "three controls, inputs, thresholds and Work census",
+      "200CPU/420wall total and 90CPU/180wall shared build budget"
+    ],
+    "require_full_GET_before_activation": true,
+    "new_qualify_branch_only": true,
+    "maximum_runs": 1,
+    "maximum_attempts": 1,
+    "retries": false,
+    "fallback_toolchains": false,
+    "old_v1_failure_preserved": true,
+    "final_job_and_whole_archive_readback_required": true
+  },
+  "observed_root_message_date_utc": "2026-12-01",
+  "review_does_not_claim_new_compile_or_control_PASS": true
+}

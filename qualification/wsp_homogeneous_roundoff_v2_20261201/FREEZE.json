@@ -1,0 +1,169 @@
+{
+  "schema": "hepta-homogeneous-roundoff-v2-metadata-freeze-v1",
+  "status": "FROZEN_FOR_ONE_PUBLIC_NATIVE_CONTROL_RUN",
+  "draft_commit": "c73ef7b141cbe90ac71a0ac5742f1a97b2fe8210",
+  "protocol": {
+    "path": "NATIVE_PROTOCOL.json",
+    "bytes": 15721,
+    "sha256": "a71f6fe9138377e7c2e8113b44df7f785f49382fcc4af6046d15a9acf2e45f1a"
+  },
+  "workflow": {
+    "path": "workflow.FROZEN.yml",
+    "bytes": 1941,
+    "sha256": "73435b21960b9722a52e6531f336487b9034aed2304856fd2bff5216141c1c3b",
+    "active_path": ".github/workflows/homogeneous-roundoff-native-public-v2-once-20261201.yml",
+    "execution_ref": "refs/heads/research/wsp-homogeneous-roundoff-v2-qualify-20261201-4cbd",
+    "changes": "exactly one protocol-SHA placeholder replacement"
+  },
+  "root_review": {
+    "path": "ROOT_REVIEW.json",
+    "bytes": 2721,
+    "sha256": "25ad1f5ac9ce2ba84fe70f81d6c7be023ead06edbaae25d177cd76780fc3900f"
+  },
+  "protocol_changed_fields": [
+    {
+      "path": "status",
+      "before": "DRAFT_NOT_EXECUTABLE",
+      "after": "FROZEN_FOR_ONE_PUBLIC_NATIVE_CONTROL_RUN"
+    },
+    {
+      "path": "proposed_workflow.template_inert",
+      "before": null,
+      "after": true
+    },
+    {
+      "path": "proposed_workflow.freeze_output_path",
+      "before": null,
+      "after": "workflow.FROZEN.yml"
+    },
+    {
+      "path": "proposed_workflow.activation_gate",
+      "before": null,
+      "after": "root-reviewed one-execution authorization plus full immutable readback"
+    },
+    {
+      "path": "proposed_workflow.execution_ref",
+      "before": null,
+      "after": "refs/heads/research/wsp-homogeneous-roundoff-v2-qualify-20261201-4cbd"
+    },
+    {
+      "path": "automatic_execution_authorized",
+      "before": false,
+      "after": true
+    },
+    {
+      "path": "one_execution_authorization",
+      "before": null,
+      "after": {
+        "review_path": "ROOT_REVIEW.json",
+        "bytes": 2721,
+        "sha256": "25ad1f5ac9ce2ba84fe70f81d6c7be023ead06edbaae25d177cd76780fc3900f",
+        "source_draft_commit": "c73ef7b141cbe90ac71a0ac5742f1a97b2fe8210",
+        "maximum_runs": 1,
+        "maximum_attempts": 1,
+        "root_authorized_metadata_then_unique_branch": true,
+        "full_GET_before_activation": true,
+        "automatic_retry": false,
+        "original_v1_failure_preserved": true
+      }
+    }
+  ],
+  "source_identity": {
+    "Cargo.toml": {
+      "bytes": 294,
+      "sha256": "87973c00b467c8ab889c71ab541388d8f1ef0131db265727305bc724706c82fc"
+    },
+    "Cargo.lock": {
+      "bytes": 320,
+      "sha256": "bc942868e0ac53c5acf7eed7924e49ff417c2752f9c47f298ea45acb828980e6"
+    },
+    "src/lib.rs": {
+      "bytes": 1104,
+      "sha256": "e0ab8365dbc6dd3d15d5879c07d5fc400bd168d46f86a5a102ac91e8d0a932ee"
+    },
+    "src/dyadic.rs": {
+      "bytes": 8985,
+      "sha256": "ab188d8fb058d75084e6c503296b5cdd93466d6ce39eafea97f800673fd7d946"
+    },
+    "src/machine.rs": {
+      "bytes": 5803,
+      "sha256": "f73ea8b5c86b40c7c3c5769ee66f8ce4d0d73d5f688e45abadee3c2bad1827d8"
+    },
+    "src/circuit.rs": {
+      "bytes": 9184,
+      "sha256": "16a688e28935aa6bd2a1fc50a8a9e3ef629ed4cb7f62a26058ab7e7919c958da"
+    },
+    "src/dag.rs": {
+      "bytes": 8509,
+      "sha256": "a461283457e920a007b448c7f2e7ac3854434b245f908f7c85da52d0e1944c60"
+    },
+    "src/lowering.rs": {
+      "bytes": 3210,
+      "sha256": "ea52f2b9eacb0c6df3c63f23b9c1d859f8763655d331abe50d080521618aa066"
+    },
+    "src/controls.rs": {
+      "bytes": 15888,
+      "sha256": "7c74d97c2735a04bdf77797c3f8063efbd297d71d48a1375134aaadfc43a6f85"
+    },
+    "run_official.py": {
+      "bytes": 25098,
+      "sha256": "8867f13449d0f1bde97ac03408b0e0818d51a7f75c17a494532965b167803a9f"
+    },
+    "qualification/wsp_homogeneous_belief_circuit_20261201/Cargo.toml": {
+      "bytes": 153,
+      "sha256": "eadc315bdb047ee4bc09fff1aa149616625a585447f827143fd3188577a8ffdc"
+    },
+    "qualification/wsp_homogeneous_belief_circuit_20261201/src/lib.rs": {
+      "bytes": 15255,
+      "sha256": "3c99ebe91d405b7d56ccfdc2954169d63b4d09093203b6dc94e3b0768bcab005"
+    },
+    "qualification/wsp_homogeneous_belief_circuit_20261201/src/rational.rs": {
+      "bytes": 3827,
+      "sha256": "72b6c2e27661731d2a11b524d6f6ee4fd0ab9cd9ca802e3228ebc8ea5874f017"
+    }
+  },
+  "mathematical_source_commit": "d9a8dcd6394ffe0ea2e5697a24162d164295ec6d",
+  "original_v1_failure": {
+    "run_id": 46651456523,
+    "job_id": 142656462708,
+    "source": "2ca16cf633f8de664ec6cbba051cdf591c605aaf",
+    "evidence_commit": "a604607e19bc54123db36d857ef616d83fa167ef",
+    "evidence_path": "qualification/wsp_homogeneous_roundoff_20261201/evidence/run_46651456523",
+    "official_conclusion": "failure",
+    "phase": "01_toolchain",
+    "installer_exit": 1,
+    "build_commands": 0,
+    "controls": 0,
+    "test_ELF": null,
+    "underlying_setup_cause": "UNOBSERVED",
+    "cleanup": "UNKNOWN_ON_COMMAND_EXCEPTION_NO_TREE_CLEANUP_CLAIM",
+    "observed_CPU_seconds": 5.749245303,
+    "observed_wall_seconds": 5.98526773,
+    "later_tail": "UNKNOWN",
+    "original_artifact": {
+      "bytes": 2322,
+      "sha256": "705a226defe9e7d9f946c54814f916c2fb7f15731f58fea4a7ddae4f7472ae97"
+    },
+    "new_run_is_v1_retry_or_changed_PASS": false
+  },
+  "build_limit": {
+    "cpu": 90,
+    "wall": 180,
+    "commands": 2,
+    "second_command_allowance": "shared limit minus all observed cost since first compile preparation, further limited by remaining total"
+  },
+  "total_limit": {
+    "controlled_CPU_seconds": 200,
+    "controlled_wall_seconds": 420,
+    "single_process_address_space_bytes": 2147483648,
+    "build_control_single_file_bytes": 134217728,
+    "artifact_bytes": 16777216
+  },
+  "activation_requires": "complete immutable readback; only then create one new execution branch at active-workflow commit",
+  "scope": "standalone public direct Rust1.100 pointwise controls; not Runtime1.95, not complete compiler closure, no private models",
+  "execution_to_date": {
+    "compiler_commands": 0,
+    "controls": 0
+  },
+  "old_qualify_branch_unchanged": true
+}
