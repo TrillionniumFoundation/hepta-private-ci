@@ -1,0 +1,114 @@
+{
+  "scope": "Unconditional exact-time/face observations and right censoring at t=1.",
+  "covariance": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "drift": [
+    0,
+    0
+  ],
+  "initial_left": [
+    1,
+    9
+  ],
+  "initial_right": [
+    9,
+    1
+  ],
+  "initial_midpoint": [
+    5,
+    5
+  ],
+  "labels": {
+    "marked_face_1": {
+      "probability_or_density": {
+        "left": 0.24197072451914334,
+        "right": 6.3161040590342e-18,
+        "middle": 7.43359331196663e-06
+      },
+      "negative_log": {
+        "left": 1.4189385332046727,
+        "right": 39.60342910217058,
+        "middle": 11.80950119407388
+      },
+      "convex_midpoint_violation": -8.701682623613745,
+      "high_precision_gap": "-8.7016826236137456227575090182422912584085191238819"
+    },
+    "marked_face_2": {
+      "probability_or_density": {
+        "left": 6.3161040590342e-18,
+        "right": 0.24197072451914334,
+        "middle": 7.43359331196663e-06
+      },
+      "negative_log": {
+        "left": 39.60342910217058,
+        "right": 1.4189385332046727,
+        "middle": 11.80950119407388
+      },
+      "convex_midpoint_violation": -8.701682623613745,
+      "high_precision_gap": "-8.7016826236137456227575090182422912584085191238819"
+    },
+    "unmarked_exit_time": {
+      "probability_or_density": {
+        "left": 0.24197072451914337,
+        "right": 0.24197072451914337,
+        "middle": 1.486718662393326e-05
+      },
+      "negative_log": {
+        "left": 1.4189385332046727,
+        "right": 1.4189385332046727,
+        "middle": 11.116354013513936
+      },
+      "convex_midpoint_violation": 9.697415480309262,
+      "high_precision_gap": "9.6974154803092624385570075672079353912162347002112"
+    },
+    "right_survival": {
+      "probability_or_density": {
+        "left": 0.6826894921370859,
+        "right": 0.6826894921370859,
+        "middle": 0.9999988533940412
+      },
+      "negative_log": {
+        "left": 0.38171514630212605,
+        "right": 0.38171514630212605,
+        "middle": 1.1466066161933959e-06
+      },
+      "convex_midpoint_violation": -0.3817139996955099,
+      "high_precision_gap": "-0.38171399969550987910398984387725864706081665487224"
+    },
+    "union_hit_bit": {
+      "probability_or_density": {
+        "left": 0.3173105078629141,
+        "right": 0.3173105078629141,
+        "middle": 1.146605958840281e-06
+      },
+      "negative_log": {
+        "left": 1.1478744644493182,
+        "right": 1.1478744644493182,
+        "middle": 13.678704319520449
+      },
+      "convex_midpoint_violation": 12.53082985507113,
+      "high_precision_gap": "12.53082985507112988514491168088418539247204285845"
+    }
+  },
+  "unknown_variance": {
+    "variance": 4,
+    "exact_second_derivative": -0.015625,
+    "left": 3.8,
+    "right": 4.2,
+    "midpoint_violation": 0.00031249934650958247
+  },
+  "environment": {
+    "python": "3.12.14",
+    "mpmath": "1.3.0",
+    "decimal_precision": 60
+  },
+  "source_sha256": "323de9e51807c846937b01043fd6d95ac7081018fd30230c9b628fac5193ad12"
+}
