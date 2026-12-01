@@ -1,12 +1,26 @@
 # Native CLI record capture qualification
 
 Status at preparation: **NOT_RUN**. This stage freezes the actual product at
-`8e58ace3d2ee57be12afee80e8b497da65fb0f48`, the second source-stage commit.
+`a468dec1a7b91e39c82b82f989c292853ce87294`, the corrected physical fixture stage.
 The formatting base is `9a80492efa038559d6817d8f428cb0039046f550`.
+Checkout depth six includes this exact base through the preserved qualifier and
+source-stage parents.
 The runner derives from the previous Native Replay qualifier at
 `a44195e1607861c9b406a06915d5387dca975fdc`; its previous Ubuntu result does not
 qualify this new product, and the prior macOS runner-capacity cancellation remains
 an infrastructure failure with no native execution.
+
+The first CLI qualifier `667c4f0f7e91c7357901d6abe7963979b98809c0`, run
+`46631150649`, actually ran 1,207 Ubuntu cases: 1,203 passed, four failed, and
+13 original cases were skipped. Its original ZIP is artifact `15480146984`,
+409,290 bytes, SHA256
+`f5594b12c701f9eb9688650e28d49f45485481222722744851afc0e80522d6be`.
+Two new unit fixtures lacked an explicitly private parent; the new physical
+fixture configured a signer name different from its reused signing authority.
+The existing-target preflight assertion also failed without recording stderr.
+This product only repairs those fixture preconditions and adds stderr diagnosis;
+all production source bytes, required assertions, and budgets remain unchanged.
+The original failure is retained, and no success transfers to this new source.
 
 The original seven complete packages run once on each selected platform, with two
 test threads, zero native retries, no test-name filters, and unchanged original

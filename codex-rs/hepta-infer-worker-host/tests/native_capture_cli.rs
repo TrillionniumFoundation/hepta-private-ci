@@ -71,6 +71,7 @@ fn worker(host: &CognitiveTestHost, root: &Path, request: &str) -> Result<Comman
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn native_cli_capture_requires_opt_in_and_a_fresh_settled_success() -> Result<()> {
     let directory = tempfile::tempdir()?;
+    std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))?;
     let root = directory.path().canonicalize()?;
     let exports = root.join("exports");
     std::fs::create_dir(&exports)?;
@@ -114,7 +115,7 @@ async fn native_cli_capture_requires_opt_in_and_a_fresh_settled_success() -> Res
     let config = FinalUseAuthorizerConfig {
         issuer_socket: socket,
         issuer_uid: rustix::process::geteuid().as_raw(),
-        signer_id: "capture-cli-fixture".into(),
+        signer_id: "authority-owner".into(),
         verifying_key: signer.verifying_key().to_bytes(),
         authority_state_dir: root.join("authority-state"),
         authority_epoch: 9,
@@ -250,6 +251,7 @@ async fn native_cli_capture_requires_opt_in_and_a_fresh_settled_success() -> Res
 #[tokio::test]
 async fn native_cli_capture_preflight_refuses_context_and_existing_destination() -> Result<()> {
     let directory = tempfile::tempdir()?;
+    std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))?;
     let root = directory.path().canonicalize()?;
     let path = root.join("record.json");
     let binary = codex_utils_cargo_bin::cargo_bin("hepta-infer-worker")?;
@@ -274,7 +276,9 @@ async fn native_cli_capture_preflight_refuses_context_and_existing_destination()
         assert!(!result.status.success());
         assert!(
             String::from_utf8_lossy(&result.stderr)
-                .contains("cannot inherit context or intelligence permission")
+                .contains("cannot inherit context or intelligence permission"),
+            "{}",
+            String::from_utf8_lossy(&result.stderr)
         );
         assert!(result.stdout.is_empty());
         assert_eq!(std::fs::read_dir(&root)?.count(), 0);
@@ -290,7 +294,11 @@ async fn native_cli_capture_preflight_refuses_context_and_existing_destination()
         .arg(&path);
     let result = timeout(Duration::from_secs(30), command.kill_on_drop(true).output()).await??;
     assert!(!result.status.success());
-    assert!(String::from_utf8_lossy(&result.stderr).contains("destination already exists"));
+    assert!(
+        String::from_utf8_lossy(&result.stderr).contains("destination already exists"),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
     assert_eq!(std::fs::read(&path)?, b"preserve existing record");
     assert!(result.stdout.is_empty());
     Ok(())
