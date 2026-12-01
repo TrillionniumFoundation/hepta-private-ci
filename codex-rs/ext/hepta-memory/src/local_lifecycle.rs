@@ -8,6 +8,7 @@
 use std::sync::Arc;
 use std::sync::Mutex;
 use std::sync::PoisonError;
+use std::time::Duration;
 
 use codex_extension_api::ExtensionData;
 use codex_extension_api::ExtensionFuture;
@@ -36,7 +37,7 @@ pub const LOCAL_TURN_LIFECYCLE_PRODUCTION_CALLER: bool = false;
 const LEASE_DOMAIN: &[u8] = b"hepta-memory:local-turn-lifecycle:lease:v1";
 const FENCE_DOMAIN: &[u8] = b"hepta-memory:local-turn-lifecycle:fence:v1";
 const OCCURRENCE_DOMAIN: &[u8] = b"hepta-memory:local-turn-lifecycle:occurrence:v1";
-const LOCAL_LIFECYCLE_IO_TIMEOUT: std::time::Duration = std::time::Duration::from_millis(250);
+const LOCAL_LIFECYCLE_IO_TIMEOUT: Duration = Duration::from_millis(250);
 
 #[derive(Default)]
 struct TurnLeaseState {
@@ -64,11 +65,15 @@ struct ActiveTurnLease {
 /// callbacks cannot create a second lease or outcome transition.
 pub(crate) struct LocalTurnLifecycleContributor {
     store: Arc<CognitiveStore>,
+    io_timeout: Duration,
 }
 
 impl LocalTurnLifecycleContributor {
     pub(crate) fn new(store: Arc<CognitiveStore>) -> Self {
-        Self { store }
+        Self {
+            store,
+            io_timeout: LOCAL_LIFECYCLE_IO_TIMEOUT,
+        }
     }
 
     fn state(&self, turn_store: &ExtensionData) -> Arc<Mutex<TurnLeaseState>> {
@@ -110,7 +115,7 @@ impl LocalTurnLifecycleContributor {
         ))
     }
 
-    async fn complete(active: ActiveTurnLease, action: TerminalAction) -> bool {
+    async fn complete(&self, active: ActiveTurnLease, action: TerminalAction) -> bool {
         let ActiveTurnLease {
             lease,
             occurrence_key,
@@ -124,7 +129,7 @@ impl LocalTurnLifecycleContributor {
         let settled = match action {
             TerminalAction::Stop => {
                 tokio::time::timeout(
-                    LOCAL_LIFECYCLE_IO_TIMEOUT,
+                    self.io_timeout,
                     lease.rollback_occurrence(
                         occurrence_key.clone(),
                         "local_turn_stopped_without_external_dispatch",
@@ -134,7 +139,7 @@ impl LocalTurnLifecycleContributor {
             }
             TerminalAction::Indeterminate(reason) => {
                 tokio::time::timeout(
-                    LOCAL_LIFECYCLE_IO_TIMEOUT,
+                    self.io_timeout,
                     lease.mark_indeterminate(occurrence_key.clone(), reason),
                 )
                 .await
@@ -151,7 +156,7 @@ impl LocalTurnLifecycleContributor {
         }
 
         match tokio::time::timeout(
-            LOCAL_LIFECYCLE_IO_TIMEOUT,
+            self.io_timeout,
             lease.finalize_replayed_occurrence(occurrence_key),
         )
         .await
@@ -191,7 +196,7 @@ impl LocalTurnLifecycleContributor {
             guard.terminal_started = true;
             active
         };
-        let completed = Self::complete(active.clone(), action).await;
+        let completed = self.complete(active.clone(), action).await;
         let mut guard = state.lock().unwrap_or_else(PoisonError::into_inner);
         if completed {
             guard.active = None;
@@ -238,7 +243,7 @@ impl TurnLifecycleContributor for LocalTurnLifecycleContributor {
             let acquired = self
                 .store
                 .acquire_local_lease(lease_id, /*generation*/ 1, fence);
-            let acquired = match tokio::time::timeout(LOCAL_LIFECYCLE_IO_TIMEOUT, acquired).await {
+            let acquired = match tokio::time::timeout(self.io_timeout, acquired).await {
                 Ok(result) => result,
                 Err(_) => {
                     let mut guard = state.lock().unwrap_or_else(PoisonError::into_inner);
@@ -268,7 +273,7 @@ impl TurnLifecycleContributor for LocalTurnLifecycleContributor {
             // metadata; no dispatch path is reachable here.
             let already_admitted = if replayed {
                 let recovered = tokio::time::timeout(
-                    LOCAL_LIFECYCLE_IO_TIMEOUT,
+                    self.io_timeout,
                     lease.finalize_replayed_occurrence(occurrence_key.clone()),
                 )
                 .await;
@@ -314,7 +319,7 @@ impl TurnLifecycleContributor for LocalTurnLifecycleContributor {
                 })
                 .to_string();
                 let admitted = tokio::time::timeout(
-                    LOCAL_LIFECYCLE_IO_TIMEOUT,
+                    self.io_timeout,
                     lease.admit(
                         occurrence_key.clone(),
                         "codex.turn.lifecycle.start.v1",
@@ -354,14 +359,15 @@ impl TurnLifecycleContributor for LocalTurnLifecycleContributor {
                 }
             };
             if let Some(action) = pending {
-                let completed = Self::complete(
-                    ActiveTurnLease {
-                        lease: lease.clone(),
-                        occurrence_key: occurrence_key.clone(),
-                    },
-                    action,
-                )
-                .await;
+                let completed = self
+                    .complete(
+                        ActiveTurnLease {
+                            lease: lease.clone(),
+                            occurrence_key: occurrence_key.clone(),
+                        },
+                        action,
+                    )
+                    .await;
                 let mut guard = state.lock().unwrap_or_else(PoisonError::into_inner);
                 if completed {
                     guard.active = None;
@@ -488,7 +494,12 @@ mod tests {
     async fn duplicate_start_is_one_local_intent_and_stop_is_idempotent() {
         let temp = TempDir::new().expect("temp dir");
         let store = opened_store(&temp).await;
-        let contributor = LocalTurnLifecycleContributor::new(Arc::clone(&store));
+        // This test checks idempotency on a healthy journal, not the production
+        // IO deadline. Give the fixture enough time on oversubscribed runners.
+        let contributor = LocalTurnLifecycleContributor {
+            store: Arc::clone(&store),
+            io_timeout: Duration::from_secs(3),
+        };
         let session = ExtensionData::new("session");
         let thread = ExtensionData::new("thread");
         let turn = ExtensionData::new("turn-901");

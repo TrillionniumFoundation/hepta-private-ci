@@ -4959,6 +4959,10 @@ impl ChatComposer {
 mod effort_tests;
 
 #[cfg(test)]
+#[path = "chat_composer_element_shift_tests.rs"]
+mod element_shift_tests;
+
+#[cfg(test)]
 mod tests {
     use super::attachment_state::AttachedImage;
     use super::*;

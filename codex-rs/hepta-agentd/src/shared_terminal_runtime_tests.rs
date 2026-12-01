@@ -380,3 +380,9 @@ mod training;
 
 #[path = "shared_terminal_runtime_historical_tests.rs"]
 mod historical;
+
+#[path = "native_terminal_capture_tests.rs"]
+mod capture;
+
+#[path = "cross_owner_terminal_relation_tests.rs"]
+mod cross_owner_relation;

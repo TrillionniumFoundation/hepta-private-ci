@@ -410,14 +410,13 @@ def _variant_collision_key(base: str, variant: dict[str, Any], generated_name: s
     return "|".join(parts)
 
 
-def _set_discriminator_titles(props: dict[str, Any], owner: str) -> None:
+def _keep_discriminators_as_literals(props: dict[str, Any]) -> None:
+    # Titled primitive properties become wrapper objects in newer codegen.
+    # Discriminators need to remain the original string literals.
     for key in DISCRIMINATOR_KEYS:
         prop = props.get(key)
-        if not isinstance(prop, dict):
-            continue
-        if _string_literal(prop) is None or "title" in prop:
-            continue
-        prop["title"] = f"{owner}{_to_pascal_case(key)}"
+        if isinstance(prop, dict) and _string_literal(prop) is not None:
+            prop.pop("title", None)
 
 
 def _annotate_variant_list(variants: list[Any], base: str | None) -> None:
@@ -429,6 +428,11 @@ def _annotate_variant_list(variants: list[Any], base: str | None) -> None:
 
     for variant in variants:
         if not isinstance(variant, dict):
+            continue
+
+        # A named scalar literal would become a RootModel rather than a string.
+        if _string_literal(variant) is not None:
+            variant.pop("title", None)
             continue
 
         variant_name = variant.get("title")
@@ -454,7 +458,7 @@ def _annotate_variant_list(variants: list[Any], base: str | None) -> None:
         if isinstance(variant_name, str):
             props = variant.get("properties")
             if isinstance(props, dict):
-                _set_discriminator_titles(props, variant_name)
+                _keep_discriminators_as_literals(props)
 
         _annotate_schema(variant, base)
 
@@ -471,7 +475,7 @@ def _annotate_schema(value: Any, base: str | None = None) -> None:
     owner = value.get("title")
     props = value.get("properties")
     if isinstance(owner, str) and isinstance(props, dict):
-        _set_discriminator_titles(props, owner)
+        _keep_discriminators_as_literals(props)
 
     one_of = value.get("oneOf")
     if isinstance(one_of, list):
@@ -552,6 +556,13 @@ def _normalized_schema_bundle_text(schema_dir: Path) -> str:
     _make_chatgpt_account_email_nullable(schema)
     definitions = schema.get("definitions", {})
     if isinstance(definitions, dict):
+        # Keep the existing SDK constructor default; the pinned server still
+        # enforces its own required-nullable wire schema.
+        move = definitions.get("ThreadSectionMoveParams")
+        if isinstance(move, dict):
+            required = move.get("required")
+            if isinstance(required, list) and "sectionId" in required:
+                required.remove("sectionId")
         for definition in definitions.values():
             if isinstance(definition, dict):
                 _flatten_string_enum_one_of(definition)
@@ -588,6 +599,7 @@ def generate_v2_all(schema_dir: Path) -> None:
                 "--use-standard-collections",
                 "--enum-field-as-literal",
                 "one",
+                "--no-use-specialized-enum",
                 "--field-constraints",
                 "--use-default-kwarg",
                 "--snake-case-field",
@@ -623,17 +635,8 @@ def _require_nullable_chatgpt_account_email(out_path: Path) -> None:
         class_end = len(source)
 
     class_source = source[class_start:class_end]
-    nullable_with_default = "    email: str | None = None"
-    if class_source.count(nullable_with_default) != 1:
-        raise RuntimeError(
-            "Generated ChatgptAccount email did not have the expected nullable shape"
-        )
-    class_source = class_source.replace(
-        nullable_with_default,
-        "    email: str | None",
-        1,
-    )
-    out_path.write_text(source[:class_start] + class_source + source[class_end:])
+    if class_source.splitlines().count("    email: str | None") != 1:
+        raise RuntimeError("Generated ChatgptAccount email was not required and nullable")
 
 
 def _preserve_reasoning_effort_enum(out_path: Path) -> None:

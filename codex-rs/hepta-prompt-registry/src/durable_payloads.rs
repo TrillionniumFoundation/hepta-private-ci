@@ -21,6 +21,7 @@ use super::StoredPayload;
 use super::StoredV2;
 use super::map_precommit_io;
 use super::open_private;
+use super::validate_stored_v2_header;
 use crate::PromptRegistry;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
@@ -77,12 +78,17 @@ impl PayloadState {
     pub fn hydrate(
         directory: &File,
         mut stored: StoredV3,
+        maximum_records: usize,
     ) -> Result<(Self, StoredV2), DurableRegistryError> {
-        if stored.schema != 3
-            || stored.state.schema != super::STORE_SCHEMA
-            || !stored.state.payloads.is_empty()
-            || stored.payload_references.len() > crate::MAX_RECORDS
-        {
+        if stored.schema != 3 || !stored.state.payloads.is_empty() {
+            return Err(DurableRegistryError::Corrupt);
+        }
+        let (_, configured_maximum) = validate_stored_v2_header(&stored.state, maximum_records)?;
+        let realization_count = stored.state.realizations.len();
+        if stored.state.factors.len().saturating_add(realization_count) > configured_maximum {
+            return Err(DurableRegistryError::CapacityExceeded);
+        }
+        if stored.payload_references.len() > realization_count {
             return Err(DurableRegistryError::Corrupt);
         }
         let mut ordered = stored.payload_references;
@@ -93,6 +99,7 @@ impl PayloadState {
             if reference.offset != committed_end
                 || reference.length == 0
                 || reference.length > crate::MAX_REALIZATION_PAYLOAD_BYTES as u64
+                || StableId::new(&reference.realization_id).is_err()
                 || references.contains_key(&reference.realization_id)
             {
                 return Err(DurableRegistryError::Corrupt);

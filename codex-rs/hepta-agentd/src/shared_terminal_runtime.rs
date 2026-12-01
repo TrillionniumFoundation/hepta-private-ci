@@ -33,6 +33,10 @@ pub use protocol::SharedTerminalRuntimeRecoveryV1;
 pub use protocol::SharedTerminalRuntimeReplyV1;
 pub use protocol::SharedTerminalRuntimeRequestV1;
 
+#[path = "native_terminal_capture.rs"]
+mod native_capture;
+pub use native_capture::*;
+
 const MAX_TERMINAL_RUNTIME_QUEUE: usize = 64;
 const MAX_TERMINAL_RESIDENT_MODELS: usize = 64;
 
@@ -182,7 +186,8 @@ impl SharedTerminalRuntimeOwnerV1 {
                                     SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)
                                 })
                             }
-                            SharedTerminalRuntimeReplyV1::Snapshot(_)
+                            SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
+                            | SharedTerminalRuntimeReplyV1::Snapshot(_)
                             | SharedTerminalRuntimeReplyV1::Dataset(_)
                             | SharedTerminalRuntimeReplyV1::Candidate(_)
                             | SharedTerminalRuntimeReplyV1::Loaded(_)
@@ -239,6 +244,24 @@ impl SharedTerminalRuntimeOwnerV1 {
                 .map_err(|_| SharedTerminalCellError::Binding("learning owner unavailable"))?
         };
         Ok(match request {
+            Request::PrepareNativeTerminal {
+                policy_id,
+                observation,
+                decision,
+            } => Reply::NativeTerminalPrepared(Box::new(
+                self.prepare_native_terminal(
+                    policy_id,
+                    *observation,
+                    *decision,
+                    state,
+                    cancellation,
+                )
+                .await?,
+            )),
+            Request::CommitNativeTerminal { prepared, signed } => Reply::Append(Box::new(
+                self.commit_native_terminal(*prepared, *signed, state, cancellation)
+                    .await?,
+            )),
             Request::Snapshot => {
                 let snapshot = learning.with_writer(
                     |writer| -> Result<_, SharedTerminalRuntimeErrorV1> {

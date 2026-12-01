@@ -1328,13 +1328,9 @@ impl AutomationStore {
                 .map_err(|_| TaskFlowError::Unavailable)?
                 .ok_or_else(|| TaskFlowError::Conflict("Circuit V2 run does not exist".into()))?;
         let mut run = circuit_run_from_row(&run_row)?;
-        if run.state.terminal() || !run_matches_fence(&run, fence) {
+        if !run_matches_fence(&run, fence) {
             return Err(TaskFlowError::StaleFence);
         }
-        if run.lease_expires_at_ms.is_none_or(|value| value <= now_ms) {
-            return Err(TaskFlowError::StaleFence);
-        }
-        run.fleet_lease.validate_at(now_ms)?;
 
         let activation_row = sqlx::query(
             "SELECT * FROM circuit_v2_activations
@@ -1361,6 +1357,12 @@ impl AutomationStore {
                 "Circuit V2 activation is already completed with different evidence".into(),
             ));
         }
+        // An exact durable completion is a read-only replay. New writes still
+        // require a live run and both leases after the replay check above.
+        if run.state.terminal() || run.lease_expires_at_ms.is_none_or(|value| value <= now_ms) {
+            return Err(TaskFlowError::StaleFence);
+        }
+        run.fleet_lease.validate_at(now_ms)?;
         if activation.state != CircuitActivationStateV2::Claimed {
             return Err(TaskFlowError::Conflict(
                 "Circuit V2 activation must be claimed before completion".into(),

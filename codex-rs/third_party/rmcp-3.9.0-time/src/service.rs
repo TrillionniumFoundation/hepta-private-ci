@@ -109,6 +109,9 @@ pub enum ServiceError {
     /// The peer kept returning `input_required` beyond the configured round cap.
     #[error("input_required did not complete within {max_rounds} MRTR rounds")]
     InputRequiredRoundsExceeded { max_rounds: usize },
+    /// A single operation exceeded the allowed total number of input requests.
+    #[error("input_required exceeded the limit of {max_requests} requests per operation")]
+    InputRequiredRequestsExceeded { max_requests: usize },
 }
 
 trait TransferObject:

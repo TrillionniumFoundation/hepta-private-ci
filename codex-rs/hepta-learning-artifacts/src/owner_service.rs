@@ -167,6 +167,40 @@ impl LearningArtifactOwnerService {
         Ok(self.host.current_registry_view(now)?)
     }
 
+    /// Recheck a previously owner-read opaque view immediately before bounded
+    /// read-only use. Trust, storage binding, current head and recovery state
+    /// come from this sole writer, never from the caller's proposed authority.
+    ///
+    /// The host supplies its actual clock after waits/I/O. Holding this shared
+    /// borrow excludes publication through this owner during the check, but
+    /// this method does not refresh Memory or provide a distributed effect lock.
+    pub fn revalidate_current_registry_view(
+        &self,
+        view: &VerifiedCurrentRegistryViewV1,
+        now: u64,
+    ) -> Result<(), LearningArtifactOwnerServiceError> {
+        if let Some(operation_id) = &self.recovery_required {
+            return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
+                operation_id.clone(),
+            ));
+        }
+        if now < self.last_now {
+            return Err(LearningArtifactOwnerServiceError::NonMonotonicTime);
+        }
+        if view.receipt().binding != self.storage_binding
+            || view.receipt().head_digest
+                != self
+                    .registry
+                    .records()
+                    .last()
+                    .map_or(Digest32::ZERO, |record| record.chain_digest)
+            || view.receipt().records != self.registry.records().len()
+        {
+            return Err(ArtifactOwnerHostError::CurrentHeadConflict.into());
+        }
+        Ok(self.host.revalidate_current_registry_view(view, now)?)
+    }
+
     #[must_use]
     pub fn withdrawal_registry(&self) -> &DatasetWithdrawalRegistry {
         &self.withdrawal_registry

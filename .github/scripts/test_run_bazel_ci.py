@@ -43,6 +43,10 @@ elif command == 'query':
         sys.stdout.buffer.write(b'//codex-rs/fake:library\\r\\n')
     else:
         print('//codex-rs/fake:library')
+elif os.environ.get('BAZEL_PROBE_TIMEOUT_LOG'):
+    print('//fake:timed-out                 TIMEOUT in 60.0s')
+    print('  ' + Path(os.environ['BAZEL_PROBE_TIMEOUT_LOG']).as_posix())
+    sys.exit(3)
 elif os.environ.get('BAZEL_PROBE_FAIL') == '1':
     print('ERROR: fake/BUILD.bazel:1:1: Linking //fake:target failed: (Exit 37)')
     print('error: linking with rust-lld failed: exit code: 37')
@@ -439,6 +443,20 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         self.assertIn(f"--test_env=PATH={self.env['CODEX_BAZEL_WINDOWS_PATH']}", args)
         self.assertNotIn("--host_platform=//:local_windows", args)
         self.assertNotIn("--jobs=8", args)
+
+    def test_timeout_uses_the_log_path_in_the_bazel_result_summary(self) -> None:
+        test_log = self.root / "explicit test logs" / "fake" / "timed-out" / "test.log"
+        test_log.parent.mkdir(parents=True)
+        test_log.write_text("timeout diagnostic from the test\n", encoding="utf-8")
+        self.env["BAZEL_PROBE_TIMEOUT_LOG"] = str(test_log)
+
+        result, _ = self.run_wrapper(
+            "--print-failed-test-logs", "--", "test", "--", "//fake:timed-out"
+        )
+
+        self.assertEqual(result.returncode, 3, result.stdout + result.stderr)
+        self.assertIn("Bazel test log tail for //fake:timed-out", result.stdout)
+        self.assertIn("timeout diagnostic from the test", result.stdout)
 
     def test_failure_preserves_status_linker_diagnostics_and_test_log_configuration(
         self,

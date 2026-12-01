@@ -649,8 +649,8 @@ fn collect_spawn_process_output(
             };
             cap_reached = Some(observed_num_bytes) == output_bytes_cap;
             if stream_output {
-                outgoing
-                    .send_server_notification_to_connection_and_wait(
+                tokio::select! {
+                    _ = outgoing.send_server_notification_to_connection_and_wait(
                         connection_id,
                         ServerNotification::ProcessOutputDelta(ProcessOutputDeltaNotification {
                             process_handle: process_handle.clone(),
@@ -658,8 +658,9 @@ fn collect_spawn_process_output(
                             delta_base64: STANDARD.encode(capped_chunk),
                             cap_reached,
                         }),
-                    )
-                    .await;
+                    ) => {}
+                    _ = stdio_timeout_rx.wait_for(|&v| v) => break,
+                }
             } else {
                 buffer.extend_from_slice(capped_chunk);
             }
@@ -732,3 +733,7 @@ fn no_active_process_error(process_handle: &str) -> JSONRPCErrorError {
 fn process_no_longer_running_error(process_handle: &str) -> JSONRPCErrorError {
     invalid_request(format!("process {process_handle:?} is no longer running"))
 }
+
+#[cfg(test)]
+#[path = "process_exec_drain_tests.rs"]
+mod drain_tests;

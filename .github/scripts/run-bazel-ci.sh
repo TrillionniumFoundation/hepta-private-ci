@@ -136,9 +136,9 @@ print_bazel_test_log_tails() {
   while IFS= read -r target; do
     failed_targets+=("$target")
   done < <(
-    grep -E '^(FAIL: //|ERROR: .* Testing //)' "$console_log" \
-      | sed -E 's#^FAIL: (//[^ ]+).*#\1#; s#^ERROR: .* Testing (//[^ ]+) failed:.*#\1#' \
-      | sort -u
+    sed -nE 's#^(FAIL|TIMEOUT): (//[^[:space:]]+).*#\2#p;
+        s#^ERROR: .* Testing (//[^[:space:]]+) failed:.*#\1#p;
+        s#^[[:space:]]*(//[^[:space:]]+)[[:space:]]+(\(cached\)[[:space:]]+)?(FAILED|TIMEOUT)([[:space:]].*)?$#\1#p' "$console_log" | sort -u
   )
 
   if [[ ${#failed_targets[@]} -eq 0 ]]; then
@@ -151,11 +151,26 @@ print_bazel_test_log_tails() {
     rel_path="${rel_path/://}"
     local test_log="${testlogs_dir}/${rel_path}/test.log"
     local reported_test_log
-    reported_test_log="$(grep -F "FAIL: ${target} " "$console_log" | sed -nE 's#.* \(see (.*[\\/]test\.log)\).*#\1#p' | head -n 1 || true)"
-    if [[ -n "$reported_test_log" ]]; then
-      reported_test_log="${reported_test_log//\\//}"
-      test_log="$reported_test_log"
-    fi
+    reported_test_log="$(awk -v target="$target" '
+      ($1 == "FAIL:" || $1 == "TIMEOUT:") && $2 == target &&
+        match($0, / [(]see .*[\\/]test[.]log[)]/) {
+          print substr($0, RSTART + 6, RLENGTH - 7)
+          exit
+      }
+      summary && /^[[:space:]]+[^[:space:]].*[\\/]test[.]log[[:space:]]*$/ {
+        sub(/^[[:space:]]+/, "")
+        sub(/[[:space:]]+$/, "")
+        print
+        exit
+      }
+      { summary = $1 == target && ($2 == "FAILED" || $2 == "TIMEOUT" ||
+                    ($2 == "(cached)" && ($3 == "FAILED" || $3 == "TIMEOUT"))) }
+    ' "$console_log")"
+    reported_test_log="${reported_test_log//\\//}"
+    case "$reported_test_log" in
+      *"/../"* | *"/./"*) ;;
+      *"/$rel_path/test.log" | *"/$rel_path/"*"/test.log") test_log="$reported_test_log" ;;
+    esac
 
     echo "::group::Bazel test log tail for ${target}"
     if [[ -f "$test_log" ]]; then

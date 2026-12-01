@@ -288,7 +288,37 @@ class AsyncCodexClient:
         params: V2TurnStartParams | JsonObject | None = None,
     ) -> TurnStartResponse:
         """Start a turn using the wrapped sync client."""
-        return await self._call_sync(self._sync.turn_start, thread_id, input_items, params)
+        operation: Future[tuple[TurnStartResponse, object]] = Future()
+
+        def start_turn() -> tuple[TurnStartResponse, object]:
+            try:
+                started = self._sync._turn_start_with_registration(thread_id, input_items, params)
+            except BaseException as exc:
+                operation.set_exception(exc)
+                raise
+            operation.set_result(started)
+            return started
+
+        try:
+            started, registration = await self._call_sync(start_turn)
+            self._sync._router.claim_turn_start(started.turn.id, registration)
+            return started
+        except asyncio.CancelledError:
+
+            def cleanup_cancelled_start(
+                completed: Future[tuple[TurnStartResponse, object]],
+            ) -> None:
+                try:
+                    started, registration = completed.result()
+                except BaseException:
+                    return
+                self._sync._router.discard_turn_start(started.turn.id, registration)
+
+            # Cancelling the await cannot stop an already running sync RPC.
+            # Retire its eventual local queue even if the event loop has closed;
+            # do not replay the request or infer that the remote turn stopped.
+            operation.add_done_callback(cleanup_cancelled_start)
+            raise
 
     async def turn_interrupt(self, thread_id: str, turn_id: str) -> TurnInterruptResponse:
         """Interrupt a turn using the wrapped sync client."""

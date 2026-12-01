@@ -83,7 +83,7 @@ impl DurablePromptRegistry {
         directory: &Path,
         maximum_records: usize,
     ) -> Result<Self, DurableRegistryError> {
-        let (mut store, stored) = Store::open(directory)?;
+        let (mut store, stored) = Store::open(directory, maximum_records)?;
         let registry = match stored {
             Some(StoredAny::V2(stored)) => restore_v2(stored, maximum_records)?,
             Some(StoredAny::V1(stored)) => migrate_v1(stored, maximum_records)?,
@@ -653,10 +653,10 @@ fn stored_event(event: &LifecycleEvent) -> StoredLifecycleEvent {
     }
 }
 
-fn restore_v2(
-    stored: StoredV2,
+fn validate_stored_v2_header(
+    stored: &StoredV2,
     maximum_records: usize,
-) -> Result<PromptRegistry, DurableRegistryError> {
+) -> Result<(Revision, usize), DurableRegistryError> {
     if stored.schema != STORE_SCHEMA || stored.maximum_records == 0 || maximum_records == 0 {
         return Err(DurableRegistryError::Corrupt);
     }
@@ -665,6 +665,14 @@ fn restore_v2(
     if stored.maximum_records != configured_maximum {
         return Err(DurableRegistryError::ConfigurationMismatch);
     }
+    Ok((revision, configured_maximum))
+}
+
+fn restore_v2(
+    stored: StoredV2,
+    maximum_records: usize,
+) -> Result<PromptRegistry, DurableRegistryError> {
+    let (revision, configured_maximum) = validate_stored_v2_header(&stored, maximum_records)?;
     let mut factors = BTreeMap::new();
     for stored_factor in stored.factors {
         let factor = decode_factor(stored_factor)?;
@@ -1243,7 +1251,10 @@ struct Store {
 }
 
 impl Store {
-    fn open(directory: &Path) -> Result<(Self, Option<StoredAny>), DurableRegistryError> {
+    fn open(
+        directory: &Path,
+        maximum_records: usize,
+    ) -> Result<(Self, Option<StoredAny>), DurableRegistryError> {
         let root = prepare_directory(directory)?;
         let initialized = entry_exists(&root, "registry.lock")?;
         let lock = open_private(&root, "registry.lock", Access::Create)?;
@@ -1289,7 +1300,8 @@ impl Store {
             3 => {
                 let manifest =
                     serde_json::from_value(value).map_err(|_| DurableRegistryError::Corrupt)?;
-                let (payloads, state) = payloads::PayloadState::hydrate(&store.root, manifest)?;
+                let (payloads, state) =
+                    payloads::PayloadState::hydrate(&store.root, manifest, maximum_records)?;
                 store.payloads = payloads;
                 StoredAny::V2(state)
             }
@@ -2504,6 +2516,21 @@ mod tests {
         assert!(matches!(
             validate_restored(&lifecycle_drift),
             Err(DurableRegistryError::Corrupt)
+        ));
+    }
+
+    #[test]
+    fn storage_v3_checks_record_configuration_before_opening_payloads() {
+        let temporary = tempfile::tempdir().must("tempdir");
+        let root = temporary.path().join("registry-preflight");
+        let registry = DurablePromptRegistry::open_state_dir(&root, 64).must("initialize registry");
+        drop(registry);
+        std::fs::rename(root.join(payloads::FILE_NAME), root.join("saved-payloads"))
+            .must("move payload file away");
+
+        assert!(matches!(
+            DurablePromptRegistry::open_state_dir(&root, 63),
+            Err(DurableRegistryError::ConfigurationMismatch)
         ));
     }
 
