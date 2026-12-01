@@ -1,0 +1,103 @@
+{
+  "schema": "hepta-roundoff-public-native-freeze-v1",
+  "frozen_source_parent": "372e3cd0bb5beeaeb5a1054f26c9351d667973ce",
+  "mathematical_source": "d9a8dcd6394ffe0ea2e5697a24162d164295ec6d",
+  "changes": [
+    "New NATIVE_PROTOCOL.json differs from original DRAFT only in status",
+    "New workflow.FROZEN.yml differs from original DRAFT only in protocol SHA placeholder",
+    "Add root static-review record and this metadata"
+  ],
+  "original_23_files_unchanged": true,
+  "executable_sources": {
+    "Cargo.toml": {
+      "bytes": 294,
+      "sha256": "87973c00b467c8ab889c71ab541388d8f1ef0131db265727305bc724706c82fc"
+    },
+    "Cargo.lock": {
+      "bytes": 320,
+      "sha256": "bc942868e0ac53c5acf7eed7924e49ff417c2752f9c47f298ea45acb828980e6"
+    },
+    "src/lib.rs": {
+      "bytes": 1104,
+      "sha256": "e0ab8365dbc6dd3d15d5879c07d5fc400bd168d46f86a5a102ac91e8d0a932ee"
+    },
+    "src/dyadic.rs": {
+      "bytes": 8985,
+      "sha256": "ab188d8fb058d75084e6c503296b5cdd93466d6ce39eafea97f800673fd7d946"
+    },
+    "src/machine.rs": {
+      "bytes": 5803,
+      "sha256": "f73ea8b5c86b40c7c3c5769ee66f8ce4d0d73d5f688e45abadee3c2bad1827d8"
+    },
+    "src/circuit.rs": {
+      "bytes": 9184,
+      "sha256": "16a688e28935aa6bd2a1fc50a8a9e3ef629ed4cb7f62a26058ab7e7919c958da"
+    },
+    "src/dag.rs": {
+      "bytes": 8509,
+      "sha256": "a461283457e920a007b448c7f2e7ac3854434b245f908f7c85da52d0e1944c60"
+    },
+    "src/lowering.rs": {
+      "bytes": 3210,
+      "sha256": "ea52f2b9eacb0c6df3c63f23b9c1d859f8763655d331abe50d080521618aa066"
+    },
+    "src/controls.rs": {
+      "bytes": 15888,
+      "sha256": "7c74d97c2735a04bdf77797c3f8063efbd297d71d48a1375134aaadfc43a6f85"
+    },
+    "run_official.py": {
+      "bytes": 22721,
+      "sha256": "d7bda90dcc58d97631b201ac8daf7eea513c60d863cab3ad3dc39d91579f9b70"
+    }
+  },
+  "dependency_sources": {
+    "qualification/wsp_homogeneous_belief_circuit_20261201/Cargo.toml": {
+      "bytes": 153,
+      "sha256": "eadc315bdb047ee4bc09fff1aa149616625a585447f827143fd3188577a8ffdc"
+    },
+    "qualification/wsp_homogeneous_belief_circuit_20261201/src/lib.rs": {
+      "bytes": 15255,
+      "sha256": "3c99ebe91d405b7d56ccfdc2954169d63b4d09093203b6dc94e3b0768bcab005"
+    },
+    "qualification/wsp_homogeneous_belief_circuit_20261201/src/rational.rs": {
+      "bytes": 3827,
+      "sha256": "72b6c2e27661731d2a11b524d6f6ee4fd0ab9cd9ca802e3228ebc8ea5874f017"
+    }
+  },
+  "frozen_protocol": {
+    "bytes": 9874,
+    "sha256": "981e1148a5f53792e8d329dbe698d008ec3979fab827d4957505511162ba6d1d"
+  },
+  "frozen_workflow": {
+    "bytes": 1838,
+    "sha256": "85a023e3aaaccd9ceef6e62d56bb9e83efc34c589f75800997f676a218f1c0a7"
+  },
+  "root_review": {
+    "bytes": 1487,
+    "sha256": "c1c6d364c603da266cf0094b96bba6a80bd2d3d3a6fdf048cd5f4a7869a6c57f"
+  },
+  "control_count": 3,
+  "budgets": {
+    "controlled_CPU_seconds": 200,
+    "controlled_wall_seconds": 420,
+    "single_process_address_space_bytes": 2147483648,
+    "setup_single_file_bytes": 1073741824,
+    "build_control_single_file_bytes": 134217728,
+    "artifact_bytes": 16777216
+  },
+  "test_names": [
+    "controls::literal_ops_encoding_max_and_failure_prefix",
+    "controls::strict_gap_near_tie_and_positive_scale",
+    "controls::nonstochastic_global_loss_and_refusals"
+  ],
+  "prior_draft_proposed_workflow_pin": "Still binds the inert original DRAFT template; FREEZE binds the new protocol-specific template. This avoids a circular protocol/workflow content hash.",
+  "automatic_execution_authorized_field": "Remains false: status freeze alone does not grant scheduling. Final root execution GO is separate.",
+  "active_workflow_added": false,
+  "execution_branch_created": false,
+  "workflow_dispatches": 0,
+  "compilations": 0,
+  "controls": 0,
+  "private_inputs": 0,
+  "current_workflow_location": "module-local workflow.FROZEN.yml only",
+  "no_core_or_fixture_changes": true
+}
