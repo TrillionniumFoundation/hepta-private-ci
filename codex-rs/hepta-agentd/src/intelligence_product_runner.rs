@@ -75,7 +75,41 @@ impl AgentdIntelligenceProductRunnerV1 {
         &self,
         composition: &crate::RuntimeComposition,
         request: CanonicalIntelligenceRunRequestV1,
+        inputs: AgentdIntelligenceOwnerInputsV1,
+    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        let generation = composition.agentd_generation;
+        let mut fence_bytes = b"hepta:agentd:objective-fence:v1\0".to_vec();
+        fence_bytes.extend_from_slice(composition.agent_id.as_bytes());
+        fence_bytes.extend_from_slice(&generation.to_be_bytes());
+        fence_bytes.extend_from_slice(&generation.to_be_bytes());
+        let fence = Digest32::of_bytes(&fence_bytes).to_string();
+        self.prepare_with_run_fence(request, inputs, generation, fence)
+            .await
+    }
+
+    /// The signed ObjectiveStart path supplies the previously revalidated durable
+    /// RunStart. Its Running epoch may differ from the daemon's process spawn.
+    pub(crate) async fn prepare_for_run_start(
+        &self,
+        record: &codex_hepta_learning_ledger::RunStartRecordV1,
+        request: CanonicalIntelligenceRunRequestV1,
+        inputs: AgentdIntelligenceOwnerInputsV1,
+    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        self.prepare_with_run_fence(
+            request,
+            inputs,
+            record.snapshot.generation,
+            record.snapshot.fence_digest.to_string(),
+        )
+        .await
+    }
+
+    async fn prepare_with_run_fence(
+        &self,
+        request: CanonicalIntelligenceRunRequestV1,
         mut inputs: AgentdIntelligenceOwnerInputsV1,
+        generation: u64,
+        fence_digest: String,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
         let candidate_ids = request
             .legal_candidates
@@ -93,15 +127,6 @@ impl AgentdIntelligenceProductRunnerV1 {
             return Err(AgentdIntelligenceProductError::CandidateSetMismatch);
         }
 
-        // Freeze the identity of the existing owner, never a new coordinator
-        // or a caller-selected body/model generation. Agentd validates this
-        // fence again at the actual admission and attachment boundary.
-        let generation = composition.agentd_generation;
-        let mut fence_bytes = b"hepta:agentd:objective-fence:v1\0".to_vec();
-        fence_bytes.extend_from_slice(composition.agent_id.as_bytes());
-        fence_bytes.extend_from_slice(&generation.to_be_bytes());
-        fence_bytes.extend_from_slice(&generation.to_be_bytes());
-        let fence_digest = Digest32::of_bytes(&fence_bytes).to_string();
         let snapshot = request.snapshot.clone();
         let timeout_micros = request.budget.total_micros;
         let started_ms = wall_clock_ms()?;
