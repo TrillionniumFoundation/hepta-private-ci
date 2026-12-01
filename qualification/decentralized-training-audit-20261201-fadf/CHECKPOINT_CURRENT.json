@@ -1,8 +1,8 @@
 {
   "schema": "hepta.continuous-audit.checkpoint.v2",
-  "observed_utc": "2026-12-01T20:28:51Z",
-  "user_time_zone": "America/New_York",
-  "prior_checkpoint": "CHECKPOINT_20261201_182256UTC.json",
+  "observed_utc": "2026-12-01T23:00:55Z",
+  "user_time_zone": "Etc/UTC",
+  "prior_checkpoint": "CHECKPOINT_20261201_202851UTC.json",
   "current_report": "CURRENT_FINDINGS.zh-CN.md",
   "all_blockers_closed": false,
   "production_activated": false,
@@ -471,6 +471,116 @@
         "rerun": false,
         "model_executions_basis": "Original outer external_model_calls=0; task_calls remains UNKNOWN and no task-quality or physical-cost proof",
         "followup_source": "Only preflight/custody correction in preparation; no second native/task run"
+      },
+      "fixed_empty_baseline_epoch2": {
+        "source": "aad98e5ba3d79943068a750979c1524b905b2403",
+        "run": 46743927452,
+        "job": 142988297439,
+        "artifact": 15538764461,
+        "qualification_status": "FAILED",
+        "outer_task_calls": "UNKNOWN",
+        "failure_phase_inference": "Original exact unit-file query exit1 with empty output; before CREATE_INTENT/pull/worker in fixed source.",
+        "original_archive": {
+          "bytes": 207234378,
+          "sha256": "5a9b2253cc0c4b84cd36e802900786deb1e74a1df5e89ca4915232bd68025c23",
+          "members": 624,
+          "manifested_members": 623,
+          "selected_git_sources": 35,
+          "full_readback": true
+        },
+        "source_pr": 7910,
+        "evidence_pr": 7916,
+        "evidence_head": "57f84a9866c441052d6c613380005cc492cae169",
+        "first_attachment_save_status": "transfer_failed",
+        "save_retried": false,
+        "original_run_retried": false
+      },
+      "fixed_empty_baseline_epoch3": {
+        "schema": "hepta.official-empty-patch-e3-success-evidence.v1",
+        "source_commit": "733003ac214179b8098b8948dcf67ae7503e2542",
+        "source_tree": "6d7d94c0c8ee54b80dfcdbb4e2e78c090b983ef6",
+        "source_pr": 7914,
+        "run": 46751880865,
+        "attempt": 1,
+        "job": 143016940662,
+        "artifact": 15544087180,
+        "original_archive": {
+          "bytes": 212652690,
+          "sha256": "356e1050a9aab2b21992d8109391c61ec33a8815f5aac51f7ee321abbe5d9af8",
+          "members": 1049,
+          "manifested_members": 1048,
+          "file_id": "file_00000000032881f58921817f94709f28",
+          "library_file_id": "libfile_fde3_f-f3e4efeee6d481919a0ef6c7401bab68_2a707b49f4e88191b36ca8a6f555e3a2",
+          "current_version_number": 0,
+          "save_status": "succeeded",
+          "duplicate_uploads": 0
+        },
+        "qualification_status": "EMPTY_PATCH_HARNESS_QUALIFIED_NO_MODEL_OR_LEARNING_CLAIM",
+        "physical_row": 1957,
+        "instance_id": "project-monai__monai-3837",
+        "task_attempts": 1,
+        "named_tests": 46,
+        "F2P_actual_failed": 10,
+        "P2P_actual_passed": 36,
+        "resolved": false,
+        "candidate_patch_bytes": 0,
+        "model_calls": 0,
+        "training": 0,
+        "adoption": 0,
+        "payment": 0,
+        "scientific_admission": "BLOCKED",
+        "readback": {
+          "selected_git_source_files": 36,
+          "official_source_files": 97,
+          "fixed_wheels": 53,
+          "original_installed_payload_hash_observations": 6682,
+          "actual_installed_scripts_retained": 4,
+          "observed_code_paths": 1529,
+          "retained_host_runtime_files": 510,
+          "all_original_members_and_manifest_verified": true,
+          "raw_full_report": {
+            "bytes": 27718,
+            "sha256": "3c9d69122dd1ba7f895b1d657f3fa58e7805529fa104a3f8ce1c164c36c0e57d",
+            "git_blob": "544aacc75c0ef60a4f42d4d49ce92efa749636fd"
+          },
+          "reader_errors_retained": [
+            "V1 incorrectly assumed all12 inherited files mode100644; actual check_blob_size mode100755",
+            "V2 incorrectly required wheel shebang bytes for the four originally verified pip-transformed installed scripts"
+          ],
+          "scope": "V3 verifies fixed raw identities and original observations; no archived code is imported or executed."
+        },
+        "costs": {
+          "driver_wall_ns": 194764605950,
+          "driver_self_cpu_ns": 2663835576,
+          "outer_waited_child_cpu_ns": 16186242000,
+          "pull_wall_ns": 147334891610,
+          "official_bash_eval_seconds": 6.993498086929321,
+          "pytest_reported_seconds": 3.1,
+          "owned_parent_cgroup_cpu_delta_usec": {
+            "usage_usec": 7758991,
+            "user_usec": 5626188,
+            "system_usec": 2132803
+          },
+          "scope": "Outer command wait4 includes descendant supervisor/worker CPU; nested spans must not be added again. Owned parent includes startup, inspection execs, evaluation and cleanup.",
+          "daemon_cpu": "UNKNOWN",
+          "pull_wire_bytes_and_internal_retries": "UNKNOWN",
+          "full_physical_cost_verified": false
+        },
+        "new_task_or_native_executions_by_evidence_packaging": 0,
+        "original_source_preparation": {
+          "bytes": 11350,
+          "sha256": "a72fabc7dc5a5dd5bddaa4134f7f9869dde55bf12fbe3b3850fb16838d30aa08",
+          "git_blob": "089565c09dbdc7da07f8eb13cf5a8c81c5f44c31"
+        },
+        "project_formatter_scope": "Final evidence integration formatting is performed by the owning audit; archived preparation and readback executions are historical originals."
+      },
+      "controlled_empty_task_attempts_successfully_observed": 1,
+      "external_model_calls_in_empty_baselines": 0,
+      "science_admission_unchanged": {
+        "admitted_tasks": 0,
+        "development_panel_tasks_exposed": 11,
+        "old_consumed_final_reused": false,
+        "fresh_learning_tasks_executed": 0
       }
     },
     "platform_originals": {
@@ -1279,6 +1389,415 @@
       "original_D2_commit_disposition": "UNKNOWN",
       "proposed_epoch3": "Linux source preparation on d124; no run or result claimed at this checkpoint",
       "authority": "No new Memory/Replay/training/adoption/reward authority"
+    },
+    "dev_native_owner_worker_epoch3": {
+      "source": "31df130de5c5244cff52ffc1c8f8b22b59f30b6e",
+      "run": 46738735141,
+      "job": 142969669362,
+      "ordinary_passed": 1227,
+      "ordinary_failed": 0,
+      "ignored": 18,
+      "required": 31,
+      "explicit_parent0": "PASS",
+      "explicit_parent1": "FAIL",
+      "explicit_parents2_and3": "NOT_REACHED",
+      "fix_and_final_fmt": "NOT_REACHED",
+      "diagnostic_scope": "Bounded copied-database and owner-state observations, no retained raw signed reply/current-cut.",
+      "second_input": {
+        "cold_active_database_source_rows": 1,
+        "cold_active_memory_rows": 1,
+        "cold_active_kg_rows": 0,
+        "record_revision": 1,
+        "record_admission": "ProvisionalAgentPrivate",
+        "owner_state": "PendingRememberNativeRecord",
+        "owner_revision": 4,
+        "last_ack": "bootstrap only",
+        "current_write_ack_observed": false
+      },
+      "first_stage": "before_begin.host_state",
+      "second_stage": "after_memory_return.generation",
+      "D2_commit_outcome": "UNCHANGED_UNKNOWN",
+      "evidence_pr": 7912,
+      "preparation_evidence_pr": 7915,
+      "original_archive_bytes": 2764774,
+      "selected_source_files": 553,
+      "source_scope": "This D3 observation does not retroactively resolve old UNKNOWN writes or grant replay/learning authority."
+    },
+    "dev_native_owner_worker_epoch4": {
+      "schema": "hepta.dev-native-owner-d4-terminal-evidence.v1",
+      "source_commit": "002ffead5afa110419d3e429c565112c8ceb5ab8",
+      "source_tree": "0543c0a339045702988004cc4662962375ac10fd",
+      "product_source": "9c9b6809f337415c0511d1b69ef7df42ce6d257b",
+      "source_pr": 7911,
+      "qualification_pr": 7913,
+      "run": 46751094911,
+      "attempt": 1,
+      "job": 143014114357,
+      "artifact": 15543908204,
+      "original_zip": {
+        "bytes": 2866073,
+        "sha256": "e6dd1e4ba2e49a097c6aacf3f01b90d2e99d0c3c88ffce1ba5d09edd7ea9cea8",
+        "git_blob": "bf229a3126df475ea933a6d3e8a6d33e6ba1f002"
+      },
+      "actual_qualification_status": "FAILED",
+      "actual_readback_status": "PASSED",
+      "ordinary": {
+        "active": 1230,
+        "passed": 1229,
+        "failed": 1,
+        "original_ignored": 18,
+        "required_passed": 33,
+        "required_failed": 1
+      },
+      "explicit_parents_executed": 0,
+      "fix_and_final_fmt_reached": false,
+      "manifest_files": 595,
+      "zip_members": 598,
+      "selected_raw_git_sources": 561,
+      "pins": 84,
+      "source_expectation_provenance": "Derived from the prior fixed selected-source Git input and independently checked complete product/qualifier Git-tree deltas; not represented as a new API response.",
+      "frozen_binary_identities_unchanged_after_failed_full_suite": 49,
+      "retained_issuer_bytes": 510480,
+      "other_executable_bytes_retained": false,
+      "reader": {
+        "bytes": 18312,
+        "sha256": "b72877e897640611dbdcfcc839b24cce35805999097161fbbd709d92665f596e",
+        "git_blob": "07cdbf4f9741303570a464f079b7379e2f089d95"
+      },
+      "raw_readback": {
+        "bytes": 17348,
+        "sha256": "e7e7a74cb4efb89dc88a732b1b47b3001cf53b9ff006928112f80de43256d027",
+        "git_blob": "ba76ce9a3da82de13eea843d724890ad479aabd1"
+      },
+      "raw_full_job_log": {
+        "bytes": 147829,
+        "sha256": "2d1eb9a5c14e31b58b8dfe1ef7589ce4df0938afafe81ef72bbf726e6090dac6",
+        "git_blob": "319c157e3eff8cbc8989c526ded00f9c87b692f9"
+      },
+      "network_reader_process": {
+        "host": "mac",
+        "job": "1a233aa456c-50d7-a26",
+        "state": "succeeded",
+        "exit_code": 0,
+        "purpose": "fixed artifact only"
+      },
+      "new_native_executions": 0,
+      "new_model_executions": 0,
+      "integration_scope": "Prepared paths for the existing audit branch; no new evidence-only workflow or native retry.",
+      "project_formatter_scope": "This final integration file set is pending the owning audit branch gates; the retained D4 qualifier format capsule is a separate historical seven-path preparation.",
+      "limitations": [
+        "Linux artifact only; other platform and historical failures remain separate.",
+        "No archived code, model, native test or Memory write is executed by this reader.",
+        "Source scope is 561 selected raw files, not the whole repository dependency closure.",
+        "JUnit retains the generic Unknown error; a generation-mismatch cause is a separate fixed-source analysis, not an inner error observed here.",
+        "The four separate-owner parents did not run. This epoch does not establish their Memory writes or ACK outcomes.",
+        "The other receipt-rejection ordinary test passed, but the old shared mock envelope can reject before inner receipt validation; that pass alone does not establish those inner rejection paths."
+      ]
+    },
+    "dev_native_owner_worker_epoch5": {
+      "product": "74acb7ea4160a3d13d2a85880b61de6385626048",
+      "product_tree": "ca6852c0020ac7ef4c29ca71df425a39d5b6ba2b",
+      "source_pr": 7919,
+      "source_delta": {
+        "files": 1,
+        "additions": 4,
+        "deletions": 1
+      },
+      "qualification_pr": 7920,
+      "source": "6d9b4a0b8befbb2a09d0377b0fc9744534a09125",
+      "tree": "1895e477c9ec08ec0771a3b204abb1bdc5175301",
+      "run": 46761523135,
+      "attempt": 1,
+      "job": 143051074235,
+      "status": "completed",
+      "conclusion": "failure",
+      "observed_utc": "2026-12-01T23:00:55Z",
+      "run_updated_utc": "2026-12-01T22:56:25Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fetch the exact formatter baseline without persisting credentials",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install the repository DotSlash formatter launcher",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Exercise the unchanged owned temporary-root controls",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Check pure inventory and report controls",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run seven complete packages then four exact privileged parents",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Retain complete original failures, JUnit, identities, and cleanup",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "gates": {
+        "packages": 7,
+        "required": 34,
+        "original_ignored": 18,
+        "explicit_parents": 4,
+        "report_controls": 39,
+        "command_timeout_seconds": 2700,
+        "job_minutes": 90,
+        "native_retries": 0
+      },
+      "runner_blob_identical_to_D4": "e20069302348ffaa02a12d363a0de4ecc9d03f36",
+      "pin_count": 91,
+      "old_pin_paths_retained": 84,
+      "expected_selected_sources": 568,
+      "expected_source_count_is_native_observation": false,
+      "ordinary_junit_result": "PENDING_INDEPENDENT_ARTIFACT_READBACK",
+      "ordinary_full_job_log_result": {
+        "active": 1230,
+        "passed": 1230,
+        "failed": 0,
+        "original_skipped": 18,
+        "nextest_seconds": 126.399
+      },
+      "explicit_parent_outcomes": [
+        "PASS",
+        "FAIL",
+        "NOT_REACHED",
+        "NOT_REACHED"
+      ],
+      "parent1_actual_error": "agentd protocol error: agentd rejected request (request_rejected): invalid agentd configuration: context requires a 1..2048 byte query and a 1..4 result limit",
+      "complete_artifact_readback": "IN_PROGRESS_ON_ORIGINAL_SINGLE_DOWNLOAD",
+      "fix_and_final_fmt": "NOT_REACHED",
+      "raw_full_job_log": {
+        "bytes": 151417,
+        "sha256": "3731b1b76d5a3ae19e0d722c66ae45beb1c40d674f4b49357ddf33d59e292c3f",
+        "git_blob": "75a96bb625aaeff5987ffd042b2a201fdaf117cb"
+      },
+      "repair_scope": "Only a fixture request-limit correction is being prepared; all four parent call sites are being reviewed before the next source epoch. No new native run has been started.",
+      "manual_dispatch": false,
+      "old_run_retried": false,
+      "unknown_write_reissued": false,
+      "source_preparation_zip": {
+        "bytes": 65019,
+        "sha256": "8bcfdebcc410adaeda0b4ea6dbec9ce305016001be575040067d7c70cdc0ede4",
+        "git_blob": "932c7477c79cb964fbec1882d2e6cc1c16ceb535",
+        "members": 70,
+        "manifested_members": 69
+      },
+      "scope": "One failed Linux source epoch, all original execution gates retained. Complete ordinary-package success is supported by the raw job log; the entire four-parent gate is not passed."
+    },
+    "fresh_cell_edge_science_proposal": {
+      "pr": 7918,
+      "head": "2fa9c868f7c769de8b407d03d9eb44aacc47e09c",
+      "tree": "eb00f75e47b50abef67d9d7755939677cece0480",
+      "proposal_only": true,
+      "original_null_bindings": 20,
+      "new_bound_inputs": 0,
+      "admitted_samples": 0,
+      "authority": "DENY_ALL",
+      "maximum_training_rows_proposed": 256,
+      "maximum_fixed_features_proposed": 64,
+      "trainable_outputs_proposed": 3,
+      "maximum_fit_calls_proposed": 44,
+      "fixed_feature_flat_parity_expected": true,
+      "partition_backend": "NOT_IMPLEMENTED",
+      "statistics_scope": "Future paired source-group test requires real independent groups and exchangeability; filled metadata alone cannot establish either.",
+      "preparation_zip": {
+        "bytes": 207660,
+        "sha256": "da22f0d3804b96865abb2da7ba9a8f19254f34f5af41da9279b8f2f452b246dc",
+        "git_blob": "73ca6251bf74d34558185bea547e9dd79edc1dda",
+        "members": 133,
+        "manifested_members": 132
+      }
+    },
+    "visible_input_two_declarations_adapter": {
+      "source_pr": 7921,
+      "source_head": "1f89fb0e918298a60e4e619244a67627a226a16d",
+      "controls_pr": 7922,
+      "complete_head": "c9e15507ba63b72b573f05d3ad4be8eeb2daf379",
+      "complete_tree": "9ea6849f4208b52e98355ca73a026e5bde882508",
+      "handwritten_lines": [358, 489],
+      "original_schema_controls_passed": 7,
+      "original_binding_controls_passed": 29,
+      "initial_new_controls": {
+        "passed": 27,
+        "failed": 0
+      },
+      "strengthened_before_fix": {
+        "passed": 27,
+        "failed": 2
+      },
+      "strengthened_after_fix": {
+        "passed": 29,
+        "failed": 0
+      },
+      "actual_pure_control_scope": "Authored fixtures; BOM exact UTF-8 and per-value UTF-8 byte bound failures retained and fixed.",
+      "numerical_features_generated": 0,
+      "producer_authenticated": false,
+      "label_truth_verified": false,
+      "physical_costs_verified": false,
+      "admitted_samples": 0,
+      "authority": "DENY_ALL",
+      "new_model_task_native_executions": 0,
+      "preparation_zip": {
+        "bytes": 113174,
+        "sha256": "702a0c1cf08a99389793eb2e9b1630b5947d42f6dcda7bba837d75c70674d756",
+        "git_blob": "1382951722624a4039a10e82d6d99936fe28e137",
+        "members": 135,
+        "manifested_members": 134
+      },
+      "limitations": [
+        "Supplied decoded rows and raw source relationship not independently authenticated",
+        "Distinct recipe/operation declarations do not establish independent producers",
+        "Reports remain unparsed declarations",
+        "UNKNOWN has no numeric target",
+        "Visible text digest is not a Q24 feature-vector input_digest"
+      ]
+    },
+    "external_agent_reference": {
+      "schema": "hepta.external-agent-reference-source.v1",
+      "repository": "microsoft/agent-lightning",
+      "commit": "6d7f272806d0f210f6c98b32081adeccdeb343f7",
+      "tree": "75952809276531f0d9e2c9551842df313da581fd",
+      "commit_time": "2026-11-26T06:47:21Z",
+      "executed": false,
+      "imported_into_hepta": false,
+      "files": [
+        {
+          "path": "agentlightning/server/proxy.py",
+          "bytes": 10683,
+          "git_blob": "61910e770d3ef90c4c80347a5a530c691457faed",
+          "sha256": "6fc6ff8478584c91ed2de08e2e7bb874764441698e1f32ff294ca81c5341baa4"
+        },
+        {
+          "path": "agentlightning/server/routes/proxy.py",
+          "bytes": 5994,
+          "git_blob": "9e70b731d3824ad1e32c93bbf0d017f3ef36f758",
+          "sha256": "41892d89e1da4ff8af9cf3bc05505b26a4073a395a0b67c2fa65bc024701831f"
+        },
+        {
+          "path": "agentlightning/config/server.yaml",
+          "bytes": 393,
+          "git_blob": "808ff9dec9d0cb4bf16c4f1cc39d7924232aa950",
+          "sha256": "7ae4a28e6e19da31cd51d6f3ecfd9148b2bbd11b5b9dac8a73f554c1a140eda4"
+        },
+        {
+          "path": "docs/20-trainer-configuration.md",
+          "bytes": 12619,
+          "git_blob": "acb491fdef8f0e89ac863dc3386cbdac3fc8c6cd",
+          "sha256": "2cda85f56e1c72afaca793cd56c4ddea0cdf46d361df02717662b3602bec5fea"
+        },
+        {
+          "path": "agentlightning/schemas.py",
+          "bytes": 5280,
+          "git_blob": "1b045a4aaa9ff0f8ceee6b2d528da4f517dab98e",
+          "sha256": "7bb7eafaba1af249668592042a5de7a0dea191a6dd3160383b8a723ffb15c674"
+        },
+        {
+          "path": "agentlightning/server/routes/events.py",
+          "bytes": 9618,
+          "git_blob": "35faab72adb2efefa9267b2c46b5de4724e74dc6",
+          "sha256": "ae2d9fccef015136267164b8d2fd883a9b11aac062f94f82896ccc11433d0cb6"
+        },
+        {
+          "path": "agentlightning/server/store.py",
+          "bytes": 598,
+          "git_blob": "fcdb3a9f8c7a26aabce1d0949c9d866669c5b782",
+          "sha256": "685c500977a9dfbea2fc1836139a73fd2752082739008ecda8842871ccc44efd"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1046,
+          "git_blob": "72dc60d84b692387206266939bc34656bcba1e15",
+          "sha256": "8f71659370c5268d9a1dc962a46232540e8fca63462586d8efaa95aab492a208"
+        }
+      ],
+      "findings_scope": "Fixed Microsoft Agent Lightning v1 source-only audit: gateway modifies model/sampling, rejects streaming, retries up to6 without complete individual-attempt metering, accepts caller events in memory; no Hepta integration or execution."
+    },
+    "online_ridge_source_audit": {
+      "source": "e6325ee1040e3ada1a5424e502e4b840edb8b941",
+      "ridge_blob": "2cfb141575b66b2def5d7779d38adc9c28a8cb03",
+      "solver_blob": "908c1139c2ea63806400596bea9eb122740a37ca",
+      "update_owner_blob": "f986fb28602866549baf89d28e77a54ef0b1d814",
+      "persistent_online_RLS_state": "NOT_IMPLEMENTED_IN_THE_AUDITED_FIXED_PATH",
+      "current_scope": "Each admitted dataset is one bounded full Gram/RHS+Cholesky+full inverse/residual diagnostic attempt; uncertainty/abstain frozen.",
+      "fixed_coordinate_and_prior_required_for_simple_statistic_reuse": true,
+      "new_numerical_or_speed_experiment": false,
+      "partition_bound_inference": "Under original |feature|,|weight|,|bias|<=2^27 and D<=4096, every affine accumulation prefix is bounded by2^51+4096*2^54<2^67 within i128. Original final Q24 range and all binding gates remain necessary.",
+      "partition_backend_implemented": false,
+      "remote_execution_or_speed_proven": false
+    },
+    "native_attempt_denominator_and_recovery_source_findings": {
+      "source": "9c9b6809f337415c0511d1b69ef7df42ce6d257b",
+      "native_control_blob": "d92b748a22b19046465bcfe0b4fd9f58cc0c09fa",
+      "native_run_control_blob": "3fa347b310b5f00655d8ae0f0d83679763de0732",
+      "native_app_server_blob": "90998728547a032414dedbaba4fc5bc143badf21",
+      "durable_scope": "Eight native event classes for admitted/reserved requests; same owner journal uses flush and sync_all.",
+      "excluded_from_current_schema": [
+        "Rejections before reserve",
+        "Provider-internal HTTP attempts",
+        "Input/cached-token usage",
+        "Per-attempt CPU/wall/billing totals"
+      ],
+      "usage_scope": "Client-observed output-token counters, not provider billing or complete cost.",
+      "recovery_findings": [
+        "reconcile_existing resets prior Some usage toNone, conflicting with unchanged core monotonicity gate",
+        "reconciliation also fails to carry irreversible Lost owner or earlier cancellation/timeout boundary history"
+      ],
+      "evidence_level": "Exact-source analysis, not a completed native reproduction",
+      "repair_status": "SOURCE_CANDIDATE_IN_PREPARATION",
+      "new_native_tests_run": 0,
+      "production_core_gate_weakened": false,
+      "new_capture_or_replay_authority": false
     }
   },
   "chain": {
@@ -1500,14 +2019,14 @@
     }
   ],
   "active_implementation_paths": [
-    "Qualify published safe D failure stages and failure-only observations on a new exact source; retain original seven packages/four parents/deadlines; original D2 commit disposition UNKNOWN",
-    "Resolve actual owner serialization failure before claiming one live Worker turn through separate-UID owner and Agentd into cold Memory; new Worker positive parent not run",
-    "Resolve first empty-patch harness owner.start failure from original trace; retain raw UNKNOWN task_calls separately from pre-worker phase inference and both inner/outer failures",
-    "Keep completed Chain38/doc/clippy and evidence-only publication scopes distinct; new Chain native/M12/pressure paused; no Chain operation in this report refresh",
-    "Freeze fresh source-separated semantic learning protocol with untouched future quality/retention and matched flat/ensemble baselines before training",
-    "Prove future usefulness, physical cost provenance and consumer use independently before learning reward or activation"
+    "Independently read back the sole failed D5 native run and correct the fixed-source context fixture result limit; audit all four parent call sites before another epoch. Retain every original failure and UNKNOWN.",
+    "Prepare a narrow same-turn reconciliation history repair; preserve observed usage/Lost/cancel/timeout, keep core identity/monotonicity and no-replay/no-fresh-capture gates.",
+    "Build strict complete named-test observation relations beyond the existing unparsed two-declaration adapter; keep owner authentication and scientific admission separate.",
+    "Keep the e3 fixed empty-baseline success and its scoped cgroup/host costs distinct from producer/model/learning truth; preserve e1/e2 failures.",
+    "Implement and test the proposed fair fixed-feature/partition comparisons only after real encoding, producer, cost and untouched evaluation inputs are bound.",
+    "Preserve completed Chain38/doc/clippy scope and existing pause of new Chain native/M12/pressure; no Chain operations in this refresh."
   ],
-  "coverage_note": "Whole-tree inventories and selected semantic audits/qualified package scopes. D1 build101 failures retained. D2 ordinary seven-package suites passed on Linux/Intel but both failed real-owner write parent; remaining parents/fix/fmt not reached. First empty-patch harness failed before worker by trace/source inference; raw task_calls UNKNOWN. No assertion of whole-repository semantic proof or scientific blocker closure.",
+  "coverage_note": "Whole-tree inventories and selected semantic audits/qualified package scopes. D3 ordinary1227 PASS/18 ignored; owner parent failed with bounded stored-row/no-ACK diagnostics. D4 ordinary1229 PASS/1 FAIL/18 ignored; all4 explicit parents not reached. D5 original full job log records ordinary1230 PASS/18 skipped; parent0 PASS, parent1 FAIL at context result-limit validation, parents2/3 NOT_REACHED. Official empty-patch e3 completed one controlled task with exact46 outcomes; model/training/adoption/payment zero. No whole-repository semantic-proof or scientific-closure claim.",
   "audit_branch_gates": {
     "source": "dba3f8671354c30703cfd79ed17f300254be034c",
     "architecture": {
@@ -1545,7 +2064,7 @@
     "observation_scope": "Historical dba3f gate observations retained; no rerun or new qualification by this report refresh."
   },
   "main_sources_rechecked_during_checkpoint": false,
-  "report_source_base": "62d91c287c92f95ebe114201269567f7222f4f23",
+  "report_source_base": "80651ee35a42f81bafd6133c25a3eb4e7bbdc75c",
   "historical_main_sources_readback": {
     "hepta": "7898157a33d95e552891c40e203448f961e08129",
     "chain": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
@@ -1553,12 +2072,23 @@
     "force": false,
     "main_merge": false
   },
-  "main_sources_refresh_scope": "Prior checkpoint main observations retain their original time; this refresh performs no Chain operation and does not re-read either main.",
+  "main_sources_refresh_scope": "Prior main observations retain original observation time; this refresh makes no Chain request or write, and does not query either main.",
   "refresh_scientific_scope": {
-    "B01_through_B13": "UNCHANGED_FROM_PREVIOUS_CHECKPOINT; no new scientific closure",
+    "B01_through_B13": "Overall scientific statuses unchanged; controlled empty-baseline integration advanced, not independent learning/usefulness/foundation-model closure.",
     "consumed_final": "UNCHANGED_CONSUMED",
     "retention_failure": "UNCHANGED",
     "CG_PCG_speed_claim": "UNCHANGED_SCOPED; no new training experiment",
     "new_model_or_scientific_run_by_report_refresh": false
+  },
+  "current_evidence_integration": {
+    "D4_directory": "qualification/dev-native-owner-d4-terminal-20261201-fadf",
+    "D4_exact_files": 13,
+    "e3_directory": "qualification/official-empty-patch-e3-success-20261201-fadf",
+    "e3_large_original_saved_once": true,
+    "e3_large_original_duplicated_into_git": false,
+    "allowlist_change": "One exact original D4 ZIP path/sha; default512000 and checker unchanged.",
+    "current_audit_source_tree_entries": 13027,
+    "current_audit_source_tree_truncated": false,
+    "format_scope": "This candidate integration is pending its own original scoped formatter and explicit document checks at checkpoint construction."
   }
 }

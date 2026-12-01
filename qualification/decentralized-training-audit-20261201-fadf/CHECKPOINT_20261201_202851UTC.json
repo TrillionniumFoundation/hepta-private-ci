@@ -1,0 +1,1564 @@
+{
+  "schema": "hepta.continuous-audit.checkpoint.v2",
+  "observed_utc": "2026-12-01T20:28:51Z",
+  "user_time_zone": "America/New_York",
+  "prior_checkpoint": "CHECKPOINT_20261201_182256UTC.json",
+  "current_report": "CURRENT_FINDINGS.zh-CN.md",
+  "all_blockers_closed": false,
+  "production_activated": false,
+  "adoption": false,
+  "reward": false,
+  "new_automations_created": false,
+  "elapsed_20_hours_claimed": false,
+  "main_sources": {
+    "hepta": "7898157a33d95e552891c40e203448f961e08129",
+    "chain": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88"
+  },
+  "main_sources_observed_utc": "2026-12-01T18:09:13Z",
+  "main_integration_by_this_audit": false,
+  "hepta": {
+    "native_replay": {
+      "product": "9a80492efa038559d6817d8f428cb0039046f550",
+      "qualifier": "a44195e1607861c9b406a06915d5387dca975fdc",
+      "run": 46611617062,
+      "ubuntu_job": 142518018961,
+      "ubuntu": {
+        "passed": 1202,
+        "failed": 0,
+        "skipped": 13,
+        "required_cases": 5
+      },
+      "mac_original_job": 142518019334,
+      "mac_single_retry_job": 142548696260,
+      "mac_retry_status": "cancelled before runner acquisition;0steps",
+      "frozen_issuer_bytes_retained": true,
+      "codex_binary_bytes_retained": false,
+      "readback": "native-replay-46611617062/ubuntu-24.04/README.md"
+    },
+    "native_cli_capture": {
+      "source": "f9d48a34f061b4c524fccd2bc826797c47eb7c9d",
+      "physical_product": "8e58ace3d2ee57be12afee80e8b497da65fb0f48",
+      "qualifier": "667c4f0f7e91c7357901d6abe7963979b98809c0",
+      "run": 46631150649,
+      "ubuntu_job": 142585715083,
+      "passed": 1203,
+      "failed": 4,
+      "skipped": 13,
+      "status": "first-epoch native fixtures failed; original failures retained",
+      "mac_job": 142585715468,
+      "mac_status": "cancelled",
+      "ordinary_memory_bootstrap": "not integrated",
+      "export_restores_live_capability": false,
+      "default_capture_enabled": false,
+      "original_failure_readback": "native-cli-failure-46631150649/README.md",
+      "mac_reason": "Official hosted-runner acquisition failure and macOS ARM capacity notice;0runner0steps",
+      "corrected_source": "e959d3ae71f4443531784177347c71d1b2a5120d",
+      "corrected_product": "a468dec1a7b91e39c82b82f989c292853ce87294",
+      "corrected_qualifier": "2a27cc6eb7a8b42d4553437f54fe6f455398893a",
+      "corrected_run": 46636965034,
+      "corrected_ubuntu_job": 142605915095,
+      "corrected_mac_job": 142605915375,
+      "corrected_status": "Linux scoped qualification and independent complete original artifact readback PASSED; Mac cancelled before runner/steps with cause UNKNOWN, no retry.",
+      "corrected_passed": 1207,
+      "corrected_failed": 0,
+      "corrected_skipped": 13,
+      "corrected_retries": 0,
+      "corrected_mac_runner_id": 0,
+      "corrected_mac_steps": 0,
+      "corrected_artifact_readback": "PASSED",
+      "corrected_artifact_id": 15485605631,
+      "corrected_artifact_sha256": "24dbe67c4c62a24236579e01bde94000c322f9638158be72a1285b35e972fd52",
+      "corrected_evidence": "native-cli-success-46636965034/README.md",
+      "corrected_source_blobs_checked": 506,
+      "corrected_required_cases_passed": 10,
+      "corrected_zip_members": 40,
+      "corrected_manifest_members": 38,
+      "corrected_mac_reason": "UNKNOWN; annotation read403 preserved; prior epoch capacity diagnosis not substituted",
+      "root_independent_decoded_log_bytes": 160091
+    },
+    "lifecycle": {
+      "source": "614b164786086fe217afb1135aa804972b078704",
+      "engineering_job": 142577394083,
+      "engineering_passed": 243,
+      "python_controls_passed": 3,
+      "examples_built": 3,
+      "examples_executed": 0,
+      "study_job": 142577393436,
+      "study_exit": 3,
+      "kernel_job": 142577393585,
+      "router_job": 142577393508,
+      "each_router_candidates": 56,
+      "each_router_eligible": 0,
+      "saved_predictions_independently_recounted": 71680,
+      "final_loaded_or_scored": false,
+      "distinct_selected_source_files": 131,
+      "blob_job": 142577725196,
+      "blob_status": "Fence setup failed before checkout/checker",
+      "all_checks_passed": false,
+      "readback": "lifecycle-614/README.md"
+    },
+    "cell": {
+      "nonlinear_edge_passed": 250,
+      "selector_passed": 257,
+      "independent_flat_passed": 259,
+      "flat_qualification_run": 46613402181,
+      "flat_qualification_job": 142524114054,
+      "flat_control_count": 13,
+      "flat_qa_source": "dbf79fa50e2f21f753a9b5b008b7f39a93abde07",
+      "independent_organization_superiority": false,
+      "evidence_pr": 7830
+    },
+    "public_tasks": {
+      "source_revision": "bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb",
+      "sft_revision": "4aaa5a4a4b5861f4799d2336908760c190ac3b17",
+      "downloaded_bytes": 54023882,
+      "tasks": 2438,
+      "trajectories": 491,
+      "unique_join_trajectories": 487,
+      "distinct_joined_tasks": 290,
+      "ambiguous_rows": [135, 186, 254, 312],
+      "task_schema_valid": 2228,
+      "task_schema_empty_pass_to_pass": 210,
+      "admitted_tasks": 0,
+      "model_task_executions": "UNKNOWN; preserve first harness outer task_calls separately from phase-derived pre-worker failure",
+      "semantic_encoder": "UNKNOWN",
+      "independent_future_retention_panel": "UNKNOWN",
+      "stages": [
+        {
+          "stage": "A",
+          "pr": 7845,
+          "commit": "832fce9cf78d94fa1772aefbbc77dadbd6b14e55"
+        },
+        {
+          "stage": "B",
+          "pr": 7846,
+          "commit": "08131400f9d37a9788cb040a459c7f1959a2569e"
+        },
+        {
+          "stage": "C",
+          "pr": 7847,
+          "commit": "745c4e3416c5ec657407b7ef1579a9798ecbc1d8"
+        },
+        {
+          "stage": "D",
+          "pr": 7848,
+          "commit": "8ebf10f54a8675d5b361bf4ddb508831fbcdf9ac"
+        }
+      ],
+      "binding_schema_controls": {
+        "baseline_pass": 24,
+        "baseline_fail": 5,
+        "corrected_pass": 29,
+        "corrected_fail": 0,
+        "schema_pass": 7,
+        "model_executions": 0,
+        "admitted_tasks": 0,
+        "original_zip_bytes": 484874,
+        "original_zip_sha256": "edaa7314839f5d7c1be42b358c28a3235ef0f829cc9d0fd7fd006e73a274c13c",
+        "root_independent_manifest_check": "34 members/33 entries/all source copies and 5 publication files match"
+      },
+      "source_ci": {
+        "run": 46638719547,
+        "source_head_job": 142611949001,
+        "status": "FAILED_V8_DOWNLOAD_BEFORE_NATIVE",
+        "base_merge_job": 142611949468,
+        "base_merge_status": "SUCCESS_WITH_NATIVE_STEPS_SKIPPED",
+        "retry_requested": false
+      },
+      "official_test_spec_gap": "Eleven original TestSpec calls qualified in their own epoch. First fixed empty-patch harness failed at owner.start before creation/pull/worker by trace/source inference; original outer task_calls UNKNOWN. No task-quality qualification.",
+      "official_preparation": {
+        "qualifier": "3895484ca2847dffb847930262195177def8f476",
+        "run": 46652107639,
+        "job": 142658721830,
+        "status": "PASS",
+        "reader_commit": "f2b6c8e98cc8546ccefd67953f6bd576b030c7de",
+        "evidence_commit": "ac59a0e467bd3c66084eed2ef7cbb753068074da",
+        "original_failed_workflow_run": 46651120820,
+        "original_failed_workflow_jobs": 0,
+        "artifact": {
+          "id": 15489694767,
+          "bytes": 4409266,
+          "sha256": "980e35cee77b0d96641be30931c70e235971affa4d22989aafe30319ee8a2f9e",
+          "git_blob": "8d1371d6c31fee83f58871614360e61565ff2352",
+          "members": 239,
+          "manifest_entries": 238
+        },
+        "actual_http_requests": 65,
+        "actual_downloaded_body_bytes": 48358653,
+        "official_source_files": 97,
+        "fixed_panel_rows": 11,
+        "future_wheel_count": 53,
+        "future_wheel_bytes": 87765809,
+        "wheels_downloaded": 0,
+        "original_function_calls": 0,
+        "model_or_task_executions": 0,
+        "independent_readback": "PASS; all bytes and selected source identities"
+      },
+      "official_generation_epoch1": {
+        "qualifier": "01e2443c7c5cc826c26dac862640ebbe3aac9d76",
+        "run": 46661064588,
+        "job": 142690416966,
+        "status": "FAILED",
+        "stage": "verify-installed-payloads",
+        "failure": "unsupported wheel installation transform: dill-0.3.8.data/scripts/get_gprof",
+        "downloaded_and_installed_wheels": 53,
+        "raw_wheel_bytes": 87765809,
+        "completed_verified_packages_before_failure": 10,
+        "completed_payload_files_before_failure": 444,
+        "pip_bootstrap": "24.3.1 bundled wheel matched fixed downloaded wheel before venv execution",
+        "fixed_rows": 11,
+        "original_function_calls": 0,
+        "rows_not_called": 11,
+        "model_or_task_executions": 0,
+        "docker_execution": 0,
+        "original_evidence_artifact": {
+          "id": 15493444502,
+          "bytes": 16686041,
+          "sha256": "9777c378c5428251256e81aebaca83abdd5db770b674229754ed5293e9fc50bd"
+        },
+        "original_wheels_artifact": {
+          "id": 15494232309,
+          "bytes": 86671097,
+          "sha256": "82e232aa055d0710e57d57a5bd8aff793540d4bbfe10837143d1ea68aba0178c"
+        },
+        "original_evidence_readback": {
+          "job": "1a231eba6d1-50d7-284",
+          "status": "PASS",
+          "members": 190,
+          "manifest_entries": 189,
+          "source_files": 32,
+          "first_download": "HTTP403; cause UNKNOWN; retained"
+        },
+        "original_wheel_readback": {
+          "job": "1a231eeb233-50d7-297",
+          "status": "PASS; all53 whole-wheel pins",
+          "installed_or_executed": false
+        },
+        "original_installed_script_payloads_retained": false,
+        "post_failure_source_check": "NOT_RUN"
+      },
+      "official_generation_epoch2": {
+        "repair_source": "53a9fafa4f0a680699cc17d562f5fb3c7fc90e81",
+        "repair_pr": 7864,
+        "publication_status": "Independent original whole-archive readback PASS; separate original-ZIP repository publication failed twice",
+        "verifier": "344f46f2771ff57ff1f7cab75e1fd5401923e051",
+        "mapping": "562a8edf339254e654e873f2b0872b3ea9993239",
+        "controls": "da91363f374473dc982268660a3ddd2290efc48f",
+        "repair": "Match actual pip24.3.1 script shebang rewrite and original destination scheme; retain whole remaining body comparison and exact four observed script paths",
+        "required_physical_file_controls": 12,
+        "fixture_script_executions": 0,
+        "unchanged_denominators": {
+          "wheels": 53,
+          "fixed_panel_rows": 11
+        },
+        "unchanged_wall_budget_seconds": 900,
+        "unchanged_wheel_body_budget_bytes": 100000000,
+        "original_epoch_rerun": false,
+        "qualifier": "5c090077e2226d3da92eae2d91ee97da7c7cf725",
+        "pr": 7865,
+        "run": 46668302645,
+        "job": 142716211739,
+        "status": "OFFICIAL_GENERATION_QUALIFIED_NO_TASK_EXECUTION",
+        "artifact": {
+          "id": 15498167482,
+          "bytes": 24015852,
+          "sha256": "ade9a81b6ddf1dc124dc07ef0ca86bbf54b9b08fe9ac4a1cb1354e769a75573b"
+        },
+        "wheels_artifact": {
+          "id": 15499990239,
+          "bytes": 86671097,
+          "sha256": "d9116b06ca51baf01e1cd426a5fa76e384d16e92159788779ac705239d4a9e47"
+        },
+        "bootstrap_limit": "Pinned install action for just1.59 invokes cargo-binstall latest, observed1.15.11; transitive bootstrap was not fully pinned beforehand; original log and excluded setup cost retained",
+        "model_or_task_executions": 0,
+        "docker_execution": 0,
+        "actual": {
+          "packages": 53,
+          "installed_payloads": 6682,
+          "installed_scripts": 4,
+          "physical_file_controls": 12,
+          "original_function_calls": 11,
+          "official_source_files": 97,
+          "live_gets": 5,
+          "live_get_response_bytes": 7306,
+          "live_get_404": 1,
+          "loaded_module_bindings": 1347,
+          "unique_module_paths": 1269,
+          "source_unchanged": true
+        },
+        "independent_readback": {
+          "status": "ORIGINAL_ARCHIVES_INDEPENDENTLY_VERIFIED",
+          "reader": "3466dcb732e781a634bb604f5cf04bcf56a0fabe",
+          "reader_commit": "d82cbcd834782f474c29f0ec178dcee552225e92",
+          "report": "88aac66aae0a3d7a2811e1b559402ae218bf1ca4",
+          "report_bytes": 144693,
+          "report_sha256": "ff954d8231e8ff49da8254afdf2355b4f53897bdb41d5c05ac3cc4ac78f4696b",
+          "report_gzip": "75a576d5209b70d306448118f0828317cbadb253",
+          "durable_report_commit": "c4d4598b6b7f49dc2e7ec6b091b60e17fbb95dcc",
+          "local_reader_exit": 0,
+          "local_reader_session_id": "UNKNOWN",
+          "all_original_zip_bytes": 214044087,
+          "e2_members": 660,
+          "e2_manifest": 659,
+          "e2_actual_git_sources": 34,
+          "archive_programs_executed": 0
+        }
+      },
+      "official_generation_original_publication": {
+        "target_ref": "refs/heads/evidence/official-generation-originals-fadf",
+        "approved_commit": "18b9a0a9d4847df66c5e62e9ab585b487cffe33f",
+        "target_state": "404_NOT_OBSERVED",
+        "api_attempt": {
+          "source": "58779fb203d7fc077ead24bac91344b06c78c2ba",
+          "run": 46693643875,
+          "job": 142807556017,
+          "status": "FAILED",
+          "completed_blobs": 21,
+          "failing_blob_index": 22,
+          "http_status": 422,
+          "response_body_retained": false,
+          "cause": "UNKNOWN",
+          "whole_failed_artifact_readback": false,
+          "local_old_session": 41303,
+          "old_session_status": "UNKNOWN"
+        },
+        "native_attempt": {
+          "source": "cfbf49ed8a306359ed2c9d3eb517f07d86098b16",
+          "pr": 7889,
+          "run": 46707088885,
+          "job": 142856080864,
+          "status": "FAILED_OR_REMOTE_OUTCOME_UNKNOWN",
+          "native_push_invocations": 1,
+          "scientific_executions": 0,
+          "cause": "UNKNOWN; full push receipt not read",
+          "artifact": {
+            "id": 15517777726,
+            "bytes": 216096804,
+            "service_sha256": "0d8ac147804e58a046c00ca08f2b271265dcd35b6a0ad7cfdc2cbf33bb7ca40d",
+            "whole_readback": false
+          },
+          "first_download": {
+            "http_status": 200,
+            "bytes_before_eof": 12582912,
+            "whole_verified": false,
+            "partial_prefix_current_availability": "UNAVAILABLE after executor status change"
+          },
+          "same_url_bounded_range": {
+            "job": "1a232c94183-50d7-63f",
+            "process_exit": 0,
+            "business_status": "PARTIAL_DIAGNOSTIC_FAILED",
+            "first_tail_range_bytes_requested": 22,
+            "http_status": 403,
+            "directory_or_push_members_read": 0
+          },
+          "full_joblog": "5485c75ff132d0d683cb5b672e4a52e23f14c235",
+          "write_followups": "PAUSED; no rerun or alternative write route"
+        }
+      },
+      "first_fixed_task_baseline": {
+        "physical_row": 1957,
+        "instance_id": "Project-MONAI__MONAI-3837",
+        "official_instance_id": "project-monai__monai-3837",
+        "fail_to_pass": 10,
+        "pass_to_pass": 36,
+        "oci_manifest_sha256": "341499664b410357e225997bd8815ce26c3557d7bbeeaf1e0cc7544764923e0a",
+        "platform": "linux/amd64",
+        "compressed_layers": 13,
+        "compressed_layer_bytes": 5946976394,
+        "adapter_status": "FIRST_HARNESS_FAILED_BEFORE_CREATION_PULL_WORKER_BY_STAGE_TRACE",
+        "docker_executions": "NOT_REACHED_BY_STAGE_TRACE; not a physical counter",
+        "task_executions": "UNKNOWN in original outer RESULT",
+        "model_executions": 0,
+        "task_replacement_after_failure": false,
+        "gold_patch_used": false,
+        "source": "13093338bdf14c068a13e90dec7289e63a589bd8",
+        "source_prs": [7899, 7900, 7901, 7902, 7903],
+        "run": 46730466876,
+        "job": 142940093438,
+        "attempt": 1,
+        "status": "FAILED",
+        "original_outer": {
+          "status": "FAILED_OR_INCOMPLETE",
+          "task_calls": "UNKNOWN",
+          "actual_supervisor_returncode": 1,
+          "external_model_calls": 0,
+          "error_type": "FileNotFoundError",
+          "error_scope": "Missing execution/worker/loaded-code/FILES.json during custody collection",
+          "training": 0,
+          "adoption": 0,
+          "payment": 0,
+          "scientific_admission": "BLOCKED"
+        },
+        "original_inner": {
+          "status": "FAILED_OR_INCOMPLETE",
+          "error_type": "RuntimeError",
+          "error": "do not adopt an existing unit",
+          "first_and_only_host_command": [
+            "systemctl",
+            "show",
+            "heptaempty46730466876a1.slice",
+            "--property=LoadState",
+            "--value"
+          ],
+          "command_returncode": 0,
+          "stdout_utf8": "loaded\n",
+          "stdout_bytes": 7,
+          "stdout_sha256": "25dbd4fa5b9f0710b9f27009c1e38969b8cbb2806502388beae5063d460a85f5",
+          "stdout_git_blob": "28aa6232e0868a4f79e95df811dabab6f4bbed13"
+        },
+        "derived_phase": {
+          "basis": "Original command trace plus immutable cgroup_owner.start/supervisor order",
+          "scope": "Phase inference; original outer counters not rewritten",
+          "unit_creation_reached": false,
+          "image_pull_reached": false,
+          "worker_invocation_reached": false,
+          "task_evaluation_qualified": false
+        },
+        "archive": {
+          "id": 15532754202,
+          "bytes": 116588529,
+          "sha256": "91eda5ae68678f86a765bf44755bfb66df5f4d4334cc9e41cbde7a8ff1ecba96",
+          "members": 327,
+          "manifest_entries": 326,
+          "complete_readback": "PASS by research artifact-only reader; existing READBACK_INITIAL independently read for this update",
+          "reader_git_blob": "814fbf64b1018bd7fc83aa2403d484f1abf69034",
+          "readback_report_bytes": 73042,
+          "readback_report_sha256": "c6aec518471a41a50e20d52dd908c4395dc208a88ee596510b10d64b5ff9837a",
+          "repository_evidence_publication": "IN_PREPARATION; not claimed reachable",
+          "durable_original_custody": {
+            "status": "SAVED_BY_ROOT",
+            "library_file_id": "libfile_fde3_f-1ce917b0c11481918318822cef676234_2a707b49f4e88191b36ca8a6f555e3a2",
+            "version": 0,
+            "file_id": "file_00000000d6b0820cb6c141ad800abea0",
+            "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-1ce917b0c11481918318822cef676234_2a707b49f4e88191b36ca8a6f555e3a2&account_id=personal",
+            "scope": "Complete original116588529-byte ZIP; no original-ZIP Git publication claim"
+          },
+          "selected_source_git_readback": {
+            "status": "PASS reported by research and immutable report read",
+            "files": 34,
+            "report_git_blob": "5268ab234adc0848df622b5b2c45a993163df526",
+            "bytes": 16465,
+            "sha256": "e70eb603f40798ee426d27fe82a71422b26b177c96b10e875b7fd6a88647a8eb",
+            "source_before_after_equal": true
+          }
+        },
+        "original_result_identities": {
+          "outer": {
+            "bytes": 27124,
+            "sha256": "ebde6399341f3c0af02fd1533c020332c64c93a1c8e1dd6637ecfd368ff75d05",
+            "git_blob": "55683164032eb81bbb2b6fd13055a2d05d2dd894"
+          },
+          "inner": {
+            "bytes": 2807,
+            "sha256": "5084367c7415bc888fd494f5930fd61410a7e495b51ad1760757964c6be1dc7d",
+            "git_blob": "b59de91b66f12008b35981e875811e269968d47b"
+          },
+          "publication_scope": "Exact raw result Git blobs exist and were read; no final evidence tree/ref publication claimed"
+        },
+        "actual_engineering_controls": {
+          "wheels": 53,
+          "installed_payloads": 6682,
+          "installed_scripts": 4,
+          "physical_file_controls": 12,
+          "host_process_controls": 6,
+          "status": "PASS; not task/model/training/usefulness qualification"
+        },
+        "hosted_final_format": "NOT_RUN",
+        "blob_policy": "NOT_RUN",
+        "full_physical_costs_verified": false,
+        "container_cpu": "NO_TASK_METER_RESULT",
+        "docker_daemon_cpu": "UNKNOWN",
+        "rerun": false,
+        "model_executions_basis": "Original outer external_model_calls=0; task_calls remains UNKNOWN and no task-quality or physical-cost proof",
+        "followup_source": "Only preflight/custody correction in preparation; no second native/task run"
+      }
+    },
+    "platform_originals": {
+      "session_linux_pass_skip": [500, 3],
+      "session_windows_pass_skip": [372, 23],
+      "memory_each_platform_pass_skip": [285, 7],
+      "skills_pass_skip": [175, 0],
+      "pong_intel_pass_fail_skip": [506, 0, 3],
+      "pong_run": 46610137229,
+      "pong_job": 142512937528,
+      "pong_arm_single_retry_job": 142548029671,
+      "pong_arm_single_retry_status": "cancelled;0runner0steps",
+      "another_arm_retry": false,
+      "readback": "restored-artifacts-20261201/"
+    },
+    "consumed_final": {
+      "pr": 7782,
+      "head": "2c233d68d9be4e3cfd10f27e6da0ecb08c67666a",
+      "selection_publication": "6b7d2311ebdb9ce29625a193d17c244f01ebac02",
+      "source": "30d4f13e517ffad9e72efd46b8f63c6517e74250",
+      "candidate": "1/full",
+      "threshold_q24": -541442,
+      "new_correct": 1564,
+      "new_rows": 1902,
+      "old_regressions": 61,
+      "old_correct": 1773,
+      "old_rows": 1921,
+      "old_gains": 6,
+      "primary_gate_passed": false,
+      "native_controls_passed": true,
+      "final_pool_consumed": true,
+      "archive_git_blob": "c283782d4e38ec41e52a96cdbc0892845134e1c6",
+      "archive_sha256": "87ca4efaa71e1285c924369deea242a02640d13158a6e7f162374f5859e5ac8d",
+      "independent_saved_prediction_rows_recounted": 19115,
+      "independent_recount_native_executions": 0,
+      "historical_reference_repair": "one metadata reference bound to verified commit/blob; raw original retained; no checker/model change",
+      "repaired_contract_job": {
+        "job": 142418548136,
+        "conclusion": "success",
+        "unchanged_checker": true
+      }
+    },
+    "dev_memory_owner_a": {
+      "product": "f641cc8c7e154c2298b2229da0c6a55d79d2e752",
+      "source": "dd24278b2769fa89569dd4c6e86bfe75688742ee",
+      "lock_qualifier": "9b4818f8561d48cb6e16ef30d59c4ddad1bcf1ab",
+      "lock_run": 46647328591,
+      "lock_job": 142641929021,
+      "lock_status": "PASS; actual original just bazel-lock-update/check/format/query; lock unchanged",
+      "qualifier": "f69cb2edb2cee6145dd4f6c99dd5ec8a4ba2d5fa",
+      "tree": "c84a19f555bb3a66704b10cd0de09ed657e629a9",
+      "run": 46657091599,
+      "ubuntu_job": 142676365396,
+      "inventory": 283,
+      "passed": 277,
+      "failed": 0,
+      "original_ignored": 6,
+      "retries": 0,
+      "required_owner_cli_passed": 3,
+      "original_rollback_case": {
+        "status": "PASS",
+        "seconds": 0.285,
+        "platform": "GNU; earlier separate musl failure retained"
+      },
+      "command_count": 8,
+      "commands_all_exit_zero": true,
+      "tests_after_fix_or_fmt": false,
+      "post_tool_source_delta": false,
+      "binaries": {
+        "count": 4,
+        "stable_after_inventory_freeze": true,
+        "payload_bytes_retained": false
+      },
+      "mac": {
+        "job": 142676364922,
+        "conclusion": "cancelled",
+        "runner_id": 0,
+        "steps": 0,
+        "cause": "UNKNOWN",
+        "retry": false
+      },
+      "artifact": {
+        "id": 15494426978,
+        "bytes": 1074473,
+        "sha256": "5b8d9837bd0d26a29486fda08beaed729b043871eb1aa5fcf82c70038dce57b7",
+        "git_blob": "36d5e43a6a124302d3e1b67b1122a0abf7c72d67",
+        "files": 202,
+        "manifest_entries": 200,
+        "raw_selected_sources": 155,
+        "pins": 22
+      },
+      "independent_readback": {
+        "status": "PASS",
+        "job": "1a231ecaa76-50d7-28d",
+        "reader": "63dc9e46ea5429230a938415f76e5879dc5b41b4",
+        "report": "0726d66d49bdd90efa3aaabd62404ff9dd164ba2",
+        "full_git_tree_entries": 12732,
+        "root_source_mismatches": 0,
+        "first_reader_failed": true,
+        "first_reader_error": "Incorrectly expected TEMP_ROOT.created boolean; actual original identity object validated by corrected reader without new native run or redownload"
+      },
+      "authority": "DENY_ALL",
+      "cross_uid_rpc": false,
+      "memory_mutation": false,
+      "training": false,
+      "evidence": {
+        "pr": 7866,
+        "commit": "92f7a4b9791581df74807b63db337bdc55a89c70",
+        "parent": "f69cb2edb2cee6145dd4f6c99dd5ec8a4ba2d5fa",
+        "files": 16,
+        "contains_original_zip": true
+      }
+    },
+    "dev_memory_owner_b": {
+      "status": "SCOPED_LINUX_NATIVE_PASS; Intel original failure retained; ARM cancelled",
+      "product_before_platform_fix": "334edfbecaeb394de846bf1a535a85ba4c63f0d4",
+      "qualifier": "b1785f328b5a99da77b50b1e8ffd09023b7959e2",
+      "tree": "466b10d3161a619d7152947c425486241b42472c",
+      "run": 46694673041,
+      "linux": {
+        "job": 142811263170,
+        "status": "SUCCESS",
+        "inventory": 290,
+        "passed": 282,
+        "failed": 0,
+        "ignored": 8,
+        "retries": 0,
+        "required_passed": 9,
+        "explicit_parent": {
+          "name": "dev_owner_rpc_cross_uid_state_and_revocation",
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "filtered": 2,
+          "child_invocations": 4,
+          "client_uid": 65534,
+          "rejected_uid": 65533,
+          "same_frozen_binary": true
+        },
+        "commands": 9,
+        "all_command_exit_codes_zero": true,
+        "tests_after_final_fix_or_fmt": false,
+        "frozen_binary_identities": 5,
+        "binary_payloads_retained": false,
+        "archive": {
+          "id": 15512979872,
+          "bytes": 1099694,
+          "sha256": "bd849777990b4ca903c546aeb80ae513ba969cdf30c8f8e366b1e82ce3debe48",
+          "git_blob": "553b31a4a4e8ed2fad13efb2397cb6727697b0d8",
+          "members": 212,
+          "manifest_files": 210,
+          "selected_raw_sources": 159
+        },
+        "separately_recovered_source_pins": 2,
+        "recovered_git_sources": "fe9938cbd17aee28e788a7a07ad3c15fa8715af4",
+        "readback_report": "c3745414855d14df0f7dbe96679841d9cf73eca6",
+        "readback_reader": "fd73cd206d105565974db10f1d9ed5dcf2728922",
+        "complete_dependency_closure": false,
+        "memory_mutation": false,
+        "training_or_reward": false
+      },
+      "intel": {
+        "job": 142811264027,
+        "status": "FAILURE",
+        "passed": 275,
+        "failed": 7,
+        "ignored": 8,
+        "active": 282,
+        "endpoint_mode_group_explicit_failures": 6,
+        "initialize_assertion_only_failures": 1,
+        "original_actual_endpoint_stat": "NOT_RETAINED",
+        "commands": 5,
+        "command_exit_codes": [0, 0, 0, 0, 100],
+        "explicit_parent": "NOT_RUN",
+        "fix": "NOT_RUN",
+        "final_format": "NOT_RUN",
+        "archive": {
+          "id": 15515603889,
+          "bytes": 1066399,
+          "sha256": "99fef3f65ae6c35110c22b3319ffaa6570b697a3516fa5b5c39c95dcb95c9682",
+          "git_blob": "67a9c7734bf10338de2c24899fc3b649288b82fd",
+          "members": 194,
+          "manifest_files": 192,
+          "selected_raw_sources": 159
+        },
+        "readback_report": "5a96fea8d4eaa05b8cdc0febbf821b8c35054e9f",
+        "owned_tmp_cleaned": true
+      },
+      "arm": {
+        "job": 142811263945,
+        "status": "cancelled",
+        "steps": 0,
+        "cause": "UNKNOWN",
+        "retry": false
+      },
+      "original_preflight_epochs": [
+        {
+          "run": 46685634637,
+          "source": "e9beeebc6d685d8a2f5beb528886ee800d1d4631",
+          "jobs": [142778720747, 142778720502],
+          "failure": "DotSlash launcher absent",
+          "artifacts": [15506667703, 15509445660],
+          "native_tests": 0
+        },
+        {
+          "run": 46688687469,
+          "source": "e4bf91b21e212c2a5f8ac2b6ab5ec480860bb55d",
+          "jobs": [142789886419, 142789885814],
+          "failure": "Buildifier attribute order",
+          "artifacts": [15509897339, 15508503842],
+          "native_tests": 0
+        }
+      ],
+      "preflight_readback": {
+        "archives": 4,
+        "members_each": 174,
+        "manifest_entries_each": 172,
+        "raw_sources_each": 159,
+        "status": "WHOLE_ARCHIVES_VERIFIED"
+      },
+      "platform_fixture_fix": {
+        "source": "9c90fd56b58995a96be8ba1594b7a7cbd975178c",
+        "pr": 7886,
+        "files": 3,
+        "added": 40,
+        "removed": 1,
+        "scope": "Set newly owned fixture endpoint to effective group before unchanged 02710 chmod; assert actual UID/GID/mode",
+        "independent_mac_diagnostic": {
+          "job": "1a232af6a3a-50d7-5b2",
+          "exit_code": 0,
+          "initial_gid": 0,
+          "effective_gid": 20,
+          "chmod_only_actual_mode": "0710",
+          "after_owned_group_actual_mode": "2710",
+          "same_device_inode": true,
+          "original_failure_stat_not_reconstructed": true
+        },
+        "production_guard_weakened": false
+      },
+      "evidence_publications": [
+        {
+          "pr": 7894,
+          "commit": "0dc6d0ded6eb501879ea04fb91118e2ef495c3c4",
+          "readme": "qualification/dev-memory-owner-rpc-preflight-evidence-20261201-fadf/README.md",
+          "readme_blob": "f1ac6cafdf211da2159537a88c7b8b34389c4a4d",
+          "scope": "Four original preflight failures; no native execution"
+        },
+        {
+          "pr": 7897,
+          "commit": "85bbca1e98b2fc4a1552deb3cdf21f92eedd1ac8",
+          "readme": "qualification/dev-memory-owner-rpc-terminal-evidence-20261201-fadf/README.md",
+          "readme_blob": "6819aafc7757c32220c1ee411b8d01ee9c728f90",
+          "scope": "Original scoped Linux success and Intel failure; complete archives and separately recovered source pins"
+        }
+      ]
+    },
+    "evidence_rollback_fixture": {
+      "source": "22b55227b758b90ba0078afc915f9fc7272ba5cd",
+      "parent": "f641cc8c7e154c2298b2229da0c6a55d79d2e752",
+      "final_blob": "f78072e22ff1fa14b3d813899e181a09cf07def1",
+      "status": "Test-only restore precondition and physical sidecar diagnostics; original rollback rejection assertion retained",
+      "changed_files": 1,
+      "production_changes": 0,
+      "native_status": "Actual B Linux and Intel passed; earlier separate musl failure remains",
+      "prepublication_rustfmt": {
+        "toolchain": "1.96.0",
+        "job": "1a231db199c-50d7-1f7",
+        "exit_code": 0
+      },
+      "prior_musl": {
+        "run": 46647328717,
+        "job": 142642175296,
+        "bridge_test_passed": 2,
+        "bridge_test_failed": 1,
+        "message": "older evidence database unexpectedly reached readiness"
+      },
+      "root_cause": "UNKNOWN; no evidence yet proving a SQLx close or WAL defect",
+      "later_actual_cases": [
+        {
+          "job": 142811263170,
+          "status": "PASS",
+          "seconds": 0.265
+        },
+        {
+          "job": 142811264027,
+          "status": "PASS",
+          "seconds": 0.706
+        }
+      ]
+    },
+    "dev_native_owner_worker": {
+      "product": "5cb7302ff404aa8df0421d9109ffd6f11b8b4f64",
+      "tree": "e0600ec057b1765908328657033d68e2f4d762ce",
+      "product_pr": 7887,
+      "source_stages": [
+        7872, 7874, 7878, 7879, 7880, 7881, 7882, 7883, 7884, 7886
+      ],
+      "qualifier": "8378004dc472a8c556829104a23696b08856920d",
+      "tree_qualifier": "117f18b5693996cea58b0c71b1ce78a7b491af01",
+      "pr": 7890,
+      "run": 46708422809,
+      "status": "FIRST_NATIVE_EPOCH_FAILED_AT_PRODUCTION_COMPILATION; no native tests executed",
+      "jobs": [
+        {
+          "id": 142860912762,
+          "platform": "ubuntu-24.04",
+          "status": "completed",
+          "conclusion": "failure",
+          "runner_id": 1000465294
+        },
+        {
+          "id": 142860912931,
+          "platform": "macos-15-intel",
+          "status": "completed",
+          "conclusion": "failure",
+          "runner_id": 1000465214
+        },
+        {
+          "id": 142860912018,
+          "platform": "macos-15",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "runner_id": 0,
+          "steps": 0,
+          "cause": "UNKNOWN"
+        }
+      ],
+      "job_observed_utc": "2026-12-01T18:22:56Z",
+      "complete_packages": [
+        "codex-hepta-neuron",
+        "codex-hepta-agentd",
+        "codex-skills-extension",
+        "codex-utils-pty",
+        "codex-http-client",
+        "codex-hepta-infer-worker-host",
+        "codex-hepta-memory"
+      ],
+      "required_case_identities": 31,
+      "ignored_identities": 17,
+      "source_pins": 61,
+      "explicit_parent_identities": [
+        [
+          "codex-hepta-agentd::dev_memory_owner_rpc",
+          "dev_owner_rpc_cross_uid_state_and_revocation"
+        ],
+        [
+          "codex-hepta-agentd::dev_native_memory_owner",
+          "dev_native_memory_real_owner_serializes_writes_and_revokes"
+        ],
+        [
+          "codex-hepta-agentd::dev_native_memory_owner",
+          "dev_native_memory_wrong_initial_cut_stays_pending_without_write"
+        ]
+      ],
+      "exact_parent_identity_controls": {
+        "original": 21,
+        "new": 3,
+        "total_passed": 24,
+        "native_executions": 0,
+        "bug_found": "Count-only check accepted repeated parent identity; fixed exact membership and uniqueness before native gates"
+      },
+      "actual_live_worker_to_owner_combination": "NOT_RUN in epoch1; later positive fixture in product66f5 was also not reached in D2",
+      "existing_physical_case_records": "SYNTHETIC; not reconstructed NativeObserved",
+      "worker_flags": [
+        "--capture-native-turn-record",
+        "--remember-native-turn-with-dev-owner"
+      ],
+      "agentd_flag": "--dev-memory-owner-file",
+      "default_enabled": false,
+      "training_authority": "DENY_ALL",
+      "memory_scope": "ProvisionalAgentPrivate",
+      "replay": false,
+      "kg": false,
+      "adoption": false,
+      "reward": false,
+      "unknown_write_replay": false,
+      "original_timeout_filters_changed": false,
+      "qualification_no_native_after_final_fix_or_fmt": true,
+      "actual_failure": {
+        "stage": "fixture-binaries",
+        "rust_error": "E0433",
+        "path": "codex-rs/hepta-agent-protocol/src/lib.rs",
+        "line": 746,
+        "expression": "record: serde_json::Value",
+        "cause": "The existing serde_json workspace declaration was under dev-dependencies only",
+        "native_tests": 0,
+        "test_inventory": "NOT_RUN",
+        "explicit_parents": "NOT_RUN",
+        "fix": "NOT_RUN",
+        "final_fmt": "NOT_RUN",
+        "full_job_logs": [
+          {
+            "job": 142860912762,
+            "git_blob": "88abe177e933b72f5e13f32d7c432d4290b44950",
+            "bytes": 100865,
+            "sha256": "6ca71c1ab7ac4788f557cccb602237272ca404e5b407e5a73b651d532a80ad27"
+          },
+          {
+            "job": 142860912931,
+            "git_blob": "95776a900b03d2e469728c24e6c79eb0552b1e50",
+            "bytes": 109550,
+            "sha256": "67968ac364007548ed2e87b11c64f21413cc1c7449e28302cdc90c7b10092bb3"
+          }
+        ],
+        "archives": [
+          {
+            "id": 15521626541,
+            "bytes": 2261266,
+            "service_sha256": "1130d3c27327eda2cbe4da48f2476d22f0d5cf3c624698a456675b7902551b2f",
+            "whole_readback": "PASS; complete originals, manifest and selected source identities",
+            "members": 561,
+            "manifest_files": 558,
+            "selected_git_sources": 541
+          },
+          {
+            "id": 15523178764,
+            "bytes": 2260928,
+            "service_sha256": "c0ffcdd2af895a7d9e14a2caa19139b4ddfe6b3cd103358bc60f3f6b90a68612",
+            "whole_readback": "PASS; complete originals, manifest and selected source identities",
+            "members": 561,
+            "manifest_files": 558,
+            "selected_git_sources": 541
+          }
+        ],
+        "fix_candidate": {
+          "path": "codex-rs/hepta-agent-protocol/Cargo.toml",
+          "preimage": "ca7afd5c2905cdc02666b0cb20c1f6238a84dbba",
+          "git_blob": "e33c0bee17df457e8cef5f30c56d32f8bb5b301b",
+          "bytes": 476,
+          "scope": "Move existing workspace serde_json into production dependencies; no version/wire/guard/test/timeout changes",
+          "bazel_lock_gate": "PASS_IN_SEPARATE_LOCK_EPOCH_46717477827",
+          "native": "D2 compiled and ordinary suites passed; complete qualification failed at explicit parent1",
+          "source": "514b657f3cdf0e02632952c194e184a075678982"
+        }
+      },
+      "epoch_scope": "HISTORICAL_EPOCH1; latest native results are in dev_native_owner_worker_epoch2",
+      "evidence_publication": {
+        "pr": 7898,
+        "commit": "88c359131efcedf260b500071e68288bc8fd0052",
+        "readme": "qualification/dev-native-owner-compile-failure-20261201-fadf/README.md",
+        "readme_blob": "a86788321c8d251c64effe37d9a4757ecb398c81",
+        "scope": "Original D1 build101 failures and separate D2 prepublication; no D2 terminal results"
+      }
+    },
+    "dev_native_protocol_lock": {
+      "pr": 7893,
+      "source": "eae8ee4a27bdfeafd2bec3c7417c35c46e44e033",
+      "product": "66f5a6f035308c2538fd99fe583629ce8c97aaba",
+      "run": 46717477827,
+      "job": 142893433558,
+      "status": "PASS",
+      "commands": [
+        {
+          "name": "just-version",
+          "argv": ["just", "--version"],
+          "exit_code": 0
+        },
+        {
+          "name": "bazel-version",
+          "argv": ["bazel", "--version"],
+          "exit_code": 0
+        },
+        {
+          "name": "source-fmt",
+          "argv": [
+            "just",
+            "fmt",
+            "--check",
+            "--base",
+            "5cb7302ff404aa8df0421d9109ffd6f11b8b4f64"
+          ],
+          "exit_code": 0
+        },
+        {
+          "name": "bazel-lock-update",
+          "argv": ["just", "bazel-lock-update"],
+          "exit_code": 0
+        },
+        {
+          "name": "bazel-lock-check",
+          "argv": ["just", "bazel-lock-check"],
+          "exit_code": 0
+        },
+        {
+          "name": "protocol-library-query",
+          "argv": [
+            "bazel",
+            "query",
+            "//codex-rs/hepta-agent-protocol:hepta-agent-protocol",
+            "--output=label"
+          ],
+          "exit_code": 0
+        },
+        {
+          "name": "composed-test-query",
+          "argv": [
+            "bazel",
+            "query",
+            "//codex-rs/hepta-agentd:hepta-agentd-native_worker_dev_owner-test",
+            "--output=label"
+          ],
+          "exit_code": 0
+        },
+        {
+          "name": "worker-binary-query",
+          "argv": [
+            "bazel",
+            "query",
+            "//codex-rs/hepta-infer-worker-host:hepta-infer-worker",
+            "--output=label"
+          ],
+          "exit_code": 0
+        },
+        {
+          "name": "diff-check",
+          "argv": ["git", "diff", "--check"],
+          "exit_code": 0
+        }
+      ],
+      "generated_lock_bytes_changed": false,
+      "lock_identity_observation": "Root completed original lock readback; complete original command log independently read during this report refresh",
+      "native_execution": false,
+      "all_repository_checks_passed": false
+    },
+    "dev_native_owner_worker_epoch2": {
+      "product": "66f5a6f035308c2538fd99fe583629ce8c97aaba",
+      "qualifier": "674d37b241e814ec241f95dc234a355da1db7fe8",
+      "tree_qualifier": "336dcdab2de3afe60c0719dc1f17dd9c637ebaed",
+      "pr": 7896,
+      "run": 46722255971,
+      "status": "ORDINARY_SEVEN_PACKAGES_PASSED; BOTH_EXECUTED_PLATFORMS_FAILED_EXPLICIT_REAL_OWNER_WRITE; OVERALL_NOT_QUALIFIED",
+      "complete_packages": [
+        "codex-hepta-neuron",
+        "codex-hepta-agentd",
+        "codex-skills-extension",
+        "codex-utils-pty",
+        "codex-http-client",
+        "codex-hepta-infer-worker-host",
+        "codex-hepta-memory"
+      ],
+      "required_case_identities": 31,
+      "ignored_identities": 18,
+      "explicit_parent_identities": [
+        [
+          "codex-hepta-agentd::dev_memory_owner_rpc",
+          "dev_owner_rpc_cross_uid_state_and_revocation"
+        ],
+        [
+          "codex-hepta-agentd::dev_native_memory_owner",
+          "dev_native_memory_real_owner_serializes_writes_and_revokes"
+        ],
+        [
+          "codex-hepta-agentd::dev_native_memory_owner",
+          "dev_native_memory_wrong_initial_cut_stays_pending_without_write"
+        ],
+        [
+          "codex-hepta-agentd::native_worker_dev_owner",
+          "native_worker_live_capture_reaches_separate_dev_owner_and_cold_memory"
+        ]
+      ],
+      "pure_report_controls": 39,
+      "retries": 0,
+      "ordinary_test_threads": 2,
+      "linux": {
+        "job": 142910541836,
+        "status": "FAILURE",
+        "ordinary": {
+          "failed": 0,
+          "ignored": 18,
+          "inventory": 1245,
+          "passed": 1227,
+          "required_passed": 31,
+          "seconds": " 155.237s",
+          "suite_count": 43
+        },
+        "explicit": [
+          {
+            "case": "dev_owner_rpc_cross_uid_state_and_revocation",
+            "failed": 0,
+            "passed": 1
+          },
+          {
+            "case": "dev_native_memory_real_owner_serializes_writes_and_revokes",
+            "failed": 1,
+            "log": {
+              "bytes": 359,
+              "git_blob": "e7fa00e302963740b8ae9705f420d58147759ca9",
+              "sha256": "0a42d3868fdfb4c7ab596816dd859ab93da3b21a4cf383ee256b82fac80057ad"
+            },
+            "passed": 0
+          }
+        ],
+        "commands": [
+          {
+            "name": "preflight-format",
+            "exit_code": 0
+          },
+          {
+            "name": "fixture-binaries",
+            "exit_code": 0
+          },
+          {
+            "name": "cargo-metadata",
+            "exit_code": 0
+          },
+          {
+            "name": "complete-test-inventory",
+            "exit_code": 0
+          },
+          {
+            "name": "complete-seven-original-packages",
+            "exit_code": 0
+          },
+          {
+            "name": "explicit-parent-0",
+            "exit_code": 0
+          },
+          {
+            "name": "explicit-parent-1",
+            "exit_code": 101
+          }
+        ],
+        "not_reached": [
+          "dev_native_memory_wrong_initial_cut_stays_pending_without_write",
+          "native_worker_live_capture_reaches_separate_dev_owner_and_cold_memory",
+          "just fix",
+          "final just fmt"
+        ],
+        "archive": {
+          "id": 15528143086,
+          "bytes": 2726309,
+          "git_blob": "60787c839b5865297b368ae91691e09f38cb3fe8",
+          "sha256": "4c9984060df601a78cb9d37682edb24013d288af7a64cc6c54192dedb3e18e9b",
+          "members": 590,
+          "manifest_files": 587,
+          "selected_git_sources": 543
+        },
+        "readback": {
+          "status": "PASS",
+          "report_git_blob": "8fee74b983dbf1d469afb4692b057240c99a22aa",
+          "reader_git_blob": "c002163cbfeded93a397ed4f5326af7b767d0296",
+          "source_pins": 66,
+          "declared_retained_actual_source_sets_equal": true
+        },
+        "frozen_binary_identities": 49,
+        "unchanged_after_each_reached_native_phase": true,
+        "retained_executable_bytes": "Only independent issuer; other executable payloads not archived",
+        "full_job_log_git_blob": "d4943e9a67eebfb4c3dca3e2ff4fb55eb3bd7251",
+        "temporary_root_cleaned": true,
+        "original_fixture_state_retained": false,
+        "memory_commit_outcome": "UNKNOWN",
+        "wrapper_wall_seconds": 1055.7591784859999,
+        "cost_scope": "Seven complete original packages followed by four exact same-binary privileged parents. Every active inventory case must pass once; all original and explicit privileged ignored identities retained. No filters on complete packages, zero retries, two threads, unchanged original per-test deadlines. Waited child CPU and wrapper wall exclude checkout/tool setup and are not billable useful-learning or performance evidence."
+      },
+      "intel": {
+        "job": 142910541336,
+        "status": "FAILURE",
+        "ordinary": {
+          "failed": 0,
+          "ignored": 18,
+          "inventory": 1243,
+          "passed": 1225,
+          "required_passed": 31,
+          "seconds": " 274.027s",
+          "suite_count": 43
+        },
+        "explicit": [
+          {
+            "case": "dev_owner_rpc_cross_uid_state_and_revocation",
+            "failed": 0,
+            "passed": 1
+          },
+          {
+            "case": "dev_native_memory_real_owner_serializes_writes_and_revokes",
+            "failed": 1,
+            "log": {
+              "bytes": 359,
+              "git_blob": "378ccb6f3fef630db41b2b51e9dd76dfc2b2ba72",
+              "sha256": "ed25a6f5956257c491d3d243de68a6b305c475bdf2a2e010c45560e15ac79cb7"
+            },
+            "passed": 0
+          }
+        ],
+        "commands": [
+          {
+            "name": "preflight-format",
+            "exit_code": 0
+          },
+          {
+            "name": "fixture-binaries",
+            "exit_code": 0
+          },
+          {
+            "name": "cargo-metadata",
+            "exit_code": 0
+          },
+          {
+            "name": "complete-test-inventory",
+            "exit_code": 0
+          },
+          {
+            "name": "complete-seven-original-packages",
+            "exit_code": 0
+          },
+          {
+            "name": "explicit-parent-0",
+            "exit_code": 0
+          },
+          {
+            "name": "explicit-parent-1",
+            "exit_code": 101
+          }
+        ],
+        "not_reached": [
+          "dev_native_memory_wrong_initial_cut_stays_pending_without_write",
+          "native_worker_live_capture_reaches_separate_dev_owner_and_cold_memory",
+          "just fix",
+          "final just fmt"
+        ],
+        "archive": {
+          "id": 15531669759,
+          "bytes": 2696989,
+          "git_blob": "3f30930e2cc7c4821209ed050f11e44b1aa2b4e6",
+          "sha256": "c325884326c2f1249c240d57c5ecbb054aea98e2b8ba5f1429f7f7342d75bc35",
+          "members": 590,
+          "manifest_files": 587,
+          "selected_git_sources": 543
+        },
+        "readback": {
+          "status": "PASS",
+          "report_git_blob": "f264478041b8f693e0183ff9872c930f99d02d56",
+          "reader_git_blob": "38cfe18bfcd119cca7cafe7e1680574bc59974e2",
+          "source_pins": 66,
+          "declared_retained_actual_source_sets_equal": true
+        },
+        "frozen_binary_identities": 49,
+        "unchanged_after_each_reached_native_phase": true,
+        "retained_executable_bytes": "Only independent issuer; other executable payloads not archived",
+        "full_job_log_git_blob": "f7a177ae95f495beda4768ced55019cf971aac3f",
+        "temporary_root_cleaned": true,
+        "original_fixture_state_retained": false,
+        "memory_commit_outcome": "UNKNOWN",
+        "wrapper_wall_seconds": 3239.44700403,
+        "cost_scope": "Seven complete original packages followed by four exact same-binary privileged parents. Every active inventory case must pass once; all original and explicit privileged ignored identities retained. No filters on complete packages, zero retries, two threads, unchanged original per-test deadlines. Waited child CPU and wrapper wall exclude checkout/tool setup and are not billable useful-learning or performance evidence."
+      },
+      "arm": {
+        "job": 142910542022,
+        "status": "cancelled",
+        "runner_id": 0,
+        "steps": 0,
+        "cause": "UNKNOWN"
+      },
+      "common_original_error": "agentd protocol error: dev native record response did not confirm the write",
+      "inner_stage": "UNKNOWN; original archive lacks owner Current/Pending/Ack, Memory cut and internal Agentd stage",
+      "memory_commit_outcome": "UNKNOWN; error is not proof of no commit",
+      "live_worker_owner_combination": false,
+      "live_worker_positive_parent": "NOT_RUN",
+      "unknown_write_retried": false,
+      "fix": "NOT_RUN",
+      "final_fmt": "NOT_RUN",
+      "complete_terminal_evidence_publication": {
+        "status": "PUBLISHED",
+        "pr": 7906,
+        "commit": "c58ffd0376df3a6cd6c54bfdaa8ed191c3c69d95",
+        "tree": "88084e422ea680ec51dc6e746023b756fc364707",
+        "parent": "88c359131efcedf260b500071e68288bc8fd0052",
+        "files": 26,
+        "readme": "qualification/dev-native-owner-d2-terminal-20261201-fadf/README.md",
+        "scope": "Original D2 terminal failures; #7898 still only D1 failures and D2 preparation"
+      },
+      "original_outcome_rewritten": false,
+      "training_authority": "DENY_ALL",
+      "adoption": false,
+      "reward": false,
+      "real_owner_write_parent_input": "Explicitly synthetic record; live Worker positive parent3 not reached"
+    },
+    "dev_native_owner_worker_diagnostics": {
+      "status": "PUBLISHED_SOURCE_ONLY; NEW_NATIVE_NOT_RUN",
+      "server_client": {
+        "pr": 7904,
+        "commit": "56d7842ccacc2bd5a65ff26d33565f804acc051e",
+        "tree": "3d5c32266169bdbef6545bcc91daff718a389700",
+        "files": 7,
+        "changed_lines": 405
+      },
+      "failure_observation_and_test_shim": {
+        "pr": 7905,
+        "commit": "d124eb77381dca419a0ceba49167fe251171da82",
+        "tree": "295b013620e37ea27e572bd52fcf12bc57fa121e",
+        "files": 3,
+        "changed_lines": 287
+      },
+      "fixed_stage_count": 27,
+      "client_gate": "code=request_rejected; strip one exact 'agentd protocol error: ' envelope; full static stage match; regenerate known constant text",
+      "underlying_error_payload_forwarded": false,
+      "call_order_guards_timeouts_unchanged": true,
+      "unknown_write_retried": false,
+      "failure_observation": "Both original results; verified owner Head; confirmed Agentd stop; bounded byte copies; only copied databases queried through existing read-only shim; original cleanup preserved",
+      "raw_database_bytes_retained": false,
+      "raw_signed_owner_reply_retained": false,
+      "complete_memory_cut_computed": false,
+      "original_just_fmt_check_and_diff": "PASS on exact combined10 source files; selected source preparation, not native or Clippy",
+      "compilation": "NOT_RUN",
+      "native": "NOT_RUN",
+      "clippy": "NOT_RUN",
+      "original_D2_commit_disposition": "UNKNOWN",
+      "proposed_epoch3": "Linux source preparation on d124; no run or result claimed at this checkpoint",
+      "authority": "No new Memory/Replay/training/adoption/reward authority"
+    }
+  },
+  "chain": {
+    "main": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+    "cost_source": "d64c2dc9a0e846d02fbd7c4d55823dbad82f596b",
+    "cost_runner": "53b82cb0bf1b56b433e751fcfc8f180acd68f925",
+    "cost_evidence": "10f3122ffc841080ce55b7beec07716111511280",
+    "cost_run": 46619122002,
+    "cost_jobs": [142543892592, 142543892003],
+    "each_feature_passed": 18,
+    "each_feature_ignored": 8,
+    "each_feature_failed": 0,
+    "each_feature_new_controls_passed": 4,
+    "elf_bytes_retained": false,
+    "source_record_costs_definition": 1,
+    "source_record_costs_test_calls": 8,
+    "observed_non_test_cost_producer_calls": 0,
+    "cell_task_readonly_bridge": "Original9PASS1FAIL retained. New fixed qualifier28a76e46 passed38 specified native cases, one compile-fail rustdoc and strict complete workspace Clippy; evidence-only commit and29whole remote files verified.",
+    "physical_cost_provenance_verified": false,
+    "independent_future_usefulness_verified": false,
+    "actual_consumer_use_verified": false,
+    "learning_improvement_bonus": false,
+    "chainwork_awarded": 0,
+    "finite_confirmation": {
+      "source": "1611ff6a29023bedd8d9ba6d1a090ff86a133b59",
+      "run": 46593497097,
+      "job": 142456836165,
+      "passed": false,
+      "window_seconds": 4,
+      "cpu_cores": 0.25,
+      "workers": 16,
+      "baseline_confirmations": 1,
+      "baseline_seconds": 3.075960277,
+      "pressure_confirmations": 0,
+      "calls": 472,
+      "refused": 456,
+      "errors": 16,
+      "successful_calls": 0,
+      "tree": "49b8d439c09b9600f20f4e3bf369ed21c8bc3e9b"
+    },
+    "cost_publication_result": "confirmed by original COMPLETE and exact ref/commit/tree/parent; no retry",
+    "cost_publication_process_exit": "UNKNOWN",
+    "pressure_and_scheduling_followups": "paused after automatic safety termination; exact rejected step UNKNOWN; no alternate-channel replay",
+    "cell_task_native": {
+      "product": "d8392d15c6cca9a9270993ae9b138f8a8bd89849",
+      "inventory": "f6b8ff1521d6b1cd77b4fc4f7f6635fafd39aab1",
+      "qualifier": "43353489487166866e3fd9cdcaf46c104f33c865",
+      "run": 46647326863,
+      "job": 142641923285,
+      "bridge": {
+        "passed": 9,
+        "failed": 1,
+        "ignored": 0,
+        "filtered": 1575,
+        "seconds": 3.75
+      },
+      "failure": "changed_parent_or_generation_never_rebinds_original_begin fixture assumed activation of old ancestor rolls active chain backward; strict greater-work rule correctly refused",
+      "remaining_funding_cases": "NOT_RUN",
+      "remaining_cell_cases": "NOT_RUN",
+      "remaining_task_cases": "NOT_RUN",
+      "typed_privacy_rustdoc": "NOT_RUN",
+      "whole_workspace_clippy": "NOT_RUN",
+      "archive": {
+        "id": 15488453529,
+        "bytes": 141895,
+        "sha256": "87fdbcc96733e10ffd04069c057da1cfdf5e5ed42ebd90752ade3c84f5297a5d",
+        "files": 51
+      },
+      "original_artifact_readback": "PASS; original Mac read-only job1a231af0fff-50d7-a0",
+      "fixture_patch": {
+        "bytes": 5085,
+        "sha256": "01e4ca2aa8b26c045787cbd41ba76948c2120080ab5ce522d3f11e92530f632d",
+        "scope": "two hunks in one test file; greater-work fork and original pins preserved",
+        "applied": true,
+        "applied_commit": "dad8dd0f3c000ef935cd30368dee5400478b3a57"
+      },
+      "recovery": {
+        "full_clone": "FAILED660s timeout; retained",
+        "full_tar": "FAILED600.152s timeout with partial bytes; retained",
+        "sparse_script_sha256": "0b9fcaac6c97f6ff7f0afb973a95ad4aa20ad7707265d6c83fbcdc74411cba3e",
+        "metadata_validation_job": "1a231f22c5f-50d7-2ca",
+        "metadata_status": "PASS; reconstructed exact root tree from all46383 metadata entries",
+        "selected_paths": 44,
+        "selected_bytes": 1326852,
+        "unselected_blob_contents_verified": false,
+        "restore_job": "1a231fca7c5-50d7-2f4",
+        "restore_outcome": "UNKNOWN; original status/read transport timeouts; no redispatch"
+      },
+      "original_epoch": {
+        "qualifier": "43353489487166866e3fd9cdcaf46c104f33c865",
+        "run": 46647326863,
+        "job": 142641923285,
+        "bridge": {
+          "passed": 9,
+          "failed": 1,
+          "ignored": 0,
+          "filtered": 1575,
+          "seconds": 3.75
+        },
+        "archive": {
+          "id": 15488453529,
+          "bytes": 141895,
+          "sha256": "87fdbcc96733e10ffd04069c057da1cfdf5e5ed42ebd90752ade3c84f5297a5d",
+          "files": 51
+        }
+      },
+      "new_epoch": {
+        "product": "dad8dd0f3c000ef935cd30368dee5400478b3a57",
+        "qualifier": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+        "tree": "3388467378df7223188491891ebd55c6ca716971",
+        "run": 46677431698,
+        "job": 142749079024,
+        "status": "SUCCESS",
+        "native_passed": 38,
+        "groups": {
+          "bridge": 10,
+          "funding": 12,
+          "cell": 12,
+          "task": 4
+        },
+        "compile_fail_rustdoc_passed": 1,
+        "workspace_all_targets_all_features_clippy": "PASS",
+        "listed_test_identities": 1585,
+        "entire_workspace_test_execution": false,
+        "source_fences": 6,
+        "source_files_each": 41843,
+        "source_bytes_each": 3999651803,
+        "source_unchanged": true,
+        "binary_payloads_retained": false,
+        "archive": {
+          "bytes": 153280,
+          "members": 75,
+          "whole_readback": true
+        },
+        "original_failed_epoch_preserved": true,
+        "production_fork_choice_changed": false
+      }
+    },
+    "cell_task_evidence_publication": {
+      "commit": "ee2d70833cb33011f60b211820cf884ab393b8e8",
+      "tree": "8a49f11d63a90dcc4f53d2a01a735393e509f989",
+      "parent": "28a76e469272ee091aae31efdaae87f9e83fcad6",
+      "branch": "docs/chain-cell-task-computation-qualification-20261201-fadf",
+      "files": 29,
+      "bytes": 1743783,
+      "channel": "original ProfHepta Mac h only",
+      "main_merged": false,
+      "new_native_dispatched": false,
+      "original_publisher": {
+        "job": "1a232b0d6fa-50d7-5ba",
+        "exit": 1,
+        "status": "FAILED_OR_UNKNOWN",
+        "ref_commit_verified": true,
+        "whole_file_readbacks": 18,
+        "failure": "19th file GET TCP443 I/O timeout after30.0436s; successful ref creation retained",
+        "result_sha256": "4718941fad9370d98f122d192065c04d2adb0f3f06f000a9781ae9cf667be9fb"
+      },
+      "separate_readback": {
+        "job": "1a232bc0ab1-50d7-5f3",
+        "exit": 0,
+        "status": "EVIDENCE_READBACK_VERIFIED",
+        "get_requests": 15,
+        "fresh_paths": 11,
+        "reused_original_whole_responses": 18,
+        "whole_files_verified": 29,
+        "bytes_verified": 1743783,
+        "mutations": 0,
+        "retries": 0,
+        "result_sha256": "52f60412718f5a7867faf51c4f785434c243afe9f7a1f98641a7f9d3093a07fd",
+        "report_sha256": "44fa7d152cd8355b78963c4dff39b8da16179d5fd6e9fc7d71189bb01bb4de86"
+      },
+      "new_chain_native_and_m12_and_pressure": "PAUSED"
+    },
+    "m12": {
+      "status": "SOURCE_CANDIDATE_ONLY; NOT_RUN",
+      "source_blobs": [
+        "46ef13454d34c9c81eafa357ec475a5ce2ed417f",
+        "5dfc281513cbc7ec0689a86c35bc68134fb9f704"
+      ],
+      "native_cases": 14,
+      "new_physical_cases": 4,
+      "native_executions": 0,
+      "existing_only": "READ_WRITE|NO_MUTEX|NOFOLLOW without CREATE or URI",
+      "source_committed_to_branch": false,
+      "producer_connected": false,
+      "baseline_funding12_is_m12_evidence": false
+    }
+  },
+  "unknown_remote_outcomes": [
+    {
+      "key": "hepta-audit-fadf-host-inventory-v1",
+      "host": "ai395",
+      "status": "UNKNOWN",
+      "job_id": null,
+      "reason": "MCP request timed out",
+      "redispatched": false
+    },
+    {
+      "key": "hepta-audit-fadf-rog-inventory-v1",
+      "host": "rog",
+      "status": "UNKNOWN",
+      "job_id": null,
+      "reason": "original exec cell21 finally returned MCP timeout",
+      "redispatched": false
+    },
+    {
+      "key": "hepta-learning-audit-fadf-rog-inventory-v1",
+      "host": "rog",
+      "status": "UNKNOWN",
+      "job_id": null,
+      "reason": "MCP timeout",
+      "redispatched": false
+    },
+    {
+      "key": "native-replay-build-artifact-read-46601937482-fadf-v1",
+      "status": "UNKNOWN",
+      "job_id": null,
+      "redispatched": false
+    }
+  ],
+  "active_implementation_paths": [
+    "Qualify published safe D failure stages and failure-only observations on a new exact source; retain original seven packages/four parents/deadlines; original D2 commit disposition UNKNOWN",
+    "Resolve actual owner serialization failure before claiming one live Worker turn through separate-UID owner and Agentd into cold Memory; new Worker positive parent not run",
+    "Resolve first empty-patch harness owner.start failure from original trace; retain raw UNKNOWN task_calls separately from pre-worker phase inference and both inner/outer failures",
+    "Keep completed Chain38/doc/clippy and evidence-only publication scopes distinct; new Chain native/M12/pressure paused; no Chain operation in this report refresh",
+    "Freeze fresh source-separated semantic learning protocol with untouched future quality/retention and matched flat/ensemble baselines before training",
+    "Prove future usefulness, physical cost provenance and consumer use independently before learning reward or activation"
+  ],
+  "coverage_note": "Whole-tree inventories and selected semantic audits/qualified package scopes. D1 build101 failures retained. D2 ordinary seven-package suites passed on Linux/Intel but both failed real-owner write parent; remaining parents/fix/fmt not reached. First empty-patch harness failed before worker by trace/source inference; raw task_calls UNKNOWN. No assertion of whole-repository semantic proof or scientific blocker closure.",
+  "audit_branch_gates": {
+    "source": "dba3f8671354c30703cfd79ed17f300254be034c",
+    "architecture": {
+      "run": 46643443158,
+      "source_head_job": 142628338840,
+      "source_head_status": "SUCCESS",
+      "base_merge_job": 142628338275,
+      "base_merge_status": "FAILED exact merge identity before native",
+      "required_job": 142649076099,
+      "required_status": "FAILED"
+    },
+    "blocking": {
+      "run": 46643444047,
+      "contract_job": 142628542978,
+      "contract_status": "FAILED checkout identity; neither source head nor exact event-base synthetic merge",
+      "blob_job": 142628343191,
+      "blob_status": "SUCCESS",
+      "intel_mac_job": 142628544368,
+      "intel_mac_status": "SUCCESS",
+      "arm4_and_native_path": "CANCELLED with no runner; cause UNKNOWN",
+      "required_job": 142664029071,
+      "required_status": "FAILED"
+    },
+    "observed_main": "7898157a33d95e552891c40e203448f961e08129",
+    "pr_base_metadata": "a50fce5fce9a09bfc276b37dcb9f56bd179d8ab4",
+    "actual_merge_ref": "28fa61d36980b887330c42790c574bcfa072ddd7",
+    "actual_merge_parents": [
+      "7898157a33d95e552891c40e203448f961e08129",
+      "dba3f8671354c30703cfd79ed17f300254be034c"
+    ],
+    "cause": "Observed base identity mismatch; underlying hosting metadata cause UNKNOWN",
+    "gate_weakened": false,
+    "forced_update": false,
+    "all_checks_passed": false,
+    "observation_scope": "Historical dba3f gate observations retained; no rerun or new qualification by this report refresh."
+  },
+  "main_sources_rechecked_during_checkpoint": false,
+  "report_source_base": "62d91c287c92f95ebe114201269567f7222f4f23",
+  "historical_main_sources_readback": {
+    "hepta": "7898157a33d95e552891c40e203448f961e08129",
+    "chain": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+    "audit_ref_before_update": "7fa41c867337bb703c7b8d1b3e81844a44ce929b",
+    "force": false,
+    "main_merge": false
+  },
+  "main_sources_refresh_scope": "Prior checkpoint main observations retain their original time; this refresh performs no Chain operation and does not re-read either main.",
+  "refresh_scientific_scope": {
+    "B01_through_B13": "UNCHANGED_FROM_PREVIOUS_CHECKPOINT; no new scientific closure",
+    "consumed_final": "UNCHANGED_CONSUMED",
+    "retention_failure": "UNCHANGED",
+    "CG_PCG_speed_claim": "UNCHANGED_SCOPED; no new training experiment",
+    "new_model_or_scientific_run_by_report_refresh": false
+  }
+}
