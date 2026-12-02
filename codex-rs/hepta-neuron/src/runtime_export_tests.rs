@@ -57,6 +57,7 @@ fn legacy_recovery_cannot_publish_relabelled_canonical_state() {
         recovered.canonical_checkpoint(&first.tick, 10_000),
         Err(NeuronProtocolError::BindingMismatch("runtime binding"))
     );
+    drop(recovered);
     assert_eq!(checked(fs::read(fixture.0.join("journal"))), bytes);
     assert_eq!(checked(witness.current()), Some(anchor));
     assert_eq!(model.calls, 1);
@@ -81,18 +82,18 @@ fn pending_witness_blocks_export_until_original_tick_reconciles() {
         .output
         .tick
         .clone();
-    let bytes = checked(fs::read(fixture.0.join("journal")));
+    let bytes = runtime.journal.bytes_for_test();
     assert_eq!(
         runtime.canonical_checkpoint(&pending_tick, 10_000),
         Err(NeuronProtocolError::BindingMismatch("pending witness"))
     );
     assert_eq!(checked(witness.current()), None);
-    assert_eq!(checked(fs::read(fixture.0.join("journal"))), bytes);
+    assert_eq!(runtime.journal.bytes_for_test(), bytes);
     let reconciled = checked(runtime.tick(&mut model, first_input));
     let exported = checked(runtime.canonical_checkpoint(&reconciled.tick, 10_000));
     assert_eq!(exported.logical_sequence, 1);
     assert_eq!(model.calls, 1);
-    assert_eq!(checked(fs::read(fixture.0.join("journal"))), bytes);
+    assert_eq!(runtime.journal.bytes_for_test(), bytes);
 }
 
 #[test]
@@ -103,7 +104,7 @@ fn changed_or_unavailable_witness_blocks_canonical_export() {
     let mut model = FakeModel::new();
     let first = checked(runtime.tick(&mut model, input(1, Digest32::ZERO)));
     let original = checked(runtime.canonical_checkpoint(&first.tick, 10_000));
-    let bytes = checked(fs::read(fixture.0.join("journal")));
+    let bytes = runtime.journal.bytes_for_test();
     let anchor = checked(witness.current());
     *witness.current.lock().expect("witness lock") = Some(JournalAnchor {
         sequence: 2,
@@ -123,7 +124,7 @@ fn changed_or_unavailable_witness_blocks_canonical_export() {
         checked(runtime.canonical_checkpoint(&first.tick, 10_000)),
         original
     );
-    assert_eq!(checked(fs::read(fixture.0.join("journal"))), bytes);
+    assert_eq!(runtime.journal.bytes_for_test(), bytes);
     assert_eq!(model.calls, 1);
 }
 
@@ -212,6 +213,7 @@ fn saturation_summary_is_retained_across_rollover_and_cold_recovery() {
         recovered.canonical_checkpoint(&forged, 10_000),
         Err(NeuronProtocolError::BindingMismatch("committed identity"))
     );
+    drop(recovered);
     assert_eq!(checked(fs::read(fixture.0.join("journal"))), bytes);
     assert_eq!(checked(fs::read(fixture.0.join("successor"))), successor);
     assert_eq!(model.calls, 1);

@@ -44,12 +44,12 @@ fn independent_binding_record_reopens_without_changing_bytes_or_native_identity(
         record.binding.native_config_digest(),
         checked(record.binding.native.digest())
     );
-    assert_eq!(checked(fs::read(fixture.0.join("binding"))), bytes);
     assert!(matches!(
         RuntimeBindingRecordV2::recover(fixture.named_file("binding"), scope(), binding()),
         Err(NeuronRuntimeBindingErrorV2::Storage(JournalError::Busy))
     ));
     drop(record);
+    assert_eq!(checked(fs::read(fixture.0.join("binding"))), bytes);
     assert!(
         RuntimeBindingRecordV2::recover(fixture.named_file("binding"), scope(), binding()).is_ok()
     );
@@ -149,15 +149,15 @@ fn bootstrap_resumes_only_an_identified_matching_binding_prefix() {
         scope(),
         binding(),
     ));
-    assert_eq!(checked(fs::read(fixture.0.join("binding"))), bytes);
     drop(record);
+    assert_eq!(checked(fs::read(fixture.0.join("binding"))), bytes);
     let repeated = checked(RuntimeBindingRecordV2::bootstrap(
         fixture.named_file("binding"),
         scope(),
         binding(),
     ));
-    assert_eq!(checked(fs::read(fixture.0.join("binding"))), bytes);
     drop(repeated);
+    assert_eq!(checked(fs::read(fixture.0.join("binding"))), bytes);
     let unidentified = bytes[..40].to_vec();
     checked(fs::write(fixture.0.join("binding"), &unidentified));
     assert!(matches!(

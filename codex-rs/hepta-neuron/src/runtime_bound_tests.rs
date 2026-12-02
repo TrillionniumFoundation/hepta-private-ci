@@ -427,11 +427,12 @@ fn bound_rollover_and_cold_chain_recovery_retain_the_same_runtime_identity() {
             .sequence,
         5
     );
-    assert_eq!(checked(fs::read(fixture.0.join("binding"))), binding);
     assert_eq!(
         checked(recovered.canonical_checkpoint(&fifth.tick, 10_000)).encoder_digest,
         prepared().config.encoder_digest
     );
+    drop(recovered);
+    assert_eq!(checked(fs::read(fixture.0.join("binding"))), binding);
 }
 
 #[test]
@@ -468,6 +469,7 @@ fn bound_first_commit_reconciliation_uses_independent_intent_without_reexecuting
     assert_eq!(checked(recovered.current_anchor()), Some(anchor));
     assert_eq!(checked(witness.current()), Some(anchor));
     assert_eq!(model.calls, 1);
+    drop(recovered);
     assert_eq!(checked(fs::read(fixture.0.join("journal"))), journal);
     assert_eq!(checked(fs::read(fixture.0.join("binding"))), record);
 }
