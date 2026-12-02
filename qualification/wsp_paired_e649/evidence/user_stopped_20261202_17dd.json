@@ -1,0 +1,467 @@
+{
+  "schema": "hepta-wsp-user-stop-observation-v1",
+  "job_id": "1a234c416a2-50d7-1617",
+  "user_directed_stop": true,
+  "observed_state": "cancelled",
+  "observed_exit_code": -15,
+  "stop_unix_ms": 1796212225940,
+  "source_changed": false,
+  "verified_source_file_count": 49,
+  "source_mismatches": [],
+  "manifest_sha256": "badca2e79535608ae4e6414548978df0bd27fadc66836eb3f726c291ec96fe29",
+  "original_report_sha256": "808af083553ec0fb7dba2adec96d9a9af43d9465ac2d676a6ac3954e19f023de",
+  "source_report_bytes": 29351,
+  "report": {
+    "schema": "hepta-wsp-partial-evidence-report-v1",
+    "manifest_identity": "4694c055f16298df3a4b81da659824bd5b2e781761d174137f07efc9ecd0cd52",
+    "reported_unix": 1796212323.531434,
+    "planned_samples": 5082,
+    "attempted_samples": 76,
+    "complete_samples": 75,
+    "attempt_count": 76,
+    "durable_generated_token_lower_bound_all_attempts": 1686725,
+    "generation_wall_seconds_lower_bound_all_attempts": 30284.497982377885,
+    "generation_cpu_seconds_lower_bound_all_attempts": 11733.785867000002,
+    "peak_mlx_bytes_observed": 2099190844,
+    "peak_process_rss_bytes_observed": 5028511744,
+    "load_audit_seconds_all_workers": 189.93525666743517,
+    "load_audit_cpu_seconds_all_workers": 192.239227,
+    "load_worker_count": 76,
+    "resource_budget": {
+      "manifest_identity": "4694c055f16298df3a4b81da659824bd5b2e781761d174137f07efc9ecd0cd52",
+      "hours": 24,
+      "start_unix": 1796181596.413725,
+      "deadline_unix": 1796267996.413725
+    },
+    "completed_invocations_wall_seconds": 0,
+    "completed_invocations_child_cpu_seconds": 0,
+    "integrity_errors": [],
+    "journal_parse_errors": [],
+    "panels": {
+      "math": {
+        "planned_questions": 500,
+        "planned_pairs": 2000,
+        "attempted_pairs": 26,
+        "completed_pairs": 25,
+        "graded_pairs": 25,
+        "graded_questions": 25,
+        "unattempted_pairs": 1974,
+        "attempted_by_arm": {
+          "base": 26,
+          "candidate": 26
+        },
+        "completed_by_arm": {
+          "base": 25,
+          "candidate": 26
+        },
+        "cap_count_completed_by_arm": {
+          "base": 22,
+          "candidate": 11
+        },
+        "incomplete_pairs": [
+          {
+            "item_id": "test/precalculus/659.json",
+            "replicate": 0,
+            "attempted_arms": [
+              "base",
+              "candidate"
+            ],
+            "completed_arms": [
+              "candidate"
+            ]
+          }
+        ],
+        "grader_unavailable_pairs": [],
+        "paired_correct_count": {
+          "base": 3,
+          "candidate": 9
+        },
+        "paired_accuracy": {
+          "base": 0.12,
+          "candidate": 0.36
+        },
+        "question_cluster_paired_difference": {
+          "mean": 0.24,
+          "ci95": [
+            0.08,
+            0.4
+          ],
+          "questions": 25,
+          "bootstrap_draws": 10000,
+          "seed": 649,
+          "method": "percentile bootstrap over question-level paired means",
+          "caution": "Descriptive time-limited prefix interval; not an equivalence test or a guarantee for unobserved tasks. Identical observed differences can give a degenerate empirical interval."
+        },
+        "full_matrix_completed": false,
+        "claim_status": "partial fixed-profile observation"
+      },
+      "ifeval": {
+        "planned_questions": 541,
+        "planned_pairs": 541,
+        "attempted_pairs": 12,
+        "completed_pairs": 12,
+        "graded_pairs": 12,
+        "graded_questions": 12,
+        "unattempted_pairs": 529,
+        "attempted_by_arm": {
+          "base": 12,
+          "candidate": 12
+        },
+        "completed_by_arm": {
+          "base": 12,
+          "candidate": 12
+        },
+        "cap_count_completed_by_arm": {
+          "base": 8,
+          "candidate": 0
+        },
+        "incomplete_pairs": [],
+        "grader_unavailable_pairs": [],
+        "paired_correct_count": {
+          "base": 3,
+          "candidate": 9
+        },
+        "paired_accuracy": {
+          "base": 0.25,
+          "candidate": 0.75
+        },
+        "question_cluster_paired_difference": {
+          "mean": 0.5,
+          "ci95": [
+            0.25,
+            0.75
+          ],
+          "questions": 12,
+          "bootstrap_draws": 10000,
+          "seed": 650,
+          "method": "percentile bootstrap over question-level paired means",
+          "caution": "Descriptive time-limited prefix interval; not an equivalence test or a guarantee for unobserved tasks. Identical observed differences can give a degenerate empirical interval."
+        },
+        "full_matrix_completed": false,
+        "claim_status": "partial fixed-profile observation"
+      }
+    },
+    "paired_rows": [
+      {
+        "kind": "math",
+        "item_id": "test/algebra/1214.json",
+        "replicate": 0,
+        "base": 1,
+        "candidate": 1,
+        "difference": 0
+      },
+      {
+        "kind": "math",
+        "item_id": "test/algebra/1255.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 1,
+        "difference": 1
+      },
+      {
+        "kind": "math",
+        "item_id": "test/algebra/1578.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 0,
+        "difference": 0
+      },
+      {
+        "kind": "math",
+        "item_id": "test/algebra/2157.json",
+        "replicate": 0,
+        "base": 1,
+        "candidate": 1,
+        "difference": 0
+      },
+      {
+        "kind": "math",
+        "item_id": "test/algebra/2176.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 1,
+        "difference": 1
+      },
+      {
+        "kind": "math",
+        "item_id": "test/algebra/2551.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 1,
+        "difference": 1
+      },
+      {
+        "kind": "math",
+        "item_id": "test/algebra/733.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 0,
+        "difference": 0
+      },
+      {
+        "kind": "math",
+        "item_id": "test/counting_and_probability/913.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 1,
+        "difference": 1
+      },
+      {
+        "kind": "math",
+        "item_id": "test/geometry/226.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 0,
+        "difference": 0
+      },
+      {
+        "kind": "math",
+        "item_id": "test/geometry/538.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 1,
+        "difference": 1
+      },
+      {
+        "kind": "math",
+        "item_id": "test/geometry/702.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 0,
+        "difference": 0
+      },
+      {
+        "kind": "math",
+        "item_id": "test/geometry/947.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 0,
+        "difference": 0
+      },
+      {
+        "kind": "math",
+        "item_id": "test/intermediate_algebra/102.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 0,
+        "difference": 0
+      },
+      {
+        "kind": "math",
+        "item_id": "test/intermediate_algebra/1111.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 0,
+        "difference": 0
+      },
+      {
+        "kind": "math",
+        "item_id": "test/intermediate_algebra/1279.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 0,
+        "difference": 0
+      },
+      {
+        "kind": "math",
+        "item_id": "test/intermediate_algebra/1544.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 0,
+        "difference": 0
+      },
+      {
+        "kind": "math",
+        "item_id": "test/intermediate_algebra/1992.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 0,
+        "difference": 0
+      },
+      {
+        "kind": "math",
+        "item_id": "test/intermediate_algebra/2015.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 0,
+        "difference": 0
+      },
+      {
+        "kind": "math",
+        "item_id": "test/number_theory/516.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 0,
+        "difference": 0
+      },
+      {
+        "kind": "math",
+        "item_id": "test/number_theory/612.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 0,
+        "difference": 0
+      },
+      {
+        "kind": "math",
+        "item_id": "test/number_theory/753.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 0,
+        "difference": 0
+      },
+      {
+        "kind": "math",
+        "item_id": "test/prealgebra/1840.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 0,
+        "difference": 0
+      },
+      {
+        "kind": "math",
+        "item_id": "test/prealgebra/930.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 1,
+        "difference": 1
+      },
+      {
+        "kind": "math",
+        "item_id": "test/precalculus/477.json",
+        "replicate": 0,
+        "base": 1,
+        "candidate": 1,
+        "difference": 0
+      },
+      {
+        "kind": "math",
+        "item_id": "test/precalculus/695.json",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 0,
+        "difference": 0
+      },
+      {
+        "kind": "ifeval",
+        "item_id": "ifeval_1148",
+        "replicate": 0,
+        "base": 1,
+        "candidate": 1,
+        "difference": 0
+      },
+      {
+        "kind": "ifeval",
+        "item_id": "ifeval_1375",
+        "replicate": 0,
+        "base": 1,
+        "candidate": 1,
+        "difference": 0
+      },
+      {
+        "kind": "ifeval",
+        "item_id": "ifeval_1653",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 1,
+        "difference": 1
+      },
+      {
+        "kind": "ifeval",
+        "item_id": "ifeval_2357",
+        "replicate": 0,
+        "base": 1,
+        "candidate": 1,
+        "difference": 0
+      },
+      {
+        "kind": "ifeval",
+        "item_id": "ifeval_3191",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 0,
+        "difference": 0
+      },
+      {
+        "kind": "ifeval",
+        "item_id": "ifeval_3335",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 0,
+        "difference": 0
+      },
+      {
+        "kind": "ifeval",
+        "item_id": "ifeval_357",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 1,
+        "difference": 1
+      },
+      {
+        "kind": "ifeval",
+        "item_id": "ifeval_3624",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 1,
+        "difference": 1
+      },
+      {
+        "kind": "ifeval",
+        "item_id": "ifeval_3633",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 0,
+        "difference": 0
+      },
+      {
+        "kind": "ifeval",
+        "item_id": "ifeval_3743",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 1,
+        "difference": 1
+      },
+      {
+        "kind": "ifeval",
+        "item_id": "ifeval_3751",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 1,
+        "difference": 1
+      },
+      {
+        "kind": "ifeval",
+        "item_id": "ifeval_3756",
+        "replicate": 0,
+        "base": 0,
+        "candidate": 1,
+        "difference": 1
+      }
+    ],
+    "ifeval_two_row_literal_sensitivity": {
+      "ifeval_1122": {
+        "base": {
+          "observed": false,
+          "status": "not observed"
+        },
+        "candidate": {
+          "observed": false,
+          "status": "not observed"
+        }
+      },
+      "ifeval_1129": {
+        "base": {
+          "observed": false,
+          "status": "not observed"
+        },
+        "candidate": {
+          "observed": false,
+          "status": "not observed"
+        }
+      }
+    },
+    "interpretation": "Both arms must be complete and graded to enter a paired difference. Missing arms and grader errors remain explicit. Completed token-limit generations remain in the accuracy denominator. Failure costs include all attempts. Retention non-significance does not establish no regression."
+  },
+  "interpretation": "Existing fixed public-edit evaluation stopped at user direction. Incomplete prefix retained; no restart, no full-matrix completion, no BP time comparison, no Cell/Circuit or cross-user qualification."
+}
