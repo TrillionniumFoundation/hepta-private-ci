@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.original4324.belief-action-constraints.design.v1",
+  "status": "DESIGN_ONLY_NO_SOLVER_MODEL_OR_NEW_WORLD",
+  "parent_original4324_study": {
+    "source": "582fd0a8c1bb1d7de7880c4c2d947b0cdf10636c",
+    "result_sha256": "8fddfb28684b200841a8534ae23a0528c9b074a693ef4afc5b5cadc768db9873",
+    "status": "EXACT_SELECTED_ROW_OUTER_EMPTY",
+    "not_retried": true
+  },
+  "input": {
+    "trace_root_result_sha256": "c21ab95b73bf096faf04162014795e7b1a84bdea8285db4dcf44a66900208368",
+    "input_snapshot_sha256": "7281b089916cf4367e7f18f7e0831349037842be59841b4edef7ab88d95f4335",
+    "worlds": 128,
+    "states": 59256,
+    "target": "actual frozen131 candidate_action; original continuation/STOP must remain unchanged"
+  },
+  "family": {
+    "parameter_indices": "4272..4320 plus 4323, original Belief49 only",
+    "coefficient_abs_cap": 8,
+    "logit_margin": 9.313225746154785e-10,
+    "threshold_fixed_point_bits": 192,
+    "threshold_atanh_terms": 64,
+    "objective": "minimum L1 displacement,49 real parameters+49 continuous epigraph coordinates",
+    "maximum_changed_words": 49,
+    "body_and_Q_bitwise_fixed": true,
+    "radius": "source-only minimal outward F64 sqrt(sum((8+abs(oldB_i))^2))",
+    "old_STOP_rows_supported": 0
+  },
+  "solver": {
+    "calls": 1,
+    "method": "highs-ds",
+    "options": {
+      "disp": true,
+      "presolve": true,
+      "time_limit": 120,
+      "maxiter": 10000,
+      "primal_feasibility_tolerance": 1e-10,
+      "dual_feasibility_tolerance": 1e-10,
+      "threads": 1,
+      "parallel": false,
+      "random_seed": 0
+    },
+    "numeric_infeasible": "UNPROVEN",
+    "finite_endpoint_allowed_without_optimal_status": true,
+    "after_outcome_clipping_nudge_rescaling_second_solve": false,
+    "inner_rows": "sufficient mathematical-sigmoid contraction with affine RN protection; not a global libm theorem"
+  },
+  "budget": {
+    "proposal_cpu": 180,
+    "proposal_wall": 360,
+    "proposal_host_timeout": 420,
+    "qualification_cpu": 300,
+    "qualification_wall": 300,
+    "qualification_host_timeout": 360,
+    "memory_bytes": 2147483648,
+    "max_rows": 118610,
+    "max_coefficients": 5816836,
+    "max_full_requests": 129,
+    "full_body_cap": 237024,
+    "head_fold_cap": 948096,
+    "tanh_cap": 11377152,
+    "sigmoid_cap": 237024
+  },
+  "runtime": {
+    "source_commit": "860ea4e1d0722f7fab3a5c1736b7cab59dc53830",
+    "full_binary_sha256": "551e09aedb562b055f85fe1fdc0d5e5cc17398abb26aa03be27a753698f79fe7",
+    "readonly_impl": "8fa9aacc4dde59784234fabf75cf56511c842a35b555d37211f4aeacb08a735f",
+    "guard_impl": "13b33567eae3e5268ce4f1edc5d6555bae73c1ba43ee61c7667fa533c02b3dbe",
+    "scipy_source_protocol_sha256": "432acf13506acd65c252ff071eeb1f205ed8a2c84d51392ec074e4271825776a"
+  },
+  "acceptance": {
+    "full_native_target_actions_all_states": true,
+    "all_baseline_and_fixed_body_Q_words_exact": true,
+    "all_normalized_physical_graph_words_exact": true,
+    "all_state_gross_noninferiority": true,
+    "unresolved_states": 0,
+    "minimum_pooled_gain": 9.5367431640625e-7,
+    "one_conditional_owner_with_exact_inverse": true,
+    "NDU": "Unpriced",
+    "production_adoption": false
+  },
+  "information": {
+    "new_worlds": 0,
+    "new_holdouts": 0,
+    "fresh512": false,
+    "final1024": false,
+    "gradient_steps": 0,
+    "uses_disclosed_128_policy_targets": true
+  }
+}
+
