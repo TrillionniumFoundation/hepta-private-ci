@@ -180,7 +180,7 @@ def main():
     protocol=inp.loads((root/"PROTOCOL.json").read_bytes())
     budget=runio.Budget(CPU0,CHILD0,WALL0,protocol["budgets"]["planning_cpu_seconds"],protocol["budgets"]["planning_wall_seconds"])
     invoker=None;captured={};data=None;status="PLANNING_INCOMPLETE";detail=None;phase="source_admission"
-    phase_reports=[];candidate=None;selection=None;bias_plan=None;actual=None;error=None
+    phase_reports=[];candidate=None;selection=None;bias_plan=None;actual=None;error=None;status_before_exception=None
     try:
         seal,captured=runio.source_capture(root,out)
         runtime=runio.runtime_check(protocol)
@@ -273,32 +273,33 @@ def main():
     except ScientificStop as stop:
         status=stop.status;detail=stop.detail
     except BaseException as exception:
+        status_before_exception=status;status="PLANNING_FAILED_OR_INCOMPLETE"
         error=repr(exception);detail=traceback.format_exc()
     finally:
         if invoker is not None:invoker.persist()
-        changes=runio.source_changes(root,out,captured)
-        runtime_changes=runio.runtime_changes(protocol)
-        input_changes=[]
-        if data is not None:
-            for item in data["initial_input_pins"]:
-                if runio.file_hash(item["absolute_path"])!=item["sha256"]:input_changes.append(item["absolute_path"])
+        status_before_final_checks=status
+        records={} if data is None else {item["absolute_path"]:item for item in data["initial_input_pins"]}
+        changes,runtime_changes,input_changes,resource_gate=runio.final_checks(root,out,captured,protocol,records,budget)
         if changes or runtime_changes or input_changes:
             status="SOURCE_RUNTIME_OR_INPUT_CHANGED"
+        if not resource_gate["passed"]:status="RESOURCE_BUDGET_OR_CLEANUP_FAILURE"
         result={"schema":"hepta.original4324.single-row.planning-result.v1","status":status,"phase":phase,"error":error,
+            "status_before_exception":status_before_exception,"status_before_final_checks":status_before_final_checks,
             "detail":detail,"selected_row":None if selection is None else selection["selected_row"],
             "bias_plan_status":None if bias_plan is None else bias_plan["status"],
             "candidate":candidate,"phase_reports":phase_reports,"actual_requests":0 if invoker is None else len(invoker.attempts),
             "full_body_forwards":0,"partial_neural_work_is_counted":True,
             "source_changes":changes,"runtime_changes":runtime_changes,"input_changes":input_changes,
-            "source_seal_sha256":runio.file_hash(root/"SOURCE_SEAL.json"),"process_cleanup_unresolved":budget.cleanup_unresolved,
-            "cpu_seconds":budget.cpu(),"wall_seconds":budget.wall(),"imports_cpu_seconds":IMPORT_CPU,"imports_wall_seconds":IMPORT_WALL,
+            "source_seal_sha256":captured.get("SOURCE_SEAL.json",{}).get("sha256"),"process_cleanup_unresolved":budget.cleanup_unresolved,
+            "final_resource_gate":resource_gate,"cpu_seconds":resource_gate["cpu_seconds"],"wall_seconds":resource_gate["wall_seconds"],
+            "imports_cpu_seconds":IMPORT_CPU,"imports_wall_seconds":IMPORT_WALL,
             "cost_scope":"self+native children from before NumPy/helper imports through final checks; final serialization excluded; outer supervisor retained separately",
             "new_worlds":0,"gradient_calls":0,"optimizer_calls":0,"fresh512_accessed":False,"final1024_accessed":False,
             "NDU_status":"Unpriced","neural_counts_on_failed_prefix":"known logged counters or UNKNOWN up to reserved counts; never assumed zero"}
         inp.write_json(out/"RESULT.json",result);runio.final_manifest(out)
         print(json.dumps({"status":status,"phase":phase,"requests":result["actual_requests"],
                           "cpu_seconds":result["cpu_seconds"],"wall_seconds":result["wall_seconds"]}),flush=True)
-    return 0 if error is None and not changes and not runtime_changes and not input_changes else 1
+    return 0 if error is None and not changes and not runtime_changes and not input_changes and resource_gate["passed"] else 1
 
 if __name__=="__main__":sys.exit(main())
 

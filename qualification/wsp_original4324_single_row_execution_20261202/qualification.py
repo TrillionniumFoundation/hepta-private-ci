@@ -152,7 +152,9 @@ def main():
         protocol["budgets"]["full_qualification_wall_seconds"])
     phase="admit_unique_proposal";status="QUALIFICATION_INCOMPLETE";error=None
     captured={};invoker=None;comparisons=[];quality=None;artifacts=None;inputs_initial={}
-    proposal=None;aggregate=None;expected_calls=128;parameter_gates=None
+    proposal=None;aggregate=None;expected_calls=128;parameter_gates=None;status_before_exception=None
+    def remember(path):
+        inputs_initial[str(path)]={"sha256":runio.file_hash(path),"bytes":path.stat().st_size}
     try:
         seal,captured=runio.source_capture(root,out);runio.runtime_check(protocol)
         planning=root/"planning_v1"
@@ -171,9 +173,12 @@ def main():
         assert proposal["source_seal_sha256"]==runio.file_hash(root/"SOURCE_SEAL.json")
         assert not proposal["source_changes"] and not proposal["runtime_changes"] and not proposal["input_changes"]
         assert proposal["actual_requests"]==3 and not proposal["process_cleanup_unresolved"]
+        assert proposal["final_resource_gate"]["passed"] and proposal["error"] is None
         snapshot=inp.loads(inp.pin(protocol["input_snapshot_path"],protocol["input_snapshot_sha256"]))
+        inputs_initial[protocol["input_snapshot_path"]]={"sha256":protocol["input_snapshot_sha256"]}
         trace_root=Path(snapshot["trace_root"])
         trace_manifest=inp.loads(inp.pin(trace_root/"execution_v1/MANIFEST.json",snapshot["manifest"]["sha256"],snapshot["manifest"]["bytes"]))
+        inputs_initial[str(trace_root/"execution_v1/MANIFEST.json")]=snapshot["manifest"]
         checkpoint=planned("original_checkpoint.json");base=planned("base4324.safetensors")
         candidate=planned("CANDIDATE_CHECKPOINT.private.json")
         assert inp.sha(checkpoint)==snapshot["checkpoint"]["sha256"]
@@ -190,11 +195,13 @@ def main():
         inp.write_bytes(inputs/"original_checkpoint.json",checkpoint)
         inp.write_bytes(inputs/"candidate_checkpoint.json",candidate)
         inp.write_bytes(inputs/"base4324.safetensors",base)
+        for name in ("original_checkpoint.json","candidate_checkpoint.json","base4324.safetensors"):remember(inputs/name)
         state=out/"state";assert not state.exists()
         config={"state_dir":str(state),"controller_workspace_roots":[str(inputs)],
             "hosts":{"research_disabled":{"ssh_target":"unused","remote_state_dir":"/tmp/hepta-partial-unused",
                 "platform":"linux","allow_execute":False,"allow_pty":False,"allow_write":False}}}
         inp.write_json(inputs/"RUNTIME_CONFIG.json",config)
+        remember(inputs/"RUNTIME_CONFIG.json")
         radius=float(inp.values(protocol["norm_screen"]["joint_radius_le_hex"],1)[0])
         common={"operation":"plan","profile":PROFILE,
             "expected_implementation_sha256":protocol["runtime"]["guard_implementation_sha256"],
@@ -208,7 +215,9 @@ def main():
             raw=world["public_json"].encode();assert inp.sha(raw)==world["expected_public_sha256"]
             item=snapshot["worlds"][ordinal]["public"]
             assert inp.pin(trace_root/item["path"],item["sha256"],item["bytes"])==raw
+            inputs_initial[str(trace_root/item["path"])]=item
             inp.write_bytes(inputs/f"world_{ordinal:03}.public.json",raw)
+            remember(inputs/f"world_{ordinal:03}.public.json")
             public_worlds.append({"public_json":world["public_json"],"expected_public_sha256":world["expected_public_sha256"]})
         invoker=runio.Invoker(out,budget,protocol,129)
         binary=protocol["runtime"]["binaries"]["full"]
@@ -222,6 +231,7 @@ def main():
             params=dict(common,worlds=[public_worlds[ordinal]])
             request={"kind":"audit","params":params,"expected_replay_implementation_sha256":binary["implementation_sha256"]}
             request_path=inputs/f"world_{ordinal:03}.request.json";inp.write_json(request_path,request)
+            remember(request_path)
             assert request_path.stat().st_size<=3*1024**2
             label=f"world_{ordinal:03}"
             path=invoker.invoke(label,binary,[inputs/"RUNTIME_CONFIG.json",request_path],
@@ -268,10 +278,16 @@ def main():
             status="ONE_CANDIDATE_FULL_REPLAY_NOT_QUALIFIED"
         else:
             phase="one_pooled_original4324_roundtrip"
+            stability={"source_changes":runio.source_changes(root,out,captured),
+                "runtime_changes":runio.runtime_changes(protocol),"input_changes":runio.input_changes(inputs_initial)}
+            inp.write_json(out/"PRE_OWNER_IDENTITY_GATE.json",stability)
+            assert not any(stability.values()),"identity changed before conditional owner request"
+            budget.check()
             expected_calls=129
             params=dict(common,operation="roundtrip",worlds=public_worlds)
             request={"kind":"guard","params":params}
             request_path=inputs/"GUARD.request.json";inp.write_json(request_path,request)
+            remember(request_path)
             assert request_path.stat().st_size<=3*1024**2
             path=invoker.invoke("GUARD",binary,[inputs/"RUNTIME_CONFIG.json",request_path],
                 {"request_sha256":runio.file_hash(request_path),"config_sha256":runio.file_hash(inputs/"RUNTIME_CONFIG.json")},
@@ -303,29 +319,30 @@ def main():
                 status="ONE_CANDIDATE_REFUSED_BY_NATIVE_GUARD_AND_RESTORED"
         budget.check()
     except BaseException as exception:
+        status_before_exception=status;status="QUALIFICATION_FAILED_OR_INCOMPLETE"
         error=repr(exception)
         inp.write_json(out/"ERROR.json",{"phase":phase,"error":error,"traceback":traceback.format_exc()})
     finally:
         if invoker is not None:invoker.persist()
-        changes=runio.source_changes(root,out,captured)
-        runtime_changes=runio.runtime_changes(protocol)
-        input_changes=[]
-        for path,item in inputs_initial.items():
-            if runio.file_hash(path)!=item["sha256"]:input_changes.append(path)
+        status_before_final_checks=status
+        changes,runtime_changes,input_changes,resource_gate=runio.final_checks(root,out,captured,protocol,inputs_initial,budget)
         if changes or runtime_changes or input_changes:status="SOURCE_RUNTIME_OR_INPUT_CHANGED"
+        if not resource_gate["passed"]:status="RESOURCE_BUDGET_OR_CLEANUP_FAILURE"
         result={"schema":"hepta.original4324.single-row.full-qualification-result.v1","status":status,"phase":phase,"error":error,
+            "status_before_exception":status_before_exception,"status_before_final_checks":status_before_final_checks,
             "actual_requests":0 if invoker is None else len(invoker.attempts),"expected_requests_for_completed_path":expected_calls,
             "world_comparisons":comparisons,"aggregate":aggregate,"native_quality":quality,"artifact_audit":artifacts,
             "parameter_gates":parameter_gates,"source_changes":changes,"runtime_changes":runtime_changes,"input_changes":input_changes,
-            "source_seal_sha256":runio.file_hash(root/"SOURCE_SEAL.json"),"process_cleanup_unresolved":budget.cleanup_unresolved,
-            "cpu_seconds":budget.cpu(),"wall_seconds":budget.wall(),"imports_cpu_seconds":IMPORT_CPU,"imports_wall_seconds":IMPORT_WALL,
+            "source_seal_sha256":captured.get("SOURCE_SEAL.json",{}).get("sha256"),"process_cleanup_unresolved":budget.cleanup_unresolved,
+            "final_resource_gate":resource_gate,"cpu_seconds":resource_gate["cpu_seconds"],"wall_seconds":resource_gate["wall_seconds"],
+            "imports_cpu_seconds":IMPORT_CPU,"imports_wall_seconds":IMPORT_WALL,
             "timing_scope":"self+native children from before NumPy/helper imports through final checks; final serialization excluded",
             "new_worlds":0,"raw_law_runs":0,"gradient_calls":0,"fresh512_accessed":False,"final1024_accessed":False,
             "NDU_status":"Unpriced","same_architecture_is_not_a_cost_calibration":True,"production_adoption":False}
         inp.write_json(out/"RESULT.json",result);runio.final_manifest(out)
         print(json.dumps({"status":status,"phase":phase,"requests":result["actual_requests"],
             "cpu_seconds":result["cpu_seconds"],"wall_seconds":result["wall_seconds"]}),flush=True)
-    return 0 if error is None and not changes and not runtime_changes and not input_changes else 1
+    return 0 if error is None and not changes and not runtime_changes and not input_changes and resource_gate["passed"] else 1
 
 if __name__=="__main__":sys.exit(main())
 

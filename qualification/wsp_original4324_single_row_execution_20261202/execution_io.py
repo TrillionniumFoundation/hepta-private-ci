@@ -58,8 +58,17 @@ def runtime_check(protocol):
     parsed=loads(raw)
     assert parsed["source_commit"]==protocol["runtime_source_commit"]
     assert parsed["source_tree"]==protocol["runtime_source_tree"]
-    for item in runtime["binaries"].values():
+    for name,item in runtime["binaries"].items():
+        origin=parsed["binaries"]["original" if name=="full" else name]
+        assert all(item[key]==origin[key] for key in ("path","bytes","sha256"))
+        assert item["implementation_sha256"]==origin["implementation_identities"]["--implementation-sha256"]
         pin(item["path"],item["sha256"],item["bytes"])
+    assert runtime["guard_implementation_sha256"]==parsed["binaries"]["original"]["implementation_identities"]["--guard-implementation-sha256"]
+    for key in ("libraries","kernel_boot_id","uname","libc","loader_environment"):
+        assert runtime[key]==parsed[key]
+    for name,item in parsed["serde"].items():
+        assert Path(name).name==name
+        pin(Path(receipt["path"]).parent/name,item["sha256"],item["bytes"])
     for item in runtime["libraries"]:
         pin(item["path"],item["sha256"],item["bytes"])
     assert Path("/proc/sys/kernel/random/boot_id").read_text().strip()==runtime["kernel_boot_id"]
@@ -94,6 +103,26 @@ def runtime_changes(protocol):
     try:runtime_check(protocol)
     except Exception as error:errors.append(repr(error))
     return errors
+
+
+def input_changes(records):
+    changes=[]
+    for path,item in records.items():
+        try:pin(path,item["sha256"],item.get("bytes"))
+        except Exception as error:changes.append({"path":str(path),"error":repr(error)})
+    return changes
+
+
+def final_checks(root,out,captured,protocol,records,budget):
+    source=source_changes(root,out,captured)
+    runtime=runtime_changes(protocol)
+    inputs=input_changes(records)
+    # Sample the values used by the resource verdict after all identity checks.
+    cpu=budget.cpu();wall=budget.wall()
+    resource={"passed":not budget.cleanup_unresolved and cpu<=budget.cpu_limit and wall<=budget.wall_limit,
+        "cpu_seconds":cpu,"wall_seconds":wall,"cpu_limit_seconds":budget.cpu_limit,
+        "wall_limit_seconds":budget.wall_limit,"cleanup_unresolved":budget.cleanup_unresolved}
+    return source,runtime,inputs,resource
 
 
 class Budget:
