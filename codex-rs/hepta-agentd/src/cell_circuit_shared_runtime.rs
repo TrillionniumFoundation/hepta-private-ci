@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use codex_hepta_automation::{AutomationStore, CircuitSharedComputationTicketV2, TaskFlowError};
+use codex_hepta_automation::{AutomationStore, CircuitAdvanceV2, CircuitSharedComputationTicketV2, TaskFlowError};
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_neuron::{CellActionHeadBatchAttemptV1, CellActionHeadBatchBindingV1,
     CellActionHeadBatchRequestV1, FrozenCellActionHeadBatchV1, SharedEncoderDriver};
@@ -17,6 +17,8 @@ use crate::cell_circuit_shared_plan::{plans_digest, validate_queued};
 
 #[path = "cell_circuit_shared_observe.rs"]
 mod observe;
+#[path = "cell_circuit_shared_execution.rs"]
+mod execution;
 
 /// Only a concrete cold batch is installed by the constructor; this private
 /// erasure does not permit callers to supply fabricated numerical receipts.
@@ -46,12 +48,24 @@ pub struct AgentdSharedCellCircuitBootstrapV1 {
 #[derive(Clone)]
 pub struct AgentdSharedCellCircuitHandleV1 { sender: mpsc::Sender<Query> }
 
+#[derive(Debug)]
+pub enum CellCircuitSharedAdvanceResultV1 {
+    Pending { shared_work_digest: Sha256Digest },
+    RecordedIndeterminate { shared_work_digest: Sha256Digest, response_digest: Sha256Digest },
+    Advanced { shared_work_digest: Sha256Digest, response_digest: Sha256Digest,
+        /// Each adoption independently uses its own current fence. A refusal
+        /// neither reruns the shared work nor discards other members' results.
+        members: Vec<Result<CircuitAdvanceV2, CellCircuitErrorV1>> },
+}
+
 #[derive(Clone, Copy)]
 enum Mode { Fresh, Readback }
 
 enum Query {
     Observe { member: usize, request: CellCircuitAdvanceRequestV1, mode: Mode,
         response: oneshot::Sender<Result<CellCircuitAdvanceResultV1, CellCircuitErrorV1>> },
+    Shared { requests: Vec<CellCircuitAdvanceRequestV1>, mode: Mode,
+        response: oneshot::Sender<Result<CellCircuitSharedAdvanceResultV1, CellCircuitErrorV1>> },
 }
 
 enum Retained {
@@ -70,6 +84,7 @@ impl AgentdSharedCellCircuitBootstrapV1 {
     ) -> Result<(Self, AgentdSharedCellCircuitHandleV1), CellCircuitErrorV1> {
         if !(1..=64).contains(&capacity) || identity.spawn_generation == 0
             || port.binding().source.scope.agent_id.as_str() != identity.agent_id.as_str()
+            || port.last_attempt().is_some()
         { return Err(CellCircuitErrorV1::Invalid("shared Circuit owner identity/capacity")); }
         let policy_digest = plans_digest(port.binding(), &plans)?;
         let (sender, receiver) = mpsc::channel(capacity);
@@ -99,6 +114,10 @@ impl AgentdSharedCellCircuitBootstrapV1 {
             match query {
                 Query::Observe { member, request, mode, response } => {
                     let result = self.observe(&state, &store, &cancellation, member, request, mode).await;
+                    let _ = response.send(result);
+                }
+                Query::Shared { requests, mode, response } => {
+                    let result = self.advance_shared(&state, &store, &cancellation, requests, mode).await;
                     let _ = response.send(result);
                 }
             }
@@ -142,6 +161,30 @@ impl AgentdSharedCellCircuitBootstrapV1 {
 }
 
 impl AgentdSharedCellCircuitHandleV1 {
+    /// Execute only a newly committed complete group. A last-key receipt is
+    /// never treated as durable history; existing rows take the readback path.
+    pub async fn advance(&self, requests: Vec<CellCircuitAdvanceRequestV1>)
+        -> Result<CellCircuitSharedAdvanceResultV1, CellCircuitErrorV1> {
+        self.enqueue_shared(requests, Mode::Fresh).await
+    }
+
+    pub async fn reconcile(&self, requests: Vec<CellCircuitAdvanceRequestV1>)
+        -> Result<CellCircuitSharedAdvanceResultV1, CellCircuitErrorV1> {
+        self.enqueue_shared(requests, Mode::Readback).await
+    }
+
+    async fn enqueue_shared(&self, requests: Vec<CellCircuitAdvanceRequestV1>, mode: Mode)
+        -> Result<CellCircuitSharedAdvanceResultV1, CellCircuitErrorV1> {
+        if !(1..=32).contains(&requests.len()) { return Err(CellCircuitErrorV1::Invalid("shared Circuit queue count")); }
+        for request in &requests { validate_queued(request)?; }
+        let (response, receiver) = oneshot::channel();
+        self.sender.try_send(Query::Shared { requests, mode, response }).map_err(|e| match e {
+            mpsc::error::TrySendError::Full(_) => CellCircuitErrorV1::Busy,
+            mpsc::error::TrySendError::Closed(_) => CellCircuitErrorV1::Closed,
+        })?;
+        receiver.await.map_err(|_| CellCircuitErrorV1::Closed)?
+    }
+
     /// Query this member's exact source through the real evidence owner; no head runs.
     pub async fn observe(&self, member: usize, request: CellCircuitAdvanceRequestV1)
         -> Result<CellCircuitAdvanceResultV1, CellCircuitErrorV1> {

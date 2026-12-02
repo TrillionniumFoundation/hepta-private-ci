@@ -98,6 +98,7 @@ pub use cell_circuit_runtime::CellCircuitAdvanceResultV1;
 pub use cell_circuit_runtime::CellCircuitErrorV1;
 pub use cell_circuit_shared_runtime::AgentdSharedCellCircuitBootstrapV1;
 pub use cell_circuit_shared_runtime::AgentdSharedCellCircuitHandleV1;
+pub use cell_circuit_shared_runtime::CellCircuitSharedAdvanceResultV1;
 pub use cell_circuit_shared_plan::CELL_CIRCUIT_SHARED_PROFILE_V1;
 pub use cell_evidence_runtime::AgentdCellEvidenceBootstrapV1;
 pub use cell_evidence_runtime::AgentdCellEvidenceErrorV1;
