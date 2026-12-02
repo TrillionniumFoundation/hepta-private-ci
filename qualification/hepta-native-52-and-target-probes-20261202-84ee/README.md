@@ -156,3 +156,17 @@ only updates that stored path and compression checksum; all original byte
 checksums remain unchanged. The previous layout is preserved at commit
 `7db9a131e7880bfb00534492e346de7d704f118a`. No executable source changed and
 no test or benchmark was rerun for this packaging step.
+
+## Evidence packaging and Windows prerequisite
+
+The original CI blob-size gate rejected the 837,361-byte compressed source
+manifest. Its two ordered parts are independent gzip files, each below the
+unchanged 512,000-byte repository limit. Decompress each outer part and
+concatenate in filename order to recover the exact original gzip stream;
+decompress that stream to recover the unchanged 2,704,753-byte JSON manifest.
+The archive map preserves both original hashes and records both part layers.
+
+This branch incorporates #7964 by a normal merge and is reviewed on that
+prerequisite. Its two Windows fixture changes have their own retained native
+and Windows CI evidence. The objective script and the historical measurements
+above are unchanged; the combined branch requires its own CI results.
