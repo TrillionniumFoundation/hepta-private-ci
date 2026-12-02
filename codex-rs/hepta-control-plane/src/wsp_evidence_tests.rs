@@ -159,3 +159,23 @@ fn nonfinite_declared_cost_and_duplicate_cost_accounting_are_rejected() {
         WeightEvidenceError::InvalidAccounting
     );
 }
+
+#[test]
+fn measurement_wire_binds_exact_contract_and_refuses_legacy_v1_inference() {
+    use crate::wsp_measure::*;
+    let (mut source, record) = fixture();
+    let bytes = encode_weight_measure(&record.binding.measure).unwrap();
+    assert_eq!(decode_weight_measure(&bytes).unwrap(), record.binding.measure);
+    for end in 0..bytes.len() {
+        assert!(decode_weight_measure(&bytes[..end]).is_err());
+    }
+    let mut extended = bytes.clone();
+    extended.push(0);
+    assert!(decode_weight_measure(&extended).is_err());
+    source.bytes[..8].copy_from_slice(b"HWPSEV01");
+    assert_eq!(verify_weight_evidence(&source, Digest32::of_bytes(&source.bytes),
+        &record.binding, &source.scope, 101).unwrap_err(), WeightEvidenceError::InvalidEncoding);
+    let mut wrong = record.clone();
+    wrong.binding.measure.aggregation = WeightMeasureAggregation::UniformCohortRootMean { world_count: 3 };
+    assert_eq!(encode_weight_evidence(&wrong).unwrap_err(), WeightEvidenceError::BindingMismatch);
+}

@@ -112,6 +112,14 @@ impl WeightQ32Interval {
         )
     }
 
+    /// Monotone clipping of absolute values, not clipping an improvement delta.
+    pub fn clamp(self, lower: FixedQ32, upper: FixedQ32) -> Result<Self, WeightNumericError> {
+        if lower > upper {
+            return Err(WeightNumericError::InvertedInterval);
+        }
+        Self::new(self.lower.clamp(lower, upper), self.upper.clamp(lower, upper))
+    }
+
     pub fn divide_positive_integer(self, divisor: u32) -> Result<Self, WeightNumericError> {
         if divisor == 0 {
             return Err(WeightNumericError::Overflow);

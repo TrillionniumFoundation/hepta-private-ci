@@ -11,10 +11,11 @@ use codex_hepta_types::StableId;
 
 use crate::wsp_fixed::WeightF64Interval;
 use crate::wsp_fixed::WeightNumericError;
+use crate::wsp_measure::{WeightMeasureBinding, WeightMeasureAggregation, encode_weight_measure, decode_weight_measure};
 
 pub const MAX_WEIGHT_EVIDENCE_BYTES: usize = 4096;
 pub const WEIGHT_EVIDENCE_PIN_COUNT: usize = 20;
-const MAGIC: &[u8; 8] = b"HWPSEV01";
+const MAGIC: &[u8; 8] = b"HWPSEV02";
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(usize)]
@@ -50,6 +51,7 @@ pub enum WeightCandidateKind {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct WeightEvidenceBinding {
+    pub measure: WeightMeasureBinding,
     pub kind: WeightCandidateKind,
     pub pins: [Digest32; WEIGHT_EVIDENCE_PIN_COUNT],
     pub world_count: u16,
@@ -232,6 +234,10 @@ pub fn encode_weight_evidence(
     for pin in record.binding.pins {
         bytes.extend_from_slice(pin.as_array());
     }
+    let measure = encode_weight_measure(&record.binding.measure)
+        .map_err(|_| WeightEvidenceError::BindingMismatch)?;
+    bytes.extend_from_slice(&(measure.len() as u16).to_be_bytes());
+    bytes.extend_from_slice(&measure);
     push_band(&mut bytes, record.gross_delta);
     match record.absolute_quality {
         Some(bands) => {
@@ -261,7 +267,14 @@ fn push_band(bytes: &mut Vec<u8>, band: WeightF64Interval) {
 
 fn validate_record(record: &WeightEvidenceRecord) -> Result<(), WeightEvidenceError> {
     let binding = &record.binding;
-    if binding.world_count == 0
+    encode_weight_measure(&binding.measure).map_err(|_| WeightEvidenceError::BindingMismatch)?;
+    let population_matches = match binding.measure.aggregation {
+        WeightMeasureAggregation::UniformCohortRootMean { world_count } => world_count == binding.world_count,
+        WeightMeasureAggregation::AllDecisionStates { state_count } => state_count == binding.state_count,
+    };
+    if !population_matches
+        || binding.measure.semantic_profile != binding.pin(WeightEvidencePin::SemanticProfile)
+        || binding.world_count == 0
         || binding.world_count > 128
         || binding.state_count == 0
         || binding.state_count > 100_000
@@ -309,6 +322,11 @@ fn decode_weight_evidence(bytes: &[u8]) -> Result<WeightEvidenceRecord, WeightEv
     for pin in &mut pins {
         *pin = Digest32::from_array(reader.take()?);
     }
+    let measure_len = usize::from(u16::from_be_bytes(reader.take()?));
+    let end = reader.offset.checked_add(measure_len).ok_or(WeightEvidenceError::InvalidEncoding)?;
+    let measure = decode_weight_measure(reader.bytes.get(reader.offset..end).ok_or(WeightEvidenceError::InvalidEncoding)?)
+        .map_err(|_| WeightEvidenceError::InvalidEncoding)?;
+    reader.offset = end;
     let gross_delta = reader.band()?;
     let absolute_quality = match reader.byte()? {
         0 => None,
@@ -329,6 +347,7 @@ fn decode_weight_evidence(bytes: &[u8]) -> Result<WeightEvidenceRecord, WeightEv
     }
     let record = WeightEvidenceRecord {
         binding: WeightEvidenceBinding {
+            measure,
             kind,
             pins,
             world_count,

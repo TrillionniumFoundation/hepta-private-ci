@@ -30,6 +30,7 @@ use crate::prepare_plan;
 use crate::wsp_context::*;
 use crate::wsp_evidence::*;
 use crate::wsp_fixed::*;
+use crate::wsp_measure::*;
 use crate::wsp_pricing::*;
 
 pub(crate) fn id(value: &str) -> StableId {
@@ -72,6 +73,20 @@ impl ImmutableResearchEvidenceSource for Source {
 pub(crate) fn fixture() -> (Source, WeightEvidenceRecord) {
     let record = WeightEvidenceRecord {
         binding: WeightEvidenceBinding {
+            measure: WeightMeasureBinding {
+                semantic_profile: digest("synthetic-pin-0"),
+                metric: WeightMetricKind::GrossPolicyValueDelta,
+                law: WeightEvaluatedLaw::RowNormalizedStoredLaw,
+                aggregation: WeightMeasureAggregation::UniformCohortRootMean { world_count: 2 },
+                normalization_order: WeightNormalizationOrder::AggregateThenNormalize,
+                cost_placement: WeightQualityCostPlacement::AfterQualityNormalization,
+                source_unit: id("reward"),
+                source_unit_definition: digest("synthetic-policy-reward-definition"),
+                quality_axis: id("quality"),
+                normalized_unit: id("normalized-reward"),
+                axis_registry_digest: digest("unresolved-synthetic-registry"),
+                normalization_manifest_digest: digest("unresolved-synthetic-normalization"),
+            },
             kind: WeightCandidateKind::StructuralProgram,
             pins: std::array::from_fn(|index| {
                 Digest32::of_bytes(format!("synthetic-pin-{index}").as_bytes())
@@ -145,10 +160,19 @@ pub(crate) fn refresh_context(record: &mut WeightUtilityContextRecord) {
         weight_axis_registry_digest(&record.axis_registry).unwrap();
     record.profile.normalization_manifest_digest =
         weight_normalization_digest(&record.normalizations, record.pricing.as_deref()).unwrap();
+    record.quality_measure.axis_registry_digest = record.profile.axis_registry_digest;
+    record.quality_measure.normalization_manifest_digest = record.profile.normalization_manifest_digest;
+}
+
+/// Explicitly reissue a synthetic evidence/context mapping after fixture changes.
+/// Production has no such default; both real owners must authenticate the new binding.
+pub(crate) fn refresh_fixture(fixture: &mut Fixture) {
+    refresh_context(&mut fixture.context);
+    fixture.evidence.binding.measure = fixture.context.quality_measure.clone();
 }
 
 pub(crate) fn full_fixture(extra_axis: bool) -> Fixture {
-    let (source, evidence) = fixture();
+    let (source, mut evidence) = fixture();
     let quality_owner = id("quality-owner");
     let cost_owner = id("cost-owner");
     let quality_axis = id("quality");
@@ -201,16 +225,9 @@ pub(crate) fn full_fixture(extra_axis: bool) -> Fixture {
             axis: row.axis.clone(),
             source_unit: row.source_unit.clone(),
             normalized_unit: row.normalized_unit.clone(),
-            rule: if row.axis == quality_axis {
-                WeightNormalization::AffineRelative {
-                    scale: FixedQ32::ONE,
-                    cancellation_proof: digest("synthetic-affine-cancellation"),
-                }
-            } else {
-                WeightNormalization::AffineAbsolute {
-                    scale: FixedQ32::ONE,
-                    offset: FixedQ32::ZERO,
-                }
+            rule: WeightNormalization::AffineAbsolute {
+                scale: FixedQ32::ONE,
+                offset: FixedQ32::ZERO,
             },
         })
         .collect();
@@ -277,11 +294,13 @@ pub(crate) fn full_fixture(extra_axis: bool) -> Fixture {
         axis_registry: registry,
         normalizations,
         pricing: Some(prices),
+        quality_measure: evidence.binding.measure.clone(),
         quality_owner: quality_owner.clone(),
         quality_axis: quality_axis.clone(),
         candidate_id: id("qualified-candidate"),
     };
     refresh_context(&mut context);
+    evidence.binding.measure = context.quality_measure.clone();
     let mut costs = vec![];
     for owner in [&cost_owner, &quality_owner] {
         for candidate in [false, true] {

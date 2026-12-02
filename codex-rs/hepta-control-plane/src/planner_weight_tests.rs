@@ -97,7 +97,7 @@ fn declared_scenario_and_registered_zero_prices_keep_distinct_evidence() {
             declaration_digest: digest("synthetic-declaration"),
         };
     }
-    refresh_context(&mut fixture.context);
+    refresh_fixture(&mut fixture);
     let (evidence, context, costs, snapshot, prepared) = freeze(&fixture);
     assert!(costs.declared_scenario());
     assert_eq!(
@@ -119,7 +119,7 @@ fn declared_scenario_and_registered_zero_prices_keep_distinct_evidence() {
             registration_digest: digest("synthetic-registered-zero"),
         };
     }
-    refresh_context(&mut fixture.context);
+    refresh_fixture(&mut fixture);
     let (evidence, context, costs, snapshot, prepared) = freeze(&fixture);
     let result = plan_weight_comparison(
         &evidence,
@@ -214,14 +214,14 @@ fn all_registry_and_normalization_contents_are_required_even_with_nonzero_hashes
 }
 
 #[test]
-fn affine_relative_quality_cannot_supply_missing_absolute_bands() {
+fn a_positive_delta_cannot_supply_missing_absolute_bands() {
     let mut fixture = full_fixture(/*extra_axis*/ false);
     fixture.context.normalizations[0].rule = WeightNormalization::AffineAbsolute {
         scale: FixedQ32::ONE,
         offset: q(/*value*/ 0.5),
     };
     fixture.evidence.absolute_quality = None;
-    refresh_context(&mut fixture.context);
+    refresh_fixture(&mut fixture);
     let (evidence, context, costs, snapshot, prepared) = freeze(&fixture);
     assert_eq!(
         plan_weight_comparison(
@@ -287,7 +287,7 @@ fn cost_observations_cannot_be_rebound_after_pricing_or_generation_changes() {
     let (evidence, context, costs, snapshot, prepared) = freeze(&fixture);
     fixture.context.pricing.as_mut().unwrap()[1].price_per_unit =
         WeightQ32Interval::point(q(/*value*/ 0.5));
-    refresh_context(&mut fixture.context);
+    refresh_fixture(&mut fixture);
     let changed = resolve_context(&fixture);
     assert_eq!(
         plan_weight_comparison(
@@ -398,7 +398,7 @@ fn pareto_incomparability_and_exact_scalarization_tie_stay_slow_path() {
             },
         ],
     });
-    refresh_context(&mut fixture.context);
+    refresh_fixture(&mut fixture);
     let (evidence, context, costs, snapshot, prepared) = freeze(&fixture);
     let result = plan_weight_comparison(
         &evidence,
@@ -477,4 +477,90 @@ fn evidence_words_and_full_conversion_intervals_remain_in_the_advisory_receipt()
     assert!(bound.interval.upper() > bound.interval.lower());
     assert_eq!(bound.submitted, bound.interval.lower());
     assert_eq!(result.conversion_profile, WEIGHT_Q32_CONVERSION_PROFILE);
+}
+
+#[test]
+fn every_measure_dimension_is_checked_against_the_registered_host_contract() {
+    use crate::wsp_measure::*;
+    for dimension in 0..10 {
+        let mut fixture = full_fixture(false);
+        match dimension {
+            0 => fixture.evidence.binding.measure.metric = WeightMetricKind::EpisodeSuccessProbabilityDelta,
+            1 => fixture.evidence.binding.measure.law = WeightEvaluatedLaw::RawNativeBranchWeights,
+            2 => fixture.evidence.binding.measure.aggregation = WeightMeasureAggregation::AllDecisionStates { state_count: 4 },
+            3 => fixture.evidence.binding.measure.source_unit = id("accuracy"),
+            4 => fixture.evidence.binding.measure.source_unit_definition = digest("same-name-different-unit-definition"),
+            5 => fixture.evidence.binding.measure.quality_axis = id("other-quality"),
+            6 => fixture.evidence.binding.measure.normalized_unit = id("other-normalized-unit"),
+            7 => fixture.evidence.binding.measure.normalization_manifest_digest = digest("other-full-normalization"),
+            8 => fixture.evidence.binding.measure.normalization_order = WeightNormalizationOrder::NormalizeEachRootThenAggregate,
+            _ => fixture.evidence.binding.measure.cost_placement = WeightQualityCostPlacement::BeforeQualityNormalization,
+        }
+        let (evidence, context, costs, snapshot, prepared) = freeze(&fixture);
+        assert_eq!(plan_weight_comparison(&evidence, Some(&context), Some(&costs),
+            &snapshot, &prepared, 110).unwrap_err(), WeightNduError::BindingMismatch);
+    }
+}
+
+#[test]
+fn independent_absolute_clipping_can_remove_a_positive_gross_delta() {
+    let mut fixture = full_fixture(false);
+    fixture.context.normalizations[0].rule = WeightNormalization::ClippedAffineAbsolute {
+        scale: FixedQ32::ONE, offset: FixedQ32::ZERO, lower: FixedQ32::ZERO, upper: FixedQ32::ONE,
+    };
+    fixture.evidence.absolute_quality = Some([band(2.0, 2.0), band(2.25, 2.25)]);
+    refresh_fixture(&mut fixture);
+    let (evidence, context, costs, snapshot, prepared) = freeze(&fixture);
+    let result = plan_weight_comparison(&evidence, Some(&context), Some(&costs),
+        &snapshot, &prepared, 110).unwrap();
+    assert_eq!(result.normalized_quality_difference, Some(WeightQ32Interval::point(FixedQ32::ZERO)));
+    assert_eq!(result.evaluation.unwrap().plan.chosen_candidate_id(), Some(&id("abstain")));
+    let quality: Vec<_> = result.bounds.iter().filter(|row| row.owner_id == id("quality-owner")
+        && row.axis == id("quality") && row.class == WeightAxisClass::Utility).collect();
+    assert_eq!(quality.len(), 2);
+    assert!(quality.iter().all(|row| row.interval == WeightQ32Interval::point(FixedQ32::ONE)));
+}
+
+#[test]
+fn negative_absolute_endpoints_clip_before_the_interval_difference() {
+    let mut fixture = full_fixture(false);
+    fixture.context.normalizations[0].rule = WeightNormalization::ClippedAffineAbsolute {
+        scale: q(2.0), offset: q(0.5), lower: q(-1.0), upper: q(1.0),
+    };
+    fixture.evidence.absolute_quality = Some([band(-0.8, -0.7), band(-0.6, -0.4)]);
+    refresh_fixture(&mut fixture);
+    let (evidence, context, costs, snapshot, prepared) = freeze(&fixture);
+    let result = plan_weight_comparison(&evidence, Some(&context), Some(&costs),
+        &snapshot, &prepared, 110).unwrap();
+    let difference = result.normalized_quality_difference.unwrap();
+    // Baseline [-1,-.9], candidate [-.7,-.3] => outward [.2,.7].
+    assert!(difference.lower() <= q(0.2));
+    assert!(difference.upper() >= q(0.7));
+    assert!(difference.lower() >= q(0.2).checked_sub(FixedQ32::from_raw(4)).unwrap());
+    assert!(difference.upper() <= q(0.7).checked_add(FixedQ32::from_raw(4)).unwrap());
+}
+
+#[test]
+fn relative_quality_per_world_clipping_and_other_semantics_fail_closed() {
+    use crate::wsp_measure::*;
+    for unsupported in 0..6 {
+        let mut fixture = full_fixture(false);
+        match unsupported {
+            0 => fixture.context.normalizations[0].rule = WeightNormalization::AffineRelative {
+                scale: FixedQ32::ONE, cancellation_proof: digest("not-an-absolute-quality"),
+            },
+            1 => fixture.context.normalizations[0].rule = WeightNormalization::ClippedAffineAbsolute {
+                scale: q(-1.0), offset: FixedQ32::ZERO, lower: q(-1.0), upper: q(1.0),
+            },
+            2 => fixture.context.quality_measure.metric = WeightMetricKind::EpisodeSuccessProbabilityDelta,
+            3 => fixture.context.quality_measure.aggregation = WeightMeasureAggregation::AllDecisionStates { state_count: 4 },
+            4 => fixture.context.quality_measure.normalization_order = WeightNormalizationOrder::NormalizeEachRootThenAggregate,
+            _ => fixture.context.quality_measure.cost_placement = WeightQualityCostPlacement::BeforeQualityNormalization,
+        }
+        refresh_fixture(&mut fixture);
+        let error = resolve_weight_utility_context(&ContextSource(fixture.context.clone()),
+            &fixture.context.scope, context_policy(&fixture.context), 101).unwrap_err();
+        assert_eq!(error, if unsupported < 2 { WeightContextError::UnsupportedNormalization }
+            else { WeightContextError::UnsupportedMeasurement });
+    }
 }

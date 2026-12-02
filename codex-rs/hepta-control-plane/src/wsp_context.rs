@@ -18,6 +18,7 @@ use codex_hepta_types::StableId;
 use crate::NduPlanningInputV1;
 use crate::canonical_ndu_planning_policy_digest;
 use crate::wsp_evidence::WeightObservationScope;
+use crate::wsp_measure::{WeightMeasureBinding, WeightMeasureAggregation, WeightMetricKind, WeightNormalizationOrder, WeightQualityCostPlacement, encode_weight_measure};
 use crate::wsp_pricing::WeightPriceRegistration;
 use crate::wsp_pricing::pricing_bytes;
 
@@ -43,6 +44,14 @@ pub struct WeightAxisRegistration {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum WeightNormalization {
+    /// Normalize the absolute aggregated quality, then apply a monotone clip.
+    /// Work prices are separate terms after this quality normalization.
+    ClippedAffineAbsolute {
+        scale: FixedQ32,
+        offset: FixedQ32,
+        lower: FixedQ32,
+        upper: FixedQ32,
+    },
     AffineAbsolute {
         scale: FixedQ32,
         offset: FixedQ32,
@@ -77,6 +86,7 @@ pub struct WeightUtilityContextRecord {
     pub axis_registry: Vec<WeightAxisRegistration>,
     pub normalizations: Vec<WeightNormalizationRecord>,
     pub pricing: Option<Vec<WeightPriceRegistration>>,
+    pub quality_measure: WeightMeasureBinding,
     pub quality_owner: StableId,
     pub quality_axis: StableId,
     pub candidate_id: StableId,
@@ -121,6 +131,8 @@ pub enum WeightContextError {
     InvalidScope,
     Expired,
     InvalidNduProfile,
+    MeasurementBindingMismatch,
+    UnsupportedMeasurement,
 }
 
 impl fmt::Display for WeightContextError {
@@ -173,6 +185,12 @@ pub fn weight_normalization_digest(
         text(&mut bytes, record.source_unit.as_str());
         text(&mut bytes, record.normalized_unit.as_str());
         match &record.rule {
+            WeightNormalization::ClippedAffineAbsolute { scale, offset, lower, upper } => {
+                bytes.push(3);
+                for word in [scale, offset, lower, upper] {
+                    bytes.extend_from_slice(&word.raw().to_be_bytes());
+                }
+            }
             WeightNormalization::AffineAbsolute { scale, offset } => {
                 bytes.push(0);
                 bytes.extend_from_slice(&scale.raw().to_be_bytes());
@@ -229,6 +247,27 @@ pub fn resolve_weight_utility_context(
         || normalization_digest != profile.normalization_manifest_digest
     {
         return Err(WeightContextError::ContentDigestMismatch);
+    }
+    let measure = &record.quality_measure;
+    let measure_bytes = encode_weight_measure(measure)
+        .map_err(|_| WeightContextError::MeasurementBindingMismatch)?;
+    if measure.metric != WeightMetricKind::GrossPolicyValueDelta
+        || !matches!(measure.aggregation, WeightMeasureAggregation::UniformCohortRootMean { .. })
+        || measure.normalization_order != WeightNormalizationOrder::AggregateThenNormalize
+        || measure.cost_placement != WeightQualityCostPlacement::AfterQualityNormalization
+    {
+        return Err(WeightContextError::UnsupportedMeasurement);
+    }
+    let quality_registration = record.axis_registry.iter()
+        .find(|axis| axis.class == WeightAxisClass::Utility && axis.axis == record.quality_axis)
+        .ok_or(WeightContextError::Incomplete)?;
+    if measure.quality_axis != record.quality_axis
+        || measure.source_unit != quality_registration.source_unit
+        || measure.normalized_unit != quality_registration.normalized_unit
+        || measure.axis_registry_digest != registry_digest
+        || measure.normalization_manifest_digest != normalization_digest
+    {
+        return Err(WeightContextError::MeasurementBindingMismatch);
     }
     let mut expected = BTreeSet::new();
     for (axis, direction) in &profile.dimensions {
@@ -293,7 +332,8 @@ pub fn resolve_weight_utility_context(
         return Err(WeightContextError::ContentDigestMismatch);
     }
     let contents_digest = Digest32::of_parts(&[
-        b"hepta.weight.resolved-context.v1\0",
+        b"hepta.weight.resolved-context.v2\0",
+        &measure_bytes,
         registry_digest.as_array(),
         normalization_digest.as_array(),
         policy_digest.as_array(),
@@ -342,6 +382,12 @@ fn check_registration(
         return Err(WeightContextError::Incomplete);
     }
     match &normalization.rule {
+        WeightNormalization::ClippedAffineAbsolute { scale, lower, upper, .. } => {
+            if class != WeightAxisClass::Utility || axis != &record.quality_axis
+                || scale.raw() < 0 || lower > upper {
+                return Err(WeightContextError::UnsupportedNormalization);
+            }
+        }
         WeightNormalization::AffineAbsolute { scale, offset } => {
             if scale.raw() < 0
                 || (class != WeightAxisClass::Utility && (scale.raw() == 0 || offset.raw() != 0))
@@ -349,17 +395,10 @@ fn check_registration(
                 return Err(WeightContextError::UnsupportedNormalization);
             }
         }
-        WeightNormalization::AffineRelative {
-            scale,
-            cancellation_proof,
-        } => {
-            if class != WeightAxisClass::Utility
-                || axis != &record.quality_axis
-                || scale.raw() <= 0
-                || cancellation_proof.is_zero()
-            {
-                return Err(WeightContextError::UnsupportedNormalization);
-            }
+        WeightNormalization::AffineRelative { .. } => {
+            // V2 evidence carries a delta, not a registered absolute quality.
+            // This adapter now requires both absolute bands even for affine rules.
+            return Err(WeightContextError::UnsupportedNormalization);
         }
         WeightNormalization::Unsupported { .. } => {
             return Err(WeightContextError::UnsupportedNormalization);

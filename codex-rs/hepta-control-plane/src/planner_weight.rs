@@ -67,6 +67,8 @@ pub struct WeightNduComparison {
     pub evidence_digest: Digest32,
     pub context_digest: Option<Digest32>,
     pub observations_digest: Option<Digest32>,
+    /// Difference of independently normalized absolute quality bands, before work prices.
+    pub normalized_quality_difference: Option<WeightQ32Interval>,
     pub conversion_profile: &'static str,
     pub evaluator_arithmetic: &'static str,
     pub bounds: Vec<WeightContributionInterval>,
@@ -149,6 +151,7 @@ pub fn plan_weight_comparison(
         evidence_digest: evidence.record_digest(),
         context_digest: context.map(|value| value.contents_digest),
         observations_digest: costs.map(|value| value.digest),
+        normalized_quality_difference: None,
         conversion_profile: WEIGHT_Q32_CONVERSION_PROFILE,
         evaluator_arithmetic: "signed-q32-nearest-ties-even-v1",
         bounds: vec![],
@@ -181,6 +184,11 @@ pub fn plan_weight_comparison(
     {
         return Err(WeightNduError::BindingMismatch);
     }
+    if evidence.binding().measure != context.record.quality_measure {
+        return Err(WeightNduError::BindingMismatch);
+    }
+    let absolute_quality = normalized_quality_pair(evidence, context)?;
+    receipt.normalized_quality_difference = Some(absolute_quality[1].checked_sub(absolute_quality[0])?);
     let required: BTreeSet<_> = context
         .record
         .profile
@@ -395,36 +403,15 @@ fn utility_interval(
         .iter()
         .find(|rule| rule.class == WeightAxisClass::Utility && &rule.axis == axis)
         .ok_or(WeightContextError::Incomplete)?;
-    let raw = if semantic {
-        match rule.rule {
-            WeightNormalization::AffineRelative { .. } => {
-                if candidate {
-                    evidence.gross_delta().directed_q32()?
-                } else {
-                    WeightQ32Interval::point(FixedQ32::ZERO)
-                }
-            }
-            WeightNormalization::AffineAbsolute { .. } => evidence
-                .absolute_quality()
-                .ok_or(WeightNduError::MissingAbsoluteQuality)?[usize::from(candidate)]
-            .directed_q32()?,
-            WeightNormalization::Unsupported { .. } => {
-                return Err(WeightContextError::UnsupportedNormalization.into());
-            }
-        }
-    } else {
-        let observed = row
-            .utility
-            .iter()
-            .find(|value| &value.axis == axis)
-            .ok_or(WeightContextError::Incomplete)?;
-        if matches!(rule.rule, WeightNormalization::AffineRelative { .. })
-            && (observed.value.lower() != 0.0 || observed.value.upper() != 0.0)
-        {
-            return Err(WeightContextError::UnsupportedNormalization.into());
-        }
-        observed.value.directed_q32()?
-    };
+    if semantic {
+        return Ok(normalized_quality_pair(evidence, context)?[usize::from(candidate)]);
+    }
+    let observed = row.utility.iter().find(|value| &value.axis == axis)
+        .ok_or(WeightContextError::Incomplete)?;
+    if matches!(rule.rule, WeightNormalization::AffineRelative { .. }) {
+        return Err(WeightContextError::UnsupportedNormalization.into());
+    }
+    let raw = observed.value.directed_q32()?;
     normalize(
         raw,
         context,
@@ -433,6 +420,20 @@ fn utility_interval(
         &row.scope.owner_id,
         NormalizationPart::Observation,
     )
+}
+
+fn normalized_quality_pair(
+    evidence: &VerifiedWspEvidence,
+    context: &ResolvedWeightUtilityContext,
+) -> Result<[WeightQ32Interval; 2], WeightNduError> {
+    let absolute = evidence.absolute_quality().ok_or(WeightNduError::MissingAbsoluteQuality)?;
+    let baseline = normalize(absolute[0].directed_q32()?, context,
+        WeightAxisClass::Utility, &context.record.quality_axis,
+        &context.record.quality_owner, NormalizationPart::Observation)?;
+    let candidate = normalize(absolute[1].directed_q32()?, context,
+        WeightAxisClass::Utility, &context.record.quality_axis,
+        &context.record.quality_owner, NormalizationPart::Observation)?;
+    Ok([baseline, candidate])
 }
 
 #[derive(Clone, Copy)]
@@ -462,6 +463,14 @@ fn normalize(
         .find(|value| value.class == class && &value.axis == axis)
         .ok_or(WeightContextError::Incomplete)?;
     let (scale, offset) = match rule.rule {
+        WeightNormalization::ClippedAffineAbsolute { scale, offset, lower, upper } => {
+            if matches!(part, NormalizationPart::Observation) && &registered.offset_owner == owner {
+                return Ok(raw.affine(scale, offset)?.clamp(lower, upper)?);
+            }
+            // Other owners and work charges are additive terms outside the
+            // quality owner's clip. The registered contract explicitly binds this order.
+            (scale, FixedQ32::ZERO)
+        }
         WeightNormalization::AffineAbsolute { scale, offset } => (
             scale,
             if matches!(part, NormalizationPart::Observation) && &registered.offset_owner == owner {
@@ -470,7 +479,9 @@ fn normalize(
                 FixedQ32::ZERO
             },
         ),
-        WeightNormalization::AffineRelative { scale, .. } => (scale, FixedQ32::ZERO),
+        WeightNormalization::AffineRelative { .. } => {
+            return Err(WeightContextError::UnsupportedNormalization.into());
+        }
         WeightNormalization::Unsupported { .. } => {
             return Err(WeightContextError::UnsupportedNormalization.into());
         }
