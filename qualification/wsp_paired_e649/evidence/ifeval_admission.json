@@ -1,0 +1,83 @@
+{
+  "admitted": true,
+  "fixtures": [
+    {
+      "instruction": "length_constraints:number_sentences",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "instruction": "length_constraints:number_sentences",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "instruction": "language:response_language",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "instruction": "language:response_language",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "instruction": "detectable_format:json_format",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "instruction": "detectable_format:json_format",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "instruction": "punctuation:no_comma",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "instruction": "punctuation:no_comma",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "instruction": "punctuation:no_comma",
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "dataset_rows_checked": 541,
+  "official_instruction_types": [
+    "change_case:capital_word_frequency",
+    "change_case:english_capital",
+    "change_case:english_lowercase",
+    "combination:repeat_prompt",
+    "combination:two_responses",
+    "detectable_content:number_placeholders",
+    "detectable_content:postscript",
+    "detectable_format:constrained_response",
+    "detectable_format:json_format",
+    "detectable_format:multiple_sections",
+    "detectable_format:number_bullet_lists",
+    "detectable_format:number_highlighted_sections",
+    "detectable_format:title",
+    "keywords:existence",
+    "keywords:forbidden_words",
+    "keywords:frequency",
+    "keywords:letter_frequency",
+    "language:response_language",
+    "length_constraints:nth_paragraph_first_word",
+    "length_constraints:number_paragraphs",
+    "length_constraints:number_sentences",
+    "length_constraints:number_words",
+    "punctuation:no_comma",
+    "startend:end_checker",
+    "startend:quotation"
+  ],
+  "calls": 1091,
+  "grader_errors": [],
+  "empty_response_passes": [],
+  "random_state_changed_rows": [],
+  "wall_seconds": 1.4204280376434326
+}
