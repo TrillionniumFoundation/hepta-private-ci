@@ -416,18 +416,21 @@ async fn notify_tool_policy_terminal_parts(
             continue;
         }
         if let Err(error) = contributor
-            .on_terminal_with_material(ToolPolicyTerminalInput {
-                session_store: &session.services.session_extension_data,
-                thread_store: &session.services.thread_extension_data,
-                turn_store: turn.extension_data.as_ref(),
-                turn_id: turn.sub_id.as_str(),
-                call_id,
-                attempt_id: attempt_id.as_str(),
-                tool_name,
-                source: extension_tool_call_source(source.clone()),
-                outcome,
-                host_accepted,
-            }, material)
+            .on_terminal_with_material(
+                ToolPolicyTerminalInput {
+                    session_store: &session.services.session_extension_data,
+                    thread_store: &session.services.thread_extension_data,
+                    turn_store: turn.extension_data.as_ref(),
+                    turn_id: turn.sub_id.as_str(),
+                    call_id,
+                    attempt_id: attempt_id.as_str(),
+                    tool_name,
+                    source: extension_tool_call_source(source.clone()),
+                    outcome,
+                    host_accepted,
+                },
+                material,
+            )
             .await
         {
             terminal_error.get_or_insert(error);

@@ -16,8 +16,8 @@ use codex_hepta_contracts::PolicyPhase;
 use codex_hepta_evidence::HeptaEvidenceStore;
 use codex_state::StateRuntime;
 
-use crate::state::GovernanceState;
 use crate::ToolTerminalObservationHandleV1;
+use crate::state::GovernanceState;
 
 pub(crate) struct HeptaGovernanceExtension<F> {
     pub(crate) enabled: F,
@@ -117,7 +117,11 @@ where
                 return Ok(());
             };
             match &self.terminal_observations {
-                Some(observations) => state.terminal_with_observation(input, material, observations).await,
+                Some(observations) => {
+                    state
+                        .terminal_with_observation(input, material, observations)
+                        .await
+                }
                 None => state.terminal(input).await,
             }
         })
@@ -148,7 +152,9 @@ pub fn install_with_mode<C, F>(
     C: Sync + 'static,
     F: Fn(&C) -> bool + Send + Sync + 'static,
 {
-    install_profile(registry, state_db, mode, enabled, /*terminal_observations*/ None);
+    install_profile(
+        registry, state_db, mode, enabled, /*terminal_observations*/ None,
+    );
 }
 
 /// Explicit memory-only observation profile. This returns a read-only handle;
@@ -159,10 +165,18 @@ pub fn install_with_terminal_observations_v1<C, F>(
     mode: GovernanceMode,
     enabled: F,
 ) -> ToolTerminalObservationHandleV1
-where C: Sync + 'static, F: Fn(&C) -> bool + Send + Sync + 'static,
+where
+    C: Sync + 'static,
+    F: Fn(&C) -> bool + Send + Sync + 'static,
 {
     let observations = ToolTerminalObservationHandleV1::new();
-    install_profile(registry, state_db, mode, enabled, Some(observations.clone()));
+    install_profile(
+        registry,
+        state_db,
+        mode,
+        enabled,
+        Some(observations.clone()),
+    );
     observations
 }
 
@@ -172,7 +186,9 @@ fn install_profile<C, F>(
     mode: GovernanceMode,
     enabled: F,
     terminal_observations: Option<ToolTerminalObservationHandleV1>,
-) where C: Sync + 'static, F: Fn(&C) -> bool + Send + Sync + 'static,
+) where
+    C: Sync + 'static,
+    F: Fn(&C) -> bool + Send + Sync + 'static,
 {
     let extension = Arc::new(HeptaGovernanceExtension {
         enabled,

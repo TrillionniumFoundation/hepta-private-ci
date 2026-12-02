@@ -789,20 +789,26 @@ impl ToolRegistry {
             let guard = response_cell.lock().await;
             let material = match lifecycle_outcome {
                 ToolCallOutcome::Completed { .. } => match guard.as_ref() {
-                    Some(result) => result.post_tool_use_payload.as_ref().map_or(
-                        ToolTerminalMaterial::Unsupported,
-                        |payload| ToolTerminalMaterial::HandlerResponse(&payload.tool_response),
-                    ),
+                    Some(result) => result
+                        .post_tool_use_payload
+                        .as_ref()
+                        .map_or(ToolTerminalMaterial::Unsupported, |payload| {
+                            ToolTerminalMaterial::HandlerResponse(&payload.tool_response)
+                        }),
                     None => ToolTerminalMaterial::NoMaterial,
                 },
-                ToolCallOutcome::Blocked | ToolCallOutcome::Failed { .. }
-                | ToolCallOutcome::Aborted | ToolCallOutcome::Indeterminate { .. } => {
-                    ToolTerminalMaterial::NoMaterial
-                }
+                ToolCallOutcome::Blocked
+                | ToolCallOutcome::Failed { .. }
+                | ToolCallOutcome::Aborted
+                | ToolCallOutcome::Indeterminate { .. } => ToolTerminalMaterial::NoMaterial,
             };
             claim_tool_policy_terminal_if_registered(
-                &invocation, attempt_id, lifecycle_outcome, material,
-            ).await
+                &invocation,
+                attempt_id,
+                lifecycle_outcome,
+                material,
+            )
+            .await
         };
         let terminal_ownership = match terminal_result {
             Ok(ownership) => ownership,
@@ -980,21 +986,23 @@ async fn claim_tool_policy_terminal_if_registered(
             "pre-handler policy terminal persistence is unconfirmed; do not retry automatically"
                 .to_string(),
         )),
-        ToolPolicyTerminalPhase::HandlerWriting => {
-            match notify_tool_policy_terminal_with_material(invocation, attempt_id, outcome, material).await {
-                Ok(()) if attempt_id.mark_handler_terminal_committed() => {
-                    Ok(HandlerTerminalOwnership::ClaimedByDispatch)
-                }
-                Ok(()) => Err(FunctionCallError::Fatal(
-                    "tool policy terminal state changed before commit; execution result is unconfirmed"
-                        .to_string(),
-                )),
-                Err(err) => {
-                    attempt_id.mark_handler_terminal_unconfirmed();
-                    Err(err)
-                }
+        ToolPolicyTerminalPhase::HandlerWriting => match notify_tool_policy_terminal_with_material(
+            invocation, attempt_id, outcome, material,
+        )
+        .await
+        {
+            Ok(()) if attempt_id.mark_handler_terminal_committed() => {
+                Ok(HandlerTerminalOwnership::ClaimedByDispatch)
             }
-        }
+            Ok(()) => Err(FunctionCallError::Fatal(
+                "tool policy terminal state changed before commit; execution result is unconfirmed"
+                    .to_string(),
+            )),
+            Err(err) => {
+                attempt_id.mark_handler_terminal_unconfirmed();
+                Err(err)
+            }
+        },
         ToolPolicyTerminalPhase::HandlerUnconfirmed => Err(FunctionCallError::Fatal(
             "tool policy terminal persistence is unconfirmed; do not retry automatically"
                 .to_string(),

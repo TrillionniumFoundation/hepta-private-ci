@@ -21,8 +21,7 @@ use crate::binding::tool_action_source;
 #[path = "terminal_observation_projection.rs"]
 mod projection;
 
-pub const TOOL_TERMINAL_OBSERVATION_PROFILE_V1: &str =
-    "hepta.tool-terminal.memory-observation.v1";
+pub const TOOL_TERMINAL_OBSERVATION_PROFILE_V1: &str = "hepta.tool-terminal.memory-observation.v1";
 
 /// Finite material status. Observed hashes a bounded canonical projection of
 /// the returned ToolOutput; it does not assert a complete raw provider result.
@@ -31,7 +30,10 @@ pub enum ToolTerminalProjectionV1 {
     NoMaterial,
     Unsupported,
     Oversize,
-    Observed { sha256: Sha256Digest, canonical_bytes: usize },
+    Observed {
+        sha256: Sha256Digest,
+        canonical_bytes: usize,
+    },
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -51,11 +53,21 @@ pub struct ToolTerminalObservationV1 {
 }
 
 impl ToolTerminalObservationV1 {
-    pub fn attempt_id(&self) -> &str { &self.attempt_id }
-    pub fn tool_name(&self) -> &ToolName { &self.tool_name }
-    pub fn receipt(&self) -> &StoredReceipt { &self.receipt }
-    pub fn projection(&self) -> &ToolTerminalProjectionV1 { &self.projection }
-    pub fn digest(&self) -> &Sha256Digest { &self.digest }
+    pub fn attempt_id(&self) -> &str {
+        &self.attempt_id
+    }
+    pub fn tool_name(&self) -> &ToolName {
+        &self.tool_name
+    }
+    pub fn receipt(&self) -> &StoredReceipt {
+        &self.receipt
+    }
+    pub fn projection(&self) -> &ToolTerminalProjectionV1 {
+        &self.projection
+    }
+    pub fn digest(&self) -> &Sha256Digest {
+        &self.digest
+    }
     pub const fn authority(&self) -> ToolTerminalObservationAuthorityV1 {
         ToolTerminalObservationAuthorityV1::DenyAll
     }
@@ -67,17 +79,27 @@ impl ToolTerminalObservationV1 {
 pub struct ToolTerminalObservationHandleV1(Arc<Mutex<Option<ToolTerminalObservationV1>>>);
 
 impl ToolTerminalObservationHandleV1 {
-    pub(crate) fn new() -> Self { Self(Arc::new(Mutex::new(None))) }
+    pub(crate) fn new() -> Self {
+        Self(Arc::new(Mutex::new(None)))
+    }
     pub fn latest(&self) -> Result<Option<ToolTerminalObservationV1>, ToolPolicyError> {
         self.0.lock().map(|value| value.clone()).map_err(|_| {
-            ToolPolicyError::new("hepta_terminal_observation_unavailable", "observation lock is poisoned")
+            ToolPolicyError::new(
+                "hepta_terminal_observation_unavailable",
+                "observation lock is poisoned",
+            )
         })
     }
 
     /// The actual attempt is mandatory. A call ID or old AppServer item is not
     /// a substitute. Later original receipts can evict this single-slot view.
-    pub fn for_attempt(&self, attempt_id: &str) -> Result<Option<ToolTerminalObservationV1>, ToolPolicyError> {
-        Ok(self.latest()?.filter(|value| value.attempt_id == attempt_id))
+    pub fn for_attempt(
+        &self,
+        attempt_id: &str,
+    ) -> Result<Option<ToolTerminalObservationV1>, ToolPolicyError> {
+        Ok(self
+            .latest()?
+            .filter(|value| value.attempt_id == attempt_id))
     }
 }
 
@@ -88,11 +110,16 @@ impl GovernanceState {
         material: ToolTerminalMaterial<'_>,
         observations: &ToolTerminalObservationHandleV1,
     ) -> Result<(), ToolPolicyError> {
-        let action_id = ActionId::for_tool_call(input.thread_store.level_id(), input.turn_id, input.call_id);
+        let action_id =
+            ActionId::for_tool_call(input.thread_store.level_id(), input.turn_id, input.call_id);
         // Core serializes callbacks with its dispatch-attempt terminal phase.
         // Preserve original Shadow/Enforce behavior on missing ownership or a
         // poisoned claim. A replay must never publish a second output for V1.
-        if !self.owns_action(&action_id, input.attempt_id).unwrap_or(false) || !bounded_identity(&input) {
+        if !self
+            .owns_action(&action_id, input.attempt_id)
+            .unwrap_or(false)
+            || !bounded_identity(&input)
+        {
             return self.terminal(input).await;
         }
         let attempt_id = input.attempt_id.to_string();
@@ -105,52 +132,102 @@ impl GovernanceState {
         let host_accepted = input.host_accepted;
         let projection = match outcome {
             ToolCallOutcome::Completed { .. } => projection::capture(material),
-            ToolCallOutcome::Blocked | ToolCallOutcome::Failed { .. }
-            | ToolCallOutcome::Aborted | ToolCallOutcome::Indeterminate { .. } => ToolTerminalProjectionV1::NoMaterial,
+            ToolCallOutcome::Blocked
+            | ToolCallOutcome::Failed { .. }
+            | ToolCallOutcome::Aborted
+            | ToolCallOutcome::Indeterminate { .. } => ToolTerminalProjectionV1::NoMaterial,
         };
         self.terminal(input).await?;
         // Shadow can return Ok after storage failure. Only actual owner readback
         // of the matching original receipt permits a committed observation.
-        let Ok(evidence) = self.evidence.as_ref() else { return Ok(()); };
-        let Ok(stored) = evidence.get_action_evidence(&action_id).await else { return Ok(()); };
-        let Some(receipt) = stored.receipt else { return Ok(()); };
+        let Ok(evidence) = self.evidence.as_ref() else {
+            return Ok(());
+        };
+        let Ok(stored) = evidence.get_action_evidence(&action_id).await else {
+            return Ok(());
+        };
+        let Some(receipt) = stored.receipt else {
+            return Ok(());
+        };
         let action = &receipt.receipt.admission.action;
-        if action.action_id != action_id || action.thread_id != thread_id
-            || action.turn_id != turn_id || action.call_id != call_id
-            || action.tool_name != tool_name.to_string() || action.source != source
+        if action.action_id != action_id
+            || action.thread_id != thread_id
+            || action.turn_id != turn_id
+            || action.call_id != call_id
+            || action.tool_name != tool_name.to_string()
+            || action.source != source
             || receipt.receipt.host_accepted != host_accepted
             || receipt.receipt.outcome != handler_outcome(outcome, stored.authorization.is_some())
-        { return Ok(()); }
+        {
+            return Ok(());
+        }
         let (tag, hash, bytes) = match &projection {
             ToolTerminalProjectionV1::NoMaterial => (0_u8, None, None),
             ToolTerminalProjectionV1::Unsupported => (1, None, None),
             ToolTerminalProjectionV1::Oversize => (2, None, None),
-            ToolTerminalProjectionV1::Observed { sha256, canonical_bytes } => (3, Some(sha256.as_str()), Some(*canonical_bytes)),
+            ToolTerminalProjectionV1::Observed {
+                sha256,
+                canonical_bytes,
+            } => (3, Some(sha256.as_str()), Some(*canonical_bytes)),
         };
         let mut encoded = BoundedMetadata(Vec::new());
-        if serde_json::to_writer(&mut encoded, &(
-            TOOL_TERMINAL_OBSERVATION_PROFILE_V1, &attempt_id, &tool_name,
-            &receipt.receipt, receipt.seq, tag, hash, bytes,
-        )).is_err() { return Ok(()); }
+        if serde_json::to_writer(
+            &mut encoded,
+            &(
+                TOOL_TERMINAL_OBSERVATION_PROFILE_V1,
+                &attempt_id,
+                &tool_name,
+                &receipt.receipt,
+                receipt.seq,
+                tag,
+                hash,
+                bytes,
+            ),
+        )
+        .is_err()
+        {
+            return Ok(());
+        }
         let observation = ToolTerminalObservationV1 {
-            attempt_id, tool_name, receipt, projection,
+            attempt_id,
+            tool_name,
+            receipt,
+            projection,
             digest: Sha256Digest::for_bytes(&encoded.0),
         };
         if let Ok(mut slot) = observations.0.lock()
-            && slot.as_ref().is_none_or(|prior| prior.receipt.seq < observation.receipt.seq)
-        { *slot = Some(observation); }
+            && slot
+                .as_ref()
+                .is_none_or(|prior| prior.receipt.seq < observation.receipt.seq)
+        {
+            *slot = Some(observation);
+        }
         Ok(())
     }
 }
 
 fn bounded_identity(input: &ToolPolicyTerminalInput<'_>) -> bool {
     let bounded = |value: &str| !value.is_empty() && value.len() <= 256;
-    [input.thread_store.level_id(), input.turn_id, input.call_id, input.attempt_id, input.tool_name.name.as_str()]
-        .into_iter().all(bounded)
-        && input.tool_name.namespace.as_ref().is_none_or(|value| value.len() <= 256)
+    [
+        input.thread_store.level_id(),
+        input.turn_id,
+        input.call_id,
+        input.attempt_id,
+        input.tool_name.name.as_str(),
+    ]
+    .into_iter()
+    .all(bounded)
+        && input
+            .tool_name
+            .namespace
+            .as_ref()
+            .is_none_or(|value| value.len() <= 256)
         && match &input.source {
             ToolCallSource::Direct | ToolCallSource::DirectPlaintextMessage => true,
-            ToolCallSource::CodeMode { cell_id, runtime_tool_call_id } => bounded(cell_id) && bounded(runtime_tool_call_id),
+            ToolCallSource::CodeMode {
+                cell_id,
+                runtime_tool_call_id,
+            } => bounded(cell_id) && bounded(runtime_tool_call_id),
         }
 }
 
@@ -160,10 +237,15 @@ struct BoundedMetadata(Vec<u8>);
 
 impl std::io::Write for BoundedMetadata {
     fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
-        self.0.len().checked_add(bytes.len()).filter(|size| *size <= 16 * 1024)
+        self.0
+            .len()
+            .checked_add(bytes.len())
+            .filter(|size| *size <= 16 * 1024)
             .ok_or_else(|| std::io::Error::other("terminal metadata byte bound"))?;
         self.0.extend_from_slice(bytes);
         Ok(bytes.len())
     }
-    fn flush(&mut self) -> std::io::Result<()> { Ok(()) }
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
 }

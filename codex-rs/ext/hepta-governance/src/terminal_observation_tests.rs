@@ -41,48 +41,119 @@ struct Fixture {
 impl Fixture {
     async fn new() -> Self {
         let temp = TempDir::new().unwrap();
-        let config = SqliteConfig::new_for_testing(AbsolutePathBuf::try_from(temp.path().to_path_buf()).unwrap());
-        let state = StateRuntime::init(config, "synthetic-provider".to_string()).await.unwrap();
+        let config = SqliteConfig::new_for_testing(
+            AbsolutePathBuf::try_from(temp.path().to_path_buf()).unwrap(),
+        );
+        let state = StateRuntime::init(config, "synthetic-provider".to_string())
+            .await
+            .unwrap();
         let evidence = HeptaEvidenceStore::open(state.sqlite()).await.unwrap();
         let session = ExtensionData::new("session-fixture");
         let thread = ExtensionData::new("thread-fixture");
         let turn = ExtensionData::new("turn-fixture");
         let mut builder = ExtensionRegistryBuilder::<()>::new();
         let observations = install_with_terminal_observations_v1(
-            &mut builder, Some(state), GovernanceMode::Shadow, |_: &()| true,
+            &mut builder,
+            Some(state),
+            GovernanceMode::Shadow,
+            |_: &()| true,
         );
         let registry = builder.build();
         for contributor in registry.thread_lifecycle_contributors() {
-            contributor.on_thread_start(ThreadStartInput {
-                config: &(), session_source: &Default::default(), installation_id: "synthetic-installation",
-                persistent_thread_state_available: true, environments: &[], mcp_resource_client: None,
-                extension_metrics: None, session_store: &session, thread_store: &thread,
-            }).await;
+            contributor
+                .on_thread_start(ThreadStartInput {
+                    config: &(),
+                    session_source: &Default::default(),
+                    installation_id: "synthetic-installation",
+                    persistent_thread_state_available: true,
+                    environments: &[],
+                    mcp_resource_client: None,
+                    extension_metrics: None,
+                    session_store: &session,
+                    thread_store: &thread,
+                })
+                .await;
         }
         let policy = Arc::clone(registry.tool_policy_contributors().first().unwrap());
-        Self { _temp: temp, policy, observations, evidence, session, thread, turn,
-            tool: ToolName::namespaced("fixture_", "nonce") }
+        Self {
+            _temp: temp,
+            policy,
+            observations,
+            evidence,
+            session,
+            thread,
+            turn,
+            tool: ToolName::namespaced("fixture_", "nonce"),
+        }
     }
 
-    fn input<'a>(&'a self, attempt: &'a str, call: &'a str, payload: &'a ToolPayload) -> ToolPolicyInput<'a> {
-        ToolPolicyInput { session_store: &self.session, thread_store: &self.thread, turn_store: &self.turn,
-            turn_id: "turn-fixture", call_id: call, attempt_id: attempt,
-            tool_name: &self.tool, source: ToolCallSource::Direct, payload }
+    fn input<'a>(
+        &'a self,
+        attempt: &'a str,
+        call: &'a str,
+        payload: &'a ToolPayload,
+    ) -> ToolPolicyInput<'a> {
+        ToolPolicyInput {
+            session_store: &self.session,
+            thread_store: &self.thread,
+            turn_store: &self.turn,
+            turn_id: "turn-fixture",
+            call_id: call,
+            attempt_id: attempt,
+            tool_name: &self.tool,
+            source: ToolCallSource::Direct,
+            payload,
+        }
     }
 
     async fn allow(&self, attempt: &str, call: &str) {
-        let original = ToolPayload::Function { arguments: "{\"phase\":\"original\"}".to_string() };
-        let final_payload = ToolPayload::Function { arguments: "{\"phase\":\"authorized\"}".to_string() };
-        assert!(matches!(self.policy.admit(self.input(attempt, call, &original)).await.unwrap(), ToolPolicyDecision::Allow));
-        assert!(matches!(self.policy.authorize(self.input(attempt, call, &final_payload)).await.unwrap(), ToolPolicyDecision::Allow));
+        let original = ToolPayload::Function {
+            arguments: "{\"phase\":\"original\"}".to_string(),
+        };
+        let final_payload = ToolPayload::Function {
+            arguments: "{\"phase\":\"authorized\"}".to_string(),
+        };
+        assert!(matches!(
+            self.policy
+                .admit(self.input(attempt, call, &original))
+                .await
+                .unwrap(),
+            ToolPolicyDecision::Allow
+        ));
+        assert!(matches!(
+            self.policy
+                .authorize(self.input(attempt, call, &final_payload))
+                .await
+                .unwrap(),
+            ToolPolicyDecision::Allow
+        ));
     }
 
-    async fn terminal(&self, attempt: &str, call: &str, outcome: ToolCallOutcome, material: ToolTerminalMaterial<'_>) {
-        self.policy.on_terminal_with_material(ToolPolicyTerminalInput {
-            session_store: &self.session, thread_store: &self.thread, turn_store: &self.turn,
-            turn_id: "turn-fixture", call_id: call, attempt_id: attempt,
-            tool_name: &self.tool, source: ToolCallSource::Direct, outcome, host_accepted: true,
-        }, material).await.unwrap();
+    async fn terminal(
+        &self,
+        attempt: &str,
+        call: &str,
+        outcome: ToolCallOutcome,
+        material: ToolTerminalMaterial<'_>,
+    ) {
+        self.policy
+            .on_terminal_with_material(
+                ToolPolicyTerminalInput {
+                    session_store: &self.session,
+                    thread_store: &self.thread,
+                    turn_store: &self.turn,
+                    turn_id: "turn-fixture",
+                    call_id: call,
+                    attempt_id: attempt,
+                    tool_name: &self.tool,
+                    source: ToolCallSource::Direct,
+                    outcome,
+                    host_accepted: true,
+                },
+                material,
+            )
+            .await
+            .unwrap();
     }
 }
 
@@ -101,24 +172,67 @@ async fn terminal_observation_reads_actual_first_output_and_rejects_shadow_repla
     let mut tool = Counter::default();
     fixture.allow("original", "same-call").await;
     let first = tool.execute();
-    fixture.terminal("original", "same-call", ToolCallOutcome::Completed { success: false }, ToolTerminalMaterial::HandlerResponse(&first)).await;
-    let original = fixture.observations.for_attempt("original").unwrap().unwrap();
+    fixture
+        .terminal(
+            "original",
+            "same-call",
+            ToolCallOutcome::Completed { success: false },
+            ToolTerminalMaterial::HandlerResponse(&first),
+        )
+        .await;
+    let original = fixture
+        .observations
+        .for_attempt("original")
+        .unwrap()
+        .unwrap();
     let expected = ToolTerminalProjectionV1::Observed {
-        sha256: Sha256Digest::for_bytes(b"hepta.tool-terminal.handler-response-json.v1\0{\"counter\":1}"),
+        sha256: Sha256Digest::for_bytes(
+            b"hepta.tool-terminal.handler-response-json.v1\0{\"counter\":1}",
+        ),
         canonical_bytes: 13,
     };
     assert!(original.projection() == &expected);
     assert!(original.tool_name() == &fixture.tool);
     assert!(original.authority() == ToolTerminalObservationAuthorityV1::DenyAll);
-    assert!(original.receipt().receipt.admission.action.payload_sha256
-        != original.receipt().receipt.authorization.as_ref().unwrap().action.payload_sha256);
+    assert!(
+        original.receipt().receipt.admission.action.payload_sha256
+            != original
+                .receipt()
+                .receipt
+                .authorization
+                .as_ref()
+                .unwrap()
+                .action
+                .payload_sha256
+    );
     fixture.allow("replay", "same-call").await;
     let second = tool.execute();
-    fixture.terminal("replay", "same-call", ToolCallOutcome::Completed { success: false }, ToolTerminalMaterial::HandlerResponse(&second)).await;
+    fixture
+        .terminal(
+            "replay",
+            "same-call",
+            ToolCallOutcome::Completed { success: false },
+            ToolTerminalMaterial::HandlerResponse(&second),
+        )
+        .await;
     assert!(tool.0 == 2 && first != second);
-    assert!(fixture.observations.for_attempt("replay").unwrap().is_none());
+    assert!(
+        fixture
+            .observations
+            .for_attempt("replay")
+            .unwrap()
+            .is_none()
+    );
     assert!(fixture.observations.latest().unwrap().as_ref() == Some(&original));
-    let owner = fixture.evidence.get_action_evidence(&ActionId::for_tool_call("thread-fixture", "turn-fixture", "same-call")).await.unwrap();
+    let owner = fixture
+        .evidence
+        .get_action_evidence(&ActionId::for_tool_call(
+            "thread-fixture",
+            "turn-fixture",
+            "same-call",
+        ))
+        .await
+        .unwrap();
     assert!(owner.receipt.as_ref() == Some(original.receipt()));
 }
 
@@ -130,12 +244,33 @@ async fn terminal_observation_reordered_replay_cannot_publish_before_the_owner()
     let first = tool.execute();
     fixture.allow("replay", "same-call").await;
     let second = tool.execute();
-    fixture.terminal("replay", "same-call", ToolCallOutcome::Completed { success: true }, ToolTerminalMaterial::HandlerResponse(&second)).await;
+    fixture
+        .terminal(
+            "replay",
+            "same-call",
+            ToolCallOutcome::Completed { success: true },
+            ToolTerminalMaterial::HandlerResponse(&second),
+        )
+        .await;
     assert!(fixture.observations.latest().unwrap().is_none());
-    fixture.terminal("original", "same-call", ToolCallOutcome::Completed { success: true }, ToolTerminalMaterial::HandlerResponse(&first)).await;
+    fixture
+        .terminal(
+            "original",
+            "same-call",
+            ToolCallOutcome::Completed { success: true },
+            ToolTerminalMaterial::HandlerResponse(&first),
+        )
+        .await;
     let original = fixture.observations.latest().unwrap().unwrap();
     assert!(original.attempt_id() == "original");
-    fixture.terminal("original", "same-call", ToolCallOutcome::Completed { success: true }, ToolTerminalMaterial::HandlerResponse(&second)).await;
+    fixture
+        .terminal(
+            "original",
+            "same-call",
+            ToolCallOutcome::Completed { success: true },
+            ToolTerminalMaterial::HandlerResponse(&second),
+        )
+        .await;
     assert!(fixture.observations.latest().unwrap().as_ref() == Some(&original));
 }
 
@@ -144,14 +279,37 @@ async fn terminal_observation_distinguishes_absent_unsupported_and_oversize_mate
     let fixture = Fixture::new().await;
     let oversized = Value::String("synthetic".repeat(12_000));
     for (call, outcome, material, expected) in [
-        ("failed", ToolCallOutcome::Failed { handler_executed: true }, ToolTerminalMaterial::NoMaterial, ToolTerminalProjectionV1::NoMaterial),
-        ("unsupported", ToolCallOutcome::Completed { success: true }, ToolTerminalMaterial::Unsupported, ToolTerminalProjectionV1::Unsupported),
-        ("oversize", ToolCallOutcome::Completed { success: true }, ToolTerminalMaterial::HandlerResponse(&oversized), ToolTerminalProjectionV1::Oversize),
+        (
+            "failed",
+            ToolCallOutcome::Failed {
+                handler_executed: true,
+            },
+            ToolTerminalMaterial::NoMaterial,
+            ToolTerminalProjectionV1::NoMaterial,
+        ),
+        (
+            "unsupported",
+            ToolCallOutcome::Completed { success: true },
+            ToolTerminalMaterial::Unsupported,
+            ToolTerminalProjectionV1::Unsupported,
+        ),
+        (
+            "oversize",
+            ToolCallOutcome::Completed { success: true },
+            ToolTerminalMaterial::HandlerResponse(&oversized),
+            ToolTerminalProjectionV1::Oversize,
+        ),
     ] {
         fixture.allow(call, call).await;
         fixture.terminal(call, call, outcome, material).await;
         let observation = fixture.observations.for_attempt(call).unwrap().unwrap();
         assert!(observation.projection() == &expected);
     }
-    assert!(fixture.observations.for_attempt("same-call").unwrap().is_none());
+    assert!(
+        fixture
+            .observations
+            .for_attempt("same-call")
+            .unwrap()
+            .is_none()
+    );
 }
