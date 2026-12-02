@@ -68,6 +68,11 @@ impl SharedFeatureBatchV1 {
         &self.feature_vector_q24
     }
 
+    /// Retain the real batch's immutable allocation without minting a batch.
+    pub(crate) fn shared_feature_vector_q24(&self) -> Arc<[i64]> {
+        Arc::clone(&self.feature_vector_q24)
+    }
+
     #[must_use]
     pub fn cell_ids(&self) -> &[StableId] {
         &self.cell_ids

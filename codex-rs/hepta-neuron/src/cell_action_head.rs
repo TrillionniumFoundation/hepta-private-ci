@@ -67,7 +67,7 @@ impl CellActionHeadBindingV1 {
         Ok(())
     }
 
-    fn for_head(
+    pub(crate) fn for_head(
         spec: CellActionHeadSpecV1,
         head: &CellHeadV1,
         feature_generation: Generation,
@@ -109,7 +109,7 @@ impl CellActionHeadBindingV1 {
     }
 }
 
-fn validate_spec(spec: &CellActionHeadSpecV1) -> Result<(), CellActionHeadErrorV1> {
+pub(crate) fn validate_spec(spec: &CellActionHeadSpecV1) -> Result<(), CellActionHeadErrorV1> {
     if spec.artifact_digest.is_zero()
         || spec.source_profile_digest.is_zero()
         || !(5..=256).contains(&spec.source_input_width)
@@ -299,7 +299,7 @@ impl<D: SharedEncoderDriver> CellActionHeadPortV1 for FrozenCellActionHeadV1<D> 
                 .map_err(CellActionHeadErrorV1::Encoder)?;
             features = Some(CellActionHeadFeaturesV1 {
                 feature_digest: batch.feature_digest(),
-                values_q24: Arc::from(batch.feature_vector_q24()),
+                values_q24: batch.shared_feature_vector_q24(),
             });
             cost.head_attempts += 1;
             self.artifact
