@@ -24,6 +24,9 @@ mod binding_tests;
 #[path = "runtime_bound_tests.rs"]
 mod bound_tests;
 
+#[path = "runtime_export_tests.rs"]
+mod export_tests;
+
 const Q: i64 = 1 << 24;
 static NEXT: AtomicU64 = AtomicU64::new(0);
 

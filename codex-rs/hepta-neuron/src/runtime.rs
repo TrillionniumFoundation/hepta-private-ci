@@ -485,17 +485,50 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         Ok(output)
     }
 
+    /// Publish the current witnessed state with its persisted V2 model tuple.
+    /// Legacy numeric journals do not establish that tuple and cannot be
+    /// relabelled by providing a new runtime config. The V1 wire DTO is retained.
+    /// This check does not grant model-use authority or prevent a later witness
+    /// change; the host still owns publication and authorization.
     pub fn canonical_checkpoint(
         &self,
         tick: &NeuronTickReceiptV1,
         expires_unix_ms: u64,
     ) -> Result<crate::NeuronCheckpointV1, crate::NeuronProtocolError> {
+        let binding = self
+            .binding
+            .as_ref()
+            .ok_or(crate::NeuronProtocolError::BindingMismatch(
+                "runtime binding",
+            ))?;
+        if self.pending.is_some() {
+            return Err(crate::NeuronProtocolError::BindingMismatch(
+                "pending witness",
+            ));
+        }
         let checkpoint = self
             .journal
             .current()
             .map_err(|_| crate::NeuronProtocolError::BindingMismatch("journal"))?
             .ok_or(crate::NeuronProtocolError::BindingMismatch("checkpoint"))?;
-        crate::canonical_checkpoint_v1(&self.config, checkpoint, tick, expires_unix_ms)
+        let anchor = JournalAnchor {
+            sequence: checkpoint.sequence(),
+            checkpoint_digest: checkpoint.digest(),
+        };
+        if self
+            .witness
+            .current()
+            .map_err(|_| crate::NeuronProtocolError::BindingMismatch("witness"))?
+            != Some(anchor)
+        {
+            return Err(crate::NeuronProtocolError::BindingMismatch("witness"));
+        }
+        crate::protocol::canonical_checkpoint_v1(
+            &binding.binding,
+            checkpoint,
+            tick,
+            expires_unix_ms,
+        )
     }
 
     pub fn current_anchor(&self) -> Result<Option<JournalAnchor>, NeuronRuntimeError> {

@@ -59,6 +59,9 @@ pub struct SparseCheckpoint {
     // Private replay context. The persisted tick and `input` digest already bind
     // these bytes, so retaining them here does not change journal wire encoding.
     body: Digest32,
+    // Recomputed from each persisted tick and verified against its receipt on
+    // recovery. Retained across segment seeds; not a new V1 encoded field.
+    projection_count: u32,
     sequence: u64,
     monotonic_micros: u64,
     predecessor: Digest32,
@@ -236,10 +239,21 @@ impl SparseCheckpoint {
         scope_digest: Digest32,
         objective_digest: Digest32,
     ) -> bool {
-        self.calculate_digest() == self.digest
-            && self.config == config_digest
+        self.matches_runtime_context(config_digest, self.predecessor, self.projection_count)
             && self.scope == scope_digest
             && self.objective == objective_digest
+    }
+
+    pub(crate) fn matches_runtime_context(
+        &self,
+        config_digest: Digest32,
+        predecessor: Digest32,
+        projection_count: u32,
+    ) -> bool {
+        self.calculate_digest() == self.digest
+            && self.config == config_digest
+            && self.predecessor == predecessor
+            && self.projection_count == projection_count
     }
 
     /// Diagonal local-head eligibility sufficient statistics, not model weights.
@@ -350,6 +364,7 @@ pub fn sparse_tick(
         scope: input.scope_digest,
         objective: input.objective_digest,
         body: input.body_digest,
+        projection_count: 0,
         sequence: input.sequence,
         monotonic_micros: input.monotonic_micros,
         predecessor: before,
@@ -414,6 +429,7 @@ pub fn sparse_tick(
         }
         projections += 1;
     }
+    next.projection_count = projections;
     next.digest = next.calculate_digest();
     let active_count = next.activation.iter().filter(|&&v| v > 0).count();
     let receipt = SparseSignalReceipt {
