@@ -29,6 +29,11 @@ pub use computation::CircuitComputationAdmissionV2;
 pub use computation::CircuitComputationRecordV2;
 pub use computation::CircuitComputationTicketV2;
 pub use computation::MAX_CIRCUIT_COMPUTATION_BYTES_V2;
+pub use computation::CircuitSharedComputationMemberRecordV2;
+pub use computation::CircuitSharedComputationMemberV2;
+pub use computation::CircuitSharedComputationRecordV2;
+pub use computation::MAX_CIRCUIT_SHARED_BYTES_V2;
+pub use computation::MAX_CIRCUIT_SHARED_MEMBERS_V2;
 
 pub const CIRCUIT_V2_SCHEMA_VERSION: u32 = 2;
 const MAX_CIRCUIT_V2_NODES: usize = 256;

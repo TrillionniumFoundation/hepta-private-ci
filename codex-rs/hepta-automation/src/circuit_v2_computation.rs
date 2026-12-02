@@ -24,6 +24,14 @@ use crate::CircuitActivationStateV2;
 use crate::TaskFlowError;
 use crate::TaskFlowFence;
 
+#[path = "circuit_v2_shared_computation.rs"]
+mod shared;
+pub use shared::CircuitSharedComputationMemberRecordV2;
+pub use shared::CircuitSharedComputationMemberV2;
+pub use shared::CircuitSharedComputationRecordV2;
+pub use shared::MAX_CIRCUIT_SHARED_BYTES_V2;
+pub use shared::MAX_CIRCUIT_SHARED_MEMBERS_V2;
+
 pub const MAX_CIRCUIT_COMPUTATION_BYTES_V2: usize = 65_536;
 
 /// Owner-local persisted bytes, not authentication of a model or dispatch authority.
@@ -407,6 +415,7 @@ pub(super) async fn verify_computation_store(
     if malformed != 0 {
         return Err(corrupt("Circuit computation has no exact activation"));
     }
+    shared::verify_shared_store(pool, owner).await?;
     Ok(())
 }
 
