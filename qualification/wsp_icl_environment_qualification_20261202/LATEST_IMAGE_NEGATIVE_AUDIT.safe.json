@@ -1,0 +1,213 @@
+{
+  "schema": "hepta.icl.kaggle-latest-environment-negative.audit.v1",
+  "status": "COMPLETE_METADATA_ONLY_QUALIFICATION_FAILED",
+  "scope": "One independent metadata task, separate from the original zero-model setup failure",
+  "source_commit": "c7a7df536a43a443657a0436fbb3b58012f2f258",
+  "source": {
+    "bytes": 9601,
+    "sha256": "1344d8aa175e67f11a80d1abb322b927bf8f99ad63f0e97ad53ae08baca85ab3"
+  },
+  "archive": {
+    "bytes": 8375,
+    "sha256": "40c391ac2c692ff252da4cfd33ff09a8dee849dfe24b628e3a4df918544985a8",
+    "members": 17,
+    "inner_all_members_and_CRC_pass": true,
+    "official_outer_manifest_hash_coverage_pass": true
+  },
+  "configuration": {
+    "new_intent_only": "docker_image_pinning_type=latest; explicit docker_image omitted",
+    "existing_intents_unchanged": true,
+    "fresh_same_version_source_verified": true,
+    "original_values_digest": "0df54d29404b9062a7e6db44ad29ed4549edde8d1de68207d953949327ea3bad",
+    "current_SDK_reconstruction_sha256": "c1003a412dbc6df3931dcc23cd613414c2cc81bf513150896fbfa3e1ef1f9507",
+    "historical_wire_body_not_available": true,
+    "fresh_metadata_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "fresh_metadata_machine_shape": "NvidiaTeslaT4",
+    "fresh_metadata_GPU_flag": true,
+    "fresh_metadata_internet_flag": true,
+    "fresh_metadata_lastRunTime": "2026-11-29T15:30:08.811702800Z",
+    "metadata_timestamp_predates_our_submission_retained_as_anomaly": true,
+    "fresh_private_result_pin": {
+      "bytes": 2590,
+      "sha256": "19a7a5dbff74a4cd95ff689871edfb44ac7896b6c022790db80a81f1f432172e"
+    }
+  },
+  "actual": {
+    "versions": {
+      "huggingface-hub": "1.33.0",
+      "numpy": "2.1.3",
+      "pyarrow": "23.0.1",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.11.0+cpu",
+      "transformers": "5.20.2"
+    },
+    "torch": "2.11.0+cpu",
+    "compiled_cuda": null,
+    "cuda_available": false,
+    "device_count": 0,
+    "nvidia_smi_absent": true,
+    "child_requests": 7,
+    "child_completions": 2,
+    "all_probes": [
+      {
+        "kind": "torch",
+        "index": 0,
+        "status": "COMPLETE",
+        "timeout_seconds": 35,
+        "wall_seconds": 6.694361497999978,
+        "ok": true,
+        "error_type": null,
+        "stdout": {
+          "bytes": 414,
+          "sha256": "86a96ae1e6e38405c7bc576e72baf8198f21b26a54ad947e81d9276b819009b4"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "owned_group_unresolved": false
+      },
+      {
+        "kind": "nvidia_smi",
+        "index": 0,
+        "status": "COMPLETE",
+        "timeout_seconds": 12,
+        "wall_seconds": 0.22647921399999404,
+        "ok": false,
+        "error_type": "FileNotFoundError",
+        "stdout": {
+          "bytes": 343,
+          "sha256": "153b6993b6834055509376e5cd72374a59246b4c819cfa04cef5015669be61d0"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "owned_group_unresolved": false
+      },
+      {
+        "kind": "dns",
+        "index": 0,
+        "status": "INCOMPLETE",
+        "timeout_seconds": 15,
+        "wall_seconds": 15.004490248000025,
+        "ok": null,
+        "error_type": "TimeoutExpired",
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "owned_group_unresolved": false
+      },
+      {
+        "kind": "dns",
+        "index": 1,
+        "status": "INCOMPLETE",
+        "timeout_seconds": 15,
+        "wall_seconds": 15.004390367000042,
+        "ok": null,
+        "error_type": "TimeoutExpired",
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "owned_group_unresolved": false
+      },
+      {
+        "kind": "dns",
+        "index": 2,
+        "status": "INCOMPLETE",
+        "timeout_seconds": 15,
+        "wall_seconds": 15.004329749000021,
+        "ok": null,
+        "error_type": "TimeoutExpired",
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "owned_group_unresolved": false
+      },
+      {
+        "kind": "https",
+        "index": 0,
+        "status": "INCOMPLETE",
+        "timeout_seconds": 25,
+        "wall_seconds": 25.004625807000025,
+        "ok": null,
+        "error_type": "TimeoutExpired",
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "owned_group_unresolved": false
+      },
+      {
+        "kind": "https",
+        "index": 1,
+        "status": "INCOMPLETE",
+        "timeout_seconds": 25,
+        "wall_seconds": 25.00468743700003,
+        "ok": null,
+        "error_type": "TimeoutExpired",
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "owned_group_unresolved": false
+      }
+    ],
+    "qualification": {
+      "CUDA_available": false,
+      "Torch_at_least_2_2": true,
+      "all_seven_completed": false,
+      "device0_memory_ge_15000000000": false,
+      "exact_HTTPS_assets": false,
+      "nvidia_smi": false,
+      "target_dns": false
+    },
+    "cost": {
+      "all_reserved_GPU_and_provider_costs_external": true,
+      "children_CPU_seconds": 4.759802,
+      "max_self_RSS_kib": 26644,
+      "self_CPU_seconds": 0.257573491,
+      "wall_seconds_before_pack": 102.03826480000004
+    }
+  },
+  "operations": {
+    "model_calls": 0,
+    "fit_calls": 0,
+    "tensor_workloads": 0,
+    "installations": 0,
+    "scientific_submissions": 0,
+    "provider_qualification_submissions": 1,
+    "provider_submit_retry": 0
+  },
+  "limitations": [
+    "COMPLETE proves provider task termination, not GPU or network availability.",
+    "Fresh latest/no-image GET still names the CPU image, consistent with CPU Torch. This does not prove why the provider selected it.",
+    "DNS and HTTPS failures are independently recorded. Their root cause is not established by the image observation.",
+    "All original failures, UNKNOWN studies, and qualification costs remain retained; no model-quality result exists from this scope.",
+    "Provider reservation/quota cost is not inferred from process CPU or a misleading accelerator flag."
+  ]
+}
