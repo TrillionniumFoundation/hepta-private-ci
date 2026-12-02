@@ -24,8 +24,8 @@ use codex_utils_absolute_path::AbsolutePathBuf;
 use serde_json::Value;
 use tempfile::TempDir;
 
-use crate::ToolTerminalObservationAuthorityV1;
 use crate::GovernanceState;
+use crate::ToolTerminalObservationAuthorityV1;
 use crate::ToolTerminalObservationHandleV1;
 use crate::ToolTerminalProjectionV1;
 use crate::install_with_terminal_observations_v1;
@@ -59,12 +59,8 @@ impl Fixture {
         let thread = ExtensionData::new("thread-fixture");
         let turn = ExtensionData::new("turn-fixture");
         let mut builder = ExtensionRegistryBuilder::<()>::new();
-        let observations = install_with_terminal_observations_v1(
-            &mut builder,
-            Some(state),
-            mode,
-            |_: &()| true,
-        );
+        let observations =
+            install_with_terminal_observations_v1(&mut builder, Some(state), mode, |_: &()| true);
         let registry = builder.build();
         for contributor in registry.thread_lifecycle_contributors() {
             contributor
@@ -143,16 +139,16 @@ impl Fixture {
         outcome: ToolCallOutcome,
     ) -> ToolPolicyTerminalInput<'a> {
         ToolPolicyTerminalInput {
-                    session_store: &self.session,
-                    thread_store: &self.thread,
-                    turn_store: &self.turn,
-                    turn_id: "turn-fixture",
-                    call_id: call,
-                    attempt_id: attempt,
-                    tool_name: &self.tool,
-                    source: ToolCallSource::Direct,
-                    outcome,
-                    host_accepted: true,
+            session_store: &self.session,
+            thread_store: &self.thread,
+            turn_store: &self.turn,
+            turn_id: "turn-fixture",
+            call_id: call,
+            attempt_id: attempt,
+            tool_name: &self.tool,
+            source: ToolCallSource::Direct,
+            outcome,
+            host_accepted: true,
         }
     }
 
@@ -164,10 +160,7 @@ impl Fixture {
         material: ToolTerminalMaterial<'_>,
     ) {
         self.policy
-            .on_terminal_with_material(
-                self.terminal_input(attempt, call, outcome),
-                material,
-            )
+            .on_terminal_with_material(self.terminal_input(attempt, call, outcome), material)
             .await
             .unwrap();
     }
@@ -342,7 +335,9 @@ async fn preexisting_receipt_cannot_acquire_later_material_from_a_retained_claim
         stored.admission.unwrap(),
         stored.authorization,
         /*host_accepted*/ true,
-        HandlerOutcome::HandlerCompleted { reported_success: true },
+        HandlerOutcome::HandlerCompleted {
+            reported_success: true,
+        },
     );
     // Inject the real durable prefix of a lost confirmation: the original
     // receipt exists while its original in-process claim has not been released.
@@ -354,17 +349,33 @@ async fn preexisting_receipt_cannot_acquire_later_material_from_a_retained_claim
     fixture.allow("later", "later-call").await;
     let second = tool.execute();
     assert!(first != second && tool.0 == 2);
-    fixture.terminal(
-        "original", "first-call", ToolCallOutcome::Completed { success: true },
-        ToolTerminalMaterial::HandlerResponse(&second),
-    ).await;
-    assert!(fixture.observations.for_attempt("original").unwrap().is_none(),
-        "a preexisting V1 receipt cannot acquire a new output commitment");
+    fixture
+        .terminal(
+            "original",
+            "first-call",
+            ToolCallOutcome::Completed { success: true },
+            ToolTerminalMaterial::HandlerResponse(&second),
+        )
+        .await;
+    assert!(
+        fixture
+            .observations
+            .for_attempt("original")
+            .unwrap()
+            .is_none(),
+        "a preexisting V1 receipt cannot acquire a new output commitment"
+    );
     assert!(!state.owns_action(&action, "original").unwrap());
     assert!(fixture.evidence.get_action_evidence(&action).await.unwrap() == before);
 
-    fixture.terminal("later", "later-call", ToolCallOutcome::Completed { success: true },
-        ToolTerminalMaterial::HandlerResponse(&second)).await;
+    fixture
+        .terminal(
+            "later",
+            "later-call",
+            ToolCallOutcome::Completed { success: true },
+            ToolTerminalMaterial::HandlerResponse(&second),
+        )
+        .await;
     assert!(fixture.observations.for_attempt("later").unwrap().is_some());
 }
 
@@ -373,9 +384,13 @@ async fn concurrent_terminal_writers_return_only_the_actual_inserted_receipt() {
     let fixture = Fixture::new_with_mode(GovernanceMode::Enforce).await;
     fixture.allow("original", "concurrent-call").await;
     let state = fixture.thread.get::<GovernanceState>().unwrap();
-    let input = || fixture.terminal_input(
-        "original", "concurrent-call", ToolCallOutcome::Completed { success: true },
-    );
+    let input = || {
+        fixture.terminal_input(
+            "original",
+            "concurrent-call",
+            ToolCallOutcome::Completed { success: true },
+        )
+    };
     let (left, right) = tokio::join!(
         state.terminal_inserted_receipt(input()),
         state.terminal_inserted_receipt(input()),
@@ -384,7 +399,7 @@ async fn concurrent_terminal_writers_return_only_the_actual_inserted_receipt() {
     for result in [left, right] {
         match result {
             Ok(Some(receipt)) => inserted.push(receipt),
-            Ok(None) => {},
+            Ok(None) => {}
             // A real SQLite writer conflict can remain unconfirmed in Enforce;
             // it must not return an insertion witness for an existing receipt.
             Err(error) => assert!(error.reason_code() == "hepta_evidence_write_failed"),

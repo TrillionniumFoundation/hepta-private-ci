@@ -59,18 +59,21 @@ impl GovernanceState {
         let evidence = match self.evidence.as_ref() {
             Ok(evidence) => evidence,
             Err(detail) => {
-                return self.terminal_unavailable_or_shadow(detail, &action_id, input.attempt_id)
+                return self
+                    .terminal_unavailable_or_shadow(detail, &action_id, input.attempt_id)
                     .map(|()| None);
             }
         };
         let stored = match evidence.get_action_evidence(&action_id).await {
             Ok(stored) => stored,
             Err(error) => {
-                return self.terminal_storage_failure_or_shadow_with_action(
-                    error.to_string(),
-                    &action_id,
-                    input.attempt_id,
-                ).map(|()| None);
+                return self
+                    .terminal_storage_failure_or_shadow_with_action(
+                        error.to_string(),
+                        &action_id,
+                        input.attempt_id,
+                    )
+                    .map(|()| None);
             }
         };
         if stored.receipt.is_some() {
@@ -78,20 +81,24 @@ impl GovernanceState {
             return Ok(None);
         }
         let Some(admission) = stored.admission else {
-            return self.terminal_integrity_failure_or_shadow(
-                "hepta_terminal_without_admission",
-                "terminal callback has no durable admission decision",
-                &action_id,
-                input.attempt_id,
-            ).map(|()| None);
+            return self
+                .terminal_integrity_failure_or_shadow(
+                    "hepta_terminal_without_admission",
+                    "terminal callback has no durable admission decision",
+                    &action_id,
+                    input.attempt_id,
+                )
+                .map(|()| None);
         };
         if !terminal_matches_action(&input, &admission.action) {
-            return self.terminal_integrity_failure_or_shadow(
-                "hepta_terminal_binding_drift",
-                "terminal callback does not bind the admitted tool identity",
-                &action_id,
-                input.attempt_id,
-            ).map(|()| None);
+            return self
+                .terminal_integrity_failure_or_shadow(
+                    "hepta_terminal_binding_drift",
+                    "terminal callback does not bind the admitted tool identity",
+                    &action_id,
+                    input.attempt_id,
+                )
+                .map(|()| None);
         }
         let outcome = handler_outcome(input.outcome, stored.authorization.is_some());
         let receipt = GovernanceReceipt::new(
@@ -108,11 +115,13 @@ impl GovernanceState {
                     AppendDisposition::AlreadyPresent => None,
                 })
             }
-            Err(error) => self.terminal_storage_failure_or_shadow_with_action(
-                error.to_string(),
-                &action_id,
-                input.attempt_id,
-            ).map(|()| None),
+            Err(error) => self
+                .terminal_storage_failure_or_shadow_with_action(
+                    error.to_string(),
+                    &action_id,
+                    input.attempt_id,
+                )
+                .map(|()| None),
         }
     }
 }
