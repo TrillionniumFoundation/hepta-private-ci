@@ -70,6 +70,9 @@ use codex_hepta_memory::LocalLeaseHeadDisposition;
 
 const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
 
+#[path = "cell_evidence_runtime_tests.rs"]
+mod cell_evidence;
+
 struct RuntimeFixture {
     _temp: tempfile::TempDir,
     state: Arc<AgentdState>,
