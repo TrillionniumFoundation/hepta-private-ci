@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.wsp-ndu.independent-static-review.v1",
+  "source_commit": "925aae6c040e75eaee5a1c94e6e71c9c7b73192b",
+  "status": "STATIC_ARITHMETIC_PASS_WITH_HOST_UNIT_BINDING_GAP",
+  "reviewer": "neuron_recovery",
+  "sources": {
+    "wsp_fixed.rs": {
+      "git_blob_sha1": "f97ddfb0d159cd607afebb248877e5af60c791fc",
+      "bytes_utf8": 6463
+    },
+    "wsp_context.rs": {
+      "git_blob_sha1": "5bbeae5e03eb1ba0beb33665b4a6f4b8853adb1f",
+      "bytes_utf8": 14277
+    },
+    "wsp_pricing.rs": {
+      "git_blob_sha1": "6e2fa11344de0de0b4af39f93bc780286e0a951e",
+      "bytes_utf8": 13080
+    },
+    "planner_weight.rs": {
+      "git_blob_sha1": "fe6554e5f0b481293e2705c47d8e813cb97a4d11",
+      "bytes_utf8": 19188
+    },
+    "wsp_evidence.rs": {
+      "git_blob_sha1": "9079327d5b5136e37cc26e1d3ffe8b9eeb005e8c",
+      "bytes_utf8": 12070
+    }
+  },
+  "additional_sources": {
+    "planner_ndu.rs": "9ed0897a941bed8b1a688a7733271c9644bf40f9",
+    "NDU/evaluator.rs": "072b84f7abd0cd4276092b0afd24af22a49f4032",
+    "NDU/scoring.rs": "f47a251bdfc46bf2294bc18049c73b322f47808c",
+    "planner_weight_tests.rs": "698486c741fa7711035ba88c9d0d83cb6276916b"
+  },
+  "verified": [
+    "Finite f64 bit decomposition implements floor/ceiling of exact x*2^32 for both signs, subnormals and signed zero; overflow rejects.",
+    "Q32 affine i128 products, positive-integer amortization and interval add/sub are outward; intermediate bounds avoid i128 negation overflow.",
+    "Nonnegative physical quantities and prices produce ordered conservative charge bounds; registered nonnegative normalization scale is enforced.",
+    "Affine offset is added only for the unique registered offset owner and only to observations; costs and relative objectives do not add it again.",
+    "Maximize candidate lower/baseline upper and Minimize candidate upper/baseline lower supply unfavorable-versus-favorable utility endpoints.",
+    "Risk/resource remain absolute nonnegative upper bounds; reservations equal the complete cross-owner sums and are checked by actual NDU feasibility.",
+    "Complete paired owners, candidate artifact bindings, objective/generation/expiry and source frontier checks precede the real NDU evaluator.",
+    "NDU Pareto/scalar scoring uses utility dimensions and nonnegative scalar weights; no hidden risk/uncertainty penalty reverses the analyzed endpoint direction.",
+    "Missing context/prices/observations yields Unpriced without evaluation; declared scenarios and calibrated advisory status remain distinct.",
+    "No edit/activation/trading/rollback authority is granted; no all-state net NI or global weight optimum is claimed."
+  ],
+  "open_blocker": {
+    "id": "EVIDENCE_REWARD_UNIT_TO_REGISTERED_QUALITY_SOURCE_UNIT",
+    "observation": "WeightEvidenceRecord pins semantic profile and laws but carries no explicit quality measure/axis/source_unit. utility_interval injects gross_delta or absolute_quality into the registered quality axis without an adapter-side comparison of the evidence reward unit to registered source_unit.",
+    "existing_boundary": "The current implementation delegates this mapping to the host-selected immutable evidence capability. No actual host unit-binding implementation was supplied.",
+    "required_before_actual_integration": "An explicit authenticated typed measure binding, or a resolved host-owned profile-to-unit mapping verified before evaluation, must connect the scientific reward to the registered quality source unit. A nonzero hash alone does not supply this interpretation.",
+    "runtime_author_acknowledged": true,
+    "does_not_reinterpret_prior_150_synthetic_PASS": true
+  },
+  "review_scope": "Static source and proof review only. No model, price source, production host, build, test, arithmetic experiment or final seed executed by this reviewer.",
+  "new_model_forward_calls": 0,
+  "new_worlds": 0,
+  "new_fit_calls": 0,
+  "new_runtime_price_observations": 0,
+  "ci_scope": "Runtime author reports150/150 synthetic control-plane tests. This review did not rerun or independently download that CI evidence."
+}
