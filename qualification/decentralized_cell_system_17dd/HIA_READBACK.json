@@ -1,0 +1,274 @@
+{
+  "schema": "hia-migration-audit-readback-20261202-17dd",
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "commit": "24f8a6bdfbdc21272dc1ca3cfeaa6e4d574bd01f",
+  "path": "config/hia-migration-v1.json",
+  "git_blob": "ad6f71708c2dc851723bc533da77cd130f277207",
+  "source_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/24f8a6bdfbdc21272dc1ca3cfeaa6e4d574bd01f/config/hia-migration-v1.json",
+  "source_kind": "repository_declarations_read_only_not_new_execution",
+  "component_count": 433,
+  "component_states": {
+    "native-kernel-implemented": 432,
+    "native-candidate-awaiting-qualification": 1
+  },
+  "native_foundation_count": 111,
+  "legacy_packages": [
+    {
+      "package": "trnm-types",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-executor",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-bench",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-mempool",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-worker-agent",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-oracle",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-research-protocol",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-protocol",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-peer-lease",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-data-availability",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-task-kernel",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-mvcc-fee",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-service-settlement",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-control-plane",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-state-import",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-release-bundle",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-checkpoint-store",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-checkpoint-types",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-crypto-primitives",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-verification-profiles",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-transport",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-audit-events",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-governance-guard",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-escrow-vault",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-pon-node",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    },
+    {
+      "package": "trnm-sqlite-io-boundary",
+      "state": "partially-ported",
+      "retirement_accepted": false
+    }
+  ],
+  "all_component_node_integration_flags_false": true,
+  "all_foundation_node_integration_flags_false": true,
+  "blocking_gates": [
+    {
+      "id": "system-io",
+      "obligation": "HIA v8 general filesystem/network/process syscall and host capability boundary",
+      "state": "OPEN"
+    },
+    {
+      "id": "persistent-node",
+      "obligation": "single durable Node owner, SQLite semantics, crash cuts, rollback floor and reorg",
+      "state": "OPEN"
+    },
+    {
+      "id": "cryptography",
+      "obligation": "complete PQ signatures, authenticated TLS/identity and signature-domain parity",
+      "state": "OPEN"
+    },
+    {
+      "id": "node-integration",
+      "obligation": "full transaction/application flow, mempool, cancellation, private authority types and end-to-end use",
+      "state": "OPEN"
+    },
+    {
+      "id": "service-budget",
+      "obligation": "original 0.25 CPU / 2 GiB / zero-swap / 256 PID / 4-second / 16-request acceptance",
+      "state": "OPEN"
+    },
+    {
+      "id": "cross-target",
+      "obligation": "original architecture/OS support and exact artifact qualification",
+      "state": "OPEN"
+    },
+    {
+      "id": "model-loop",
+      "obligation": "actual train, independent evaluation, Adopt/NoUpdate, subsequent task and cold recovery",
+      "state": "OPEN"
+    },
+    {
+      "id": "consensus-research",
+      "obligation": "original work-cost, public consensus, STARK/QROM and economic qualification",
+      "state": "OPEN"
+    },
+    {
+      "id": "retirement",
+      "obligation": "equivalent complete replacement of all 26 retained Rust packages and their indispensable tools",
+      "state": "OPEN"
+    }
+  ],
+  "whole_chain_native": false,
+  "production_activation": false,
+  "old_stack_can_be_removed": false,
+  "selected_training_components": [
+    {
+      "id": "state/integer-training-backward",
+      "node_integration_complete": false,
+      "scope": "Frozen integer ActiveRow training loss/backward projection: targets, errors, row/total loss, derivatives, base and routed deltas, zero router; no parameter update, sampling, execution, live data, adoption or authority",
+      "source": "hia/src/state/integer_training_backward.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_integer_training_backward.py"
+      ]
+    },
+    {
+      "id": "state/cell-source-train",
+      "node_integration_complete": false,
+      "scope": "Private same-loan held hex to original source preprocessing, fifteen signed products, recurrent active rows, and masked numeric training update, without work proof, caller phase verdict, authority, or persistent state.",
+      "source": "hia/src/state/cell_source_train.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_cell_source_train.py",
+        "hia/tests/rust_cell_source_train_reference.rs",
+        "hia/tests/test_cell_cct_trained_model_held_forward.py",
+        "hia/tests/test_cell_source_train_held_link.py",
+        "hia/tests/rust_cell_source_train_held_link.rs"
+      ]
+    },
+    {
+      "id": "state/cell-held-train",
+      "node_integration_complete": false,
+      "scope": "Pure same-loan held Cell route/logit/recurrent active-row -> frozen loss/gradient/optimizer numeric result, no externally supplied gradients, action/state commitment or production owner.",
+      "source": "hia/src/state/cell_held_train.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_cell_held_train.py",
+        "hia/tests/rust_cell_held_train_reference.rs",
+        "hia/tests/test_cell_held_train_held_link.py",
+        "hia/tests/rust_cell_held_train_held_link.rs",
+        "hia/tests/test_cell_trained_ctrx_model_held_forward.py",
+        "hia/tests/rust_cell_model_forward_canonical_reference.rs",
+        "hia/tests/test_cell_source_products_held_fixture.py",
+        "hia/tests/rust_cell_source_products_held_fixture.rs"
+      ]
+    },
+    {
+      "id": "state/integer-training-fused",
+      "node_integration_complete": false,
+      "scope": "One immutable bounded Cell active row and old coordinate frame computing full original offline loss, backward and exact masked batch update without caller gradient/loss; stock dual/no production or proof, admission or owner.",
+      "source": "hia/src/state/integer_training_fused.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_integer_training_fused.py"
+      ]
+    },
+    {
+      "id": "state/integer-training-batch-update",
+      "node_integration_complete": false,
+      "scope": "Immutable typed Cell train-stage optimizer batch over preceding integer gradients with shared coordinate arithmetic, ordered failure and all-or-none borrowed result; original full Rust and both native stocks; no live operation, model admission, adoption, proof or authority",
+      "source": "hia/src/state/integer_training_batch_update.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_integer_training_batch_update.py"
+      ]
+    },
+    {
+      "id": "model/cell-training-coordinate",
+      "node_integration_complete": false,
+      "scope": "Private exact masked one-coordinate Cell training arithmetic with active step, clipping, momentum and trained weight; frozen train differential, no gradient production, model loading, admission or training loop.",
+      "source": "hia/src/model/cell_training_coordinate.hepta",
+      "state": "native-kernel-implemented",
+      "tests": [
+        "hia/tests/test_cell_training_coordinate.py",
+        "hia/tests/cell_training_coordinate_original.py",
+        "hia/tests/rust_cell_training_coordinate_reference.rs"
+      ]
+    }
+  ]
+}
