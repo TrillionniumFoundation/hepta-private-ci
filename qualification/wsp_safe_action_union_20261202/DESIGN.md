@@ -18,9 +18,11 @@ The exact joint radius is Rtotal2=sum(Q0_j^2)/4. The remaining squared Q radius 
 
 ## Structural upper bound before a solver
 
+The local per-state bound is unconditional for the current batch family. The grouped bound is conditional on a fixed pure stateless decoder receiving only the same H/head words and mask in the same binary/FP environment. Fixed compiler reassociation does not invalidate this determinism; no stepwise RN or absent-fastmath assumption is necessary. NumPy/BLAS batch-shape or row-position dependent reductions are a different scope. The native Rust decoder has a fixed48-element fold plusbias and no such context input, but actual all-cohort hidden/fixed-B compatibility must still be checked.
+
 Group states by the complete H49 word tuple and identical legal-action mask. Include the final bias coordinate. If a decoder uses any additional state-dependent score input, that input must be in the key; otherwise the grouping is invalid. Signed zeros can be kept distinct, which only makes the grouping weaker.
 
-For the raw safe sets alone, the original baseline action is common to every member of such a group and has A0=0. An empty intersection of these unfiltered sets is therefore not expected and is only a consistency error. It is not a novel obstruction.
+When the original decoder is also stateless with that same input key, its baseline action is common to every member of the group and has A0=0. Captured batch-backend score/action consistency is reported rather than assumed. An empty intersection of these unfiltered sets is therefore not expected and is only a consistency error. It is not a novel obstruction.
 
 With the new B fixed, only the first-index maximum among the fixed legal scores STOP, terminal4 and terminal5 can ever be the selected fixed action. Let F(s) be that exact actual-word winner. Each legal Q action is retained as possibly realizable; every losing fixed action can be removed. Any further radius-based removal must have an exact outward proof. Put I(G)=intersection over s in G of (S_possible(s) intersect {legal Q actions,F(s)}).
 
