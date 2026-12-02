@@ -282,7 +282,7 @@ impl AgentdCellCircuitHandleV1 {
     }
 }
 
-fn require_ready(
+pub(crate) fn require_ready(
     state: &AgentdState,
     cancellation: &CancellationToken,
 ) -> Result<(), CellCircuitErrorV1> {
@@ -292,7 +292,7 @@ fn require_ready(
     Ok(())
 }
 
-fn now_ms() -> Result<u64, CellCircuitErrorV1> {
+pub(crate) fn now_ms() -> Result<u64, CellCircuitErrorV1> {
     let elapsed = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_err(|_| CellCircuitErrorV1::Invalid("Cell Circuit host clock"))?;

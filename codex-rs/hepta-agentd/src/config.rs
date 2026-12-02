@@ -92,6 +92,7 @@ pub struct AgentdConfig {
     shared_terminal_bootstrap: Option<crate::SharedTerminalRuntimeBootstrapV1>,
     cell_evidence_bootstrap: Option<crate::AgentdCellEvidenceBootstrapV1>,
     cell_circuit_bootstrap: Option<crate::AgentdCellCircuitBootstrapV1>,
+    shared_cell_circuit_bootstrap: Option<crate::AgentdSharedCellCircuitBootstrapV1>,
     intuition_policy_host: Option<std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>>,
     intelligence_product_runner: Option<std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     intelligence_invocation_provider:
@@ -218,6 +219,7 @@ impl AgentdConfig {
             shared_terminal_bootstrap: None,
             cell_evidence_bootstrap: None,
             cell_circuit_bootstrap: None,
+            shared_cell_circuit_bootstrap: None,
             intuition_policy_host: None,
             intelligence_product_runner: None,
             intelligence_invocation_provider: None,
@@ -531,7 +533,8 @@ impl AgentdConfig {
         bootstrap: crate::AgentdCellCircuitBootstrapV1,
     ) -> Result<Self, AgentdError> {
         bootstrap.require_identity(&self.identity)?;
-        if self.cell_evidence_bootstrap.is_none() || self.cell_circuit_bootstrap.is_some() {
+        if self.cell_evidence_bootstrap.is_none() || self.cell_circuit_bootstrap.is_some()
+            || self.shared_cell_circuit_bootstrap.is_some() {
             return Err(AgentdError::Invalid(
                 "Cell Circuit requires one configured Cell evidence owner".into(),
             ));
@@ -544,6 +547,22 @@ impl AgentdConfig {
         &mut self,
     ) -> Option<crate::AgentdCellCircuitBootstrapV1> {
         self.cell_circuit_bootstrap.take()
+    }
+
+    /// Install one shared numerical owner alongside the actual evidence owner.
+    pub fn with_shared_cell_circuit_runtime(mut self, bootstrap: crate::AgentdSharedCellCircuitBootstrapV1)
+        -> Result<Self, AgentdError> {
+        bootstrap.require_identity(&self.identity)?;
+        if self.cell_evidence_bootstrap.is_none() || self.cell_circuit_bootstrap.is_some()
+            || self.shared_cell_circuit_bootstrap.is_some() {
+            return Err(AgentdError::Invalid("shared Circuit requires one configured Cell evidence owner".into()));
+        }
+        self.shared_cell_circuit_bootstrap = Some(bootstrap);
+        Ok(self)
+    }
+
+    pub(crate) fn take_shared_cell_circuit_runtime(&mut self) -> Option<crate::AgentdSharedCellCircuitBootstrapV1> {
+        self.shared_cell_circuit_bootstrap.take()
     }
 
     /// Attach the authenticated current intuition-policy product caller.

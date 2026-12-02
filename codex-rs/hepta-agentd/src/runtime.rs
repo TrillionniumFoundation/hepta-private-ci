@@ -44,6 +44,7 @@ pub async fn run(
     let shared_terminal_runtime = config.take_shared_terminal_runtime();
     let cell_evidence_runtime = config.take_cell_evidence_runtime();
     let cell_circuit_runtime = config.take_cell_circuit_runtime();
+    let shared_cell_circuit_runtime = config.take_shared_cell_circuit_runtime();
     let trust_file = config
         .authbus_trust_file()
         .map(std::path::Path::to_path_buf);
@@ -232,7 +233,7 @@ pub async fn run(
     if let Some(store) = automation_store.as_ref() {
         state.attach_automation_store(store.clone())?;
     }
-    if cell_circuit_runtime.is_some() && automation_store.is_none() {
+    if (cell_circuit_runtime.is_some() || shared_cell_circuit_runtime.is_some()) && automation_store.is_none() {
         return Err(AgentdError::Invalid(
             "Cell Circuit requires the durable Automation owner".into(),
         ));
@@ -319,6 +320,10 @@ pub async fn run(
                 "cell-circuit-owner",
                 owner.run(Arc::clone(&state), store, cancellation.clone()),
             )?;
+        }
+        if let Some(owner) = shared_cell_circuit_runtime {
+            let store = automation_store.clone().ok_or_else(|| AgentdError::Invalid("shared Circuit requires the durable Automation owner".into()))?;
+            tasks.spawn_required("cell-shared-circuit-owner", owner.run(Arc::clone(&state), store, cancellation.clone()))?;
         }
         spawn_automation_service(
             &mut tasks,
