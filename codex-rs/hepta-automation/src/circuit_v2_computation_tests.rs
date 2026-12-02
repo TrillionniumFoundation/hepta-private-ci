@@ -13,6 +13,9 @@ use crate::CircuitPortV2;
 const RUN: &str = "computation-run";
 const REQUEST: &[u8] = b"complete bounded request\x00including opaque bytes";
 
+#[path = "circuit_v2_shared_computation_tests.rs"]
+mod shared_tests;
+
 struct Fixture {
     _home: tempfile::TempDir,
     root: std::path::PathBuf,

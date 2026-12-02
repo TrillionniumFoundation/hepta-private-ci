@@ -121,6 +121,9 @@ fn validate_shared_bytes(bytes: &[u8]) -> Result<(), TaskFlowError> {
 pub(super) async fn verify_shared_store(
     pool: &sqlx::SqlitePool, owner: &AgentId,
 ) -> Result<(), TaskFlowError> {
+    // One read snapshot, bounded key pages and bounded per-group/member reads.
+    // This is real owner recovery work; sharing an Encoder does not erase it.
+    let mut tx = pool.begin().await.map_err(|_| TaskFlowError::Unavailable)?;
     let malformed: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM circuit_v2_shared_computations g
          WHERE g.owner_agent_id != ? OR g.member_count !=
@@ -129,7 +132,22 @@ pub(super) async fn verify_shared_store(
          OR (SELECT MAX(ordinal) FROM circuit_v2_shared_members m
              WHERE m.owner_agent_id = g.owner_agent_id AND m.shared_work_digest = g.shared_work_digest)
              != g.member_count - 1",
-    ).bind(owner.as_str()).fetch_one(pool).await.map_err(|_| TaskFlowError::Unavailable)?;
+    ).bind(owner.as_str()).fetch_one(&mut *tx).await.map_err(|_| TaskFlowError::Unavailable)?;
     if malformed != 0 { return Err(corrupt("shared computation owner or membership changed")); }
+    let mut cursor = String::new();
+    loop {
+        let keys: Vec<String> = sqlx::query_scalar(
+            "SELECT shared_work_digest FROM circuit_v2_shared_computations
+             WHERE owner_agent_id = ? AND shared_work_digest > ? ORDER BY shared_work_digest LIMIT 64",
+        ).bind(owner.as_str()).bind(&cursor).fetch_all(&mut *tx)
+            .await.map_err(|_| TaskFlowError::Unavailable)?;
+        if keys.is_empty() { break; }
+        for key in &keys {
+            read::read_on(&mut tx, owner, &parse_digest(key.clone())?).await?
+                .ok_or_else(|| corrupt("shared recovery row disappeared"))?;
+        }
+        cursor = keys.last().cloned().ok_or_else(|| corrupt("shared recovery page"))?;
+    }
+    tx.commit().await.map_err(|_| TaskFlowError::Unavailable)?;
     Ok(())
 }
