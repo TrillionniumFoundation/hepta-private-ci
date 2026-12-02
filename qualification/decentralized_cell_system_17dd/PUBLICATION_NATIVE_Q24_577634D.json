@@ -1,0 +1,97 @@
+{
+  "scope": "Exact commit publication and readback, not a new native run.",
+  "local_push": {
+    "state": "failed",
+    "exit_code": 128,
+    "reason": "GitHub HTTPS credential prompt unavailable; no ref acknowledgement from this local attempt."
+  },
+  "payload": {
+    "bytes": 765135,
+    "sha256": "01d4467e40d711fa6369b84e783aa2719d5e60be0a7da0115a7be94a4727c47c"
+  },
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "created_unix_ms": 1796234570287,
+      "cwd": "/Users/qianqi",
+      "env_keys": [],
+      "executable": "/bin/sh",
+      "execution_mode": "operator",
+      "host": "mac",
+      "id": "1a237ec6a2f-e37d-fdf",
+      "idempotency_key": "native-q24-certificate-577634d-exact-publication-17dd-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a237ec6a2f-e37d-fdf",
+      "request_digest": "094abe3d7f63960307b8c3e99a4e8964ff9a99845751b7a27c64f70f4e1295e6",
+      "request_fingerprint": "669556665957455363",
+      "ssh_target": "hepta-mac-local",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a237ec6a2f-e37d-fdf"
+    },
+    "launch": {
+      "backend": "detached",
+      "launcher_pid": 3539,
+      "ok": true,
+      "systemd_error": "systemd user units unavailable on this platform",
+      "unit": "hepta-runtime-job-1a237ec6a2f-e37d-fdf"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "status": {
+    "at_unix_ms": 1796234731063,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a237ec6a2f-e37d-fdf",
+    "launch_nonce": "df3c5170f54a0d9b776c802dab38b033",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 953,
+        "stored": 953
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "output": {
+    "audit_recorded": true,
+    "job_id": "1a237ec6a2f-e37d-fdf",
+    "stderr": {
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "eof": true,
+      "next_offset": 953,
+      "offset": 0,
+      "size": 953,
+      "text": "verified_commit 34ce673ade833092ffb862c7c74419e7630d66a5 aaef917fddaa91ef35bfd3ab5070455ac2e80f34 5\nverified_commit 33d93e5d18b0c4a0810a5de2a61bd2e22e139912 41aa14efd4916e089a17590acce2f59292099340 9\nverified_commit 37e73db0f4d22c768ed3978127a716f762fda015 229fc326a2a238298b25d35b36319e11d7d8d1bf 8\nverified_commit 6778e7d579ee6b7e6fcfe15ade036ac7f8e71c26 af263c7b216f4f7962647b3ccf97526938be83a7 2\nverified_commit a334ef536a41f61215b9689decce3e403452b658 a4b97c04583e29a04e17f746bfa4d07af0fedc3b 15\nverified_commit 577634d402e8bed8c7e67c8d07b99b80752bb16f 095298fcbcd488128a6c27a6ec5762222772a163 20\n{\"repository\": \"TrillionniumFoundation/hepta-private-ci\", \"ref\": \"refs/heads/research/cell-native-q24-certificate-20261202-17dd\", \"sha\": \"577634d402e8bed8c7e67c8d07b99b80752bb16f\", \"tree\": \"095298fcbcd488128a6c27a6ec5762222772a163\", \"ref_acknowledged\": true, \"ref_readback\": \"577634d402e8bed8c7e67c8d07b99b80752bb16f\", \"workflow_runs_first_page\": []}\n"
+    }
+  }
+}

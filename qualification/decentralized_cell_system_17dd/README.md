@@ -17,10 +17,12 @@
 | 路径 | 已观察到的事实 | 资格边界 |
 | --- | --- | --- |
 | [ActionOnly 统计与证书](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/490a882379046996601a99d3c3b807f75becd921) | 320 项原生测试通过、0 跳过；固定父模型下只拟合真实 one-hot 动作标签，冻结 value/uncertainty 参数 | 不认证 teacher、授权或有用性；不同 run/principal 不能在 V1 下直接合并 |
+| [Native Q24 目标证书](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/577634d402e8bed8c7e67c8d07b99b80752bb16f) | 329/329 原生测试通过、0 跳过；scoped Clippy/fmt 通过且源码不变；真实 evaluate 回放把 affine gap 延伸为有界 native 目标 gap | 同一训练行、实际 feature/owner/generation 与成功输出域内的证书；不认证 teacher truth、未见收益或新 encoder |
 | [共享编码的批量动作接口](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/64b790b87e799adfa184652a9a32020ff10b4a1d) | 324 项原生测试通过、0 跳过；两个旧 port 两次实际编码，新组一次编码，逐 head 完整输出相同 | 已验证数值 adapter；Agentd 持久 group/member admission 接线另行推进，不能复制 N 份 encoder 费用 |
 | [实际 Agentd Cell Circuit](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/768ab40a8d7df4b41b54ac8a8c17731006d51171) | 实际 Observe/Decide owner、先落 admission 后计算、保留原结果、未知调用不重派 | 289 pass/6 skip 的 Agentd 包证据；早先 focused run 有两次 fixture 重试；外部 CLI fixture 来自较旧源码，原最后 follow-up 仍 UNKNOWN |
 | [终态回放组合](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/6fac77b3e43ce8f285e882c0defb8c5e3c1acbd2) | 原 main 的 terminal receipt readback 与计算账本、恢复和时钟检查组合后，Automation 132/132 通过、0 跳过 | 仅资格化九个 Automation overlay 文件，不扩大为整个 Core/CLI/Agentd 重新资格化 |
-| [工具终态输出观察](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/ffe0c1ba74627e4c1ea4c12c60a563fc68d8976f) | 直接借用真实 handler 返回值；新原子修复仅承认本次 SQLite Inserted witness | 此检查点的新修复/Core gate 明确 PENDING；旧三项通过只覆盖旧快照。仅内存元数据，DENY_ALL，无训练许可 |
+| [工具终态输出观察](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/e6bec50927b7dab246295225f93c8c825a0e331f) | 直接借用真实 handler 返回值；新原子修复仅承认本次 SQLite Inserted witness；Governance 5 项与 Core 真实 handler 1 项控制通过 | 最终 fmt 通过，scoped Clippy 已知超时，仍 OPEN；仅内存元数据、DENY_ALL，无训练许可；后续 provider origin 组合尚待原生资格 |
+| [Shared Circuit 持久组合](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/5051a3716bc002dd69b56b759c588c859af1b84d) | 全部成员原子准入、私有新 dispatch ticket、一次编码费用与独立成员完成；Automation 136/136 通过、0 跳过 | Agentd 在 600 秒总预算内停在依赖编译，三项新 owner 控制未运行；最终 fix/fmt OPEN，不复用旧包绿结果填补 |
 | [跨用户贡献准入审计](https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/4a8cbfc750e356f1a0c377efa3ddb1aee72d823d) | 32 个源码 pins；12 个有界控制；区分 family、固定父 cohort、逐行来源及两个身份键 | 诊断模型和源码审计，不是已实现的生产准入或全局反 Sybil 系统 |
 | [物理调度可行性](https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/244040f44ce302c5b893a965d0244369071c50f3) | 原四秒目标、16 workers、cold 0 保持；当前已观察主机缺原父 cgroup | 未启动 Node 重编译或压力运行，没有把 Cargo exit 0 当 finite_target_met |
 
@@ -105,6 +107,8 @@ T_{shared}=E+\sum_j H_j+\delta,
 
 当前 CellEdgeSelector 比较的是预先声明的 direct 或一个 immutable upstream ReLU edge，且分数来自训练目标。当前实际 Agentd route 是冻结的 Observe→Decide。这些是可用组件；自动拓扑发现还需要自己的候选生成、选择和独立采用规则。
 
+[建设性的正交连接生长推导](CONSTRUCTIVE_CIRCUIT_GROWTH.md) 给出一个可复核方案：把候选实际特征在旧训练 span 上的投影去掉，按固定规则规范化，再以闭式 readout 增加连接。它保留旧参数的 prior，精确计算训练增量，并在训练前沿上排除重复列、缩放和加旧特征造成的假创新。七组 Fraction 控制覆盖完整联合解、75 个等价候选、49 个旧 span 候选、非零 prior、分片统计、实际 Q24 刻度破坏正交，以及 rank-deficient 数据不能证明全域函数等价的反例。它尚未作为 Hepta production encoder/profile 接线，也不以训练增量代替 held-out 收益。
+
 建议把同一 feature ABI 和同一输入来源的 head 放在同一执行组中，局部用私有 Arc batch 复用编码。在机器之间交换有语义版本和预算的 Cell 级消息，而不是每个标量神经元一次网络往返。邻接度、队列、组宽和工作集应有硬上限；不同 feature generation 不能重贴标签进入旧缓存。
 
 候选 edge/组织结构的采用需要同时看未参与选择的数据上的任务收益、端到端成本、原能力保持和来源资格。新增 Cell、改变名字、换 key 或重启，不会自动取得新的检验额度。当前 first-argmax 路由没有记录选择 propensity；不能拿这种日志直接声称已经得到无偏的反事实路由收益。
@@ -134,7 +138,9 @@ HIA 可以承载确定性算子、数值和 ABI 约束、编译及原生行为�
 
 必须分别回答：真实执行过什么、执行花了什么、结果是否改善声明的任务、这个贡献是否已经计过奖。内容 hash、数值残差证书、真实费用结算和独立效用检验分别处理不同问题。
 
-现整数 residual certificate 只约束特定 real-affine ridge 目标的最优性 gap；它不直接认证 native 截断目标、teacher truth、未见任务表现或支付资格。原 Chain 的受资金支持任务费用也不能改称已发行学习奖励。
+原整数 residual certificate 约束特定 real-affine ridge 目标的最优性 gap；新 [native Q24 证书及推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/577634d402e8bed8c7e67c8d07b99b80752bb16f/qualification/cell_native_q24_certificate_17dd/PROOF.md) 已增加实际整数 evaluate 回放和向上舍入界，限定成功执行的有界 Q24 head 比较类。它仍不认证 teacher truth、未见任务表现或支付资格。原 Chain 的受资金支持任务费用也不能改称已发行学习奖励。
+
+该新证书的唯一通过快照是 `6778e7d579ee6b7e6fcfe15ade036ac7f8e71c26`；329 项测试、Clippy 和 fmt 的完整四份源码 inventory 相同，整条门约 43.26 秒。首轮缺少显式测试宏 import 的编译失败及全部原始日志也保留。六个本地 commit 以原身份发布，远端 head/tree 与 ref ACK/readback 一致，见 [PUBLICATION_NATIVE_Q24_577634D.json](PUBLICATION_NATIVE_Q24_577634D.json)。发布不是另一次模型或 Rust 实验。
 
 已发布的[序贯效用推导](https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/8c5187b132a7fad664268ed963d2bb4747680055) 给出一个可用检验骨架：在明确条件均值零假设、适当有界评分和可预测下注规则下，E-process 支持可选停止；全局候选目录分配总 α 预算。它不能代替数据采样、独立来源、真实成本和全局目录的实际实现。复制数据库、换身份或新 Cell 不应重置该预算。
 
