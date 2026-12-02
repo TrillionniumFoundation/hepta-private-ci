@@ -1,0 +1,48 @@
+{
+  "scoped_count": 19,
+  "failed": 0,
+  "scope": "test(weight_circuit::tests) | test(weight_session::tests) | test(weight_policy::tests) | test(policy_roundtrip_moves_its_single_admission_into_the_retained_owner) | test(finite_weight_session_retains_one_effect_admission_across_all_native_attempts)",
+  "prior_scoped_control_record": {
+    "name": "scoped_controls",
+    "argv": [
+      "/home/qian-qi/.cargo/bin/cargo",
+      "+1.95.0",
+      "nextest",
+      "run",
+      "--locked",
+      "--offline",
+      "--lib",
+      "--all-features",
+      "--test-threads",
+      "1",
+      "--retries",
+      "0",
+      "--no-fail-fast",
+      "-E",
+      "test(weight_circuit::tests) | test(weight_session::tests) | test(weight_policy::tests) | test(policy_roundtrip_moves_its_single_admission_into_the_retained_owner) | test(finite_weight_session_retains_one_effect_admission_across_all_native_attempts)"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 589.6123015850317
+  },
+  "prior_result_sha256": "910d25c14be940129b1a96096e178feae0608b1c0eec553aa5bb4d429194a680",
+  "prior_native_job_id": "1a236d2a2cb-e37d-d2",
+  "prior_native_job_overall_status": "failed; compilation timed out after controls passed",
+  "repeated_control_tests": 0,
+  "new_build_command_records": [
+    {
+      "name": "build_example",
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "build",
+        "--locked",
+        "--offline",
+        "--all-features",
+        "--example",
+        "weight-session-research"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 387.3696313861292
+    }
+  ]
+}

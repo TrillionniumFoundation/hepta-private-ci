@@ -1,0 +1,26 @@
+   Compiling hepta-runtime v0.1.0 (/home/qian-qi/hepta-runtime-wsp-circuit-session-20261202-3fa-source)
+    Finished `test` profile [optimized + debuginfo] target(s) in 9m 42s
+────────────
+ Nextest run ID f3a7adad-f3ac-4eeb-b76c-ba7b12384893 with nextest profile: default
+    Starting 19 tests across 1 binary (2792 tests skipped)
+        PASS [   0.012s] ( 1/19) hepta-runtime mcp::runtime::effect_owner_fence::tests::finite_weight_session_retains_one_effect_admission_across_all_native_attempts
+        PASS [   0.011s] ( 2/19) hepta-runtime mcp::runtime::effect_owner_fence::tests::policy_roundtrip_moves_its_single_admission_into_the_retained_owner
+        PASS [   0.069s] ( 3/19) hepta-runtime mcp::weight_circuit::tests::exact_ir_covers_every_word_once_and_preserves_real_input_semantics
+        PASS [   0.037s] ( 4/19) hepta-runtime mcp::weight_circuit::tests::inspection_rejects_forged_complete_payload_and_wrong_checkpoint_contract
+        PASS [   0.883s] ( 5/19) hepta-runtime mcp::weight_policy::tests::dense_parameter_program_has_bounded_preview_and_complete_typed_inverse
+        PASS [   0.035s] ( 6/19) hepta-runtime mcp::weight_policy::tests::exact_full_network_budget_admits_body_and_protects_physics
+        PASS [   0.204s] ( 7/19) hepta-runtime mcp::weight_policy::tests::exact_zero_but_unresolved_terminal_change_is_not_clamped_to_acceptance
+        PASS [   0.120s] ( 8/19) hepta-runtime mcp::weight_policy::tests::incomplete_numerical_admission_still_recovers_published_candidate
+        PASS [   0.190s] ( 9/19) hepta-runtime mcp::weight_policy::tests::negative_one_step_advantage_is_compensated_by_full_policy_value_and_restored
+        PASS [   0.487s] (10/19) hepta-runtime mcp::weight_policy::tests::normalized_profile_uses_internal_law_and_recovers_across_failure_boundaries
+        PASS [   0.021s] (11/19) hepta-runtime mcp::weight_policy::tests::numerical_certificates_and_unknown_laws_are_not_caller_parameters
+        PASS [   0.068s] (12/19) hepta-runtime mcp::weight_policy::tests::read_only_plan_and_forged_words_preserve_artifact_boundary
+        PASS [   0.345s] (13/19) hepta-runtime mcp::weight_policy::tests::wrong_terminal_control_or_excessive_edit_cost_refuses_and_restores
+        PASS [   1.322s] (14/19) hepta-runtime mcp::weight_session::tests::actual_reject_inverse_then_qualified_candidate_and_zero_forward_replay
+        PASS [   0.794s] (15/19) hepta-runtime mcp::weight_session::tests::cumulative_word_budget_counts_rejected_native_candidates
+        PASS [   0.259s] (16/19) hepta-runtime mcp::weight_session::tests::durable_admission_failure_never_claims_dispatch_or_restarts_incomplete_session
+        PASS [   0.894s] (17/19) hepta-runtime mcp::weight_session::tests::interrupted_session_never_restarts_and_inverse_tampering_invalidates_replay
+        PASS [   0.494s] (18/19) hepta-runtime mcp::weight_session::tests::mid_session_admission_failure_is_charged_and_never_resets_attempt_budget
+        PASS [   0.017s] (19/19) hepta-runtime mcp::weight_session::tests::research_input_rejects_nested_duplicates_and_oversize_before_runtime_use
+────────────
+     Summary [   6.268s] 19 tests run: 19 passed, 2792 skipped
