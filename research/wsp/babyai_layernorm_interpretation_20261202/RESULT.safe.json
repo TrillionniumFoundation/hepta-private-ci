@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.babyai.ln_tail_static.safe_summary.v1",
+  "status": "EXACT_DYADIC_PARAMETER_AUDIT_COMPLETE",
+  "science_source_git": "9b62daf92c520f8f555c81510fd0aa358e48098b",
+  "science_source_sha256": "fd75ff19cd0c32d43bf2e64a8ec5427945d8f49379d4158645431447ad333d0e",
+  "private_result_sha256": "3540dbc93efc274d18ba33bca94648f4081bbd1e272310cb9b6d7012ea4a36f8",
+  "private_input_seal_sha256": "9d58edbd98417c8a64a365794f59246cca9269d4c80aa54377d76d0a353e5568",
+  "actual_architecture": "FC -> LayerNorm affine -> ReLU -> linear head",
+  "checkpoints": [
+    {
+      "checkpoint": "published",
+      "tail_parameter_count": 2311,
+      "layernorm_bias_nonzero_values": 256,
+      "layernorm_bias_negative_zero_words": 0,
+      "nonzero_beta_columns_with_action_contrast": 256,
+      "head_bias_exactly_common": false,
+      "no_relu_offsets_exactly_common": false,
+      "global_real_action_invariance_sufficient_condition": false,
+      "exact_unordered_residual_enclosures": 21,
+      "directed_residual_lower_bounds_strictly_positive": 3,
+      "directed_pair_count": 42
+    },
+    {
+      "checkpoint": "gauge",
+      "tail_parameter_count": 2311,
+      "layernorm_bias_nonzero_values": 256,
+      "layernorm_bias_negative_zero_words": 0,
+      "nonzero_beta_columns_with_action_contrast": 256,
+      "head_bias_exactly_common": false,
+      "no_relu_offsets_exactly_common": false,
+      "global_real_action_invariance_sufficient_condition": false,
+      "exact_unordered_residual_enclosures": 21,
+      "directed_residual_lower_bounds_strictly_positive": 3,
+      "directed_pair_count": 42
+    },
+    {
+      "checkpoint": "fc",
+      "tail_parameter_count": 2311,
+      "layernorm_bias_nonzero_values": 256,
+      "layernorm_bias_negative_zero_words": 0,
+      "nonzero_beta_columns_with_action_contrast": 256,
+      "head_bias_exactly_common": false,
+      "no_relu_offsets_exactly_common": false,
+      "global_real_action_invariance_sufficient_condition": false,
+      "exact_unordered_residual_enclosures": 21,
+      "directed_residual_lower_bounds_strictly_positive": 3,
+      "directed_pair_count": 42
+    }
+  ],
+  "tail_words_identical_across_published_gauge_fc": {
+    "head.bias": true,
+    "head.weight": true,
+    "ln.bias": true,
+    "ln.weight": true
+  },
+  "interpretation": {
+    "certificate_failure": "sufficient certificate unavailable; no inferred action drift",
+    "ideal_scope": "Exact represented F32 parameters as dyadic reals; ideal scalar contraction before LayerNorm with unchanged epsilon. This does not prove any actual F32/FP16 forward equivalence.",
+    "relu_required": "The actual circuit contains LayerNorm -> ReLU -> linear head. The hypothetical no-ReLU offset is diagnostic only.",
+    "partial_pair_certificate": "A strictly positive residual lower bound preserves that ordered action comparison when it was already won, under ideal 0 < r <= 1 contraction. It is not a certificate for all possible winners.",
+    "not_a_new_final_gate": true,
+    "private_information": "Exact offsets, per-pair dyadic fractions, and parameter values remain in the private result."
+  },
+  "cost": {
+    "checkpoint_input_bytes": 13460232,
+    "cpu_seconds": 0.12070883600000001,
+    "ru_maxrss_kib": 39624,
+    "wall_seconds": 0.14489546499680728
+  },
+  "new_model_forward_calls": 0,
+  "new_fit_calls": 0,
+  "new_worlds": 0,
+  "new_activation_calculations": 0,
+  "final1024_accessed": false,
+  "changes_final_protocol_or_gate": false,
+  "authoritative_terminal": {
+    "job_id": "1a23674eaef-50d7-30d0",
+    "state": "succeeded",
+    "exit_code": 0,
+    "terminal_publication_confirmed": true,
+    "output_durable": true,
+    "output_complete": true,
+    "stdout_bytes": 217,
+    "stderr_bytes": 0
+  }
+}
