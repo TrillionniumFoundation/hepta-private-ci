@@ -85,14 +85,20 @@ impl CellActionHeadBatchRequestV1 {
         &self,
         binding: &CellActionHeadBatchBindingV1,
     ) -> Result<Digest32, CellActionHeadErrorV1> {
-        let first = binding.heads.first().ok_or(CellActionHeadErrorV1::Binding)?;
+        let first = binding
+            .heads
+            .first()
+            .ok_or(CellActionHeadErrorV1::Binding)?;
         if self.binding_digest.is_zero()
             || self.binding_digest != binding.binding_digest
             || self.source != binding.source
             || self.source_evidence_digest.is_zero()
             || !(5..=256).contains(&self.input_q24.len())
             || self.input_q24.len() != first.spec.source_input_width
-            || self.input_q24.iter().any(|v| !(0..=MAX_CELL_HEAD_Q24_V1).contains(v))
+            || self
+                .input_q24
+                .iter()
+                .any(|v| !(0..=MAX_CELL_HEAD_Q24_V1).contains(v))
             || self.input_digest != canonical_shared_encoder_input_digest_v1(&self.input_q24)
         {
             return Err(CellActionHeadErrorV1::Request);

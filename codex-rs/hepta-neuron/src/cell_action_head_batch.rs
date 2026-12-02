@@ -51,7 +51,8 @@ impl<D: SharedEncoderDriver> FrozenCellActionHeadBatchV1<D> {
         let first = entries[0].spec;
         let mut total_bytes = 0_usize;
         for entry in entries {
-            total_bytes = total_bytes.checked_add(entry.artifact_bytes.len())
+            total_bytes = total_bytes
+                .checked_add(entry.artifact_bytes.len())
                 .ok_or(CellActionHeadErrorV1::Binding)?;
             if entry.artifact_bytes.len() > MAX_CELL_HEAD_ARTIFACT_BYTES_V1
                 || total_bytes > MAX_CELL_ACTION_HEAD_BATCH_BYTES_V1
@@ -77,20 +78,25 @@ impl<D: SharedEncoderDriver> FrozenCellActionHeadBatchV1<D> {
             let head = artifact.head();
             if encoder.encoder_digest() != head.encoder_digest()
                 || encoder.generation() != head.generation()
-                || heads.iter().any(|b| b.head_cell_id == *head.cell_id()
-                    || b.feature_width != head.input_width())
+                || heads.iter().any(|b| {
+                    b.head_cell_id == *head.cell_id() || b.feature_width != head.input_width()
+                })
             {
                 return Err(CellActionHeadErrorV1::Binding);
             }
             let bound = (head.input_width() as u64)
                 .checked_mul((head.action_width() + 2) as u64)
                 .ok_or(CellActionHeadErrorV1::Binding)?;
-            products = products.checked_add(bound).ok_or(CellActionHeadErrorV1::Binding)?;
+            products = products
+                .checked_add(bound)
+                .ok_or(CellActionHeadErrorV1::Binding)?;
             if products > budget.max_head_products {
                 return Err(CellActionHeadErrorV1::Binding);
             }
             heads.push(CellActionHeadBindingV1::for_head(
-                entry.spec.clone(), head, encoder.generation(),
+                entry.spec.clone(),
+                head,
+                encoder.generation(),
             )?);
             artifacts.push(artifact);
         }
@@ -99,13 +105,22 @@ impl<D: SharedEncoderDriver> FrozenCellActionHeadBatchV1<D> {
             "binding",
             source_digest.into_array(),
             budget.max_head_products,
-            heads.iter().map(|h| h.binding_digest.into_array()).collect::<Vec<_>>(),
-        )).map_err(|_| CellActionHeadErrorV1::Encoding)?;
+            heads
+                .iter()
+                .map(|h| h.binding_digest.into_array())
+                .collect::<Vec<_>>(),
+        ))
+        .map_err(|_| CellActionHeadErrorV1::Encoding)?;
         Ok(Self {
             binding: CellActionHeadBatchBindingV1 {
-                source, heads, budget, binding_digest: Digest32::of_bytes(&bytes),
+                source,
+                heads,
+                budget,
+                binding_digest: Digest32::of_bytes(&bytes),
             },
-            artifacts, encoder, last_attempt: None,
+            artifacts,
+            encoder,
+            last_attempt: None,
         })
     }
 
@@ -123,7 +138,10 @@ impl<D: SharedEncoderDriver> FrozenCellActionHeadBatchV1<D> {
     /// replay validation itself is not free. Historical keys need the host's
     /// durable ledger. An indeterminate owner is permanently fenced here; cold
     /// construction does not establish that an older backend has quiesced.
-    pub fn execute(&mut self, request: &CellActionHeadBatchRequestV1) -> CellActionHeadBatchAttemptV1 {
+    pub fn execute(
+        &mut self,
+        request: &CellActionHeadBatchRequestV1,
+    ) -> CellActionHeadBatchAttemptV1 {
         let started = Instant::now();
         let mut validated = request.digest_for(&self.binding);
         let request_digest = validated.as_ref().ok().copied();
@@ -131,7 +149,8 @@ impl<D: SharedEncoderDriver> FrozenCellActionHeadBatchV1<D> {
             if request_digest.is_some() && request_digest == original.request_digest {
                 return original.clone();
             }
-            if matches!(&original.outcome,
+            if matches!(
+                &original.outcome,
                 Err(CellActionHeadErrorV1::Encoder(SharedEncoderError::Driver(
                     SharedEncoderDriverError::Indeterminate
                 )))
@@ -152,9 +171,16 @@ impl<D: SharedEncoderDriver> FrozenCellActionHeadBatchV1<D> {
                 input_digest: request.input_digest,
                 input_features_q24: request.input_q24.clone(),
             };
-            let cells = self.binding.heads.iter().map(|h| h.head_cell_id.clone()).collect::<Vec<_>>();
+            let cells = self
+                .binding
+                .heads
+                .iter()
+                .map(|h| h.head_cell_id.clone())
+                .collect::<Vec<_>>();
             cost.encoder_owner_attempts += 1;
-            let batch = self.encoder.encode_for_cells(&input, &cells)
+            let batch = self
+                .encoder
+                .encode_for_cells(&input, &cells)
                 .map_err(CellActionHeadErrorV1::Encoder)?;
             features = Some(CellActionHeadFeaturesV1 {
                 feature_digest: batch.feature_digest(),
