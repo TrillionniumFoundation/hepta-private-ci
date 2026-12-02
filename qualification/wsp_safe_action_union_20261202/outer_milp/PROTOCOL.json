@@ -1,0 +1,202 @@
+{
+  "schema": "hepta.safe-action-union.outer-MILP-proposal.v1",
+  "status": "PRE_EXECUTION_SOURCE_REVIEW_NO_SOLVER_OR_FORWARD",
+  "scope": "One min-L1 Q147 proposal on the original disclosed 128 worlds / 59,256 complete states; all body and physical words plus the already frozen B49 are fixed. No target/action anchor and no group-based deletion.",
+  "structural_finding": {
+    "result_sha256": "719f376a6800ac9547af027e07afce65c4008fa63213f539276b1013265dc322",
+    "local_pooled_raw_upper": 0.09266384012780687,
+    "conditional_group_pooled_raw_upper": 0.09266384012780687,
+    "meaning": "Both exceed 2^-20; no exclusion and no realizability conclusion."
+  },
+  "inputs": {
+    "old_archive_sha256": "5466a067bad6f75bbbf8e877461b56632fbcaffe6fa2af9dd3248842428e2dca",
+    "old_archive_bytes": 52410014,
+    "KEEP_gzip_sha256": "b412cd6743563caaa57d66399c46afdd7394bfd4fe4c964a84e221b3c23ffd24",
+    "KEEP_raw_sha256": "56f1440b6ac62ed8c35edbeabfff7503e8aab4c5d739f9dc1487f6845890e437",
+    "fixed_B_gzip_sha256": "3de3297c4a9832235d278f8394694c3ecec8cbc5e7023695af7b189955b339f1",
+    "gauge_packet_sha256": "bf1e8e1b99529860f13e828602b611c5e266c073de2c9abd443c0f8bb74316eb",
+    "original_provenance_sha256": "069aadf2305eb07af69c955e902977fcd7336446c0f44fa137dfef87f60c97fa",
+    "structural_result_sha256": "719f376a6800ac9547af027e07afce65c4008fa63213f539276b1013265dc322",
+    "structural_manifest_sha256": "2e2bc632d6016d63ebc4f366858c44c7856f57ea5e8967f8073ff7410dee17ed"
+  },
+  "safe_family": "Every actual selected action has exact raw A_KEEP(s,a)>=0 under the previously sealed complete DAG. This is a sufficient inner family of full policy-delta noninferiority; it does not include negative one-step advantage compensated later.",
+  "fixed_actions": "For each state retain every legal Q action and only the true first-index winning fixed STOP/terminal4/terminal5 action. All 59,256 states are individually represented; no reliance on native/group determinism.",
+  "union": "For each nontrivial state, allow any safe effective action as a witness. One binary per safe witness only when >1 safe witness; sum selectors=1. If exactly one safe witness, it is used without a binary. If every effective action is safe, no ranking constraint is necessary. Every unsafe effective action is dominated by the selected safe witness in the outer inequalities.",
+  "affine": "Q score is sum of exact supplied H49 words times Q49 words, fixed scores are the actual archived fixed-B F64 terminal words or STOP=0.",
+  "rounding": {
+    "epsilon": "2^-30 per Q score, 0 for the fixed stored scores",
+    "admission": "Exact gamma100 bound, including a 100*(1+gamma100)*2^-1074 underflow term, over all outward Q coordinate-box words. RN-even asserted with fegetround()==0. Original strict_scores is sum of 49 products; no BLAS is used.",
+    "coordinate_box": "Let R^2=sum(Q0^2)/4-sum((Bfixed-B0)^2) exactly. R_up is a checked outward sqrt. Bounds are outward binary64 of exact q0\u00b1R_up. Rcap is the exact maximum actual bound displacement.",
+    "score_intervals": "For each Q action L=Fraction(captured_old_Q)-epsilon-Rcap*sum(abs(Fraction(H))); U=Fraction(captured_old_Q)+epsilon+same spread. Every fixed score has L=U=its exact F64 word. Existing authenticated old strict-score reconstruction is an input premise and is checked again after a finite candidate.",
+    "ranking": "t_j-t_i <= eps_i+eps_j + M*(1-z_i). Choose M_up=smallest F64 >= max(0,U_j-L_i-eps_i-eps_j). In the assembled row, coefficient of z is that exact M_up word; RHS is rounded upward from exact epssum+M_up-(fixed_const_j-fixed_const_i). No strict tie is certified by this relaxation.",
+    "final_ties": "Actual F64 first legal index argmax is authoritative. A single unsafe actual winner rejects the proposal."
+  },
+  "objective": "Minimize sum of 147 nonnegative absolute-displacement auxiliaries. No L2 optimum, NDU optimum, or quality-maximizing claim; no hard desired-action anchor.",
+  "solver_options": {
+    "disp": true,
+    "presolve": true,
+    "time_limit": 120,
+    "node_limit": 10000,
+    "mip_rel_gap": 0,
+    "threads": 1,
+    "parallel": "off",
+    "random_seed": 0
+  },
+  "solver_contract": "Exactly one scipy.optimize.milp call. This installed wrapper forwards threads/parallel/random_seed to HiGHS verbatim; capture the warning and bind both wrapper and HiGHS binary. No phase-I call, alternative endpoint, outcome-triggered retry, margin tweak, state deletion, alternate B or target selection. Numeric infeasibility is UNPROVEN.",
+  "matrix_storage": "Two-pass exact row/entry count. Preallocated float64 data and int32 indices/indptr CSR, then CSC conversion. No Python list of millions of triplets; per-row lists have at most 99 entries. Record CSR+CSC temporary upper allocation and actual sizes, save actual CSC and row metadata. Whole process and descendants remain inside 2 GiB cgroup.",
+  "resources": {
+    "self_and_children_cpu_seconds": 180,
+    "wall_seconds": 900,
+    "supervisor_seconds": 1100,
+    "cpu_quota_percent": 25,
+    "memory_max_bytes": 2147483648,
+    "rows_max": 400000,
+    "stored_coefficients_max": 20000000,
+    "selector_binaries_max": 240000,
+    "normalized_kernel_timeout_seconds": 180
+  },
+  "candidate_gate": {
+    "finite_endpoint": "A single finite returned endpoint may be checked even at time/node budget; no claim of an optimal endpoint unless solver status0, and numeric status0 still is not an exact optimum certificate.",
+    "identity": "Serialize and reload whole candidate. Only Q147 may differ from the fixed-B checkpoint; body, physical fields and B49 words must match. The exact joint196 squared norm must be <= original sum(Q0^2)/4 before expensive replay.",
+    "forward": "Using original pinned semantic source / NumPy2.3.5 / strict_hidden and strict_scores, reconstruct original public/causal input for every state, recompute one immutable body per world and both complete four-head readouts. Check all H49/old score/fixed-B terminal words against the original frozen captures; count every mismatch instead of silently replacing expected words.",
+    "safe": "All actual candidate argmax actions belong to sealed exact raw safe masks.",
+    "raw": "For both actual original and candidate actions, independent reverse and recursive Fraction DPs agree at every state; compare the actual baseline to archived KEEP exactly. Require candidate all-state NI.",
+    "normalized": "One pinned independent normalized-law interval kernel consumes the newly computed actual old/new score vectors on all128 old graphs, preserving exact fee placement. Verify every returned action. Require no negative or unresolved delta state.",
+    "primary": "All identity/safe/exact-norm/all-state gates plus pooled uniform mean gain >2^-20 under exact raw law and normalized certified lower bound. Also report >0 separately and IID/OOD separately.",
+    "failed_identity": "Still retain all128 replay mismatches and current actions/value measurements if the bounded execution completes; never substitute a new original baseline or call original-program parity passed.",
+    "rollback": "Research-only candidate in exclusive directory; no production pointers or original checkpoint writes."
+  },
+  "normalized_kernel": {
+    "replay_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-normalized-policy-v1/kernel_execution_v1/replay.py",
+    "replay_sha256": "a086ab21d8dd8bb5f5fcfe98a5f2417cd17022ed41f709757419534832f591b1",
+    "binary_path": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-normalized-policy-v1/kernel_execution_v1/normalized_delta",
+    "binary_sha256": "a436a1ed370794b3a49e63c27cda87ebe7af5fc1fc76f90e89c6e07d3df2a3d4",
+    "scope": "Research score-input verifier; this does not claim current native checkpoint-handler execution."
+  },
+  "cost": "Record construction/solver/whole-forward/raw DP/normalized-child costs separately. Same four-head model shape adds no logical head, but no measured CPU-to-NDU utility conversion or all-state net gain is claimed.",
+  "new_worlds": 0,
+  "fresh512_accessed": false,
+  "training_steps": 0,
+  "production_adoption": false,
+  "runtime": {
+    "status": "METADATA_ONLY_NO_SOLVER_OR_FORWARD",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "python_executable": {
+      "path": "/usr/bin/python3",
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "libc": [
+      "glibc",
+      "2.43"
+    ],
+    "machine": "x86_64",
+    "rounding_mode": 0,
+    "modules": {
+      "scipy.optimize._highspy._core": {
+        "file": {
+          "path": "/usr/lib/python3/dist-packages/scipy/optimize/_highspy/_core.cpython-314-x86_64-linux-gnu.so",
+          "bytes": 3982848,
+          "sha256": "dcb888e12421b0e5957ade6d11be50bdc8b41f839cdd109dd3432b83fe084898"
+        },
+        "version_symbols": {
+          "HIGHS_VERSION_MAJOR": "1",
+          "HIGHS_VERSION_MINOR": "8",
+          "HIGHS_VERSION_PATCH": "0"
+        }
+      },
+      "scipy.optimize._highspy._highs_wrapper": {
+        "file": {
+          "path": "/usr/lib/python3/dist-packages/scipy/optimize/_highspy/_highs_wrapper.py",
+          "bytes": 11294,
+          "sha256": "c15a943a0985bf716d84b93719d0b2f572e698373655ab0258614b4b2ab67303"
+        },
+        "version_symbols": {}
+      },
+      "scipy.optimize._milp": {
+        "file": {
+          "path": "/usr/lib/python3/dist-packages/scipy/optimize/_milp.py",
+          "bytes": 15229,
+          "sha256": "f8ae2ea0cfe2f698fd19fcd5bd2e70e17fc4a1acc3117054f52cab584e7b0683"
+        },
+        "version_symbols": {}
+      },
+      "numpy._core._multiarray_umath": {
+        "file": {
+          "path": "/usr/lib/python3/dist-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+          "bytes": 9270336,
+          "sha256": "ed49278029e17db9fc349d4181a2ee5a064a86bbb1241141592b8653824fd102"
+        },
+        "version_symbols": {}
+      }
+    },
+    "options_source": {
+      "path": "/home/qian-qi/.local/share/hepta-wsp/workloads/neuron3fa-b49-sign-then-q-v1/safe_union_milp_v1/SCIPY_MILP_OPTIONS.readonly.py",
+      "bytes": 3088,
+      "sha256": "0a1740ea718327d86539b1a5f84e5a57ba7af07aba970b9c97e8a15004ae6851"
+    },
+    "packages": "libblas3\t3.12.1-7ubuntu1\nliblapack3\t3.12.1-7ubuntu1\npython3-numpy\t1:2.3.5+ds-3ubuntu1\npython3-scipy\t1.16.3-4build1\n",
+    "packages_stderr": "",
+    "environment_receipt_sha256": "a5f824a8de54061093192627e40cc9739e0a950dce1d23a1a4b39deb8f825df0"
+  },
+  "input_source_pins": {
+    "authenticated_v1/044/outer/source/reference/data_contract.py": {
+      "bytes": 6542,
+      "sha256": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+    },
+    "authenticated_v1/044/outer/source/reference/exact_confirmation.py": {
+      "bytes": 7242,
+      "sha256": "f7aa11607aed2eff12996c0a6356279d177b610b36ab8523c5c5c9f97529c695"
+    },
+    "authenticated_v1/044/outer/source/reference/exact_dag_certificate.py": {
+      "bytes": 9991,
+      "sha256": "defdc3ecd39c47121f5b258005bbe462ba1400b7b7dd94b9ea2c15dd3ff59458"
+    },
+    "authenticated_v1/044/outer/source/reference/fresh_io.py": {
+      "bytes": 2117,
+      "sha256": "96520388e7712c8a8e52626e4493147f24f0f6e3f0bbc8c930728ba56151c759"
+    },
+    "authenticated_v1/044/outer/source/reference/own_context.py": {
+      "bytes": 3207,
+      "sha256": "0832db7699646a8ff7cf5daff4696972884a82f0ec89c2b29f8d5f435ca5d64a"
+    },
+    "authenticated_v1/044/outer/source/reference/preflight_inputs.py": {
+      "bytes": 6358,
+      "sha256": "5c55133e4c4f32c7f4e8380150e90f2305eca87231ece9a03c04ec35329ff3df"
+    },
+    "authenticated_v1/044/outer/source/reference/public_sampling.py": {
+      "bytes": 1301,
+      "sha256": "ba9a39e0581bbbbae41c4bf4b30b4acd14553c932752afb385851905b4fc2de7"
+    },
+    "authenticated_v1/044/outer/source/reference/value_graph.py": {
+      "bytes": 11788,
+      "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+    },
+    "authenticated_v1/044/outer/source/semantic/checked_replay.py": {
+      "bytes": 2614,
+      "sha256": "d0922ab0c458d9d382e1f9c851c52731c4a71256870000862dbebf5d38366b24"
+    },
+    "authenticated_v1/044/outer/source/semantic/joint_deploy.py": {
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "authenticated_v1/044/outer/source/semantic/joint_task.py": {
+      "bytes": 12845,
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    "authenticated_v1/044/outer/source/semantic/legacy_task.py": {
+      "bytes": 12163,
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    },
+    "authenticated_v1/044/outer/source/semantic/planning.py": {
+      "bytes": 12785,
+      "sha256": "2fbd9b00861d3ff932c81b975b60e39dc9d4e9138e160a99222e6fdc6eb0a687"
+    },
+    "authenticated_v1/044/outer/source/semantic/run_head_edit.py": {
+      "bytes": 18348,
+      "sha256": "fe0681ef732b660db0b195bda21cf9ab40b0d6cd8b7fe0c69ade7b9e67198b6f"
+    }
+  }
+}
