@@ -1,0 +1,182 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1058000,
+      "implementation_sha256": "4ec9b65dd5c0a421a096422ef0376277879b8501eb74d179cdccb23aab73a9f0",
+      "name": "weight-partial-row-research",
+      "path": "/home/qian-qi/hepta-runtime-wsp-original4324-partial-row-20261202-3fa/PARTIAL_NATIVE_CONTROLS_V2/weight-partial-row-research.source-bound.release",
+      "sha256": "969af48c8375644c8912bdeb5d70e598904b49a79b2d6df301d784524a5feb3f"
+    },
+    {
+      "bytes": 3984912,
+      "guard_implementation_sha256": "13b33567eae3e5268ce4f1edc5d6555bae73c1ba43ee61c7667fa533c02b3dbe",
+      "implementation_sha256": "8fa9aacc4dde59784234fabf75cf56511c842a35b555d37211f4aeacb08a735f",
+      "name": "weight-original4324-research",
+      "path": "/home/qian-qi/hepta-runtime-wsp-original4324-partial-row-20261202-3fa/PARTIAL_NATIVE_CONTROLS_V2/weight-original4324-research.source-bound.release",
+      "sha256": "551e09aedb562b055f85fe1fdc0d5e5cc17398abb26aa03be27a753698f79fe7"
+    }
+  ],
+  "failure": null,
+  "new_private_neural_forwards": 0,
+  "prior_failed_control_receipt_sha256": "80ef594bbe90b6c2f75642e6c5549e32e631559c55ce0ad2ed331a11cb5f0753",
+  "prior_qualification_child_cpu_seconds": 2224.686359,
+  "prior_qualification_wall_seconds": 970.4098669351079,
+  "results": [
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "child_cpu_seconds": 5.1850060000000004,
+      "error": null,
+      "name": "fmt",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 120,
+      "wall_seconds": 5.242318225093186
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "child_cpu_seconds": 112.659074,
+      "error": null,
+      "name": "clippy_all",
+      "returncode": 0,
+      "stderr_bytes": 177,
+      "stderr_sha256": "cbbece3edc73c12f9b5ccb8b147c50df9397de211bc434c2eb5755ccbd249cbf",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 600,
+      "wall_seconds": 76.05353996902704
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--all-targets",
+        "--no-default-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "child_cpu_seconds": 109.32008499999999,
+      "error": null,
+      "name": "clippy_min",
+      "returncode": 0,
+      "stderr_bytes": 177,
+      "stderr_sha256": "b30560f1fd73abae4a76017a5d4a80888f654eaba2b41b0b8c2f775435d8c635",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 600,
+      "wall_seconds": 70.78471981501207
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "nextest",
+        "run",
+        "--locked",
+        "--offline",
+        "--lib",
+        "--all-features",
+        "-E",
+        "test(partial_row) or test(weight_policy::tests)",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0",
+        "--no-fail-fast"
+      ],
+      "child_cpu_seconds": 1228.6668370000002,
+      "error": null,
+      "name": "tests_all",
+      "returncode": 0,
+      "stderr_bytes": 3649,
+      "stderr_sha256": "d04bb2b4f86a3d03ee69e60a459a51fb52af7057faeaee5a58891d53de2e7c3b",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 900,
+      "wall_seconds": 368.84977566986345
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "nextest",
+        "run",
+        "--locked",
+        "--offline",
+        "--lib",
+        "--no-default-features",
+        "-E",
+        "test(partial_row) or test(weight_policy::tests)",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0",
+        "--no-fail-fast"
+      ],
+      "child_cpu_seconds": 2056.655871,
+      "error": null,
+      "name": "tests_min",
+      "returncode": 0,
+      "stderr_bytes": 4930,
+      "stderr_sha256": "a4b3b533478664ed287dcbc39be68321d620c195cc5ff58c6a65814cada62c57",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 900,
+      "wall_seconds": 649.1705622910522
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "build",
+        "--locked",
+        "--offline",
+        "--release",
+        "--all-features",
+        "--example",
+        "weight-partial-row-research",
+        "--example",
+        "weight-original4324-research"
+      ],
+      "child_cpu_seconds": 825.9742679999999,
+      "error": null,
+      "name": "build_release",
+      "returncode": 0,
+      "stderr_bytes": 10030,
+      "stderr_sha256": "7098a3e28243fb71b567133ee359021a0f235854f61d50f09416f82f136e7392",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 900,
+      "wall_seconds": 498.86658820696175
+    }
+  ],
+  "source_commit": "860ea4e1d0722f7fab3a5c1736b7cab59dc53830",
+  "source_tree": "c54697b42c1f8d5adc6ebf1e14ae4ddba83ae036",
+  "status": "QUALIFIED_RELEASE_HELPERS",
+  "synthetic_controls_only": true,
+  "wall_seconds": 1672.4791624480858
+}

@@ -84,7 +84,25 @@ def main():
     assert sha(controls_raw) == spec["controls_result_sha256"]
     # The complete control receipt is retained verbatim and independently reviewed
     # before this spec is sealed. No prior binary's scientific PASS is inherited.
-    outputs = {}
+    source = json.loads(source_raw)
+    controls = json.loads(controls_raw)
+    assert source["source_commit"] == controls["source_commit"] == SOURCE
+    assert source["source_tree"] == controls["source_tree"] == TREE
+    assert source["source_files"] == 5599 and source["compiler"].startswith("rustc 1.95.0 ")
+    assert source["new_private_neural_forwards"] == controls["new_private_neural_forwards"] == 0
+    assert controls["status"] == "QUALIFIED_RELEASE_HELPERS" and controls["failure"] is None
+    records = {x["name"]: x for x in controls["results"]}
+    assert set(records) == {"fmt", "clippy_all", "clippy_min", "tests_all", "tests_min", "build_release"}
+    assert all(x["returncode"] == 0 and x["error"] is None for x in records.values())
+    assert all(x in records["build_release"]["argv"] for x in ("--locked", "--all-features", "--release"))
+    certified = {Path(x["path"]).name: x for x in controls["artifacts"]}
+    assert set(certified) == {x["name"] for x in spec["binaries"].values()}
+    for entry in spec["binaries"].values():
+        item = certified[entry["name"]]
+        assert item["sha256"] == entry["sha256"] and item["bytes"] == entry["bytes"]
+        assert item["implementation_sha256"] == entry["identities"]["--implementation-sha256"]
+        if "--guard-implementation-sha256" in entry["identities"]:
+            assert item["guard_implementation_sha256"] == entry["identities"]["--guard-implementation-sha256"]
     library_map = {}
     binaries = {}
     for label in ("partial", "original"):
@@ -143,6 +161,8 @@ def main():
                "binaries": binaries, "transfers": validated, "serde": serde,
                "libraries": list(library_map.values()),
                "platform": platform.platform(), "machine": platform.machine(),
+               "uname": list(platform.uname()), "libc": list(platform.libc_ver()),
+               "loader_env": {k: os.environ.get(k) for k in LOADER_NAMES},
                "kernel_boot_id": Path("/proc/sys/kernel/random/boot_id").read_text().strip(),
                "loader_environment": {k: os.environ.get(k) for k in LOADER_NAMES},
                "fegetround": ctypes.CDLL(None).fegetround(),
