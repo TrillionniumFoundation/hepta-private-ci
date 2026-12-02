@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "pr": 7938,
+  "starting_pr_head": "0855b1ed0d52b43f0f301e72816e98c225c796ca",
+  "main_in_starting_head": "5cc8d01c1dd5f5db0b0672222de42b30f725a972",
+  "tested_source_head": "4732769e1e921e5dbdddf1512ba7d0e0588c755e",
+  "platform": "Linux x86_64",
+  "rustc": "1.96.0",
+  "source_diff": {
+    "file": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+    "insertions": 5,
+    "deletions": 0
+  },
+  "input_scopes": {
+    "initial_before_missing_fixture": 10207,
+    "focused_after_original_module_fixture": 10320,
+    "complete_cli_and_full_packages": 10634
+  },
+  "final_source_inputs_match_tested_bytes": true,
+  "selected_sha256": {
+    "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs": "391cc8e49099b59ea468f31643706d47ae7c615b4e080f2bafaa130401dcf49b",
+    "codex-rs/hepta-neuron/src/metrics.rs": "6740a9d90dabbf5a1472fff0878e330bafad37587f59d45f781200e011ac3742",
+    "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs": "10f58a0d05aea618fc54f14300053b94dd8a3ac7f8cf070a02aa53a9fcea3857",
+    "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs": "0d6aa88166c3e17d597b68ed677123b18a60a6ab6a863927f0c944a3fcd5f14f"
+  },
+  "production_call_chain_sha256_unchanged": true,
+  "initial_focused_compile_failure": {
+    "exit_code": 101,
+    "command_elapsed_seconds": 981.8085264449473,
+    "cause": "Sparse checkout lacked original docs/modules/MODULES.json; no test case ran."
+  },
+  "focused_original_test": {
+    "nextest_seconds": 118.857,
+    "tests_run": 1,
+    "passed": 1,
+    "annotations": "1 slow, 1 flaky",
+    "reported_skipped": 106,
+    "full_wal_attempts": [
+      {
+        "attempt": 1,
+        "status": "TMT",
+        "seconds": 60.018
+      },
+      {
+        "attempt": 2,
+        "status": "PASS",
+        "seconds": 58.831
+      }
+    ],
+    "command_elapsed_seconds": 204.2522366680205,
+    "command_exit_code": 0
+  },
+  "focused_skips_mean": "106 cases excluded by the explicit focused filter; full two-package gate has zero skipped cases.",
+  "full_original_packages": {
+    "nextest_seconds": 108.527,
+    "tests_run": 254,
+    "passed": 254,
+    "annotations": "1 slow, 1 flaky",
+    "reported_skipped": 0,
+    "full_wal_attempts": [
+      {
+        "attempt": 1,
+        "status": "TMT",
+        "seconds": 60.012
+      },
+      {
+        "attempt": 2,
+        "status": "PASS",
+        "seconds": 45.861
+      }
+    ],
+    "command_elapsed_seconds": 121.08594056102447,
+    "command_exit_code": 0
+  },
+  "real_agentd_app_server_pass_seconds": 8.408,
+  "cli_host_build": {
+    "exit_code": 0,
+    "elapsed_seconds": 730.9825117790606,
+    "binaries": {
+      "codex": {
+        "path": "/home/qian-qi/neuron-metrics-wal-windows-84ee-target/debug/codex",
+        "sha256": "c8a1d48bba8df402f1b483cdad25406924cb71de280f3c4f229449643fe1e284",
+        "bytes": 564043424,
+        "source_head": "4732769e1e921e5dbdddf1512ba7d0e0588c755e"
+      },
+      "codex-code-mode-host": {
+        "path": "/home/qian-qi/neuron-metrics-wal-windows-84ee-target/debug/codex-code-mode-host",
+        "sha256": "c73f79b6e66e4eab87318365cfcbd47e77b6a933fee7002627195287bf85641b",
+        "bytes": 120662592,
+        "source_head": "4732769e1e921e5dbdddf1512ba7d0e0588c755e"
+      }
+    }
+  },
+  "scoped_fix": {
+    "clippy_exit_code": 0,
+    "clippy_elapsed_seconds": 381.5394750579726,
+    "source_guard_job": "1a2360b75dd-50d7-2cd6",
+    "source_guard_exit_code": 1,
+    "restored_file": "codex-rs/hepta-infer-worker-host/src/runtime_codex_quarantine.rs",
+    "changed_block": "Existing inline #[cfg(test)] module, near line 745",
+    "original": "constraints.operation_id = quarantine.operation_id.clone();",
+    "automatic_edit": "constraints.operation_id = quarantine.operation_id;",
+    "reason": "Redundant clone on a Copy value; the mechanical edit is outside this frozen fixture phase. Restored the exact tested commit bytes and retained the original Clippy diff.",
+    "tests_after_fix_or_fmt": false
+  },
+  "final_fmt": {
+    "exit_code": 0,
+    "elapsed_seconds": 0.4870287941303104
+  },
+  "pressure_samples": 121,
+  "pressure_attribution": "Host-wide concurrent observations only; WAL construction, replay and preflight do not have separate timers in this frozen test.",
+  "local_tests_after_fix_or_fmt": false,
+  "windows_native_execution": "Not run on this Linux host; exact publication-head CI must be checked separately.",
+  "qualification_boundary": "Existing full-WAL and package correctness validation; no external-user validation, production qualification or PoUW/useful-work performance claim.",
+  "remote_ci_at_publication": "Pending a fresh exact-head read; no previous-head status is promoted.",
+  "final_diff_check_exit_code": 0,
+  "packaging_missing_optional_junit_links_corrected": true
+}
