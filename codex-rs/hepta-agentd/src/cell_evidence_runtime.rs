@@ -19,8 +19,8 @@ use crate::AgentdError;
 use crate::AgentdIdentity;
 use crate::AgentdState;
 
-type Export = dyn Fn(&StableId, Digest32) -> Result<CellWitnessedCheckpointV1, CellExecutionError>
-    + Send;
+type Export =
+    dyn Fn(&StableId, Digest32) -> Result<CellWitnessedCheckpointV1, CellExecutionError> + Send;
 
 /// The caller transfers its concrete, independently witnessed owner. It must
 /// already have admitted the definition, principal and scope. This constructor
@@ -87,7 +87,9 @@ impl AgentdCellEvidenceBootstrapV1 {
 
     pub(crate) fn require_identity(&self, identity: &AgentdIdentity) -> Result<(), AgentdError> {
         if self.identity != *identity {
-            return Err(AgentdError::Invalid("Cell evidence host identity/generation".into()));
+            return Err(AgentdError::Invalid(
+                "Cell evidence host identity/generation".into(),
+            ));
         }
         Ok(())
     }
@@ -140,11 +142,17 @@ impl AgentdCellEvidenceHandleV1 {
     ) -> Result<CellWitnessedCheckpointV1, AgentdCellEvidenceErrorV1> {
         let (response, receiver) = oneshot::channel();
         self.sender
-            .try_send(Query { operation_id, semantic_request_digest, response })
+            .try_send(Query {
+                operation_id,
+                semantic_request_digest,
+                response,
+            })
             .map_err(|error| match error {
                 mpsc::error::TrySendError::Full(_) => AgentdCellEvidenceErrorV1::Busy,
                 mpsc::error::TrySendError::Closed(_) => AgentdCellEvidenceErrorV1::Closed,
             })?;
-        receiver.await.map_err(|_| AgentdCellEvidenceErrorV1::Closed)?
+        receiver
+            .await
+            .map_err(|_| AgentdCellEvidenceErrorV1::Closed)?
     }
 }

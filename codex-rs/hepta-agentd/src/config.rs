@@ -508,7 +508,9 @@ impl AgentdConfig {
     ) -> Result<Self, AgentdError> {
         bootstrap.require_identity(&self.identity)?;
         if self.cell_evidence_bootstrap.is_some() {
-            return Err(AgentdError::Invalid("Cell evidence owner already configured".into()));
+            return Err(AgentdError::Invalid(
+                "Cell evidence owner already configured".into(),
+            ));
         }
         self.cell_evidence_bootstrap = Some(bootstrap);
         Ok(self)
