@@ -1,0 +1,898 @@
+{
+  "schema": "hepta.wsp.recovery-transcript-ledger.v1",
+  "created_date": "2026-12-02",
+  "owner": "/root/wsp_literature",
+  "status": "TRANSCRIPT_DERIVED_RECORD_NOT_ORIGINAL_ARTIFACT",
+  "warning_zh": "本文件依据已保留的会话与压缩记录重建，保存原文件身份、已报告聚合结果与成本。它不是丢失的原始结果文件，不包含私有模型权重或完整证书；任何字段不得被解释为原文件逐字恢复。只有另附恢复清单中 SHA256 完全相同的文件可称原身份恢复。恢复工作不是新增科研结果。",
+  "incident": {
+    "container_replaced_approximately_utc": "2026-12-02T14:57:00Z",
+    "lost_roots": [
+      "/tmp/wsp-20a6-literature",
+      "/tmp/hepta-wsp-literature-20261202"
+    ],
+    "publication_before_loss": false,
+    "private_candidate_bytes_stored_in_functions": false,
+    "new_scientific_runs_after_loss": 0
+  },
+  "recovery_policy": {
+    "reuse_persistent_original_inputs_first": true,
+    "no_new_hildreth_until_key_old_evidence_durable": true,
+    "replay_must_be_labelled_recovery": true,
+    "original_identity_requires_exact_sha256": true,
+    "old_and_recovery_costs_separate": true,
+    "never_treat_source_rewrite_as_original": true
+  },
+  "unavailable_sources": [
+    {
+      "path": "scan_matched_head_v1/compare.py",
+      "bytes": 22281,
+      "sha256": "5c368b3f2e8b57c10dab1a26f9897466993eb14eb0db8a5a665318a529de15fc"
+    },
+    {
+      "path": "scan_matched_head_v1/PROTOCOL_FROZEN.json",
+      "bytes": 6768,
+      "sha256": "094c162f549f3012f28c878d39c9009f46aba63a8cec6640bdc5fe7c420689d5"
+    },
+    {
+      "path": "scan_matched_head_v1/actual/RESULT.json",
+      "bytes": 43147,
+      "sha256": "b6671dd41f167395b346c166ed3a637e9e388af80bbbd2eec3e55386679b26f7"
+    },
+    {
+      "path": "scan_matched_head_v1/analyze_saved_predictions.py",
+      "sha256": "03a288b08265dd4a9aaa5a04e5524d227c7283f3797070ca954211c50b4ea3af"
+    },
+    {
+      "path": "scan_matched_head_v1/mechanism_v1/RESULT.json",
+      "bytes": 435009,
+      "sha256": "71cf0151bbb5db40ad084afbb8a54901e2197748f14c51cacbdf4b7b1a0612d7"
+    },
+    {
+      "path": "peer_review/verify_float_certificate.py",
+      "bytes": 11969,
+      "sha256": "8d86dea937cfc9478f6946d4fcc19c7e2fcb5074c94e2d6dbb04c05226e3ebd7"
+    },
+    {
+      "path": "peer_review/RESULT.json",
+      "bytes": 3127,
+      "sha256": "96fa27d8fd6fda2b088777b76550cc7573cb85ba3a0bccc04ea6eb6ac8b542d9"
+    },
+    {
+      "path": "peer_review/REVIEW_ZH.md",
+      "bytes": 3639,
+      "sha256": "9ed1a1dcb81629886e727f1e38377e2223c68437d72e68e0504df02b00d12a66"
+    },
+    {
+      "path": "act_peer_review/verify_act_certificate.py",
+      "sha256": "3d27d6c048c63e89093978ed895aec90dfc1a7bc821844d469182e7e0fdb4466"
+    },
+    {
+      "path": "act_peer_review/RESULT.json",
+      "sha256": "1e16bc9f2eada836314cd323cb8bd63aaf0905ebbee76219c05424d897eba63f"
+    },
+    {
+      "path": "act_peer_review/REVIEW_ZH.md",
+      "sha256": "0f895b12f547f329f6b959d683dc008d7f7030c1283872626808b35fc2eb3146"
+    },
+    {
+      "path": "fixed_q147_16dev_v1/evaluate_fixed_candidate.py",
+      "bytes": 22813,
+      "sha256": "b3f58a63320718a78438dbfdcff1e9bd7518ca5093a433c7bf951fd39296ebb9"
+    },
+    {
+      "path": "fixed_q147_16dev_v1/PROTOCOL.json",
+      "bytes": 15641,
+      "sha256": "642ac8d4d1eb519702e5047a93a2e3874ba8ef4fe4a7e395164209ca36c1e6b9"
+    },
+    {
+      "path": "fixed_q147_16dev_v1/RESULT.json",
+      "bytes": 44983,
+      "sha256": "957490dc6ad1b9c1ad90f468b84f580ad5c3aa657adf619a9c4384d5f47eb981"
+    },
+    {
+      "path": "full16_candidate_peer_v1/<original-source-basename-not-retained>",
+      "sha256": "3db89de0098197f7ff81a1b7ec0b2f05746ee1083cf14ff6c15e7c5a01e5be76",
+      "path_note": "The exact original basename is unavailable; only directory and SHA are retained."
+    },
+    {
+      "path": "full16_candidate_peer_v1/PROTOCOL.json",
+      "bytes": 1975,
+      "sha256": "ecf87f41cfc342ffacb92ed2cd914fc38be25033d9704f1e0b1b0f6d1015dad1"
+    },
+    {
+      "path": "full16_candidate_peer_v1/RESULT.json",
+      "bytes": 11325,
+      "sha256": "82926ad4489e9c916ec77348f82038997e4a999700c7b0a0f1450f9af5c85c03"
+    },
+    {
+      "path": "constraint_matched_fista_v1/compare.py",
+      "bytes": 19193,
+      "sha256": "b7dc5107b0035af9de74f6883ba0cbc292c10e1db65d09695c5a327bccbbf8e7"
+    },
+    {
+      "path": "constraint_matched_fista_v1/exact_evaluation.py",
+      "bytes": 6281,
+      "sha256": "9fac25c48dd7fc1b79caedba27fbe46b621b4645199d14126dda14415257b044"
+    },
+    {
+      "path": "constraint_matched_fista_v1/PROTOCOL_FROZEN.json",
+      "bytes": 6085,
+      "sha256": "7dfa4df13fb258ee2bf858f449da26a22d573e3534aa9364dbeaf0b5ed7d3948"
+    },
+    {
+      "path": "constraint_matched_fista_v1/RESULT.json",
+      "bytes": 27306,
+      "sha256": "b7a70bc02b7acc39f783c4f44119b05ad565b28e707f4bac01f41748ad9c3d4c"
+    }
+  ],
+  "lost_archives": [
+    {
+      "name": "weightcode_replay_factorial_20261202.tar.gz",
+      "bytes": 10116003,
+      "sha256": "67fe67f8fc4ffbb1234c3f22c5087a2071394eb66bd51cf848f9dab572244a65"
+    },
+    {
+      "name": "WSP_LITERATURE_AND_PEER_GIT_SAFE_20261202.tar.gz",
+      "bytes": 300684,
+      "sha256": "e97e5ae4be955d8a2ae7714a46ffb77d0c1d432106bd312f0874d8c2467b15ee",
+      "files": 26,
+      "manifest_sha256": "478a37f89bf567d6c013646e2ccbc7573986c5570e1b98aa4d03babd1d472491"
+    },
+    {
+      "name": "WSP_SCAN_MATCHED_ACT_AND_NEURON_PEERS_INCREMENT_20261202_v2.tar.gz",
+      "bytes": 709460,
+      "sha256": "60fa9502cde9b8dd7df31795bf35460dedd80cc0a399efd1c4c85a67522b36cd",
+      "files": 46,
+      "total_uncompressed_bytes": 1550643,
+      "manifest_sha256": "b3c6a139171b7c4682309537288810e30d2bd15775d673a7ec5c0046aee432ef",
+      "fista_included": false
+    }
+  ],
+  "official_public_replay": {
+    "repository": "https://github.com/Gen-Verse/WeightCode",
+    "commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+    "hf_revision": "4c27541829737b8a4c438634d12792043409706d",
+    "instance": "ncc5c260f",
+    "session": "s9be29c2c302e4daa",
+    "program_sha256": "b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320",
+    "edited_child_content_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+    "parameters": 803975,
+    "changed_f32_words": 257,
+    "edit_support": {
+      "embedding": 128,
+      "jump_head": 128,
+      "jump_bias": 1
+    },
+    "new_correct": 2563,
+    "new_total": 2568,
+    "old_correct": 996,
+    "old_total": 1000,
+    "cpu_seconds": 293.108363,
+    "wall_seconds": 119.314655209,
+    "inner_program_wall_seconds_nested": 57.163961348,
+    "original_probe_exposure": {
+      "old_grammar_inputs": 13203,
+      "jump_inputs": 964,
+      "old_test_input_overlap": 1000,
+      "new_test_input_overlap": 299,
+      "test_label_exposure": false
+    },
+    "separate_factorial": {
+      "axis_order": [
+        "embedding",
+        "head_weights",
+        "bias"
+      ],
+      "new_correct_by_bitpattern": {
+        "100": 0,
+        "101": 2044,
+        "110": 0,
+        "111": 2563,
+        "000": 0,
+        "001": 600,
+        "010": 0,
+        "011": 683
+      },
+      "old_correct_every_arm": 996,
+      "cpu_seconds": 103.258880244,
+      "wall_seconds": 27.154862603,
+      "full_forward_calls": 58,
+      "forward_rows": 7136,
+      "extra_head_calls": 232,
+      "extra_head_rows": 28544,
+      "f32_bit_checks": 2947168
+    }
+  },
+  "scan_matched_head": {
+    "support": "129 I_JUMP output head coefficients; the same support for DIRECT64 and Adam",
+    "norm_constraint": "NONE for both; not an equal-norm experiment",
+    "training_rows": 65,
+    "training_recipe": "one primitive jump plus 64 old replay rows, literal rows fixed; 3120 output labels including END",
+    "train_x": {
+      "shape": [
+        65,
+        59
+      ],
+      "dtype": "<i8",
+      "bytes": 30680,
+      "sha256": "e722ee3c6d5611decef79f0729e500b5d00a3b2d5f1ee79ca12b8095d5b1a6da"
+    },
+    "train_y": {
+      "shape": [
+        65,
+        59
+      ],
+      "dtype": "<i8",
+      "bytes": 30680,
+      "sha256": "cb464d39c7922e4b1cdac9ff27efb56e5315063387aa7079552afb2f1a4742fc"
+    },
+    "test_input_intersection": {
+      "new": 0,
+      "old": 0
+    },
+    "test_was_previously_seen": true,
+    "fresh_evaluation": false,
+    "E0": "original embedding",
+    "E1": "shared jump embedding equals mean of walk/look/run, common to every E1 method; GD did not discover it",
+    "DIRECT64": "published row-mean, bias-mean plus 0.9 floor; floor uses only the same 64 old rows; distinct from official full-input program",
+    "analytic_gradient": "With H augmented by 1 and six non-jump logits fixed, p=sigmoid(H theta-logsumexp(other_logits)); grad=H^T(p-jump_indicator)/N.",
+    "optimizer": {
+      "name": "Adam",
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "eps": 1e-8,
+      "weight_decay": 0,
+      "lr": [
+        0.001,
+        0.01
+      ],
+      "steps": [
+        10,
+        30,
+        100,
+        300
+      ],
+      "moments_and_gradients": "F64",
+      "parameter_cast_each_step": "F32"
+    },
+    "selection": "minimum train cross-entropy; both E0 and E1 select lr 0.01 / step 300; all eight configs per background reported",
+    "s30_status": "post-hoc descriptive trajectory point, not selected based on test",
+    "early_test_opens": 0,
+    "candidate_commit_utc": "2026-12-02T14:04:56.222677Z",
+    "finite_difference_checks": {
+      "coordinates": [
+        0,
+        31,
+        127,
+        128
+      ],
+      "additional_direction": "alternating unit direction",
+      "max_abs_error_E0": 1.6402129809508e-12,
+      "max_abs_error_E1": 1.6237795613313621e-12
+    },
+    "common_old_result": {
+      "correct": 996,
+      "total": 1000,
+      "fixed": 0,
+      "broken": 0,
+      "all_predictions_identical": true
+    },
+    "results": [
+      {
+        "embedding": "E0",
+        "method": "KEEP",
+        "new_correct": 0,
+        "train_ce": 1.6413370546458212e-8
+      },
+      {
+        "embedding": "E0",
+        "method": "DIRECT64",
+        "new_correct": 637,
+        "train_ce": 0.009757354600938984,
+        "head_l2": 11.095623116350492,
+        "head_linf": 10.5876704454422
+      },
+      {
+        "embedding": "E0",
+        "method": "Adam",
+        "all_eight_new_correct": 0,
+        "selected_lr": 0.01,
+        "selected_steps": 300,
+        "selected_train_ce": 1.4933512532549615e-8,
+        "selected_head_l2": 0.2910025901151823
+      },
+      {
+        "embedding": "E1",
+        "method": "KEEP",
+        "new_correct": 0,
+        "train_ce": 0.002175682887344448
+      },
+      {
+        "embedding": "E1",
+        "method": "DIRECT64",
+        "new_correct": 2563,
+        "train_ce": 0.009757602334528478,
+        "head_l2": 11.095623116350492
+      },
+      {
+        "embedding": "E1",
+        "method": "Adam",
+        "lr": 0.001,
+        "steps": 10,
+        "new_correct": 0,
+        "train_ce": 0.0012806608411615082,
+        "head_l2": 0.11353195908198228
+      },
+      {
+        "embedding": "E1",
+        "method": "Adam",
+        "lr": 0.001,
+        "steps": 30,
+        "new_correct": 1111,
+        "train_ce": 0.00008810638024154371,
+        "head_l2": 0.3232458437412482
+      },
+      {
+        "embedding": "E1",
+        "method": "Adam",
+        "lr": 0.001,
+        "steps": 100,
+        "new_correct": 2160,
+        "train_ce": 0.00003587389426260465,
+        "head_l2": 0.4072028159985428
+      },
+      {
+        "embedding": "E1",
+        "method": "Adam",
+        "lr": 0.001,
+        "steps": 300,
+        "new_correct": 2055,
+        "train_ce": 0.000022913481376481315,
+        "head_l2": 0.593313597636012
+      },
+      {
+        "embedding": "E1",
+        "method": "Adam",
+        "lr": 0.01,
+        "steps": 10,
+        "new_correct": 2023,
+        "train_ce": 0.00003151463765098729,
+        "head_l2": 0.46932678167997355
+      },
+      {
+        "embedding": "E1",
+        "method": "Adam",
+        "lr": 0.01,
+        "steps": 30,
+        "new_correct": 2404,
+        "train_ce": 0.00003628165144234776,
+        "head_l2": 0.8201717360506497,
+        "selected": false
+      },
+      {
+        "embedding": "E1",
+        "method": "Adam",
+        "lr": 0.01,
+        "steps": 100,
+        "new_correct": 1411,
+        "train_ce": 0.000008805564520723663,
+        "head_l2": 1.1280895822806913
+      },
+      {
+        "embedding": "E1",
+        "method": "Adam",
+        "lr": 0.01,
+        "steps": 300,
+        "new_correct": 351,
+        "train_ce": 0.0000035134256226963493,
+        "head_l2": 1.7077980468866685,
+        "head_linf": 0.5532684326171875,
+        "selected": true
+      }
+    ],
+    "counters": {
+      "full_forward_calls": 60,
+      "full_forward_rows": 7266,
+      "fit_forward_calls": 2,
+      "fit_forward_rows": 130,
+      "final_forward_calls": 58,
+      "final_forward_rows": 7136,
+      "final_head_calls": 580,
+      "final_head_rows": 71360,
+      "parity_head_calls": 60,
+      "parity_head_rows": 7266,
+      "f32_logit_words_checked": 3000858,
+      "actual_optimizer_steps": 1200,
+      "train_gradient_evaluations": 1200,
+      "gradient_check_evaluations": 2,
+      "finite_difference_loss_calls": 20,
+      "gradient_coordinates": 155058,
+      "optimizer_writes": 154800,
+      "training_token_exposures": 3744000,
+      "training_loss_evaluations": 40,
+      "parameter_word_scans": 16079500
+    },
+    "costs": {
+      "whole_cpu": 32.567555,
+      "whole_wall": 32.68533126299735,
+      "peak_rss_kib": 241308,
+      "load_and_data_cpu": 0.007999504,
+      "load_and_data_wall": 0.011021489,
+      "E1_shared_centroid_wall": 0.000071026996,
+      "E1_shared_centroid_cpu": "reported 0 below timer resolution, not zero work",
+      "E0_fit_features_cpu": 0.343918691,
+      "E0_fit_features_wall": 0.345700376,
+      "E1_fit_features_cpu": 0.291798001,
+      "E1_fit_features_wall": 0.289222844,
+      "E0_direct_wall": 0.002953218,
+      "E1_direct_wall": 0.003108161,
+      "direct_cpu": "reported 0 below timer resolution, not zero work",
+      "E0_adam_family_cpu": 0.116058926,
+      "E0_adam_family_wall": 0.115587261,
+      "E1_adam_family_cpu": 0.115991961,
+      "E1_adam_family_wall": 0.11661868,
+      "test_data_build_cpu": 0.639823219,
+      "test_data_build_wall": 0.637428958,
+      "common_final_evaluation_cpu": 30.505299663,
+      "common_final_evaluation_wall": 30.620823705,
+      "constructor_family_ceiling_cpu": 10,
+      "prior_discovery_training_download_costs": "excluded, not zero"
+    },
+    "preparation_failure": "one syntax error fixed before freeze or scientific computation; original failure receipt lost",
+    "scope": "fixed-head analytic gradient baseline, not official whole-model PyTorch training; same support and data but not same norm or actual CPU"
+  },
+  "scan_mechanism": {
+    "source": "saved predictions and candidate heads only; no saved logits or hidden states; no new forward/gradient/candidate",
+    "cpu_seconds": 0.745654,
+    "wall_seconds": 0.7466248339915182,
+    "wrong_tokens": {
+      "DIRECT64": {
+        "total": 8,
+        "jump_missing": 5,
+        "jump_excess": 1,
+        "other": 2
+      },
+      "Adam_E1_lr0p01_step30": {
+        "total": 207,
+        "jump_missing": 204,
+        "jump_excess": 1,
+        "other": 2
+      },
+      "Adam_E1_lr0p01_step300": {
+        "total": 6945,
+        "jump_missing": 6942,
+        "jump_excess": 1,
+        "other": 2
+      }
+    },
+    "step30_to_step300": {
+      "jump_to_nonjump": 6738,
+      "to_walk": 1820,
+      "to_look": 1868,
+      "to_run": 3050,
+      "nonjump_to_jump": 0,
+      "other_nonjump_changes": 0,
+      "turn_left_changed": 0,
+      "turn_right_changed": 0,
+      "end_changed": 0,
+      "correct_to_incorrect_rows": 2053,
+      "incorrect_to_correct_rows": 0,
+      "both_correct_rows": 351,
+      "both_wrong_rows": 164
+    },
+    "target_jump_slots": 10642,
+    "length_buckets": [
+      {
+        "length": "1-8",
+        "rows": 691,
+        "DIRECT64": 686,
+        "step30": 598,
+        "step300": 119
+      },
+      {
+        "length": "9-16",
+        "rows": 948,
+        "DIRECT64": 948,
+        "step30": 903,
+        "step300": 162
+      },
+      {
+        "length": "17-24",
+        "rows": 435,
+        "DIRECT64": 435,
+        "step30": 421,
+        "step300": 36
+      },
+      {
+        "length": "25-48",
+        "rows": 494,
+        "DIRECT64": 494,
+        "step30": 482,
+        "step300": 34
+      }
+    ],
+    "parameter_descriptors": {
+      "KEEP_bias": -1.4196854829788208,
+      "DIRECT64_bias": 9.167984962463379,
+      "step30_bias": -1.380210280418396,
+      "step300_bias": -1.385049819946289,
+      "step30_to_300_bias_delta": -0.004839539527893066,
+      "step30_to_300_weight_l2": 0.9764795160514927,
+      "step30_to_300_weight_linf": 0.3606486916542053,
+      "step30_to_300_angle_degrees": 5.7451531407362335
+    },
+    "causal_limit": "Saved predictions identify omission failure but cannot causally decompose bias versus row direction without additional intervention, which was not performed."
+  },
+  "act_peer": {
+    "cpu_seconds": 1.458034,
+    "wall_seconds": 1.4632873599912273,
+    "peak_rss_kib": 34076,
+    "new_model_forward_calls": 0,
+    "new_gelu_forward_calls": 0,
+    "rows": 42,
+    "input_hashes_verified": 53,
+    "model": "real 772-to-256 GELU-to-2 head; editable first64 output columns; no output bias",
+    "scope": "real arithmetic certificate with actual source and center binding; no universal F32/gauge proof",
+    "current_BA_norm": 0.0013765276374831568,
+    "base_W2_norm_upper": 0.828,
+    "zero_ACT_base_ball_R_upper": 0.00414,
+    "current_centred_conservative_total_radius_from_zero": 0.005523885,
+    "mask": "all42 masks have all7 actions enabled; entropy/log(7) bounded by1",
+    "base_ball_min_remaining_margin": 2454.9490840733297,
+    "current_ball_min_remaining_margin": 2450.4416322398297,
+    "required_margin_ratio_to_conservative_total_radius": 137.03156617465024,
+    "model_center_provenance": "resident ACT B initialized zero; parent has only four scorer tensors; scorer-only restore leaves zero ACT; actual current loaded later",
+    "theoretical_bound": "ReLU(t)-1/2 <= GELU(t) <= ReLU(t); output difference perturbation bounded by sqrt(2) R ||h64||",
+    "limitation": "Extreme LoRA factor gauges can overflow intermediate F32 maps despite small BA norm; all42 rows already seen; ACT answer/escalation does not directly mean financial buy/sell."
+  },
+  "old_candidate_16dev": {
+    "candidate_sha256": "063c5c7b05e7855b3e3b2402ec79ad3a5278443808a09d621753496a2acd1c8a",
+    "original_model_sha256": "cce6d9e9a1b9a2f17c2fbe3668fedccdaba6de3499d32bb3bd737c656efd9c1b",
+    "changed_Q_words": 98,
+    "norm_squared_over_R0_squared": 0.0021784150087825406,
+    "fixed_B_and_backbone": true,
+    "status": "FAILED_ALL16_NONDEGRADATION",
+    "worlds_already_seen": 16,
+    "proposal_worlds": 2,
+    "other_previously_seen_dev_worlds": 14,
+    "no_refit_during_validation": true,
+    "prior_two_world_inner_constraints": 207,
+    "prior_two_world_floor_states": 573,
+    "independent_source49_RN_rows": 26064,
+    "individual_RN_multiplies": 1277136,
+    "individual_RN_adds": 1277136,
+    "previous_baseline_RN_rows_reused": 26064,
+    "states": 8688,
+    "KEEP_policy_edge_terms": 4132,
+    "candidate_policy_edge_terms": 4115,
+    "negative_states": 73,
+    "positive_states": 82,
+    "action_flips": 60,
+    "positive_roots": 5,
+    "negative_roots": 2,
+    "equal_roots": 9,
+    "mean_root_gain": 0.047832508190131226,
+    "worst_state_gain": -0.5111756914556987,
+    "world_table": [
+      [
+        "IID000",
+        0,
+        0,
+        8,
+        3
+      ],
+      [
+        "IID001",
+        0.20697900670389568,
+        23,
+        4,
+        8
+      ],
+      [
+        "IID002",
+        -0.020955734012007354,
+        13,
+        1,
+        4
+      ],
+      [
+        "IID003",
+        0.04642494848174549,
+        0,
+        4,
+        1
+      ],
+      [
+        "IID004",
+        0,
+        1,
+        5,
+        2
+      ],
+      [
+        "IID005",
+        0.15721607456405398,
+        9,
+        4,
+        6
+      ],
+      [
+        "IID006",
+        0,
+        4,
+        5,
+        3
+      ],
+      [
+        "IID007",
+        0,
+        3,
+        22,
+        10
+      ],
+      [
+        "OOD000",
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        "OOD001",
+        0.3387105923882807,
+        12,
+        9,
+        9
+      ],
+      [
+        "OOD002",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "OOD003",
+        -0.016352050271492054,
+        5,
+        6,
+        4
+      ],
+      [
+        "OOD004",
+        0,
+        2,
+        5,
+        3
+      ],
+      [
+        "OOD005",
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        "OOD006",
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        "OOD007",
+        0.05329729318762313,
+        0,
+        8,
+        5
+      ]
+    ],
+    "world_table_columns": [
+      "world",
+      "root_gain",
+      "negative_states",
+      "positive_states",
+      "action_flips"
+    ],
+    "IID003_mechanism": {
+      "state": 302,
+      "old_action": "READ (index 2)",
+      "new_action": "WAIT (index 1)",
+      "root_KEEP_gross": 0.2950846643323058,
+      "root_KEEP_fees": 0.07157515734069965,
+      "root_KEEP_value": 0.22350950699160613,
+      "root_new_gross": 0.4341844554733586,
+      "root_new_fees": 0.16425000000000695,
+      "root_new_value": 0.2699344554733516,
+      "gross_gain": 0.1390997911410528,
+      "additional_fees": 0.09267484265930731,
+      "net_gain": 0.04642494848174549,
+      "note": "not fee saving; increased gross value exceeds increased fees"
+    },
+    "cpu_seconds": 6.752403,
+    "wall_seconds": 6.775411862996407,
+    "peak_rss_kib": 110172,
+    "objective_semantics": "terminal value or sum p*(child value-fee), exact dyadic Fraction arithmetic, no transition normalization; additive DAG utility, not a ratio objective"
+  },
+  "new_candidate_all16_peer": {
+    "candidate_sha256": "0ccddbd2fdd970af92edff537dd2fa638122703f6059f85e6da8f1bab0a05b8e",
+    "candidate_bytes": 384622,
+    "producer_source_sha256": "ecfba7ef37d9fadbf5cbdd92ac8bf0b646fa0b65e5fde8dc01843dea27781e60",
+    "producer_result_sha256": "d496c06904ee7ede31c5f7d36f851de1153f71315f6a2f914a0c1e932290b8a5",
+    "constraints_sha256": "f634ae60dc90114a38d1d562cafc0a87ed9a00f5e5f451ee4c7ee9605aa1890a",
+    "proposal_sha256": "7852b258172c7d55728d7165a8fa8d1d63186ff7f2d0e1c10f84a7a92ccd68b9",
+    "values_sha256": "7884dd202e457f9977cad2dc1fe21861df0b6817769c2d58c24a3075da0a45ff",
+    "changed_Q_words": 147,
+    "norm_squared_over_R0_squared": 0.012075318100341176,
+    "unique_inner_rows": 3099,
+    "comparisons": 3573,
+    "states": 8688,
+    "negative_states": 0,
+    "positive_states": 101,
+    "positive_roots": 6,
+    "equal_roots": 10,
+    "action_flips": 42,
+    "all_16_worlds_used_for_adaptation": true,
+    "fresh_validation": false,
+    "independent_RN_rows_recomputed": 26064,
+    "stored_scores_all_bitmatched": true,
+    "full_KEEP_and_candidate_Bellman_identities_checked": true,
+    "all_floor_constraints_passed": true,
+    "independent_cpu_seconds": 11.703925,
+    "independent_wall_seconds": 11.74778070600587,
+    "independent_peak_rss_kib": 170572,
+    "producer_cpu_seconds": 18.398197,
+    "producer_wall_seconds": 18.48605,
+    "producer_SLSQP_solves": 1,
+    "producer_iterations": 2,
+    "objective_fun_calls": 2,
+    "objective_jac_calls": 2,
+    "constraint_fun_calls": 3,
+    "constraint_jac_calls": 2,
+    "weak_dual": {
+      "primal_half_norm_squared": 0.002317308033790244,
+      "dual_lower_bound": 0.0023173079497707874,
+      "gap": 8.401945661996253e-11,
+      "relative_gap": 3.625735353039722e-8,
+      "proof": "For any lambda>=0, D=b^T lambda-0.5||A^T lambda||^2 is a lower bound for min 0.5||delta||^2 subject to A delta>=b. The stored candidate passed exact INNER constraints. b excludes the numerical 2^-36 guard.",
+      "scope": "near-minimum norm in the fixed witness and conservative INNER branch; not global policy/NDU optimality"
+    },
+    "gradient_wording": "The analytical QP uses objective derivatives and constraint Jacobians. It avoids neural-network backpropagation; it is not free of every mathematical gradient."
+  },
+  "fista": {
+    "status": "COMPLETED_ALL_PREDECLARED_STEPS_ALL_FOUR_CANDIDATES_REJECTED_KEEP_FALLBACK",
+    "same_data_support_and_gate_as_SLSQP": true,
+    "warm_start": false,
+    "A": {
+      "shape": [
+        3099,
+        147
+      ],
+      "dtype": "<f8",
+      "bytes": 3644424,
+      "sha256": "d9fea7bdead8b3d1ecca2c194f1a323ba3a3b21e89e6fa7d2f7e18d7065b73e5",
+      "nonzero": 197911
+    },
+    "b_solver": {
+      "shape": [
+        3099
+      ],
+      "dtype": "<f8",
+      "bytes": 24792,
+      "sha256": "64e2b9cb0ccabfc3a684f68a1f88f99c8bd566eb16e3f50b5ad8d4f6722f2da2",
+      "recipe": "least F64 at least b_INNER + 2^-36"
+    },
+    "algorithm": "lambda0=y0=0,t0=1; v=A^T y; g=A v-b; lambda_new=max(0,y-g/L); t_new=(1+sqrt(1+4t^2))/2; y_new=lambda_new+((t-1)/t_new)*(lambda_new-lambda)",
+    "L_rule": "upward-rounded F64 of exact dyadic min(||A||_1 ||A||_infinity,||A||_F^2)",
+    "L": 23511.875440595395,
+    "L_alternative_one_inf": 78613.5793455916,
+    "steps": [
+      128,
+      512,
+      2048,
+      8192
+    ],
+    "cpu_family_ceiling": 20,
+    "cpu_guard": 19.5,
+    "guard_check_every_steps": 16,
+    "all_steps_reached": true,
+    "gradient_check_max_abs_error": 3.7969627442180354e-14,
+    "gate": "stored JSON Q words roundtrip; exact INNER and original R0; choose feasible candidate with minimum exact half-norm, otherwise KEEP",
+    "no_new_graph_open_until_candidates_committed": true,
+    "candidate_commit_utc": "2026-12-02T14:55:01.312964Z",
+    "checkpoints": [
+      {
+        "steps": 128,
+        "negative_constraints": 15,
+        "min_inner_slack": -0.013618307846501733,
+        "min_guarded_numeric_slack": -0.01361830786105365,
+        "primal_half_norm": 0.0000027216369193240597,
+        "dual_bound": 0.000024431915751850347,
+        "norm_squared_over_R0_squared": 0.000014182245551842515,
+        "changed_Q_words": 98,
+        "cumulative_loop_cpu": 0.019357316,
+        "cumulative_loop_wall": 0.019905379
+      },
+      {
+        "steps": 512,
+        "negative_constraints": 8,
+        "min_inner_slack": -0.0037261120573295007,
+        "min_guarded_numeric_slack": -0.0037261120718814172,
+        "primal_half_norm": 0.00008051870785228796,
+        "dual_bound": 0.00013537030954068193,
+        "norm_squared_over_R0_squared": 0.0004195769384851771,
+        "changed_Q_words": 147,
+        "cumulative_loop_cpu": 0.074301166,
+        "cumulative_loop_wall": 0.074747668
+      },
+      {
+        "steps": 2048,
+        "negative_constraints": 6,
+        "min_inner_slack": -0.0026149581472331186,
+        "min_guarded_numeric_slack": -0.0026149581617850356,
+        "primal_half_norm": 0.00020732022426206873,
+        "dual_bound": 0.0005307068884381863,
+        "norm_squared_over_R0_squared": 0.0010803301158473246,
+        "changed_Q_words": 147,
+        "cumulative_loop_cpu": 0.314476423,
+        "cumulative_loop_wall": 0.32207907
+      },
+      {
+        "steps": 8192,
+        "negative_constraints": 11,
+        "min_inner_slack": -0.0005943085957654554,
+        "min_guarded_numeric_slack": -0.000594308610317372,
+        "primal_half_norm": 0.0008700411437929152,
+        "dual_bound": 0.0014787221934935784,
+        "norm_squared_over_R0_squared": 0.004533719047484691,
+        "changed_Q_words": 147,
+        "cumulative_loop_cpu": 1.125373849,
+        "cumulative_loop_wall": 1.133492354
+      }
+    ],
+    "selected": "KEEP",
+    "new_RN_rows": 0,
+    "new_DP_states": 0,
+    "new_raw_graph_opens": 0,
+    "neural_forward_calls": 0,
+    "neural_backprop_calls": 0,
+    "counters": {
+      "gradient_iterations": 8192,
+      "A_products": 8192,
+      "AT_products": 8192,
+      "additional_AT_products": 15,
+      "additional_A_products": 1,
+      "logical_dense_coefficient_visits": 7471069200,
+      "exact_constraint_rows": 12396,
+      "materialized_models": 4
+    },
+    "costs": {
+      "whole_cpu": 4.780803000000001,
+      "whole_wall": 4.803272706994903,
+      "peak_rss_kib": 164816,
+      "loop_cpu": 1.125373849,
+      "loop_wall": 1.133497582,
+      "data_and_L_cpu": 1.125009287,
+      "data_and_L_wall": 1.132001234,
+      "gradient_check_cpu": 0.003998656,
+      "gradient_check_wall": 0.003120741,
+      "exact_serialization_certificate_cpu": 2.344510635,
+      "exact_serialization_certificate_wall": 2.354067825,
+      "endpoint_evaluation": "no admissible candidate; not an actual new full16 replay"
+    },
+    "interpretation": "This fixed conservative-L, 8192-step FISTA comparator did not reach strict feasibility. It does not establish that all first-order optimization or traditional training is ineffective. Infeasible primal values can be smaller than dual lower bounds; do not call P-D an optimality gap here. SLSQP whole18.4s and FISTA loop1.125s are different cost scopes.",
+    "followup_Hildreth_status": "NOT WRITTEN/FROZEN/RUN; paused for evidence recovery"
+  },
+  "private_data_not_recoverable_from_this_ledger": [
+    "147 Q words of candidate 0ccddbd",
+    "98 changed Q words of candidate 063c5c",
+    "3099 full INNER rows",
+    "all8688 exact state values",
+    "candidate heads/predictions from matchedSCAN",
+    "complete original self-written source"
+  ],
+  "historical_context_retrieval": {
+    "status": "unavailable",
+    "error": "Personal context is unavailable for this conversation."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.generator_table_static_peer.v1",
+  "status": "PASS_STATIC_MATHEMATICAL_SOURCE_REVIEW",
+  "reviewer": "wsp_literature",
+  "reviewed_at_utc": "2026-12-02T16:00:31.330955+00:00",
+  "source": {
+    "path": "/tmp/wsp-20a6-private-ci/qualification/wsp_structured_weight_research_20261202/core_coherence/audit.py",
+    "bytes": 15977,
+    "sha256": "c72b8490afe59b1d32c8937c4ccf6b901f08514f73d828a281f7a65ea0c0a498"
+  },
+  "protocol": {
+    "path": "/tmp/wsp-20a6-private-ci/qualification/wsp_structured_weight_research_20261202/core_coherence/PROTOCOL_FROZEN.json",
+    "bytes": 1352,
+    "sha256": "731a54bc6defcdd48de1628ab54f484c431e1724266936b2d0149de828b4db55"
+  },
+  "classification": "Independent full-source mathematical review; no producer import or execution and no numerical model result claimed.",
+  "checked": [
+    {
+      "item": "Exact input semantics and scaling",
+      "conclusion": "PASS",
+      "reason": "Stored matrix values are interpreted as finite binary64 exact dyadics. r is calculated from exact row sums of absolute Q divided by 4 and powers of two before conversion to fixed point. Input rounding is covered separately, not substituted for the true norm."
+    },
+    {
+      "item": "Initial matrix enclosure",
+      "conclusion": "PASS",
+      "reason": "For S=2^192, each center is floor(S*x)/S. Radius units are ceil(S*max_row_sum(abs(x-center))), including negative and non-dyadic qualification inputs."
+    },
+    {
+      "item": "Signed multiplication enclosure",
+      "conclusion": "PASS",
+      "reason": "NA=max_row_sum(abs(integer_center_A)) and NB analogously. Error units ceil((NA*eB+NB*eA+eA*eB+max_row_sum(remainders))/S) cover both input perturbations, their cross product and center floor rounding. divmod(dot,S) has nonnegative remainder even for negative dots. Correlated inputs such as squaring are still bounded."
+    },
+    {
+      "item": "Integer division and addition",
+      "conclusion": "PASS",
+      "reason": "Divide by positive k uses radius ceil((e+max_row_sum(remainders))/k). Exact integer addition adds radii. These rules preserve the real induced infinity-norm enclosure."
+    },
+    {
+      "item": "Taylor remainder and recurrence",
+      "conclusion": "PASS",
+      "reason": "term <- term*A/k encloses A^k/k!. For exact r<=1/2, the omitted tail is <=r^33/33!*exp(r)<=2*r^33/33!, with exp(r)<=sum(r^j)<=2. The entire tail is rounded upward into integer radius units. Repeated squaring uses the verified matrix-ball product."
+    },
+    {
+      "item": "Time identities",
+      "conclusion": "PASS",
+      "reason": "All times are exact dyadics. exp(Q/4)^2=exp(Q/2); exp(Q/2)*exp(Q/4)=exp(3Q/4); squaring that yields exp(3Q/2). This uses the same Q and does not require perfect generator row sums."
+    },
+    {
+      "item": "Residual enclosure and threshold",
+      "conclusion": "PASS",
+      "reason": "If d=||T-C||_infinity and E is radius, max(0,d-E)<=||T-exp(tQ)||_infinity<=d+E. Entrywise maximum uses the valid weaker E bound. Classification uses exact Fraction endpoints against 2^-36; displayed floats do not decide acceptance."
+    },
+    {
+      "item": "Qualification references",
+      "conclusion": "PASS_STATIC_LOGIC",
+      "reason": "Signed rational product/division, nilpotent exact exponential, independent alternating-series scalar enclosure and a deliberately wrong transition are logically valid controls. They have not been run by this reviewer. The alternating series uses even degree 80 for the upper bound and the following negative term for the lower."
+    },
+    {
+      "item": "Coverage and failure retention",
+      "conclusion": "PASS_STATIC_LOGIC",
+      "reason": "Pins full original checkpoint and source/protocol; enforces all three drives, all twelve exact time/drive identities and 33x33 dimensions; no normalization; outputs explicit unresolved/violation status and retains prefixes/errors. Guards match the fixed 60 CPU/90 wall design."
+    }
+  ],
+  "substantive_source_bugs_found": [],
+  "requested_source_changes": [],
+  "limits": [
+    "Static review is not evidence that the producer completed or any of the twelve tables passed.",
+    "This proves mathematical coherence only when the pinned implementation is executed correctly and its complete exact outputs satisfy the declared gate.",
+    "It does not establish raw-to-physical compilation, physical-to-generator correctness, correct First-Passage/Reset semantics, true environment law, belief/Markov sufficiency, finite-backend matrix-exponential parity, or economic returns.",
+    "Generator signs/row sums and table positivity/mass are reported separately; a coherent matrix exponential does not by itself certify those quality conditions.",
+    "No whole-model forward, DP, optimization, new world or parameter edit was performed in this review."
+  ]
+}

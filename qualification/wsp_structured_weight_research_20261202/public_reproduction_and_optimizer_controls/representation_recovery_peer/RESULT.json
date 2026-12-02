@@ -1,0 +1,321 @@
+{
+  "schema": "hepta.representation.recovery.static-peer.v1",
+  "status": "PASS_WITH_SCOPE_LIMITS",
+  "source_reviewed": {
+    "path": "/tmp/wsp-20a6-private-ci/qualification/wsp_structured_weight_research_20261202/representation_audit/audit.py",
+    "bytes": 10334,
+    "sha256": "b34e11bca71b155fa085756cdbdfc17fdc08cd7665cdbbfbaa1909f65b8885f3"
+  },
+  "result_reviewed": {
+    "path": "/tmp/wsp-20a6-root-recovery/representation_v2/actual/RESULT.json",
+    "bytes": 15983,
+    "sha256": "0f61561e07dd2542c70e65a84243c19580ffd2ef16ea344ea686421d41491153"
+  },
+  "no_full_oracle_reexecution": true,
+  "new_models": 0,
+  "new_worlds": 0,
+  "source_static_review": {
+    "DAG_oracle": "Reverse topological Bellman maxima are exact over the supplied finite graph; nonnegative edge masses preserve monotonicity. No probability normalization is introduced.",
+    "nested_domains": "The fixed-B continuation domain plus the best fixed terminal contains KEEP choices and is included in full legal actions; full>=fixed>=KEEP follows by induction.",
+    "same_mask_test": "Identical raw representation and mask must select one common action; empty intersection of exact optimal-action sets would be an obstruction to simultaneous statewise optimum.",
+    "score_order_test": "Any shared deterministic score vector with first-index ties induces a total priority order. Testing720 orders, or120 orders respecting the fixed terminal order, is a necessary relaxation.",
+    "early_exit": "Stopping order search on the first compatible order is sound for an existence diagnostic.",
+    "negative_result_scope": "Zero conflict establishes compatibility of these finite relaxation tests only."
+  },
+  "selected_state_rule": "Perworld fixed indices0,floor(n/2),n-1; chosen before execution",
+  "sampled_states": [
+    [
+      "IID_000",
+      0
+    ],
+    [
+      "IID_000",
+      401
+    ],
+    [
+      "IID_000",
+      802
+    ],
+    [
+      "IID_001",
+      0
+    ],
+    [
+      "IID_001",
+      255
+    ],
+    [
+      "IID_001",
+      509
+    ],
+    [
+      "IID_002",
+      0
+    ],
+    [
+      "IID_002",
+      199
+    ],
+    [
+      "IID_002",
+      398
+    ],
+    [
+      "IID_003",
+      0
+    ],
+    [
+      "IID_003",
+      167
+    ],
+    [
+      "IID_003",
+      333
+    ],
+    [
+      "IID_004",
+      0
+    ],
+    [
+      "IID_004",
+      278
+    ],
+    [
+      "IID_004",
+      556
+    ],
+    [
+      "IID_005",
+      0
+    ],
+    [
+      "IID_005",
+      409
+    ],
+    [
+      "IID_005",
+      818
+    ],
+    [
+      "IID_006",
+      0
+    ],
+    [
+      "IID_006",
+      400
+    ],
+    [
+      "IID_006",
+      800
+    ],
+    [
+      "IID_007",
+      0
+    ],
+    [
+      "IID_007",
+      251
+    ],
+    [
+      "IID_007",
+      502
+    ],
+    [
+      "OOD_000",
+      0
+    ],
+    [
+      "OOD_000",
+      254
+    ],
+    [
+      "OOD_000",
+      507
+    ],
+    [
+      "OOD_001",
+      0
+    ],
+    [
+      "OOD_001",
+      204
+    ],
+    [
+      "OOD_001",
+      408
+    ],
+    [
+      "OOD_002",
+      0
+    ],
+    [
+      "OOD_002",
+      190
+    ],
+    [
+      "OOD_002",
+      380
+    ],
+    [
+      "OOD_003",
+      0
+    ],
+    [
+      "OOD_003",
+      342
+    ],
+    [
+      "OOD_003",
+      683
+    ],
+    [
+      "OOD_004",
+      0
+    ],
+    [
+      "OOD_004",
+      197
+    ],
+    [
+      "OOD_004",
+      393
+    ],
+    [
+      "OOD_005",
+      0
+    ],
+    [
+      "OOD_005",
+      211
+    ],
+    [
+      "OOD_005",
+      421
+    ],
+    [
+      "OOD_006",
+      0
+    ],
+    [
+      "OOD_006",
+      119
+    ],
+    [
+      "OOD_006",
+      238
+    ],
+    [
+      "OOD_007",
+      0
+    ],
+    [
+      "OOD_007",
+      462
+    ],
+    [
+      "OOD_007",
+      924
+    ]
+  ],
+  "local_oracle_equations_checked": 96,
+  "all_input_rows_regrouped_without_model_execution": 8688,
+  "sampled_group_rule": "Perprofile first bytekey,last bytekey,and largest repeatedgroup (ties bytekey)",
+  "sampled_groups": [
+    {
+      "profile": "h_full",
+      "representation_sha256": "d190629f70ba389aaf4c2562a6cb67cd68c81184377a2e5c29924c493cd69a41",
+      "rows": 2,
+      "orders_checked": 313,
+      "compatible": true
+    },
+    {
+      "profile": "h_full",
+      "representation_sha256": "333a36cabb1134b24d51c32747391cb1457cf5d1e56ded1dc464bcca4059a41e",
+      "rows": 2,
+      "orders_checked": 313,
+      "compatible": true
+    },
+    {
+      "profile": "h_full",
+      "representation_sha256": "7dd2afda7f12afec3102d86610eebfe90bc3e8a4df092938f677f0725f529a88",
+      "rows": 4,
+      "orders_checked": 301,
+      "compatible": true
+    },
+    {
+      "profile": "h_fixed_fixed",
+      "representation_sha256": "7b50a6af1d1d79591a7d4d5680a789d34e4e96d102cbf10e39e4ca162cd0f956",
+      "rows": 2,
+      "orders_checked": 29,
+      "compatible": true
+    },
+    {
+      "profile": "h_fixed_fixed",
+      "representation_sha256": "cc886d23732bdbf5f3fc878140f7e75d01fc37181611e1fe0951be9160b84205",
+      "rows": 2,
+      "orders_checked": 29,
+      "compatible": true
+    },
+    {
+      "profile": "h_fixed_fixed",
+      "representation_sha256": "9510d4a6504d2b4922acc2caecb04bcf2666340c4fe96963dbc2598b5faf8d2b",
+      "rows": 4,
+      "orders_checked": 26,
+      "compatible": true
+    },
+    {
+      "profile": "x_full",
+      "representation_sha256": "2239dcc07a7ad2801a26c9a1ad9186d5922fa197e385b700e91566b04c4ea2bb",
+      "rows": 2,
+      "orders_checked": 301,
+      "compatible": true
+    },
+    {
+      "profile": "x_full",
+      "representation_sha256": "8f98cbab9b4e6e5771772b638675f74f53eb123d10fd070081b460bf10c0aa67",
+      "rows": 2,
+      "orders_checked": 241,
+      "compatible": true
+    },
+    {
+      "profile": "x_full",
+      "representation_sha256": "29bcfb73724f00e8a47f7be3cbeb99a425fab6c5de03c3a02a0eddda2264d257",
+      "rows": 4,
+      "orders_checked": 155,
+      "compatible": true
+    },
+    {
+      "profile": "x_fixed_fixed",
+      "representation_sha256": "18e3fbbf9c73852a3a3895d5d1606f8b848c8a1e3031f82d6437b8c1272cd6d5",
+      "rows": 2,
+      "orders_checked": 26,
+      "compatible": true
+    },
+    {
+      "profile": "x_fixed_fixed",
+      "representation_sha256": "10a43a9995b43ef2c689f98e148a6be8e4096fbec2ed076d53a0f2582117c9c5",
+      "rows": 2,
+      "orders_checked": 21,
+      "compatible": true
+    },
+    {
+      "profile": "x_fixed_fixed",
+      "representation_sha256": "d2c3d7e2d4f393c290f4eed8da32a5afe55c684a342f93535ef75a6f407d09d2",
+      "rows": 4,
+      "orders_checked": 1,
+      "compatible": true
+    }
+  ],
+  "all_four_group_counts_match": true,
+  "limitations": [
+    "Raw byte equality can miss numerically equivalent representations such as signed zeros.",
+    "Arbitrary perrepresentation score orders need not be realizable by one affine head, the original norm ball, or coupled Call/Put outputs.",
+    "Fixed-terminal order relaxation ignores quantitative score spacings and can include infeasible intermediate ranks.",
+    "A statewise oracle relaxation is not a proof of Markov sufficiency, simultaneous root-optimality, fresh quality, or financial return.",
+    "Only96 local oracle equations and the predetermined repeatedgroups were independently numerically checked here; the reviewed producer source covers allstates."
+  ],
+  "cost": {
+    "cpu_seconds": 0.30018536300000004,
+    "wall_seconds": 0.3004571550000037
+  }
+}

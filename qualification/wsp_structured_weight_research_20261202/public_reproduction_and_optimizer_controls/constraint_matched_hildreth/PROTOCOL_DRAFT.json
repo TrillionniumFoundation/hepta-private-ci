@@ -1,0 +1,210 @@
+{
+  "schema": "hepta.constraint_matched_hildreth.protocol_draft.v1",
+  "status": "DRAFT_FOR_PARENT_REVIEW_NO_OPTIMIZATION_STARTED",
+  "study_classification": "Second predeclared algorithm study after observing fixed-L FISTA failure; same original constraint bytes, no claim of ex ante algorithm selection.",
+  "scientific_goal": "Compare a coordinate first-order solver with the SLSQP minimum-norm proposal for exactly the same frozen INNER problem. This is a constraint-matched optimizer control, not full-model Adam or a universally gradient-free method.",
+  "data": {
+    "A_path": "/tmp/wsp-20a6-neuron/recovery_v1/actual_v1/A.f64le",
+    "A_bytes": 3644424,
+    "A_shape": [
+      3099,
+      147
+    ],
+    "A_sha256": "d9fea7bdead8b3d1ecca2c194f1a323ba3a3b21e89e6fa7d2f7e18d7065b73e5",
+    "b_solver_path": "/tmp/wsp-20a6-neuron/recovery_v1/actual_v1/B_SOLVER.f64le",
+    "b_solver_bytes": 24792,
+    "b_solver_shape": [
+      3099
+    ],
+    "b_solver_sha256": "64e2b9cb0ccabfc3a684f68a1f88f99c8bd566eb16e3f50b5ad8d4f6722f2da2",
+    "constraints_path": "/tmp/wsp-20a6-neuron/recovery_v1/actual_v1/CONSTRAINTS_PRIVATE.json",
+    "constraints_sha256": "f8a136193d9fc2b21a016308d76e804b0ccf449c2b62f46b367a0f407bda4544",
+    "parent_model_sha256": "cce6d9e9a1b9a2f17c2fbe3668fedccdaba6de3499d32bb3bd737c656efd9c1b",
+    "constraint_worlds": "Original IID000..007 and OOD000..007, all previously observed and all used for constraints; 8688 states,3099 unique INNER rows,3573 comparisons.",
+    "fresh_world_access": false
+  },
+  "problem": {
+    "primal": "min 0.5||delta||_2^2 subject to A delta >= b_INNER",
+    "numerical_rhs": "b_solver = smallest binary64 >= b_INNER+2^-36; exactly the same bytes as SLSQP/FISTA",
+    "dual": "maximize b_solver^T lambda - 0.5||A^T lambda||^2 for lambda>=0",
+    "support": "Only three Q affine rows,49 coefficients each includingbias;147 total; B49 and entire other typed tree protected.",
+    "radius": "Original R0^2=||q0||^2/4; checked exactly on stored q-q0. No projection/rescaling or relaxed gate after failure."
+  },
+  "algorithm": {
+    "name": "Hildreth cyclic dual coordinate ascent",
+    "initialization": "lambda=zero3099,delta=zero147; no SLSQP/FISTA warm start, no learned preconditioner",
+    "row_order": "Fixed original 0..3098, no shuffle/reorder/selection",
+    "coordinate": "new_lambda_i=max(0,lambda_i+(b_solver_i-dot(A_i,delta))/dot(A_i,A_i)); delta += (new_lambda_i-lambda_i) A_i",
+    "zero_update": "Skip axpy only if floating delta_lambda is exactly zero; still compute and count every row dot/update attempt.",
+    "row_norms": "Compute rownorms once in F64; if every coefficient of row iszero, skip only when b_solver<=0; positive RHS then numericalproblem INFEASIBLE. No rowremoved from exact3099gate. Nonzero row with computedzero norm => NUMERIC_UNDERFLOW, no division/infeasibility claim.",
+    "canonical_refresh": "At the end of EVERY completed sweep, recompute delta=A^T lambda in float64. Record cumulative drift and use this canonical delta for every checkpoint.",
+    "checkpoints_complete_sweeps": [
+      1,
+      4,
+      16,
+      64,
+      256,
+      1024
+    ],
+    "early_stop": "Only CPU guard or numeric failure; do not stop because one checkpoint is feasible.",
+    "arithmetic": "NumPy2.3.5 float64, one BLAS/OMP thread, one fixed CPU affinity if available.",
+    "family_budget_cpu_seconds": 20,
+    "family_guard_cpu_seconds": 19.5,
+    "guard_frequency": "Every128 coordinate updates and after every completed-sweep refresh; a partial final sweep cannot produce a checkpoint.",
+    "budget_scope": "Includes every dot, axpy, dual update, canonical refresh, checkpoint copies and clock checks. Exact certificate and downstream evaluation costs are separately measured.",
+    "not_reached": "Every missing scheduled checkpoint explicitly NOT_REACHED, with partial-sweep update count.",
+    "derivative_check": {
+      "probe": "lambda_i=1e-6*(1+i%7), never used as optimizerwarmstart",
+      "coordinates": [
+        0,
+        1033,
+        2066,
+        3098
+      ],
+      "additional_direction": "alternating unit3099 vector",
+      "epsilon": 1e-05,
+      "tolerance": "1e-7*max(1,abs(analytic))"
+    }
+  },
+  "certificate": {
+    "materialization": "For each reached checkpoint, q_j=RN_binary64(q0_j+delta_j), preserve original word when numeric value is unchanged, canonicalize only changed zero to +0; serialize canonical JSON plus LF and read back all147 words.",
+    "strict_inner": "Every one of3099 exact dyadic inequalities A(q-q0)>=b_INNER, no tolerances and no silently dropped row.",
+    "strict_radius": "Exact rational sum of squared stored delta <=original R0^2.",
+    "protected_tree": "Exact float-bit typed-tree equality outside147Q words and B49 rawword identity.",
+    "diagnostics_all_reached": [
+      "minimum signed exact INNER slack",
+      "number of negative constraints",
+      "exact norm squared and ratio toR0",
+      "primal halfnorm",
+      "valid dual lower bound using the nonnegative savedlambda against exactINNER rhs",
+      "changedwordcount",
+      "finite/serialization checks"
+    ],
+    "selection": "Train-only: among strict-admissible stored candidates choose minimum exact norm squared, tie fewer completed sweeps; if none KEEP. No test/world-return selection.",
+    "commit": "All candidate bytes, certificate status and selected candidate hash committed before loading any raw graph evaluation inputs."
+  },
+  "evaluation": {
+    "candidates": "Evaluate every strict-admissible fixed checkpoint; rejected checkpoints remain REJECTED and their deployed output is KEEP, without falsely claiming raw-invalid-policy quality.",
+    "baseline": "Reuse pinned original KEEP RN/action/value evidence after complete rawgraph/H/scores/mask/parentbinding; no repeated baseline model arithmetic.",
+    "candidate": "Qualifiedsource49 integerRN full3Q readouts for all8688 states, fixed B/terminal words, first-indexargmax; then exactFraction finiteDAG values plus gross and fee decomposition for allstates.",
+    "all_outputs": [
+      "perworld root KEEP andcandidate values/gross/fees",
+      "all-state positive/negative counts and worstnegative example",
+      "actionflipcounts",
+      "R0/protected-domain validity",
+      "full actual operation counts",
+      "all costs byphase"
+    ],
+    "scope": "Original16 adapteddev only. This run never opens the separately sampled fresh128 inputs/results.",
+    "budget_total_cpu_seconds": 100,
+    "budget_total_wall_seconds": 150,
+    "endpoint_incomplete": "If full certificate/evaluation deadline is exceeded, retain all completed prefixes and mark NOT_COMPLETED; do not silently omit or substitute results.",
+    "partial_evidence": "Private raw RN row stream and perworld certificate JSONL flushed at predefinedprogress points; retain on timeout."
+  },
+  "cost_accounting": {
+    "required": [
+      "data/constraint parse and rownorm preparation",
+      "actualoptimizer family CPU/wall",
+      "coordinate dot/axpy counts",
+      "complete/partial sweeps",
+      "canonicalmatrix products",
+      "logical coefficientvisits",
+      "serialization/exactcertificate CPU/wall",
+      "RN/DP endpointCPU/wall and row/edge counts",
+      "whole waited childCPU/wall"
+    ],
+    "comparison": "SLSQP whole18.398197CPU includes more than optimization; originalFISTA whole4.780803CPU includes data/gates but no admissible endpoint, its loop1.125373849CPU reached8192. These are not equal actualcost scopes.",
+    "prior_FISTA_negative_slacks": [
+      {
+        "step": 128,
+        "negative": 15,
+        "min": -0.013618307846501733
+      },
+      {
+        "step": 512,
+        "negative": 8,
+        "min": -0.0037261120573295007
+      },
+      {
+        "step": 2048,
+        "negative": 6,
+        "min": -0.0026149581472331186
+      },
+      {
+        "step": 8192,
+        "negative": 11,
+        "min": -0.0005943085957654554
+      }
+    ]
+  },
+  "authorization_gate": "Parent reviews this protocol plus source before freeze/run. Source/protocol persisted before execution. No optimizer execution in preparation.",
+  "failure_policy": "Retain numeric errors, timing limits, infeasibility and all NOT_REACHED states. No retry, changed order, extra sweeps, relaxed margin, or parameter rescaling in this experiment.",
+  "publication": "Safe source/config/aggregate/cost package excludes private models/graphs/H/perstatearrays; complete private evidence is persisted separately.",
+  "sources": {
+    "compare.py": {
+      "path": "/tmp/wsp-20a6-literature-recovery/constraint_matched_hildreth_v1/compare.py",
+      "bytes": 17677,
+      "sha256": "8521884bb4f13c40d602f72d35eaab6a090581626681cb78c40bcdf5d4a9d405"
+    },
+    "evaluate.py": {
+      "path": "/tmp/wsp-20a6-literature-recovery/constraint_matched_hildreth_v1/evaluate.py",
+      "bytes": 8822,
+      "sha256": "2a49f1f80d53ec337092a2db97abf5212435867df5abb9657ee6e04b5f97b8e8"
+    }
+  },
+  "core_inputs": {
+    "A": {
+      "path": "/tmp/wsp-20a6-neuron/recovery_v1/actual_v1/A.f64le",
+      "bytes": 3644424,
+      "sha256": "d9fea7bdead8b3d1ecca2c194f1a323ba3a3b21e89e6fa7d2f7e18d7065b73e5"
+    },
+    "b_solver": {
+      "path": "/tmp/wsp-20a6-neuron/recovery_v1/actual_v1/B_SOLVER.f64le",
+      "bytes": 24792,
+      "sha256": "64e2b9cb0ccabfc3a684f68a1f88f99c8bd566eb16e3f50b5ad8d4f6722f2da2"
+    },
+    "constraints": {
+      "path": "/tmp/wsp-20a6-neuron/recovery_v1/actual_v1/CONSTRAINTS_PRIVATE.json",
+      "bytes": 30814620,
+      "sha256": "f8a136193d9fc2b21a016308d76e804b0ccf449c2b62f46b367a0f407bda4544"
+    },
+    "model_archive": {
+      "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/original/08_COMPLETE_MODELS.zip",
+      "bytes": 704361,
+      "sha256": "73dcde684412e8df3db5381ed4a8a50ab1d72398bb2a53540e4336c0918a59ea"
+    }
+  },
+  "endpoint_inputs": {
+    "reader": {
+      "path": "/tmp/hepta-wsp-coordinated-keep-floor-qualification-source-20261202-v1/source/q147_catalogue_reader.py",
+      "bytes": 29941,
+      "sha256": "96e48772b6d9577f46c7b210891091a66b8556b74e93d27bb372848d34fedfae"
+    },
+    "owner_recovery_result": {
+      "path": "/tmp/wsp-20a6-neuron/recovery_v1/actual_v1/RESULT.json",
+      "bytes": 15092,
+      "sha256": "f3816080e07ffba0e0a8e2883fdb8ec7ca1bffadd00bc1f94e9dfd2a697d92c3"
+    },
+    "new_independent_peer": {
+      "path": "/tmp/wsp-20a6-literature-recovery/neuron_recovery_peer_v1/RESULT.json",
+      "bytes": 10159,
+      "sha256": "9f8a5fb7b1e609498e666873fb6cb1d5cb04cd8eded8ead5335d1ceb2d52eb7c"
+    },
+    "exact_keep": {
+      "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/prior/SELECTED_POLICY.json",
+      "bytes": 1292145,
+      "sha256": "8061910726fc216d0cec399e0c790815dbf9f7a308abd7ea4ef7918cb7d206f9"
+    },
+    "export_protocol": {
+      "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/EXPORT_PROTOCOL.json",
+      "bytes": 16441,
+      "sha256": "c45b8daaa5ffd041afcb31f1bbfcb3df30aa84811c585ee3ee5b2cc38cf2e073"
+    },
+    "owner_values": {
+      "path": "/tmp/wsp-20a6-neuron/recovery_v1/actual_v1/VALUES_PRIVATE.json",
+      "bytes": 5140738,
+      "sha256": "07642cf131b7949efa69ae1653e7590d6bd5332c599174492c4b9051f1399819"
+    },
+    "original_dir": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/original"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "archive_order": [
+    "09_IID_000.zip",
+    "10_IID_001.zip",
+    "11_IID_002.zip",
+    "12_IID_003.zip",
+    "13_IID_004.zip",
+    "14_IID_005.zip",
+    "15_IID_006.zip",
+    "16_IID_007.zip",
+    "17_OOD_000.zip",
+    "18_OOD_001.zip",
+    "19_OOD_002.zip",
+    "20_OOD_003.zip",
+    "21_OOD_004.zip",
+    "22_OOD_005.zip",
+    "23_OOD_006.zip",
+    "24_OOD_007.zip"
+  ],
+  "baseline_RN": "recompute all26064 Q words; original full receipt was lost; no fake receipt reuse",
+  "branch": {
+    "fixed_B": true,
+    "inner_margin_power2": -30,
+    "original_radius_squared": "sum(q0_j^2)/4",
+    "other_fifteen_worlds": "all-state KEEP floor and KEEP witness",
+    "seed_action": 1,
+    "seed_root_gain": {
+      "denominator_hex": "20000000000000000000000000000",
+      "numerator_hex": "17c502c6e5296f49ade7a3e3126b"
+    },
+    "seed_state": 302,
+    "solver_guard_power2": -36,
+    "source49_depth": 11,
+    "target_root_floor": {
+      "denominator": 10000,
+      "numerator": 1
+    },
+    "world": "IID_003"
+  },
+  "budget": {
+    "cpu_seconds": 120,
+    "wall_seconds": 150
+  },
+  "classification": "NEW_IMPLEMENTATION_RECOVERY_SAME_FROZEN_BRANCH_NOT_NEW_DISCOVERY",
+  "expected_comparisons": 3573,
+  "expected_unique_constraints": 3099,
+  "export_protocol": {
+    "bytes": 16441,
+    "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/EXPORT_PROTOCOL.json",
+    "sha256": "c45b8daaa5ffd041afcb31f1bbfcb3df30aa84811c585ee3ee5b2cc38cf2e073"
+  },
+  "failure": "retain claim/prefix/source/proposal/exit/cost; no automatic retry; no resampling",
+  "numpy_version": "2.3.5",
+  "old_candidate_bytes": 384622,
+  "old_candidate_sha256": "0ccddbd2fdd970af92edff537dd2fa638122703f6059f85e6da8f1bab0a05b8e",
+  "old_cost_separate": {
+    "cpu_seconds": 18.398197,
+    "wall_seconds": 18.48604971700115
+  },
+  "old_source_bytes_available": false,
+  "old_source_sha256": "ecfba7ef37d9fadbf5cbdd92ac8bf0b646fa0b65e5fde8dc01843dea27781e60",
+  "ordering_risk": "Original source unavailable. This recovery uses original archive/state/action first occurrence. A SHA mismatch remains a NEW ARTIFACT even if all aggregate results match.",
+  "original_dir": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/original",
+  "outcome": "only full candidate byte SHA match restores old candidate; otherwise independently qualify any new artifact",
+  "owner": {
+    "bytes": 2575,
+    "path": "/tmp/wsp-20a6-neuron/recovery_v1/run_recovery_once.py",
+    "sha256": "835cea8c2365eaf9debb84d96dcf14ecf5e4feea13ea5b86da793ba7a217ef08"
+  },
+  "parent_model_sha256": "cce6d9e9a1b9a2f17c2fbe3668fedccdaba6de3499d32bb3bd737c656efd9c1b",
+  "reader": {
+    "bytes": 29941,
+    "path": "/tmp/hepta-wsp-coordinated-keep-floor-qualification-source-20261202-v1/source/q147_catalogue_reader.py",
+    "sha256": "96e48772b6d9577f46c7b210891091a66b8556b74e93d27bb372848d34fedfae"
+  },
+  "schema": "hepta-full16-once-recovery-protocol-v1",
+  "scipy_version": "1.17.0",
+  "selected_policy": {
+    "bytes": 1292145,
+    "path": "/tmp/hepta-q147-input-rebuild-after-environment-loss-20261202-v1/portable_inputs/prior/SELECTED_POLICY.json",
+    "sha256": "8061910726fc216d0cec399e0c790815dbf9f7a308abd7ea4ef7918cb7d206f9"
+  },
+  "solver": {
+    "constraints": "linear INNER plus outward numerical guard",
+    "ftol": 1e-12,
+    "jacobian": "analytic",
+    "maxiter": 256,
+    "method": "SLSQP",
+    "objective": "0.5 dot(delta,delta)",
+    "one_call": true,
+    "radius": "checked exactly on stored candidate after unique minimum-norm solve; no rescale or fallback",
+    "zero_start": true
+  },
+  "source": {
+    "bytes": 23261,
+    "path": "/tmp/wsp-20a6-neuron/recovery_v1/full16_recovery.py",
+    "sha256": "7667888f2ad34088669b70e4c1b190168c8e15852f00fc2ed43827510a00b6e8"
+  },
+  "source_review": "AST syntax checked only before freeze; no data-derived selection or solver executed"
+}
