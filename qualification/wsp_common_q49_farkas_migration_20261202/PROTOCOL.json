@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.common-q49.complete-farkas-support-migration.v1",
+  "status": "DESIGN_FROZEN_BEFORE_MAPPING",
+  "scope": "One artifact-only exact migration of the entire fixed 50-row old Q147 certificate to already sealed common-Q49 necessary outer rows, for the old captured program and fixed B49, joint-radius domain, and locally A_KEEP>=0 sufficient safe family. Neither numerical LP status nor a failed mapping excludes arbitrary Q147/full-Delta-safe policies.",
+  "artifact_pins": {
+    "q_stage_v1/result/FARKAS_CERTIFICATE.private.json": {
+      "bytes": 101068,
+      "sha256": "e542aa9828848a18061592018db6bedabe49a06cae6cf9c5e9640dd2daa370d7"
+    },
+    "q_stage_v1/result/CONSTRAINT_MATRIX.private.npz": {
+      "bytes": 15552317,
+      "sha256": "b175072ea32e116b17fc39f263006d848cc972c65eefcc902793936a15519893"
+    },
+    "q_stage_v1/result/CONSTRAINT_META.private.npz": {
+      "bytes": 585755,
+      "sha256": "20a480473097330a5d26ec830835c24fe79788c7f163a3ce9dd91534f624c9bb"
+    },
+    "q_stage_v1/result/CONTEXTS.private.json": {
+      "bytes": 10981,
+      "sha256": "1a5c45c2b1fa0ea0f00672685b26d057d33d69187a8a59c93c5f5bce2f7f34f7"
+    },
+    "q_stage_v1/result/FIXED_POLICY.private.npz": {
+      "bytes": 797658,
+      "sha256": "8b24278c1aff2981de0a69cd862686efd515b821ac0c9fc45f1ab51815a60027"
+    },
+    "q_stage_v1/result/MANIFEST.json": {
+      "bytes": 1514,
+      "sha256": "f65d2b28e57d02db28261386dfbf159cc2f5e3b6d5dc6768b848190416527909"
+    },
+    "common_q49_shift_v1/result/LP_CSC.private.npz": {
+      "bytes": 7476317,
+      "sha256": "a4ed394e0dd5653f59c0a5a47903e08f6df153cc4c8181a7c27f6a621c873e04"
+    },
+    "common_q49_shift_v1/result/LP_METADATA.private.npz": {
+      "bytes": 156914,
+      "sha256": "6e278274da0da5a5194a470cc4f95134572d044d7974b26eee2c36bb84bcad45"
+    },
+    "common_q49_shift_v1/result/STATE_CLASSIFICATION.private.npz": {
+      "bytes": 172254,
+      "sha256": "5c9b622e14a85467a1ea33586ebad072f0c91e2d1789245aedb1756625944067"
+    },
+    "common_q49_shift_v1/result/COMMON_SHIFT_DOMAIN.private.npz": {
+      "bytes": 2003,
+      "sha256": "5b5a5e1719b3f706f7e0d6877539c2d50fb7de213c6374748ef71025febc9a54"
+    },
+    "common_q49_shift_v1/result/ROUNDING_DOMAIN.json": {
+      "bytes": 114397,
+      "sha256": "a228a28715515d96a8469de6cce6e2af83f3feb524d04fdce0b721d18401fa9f"
+    },
+    "common_q49_shift_v1/result/MANIFEST.json": {
+      "bytes": 2348,
+      "sha256": "736cd9789532efcc2ad26a84517d444f967b4b01ce59d07b250bbdc283ad6b0a"
+    },
+    "common_q49_shift_v1/inputs.py": {
+      "bytes": 8470,
+      "sha256": "dfe672e722577becd2e02b267391cd9414d22223d1bdf984cbf72cef153c4bdb"
+    }
+  },
+  "inputs": {
+    "old_archive_sha256": "5466a067bad6f75bbbf8e877461b56632fbcaffe6fa2af9dd3248842428e2dca",
+    "old_archive_bytes": 52410014,
+    "KEEP_gzip_sha256": "b412cd6743563caaa57d66399c46afdd7394bfd4fe4c964a84e221b3c23ffd24",
+    "KEEP_raw_sha256": "56f1440b6ac62ed8c35edbeabfff7503e8aab4c5d739f9dc1487f6845890e437",
+    "fixed_B_gzip_sha256": "3de3297c4a9832235d278f8394694c3ecec8cbc5e7023695af7b189955b339f1",
+    "gauge_packet_sha256": "bf1e8e1b99529860f13e828602b611c5e266c073de2c9abd443c0f8bb74316eb",
+    "original_provenance_sha256": "069aadf2305eb07af69c955e902977fcd7336446c0f44fa137dfef87f60c97fa",
+    "structural_result_sha256": "719f376a6800ac9547af027e07afce65c4008fa63213f539276b1013265dc322",
+    "structural_manifest_sha256": "2e2bc632d6016d63ebc4f366858c44c7856f57ea5e8967f8073ff7410dee17ed"
+  },
+  "numpy_version": "2.3.5",
+  "existing_scientific_runs": {
+    "common_lp_result_sha256": "861af1113c8d037a979d9c63c756fac196188c1e1e3673640c94e2c55aaa1324",
+    "common_source_git": "b61ac7779352a4331bb2a0d44f669e344ac92631",
+    "old_certificate_sha256": "e542aa9828848a18061592018db6bedabe49a06cae6cf9c5e9640dd2daa370d7"
+  },
+  "plan": [
+    "Recheck every original positive rational lambda, all 147 zero-normal identities, original exact RHS residuals and q0 translation.",
+    "Load only already archived H/scores/safe labels; reconstruct every original selected row and index all 18788 frozen new state necessary rows. Do not execute any model, policy kernel or optimizer.",
+    "Positive-proportional row matching is exact: old and new bias coefficients are +/-1 so a positive factor must equal one. Canonicalize signed zero only as a real coefficient, preserve all other F64 words.",
+    "For each of all 50 old supports search all current necessary rows with the same exact normal. Choose minimum exact actual RHS, breaking ties by global state then row. Preserve all terms and record every match or absence.",
+    "Independently rebuild each chosen new RHS using old captured scores, fixed terminal, safe mask, possible-top set, eta and least outward F64 rounding.",
+    "Separately check implication of the old ideal-translated relaxed RHS and sufficient implication for old serialized weights with the exact rho error bound. Neither implication is assumed.",
+    "Only if every original support maps, construct the new nonnegative multipliers, verify zero u49/z49 normal and recompute the actual new weighted RHS exactly. A strictly negative result is a direct certificate of the frozen new outer system regardless of whether individual old RHS were stronger.",
+    "Any unmapped term or nonnegative new weighted RHS leaves migration unestablished. No dropping terms, new solving, certificate-support optimization, arbitrary linear-combination implication search, label changes, new candidates, or neural forward."
+  ],
+  "resources": {
+    "cpu_seconds": 45,
+    "wall_seconds": 120,
+    "supervisor_seconds": 180,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "new_rows_indexed_max": 18788,
+    "original_support_exactly": 50
+  },
+  "cost_semantics": "Whole audit includes NumPy import and archive/matrix admission. Existing captures and exact rational linear algebra are counted as audit work, not neural inference. Zero solver, new DP, candidate, model forward, new world, fresh512, final1024.",
+  "failure": "Preserve the exclusive output and failed prefix. Do not rerun or modify a completed scientific mapping to change its outcome.",
+  "execute_only_after_source_seal": true
+}
