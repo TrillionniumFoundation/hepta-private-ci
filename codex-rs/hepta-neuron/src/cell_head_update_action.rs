@@ -14,6 +14,49 @@ pub struct CellActionHeadTrainingSpecV1 {
     pub target_recipe_digest: Digest32,
 }
 
+impl CellActionHeadTrainingSpecV1 {
+    /// Canonical declared context, shared by learner and numerical statistics.
+    /// Matching digests do not authenticate teachers, labels or scope authority.
+    pub(crate) fn context_digest(
+        &self,
+        binding: &CellActionHeadBindingV1,
+        head_scope: &CellScopeV1,
+        parent: &CellHeadArtifactV1,
+        channels: TargetChannels,
+    ) -> Result<Digest32, CellExecutionError> {
+        binding
+            .validate_parent(parent)
+            .map_err(|_| CellExecutionError::IncompatibleBundle)?;
+        if head_scope.cell_id != binding.head_cell_id
+            || self.source_scope.principal_digest.is_zero()
+            || [
+                self.route_policy_digest,
+                self.action_semantics_digest,
+                self.target_recipe_digest,
+            ]
+            .into_iter()
+            .any(Digest32::is_zero)
+        {
+            return Err(CellExecutionError::InvalidInput);
+        }
+        let context_domain = match channels {
+            TargetChannels::ActionAndValue => "hepta.cell.action-head.training-binding.v1",
+            TargetChannels::ActionOnlyOneHot => "hepta.cell.action-only-onehot.training-binding.v1",
+        };
+        let bytes = serde_json::to_vec(&(
+            context_domain,
+            binding.binding_digest.into_array(),
+            self.source_scope.digest().into_array(),
+            head_scope.digest().into_array(),
+            self.route_policy_digest.into_array(),
+            self.action_semantics_digest.into_array(),
+            self.target_recipe_digest.into_array(),
+        ))
+        .map_err(|_| CellExecutionError::InvalidInput)?;
+        Ok(Digest32::of_bytes(&bytes))
+    }
+}
+
 impl<'a> CellHeadUpdateLearnerV1<'a> {
     /// Fit only genuine owner-produced SharedFeatureBatch inputs under a separate
     /// action-head domain. Persisted feature values are not Encoder capabilities.
@@ -64,42 +107,11 @@ impl<'a> CellHeadUpdateLearnerV1<'a> {
         plan: &'a CellHeadUpdatePlanV1,
         channels: TargetChannels,
     ) -> Result<Self, CellExecutionError> {
-        binding
-            .validate_parent(parent)
-            .map_err(|_| CellExecutionError::IncompatibleBundle)?;
-        if data.scope.cell_id != binding.head_cell_id
-            || supervision.source_scope.principal_digest.is_zero()
-            || [
-                supervision.route_policy_digest,
-                supervision.action_semantics_digest,
-                supervision.target_recipe_digest,
-            ]
-            .into_iter()
-            .any(Digest32::is_zero)
-        {
-            return Err(CellExecutionError::InvalidInput);
-        }
-        let (context_domain, dataset_domain) = match channels {
-            TargetChannels::ActionAndValue => (
-                "hepta.cell.action-head.training-binding.v1",
-                "hepta.cell.action-head.update-dataset.v1",
-            ),
-            TargetChannels::ActionOnlyOneHot => (
-                "hepta.cell.action-only-onehot.training-binding.v1",
-                "hepta.cell.action-only-onehot.update-dataset.v1",
-            ),
+        let context_digest = supervision.context_digest(binding, &data.scope, parent, channels)?;
+        let dataset_domain = match channels {
+            TargetChannels::ActionAndValue => "hepta.cell.action-head.update-dataset.v1",
+            TargetChannels::ActionOnlyOneHot => "hepta.cell.action-only-onehot.update-dataset.v1",
         };
-        let bytes = serde_json::to_vec(&(
-            context_domain,
-            binding.binding_digest.into_array(),
-            supervision.source_scope.digest().into_array(),
-            data.scope.digest().into_array(),
-            supervision.route_policy_digest.into_array(),
-            supervision.action_semantics_digest.into_array(),
-            supervision.target_recipe_digest.into_array(),
-        ))
-        .map_err(|_| CellExecutionError::InvalidInput)?;
-        let context_digest = Digest32::of_bytes(&bytes);
         Self::build_bound(
             data::UpdateDatasetBinding {
                 target_channels: channels,
