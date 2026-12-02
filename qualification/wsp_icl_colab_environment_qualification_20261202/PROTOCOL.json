@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.icl.colab-environment-qualification.protocol.v1",
+  "provider": "colab",
+  "original_Kaggle_negative_retained": true,
+  "task_key": "wsp3faicl-colabenvq1-20261202-v1",
+  "provision_key": "wsp3fa-icl-colab-envqual-20261202-v1",
+  "resource_profile": "research-3600s-128m-v1",
+  "kind": "gpu",
+  "accelerator": "T4",
+  "shape": "standard",
+  "job_wall_seconds": 300,
+  "internal_wall_seconds": 200,
+  "qualification_only_lifecycle_seconds_from_successful_allocation": 600,
+  "bridge_requires_new_frozen_science_scope_before_expiry": true,
+  "release_after_terminal_artifact_recovery_or_qualification_failure": true,
+  "operations": {
+    "model_calls": 0,
+    "fit_calls": 0,
+    "tensor_workloads": 0,
+    "installations": 0,
+    "maximum_download_body_bytes": 566777,
+    "automatic_retry": false
+  },
+  "fixed_probes": [
+    [
+      "torch",
+      0,
+      35
+    ],
+    [
+      "nvidia_smi",
+      0,
+      12
+    ],
+    [
+      "dns",
+      0,
+      15
+    ],
+    [
+      "dns",
+      1,
+      15
+    ],
+    [
+      "dns",
+      2,
+      15
+    ],
+    [
+      "https",
+      0,
+      25
+    ],
+    [
+      "https",
+      1,
+      25
+    ]
+  ],
+  "requirements": [
+    "all seven child probes complete",
+    "target DNS succeeds",
+    "both small fixed assets match whole SHA and size",
+    "existing Torch >=2.2 and compiled CUDA with cuda.is_available",
+    "device0 at least15000000000 bytes",
+    "nvidia-smi succeeds"
+  ],
+  "artifacts": [
+    "Hepta_ICL_Environment_Qualification_20261202.zip",
+    "ENVIRONMENT_STATUS.json",
+    "ARTIFACT_MANIFEST.json"
+  ],
+  "profile_permissions_caps_unchanged": true,
+  "all_children_stay_in_official_runner_process_group": true,
+  "timeout_cleanup": "kill only the direct fixed probe; its optional nvidia-smi child has its own shorter 8s subprocess timeout and remains inside the official owner group",
+  "current_official_runner": {
+    "release": "20261130-research-resource-profiles-30ec7cd",
+    "sha256": "e5c1ab1259a466772f91254f4ca2d87323083fab54ade944a795fe4eba73d9a7",
+    "code_path": "remote_dir/code.py",
+    "cwd": "remote_dir/work",
+    "code_cap_bytes": 262144
+  },
+  "selection_reason": "Kaggle original and one independent latest-image qualification failed actual CUDA/network gates; Colab eligible T4 is only a resource hint until this fixed qualification executes.",
+  "old_unknown_requests_never_replayed": true,
+  "source_delta": "provider identity and output cwd; children remain in original official group; scientific models not involved"
+}
