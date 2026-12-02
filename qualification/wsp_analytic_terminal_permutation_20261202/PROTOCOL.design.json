@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.analytic-terminal-permutation.design.v1",
+  "status": "DESIGN_ONLY_NO_IMPLEMENTATION_OR_SCIENTIFIC_EXECUTION",
+  "provisional_profile": "hepta.joint-renewal.normalized-terminal-permutation-guard.v1",
+  "task_family": "joint-current-at-due-fixed-deadline-v1; renewal; deadline=target_tick=6; 85/48/4; original 4324 network words",
+  "baseline": "The unchanged actual native finite score array and first-index legal argmax.",
+  "candidate": "Only swap the preexisting 64-bit terminal score words at indices4/5 when baseline winner is terminal, scores differ numerically, and native normalized posterior band strictly certifies the opposite direction.",
+  "uncertain_case": "KEEP for a legitimate band crossing 1/2 or tied terminal scores; profile/admission/infrastructure errors remain failed qualification.",
+  "source_of_direction": "Original native EncodedPrediction.bank[7], existing NormalizedLaw endpoint and numerical admission; never evaluator posterior/teacher/future labels/caller scores.",
+  "law": "Exactly row-normalized stored T/C and admitted public/history semantics; no raw-law, market, or epistemic guarantee inferred.",
+  "proofs": [
+    "Terminal-score multiset exactly preserved; scores0..3 and all legalities unchanged.",
+    "All STOP/continuation actions preserved under the ascending-index strict-greater argmax.",
+    "Any changed terminal action has a strict normalized-law payoff gain.",
+    "Same continuation action/fees and nonnegative transitions yield all-state gross Delta>=0 by backward induction."
+  ],
+  "changed_neural_parameter_words": 0,
+  "weight_displacement_L2": 0,
+  "structural_edit": true,
+  "use_tensor_patch_roundtrip": false,
+  "artifact_boundary": "New authenticated structural-program manifest, compiled closed operator and its own owner/inverse; do not borrow FixedNetwork4324 or ConfidenceGauge4373 capability.",
+  "inference_counts_relative_to_same_baseline": {
+    "added_body_evaluations": 0,
+    "added_neural_heads": 0,
+    "added_sigmoids": 0,
+    "extra_control_and_interval_work": "nonzero, not yet benchmarked",
+    "normalized_interval_calls_per_trajectory_upper_bound": 1,
+    "control_predicates_per_trajectory_upper_bound": 7
+  },
+  "NDU": "All-state gross proof only. Include setup/amortization, predicates, normalized-band and swap costs. Any zero-gain state with positive incremental cost still blocks all-state net noninferiority.",
+  "prior_art": "Existing planning.py P is analytic magnitude replacement, not newly discovered; the proposal is a certified permutation of old terminal words.",
+  "state_of_work": {
+    "new_forward_calls": 0,
+    "new_solver_calls": 0,
+    "new_DPs": 0,
+    "new_checkpoint_words": 0,
+    "new_worlds": 0,
+    "fresh512_accessed": false,
+    "final1024_accessed": false,
+    "production_adoption": false
+  },
+  "future_execution": "Requires a separately reviewed concrete implementation/source/build/inputs/ablation/cost protocol and explicit parent authorization; none is granted here.",
+  "restricted_gross_optimality": "If every swappable baseline-terminal state has a decisive normalized band, the rule simultaneously maximizes gross value at every state within the family of arbitrary statewise permutations of the old score pair with fixed Q/STOP, masks, tie order and weights. Full-graph versus reachable-root premise must be distinguished; equal-score pairs are fixed and cannot be forced to the Bayes action.",
+  "unresolved_restricted_gap": "For a swappable ambiguous terminal: old4 gap<=max(0,4*(U-.5)); old5 gap<=max(0,4*(.5-L)); certified/tied/STOP gap0. Propagate outward upper bounds with the same fixed normalized continuation occupancy. No gap computation authorized here."
+}
