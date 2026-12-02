@@ -37,7 +37,9 @@ in a row is an exact integer in real units, `g_i=Q` and this error is zero for
 This profile covers the existing unit-weight, SUM-ridge, one-hot action
 objective. There are n<=256 examples, k<=16 action channels and d<=64 features;
 the fixed parent is P and the explicitly supplied ridge coefficient is L/Q.
-Value, uncertainty and the abstention threshold stay frozen.
+Value, uncertainty and the abstention threshold stay frozen. In the objective
+notation below, W denotes the augmented action coefficient matrix `[weights | bias]`;
+the existing ridge objective and residual kernel regularize bias as well.
 
 Let `J_a(W)` be squared action loss using u plus `lambda ||W-P||_F^2`.
 Let `J_n(W)` use v and **the same** regularizer. Define Theta to be the finite
@@ -90,8 +92,10 @@ T   = sum_i [ (16k+2)(Q-g_i)Q^2 + k(Q-g_i)^2 ].
 
 The new allowance is `(D+T)/Q^4`, an exact nonnegative Q96 integer ratio.
 All sums fit u128 under the validated bounds: successful native execution
-implies `|A_ir| < 8Q^2+Q`; n*k<=4096. Implemented multiplication/addition also
-checks overflow. Adding this allowance to G uses upward rounding only and
+implies `|A_ir| < 8Q^2+Q`, hence `|A_ir-target_ir Q| < 10Q^2`;
+n*k<=4096 gives `S_a < 409600Q^4 < 2^115`. The rescaled native loss has
+the same upper bound. Implemented multiplication/addition also checks overflow.
+Adding this allowance to G uses upward rounding only and
 returns the existing canonical binary mantissa/exponent bound.
 
 At maximum n and k, replacing each g_i by 1 gives B about 0.00394 in the **SUM**
@@ -101,13 +105,15 @@ so integer-feature examples have zero additional allowance.
 
 ## Genuine batches and actual execution remain necessary
 
-The proposed public method accepts original parent-generation fit samples and
+The implemented public method accepts original parent-generation fit samples and
 candidate-generation batches created by real `SharedEncoderOwnerV1` instances.
 It rebuilds bounded private moments and compares the complete row identities,
 Gram matrix and RHS to the existing statistics. For each corresponding pair,
 input digest, feature digest and actual feature values must agree; no generation
 is relabeled. The candidate's `CellHeadV1::evaluate` then checks binding and all
 output channels. A digest of those actual outputs describes this local replay.
+Native evaluation happens before computing the candidate's affine squared
+error, so rejected outputs never rely on the successful-output u128 bound.
 
 Rebuilding moments, hashing, and executing the heads are included in the new
 certificate operation's elapsed time; the original creation of the batches is

@@ -1,7 +1,7 @@
 use super::*;
 use pretty_assertions::assert_eq;
 
-fn cold_parameters(
+pub(super) fn cold_parameters(
     template: &CellHeadV1,
     weights: Vec<i64>,
     bias: Vec<i64>,
@@ -31,7 +31,7 @@ fn cold_parameters(
     Ok(CellHeadArtifactV1::from_bytes(&artifact.to_bytes()?)?)
 }
 
-fn two_rows(head: &CellHeadV1) -> TestResult<Vec<CellHeadFitSampleV1>> {
+pub(super) fn two_rows(head: &CellHeadV1) -> TestResult<Vec<CellHeadFitSampleV1>> {
     Ok(vec![
         sample(head, 30, [-Q, 0], vec![Q, 0])?,
         sample(head, 31, [Q, 0], vec![0, Q])?,

@@ -11,6 +11,9 @@ type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
 #[path = "cell_head_action_only_certificate_tests.rs"]
 mod certificate;
 
+#[path = "cell_head_action_only_native_certificate_tests.rs"]
+mod native_certificate;
+
 struct Projection;
 impl SharedEncoderDriver for Projection {
     fn encode(

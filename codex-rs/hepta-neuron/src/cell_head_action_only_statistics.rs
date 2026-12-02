@@ -26,6 +26,11 @@ mod certificate;
 pub use certificate::CELL_HEAD_ACTION_ONLY_CERTIFICATE_PROFILE_V1;
 pub use certificate::CellHeadActionOnlyCertificateV1;
 
+#[path = "cell_head_action_only_native_certificate.rs"]
+mod native_certificate;
+pub use native_certificate::CELL_HEAD_ACTION_ONLY_NATIVE_CERTIFICATE_PROFILE_V1;
+pub use native_certificate::CellHeadActionOnlyNativeCertificateV1;
+
 pub const CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1: &str =
     "cell-head-action-only-onehot-statistics-i128-f64-q24-v1";
 
