@@ -2,7 +2,7 @@
 
 本目录承接真实 pocket4 Laya checkpoint、cce6/fit11 Hepta Neuron 有限任务图和公开 WeightCode 模型的研究。三者的参数身份、任务和证据范围分别绑定，不能互相替代。
 
-本目录正在追加实际实验、独立复核、数学证书与环境恢复账本。它不是全部 blocker 已关闭的声明。尤其不能把开发图提升、公开模型复现或局部解析证书替代尚未完成的新世界与真实交易验证。
+本目录正在追加实际实验、独立复核、数学证书与环境恢复账本。它不是全部 blocker 已关闭的声明。尤其不能把开发图提升、公开模型复现或局部解析证书替代真实交易验证。已完成的新128图也暴露出固定候选的实际退化，不能只报道正均值。
 
 - [固定递归 NDU 的安全权重程序与最优性边界](THEOREM_MONOTONE_NDU_WEIGHT_PROGRAMS_ZH.md)：将共同价值 floor 与线性读出约束连接起来，证明有限 DAG 单调算子的适用条件；区分最小范数分支、全局目标和未来泛化。
 - [临时执行环境故障与恢复规则](RECOVERY_LEDGER_ZH.md)：列出已逐字恢复的原输入，记录未持久化候选的实际限制，禁止用新计算冒充旧证据。
@@ -11,6 +11,12 @@
 - `neuron_candidate_recovery/` 与 `neuron_recovery_peer/`：原 all16 候选逐字恢复、完整受保护域、3,099 条精确 INNER 与独立 Bellman 验证。
 - `representation_audit/` 与 `representation_recovery_peer/`：8688 个原状态的表示冲突检查、精确策略上界与候选的剩余差距；这些图均已用于开发。
 - `public_reproduction_and_optimizer_controls/`：公开 SCAN 官方重放、消融、同数据/参数支持的 Adam 对照，以及私有 Q147 的同约束 Hildreth 对照。二进制预测保存在完整证据包，仓库子集与省略清单明确列在 `REPOSITORY_SUBSET.json`。
+- `fresh128/`：固定0cc候选在一次封存的新128图上完整评估；6个根、468个状态下降，原生门9个接受、119个整模型回滚。
+- `policy_attribution/`：精确占用与净值/毛值/费用分解；定位新的READ机会。
+- `necessary_outer/` 与 `outer_peer/`：分开检查全部状态最优与根节点最优的必要条件，独立验证六张证书，并补全随半径变化的实际RN必要范数下界。
+- `gpi_second_iteration/`：收益归因驱动的第二轮实际Q147编辑、全图端到端结果、完整成本。
+- [pocket4启动失败的原生归因](pocket4_cash_diagnostic/REPORT_ZH.md)：原C++解析器和恢复函数离线重现具体拒绝分支。
+- [事务与多次编辑的组合条件](TRANSACTIONAL_WSP_AND_COMPOSITION_ZH.md)：固定模型、带回滚程序和中途切换不能混同。
 - [生成矩阵与缓存表的精确一致性方法](core_coherence/PROOF_ZH.md)：执行状态以该目录的实际 `RESULT.json` 为准，协议或源码本身不构成实验完成。
 
 ## 三个不能混用的模型身份
@@ -37,6 +43,18 @@ all16 原候选 SHA `0ccddbd2fdd970af92edff537dd2fa638122703f6059f85e6da8f1bab0a
 
 [hepta-runtime PR292](https://github.com/TrillionniumFoundation/hepta-runtime/pull/292)，commit `376ca7eea1bbc83bc3c0849771b2a40913ee64f1`，增加独立Rust ACT可达性证书。它在42个真实保存的表示上，原生重算并匹配305个精确有理数与42个范数上界，另通过6个拒绝控制。实际42行内核约0.057741 CPU秒。范围是给定表示、P64和effective-real范数约束下的实数GELU证书；没有运行完整321M底座，也没有证明所有F32分解LoRA后端都不可翻转。
 
-目前暴露的MCP工具目录还没有完整的weight-program inspect/plan/execute接口。存在源码、CLI、测试和PR，并不等于当前生产owner已部署。原生typed value-floor入口正在单独实现与资格验证；成熟owner仍按既有schema拒绝未知报告，不因研究协议而跳过白名单。
+[hepta-runtime PR294](https://github.com/TrillionniumFoundation/hepta-runtime/pull/294)，commit `ae87d4445cab7c796acf0fc20c7d8171fd392301`，新增原生typed z-floor。真实803状态资格验证中，Rust自行构造KEEP、L=V_KEEP+z和动作余量，7,592个精确标量与独立Fraction参考一致，9个固定负对照通过。全部参考、原生调用及比较的完整owner消耗0.336132 CPU秒 / 0.962990 wall秒。调用者没有提供自称已证明的L、H或margin。
+
+目前暴露的MCP工具目录还没有完整的weight-program inspect/plan/execute接口。存在源码、CLI、测试和PR，并不等于当前生产owner已部署。独立owner checker/schema桥正在实现，仍保留现有身份、权限与受控worker路径。
 
 所有新候选均属于研究。固定的前件、目标、状态与数值合同，完整参数保护，价值与保留任务检查，以及失败回滚，是权重程序的组成部分。不能因代理损失改善、解析算子正确或作者论文结果而自动采用模型。
+
+## 新世界实际结果与后续策略改进
+
+固定0cc在64个新IID图的平均根增益为0.011253829899657411，在64个新OOD图为0.022817265262632353；但共有6个负根、468个负状态，最差根损失−0.2554276953928001。两个预定均值区间均跨0，严重损失概率的单侧上界分别约12.10%与9.56%。不能宣布泛化不退化。55,413状态全部完成，原生完整门接受9图、其余119图整模型回滚；whole owner为20.502678 CPU秒 / 28.631631 wall秒，无新拟合或重新抽种子。
+
+把既有验收与回滚算作程序的一部分，保留9图新候选、119图KEEP，所得平均增益0.010150803483195841且没有负根。这是基于已执行门的事后描述，不是固定checkpoint的泛化证明，也不是新增统计验收。
+
+原16开发图的精确归因进一步发现，原42个动作翻转中只有6个有正根占用；在保留完整0cc父策略时，OOD_007/state532的READ重新具有0.12854955242999863净价值优势。第二轮固定单目标GPI已把这一机会转成真实Q147参数，完整结果见 `gpi_second_iteration/`：新模型SHA `0a0224071fca6c2f22387d0b559c00062d4578c2627012e36d53b8e038ad1d43`，全部8688状态相对0cc零下降、33个提升，目标根增益恰为0.12854955242999863，其余15根保持。原范数球平方占用约0.05728506。该臂只读取原16开发图，不读取新128图；它不解决未知图泛化。
+
+独立OUTER checker重建全部6,351行并核验六张保存证书；新半径相关证明给出ALL_STATE最优的实际Q147编辑范数必要下界1.4025084450809477，平方预算比至少5.12502262845785，排除2.25R0内全部状态同时最优。这不排除只让根节点最优，后者的134状态闭包没有获得排除证书。详见 `outer_peer/`。

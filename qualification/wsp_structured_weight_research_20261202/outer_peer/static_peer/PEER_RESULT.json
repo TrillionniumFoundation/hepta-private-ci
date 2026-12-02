@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.static_peer.outer_radius_extension.v1",
+  "status": "PASS_STATIC_MATHEMATICS_AND_SOURCE_REVIEW",
+  "reviewed_source": {
+    "path": "/tmp/wsp-20a6-private-ci/qualification/wsp_structured_weight_research_20261202/outer_peer/verify_and_extend.py",
+    "bytes": 17165,
+    "sha256": "033cd3a93df7753c1deebc6638ce44262514d29180edd853c6ac7a57751d8860"
+  },
+  "executions": 0,
+  "new_optimizer_calls": 0,
+  "new_RN_rows": 0,
+  "new_policy_DP_solves": 0,
+  "checks": [
+    {
+      "topic": "Exact oracle and ROOT closure",
+      "finding": "Local Bellman maxima for all states of the verified finite nonnegative DAG establish the stored fixed-B upper envelope; unique optimal actions are mandatory along positive-edge root closure, and stopping expansion at ties is conservative."
+    },
+    {
+      "topic": "All original necessary rows",
+      "finding": "Reconstruction uses original H/Q/fixed terminal scores, covers every potential winner, preserves row order, exact rhs and full F64 matrix hash. Cover membership is not a promise of joint parameter realizability."
+    },
+    {
+      "topic": "Radius-dependent source49 error",
+      "finding": "For r=||delta||, each coordinate displacement is at most r. E_i(r)=E_i(0)+c_i*r with nonnegative c_i is a valid uniform absolute rounding envelope when no intermediate overflows."
+    },
+    {
+      "topic": "Nonnegative lambda certificate",
+      "finding": "The retained original NPY F64 multipliers are decoded exactly and checked nonnegative. Summing a_i dot delta >= b0_i-c_i*r gives beta0 <= g dot delta+c*r <= (||g||+c)*r."
+    },
+    {
+      "topic": "Integer square-root enclosure",
+      "finding": "isqrt(floor(n*2^(2bits)/d)) followed by at most one increment and the exact squared-neighbor check gives a valid upper bound. Replacing ||g|| by this upper bound weakens the positive necessary lower radius bound, preserving soundness."
+    },
+    {
+      "topic": "Overflow case split",
+      "finding": "The code verifies |q_anchor|<2, |H|<=1 and lower<4. Hypothetical r<4 implies |q_new|<6 and source49 intermediate magnitudes below300; r>=4 already satisfies the asserted lower bound. The old radius-one RHS is not extrapolated."
+    },
+    {
+      "topic": "Scope and computation",
+      "finding": "Checks certify one fixed-H/B/source49 Q147 family and the stated all-state or root necessary subsets. No-certificate ROOT multipliers do not establish feasibility. This static review does not independently recompute the numerical certificates."
+    }
+  ],
+  "limitations": [
+    "No execution of the checker or its producer by this peer.",
+    "No verification claim for a modified source SHA.",
+    "The old fixed rho=1 linear-system infeasibility field refers to that frozen linear system, not by itself to the physical network outside its rounding-envelope domain.",
+    "The extended bound applies to ALL-state upper-envelope attainment, not automatically to attaining all root values."
+  ]
+}

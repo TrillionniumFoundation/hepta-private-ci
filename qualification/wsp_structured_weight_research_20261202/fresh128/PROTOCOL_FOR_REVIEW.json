@@ -1,0 +1,316 @@
+{
+  "budgets": {
+    "draw": {
+      "cpu_seconds": 5,
+      "wall_seconds": 20
+    },
+    "evaluate": {
+      "cpu_seconds": 120,
+      "wall_seconds": 180
+    },
+    "qualify": {
+      "cpu_seconds": 20,
+      "wall_seconds": 45
+    }
+  },
+  "cloud_priority": {
+    "current_owner_state": "PRIVATE_METADATA_READY_CONTENT_VERIFICATION_DEFERRED_TO_POINT_OF_USE",
+    "decision": "AI395 bounded CPU fallback authorized for this new candidate/profile while current cloud owner retains upload/submission authority; do not claim Kaggle wholly unavailable",
+    "no_new_cloud_upload_or_submit_in_this_owner": true,
+    "observed_utc": "2026-12-02T15:27:21Z",
+    "receipt": {
+      "bytes": 13332,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/inputs/CLOUD_PRIORITY_READONLY.json",
+      "sha256": "d29df6c5ef0392ec7262448fb6f7a6993722ec187d2346ec420c764ce888eaa2"
+    }
+  },
+  "domains": {
+    "IID": {
+      "delays": [
+        1,
+        2
+      ],
+      "drives": [
+        -1,
+        0,
+        1
+      ],
+      "durations": [
+        0.25,
+        0.5
+      ],
+      "failure_probability": 0.08,
+      "latency_price": 0.025,
+      "prices": [
+        0.03,
+        0.12
+      ],
+      "reliabilities": [
+        0.65,
+        0.85
+      ],
+      "repair_price": 0.03
+    },
+    "OOD": {
+      "delays": [
+        1,
+        2
+      ],
+      "drives": [
+        -1,
+        0,
+        1
+      ],
+      "durations": [
+        0.25,
+        0.75,
+        1.5
+      ],
+      "failure_probability": 0.16,
+      "latency_price": 0.04,
+      "prices": [
+        0.01,
+        0.18
+      ],
+      "reliabilities": [
+        0.55,
+        0.95
+      ],
+      "repair_price": 0.05
+    }
+  },
+  "failure_policy": {
+    "bad_candidate_quality": "retain original attempted candidate metrics even ifnative rolledback; no earlystop/refit",
+    "budget_exhaustion": "same incomplete status; do not select quality-dependent prefix",
+    "technical_error": "retain allseed/schedule/claim/prefix/stdout/stderr/cost; stop no redraw no retry",
+    "unknown_remote_launch": "reconcile same job andidempotency key;never dispatch anew",
+    "whole_worlds_retained": true
+  },
+  "independent_peer": {
+    "bytes": 10159,
+    "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/inputs/INDEPENDENT_RECOVERY_PEER.json",
+    "sha256": "9f8a5fb7b1e609498e666873fb6cb1d5cb04cd8eded8ead5335d1ceb2d52eb7c"
+  },
+  "method_immutability": "only qualification_receipt and draw_receipt binding fields may be added between stages; full remaining method hash must match both stored receipts",
+  "models": {
+    "EDIT": {
+      "bytes": 384622,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/inputs/CANDIDATE_PRIVATE.MODEL.json",
+      "sha256": "0ccddbd2fdd970af92edff537dd2fa638122703f6059f85e6da8f1bab0a05b8e"
+    },
+    "KEEP": {
+      "bytes": 384628,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-hidden-reuse/inputs/original_keep.json",
+      "sha256": "cce6d9e9a1b9a2f17c2fbe3668fedccdaba6de3499d32bb3bd737c656efd9c1b"
+    }
+  },
+  "n_per_domain": 64,
+  "native": {
+    "bytes": 1682880,
+    "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-hidden-reuse/candidate_native_v3",
+    "sha256": "355e00b254891d42012c8ae027b8fd5bff2bf422fbf3cf309417aa38be5a998b"
+  },
+  "preparation_costs": {
+    "generic_source_recovery_ROG_CPU_seconds": 0.023686,
+    "numpy_wheel_sha256": "fffe29a1ef00883599d1dc2c51aa2e5d80afe49523c261a74933df395c15c520",
+    "original_ROG_sigmoid_library": "oldcommon directory unavailable; new pinned Rust expcompat wrapper used explicitly, no global np.exp substitution",
+    "reference_sigmoid_compile_child_CPU_seconds": 0.277607,
+    "reference_sigmoid_compile_owner_CPU_seconds": 0.021247394,
+    "reference_sigmoid_compile_wall_seconds": 0.8800953160971403,
+    "reference_sigmoid_source_archive_sha256": "b39fc54492c37b634f317311f9ec33a5d9117f7c93215f7cfaeb47d3be9adce8",
+    "venv_numpy_install_total_cpu_seconds": 5.737380486,
+    "venv_numpy_install_wall_seconds": 19.2996913
+  },
+  "prior_distances": [
+    0.125,
+    0.375,
+    0.75
+  ],
+  "qualification_cases": [
+    {
+      "archive": {
+        "bytes": 301778,
+        "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/inputs/12_IID_003.zip",
+        "sha256": "7988f082be566b82406a0b10f052999ab3215c1978840c611e512afae61ac299"
+      },
+      "id": "IID_003"
+    },
+    {
+      "archive": {
+        "bytes": 279070,
+        "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/inputs/23_OOD_006.zip",
+        "sha256": "b4f19006a38d42c43ea3aae89e523236f4bdb1ddb533fd42549e3951ce8ddd92"
+      },
+      "id": "OOD_006"
+    }
+  ],
+  "qualification_expected": {
+    "bytes": 75063,
+    "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/inputs/QUALIFICATION_EXPECTATIONS_PRIVATE.json",
+    "sha256": "26db82e804ae8ab7ad03221528220c4d02ca86827b499fa8b58048f9bbfc4ea0"
+  },
+  "reference_sigmoid": {
+    "bytes": 471688,
+    "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/native_reference_build_v1/target/release/fit11-reference-sigmoid",
+    "sha256": "b1a8824e1653c07450c3dd1b62cfb669d62dfec7c4daa79bfe88420101c52757"
+  },
+  "research_goal": "fixed0ccddbd vs originalKEEP diagnostic on128 new postfreeze seeds; no parameter search or training",
+  "resource_accounting": {
+    "native_effective_inspection_before_qualification": "2 inspections, no H/head/DP",
+    "neural_backpropagation": 0,
+    "neural_optimizer_steps": 0,
+    "per_new_world": {
+      "independent_exact_policy_DP": 2,
+      "native_KEEP_and_EDIT_complete4head": 2,
+      "native_exact_policy_DP": 2,
+      "native_hidden_reused_between_KEEP_and_EDIT": 1,
+      "original_graph_F64_oracle_DP": 1,
+      "reference_KEEP_complete4head": 1,
+      "reference_hidden": 1,
+      "reference_sigmoid_rows": "N",
+      "semantic_features": "original cachedphysical calls and fullstate rows separately recorded"
+    },
+    "qualification_only_extra_candidate_reference_complete_head": 1,
+    "scope": "current owner+self and waited child CPU;prep costs separate"
+  },
+  "sampling": {
+    "all128_public_schedules_saved_before_first_new_graph": true,
+    "duplicates": "keep all; no replacements or old-seed rejection",
+    "entropy_API": "one os.urandom(4096), only after allmethod/source/profile qualification and root review",
+    "fresh_scope": "postfreeze new entropy; not a proof of no collision with every historical seed",
+    "n_source_blocks": 128,
+    "order": "16IID16OOD repeated4 times,64/domain",
+    "sampler": "unchanged original public_sampling.seed_for + public_world;NumPy2.3.5 default_rng/PCG64",
+    "source_block_bytes": 32
+  },
+  "schema": "hepta-fit11-fresh128-native-method-v1",
+  "scientific_scope": "cce6 fit11 ownlaw causal graphs; not Laya ACT,notfit53,notfinancial FirstPassage/CallPut reset realism",
+  "semantic_sources": {
+    "checked_replay": {
+      "bytes": 2614,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/reference/original/source/tools/hcsn/wsp_20261122_next/semantic/checked_replay.py",
+      "sha256": "d0922ab0c458d9d382e1f9c851c52731c4a71256870000862dbebf5d38366b24"
+    },
+    "joint_deploy": {
+      "bytes": 4445,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/reference/original/source/tools/hcsn/wsp_20261122_next/semantic/joint_deploy.py",
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "joint_task": {
+      "bytes": 12845,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/reference/original/source/tools/hcsn/wsp_20261122_next/semantic/joint_task.py",
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    "legacy_task": {
+      "bytes": 12163,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/reference/original/source/tools/hcsn/wsp_20261122_next/semantic/legacy_task.py",
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    },
+    "planning": {
+      "bytes": 12785,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/reference/original/source/tools/hcsn/wsp_20261122_next/semantic/planning.py",
+      "sha256": "2fbd9b00861d3ff932c81b975b60e39dc9d4e9138e160a99222e6fdc6eb0a687"
+    },
+    "run_head_edit": {
+      "bytes": 18348,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/reference/original/source/tools/hcsn/wsp_20261122_next/semantic/run_head_edit.py",
+      "sha256": "fe0681ef732b660db0b195bda21cf9ab40b0d6cd8b7fe0c69ade7b9e67198b6f"
+    }
+  },
+  "source_preparation_status": "SOURCE_ONLY_NO_QUALIFICATION_OR_ENTROPY_EXECUTED",
+  "sources": {
+    "fresh128_native.py": {
+      "bytes": 35446,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/fresh128_native.py",
+      "sha256": "37d84afb5b664729857ed764b453b104bdd6d1c721dec7d992498f35d35c9c3b"
+    },
+    "semantic/checked_replay.py": {
+      "bytes": 2614,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/reference/original/source/tools/hcsn/wsp_20261122_next/semantic/checked_replay.py",
+      "sha256": "d0922ab0c458d9d382e1f9c851c52731c4a71256870000862dbebf5d38366b24"
+    },
+    "semantic/joint_deploy.py": {
+      "bytes": 4445,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/reference/original/source/tools/hcsn/wsp_20261122_next/semantic/joint_deploy.py",
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "semantic/joint_task.py": {
+      "bytes": 12845,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/reference/original/source/tools/hcsn/wsp_20261122_next/semantic/joint_task.py",
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    "semantic/legacy_task.py": {
+      "bytes": 12163,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/reference/original/source/tools/hcsn/wsp_20261122_next/semantic/legacy_task.py",
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    },
+    "semantic/planning.py": {
+      "bytes": 12785,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/reference/original/source/tools/hcsn/wsp_20261122_next/semantic/planning.py",
+      "sha256": "2fbd9b00861d3ff932c81b975b60e39dc9d4e9138e160a99222e6fdc6eb0a687"
+    },
+    "semantic/run_head_edit.py": {
+      "bytes": 18348,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/reference/original/source/tools/hcsn/wsp_20261122_next/semantic/run_head_edit.py",
+      "sha256": "fe0681ef732b660db0b195bda21cf9ab40b0d6cd8b7fe0c69ade7b9e67198b6f"
+    },
+    "sigmoid_bridge/Cargo.toml": {
+      "bytes": 262,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/sigmoid_bridge/Cargo.toml",
+      "sha256": "8611efabf27b34078f0b9c6da563c1049a57cbb8c694baa0ecb8aacf6f9ea5ae"
+    },
+    "sigmoid_bridge/exp/Cargo.toml": {
+      "bytes": 153,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/sigmoid_bridge/exp/Cargo.toml",
+      "sha256": "91c9b4927343c50d801135357fb1f93887751ca131c8c38f9141fee254b35e08"
+    },
+    "sigmoid_bridge/exp/src/constants.rs": {
+      "bytes": 1490,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/sigmoid_bridge/exp/src/constants.rs",
+      "sha256": "c7b68b45f2e472b2135e616982812d2c39a2019cced275c96183f0d320f900fe"
+    },
+    "sigmoid_bridge/exp/src/lib.rs": {
+      "bytes": 5411,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/sigmoid_bridge/exp/src/lib.rs",
+      "sha256": "15882e32545b0b9a8151bb6708c7189ab6da6d1f823a2e53112b56b135782368"
+    },
+    "sigmoid_bridge/src/main.rs": {
+      "bytes": 1383,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/sigmoid_bridge/src/main.rs",
+      "sha256": "a8f89d42be37aa087129f7749112ac5625e4d190ce275df254ce91367c5a6805"
+    },
+    "vendor/data_contract.py": {
+      "bytes": 6542,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/reference/original/source/tools/hcsn/wsp_20261122_next/vendor/data_contract.py",
+      "sha256": "d88e9439ca93eb2aa0c222ea8ecbb33b4599d548c9e4bffa5076614ba06994a5"
+    },
+    "vendor/own_context.py": {
+      "bytes": 3207,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/reference/original/source/tools/hcsn/wsp_20261122_next/vendor/own_context.py",
+      "sha256": "0832db7699646a8ff7cf5daff4696972884a82f0ec89c2b29f8d5f435ca5d64a"
+    },
+    "vendor/public_sampling.py": {
+      "bytes": 1301,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/reference/original/source/tools/hcsn/wsp_20261122_next/vendor/public_sampling.py",
+      "sha256": "ba9a39e0581bbbbae41c4bf4b30b4acd14553c932752afb385851905b4fc2de7"
+    },
+    "vendor/value_graph.py": {
+      "bytes": 11788,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/reference/original/source/tools/hcsn/wsp_20261122_next/vendor/value_graph.py",
+      "sha256": "a668aacd64cd11b5642387f8eab26e647187329079f32e8fabede5b7dd86b118"
+    }
+  },
+  "state_cap": 1317,
+  "statistical_endpoints": {
+    "exact_upper_search_steps": 80,
+    "intervals": "eachdomain two-sided Hoeffding mean plus one-sided exact-binomial upper severe-loss probability;4endpoints eacherror1/80,union<1/20",
+    "n": 64,
+    "no_deployment_acceptance": true,
+    "no_inference_for_incomplete_prefix": true,
+    "not_one_percent_tail_acceptance": true,
+    "primary": "exact root EDIT minus KEEP",
+    "range_proof": "paired root differences bounded[-4,4] after exact graph-bound admission;max6 edges,fees<=1/4,terminalabs<=1,masserror<=1e-10",
+    "severe_loss_threshold": "exact -1/20"
+  },
+  "vendor_root": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/study_v1/reference/original/source/tools/hcsn/wsp_20261122_next/vendor"
+}

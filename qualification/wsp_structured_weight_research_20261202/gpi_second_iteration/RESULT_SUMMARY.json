@@ -1,0 +1,222 @@
+{
+  "A": {
+    "bytes": 3782016,
+    "sha256": "c34910cc5b94667d012c9bae3643bb4fb0a8dafb173136206f804dc1b1a7b168"
+  },
+  "anchor_sha256": "cce6d9e9a1b9a2f17c2fbe3668fedccdaba6de3499d32bb3bd737c656efd9c1b",
+  "b_solver": {
+    "bytes": 25728,
+    "sha256": "f8b1caa9b33019229cf9c924c1cd0087e8c232f91d04afa3055a88fa4c82e323"
+  },
+  "candidate": {
+    "bytes": 384633,
+    "sha256": "0a0224071fca6c2f22387d0b559c00062d4578c2627012e36d53b8e038ad1d43"
+  },
+  "classification": "Post-run descriptive aggregation of the fixed single attempt; no new candidate or model execution.",
+  "constraints": {
+    "bytes": 29304900,
+    "sha256": "3ecefdd6d9540bca37d4ce1ae61a6dcfdbde2efab6842c90b8a0d47aa2a278bf"
+  },
+  "frozen_protocol": {
+    "bytes": 18474,
+    "sha256": "cc26336dfc8e9a7b22986d3f3881b2fc08d951060859813f1e809d878cecd32c"
+  },
+  "gates": {
+    "all147_serialized_words_verified": true,
+    "anchor_distance_squared": {
+      "display": 0.021986523023427566,
+      "exact": {
+        "denominator_hex": "100000000000000000000000000000000",
+        "numerator_hex": "5a0e8a5569f9379d9d95d51406371b9"
+      }
+    },
+    "anchor_radius_squared": {
+      "denominator_hex": "400000000000000000000000000000000",
+      "numerator_hex": "189053baa73e6ed91862fce8a6508ba89"
+    },
+    "anchor_squared_ratio": 0.0572850599827495,
+    "ball_center": "cce6d9e9a1b9a2f17c2fbe3668fedccdaba6de3499d32bb3bd737c656efd9c1b",
+    "changed_Q_words_vs_current": 147,
+    "inside_original_anchor_R0": true,
+    "minimum_inner_slack": {
+      "display": 1.4549644431095421e-11,
+      "exact": {
+        "denominator_hex": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "fff5c5f2f1374c3fa4e326078f8801afffd61cd87366b192cde15080388207162ba0627703798a08b2ef94402afeb35de67e9cd49afaa0861c5840d6efe1ac4fa08765b86e25c133dabbe3f0075f0e52c66a3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe77ffffffffff793fffffffffeaf1fffffffffe06afffffffffe06afffffffffe9e47fffffffff4f23fffffffffc0d5ffffffffff0357fffffffffd5e3ffffffffffbc9fffffffffffcf"
+      }
+    },
+    "negative_inner_rows": 0,
+    "protected_tree_and_B49": true,
+    "step_center": "0ccddbd2fdd970af92edff537dd2fa638122703f6059f85e6da8f1bab0a05b8e",
+    "step_squared": {
+      "display": 0.01604662858413414,
+      "exact": {
+        "denominator_hex": "10000000000000000000000000000000",
+        "numerator_hex": "41ba1c0fadbb44af8e0e16f2e75b25"
+      }
+    }
+  },
+  "original_42_repairs_changed_only_at_target": [
+    {
+      "KEEP_action": 2,
+      "new_action": 2,
+      "parent_action": 1,
+      "state": 532,
+      "world": "OOD_007"
+    }
+  ],
+  "parent_sha256": "0ccddbd2fdd970af92edff537dd2fa638122703f6059f85e6da8f1bab0a05b8e",
+  "relative_to_KEEP": {
+    "action_changes": 60,
+    "negative_states": 0,
+    "positive_roots": 6,
+    "positive_states": 132,
+    "root_gain_sum": {
+      "denominator_hex": "800000000000000000000000000000000000000000000000000000",
+      "numerator_hex": "7edee73c456ceaa63c03da54caa3f6bf4d920e50cedbfb7012a39d"
+    }
+  },
+  "relative_to_parent": {
+    "action_changes": 20,
+    "negative_states": 0,
+    "positive_roots": 1,
+    "positive_states": 33
+  },
+  "result": {
+    "bytes": 38144,
+    "sha256": "0b2d3fa28f05cade0c561b87523a7ea559d33bb19b8251ecbc6549122efacdfa"
+  },
+  "schema": "hepta.gpi2.safe_aggregate.v1",
+  "scope": [
+    "Second GPI iteration on the same previously consumed16 development graphs; no fresh128 data.",
+    "Original0cc parent retained in full; every state uses V_0cc floor, including36 previously root-unreachable repairs.",
+    "Ordinary safe actions may change while preserving their full current state value; no blind off-path deletion.",
+    "Target READ is forced above every legal competitor including safe WAIT; root improvement still independently required.",
+    "Objective uses step from0cc; hard norm gate and source49 rounding enclosure use original cce6 anchor.",
+    "Analytic objective and constraint derivatives are used; no neural-backbone backpropagation.",
+    "B terminal score words and hidden capture are fixed; original nonnegative dyadic edges are not renormalized.",
+    "No global NDU optimality, minimum weight support, real-market generalization or live deployment claim."
+  ],
+  "solver": {
+    "cost": {
+      "cpu_seconds": 0.04844851699999975,
+      "wall_seconds": 0.04879237500063027
+    },
+    "finite": true,
+    "iterations": 2,
+    "message": "Optimization terminated successfully",
+    "status": 0,
+    "success": true
+  },
+  "source": {
+    "bytes": 36553,
+    "path": "/tmp/wsp-20a6-literature-recovery/gpi_second_iteration_v1/program.py",
+    "sha256": "8523fd127408f0eed5fded168b98aca4ffc5873d66dc5251162e342eeb43a064"
+  },
+  "target": {
+    "action": 2,
+    "action_name": "READ",
+    "candidate_root_occupancy": {
+      "denominator_hex": "1",
+      "numerator_hex": "1"
+    },
+    "exact_advantage": {
+      "denominator_hex": "400000000000000000000000000000000000000000000000000000",
+      "numerator_hex": "83a27e6e68bc7af62b17d7376ca9fed256853747208175221f3bb"
+    },
+    "old_action": 1,
+    "reason": "Single-state abstract READ revert has exact positive advantage under current value; conversion to one shared Q147 candidate is untested.",
+    "state": 532,
+    "world": "OOD_007"
+  },
+  "target_actual_root_gain_equals_predeclared_advantage_exactly": true,
+  "transition_counts": [
+    {
+      "count": 11,
+      "from": 1,
+      "to": 2
+    },
+    {
+      "count": 1,
+      "from": 1,
+      "to": 4
+    },
+    {
+      "count": 1,
+      "from": 1,
+      "to": 5
+    },
+    {
+      "count": 2,
+      "from": 2,
+      "to": 1
+    },
+    {
+      "count": 4,
+      "from": 3,
+      "to": 1
+    },
+    {
+      "count": 1,
+      "from": 4,
+      "to": 2
+    }
+  ],
+  "weak_duality": {
+    "dual": {
+      "display": 0.0080233141404528,
+      "exact": {
+        "denominator_hex": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "20dd0dfd6ba3a9148d1eae3b941a91e6773a830fcbe1f1e7749195f783317cb6fc77d8e91e94be425435a6efea99e61f97c85100b5743fe06bd24f654292cccc040bfbe72b45402eec14fd69299a7aff8364863ed792a8ff042cf4fe173bb7000000000000000000000000000000000000000000000000000000000000000000000000000fa4164f4d473a6caf5342907b1348d48266932d925e08399dcba46caab399dcb43a560a8ebb414efd29a475da0975d5dd0733b9564f4e331ccee54bcc35a04cd263581e661a1483d2010d3a9e9a8e6a188f5"
+      }
+    },
+    "gap": {
+      "display": 1.516142708450997e-10,
+      "exact": {
+        "denominator_hex": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "numerator_hex": "a6b39f94339e85d3ddf93009988c57cf0341e0e188b6e6a087cce834903882716e16b41bdabca5910156619e06837aeff4a8bc01f942db09abd6d3333fbf40418d4babfd113eb0296d66585007c9b79c1286d5700fbd30b01e8c448fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff05be9b0b2b8c59350acbd6f84ecb72b7d996cd26da1f7c662345b93554c66234bc5a9f57144beb102d65b8a25f68a2a22f8cc46a9b0b1cce3311ab433ca5fb32d9ca7e199e5eb7c2dfef2c561657195e770b"
+      }
+    },
+    "primal": {
+      "display": 0.00802331429206707,
+      "exact": {
+        "denominator_hex": "20000000000000000000000000000000",
+        "numerator_hex": "41ba1c0fadbb44af8e0e16f2e75b25"
+      }
+    },
+    "scope": "minimum step norm for fixed current-value witnesses and forced target, not global NDU optimum"
+  },
+  "work": {
+    "baseline_RN_rows_recomputed": 0,
+    "baseline_policy_value_DPs_recomputed": 0,
+    "constraint_calls": 3,
+    "constraint_jacobian_calls": 2,
+    "constraint_memberships": 3694,
+    "current_value_equations": 8688,
+    "floor_action_equations": 32339,
+    "floor_edge_terms": 9449,
+    "live_model_mutations": 0,
+    "neural_backpropagations": 0,
+    "neural_training_steps": 0,
+    "new_backbone_forwards": 0,
+    "new_candidate_RN": {
+      "exact_add_calls": 1277136,
+      "exact_mul_calls": 1277136,
+      "full_rows_completed": 26064
+    },
+    "new_candidate_argmax": 8688,
+    "new_gross_fee_edge_terms": 8290,
+    "new_policy_DP_edge_terms": 4145,
+    "new_policy_DP_states": 8688,
+    "new_worlds": 0,
+    "objective_calls": 2,
+    "objective_jacobian_calls": 2,
+    "old_score_argmax_checks": 17376,
+    "solver_callbacks": 2,
+    "solver_calls": 1,
+    "states_loaded": 8688,
+    "stored_exact_inner_checks": 3216,
+    "target_comparisons": 4,
+    "unique_constraints": 3216
+  }
+}
