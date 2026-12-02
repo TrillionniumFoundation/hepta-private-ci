@@ -42,6 +42,7 @@ pub async fn run(
     let production_operations = config.take_production_operations();
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
     let shared_terminal_runtime = config.take_shared_terminal_runtime();
+    let cell_evidence_runtime = config.take_cell_evidence_runtime();
     let trust_file = config
         .authbus_trust_file()
         .map(std::path::Path::to_path_buf);
@@ -295,6 +296,12 @@ pub async fn run(
         if let Some(owner) = shared_terminal_runtime {
             tasks.spawn_required(
                 "shared-terminal-owner",
+                owner.run(Arc::clone(&state), cancellation.clone()),
+            )?;
+        }
+        if let Some(owner) = cell_evidence_runtime {
+            tasks.spawn_required(
+                "cell-evidence-owner",
                 owner.run(Arc::clone(&state), cancellation.clone()),
             )?;
         }

@@ -90,6 +90,7 @@ pub struct AgentdConfig {
     cognitive_retrieval_learning: Option<std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
     plasticity_bootstrap: Option<crate::PlasticityRuntimeBootstrapV1>,
     shared_terminal_bootstrap: Option<crate::SharedTerminalRuntimeBootstrapV1>,
+    cell_evidence_bootstrap: Option<crate::AgentdCellEvidenceBootstrapV1>,
     intuition_policy_host: Option<std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>>,
     intelligence_product_runner: Option<std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     intelligence_invocation_provider:
@@ -214,6 +215,7 @@ impl AgentdConfig {
             cognitive_retrieval_learning: None,
             plasticity_bootstrap: None,
             shared_terminal_bootstrap: None,
+            cell_evidence_bootstrap: None,
             intuition_policy_host: None,
             intelligence_product_runner: None,
             intelligence_invocation_provider: None,
@@ -497,6 +499,27 @@ impl AgentdConfig {
         self.shared_terminal_bootstrap
             .take()
             .map(crate::SharedTerminalRuntimeBootstrapV1::into_owner)
+    }
+
+    /// Transfer an existing Cell journal to the real host's read-only task.
+    pub fn with_cell_evidence_runtime(
+        mut self,
+        bootstrap: crate::AgentdCellEvidenceBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        bootstrap.require_identity(&self.identity)?;
+        if self.cell_evidence_bootstrap.is_some() {
+            return Err(AgentdError::Invalid(
+                "Cell evidence owner already configured".into(),
+            ));
+        }
+        self.cell_evidence_bootstrap = Some(bootstrap);
+        Ok(self)
+    }
+
+    pub(crate) fn take_cell_evidence_runtime(
+        &mut self,
+    ) -> Option<crate::AgentdCellEvidenceBootstrapV1> {
+        self.cell_evidence_bootstrap.take()
     }
 
     /// Attach the authenticated current intuition-policy product caller.
