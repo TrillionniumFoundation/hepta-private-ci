@@ -1,0 +1,301 @@
+{
+  "schema": "hepta.public_babyai.epsilon_and_fixed_epsilon.safe_results.v1",
+  "source_commit": "2f6da056a0c6081bbeb0ea7cde33cb6a053d7409",
+  "result_sha256": "d39c6432a3b1343b884e6da7ee8c9c119965193ca4480f6333fb5f7b4122af26",
+  "status": "DISCLOSED_DEVELOPMENT_COMPLETE",
+  "summary": {
+    "fixed_quality_target_passed": true,
+    "outcomes": {
+      "new": {
+        "CPU_seconds": 0.475667713,
+        "all_fields_equal_reference": true,
+        "breaks": 0,
+        "fixes": 0,
+        "reference_successes": 127,
+        "successes": 127,
+        "total_actions": 871,
+        "wall_seconds": 0.47665101700113155
+      },
+      "old": {
+        "CPU_seconds": 0.5183775060000002,
+        "all_fields_equal_reference": true,
+        "breaks": 0,
+        "fixes": 0,
+        "reference_successes": 127,
+        "successes": 127,
+        "total_actions": 744,
+        "wall_seconds": 0.5226814890047535
+      }
+    },
+    "selected_k": 5
+  },
+  "counts": {
+    "episode_batches_started": 2,
+    "episodes_completed": 256,
+    "exact_dot_checks": 6,
+    "ln_audit_requested": 2,
+    "ln_audit_returned": 2,
+    "models_constructed": 2,
+    "positive_bounds": 6,
+    "qualification_requested": 2,
+    "qualification_returned": 2
+  },
+  "process_cost_through_manifest": {
+    "CPU_outside_phases_seconds": 0.01506880199999916,
+    "excluded": [
+      "Python process startup before standard-library imports",
+      "source preparation/format/Git",
+      "remote transport",
+      "later evidence packaging"
+    ],
+    "max_rss_kib": 381012,
+    "phases": {
+      "development": {
+        "CPU_seconds": 1.0005120659999998,
+        "wall_seconds": 1.0128806179855019
+      },
+      "environment_and_inputs": {
+        "CPU_seconds": 1.651781456,
+        "wall_seconds": 3.1635766529943794
+      },
+      "final_integrity": {
+        "CPU_seconds": 0.01138212900000024,
+        "wall_seconds": 0.012453456001821905
+      },
+      "materialization": {
+        "CPU_seconds": 0.7581753030000002,
+        "wall_seconds": 0.8386834850243758
+      },
+      "qualification": {
+        "CPU_seconds": 0.12545715599999996,
+        "wall_seconds": 0.14212091799709015
+      },
+      "selection": {
+        "CPU_seconds": 0.7111674150000002,
+        "wall_seconds": 0.7533278219925705
+      }
+    },
+    "process_CPU_seconds": 4.273544327,
+    "process_wall_seconds": 5.945244658010779
+  },
+  "independent_audit": {
+    "source_sha256": "7eac7d788e48d20cefcc35a0349540c25576291e7883e659d6e87f5c0c5ce321",
+    "result_sha256": "c167954edf7451d32f8bbebcfab71908ad6f11f726af768fd0f81d8a2d887ad7",
+    "checks": {
+      "all20_parent_tensors_exactly_restored": true,
+      "forward_and_inverse_patch_words_exact": true,
+      "changed_words": 1032512,
+      "checked_parameter_words": 1151799,
+      "inverse_target": "Immediate channel-gauge F32 parent, not the pre-gauge original",
+      "epsilon_exact_power_two_inverse": true,
+      "selected_k_minimal_under_frozen_rule": true,
+      "bound_formula_word_checks": 155136,
+      "stored_maximum_exact_dot_rechecks": 6,
+      "qualification": {
+        "profile_t32": {
+          "all_captured_arrays_finite": true,
+          "pre_fc_word_equal": true,
+          "cache_output_word_equal": true,
+          "cache_mean_rstd_finite": true,
+          "argmax_mismatches": 0
+        },
+        "profile_t16": {
+          "all_captured_arrays_finite": true,
+          "pre_fc_word_equal": true,
+          "cache_output_word_equal": true,
+          "cache_mean_rstd_finite": true,
+          "argmax_mismatches": 0
+        }
+      },
+      "F32_logit_words_identical": true,
+      "F32_postLN_words_identical": true,
+      "F32_preLN_times32_words_identical": true,
+      "F32_preLN_words_checked": 25856,
+      "outcomes": {
+        "old": {
+          "episodes": 128,
+          "successes": 127,
+          "fixes": 0,
+          "breaks": 0,
+          "total_actions": 744,
+          "all_episode_field_words_equal": true
+        },
+        "new": {
+          "episodes": 128,
+          "successes": 127,
+          "fixes": 0,
+          "breaks": 0,
+          "total_actions": 871,
+          "all_episode_field_words_equal": true
+        }
+      },
+      "episode_field_elements_checked": 1792,
+      "Half_calls": 129,
+      "Half_rows": 1716,
+      "Half_development_action_rows": 1615,
+      "development_finite_guard_source_reviewed": true,
+      "development_finite_counts_consistent": true,
+      "every_development_activation_array_independently_replayed": false
+    },
+    "selected_bound_maxima": [
+      {
+        "k": 0,
+        "max_upper": 659864.4951997773,
+        "passed": false
+      },
+      {
+        "k": 1,
+        "max_upper": 329932.24759988865,
+        "passed": false
+      },
+      {
+        "k": 2,
+        "max_upper": 164966.12379994433,
+        "passed": false
+      },
+      {
+        "k": 3,
+        "max_upper": 82483.06189997216,
+        "passed": false
+      },
+      {
+        "k": 4,
+        "max_upper": 41241.53095002573,
+        "passed": false
+      },
+      {
+        "k": 5,
+        "max_upper": 20620.76547506988,
+        "passed": true
+      }
+    ],
+    "CPU_seconds": 0.45602618100000003,
+    "wall_seconds": 0.7020303509780206,
+    "new_model_forward_calls": 0,
+    "new_fit_or_gradient_calls": 0,
+    "native_job_receipt_available": false
+  },
+  "followup_fixed_epsilon": {
+    "source_commit": "0565ff576e6506f0b4f8fa6cb4924a09d692b031",
+    "result_sha256": "2595f4a161e3a39300e71ba945e02c54366b0c034efcbb6b87fd1113e8d08c55",
+    "summary": {
+      "fixed_quality_target_passed": {
+        "fc_only_t16": true,
+        "fc_only_t32": true
+      },
+      "outcomes": {
+        "fc_only_t16": {
+          "new": {
+            "CPU_seconds": 0.6613244039999997,
+            "all_fields_equal_coupled_half": true,
+            "all_fields_equal_original_reference": true,
+            "breaks": 0,
+            "breaks_vs_coupled_half": 0,
+            "coupled_half_successes": 127,
+            "fixes": 0,
+            "fixes_vs_coupled_half": 0,
+            "reference_successes": 127,
+            "successes": 127,
+            "total_actions": 871,
+            "wall_seconds": 0.6628843999933451
+          },
+          "old": {
+            "CPU_seconds": 0.44579995100000014,
+            "all_fields_equal_coupled_half": true,
+            "all_fields_equal_original_reference": true,
+            "breaks": 0,
+            "breaks_vs_coupled_half": 0,
+            "coupled_half_successes": 127,
+            "fixes": 0,
+            "fixes_vs_coupled_half": 0,
+            "reference_successes": 127,
+            "successes": 127,
+            "total_actions": 744,
+            "wall_seconds": 0.4466082919971086
+          }
+        },
+        "fc_only_t32": {
+          "new": {
+            "CPU_seconds": 0.23913745200000003,
+            "all_fields_equal_coupled_half": true,
+            "all_fields_equal_original_reference": true,
+            "breaks": 0,
+            "breaks_vs_coupled_half": 0,
+            "coupled_half_successes": 127,
+            "fixes": 0,
+            "fixes_vs_coupled_half": 0,
+            "reference_successes": 127,
+            "successes": 127,
+            "total_actions": 871,
+            "wall_seconds": 0.2401397300127428
+          },
+          "old": {
+            "CPU_seconds": 0.2022833150000003,
+            "all_fields_equal_coupled_half": true,
+            "all_fields_equal_original_reference": true,
+            "breaks": 0,
+            "breaks_vs_coupled_half": 0,
+            "coupled_half_successes": 127,
+            "fixes": 0,
+            "fixes_vs_coupled_half": 0,
+            "reference_successes": 127,
+            "successes": 127,
+            "total_actions": 744,
+            "wall_seconds": 0.20342947001336142
+          }
+        }
+      }
+    },
+    "qualification_differences": {
+      "fc_only_t16": {
+        "logits_vs_original_F32": {
+          "all_words_equal": false,
+          "argmax_mismatches": 0,
+          "different_words": null,
+          "finite": true,
+          "max_abs_difference": 0.38846588134765625
+        },
+        "logits_vs_coupled_same_dtype": {
+          "all_words_equal": false,
+          "argmax_mismatches": 0,
+          "different_words": 243,
+          "finite": true,
+          "max_abs_difference": 0.0625
+        },
+        "pre_fc_words_equal": true,
+        "pre_ln_words_equal": true
+      },
+      "fc_only_t32": {
+        "logits_vs_original_F32": {
+          "all_words_equal": false,
+          "argmax_mismatches": 0,
+          "different_words": 651,
+          "finite": true,
+          "max_abs_difference": 0.0516357421875
+        },
+        "logits_vs_coupled_same_dtype": {
+          "all_words_equal": false,
+          "argmax_mismatches": 0,
+          "different_words": 651,
+          "finite": true,
+          "max_abs_difference": 0.0516357421875
+        },
+        "pre_fc_words_equal": true,
+        "pre_ln_words_equal": true
+      }
+    },
+    "independent_audit_pending": true,
+    "interpretation": "On these disclosed development worlds, the exact same fixed-k weights suffice at the original epsilon; no global function identity or increased task success is claimed."
+  },
+  "evidence_package": {
+    "filename": "Hepta_BabyAI_FC_Epsilon_Profile_20261202.zip",
+    "bytes": 24921905,
+    "sha256": "2e1646cbfabad893799b76ce254a9a80621a70dd92d7ac1887ae98d7b355c0ed",
+    "members": 116,
+    "all_members_readback_verified": true
+  },
+  "independent_holdout": false,
+  "final1024_accessed": false,
+  "production_adopted": false,
+  "interpretation": "Numerical executability repair of a public WeightCode checkpoint; not a HeptaTrader profit or global NDU optimality result."
+}
