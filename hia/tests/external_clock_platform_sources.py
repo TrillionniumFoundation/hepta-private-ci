@@ -21,8 +21,11 @@ ATTESTATION_PATHS = frozenset(('codex-rs/app-server/tests/common/test_app_server
 ATTESTATION_TYPE_HISTORY = Path(__file__).with_name("external_clock_attestation_type_history_20261202.json")
 ATTESTATION_TYPE_HISTORY_SHA256 = "5b64491814c6dcc2f3922545e2e5f0ba8880552a6e59dd776a3064e06b8138b8"
 ATTESTATION_TYPE_PATHS = frozenset(('codex-rs/app-server/tests/suite/v2/attestation.rs',))
+CATALOG_HISTORY = Path(__file__).with_name("external_clock_catalog_fixture_history_20261202.json")
+CATALOG_HISTORY_SHA256 = "b63367aee433b00a3744ec43493743afe4e89a40754f627ce9a7290056c1a179"
+CATALOG_PATHS = frozenset(('codex-rs/app-server/tests/suite/v2/plugin_list.rs',))
 BASE_PATHS = PLATFORM_PATHS | FORK_PATHS | MAILBOX_PATHS
-PATHS = BASE_PATHS | ATTESTATION_PATHS
+PATHS = BASE_PATHS | ATTESTATION_PATHS | CATALOG_PATHS
 
 def identity(data):
     return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
@@ -79,6 +82,13 @@ def history():
         require(row["before"] == previous["after"],
                 "clock attestation type history does not join previous history: " + path)
         files[path] = {**row, "before": previous["before"], "before_text": previous["before_text"]}
+    catalog = _read_history(CATALOG_HISTORY, CATALOG_HISTORY_SHA256,
+                            "codex.hia.external-clock-catalog-fixture-source-history.v1", CATALOG_PATHS)
+    require(not (set(files) & CATALOG_PATHS), "clock catalog history overlap changed")
+    for path, row in catalog["files"].items():
+        require(identity(row["before_text"].encode()) == row["before"],
+                "clock catalog inverse identity changed: " + path)
+        files[path] = row
     require(set(files) == PATHS, "clock composed history inventory changed")
     return {**platform, "files": files}
 
@@ -90,7 +100,8 @@ def project(path, data):
     restored = row["before_text"].encode()
     require(identity(restored) == row["before"], "clock platform inverse identity changed: " + path)
     return restored, {"path": path, "physical": identity(data), "historical_projection": identity(restored),
-                      "history_sha256": (ATTESTATION_TYPE_HISTORY_SHA256 if path in ATTESTATION_TYPE_PATHS else
+                      "history_sha256": (CATALOG_HISTORY_SHA256 if path in CATALOG_PATHS else
+                                         ATTESTATION_TYPE_HISTORY_SHA256 if path in ATTESTATION_TYPE_PATHS else
                                          ATTESTATION_HISTORY_SHA256 if path in ATTESTATION_PATHS else
                                          MAILBOX_HISTORY_SHA256 if path in MAILBOX_PATHS else
                                          FORK_HISTORY_SHA256 if path in FORK_PATHS else HISTORY_SHA256)}
