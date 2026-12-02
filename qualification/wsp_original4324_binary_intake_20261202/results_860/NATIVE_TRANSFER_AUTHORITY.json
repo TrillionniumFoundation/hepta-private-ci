@@ -1,0 +1,244 @@
+{
+  "schema": "hepta.original4324.two-binary-intake-authority.v1",
+  "frozen_intake_git_commit": "9bde827d37299782869f21b205942eee18ae9443",
+  "prepare_failed_status": {
+    "at_unix_ms": 1796216271371,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a236d52f4b-e37d-e7",
+    "launch_nonce": "e956bb629638d2a9c27b870dd5a1c93a",
+    "log_bytes": {
+      "stderr": {
+        "seen": 266,
+        "stored": 266
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "prepare_fixed_status": {
+    "at_unix_ms": 1796216386353,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a236d6ef16-e37d-fa",
+    "launch_nonce": "b1d06aef8f3503fcb72053e670816edd",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1527,
+        "stored": 1527
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "relay_start": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-B",
+        "-c",
+        "import json,os,re,signal,subprocess,sys,time\nspec=json.load(sys.stdin)\nassert spec[\"schema\"]==\"hepta.original4324.two-binary-intake.v1\"\nassert spec[\"source_commit\"]==\"860ea4e1d0722f7fab3a5c1736b7cab59dc53830\"\ndest=\"/home/qian-qi/.local/share/hepta-wsp/workloads/neuron3fa-b49-sign-then-q-v1/original4324_single_row_execution_v1/bin\"\nassert spec[\"destination_bin\"]==dest\nprefix=\"/home/qian-qi/hepta-runtime-wsp-original4324-partial-row-20261202-3fa/\"\nstarted=time.monotonic(); records=[]\nnames=[x[\"name\"] for x in spec[\"transfers\"]]\nassert 4<=len(names)<=8 and len(set(names))==len(names)\nassert not any(x in {\"INTAKE_SPEC.json\",\"intake_receiver.py\",\"BINARY_RUNTIME_RECEIPT.json\"} or x.startswith(\"SERDE_\") for x in names)\nfor entry in spec[\"transfers\"]:\n assert re.fullmatch(r\"[A-Za-z0-9_.-]+\",entry[\"name\"])\n assert entry[\"source\"].startswith(prefix) and re.fullmatch(r\"[A-Za-z0-9_./-]+\",entry[\"source\"])\n assert \"..\" not in entry[\"source\"].split(\"/\")\n remaining=135-(time.monotonic()-started)\n assert remaining>5\n args=[\"/usr/bin/scp\",\"-3\",\"-p\",\"-o\",\"BatchMode=yes\",\"-o\",\"ConnectTimeout=12\",\"desktop-ts:\"+entry[\"source\"],\"rog-ts:\"+dest+\"/\"+entry[\"name\"]]\n record={\"name\":entry[\"name\"],\"expected_sha256\":entry[\"sha256\"],\"expected_bytes\":entry[\"bytes\"],\"started\":True}\n print(json.dumps({\"phase\":\"requested\",**record}),flush=True)\n run=subprocess.Popen(args,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)\n try:\n  stdout,stderr=run.communicate(timeout=min(40,remaining-5))\n except subprocess.TimeoutExpired:\n  record[\"timed_out\"]=True\n  try:os.killpg(run.pid,signal.SIGKILL)\n  except ProcessLookupError:pass\n  stdout,stderr=run.communicate(timeout=min(5,max(.01,135-(time.monotonic()-started))))\n cleanup_deadline=min(time.monotonic()+5,started+135)\n group_gone=False\n while time.monotonic()<cleanup_deadline:\n  try:os.killpg(run.pid,0)\n  except ProcessLookupError:group_gone=True;break\n  time.sleep(.02)\n record.update({\"exit_code\":run.returncode,\"owned_process_group_disappeared\":group_gone,\"stdout\":stdout.decode(\"utf-8\",\"replace\"),\"stderr\":stderr.decode(\"utf-8\",\"replace\")})\n records.append(record);print(json.dumps(record),flush=True)\n assert run.returncode==0 and group_gone and not record.get(\"timed_out\")\nprint(json.dumps({\"status\":\"bytes_relayed_destination_verification_pending\",\"records\":records,\"private_model_forwards\":0,\"wall_seconds\":time.monotonic()-started}),flush=True)\n"
+      ],
+      "created_unix_ms": 1796216453694,
+      "cwd": null,
+      "env_keys": [],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "mac",
+      "id": "1a236d7fa3e-e37d-104",
+      "idempotency_key": "rt-original4324-860-two-helper-exact-relay-v1-20261202",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a236d7fa3e-e37d-104",
+      "request_digest": "7bba4cf4c9f7dfd0d91f5e406b6ac8197b6900ae5fe6b1f440e8ba519cb4f20d",
+      "request_fingerprint": 8915523026577514000,
+      "ssh_target": "hepta-mac-local",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a236d7fa3e-e37d-104"
+    },
+    "launch": {
+      "backend": "detached",
+      "launcher_pid": 32136,
+      "ok": true,
+      "systemd_error": "systemd user units unavailable on this platform",
+      "unit": "hepta-runtime-job-1a236d7fa3e-e37d-104"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "relay_status": {
+    "at_unix_ms": 1796216456732,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a236d7fa3e-e37d-104",
+    "launch_nonce": "70fe2e1ad86fe7b283ad5997699af784",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 3058,
+        "stored": 3058
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "relay_logs": {
+    "audit_recorded": true,
+    "job_id": "1a236d7fa3e-e37d-104",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b227068617365223a2022726571756573746564222c20226e616d65223a20227765696768742d7061727469616c2d726f772d72657365617263682e736f757263652d626f756e642e72656c65617365222c202265787065637465645f736861323536223a202239363961663438633833373536343463383931326264656235643730653539383930346234396137396232643664663330316437383435323461356665623366222c202265787065637465645f6279746573223a20313035383030302c202273746172746564223a20747275657d0a7b226e616d65223a20227765696768742d7061727469616c2d726f772d72657365617263682e736f757263652d626f756e642e72656c65617365222c202265787065637465645f736861323536223a202239363961663438633833373536343463383931326264656235643730653539383930346234396137396232643664663330316437383435323461356665623366222c202265787065637465645f6279746573223a20313035383030302c202273746172746564223a20747275652c2022657869745f636f6465223a20302c20226f776e65645f70726f636573735f67726f75705f6469736170706561726564223a20747275652c20227374646f7574223a2022222c2022737464657272223a2022227d0a7b227068617365223a2022726571756573746564222c20226e616d65223a20227765696768742d6f726967696e616c343332342d72657365617263682e736f757263652d626f756e642e72656c65617365222c202265787065637465645f736861323536223a202235353165303961656462353632623035356638356665316664633064356535636331373339386162623236616130336265323761373533363938663739666537222c202265787065637465645f6279746573223a20333938343931322c202273746172746564223a20747275657d0a7b226e616d65223a20227765696768742d6f726967696e616c343332342d72657365617263682e736f757263652d626f756e642e72656c65617365222c202265787065637465645f736861323536223a202235353165303961656462353632623035356638356665316664633064356535636331373339386162623236616130336265323761373533363938663739666537222c202265787065637465645f6279746573223a20333938343931322c202273746172746564223a20747275652c2022657869745f636f6465223a20302c20226f776e65645f70726f636573735f67726f75705f6469736170706561726564223a20747275652c20227374646f7574223a2022222c2022737464657272223a2022227d0a7b227068617365223a2022726571756573746564222c20226e616d65223a20224445534b544f505f434f4e54524f4c535f524553554c542e6a736f6e222c202265787065637465645f736861323536223a202230356562373161653562636536396464346535633461353663393236336639666533656233356363613466653630636633613364653636636364633763646661222c202265787065637465645f6279746573223a20353832382c202273746172746564223a20747275657d0a7b226e616d65223a20224445534b544f505f434f4e54524f4c535f524553554c542e6a736f6e222c202265787065637465645f736861323536223a202230356562373161653562636536396464346535633461353663393236336639666533656233356363613466653630636633613364653636636364633763646661222c202265787065637465645f6279746573223a20353832382c202273746172746564223a20747275652c2022657869745f636f6465223a20302c20226f776e65645f70726f636573735f67726f75705f6469736170706561726564223a20747275652c20227374646f7574223a2022222c2022737464657272223a2022227d0a7b227068617365223a2022726571756573746564222c20226e616d65223a20224445534b544f505f534f555243455f5345414c2e6a736f6e222c202265787065637465645f736861323536223a202232313862356561316137363634363336386264376632336331346136343861646433633364363438653939396465373533663230616430313235383236303430222c202265787065637465645f6279746573223a203634362c202273746172746564223a20747275657d0a7b226e616d65223a20224445534b544f505f534f555243455f5345414c2e6a736f6e222c202265787065637465645f736861323536223a202232313862356561316137363634363336386264376632336331346136343861646433633364363438653939396465373533663230616430313235383236303430222c202265787065637465645f6279746573223a203634362c202273746172746564223a20747275652c2022657869745f636f6465223a20302c20226f776e65645f70726f636573735f67726f75705f6469736170706561726564223a20747275652c20227374646f7574223a2022222c2022737464657272223a2022227d0a7b22737461747573223a202262797465735f72656c617965645f64657374696e6174696f6e5f766572696669636174696f6e5f70656e64696e67222c20227265636f726473223a205b7b226e616d65223a20227765696768742d7061727469616c2d726f772d72657365617263682e736f757263652d626f756e642e72656c65617365222c202265787065637465645f736861323536223a202239363961663438633833373536343463383931326264656235643730653539383930346234396137396232643664663330316437383435323461356665623366222c202265787065637465645f6279746573223a20313035383030302c202273746172746564223a20747275652c2022657869745f636f6465223a20302c20226f776e65645f70726f636573735f67726f75705f6469736170706561726564223a20747275652c20227374646f7574223a2022222c2022737464657272223a2022227d2c207b226e616d65223a20227765696768742d6f726967696e616c343332342d72657365617263682e736f757263652d626f756e642e72656c65617365222c202265787065637465645f736861323536223a202235353165303961656462353632623035356638356665316664633064356535636331373339386162623236616130336265323761373533363938663739666537222c202265787065637465645f6279746573223a20333938343931322c202273746172746564223a20747275652c2022657869745f636f6465223a20302c20226f776e65645f70726f636573735f67726f75705f6469736170706561726564223a20747275652c20227374646f7574223a2022222c2022737464657272223a2022227d2c207b226e616d65223a20224445534b544f505f434f4e54524f4c535f524553554c542e6a736f6e222c202265787065637465645f736861323536223a202230356562373161653562636536396464346535633461353663393236336639666533656233356363613466653630636633613364653636636364633763646661222c202265787065637465645f6279746573223a20353832382c202273746172746564223a20747275652c2022657869745f636f6465223a20302c20226f776e65645f70726f636573735f67726f75705f6469736170706561726564223a20747275652c20227374646f7574223a2022222c2022737464657272223a2022227d2c207b226e616d65223a20224445534b544f505f534f555243455f5345414c2e6a736f6e222c202265787065637465645f736861323536223a202232313862356561316137363634363336386264376632336331346136343861646433633364363438653939396465373533663230616430313235383236303430222c202265787065637465645f6279746573223a203634362c202273746172746564223a20747275652c2022657869745f636f6465223a20302c20226f776e65645f70726f636573735f67726f75705f6469736170706561726564223a20747275652c20227374646f7574223a2022222c2022737464657272223a2022227d5d2c2022707269766174655f6d6f64656c5f666f727761726473223a20302c202277616c6c5f7365636f6e6473223a20322e3832333036333230387d0a",
+      "eof": true,
+      "next_offset": 3058,
+      "offset": 0,
+      "size": 3058,
+      "text": "{\"phase\": \"requested\", \"name\": \"weight-partial-row-research.source-bound.release\", \"expected_sha256\": \"969af48c8375644c8912bdeb5d70e598904b49a79b2d6df301d784524a5feb3f\", \"expected_bytes\": 1058000, \"started\": true}\n{\"name\": \"weight-partial-row-research.source-bound.release\", \"expected_sha256\": \"969af48c8375644c8912bdeb5d70e598904b49a79b2d6df301d784524a5feb3f\", \"expected_bytes\": 1058000, \"started\": true, \"exit_code\": 0, \"owned_process_group_disappeared\": true, \"stdout\": \"\", \"stderr\": \"\"}\n{\"phase\": \"requested\", \"name\": \"weight-original4324-research.source-bound.release\", \"expected_sha256\": \"551e09aedb562b055f85fe1fdc0d5e5cc17398abb26aa03be27a753698f79fe7\", \"expected_bytes\": 3984912, \"started\": true}\n{\"name\": \"weight-original4324-research.source-bound.release\", \"expected_sha256\": \"551e09aedb562b055f85fe1fdc0d5e5cc17398abb26aa03be27a753698f79fe7\", \"expected_bytes\": 3984912, \"started\": true, \"exit_code\": 0, \"owned_process_group_disappeared\": true, \"stdout\": \"\", \"stderr\": \"\"}\n{\"phase\": \"requested\", \"name\": \"DESKTOP_CONTROLS_RESULT.json\", \"expected_sha256\": \"05eb71ae5bce69dd4e5c4a56c9263f9fe3eb35cca4fe60cf3a3de66ccdc7cdfa\", \"expected_bytes\": 5828, \"started\": true}\n{\"name\": \"DESKTOP_CONTROLS_RESULT.json\", \"expected_sha256\": \"05eb71ae5bce69dd4e5c4a56c9263f9fe3eb35cca4fe60cf3a3de66ccdc7cdfa\", \"expected_bytes\": 5828, \"started\": true, \"exit_code\": 0, \"owned_process_group_disappeared\": true, \"stdout\": \"\", \"stderr\": \"\"}\n{\"phase\": \"requested\", \"name\": \"DESKTOP_SOURCE_SEAL.json\", \"expected_sha256\": \"218b5ea1a76646368bd7f23c14a648add3c3d648e999de753f20ad0125826040\", \"expected_bytes\": 646, \"started\": true}\n{\"name\": \"DESKTOP_SOURCE_SEAL.json\", \"expected_sha256\": \"218b5ea1a76646368bd7f23c14a648add3c3d648e999de753f20ad0125826040\", \"expected_bytes\": 646, \"started\": true, \"exit_code\": 0, \"owned_process_group_disappeared\": true, \"stdout\": \"\", \"stderr\": \"\"}\n{\"status\": \"bytes_relayed_destination_verification_pending\", \"records\": [{\"name\": \"weight-partial-row-research.source-bound.release\", \"expected_sha256\": \"969af48c8375644c8912bdeb5d70e598904b49a79b2d6df301d784524a5feb3f\", \"expected_bytes\": 1058000, \"started\": true, \"exit_code\": 0, \"owned_process_group_disappeared\": true, \"stdout\": \"\", \"stderr\": \"\"}, {\"name\": \"weight-original4324-research.source-bound.release\", \"expected_sha256\": \"551e09aedb562b055f85fe1fdc0d5e5cc17398abb26aa03be27a753698f79fe7\", \"expected_bytes\": 3984912, \"started\": true, \"exit_code\": 0, \"owned_process_group_disappeared\": true, \"stdout\": \"\", \"stderr\": \"\"}, {\"name\": \"DESKTOP_CONTROLS_RESULT.json\", \"expected_sha256\": \"05eb71ae5bce69dd4e5c4a56c9263f9fe3eb35cca4fe60cf3a3de66ccdc7cdfa\", \"expected_bytes\": 5828, \"started\": true, \"exit_code\": 0, \"owned_process_group_disappeared\": true, \"stdout\": \"\", \"stderr\": \"\"}, {\"name\": \"DESKTOP_SOURCE_SEAL.json\", \"expected_sha256\": \"218b5ea1a76646368bd7f23c14a648add3c3d648e999de753f20ad0125826040\", \"expected_bytes\": 646, \"started\": true, \"exit_code\": 0, \"owned_process_group_disappeared\": true, \"stdout\": \"\", \"stderr\": \"\"}], \"private_model_forwards\": 0, \"wall_seconds\": 2.823063208}\n"
+    }
+  },
+  "receiver_start": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-B",
+        "-c",
+        "import pathlib,hashlib,sys\np=pathlib.Path(\"/home/qian-qi/.local/share/hepta-wsp/workloads/neuron3fa-b49-sign-then-q-v1/original4324_single_row_execution_v1/bin/intake_receiver.py\");raw=p.read_bytes();assert hashlib.sha256(raw).hexdigest()==\"267e710f98e2792a4dd743ce5a7e7bd29c40b33671050972cdc5bbb1e16683d9\"\nsys.argv=[str(p)];exec(compile(raw,str(p),\"exec\"),{\"__name__\":\"__main__\",\"__file__\":str(p)})\n"
+      ],
+      "created_unix_ms": 1796216551032,
+      "cwd": "/home/qian-qi",
+      "env_keys": [],
+      "executable": "/usr/bin/python3.14",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a236d97678-e37d-110",
+      "idempotency_key": "rt-original4324-860-two-helper-runtime-intake-v1-20261202",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a236d97678-e37d-110",
+      "request_digest": "20b005a85eb365bf537fe1b6512fe861aa15f97a388dbd3d3aaf3dd257220f73",
+      "request_fingerprint": 2355388825816229400,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a236d97678-e37d-110"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a236d97678-e37d-110"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "receiver_status": {
+    "at_unix_ms": 1796216551720,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a236d97678-e37d-110",
+    "launch_nonce": "639c860df1f637ac8be588b54cdbd351",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 4936,
+        "stored": 4936
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "runtime_receipt_sha256": "5b6f8e8272e970f1518de33c6da1581671da844dea4579419529f0c35506f848",
+  "private_model_forwards": 0,
+  "production_changes": 0
+}
