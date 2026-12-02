@@ -1,0 +1,232 @@
+{
+  "schema": "hepta.babyai.fresh_cohort.source_preparation.safe_summary.v1",
+  "status": "SOURCE_PREPARATION_PASS",
+  "science_candidate_git": "bdcf3d0f78f4d0a5549b540f253c05ae5562cc29",
+  "preparation_source_git": "6e49b681bb53eb0288e4ab117dfae2667662fa7e",
+  "source_pins": {
+    "FAMILY.design.json": {
+      "bytes": 25816,
+      "sha256": "322a9adb26e3ecc5ec7edcccd2d22bfdc3c5c4439ee074553aa4e468fe4333de"
+    },
+    "PROOF.design.md": {
+      "bytes": 5864,
+      "sha256": "27ccef66e5e13820a5573200c2b2beb4c30dd22ee54eb96daf31bfdf39a24bae"
+    },
+    "PROTOCOL.design.json": {
+      "bytes": 20447,
+      "sha256": "620375049a036ba55222bcd61972976a3dbfa452a3633b1be883ed8b71d90a6c"
+    },
+    "SEEDS.json": {
+      "bytes": 11267,
+      "sha256": "ef8f7398ca74662d59cb397c23a795222cafdffce83d96d8317639e2e66d7882"
+    },
+    "SOURCE_DELTA_AUDIT.json": {
+      "bytes": 1825,
+      "sha256": "1a61b8dbd2247d7518a9fdb03a843af9c5a0ac6286891fffeba5bf74c5ad8752"
+    },
+    "authenticated_records.py": {
+      "bytes": 18175,
+      "sha256": "4f638cb36181b1249e77e0c32e5b509bd6ef8809846c1a60644013e471472a0f"
+    },
+    "collector.py": {
+      "bytes": 31588,
+      "sha256": "df935ec11e2187915003bfd15464734e50433d07d31d62bff57b340fa614e925"
+    },
+    "final_driver.py": {
+      "bytes": 24925,
+      "sha256": "9cb7abbf13d131324d0a7b79d9e1449ee48966fbc9a7a83228ee70df9f029316"
+    },
+    "final_worker.py": {
+      "bytes": 18573,
+      "sha256": "bbb19d3e4072bf9e2e22a033210928bf02d2ea575add17cae004578d8a7b7a5f"
+    },
+    "kernel_binding.py": {
+      "bytes": 8935,
+      "sha256": "5e4da51213a452d05881d67cccb36c62222011541635620ca1b9facf2301fafe"
+    },
+    "single_job_fixtures.py": {
+      "bytes": 15702,
+      "sha256": "36c1c93872b22947d22fe366364b36e99235e72580f5424c101762588c96f9bd"
+    }
+  },
+  "AST_parse_pass": true,
+  "original_just_fmt": {
+    "returncode": 0,
+    "scope_note": "The original formatter does not assign qualification/ Python to a Python formatter; this is the actual default dispatch, not a Python style-validation claim.",
+    "stderr": "",
+    "stdout": "No changed files need formatting. Use --all for a full repository check.\n"
+  },
+  "synthetic_case_count": 24,
+  "synthetic_cases": [
+    {
+      "accepted": true,
+      "case": "exact_new_family_and_unchanged15_identities",
+      "expected": "accept"
+    },
+    {
+      "accepted": false,
+      "case": "old_cohort_family_cannot_substitute",
+      "exception": "ValueError",
+      "expected": "reject",
+      "message": "immutable source/record SHA"
+    },
+    {
+      "accepted": true,
+      "case": "all16_segments_share_one_exact_native_argv",
+      "expected": "accept"
+    },
+    {
+      "accepted": false,
+      "case": "invalid_segment_index_True",
+      "exception": "RuntimeError",
+      "expected": "reject",
+      "message": "fixed final chunk index"
+    },
+    {
+      "accepted": false,
+      "case": "invalid_segment_index_-1",
+      "exception": "RuntimeError",
+      "expected": "reject",
+      "message": "fixed final chunk index"
+    },
+    {
+      "accepted": false,
+      "case": "invalid_segment_index_16",
+      "exception": "RuntimeError",
+      "expected": "reject",
+      "message": "fixed final chunk index"
+    },
+    {
+      "accepted": true,
+      "case": "one_acknowledged_original_native_chain",
+      "expected": "accept"
+    },
+    {
+      "accepted": true,
+      "case": "original_unknown_retained_with_complete_chain",
+      "expected": "accept"
+    },
+    {
+      "accepted": false,
+      "case": "unknown_replay_flag_rejected",
+      "exception": "ValueError",
+      "expected": "reject",
+      "message": "original native UNKNOWN schema retained unchanged"
+    },
+    {
+      "accepted": false,
+      "case": "different_supervisor_nonce",
+      "exception": "ValueError",
+      "expected": "reject",
+      "message": "native supervisor ownership nonce"
+    },
+    {
+      "accepted": false,
+      "case": "missing_durable_terminal",
+      "exception": "ValueError",
+      "expected": "reject",
+      "message": "native durable terminal publication"
+    },
+    {
+      "accepted": false,
+      "case": "old_perchunk_native_argv",
+      "exception": "ValueError",
+      "expected": "reject",
+      "message": "exact frozen command"
+    },
+    {
+      "accepted": true,
+      "case": "complete34_snapshots_one_parent16_children",
+      "expected": "accept"
+    },
+    {
+      "accepted": false,
+      "case": "wrong_cpu_hard_limit",
+      "exception": "ValueError",
+      "expected": "reject",
+      "message": "actual finite CPU cgroup maximum"
+    },
+    {
+      "accepted": false,
+      "case": "wrong_memory_hard_limit",
+      "exception": "ValueError",
+      "expected": "reject",
+      "message": "actual finite memory cgroup maximum"
+    },
+    {
+      "accepted": false,
+      "case": "wrong_actual_child_ancestry",
+      "exception": "ValueError",
+      "expected": "reject",
+      "message": "each scientific segment is an authenticated direct child"
+    },
+    {
+      "accepted": false,
+      "case": "backwards_segment_clock",
+      "exception": "RuntimeError",
+      "expected": "reject",
+      "message": "kernel snapshot order"
+    },
+    {
+      "accepted": false,
+      "case": "native_file_version_not_same_inode",
+      "exception": "ValueError",
+      "expected": "reject",
+      "message": "official native file version/metadata matches retained original snapshot"
+    },
+    {
+      "accepted": false,
+      "case": "missing_whole_after_snapshot",
+      "exception": "KeyError",
+      "expected": "reject",
+      "message": "'KERNEL_AFTER.json'"
+    },
+    {
+      "accepted": true,
+      "case": "whole_cohort_complete_shared_source_once",
+      "expected": "accept"
+    },
+    {
+      "accepted": false,
+      "case": "missing_preceding_segment_barrier",
+      "exception": "ValueError",
+      "expected": "reject",
+      "message": "sequential segment dependency journal"
+    },
+    {
+      "accepted": false,
+      "case": "wrong_full_cohort_seed_interval",
+      "exception": "ValueError",
+      "expected": "reject",
+      "message": "entire new cohort sealed before the first new world"
+    },
+    {
+      "accepted": false,
+      "case": "only15_complete_segments",
+      "exception": "ValueError",
+      "expected": "reject",
+      "message": "complete retained original segment ledger"
+    },
+    {
+      "accepted": false,
+      "case": "shared_source_drift",
+      "exception": "ValueError",
+      "expected": "reject",
+      "message": "execution source changed"
+    }
+  ],
+  "synthetic_result_sha256": "319bcf56f63b0dfcc903de9f5ca8ed1559050efdf9b70b2337ce7157fcfb8974",
+  "private_actual_preparation_result_sha256": "6e85a0ed7d582f56e38c43563a4a9edac5458473378f1bcd57ce0f02e8a97ed1",
+  "complete_native_terminal": true,
+  "actual5_source_full_readback_equal": true,
+  "parent_CPU_seconds": 0.032666531,
+  "children_CPU_seconds": 0.209041,
+  "wall_seconds": 0.33523902398883365,
+  "new_model_forwards": 0,
+  "new_worlds": 0,
+  "new_fit_calls": 0,
+  "new_activations": 0,
+  "old_unfinished_trial_retained": true,
+  "new_cohort_execution_authorized": false,
+  "scope_note": "Synthetic metadata/state checks and AST only. No new numerical model qualification or any430-cohort world. The unchanged qualified engine and policy identities are separately pinned."
+}
