@@ -603,7 +603,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
             .as_str()
     );
 
-    reconciliation_physical_tests::exercise_reconciliation(
+    persistent_history_tests::exercise_ephemeral_unavailable(
         &driver,
         &accepted_record,
         temporary.path(),
@@ -617,7 +617,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     assert_eq!(
         response_mock.requests().len(),
         1,
-        "thread/read recovery, including wrong-turn refusal, must not invoke the model again",
+        "default ephemeral history refusal must not invoke the model again",
     );
     let requests = server.received_requests().await.unwrap_or_default();
     assert!(
@@ -632,6 +632,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         .seed_verified_memory("worker-final-use-race", RACE_MEMORY)
         .await?;
     let hook = Arc::new(FinalRevalidationTestHook {
+        request_id: RACE_REQUEST_ID,
         reached: tokio::sync::Notify::new(),
         release: tokio::sync::Notify::new(),
     });
@@ -688,6 +689,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         .seed_verified_memory("worker-final-use-correction-race", CORRECTION_MEMORY)
         .await?;
     let correction_hook = Arc::new(FinalRevalidationTestHook {
+        request_id: CORRECTION_REQUEST_ID,
         reached: tokio::sync::Notify::new(),
         release: tokio::sync::Notify::new(),
     });
@@ -960,6 +962,9 @@ fn final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift() {
 
 #[path = "native_turn_capture_tests.rs"]
 mod capture_tests;
+#[cfg(unix)]
+#[path = "native_persistent_history_tests.rs"]
+mod persistent_history_tests;
 #[cfg(unix)]
 #[path = "native_reconciliation_physical_tests.rs"]
 mod reconciliation_physical_tests;

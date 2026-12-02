@@ -96,6 +96,13 @@ use tokio::time::timeout;
 use tokio::time::timeout_at;
 use tokio_util::sync::CancellationToken;
 
+// Fixed semantics of the persistent-history admission domain, shared with
+// request construction. Embedding-owned policies retain their own authority.
+const PERSISTENT_HISTORY_POLICY: [(&str, bool); 2] = [
+    ("features.memories", false),
+    ("memories.generate_memories", false),
+];
+
 const MAX_PROMPT_BYTES: usize = 32 * 1024;
 const MAX_OUTPUT_BYTES: usize = 1024 * 1024;
 const MAX_STOP_REASON_BYTES: usize = 4096;
@@ -127,6 +134,7 @@ fn append_stop_reason(existing: Option<String>, note: String) -> String {
 
 #[cfg(test)]
 struct FinalRevalidationTestHook {
+    request_id: &'static str,
     reached: tokio::sync::Notify,
     release: tokio::sync::Notify,
 }
@@ -145,12 +153,21 @@ fn install_final_revalidation_test_hook(hook: std::sync::Arc<FinalRevalidationTe
 }
 
 #[cfg(test)]
-async fn pause_before_final_revalidation_for_test() {
-    let hook = FINAL_REVALIDATION_TEST_HOOK
-        .get_or_init(|| std::sync::Mutex::new(None))
-        .lock()
-        .expect("final revalidation test hook lock")
-        .take();
+async fn pause_before_final_revalidation_for_test(request_id: &str) {
+    let hook = {
+        let mut installed = FINAL_REVALIDATION_TEST_HOOK
+            .get_or_init(|| std::sync::Mutex::new(None))
+            .lock()
+            .expect("final revalidation test hook lock");
+        if installed
+            .as_ref()
+            .is_some_and(|hook| hook.request_id == request_id)
+        {
+            installed.take()
+        } else {
+            None
+        }
+    };
     if let Some(hook) = hook {
         hook.reached.notify_one();
         hook.release.notified().await;
@@ -177,13 +194,15 @@ pub struct NativeWorkerConfig {
     pub timeout: Duration,
 }
 
-/// A real provider client. Each new request uses a fresh ephemeral thread
-/// behind the exact Agent identity. The control journal owns dispatch identity,
-/// local slot admission and settlement; duplicate requests never start a turn.
+/// A real provider client. New requests use fresh ephemeral threads by default.
+/// Persistent thread history requires explicit local-owner opt-in. The control
+/// journal owns dispatch identity, local slot admission and settlement;
+/// duplicate requests never start a turn.
 pub struct AppServerModelDriver {
     config: NativeWorkerConfig,
     turn_start_authorizer: Option<Arc<dyn TurnStartAuthorizer>>,
     observation_owner: Option<Arc<NativeTurnObservationOwnerV1>>,
+    persistent_thread_history: bool,
 }
 
 #[derive(Clone)]
@@ -207,7 +226,21 @@ impl AppServerModelDriver {
             config,
             turn_start_authorizer: None,
             observation_owner: None,
+            persistent_thread_history: false,
         })
+    }
+
+    /// Explicitly retain this driver's new thread histories in the exact Agent's
+    /// existing Codex history store for later reconciliation. Prompts, attached
+    /// context and responses may be retained; default drivers remain ephemeral.
+    /// This mode requests ordinary automatic memories be disabled. Independent
+    /// host policies still apply; it cannot guarantee no background work or fees.
+    /// It grants no Hepta capture, training, sharing, replay or payment authority.
+    /// Recovery still requires an actually readable, exactly correlated terminal;
+    /// a completed notification alone does not prove durable history.
+    pub fn with_persistent_thread_history(mut self) -> Self {
+        self.persistent_thread_history = true;
+        self
     }
 
     /// Attach the trusted-host final-use port. The production CLI requires this
@@ -549,19 +582,29 @@ impl AppServerModelDriver {
                     cwd: health.workspace.to_str().map(str::to_string),
                     approval_policy: Some(AskForApproval::Never),
                     sandbox: Some(SandboxMode::ReadOnly),
-                    ephemeral: Some(true),
+                    ephemeral: Some(!self.persistent_thread_history),
+                    config: self.persistent_thread_history.then(|| {
+                        PERSISTENT_HISTORY_POLICY
+                            .into_iter()
+                            .map(|(key, value)| (key.to_string(), serde_json::Value::Bool(value)))
+                            .collect()
+                    }),
                     environments: Some(Vec::new()),
                     ..Default::default()
                 },
             }),
         )
         .await??;
+        if started.thread.ephemeral != !self.persistent_thread_history {
+            let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
+            return Err("provider substituted the requested thread history mode".into());
+        }
         if started.model != self.config.model {
             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
             return Err("provider substituted the requested model".into());
         }
         // Recheck the actual generation after connecting and creating the
-        // ephemeral thread. Only now acquire the retrieval result that will be
+        // thread. Only now acquire the retrieval result that will be
         // attached to turn/start. Agentd performs exact owner-cut, candidate
         // and retrieval-context revalidation before returning this value, so
         // preparatory provider I/O cannot leave an older context parked across
@@ -763,7 +806,7 @@ impl AppServerModelDriver {
         }
         #[cfg(test)]
         if context.is_some() {
-            pause_before_final_revalidation_for_test().await;
+            pause_before_final_revalidation_for_test(request_id).await;
         }
         if let Some(snapshot) = context.as_ref() {
             let revalidated = match owner.revalidate_cognitive_context(snapshot).await {

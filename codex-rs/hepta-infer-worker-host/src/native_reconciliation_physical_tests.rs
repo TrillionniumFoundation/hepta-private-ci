@@ -18,7 +18,7 @@ struct HistoryCase {
     expected_stop: Option<&'static str>,
 }
 
-fn seed_history(
+pub(super) fn seed_history(
     path: &Path,
     actual: &NativeRunRecord,
     turn_id: Option<&str>,
@@ -54,6 +54,7 @@ pub(super) async fn exercise_reconciliation(
     actual: &NativeRunRecord,
     directory: &Path,
 ) -> Result<()> {
+    assert!(driver.persistent_thread_history);
     let accepted = actual.observation.as_ref().ok_or("missing actual output")?;
     assert_eq!(accepted.observed_output_tokens, Some(7));
     assert!(accepted.succeeded());
@@ -76,6 +77,7 @@ pub(super) async fn exercise_reconciliation(
         model: config.model.clone(),
         timeout: config.timeout,
     })?
+    .with_persistent_thread_history()
     .with_observation_owner(Arc::clone(&capture))?;
     let basic = HistoryCase {
         name: "known-usage",
@@ -215,7 +217,22 @@ pub(super) async fn exercise_reconciliation(
                 Some("lemon".to_string()),
                 &CancellationToken::new(),
             )
-            .await?;
+            .await
+            .map_err(|error| format!("recovery case {}: {error}", case.name))?;
+        if recovered.codex_terminal_correlation_digest.is_none() {
+            let diagnostic =
+                persistent_history_tests::observe_thread_read(&recovery, actual, case.name).await;
+            let returned = serde_json::to_string(&recovered)?;
+            return Err(format!(
+                "recovery case {}: missing actual thread/read terminal correlation; returned={}; subsequent diagnostic={}",
+                case.name, truncate_utf8(&returned, 16 * 1024),
+                match diagnostic {
+                    Ok(Ok(_)) => "actual read returned a response".to_string(),
+                    Ok(Err(error)) => error.to_string(),
+                    Err(error) => error.to_string(),
+                },
+            ).into());
+        }
         recovered
             .codex_terminal_correlation_digest
             .as_ref()
