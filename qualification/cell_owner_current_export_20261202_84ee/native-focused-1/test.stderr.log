@@ -1,0 +1,50 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/home/qian-qi/cell-current-export-84ee/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.106
+   Compiling typenum v1.20.0
+   Compiling generic-array v0.14.7
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+   Compiling unicode-ident v1.0.22
+   Compiling quote v1.0.45
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+   Compiling serde_core v1.0.229
+   Compiling crypto-common v0.1.7
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+   Compiling block-buffer v0.10.4
+   Compiling zmij v1.0.19
+   Compiling syn v3.0.3
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+   Compiling digest v0.10.7
+   Compiling cpufeatures v0.2.17
+   Compiling serde_json v1.0.154
+   Compiling cfg-if v1.0.4
+   Compiling serde v1.0.229
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.154` which wasn't produced by cargo metadata
+   Compiling sha2 v0.10.9
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+   Compiling serde_derive v1.0.229
+   Compiling itoa v1.0.17
+   Compiling memchr v2.8.1
+   Compiling codex-hepta-types v0.0.0 (/home/qian-qi/cell-current-export-84ee/codex-rs/hepta-types)
+   Compiling codex-hepta-infer-core v0.0.0 (/home/qian-qi/cell-current-export-84ee/codex-rs/hepta-infer-core)
+   Compiling yansi v1.0.1
+   Compiling diff v0.1.13
+   Compiling pretty_assertions v1.4.1
+   Compiling codex-hepta-neuron v0.0.0 (/home/qian-qi/cell-current-export-84ee/codex-rs/hepta-neuron)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 32.77s
+────────────
+ Nextest run ID 41fed92e-572d-4091-90c4-546b5e8a9966 with nextest profile: local
+    Starting 5 tests across 1 binary (282 tests skipped)
+        PASS [   2.226s] (1/5) codex-hepta-neuron cell_journal::tests::export::current_witness_is_observed_and_failures_never_repair_or_mutate_the_owner
+        PASS [   2.801s] (2/5) codex-hepta-neuron cell_journal::tests::export::current_export_keeps_shared_frame_and_partition_identities_across_cold_recovery
+        PASS [   2.809s] (3/5) codex-hepta-neuron cell_journal::tests::export::scope_and_operation_keys_cannot_substitute_evidence_or_mutate_retained_values
+        PASS [   0.664s] (4/5) codex-hepta-neuron cell_journal::tests::export::uncertain_commit_requires_explicit_recovery_before_exporting_the_original_receipt
+        PASS [   2.970s] (5/5) codex-hepta-neuron cell_journal::tests::export::historical_receipts_cannot_replace_current_state_before_or_after_a_frontier_reset
+────────────
+     Summary [   2.976s] 5 tests run: 5 passed, 282 skipped

@@ -1,0 +1,44 @@
+{
+  "base": "b934ffe19ac3b58b17f65055a6530ccb2f0ff0e7",
+  "tested_source": "8abbc6f3fce9344ca75770bbfa2d896ada61bcee",
+  "rust_additions": 444,
+  "rust_deletions": 0,
+  "rust_numstat": [
+    "4\t0\tcodex-rs/hepta-neuron/src/cell_journal.rs",
+    "88\t0\tcodex-rs/hepta-neuron/src/cell_journal_export.rs",
+    "349\t0\tcodex-rs/hepta-neuron/src/cell_journal_export_tests.rs",
+    "2\t0\tcodex-rs/hepta-neuron/src/cell_journal_tests.rs",
+    "1\t0\tcodex-rs/hepta-neuron/src/lib.rs"
+  ],
+  "native": {
+    "focused_passed": 5,
+    "focused_filtered": 282,
+    "full_passed": 287,
+    "full_skipped": 0,
+    "recorded_inputs_unchanged_during_tests": 169
+  },
+  "finish": {
+    "production_bytes_unchanged": true,
+    "changed_test_files": [
+      "codex-rs/hepta-neuron/src/cell_journal_export_tests.rs",
+      "codex-rs/hepta-neuron/src/cell_journal_tests.rs"
+    ],
+    "review": "Final patch contains test formatting/trailing commas and test-module declaration ordering only; all production input hashes match the tested source.",
+    "tests_after_finish": false
+  },
+  "peer_review": {
+    "role": "ci_cell_audit_fix",
+    "scope": "Read-only review of the complete initial 88-line implementation and five behavior tests; verified existing operation digest binds epoch/revision/operation id; no additional native execution or formal proof claimed."
+  },
+  "open_boundaries": [
+    "Authenticated current witness provider required.",
+    "Output is fabricable data, not a signature or continuing freshness guarantee.",
+    "Ordinary daemon startup and Cell-to-Neuron-V2 identity/lifecycle mapping remain separate.",
+    "No FinalUse, release or reward authority added."
+  ],
+  "jobs": {
+    "focused": "1a235b0116c-50d7-26c9",
+    "full": "1a235b2dcd6-50d7-2709",
+    "finish": "1a235b5e2e7-50d7-274c"
+  }
+}

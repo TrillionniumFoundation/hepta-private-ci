@@ -1,0 +1,62 @@
+{
+  "base": "b934ffe19ac3b58b17f65055a6530ccb2f0ff0e7",
+  "tested_head": "8abbc6f3fce9344ca75770bbfa2d896ada61bcee",
+  "cwd": "/home/qian-qi/cell-current-export-84ee/codex-rs",
+  "target": "/home/qian-qi/cell-current-export-84ee-target",
+  "versions": [
+    {
+      "command": [
+        "rustc",
+        "-Vv"
+      ],
+      "cwd": "/home/qian-qi/cell-current-export-84ee/codex-rs",
+      "exit_code": 0,
+      "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cargo",
+        "-V"
+      ],
+      "cwd": "/home/qian-qi/cell-current-export-84ee/codex-rs",
+      "exit_code": 0,
+      "stdout": "cargo 1.96.0 (30a34c682 2026-05-25)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "just",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/cell-current-export-84ee/codex-rs",
+      "exit_code": 0,
+      "stdout": "just 1.51.0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cargo",
+        "nextest",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/cell-current-export-84ee/codex-rs",
+      "exit_code": 0,
+      "stdout": "cargo-nextest 0.9.137 (75ddba7e9 2026-05-26)\nrelease: 0.9.137\ncommit-hash: 75ddba7e911b44c5c0700dac0415d824403de9bd\ncommit-date: 2026-05-26\nhost: x86_64-unknown-linux-gnu\n",
+      "stderr": ""
+    }
+  ],
+  "recorded_inputs": 169,
+  "runner_sha256": "3d51152c13da41e00fe74cf424dc25fa8f691be64c2e1a37ac0518d4e0575945",
+  "nextest_profile_text": "[profile.default]\n# Retry once so one transient failure does not fail full-CI outright.\n# Fanout keeps the full-CI shards moving without treating every >30s test as\n# stuck. Keep this aligned with the broader timeout budget we give sharded CI.\nslow-timeout = { period = \"30s\", terminate-after = 2 }\nretries = 1\n\n[profile.default.junit]\npath = \"junit.xml\"\n\n[profile.local]\ninherits = \"default\"\n\n[test-groups.app_server_protocol_codegen]\nmax-threads = 1\n\n[test-groups.app_server_integration]\nmax-threads = 1\n\n# Higher concurrency causes integration test timeouts under resource contention\n# on common developer machines.\n[test-groups.app_server_integration_local]\nmax-threads = 4\n\n[test-groups.core_apply_patch_cli_integration]\nmax-threads = 1\n\n[test-groups.windows_sandbox_legacy_sessions]\nmax-threads = 1\n\n[test-groups.windows_process_heavy]\nmax-threads = 2\n\n[[profile.default.overrides]]\n# Do not add new tests here\nfilter = 'test(rmcp_client) | test(humanlike_typing_1000_chars_appears_live_no_placeholder)'\nslow-timeout = { period = \"1m\", terminate-after = 4 }\n\n[[profile.default.overrides]]\nfilter = 'test(approval_matrix_covers_all_modes)'\nslow-timeout = { period = \"30s\", terminate-after = 2 }\n\n[[profile.default.overrides]]\nfilter = 'package(codex-app-server-protocol) & (test(typescript_schema_fixtures_match_generated) | test(json_schema_fixtures_match_generated) | test(generate_ts_with_experimental_api_retains_experimental_entries) | test(generated_ts_optional_nullable_fields_only_in_params) | test(generate_json_filters_experimental_fields_and_methods))'\ntest-group = 'app_server_protocol_codegen'\n\n[[profile.default.overrides]]\n# These integration tests spawn a fresh app-server subprocess per case.\n# Keep the library unit tests parallel.\nfilter = 'package(codex-app-server) & kind(test)'\ntest-group = 'app_server_integration'\n\n[[profile.local.overrides]]\n# Use up to four app-server subprocesses locally. The global nextest pool still\n# limits this to the machine's logical CPU count.\nfilter = 'package(codex-app-server) & kind(test)'\ntest-group = 'app_server_integration_local'\n\n[[profile.default.overrides]]\n# These tests exercise full Codex turns and apply_patch execution, and they are\n# sensitive to Windows runner process-startup stalls when many cases launch at once.\nfilter = 'package(codex-core) & kind(test) & test(apply_patch_cli)'\ntest-group = 'core_apply_patch_cli_integration'\n\n[[profile.default.overrides]]\n# These tests create restricted-token Windows child processes and private desktops.\n# Serialize them to avoid exhausting Windows session/global desktop resources in CI.\nfilter = 'package(codex-windows-sandbox) & test(legacy_)'\ntest-group = 'windows_sandbox_legacy_sessions'\n\n[[profile.default.overrides]]\n# This Codex-home startup path still exceeded the broader Windows-heavy ceiling\n# in both Windows full-CI lanes after contention was reduced.\nplatform = 'cfg(windows)'\nfilter = 'test(start_thread_uses_all_default_environments_from_codex_home)'\nslow-timeout = { period = \"1m\", terminate-after = 2 }\n\n[[profile.default.overrides]]\n# These Windows-heavy tests spawn subprocesses, session files, or JSON-RPC\n# clients and have been the dominant source of 30s full-CI timeouts.\nplatform = 'cfg(windows)'\nfilter = 'test(suite::resume::) | test(suite::cli_stream::) | test(suite::auth_env::) | test(start_thread_uses_all_default_environments_from_codex_home) | test(connect_stdio_command_initializes_json_rpc_client_on_windows)'\ntest-group = 'windows_process_heavy'\nslow-timeout = { period = \"45s\", terminate-after = 2 }\n\n# These correctness/measurement cases deliberately retain thousands of real\n# fsyncs plus acknowledged recovery. Their workload is not a 60-second product\n# latency SLO. Keep all records and durability checks, serialize the heavy disk\n# cases, and retain bounded watchdogs rather than skipping them. The explicit\n# signed growth measurement also creates thousands of independent signatures;\n# its 10-minute harness budget is not a runtime latency acceptance threshold.\n[test-groups.hepta_durable_capacity]\nmax-threads = 1\n\n[[profile.default.overrides]]\nfilter = 'package(codex-hepta-learning-ledger) & test(history_exceeds_v1_record_capacity_without_resetting_chain_or_limits)'\ntest-group = 'hepta_durable_capacity'\nslow-timeout = { period = \"30s\", terminate-after = 6 }\n\n[[profile.default.overrides]]\nfilter = 'package(codex-hepta-learning-ledger) & test(signed_product_history_curve_append_lookup_reopen_and_exact_retry)'\ntest-group = 'hepta_durable_capacity'\nslow-timeout = { period = \"30s\", terminate-after = 20 }\nretries = 0\n\n# Measure all four growth/reopen points and 256 real atomic domain commits.\n# This full storage experiment preserves operation leases, child deadlines and\n# the product latency acceptance threshold.\n[[profile.default.overrides]]\nfilter = 'package(codex-hepta-operations) & test(growing_history_keeps_early_identity_and_domain_count_after_restart)'\ntest-group = 'hepta_durable_capacity'\nslow-timeout = { period = \"30s\", terminate-after = 20 }\nretries = 0\n",
+  "nextest_profile_sha256": "78b998d1fcb16dfef6b243a4b18748c1b28ce2d5a28d57f1f477adf0546e5ac6",
+  "inherited_environment": {
+    "TMPDIR": null,
+    "TMP": null,
+    "TEMP": null,
+    "CARGO_BUILD_JOBS": "2",
+    "NEXTEST_PROFILE": null,
+    "RUST_MIN_STACK": null
+  },
+  "classification": "New API behavior verification; absence of an API is not a baseline vulnerability counterexample."
+}
