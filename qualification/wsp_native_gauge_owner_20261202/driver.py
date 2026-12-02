@@ -223,6 +223,7 @@ def main(expected_seal):
                           "model": private_file(own_model),
                           "manifest": private_file(own_directory / "manifest.json")}
         manifest = json.loads((own_directory / "manifest.json").read_bytes())
+        assert manifest["artifact_id"] == first["neutral_artifact_id"]
         without_id = {k: v for k, v in manifest.items() if k != "artifact_id"}
         encoded_id = json.dumps(without_id, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
         assert "wgn1_" + sha(b"hepta.canonical-neutral-manifest-id.v1\0" + encoded_id) == first["neutral_artifact_id"]
@@ -306,6 +307,7 @@ def main(expected_seal):
         write(out / "ATTEMPTS.json", attempts)
         final.update({"phase": phase, "actual_handler_calls": len(attempts),
                       "CPU_seconds": time.process_time() - CPU0 + sum(x["cpu_seconds"] for x in attempts),
+                      "timing_scope": "Driver after stdlib imports plus native child rusage, before final RESULT/MANIFEST serialization; provider lifetime is separate.",
                       "wall_seconds": time.monotonic() - WALL0,
                       "source_seal_sha256": expected_seal, "source_commit": seal["commit"],
                       "runtime_source_commit": protocol["runtime_source_commit"],
