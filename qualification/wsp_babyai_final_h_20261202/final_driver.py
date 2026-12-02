@@ -1,0 +1,396 @@
+"""One fixed final chunk; whole final suite requires sixteen original terminal jobs.
+
+This driver is inert until an externally pinned, explicitly authorized closure exists.
+"""
+import argparse
+import datetime
+import hashlib
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import resource
+import signal
+import subprocess
+import sys
+import time
+import zipfile
+
+START_WALL, START_CPU = time.monotonic(), time.process_time()
+CHILD0 = resource.getrusage(resource.RUSAGE_CHILDREN)
+SOURCE_ROOT = Path(__file__).resolve().parent
+ROOT = SOURCE_ROOT.parent
+OUT = None
+OWNED = False
+SCIENCE_STARTED = False
+SCIENCE_EXIT = None
+CHILDREN = []
+CAPTURED = {}
+PINS = {}
+CLOSURE = {}
+CLOSURE_SHA = None
+CHUNK = None
+LIMITS = {"whole": 560, "setup_science": 480, "archive": 67108864,
+          "uncompressed": 100663296, "rss": 8589934592, "file": 134217728}
+PYTHON = "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/bin/python"
+
+def require(value, message):
+    if not value:
+        raise RuntimeError(message)
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+def pin(raw):
+    return {"bytes": len(raw), "sha256": sha(raw)}
+
+def parse(raw):
+    def pairs(items):
+        result = {}
+        for k, v in items:
+            require(k not in result, "duplicate JSON key")
+            result[k] = v
+        return result
+    def bad(v):
+        raise RuntimeError("nonfinite JSON literal")
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=bad)
+
+def bounded(path, expected=None, cap=134217728):
+    path = Path(path)
+    before = path.stat()
+    require(path.is_file() and not path.is_symlink() and 0 <= before.st_size <= cap,
+            "bounded regular input")
+    if expected is not None:
+        require(type(expected) is int and before.st_size == expected, "input size before read")
+    with path.open("rb") as stream:
+        raw = stream.read(before.st_size + 1)
+    after = path.stat()
+    fields = ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")
+    require(len(raw) == before.st_size and all(getattr(before, f) == getattr(after, f) for f in fields),
+            "input changed during read")
+    return raw
+
+def local_path(name):
+    require(type(name) is str and name and not Path(name).is_absolute()
+            and ".." not in Path(name).parts and "\\" not in name, "relative closure path")
+    path = ROOT / name
+    require(path.resolve().is_relative_to(ROOT), "closure input escaped root")
+    return path
+
+def save_bytes(path, raw):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("xb") as stream:
+        stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+    require(path.read_bytes() == raw, "exclusive output byte readback")
+    return pin(raw)
+
+def save(path, obj):
+    return save_bytes(path, (json.dumps(obj, sort_keys=True, indent=2, allow_nan=False) + "\n").encode())
+
+def file_pin(path):
+    path = Path(path)
+    before = path.stat()
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1048576), b""):
+            h.update(block)
+    after = path.stat()
+    require((before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns, before.st_ctime_ns)
+            == (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns, after.st_ctime_ns),
+            "file changed during hashing")
+    return {"bytes": before.st_size, "sha256": h.hexdigest()}
+
+def budget(phase="setup_science"):
+    if time.monotonic() - START_WALL >= LIMITS[phase]:
+        raise TimeoutError("fixed final chunk deadline: " + phase)
+
+def event(stage, **fields):
+    raw = (json.dumps({"stage": stage, "UTC": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                      **fields}, sort_keys=True, allow_nan=False) + "\n").encode()
+    with (OUT / "EVENTS.jsonl").open("ab") as stream:
+        stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+
+def module_from_bytes(name, raw, path):
+    spec = importlib.util.spec_from_loader(name, loader=None)
+    module = importlib.util.module_from_spec(spec)
+    module.__file__ = str(path)
+    sys.modules[name] = module
+    exec(compile(raw, str(path), "exec"), module.__dict__)
+    return module
+
+def child_run(name, argv):
+    budget()
+    row = {"name": name, "requested": True, "returned": False, "returncode": None}
+    CHILDREN.append(row)
+    event("child_requested", **row)
+    wall, cpu = time.monotonic(), time.process_time()
+    child = None
+    try:
+        with (OUT / (name + ".stdout")).open("xb") as out, (OUT / (name + ".stderr")).open("xb") as err:
+            child = subprocess.Popen(argv, stdout=out, stderr=err, env=os.environ.copy(), start_new_session=True)
+            row["pid"] = child.pid
+            try:
+                rc = child.wait(timeout=max(0.001, START_WALL + LIMITS["setup_science"] - time.monotonic()))
+                row.update(returned=True, returncode=rc)
+            except subprocess.TimeoutExpired:
+                os.killpg(child.pid, signal.SIGKILL)
+                child.wait()
+                row.update(returned=True, returncode=child.returncode, timed_out=True,
+                           work_accounting="Complete retained prefix; missing counters do not mean zero work.")
+                raise
+            finally:
+                if child.poll() is None:
+                    os.killpg(child.pid, signal.SIGKILL)
+                    child.wait()
+        require(rc == 0, name + " nonzero exit " + str(rc))
+    finally:
+        row["wall_seconds"] = time.monotonic() - wall
+        row["parent_CPU_seconds"] = time.process_time() - cpu
+        event("child_terminal_or_prefix", **row)
+
+def unpack():
+    raw = CAPTURED["QUALIFICATION_INPUTS.zip"]
+    require(len(raw) <= LIMITS["archive"], "qualified input ZIP cap")
+    work = OUT / "work"
+    work.mkdir()
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        infos = z.infolist()
+        require(len(infos) <= 128 and sum(i.file_size for i in infos) <= LIMITS["archive"],
+                "qualified ZIP decoded/member caps before CRC")
+        names = [i.filename for i in infos]
+        require(len(names) == len(set(names)), "qualified ZIP duplicate member")
+        for name in names:
+            require(not Path(name).is_absolute() and ".." not in Path(name).parts and "\\" not in name,
+                    "qualified input member path")
+        require(z.testzip() is None, "qualified input ZIP CRC")
+        manifest_raw = z.read("INPUT_MANIFEST.json")
+        require(manifest_raw == CAPTURED["INPUT_MANIFEST.json"]
+                and sha(manifest_raw) == CLOSURE["input_manifest_sha256"], "exact qualified manifest")
+        manifest = parse(manifest_raw)
+        require(set(names) == set(manifest["files"]) | {"INPUT_MANIFEST.json"}, "exact qualified input members")
+        for name in names:
+            budget()
+            raw_member = z.read(name)
+            if name != "INPUT_MANIFEST.json":
+                require(pin(raw_member) == manifest["files"][name], "qualified member pin")
+            save_bytes(work / name, raw_member)
+    return work, manifest
+
+def runtime_gate(actual, expected, native_raw):
+    for key, wanted in expected["required_fields"].items():
+        require(actual[key] == wanted, "actual fixed H runtime: " + key)
+    require(actual["native_files"] == expected["native_files"], "actual native core inventory")
+    require(set(expected["required_CPU_flags"]).issubset(set(actual["cpu"]["flags"].split())), "qualified CPU flags")
+    wanted = {key: expected["all_native_files_manifest"][key] for key in ("bytes", "sha256")}
+    require(pin(native_raw) == wanted and actual["all_native_files_manifest"] == wanted, "full135 native inventory")
+
+def stable_inputs(work, manifest):
+    for name, item in manifest["files"].items():
+        budget()
+        require(file_pin(work / name) == item, "qualified input changed after final work")
+    rows = parse(CAPTURED["NATIVE_FILES.json"])["files"]
+    for row in rows:
+        budget()
+        path = Path(row["path"])
+        require(file_pin(path) == {k: row[k] for k in ("bytes", "sha256")}
+                and str(path.resolve()) == row["resolved_path"], "native identity changed after final work")
+    return len(rows)
+
+def costs():
+    child = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return {"parent_CPU_seconds": time.process_time() - START_CPU,
+            "descendants_CPU_seconds": child.ru_utime + child.ru_stime - CHILD0.ru_utime - CHILD0.ru_stime,
+            "wall_seconds": time.monotonic() - START_WALL,
+            "parent_max_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+            "largest_descendant_rss_kib": child.ru_maxrss,
+            "new_training_steps": 0, "new_LLM_calls": 0, "public_download_bytes": 0,
+            "remote_upload_bytes": 0, "installs": 0, "new_cloud_allocations": 0, "GPU_seconds": 0,
+            "final_model_and_world_counts": "Use scientific progress and endpoint counters; failed missing prefixes are unknown, never zero.",
+            "scope": "Parent from stdlib entry plus all children; nested scientific costs are not additional totals. Original native wall includes interpreter startup."}
+
+def run(closure_sha, index):
+    global OUT, OWNED, SCIENCE_STARTED, SCIENCE_EXIT, CAPTURED, PINS, CLOSURE, CLOSURE_SHA, CHUNK
+    require(sys.executable == PYTHON and sys.flags.isolated == 1
+            and sys.dont_write_bytecode and sys.pycache_prefix == "/dev/null", "fixed isolated interpreter")
+    require(type(index) is int and 0 <= index < 16, "fixed chunk index")
+    for key in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS",
+                "VECLIB_MAXIMUM_THREADS"):
+        require(os.environ.get(key) == "1", "process-local thread cap")
+    raw = bounded(ROOT / "FINAL_CLOSURE.json", cap=1048576)
+    require(sha(raw) == closure_sha, "caller-pinned final closure")
+    closure = parse(raw)
+    require(closure["schema"] == "hepta.babyai.final.execution_closure.v1"
+            and closure["execution_authorized"] is True and closure["backend"] == "H_CPU_FIXED"
+            and closure["git_readback_all_sources_equal"] is True, "final execution remains locked")
+    require(closure["final_design_sha256"] == "298feec3dd3237b7c5b059f13a059ee4038809156890df8a24535563f903996d"
+            and closure["new_training_steps"] == 0 and closure["no_backend_switch_after_first_world"] is True,
+            "fixed scientific scope")
+    require(closure["driver_limits"] == LIMITS, "fixed driver resource budget")
+    expected = closure["native_execution"]
+    require(expected["host"] == "rog" and expected["executable"] == PYTHON
+            and expected["timeout_seconds"] == 600 and expected["cpu_quota_percent"] == 100
+            and expected["memory_max_bytes"] == LIMITS["rss"], "fixed original native resources")
+    for name, item in closure["pinned_files"].items():
+        require(not Path(name).is_absolute() and ".." not in Path(name).parts and "\\" not in name,
+                "captured name")
+        captured = bounded(local_path(item["path"]), item["bytes"])
+        require(pin(captured) == {k: item[k] for k in ("bytes", "sha256")}, "frozen closure input: " + name)
+        CAPTURED[name] = captured
+    require(CAPTURED["final_driver.py"] == Path(__file__).read_bytes(), "executed driver exact source")
+    require(sorted(closure["archived_source_names"]) == sorted(CAPTURED), "all captured inputs archived")
+    PINS, CLOSURE, CLOSURE_SHA, CHUNK = closure["pinned_files"], closure, closure_sha, index
+    (ROOT / "chunks").mkdir(exist_ok=True)
+    OUT = ROOT / "chunks" / ("chunk%02d" % index)
+    OUT.mkdir()
+    OWNED = True
+    save_bytes(OUT / "FINAL_CLOSURE.json", raw)
+    for name, captured in CAPTURED.items():
+        save_bytes(OUT / "FROZEN_SOURCE" / name, captured)
+    kernel = module_from_bytes("final_frozen_kernel_binding", CAPTURED["kernel_binding.py"],
+                               OUT / "FROZEN_SOURCE" / "kernel_binding.py")
+    argv = kernel.expected_args(expected, closure_sha, index)
+    require(sys.orig_argv[0] == PYTHON and sys.orig_argv[1:] == argv,
+            "actual interpreter command equals the frozen original request")
+    # argv is the original full Python argument vector, independently checked against request.json.
+    before = kernel.capture(expected, argv, "driver_before_science")
+    save(OUT / "KERNEL_BEFORE.json", before)
+    save_bytes(OUT / "NATIVE_REQUEST.json", before["request_raw_utf8"].encode())
+    save_bytes(OUT / "NATIVE_LAUNCH.json", before["launch_raw_utf8"].encode())
+    save(OUT / "INTENT.json", {"closure_sha256": closure_sha, "chunk_index": index,
+         "original_job_id": before["job_id"], "original_request_digest": before["request_digest"],
+         "original_launch_nonce": before["launch_nonce"], "new_model_forwards_before_intent": 0,
+         "new_final_worlds_before_intent": 0, "new_training_steps": 0, "automatic_replay": False})
+    work, manifest = unpack()
+    runtime_dir = OUT / "runtime"
+    child_run("RUNTIME_INVENTORY", [PYTHON, "-I", "-B", "-X", "pycache_prefix=/dev/null",
+         str(OUT / "FROZEN_SOURCE" / "runtime_inventory.py"), "--output", str(runtime_dir)])
+    runtime_raw = bounded(runtime_dir / "RUNTIME_IDENTITY.json", cap=1048576)
+    native_raw = bounded(runtime_dir / "NATIVE_FILES.json", cap=1048576)
+    runtime_gate(parse(runtime_raw), parse(CAPTURED["EXPECTED_RUNTIME.json"]), native_raw)
+    seeds = list(range(4200000 + 64*index, 4200000 + 64*(index+1)))
+    save(OUT / "PRE_MODEL_SEAL.json", {"closure_sha256": closure_sha, "chunk_index": index, "seeds": seeds,
+         "profile": closure["fixed_profile"], "runtime_identity_sha256": sha(runtime_raw),
+         "input_manifest_sha256": closure["input_manifest_sha256"], "new_final_worlds_before_seal": 0,
+         "new_model_forwards_before_seal": 0, "new_training_steps": 0,
+         "original_kernel_binding_sha256": file_pin(OUT / "KERNEL_BEFORE.json")["sha256"]})
+    SCIENCE_STARTED = True
+    try:
+        child_run("SCIENCE", [PYTHON, "-I", "-B", "-X", "pycache_prefix=/dev/null",
+             str(OUT / "FROZEN_SOURCE" / "final_worker.py"), "--root", str(work),
+             "--captured-root", str(OUT / "FROZEN_SOURCE"), "--inventory", str(runtime_dir / "RUNTIME_IDENTITY.json"),
+             "--closure", str(OUT / "FINAL_CLOSURE.json"), "--closure-sha256", closure_sha,
+             "--chunk-index", str(index), "--deadline-monotonic", str(START_WALL + LIMITS["setup_science"])])
+    finally:
+        if CHILDREN and CHILDREN[-1]["name"] == "SCIENCE":
+            SCIENCE_EXIT = CHILDREN[-1]["returncode"]
+        after = kernel.capture(expected, argv, "driver_after_science")
+        save(OUT / "KERNEL_AFTER.json", after)
+        kernel.same_binding(before, after)
+    result = parse(bounded(work / "output" / "RESULT.json", cap=1048576))
+    require(result["status"] == "complete" and result["all_15_labels_complete"] is True
+            and result["chunk_index"] == index and result["closure_sha256"] == closure_sha
+            and result["new_training_steps"] == 0 and result["actual_final_episode_instances"] == 1408,
+            "complete fixed final chunk")
+    count = stable_inputs(work, manifest)
+    event("all_inputs_stable_after_science", native_files=count)
+    require(max(costs()["parent_max_rss_kib"], costs()["largest_descendant_rss_kib"]) * 1024 <= LIMITS["rss"],
+            "posthoc observed-RSS acceptance ceiling")
+    return {"status": "final_chunk_complete", "chunk_index": index, "all15_complete": True,
+            "scientific_result": file_pin(work / "output" / "RESULT.json"),
+            "runtime_identity_sha256": sha(runtime_raw), "input_manifest_sha256": closure["input_manifest_sha256"]}
+
+def package(outcome, error):
+    budget("whole")
+    source_errors = []
+    for name, item in PINS.items():
+        expected = {k: item[k] for k in ("bytes", "sha256")}
+        try:
+            current = file_pin(local_path(item["path"]))
+            if current != expected:
+                source_errors.append({"name": name, "expected": expected, "actual": current})
+        except BaseException as exc:
+            source_errors.append({"name": name, "exception_type": type(exc).__name__})
+        require(file_pin(OUT / "FROZEN_SOURCE" / name) == expected, "initial captured source changed")
+    save(OUT / "SOURCE_STABILITY.json", {"all_source_files_unchanged": not source_errors,
+         "source_errors": source_errors, "archived_source": "Exact bytes captured before this chunk."})
+    if source_errors:
+        outcome = {**outcome, "status": "final_chunk_incomplete", "source_identity_failure": True}
+        if error is None:
+            error = {"type": "SourceIdentityChanged", "source_errors": source_errors}
+    receipt = {"schema": "hepta.babyai.final.h_chunk.receipt.v1", "closure_sha256": CLOSURE_SHA,
+        "chunk_index": CHUNK, "outcome": outcome, "error": error, "science_started": SCIENCE_STARTED,
+        "science_exit_code": SCIENCE_EXIT, "children": CHILDREN, "cost": costs(),
+        "automatic_replay": False, "failed_prefix_not_zero_work": True}
+    save(OUT / "H_RECEIPT.json", receipt)
+    included = []
+    for path in sorted(OUT.rglob("*")):
+        if not path.is_file() or path.name in ("FINAL_EVIDENCE.zip", "PACK_RECEIPT.json", "MANIFEST.json"):
+            continue
+        rel = path.relative_to(OUT)
+        if "__pycache__" in rel.parts or (rel.parts[0] == "work" and rel.parts[1] != "output"):
+            continue
+        included.append({"path": rel.as_posix(), **file_pin(path)})
+    require(len(included) < 512, "evidence member cap")
+    save(OUT / "MANIFEST.json", {"schema": "hepta-artifact-manifest-v1", "files": included})
+    rows = included + [{"path": "MANIFEST.json", **file_pin(OUT / "MANIFEST.json")}]
+    total = sum(row["bytes"] for row in rows)
+    require(total <= LIMITS["uncompressed"], "uncompressed evidence cap; prefix preserved")
+    start_wall, start_cpu = time.monotonic(), time.process_time()
+    target = OUT / "FINAL_EVIDENCE.zip"
+    with zipfile.ZipFile(target, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        for row in rows:
+            budget("whole")
+            path = OUT / row["path"]
+            require(file_pin(path) == {k: row[k] for k in ("bytes", "sha256")}, "member stable before compression")
+            z.write(path, row["path"])
+    require(target.stat().st_size <= LIMITS["archive"], "compressed cap; oversized artifact preserved")
+    with zipfile.ZipFile(target) as z:
+        infos = z.infolist()
+        require(len(infos) == len(rows) and sum(i.file_size for i in infos) == total,
+                "readback declared decoded extent")
+        require(z.testzip() is None and set(z.namelist()) == {row["path"] for row in rows},
+                "complete archive CRC and member set")
+        for row in rows:
+            budget("whole")
+            require(pin(z.read(row["path"])) == {k: row[k] for k in ("bytes", "sha256")}, "member readback")
+    budget("whole")
+    rss_ok = max(costs()["parent_max_rss_kib"], costs()["largest_descendant_rss_kib"]) * 1024 <= LIMITS["rss"]
+    packed = {"archive": file_pin(target), "members": len(rows), "uncompressed_bytes": total,
+        "complete_member_readback": True, "science_status": outcome.get("status"),
+        "posthoc_RSS_acceptance": rss_ok, "pack_CPU_seconds": time.process_time() - start_cpu,
+        "pack_wall_seconds": time.monotonic() - start_wall, "whole_cost": costs(),
+        "archive_contains_private_provider_lineage": True}
+    save(OUT / "PACK_RECEIPT.json", packed)
+    require(rss_ok, "post-package observed-RSS ceiling")
+    print(json.dumps(packed, sort_keys=True), flush=True)
+    return error is None and not source_errors and outcome.get("status") == "final_chunk_complete"
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--closure-sha256", required=True)
+    parser.add_argument("--chunk-index", required=True, type=int)
+    args = parser.parse_args()
+    outcome, error = {"status": "final_chunk_incomplete"}, None
+    try:
+        outcome = run(args.closure_sha256, args.chunk_index)
+    except BaseException as exc:
+        error = {"type": type(exc).__name__, "message": str(exc)[:2000],
+                 "science_started": SCIENCE_STARTED, "science_exit_code": SCIENCE_EXIT,
+                 "children": CHILDREN, "cost": costs()}
+        if OWNED:
+            save(OUT / "FAILURE.json", error)
+        else:
+            print(json.dumps({"status": "pre_ownership_failure", "error": error}, sort_keys=True), flush=True)
+            raise
+    try:
+        accepted = package(outcome, error)
+    except BaseException as exc:
+        save(OUT / "PACK_FAILURE.json", {"type": type(exc).__name__, "message": str(exc)[:2000],
+             "cost": costs(), "all_scientific_prefix_preserved": True})
+        raise
+    if not accepted:
+        raise SystemExit(2)
+
+if __name__ == "__main__":
+    main()

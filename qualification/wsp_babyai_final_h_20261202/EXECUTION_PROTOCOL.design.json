@@ -1,0 +1,189 @@
+{
+  "schema": "hepta.babyai.final.fixed_H_execution_design.v1",
+  "status": "DESIGN_ONLY_FINAL_WORLDS_LOCKED",
+  "execution_authorized": false,
+  "original_scientific_design": {
+    "path": "final_comparison_design_v2/PROTOCOL.design.json",
+    "bytes": 25050,
+    "sha256": "298feec3dd3237b7c5b059f13a059ee4038809156890df8a24535563f903996d"
+  },
+  "scope": "One complete fixed suite. This protocol prepares code and zero-model fixtures; only a separate root-reviewed SHA-pinned FINAL_CLOSURE with execution_authorized=true unlocks final worlds.",
+  "backend": {
+    "name": "H_CPU_FIXED",
+    "host": "rog",
+    "interpreter": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/bin/python",
+    "selection_reason": "The two recorded Colab input/control paths were unavailable before any final result. All15 endpoints stay on the already qualified H single-row profile. No backend ranking by model score.",
+    "qualified_source_freeze_sha256": "ad65b7eac2c106445b0943d2ec646a295d99fe595a825dea2669e941629175fe",
+    "qualification_result_sha256": "42a4b6d3b22690122e33c541193f8f7fffcc2dafa4d96fc289242c2be8a106fb",
+    "qualification_original_job": "1a235c5356b-50d7-2892",
+    "qualification_pre_model_seal_sha256": "2d795556c264f804c565983cd95850df11aa5b919b105a6cbfc7aec79a138b2b",
+    "qualified_runtime_contract_sha256": "4313b344396deb3e0707e5997b9f39b12509f0156da85b72ba2bc84b572ed6bd",
+    "native_files_sha256": "edac1ab6e71e8e3f9ddc287ab2759bce7b09aed9111c43a24cc621f84a1bb2df",
+    "native_files": 135,
+    "required_actual_inventory_each_chunk": true,
+    "required_native_rehash_in_actual_worker_and_after_science": true,
+    "versions": {
+      "python": "3.12.3",
+      "numpy": "2.1.3",
+      "torch": "2.11.0+cpu",
+      "gymnasium": "1.4.0",
+      "minigrid": "3.2.0"
+    },
+    "numeric_profile": {
+      "batch_size": 1,
+      "BLAS_threads": 1,
+      "Torch_threads": 1,
+      "Torch_interop_threads": 1,
+      "rounding": "FE_TONEAREST",
+      "MKLDNN": false,
+      "deterministic_algorithms": true,
+      "CPU_fp16_reduced_precision_reduction": false
+    },
+    "no_old_dynamic_batch_parity_inheritance": true,
+    "no_backend_switch_after_first_world": true
+  },
+  "endpoints": {
+    "declarations_sha256": "a2518b8ba9a22d388eaca32dfd0f6d452855bca2abe4d7c0447b3b87aa499f7d",
+    "ordered_labels": [
+      "base",
+      "published_recompiled_native",
+      "external_wrapper_v2_goto",
+      "original101_bc_emb_head",
+      "original101_f1_full",
+      "original101_ft_full_lwf",
+      "same_rule_bc_emb_head",
+      "same_rule_f1_full",
+      "same_rule_ft_full_lwf",
+      "fc_only_torch_f32",
+      "fc_only_torch_f16",
+      "published_torch_f32",
+      "published_torch_f16",
+      "gauge_only_torch_f32",
+      "gauge_only_torch_f16"
+    ],
+    "unique_policies": 11,
+    "aliases": {
+      "original101_f1_full": "base",
+      "original101_ft_full_lwf": "base",
+      "same_rule_f1_full": "base",
+      "same_rule_ft_full_lwf": "base"
+    },
+    "causal_controls_permanently_not_promotable": [
+      "published_torch_f32",
+      "published_torch_f16",
+      "gauge_only_torch_f32",
+      "gauge_only_torch_f16"
+    ]
+  },
+  "selection": {
+    "six_selection_lineage_sha256": "502e8e46e9ea95e33ddb23d35c38375bebc9bd639102c749837c0d98731dc423",
+    "six_complete_provider_closure_sha256": "17091da10250c6ce04029b3bb108330703a21a15677ddad6c2f37cec1b3686a2",
+    "new_selection": false,
+    "new_parameter_edits": 0,
+    "new_training_steps": 0,
+    "information_budget": "Original101 and explicit-rule training families used different information. Final comparisons do not claim matched information or compute across these two groups."
+  },
+  "evaluation": {
+    "seed_first": 4200000,
+    "seed_last": 4201023,
+    "seeds": 1024,
+    "missions": [
+      "old",
+      "new"
+    ],
+    "chunks": 16,
+    "seeds_per_chunk": 64,
+    "chunk_rule": "chunk i contains range(4200000+64*i,4200000+64*(i+1)); order i=0..15. File chunking never forms a model batch.",
+    "model_and_episode_lifecycle": "Each unique endpoint: construct, validate exact loaded parameter/RNG state against qualification, independently make/reset/step/close each mission/seed, seal state, remove hooks, release. No extra probe or bridge worlds.",
+    "actual_episode_instances_complete": 22528,
+    "label_episode_slots_complete": 30720,
+    "model_constructors_complete": 96,
+    "max_full_model_requested_rows": 1441792,
+    "max_LayerNorm_diagnostic_calls": 786432,
+    "nonfinite_policy": "Real frozen-model parameter cast or module/model/native nonfinite causes that seed's failure with all fields and attempted work retained. Diagnostic-cache, shape, environment, runtime and infrastructure failures abort the entire inferential suite. No dropped seeds.",
+    "model_state": "All six source NPZ files exactly pinned;20 finite stored F32 tensors/1,151,799 words each. Actual Half casts may be nonfinite only for causal controls. No weights, dtype, epsilon, wrapper or model profile selected after qualification/final."
+  },
+  "statistics": {
+    "pure_core_sha256": "8c2becf57b5905b3cb156747cc4ffdfe18eab9766b1f3bb24ac38ca06832add5",
+    "K": 10,
+    "retention_family_alpha": "1/40",
+    "retention_each_alpha": "1/400",
+    "conditional_break_target": "3/500",
+    "retention_definition": "B breaks among N baseline-old successes; exact one-sided Clopper-Pearson upper bound <=3/500, equivalently BinomialCDF(N,B,3/500)<=1/400.",
+    "M": 31,
+    "quality_family_alpha": "1/40",
+    "quality": "Two-sided exact McNemar for all31 fixed labelled pairs, then full-family Holm; duplicate numerical policies do not reduce the31 labels.",
+    "joint_FWER_upper_bound": "1/20",
+    "inferential_scope": "The fixed1024-suite scores are deterministic. Future-distribution CP and McNemar interpretations require the pseudorandom seed generator to approximate independent identically distributed tasks, plus the hypotheses of those tests. No claim that old/new missions form2048 independent samples.",
+    "no_partial_inferential_result": true
+  },
+  "resources": {
+    "per_original_chunk": {
+      "native_timeout_seconds": 600,
+      "cooperative_seconds": 560,
+      "setup_and_science_seconds": 480,
+      "pack_reserve_seconds": 80,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 8589934592,
+      "posthoc_observed_RSS_acceptance_ceiling_bytes": 8589934592
+    },
+    "max_concurrent_chunks": 2,
+    "total_native_wall_budget_seconds": 9600,
+    "total_requested_CPU_quota_seconds_upper_bound": 9600,
+    "max_concurrent_requested_memory_bytes": 17179869184,
+    "archive_per_chunk_bytes": 67108864,
+    "decoded_archive_per_chunk_bytes": 100663296,
+    "archive_member_cap": 512,
+    "aggregate_archive_upper_bound_bytes": 1073741824,
+    "no_GPU": true,
+    "no_new_cloud_allocations": true,
+    "no_network_download_or_install": true,
+    "no_input_transport_changes": true,
+    "cost_scope": "All imports, full native hash sweeps, construction, successful/failed model calls, partial LayerNorm cache calls, environment make/reset/step/close, source capture, package readback and failure prefixes count. Parent+descendant CPU is the total; nested worker CPU is descriptive, not additive. Neither cgroup quota nor wall budget is reported as actual consumed CPU."
+  },
+  "native_evidence": {
+    "request_keys": [
+      "wsp3fa-babyai-final-hcpu-20261202-chunk00-v1",
+      "wsp3fa-babyai-final-hcpu-20261202-chunk01-v1",
+      "wsp3fa-babyai-final-hcpu-20261202-chunk02-v1",
+      "wsp3fa-babyai-final-hcpu-20261202-chunk03-v1",
+      "wsp3fa-babyai-final-hcpu-20261202-chunk04-v1",
+      "wsp3fa-babyai-final-hcpu-20261202-chunk05-v1",
+      "wsp3fa-babyai-final-hcpu-20261202-chunk06-v1",
+      "wsp3fa-babyai-final-hcpu-20261202-chunk07-v1",
+      "wsp3fa-babyai-final-hcpu-20261202-chunk08-v1",
+      "wsp3fa-babyai-final-hcpu-20261202-chunk09-v1",
+      "wsp3fa-babyai-final-hcpu-20261202-chunk10-v1",
+      "wsp3fa-babyai-final-hcpu-20261202-chunk11-v1",
+      "wsp3fa-babyai-final-hcpu-20261202-chunk12-v1",
+      "wsp3fa-babyai-final-hcpu-20261202-chunk13-v1",
+      "wsp3fa-babyai-final-hcpu-20261202-chunk14-v1",
+      "wsp3fa-babyai-final-hcpu-20261202-chunk15-v1"
+    ],
+    "ack_loss_recovery": "original_unknown_plus_kernel_launch_and_durable_terminal_v1",
+    "normal_path": "Retain original successful start ACK, exact request/launch, four actual-kernel snapshots and original official durable terminal status.",
+    "unknown_path": "Retain the original launch_unknown response unchanged and never replay it. Accept recovered execution evidence only when the same original job/request_digest/launch_nonce joins the original native request, actual unit CPU/memory snapshots, original persisted systemd launch file and official succeeded/exit0 durable terminal. Original UNKNOWN remains explicitly labelled.",
+    "actual_kernel_chain": [
+      "driver_before_science",
+      "worker_before_worlds",
+      "worker_after_worlds",
+      "driver_after_science"
+    ],
+    "kernel_binding": "Actual /proc/self/cgroup must select the original hepta-runtime-job-ID.service under the pinned unified host-root cgroup2 mount. cpu.max and memory.max match the frozen100%/8GiB resources; all four snapshots match boot/unit/request/nonce and ordered driver/child PID lifecycle.",
+    "native_launch_schema": "Persisted launch.json is exactly backend/systemd, launcher_pid/null, unit. It has no ACK ok field and carries no nonce or digest; those are taken from original request/status.",
+    "native_file_metadata": "Official H file_info of original request.json and launch.json must match each captured raw SHA/size, POSIX metadata and version token. File existence alone never certifies hard limits.",
+    "source_trust_boundary": "The frozen driver executed under the official supervisor records kernel facts. This is an authenticated operational evidence chain, not a cryptographic hardware attestation or independent CPU-instruction trace.",
+    "collection": "All16 exact original jobs, complete native logs, complete manifests and full archive member readbacks required before statistics. An unrecovered UNKNOWN or failed/incomplete chunk makes the suite UNPROVEN.",
+    "no_detached_fallback_claim": "Actual native jobs.rs forbids detached fallback whenever CPU or memory limits are present; no control setting is modified."
+  },
+  "dispatch": {
+    "order": "Fixed waves[0,1],[2,3],...,[14,15], at most two original tasks. Begin next wave only after current originals are durably terminal and evidence-preserving receipts are obtained; this rule does not read or select by model scores.",
+    "on_unknown": "Read only the same original identity. Do not change keys, request payload, source, runtime or seed partition. If the predeclared evidence chain cannot be recovered, stop new dispatch; retain any already running original task until its bounded terminal.",
+    "on_failure": "Stop new dispatch and preserve complete/partial evidence; already running tasks remain within original bounds. No resubmission, replacement, score-based early stopping, reordered seeds or edited protocol after first world.",
+    "release": "H creates no new cloud runtime. Native systemd units are transient; original retained job metadata stays available for collection."
+  },
+  "zero_model_preflight": {
+    "allowed": "Source AST/standard formatter dispatch, bounded file/schema fixtures and one distinct cgroup metadata probe. No Torch/NumPy model imports, no environment creation, no weights interpreted, no training and no final world.",
+    "precondition_for_final": "Source/Git full readback, all15 independent artifact audit closure, actual kernel metadata probe, rejection fixtures and complete private FINAL_CLOSURE must pass, then root explicitly unlocks final."
+  }
+}
