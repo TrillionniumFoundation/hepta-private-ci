@@ -256,24 +256,26 @@ fn validate_request<D>(
     if request.generation != owner.generation {
         return Err(SharedEncoderError::GenerationMismatch);
     }
-    if request.input_features_q24.is_empty() {
+    validate_input_features(&request.input_features_q24)?;
+    if canonical_shared_encoder_input_digest_v1(&request.input_features_q24) != request.input_digest
+    {
+        return Err(SharedEncoderError::InputDigestMismatch);
+    }
+    Ok(())
+}
+
+pub(crate) fn validate_input_features(values: &[i64]) -> Result<(), SharedEncoderError> {
+    if values.is_empty() {
         return Err(SharedEncoderError::EmptyInput);
     }
-    if request.input_features_q24.len() > MAX_SHARED_ENCODER_FEATURES_V1 {
-        return Err(SharedEncoderError::InputLimitExceeded(
-            request.input_features_q24.len(),
-        ));
+    if values.len() > MAX_SHARED_ENCODER_FEATURES_V1 {
+        return Err(SharedEncoderError::InputLimitExceeded(values.len()));
     }
-    if request
-        .input_features_q24
+    if values
         .iter()
         .any(|value| !(-MAX_SHARED_FEATURE_Q24..=MAX_SHARED_FEATURE_Q24).contains(value))
     {
         return Err(SharedEncoderError::InputRangeViolation);
-    }
-    if canonical_shared_encoder_input_digest_v1(&request.input_features_q24) != request.input_digest
-    {
-        return Err(SharedEncoderError::InputDigestMismatch);
     }
     Ok(())
 }

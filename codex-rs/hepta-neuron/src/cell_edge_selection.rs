@@ -18,6 +18,8 @@ use crate::CellEdgeTrainingRowV1;
 use crate::CellHeadArtifactV1;
 use crate::CellHeadFitSampleV1;
 use crate::CellHeadV1;
+use crate::MAX_CELL_HEAD_ARTIFACT_BYTES_V1;
+use crate::MAX_CELL_HEAD_Q24_V1;
 use crate::SharedEncoderDriver;
 use crate::SharedEncoderError;
 use crate::SharedEncoderOwnerV1;
@@ -25,6 +27,7 @@ use crate::SharedEncoderRequestV1;
 use crate::canonical_cell_head_digest_v1;
 use crate::canonical_shared_encoder_input_digest_v1;
 use crate::fit_cell_head_ridge;
+use crate::shared_encoder::validate_input_features;
 
 /// Uses original FP64 ridge and actual Q24 inference on the training rows.
 /// This is a conditional training objective, not held-out performance. Each
@@ -110,6 +113,30 @@ fn attempt<D: SharedEncoderDriver>(
         }
         if rows.is_empty() || rows.len() > 256 {
             return Err(CellEdgeSelectionError::Rows);
+        }
+        // Reject the complete borrowed payload before a factory, a physical
+        // forward, hashing or copying. A malformed late row must not consume
+        // earlier rows' model work, and caller-sized vectors stay borrowed.
+        for (index, row) in rows.iter().enumerate() {
+            if row.row_id.is_zero()
+                || row.source_digest.is_zero()
+                || row.targets_q24.len() != parent.action_width() + 1
+                || row
+                    .targets_q24
+                    .iter()
+                    .any(|value| !(-MAX_CELL_HEAD_Q24_V1..=MAX_CELL_HEAD_Q24_V1).contains(value))
+                || rows[..index].iter().any(|prior| prior.row_id == row.row_id)
+            {
+                return Err(CellEdgeSelectionError::Rows);
+            }
+            validate_input_features(&row.input_q24).map_err(CellEdgeSelectionError::Encoder)?;
+        }
+        if topology == CellEdgeTopologyV1::Relu
+            && upstream_artifact.len() > MAX_CELL_HEAD_ARTIFACT_BYTES_V1
+        {
+            return Err(CellEdgeSelectionError::Source(
+                crate::CellEdgeError::Artifact,
+            ));
         }
         let base = base_factory().map_err(CellEdgeSelectionError::Encoder)?;
         let source = match topology {
