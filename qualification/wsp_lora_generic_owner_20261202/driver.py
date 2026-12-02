@@ -307,6 +307,7 @@ def main():
             "quality_improvement_claimed":False,"active_model_pointer_changed":False,
             "production_eligible":False,"maximum_native_processes":3,
             "maximum_candidate_publications":1,"single_tensor_element_budget":2,
+            "process_count_scope":"Three direct driver Popen calls; native bounded parser workers, if spawned internally, are not independently counted. Descendant wait-accounted CPU is included in child_cpu_seconds.",
             "budget_scope":"one candidate patch of two F32 elements plus its exact inverse",
             "timing_scope":"wall after time import; CPU after stdlib imports; excludes startup/final serialization"}
     frozen_inputs={};frozen_sources={};expected_sources={};binding=None;error=None

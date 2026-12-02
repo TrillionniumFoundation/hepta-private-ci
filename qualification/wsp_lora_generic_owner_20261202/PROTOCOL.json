@@ -50,5 +50,6 @@
   "failure_policy": "Preserve every started prefix and stop; no second nudge, no candidate reattempt, no fallback model",
   "input_activation_model_scope": "Actual saved LoRA bytes only. Full base network and calibration behavior unexecuted.",
   "same_frozen_source_pre_and_post": true,
-  "source_drift_fails_overall": true
+  "source_drift_fails_overall": true,
+  "process_count_scope": "Three direct driver Popen calls; native bounded parser workers, if spawned internally, are not independently counted. Descendant wait-accounted CPU is included in child_cpu_seconds."
 }
