@@ -279,6 +279,7 @@ pub use shared_encoder::SharedEncoderRequestV1;
 pub use shared_encoder::SharedFeatureBatchV1;
 pub use shared_encoder::canonical_shared_encoder_feature_digest_v1;
 pub use shared_encoder::canonical_shared_encoder_input_digest_v1;
+pub use shared_encoder::canonical_shared_encoder_space_digest_v1;
 pub use sparse::InhibitoryEdge;
 pub use sparse::SparseCheckpoint;
 pub use sparse::SparseConfig;

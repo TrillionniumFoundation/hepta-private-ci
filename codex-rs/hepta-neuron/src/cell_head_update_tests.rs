@@ -54,6 +54,8 @@ struct Fixture {
 
 impl Fixture {
     fn new() -> TestResult<Self> {
+        let mut definition = definition();
+        let feature_space = canonical_shared_encoder_space_digest_v1(&definition.runtime)?;
         let cell = id("cell");
         let generation = Generation::new(1)?;
         let weights = vec![0; 6];
@@ -61,7 +63,7 @@ impl Fixture {
         let digest = canonical_cell_head_digest_v1(
             &cell,
             generation,
-            d("encoder"),
+            feature_space,
             /*input_width*/ 2,
             /*action_width*/ 1,
             &weights,
@@ -71,7 +73,7 @@ impl Fixture {
         let parent = CellHeadArtifactV1::from_head(CellHeadV1::new(
             cell,
             generation,
-            d("encoder"),
+            feature_space,
             digest,
             /*input_width*/ 2,
             /*action_width*/ 1,
@@ -79,7 +81,6 @@ impl Fixture {
             bias,
             /*abstain_threshold_q24*/ Q,
         )?);
-        let mut definition = definition();
         definition.native.model_digest = digest;
         definition.runtime.head_digest = digest;
         definition.runtime.weights_digest = Digest32::of_bytes(&parent.to_bytes()?);
@@ -166,6 +167,69 @@ impl Fixture {
 }
 
 #[test]
+fn dense_update_rejects_changed_feature_context_before_fit() -> TestResult {
+    let mut f = Fixture::new()?;
+    f.definition.runtime.preprocessor_digest = d("another-feature-coordinate-system");
+    f.definition.semantic_digest()?;
+    assert!(matches!(
+        CellHeadUpdateLearnerV1::new(&f.definition, &f.parent, &f.data, &f.plan),
+        Err(CellExecutionError::IncompatibleBundle)
+    ));
+    Ok(())
+}
+
+#[test]
+fn dense_update_rejects_other_context_in_training_and_retention() -> TestResult {
+    let mut refused = Vec::new();
+    for placement in ["training", "parent retention", "candidate retention"] {
+        let mut f = Fixture::new()?;
+        let mut runtime = f.definition.runtime.clone();
+        runtime.preprocessor_digest = d("same-values-with-different-coordinate-contract");
+        let source = match placement {
+            "training" => &f.data.training[0].features,
+            "parent retention" => &f.data.retention[0].parent_features,
+            "candidate retention" => &f.data.retention[0].candidate_features,
+            _ => unreachable!(),
+        };
+        runtime.generation = source.generation();
+        let mut owner = SharedEncoderOwnerV1::from_runtime_config(&runtime, IdentityEncoder)?;
+        let request = SharedEncoderRequestV1 {
+            request_id: id("different-context-same-values"),
+            generation: runtime.generation,
+            encoder_digest: owner.encoder_digest(),
+            input_digest: source.input_digest(),
+            input_features_q24: source.feature_vector_q24().to_vec(),
+        };
+        let batch =
+            owner.encode_for_cells(&request, std::slice::from_ref(f.parent.head().cell_id()))?;
+        assert_eq!(batch.feature_vector_q24(), source.feature_vector_q24());
+        assert_eq!(batch.feature_digest(), source.feature_digest());
+        match placement {
+            "training" => f.data.training[0].features = batch,
+            "parent retention" => f.data.retention[0].parent_features = batch,
+            "candidate retention" => f.data.retention[0].candidate_features = batch,
+            _ => unreachable!(),
+        }
+        refused.push((
+            placement,
+            matches!(
+                CellHeadUpdateLearnerV1::new(&f.definition, &f.parent, &f.data, &f.plan),
+                Err(CellExecutionError::InvalidInput)
+            ),
+        ));
+    }
+    assert_eq!(
+        refused,
+        vec![
+            ("training", true),
+            ("parent retention", true),
+            ("candidate retention", true)
+        ]
+    );
+    Ok(())
+}
+
+#[test]
 fn dense_update_uses_real_owner_trait_and_cold_candidate_without_changing_parent() -> TestResult {
     let f = Fixture::new()?;
     let original = f.parent.to_bytes()?;
@@ -191,14 +255,33 @@ fn dense_update_uses_real_owner_trait_and_cold_candidate_without_changing_parent
         .to_bytes()?;
     let loaded = CellHeadArtifactV1::from_bytes(&bytes)?;
     assert_eq!(
+        loaded.head().encoder_digest(),
+        canonical_shared_encoder_space_digest_v1(&f.definition.runtime)?
+    );
+    assert_eq!(
         candidate.candidate_artifact_digest,
         Digest32::of_bytes(&bytes)
     );
     assert_eq!(candidate.authority, AuthorityPosture::DENY_ALL);
     assert_eq!(candidate.candidate_generation, loaded.head().generation());
     assert_ne!(loaded.head().head_digest(), f.parent.head().head_digest());
+    let mut restored_runtime = f.definition.runtime.clone();
+    restored_runtime.generation = loaded.head().generation();
+    let mut restored_encoder =
+        SharedEncoderOwnerV1::from_runtime_config(&restored_runtime, IdentityEncoder)?;
     for row in &f.data.retention {
         let output = loaded.head().evaluate(&row.candidate_features)?;
+        let restored_features = restored_encoder.encode_for_cells(
+            &SharedEncoderRequestV1 {
+                request_id: id("cold-feature-context"),
+                generation: restored_runtime.generation,
+                encoder_digest: restored_encoder.encoder_digest(),
+                input_digest: row.candidate_features.input_digest(),
+                input_features_q24: row.candidate_features.feature_vector_q24().to_vec(),
+            },
+            std::slice::from_ref(loaded.head().cell_id()),
+        )?;
+        assert_eq!(loaded.head().evaluate(&restored_features)?, output);
         assert!(output.action_logits_q24[0].abs_diff(row.targets_q24[0]) <= 8);
         assert!(output.value_q24.abs_diff(row.targets_q24[1]) <= 8);
         assert_eq!((output.uncertainty_q24, output.abstain), (Q / 2, false));
