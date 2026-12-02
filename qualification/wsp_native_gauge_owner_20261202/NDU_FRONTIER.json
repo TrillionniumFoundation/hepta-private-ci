@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.weight.ndu-conditional-frontier.v1",
+  "source_result_sha256": "471b2a45d91328af45422b6affbd69a4c4c5da7272258ebc37d0f1c3e5ab3be4",
+  "new_model_forward_calls": 0,
+  "new_timing_benchmarks": 0,
+  "mean_gross_enclosure": {
+    "hi": 0.00418491508885117,
+    "lo": 0.004184915088795463
+  },
+  "tau": 9.5367431640625e-07,
+  "tau_exact": "1/1048576",
+  "extra_head_calls_expected_range": [
+    1,
+    7
+  ],
+  "normalized_expected_visits_point_estimate": null,
+  "c_edit_assumption_for_numeric_illustration": 0,
+  "c_edit_independently_calibrated": false,
+  "kappa_units": "same additive utility domain per extra-head decision; no measured physical-to-utility mapping supplied",
+  "exact_sufficient_kappa_threshold_c0": "2411889544599093/4035225266123964416",
+  "downward_f64_sufficient_threshold_c0": 0.000597708773497008,
+  "strict_inequality_required": true,
+  "necessary_threshold_c0": 0.004183961414534764,
+  "general_sufficient": "kappa < (G_L - tau - c_edit) / 7, with kappa>=0 and c_edit>=0",
+  "exact_if_expected_visits_known": "G_L - kappa * E[N] - c_edit > tau",
+  "all_state_net_positive_cost_blocker": true,
+  "exact_zero_gross_roots": 125,
+  "fixed_aggregate_improvement_not_ruled_out": true,
+  "NDU_profile_or_calibration_qualified": false
+}
