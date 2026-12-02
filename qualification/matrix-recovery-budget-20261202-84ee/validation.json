@@ -1,0 +1,42 @@
+{
+  "base_commit": "ca038cae022d5371b6ee0a44c333d221d03c002c",
+  "branch": "fix/matrix-recovery-budget-test-20261202-84ee",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+  "original_ci": {
+    "source_head": "6ab415dda720669be2446471d6aaea565f19271c",
+    "source_blob": "0e049d4be36e124f307077c694da232d66a53c78",
+    "run": 46804013709,
+    "job": 143204208176,
+    "result": "33 passed, 1 failed in the Windows Matrix package",
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/46804013709/job/143204208176"
+  },
+  "initial_local_build": {
+    "job": "1a2351a0f46-50d7-1ce9",
+    "exit_code": 101,
+    "reason": "Original docs/modules/MODULES.json compile-time fixture omitted by sparse checkout; no product assertion was reached."
+  },
+  "native_tests": {
+    "job": "1a2353b477e-50d7-1f23",
+    "command": "just test -p codex-hepta-matrixd --test-threads 4",
+    "exit_code": 0,
+    "passed": 43,
+    "skipped": 0,
+    "test_seconds": 12.507
+  },
+  "final_fix_fmt": {
+    "job": "1a23544fa5b-50d7-1fa5",
+    "commands": [
+      "just fix -p codex-hepta-matrixd",
+      "just fmt",
+      "git diff --check"
+    ],
+    "exit_code": 0,
+    "warnings_retained": true,
+    "tests_rerun_afterwards": false
+  },
+  "scope": "Default Linux package only. No new Windows or real-synapse-e2e qualification is asserted.",
+  "toolchain_query_cwd": "codex-rs",
+  "pinned_toolchain": "[toolchain]\nchannel = \"1.96.0\"\ncomponents = [\"clippy\", \"rustfmt\", \"rust-src\"]\n"
+}
