@@ -91,6 +91,7 @@ pub struct AgentdConfig {
     plasticity_bootstrap: Option<crate::PlasticityRuntimeBootstrapV1>,
     shared_terminal_bootstrap: Option<crate::SharedTerminalRuntimeBootstrapV1>,
     cell_evidence_bootstrap: Option<crate::AgentdCellEvidenceBootstrapV1>,
+    cell_circuit_bootstrap: Option<crate::AgentdCellCircuitBootstrapV1>,
     intuition_policy_host: Option<std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>>,
     intelligence_product_runner: Option<std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     intelligence_invocation_provider:
@@ -216,6 +217,7 @@ impl AgentdConfig {
             plasticity_bootstrap: None,
             shared_terminal_bootstrap: None,
             cell_evidence_bootstrap: None,
+            cell_circuit_bootstrap: None,
             intuition_policy_host: None,
             intelligence_product_runner: None,
             intelligence_invocation_provider: None,
@@ -520,6 +522,28 @@ impl AgentdConfig {
         &mut self,
     ) -> Option<crate::AgentdCellEvidenceBootstrapV1> {
         self.cell_evidence_bootstrap.take()
+    }
+
+    /// Own a fixed Cell action head and its Circuit computations in this host.
+    /// The actual source evidence owner must be configured before this owner.
+    pub fn with_cell_circuit_runtime(
+        mut self,
+        bootstrap: crate::AgentdCellCircuitBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        bootstrap.require_identity(&self.identity)?;
+        if self.cell_evidence_bootstrap.is_none() || self.cell_circuit_bootstrap.is_some() {
+            return Err(AgentdError::Invalid(
+                "Cell Circuit requires one configured Cell evidence owner".into(),
+            ));
+        }
+        self.cell_circuit_bootstrap = Some(bootstrap);
+        Ok(self)
+    }
+
+    pub(crate) fn take_cell_circuit_runtime(
+        &mut self,
+    ) -> Option<crate::AgentdCellCircuitBootstrapV1> {
+        self.cell_circuit_bootstrap.take()
     }
 
     /// Attach the authenticated current intuition-policy product caller.

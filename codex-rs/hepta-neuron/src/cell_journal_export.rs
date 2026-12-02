@@ -29,6 +29,17 @@ pub struct CellWitnessedCheckpointV1 {
     pub receipt: CellDecisionReceiptV1,
 }
 
+impl CellWitnessedCheckpointV1 {
+    /// Read the actual sparse activation projection, not the complete checkpoint.
+    /// This data accessor authenticates neither its producing owner nor freshness.
+    pub fn activation_q24(&self) -> Option<&[i64]> {
+        self.partition_snapshot
+            .checkpoint
+            .as_ref()
+            .map(crate::SparseCheckpoint::activation_q24)
+    }
+}
+
 impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
     /// Observe an existing current commit without writing, recovering or inferring.
     /// The supplied operation identity is only a lookup key, not trusted evidence.
