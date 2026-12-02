@@ -1,0 +1,334 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/home/qian-qi/hepta-cell-learning-integration-17dd-worktree/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.154` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+    Finished `test` profile [unoptimized] target(s) in 0.73s
+────────────
+ Nextest run ID b86b3e90-81b5-44c8-a2cf-dd9d965bc74b with nextest profile: local
+    Starting 315 tests across 1 binary
+        PASS [   0.009s] (  1/315) codex-hepta-neuron cell::tests::actual_over_budget_inference_is_recorded_and_abstains
+        PASS [   0.010s] (  2/315) codex-hepta-neuron cell::tests::a_request_valid_receipt_must_still_match_the_entire_frozen_runtime_tuple
+        PASS [   0.008s] (  3/315) codex-hepta-neuron cell::tests::batch_dispatch_rechecks_queue_age_and_rejects_clock_rollback_after_admission
+        PASS [   0.010s] (  4/315) codex-hepta-neuron cell::tests::batch_error_retains_each_admission_and_does_not_repeat_dispatch
+        PASS [   0.013s] (  5/315) codex-hepta-neuron cell::tests::batch_routing_digest_cannot_relabel_a_receipt_for_another_cell
+        PASS [   0.013s] (  6/315) codex-hepta-neuron cell::tests::batch_scope::one_prepared_transition_per_scope_preserves_independent_batch_and_next_state
+        PASS [   0.010s] (  7/315) codex-hepta-neuron cell::tests::complete_mask_is_checked_and_masked_maximum_cannot_win
+        PASS [   0.014s] (  8/315) codex-hepta-neuron cell::tests::competing_prepared_writers_and_frontier_reset_are_fenced
+        PASS [   0.008s] (  9/315) codex-hepta-neuron cell::tests::deadlines_and_changed_bundle_reject_before_backend_dispatch
+        PASS [   0.017s] ( 10/315) codex-hepta-neuron cell::tests::complete_native_path_commits_policy_and_state_only_at_owner_boundary
+        PASS [   0.011s] ( 11/315) codex-hepta-neuron cell::tests::entry_replays_before_encoding_and_new_snapshot_cannot_reidentify_an_operation
+        PASS [   0.010s] ( 12/315) codex-hepta-neuron cell::tests::incomplete_microbatch_cannot_publish_any_state
+        PASS [   0.012s] ( 13/315) codex-hepta-neuron cell::tests::inference_control_rejects_receipts_from_a_different_source_or_request
+        PASS [   0.011s] ( 14/315) codex-hepta-neuron cell::tests::shared_inference_ids_are_partitioned_but_do_not_change_with_owner_revision
+        PASS [   0.011s] ( 15/315) codex-hepta-neuron cell::tests::shared_microbatch_matches_reordered_outputs_to_isolated_requests
+        PASS [   0.015s] ( 16/315) codex-hepta-neuron cell::tests::state_and_exact_operation_identity_are_partitioned_by_run
+        PASS [   0.011s] ( 17/315) codex-hepta-neuron cell::tests::uncertain_commit_reconciles_exact_persisted_decision_without_new_inference
+        PASS [   0.007s] ( 18/315) codex-hepta-neuron cell_action_head::tests::cold_dense_readout_preserves_typed_channels_and_candidate_order_binding
+        PASS [   0.011s] ( 19/315) codex-hepta-neuron cell::tests::updates_are_next_generation_bounded_candidates_and_do_not_mutate_live_state
+        PASS [   0.009s] ( 20/315) codex-hepta-neuron cell_action_head::tests::failed_forward_and_head_attempts_remain_readable_with_actual_costs
+        PASS [   0.014s] ( 21/315) codex-hepta-neuron cell_action_head::tests::cold_load_rejects_wrong_artifact_owner_generation_and_schema_without_work
+        PASS [   0.011s] ( 22/315) codex-hepta-neuron cell_action_head::tests::indeterminate_dispatch_fences_reuse_and_preserves_exact_original_readback
+        PASS [   0.009s] ( 23/315) codex-hepta-neuron cell_action_head::tests::malformed_frozen_requests_refuse_before_encoder_work
+        PASS [   0.009s] ( 24/315) codex-hepta-neuron cell_activation_identity::tests::cold_identity_head_evaluates_all_nonzero_coordinates_in_each_real_generation
+        PASS [   0.008s] ( 25/315) codex-hepta-neuron cell_activation_identity::tests::identity_success_does_not_bypass_actual_dense_output_bounds
+        PASS [   0.007s] ( 26/315) codex-hepta-neuron cell_activation_identity::tests::nonzero_identity_owner_preserves_every_coordinate_including_fraction_and_boundary
+        PASS [   0.008s] ( 27/315) codex-hepta-neuron cell_activation_identity::tests::static_coordinates_survive_generation_but_instance_recipe_and_requests_do_not
+        PASS [   0.008s] ( 28/315) codex-hepta-neuron cell_edge::tests::absent_mismatched_and_oversized_sources_refuse_before_encoding
+        PASS [   0.007s] ( 29/315) codex-hepta-neuron cell_edge::tests::direct_path_does_not_call_the_upstream_that_would_refuse
+        PASS [   0.008s] ( 30/315) codex-hepta-neuron cell_edge::tests::real_cold_upstream_relu_feeds_the_original_downstream_head
+        PASS [   0.009s] ( 31/315) codex-hepta-neuron cell_edge::tests::selection::an_unused_real_edge_is_removed_by_the_declared_exact_tie_rule
+        PASS [   0.008s] ( 32/315) codex-hepta-neuron cell_edge::tests::selection::invalid_late_rows_are_rejected_before_any_factory_or_encoder_work
+        PASS [   0.010s] ( 33/315) codex-hepta-neuron cell_edge::tests::selection::missing_source_and_failed_fits_keep_all_attempts_and_never_select_partial_success
+        PASS [   0.086s] ( 34/315) codex-hepta-neuron cell_activation_identity::tests::cold_factory_refuses_relabelled_source_width_abi_and_oversized_artifacts
+        PASS [   0.011s] ( 35/315) codex-hepta-neuron cell_edge::tests::selection::original_row_budget_and_exact_ridge_coefficient_are_checked_before_factory_work
+        PASS [   0.013s] ( 36/315) codex-hepta-neuron cell_edge::tests::selection::original_ridge_and_integer_heads_choose_both_structures_under_declared_prices
+        PASS [   0.009s] ( 37/315) codex-hepta-neuron cell_edge::tests::selection::oversized_upstream_artifact_is_refused_before_factory_and_copy
+        PASS [   0.012s] ( 38/315) codex-hepta-neuron cell_edge::tests::wrong_base_width_and_abstaining_upstream_retain_failed_call_costs
+        PASS [   0.006s] ( 39/315) codex-hepta-neuron cell_edge_objective::tests::exact_objective_uses_declared_sum_units_without_hidden_normalization
+        PASS [   0.007s] ( 40/315) codex-hepta-neuron cell_edge_objective::tests::unrepresentable_objective_and_out_of_budget_rows_are_refused
+        PASS [   0.006s] ( 41/315) codex-hepta-neuron cell_edge_objective::tests::zero_extra_work_and_declared_coefficient_boundaries_are_exact
+        PASS [   0.014s] ( 42/315) codex-hepta-neuron cell_head::partition::tests::bias_all_output_rows_and_abstain_boundaries_are_preserved
+        PASS [   0.007s] ( 43/315) codex-hepta-neuron cell_head::partition::tests::local_reduction_requires_every_exact_range_and_slot_once
+        PASS [   0.012s] ( 44/315) codex-hepta-neuron cell_head::partition::tests::original_identity_refusals_and_partition_bounds_are_preserved
+        PASS [   0.006s] ( 45/315) codex-hepta-neuron cell_head::partition::tests::typed_constructor_limits_required_by_the_prefix_proof_remain_active
+        PASS [   0.009s] ( 46/315) codex-hepta-neuron cell_head::partition::tests::uneven_ranges_and_final_signed_truncation_match_the_original_kernel
+        PASS [   0.049s] ( 47/315) codex-hepta-neuron cell_head::partition::tests::large_unrounded_partials_cancel_without_i64_or_output_clamping
+        PASS [   0.007s] ( 48/315) codex-hepta-neuron cell_head::tests::each_cell_gets_private_head_outputs_from_one_shared_feature_artifact
+        PASS [   0.010s] ( 49/315) codex-hepta-neuron cell_head::tests::binding_generation_cell_and_width_fences_fail_closed
+        PASS [   0.009s] ( 50/315) codex-hepta-neuron cell_head::tests::head_definition_is_digest_and_shape_bound
+        PASS [   0.010s] ( 51/315) codex-hepta-neuron cell_head_artifact::tests::artifact_rejects_tampering_shape_profile_identity_and_noncanonical_bytes
+        PASS [   0.008s] ( 52/315) codex-hepta-neuron cell_head_artifact::tests::dense_artifact_cold_load_evaluates_fresh_shared_encoder_inputs
+        PASS [   0.009s] ( 53/315) codex-hepta-neuron cell_head_retention::tests::anchor_weight_provenance_and_actual_compute_are_bound
+        PASS [   0.007s] ( 54/315) codex-hepta-neuron cell_head_retention::tests::anchors_are_training_data_and_cannot_reappear_as_holdout
+        PASS [   0.008s] ( 55/315) codex-hepta-neuron cell_head_retention::tests::invalid_or_relabelled_anchors_fail_without_mutating_parent
+        PASS [   0.007s] ( 56/315) codex-hepta-neuron cell_head_retention::tests::retained_objective_solves_known_tradeoff_and_preserves_native_uncertainty
+        PASS [   0.008s] ( 57/315) codex-hepta-neuron cell_head_retention::tests::unit_anchor_weight_matches_explicit_parent_targets_but_has_distinct_plan
+        PASS [   0.009s] ( 58/315) codex-hepta-neuron cell_head_ridge::statistics::certificate::tests::exact_zero_and_incompatible_candidate_or_lambda_are_unambiguous
+        PASS [   0.009s] ( 59/315) codex-hepta-neuron cell_head_ridge::statistics::certificate::tests::real_fit_and_cold_artifact_match_independent_fraction_certificate
+        PASS [   0.009s] ( 60/315) codex-hepta-neuron cell_head_ridge::statistics::tests::bias_prior_is_added_once_and_local_weight_average_is_different
+        PASS [   0.008s] ( 61/315) codex-hepta-neuron cell_head_ridge::statistics::tests::content_identity_canonicalizes_order_and_binds_source_even_when_moments_match
+        PASS [   0.027s] ( 62/315) codex-hepta-neuron cell_head_ridge::statistics::certificate::tests::valid_wide_candidate_certifies_a_202_bit_norm_without_float_or_bigint
+        PASS [   0.008s] ( 63/315) codex-hepta-neuron cell_head_ridge::statistics::tests::failed_merges_preserve_all_state_and_identical_inputs_with_new_ids_are_allowed
+        PASS [   0.010s] ( 64/315) codex-hepta-neuron cell_head_ridge::statistics::tests::real_split_merge_and_singleton_orders_fit_and_cold_infer_like_batch
+        PASS [   0.009s] ( 65/315) codex-hepta-neuron cell_head_ridge::tests::action_only::one_hot_fit_freezes_nonzero_readouts_and_cold_scores_only_actions
+        PASS [   0.008s] ( 66/315) codex-hepta-neuron cell_head_ridge::tests::coefficients_outside_q24_bounds_fail_without_clipping
+        PASS [   0.008s] ( 67/315) codex-hepta-neuron cell_head_ridge::tests::correlated_equal_diagonals_fail_the_full_matrix_condition_check
+        PASS [   0.036s] ( 68/315) codex-hepta-neuron cell_head_ridge::statistics::tests::row_and_solver_budgets_reject_without_mutating_statistics
+        PASS [   0.008s] ( 69/315) codex-hepta-neuron cell_head_ridge::tests::exact_solver_budget_boundaries_and_parameter_delta_are_enforced
+        PASS [   0.009s] ( 70/315) codex-hepta-neuron cell_head_ridge::tests::heldout_rejects_training_identity_or_input_and_wrong_candidate
+        PASS [   0.009s] ( 71/315) codex-hepta-neuron cell_head_ridge::tests::nonfinite_plans_bad_targets_duplicates_and_oversized_samples_fail
+        PASS [   0.009s] ( 72/315) codex-hepta-neuron cell_head_ridge::tests::profile_composition::action_only_artifact_does_not_turn_legacy_statistics_into_an_action_only_certificate
+        PASS [   0.009s] ( 73/315) codex-hepta-neuron cell_head_ridge::tests::provenance_binds_caller_source_even_when_the_frozen_model_is_identical
+        PASS [   0.009s] ( 74/315) codex-hepta-neuron cell_head_ridge::tests::ridge_learns_cross_coordinate_bias_and_value_then_cold_loads_on_unseen_inputs
+        PASS [   0.009s] ( 75/315) codex-hepta-neuron cell_head_ridge::tests::ridge_uses_the_parent_prior_and_regularizes_bias_on_rank_deficient_data
+        PASS [   0.009s] ( 76/315) codex-hepta-neuron cell_head_ridge::tests::sample_encoder_generation_cell_width_and_overflow_are_bound
+        PASS [   0.012s] ( 77/315) codex-hepta-neuron cell_head_update::tests::action_head::action_only::action_only_proposal_keeps_full_readout_cost_and_exact_replay
+        PASS [   0.012s] ( 78/315) codex-hepta-neuron cell_head_update::tests::action_head::action_only::action_only_rejects_real_feature_drift_despite_frozen_parameters
+        PASS [   0.013s] ( 79/315) codex-hepta-neuron cell_head_update::tests::action_head::action_only::one_hot_retention_refuses_wrong_action_even_when_squared_error_improves
+        PASS [   0.012s] ( 80/315) codex-hepta-neuron cell_head_update::tests::action_head::action_training_refuses_forged_context_before_numerical_work
+        PASS [   0.011s] ( 81/315) codex-hepta-neuron cell_head_update::tests::action_head::independent_action_learner_uses_real_batches_and_cold_candidate
+        PASS [   0.131s] ( 82/315) codex-hepta-neuron cell_head_ridge::tests::largest_admitted_feature_and_row_counts_work_but_wider_heads_reject
+        PASS [   0.021s] ( 83/315) codex-hepta-neuron cell_head_update::tests::constructor_binds_parent_plan_source_and_generation_without_relabeling_features
+        PASS [   0.011s] ( 84/315) codex-hepta-neuron cell_head_update::tests::dense_update_rejects_changed_feature_context_before_fit
+        PASS [   0.013s] ( 85/315) codex-hepta-neuron cell_head_update::tests::dense_update_rejects_other_context_in_training_and_retention
+        PASS [   0.013s] ( 86/315) codex-hepta-neuron cell_head_update::tests::dense_update_uses_real_owner_trait_and_cold_candidate_without_changing_parent
+        PASS [   0.015s] ( 87/315) codex-hepta-neuron cell_head_update::tests::exact_replay_fingerprint_preserves_the_original_budget_and_proposal_identity
+        PASS [   0.022s] ( 88/315) codex-hepta-neuron cell_head_update::tests::direct_trait_refuses_wrong_identity_mask_generation_and_each_budget
+        PASS [   0.011s] ( 89/315) codex-hepta-neuron cell_head_update::tests::expired_stage_never_returns_weights_and_timeout_replays
+        PASS [   0.011s] ( 90/315) codex-hepta-neuron cell_head_update::tests::lower_logit_loss_cannot_hide_an_originally_correct_action_becoming_wrong
+        PASS [   0.012s] ( 91/315) codex-hepta-neuron cell_head_update::tests::retention_regression_refuses_and_replays_the_failure_without_a_candidate
+        PASS [   0.017s] ( 92/315) codex-hepta-neuron cell_head_update::tests::retained_attempt_accounts_for_no_update_and_real_failure_prefixes
+        PASS [   0.010s] ( 93/315) codex-hepta-neuron cell_inference::tests::crossing_deadline_after_decision_also_forces_abstention_at_commit
+        PASS [   0.016s] ( 94/315) codex-hepta-neuron cell_inference::tests::any_backend_error_retains_admission_and_duplicate_prepared_work_cannot_execute
+        PASS [   0.011s] ( 95/315) codex-hepta-neuron cell_inference::tests::late_recovery_preserves_usage_and_settles_pending_as_abstention
+        PASS [   0.015s] ( 96/315) codex-hepta-neuron cell_inference::tests::native_stage_clocks_cannot_move_before_admission_or_decision
+        PASS [   0.022s] ( 97/315) codex-hepta-neuron cell_inference::tests::missing_and_unsuccessful_readbacks_never_release_the_pending_request
+        PASS [   0.012s] ( 98/315) codex-hepta-neuron cell_inference::tests::output_lost_before_commit_is_recovered_by_reading_the_original_request_only
+        PASS [   0.011s] ( 99/315) codex-hepta-neuron cell_inference::tests::receipt_capacity_is_checked_before_spending_compute
+        PASS [   0.010s] (100/315) codex-hepta-neuron cell_inference::tests::timed_inference_borrows_original_features_and_preserves_queue_accounting
+        PASS [   0.010s] (101/315) codex-hepta-neuron cell_inference::tests::timed_view_failure_preserves_measured_admission_for_read_only_recovery
+        PASS [   0.011s] (102/315) codex-hepta-neuron cell_inference::tests::timed_view_rejects_expired_queue_and_backward_clocks_before_contact
+        PASS [   0.120s] (103/315) codex-hepta-neuron cell_journal::tests::admission_reserves_room_for_its_eventual_atomic_state_commit
+        PASS [   0.166s] (104/315) codex-hepta-neuron cell_journal::tests::acknowledged_rollback_is_rejected_before_any_tail_repair
+        PASS [   0.085s] (105/315) codex-hepta-neuron cell_journal::tests::batch_admission_sync_crossing_deadline_never_dispatches_and_reopens_pending
+        PASS [   0.090s] (106/315) codex-hepta-neuron cell_journal::tests::batch_dispatch_filters_expired_members_and_counts_durable_admission_queue_time
+        PASS [   0.267s] (107/315) codex-hepta-neuron cell_journal::tests::export::current_export_keeps_shared_frame_and_partition_identities_across_cold_recovery
+        PASS [   0.073s] (108/315) codex-hepta-neuron cell_journal::tests::export::current_witness_is_observed_and_failures_never_repair_or_mutate_the_owner
+        PASS [   0.308s] (109/315) codex-hepta-neuron cell_journal::tests::export::historical_receipts_cannot_replace_current_state_before_or_after_a_frontier_reset
+        PASS [   0.824s] (110/315) codex-hepta-neuron cell_journal::tests::batch_cost_recovery::batch_queue_cost_and_policy_survive_native_errors_and_lost_measurement_ack
+        PASS [   0.123s] (111/315) codex-hepta-neuron cell_journal::tests::export::scope_and_operation_keys_cannot_substitute_evidence_or_mutate_retained_values
+        PASS [   0.104s] (112/315) codex-hepta-neuron cell_journal::tests::export::uncertain_commit_requires_explicit_recovery_before_exporting_the_original_receipt
+        PASS [   0.093s] (113/315) codex-hepta-neuron cell_journal::tests::incomplete_unacknowledged_tail_is_trimmed_after_witness_validation
+        PASS [   0.175s] (114/315) codex-hepta-neuron cell_journal::tests::inference_clock::single_admission_sync_rechecks_deadline_clock_and_queue_before_contact
+        PASS [   0.086s] (115/315) codex-hepta-neuron cell_journal::tests::inference_clock::single_uncertain_admission_never_contacts_native_or_invents_queue_cost
+        PASS [   0.046s] (116/315) codex-hepta-neuron cell_journal::tests::journal_lock_excludes_a_second_owner_before_it_reads_or_repairs
+        PASS [   0.089s] (117/315) codex-hepta-neuron cell_journal::tests::lost_witness_ack_fences_new_work_until_original_log_is_read_back
+        PASS [   0.616s] (118/315) codex-hepta-neuron cell_journal::tests::inference_clock::single_queue_cost_and_policy_survive_errors_and_lost_measurement_ack
+        PASS [   0.151s] (119/315) codex-hepta-neuron cell_journal::tests::pending_dispatch_survives_reopen_and_recovery_only_reads_original_model_result
+        PASS [   0.062s] (120/315) codex-hepta-neuron cell_journal::tests::persisted_frontier_fence_resets_state_and_rejects_prepared_writer
+        PASS [   0.268s] (121/315) codex-hepta-neuron cell_journal::tests::queue_cost::legacy_committed_history_replays_but_all_unmeasured_pending_history_holds
+        PASS [   0.201s] (122/315) codex-hepta-neuron cell_journal::tests::queue_cost::unmeasured_admission_reserves_measurement_and_commit_and_measurement_is_bound
+        PASS [   0.109s] (123/315) codex-hepta-neuron cell_journal::tests::representation::committed_representation_recovers_exact_original_channels_without_inference
+        PASS [   0.205s] (124/315) codex-hepta-neuron cell_journal::tests::representation::representation_substitution_is_rejected_before_any_commit_bytes
+        PASS [   1.303s] (125/315) codex-hepta-neuron cell_journal::tests::mismatched_admission_cannot_write_unreplayable_history
+        PASS [   0.063s] (126/315) codex-hepta-neuron cell_journal::tests::uncertain_admission_never_dispatches_and_recovery_does_not_assume_no_contact
+        PASS [   0.104s] (127/315) codex-hepta-neuron cell_journal::tests::shared_file_recovers_independent_checkpoints_and_exact_policy_receipts
+        PASS [   0.009s] (128/315) codex-hepta-neuron cell_readout::tests::canonical_data_binds_numeric_rows_and_disjoint_retention_probes
+        PASS [   0.008s] (129/315) codex-hepta-neuron cell_readout::tests::independent_cold_readout_preserves_signed_half_ties_and_rejects_bad_identity
+        PASS [   0.011s] (130/315) codex-hepta-neuron cell_readout_learner::tests::admitted_overreserved_buffers_do_not_escape_the_working_bound
+        PASS [   0.009s] (131/315) codex-hepta-neuron cell_readout_learner::tests::cold_loader_rejects_rehashed_noncanonical_or_invalid_artifacts
+        PASS [   0.011s] (132/315) codex-hepta-neuron cell_readout_learner::tests::data_shape_extremes_and_train_probe_overlap_are_rejected
+        PASS [   0.089s] (133/315) codex-hepta-neuron cell_readout::tests::artifacts_require_bounded_named_weights_and_successor_lineage
+        PASS [   0.009s] (134/315) codex-hepta-neuron cell_readout_learner::tests::partial_mask_preserves_other_channel_and_counts_full_width_retention
+        PASS [   0.012s] (135/315) codex-hepta-neuron cell_readout_learner::tests::real_ridge_proposal_changes_numbers_and_cold_load_without_adopting
+        PASS [   0.012s] (136/315) codex-hepta-neuron cell_readout_learner::tests::request_fingerprint_frames_ids_and_never_owns_request_reservations
+        PASS [   0.015s] (137/315) codex-hepta-neuron cell_readout_learner::tests::retention_drift_weight_limits_and_out_of_range_solution_leave_no_artifact
+        PASS [   0.039s] (138/315) codex-hepta-neuron cell_readout_learner::tests::request_binding_and_budgets_fail_before_retaining_any_decision
+        PASS [   0.015s] (139/315) codex-hepta-neuron cell_readout_learner::tests::signed_half_ties_and_unsupported_features_have_explicit_results
+        PASS [   0.019s] (140/315) codex-hepta-neuron cell_readout_learner::tests::successful_and_no_update_decisions_replay_only_the_exact_request
+        PASS [   0.012s] (141/315) codex-hepta-neuron cell_readout_model::tests::actual_output_boundary_rejects_without_clipping_or_clearing_pending
+        PASS [   0.013s] (142/315) codex-hepta-neuron cell_readout_model::tests::cold_load_requires_exact_pin_mapping_schema_and_generation
+        PASS [   0.009s] (143/315) codex-hepta-neuron cell_readout_model::tests::cold_port_uses_its_exact_coordinate_weights
+        PASS [   0.012s] (144/315) codex-hepta-neuron cell_readout_model::tests::host_observed_runtime_tuple_must_match_frozen_binding
+        PASS [   0.018s] (145/315) codex-hepta-neuron cell_readout_model::tests::existing_owner_deadline_and_resource_guards_remain_effective
+        PASS [   0.008s] (146/315) codex-hepta-neuron cell_readout_model::tests::request_binding_rejection_never_starts_forward
+        PASS [   0.009s] (147/315) codex-hepta-neuron continuous_time::tests::coarse_batch_uses_one_real_anchor_and_commits_only_its_final_state
+        PASS [   0.016s] (148/315) codex-hepta-neuron cell_readout_model::tests::trained_cold_weights_change_real_reconstruction_and_owner_decision
+        PASS [   0.007s] (149/315) codex-hepta-neuron continuous_time::tests::elapsed_time_is_computed_as_integer_before_conversion_to_seconds
+        PASS [   0.007s] (150/315) codex-hepta-neuron continuous_time::tests::exhausted_sequence_is_rejected_before_backend_execution
+        PASS [   0.007s] (151/315) codex-hepta-neuron continuous_time::tests::identities_and_prediction_horizon_cannot_silently_reuse_old_state
+        PASS [   0.008s] (152/315) codex-hepta-neuron continuous_time::tests::invalid_clock_intervals_never_advance_checkpoint
+        PASS [   0.007s] (153/315) codex-hepta-neuron continuous_time::tests::invalid_profile_and_empty_backend_state_are_not_admitted
+        PASS [   0.009s] (154/315) codex-hepta-neuron continuous_time::tests::population_age_admits_non_grid_intervals_and_preserves_event_budget
+        PASS [   0.007s] (155/315) codex-hepta-neuron continuous_time::tests::population_plan_preserves_the_fixed_refractory_grid_and_bounds_work
+        PASS [   0.008s] (156/315) codex-hepta-neuron continuous_time::tests::resumed_plan_matches_uninterrupted_plan_and_uses_last_committed_timestamp
+        PASS [   0.008s] (157/315) codex-hepta-neuron continuous_time::tests::tampered_plan_checkpoint_and_unsupported_schema_are_rejected
+        PASS [   0.007s] (158/315) codex-hepta-neuron deletion::tests::deletion_rebuild_is_fresh_generation_and_never_reuses_state
+        PASS [   0.007s] (159/315) codex-hepta-neuron deletion::tests::deletion_rebuild_rejects_skipped_generation_and_missing_deletion
+        PASS [   0.010s] (160/315) codex-hepta-neuron inference_control::tests::corrupted_or_indeterminate_control_receipt_fails_closed
+        PASS [   0.008s] (161/315) codex-hepta-neuron inference_control::tests::inference_control_receipt_maps_to_exact_local_runtime_evidence
+        PASS [   0.008s] (162/315) codex-hepta-neuron inference_control::tests::opt_in_borrowed_control_receives_original_feature_buffer
+        PASS [   0.008s] (163/315) codex-hepta-neuron inference_control::tests::opted_in_borrowed_backend_still_rejects_tampered_receipt
+        PASS [   0.067s] (164/315) codex-hepta-neuron journal::anchor_tests::anchored_reopen_preserves_the_exact_receipt_and_all_bytes
+        PASS [   0.071s] (165/315) codex-hepta-neuron journal::anchor_tests::earlier_anchor_accepts_later_complete_frames_and_repairs_only_the_tail
+        PASS [   0.037s] (166/315) codex-hepta-neuron journal::anchor_tests::empty_replacement_is_not_initialized_when_history_was_acknowledged
+        PASS [   0.084s] (167/315) codex-hepta-neuron journal::anchor_tests::exact_chain_leaves_incomplete_predecessor_untouched
+        PASS [   0.094s] (168/315) codex-hepta-neuron journal::anchor_tests::exact_chain_repairs_only_the_active_tail_after_verification
+        PASS [   0.077s] (169/315) codex-hepta-neuron journal::anchor_tests::fully_rehashed_alternate_history_cannot_satisfy_the_trusted_anchor
+        PASS [   0.038s] (170/315) codex-hepta-neuron journal::anchor_tests::lost_complete_acknowledged_frame_is_rejected_without_repair
+        PASS [   0.045s] (171/315) codex-hepta-neuron journal::anchor_tests::malformed_anchor_rejects_before_file_mutation
+        PASS [   0.117s] (172/315) codex-hepta-neuron journal::anchor_tests::matching_anchor_does_not_hide_corruption_in_a_later_full_frame
+        PASS [   0.036s] (173/315) codex-hepta-neuron journal::anchor_tests::wrong_anchor_does_not_truncate_an_unacknowledged_tail
+        PASS [   0.067s] (174/315) codex-hepta-neuron journal::segment_tests::missing_acknowledged_successor_frame_is_rejected_without_repair
+        PASS [   0.056s] (175/315) codex-hepta-neuron journal::segment_tests::plasticity_anchor_queries_preserve_global_sequence_across_rollover
+        PASS [   0.071s] (176/315) codex-hepta-neuron journal::segment_tests::successor_reopen_requires_exact_predecessor_seed_and_acknowledged_suffix
+        PASS [   0.124s] (177/315) codex-hepta-neuron journal::segment_tests::successor_segment_preserves_state_and_allows_exact_retry
+        PASS [   0.029s] (178/315) codex-hepta-neuron journal::tests::changed_retry_and_stale_compare_and_swap_do_not_mutate_file
+        PASS [   0.008s] (179/315) codex-hepta-neuron journal::tests::child_process_commit_and_exit
+        PASS [   0.029s] (180/315) codex-hepta-neuron journal::tests::committed_checkpoint_and_receipt_survive_reopen
+        PASS [   0.038s] (181/315) codex-hepta-neuron journal::tests::complete_corruption_is_rejected_without_truncation
+        PASS [   0.030s] (182/315) codex-hepta-neuron journal::tests::complete_unacknowledged_frame_is_reconciled_on_reopen
+        PASS [   0.040s] (183/315) codex-hepta-neuron journal::tests::equal_retry_after_later_commit_does_not_append
+        PASS [   1.021s] (184/315) codex-hepta-neuron journal::anchor_tests::every_partial_acknowledged_frame_is_preserved_as_failure_evidence
+        PASS [   0.099s] (185/315) codex-hepta-neuron journal::tests::failed_recovery_releases_acquired_lock_before_journal_exists
+        PASS [   0.020s] (186/315) codex-hepta-neuron journal::tests::incomplete_header_and_excess_file_size_are_not_repaired
+        PASS [   0.024s] (187/315) codex-hepta-neuron journal::tests::independent_writer_is_fenced_and_lock_releases_on_drop
+        PASS [   0.027s] (188/315) codex-hepta-neuron journal::tests::invalid_tick_and_record_cap_do_not_append
+        PASS [   0.030s] (189/315) codex-hepta-neuron journal::tests::owner_drop_releases_lock_with_a_transient_duplicate_alive
+        PASS [   0.030s] (190/315) codex-hepta-neuron journal::tests::process_exit_without_destructors_releases_lock_and_keeps_committed_frame
+        PASS [   0.028s] (191/315) codex-hepta-neuron journal::tests::valid_frame_checksum_cannot_hide_invalid_checkpoint_chain
+        PASS [   0.025s] (192/315) codex-hepta-neuron journal::tests::write_error_requires_reopen_and_reconciliation
+        PASS [   0.030s] (193/315) codex-hepta-neuron journal::tests::wrong_generation_and_scope_do_not_reinitialize_journal
+        PASS [   0.142s] (194/315) codex-hepta-neuron metrics::tests::group_commit_and_reopen_preserve_sequence_chain
+        PASS [   0.170s] (195/315) codex-hepta-neuron metrics::tests::partial_tail_is_recovered_but_complete_corruption_is_not
+        PASS [   0.026s] (196/315) codex-hepta-neuron metrics::tests::scope_mismatch_and_competing_writer_fail_closed
+        PASS [   0.009s] (197/315) codex-hepta-neuron multimodal_stem::tests::duplicate_and_unknown_modalities_are_rejected
+        PASS [   0.010s] (198/315) codex-hepta-neuron multimodal_stem::tests::ordered_projection_appends_missing_mask_and_provenance
+        PASS [   0.009s] (199/315) codex-hepta-neuron multimodal_stem::tests::projector_digest_and_manifest_order_are_bound
+        PASS [   0.007s] (200/315) codex-hepta-neuron multimodal_stem::tests::provenance_and_shape_fences_fail_closed
+        PASS [   0.008s] (201/315) codex-hepta-neuron multimodal_stem::tests::source_digest_is_independent_of_present_input_order
+        PASS [   0.010s] (202/315) codex-hepta-neuron plasticity::temporal_credit::tests::drift_in_model_owner_generation_source_or_checkpoint_fails_closed
+        PASS [   0.010s] (203/315) codex-hepta-neuron plasticity::temporal_credit::tests::duplicate_actions_targets_and_receipts_are_refused
+        PASS [   0.008s] (204/315) codex-hepta-neuron plasticity::temporal_credit::tests::expired_but_available_feedback_counts_as_observed_without_training_credit
+        PASS [   0.008s] (205/315) codex-hepta-neuron plasticity::temporal_credit::tests::expired_lag_cannot_train
+        PASS [   0.008s] (206/315) codex-hepta-neuron plasticity::temporal_credit::tests::feedback_order_and_group_order_do_not_affect_digest
+        PASS [   0.008s] (207/315) codex-hepta-neuron plasticity::temporal_credit::tests::feedback_preceding_action_is_always_rejected
+        PASS [   0.009s] (208/315) codex-hepta-neuron plasticity::temporal_credit::tests::frozen_evaluation_labels_are_never_eligible_for_training
+        PASS [   0.008s] (209/315) codex-hepta-neuron plasticity::temporal_credit::tests::frozen_native_prefix_matches_visible_reference_and_canonical_order
+        PASS [   0.008s] (210/315) codex-hepta-neuron plasticity::temporal_credit::tests::frozen_native_prefix_no_feedback_is_explicitly_unobserved_and_deny_all
+        PASS [   0.009s] (211/315) codex-hepta-neuron plasticity::temporal_credit::tests::frozen_native_prefix_preserves_owner_drift_and_eval_split_refusal
+        PASS [   0.007s] (212/315) codex-hepta-neuron plasticity::temporal_credit::tests::frozen_native_prefix_rejects_post_cutoff_receipts_before_returning_candidate
+        PASS [   0.011s] (213/315) codex-hepta-neuron plasticity::temporal_credit::tests::future_labels_neither_observe_past_actions_nor_change_frozen_training_digest
+        PASS [   0.011s] (214/315) codex-hepta-neuron plasticity::temporal_credit::tests::global_trust_region_is_enforced_after_timed_update
+        PASS [   0.008s] (215/315) codex-hepta-neuron plasticity::temporal_credit::tests::input_traces_are_not_mutated_by_shadow_qualification
+        PASS [   0.008s] (216/315) codex-hepta-neuron plasticity::temporal_credit::tests::invalid_group_projection_and_modulator_are_rejected
+        PASS [   0.009s] (217/315) codex-hepta-neuron plasticity::temporal_credit::tests::no_feedback_is_an_explicit_missing_outcome_not_an_implicit_success
+        PASS [   0.009s] (218/315) codex-hepta-neuron plasticity::temporal_credit::tests::partly_missing_feedback_is_counted_not_imputed
+        PASS [   0.009s] (219/315) codex-hepta-neuron plasticity::temporal_credit::tests::q24_time_aligned_credit_has_exact_lag_three_and_shuffled_control
+        PASS [   0.009s] (220/315) codex-hepta-neuron plasticity::temporal_credit::tests::scalar_projection_is_declared_different_from_matched_shuffled_control
+        PASS [   0.008s] (221/315) codex-hepta-neuron plasticity::temporal_credit::tests::stale_action_and_unknown_feedback_are_rejected
+        PASS [   0.007s] (222/315) codex-hepta-neuron plasticity::temporal_credit::tests::withheld_future_does_not_change_numerical_candidate
+        PASS [   0.007s] (223/315) codex-hepta-neuron plasticity::tests::explicit_group_mapping_applies_positive_and_negative_modulation
+        PASS [   0.010s] (224/315) codex-hepta-neuron plasticity::tests::global_l1_trust_region_projects_without_changing_inputs
+        PASS [   0.007s] (225/315) codex-hepta-neuron plasticity::tests::implicit_broadcast_and_overweight_rows_are_rejected
+        PASS [   0.008s] (226/315) codex-hepta-neuron plasticity::tests::zero_modulator_produces_zero_candidate_delta
+        PASS [   0.009s] (227/315) codex-hepta-neuron population_v2::tests::a_projection_cannot_be_reinterpreted_as_inhibition_on_resume
+        PASS [   0.007s] (228/315) codex-hepta-neuron population_v2::tests::distinct_temporal_and_activation_dimensions_use_population_then_global_competition
+        PASS [   0.008s] (229/315) codex-hepta-neuron population_v2::tests::edge_order_does_not_change_parameter_identity_or_execution
+        PASS [   0.007s] (230/315) codex-hepta-neuron population_v2::tests::every_activation_requires_a_registered_temporal_projection
+        PASS [   0.008s] (231/315) codex-hepta-neuron population_v2::tests::population_partition_must_be_complete_and_non_overlapping
+        PASS [   0.010s] (232/315) codex-hepta-neuron population_v2::tests::population_profile_is_deterministic_and_supports_recurrent_successors
+        PASS [   0.008s] (233/315) codex-hepta-neuron population_v2::tests::projection_and_inhibition_parameters_have_distinct_identities
+        PASS [   0.008s] (234/315) codex-hepta-neuron population_v2::tests::unframed_v2_checkpoint_requires_explicit_migration
+        PASS [   0.009s] (235/315) codex-hepta-neuron protocol::tests::canonical_runtime_config_roundtrip_rejects_unknown_fields
+        PASS [   0.007s] (236/315) codex-hepta-neuron protocol::tests::canonical_signal_roundtrip_rejects_unknown_fields
+        PASS [   0.008s] (237/315) codex-hepta-neuron protocol::tests::canonical_tick_input_roundtrip_rejects_unknown_fields
+        PASS [   0.009s] (238/315) codex-hepta-neuron protocol::tests::canonical_tick_receipt_projects_only_registered_resource_fields
+        PASS [   0.010s] (239/315) codex-hepta-neuron protocol::tests::checkpoint_is_derived_from_committed_state_and_roundtrips
+        PASS [   0.010s] (240/315) codex-hepta-neuron protocol::tests::checkpoint_projection_rejects_another_valid_runtime_binding
+        PASS [   0.008s] (241/315) codex-hepta-neuron protocol::tests::checkpoint_publication_rejects_forged_owner_summary
+        PASS [   0.009s] (242/315) codex-hepta-neuron qualification::tests::config_ablations_remove_only_the_named_mechanism
+        PASS [   0.007s] (243/315) codex-hepta-neuron qualification::tests::eligibility_and_modulator_ablations_are_explicit_and_deterministic
+        PASS [   0.010s] (244/315) codex-hepta-neuron qualification::tests::resource_summary_rejects_mixed_host_profiles
+        PASS [   0.009s] (245/315) codex-hepta-neuron qualification::tests::supplied_resource_samples_have_deterministic_percentiles_without_claiming_authority
+        PASS [   0.122s] (246/315) codex-hepta-neuron runtime::tests::binding_tests::binding_record_rejects_valid_changes_across_the_full_runtime_tuple
+        PASS [   0.223s] (247/315) codex-hepta-neuron runtime::tests::binding_tests::bootstrap_resumes_only_an_identified_matching_binding_prefix
+        PASS [   0.104s] (248/315) codex-hepta-neuron runtime::tests::binding_tests::independent_binding_record_reopens_without_changing_bytes_or_native_identity
+        PASS [   0.043s] (249/315) codex-hepta-neuron runtime::tests::binding_tests::recovery_never_repairs_missing_unknown_or_corrupt_binding_records
+        PASS [   0.100s] (250/315) codex-hepta-neuron runtime::tests::bound_tests::bootstrap_holds_the_empty_journal_lock_before_binding_record_publication
+        PASS [   0.067s] (251/315) codex-hepta-neuron runtime::tests::bound_tests::bound_bootstrap_resumes_identified_record_only_while_journal_and_witness_are_empty
+        PASS [   0.052s] (252/315) codex-hepta-neuron runtime::tests::bound_tests::bound_first_commit_reconciliation_uses_independent_intent_without_reexecuting_model
+        PASS [   0.183s] (253/315) codex-hepta-neuron runtime::tests::bound_tests::bound_rollover_and_cold_chain_recovery_retain_the_same_runtime_identity
+        PASS [   0.112s] (254/315) codex-hepta-neuron runtime::tests::bound_tests::cold_bound_recovery_rejects_encoder_changes_even_with_a_valid_replacement_record
+        PASS [   0.072s] (255/315) codex-hepta-neuron runtime::tests::bound_tests::legacy_journal_cannot_be_upgraded_by_bootstrap_or_a_fresh_binding_sidecar
+        PASS [   0.155s] (256/315) codex-hepta-neuron runtime::tests::bound_tests::missing_binding_on_cold_recovery_never_creates_a_replacement
+        PASS [   0.132s] (257/315) codex-hepta-neuron runtime::tests::bound_tests::witnessed_native_identity_rejects_replaced_kernel_generation_and_width_bindings
+        PASS [   0.039s] (258/315) codex-hepta-neuron runtime::tests::canonical_runtime_commits_model_bound_calibrated_signal_and_recovers
+        PASS [   0.030s] (259/315) codex-hepta-neuron runtime::tests::collapse_or_ood_forces_abstention_without_granting_authority
+        PASS [   0.184s] (260/315) codex-hepta-neuron runtime::tests::deletion_rebuild_starts_fresh_successor_generation_without_old_state
+        PASS [   0.039s] (261/315) codex-hepta-neuron runtime::tests::expired_calibration_advances_state_but_forces_fail_closed_abstention
+        PASS [   0.053s] (262/315) codex-hepta-neuron runtime::tests::export_tests::a_previous_valid_tick_cannot_publish_the_current_state
+        PASS [   0.060s] (263/315) codex-hepta-neuron runtime::tests::export_tests::canonical_export_rejects_a_forged_nonzero_predecessor
+        PASS [   0.043s] (264/315) codex-hepta-neuron runtime::tests::export_tests::changed_or_unavailable_witness_blocks_canonical_export
+        PASS [   0.036s] (265/315) codex-hepta-neuron runtime::tests::export_tests::legacy_recovery_cannot_publish_relabelled_canonical_state
+        PASS [   0.220s] (266/315) codex-hepta-neuron runtime::tests::export_tests::pending_witness_blocks_export_until_original_tick_reconciles
+        PASS [   0.065s] (267/315) codex-hepta-neuron runtime::tests::export_tests::saturation_summary_is_retained_across_rollover_and_cold_recovery
+        PASS [   0.028s] (268/315) codex-hepta-neuron runtime::tests::full_neuron_journal_never_invokes_model_again
+        PASS [   0.071s] (269/315) codex-hepta-neuron runtime::tests::interrupted_first_publication_requires_the_independent_exact_anchor
+        PASS [   0.037s] (270/315) codex-hepta-neuron runtime::tests::invalid_successor_sequence_or_clock_never_reaches_model_port
+        PASS [   0.021s] (271/315) codex-hepta-neuron runtime::tests::model_identity_drift_rejects_before_checkpoint_mutation
+        PASS [   0.279s] (272/315) codex-hepta-neuron runtime::tests::runtime_rollover_and_chain_recovery_preserve_latest_witness
+        PASS [   0.033s] (273/315) codex-hepta-neuron runtime::tests::witness_failure_after_commit_reconciles_without_reinvoking_model
+        PASS [   0.041s] (274/315) codex-hepta-neuron runtime::tests::witness_preflight_drift_never_invokes_model_or_writes_journal
+        PASS [   0.299s] (275/315) codex-hepta-neuron runtime::tests::witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick
+        PASS [   0.061s] (276/315) codex-hepta-neuron runtime::tests::witness_preflight_unavailable_never_invokes_model_or_writes_journal
+        PASS [   0.052s] (277/315) codex-hepta-neuron runtime::tests::wrong_journal_context_or_body_never_reaches_model_port
+        PASS [   0.012s] (278/315) codex-hepta-neuron shared_encoder::runtime_tests::equivalent_feature_context_shares_across_distinct_cell_dynamics
+        PASS [   0.009s] (279/315) codex-hepta-neuron shared_encoder::runtime_tests::runtime_feature_context_must_reject_same_shape_coordinate_aliases
+        PASS [   0.007s] (280/315) codex-hepta-neuron shared_encoder::tests::duplicate_cells_and_bad_output_are_rejected_before_sharing
+        PASS [   0.008s] (281/315) codex-hepta-neuron shared_encoder::tests::generation_and_digest_fences_fail_closed
+        PASS [   0.007s] (282/315) codex-hepta-neuron shared_encoder::tests::one_forward_is_shared_by_all_cells
+        PASS [   0.121s] (283/315) codex-hepta-neuron sparse::body_scope_tests::reopened_checkpoint_retains_body_scope_and_rejects_before_write
+        PASS [   0.010s] (284/315) codex-hepta-neuron sparse::body_scope_tests::successor_rejects_body_scope_drift
+        PASS [   0.014s] (285/315) codex-hepta-neuron sparse::cell_preflight_tests::cell_preflight_preserves_legal_successor_readback_and_exact_replay
+        PASS [   0.026s] (286/315) codex-hepta-neuron sparse::cell_preflight_tests::cell_preflight_rejects_incompatible_or_exhausted_checkpoint_before_encoding
+        PASS [   0.019s] (287/315) codex-hepta-neuron sparse::cell_preflight_tests::cell_preflight_rejects_stale_time_and_objective_before_encoding_or_dispatch
+        PASS [   0.008s] (288/315) codex-hepta-neuron sparse::tests::changed_config_is_rejected
+        PASS [   0.009s] (289/315) codex-hepta-neuron sparse::tests::changed_scope_or_objective_is_rejected
+        PASS [   0.008s] (290/315) codex-hepta-neuron sparse::tests::clock_regression_is_rejected
+        PASS [   0.007s] (291/315) codex-hepta-neuron sparse::tests::damaged_checkpoint_is_rejected
+        PASS [   0.009s] (292/315) codex-hepta-neuron sparse::tests::duplicate_edges_and_row_norm_overflow_are_rejected
+        PASS [   0.007s] (293/315) codex-hepta-neuron sparse::tests::edge_order_does_not_change_config_or_output
+        PASS [   0.006s] (294/315) codex-hepta-neuron sparse::tests::invalid_dimensions_and_extreme_top_k_fail_without_overflow
+        PASS [   0.007s] (295/315) codex-hepta-neuron sparse::tests::invalid_inhibition_is_rejected
+        PASS [   0.009s] (296/315) codex-hepta-neuron sparse::tests::lateral_inhibition_changes_winner
+        PASS [   0.399s] (297/315) codex-hepta-neuron sparse::tests::long_replay_remains_bounded_and_immutable
+        PASS [   0.008s] (298/315) codex-hepta-neuron sparse::tests::missing_digest_invalid_width_and_unbounded_input_are_rejected
+        PASS [   0.008s] (299/315) codex-hepta-neuron sparse::tests::production_sparse_width_and_top_k_ratio_are_exact_at_split_boundaries
+        PASS [   0.009s] (300/315) codex-hepta-neuron sparse::tests::replay_or_skipped_sequence_is_rejected
+        PASS [   0.010s] (301/315) codex-hepta-neuron sparse::tests::saturation_and_eligibility_l1_projection_are_counted
+        PASS [   0.009s] (302/315) codex-hepta-neuron sparse::tests::signed_multiply_rounds_half_to_even
+        PASS [   0.007s] (303/315) codex-hepta-neuron sparse::tests::silent_input_has_zero_activation_with_nonnegative_thresholds
+        PASS [   0.008s] (304/315) codex-hepta-neuron sparse::tests::supplied_numeric_values_are_bound_not_just_caller_digest
+        PASS [   0.009s] (305/315) codex-hepta-neuron sparse::tests::tick_is_replay_deterministic_and_inputs_are_immutable
+        PASS [   0.007s] (306/315) codex-hepta-neuron sparse::tests::ticks_advance_sequence_without_changing_artifact_generation
+        PASS [   0.010s] (307/315) codex-hepta-neuron sparse::tests::tie_uses_canonical_unit_and_homeostasis_is_exact
+        PASS [   0.007s] (308/315) codex-hepta-neuron tests::generation_must_advance
+        PASS [   0.008s] (309/315) codex-hepta-neuron tests::model_drift_is_rejected
+        PASS [   0.009s] (310/315) codex-hepta-neuron tests::step_is_deterministic_and_authority_free
+        PASS [   0.008s] (311/315) codex-hepta-neuron tests::width_drift_is_rejected
+        PASS [   0.160s] (312/315) codex-hepta-neuron witness::tests::witness_capacity_and_independent_writer_are_bounded
+        PASS [   0.042s] (313/315) codex-hepta-neuron witness::tests::witness_history_survives_reopen_and_fences_stale_cas
+        PASS [   0.030s] (314/315) codex-hepta-neuron witness::tests::wrong_scope_generation_and_corruption_never_reinitialize_history
+        PASS [   7.253s] (315/315) codex-hepta-neuron journal::tests::every_partial_frame_boundary_recovers_only_the_predecessor
+────────────
+     Summary [  12.129s] 315 tests run: 315 passed, 0 skipped
