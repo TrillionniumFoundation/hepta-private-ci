@@ -242,3 +242,72 @@ fn original_row_budget_and_exact_ridge_coefficient_are_checked_before_factory_wo
     assert_eq!(factories.load(Ordering::SeqCst), 0);
     assert_eq!(calls.load(Ordering::SeqCst), 0);
 }
+
+#[test]
+fn invalid_late_rows_are_rejected_before_any_factory_or_encoder_work() {
+    let mut cases = Vec::new();
+    for case in 0..9 {
+        let mut input = rows();
+        match case {
+            0 => input[2].row_id = Digest32::ZERO,
+            1 => input[2].source_digest = Digest32::ZERO,
+            2 => input[2].row_id = input[0].row_id,
+            3 => input[2].targets_q24.clear(),
+            4 => input[2].targets_q24 = vec![0; 4097],
+            5 => input[2].targets_q24[0] = crate::MAX_CELL_HEAD_Q24_V1 + 1,
+            6 => input[2].input_q24.clear(),
+            7 => input[2].input_q24 = vec![0; crate::MAX_SHARED_ENCODER_FEATURES_V1 + 1],
+            8 => input[2].input_q24[0] = i64::MAX,
+            _ => unreachable!(),
+        }
+        let calls = Arc::new(AtomicUsize::new(0));
+        let factories = AtomicUsize::new(0);
+        let (parent, source) = models(&calls, Q);
+        let run = select_cell_edge(
+            &parent,
+            &source,
+            &plan(/*edge_price_q24*/ 0),
+            &input,
+            || {
+                factories.fetch_add(1, Ordering::SeqCst);
+                Ok(base(&calls))
+            },
+        );
+        assert_eq!(run.selected, None);
+        assert!(run.attempts.iter().all(|attempt| attempt.outcome.is_err()));
+        cases.push((
+            factories.load(Ordering::SeqCst),
+            calls.load(Ordering::SeqCst),
+            run.attempts.map(|attempt| attempt.fit_attempts),
+        ));
+    }
+    assert_eq!(cases, vec![(0, 0, [0, 0]); 9]);
+}
+
+#[test]
+fn oversized_upstream_artifact_is_refused_before_factory_and_copy() {
+    let calls = Arc::new(AtomicUsize::new(0));
+    let factories = AtomicUsize::new(0);
+    let (parent, _) = models(&calls, Q);
+    let oversized = vec![b' '; crate::MAX_CELL_HEAD_ARTIFACT_BYTES_V1 + 1];
+    let run = select_cell_edge(
+        &parent,
+        &oversized,
+        &plan(/*edge_price_q24*/ 0),
+        &rows(),
+        || {
+            factories.fetch_add(1, Ordering::SeqCst);
+            Ok(base(&calls))
+        },
+    );
+    assert_eq!(run.selected, None);
+    assert!(run.attempts[0].outcome.is_ok());
+    assert_eq!(
+        run.attempts[1].outcome.as_ref().err(),
+        Some(&CellEdgeSelectionError::Source(CellEdgeError::Artifact))
+    );
+    assert_eq!(run.attempts[1].fit_attempts, 0);
+    assert!(run.attempts[1].encoder_cost.is_none());
+    assert_eq!(factories.load(Ordering::SeqCst), 1);
+    assert_eq!(calls.load(Ordering::SeqCst), 6);
+}
