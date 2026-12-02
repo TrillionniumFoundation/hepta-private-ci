@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.hcsn-phase-head-pow2-calibration.protocol.v1",
+  "status": "PRE_EXECUTION_REVIEW_CORRECTIONS_COMPLETE",
+  "parent_source_commit": "713acf34d0695c2e999cb0aed62e6c0d234783cb",
+  "parent_result_sha256": "f1c451e6362a3a45147a61375b8aff9d8485f0bc0f054a4c95f14ec8e1ff938d",
+  "parent_candidates_seal_sha256": "c4f8efcd959717db4dcb08df325cd02569c78706d0baafabcf7e07fbf819f84f",
+  "parents": [
+    "KEEP",
+    "HEAD_RIDGE",
+    "HEAD_ADAM64"
+  ],
+  "body": "2174 F32 prefix words plus header remain byte identical",
+  "head_words": 490,
+  "grid": {
+    "exponents": [
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "inverse_temperature": "a=2^k",
+    "selection": "Minimum stable F64 training NLL on native parent logits; deterministic tie (loss,abs(k),k)",
+    "test_feedback_used": false,
+    "loss_evaluations": 27,
+    "actual_materialized_profiles": 3,
+    "post_failure_second_choice": false
+  },
+  "invariance": {
+    "parameter_gate": "F32 ldexp then inverse ldexp recovers every head word; finite",
+    "training_arithmetic_gate": "For native training features H, dyadic exponent lower bound and outward positive-sum upper bound prove no subnormal/overflow at all original and scaled FMA/bias rounds",
+    "lattice": "emin=min(nonzero w exponent + nonzero h exponent, nonzero bias exponent); min(emin,emin+k)>=-125",
+    "magnitude": "2*nextafter(S_hat*(1+2^-40),+inf)*max(1,2^k)<=2^126",
+    "actual_gate": "Every training and test logit bit equals F32 ldexp(parent logit,k); every action/event unchanged",
+    "global_scope": "Conditional theorem; measured corpus checks are not a claim for unseen inputs"
+  },
+  "evaluation": {
+    "train_rows": 7494,
+    "test_rows": 3498,
+    "full_encoder_rows": 55458,
+    "native_calls": 9,
+    "neural_gradient_steps": 0,
+    "new_body_steps": 0,
+    "new_independent_worlds": 0,
+    "stages": [
+      "Native parent train logits for all3",
+      "Grid selection from training NLL only",
+      "Seal all3 exact candidate weights/patches",
+      "Native candidate train/test, exact scaled-bit gates",
+      "Parse existing disclosed test labels; report all3 test NLL and unchanged accuracy"
+    ]
+  },
+  "inverse": "Restore parent-arm bytes then apply already frozen parent inverse to original KEEP; validate both entire10664-byte files",
+  "classification": "Finite one-dimensional loss-evaluated weight search with activation-based range proof; no backprop, not zero-data manual editing",
+  "frozen_reference": "Same v1 Rust instrumented binary and actual saved3 checkpoints; no recompilation or backend change",
+  "budget": {
+    "scientific_cpu_seconds": 60,
+    "wall_seconds": 180,
+    "threads": 1,
+    "memory_bytes": 1073741824,
+    "new_artifact_bytes": 33554432,
+    "min_free_bytes": 1073741824
+  },
+  "failure": "Stop on first identity, normality, finite, prefix, inverse or actual scaled-bit mismatch; preserve costs/outputs; no altered k/flags or re-fit",
+  "scope": "Development replay of previously disclosed test data; no production promotion or all-old-correct repair claim",
+  "execution_integrity": {
+    "setup_cost": "Input SHA checks, loading, feature exponent/range preprocessing and thread inspection are separately timed; setup plus science share the hard budget",
+    "native_failure": "Request recorded before execution; subprocess partial stdout/stderr and cost retained in finally including TimeoutExpired; validated completed rows counted separately",
+    "failure_snapshot": "Exclusive failure file includes complete run ledger and elapsed CPU/wall",
+    "NLL_recompute": "Complete native logit bits remain a hard gate; report repeated F64 NLL aggregation difference separately"
+  }
+}
