@@ -1,6 +1,7 @@
 use super::certificate::cold_parameters;
 use super::certificate::two_rows;
 use super::*;
+use pretty_assertions::assert_eq;
 
 #[test]
 fn native_q24_integer_feature_replay_has_exact_zero_extra_allowance() -> TestResult {
