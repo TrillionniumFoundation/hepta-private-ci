@@ -50,6 +50,32 @@ confidence/OOD adapter exists. No current weight, topology or artifact is change
 Real model receipts, ablations, measured latency and longitudinal efficacy remain
 external or later-package evidence, not consequences of these unit tests.
 
+## Explicit V2 runtime identity record
+
+`NeuronRuntimeBindingV2` prepares a new native profile whose model digest commits
+to the complete runtime tuple: length-framed configuration/model IDs, generation,
+all model and normalization digests, dimensions, calibration and resource limits.
+The tuple excludes only the outer `native_config_digest` to avoid a hash cycle;
+the native config digest is recomputed after replacing its model identity. It
+therefore also binds all kernel parameters. V1 head-only native identities and
+the `body-binding.v1` encoding retain their original meaning.
+
+The immutable `HPTNRB02` record is bounded to 8192 bytes. Its 44-byte header is
+magic, a big-endian u32 payload length and a domain-separated SHA-256 digest. The
+payload is scope digest, objective digest, a big-endian u32 tuple-byte length,
+the canonical tuple bytes and the bound native-config digest. Unknown versions,
+extra bytes, corrupt records and mismatching scopes/tuples are rejected. Recovery
+does not create or repair a record. Bootstrap may finish an exact matching
+payload prefix only when the entire digest header survived; a shorter prefix
+cannot establish which tuple was intended and is rejected.
+
+The sidecar alone is not proof of model identity. The V2 native config must also
+match the journal and independently witnessed checkpoint. A host must persist
+the record's directory entry, retain its exclusive advisory file lock, and bind
+the selected artifacts and current owner independently. There is no automatic
+V1 state migration, no reconstruction of an absent historical encoder identity,
+and no new model-use authority.
+
 ## Verification and rollback
 
 Run `just test --locked -p codex-hepta-neuron`, locked all-target compilation,

@@ -18,6 +18,9 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use pretty_assertions::assert_eq;
 
+#[path = "runtime_binding_tests.rs"]
+mod binding_tests;
+
 const Q: i64 = 1 << 24;
 static NEXT: AtomicU64 = AtomicU64::new(0);
 

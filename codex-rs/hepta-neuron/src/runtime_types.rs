@@ -404,6 +404,7 @@ pub enum NeuronRuntimeError {
     BootstrapWitnessPresent,
     RecoveryWitnessMismatch,
     PendingReconciliation,
+    Binding(crate::NeuronRuntimeBindingErrorV2),
     Model(NeuronModelError),
     Deletion(DeletionRebuildError),
     Journal(JournalError),
@@ -422,6 +423,12 @@ impl fmt::Display for NeuronRuntimeError {
 }
 
 impl StdError for NeuronRuntimeError {}
+
+impl From<crate::NeuronRuntimeBindingErrorV2> for NeuronRuntimeError {
+    fn from(error: crate::NeuronRuntimeBindingErrorV2) -> Self {
+        Self::Binding(error)
+    }
+}
 
 impl From<JournalError> for NeuronRuntimeError {
     fn from(error: JournalError) -> Self {
