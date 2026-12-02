@@ -1,0 +1,39 @@
+name: Isolated Windows logon qualification e649
+
+on:
+  pull_request:
+    paths:
+      - qualification/windows_logon_e649/**
+      - .github/workflows/windows-logon-e649.yml
+
+permissions:
+  contents: read
+
+jobs:
+  native-logon:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact qualification head
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Exercise isolated native accounts and broker transaction
+        shell: pwsh
+        env:
+          HEPTA_SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $evidence = Join-Path $env:RUNNER_TEMP 'hepta-win-e649-evidence'
+          & pwsh -NoLogo -NoProfile -NonInteractive -File ./qualification/windows_logon_e649/Run.ps1 -EvidenceDirectory $evidence
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve sanitized native results
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: windows-logon-e649-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hepta-win-e649-evidence
+          if-no-files-found: warn
+          retention-days: 14
