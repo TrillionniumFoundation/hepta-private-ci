@@ -1,0 +1,13 @@
+# Completed original4324 Belief49 action-map proposal
+
+The one registered LP finished as **NUMERICAL_NO_ENDPOINT_UNPROVEN**. HiGHS reported numerical infeasibility after 128 dual-simplex iterations. It returned no endpoint or marginals. No candidate checkpoint, native verification or owner roundtrip was dispatched under this family.
+
+The immutable supplied program has 72,503 inequalities, 98 variables (49 model coefficients and 49 L1 epigraph coordinates), and 3,548,041 stored coefficients. It covers the original 59,256 disclosed states: 13,149 continuation states and 46,107 terminal states. None of the continuation intervals was empty under the registered contraction. All 18,644 threshold records and supplied words were retained privately.
+
+The original source, runtime and inputs did not change. Proposal accounting was 6.947388535 CPU seconds and 7.748808167991228 wall seconds, within the registered 180/360-second limits. The coefficient box was [-8,8]; the radius fixed from source weights before solving was 57.07815828028899.
+
+An independent zero-solver audit rebound all 59,256 states to their original trace words/actions, checked every supplied row and all 18,644 threshold enclosures using a tighter 256-bit integer grid and 96-term series. It verified 262 input files. Among the 2,844,288 hidden entries, no word equalled +1 or -1, and none of the 48 hidden columns was constant. There were 51,946 exact hidden48/legal-mask groups and 7,310 duplicate rows; no group required conflicting target actions. These observations do not establish linear separability or explain the numerical infeasibility by themselves.
+
+The original proposal therefore supplies a bounded negative numerical result, not an exact infeasibility certificate. The complete supplied arrays, raw solver result, source capture and durable terminal closure are retained. A separate archive-launch attempt remains UNKNOWN and has not been replayed; no complete ZIP archive is claimed. The independent matrix audit was performed in a distinct zero-solver scope with that relationship recorded.
+
+A separate certificate-only study has been frozen at fd2752f03770ccfe70a5eaaa9a1df161c87fc4c5. At this snapshot its zero-science preparation request is awaiting transport reconciliation and its additional dual LP has not been dispatched. It must prove exact nonnegative multipliers, exact zero stationarity and a strictly negative exact RHS before an exclusion claim is made. The original numerical result will remain unchanged. Neither scope establishes a global native libm theorem, broader original4324 impossibility, unseen-data performance or priced NDU gain.
