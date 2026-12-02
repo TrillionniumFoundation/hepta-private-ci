@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.wsp-ndu.measure-binding-independent-static-review.v1",
+  "reviewer": "neuron_recovery",
+  "source_commit": "45ead8d4f3c68993c376f72281f57df5769dfe01",
+  "initial_reviewed_commit": "4334a6e2079ac1457c15f5a87e3a58ff8054b688",
+  "status": "STATIC_MATH_AND_TYPED_BINDING_REVIEW_PASS_ACTUAL_HOST_INTEGRATION_PENDING",
+  "sources": [
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_measure.rs",
+      "git_blob_sha1": "64e9ef0d194d3b816afb31af7b814db92625211a"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_context.rs",
+      "git_blob_sha1": "f58e2419072d33ebcfa6bc72c090da10825fa5d9"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/planner_weight.rs",
+      "git_blob_sha1": "e5771d11c1d9d130e2082a105d04b6d8cded7d20"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_evidence.rs",
+      "git_blob_sha1": "8a156ce4f918997d9f0281c6489ffcf31f794c47"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_fixed.rs",
+      "git_blob_sha1": "41d13cbf01115c0a2a1acfad98528fa32ff785c4"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/src/wsp_evidence_tests.rs",
+      "git_blob_sha1": "b386c52cb1d8c5330d0552df987caa0f5e91aff9"
+    }
+  ],
+  "review_scope": "Complete4334 measure/evidence/context/planner and new clamp;45 final arithmetic-equivalent formatting verified for measure/context/planner, plus actual absolute/gross consistency delta and its controls.",
+  "findings": [
+    "Canonical measure encoding binds semantic profile, metric, evaluated law, aggregation and population, source-unit name and definition digest, destination axis/unit, registry and normalization manifests.",
+    "Evidence population and semantic-profile fields are explicitly cross-checked; context and evidence independently resolved complete measures must equal before priced comparison.",
+    "Current adapter supports uniform root mean, aggregate-then-normalize and costs-after-quality-normalization; other declared alternatives are rejected, not approximated.",
+    "Absolute baseline/candidate intervals are separately directed to Q32, monotonically affined/clipped, and only then differenced. No clipping of gross improvement delta or invented zero baseline.",
+    "Single offset owner is enforced. Separate work charges receive scaling but no observation offset or quality clip; registered cost placement explicitly binds this order.",
+    "LegacyAffineRelative is rejected by the current absolute-quality adapter; missing absolute values cannot form a priced comparison.",
+    "Independent Q32 absolute difference and paired gross band must intersect. This is a necessary coarse consistency test, not sufficient authentication or exact-F64 consistency.",
+    "Existing conservative Max/Min endpoint selection, nonnegative quantity/price, checked arithmetic, absolute resource binding and true NDU entry retain their reviewed scope.",
+    "Legacy v1 evidence is not silently assigned a measurement; versioned wire and complete re-encoding reject malformed/extending/truncated representations."
+  ],
+  "remaining_scope": [
+    "Host-owned immutable evidence source and registered utility owner must actually authenticate unit definitions and semantic-profile/value mapping; matching nonzero digests alone do not supply this authority.",
+    "No actual utility context, deployment price, cost observation or live effect was created by this review. Missing ones remains Unpriced.",
+    "Coarse interval overlap can accept ambiguous inconsistent fine intervals; it is deliberately necessary-only.",
+    "Clipped quality plus additive other-owner contributions/costs is the explicitly registered composition; no arbitrary cross-owner clipping model is inferred.",
+    "No all-state net noninferiority, global weight-space optimum or production eligibility is established."
+  ],
+  "new_model_forwards": 0,
+  "new_worlds": 0,
+  "new_solver_calls": 0,
+  "new_price_observations": 0,
+  "new_test_executions_by_reviewer": 0,
+  "CI_scope": "925 source's150 synthetic PASS remains its own historical identity. Final45 build/test result is owned by runtime recovery and not claimed by this static review."
+}
