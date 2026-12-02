@@ -172,7 +172,7 @@ fn measurement_wire_binds_exact_contract_and_refuses_legacy_v1_inference() {
     for end in 0..bytes.len() {
         assert!(decode_weight_measure(&bytes[..end]).is_err());
     }
-    let mut extended = bytes.clone();
+    let mut extended = bytes;
     extended.push(0);
     assert!(decode_weight_measure(&extended).is_err());
     source.bytes[..8].copy_from_slice(b"HWPSEV01");
@@ -187,7 +187,7 @@ fn measurement_wire_binds_exact_contract_and_refuses_legacy_v1_inference() {
         .unwrap_err(),
         WeightEvidenceError::InvalidEncoding
     );
-    let mut wrong = record.clone();
+    let mut wrong = record;
     wrong.binding.measure.aggregation =
         WeightMeasureAggregation::UniformCohortRootMean { world_count: 3 };
     assert_eq!(
