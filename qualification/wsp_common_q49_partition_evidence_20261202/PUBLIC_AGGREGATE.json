@@ -1,0 +1,177 @@
+{
+  "schema": "hepta.common-q49-and-native-partition.public-aggregate.v1",
+  "scope": "Three frozen studies on existing 128-world captures; one common-Q49 proposal LP and two zero-forward exact artifact audits. No new checkpoint, world, model quality result or training comparison.",
+  "common_Q49": {
+    "result_sha256": "861af1113c8d037a979d9c63c756fac196188c1e1e3673640c94e2c55aaa1324",
+    "source_commit": "b61ac7779352a4331bb2a0d44f669e344ac92631",
+    "source_seal_sha256": "830d8a9cd1596fe0a92d686faef126fa903c9e6a40d39d7eaf242cd8897ecb66",
+    "result": {
+      "status": "NO_FINITE_ENDPOINT_UNPROVEN",
+      "candidate_created": false,
+      "phase": "single_outer_minL1_LP",
+      "solver_calls": 1,
+      "solver": {
+        "status": 2,
+        "success": false,
+        "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "cpu_seconds": 0.5283446589999998,
+        "wall_seconds": 0.5295999600202776,
+        "warnings": [
+          "Unrecognized options detected: {'threads': 1, 'parallel': False, 'random_seed': 0}. These will be passed to HiGHS verbatim."
+        ],
+        "objective": null,
+        "iterations": 343,
+        "minimum_L2_value_or_NDU_claimed": false,
+        "exact_Farkas_certificate": false,
+        "numeric_status_is_not_infeasibility_proof": true
+      },
+      "new_worlds": 0,
+      "fresh512_accessed": false,
+      "final1024_accessed": false,
+      "training_steps": 0,
+      "second_endpoint": false,
+      "production_adoption": false,
+      "global_Q147_infeasibility_proven": false,
+      "cpu_seconds": 2.068851322,
+      "wall_seconds": 2.366136488999473,
+      "numpy_scipy_import_cpu_seconds": 0.139263961,
+      "numpy_scipy_import_wall_seconds": 0.2347116500022821,
+      "timing_scope": "Before NumPy/SciPy/qualification imports; interpreter startup and prior stdlib imports excluded."
+    },
+    "rows": 18886,
+    "variables": 98,
+    "weight_shift_coordinates": 49,
+    "selector_binaries": 0,
+    "stored_coefficients": 920808
+  },
+  "certificate_migration": {
+    "source_commit": "5eae71708b73a23782da9bda002a8963bd44b544",
+    "source_seal_sha256": "ed50b096a38975655d2b04d1f63cf5f1a384ea0e0ac8fe091a0a6e26adc76918",
+    "result_sha256": "824799dd44f125adecb259ca05ca471635cdab5aed72695123e27d1668857508",
+    "result": {
+      "schema": "hepta.common-q49.complete-farkas-support-migration.v1",
+      "status": "FULL_SUPPORT_MIGRATION_NOT_ESTABLISHED_UNPROVEN",
+      "original_certificate_valid": true,
+      "original_support": 50,
+      "mapped_support": 29,
+      "unmapped_support": 21,
+      "new_unique_rows_checked": 29,
+      "old_ideal_RHS_implied_count": 29,
+      "old_serialized_RHS_implied_by_rho_count": 29,
+      "all_support_mapped": false,
+      "new_exact_certificate": false,
+      "new_weighted_rhs_exact": null,
+      "scope": "One artifact-only exact migration of the entire fixed 50-row old Q147 certificate to already sealed common-Q49 necessary outer rows, for the old captured program and fixed B49, joint-radius domain, and locally A_KEEP>=0 sufficient safe family. Neither numerical LP status nor a failed mapping excludes arbitrary Q147/full-Delta-safe policies.",
+      "unmapped_does_not_prove_nonimplication_under_arbitrary_row_combinations": true,
+      "no_universal_Q147_or_full_Delta_exclusion": true,
+      "counts": {
+        "optimizer_calls": 0,
+        "neural_backend_forward_calls": 0,
+        "new_value_DPs": 0,
+        "new_worlds": 0,
+        "fresh512_accessed": false,
+        "final1024_accessed": false,
+        "checkpoint_candidates": 0,
+        "captured_state_rows_loaded": 59256,
+        "existing_new_necessary_rows_indexed": 18788,
+        "exact_old_q0_dot_rows": 50,
+        "original_certificate_normal_coordinates": 147,
+        "projected_normal_coordinates": 49
+      },
+      "old_certificate_sha256": "e542aa9828848a18061592018db6bedabe49a06cae6cf9c5e9640dd2daa370d7",
+      "new_LP_sha256": "a4ed394e0dd5653f59c0a5a47903e08f6df153cc4c8181a7c27f6a621c873e04",
+      "cost": {
+        "imports_cpu_seconds": 0.043766257,
+        "imports_wall_seconds": 0.07203670800663531,
+        "whole_cpu_seconds_through_audit": 1.75067397,
+        "whole_wall_seconds_through_audit": 2.332703901018249
+      },
+      "source_protocol_sha256": "2bd483f6b9427cfe811d5d9aa98261d37d7724590a46079b07f3733c3c27ef86",
+      "production_adoption": false
+    },
+    "mapping_breakdown": {
+      "upper_mapped": 26,
+      "lower_mapped": 3,
+      "upper_unmapped": 2,
+      "lower_unmapped": 19,
+      "all_unmapped_current_row_kind": 0
+    },
+    "full_mapping_sha256": "c1130c60e304b0cdb63bddc23839ed0d85e4bc9a96f33835b9e3d2f5c425bd36"
+  },
+  "old_native_partition": {
+    "source_commit": "8262458040ada1f58c81d8439545cefb97ee5c75",
+    "source_seal_sha256": "682bd95b71ecf0a6cb2e73693954af770e835a5346c87f2548e745f4d808ccec",
+    "result_sha256": "11694b56c1bb197d53ac901ea429217c89cf1815b95d91a10404144866e03a60",
+    "result": {
+      "schema": "hepta.old-native.exact-hidden-mask-partition.v1",
+      "status": "COMPLETE_EXACT_PARTITION_AUDIT",
+      "worlds": 128,
+      "states": 59256,
+      "state_coverage_complete": true,
+      "legal_mask_parity": true,
+      "old_groups": 52226,
+      "native_groups": 51946,
+      "old_duplicate_groups": 6449,
+      "native_duplicate_groups": 6731,
+      "old_largest_group": 4,
+      "native_largest_group": 4,
+      "old_groups_split_by_native": 280,
+      "states_in_old_split_groups": 611,
+      "native_groups_merging_distinct_old": 558,
+      "states_in_native_merge_groups": 1161,
+      "relation_edges": 52506,
+      "same_equivalence_partition": false,
+      "old_H49_word_identical_to_native_rows": 0,
+      "old_H49_word_different_from_native_rows": 59256,
+      "word_parity_not_inferred_from_partition_parity": true,
+      "conditional_same_task_labels_only": {
+        "old_group_relaxation_applies_to_native_stateless_decoder": false,
+        "any_old_finite_lookup_can_lift_to_native_partition": false,
+        "neither_claim_transfers_linear_readout_realizability_or_exact_certificate_coefficients": true,
+        "neither_claim_identifies_raw_and_native_normalized_physical_laws": true
+      },
+      "counts": {
+        "new_neural_backend_forwards": 0,
+        "new_readout_evaluations": 0,
+        "new_Bellman_DPs": 0,
+        "optimizer_calls": 0,
+        "new_worlds": 0,
+        "fresh512_accessed": false,
+        "final1024_accessed": false,
+        "checkpoint_candidates": 0,
+        "archive_state_rows_joined": 59256
+      },
+      "scope": "Compare exact equivalence relations induced by frozen old captured H49+legal-mask words and frozen native08 H49+legal-mask words on the same 128 already disclosed worlds. No forward, policy optimization, value recomputation, new cohort or parameter edit. No certificate coefficient, affine realizability or physical-law equivalence follows from partition equivalence.",
+      "output_bytes_before_receipts": 38071364,
+      "cost": {
+        "imports_cpu_seconds": 0.068302523,
+        "imports_wall_seconds": 0.06830257500405423,
+        "whole_cpu_seconds_through_audit": 4.995678765999999,
+        "whole_wall_seconds_through_audit": 5.8734647239907645
+      },
+      "source_protocol_sha256": "784e848e8b7b4db0dd82a2af54fe981466d0a224e42b017b1eea488d09d145de",
+      "production_adoption": false
+    },
+    "complete_key_table_sha256": "c0447c5450656e4806f4caa056072f4147ce272cd866025826d32fb63511043e",
+    "full_witness_sha256": "73ac8ce7a4597b6c8c1ee0b60cf0437d1c95add1f8a0b2b46acf710aeaace115"
+  },
+  "baseline_native_evidence": {
+    "primary_packet_sha256": "4abf290a0d0854bfa9f4ea10e741fd03d641f82d9ae968d1a79857f7548f423c",
+    "runtime_source": "08c930228e141cbe92ed07a985ce25b303ced11d",
+    "binary_sha256": "081a696d4ac1de0ffbe8e44103385c08a5bce1b780824b64d11ab5803f38f867",
+    "note": "This addendum does not rerun or replace the independently qualified actual native128 action/value/patch/inverse evidence."
+  },
+  "scientific_cost": {
+    "reported_process_CPU_sum_seconds": 8.815204057999999,
+    "reported_process_wall_sum_seconds": 10.572305114008486,
+    "scope": "Three scientific process report timing scopes; source staging, reviews, metadata reads, packaging, interpreter startup and provider billing are not included in this subtotal. No speedup or equal-compute claim.",
+    "solver_calls": 1,
+    "neural_backend_forward_calls": 0,
+    "new_value_DPs": 0,
+    "checkpoint_candidates": 0,
+    "new_worlds": 0,
+    "fresh512_accessed": false,
+    "final1024_accessed": false,
+    "production_adoption": false
+  }
+}
