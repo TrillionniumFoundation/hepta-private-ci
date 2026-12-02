@@ -28,7 +28,9 @@ Cell 的耐久 owner 已有独立见证。`CellOwnerJournalV1<W: AnchorWitnessSt
 
 ## 生产调用点搜索的结果
 
-本次完整 `codex-rs` checkout 的类型与构造调用搜索已保存为 `production_callsite_search.json` 和 `owner_type_callsite_search.json`。排除测试后，当前命中位于 `hepta-neuron` 库内部；未找到把 Cell owner 接到 `NeuronRuntime::bootstrap_bound_v2`/`canonical_checkpoint` 的普通 daemon 调用链。因此同树包测试证明两组实现能够共同编译并执行回归，不证明 daemon 已有这条生产通路。
+本次完整 `codex-rs` checkout 的类型与构造调用搜索已保存为 `production_callsite_search.json`、`owner_type_callsite_search.json` 和 `host_and_cell_api_search.json`，精确文件范围和摘要另见 `owner_api_coverage_manifest.json`：在集成 HEAD `8e7b11e85bde177a9194f7c1ec477aa0a2d60ea0`，扫描 3,957 个非独立测试 Rust 文件，共 56,970,489 bytes；该命名范围的 tracked 文件遗漏 0 个，混入 untracked 文件 0 个。15 个明确命名的 API/type 构成检索集合；文件内的 `cfg(test)` 仍可能被扫描，返回引用已人工归类。已有两个真实宿主包装：`hepta-agentd/src/neuron_runtime.rs::AgentdNeuronOwner<W,P>` 持有调用者提供的 runtime 与 inference-control port，其 `tick` 构造 `InferenceControlModelPort` 后调用 runtime；`hepta-intelligence/src/neuron_runtime.rs::run_neuron_tick_v1` 接收既有 runtime/model 并转发 tick。前者源码明确声明，构造 owner 本身不会把它激活到 daemon startup。
+
+对 owner、tick helper 和 Cell 主要 API 的全范围命名引用复查中，两个包装在其定义文件之外的生产命中是各自 `lib.rs` 的公开导出，尚未发现普通 startup 构造或调用点。这些包装没有建立 Cell owner 到 V2 binding/bootstrap/checkpoint export 的映射。同树包测试验证两组库实现的兼容与回归；宿主适配器的存在不能替代普通 daemon 创建和调用这条完整链的证据。类型引用搜索是有明确文件范围的词法检查，不是全仓库语义审计或完整调用图。
 
 具体状态所有者是 `cell_journal.rs::CellOwnerJournalV1` 及其内部 `CellPartitionOwnerV1`；后者的 `Partition` 持有 snapshot、receipt 历史和 pending admission。`runtime.rs::NeuronRuntime` 另行持有自己的 journal/witness/pending/binding。它们当前没有共享一个可直接导出的状态所有者。
 
