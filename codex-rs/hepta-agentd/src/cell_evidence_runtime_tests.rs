@@ -147,7 +147,7 @@ async fn real_run_owns_cell_queries_from_startup_through_generation_fence_and_ex
     std::fs::write(identity.home_root.join("config.toml"), format!(
         "model='fixture'\nmodel_provider='fixture'\n[model_providers.fixture]\nname='local fixture'\nbase_url='{}'\nwire_api='responses'\nrequest_max_retries=0\n", server.uri()
     )).expect("local test provider config");
-    let task = tokio::spawn(crate::run(config, codex_arg0::Arg0DispatchPaths {
+    let mut task = tokio::spawn(crate::run(config, codex_arg0::Arg0DispatchPaths {
         codex_self_exe: Some(codex_utils_cargo_bin::cargo_bin("codex").expect("actual Codex binary")),
         ..Default::default()
     }));
@@ -156,6 +156,10 @@ async fn real_run_owns_cell_queries_from_startup_through_generation_fence_and_ex
             match handle.query(operation.clone(), digest).await {
                 Err(Error::Busy) => tokio::task::yield_now().await,
                 Err(Error::NotReady) => break,
+                Err(Error::Closed) => {
+                    let outcome = (&mut task).await;
+                    panic!("Starting generation owner closed; real run returned {outcome:?}");
+                }
                 result => panic!("Starting generation returned {result:?}"),
             }
         }
