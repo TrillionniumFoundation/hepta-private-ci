@@ -50,6 +50,7 @@ pub use provider_effect_store::StoredProviderEffect;
 pub use provider_effect_store::StoredProviderEffectAck;
 pub use provider_effect_store::StoredProviderEffectIntent;
 pub use provider_effect_store::StoredProviderEffectUncertainty;
+pub use provider_store::ProviderTurnEvidenceSnapshot;
 pub use provider_store::StoredProviderAttemptEvidence;
 pub use provider_store::StoredProviderIntent;
 pub use provider_store::StoredProviderReceipt;
@@ -111,6 +112,10 @@ mod provider_tests;
 #[cfg(test)]
 #[path = "provider_claim_tests.rs"]
 mod provider_claim_tests;
+
+#[cfg(test)]
+#[path = "provider_turn_tests.rs"]
+mod provider_turn_tests;
 
 #[cfg(test)]
 #[path = "provider_effect_tests.rs"]
