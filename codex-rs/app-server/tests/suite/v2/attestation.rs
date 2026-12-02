@@ -9,6 +9,7 @@ use codex_app_server_protocol::AttestationGenerateResponse;
 use codex_app_server_protocol::ClientInfo;
 use codex_app_server_protocol::InitializeCapabilities;
 use codex_app_server_protocol::JSONRPCMessage;
+use codex_app_server_protocol::JSONRPCRequest;
 use codex_app_server_protocol::JSONRPCResponse;
 use codex_app_server_protocol::RequestId;
 use codex_app_server_protocol::ServerRequest;
@@ -94,12 +95,17 @@ async fn attestation_generate_round_trip_adds_header_to_responses_websocket_hand
         bail!("expected initialize response, got {initialized:?}");
     };
 
+    let mut attestation_requests = 0;
     let thread_request_id = mcp
         .send_thread_start_request_with_auto_env(ThreadStartParams::default())
         .await?;
     let thread_response: JSONRPCResponse = timeout(
         DEFAULT_READ_TIMEOUT,
-        mcp.read_stream_until_response_message(RequestId::Integer(thread_request_id)),
+        response_while_serving_attestation(
+            &mut mcp,
+            RequestId::Integer(thread_request_id),
+            &mut attestation_requests,
+        ),
     )
     .await??;
     let ThreadStartResponse { thread, .. } = to_response(thread_response)?;
@@ -117,28 +123,20 @@ async fn attestation_generate_round_trip_adds_header_to_responses_websocket_hand
         .await?;
     let turn_response: JSONRPCResponse = timeout(
         DEFAULT_READ_TIMEOUT,
-        mcp.read_stream_until_response_message(RequestId::Integer(turn_request_id)),
+        response_while_serving_attestation(
+            &mut mcp,
+            RequestId::Integer(turn_request_id),
+            &mut attestation_requests,
+        ),
     )
     .await??;
     let _: TurnStartResponse = to_response(turn_response)?;
 
-    let mut attestation_requests = 0;
     timeout(DEFAULT_READ_TIMEOUT, async {
         loop {
             match mcp.read_next_message().await? {
                 JSONRPCMessage::Request(request) => {
-                    let request = ServerRequest::try_from(request)?;
-                    let ServerRequest::AttestationGenerate { request_id, .. } = request else {
-                        bail!("expected attestation/generate request, got {request:?}");
-                    };
-                    attestation_requests += 1;
-                    mcp.send_response(
-                        request_id,
-                        serde_json::to_value(AttestationGenerateResponse {
-                            token: ATTESTATION_HEADER.into(),
-                        })?,
-                    )
-                    .await?;
+                    answer_attestation(&mut mcp, request, &mut attestation_requests).await?;
                 }
                 JSONRPCMessage::Notification(notification)
                     if notification.method == "turn/completed" =>
@@ -164,6 +162,45 @@ async fn attestation_generate_round_trip_adds_header_to_responses_websocket_hand
     );
 
     websocket_server.shutdown().await;
+    Ok(())
+}
+
+async fn response_while_serving_attestation(
+    mcp: &mut TestAppServer,
+    request_id: RequestId,
+    attestation_requests: &mut usize,
+) -> Result<JSONRPCResponse> {
+    loop {
+        match mcp
+            .read_stream_until_response_or_request_message(request_id.clone())
+            .await?
+        {
+            JSONRPCMessage::Request(request) => {
+                answer_attestation(mcp, request, attestation_requests).await?;
+            }
+            JSONRPCMessage::Response(response) => return Ok(response),
+            message => bail!("expected successful response for {request_id:?}, got {message:?}"),
+        }
+    }
+}
+
+async fn answer_attestation(
+    mcp: &mut TestAppServer,
+    request: JSONRPCRequest,
+    attestation_requests: &mut usize,
+) -> Result<()> {
+    let request = ServerRequest::try_from(request)?;
+    let ServerRequest::AttestationGenerate { request_id, .. } = request else {
+        bail!("expected attestation/generate request, got {request:?}");
+    };
+    *attestation_requests += 1;
+    mcp.send_response(
+        request_id,
+        serde_json::to_value(AttestationGenerateResponse {
+            token: ATTESTATION_HEADER.into(),
+        })?,
+    )
+    .await?;
     Ok(())
 }
 

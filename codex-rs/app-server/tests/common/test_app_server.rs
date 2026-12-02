@@ -1644,6 +1644,22 @@ impl TestAppServer {
             .with_context(|| "failed to deserialize ServerRequest from JSONRPCRequest")
     }
 
+    /// Reads a forward response or a reverse request without consuming unrelated
+    /// buffered messages. Reverse requests have their own ID namespace.
+    pub async fn read_stream_until_response_or_request_message(
+        &mut self,
+        request_id: RequestId,
+    ) -> anyhow::Result<JSONRPCMessage> {
+        self.read_stream_until_message(|message| {
+            matches!(message, JSONRPCMessage::Request(_))
+                || (matches!(
+                    message,
+                    JSONRPCMessage::Response(_) | JSONRPCMessage::Error(_)
+                ) && Self::message_request_id(message) == Some(&request_id))
+        })
+        .await
+    }
+
     pub async fn read_stream_until_response_message(
         &mut self,
         request_id: RequestId,
