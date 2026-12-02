@@ -1,0 +1,17 @@
+{
+  "schema": "hepta.wsp.ndu-absolute-quality-test-migration.v1",
+  "source": "23270fc8e47cd736a69e1c50d4a0d236da6e00f6",
+  "run_id": 46866992289,
+  "job_id": 143410863356,
+  "tests_run": 157,
+  "passed": 156,
+  "failed": 1,
+  "skipped": 0,
+  "failed_test": "planner_weight::tests::evidence_words_and_full_conversion_intervals_remain_in_the_advisory_receipt",
+  "analysis": "The test changed only the paired gross-delta interval. V3 correctly normalizes absolute quality, whose old candidate fixture remained a point. A gross-only change must not widen the utility interval. Corrected the test to supply the matching one-ULP candidate absolute band, retain all existing assertions, and independently require retained source words, evidence identity, and directed Q32 endpoints 2^30 and 2^30+1. No production mathematical code or gate changed.",
+  "artifact_id": 15596119270,
+  "artifact_bytes": 13795,
+  "artifact_sha256": "ba61ebab961431cad69e3d47cbec4c68c026d2db60b45657d05554f681ec1d2d",
+  "format_authoritative_job": "1a23673031e-50d7-30c6",
+  "new_tests_not_yet_executed": true
+}

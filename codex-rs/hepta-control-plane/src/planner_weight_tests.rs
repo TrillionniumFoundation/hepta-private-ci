@@ -454,8 +454,18 @@ fn evidence_words_and_full_conversion_intervals_remain_in_the_advisory_receipt()
         /*lower*/ 0.25,
         f64::from_bits(/*v*/ 0.25_f64.to_bits() + 1),
     );
+    // Utility is derived from separately normalized absolute values in V3.
+    // Keep the one-ULP source interval in both the paired difference and the
+    // candidate absolute band; changing only gross_delta must not widen utility.
+    fixture.evidence.absolute_quality = Some([band(0.0, 0.0), fixture.evidence.gross_delta]);
+    let source_words = fixture.evidence.gross_delta.words();
     assert!(encode_weight_evidence(&fixture.evidence).is_ok());
     let (evidence, context, costs, snapshot, prepared) = freeze(&fixture);
+    assert_eq!(evidence.gross_delta().words(), source_words);
+    assert_eq!(
+        evidence.absolute_quality().unwrap()[1].words(),
+        source_words
+    );
     let result = plan_weight_comparison(
         &evidence,
         Some(&context),
@@ -477,6 +487,10 @@ fn evidence_words_and_full_conversion_intervals_remain_in_the_advisory_receipt()
     assert!(bound.interval.upper() > bound.interval.lower());
     assert_eq!(bound.submitted, bound.interval.lower());
     assert_eq!(result.conversion_profile, WEIGHT_Q32_CONVERSION_PROFILE);
+    assert_eq!(result.evidence_digest, evidence.record_digest());
+    let normalized = result.normalized_quality_difference.unwrap();
+    assert_eq!(normalized.lower().raw(), 1_i64 << 30);
+    assert_eq!(normalized.upper().raw(), (1_i64 << 30) + 1);
 }
 
 #[test]
