@@ -165,7 +165,10 @@ fn measurement_wire_binds_exact_contract_and_refuses_legacy_v1_inference() {
     use crate::wsp_measure::*;
     let (mut source, record) = fixture();
     let bytes = encode_weight_measure(&record.binding.measure).unwrap();
-    assert_eq!(decode_weight_measure(&bytes).unwrap(), record.binding.measure);
+    assert_eq!(
+        decode_weight_measure(&bytes).unwrap(),
+        record.binding.measure
+    );
     for end in 0..bytes.len() {
         assert!(decode_weight_measure(&bytes[..end]).is_err());
     }
@@ -173,9 +176,37 @@ fn measurement_wire_binds_exact_contract_and_refuses_legacy_v1_inference() {
     extended.push(0);
     assert!(decode_weight_measure(&extended).is_err());
     source.bytes[..8].copy_from_slice(b"HWPSEV01");
-    assert_eq!(verify_weight_evidence(&source, Digest32::of_bytes(&source.bytes),
-        &record.binding, &source.scope, 101).unwrap_err(), WeightEvidenceError::InvalidEncoding);
+    assert_eq!(
+        verify_weight_evidence(
+            &source,
+            Digest32::of_bytes(&source.bytes),
+            &record.binding,
+            &source.scope,
+            101
+        )
+        .unwrap_err(),
+        WeightEvidenceError::InvalidEncoding
+    );
     let mut wrong = record.clone();
-    wrong.binding.measure.aggregation = WeightMeasureAggregation::UniformCohortRootMean { world_count: 3 };
-    assert_eq!(encode_weight_evidence(&wrong).unwrap_err(), WeightEvidenceError::BindingMismatch);
+    wrong.binding.measure.aggregation =
+        WeightMeasureAggregation::UniformCohortRootMean { world_count: 3 };
+    assert_eq!(
+        encode_weight_evidence(&wrong).unwrap_err(),
+        WeightEvidenceError::BindingMismatch
+    );
+}
+
+#[test]
+fn contradictory_absolute_values_refuse_but_correlated_tight_delta_is_valid() {
+    use crate::wsp_test_support::band;
+    let (_, mut record) = fixture();
+    record.gross_delta = band(1.0, 1.0);
+    record.absolute_quality = Some([band(10.0, 10.0), band(9.0, 9.0)]);
+    assert_eq!(
+        encode_weight_evidence(&record).unwrap_err(),
+        WeightEvidenceError::InconsistentAbsoluteQuality
+    );
+    record.gross_delta = band(0.20, 0.21);
+    record.absolute_quality = Some([band(0.10, 0.20), band(0.30, 0.50)]);
+    assert!(encode_weight_evidence(&record).is_ok());
 }

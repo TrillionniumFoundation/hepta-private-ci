@@ -161,7 +161,8 @@ pub(crate) fn refresh_context(record: &mut WeightUtilityContextRecord) {
     record.profile.normalization_manifest_digest =
         weight_normalization_digest(&record.normalizations, record.pricing.as_deref()).unwrap();
     record.quality_measure.axis_registry_digest = record.profile.axis_registry_digest;
-    record.quality_measure.normalization_manifest_digest = record.profile.normalization_manifest_digest;
+    record.quality_measure.normalization_manifest_digest =
+        record.profile.normalization_manifest_digest;
 }
 
 /// Explicitly reissue a synthetic evidence/context mapping after fixture changes.

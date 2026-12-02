@@ -11,7 +11,10 @@ use codex_hepta_types::StableId;
 
 use crate::wsp_fixed::WeightF64Interval;
 use crate::wsp_fixed::WeightNumericError;
-use crate::wsp_measure::{WeightMeasureBinding, WeightMeasureAggregation, encode_weight_measure, decode_weight_measure};
+use crate::wsp_measure::WeightMeasureAggregation;
+use crate::wsp_measure::WeightMeasureBinding;
+use crate::wsp_measure::decode_weight_measure;
+use crate::wsp_measure::encode_weight_measure;
 
 pub const MAX_WEIGHT_EVIDENCE_BYTES: usize = 4096;
 pub const WEIGHT_EVIDENCE_PIN_COUNT: usize = 20;
@@ -149,6 +152,7 @@ pub enum WeightEvidenceError {
     InvalidScope,
     Expired,
     InvalidAccounting,
+    InconsistentAbsoluteQuality,
     Numeric(WeightNumericError),
 }
 
@@ -269,8 +273,12 @@ fn validate_record(record: &WeightEvidenceRecord) -> Result<(), WeightEvidenceEr
     let binding = &record.binding;
     encode_weight_measure(&binding.measure).map_err(|_| WeightEvidenceError::BindingMismatch)?;
     let population_matches = match binding.measure.aggregation {
-        WeightMeasureAggregation::UniformCohortRootMean { world_count } => world_count == binding.world_count,
-        WeightMeasureAggregation::AllDecisionStates { state_count } => state_count == binding.state_count,
+        WeightMeasureAggregation::UniformCohortRootMean { world_count } => {
+            world_count == binding.world_count
+        }
+        WeightMeasureAggregation::AllDecisionStates { state_count } => {
+            state_count == binding.state_count
+        }
     };
     if !population_matches
         || binding.measure.semantic_profile != binding.pin(WeightEvidencePin::SemanticProfile)
@@ -285,6 +293,17 @@ fn validate_record(record: &WeightEvidenceRecord) -> Result<(), WeightEvidenceEr
             && binding.original_parameter_words_changed != 0)
     {
         return Err(WeightEvidenceError::BindingMismatch);
+    }
+    if let Some([baseline, candidate]) = record.absolute_quality {
+        // Necessary consistency only. Paired deltas may be substantially tighter
+        // than independently enclosed absolute values; require overlap, not containment.
+        let independent = candidate
+            .directed_q32()?
+            .checked_sub(baseline.directed_q32()?)?;
+        let paired = record.gross_delta.directed_q32()?;
+        if independent.upper() < paired.lower() || paired.upper() < independent.lower() {
+            return Err(WeightEvidenceError::InconsistentAbsoluteQuality);
+        }
     }
     if !record.declared_edit_cost.is_finite() || record.declared_edit_cost < 0.0 {
         return Err(WeightEvidenceError::InvalidAccounting);
@@ -323,9 +342,17 @@ fn decode_weight_evidence(bytes: &[u8]) -> Result<WeightEvidenceRecord, WeightEv
         *pin = Digest32::from_array(reader.take()?);
     }
     let measure_len = usize::from(u16::from_be_bytes(reader.take()?));
-    let end = reader.offset.checked_add(measure_len).ok_or(WeightEvidenceError::InvalidEncoding)?;
-    let measure = decode_weight_measure(reader.bytes.get(reader.offset..end).ok_or(WeightEvidenceError::InvalidEncoding)?)
-        .map_err(|_| WeightEvidenceError::InvalidEncoding)?;
+    let end = reader
+        .offset
+        .checked_add(measure_len)
+        .ok_or(WeightEvidenceError::InvalidEncoding)?;
+    let measure = decode_weight_measure(
+        reader
+            .bytes
+            .get(reader.offset..end)
+            .ok_or(WeightEvidenceError::InvalidEncoding)?,
+    )
+    .map_err(|_| WeightEvidenceError::InvalidEncoding)?;
     reader.offset = end;
     let gross_delta = reader.band()?;
     let absolute_quality = match reader.byte()? {

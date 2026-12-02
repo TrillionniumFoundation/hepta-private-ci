@@ -18,7 +18,12 @@ use codex_hepta_types::StableId;
 use crate::NduPlanningInputV1;
 use crate::canonical_ndu_planning_policy_digest;
 use crate::wsp_evidence::WeightObservationScope;
-use crate::wsp_measure::{WeightMeasureBinding, WeightMeasureAggregation, WeightMetricKind, WeightNormalizationOrder, WeightQualityCostPlacement, encode_weight_measure};
+use crate::wsp_measure::WeightMeasureAggregation;
+use crate::wsp_measure::WeightMeasureBinding;
+use crate::wsp_measure::WeightMetricKind;
+use crate::wsp_measure::WeightNormalizationOrder;
+use crate::wsp_measure::WeightQualityCostPlacement;
+use crate::wsp_measure::encode_weight_measure;
 use crate::wsp_pricing::WeightPriceRegistration;
 use crate::wsp_pricing::pricing_bytes;
 
@@ -185,7 +190,12 @@ pub fn weight_normalization_digest(
         text(&mut bytes, record.source_unit.as_str());
         text(&mut bytes, record.normalized_unit.as_str());
         match &record.rule {
-            WeightNormalization::ClippedAffineAbsolute { scale, offset, lower, upper } => {
+            WeightNormalization::ClippedAffineAbsolute {
+                scale,
+                offset,
+                lower,
+                upper,
+            } => {
                 bytes.push(3);
                 for word in [scale, offset, lower, upper] {
                     bytes.extend_from_slice(&word.raw().to_be_bytes());
@@ -252,13 +262,18 @@ pub fn resolve_weight_utility_context(
     let measure_bytes = encode_weight_measure(measure)
         .map_err(|_| WeightContextError::MeasurementBindingMismatch)?;
     if measure.metric != WeightMetricKind::GrossPolicyValueDelta
-        || !matches!(measure.aggregation, WeightMeasureAggregation::UniformCohortRootMean { .. })
+        || !matches!(
+            measure.aggregation,
+            WeightMeasureAggregation::UniformCohortRootMean { .. }
+        )
         || measure.normalization_order != WeightNormalizationOrder::AggregateThenNormalize
         || measure.cost_placement != WeightQualityCostPlacement::AfterQualityNormalization
     {
         return Err(WeightContextError::UnsupportedMeasurement);
     }
-    let quality_registration = record.axis_registry.iter()
+    let quality_registration = record
+        .axis_registry
+        .iter()
         .find(|axis| axis.class == WeightAxisClass::Utility && axis.axis == record.quality_axis)
         .ok_or(WeightContextError::Incomplete)?;
     if measure.quality_axis != record.quality_axis
@@ -382,9 +397,17 @@ fn check_registration(
         return Err(WeightContextError::Incomplete);
     }
     match &normalization.rule {
-        WeightNormalization::ClippedAffineAbsolute { scale, lower, upper, .. } => {
-            if class != WeightAxisClass::Utility || axis != &record.quality_axis
-                || scale.raw() < 0 || lower > upper {
+        WeightNormalization::ClippedAffineAbsolute {
+            scale,
+            lower,
+            upper,
+            ..
+        } => {
+            if class != WeightAxisClass::Utility
+                || axis != &record.quality_axis
+                || scale.raw() < 0
+                || lower > upper
+            {
                 return Err(WeightContextError::UnsupportedNormalization);
             }
         }

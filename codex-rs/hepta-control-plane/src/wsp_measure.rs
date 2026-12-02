@@ -79,7 +79,11 @@ pub fn encode_weight_measure(value: &WeightMeasureBinding) -> Result<Vec<u8>, We
         value.source_unit_definition,
         value.axis_registry_digest,
         value.normalization_manifest_digest,
-    ].iter().copied().any(Digest32::is_zero) {
+    ]
+    .iter()
+    .copied()
+    .any(Digest32::is_zero)
+    {
         return Err(WeightMeasureError::InvalidBinding);
     }
     let mut bytes = b"HWPSME02".to_vec();
@@ -116,7 +120,11 @@ pub fn encode_weight_measure(value: &WeightMeasureBinding) -> Result<Vec<u8>, We
         WeightQualityCostPlacement::AfterQualityNormalization => 0,
         WeightQualityCostPlacement::BeforeQualityNormalization => 1,
     });
-    for id in [&value.source_unit, &value.quality_axis, &value.normalized_unit] {
+    for id in [
+        &value.source_unit,
+        &value.quality_axis,
+        &value.normalized_unit,
+    ] {
         if id.as_str().len() > 256 {
             return Err(WeightMeasureError::LimitExceeded);
         }
@@ -201,20 +209,29 @@ struct Reader<'a> {
 
 impl Reader<'_> {
     fn slice(&mut self, count: usize) -> Result<&[u8], WeightMeasureError> {
-        let end = self.offset.checked_add(count).ok_or(WeightMeasureError::InvalidEncoding)?;
-        let result = self.bytes.get(self.offset..end).ok_or(WeightMeasureError::InvalidEncoding)?;
+        let end = self
+            .offset
+            .checked_add(count)
+            .ok_or(WeightMeasureError::InvalidEncoding)?;
+        let result = self
+            .bytes
+            .get(self.offset..end)
+            .ok_or(WeightMeasureError::InvalidEncoding)?;
         self.offset = end;
         Ok(result)
     }
     fn take<const N: usize>(&mut self) -> Result<[u8; N], WeightMeasureError> {
-        self.slice(N)?.try_into().map_err(|_| WeightMeasureError::InvalidEncoding)
+        self.slice(N)?
+            .try_into()
+            .map_err(|_| WeightMeasureError::InvalidEncoding)
     }
     fn id(&mut self) -> Result<StableId, WeightMeasureError> {
         let count = usize::from(u16::from_be_bytes(self.take()?));
         if count == 0 || count > 256 {
             return Err(WeightMeasureError::LimitExceeded);
         }
-        let value = std::str::from_utf8(self.slice(count)?).map_err(|_| WeightMeasureError::InvalidEncoding)?;
+        let value = std::str::from_utf8(self.slice(count)?)
+            .map_err(|_| WeightMeasureError::InvalidEncoding)?;
         StableId::new(value).map_err(|_| WeightMeasureError::InvalidEncoding)
     }
 }

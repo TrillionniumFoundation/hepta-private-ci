@@ -117,7 +117,10 @@ impl WeightQ32Interval {
         if lower > upper {
             return Err(WeightNumericError::InvertedInterval);
         }
-        Self::new(self.lower.clamp(lower, upper), self.upper.clamp(lower, upper))
+        Self::new(
+            self.lower.clamp(lower, upper),
+            self.upper.clamp(lower, upper),
+        )
     }
 
     pub fn divide_positive_integer(self, divisor: u32) -> Result<Self, WeightNumericError> {

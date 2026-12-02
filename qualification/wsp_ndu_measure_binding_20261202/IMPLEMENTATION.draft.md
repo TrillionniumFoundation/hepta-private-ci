@@ -25,3 +25,5 @@ Canonical contract encode/decode and every truncated prefix; old HWPSEV01 reject
 ## Boundaries
 
 The library only returns an advisory two-candidate comparison. No model pointer, training checkpoint, trading state, live rollback, external profile, or price is created. Missing context, pricing, or observations still returns Unpriced. The 925 source and science baselines are unchanged.
+
+The evidence verifier additionally converts the absolute independent difference and paired gross delta outward to Q32 and rejects disjoint intervals. This is a necessary consistency check, not a truth certificate; a correlated paired delta can be narrower than the independent absolute difference. Both the contradictory negative control and correlated-tight positive control are included.
