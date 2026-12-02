@@ -1,0 +1,123 @@
+{
+  "A": {
+    "bytes": 3818472,
+    "path": "/tmp/wsp-20a6-neuron/root_closure_floor_v1/produce_v1/A.f64le",
+    "sha256": "3537972e5016cc6df0f038b90da97ab567817850a55deb195e3de5995eb51513"
+  },
+  "M_external_cost": {
+    "bytes": 984,
+    "path": "/tmp/wsp-20a6-neuron/root_closure_floor_v1/produce_owner_v1/EXTERNAL_COST.json",
+    "sha256": "cb4681a2d79512b3f237281a0f87bb42629b4d58c2bc722742154f42bc494678"
+  },
+  "M_failure": {
+    "bytes": 1053,
+    "path": "/tmp/wsp-20a6-neuron/root_closure_floor_v1/produce_v1/FAILURE.json",
+    "sha256": "77fed81a1d635636db0a3ba9ea5dd2886abf3a27b6f6f0b09566fca1e5aea04c"
+  },
+  "M_protocol": {
+    "bytes": 12594,
+    "path": "/tmp/wsp-20a6-neuron/root_closure_floor_v1/PROTOCOL_APPROVED.json",
+    "sha256": "04e745049d01e4b9afda377cb81a58c2df5d807c735c8ef42b8abdd4c98dc785"
+  },
+  "M_source": {
+    "bytes": 26894,
+    "path": "/tmp/wsp-20a6-neuron/root_closure_floor_v1/program.py",
+    "sha256": "e9946e6272afa57789c06d0da3298a29e2715c09a00437ddea1a170d96245805"
+  },
+  "approval_transition": "After full root review, only review_status changes to APPROVED_FIXED_METHOD in a separately persisted protocol; source unchanged; one create-only execution.",
+  "b_solver": {
+    "bytes": 25976,
+    "path": "/tmp/wsp-20a6-neuron/root_closure_floor_v1/produce_v1/B_SOLVER.f64le",
+    "sha256": "4f6e776d0e0a3e962dd4c196bc156cc0d0aca45a90387a770621f5d9f26d55aa"
+  },
+  "budget": {
+    "cpu_seconds": 20,
+    "wall_seconds": 30
+  },
+  "certificate": {
+    "definition": "lambda>=0; exact beta=b_inner^Tlambda; g=A^Tlambda; require beta>0 and beta^2>R0^2*(g^Tg)",
+    "domain": "Only this fixed conservative INNER branch and original cce6 sphere",
+    "dual": "D=beta-0.5*g^Tg; positive-beta nonzero-g ray optimized D=beta^2/(2*g^Tg)",
+    "no_certificate": "Not feasibility, not root reachability, not evidence that another solver must converge",
+    "zero_g": "beta>0,g=0 proves the fixed linear system empty at any algebraic radius, not a neural safety theorem outside the original error-envelope domain"
+  },
+  "classification": "NEW_INDEPENDENT_DUAL_CERTIFICATE_METHOD_ON_FROZEN_M_CONSTRAINTS_NOT_A_PRIMAL_RETRY",
+  "constraints": {
+    "bytes": 1764442,
+    "path": "/tmp/wsp-20a6-neuron/root_closure_floor_v1/produce_v1/CONSTRAINTS_PRIVATE.json.gz",
+    "sha256": "775837f0ccd484f22623d5c3abeda32ff722492f71999f485d742e858fc3e527"
+  },
+  "failure": "Retain prior M failure and new partial multipliers/checkpoints/exit/cost separately; no replay, enlarged budget/ladder, different ordering or primal retry. If budget exit adds overhead, report full external actual cost.",
+  "fixed_system": {
+    "floor": "original M134 U else V0cc",
+    "floor_parent": "0ccddbd2fdd970af92edff537dd2fa638122703f6059f85e6da8f1bab0a05b8e",
+    "margin": "2^-30",
+    "memberships": 3725,
+    "numeric_guard_admission_only": "2^-36 b_solver is byte-verified but NEVER used as certificate rhs",
+    "radius_squared": "sum original cce6Q147 squares /4",
+    "rows": 3247,
+    "variable": "q minus originalcce6",
+    "witness": "original M unique oracle else original0cc action"
+  },
+  "floor_proof": {
+    "bytes": 54499,
+    "path": "/tmp/wsp-20a6-neuron/root_closure_floor_v1/produce_v1/M134_FLOOR_PROOF_PRIVATE.json.gz",
+    "sha256": "9352286fc97dc3b6614ea24e3f19f368099b91e2f8e1e85a0ac6675749cea471"
+  },
+  "hildreth": {
+    "after_fixed_max": "NO_EXCLUSION_CERTIFICATE_WITHIN_FIXED_LADDER_NOT_A_FEASIBILITY_RESULT",
+    "early_exit": "Only first strict exact certificate",
+    "lambda_checkpoints": "Full F64 bytes saved before each exact Fraction certificate check. No parameter candidate materialization.",
+    "numpy": "2.3.5",
+    "rhs": "float nearest of original exact INNER rhs",
+    "row_normalization": false,
+    "sweeps": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "update": "lambda_i=max(0,lambda_i+(b_nearest_i-A_i*x)/||A_i||^2); x incrementally updated and recomputed A.T@lambda each completed sweep",
+    "warm_start": false
+  },
+  "input_derivation_scope": "Rebind existing M compiled system to exact coefficient bytes and original cce6 sphere. Reuses the completed M pre-solver witness/graph/oracle construction receipt, without re-running original graph/H computations.",
+  "interpretation_limits": [
+    "Chosen witness beating every unsafe action is stronger than any-safe-action-max disjunction.",
+    "T_pi L>=L is sufficient, not necessary, for full-state V_pi>=current floor.",
+    "A fixed branch empty certificate is not a root optimum global no-go.",
+    "Changing witness or floor would require a separately declared scientific arm, never overwrite M or this certificate.",
+    "Only original16 dev derived constraints; no fresh128 fitting or new-world claim."
+  ],
+  "one_cpu_affinity": true,
+  "output": "/tmp/wsp-20a6-neuron/m134_inner_dual_v1/actual_v1",
+  "owner_output": "/tmp/wsp-20a6-neuron/m134_inner_dual_v1/owner_v1",
+  "owner_source": {
+    "bytes": 2662,
+    "path": "/tmp/wsp-20a6-neuron/m134_inner_dual_v1/run_once.py",
+    "sha256": "02d2a9e3b9d2243b157ce674f13bd252f77fa55602a58ee202ce0cb818f31ead"
+  },
+  "prior_run_retained": "M unique SLSQP failed at full combined30.203455648CPU/exit-24; no returned proposal/lambda/validation. All original source/outputs preserved.",
+  "resource_authorization": "Root authorized preparation only; zero new dual executions at freeze. This tiny CPU-only cached arithmetic study uses no GPU/service or competing cloud owner.",
+  "review_status": "PENDING_ROOT_REVIEW",
+  "schema": "hepta-m134-fixed-INNER-nonnegative-dual-study-v1",
+  "search_order": [
+    "Original-order exact positive zero-row scan",
+    "Original-order exact opposing row pairs: seen coefficient maximumRHS, first index retained on equalRHS; first positive combined RHS certificate stops",
+    "Original-order exact single-row Cauchy sphere exclusion scan",
+    "At most one zero-start nonnegative Hildreth ladder in original row order"
+  ],
+  "source": {
+    "bytes": 12586,
+    "path": "/tmp/wsp-20a6-neuron/m134_inner_dual_v1/find_certificate.py",
+    "sha256": "6afd341fcbd3272d33562fa25a27bfba4686b890c6f7c8b5ce6cff60b5a9e9a7"
+  },
+  "support_diagnostics": "Preserve every positive multiplier with all original membership bindings; aggregate only-M/only-external/mixed row counts and world memberships. No greedy pruning, no alternate witness, no inferred minimum support.",
+  "theorem_note": {
+    "bytes": 3940,
+    "path": "/tmp/wsp-20a6-neuron/m134_inner_dual_v1/MATHEMATICAL_SPEC_ZH.md",
+    "sha256": "6d6e59227ed1e2237d3250c564f8a0f1b43ca6f60944f60dc33cfb20b83a15ab"
+  },
+  "threads": 1,
+  "work_counting": "Exact input row checks, zero/pair/single scans, nonnegative coordinate visits/updates, canonical ATs and exact certificate nonzero terms recorded separately.0 neural forwards,0 RN recomputation,0 new policyDP,0 primal solver calls,0 neural training/backprop,0 model/witness mutations."
+}

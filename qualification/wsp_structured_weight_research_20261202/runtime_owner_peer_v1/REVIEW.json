@@ -1,0 +1,59 @@
+{
+  "baseline_commit": "ae87d4445cab7c796acf0fc20c7d8171fd392301",
+  "exact_integration_diff": {
+    "bytes": 5845,
+    "sha256": "2334cf2d3a2b90b2b9942a7ddbaeee93ba789e5cb18af0a2367ccbcd8b28d777"
+  },
+  "limitations": [
+    "The independent peer is static review, not a second execution of Rust or the native kernel.",
+    "The replay uses the original 803-state captured operation plus a synthetic outer worker frame. It is not a new authenticated sandbox or durable transaction execution.",
+    "The extracted harness did not execute the asynchronous durable owner test; complete CI remains a separate requirement.",
+    "Hashed input provenance binds bytes but does not establish that supplied graph/X encode the intended physical task.",
+    "Native computed hidden features and values rely on the pinned compiled worker; the owner checker does not recompute neural inference or DP.",
+    "No deployment or live trading adoption was performed."
+  ],
+  "new_NN_forwards": 0,
+  "new_RN_evaluations": 0,
+  "new_native_executions": 0,
+  "new_policy_DP_solves": 0,
+  "proposed_commit": "52a899ca9888f50103f4bef2ed44926ff6eb0a72",
+  "pull_request": "https://github.com/TrillionniumFoundation/hepta-runtime/pull/298",
+  "replay_protocol": {
+    "bytes": 3389,
+    "sha256": "8a6d028be78ed2c76da9654bc6e50fcdf2eebde2e24003f4660afdd92803053c"
+  },
+  "replay_results": {
+    "bytes": 17434,
+    "sha256": "382d6e3da58174b62d405ceb948752361cc0f5af62babddb6b2c87b33afb0de1"
+  },
+  "reviewed_scope": [
+    "Complete new 590-line report checker, 489-line test source and 103-line captured replay source were read.",
+    "Exact two-existing-file integration diff was compared against the PR294 baseline.",
+    "Worker reply validation retains the same Arc request capture and binds its complete original bytes.",
+    "Checks tie fixed request/parent/anchor/graph/X/state IDs/z/numeric profile/source identities; exact dyadic L and QL arithmetic is checked.",
+    "First-index terminal winner and legal action coverage include signed-zero tie behavior.",
+    "Empty sufficient safe-action sets remain unavailable certificates; they are not global impossibility proofs.",
+    "Malformed or mismatched reports produce EXECUTION_UNCONFIRMED; no candidate checkpoint is published by this diagnostic."
+  ],
+  "reviewer": "root",
+  "schema": "hepta.root.independent.owner-bump-floor-static-peer.v1",
+  "shipping_source_pins": {
+    "weight_program.rs": {
+      "bytes": 56168,
+      "sha256": "8880475a0a36514872214355b5d54e46a96f46cc76e190035b022f898a93c2f4"
+    },
+    "weight_program_bump_floor.rs": {
+      "bytes": 21718,
+      "sha256": "0cfb20d5e8f80728b8f1358795d5264b15866f6ca2277521bd8efe9f8ee02661"
+    },
+    "weight_program_bump_floor_tests.rs": {
+      "bytes": 18447,
+      "sha256": "21a803b5861351894a5370b1e184e4062a1479f162be74f064652aec16a0c317"
+    },
+    "weight_program_worker.rs": {
+      "bytes": 12004,
+      "sha256": "3960d7b0855dfd0202a0828ede694dffb99e3858c1b8d9c70eead5e55d48162f"
+    }
+  },
+  "status": "PASS_STATIC_REVIEW_NO_NEW_EXECUTION"
+}

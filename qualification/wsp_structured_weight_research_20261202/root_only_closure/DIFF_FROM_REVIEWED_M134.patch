@@ -1,0 +1,177 @@
+--- M134_floor/program.py
++++ root_only/program.py
+@@ -1,7 +1,8 @@
+-"""Fixed M134-root-optimal floor, one Q147 proposal, exact RN/DP acceptance.
+-
+-This is a separate original16-development arm. It never reads fresh128 or the
+-other GPI arm's candidate. Its current floor is the original complete 0cc model.
++"""Root-only M134 closure ablation: one Q147 proposal and complete RN/DP.
++
++The original16 roots must attain their fixed-B oracle exactly. Other states
++are measured against KEEP and 0cc, but their nondecrease is NOT an acceptance
++condition. This arm has no safety-adoption authority and never reads fresh128.
+ """
+ import argparse
+ import copy
+@@ -172,6 +173,9 @@
+         need(v["id"] == w["id"] and len(v["candidate_actions"]) == len(v["candidate_q_words"]) == w["n"], "current world partition")
+         ca = v["candidate_actions"]
+         cv, cg, cf = [[unpacked(x) for x in v[k]] for k in ("candidate_values", "candidate_gross", "candidate_fees")]
++        ka = v["keep_actions"]
++        kv, kg, kf = [[unpacked(x) for x in v[k]] for k in ("keep_values", "keep_gross", "keep_fees")]
++        need(len(ka) == len(kv) == len(kg) == len(kf) == w["n"], "complete original KEEP references")
+         need(len(cv) == len(cg) == len(cf) == w["n"], "current complete V/G/C")
+         states, ties, reached = geometry.root_closure(w)
+         closure_sets.append({"world": w["id"], "forced_states": states, "tie_boundary": ties, "closure_states": reached})
+@@ -185,6 +189,8 @@
+                 budget.check()
+             mask = sum(int(x) << a for a, x in enumerate(w["g"]["masks"][s]))
+             scores = [word(x) for x in w["scores"][s]]
++            need(reader.first_index_argmax(scores, mask) == ka[s] and ka[s] in w["covers"][s], "original KEEP action binding")
++            need(kv[s] == kg[s]-kf[s] and action_value(w, s, ka[s], kv, work) == kv[s], "all original KEEP Bellman/G-C equations")
+             need(len(v["candidate_q_words"][s]) == 3, "old three-row readout trace")
+             scores[1:4] = [reader.word_from_hex(x) for x in v["candidate_q_words"][s]]
+             need(reader.first_index_argmax(scores, mask) == ca[s] and ca[s] in w["covers"][s], "actual stored current action binding")
+@@ -200,6 +206,8 @@
+                 need(choices == [witness[s]] and values[witness[s]] == w["u"][s], "M has its unique oracle-safe action")
+             safe.append(choices)
+             work["witness_floor_equations_verified"] += 1
++            if s not in M:
++                continue  # Deliberate root-only ablation: no outside-M score constraint.
+             a = witness[s]
+             am, ae = geometry.form(w, s, a, q0)
+             for b in w["covers"][s]:
+@@ -220,7 +228,8 @@
+                 memberships.append({"world": w["id"], "state": s, "witness": a, "unsafe": b,
+                     "row": dedup[key], "in_mandatory_region": s in M})
+         w.update(M=states, current_actions=ca, current_values=cv, current_gross=cg, current_fees=cf,
+-                 floor=floor, witness=witness, safe=safe)
++                 floor=floor, witness=witness, safe=safe,
++                 keep_actions=ka, keep_values=kv, keep_gross=kg, keep_fees=kf)
+         proof_worlds.append({"world": w["id"], "mandatory": states, "root": w["g"]["initial"],
+             "root_in_M": True, "positive_edges_closed": True,
+             "floor": [packed(x) for x in floor], "witness": witness, "safe": safe,
+@@ -231,7 +240,9 @@
+         "margin": packed(MARGIN), "solver_guard": packed(GUARD),
+         "rows": [{"a": [packed(x) for x in r["a"]], "inner": packed(r["inner"])} for r in rows],
+         "memberships": memberships}
+-    witness_proof = {"scope": "original16_M134_target_U_else_current0cc", "worlds": proof_worlds,
++    need(len(memberships) == 190 and all(m["in_mandatory_region"] for m in memberships), "same complete 190 M action comparisons")
++    witness_proof = {"scope": "original16_root_only_M134_no_required_external_floor", "worlds": proof_worlds,
++        "outside_M_floor_is_reference_only": True, "all_state_nondecrease_is_required": False,
+         "closure_sets": closure_sets, "all_witnesses_exactly_floor_safe": True,
+         "all_roots_in_M": True, "no_optimal_tie_boundary": True}
+     work["unique_INNER_rows"], work["INNER_memberships"] = len(rows), len(memberships)
+@@ -248,7 +259,7 @@
+     need(np.__version__ == "2.3.5" and scipy.__version__ == "1.17.0", "fixed numerical proposal libraries")
+     rows = data["rows"]
+     cpin = save(out/"CONSTRAINTS_PRIVATE.json.gz", gzip.compress(canonical(data["constraints"]), mtime=0), True)
+-    fpin = save(out/"M134_FLOOR_PROOF_PRIVATE.json.gz", gzip.compress(canonical(data["witness_proof"]), mtime=0), True)
++    fpin = save(out/"M134_CLOSURE_REFERENCE_PRIVATE.json.gz", gzip.compress(canonical(data["witness_proof"]), mtime=0), True)
+     need(not any(not any(r["a"]) and r["inner"] > 0 for r in rows), "contradictory zero row; no alternative witness or retry")
+     def up(v):
+         x = float(v)
+@@ -278,7 +289,7 @@
+     work["solver_calls"] += 1
+     r = minimize(objective, np.zeros(147, dtype=np.float64), jac=jac,
+         constraints=[{"type": "ineq", "fun": constraint, "jac": constraint_jac}],
+-        method="SLSQP", callback=callback, options={"maxiter": 256, "ftol": 1e-12, "disp": False})
++        method="SLSQP", callback=callback, options={"maxiter": 64, "ftol": 1e-12, "disp": False})
+     x, lam = np.asarray(r.x, dtype=np.float64), np.asarray(getattr(r, "multipliers", []), dtype=np.float64)
+     save(out/"SOLVER_X.f64le", x.astype("<f8").tobytes(), True)
+     save(out/"SOLVER_LAMBDA.f64le", lam.astype("<f8").tobytes(), True)
+@@ -298,7 +309,7 @@
+     need([word(v) for v in head(json.loads(read(cp)))[:147]] == [word(v) for v in q], "stored proposal all147 word readback")
+     return {"status": "ONE_FIXED_QP_PROPOSAL_REQUIRES_EXACT_VALIDATION", "method_sha256": method_sha(p),
+         "candidate": cp, "constraints": cpin, "floor_proof": fpin, "A": apin, "b_solver": bpin,
+-        "solver_proposal": sp, "objective_center": ANCHOR, "floor_parent": CURRENT,
++        "solver_proposal": sp, "objective_center": ANCHOR, "reference_parent": CURRENT,
+         "neural_optimizer_training": False,
+         "software": {"python": sys.version, "numpy": np.__version__, "scipy": scipy.__version__,
+                      "numpy_extension": pin(np._core._multiarray_umath.__file__)}}
+@@ -374,8 +385,9 @@
+                 a = reader.first_index_argmax(scores, mask)
+                 actions.append(a); scores_kept.append([format(v, "016x") for v in newwords])
+                 stream.write(struct.pack("<4Q", *newwords, a))
+-                need(a in w["safe"][s], "actual RN policy selects a proven floor-safe action")
++                need(a in w["covers"][s], "actual RN action belongs to fixed-B cover")
+                 if s in w["M"]:
++                    need(a in w["safe"][s], "M actual RN policy selects its unique oracle-safe action")
+                     need(a == w["best"][s][0], "actual unique optimal action throughout M")
+                 work["candidate_argmax_state_rows"] += 1
+             value, gross, fees = [[F()]*w["n"] for _ in range(3)]
+@@ -394,10 +406,14 @@
+                 need(value[s] == gross[s]-fees[s], "actual exact net=gross-fees")
+                 work["new_policy_DP_state_equations"] += 1
+             work["new_policy_DP_solves"] += 1
+-            failures = [s for s in range(w["n"]) if not w["floor"][s] <= value[s] <= w["u"][s]]
++            failures = [s for s in range(w["n"]) if value[s] > w["u"][s] or
++                        (s in w["M"] and value[s] < w["floor"][s])]
+             not_optimal = [s for s in w["M"] if value[s] != w["u"][s]]
+             root = w["g"]["initial"]
+             gain = [x-y for x, y in zip(value, w["current_values"])]
++            keep_gain = [x-y for x, y in zip(value, w["keep_values"])]
++            negative_current = [s for s, v in enumerate(gain) if v < 0]
++            negative_keep = [s for s, v in enumerate(keep_gain) if v < 0]
+             result = {"world": w["id"], "states": w["n"], "root": root,
+                 "root_value": packed(value[root]), "root_U": packed(w["u"][root]),
+                 "root_equals_U_exactly": value[root] == w["u"][root],
+@@ -405,7 +421,16 @@
+                 "root_gross": packed(gross[root]), "root_fees": packed(fees[root]),
+                 "floor_or_upper_failures": failures, "M_not_exactly_U": not_optimal,
+                 "negative_states_vs_current": sum(v < 0 for v in gain), "positive_states_vs_current": sum(v > 0 for v in gain),
+-                "action_changes_vs_current": sum(a != b for a, b in zip(actions, w["current_actions"]))}
++                "action_changes_vs_current": sum(a != b for a, b in zip(actions, w["current_actions"])),
++                "root_gain_vs_KEEP": packed(keep_gain[root]), "root_gain_vs_KEEP_f64": float(keep_gain[root]),
++                "negative_states_vs_KEEP": len(negative_keep),
++                "positive_states_vs_KEEP": sum(v > 0 for v in keep_gain),
++                "negative_state_ids_vs_current": negative_current, "negative_state_ids_vs_KEEP": negative_keep,
++                "minimum_state_gain_vs_current": packed(min(gain)), "minimum_state_gain_vs_KEEP": packed(min(keep_gain)),
++                "outside_M_negative_vs_current": sum(s not in w["M"] for s in negative_current),
++                "outside_M_negative_vs_KEEP": sum(s not in w["M"] for s in negative_keep),
++                "outside_M_safety_required": False,
++                "action_changes_vs_KEEP": sum(a != b for a, b in zip(actions, w["keep_actions"]))}
+             save(out/(w["id"]+".VALUES_PRIVATE.json.gz"), gzip.compress(canonical({
+                 "candidate_q_words": scores_kept, "candidate_actions": actions,
+                 "value": [packed(x) for x in value], "gross": [packed(x) for x in gross],
+@@ -416,12 +441,15 @@
+             print(json.dumps({"world": w["id"], "root_equals_U": result["root_equals_U_exactly"],
+                               "root_gain_vs_current": float(gain[root]), "failures": len(failures)}), flush=True)
+     passed = len(summaries) == 16 and all(r["root_equals_U_exactly"] and not r["floor_or_upper_failures"]
+-               and not r["M_not_exactly_U"] and r["negative_states_vs_current"] == 0 for r in summaries)
+-    return {"status": "PASS_ALL16_ROOT_FIXED_B_GLOBAL_OPTIMUM_CURRENT_FLOOR_PRESERVED" if passed else "REJECTED_EXACT_ENDPOINT_NO_MODEL_ADOPTION",
++               and not r["M_not_exactly_U"] for r in summaries)
++    return {"status": "PASS_ALL16_ROOT_U_EXACT_NO_OFFPATH_SAFETY_CLAIM" if passed else "REJECTED_EXACT_ROOT_ENDPOINT_NO_MODEL_ADOPTION",
+         "method_sha256": method_sha(p), "candidate": proposal["candidate"], "source_anchor": ANCHOR,
+-        "floor_parent": CURRENT, "stored_gates": gates, "weak_dual": dual, "worlds": summaries,
++        "reference_parent": CURRENT, "stored_gates": gates, "weak_dual": dual, "worlds": summaries,
+         "root_global_optimality_domain": "only these fixed16 development DAGs, fixed H/B, original Q147 sphere",
+-        "fresh128_read": False, "other_GPI_candidate_read": False, "live_adoption": False}
++        "fresh128_read": False, "other_GPI_candidate_read": False, "live_adoption": False,
++        "all_state_floor_preserved_vs_current": all(r["negative_states_vs_current"] == 0 for r in summaries),
++        "all_state_floor_preserved_vs_KEEP": all(r["negative_states_vs_KEEP"] == 0 for r in summaries),
++        "all_state_safety_required": False, "automatic_adoption_authority": False}
+ 
+ 
+ def main():
+@@ -434,9 +462,9 @@
+     raw = Path(args.protocol).read_bytes()
+     need(sha(raw) == args.protocol_sha256, "whole frozen stage protocol")
+     p = json.loads(raw)
+-    need(p["schema"] == "hepta-root-closure-floor-original16-v1", "fixed method schema")
++    need(p["schema"] == "hepta-root-closure-only-original16-v1", "fixed method schema")
+     need(p["review_status"] == "APPROVED_FIXED_METHOD" and pin(__file__) == p["source"], "reviewed actual source")
+-    need(p["floor_parent"] == CURRENT and p["model_sha256"] == ANCHOR and p["M_count"] == 134, "fixed independent arm")
++    need(p["reference_parent"] == CURRENT and p["model_sha256"] == ANCHOR and p["M_count"] == 134, "fixed independent arm")
+     out = Path(args.output)
+     need(str(out.absolute()) == p["execution_paths"][args.mode]["child_output"], "one fixed stage output identity")
+     out.mkdir(parents=True, exist_ok=False)
+@@ -457,7 +485,7 @@
+     signal.signal(signal.SIGALRM, timeout)
+     signal.signal(signal.SIGXCPU, timeout)
+     cap = p["budgets"][args.mode]["cpu_seconds"]
+-    need(type(cap) is int and cap == 30, "fixed stage CPU cap")
++    need(type(cap) is int and cap == (10 if args.mode == "produce" else 30), "fixed stage CPU cap")
+     resource.setrlimit(resource.RLIMIT_CPU, (cap-1, cap))
+     signal.setitimer(signal.ITIMER_REAL, p["budgets"][args.mode]["wall_seconds"])
+     try:

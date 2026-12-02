@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/tmp/wsp-20a6-neuron/root_closure_floor_v1/program.py", line 486, in <module>
+    main()
+  File "/tmp/wsp-20a6-neuron/root_closure_floor_v1/program.py", line 468, in main
+    result = produce(p, data, out, budget, work) if args.mode == "produce" else validate(p, data, out, budget, work)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/wsp-20a6-neuron/root_closure_floor_v1/program.py", line 279, in produce
+    r = minimize(objective, np.zeros(147, dtype=np.float64), jac=jac,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_minimize.py", line 796, in minimize
+    res = _minimize_slsqp(fun, x0, args, jac, bounds,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_slsqp_py.py", line 524, in _minimize_slsqp
+    fx = sf.fun(x)
+         ^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py", line 394, in fun
+    self._update_fun()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py", line 362, in _update_fun
+    fx = self._wrapped_fun(self.x)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/scipy/_lib/_util.py", line 603, in __call__
+    fx = self.f(np.copy(x), *self.args)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/wsp-20a6-neuron/root_closure_floor_v1/program.py", line 265, in objective
+    budget.check(); work["objective_calls"] += 1
+    ^^^^^^^^^^^^^^
+  File "/tmp/wsp-20a6-neuron/root_closure_floor_v1/program.py", line 123, in check
+    need(time.process_time()-self.cpu < self.limits["cpu_seconds"] and
+  File "/tmp/wsp-20a6-neuron/root_closure_floor_v1/program.py", line 32, in need
+    raise ValueError(why)
+ValueError: fixed stage budget exhausted
