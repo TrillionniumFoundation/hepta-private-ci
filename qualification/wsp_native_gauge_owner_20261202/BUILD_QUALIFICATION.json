@@ -1,0 +1,180 @@
+{
+  "schema": "hepta.native-neutral-validation.v3",
+  "source_commit": "f4ff8a2fd4f601ea71c9a9c9ccb43615642f3594",
+  "source_tree": "d52fc6438c5207bf95722692aec33de3c9fd7c46",
+  "qualification_driver_sha256": "d9bdc559160105e6f18038dbc56d1ae8587b33ae0bdb8b8b0efde8b4a113dcc0",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "explicit_env": {
+    "CARGO_TARGET_DIR": "/home/qian-qi/hepta-runtime-wsp-firstexit-20261201-3fa-target",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_BUILD_JOBS": "4",
+    "RUSTFLAGS": "",
+    "CARGO_ENCODED_RUSTFLAGS": ""
+  },
+  "full_source_audit": {
+    "source_commit": "f4ff8a2fd4f601ea71c9a9c9ccb43615642f3594",
+    "source_tree": "d52fc6438c5207bf95722692aec33de3c9fd7c46",
+    "tracked_files": 5583,
+    "total_bytes": 164998502,
+    "mismatches": [],
+    "wall_seconds": 2.1162628969177604
+  },
+  "private_model_forwards": 0,
+  "production_eligible": false,
+  "steps": [
+    {
+      "name": "format",
+      "command": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "returncode": 0,
+      "wall_seconds": 5.278679050970823,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ledger",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/rea_compatibility_ledger.py",
+        "check-mapping"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.26559708011336625,
+      "log_sha256": "c9d471d6cee44104d571e341ceb7b100582ade20a19b960022e58e975d22576c"
+    },
+    {
+      "name": "package_tests",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_package_weight_research.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.165115375071764,
+      "log_sha256": "4f976088679becbf07503a8c2831cb5a10348f586c8e9c313fbde9b0b9071a59"
+    },
+    {
+      "name": "clippy_all",
+      "command": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "clippy",
+        "--locked",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "returncode": 0,
+      "wall_seconds": 154.64291168912314,
+      "log_sha256": "16d8b5c1c3e5c38fbb223f03be605537273ed4019e1ca804e8ac801b0cf14d13"
+    },
+    {
+      "name": "clippy_minimal",
+      "command": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "clippy",
+        "--locked",
+        "--all-targets",
+        "--no-default-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "returncode": 0,
+      "wall_seconds": 114.5750576579012,
+      "log_sha256": "10978b12b2e98a1a216146e1045b9fc1d3e43d794706b66f1f61e8b2e9168ffd"
+    },
+    {
+      "name": "nextest_all",
+      "command": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "nextest",
+        "run",
+        "--locked",
+        "--all-targets",
+        "--all-features",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0",
+        "--no-fail-fast",
+        "-E",
+        "test(weight_confidence_gauge) | test(confidence_gauge) | test(weight_artifact::neutral) | test(weight_policy) | test(effect_owner_fence) | test(weight_tensor) | test(native_full_policy_guard) | test(native_normalized_policy_guard)"
+      ],
+      "returncode": 0,
+      "wall_seconds": 1090.0001357961446,
+      "log_sha256": "2fabcf6033437aa98a7b179070801ca50965648cc8bdc3a1129a88c6994c8975"
+    },
+    {
+      "name": "nextest_minimal",
+      "command": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "nextest",
+        "run",
+        "--locked",
+        "--all-targets",
+        "--no-default-features",
+        "--test-threads",
+        "1",
+        "--retries",
+        "0",
+        "--no-fail-fast",
+        "-E",
+        "test(weight_confidence_gauge) | test(confidence_gauge) | test(weight_artifact::neutral) | test(weight_policy) | test(effect_owner_fence) | test(weight_tensor) | test(native_full_policy_guard) | test(native_normalized_policy_guard)"
+      ],
+      "returncode": 0,
+      "wall_seconds": 936.2705736330245,
+      "log_sha256": "a40d8b5e36252cc3ea323f83ca4b866cd1810d50df12cc7fc3bbf81f7ab0856c"
+    },
+    {
+      "name": "build",
+      "command": [
+        "/home/qian-qi/.cargo/bin/cargo",
+        "+1.95.0",
+        "build",
+        "--locked",
+        "--all-features",
+        "--example",
+        "weight-confidence-gauge-research",
+        "--bin",
+        "hepta-runtime"
+      ],
+      "returncode": 0,
+      "wall_seconds": 70.51386429695413,
+      "log_sha256": "7f19416eb5122aadb24bac73ad3a29c5af10ae1e571f4886d8f643d594e9e415"
+    }
+  ],
+  "complete": true,
+  "passed": true,
+  "binary": {
+    "source_commit": "f4ff8a2fd4f601ea71c9a9c9ccb43615642f3594",
+    "source_tree": "d52fc6438c5207bf95722692aec33de3c9fd7c46",
+    "binary": "/home/qian-qi/hepta-runtime-wsp-gauge-neutral-owner-20261202-3fa/NEUTRAL_OWNER_VALIDATION_V3/weight-confidence-gauge-research.source-bound.debug",
+    "bytes": 492340416,
+    "sha256": "86ec79252799c512eded09a5af53cf143a38baf1bec331cb1855dfa34639de99",
+    "identities": {
+      "--implementation-sha256": "fcad69aab1596bfa0b64a0f2d1c9242d5d3af0bb627588135b08679341f16800",
+      "--creator-implementation-sha256": "145a5a119cc874a2f105ee3fecadde3eea2c88c579dbe100238850fa60408d20",
+      "--owned-implementation-sha256": "0c8dabb362a1371e59f637bc5488642fdedcbc24cd75425ed9e4a839ff4786b8"
+    },
+    "build_profile": "debug opt-level1",
+    "private_model_forwards": 0
+  }
+}

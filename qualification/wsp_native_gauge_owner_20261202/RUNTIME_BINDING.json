@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.native-neutral-owner.binary-runtime.v1",
+  "source_commit": "f4ff8a2fd4f601ea71c9a9c9ccb43615642f3594",
+  "source_tree": "d52fc6438c5207bf95722692aec33de3c9fd7c46",
+  "binary": "/home/qian-qi/.local/share/hepta-wsp/workloads/neuron3fa-b49-sign-then-q-v1/native_confidence_gauge_owner_v1/bin/weight-confidence-gauge-research-f4ff8a2fd4f601ea71c9a9c9ccb43615642f3594.debug",
+  "binary_bytes": 492340416,
+  "binary_sha256": "86ec79252799c512eded09a5af53cf143a38baf1bec331cb1855dfa34639de99",
+  "identities": {
+    "--implementation-sha256": "fcad69aab1596bfa0b64a0f2d1c9242d5d3af0bb627588135b08679341f16800",
+    "--creator-implementation-sha256": "145a5a119cc874a2f105ee3fecadde3eea2c88c579dbe100238850fa60408d20",
+    "--owned-implementation-sha256": "0c8dabb362a1371e59f637bc5488642fdedcbc24cd75425ed9e4a839ff4786b8"
+  },
+  "identity_queries": [
+    {
+      "option": "--implementation-sha256",
+      "returncode": 0,
+      "stdout_sha256": "2cf4d329f210e18ed8f3a52d07e9724012452fa4c752312835fd89917ca543ab",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "option": "--creator-implementation-sha256",
+      "returncode": 0,
+      "stdout_sha256": "26fc60ec71153ff837a8f97f41764d66bad68107196852d8ff40a514b95b97e5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "option": "--owned-implementation-sha256",
+      "returncode": 0,
+      "stdout_sha256": "bd1d204a9f8f7c6b0d92d0a090119b61b526c67b13b4ee33772a316a03608ea8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "libraries": [
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+      "bytes": 254864,
+      "sha256": "c0b20d6e1ced12abfe0b1ef2b5b68017950beaaea3df69eb6949d73e0ecf7b40"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "bytes": 2190608,
+      "sha256": "9941dc28e68bc5fd788d9cd024c69e68c791d63799e7538a97b6040dd9f50fb6"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "bytes": 187120,
+      "sha256": "9d339ecb409578d6a5d587e6c537a8f9589b8a13fefba30d167433a4b5758bee"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+      "bytes": 1198376,
+      "sha256": "37b9e6c977b2a0b02a110d93eb8f01b643c9848653f18bd51682c5279ac88f54"
+    }
+  ],
+  "elf": {
+    "class": 64,
+    "endianness": "little",
+    "machine": 62
+  },
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "libc": [
+    "glibc",
+    "2.43"
+  ],
+  "cpu": {
+    "model name": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpuid_fault cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx_vnni avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect movdiri movdir64b overflow_recov succor smca fsrm avx512_vp2intersect flush_l1d amd_lbr_pmc_freeze"
+  },
+  "ldd_stdout": "\tlinux-vdso.so.1 (0x000075a67e77a000)\n\tlibgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000075a67ddd2000)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x000075a67dcac000)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x000075a67da00000)\n\t/lib64/ld-linux-x86-64.so.2 (0x000075a67e77c000)\n",
+  "loader_environment_variables_cleared": {
+    "LD_PRELOAD": false,
+    "LD_LIBRARY_PATH": false,
+    "LD_AUDIT": false
+  },
+  "fp_rounding_mode": 0,
+  "native_ftz_daz_admission": "enforced by native numerical_admission on each model graph; identity queries do not claim it",
+  "qualified_build_receipt_sha256": "b99a8a50e06df3af030bdc157ce3f7c8936e30a407896084e3ce09378dee483e",
+  "qualification_result_sha256": "c40201377903bf57476364624f8d33084a3e9501db0aca8929432aba247f976b",
+  "helper_sha256": "0016ca67f4049993771a7961002e44a11a90032c9b0436bd25c0160fc941d7d3",
+  "new_model_forwards": 0,
+  "production_eligible": false,
+  "published_ci_binary": false,
+  "created_unix": 1796189208.2099159
+}
