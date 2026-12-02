@@ -1,0 +1,172 @@
+diff --git a/codex-rs/hepta-neuron/src/cell_edge_selection.rs b/codex-rs/hepta-neuron/src/cell_edge_selection.rs
+index 5d57b08a8..6027ddc50 100644
+--- a/codex-rs/hepta-neuron/src/cell_edge_selection.rs
++++ b/codex-rs/hepta-neuron/src/cell_edge_selection.rs
+@@ -18,6 +18,8 @@ use crate::CellEdgeTrainingRowV1;
+ use crate::CellHeadArtifactV1;
+ use crate::CellHeadFitSampleV1;
+ use crate::CellHeadV1;
++use crate::MAX_CELL_HEAD_ARTIFACT_BYTES_V1;
++use crate::MAX_CELL_HEAD_Q24_V1;
+ use crate::SharedEncoderDriver;
+ use crate::SharedEncoderError;
+ use crate::SharedEncoderOwnerV1;
+@@ -25,6 +27,7 @@ use crate::SharedEncoderRequestV1;
+ use crate::canonical_cell_head_digest_v1;
+ use crate::canonical_shared_encoder_input_digest_v1;
+ use crate::fit_cell_head_ridge;
++use crate::shared_encoder::validate_input_features;
+ 
+ /// Uses original FP64 ridge and actual Q24 inference on the training rows.
+ /// This is a conditional training objective, not held-out performance. Each
+@@ -111,6 +114,30 @@ fn attempt<D: SharedEncoderDriver>(
+         if rows.is_empty() || rows.len() > 256 {
+             return Err(CellEdgeSelectionError::Rows);
+         }
++        // Reject the complete borrowed payload before a factory, a physical
++        // forward, hashing or copying. A malformed late row must not consume
++        // earlier rows' model work, and caller-sized vectors stay borrowed.
++        for (index, row) in rows.iter().enumerate() {
++            if row.row_id.is_zero()
++                || row.source_digest.is_zero()
++                || row.targets_q24.len() != parent.action_width() + 1
++                || row
++                    .targets_q24
++                    .iter()
++                    .any(|value| !(-MAX_CELL_HEAD_Q24_V1..=MAX_CELL_HEAD_Q24_V1).contains(value))
++                || rows[..index].iter().any(|prior| prior.row_id == row.row_id)
++            {
++                return Err(CellEdgeSelectionError::Rows);
++            }
++            validate_input_features(&row.input_q24).map_err(CellEdgeSelectionError::Encoder)?;
++        }
++        if topology == CellEdgeTopologyV1::Relu
++            && upstream_artifact.len() > MAX_CELL_HEAD_ARTIFACT_BYTES_V1
++        {
++            return Err(CellEdgeSelectionError::Source(
++                crate::CellEdgeError::Artifact,
++            ));
++        }
+         let base = base_factory().map_err(CellEdgeSelectionError::Encoder)?;
+         let source = match topology {
+             CellEdgeTopologyV1::Direct => CellEdgeSourceV1::Direct {
+diff --git a/codex-rs/hepta-neuron/src/cell_edge_selection_tests.rs b/codex-rs/hepta-neuron/src/cell_edge_selection_tests.rs
+index 7a9d7c036..3fe6e2966 100644
+--- a/codex-rs/hepta-neuron/src/cell_edge_selection_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_edge_selection_tests.rs
+@@ -242,3 +242,72 @@ fn original_row_budget_and_exact_ridge_coefficient_are_checked_before_factory_wo
+     assert_eq!(factories.load(Ordering::SeqCst), 0);
+     assert_eq!(calls.load(Ordering::SeqCst), 0);
+ }
++
++#[test]
++fn invalid_late_rows_are_rejected_before_any_factory_or_encoder_work() {
++    let mut cases = Vec::new();
++    for case in 0..9 {
++        let mut input = rows();
++        match case {
++            0 => input[2].row_id = Digest32::ZERO,
++            1 => input[2].source_digest = Digest32::ZERO,
++            2 => input[2].row_id = input[0].row_id,
++            3 => input[2].targets_q24.clear(),
++            4 => input[2].targets_q24 = vec![0; 4097],
++            5 => input[2].targets_q24[0] = crate::MAX_CELL_HEAD_Q24_V1 + 1,
++            6 => input[2].input_q24.clear(),
++            7 => input[2].input_q24 = vec![0; crate::MAX_SHARED_ENCODER_FEATURES_V1 + 1],
++            8 => input[2].input_q24[0] = i64::MAX,
++            _ => unreachable!(),
++        }
++        let calls = Arc::new(AtomicUsize::new(0));
++        let factories = AtomicUsize::new(0);
++        let (parent, source) = models(&calls, Q);
++        let run = select_cell_edge(
++            &parent,
++            &source,
++            &plan(/*edge_price_q24*/ 0),
++            &input,
++            || {
++                factories.fetch_add(1, Ordering::SeqCst);
++                Ok(base(&calls))
++            },
++        );
++        assert_eq!(run.selected, None);
++        assert!(run.attempts.iter().all(|attempt| attempt.outcome.is_err()));
++        cases.push((
++            factories.load(Ordering::SeqCst),
++            calls.load(Ordering::SeqCst),
++            run.attempts.map(|attempt| attempt.fit_attempts),
++        ));
++    }
++    assert_eq!(cases, vec![(0, 0, [0, 0]); 9]);
++}
++
++#[test]
++fn oversized_upstream_artifact_is_refused_before_factory_and_copy() {
++    let calls = Arc::new(AtomicUsize::new(0));
++    let factories = AtomicUsize::new(0);
++    let (parent, _) = models(&calls, Q);
++    let oversized = vec![b' '; crate::MAX_CELL_HEAD_ARTIFACT_BYTES_V1 + 1];
++    let run = select_cell_edge(
++        &parent,
++        &oversized,
++        &plan(/*edge_price_q24*/ 0),
++        &rows(),
++        || {
++            factories.fetch_add(1, Ordering::SeqCst);
++            Ok(base(&calls))
++        },
++    );
++    assert_eq!(run.selected, None);
++    assert!(run.attempts[0].outcome.is_ok());
++    assert_eq!(
++        run.attempts[1].outcome.as_ref().err(),
++        Some(&CellEdgeSelectionError::Source(CellEdgeError::Artifact))
++    );
++    assert_eq!(run.attempts[1].fit_attempts, 0);
++    assert!(run.attempts[1].encoder_cost.is_none());
++    assert_eq!(factories.load(Ordering::SeqCst), 1);
++    assert_eq!(calls.load(Ordering::SeqCst), 6);
++}
+diff --git a/codex-rs/hepta-neuron/src/shared_encoder.rs b/codex-rs/hepta-neuron/src/shared_encoder.rs
+index a4d1d3dfe..9b5c653c5 100644
+--- a/codex-rs/hepta-neuron/src/shared_encoder.rs
++++ b/codex-rs/hepta-neuron/src/shared_encoder.rs
+@@ -256,25 +256,27 @@ fn validate_request<D>(
+     if request.generation != owner.generation {
+         return Err(SharedEncoderError::GenerationMismatch);
+     }
+-    if request.input_features_q24.is_empty() {
++    validate_input_features(&request.input_features_q24)?;
++    if canonical_shared_encoder_input_digest_v1(&request.input_features_q24) != request.input_digest
++    {
++        return Err(SharedEncoderError::InputDigestMismatch);
++    }
++    Ok(())
++}
++
++pub(crate) fn validate_input_features(values: &[i64]) -> Result<(), SharedEncoderError> {
++    if values.is_empty() {
+         return Err(SharedEncoderError::EmptyInput);
+     }
+-    if request.input_features_q24.len() > MAX_SHARED_ENCODER_FEATURES_V1 {
+-        return Err(SharedEncoderError::InputLimitExceeded(
+-            request.input_features_q24.len(),
+-        ));
++    if values.len() > MAX_SHARED_ENCODER_FEATURES_V1 {
++        return Err(SharedEncoderError::InputLimitExceeded(values.len()));
+     }
+-    if request
+-        .input_features_q24
++    if values
+         .iter()
+         .any(|value| !(-MAX_SHARED_FEATURE_Q24..=MAX_SHARED_FEATURE_Q24).contains(value))
+     {
+         return Err(SharedEncoderError::InputRangeViolation);
+     }
+-    if canonical_shared_encoder_input_digest_v1(&request.input_features_q24) != request.input_digest
+-    {
+-        return Err(SharedEncoderError::InputDigestMismatch);
+-    }
+     Ok(())
+ }
+ 

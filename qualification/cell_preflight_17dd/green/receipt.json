@@ -1,0 +1,34 @@
+{
+  "phase": "green",
+  "head": "976a066054d7ced46319d8a3d60373b250a46859",
+  "command": [
+    "just",
+    "test",
+    "-p",
+    "codex-hepta-neuron",
+    "--offline",
+    "--test-threads",
+    "2",
+    "-E",
+    "test(invalid_late_rows_are_rejected_before_any_factory_or_encoder_work) | test(oversized_upstream_artifact_is_refused_before_factory_and_copy)"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 13.21403136709705,
+  "source_files": 10317,
+  "source_unchanged": true,
+  "changed_source": [],
+  "logs": {
+    "stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "stderr.log": {
+      "sha256": "e4c268c9442081fc8dd4f980cd454a19d41c6facd1e1e46de214be55a4b545d4",
+      "bytes": 2306
+    },
+    "source.diff": {
+      "sha256": "acf7620a802b0b425ceb53413d8313175cb386f09ababa0cf6e25c578650a40e",
+      "bytes": 7171
+    }
+  }
+}
