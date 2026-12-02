@@ -1,0 +1,50 @@
+{
+  "source_commit": "6778e7d579ee6b7e6fcfe15ade036ac7f8e71c26",
+  "complete": true,
+  "test_count": 329,
+  "passed": 329,
+  "skipped": 0,
+  "nextest_elapsed_seconds": "8.749",
+  "phases": [
+    {
+      "name": "index_overlay",
+      "exit_code": 0,
+      "elapsed_nanos": 32826308
+    },
+    {
+      "name": "toolchain",
+      "exit_code": 0,
+      "elapsed_nanos": 57325252
+    },
+    {
+      "name": "pretest_fmt",
+      "exit_code": 0,
+      "elapsed_nanos": 2271381282
+    },
+    {
+      "name": "test",
+      "exit_code": 0,
+      "elapsed_nanos": 21684892444
+    },
+    {
+      "name": "fix",
+      "exit_code": 0,
+      "elapsed_nanos": 11682296440
+    },
+    {
+      "name": "fmt",
+      "exit_code": 0,
+      "elapsed_nanos": 2317220747
+    }
+  ],
+  "new_controls": [
+    "PASS [   0.010s] ( 65/329) codex-hepta-neuron cell_head_ridge::statistics::action_only::tests::native_certificate::native_q24_integer_feature_replay_has_exact_zero_extra_allowance",
+    "PASS [   0.009s] ( 67/329) codex-hepta-neuron cell_head_ridge::statistics::action_only::tests::native_certificate::native_q24_replay_exposes_sub_lsb_loss_and_action_tie",
+    "PASS [   0.009s] ( 68/329) codex-hepta-neuron cell_head_ridge::statistics::action_only::tests::native_certificate::native_q24_replay_rejects_altered_rows_wrong_generation_and_changed_features",
+    "PASS [   0.010s] ( 69/329) codex-hepta-neuron cell_head_ridge::statistics::action_only::tests::native_certificate::native_q24_replay_rejects_an_affine_certifiable_output_range_failure",
+    "PASS [   0.007s] ( 72/329) codex-hepta-neuron cell_head_ridge::statistics::certificate::tests::native_allowance_addition_rounds_up_at_underflow_and_full_mantissa"
+  ],
+  "full_source_inventory_sha256": "ca23e51950089001f0b41fdf92891a95f868f7abbe5dca5f6590400423c4d4ea",
+  "source_unchanged_through_test_fix_fmt": true,
+  "qualification_scope": "one real Rust crate; five new controls; synthetic encoder fixture with genuine owner and batch objects; no teacher, data-use or useful-work authorization"
+}

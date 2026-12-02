@@ -1,0 +1,157 @@
+{
+  "source": "/home/qian-qi/hepta-action-batch-17dd-source-v1",
+  "target": "/home/qian-qi/hepta-cell-preflight-17dd-target",
+  "phases": [
+    {
+      "name": "index_overlay",
+      "argv": [
+        "git",
+        "add",
+        "--",
+        "codex-rs/hepta-neuron/src/cell_head_action_only_certificate_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_head_action_only_native_certificate.rs",
+        "codex-rs/hepta-neuron/src/cell_head_action_only_native_certificate_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_head_action_only_statistics.rs",
+        "codex-rs/hepta-neuron/src/cell_head_action_only_statistics_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+        "codex-rs/hepta-neuron/src/cell_head_ridge_certificate.rs",
+        "codex-rs/hepta-neuron/src/cell_head_ridge_certificate_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_head_ridge_statistics.rs",
+        "codex-rs/hepta-neuron/src/lib.rs"
+      ],
+      "cwd": "/home/qian-qi/hepta-action-batch-17dd-source-v1",
+      "started_nanos": 1583008867920945,
+      "exit_code": 0,
+      "elapsed_nanos": 85862394,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "toolchain",
+      "argv": [
+        "rustc",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "/home/qian-qi/hepta-action-batch-17dd-source-v1/codex-rs",
+      "started_nanos": 1583008954598654,
+      "exit_code": 0,
+      "elapsed_nanos": 56037998,
+      "stdout_sha256": "f64c55ed9f210d80a9b248206104a47175faf5ec94a093e4ad132549209089fc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "pretest_fmt",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/hepta-action-batch-17dd-source-v1/codex-rs",
+      "started_nanos": 1583009011925211,
+      "exit_code": 0,
+      "elapsed_nanos": 2329776322,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "test",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--offline",
+        "--test-threads",
+        "2"
+      ],
+      "cwd": "/home/qian-qi/hepta-action-batch-17dd-source-v1/codex-rs",
+      "started_nanos": 1583012435214026,
+      "exit_code": 101,
+      "elapsed_nanos": 7390405060,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "875397e0b54942b08cc23e0648fc6ad181b031ef4c1a4e7ed241f84eb54ccad4"
+    }
+  ],
+  "complete": false,
+  "profile": "native-q24-certificate-one-scoped-gate-v1",
+  "prior_324_inventory_sha256": "9bef12cf08d987e462579db832ced8306067a10b60e9a1fc585f2b957518b85b",
+  "model_training_jobs": 0,
+  "encoder_fixture": "synthetic projection, real owner/batch API",
+  "explicit_environment": {
+    "PATH": "/home/qian-qi/.cargo/bin:/home/qian-qi/.elan/bin:/home/qian-qi/.cargo/bin:/home/qian-qi/.local/bin:/opt/gradle/current/bin:/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/platform-tools:/opt/android-sdk/build-tools/35.0.1:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+    "CARGO_TARGET_DIR": "/home/qian-qi/hepta-cell-preflight-17dd-target",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0"
+  },
+  "source_commit": "37e73db0f4d22c768ed3978127a716f762fda015",
+  "rust_source_pins": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_action_only_certificate_tests.rs",
+      "before_sha256": "5fe2c9e24ee5a62cae48630f1c0ef6cd1b69117573bfad3489a1c6844c6e80fb",
+      "after_sha256": "885b3e29db508ead9f9f05af2f54190cdfdb884ed959cd24705cd5111a182bf2"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_action_only_native_certificate.rs",
+      "before_sha256": null,
+      "after_sha256": "9b93018db15dbdefc2ff96339a07e02762b8887044f1ad3b50b9ddc4d4cea844"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_action_only_native_certificate_tests.rs",
+      "before_sha256": null,
+      "after_sha256": "d553d6c81f35d0af7edec34591533789252f2191759a7f7d6c3a64e0d4b8ed92"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_action_only_statistics.rs",
+      "before_sha256": "f830900b5a92896968924392a1391e19765e967661fedacd6bae9eb3c3b522e7",
+      "after_sha256": "a28171f944d6e24c08f35006c3ea792881710faf4b8716b2fa655ee958d011c8"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_action_only_statistics_tests.rs",
+      "before_sha256": "2699f2e07835327d5c577d3088d8b5d08722bd1a13c7832e4b8b4b3a35bc4ab9",
+      "after_sha256": "d7059b2f2e1c3eb14dd4b1dce63b21ae3161244b03890588b4b2f2037a491ae0"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge.rs",
+      "before_sha256": "a96ed479d75500ec3629081054dbc498d59d28bd15f9cf91e6dac176470c4a55",
+      "after_sha256": "e0ab0c584c33faa2917682a49c9024d33d016f21ff7c718405ddc48073abe0c0"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_certificate.rs",
+      "before_sha256": "71e2529ed9f0e991fa3c8c780bed06e514c8b7aef907aacd1d1a571d6b5fde6a",
+      "after_sha256": "c863edba96177f56d57e848dc7ddd3e69c547192157dce9505597f6b8d4eb002"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_certificate_tests.rs",
+      "before_sha256": "69c9d893263e12e8f3bf7ca6f15de6cd1fa4974a3b59cbc35ab46dbda4b04ce7",
+      "after_sha256": "d9ee843e0619647703aa5f345b527954e4962a68f61132b917c582d012f2334f"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_ridge_statistics.rs",
+      "before_sha256": "af737892e524e7567942104da7c4fd06db35fa554da9c7789b67e41fe74467f8",
+      "after_sha256": "12509207da387b9c9243b583506b803e42e7cf25fb31728968e6176e2bff3014"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "before_sha256": "d83f73375cd8bb0f921c36b0177e395be696fdb234e74c1ebe559e7e6fee1ae6",
+      "after_sha256": "130a345610d08c1264b923de39433e21184d16800857a73ea118db841aab7478"
+    }
+  ],
+  "before_overlay": {
+    "inventory_sha256": "9bef12cf08d987e462579db832ced8306067a10b60e9a1fc585f2b957518b85b",
+    "materialized_files": 10499,
+    "sparse_omitted_count": 1029
+  },
+  "elapsed_nanos": 15010358729,
+  "before_test": {
+    "inventory_sha256": "223800dfd1c7177f40a262507fd0ede01dbcefdce8b2643d2f7a33a4a1e4628f",
+    "materialized_files": 10501,
+    "sparse_omitted_count": 1029
+  },
+  "failure": "RuntimeError('test failed; original logs retained')",
+  "after_failure": {
+    "inventory_sha256": "223800dfd1c7177f40a262507fd0ede01dbcefdce8b2643d2f7a33a4a1e4628f",
+    "materialized_files": 10501,
+    "sparse_omitted_count": 1029
+  }
+}

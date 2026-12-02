@@ -1,7 +1,9 @@
 # From the affine ridge certificate to the actual Q24 head
 
-Status: exact derivation and source implementation work; native qualification is
-not yet claimed. The base is published Hepta commit
+Status: source `6778e7d579ee6b7e6fcfe15ade036ac7f8e71c26` passed the scoped
+329-test native package gate, final fix and fmt with unchanged source. See
+[the qualification record](README.md) for exact scope and the earlier compiler
+failure. The base is published Hepta commit
 `64b790b87e799adfa184652a9a32020ff10b4a1d`.
 
 ## The implemented arithmetic
@@ -133,6 +135,8 @@ scores `[0,0]`. The new certificate makes no accuracy or chosen-action guarantee
 ## Qualification
 
 The accompanying exact Fraction control checks reduced-scale remainder bounds,
-the loss-transfer inequality and a concrete action-tie counterexample. It is
-not a substitute for the pending native tests of genuine batches, adjacent
-generation, altered rows, output rejection and exact integer-feature bounds.
+the loss-transfer inequality and a concrete action-tie counterexample. Five new
+native controls independently cover genuine batches, adjacent generation,
+altered rows, output rejection, integer-feature bounds and upward addition.
+The full Neuron package passed 329/329 tests, with no skipped tests; this does
+not substitute for real teacher/task evaluation or a remote-work verifier.
