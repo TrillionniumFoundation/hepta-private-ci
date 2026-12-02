@@ -1,0 +1,14 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-"
+  ],
+  "stdin": "import os, subprocess, json, hashlib, time\nfrom pathlib import Path\nsource=Path('/home/qian-qi/hepta-circuit-shared-head-17dd-source-v1')\ntarget='/home/qian-qi/hepta-circuit-recovery-17dd-target'\nenv=os.environ.copy()\nenv.update(PATH='/home/qian-qi/.cargo/bin:'+env['PATH'],CARGO_TARGET_DIR=target,CARGO_BUILD_JOBS='2',CARGO_INCREMENTAL='0',CARGO_PROFILE_DEV_DEBUG='0')\nargv=['cargo','metadata','--no-deps','--offline','--locked','--format-version','1']\np=source/'codex-rs/Cargo.lock'\nbefore=hashlib.sha256(p.read_bytes()).hexdigest()\nstart=time.monotonic_ns()\nr=subprocess.run(argv,cwd=source/'codex-rs',env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE)\nreceipt={'scope':'one read-only metadata resolution, no compilation','argv':argv,'cwd':str(source/'codex-rs'),'elapsed_nanos':time.monotonic_ns()-start,'exit_code':r.returncode,'environment':{k:env.get(k) for k in ('PATH','CARGO_TARGET_DIR','CARGO_BUILD_JOBS','CARGO_INCREMENTAL','CARGO_PROFILE_DEV_DEBUG','CARGO_BUILD_TARGET','CARGO_BUILD_BUILD_DIR','CARGO_HOME','RUSTUP_HOME','RUSTFLAGS','CARGO_ENCODED_RUSTFLAGS')},'lock_before_sha256':before,'lock_after_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'stderr':r.stderr.decode(errors='replace'),'stdout_sha256':hashlib.sha256(r.stdout).hexdigest()}\nif r.returncode==0:\n d=json.loads(r.stdout);receipt['metadata_top_level_keys']=sorted(d)\n receipt['resolved']={k:d.get(k) for k in ('target_directory','build_directory','workspace_root')}\nelse:receipt['stdout_error']=r.stdout.decode(errors='replace')[:2000]\nprint(json.dumps(receipt,indent=2,sort_keys=True))\n",
+  "cwd": "/home/qian-qi",
+  "idempotency_key": "cell-circuit-shared-metadata-readonly-v1-17dd-124",
+  "timeout_seconds": 30,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 536870912,
+  "nice": 5
+}

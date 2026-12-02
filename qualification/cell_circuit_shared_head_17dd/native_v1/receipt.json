@@ -1,0 +1,130 @@
+{
+  "base": "976a066054d7ced46319d8a3d60373b250a46859",
+  "input_head": "36cb03fb663e5edc8c5930c721d7fad5ba2b8e29",
+  "input_patch_gzip_sha256": "4bb22e00bfaa30f7a1eb964518950fb8676ad7d4670320688c64545541239488",
+  "source": "/home/qian-qi/hepta-circuit-shared-head-17dd-source-v1",
+  "target": "/home/qian-qi/hepta-circuit-recovery-17dd-target",
+  "phases": [
+    {
+      "name": "prepare_worktree",
+      "argv": [
+        "git",
+        "worktree",
+        "add",
+        "--no-checkout",
+        "--detach",
+        "/home/qian-qi/hepta-circuit-shared-head-17dd-source-v1",
+        "976a066054d7ced46319d8a3d60373b250a46859"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-preflight-17dd-source",
+      "exit_code": 0,
+      "elapsed_nanos": 30826195,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "08fc15a7e3aa8db56764f1b7e5d1cb773b78b6d4165dda4c69f8d3e7d24420b5"
+    },
+    {
+      "name": "prepare_sparse",
+      "argv": [
+        "git",
+        "sparse-checkout",
+        "set",
+        "--cone",
+        "codex-rs",
+        "scripts",
+        "patches",
+        "bazel",
+        "docs/modules"
+      ],
+      "cwd": "/home/qian-qi/hepta-circuit-shared-head-17dd-source-v1",
+      "exit_code": 0,
+      "elapsed_nanos": 4740950,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "prepare_checkout",
+      "argv": [
+        "git",
+        "checkout",
+        "976a066054d7ced46319d8a3d60373b250a46859"
+      ],
+      "cwd": "/home/qian-qi/hepta-circuit-shared-head-17dd-source-v1",
+      "exit_code": 0,
+      "elapsed_nanos": 1100305941,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "6f86281eb61e358e364d9b574f44f9e6fcedbf71fa07838df721db78be002f59"
+    },
+    {
+      "name": "apply_overlay",
+      "argv": [
+        "git",
+        "apply",
+        "--index",
+        "/home/qian-qi/hepta-circuit-shared-head-17dd-evidence-v1/source_input.patch"
+      ],
+      "cwd": "/home/qian-qi/hepta-circuit-shared-head-17dd-source-v1",
+      "exit_code": 0,
+      "elapsed_nanos": 138191071,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "pretest_fmt",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/hepta-circuit-shared-head-17dd-source-v1/codex-rs",
+      "exit_code": 0,
+      "elapsed_nanos": 4360855742,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "automation_test",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-automation",
+        "--offline",
+        "--test-threads",
+        "2"
+      ],
+      "cwd": "/home/qian-qi/hepta-circuit-shared-head-17dd-source-v1/codex-rs",
+      "exit_code": 0,
+      "elapsed_nanos": 523633936549,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "f243341b0c82bc333786b0e31610f10402b044159b694b275c11dca14d1448b5"
+    }
+  ],
+  "complete": false,
+  "explicit_environment": {
+    "PATH": "/home/qian-qi/.cargo/bin:/home/qian-qi/.elan/bin:/home/qian-qi/.cargo/bin:/home/qian-qi/.local/bin:/opt/gradle/current/bin:/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/platform-tools:/opt/android-sdk/build-tools/35.0.1:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+    "CARGO_TARGET_DIR": "/home/qian-qi/hepta-circuit-recovery-17dd-target",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0"
+  },
+  "rust_processes_before": [],
+  "target_lock_acquired_before": true,
+  "elapsed_nanos": 534393838695,
+  "input_before_format": {
+    "inventory_sha256": "86b0f26c63cb8c33132c433b6b278366912431b1bc7bc34af3d2148c82a01496",
+    "materialized_files": 10528,
+    "sparse_omitted_count": 1029,
+    "patch_sha256": "b9500c374f16d4e6539f87a2c9d82c6002ccbb79aa1a06b0d028cf0655b90061"
+  },
+  "before_test": {
+    "inventory_sha256": "ddccc2f0fbdc4fff21ffd35f98765df621723d43f5222f303ef1ff6d3638c658",
+    "materialized_files": 10528,
+    "sparse_omitted_count": 1029,
+    "patch_sha256": "89f41351e886cefaf36684555457ffd672ea8b32e72b97eac93f19b7386f804b"
+  },
+  "after_automation_test": {
+    "inventory_sha256": "ddccc2f0fbdc4fff21ffd35f98765df621723d43f5222f303ef1ff6d3638c658",
+    "materialized_files": 10528,
+    "sparse_omitted_count": 1029,
+    "patch_sha256": "89f41351e886cefaf36684555457ffd672ea8b32e72b97eac93f19b7386f804b"
+  }
+}
