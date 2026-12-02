@@ -28,16 +28,22 @@ use crate::tools::lifecycle::ToolPolicyTerminalPhase;
 use crate::tools::lifecycle::enforce_tool_admission;
 use crate::tools::lifecycle::enforce_tool_authorization;
 use crate::tools::lifecycle::has_active_tool_policy;
+use crate::tools::lifecycle::has_active_tool_terminal_observer;
 use crate::tools::lifecycle::notify_tool_admission_blocked;
 use crate::tools::lifecycle::notify_tool_finish;
 use crate::tools::lifecycle::notify_tool_lifecycle_finish;
 use crate::tools::lifecycle::notify_tool_policy_terminal;
+use crate::tools::lifecycle::notify_tool_policy_terminal_with_material;
 use crate::tools::lifecycle::notify_tool_start;
 use crate::tools::router::tool_log_payload;
 use crate::tools::tool_dispatch_trace::ToolDispatchTrace;
+
+#[path = "terminal_material.rs"]
+mod terminal_material;
 use crate::util::error_or_panic;
 use codex_analytics::ControlToolCallStatus;
 use codex_extension_api::ToolCallOutcome;
+use codex_extension_api::ToolTerminalMaterial;
 use codex_protocol::models::FunctionCallOutputPayload;
 use codex_protocol::models::ResponseInputItem;
 use codex_protocol::parse_command::ParsedCommand;
@@ -783,10 +789,27 @@ impl ToolRegistry {
                 handler_executed: true,
             },
         };
+        let material = if matches!(lifecycle_outcome, ToolCallOutcome::Completed { .. })
+            && has_active_tool_terminal_observer(invocation.session.as_ref())
+        {
+            let guard = response_cell.lock().await;
+            match guard.as_ref() {
+                Some(result) => result
+                    .post_tool_use_payload
+                    .as_ref()
+                    .map_or(ToolTerminalMaterial::Unsupported, |payload| {
+                        terminal_material::capture(&payload.tool_response)
+                    }),
+                None => ToolTerminalMaterial::NoMaterial,
+            }
+        } else {
+            ToolTerminalMaterial::NoMaterial
+        };
         let terminal_ownership = match claim_tool_policy_terminal_if_registered(
             &invocation,
             attempt_id,
             lifecycle_outcome,
+            material,
         )
         .await
         {
@@ -940,6 +963,7 @@ async fn claim_tool_policy_terminal_if_registered(
     invocation: &ToolInvocation,
     attempt_id: &ToolDispatchAttemptId,
     outcome: ToolCallOutcome,
+    material: ToolTerminalMaterial,
 ) -> Result<HandlerTerminalOwnership, FunctionCallError> {
     if !invocation
         .session
@@ -964,21 +988,23 @@ async fn claim_tool_policy_terminal_if_registered(
             "pre-handler policy terminal persistence is unconfirmed; do not retry automatically"
                 .to_string(),
         )),
-        ToolPolicyTerminalPhase::HandlerWriting => {
-            match notify_tool_policy_terminal(invocation, attempt_id, outcome).await {
-                Ok(()) if attempt_id.mark_handler_terminal_committed() => {
-                    Ok(HandlerTerminalOwnership::ClaimedByDispatch)
-                }
-                Ok(()) => Err(FunctionCallError::Fatal(
-                    "tool policy terminal state changed before commit; execution result is unconfirmed"
-                        .to_string(),
-                )),
-                Err(err) => {
-                    attempt_id.mark_handler_terminal_unconfirmed();
-                    Err(err)
-                }
+        ToolPolicyTerminalPhase::HandlerWriting => match notify_tool_policy_terminal_with_material(
+            invocation, attempt_id, outcome, material,
+        )
+        .await
+        {
+            Ok(()) if attempt_id.mark_handler_terminal_committed() => {
+                Ok(HandlerTerminalOwnership::ClaimedByDispatch)
             }
-        }
+            Ok(()) => Err(FunctionCallError::Fatal(
+                "tool policy terminal state changed before commit; execution result is unconfirmed"
+                    .to_string(),
+            )),
+            Err(err) => {
+                attempt_id.mark_handler_terminal_unconfirmed();
+                Err(err)
+            }
+        },
         ToolPolicyTerminalPhase::HandlerUnconfirmed => Err(FunctionCallError::Fatal(
             "tool policy terminal persistence is unconfirmed; do not retry automatically"
                 .to_string(),

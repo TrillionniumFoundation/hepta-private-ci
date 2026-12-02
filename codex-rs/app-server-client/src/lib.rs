@@ -1365,6 +1365,7 @@ mod tests {
     #[tokio::test]
     async fn remote_typed_request_accepts_large_single_frame_response() {
         let padding = "x".repeat((17 << 20) + 1024);
+        let (done_tx, done_rx) = tokio::sync::oneshot::channel();
         let websocket_url = start_test_remote_server(move |mut websocket| async move {
             expect_remote_initialize(&mut websocket).await;
             let JSONRPCMessage::Request(request) = read_websocket_message(&mut websocket).await
@@ -1384,7 +1385,9 @@ mod tests {
                 }),
             )
             .await;
-            websocket.close(None).await.expect("close should succeed");
+            // A flushed frame can still be in flight at the socket layer.
+            // Keep the peer alive until the client has consumed it and shut down.
+            let _ = done_rx.await;
         })
         .await;
         let client = RemoteAppServerClient::connect(test_remote_connect_args(websocket_url))
@@ -1409,6 +1412,7 @@ mod tests {
         );
 
         client.shutdown().await.expect("shutdown should complete");
+        done_tx.send(()).expect("server should remain alive");
     }
 
     #[tokio::test]

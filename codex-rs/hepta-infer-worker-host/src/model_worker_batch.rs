@@ -151,6 +151,7 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
         // the backend receives just one batch call. Reject a batch whose
         // minimum simultaneous output footprint exceeds the worker grant
         // before reserving request slots or invoking the driver.
+        let loaded_selected_bytes = selected.handle.observed_memory_bytes;
         let resident_bytes = self
             .models
             .values()
@@ -202,6 +203,17 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
             self.poisoned = true;
             return Err(Error::FeatureOutputMismatch);
         }
+        if !super::neuron_batch_memory_fits_grant(
+            observations.iter().map(|item| &item.feature),
+            minimum_bytes,
+            loaded_selected_bytes,
+            input_width,
+            output_width,
+            self.grant.maximum_memory_bytes,
+        ) {
+            self.poisoned = true;
+            return Err(Error::ModelCapacity);
+        }
         let mut result = Vec::with_capacity(requests.len());
         for (request, batch_item) in requests.iter().zip(observations) {
             if batch_item.request_id != request.authorization.request_id
@@ -211,8 +223,7 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
                 return Err(Error::PayloadMismatch);
             }
             let observed = batch_item.feature;
-            if observed.observed_memory_bytes > self.grant.maximum_memory_bytes
-                || observed.encoder_digest != request.encoder_digest
+            if observed.encoder_digest != request.encoder_digest
                 || observed.head_digest != request.head_digest
             {
                 self.poisoned = true;
@@ -297,6 +308,7 @@ mod tests {
 
     #[derive(Default)]
     struct BatchMock {
+        reported_transient_bytes: Option<u64>,
         batches: usize,
         single_calls: usize,
         truncated: bool,
@@ -366,7 +378,7 @@ mod tests {
                         drive_q24: vec![1 << 24; req.expected_output_width],
                         prediction_q24: vec![0; req.expected_output_width],
                         observed_memory_bytes: 2048,
-                        transient_allocation_bytes: 128,
+                        transient_allocation_bytes: self.reported_transient_bytes.unwrap_or(128),
                         queue_age_micros: 3,
                         latency_micros: 10,
                     },
@@ -665,5 +677,89 @@ mod tests {
             Err(Error::IndeterminateLifecycle)
         );
         assert_eq!(worker.driver.batches, 1);
+    }
+
+    #[test]
+    fn reported_multi_cell_cohort_memory_fences_before_publishing_any_row() {
+        // Each reported 2048 resident + 1025 transient row fits in 4096,
+        // but two disjoint Q24 input/output floors and the two additional
+        // scratch charges together exceed the physical cohort grant.
+        // A driver claiming only 63 bytes cannot even represent one
+        // 64-byte Q24 input/drive/prediction row and must also fail closed.
+        for (transient, permitted) in [(1024_u64, true), (1025_u64, false), (63, false)] {
+            let mut worker = worker(BatchMock {
+                reported_transient_bytes: Some(transient),
+                ..BatchMock::default()
+            });
+            let result = worker.run_neuron_features_batch(
+                100,
+                "model.v2",
+                vec![
+                    feature("request.cohort.a", 'b'),
+                    feature("request.cohort.b", 'c'),
+                ],
+            );
+            assert_eq!(worker.driver.batches, 1);
+            assert!(worker.active_requests.is_empty());
+            assert_eq!(worker.models["model.v2"].active_requests, 0);
+            if permitted {
+                assert_eq!(result.expect("exact full-cohort budget").len(), 2);
+                assert!(!worker.poisoned);
+            } else {
+                assert_eq!(result, Err(Error::ModelCapacity));
+                assert!(worker.poisoned);
+                assert_eq!(
+                    worker.run_neuron_features_batch(
+                        100,
+                        "model.v2",
+                        vec![feature("request.after-fence", 'b')],
+                    ),
+                    Err(Error::IndeterminateLifecycle)
+                );
+                assert_eq!(worker.driver.batches, 1);
+            }
+        }
+    }
+
+    #[test]
+    fn reported_batch_transient_overgrant_fences_every_cell_after_dispatch() {
+        // 2048 reported resident bytes + 2048 transient exactly fits.
+        let mut exact = worker(BatchMock {
+            reported_transient_bytes: Some(2048),
+            ..BatchMock::default()
+        });
+        assert!(
+            exact
+                .run_neuron_features_batch(100, "model.v2", vec![feature("exact", 'b')])
+                .is_ok()
+        );
+        assert!(!exact.poisoned);
+
+        for transient in [2049_u64, u64::MAX] {
+            let mut worker = worker(BatchMock {
+                reported_transient_bytes: Some(transient),
+                ..BatchMock::default()
+            });
+            assert_eq!(
+                worker.run_neuron_features_batch(
+                    100,
+                    "model.v2",
+                    vec![feature("request.overgrant", 'b')],
+                ),
+                Err(Error::ModelCapacity)
+            );
+            assert_eq!(worker.driver.batches, 1);
+            assert!(worker.poisoned);
+            assert!(worker.active_requests.is_empty());
+            assert_eq!(worker.models["model.v2"].active_requests, 0);
+            assert_eq!(
+                worker.run_neuron_features_batch(
+                    100,
+                    "model.v2",
+                    vec![feature("request.after-fence", 'b')],
+                ),
+                Err(Error::IndeterminateLifecycle)
+            );
+        }
     }
 }

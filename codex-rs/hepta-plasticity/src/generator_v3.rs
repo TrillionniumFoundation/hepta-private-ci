@@ -831,6 +831,49 @@ mod tests {
     }
 
     #[test]
+    fn generator_is_invariant_to_independent_input_order() {
+        let mut canonical = profile();
+        let layer = id("layer:second");
+        let parameter = id("parameter:second");
+        let mut denominator = canonical.norm_layers[0].clone();
+        denominator.layer_id = layer.clone();
+        canonical.norm_layers.push(denominator);
+        let mut signal = canonical.signals[0].clone();
+        signal.layer_id = layer.clone();
+        signal.parameter_id = parameter.clone();
+        signal.evidence_digest = digest(b"separate-parameter-evidence");
+        canonical.signals.push(signal);
+
+        let policy = canonical.mutation_policy.clone();
+        let mut rules = policy.rules.clone();
+        let mut rule = rules[0].clone();
+        rule.layer_id = layer;
+        rule.parameter_id = parameter;
+        rules.push(rule);
+        let build_policy = |rules| {
+            build_parameter_mutation_policy_v1(
+                policy.policy_id.clone(),
+                policy.mutation_grammar_digest,
+                policy.selected_artifact_digest,
+                policy.window.clone(),
+                rules,
+            )
+            .expect("canonical mutation policy")
+        };
+        canonical.mutation_policy = build_policy(rules.clone());
+        let mut permuted = canonical.clone();
+        permuted.norm_layers.reverse();
+        permuted.signals.reverse();
+        permuted.update_scales.reverse();
+        rules.reverse();
+        permuted.mutation_policy = build_policy(rules);
+
+        let expected = generate_parameter_candidates_v3(canonical).expect("canonical");
+        let observed = generate_parameter_candidates_v3(permuted).expect("permuted");
+        assert_eq!(observed, expected);
+    }
+
+    #[test]
     fn candidate_identity_changes_with_artifact_or_window_context() {
         let base = generate_parameter_candidates_v3(profile()).expect("base");
         let base_update = base

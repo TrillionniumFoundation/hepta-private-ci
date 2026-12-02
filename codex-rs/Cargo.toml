@@ -576,7 +576,8 @@ which = "8"
 whoami = "1.6.1"
 wildmatch = "2.6.1"
 winapi-util = "0.1.11"
-zip = { version = "=9.1.3", default-features = false, features = ["aes-crypto", "bzip2-rs", "deflate64", "deflate", "lzma", "ppmd", "time", "zstd", "xz"] }
+# Curated GitHub and plugin export ZIP archives need Stored and Deflate only.
+zip = { version = "=9.1.3", default-features = false, features = ["deflate"] }
 zstd = "0.14.3"
 
 wiremock = "0.6"

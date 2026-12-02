@@ -10,11 +10,13 @@ use codex_extension_api::ToolPolicyError;
 use codex_extension_api::ToolPolicyFuture;
 use codex_extension_api::ToolPolicyInput;
 use codex_extension_api::ToolPolicyTerminalInput;
+use codex_extension_api::ToolTerminalMaterial;
 use codex_hepta_contracts::GovernanceMode;
 use codex_hepta_contracts::PolicyPhase;
 use codex_hepta_evidence::HeptaEvidenceStore;
 use codex_state::StateRuntime;
 
+use crate::ToolTerminalObservationHandleV1;
 use crate::state::GovernanceState;
 
 pub(crate) struct HeptaGovernanceExtension<F> {
@@ -22,6 +24,7 @@ pub(crate) struct HeptaGovernanceExtension<F> {
     pub(crate) mode: GovernanceMode,
     pub(crate) state_db: Option<Arc<StateRuntime>>,
     pub(crate) evidence: tokio::sync::OnceCell<Arc<HeptaEvidenceStore>>,
+    pub(crate) terminal_observations: Option<ToolTerminalObservationHandleV1>,
 }
 
 impl<F> HeptaGovernanceExtension<F> {
@@ -101,11 +104,30 @@ where
     }
 
     fn on_terminal<'a>(&'a self, input: ToolPolicyTerminalInput<'a>) -> ToolPolicyFuture<'a, ()> {
+        self.on_terminal_with_material(input, ToolTerminalMaterial::NoMaterial)
+    }
+
+    fn wants_terminal_material(&self) -> bool {
+        self.terminal_observations.is_some()
+    }
+
+    fn on_terminal_with_material<'a>(
+        &'a self,
+        input: ToolPolicyTerminalInput<'a>,
+        material: ToolTerminalMaterial,
+    ) -> ToolPolicyFuture<'a, ()> {
         Box::pin(async move {
             let Some(state) = governance_state(input.thread_store, self.mode)? else {
                 return Ok(());
             };
-            state.terminal(input).await
+            match &self.terminal_observations {
+                Some(observations) => {
+                    state
+                        .terminal_with_observation(input, material, observations)
+                        .await
+                }
+                None => state.terminal(input).await,
+            }
         })
     }
 }
@@ -134,11 +156,50 @@ pub fn install_with_mode<C, F>(
     C: Sync + 'static,
     F: Fn(&C) -> bool + Send + Sync + 'static,
 {
+    install_profile(
+        registry, state_db, mode, enabled, /*terminal_observations*/ None,
+    );
+}
+
+/// Explicit memory-only observation profile. This returns a read-only handle;
+/// it grants no persistence or training rights and changes no Shadow decisions.
+pub fn install_with_terminal_observations_v1<C, F>(
+    registry: &mut ExtensionRegistryBuilder<C>,
+    state_db: Option<Arc<StateRuntime>>,
+    mode: GovernanceMode,
+    enabled: F,
+) -> ToolTerminalObservationHandleV1
+where
+    C: Sync + 'static,
+    F: Fn(&C) -> bool + Send + Sync + 'static,
+{
+    let observations = ToolTerminalObservationHandleV1::new();
+    install_profile(
+        registry,
+        state_db,
+        mode,
+        enabled,
+        Some(observations.clone()),
+    );
+    observations
+}
+
+fn install_profile<C, F>(
+    registry: &mut ExtensionRegistryBuilder<C>,
+    state_db: Option<Arc<StateRuntime>>,
+    mode: GovernanceMode,
+    enabled: F,
+    terminal_observations: Option<ToolTerminalObservationHandleV1>,
+) where
+    C: Sync + 'static,
+    F: Fn(&C) -> bool + Send + Sync + 'static,
+{
     let extension = Arc::new(HeptaGovernanceExtension {
         enabled,
         mode,
         state_db,
         evidence: tokio::sync::OnceCell::new(),
+        terminal_observations,
     });
     registry.thread_lifecycle_contributor(extension.clone());
     registry.tool_policy_contributor(extension.clone());

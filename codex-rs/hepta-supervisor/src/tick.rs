@@ -120,6 +120,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             Err(RestartBudgetError::Exhausted) => {
                 slot.restart_pending = false;
                 slot.restart_not_before = None;
+                slot.restart_attempt = self.config.restart_max_attempts;
                 slot.event(
                     record.lifecycle.generation,
                     SupervisorEventKind::AutomaticRestartBudgetExhausted {

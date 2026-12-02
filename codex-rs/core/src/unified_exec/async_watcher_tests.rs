@@ -157,10 +157,10 @@ async fn terminal_capture_survives_late_subscription_and_polling() -> anyhow::Re
         drop(stdout_tx);
         let item = tokio::time::timeout(Duration::from_secs(5), async {
             loop {
-                if let EventMsg::ItemCompleted(completed) = rx_event.recv().await?.msg {
-                    if let TurnItem::CommandExecution(item) = completed.item {
-                        break anyhow::Ok(item);
-                    }
+                if let EventMsg::ItemCompleted(completed) = rx_event.recv().await?.msg
+                    && let TurnItem::CommandExecution(item) = completed.item
+                {
+                    break anyhow::Ok(item);
                 }
             }
         })

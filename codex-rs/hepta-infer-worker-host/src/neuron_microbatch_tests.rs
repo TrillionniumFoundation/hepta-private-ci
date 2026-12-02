@@ -102,6 +102,21 @@ fn make_worker(fixture: &Fixture) -> NeuronMicrobatchWorkerV1 {
     .expect("worker")
 }
 
+fn make_authorized_worker(
+    fixture: &Fixture,
+    authority: &FinalUseAuthority,
+) -> NeuronMicrobatchWorkerV1 {
+    NeuronMicrobatchWorkerV1::new_authorized(
+        id("worker.1"),
+        generation(),
+        scope(),
+        NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
+            .expect("metrics"),
+        authority.clone(),
+    )
+    .expect("authorized worker")
+}
+
 #[test]
 fn reference_worker_executes_exactly_one_batch_and_commits_metrics() {
     let fixture = Fixture::new();
@@ -295,7 +310,20 @@ fn native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use
             .to_vec(),
         grant,
     };
-    let mut owner = make_worker(&fixture);
+    let mut reference = make_worker(&fixture);
+    assert!(matches!(
+        reference.run_authorized(
+            now,
+            &plan,
+            &signed,
+            &mut ReferenceNeuronBatchBackendV1::default(),
+            NeuronHostResourceSampleV1::default(),
+        ),
+        Err(NeuronMicrobatchErrorV1::MissingAuthority)
+    ));
+    assert_eq!(reference.metrics.recorded_sequence(), 0);
+    drop(reference);
+    let mut owner = make_authorized_worker(&fixture, &authority);
     let mut backend = ReferenceNeuronBatchBackendV1::default();
 
     let mut altered = snapshot().identity().clone();
@@ -314,7 +342,6 @@ fn native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use
             .run_authorized(
                 now,
                 &tampered,
-                &authority,
                 &signed,
                 &mut backend,
                 NeuronHostResourceSampleV1::default()
@@ -327,14 +354,13 @@ fn native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use
         .run_authorized(
             now,
             &plan,
-            &authority,
             &signed,
             &mut backend,
             NeuronHostResourceSampleV1::default(),
         )
         .expect("signed final-use");
     assert_eq!(backend.batch_invocations, 1);
-    assert_eq!(output.metric_sequence, 1);
+    assert_eq!(output.metric_sequence, 2);
     assert!(!output.authority.grants_any());
 
     assert!(
@@ -342,7 +368,6 @@ fn native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use
             .run_authorized(
                 now,
                 &plan,
-                &authority,
                 &signed,
                 &mut backend,
                 NeuronHostResourceSampleV1::default()
@@ -350,6 +375,97 @@ fn native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use
             .is_err()
     );
     assert_eq!(backend.batch_invocations, 1);
+}
+
+#[test]
+fn signed_backend_failure_fences_the_owner_and_freezes_the_plan_on_reopen() {
+    let root = tempfile::tempdir().expect("authority directory");
+    let fixture = Fixture::new();
+    let signing = SigningKey::from_bytes(&[15; 32]);
+    let authority = FinalUseAuthority::open_state_dir(
+        &root.path().join("authority"),
+        "neuron.batch.issuer".to_owned(),
+        signing.verifying_key().to_bytes(),
+        FinalUseRevocations {
+            authority_epoch: 1,
+            revision: 1,
+            revoked_grant_ids: BTreeSet::new(),
+        },
+    )
+    .expect("verifier");
+    let now = system_unix_ms().expect("clock");
+    let plan = NeuronMicrobatchPlanV1::freeze(id("worker.1"), snapshot(), now + 60_000, heads())
+        .expect("plan");
+    let grant = |plan: &NeuronMicrobatchPlanV1, label: &str, nonce: u8| {
+        let grant = FinalUseGrant {
+            schema_version: 1,
+            signer_id: "neuron.batch.issuer".into(),
+            authority_epoch: 1,
+            grant_id: label.to_owned(),
+            nonce: [nonce; 32],
+            binding: plan.final_use_binding(),
+            not_before_unix_ms: now.saturating_sub(1_000),
+            expires_at_unix_ms: now + 30_000,
+        };
+        SignedFinalUseGrant {
+            signature: signing
+                .sign(&grant.signing_bytes().expect("bytes"))
+                .to_bytes()
+                .to_vec(),
+            grant,
+        }
+    };
+    let resources = NeuronHostResourceSampleV1::default();
+    let mut worker = make_authorized_worker(&fixture, &authority);
+    let mut broken = ExtremeOutputBackend {
+        value: i64::MAX,
+        corrupt_prediction: false,
+        invocations: 0,
+    };
+    assert!(matches!(
+        worker.run_authorized(
+            now,
+            &plan,
+            &grant(&plan, "neuron.failed", 30),
+            &mut broken,
+            resources
+        ),
+        Err(NeuronMicrobatchErrorV1::BackendOutputMismatch)
+    ));
+    assert_eq!(broken.invocations, 1);
+    assert_eq!(worker.metrics.recorded_sequence(), 1);
+    assert_eq!(worker.metrics.completed_execution_count(), 0);
+
+    let changed_plan =
+        NeuronMicrobatchPlanV1::freeze(id("worker.1"), snapshot(), now + 70_000, heads())
+            .expect("another plan");
+    let mut backend = ReferenceNeuronBatchBackendV1::default();
+    assert!(matches!(
+        worker.run_authorized(
+            now,
+            &changed_plan,
+            &grant(&changed_plan, "neuron.after.failure", 31),
+            &mut backend,
+            resources
+        ),
+        Err(NeuronMicrobatchErrorV1::Poisoned)
+    ));
+    drop(worker);
+
+    let mut reopened = make_authorized_worker(&fixture, &authority);
+    assert!(matches!(
+        reopened.run_authorized(
+            now,
+            &plan,
+            &grant(&plan, "neuron.retry", 32),
+            &mut backend,
+            resources
+        ),
+        Err(NeuronMicrobatchErrorV1::PlanReplayed)
+    ));
+    assert_eq!(backend.batch_invocations, 0);
+    assert_eq!(reopened.metrics.recorded_sequence(), 1);
+    assert!(!reopened.metrics.contains_committed_plan(plan.digest()));
 }
 
 #[test]
@@ -394,13 +510,12 @@ fn signed_batch_expiry_must_not_outlive_plan_deadline() {
             .to_vec(),
         grant,
     };
-    let mut owner = make_worker(&fixture);
+    let mut owner = make_authorized_worker(&fixture, &authority);
     let mut backend = ReferenceNeuronBatchBackendV1::default();
     assert!(matches!(
         owner.run_authorized(
             now,
             &plan,
-            &authority,
             &signed,
             &mut backend,
             NeuronHostResourceSampleV1::default()
@@ -500,4 +615,87 @@ fn backend_output_extremes_fail_closed_without_metrics_ack() {
         ));
         assert_eq!(backend.invocations, 1);
     }
+}
+
+#[test]
+fn full_metrics_wal_rejects_batch_before_backend() {
+    let fixture = Fixture::new();
+    let mut metrics = NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
+        .expect("metrics");
+    let mut sequence = 0_u64;
+    // Fill the real ledger through its public, durable group-append API.
+    // Large groups keep fsync bounded; single events fill the final tail.
+    for group_size in [256_usize, 1] {
+        loop {
+            let events = (0..group_size)
+                .map(|index| NeuronBatchMetricV1 {
+                    plan_digest: Digest32::of_bytes(&(sequence + index as u64 + 1).to_be_bytes()),
+                    execution_digest: Digest32::of_bytes(b"capacity-test-observed-execution"),
+                    request_count: 1,
+                    elapsed_micros: 1,
+                    observed_cpu_micros: 0,
+                    observed_rss_bytes: 0,
+                    p95_micros: 1,
+                    p99_micros: 1,
+                    lock_wait_micros: 0,
+                    measurements_mask: 0,
+                })
+                .collect::<Vec<_>>();
+            match metrics.append_group(&events) {
+                Ok(commit) => {
+                    sequence += group_size as u64;
+                    assert_eq!(commit.final_sequence, sequence);
+                }
+                Err(NeuronMetricsErrorV1::Capacity) => break,
+                Err(error) => panic!("unexpected ledger failure: {error:?}"),
+            }
+        }
+    }
+    assert!(sequence > 256, "fixture did not fill the production ledger");
+    assert_eq!(metrics.recorded_sequence(), sequence);
+    // Release the ledger lock before reading the raw fixture through another handle.
+    drop(metrics);
+    let length_before = std::fs::metadata(&fixture.0).expect("metadata").len();
+    let digest_before = Digest32::of_bytes(&std::fs::read(&fixture.0).expect("durable bytes"));
+    let metrics = NeuronMetricsGroupCommitWriterV1::open(fixture.open(), scope(), generation())
+        .expect("reopen metrics");
+    assert_eq!(metrics.recorded_sequence(), sequence);
+    let mut worker = NeuronMicrobatchWorkerV1::new(id("worker.1"), generation(), scope(), metrics)
+        .expect("worker");
+    let mut backend = ReferenceNeuronBatchBackendV1::default();
+    let rejected = worker.run_reference(
+        1_000,
+        &plan(),
+        &mut backend,
+        NeuronHostResourceSampleV1::default(),
+    );
+
+    assert_eq!(
+        backend.batch_invocations, 0,
+        "full WAL dispatched a backend batch"
+    );
+    assert!(matches!(
+        rejected,
+        Err(NeuronMicrobatchErrorV1::Metrics(
+            NeuronMetricsErrorV1::Capacity
+        ))
+    ));
+    assert!(
+        worker.attempted.is_empty(),
+        "capacity denial consumed the plan"
+    );
+    assert!(
+        !worker.poisoned,
+        "known capacity denial became an unknown effect"
+    );
+    assert_eq!(worker.metrics.recorded_sequence(), sequence);
+    drop(worker);
+    assert_eq!(
+        std::fs::metadata(&fixture.0).expect("metadata").len(),
+        length_before
+    );
+    assert_eq!(
+        Digest32::of_bytes(&std::fs::read(&fixture.0).expect("durable bytes")),
+        digest_before,
+    );
 }

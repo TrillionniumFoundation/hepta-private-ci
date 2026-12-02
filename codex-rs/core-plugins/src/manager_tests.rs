@@ -6950,14 +6950,10 @@ remote_plugin = true
     Mock::given(method("GET"))
         .and(path("/backend-api/ps/plugins/installed"))
         .and(query_param("includeDownloadUrls", "true"))
-        .respond_with(
-            ResponseTemplate::new(200)
-                .set_delay(Duration::from_millis(200))
-                .set_body_json(serde_json::json!({
-                    "plugins": [],
-                    "pagination": {"next_page_token": null},
-                })),
-        )
+        .respond_with(ResponseTemplate::new(200).set_body_json(serde_json::json!({
+            "plugins": [],
+            "pagination": {"next_page_token": null},
+        })))
         .expect(1)
         .mount(&server)
         .await;
@@ -6987,7 +6983,18 @@ remote_plugin = true
         /*on_effective_plugins_changed*/ None,
     );
 
-    tokio::time::sleep(Duration::from_millis(400)).await;
+    // Both starts acquire their gate before spawning. Wait for each manager's
+    // work to settle instead of assuming it reaches the server within a sleep.
+    drop(
+        first_manager
+            .acquire_remote_installed_plugin_sync_guard()
+            .await
+            .expect("first bundle sync should finish"),
+    );
+    let _settled = second_manager
+        .acquire_remote_installed_plugin_sync_guard()
+        .await
+        .expect("second bundle sync should finish");
     server.verify().await;
 }
 

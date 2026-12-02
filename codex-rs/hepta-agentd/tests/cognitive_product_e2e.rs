@@ -31,6 +31,7 @@ use codex_app_server_protocol::TurnStartResponse;
 use codex_app_server_protocol::TurnStatus;
 use codex_app_server_protocol::UserInput as V2UserInput;
 use codex_hepta_agentd::AgentdClient;
+use codex_hepta_agentd::AgentdError;
 use codex_hepta_agentd::MemoryFederationCapabilityState;
 use codex_hepta_agentd::MemoryFederationScopeKind;
 use codex_hepta_automation::AutomationSchedule;
@@ -675,12 +676,18 @@ async fn real_agentd_final_use_revalidation_rejects_concurrent_tombstone() -> Re
 
     fleet.start(&agent)?;
     let (control, _) = fleet.wait_ready(&agent, 1).await?;
-    let stale = control.cognitive_context(QUERY.to_string(), 4).await?;
+    let stale = control
+        .cognitive_context(QUERY.to_string(), 4)
+        .await
+        .context("read the owner cut before the tombstone")?;
     ensure!(
         stale.items.iter().any(|item| item.content == MEMORY),
         "real Agentd did not publish the seeded memory"
     );
-    let current = control.revalidate_cognitive_context(&stale).await?;
+    let current = control
+        .revalidate_cognitive_context(&stale)
+        .await
+        .context("revalidate the unchanged owner cut")?;
     ensure!(
         current.snapshot_digest == stale.snapshot_digest
             && current.read_digest == stale.read_digest
@@ -703,13 +710,23 @@ async fn real_agentd_final_use_revalidation_rejects_concurrent_tombstone() -> Re
                 citations: vec![source_citation],
             },
         )
-        .await?;
+        .await
+        .context("commit the owner tombstone")?;
 
+    let refusal = control
+        .revalidate_cognitive_context(&stale)
+        .await
+        .expect_err("historical snapshot/read receipt survived a committed tombstone");
     ensure!(
-        control.revalidate_cognitive_context(&stale).await.is_err(),
-        "historical snapshot/read receipt survived a committed tombstone"
+        matches!(&refusal, AgentdError::Protocol(message)
+            if message.starts_with("agentd rejected request (request_rejected): ")
+                && message.ends_with("cognitive context snapshot is stale")),
+        "expected Agentd to reject the stale owner cut, got {refusal}"
     );
-    let fresh = control.cognitive_context(QUERY.to_string(), 4).await?;
+    let fresh = control
+        .cognitive_context(QUERY.to_string(), 4)
+        .await
+        .context("read the owner cut after the tombstone")?;
     ensure!(
         fresh.items.is_empty() && fresh.snapshot_digest != stale.snapshot_digest,
         "reacquired context did not observe the committed tombstone"

@@ -46,6 +46,7 @@ pub use canonical::validate_current_snapshot;
 
 mod evaluated_shadow;
 mod ndu_stochastic_admission;
+mod neuron_observation;
 mod neuron_runtime;
 mod outcome_credit_v2;
 
@@ -127,6 +128,7 @@ pub use intuition_qualification_v3::IntuitionQualificationErrorV3;
 pub use intuition_qualification_v3::IntuitionQualificationProofV3;
 pub use intuition_qualification_v3::decide_authenticated_intuition_v3;
 pub use intuition_qualification_v3::decide_authenticated_intuition_with_proof_v3;
+pub use neuron_observation::group_cell_observation_from_evidence_v1;
 pub use neuron_runtime::run_neuron_tick_v1;
 
 mod capability_snapshot;

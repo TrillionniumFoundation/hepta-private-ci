@@ -94,9 +94,14 @@ fn runtime_config(native: &SparseConfig) -> NeuronRuntimeConfigV1 {
     }
 }
 
-fn committed() -> (NeuronRuntimeConfigV1, SparseCheckpoint, NeuronTickReceiptV1) {
+fn committed() -> (
+    crate::NeuronRuntimeBindingV2,
+    SparseCheckpoint,
+    NeuronTickReceiptV1,
+) {
     let native = native_config();
     let config = runtime_config(&native);
+    let binding = checked(crate::NeuronRuntimeBindingV2::new(native, config));
     let input = SparseTick {
         scope_digest: Digest32::of_bytes(b"scope"),
         objective_digest: Digest32::of_bytes(b"objective"),
@@ -108,7 +113,7 @@ fn committed() -> (NeuronRuntimeConfigV1, SparseCheckpoint, NeuronTickReceiptV1)
         drive_q24: vec![Q, Q / 2, 0, 0, 0],
         prediction_q24: vec![0; 5],
     };
-    let (checkpoint, receipt) = checked(sparse_tick(&native, &input, None));
+    let (checkpoint, receipt) = checked(sparse_tick(&binding.native, &input, None));
     let active_indices = receipt
         .activation_q24
         .iter()
@@ -139,7 +144,7 @@ fn committed() -> (NeuronRuntimeConfigV1, SparseCheckpoint, NeuronTickReceiptV1)
             queue_age_micros: 7,
         },
     };
-    (config, checkpoint, tick)
+    (binding, checkpoint, tick)
 }
 
 #[test]
@@ -172,9 +177,9 @@ fn canonical_signal_roundtrip_rejects_unknown_fields() {
 
 #[test]
 fn checkpoint_is_derived_from_committed_state_and_roundtrips() {
-    let (config, checkpoint, tick) = committed();
+    let (binding, checkpoint, tick) = committed();
     let value = checked(canonical_checkpoint_v1(
-        &config,
+        &binding,
         &checkpoint,
         &tick,
         1_900_000_000_000,
@@ -204,11 +209,24 @@ fn checkpoint_is_derived_from_committed_state_and_roundtrips() {
 
 #[test]
 fn checkpoint_publication_rejects_forged_owner_summary() {
-    let (config, checkpoint, mut tick) = committed();
+    let (binding, checkpoint, mut tick) = committed();
     tick.eligibility_digest = Digest32::of_bytes(b"forged");
     assert_eq!(
-        canonical_checkpoint_v1(&config, &checkpoint, &tick, 1_900_000_000_000).err(),
+        canonical_checkpoint_v1(&binding, &checkpoint, &tick, 1_900_000_000_000).err(),
         Some(NeuronProtocolError::BindingMismatch("checkpoint summaries"))
+    );
+}
+
+#[test]
+fn checkpoint_projection_rejects_another_valid_runtime_binding() {
+    let (_, checkpoint, tick) = committed();
+    let native = native_config();
+    let mut config = runtime_config(&native);
+    config.encoder_digest = Digest32::of_bytes(b"another-encoder");
+    let unrelated = checked(crate::NeuronRuntimeBindingV2::new(native, config));
+    assert_eq!(
+        canonical_checkpoint_v1(&unrelated, &checkpoint, &tick, 1_900_000_000_000),
+        Err(NeuronProtocolError::BindingMismatch("committed identity"))
     );
 }
 

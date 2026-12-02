@@ -449,6 +449,15 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
     .unwrap();
     assert_eq!(per_issuer_peak, AUTHBUS_OUTBOX_MAX_ACTIVE_PER_ISSUER);
     let (issuer, message) = fixture(2, u64::MAX);
+    let issuer_active: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM authbus_outbox
+         WHERE issuer_id = ? AND state IN ('queued', 'leased')",
+    )
+    .bind(issuer.issuer_id.as_str())
+    .fetch_one(&store.pool)
+    .await
+    .unwrap();
+    assert_eq!(issuer_active, 1);
     assert!(matches!(
         store
             .enqueue_authbus_message(
@@ -500,6 +509,20 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
         ..issuer
     };
     store.quarantine_authbus_issuer(&revoked).await.unwrap();
+    let maintenance_time = now_millis().unwrap() + 86_400_001;
+    let mut tx = store.pool.begin_with("BEGIN IMMEDIATE").await.unwrap();
+    maintain(&mut tx, maintenance_time).await.unwrap();
+    tx.commit().await.unwrap();
+    let (total, active): (i64, i64) = sqlx::query_as(
+        "SELECT COUNT(*), COUNT(CASE WHEN state IN ('queued', 'leased') THEN 1 END)
+         FROM authbus_outbox",
+    )
+    .fetch_one(&store.pool)
+    .await
+    .unwrap();
+    assert_eq!(total, AUTHBUS_OUTBOX_MAX_ROWS - 1);
+    assert_eq!(active, total);
+
     // Retire synthetic issuers through the same original owner API, rather
     // than deleting active rows or weakening the per-issuer capacity guard.
     for index in 0..synthetic_issuer_count {

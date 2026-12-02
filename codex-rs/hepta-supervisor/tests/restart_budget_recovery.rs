@@ -304,7 +304,7 @@ fn restart_budget_survives_repeated_supervisord_recovery() -> Result<(), Supervi
     // A fourth crash after yet another supervisord recovery is budget
     // exhaustion, not a fresh attempt 1.
     let (mut supervisor, recovered) =
-        Supervisor::recover(registry, control.driver(), config(), now)?;
+        Supervisor::recover(registry.clone(), control.driver(), config(), now)?;
     assert_eq!(recovered, TickReport::default());
     now += Duration::from_millis(1);
     control.crash(&agent_id);
@@ -322,5 +322,52 @@ fn restart_budget_survives_repeated_supervisord_recovery() -> Result<(), Supervi
         SupervisorEventKind::AutomaticRestartBudgetExhausted { attempts: 3 }
     )));
     assert_eq!(control.spawn_count(&agent_id), 4);
+
+    // Recovery must not leave a retry queued after budget exhaustion.
+    assert_eq!(
+        supervisor.tick(now + Duration::from_secs(30)),
+        TickReport::default()
+    );
+    assert_eq!(control.spawn_count(&agent_id), 4);
+    assert!(!supervisor.snapshot(&agent_id).expect("snapshot").active);
+
+    let run_root = registry
+        .load()?
+        .agents
+        .get(&agent_id)
+        .expect("registered agent")
+        .layout
+        .run_root()
+        .to_path_buf();
+    let journal_path = run_root.join("supervisor-restart-budget.json");
+    let exhausted_bytes = std::fs::read(&journal_path)?;
+    let record: serde_json::Value =
+        serde_json::from_slice(&exhausted_bytes).expect("restart record");
+    assert_eq!(record["schema_version"], 2);
+    assert_eq!(record["main"]["attempts"], 3);
+    assert_eq!(record["main"]["pending"], false);
+
+    // A fresh supervisor must not reset the durable exhausted budget.
+    // Stay within the real wall-clock budget window; Instant only schedules ticks.
+    drop(supervisor);
+    now += Duration::from_secs(30);
+    for offset in [0, 2] {
+        let recovered_at = now + Duration::from_secs(offset);
+        let (mut reopened, report) =
+            Supervisor::recover(registry.clone(), control.driver(), config(), recovered_at)?;
+        assert_eq!(report, TickReport::default());
+        assert!(!reopened.snapshot(&agent_id).expect("snapshot").active);
+        assert_eq!(std::fs::read(&journal_path)?, exhausted_bytes);
+        assert!(matches!(
+            reopened.restart(&agent_id, recovered_at),
+            Err(SupervisorError::RestartBudgetExhausted(ref actual)) if actual == &agent_id
+        ));
+        assert_eq!(std::fs::read(&journal_path)?, exhausted_bytes);
+        assert_eq!(
+            reopened.tick(recovered_at + Duration::from_secs(1)),
+            TickReport::default()
+        );
+        assert_eq!(control.spawn_count(&agent_id), 4);
+    }
     Ok(())
 }

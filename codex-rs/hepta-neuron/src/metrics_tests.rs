@@ -138,3 +138,54 @@ fn scope_mismatch_and_competing_writer_fail_closed() {
         Err(NeuronMetricsErrorV1::ScopeMismatch)
     ));
 }
+
+#[test]
+fn dispatch_intent_survives_reopen_and_accepts_one_matching_terminal_receipt() {
+    let fixture = Fixture::new();
+    let mut writer = NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
+        .expect("open");
+    let candidate = event(9);
+    let plan = candidate.plan_digest;
+    let intent = writer
+        .record_dispatch_intent(plan, candidate.request_count)
+        .expect("persist intent");
+    assert_eq!(intent.final_sequence, 1);
+    assert!(writer.contains_recorded_plan(plan));
+    assert!(!writer.contains_committed_plan(plan));
+    drop(writer);
+
+    let mut reopened =
+        NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
+            .expect("reopen intent");
+    assert!(reopened.contains_recorded_plan(plan));
+    assert_eq!(reopened.completed_execution_count(), 0);
+    assert_eq!(
+        reopened.record_dispatch_intent(plan, candidate.request_count),
+        Err(NeuronMetricsErrorV1::DuplicatePlan)
+    );
+    let mut wrong = candidate.clone();
+    wrong.request_count += 1;
+    assert_eq!(
+        reopened.append_group(&[wrong]),
+        Err(NeuronMetricsErrorV1::DuplicatePlan)
+    );
+    assert_eq!(reopened.recorded_sequence(), 1);
+    assert_eq!(
+        reopened
+            .append_group(std::slice::from_ref(&candidate))
+            .expect("terminal")
+            .final_sequence,
+        2,
+    );
+    drop(reopened);
+
+    let mut terminal =
+        NeuronMetricsGroupCommitWriterV1::open(fixture.file(), scope(), generation())
+            .expect("reopen terminal");
+    assert!(terminal.contains_committed_plan(plan));
+    assert_eq!(terminal.completed_execution_count(), 1);
+    assert_eq!(
+        terminal.append_group(&[candidate]),
+        Err(NeuronMetricsErrorV1::DuplicatePlan)
+    );
+}

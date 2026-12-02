@@ -537,6 +537,23 @@ mod tests {
     }
 
     #[test]
+    fn topology_proposal_is_invariant_to_change_order() {
+        let mut canonical = request();
+        let mut second = canonical.changes[0].clone();
+        second.module_id = id("module:second");
+        second.predecessor_digest = Some(digest(b"second-old"));
+        second.candidate_digest = Some(digest(b"second-new"));
+        canonical.changes.push(second);
+        let mut reversed = canonical.clone();
+        reversed.changes.reverse();
+
+        let first = propose_topology_v2(canonical).expect("canonical");
+        let second = propose_topology_v2(reversed).expect("reversed");
+        assert_eq!(first, second);
+        assert!(!first.authority.grants_any());
+    }
+
+    #[test]
     fn topology_candidate_identity_changes_with_artifact_or_window() {
         let base = propose_topology_v2(request()).expect("base");
         let base_update = base

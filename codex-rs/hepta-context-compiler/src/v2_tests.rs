@@ -865,6 +865,57 @@ fn provider_receipt_bound_to_exact_payload_and_pre_dispatch_witness_creates_deli
         snapshot.snapshot_digest()
     );
     assert_eq!(delivery.authority(), AuthorityPosture::DENY_ALL);
+
+    let archive = preparation
+        .canonical_archive_bytes()
+        .expect("archived preparation");
+    assert_eq!(
+        archive,
+        preparation
+            .canonical_archive_bytes()
+            .expect("stable archive bytes")
+    );
+    let archived: serde_json::Value = serde_json::from_slice(&archive).expect("archive JSON");
+    assert_eq!(
+        archived["schema"],
+        "hepta.context-delivery-preparation-archive.v2"
+    );
+    assert_eq!(
+        archived["preparation_digest"],
+        preparation.preparation_digest().to_string()
+    );
+    assert_eq!(
+        archived["payload_digest"],
+        delivery.payload_digest().to_string()
+    );
+
+    let evidence = delivery
+        .canonical_evidence_bytes()
+        .expect("terminal evidence");
+    assert_eq!(
+        evidence,
+        delivery
+            .canonical_evidence_bytes()
+            .expect("stable terminal bytes")
+    );
+    let recorded: serde_json::Value = serde_json::from_slice(&evidence).expect("evidence JSON");
+    assert_eq!(recorded["schema"], "hepta.context-delivery-evidence.v2");
+    assert_eq!(recorded["disposition"], "delivered");
+    assert_eq!(
+        recorded["receipt_digest"],
+        delivery.receipt_digest().to_string()
+    );
+    assert_eq!(
+        recorded["preparation_digest"],
+        archived["preparation_digest"]
+    );
+    assert_eq!(recorded["payload_digest"], archived["payload_digest"]);
+    for object in [&archived, &recorded] {
+        assert!(object.get("payload").is_none());
+        assert!(object.get("authority").is_none());
+        assert!(object.get("provider_request").is_none());
+    }
+
     delivery
         .validate_for(&preparation, &attachment, &serialization, &profile())
         .unwrap_or_else(|error| panic!("valid delivery receipt: {error}"));

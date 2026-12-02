@@ -14,6 +14,9 @@
 //! Admission verifiers, serializers, tokenizers and evidence verifiers remain
 //! explicit trusted adapter seams that require product-host qualification.
 
+mod delivery_evidence;
+mod preparation_archive;
+
 use std::cmp::Ordering;
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
@@ -2356,6 +2359,7 @@ pub enum ContextCompilerV2Error {
     SerializationMismatch,
     AttachmentMismatch,
     DeliveryMismatch,
+    DeliveryEvidenceEncodingFailed,
     MissingProviderInputBinding,
     MissingProviderInputWitness,
     ProviderModelProfileMismatch,
