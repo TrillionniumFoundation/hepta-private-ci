@@ -1,0 +1,190 @@
+{
+  "profile": "cell-exact-obstruction-derivations-v1",
+  "control_count": 6,
+  "all_exact_controls_passed": true,
+  "production_runtime_qualified": false,
+  "model_training_executed": false,
+  "claims_new_empirical_model_performance": false,
+  "elapsed_nanos": 646021,
+  "controls": {
+    "reusing_one_event_with_new_prior": {
+      "parents_after_each_fit": [
+        "1/2",
+        "3/4",
+        "7/8",
+        "15/16"
+      ],
+      "original_fixed_objective": [
+        "1/2",
+        "5/8",
+        "25/32",
+        "113/128"
+      ],
+      "conclusion": "A changed parent changes the objective, not the evidence."
+    },
+    "new_row_ids_do_not_prove_new_information": {
+      "one_copy_optimum": "1/2",
+      "three_copies_optimum": "3/4",
+      "normal_residuals": [
+        "0",
+        "0"
+      ],
+      "conclusion": "Both certificates may be exact for different multiplicities."
+    },
+    "new_relu_column_not_recoverable_from_old_moments": {
+      "left_inputs": [
+        -2,
+        -2,
+        1,
+        3
+      ],
+      "right_inputs": [
+        -3,
+        -1,
+        2,
+        2
+      ],
+      "shared_old_gram_rhs_optimum": [
+        [
+          [
+            "18",
+            "0"
+          ],
+          [
+            "0",
+            "4"
+          ]
+        ],
+        [
+          "0",
+          "4"
+        ],
+        [
+          "0",
+          "4/5"
+        ]
+      ],
+      "left_new_gram_rhs_optimum": [
+        [
+          [
+            "18",
+            "0",
+            "10"
+          ],
+          [
+            "0",
+            "4",
+            "4"
+          ],
+          [
+            "10",
+            "4",
+            "10"
+          ]
+        ],
+        [
+          "0",
+          "4",
+          "4"
+        ],
+        [
+          "-40/241",
+          "132/241",
+          "76/241"
+        ]
+      ],
+      "right_new_gram_rhs_optimum": [
+        [
+          [
+            "18",
+            "0",
+            "8"
+          ],
+          [
+            "0",
+            "4",
+            "4"
+          ],
+          [
+            "8",
+            "4",
+            "8"
+          ]
+        ],
+        [
+          "0",
+          "4",
+          "4"
+        ],
+        [
+          "-32/231",
+          "124/231",
+          "76/231"
+        ]
+      ],
+      "equality_scope": "Numeric Gram/RHS only; row, source and input commitments may differ.",
+      "conclusion": "The same old moments require different expanded moments."
+    },
+    "quantized_linear_transform_not_exact_moment_transport": {
+      "raw_q24_inputs_left": [
+        -2,
+        -2,
+        1,
+        3
+      ],
+      "raw_q24_inputs_right": [
+        -3,
+        -1,
+        2,
+        2
+      ],
+      "shared_old_gram": [
+        [
+          "18",
+          "0"
+        ],
+        [
+          "0",
+          "1125899906842624"
+        ]
+      ],
+      "left_new_gram": [
+        [
+          "3",
+          "-16777216"
+        ],
+        [
+          "-16777216",
+          "1125899906842624"
+        ]
+      ],
+      "right_new_gram": [
+        [
+          "3",
+          "16777216"
+        ],
+        [
+          "16777216",
+          "1125899906842624"
+        ]
+      ],
+      "scope": "This counterexample does not exclude lattice-preserving special cases.",
+      "conclusion": "Real linear coordinate transport does not include truncation."
+    },
+    "redundant_feature_objective_gain": {
+      "old_objective": "1/2",
+      "expanded_objective": "1/3",
+      "apparent_gain_without_new_function_space": "1/6",
+      "conclusion": "Topology selection must distinguish a changed induced regularizer from new function space.",
+      "scope": "No claim that the changed model cannot improve held-out performance."
+    },
+    "subtracting_current_moments_does_not_unlearn_parent": {
+      "counterfactual_original_prior": "0",
+      "previously_trained_parent": "1/2",
+      "empty_current_dataset_optimum": "1/2",
+      "current_hepta_empty_fit_executed": false,
+      "scope": "Mathematical limit example; the current Hepta API rejects empty samples.",
+      "conclusion": "Deletion of ancestor influence needs an ancestry-aware policy."
+    }
+  }
+}
