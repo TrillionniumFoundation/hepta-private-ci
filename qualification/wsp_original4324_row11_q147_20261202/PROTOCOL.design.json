@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.original4324.row11-q147.design.v1",
+  "status": "DESIGN_ONLY_NO_NEW_SOLVER_OR_NATIVE_REQUEST",
+  "input": {
+    "worlds": 128,
+    "states": 59256,
+    "continuation_states": 13149,
+    "terminal_states": 46107,
+    "target_trace_result_sha256": "c21ab95b73bf096faf04162014795e7b1a84bdea8285db4dcf44a66900208368",
+    "input_snapshot_sha256": "7281b089916cf4367e7f18f7e0831349037842be59841b4edef7ab88d95f4335"
+  },
+  "family": {
+    "row": 11,
+    "feature": 83,
+    "kappa": 2,
+    "body_bias": -1,
+    "belief_scale": 2,
+    "belief_bias": 0,
+    "Q_coefficient_abs_cap": 8,
+    "margin": 9.313225746154785e-10,
+    "maximum_changed_words": 282,
+    "free_Q_coefficients": 147,
+    "epigraph_coordinates": 147,
+    "objective": "minimum L1 displacement from original Q147",
+    "fixed_body_B_family": "other47 body rows unchanged; row11 sparse2*X83-1; B=2*H11",
+    "source_only_radius": "minimal upward F64 sqrt(fixed_body_B_displacement_squared + sum((8+abs(oldQ))^2))",
+    "old_common_beta_or_Qscore_cap_reused": false
+  },
+  "reuse": {
+    "common_hidden": {
+      "relative_path": "original4324_single_row_execution_v1/planning_v1/COMMON_HIDDEN.private.npz",
+      "bytes": 106293,
+      "sha256": "5358528341c75854f923f88fb6c6e15f6008a534ebecbfb2a1bbd79f0dc2463d"
+    },
+    "zero_readouts": {
+      "relative_path": "original4324_single_row_execution_v1/planning_v1/BETA_ZERO_READOUTS.private.npz",
+      "bytes": 3902065,
+      "sha256": "8d7a14ff12df7be5390bd83e00ef02f97977425dd51694216226c839905fac06"
+    },
+    "representation_result": {
+      "relative_path": "original4324_representation_diagnostic_v1/execution_v1/RESULT.json",
+      "bytes": 4110,
+      "sha256": "09a94fb1ff28c3f1a47d78e36846536c4a860478cf072578f6dfd1f294d761bd"
+    },
+    "baseline_archive": {
+      "relative_path": "original4324_belief_actions_v1/proposal_v1/BASELINE_ACTION_DATA.private.npz",
+      "bytes": 24105729,
+      "sha256": "423f64f523b27acaf34b475f90f0a6712fbce125e9262cb3218e37fc459e86a6"
+    }
+  },
+  "solver": {
+    "method": "highs-ds",
+    "options": {
+      "disp": true,
+      "presolve": true,
+      "threads": 1,
+      "parallel": false,
+      "random_seed": 0,
+      "time_limit": 120,
+      "maxiter": 10000,
+      "primal_feasibility_tolerance": 1e-10,
+      "dual_feasibility_tolerance": 1e-10
+    },
+    "calls": 1,
+    "prior_scientific_solver_calls": 3,
+    "numerical_infeasible": "UNPROVEN",
+    "finite_endpoint_without_optimal_status_allowed": true,
+    "no_clipping_nudge_rescale_or_second_solve": true
+  },
+  "budgets": {
+    "proposal_cpu_seconds": 180,
+    "proposal_wall_seconds": 360,
+    "proposal_host_timeout_seconds": 420,
+    "qualification_cpu_seconds": 300,
+    "qualification_wall_seconds": 300,
+    "qualification_host_timeout_seconds": 360,
+    "memory_bytes": 2147483648,
+    "threads": 1,
+    "max_rows": 178062,
+    "max_coefficients": 9999822,
+    "max_full_audit_requests": 128,
+    "max_conditional_owner_requests": 1,
+    "full_body_cap": 237024,
+    "head_fold_cap": 948096,
+    "tanh_cap": 11377152,
+    "sigmoid_cap": 237024
+  },
+  "acceptance": {
+    "original_words_and_normalized_graph_parity": true,
+    "candidate_hidden_and_B_words_equal_cached_native": true,
+    "all_target_actions_exact": true,
+    "all_state_gross_noninferiority": true,
+    "unresolved_states": 0,
+    "minimum_pooled_gain": 9.5367431640625e-7,
+    "conditional_owner_canonical_inverse": true,
+    "new_worlds": 0,
+    "fresh512": false,
+    "final1024": false,
+    "NDU": "Unpriced",
+    "production_adoption": false
+  }
+}
