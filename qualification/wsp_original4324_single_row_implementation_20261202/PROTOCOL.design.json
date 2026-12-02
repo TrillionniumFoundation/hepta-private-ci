@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.original4324.single-row-normscreen.v1",
+  "status": "SOURCE_DESIGN_NO_EXECUTION",
+  "execution_permission": "DESIGN_ONLY",
+  "source_design_git_commit": "0438241fa4f91e9857fddcac73f63a183b987548",
+  "checkpoint_path": "/home/qian-qi/.local/share/hepta-wsp/workloads/neuron3fa-b49-sign-then-q-v1/native_confidence_gauge_v1/inputs/original_checkpoint.json",
+  "checkpoint_sha256": "56f1440b6ac62ed8c35edbeabfff7503e8aab4c5d739f9dc1487f6845890e437",
+  "base_path": "/home/qian-qi/.local/share/hepta-wsp/workloads/neuron3fa-b49-sign-then-q-v1/native_confidence_gauge_v1/inputs/base4324.safetensors",
+  "base_sha256": "6fe55725af9dc03cfcd58b292360bf3a304ce5ffe4f6713aa860c421b0cb2074",
+  "kappa": 2,
+  "belief_scale": 2,
+  "beta_limit_exact": "1/8",
+  "resources": {
+    "CPU_seconds": 30,
+    "wall_seconds": 90,
+    "memory_max_bytes": 536870912,
+    "max_output_bytes": 1048576
+  },
+  "source_only_outputs": "48 exact row envelopes and signed-zero-aware support counts; no candidate checkpoint or row choice",
+  "envelope": "max over all48 body+Belief exact differences plus certified actual RN(old Q bias+beta) differences",
+  "historical_control": "oldQ147 norm^2/4 is diagnostic only; never the admission rule for this cross-layer family",
+  "external_dependencies_before_scientific_family": "Complete current131 native trace and binary/FP identity; this normscreen alone cannot authorize neural execution.",
+  "execute_only_after": "Actual source/protocol readback, original formatter, parent review, exclusive SOURCE_SEAL; then one zero-forward audit under the authorized scope.",
+  "failure_policy": "Preserve failed process/artifacts. No scientific restart without an explicitly new implementation identity and stated reason.",
+  "new_neural_calls": 0,
+  "new_worlds": 0,
+  "DP_calls": 0,
+  "LP_MILP_calls": 0,
+  "gradient_steps": 0,
+  "fresh512_accessed": false,
+  "final1024_accessed": false
+}
