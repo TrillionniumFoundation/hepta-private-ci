@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "name": "driver-self-test",
+      "command": [
+        "python3",
+        "scripts/hepta-objective-target-measure.py",
+        "--self-test"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.08683759602718055
+    },
+    {
+      "name": "target-measurement",
+      "command": [
+        "python3",
+        "scripts/hepta-objective-target-measure.py",
+        "--expected-sha",
+        "72e7ede2881d4e9f69e981bd0ee661915acd0d0b",
+        "--host-profile-id",
+        "desktop-linux-x86_64-84ee-20261202",
+        "--output",
+        "/home/qian-qi/objective-probe-harness-84ee-evidence/objective-target-host.json"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 52.93651810497977
+    }
+  ],
+  "inputs": 10207,
+  "changed_inputs": [],
+  "finished_unix": 1796199616.3989012
+}
