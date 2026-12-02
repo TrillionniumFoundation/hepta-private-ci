@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.icl.original-setup-failure-artifact-audit.v1",
+  "status": "ORIGINAL_SETUP_FAILURE_CLOSED",
+  "science_commit": "9666622ff252a002f5a96edb7800b676bdf0b795",
+  "science_source_sha256": "daf62c26b7289d7bfed8c27ba04284b72bc2b8abc38a6fb7fcaf082a97362792",
+  "kernel_source_sha256": "e90a52264d4a15ae47a7bc1833ab6a9f1f9fe9138cf7ec52571c2fbd9c636998",
+  "archive": {
+    "path": "Hepta_WSP_ICL_0p5B_Reconstruction_20261202.zip",
+    "bytes": 98075,
+    "sha256": "00563e04e54dcedf5ddc3842f01fd653b2ffac1fae78c73ba2839f33b02978e1"
+  },
+  "verified": {
+    "official_original_version_manifest": true,
+    "independent_complete_zip_CRC_and_hashes": true,
+    "inner_member_manifest_exact_coverage": true,
+    "outer_manifest_exact_coverage": true,
+    "unchanged_original_scientific_source": true,
+    "zip_members": 15,
+    "inner_manifest_entries": 14
+  },
+  "failure": {
+    "stage": "first model config download",
+    "type": "URLError",
+    "message": "<urlopen error [Errno -3] Temporary failure in name resolution>",
+    "download_attempts": 1,
+    "download_bytes_received": 0,
+    "scientific_subprocesses_requested": 0,
+    "completed_model_calls": 0,
+    "completed_fit_calls": 0,
+    "zero_science_basis": "frozen launcher control flow and explicit requested counter; not elapsed time inference"
+  },
+  "actual_environment": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "versions": {
+      "huggingface-hub": "1.33.0",
+      "numpy": "2.1.3",
+      "pyarrow": "23.0.1",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.11.0+cpu",
+      "transformers": "5.20.2"
+    },
+    "torch_upgrade_permitted": false,
+    "requested_GPU_pool": "NvidiaTeslaT4",
+    "actual_GPU_allocation_proven": false,
+    "actual_network_enablement_proven": false
+  },
+  "cost": {
+    "at_launch_result": {
+      "children_CPU_seconds": 0,
+      "cloud_session_elapsed_and_GPU_quota_are_external": true,
+      "download_bytes_received": 0,
+      "max_self_RSS_kib": 29988,
+      "scientific_subprocesses_requested": 0,
+      "self_CPU_seconds": 0.102947503,
+      "wall_seconds": 32.327106386000025
+    },
+    "through_packaging": {
+      "children_CPU_seconds": 0,
+      "cloud_session_elapsed_and_GPU_quota_are_external": true,
+      "download_bytes_received": 0,
+      "max_self_RSS_kib": 30500,
+      "scientific_subprocesses_requested": 0,
+      "self_CPU_seconds": 0.12729495200000002,
+      "wall_seconds": 32.36320152900004
+    },
+    "provider_elapsed_and_quota_must_be_reported_separately": true
+  },
+  "provider_size_conflicts": [
+    {
+      "code": "PROVIDER_SIZE_CONFLICT",
+      "path": "ARTIFACT_MANIFEST.json",
+      "provider_list_size": 920,
+      "http_content_length": 446,
+      "actual_bytes": 446,
+      "verification_authority": "http_length_and_local_hash"
+    },
+    {
+      "code": "PROVIDER_SIZE_CONFLICT",
+      "path": "Hepta_WSP_ICL_0p5B_Reconstruction_20261202.zip",
+      "provider_list_size": 988,
+      "http_content_length": 98075,
+      "actual_bytes": 98075,
+      "verification_authority": "execution_manifest_size_and_sha256"
+    },
+    {
+      "code": "PROVIDER_SIZE_CONFLICT",
+      "path": "RUN_STATUS.json",
+      "provider_list_size": 899,
+      "http_content_length": 747,
+      "actual_bytes": 747,
+      "verification_authority": "execution_manifest_size_and_sha256"
+    }
+  ],
+  "limits": [
+    "Platform COMPLETE means the wrapper published a terminal artifact, not scientific success.",
+    "Initial distribution metadata reports a CPU PyTorch build; actual hardware allocation needs separate metadata.",
+    "No quality or direct-edit-versus-gradient conclusion is available from this zero-model failure.",
+    "Original failed experiment remains immutable; any new qualification or science receives a separate scope and key."
+  ]
+}
