@@ -127,12 +127,12 @@ the unprinted inner stdout was not separately recorded.
 ## Evidence and practical limits
 
 See [summary.json](summary.json),
-[package selection and scope](main-tests/scope-and-ci-package-selection.json),
+[package selection and scope](main-tests/scope-and-ci-package-selection.json.gz),
 [supplemental results](main-tests/native-summary.json),
 [explicit probe source recheck](main-tests/target-probes-source-recheck.json),
 [objective measurements](objective-driver/objective-target-host.json),
 [objective finalization](objective-driver/finalization.json), and
-[archived-file-map.json](archived-file-map.json).
+[archived-file-map.json.gz](archived-file-map.json.gz).
 
 The four complete CI logs were downloaded through GitHub, copied without
 changing their UTF-8 bytes, and compressed losslessly. Their original byte
@@ -149,3 +149,10 @@ supplementary measurement cases now have explicit observations, but this does
 not turn the original run into a zero-skip run. There is no production release,
 reward authorization, independent-user learning claim, or full semantic audit
 claim in this qualification.
+
+The package-selection dataset and archive map use lossless gzip to keep the
+source review compact. The package-selection bytes are unchanged. The map
+only updates that stored path and compression checksum; all original byte
+checksums remain unchanged. The previous layout is preserved at commit
+`7db9a131e7880bfb00534492e346de7d704f118a`. No executable source changed and
+no test or benchmark was rerun for this packaging step.
