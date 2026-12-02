@@ -1,4 +1,4 @@
-"""Exact platform and fork-test source projection for the historical external-clock oracle."""
+"""Exact platform, fork-test and mailbox source projection for the historical external-clock oracle."""
 import hashlib
 import json
 from pathlib import Path
@@ -12,7 +12,10 @@ PLATFORM_PATHS = frozenset(('codex-rs/app-server/tests/suite/v2/thread_resume_pe
 FORK_HISTORY = Path(__file__).with_name("external_clock_fork_source_history_20261202.json")
 FORK_HISTORY_SHA256 = "0dfcea7ff5d11f6dee0db1433758140b59031ea821a0c0f66e04b48e9907d815"
 FORK_PATHS = frozenset(('codex-rs/app-server/tests/common/test_app_server.rs', 'codex-rs/app-server/tests/suite/v2/projects.rs'))
-PATHS = PLATFORM_PATHS | FORK_PATHS
+MAILBOX_HISTORY = Path(__file__).with_name("external_clock_mailbox_source_history_20261202.json")
+MAILBOX_HISTORY_SHA256 = "336f02a03db24f80d4abf6a495633119509a3ce9a4b666044db21ae46ea24e97"
+MAILBOX_PATHS = frozenset(('codex-rs/app-server/tests/suite/v2/multi_agent_v2_developer_instructions.rs',))
+PATHS = PLATFORM_PATHS | FORK_PATHS | MAILBOX_PATHS
 
 def identity(data):
     return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
@@ -39,8 +42,11 @@ def history():
                              "codex.hia.external-clock-platform-source-history.v1", PLATFORM_PATHS)
     fork = _read_history(FORK_HISTORY, FORK_HISTORY_SHA256,
                          "codex.hia.external-clock-fork-source-history.v1", FORK_PATHS)
-    require(not PLATFORM_PATHS & FORK_PATHS, "clock history paths overlap")
-    return {**platform, "files": {**platform["files"], **fork["files"]}}
+    mailbox = _read_history(MAILBOX_HISTORY, MAILBOX_HISTORY_SHA256,
+                            "codex.hia.external-clock-mailbox-source-history.v1", MAILBOX_PATHS)
+    require(len(PATHS) == len(PLATFORM_PATHS) + len(FORK_PATHS) + len(MAILBOX_PATHS),
+            "clock history paths overlap")
+    return {**platform, "files": {**platform["files"], **fork["files"], **mailbox["files"]}}
 
 def project(path, data):
     if path not in PATHS:
@@ -50,4 +56,5 @@ def project(path, data):
     restored = row["before_text"].encode()
     require(identity(restored) == row["before"], "clock platform inverse identity changed: " + path)
     return restored, {"path": path, "physical": identity(data), "historical_projection": identity(restored),
-                      "history_sha256": FORK_HISTORY_SHA256 if path in FORK_PATHS else HISTORY_SHA256}
+                      "history_sha256": (MAILBOX_HISTORY_SHA256 if path in MAILBOX_PATHS else
+                                         FORK_HISTORY_SHA256 if path in FORK_PATHS else HISTORY_SHA256)}

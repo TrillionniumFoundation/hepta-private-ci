@@ -36,6 +36,10 @@ use core_test_support::responses;
 use pretty_assertions::assert_eq;
 use serde_json::json;
 use std::collections::HashMap;
+use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
+use std::sync::atomic::AtomicUsize;
+use std::sync::atomic::Ordering;
 use std::time::Duration;
 use tempfile::TempDir;
 use test_case::test_case;
@@ -518,6 +522,7 @@ async fn cold_resume_preserves_effective_developer_instructions_for_worker(
     const FOLLOWUP_TASK: &str = "perform the resumed durable instruction task";
     const SPAWN_CALL_ID: &str = "spawn-durable-instruction-worker";
     const WAIT_CALL_ID: &str = "wait-for-durable-instruction-worker";
+    const INITIAL_CHILD_RESULT: &str = "initial child complete";
     const FOLLOWUP_CALL_ID: &str = "followup-durable-instruction-worker";
     const DIRECT_RESUME_INSTRUCTIONS: &str = "direct resume must not replace worker instructions";
     const COLD_RESUME_ERROR: &str = "cannot resume an unloaded multi-agent v2 sub-agent through its parent; resume the parent first, or use thread/read to inspect it";
@@ -586,34 +591,48 @@ async fn cold_resume_preserves_effective_developer_instructions_for_worker(
         },
         responses::sse(vec![
             responses::ev_response_created("initial-child-work"),
-            responses::ev_assistant_message("initial-child-message", "initial child complete"),
+            responses::ev_assistant_message("initial-child-message", INITIAL_CHILD_RESULT),
             responses::ev_completed_with_tokens("initial-child-work", /*total_tokens*/ 150),
         ]),
     )
     .await;
-    responses::mount_sse_once_match(
-        &server,
-        |request: &wiremock::Request| {
+    // A child result may already be in the parent's next model request.
+    // wait_agent waits for mailbox activity, not a past child completion.
+    // Finish only after the result is actually delivered; otherwise wait again
+    // with a bounded number of distinct calls, without changing timeout policy.
+    let initial_result_delivered = Arc::new(AtomicBool::new(false));
+    let delivered = Arc::clone(&initial_result_delivered);
+    let wait_calls = AtomicUsize::new(0);
+    let initial_parent_continuation = wiremock::Mock::given(wiremock::matchers::method("POST"))
+        .and(wiremock::matchers::path_regex(".*/responses$"))
+        .and(|request: &wiremock::Request| {
+            String::from_utf8_lossy(&request.body).contains(SPAWN_CALL_ID)
+        })
+        .respond_with(move |request: &wiremock::Request| {
             let body = String::from_utf8_lossy(&request.body);
-            body.contains(SPAWN_CALL_ID) && !body.contains(WAIT_CALL_ID)
-        },
-        responses::sse(vec![
-            responses::ev_response_created("initial-parent-wait"),
-            responses::ev_function_call_with_namespace(WAIT_CALL_ID, NAMESPACE, "wait_agent", "{}"),
-            responses::ev_completed("initial-parent-wait"),
-        ]),
-    )
-    .await;
-    responses::mount_sse_once_match(
-        &server,
-        |request: &wiremock::Request| String::from_utf8_lossy(&request.body).contains(WAIT_CALL_ID),
-        responses::sse(vec![
-            responses::ev_response_created("initial-parent-complete"),
-            responses::ev_assistant_message("initial-parent-message", "initial parent complete"),
-            responses::ev_completed("initial-parent-complete"),
-        ]),
-    )
-    .await;
+            if body.contains(INITIAL_CHILD_RESULT) {
+                delivered.store(true, Ordering::Relaxed);
+                return responses::sse_response(responses::sse(vec![
+                    responses::ev_response_created("initial-parent-complete"),
+                    responses::ev_assistant_message(
+                        "initial-parent-message",
+                        "initial parent complete",
+                    ),
+                    responses::ev_completed("initial-parent-complete"),
+                ]));
+            }
+            let attempt = wait_calls.fetch_add(1, Ordering::Relaxed);
+            assert!(attempt < 4, "initial child result never reached the parent");
+            let call_id = format!("{WAIT_CALL_ID}-{attempt}");
+            let response_id = format!("initial-parent-wait-{attempt}");
+            responses::sse_response(responses::sse(vec![
+                responses::ev_response_created(&response_id),
+                responses::ev_function_call_with_namespace(&call_id, NAMESPACE, "wait_agent", "{}"),
+                responses::ev_completed(&response_id),
+            ]))
+        })
+        .mount_as_scoped(&server)
+        .await;
 
     let mut feature_config = match configured_subagent_developer_instructions {
         Some(instructions) => format!(
@@ -667,6 +686,10 @@ async fn cold_resume_preserves_effective_developer_instructions_for_worker(
             }),
         )
         .await??;
+        assert!(
+            initial_result_delivered.load(Ordering::Relaxed),
+            "initial parent completed without the actual child result in its model context"
+        );
         let initial_child_request = initial_child_request
             .requests()
             .into_iter()
@@ -745,6 +768,8 @@ async fn cold_resume_preserves_effective_developer_instructions_for_worker(
         );
         (thread.id, child_resume_params, baseline)
     };
+    // The initial responder must not match the resumed parent's retained history.
+    drop(initial_parent_continuation);
 
     if agent_type.is_some() {
         std::fs::write(
