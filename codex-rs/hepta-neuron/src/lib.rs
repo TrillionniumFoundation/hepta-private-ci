@@ -83,6 +83,7 @@ pub use cell_edge_selection_types::CellEdgeTopologyV1;
 pub use cell_edge_selection_types::CellEdgeTrainingRowV1;
 pub use cell_head::CellHeadError;
 pub use cell_head::CellHeadOutputV1;
+pub use cell_head::CellHeadPartitionErrorV1;
 pub use cell_head::CellHeadV1;
 pub use cell_head::MAX_CELL_HEAD_ACTION_WIDTH_V1;
 pub use cell_head::MAX_CELL_HEAD_INPUT_WIDTH_V1;
