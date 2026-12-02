@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.original4324.static-channel-audit.v1",
+  "status": "DESIGN_ONLY",
+  "checkpoint_path": "/home/qian-qi/.local/share/hepta-wsp/workloads/neuron3fa-b49-sign-then-q-v1/native_confidence_gauge_v1/inputs/original_checkpoint.json",
+  "checkpoint_sha256": "56f1440b6ac62ed8c35edbeabfff7503e8aab4c5d739f9dc1487f6845890e437",
+  "base_path": "/home/qian-qi/.local/share/hepta-wsp/workloads/neuron3fa-b49-sign-then-q-v1/native_confidence_gauge_v1/inputs/base4324.safetensors",
+  "base_sha256": "6fe55725af9dc03cfcd58b292360bf3a304ce5ffe4f6713aa860c421b0cb2074",
+  "layout": [
+    85,
+    48,
+    4
+  ],
+  "static_predicates": [
+    "Q3 numeric-zero and all-positive-zero output columns",
+    "all4 numeric-zero and all-positive-zero output columns",
+    "86-word identical affine pairs",
+    "86-word sign-bit-opposite affine pairs",
+    "numeric-zero affine units and constant affine units",
+    "exact Q3/full4 rank and nullspace certificate",
+    "exact Belief projection of each Q-null basis vector",
+    "real merge coefficient representability only"
+  ],
+  "candidate_checkpoints": 0,
+  "new_model_forward_calls": 0,
+  "new_worlds": 0,
+  "new_fit_calls": 0,
+  "LP_MILP_calls": 0,
+  "RREF_calls": 2,
+  "independent_minor_determinant_checks": 2,
+  "resources": {
+    "python": "/usr/bin/python3",
+    "CPU_seconds": 30,
+    "wall_seconds": 90,
+    "supervisor_seconds": 120,
+    "memory_max_bytes": 536870912,
+    "max_output_bytes": 16777216
+  },
+  "failure_policy": "Keep failure prefix; no outcome-triggered retry, no approximate pruning or model-infeasibility claim.",
+  "protected": "Original checkpoint/container immutable; no fresh512/final1024/production activation.",
+  "scope": "Exact real algebra plus stored-word predicates only; no F64 merged-network parity or causal X83 repair is claimed."
+}

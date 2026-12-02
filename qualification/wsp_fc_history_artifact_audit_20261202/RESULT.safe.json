@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.fc-only.historical-episode-artifact-audit.v1",
+  "status": "PASS",
+  "source_sha256": "da27a95a83f76df8563d6a1e8b4ffa1e0987a7261868bdd144fd5c08d36b241d",
+  "all_input_hashes": {
+    "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-gauge-v1/epsilon_profile_v1/fc_only_ablation_v1/evidence_v1/Hepta_BabyAI_Fixed_Epsilon_Weight_Only_20261202.zip": {
+      "bytes": 42485527,
+      "sha256": "03025316c875f8d521021626faa53e2d29ea70188f8fcc714df4af140e8fd52a"
+    },
+    "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-gauge-v1/epsilon_profile_v1/fc_only_ablation_v1/execution_v1/RESULT.json": {
+      "bytes": 14166,
+      "sha256": "2595f4a161e3a39300e71ba945e02c54366b0c034efcbb6b87fd1113e8d08c55"
+    },
+    "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-gauge-v1/epsilon_profile_v1/fc_only_ablation_v1/execution_v1/DEVELOPMENT_PER_EPISODE.npz": {
+      "bytes": 9240,
+      "sha256": "09e4105e70010e21865eccd3de1c919d6d2ea16bb54d0c911511a17f8dca4306"
+    },
+    "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-babyai-gauge-v1/epsilon_profile_v1/fc_only_ablation_v1/execution_v1/CANDIDATE_F32_IDENTICAL_COPY.npz": {
+      "bytes": 4235632,
+      "sha256": "7d62914c2cdad4829c859eaf8a1b268074c6f2f3dd9173021bf1cd950b3c2f86"
+    },
+    "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-methods-recovery-20261202-v1/h_cpu_rowwise_qualification_v1/execution_v1/work/output/RESULT.json": {
+      "bytes": 42634,
+      "sha256": "42a4b6d3b22690122e33c541193f8f7fffcc2dafa4d96fc289242c2be8a106fb"
+    },
+    "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-methods-recovery-20261202-v1/h_cpu_rowwise_qualification_v1/execution_v1/work/output/fc_only_torch_f16/DEVELOPMENT.npz": {
+      "bytes": 24589,
+      "sha256": "cee21892f2ef3551af00edb8b8b664ec6e24bc34f3570aa38819088977dee3d9"
+    },
+    "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-methods-recovery-20261202-v1/h_cpu_rowwise_qualification_v1/execution_v1/work/output/fc_only_torch_f32/DEVELOPMENT.npz": {
+      "bytes": 24589,
+      "sha256": "cee21892f2ef3551af00edb8b8b664ec6e24bc34f3570aa38819088977dee3d9"
+    },
+    "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-methods-recovery-20261202-v1/h_cpu_rowwise_qualification_v1/execution_v1/work/output/fc_only_torch_f16/EPISODES.jsonl": {
+      "bytes": 143755,
+      "sha256": "422d3f5f6c042b3ae78a2410949cfeb997fb68534eb828b6084dd38cbf44b73f"
+    },
+    "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-methods-recovery-20261202-v1/h_cpu_rowwise_qualification_v1/execution_v1/work/output/fc_only_torch_f32/EPISODES.jsonl": {
+      "bytes": 143755,
+      "sha256": "422d3f5f6c042b3ae78a2410949cfeb997fb68534eb828b6084dd38cbf44b73f"
+    }
+  },
+  "original_zip_member_bytes_equal": true,
+  "cells": [
+    {
+      "dtype": "f16",
+      "mission": "old",
+      "episodes": 128,
+      "historical_successes": 127,
+      "current_successes": 127,
+      "all_seven_historical_episode_fields_word_equal": true,
+      "current_all22_fields_match_JSONL": true,
+      "actions": 744,
+      "numerical_failures": 0
+    },
+    {
+      "dtype": "f16",
+      "mission": "new",
+      "episodes": 128,
+      "historical_successes": 127,
+      "current_successes": 127,
+      "all_seven_historical_episode_fields_word_equal": true,
+      "current_all22_fields_match_JSONL": true,
+      "actions": 871,
+      "numerical_failures": 0
+    },
+    {
+      "dtype": "f32",
+      "mission": "old",
+      "episodes": 128,
+      "historical_successes": 127,
+      "current_successes": 127,
+      "all_seven_historical_episode_fields_word_equal": true,
+      "current_all22_fields_match_JSONL": true,
+      "actions": 744,
+      "numerical_failures": 0
+    },
+    {
+      "dtype": "f32",
+      "mission": "new",
+      "episodes": 128,
+      "historical_successes": 127,
+      "current_successes": 127,
+      "all_seven_historical_episode_fields_word_equal": true,
+      "current_all22_fields_match_JSONL": true,
+      "actions": 871,
+      "numerical_failures": 0
+    }
+  ],
+  "old_new_are_mission_labels_not_model_versions": true,
+  "historical_field_elements_compared": 3584,
+  "current_JSONL_episode_rows_checked": 512,
+  "conclusion": "Original archived FC_ONLY and current rowwise FC_ONLY both have127/128 successes in each dtype/mission cell; historical127/0 is not supported for FC_ONLY.",
+  "weight_identity_scope": "Old candidate NPZ bytes authenticated; current RESULT canonical weight identity agrees. This audit does not reexecute or rederive current model parameters.",
+  "new_model_forward_calls": 0,
+  "new_activation_calculations": 0,
+  "new_fit_calls": 0,
+  "new_worlds": 0,
+  "final1024_accessed": false,
+  "full15_endpoint_qualification_audited": false,
+  "CPU_seconds": 0.14070707000000002,
+  "wall_seconds": 0.26447342199389823,
+  "timing_scope": "Before stdlib imports except time and NumPy import; final report serialization excluded."
+}
