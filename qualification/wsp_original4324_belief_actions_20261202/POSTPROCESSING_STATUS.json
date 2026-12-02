@@ -1,5 +1,5 @@
 {
-  "schema": "hepta.b49.postprocessing-status.v1",
+  "schema": "hepta.b49.postprocessing-status.v2",
   "matrix_audit": {
     "status": "COMPLETED_REPORT_READ",
     "source_commit": "af581298d15183b7355646ef81a12f345bc29b8e",
@@ -17,11 +17,30 @@
   },
   "separate_certificate_study": {
     "frozen_source_commit": "fd2752f03770ccfe70a5eaaa9a1df161c87fc4c5",
-    "scientific_solver_dispatched": false,
-    "additional_solver_calls": 0,
-    "preparation_key": "neuron-b49-certificate-20261202-source-and-zero-science-preflight-v1",
-    "preparation_transport": "MCP request timed out; original key retained; no duplicate request",
-    "zero_science_preflight_pass_claimed": false
+    "preparation_job": "1a2376c3145-e37d-8f2",
+    "preparation_reconciled_same_key": true,
+    "preparation_reused": true,
+    "preparation_retried_launch": false,
+    "zero_science_preflight_pass_claimed": true,
+    "scientific_solver_dispatched": true,
+    "additional_solver_calls": 1,
+    "scientific_job": "1a2377d5739-e37d-90b",
+    "authoritative_state": "succeeded",
+    "exit_code": 0,
+    "status": "EXACT_FARKAS_INNER_AND_RELAXED_MATHEMATICAL_OUTER",
+    "safe_evidence_commit": "132f5cb898dd3bae729b478f46e397a51cc07bad"
   },
-  "record_scope": "Snapshot before remote transport recovery; the original completed scientific result is immutable."
+  "record_scope": "Updated after authoritative certificate and support completion. Prior transport failures and the original numerical result are preserved in history; the earlier archive launch remains UNKNOWN.",
+  "exact_support_diagnosis": {
+    "source_commit": "a9022e2101e4882774aecd5685f635f7790f5362",
+    "job_id": "1a2379274ae-e37d-a18",
+    "status": "COMPLETE_EXACT_SUPPORT_DIAGNOSTIC",
+    "solver_calls": 0,
+    "strictly_positive_rational_multipliers": 50,
+    "zero_stationarity_columns": 49,
+    "box_multipliers_required": 0,
+    "unbounded_ideal_outer_rhs_upward_f64": -0.31920857508389117,
+    "terminal_subsupport_inseparability_not_established": true,
+    "native_program_impossibility_certified": false
+  }
 }
