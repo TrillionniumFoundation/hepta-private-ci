@@ -1,0 +1,137 @@
+{
+  "base": "976a066054d7ced46319d8a3d60373b250a46859",
+  "integrated_source_commit": "6f5e7d6c2149451d147a312d556ad78a18027d45",
+  "input_archive_sha256": "0804369b24f24ac2a36c64845b98a33ad1ce5f7a25aee42d21d3e681ad9087e6",
+  "build_jobs": 2,
+  "test_threads": 2,
+  "scope": "combined Neuron package; no Agentd, Chain, capture or reward qualification",
+  "results": [
+    {
+      "name": "worktree-local-baseline",
+      "command": [
+        "git",
+        "worktree",
+        "add",
+        "--no-checkout",
+        "--detach",
+        "/home/qian-qi/hepta-cell-learning-integration-17dd-worktree",
+        "976a066054d7ced46319d8a3d60373b250a46859"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 80002896
+    },
+    {
+      "name": "sparse-source",
+      "command": [
+        "git",
+        "sparse-checkout",
+        "set",
+        "--cone",
+        "codex-rs",
+        "scripts",
+        "patches",
+        "bazel",
+        "docs/modules"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 5167740
+    },
+    {
+      "name": "checkout-base",
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "976a066054d7ced46319d8a3d60373b250a46859"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 1696137233
+    },
+    {
+      "name": "rust-toolchain",
+      "command": [
+        "rustc",
+        "--version"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 271350097
+    },
+    {
+      "name": "pretest-fmt",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 1977934980
+    },
+    {
+      "name": "profile-composition",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--offline",
+        "--test-threads",
+        "2",
+        "-E",
+        "test(profile_composition)"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 19067293052
+    },
+    {
+      "name": "neuron-package",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--offline",
+        "--test-threads",
+        "2"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 13401082737
+    },
+    {
+      "name": "final-fix",
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 22400073754
+    },
+    {
+      "name": "final-fmt",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 2085767708
+    }
+  ],
+  "source_preserved_during_tests": true,
+  "tests_after_final_fix_or_fmt": false,
+  "previous_preparation": {
+    "job_id": "1a2373b8b43-e37d-605",
+    "exit_code": 128,
+    "terminal_publication_confirmed": true,
+    "build_or_test_started": false,
+    "failure": "shared clone traversed an unavailable unrelated promisor object"
+  },
+  "materialized_source_files": 10491,
+  "source_manifest_sha256": "242f4a25be0afa1810bf4edebb2c60060e1fd4d271b9bcf32a41c59a7d2fac5c",
+  "changed_during_tests": [],
+  "final_source_matches_tested_source": false,
+  "final_source_delta": [
+    "codex-rs/hepta-neuron/src/cell_head_profile_composition_tests.rs"
+  ],
+  "exit_code": 0
+}
