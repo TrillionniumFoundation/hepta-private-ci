@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.belief-oracle-affine-separability.independent-audit.protocol.v1",
+  "status": "PRE_AUDIT_SOURCE_FREEZE",
+  "parent_files": {
+    "SOURCE_FREEZE.json": {
+      "bytes": 819,
+      "sha256": "0e187c602ea37653eff0bd4741d32e6f0066b0c2fa016c2f7d4bae3b83461158"
+    },
+    "execution_v1/RESULT.json": {
+      "bytes": 3524,
+      "sha256": "bd427ab74d9be70af78fd2ea49b2f614bc8394958af20dcf7d50513e927f239c"
+    },
+    "execution_v1/MANIFEST.json": {
+      "bytes": 1100,
+      "sha256": "dd3143d6d0566d8f484bdf8e525eb80249484dccee9d2429f7da3556444feb3a"
+    },
+    "execution_v1/EXACT_DUAL_RECOVERY.private.json": {
+      "bytes": 96136,
+      "sha256": "5dfe4a7ffea063fa14e98dcf1369a36ec2f5cdbb0e2e6f1e90f682fbab60cdca"
+    }
+  },
+  "expected_parent_artifacts": [
+    "EXACT_DUAL_RECOVERY.private.json",
+    "EXACT_SEPARATOR_CHECK.private.json",
+    "INPUT_RECEIPT.json",
+    "LABELS.private.json.gz",
+    "RESULT.json",
+    "SOLVER_INPUT.private.npz",
+    "SOLVER_RESULT.json",
+    "SOLVER_RETURNED.private.npz"
+  ],
+  "capsule": "../wsp3fa-representation-alias-v1/INPUTS_ORIGINAL128.zip",
+  "capsule_bytes": 47087195,
+  "capsule_sha256": "64ad017c4aa68eb7a6bb6ea7edc7eef34c3e7776bb9d2878cac9035fc3d3da3e",
+  "input_manifest": "../wsp3fa-representation-alias-v1/INPUT_MANIFEST.json",
+  "input_manifest_sha256": "9507719b891ef41cfbad9fb1f9a8fdf06e162684da04069450ae97456d2dc5fb",
+  "numpy": "2.1.3",
+  "python_executable": "/home/qian-qi/.local/share/hepta-kaggle/workloads/wsp3fa-rule-data-cost-h-v1/venv/bin/python",
+  "resources": {
+    "CPU_seconds": 45,
+    "wall_seconds": 120,
+    "supervisor_seconds": 180,
+    "cpu_quota_percent": 100,
+    "memory_bytes": 536870912,
+    "minimum_free_bytes": 1073741824,
+    "artifact_bytes": 8388608
+  },
+  "exact_certificate": "Original 50 strictly positive rational multipliers; sum1; independent positive and negative exact convex-hull sums equal in all49 coordinates; no RREF or solver.",
+  "terminal_transfer": "Index all original terminal-only rows by exact H49 words+y; lexicographic first match for each original support; preserve every coefficient and all50 terms. Missing any term leaves terminal corollary unestablished.",
+  "terminal_corollary_scope": "Only the real ideal strictly increasing odd antisymmetric terminal-score readout with STOP-first ties on fully relocated terminal-only support. No universal F64/native/gauge-zero-handling or root-expected-loss conclusion.",
+  "new_neural_backend_forwards": 0,
+  "new_solvers": 0,
+  "new_DP": 0,
+  "new_checkpoints": 0,
+  "new_worlds": 0,
+  "fresh512_accessed": false,
+  "final1024_accessed": false,
+  "failure": "Exclusive output; preserve failure prefix and original result. No alternate support, epsilon relaxation, re-solving, implicit rerun, or model modification."
+}
