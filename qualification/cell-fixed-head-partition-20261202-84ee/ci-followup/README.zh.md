@@ -21,6 +21,7 @@ Ubuntu noble-security 镜像同步：`Translation-en.xz` 实际长度 255572 字
 不会删除或解释为首次通过。此文档不声称该重跑或新的词表提交已经通过 CI。
 
 `original-failures.json` 记录原 source/base 与两个解压日志的 SHA256；
-两个 `.log.gz` 是 GitHub job 日志的无损压缩。原始 256 项包测试的证据文件
-保持原样，原目录 `SHA256SUMS.json` 继续对应首次发布的六个文件；此子目录
-有独立的 `SHA256SUMS.json`。
+两个 `.log.gz` 是 GitHub job 日志的无损压缩。原始 256 项包测试日志、source
+manifest 和环境查询记录保持原样；上级 README 已显著更正工作目录导致的
+编译器版本描述，其 `SHA256SUMS.json` 随 README 更正更新。此子目录与
+`environment-correction` 各有独立的 `SHA256SUMS.json`。
