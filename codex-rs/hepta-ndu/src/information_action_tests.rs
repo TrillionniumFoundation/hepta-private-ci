@@ -230,3 +230,237 @@ fn missing_units_normalization_or_price_never_becomes_zero_cost() {
     }
 }
 
+#[test]
+fn same_policy_two_law_keep_is_gross_only_and_gain_must_cover_every_law() {
+    let c = context();
+    let p = profile();
+    let fee = cost(&p, &c, amount(1));
+    let conflict = [law("own", 2 * Q), law("external", -Q)];
+    assert_eq!(
+        gross_common_keep_choice_v1(&conflict),
+        Ok(GrossKeepChoiceV1::Keep)
+    );
+    assert_eq!(
+        information_pre_spend_v1(
+            &p,
+            &c,
+            InformationCostKnowledgeV1::Declared(&fee),
+            &conflict,
+            &ledger()
+        ),
+        InformationPreSpendV1::AbstainNoStrictNetGain {
+            minimum_advantage_q64: -2 * Q
+        }
+    );
+    let both = [law("own", 2 * Q), law("external", 3 * Q)];
+    assert_eq!(
+        information_pre_spend_v1(
+            &p,
+            &c,
+            InformationCostKnowledgeV1::Declared(&fee),
+            &both,
+            &ledger()
+        ),
+        InformationPreSpendV1::ConditionalPlan {
+            minimum_advantage_q64: Q
+        }
+    );
+}
+
+#[test]
+fn stale_theta_or_accounting_contract_abstains_before_spending() {
+    let c = context();
+    let p = profile();
+    let quote = cost(&p, &c, amount(1));
+    let mut changed = c.clone();
+    changed.theta_digest = hash("different-theta");
+    assert_eq!(
+        information_pre_spend_v1(
+            &p,
+            &changed,
+            InformationCostKnowledgeV1::Declared(&quote),
+            &[law("law", 2 * Q)],
+            &ledger()
+        ),
+        InformationPreSpendV1::AbstainUnknown(InformationCostErrorV1::SnapshotMismatch)
+    );
+    let mut different = quote;
+    different.accounting_manifest_digest = hash("different-units-and-prices");
+    assert_eq!(
+        information_pre_spend_v1(
+            &p,
+            &c,
+            InformationCostKnowledgeV1::Declared(&different),
+            &[law("law", 2 * Q)],
+            &ledger()
+        ),
+        InformationPreSpendV1::AbstainUnknown(InformationCostErrorV1::SnapshotMismatch)
+    );
+}
+
+#[test]
+fn no_implicit_multi_axis_scalarization_or_law_average() {
+    let c = context();
+    let mut p = profile();
+    p.dimensions.push((id("other"), AxisDirection::Maximize));
+    let quote = cost(&p, &c, amount(1));
+    assert_eq!(
+        information_pre_spend_v1(
+            &p,
+            &c,
+            InformationCostKnowledgeV1::Declared(&quote),
+            &[law("law", 2 * Q)],
+            &ledger()
+        ),
+        InformationPreSpendV1::AbstainUnknown(InformationCostErrorV1::UnsupportedUtilityAxes)
+    );
+    let mut invalid = law("law", Q);
+    invalid.keep_q64 -= 1;
+    assert_eq!(
+        gross_common_keep_choice_v1(&[invalid]),
+        Err(InformationCostErrorV1::KeepIdentityMismatch)
+    );
+}
+
+#[test]
+fn unknown_outcome_is_not_refunded_replayed_or_called_free_abstain() {
+    let c = context();
+    let p = profile();
+    let quote = cost(&p, &c, amount(1));
+    let mut journal = ledger();
+    let event = journal
+        .reserve_phase(&c, InformationPhaseV1::Plan, hash("accounting"), amount(1))
+        .unwrap();
+    journal
+        .observe(event, InformationCostObservationV1::Unknown)
+        .unwrap();
+    assert_eq!(journal.observed_total(), Ok(None));
+    assert_eq!(journal.reserved_total(), amount(1));
+    assert_eq!(
+        journal.reserve_phase(
+            &c,
+            InformationPhaseV1::Plan,
+            hash("accounting"),
+            FixedQ32::ZERO
+        ),
+        Err(InformationCostErrorV1::DuplicatePhase)
+    );
+    assert_eq!(
+        journal.observe(
+            event,
+            InformationCostObservationV1::Measured(FixedQ32::ZERO)
+        ),
+        Err(InformationCostErrorV1::ObservationAlreadySealed)
+    );
+    assert_eq!(
+        information_pre_spend_v1(
+            &p,
+            &c,
+            InformationCostKnowledgeV1::Declared(&quote),
+            &[law("law", 2 * Q)],
+            &journal
+        ),
+        InformationPreSpendV1::UnknownAlreadyCharged { event_id: event }
+    );
+}
+
+#[test]
+fn successful_inverse_adds_its_cost_and_does_not_erase_failed_plan() {
+    let c = context();
+    let mut journal = ledger();
+    let plan = journal
+        .reserve_phase(&c, InformationPhaseV1::Plan, hash("accounting"), amount(2))
+        .unwrap();
+    journal
+        .observe(plan, InformationCostObservationV1::Measured(amount(1)))
+        .unwrap();
+    let inverse = journal
+        .reserve_phase(
+            &c,
+            InformationPhaseV1::Inverse,
+            hash("accounting"),
+            amount(1),
+        )
+        .unwrap();
+    journal
+        .observe(inverse, InformationCostObservationV1::Measured(amount(1)))
+        .unwrap();
+    assert_eq!(journal.observed_total(), Ok(Some(amount(2))));
+    assert_eq!(journal.reserved_total(), amount(3));
+    assert_eq!(journal.entries().count(), 2);
+}
+
+#[test]
+fn phase_cannot_mix_new_model_or_units_under_the_original_intent() {
+    let c = context();
+    let mut journal = ledger();
+    journal
+        .reserve_phase(&c, InformationPhaseV1::Plan, hash("accounting"), amount(1))
+        .unwrap();
+    let mut changed = c.clone();
+    changed.model_snapshot_digest = hash("another-model");
+    assert_eq!(
+        journal.reserve_phase(
+            &changed,
+            InformationPhaseV1::Validate,
+            hash("accounting"),
+            amount(1)
+        ),
+        Err(InformationCostErrorV1::SnapshotMismatch)
+    );
+    assert_eq!(
+        journal.reserve_phase(
+            &c,
+            InformationPhaseV1::Validate,
+            hash("another-price"),
+            amount(1)
+        ),
+        Err(InformationCostErrorV1::SnapshotMismatch)
+    );
+}
+
+#[test]
+fn cost_overrun_is_observed_not_clipped_and_fences_new_reservations() {
+    let c = context();
+    let mut journal = ledger();
+    let event = journal
+        .reserve_phase(&c, InformationPhaseV1::Plan, hash("accounting"), amount(1))
+        .unwrap();
+    journal
+        .observe(event, InformationCostObservationV1::Measured(amount(2)))
+        .unwrap();
+    assert!(journal.observed_overrun());
+    assert_eq!(journal.observed_total(), Ok(Some(amount(2))));
+    assert_eq!(
+        journal.reserve_phase(
+            &c,
+            InformationPhaseV1::Execute,
+            hash("accounting"),
+            amount(1)
+        ),
+        Err(InformationCostErrorV1::ReservationExceeded)
+    );
+}
+
+#[test]
+fn overflowing_utility_difference_is_unknown_and_not_a_plan() {
+    let c = context();
+    let p = profile();
+    let quote = cost(&p, &c, FixedQ32::ZERO);
+    let overflow = InformationLawValueV1 {
+        law_digest: hash("law"),
+        baseline_q64: i128::MIN,
+        keep_q64: i128::MIN,
+        proposed_q64: i128::MAX,
+    };
+    assert_eq!(
+        information_pre_spend_v1(
+            &p,
+            &c,
+            InformationCostKnowledgeV1::Declared(&quote),
+            &[overflow],
+            &ledger()
+        ),
+        InformationPreSpendV1::AbstainUnknown(InformationCostErrorV1::Arithmetic)
+    );
+}
