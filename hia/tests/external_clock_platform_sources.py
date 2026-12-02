@@ -18,6 +18,9 @@ MAILBOX_PATHS = frozenset(('codex-rs/app-server/tests/suite/v2/multi_agent_v2_de
 ATTESTATION_HISTORY = Path(__file__).with_name("external_clock_attestation_source_history_20261202.json")
 ATTESTATION_HISTORY_SHA256 = "b940bce6aef74f4d5d9e6103c6950880124add9b3bf63d12fca8c4caaa14cb24"
 ATTESTATION_PATHS = frozenset(('codex-rs/app-server/tests/common/test_app_server.rs', 'codex-rs/app-server/tests/suite/v2/attestation.rs'))
+ATTESTATION_TYPE_HISTORY = Path(__file__).with_name("external_clock_attestation_type_history_20261202.json")
+ATTESTATION_TYPE_HISTORY_SHA256 = "5b64491814c6dcc2f3922545e2e5f0ba8880552a6e59dd776a3064e06b8138b8"
+ATTESTATION_TYPE_PATHS = frozenset(('codex-rs/app-server/tests/suite/v2/attestation.rs',))
 BASE_PATHS = PLATFORM_PATHS | FORK_PATHS | MAILBOX_PATHS
 PATHS = BASE_PATHS | ATTESTATION_PATHS
 
@@ -67,6 +70,15 @@ def history():
                     "clock previous inverse identity changed: " + path)
             row = {**row, "before": previous["before"], "before_text": previous["before_text"]}
         files[path] = row
+    correction = _read_history(ATTESTATION_TYPE_HISTORY, ATTESTATION_TYPE_HISTORY_SHA256,
+                               "codex.hia.external-clock-attestation-type-source-history.v1", ATTESTATION_TYPE_PATHS)
+    for path, row in correction["files"].items():
+        previous = files[path]
+        require(identity(row["before_text"].encode()) == row["before"],
+                "clock attestation type inverse identity changed: " + path)
+        require(row["before"] == previous["after"],
+                "clock attestation type history does not join previous history: " + path)
+        files[path] = {**row, "before": previous["before"], "before_text": previous["before_text"]}
     require(set(files) == PATHS, "clock composed history inventory changed")
     return {**platform, "files": files}
 
@@ -78,6 +90,7 @@ def project(path, data):
     restored = row["before_text"].encode()
     require(identity(restored) == row["before"], "clock platform inverse identity changed: " + path)
     return restored, {"path": path, "physical": identity(data), "historical_projection": identity(restored),
-                      "history_sha256": (ATTESTATION_HISTORY_SHA256 if path in ATTESTATION_PATHS else
+                      "history_sha256": (ATTESTATION_TYPE_HISTORY_SHA256 if path in ATTESTATION_TYPE_PATHS else
+                                         ATTESTATION_HISTORY_SHA256 if path in ATTESTATION_PATHS else
                                          MAILBOX_HISTORY_SHA256 if path in MAILBOX_PATHS else
                                          FORK_HISTORY_SHA256 if path in FORK_PATHS else HISTORY_SHA256)}
