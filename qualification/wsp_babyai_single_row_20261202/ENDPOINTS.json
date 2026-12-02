@@ -1,0 +1,142 @@
+{
+  "schema": "hepta.babyai.single-row.endpoints.v1",
+  "weights": {
+    "base": {
+      "path": "weights/base.npz",
+      "bytes": 4612300,
+      "sha256": "0962af1cef27ac32b119f8a858a7e9fc6061d45a01ca7e4c1f97a71e0ea719e6",
+      "canonical_sha256": "64a68cce87324d1ad44388a73ebad0a54dac9d536bd78ecfdd33e4623eb44662"
+    },
+    "published": {
+      "path": "weights/published.npz",
+      "bytes": 4612300,
+      "sha256": "ff813b2d2e245706129f855970dcb7317a2a2d2476a9efd32f8be99aa9348bf8",
+      "canonical_sha256": "43fc68d6d913bc60d917c665a59833b529231fd4cd284cbd3036477d5116f9ad"
+    },
+    "original_bc": {
+      "path": "weights/original_bc.npz",
+      "bytes": 4612300,
+      "sha256": "20d020f2809462a72abd8d24b2286beeb08d74fe8fe680d1725efa25a295006e",
+      "canonical_sha256": "39e6c0d1d94c85ae55ae400631e2b6be8b393828d4ea5da672c996d2d92bd481"
+    },
+    "same_rule_bc": {
+      "path": "weights/same_rule_bc.npz",
+      "bytes": 4612300,
+      "sha256": "7bd091063190abfcd6abc58ee9068a9b8d7d36a52912acf105cac0ec971cfd6b",
+      "canonical_sha256": "7cbe58ff5fad805e58a86dcb1a1d3b36fbe96d26269ebface98e8526b8edac36"
+    },
+    "gauge": {
+      "path": "weights/gauge.npz",
+      "bytes": 4612300,
+      "sha256": "c5a6bf071e0227244b049c2a796ea0725c9c3091714cc4fcb82de230f97561ce",
+      "canonical_sha256": "c48cf992e7a73c0fe4aa76234aac32ce620353c3c46bdacd8f1f0b970234a23f"
+    },
+    "fc": {
+      "path": "weights/fc.npz",
+      "bytes": 4235632,
+      "sha256": "7d62914c2cdad4829c859eaf8a1b268074c6f2f3dd9173021bf1cd950b3c2f86",
+      "canonical_sha256": "05c6a0aa7498a033dbdc172c95b96f1632f403bad9017898d0e2daa61ce464f6"
+    }
+  },
+  "endpoints": [
+    {
+      "label": "base",
+      "weight": "base",
+      "backend": "native",
+      "role": "baseline"
+    },
+    {
+      "label": "published_recompiled_native",
+      "weight": "published",
+      "backend": "native",
+      "role": "candidate"
+    },
+    {
+      "label": "external_wrapper_v2_goto",
+      "weight": "base",
+      "backend": "native",
+      "role": "candidate",
+      "rule": "wrapper_v2_goto"
+    },
+    {
+      "label": "original101_bc_emb_head",
+      "weight": "original_bc",
+      "backend": "native",
+      "role": "candidate"
+    },
+    {
+      "label": "original101_f1_full",
+      "weight": "base",
+      "backend": "native",
+      "role": "candidate"
+    },
+    {
+      "label": "original101_ft_full_lwf",
+      "weight": "base",
+      "backend": "native",
+      "role": "candidate"
+    },
+    {
+      "label": "same_rule_bc_emb_head",
+      "weight": "same_rule_bc",
+      "backend": "native",
+      "role": "candidate"
+    },
+    {
+      "label": "same_rule_f1_full",
+      "weight": "base",
+      "backend": "native",
+      "role": "candidate"
+    },
+    {
+      "label": "same_rule_ft_full_lwf",
+      "weight": "base",
+      "backend": "native",
+      "role": "candidate"
+    },
+    {
+      "label": "fc_only_torch_f32",
+      "weight": "fc",
+      "backend": "torch_f32",
+      "role": "candidate"
+    },
+    {
+      "label": "fc_only_torch_f16",
+      "weight": "fc",
+      "backend": "torch_f16",
+      "role": "candidate"
+    },
+    {
+      "label": "published_torch_f32",
+      "weight": "published",
+      "backend": "torch_f32",
+      "role": "causal_control"
+    },
+    {
+      "label": "published_torch_f16",
+      "weight": "published",
+      "backend": "torch_f16",
+      "role": "causal_control"
+    },
+    {
+      "label": "gauge_only_torch_f32",
+      "weight": "gauge",
+      "backend": "torch_f32",
+      "role": "causal_control"
+    },
+    {
+      "label": "gauge_only_torch_f16",
+      "weight": "gauge",
+      "backend": "torch_f16",
+      "role": "causal_control"
+    }
+  ],
+  "six_family_lineage_sha256": "502e8e46e9ea95e33ddb23d35c38375bebc9bd639102c749837c0d98731dc423",
+  "no_new_selection": true,
+  "expected_identity_aliases": {
+    "original101_f1_full": "base",
+    "original101_ft_full_lwf": "base",
+    "same_rule_f1_full": "base",
+    "same_rule_ft_full_lwf": "base"
+  }
+}
