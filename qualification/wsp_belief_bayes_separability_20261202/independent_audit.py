@@ -133,9 +133,9 @@ def main(root):
             t=[F(float.fromhex(x)) for x in target["terminal_hex"]]
             p=F(float.fromhex(target["identity"]["posterior_hex"]))
             y=target["identity"]["y"]
-            contract=(len(t)==6 and t[0]==0 and t[5]==-t[4] and y*t[4]>0)
+            contract=(len(t)==6 and t[0]==0 and t[4]==-t[5] and y*t[5]>0)
             terminal_contract=terminal_contract and contract
-            if contract:gaps.append(abs(t[4]))
+            if contract:gaps.append(abs(t[5]))
         all_mapped=len(selected)==50
         conditional_terminal_obstruction=all_mapped and terminal_contract
         bound=min(gaps) if conditional_terminal_obstruction else None
