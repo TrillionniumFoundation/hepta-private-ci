@@ -444,6 +444,27 @@ def test_generated_chatgpt_account_email_is_required_nullable() -> None:
         ChatgptAccount.model_validate({"planType": "pro", "type": "chatgpt"})
 
 
+def test_generated_literal_fields_keep_string_values() -> None:
+    from openai_codex.generated.v2_all import ReasoningSummary, TextUserInput
+
+    values = (
+        TextUserInput(text="hello", type="text").type,
+        ReasoningSummary.model_validate("none").root,
+    )
+    assert values == ("text", "none")
+
+
+def test_generated_thread_section_move_keeps_nullable_default() -> None:
+    from openai_codex.generated.v2_all import ThreadSectionMoveParams
+
+    params = ThreadSectionMoveParams(thread_id="thread-1")
+    assert params.model_dump(by_alias=True) == {
+        "beforeThreadId": None,
+        "sectionId": None,
+        "threadId": "thread-1",
+    }
+
+
 def test_runtime_package_template_has_no_checked_in_binaries() -> None:
     runtime_root = ROOT.parent / "python-runtime" / "src" / "codex_cli_bin"
     assert sorted(

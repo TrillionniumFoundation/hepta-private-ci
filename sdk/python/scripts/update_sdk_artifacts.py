@@ -550,6 +550,9 @@ def _normalized_schema_bundle_text(schema_dir: Path) -> str:
     """Normalize the schema bundle before feeding it to the Python type generator."""
     schema = json.loads(schema_bundle_path(schema_dir).read_text())
     _make_chatgpt_account_email_nullable(schema)
+    # Keep the existing SDK constructor default instead of making section_id
+    # a newly required argument when the generator handles nullable fields.
+    schema["definitions"]["ThreadSectionMoveParams"]["required"].remove("sectionId")
     definitions = schema.get("definitions", {})
     if isinstance(definitions, dict):
         for definition in definitions.values():
@@ -558,6 +561,17 @@ def _normalized_schema_bundle_text(schema_dir: Path) -> str:
     # Normalize the schema into something datamodel-code-generator can map to
     # stable class names instead of anonymous numbered helpers.
     _annotate_schema(schema)
+    # Keep literal titles as field metadata. Newer generators otherwise turn
+    # titled inline literals into RootModel wrappers, changing SDK field types.
+    pending: list[Any] = [schema]
+    while pending:
+        value = pending.pop()
+        if isinstance(value, list):
+            pending.extend(value)
+        elif isinstance(value, dict):
+            if _string_literal(value) is not None and isinstance(value.get("title"), str):
+                value["x-title"] = value.pop("title")
+            pending.extend(value.values())
     return json.dumps(schema, indent=2, sort_keys=True) + "\n"
 
 
@@ -584,10 +598,13 @@ def generate_v2_all(schema_dir: Path) -> None:
                 "--output-model-type",
                 "pydantic_v2.BaseModel",
                 "--target-python-version",
-                "3.11",
+                "3.10",
                 "--use-standard-collections",
                 "--enum-field-as-literal",
                 "one",
+                "--no-use-specialized-enum",
+                "--field-extra-keys-without-x-prefix",
+                "x-title",
                 "--field-constraints",
                 "--use-default-kwarg",
                 "--snake-case-field",
@@ -623,17 +640,11 @@ def _require_nullable_chatgpt_account_email(out_path: Path) -> None:
         class_end = len(source)
 
     class_source = source[class_start:class_end]
-    nullable_with_default = "    email: str | None = None"
-    if class_source.count(nullable_with_default) != 1:
+    required_nullable = "    email: str | None\n"
+    if class_source.count(required_nullable) != 1:
         raise RuntimeError(
-            "Generated ChatgptAccount email did not have the expected nullable shape"
+            "Generated ChatgptAccount email did not have the expected required nullable shape"
         )
-    class_source = class_source.replace(
-        nullable_with_default,
-        "    email: str | None",
-        1,
-    )
-    out_path.write_text(source[:class_start] + class_source + source[class_end:])
 
 
 def _preserve_reasoning_effort_enum(out_path: Path) -> None:
