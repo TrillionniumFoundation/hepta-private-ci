@@ -1,0 +1,160 @@
+{
+  "weighted_non_iid_equivalence": {
+    "seeds": 16,
+    "samples": 137,
+    "features_including_bias": 6,
+    "outputs": 3,
+    "shards": 4,
+    "rls_orders_per_seed": 3,
+    "max_batch_vs_sufficient_stat_merge_error": 2.7755575615628914e-16,
+    "max_batch_vs_common_base_subtraction_error": 2.498001805406602e-16,
+    "max_batch_vs_rls_error": 6.314393452555578e-16,
+    "max_inverse_covariance_error": 2.2551405187698492e-17
+  },
+  "scalar_wrong_merges": {
+    "client_rows": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        2.0,
+        0.0
+      ]
+    ],
+    "local_weights": [
+      0.5,
+      0.0
+    ],
+    "correct_pooled_weight": 0.16666666666666666,
+    "wrong_equal_count_average_delta": 0.25,
+    "wrong_sum_delta": 0.5,
+    "wrong_double_ridge_weight": 0.14285714285714285,
+    "correct_pooled_P": 0.16666666666666666,
+    "wrong_average_P": 0.35
+  },
+  "repeated_parent_ridge_is_not_rls": {
+    "batch_weight": 1.3333333333333333,
+    "first_y1_then_y3": 1.75,
+    "first_y3_then_y1": 1.25,
+    "rows": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        3.0
+      ]
+    ]
+  },
+  "weighting_semantics": {
+    "user_a_targets": [
+      0.0
+    ],
+    "user_b_targets": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "sample_sum_lambda1": 1.2,
+    "user_mean_sum_lambda1": 0.6666666666666666,
+    "global_mean_lambda1": 0.75,
+    "global_mean_lambda_quarter_matches_sum": 1.2
+  },
+  "forgetting_clocks_and_prior": {
+    "event_times": [
+      0.0,
+      10.0
+    ],
+    "reference_time": 10.0,
+    "half_life": 10.0,
+    "common_time_weights": [
+      0.5,
+      1.0
+    ],
+    "correct_fixed_prior_weight": 1.4,
+    "correct_recurrence_weight": 1.4,
+    "wrong_unaligned_client_reference_times": 1.3333333333333333,
+    "different_objective_decayed_prior_weight": 1.75
+  },
+  "duplicate_event": {
+    "correct_single_event_weight": 0.5,
+    "duplicate_counted_twice_weight": 0.6666666666666666,
+    "two_independent_identical_events_weight": 0.6666666666666666,
+    "note": "Payload equality cannot distinguish replay from a new independent event."
+  },
+  "invertible_coordinate_transform": {
+    "stat_transform_error": 2.842170943040401e-14,
+    "coefficient_transform_error": 2.220446049250313e-16,
+    "prediction_error_with_transformed_prior": 4.440892098500626e-16,
+    "inverse_transform_error": 5.551115123125783e-17,
+    "wrong_unchanged_isotropic_ridge_prediction_error": 0.12520335565058843
+  },
+  "known_rectangular_transform": {
+    "max_data_stat_error": 3.552713678800501e-15,
+    "preserves_full_hypothesis_class": false
+  },
+  "nonlinear_cache_impossibility": {
+    "dataset_a": [
+      -2.0,
+      1.0,
+      1.0
+    ],
+    "dataset_b": [
+      -1.0,
+      -1.0,
+      2.0
+    ],
+    "same_old_augmented_gram": [
+      [
+        6.0,
+        0.0
+      ],
+      [
+        0.0,
+        3.0
+      ]
+    ],
+    "same_old_rhs": [
+      [
+        0.0,
+        3.0
+      ]
+    ],
+    "relu_square_mass_a": 2.0,
+    "relu_square_mass_b": 4.0,
+    "new_weights_a": [
+      [
+        -0.09999999999999998,
+        0.3499999999999999,
+        0.5750000000000001
+      ]
+    ],
+    "new_weights_b": [
+      [
+        -0.1666666666666666,
+        0.2916666666666666,
+        0.6041666666666667
+      ]
+    ]
+  },
+  "q24_rounding_bounds": {
+    "max_prediction_error_from_fp64_reference": 2.402737348528028e-07,
+    "max_error_to_per_row_bound_ratio": 0.6192194266935607,
+    "rounding_error_quadratic_form": 6.688483120441344e-13,
+    "spectral_rounding_form_bound": 3.5675804073340716e-12,
+    "scope": "No clipping/overflow, exact input Q24, rounded FP64 coefficients then one truncation. This checks rounding relative to the computed reference, not solver error or a certified optimum."
+  },
+  "source_sha256": {
+    "cell_head_ridge.rs": "62b0945a646a5a701e76051095cf1db10bdc7b846231848ca2be86bf790ad4b5",
+    "cell_head_ridge_solver.rs": "497212819309c8d414ea7842be8d10de93e2ddbcb67f9c4da89307d0150a96e9",
+    "cell_readout_learner.rs": "5ff5cdca79085f0d35b184639800b2974b921fbc168a1eeb2a3c5c92e7780487",
+    "cell_head_retention.rs": "9cb23e6c0a2b29de33800bde27c4c3dfcaaee6eaf19546b81fab2eb0af6baadc",
+    "shared_encoder.rs": "5aeec3516581b1deb1175bb47469128b164e76e70c9b9c28612f92063fc478c6",
+    "cell_edge.rs": "add59245531319c0dd672d394f4cd44b8ad96ee85e3c90b1ecbefba18a386750"
+  },
+  "numpy_version": "2.3.5",
+  "elapsed_seconds": 0.09560713099199347,
+  "scope": "Finite-dimensional identities and counterexamples only; no agent/foundation-model validation."
+}
