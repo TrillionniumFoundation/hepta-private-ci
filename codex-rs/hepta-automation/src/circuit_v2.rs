@@ -20,6 +20,10 @@ use crate::NeuralCircuitCandidateV1;
 use crate::TaskFlowError;
 use crate::TaskFlowFence;
 
+#[path = "circuit_v2_recovery.rs"]
+mod recovery;
+pub use recovery::CircuitReconciliationV2;
+
 pub const CIRCUIT_V2_SCHEMA_VERSION: u32 = 2;
 const MAX_CIRCUIT_V2_NODES: usize = 256;
 const MAX_CIRCUIT_V2_EDGES: usize = 1_024;

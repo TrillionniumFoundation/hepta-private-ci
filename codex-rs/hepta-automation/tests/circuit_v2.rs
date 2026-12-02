@@ -19,6 +19,9 @@ use codex_hepta_fleet::ResourceBudget;
 use codex_hepta_fleet::WorkspaceBinding;
 use codex_hepta_paths::HeptaFleetRoot;
 
+#[path = "circuit_v2/recovery_tests.rs"]
+mod recovery_tests;
+
 const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c52";
 
 struct Fixture {
