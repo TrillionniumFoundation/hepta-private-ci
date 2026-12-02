@@ -1,0 +1,171 @@
+[
+  {
+    "args": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout": "d9a599353b3194609a2bb21d052762f6a21b0d25\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "fetch",
+      "--no-tags",
+      "/home/qian-qi/hepta-pouw-runtime-84ee",
+      "66fc246b774c2caf1c120c1f5757eb42b1274b32:refs/remotes/integration/runtime-windows-followup"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "warning: lazy fetching disabled; some objects may not be available\n\u6765\u81ea /home/qian-qi/hepta-pouw-runtime-84ee\n * [\u65b0\u5f15\u7528]              66fc246b774c2caf1c120c1f5757eb42b1274b32 -> integration/runtime-windows-followup\n"
+  },
+  {
+    "args": [
+      "git",
+      "rev-parse",
+      "refs/remotes/integration/runtime-windows-followup"
+    ],
+    "exit_code": 0,
+    "stdout": "66fc246b774c2caf1c120c1f5757eb42b1274b32\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "merge",
+      "--no-commit",
+      "--no-ff",
+      "refs/remotes/integration/runtime-windows-followup"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "\u81ea\u52a8\u5408\u5e76\u8fdb\u5c55\u987a\u5229\uff0c\u6309\u8981\u6c42\u5728\u63d0\u4ea4\u524d\u505c\u6b62\n"
+  },
+  {
+    "args": [
+      "git",
+      "diff",
+      "--name-only",
+      "--diff-filter=U"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "add",
+      "--",
+      "qualification/neuron_runtime_cell_abi_integration_20261202"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "diff",
+      "--cached",
+      "--name-only"
+    ],
+    "exit_code": 0,
+    "stdout": "codex-rs/hepta-neuron/src/journal_tests.rs\ncodex-rs/hepta-neuron/src/runtime_binding_tests.rs\ncodex-rs/hepta-neuron/src/runtime_bound_tests.rs\ncodex-rs/hepta-neuron/src/runtime_export_tests.rs\ncodex-rs/hepta-neuron/src/runtime_tests.rs\nqualification/neuron-windows-owned-snapshots-20261202-84ee/README.md\nqualification/neuron-windows-owned-snapshots-20261202-84ee/SHA256SUMS\nqualification/neuron-windows-owned-snapshots-20261202-84ee/environment.json\nqualification/neuron-windows-owned-snapshots-20261202-84ee/final-diff-check.log.gz\nqualification/neuron-windows-owned-snapshots-20261202-84ee/final-fix.log.gz\nqualification/neuron-windows-owned-snapshots-20261202-84ee/final-fmt.log.gz\nqualification/neuron-windows-owned-snapshots-20261202-84ee/final-source-sha256.json\nqualification/neuron-windows-owned-snapshots-20261202-84ee/native-tests.log.gz\nqualification/neuron-windows-owned-snapshots-20261202-84ee/original-windows-job-143243009657.log.gz\nqualification/neuron-windows-owned-snapshots-20261202-84ee/raw-log-manifest.json\nqualification/neuron-windows-owned-snapshots-20261202-84ee/setup-wrong-package-native-tests.log.gz\nqualification/neuron-windows-owned-snapshots-20261202-84ee/source-after-tests-sha256.json\nqualification/neuron-windows-owned-snapshots-20261202-84ee/target-rustc-info.json\nqualification/neuron-windows-owned-snapshots-20261202-84ee/tested-source-sha256.json\nqualification/neuron-windows-owned-snapshots-20261202-84ee/validation.json\nqualification/neuron_runtime_cell_abi_integration_20261202/CELL_TO_RUNTIME_GAP.zh.md\nqualification/neuron_runtime_cell_abi_integration_20261202/followup_merges.json\nqualification/neuron_runtime_cell_abi_integration_20261202/owner_type_callsite_search.json\nqualification/neuron_runtime_cell_abi_integration_20261202/prepare_followups.json\nqualification/neuron_runtime_cell_abi_integration_20261202/production_callsite_search.json\nqualification/neuron_runtime_cell_abi_integration_20261202/run_native.py\nqualification/neuron_runtime_cell_abi_integration_20261202/windows_merge_setup.json\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "commit",
+      "-m",
+      "Merge owned-handle Windows tests into combined Neuron and Cell validation"
+    ],
+    "exit_code": 0,
+    "stdout": "[integration/neuron-runtime-cell-abi-20261202-84ee 8e7b11e85] Merge owned-handle Windows tests into combined Neuron and Cell validation\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout": "8e7b11e85bde177a9194f7c1ec477aa0a2d60ea0\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "600809cc4f3823edfc8438056a979157e1b44bf5",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "e7ce4f83a805a00eb6b9c5aad9490c96a0a199ab",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "426dff20ef7f408ce52479b1ec0ddfbc117fb027",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "66fc246b774c2caf1c120c1f5757eb42b1274b32",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "show",
+      "-s",
+      "--format=%P",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout": "d9a599353b3194609a2bb21d052762f6a21b0d25 66fc246b774c2caf1c120c1f5757eb42b1274b32\n",
+    "stderr": ""
+  }
+]

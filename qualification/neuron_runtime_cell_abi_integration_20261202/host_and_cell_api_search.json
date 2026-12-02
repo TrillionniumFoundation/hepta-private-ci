@@ -1,0 +1,21 @@
+{
+  "command": [
+    "rg",
+    "-n",
+    "\\bAgentdNeuronOwner\\b|\\brun_neuron_tick_v1\\b|\\bCellStateOwnerV1\\b|\\bprepare_cell_step\\b|\\binfer_cell\\b|\\bcommit_cell_step\\b|\\bCellBatchQueueV1\\b|\\bpropose_cell_update\\b",
+    "codex-rs",
+    "--glob",
+    "*.rs",
+    "--glob",
+    "!*tests.rs",
+    "--glob",
+    "!*test_support.rs",
+    "--glob",
+    "!**/tests/**",
+    "--glob",
+    "!**/test_support/**"
+  ],
+  "exit_code": 0,
+  "stdout": "codex-rs/hepta-intelligence/src/neuron_runtime.rs:14:pub fn run_neuron_tick_v1<W, M>(\ncodex-rs/hepta-intelligence/src/lib.rs:128:pub use neuron_runtime::run_neuron_tick_v1;\ncodex-rs/hepta-neuron/src/cell_owner.rs:268:impl CellStateOwnerV1 for CellPartitionOwnerV1 {\ncodex-rs/hepta-neuron/src/cell_journal.rs:296:impl<W: AnchorWitnessStore> CellStateOwnerV1 for CellOwnerJournalV1<W> {\ncodex-rs/hepta-neuron/src/cell_batch.rs:40:pub struct CellBatchQueueV1 {\ncodex-rs/hepta-neuron/src/cell_batch.rs:46:impl CellBatchQueueV1 {\ncodex-rs/hepta-neuron/src/cell_batch.rs:97:        owner: &mut impl CellStateOwnerV1,\ncodex-rs/hepta-neuron/src/cell.rs:20:pub fn prepare_cell_step(\ncodex-rs/hepta-neuron/src/cell.rs:22:    owner: &impl CellStateOwnerV1,\ncodex-rs/hepta-neuron/src/cell.rs:157:    owner: &impl CellStateOwnerV1,\ncodex-rs/hepta-neuron/src/cell.rs:166:    prepare_cell_step(definition, owner, encoder, input, now_micros)\ncodex-rs/hepta-neuron/src/cell.rs:301:pub fn commit_cell_step(\ncodex-rs/hepta-neuron/src/cell.rs:302:    owner: &mut impl CellStateOwnerV1,\ncodex-rs/hepta-neuron/src/cell_inference.rs:62:pub fn infer_cell(\ncodex-rs/hepta-neuron/src/cell_inference.rs:64:    owner: &mut impl CellStateOwnerV1,\ncodex-rs/hepta-neuron/src/cell_inference.rs:93:    owner: &mut impl CellStateOwnerV1,\ncodex-rs/hepta-neuron/src/cell_inference.rs:164:    owner: &impl CellStateOwnerV1,\ncodex-rs/hepta-neuron/src/cell_update.rs:68:pub fn propose_cell_update(\ncodex-rs/hepta-neuron/src/cell_update.rs:70:    owner: &impl CellStateOwnerV1,\ncodex-rs/hepta-neuron/src/lib.rs:60:pub use cell::commit_cell_step;\ncodex-rs/hepta-neuron/src/lib.rs:63:pub use cell::prepare_cell_step;\ncodex-rs/hepta-neuron/src/lib.rs:64:pub use cell_batch::CellBatchQueueV1;\ncodex-rs/hepta-neuron/src/lib.rs:115:pub use cell_inference::infer_cell;\ncodex-rs/hepta-neuron/src/lib.rs:147:pub use cell_types::CellStateOwnerV1;\ncodex-rs/hepta-neuron/src/lib.rs:158:pub use cell_update::propose_cell_update;\ncodex-rs/hepta-neuron/src/cell_types.rs:291:pub trait CellStateOwnerV1 {\ncodex-rs/hepta-agentd/src/neuron_runtime.rs:19:pub struct AgentdNeuronOwner<W, P>\ncodex-rs/hepta-agentd/src/neuron_runtime.rs:28:impl<W, P> AgentdNeuronOwner<W, P>\ncodex-rs/hepta-agentd/src/lib.rs:210:pub use neuron_runtime::AgentdNeuronOwner;\n",
+  "stderr": ""
+}

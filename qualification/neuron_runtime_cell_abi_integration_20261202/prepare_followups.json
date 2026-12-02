@@ -1,0 +1,168 @@
+[
+  {
+    "args": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout": "4beb35851a31254f42672a6323c1db1200d33d82\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "write-tree"
+    ],
+    "exit_code": 0,
+    "stdout": "5d01d051277fc80c482c36a3b94550f16671c519\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "sparse-checkout",
+      "add",
+      "scripts",
+      "qualification/neuron_runtime_cell_abi_integration_20261202"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "write-tree"
+    ],
+    "exit_code": 0,
+    "stdout": "5d01d051277fc80c482c36a3b94550f16671c519\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "add",
+      "--",
+      "qualification/neuron_runtime_cell_abi_integration_20261202/bootstrap.json",
+      "qualification/neuron_runtime_cell_abi_integration_20261202/source_merge_provenance.json"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "\u81ea\u52a8\u5728\u540e\u53f0\u6267\u884c\u4ed3\u5e93\u6253\u5305\u4ee5\u6c42\u6700\u4f73\u6027\u80fd\u3002\n\u624b\u5de5\u7ef4\u62a4\u53c2\u89c1 \"git help gc\"\u3002\n\u81ea\u52a8\u5728\u540e\u53f0\u6267\u884c\u4ed3\u5e93\u6253\u5305\u4ee5\u6c42\u6700\u4f73\u6027\u80fd\u3002\n\u624b\u5de5\u7ef4\u62a4\u53c2\u89c1 \"git help gc\"\u3002\n\u81ea\u52a8\u5728\u540e\u53f0\u6267\u884c\u4ed3\u5e93\u6253\u5305\u4ee5\u6c42\u6700\u4f73\u6027\u80fd\u3002\n\u624b\u5de5\u7ef4\u62a4\u53c2\u89c1 \"git help gc\"\u3002\n"
+  },
+  {
+    "args": [
+      "git",
+      "commit",
+      "-m",
+      "Merge runtime binding and Cell feature-space ABI for combined validation"
+    ],
+    "exit_code": 0,
+    "stdout": "[integration/neuron-runtime-cell-abi-20261202-84ee 600809cc4] Merge runtime binding and Cell feature-space ABI for combined validation\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout": "600809cc4f3823edfc8438056a979157e1b44bf5\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "show",
+      "-s",
+      "--format=%P",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout": "4beb35851a31254f42672a6323c1db1200d33d82 e7ce4f83a805a00eb6b9c5aad9490c96a0a199ab\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "fetch",
+      "--filter=blob:none",
+      "--no-tags",
+      "origin",
+      "426dff20ef7f408ce52479b1ec0ddfbc117fb027:refs/remotes/origin/cell-evidence-followup"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "\u6765\u81ea https://github.com/TrillionniumFoundation/hepta-private-ci\n * [\u65b0\u5f15\u7528]              426dff20ef7f408ce52479b1ec0ddfbc117fb027 -> origin/cell-evidence-followup\n"
+  },
+  {
+    "args": [
+      "git",
+      "merge",
+      "--no-commit",
+      "--no-ff",
+      "refs/remotes/origin/cell-evidence-followup"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "\u81ea\u52a8\u5408\u5e76\u8fdb\u5c55\u987a\u5229\uff0c\u6309\u8981\u6c42\u5728\u63d0\u4ea4\u524d\u505c\u6b62\n"
+  },
+  {
+    "args": [
+      "git",
+      "diff",
+      "--cached",
+      "--name-only",
+      "--",
+      "codex-rs"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "commit",
+      "-m",
+      "Merge Cell CI vocabulary and compiler provenance follow-up"
+    ],
+    "exit_code": 0,
+    "stdout": "[integration/neuron-runtime-cell-abi-20261202-84ee d9a599353] Merge Cell CI vocabulary and compiler provenance follow-up\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "stdout": "d9a599353b3194609a2bb21d052762f6a21b0d25\n",
+    "stderr": ""
+  }
+]

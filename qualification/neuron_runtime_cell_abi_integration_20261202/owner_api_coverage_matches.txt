@@ -1,0 +1,73 @@
+codex-rs/hepta-neuron/src/cell_owner.rs:2://! Durable hosts can use CellOwnerJournalV1 or implement the same owner contract.
+codex-rs/hepta-neuron/src/cell_owner.rs:18:pub struct CellPartitionOwnerV1 {
+codex-rs/hepta-neuron/src/cell_owner.rs:24:impl CellPartitionOwnerV1 {
+codex-rs/hepta-neuron/src/cell_owner.rs:268:impl CellStateOwnerV1 for CellPartitionOwnerV1 {
+codex-rs/hepta-neuron/src/cell_journal.rs:25:use crate::cell_owner::CellPartitionOwnerV1;
+codex-rs/hepta-neuron/src/cell_journal.rs:44:pub struct CellOwnerJournalV1<W: AnchorWitnessStore> {
+codex-rs/hepta-neuron/src/cell_journal.rs:48:    owner: CellPartitionOwnerV1,
+codex-rs/hepta-neuron/src/cell_journal.rs:56:impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
+codex-rs/hepta-neuron/src/cell_journal.rs:296:impl<W: AnchorWitnessStore> CellStateOwnerV1 for CellOwnerJournalV1<W> {
+codex-rs/hepta-neuron/src/cell_journal.rs:411:) -> Result<CellPartitionOwnerV1, CellExecutionError> {
+codex-rs/hepta-neuron/src/cell_journal.rs:413:        CellPartitionOwnerV1::new(specs.len(), /*max_receipts_per_partition*/ 4096)?;
+codex-rs/hepta-neuron/src/cell_batch.rs:22:pub trait CellMicrobatchInferenceControlPortV1 {
+codex-rs/hepta-neuron/src/cell_batch.rs:40:pub struct CellBatchQueueV1 {
+codex-rs/hepta-neuron/src/cell_batch.rs:46:impl CellBatchQueueV1 {
+codex-rs/hepta-neuron/src/cell_batch.rs:97:        owner: &mut impl CellStateOwnerV1,
+codex-rs/hepta-neuron/src/cell_batch.rs:98:        model: &mut impl CellMicrobatchInferenceControlPortV1,
+codex-rs/hepta-neuron/src/cell.rs:2://! The sparse kernel and calibration are the same mechanisms as NeuronRuntime.
+codex-rs/hepta-neuron/src/cell.rs:20:pub fn prepare_cell_step(
+codex-rs/hepta-neuron/src/cell.rs:22:    owner: &impl CellStateOwnerV1,
+codex-rs/hepta-neuron/src/cell.rs:155:pub fn enter_cell_step(
+codex-rs/hepta-neuron/src/cell.rs:157:    owner: &impl CellStateOwnerV1,
+codex-rs/hepta-neuron/src/cell.rs:166:    prepare_cell_step(definition, owner, encoder, input, now_micros)
+codex-rs/hepta-neuron/src/cell.rs:301:pub fn commit_cell_step(
+codex-rs/hepta-neuron/src/cell.rs:302:    owner: &mut impl CellStateOwnerV1,
+codex-rs/hepta-neuron/src/cell_inference.rs:62:pub fn infer_cell(
+codex-rs/hepta-neuron/src/cell_inference.rs:64:    owner: &mut impl CellStateOwnerV1,
+codex-rs/hepta-neuron/src/cell_inference.rs:93:    owner: &mut impl CellStateOwnerV1,
+codex-rs/hepta-neuron/src/cell_inference.rs:162:pub fn recover_cell_inference(
+codex-rs/hepta-neuron/src/cell_inference.rs:164:    owner: &impl CellStateOwnerV1,
+codex-rs/hepta-neuron/src/runtime_bound.rs:5:use crate::NeuronRuntimeBindingV2;
+codex-rs/hepta-neuron/src/runtime_bound.rs:9:impl<W: AnchorWitnessStore> NeuronRuntime<W> {
+codex-rs/hepta-neuron/src/runtime_bound.rs:20:        binding: NeuronRuntimeBindingV2,
+codex-rs/hepta-neuron/src/runtime_bound.rs:44:        binding: NeuronRuntimeBindingV2,
+codex-rs/hepta-neuron/src/runtime_bound.rs:83:        binding: NeuronRuntimeBindingV2,
+codex-rs/hepta-neuron/src/runtime_bound.rs:119:        binding: NeuronRuntimeBindingV2,
+codex-rs/hepta-neuron/src/runtime.rs:31:pub struct NeuronRuntime<W: AnchorWitnessStore> {
+codex-rs/hepta-neuron/src/runtime.rs:39:impl<W: AnchorWitnessStore> NeuronRuntime<W> {
+codex-rs/hepta-intelligence/src/neuron_runtime.rs:9:use codex_hepta_neuron::NeuronRuntime;
+codex-rs/hepta-intelligence/src/neuron_runtime.rs:14:pub fn run_neuron_tick_v1<W, M>(
+codex-rs/hepta-intelligence/src/neuron_runtime.rs:15:    runtime: &mut NeuronRuntime<W>,
+codex-rs/hepta-neuron/src/cell_update.rs:68:pub fn propose_cell_update(
+codex-rs/hepta-neuron/src/cell_update.rs:70:    owner: &impl CellStateOwnerV1,
+codex-rs/hepta-neuron/src/lib.rs:60:pub use cell::commit_cell_step;
+codex-rs/hepta-neuron/src/lib.rs:62:pub use cell::enter_cell_step;
+codex-rs/hepta-neuron/src/lib.rs:63:pub use cell::prepare_cell_step;
+codex-rs/hepta-neuron/src/lib.rs:64:pub use cell_batch::CellBatchQueueV1;
+codex-rs/hepta-neuron/src/lib.rs:66:pub use cell_batch::CellMicrobatchInferenceControlPortV1;
+codex-rs/hepta-neuron/src/lib.rs:115:pub use cell_inference::infer_cell;
+codex-rs/hepta-neuron/src/lib.rs:117:pub use cell_inference::recover_cell_inference;
+codex-rs/hepta-neuron/src/lib.rs:119:pub use cell_journal::CellOwnerJournalV1;
+codex-rs/hepta-neuron/src/lib.rs:120:pub use cell_owner::CellPartitionOwnerV1;
+codex-rs/hepta-neuron/src/lib.rs:147:pub use cell_types::CellStateOwnerV1;
+codex-rs/hepta-neuron/src/lib.rs:158:pub use cell_update::propose_cell_update;
+codex-rs/hepta-neuron/src/lib.rs:252:pub use runtime::NeuronRuntime;
+codex-rs/hepta-neuron/src/lib.rs:254:pub use runtime_binding::NeuronRuntimeBindingV2;
+codex-rs/hepta-intelligence/src/lib.rs:128:pub use neuron_runtime::run_neuron_tick_v1;
+codex-rs/hepta-neuron/src/cell_journal_codec.rs:14:use crate::cell_owner::CellPartitionOwnerV1;
+codex-rs/hepta-neuron/src/cell_journal_codec.rs:183:    owner: &mut CellPartitionOwnerV1,
+codex-rs/hepta-neuron/src/protocol.rs:6://! Current witnessed checkpoint publication uses NeuronRuntime's bound export;
+codex-rs/hepta-neuron/src/protocol.rs:456:    binding: &crate::NeuronRuntimeBindingV2,
+codex-rs/hepta-neuron/src/cell_types.rs:291:pub trait CellStateOwnerV1 {
+codex-rs/hepta-neuron/src/runtime_binding.rs:66:pub struct NeuronRuntimeBindingV2 {
+codex-rs/hepta-neuron/src/runtime_binding.rs:72:impl NeuronRuntimeBindingV2 {
+codex-rs/hepta-neuron/src/runtime_binding.rs:122:    pub(crate) binding: NeuronRuntimeBindingV2,
+codex-rs/hepta-neuron/src/runtime_binding.rs:132:        binding: NeuronRuntimeBindingV2,
+codex-rs/hepta-neuron/src/runtime_binding.rs:170:        binding: NeuronRuntimeBindingV2,
+codex-rs/hepta-agentd/src/neuron_runtime.rs:14:use codex_hepta_neuron::NeuronRuntime;
+codex-rs/hepta-agentd/src/neuron_runtime.rs:19:pub struct AgentdNeuronOwner<W, P>
+codex-rs/hepta-agentd/src/neuron_runtime.rs:24:    runtime: NeuronRuntime<W>,
+codex-rs/hepta-agentd/src/neuron_runtime.rs:28:impl<W, P> AgentdNeuronOwner<W, P>
+codex-rs/hepta-agentd/src/neuron_runtime.rs:33:    pub fn new(runtime: NeuronRuntime<W>, inference_control: P) -> Self {
+codex-rs/hepta-agentd/src/neuron_runtime.rs:49:    pub fn runtime(&self) -> &NeuronRuntime<W> {
+codex-rs/hepta-agentd/src/lib.rs:210:pub use neuron_runtime::AgentdNeuronOwner;

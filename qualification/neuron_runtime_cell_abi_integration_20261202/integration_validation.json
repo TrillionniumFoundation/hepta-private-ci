@@ -1,0 +1,94 @@
+{
+  "tested_source": "8e7b11e85bde177a9194f7c1ec477aa0a2d60ea0",
+  "full_result": {
+    "run": 282,
+    "passed": 282,
+    "skipped": 0
+  },
+  "first_full_result": {
+    "run": 282,
+    "passed": 281,
+    "timed_out": 1,
+    "skipped": 0
+  },
+  "recorded_inputs_after_profile_coverage": 167,
+  "jobs": {
+    "first_full": "1a2357674cb-50d7-229c",
+    "targeted_original_gate": "1a2358e0681-50d7-2447",
+    "full_original_gate": "1a2358edc7c-50d7-2461",
+    "required_finish": "1a2359086d9-50d7-2493"
+  },
+  "finish": {
+    "tested_source": "8e7b11e85bde177a9194f7c1ec477aa0a2d60ea0",
+    "source_files": 167,
+    "source_hashes_unchanged": true,
+    "changed_inputs": [],
+    "commands": [
+      {
+        "name": "fix",
+        "command": [
+          "just",
+          "fix",
+          "-p",
+          "codex-hepta-neuron",
+          "--offline"
+        ],
+        "cwd": "/home/qian-qi/neuron-runtime-cell-84ee/codex-rs",
+        "seconds": 17.52331513701938,
+        "exit_code": 0
+      },
+      {
+        "name": "fmt",
+        "command": [
+          "just",
+          "fmt",
+          "--base",
+          "4beb35851a31254f42672a6323c1db1200d33d82"
+        ],
+        "cwd": "/home/qian-qi/neuron-runtime-cell-84ee/codex-rs",
+        "seconds": 4.3690775719005615,
+        "exit_code": 0
+      },
+      {
+        "name": "diff-check",
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "cwd": "/home/qian-qi/neuron-runtime-cell-84ee/codex-rs",
+        "seconds": 0.03883293201215565,
+        "exit_code": 0
+      }
+    ],
+    "tests_after_finish": false,
+    "logs": {
+      "diff-check.stdout.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fmt.stderr.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fix.stderr.log": {
+        "bytes": 1917,
+        "sha256": "ab3eeabb04294d3789d0206592fe2193c6b45d69ca46e2999f7727e2fe1a9287"
+      },
+      "fmt.stdout.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "diff-check.stderr.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "fix.stdout.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "permissions_changed": false,
+  "production_wiring_status": "Cell owner to bound Neuron V2 current canonical export remains an explicit open semantic/lifecycle boundary."
+}
