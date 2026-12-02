@@ -1,14 +1,14 @@
 {
   "schema": "hepta.continuous-audit.checkpoint.v2",
-  "observed_utc": "2026-12-01T23:00:55Z",
+  "observed_utc": "2026-12-02T01:36:27Z",
   "user_time_zone": "Etc/UTC",
-  "prior_checkpoint": "CHECKPOINT_20261201_202851UTC.json",
+  "prior_checkpoint": "CHECKPOINT_20261201_230055UTC.json",
   "current_report": "CURRENT_FINDINGS.zh-CN.md",
   "all_blockers_closed": false,
   "production_activated": false,
   "adoption": false,
   "reward": false,
-  "new_automations_created": false,
+  "new_automations_created": 0,
   "elapsed_20_hours_claimed": false,
   "main_sources": {
     "hepta": "7898157a33d95e552891c40e203448f961e08129",
@@ -1599,8 +1599,13 @@
       "pin_count": 91,
       "old_pin_paths_retained": 84,
       "expected_selected_sources": 568,
-      "expected_source_count_is_native_observation": false,
-      "ordinary_junit_result": "PENDING_INDEPENDENT_ARTIFACT_READBACK",
+      "expected_source_count_is_native_observation": true,
+      "ordinary_junit_result": {
+        "active": 1230,
+        "passed": 1230,
+        "failed": 0,
+        "original_ignored": 18
+      },
       "ordinary_full_job_log_result": {
         "active": 1230,
         "passed": 1230,
@@ -1615,14 +1620,14 @@
         "NOT_REACHED"
       ],
       "parent1_actual_error": "agentd protocol error: agentd rejected request (request_rejected): invalid agentd configuration: context requires a 1..2048 byte query and a 1..4 result limit",
-      "complete_artifact_readback": "IN_PROGRESS_ON_ORIGINAL_SINGLE_DOWNLOAD",
+      "complete_artifact_readback": "COMPLETE_ORIGINAL_READBACK_PASSED",
       "fix_and_final_fmt": "NOT_REACHED",
       "raw_full_job_log": {
         "bytes": 151417,
         "sha256": "3731b1b76d5a3ae19e0d722c66ae45beb1c40d674f4b49357ddf33d59e292c3f",
         "git_blob": "75a96bb625aaeff5987ffd042b2a201fdaf117cb"
       },
-      "repair_scope": "Only a fixture request-limit correction is being prepared; all four parent call sites are being reviewed before the next source epoch. No new native run has been started.",
+      "repair_scope": "D6 source d83 contains context limit8→4 plus history preservation; D6 native failed before all four parents. No old UNKNOWN write replay.",
       "manual_dispatch": false,
       "old_run_retried": false,
       "unknown_write_reissued": false,
@@ -1633,7 +1638,22 @@
         "members": 70,
         "manifested_members": 69
       },
-      "scope": "One failed Linux source epoch, all original execution gates retained. Complete ordinary-package success is supported by the raw job log; the entire four-parent gate is not passed."
+      "scope": "One failed Linux source epoch, all original execution gates retained. Complete ordinary-package success is supported by the raw job log; the entire four-parent gate is not passed.",
+      "readback": {
+        "zip_members": 615,
+        "manifest_files": 612,
+        "selected_sources": 568,
+        "pins": 91,
+        "frozen_identities_unchanged": 49,
+        "only_issuer_executable_bytes_retained": true,
+        "original_reader_failure_history_retained": true
+      },
+      "evidence_integration": {
+        "proposal_blob": "260023b840752507a22b9988801ca8eafd1acd37",
+        "directory": "qualification/dev-native-owner-d5-terminal-20261201-fadf",
+        "scope": "12 evidence files plus the exact original ZIP allowlist append; original root review performed before local outage",
+        "root_review_git_identity": "3fb7f1e52cba29f8b64815ab6b174be76f14ab33"
+      }
     },
     "fresh_cell_edge_science_proposal": {
       "pr": 7918,
@@ -1649,7 +1669,7 @@
       "trainable_outputs_proposed": 3,
       "maximum_fit_calls_proposed": 44,
       "fixed_feature_flat_parity_expected": true,
-      "partition_backend": "NOT_IMPLEMENTED",
+      "partition_backend": "LOCAL_SERIAL_SOURCE_PUBLISHED_7926_NATIVE_NOT_RUN",
       "statistics_scope": "Future paired source-group test requires real independent groups and exchangeability; filled metadata alone cannot establish either.",
       "preparation_zip": {
         "bytes": 207660,
@@ -1773,8 +1793,10 @@
       "fixed_coordinate_and_prior_required_for_simple_statistic_reuse": true,
       "new_numerical_or_speed_experiment": false,
       "partition_bound_inference": "Under original |feature|,|weight|,|bias|<=2^27 and D<=4096, every affine accumulation prefix is bounded by2^51+4096*2^54<2^67 within i128. Original final Q24 range and all binding gates remain necessary.",
-      "partition_backend_implemented": false,
-      "remote_execution_or_speed_proven": false
+      "partition_backend_implemented": "LOCAL_SERIAL_SOURCE_ONLY",
+      "remote_execution_or_speed_proven": false,
+      "partition_backend_native": "NOT_RUN",
+      "mean_loss_regularizer_append": "Under frozen lambda=N*alpha, append requires zzT+alpha*I; reanchoring changes RHS; simple fixed-lambda RLS cannot be relabeled equivalent."
     },
     "native_attempt_denominator_and_recovery_source_findings": {
       "source": "9c9b6809f337415c0511d1b69ef7df42ce6d257b",
@@ -1794,10 +1816,312 @@
         "reconciliation also fails to carry irreversible Lost owner or earlier cancellation/timeout boundary history"
       ],
       "evidence_level": "Exact-source analysis, not a completed native reproduction",
-      "repair_status": "SOURCE_CANDIDATE_IN_PREPARATION",
-      "new_native_tests_run": 0,
+      "repair_status": "D6_SOURCE_PUBLISHED_7923; CORE_CONTROL_PASS; ACTUAL_HISTORY_POSITIVE_FAILED; EXPLICIT_PERSISTENT_MODE_CANDIDATE_UNQUALIFIED",
+      "new_native_tests_run": "D6 complete infer-core55PASS/1originalIgnored, complete ordinary1284PASS/1FAIL/19ignored; scope differs from prior source-only observation",
       "production_core_gate_weakened": false,
       "new_capture_or_replay_authority": false
+    },
+    "dev_native_owner_worker_epoch6": {
+      "product": "d83a9b0b17ac34461506d1a9be552932e09f1033",
+      "product_tree": "ded43164dd27b3996420c4f08a732599d599881c",
+      "product_pr": 7923,
+      "qualifier": "56a97cb539a7d3d8ddc271b6de402f20210c7657",
+      "qualifier_tree": "761dcd46a87ec9a36e45868a254c0fc22dc30193",
+      "qualification_pr": 7925,
+      "run": 46773983623,
+      "attempt": 1,
+      "job": 143094526128,
+      "status": "completed",
+      "conclusion": "failure",
+      "completed_utc": "2026-12-02T00:20:01Z",
+      "ordinary": {
+        "inventory": 1304,
+        "active": 1285,
+        "passed": 1284,
+        "failed": 1,
+        "original_ignored": 19,
+        "nextest_seconds": 124.054,
+        "required": 35,
+        "required_passed": 34,
+        "required_failed": 1
+      },
+      "failed_identity": "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+      "original_error": "Error: \"missing actual thread/read terminal correlation\"",
+      "original_failed_case_duration_seconds": 0.621,
+      "original_history_case_and_rpc_payload": "NOT_RECORDED",
+      "all_four_explicit_parents": "NOT_REACHED",
+      "fix": "NOT_REACHED",
+      "final_fmt": "NOT_REACHED",
+      "infer_core": {
+        "passed": 55,
+        "original_ignored": 1,
+        "new_missing_terminal_usage_assertion": "PASS"
+      },
+      "artifact": {
+        "id": 15556255549,
+        "bytes": 3333392,
+        "sha256": "a3343dd8ad7119bb9d82afa8c5358f8d265c5dfc59fd783cb939795f7a4ac94a",
+        "git_blob": "558eecea1c41ad156199ad2083958b03d7e798bb",
+        "zip_members": 635,
+        "manifest_files": 631,
+        "selected_source_files": 596,
+        "pins": 118,
+        "complete_git_tree_entries": 12788
+      },
+      "first_complete_reader": {
+        "executed": true,
+        "exit_code": 0,
+        "execution_receipt_blob": "9284ec3abb70240c8561e3fd060c5a3bbc53b26a",
+        "reader_blob": "267e66c71719b39c8883ee41ad3a9f3e33da65ba",
+        "original_full_readback_body": {
+          "bytes": 21685,
+          "sha256": "9e61c6e0bd3c22c573441e621830e4812e6cbdeeeb7d117646dc14c0b121b7cd",
+          "git_blob_identity": "db4fbee59a5da4799217c94d1ae1230aba9efcfb",
+          "remote_status": "PENDING_LOCAL_EXECUTOR_RECOVERY"
+        }
+      },
+      "frozen_executables": {
+        "count": 51,
+        "unchanged_after_failed_native": true,
+        "retained_issuer_bytes": 510480,
+        "other_executable_bytes_retained": false,
+        "prebuild_to_inventory_changes": 5,
+        "freeze_time": "after full inventory build"
+      },
+      "outage_recovery": {
+        "original_zip_download_count": 2,
+        "second_download_kind": "explicit same-artifact byte recovery only",
+        "new_native_runs": 0,
+        "original_reader_reruns_during_recovery": 0,
+        "chunk_count": 68,
+        "exact_original_bytes": true
+      },
+      "evidence": {
+        "proposal_blob": "9df5edffbd8fa639a263681350c48f0c582860a4",
+        "directory": "qualification/dev-native-owner-d6-terminal-20261202-fadf",
+        "root_container_review_blob": "db046545b8038d1d38d6d71d435f973ab6369d77",
+        "root_container_review_job": "1a234527e4a-50d7-f98",
+        "root_container_review_exit": 0,
+        "files": 13,
+        "containers": 6,
+        "policy_append_bytes": 270,
+        "default_blob_limit": 512000,
+        "new_status_is_original_readback_body": false
+      },
+      "new_independent_readback": {
+        "job": "1a234574e26-50d7-fbc",
+        "started": "2026-12-02T01:21:06.865377+00:00",
+        "completed": "2026-12-02T01:21:06.999878+00:00",
+        "exit_code": 0,
+        "raw_report_git_blob": "db4fbee59a5da4799217c94d1ae1230aba9efcfb",
+        "raw_execution_git_blob": "9b8417db31b7bd047cfa03b4b38f8e577b5b2f85",
+        "report_bytes_match_preoutage_identity": true,
+        "old_local_file_retrieved": false,
+        "new_native_or_model_executions": 0,
+        "artifact_downloads": 0,
+        "appendix_proposal": "21af3ad4f33b429afd5ce46dfe1ccea78a904749",
+        "original_file_remains_unretrieved": true,
+        "same_raw_report_bytes_now_remotely_available": true
+      }
+    },
+    "native_persistent_history_repair": {
+      "parent": "d83a9b0b17ac34461506d1a9be552932e09f1033",
+      "source_diagnosis": "Default ephemeral=true is incompatible with actual thread/read includeTurns=true; original underlying RPC was not retained.",
+      "ephemeral_thread_read_policy_blob": "b39cd7ef675b96f88451f4f5b0cbb8117685f369",
+      "idle_unloading_delay_seconds": 1800,
+      "immediate_unload_proven": false,
+      "policy_v2": {
+        "manifest_blob": "5ffc0536bc02b5c14d0754bbf550d558295fc7da",
+        "diff_blob": "e61d765392bfa1a7cff41045e95e10a077c4c335",
+        "files": 6,
+        "additions": 329,
+        "deletions": 14,
+        "root_review_blob": "83feb3eff9ddabaec87364d4ceff4e08de3a9300",
+        "peer_review_blob": "206b536a10202429195e406e51fbe8a28a65ae5d",
+        "format": "NOT_RUN",
+        "native": "NOT_RUN"
+      },
+      "next_source_revision": "V3 source reviewed and formatted; request-bound cfg(test) hook, non-test text projection unchanged",
+      "mode_binding": "Default v1/v2 payload identity unchanged; persistent-history domain wraps original digest and same two-key policy used by ThreadStart, before reserve_native.",
+      "fixed_requested_policy": {
+        "features.memories": false,
+        "memories.generate_memories": false
+      },
+      "host_forced_policy_override": "retains original authority",
+      "zero_background_cost_guaranteed": false,
+      "default_fixture_claims": 5,
+      "persistent_fixture_claims": 1,
+      "persistent_fixture_responses": 1,
+      "history_cases": 10,
+      "wrong_turn_control_preserved": true,
+      "history_ack_limit": "Actual exact thread/read required; append-before-deliver can fail without suppressing terminal notification; flush is not fsync.",
+      "new_capture_training_sharing_replay_or_payment_authority": false,
+      "source_pr": 7928,
+      "final_formatted": {
+        "manifest": "5a75d501e1a960e0d2c013f94e5b215aa2863428",
+        "root_review": "1f5aa958b67a864477ffbdfcf211a2c765e14893",
+        "files": 6,
+        "additions": 460,
+        "deletions": 22,
+        "actual_formatter_job": "1a234598213-50d7-fcb",
+        "actual_commands": 18,
+        "all_exit_zero": true,
+        "derived_sparse_only": true,
+        "just": "1.58.0",
+        "python": "3.14.3",
+        "rustfmt_toolchain": "1.96.0",
+        "source_capsule": {
+          "bytes": 430466,
+          "sha256": "a9c1ac890b8154385272325d1fb8b8b4ec4e264e073c916fd8728748598a75a9",
+          "git_blob": "6ef854f1144fd04eea37d9c0cab27f8cd995a630",
+          "members": 123,
+          "manifested": 122
+        },
+        "native": "NOT_RUN"
+      },
+      "source_commit": "6f7fa3e5ff27a125420ae3c39970a15803e88aa9",
+      "source_tree": "fb17f71faeb00cf468557f40ee983ebda5aba99a",
+      "source_ref_readback": "COMPLETE_EXACT_SIX_FILES_TREE_COMMIT_REF_AND_DRAFT_PR"
+    },
+    "provider_turn_snapshot": {
+      "source_pr": 7927,
+      "head": "4b989f6c84347da048b597ee31b80c5296eb597a",
+      "tree": "19d2abeda2d9c23725a2bca924cfbdaf59b33e3b",
+      "sole_parent": "d83a9b0b17ac34461506d1a9be552932e09f1033",
+      "draft": true,
+      "branch": "feat/provider-turn-snapshot-20261202-fadf",
+      "files": 3,
+      "additions": 530,
+      "deletions": 0,
+      "final_remote_readback": "COMPLETE_EXACT_FILES_COMMIT_REF_PR",
+      "source_blobs": [
+        "9bdbb5b410909d73d399bb3d996d459ef6d25fa2",
+        "f516a916e8486e9a85ddf80c89a3905ff2cfd95f",
+        "8dbc79fae6c6fbf29e949f7053e61ad11a497760"
+      ],
+      "original_formatter_commands_passed": 13,
+      "source_byte_recovery": "Exact original complete diff and fixed preimages reproduce all three reviewed/formatted SHA256/Git identities",
+      "native_tests_authored": 6,
+      "native_tests": "NOT_RUN",
+      "scope": "One same-SQLite-transaction exact-thread/turn row projection; Pending and five terminal states; 1..1000 limit with limit+1 refusal; original canonical/hash/index checks reused.",
+      "new_endpoint_or_cell_join": false,
+      "physical_attempt_completeness": false,
+      "authenticated_cost_or_billing": false,
+      "new_authority": false,
+      "max_sequence_semantics": "Diagnostic only; not lineage proof, signature or pagination; row bound is not byte/time bound"
+    },
+    "provider_and_cost_source_audit": {
+      "fixed_sources": [
+        "6d9b4a0b8befbb2a09d0377b0fc9744534a09125",
+        "d83a9b0b17ac34461506d1a9be552932e09f1033"
+      ],
+      "root_raw_sources": 23,
+      "root_complete_file_reads": 21,
+      "root_targeted_large_files": 2,
+      "peer_selected_sources": 42,
+      "all_42_byte_identical_to_d83_claimed": false,
+      "existing_real_channels": [
+        "durable provider intent and terminal SQLite",
+        "SessionTelemetry numeric usage/timing",
+        "opt-in local rollout trace",
+        "TurnCostWorker actual priced backend query"
+      ],
+      "open_boundaries": [
+        "Shadow/detached or failed recording may omit physical calls",
+        "Pending after death is not an automatically persisted terminal",
+        "Trace best effort and possibly incomplete effective context",
+        "No authenticated Cell teacher-attempt set join",
+        "Dropped queues/volatile cache/closed turns limit backend cost coverage",
+        "No capture/training/sharing authority from source availability"
+      ],
+      "root_source_zip": {
+        "bytes": 185151,
+        "git_blob_identity": "b2d115a93ed266a11499ff91ed88b0f59541e364",
+        "status": "LOCAL_ONLY_UNAVAILABLE_NOT_UPLOADED"
+      },
+      "peer_source_zip": {
+        "bytes": 371166,
+        "git_blob_identity": "81e5887555aef221016f7deaeaeab2e2ef7a1bb7",
+        "status": "LOCAL_ONLY_UNAVAILABLE_NOT_UPLOADED"
+      },
+      "new_provider_native_or_model_calls": 0
+    },
+    "test_observation_byte_relation": {
+      "pr": 7924,
+      "head": "3c75761010907cf9121e4e43bf93febed83882fc",
+      "sole_parent": "c9e15507ba63b72b573f05d3ad4be8eeb2daf379",
+      "files": 4,
+      "additions": 447,
+      "pure_controls_passed": 52,
+      "actual_saved_e3_members": 11,
+      "actual_named_outcomes": 46,
+      "fail_to_pass_failed": 10,
+      "pass_to_pass_passed": 36,
+      "untrusted_result": "FAIL",
+      "original_preleading_whitespace_reader_failure_preserved": true,
+      "authenticated_producer": false,
+      "label_truth_verified": false,
+      "costs_verified": false,
+      "new_task_model_training_or_native_execution": false,
+      "authority": "DENY_ALL"
+    },
+    "cell_head_local_partition": {
+      "pr": 7926,
+      "head": "e74adcb76798ae45e5a03ce026c97648ba42367d",
+      "tree": "9d43414c690ff52022acb8257d7011c9e87d0ded",
+      "sole_parent": "e6325ee1040e3ada1a5424e502e4b840edb8b941",
+      "files": 4,
+      "additions": 506,
+      "original_evaluate_byte_identical": true,
+      "implementation": "local serial private i128 partials; K1/2/4<=D; canonical complete unique coverage, one bias and one final Q24 division",
+      "original_formatter_commands_passed": 12,
+      "native_controls_authored": 6,
+      "native": "NOT_RUN",
+      "actual_parallel_or_remote_execution": false,
+      "learning_gain": false,
+      "speed_gain": false,
+      "source_capsule": {
+        "bytes": 103217,
+        "git_blob_identity": "e990def925b628619116c2446727c3e924559069",
+        "status": "LOCAL_ONLY_UNAVAILABLE_NOT_UPLOADED"
+      },
+      "qualifier_v1": {
+        "published": false,
+        "native": "NOT_RUN",
+        "pure_controls_passed": 17,
+        "formatter_commands_passed": 14,
+        "capsule_git_identity": "3f2a77cd98169aa01574be1fce4721170bd2d860",
+        "capsule_bytes": 397823,
+        "status": "LOCAL_ONLY_UNAVAILABLE_NOT_UPLOADED",
+        "budget_issue": "2100s work deadline started after setup can reach beyond 35min job"
+      },
+      "qualifier_v2": {
+        "status": "NEW_EXPLICIT_SOURCE_PREPARATION_FROM_REMOTE_PUBLISHED_INPUTS",
+        "not_recovered_v1": true,
+        "work_seconds_maximum": 1800,
+        "clock_before_setup": true,
+        "job_minutes_unchanged": 35,
+        "prior_controls_transferred": false,
+        "new_controls": "NOT_RUN",
+        "native": "NOT_RUN"
+      }
+    },
+    "related_primary_research": {
+      "papers": [
+        "https://proceedings.mlr.press/v306/penaloza26a.html",
+        "https://arxiv.org/html/2602.04942v3",
+        "https://arxiv.org/html/2606.30406v1",
+        "https://arxiv.org/html/2609.23989v1",
+        "https://arxiv.org/pdf/2607.13332",
+        "https://arxiv.org/html/2604.21428v1"
+      ],
+      "inferences": [
+        "Action-only privileged-information distillation can be defined without private CoT; requires explicit changed objective and real authorized inputs.",
+        "Multiple teachers and routing require matched conditions; stronger arbitrary external teacher need not improve distillation.",
+        "Published decentralized training retains backward and named coordination/authorization roles."
+      ],
+      "hepta_independent_reproduction": false,
+      "all_model_strengths_combined": false
     }
   },
   "chain": {
@@ -2019,14 +2343,14 @@
     }
   ],
   "active_implementation_paths": [
-    "Independently read back the sole failed D5 native run and correct the fixed-source context fixture result limit; audit all four parent call sites before another epoch. Retain every original failure and UNKNOWN.",
-    "Prepare a narrow same-turn reconciliation history repair; preserve observed usage/Lost/cancel/timeout, keep core identity/monotonicity and no-replay/no-fresh-capture gates.",
-    "Build strict complete named-test observation relations beyond the existing unparsed two-declaration adapter; keep owner authentication and scientific admission separate.",
-    "Keep the e3 fixed empty-baseline success and its scoped cgroup/host costs distinct from producer/model/learning truth; preserve e1/e2 failures.",
-    "Implement and test the proposed fair fixed-feature/partition comparisons only after real encoding, producer, cost and untouched evaluation inputs are bound.",
-    "Preserve completed Chain38/doc/clippy scope and existing pause of new Chain native/M12/pressure; no Chain operations in this refresh."
+    "Format and publish explicitly bound persistent-history source after V3 test-hook isolation; then requalify original eight packages/required identities/four exact parents on actual formatted source.",
+    "Qualify #7927 full evidence crate and six SQLite controls; wire existing owner-controlled StateDbHandle read API and then actual Cell teacher-attempt attribution without arbitrary caller paths.",
+    "Prepare an explicit new Neuron qualifier V2 from remotely available sources; absolute work deadline before setup, reserve finalization budget, preserve unavailable V1 artifacts and no transferred controls.",
+    "Preserve D5/D6 original failures, complete recovered raw inputs and explicitly separate any new independent readback from missing original READBACK body.",
+    "Bind real authorized visible conditions, producers, semantic encoder, outcomes and full costs before scientific admission; original20NULL/0samples/DENY_ALL remains.",
+    "Keep Chain new writes/native/M12/pressure/scheduling paused; no alternate execution route or new recurring task."
   ],
-  "coverage_note": "Whole-tree inventories and selected semantic audits/qualified package scopes. D3 ordinary1227 PASS/18 ignored; owner parent failed with bounded stored-row/no-ACK diagnostics. D4 ordinary1229 PASS/1 FAIL/18 ignored; all4 explicit parents not reached. D5 original full job log records ordinary1230 PASS/18 skipped; parent0 PASS, parent1 FAIL at context result-limit validation, parents2/3 NOT_REACHED. Official empty-patch e3 completed one controlled task with exact46 outcomes; model/training/adoption/payment zero. No whole-repository semantic-proof or scientific-closure claim.",
+  "coverage_note": "Whole-tree inventories, selected full-file/function audits and exact qualified package scopes only. D5 original full readback complete. D6 ordinary1284PASS/1FAIL/19ignored; all4parents/fix/fmt NOT_REACHED. #7924 pure byte-relation controls passed; #7926 and #7927 source products published, their new native controls NOT_RUN. No whole-repository semantic-proof, learning gain, independent foundation model or all-blockers-closed claim.",
   "audit_branch_gates": {
     "source": "dba3f8671354c30703cfd79ed17f300254be034c",
     "architecture": {
@@ -2064,7 +2388,7 @@
     "observation_scope": "Historical dba3f gate observations retained; no rerun or new qualification by this report refresh."
   },
   "main_sources_rechecked_during_checkpoint": false,
-  "report_source_base": "80651ee35a42f81bafd6133c25a3eb4e7bbdc75c",
+  "report_source_base": "8bfe6d0e0e24a7c5797cbba9c5efa3180b7261b3",
   "historical_main_sources_readback": {
     "hepta": "7898157a33d95e552891c40e203448f961e08129",
     "chain": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
@@ -2074,21 +2398,50 @@
   },
   "main_sources_refresh_scope": "Prior main observations retain original observation time; this refresh makes no Chain request or write, and does not query either main.",
   "refresh_scientific_scope": {
-    "B01_through_B13": "Overall scientific statuses unchanged; controlled empty-baseline integration advanced, not independent learning/usefulness/foundation-model closure.",
+    "B01_through_B13": "All13 statuses and closure criteria unchanged; source/evidence work advanced without independent scientific closure.",
     "consumed_final": "UNCHANGED_CONSUMED",
     "retention_failure": "UNCHANGED",
     "CG_PCG_speed_claim": "UNCHANGED_SCOPED; no new training experiment",
     "new_model_or_scientific_run_by_report_refresh": false
   },
   "current_evidence_integration": {
-    "D4_directory": "qualification/dev-native-owner-d4-terminal-20261201-fadf",
-    "D4_exact_files": 13,
-    "e3_directory": "qualification/official-empty-patch-e3-success-20261201-fadf",
-    "e3_large_original_saved_once": true,
-    "e3_large_original_duplicated_into_git": false,
-    "allowlist_change": "One exact original D4 ZIP path/sha; default512000 and checker unchanged.",
-    "current_audit_source_tree_entries": 13027,
-    "current_audit_source_tree_truncated": false,
-    "format_scope": "This candidate integration is pending its own original scoped formatter and explicit document checks at checkpoint construction."
+    "prior_integration": {
+      "D4_directory": "qualification/dev-native-owner-d4-terminal-20261201-fadf",
+      "D4_exact_files": 13,
+      "e3_directory": "qualification/official-empty-patch-e3-success-20261201-fadf",
+      "e3_large_original_saved_once": true,
+      "e3_large_original_duplicated_into_git": false,
+      "allowlist_change": "One exact original D4 ZIP path/sha; default512000 and checker unchanged.",
+      "current_audit_source_tree_entries": 13027,
+      "current_audit_source_tree_truncated": false,
+      "format_scope": "This candidate integration is pending its own original scoped formatter and explicit document checks at checkpoint construction."
+    },
+    "D5_directory": "qualification/dev-native-owner-d5-terminal-20261201-fadf",
+    "D6_directory": "qualification/dev-native-owner-d6-terminal-20261202-fadf",
+    "D5_files_without_policy": 12,
+    "D6_files_without_policy": 12,
+    "policy": "Exact D5 and D6 original ZIP paths appended to preserved prior allowlist; default512000 and checker unchanged.",
+    "old_checkpoint_exact_archive": "CHECKPOINT_20261201_230055UTC.json",
+    "old_ledger_exact_archive": "BLOCKERS_20261201_120046UTC.json",
+    "new_current_report": "Authored explicitly from exact remote8bfe base after local outage; not a claimed byte restoration of inaccessible intermediate report.",
+    "root_container_review": "db046545b8038d1d38d6d71d435f973ab6369d77",
+    "pending_local_only_artifacts": [
+      "provider source audit two raw ZIPs",
+      "Neuron source and V1 qualifier preparation ZIPs",
+      "pre-outage intermediate audit refresh"
+    ],
+    "owning_formatter_and_blob_gate": "Preparation results will be recorded outside these frozen input documents; no pre-execution success is asserted here.",
+    "new_native_or_model_execution_by_report_refresh": false,
+    "D6_new_readback_appendix_files": 4,
+    "old_D6_READBACK_file": "Original file remains unretrieved; byte-identical report body now available from a separately recorded NEW independent execution.",
+    "preparation_capsule": "qualification/decentralized-training-audit-20261201-fadf/refresh-source-20261202-fadf/PREPARATION.zip"
+  },
+  "local_executor_outage": {
+    "status": "UNAVAILABLE",
+    "reason": "exec-server transport disconnected; failed to resume exec-server session: recovery timed out after45s",
+    "approval_rejection": false,
+    "original_configured_mac_source_preparation_available": true,
+    "github_available": true,
+    "chain_pause_changed": false
   }
 }
