@@ -1,0 +1,94 @@
+{
+  "schema": "hepta.confidence-gauge.native-old128-qualification.v1",
+  "status": "FROZEN_BEFORE_FIRST_PRIVATE_NATIVE_MODEL_FORWARD",
+  "runtime_source_commit": "08c930228e141cbe92ed07a985ce25b303ced11d",
+  "runtime_source_tree": "8832c522a7c3aa4dcc8f01c24c95eb36a1aa3381",
+  "binary_sha256": "081a696d4ac1de0ffbe8e44103385c08a5bce1b780824b64d11ab5803f38f867",
+  "binary_bytes": 488728232,
+  "implementation_sha256": "45b33f3dbdb02e7b86f2f3d1a841aa7e954eaf4d19f72483b58d30de15c17639",
+  "runtime_receipt_sha256": "8e5d020da89309dddb7b544b93f1369fab63a7bc4559cb8a39e6d2b90f272e4e",
+  "inputs": {
+    "archive_sha256": "5466a067bad6f75bbbf8e877461b56632fbcaffe6fa2af9dd3248842428e2dca",
+    "archive_bytes": 52410014,
+    "KEEP_gzip_sha256": "b412cd6743563caaa57d66399c46afdd7394bfd4fe4c964a84e221b3c23ffd24",
+    "KEEP_raw_sha256": "56f1440b6ac62ed8c35edbeabfff7503e8aab4c5d739f9dc1487f6845890e437",
+    "B_gzip_sha256": "3de3297c4a9832235d278f8394694c3ecec8cbc5e7023695af7b189955b339f1",
+    "B_manifest_sha256": "3f60d651b96ea6b828bea6c4e606ea789f037a42f4227749c3b5fcf7377dbb15",
+    "gauge_packet_sha256": "bf1e8e1b99529860f13e828602b611c5e266c073de2c9abd443c0f8bb74316eb",
+    "provenance_sha256": "069aadf2305eb07af69c955e902977fcd7336446c0f44fa137dfef87f60c97fa"
+  },
+  "domain": {
+    "worlds": 128,
+    "archived_complete_states": 59256,
+    "new_worlds": 0,
+    "fresh512_accessed": false
+  },
+  "maximum_update_l2_norm": 0.5,
+  "declared_edit_cost": 0,
+  "minimum_net_gain": 9.5367431640625e-7,
+  "layout": "Base original 4324 F64 words immutable. Neutral tail49 copies original B weights [4272,4320) and b2[3] at4323. Candidate changes only actual differing tail words; exact independent squared tail norm<=0.5^2. This is not the original four-head joint-radius certificate.",
+  "container": "Canonical sorted-key compact UTF8 JSON; metadata string values only; space-pad header to8;u64LE headerlen;F64[4373] network.gauge.f64 payload34984B. Header carries original JSON/SHA,base overlay SHA,layout_version,arithmetic profile,schema exactly. The native handler reconstructs every byte.",
+  "public_inputs": "Extract and bind the literal top-level public JSON substring from each authenticated archived graph. Preserve original and B-candidate checkpoint JSON raw text. No external State graph, features, scores or PASS sent to native code.",
+  "sequence": [
+    "128 ordered single-world audit Plan requests; every world attempted despite earlier word mismatch",
+    "one pooled128 raw_plan Plan",
+    "one pooled128 normalized guard Roundtrip with a single candidate and inverse pair"
+  ],
+  "independence": "Strict historical NumPy word/state/action parity is reported separately. A mismatch does not replace expected arrays or silently skip raw_plan/normalized roundtrip. Current-native quality comes from its internally generated original/new actual actions and current declared law, not archived value transfer.",
+  "comparison": {
+    "join": "Semantic complete State fields, with all represented numeric values keyed by F64 bits; integers must be exactly representable, bool/null kept distinct. Native serde State byte-key SHA separately checked. No assumption that Python JSON serialization equals serde JSON.",
+    "fields": [
+      "hidden49 including bias1",
+      "old4 logits",
+      "newB logit from archived B-only NPZ",
+      "baseline6 scores",
+      "actual gauge6 scores",
+      "Cold,Cnew,d",
+      "oldB belief"
+    ],
+    "new_B_belief": "Raw newB belief words were not separately archived. Report actual exported word and check its exact terminal arithmetic, but do not claim an archive word comparison for this field.",
+    "counts": "Complete word counts, numeric counts, signed-zero counts, ULP/absolute maxima and bounded examples. Keep action parity and semantic state coverage separate. Native all-row first-index argmax and independent Fraction-to-F64 gauge recomposition checked.",
+    "all_worlds": "Full audit evidence retained even when early word differences exist. Native value guards may fail early according to their frozen implementation; report their actual checked-cohort fields honestly.",
+    "no_new_baseline": "Do not regenerate historical expected words using native arithmetic."
+  },
+  "artifact_gate": "Independently find the actual owner-created candidate and inverse in this isolated state directory and compare their complete bytes to deterministic expected payloads/header. Verify original4324 workspace file and every input file remain unchanged. Native inverse returns neutral4373, with base4324 separately authenticated. No input builder is called native creation.",
+  "neutrality": "Existing source-level theorem and native degenerate fixtures cover old=newB,d=+0. Q=-0 may become+0; numeric actions/values stay equal. No extra actual-cohort neutral zero-patch roundtrip is performed or claimed.",
+  "cost": {
+    "audit_decision_calls": "Every exported native row actually computes one base body/old4-head program and one appended head; absorbing post-action states are not separately evaluated. Logical calls are not measured utility cost.",
+    "normalized_expected_visits": "For this fixed normalized probability law, N(s)=1+sum P*N(child) for continuation, N(s)=1 for terminal decisions;1<=N<=7. No point estimate or full expected-visit DP is claimed in this first qualification.",
+    "raw_visits": "For exact state-joined worlds, archived raw p recurrences yield weighted occupancy only, explicitly not normalized probability expectation.",
+    "body_cost": "If all native continuation choices are retained, the original/candidate expected decision visits match, so common body cost cancels. Then any strictly positive appended-head cost makes an exact zero-gross-gain root net-negative. Otherwise body-cost visit differences remain an additional unpriced term.",
+    "claim": "declared_edit_cost0 exposes gross-policy improvement only; no all-state net NI or independently calibrated NDU cost."
+  },
+  "resources": {
+    "python": "/usr/bin/python3",
+    "numpy": "2.3.5",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 2147483648,
+    "self_and_children_cpu_seconds": 600,
+    "wall_seconds": 1200,
+    "supervisor_seconds": 1500,
+    "child_timeout_seconds": 180,
+    "native_internal_deadline_seconds": 30,
+    "max_requests": 130,
+    "max_roundtrip_pairs": 1,
+    "max_audit_output_bytes_each": 67108864,
+    "threads": {
+      "OMP_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1,
+      "MKL_NUM_THREADS": 1,
+      "NUMEXPR_NUM_THREADS": 1
+    }
+  },
+  "failures": "Each native attempt retains stdout/stderr, request/binary SHA, actual child CPU/wall, returncode and error. No automatic retry or fresh run after scientific outcome. A process kill does not claim completed compensation. Existing scoped76 tests are not full128 performance evidence; the30s native deadline stays unchanged.",
+  "limitations": [
+    "Actual target is the new 4373-word/five-head profile, not an ordinary4324 checkpoint edit.",
+    "The archived128 worlds are disclosed development data; fresh512 is untouched.",
+    "Current native binary and ROG glibc/libm differ from the old NumPy reduction/transcendental program; exact parity is an empirical gate, not assumed.",
+    "The original terminal utility is antisymmetric plus/minus(2posterior-1), with zero STOP and continuation-only fees. Its maximum terminal reward is nonnegative, so old STOP0 count alone is not evidence of a weight defect and does not test a transaction-cost no-trade band.",
+    "Normalized-law guarantees concern fixed stored T/C and represented fees, not market calibration or live trading.",
+    "External neutral container creation and process-crash recovery are separate remaining capabilities.",
+    "No full NDU net-value claim without measured extra-head cost and a valid accounting law."
+  ],
+  "parent_approval": "Root approved independent native raw_plan and normalized pooled roundtrip even when historical strict-word parity fails; runtime owner controls and one candidate/inverse pair remain mandatory."
+}
