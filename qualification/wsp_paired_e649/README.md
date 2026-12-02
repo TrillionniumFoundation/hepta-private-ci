@@ -12,9 +12,15 @@ All 488 raw tensors were checked; only the published two tensors changed,
 affecting 130188 BF16 entries. The MLX adapter preserves raw BF16 norm offsets.
 It binds every loaded language tensor and all config/tokenizer assets.
 
-## Current experiment
+## Stopped experiment
 
-The formal run is a 24-hour, fixed 2 MATH pairs : 1 IFEval pair prefix.
+The user directed this experiment to stop on 2026-12-02. The durable process
+confirmed cancellation with exit code -15 at 11:50:25.940 UTC. Do not resume
+this campaign. Active derivation, small discriminating experiments and code
+improvements are the requested work; a long inference run is not a substitute.
+
+The original formal run had a 24-hour budget and a fixed
+2 MATH pairs : 1 IFEval pair prefix.
 Its complete *future* matrix is 500*4*2 + 541*1*2 = 5082 generations.
 The full matrix is not admitted to run unbounded.
 
@@ -23,8 +29,23 @@ The full matrix is not admitted to run unbounded.
 - Durable job: 1a234c416a2-50d7-1617
 - Budget: 2026-12-02 03:19:56.413 UTC to 2026-12-03 03:19:56.413 UTC.
 - Frozen manifest: 4694c055f16298df3a4b81da659824bd5b2e781761d174137f07efc9ecd0cd52
-- Status at publication: started; first load and durable tokens observed.
+- Current status: cancelled at user direction; 76 attempts, 75 completed
+  generations, 37 complete pairs and one incomplete pair.
 - Final efficacy and retained-ability gates remain open.
+
+The [stop observation](evidence/user_stopped_20261202_17dd.json) retains the
+read-only report and confirms that all 49 frozen source files still matched.
+The completed prefix has 25 MATH pairs (parent 3/25, candidate 9/25) and
+12 IFEval pairs (parent 3/12, candidate 9/12). The remaining incomplete MATH
+pair has only its candidate arm complete; it is not included in paired scores.
+All attempts consumed at least 1,686,725 generated tokens and 30,284.498 seconds
+of generation wall time. These costs are retained, including failed or
+interrupted work. They do not establish an advantage over BP training.
+
+These scores describe a small stopped prefix, with possible runtime and
+difficulty selection effects. They do not close the full-matrix evaluation,
+retention, Hepta learning, cross-user transfer, or useful-work gates. The
+original source, protocol, first heartbeat and incomplete journals are preserved.
 
 The two-question GSM8K TRAIN pilot completed 80344 tokens in 1431.55 seconds.
 Parent samples each hit 32768 tokens (577.40 and 604.57 seconds); edited samples
@@ -73,18 +94,16 @@ A different host gets a new runtime identity. The complete model/data hashes
 and resolved IFEval constraints must still match. Original wheel hashes are
 reference evidence; the new pip report records that host's actual install.
 
-On the admitted existing host, resume only the existing output and deadline:
+The cancelled host workspace remains available for read-only reporting:
 
 ~~~sh
-runtime-venv/bin/python -u code/run.py data/stage1.jsonl campaign/stage1-24h --kind formal --max-tokens 32768 --replicates 4 --block-size 1 --schedule 2math1ifeval --max-hours 24 --pair-guard-seconds 2400
 runtime-venv/bin/python code/report.py campaign/stage1-24h
 ~~~
 
-Use --freeze-only with the same arguments before starting a new campaign.
-Do not regenerate admission files, edit source/configs or change environment
-packages after freezing; doing so intentionally fails identity verification.
-A completed sample is reused only after raw-hash checks. An interrupted sample
-keeps its journal and receives a new attempt under the original deadline.
+A future bounded evaluation would require a separate question, budget and
+admission. Do not regenerate admission files, edit frozen source/configs,
+change environment packages, or restart this stopped campaign. Its interrupted
+sample and cost remain part of the evidence.
 
 ## Evidence and limits
 
