@@ -20,13 +20,13 @@
     "structural_manifest_sha256": "2e2bc632d6016d63ebc4f366858c44c7856f57ea5e8967f8073ff7410dee17ed"
   },
   "safe_family": "Every actual selected action has exact raw A_KEEP(s,a)>=0 under the previously sealed complete DAG. This is a sufficient inner family of full policy-delta noninferiority; it does not include negative one-step advantage compensated later.",
-  "fixed_actions": "For each state retain every legal Q action and only the true first-index winning fixed STOP/terminal4/terminal5 action. All 59,256 states are individually represented; no reliance on native/group determinism.",
+  "fixed_actions": "For each state retain every legal Q action and only the true first-index winning fixed STOP/terminal4/terminal5 action. All 59,256 states are individually represented; no reliance on native/group determinism. The implementation asserts that STOP/terminal4/terminal5 are all legal at every input state before computing their maximum.",
   "union": "For each nontrivial state, allow any safe effective action as a witness. One binary per safe witness only when >1 safe witness; sum selectors=1. If exactly one safe witness, it is used without a binary. If every effective action is safe, no ranking constraint is necessary. Every unsafe effective action is dominated by the selected safe witness in the outer inequalities.",
   "affine": "Q score is sum of exact supplied H49 words times Q49 words, fixed scores are the actual archived fixed-B F64 terminal words or STOP=0.",
   "rounding": {
     "epsilon": "2^-30 per Q score, 0 for the fixed stored scores",
     "admission": "Exact gamma100 bound, including a 100*(1+gamma100)*2^-1074 underflow term, over all outward Q coordinate-box words. RN-even asserted with fegetround()==0. Original strict_scores is sum of 49 products; no BLAS is used.",
-    "coordinate_box": "Let R^2=sum(Q0^2)/4-sum((Bfixed-B0)^2) exactly. R_up is a checked outward sqrt. Bounds are outward binary64 of exact q0\u00b1R_up. Rcap is the exact maximum actual bound displacement.",
+    "coordinate_box": "Let R^2=sum(Q0^2)/4-sum((Bfixed-B0)^2) exactly. R_up is a checked outward sqrt. Bounds are outward binary64 of exact q0±R_up. Rcap is the exact maximum actual bound displacement.",
     "score_intervals": "For each Q action L=Fraction(captured_old_Q)-epsilon-Rcap*sum(abs(Fraction(H))); U=Fraction(captured_old_Q)+epsilon+same spread. Every fixed score has L=U=its exact F64 word. Existing authenticated old strict-score reconstruction is an input premise and is checked again after a finite candidate.",
     "ranking": "t_j-t_i <= eps_i+eps_j + M*(1-z_i). Choose M_up=smallest F64 >= max(0,U_j-L_i-eps_i-eps_j). In the assembled row, coefficient of z is that exact M_up word; RHS is rounded upward from exact epssum+M_up-(fixed_const_j-fixed_const_i). No strict tie is certified by this relaxation.",
     "final_ties": "Actual F64 first legal index argmax is authoritative. A single unsafe actual winner rejects the proposal."
@@ -73,7 +73,7 @@
     "binary_sha256": "a436a1ed370794b3a49e63c27cda87ebe7af5fc1fc76f90e89c6e07d3df2a3d4",
     "scope": "Research score-input verifier; this does not claim current native checkpoint-handler execution."
   },
-  "cost": "Record construction/solver/whole-forward/raw DP/normalized-child costs separately. Same four-head model shape adds no logical head, but no measured CPU-to-NDU utility conversion or all-state net gain is claimed.",
+  "cost": "Record construction/solver/whole-forward/raw DP/normalized-child costs separately. Same four-head model shape adds no logical head, but no measured CPU-to-NDU utility conversion or all-state net gain is claimed. The resource clock starts immediately before NumPy/SciPy imports; their CPU/wall and input preparation are separately recorded. Interpreter startup and earlier standard-library imports are explicitly excluded. Native subprocess attempts persist partial output and measured child CPU in a finally block, including timeout and errors.",
   "new_worlds": 0,
   "fresh512_accessed": false,
   "training_steps": 0,

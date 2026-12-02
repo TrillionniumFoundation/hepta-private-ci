@@ -177,15 +177,33 @@ def run(root, out, protocol, problem, candidate, budget):
     usage0 = resource.getrusage(resource.RUSAGE_CHILDREN)
     wall_before = time.monotonic()
     counts["normalized_native_calls"] += 1
-    completed = subprocess.run(command, capture_output=True, timeout=180)
-    usage1 = resource.getrusage(resource.RUSAGE_CHILDREN)
-    (out / "NORMALIZED.stdout").write_bytes(completed.stdout)
-    (out / "NORMALIZED.stderr").write_bytes(completed.stderr)
-    native_receipt = {"returncode": completed.returncode,
-                      "cpu_seconds": usage1.ru_utime + usage1.ru_stime - usage0.ru_utime - usage0.ru_stime,
-                      "wall_seconds": time.monotonic() - wall_before,
-                      "output_sha256": sha(output_path.read_bytes()) if output_path.exists() else None}
-    write(out / "NORMALIZED_RECEIPT.json", native_receipt)
+    completed = None
+    partial_stdout, partial_stderr, child_error = b"", b"", None
+    try:
+        completed = subprocess.run(command, capture_output=True, timeout=180)
+    except subprocess.TimeoutExpired as error:
+        partial_stdout, partial_stderr = error.stdout or b"", error.stderr or b""
+        child_error = {"kind": "TimeoutExpired", "timeout_seconds": error.timeout}
+        raise
+    except BaseException as error:
+        child_error = {"kind": type(error).__name__, "message": str(error)}
+        raise
+    finally:
+        usage1 = resource.getrusage(resource.RUSAGE_CHILDREN)
+        stdout = completed.stdout if completed is not None else partial_stdout
+        stderr = completed.stderr if completed is not None else partial_stderr
+        (out / "NORMALIZED.stdout").write_bytes(stdout)
+        (out / "NORMALIZED.stderr").write_bytes(stderr)
+        native_receipt = {"requested_calls": 1,
+                          "returncode": completed.returncode if completed is not None else None,
+                          "error": child_error,
+                          "cpu_seconds": usage1.ru_utime + usage1.ru_stime - usage0.ru_utime - usage0.ru_stime,
+                          "wall_seconds": time.monotonic() - wall_before,
+                          "stdout_bytes": len(stdout), "stderr_bytes": len(stderr),
+                          "stdout_sha256": sha(stdout), "stderr_sha256": sha(stderr),
+                          "output_sha256": sha(output_path.read_bytes()) if output_path.exists() else None,
+                          "output_may_be_partial": completed is None or completed.returncode != 0}
+        write(out / "NORMALIZED_RECEIPT.json", native_receipt)
     assert completed.returncode == 0
     normalized, action_checks = [], 0
     with zipfile.ZipFile(problem["archive_path"]) as archive, output_path.open("rb") as stream:

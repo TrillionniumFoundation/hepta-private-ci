@@ -21,10 +21,18 @@ import traceback
 import warnings
 import zipfile
 
+_import_usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+IMPORT_TOTAL_CPU0 = time.process_time() + _import_usage.ru_utime + _import_usage.ru_stime
+IMPORT_WALL0 = time.monotonic()
+
 import numpy as np
 import scipy
 from scipy import sparse
 from scipy.optimize import Bounds, LinearConstraint, milp
+
+_import_usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+IMPORT_CPU_SECONDS = time.process_time() + _import_usage.ru_utime + _import_usage.ru_stime - IMPORT_TOTAL_CPU0
+IMPORT_WALL_SECONDS = time.monotonic() - IMPORT_WALL0
 
 EPS = F(1, 2**30)
 TAU = F(1, 2**20)
@@ -135,6 +143,7 @@ def prepare_inputs(root, out, protocol, budget):
                 e = arrays["effective"].copy()
             n = len(graph["states"])
             masks = np.asarray([sum(1 << a for a, yes in enumerate(row) if yes) for row in graph["masks"]], dtype=np.uint8)
+            assert np.all((masks & 49) == 49), "All fixed STOP/terminal actions must be legal"
             fixed_choice = np.asarray([max((0, 4, 5), key=lambda a: (0. if a == 0 else row[a - 4], -a)) for row in terminals])
             expect_effective = (masks & 14) | np.left_shift(np.uint8(1), fixed_choice.astype(np.uint8))
             assert np.array_equal(e, expect_effective)
@@ -317,9 +326,7 @@ def construct(problem, out, protocol, budget):
 
 
 def run(root):
-    child = resource.getrusage(resource.RUSAGE_CHILDREN)
-    cpu0 = time.process_time() + child.ru_utime + child.ru_stime
-    wall0 = time.monotonic()
+    cpu0, wall0 = IMPORT_TOTAL_CPU0, IMPORT_WALL0
     out = root / "result"
     out.mkdir(exist_ok=False)
     phase = "admission"
@@ -346,7 +353,17 @@ def run(root):
         write(out / "EXECUTION_INTENT.json", {"source_commit": seal["commit"], "protocol_sha256": sha((root / "PROTOCOL.json").read_bytes()),
               "maximum_solver_calls": 1, "options": protocol["solver_options"], "new_worlds": 0, "fresh512_accessed": False})
         phase = "authenticated_inputs"
-        problem = prepare_inputs(root, out, protocol, budget)
+        input_cpu0, input_wall0 = time.process_time(), time.monotonic()
+        input_complete = False
+        try:
+            problem = prepare_inputs(root, out, protocol, budget)
+            input_complete = True
+        finally:
+            write(out / "INPUT_PREPARATION_RECEIPT.json", {
+                "completed": input_complete,
+                "cpu_seconds": time.process_time() - input_cpu0,
+                "wall_seconds": time.monotonic() - input_wall0,
+                "solver_calls": 0, "model_forward_calls": 0})
         phase = "bounded_numeric_array_construction"
         construction0 = time.process_time()
         c, integrality, bounds, constraints, construction = construct(problem, out, protocol, budget)
@@ -419,7 +436,10 @@ def run(root):
         final.update({"phase": phase, "solver_calls": calls, "solver": proposal_summary,
                       "new_worlds": 0, "fresh512_accessed": False, "second_endpoint": False,
                       "global_infeasibility_proven": False, "production_adoption": False,
-                      "cpu_seconds": elapsed_cpu(cpu0), "wall_seconds": time.monotonic() - wall0})
+                      "cpu_seconds": elapsed_cpu(cpu0), "wall_seconds": time.monotonic() - wall0,
+                      "numpy_scipy_import_cpu_seconds": IMPORT_CPU_SECONDS,
+                      "numpy_scipy_import_wall_seconds": IMPORT_WALL_SECONDS,
+                      "timing_scope": "From immediately before NumPy/SciPy imports; interpreter startup and earlier stdlib imports excluded."})
         write(out / "RESULT.json", final)
         manifest = {str(p.relative_to(out)): {"bytes": p.stat().st_size, "sha256": sha(p.read_bytes())}
                     for p in sorted(out.rglob("*")) if p.is_file()}
