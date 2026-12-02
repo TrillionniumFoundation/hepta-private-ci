@@ -1,0 +1,35 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/home/qian-qi/hepta-circuit-runtime-17dd-source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling proc-macro2 v1.0.106
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+   Compiling quote v1.0.45
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+   Compiling serde_core v1.0.229
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+   Compiling syn v3.0.3
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.154` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+   Compiling memchr v2.8.1
+   Compiling serde_derive v1.0.229
+   Compiling codex-hepta-types v0.0.0 (/home/qian-qi/hepta-circuit-runtime-17dd-source/codex-rs/hepta-types)
+   Compiling codex-hepta-infer-core v0.0.0 (/home/qian-qi/hepta-circuit-runtime-17dd-source/codex-rs/hepta-infer-core)
+   Compiling codex-hepta-neuron v0.0.0 (/home/qian-qi/hepta-circuit-runtime-17dd-source/codex-rs/hepta-neuron)
+    Finished `test` profile [unoptimized] target(s) in 20.79s
+────────────
+ Nextest run ID e4798d37-3b00-490c-8a21-caeaf62045ea with nextest profile: local
+    Starting 5 tests across 1 binary (287 tests skipped)
+        PASS [   0.009s] (1/5) codex-hepta-neuron cell_action_head::tests::cold_load_rejects_wrong_artifact_owner_generation_and_schema_without_work
+        PASS [   0.010s] (2/5) codex-hepta-neuron cell_action_head::tests::cold_dense_readout_preserves_typed_channels_and_candidate_order_binding
+        PASS [   0.008s] (3/5) codex-hepta-neuron cell_action_head::tests::indeterminate_dispatch_fences_reuse_and_preserves_exact_original_readback
+        PASS [   0.012s] (4/5) codex-hepta-neuron cell_action_head::tests::failed_forward_and_head_attempts_remain_readable_with_actual_costs
+        PASS [   0.007s] (5/5) codex-hepta-neuron cell_action_head::tests::malformed_frozen_requests_refuse_before_encoder_work
+────────────
+     Summary [   0.031s] 5 tests run: 5 passed, 287 skipped

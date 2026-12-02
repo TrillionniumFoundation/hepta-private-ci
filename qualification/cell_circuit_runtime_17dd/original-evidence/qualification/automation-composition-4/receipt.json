@@ -1,0 +1,142 @@
+{
+  "base": "976a066054d7ced46319d8a3d60373b250a46859",
+  "integrated_parent": "2ccb6f6003c828fb0766282a0460252b4c0e22da",
+  "input_archive_sha256": "45d76bfc59b27816de699a1cf1095690941a1f62d715d25ff10d38201f25a994",
+  "results": [
+    {
+      "name": "pretest-fmt",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 2007947437
+    },
+    {
+      "name": "circuit-tests",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-automation",
+        "--offline",
+        "--test-threads",
+        "2",
+        "-E",
+        "binary(circuit_v2) or test(circuit_v2)"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 18523609073
+    }
+  ],
+  "materialized_files": 10494,
+  "source_manifest_sha256": "99ed0474dac4a606deff292a0bdeeffcd10603d82ccd46a1cb7c533d16b79b88",
+  "source_unchanged": true,
+  "changed_source_files": [],
+  "changed_file_sizes": {
+    "codex-rs/hepta-agentd/src/cell_circuit_evidence.rs": {
+      "bytes": 9688,
+      "lines": 244
+    },
+    "codex-rs/hepta-agentd/src/cell_circuit_evidence_codec.rs": {
+      "bytes": 6849,
+      "lines": 182
+    },
+    "codex-rs/hepta-agentd/src/cell_circuit_evidence_failure.rs": {
+      "bytes": 4870,
+      "lines": 100
+    },
+    "codex-rs/hepta-agentd/src/cell_circuit_evidence_tests.rs": {
+      "bytes": 11904,
+      "lines": 341
+    },
+    "codex-rs/hepta-agentd/src/cell_circuit_execution.rs": {
+      "bytes": 21836,
+      "lines": 484
+    },
+    "codex-rs/hepta-agentd/src/cell_circuit_plan.rs": {
+      "bytes": 7825,
+      "lines": 197
+    },
+    "codex-rs/hepta-agentd/src/cell_circuit_runtime.rs": {
+      "bytes": 10628,
+      "lines": 306
+    },
+    "codex-rs/hepta-agentd/src/cell_circuit_runtime_tests.rs": {
+      "bytes": 11775,
+      "lines": 335
+    },
+    "codex-rs/hepta-agentd/src/cell_circuit_runtime_tests_support.rs": {
+      "bytes": 13388,
+      "lines": 402
+    },
+    "codex-rs/hepta-agentd/src/cell_evidence_runtime_tests.rs": {
+      "bytes": 13961,
+      "lines": 406
+    },
+    "codex-rs/hepta-agentd/src/config.rs": {
+      "bytes": 25869,
+      "lines": 666
+    },
+    "codex-rs/hepta-agentd/src/lib.rs": {
+      "bytes": 14755,
+      "lines": 291
+    },
+    "codex-rs/hepta-agentd/src/runtime.rs": {
+      "bytes": 22632,
+      "lines": 589
+    },
+    "codex-rs/hepta-automation/migrations/0023_circuit_computations_v2.sql": {
+      "bytes": 2889,
+      "lines": 53
+    },
+    "codex-rs/hepta-automation/src/circuit_v2.rs": {
+      "bytes": 72125,
+      "lines": 1902
+    },
+    "codex-rs/hepta-automation/src/circuit_v2_computation.rs": {
+      "bytes": 16268,
+      "lines": 397
+    },
+    "codex-rs/hepta-automation/src/circuit_v2_computation_tests.rs": {
+      "bytes": 18051,
+      "lines": 549
+    },
+    "codex-rs/hepta-automation/src/circuit_v2_recovery.rs": {
+      "bytes": 6439,
+      "lines": 151
+    },
+    "codex-rs/hepta-automation/src/lib.rs": {
+      "bytes": 8465,
+      "lines": 191
+    },
+    "codex-rs/hepta-automation/tests/circuit_v2.rs": {
+      "bytes": 15349,
+      "lines": 442
+    },
+    "codex-rs/hepta-automation/tests/circuit_v2/clock_tests.rs": {
+      "bytes": 8583,
+      "lines": 234
+    },
+    "codex-rs/hepta-automation/tests/circuit_v2/recovery_tests.rs": {
+      "bytes": 7200,
+      "lines": 232
+    },
+    "codex-rs/hepta-neuron/src/cell_action_head.rs": {
+      "bytes": 10425,
+      "lines": 281
+    },
+    "codex-rs/hepta-neuron/src/cell_action_head_tests.rs": {
+      "bytes": 9445,
+      "lines": 271
+    },
+    "codex-rs/hepta-neuron/src/cell_journal_export.rs": {
+      "bytes": 4408,
+      "lines": 99
+    },
+    "codex-rs/hepta-neuron/src/lib.rs": {
+      "bytes": 17912,
+      "lines": 469
+    }
+  }
+}

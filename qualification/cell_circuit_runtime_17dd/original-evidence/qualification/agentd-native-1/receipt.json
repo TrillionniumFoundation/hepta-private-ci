@@ -1,0 +1,74 @@
+{
+  "base": "976a066054d7ced46319d8a3d60373b250a46859",
+  "integrated_parent": "8d3fb671ee2bb02bc03867eff80a2c230deda916",
+  "input_archive_sha256": "9fcb528718149dd0ec1452b649e0979e07a711ccc741d72a7a237ab2091ee281",
+  "external_fixture_source": "84f3e4eba54ebab638a38d994242aa46b95adbf6",
+  "external_fixture_recompiled": false,
+  "external_dependency_hashes": {
+    "/tmp/codex-package/rusty-v8-150.4.0-x86_64-unknown-linux-gnu/librusty_v8_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.a.gz": "a35c75d1f26e6a983885a45b33490a4ebe54f05050568b32b89cfb421b30b583",
+    "/tmp/codex-package/rusty-v8-150.4.0-x86_64-unknown-linux-gnu/src_binding_ptrcomp_sandbox_release_x86_64-unknown-linux-gnu.rs": "7727826ae479bdb645e807239fb12d1f8e2e23de7a6cf16f5ee592690d1d8506",
+    "/home/qian-qi/node-maint-v8-source-target-84ee/debug/codex": "278e603f3eb0cb80ec799229ce40595d1b05cdbc8960ae7e4be76827a86a5683"
+  },
+  "build_jobs": 2,
+  "results": [
+    {
+      "name": "pretest-fmt",
+      "command": [
+        "just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 1976075997
+    },
+    {
+      "name": "action-head-control",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--offline",
+        "--test-threads",
+        "2",
+        "-E",
+        "test(cell_action_head)"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 21406893096
+    },
+    {
+      "name": "agentd-circuit-control",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--offline",
+        "--test-threads",
+        "2",
+        "-E",
+        "test(cell_circuit) or test(runtime::tests::cell_evidence::circuit)"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 891764455748
+    },
+    {
+      "name": "agentd-package",
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--offline",
+        "--test-threads",
+        "2"
+      ],
+      "exit_code": 0,
+      "elapsed_ns": 260373513941
+    }
+  ],
+  "materialized_files": 10494,
+  "source_manifest_sha256": "7cbd02e661519c2865d451d5e3950ca5fb4a502020d60e07b8baeafbcbf857b8",
+  "source_unchanged": true,
+  "changed_source_files": []
+}
