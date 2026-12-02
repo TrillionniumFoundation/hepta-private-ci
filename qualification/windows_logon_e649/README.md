@@ -29,6 +29,7 @@ elevated helper to acquire that same mutex.
 | Scenario | Required observation |
 | --- | --- |
 | Initial admission | Both newly owned identities can create a real native process |
+| Missing identity guard | An empty SID cannot authorize password update or deletion; original native logon still succeeds |
 | Two homes, shared principals | Process B rotates passwords and succeeds; home A's unchanged records fail with 1326 |
 | Bounded retry race | Each identity has two real failed attempts around one refresh, with B rotating before the second attempt |
 | Protected refresh to logon | B demonstrably times out on the held mutex; A authenticates successfully; B proceeds after release |
@@ -70,6 +71,14 @@ the private state/credential directory.
 The workflow has a ten-minute bound and does not modify or bypass any existing
 required CI check. Original failed runs and subsequent changes stay separate.
 No account operation has been run on a user's current machine for this work.
+
+The first native run at `873f050e` failed in the adapter's initial SID lookup:
+PowerShell converted a null argument to an empty string. Its failed cleanup
+status remains in `evidence/native-873f-failure.json`, copied unchanged from the
+hosted artifact. The adapter now uses a separate initial lookup method, while
+mutation methods reject missing SIDs; real native controls check that a missing
+SID cannot change or delete the owned account. That first failure is not a
+successful account-cleanup result or evidence for the historical 1326 cause.
 
 ## Production repair remains open
 

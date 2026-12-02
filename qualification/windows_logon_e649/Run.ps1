@@ -186,7 +186,7 @@ try {
         $status = [HeptaE649.Native]::Create($account.name, $script:fixture.owner, [HeptaE649.Native]::NewPassword())
         Assert-That ($status -eq 0) "New dedicated account creation failed: $status; existing accounts untouched"
         $owned.Add($account)
-        $account.sid = [HeptaE649.Native]::Identity($account.name, $script:fixture.owner, $null)
+        $account.sid = [HeptaE649.Native]::CreatedSid($account.name, $script:fixture.owner)
         [HeptaE649.Native]::AddToUsers($account.name, $script:fixture.owner, $account.sid, $usersGroup)
     }
     $StateFile = Join-Path $privateRoot 'state.json'
@@ -202,6 +202,25 @@ try {
 
     Rotate-Users 'A'
     Check-Users 'A' 0 'initial_control'
+    # A null crossing PowerShell's string boundary must never authorize a mutation.
+    foreach ($operation in @('update', 'delete')) {
+        $rejected = $false
+        try {
+            $account = $owned[0]
+            if ($operation -eq 'update') {
+                [HeptaE649.Native]::SetPassword($account.name, $script:fixture.owner, $null, [HeptaE649.Native]::NewPassword())
+            } else { [HeptaE649.Native]::Delete($account.name, $script:fixture.owner, $null) }
+        } catch {
+            $cause = $_.Exception
+            while ($null -ne $cause.InnerException) { $cause = $cause.InnerException }
+            Assert-That ($cause -is [InvalidOperationException]) 'Unexpected empty-SID guard failure'
+            $rejected = $true
+        }
+        Assert-That $rejected 'Empty SID authorized an account mutation'
+        Check-Users 'A' 0 "empty_sid_$operation"
+        Write-Event 'empty_sid_rejected' @{ operation = $operation }
+    }
+    $summary.empty_sid_guards_passed = $true
     Join-Worker (Start-Worker 'rotate' 'B')
     Check-Users 'A' 1326 'cross_home_stale'
     Check-Users 'B' 0 'latest_home_control'
@@ -269,7 +288,7 @@ try {
     }
     foreach ($account in $owned) {
         try {
-            if ($null -eq $account.sid) { $account.sid = [HeptaE649.Native]::Identity($account.name, $script:fixture.owner, $null) }
+            if ($null -eq $account.sid) { $account.sid = [HeptaE649.Native]::CreatedSid($account.name, $script:fixture.owner) }
             [HeptaE649.Native]::Delete($account.name, $script:fixture.owner, $account.sid)
             $absent = [HeptaE649.Native]::IsAbsent($account.name, $script:fixture.owner)
             Assert-That $absent 'Owned account remains after cleanup'

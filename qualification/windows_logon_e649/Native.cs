@@ -103,7 +103,7 @@ namespace HeptaE649 {
             RandomNumberGenerator.Fill(bytes);
             return "hA1!" + Convert.ToHexString(bytes);
         }
-        public static string Identity(string name, string owner, string expectedSid) {
+        public static string CreatedSid(string name, string owner) {
             CheckName(name, owner);
             IntPtr data;
             CheckStatus(NetUserGetInfo(null, name, 23, out data), "NetUserGetInfo");
@@ -116,10 +116,12 @@ namespace HeptaE649 {
                     throw new Win32Exception(Marshal.GetLastWin32Error(), "SID conversion failed");
                 string sid;
                 try { sid = Marshal.PtrToStringUni(text); } finally { LocalFree(text); }
-                if (expectedSid != null && sid != expectedSid)
-                    throw new InvalidOperationException("Account SID changed");
                 return sid;
             } finally { NetApiBufferFree(data); }
+        }
+        private static void VerifyIdentity(string name, string owner, string expectedSid) {
+            if (String.IsNullOrEmpty(expectedSid) || CreatedSid(name, owner) != expectedSid)
+                throw new InvalidOperationException("Missing or changed account SID");
         }
         public static uint Create(string name, string owner, string password) {
             CheckName(name, owner);
@@ -130,19 +132,19 @@ namespace HeptaE649 {
             return NetUserAdd(null, 1, ref data, out parameter);
         }
         public static void AddToUsers(string name, string owner, string sid, string usersGroup) {
-            Identity(name, owner, sid);
+            VerifyIdentity(name, owner, sid);
             GroupMember member = new GroupMember { Name = name };
             uint status = NetLocalGroupAddMembers(null, usersGroup, 3, ref member, 1);
             if (status != 1378) CheckStatus(status, "NetLocalGroupAddMembers");
         }
         public static void SetPassword(string name, string owner, string sid, string password) {
-            Identity(name, owner, sid);
+            VerifyIdentity(name, owner, sid);
             UserPassword data = new UserPassword { Password = password };
             uint parameter;
             CheckStatus(NetUserSetInfo(null, name, 1003, ref data, out parameter), "NetUserSetInfo");
         }
         public static void Delete(string name, string owner, string sid) {
-            Identity(name, owner, sid);
+            VerifyIdentity(name, owner, sid);
             CheckStatus(NetUserDel(null, name), "NetUserDel");
         }
         public static uint LockoutThreshold() {
@@ -206,7 +208,7 @@ namespace HeptaE649 {
             } finally { CloseHandle(token); }
         }
         public static Child Spawn(string name, string owner, string sid, string password) {
-            Identity(name, owner, sid);
+            VerifyIdentity(name, owner, sid);
             string command = Path.Combine(Environment.SystemDirectory, "cmd.exe");
             Startup startup = new Startup { Size = (uint)Marshal.SizeOf<Startup>() };
             ProcessInfo process;
