@@ -1,0 +1,75 @@
+{
+  "native_qualification": {
+    "job_id": "1a23759d949-e37d-7d3",
+    "authoritative_state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "timed_out": false,
+    "native_test_runs": 1
+  },
+  "original_export": {
+    "job_id": "1a2375e0938-e37d-829",
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "argv": [
+      "-c",
+      "<exact contents of unknown_export_submission.py>"
+    ],
+    "cwd": "/home/qian-qi",
+    "timeout_seconds": 120,
+    "idempotency_key": "action-stats-native-export-v1-17dd",
+    "submission_script_sha256": "b1db5f8e576c54562cf6a49019edc47eb2229086a1cdd8f77b8fe7f096fd422a",
+    "observed_start_return": "job ID returned; full start response was not persisted by the caller",
+    "current_state": "UNKNOWN",
+    "observed_read_and_status_error": "remote helper on desktop-ts failed with 1\nstdout:\n\nstderr:\nTraceback (most recent call last):\n  File \"<string>\", line 358, in <module>\n  File \"<string>\", line 25, in private_job_directory\nFileNotFoundError: [Errno 2] No such file or directory: '1a2375e0938-e37d-829'",
+    "first_error_detail": "The initial non-JSON helper error was not retained in full; the subsequent exact error is preserved above.",
+    "not_proven": [
+      "not started",
+      "completed",
+      "cancelled",
+      "quiescent"
+    ],
+    "must_not_redispatch_with_new_key": true
+  },
+  "incorrect_second_export": {
+    "job_id": "1a237602bb9-e37d-84f",
+    "host": "desktop",
+    "executable": "/usr/bin/python3",
+    "argv": [
+      "-c",
+      "<exact contents of package_evidence.py>"
+    ],
+    "cwd": "/home/qian-qi",
+    "timeout_seconds": 120,
+    "idempotency_key": "action-stats-native-export-v2-17dd",
+    "submission_script_sha256": "e51b4541e9f3253d23a0d808e7a30480a26ab762aa39e41de064cc626d9678e4",
+    "observed_launch_state": "launched",
+    "observed_launch_error": null,
+    "observed_launch_backend": "systemd",
+    "terminal_status_not_queried": true,
+    "observed_stdout": "archive metadata followed by all five existing native PASS lines",
+    "archive_path": "/home/qian-qi/hepta-action-stats-qualified-17dd-v1.tar.gz",
+    "archive_bytes": 748525,
+    "archive_sha256": "dd2c9afe0dc3f3262a002a7b8e88e45499ab150a927702bce8507656c3ead685",
+    "does_not_resolve_original_unknown": true,
+    "does_not_rerun_native_tests": true
+  },
+  "recovery": "After the parent correction, no further export/read process was started. Existing artifact bytes were obtained with version-pinned file_info/binary_read; all chunks and all source files were checked against the original native inventory.",
+  "registry_readback": "A read-only process_list_page attempt could not recover the full start metadata: durable inventory source entry bound exceeded. No entry-bound workaround or registry mutation was attempted.",
+  "record_limit": "These are the complete retained observations and exact submitted script texts available to this caller; omitted start/error fields are explicitly marked, not reconstructed as observed facts.",
+  "intermediate_read_only_inspection": {
+    "job_id": "1a2375f7150-e37d-843",
+    "idempotency_key": "action-stats-export-file-inspect-17dd-v1",
+    "observed_stdout": {
+      "exists": false,
+      "bytes": null
+    },
+    "inference_limit": "The absence observation did not establish that the original export never started or was quiescent."
+  },
+  "read_only_transfer_transient": {
+    "offset": 262144,
+    "error": "remote helper on desktop-ts failed with 255; Connection closed by 10.77.0.2 port 2230",
+    "recovery": "Only the same version-pinned binary_read was repeated; no process or write was launched."
+  }
+}

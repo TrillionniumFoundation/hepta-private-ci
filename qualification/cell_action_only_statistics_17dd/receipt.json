@@ -1,0 +1,167 @@
+{
+  "base": "976a066054d7ced46319d8a3d60373b250a46859",
+  "input_head": "c2dc2a5d5fd3c067ba7ae7df90037d377eabbe35",
+  "input_patch_gzip_sha256": "fd7fa8649b26e1e1e34136655b783f9d9ce941bc6056752e74d07344f9429f96",
+  "source": "/home/qian-qi/hepta-action-stats-17dd-source-v1",
+  "target": "/home/qian-qi/hepta-cell-preflight-17dd-target",
+  "phases": [
+    {
+      "name": "prepare_worktree",
+      "argv": [
+        "git",
+        "worktree",
+        "add",
+        "--no-checkout",
+        "--detach",
+        "/home/qian-qi/hepta-action-stats-17dd-source-v1",
+        "976a066054d7ced46319d8a3d60373b250a46859"
+      ],
+      "cwd": "/home/qian-qi/hepta-cell-preflight-17dd-source",
+      "exit_code": 0,
+      "elapsed_nanos": 19286297,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "08fc15a7e3aa8db56764f1b7e5d1cb773b78b6d4165dda4c69f8d3e7d24420b5"
+    },
+    {
+      "name": "prepare_sparse",
+      "argv": [
+        "git",
+        "sparse-checkout",
+        "set",
+        "--cone",
+        "codex-rs",
+        "scripts",
+        "patches",
+        "bazel",
+        "docs/modules"
+      ],
+      "cwd": "/home/qian-qi/hepta-action-stats-17dd-source-v1",
+      "exit_code": 0,
+      "elapsed_nanos": 4006569,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "prepare_checkout",
+      "argv": [
+        "git",
+        "checkout",
+        "976a066054d7ced46319d8a3d60373b250a46859"
+      ],
+      "cwd": "/home/qian-qi/hepta-action-stats-17dd-source-v1",
+      "exit_code": 0,
+      "elapsed_nanos": 1204858164,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "6f86281eb61e358e364d9b574f44f9e6fcedbf71fa07838df721db78be002f59"
+    },
+    {
+      "name": "apply_overlay",
+      "argv": [
+        "git",
+        "apply",
+        "--index",
+        "/home/qian-qi/hepta-action-stats-17dd-evidence-v1/source_input.patch"
+      ],
+      "cwd": "/home/qian-qi/hepta-action-stats-17dd-source-v1",
+      "exit_code": 0,
+      "elapsed_nanos": 164189078,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "pretest_fmt",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/hepta-action-stats-17dd-source-v1/codex-rs",
+      "exit_code": 0,
+      "elapsed_nanos": 2089758431,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "test",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--offline",
+        "--test-threads",
+        "2"
+      ],
+      "cwd": "/home/qian-qi/hepta-action-stats-17dd-source-v1/codex-rs",
+      "exit_code": 0,
+      "elapsed_nanos": 32619492482,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4434071cc102a252c5afa7e61813f64738a188e2fd826e23fd9b0ed1f9f43ede"
+    },
+    {
+      "name": "fix",
+      "argv": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--offline"
+      ],
+      "cwd": "/home/qian-qi/hepta-action-stats-17dd-source-v1/codex-rs",
+      "exit_code": 0,
+      "elapsed_nanos": 13029096075,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e2d0c92ac1e983a9bfd625dcfca756daa40d4ff821a708119440103c8e1bd95d"
+    },
+    {
+      "name": "fmt",
+      "argv": [
+        "just",
+        "fmt"
+      ],
+      "cwd": "/home/qian-qi/hepta-action-stats-17dd-source-v1/codex-rs",
+      "exit_code": 0,
+      "elapsed_nanos": 2087831343,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "complete": true,
+  "explicit_environment": {
+    "PATH": "/home/qian-qi/.cargo/bin:/home/qian-qi/.elan/bin:/home/qian-qi/.cargo/bin:/home/qian-qi/.local/bin:/opt/gradle/current/bin:/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/platform-tools:/opt/android-sdk/build-tools/35.0.1:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin",
+    "CARGO_TARGET_DIR": "/home/qian-qi/hepta-cell-preflight-17dd-target",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0"
+  },
+  "elapsed_nanos": 57392758282,
+  "input_before_format": {
+    "inventory_sha256": "347c862902e07c3b8c0c58c5cdf9791c20e631439ef311e6e67b2d987fc74269",
+    "materialized_files": 10496,
+    "sparse_omitted_count": 1029,
+    "patch_sha256": "6b52c78f8a35519a3cf0dd6a303e43cc3744cba9d6716dcd4e6d15a4b38075f4"
+  },
+  "before_test": {
+    "inventory_sha256": "578b13d6d600af0a7973733ab41c22531dd99fa5d18e0a2f8fa5451dc007c462",
+    "materialized_files": 10496,
+    "sparse_omitted_count": 1029,
+    "patch_sha256": "f689ac5ccd31fe62843fc52ba0d0844e2864bfe9a4aa083827f6812743d6a884"
+  },
+  "after_test": {
+    "inventory_sha256": "578b13d6d600af0a7973733ab41c22531dd99fa5d18e0a2f8fa5451dc007c462",
+    "materialized_files": 10496,
+    "sparse_omitted_count": 1029,
+    "patch_sha256": "f689ac5ccd31fe62843fc52ba0d0844e2864bfe9a4aa083827f6812743d6a884"
+  },
+  "after_fix": {
+    "inventory_sha256": "578b13d6d600af0a7973733ab41c22531dd99fa5d18e0a2f8fa5451dc007c462",
+    "materialized_files": 10496,
+    "sparse_omitted_count": 1029,
+    "patch_sha256": "f689ac5ccd31fe62843fc52ba0d0844e2864bfe9a4aa083827f6812743d6a884"
+  },
+  "after_fmt": {
+    "inventory_sha256": "578b13d6d600af0a7973733ab41c22531dd99fa5d18e0a2f8fa5451dc007c462",
+    "materialized_files": 10496,
+    "sparse_omitted_count": 1029,
+    "patch_sha256": "f689ac5ccd31fe62843fc52ba0d0844e2864bfe9a4aa083827f6812743d6a884"
+  }
+}
