@@ -318,6 +318,9 @@ def main(expected_seal):
                           "actual_handler_calls": len(attempts), "CPU_seconds": final["CPU_seconds"],
                           "wall_seconds": final["wall_seconds"]}), flush=True)
 
+    if final["status"] != "NATIVE_OWNER_AND_SINGLE_WORLD_ROUNDTRIP_QUALIFIED":
+        raise SystemExit(1)
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
