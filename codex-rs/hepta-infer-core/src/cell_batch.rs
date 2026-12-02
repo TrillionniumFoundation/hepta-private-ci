@@ -384,7 +384,9 @@ impl FairCellQueueV1 {
             self.request_ids.remove(&request.request_id);
             self.length -= 1;
             batch.push(request);
-            if !queue.is_empty() {
+            if queue.is_empty() {
+                self.queues.remove(&scope);
+            } else {
                 self.ready_scopes.push_back(scope);
             }
         }
