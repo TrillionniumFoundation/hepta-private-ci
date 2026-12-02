@@ -149,6 +149,7 @@ pub use pft_boundary_candidate::PreparedPftBoundaryPublicationV1;
 pub use pft_boundary_candidate::decode_pft_boundary_handoff_v1;
 pub use pft_boundary_candidate::prepare_pft_boundary_publication_v1;
 pub use pft_parameter_shard_storage::LoadedPftParameterShardsV1;
+pub use pft_parameter_shard_storage::PftParameterShardPayloadV1;
 pub use pft_parameter_shard_storage::PftParameterShardRetentionReceiptV1;
 pub use pft_parameter_shard_storage::PftParameterShardStorageErrorV1;
 pub use pft_parameter_shard_storage::load_pft_parameter_shards_v1;
