@@ -1,0 +1,48 @@
+{
+  "tests": [
+    {
+      "label": "focused",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--test-threads",
+        "4",
+        "-E",
+        "test(witness_preflight_)"
+      ],
+      "cwd": "/home/qian-qi/neuron-main-windows-84ee/codex-rs",
+      "exit_code": 0,
+      "wall_seconds": 20.71152688190341,
+      "log_sha256": "f2cf0be2e12f32be3919290c87e7144cf929c42268ae0dc8f3ec50da8ecb3542",
+      "source_unchanged": true,
+      "nextest_seconds": 1.71,
+      "tests_run": 3,
+      "passed": 3,
+      "skipped": 144
+    },
+    {
+      "label": "full-package",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--test-threads",
+        "4"
+      ],
+      "cwd": "/home/qian-qi/neuron-main-windows-84ee/codex-rs",
+      "exit_code": 0,
+      "wall_seconds": 14.467868978856131,
+      "log_sha256": "07e45143c432a8dd6037efc474400b5d05698ba778c43868af46e63b589cc4b3",
+      "source_unchanged": true,
+      "nextest_seconds": 13.189,
+      "tests_run": 147,
+      "passed": 147,
+      "skipped": 0
+    }
+  ],
+  "source_unchanged": true,
+  "source_file_count": 105
+}

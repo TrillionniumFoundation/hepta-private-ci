@@ -1,0 +1,130 @@
+[
+  {
+    "argv": [
+      "git",
+      "clone",
+      "--shared",
+      "--no-checkout",
+      "/home/qian-qi/node-maint-84ee-20261202",
+      "/home/qian-qi/neuron-main-windows-84ee"
+    ],
+    "cwd": null,
+    "exit_code": 0,
+    "wall_seconds": 0.03368917712941766,
+    "output": "\u6b63\u514b\u9686\u5230 '/home/qian-qi/neuron-main-windows-84ee'...\n\u5b8c\u6210\u3002\n"
+  },
+  {
+    "argv": [
+      "git",
+      "remote",
+      "set-url",
+      "origin",
+      "https://github.com/TrillionniumFoundation/hepta-private-ci.git"
+    ],
+    "cwd": "/home/qian-qi/neuron-main-windows-84ee",
+    "exit_code": 0,
+    "wall_seconds": 0.0030329448636621237,
+    "output": ""
+  },
+  {
+    "argv": [
+      "git",
+      "config",
+      "credential.helper",
+      "!/usr/bin/gh auth git-credential"
+    ],
+    "cwd": "/home/qian-qi/neuron-main-windows-84ee",
+    "exit_code": 0,
+    "wall_seconds": 0.0030027490574866533,
+    "output": ""
+  },
+  {
+    "argv": [
+      "git",
+      "config",
+      "remote.origin.promisor",
+      "true"
+    ],
+    "cwd": "/home/qian-qi/neuron-main-windows-84ee",
+    "exit_code": 0,
+    "wall_seconds": 0.002170216990634799,
+    "output": ""
+  },
+  {
+    "argv": [
+      "git",
+      "config",
+      "remote.origin.partialclonefilter",
+      "blob:none"
+    ],
+    "cwd": "/home/qian-qi/neuron-main-windows-84ee",
+    "exit_code": 0,
+    "wall_seconds": 0.0020565749146044254,
+    "output": ""
+  },
+  {
+    "argv": [
+      "git",
+      "config",
+      "gc.auto",
+      "0"
+    ],
+    "cwd": "/home/qian-qi/neuron-main-windows-84ee",
+    "exit_code": 0,
+    "wall_seconds": 0.0025179139338433743,
+    "output": ""
+  },
+  {
+    "argv": [
+      "git",
+      "fetch",
+      "--filter=blob:none",
+      "--no-tags",
+      "origin",
+      "5cc8d01c1dd5f5db0b0672222de42b30f725a972"
+    ],
+    "cwd": "/home/qian-qi/neuron-main-windows-84ee",
+    "exit_code": 0,
+    "wall_seconds": 0.0198654611594975,
+    "output": "\u6765\u81ea https://github.com/TrillionniumFoundation/hepta-private-ci\n * branch            5cc8d01c1dd5f5db0b0672222de42b30f725a972 -> FETCH_HEAD\n"
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "init",
+      "--cone"
+    ],
+    "cwd": "/home/qian-qi/neuron-main-windows-84ee",
+    "exit_code": 0,
+    "wall_seconds": 0.002965768100693822,
+    "output": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "set",
+      "codex-rs",
+      "scripts",
+      ".github"
+    ],
+    "cwd": "/home/qian-qi/neuron-main-windows-84ee",
+    "exit_code": 0,
+    "wall_seconds": 0.002806151984259486,
+    "output": ""
+  },
+  {
+    "argv": [
+      "git",
+      "checkout",
+      "-b",
+      "fix/neuron-main-windows-owned-snapshots-84ee",
+      "5cc8d01c1dd5f5db0b0672222de42b30f725a972"
+    ],
+    "cwd": "/home/qian-qi/neuron-main-windows-84ee",
+    "exit_code": 0,
+    "wall_seconds": 1.2560413640458137,
+    "output": "\u5207\u6362\u5230\u4e00\u4e2a\u65b0\u5206\u652f 'fix/neuron-main-windows-owned-snapshots-84ee'\n"
+  }
+]
