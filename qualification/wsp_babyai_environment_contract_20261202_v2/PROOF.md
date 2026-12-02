@@ -1,0 +1,17 @@
+# Environment-contract v2: preserve the failed prefix and correct one setup identity
+
+This is a source candidate, not an executed training result. The original frozen source6d847803 and its failed F1 job8c19bfaf remain immutable.
+
+The failed inventory raised before it wrote RUNTIME_IDENTITY or PRE_MODEL_SEAL, and before the unchanged scientific subprocess was started. The original receipt's unknown step fields remain null. Zero scientific subprocesses is a separate control-flow conclusion; it is not inferred from elapsed time or substituted into raw fields. All twelve downloads passed SHA checks (22,270,520 bytes); the six pip --target wheels installed successfully. Those wheels do not include NumPy and did not request a global package mutation.
+
+The reviewed, frozen, same-runtime zero-model diagnostic2c24249c ran once and was fetched through the official terminal artifact API. Its metadata SHA is f8e93fe37ae96d4d433dfbd67e709360c90b8ab526929738ecea6b109d03dcb8. It recorded actual NumPy2.4.6, Python3.13.18 and global Torch metadata2.14.1+cpu, verified both existing source files unchanged, and found the identity anchor absent. NumPy2.4.6 differs from the old inventory's2.1.3 requirement. Under the explicit no-intervening-global-mutation assumption this suffices to explain a failed conjunct. New global Gym/Minigrid metadata does not reconstruct the deleted old pip --target imports.
+
+The original pinned train_science.context requires exact native101 stored logits, original source/data/seed identities, and original Torch F32/F64 parity. It does not require NumPy2.1.3. The new inventory will therefore pin the current2.4.6 identity and exact module/core bytes, not install or downgrade packages. It keeps Gym1.4.0 and Minigrid3.2.0 and every numerical control. It logs imported package versions and origins before assertions, so any later setup failure has a concrete prefix.
+
+The driver AST excluding exactly REQUEST_ID, ARTIFACT_NAME and RUNTIME_INVENTORY_SOURCE must remain identical to the executed prior driver. The gzip source bundles, original train_science, official sources, original protocol/SEEDS, RUN family descriptors, all eight configurations, 600/1200 step budgets, seed0, original101 information, selector,1200/1160 wall limits,32MiB downloads,8GiB posthoc observed-RSS acceptance and complete-grid requirement are unchanged.
+
+This is a new independent algorithm reproduction on the already bound Colab environment. It does not recover old unknown jobs or promise matching original gradient words. Existing Kaggle02 UNKNOWN and disappeared Colab03 remain untouched. V1 F1 failure costs and zero-model diagnosis costs stay in the complete ledger. The unused v1 LwF key is retired rather than silently given a new payload.
+
+The two v2 jobs are serial, use no new runtime, and reuse verified immutable source file assets. The first job creates the existing-path runtime identity anchor with exclusive open before its first model call; the second must match every identity byte. No anchor is deleted, replaced or accepted from a different runtime. Any parity, source, identity, budget or science failure preserves evidence and stops progression; it never triggers an unreviewed retry.
+
+Final seeds4200000..4201023 remain locked. The15-endpoint final design requires six complete selected-family bindings, profile qualifications and a separate final-unlock review. No new final world, candidate tuning, ISA search, dtype search or epsilon search is permitted here.

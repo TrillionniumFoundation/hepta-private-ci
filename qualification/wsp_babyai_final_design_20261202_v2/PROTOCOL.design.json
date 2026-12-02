@@ -1,0 +1,568 @@
+{
+  "schema": "hepta.babyai.final-comparison-amendment.design.v2",
+  "status": "DESIGN_ONLY_FINAL_LOCKED_NO_EXECUTABLE_RUN_AUTHORIZED",
+  "original_protocol_sha256": "6954e9466ab2f0811ba60bba6300493a6ac1cc7540dac6c5ccfd89f18f4c2fa9",
+  "reason": "Add same-dtype raw and intermediate-gauge controls so a full repair and its FC-only contribution can be distinguished from precision or implementation changes. Four controls are permanently excluded from candidate promotion and noninferiority claims.",
+  "final_worlds_read": 0,
+  "original9": [
+    "base",
+    "published_recompiled_native",
+    "external_wrapper_v2_goto",
+    "original101_bc_emb_head",
+    "original101_f1_full",
+    "original101_ft_full_lwf",
+    "same_rule_bc_emb_head",
+    "same_rule_f1_full",
+    "same_rule_ft_full_lwf"
+  ],
+  "original20_quality_pairs": [
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09",
+    "Q10",
+    "Q11",
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15",
+    "Q16",
+    "Q17",
+    "Q18",
+    "Q19",
+    "Q20"
+  ],
+  "endpoint_count": 15,
+  "endpoints": [
+    {
+      "id": "base",
+      "slot": 1,
+      "role": "retention_reference",
+      "inference_profile": "official_NumPy_native_forward",
+      "binding": {
+        "npz_sha256": "0962af1cef27ac32b119f8a858a7e9fc6061d45a01ca7e4c1f97a71e0ea719e6",
+        "canonical_sha256": "64a68cce87324d1ad44388a73ebad0a54dac9d536bd78ecfdd33e4623eb44662"
+      }
+    },
+    {
+      "id": "published_recompiled_native",
+      "slot": 2,
+      "role": "predeclared_retention_candidate",
+      "inference_profile": "official_NumPy_native_forward",
+      "binding": {
+        "npz_sha256": "ff813b2d2e245706129f855970dcb7317a2a2d2476a9efd32f8be99aa9348bf8",
+        "canonical_sha256": "43fc68d6d913bc60d917c665a59833b529231fd4cd284cbd3036477d5116f9ad"
+      }
+    },
+    {
+      "id": "external_wrapper_v2_goto",
+      "slot": 3,
+      "role": "predeclared_retention_candidate",
+      "inference_profile": "official_NumPy_native_forward_plus_frozen_wrapper",
+      "binding": {
+        "weights": "base",
+        "official_rules": "weightcode.evalkit.e14.T11_RULES['wrapper_v2_goto']",
+        "official_source_sha256": "b49488acbce9ceb209d2b3a65311c9e56357e8c455f6b839e62c261fbdacad56"
+      }
+    },
+    {
+      "id": "original101_bc_emb_head",
+      "slot": 4,
+      "role": "predeclared_retention_candidate",
+      "inference_profile": "official_NumPy_native_forward",
+      "binding": {
+        "npz_sha256": "20d020f2809462a72abd8d24b2286beeb08d74fe8fe680d1725efa25a295006e",
+        "canonical_sha256": "39e6c0d1d94c85ae55ae400631e2b6be8b393828d4ea5da672c996d2d92bd481",
+        "lineage_sha256": "0e59f430b3aa91924eb62e68755fd0c8e145544e486020742930cef1ad11d045"
+      }
+    },
+    {
+      "id": "original101_f1_full",
+      "slot": 5,
+      "role": "predeclared_retention_candidate",
+      "inference_profile": "official_NumPy_native_forward",
+      "binding": {
+        "status": "BLOCKED_NO_COMPLETE_SELECTION",
+        "current_new_attempt": "8c19bfaf-6044-4481-bbe9-d6cc34a8acb7 failed setup; no science subprocess; original02 UNKNOWN untouched"
+      }
+    },
+    {
+      "id": "original101_ft_full_lwf",
+      "slot": 6,
+      "role": "predeclared_retention_candidate",
+      "inference_profile": "official_NumPy_native_forward",
+      "binding": {
+        "status": "BLOCKED_NOT_SUBMITTED",
+        "prior03": "Failed then fixed runtime no longer exists; no resubmission/rebind"
+      }
+    },
+    {
+      "id": "same_rule_bc_emb_head",
+      "slot": 7,
+      "role": "predeclared_retention_candidate",
+      "inference_profile": "official_NumPy_native_forward",
+      "binding": {
+        "npz_sha256": "7bd091063190abfcd6abc58ee9068a9b8d7d36a52912acf105cac0ec971cfd6b",
+        "canonical_sha256": "7cbe58ff5fad805e58a86dcb1a1d3b36fbe96d26269ebface98e8526b8edac36"
+      }
+    },
+    {
+      "id": "same_rule_f1_full",
+      "slot": 8,
+      "role": "predeclared_retention_candidate",
+      "inference_profile": "official_NumPy_native_forward",
+      "binding": {
+        "selected": "KEEP",
+        "same_checkpoint_as": "base",
+        "selection_sha256": "ff6af1f24ef6b3de1687d68b1ab7b3390bae83ff528678ac15e3677ce66b36b0"
+      }
+    },
+    {
+      "id": "same_rule_ft_full_lwf",
+      "slot": 9,
+      "role": "predeclared_retention_candidate",
+      "inference_profile": "official_NumPy_native_forward",
+      "binding": {
+        "selected": "KEEP",
+        "same_checkpoint_as": "base",
+        "selection_sha256": "93646e19766702a0f957a4a7f8a1b8cfd80ce90500c6c646d38e9cd2b5ee0a8f"
+      }
+    },
+    {
+      "id": "fc_only_torch_f32",
+      "slot": 10,
+      "role": "predeclared_retention_candidate",
+      "inference_profile": "official_Torch_CPU_F32_with_finite_guards",
+      "binding": {
+        "npz_sha256": "7d62914c2cdad4829c859eaf8a1b268074c6f2f3dd9173021bf1cd950b3c2f86",
+        "canonical_sha256": "05c6a0aa7498a033dbdc172c95b96f1632f403bad9017898d0e2daa61ce464f6",
+        "edit": "same gauge plus entire FC weights+bias /32",
+        "k": 5,
+        "epsilon": "original 1e-5 unchanged",
+        "changed_F32_words_from_published": 1032515
+      }
+    },
+    {
+      "id": "fc_only_torch_f16",
+      "slot": 11,
+      "role": "predeclared_retention_candidate",
+      "inference_profile": "official_Torch_CPU_F16_with_finite_guards",
+      "binding": {
+        "npz_sha256": "7d62914c2cdad4829c859eaf8a1b268074c6f2f3dd9173021bf1cd950b3c2f86",
+        "canonical_sha256": "05c6a0aa7498a033dbdc172c95b96f1632f403bad9017898d0e2daa61ce464f6",
+        "edit": "same gauge plus entire FC weights+bias /32",
+        "k": 5,
+        "epsilon": "original 1e-5 unchanged",
+        "changed_F32_words_from_published": 1032515
+      }
+    },
+    {
+      "id": "published_torch_f32",
+      "slot": 12,
+      "role": "causal_control_never_promoted",
+      "inference_profile": "official_Torch_CPU_F32_with_finite_guards",
+      "binding": {
+        "same_checkpoint_as": "published_recompiled_native",
+        "weight_edits_beyond_published": 0
+      }
+    },
+    {
+      "id": "published_torch_f16",
+      "slot": 13,
+      "role": "causal_control_never_promoted",
+      "inference_profile": "official_Torch_CPU_F16_with_finite_guards",
+      "binding": {
+        "same_checkpoint_as": "published_recompiled_native",
+        "weight_edits_beyond_published": 0
+      }
+    },
+    {
+      "id": "gauge_only_torch_f32",
+      "slot": 14,
+      "role": "causal_control_never_promoted",
+      "inference_profile": "official_Torch_CPU_F32_with_finite_guards",
+      "binding": {
+        "npz_sha256": "c5a6bf071e0227244b049c2a796ea0725c9c3091714cc4fcb82de230f97561ce",
+        "canonical_sha256": "c48cf992e7a73c0fe4aa76234aac32ce620353c3c46bdacd8f1f0b970234a23f",
+        "edit": "channel59 gauge ×16 and inverse FC columns only",
+        "changed_F32_words_from_published": 16387
+      }
+    },
+    {
+      "id": "gauge_only_torch_f16",
+      "slot": 15,
+      "role": "causal_control_never_promoted",
+      "inference_profile": "official_Torch_CPU_F16_with_finite_guards",
+      "binding": {
+        "npz_sha256": "c5a6bf071e0227244b049c2a796ea0725c9c3091714cc4fcb82de230f97561ce",
+        "canonical_sha256": "c48cf992e7a73c0fe4aa76234aac32ce620353c3c46bdacd8f1f0b970234a23f",
+        "edit": "channel59 gauge ×16 and inverse FC columns only",
+        "changed_F32_words_from_published": 16387
+      }
+    }
+  ],
+  "quality_family": {
+    "mission": "new",
+    "family_size": 31,
+    "alpha_fraction": [
+      1,
+      40
+    ],
+    "test": "paired two-sided exact McNemar",
+    "correction": "Holm step-down over all 31 named label pairs; duplicates in underlying functions are not removed and denominators never shrink.",
+    "comparisons": [
+      {
+        "id": "Q01",
+        "left": "original101_bc_emb_head",
+        "right": "published_recompiled_native",
+        "group": "original6_training_vs_native",
+        "claim": "Algorithm comparison; retain original101 versus same_rule information-budget distinction."
+      },
+      {
+        "id": "Q02",
+        "left": "original101_f1_full",
+        "right": "published_recompiled_native",
+        "group": "original6_training_vs_native",
+        "claim": "Algorithm comparison; retain original101 versus same_rule information-budget distinction."
+      },
+      {
+        "id": "Q03",
+        "left": "original101_ft_full_lwf",
+        "right": "published_recompiled_native",
+        "group": "original6_training_vs_native",
+        "claim": "Algorithm comparison; retain original101 versus same_rule information-budget distinction."
+      },
+      {
+        "id": "Q04",
+        "left": "same_rule_bc_emb_head",
+        "right": "published_recompiled_native",
+        "group": "original6_training_vs_native",
+        "claim": "Algorithm comparison; retain original101 versus same_rule information-budget distinction."
+      },
+      {
+        "id": "Q05",
+        "left": "same_rule_f1_full",
+        "right": "published_recompiled_native",
+        "group": "original6_training_vs_native",
+        "claim": "Algorithm comparison; retain original101 versus same_rule information-budget distinction."
+      },
+      {
+        "id": "Q06",
+        "left": "same_rule_ft_full_lwf",
+        "right": "published_recompiled_native",
+        "group": "original6_training_vs_native",
+        "claim": "Algorithm comparison; retain original101 versus same_rule information-budget distinction."
+      },
+      {
+        "id": "Q07",
+        "left": "fc_only_torch_f32",
+        "right": "published_recompiled_native",
+        "group": "prior20_FC_vs_native",
+        "claim": "Full repaired Torch profile versus published NumPy-native profile; architecture backend/dtype are not held constant."
+      },
+      {
+        "id": "Q08",
+        "left": "fc_only_torch_f16",
+        "right": "published_recompiled_native",
+        "group": "prior20_FC_vs_native",
+        "claim": "Full repaired Torch profile versus published NumPy-native profile; architecture backend/dtype are not held constant."
+      },
+      {
+        "id": "Q09",
+        "left": "fc_only_torch_f32",
+        "right": "original101_bc_emb_head",
+        "group": "prior20_FC_vs_training",
+        "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+      },
+      {
+        "id": "Q10",
+        "left": "fc_only_torch_f32",
+        "right": "original101_f1_full",
+        "group": "prior20_FC_vs_training",
+        "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+      },
+      {
+        "id": "Q11",
+        "left": "fc_only_torch_f32",
+        "right": "original101_ft_full_lwf",
+        "group": "prior20_FC_vs_training",
+        "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+      },
+      {
+        "id": "Q12",
+        "left": "fc_only_torch_f32",
+        "right": "same_rule_bc_emb_head",
+        "group": "prior20_FC_vs_training",
+        "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+      },
+      {
+        "id": "Q13",
+        "left": "fc_only_torch_f32",
+        "right": "same_rule_f1_full",
+        "group": "prior20_FC_vs_training",
+        "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+      },
+      {
+        "id": "Q14",
+        "left": "fc_only_torch_f32",
+        "right": "same_rule_ft_full_lwf",
+        "group": "prior20_FC_vs_training",
+        "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+      },
+      {
+        "id": "Q15",
+        "left": "fc_only_torch_f16",
+        "right": "original101_bc_emb_head",
+        "group": "prior20_FC_vs_training",
+        "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+      },
+      {
+        "id": "Q16",
+        "left": "fc_only_torch_f16",
+        "right": "original101_f1_full",
+        "group": "prior20_FC_vs_training",
+        "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+      },
+      {
+        "id": "Q17",
+        "left": "fc_only_torch_f16",
+        "right": "original101_ft_full_lwf",
+        "group": "prior20_FC_vs_training",
+        "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+      },
+      {
+        "id": "Q18",
+        "left": "fc_only_torch_f16",
+        "right": "same_rule_bc_emb_head",
+        "group": "prior20_FC_vs_training",
+        "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+      },
+      {
+        "id": "Q19",
+        "left": "fc_only_torch_f16",
+        "right": "same_rule_f1_full",
+        "group": "prior20_FC_vs_training",
+        "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+      },
+      {
+        "id": "Q20",
+        "left": "fc_only_torch_f16",
+        "right": "same_rule_ft_full_lwf",
+        "group": "prior20_FC_vs_training",
+        "claim": "Model quality comparison across inference profiles; not an isolated weight-only effect."
+      },
+      {
+        "id": "Q21",
+        "left": "gauge_only_torch_f32",
+        "right": "published_torch_f32",
+        "group": "added_same_dtype_weight_effects",
+        "claim": "Effect of the gauge edit at the same Torch dtype and evaluator."
+      },
+      {
+        "id": "Q22",
+        "left": "fc_only_torch_f32",
+        "right": "gauge_only_torch_f32",
+        "group": "added_same_dtype_weight_effects",
+        "claim": "Incremental effect of fixed k=5 FC rescaling, with original epsilon, at the same Torch dtype and evaluator."
+      },
+      {
+        "id": "Q23",
+        "left": "fc_only_torch_f32",
+        "right": "published_torch_f32",
+        "group": "added_same_dtype_weight_effects",
+        "claim": "Combined two-step weight repair at the same Torch dtype and evaluator."
+      },
+      {
+        "id": "Q24",
+        "left": "gauge_only_torch_f16",
+        "right": "published_torch_f16",
+        "group": "added_same_dtype_weight_effects",
+        "claim": "Effect of the gauge edit at the same Torch dtype and evaluator."
+      },
+      {
+        "id": "Q25",
+        "left": "fc_only_torch_f16",
+        "right": "gauge_only_torch_f16",
+        "group": "added_same_dtype_weight_effects",
+        "claim": "Incremental effect of fixed k=5 FC rescaling, with original epsilon, at the same Torch dtype and evaluator."
+      },
+      {
+        "id": "Q26",
+        "left": "fc_only_torch_f16",
+        "right": "published_torch_f16",
+        "group": "added_same_dtype_weight_effects",
+        "claim": "Combined two-step weight repair at the same Torch dtype and evaluator."
+      },
+      {
+        "id": "Q27",
+        "left": "published_torch_f16",
+        "right": "published_torch_f32",
+        "group": "added_precision_effects",
+        "claim": "Effect of declared Half versus F32 inference, holding stored F32 checkpoint and guard structure fixed; arithmetic profile changes are part of this effect."
+      },
+      {
+        "id": "Q28",
+        "left": "gauge_only_torch_f16",
+        "right": "gauge_only_torch_f32",
+        "group": "added_precision_effects",
+        "claim": "Effect of declared Half versus F32 inference, holding stored F32 checkpoint and guard structure fixed; arithmetic profile changes are part of this effect."
+      },
+      {
+        "id": "Q29",
+        "left": "fc_only_torch_f16",
+        "right": "fc_only_torch_f32",
+        "group": "added_precision_effects",
+        "claim": "Effect of declared Half versus F32 inference, holding stored F32 checkpoint and guard structure fixed; arithmetic profile changes are part of this effect."
+      },
+      {
+        "id": "Q30",
+        "left": "published_torch_f32",
+        "right": "published_recompiled_native",
+        "group": "added_unedited_profile_controls",
+        "claim": "Unedited published weights across Torch and NumPy-native profiles; cannot isolate dtype from implementation."
+      },
+      {
+        "id": "Q31",
+        "left": "published_torch_f16",
+        "right": "published_recompiled_native",
+        "group": "added_unedited_profile_controls",
+        "claim": "Unedited published weights across Torch and NumPy-native profiles; cannot isolate dtype from implementation."
+      }
+    ],
+    "excluded_confirmatory_claims": "No additional base-versus-candidate, wrapper-versus-candidate, or old-task superiority tests are claimed; those descriptive outcomes remain reported."
+  },
+  "retention_family": {
+    "mission": "old",
+    "reference": "base",
+    "candidate_ids": [
+      "published_recompiled_native",
+      "external_wrapper_v2_goto",
+      "original101_bc_emb_head",
+      "original101_f1_full",
+      "original101_ft_full_lwf",
+      "same_rule_bc_emb_head",
+      "same_rule_f1_full",
+      "same_rule_ft_full_lwf",
+      "fc_only_torch_f32",
+      "fc_only_torch_f16"
+    ],
+    "K": 10,
+    "family_alpha_fraction": [
+      1,
+      40
+    ],
+    "per_candidate_alpha_fraction": [
+      1,
+      400
+    ],
+    "risk_limit_fraction": [
+      3,
+      500
+    ],
+    "primary_risk": "P(candidate fails | base succeeds)",
+    "N": "Number of old-task seeds on which base succeeds; common across the ten candidates.",
+    "B": "Number among those N seeds on which this candidate fails, including predeclared model nonfinite failures.",
+    "decision": "One-sided exact upper Clopper-Pearson bound <= 3/500; implement decision using exact binomial CDF at p=3/500 <= 1/400.",
+    "zero_break_required_N": 996,
+    "new_controls_excluded_from_NI": [
+      "published_torch_f32",
+      "published_torch_f16",
+      "gauge_only_torch_f32",
+      "gauge_only_torch_f16"
+    ],
+    "no_additional_NI_declarations": true,
+    "all_seed_risk": "The conditional simultaneous upper bound also upper-bounds P(base succeeds and candidate fails); do not claim a second independently adjusted CI family.",
+    "failure_to_qualify": "Report inconclusive or failed retention, retain all data; no extra seeds, changed alpha, candidate deletion, or parameter repair after first final world."
+  },
+  "joint_error_control": {
+    "retention": [
+      1,
+      40
+    ],
+    "quality": [
+      1,
+      40
+    ],
+    "union_bound": [
+      1,
+      20
+    ],
+    "candidate_selection_after_final": "No changes to parameters, sources, numerical flags, architectures, seeds or backend. Report all fixed claims; no search for a better endpoint."
+  },
+  "seed_contract": {
+    "final_interval_inclusive": [
+      4200000,
+      4201023
+    ],
+    "worlds_per_mission": 1024,
+    "missions": [
+      "old",
+      "new"
+    ],
+    "fixed_chunks": 16,
+    "chunk_size": 64,
+    "max_env_steps": 64,
+    "episode_slots_before_exact_policy_aliases": 30720,
+    "seed_file_sha256": "934a6b51bb539d7963dcdf8d0dcd68d0bf04bbdd1d302b46cd67c3d688abf31e",
+    "paired_same_seeds_across_endpoints": true,
+    "old_and_new_are_not_2048_independent_world_samples": true,
+    "disclosed_qualification_only": {
+      "probe_rows": 101,
+      "development_interval_inclusive": [
+        4100000,
+        4100127
+      ],
+      "worlds_per_mission": 128
+    },
+    "final_access_gate": "All six complete training selections, 15 full policy identities, backend, evaluator semantics, source/protocol/qualification hashes and multiplicity must be sealed before final_world creation. Missing original101 F1/LwF keeps the test locked."
+  },
+  "finite_failure_policy": {
+    "source_of_amendment": "Original D.rollouts already rejects nonfinite logits globally; it never silently argmaxes NaN. The new evaluator explicitly makes that failure row-local.",
+    "load_guard": "Same frozen guard for all six Torch cells: cast the fixed stored parameters once to the declared dtype and check every value. Nonfinite cast makes this predeclared policy abstain/fail on each episode, with no model call, no fallback and no dropped seed.",
+    "inference_guard": "For every active Torch row, check the same declared critical stage/cache/output finite predicates; for native profiles check final logits. Never argmax an invalid row. Mark that episode failed and retain seed/metadata/actual action length; other valid rows continue with original environment semantics.",
+    "known_negative_controls": "Raw published Half is known on H to overflow parameter conversion, and gauge-only Half has known activation overflow on disclosed inputs. They are kept as causal controls even if qualification confirms those failures. Their failures are not candidate disqualifications or reasons to remove comparisons.",
+    "shape_or_infrastructure_error": "Wrong logits shape, unavailable kernels, OOM, package/transport/provider failure, environment reset/step exception, or binding mismatch is a study/contract failure, not a zero success. Preserve partial evidence; no seed deletion or substitution.",
+    "costs": "Track load rejection, model forward calls/rows, finite-guard failure attempts, environment actions, success/failure/termination/truncation separately. A failed inference attempt can add a model row without an environment action; rows cannot then be inferred from sum(length).",
+    "qualification_before_final": "Validate row-local guard with injected invalid rows, plus unchanged finite-episode fields against the original evaluator on disclosed seeds. Archive actual 101+128 per-cell results. Do not relabel dev as holdout."
+  },
+  "backend_seal": {
+    "preferred": "One fixed HeptaRuntime Colab CPU runtime/profile for all 15 final endpoints, once the missing families are completed and that runtime's new Torch numerical profiles qualify.",
+    "profile_flags": {
+      "torch_threads": 1,
+      "torch_interop_threads": 1,
+      "BLAS_threads": 4,
+      "mkldnn": false,
+      "deterministic_algorithms": true,
+      "CPU_fp16_reduced_precision_reduction": false,
+      "LayerNorm_epsilon": "1e-5 for all six Torch cells",
+      "parameter_storage": "original F32 NPZ words before one fixed dtype cast",
+      "padding_or_new_batching": "No implicit change; exact batching and finite-row behavior belong in the executable source freeze."
+    },
+    "new_profile_qualification": "H byte certificates do not transfer to Colab. Run fixed 101 probe plus disclosed 128 old and 128 new on all six Torch cells and qualify native source/evidence; log actual versions/native hashes and actual differences. No dtype/k/epsilon/ISA search.",
+    "fallback": "A single H CPU fallback can be selected only before any final world and only under a predeclared runtime availability or numerical-contract failure rule, not quality-based outcome comparison. All final endpoints then use that one frozen H profile. Root must approve the concrete fallback rule and qualification record before final unlock.",
+    "aliasing": "KEEP or identical endpoint executions may be reused only if complete parameter+source+numerical+guard identity matches. Keep all family labels, K=10 and M=31; no alias between merely similar precision profiles.",
+    "no_backend_switch_after_final_start": true
+  },
+  "statistical_assumptions": [
+    "Finite-sample exactness is conditional on independent generator draws and a fixed row-wise policy; a consecutive PRNG seed interval approximating that model is an explicit assumption, not a distribution-free proof.",
+    "All paired policy comparisons use the same held-out world seeds; dependence across endpoint tests is allowed by Bonferroni and Holm.",
+    "Batch-shape/implementation effects are part of the frozen profile. Disclosed qualification can detect row interactions but cannot prove row-independent floating arithmetic on every possible state; any nontrivial interaction must be resolved before final unlock.",
+    "No generalization beyond this frozen BabyAI world generator, architecture, rule and parameter instances; no HeptaTrader profit conclusion."
+  ],
+  "cost_and_failure_accounting": [
+    "Count all historical and failed attempts, source/data download, inventory/provision/transport, qualification, parameter conversion, casts, all forwards, guard failures, env steps, chunk output, fetch/package/audit. Missing billing remains unknown.",
+    "No positive-outcome-only latency ratio or cross-hardware training-versus-editing speed claim.",
+    "The parent H/Git experimental records and the failed new F1 attempt remain immutable. No new optimization or weight repair in this final comparison design."
+  ],
+  "pending_blockers": [
+    "Complete independent original101 F1 and LwF selections under a reviewed source contract.",
+    "Review and freeze concrete evaluator, statistical aggregation, cost counters, exact backend/fallback rule and resource budget.",
+    "Qualify newly chosen numerical profiles on disclosed 101+128 only, then seal all endpoint identities.",
+    "Root explicit final-unlock review before accessing any final world."
+  ]
+}
