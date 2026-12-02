@@ -3,29 +3,58 @@
 use super::*;
 use pretty_assertions::assert_eq;
 
-pub(super) fn cold_shared(calls: Arc<AtomicUsize>, mode: EncoderMode) -> FrozenCellActionHeadBatchV1<Encoder> {
+pub(super) fn cold_shared(
+    calls: Arc<AtomicUsize>,
+    mode: EncoderMode,
+) -> FrozenCellActionHeadBatchV1<Encoder> {
     let generation = Generation::new(1).unwrap();
     let encoder = d("fixture-cell-circuit-encoder");
-    let artifacts = (0..2).map(|index| {
-        let cell = id(&format!("shared-head-{index}"));
-        let weights = vec![Q, 0, 0];
-        let bias = vec![(index + 1) * Q, Q / 2, 0];
-        let digest = canonical_cell_head_digest_v1(&cell, generation, encoder, 1, 1, &weights, &bias, Q);
-        CellHeadArtifactV1::from_head(CellHeadV1::new(cell, generation, encoder, digest, 1, 1,
-            weights, bias, Q).unwrap()).to_bytes().unwrap()
-    }).collect::<Vec<_>>();
-    let specs = artifacts.iter().map(|bytes| CellActionHeadSpecV1 {
-        artifact_digest: Digest32::of_bytes(bytes), source_profile_digest: definition().semantic_digest().unwrap(),
-        source_input_width: 5, candidate_ids: vec![id("action-success")],
-    }).collect::<Vec<_>>();
-    let entries = artifacts.iter().zip(&specs).map(|(bytes, spec)| CellActionHeadBatchEntryV1 {
-        artifact_bytes: bytes, spec,
-    }).collect::<Vec<_>>();
-    FrozenCellActionHeadBatchV1::from_bytes(&entries, CellActionHeadBatchSourceV1 {
-        scope: scope(), source_frontier: d("frontier"),
-        projection_recipe_digest: Digest32::of_bytes(CELL_ACTION_HEAD_INPUT_RECIPE_V1.as_bytes()),
-    }, CellActionHeadBatchBudgetV1 { max_head_products: 6 },
-        SharedEncoderOwnerV1::new(encoder, generation, Encoder { calls, mode }).unwrap()).unwrap()
+    let artifacts = (0..2)
+        .map(|index| {
+            let cell = id(&format!("shared-head-{index}"));
+            let weights = vec![Q, 0, 0];
+            let bias = vec![(index + 1) * Q, Q / 2, 0];
+            let digest =
+                canonical_cell_head_digest_v1(&cell, generation, encoder, 1, 1, &weights, &bias, Q);
+            CellHeadArtifactV1::from_head(
+                CellHeadV1::new(cell, generation, encoder, digest, 1, 1, weights, bias, Q).unwrap(),
+            )
+            .to_bytes()
+            .unwrap()
+        })
+        .collect::<Vec<_>>();
+    let specs = artifacts
+        .iter()
+        .map(|bytes| CellActionHeadSpecV1 {
+            artifact_digest: Digest32::of_bytes(bytes),
+            source_profile_digest: definition().semantic_digest().unwrap(),
+            source_input_width: 5,
+            candidate_ids: vec![id("action-success")],
+        })
+        .collect::<Vec<_>>();
+    let entries = artifacts
+        .iter()
+        .zip(&specs)
+        .map(|(bytes, spec)| CellActionHeadBatchEntryV1 {
+            artifact_bytes: bytes,
+            spec,
+        })
+        .collect::<Vec<_>>();
+    FrozenCellActionHeadBatchV1::from_bytes(
+        &entries,
+        CellActionHeadBatchSourceV1 {
+            scope: scope(),
+            source_frontier: d("frontier"),
+            projection_recipe_digest: Digest32::of_bytes(
+                CELL_ACTION_HEAD_INPUT_RECIPE_V1.as_bytes(),
+            ),
+        },
+        CellActionHeadBatchBudgetV1 {
+            max_head_products: 6,
+        },
+        SharedEncoderOwnerV1::new(encoder, generation, Encoder { calls, mode }).unwrap(),
+    )
+    .unwrap()
 }
 
 pub(super) struct SharedRunning {
@@ -76,15 +105,39 @@ impl SharedRunning {
         let head = cold_shared(Arc::clone(&forwards), mode);
         let binding = head.binding().clone();
         let plans = vec![plan(), plan()];
-        let circuits = binding.heads.iter().zip(&plans).enumerate().map(|(index, (binding, plan))| {
-            let old = circuit_definition(binding, plan);
-            CircuitDefinitionV2::new(format!("shared-fixture-{index}"), old.version,
-                old.predecessor_digest, old.compatibility_source_digest, old.entry_node,
-                old.nodes, old.edges, old.capability_set, old.route_policy_digest,
-                old.parameter_bundle_digest, old.resource_profile_digest, old.max_rounds, old.max_activations).unwrap()
-        }).collect::<Vec<_>>();
+        let circuits = binding
+            .heads
+            .iter()
+            .zip(&plans)
+            .enumerate()
+            .map(|(index, (binding, plan))| {
+                let old = circuit_definition(binding, plan);
+                CircuitDefinitionV2::new(
+                    format!("shared-fixture-{index}"),
+                    old.version,
+                    old.predecessor_digest,
+                    old.compatibility_source_digest,
+                    old.entry_node,
+                    old.nodes,
+                    old.edges,
+                    old.capability_set,
+                    old.route_policy_digest,
+                    old.parameter_bundle_digest,
+                    old.resource_profile_digest,
+                    old.max_rounds,
+                    old.max_activations,
+                )
+                .unwrap()
+            })
+            .collect::<Vec<_>>();
         let (bootstrap, handle) = crate::AgentdSharedCellCircuitBootstrapV1::new(
-            &identity, source.clone(), head, plans, 4).unwrap();
+            &identity,
+            source.clone(),
+            head,
+            plans,
+            4,
+        )
+        .unwrap();
         let config = crate::AgentdConfig::load(
             identity.fleet_root.clone(),
             identity.agent_id.clone(),
@@ -149,7 +202,12 @@ impl SharedRunning {
         .await
         .expect("actual App Server readiness");
         let store = AutomationStore::open(&identity.layout).await.unwrap();
-        for circuit in &circuits { store.register_circuit_definition_v2(circuit, now()).await.unwrap(); }
+        for circuit in &circuits {
+            store
+                .register_circuit_definition_v2(circuit, now())
+                .await
+                .unwrap();
+        }
         let fence = TaskFlowFence::new(
             identity.agent_id.clone(),
             "cell-circuit-fixture-owner",
@@ -183,12 +241,20 @@ impl SharedRunning {
         }
     }
 
-    pub(super) async fn new_run(&self, member: usize, run_id: &str) -> crate::CellCircuitAdvanceRequestV1 {
+    pub(super) async fn new_run(
+        &self,
+        member: usize,
+        run_id: &str,
+    ) -> crate::CellCircuitAdvanceRequestV1 {
         self.new_run_with_lookup(member, run_id, &self.lookup).await
     }
 
-    pub(super) async fn new_run_with_lookup(&self, member: usize, run_id: &str,
-        lookup: &crate::CellCircuitObserveRequestV1) -> crate::CellCircuitAdvanceRequestV1 {
+    pub(super) async fn new_run_with_lookup(
+        &self,
+        member: usize,
+        run_id: &str,
+        lookup: &crate::CellCircuitObserveRequestV1,
+    ) -> crate::CellCircuitAdvanceRequestV1 {
         let at = now();
         let lease = CircuitFleetLeaseRefV1 {
             allocation_id: "fixture-allocation".into(),

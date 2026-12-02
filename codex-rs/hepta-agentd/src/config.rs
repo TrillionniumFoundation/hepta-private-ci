@@ -533,8 +533,10 @@ impl AgentdConfig {
         bootstrap: crate::AgentdCellCircuitBootstrapV1,
     ) -> Result<Self, AgentdError> {
         bootstrap.require_identity(&self.identity)?;
-        if self.cell_evidence_bootstrap.is_none() || self.cell_circuit_bootstrap.is_some()
-            || self.shared_cell_circuit_bootstrap.is_some() {
+        if self.cell_evidence_bootstrap.is_none()
+            || self.cell_circuit_bootstrap.is_some()
+            || self.shared_cell_circuit_bootstrap.is_some()
+        {
             return Err(AgentdError::Invalid(
                 "Cell Circuit requires one configured Cell evidence owner".into(),
             ));
@@ -550,18 +552,26 @@ impl AgentdConfig {
     }
 
     /// Install one shared numerical owner alongside the actual evidence owner.
-    pub fn with_shared_cell_circuit_runtime(mut self, bootstrap: crate::AgentdSharedCellCircuitBootstrapV1)
-        -> Result<Self, AgentdError> {
+    pub fn with_shared_cell_circuit_runtime(
+        mut self,
+        bootstrap: crate::AgentdSharedCellCircuitBootstrapV1,
+    ) -> Result<Self, AgentdError> {
         bootstrap.require_identity(&self.identity)?;
-        if self.cell_evidence_bootstrap.is_none() || self.cell_circuit_bootstrap.is_some()
-            || self.shared_cell_circuit_bootstrap.is_some() {
-            return Err(AgentdError::Invalid("shared Circuit requires one configured Cell evidence owner".into()));
+        if self.cell_evidence_bootstrap.is_none()
+            || self.cell_circuit_bootstrap.is_some()
+            || self.shared_cell_circuit_bootstrap.is_some()
+        {
+            return Err(AgentdError::Invalid(
+                "shared Circuit requires one configured Cell evidence owner".into(),
+            ));
         }
         self.shared_cell_circuit_bootstrap = Some(bootstrap);
         Ok(self)
     }
 
-    pub(crate) fn take_shared_cell_circuit_runtime(&mut self) -> Option<crate::AgentdSharedCellCircuitBootstrapV1> {
+    pub(crate) fn take_shared_cell_circuit_runtime(
+        &mut self,
+    ) -> Option<crate::AgentdSharedCellCircuitBootstrapV1> {
         self.shared_cell_circuit_bootstrap.take()
     }
 

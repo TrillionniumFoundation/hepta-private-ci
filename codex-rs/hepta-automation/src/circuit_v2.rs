@@ -28,12 +28,12 @@ mod computation;
 pub use computation::CircuitComputationAdmissionV2;
 pub use computation::CircuitComputationRecordV2;
 pub use computation::CircuitComputationTicketV2;
-pub use computation::MAX_CIRCUIT_COMPUTATION_BYTES_V2;
-pub use computation::CircuitSharedComputationMemberRecordV2;
 pub use computation::CircuitSharedComputationAdmissionV2;
-pub use computation::CircuitSharedComputationTicketV2;
+pub use computation::CircuitSharedComputationMemberRecordV2;
 pub use computation::CircuitSharedComputationMemberV2;
 pub use computation::CircuitSharedComputationRecordV2;
+pub use computation::CircuitSharedComputationTicketV2;
+pub use computation::MAX_CIRCUIT_COMPUTATION_BYTES_V2;
 pub use computation::MAX_CIRCUIT_SHARED_BYTES_V2;
 pub use computation::MAX_CIRCUIT_SHARED_MEMBERS_V2;
 

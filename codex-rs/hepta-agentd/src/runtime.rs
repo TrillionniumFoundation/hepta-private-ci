@@ -233,7 +233,9 @@ pub async fn run(
     if let Some(store) = automation_store.as_ref() {
         state.attach_automation_store(store.clone())?;
     }
-    if (cell_circuit_runtime.is_some() || shared_cell_circuit_runtime.is_some()) && automation_store.is_none() {
+    if (cell_circuit_runtime.is_some() || shared_cell_circuit_runtime.is_some())
+        && automation_store.is_none()
+    {
         return Err(AgentdError::Invalid(
             "Cell Circuit requires the durable Automation owner".into(),
         ));
@@ -322,8 +324,13 @@ pub async fn run(
             )?;
         }
         if let Some(owner) = shared_cell_circuit_runtime {
-            let store = automation_store.clone().ok_or_else(|| AgentdError::Invalid("shared Circuit requires the durable Automation owner".into()))?;
-            tasks.spawn_required("cell-shared-circuit-owner", owner.run(Arc::clone(&state), store, cancellation.clone()))?;
+            let store = automation_store.clone().ok_or_else(|| {
+                AgentdError::Invalid("shared Circuit requires the durable Automation owner".into())
+            })?;
+            tasks.spawn_required(
+                "cell-shared-circuit-owner",
+                owner.run(Arc::clone(&state), store, cancellation.clone()),
+            )?;
         }
         spawn_automation_service(
             &mut tasks,

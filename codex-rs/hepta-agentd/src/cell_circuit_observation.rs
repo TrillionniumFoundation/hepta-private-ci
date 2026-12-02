@@ -1,12 +1,18 @@
 //! Shared private source readback: real owner records, never caller-made observations.
 
-use codex_hepta_automation::{AutomationStore, CircuitActivationStateV2, CircuitActivationV2};
+use codex_hepta_automation::AutomationStore;
+use codex_hepta_automation::CircuitActivationStateV2;
+use codex_hepta_automation::CircuitActivationV2;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_neuron::CellActionHeadBindingV1;
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
+use serde::Serialize;
 
-use crate::cell_circuit_evidence::{CellCircuitAttemptV1, CellCircuitObservationV1};
-use crate::cell_circuit_plan::{CELL_CIRCUIT_PROFILE_V1, CellCircuitObserveRequestV1, CellCircuitRoutePlanV1};
+use crate::cell_circuit_evidence::CellCircuitAttemptV1;
+use crate::cell_circuit_evidence::CellCircuitObservationV1;
+use crate::cell_circuit_plan::CELL_CIRCUIT_PROFILE_V1;
+use crate::cell_circuit_plan::CellCircuitObserveRequestV1;
+use crate::cell_circuit_plan::CellCircuitRoutePlanV1;
 use crate::cell_circuit_runtime::CellCircuitErrorV1;
 
 #[derive(Deserialize, Serialize)]
@@ -128,28 +134,28 @@ pub(crate) async fn load_frozen_observation(
 }
 
 pub(crate) fn validate_observation(
-        binding: &codex_hepta_neuron::CellActionHeadBindingV1,
-        plan: &crate::CellCircuitRoutePlanV1,
-        value: &CellCircuitObservationV1,
-        original: &CellCircuitObserveRequestV1,
-    ) -> Result<(), CellCircuitErrorV1> {
-        let scope = &plan.source_scope;
-        if value.agent_id != scope.agent_id.as_str()
-            || value.cell_id != scope.cell_id.as_str()
-            || value.run_id != scope.run_id.as_str()
-            || value.principal_digest != scope.principal_digest.into_array()
-            || value.definition_digest != binding.spec.source_profile_digest.into_array()
-            || value.activation_q24.len() != binding.spec.source_input_width
-            || value.operation_id != original.operation_id
-            || value.semantic_request_digest != original.semantic_request_digest
-            || value.checkpoint_digest != original.checkpoint_digest
-        {
-            return Err(CellCircuitErrorV1::Invalid(
-                "Cell Circuit observed source binding",
-            ));
-        }
-        Ok(())
+    binding: &codex_hepta_neuron::CellActionHeadBindingV1,
+    plan: &crate::CellCircuitRoutePlanV1,
+    value: &CellCircuitObservationV1,
+    original: &CellCircuitObserveRequestV1,
+) -> Result<(), CellCircuitErrorV1> {
+    let scope = &plan.source_scope;
+    if value.agent_id != scope.agent_id.as_str()
+        || value.cell_id != scope.cell_id.as_str()
+        || value.run_id != scope.run_id.as_str()
+        || value.principal_digest != scope.principal_digest.into_array()
+        || value.definition_digest != binding.spec.source_profile_digest.into_array()
+        || value.activation_q24.len() != binding.spec.source_input_width
+        || value.operation_id != original.operation_id
+        || value.semantic_request_digest != original.semantic_request_digest
+        || value.checkpoint_digest != original.checkpoint_digest
+    {
+        return Err(CellCircuitErrorV1::Invalid(
+            "Cell Circuit observed source binding",
+        ));
     }
+    Ok(())
+}
 
 pub(crate) async fn query_observation(
     source: &crate::AgentdCellEvidenceHandleV1,
@@ -157,33 +163,31 @@ pub(crate) async fn query_observation(
     binding: &CellActionHeadBindingV1,
     plan: &CellCircuitRoutePlanV1,
 ) -> Result<Response, CellCircuitErrorV1> {
-    use codex_hepta_types::{Digest32, StableId};
-    Ok(match tokio::time::timeout(
-    std::time::Duration::from_secs(1),
-    source.query(
-        StableId::new(lookup.operation_id.clone()).map_err(|_| {
-            CellCircuitErrorV1::Invalid("Cell Circuit source operation")
-        })?,
-        Digest32::from_array(lookup.semantic_request_digest),
-    ),
-)
-.await
-{
-    Ok(Ok(value)) => match CellCircuitObservationV1::capture(&value) {
-        Ok(observation)
-            if validate_observation(binding, plan, &observation, lookup).is_ok() =>
+    use codex_hepta_types::Digest32;
+    use codex_hepta_types::StableId;
+    Ok(
+        match tokio::time::timeout(
+            std::time::Duration::from_secs(1),
+            source.query(
+                StableId::new(lookup.operation_id.clone())
+                    .map_err(|_| CellCircuitErrorV1::Invalid("Cell Circuit source operation"))?,
+                Digest32::from_array(lookup.semantic_request_digest),
+            ),
+        )
+        .await
         {
-            Response::Observed(observation)
-        }
-        Ok(_) | Err(_) => {
-            Response::ObservationFailed("source_projection_refused".into())
-        }
-    },
-    Ok(Err(error)) => {
-        Response::ObservationFailed(observation_failure(error).into())
-    }
-    Err(_) => Response::ObservationFailed("source_timeout".into()),
-})
+            Ok(Ok(value)) => match CellCircuitObservationV1::capture(&value) {
+                Ok(observation)
+                    if validate_observation(binding, plan, &observation, lookup).is_ok() =>
+                {
+                    Response::Observed(observation)
+                }
+                Ok(_) | Err(_) => Response::ObservationFailed("source_projection_refused".into()),
+            },
+            Ok(Err(error)) => Response::ObservationFailed(observation_failure(error).into()),
+            Err(_) => Response::ObservationFailed("source_timeout".into()),
+        },
+    )
 }
 
 fn observation_failure(error: crate::AgentdCellEvidenceErrorV1) -> &'static str {

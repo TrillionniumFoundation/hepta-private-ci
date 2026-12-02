@@ -55,7 +55,9 @@ pub struct CircuitSharedComputationTicketV2 {
 }
 
 impl CircuitSharedComputationTicketV2 {
-    pub fn record(&self) -> &CircuitSharedComputationRecordV2 { &self.record }
+    pub fn record(&self) -> &CircuitSharedComputationRecordV2 {
+        &self.record
+    }
 }
 
 #[derive(Debug)]
@@ -73,7 +75,11 @@ impl AutomationStore {
         shared_work_digest: &Sha256Digest,
     ) -> Result<Option<CircuitSharedComputationRecordV2>, TaskFlowError> {
         validate_digest(shared_work_digest, "shared work")?;
-        let mut tx = self.taskflow_pool().begin().await.map_err(|_| TaskFlowError::Unavailable)?;
+        let mut tx = self
+            .taskflow_pool()
+            .begin()
+            .await
+            .map_err(|_| TaskFlowError::Unavailable)?;
         let record = read::read_on(&mut tx, self.owner_agent_id(), shared_work_digest).await?;
         tx.commit().await.map_err(|_| TaskFlowError::Unavailable)?;
         Ok(record)
@@ -86,7 +92,9 @@ fn member_request(work: &Sha256Digest, ordinal: usize) -> Result<Vec<u8>, TaskFl
 }
 
 fn member_response(
-    work: &Sha256Digest, ordinal: usize, response: &Sha256Digest,
+    work: &Sha256Digest,
+    ordinal: usize,
+    response: &Sha256Digest,
 ) -> Result<Vec<u8>, TaskFlowError> {
     serde_json::to_vec(&(MEMBER_PROFILE, "response", work, ordinal, response))
         .map_err(|_| invalid("shared result reference encoding"))
@@ -96,16 +104,25 @@ fn fence_bytes(fence: &TaskFlowFence) -> Result<Vec<u8>, TaskFlowError> {
     validate_text(&fence.owner_id, "shared fence owner")?;
     validate_text(&fence.fencing_token, "shared fence token")?;
     serde_json::to_vec(&(
-        fence.owner_agent_id.as_str(), &fence.owner_id, fence.owner_epoch,
-        fence.generation, &fence.fencing_token,
-    )).map_err(|_| invalid("shared fence encoding"))
+        fence.owner_agent_id.as_str(),
+        &fence.owner_id,
+        fence.owner_epoch,
+        fence.generation,
+        &fence.fencing_token,
+    ))
+    .map_err(|_| invalid("shared fence encoding"))
 }
 
 fn admission_digest(
-    owner: &AgentId, profile: &Sha256Digest, work: &Sha256Digest,
+    owner: &AgentId,
+    profile: &Sha256Digest,
+    work: &Sha256Digest,
     members: &[CircuitSharedComputationMemberRecordV2],
 ) -> Result<Sha256Digest, TaskFlowError> {
-    let claimed = members.iter().map(|m| (&m.member, m.claimed_at_ms)).collect::<Vec<_>>();
+    let claimed = members
+        .iter()
+        .map(|m| (&m.member, m.claimed_at_ms))
+        .collect::<Vec<_>>();
     let bytes = serde_json::to_vec(&("circuit-shared-admission-v2", owner, profile, work, claimed))
         .map_err(|_| invalid("shared admission encoding"))?;
     Ok(Sha256Digest::for_bytes(&bytes))
@@ -119,7 +136,8 @@ fn validate_shared_bytes(bytes: &[u8]) -> Result<(), TaskFlowError> {
 }
 
 pub(super) async fn verify_shared_store(
-    pool: &sqlx::SqlitePool, owner: &AgentId,
+    pool: &sqlx::SqlitePool,
+    owner: &AgentId,
 ) -> Result<(), TaskFlowError> {
     // One read snapshot, bounded key pages and bounded per-group/member reads.
     // This is real owner recovery work; sharing an Encoder does not erase it.
@@ -133,7 +151,9 @@ pub(super) async fn verify_shared_store(
              WHERE m.owner_agent_id = g.owner_agent_id AND m.shared_work_digest = g.shared_work_digest)
              != g.member_count - 1",
     ).bind(owner.as_str()).fetch_one(&mut *tx).await.map_err(|_| TaskFlowError::Unavailable)?;
-    if malformed != 0 { return Err(corrupt("shared computation owner or membership changed")); }
+    if malformed != 0 {
+        return Err(corrupt("shared computation owner or membership changed"));
+    }
     let mut cursor = String::new();
     loop {
         let keys: Vec<String> = sqlx::query_scalar(
@@ -141,12 +161,18 @@ pub(super) async fn verify_shared_store(
              WHERE owner_agent_id = ? AND shared_work_digest > ? ORDER BY shared_work_digest LIMIT 64",
         ).bind(owner.as_str()).bind(&cursor).fetch_all(&mut *tx)
             .await.map_err(|_| TaskFlowError::Unavailable)?;
-        if keys.is_empty() { break; }
+        if keys.is_empty() {
+            break;
+        }
         for key in &keys {
-            read::read_on(&mut tx, owner, &parse_digest(key.clone())?).await?
+            read::read_on(&mut tx, owner, &parse_digest(key.clone())?)
+                .await?
                 .ok_or_else(|| corrupt("shared recovery row disappeared"))?;
         }
-        cursor = keys.last().cloned().ok_or_else(|| corrupt("shared recovery page"))?;
+        cursor = keys
+            .last()
+            .cloned()
+            .ok_or_else(|| corrupt("shared recovery page"))?;
     }
     tx.commit().await.map_err(|_| TaskFlowError::Unavailable)?;
     Ok(())

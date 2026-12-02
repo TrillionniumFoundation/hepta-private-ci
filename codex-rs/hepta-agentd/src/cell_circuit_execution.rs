@@ -10,8 +10,11 @@ use codex_hepta_types::StableId;
 
 use super::*;
 use crate::cell_circuit_evidence::CellCircuitAttemptV1;
+use crate::cell_circuit_observation::Response;
+use crate::cell_circuit_observation::load_frozen_observation;
+use crate::cell_circuit_observation::query_observation;
+use crate::cell_circuit_observation::validate_observation;
 use crate::cell_circuit_plan::CELL_CIRCUIT_PROFILE_V1;
-use crate::cell_circuit_observation::{Response, load_frozen_observation, query_observation, validate_observation};
 
 impl AgentdCellCircuitBootstrapV1 {
     pub(super) async fn advance(
@@ -91,9 +94,9 @@ impl AgentdCellCircuitBootstrapV1 {
                     "Cell Circuit Decide cannot replace observation",
                 ));
             }
-            let observation = load_frozen_observation(
-                store, &request.run_id, &activation, &binding, &self.plan,
-            ).await?;
+            let observation =
+                load_frozen_observation(store, &request.run_id, &activation, &binding, &self.plan)
+                    .await?;
             let key = serde_json::to_vec(&(
                 CELL_CIRCUIT_PROFILE_V1,
                 &request.run_id,
@@ -331,6 +334,4 @@ impl AgentdCellCircuitBootstrapV1 {
                 .await?,
         ))
     }
-
-
 }

@@ -26,11 +26,11 @@ use crate::TaskFlowFence;
 
 #[path = "circuit_v2_shared_computation.rs"]
 mod shared;
-pub use shared::CircuitSharedComputationMemberRecordV2;
 pub use shared::CircuitSharedComputationAdmissionV2;
-pub use shared::CircuitSharedComputationTicketV2;
+pub use shared::CircuitSharedComputationMemberRecordV2;
 pub use shared::CircuitSharedComputationMemberV2;
 pub use shared::CircuitSharedComputationRecordV2;
+pub use shared::CircuitSharedComputationTicketV2;
 pub use shared::MAX_CIRCUIT_SHARED_BYTES_V2;
 pub use shared::MAX_CIRCUIT_SHARED_MEMBERS_V2;
 
@@ -109,12 +109,27 @@ impl AutomationStore {
             tx.commit().await.map_err(|_| TaskFlowError::Unavailable)?;
             return Ok(CircuitComputationAdmissionV2::Existing(record));
         }
-        authorize_new_on(self, &mut tx, run_id, activation_id, expected_input_digest, fence, now_ms)
-            .await?;
+        authorize_new_on(
+            self,
+            &mut tx,
+            run_id,
+            activation_id,
+            expected_input_digest,
+            fence,
+            now_ms,
+        )
+        .await?;
         let record = insert_new_on(
-            self, &mut tx, run_id, activation_id, expected_input_digest,
-            profile_digest, request_bytes, now,
-        ).await?;
+            self,
+            &mut tx,
+            run_id,
+            activation_id,
+            expected_input_digest,
+            profile_digest,
+            request_bytes,
+            now,
+        )
+        .await?;
         tx.commit().await.map_err(|_| TaskFlowError::Unavailable)?;
         Ok(CircuitComputationAdmissionV2::New(
             CircuitComputationTicketV2 { record },
@@ -164,10 +179,17 @@ impl AutomationStore {
         let shared: bool = sqlx::query_scalar(
             "SELECT EXISTS(SELECT 1 FROM circuit_v2_shared_members
              WHERE owner_agent_id = ? AND run_id = ? AND activation_id = ?)",
-        ).bind(self.owner_agent_id().as_str()).bind(run_id).bind(i64::from(activation_id))
-            .fetch_one(&mut *tx).await.map_err(|_| TaskFlowError::Unavailable)?;
+        )
+        .bind(self.owner_agent_id().as_str())
+        .bind(run_id)
+        .bind(i64::from(activation_id))
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(|_| TaskFlowError::Unavailable)?;
         if shared {
-            return Err(TaskFlowError::Conflict("shared result requires the original group ticket".into()));
+            return Err(TaskFlowError::Conflict(
+                "shared result requires the original group ticket".into(),
+            ));
         }
         if record.request_digest != *expected_request_digest || now_ms < record.admitted_at_ms {
             return Err(TaskFlowError::Conflict(
@@ -304,9 +326,14 @@ async fn insert_new_on(
     .execute(&mut *connection)
     .await
     .map_err(|_| TaskFlowError::Unavailable)?;
-    let record = read_on(&mut *connection, store.owner_agent_id(), run_id, activation_id)
-        .await?
-        .ok_or_else(|| corrupt("inserted Circuit computation missing"))?;
+    let record = read_on(
+        &mut *connection,
+        store.owner_agent_id(),
+        run_id,
+        activation_id,
+    )
+    .await?
+    .ok_or_else(|| corrupt("inserted Circuit computation missing"))?;
     Ok(record)
 }
 
