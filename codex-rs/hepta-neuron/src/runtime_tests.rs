@@ -67,6 +67,7 @@ impl Drop for Fixture {
 struct MemoryWitness {
     current: Arc<Mutex<Option<JournalAnchor>>>,
     fail_next: Arc<AtomicBool>,
+    fail_current: Arc<AtomicBool>,
 }
 
 impl MemoryWitness {
@@ -77,6 +78,9 @@ impl MemoryWitness {
 
 impl AnchorWitnessStore for MemoryWitness {
     fn current(&self) -> Result<Option<JournalAnchor>, WitnessStoreError> {
+        if self.fail_current.swap(false, Ordering::SeqCst) {
+            return Err(WitnessStoreError::Unavailable);
+        }
         self.current
             .lock()
             .map(|value| *value)
@@ -740,4 +744,170 @@ fn deletion_rebuild_starts_fresh_successor_generation_without_old_state() {
         rebuilt_first.tick.checkpoint_after,
         predecessor.checkpoint_digest
     );
+}
+
+#[test]
+fn witness_preflight_drift_never_invokes_model_or_writes_journal() {
+    let fixture = Fixture::new();
+    let native = native_config();
+    let config = runtime_config(&native);
+    let witness = MemoryWitness::default();
+    let mut runtime = checked(NeuronRuntime::bootstrap(
+        fixture.file(),
+        native,
+        scope(),
+        /*max_records*/ 16,
+        config,
+        witness.clone(),
+    ));
+    let mut model = FakeModel::new();
+    let first = checked(runtime.tick(&mut model, input(1, Digest32::ZERO)));
+    let anchor = checked(runtime.current_anchor()).expect("committed anchor");
+    let before = checked(fs::read(fixture.0.join("journal")));
+    let advanced = JournalAnchor {
+        sequence: 2,
+        checkpoint_digest: Digest32::of_bytes(b"independently acknowledged successor"),
+    };
+    *checked(witness.current.lock()) = Some(advanced);
+
+    let rejected = runtime.tick(&mut model, input(2, first.tick.checkpoint_after));
+    assert_eq!(
+        model.calls, 1,
+        "stale witness allowed another model invocation"
+    );
+    assert_eq!(checked(fs::read(fixture.0.join("journal"))), before);
+    assert!(matches!(
+        rejected,
+        Err(NeuronRuntimeError::Witness(WitnessStoreError::Conflict))
+    ));
+    assert_eq!(checked(runtime.current_anchor()), Some(anchor));
+    assert_eq!(checked(witness.current()), Some(advanced));
+
+    // A preflight rejection neither commits nor enters post-commit reconciliation.
+    *checked(witness.current.lock()) = Some(anchor);
+    checked(runtime.tick(&mut model, input(2, first.tick.checkpoint_after)));
+    assert_eq!(model.calls, 2);
+}
+
+#[test]
+fn witness_preflight_unavailable_never_invokes_model_or_writes_journal() {
+    for committed in [false, true] {
+        let fixture = Fixture::new();
+        let native = native_config();
+        let config = runtime_config(&native);
+        let witness = MemoryWitness::default();
+        let mut runtime = checked(NeuronRuntime::bootstrap(
+            fixture.file(),
+            native,
+            scope(),
+            /*max_records*/ 16,
+            config,
+            witness.clone(),
+        ));
+        let mut model = FakeModel::new();
+        let (sequence, predecessor) = if committed {
+            let first = checked(runtime.tick(&mut model, input(1, Digest32::ZERO)));
+            (2, first.tick.checkpoint_after)
+        } else {
+            (1, Digest32::ZERO)
+        };
+        let calls_before = model.calls;
+        let before = checked(fs::read(fixture.0.join("journal")));
+        let anchor_before = checked(runtime.current_anchor());
+        witness.fail_current.store(true, Ordering::SeqCst);
+
+        let rejected = runtime.tick(&mut model, input(sequence, predecessor));
+        assert_eq!(
+            model.calls, calls_before,
+            "unavailable witness reached model"
+        );
+        assert_eq!(checked(fs::read(fixture.0.join("journal"))), before);
+        assert!(matches!(
+            rejected,
+            Err(NeuronRuntimeError::Witness(WitnessStoreError::Unavailable))
+        ));
+        assert_eq!(checked(runtime.current_anchor()), anchor_before);
+
+        // The exact tick can proceed once the independent store is readable.
+        checked(runtime.tick(&mut model, input(sequence, predecessor)));
+        assert_eq!(model.calls, calls_before + 1);
+    }
+}
+
+#[test]
+fn witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick() {
+    let fixture = Fixture::new();
+    let native = native_config();
+    let config = runtime_config(&native);
+    let generation = native.generation;
+    let open_witness = || {
+        checked(crate::FileAnchorWitnessStore::open(
+            fixture.named_file("witness"),
+            scope(),
+            generation,
+            /*max_records*/ 16,
+        ))
+    };
+    let final_anchor = {
+        let mut runtime = checked(NeuronRuntime::bootstrap(
+            fixture.file(),
+            native.clone(),
+            scope(),
+            /*max_records*/ 2,
+            config.clone(),
+            open_witness(),
+        ));
+        let mut model = FakeModel::new();
+        let first = checked(runtime.tick(&mut model, input(1, Digest32::ZERO)));
+        let second = checked(runtime.tick(&mut model, input(2, first.tick.checkpoint_after)));
+        checked(runtime.rollover(fixture.named_file("successor"), /*max_records*/ 2));
+        let third = checked(runtime.tick(&mut model, input(3, second.tick.checkpoint_after)));
+        checked(runtime.tick(&mut model, input(4, third.tick.checkpoint_after)));
+        assert_eq!(model.calls, 4);
+        checked(runtime.current_anchor()).expect("fully acknowledged chain")
+    };
+    let mut recovered = checked(NeuronRuntime::recover_chain_root(
+        fixture.file(),
+        native.clone(),
+        scope(),
+        /*max_records*/ 2,
+        config.clone(),
+        open_witness(),
+    ));
+    let partial_anchor = checked(recovered.current_anchor()).expect("root segment anchor");
+    assert_eq!(partial_anchor.sequence, 2);
+    // A mistakenly supplied fresh successor must not authorize replaying work
+    // already covered by the independent durable sequence-four witness.
+    checked(recovered.rollover(fixture.named_file("fork"), /*max_records*/ 2));
+    let fork_before = checked(fs::read(fixture.0.join("fork")));
+    let witness_before = checked(fs::read(fixture.0.join("witness")));
+    let mut model = FakeModel::new();
+    let rejected = recovered.tick(&mut model, input(3, partial_anchor.checkpoint_digest));
+    assert_eq!(
+        model.calls, 0,
+        "incomplete cold recovery reexecuted a model request"
+    );
+    assert_eq!(checked(fs::read(fixture.0.join("fork"))), fork_before);
+    assert_eq!(checked(fs::read(fixture.0.join("witness"))), witness_before);
+    assert!(matches!(
+        rejected,
+        Err(NeuronRuntimeError::Witness(WitnessStoreError::Conflict))
+    ));
+    assert_eq!(checked(recovered.current_anchor()), Some(partial_anchor));
+    drop(recovered);
+
+    // Reopening and recovering the real chain still permits its next tick.
+    let mut recovered = checked(NeuronRuntime::recover_chain_root(
+        fixture.file(),
+        native,
+        scope(),
+        /*max_records*/ 2,
+        config,
+        open_witness(),
+    ));
+    checked(recovered.recover_next_segment(fixture.named_file("successor"), /*max_records*/ 2));
+    assert_eq!(checked(recovered.current_anchor()), Some(final_anchor));
+    checked(recovered.rollover(fixture.named_file("continuation"), /*max_records*/ 2));
+    checked(recovered.tick(&mut model, input(5, final_anchor.checkpoint_digest)));
+    assert_eq!(model.calls, 1);
 }
