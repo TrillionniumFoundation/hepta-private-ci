@@ -17,6 +17,10 @@ codex_rust_crate(
     integration_test_timeout = "long",
     # Real Agentd tests bind Unix sockets under the launcher's short macOS temp root.
     integration_test_use_workspace_launcher = True,
+    unit_test_binaries = {
+        "//codex-rs/cli:codex": "CARGO_BIN_EXE_codex",
+        "//codex-rs/code-mode-host:codex-code-mode-host": "CARGO_BIN_EXE_codex-code-mode-host",
+    },
     unit_test_dependency_replacements = _UNIT_TEST_DEPENDENCIES,
 )
 

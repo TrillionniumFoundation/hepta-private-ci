@@ -203,6 +203,7 @@ def codex_rust_crate(
         unit_test_dependency_replacements = {},
         unit_test_deps_extra = [],
         unit_test_features = [],
+        unit_test_binaries = {},
         binary_test_target_compatible_with = [],
         integration_test_timeout = None,
         integration_test_timeout_overrides = {},
@@ -236,6 +237,8 @@ def codex_rust_crate(
             Replace the complete transitive closure when public types cross crates.
         unit_test_deps_extra: Dependencies required only by the test-only library and harness.
         unit_test_features: Additional features for the test-only library and harness.
+        unit_test_binaries: Binary labels mapped to runtime environment names for
+            unit-test launchers. Uses manifest-aware runfile resolution.
         crate_srcs: Optional explicit srcs; defaults to `src/**/*.rs`.
         crate_edition: Rust edition override, if not default.
             You probably don't want this, it's only here for a single caller.
@@ -415,6 +418,7 @@ def codex_rust_crate(
         workspace_root_test(
             name = unit_test_name,
             env = test_env,
+            runfile_env = unit_test_binaries,
             test_bin = ":" + unit_test_binary,
             workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
             tags = test_tags,
@@ -484,6 +488,7 @@ def codex_rust_crate(
         workspace_root_test(
             name = binary_unit_test_name,
             env = test_env,
+            runfile_env = unit_test_binaries,
             test_bin = ":" + binary_unit_test_binary,
             workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
             target_compatible_with = binary_test_target_compatible_with,

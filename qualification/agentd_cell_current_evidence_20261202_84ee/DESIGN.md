@@ -22,6 +22,8 @@ owner's `witnessed_checkpoint` call. The latter makes the fresh witness read.
 These are separate observations, not an atomic distributed snapshot or an
 ongoing guarantee. The original Cell shared frame and partition checkpoint
 identities remain distinct in the returned evidence.
+Capacity 1..64 bounds queued query count, not synchronous witness latency or
+response bytes. The lifecycle test does not start a second spawn generation.
 
 Dropping a waiting reader does not create or cancel durable work. Closing all
 senders leaves the required task alive until host cancellation. RuntimeTasks
