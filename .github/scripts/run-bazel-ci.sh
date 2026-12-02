@@ -152,12 +152,16 @@ print_bazel_test_log_tails() {
     local test_log="${testlogs_dir}/${rel_path}/test.log"
     local reported_test_log
     reported_test_log="$(awk -v target="$target" '
+      {
+        path_line = $0
+        gsub(/\\/, "/", path_line)
+      }
       ($1 == "FAIL:" || $1 == "TIMEOUT:") && $2 == target &&
-        match($0, / [(]see .*[\\/]test[.]log[)]/) {
+        match(path_line, / [(]see .*\/test[.]log[)]/) {
           print substr($0, RSTART + 6, RLENGTH - 7)
           exit
       }
-      summary && /^[[:space:]]+[^[:space:]].*[\\/]test[.]log[[:space:]]*$/ {
+      summary && path_line ~ /^[[:space:]]+[^[:space:]].*\/test[.]log[[:space:]]*$/ {
         sub(/^[[:space:]]+/, "")
         sub(/[[:space:]]+$/, "")
         print
